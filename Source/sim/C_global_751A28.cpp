@@ -5,6 +5,147 @@
 extern void* __cdecl sub_5F8F60(int size);   // operator new
 extern void __cdecl sub_5F90B0(void* p);     // operator delete
 
+// 0x5680B0 — append a candidate for object o (AI record `rec`): its id, the
+// class flags (+0x0C wonders/0x27, +0x08 not a dock/fishing type), its
+// distance to pos (+0x18), the summed threat ratio of the n ids (+0x10:
+// hp / sum of distance-over-attack terms), the same over the `list` units
+// for every id (+0x14) and whether o stands in the first id's zone (+0x1C);
+// the min/max of +0x10/+0x14/+0x18 are tracked at +0x00..+0x14.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "sim/C_cluster_55FA40.hpp"
+#include "app/C_vt61CE24.hpp"
+struct Type5680B0 { char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+// The 0x52BDA0 unit AI object: slot +0xC0 asks whether it knows id.
+class AI5680B0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
+    virtual int Knows_C0(int id, int a2);   // +0xC0
+};
+extern float g_61d998;   // 1e-7
+extern float g_61e0d4;   // 0.1
+static inline C_vt62D238* W5680B0() { return g_6645c4->world_41C; }
+// List55FA40::Ref with the grow test inverted (the 0x56A0A0 layout).
+static inline int& Ref5680B0(List55FA40* l, int i)
+{
+    if (i > l->cap - 1) {
+        int n = i + 1;
+        int nc;
+        if (n >= l->cap)
+            nc = (l->cap + 32 > n) ? l->cap + 32 : n;
+        else
+            nc = n;
+        int* p = (int*)sub_5F8F60(nc * 4);
+        if (p) {
+            for (int k = 0; k < l->cap && k < nc; k++)
+                p[k] = l->data[k];
+            sub_5F90B0(l->data);
+            l->data = p;
+            l->cap = nc;
+        }
+    }
+    return l->data[i];
+}
+#endif
+// WIP: logic complete, instruction stream nearly identical; left: two frame-slot
+// swaps (loop 1: orig counter [esp+0x14] and d in the dead pos home, ours the
+// reverse; loop 2: d/i swapped), the esi/edi reloads after loop 1 sit in each
+// arm of the sum test in the original, and one jcc chain after loop 2. Tried a
+// function-scope d, pad scan 0..63 (no effect), permute.py 6x60 (87 lines).
+WIP_FUNC(0x5680B0)
+void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, int zone,
+                                 C_vt61CE24* o, int rec)
+{
+#ifndef MATCHED_NATIVE
+    if (!ids)
+        return;
+    if (n <= 0)
+        return;
+    if (!o)
+        return;
+    if (count_d018 >= 0x400)
+        return;
+    cands_18[count_d018].id_0 = o->id_04;
+    cands_18[count_d018].id_4 = rec;
+    if (((Type5680B0*)o->master_08)->class_16 == 0x1b || ((Type5680B0*)o->master_08)->class_16 == 0x27)
+        cands_18[count_d018].flag_c = 1;
+    else
+        cands_18[count_d018].flag_c = 0;
+    Type5680B0* t = (Type5680B0*)o->master_08;
+    if ((t->class_16 == 3 || t->class_16 == 0x31)
+        && (t->id_10 == 0x46 || t->id_10 == 0x232 || t->id_10 == 0x248 || t->id_10 == 0x67
+            || t->id_10 == 0x32 || t->id_10 == 0xd1 || t->id_10 == 0x44))
+        cands_18[count_d018].f8 = 0;
+    else
+        cands_18[count_d018].f8 = 1;
+    cands_18[count_d018].z_18 = o->Dist_52B510(pos[0], pos[2], 0);
+    if (cands_18[count_d018].z_18 < minz_10)
+        minz_10 = cands_18[count_d018].z_18;
+    if (cands_18[count_d018].z_18 > maxz_14)
+        maxz_14 = cands_18[count_d018].z_18;
+    C_vt61CE24* first = 0;
+    float sum = 0;
+    int i;
+    for (i = 0; i < n; i++) {
+        C_vt61CE24* u = W5680B0()->GetObject_5EA420(ids[i]);
+        if (!u)
+            continue;
+        if (!first)
+            first = u;
+        float d = o->Get_4747F0((int)u);
+        if (d <= g_61d998 && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
+            sum += o->hp_30 * 0.1f;
+        else
+            sum += d / u->Get_474800();
+    }
+    if (sum < g_61d998)
+        cands_18[count_d018].x_10 = 3.4028235e+38f;
+    else
+        cands_18[count_d018].x_10 = o->hp_30 / sum;
+    if (cands_18[count_d018].x_10 < minx_00)
+        minx_00 = cands_18[count_d018].x_10;
+    if (cands_18[count_d018].x_10 > maxx_04)
+        maxx_04 = cands_18[count_d018].x_10;
+    cands_18[count_d018].y_14 = 0;
+    for (i = 0; i < n; i++) {
+        C_vt61CE24* u = W5680B0()->GetObject_5EA420(ids[i]);
+        if (!u)
+            continue;
+        float s = 0;
+        for (int j = 0; j < list->count; j++) {
+            C_vt61CE24* v = W5680B0()->GetObject_5EA420(Ref5680B0(list, j));
+            if (!v || !v->AI_52BDA0())
+                continue;
+            float d = u->Get_4747F0((int)v);
+            if (d <= g_61d998 && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
+                s += u->hp_30 * 0.1f;
+            else
+                s += d / v->Get_474800();
+        }
+        if (s < g_61d998) {
+            cands_18[count_d018].y_14 = 3.4028235e+38f;
+            break;
+        }
+        cands_18[count_d018].y_14 += u->hp_30 / s;
+    }
+    if (cands_18[count_d018].y_14 < g_61d998 && list->count <= 0)
+        cands_18[count_d018].y_14 = 3.4028235e+38f;
+    if (cands_18[count_d018].y_14 < miny_08)
+        miny_08 = cands_18[count_d018].y_14;
+    if (cands_18[count_d018].y_14 > maxy_0c)
+        maxy_0c = cands_18[count_d018].y_14;
+    if (first) {
+        if ((unsigned char)first->Sound_52BDB0((int)o->world_x_38, (int)o->world_y_3c) != zone)
+            cands_18[count_d018].f1c = 0;
+        else
+            cands_18[count_d018].f1c = 1;
+    } else
+        cands_18[count_d018].f1c = 0;
+    count_d018++;
+#endif
+}
+
 // 0x5685F0 — score every candidate for the AI: missing objects score 0;
 // close-range special cases (wonders 0x3B in regicide-style games, allied
 // docks/fishing, sn 0x6A) score 100/99.9; otherwise 25 points per axis by

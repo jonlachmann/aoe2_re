@@ -104,6 +104,7 @@ public:
     int Load_466730(TFormGroup* g, TFormSaved* L, int a3);
     int Build_4668F0(TFormGroup* g);
     int Loose_466B00(TFormGroup* g);
+    int Build_466D00(TFormGroup* g, C_cluster_465B10* prev);  // 0x466D00
     int Layout_4678E0(TFormGroup* g, int* a2, int a3);
     int Grow_469340(int n);
     void M_467760(float a1);

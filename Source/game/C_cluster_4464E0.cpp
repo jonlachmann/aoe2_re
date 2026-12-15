@@ -161,4 +161,125 @@ TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh)
         _llseek(fh, off + bf.bfOffBits, 0);
     return lpbi;
 }
+struct TPalEntry446840 { unsigned char peRed, peGreen, peBlue, peFlags; };
+extern "C" __declspec(dllimport) int __stdcall GetObjectA(void* h, int n, void* out);
+extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
+                                                                         unsigned int n, TPalEntry446840* out);
+void __cdecl Remap_446C30(unsigned char* p, unsigned int n, unsigned char* table);
+void __cdecl Remap4_446C60(unsigned char* p, unsigned int n, unsigned char* table);
+void __cdecl RemapRle_446CA0(unsigned char* src, int unused, unsigned char* table);
+void M_446D10();
+void __cdecl CopyBack_446D20(char* dst, char* src, int n);
+extern void* __cdecl sub_5FE7E0(void* dst, const void* src, unsigned int n);
+
+#define RGB446840(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                            | (((unsigned long)(unsigned char)(b)) << 16)))
+
+static inline unsigned char* DibBits(TBmpInfoHdr* p)
+{
+    if (p->biCompression == 3)
+        return (unsigned char*)p + p->biSize + 12;
+    return (unsigned char*)p + p->biSize + p->biClrUsed * sizeof(TRgbQuad);
+}
+
+// 0x446840 — map a locked DIB onto the palette `pal`: build an index table
+// from the DIB colours (GetNearestPaletteIndex), resize the colour table to
+// the palette's entry count (moving the bits), remap the pixels (BI_RGB 8/4,
+// RLE8, RLE4) and copy the palette in. With `remap`, colour `trans` (the
+// first pixel of the top row, or 0 with `keep0`) maps to 0 and colours that
+// map to 0 get the first non-zero index found by stepping off colour 0.
+// The GlobalReAlloc'd block is assumed not to move (the lock is dropped).
+MATCH_FUNC(0x446840)
+void __cdecl sub_446840(void* dib, int pal, int remap, int keep0)
+{
+    TBmpInfoHdr* lpbi = (TBmpInfoHdr*)dib;
+    void* hpal = (void*)pal;
+    int npal = 0;
+    unsigned char deflt = 0;
+    unsigned char trans = 0;
+    unsigned char map[256];
+    TPalEntry446840 pe;
+    if (!hpal || !lpbi)
+        return;
+    TRgbQuad* rgb = (TRgbQuad*)((char*)lpbi + lpbi->biSize);
+    GetObjectA(hpal, 4, &npal);
+    int ncolors = DibNumColors(lpbi);
+    unsigned long size = lpbi->biSizeImage;
+    if (size == 0)
+        size = ((lpbi->biBitCount * (unsigned long)lpbi->biWidth + 31) >> 3 & ~3) * lpbi->biHeight;
+    unsigned char* bits = DibBits(lpbi);
+    int i;
+    if (remap) {
+        if (keep0)
+            trans = 0;
+        else
+            trans = bits[((lpbi->biWidth + 3) & ~3) * (lpbi->biHeight - 1)];
+        int r = rgb[0].rgbRed;
+        int g = rgb[0].rgbGreen;
+        int b = rgb[0].rgbBlue;
+        deflt = 0;
+        int wrapped = 0;
+        int step = 1;
+        do {
+            r += step;
+            g += step;
+            b += step;
+            if (r > 255 || g > 255 || b > 255 || r < 0 || g < 0 || b < 0) {
+                if (wrapped)
+                    break;
+                step = -1;
+                wrapped = 1;
+                r = rgb[0].rgbRed;
+                g = rgb[0].rgbGreen;
+                b = rgb[0].rgbBlue;
+            }
+        } while (!(deflt = GetNearestPaletteIndex(hpal, RGB446840(r, g, b))));
+    }
+    for (i = 0; i < ncolors; i++) {
+        if (remap) {
+            if (i == trans)
+                map[i] = 0;
+            else {
+                map[i] = GetNearestPaletteIndex(hpal, RGB446840(rgb[i].rgbRed, rgb[i].rgbGreen, rgb[i].rgbBlue));
+                if (!map[i])
+                    map[i] = deflt;
+            }
+        } else
+            map[i] = GetNearestPaletteIndex(hpal, RGB446840(rgb[i].rgbRed, rgb[i].rgbGreen, rgb[i].rgbBlue));
+    }
+    lpbi->biClrUsed = npal;
+    if (npal > ncolors) {
+        GlobalUnlock(GlobalHandle(lpbi));
+        GlobalLock(GlobalReAlloc(GlobalHandle(lpbi), lpbi->biSize + npal * sizeof(TRgbQuad) + size, 0));
+        CopyBack_446D20((char*)DibBits(lpbi), (char*)bits, size);
+        bits = DibBits(lpbi);
+    } else if (npal < ncolors) {
+        sub_5FE7E0(DibBits(lpbi), bits, size);
+        GlobalUnlock(GlobalHandle(lpbi));
+        GlobalLock(GlobalReAlloc(GlobalHandle(lpbi), lpbi->biSize + npal * sizeof(TRgbQuad) + size, 0));
+        bits = DibBits(lpbi);
+    }
+    switch (lpbi->biCompression) {
+    case 2:
+        ((void(__cdecl*)(unsigned char*, unsigned long, unsigned char*))M_446D10)(bits, size, map);
+        break;
+    case 1:
+        RemapRle_446CA0(bits, size, map);
+        break;
+    case 0:
+        if (lpbi->biBitCount == 8)
+            Remap_446C30(bits, size, map);
+        else
+            Remap4_446C60(bits, size, map);
+        break;
+    }
+    for (i = 0; i < npal; i++) {
+        GetPaletteEntries(hpal, i, 1, &pe);
+        rgb[i].rgbRed = pe.peRed;
+        rgb[i].rgbGreen = pe.peGreen;
+        rgb[i].rgbBlue = pe.peBlue;
+        rgb[i].rgbReserved = 0;
+    }
+}
 #endif

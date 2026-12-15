@@ -79,15 +79,30 @@ public:
     short res_16;                 // +0x16 attribute (-1 none)
     char pad_18[0x1c - 0x18];
     float rate_1c;                // +0x1C work rate
-    char pad_20[0x28 - 0x20];
+    char pad_20[0x24 - 0x20];
+    float range_24;               // +0x24 work range
     char b28;                     // +0x28
-    char pad_29[0x48 - 0x29];
+    char pad_29[0x38 - 0x29];
+    int graphic_38;               // +0x38 work graphic
+    char pad_3c[0x44 - 0x3c];
+    T51FF10* sound_44;            // +0x44 work sound
     T51FF10* sound_48;            // +0x48
 };
 class T628FE4Sub {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual unsigned char State_10();  // +0x10
+    void Clear_4058C0();
+    void Prepend_405F00(void* a);
+};
+// The 0x44-byte move actions queued on +0x34 (0x4073F0 to a point,
+// 0x407460 to an object).
+class T628FE4Move {
+public:
+    T628FE4Move(T628FE4Obj* unit, float x, float y, float z, float range, int a6);  // 0x4073F0
+    T628FE4Move(T628FE4Obj* unit, T628FE4Obj* target, float range, int a4);        // 0x407460
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
 };
 class T628FE4Obj {
 public:
@@ -163,6 +178,7 @@ public:
     void Scan_54A7B0();           // claim nearby 0x252 objects
     void Take_54A8F0(T628FE4Obj* o);
     void Activate_549480(char ok);
+    void SetState_5495B0(unsigned char s);   // slot +0x5C
     int MoveTo_54A470(T628FE4Obj* o, float x, float y, float z);
     int Work_54A5A0(T628FE4Obj* o, float x, float y, float z);
     void Stop_54A720(int force);

@@ -17,11 +17,11 @@ public:
     void method_008();  // sub_42FBC0 [matched] — Source/game/C_global_66451C.cpp
     void method_009();  // sub_42FD20 [matched] — Source/game/C_global_66451C.cpp
     void method_010();  // sub_42FD60 [matched] — Source/game/C_global_66451C.cpp
-    void method_011();  // sub_4302F0 [lifted]
+    void method_011();  // sub_4302F0 [matched] — Source/game/C_global_66451C.cpp
     void method_012();  // sub_4308C0 [matched] — Source/game/C_global_66451C.cpp
     void method_013();  // sub_430A70 [matched] — Source/game/C_global_66451C.cpp
     void method_014();  // sub_430AF0 [matched] — Source/game/C_global_66451C.cpp
-    void method_015();  // sub_430B20 [lifted]
+    void method_015();  // sub_430B20 [matched] — Source/game/C_global_66451C.cpp
     void method_016();  // sub_431680 [matched] — Source/game/C_global_66451C.cpp
     void method_017();  // sub_4316A0 [matched] — Source/game/C_global_66451C.cpp
     void method_018();  // sub_431710 [matched] — Source/game/C_global_66451C.cpp

@@ -6,18 +6,13 @@ extern double g_61c590;           // |d| epsilon (1e-7f)
 static inline void CopyV(Vector3* d, Vector3 s) { *d = s; }
 
 // 0x489C60 — p advanced along dir by (+0x6C + +0x78 * dt) * dt.
-// WIP: only the fmul is scheduled early (orig loads dir and &tmp before the
-// fmul by dt; ours right after the 0x489EE0 call). Tried inline/assignment
-// expression forms, double temp (pushes via fstp [esp]), dt reuse.
-// W4-03: `dt *= MultiplyAdd(...)` then `dt * *dir` gives the orig arg passing
-// (fstp into dt's home, push) but the fmul still lands right after the call.
-// W5-04: sched.sh: the fmul (p94) outranks `mov ecx,dir` (p90)/`lea` (p70) after the call;
-// double m local, inline Step/Mul helpers, Vector3 temp for s * *dir: no change (6 lines).
-WIP_FUNC(0x489C60)
+// The separate `s *= dt` statement puts the fmul right after the call.
+MATCH_FUNC(0x489C60)
 Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
 {
     Vector3 r;
-    float s = (float)(MultiplyAdd_489EE0(speed_6c, accel_78, dt, (int)p) * dt);
+    float s = (float)MultiplyAdd_489EE0(speed_6c, accel_78, dt, (int)p);
+    s *= dt;
     r = *p + s * *dir;
     return r;
 }
@@ -51,11 +46,10 @@ float C_cluster_489C60::Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clam
 
 // 0x489DD0 — 0 when a3 is no farther from a2 than a1 (flat distance);
 // 2 when a1 is nearer a2 than a3 or a3 is within 0.1 of a2; else 1.
-// WIP: only B's z*z differs (original fld B.z; fld st(0); fmulp, ours
-// fld/fmul mem as for A). Tried term orders, (float)/double sqrt, dB local,
-// cached bz, inline FlatR/FlatV helpers, early-return shape, permute --climb 5.
-// W5-04: Sq() inline (float/double), (float) casts, double/float bx local, z*z first: no change.
-WIP_FUNC(0x489DD0)
+// B's `fld z; fld st(0); fmulp` square comes from two calls of the inline
+// accessor Z489DD0 (docs/matching.md, x87 squares).
+static inline float Z489DD0(const Vector3& v) { return v.z; }
+MATCH_FUNC(0x489DD0)
 int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused)
 {
     Vector3 A, B, C;
@@ -65,7 +59,7 @@ int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unu
     float dA = (float)sqrt(A.x * A.x + A.z * A.z);
     float dC = C.Magnitude();
     if (dC > dA) {
-        if (dA < (float)sqrt(B.x * B.x + B.z * B.z) || dC < 0.1f)
+        if (dA < (float)sqrt(Z489DD0(B) * Z489DD0(B) + B.x * B.x) || dC < 0.1f)
             return 2;
         return 1;
     }

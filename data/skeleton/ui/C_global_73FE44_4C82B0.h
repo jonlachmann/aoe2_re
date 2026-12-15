@@ -7,6 +7,6 @@
 class C_global_73FE44 {
 public:
     void method_000();  // sub_4C82B0 [matched] — Source/ui/C_vt6239A8.cpp
-    void method_001();  // sub_4C8EF0 [lifted]
+    void method_001();  // sub_4C8EF0 [matched] — Source/ui/C_vt6239A8.cpp
     void method_002();  // sub_4C94B0 [wip] — Source/ui/C_vt6239A8.cpp
 };

@@ -6,6 +6,6 @@
 
 class C_cluster_455930 {
 public:
-    void method_000();  // sub_455930 [lifted]
+    void method_000();  // sub_455930 [wip] — Source/gfx/C_TribeTechHelpScreen.cpp
     void method_001();  // sub_456840 [wip] — Source/gfx/C_TribeTechHelpScreen.cpp
 };

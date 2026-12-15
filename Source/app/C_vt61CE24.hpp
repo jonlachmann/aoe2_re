@@ -560,6 +560,7 @@ public:
     unsigned char Base_48D490();  // base update (0x48D490)
     void Goto_492350(int x0, int y0, int x1, int y1);  // 0x492350
     char Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY);  // 0x4923D0
+    int Avoid_4915B0(Vector3*);   // 0x4915B0 push a position out of the scanned units
     char CanReach_4926B0(int x, int y);  // 0x4926B0
     void Post_48D550();           // 0x48D550
     float SetLocation_529E50(float x, float y, float z);  // base-class method (C_vt627094)

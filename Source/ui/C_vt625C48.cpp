@@ -226,3 +226,123 @@ void C_vt625C48::Fill_5002D0()
     }
 }
 #endif
+
+// 0x500410 — notify handler (slot +0xC4): the delete confirmation ("Cancel
+// Dialog", code 0 deletes the selected .mgs), delete button, list click,
+// save (button, edit-box enter, list double click: refuse an empty name, ask
+// before overwriting an existing file, else issue the multiplayer save
+// 0x432A60 and return to the game), cancel, the OK/yes-no message boxes;
+// else the panel_ez handler.
+#ifndef MATCHED_NATIVE
+class T500410Who { public: char* Get_4A2060(); };
+class T500410Edit { public: void Get_4B4400(char* buf, int len); void Set_4B3160(char* t); };
+class T500410Log { public: void M_4378C0(); };   // 0x4378C0 (empty) on g_664520
+extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
+extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                                 // fclose
+typedef int (__cdecl *Sprintf2_500410)(char* dst, const char* fmt, char* a, char* b);
+typedef int (__cdecl *Sprintf1_500410)(char* dst, const char* fmt, char* a);
+#define WHO500410 ((T500410Who*)who)
+#define EDIT500410 ((T500410Edit*)name_edit_7e8)
+MATCH_FUNC(0x500410)
+int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
+{
+    char buf[260];
+    char msg[556];
+    if (who)
+    {
+        if (WHO500410->Get_4A2060() && !strcmp(WHO500410->Get_4A2060(), "Cancel Dialog"))
+        {
+            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+            if (!code)
+            {
+                if (g_6645c4->GetB44_421730())
+                    ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", "c:\\", (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
+                else
+                {
+                    char* dir = (char*)g_6645c4->field_24 + 0xc3f;
+                    ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", dir, (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
+                }
+                sub_5FCC68(buf);
+                game_list_7ec->RemoveLine_4BD310(game_list_7ec->GetSelection_4BD3E0());
+                EDIT500410->Set_4B3160((char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
+                if (*(char*)game_list_7ec->GetCurLineValueThunk_4BCE80() == 0)
+                    delete_btn_7fc->SetDisabled_4AF980(1);
+            }
+            return 1;
+        }
+        if (who == (C_vt621F6C*)delete_btn_7fc && code == 1 && *(char*)game_list_7ec->GetCurLineValueThunk_4BCE80())
+        {
+            Hook_4A2140(0x24ca, buf, 0x100);
+            ((Sprintf1_500410)sub_5FCE14)(msg, buf, (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
+            YesNoBox_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
+        }
+        if (who == (C_vt621F6C*)game_list_7ec && code == 1)
+        {
+            EDIT500410->Set_4B3160((char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
+            return code;
+        }
+        if ((who == (C_vt621F6C*)save_btn_7f4 && code == 1) || (who == name_edit_7e8 && code == 0) ||
+            (who == (C_vt621F6C*)game_list_7ec && code == 3))
+        {
+            char* nm = name_904;
+            EDIT500410->Get_4B4400(nm, 0x104);
+            if (strlen(nm) == 0)
+            {
+                MessageBoxId_4A5CE0(0x24c6, 0, 0x1c2, 0x64, 1);
+                return 1;
+            }
+            ((Sprintf1_500410)sub_5FCE14)(file_800, "%s.mgs", nm);
+            if (g_6645c4->GetB44_421730())
+                ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", "c:\\", file_800);
+            else
+                ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, file_800);
+            void* f = sub_5FCE01(buf, "rb");
+            if (!f)
+            {
+                g_664520->IssueSave_432A60(file_800, save_arg_a0c);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+            }
+            else
+            {
+                sub_5FCD00(f);
+                YesNoBoxId_4A5E50(0x24c8, 0, 0x1c2, 0x64);
+            }
+            return 1;
+        }
+        if ((who == (C_vt621F6C*)cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
+        {
+            if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+            ((T500410Log*)g_664520)->M_4378C0();
+            return 1;
+        }
+        if (WHO500410->Get_4A2060() && !strcmp(WHO500410->Get_4A2060(), "OKDialog"))
+        {
+            g_66EA48.DestroyPanel_49F960("OKDialog");
+            SetCurrChild_4A1DD0(name_edit_7e8);
+            return 1;
+        }
+        if (WHO500410->Get_4A2060() && !strcmp(WHO500410->Get_4A2060(), "YesNoDialog"))
+        {
+            if (!code)
+            {
+                g_66EA48.DestroyPanel_49F960("YesNoDialog");
+                g_664520->IssueSave_432A60(file_800, save_arg_a0c);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+                return 1;
+            }
+            g_66EA48.DestroyPanel_49F960("YesNoDialog");
+            SetCurrChild_4A1DD0(name_edit_7e8);
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+}
+#undef WHO500410
+#undef EDIT500410
+#endif

@@ -877,3 +877,57 @@ Pragmas
 - Float zeros as immediates instead of the int-zero register: construct the zeroing struct before `int n = 0` (0x46D500).
 - `{ unsigned* f = &flags; *f &= ~m; }` keeps the flags load late, after an x87 sequence (0x46E2D0, 0x46FE80).
 - Open: `Z(v)*Z(v)` does not reproduce `fld st0; fmulp` in 0x46DEF0/0x4701F0; the scheduler hoists x*x, so the 0x5EAF70 fix is context-dependent.
+
+## Lessons from wave 7 (2026-12-15)
+
+Symbol-counter lever, measured: about 70 near-miss WIPs were scanned with 0..63 dummy enumerators
+across all 10 ranges. Only 0x501120 responded (pure spill-reload order; SymPad_501120, match window
+16..42). Register-role, SIB-order, frame-slot and block-layout misses are NOT counter-sensitive, so
+scan once (cheap) and move on. SymPad-protected functions so far: 0x556D50 (sim/C_cluster_456360.cpp),
+0x501120 (ui/C_vt625DA4.cpp); re-check their TUs after header changes they include.
+
+Open family worth a dedicated C2 study: the SIB base/index order miss (0x4C0AE0, 0x49B4D0, 0x4C2050,
+0x4C2210, 0x416610, 0x414D30, 0x41C330, 0x55AE40, 0x55B520, 0x582D30, 0x5EC1F0, 0x5A9C40): source
+spelling, scope, pads and permute do not move it.
+
+- A return arm that duplicates the shared final call: rewrite as `if (a1 == 1) {...} else {...}` with one shared tail; VC6 jumps the arm past the later test (known x = -1) and copies the short tail back, reproducing save/restore placement (0x459E20).
+- `f(a, b, c ? p : 0)` gives sbb/and; `push p; jmp / push 0` before shared pushes comes from `if (c) f(..., p); else f(..., 0);` (0x4598F0).
+- A fld-constant / fild-int join before a shared fadd comes from a ternary inside the expression, not a float local (0x455930).
+- The SymPad scan (0..64 dummy enumerators above the function, ~65 compiles) is cheap; in W7-2 it showed 13 register-role WIPs are NOT counter-sensitive: use it to rule the lever in or out quickly.
+- An RMS handler keeping 1 in ebx and ending every exit with `mov al,bl` = single-exit source (`if {} else if (...) log(); else switch {... break;}` ending in `return ok;`); the log calls cross-jump to one (0x4C8EF0, 0x4C8B20).
+- `rep stosd` with `mov ecx,N` before `lea edi` = memset intrinsic (a plain loop puts lea edi first); it also flips register allocation (0x4AA600). A 0xff fill gives `or eax,-1`.
+- `push ebx / jmp / push eax` before one shared call = two calls (one per arm), not a ?: argument (0x4A9FD0).
+- Element pointers typed through a struct plus direct `b->p[k].f` (no element local) fix lea vs mov+add (0x4C0AE0).
+- OPEN: the SIB base/IV order family (0x4C0AE0, 0x49B4D0, 0x4C2050, 0x4C2210, 0x416610, 0x414D30, 0x41C330, 0x582D30, ...) resists spelling, scope, pads and permute; needs a dedicated C2 investigation (gta2 opdump "older temp first").
+- x87 squares, the general fix: `x*x + (Z(v)*Z(v))`: the parentheses add a no-op node to the scheduler window, giving `fld z; fld st0; fmulp` ahead of x*x (closed 0x46DEF0/0x4701F0, which wave 6 left open; 0x489DD0 too).
+- A late fmul after a call: a separate `s *= dt;` statement keeps the fmul right after the call (0x489C60).
+- Frames >0x80 with swapped slots: `c2.py raw slotlog` plus a K&R quicksort simulation with key refs*1000/size reproduces our layout exactly and tells which refs or creation-order change the original needs (0x4915B0).
+- A block-scoped `{ int z = 0; f(&z); }` lets z reuse a dead param home; at function scope it takes its own slot (0x46C980).
+- `near`/`far` are keywords in VC6.
+- Check the callee's `ret N` against the argument count even in MATCH callers: a push that looks like a virtual call's arg can be the callee's last arg (0x55F9B0 calling 0x55FA40 with 14 args, not 13; a real arity bug in a matched body).
+- Dead-param-home reuse can be absent in the original for no visible reason (0x565E30): neither moving declarations nor block scoping changes it.
+- VC6 moves the block of `if (a || b) { ...; return 0; }` to the end of the function; `if (a) goto L; if (b) { L: ...; fail: return 0; }` keeps it inline, and earlier failing tests can `goto fail` into its epilogue (0x520FB0, 0x521DC0, 0x521F30).
+- A parenthesised float call result `f = (p->V());` adds a no-op scheduler node that delays a dependent fmul past integer loads (0x534E10); the same trick as `x*x + (Z*Z)`.
+- `push reg | push 0` in two arms before a shared call = one call per arm assigned to a local (VC6 cross-jumps them); a ternary argument gives lea/xor (0x518730).
+- An original keeping strength-reduced cursors in dead param homes: write indexed stores (`a[count]`), not explicit cursor pointers (0x520FB0).
+- A ctor's store order can need body statements instead of the mem-init list, then a brute force of the statement order (0x51E060).
+- SymPad lever, wave-7 result: ~50 near-miss WIPs scanned over 64 offsets in 4 ranges, none counter-sensitive (incl. 0x52CD90's xor tie). The counter matters for specific equal-priority spill-reload orders like 0x556D50, not for general register-role misses.
+- Address-taken read locals that the original keeps in dead argument homes need block scope inside each version `if`; two reads using two different homes are two separate locals (0x5CA230).
+- A 9-byte flags reset as `mov eax,0x1010101` with folded `[esi+off]` stores is a plain byte loop, not memset (memset gives lea ecx) (0x5CA230).
+- An empty class allocated with `new` gives a 1-byte allocation (0x5CA230).
+- Storing through a pointer local pulls a store the original schedules early ahead of a block clear (0x5E28B0).
+- Calling an inline search helper (loop with `return i`) in one switch case stopped VC6 holding 0 in a register for the whole function; an open-coded search with `goto found` restored it (0x4284B0).
+- `(float)u / dt > 0.4f` with unsigned values gives fild qword + fidiv dword + fcomp dword (0x42B3F0).
+- A ternary sprintf argument vs an if/else with one call per arm can reorder the frame slots of several char buffers (0x4302F0).
+- Raw byte pushes masked in the callee = `unsigned char` params, not int (0x438550; a signature fix in a MATCH body).
+- A vtable load hoisted above a member store: store through a pointer local (`int* st = &g->stamp_e0; *st = g_669554;`) (0x43C9B0).
+- Frame-slot swaps between this and a loop counter: give each loop its own counter (0x43C9B0); conversely, reusing the outer counter for a later loop fixed slot sharing (0x43F460).
+- A byte local shared by two loops reproduces store / reload / `and 0xff` compare (0x445AC0).
+- A not-found result held in a callee-saved register (`xor ebp,ebp ... mov eax,ebp`) = `res = &arr[i]; break; ... return res;` (VC6 tail-duplicates the return) with the bound read straight from the member (`i < count_0`); a cached `int n = count` folds res into eax (0x595380/5953D0/595420/595470).
+- An early-return guard (`if (v < 1 || v > 5) return 0;`) gives a separate epilogue and shrink-wrapped pushes; a wrapping if gives entry pushes (0x593BD0).
+- An else-arm success block placed out of line after the next jump = `if (!fits) x = 0; else { ...; goto L; }` (0x59A3D0).
+- Fresh zero registers for small 5-dword clears in a ctor come from a plain loop, not five unrolled stores (0x59C600).
+- A param that indexes a 0x28-byte record by value may really be a struct passed by value (0x59A080: S59A0Rect).
+- Notify handlers with a YesNo dialog: write the `code == 0` (yes) arm first, then the else tail; this stops VC6 cross-jumping identical save tails (0x500410; 0x5054C0 257 -> 173).
+- A spilled pointer IV next to a counter is `&arr[i]` that VC6 strength-reduced, not an explicit `p++` (0x503350, 0x5038A0).
+- An original frame 4 bytes larger can be an unused array slot (`ring[7]` with 6 entries passed).

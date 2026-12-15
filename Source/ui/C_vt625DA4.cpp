@@ -216,6 +216,156 @@ C_vt625DA4* C_vt625DA4::D_501100(int flags)
     return this;
 }
 
+// 0x501120 — "Custom Multimedia Screen" ctor: like 0x500940 but for a named
+// sequence (<name>.mm / <name>.slp, background <name>.slp, blend table
+// <name>.bln, each tried under the install media dir, then the CD); a null
+// name leaves the screen unset.
+#ifndef MATCHED_NATIVE
+class C_vt625DA4_501120 : public B500940 {   // local view kept: one EH ctor view per ctor
+public:
+    virtual void vslot_00(int a1);
+    C_vt625DA4_501120(char* name);
+    void Reset_5018A0();
+    int Load_502CB0();
+    char name_7e8[0x8ec - 0x7e8]; // +0x7E8 sequence file
+    char name_8ec[0xafc - 0x8ec]; // +0x8EC shape file
+    int field_afc;                // +0xAFC
+    char pad_b00[0xb0c - 0xb00];
+    int field_b0c;                // +0xB0C
+    int field_b10;                // +0xB10
+    char pad_b14[0xb28 - 0xb14];
+    T51E7F0Entry* field_b28;      // +0xB28
+    char pad_b2c[0xb70 - 0xb2c];
+    int field_b70;                // +0xB70
+    int field_b74;                // +0xB74
+    TDrawArea* field_b78;         // +0xB78
+    TDrawArea* field_b7c;         // +0xB7C
+    TDrawArea* field_b80;         // +0xB80
+};
+typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
+// C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
+// counter"): 29 enumerators put this body in the middle of its 16..42 match
+// window (otherwise the cd/name spill reloads after the CD strcpy swap).
+enum SymPad_501120 {
+    kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3,
+    kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7,
+    kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11,
+    kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15,
+    kSymPad501120_16, kSymPad501120_17, kSymPad501120_18, kSymPad501120_19,
+    kSymPad501120_20, kSymPad501120_21, kSymPad501120_22, kSymPad501120_23,
+    kSymPad501120_24, kSymPad501120_25, kSymPad501120_26, kSymPad501120_27,
+    kSymPad501120_28
+};
+MATCH_FUNC(0x501120)
+C_vt625DA4_501120::C_vt625DA4_501120(char* name)
+    : B500940("Custom Multimedia Screen")
+{
+    char path[260];
+    char blend[260];
+    char cdblend[260];
+    if (!name)
+        return;
+    Reset_5018A0();
+    field_b70 = 0x1f4;
+    field_b74 = 2;
+    field_afc = 1;
+    sub_619980(0, 0);
+    ((SpS_501120)sub_5FCE14)(name_7e8, "%s.mm", name);
+    ((SpS_501120)sub_5FCE14)(name_8ec, "%s.slp", name);
+    ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name_7e8);
+    int fd1 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+    if (fd1 != -1)
+        strcpy(name_7e8, path);
+    ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name_8ec);
+    int fd2 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+    if (fd2 != -1)
+        strcpy(name_8ec, path);
+    if (fd1 == -1 || fd2 == -1) {
+        char* cd = CD_500940();
+        if (cd) {
+            ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s", cd, name_7e8);
+            fd1 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+            if (fd1 != -1)
+                strcpy(name_7e8, path);
+            ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s", cd, name_8ec);
+            fd2 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+            if (fd2 != -1)
+                strcpy(name_8ec, path);
+        }
+    }
+    if (fd1 == -1 || fd2 == -1)
+        return;
+    sub_5FDA2B(fd1);
+    sub_5FDA2B(fd2);
+    ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s.slp", CFG_500940, name);
+    int fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+    if (fd == -1) {
+        char* cd = CD_500940();
+        if (cd) {
+            ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s.slp", cd, name);
+            fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+            if (fd != -1) {
+                sub_5FDA2B(fd);
+                ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s", cd, name);
+            }
+        }
+    } else {
+        sub_5FDA2B(fd);
+        ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name);
+    }
+    int dd = g_6645c4->drawArea_6C;
+    if (!M_4B9B60(dd, path, -1, 1)) {
+        field_dc = 1;
+        return;
+    }
+    ((SpS_501120)sub_5FCE14)(blend, "campaign\\media\\%s.bln", name);
+    fd = ((Open_500940)sub_5FDCD4)(blend, 0, 0x100);
+    if (fd != -1)
+        sub_5FDA2B(fd);
+    else {
+        char* cd = CD_500940();
+        if (cd) {
+            ((SpSS_500940)sub_5FCE14)(cdblend, "%sgame\\campaign\\media\\%s.bln", cd, name);
+            fd = ((Open_500940)sub_5FDCD4)(cdblend, 0, 0x100);
+            if (fd != -1) {
+                sub_5FDA2B(fd);
+                strcpy(blend, cdblend);
+            }
+        }
+    }
+    field_20->LoadTables_462110(blend);
+    if (!Load_502CB0()) {
+        field_dc = 1;
+        return;
+    }
+    field_b28 = new T51E7F0Entry(name_8ec, -1);
+    if (!field_b28)
+        return;
+    SetF8_4A3410(0x320, 0x258);
+    if (field_b70 > 1) {
+        field_b78 = new TDrawArea("scr_mm-bb", 1);
+        if (!field_b78)
+            return;
+        field_b78->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        if (field_208 && field_b78->Lock_45FD90(0, 1)) {
+            field_208->Draw_51EFF0(field_b78, 0, 0, 0, 0);
+            field_b78->Unlock_45FE10(0);
+        }
+        field_b7c = new TDrawArea("scr_mm-pb", 1);
+        if (!field_b7c)
+            return;
+        field_b7c->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        field_b78->Blt_460880(field_b7c, 0, 0, 0, 1);
+        field_b80 = new TDrawArea("scr_mm-pb", 1);
+        if (!field_b80)
+            return;
+        field_b80->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+    }
+    field_b0c = 1;
+    field_afc = 0;
+}
+#endif
+
 MATCH_FUNC(0x501950)
 int S50GetBulk::Get_501950()
 {
@@ -1018,6 +1168,177 @@ int C_vt625DA4::Load_502CB0()
     if (data)
         sub_5F90B0(data);
     return 1;
+}
+#pragma function(memset)
+
+// 0x502E00 — parse the sequence text: whitespace-separated fields per line
+// (id, TEXT/PICT/SND/WND/MULT, x, y, w, h, start, length, frame, "text",
+// r, g, b[, end]); a line starting with a letter is a comment. Each complete
+// line is clipped to 800x600, shortened by the fade time for text/picture
+// entries, given the screen's colour when black, and appended (0x5027B0).
+extern "C" int __cdecl sub_5FD0F0(int c);                   // isalnum
+extern "C" int __cdecl sub_5FD072(int c);                   // isalpha
+extern int __cdecl sub_5FF460(char* a1, char* a2);          // _stricmp
+#pragma intrinsic(memset)
+MATCH_FUNC(0x502E00)
+int C_vt625DA4::Parse_502E00(char* data, int size)
+{
+    T501B10Data d;
+    char tok[512];
+    char text[512];
+    unsigned char r, g;
+    int state;
+    int nl;
+    int have;
+    int len;
+    int i;
+    nl = 1;
+    state = 1;
+    have = 0;
+    memset(tok, 0, 256);
+    len = 0;
+    i = 0;
+    d.id_00 = 0;
+    d.kind_04 = 0;
+    d.state_08 = 0;
+    d.x_0c = 0;
+    d.y_10 = 0;
+    d.pad_14[0] = 0;
+    d.pad_14[1] = 0;
+    d.start_1c = 0;
+    d.len_20 = 0;
+    d.frame_24 = 0;
+    d.name_28 = 0;
+    d.pad_2c = 0;
+    d.sound_30 = 0;
+    d.fade_34 = 0;
+    d.time_38 = 0;
+    r = 0;
+    g = 0;
+    for (; i <= size; i++) {
+        if (data[i] == ' ' || data[i] == '\t' || data[i] == '\n') {
+            if (data[i] == '\n') {
+                if (nl) {
+                    nl = 1;
+                    have = 0;
+                } else {
+                    have = 1;
+                    nl = have;
+                }
+            } else
+                nl = 0;
+            tok[len] = 0;
+            if (!have)
+                continue;
+            switch (state) {
+            case 0:
+                if (nl)
+                    state = 0;
+                break;
+            case 1:
+                d.id_00 = sub_5FD067(tok);
+                break;
+            case 2:
+                if (!sub_5FF460(tok, "TEXT"))
+                    d.kind_04 = 0;
+                else if (!sub_5FF460(tok, "PICT"))
+                    d.kind_04 = 1;
+                else if (!sub_5FF460(tok, "SND"))
+                    d.kind_04 = 2;
+                else if (!sub_5FF460(tok, "WND"))
+                    d.kind_04 = 3;
+                else if (!sub_5FF460(tok, "MULT"))
+                    d.kind_04 = 4;
+                break;
+            case 3:
+                d.x_0c = sub_5FD067(tok);
+                break;
+            case 4:
+                d.y_10 = sub_5FD067(tok);
+                break;
+            case 5:
+                d.pad_14[0] = sub_5FD067(tok);
+                break;
+            case 6:
+                d.pad_14[1] = sub_5FD067(tok);
+                break;
+            case 7:
+                d.start_1c = sub_5FD067(tok);
+                break;
+            case 8:
+                d.len_20 = sub_5FD067(tok);
+                break;
+            case 9:
+                d.frame_24 = sub_5FD067(tok);
+                break;
+            case 10:
+                if (d.kind_04 == 0 || d.kind_04 == 2 || d.kind_04 == 4)
+                    d.name_28 = text;
+                else
+                    d.name_28 = 0;
+                break;
+            case 11:
+                r = (unsigned char)sub_5FD067(tok);
+                break;
+            case 12:
+                g = (unsigned char)sub_5FD067(tok);
+                break;
+            case 13:
+                d.pad_2c = (r | ((unsigned short)g << 8)) | ((unsigned)(unsigned char)sub_5FD067(tok) << 16);
+                if (!nl)
+                    break;
+            case 14:
+                d.state_08 = 0;
+                if (d.x_0c + d.pad_14[0] - 1 > 800)
+                    d.pad_14[0] = 800 - d.x_0c;
+                if (d.y_10 + d.pad_14[1] - 1 > 600)
+                    d.pad_14[1] = 600 - d.y_10;
+                if (fade_mode_b70 > 1 && (d.kind_04 == 0 || d.kind_04 == 1))
+                    d.len_20 += -100 - fade_mode_b70;
+                if (!d.pad_2c)
+                    d.pad_2c = btn_color0_330;
+                ((T5027B0*)this)->Add_5027B0(&d);
+                if (nl)
+                    state = 0;
+                break;
+            }
+            state++;
+            have = 0;
+            len = 0;
+            continue;
+        }
+        if (data[i] == '"') {
+            len = 0;
+            while (i < size) {
+                text[len++] = data[++i];
+                if (data[i] == '\n' || data[i] == '"') {
+                    text[--len] = 0;
+                    break;
+                }
+            }
+            if (data[i] == '"' && state == 10) {
+                have = 1;
+                continue;
+            }
+        }
+        if (!sub_5FD0F0(data[i]))
+            continue;
+        switch (state) {
+        case 1:
+            if (sub_5FD072(data[i])) {
+                state = 0;
+                break;
+            }
+        case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
+        case 11: case 12: case 13:
+            have = 1;
+            tok[len++] = data[i];
+            break;
+        case 10:
+            break;
+        }
+    }
+    return 0;
 }
 #pragma function(memset)
 

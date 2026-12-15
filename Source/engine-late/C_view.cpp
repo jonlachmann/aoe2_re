@@ -3868,6 +3868,8 @@ int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, i
 // VC6 here assigns them in the reverse order (index at [esp+0x18]).
 // Declaration order, function-scope outs, do/while; Scripts/permute.py: no change.
 // W4-15: function-scope `int i` + outs, dy/dx zeroing order: no change.
+// W7-9: all 24 declaration orders of dx/dy/w/h at block and function scope:
+// always 12 lines; SymPad scan (0..63): no change.
 WIP_FUNC(0x5DA460)
 ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
                                 ViewPoint* pt, int a4, short* out_x, short* out_y,

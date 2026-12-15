@@ -1102,6 +1102,155 @@ void C_vt620A64::ClearStance_46C950()
     M_46AED0(1, active_stance_F8);
 }
 
+#ifndef MATCHED_NATIVE
+// 0x46C980 — pick the formation type (stance if given, else the active
+// stance, else the current type when pending, else 2/1 from the distance to
+// the end of the current path against the player's near/far ranges; 0 when
+// all members are movable) and rebuild the layout (+0xF0, previous kept in
+// +0xEC) when the type changes or a stance is forced.
+struct TUGPath46C980 {
+    char pad_00[0xc];
+    int count_0c;                 // +0x0C
+    char pad_10[4];
+    Vector3* pts_14;              // +0x14
+};
+struct TUGA8_46C980 {
+    char pad_00[0x10];
+    TUGPath46C980* path_10;       // +0x10
+    int M_4A69F0();
+};
+static inline float Z46C980(const Vector3& v) { return v.z; }
+struct TUGPlayer46C980 { char pad_00[0x2c]; int near_2c; int far_30; };
+extern Vector3 g_66f630;
+extern unsigned int g_620960;
+// WIP: VC6 hoists and CSEs the 2D distance sqrt(z*z + x*x) above the ft
+// test; the original recomputes it in each of the three tests (ft read first,
+// `test cl,ah` reuses ft == 1). Also type is in edi (original ebx) and the
+// world pointer in ebx (original edi). Tried: Z() accessor (gives the fld
+// st(0) square), inline Len helpers (const&, by value, member), separate ifs
+// with goto, (float) casts. Block-scoped z fixes the frame (stance home).
+WIP_FUNC(0x46C980)
+void C_vt620A64::M_46C980(int stance)
+{
+    if (count_D0 <= 0)
+        return;
+    if (!form_F0) {
+        C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+        form_F0 = mem ? mem->Init_465B10() : 0;
+        if (!form_F0)
+            return;
+    }
+    int type = 2;
+    if (stance != -1) {
+        type = stance;
+    } else if (active_stance_F8 != -1 && active_stance_F8 != 0) {
+        type = active_stance_F8;
+    } else if (pending_F4 == 1) {
+        type = form_F0->type_00;
+        if (type == 6)
+            type = 2;
+    } else {
+        TUGPath46C980* path = (TUGPath46C980*)World()->FindPath_5EACB0(((TUGA8_46C980*)orders_A8)->M_4A69F0());
+        if (path || (path = ((TUGA8_46C980*)orders_A8)->path_10) != 0) {
+            Vector3* end = path->count_0c >= 2 ? &path->pts_14[path->count_0c - 1] : &g_66f630;
+            Vector3 d;
+            d = *end - *(Vector3*)pos_04;
+            TUGPlayer46C980* pl = (TUGPlayer46C980*)World()->players_4c[player_C8];
+            float farR = (float)pl->far_30;
+            float nearR = (float)pl->near_2c;
+            if (target_34C != -1)
+                farR = target_radius_364 + range_360 + farR;
+            if (PathDone_488800() != 1 || M_46E890() != 0) {
+                type = 1;
+            } else {
+                int ft = form_F0->type_00;
+                if (ft == 1 && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) < farR)
+                    type = 2;
+                else if (ft != 1 && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) < nearR)
+                    type = 2;
+                else if (sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) > nearR && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) > farR)
+                    type = 1;
+            }
+        }
+        if ((g_620960 & flags_FC) > 0 && type != 6)
+            type = 2;
+        if (AllMovable_46C130() == 1)
+            type = 0;
+        else if (type == 6 && target_34C == -1)
+            type = 2;
+    }
+    if (form_F0->type_00 != type || stance != -1) {
+        C_cluster_465B10* f = form_EC;
+        if (f) {
+            f->Clear_465B50();
+            sub_5F90B0(f);
+        }
+        form_EC = form_F0;
+        C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+        form_F0 = mem ? mem->Init_465B10() : 0;
+        if (!form_F0) {
+            f = form_EC;
+            if (f) {
+                f->Clear_465B50();
+                sub_5F90B0(f);
+            }
+            form_EC = 0;
+            return;
+        }
+    }
+    switch (type) {
+    case 0:
+        if (form_F0->type_00 != 0 || form_F0->count_04 != count_D0)
+            form_F0->Build_4668F0((TFormGroup*)this);
+        break;
+    case 1:
+        if (form_F0->type_00 != 1 || form_F0->count_04 != count_D0) {
+            form_F0->Line_465BE0((TFormGroup*)this, 2, -1, (int*)form_EC, 0, 0);
+            return;
+        }
+        break;
+    case 2:
+        if (form_F0->type_00 != 2 || form_F0->count_04 != count_D0) {
+            form_F0->Line_465BE0((TFormGroup*)this, -1, 2, (int*)form_EC, 0, 0);
+            return;
+        }
+        break;
+    case 5:
+        if (form_F0->type_00 != 5 || form_F0->count_04 != count_D0)
+            form_F0->Loose_466B00((TFormGroup*)this);
+        break;
+    case 4:
+        if (form_F0->type_00 != 4 || form_F0->count_04 != count_D0) {
+            form_F0->Box_466430((TFormGroup*)this);
+            return;
+        }
+        break;
+    case 3:
+        if (form_F0->type_00 != 3 || form_F0->count_04 != count_D0) {
+            form_F0->Build_466D00((TFormGroup*)this, form_EC);
+            return;
+        }
+        break;
+    case 7:
+        if (form_F0->type_00 != 7 || form_F0->count_04 != count_D0) {
+            form_F0->Line_465BE0((TFormGroup*)this, -1, 2, (int*)form_EC, 1, 0);
+            return;
+        }
+        break;
+    case 8:
+        if (form_F0->type_00 != 8 || form_F0->count_04 != count_D0) {
+            form_F0->Line_465BE0((TFormGroup*)this, -1, 2, (int*)form_EC, 0, 1);
+            return;
+        }
+        break;
+    }
+    {
+        int z = 0;
+        form_F0->Layout_4678E0((TFormGroup*)this, &z, 0);
+    }
+}
+#endif
+
 // 0x46CDF0 — formation type of the current layout (+0xF0), -1 without one.
 MATCH_FUNC(0x46CDF0)
 int C_vt620A64::FormType_46CDF0()
@@ -1390,12 +1539,10 @@ struct TUGGoal46DEF0 {
 };
 static inline float Dist46DEF0(TUGPath46DEF0* p) { return p->dist_18; }
 static inline float Z46DEF0(const Vector3& v) { return v.z; }
-// WIP: only the goal-distance square differs: the original squares z first
-// (fld z; fld st0; fmulp; fld x; fmul x); ours loads z, then the x87 scheduler
-// hoists x*x above z*z (fld st1; fmul st2; fstp st1 later). `d.x*d.x + d.z*Z(d)`
-// gives the right order with `fmul [z]`. Tried Z()/X() accessors in both
-// orders, Sq(), a LenXZ inline, float/double locals.
-WIP_FUNC(0x46DEF0)
+// The goal-distance square: Z(d)*Z(d) gives `fld z; fld st0; fmulp`, and the
+// parentheses around it (a no-op node in the x87 scheduler window) keep z*z
+// ahead of x*x.
+MATCH_FUNC(0x46DEF0)
 int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
 {
     field_350 = -1;
@@ -1427,7 +1574,7 @@ int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
         p->flags_20 |= g_620958[0];
         Vector3 d;
         d = *(Vector3*)pos_04 - *(Vector3*)&goal;
-        if ((float)sqrt(d.x * d.x + Z46DEF0(d) * Z46DEF0(d)) < 5.0f)
+        if ((float)sqrt(d.x * d.x + (Z46DEF0(d) * Z46DEF0(d))) < 5.0f)
             p->flags_20 &= ~g_620958[1];
         else {
             unsigned int* f = &p->flags_20; *f |= g_620958[1];
@@ -1748,6 +1895,89 @@ struct TUGNodeNew_46FC10 {
 extern float g_6611fc;
 extern int g_669554;
 void __cdecl sub_4BE980(int fd, char* buf, int n);
+// 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
+// newest version). The responder list is guarded by the +0xE8 count, as in
+// the original.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+MATCH_FUNC(0x46E8B0)
+void C_vt620A64::Save_46E8B0(int fd)
+{
+    ((C_cluster_489C60*)this)->Save_48A110(fd);
+    sub_4BEBD0(fd, &id_C4, 4);
+    sub_4BEBD0(fd, &player_C8, 4);
+    sub_4BEBD0(fd, &stance_CC, 4);
+    sub_4BEBD0(fd, &count_D0, 4);
+    for (int i = 0; i < count_D0; i++) {
+        sub_4BEBD0(fd, &ids_D8[i], 4);
+        sub_4BEBD0(fd, &recs_DC[i].id_00, 4);
+        sub_4BEBD0(fd, &recs_DC[i].field_04, 4);
+        sub_4BEBD0(fd, &recs_DC[i].field_08, 4);
+        sub_4BEBD0(fd, &recs_DC[i].a_0c, 12);
+        sub_4BEBD0(fd, &recs_DC[i].b_18.x, 4);
+        sub_4BEBD0(fd, &recs_DC[i].b_18.y, 4);
+        sub_4BEBD0(fd, &recs_DC[i].b_18.z, 4);
+        sub_4BEBD0(fd, &recs_DC[i].c_24, 12);
+        sub_4BEBD0(fd, &vals_3A0[i], 4);
+    }
+    int flag;
+    if (!form_EC) {
+        flag = 0;
+        sub_4BEBD0(fd, &flag, 4);
+    } else {
+        flag = 1;
+        sub_4BEBD0(fd, &flag, 4);
+        form_EC->Save_467F70(fd);
+    }
+    if (!form_F0) {
+        flag = 0;
+        sub_4BEBD0(fd, &flag, 4);
+    } else {
+        flag = 1;
+        sub_4BEBD0(fd, &flag, 4);
+        form_F0->Save_467F70(fd);
+    }
+    sub_4BEBD0(fd, &pending_F4, 4);
+    sub_4BEBD0(fd, &active_stance_F8, 4);
+    int tmp = flags_FC;
+    sub_4BEBD0(fd, &tmp, 4);
+    sub_4BEBD0(fd, &goal_100, 12);
+    sub_4BEBD0(fd, &field_10C, 4);
+    sub_4BEBD0(fd, &field_110, 4);
+    sub_4BEBD0(fd, &field_114, 4);
+    sub_4BEBD0(fd, &field_118, 4);
+    sub_4BEBD0(fd, &attack_range_11C, 4);
+    sub_4BEBD0(fd, &field_120, 4);
+    sub_4BEBD0(fd, &field_124, 4);
+    sub_4BEBD0(fd, &field_128, 4);
+    path_130.Save_469AF0(fd);
+    ranks_174.Save_46A590(fd);
+    sub_4BEBD0(fd, &count_334, 4);
+    for (int j = 0; j < count_334; j++)
+        sub_4BEBD0(fd, &arr_330[j], 12);
+    sub_4BEBD0(fd, &order_33C, 4);
+    ((S46A650*)&target_34C)->Save_46A650(fd);
+    ((S408650Nop*)saved_340)->M_408650(fd);
+    sub_4BEBD0(fd, &field_368, 4);
+    sub_4BEBD0(fd, &timer_36C, 4);
+    sub_4BEBD0(fd, &event_count_394, 4);
+    for (TUGNode* n = events_370.next_1c; n != &events_370; n = n->next_1c) {
+        sub_4BEBD0(fd, &n->type_00, 4);
+        sub_4BEBD0(fd, &n->field_04, 4);
+        sub_4BEBD0(fd, &n->arg_08, 4);
+        sub_4BEBD0(fd, &n->pos_0c, 12);
+        sub_4BEBD0(fd, &n->time_18, 4);
+    }
+    sub_4BEBD0(fd, &serial_E0, 4);
+    sub_4BEBD0(fd, &field_39C, 4);
+    sub_4BEBD0(fd, &count_E4, 4);
+    if (count_E4 > 0)
+        sub_4BEBD0(fd, ids_E4, count_E4 * 4);
+    sub_4BEBD0(fd, &field_12C, 4);
+    sub_4BEBD0(fd, &responder_count_3A4, 4);
+    if (count_E4 > 0)
+        sub_4BEBD0(fd, responders_3A8, responder_count_3A4 * 4);
+}
+
 MATCH_FUNC(0x46ECF0)
 void C_vt620A64::Load_46ECF0(int fd)
 {
@@ -2528,14 +2758,9 @@ public:
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
 };
-// WIP: one x87 diff left, at the second distance test (+0x795): the original
-// squares v.z with `fld [v.z]; fld st(0); fmulp`, ours `fld [v.z]; fmul [v.z]`
-// (same size; the open 0x5EAF70/0x46B270 pattern). Tried z/x orders, v.y = 0 +
-// Magnitude, float/double locals, Sq()/Len2D() inlines, casts, compare forms.
-// Wave 6: the 0x5EAF70 fix (`v.x*v.x + Z(v)*Z(v)`, any order) does give
-// `fld st0`-style squaring here, but the x87 scheduler then hoists x*x above
-// z*z (fld st1; fmul st2; fstp st1): 60 lines. Same in 0x46DEF0.
-WIP_FUNC(0x4701F0)
+// The second distance test squares v.z with `fld; fld st(0); fmulp` ahead of
+// x*x: Z(v)*Z(v) in parentheses (as in 0x46DEF0).
+MATCH_FUNC(0x4701F0)
 void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
 {
     C_vt61CE24* u = World()->GetObject_5EA420(id);
@@ -2671,7 +2896,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                     int n = ((TUGList_4701F0*)path)->count_0c;
                     v = s->pos_1c - ((TUGList_4701F0*)path)->GetAt_4A6EE0(n - 1);
                     v.y = 0.0f;
-                    if ((float)sqrt(v.x * v.x + v.y * v.y + v.z * v.z) > dist) {
+                    if ((float)sqrt(v.x * v.x + v.y * v.y + (Z46DEF0(v) * Z46DEF0(v))) > dist) {
                         u->Stop_48F830();
                         u->M_4921F0();
                         Clear_46C730(i);

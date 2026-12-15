@@ -75,6 +75,7 @@ public:
     void BlitImage_444690();
     void DrawAllTiles_4446D0();
     void DrawExploredTiles_444740();
+    void DrawTile_4447D0(short x, short y, int direct, unsigned char color);   // slot 61
     void DrawSelectedArea_444C90();
     void DrawObjects_444D30();    // slot 63 draw_objects
     void DrawObject_444F40(class DiamMapObj* obj, unsigned char c1, unsigned char c2); // slot 64

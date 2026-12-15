@@ -165,30 +165,30 @@ int C_cluster_520CE0::Seek_520F70(int id, int v)
 // 0x520FB0 — list the playing sounds: for each +0x7C record whose buffer
 // reports playing/looping, copy its name into names (0x104 stride) and its
 // streamed position into pos; stops after max entries. Returns the count.
-// WIP (38 diff lines): the early `return 0` is laid out at the end (orig: inline
-// right after the test, before the late ebx/esi/edi pushes) and the param copies
-// (out, dst) are stored before the loop-entry test instead of after it.
-// Tried: n local vs field_7c retest, decl placement, copies inside the loop,
-// for-loop form, compare spellings, permute.py --pragmas (no exact form).
-WIP_FUNC(0x520FB0)
+// Indexed names/pos stores: VC6's strength-reduced cursors then live in the
+// dead param homes, initialised after the loop-entry test. The `goto fail`
+// into the second test's `return 0` keeps one inline fail block (W7-6).
+MATCH_FUNC(0x520FB0)
 int C_cluster_520CE0::ListPlaying_520FB0(int max, char* names, int* pos)
 {
-    if (!sounds_7c || max < 0)
+    if (sounds_7c == 0)
+        goto fail;
+    if (max < 0) {
+    fail:
         return 0;
+    }
     int count = 0;
     unsigned long status = 0;
-    int* out = pos;
-    char* dst = names;
     T5210D0Node* n = sounds_7c;
     while (n) {
         T5210D0Node* next = n->next_4;
         if (n->rec_8 && n->rec_8->dsbuf_258
             && ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->GetStatus((TDSoundBuf*)n->rec_8->dsbuf_258, &status) == 0
             && (status & 5)) {
-            strcpy(dst, n->rec_8->name_8);
-            dst += 0x104;
-            *out++ = n->rec_8->pos_21c;
-            if (++count >= max)
+            strcpy(names + count * 0x104, n->rec_8->name_8);
+            pos[count] = n->rec_8->pos_21c;
+            count++;
+            if (count >= max)
                 break;
         }
         n = next;
@@ -375,6 +375,8 @@ void C_cluster_520CE0::M_5214E0()
 // 5A0 copy, the head of the join's pred list); the original keeps the first
 // copy. if/else with one tail, a goto tail, 5A0-first inverted test, an ok
 // flag and while(r) give the same layout.
+// W7-6: an ok: label inside the 5A4 arm with goto from the 5A0 arm, split t
+// test: same 18-line layout.
 WIP_FUNC(0x521470)
 int C_cluster_520CE0::Release_521470(int a1)
 {
@@ -743,22 +745,23 @@ extern void __stdcall sub_5EE2F0(int dec);
 // it, pre-fill silence (0x522190), then unless the lock came up short or the
 // data already ended, decode mp3 frames (0x5221D0) or read the next wav data;
 // hitting the end records it in +0x22C/+0x230/+0x240. 1 when refilled.
-// WIP (bucket LAYOUT): the short-lock unlock+return-0 block is placed at the
-// end (orig: inline, the lock failure jumps into its epilogue), and the first
-// partial-read block is register-allocated differently so the second one is
-// not cross-jumped into it (orig shares the _read call). Tried: lock-wrapped
-// if/else forms, `size > n`, single-`left` form (merges both B blocks but not
-// the layout), permute.py --pragmas (best "s" 145 vs 186).
-WIP_FUNC(0x521DC0)
+// The short-lock test is two ifs joined by `goto unlock` into the second's
+// block, and the lock failure jumps to its `fail: return 0` (an `||` condition
+// moves the block to the end); that also fixed the partial-read cross-jump (W7-6).
+MATCH_FUNC(0x521DC0)
 int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
     if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half0Off_280, rec->half0Size_288, &p, &n, 0, 0, 0) != 0)
-        return 0;
+        goto fail;
     Silence_522190(rec, p, n);
-    if (n < (unsigned long)rec->half0Size_288 || rec->eof_22c) {
+    if (n < (unsigned long)rec->half0Size_288)
+        goto unlock;
+    if (rec->eof_22c) {
+    unlock:
         ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+    fail:
         return 0;
     }
     if (rec->mp3_298) {
@@ -797,17 +800,21 @@ int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
 }
 
 // 0x521F30 — the same refill for streaming half 1 (+0x28C/+0x294).
-// WIP: same two layout misses as 0x521DC0 (shared source shape).
-WIP_FUNC(0x521F30)
+// Same source shape as 0x521DC0.
+MATCH_FUNC(0x521F30)
 int C_cluster_520CE0::Refill1_521F30(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
     if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half1Off_28c, rec->half1Size_294, &p, &n, 0, 0, 0) != 0)
-        return 0;
+        goto fail;
     Silence_522190(rec, p, n);
-    if (n < (unsigned long)rec->half1Size_294 || rec->eof_22c) {
+    if (n < (unsigned long)rec->half1Size_294)
+        goto unlock;
+    if (rec->eof_22c) {
+    unlock:
         ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+    fail:
         return 0;
     }
     if (rec->mp3_298) {

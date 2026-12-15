@@ -214,6 +214,197 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
     return 1;
 }
 
+// 0x433890 — lobby launch: create the DirectPlay lobby (IID 0x62E448 into
+// +0x08), fetch the connection settings (waiting up to 30 s for a
+// NEWCONNECTIONSETTINGS message, both for the size query and the real read),
+// force the session flags/max players, connect (retrying for 30 s while the
+// status screen counts), take IDirectPlay (IID 0x62E378) into *dp and list
+// its players. 1 on success, 0 when not lobbied / settings failed, 0xFF when
+// the connect failed.
+// WIP: block layout exact; register roles swap (&field_4/&lobby_8 temps vs the
+// hr webs: ours ebx/edi/ebp where the original has edi/ebp/ebx): the &lobby_8
+// temp (prio 121) is coloured before the Connect hr web (119). A do/while or
+// goto retry loop gives the original's registers but rotates the timeout test
+// to the bottom. Tried continue/break forms, permute.py, a 0..63 SymPad scan.
+class IUnk433890 {
+public:
+    virtual long __stdcall QueryInterface(void* iid, void* out);
+    virtual long __stdcall AddRef();
+    virtual long __stdcall Release();
+};
+class ILobby433890 {
+public:
+    virtual long __stdcall QueryInterface(void* iid, void* out);   // +0x00
+    virtual long __stdcall AddRef();                               // +0x04
+    virtual long __stdcall Release();                              // +0x08
+    virtual long __stdcall Connect(int flags, int* dp, void* outer); // +0x0C
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual long __stdcall GetConnectionSettings(int app, void* data, unsigned long* size); // +0x20
+    virtual void s24(); virtual void s28(); virtual void s2c();
+    virtual long __stdcall SetConnectionSettings(int flags, int app, void* conn); // +0x30
+    virtual void s34(); virtual void s38(); virtual void s3c(); virtual void s40(); virtual void s44();
+    virtual long __stdcall WaitForConnectionSettings(int flags); // +0x48
+};
+class IDP433890 {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2c();
+    virtual long __stdcall EnumPlayers(void* guid, void* cb, void* ctx, int flags); // +0x30
+};
+class T433890Panels {
+public:
+    void* FindPanel_49F630(const char* name);   // 0x49F630
+};
+class T433890Status {
+public:
+    void Show_51D400(char* text, char show);    // 0x51D400
+};
+extern T433890Panels g_66EA48_433890;
+extern char g_62E448[];                        // IID_IDirectPlayLobby3A
+extern char g_62E378[];                        // IID_IDirectPlay3A
+extern "C" long __stdcall sub_5ECE44(void* guid, void* out, void* outer, void* data, unsigned long size); // DirectPlayLobbyCreateA
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+typedef int (__cdecl *Sprintf2Fn_433890)(char* buf, const char* fmt, int a, unsigned int b);
+int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned int flags, void* ctx);
+WIP_FUNC(0x433890)
+unsigned char C_lobby_433550::Connect_433890(void* dp_out)
+{
+    unsigned long size = 0x29;
+    unsigned long t0;
+    void* panel;
+    char text[0x400];
+    void** dp = (void**)dp_out;
+    *dp = 0;
+    Release_433780();
+    long hr = sub_5ECE44(0, &field_4, 0, 0, 0);
+    errors_1c->ReportError_424C20(hr, "Lobby Create");
+    if (hr < 0) {
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "LOBBY CREATE FATAL WITH %ld code", hr);
+        return 0;
+    }
+    hr = ((IUnk433890*)field_4)->QueryInterface(g_62E448, &lobby_8);
+    if (field_4) {
+        int rc = ((IUnk433890*)field_4)->Release();
+        ((Log3iFn_433550)sub_4378C0)(g_669558, "Release count = %d", rc);
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Release count = %d", rc);
+    }
+    if (!lobby_8) {
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "COULD NOT GET LOBBY 3 INTERFACE (%ld)", hr);
+        return 0;
+    }
+    field_18c = 0;
+    hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, 0, &size);
+    if (hr == 0x8877042e) {
+        field_18c = 1;
+        ((ILobby433890*)lobby_8)->WaitForConnectionSettings(0);
+        unsigned long start = timeGetTime();
+        while (field_18c) {
+            if (timeGetTime() - start >= 30000)
+                break;
+            Receive_433ED0();
+        }
+        if (field_18c) {
+            lobbyLaunched_18 = 0;
+            ((Log3Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (first call) failed because of timeout waiting for settings");
+            return 0;
+        }
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Retrieved NEWCONNECTIONSETTINGS message on first call");
+        hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, 0, &size);
+    }
+    if (hr < 0 && hr != 0x8877001e) {
+        lobbyLaunched_18 = 0;
+        errors_1c->ReportError_424C20(hr, "GetConnectionSettings1");
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (first call) failed (%ld)", hr);
+        return 0;
+    }
+    connSettings_14 = (int*)sub_5F8F60(size + 1);
+    hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, connSettings_14, &size);
+    if (hr == 0x8877042e) {
+        field_18c = 1;
+        ((ILobby433890*)lobby_8)->WaitForConnectionSettings(0);
+        unsigned long start = timeGetTime();
+        while (field_18c) {
+            if (timeGetTime() - start >= 30000)
+                break;
+            Receive_433ED0();
+        }
+        if (field_18c) {
+            lobbyLaunched_18 = 0;
+            ((Log3Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (second call) failed because of timeout waiting for settings");
+            return 0;
+        }
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Retrieved NEWCONNECTIONSETTINGS message on second call");
+        hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, connSettings_14, &size);
+    }
+    if (hr < 0) {
+        lobbyLaunched_18 = 0;
+        errors_1c->ReportError_424C20(hr, "GetConnectionSettings2");
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (second call) failed (%ld)", hr);
+        return 0;
+    }
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "LOBBY LAUNCHED GAME.");
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "LOBBY LAUNCHED GAME.");
+    *(int*)(connSettings_14[2] + 4) = 0x44;
+    *(int*)(connSettings_14[2] + 0x28) = 9;
+    ((ILobby433890*)lobby_8)->SetConnectionSettings(0, 0, connSettings_14);
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Pre-connect");
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "Pre-connect");
+    hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
+    panel = g_66EA48_433890.FindPanel_49F630("Status Screen");
+    t0 = timeGetTime();
+    if (hr == 0x8877015e) {
+        while (1) {
+            if (timeGetTime() - t0 > 30000)
+                break;
+            if (panel) {
+                ((Sprintf2Fn_433890)sub_5FCE14)(text, "%s: (%d)", 0x4bf, (timeGetTime() - t0) / 1000);
+                ((T433890Status*)panel)->Show_51D400(text, 0);
+            }
+            hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
+            if (hr != 0x8877015e)
+                break;
+        }
+        errors_1c->ReportError_424C20(hr, "Connect");
+        return 0xff;
+    }
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post Connect");
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "Post Connect");
+    if (hr < 0) {
+        if (hr == 0x887700f0) {
+            ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Failed to connect due to timeout");
+            return 0xff;
+        }
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Failed to connect!");
+        ((Log2Fn_433550)sub_4378C0)(g_669558, "Failed to connect!");
+        errors_1c->ReportError_424C20(hr, "Connect");
+        return 0xff;
+    }
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Pre QI");
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "Pre QI");
+    hr = ((IUnk433890*)field_10)->QueryInterface(g_62E378, dp);
+    errors_1c->ReportError_424C20(hr, "Lobby QI");
+    if (field_10) {
+        int rc = ((IUnk433890*)field_10)->Release();
+        ((Log3iFn_433550)sub_4378C0)(g_669558, "Release count = %d", rc);
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Release count = %d", rc);
+    }
+    if (hr < 0) {
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Queryinterface failed.");
+        ((Log2Fn_433550)sub_4378C0)(g_669558, "Queryinterface failed.");
+        return 0xff;
+    }
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Calling enumeration of players.");
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "Calling enumeration of players.");
+    ((IDP433890*)*dp)->EnumPlayers(0, (void*)EnumPlayer_433800, this, 0);
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post ENUMP");
+    ((Log2Fn_433550)sub_4378C0)(g_669558, "Post ENUMP");
+    field_17c = *(int*)(connSettings_14[2] + 0x40) != 1;
+    lobbyLaunched_18 = 1;
+    return 1;
+}
+
 // 0x433E50 — when lobbied, bit 1 of the connection settings' +0x04 flags.
 MATCH_FUNC(0x433E50)
 unsigned char C_lobby_433550::IsHost_433E50()

@@ -38,9 +38,10 @@ public:
     bool Road_599B40(int x0, int y0, int x1, int y1);
     bool Free_59AF30(int x, int y);
     void Dry_59B020(int x0, int y0, int x1, int y1);
+    void Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain);
     bool M_59B730(int x0, int y0, int x1, int y1, int a5);
     bool M_59B780(int x0, int y0, int x1, int y1, char kind);
-    bool M_59A080(int a1, int a2, int a3, int a4);
+    bool M_59A080(S59A0Rect r);
     int M_59A0C0(int x, int y, S59A0Rect r);
     void SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, float a9, int a10);

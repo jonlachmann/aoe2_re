@@ -145,4 +145,5 @@ public:
     C_cluster_591BC0* Copy_591C10(C_cluster_591BC0* src, int a2);
     C_cluster_591BC0* LoadText_592110(char* name);
     void Load_592AF0(int fd);
+    void Save_593590(int fd);
 };

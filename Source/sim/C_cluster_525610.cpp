@@ -484,6 +484,7 @@ char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal
 // [ecx+edx] for data_38[i]; tried c/d order, i[p], p+i, a t temp.
 // Wave 5: a TU-local view with a typed T525Delta* at +0x38, (char*)+off and
 // an explicit off+=16 induction variable: no change (or worse).
+// W7-6: SymPad scan 0..63: no change (SIB order is not the symbol counter).
 WIP_FUNC(0x525F50)
 char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip)
 {
@@ -586,6 +587,7 @@ int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* m
 // to esi, ours negs in esi. Add order l,y0,r,y1 fixed the rest; tried swap
 // temp, ternaries, inverted test, in-place x0/x1.
 // Wave 5: swap-temp/in-place/l,r-preinit forms of the mirror all 20+ (no gain).
+// W7-6: SymPad scan 0..63: no change.
 WIP_FUNC(0x526350)
 int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy)
 {
@@ -721,6 +723,10 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
 // it after the first box test (and f/box ints in other slots). Tried: case
 // order 2,1,0, one combined condition, breaks to the final return.
 // Wave 5: declaration order of x0..y1/f does not move the frame slots.
+// W7-6: two separate ifs in the mirrored arm put the `return 0` block at the
+// end (33 -> 22 lines). Left: the two x-range `jg` are not cross-jumped (the
+// original's mirrored arm jumps to the other arm's jg) and f sits between
+// x1 and y0 (orig after y1). Splitting the other tests changes nothing.
 WIP_FUNC(0x526550)
 char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
 {
@@ -747,7 +753,9 @@ char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
         if (entry_1c) {
             entry_1c->FrameRect_51EB90(&x0, &y0, &x1, &y1, f);
             if (mir) {
-                if (x < -x1 || x > -x0)
+                if (x < -x1)
+                    break;
+                if (x > -x0)
                     break;
             } else {
                 if (x < x0 || x > x1)

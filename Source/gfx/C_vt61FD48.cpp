@@ -383,10 +383,9 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 // 0x44EA30 — toggle: with +0x89C clear show the four row columns and put
 // the chat below them (caption 0x266F), else hide them and let the chat use
 // the whole area (caption 0x2670); then a full redraw.
-// WIP: scratch-register rotation only: the hide loop's four vtable loads use
-// edx,eax,edx,eax in the original, eax,edx,eax,edx here (tried block-scope i, a
-// cached row pointer, an inline show helper, swapped if/else).
-WIP_FUNC(0x44EA30)
+// The redraw is written in both arms: VC6 merges the copies, but the extra
+// pick moves the hide loop's scratch rotation to the original's (edx first).
+MATCH_FUNC(0x44EA30)
 void C_vt61FD48::Toggle_44EA30()
 {
     int i;
@@ -403,6 +402,8 @@ void C_vt61FD48::Toggle_44EA30()
         }
         chat_8ac->slot_07(0x26, chat_top_8f4, 0x1f4, chat_h_8f8);
         toggle_898->SetTextId_4AF720(0, 0x266f);
+        SetRedraw_20(2);
+        return;
     } else {
         for (i = 0; i < 8; i++) {
             if (col_804[i])
@@ -416,8 +417,8 @@ void C_vt61FD48::Toggle_44EA30()
         }
         chat_8ac->slot_07(0x26, row_y_8f0, 0x1f4, chat_h_8f8 + chat_top_8f4 - row_y_8f0);
         toggle_898->SetTextId_4AF720(0, 0x2670);
+        SetRedraw_20(2);
     }
-    SetRedraw_20(2);
 }
 
 // 0x44EB40 — store both check boxes of every used row into the 0x664524

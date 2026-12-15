@@ -86,6 +86,24 @@ struct RmsTerr6239A8 {            // +0x23C34, 0x2C bytes (create_terrain)
     int max_height_24;            // +0x24
     int flat_only_28;             // +0x28 set_flat_terrain_only
 };
+struct RmsObj6239A8 {             // +0x25370, 0x38 bytes (create_object, 0x4C8EF0)
+    int type_00;                  // +0x00 create_object argument
+    int f04;                      // +0x04 (0x38)
+    unsigned char group_08;       // +0x08 (0x36/0x37: 1/2)
+    unsigned char b09;            // +0x09 (0x31: 1, 0x57: 2)
+    char pad_0a[2];
+    int count_0c;                 // +0x0C
+    int f10;                      // +0x10 (0x34)
+    int count_14;                 // +0x14
+    int f18;                      // +0x18 (0x35)
+    int f1c;                      // +0x1C (0x39 clears it)
+    int f20;                      // +0x20 (0x3A/0x3B; -2 once 0x3C/0x3D set a range)
+    int min_24;                   // +0x24 (0x3C)
+    int max_28;                   // +0x28 (0x3D)
+    int f2c;                      // +0x2C (0x4E)
+    int f30;                      // +0x30 (0x5D)
+    int f34;                      // +0x34 (0x5B)
+};
 struct RmsLandPos6239A8 {
     int x_00;                     // +0x00
     int y_04;                     // +0x04
@@ -116,7 +134,8 @@ public:
     int terr_count_24d38;             // +0x24D38
     RmsQuad6239A8 quad_24d3c[99];     // +0x24D3C
     int quad_count_2536c;             // +0x2536C
-    char pad_25370[0x2691c - 0x25370];
+    RmsObj6239A8 obj_25370[99];       // +0x25370
+    int obj_count_26918;              // +0x26918
     // +0x26924/+0x26928 (land_id_08/clumps_0c): per-index pair selected by SetLand_4C8A60 (`this + a1*16`).
     RmsLandPos6239A8 pos_2691c[99];   // +0x2691C
     int pos_count_26f4c;             // +0x26F4C
@@ -167,7 +186,7 @@ public:
     int elev_first_2f4b4;             // +0x2F4B4
     int elev_last_2f4b8;             // +0x2F4B8
     int elev_kind_2f4bc[99];     // +0x2F4BC
-    int field_2f648;             // +0x2F648
+    int obj_cur_2f648;           // +0x2F648 current create_object record (0x4C8EF0)
     int connect_cur_2f64c;             // +0x2F64C
     int connect_kind_2f650[99];     // +0x2F650 (0x3F..0x42)
     // Parsed arguments of the current command (0x4C7900, by argument type).
@@ -203,6 +222,7 @@ public:
     void SetLand_4C8A60(int a1, int a2);
     char TerrainGeneration_4C8B20(RmsCmd_4C7900* a1);
     char CliffGeneration_4C8E20(RmsCmd_4C7900* a1);
+    char ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1);
     char ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1);
     char ElevationGeneration_4C96D0(RmsCmd_4C7900* a1);
     void TerrainGeneration_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class

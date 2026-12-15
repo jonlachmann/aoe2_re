@@ -148,6 +148,383 @@ C_vt622368* C_vt622368::D_4AA5E0(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x4AA600 — player constructor (world, player info, id, name, civ, full):
+// mem-init +0x04/+0x08/+0x0C, the +0xAC/+0xC0 member vectors (0x4AF060(400),
+// dtor 0x4AF0A0) and +0x1020/+0x1024/+0x1028, then the vtable, the group
+// settings, name (0x499C40), diplomacy/stance tables, the cloned master-object
+// table (slot +0x20), the three object lists + score + visible map when
+// `full`, the +0x90/+0x94 helpers, the attribute copy, the start view and the
+// cleared per-type counts.
+class T4AA600MasterVT {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual S622368Obj* Copy_20();            // +0x20
+};
+class T4AA600SlotVT {
+public:
+    virtual void V00(); virtual void V04();
+    virtual void V08(short id, void* player);  // +0x08
+};
+struct T4AA600Info {
+    char pad_00[0x18];
+    short obj_count_18;           // +0x18
+    char pad_1a[2];
+    T4AA600MasterVT** objs_1c;    // +0x1C
+    short attr_count_20;          // +0x20
+    char pad_22[2];
+    float* attrs_24;              // +0x24
+    unsigned char b_28;           // +0x28
+    char pad_29;
+    short s_2a;                   // +0x2A
+    short s_2c;                   // +0x2C
+};
+struct T4AA600Def { char pad_00[0x20]; short attr_count_20; };
+struct T4AA600World {
+    char pad_00[0x34];
+    S622368Map34* map_34;         // +0x34
+    char pad_38[0x48 - 0x38];
+    short player_count_48;        // +0x48
+    char pad_4a[0x54 - 0x4a];
+    T4AA600Def** defs_54;         // +0x54 (defs_54[0]->attr_count_20)
+    T4AA600SlotVT* slot_58;       // +0x58
+};
+class T4AA600Vec_4AF060 {
+public:
+    char pad_00[0x14];
+    T4AA600Vec_4AF060(int n);     // 0x4AF060
+    ~T4AA600Vec_4AF060();         // 0x4AF0A0
+};
+class T4AA600List_49A160 { public: T4AA600List_49A160(int size, int grow); char pad_00[0x18]; };
+class T4AA600Obj_45D960 { public: T4AA600Obj_45D960(void* p, int n); char pad_00[0x1c]; };
+class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14]; };
+// One field list for the player-ctor views (0x4A9FD0 load, 0x4AA600 new).
+#define C622368_VIEW_FIELDS \
+    int vt_00; \
+    int field_4; \
+    int field_8; \
+    int field_c; \
+    int field_10; \
+    int total_14; \
+    int total_18; \
+    int total_1c; \
+    char b20; \
+    char pad_21[3]; \
+    int field_24; \
+    int field_28; \
+    int field_2c; \
+    int field_30; \
+    int field_34; \
+    float field_38; \
+    int field_3c; \
+    float field_40[4]; \
+    float field_50[4]; \
+    float field_60[4]; \
+    int obj_count; \
+    S622368Obj** objs; \
+    void* list_78; \
+    void* list_7c; \
+    void* list_80; \
+    void* score_84; \
+    void* visible_88; \
+    T4AA600World* world_8c; \
+    void* field_90; \
+    void* field_94; \
+    char* str_98; \
+    int player_id; \
+    char b_a0; \
+    char b_a1; \
+    char b_a2; \
+    char b_a3; \
+    int attr_count; \
+    float* attrs; \
+    T4AA600Vec_4AF060 member_ac; \
+    T4AA600Vec_4AF060 member_c0; \
+    char* diplomacy; \
+    int stance_d8[9]; \
+    int shared_fc[9]; \
+    int mask_120; \
+    int mask_124; \
+    int mask_128; \
+    int via_12c[9]; \
+    int ally_all_150; \
+    unsigned char b154; \
+    unsigned char b155; \
+    char pad_156[2]; \
+    int field_158; \
+    int field_15c; \
+    int field_160; \
+    void* map_164; \
+    float view_x_168; \
+    float view_y_16c; \
+    short view_170; \
+    short view_172; \
+    float scroll_dx_174; \
+    float scroll_dy_178; \
+    float scroll_end_x_17c; \
+    float scroll_end_y_180; \
+    float scroll_start_x_184; \
+    float scroll_start_y_188; \
+    float scroll_time_18c; \
+    float scroll_elapsed_190; \
+    char pad_194[0x2d0 - 0x194]; \
+    short type_count_2d0[750]; \
+    short class_count_8ac[100]; \
+    short type_count2_974[750]; \
+    short class_count2_f50[100]; \
+    short field_1018; \
+    short field_101a; \
+    short field_101c; \
+    short field_101e; \
+    int f1020; \
+    int f1024; \
+    char f1028;
+extern int g_64d4cc;
+extern int g_64d4f0;
+extern void __cdecl sub_499C40(void** a1, char* a2);
+#ifdef MATCHED_NATIVE
+#include <string.h>
+#else
+extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
+extern "C" void* __cdecl memset(void* d, int c, unsigned int n);
+#endif
+class C_vt622368_4A9FD0 {
+public:
+    C622368_VIEW_FIELDS
+    C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char id);
+};
+extern float g_6611fc;            // loaded save version
+extern float g_622364;
+extern float g_622360;
+extern float g_62235c;
+extern float g_622358;
+// 0x4A9FD0 — player load constructor (fd, world, id): the same mem-init,
+// vtable and +0x90/+0x94 helpers as 0x4AA600, then read the diplomacy,
+// stance, name, attribute, view, count and group-setting blocks, gated on
+// the save version (g_6611fc); a version-marker byte (0x73E33C) sits between
+// the blocks.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4A9FD0)
+C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char id)
+    : field_4(0), field_8(6), field_c(10), field_10(0), member_ac(400), member_c0(400),
+      f1020(100), f1024(100), f1028(1)
+{
+    short len;
+    char tab;
+    vt_00 = 0x622368;
+    field_8 = g_64d4cc;
+    memset(shared_fc, 0, sizeof(shared_fc));
+    b_a0 = 0;
+    player_id = id;
+    world_8c = world;
+    ((C_vt622368*)this)->ResetSelection_4AD530();
+    field_90 = new T4AA600Obj_45D960(this, 100);
+    field_94 = new T4AA600Obj_436E30(this);
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    diplomacy = (char*)sub_5F8FF0(1, world_8c->player_count_48);
+    sub_4BE980(fd, diplomacy, world_8c->player_count_48);
+    sub_4BE980(fd, (char*)stance_d8, 0x24);
+    sub_4BE980(fd, (char*)&ally_all_150, 4);
+    sub_4BE980(fd, (char*)&b154, 1);
+    sub_4BE980(fd, (char*)&len, 2);
+    if (len > 0) {
+        str_98 = (char*)sub_5F8FF0(len, 1);
+        sub_4BE980(fd, str_98, len);
+    } else
+        str_98 = 0;
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    sub_4BE980(fd, (char*)&attr_count, 4);
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    if (attr_count > 0) {
+        int n = world_8c->defs_54[0]->attr_count_20;
+        if (n > attr_count)
+            attrs = (float*)sub_5F8FF0(n, 4);
+        else
+            attrs = (float*)sub_5F8FF0(attr_count, 4);
+        sub_4BE980(fd, (char*)attrs, attr_count * 4);
+        if (n > attr_count)
+            attr_count = n;
+    } else
+        attrs = 0;
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    sub_4BE980(fd, (char*)&view_x_168, 4);
+    sub_4BE980(fd, (char*)&view_y_16c, 4);
+    sub_4BE980(fd, (char*)&view_170, 2);
+    sub_4BE980(fd, (char*)&view_172, 2);
+    sub_4BE980(fd, &b_a1, 1);
+    sub_4BE980(fd, (char*)&b155, 1);
+    sub_4BE980(fd, &b_a2, 1);
+    sub_4BE980(fd, &b_a3, 1);
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    sub_4BE980(fd, &tab, 1);
+    ((C_vt622368*)this)->SetTab_4ACB40(tab);
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    sub_4BE980(fd, (char*)&field_8, 4);
+    sub_4BE980(fd, (char*)&field_c, 4);
+    sub_4BE980(fd, (char*)type_count_2d0, 0x5dc);
+    sub_4BE980(fd, (char*)class_count_8ac, 0xc8);
+    sub_4BE980(fd, (char*)type_count2_974, 0x5dc);
+    sub_4BE980(fd, (char*)class_count2_f50, 0xc8);
+    sub_4BE980(fd, (char*)&field_1018, 2);
+    sub_4BE980(fd, (char*)&field_101a, 2);
+    sub_4BE980(fd, (char*)&field_101c, 2);
+    sub_4BE980(fd, (char*)&field_101e, 2);
+    sub_4BE980(fd, (char*)&field_24, 4);
+    sub_4BE980(fd, (char*)&field_28, 4);
+    sub_4BE980(fd, (char*)&field_2c, 4);
+    sub_4BE980(fd, (char*)&field_30, 4);
+    sub_4BE980(fd, (char*)&field_34, 4);
+    sub_4BE980(fd, (char*)&field_38, 4);
+    if (g_6611fc >= g_622360)
+        sub_4BE980(fd, (char*)&field_3c, 4);
+    else
+        field_3c = 0;
+    sub_4BE980(fd, (char*)field_40, 0x10);
+    sub_4BE980(fd, (char*)field_50, 0x10);
+    sub_4BE980(fd, (char*)field_60, 0x10);
+    if (g_6611fc >= g_62235c) {
+        sub_4BE980(fd, (char*)&scroll_dx_174, 4);
+        sub_4BE980(fd, (char*)&scroll_dy_178, 4);
+        sub_4BE980(fd, (char*)&scroll_end_x_17c, 4);
+        sub_4BE980(fd, (char*)&scroll_end_y_180, 4);
+        sub_4BE980(fd, (char*)&scroll_start_x_184, 4);
+        sub_4BE980(fd, (char*)&scroll_start_y_188, 4);
+        sub_4BE980(fd, (char*)&scroll_time_18c, 4);
+        sub_4BE980(fd, (char*)&scroll_elapsed_190, 4);
+    } else
+        scroll_time_18c = 0;
+    if (g_6611fc >= g_622358) {
+        sub_4BE980(fd, (char*)&f1020, 4);
+        sub_4BE980(fd, (char*)&f1024, 4);
+        sub_4BE980(fd, &f1028, 1);
+    }
+    if (g_6611fc >= g_622364)
+        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+    b20 = 0;
+    total_14 = 0;
+}
+#pragma function(memset)
+
+class C_vt622368_4AA600 {
+public:
+    C622368_VIEW_FIELDS
+    C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, unsigned char id, char* name,
+                      unsigned char civ, char full);
+};
+#pragma intrinsic(memcpy, memset)
+MATCH_FUNC(0x4AA600)
+C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, unsigned char id,
+                                     char* name, unsigned char civ, char full)
+    : field_4(0), field_8(6), field_c(10), member_ac(400), member_c0(400),
+      f1020(100), f1024(100), f1028(1)
+{
+    int i;
+    vt_00 = 0x622368;
+    field_8 = g_64d4cc;
+    memset(shared_fc, 0, sizeof(shared_fc));
+    field_24 = 2;
+    field_28 = 2;
+    field_2c = 10;
+    field_30 = 3;
+    field_34 = g_64d4f0;
+    field_38 = 7.0f;
+    field_3c = 0;
+    for (i = 0; i < 4; i++) {
+        field_40[i] = 0;
+        field_50[i] = 0;
+        field_60[i] = 0;
+    }
+    scroll_time_18c = 0;
+    b155 = civ;
+    b_a0 = 0;
+    world_8c = world;
+    player_id = id;
+    ((C_vt622368*)this)->ResetSelection_4AD530();
+    str_98 = 0;
+    if (name)
+        sub_499C40((void**)&str_98, name);
+    diplomacy = (char*)sub_5F8FF0(1, world_8c->player_count_48);
+    memset(stance_d8, 0xff, sizeof(stance_d8));
+    for (short p = 0; p < world_8c->player_count_48; p++) {
+        if (p == player_id)
+            diplomacy[p] = 0;
+        else
+            diplomacy[p] = 3;
+        if (p == player_id)
+            stance_d8[p] = 1;
+        else if (p == 0)
+            stance_d8[p] = 0;
+        else
+            stance_d8[p] = 4;
+    }
+    mask_120 = 0;
+    mask_124 = 0;
+    mask_128 = 0;
+    ally_all_150 = 0;
+    b154 = 0;
+    obj_count = info->obj_count_18;
+    if (obj_count > 0) {
+        objs = (S622368Obj**)sub_5F8FF0(obj_count, 4);
+        for (short k = 0; k < obj_count; k++) {
+            if (info->objs_1c[k])
+                objs[k] = info->objs_1c[k]->Copy_20();
+        }
+    }
+    if (full) {
+        list_78 = new T4AA600List_49A160(0x800, 0x200);
+        if (player_id == 0)
+            list_7c = new T4AA600List_49A160(0x4000, 0x2000);
+        else
+            list_7c = new T4AA600List_49A160(0x40, 0x80);
+        list_80 = new T4AA600List_49A160(0x200, 0x200);
+        ((C_vt622368*)this)->NewScore_4AEA10();
+        visible_88 = new T5DDB90(world->map_34, (C_vt622368*)this);
+    } else {
+        list_78 = 0;
+        list_7c = 0;
+        list_80 = 0;
+        score_84 = 0;
+        visible_88 = 0;
+    }
+    field_90 = new T4AA600Obj_45D960(this, 100);
+    field_94 = new T4AA600Obj_436E30(this);
+    attr_count = info->attr_count_20;
+    if (attr_count > 0) {
+        attrs = (float*)sub_5F8FF0(attr_count, 4);
+        memcpy(attrs, info->attrs_24, attr_count * 4);
+    } else
+        attrs = 0;
+    b_a1 = info->b_28;
+    S622368Map34* m = world_8c->map_34;
+    ((C_vt622368*)this)->SetPos_4ACA30((float)(m->w_08 / 2), (float)(m->h_0c / 2), 0);
+    m = world_8c->map_34;
+    ((C_vt622368*)this)->Set_4ACA10(m->w_08 / 2, m->h_0c / 2);
+    memset(type_count_2d0, 0, sizeof(type_count_2d0));
+    memset(class_count_8ac, 0, sizeof(class_count_8ac));
+    memset(type_count2_974, 0, sizeof(type_count2_974));
+    memset(class_count2_f50, 0, sizeof(class_count2_f50));
+    field_1018 = 0;
+    field_101a = 0;
+    field_101c = 0;
+    field_101e = 0;
+    b_a2 = 0;
+    b_a3 = 0;
+    field_158 = 0;
+    field_15c = info->s_2a;
+    field_160 = info->s_2c;
+    if (full && field_15c >= 0)
+        world_8c->slot_58->V08((short)field_15c, this);
+    b20 = 0;
+    total_14 = 0;
+}
+#pragma function(memcpy, memset)
+
 // 0x4AAB20 — player dtor: free the three object lists (+0x78/+0x7C/+0x80),
 // the +0x84 subobject, the stance bytes, every +0x74 type record (slot 0
 // deleting dtor), the +0x88/+0x90/+0x94/+0x164 owned objects, the name and

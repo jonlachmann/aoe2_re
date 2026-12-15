@@ -3713,6 +3713,8 @@ void C_vt6258F8::ReadSettings_4FF020()
         lock_speed_b74->SetDisabled_4AF980(1);
     }
     if (s.record_set_147) {
+        // Original bug, kept: the asm tests +0x145 (lock speed) here
+        // (`mov al,[esp+0x159]`, block at esp+0x14), never +0x148.
         if (s.lock_speed_145)
             record_b84->SetState_F4(1);
         else

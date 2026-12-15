@@ -198,6 +198,11 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // WIP: case logic and jump table right; VC6 merges our two identical reset
 // blocks (after 0x1FB and default) into one, the original keeps both (with
 // rotated registers) and its own 0x1FB tail; tried break/goto/inline shapes.
+// W7: original layout (jump table decoded): bodies 0x1FC, 0x1FA, 0x1F9, 0x1FB
+// + reset (own epilogue), 0x258, default reset copy falling into one shared
+// `return 2` that the 0x1FC/0x1F9/0x1FA/0x1FB no-reset exits also jump to; the
+// two reset copies differ only in the vptr registers (edx/eax vs eax/edx). A
+// break-to-shared-return rewrite still merges default into reset (280 lines).
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {

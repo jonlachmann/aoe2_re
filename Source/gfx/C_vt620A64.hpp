@@ -70,7 +70,7 @@ public:
     virtual int Check_94(int a);  // +0x94 0x46AAD0
     virtual void Set_98(int a, int b);  // +0x98
     virtual void slot_39();
-    virtual void slot_40();
+    virtual void Save_46E8B0(int fd);   // +0xA0 0x46E8B0
     virtual void Load_46ECF0(int fd);   // +0xA4 0x46ECF0
     virtual int Update_46B270();      // +0xA8 0x46B270 per-tick group update
 

@@ -8,6 +8,156 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x4C0AE0 — vtable-0x6237E0 text constructor: base grid init 0x4BF1C0(0,0,0),
+// +0x38 = 0, +0x3C = -1, +0x40 = 0, then four text files (fopen 0x5FCE01,
+// fscanf 0x5FE1FC, fclose 0x5FCD00): a4 = the map type list at +0x5718
+// (0x48-byte records, first int each), a1 = per-record header + land list
+// (0x2C-byte lands), a2 = terrain blocks (+0x30, 0x18-byte elements),
+// a3 = object blocks (+0x38, 0x2C-byte elements). No EH frame: only CRT calls.
+// WIP (4 lines): only the terrain-block loop's SIB order differs (original
+// [p + off] in the lea and the 0x14 store, ours [off + p]). Tried p + k /
+// k + p / &p[k] / a named element local, function-scope and shared counters
+// (inner and outer), S6237E0Map-typed access, struct placement, a 1..56
+// symbol pad, permute --climb 6. Same SIB issue as 0x49B4D0's cell loop.
+extern void* __cdecl sub_5FCE01(char* name, char* mode);    // fopen
+extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);     // fscanf
+extern int __cdecl sub_5FCD00(void* f);                     // fclose
+extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
+typedef int (__cdecl* Scan1_4C0AE0)(void* f, char* fmt, void* a);
+typedef int (__cdecl* Scan5_4C0AE0)(void* f, char* fmt, void*, void*, void*, void*, void*);
+typedef int (__cdecl* Scan9_4C0AE0)(void* f, char* fmt, void*, void*, void*, void*, void*,
+                                     void*, void*, void*, void*);
+typedef int (__cdecl* Scan12_4C0AE0)(void* f, char* fmt, void*, void*, void*, void*, void*,
+                                      void*, void*, void*, void*, void*, void*, void*);
+struct TerrBlk_4C0AE0 { int n; S6237E0MapTerr* p; };
+struct SpotBlk_4C0AE0 { int n; S6237E0MapSpot* p; };
+class T4BF1C0_4C0AE0 { public: void Init_4BF1C0(int a1, int a2, char a3); };
+
+WIP_FUNC(0x4C0AE0)
+C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
+{
+    void* f;
+    int idx;
+    int n1, n2, n3;
+    int t28, t2c, t30, t34, t38;
+    int t3c, t40;
+    int i;
+
+    ((T4BF1C0_4C0AE0*)this)->Init_4BF1C0(0, 0, 0);
+    vtbl_00 = (void*)0x6237e0;
+    world_38 = 0;
+    map_type_3c = -1;
+    player_count_40 = 0;
+    f = sub_5FCE01((char*)ADDR(a4), (char*)ADDR(0x64d2b4));
+    if (f)
+    {
+        ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653ab8), &map_count_5718);
+        if (map_count_5718 > 0)
+        {
+            maps_571c = (S6237E0Map*)sub_5F8FF0(map_count_5718, 0x48);
+            for (i = 0; i < map_count_5718; i++)
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), i + maps_571c);
+        }
+        else
+            maps_571c = 0;
+        sub_5FCD00(f);
+    }
+    else
+    {
+        maps_571c = 0;
+        map_count_5718 = 0;
+    }
+    if (map_count_5718 > 0)
+    {
+        f = sub_5FCE01((char*)ADDR(a1), (char*)ADDR(0x64d2b4));
+        if (f)
+        {
+            ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &n1);
+            for (a4 = 0; a4 < n1; a4++)
+            {
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
+                S6237E0MapHdr* h = (S6237E0MapHdr*)&maps_571c[idx].pad_00[4];
+                ((Scan9_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a9c), &h->n_24, &h->f_00, &h->f_04,
+                    &h->f_08, &h->f_0c, &h->b_10, &h->f_14, &h->b_18, &h->pct_1c);
+                if (h->n_24 > 0)
+                {
+                    h->p_28 = (S6237E0MapLand*)sub_5F8FF0(h->n_24, 0x2c);
+                    for (int k = 0; k < h->n_24; k++)
+                    {
+                        S6237E0MapLand* l = h->p_28 + k;
+                        ((Scan12_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a78), &l->f_00, &t28, &l->f_08,
+                            &l->f_0c, &t2c, &t30, &l->f_14, &l->f_18, &t34, &t38,
+                            &l->f_20, &l->f_24);
+                        h->p_28[k].b_04 = (unsigned char)t28;
+                        h->p_28[k].b_10 = (unsigned char)t2c;
+                        h->p_28[k].b_11 = (unsigned char)t30;
+                        h->p_28[k].b_1c = (unsigned char)t34;
+                        h->p_28[k].b_1d = (unsigned char)t38;
+                        h->p_28[k].f_28 = 8;
+                    }
+                }
+                else
+                    h->p_28 = 0;
+            }
+            sub_5FCD00(f);
+        }
+        f = sub_5FCE01((char*)ADDR(a2), (char*)ADDR(0x64d2b4));
+        if (f)
+        {
+            ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &n2);
+            for (a4 = 0; a4 < n2; a4++)
+            {
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
+                TerrBlk_4C0AE0* b = (TerrBlk_4C0AE0*)&maps_571c[idx].n_30;
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), b);
+                if (b->n > 0)
+                {
+                    b->p = (S6237E0MapTerr*)sub_5F8FF0(b->n, 0x18);
+                    for (int k = 0; k < b->n; k++)
+                    {
+                        ((Scan5_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a68), &b->p[k].f_00, &b->p[k].f_04,
+                            &b->p[k].f_08, &b->p[k].f_0c, &b->p[k].f_10);
+                        b->p[k].f_14 = 0x14;
+                    }
+                }
+                else
+                    b->p = 0;
+            }
+            sub_5FCD00(f);
+        }
+        f = sub_5FCE01((char*)ADDR(a3), (char*)ADDR(0x64d2b4));
+        if (f)
+        {
+            ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &n3);
+            for (a4 = 0; a4 < n3; a4++)
+            {
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
+                SpotBlk_4C0AE0* b = (SpotBlk_4C0AE0*)&maps_571c[idx].n_38;
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), b);
+                if (b->n > 0)
+                {
+                    b->p = (S6237E0MapSpot*)sub_5F8FF0(b->n, 0x2c);
+                    for (int k = 0; k < b->n; k++)
+                    {
+                        ((Scan12_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a78), &b->p[k].f_00, &b->p[k].f_04,
+                            &t3c, &t40, &b->p[k].f_0c, &b->p[k].f_10, &b->p[k].f_14, &b->p[k].f_18,
+                            &b->p[k].f_1c, &b->p[k].f_20, &b->p[k].f_24, &b->p[k].f_28);
+                        b->p[k].b_08 = (unsigned char)t3c;
+                        b->p[k].b_09 = (unsigned char)t40;
+                    }
+                }
+                else
+                    b->p = 0;
+            }
+            sub_5FCD00(f);
+        }
+        return this;
+    }
+    map_count_5718 = 0;
+    maps_571c = 0;
+    return this;
+}
+
 class Td4c1160 {
 public:
     void Other_4c1160();
@@ -575,6 +725,8 @@ void C_vt6237E0::InitLands_4C1910(int a1)
 // WIP: only the source-record loads differ: SIB operand order [offset+base]
 // in the original vs ours [base+offset] (the destination side matches). Tried
 // p[i], i[p], (i + p)->, byte-offset casts both ways, a re-read pointer local.
+// W7: same SIB family as 0x4C0AE0/0x49B4D0 (here the original wants [off + p]);
+// (i + p)->, (p + i)->, a separate first-loop counter: no fix.
 WIP_FUNC(0x4C2050)
 void C_vt6237E0::InitTerrain_4C2050()
 {

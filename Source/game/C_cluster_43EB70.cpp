@@ -275,9 +275,9 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
         }
         if (bestId == -1)
             return;
+        int cnt = 1;
         group[0] = bestId;
         list[bestIdx] = -1;
-        int cnt = 1;
         C_vt61CE24* a = W43ECC0()->GetObject_5EA420(bestId);
         for (j = 0; j < n; j++) {
             if (list[j] == -1 || list[j] == bestId)
@@ -313,5 +313,120 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             Add_43EBD0(bestId);
             left--;
         }
+    }
+}
+
+// 0x43F460 — group a growable id list by proximity: drop dead ids (and, with
+// `usable` == 1, ids the AI's 0x5812A0 rejects), then repeatedly take the unit
+// with the most neighbours within `radius` on its own map zone together with
+// the neighbours sharing that zone, until no more than count - `keep` remain.
+#include "sim/C_vt629C5C.hpp"
+class S440A20 {                   // growable pointer array (0x440A20 grows it)
+public:
+    void** data_00;               // +0x00
+    int count_04;                 // +0x04
+    int pad_08;
+    int cap_0c;                   // +0x0C
+    int Grow_440A20(int n);
+    int At(int i)
+    {
+        if (i > cap_0c - 1)
+            Grow_440A20(i + 1);
+        return (int)data_00[i];
+    }
+};
+static inline float Z43F460(const Vector3& v) { return v.z; }
+MATCH_FUNC(0x43F460)
+void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable, C_vt629C5C* ai)
+{
+    int list[40];
+    int group[40];
+    int i, j;
+    C_vt61CE24* a;
+    C_vt61CE24* b;
+    Other_43EB90();
+    if (units->count_04 <= 0)
+        return;
+    if (units->cap_0c - 1 < 0)
+        units->Grow_440A20(1);
+    a = W43ECC0()->GetObject_5EA420((int)units->data_00[0]);
+    if (!a)
+        return;
+    C_vt622368* player = (C_vt622368*)a->owner_int_0c;
+    if (!player)
+        return;
+    field_00 = player->player_id;
+    int left = 0;
+    for (i = 0; i < units->count_04; i++) {
+        if (i >= 40)
+            break;
+        if (i > units->cap_0c - 1)
+            units->Grow_440A20(i + 1);
+        a = W43ECC0()->GetObject_5EA420((int)units->data_00[i]);
+        if (!a)
+            list[i] = -1;
+        else if (usable == 1 && !ai->Usable_5812A0(a))
+            list[i] = -1;
+        else {
+            list[i] = units->At(i);
+            left++;
+        }
+    }
+    while (left > 0) {
+        int bestIdx = -1;
+        int bestId = -1;
+        int bestZone = -1;
+        int best = 0;
+        for (i = 0; i < units->count_04; i++) {
+            if (i >= 40)
+                break;
+            if (list[i] == -1)
+                continue;
+            a = W43ECC0()->GetObject_5EA420(list[i]);
+            int cnt = 1;
+            for (j = 0; j < units->count_04; j++) {
+                if (j >= 40)
+                    break;
+                if (list[j] == -1 || list[j] == a->id_04)
+                    continue;
+                b = W43ECC0()->GetObject_5EA420(list[j]);
+                Vector3 d;
+                d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+                if ((float)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
+                    && a->Sound_52BDB0((int)b->world_x_38, (int)b->world_y_3c) == a->Sound_52BEA0())
+                    cnt++;
+            }
+            if (cnt > best) {
+                bestIdx = i;
+                bestId = a->id_04;
+                best = cnt;
+                bestZone = (unsigned char)a->Sound_52BEA0();
+            }
+        }
+        if (bestId == -1)
+            return;
+        int cnt = 1;
+        group[0] = bestId;
+        list[bestIdx] = -1;
+        a = W43ECC0()->GetObject_5EA420(bestId);
+        for (i = 0; i < units->count_04; i++) {
+            if (i >= 40)
+                break;
+            if (list[i] == -1 || list[i] == bestId)
+                continue;
+            b = W43ECC0()->GetObject_5EA420(list[i]);
+            Vector3 d;
+            d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+            if ((float)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
+                && (unsigned char)b->Sound_52BEA0() == bestZone) {
+                list[i] = -1;
+                group[cnt] = b->id_04;
+                cnt++;
+            }
+        }
+        AddGroup_43EC50(group, cnt);
+        left -= cnt;
+        if (left <= units->count_04 - keep)
+            break;
     }
 }

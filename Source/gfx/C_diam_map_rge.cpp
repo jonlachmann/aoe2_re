@@ -9,12 +9,31 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "gfx/TDrawArea.hpp"
 
-struct DiamMapTile { char b[28]; };
+struct DiamMapObj;
+class DiamMapObj;
+struct DiamMapTile {              // 0x1C bytes
+    char pad_00[4];
+    unsigned char type_04;        // +0x04 shape (0 flat)
+    unsigned char terrain_05;     // +0x05 terrain type
+    char pad_06[0xd - 6];
+    unsigned char nobj_0d;        // +0x0D objects on the tile
+    char pad_0e[0x14 - 0xe];
+    DiamMapObj** objs_14;         // +0x14
+    char pad_18[4];
+};
+struct DiamMapTerrain {           // 0x1A0 bytes
+    char pad_00[0x31];
+    unsigned char color_hi_31;    // +0x31 minimap colour (flat)
+    unsigned char color_mid_32;   // +0x32 minimap colour (sloped)
+    char pad_33[0x1a0 - 0x33];
+};
 struct DiamMapWorld {
     char pad_00[8];
     int width_08;                 // +0x08 tiles
     int height_0c;                // +0x0C
-    char pad_10[0x8e8c - 0x10];
+    char pad_10[0x8c - 0x10];
+    DiamMapTerrain terrain_8c[32]; // +0x8C
+    char pad_348c[0x8e8c - 0x348c];
     DiamMapTile** rows_8e8c;      // +0x8E8C tile rows [row][col]
     char pad_8e90[0x8ecd - 0x8e90];
     unsigned char all_visible_8ecd; // +0x8ECD reveal map
@@ -550,24 +569,6 @@ void C_diam_map_rge::DrawExploredTiles_444740()
     area_16c->Unlock_45FE10("diam_map::draw_explored_tiles");
 }
 
-// 0x444C90 — slot 62, "diam_map::draw_selected_area": redraw every tile of
-// the selection rectangle directly.
-MATCH_FUNC(0x444C90)
-void C_diam_map_rge::DrawSelectedArea_444C90()
-{
-    int x0, y0, x1, y1;
-    if (sel_154 == 0)
-        return;
-    if (!sel_154->M_5D4190(&x0, &y0, &x1, &y1, 1))
-        return;
-    if (!render_area_20->Lock_45FD90("diam_map::draw_selected_area", 1))
-        return;
-    for (int y = y0; y <= y1; y++)
-        for (int x = x0; x <= x1; x++)
-            DrawTile_f4(x, y, 1, 0);
-    render_area_20->Unlock_45FE10("diam_map::draw_selected_area");
-}
-
 // Minimap view of a world object (unit): owner player, master record,
 // position and minimap colours.
 // local view kept: the unit class C_vt61CE24 models +0x0C/+0xC0 differently.
@@ -668,6 +669,191 @@ public:
     unsigned char mode_c4;        // +0xC4 remembered minimap mode
     unsigned char color_c5;       // +0xC5 remembered colour
 };
+
+// 0x4447D0 — slot 61, draw one map tile (x, y) into the image: the tile's
+// pixel run on its diagonal (skipped when the diagonal is not laid out, the
+// tile is unexplored, or a compressed diagonal skips it); colour `color`, or
+// the terrain colour (flat/sloped), overridden by a minimap-mode-4 object on
+// the tile or its 8 neighbours. `direct` draws straight onto the panel's
+// draw area in the +0x15C colour instead.
+// WIP: 1200 vs 1135 B; logic and block layout match (non-rotated neighbour
+// loops, 17-entry switch with per-case bodies); register roles differ from
+// the entry on (orig esi=this, ebp=y, ecx=x, edi=line then px, ebx=map then
+// the row; ours edi=this, ebx=y ...), which also turns px/py into ebp/esi.
+// Tried map_100 vs map local, operand orders; permute.py 311->274 (decl only).
+extern unsigned int* g_77227c[];  // per-row tile mask bits
+WIP_FUNC(0x4447D0)
+void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char color)
+{
+    unsigned char c = 0;
+    DiamMapLine* line = &lines_130[width_134 - x + y - 1];
+    if (!line->used_02)
+        return;
+    DiamMapWorld* map = map_100;
+    DiamMapTile** rows = map->rows_8e8c;
+    DiamMapTile* tile = &rows[y][x];
+    if (!map->all_visible_8ecd && !(g_77227c[y][x] & player_fc->explored_120))
+        return;
+    short pos;
+    if (x < y)
+        pos = x;
+    else
+        pos = y;
+    if (line->step_20 < 1.0f) {
+        float f = pos * line->step_20;
+        pos = (short)f;
+        if (f - pos >= line->step_20)
+            return;
+    } else
+        pos = (short)(pos * line->step_18);
+    int px = spans_12c[line->span_00].x0 + pos;
+    int py = y0_138 + line->span_00;
+    unsigned char t = tile->terrain_05;
+    short n;
+    short i;
+    if (!direct) {
+        if (color > 0)
+            c = color;
+        else
+            switch (tile->type_04) {
+            case 0:
+                c = map->terrain_8c[t].color_hi_31;
+                break;
+            case 1:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 2:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 3:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 4:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 5:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 6:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 7:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 8:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 9:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 10:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 11:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 12:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 13:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 14:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 15:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            case 16:
+                c = map->terrain_8c[t].color_mid_32;
+                break;
+            }
+        short r = y - 1;
+        while (1) {
+            if (r >= y + 2)
+                break;
+            if (r > -1 && r < height_136) {
+                short col = x - 1;
+                while (1) {
+                    if (col >= x + 2)
+                        break;
+                    if (col > -1 && col < width_134) {
+                        DiamMapTile* nt = &rows[r][col];
+                        if (nt->nobj_0d) {
+                            for (int k = 0; k < nt->nobj_0d; k++) {
+                                DiamMapObj* o = nt->objs_14[k];
+                                if (o->master_08->mode_96 == 4) {
+                                    c = o->master_08->color_98;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    col++;
+                }
+            }
+            r++;
+        }
+        n = line->n_14;
+        if (n_14c == 1) {
+            if (n == 1) {
+                area_16c->SetPixel_460F20(px, py, c);
+                return;
+            }
+            if (n == 2) {
+                area_16c->SetPixel_460F20(px, py, c);
+                area_16c->SetPixel_460F20(px + 1, py, c);
+                return;
+            }
+            for (i = 0; i < n; i++)
+                area_16c->SetPixel_460F20(px + i, py, c);
+        } else {
+            for (short k = 0; k < n_14c; k++)
+                for (i = 0; i < n; i++)
+                    area_16c->SetPixel_460F20(px + i, py + k, c);
+        }
+    } else {
+        py += y_10;
+        px += x_0c;
+        n = line->n_14;
+        if (n_14c == 1) {
+            if (n == 1) {
+                render_area_20->SetPixel_460F20(px, py, b_15c);
+                return;
+            }
+            if (n == 2) {
+                render_area_20->SetPixel_460F20(px, py, b_15c);
+                render_area_20->SetPixel_460F20(px + 1, py, b_15c);
+                return;
+            }
+            for (i = 0; i < n; i++)
+                render_area_20->SetPixel_460F20(px + i, py, b_15c);
+        } else {
+            for (short k = 0; k < n_14c; k++)
+                for (i = 0; i < n; i++)
+                    render_area_20->SetPixel_460F20(px + i, py + k, b_15c);
+        }
+    }
+}
+
+// 0x444C90 — slot 62, "diam_map::draw_selected_area": redraw every tile of
+// the selection rectangle directly.
+MATCH_FUNC(0x444C90)
+void C_diam_map_rge::DrawSelectedArea_444C90()
+{
+    int x0, y0, x1, y1;
+    if (sel_154 == 0)
+        return;
+    if (!sel_154->M_5D4190(&x0, &y0, &x1, &y1, 1))
+        return;
+    if (!render_area_20->Lock_45FD90("diam_map::draw_selected_area", 1))
+        return;
+    for (int y = y0; y <= y1; y++)
+        for (int x = x0; x <= x1; x++)
+            DrawTile_f4(x, y, 1, 0);
+    render_area_20->Unlock_45FE10("diam_map::draw_selected_area");
+}
+
 
 // 0x444D30 — slot 63 (diam_map::draw_objects): gaia objects in white,
 // every other player's doppelgangers and visible objects (ours only when

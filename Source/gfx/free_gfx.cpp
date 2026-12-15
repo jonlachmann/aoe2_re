@@ -435,6 +435,18 @@ int __cdecl Clip_445E70(int bmp, Rect445E70* clip, int* x, int* y, int* w, int* 
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
 extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
 
+// Per-row opaque span of an 8-bit mask image (built by 0x446090).
+struct Span446090 {
+    int empty;                    // +0x00 no opaque pixel in the row
+    int solid;                    // +0x04 no hole between first and last
+    int first;                    // +0x08 first opaque pixel (width when empty)
+    int last;                     // +0x0C last opaque pixel
+};
+struct Mask446090 {
+    int any_clear;                // +0x00 some pixel is 0
+    char pad_04[0x14 - 4];
+    Span446090* rows;             // +0x14 one span per row
+};
 #ifndef MATCHED_NATIVE
 extern int g_66a9a4[];            // per-column source x of a scaled blit
 // 0x445850 — blit (sx,sy,sw,sh) of the 8-bit source DIB onto (x,y,w,h) of the
@@ -511,6 +523,120 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x
         unsigned char* s = sbits + srow * sstride + sx;
         for (int j = 0; j < w; j++)
             d[j] = s[g_66a9a4[j]];
+        d += dstride;
+        fy += ys;
+    }
+}
+
+// 0x445AC0 — Blit_445850 with a transparent colour and an optional 0x446090
+// row-span mask: a mask without clear pixels goes straight to 0x445850;
+// otherwise pixels equal to `transp` are skipped and, unflipped, only each
+// row's opaque span is copied (memcpy when 1:1 and the span is solid).
+// WIP: 944 vs 941 B, logic/layout right; register roles and param-home reuse
+// differ (orig d in edi, w in esi as table counter, masked loop sp=esi,
+// s=ecx, rows in its own slot and fy in mask's home; ours d=esi). The shared
+// byte `c` reproduces the store/reload/`and 0xff` compare. permute: 206->191.
+WIP_FUNC(0x445AC0)
+extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, Rect445E70* clip, int x, int y,
+                                   int w, int h, int sbmp, unsigned char* sbits, Mask446090* mask,
+                                   int sx, int sy, int sw, int sh, int doclip, int flipx, int flipy,
+                                   int transp)
+{
+    unsigned int dstride;
+    int dheight;
+    int ddir;
+    unsigned int sstride;
+    int sheight;
+    int sdir;
+    if (mask && !mask->any_clear) {
+        Blit_445850(dbmp, dbits, clip, x, y, w, h, sbmp, sbits, sx, sy, sw, sh, doclip, flipx, flipy);
+        return;
+    }
+    if (transp < 0)
+        transp = 0;
+    if (doclip && !Clip_445E70(dbmp, clip, &x, &y, &w, &h, &sx, &sy, &sw, &sh, flipx, flipy))
+        return;
+    int xs = (sw << 8) / w;
+    int ys = (sh << 8) / h;
+    sub_446050(dbmp, &dstride, &dheight, &ddir);
+    sub_446050(sbmp, &sstride, &sheight, &sdir);
+    if (flipy)
+        sdir = -sdir;
+    int xinv = (w << 8) / sw;
+    unsigned char* d;
+    if (ddir == 1)
+        d = (unsigned char*)(dstride * y);
+    else
+        d = (unsigned char*)((dheight - y - 1) * dstride);
+    d += (int)dbits;
+    d += x;
+    int acc = sx;
+    int i;
+    if (!flipx) {
+        for (i = 0; i < w; i++) {
+            g_66a9a4[i] = acc >> 8;
+            acc += xs;
+        }
+    } else {
+        for (i = w - 1; i > -1; i--) {
+            g_66a9a4[i] = acc >> 8;
+            acc += xs;
+        }
+    }
+    int row;
+    int fy;
+    unsigned char c;
+    Span446090* rows;
+    if (!flipx && mask && (rows = mask->rows) != 0) {
+        dstride *= ddir;
+        fy = sy << 8;
+        for (row = 0; row < h; row++) {
+            int srow;
+            if (sdir == 1)
+                srow = fy >> 8;
+            else
+                srow = sheight - (fy >> 8) - 1;
+            Span446090* sp = &rows[fy >> 8];
+            unsigned char* s = sbits + srow * sstride + sx;
+            if (!sp->empty) {
+                int a;
+                if (sp->first < sx)
+                    a = 0;
+                else
+                    a = (sp->first - sx) * xinv >> 8;
+                int b = (sp->last - sx + 1) * xinv >> 8;
+                if (b > w)
+                    b = w;
+                if (b > a) {
+                    if (xinv == 256 && sp->solid)
+                        sub_5FE400(d + a, s + a, b - a);
+                    else
+                        for (i = a; i < b; i++) {
+                            c = s[g_66a9a4[i]];
+                            if (c != transp)
+                                d[i] = c;
+                        }
+                }
+            }
+            fy += ys;
+            d += dstride;
+        }
+        return;
+    }
+    dstride *= ddir;
+    fy = sy << 8;
+    for (row = 0; row < h; row++) {
+        int srow;
+        if (sdir == 1)
+            srow = fy >> 8;
+        else
+            srow = sheight - (fy >> 8) - 1;
+        unsigned char* s = sbits + srow * sstride + sx;
+        for (i = 0; i < w; i++) {
+            c = s[g_66a9a4[i]];
+            if (c != transp)
+                d[i] = c;
+        }
         d += dstride;
         fy += ys;
     }
@@ -611,18 +737,6 @@ int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
     return result;
 }
 
-// Per-row opaque span of an 8-bit mask image (built by 0x446090).
-struct Span446090 {
-    int empty;                    // +0x00 no opaque pixel in the row
-    int solid;                    // +0x04 no hole between first and last
-    int first;                    // +0x08 first opaque pixel (width when empty)
-    int last;                     // +0x0C last opaque pixel
-};
-struct Mask446090 {
-    int any_clear;                // +0x00 some pixel is 0
-    char pad_04[0x14 - 4];
-    Span446090* rows;             // +0x14 one span per row
-};
 extern void* __cdecl sub_5F8F80(int size);
 extern void __cdecl sub_5F90B0(void* p);
 

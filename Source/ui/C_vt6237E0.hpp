@@ -69,7 +69,10 @@ struct S6237E0MapLand {           // 0x2C bytes at map record +0x2C
     int f_08;                     // +0x08
     int f_0c;                     // +0x0C
     unsigned char b_10;           // +0x10 team (b_1d == 1)
-    char pad_11[0x1c - 0x11];
+    unsigned char b_11;           // +0x11 (0x4C0AE0 reads it)
+    char pad_12[0x14 - 0x12];
+    int f_14;                     // +0x14
+    int f_18;                     // +0x18
     unsigned char b_1c;           // +0x1C land percent
     unsigned char b_1d;           // +0x1D per-player land (1: own team)
     char pad_1e[0x20 - 0x1e];

@@ -8,7 +8,7 @@ class C_cluster_46BF90 {
 public:
     void method_000();  // sub_46BF90 [matched] — Source/gfx/C_vt620A64.cpp
     void method_001();  // sub_46C130 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_002();  // sub_46DEF0 [wip] — Source/gfx/C_vt620A64.cpp
+    void method_002();  // sub_46DEF0 [matched] — Source/gfx/C_vt620A64.cpp
     void method_003();  // sub_46E1B0 [matched] — Source/gfx/C_vt620A64.cpp
     void method_004();  // sub_46E290 [matched] — Source/gfx/C_vt620A64.cpp
     void method_005();  // sub_46E470 [matched] — Source/gfx/C_vt620A64.cpp

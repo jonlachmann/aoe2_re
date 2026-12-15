@@ -2773,6 +2773,94 @@ int C_vt61CE24::Get_48F970()
     return id_04;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4915B0 — push the candidate position *pos out of every unit found by the
+// last obstruction scan (g_66e380[0..g_66e3f4)) along the line from the
+// unit's position (+0xE4); returns the number of pushes (*pos updated when > 0).
+struct T4915B0Node { char pad_00[4]; int id_04; };
+struct T4915B0Hit { char pad_00[8]; T4915B0Node* node_08; };
+int __cdecl sub_48BF10(int a1);
+// WIP: only the frame slots of d and len are swapped (original len at
+// [esp+0x24], d at +0x28). slotlog: the >0x80 frame is a quicksort on
+// refs*1000/size over creation order; ours (d refs 15, len 4) sorts d first,
+// the original needs d refs <= 12 or len refs 5 plus a creation-order move.
+// Tried: d/e/len at function scope, Magnitude() vs explicit sqrt,
+// `len = (d = ...).Magnitude()`, symbol pads 0..63, permute (no gain).
+WIP_FUNC(0x4915B0)
+int C_vt61CE24::Avoid_4915B0(Vector3* pos)
+{
+    int hits = 0;
+    Vector3 p = *pos;
+    for (int i = 0; i < g_66e3f4; i++) {
+        Vector3 lo, hi, olo, ohi, ov, d, e;
+        T4915B0Hit* h = (T4915B0Hit*)g_66e380[i];
+        lo.x = p.x - master_08->collision_x_34;
+        lo.z = p.z - master_08->collision_y_38;
+        hi.x = p.x + master_08->collision_x_34;
+        hi.z = p.z + master_08->collision_y_38;
+        T4915B0Node* n = h->node_08;
+        if (n == 0)
+            continue;
+        C_vt61CE24* o = (C_vt61CE24*)sub_48BF10((int)((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(n->id_04));
+        if (o == 0)
+            continue;
+        if (o->Get_48E2D0() > g_61c584)
+            continue;
+        olo.x = o->world_x_38 - o->master_08->collision_x_34;
+        olo.z = o->world_y_3c - o->master_08->collision_y_38;
+        ohi.x = o->master_08->collision_x_34 + o->world_x_38;
+        ohi.z = o->master_08->collision_y_38 + o->world_y_3c;
+        if (i > 0 && (hi.x < olo.x || hi.z < olo.z || lo.x > ohi.x || lo.z > ohi.z))
+            continue;
+        d = p - position_E4;
+        float len = d.Magnitude();
+        if (len < g_61d998) {
+            *pos = position_E4;
+            return hits;
+        }
+        if (position_E4.x < o->CopyE4_407CB0().x)
+            ov.x = hi.x - olo.x;
+        else
+            ov.x = ohi.x - lo.x;
+        if (position_E4.z < o->CopyE4_407CB0().z)
+            ov.z = hi.z - olo.z;
+        else
+            ov.z = ohi.z - lo.z;
+        float tx, tz, t;
+        if (d.x > g_61c584)
+            tx = ov.x * len / (float)fabs(d.x);
+        else
+            tx = g_61c584;
+        if (d.z > g_61c584)
+            tz = ov.z * len / (float)fabs(d.z);
+        else
+            tz = 0;
+        if (tx < g_61d998 && tz < g_61d998)
+            continue;
+        if ((tx < tz && tx > g_61d998) || tz < g_61d998)
+            t = tx;
+        else if (tz > g_61d998)
+            t = tz;
+        else
+            continue;
+        t /= len;
+        hits++;
+        if (t <= g_61c584) {
+            p = position_E4;
+        } else {
+            p.x = p.x - t * d.x;
+            p.z = p.z - t * d.z;
+        }
+        e = *pos - p;
+        if (e.Magnitude() < g_61d998)
+            break;
+    }
+    if (hits > 0)
+        *pos = p;
+    return hits;
+}
+#endif
+
 MATCH_FUNC(0x4919A0)
 double C_vt61CE24::Get_4919A0(int unused)
 {
@@ -2785,23 +2873,17 @@ double C_vt61CE24::Get_4919A0(int unused)
 }
 
 // Unit direction from a to b in the ground plane (y dropped); the facing
-// vec_F0 when a == b. Always 1.
-// WIP: the b - a temp is copied to *out through ecx/edx/esi (+ a late
-// push edi) in the original; ours copies one dword at a time through esi.
-// Tried: named temp, const& temp, member-wise copy, reference to *out,
-// memcpy, explicit inline operator= on Vector3 (breaks 5 neighbours).
-// Sweep 2: permuter --loose --types no gain; a by-value temp fed to an inline
-// Set(out, x, y, z) gets the loads-then-stores order but VC6 then forwards the
-// temp into Normalize (worse).
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x4919E0)
+// vec_F0 when a == b. Always 1. The b - a temp goes through a by-value copy
+// helper (loads into ecx/edx/esi, then stores), as in 0x489CD0.
+static inline void CopyV_4919E0(Vector3* d, Vector3 s) { *d = s; }
+MATCH_FUNC(0x4919E0)
 int C_vt61CE24::Dir_4919E0(Vector3* a, Vector3* b, Vector3* out)
 {
     if (a->x == b->x && a->y == b->y && a->z == b->z) {
         *out = forward_F0;
         return 1;
     }
-    *out = *b - *a;
+    CopyV_4919E0(out, *b - *a);
     out->y = 0.0f;
     out->Normalize();
     return 1;

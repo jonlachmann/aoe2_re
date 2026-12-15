@@ -251,6 +251,10 @@ public:
     ~C_vt629458_54CDE0();
     float f40;                    // +0x40
 };
+// W7-6: ralog -l: the Clear_422240 id pick (L283) needs one more round-robin
+// pick before it (cursor 1, needs 2). Tried an L54CDE0* list local, found/cnt/
+// items orders, pl before u, a named id local, a direct owner chain, (short)0x114:
+// no gain. SymPad scan 0..63: no change.
 WIP_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {

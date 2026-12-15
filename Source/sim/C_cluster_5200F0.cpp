@@ -85,6 +85,8 @@ struct TWaveFmt {
 };
 #pragma intrinsic(memset)
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W7-6: SymPad scan 0..63: no change. ralog: stereo is spilled (not coloured),
+// so the reload register comes from spill code, not a round-robin pick.
 WIP_FUNC(0x520170)
 int C_cluster_5200F0::Hook_520170(int a1, int a2)
 {

@@ -557,21 +557,16 @@ int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
     return 0;
 }
 
-// 0x59A080 — index the +0x9EC8 table by (a1,a2,a3,a4) scaled 8 and return
-// whether that pointer entry is non-negative.
-// WIP: only the first pair's load/lea registers differ — original has
-// eax=a1, edx=a2, lea [edx+eax*4]; ours has eax=a2, edx=a1, lea [eax+edx*4].
-// Tried `a2+a1*4`, `a1*4+a2`, split `int i=a1; int j=a2; i=i*4+j`, and
-// `i=a1*4; i+=a2;` — all give ours' swap (register-only plateau).
-WIP_FUNC(0x59A080)
-bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
+// 0x59A080 — whether the connection rect (four -1/0/1 sides, passed by
+// value) has a tile record: the +0x9180 record (0x28 bytes) at index
+// base-4 digits (f0..f3) + 0x55 has a non-negative first field.
+MATCH_FUNC(0x59A080)
+bool C_vt62B308::M_59A080(S59A0Rect r)
 {
-    int i = a1;
-    i = i * 4 + a2;
-    i = a3 + i * 4;
-    i = a4 + i * 4;
-    i = i * 5;
-    int v = *(int*)((char*)this + i * 8 + 0x9ec8);
+    int i = r.f0 * 4 + r.f1;
+    i = r.f2 + i * 4;
+    i = r.f3 + i * 4 + 0x55;
+    int v = *(int*)((char*)this + i * 40 + 0x9180);
     return v >= 0;
 }
 
@@ -639,6 +634,186 @@ int C_vt62B308::Opposite_59A3B0(int dir)
     if (d >= 4)
         d -= 4;
     return d;
+}
+
+// 0x59A3D0 — set side dir of the connection piece at (x, y) to val (0 =
+// choose 1 then -1) and re-seat it: drop the old piece's footprint, step the
+// neighbours that no longer connect (all but keep when keep >= 0, else keep
+// at most a two-sided pair), try the pair with the new side and step out
+// whatever does not fit, then rebuild the piece. Returns the side value used.
+MATCH_FUNC(0x59A3D0)
+int C_vt62B308::M_59A3D0(int x, int y, int dir, int val, int keep)
+{
+    S599FD0Item* found = FindTileObj_599E60(x, y);
+    S59A0Rect rect;
+    rect = ItemRect_599FD0(found);
+    int idxA = -1;
+    int idxB = -1;
+    int valA = 0;
+    int valB = 0;
+    int cur = ((int*)&rect)[dir];
+    if (cur != 0)
+    {
+        if (val == 0)
+            return cur;
+        if (val == cur)
+            return val;
+    }
+    if (found != 0)
+    {
+        for (int i = -1; i < 2; i++)
+        {
+            for (int j = -1; j < 2; j++)
+            {
+                C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+                S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
+                ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
+                    (int)found->f_38 + i, (int)found->f_3c + j);
+            }
+        }
+        found->D_00(1);
+    }
+    int k;
+    if (keep != dir && keep >= 0)
+    {
+        for (k = 0; k < 4; k++)
+        {
+            if (k != keep)
+            {
+                Step_59A240(x, y, k);
+                ((int*)&rect)[k] = 0;
+            }
+        }
+    }
+    else
+    {
+        int n = 0;
+        for (k = 0; k < 4; k++)
+        {
+            if (((int*)&rect)[k] != 0 && k != dir)
+                n++;
+        }
+        if (n == 2)
+        {
+            for (k = 0; k < 4; k++)
+            {
+                int v = ((int*)&rect)[k];
+                if (v != 0 && k != dir)
+                {
+                    if (idxA < 0)
+                    {
+                        idxA = k;
+                        valA = v;
+                    }
+                    else
+                    {
+                        idxB = k;
+                        valB = v;
+                    }
+                    ((int*)&rect)[k] = 0;
+                }
+            }
+        }
+    }
+    int ret;
+    if (val != 0)
+    {
+        ret = val;
+        ((int*)&rect)[dir] = ret;
+        if (idxA > -1)
+        {
+            ((int*)&rect)[idxA] = valA;
+            if (!M_59A080(rect))
+            {
+                ((int*)&rect)[idxA] = 0;
+                Step_59A240(x, y, idxA);
+            }
+        }
+        if (idxB > -1)
+        {
+            ((int*)&rect)[idxB] = valB;
+            if (!M_59A080(rect))
+            {
+                ((int*)&rect)[idxB] = 0;
+                Step_59A240(x, y, idxB);
+            }
+        }
+        if (!M_59A080(rect))
+        {
+            for (k = 0; k < 4; k++)
+            {
+                if (k != dir && ((int*)&rect)[k] != 0)
+                {
+                    Step_59A240(x, y, k);
+                    ((int*)&rect)[k] = 0;
+                }
+            }
+        }
+    }
+    else
+    {
+        ret = 1;
+        ((int*)&rect)[dir] = 1;
+        if (idxA > -1)
+        {
+            ((int*)&rect)[idxA] = valA;
+            if (M_59A080(rect))
+                goto stepB;
+            ((int*)&rect)[idxA] = 0;
+        }
+        if (idxB > -1)
+        {
+            ((int*)&rect)[idxB] = valB;
+            if (!M_59A080(rect))
+                ((int*)&rect)[idxB] = 0;
+            else
+            {
+                valB = 0;
+                goto stepA;
+            }
+        }
+        if (M_59A080(rect))
+            goto stepA;
+        ((int*)&rect)[dir] = -1;
+        ret = -1;
+        if (idxA > -1)
+        {
+            ((int*)&rect)[idxA] = valA;
+            if (M_59A080(rect))
+                goto stepB;
+            ((int*)&rect)[idxA] = 0;
+        }
+        if (idxB > -1)
+        {
+            ((int*)&rect)[idxB] = valB;
+            if (!M_59A080(rect))
+                ((int*)&rect)[idxB] = 0;
+            else
+            {
+                valB = 0;
+                goto stepA;
+            }
+        }
+        if (!M_59A080(rect))
+        {
+            for (k = 0; k < 4; k++)
+            {
+                if (k != dir && ((int*)&rect)[k] != 0)
+                {
+                    Step_59A240(x, y, k);
+                    ((int*)&rect)[k] = 0;
+                }
+            }
+        }
+    stepA:
+        if (valA)
+            Step_59A240(x, y, idxA);
+    stepB:
+        if (valB)
+            Step_59A240(x, y, idxB);
+    }
+    M_59A0C0(x, y, rect);
+    return ret;
 }
 
 // 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC
@@ -954,6 +1129,125 @@ void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
                 ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y, 0, 0, 0);
         }
     }
+}
+
+// 0x59B0E0 — paint terrain into the grown rect until stable: each pass grows
+// the rect by one, then (pass 0) a land tile with water on two opposite sides,
+// or (pass 1) one whose water neighbours touch only diagonally, is filled:
+// itself when `terrain` is water (and the tile is free, 0x59AF30), else each
+// water neighbour. Finally the shore pass (0x59AC20) and the redraw 0x481BA0.
+// WIP (1600 vs 1602): logic, flags and every test/branch match. Remaining is
+// register choice only: the prologue takes the width in ecx (ours eax), the
+// x loop keeps x1 in eax and reloads the tile pointer at the loop top behind
+// a `jmp` (ours keeps x1 in ebx), and (short)(wd + 1) is `lea eax,[edx+1]`
+// (ours inc edx). Tried definition orders, function-scope t/flags, permuter.
+class T481BA0 {
+public:
+    void M_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
+};
+WIP_FUNC(0x59B0E0)
+void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
+{
+#ifndef MATCHED_NATIVE
+    C_vt6213C0* map = (C_vt6213C0*)this;
+    T59AC20Map* w = (T59AC20Map*)this;
+    short wd = (short)map->width;
+    short o_nw = -1 - wd;
+    short o_n = -wd;
+    short o_ne = 1 - wd;
+    char changed;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
+    do {
+        changed = 0;
+        if (x0 > 0)
+            x0--;
+        if (y0 > 0)
+            y0--;
+        if (x1 < map->width - 1)
+            x1++;
+        if (y1 < map->height - 1)
+            y1++;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int y = y0; y <= y1; y++) {
+                M6213Tile* t = &map->rows[y][x0];
+                for (int x = x0; x <= x1; x++, t++) {
+                    char cur = t->terrain;
+                    if (w->IsWater_59ABF0(cur))
+                        continue;
+                    short nw = 0, n = 0, ne = 0, e = 0, se = 0, s = 0, sw = 0, wt = 0;
+                    if (y > 0 && w->IsWater_59ABF0(t[o_n].terrain))
+                        n = 1;
+                    if (y < map->height - 1 && w->IsWater_59ABF0(t[wd].terrain))
+                        s = 1;
+                    if (x > 0 && w->IsWater_59ABF0(t[-1].terrain))
+                        wt = 1;
+                    if (x < map->width - 1 && w->IsWater_59ABF0(t[1].terrain))
+                        e = 1;
+                    if (y > 0) {
+                        if (x > 0 && w->IsWater_59ABF0(t[o_nw].terrain))
+                            nw = 1;
+                        if (x < map->width - 1 && w->IsWater_59ABF0(t[o_ne].terrain))
+                            ne = 1;
+                    }
+                    if (y < map->height - 1) {
+                        if (x > 0 && w->IsWater_59ABF0(t[(short)(wd - 1)].terrain))
+                            sw = 1;
+                        if (x < map->width - 1 && w->IsWater_59ABF0(t[(short)(wd + 1)].terrain))
+                            se = 1;
+                    }
+                    char bad = 0;
+                    if (pass != 0) {
+                        if (nw && ((ne && !n) || (e && !ne) || (sw && !wt) || (s && !sw) || (se && !s && !e)))
+                            bad = 1;
+                        if (ne && !bad && ((nw && !n) || (wt && !nw) || (se && !e) || (s && !se) || (sw && !wt && !s)))
+                            bad = 1;
+                        if (se && !bad && ((ne && !e) || (n && !ne) || (sw && !s) || (wt && !sw) || (nw && !wt && !n)))
+                            bad = 1;
+                        if (sw && !bad && ((nw && !wt) || (n && !nw) || (se && !s) || (e && !se) || (ne && !e && !n)))
+                            bad = 1;
+                        if (!bad)
+                            continue;
+                    } else {
+                        if (!((n && s) || (e && wt)))
+                            continue;
+                    }
+                    if (w->IsWater_59ABF0((char)terrain)) {
+                        if (!((T59AF30*)this)->M_59AF30(x, y))
+                            continue;
+                        ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
+                    } else {
+                        if (nw)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
+                        if (n)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
+                        if (ne)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
+                        if (e)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
+                        if (se)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
+                        if (s)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
+                        if (sw)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
+                        if (wt)
+                            ((T481AA0*)this)->M_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
+                    }
+                    changed = 1;
+                }
+            }
+        }
+    } while (changed);
+    Shore_59AC20(x0, y0, x1, y1, terrain);
+    ((T481BA0*)this)->M_481BA0(0, 0, x0, y0, x1, y1, 0, 0, 0);
+#endif
 }
 
 // 0x59B730 — clamp the rect to the map and forward it with a5 to slot +0x44.

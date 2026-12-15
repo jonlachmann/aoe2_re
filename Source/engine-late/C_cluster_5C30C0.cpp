@@ -1254,6 +1254,8 @@ void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 // W5-14: id/divisor/owner/players-row locals, s before/after best, f/s order:
 // all 18; `d = s - value; value = s; field_1C += d` gives 15 but folds to
 // `add [ecx+0x1c],eax` (different shape).
+// W7-9: SymPad scans (0..63) of 0x5D1B90/0x5D1C80/0x5D1D70: no change; early
+// return / if-else swap / goto / duplicated update tail in the zero arms: no gain.
 WIP_FUNC(0x5D1B90)
 void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {

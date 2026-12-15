@@ -1163,6 +1163,9 @@ int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 // offer it to the children from the +0x5C tail back, else to slot +0xC0.
 // WIP: only the a4/a5 registers swap (original edi=a4, ebx=a5); for/while,
 // cached child, local copies in both orders and permute.py did not flip it.
+// W7: ralog: a5 and a4 tie on prio (26); a5 is loaded first at loop entry so it
+// gets the higher tie and edi. int/unsigned param types, while loop, hoisted
+// node, a 1..20 symbol pad: no change.
 WIP_FUNC(0x4A15B0)
 int C_vt621F6C::Char_4A15B0(unsigned a4, int a5)
 {
@@ -3222,6 +3225,331 @@ public:
 };
 
 
+#ifndef MATCHED_NATIVE
+#include "globals.hpp"
+#include "ui/C_pnl_btn.hpp"
+// 0x503350 — options screen default constructor ("Options", "scr6"): the
+// title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
+// and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
+// scroll bar) and key list (+0x828, with scroll bar) with their labels, the
+// "waiting for key" note (+0x830, hidden); help ids, hotkeys loaded
+// (0x5047A0), tab ring. Address-suffixed EH ctor view over the screen base
+// (0x4B9B30 / 0x4B9B50), like 0x500940.
+class T503350Ctl {
+public:
+    int SetTextId_4AF720(short state, int stringId);
+    void SetTextColors_4BBA80(int color, int shadow);
+    void M_4BBA40(int v);
+    void M_4BBA00(int v);
+    void M_4BD680(int v);
+};
+class B503350 {                   // local view kept: real screen-base ctor/dtor for the EH frame
+public:
+    virtual void vslot_00(int a1);
+    B503350(char* name);          // 0x4B9B30
+    ~B503350();                   // 0x4B9B50
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    void SetF8_4A3410(int a, int b);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    int M_4A4570(void* parent, C_vt621F6C** out, int id, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A3D40(void* parent, C_vt621F6C** out, int id, int a4, int x, int y, int w,
+                 int h, int a9, int a10, int a11);
+    int M_4A3DE0(void* parent, C_vt621F6C** out, char* text, int a4, int x, int y, int w,
+                 int h, int a9, int a10, int a11);
+    int M_4A4830(void* parent, C_vt621F6C** out, char* text, int a4, int x, int y, int w,
+                 int h, int a9, int a10, int a11);
+    int M_4A5230(void* parent, C_vt621F6C** out, int x, int y, int w, int h, int font);
+    int M_4A55F0(C_vt621F6C** out, C_vt621F6C* list, int w);
+    void M_4A6500(C_vt621F6C* p);
+    void M_4A6520(C_vt621F6C* child, int id, int a3);
+    void M_4A1DD0(C_vt621F6C* p);
+    void M_4A1FF0(C_vt621F6C** list, short n);
+    char pad_04[0x14 - 4];
+    int field_14;                 // +0x14
+    int field_18;                 // +0x18
+    char pad_1c[0xdc - 0x1c];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x330 - 0xe0];
+    int field_330;                // +0x330
+    int field_334;                // +0x334
+    char pad_338[0x7e4 - 0x338];
+};
+class C_TRIBE_Screen_Options_503350 : public B503350 {
+public:
+    virtual void vslot_00(int a1);
+    C_TRIBE_Screen_Options_503350();
+    void Reload_5047A0();
+    int mode_7e4;                 // +0x7E4
+    unsigned char waiting_7e8;    // +0x7E8
+    char pad_7e9[3];
+    C_vt621F6C* title_7ec;        // +0x7EC
+    C_vt621F6C* info_7f0;         // +0x7F0
+    C_vt621F6C* field_7f4;        // +0x7F4
+    C_vt621F6C* field_7f8;        // +0x7F8
+    C_vt621F6C* btn_7fc[5];       // +0x7FC back + 4 tabs
+    C_vt621F6C* field_810;        // +0x810
+    C_vt621F6C* field_814;        // +0x814
+    C_vt621F6C* group_lbl_818;    // +0x818
+    C_vt621F6C* group_list_81c;   // +0x81C
+    C_vt621F6C* group_bar_820;    // +0x820
+    C_vt621F6C* key_lbl_824;      // +0x824
+    C_vt621F6C* key_list_828;     // +0x828
+    C_vt621F6C* key_bar_82c;      // +0x82C
+    C_vt621F6C* note_830;         // +0x830
+    int field_834;                // +0x834
+    int group_838;                // +0x838
+    void* hotkeys_83c;            // +0x83C
+    int caret_840;                // +0x840
+    unsigned last_844;            // +0x844
+    unsigned interval_848;        // +0x848
+};
+extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
+#define CTL503350(p) ((T503350Ctl*)(p))
+// WIP (w7, 7 real diff lines): everything matches except that the original
+// gives the 0x4B9B60 failure (`field_dc = 1; return;`) its own epilogue
+// (`mov eax,esi; pop x4; mov ecx,[esp+0x28]`) where ours jumps to the shared
+// one. Tried goto-done for the other failures, if/else arms, SymPad scan
+// 0..63 (flat). Sibling 0x5038A0 (same source shape) shares its epilogue.
+// The tab ring passes 6 entries of a 7-slot array with [4] = +0x80C and
+// [6] unset (as the original).
+WIP_FUNC(0x503350)
+C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Options")
+{
+    C_vt621F6C* ring[7];
+    for (int k = 0; k < 5; k++)
+        btn_7fc[k] = 0;
+    field_814 = 0;
+    mode_7e4 = 0;
+    key_list_828 = 0;
+    key_bar_82c = 0;
+    hotkeys_83c = g_6645c4->hotkeys_10A4;
+    waiting_7e8 = 0;
+    title_7ec = 0;
+    field_7f4 = 0;
+    group_lbl_818 = 0;
+    group_list_81c = 0;
+    group_bar_820 = 0;
+    key_lbl_824 = 0;
+    info_7f0 = 0;
+    field_7f8 = 0;
+    note_830 = 0;
+    group_838 = 0;
+    caret_840 = 0;
+    last_844 = 0;
+    interval_848 = GetCaretBlinkTime();
+    int dd = g_6645c4->drawArea_6C;
+    if (!M_4B9B60(dd, "scr6", 0xc3a4, 1)) {
+        field_dc = 1;
+        return;
+    }
+    SetF8_4A3410(field_14, field_18);
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    if (!M_4A4570(this, &title_7ec, 0x2454, 0x2d, 0xf, 0x2c6, 0x1e, 1, 1, 0, 0))
+        return;
+    if (!M_4A3D40(this, &btn_7fc[0], 0x3ea, 0, 0x30b, 0, 0x11, 0x11, -1, -1, 0))
+        return;
+    int i = 1;
+    for (int y = 0x91; y < 0x145; i++, y += 0x2d) {
+        if (!M_4A3DE0(this, &btn_7fc[i], g_662be0, 0, 0xa, y, 0xc8, 0x28, 0, 0, i))
+            return;
+    }
+    M_4A4830(this, &info_7f0, g_662be0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
+    M_4A6500(info_7f0);
+    CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
+    CTL503350(info_7f0)->M_4BBA40(2);
+    CTL503350(btn_7fc[3])->SetTextId_4AF720(0, 0x2457);
+    btn_7fc[3]->slot_07(0x182, 0x194, 0x168, 0x25);
+    CTL503350(btn_7fc[1])->SetTextId_4AF720(0, 0x4d03);
+    btn_7fc[1]->slot_07(0x182, 0x1ba, 0x168, 0x25);
+    CTL503350(btn_7fc[4])->SetTextId_4AF720(0, 0x4d04);
+    btn_7fc[4]->slot_07(0x5f, 0x170, 0x104, 0x25);
+    CTL503350(btn_7fc[2])->SetTextId_4AF720(0, 0x4d05);
+    btn_7fc[2]->slot_07(0x7f, 0x21e, 0xbf, 0x25);
+    C_pnl_btn* back = (C_pnl_btn*)btn_7fc[2];
+    back->hotkey_2a8 = 0x1b;
+    back->hotkeyShift_2ac = 0;
+    back->hotkeyCtrl_2b0 = 0;
+    back->hotkeyAlt_2b4 = 0;
+    if (!M_4A4570(this, &group_lbl_818, 0x2455, 0x5f, 0x48, 0xcd, 0x17, 0, 0, 0, 0))
+        return;
+    if (!M_4A5230(this, &group_list_81c, 0x5f, 0x5f, 0x104, 0x109, 0xa))
+        return;
+    if (!M_4A55F0(&group_bar_820, group_list_81c, 0x14))
+        return;
+    if (!M_4A4570(this, &note_830, 0x4d15, 0x186, 0x2d, 0x152, 0x20, 0, 0, 0, 0))
+        return;
+    note_830->SetActive_14(0);
+    CTL503350(note_830)->SetTextColors_4BBA80(0xff, 0);
+    if (!M_4A4570(this, &key_lbl_824, 0x2454, 0x182, 0x48, 0xc8, 0x17, 0, 0, 0, 0))
+        return;
+    if (!M_4A5230(this, &key_list_828, 0x182, 0x5f, 0x168, 0x131, 0xa))
+        return;
+    if (!M_4A55F0(&key_bar_82c, key_list_828, 0x14))
+        return;
+    CTL503350(key_list_828)->M_4BD680(0xf0);
+    *(int*)((char*)key_list_828 + 0x174) = 1;
+    CTL503350(key_list_828)->M_4BBA00(2);
+    M_4A6520(btn_7fc[1], 0x79e0, -1);
+    M_4A6520(btn_7fc[3], 0x79e1, -1);
+    M_4A6520(btn_7fc[4], 0x79e3, -1);
+    M_4A6520(btn_7fc[2], 0x79e4, -1);
+    M_4A6520(group_list_81c, 0x79e5, -1);
+    M_4A6520(key_list_828, 0x79e6, -1);
+    Reload_5047A0();
+    ring[0] = group_list_81c;
+    ring[1] = key_list_828;
+    ring[2] = btn_7fc[3];
+    ring[3] = btn_7fc[1];
+    ring[4] = btn_7fc[4];
+    ring[5] = btn_7fc[2];
+    M_4A1FF0(ring, 6);
+    M_4A1DD0(group_list_81c);
+}
+
+// 0x5038A0 — options screen constructor with a mode (+0x7E4; 1 returns to
+// the "Game Screen"): as 0x503350, but the panel is set up centred on the
+// 800x600 screen (0x4A23E0) and made the focus panel (0x4A1E50, 0x49F850);
+// the cancel-side tab (+0x804) uses text 0x4D06.
+struct T5038A0Dd {                // DirectDraw object (g->+0x6C)
+    char pad_00[0x18];
+    int w_18;                     // +0x18 screen width
+    int h_1c;                     // +0x1C screen height
+};
+class C_TRIBE_Screen_Options_5038A0 : public B503350 {
+public:
+    virtual void vslot_00(int a1);
+    C_TRIBE_Screen_Options_5038A0(int mode);
+    void Reload_5047A0();
+    int mode_7e4;                 // +0x7E4
+    unsigned char waiting_7e8;    // +0x7E8
+    char pad_7e9[3];
+    C_vt621F6C* title_7ec;        // +0x7EC
+    C_vt621F6C* info_7f0;         // +0x7F0
+    C_vt621F6C* field_7f4;        // +0x7F4
+    C_vt621F6C* field_7f8;        // +0x7F8
+    C_vt621F6C* btn_7fc[5];       // +0x7FC back + 4 tabs
+    C_vt621F6C* field_810;        // +0x810
+    C_vt621F6C* field_814;        // +0x814
+    C_vt621F6C* group_lbl_818;    // +0x818
+    C_vt621F6C* group_list_81c;   // +0x81C
+    C_vt621F6C* group_bar_820;    // +0x820
+    C_vt621F6C* key_lbl_824;      // +0x824
+    C_vt621F6C* key_list_828;     // +0x828
+    C_vt621F6C* key_bar_82c;      // +0x82C
+    C_vt621F6C* note_830;         // +0x830
+    int field_834;                // +0x834
+    int group_838;                // +0x838
+    void* hotkeys_83c;            // +0x83C
+    int caret_840;                // +0x840
+    unsigned last_844;            // +0x844
+    unsigned interval_848;        // +0x848
+
+    int M_4A23E0(T5038A0Dd* dd, int a2, char* name, int id, int a5, int x, int y,
+                 int w, int h, int a10);
+    void M_4A1E50(int a1, short a2);
+};
+MATCH_FUNC(0x5038A0)
+C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350("Options")
+{
+    C_vt621F6C* ring[7];
+    for (int k = 0; k < 5; k++)
+        btn_7fc[k] = 0;
+    field_814 = 0;
+    mode_7e4 = mode;
+    key_list_828 = 0;
+    key_bar_82c = 0;
+    hotkeys_83c = g_6645c4->hotkeys_10A4;
+    waiting_7e8 = 0;
+    title_7ec = 0;
+    field_7f4 = 0;
+    group_lbl_818 = 0;
+    group_list_81c = 0;
+    group_bar_820 = 0;
+    key_lbl_824 = 0;
+    info_7f0 = 0;
+    field_7f8 = 0;
+    group_838 = 0;
+    note_830 = 0;
+    caret_840 = 0;
+    last_844 = 0;
+    interval_848 = GetCaretBlinkTime();
+    T5038A0Dd* dd = (T5038A0Dd*)g_6645c4->drawArea_6C;
+    if (!M_4A23E0(dd, 0, "scr6", 0xc3a4, 0, dd->w_18 / 2 - 400, dd->h_1c / 2 - 300, 800, 600, 0)) {
+        field_dc = 1;
+        return;
+    }
+    M_4A1E50(1, 0);
+    g_66EA48.SetFocusPanel_49F850((int)this);
+    SetF8_4A3410(field_14, field_18);
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    if (!M_4A4570(this, &title_7ec, 0x2454, 0x2d, 0xf, 0x2c6, 0x1e, 1, 1, 0, 0))
+        return;
+    if (!M_4A3D40(this, &btn_7fc[0], 0x3ea, 0, 0x30b, 0, 0x11, 0x11, -1, -1, 0))
+        return;
+    int i = 1;
+    for (int y = 0x91; y < 0x145; i++, y += 0x2d) {
+        if (!M_4A3DE0(this, &btn_7fc[i], g_662be0, 0, 0xa, y, 0xc8, 0x28, 0, 0, i))
+            return;
+    }
+    M_4A4830(this, &info_7f0, g_662be0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
+    M_4A6500(info_7f0);
+    CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
+    CTL503350(info_7f0)->M_4BBA40(2);
+    CTL503350(btn_7fc[3])->SetTextId_4AF720(0, 0x2457);
+    btn_7fc[3]->slot_07(0x182, 0x194, 0x168, 0x25);
+    CTL503350(btn_7fc[1])->SetTextId_4AF720(0, 0x4d03);
+    btn_7fc[1]->slot_07(0x182, 0x1ba, 0x168, 0x25);
+    CTL503350(btn_7fc[4])->SetTextId_4AF720(0, 0x4d04);
+    btn_7fc[4]->slot_07(0x5f, 0x170, 0x104, 0x25);
+    CTL503350(btn_7fc[2])->SetTextId_4AF720(0, 0x4d06);
+    btn_7fc[2]->slot_07(0x6b, 0x21e, 0xe7, 0x25);
+    C_pnl_btn* back = (C_pnl_btn*)btn_7fc[2];
+    back->hotkey_2a8 = 0x1b;
+    back->hotkeyShift_2ac = 0;
+    back->hotkeyCtrl_2b0 = 0;
+    back->hotkeyAlt_2b4 = 0;
+    if (!M_4A4570(this, &group_lbl_818, 0x2455, 0x5f, 0x48, 0xcd, 0x17, 0, 0, 0, 0))
+        return;
+    if (!M_4A5230(this, &group_list_81c, 0x5f, 0x5f, 0x104, 0x109, 0xa))
+        return;
+    if (!M_4A55F0(&group_bar_820, group_list_81c, 0x14))
+        return;
+    if (!M_4A4570(this, &note_830, 0x4d15, 0x186, 0x2d, 0x152, 0x20, 0, 0, 0, 0))
+        return;
+    note_830->SetActive_14(0);
+    CTL503350(note_830)->SetTextColors_4BBA80(0xff, 0);
+    if (!M_4A4570(this, &key_lbl_824, 0x2454, 0x182, 0x48, 0xc8, 0x17, 0, 0, 0, 0))
+        return;
+    if (!M_4A5230(this, &key_list_828, 0x182, 0x5f, 0x168, 0x131, 0xa))
+        return;
+    if (!M_4A55F0(&key_bar_82c, key_list_828, 0x14))
+        return;
+    CTL503350(key_list_828)->M_4BD680(0xf0);
+    *(int*)((char*)key_list_828 + 0x174) = 1;
+    CTL503350(key_list_828)->M_4BBA00(2);
+    M_4A6520(btn_7fc[1], 0x79e0, -1);
+    M_4A6520(btn_7fc[3], 0x79e1, -1);
+    M_4A6520(btn_7fc[4], 0x79e3, -1);
+    M_4A6520(btn_7fc[2], 0x79e4, -1);
+    M_4A6520(group_list_81c, 0x79e5, -1);
+    M_4A6520(key_list_828, 0x79e6, -1);
+    Reload_5047A0();
+    ring[0] = group_list_81c;
+    ring[1] = key_list_828;
+    ring[2] = btn_7fc[3];
+    ring[3] = btn_7fc[1];
+    ring[4] = btn_7fc[4];
+    ring[5] = btn_7fc[2];
+    M_4A1FF0(ring, 6);
+    M_4A1DD0(group_list_81c);
+}
+#endif
+
+
 // 0x503E00 — options screen destructor: drop the 0x5047D0 hook, refresh the
 // "Game Screen" panel (0x4DA260), release the child panels (0x4A2120 on
 // +0x7EC/+0x7F4/+0x7FC[5]/+0x814), delete +0x828/+0x82C and the cleared
@@ -3376,6 +3704,111 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
         slot_11();
     }
 }
+
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_472E50.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+// 0x504110 — slot +0xC4 (child notify): a click on the key list starts
+// waiting for a key, a group-list pick refills the key list, "YesNoDialog"
+// yes (0) restores all default hotkeys; the screen's buttons (type 3, code 1)
+// by id: 0 quit (0x41F5F0), 1 reset the selected key to its default (clearing
+// the line that already uses it), 2 back to the Game Screen (re-opening the
+// Config Dialog) or the Main Menu, 3 wait for a key, 4 ask to reset all.
+// Id 1 writes the default key back with the OLD ctrl/alt/shift flags (as
+// the original does). Case bodies are in original body-address order.
+class T504110Hk {                 // 0x472EF0 with byte flags (pushed as dwords)
+public:
+    void SetHotkey_472EF0(int row, int col, int key, unsigned char ctrl,
+                          unsigned char alt, unsigned char shift, int id);
+};
+#define Lst504110(p) ((C_pnl_lst*)(p))
+#define Hk504110(p) ((T504110Hk*)(p))
+MATCH_FUNC(0x504110)
+int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, int id2)
+{
+    int row;
+    unsigned char ctrl, alt, shift;
+    if (reactivatePanel_830)
+        reactivatePanel_830->SetActive_14(0);
+    if (code == 3) {
+        if (who == (C_vt621F6C*)keyList_828) {
+            waitingForKey_7e8 = 1;
+            SetRedraw_20(1);
+            return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
+        }
+    } else if (code == 2 && who == (C_vt621F6C*)groupList_81c) {
+        group_838 = groupList_81c->GetSelection_4BD3E0();
+        FillKeys_504560(group_838);
+        return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
+    }
+    if (((S4A2060*)who)->Get_4A2060() && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "YesNoDialog")) {
+        if (code == 0) {
+            hotkeys_83c->SetDefaultHotkeys_539C80();
+            FillKeys_504560(group_838);
+            SetRedraw_20(2);
+        }
+        return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
+    }
+    if (who && who->panel_type_f2 == 3 && code == 1) {
+        switch (id1) {
+        case 0:
+            g_6645c4->M_41F5F0();
+            return 1;
+        case 2:
+            g_6645c4->Hook_421E60();
+            if (mode_7e4 == 1) {
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Options");
+                new T44C1E0Opts(0, (C_vt621F6C*)g_66EA48.FindPanel_49F630("Game Screen"));
+                return 1;
+            }
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_66EA48.DestroyPanel_49F960("Options");
+            return 1;
+        case 4:
+            SetRedraw_20(2);
+            Set_4A39C0(0, 0xffffff);
+            M_4A5F70(GetString_4A2180(0x4d16), 0, 0, 0x1c2, 0x64);
+            return 1;
+        case 1: {
+            int sel = Lst504110(keyList_828)->GetSelection_4BD3E0();
+            int v = Lst504110(keyList_828)->GetSelectedValue_4BD5A0();
+            row = v >> 16;
+            int col = v & 0xff;
+            int key = ((C_cluster_472E50*)hotkeys_83c)->GetKey_472E50(row, col, &ctrl, &alt, &shift);
+            unsigned char octrl = ctrl;
+            int orow = row;
+            unsigned char oalt = alt;
+            unsigned char oshift = shift;
+            hotkeys_83c->SetDefaultHotkey_53BD10(orow, col);
+            int nk = ((C_cluster_472E50*)hotkeys_83c)->GetKey_472E50(row, col, &ctrl, &alt, &shift);
+            Hk504110(hotkeys_83c)->SetHotkey_472EF0(orow, col, key, octrl, oalt, oshift, -1);
+            int r = hotkeys_83c->ClearKey_53B9E0(&row, nk, alt, ctrl, shift);
+            if (r != -1) {
+                int nv = (r & 0xff) | (row << 16);
+                int line = Lst504110(keyList_828)->FindValue_4BD400(nv);
+                hotkeys_83c->SetHotkey_472EF0(row, r, 0, 0, 0, 0, -1);
+                if (line != -1)
+                    Lst504110(keyList_828)->ReplaceLine_4BD2B0(
+                        line, (int)Lst504110(keyList_828)->GetLineText_11C(line), (int)"???", nv);
+                if (reactivatePanel_830)
+                    reactivatePanel_830->SetActive_14(1);
+            }
+            Hk504110(hotkeys_83c)->SetHotkey_472EF0(orow, col, nk, octrl, oalt, oshift, -1);
+            FillKeys_504560(group_838);
+            Lst504110(keyList_828)->SetCurLine_4BCEB0(sel);
+            SetRedraw_20(1);
+            return 1;
+        }
+        case 3:
+            waitingForKey_7e8 = 1;
+            SetRedraw_20(1);
+            return 1;
+        }
+    }
+    return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
+}
+#endif
 
 // 0x504560 — fill the selected-line list (+0x828) with the hotkeys of a
 // group: one line per named entry, value (group << 16) + index, text the key

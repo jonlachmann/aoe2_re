@@ -101,6 +101,9 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
     int r = rand_5FCA45() * n / 32767;
     return (float)(r * (6.2831853 / n));
 }
+// W7-3: `g = sprite_10` for the test plus `n = sprite_10->facets_60` re-read inside gives
+// the original's memory compare and [reg+0x60] reload, but not the `mov edx,eax` copy
+// (and the tail's mov edx/eax pick); RandFacing(g), a second local h, symbol pads: no.
 // W5-04: sprite local inside the if, this-taking RandFacing/CanFace helpers, inline int
 // n/r/a: no change (the original reloads facets through a copied pointer).
 WIP_FUNC(0x48C240)

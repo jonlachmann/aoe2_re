@@ -48,6 +48,7 @@ public:
     int Wheel_504970(unsigned msg, unsigned w, int l); // slot +0x84
     void Bind_5049E0(int key, int a2, int a3, int ctrl, int shift); // rebind the selected hotkey
     int Key_504BB0(int key, int a5, int alt, int ctrl, int shift); // slot +0x58
+    int Notify_504110(C_vt621F6C* who, int code, int id1, int id2); // slot +0xC4
 
     int Nop_407C00(int a, int b);
     int Nop_407C10(int a, int b, int c, int d);

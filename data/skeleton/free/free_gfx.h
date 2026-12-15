@@ -39,7 +39,7 @@ void sub_4429B0();  // size 48, calls 2, matched, module gfx
 void sub_4429E0();  // size 902, calls 2, matched, module gfx
 void sub_442D70();  // size 387, calls 0, matched, module gfx
 void sub_442F60();  // size 752, calls 2, matched, module gfx
-void sub_443290();  // size 994, calls 1, lifted, module gfx
+void sub_443290();  // size 994, calls 1, matched, module gfx
 void sub_4436B0();  // size 20, calls 2, matched, module gfx
 void sub_4437C0();  // size 47, calls 0, matched, module gfx
 void sub_4437F0();  // size 20, calls 0, matched, module gfx
@@ -60,12 +60,12 @@ void sub_4456A0();  // size 167, calls 3, matched, module gfx
 void sub_445750();  // size 150, calls 2, matched, module gfx
 void sub_4457F0();  // size 16, calls 2, matched, module gfx
 void sub_445850();  // size 609, calls 3, wip, module gfx
-void sub_445AC0();  // size 941, calls 4, lifted, module gfx
+void sub_445AC0();  // size 941, calls 4, wip, module gfx
 void sub_445E70();  // size 475, calls 0, matched, module gfx
 void sub_446050();  // size 58, calls 0, matched, module gfx
 void sub_446090();  // size 337, calls 3, wip, module gfx
 void sub_4461F0();  // size 740, calls 13, matched, module gfx
-void sub_446840();  // size 999, calls 6, lifted, module gfx
+void sub_446840();  // size 999, calls 6, matched, module gfx
 void sub_446C30();  // size 33, calls 0, matched, module gfx
 void sub_446C60();  // size 52, calls 0, matched, module gfx
 void sub_446CA0();  // size 101, calls 0, matched, module gfx
@@ -75,7 +75,7 @@ void sub_446D50();  // size 277, calls 0, matched, module gfx
 void sub_446E70();  // size 35, calls 0, matched, module gfx
 void sub_446EA0();  // size 1611, calls 25, lifted, module gfx
 void sub_447530();  // size 282, calls 2, matched, module gfx
-void sub_4477D0();  // size 592, calls 20, lifted, module gfx
+void sub_4477D0();  // size 592, calls 20, matched, module gfx
 void sub_447C10();  // size 248, calls 3, matched, module gfx
 void sub_447DD0();  // size 45, calls 3, matched, module gfx
 void sub_447E00();  // size 752, calls 22, wip, module gfx
@@ -98,7 +98,7 @@ void sub_44CFC0();  // size 13, calls 0, matched, module gfx
 void sub_44D1B0();  // size 487, calls 6, matched, module gfx
 void sub_44D7E0();  // size 2797, calls 44, matched, module gfx
 void sub_44E2F0();  // size 340, calls 4, matched, module gfx
-void sub_44EA30();  // size 260, calls 1, wip, module gfx
+void sub_44EA30();  // size 260, calls 1, matched, module gfx
 void sub_44EB40();  // size 102, calls 3, matched, module gfx
 void sub_44EC60();  // size 139, calls 6, matched, module gfx
 void sub_44ED50();  // size 176, calls 5, matched, module gfx
@@ -138,8 +138,8 @@ void TribeTechHelpScreen::draw_highlight();  // size 1388, calls 4, lifted, modu
 void sub_459090();  // size 597, calls 2, wip, module gfx
 void sub_459310();  // size 239, calls 0, wip, module gfx
 void sub_459C90();  // size 399, calls 0, wip, module gfx
-void sub_459E20();  // size 939, calls 3, lifted, module gfx
-void sub_45A1D0();  // size 820, calls 0, lifted, module gfx
+void sub_459E20();  // size 939, calls 3, wip, module gfx
+void sub_45A1D0();  // size 820, calls 0, wip, module gfx
 void sub_45A5E0();  // size 132, calls 2, matched, module gfx
 void sub_45A670();  // size 425, calls 9, matched, module gfx
 void sub_45A820();  // size 744, calls 8, wip, module gfx

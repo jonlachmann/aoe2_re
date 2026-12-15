@@ -216,14 +216,16 @@ struct TCmdObj {
     virtual void V_14C(); virtual void V_150(); virtual void V_154(); virtual void V_158();
     virtual void V_15C(); virtual void V_160(); virtual void V_164(); virtual void V_168();
     virtual void V_16C(); virtual void V_170(); virtual void V_174(); virtual void V_178();
-    virtual void V_17C(); virtual void V_180(); virtual void V_184(); virtual void V_188();
+    virtual void MoveTo_17C(float x, float y, float z, int a4, int a5, int a6);
+    virtual void V_180(); virtual void V_184(); virtual void V_188();
     virtual void V_18C(); virtual void V_190(); virtual void V_194(); virtual void V_198();
     virtual void V_19C(); virtual void V_1A0(); virtual void V_1A4(); virtual void V_1A8();
     virtual void V_1AC(); virtual void V_1B0(); virtual void V_1B4(); virtual void V_1B8();
     virtual void V_1BC(); virtual void V_1C0(); virtual void V_1C4(); virtual void V_1C8();
     virtual void V_1CC(); virtual void V_1D0(); virtual void V_1D4(); virtual void V_1D8();
     virtual void V_1DC(); virtual void V_1E0(); virtual void V_1E4(); virtual void V_1E8();
-    virtual void V_1EC(); virtual void V_1F0(); virtual void V_1F4(); virtual void V_1F8();
+    virtual void AddWaypoint_1EC(float x, float y, float z);
+    virtual void ClearWaypoints_1F0(); virtual void V_1F4(); virtual void V_1F8();
     virtual void V_1FC(); virtual void V_200(); virtual void V_204(); virtual void V_208();
     virtual void V_20C(); virtual void V_210(); virtual void V_214(); virtual void V_218();
     virtual void V_21C(); virtual void V_220(); virtual void V_224(); virtual void V_228();
@@ -248,7 +250,7 @@ struct TCmdObj {
 };
 class TCmdGroup {                 // unit group (world 0x5EB0F0)
 public:
-    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
+    virtual void V_00(); virtual float* Pos_04(); virtual void V_08(); virtual void V_0C();
     virtual void V_10(); virtual void V_14(); virtual void V_18(); virtual void V_1C();
     virtual void V_20(); virtual void V_24(); virtual void V_28(); virtual void V_2C();
     virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
@@ -1677,6 +1679,143 @@ void C_vt61E8A0::DoFollow_43C8C0(unsigned char* cmd)
                 o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2c8, *(int*)(cmd + 4),
                     t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40,
                     o->type_08->f2c * 0.5f, 1, 0, 100);
+        }
+    }
+}
+
+struct TCmdPatrol {               // patrol order command (0x43C9B0)
+    unsigned char kind_00;        // +0x00
+    unsigned char count_01;       // +0x01 units
+    unsigned char points_02;      // +0x02 waypoints (max 10)
+    char pad_03;
+    float xs_04[10];              // +0x04
+    float ys_2c[10];              // +0x2C
+    int ids_54[1];                // +0x54
+};
+
+// 0x43C9B0 — patrol command: regroup the listed units (0x665660, singles
+// in range of the last point allowed) into world unit groups and give each
+// group the waypoints (points closer than 1 tile to the previous one are
+// dropped; the last one starts the move, 0x46DEF0); cross-link the touched
+// groups, then give every unit its own filtered waypoints (slots +0x1EC /
+// +0x17C) and set its action to patrol (0x2C7 / 0x262) toward the last point.
+MATCH_FUNC(0x43C9B0)
+void C_vt61E8A0::DoPatrol_43C9B0(unsigned char* cmd)
+{
+    TCmdPatrol* c = (TCmdPatrol*)cmd;
+    int n = c->count_01;
+    g_6670ac.count = 0;
+    g_665660.Build_43ECC0(c->ids_54, n, 0, c->xs_04[c->points_02 - 1], c->ys_2c[c->points_02 - 1], 1);
+    for (int i = 0; i < g_665660.groupCount_A8; i++)
+    {
+        int* gids = g_665660.Ids_43EC20(i);
+        int gcnt = g_665660.Count_43EC00(i);
+        if (gids == 0 || gcnt <= 0)
+            continue;
+        TCmdGroup* g;
+        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        if (gid != -1) {
+            g = world_04->Group_5EB0F0(gid);
+            if (g == 0)
+                continue;
+            if (g->count_d0 != gcnt)
+                g = world_04->NewGroup_5EB120(1);
+        } else
+            g = world_04->NewGroup_5EB120(1);
+        if (g == 0)
+            continue;
+        if (g->Reset_94(1) == 1)
+        {
+            g->field_c8 = g_665660.field_00;
+            for (int k = 0; k < gcnt; k++)
+                g->Add_46BCE0(gids[k], -1);
+            g->M_46CE10(0);
+            g->M_46D390();
+        }
+        if (g_6670ac.count < 40)
+        {
+            g_6670ac.ids[g_6670ac.count] = g->id_c4;
+            g_6670ac.count++;
+        }
+        int* st = &g->stamp_e0;
+        *st = g_669554;
+        float px[10];
+        float py[10];
+        int cnt = 0;
+        float lx = g->Pos_04()[0];
+        float ly = g->Pos_04()[2];
+        for (int k = 0; k < c->points_02; k++)
+        {
+            float dx = c->xs_04[k] - lx;
+            float dy = c->ys_2c[k] - ly;
+            if (dx < 1.0f && dx > -1.0f && dy < 1.0f && dy > -1.0f)
+                continue;
+            px[cnt] = c->xs_04[k];
+            py[cnt] = c->ys_2c[k];
+            lx = c->xs_04[k];
+            cnt++;
+            ly = c->ys_2c[k];
+        }
+        if (cnt > 0)
+        {
+            for (int j = 0; j < cnt - 1; j++)
+                g->M_46E1B0(px[j], py[j]);
+            g->Order_46DEF0(0, px[cnt - 1], py[cnt - 1], 0, 1);
+        }
+    }
+    for (int l = 0; l < g_6670ac.count; l++)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[l]);
+        if (g)
+            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+    }
+    g_669554++;
+    for (int u = 0; u < g_665660.unitCount_04; u++)
+    {
+        TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
+        if (o == 0)
+            continue;
+        if (o->group_78 != -1)
+        {
+            TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+            if (g)
+                g->Remove_46BE70(o->id_04);
+        }
+        o->ClearWaypoints_1F0();
+        o->M_52C120();
+        o->SetF_148(1);
+        int k;
+        for (k = 0; k < g_665660.unitCount_04; k++)
+            if (k != u)
+                o->Link_52C080(g_665660.Unit_43EBB0(k));
+        float px[10];
+        float py[10];
+        int cnt = 0;
+        float lx = o->x_38;
+        float ly = o->y_3c;
+        for (k = 0; k < c->points_02; k++)
+        {
+            float dx = c->xs_04[k] - lx;
+            float dy = c->ys_2c[k] - ly;
+            if (dx < 1.0f && dx > -1.0f && dy < 1.0f && dy > -1.0f)
+                continue;
+            px[cnt] = c->xs_04[k];
+            py[cnt] = c->ys_2c[k];
+            lx = c->xs_04[k];
+            cnt++;
+            ly = c->ys_2c[k];
+        }
+        if (cnt == 0)
+            continue;
+        for (int j = 0; j < cnt - 1; j++)
+            o->AddWaypoint_1EC(px[j], py[j], o->z_40);
+        o->MoveTo_17C(px[cnt - 1], py[cnt - 1], o->z_40, 0, 1, 0);
+        if (o->Act_52BDA0())
+        {
+            o->Act_52BDA0()->SetOrder_412BE0(0x2c7);
+            o->Act_52BDA0()->SetAction_412BF0(0x262);
+            o->Act_52BDA0()->SetTarget_416DA0(-1, -1, c->xs_04[c->points_02],
+                                              c->ys_2c[c->points_02], o->z_40);   // sic: one past the last point
         }
     }
 }

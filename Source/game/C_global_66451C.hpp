@@ -375,7 +375,7 @@ public:
     void ReceiveMessages_427200();              // 0x427200
     void PingIdlePlayers_427410(int a1);        // 0x427410
     int HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
-    void EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type, unsigned char sub,
+    int EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type, unsigned char sub,
                   char* data, int len, int from, int to); // 0x4284B0 evaluate a player message
     void HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to); // 0x429A50 system message
     int SendPing_427490(int player);     // 0x427490
@@ -420,6 +420,7 @@ public:
     int SendZoneMessage_42FC30(void* data, unsigned int len); // 0x42FC30
     int Kick_42F940(unsigned int p); // 0x42F940 kick
     int M_42B300();               // 0x42B300
+    int ResendOldest_42B3F0();    // 0x42B3F0
     void M_42DFB0(char* name, void* guid, int n); // 0x42DFB0
     int M_433350();               // 0x433350 comm tick
     long HostSession_42E730(int a1, int a2, int a3); // 0x42E730 host a session
@@ -514,6 +515,7 @@ public:
     int UnlinkLevel_42C2A0();               // 0x42C2A0 unlink one level
     void UnlinkToLevel_42D020(int level);     // 0x42D020
     char* ReadyString_42D4B0();             // 0x42D4B0
+    char* DebugLine_42D6C0(unsigned char line); // 0x42D6C0 debug overlay line
     void Clear206C_431D90();      // 0x431D90
     int GetHostOptions_42FB70(int* out);     // 0x42FB70 host options block / size
     int M_432040();               // 0x432040

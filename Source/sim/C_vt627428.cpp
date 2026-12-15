@@ -430,6 +430,10 @@ public:
 // (w5_09) +0x1E6 as a plain member init fixes ecx=1 (2 lines left): only the
 // loop `xor ecx,ecx` comes after +0x23C/+0x244 (sched: prio 30 ties with the
 // B52CD90x stores, which win on node number); B splits/orders, loop forms: no.
+// W7-6: SymPad scan (0..65 enumerators above the function, and above the
+// helper structs): no change, so not the C1 symbol counter. f1c8 as an
+// inline-ctor sub-object (stores move into the mem-init block), the loop before
+// the vptr store, (int)0 / pointer / count-down loop forms: the xor stays late.
 WIP_FUNC(0x52CD90)
 U_52CD90::U_52CD90(int a1, int a2, int a3)
     : B52CD90(a1, a2, 0),
@@ -1876,6 +1880,9 @@ public:
     VS627428(c4) VS627428(c5) VS627428(c6) VS627428(c7)
     virtual void Remove_70();                                       // +0x70
 };
+// W7-6: `frac = 0` as the else arm (18 -> 8 lines): the block now sits after
+// the compute block; the original puts it after the +0x21D block (a goto to an
+// `if (0) { zero: ...; goto back; }` after it lays out the same as the else).
 WIP_FUNC(0x52F320)
 void C_vt627428::Cancel_52F320()
 {
@@ -1883,13 +1890,13 @@ void C_vt627428::Cancel_52F320()
     M_52C190(0);
     if (selected_36 & 1)
         owner_0C->M_4AD860(this);
-    frac = 0.0f;
     if ((unsigned char)object_state_48 < 2 && hp_30 >= 1.0f) {
         float t = (float)((Master627428*)master_08)->f17e;
         frac = (t - field_218) / t;
         if (frac > 1.0f)
             frac = 1.0f;
-    }
+    } else
+        frac = 0.0f;
     if (field_21D && hp_30 > 0.0f)
         frac = 1.0f;
     if (frac > 0.0f) {
@@ -2148,16 +2155,16 @@ class T4354E0 {
 public:
     char M_4354E0(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6);
 };
-// WIP: 12 lines: only the fmul is scheduled right after the +0x10C call, the
-// original puts it after the owner/master loads. The int-typed +0x78 view
-// gives the original's store-to-a6-home + push (a float param stores straight
-// into the arg slot: 27 lines). Tried a6 reuse, r/own/g orders, direct args.
+// The int-typed +0x78 view gives the original's store-to-a6-home + push (a
+// float param stores straight into the arg slot). The parenthesised +0x10C
+// call adds a no-op node that delays the fmul past the owner/master loads
+// (W7-6; without it the fmul is scheduled right after the call).
 class V78I534E10 {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c)
     virtual void V78(int a1, int a2, int a3, void* a4, int a5, int a6);  // +0x78
 };
-WIP_FUNC(0x534E10)
+MATCH_FUNC(0x534E10)
 char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6)
 {
     if (!a1)
@@ -2177,7 +2184,7 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
         int n = Rand_5FCA45() * 100;
         int q = n / 32767;
         if (q <= ((Master627428*)master_08)->field_146) {
-            float f = ((Vt531120*)this)->V10C(a1);
+            float f = (((Vt531120*)this)->V10C(a1));
             void* own = owner_0C;
             Master627428* g = (Master627428*)master_08;
             float r = f * a6;
@@ -3687,6 +3694,8 @@ int C_vt627428::Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0,
 // WIP: only the fild temp of steps differs: ours reuses the loop counter's
 // slot [esp+0x44], the original the ay/angle slot [esp+0x28] (tried float temp,
 // steps/n reuse, loop forms, decl orders, permute 6x40).
+// W7-6: SymPad scan 0..63, fs/(float) casts, an int copy of steps, explicit
+// counter forms (steps..0, 1..steps, function-scope i): no change.
 WIP_FUNC(0x536450)
 int C_vt627428::LineOfSight_536450(C_vt627428* from)
 {
@@ -4296,6 +4305,7 @@ void C_vt627428::SetState_52DD40(unsigned char st)
 // it takes esi. Cached element temp, `self` local, do-while, explicit this->,
 // an early `int** t = table`, permute --climb 8 --pop 60 (stays at 44): no change.
 #include "sim/C_vt627094.hpp"
+// W7-6: SymPad scan 0..63: no change.
 WIP_FUNC(0x52E380)
 void C_vt627428::Vt_52E380()
 {
@@ -5899,6 +5909,7 @@ public:
     Vis531470* vis_88;         // +0x88
     World531470* world_8c;     // +0x8C
 };
+// W7-6: goto store/change labels with the store last, split e/v tests: 15.
 WIP_FUNC(0x531470)
 void C_vt627428::M_531470(char terrain)
 {
@@ -6554,6 +6565,7 @@ struct T530770Game { char pad_00[0x41c]; T530770World* world_41c; };
 extern T530770Pile* g_74098c;
 class T538140Call { public: void M_538140(); };
 static inline T530770Type* Type530770(T530770World* w, short id) { return w->list_4c[0]->types_74[id]; }
+// W7-6: function-scope r/i: no change; SymPad scan 0..63: no change.
 WIP_FUNC(0x530770)
 void C_vt627428::M_530770()
 {

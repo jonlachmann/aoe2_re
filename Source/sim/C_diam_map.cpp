@@ -152,6 +152,8 @@ void C_diam_map::DrawPings_5C3420()
 // Only diff: the original saves edi in the prologue; ours shrink-wraps the
 // push/pop into the jump block (tried goto/if forms, reusing i, permute.py).
 #ifndef MATCHED_NATIVE
+// W7-9: explicit `return` per arm, goto-done tail, a separate second index
+// local (function/block scope): edi push stays shrink-wrapped.
 WIP_FUNC(0x5C3660)
 void C_diam_map::JumpPing_5C3660()
 {

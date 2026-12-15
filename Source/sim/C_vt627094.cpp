@@ -960,6 +960,8 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 // short/int locals, reassigned locals.
 // Wave 5: `int sx = sx0` locals for both calls, bx = sx + -12, a w temp:
 // no gain (31).
+// W7-6: a static inline Bar(area, x, y, w, c) in 7 spellings (int/short x,y,
+// by local, x -= 12, + -12): 14..69 lines, no gain.
 WIP_FUNC(0x528570)
 void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 {
@@ -2161,6 +2163,7 @@ int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // Wave 5 (ralog): char `area` wants only ebx (+200), so whichever of o/vis is
 // coloured first takes ebp; ours o prio 26 > vis 24. vis must outrank o.
+// W7-6: SymPad scan 0..63: no change.
 WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {

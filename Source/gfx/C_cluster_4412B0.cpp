@@ -1083,6 +1083,67 @@ int sub_442F60()
     return 0;
 }
 
+// 0x443290 — the lazy-free variant of 0x442F60 for short chain limits
+// (g_669660 < 4): only the hash head is tried (0x442D70's word compare
+// inlined), up to 0x102 bytes.
+MATCH_FUNC(0x443290)
+int sub_443290()
+{
+    while (g_66A478->f_38124 != 0) {
+        if (g_66A478->f_38120 >= g_66A478->f_38128)
+            break;
+        g_66A9A0 = g_6696EC[g_66A478->f_38120 & 0x7fff];
+        if (g_66A9A0 == 0xffff) {
+            LIT_ALL
+            continue;
+        }
+        unsigned short* mp = (unsigned short*)(g_66A48C + g_66A9A0);
+        unsigned short* sp = (unsigned short*)(g_66A48C + g_66A478->f_38120);
+        if (*mp != *sp) {
+            LIT_ALL
+            continue;
+        }
+        for (g_66A514 = 32; g_66A514 > 0; g_66A514--) {
+            if (*++mp != *++sp) break;
+            if (*++mp != *++sp) break;
+            if (*++mp != *++sp) break;
+            if (*++mp != *++sp) break;
+        }
+        if (g_66A514 == 0)
+            g_66A514 = 0x102;
+        else
+            g_66A514 = (mp - (unsigned short*)(g_66A48C + g_66A9A0)) * 2
+                       + (*(unsigned char*)mp == *(unsigned char*)sp);
+        if (g_66A514 > g_66A478->f_38124) {
+            g_66A514 = g_66A478->f_38124;
+            if (g_66A514 <= 2) {
+                LIT_ALL
+                continue;
+            }
+        }
+        int dist = (g_66A478->f_38120 - g_66A9A0) & 0x7fff;
+        if (g_66A514 == 3 && dist >= 0x4000) {
+            LIT_ALL
+            continue;
+        }
+        *g_66A478->outp = (unsigned char)(g_66A514 - 3);
+        g_66A478->outp++;
+        *(unsigned short*)g_66A478->outp = (unsigned short)dist;
+        g_66A478->outp += 2;
+        g_66A478->f_38120 += g_66A514;
+        g_66A478->f_38124 -= g_66A514;
+        g_66A478->f_3671C += g_66A514;
+        *g_66A478->bitp = (*g_66A478->bitp << 1) | 1;
+        g_66A478->bitcnt--;
+        if (g_66A478->bitcnt == 0) {
+            if (sub_442F00())
+                return 1;
+        }
+    }
+    g_66A478->f_38120 &= 0x7fff;
+    return 0;
+}
+
 // 0x4436B0 — set the +0x38128 limit to 0xFFFF and run 0x4429B0.
 MATCH_FUNC(0x4436B0)
 int __cdecl sub_4436B0()

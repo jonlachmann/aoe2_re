@@ -432,6 +432,8 @@ public:
 // (`mov ecx,ebp` before the call), ours into ecx. Tried: o in the condition /
 // o->Move first (coalesces into esi), o at function/block scope, a reassigned
 // view local or inline helper for the +0x8B0 redraw, SP3, permute --climb 6.
+// W7-9: SymPad scan (0..63 enumerators right above it): constant 61 lines, so
+// not the C1 symbol counter; the TU dependence comes from earlier bodies.
 WIP_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
 {

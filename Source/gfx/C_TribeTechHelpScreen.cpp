@@ -988,6 +988,161 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+// 0x451440 — child notify: the close-program dialog going away (unpausing
+// unless it said "cancel") returns to this screen; the close button goes
+// back to the +0x808 panel; the scroll buttons scroll by 16x the speed
+// (capped at 512) and re-lay the view; a civ picked in the drop-down
+// copies that civ's tech tree (the player's own, researched, for its civ)
+// and rebuilds (0x451DE0). Everything else goes to the panel base.
+// WIP: 1040 vs 1050 B; all arms match except the civ block's layout: the
+// orig places "+0xF10 = 0x451DE0()" + the panel-base forward right after the
+// own-civ arm and the two other-civ arms (merged from the SetAll tail on) after
+// it, with a second 0x451DE0 copy jumping back; ours puts the shared call
+// last. Tried per-arm 0x451DE0 calls, `player && civ == pc`, goto layouts
+// (an early return there pushes the constant code 2).
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+#include <string.h>
+WIP_FUNC(0x451440)
+int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if (!who)
+        return Forward_4A1BE0(0, code, a3, a4);
+    if (((S4A2060*)who)->Get_4A2060()
+        && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "CloseProgramDialog")) {
+        if (g_6645c4->soundManager_90)
+            g_6645c4->soundManager_90->StopAll_520F10();
+        g_66EA48.SetCurrentPanel_49F770("One Button Tech Tree Screen", 0);
+        g_66EA48.DestroyPanel_49F960("CloseProgramDialog");
+        if (code == 0)
+            g_6645c4->M_41F5F0();
+        else {
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            fde0 = 0;
+        }
+        return 1;
+    }
+    if (code == 1) {
+        if (who == (C_vt621F6C*)btn_1c6c) {
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                g_6645c4->Hook_41F730(0, 0);
+            g_66EA48.SetCurrentPanel_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+            g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+            return 1;
+        }
+        if (who == (C_vt621F6C*)btn_1c70) {
+            int step = (int)(fdf8 * 16.0f);
+            if (step > 0x200)
+                step = 0x200;
+            int r = ScrollX_456A10(step);
+            fe08 = 1;
+            if (r > 0) {
+                fe28 = 0;
+                fe18 = 0;
+                fe40 = 0;
+                fe44 = 0;
+                fe34 = 0;
+                fe38 = 0;
+                if (fe20 == 1) {
+                    popup_1c7c->SetActive_14(0);
+                    fddc = 0;
+                    fe20 = 0;
+                } else
+                    fddc = 1;
+                fddc = 0;
+                fe1c = 0;
+                M_45A1D0();
+            }
+            SetRedraw_20(2);
+            return 1;
+        }
+        if (who == (C_vt621F6C*)btn_1c74) {
+            int step = (int)(fdf8 * 16.0f);
+            if (step > 0x200)
+                step = 0x200;
+            int r = ScrollX_456A10(-step);
+            fe08 = 2;
+            if (r > 0) {
+                fe28 = 0;
+                fe18 = 0;
+                fe40 = 0;
+                fe44 = 0;
+                fe34 = 0;
+                fe38 = 0;
+                if (fe20 == 1) {
+                    popup_1c7c->SetActive_14(0);
+                    fddc = 0;
+                    fe20 = 0;
+                } else
+                    fddc = 1;
+                fddc = 0;
+                fe1c = 0;
+                M_45A1D0();
+            }
+            SetRedraw_20(2);
+            return 1;
+        }
+    } else if (code == 2 && who == (C_vt621F6C*)civs_1cd4) {
+        int civ = civs_1cd4->M_4B2A90();
+        if (civ_818 != civ) {
+            C_cluster_5942E0* t;
+            if (player_814) {
+                int pc = player_814->civ_155;
+                if (pc == civ) {
+                    f810 = (int)((C_TribeWorld*)W())->Copy29C_5CF620(pc);
+                    if (f810) {
+                        if (tech_80c) {
+                            t = tech_80c;
+                            t->Free_592960();
+                            sub_5F90B0(t);
+                            tech_80c = 0;
+                        }
+                        civ_818 = player_814->civ_155;
+                        tech_80c = (C_cluster_5942E0*)f810;
+                        ((C_cluster_5942E0*)f810)->M_5940C0(player_814);
+                        f810 = 0;
+                    }
+                } else {
+                    f810 = (int)((C_TribeWorld*)W())->Copy29C_5CF620(civ);
+                    if (f810) {
+                        if (tech_80c) {
+                            t = tech_80c;
+                            t->Free_592960();
+                            sub_5F90B0(t);
+                            tech_80c = 0;
+                        }
+                        civ_818 = civ;
+                        tech_80c = (C_cluster_5942E0*)f810;
+                        ((C_cluster_5942E0*)f810)->SetAll_5946C0(5, 3);
+                        f810 = 0;
+                    }
+                }
+            } else {
+                f810 = (int)((C_TribeWorld*)W())->Copy29C_5CF620(civ);
+                if (f810) {
+                    if (tech_80c) {
+                        t = tech_80c;
+                        t->Free_592960();
+                        sub_5F90B0(t);
+                        tech_80c = 0;
+                    }
+                    civ_818 = civ;
+                    tech_80c = (C_cluster_5942E0*)f810;
+                    ((C_cluster_5942E0*)f810)->SetAll_5946C0(5, 3);
+                    f810 = 0;
+                }
+            }
+            ff10 = SelectCiv_451DE0();
+        }
+    }
+    return Forward_4A1BE0(who, code, a3, a4);
+}
+#endif
+
 // 0x451860 — mouse press: over a tree item (0x4598F0) arm the hover popup
 // for it, show the popup panel and redraw; then the panel_ez handler.
 MATCH_FUNC(0x451860)
@@ -2136,6 +2291,80 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
                 }
             }
         }
+    }
+}
+
+// 0x455930 — place the boxes: column x (0x14 gap per new record id plus
+// (width + 3) per column), row cell x (row slot * (width + 3) + sub slot *
+// cell width), then the y of every marked column / unit-tech cell from its
+// age band (0x456B10) and depth, and each row's first used cell.
+// WIP: ~79 diff lines; loops 1-3 and 5 exact apart from the frame. In the
+// cell-y loop the original keeps r and r*0xCD0 (the loop test) in memory, the
+// k counter counting down in memory, and two cell induction variables (edi
+// for the reads, ebx + ebp for the f284 store); ours has one and keeps r/k in
+// registers (frame 0x10 vs 0x18). Index shapes (cell[0][r*5+k], cell pointer)
+// canonicalise to the same code. The `c < 0 ? 0.0 : (float)...` ternaries
+// reproduce the fld/fild join.
+WIP_FUNC(0x455930)
+void C_TribeTechHelpScreen::M_455930()
+{
+    int i;
+    int r;
+    int k;
+    M_456840();
+    int last = cols_7fc[0].id_4;
+    ff04 = 0x14;
+    for (i = 0; i < colCount_7f8; i++) {
+        if (last != cols_7fc[i].id_4) {
+            ff04 += 0x14;
+            last = cols_7fc[i].id_4;
+        }
+        cols_7fc[i].f290 = (fe4c + 3) * i + ff04 + ff08;
+    }
+    int lastB = rows_804[0].fc;
+    ff04 = 0x14;
+    for (i = 0; i < rowCount_800; i++) {
+        if (lastB != rows_804[i].fc) {
+            ff04 += 0x14;
+            lastB = rows_804[i].fc;
+        }
+        int x = rows_804[i].f4 * (fe4c + 3) + rows_804[i].f8 * fe54 + ff04 + ff08;
+        for (r = 0; r < 5; r++)
+            for (k = 0; k < 5; k++)
+                rows_804[i].cell[r][k].f280 = x;
+    }
+    for (i = 0; i < colCount_7f8; i++) {
+        if (cols_7fc[i].f2a0 == 1) {
+            int c = ColumnOf_456B10((int*)tech_80c->Find_595380(cols_7fc[i].f8));
+            cols_7fc[i].f294 = (int)(((c < 0 ? g_61c584 : (float)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_61e690) * fdd8 + feec[c]);
+        }
+    }
+    for (i = 0; i < rowCount_800; i++) {
+        for (r = 0; r < 5; r++) {
+            int off;
+            int c = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].f10));
+            if (c == r)
+                off = rows_804[i].f14 * (fe48 + 8);
+            else
+                off = 0;
+            for (k = 0; k < 5; k++) {
+                int kind = rows_804[i].cell[r][k].kind_204;
+                if (kind == 4 || kind == 3 || kind == 5) {
+                    int c2 = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].cell[r][k].f1f8));
+                    rows_804[i].cell[r][k].f284 = (int)(((c2 < 0 ? g_61c584 : (float)((rows_804[i].cell[r][k].f1f4 - 1) * (fe50 + 8)) + off) + g_61e690) * fdd8 + feec[c2]);
+                }
+            }
+        }
+    }
+    for (i = 0; i < rowCount_800; i++) {
+        for (r = 0; r < 5; r++)
+            for (k = 0; k < 5; k++)
+                if (rows_804[i].cell[r][k].kind_204 != 0) {
+                    rows_804[i].f1c = r;
+                    rows_804[i].f20 = k;
+                    goto next;
+                }
+    next:;
     }
 }
 
@@ -3332,6 +3561,108 @@ int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
     return 0;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x4598F0 — hover popup: hit-test (x, y); on a new item fill the popup with
+// its name (split before "(<cost>"), the link caption when it has link icons,
+// size it to the text and icons and place it next to the item, clamped to the
+// screen. 1 while an item is shown, 0 otherwise.
+// WIP: ~98 diff lines. The original keeps cnt (cell->b20c re-read after
+// Lines_45AF20) in its own dword slot; ours reloads it through the cell, so
+// the frame packs differently: the volatile read below is a WIP stand-in
+// (132 lines without it). Also the original shrink-wraps the ebx save past
+// the popup null test (separate esi/edi-only exit); ours merges that return 0
+// with the fe1c = 0 exit. Tried: cnt as char/int-init/HelpIcons count, moving
+// the cnt read, named maxh/minh clamps, goto exits.
+WIP_FUNC(0x4598F0)
+int C_TribeTechHelpScreen::M_4598F0(int x, int y)
+{
+    int w = 0;
+    int h = 0;
+    TTechCell* cell;
+    int hgt;
+    char title[0x80];
+    char text[0x800];
+    char full[0x800];
+    char a[0x800];
+    char b[0x800];
+    char* p;
+    int bw;
+    int lines;
+    unsigned char cnt;
+    int ht;
+    int cx;
+    int cy;
+    if (popup_1c7c == 0)
+        return 0;
+    cell = (TTechCell*)HitTest_4596A0(x, y);
+    if (cell != 0) {
+    if (cell->kind_204 == 1)
+        hgt = fe48;
+    else
+        hgt = fe50;
+    if (fe1c == 1 && (int)cell == fe18)
+        return 1;
+    text[0] = 0;
+    a[0] = 0;
+    b[0] = 0;
+    if (cell->kind_204 == 4)
+        M_4A2140(cell->f270 + 0x5208, text, 0x800);
+    else
+        M_4A2140(cell->f270 + 0x5208, text, 0x800);
+    p = strstr(text, "(<cost>");
+    if (p) {
+        int n = p - text;
+        strncpy(a, text, n);
+        a[n] = 0;
+        strncpy(b, p, 0x800 - n);
+        text[0] = 0;
+        ((TSprintf44)sub_5FCE14)(text, "%s\n%s", a, b);
+    }
+    title[0] = 0;
+    full[0] = 0;
+    if (cell->b20c > 0)
+        M_4A2140(0x697b, title, 0x80);
+    ((TSprintf44)sub_5FCE14)(full, "%s%s", text, title);
+    if (cell->id_8 == 0x26d)
+        ((C_TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, 0x6d, cell->kind_204 == 4);
+    else
+        ((C_TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, cell->id_8, cell->kind_204 == 4);
+    if (cell->b20c > 0)
+        ((C_TribePopUpHelp*)popup_1c7c)->Compute_45AB10(0x40, 0x40, cell->b20c, &w, &h);
+    bw = fe2c;
+    lines = cell->b20c > 0;
+    lines += ((C_TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
+    cnt = *(volatile unsigned char*)&cell->b20c;
+    ht = (((C_TribePopUpHelp*)popup_1c7c)->field_17c + 3) * lines + 0x19;
+    if (cnt > 0)
+        ht = (int)((float)ht + h - 30.0f);
+    if (ht > fdbc)
+        ht = (int)(float)fdbc;
+    if (ht < fe30)
+        ht = (int)(float)fe30;
+    cx = fee4 + cell->f280 - bw + fdc0 - 2;
+    cy = fee8 + cell->f284 + fdc4 + hgt + 2;
+    if (cx + bw > fdb8 + fdc0)
+        cx = fdb8 + fdc0 - bw;
+    if (cx < fdc0)
+        cx = fdc0;
+    if (cy + ht > fdbc + fdc4)
+        cy = cell->f284 - ht - 2;
+    if (cy < fdc4)
+        cy = fdc4 + 2;
+    if (cnt > 0)
+        ((C_TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, (HelpIcons_45ABD0*)&cell->b20c);
+    else
+        ((C_TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, 0);
+    fe18 = (int)cell;
+    fe1c = 1;
+    return 1;
+    }
+    fe1c = 0;
+    return 0;
+}
+#endif
+
 // 0x459C90 — find the item drawn for id: kind 4 (unit) / 3 (tech) search
 // the row cells (the last match wins), kind 1 the marked columns (cell
 // view at +0x10); 0 if none.
@@ -3377,6 +3708,113 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
         break;
     }
     return (int)ret;
+}
+
+#ifndef MATCHED_NATIVE
+#include "ui/C_vt622368.hpp"
+extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
+// 0x459E20 — scroll to the selected object: 1 resets the scroll; otherwise
+// centre the view on the selected object's box (a building's column, a unit's
+// row cell; the 0x6D column when nothing matches) and move the cursor onto it
+// when it is inside the screen; then re-layout the children (0x45A1D0).
+// WIP: 23 diff lines, layout and shrink-wrap exact: the a1 == 1 arm shares the
+// cursor test (x = -1 threads past it) and the 0x45A1D0 tail. Left: the
+// shared column-scroll tail's temps: the original loads cols[k].f294 after
+// `mov ebx,eax` (ours before, into edx) and adds fee4 before fe4c/2 for x.
+// Operand orders, goto layouts, a found flag: no gain; pad scan flat.
+WIP_FUNC(0x459E20)
+void C_TribeTechHelpScreen::M_459E20(int a1)
+{
+    int y = -1;
+    int x = -1;
+    int found = 0;
+    int i;
+    int r;
+    int k;
+    if (a1 == 1) {
+        SetScrollX_456A70(0);
+        SetScrollY_456AC0(0);
+    } else {
+    if (player_814 != 0) {
+        S622368Ent* sel = (S622368Ent*)((C_vt622368*)player_814)->selected_1a4;
+        if (sel != 0) {
+            S622368Rec* rec = sel->rec_8;
+            int id = rec->id_10;
+            if (rec->b97 != 2 && rec->b97 != 10) {
+                for (i = 0; i < rowCount_800; i++) {
+                    for (r = 0; r < 5; r++) {
+                        for (k = 0; k < 5; k++) {
+                            if (rows_804[i].cell[r][k].id_8 == id && rows_804[i].cell[r][k].kind_204 == 3) {
+                                SetScrollX_456A70(fdb8 / 2 - rows_804[i].cell[r][k].f280 - fe54 / 2 - fdc0);
+                                SetScrollY_456AC0(fdbc / 2 - rows_804[i].cell[r][k].f284 - fe50 / 2 - fdc4);
+                                x = rows_804[i].cell[r][k].f280 + fe54 / 2 + fee4 + fdc0;
+                                y = rows_804[i].cell[r][k].f284 + fee8 + fe50 + fdc4;
+                                found = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (found == 1)
+                    goto done;
+            } else {
+                for (k = 0; k < colCount_7f8; k++) {
+                    if (cols_7fc[k].f1c == id && cols_7fc[k].f2a0 == 1) {
+                        SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - fe4c / 2 - fdc0);
+                        SetScrollY_456AC0(fdbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
+                        x = cols_7fc[k].f290 + fee4 + fe4c / 2 + fdc0;
+                        y = cols_7fc[k].f294 + fee8 + fe48 + fdc4;
+                        goto done;
+                    }
+                }
+            }
+        }
+    }
+    for (k = 0; k < colCount_7f8; k++) {
+        if (cols_7fc[k].f1c == 0x6d && cols_7fc[k].f2a0 == 1) {
+            SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - fe4c / 2 - fdc0);
+            SetScrollY_456AC0(fdbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
+            x = cols_7fc[k].f290 + fee4 + fe4c / 2 + fdc0;
+            y = cols_7fc[k].f294 + fee8 + fe48 + fdc4;
+            break;
+        }
+    }
+    }
+done:
+    if (x >= 0 && y >= 0 && x >= fdc0 && x <= fdb8 + fdc0 && y >= fdc4 && y <= fdbc + fdc4)
+        SetCursorPos(x, y);
+    M_45A1D0();
+}
+#endif
+
+// 0x45A1D0 — lay out the child panels (slot +0x1C): the civ text, the civ
+// name, the civ selector, the per-age name pairs (centred between the age
+// bands) and the legend / button rows, then reload the civ text.
+// WIP: ~100 diff lines, logic verified. The original indexes the age loop
+// with i*4 / i*8 (no strength reduction; `short i` reproduces that but adds
+// movsx: 59 lines) and loads every second field operand into a free
+// callee-saved register (`mov ebp,[fed4]; add eax,ebp`) where ours folds
+// `add eax,[mem]`. Operand-order swaps and an inline per-age helper: no change.
+WIP_FUNC(0x45A1D0)
+void C_TribeTechHelpScreen::M_45A1D0()
+{
+    ((C_vt621F6C*)text_1c78)->slot_07(feac + fee4, fee8 + feb0, fea4, fea8);
+    txt_1cd0->slot_07(febc + fee4, fee8 + fec0, feb4, feb8);
+    ((C_vt621F6C*)civs_1cd4)->slot_07(fecc + fee4, fee8 + fed0, fec4, fec8);
+    for (int i = 0; i < tech_80c->count_0; i++) {
+        int y = (feec[i + 1] - feec[i]) / 2 + feec[i] + fedc;
+        txt_1c80[i][0]->slot_07(fed4 + fee4, fee8 + y, 0x96, 0x19);
+        txt_1c80[i][1]->slot_07(fed4 + fee4, y + fee8 + 0x11, 0x96, 0x19);
+        txt_1ca8[i][0]->slot_07(fee4 - fed8 + fdd0, fee8 + y, 0x96, 0x19);
+        txt_1ca8[i][1]->slot_07(fee4 - fed8 + fdd0, y + fee8 + 0x11, 0x96, 0x19);
+    }
+    txt_1cd8[0]->slot_07(fe7c + fee4, fee8 + fe80, 0xa0, 0x19);
+    txt_1cd8[1]->slot_07(fe7c + fee4, fee8 + fe80 + fe84, 0xa0, 0x19);
+    txt_1cd8[2]->slot_07(fe7c + fee4, fee8 + fe80 + fe84 * 2, 0xa0, 0x19);
+    txt_1cd8[3]->slot_07(fe7c + fee4 + fea0, fee8 + fe80 + fe9c + fe84 * 3, 0xa0, 0x19);
+    txt_1ce8[0]->slot_07(fe88 + fee4, fe8c + fee8, fe90, fe94);
+    txt_1ce8[1]->slot_07(fe88 + fee4 + fe98, fe8c + fee8, fe90, fe94);
+    text_1c78->SetText_108(text_143c, 0, 0);
 }
 
 // 0x45B540 — slot +0x64 (WM_USER): message 0x17D2 closes the screen back to

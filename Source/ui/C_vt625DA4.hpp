@@ -75,7 +75,7 @@ public:
     void DrawSequence_501F70();
     void FreeList_502BA0();
     int Load_502CB0();
-    void Parse_502E00(char* data, int size);
+    int Parse_502E00(char* data, int size);
     void Timer_5032B0();
     void Focus_503320(int on);    // slot +0xD0
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)

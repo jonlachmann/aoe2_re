@@ -105,14 +105,10 @@ public:
 extern int g_7726b8;
 extern int g_772274;
 extern void* __cdecl sub_5F8F60(unsigned size);   // operator new
-// WIP (1039 B, one store off): the orig emits the +0x6C store right after the
-// +0x94 word store, before the `lea edi`/`xor eax` of the +0xD4 clear; ours after
-// them (sched.sh: the +0x6C store ends the store chain at prio 18, lea/xor 20).
-// Tried: every position of the +0x6C store and the g_772274 store, int/pointer
-// field types, memset (gets +0x6C right, swaps xor/lea), j/do/pointer loops.
-// W4-15 also tried: `*(int*)&obj_6c`, `unsigned* pt` / `*pt++` +0xD4 loops,
-// the +0x6C store inside/after the loop block: no change.
-WIP_FUNC(0x5E28B0)
+// The +0x6C store goes through a pointer local: that raises its scheduler
+// priority so it lands right after the +0x94 word store, ahead of the
+// `lea edi`/`xor eax` of the +0xD4 clear, as in the original.
+MATCH_FUNC(0x5E28B0)
 TWorld_5E28B0::TWorld_5E28B0()
     : ids_ac(0), field_b0(0), id_count_b4(10000), neg_ids_b8(0), field_bc(1), neg_id_count_c0(1000),
       base_ms_114(2), scaled_ms_118(2), field_11c(-1), field_194(-1), field_198(0),
@@ -150,7 +146,10 @@ TWorld_5E28B0::TWorld_5E28B0()
     colors_7c = 0;
     sim_68 = 0;
     curr_player_94 = 1;
-    obj_6c = 0;
+    {
+        void** p = (void**)&obj_6c;
+        *p = 0;
+    }
     field_58 = 0;
     map_34 = 0;
     world_time_10 = 0;
@@ -2688,6 +2687,8 @@ extern int g_661450;                                             // "1.18"
 // master type byte into cl where ours uses al (one byte each, 6 lines). Tried
 // t/m locals, char/int t, continue-style filters, permute (38 lines best).
 // W4-15: inline Keep() helper, m + uchar t, `!(t == 0x50 && placed)`: no gain.
+// W7-9: ralog: the type byte is a temp with no preference, tie -> eax (orig
+// cl); m/t/int/char/switch/continue/operand-order forms: 44..158 lines.
 WIP_FUNC(0x5E7330)
 void C_vt62D238::Save_5E7330(int fd, char* name)
 {
@@ -4087,6 +4088,9 @@ struct S599Obj {
 // in eax (spilled to [esp+0x10]), ours row1 in esi and col in eax, which also
 // moves the rr[col] load ahead of the row*28 multiply. Tried decl order,
 // no c0/rr locals (worse), permute.py (no gain).
+// W7-8: ralog: ours zeroes i (esi) before the c0 = rr[col] load, so col
+// interferes with i and takes eax; check/def order variants and a pad scan
+// 0..63 change nothing.
 WIP_FUNC(0x599E60)
 TWorldTileObj* T5E5CF0Map::FindTileObj_599E60(int a1, int a2)
 {

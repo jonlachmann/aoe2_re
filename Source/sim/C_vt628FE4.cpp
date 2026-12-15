@@ -119,6 +119,9 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
 // WIP: register roles only — the original keeps the drop-site id (DropId)
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
+// W7-6: ralog: switch temp (18) and t (17) are coloured before the unit (14)
+// and id (13), so t takes ecx and id ebp; the original needs id before t.
+// Re-reading target_10, a unit local, inline tid compare: no change.
 WIP_FUNC(0x549480)
 void C_vt628FE4::Activate_549480(char ok)
 {
@@ -147,6 +150,119 @@ void C_vt628FE4::Activate_549480(char ok)
     }
     SetState_5C(3);
 }
+
+// 0x5495B0 — vtable +0x5C: store the state and start it. 3 waits (-10 s
+// timer), 2/1/13/14 set the idle graphic (0x54A450) and 2 also drops both
+// targets, 11/15 queue a move to the goal point (0x4073F0), 4 a move to the
+// work target (0x407460), 6 the walk graphic (0x54A430), 0xCA a 2 s timer,
+// 7 the work graphic and sound, 8 finds the nearest own drop site
+// (0x49A6F0) and moves there; failures go to state 0xD (4, 11, 15) or 2 (8).
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_54A3E0.hpp"
+MATCH_FUNC(0x5495B0)
+void C_vt628FE4::SetState_5495B0(unsigned char s)
+{
+    sub_34->Clear_4058C0();
+    state_0c = s;
+    switch (s) {
+    case 3:
+        f2c = -10.0f;
+        ((C_vt61CE24*)unit_08)->SetGraphic_52A380(((C_cluster_54A3E0*)this)->M_54A450());
+        break;
+    case 2:
+        f2c = 0;
+        ((C_vt61CE24*)unit_08)->SetGraphic_52A380(((C_cluster_54A3E0*)this)->M_54A450());
+        SetTarget_54(0);
+        SetTarget2_58(0);
+        x_20 = -1.0f;
+        y_24 = -1.0f;
+        z_28 = -1.0f;
+        return;
+    case 11:
+    case 15: {
+        f2c = 0;
+        T628FE4Move* a = new T628FE4Move(unit_08, x_20, y_24, z_28, task_30->range_24,
+                                         ((C_cluster_54A3E0*)this)->M_54A430());
+        if (!a) {
+            SetState_5C(0xd);
+            return;
+        }
+        a->SetByte_409E10(1);
+        sub_34->Prepend_405F00(a);
+        return;
+    }
+    case 4: {
+        f2c = 0;
+        T628FE4Obj* t = target_10;
+        if (!t) {
+            SetState_5C(0xd);
+            return;
+        }
+        x_20 = t->x_38;
+        y_24 = t->y_3c;
+        z_28 = t->z_40;
+        T628FE4Move* a = new T628FE4Move(unit_08, target_10, task_30->range_24,
+                                         ((C_cluster_54A3E0*)this)->M_54A430());
+        if (!a) {
+            SetState_5C(0xd);
+            return;
+        }
+        sub_34->Prepend_405F00(a);
+        a->SetByte_409E10(1);
+        return;
+    }
+    case 6:
+        f2c = 0;
+        ((C_vt61CE24*)unit_08)->SetGraphic_52A380(((C_cluster_54A3E0*)this)->M_54A430());
+        break;
+    case 0xca:
+        f2c = 2.0f;
+        return;
+    case 7:
+        f2c = 0;
+        Stop_54A720(0);
+        ((C_vt61CE24*)unit_08)->SetGraphic_52A380(task_30->graphic_38);
+        if (task_30->sound_44) {
+            task_30->sound_44->Play_51FF10(1, 0, 0, -1, -1);
+            return;
+        }
+        break;
+    case 8: {
+        T628FE4Obj* u = unit_08;
+        if (u->f44 > 0.0f) {
+            SetTarget2_58(u->owner_0c->objects_78->Find_49A6F0(0x6d, u->DropId(), u->x_38, u->y_3c, 1, 2, 0));
+            if (target_14) {
+                T628FE4Move* a = new T628FE4Move(unit_08, target_14, task_30->range_24,
+                                                 ((C_cluster_54A3E0*)this)->M_54A430());
+                if (!a) {
+                    SetState_5C(2);
+                    return;
+                }
+                sub_34->Prepend_405F00(a);
+                a->SetByte_409E10(1);
+                return;
+            }
+            ((C_vt61CE24*)unit_08)->M_407BF0(unit_08->id_04, unit_08->id_04, 0x203, 0x278, 0, 0);
+            SetState_5C(2);
+            return;
+        }
+        T628FE4Obj* t = target_10;
+        if (t && t->f44 <= 0.0f) {
+            if (!((C_vt61CE24*)u)->M_407BC0(t->master_08->id_10))
+                SetTarget_54(0);
+        }
+        SetState_5C(3);
+        return;
+    }
+    case 1:
+    case 13:
+    case 14:
+        f2c = 0;
+        ((C_vt61CE24*)unit_08)->SetGraphic_52A380(((C_cluster_54A3E0*)this)->M_54A450());
+        break;
+    }
+}
+#endif
 
 // 0x549B20 — slot +0x28 update: drop dead/foreign targets, then step the
 // gather state machine (3 wait, 4 go to work, 6 face, 0xCA claim, 7 work,

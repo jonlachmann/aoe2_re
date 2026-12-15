@@ -954,6 +954,134 @@ void C_TribeWorld::Shutdown_5CA1C0()
 #endif
 }
 
+// 0x5CA230 — slot +0xE0: load a saved game: a fresh +0x2A0 object, clear the
+// nine app player slots (0x422240), the embedded world scripts (0x40EA20 /
+// 0x55A110 load ctors, then 0x5575D0 / 0x54F640 / 0x556D50), the base load
+// 0x5E48C0, the tribe block +0x200..+0x268, then by save version (0x6611FC)
+// the game options, the +0x288/+0x294 flags, a new +0x298 object (0x5BFD10),
+// the nine +0x28B flags and four game settings; finally re-init the +0x74
+// object with gaia's object types 83 and 535.
+class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[0x10]; };          // 0x499CA0
+class T5CA230Script { public: T5CA230Script(int fd); virtual ~T5CA230Script(); char pad_04[0xf70]; };   // 0x40EA20
+class T5CA230Script2 { public: T5CA230Script2(int fd, C_TribeWorld* w, T40E8D0* s); };  // 0x55A1D0
+class T5CA230Obj298 { public: T5CA230Obj298(int fd, C_TribeWorld* w); char pad_00[0x30]; };   // 0x5BFD10
+struct T5CA230Map { char pad_00[0x8ecd]; unsigned char b8ecd; unsigned char b8ece; };
+struct T5CA230Player { char pad_00[0x74]; int* masters_74; };
+class T5CA230App { public: void Set9B1_421B70(int v); };
+class T5CA230Obj74 { public: void Init_4873F0(int a); };
+extern float g_6611fc;                    // save-game version
+extern "C" void sub_556D50(int a1, int a2, int a3);
+MATCH_FUNC(0x5CA230)
+char C_TribeWorld::LoadGame_5CA230(int fd, int full)
+{
+#ifndef MATCHED_NATIVE
+    int has;
+    int i;
+    if (obj_2a0) {
+        delete obj_2a0;
+        obj_2a0 = 0;
+    }
+    obj_2a0 = (T5CA7E0Obj2A0*)new T5CA230Obj2A0();
+    for (i = 0; i < 9; i++)
+        g_6645c4->Clear_422240(i);
+    sub_4BE980(fd, (char*)&has, 4);
+    if (has) {
+        script_1f8 = (T40E8D0*)new T5CA230Script(fd);
+        script_1fc = (T55A110*)new T5CA230Script2(fd, this, script_1f8);
+        sub_5575D0(this, script_1f8);
+        sub_54F640(this, script_1f8);
+        script_1f8->M_40E2B0();
+        sub_556D50(1, 0, 0);
+    }
+    if (!C_vt62D238::LoadGame_5E48C0(fd, full))
+        return 0;
+    sub_4BE980(fd, (char*)&field_200, 4);
+    sub_4BE980(fd, (char*)&field_204, 4);
+    sub_4BE980(fd, (char*)&field_208, 4);
+    sub_4BE980(fd, (char*)&field_20c, 1);
+    sub_4BE980(fd, (char*)&field_210, 4);
+    sub_4BE980(fd, (char*)&field_214, 1);
+    sub_4BE980(fd, (char*)&field_215, 1);
+    sub_4BE980(fd, (char*)&field_216, 1);
+    sub_4BE980(fd, (char*)&rate_218[0], 4);
+    sub_4BE980(fd, (char*)&rate_218[1], 4);
+    sub_4BE980(fd, (char*)&rate_218[2], 4);
+    sub_4BE980(fd, (char*)&rate_218[3], 4);
+    sub_4BE980(fd, (char*)&rate_218[4], 4);
+    sub_4BE980(fd, (char*)&rate_218[5], 4);
+    sub_4BE980(fd, (char*)&rate_218[6], 4);
+    sub_4BE980(fd, (char*)&rate_218[7], 4);
+    sub_4BE980(fd, (char*)&field_238[0], 4);
+    sub_4BE980(fd, (char*)&field_238[1], 4);
+    sub_4BE980(fd, (char*)&field_238[2], 4);
+    sub_4BE980(fd, (char*)&field_238[3], 4);
+    sub_4BE980(fd, (char*)&field_238[4], 4);
+    sub_4BE980(fd, (char*)&field_238[5], 4);
+    sub_4BE980(fd, (char*)&field_238[6], 4);
+    sub_4BE980(fd, (char*)&field_238[7], 4);
+    sub_4BE980(fd, (char*)&field_238[8], 4);
+    sub_4BE980(fd, (char*)&field_25c[0], 4);
+    sub_4BE980(fd, (char*)&field_25c[1], 4);
+    sub_4BE980(fd, (char*)&field_25c[2], 4);
+    sub_4BE980(fd, (char*)&field_25c[3], 4);
+    if (g_6611fc >= 10.52f) {
+        int v;
+        sub_4BE980(fd, (char*)&v, 1);
+        g_6645c4->SetByte_5BB1E0(v);
+        sub_4BE980(fd, (char*)&v, 1);
+        g_6645c4->SetByte_5BB1F0(v);
+    }
+    if (g_6611fc >= 11.23f) {
+        sub_4BE980(fd, &field_288, 1);
+        sub_4BE980(fd, &field_289, 1);
+    } else {
+        field_288 = 0;
+        field_289 = 0;
+    }
+    if (g_6611fc >= 11.31f) {
+        sub_4BE980(fd, &field_294, 1);
+        sub_4BE980(fd, &field_295, 1);
+    } else {
+        field_294 = 0;
+        field_295 = 0;
+    }
+    if (obj_298)
+        delete obj_298;
+    obj_298 = (TWorld298*)new T5CA230Obj298(fd, this);
+    if (g_6611fc >= 11.28f) {
+        for (i = 0; i < 9; i++)
+            sub_4BE980(fd, &flags_28b[i], 1);
+    } else {
+        for (i = 0; i < 9; i++)
+            flags_28b[i] = 1;
+    }
+    if (g_6611fc >= 11.46f) {
+        int v;
+        int w;
+        sub_4BE980(fd, (char*)&v, 4);
+        g_6645c4->SetInt_5BAD60(v);
+        sub_4BE980(fd, (char*)&w, 4);
+        ((T5CA230App*)g_6645c4)->Set9B1_421B70(w);
+    } else {
+        g_6645c4->SetInt_5BAD60(((T5CA230Map*)map_34)->b8ecd);
+        ((T5CA230App*)g_6645c4)->Set9B1_421B70(((T5CA230Map*)map_34)->b8ece);
+    }
+    if (g_6611fc >= 11.47f) {
+        int v;
+        sub_4BE980(fd, (char*)&v, 4);
+        g_6645c4->M_5BAD80(v);
+    }
+    if (g_6611fc >= 11.5f) {
+        int b;
+        sub_4BE980(fd, (char*)&b, 4);
+        g_6645c4->SetByte_5BB200(b);
+    }
+    ((T5CA230Obj74*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[83]);
+    ((T5CA230Obj74*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[535]);
+    return 1;
+#endif
+}
+
 // 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
 // +0x238 block, rebuild the +0x2A0 object, run the base start 0x5E5450, set
 // up the initial diplomacy (allied players also get each other's town
@@ -1884,6 +2012,176 @@ int C_TribeWorld::SimQuery_5CD1A0(int a1)
 }
 #endif
 
+// 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
+// kill units, spawn a unit at the town centre, resources, reveal map, etc.
+class T5CD1C0Proto { public: char pad_00[0x16]; short type_16; };
+class T5CD1C0Unit {
+public:
+#define V5CD(n) virtual void V5CD_##n();
+    V5CD(00) V5CD(01) V5CD(02) V5CD(03) V5CD(04) V5CD(05) V5CD(06) V5CD(07)
+    V5CD(08) V5CD(09) V5CD(0a) V5CD(0b) V5CD(0c) V5CD(0d) V5CD(0e) V5CD(0f)
+    V5CD(10) V5CD(11) V5CD(12) V5CD(13) V5CD(14) V5CD(15) V5CD(16) V5CD(17)
+    V5CD(18) V5CD(19) V5CD(1a) V5CD(1b) V5CD(1c)
+    virtual void Kill_74();                                     // +0x74
+    V5CD(1e) V5CD(1f) V5CD(20) V5CD(21) V5CD(22) V5CD(23) V5CD(24) V5CD(25)
+    V5CD(26) V5CD(27) V5CD(28) V5CD(29) V5CD(2a) V5CD(2b) V5CD(2c) V5CD(2d)
+    V5CD(2e) V5CD(2f) V5CD(30) V5CD(31) V5CD(32) V5CD(33) V5CD(34) V5CD(35)
+    V5CD(36) V5CD(37)
+    virtual void Attach_E0(T5CD1C0Unit* u, int a);              // +0xE0
+#undef V5CD
+    char pad_04[4];
+    T5CD1C0Proto* proto_08;       // +0x08
+    char pad_0c[0x3c - 0x0c];
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[4];
+    unsigned char state_48;       // +0x48
+    int Place_530460(T5CD1C0Unit* u, float x, float y);
+};
+struct T5CD1C0List {
+    char pad_00[4];
+    T5CD1C0Unit** items_4;        // +0x04
+    int count_8;                  // +0x08
+    T5CD1C0Unit* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+};
+class T5CD1C0Player {
+public:
+#define V5CD(n) virtual void V5CD_##n();
+    V5CD(00) V5CD(01) V5CD(02) V5CD(03) V5CD(04) V5CD(05) V5CD(06)
+    virtual int IsAlly_1C(int player);                          // +0x1C
+    V5CD(08) V5CD(09) V5CD(0a) V5CD(0b) V5CD(0c) V5CD(0d) V5CD(0e) V5CD(0f)
+    V5CD(10) V5CD(11) V5CD(12) V5CD(13) V5CD(14) V5CD(15) V5CD(16) V5CD(17)
+    V5CD(18) V5CD(19) V5CD(1a) V5CD(1b) V5CD(1c) V5CD(1d)
+    virtual void Notify_78(short id, float amount, int flag);   // +0x78
+    V5CD(1f) V5CD(20) V5CD(21) V5CD(22) V5CD(23) V5CD(24) V5CD(25) V5CD(26) V5CD(27) V5CD(28)
+    virtual T5CD1C0Unit* Make_A4(int type, float x, float y, float z, int a5);   // +0xA4
+#undef V5CD
+    char pad_04[0x78 - 4];
+    T5CD1C0List* list_78;         // +0x78
+    void Defeat_4ACBC0();
+    void SetTwo_4ACBA0();
+};
+class T5CD1C0Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void Refresh_20(int a); };
+class T5CD1C0Sel { public: void SelectClear_4AD800(); };
+class T5CD1C0App { public: void M_421C90(int a1); };
+class T5CD1C0Sim { public: void Send103Sub4_58DF90(short a); };
+#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
+static inline void KillAll_5CD1C0(T5CD1C0List* l)
+{
+    T5CD1C0Unit** items = l->items_4;
+    int n = l->count_8;
+    for (int k = 0; k < n; k++) {
+        T5CD1C0Unit* u = items[k];
+        if (u->state_48 < 3) {
+            short t = u->proto_08->type_16;
+            if (t != 1 && t != 0x2a)
+                u->Kill_74();
+        }
+    }
+}
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5CD1C0)
+void C_TribeWorld::Cheat_5CD1C0(short player, short code)
+{
+    int i;
+    if (!g_6645c4->Get9AE_421800())
+        return;
+    switch (code) {
+    case 124:
+        if (player > 0) {
+            T5CD1C0Unit* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+            if (u) {
+                T5CD1C0Unit* n = P5CD(player)->Make_A4(0x2c2, u->z_40, u->y_3c, u->z_40, 1);
+                n->Attach_E0(u, 0);
+                u->Place_530460(n, -1.0f, -1.0f);
+            }
+        }
+        break;
+    case 122:
+        if (player > 0) {
+            T5CD1C0Unit* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+            if (u) {
+                T5CD1C0Unit* n = P5CD(player)->Make_A4(0x2ec, u->z_40, u->y_3c, u->z_40, 1);
+                n->Attach_E0(u, 0);
+                u->Place_530460(n, -1.0f, -1.0f);
+            }
+        }
+        break;
+    case 123:
+        if (player > 0) {
+            T5CD1C0Unit* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+            if (u) {
+                T5CD1C0Unit* n = P5CD(player)->Make_A4(0xce, u->z_40, u->y_3c, u->z_40, 1);
+                n->Attach_E0(u, 0);
+                u->Place_530460(n, -1.0f, -1.0f);
+            }
+        }
+        break;
+    case 105:
+        for (i = 1; i < player_count_48; i++) {
+            if (i == player && P5CD(player)->IsAlly_1C(i) && P5CD(i)->IsAlly_1C(player))
+                continue;
+            KillAll_5CD1C0(P5CD(i)->list_78);
+        }
+        break;
+    case 115:
+        KillAll_5CD1C0(P5CD(player)->list_78);
+        break;
+    case 114:
+        P5CD(player)->Defeat_4ACBC0();
+        game_over_2a = 0x68;
+        break;
+    case 116:
+        P5CD(player)->SetTwo_4ACBA0();
+        break;
+    case 106: case 107: case 108: case 109: case 110: case 111: case 112: case 113: {
+        int t = code - 105;
+        if (t == player && P5CD(player)->IsAlly_1C(t) && P5CD(t)->IsAlly_1C(player))
+            break;
+        KillAll_5CD1C0(P5CD(t)->list_78);
+        break;
+    }
+    case 117:
+        if (g_6645c4->Get9A9_4217B0()) {
+            g_6645c4->M_421C70(1);
+            ((T5CD1C0Obj*)g_6645c4->slot_011())->Refresh_20(2);
+            ((T5CD1C0Obj*)g_6645c4->slot_012())->Refresh_20(2);
+        }
+        break;
+    case 118:
+        if (g_6645c4->Get9A9_4217B0()) {
+            ((T5CD1C0App*)g_6645c4)->M_421C90(0);
+            ((T5CD1C0Obj*)g_6645c4->slot_011())->Refresh_20(2);
+        }
+        break;
+    case 100:
+        if (g_6645c4->Get9A9_4217B0()) {
+            ((T5CD1C0Sel*)g_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
+            if (g_6645c4->field_1DC == 6 && g_6645c4->field_1E0 == 1)
+                g_6645c4->slot_004(0, 0);
+            g_6645c4->SelectPlayer_014(0);
+        }
+        break;
+    case 101:
+        P5CD(player)->Notify_78(1, 1000.0f, 0);
+        break;
+    case 102:
+        P5CD(player)->Notify_78(0, 1000.0f, 0);
+        break;
+    case 103:
+        P5CD(player)->Notify_78(3, 1000.0f, 0);
+        break;
+    case 104:
+        P5CD(player)->Notify_78(2, 1000.0f, 0);
+        break;
+    case 119:
+        ((T5CD1C0Sim*)g_6645c4->world_41C->sim_68)->Send103Sub4_58DF90(g_6645c4->field_9DC == 0);
+        break;
+    }
+}
+#endif
+
 // 0x5CD6B0 — "send_zone_score_info": once per game (+0x2A4) and only after
 // turn 7, fill the 0x82C-byte zone score record (scenario name, player
 // count, game time, result, settings, and one 0xFC-byte entry per used slot:
@@ -2150,11 +2448,11 @@ char C_TribeWorld::Update_5CE600()
 // 0x5CE280 / 0x5CE3F0 — step a kind's rate (kinds 1, 0, 2, 56) up / down:
 // the first step resets it to its default, later ones add/subtract the
 // 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
-// Both WIP: scratch-register rotation from the 0x5CE560 call on (orig &d in
-// ecx, &a in edx; ours swapped); tried local order/scope, a named count, permute.py.
+// The reset arm has its own notify call (VC6 merges it into the shared tail,
+// but its register pick sets the round-robin cursor for the 0x5CE560 args).
 extern float g_62c9a0, g_62c9a4, g_62c9a8, g_62c9ac, g_62c9b0;
 extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
-WIP_FUNC(0x5CE280)
+MATCH_FUNC(0x5CE280)
 void C_TribeWorld::RateUp_5CE280(unsigned char kind)
 {
     float base;
@@ -2193,8 +2491,9 @@ void C_TribeWorld::RateUp_5CE280(unsigned char kind)
     if (++*cnt == 0) {
         *acc = 0.0f;
         *val = base;
-        if (*val == old)
-            return;
+        if (*val != old)
+            g_6645c4->Notify_40(0x80, kind, 0, 0, 0);
+        return;
     } else {
         float d;
         float a;
@@ -2209,7 +2508,7 @@ void C_TribeWorld::RateUp_5CE280(unsigned char kind)
     g_6645c4->Notify_40(0x80, kind, 0, 0, 0);
 }
 
-WIP_FUNC(0x5CE3F0)
+MATCH_FUNC(0x5CE3F0)
 void C_TribeWorld::RateDown_5CE3F0(unsigned char kind)
 {
     float base;
@@ -2248,8 +2547,9 @@ void C_TribeWorld::RateDown_5CE3F0(unsigned char kind)
     if (--*cnt == 0) {
         *acc = 0.0f;
         *val = base;
-        if (*val == old)
-            return;
+        if (*val != old)
+            g_6645c4->Notify_40(0x80, kind, 0, 0, 0);
+        return;
     } else {
         float d;
         float a;
@@ -2318,6 +2618,147 @@ int C_TribeWorld::HasEntry_5CE6E0(int player, int index, unsigned char a, unsign
             return 1;
     }
     return 0;
+}
+#endif
+
+// 0x5CE750 — slot +0x100: base save 0x5E7330 and the +0x298 object, then
+// the AI scripts: rebuild the rule engine (0x40E8D0 / 0x55A110), parse every
+// computer player's script (collecting the file names through 0x5CEC20),
+// tear it down again, and embed each collected .per file (name, size, data)
+// in the save. With 0x664578 == 1 also write the .exp map dump (0x5CF1F0).
+struct T5CE750Buf {
+    char name_00[0x104];
+    int f104;
+    char s108[0x80];
+    int f188;
+};
+class T5CE750Script {
+public:
+    int AddCtx_40ED90(short n);
+    int ResetCtx_40EE00(int idx);
+    int Parse_40EEA0(int ctx, char* name, char* (__cdecl* fn)(char* out, char* name), T5CE750Buf* buf);
+};
+struct T5CE750Obj6C { char pad_00[0x139c]; char* names_139c[8]; char pad_13bc[0x13dc - 0x13bc]; unsigned char types_13dc[8]; };
+extern char** g_7715e0;
+extern int g_7715e4;
+extern int g_7715e8;
+extern int g_664578;
+char* __cdecl AiPath_5CEC20(char* out, char* name);
+void __cdecl sub_556D50(int skip, int useTable, int table);
+extern void* __cdecl sub_5F8FF0(int n, int size);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
+extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
+extern int __cdecl fclose_5FCD00(void* f);
+extern unsigned int __cdecl fread_5FFD23(void* p, int size, int n, void* f);
+extern void* __cdecl malloc_5F8F80(int n);
+extern void __cdecl free_5F90B0(void* p);
+extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin);   // fseek
+extern "C" int __cdecl sub_5FFE0B(void* f);                           // ftell
+// WIP: frame, flow and registers match; only diff: the `size = 0` arm after a
+// failed fseek(f,0,SEEK_SET) is jump-threaded into the else write block (ours
+// lays that block out there); the original keeps `xor eax,eax; mov [size],eax;
+// jmp test` and puts the write block at the end. Tried && / do-while / goto /
+// ?: (gives neg/sbb) / helper / long size / separate fread local; permute: none.
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x5CE750)
+void C_TribeWorld::Save_5CE750(int fd, char* name)
+{
+    int size;
+    int has;
+    int failed;
+    int ctx[10];
+    T5CE750Buf buf;
+    char path[0x108];
+    int i;
+    C_vt62D238::Save_5E7330(fd, name);
+    ((T5C92D0Obj298*)obj_298)->Save_5BFF00(fd);
+    g_7715e4 = 0;
+    failed = 0;
+    buf.name_00[0] = 0;
+    buf.f104 = 0;
+    buf.s108[0] = 0;
+    buf.f188 = 0x16;
+    script_1f8 = new T40E8D0(0x9c4, 0x6e, 0x64, 8);
+    script_1fc = new T55A110(this, script_1f8);
+    if (script_1f8 && script_1fc) {
+        sub_5575D0(this, script_1f8);
+        sub_54F640(this, script_1f8);
+        script_1f8->M_40E2B0();
+        g_7715e8 = 100;
+        g_7715e0 = (char**)sub_5F8FF0(100, 4);
+        if (g_7715e0) {
+            for (i = 1; i < player_count_48; i++) {
+                T5CE750Obj6C* o = (T5CE750Obj6C*)obj_6c;
+                if (*o->names_139c[i - 1] && o->types_13dc[i - 1] != 2 && o->types_13dc[i - 1] != 1)
+                    ctx[i] = ((T5CE750Script*)script_1f8)->AddCtx_40ED90(1000);
+                else
+                    ctx[i] = -1;
+            }
+            sub_556D50(0, 1, (int)ctx);
+            for (i = 1; i < player_count_48; i++) {
+                if (ctx[i] != -1)
+                    if (!((T5CE750Script*)script_1f8)->Parse_40EEA0(ctx[i], ((T5CE750Obj6C*)obj_6c)->names_139c[i - 1], AiPath_5CEC20, &buf))
+                        failed = 1;
+            }
+            for (i = 1; i < player_count_48; i++) {
+                if (ctx[i] != -1)
+                    ((T5CE750Script*)script_1f8)->ResetCtx_40EE00(ctx[i]);
+            }
+        }
+        if (script_1f8) {
+            delete script_1f8;
+            script_1f8 = 0;
+        }
+        if (script_1fc) {
+            delete script_1fc;
+            script_1fc = 0;
+        }
+    }
+    has = 1;
+    if (!g_7715e4)
+        has = 0;
+    sub_4BEBD0(fd, (char*)&has, 4);
+    sub_4BEBD0(fd, (char*)&failed, 4);
+    if (failed)
+        sub_4BEBD0(fd, (char*)&buf, 0x18c);
+    if (has) {
+        sub_4BEBD0(fd, (char*)&g_7715e4, 4);
+        for (i = 0; i < g_7715e4; i++) {
+            int len = strlen(g_7715e0[i]) + 1;
+            sub_4BEBD0(fd, (char*)&len, 4);
+            sub_4BEBD0(fd, g_7715e0[i], len);
+            sprintf_5FCE14(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, g_7715e0[i]);
+            void* f = fopen_5FCE01(path, "rb");
+            size = 0;
+            if (f) {
+                if (sub_5FFB8D(f, 0, 2) == 0) {
+                    size = sub_5FFE0B(f);
+                    if (sub_5FFB8D(f, 0, 0) != 0)
+                        size = 0;
+                }
+            }
+            if (size > 0) {
+                char* data = (char*)malloc_5F8F80(size);
+                if (data) {
+                    size = fread_5FFD23(data, 1, size, f);
+                    sub_4BEBD0(fd, (char*)&size, 4);
+                    if (size > 0)
+                        sub_4BEBD0(fd, data, size);
+                    free_5F90B0(data);
+                }
+            } else
+                sub_4BEBD0(fd, (char*)&size, 4);
+            if (f)
+                fclose_5FCD00(f);
+        }
+    }
+    if (g_7715e0) {
+        for (i = 0; i < g_7715e4; i++)
+            free_5F90B0(g_7715e0[i]);
+        free_5F90B0(g_7715e0);
+    }
+    if (g_664578 == 1)
+        SaveExplore_5CF1F0(name);
 }
 #endif
 

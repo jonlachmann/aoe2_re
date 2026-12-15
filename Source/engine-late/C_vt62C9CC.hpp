@@ -69,6 +69,7 @@ public:
     void New29C_5C8B30(int a1);                          // new the 0x2C +0x29C object (0x592110)
     void Checksum_5C9B20(char* name);                    // xor the file's dwords into +0x08
     int SimQuery_5CD1A0(int a1);                         // sim +0x68 0x58E1A0(current player, a1)
+    void Cheat_5CD1C0(short player, short code);         // 0x5CD1C0 cheat codes 100..124
     void SendZoneScore_5CD6B0();                         // "send_zone_score_info"
     void GetRate_5CE1C0(unsigned char kind, float* out);
     void RateUp_5CE280(unsigned char kind);
@@ -76,8 +77,10 @@ public:
     int Step_5CE560(int n, float t, float* t_out, float* step_out);
     int GetLimit_5CE640(unsigned char kind);
     int HasEntry_5CE6E0(int player, int index, unsigned char a, unsigned char b);
+    void Save_5CE750(int fd, char* name);               // slot +0x100
     void ClearFootprint_5C9E10(short player, short type, float x, float y, char force);
     void Shutdown_5CA1C0();                              // slot +0xCC
+    char LoadGame_5CA230(int fd, int full);              // slot +0xE0
     void WriteStatus_5C88A0(void* f, int full);          // slot +0xB0
     void LoadEntry_5C8A00(short id, short flag, void* src); // slot +0x20
     void LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9); // slot +0x28

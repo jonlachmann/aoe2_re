@@ -1365,6 +1365,169 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
     return 1;
 }
 
+// 0x45B600 — the 0xA50-byte close-game-screens dialog.
+class T45B600Dlg {
+public:
+    T45B600Dlg(void* parent, int a2, int a3, int a4); // 0x45B600
+    void M_45C2F0(int player, int state);             // 0x45C2F0
+    char pad_0[0xa50];
+};
+
+#ifndef MATCHED_NATIVE
+// 0x4284B0 — EvaluatePlayerMessage: act on one game message from `player`
+// by type ('}' 0x432B70, '8' close-game vote, 'D' speed/turn, 'Q' stop
+// turn, 'M' sync record, '>' command, 'S' speed schedule, 'C' chat/taunt,
+// 'P'/'U'/'+'/'W' pause and resume, 'K' kill player). 0 outside a session or
+// on a turn regression, else 1.
+// WIP: case '8' only (plus one movzx in 'D'): the original keeps 7 in ecx and
+// compares +0x206C in memory in both vote arms (re-testing the vote byte);
+// ours CSEs the +0x206C load into eax and uses `cmp ...,7`. Tried two plain
+// ifs, an inline condition helper. Note: the inlined FindPlayer_430F40 in 'K'
+// stops VC6 holding 0 in ebp for the whole function; the open-coded search
+// with `goto found` keeps the zero register.
+extern int g_75ff38;
+extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
+extern void __cdecl sub_55A0E0(int from, int to, int taunt);
+struct T4284B0Opt { char pad_0[0x29]; char byte_29; };
+typedef void (__cdecl *Log2Fn_4284B0)(int h, const char* s);
+typedef void (__cdecl *Log4Fn_4284B0)(int h, const char* s, int a, int b);
+typedef void (__cdecl *Log5Fn_4284B0)(int h, int lvl, const char* s, int a, int b);
+typedef void (__cdecl *Log3sFn_4284B0)(int a, int b, char* s);
+WIP_FUNC(0x4284B0)
+int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type,
+                                                  unsigned char sub, char* data, int len, int from, int to)
+{
+    if (!multiplayer_10e4)
+        return 0;
+    switch (type) {
+    case '}':
+        M_432B70(*data, player);
+        break;
+    case '8': {
+        if (*(int*)(data + 4) < voteCount_46b8)
+            break;
+        char vote = data[0xc];
+        if (vote && !closeDlg_206c && turn_10c8 > 7) {
+            void* scr;
+            if (!g_75ff38 && !g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C
+                && !((T4284B0Opt*)g_6645c4->world_41C)->byte_29 && (scr = (void*)g_6645c4->field_149c) != 0
+                && !field_4764) {
+                field_4764 = 1;
+                g_6645c4->UnregisterPanels_5B1560(0);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
+                field_4764 = 0;
+            }
+        } else if (!vote && !closeDlg_206c && turn_10c8 > 7)
+            array_4738[player] = *(int*)(data + 8);
+        if (closeDlg_206c)
+            ((T45B600Dlg*)closeDlg_206c)->M_45C2F0(player, *(int*)(data + 8));
+        break;
+    }
+    case 'D':
+        if (!field_20f4)
+            turnTiming_15f8->SetPlayerSpeed_438550(player, data[9], data[8]);
+        if ((programState_1e38 < 5 || turn_10c8 < 6) && *(unsigned int*)(data + 4) < turn_10c8) {
+            ((Log4Fn_4284B0)sub_4378C0)(g_669558, "+++REGRESSION WARNING, Current=%d  ExecuteOnTurn=%d",
+                                        turn_10c8, *(int*)(data + 4));
+            return 0;
+        }
+        {
+            unsigned int t = *(unsigned int*)(data + 4) - cmdTurnOffset_1e70;
+            if (t <= playerTurn_203c[player])
+                t = playerTurn_203c[player];
+            playerTurn_203c[player] = t;
+        }
+        break;
+    case 'Q':
+        SetStopTurn_428AA0(player, *(int*)data);
+        break;
+    case 'M': {
+        int* d = (int*)data;
+        syncCheck_15fc->AddRecord_439D70(player, d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]);
+        break;
+    }
+    case '>':
+        QueueCommand_4263E0(a3, (int)data, size, player, sub, 0, -1);
+        break;
+    case 'S':
+        turnTiming_15f8->ScheduleSpeed_4385F0(*(unsigned short*)data, *(unsigned short*)(data + 2),
+                                              *(unsigned short*)(data + 4));
+        break;
+    case 'C': {
+        if (data[me_10e0 + 1] == 'Y')
+            chatLog_18->AddLine_422A80(names_12c8 + (unsigned char)data[0] * 0x80, data + 0x11, -1, 0);
+        int taunt = sub_5FD067(data + 0x11);
+        for (unsigned int i = 1; i <= count_12d8; i++) {
+            if ((IsComputerPlayer_42D650(i) || IsHumanPlayer_42D610(i)) && data[i + 1] == 'Y') {
+                C_vt62D238* w = g_6645c4->world_41C;
+                if (w && w->script_1f8 && i) {
+                    if (taunt)
+                        sub_55A0E0(player, i, taunt);
+                    else
+                        ((Log3sFn_4284B0)sub_4378C0)(player, i, data + 0x11);
+                }
+            }
+        }
+        break;
+    }
+    case 'N':
+        break;
+    case 'P':
+        ((Log2Fn_4284B0)sub_4378C0)(g_669558, "P#%d Requested pause");
+        SetPaused_42D280(player);
+        syncCheck_15fc->Nop_43A080(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        break;
+    case 'U':
+        ((Log2Fn_4284B0)sub_4378C0)(g_669558, "Resume msg rcvd");
+        SetResumed_42D260(player);
+        break;
+    case '+':
+        if (isHost_1c) {
+            SendPause_42D2A0(0);
+            ((Log2Fn_4284B0)sub_4378C0)(g_669558, "Non-host requested resume");
+            SetResumed_42D260(player);
+        }
+        break;
+    case 'W':
+        if (isHost_1c) {
+            SendPause_42D2A0(1);
+            SetPaused_42D280(player);
+        }
+        break;
+    case 'K': {
+        ((Log4Fn_4284B0)sub_4378C0)(g_669558, "KILL Message recieved from %d to kill P#%d ", player, *(int*)data);
+        if (!*(int*)(data + 4))
+            break;
+        int id = *(int*)(data + 4);
+        unsigned int slot;
+        for (slot = word_2006; (int)slot <= word_2004; ++slot)
+            if (dpId_1e44[slot] == id)
+                goto found;
+        break;
+    found:
+        if (slot > 0) {
+            array_3630[slot] = 1;
+            if (!stopTurn_13bc[slot]) {
+                DropPlayer_429770(slot, *(int*)(data + 4));
+                ((Log5Fn_4284B0)sub_4378C0)(log_160c, 1,
+                    "DropDeadPlayer() called from MSGTYPE_KILL_PLAYER, player %d, on turn %d", slot, turn_10c8);
+            }
+            if (slot == me_10e0)
+                PostNotify_428460(0x17b3);
+            else if (!stopTurn_13bc[slot])
+                PostToWindow_428470(0x17bc, slot);
+        }
+        break;
+    }
+    default:
+        ((Log4Fn_4284B0)sub_4378C0)(g_669558, "Unknown message : %d '%c'", type, type);
+        break;
+    }
+    return 1;
+}
+#endif
+
 // 0x428AA0 — record player's stop turn (+0x13BC), telling the open
 // close-game dialog (state 4) first.
 class T428AA0Dlg { public: void M_45C2F0(int player, int state); };
@@ -1875,13 +2038,6 @@ void C_global_66451C::LogChat_429A10(int player, char* msg)
         ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)PlayerName_42DB70(player), msg + 0x11);
 }
 
-// 0x45B600 — the 0xA50-byte close-game-screens dialog.
-class T45B600Dlg {
-public:
-    T45B600Dlg(void* parent, int a2, int a3, int a4); // 0x45B600
-    void M_45C2F0(int player, int state);             // 0x45C2F0
-    char pad_0[0xa50];
-};
 extern int g_75ff38;
 extern int __cdecl sub_5FD067(char* a1);   // atoi
 // DirectPlay system message (DPMSG_CREATEPLAYERORGROUP / DESTROY... prefix).
@@ -2460,6 +2616,110 @@ int C_global_66451C::M_42B300()
     return 1;
 }
 
+// 0x42B3F0 — GTD resend timer: at most every tick while the measured rate
+// (+0x46EC bytes per ms) stays under 0.4, find the oldest pending +0x1DD8 row
+// and, once it is older than the state's timeout, resend it to every live
+// player still owing an ack; a player whose count runs out gets a '?' report.
+// Returns the resend counter +0x132C.
+struct Msg42B3F0 {
+    char id;
+    char pad_1[3];
+    int player;
+};
+extern int g_665348;
+extern unsigned int g_665350;
+extern unsigned int g_66534c;
+typedef void (__cdecl *Log2Fn_42B3F0)(int h, const char* s);
+typedef void (__cdecl *Log3Fn_42B3F0)(int h, const char* s, int v);
+typedef void (__cdecl *Log4Fn_42B3F0)(int h, int lvl, const char* s, int v);
+#define Rate42B3F0 (*(unsigned int*)((char*)this + 0x46ec))
+MATCH_FUNC(0x42B3F0)
+int C_global_66451C::ResendOldest_42B3F0()
+{
+    if (!gtdEnabled_1dcc) {
+        ((Log2Fn_42B3F0)sub_4378C0)(g_669558, "!RGEGTD SendStore");
+        return 0;
+    }
+    static unsigned long last = timeGetTime();
+    unsigned long now = timeGetTime();
+    unsigned long dt = now - last;
+    if (!dt)
+        return 0;
+    if ((float)Rate42B3F0 / dt > 0.4f)
+        return 0;
+    Rate42B3F0 = 0;
+    last = now;
+    unsigned int maxAge = 0;
+    unsigned int oldest = 0;
+    int pending = 0;
+    M_42B300();
+    unsigned int maxOwed = 0;
+    unsigned int i;
+    for (i = 0; i <= 501; i++) {
+        if (rows_1DD8[i].field_4) {
+            pending++;
+            if (now - rows_1DD8[i].field_0 > maxAge) {
+                maxAge = now - rows_1DD8[i].field_0;
+                oldest = i;
+            }
+            for (unsigned int j = 1; j <= count_12d8; j++) {
+                if (240 - rows_1DD8[i].slot_10[j] > maxOwed)
+                    maxOwed = 240 - rows_1DD8[i].slot_10[j];
+            }
+        }
+    }
+    if (!pending)
+        return 0;
+    if (turn_10c8 <= 6) {
+        if (maxAge < 2000)
+            return 0;
+    } else if (shuttingDown_12a8) {
+        if (maxAge < 250)
+            return 0;
+    } else {
+        unsigned int lim = g_665350 + turnTiming_15f8->maxLatency_20c * 2;
+        if (g_66534c + 500 > lim)
+            lim = g_66534c + 500;
+        if (maxAge < lim)
+            return 0;
+    }
+    rows_1DD8[oldest].field_0 = timeGetTime();
+    for (unsigned int p = 1; p <= count_12d8; p++) {
+        if ((unsigned int)rows_1DD8[oldest].slot_10[p] > 0 && IsHumanPlayer_42D610(p) && dpId_1e44[p] && p != me_10e0) {
+            if (rows_1DD8[oldest].slot_10[p])
+                rows_1DD8[oldest].slot_10[p]--;
+            if (!g_665348)
+                return 0;
+            ((Log4Fn_42B3F0)sub_4378C0)(log_160c, 2, "Resending message to player %d", p);
+            long hr = Send_427510(g_665348, dpId_1e44[p], 0, (void*)rows_1DD8[oldest].field_8,
+                                  rows_1DD8[oldest].field_c);
+            fastTxBytes_4718 += rows_1DD8[oldest].field_c;
+            if (!hr) {
+                field_132c++;
+                bytesTx_12c0 += rows_1DD8[oldest].field_c;
+                Rate42B3F0 += rows_1DD8[oldest].field_c;
+            } else {
+                errors_1604->ReportError_424C20(hr, "RESEND Transmit");
+            }
+            if (!rows_1DD8[oldest].slot_10[p] && IsHumanPlayer_42D610(p) && dpId_1e44[p] && p != me_10e0) {
+                if (isHost_1c) {
+                    ((Log3Fn_42B3F0)sub_4378C0)(g_669558, "HOST Rcvd MAX TX for player #%d", p);
+                    ((Log4Fn_42B3F0)sub_4378C0)(log_160c, 1, "HOST Rcvd MAX TX for player #%d", p);
+                } else {
+                    Msg42B3F0 m;
+                    m.player = dpId_1e44[p];
+                    ((Log3Fn_42B3F0)sub_4378C0)(g_669558, "TX Missing Player report for player=%d ", m.player);
+                    m.id = '?';
+                    ((Log4Fn_42B3F0)sub_4378C0)(log_160c, 1, "TX Missing Player Report for player #%d", m.player);
+                    FastSend_427550(0, (char*)&m, 8, 0, 0, 1);
+                }
+            }
+        }
+    }
+    return field_132c;
+}
+#undef Rate42B3F0
+
 // Message 'Y' (8 bytes): our last serial.
 struct Msg42B7B0 {
     char id;
@@ -2584,6 +2844,135 @@ unsigned char C_global_66451C::CommandsPerTurn_42BA80(int seq)
     return N42BA80;
 }
 #undef N42BA80
+
+// 0x42BAF0 — send game message `cmd` (payload data/len) to `to` (0 = all):
+// header {cmd, count, turn, serial (GTD only)} + payload into one block, mark
+// every live remote player as owing an ack (+0x1DA4), send it (0x427510) and,
+// under GTD, keep it for resends (0x42B0B0). Command messages ('>') are also
+// queued locally (0x4263E0). Returns the DirectPlay result.
+// WIP: registers and frame match up to +0x2E4; only block layout differs:
+// the original falls from the 0x42B0B0 call straight into the shared strcpy/
+// "TX" join and puts the send-failure arm and the non-GTD arm after it (both
+// jmp back). Tried: swapped if/else arms, non-GTD arm first, gotos in layout
+// order, the join tail duplicated per arm (no cross-jump), permute.py (no gain).
+struct Hdr42BAF0 {
+    char cmd;
+    unsigned char count;
+    char pad_2[2];
+    int turn;
+    int ser;
+};
+typedef void (__cdecl *Log5Fn_42BAF0)(int h, const char* s, int a, int b, int c);
+typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
+#define Flags42BAF0 ((int*)((char*)this + 0x1da4))
+#define TxBytes42BAF0 (*(unsigned int*)((char*)this + 0x4710))
+WIP_FUNC(0x42BAF0)
+long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
+{
+    char tag[12];
+    if (!multiplayer_10e4)
+        return 0;
+    if (!g_665340)
+        return 0;
+    if (!mySerial_1d9c) {
+        ((Log2Fn_42B3F0)sub_4378C0)(g_669558, "SER Not set - no transmit done.");
+        return 0;
+    }
+    Hdr42BAF0* hdr = (Hdr42BAF0*)sub_5F8F60(12);
+    TxBytes42BAF0 += len;
+    unsigned int hlen;
+    if (gtdEnabled_1dcc) {
+        hdr->ser = mySerial_1d9c;
+        expectedSerial_1de0[me_10e0] = mySerial_1d9c;
+        mySerial_1d9c++;
+        hlen = 12;
+    } else {
+        hlen = 8;
+        hdr->ser = 0;
+    }
+    unsigned int total = hlen + len;
+    if (total > 4000)
+        ((Log5Fn_42BAF0)sub_4378C0)(g_669558, "ERROR: Full length > %d, Header=%d  Length=%d", 4000, hlen, len);
+    hdr->count = 0;
+    hdr->cmd = 0;
+    int turn = cmdTurnOffset_1e70 + turn_10c8;
+    hdr->turn = turn;
+    unsigned int i;
+    for (i = 0; i <= count_12d8; i++) {
+        if (IsHumanPlayer_42D610(i) && i != me_10e0)
+            Flags42BAF0[i] = 0xf0;
+        else
+            Flags42BAF0[i] = 0;
+    }
+    char c = (char)cmd;
+    if (c == '1' || c == '2' || c == '?' || c == 'A') {
+        ((Log2Fn_42B3F0)sub_4378C0)(g_669558, "ASSERT - BAD MSG TYPE");
+    } else {
+        hdr->count = CommandsPerTurn_42BA80(turn);
+        if (programState_1e38 != 5 && !hdr->count) {
+            sub_5F90B0(hdr);
+            return 0x8877010e;
+        }
+    }
+    hdr->cmd = c;
+    char* buf = (char*)sub_5F8F60(total + 1);
+    memcpy(buf, hdr, hlen);
+    if (len)
+        memcpy(buf + hlen, (void*)data, len);
+    int live = 0;
+    for (i = 0; i <= count_12d8; i++) {
+        if (IsHumanPlayer_42D610(i) && i != me_10e0) {
+            Flags42BAF0[i] = 0xf0;
+            live++;
+        } else
+            Flags42BAF0[i] = 0;
+    }
+    long hr;
+    if (gtdEnabled_1dcc) {
+        if (!total) {
+            ((Log2Fn_42B3F0)sub_4378C0)(g_669558, "+++Damaged Msg 0b");
+            return 0x80004005;
+        }
+        if (!live)
+            goto none;
+        if (!g_665348) {
+            mySerial_1d9c--;
+            return 0x80004005;
+        }
+        hr = Send_427510(g_665348, to, 0, buf, total);
+        if (!hr) {
+            QueueGtd_42B0B0(hdr->ser, buf, total, Flags42BAF0);
+        } else {
+            mySerial_1d9c--;
+            ((Log3Fn_42BAF0)sub_4378C0)(log_160c, 1, "FAILURE SENDING");
+            errors_1604->ReportError_424C20(hr, "TX RGTGTD");
+        }
+    } else {
+        if (!live)
+            goto none;
+        if (!g_665348)
+            return 0x80004005;
+        hr = Send_427510(g_665348, to, 0, buf, total);
+    }
+    strcpy(tag, gtdEnabled_1dcc ? "GTD" : "!GTD");
+    if (hr) {
+        errors_1604->ReportError_424C20(hr, "TX");
+        goto done;
+    }
+    goto ok;
+none:
+    hr = 0;
+ok:
+    field_1338++;
+    if (c == '>')
+        QueueCommand_4263E0(turn, data, len, me_10e0, hdr->count, 0, -1);
+done:
+    sub_5F90B0(hdr);
+    sub_5F90B0(buf);
+    return hr;
+}
+#undef Flags42BAF0
+#undef TxBytes42BAF0
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -3419,6 +3808,81 @@ int C_global_66451C::M_42D690(unsigned int i)
     if (IsHumanPlayer_42D610(i))
         return turnTiming_15f8->GetLatency_4388F0(i);
     return 0;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x42D6C0 — debug overlay: rebuild the seven 0x100-byte lines at 0x6646E0
+// (single player: turn and per-player command rates; session: comm summary,
+// turn timing, speed adjusts, DirectPlay queue and each remote player's time
+// since its last message) and return line `line` (1-based).
+// WIP: 40 lines. `now` (timeGetTime) takes esi where the original has edi, so
+// t2 swaps to edi and t1 coalesces with now instead of landing in eax; plus one
+// lea scheduled early. Tried if/else vs ternaries, t1 / all LastComm values
+// inline in the sprintf call (same code), permute.py, a 0..63 SymPad scan (flat).
+extern char g_6646e0[7][0x100];
+extern char g_662be0[];
+typedef int (__cdecl *Sprintf1_42D6C0)(char* buf, const char* fmt, int a);
+typedef int (__cdecl *Sprintf2_42D6C0)(char* buf, const char* fmt, int a, int b);
+typedef int (__cdecl *Sprintf2s_42D6C0)(char* buf, const char* fmt, char* a, int b);
+typedef int (__cdecl *Sprintf2d_42D6C0)(char* buf, const char* fmt, int a, char* b);
+typedef int (__cdecl *Sprintf1s_42D6C0)(char* buf, const char* fmt, char* a);
+typedef int (__cdecl *Sprintf8_42D6C0)(char* buf, const char* fmt, int a, int b, char* c, char* d,
+                                       double e, double f, int g, int h);
+typedef int (__cdecl *Sprintf8i_42D6C0)(char* buf, const char* fmt, int a, int b, int c, int d,
+                                        int e, int f, int g, int h);
+WIP_FUNC(0x42D6C0)
+char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
+{
+    int t1, t2, t3, t4, t5, t6, t7, t8;
+    unsigned long dpMsgs;
+    char tag[0x100];
+    line--;
+    if (!multiplayer_10e4) {
+        ((Sprintf1_42D6C0)sub_5FCE14)(g_6646e0[0], "SinglePlayer> T#%d ", turn_10c8);
+        ((Sprintf2_42D6C0)sub_5FCE14)(g_6646e0[1], "P1 - Commands/sec avg> %5d | P2 - Commands/sec avg> %5d",
+                                      cmdQueue_15e8->Tally_4376D0(0), cmdQueue_15e8->Tally_4376D0(1));
+        ((Sprintf2_42D6C0)sub_5FCE14)(g_6646e0[2], "P3 - Commands/sec avg> %5d | P4 - Commands/sec avg> %5d",
+                                      cmdQueue_15e8->Tally_4376D0(2), cmdQueue_15e8->Tally_4376D0(3));
+        ((Sprintf2_42D6C0)sub_5FCE14)(g_6646e0[3], "P5 - Commands/sec avg> %5d | P6 - Commands/sec avg> %5d",
+                                      cmdQueue_15e8->Tally_4376D0(4), cmdQueue_15e8->Tally_4376D0(5));
+        ((Sprintf2_42D6C0)sub_5FCE14)(g_6646e0[4], "P7 - Commands/sec avg> %5d | P8 - Commands/sec avg> %5d",
+                                      cmdQueue_15e8->Tally_4376D0(6), cmdQueue_15e8->Tally_4376D0(7));
+        int who, high, unused;
+        cmdQueue_15e8->GetHighest_437710(&high, &who, &unused);
+        ((Sprintf2_42D6C0)sub_5FCE14)(g_6646e0[5], "Highest commands per sec> %3d | Executed by player> %2d", high, who);
+        return g_6646e0[line];
+    }
+    for (int i = 0; i < 7; i++)
+        strcpy(g_6646e0[i], " ");
+    strcpy(tag, g_662be0);
+    strcpy(tag, isHost_1c ? "Host" : "Client");
+    ((Sprintf8_42D6C0)sub_5FCE14)(g_6646e0[0], "P%d T#%6ld [%.7s] %s, TX: %0.1f, RX: %0.1f, RESTX: %ld, ResentToOther %d",
+                                  me_10e0, turn_10c8, tag, ReadyString_42D4B0(),
+                                  *(float*)&field_10f4, *(float*)&field_10f0,
+                                  *(int*)((char*)this + 0x46ec), field_132c);
+    ((Sprintf2s_42D6C0)sub_5FCE14)(g_6646e0[1], "%s - highMissed=%ld",
+                                   (char*)turnTiming_15f8->LatencyText_438950(), field_47c0 * 10);
+    ((Sprintf2d_42D6C0)sub_5FCE14)(g_6646e0[4], "Speed Adjusts=%d %s",
+                                   turnTiming_15f8->GetSpeedAdjusts_438630(), turnTiming_15f8->BufText_438A40(0));
+    ((Sprintf1s_42D6C0)sub_5FCE14)(g_6646e0[2], "%s", turnTiming_15f8->PlrSpeedText_438AA0());
+    dpMsgs = 0;
+    ((IDP427120*)g_665340)->GetMessageCount(g_665348, &dpMsgs);
+    ((Sprintf2s_42D6C0)sub_5FCE14)(g_6646e0[3], "%s  DPMsgs%d ", turnTiming_15f8->MeOptimalText_438A00(), dpMsgs);
+    unsigned long now = timeGetTime();
+    t8 = IsHumanPlayer_42D610(8) && me_10e0 != 8 ? now - time_1344[8] : 0;
+    t7 = IsHumanPlayer_42D610(7) && me_10e0 != 7 ? now - time_1344[7] : 0;
+    t6 = IsHumanPlayer_42D610(6) && me_10e0 != 6 ? now - time_1344[6] : 0;
+    t5 = IsHumanPlayer_42D610(5) && me_10e0 != 5 ? now - time_1344[5] : 0;
+    t4 = IsHumanPlayer_42D610(4) && me_10e0 != 4 ? now - time_1344[4] : 0;
+    t3 = IsHumanPlayer_42D610(3) && me_10e0 != 3 ? now - time_1344[3] : 0;
+    t2 = IsHumanPlayer_42D610(2) && me_10e0 != 2 ? now - time_1344[2] : 0;
+    t1 = IsHumanPlayer_42D610(1) && me_10e0 != 1 ? now - time_1344[1] : 0;
+    ((Sprintf8i_42D6C0)sub_5FCE14)(g_6646e0[5],
+        "LastComm: P1=%-5d  P2=%-5d  P3=%-5d  P4=%-5d P5=%-5d P6=%-5d P7=%-5d P8=%-5d",
+        t1, t2, t3, t4, t5, t6, t7, t8);
+    strcpy(tag, gtdEnabled_1dcc ? "RGE-Gt'd" : "SRVC-Gt'd");
+    return g_6646e0[line];
 }
 #endif
 
@@ -4890,6 +5354,158 @@ void C_global_66451C::SendRecvAck_430170(int force)
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+// 0x4302F0 — write one in-order file block (msg: +4 length, +8 position,
+// +0xC bytes) at its position. A write error deletes the file and fails the
+// transfer ('^' '2'). Once the whole file is in, close it, ack '^' '3' and,
+// for a saved game (kind 2), rebuild the save: copy the 0xE48-byte header
+// (refreshed through 0x439410) and the rest from the temp file into the
+// announced name, then load the header (0x4322F0) or report the failure.
+// Other kinds just drop the "ReceivingFile" registry value.
+struct Blk4302F0 {
+    int pad_0;
+    int len_4;
+    int pos_8;
+    char data_c[1];
+};
+struct Ack4302F0 {
+    char type_0;
+    char kind_1;
+    char pad_2[10];
+};
+class T4302F0Store {
+public:
+    void M_439410(void* hdr);     // 0x439410
+    void M_439A70(char* name);    // 0x439A70
+};
+extern int g_66450c;
+extern int g_66451c;
+extern int g_664524;
+extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);   // _lseek
+extern "C" int __cdecl sub_5FE04F(int fh, const void* buf, int n); // _write
+extern "C" int __cdecl sub_5FDADE(int fh, void* buf, int n);       // _read
+extern "C" int __cdecl sub_5FDA2B(int fh);                         // _close
+extern int __cdecl sub_5FCC68(int a1);                             // _unlink
+extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...); // _open
+class T4302F0Reg {
+public:
+    void WriteString_4BDFB0(int a1, int a2, int a3, int a4);
+};
+typedef int (__cdecl *Open3Fn_4302F0)(const char* path, int flags, int mode);
+typedef int (__cdecl *Sprintf2Fn_4302F0)(char* buf, const char* fmt, const char* a, const char* b);
+typedef int (__cdecl *Sprintf0Fn_4302F0)(char* buf, const char* fmt);
+typedef void (__cdecl *Log3Fn_4302F0)(int h, int lvl, const char* fmt);
+typedef void (__cdecl *Log4Fn_4302F0)(int h, int lvl, const char* fmt, int a);
+typedef void (__cdecl *Log4sFn_4302F0)(int h, int lvl, const char* fmt, const char* a);
+extern "C" int __cdecl sub_5FF460(const char* a, const char* b);  // _stricmp
+MATCH_FUNC(0x4302F0)
+void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
+{
+    void* buf;
+    Ack4302F0 ack;
+    char src[0x104];
+    char path[0x104];
+    char dst[0x104];
+    char name[0x104];
+    char hdr[0xe48];
+    if (field_475c) {
+        ResetRecv_42FD20();
+        ClearReceivingFile_430A70();
+        return;
+    }
+    Blk4302F0* b = (Blk4302F0*)msg;
+    ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "Got good packet at Pos %ld", b->pos_8);
+    field_1bbc = 0;
+    sub_5FDFB5(recvFile_17e4, b->pos_8, 0);
+    int r = sub_5FE04F(recvFile_17e4, b->data_c, b->len_4);
+    recvPos_17f8 += b->len_4;
+    if (r == -1) {
+        if (*(int*)((char*)this + 0x17f4) == 1)
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, (char*)this + 0x1654);
+        else
+            ((Sprintf0Fn_4302F0)sub_5FCE14)(path, (char*)this + 0x1654);
+        sub_5FCC68((int)path);
+        ack.type_0 = '^';
+        ack.kind_1 = '2';
+        FastSend_427550(dpId_1e44[1], (char*)&ack, 12, 0, 0, 1);
+        ResetRecv_42FD20();
+        ClearReceivingFile_430A70();
+        PostNotify_428460(0x17c9);
+        field_475c = 1;
+        return;
+    }
+    PostToWindow_428470(0x17a8, me_10e0);
+    if (recvPos_17f8 != recvSize_17e8)
+        return;
+    sub_5FDA2B(recvFile_17e4);
+    ResetRecv_42FD20();
+    ack.type_0 = '^';
+    ack.kind_1 = '3';
+    FastSend_427550(dpId_1e44[1], (char*)&ack, 12, 0, 0, 1);
+    if (*(int*)((char*)this + 0x17f4) == 2)
+        field_26a4 = 0;
+    if (*(int*)((char*)this + 0x17f4) == 1) {
+        field_352c = 0;
+        PostNotify_428460(0x17c7);
+    }
+    PostToWindow_428470(0x17aa, me_10e0);
+    ((Log3Fn_4302F0)sub_4378C0)(log_160c, 3, "Done receiving file.");
+    ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "Filetype == %d", *(int*)((char*)this + 0x17f4));
+    if (*(int*)((char*)this + 0x17f4) == 2) {
+        strcpy(name, "multsave.tmp");
+        strcpy(path, (char*)this + 0x1654);
+        if (g_6645c4->GetB44_421730()) {
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", "c:\\", name);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", "c:\\", path);
+        } else {
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, path);
+        }
+        ((Log4sFn_4302F0)sub_4378C0)(log_160c, 3, "sourcefile %s", src);
+        ((Log4sFn_4302F0)sub_4378C0)(log_160c, 3, "targetfile %s", dst);
+        int in = ((Open3Fn_4302F0)sub_5FDCD4)(src, 0x8002, 0x180);
+        int out = ((Open3Fn_4302F0)sub_5FDCD4)(dst, 0x8102, 0x180);
+        sub_5FDFB5(in, 0, 0);
+        sub_5FDFB5(out, 0, 0);
+        buf = sub_5F8FF0(1, recvSize_17e8);
+        int n = sub_5FDADE(in, hdr, 0xe48);
+        if (n != -1)
+            n = sub_5FDADE(in, buf, recvSize_17e8 - 0xe48);
+        else
+            ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _read of headerinfo - srchandle %d", in);
+        ((T4302F0Store*)g_66450c)->M_439410(hdr);
+        if (n != -1)
+            n = sub_5FE04F(out, hdr, 0xe48);
+        else
+            ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _read of buf - srchandle %d", in);
+        if (n != -1)
+            n = sub_5FE04F(out, buf, recvSize_17e8 - 0xe48);
+        else
+            ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _write of header - tgthandle %d", out);
+        sub_5FDA2B(in);
+        sub_5FDA2B(out);
+        sub_5FCC68((int)src);
+        if (g_6645c4->GetB44_421730())
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", "c:\\", text_26cc);
+        else
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, text_26cc);
+        if (sub_5FF460(src, dst))
+            ((T4302F0Store*)g_66450c)->M_439A70(text_26cc);
+        if (n != -1) {
+            saveChecksum_20f8 = *(int*)((char*)this + 0x17f0);
+            SaveMultiplayerGameHeader_4322F0(path, 0);
+            return;
+        }
+        ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _write of buf - tgthandle %d", out);
+        saveChecksum_20f8 = 0;
+        sub_5FCC68((int)dst);
+        ((S422D50*)g_664524)->AddLine_422A80(g_662be0, g_6645c4->GetStringStatic_020(0x2331), -1, 0);
+        return;
+    }
+    ((T4302F0Reg*)g_66451c)->WriteString_4BDFB0(0, 0x64fd8c, 0x64fd9c, 2);
+}
+#endif
+
 // 0x430890 — index of the first free 0x20C-byte record (empty name) at
 // +0x3860 (8 of them) into *out; 0 when all are used.
 MATCH_FUNC(0x430890)
@@ -5012,6 +5628,121 @@ void C_global_66451C::SetReceivingFile_430AF0(char* name)
     sub_430A70();
     ((S4BE010*)g_66451c)->WriteString_4BDFB0(0, (int)"ReceivingFile", (int)name, strlen(name) + 1);
 }
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x430B20 — FILESEND_ANNOUNCE ('#') from `from`: unless a transfer is
+// already running, open the announced file for writing (kind 1 scenario dir,
+// checksum-checked; kind 2 the temp save in c:\ or the save dir; else as
+// named), reset the receive state, remember the name as "ReceivingFile" and
+// answer '^' '4' (ready); '1' busy, '2' failure.
+struct Ann430B20 {
+    char type_0;                  // '#'
+    char sub_1;
+    char name_2[0x192];
+    int kind_194;
+    int checksum_198;
+    unsigned int size_19c;
+};
+struct Ack430B20 {
+    char type_0;                  // '^'
+    char kind_1;                  // '1' busy, '2' failed, '4' ready
+    char pad_2[2];
+    int pos_4;
+    int pad_8;
+};
+extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...); // _open
+typedef int (__cdecl *Open3Fn_430B20)(const char* path, int flags, int mode);
+typedef int (__cdecl *Sprintf2Fn_430B20)(char* buf, const char* fmt, const char* a, const char* b);
+typedef int (__cdecl *Sprintf1Fn_430B20)(char* buf, const char* fmt, const char* a);
+typedef void (__cdecl *Log3Fn_430B20)(int h, int lvl, const char* fmt);
+typedef void (__cdecl *Log4Fn_430B20)(int h, int lvl, const char* fmt, const char* a);
+#define F430B20(T, o) (*(T*)((char*)this + (o)))
+MATCH_FUNC(0x430B20)
+void C_global_66451C::RecvFileAnnounce_430B20(char* msg, int from)
+{
+    Ack430B20 ack;
+    char path[0x104];
+    char path2[0x104];
+    char name[0x104];
+    Ann430B20* a = (Ann430B20*)msg;
+    if (!field_1c68)
+        return;
+    if (recvFile_17e4 != -1 || sendFile_1a50 != -1) {
+        ack.type_0 = '^';
+        ack.kind_1 = '1';
+        FastSend_427550(from, (char*)&ack, 12, 0, 0, 1);
+        ((Log3Fn_430B20)sub_4378C0)(log_160c, 3, "ERROR: Already receiving or sending file.");
+        return;
+    }
+    ClearReceivingFile_430A70();
+    time_17ec = timeGetTime();
+    recvFile_17e4 = -1;
+    if (a->kind_194 == 1) {
+        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, a->name_2);
+        int ck = g_6645c4->M_4221E0(path);
+        recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path, 0x8101, 0x180);
+        if (recvFile_17e4 != -1 && ck != a->checksum_198) {
+            ((Log4Fn_430B20)sub_4378C0)(log_160c, 3, "Scenario checksum does not match local scenario by the same name", path);
+            ack.type_0 = '^';
+            ack.kind_1 = '2';
+            FastSend_427550(from, (char*)&ack, 12, 0, 0, 1);
+            PostNotify_428460(0x17ab);
+            return;
+        }
+    } else if (a->kind_194 == 2) {
+        strcpy(name, "multsave.tmp");
+        if (g_6645c4->GetB44_421730())
+            ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", "c:\\", name);
+        else
+            ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+        recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path2, 0x8102, 0x180);
+        F430B20(int, 0x17f0) = a->checksum_198;
+        if (recvFile_17e4 == -1) {
+            ((Log4Fn_430B20)sub_4378C0)(log_160c, 3, "Unable to open temp save file", path2);
+            ack.type_0 = '^';
+            ack.kind_1 = '2';
+            FastSend_427550(from, (char*)&ack, 12, 0, 0, 1);
+            PostNotify_428460(0x17c9);
+            ResetRecv_42FD20();
+            ClearReceivingFile_430A70();
+            field_475c = 1;
+            return;
+        }
+    } else {
+        ((Sprintf1Fn_430B20)sub_5FCE14)(path, "%s", a->name_2);
+        recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path, 0x8101, 0x180);
+    }
+    if (recvFile_17e4 == -1) {
+        ((Log4Fn_430B20)sub_4378C0)(log_160c, 3, "ERROR: Unable to open file for receiving - %s", path);
+        ack.type_0 = '^';
+        ack.kind_1 = '2';
+        FastSend_427550(from, (char*)&ack, 12, 0, 0, 1);
+        PostNotify_428460(0x17c9);
+        ResetRecv_42FD20();
+        ClearReceivingFile_430A70();
+        field_475c = 1;
+        return;
+    }
+    strcpy((char*)this + 0x1654, a->name_2);
+    recvSize_17e8 = a->size_19c;
+    recvPos_17f8 = 0;
+    field_1820 = 0;
+    F430B20(int, 0x17f4) = a->kind_194;
+    field_1bbc = 0;
+    if (a->kind_194 == 1)
+        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, a->name_2);
+    else
+        ((Sprintf1Fn_430B20)sub_5FCE14)(path, "%s", a->name_2);
+    if (a->kind_194 != 2)
+        SetReceivingFile_430AF0(path);
+    ack.type_0 = '^';
+    ack.kind_1 = '4';
+    FastSend_427550(from, (char*)&ack, 12, 0, 0, 1);
+    PostToWindow_428470(0x17a8, me_10e0);
+    ((Log4Fn_430B20)sub_4378C0)(log_160c, 3, "Received start announcement from host. Filename: %s", (char*)this + 0x1654);
+}
+#undef F430B20
 #endif
 
 // ---- file transfer (send side) ----

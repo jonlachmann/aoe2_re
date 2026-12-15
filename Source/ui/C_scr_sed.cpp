@@ -8338,11 +8338,13 @@ int C_scr_sed::M_518850(int t)
 
 // 0x518730 — delete line sel (condition or effect) of trigger t and refresh
 // the +0xD6C list around it; 0 on a bad trigger/line.
-// WIP: the original pushes the `sel > 0 ? sel - 1 : 0` / `sel > nc ? sel - 1
+// (was WIP) the original pushes the `sel > 0 ? sel - 1 : 0` / `sel > nc ? sel - 1
 // : nc` index in each arm (dec ebx; push ebx | push 0) before loading +0xD6C;
 // ours computes it into eax (lea/xor). if/else with two calls is not merged;
 // that variant also swaps this/tr (esi/edi). Wave 5: `sel - 1` arms, an
 // if/else assignment before one call, permute.py (4x60): no gain.
+// W7-6 fix: one lookup call per arm assigned to `k` (`k = ctl->M_4BD5B0(--sel)`
+// / `(0)`); VC6 cross-jumps the two calls, leaving `dec ebx; push ebx | push 0`.
 class T518730Trig {
 public:
     int Count_460650();           // condition count
@@ -8357,7 +8359,7 @@ public:
     int Count_5C05A0();
     T518730Trig* Get_5C06B0(int i);
 };
-WIP_FUNC(0x518730)
+MATCH_FUNC(0x518730)
 int C_scr_sed::M_518730(int t, int sel)
 {
     if (!W518110()->trig_298)
@@ -8378,13 +8380,23 @@ int C_scr_sed::M_518730(int t, int sel)
         {
             if (tr->DelCond_5BF6D0(v) == 1)
             {
-                M_5181C0(t, 2, SEDCTL(field_d6c)->M_4BD5B0(sel > 0 ? --sel : 0));
+                int k;
+                if (sel > 0)
+                    k = SEDCTL(field_d6c)->M_4BD5B0(--sel);
+                else
+                    k = SEDCTL(field_d6c)->M_4BD5B0(0);
+                M_5181C0(t, 2, k);
                 return 1;
             }
         }
         else if (tr->DelEff_5BF990(v) == 1)
         {
-            M_5181C0(t, 1, SEDCTL(field_d6c)->M_4BD5B0(sel > nc ? --sel : nc));
+            int k;
+            if (sel > nc)
+                k = SEDCTL(field_d6c)->M_4BD5B0(--sel);
+            else
+                k = SEDCTL(field_d6c)->M_4BD5B0(nc);
+            M_5181C0(t, 1, k);
         }
     }
     return 1;
@@ -8481,6 +8493,8 @@ int C_scr_sed::ReadCondition_518950(TSedTrig* c)
 // mov al,cl; cmp cl,dl) with buf in esi; ours compares dl against memory with
 // buf in eax. Tried literal "", swapped args, inline helper.
 #pragma intrinsic(strcpy, strcmp)
+// W7-6: ours expands strcmp with buf in eax (cmp dl,[esi]); the original's
+// template has buf in esi and g in edi. Swapped args, !strcmp, &buf[0]: same.
 WIP_FUNC(0x518C20)
 int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
 {
@@ -8904,6 +8918,7 @@ static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
     }
     return mode;
 }
+// W7-6: SymPad scan 0..63: no change.
 WIP_FUNC(0x5199A0)
 int C_scr_sed::Mode_5199A0(int id)
 {

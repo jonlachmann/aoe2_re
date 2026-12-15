@@ -235,6 +235,8 @@ void T49AD80List::Free_49ADC0()
 // WIP: orig forms &data[count] first (lea eax,[edx+ecx*4]) and then loads v
 // into ecx; ours stores v through [edx+ecx*4]. Tried a pointer local, an
 // int& accessor, data[count++] and a 4-byte struct copy.
+// W7: intrinsic memcpy(&data[count], &v, 4), placement new, an inline
+// St(int*, int) / St(void*, void*) helper, a float copy: same 11 lines.
 WIP_FUNC(0x49ADD0)
 void T49AD80List::Add_49ADD0(int v)
 {

@@ -1161,6 +1161,234 @@ C_vt62B5A0* C_vt62B5A0::D_59C5E0(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x59C600 — tribe player constructor (new game): base player ctor 0x4AA600,
+// cleared diplomacy/message slots, the +0x164 object (0x5DD260), the AI
+// (0x56A880, computer players on the host; rand state kept around it), the
+// three object lists and the +0x88 object for a full player, default stances
+// to every other player, a fresh tech tree (0x59030F), tech-link object
+// (0x591C10), resource tracker (0x538660), two object sets, civ bonuses and
+// the tech refresh. Local views as for 0x59BC60.
+extern int __cdecl rand_5FCA45();
+extern void __cdecl srand_5FCA3B(int seed);
+class T59C600Civ { public: void M_595B60(short civ, void* p); };
+struct T59C600World {
+    char pad_00[0x34];
+    int f_34;                     // +0x34
+    char pad_38[0x48 - 0x38];
+    short count_48;               // +0x48 player count
+    char pad_4a[0x58 - 0x4a];
+    T59C600Civ* civ_58;           // +0x58
+    char pad_5c[0x1f4 - 0x5c];
+    void* techsrc_1f4;            // +0x1F4
+    char pad_1f8[0x29c - 0x1f8];
+    void* links_29c;              // +0x29C
+};
+struct T59C600Info { char pad_00[0x2a]; short civ_2a; };
+class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[0x14]; };      // 0x5DD260
+class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, int a5, int a6, int a7); char pad_00[0x52fc]; };  // 0x56A880
+class T59C600List { public: T59C600List(int size, int grow); char pad_00[0x18]; };          // 0x59BB70
+class T59C600Obj88 { public: T59C600Obj88(int a1, void* player); char pad_00[0x38]; };      // 0x5DD890
+class T59C600Tech { public: T59C600Tech(void* src, void* player, int flag); char pad_00[0x10]; void Sweep_591290(); };  // 0x59030F
+class T59C600Links { public: T59C600Links(void* src, int a2); char pad_00[0x2c]; void ApplyCiv_593D30(void* p); };      // 0x591C10
+class T59C600Res { public: T59C600Res(void* owner, int fd); char pad_00[0xcc]; };           // 0x538660
+class T59C600Set { public: T59C600Set(); char pad_00[0x10]; };                               // 0x499CA0
+class B59C600 {
+public:
+    B59C600(T59C600World* w, T59C600Info* info, int a3, int a4, int a5, int a6);   // 0x4AA600
+    virtual ~B59C600();           // 0x4AAB20
+    int f_04;                     // +0x04
+    char pad_08[0x78 - 8];
+    T59C600List* list_78;         // +0x78
+    T59C600List* list_7c;         // +0x7C
+    T59C600List* list_80;         // +0x80
+    char pad_84[4];
+    T59C600Obj88* obj_88;         // +0x88
+    T59C600World* world_8c;       // +0x8C
+    char pad_90[0x98 - 0x90];
+    char* name_98;                // +0x98
+    int id_9c;                    // +0x9C
+    unsigned char b_a0;           // +0xA0
+    char pad_a1[0x164 - 0xa1];
+    T59C600Obj164* obj_164;       // +0x164
+    char pad_168[0x102c - 0x168];
+};
+class C_vt62B5A0_59C600 : public B59C600 {
+public:
+    C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3, int a4, int a5,
+                      char computer, char full, int a8, int a9, int a10);
+    ~C_vt62B5A0_59C600();         // 0x59CBE0 (defined there on its own view)
+    void M_5A23B0();
+    void M_5A47A0(int p, int v);
+    void M_5A4800(int p, int v);
+    void M_5A4820(int p, int v);
+    T59C600Tech* tech_102c;       // +0x102C
+    int f_1030;                   // +0x1030
+    int f_1034;                   // +0x1034
+    int f_1038;                   // +0x1038
+    int f_103c;                   // +0x103C
+    unsigned char b_1040;         // +0x1040
+    char pad_1041[3];
+    int f_1044;                   // +0x1044
+    int f_1048;                   // +0x1048
+    int f_104c;                   // +0x104C
+    unsigned char b_1050;         // +0x1050
+    char pad_1051[3];
+    int f_1054;                   // +0x1054
+    int f_1058;                   // +0x1058
+    void* alerts_105c;            // +0x105C
+    int f_1060;                   // +0x1060
+    int f_1064;                   // +0x1064
+    T59C600Ai* view_1068;         // +0x1068
+    char pad_106c[0x166c - 0x106c];
+    float f_166c;                 // +0x166C
+    float f_1670;                 // +0x1670
+    T59C600Res* res_1674;         // +0x1674
+    int f_1678;                   // +0x1678
+    int f_167c, f_1680, f_1684, f_1688, f_168c, f_1690, f_1694, f_1698;   // +0x167C
+    int arr_169c[9];              // +0x169C
+    T59C600Links* obj_16c0;       // +0x16C0
+    unsigned char b_16c4;         // +0x16C4
+    unsigned char b_16c5;         // +0x16C5
+    unsigned char stance_16c6[9]; // +0x16C6
+    unsigned char b_16cf[9];      // +0x16CF
+    unsigned char b_16d8[9];      // +0x16D8
+    char pad_16e1[3];
+    TB5Slot slots_16e4[9];        // +0x16E4
+    int arr_1b64[9];              // +0x1B64
+    int arr_1b88[9];              // +0x1B88
+    short ally_1bac;              // +0x1BAC
+    char buf_1bae[20];            // +0x1BAE
+    char buf_1bc2[20];            // +0x1BC2
+    char pad_1bd6[2];
+    T59C600Set* set_1bd8;         // +0x1BD8
+    int f_1bdc, f_1be0, f_1be4, f_1be8, f_1bec, f_1bf0, f_1bf4, f_1bf8;   // +0x1BDC
+    unsigned char b_1bfc;         // +0x1BFC
+    char pad_1bfd[3];
+    T59C600Set* set_1c00;         // +0x1C00
+    int count_1c04;               // +0x1C04
+    int f_1c08, f_1c0c, f_1c10, f_1c14, f_1c18, f_1c1c, f_1c20, f_1c24;   // +0x1C08
+    float f_1c28;                 // +0x1C28
+    int f_1c2c;                   // +0x1C2C
+    int f_1c30;                   // +0x1C30
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x59C600)
+C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3, int a4,
+                                     int a5, char computer, char full, int a8, int a9, int a10)
+    : B59C600(w, info, a3, a4, a5, 0), view_1068(0)
+{
+    int i;
+    memset(stance_16c6, 0, 9);
+    memset(b_16cf, 0, 9);
+    memset(b_16d8, 0, 9);
+    memset(slots_16e4, 0, sizeof(slots_16e4));
+    ally_1bac = 0;
+    b_16c4 = 100;
+    b_16c5 = 100;
+    count_1c04 = 0;
+    obj_164 = new T59C600Obj164(this, 7);
+    int seed = rand_5FCA45();
+    if (computer == 0)
+        b_a0 = 1;
+    else
+    {
+        b_a0 = 3;
+        f_04 = 1;
+        if (g_664520->IsHost_42D490() == 1)
+            view_1068 = new T59C600Ai(0, id_9c, name_98, this, a8, a9, a10);
+    }
+    srand_5FCA3B(seed);
+    if (full != 0)
+    {
+        list_78 = new T59C600List(0x800, 0x200);
+        if (id_9c == 0)
+            list_7c = new T59C600List(0x4000, 0x2000);
+        else
+            list_7c = new T59C600List(0x40, 0x80);
+        list_80 = new T59C600List(0x200, 0x200);
+        M_5A23B0();
+        obj_88 = new T59C600Obj88(w->f_34, this);
+    }
+    for (i = 1; i < world_8c->count_48; i++)
+    {
+        if (i != id_9c)
+        {
+            M_5A47A0(i, 2);
+            M_5A4800(i, 1);
+            M_5A4820(i, 3);
+        }
+    }
+    for (i = 0; i < 10; i++)
+    {
+        arr_1b64[i] = 0;
+        arr_1b88[i] = 0;
+    }
+    f_1034 = 0;
+    f_1038 = 0;
+    f_1060 = 0;
+    f_103c = 0;
+    b_1040 = 0;
+    f_1044 = 0;
+    f_1048 = 0;
+    f_104c = 0;
+    b_1050 = 0;
+    f_1054 = 0;
+    f_1058 = 0;
+    f_1030 = rand_5FCA45() * 3 / 0x7fff + 3;
+    f_1064 = 0;
+    tech_102c = new T59C600Tech(w->techsrc_1f4, this, 0);
+    obj_16c0 = new T59C600Links(w->links_29c, 0);
+    res_1674 = new T59C600Res(this, -1);
+    f_166c = -1.0f;
+    f_1670 = -1.0f;
+    set_1bd8 = new T59C600Set();
+    f_1c08 = 1;
+    f_1c24 = 100;
+    f_1c0c = 1;
+    f_1c10 = 100;
+    f_1c14 = 100;
+    f_1c18 = 100;
+    f_1c1c = 100;
+    f_1c20 = 100;
+    b_1bfc = 1;
+    f_1c30 = 500;
+    f_1c28 = 0.1f;
+    f_1c2c = 501;
+    f_1678 = 0;
+    f_167c = 0;
+    f_1680 = 0;
+    f_1684 = 0;
+    f_1690 = 0;
+    f_1694 = 0;
+    f_1698 = 0;
+    f_1688 = 0;
+    f_168c = 0;
+    for (i = 0; i < 9; i++)
+        arr_169c[i] = 0;
+    f_1bdc = 0;
+    f_1be8 = 0;
+    f_1be4 = 0;
+    f_1be0 = 0;
+    f_1bec = 0;
+    f_1bf8 = 0;
+    f_1bf4 = 0;
+    f_1bf0 = 0;
+    for (i = 0; i < 5; i++)
+        ((int*)buf_1bae)[i] = 0;
+    for (i = 0; i < 5; i++)
+        ((int*)buf_1bc2)[i] = 0;
+    if (full != 0 && info->civ_2a >= 0 && !g_6645c4->Get_5BB100())
+        world_8c->civ_58->M_595B60(info->civ_2a, this);
+    if (!g_6645c4->Get9D4_421780() && !g_6645c4->Get928_421760())
+        tech_102c->Sweep_591290();
+    obj_16c0->ApplyCiv_593D30(this);
+    set_1c00 = new T59C600Set();
+    alerts_105c = 0;
+}
+#pragma function(memset)
+#endif
 #ifndef MATCHED_NATIVE
 // 0x59CBE0 — destructor body: free the tech tree (+0x102C, dtor 0x590381),
 // the +0x16C0 object (dtor 0x592960), the AI (+0x1068, virtual), the
@@ -1270,6 +1498,126 @@ TB5Obj* C_vt62B5A0::Create_59CD30(float x, float y, float z, short id, unsigned 
     }
     return o;
 }
+
+// 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
+// player fields, tech tree, resource tracker, the nine per-player
+// diplomacy/message slots (text as a length byte + bytes), the claimed
+// slots, the counters and the tech-link object (0x593590), and, for a
+// computer player, whether an AI follows plus the AI itself (slot +0x3C).
+// Sections are separated by the marker byte at 0x65CA24.
+class T59CE70Base { public: void Save_4AC4E0(int fd); };
+class T59CE70Links { public: void Save_593590(int fd); };
+class T59CE70Ai {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38();
+    virtual void Save_3C(int fd);    // +0x3C
+};
+extern char g_65ca24;              // save section marker
+#define P59CE70(o) ((char*)this + (o))
+MATCH_FUNC(0x59CE70)
+void C_vt62B5A0::Save_59CE70(int fd)
+{
+#ifndef MATCHED_NATIVE
+    ((T59CE70Base*)this)->Save_4AC4E0(fd);
+    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, P59CE70(0xa0), 1);
+    sub_4BEBD0(fd, P59CE70(0x1034), 4);
+    sub_4BEBD0(fd, P59CE70(0x1060), 4);
+    sub_4BEBD0(fd, P59CE70(0x1038), 4);
+    sub_4BEBD0(fd, P59CE70(0x103c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1040), 1);
+    sub_4BEBD0(fd, P59CE70(0x1044), 4);
+    sub_4BEBD0(fd, P59CE70(0x1048), 4);
+    sub_4BEBD0(fd, P59CE70(0x104c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1050), 1);
+    sub_4BEBD0(fd, P59CE70(0x1054), 4);
+    sub_4BEBD0(fd, P59CE70(0x1058), 4);
+    sub_4BEBD0(fd, P59CE70(0x1030), 4);
+    sub_4BEBD0(fd, &time_1064, 4);
+    tech_102c->Save_591594(fd);
+    sub_4BEBD0(fd, P59CE70(0x1678), 4);
+    res_1674->Save_5387F0(fd);
+    sub_4BEBD0(fd, P59CE70(0x166c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1670), 4);
+    sub_4BEBD0(fd, &g_65ca24, 1);
+    int i;
+    for (i = 0; i < 9; i++)
+    {
+        sub_4BEBD0(fd, &stance_16c6[i], 1);
+        sub_4BEBD0(fd, &b_16cf[i], 1);
+        sub_4BEBD0(fd, &b_16d8[i], 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_00, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_01, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].time_08, 4);
+        sub_4BEBD0(fd, &slots_16e4[i].b_0c, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_0d, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_0e, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_0f, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_10, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_11, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_12, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].b_13, 1);
+        sub_4BEBD0(fd, &slots_16e4[i].i_14, 4);
+        unsigned char len = (unsigned char)strlen(slots_16e4[i].text_18);
+        sub_4BEBD0(fd, &len, 1);
+        if (len > 0)
+            sub_4BEBD0(fd, slots_16e4[i].text_18, len);
+        sub_4BEBD0(fd, &slots_16e4[i].flag_7c, 1);
+    }
+    sub_4BEBD0(fd, &ally_1bac, 2);
+    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, P59CE70(0x1bae), 0x14);
+    sub_4BEBD0(fd, slots_1bc2, 0x14);
+    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, P59CE70(0x1c08), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c0c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c10), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c14), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c18), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c1c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c20), 4);
+    sub_4BEBD0(fd, &count_1c24, 4);
+    sub_4BEBD0(fd, P59CE70(0x1c28), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c2c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1c30), 4);
+    sub_4BEBD0(fd, P59CE70(0x1bfc), 1);
+    sub_4BEBD0(fd, P59CE70(0x16c4), 1);
+    sub_4BEBD0(fd, P59CE70(0x16c5), 1);
+    sub_4BEBD0(fd, &count_1c04, 4);
+    sub_4BEBD0(fd, P59CE70(0x167c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1684), 4);
+    sub_4BEBD0(fd, P59CE70(0x1688), 4);
+    sub_4BEBD0(fd, P59CE70(0x168c), 4);
+    sub_4BEBD0(fd, P59CE70(0x1690), 4);
+    sub_4BEBD0(fd, P59CE70(0x1698), 4);
+    sub_4BEBD0(fd, P59CE70(0x1680), 4);
+    sub_4BEBD0(fd, P59CE70(0x1694), 4);
+    for (i = 0; i < 9; i++)
+        sub_4BEBD0(fd, (int*)P59CE70(0x169c) + i, 4);
+    ((T59CE70Links*)obj_16c0)->Save_593590(fd);
+    sub_4BEBD0(fd, &g_65ca24, 1);
+    if (*(int*)P59CE70(4) == 1)
+    {
+        int hasAi;
+        if (view_1068 && g_664520->IsHost_42D490() == 1)
+        {
+            hasAi = 1;
+            sub_4BEBD0(fd, &hasAi, 4);
+            ((T59CE70Ai*)view_1068)->Save_3C(fd);
+        }
+        else
+        {
+            hasAi = 0;
+            sub_4BEBD0(fd, &hasAi, 4);
+        }
+    }
+    sub_4BEBD0(fd, &g_65ca24, 1);
+#endif
+}
+#undef P59CE70
 
 // 0x59D370 — per-tick player update: run whole 1.0 s steps of the
 // accumulated world time (resource tracker, score attribute +0x58, +0xB0
@@ -2320,6 +2668,8 @@ char C_vt62B5A0::Cmd_59F750(unsigned char a)
 // WIP: 1-byte diff: original re-reads type_04 for the == 0x50 test (cmp byte
 // [eax+4] twice), ours caches it in dl. Tried split ifs, a local, a second
 // struct view, masters_74[id] re-index, permute.py (no gain).
+// W7-8: a TU-local view (char / unsigned char type_04) for either test does
+// not stop the CSE.
 WIP_FUNC(0x59F7F0)
 char C_vt62B5A0::CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6)
 {
@@ -4425,6 +4775,8 @@ void C_vt62B5A0::M_5A3E00()
 // WIP: the class test reloads the proto as `mov ecx,eax; cmp [ecx+0x16]` and
 // the two pushed fields swap registers (edx/eax vs eax/ecx); tried a proto
 // local, an inline accessor, nested ifs, permute.py.
+// W7-8: CSE of c->proto_08 (no p local), an inline Class() accessor on a
+// TU-local proto view, named f_18c/f_190 locals in both orders: no change.
 WIP_FUNC(0x5A3E70)
 void C_vt62B5A0::Unload_5A3E70(TB5Obj* o)
 {

@@ -249,6 +249,132 @@ int S5AGetBulk::Get_5AC760()
     return *(int*)((char*)this + 0x104);
 }
 
+#ifndef MATCHED_NATIVE
+#include "gfx/TDrawArea.hpp"
+#include "engine-late/C_vt62D238.hpp"
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+extern "C" __declspec(dllimport) int __stdcall SetRect(int* r, int l, int t, int rr, int b);
+extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* r,
+                                                       unsigned fmt);
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+
+// 0x5AC770 — tpnl_tim::draw: re-render the text image when the value, mode
+// or icon state changed, then blit the cached image (+0x138) or draw the text
+// straight into the panel DC with a 4-way shadow.
+// WIP (1168 vs 1158): only the shadow-rect setup differs: the original computes
+// r = (width-2)+l and b = (height-2)+t as `sub reg,2; add reg,l` (width loaded
+// straight into eax), ours folds both into `lea r,[w+l-2]` (2 bytes shorter;
+// tried l/t/r/b spellings, named width locals, increments; same code), plus
+// one lea/push order in the 2nd DrawTextA. `goto done` on both early exits
+// fixed the Blt arg registers (round-robin).
+WIP_FUNC(0x5AC770)
+void C_tpnl_tim::Draw_5AC770()
+{
+    if (!render_area_20 || !visible_70 || !active_6c)
+        return;
+    field_e4++;
+    slot_10(0);
+    if (icon_state_10c == 1)
+        draw_value_12c = cur_value_124;
+    else
+        draw_value_12c = (unsigned)(cur_value_124 + 4) / 5 * 5;
+    if (draw_area_138 && (draw_value_12c != shown_draw_130 || display_mode_104 != shown_mode_108 ||
+                          icon_state_10c != shown_icon_110 || need_restore_f7))
+    {
+        Render_5ACDD0();
+        if (need_restore_f7)
+        {
+            need_restore_f7 = 0;
+            goto done;
+        }
+    }
+    if (cached_16c && draw_area_138)
+    {
+        ((TDrawArea*)draw_area_138)->SetMode_460EC0(1, 1);
+        ((TDrawArea*)draw_area_138)->Blt_460880((TDrawArea*)render_area_20, rect_15c.x, rect_15c.y,
+                                                rect_14c, 1);
+        ((TDrawArea*)draw_area_138)->SetMode_460EC0(0, 1);
+        goto done;
+    }
+    if (g_6645c4->world_41C->game_speed_24 == 1.5)
+    {
+        __asm nop
+    }
+    if (render_area_20->GetDC_45FE50("tpnl_tim::draw"))
+    {
+        char buf[256];
+        unsigned fmt;
+        SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
+        void* oldFont = SelectObject(render_area_20->dc_38, (void*)font_f8);
+        SetBkMode(render_area_20->dc_38, 1);
+        if (icon_state_10c == 1)
+        {
+            int s = cur_value_124;
+            int m = 0;
+            int h = 0;
+            if (s > 59)
+            {
+                m = s / 60;
+                s -= m * 60;
+                if (m > 59)
+                {
+                    h = m / 60;
+                    m -= h * 60;
+                }
+            }
+            sub_5FCE14(buf, "%02ld:%02ld:%02ld (%3.1f)", h, m, s,
+                       (double)g_6645c4->world_41C->game_speed_24);
+            fmt = 0x20;
+        }
+        else
+        {
+            int v = (unsigned)(cur_value_124 + 4) / 5 * 5;
+            switch (display_mode_104)
+            {
+            default:
+                sub_5FCE14(buf, GetString_4A2180(0x2c24), v / 10);
+                break;
+            case 6:
+                sub_5FCE14(buf, GetString_4A2180(0x2c27), v / 10);
+                break;
+            case 5:
+                sub_5FCE14(buf, GetString_4A2180(0x2c26), v / 10);
+                break;
+            case 4:
+                sub_5FCE14(buf, GetString_4A2180(0x2c25), v / 10);
+                break;
+            }
+            fmt = 0x22;
+        }
+        SetTextColor(render_area_20->dc_38, shade_100);
+        int rc[4];
+        int l = rect_l_90 + 1;
+        int t = rect_t_94 + 1;
+        int r = width_14 - 2 + l;
+        int b = height_18 - 2 + t;
+        SetRect(rc, l - 1, t - 1, r - 2, b - 2);
+        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        SetRect(rc, l - 1, t + 1, r - 2, b);
+        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        SetRect(rc, l + 1, t - 1, r, b - 2);
+        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        SetRect(rc, l + 1, t + 1, r, b);
+        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        SetTextColor(render_area_20->dc_38, color_fc);
+        SetRect(rc, l, t, r - 1, b - 1);
+        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        SelectObject(render_area_20->dc_38, oldFont);
+        SelectClipRgn(render_area_20->dc_38, 0);
+        render_area_20->ReleaseDC_45FEA0("tpnl_tim::draw");
+    }
+done:
+    slot_11();
+}
+#endif
+
 // 0x5ACC00 — the panel's current rect: the copied timer rect (+0x15C) once
 // its draw area exists and the panel is drawable, else the base rect (+0x90).
 MATCH_FUNC(0x5ACC00)
@@ -314,3 +440,124 @@ int C_tpnl_tim::HandleIdle_5ACC70()
     return 0;
 #endif
 }
+
+#ifndef MATCHED_NATIVE
+// 0x5ACDD0 — tpnl_tim::render_to_image_buffer: draw the timer text (with
+// the game speed name, or "%3.1f" above 2.0) into the owned image buffer
+// (+0x138) with a 4-way shadow, then record the blit rects and the state
+// that was rendered.
+// WIP (1216 vs 1181): the game-speed id chain (== 1.0/1.5/2.0 -> id, > 2.0 ->
+// "%3.1f", else lookup id) lays out in the original as test,id,test,id,...,
+// test4, lookup, sprintf; every if/else-if/goto spelling tried puts the
+// lookup right after the first `id =` arm and moves the remaining tests to
+// the end of the arm. Also r = (width-2)+1 is `sub 2; inc` in the original
+// (ours folds to dec), and the frame slots of oldFont/speed differ.
+WIP_FUNC(0x5ACDD0)
+int C_tpnl_tim::Render_5ACDD0()
+{
+    int id;
+    int rc[4];
+    void* oldFont;
+    double speed;
+    char speedText[52];
+    char buf[256];
+    unsigned fmt;
+    if (!draw_area_138)
+        return 0;
+    id = 0;
+    ((TDrawArea*)draw_area_138)->Fill_460360(&rect_x_13c, 1);
+    if (!((TDrawArea*)draw_area_138)->GetDC_45FE50((int)"tpnl_tim::render_to_image_buffer"))
+        return 0;
+    ((TDrawArea*)draw_area_138)->SetClipRect_460660(&rect_x_13c);
+    SelectClipRgn((void*)((TDrawArea*)draw_area_138)->DC_38, (void*)old_draw_134);
+    oldFont = SelectObject((void*)((TDrawArea*)draw_area_138)->DC_38, (void*)font_f8);
+    SetBkMode((void*)((TDrawArea*)draw_area_138)->DC_38, 1);
+    if (icon_state_10c == 1)
+    {
+        int s = cur_value_124;
+        int m = 0;
+        int h = 0;
+        if (s > 59)
+        {
+            m = s / 60;
+            s -= m * 60;
+            if (m > 59)
+            {
+                h = m / 60;
+                m -= h * 60;
+            }
+        }
+        if (g_6645c4->world_41C->game_speed_24 == 1.0)
+            id = 0x332d;
+        else if (g_6645c4->world_41C->game_speed_24 == 1.5)
+            id = 0x332e;
+        else if (g_6645c4->world_41C->game_speed_24 == 2.0)
+            id = 0x332f;
+        else if ((speed = g_6645c4->world_41C->game_speed_24) > 2.0)
+        {
+            sub_5FCE14(speedText, "%3.1f", speed);
+            goto have;
+        }
+        Hook_4A2140(id, speedText, 0x32);
+have:
+        if (g_6645c4->Get9A9_4217B0())
+            sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s) (%s)", h, m, s, speedText,
+                       GetString_4A2180(g_6645c4->Get9BE_4219E0() + 0x2bd0));
+        else
+            sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s)", h, m, s, speedText);
+        fmt = 0x20;
+    }
+    else
+    {
+        int v = (unsigned)(cur_value_124 + 4) / 5 * 5;
+        switch (display_mode_104)
+        {
+        default:
+            sub_5FCE14(buf, GetString_4A2180(0x2c24), v / 10);
+            break;
+        case 6:
+            sub_5FCE14(buf, GetString_4A2180(0x2c27), v / 10);
+            break;
+        case 5:
+            sub_5FCE14(buf, GetString_4A2180(0x2c26), v / 10);
+            break;
+        case 4:
+            sub_5FCE14(buf, GetString_4A2180(0x2c25), v / 10);
+            break;
+        }
+        fmt = 0x22;
+    }
+    SetTextColor((void*)((TDrawArea*)draw_area_138)->DC_38, shade_100);
+    int l = 1;
+    int t = 1;
+    int r = width_14 - 2 + l;
+    int b = height_18 - 2 + t;
+    SetRect(rc, l - 1, t - 1, r - 2, b - 2);
+    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    SetRect(rc, l - 1, t + 1, r - 2, b);
+    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    SetRect(rc, l + 1, t - 1, r, b - 2);
+    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    SetRect(rc, l + 1, t + 1, r, b);
+    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    SetTextColor((void*)((TDrawArea*)draw_area_138)->DC_38, color_fc);
+    SetRect(rc, l, t, r - 1, b - 1);
+    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    SelectObject((void*)((TDrawArea*)draw_area_138)->DC_38, oldFont);
+    SelectClipRgn((void*)((TDrawArea*)draw_area_138)->DC_38, 0);
+    ((TDrawArea*)draw_area_138)->ReleaseDC_45FEA0((int)"tpnl_tim::render_to_image_buffer");
+    rect_14c[0] = 0;
+    rect_14c[1] = 0;
+    rect_14c[2] = width_14 - 1;
+    rect_14c[3] = height_18 - 1;
+    rect_15c.x = rect_l_90;
+    rect_15c.y = rect_t_94;
+    rect_15c.w = rect_l_90 + width_14 - 1;
+    rect_15c.h = rect_t_94 + height_18 - 1;
+    shown_draw_130 = draw_value_12c;
+    shown_mode_108 = display_mode_104;
+    shown_icon_110 = icon_state_10c;
+    cached_16c = 1;
+    return 1;
+}
+#endif

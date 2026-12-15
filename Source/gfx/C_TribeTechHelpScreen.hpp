@@ -206,6 +206,7 @@ class TTechCivList {
 public:
     int M_4B28B0(int civ);
     void M_4B1710();
+    int M_4B2A90();               // 0x4B2A90 selected civ
 };
 
 // Player's tech tree (+0x102C): 0x5903AB is a tech's state (3 = researched).
@@ -387,10 +388,11 @@ public:
     int Mouse_451860(int a1, int x, int y, int a4, int a5);   // 0x451860
     int Move_4518E0(int x, int y, int a3, int a4);            // 0x4518E0
     int Key_451970(int key, int a2, int alt, int ctrl, int shift);   // 0x451970
+    int Notify_451440(C_vt621F6C* who, int code, int a3, int a4);   // 0x451440
     int HitTest_4596A0(int x, int y);
     int M_4598F0(int x, int y);
     int SelectCiv_451DE0();
-    int M_459E20(int a1);
+    void M_459E20(int a1);
     int M_451DC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     int Rebuild_4520E0();
     int Reset_4521E0();

@@ -155,7 +155,7 @@ struct Rec55FA40 {
     int f10;               // +10
     char f14;              // +14
     char pad_15[3];
-    int f18, f1c, f20;     // +18
+    float f18, f1c, f20;   // +18 (0x55FA40 a11..a13)
     unsigned int time_24;  // +24 (0x567A50)
     int f28;               // +28 (0x5685F0 tests == 1)
 };
@@ -312,6 +312,7 @@ public:
     char pad_00[0xf8];
     List55FA40 list_f8;    // +F8 (C_vt629C5C)
     int Get_579640(int i);
+    int CountNear_581020(void* target);   // C_vt629C5C::CountNear_581020
     void Paint_580290(Grid55FA40* map);   // C_vt629C5C::Paint_580290
 };
 class Player55FA40 {
@@ -406,10 +407,12 @@ public:
     } tracks_2094;              // +2094 sentinel of the 0x569DD0 ring
 
     int Init_55D4E0();
+    void Learn_565670(char* name);
     int Save_55D920(int fd);
     int IsSet_55EAD0(int x, int y);
     void Mark_55E640(int x0, int y0, int x1, int y1);
     void Clear_55EB20(int x, int y);
+    int Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip, int nskip);
     int Count_55F0E0(int b, int type);
     int Find_55F170(int id);
     int Find_55F1B0(int id);
@@ -417,8 +420,9 @@ public:
     int Nearest_55F700(int x, int y);
     int Near_55F850(int x, int y, int v);
     int Add_55F9B0(void* obj);
-    int Add_55FA40(int id, short type, short cls, int x, int y, int z, char player, int hp,
-                   int a9, int a10, float a11, float a12, float a13);
+    int Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
+                   unsigned char z, char player, short hp, int a9, char a10, float a11,
+                   float a12, float a13, void* obj);
     int NoteObject_55FF90(Obj55FA40* o, int flag);
     int M_5603C0(int id);
     int IsType_5603F0(int type);
@@ -447,6 +451,7 @@ public:
     void Remove_562D50(int id);
     int Note_562F20(Obj55FA40* o);
     Rec55FA40* Find_55F970(int id);
+    int Land_565E30(int x, int y, int* out, int id, int r, int unit, int target);
     void RefreshNearest_566E60(int k);
     void Nop_408650(int v);      // 0x408650: COMDAT-folded empty `ret 4`
     int Clamp_564E20(int* pt);

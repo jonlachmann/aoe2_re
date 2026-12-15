@@ -71,7 +71,7 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_4447D0 [lifted]
+    virtual void slot_061();  // slot +0x0F4: sub_4447D0 [wip] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_062();  // slot +0x0F8: diam_map::draw_selected_area [matched] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_063();  // slot +0x0FC: diam_map::draw_objects [matched] — Source/gfx/C_diam_map_rge.cpp
     virtual void slot_064();  // slot +0x100: sub_444F40 [matched] — Source/gfx/C_diam_map_rge.cpp

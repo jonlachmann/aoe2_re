@@ -192,7 +192,7 @@ char C_vt6239A8::Generate_4C56B0()
     if (use_terrain_2884e)
         terrain_gen_14c = (int)new N_4CAE20(map, this, terr_23c34);
     if (use_objects_2884f)
-        object_gen_150 = (int)new N_4C3A50(map, this, world_140, pad_25370, 1);
+        object_gen_150 = (int)new N_4C3A50(map, this, world_140, obj_25370, 1);
     if (use_cliffs_28850)
         cliff_gen_154 = (int)new N_4C02F0(map, this, *(T4C56B0Blk*)&cliff_min_count_26f50);
     if (b_28851)
@@ -1603,92 +1603,188 @@ void C_vt6239A8::SetLand_4C8A60(int a1, int a2)
 // +0xD02 row's first dword; afterwards a sparse switch on the category fills
 // one record field, the byte or the +0xD02 dword from the +0x2F97C/+0x2F7DC/
 // +0x2F7E0 values; invalid category/negative row log and return.
-// WIP: logic/offsets/switch decode; diff is only the original's constant-return
-// register and address-scale SIB: original pushes ebx and keeps `ok=1` in ebx
-// (`mov al,bl` at every arm, stores `ebx` into the 1-valued fields), reads the
-// arg at [esp+0xc] and scales idx via `lea esi,[idx*5]; lea eax,[idx+esi*2]`;
-// ours folds `1` (mov al,1) and `lea eax,[eax+eax*2]; lea eax,[eax+eax*4]`.
-// Tried an `int ok=1` local (still folded), `(char)ok`, literal paths; same.
-// S8: the row stride is 0x2C (`lea [i*5]; lea [i+that*2]` = i*11, then *4),
-// matching RmsTerr6239A8 and 0x4CC4F0; this body used 0x3C before.
-WIP_FUNC(0x4C8B20)
+// The constant 1 lives in ebx (`mov al,bl` at every exit) because the source
+// has one exit: an if/else-if chain around the switch and `break` in every case.
+MATCH_FUNC(0x4C8B20)
 char C_vt6239A8::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
 {
-    int ok = 1;
+    char ok = 1;
     if (in_brace_28864 == 0)
     {
-        if (a1->id_68 != 0x2b)
-            return ok;
-        int row = *(int*)((char*)this + 0x24d38);
-        *(int*)((char*)this + 0x2f44c) = row;
-        *(int*)((char*)this + 0x24d38) = row + 1;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 8) =
-            *(int*)(*(int*)((char*)this + 0x2f97c) + 0x68);
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c) =
-            *(int*)((char*)this + 0x14);
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0xc) = ok;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x10) = 0;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x18) = 0x14;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x1c) = 0;
-        *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = 0;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x20) = 0;
-        *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x2c) = 0xff;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x28) = 0;
-        return ok;
+        if (a1->id_68 == 0x2b)
+        {
+            terrain_cur_2f44c = terr_count_24d38++;
+            terr_23c34[terrain_cur_2f44c].terrain_08 = arg_cmd_2f97c[0]->id_68;
+            terr_23c34[terrain_cur_2f44c].amount_00 = width;
+            terr_23c34[terrain_cur_2f44c].clumps_0c = 1;
+            terr_23c34[terrain_cur_2f44c].spacing_10 = 0;
+            terr_23c34[terrain_cur_2f44c].clumping_18 = 0x14;
+            terr_23c34[terrain_cur_2f44c].avoid_players_1c = 0;
+            terr_kind_2f450[terrain_cur_2f44c] = 0;
+            terr_23c34[terrain_cur_2f44c].min_height_20 = 0;
+            terr_23c34[terrain_cur_2f44c].max_height_24 = 0xff;
+            terr_23c34[terrain_cur_2f44c].flat_only_28 = 0;
+        }
     }
-    if (*(int*)((char*)this + 0x2f44c) < 0)
+    else if (terrain_cur_2f44c < 0)
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
     else
-    {
         switch (a1->id_68)
         {
         case 0x13:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x14) =
-                *(int*)(*(int*)((char*)this + 0x2f97c) + 0x68);
+            terr_23c34[terrain_cur_2f44c].base_terrain_14 = arg_cmd_2f97c[0]->id_68;
             break;
         case 0x12:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c) =
-                -*(int*)((char*)this + 0x2f7dc);
+            terr_23c34[terrain_cur_2f44c].amount_00 = -arg_int_2f7dc[0];
             break;
         case 0x4a:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c) =
-                *(int*)((char*)this + 0x2f7dc);
+            terr_23c34[terrain_cur_2f44c].amount_00 = arg_int_2f7dc[0];
             break;
         case 0x2d:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0xc) =
-                *(int*)((char*)this + 0x2f7dc);
+            terr_23c34[terrain_cur_2f44c].clumps_0c = arg_int_2f7dc[0];
             break;
         case 0x2e:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x10) =
-                *(int*)((char*)this + 0x2f7dc);
+            terr_23c34[terrain_cur_2f44c].spacing_10 = arg_int_2f7dc[0];
             break;
         case 0x49:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x18) =
-                *(int*)((char*)this + 0x2f7dc);
+            terr_23c34[terrain_cur_2f44c].clumping_18 = arg_int_2f7dc[0];
             break;
         case 0x4d:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x1c) = ok;
+            terr_23c34[terrain_cur_2f44c].avoid_players_1c = 1;
             break;
         case 0x4b:
-            *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = 2;
+            terr_kind_2f450[terrain_cur_2f44c] = 2;
             break;
         case 0x4c:
-            *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = (char)ok;
+            terr_kind_2f450[terrain_cur_2f44c] = 1;
             break;
         case 0x58:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x20) =
-                *(int*)((char*)this + 0x2f7dc);
-            *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x2c) =
-                *(int*)((char*)this + 0x2f7e0);
+            terr_23c34[terrain_cur_2f44c].min_height_20 = arg_int_2f7dc[0];
+            terr_23c34[terrain_cur_2f44c].max_height_24 = arg_int_2f7dc[1];
             break;
         case 0x59:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x28) = ok;
+            terr_23c34[terrain_cur_2f44c].flat_only_28 = 1;
             break;
         default:
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
             break;
         }
+    return ok;
+}
+
+// 0x4C8EF0 — create_object block handler. Outside a block (+0x28864 zero)
+// command 0x30 takes the next free 0x38-byte record (+0x26918 count, +0x2F648
+// current) and seeds it; inside, a switch on the command id writes one field
+// of the current record from the +0x2F7DC int / +0x2F97C command argument.
+// A negative +0x2F44C or an unknown id logs through 0x4378C0; always 1.
+MATCH_FUNC(0x4C8EF0)
+char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
+{
+    char ok = 1;
+    if (in_brace_28864 == 0)
+    {
+        if (a1->id_68 == 0x30)
+        {
+            obj_cur_2f648 = obj_count_26918++;
+            obj_25370[obj_cur_2f648].type_00 = arg_cmd_2f97c[0]->id_68;
+            obj_25370[obj_cur_2f648].f04 = -1;
+            obj_25370[obj_cur_2f648].group_08 = 0;
+            obj_25370[obj_cur_2f648].b09 = 0;
+            obj_25370[obj_cur_2f648].count_0c = 1;
+            obj_25370[obj_cur_2f648].f10 = 0;
+            obj_25370[obj_cur_2f648].count_14 = 1;
+            obj_25370[obj_cur_2f648].f18 = 3;
+            obj_25370[obj_cur_2f648].f1c = -1;
+            obj_25370[obj_cur_2f648].f20 = -1;
+            obj_25370[obj_cur_2f648].min_24 = -1;
+            obj_25370[obj_cur_2f648].max_28 = -1;
+            obj_25370[obj_cur_2f648].f2c = 0;
+            obj_25370[obj_cur_2f648].f30 = 0;
+            obj_25370[obj_cur_2f648].f34 = 0;
+        }
     }
+    else if (terrain_cur_2f44c < 0)
+        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+    else
+        switch (a1->id_68)
+        {
+        case 0x31:
+            obj_25370[obj_cur_2f648].b09 = 1;
+            break;
+        case 0x57:
+            obj_25370[obj_cur_2f648].b09 = 2;
+            break;
+        case 0x32:
+            if (obj_25370[obj_cur_2f648].group_08 == 0)
+            {
+                obj_25370[obj_cur_2f648].count_0c = obj_25370[obj_cur_2f648].count_14;
+                obj_25370[obj_cur_2f648].group_08 = 1;
+            }
+            obj_25370[obj_cur_2f648].count_14 = arg_int_2f7dc[0];
+            break;
+        case 0x33:
+            if (obj_25370[obj_cur_2f648].group_08 == 0)
+                obj_25370[obj_cur_2f648].count_14 = arg_int_2f7dc[0];
+            else
+                obj_25370[obj_cur_2f648].count_0c = arg_int_2f7dc[0];
+            break;
+        case 0x34:
+            obj_25370[obj_cur_2f648].f10 = arg_int_2f7dc[0];
+            break;
+        case 0x35:
+            obj_25370[obj_cur_2f648].f18 = arg_int_2f7dc[0];
+            break;
+        case 0x36:
+            if (obj_25370[obj_cur_2f648].group_08 == 0)
+            {
+                obj_25370[obj_cur_2f648].count_0c = obj_25370[obj_cur_2f648].count_14;
+                obj_25370[obj_cur_2f648].count_14 = 1;
+            }
+            obj_25370[obj_cur_2f648].group_08 = 1;
+            break;
+        case 0x37:
+            if (obj_25370[obj_cur_2f648].group_08 == 0)
+            {
+                obj_25370[obj_cur_2f648].count_0c = obj_25370[obj_cur_2f648].count_14;
+                obj_25370[obj_cur_2f648].count_14 = 1;
+            }
+            obj_25370[obj_cur_2f648].group_08 = 2;
+            break;
+        case 0x38:
+            obj_25370[obj_cur_2f648].f04 = arg_cmd_2f97c[0]->id_68;
+            break;
+        case 0x39:
+            obj_25370[obj_cur_2f648].f1c = 0;
+            break;
+        case 0x3a:
+            obj_25370[obj_cur_2f648].f20 = 1;
+            break;
+        case 0x3b:
+            obj_25370[obj_cur_2f648].f20 = arg_int_2f7dc[0] + 10;
+            break;
+        case 0x4e:
+            obj_25370[obj_cur_2f648].f2c = arg_int_2f7dc[0];
+            break;
+        case 0x5d:
+            obj_25370[obj_cur_2f648].f30 = arg_int_2f7dc[0];
+            break;
+        case 0x3c:
+            if (obj_25370[obj_cur_2f648].f20 == -1)
+                obj_25370[obj_cur_2f648].f20 = -2;
+            obj_25370[obj_cur_2f648].min_24 = arg_int_2f7dc[0];
+            break;
+        case 0x3d:
+            if (obj_25370[obj_cur_2f648].f20 == -1)
+                obj_25370[obj_cur_2f648].f20 = -2;
+            obj_25370[obj_cur_2f648].max_28 = arg_int_2f7dc[0];
+            break;
+        case 0x5b:
+            obj_25370[obj_cur_2f648].f34 = arg_int_2f7dc[0];
+            break;
+        default:
+            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            break;
+        }
     return ok;
 }
 
@@ -1701,6 +1797,9 @@ char C_vt6239A8::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
 // original keeps i in eax and -1 in edi (or edi,-1), ours keeps i in edx and
 // folds -1/-1 immediates with 1 hoisted in eax; final row store reload order
 // also differs. permute.py 6 rounds/60 variants kept 71 diff lines.
+// W7: ralog: the constant 1 (own eax:-1 from the `mov al,1` exits) takes eax
+// and pushes i into edx; the original keeps 1 as an immediate and i in eax.
+// bool return, 1u/short store, literal -1, single-exit: no change.
 WIP_FUNC(0x4C94B0)
 char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {

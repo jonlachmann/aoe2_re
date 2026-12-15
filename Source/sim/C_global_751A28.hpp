@@ -23,6 +23,8 @@ struct Cand751A28 {
 };
 
 class C_cluster_55FA40;
+class C_vt61CE24;
+struct List55FA40;
 
 class C_global_751A28 {
 public:
@@ -36,6 +38,8 @@ public:
     int count_e020;               // +0xE020
     int cap_e024;                 // +0xE024
 
+    void Add_5680B0(int* ids, int n, List55FA40* list, float* pos, int zone, C_vt61CE24* o,
+                    int rec);
     void Score_5685F0(C_cluster_55FA40* ai);
     void Order_568840(C_cluster_55FA40* ai);
     int Add_568C30(int a, int b, int c, int d);

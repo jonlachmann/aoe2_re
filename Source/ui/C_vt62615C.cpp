@@ -240,9 +240,10 @@ typedef int (__cdecl *Sprintf2_5054C0)(char* dst, const char* fmt, char* a, char
 typedef int (__cdecl *Sprintf1_5054C0)(char* dst, const char* fmt, char* a);
 #define WHO5054C0 ((T5054C0Who*)who)
 #define EDIT5054C0 ((T5054C0Edit*)name_edit_7e8)
-// WIP (~250 diff lines, layout): the original keeps two full copies of the
-// save-kind dispatch (save button and "YesNoDialog" yes) and a separate
-// "OKDialog" epilogue; ours cross-jumps them into each other. It also loads
+// WIP (~173 diff lines, layout; w7: yes-arm-first YesNoDialog order took it
+// from 257, the same fix matched sibling 0x500410): the save button's copy of
+// the save-kind dispatch still cross-jumps its 0x963 box into the
+// "YesNoDialog" copy (tried a named result local per copy: no change). It also loads
 // +0xA08 before g->+0x24 for the "%s%s" path (`add ecx,0xB3A/0xD44` arms), and
 // the "Cancel Dialog" return jumps to its own epilogue. Tried ?: vs if/else
 // for the two string choices (if/else matches the pushed-in-arms format).
@@ -360,34 +361,34 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
         }
         if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "YesNoDialog"))
         {
-            if (code)
+            if (!code)
             {
                 g_66EA48.DestroyPanel_49F960("YesNoDialog");
-                SetCurrChild_4A1DD0(name_edit_7e8);
+                if (!is_scenario_a08)
+                {
+                    if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
+                    {
+                        MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
+                        return 1;
+                    }
+                }
+                else if (is_scenario_a08 == 1)
+                {
+                    if (!g_6645c4->Save_5B59C0(name_800))
+                    {
+                        MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+                        return 1;
+                    }
+                }
+                else if (is_scenario_a08 == 2)
+                {
+                    SaveScenario_505AE0();
+                    return 1;
+                }
                 return 1;
             }
             g_66EA48.DestroyPanel_49F960("YesNoDialog");
-            if (!is_scenario_a08)
-            {
-                if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
-                {
-                    MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
-                    return 1;
-                }
-            }
-            else if (is_scenario_a08 == 1)
-            {
-                if (!g_6645c4->Save_5B59C0(name_800))
-                {
-                    MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
-                    return 1;
-                }
-            }
-            else if (is_scenario_a08 == 2)
-            {
-                SaveScenario_505AE0();
-                return 1;
-            }
+            SetCurrChild_4A1DD0(name_edit_7e8);
             return 1;
         }
     }

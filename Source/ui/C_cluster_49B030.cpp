@@ -513,6 +513,7 @@ char C_cluster_49B030::Init_49B1D0(TObWorld* w)
 // separate/short/unsigned counters, a named temp for the free arg.
 // W5-05: while loop, (cells+i)->/(i+cells)->, int and char* casts, a cached
 // base for the store only: same 2 lines; an inline free helper: 59.
+// W7: block-scoped counters for the cell / spare / buffer loops: same 2 lines.
 WIP_FUNC(0x49B4D0)
 char C_cluster_49B030::Free_49B4D0()
 {

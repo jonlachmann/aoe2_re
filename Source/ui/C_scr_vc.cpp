@@ -12,10 +12,9 @@ extern void __cdecl sub_5F90B0(void* p);
 // its scroll bar, OK and the three page buttons (radio group); show the first
 // available page (scenario / victory / hints text), hide the page buttons when
 // only one exists and the text panel when none does.
-// WIP (5 lines, prologue scheduling only): the original stores the page count
-// byte right after the EH state and +0x800 after the vptr; ours stores the
-// count after +0x804 and +0x800 before the vptr. Tried +0x800 in body/mem-init,
-// count declaration order/assignment, permute.py (no gain).
+// The member clears are body statements after `count = 0` (not a mem-init
+// list), in the order 7E4, 7F0, 7E8, 7EC, 800, 804: that puts the count store
+// right after the EH state and +0x800 after the vptr (W7-6).
 #ifndef MATCHED_NATIVE
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_btn.hpp"
@@ -60,12 +59,17 @@ public:
     int field_804;                // +0x804
 };
 static inline T51E060World* W51E060() { return (T51E060World*)g_6645c4->world_41C; }
-WIP_FUNC(0x51E060)
+MATCH_FUNC(0x51E060)
 C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
-    : B51E060("Mission Dialog"), field_7e4(0), field_7e8(0), field_7ec(0), field_7f0(0),
-      field_800(fromGame), field_804(0)
+    : B51E060("Mission Dialog")
 {
     char count = 0;
+    field_7e4 = 0;
+    field_7f0 = 0;
+    field_7e8 = 0;
+    field_7ec = 0;
+    field_800 = fromGame;
+    field_804 = 0;
     char title[260];
     char bg[260];
     for (int i = 0; i < 3; i++)

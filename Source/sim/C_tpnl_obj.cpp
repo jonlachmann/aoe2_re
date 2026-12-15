@@ -667,6 +667,9 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 // base/named `self`/`this->` locals, direct base cast, comma expression,
 // explicit trailing `return;`, a member-function-pointer call (picks eax but
 // lowers to a direct reloc call), permute.py plateau.
+// W7-8: ralog -l: the final vptr pick needs one more (or two fewer) rr picks
+// after the Contains_CC args; duplicated tails (f1d8 == 7 early exit,
+// if/else arms, o arms) don't add one.
 WIP_FUNC(0x5A78A0)
 void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 {
@@ -2601,6 +2604,9 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 // a2 in ebp, this in esi (and ecx still this for the v_0cc call), a5 reloaded
 // in edx; ours puts this in ebx, a1 in ecx, a5 cached in esi. Param-copy locals
 // (aa1/aa2) and direct *a5 stores did not move it; register plateau.
+// W7-8: ralog: a1 (prio 24) loses the 4th callee-saved register to a5 (36);
+// plain params, `int* p5 = a5` at entry, a5[0] spellings, pad scan 0..63:
+// no change.
 WIP_FUNC(0x5ABE20)
 int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9)
 {

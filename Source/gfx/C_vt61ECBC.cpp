@@ -10,6 +10,133 @@ extern void __cdecl sub_5F90B0(void* p);
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
+#ifndef MATCHED_NATIVE
+// 0x4477D0 — constructor of the "Address List Dialog": screen base 0x4B0F30,
+// the 0x195x0x117 frame on `parent`, three captions, OK/cancel (Esc), the
+// list with its scroll bar and the address edit box; 2x10 255-byte buffers,
+// then the list gets "name - addr" lines from the registry values
+// RecentGameName%d / RecentGameAddr%d (9..0) and the edit box entry 9's
+// address when present. Tab ring edit/OK/cancel.
+#include "ui/S4AGetBulk.hpp"
+#include "ui/C_cluster_4BDE90.hpp"
+#include "ui/C_pnl_btn.hpp"
+extern void* g_66451c;
+extern char g_662be0[];
+extern char g_6522f0[];
+extern char g_6522dc[];
+extern char g_6522d4[];
+extern void* __cdecl sub_5F8F60(int size);
+typedef int(__cdecl* Fn4477D0Sprintf1)(char* dst, char* fmt, int a);
+typedef int(__cdecl* Fn4477D0Sprintf2)(char* dst, char* fmt, char* a, char* b);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+class B4477D0_4B0F30 {
+public:
+    B4477D0_4B0F30(char* name);   // 0x4B0F30
+    ~B4477D0_4B0F30();            // 0x4B11A0
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h, int a8,
+                    int a9, int a10, int a11);
+    int Button_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+                      int a9, int a10, int a11);
+    int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int M_4A55F0(void* out, void* list, int w);
+    int CreateEdit_4A4CE0(void* parent, void* out, char* a3, int a4, int a5, int x, int y, int w,
+                          int h, int font, int a11, int a12, int a13);
+    void slot54_4A1FF0(C_vt621F6C** list, short n);
+    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    char pad_00[0x800];
+};
+class C_vt61ECBC_4477D0 : public B4477D0_4B0F30 {
+public:
+    void* f_800;
+    C_pnl_edit* edit_804;
+    void* f_808;
+    void* f_80c;
+    void* f_810;
+    C_pnl_lst* list_814;
+    C_pnl_btn* ok_818;
+    C_pnl_btn* cancel_81c;
+    C_vt621F6C* target_820;
+    unsigned char have_824[10];
+    char pad_82e[2];
+    char* buf_830[10];
+    char* buf_858[10];
+    C_vt61ECBC_4477D0(C_vt621F6C* parent);
+};
+MATCH_FUNC(0x4477D0)
+C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
+    : B4477D0_4B0F30((char*)&g_652304)
+{
+    *(int*)this = 0x61ecbc;
+    f_808 = 0;
+    f_80c = 0;
+    f_810 = 0;
+    ok_818 = 0;
+    cancel_81c = 0;
+    list_814 = 0;
+    edit_804 = 0;
+    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x195, 0x117,
+                      ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
+        return;
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    target_820 = parent;
+    int i;
+    for (i = 0; i < 10; i++) {
+        buf_830[i] = (char*)sub_5F8F60(0xff);
+        buf_858[i] = (char*)sub_5F8F60(0xff);
+    }
+    if (!Text_4A4570(this, &f_808, 0x2671, 5, 5, 0x186, 0x1e, 1, 1, 0, 0))
+        return;
+    if (!Text_4A4570(this, &f_80c, 0x2672, 5, 0x28, 0xc8, 0x19, 0xb, 0, 0, 0))
+        return;
+    if (!Text_4A4570(this, &f_810, 0x2673, 5, 0xb6, 0x186, 0x19, 0xb, 0, 0, 0))
+        return;
+    if (!Button_4A3D40(this, &ok_818, 0xfa1, 0, 0x35, 0xeb, 0x90, 0x1e, 0, 0, 0))
+        return;
+    if (!Button_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xcf, 0xeb, 0x90, 0x1e, 0, 0, 0))
+        return;
+    C_pnl_btn* esc = cancel_81c;
+    esc->hotkey_2a8 = 0x1b;
+    esc->hotkeyShift_2ac = 0;
+    esc->hotkeyCtrl_2b0 = 0;
+    esc->hotkeyAlt_2b4 = 0;
+    if (!CreateList_4A5230(this, &list_814, 0xa, 0x3c, 0x181, 0x73, 0xa))
+        return;
+    if (!M_4A55F0(&f_800, list_814, 0x14))
+        return;
+    list_814->Clear_4BD5E0();
+    if (!CreateEdit_4A4CE0(this, &edit_804, g_662be0, 0xfe, 0, 0xa, 0xc8, 0x181, 0x19, 0xb, 1, 0, 1))
+        return;
+    char key[500];
+    char** p = &buf_830[9];
+    for (i = 9; i >= 0; i--, p--) {
+        have_824[i] = 0;
+        ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522f0, i);
+        if (!((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key))
+            continue;
+        strcpy(*p, (char*)((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key));
+        ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522dc, i);
+        if (!((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key))
+            continue;
+        strcpy(p[10], (char*)((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key));
+        ((Fn4477D0Sprintf2)sub_5FCE14)(key, g_6522d4, p[0], p[10]);
+        list_814->AddLine_4BCF90((int)key, i, 0);
+        have_824[i] = 1;
+    }
+    if (have_824[9])
+        edit_804->SetText_4B3160(buf_858[9]);
+    C_vt621F6C* ring[3];
+    ring[0] = (C_vt621F6C*)edit_804;
+    ring[1] = (C_vt621F6C*)ok_818;
+    ring[2] = (C_vt621F6C*)cancel_81c;
+    slot54_4A1FF0(ring, 3);
+    SetCurrChild_4A1DD0((C_vt621F6C*)edit_804);
+}
+#endif
+
 class Td447c10 {
 public:
     void Other_447c10();

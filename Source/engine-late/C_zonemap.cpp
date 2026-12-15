@@ -336,6 +336,8 @@ int TZoneMapData::FindAt_5EC0B0(int x, int y, int cx, int cy, float r, int* out)
 // (dx +0x10, fild temp +0x14, this +0x18, x1 +0x1C, y1 +0x20); ours a 0x10
 // frame with x1 in x's param home. Tried bound order, nested ifs,
 // permute.py --climb (no gain).
+// W7-9: SymPad scan (0..63 enumerators above it): no change; x1/y1 first, dx at
+// function scope, an x copy: no change.
 WIP_FUNC(0x5EC0F0)
 int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* out)
 {
@@ -375,6 +377,7 @@ int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* ou
 // `cmp [mem], bl` right operand; only the address base/index roles remain
 // (original `[eax + esi]` row-as-base, ours `[esi + eax]` i-as-base). Tried
 // *(i + row), *(row + i), row locals, inline helpers, casts, permute --types.
+// W7-9: SymPad scan (0..63): no change (SIB order family of 0x414D30).
 WIP_FUNC(0x5EC1F0)
 int TZoneMapData::Count_5EC1F0(unsigned char zone)
 {
@@ -399,6 +402,7 @@ int TZoneMapData::Count_5EC1F0(unsigned char zone)
 // +0x10, x1 +0x14, y1 +0x18, y0 +0x20) and keeps x - i in r's home; ours a 0xC
 // frame with y0/y1 in the r/x param homes (tried explicit dx/dy, decl orders,
 // function-scope i/j, cached map, permute.py).
+// W7-9: SymPad scan (0..63): no change.
 WIP_FUNC(0x5EC270)
 int TZoneMapData::Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r)
 {

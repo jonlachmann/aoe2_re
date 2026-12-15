@@ -494,3 +494,105 @@ void C_cluster_591BC0::Load_592AF0(int fd)
             sub_4BE980(fd, &r3_1c[i].f_08, 4);
     }
 }
+
+void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
+
+// 0x593590 — write the four record arrays (the counted-list layout of
+// 0x592AF0's >= 10.84 path); the version-gated fields follow g_6611fc.
+MATCH_FUNC(0x593590)
+void C_cluster_591BC0::Save_593590(int fd)
+{
+    int i;
+    sub_4BEBD0(fd, &n_00, 1);
+    sub_4BEBD0(fd, &n_08, 1);
+    sub_4BEBD0(fd, &n_10, 1);
+    sub_4BEBD0(fd, &n_18, 1);
+    sub_4BEBD0(fd, &f_28, 4);
+    for (i = 0; i < n_00; i++) {
+        sub_4BEBD0(fd, &r0_04[i].f_00, 4);
+        sub_4BEBD0(fd, &r0_04[i].c_04, 1);
+        sub_4BEBD0(fd, &r0_04[i].n_0c, 1);
+        if (r0_04[i].n_0c > 0)
+            sub_4BEBD0(fd, r0_04[i].p_10, r0_04[i].n_0c * 4);
+        sub_4BEBD0(fd, &r0_04[i].n_14, 1);
+        if (r0_04[i].n_14 > 0)
+            sub_4BEBD0(fd, r0_04[i].p_18, r0_04[i].n_14 * 4);
+        sub_4BEBD0(fd, &r0_04[i].n_1c, 1);
+        if (r0_04[i].n_1c > 0)
+            sub_4BEBD0(fd, r0_04[i].p_20, r0_04[i].n_1c * 4);
+        sub_4BEBD0(fd, r0_04[i].blk_24, 0x54);
+        if (g_6611fc >= 9.39f) {
+            sub_4BEBD0(fd, &r0_04[i].c_78, 1);
+            sub_4BEBD0(fd, r0_04[i].a_79, 10);
+            sub_4BEBD0(fd, r0_04[i].a_83, 10);
+            sub_4BEBD0(fd, &r0_04[i].c_8d, 1);
+        }
+        if (g_6611fc >= 9.51f)
+            sub_4BEBD0(fd, &r0_04[i].f_08, 4);
+    }
+    for (i = 0; i < n_08; i++) {
+        sub_4BEBD0(fd, &r1_0c[i].f_00, 4);
+        sub_4BEBD0(fd, &r1_0c[i].c_08, 1);
+        sub_4BEBD0(fd, &r1_0c[i].n_10, 1);
+        if (r1_0c[i].n_10 > 0)
+            sub_4BEBD0(fd, r1_0c[i].p_14, r1_0c[i].n_10 * 4);
+        sub_4BEBD0(fd, &r1_0c[i].n_18, 1);
+        if (r1_0c[i].n_18 > 0)
+            sub_4BEBD0(fd, r1_0c[i].p_1c, r1_0c[i].n_18 * 4);
+        sub_4BEBD0(fd, &r1_0c[i].n_20, 1);
+        if (r1_0c[i].n_20 > 0)
+            sub_4BEBD0(fd, r1_0c[i].p_24, r1_0c[i].n_20 * 4);
+        sub_4BEBD0(fd, r1_0c[i].blk_28, 0x54);
+        if (g_6611fc >= 9.39f) {
+            sub_4BEBD0(fd, &r1_0c[i].c_7c, 1);
+            sub_4BEBD0(fd, r1_0c[i].a_7d, 5);
+        }
+        if (g_6611fc >= 9.42f)
+            sub_4BEBD0(fd, r1_0c[i].a_82, 5);
+        if (g_6611fc >= 9.51f)
+            sub_4BEBD0(fd, &r1_0c[i].f_0c, 4);
+        if (g_6611fc >= 9.91f)
+            sub_4BEBD0(fd, &r1_0c[i].f_04, 4);
+    }
+    for (i = 0; i < n_10; i++) {
+        sub_4BEBD0(fd, &r2_14[i].f_00, 4);
+        sub_4BEBD0(fd, &r2_14[i].c_08, 1);
+        sub_4BEBD0(fd, &r2_14[i].f_10, 4);
+        sub_4BEBD0(fd, r2_14[i].blk_20, 0x54);
+        if (g_6611fc >= 9.39f) {
+            sub_4BEBD0(fd, &r2_14[i].f_74, 4);
+            sub_4BEBD0(fd, &r2_14[i].n_18, 1);
+            if (r2_14[i].n_18 > 0)
+                sub_4BEBD0(fd, r2_14[i].p_1c, r2_14[i].n_18 * 4);
+        }
+        if (g_6611fc >= 9.46f)
+            sub_4BEBD0(fd, &r2_14[i].f_78, 4);
+        if (g_6611fc >= 9.5f)
+            sub_4BEBD0(fd, &r2_14[i].f_14, 4);
+        if (g_6611fc >= 9.51f)
+            sub_4BEBD0(fd, &r2_14[i].f_0c, 4);
+        if (g_6611fc >= 9.91f)
+            sub_4BEBD0(fd, &r2_14[i].f_04, 4);
+    }
+    for (i = 0; i < n_18; i++) {
+        sub_4BEBD0(fd, &r3_1c[i].f_00, 4);
+        sub_4BEBD0(fd, &r3_1c[i].c_04, 1);
+        sub_4BEBD0(fd, &r3_1c[i].f_0c, 4);
+        sub_4BEBD0(fd, &r3_1c[i].n_10, 1);
+        if (r3_1c[i].n_10 > 0)
+            sub_4BEBD0(fd, r3_1c[i].p_14, r3_1c[i].n_10 * 4);
+        sub_4BEBD0(fd, &r3_1c[i].n_18, 1);
+        if (r3_1c[i].n_18 > 0)
+            sub_4BEBD0(fd, r3_1c[i].p_1c, r3_1c[i].n_18 * 4);
+        sub_4BEBD0(fd, &r3_1c[i].n_20, 1);
+        if (r3_1c[i].n_20 > 0)
+            sub_4BEBD0(fd, r3_1c[i].p_24, r3_1c[i].n_20 * 4);
+        sub_4BEBD0(fd, r3_1c[i].blk_28, 0x54);
+        if (g_6611fc >= 9.39f)
+            sub_4BEBD0(fd, &r3_1c[i].f_7c, 4);
+        if (g_6611fc >= 9.46f)
+            sub_4BEBD0(fd, &r3_1c[i].f_80, 4);
+        if (g_6611fc >= 9.51f)
+            sub_4BEBD0(fd, &r3_1c[i].f_08, 4);
+    }
+}

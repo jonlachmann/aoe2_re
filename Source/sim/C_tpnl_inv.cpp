@@ -435,6 +435,7 @@ char C_tpnl_inv::HelpAt_5A7180(char** text, int* flag, int x, int y)
 // red = 1 constant in edx (push edx / mov [..],dl), v0 in bl through the loop
 // (ebx saved to the end) and loads a2 after the old byte and the lea of its
 // address; ours preloads a2 into dl and uses immediates (tried char red).
+// W7-8: literal 1s instead of `red`, a p-first load order: no change.
 WIP_FUNC(0x5A72E0)
 void C_tpnl_inv::SetRowFlag_5A72E0(unsigned int a1, char a2)
 {

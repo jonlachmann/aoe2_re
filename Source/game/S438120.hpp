@@ -51,7 +51,7 @@ public:
     S438120* Init_438120(int a1);
     void Destroy_4382B0();
     char* Summary_4382F0();
-    void SetPlayerSpeed_438550(unsigned int player, int a2, int a3);
+    void SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsigned char a3);
     void SetLatency_438590(unsigned int player, unsigned int a2);
     void ScheduleSpeed_4385F0(int a1, int a2, int a3);
     int GetSpeedAdjusts_438630();

@@ -153,12 +153,12 @@ void S438120::SetInt_438620(int v)
 // 0x438550 — seed one player's two per-slot tables: +0x1BC masked to a byte,
 // +0x1E4 masked and scaled by 10. Players outside 1..9 are ignored.
 MATCH_FUNC(0x438550)
-void S438120::SetPlayerSpeed_438550(unsigned int player, int a2, int a3)
+void S438120::SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsigned char a3)
 {
     if (player < 1 || player > 9)
         return;
-    playerFrame_1bc[player] = a2 & 0xff;
-    playerLatency_1e4[player] = (a3 & 0xff) * 10;
+    playerFrame_1bc[player] = a2;
+    playerLatency_1e4[player] = a3 * 10;
 }
 
 // 0x438590 — clamp one player's +0x144 value: no work outside 1..9; a passing
