@@ -31,17 +31,65 @@ rule below exists to save them.
 | VC6 listing | add `--asm`: written to `build/vc6/<dir>/<File>.asm`. Never write listings, scratch files or logs in the repo root |
 | Register / block-order diffs | `Scripts/c2/{ralog,prio,jumps,inl,sched}.sh <file.cpp> 0xADDR`, docs/c2_tools.md |
 | Park a function | `./venv/bin/python Scripts/lookup.py --park 0xADDR "remaining diff" "what was tried" "N compiles"` |
+| Is a register diff pure colour order? | the what-if allocator, `Scripts/c2/whatif/` (section "Register diffs: what-if first" below) |
+| x87 expression trees, ours vs original | `./venv/bin/python Scripts/x87tree.py 0xADDR SIZE --sp` vs `... 0xADDR build/vc6/<dir>/<File>.obj --sp` |
 
 Data file shapes are in the `Scripts/lookup.py` docstring. Don't guess them in throwaway
 scripts (function_map.json and class_map.json are lists; the catalog is `{"functions": [...]}`
 with int addresses). Python is always `./venv/bin/python`.
 
 ## Priority order
-1. **Open WIPs, closest first** (`match.py --next 30`). Their comment says what is left.
-2. **Structuring** (see below), one cycle per ~4 matching cycles.
-3. **Parked WIPs** only when docs/matching.md gains a lever that addresses their recorded
-   remaining diff. Unpark with `lookup.py --unpark 0xADDR` and say which lever in the log.
-4. XAudio's 10 unmarked bodies (VC5 toolchain, already wired in match.py), then CRT.
+1. **Reopened colour-order WIPs** in data/reopened.json (14 functions). The register-colour study
+   proved these are (mostly) a colour-priority order problem and recorded the target for each
+   (e.g. "vis needs > 26 or o < 24"). Work them with the what-if workflow below and Rules 1-2.
+   Remove an entry from data/reopened.json when it matches, or park it again with the result.
+2. **Open WIPs, closest first** (`match.py --next 30`). Their comment says what is left. The
+   "instructions differ" count is accurate now (relocation noise and jump tables are excluded).
+3. **Structuring** (see below), one cycle per ~4 matching cycles.
+4. **Parked WIPs** (data/parked.json, 186) only when docs/matching.md gains a lever that addresses
+   their recorded remaining diff. Unpark with `lookup.py --unpark 0xADDR` and say which lever.
+5. XAudio's 10 unmarked bodies (VC5 toolchain, already wired in match.py), then CRT.
+
+## What usually closes a WIP (from waves 8-11, ~180 matches; details in docs/matching.md)
+- **Logic bugs first.** 13 WIPs had real errors that looked like "register plateaus": wrong return
+  type (a short override returning the base call's result), missing return, wrong variable tested,
+  wrong call argument, wrong parameter written (re-derive `[esp+X]` offsets after every push),
+  inverted test, wrong element width (`mov cx,[eax+ecx*4]` = 4-byte entries), wrong import called.
+  Before tuning registers, check the body's logic against `--target` line by line.
+- **Block structure**: single-exit nesting with one final return; one `switch` instead of a compare
+  chain (unreachable case values still count for the switch tree); explicit loop latch
+  `if (++i >= n) break;`; `while (1)` vs `for (;;)`; flag do-while instead of `goto retry`;
+  which tail survives cross-jumping (`break` vs `return`, last `return` in source is the head).
+- **Operand order** (`[a+b]`, `a + b`): C2 orders by symbol-id key (first-reference order). Named
+  field pointer + dead `int padN = 0;` locals to move the id; read keys with `c2.py raw opdump5`.
+- **Register picks**: named locals for call arguments, inline getters on one compare operand,
+  re-reading a field instead of a cached local (or the reverse), parentheses as no-op nodes.
+
+## Register diffs: what-if first
+Before trying source variants on a register-allocation diff:
+1. Copy the TU: `./venv/bin/python Scripts/c2/whatif/mkcopy.py Source/<mod>/<File>.cpp <name>`
+   (writes build/study/<name>.cpp; never edit Source/ for experiments).
+2. See the colour order: `Scripts/c2/ralog.sh build/study/<name>.cpp 0xADDR` (names, priorities).
+3. Force one variable's priority: `bash Scripts/c2/whatif/whatif.sh <name> 0xADDR '_var$=PRIO'`
+   (listing-name prefix, e.g. `_id$`, `_start$`). Or sweep: `./venv/bin/python
+   Scripts/c2/whatif/autowhatif.py build/study/<name>.cpp 0xADDR`.
+4. If forcing one range matches, the diff is a pure priority delta: find a source change that moves
+   that variable's priority by the needed amount:
+   - **Rule 1**: register allocation runs *before* cross-jumping, so writing identical case/arm
+     bodies separately (they get merged back later) raises the priority of variables assigned in
+     them, with no change to the final code (`Scripts/c2/whatif/splitcases.py` for the
+     `case 2: case 3: case 56:` pattern). Matched six DropId functions.
+   - **Rule 2**: give a variable redefined in a hot loop its own copy for that region:
+     `int s = start; while (...) {...; s = c;} start = s;` (matched 0x455590). A copy with a single
+     definition is coalesced away and does nothing.
+   - Or end a live range earlier, or add/remove uses in busy blocks (priority = sum over blocks of
+     block count x weight x uses).
+5. If nothing matches when forced, it isn't colour order: stop tuning priorities (round-robin
+   cursor, CSE, frame slots or scheduling instead) and use the other levers or park it.
+
+**No forcing hacks without recording them.** A match that depends on artificial padding (dozens or
+more dead locals, SymPad enums, `int padN` beyond a handful) is allowed but must say so in the
+comment above the MATCH_FUNC, so it can be revisited when a natural form turns up.
 
 ## Matching cycle
 1. `match.py --next 30`, then pick 3–5 functions, preferably in one class/TU.

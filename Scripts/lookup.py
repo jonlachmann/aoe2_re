@@ -23,6 +23,7 @@ Data file shapes, for ad-hoc scripts (so nobody has to guess them):
   data/not_functions.json     {"fragments": {"0xFRAG": "0xPARENT"}}
   data/size_overrides.json    {"0xHEX": size}
   data/parked.json            {"0xHEX": {"file", "parked", "attempts", "remaining", "tried", "diff"}}
+  data/reopened.json          {"0xHEX": "study target"} parked WIPs reopened by the colour-order study
 """
 import datetime
 import json
@@ -34,6 +35,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda *p: os.path.join(ROOT, "data", *p)
 PARKED = D("parked.json")
+REOPENED = json.load(open(D("reopened.json"))) if os.path.exists(D("reopened.json")) else {}
 WIP_STATUS = os.path.join(ROOT, "build", "vc6", "wip_status.json")
 MARK = re.compile(r"\b(MATCH|WIP|LIBRARY)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
 
@@ -102,6 +104,8 @@ def show_addr(va, cat, fmap, frags, ov, marks, ws, parked, owners):
     if h in ws:
         w = ws[h]
         print(f"  last full run: {w['diff']} instructions differ (ours {w['ours']} bytes, original {w['orig']})")
+    if h in REOPENED:
+        print(f"  REOPENED (colour-order study target): {REOPENED[h]}  -> docs/agent_instructions.md what-if")
     if h in parked:
         p = parked[h]
         print(f"  PARKED {p.get('parked')}: {p.get('remaining')}")

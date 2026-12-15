@@ -20,7 +20,7 @@ other functions, globals, jump tables) are masked.
     match.py x.cpp --func 0xADDR   # one TU, report/diff only that function (+ any broken MATCH)
     match.py x.cpp --asm           # also write VC6's listing to build/vc6/<dir>/x.asm
     match.py --target 0x461370     # original asm, call targets named from the catalog
-    match.py --next 20             # unmarked functions, then open (unparked) WIPs closest first
+    match.py --next 20             # open (unparked) WIPs closest first, then unmarked functions
 
 Toolchain: VC6_ROOT, else refs/gta2_re_compile_tools
 (git clone https://github.com/CriminalRETeam/gta2_re_compile_tools refs/gta2_re_compile_tools).
@@ -311,28 +311,31 @@ def real_starts():
 
 
 def next_targets(n, catalog):
+    """Open (unparked) WIPs closest first, then unmarked real functions smallest first.
+    Every game function outside the library bands is marked, so the WIPs are the queue;
+    the unmarked remainder is XAudio's large bodies."""
     marks = [(k, va) for c in all_marked() for k, va in markers(c)]
     done = {va for _, va in marks}
-    real = real_starts()
-    cand = [f for va, f in catalog.items()
-            if va in real and not f["is_thunk"] and va not in done
-            and not CRT_LO <= va < CRT_HI and not in_asm_band(va)]
-    for f in sorted(cand, key=lambda f: (f["size"], len(f["calls_to"])))[:n]:
-        print(f"0x{f['address']:06X}  {f['size']:5d} bytes  {len(f['calls_to'])} calls  unmarked")
-    if len(cand) < n:
-        parked = load_parked()
-        ws = json.load(open(WIP_STATUS)) if os.path.exists(WIP_STATUS) else {}
-        wip = {va for k, va in marks if k == "WIP"} - {va for k, va in marks if k == "MATCH"}
-        open_ = [va for va in wip if f"0x{va:X}" not in parked]
-        # closest first: fewest differing instructions from the last full run, then size
-        key = lambda va: (ws.get(f"0x{va:X}", {}).get("diff", 10**6), catalog.get(va, {}).get("size", 0))
-        if not cand:
-            print(f"no unmarked functions left outside the library bands; {len(open_)} open WIPs "
-                  f"({len(wip) - len(open_)} parked in data/parked.json), closest first:")
-        for va in sorted(open_, key=key)[:n - len(cand)]:
-            d = ws.get(f"0x{va:X}", {}).get("diff")
-            print(f"0x{va:06X}  {catalog.get(va, {}).get('size', 0):5d} bytes  WIP"
-                  + (f"  {d} instructions differ" if d is not None else "  (no diff yet: run match.py)"))
+    parked = load_parked()
+    ws = json.load(open(WIP_STATUS)) if os.path.exists(WIP_STATUS) else {}
+    wip = {va for k, va in marks if k == "WIP"} - {va for k, va in marks if k == "MATCH"}
+    open_ = [va for va in wip if f"0x{va:X}" not in parked]
+    # closest first: fewest differing instructions from the last full run, then size
+    key = lambda va: (ws.get(f"0x{va:X}", {}).get("diff", 10**6), catalog.get(va, {}).get("size", 0))
+    print(f"# {len(open_)} open WIPs ({len(wip) - len(open_)} parked in data/parked.json), closest first")
+    shown = 0
+    for va in sorted(open_, key=key)[:n]:
+        d = ws.get(f"0x{va:X}", {}).get("diff")
+        print(f"0x{va:06X}  {catalog.get(va, {}).get('size', 0):5d} bytes  WIP"
+              + (f"  {d} instructions differ" if d is not None else "  (no diff yet: run match.py)"))
+        shown += 1
+    if shown < n:
+        real = real_starts()
+        cand = [f for va, f in catalog.items()
+                if va in real and not f["is_thunk"] and va not in done and f"0x{va:X}" not in parked
+                and not CRT_LO <= va < CRT_HI and not in_asm_band(va)]
+        for f in sorted(cand, key=lambda f: (f["size"], len(f["calls_to"])))[:n - shown]:
+            print(f"0x{f['address']:06X}  {f['size']:5d} bytes  {len(f['calls_to'])} calls  unmarked")
 
 
 def load_parked():
