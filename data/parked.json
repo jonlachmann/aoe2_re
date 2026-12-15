@@ -1555,5 +1555,41 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48EFC0": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "np's new temp outranks p for esi; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x58EA60": {
+  "file": "Source/sim/C_vt62AC80.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "one round-robin pick off between GetStr and Show; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5685F0": {
+  "file": "Source/sim/C_global_751A28.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "tot stays on x87 instead of spilling to dead ai slot + colour order; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x58B050": {
+  "file": "Source/sim/C_vt62AAE0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "ids lea reuses eax in original, ours ecx with cl live; 3 sessions + permute x2",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

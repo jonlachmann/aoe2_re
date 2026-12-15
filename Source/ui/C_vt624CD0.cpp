@@ -386,6 +386,9 @@ void C_vt624CD0::Init_4E9BD0()
 // id operand order, permute.py --climb 8 (no gain). Wave 5: ours pushes ebx
 // late (shrink-wrapped past the n <= 0 return), the original saves all four
 // at entry; an inline getter for g_6645c4->field_1C gives 87 -> 77 lines.
+// w11: ralog: camp's split piece (prio 58) takes ebp, count only gets a
+// late ecx piece (prio 24); the original gives count ebp pieces, camp ebx.
+// f_808 = count / count <= 0: copy-propagated, no change.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "gfx/T464FD0.hpp"

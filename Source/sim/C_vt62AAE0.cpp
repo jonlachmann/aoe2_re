@@ -409,6 +409,7 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 // Remaining diff: scheduling of the b->b21c store vs the 0x43E710 pushes and
 // the final loop's count copy register (ecx vs edx). Tried bid/flag locals,
 // &ids[0], pointer-walk loop; an `id` local in the last loop fixed its body.
+// w11: comma store inside the ids argument: no change (C1 hoists it).
 // w8: the original makes one round-robin pick fewer here (the c->ids lea gets
 // eax with cl still live); bid/comma/ids-local/char* store forms: no change.
 class T58B050Obj {
@@ -1271,7 +1272,10 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // register (target = 0, count = 0, push 0), which reshuffles the rest; the
 // per-kind switch below is shape-identical. Tried goto/flag/index forms of
 // the kind-6 check, separate or shared loop vars, ids vs c+0x18 for the
-// call, permute.py (no gain).
+// call, permute.py (no gain). W11: no `ids` local at all (c+0x18 in every
+// loop) 297 -> 329. ralog: n splits into two webs (prio 22/14) below the
+// kind-6 loop; the original keeps n in ebx through the Build call and only
+// then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x58C420)
 void C_vt62AAE0::Do117_58C420(unsigned char* c)

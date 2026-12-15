@@ -1225,3 +1225,8 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   string pointer.
 - Re-reading a member into the local (`t = target_10;`) before a repeated `t && t->f == K` test stops
   VC6 reusing the first test's result and gives the original's reload (0x543560; cf. 0x59A9B0).
+- The parenthesised float-member argument (`(rk->radius_1c)`) also fixes "float argument pushed with
+  fld/fstp after the same field was compared", replacing the `(float)(x * 1.0)` stand-in
+  (0x470EA0 27 -> 23, 0x4712D0).
+- Open: the original keeps null tests every predecessor already proved non-null (0x5C2370 actor
+  at +0x595, target at +0xBC3); our VC6 removes them and no source form brings them back.

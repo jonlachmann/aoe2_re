@@ -162,6 +162,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
 // cross-block type_08 temp (prio 32, gets ecx); the original has them swapped.
 // Tried a struct-array view (folds the byte compare, 73), a named type local,
 // nested class/tot ifs: no change.
+// W11: compare on c->total_30 (forwarded, same), block-scoped tot: no change.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"

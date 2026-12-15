@@ -29,6 +29,17 @@ C_vt62B214* Create_598360()
 // Remaining diff is register allocation (~85% of lines equal): the original
 // caches this/action/actor/target in esi/di/ebp/ebx at entry and reloads the
 // params from their slots later; ours picks other regs per region.
+// W11 structure check (code 0xC5E orig vs 0xC36 ours; the rest of the obj size
+// is the byte switch table): (1) the first task loop ends `jge post; jmp top`
+// with the found block before the post-loop code in the original: an explicit
+// latch (`for (i = 0; i < count; ) {... next0: if (++i >= count) break; }`,
+// continues as `goto next0`) reproduces it, the 0 store as an immediate and 24
+// of the 40 missing bytes, but the diff count rises 518 -> 541 (registers), so
+// it is not applied. (2) the original keeps two redundant null tests that ours
+// drops: `actor != 0` before the 0x32 block (orig 0x595, all preds know actor
+// != 0) and `target != 0` before the 0x252 block (orig 0xBC3; the 0xD block's
+// target == 0 edge jumps to it, ours threads it to the Find_58A3C0 tail).
+// Dead `&actor` / `&target` takes: dropped, no change.
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)

@@ -1051,7 +1051,20 @@ int* C_vt620A64::Count_46C750(int i)
 // test) and the t-arm's 15.0 test is no longer cross-jumped. Arms swapped, nested ifs,
 // else-if chain, d at function scope, a copy local: no fix. W9: a switch on the
 // stance in the no-target arm gives a sub/dec chain (orig: cmp edi,2 / cmp edi,1 /
-// test edi), 69.
+// test edi), 69. W11: an inline Far(d, stance) helper for the no-target arm,
+// 63; d still stays on the x87 stack (orig: fstp [id home], fld per test, and the
+// t-arm's 15.0 test cross-jumps into it). (float)(d*1.0), const float&, else-if
+// nesting: no fld.
+static inline int Far_46C770(float d, int st)
+{
+    if (st == 2 && d > 2.5f)
+        return 1;
+    if (st == 1 && d > 5.0f)
+        return 1;
+    if (st == 0 && d > 15.0f)
+        return 1;
+    return 0;
+}
 WIP_FUNC(0x46C770)
 int C_vt620A64::InRange_46C770(int id, int targetId)
 {
@@ -1073,12 +1086,7 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
                     return 0;
             } else {
                 d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
-                int st = stance_CC;
-                if (st == 2 && d > 2.5f)
-                    return 0;
-                if (st == 1 && d > 5.0f)
-                    return 0;
-                if (st == 0 && d > 15.0f)
+                if (Far_46C770(d, stance_CC))
                     return 0;
             }
             }
@@ -3322,6 +3330,12 @@ extern int g_66d4c0[];
 // around the radius fld/fstp (InRange `mov ecx,ebp` before the fstp, Plan
 // `lea esi` before the fstp, `n` home store after `fnstsw` instead of after
 // `fcomp`). `(float)(double)r` instead of `* 1.0`: 193.
+// W11 (27 -> 23, only real diff left: the `n` home store `mov [esp+0x14],edx`
+// lands after `test ah,1` instead of right after the 7.0 `fcomp`; sched.sh: the
+// store has priority 4, issued last in its window): the radius args as a
+// parenthesised member `(rk->radius_1c)` fix both fld/fstp slips. Tried for the
+// store: n after memcpy (218), `(n = count)` in the memcpy arg (same), copy
+// loop (252), `< 7.0f` arms swapped (76).
 #pragma intrinsic(memcpy)
 WIP_FUNC(0x470EA0)
 int C_vt620A64::Step_470EA0(int* done)
@@ -3353,7 +3367,7 @@ int C_vt620A64::Step_470EA0(int* done)
                     C_cluster_469D80* rk = ranks_174.Find_46A500(k);
                     if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
                         continue;
-                    if (rk->InRange_469E10(t, (float)(rk->radius_1c * 1.0), g_6209d8) == 0)
+                    if (rk->InRange_469E10(t, (rk->radius_1c), g_6209d8) == 0)
                         continue;
                     int n = rk->count_C;
                     memcpy(g_66d4c0, rk->ids_14, n * 4);
@@ -3361,7 +3375,7 @@ int C_vt620A64::Step_470EA0(int* done)
                         Order_471E30(g_66d4c0, n, t->id_04, 1);
                     else {
                         TFormSaved* sv = (TFormSaved*)saved_340;
-                        planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, (float)(rk->radius_1c * 1.0));
+                        planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, (rk->radius_1c));
                         if (sv->count_00 <= 0)
                             Order_471E30(g_66d4c0, n, t->id_04, 1);
                         else
@@ -3438,6 +3452,8 @@ int C_vt620A64::Step_470EA0(int* done)
 // `if (count <= 0) goto walk` with walk after the tail gets inverted by VC6 (123).
 // A dead early `unsigned gm = g_620964;` does not flip the `test` operand order.
 // Walk arm first with its own full tail (`if (count <= 0) {...return 0;}`): no merge, 203.
+// W11 (108 -> 106): the 0x469E10 radius arg as a parenthesised member `(rk->radius_1c)`
+// instead of the `* 1.0` stand-in (same lever closed 0x470EA0's slips).
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3487,7 +3503,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
         dist -= 2.0f;
     C_cluster_469D80* rk = ranks_174.Best_46A520(0);
     if (!(rk->radius_1c < dist) && (flags_FC & g_620964) <= 0) {
-        int in = rk->InRange_469E10(t, (float)(rk->radius_1c * 1.0), 0.0f);
+        int in = rk->InRange_469E10(t, (rk->radius_1c), 0.0f);
         if (Done_488680() == 1 && in == 1) {
             slot_32();
             flags_FC |= g_620964;

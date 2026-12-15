@@ -361,6 +361,9 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
 // row in edx (ours swapped), reloading x0 after the explore calls. Tried:
 // loop on y0 directly, function-scope tx/ty, shared/else form, tile/other order.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// w11: separate `ty` loop var 70 -> 68. ralog: the ty split piece (prio 62,
+// Mark calls in the inner loop) is coloured before x0 (58) and takes ecx; the
+// original colours x0 first (x0 ecx, ty edx). permute 8x60: nothing.
 WIP_FUNC(0x5DE120)
 int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
 {
@@ -385,8 +388,7 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
         y0 = 0;
     if (y1 >= h_18)
         y1 = h_18 - 1;
-    for (; y0 <= y1; y0++) {
-        int ty = y0;
+    for (int ty = y0; ty <= y1; ty++) {
         unsigned char* p = rows_00[ty] + x0;
         int* v = &g_77227c[ty][x0];
         if (flag)

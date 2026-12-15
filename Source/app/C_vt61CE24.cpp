@@ -1472,6 +1472,9 @@ void C_vt61CE24::SyncFacing_48CE80()
 // (`add ebp,eax`; orig `add eax,ebp`), (2) the (float)n int temp shares fn's
 // slot, not pz's: declaring fn before px/py/pz fixes the slot but rotates the
 // px/py/pz loads (eax must stay busy with n there); 6 orders of fn/i/px/py/pz.
+// W11: opdump5 already lists the add as (shl temp, snd); the `add ebp,eax` is
+// RA coalescing the result into dying snd, not operand order. snd's id moved
+// to 5 (early `snd = 0`), `snd += newT`: no change.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x48CF00)
 float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
