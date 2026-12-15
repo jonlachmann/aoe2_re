@@ -608,6 +608,9 @@ extern int g_7407a0_596FC0;
 // in ebx and `this` in ebp (saved at [esp+0x20]), reuses the dead frame
 // param's home as the part-offset induction variable and a1's for -h; ours
 // spills the frame and gets a 0x24 frame. Same shape as base 0x47AC40 (WIP).
+// W9-4: ralog: this prio 43 (ebx) beats f 32, so f lives in memory and the
+// frame param's home can't be reused; `f = frame - 1` arm, no s local in the
+// loop: unchanged (233). Original also spills this around the part loop.
 WIP_FUNC(0x596FC0)
 void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)

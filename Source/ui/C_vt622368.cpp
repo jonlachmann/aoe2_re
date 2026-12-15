@@ -1765,6 +1765,11 @@ void C_vt622368::LoadState_4AB560(int stream)
 // original keeps flag in ebx (spill [esp+0x18]) and players in memory in the
 // item loop; ours colours players (ralog prio 29) before flag (prio 20, w 2)
 // so flag lives in memory. A gameMode local before flag: no change.
+// W9-4 (70 -> 63, permute.py): reading score_84 directly (no sc local) frees
+// the item loop: flag now ebx and the whole middle matches. Left: the original
+// keeps score_84 in edi (one load) and players in ebx for the stance loop and
+// slot call (ours edi, ebx saved only around the middle). sc local / `delete`
+// through a dtor view both give 70 (players takes ebx in the item loop again).
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {
@@ -1866,10 +1871,9 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
         if (player_id != 0)
             SetTab_4ACB40((unsigned char)v);
     }
-    void* sc = score_84;
-    if (sc) {
-        ((S5D03A0*)sc)->D_5D03A0();
-        sub_5F90B0(sc);
+    if (score_84) {
+        ((S5D03A0*)score_84)->D_5D03A0();
+        sub_5F90B0(score_84);
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_6224c8)

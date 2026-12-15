@@ -339,17 +339,27 @@ void C_cluster_522EB0::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy,
 // ebp, general: ecx/esi) and `this` in edx for the horizontal call, ours
 // hoists y0/y1 into esi/edi for the whole body. Tried: per-branch top/bot
 // copies, swapping the params in place, permute.py --climb 8 (no gain).
+// W9-4 (134 -> 89): vertical branch on top/bot copies with hoisted l/r locals
+// and top as the loop var now matches except the swap (`t = top` gets
+// copy-propagated to y0's memory home). General branch: ours coalesces y with
+// y0 (esi), orig keeps y0 in ecx and y in edi; the y-major loop is rotated in
+// ours (head call duplicated), orig jmps back. Tried: helper inlines (144),
+// return/goto loop, `y = y0` after dy, y0 reused as dy (85, but y1 -> edi).
 WIP_FUNC(0x5235A0)
 void C_cluster_522EB0::AddLine_5235A0(int x0, int y0, int x1, int y1)
 {
     if (x0 == x1) {
-        if (y0 > y1) {
-            int t = y0;
-            y0 = y1;
-            y1 = t;
+        int top = y0;
+        int bot = y1;
+        if (top > bot) {
+            int t = top;
+            top = bot;
+            bot = t;
         }
-        for (int y = y0; y <= y1; y++)
-            ClipSpan_5230F0(x0 & ~3, x0 | 3, y);
+        int l = x0 & ~3;
+        int r = x0 | 3;
+        for (; top <= bot; top++)
+            ClipSpan_5230F0(l, r, top);
         return;
     }
     if (y0 == y1) {

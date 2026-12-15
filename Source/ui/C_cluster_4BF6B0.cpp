@@ -847,6 +847,9 @@ extern float g_61c588;   // 0.5f
 // W8-6: explicit byte-offset k (b = (char*)nodes + k): 23; inline nodes[k+1]
 // without b: 47; `bn = &nodes[k+1].next` gives the orig's `cmp [esi],0` but
 // swaps this/a1 to ebp/ebx (25). Orig's b = frame base + memory offset IV is not reproduced.
+// W9-4: orig b = lea [esp+off+0x28] recomputed per outer iteration from a
+// spilled byte-offset IV (LFTR, cmp 0x978); ours a down-counter. bn = &nodes[k+1].next
+// (this/a1 swap), full indexing (33), unsigned k (14), &nodes[k] < end bound (19).
 WIP_FUNC(0x4BF890)
 void C_cluster_4BF6B0::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {

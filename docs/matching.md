@@ -1150,3 +1150,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
 - Explicit empty switch cases mapping to default turn the two-level byte table into a single-level
   table; drop them when the original has the byte table (0x5AF950).
 - Shared-tail merge direction follows descending source line: the later copy is kept (0x549B20).
+- Dropping a cached field local (use `score_84` directly) can free a callee-saved register for an
+  earlier loop's variable (0x4AB660, found by permute.py on its first round).
+- When the original puts a parameter in different registers per branch, give one branch its own
+  copies (`top`/`bot`) and loop on the copy (0x5235A0, 134 -> 89).
+- Identical `return` blocks are merged after constant propagation: `return vis` with `vis` known 0
+  doesn't stop the merge (0x52C240).
+- Tooling: run match.py with stdout to a file and stdin from /dev/null when scripting it;
+  `subprocess(capture_output=True)` can hang on a lingering wineserver holding the pipe.

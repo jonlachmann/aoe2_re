@@ -971,6 +971,8 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 // original's `lea ecx,[eax-1]` / `dec ecx` pair; left: the first bar's `add
 // ecx,-0xc` (ours sub) and the second bar's sy0/sx0 loads before the idiv
 // (ours after; named sx/len locals and sx0 + 12 forms did not move them).
+// W9-4: sx0 + 12 as the first bar's right edge (29), sx/c locals for the
+// second bar (25, loads still after the idiv).
 WIP_FUNC(0x528570)
 void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 {
@@ -1978,6 +1980,7 @@ void C_vt627094::NotifyVis_52AA10()
 // loop shapes (while, shifts in body).
 // W8-7: 5 for-increment orders (18..25), l before b, `l & (char)b`: no gain;
 // ralog: b is a global range coloured eax (prio 56), nothing penalises eax.
+// W9-4: unsigned short lo (59), char b with (char)lo inline (54): no gain.
 WIP_FUNC(0x52AB60)
 void C_vt627094::TrackVis_52AB60()
 {
@@ -2807,6 +2810,11 @@ struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
 // inline fail helper on either copy and an outer tx>=0 if still merge.
 // W8-7: explicit goto ok/fail chain (fail after the c==0 arm in source): VC6
 // still lays fail after the 0x80 arm (91).
+// W9-4: the merge survives `*x = vis; return vis` (const-propagated first), a
+// goto to an end-of-function fail, and nesting under `if (p && vis_88)` with
+// the tx<0 stores falling into the shared `return 0` (all 44); a switch keeps
+// a separate fail but after the 0x80 arm (98). Note: the original's end fail
+// shares the !p path's epilogue (je 0x1e6), the inline one has its own.
 WIP_FUNC(0x52C240)
 char C_vt627094::SoundPos_52C240(int* x, int* y)
 {
