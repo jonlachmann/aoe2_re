@@ -509,6 +509,8 @@ struct S59A0PlayerVT {
     virtual void p400();
     virtual int V41(int id, float a, float b, int c, int d);  // +0xA4
 };
+// W11: a goto-built outer loop (`outer: b = v2 - 1; ...; if (++c < 2) goto outer;`):
+// no change (20). Recommend park.
 WIP_FUNC(0x59A0C0)
 int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
 {

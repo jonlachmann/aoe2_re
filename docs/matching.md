@@ -1270,3 +1270,12 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
 - Open (tooling decision): 0x5F87D0/0x5F8900 are byte-exact except the 3-byte filler before the jump
   table (original `8d 49 00`, our VC5 `90 8b ff`); every xaudio table filler in the original is
   `8d 49 00` (0x5F3AB0 too).
+- Constant-register lever: when the original holds a constant in a register and ours uses
+  immediates, find a source shape with more uses of it (two `blink = 1` byte stores in an if/else +
+  `break` instead of one shared call; 0x5A72E0).
+- An early-out written as `goto` into the body of a later `if (!dir) x = 0;` keeps the original's jump
+  into that store block instead of threading it to the return (0x451BA0).
+- Reading through a pointer to the field the original anchors on (`float* pz = &a[k].z`) moves the
+  strength-reduced loop pointer onto that field (0x43E7F0). Re-assigning `cur = headB_824` (a CSE
+  copy) instead of `cur = first` makes the loop guard test cur's register (0x452CE0).
+- Logic: 0x5A6B60 called 0x61C074 (SetBkMode) where the original calls 0x61C06C (SelectClipRgn).

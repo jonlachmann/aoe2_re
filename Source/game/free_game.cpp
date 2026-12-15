@@ -80,6 +80,9 @@ extern P43E7F0 g_667958_43E7F0[0x200];
 // global bound (fixes count-down loop + `dec [g_667150]`). Left: hi = edi / &pts[i]
 // = esi swapped (ralog: hi prio 74 < pointer temp 91), edge 1 jle, remove loop
 // anchored on .x (original .z: [esi], [esi-8]), k++/esi+=0xc order.
+// W11 (65 -> 52): a `float* pz = &pts[k - 1].z` read (x as pz[-2]) anchors the remove
+// loop on .z like the original. Left: hi/&pts[i] esi/edi swap from the prologue on,
+// edge 1 jle, `mov edi,1` hoisted above the remove loop's guard, inc edi/add esi order.
 WIP_FUNC(0x43E7F0)
 void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E7F0* obj,
                         int a6, int a7, R43E7F0* rot, P43E7F0 d, int mode)
@@ -130,7 +133,8 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
     }
     if (obj) {
         for (int k = 1; k - 1 < g_667150; ) {
-            if (!obj->Test_130(pts[k - 1].x, pts[k - 1].z, a6, a7)) {
+            float* pz = &pts[k - 1].z;
+            if (!obj->Test_130(pz[-2], *pz, a6, a7)) {
                 for (int m = k; m < g_667150; m++)
                     g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
                 g_667150--;

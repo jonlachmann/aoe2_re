@@ -705,6 +705,8 @@ void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, in
 // before it), keeps allvis as a byte in the obj arg slot [esp+0x1C] and py
 // at [esp+0x14] (ours int allvis at 0x14, py at 0x1C). A byte allvis gets
 // re-read from map_100 instead of kept; py-first order caches map_100 again.
+// W11: `char allvis = (char)map_100->all_visible_8ecd` and plain repeated field
+// reads both re-read the field (143); pl after py: 214.
 WIP_FUNC(0x5C4880)
 void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag)
 {

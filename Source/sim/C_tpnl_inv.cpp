@@ -47,6 +47,7 @@ extern void (__stdcall *g_61C078)(void* dc, int x, int y, const char* text, int 
 extern int (__stdcall *g_61C384)(int* rect, int left, int top, int right, int bottom); // SetRect
 extern int (__stdcall *g_61C038)(void* dc, int obj);               // SelectObject
 extern int (__stdcall *g_61C074)(void* dc, int mode);              // SetBkMode
+extern int (__stdcall *g_61C06C)(void* dc, int rgn);               // SelectClipRgn
 extern int (__stdcall *g_61C090)(void* dc, int align);             // SetTextAlign
 #endif
 
@@ -170,6 +171,11 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // WIP (816 vs 763): logic/offsets/callees decode; only allocation differs - original
 // zero=ebx / xoff=ebp (ours zero=ebp / xoff=ebx), idx frame E0 vs E4 and temp E4 vs E0,
 // loop i=ebx not eax and switch arms follow that rotation. Tried decl orders/zero local.
+// W11: fixed the first/last dc call (0x61C06C SelectClipRgn, was SetBkMode). Root of the
+// loop diff: C2 strength-reduces `xoff - 0x4d` into a second IV (ebp) next to xoff (ebx),
+// the original keeps one ebp IV with lea per case; that costs i its register. ralog: the
+// f10/f2c/f80 pointer temp (prio 114) beats xoff (110) for ebp. Tried a named r pointer,
+// `xoff + (-0x4d)`, `continue` per case: no change (160).
 WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {
@@ -199,7 +205,7 @@ void C_tpnl_inv::Draw_5A6B60()
     }
     if (render_area_20->GetDC_45FE50("tpnl_inv::draw") != 0)
     {
-        g_61C074(render_area_20->dc_38, field_8c);
+        g_61C06C(render_area_20->dc_38, field_8c);
         oldFont = g_61C038(render_area_20->dc_38, font_124);
         oldAlign = g_61C090(render_area_20->dc_38, 2);
         g_61C074(render_area_20->dc_38, 1);
@@ -218,7 +224,7 @@ void C_tpnl_inv::Draw_5A6B60()
                  (int)player_fc->field_a8->field_2c, a);
         g_61C038(render_area_20->dc_38, oldFont);
         g_61C090(render_area_20->dc_38, oldAlign);
-        g_61C074(render_area_20->dc_38, 0);
+        g_61C06C(render_area_20->dc_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw");
     }
     if (render_area_20->Lock_45FD90("tpnl_inv::draw2", 1) != 0)
@@ -430,35 +436,29 @@ char C_tpnl_inv::HelpAt_5A7180(char** text, int* flag, int x, int y)
 // 0x5A72E0 — toggle one of the seven +0x130 row flags: no-op when the byte
 // already matches; otherwise set the flag, recompute blink_13c (1 when the new
 // value is on or any other row is on, else 0) and ask redraw through v_020.
-// WIP: 96 vs 94 (wave 6: goto `on:` tail with a reused v0 and field_13c = a2 in the
-// a2 == 0 arm gives the original's block layout). Left: the original keeps the
-// red = 1 constant in edx (push edx / mov [..],dl), v0 in bl through the loop
-// (ebx saved to the end) and loads a2 after the old byte and the lea of its
-// address; ours preloads a2 into dl and uses immediates (tried char red).
-// W7-8: literal 1s instead of `red`, a p-first load order: no change.
-WIP_FUNC(0x5A72E0)
+// Matched (wave 11): plain if/else with `blink_13c = 1; break;` in the loop and one
+// trailing SetRedraw_20(1); the two byte uses of 1 put the constant in edx.
+MATCH_FUNC(0x5A72E0)
 void C_tpnl_inv::SetRowFlag_5A72E0(unsigned int a1, char a2)
 {
-    unsigned int i0 = a1 & 0xff;
-    unsigned char v0 = row_on_130[i0];
-    unsigned char* p = &row_on_130[i0];
+    unsigned char* p = &row_on_130[a1 & 0xff];
+    unsigned char v0 = *p;
     if (v0 == (unsigned char)a2)
         return;
     *p = (unsigned char)a2;
-    int red = 1;
     if (a2 == 0) {
         blink_13c = a2;
         for (int i = 0; i < 7; i++) {
             v0 = row_on_130[i];
-            if (v0 != 0)
-                goto on;
+            if (v0 != 0) {
+                blink_13c = 1;
+                break;
+            }
         }
-        SetRedraw_20(red);
-        return;
+    } else {
+        blink_13c = 1;
     }
-on:
-    blink_13c = (char)red;
-    SetRedraw_20(red);
+    SetRedraw_20(1);
 }
 
 // 0x5A7340 — help lookup at (x, y): when the panel is hit (slot +0xCC), the

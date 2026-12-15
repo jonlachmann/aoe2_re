@@ -499,6 +499,8 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
 // the original) but its SetCode(0xd) copy then survives and case 4's retry
 // merges into it: net worse (normalized diff 107 -> 135), reverted.
 extern int __cdecl rand_5FCA45();
+// W11: `SetState_5C(3); break;` for the state-11 1/2/5 copy: the retry copy still
+// merges into it (232). Recommend park.
 WIP_FUNC(0x541A80)
 char C_vt6286E8::Update_541A80()
 {

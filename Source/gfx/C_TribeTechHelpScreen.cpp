@@ -1006,6 +1006,8 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 #include "ui/C_vt621F6C_views.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 #include <string.h>
+// W11: own-civ arm in place, the two other-civ arms after the final return
+// (goto other/noplayer, goto back to the SelectCiv label): 129, worse.
 WIP_FUNC(0x451440)
 int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int a4)
 {
@@ -1260,14 +1262,10 @@ int C_TribeTechHelpScreen::Idle_451A60()
 // close-program dialog is not up): left/right held scroll by elapsed time
 // (capped at 128) through 0x456A10; a scroll drops the hover popup and
 // re-lays the view (0x45A1D0).
-// WIP: ~56 diff lines: the original pushes ebp only around the timed block and keeps
-// fde4 in edi / now in ebp (ours swaps them); an inline helper for the block did not help.
-// W9: the orig's no-key arm jumps into the `if (!dir) fde4 = 0` store (cross-jump) and
-// re-tests moved (in memory in the block, edi after); ours threads it into its own
-// return. `dir = 0; ... if (dir) {block}` gets that layout but gives moved ebx and
-// splits the 0 constant (104). ralog: now (prio 17) beats the fde4 temp (16) for edi;
-// a named `on = fde4` local: no change.
-WIP_FUNC(0x451BA0)
+// Matched (wave 11): the no-key arm is `goto clear;` into the `if (!dir) fde4 = 0;`
+// body, and one shared `fde8 = now; moved = 1;` after the dir arms (VC6 duplicates
+// it into the -1 arm); fewer moved defs let the 0 constant win ebx.
+MATCH_FUNC(0x451BA0)
 int C_TribeTechHelpScreen::Scroll_451BA0()
 {
     unsigned char keys[256];
@@ -1288,10 +1286,8 @@ int C_TribeTechHelpScreen::Scroll_451BA0()
         dir = -1;
     else if (keys[0x27] > 1)
         dir = 1;
-    else {
-        fde4 = 0;
-        goto done;
-    }
+    else
+        goto clear;
     {
         unsigned long now = timeGetTime();
         unsigned long el = now - fde8;
@@ -1306,21 +1302,17 @@ int C_TribeTechHelpScreen::Scroll_451BA0()
             if (dir == -1) {
                 fe04 = ScrollX_456A10(step);
                 fe08 = 1;
-                fde8 = now;
-                moved = 1;
-            } else {
-                if (dir == 1) {
-                    fe04 = ScrollX_456A10(-step);
-                    fe08 = 2;
-                }
-                fde8 = now;
-                moved = 1;
+            } else if (dir == 1) {
+                fe04 = ScrollX_456A10(-step);
+                fe08 = 2;
             }
+            fde8 = now;
+            moved = 1;
         }
     }
     if (!dir)
+clear:
         fde4 = 0;
-done:
     if (moved && fe04 > 0) {
         fe28 = 0;
         fe18 = 0;
@@ -1633,7 +1625,12 @@ int C_TribeTechHelpScreen::M_4522D0()
     if (CanPlaceTech_4575E0(0, 0, -1, 0, q, (int*)bld, (int*)cr, r420) == 1) \
         PlaceTech_456B60(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r420);
 #pragma intrinsic(memset)
-WIP_FUNC(0x452CE0) // 4832 vs 4821 B, ~100 diff lines: the switch and both generic passes match; left: the per-building unit loop picks edx where the orig picks eax for the req id (scratch rotation, the twin tech loop matches), the final pass keeps n in edi in the orig, the cur/first test (orig tests eax=cur), the mark loop's outer exit is `jge next; jmp top` in the orig
+// W11 (173 -> 150): `for (cur = headB_824; ...)` (CSE copy) fixes the cur/first test; a named
+// `int rid` for the unit loop's req id fixes its eax/edx pick (the same in the final tech loop: 239).
+// Left: the final pass's n entry piece (orig: `mov edi,ebx`, n->fc from edi; ours: piece in eax,
+// reload from [esp+0x1c]; a separate p local: no change), its tech loop's req-id rotation and push
+// order, the mark loop's outer exit (`jge next; jmp top` in the orig).
+WIP_FUNC(0x452CE0) // 4832 vs 4821 B, the switch and both generic passes match
 int C_TribeTechHelpScreen::M_452CE0()
 {
     int count;
@@ -1664,9 +1661,8 @@ int C_TribeTechHelpScreen::M_452CE0()
     memset(arr_b60, 0, sizeof(arr_b60));
     memset(arr_908, 0, sizeof(arr_908));
     first = headB_824;
-    cur = first;
     last = first;
-    for (; cur; cur = cur->next) {
+    for (cur = headB_824; cur; cur = cur->next) {
         if (cur->fc == first->fc) {
             last = cur;
             continue;
@@ -1766,7 +1762,8 @@ int C_TribeTechHelpScreen::M_452CE0()
                                 && cr->field_0 == tech_80c->M_595500((S5953D0Rec*)r470)) {
                                 for (t = 0; t < r470->nReq_28; t++) {
                                     if (r470->reqKind_54[t] == 3) {
-                                        r3 = tech_80c->Find_595470(r470->reqId_2c[t]);
+                                        int rid = r470->reqId_2c[t];
+                                        r3 = tech_80c->Find_595470(rid);
                                         if (r3 && tech_80c->Count_595560(r3) == tech_80c->Count_595560(r470))
                                             goto next_u1;
                                     }
@@ -2620,6 +2617,7 @@ void C_TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* nod
 
 // 0x456470 — build the 0x456360(rec) node-A boxes for one record after prev;
 // the middle one gets kind 1, the rest kind 2. Returns the last node.
+// W11: a guarded do/while and `half == ++i`: no change (58). Recommend park.
 WIP_FUNC(0x456470) // ~69 diff lines: orig pushes ebp/edi before the 0x456360 call and keeps the count in edi first; if/else duplicated so the calls cross-jump like the original (a plain if/else merges into one call)
 // W9 (59 -> 58): a `last = prev` local loads ebp before the loop guard and gives i prev's
 // dead home [esp+0x24] as in the orig. Left: orig colours i's entry piece first (ecx, kept
@@ -3199,6 +3197,8 @@ found:
 // WIP: ~30 diff lines: the zero-trip loop exit picks a later return block and the
 // recursive call loads row late (ours early); goto/break/return shapes all compile alike.
 // W9: found block inlined in the loop, `*parent == q->field_0`: no gain (57/58).
+// W11: found block inside the loop ending in its own `return result`: no change (57).
+// Recommend park.
 WIP_FUNC(0x4575E0)
 int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595420* rec)
@@ -4013,6 +4013,9 @@ int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // the popup null test (separate esi/edi-only exit); ours merges that return 0
 // with the fe1c = 0 exit. Tried: cnt as char/int-init/HelpIcons count, moving
 // the cnt read, named maxh/minh clamps, goto exits.
+// W11: (left = original) the original pushes ebx after the popup test. An early
+// `if (!cell) { fe1c = 0; return 0; }` gives the popup return its own epilogue but
+// ebx stays an entry push and the exit layout moves (101).
 WIP_FUNC(0x4598F0)
 int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 {
@@ -4120,6 +4123,8 @@ int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 // `mov eax,ebp` at the default exit) and has three epilogues; ours stores an
 // immediate 0 and shares one exit. Own `return ret` per case makes the final
 // return a constant 0 (edi const reg, cmp edx,edi in the guards: 60).
+// W11: per-case `return (int)ret;` + final `return 0` (with or without the count
+// guards) makes 0 a constant register (edi, `cmp edx,edi` guards: 60). Recommend park.
 WIP_FUNC(0x459C90)
 int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
 {

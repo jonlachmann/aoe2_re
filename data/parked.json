@@ -1816,5 +1816,50 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x59A0C0": {
+  "file": "Source/sim/C_vt62B308.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "original recomputes v2-1 every outer pass (no LICM)",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x456470": {
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "n's entry piece wrong register; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x459C90": {
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "ret's zero needs a split piece in ebp",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4575E0": {
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "zero-trip exit target block + load-order rotation",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x541A80": {
+  "file": "Source/sim/C_vt6286E8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "cross-jump survivor depends on a register pick",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }
