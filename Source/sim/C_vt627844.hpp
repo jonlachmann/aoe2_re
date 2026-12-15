@@ -17,7 +17,7 @@ class T5336C0Sprites;
 class T5336C0Check4175B0;
 class T5336C0Check4060A0;
 
-struct Spr627428;                 // defined in sim/C_vt627428.hpp (pointer-only here)
+struct Spr627428 { char pad_00[5]; unsigned char color_5; };
 
 class C_vt627844 : public C_vt61CE24 {
 public:

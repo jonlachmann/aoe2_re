@@ -1492,7 +1492,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_vt61CAB4.cpp"
+   "Source/app/C_vt61CAB4.cpp",
+   "Source/app/T4058C0Target.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -1822,6 +1823,7 @@
   "files": [
    "Source/app/C_vt61CAB4.cpp",
    "Source/app/S4060A0.hpp",
+   "Source/app/T4060A0.hpp",
    "data/autopilot/auto_4060a0.c"
   ],
   "ncalls_out": 0,
@@ -3019,7 +3021,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_vt61CE24.cpp"
+   "Source/app/C_vt61CE24.cpp",
+   "Source/app/T_407D50.hpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -8173,6 +8176,7 @@
   "module": "app",
   "state": "matched",
   "files": [
+   "Source/app/S4116E0_4116E0.hpp",
    "Source/app/free_app.cpp"
   ],
   "ncalls_out": 0,
@@ -11329,7 +11333,8 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/C_vt61DA40.cpp"
+   "Source/app/C_vt61DA40.cpp",
+   "Source/app/T_41A160.hpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -23028,7 +23033,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_4378D0.cpp"
+   "Source/game/C_cluster_4378D0.cpp",
+   "Source/game/C_cluster_4378D0.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -23656,7 +23662,8 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_438A00.cpp"
+   "Source/game/C_cluster_438A00.cpp",
+   "Source/game/S438C00.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -26054,6 +26061,7 @@
   "module": "game",
   "state": "matched",
   "files": [
+   "Source/game/S43F8C0.hpp",
    "Source/game/free_game.cpp"
   ],
   "ncalls_out": 0,
@@ -45530,6 +45538,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
+   "Source/ui/S488310.hpp",
    "Source/ui/free_ui.cpp",
    "data/autopilot/auto_488310.c"
   ],
@@ -51018,6 +51027,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
+   "Source/ui/T49AD80List.hpp",
    "Source/ui/free_ui.cpp"
   ],
   "ncalls_out": 0,
@@ -54108,7 +54118,8 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_TRIBE_Screen_Options.cpp"
+   "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "Source/ui/T4A57B0Scroll.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -54464,7 +54475,8 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4A6990.cpp"
+   "Source/ui/C_cluster_4A6990.cpp",
+   "Source/ui/S4A6930.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -55771,6 +55783,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
+   "Source/ui/C_cluster_4A9AE0.hpp",
    "Source/ui/C_pnl_pic.cpp"
   ],
   "ncalls_out": 0,
@@ -55836,6 +55849,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
+   "Source/ui/S4A9F20.hpp",
    "Source/ui/free_ui.cpp",
    "data/autopilot/auto_4a9f20.c"
   ],
@@ -66527,7 +66541,8 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4BF6B0.cpp"
+   "Source/ui/C_cluster_4BF6B0.cpp",
+   "Source/ui/RmMap_4C2790.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -81431,7 +81446,8 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_vt6258F8.cpp"
+   "Source/ui/C_vt6258F8.cpp",
+   "Source/ui/T4F9890.hpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -95626,7 +95642,8 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/sim/C_vt627094.cpp"
+   "Source/sim/C_vt627094.cpp",
+   "Source/sim/S52BC00.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -135437,7 +135454,8 @@
   "module": "unclassified",
   "state": "promoted",
   "files": [
-   "Source/sim/C_vt62A1AC.cpp"
+   "Source/sim/C_vt62A1AC.cpp",
+   "Source/sim/T586330Row.hpp"
   ],
   "ncalls_out": 3,
   "imports": []
@@ -136184,7 +136202,8 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/sim/C_vt62A0C0.cpp"
+   "Source/sim/C_vt62A0C0.cpp",
+   "Source/sim/S589AF0.hpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -142844,7 +142863,6 @@
   "state": "matched",
   "files": [
    "Source/sim/C_vt62B308.cpp",
-   "Source/sim/free_sim.cpp",
    "data/autopilot/auto_59a3b0.c"
   ],
   "ncalls_out": 0,

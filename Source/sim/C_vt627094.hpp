@@ -419,6 +419,7 @@ public:
     union {
         T627094Owner* field_0c;   // +0x0c owning player
         int field_0C;             //       (C_vt61CE24 spelling)
+        class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
     };
     T627094Target* field_10;      // +0x10 graphic
     int field_14;                 // +0x14 previous graphic
@@ -483,6 +484,7 @@ public:
     union {
         class T627094Del* field_6c; // +0x6c
         class T61CE24AI* field_6C;  //       unit AI (C_vt61CE24)
+        int field_6Ci;              //       raw store by the 0x627428 bodies (0x535EE0)
     };
     int field_70;                 // +0x70 sound id (-1 none)
     unsigned char field_74;       // +0x74

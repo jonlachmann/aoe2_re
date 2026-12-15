@@ -100,19 +100,7 @@ int __stdcall sub_5955E0(char* a1)
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
 #include "sim/C_vt62C1E0.hpp"
 
-class S59A3B0 {
-public:
-    int Wrap_59A3B0(int value);
-};
-
-MATCH_FUNC(0x59A3B0)
-int S59A3B0::Wrap_59A3B0(int value)
-{
-    value += 2;
-    if (value >= 4)
-        value -= 4;
-    return value;
-}
+// 0x59A3B0 (opposite direction) is C_vt62B308::M_59A3B0 in sim/C_vt62B308.cpp.
 
 
 #include "app/Tc4095A0.hpp"

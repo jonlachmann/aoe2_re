@@ -38,12 +38,7 @@ public:
 // Minimal view (authoritative layout: app/C_vt61CE24.hpp, where these are
 // virtual slots; Itanium mangling ignores virtual, and the calls below must
 // stay direct, so this TU keeps its own non-virtual declaration).
-class C_vt61CE24 {
-public:
-    int Get_48F970();
-    float Get_48E2D0();
-    void M_408650(int unused);
-};
+#include "app/C_vt61CE24.hpp"
 
 // Folded-body names used by other TUs (0x48F970 return +4, 0x408650 empty).
 #include "app/S48F970Get.hpp"
@@ -216,7 +211,7 @@ int T463260::Other_463260()
 #include "ui/C_cluster_47DA00.hpp"
 
 int C_cluster_49F630::Get_48F970()
-{ return ((C_vt61CE24*)this)->Get_48F970(); }
+{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
 
 int C_cluster_49F630::Get_47D9F0()
 { return ((S47D9F0*)this)->Get_47D9F0(); }
@@ -228,10 +223,10 @@ int T4A5C10Panels::M_49FE60()
 { ((C_cluster_49F630*)this)->M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
-{ return ((C_vt61CE24*)this)->Get_48F970(); }
+{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
 
 void S408650Nop::M_408650(int a1)
-{ ((C_vt61CE24*)this)->M_408650(a1); }
+{ ((C_vt61CE24*)this)->C_vt61CE24::M_408650(a1); }
 
 void T4A0C10::Other_4A0C10(int a1)
 { ((S4A0C10*)this)->M_4A0C10(a1); }
@@ -258,7 +253,7 @@ void T4B9D70::Other_4B9D70()
 { ((S4B9D70*)this)->M_4B9D70(); }
 
 int T48F970::Other_48F970()
-{ return ((C_vt61CE24*)this)->Get_48F970(); }
+{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
 
 int T4364F0::Other_4364F0(int a1, int a2)
 { return ((C_TRIBE_Screen_Options*)this)->M_4364F0(a1, a2); }
@@ -288,7 +283,7 @@ unsigned char T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
 
 float C_vt627428::Sub_48E2D0()
-{ return ((C_vt61CE24*)this)->Get_48E2D0(); }
+{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)
 { return ((S4BD400*)this)->M_4BD400(a1); }

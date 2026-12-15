@@ -61,17 +61,11 @@ int C_vt6295D8::Save_54FE70(int file)
 // the 600-int table at +0x5C4 and the two words after it.
 #ifndef MATCHED_NATIVE
 extern int __cdecl sub_4BE980(int file, void* buf, int len);
-// B54FDB0 stands in for the build-AI module load ctor 0x40A5E0 (app/C_vt61D328.hpp:
-// T_40A5E0, being folded onto C_vt61D328 by the app structure pass). Once that
-// settles, derive from the real class (sizeof must stay 0x5C0) and drop this view.
-class B54FDB0 {
-public:
-    B54FDB0(int a1, int file);    // 0x40A5E0
-    ~B54FDB0();
-    virtual void V0();
-    char pad_04[0x5c0 - 4];
-};
-class C_vt6295D8_54FDB0 : public B54FDB0 {
+// Base: the build-AI module load ctor 0x40A5E0 (T_40A5E0, app/C_vt61D328.hpp,
+// sizeof 0x5C0). T_40A5E0 is not polymorphic, so the derived vptr is stored
+// explicitly as the first statement.
+#include "app/C_vt61D328.hpp"
+class C_vt6295D8_54FDB0 : public T_40A5E0 {
 public:
     int f5c0;                     // +0x5C0
     int tbl_5c4[0x258];           // +0x5C4
@@ -81,8 +75,9 @@ public:
 };
 MATCH_FUNC(0x54FDB0)
 C_vt6295D8_54FDB0::C_vt6295D8_54FDB0(int a1, int file)
-    : B54FDB0(a1, file)
+    : T_40A5E0(a1, file)
 {
+    vtbl_00 = (void*)0x6295d8;
     f5c0 = 0;
     for (int i = 0; i < 0x258; i++)
         sub_4BE980(file, &tbl_5c4[i], 4);

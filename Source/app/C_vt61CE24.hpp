@@ -531,7 +531,10 @@ public:
     int field_128;                // +0x128 (version >= 10.06)
     char byte_12c;                // +0x12C
     char pad_12d[0x130 - 0x12d];
-    T4058C0Target* field_130;     // +0x130
+    union {
+        T4058C0Target* field_130; // +0x130 action list
+        class Acts531120* acts_130; //     (C_vt627428 bodies' typed view)
+    };
     char byte_134;                // +0x134
 
     void Hook_526CA0();           // unresolved callee at 0x526CA0

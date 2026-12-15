@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "sim/C_vt627844.hpp"
 
 struct S531B00Node {
     char pad_00[4];
@@ -20,83 +21,12 @@ public:
     short field_1fa;             // +0x1FA
 };
 
-struct Spr627428 { char pad_00[5]; unsigned char color_5; };
-
 class C_vt61CE24;
 class S534940Target;
 
-class C_vt627428 {
+class C_vt627428 : public C_vt627844 {
 public:
-    char pad_00[4];
-    int field_04;                 // +0x04
-    void* field_08;               // +0x08, generic subobject pointer
-    class Owner531120* owner_0C;  // +0x0C, owning player
-    void* field_10;               // +0x10 target object
-    char pad_14[0x18 - 0x14];
-    void* field_18;               // +0x18 sprite/animation object
-    int field_1c;                  // +0x1C footprint active
-    C_vt627428* field_20;         // +0x20 garrison building
-    void* field_24;               // +0x24, generic subobject pointer
-    char pad_28[0x30 - 0x28];
-    float hp_30;                  // +0x30
-    char field_34;                // +0x34
-    unsigned char field_35;       // +0x35
-    unsigned char field_36;       // +0x36 flags
-    char pad_37;
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float field_40;               // +0x40
-    float field_44;               // +0x44
-    char field_48;                // +0x48
-    unsigned char field_49;       // +0x49
-    unsigned char field_4A;       // +0x4A
-    char field_4B;                // +0x4B
-    short field_4C;               // +0x4C
-    char field_4E;                // +0x4E
-    char pad_4F[0x58 - 0x4F];
-    int field_58;                 // +0x58
-    char pad_5C[0x68 - 0x5C];
-    unsigned char field_68;       // +0x68 (0x52F8A0)
-    char pad_69[0x6C - 0x69];
-    int field_6C;                 // +0x6C
-    char pad_70[0xb8 - 0x70];
-    float field_b8;               // +0xB8 heading angle (0x434FB0)
-    char pad_bc[0x114 - 0xbc];
-    int field_114;                // +0x114 resource-lookup result
-    char pad_118[0x130 - 0x118];
-    class Acts531120* acts_130;   // +0x130
-    char pad_134[0x138 - 0x134];
-    struct Spr627428* field_138[9]; // +0x138 attached sprites
-    char pad_15c[0x160 - 0x15c];
-    char field_160;               // +0x160
-    char field_161;               // +0x161
-    char pad_162[0x164 - 0x162];
-    int field_164;                // +0x164 (0x434FB0)
-    float field_168;              // +0x168
-    char field_16C;               // +0x16C
-    char pad_16D[3];
-    float field_170;              // +0x170
-    float field_174;              // +0x174
-    float field_178;              // +0x178
-    short field_17C;              // +0x17C
-    char pad_17E[2];
-    int field_180;                // +0x180
-    char field_184;               // +0x184
-    char pad_185[3];
-    int field_188;                // +0x188
-    float field_18C;              // +0x18C
-    float field_190;              // +0x190
-    char field_194;               // +0x194
-    char field_195;               // +0x195
-    char pad_196[2];
-    int field_198;                // +0x198
-    char field_19C;               // +0x19C
-    char field_19D;               // +0x19D
-    char pad_19E[2];
-    int field_1A0;                // +0x1A0
-    char field_1A4;               // +0x1A4
-    char pad_1A5[3];
-    int field_1A8;                // +0x1A8
+    // +0x00..+0x1AB: C_vt627844 and its bases.
     char pad_1AC[0x1B4 - 0x1AC];
     char field_1B4;               // +0x1B4 (0x52F300)
     char pad_1B5[0x1B8 - 0x1B5];
