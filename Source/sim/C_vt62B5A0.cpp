@@ -2670,6 +2670,8 @@ char C_vt62B5A0::Cmd_59F750(unsigned char a)
 // struct view, masters_74[id] re-index, permute.py (no gain).
 // W7-8: a TU-local view (char / unsigned char type_04) for either test does
 // not stop the CSE.
+// W8-5: an inline IsObj(m) helper for the first test and a one-case switch
+// for the 0x50 test: still CSE'd. Park candidate.
 WIP_FUNC(0x59F7F0)
 char C_vt62B5A0::CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6)
 {
@@ -3553,8 +3555,12 @@ void C_vt62B5A0::M_5A1CF0(int a1, int a2)
     }
 }
 
-WIP_FUNC(0x5A1D30)
-// 0x5A1D30 — WIP: ours 800 vs original 609; the original orders the guard chain inline and tail-merges a shared common block at 0x10b (reached by several je, passing esi=a3 to V_40) before the switch at 0x13d, while ours keeps an outer if(a3<=0x201) and constant-folds push 0x201; tried outer-if restructure + removing cached view/sink locals.
+// 0x5A1D30 — AI notification a3 about object a1: unless a3 is one of the
+// always-forwarded codes, the object must exist and be active. Then one switch
+// (VC6 lowers it to the original's compare tree + 0x202..0x20D table): shared
+// V_40 forward, 0x1F9 disband, 0x202 spot/detask (inner switch on a4), 0x207
+// scatter, 0x209/0x20A adds, 0x20D the +0x1658 setup. Cases in body order.
+MATCH_FUNC(0x5A1D30)
 void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     TB5Obj* o = world_8c->Get_5EA420(a1);
@@ -3564,56 +3570,39 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         if (!o || !o->Act_52BDA0())
             return;
     }
-    if (a3 <= 0x201) {
-        if (a3 == 0x201) {
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+    switch (a3) {
+    case 0x1f9: {
+        if (a4 != 0x25d)
             return;
-        }
-        if (a3 > 0x75) {
-            if (a3 == 0x88) {
-                ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
-                return;
-            }
-            if (a3 != 0x1f9)
-                return;
-            if (a4 != 0x25d)
-                return;
-            S5A1D30Res* r = (S5A1D30Res*)((TB5View40E4*)((char*)view_1068 + 0x40E4))->FindGroup_5800B0(a1);
-            if (!r || r->f48 != 0x69)
-                return;
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Disband_57FCD0(r->f40);
+        S5A1D30Res* r = (S5A1D30Res*)((TB5View40E4*)((char*)view_1068 + 0x40E4))->FindGroup_5800B0(a1);
+        if (!r || r->f48 != 0x69)
             return;
-        }
-        else if (a3 >= 0x72) {
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
-            return;
-        }
-        else if (a3 == 0x68) {
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
-            return;
-        }
-        else if (a3 <= 0x6b) {
-            return;
-        }
-        else if (a3 <= 0x6e) {
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
-            return;
-        }
+        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Disband_57FCD0(r->f40);
         return;
     }
-    switch (a3 - 0x202) {
-    case 0:
-        if (a4 == 0x25d || a4 == 0x26f) {
+    case 0x68:
+    case 0x6c:
+    case 0x6d:
+    case 0x6e:
+    case 0x72:
+    case 0x73:
+    case 0x74:
+    case 0x75:
+    case 0x88:
+    case 0x201:
+        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+        return;
+    case 0x202:
+        switch (a4) {
+        case 0x25d:
+        case 0x26f:
             if (view_1068->obj_1658.Spot_55E710(a1, o->x_38, o->y_3c, &a5, &a4) == 1)
                 ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Mark_57D3D0(a1, a5, a4);
             else
                 ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Detask_579600(a1);
         }
         return;
-    case 5:
-        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->ScatterFrom_583E60(a1);
-        return;
-    case 7: {
+    case 0x209: {
         TB5Obj* r = world_8c->Get_5EA420(a4);
         if (!r)
             return;
@@ -3621,11 +3610,14 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         ((TB5View1348*)((char*)view_1068 + 0x1348))->Add_40CD50(id, 0, 0xa);
         return;
     }
-    case 8:
+    case 0x20a:
         view_1068->Add_56BDF0(a1, a4, a5);
         return;
-    case 0xb:
+    case 0x20d:
         view_1068->obj_1658.M_5603C0(a4);
+        return;
+    case 0x207:
+        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->ScatterFrom_583E60(a1);
         return;
     default:
         return;
@@ -4777,20 +4769,20 @@ void C_vt62B5A0::M_5A3E00()
 // local, an inline accessor, nested ifs, permute.py.
 // W7-8: CSE of c->proto_08 (no p local), an inline Class() accessor on a
 // TU-local proto view, named f_18c/f_190 locals in both orders: no change.
+// W8-5: ralog: the proto load is a global eax temp; the original adds a local
+// copy (rr pick ecx). No change from p used twice, p at function scope, an
+// int-typed reload, one && condition. Park candidate.
 WIP_FUNC(0x5A3E70)
 void C_vt62B5A0::Unload_5A3E70(TB5Obj* o)
 {
     if (o && o->proto_08->type_04 == 0x50 && o->kids_24) {
         for (int i = o->kids_24->count_04 - 1; i >= 0; i--) {
             TB5Obj* c = o->kids_24->items_00[i];
-            if (c->proto_08->type_04 == 0x46 && c) {
-                TB5Proto* p = c->proto_08;
-                if (p->class_16 == 4) {
-                    if (!o->M_530460(c, c->f_18c, c->f_190))
-                        return;
-                    c->b_184 = 1;
-                    c->Resume_538200();
-                }
+            if (c->proto_08->type_04 == 0x46 && c && c->proto_08->class_16 == 4) {
+                if (!o->M_530460(c, c->f_18c, c->f_190))
+                    return;
+                c->b_184 = 1;
+                c->Resume_538200();
             }
         }
     }
@@ -5079,20 +5071,20 @@ int C_vt62B5A0::M_5A4D90(int id, int* out, int a, int b)
 
 // 0x5A4E00 — resource id's market price as a percentage: plain, or with the
 // +0x138 commission added (a = 1, at least 25) or taken off (a = 2).
-// WIP: case 2 keeps v live (fsubr st(1) + fstp st(0) vs fsubp st(1)) and the
-// `a` load is scheduled before the fld; tried float/double v, if-chain,
-// per-case r * 100, switch orders, a fee temp (fixed case 1's factoring).
-WIP_FUNC(0x5A4E00)
+// Case 2 assigns v and breaks to the shared return (a direct return kept v live
+// on x87); `(r * 100.0f)` parenthesised schedules the fld before the `a` load.
+MATCH_FUNC(0x5A4E00)
 int C_vt62B5A0::Count_5A4E00(int id, unsigned char a)
 {
     float r = 0;
     world_8c->GetRate_5CE1C0(id, &r);
-    double v = r * 100.0f;
+    double v = (r * 100.0f);
     float fee;
     switch (a) {
     case 2:
         fee = attr_a8[78] * v;
-        return (int)(v - fee + 0.5);
+        v = v - fee + 0.5;
+        break;
     case 1:
         fee = attr_a8[78] * v;
         v = v + fee + 0.5;

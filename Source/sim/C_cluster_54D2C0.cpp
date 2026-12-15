@@ -30,19 +30,22 @@ extern T54D820World* g_7409F4;
 typedef void (__cdecl* T54D2C0Fn)(int player, int a);
 // 0x54D2C0 — two-argument twin of 0x54D820 below: fn(player, a) for the
 // first (-101..-111) or every (-201..-205) matching player.
-// WIP: same loop-layout diff as 0x54D820 (1376 vs 1199 bytes): two-test
-// first-match loops end `jge <exit>; jmp top` in the original.
-WIP_FUNC(0x54D2C0)
+// Two-test first-match loops carry an explicit latch (`if (++i >= n) break;`),
+// which gives the original's `jge <exit>; jmp top` tails (as 0x54D820).
+MATCH_FUNC(0x54D2C0)
 void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
 {
     int i;
     switch (group) {
     case -101:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -102:
         for (i = 1; i < g_7409F4->count_48; i++)
@@ -52,26 +55,35 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
             }
         break;
     case -103:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409EC->id_9c != i && g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -104:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -105:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -106:
         for (i = 1; i < g_7409F4->count_48; i++)
@@ -88,26 +100,35 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
             }
         break;
     case -108:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409EC->id_9c != i && !g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -109:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -110:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -111:
         for (i = 1; i < g_7409F4->count_48; i++)
@@ -145,23 +166,24 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
 }
 
 typedef void (__cdecl* T54D820Fn)(int player, int a, int b);
-// WIP: only loop layout differs (1472 vs 1295 bytes): the original's
-// first-match loops with two tests (-101, -103..-105, -108..-110) end
-// `jge <shared exit>; jmp top`, ours `jl top` + a duplicated epilogue
-// (single-test loops duplicate in both). Case order, found-block merging and
-// registers match. Tried nested ifs, continue guards, return vs break, a
-// preceding function in the TU: no change. Bucket LAYOUT.
-WIP_FUNC(0x54D820)
+// The first-match loops with two or more tests (-101, -103..-105, -108..-110)
+// end `jge <shared exit>; jmp top` in the original: written with an explicit
+// latch `if (++i >= n) break;` at the end of the body (single-test loops keep
+// the plain for and its `jl top` + duplicated epilogue).
+MATCH_FUNC(0x54D820)
 void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
 {
     int i;
     switch (group) {
     case -101:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -102:
         for (i = 1; i < g_7409F4->count_48; i++)
@@ -171,26 +193,35 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
             }
         break;
     case -103:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409EC->id_9c != i && g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -104:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -105:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -106:
         for (i = 1; i < g_7409F4->count_48; i++)
@@ -207,26 +238,35 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
             }
         break;
     case -108:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (g_7409EC->id_9c != i && !g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -109:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -110:
-        for (i = 1; i < g_7409F4->count_48; i++)
+        for (i = 1; i < g_7409F4->count_48; ) {
             if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a, b);
                 return;
             }
+            if (++i >= g_7409F4->count_48)
+                break;
+        }
         break;
     case -111:
         for (i = 1; i < g_7409F4->count_48; i++)

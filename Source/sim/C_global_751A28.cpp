@@ -158,6 +158,10 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
 // and reloads it for the class-0x1B check; ours keeps it in st0 (tried split
 // if/goto forms, literal 100.0f, !(tot <)). W5-11: the `tot +=` chain fixed
 // the z,x,flag,y summation order (one expression was reassociated).
+// W8 ralog: (1) is the colour order: t (prio 62) takes eax before the
+// cross-block type_08 temp (prio 32, gets ecx); the original has them swapped.
+// Tried a struct-array view (folds the byte compare, 73), a named type local,
+// nested class/tot ifs: no change.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"

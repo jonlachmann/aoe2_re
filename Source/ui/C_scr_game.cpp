@@ -3132,7 +3132,8 @@ void C_scr_game::SetPlayer_4DF230(int unused, int id)
 // to edi (`mov edi,eax`); ours loads edi directly. Tried: assignment in the
 // condition, testing the field, reusing `changed`, goto, function-scope local,
 // if/else vs early return, a separate `sel` copy, an inline getter
-// (w6); permute.py --climb 6: no change.
+// (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
+// in the condition, `changed` reused as the pointer (second def): no change.
 extern int g_740680;
 WIP_FUNC(0x4DF6B0)
 void C_scr_game::TrackSelected_4DF6B0()
@@ -3981,18 +3982,18 @@ void C_scr_game::M_4E1060()
 
 // 0x4E6680 — kind-3 arm: like 0x4E68A0 for list kind 0x76: buttons for each
 // record with an id in 0..0xE5 whose type is 2 or (player +0xA8 +0x148 > 0).
-// WIP: same plateau as 0x4E68A0: the original keeps &f1224 in ebx (re-reading
-// [ebx] each pass), &count in ebp then the record offset in ebp, the id and the
-// short button index in one stack slot, and the player spilled; ours folds
-// &f1224 to [edi+0x1224] and keeps the id in ebp. Tried: pointer-local order,
-// no pointer locals (f1224[i]) - 113-115 diff lines either way.
+// Fixed W8: the cost label gets the record (not the object) and the final
+// 0xD button is set when +0x148 is NOT > 0 (`test ah,0x41; je skip`). The
+// dead pad moves plist's C2 symbol id so `&(*plist)[i]` adds base + offset
+// (docs/matching.md "SIB base/index order").
 struct SGAttr_4E6680 { char pad[0x148]; float f148; };
-WIP_FUNC(0x4E6680)
+MATCH_FUNC(0x4E6680)
 void C_scr_game::M_4E6680()
 {
     f17c4 = 3;
     SGPlayer* player = (SGPlayer*)g_6645c4->CurrentPlayer_41F840();
     int id;
+    int pad0_4E6680 = 0;          // dead: shifts plist's C2 symbol id (SIB/add order)
     SRec1224** plist = &f1224;
     short* pcnt = &count_122c;
     int limit;
@@ -4004,9 +4005,10 @@ void C_scr_game::M_4E6680()
     if (limit > 4)
         limit = 2;
     ResetButtons_4DF9A0();
+    i = 0;
     if (*pcnt > 0)
     {
-        for (i = 0; i < count_122c; i++)
+        for (; i < count_122c; i++)
         {
             SEntry68A0* obj = ((SEntry68A0**)player->objs_74)[(*plist)[i].idx_4];
             id = obj->id_182;
@@ -4017,16 +4019,18 @@ void C_scr_game::M_4E6680()
             if (obj->type_97 != 2 && !(((SGAttr_4E6680*)player->attr_a8)->f148 > 0.0f))
                 continue;
             g_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
-            M_4DFA70(row, obj, 0x13, obj->f_e);
+            M_4DFA70(row, &(*plist)[i], 0x13, obj->f_e);
             short sel = SlotIndex_4DFC90(id);
             short h = (*plist)[i].f6 + obj->f1c2;
             SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
                      obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, 0);
-            ((C_tpnl_btn*)btn_1074[sel])->overrideId1_140 = 0x13;
-            ((C_tpnl_btn*)btn_1074[sel])->overrideId2_144 = (*plist)[i].idx_4;
+            int v = (*plist)[i].idx_4;
+            C_tpnl_btn* b = (C_tpnl_btn*)btn_1074[sel];
+            b->overrideId1_140 = 0x13;
+            b->overrideId2_144 = v;
         }
     }
-    if (((SGAttr_4E6680*)player->attr_a8)->f148 > 0.0f)
+    if (!(((SGAttr_4E6680*)player->attr_a8)->f148 > 0.0f))
         SetupButton_4DFF50(f101c, 0xd, 0x20, 0xc, 0, 0x1330, -1, 0, 0, 0, 0, 0);
     SetupButton_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
     ShowButtons_4DFA20();
@@ -4036,14 +4040,10 @@ void C_scr_game::M_4E6680()
 // command buttons, then walk each record that maps to a selectable object
 // (id in 0..0xE5, type 0xA) and configure its button row. The original re-reads
 // f1224, count_122c and the button table through their addresses each pass.
-// WIP: ours 496 vs original 489. Original frame 0x410 keeps a 4-byte id slot
-// at -0x410 and saves ebp; it holds &f1224 in ebx and &count_122c in ebp and
-// re-reads f1224 through [ebx] each pass, while ours keeps &count in ebx, puts
-// &f1224 in scratch eax and re-reads [edi+0x1224] directly. Push/arg scheduling
-// past the slot09 call also differs. Tried: direct f1224[i] indexing, address
-// pointer locals plist/pcnt, function-scope locals + hoisted id, row/buf as two
-// 0x200 buffers (frame now matches), field-offset fixes.
-WIP_FUNC(0x4E68A0)
+// The cost label (0x4DFA70) gets the record, not the object (fixed W8); `i`
+// is zeroed before the count test, and the button pointer and record id are
+// read into locals (id first) before the two override stores.
+MATCH_FUNC(0x4E68A0)
 void C_scr_game::M_4E68A0()
 {
     f17c4 = 4;
@@ -4060,9 +4060,10 @@ void C_scr_game::M_4E68A0()
     if (limit > 4)
         limit = 2;
     ResetButtons_4DF9A0();
+    i = 0;
     if (*pcnt > 0)
     {
-        for (i = 0; i < count_122c; i++)
+        for (; i < count_122c; i++)
         {
             SEntry68A0* obj = ((SEntry68A0**)player->objs_74)[(*plist)[i].idx_4];
             id = obj->id_182;
@@ -4073,13 +4074,15 @@ void C_scr_game::M_4E68A0()
             if (obj->type_97 != 0xa)
                 continue;
             g_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
-            M_4DFA70(row, obj, 0x13, obj->f_e);
-            int sel = SlotIndex_4DFC90(id);
+            M_4DFA70(row, &(*plist)[i], 0x13, obj->f_e);
+            short sel = SlotIndex_4DFC90(id);
             short h = (*plist)[i].f6 + obj->f1c2;
             SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
                      obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, 0);
-            ((C_tpnl_btn*)btn_1074[sel])->overrideId1_140 = 0x13;
-            ((C_tpnl_btn*)btn_1074[sel])->overrideId2_144 = (*plist)[i].idx_4;
+            int v = (*plist)[i].idx_4;
+            C_tpnl_btn* b = (C_tpnl_btn*)btn_1074[sel];
+            b->overrideId1_140 = 0x13;
+            b->overrideId2_144 = v;
         }
     }
     SetupButton_4DFF50(f101c, 0xd, 0x20, 0xc, 0, 0x1330, -1, 0, 0, 0, 0, 0);
@@ -4408,6 +4411,9 @@ static inline int IsMilitary_4E7930(SGUnit_4E7A80* u)
 // selection (else after +0x17F0): select it and centre the view.
 // WIP: register swap only: the original holds the selection in ecx and the
 // class in eax (ours eax/ecx). Tried inline class test, static inline helper.
+// W8 ralog: s (prio 3) carries an own eax-1 hint from `[eax+0x1A4]`, so the
+// class t (prio 50, coloured first) avoids eax; every later rr pick rotates.
+// Also tried an inline type accessor (short return): no change.
 WIP_FUNC(0x4E7930)
 void C_scr_game::NextIdleMilitary_4E7930()
 {
@@ -4435,6 +4441,8 @@ void C_scr_game::NextIdleMilitary_4E7930()
 // history table records attached owners already visited).
 // WIP: register swap only: the original has this in ebx and idx in edi (ours
 // this edi, idx ebx). Tried: late idx init, permute (8 rounds, no gain).
+// w8 ralog: this prio 15 vs idx prio 13 (both w=20); HistoryReset(idx) in the
+// wrap (copy-propagated to 0): no change.
 class SGGame_4E7A80 { public: void* GetObject_5EA420(int id); };
 WIP_FUNC(0x4E7A80)
 SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
@@ -4536,6 +4544,10 @@ void C_scr_game::HistoryReset_4E7C60(int mode)
 // WIP: ours 384 vs 401: the original registers the byte constant 2 in bl
 // (`cmp [esi+0x48],bl`), spills count/objs to an 8-byte frame and the loop
 // counter into the dead id slot; this/idx in ebp/edi. Tried: inline helper.
+// W8 ralog: the root is id (prio 6) taking edi (orig: ebx) because idx
+// (prio -82, live through the 22-block type chain) colours after it; then
+// idx gets ebp, this ebx and #2 (w=1) loses ebx. Same idx-vs-this/id order
+// problem as 0x4E7A80. Tried `++idx == n`, id reused as the 2nd loop counter.
 WIP_FUNC(0x4E7CA0)
 SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
 {
@@ -5001,6 +5013,11 @@ extern unsigned char g_6645D8;
 // w2: inline DrawAt(shape, area) helper, area/shape locals, casts, `== 0`
 // else-arm Lock test, merged && Lock condition: no change or worse.
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// w8: really a round-robin pick: ralog -l shows the draw3 area pick at
+// cursor 1 (ecx); the original needs cursor 0 (eax), i.e. one rr pick fewer
+// (or two more) before it. Tried: draw4 arm first (IL follows layout), else
+// instead of return, slot_10 arg as local/ternary/flipped, shape local for
+// the test, field-wise clip restore (104): no change.
 WIP_FUNC(0x4E1AC0)
 void C_scr_game::Draw_4E1AC0()
 {
@@ -6105,17 +6122,13 @@ class SGPly_4E3D00 {
 public:
     char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
 };
-// WIP: only the stack frame differs: the original keeps `need` at frame+0 (low
-// half) with the first (float)n temp packed on top of it and fild issued after
-// `push 1`; ours puts need at frame+2 and both temps at frame+4. Tried decl
-// order, int need, nested if, (float)(int)n, float local, 0<n, permute (5x40)
-// and the pragma sweep: no change.
-WIP_FUNC(0x4E3D00)
+// `need` block-scoped inside `if (n > 0)`: its slot then starts at the first
+// call, so the first (float)n temp packs on top of it like the original.
+MATCH_FUNC(0x4E3D00)
 void C_scr_game::M_4E3D00(int id, short n)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x200];
-    short need;
     if (g_6645c4->Hook_41F660(0) != 0)
         return;
     if (pnl_1070->Get_5A7940() == 3)
@@ -6132,7 +6145,9 @@ void C_scr_game::M_4E3D00(int id, short n)
     }
     if (q + n > 15)
         n = 15 - q;
-    if (n > 0 && !((SGPly_4E3D00*)g_6645c4->CurrentPlayer_41F840())->CanAfford_59F7F0(id, &need, (float)n, 1, 0, 0)) {
+    if (n > 0) {
+        short need;
+        if (!((SGPly_4E3D00*)g_6645c4->CurrentPlayer_41F840())->CanAfford_59F7F0(id, &need, (float)n, 1, 0, 0)) {
         int ok = 0;
         while (n > 1) {
             n--;
@@ -6149,6 +6164,7 @@ void C_scr_game::M_4E3D00(int id, short n)
         pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
         if (!ok)
             return;
+        }
     }
     C_vt62C1E0* g = g_6645c4;
     g->field_424 = (short)id;
@@ -6958,18 +6974,17 @@ void C_scr_game::M_4E5E40(int cmd, int arg)
 
 // 0x4E5F60 — selection slot +0xB8, reselect its +0x78; unless a: select the
 // first group table entry with a nonzero +0x37 id, then 0x4E2C00.
-// WIP: one register: the original loads the selection for the +0x78 arg into
-// eax (and schedules `mov ecx,g` before the +0x78 load), ours uses ecx. Tried:
-// direct nested arg (evaluates this first), sel pointer local, int-cast field,
-// player local, permute (8 rounds, no gain).
-WIP_FUNC(0x4E5F60)
+// The `s` local for the -1 test makes that load a copy-hint pick, so the
+// round-robin gives the +0x78 arg's selection eax like the original.
+MATCH_FUNC(0x4E5F60)
 void C_scr_game::M_4E5F60(int a)
 {
     if (g_6645c4->Hook_41F660(0) == 0) {
         int id;
         if (g_6645c4->CurrentPlayer_41F840()->field_1a4) {
             ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->V_B8();
-            if (((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->f78 != -1) {
+            SGSel_4E5E40* s = ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
+            if (s->f78 != -1) {
                 int f = ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->f78;
                 ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->V_F8(f);
             }

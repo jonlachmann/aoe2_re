@@ -271,41 +271,28 @@ char C_vt623920::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
 // map objects; each +0x74 table is indexed by pi, and the resulting entry's
 // +0x6E short terrain selects the +0x60 float-table array.
 //
-// WIP (288 vs 290). Fixed a logic bug: the colour is written only when the
-// terrain entry is > the 0.0f constant (`test ah,0x41`), not when != it.
-// permute (132 -> 42 lines) found the definition order below. Left: the
-// player search keeps n in esi, i in eax and the cursor on the stack, and
-// the found arm re-indexes field_4c[i]; ours keeps i on the stack and the
-// cursor in edi (also farr/x1 swap arg-slot homes). Tried field_4c[i] in
-// the found arm, index-only loops, a separate i<n test after the loop.
-// W5-06: the found arm re-indexing `m->field_4c[i]` without the `if (n > 0)`
-// wrapper (79) and an all-indexed loop (134) are worse than this body (43).
-WIP_FUNC(0x4C3FD0)
+// The colour is written only when the terrain entry is > the 0.0f constant
+// (`test ah,0x41`). The player search indexes players_4c[i] directly (VC6
+// strength-reduces the test into a stack cursor; the found arm re-indexes);
+// `farr = 0` right before the loop shares the zero register with i; the
+// definition order x0, y0, y1, m, x1 (brute force) fixes the arg-slot homes.
+struct PlyQ_4C3FD0 { char pad_00[0x74]; int* tab_74; };
+MATCH_FUNC(0x4C3FD0)
 void C_vt623920::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
 {
-    int y0 = y - r;
-    S4C3Map* m = map_38;
-    int y1 = y + r;
     int x0 = x - r;
-    float* farr = 0;
+    int y0 = y - r;
+    int y1 = y + r;
+    S4C3Map* m = map_38;
     int x1 = r + x;
     int n = m->player_count_48;
-    if (n > 0)
+    float* farr = 0;
+    for (int i = 0; i < n; i++)
     {
-        int* slots = (int*)m->players_4c;
-        for (int i = 0; i < n; i++, slots++)
+        if (((PlyQ_4C3FD0**)m->players_4c)[i]->tab_74[pi] != 0)
         {
-            int obj = *slots;
-            int* q = *(int**)(obj + 0x74);
-            if (q[pi] != 0)
-            {
-                int obj2 = *slots;
-                int* q2 = *(int**)(obj2 + 0x74);
-                int ent = q2[pi];
-                short terr = *(short*)(ent + 0x6e);
-                farr = (float*)((int*)m->terrain_tables_60)[terr];
-                break;
-            }
+            farr = (float*)((int*)m->terrain_tables_60)[*(short*)(((PlyQ_4C3FD0**)m->players_4c)[i]->tab_74[pi] + 0x6e)];
+            break;
         }
     }
     if (x0 < 0)

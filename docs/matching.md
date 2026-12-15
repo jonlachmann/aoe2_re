@@ -1100,3 +1100,20 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   exit, that field is the return value (0x438730). `mov eax,[esp+X]` before `add esp,0xc` refers to
   a slot 0xc lower than after the pop: 0x4AB2C0 tested the wrong variable. Check element width
   (`mov cx,[eax+ecx*4]` = 4-byte entries, low short; 0x4AB660).
+- First-match loop with 2+ tests ending `jge exit; jmp top`: explicit latch
+  `for (i = 1; i < n; ) { if (a && b) {...; return;} if (++i >= n) break; }` (0x54D820, 0x54D2C0).
+- A compare tree with range checks (`cmp 0x201; jg table; je; cmp 0x75; jg ...`) is one `switch`;
+  `mov eax,a4; sub eax,K1; je; sub eax,K2; jne` is an inner switch (0x5A1D30, 800 -> 609 bytes).
+- Constants used twice each go to registers when their live ranges overlap: write the stores in field
+  order (0x5C85D0). `lea eax,[esi+off]` + `[eax]` stores sinking into the epilogue come from a plain
+  byte-fill loop placed last, not memset (memset keeps an alias edge; 0x5C8FF0).
+- A switch arm `return (int)(...)` keeps the x87 value live (`fsubr` + `fstp st0`); assign and break
+  to the shared return (0x5A4E00).
+- Early fails as one `if (a || b || ...) return 0;` put the fail block at the end with the `return 1`
+  blocks inline; a `goto fail` chain merges them instead. Re-reading a field in a join test stops
+  jump-threading past it (0x59A9B0).
+- Separate close sequences at each exit give the original's duplicated join block (VC6 cross-jumps
+  them from the compare on; 0x44EF90). A block-scoped address-taken local lets an earlier temp share
+  its slot (0x4E3D00).
+- Check callee argument semantics in "logic complete" WIPs: 0x4E68A0/0x4E6680 passed the object where
+  the original passes the record (`&(*plist)[i]`); fixing it removed 60-80 diff lines each.

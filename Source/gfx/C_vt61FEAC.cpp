@@ -98,9 +98,9 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 // allies by 0x44ED50; command mode: 0x429930 in 0x4217C0 mode, else the
 // debug sink), then both Enter and Esc (code 1) keep the edit state in
 // 0x66BDAC, unpause (0x41F730) and close the dialog.
-// WIP: the original keeps esi/edi pushed through the whole send path (pop after
-// the 0x4217B0 call, buf pushed via lea esi) so the empty-text path keeps its own
-// 0x4B4550/0x4217B0 copy; ours pops right after the strcpy and merges them.
+// Each exit carries its own copy of the close sequence (VC6 cross-jumps them
+// from the compare on, after the send arm's esi/edi pops), and the player id
+// comes through an inline world getter so &buf takes esi like the original.
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "game/C_global_66451C.hpp"
@@ -109,46 +109,43 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 extern int g_66BDAC;
 extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
 typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
-static inline void Send44EF90(C_vt61FEAC* d)
-{
-    char buf[68];
-    strcpy(buf, d->edit_800->GetText_4B32E0());
-    if (!d->mode_808) {
-        if (!g_6645c4->slot_023(g_6645c4->world_41C->curr_player_94, buf)) {
-            if (g_6645c4->Get9AA_4217C0())
-                d->Send_44ED50(buf);
-            else
-                d->Send_44ED50(buf);
-        }
-    } else if (g_6645c4->Get9AA_4217C0()) {
-        g_664520->SendChat_429930(buf);
-    } else {
-        ((Fn44EF90Log)sub_4378C0)(g_6645c4->field_1CC, "%s", buf);
-    }
-}
-WIP_FUNC(0x44EF90)
+static inline C_vt62D238* W44EF90() { return g_6645c4->world_41C; }
+MATCH_FUNC(0x44EF90)
 int C_vt61FEAC::Notify_44EF90(C_vt621F6C* who, int code, int a3, int a4)
 {
+#define CLOSE44EF90() \
+            g_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \
+            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C) \
+                g_6645c4->Hook_41F730(0, 0); \
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0); \
+            g_66EA48.DestroyPanel_49F960("Send Quick Message Dialog"); \
+            return 1;
     if (who && who == edit_800) {
         if (code == 0) {
-            if (edit_800->GetText_4B32E0() && *edit_800->GetText_4B32E0())
-                Send44EF90(this);
-            g_66BDAC = edit_800->GetImeOpenStatus_4B4550();
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Send Quick Message Dialog");
-            return 1;
+            if (edit_800->GetText_4B32E0() && *edit_800->GetText_4B32E0()) {
+                char buf[68];
+                strcpy(buf, edit_800->GetText_4B32E0());
+                if (!mode_808) {
+                    if (!g_6645c4->slot_023(W44EF90()->curr_player_94, buf)) {
+                        if (g_6645c4->Get9AA_4217C0())
+                            Send_44ED50(buf);
+                        else
+                            Send_44ED50(buf);
+                    }
+                } else if (g_6645c4->Get9AA_4217C0()) {
+                    g_664520->SendChat_429930(buf);
+                } else {
+                    ((Fn44EF90Log)sub_4378C0)(g_6645c4->field_1CC, "%s", buf);
+                }
+                CLOSE44EF90()
+            }
+            CLOSE44EF90()
         }
         if (code == 1) {
-            g_66BDAC = edit_800->GetImeOpenStatus_4B4550();
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Send Quick Message Dialog");
-            return 1;
+            CLOSE44EF90()
         }
     }
+#undef CLOSE44EF90
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 

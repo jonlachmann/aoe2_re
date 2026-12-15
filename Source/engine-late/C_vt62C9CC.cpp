@@ -106,13 +106,9 @@ struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0
 // 0x5C85D0 — tribe world constructor: base world ctor 0x5E28B0, vtable
 // 0x62C9CC, default rates (rdata 0x62C984..) and limits. Written as a
 // this-returning method on a raw-offset view (no EH frame in the original).
-// WIP (2 lines): the original materialises the constant 3 (edx) early, next
-// to the 6 (ecx), but stores +0x270/+0x280 after the +0x238 zeros; every
-// placement of the two 3-stores (exhaustive) and hc_order leave +0x270 and
-// +0x238[0] swapped. In source order with an intrinsic memset(a_28b,1,9) the
-// 3/edx and 0x01010101 hoisting match exactly, but VC6 then stores through
-// lea edx,[esi+0x28B] instead of [esi+0x28B..] (orig folds the address);
-// the 9-byte loop (VC6 unrolls it) folds the address but shifts the 3.
+// The +0x26C..+0x284 stores in field order (3 and 6 live ranges overlap, so
+// the 3 takes edx and is hoisted next to the 6); the 9-byte flag fill is a
+// plain loop (folded [esi+0x28B] stores).
 #ifndef MATCHED_NATIVE
 class C_TribeWorld_5C85D0 {
 public:
@@ -134,7 +130,7 @@ public:
     void Init_5E28B0();           // base world ctor
     C_TribeWorld_5C85D0* Init_5C85D0();
 };
-WIP_FUNC(0x5C85D0)
+MATCH_FUNC(0x5C85D0)
 C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
 {
     Init_5E28B0();
@@ -165,8 +161,6 @@ C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
     f_260 = 2000;
     f_264 = 2000;
     f_268 = 2000;
-    f_274 = 6;
-    f_284 = 6;
     f_238[0] = 0;
     f_238[1] = 0;
     f_238[2] = 0;
@@ -178,9 +172,11 @@ C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
     f_238[8] = 0;
     f_26c = 0x19;
     f_270 = 3;
+    f_274 = 6;
     f_278 = 300;
     f_27c = 600;
     f_280 = 3;
+    f_284 = 6;
     b_288 = 0;
     b_289 = 0;
     b_294 = 0;
@@ -435,13 +431,10 @@ void C_TribeWorld::Load58_5C8F90(int fd)
 
 // 0x5C8FF0 — slot +0x5C: base load 0x5E43F0, the +0x1F4 object, seven
 // dwords from the file, the +0x29C object, then the tribe defaults.
-// WIP: only diff is the scheduling of the 9-byte memset (+0x28B): the
-// original sets up eax/edx early (as here) but sinks its three stores past
-// the +0x28A store into the epilogue pops. Tried memset at every position
-// (hc_order), &field_28a+1 form; the late form loses the early lea.
-#include <string.h>
-#pragma intrinsic(memset)
-WIP_FUNC(0x5C8FF0)
+// The 9-byte flag fill is a plain loop after the +0x28A store: with `this`
+// dead, VC6 builds its pointer as lea eax,[esi+0x28B] and the three stores
+// sink into the epilogue (memset kept an alias edge to the later stores).
+MATCH_FUNC(0x5C8FF0)
 void C_TribeWorld::Load_5C8FF0(int fd, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
@@ -475,7 +468,6 @@ void C_TribeWorld::Load_5C8FF0(int fd, int a2, int a3)
     field_25c[1] = 2000;
     field_25c[2] = 2000;
     field_25c[3] = 2000;
-    memset(flags_28b, 1, 9);
     field_238[0] = 0;
     field_238[1] = 0;
     field_238[2] = 0;
@@ -489,9 +481,10 @@ void C_TribeWorld::Load_5C8FF0(int fd, int a2, int a3)
     field_294 = 0;
     field_295 = 0;
     field_28a = 0;
+    for (int k = 0; k < 9; k++)
+        flags_28b[k] = 1;
 #endif
 }
-#pragma function(memset)
 
 // 0x5C9210 — slot +0xC4: forwards to the base load 0x5E4520.
 MATCH_FUNC(0x5C9210)
@@ -2895,6 +2888,9 @@ done:
 // 15 objects (count, y/x pairs) from its two object lists.
 // Only diff: after the last tile fwrite the original keeps players_4c in ecx
 // (ours edx; rotation) for the class-15 count loops. permute.py: no gain.
+// W8-5 ralog: the loop-1 cursor o and the players_4c temp tie at prio 36, o
+// colours first (tie 270 vs 252) and takes ecx. No change from: count = 0
+// first, no pl local, a list local, a separate cursor for loop 1.
 extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
 extern char* __cdecl strtok_5FE735(char* s, const char* delim);
 #ifndef MATCHED_NATIVE

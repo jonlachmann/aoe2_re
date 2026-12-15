@@ -496,7 +496,10 @@ S59A0Rect C_vt62B308::ItemRect_599FD0(S599FD0Item* item)
 // original recomputes it from [esp+0x1c] each outer pass (lea esi,[edx-1]),
 // VC6 here hoists it into a spill slot (and rotates two scratch registers
 // after). Tried for/do-while/countdown/`v2 + d` inner loops, a = v1 + c local,
-// array/struct v1/v2, dead writes to v2.
+// array/struct v1/v2, dead writes to v2. w8: do-while outer, `v2 + d`/`v2 + k - 1`
+// inner loops (48), `b < v2 + 2` bound (35), address-taken v2 via a pointer local
+// (VC6 still hoists): no change. The original keeps v1/v2 in frame slots and
+// recomputes v2-1 per pass, as if LICM did not run on this loop.
 extern int __cdecl rand_5FCA45();
 struct S59A0PlayerVT {
 #define S59AVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
@@ -876,7 +879,13 @@ void C_vt62B308::RemoveItem_59A8C0(int x, int y)
     found->D_00(1);
 }
 
-WIP_FUNC(0x59A9B0)
+// 0x59A9B0 — move the 3x3 cell cursor (+0x916C..+0x917C) to the cell of
+// (a1,a2) unless the inherited test accepts it; snaps along one axis when the
+// point stays inside the old cell's band, then redraws the old and new cell
+// edges (0x59A3D0). The early fails are one `||` test (VC6 moves its return-0
+// block to the end); the "unchanged" test re-reads +0x916C so the qx = oldx
+// arm is not jump-threaded past it.
+MATCH_FUNC(0x59A9B0)
 char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
 {
     int qx = a1 / 3;
@@ -892,16 +901,10 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     int t2;
     *(int*)((char*)this + 0x9174) = qx;
     *(int*)((char*)this + 0x9178) = qy;
-    if (oldx == qx && *(int*)((char*)this + 0x9170) == qy)
-        goto fail;
-    if (qx * 3 + 2 >= *(int*)((char*)this + 8))
-        goto fail;
-    if (qy * 3 + 2 >= *(int*)((char*)this + 0xc))
-        goto fail;
-    if (qx < 0)
-        goto fail;
-    if (qy < 0)
-        goto fail;
+    if ((oldx == qx && *(int*)((char*)this + 0x9170) == qy) ||
+        qx * 3 + 2 >= *(int*)((char*)this + 8) ||
+        qy * 3 + 2 >= *(int*)((char*)this + 0xc) || qx < 0 || qy < 0)
+        return 0;
     if (oldx != -1)
     {
         oldy = *(int*)((char*)this + 0x9170);
@@ -916,13 +919,13 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
                 if (ry < 3)
                 {
                     if (ry > -1)
-                        goto fail;
+                        return 0;
                 }
                 qx = oldx;
             }
         }
     }
-    if (qx == oldx && qy == *(int*)((char*)this + 0x9170))
+    if (qx == *(int*)((char*)this + 0x916c) && qy == *(int*)((char*)this + 0x9170))
         return 1;
     if ((unsigned char)a4 != 0)
     {
@@ -956,8 +959,6 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     M_59A3D0(qx, qy, t2, t1, -1);
     return 1;
 
-fail:
-    return 0;
 }
 
 // 0x59AB70 — refresh the +0x916C..+0x917C cell record when the divided
@@ -1141,6 +1142,10 @@ void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
 // x loop keeps x1 in eax and reloads the tile pointer at the loop top behind
 // a `jmp` (ours keeps x1 in ebx), and (short)(wd + 1) is `lea eax,[edx+1]`
 // (ours inc edx). Tried definition orders, function-scope t/flags, permuter.
+// W8: the pass-0 arm comes first in the original layout (`xor al,al; test
+// pass; jne`), now written that way; the jcc targets still shift by the 2-byte
+// size gap, so the line count went 146 -> 154 with only the register picks
+// above left. Tried o_nw computed before wd: no change.
 class T481BA0 {
 public:
     void Paint_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
@@ -1203,7 +1208,10 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
                             se = 1;
                     }
                     char bad = 0;
-                    if (pass != 0) {
+                    if (pass == 0) {
+                        if (!((n && s) || (e && wt)))
+                            continue;
+                    } else {
                         if (nw && ((ne && !n) || (e && !ne) || (sw && !wt) || (s && !sw) || (se && !s && !e)))
                             bad = 1;
                         if (ne && !bad && ((nw && !n) || (wt && !nw) || (se && !e) || (s && !se) || (sw && !wt && !s)))
@@ -1213,9 +1221,6 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
                         if (sw && !bad && ((nw && !wt) || (n && !nw) || (se && !s) || (e && !se) || (ne && !e && !n)))
                             bad = 1;
                         if (!bad)
-                            continue;
-                    } else {
-                        if (!((n && s) || (e && wt)))
                             continue;
                     }
                     if (w->IsWater_59ABF0((char)terrain)) {

@@ -475,5 +475,122 @@
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4B3580": {
+  "file": "Source/ui/C_pnl_edit.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "needs a colour-pass split of the border value; 5+ sessions",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4B3DB0": {
+  "file": "Source/ui/C_pnl_edit.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "cross-jump shape (one accept block, unmerged beeps) not reproducible with SP5",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4E7930": {
+  "file": "Source/ui/C_scr_game.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "eax hint from the [eax+0x1A4] load rotates every later pick",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5680B0": {
+  "file": "Source/sim/C_global_751A28.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "frame slots + reloads split across arms; pad scan + permute tried",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4CB0E0": {
+  "file": "Source/ui/C_vt623B20.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "original doesn't reuse dead parameter homes; 4 sessions",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4FFE70": {
+  "file": "Source/ui/C_vt625C48.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "address CSE in an EH ctor; permute nothing",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5A3E70": {
+  "file": "Source/sim/C_vt62B5A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "original copies the proto temp into ecx; 3 sessions",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x59F7F0": {
+  "file": "Source/sim/C_vt62B5A0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "type_04 CSE'd in every spelling; 3 sessions",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5426A0": {
+  "file": "Source/sim/C_vt6286E8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "DropId id vs unit-temp register roles",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x542800": {
+  "file": "Source/sim/C_vt6286E8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "DropId id vs unit-temp register roles",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x541440": {
+  "file": "Source/sim/C_vt6286E8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "DropId id vs unit-temp register roles",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5CE750": {
+  "file": "Source/engine-late/C_vt62C9CC.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "size = 0 arm jump-threaded; 3 sessions",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5CF1F0": {
+  "file": "Source/engine-late/C_vt62C9CC.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "cursor/players_4c tie decided by the tie counter",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

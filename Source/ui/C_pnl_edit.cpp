@@ -363,6 +363,10 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 // re-read in the arm, a GetSystemMetrics local and swapped arms: no better).
 // W5-05: int return with `return b` (eax preference) in the non-7 arm: 30; per-arm
 // `b = field_160` in if/else (void view): 21, but VC6 no longer hoists the load.
+// W8: ralog: the original's border is one value split by the colour pass (eax
+// piece hoisted above the branch, edi piece across GetSystemMetrics); ours is
+// one unsplit edi range (b before the branch: 27). Needs register pressure we
+// can't see from the source: park.
 WIP_FUNC(0x4B3580)
 int C_pnl_edit::SetPosition_4B3580(int a2, int a3, int a4, int a5)
 {
@@ -751,6 +755,10 @@ int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 // the 4/5/6 lists, and loads the accept value 1 into eax for the "+0x12C == 1"
 // and "+0x104 == 1" compares (original: cmp mem,1 into one shared accept
 // block). Break/goto-reject variants moved the merging elsewhere.
+// W8: the original has ONE accept block (inside case 6, after the ':' test;
+// case 4/5 jumps into case 6's '|' test) but keeps four in-switch beep/return-0
+// copies unmerged. A single `accept:` label there (117) cross-jumps those beeps;
+// an inline Beep0() helper for them: identical code (63).
 extern int g_73E34C;
 extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char c);
 extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);

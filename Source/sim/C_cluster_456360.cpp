@@ -901,13 +901,16 @@ int Fact_553960(int index)
 // Also tried (W4-11): all 32 combos of definition order x Has(t|id) x compare
 // t|id x Map(t|-399) x (t|id)==-399, id modified in place, permute.py 6 rounds
 // (stuck at 13). The original also loads both args before the pushes.
+// W8-5: ralog: i prio 18 > t prio 16 (i's def+test weigh +20 in blk0). Defining
+// t after the index check gives the right esi/edi roles (10 diff) but then id is
+// loaded after the test; inline `index - 1` (CSE temp) changed nothing.
 WIP_FUNC(0x5539E0)
 int Fact_5539E0(int index, int id)
 {
-    int t = id;
     int i = index - 1;
     if (i < 0 || i >= 2)
         return 0;
+    int t = id;
     if (t != 0x48 && t != 0x75 && t != 0x9b && t != -399)
         return 0;
     if (t == -399) {
@@ -927,10 +930,10 @@ int Fact_5539E0(int index, int id)
 WIP_FUNC(0x553A80)
 int Fact_553A80(int index, int id)
 {
-    int t = id;
     int i = index - 1;
     if (i < 0 || i >= 2)
         return 0;
+    int t = id;
     if (t != 0x48 && t != 0x75 && t != 0x9b && t != -399)
         return 0;
     if (t == -399) {

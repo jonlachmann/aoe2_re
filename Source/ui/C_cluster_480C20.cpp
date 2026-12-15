@@ -229,6 +229,11 @@ public:
 // scoped to the first half) and h stays in ebp, moving the float/new temp slot
 // from [esp+0x14] to h's home (71-136 lines). Tried all 81 cached/uncached/
 // helper/shared-local combinations and permute.py --climb 8.
+// W8-5 (45 -> 40): fw1/fh1 add the rdata 1.0f global (alias keeps the second
+// fadd after the width store) and width = w moves before fh1 (hill-climb).
+// Left: the delete blocks above (caching both again: 56), and the shade alloc
+// loads height before width (swapping the operands changes nothing).
+extern float g_61c598;            // 1.0f
 WIP_FUNC(0x47C270)
 void C_cluster_480C20::Resize_47C270(int w, int h)
 {
@@ -269,9 +274,9 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
             sub_5F90B0(m->shadeRows);
         m->fw = (float)w;
         m->fh = (float)h;
-        m->fw1 = m->fw + 1.0f;
-        m->fh1 = m->fh + 1.0f;
+        m->fw1 = m->fw + g_61c598;
         m->width = w;
+        m->fh1 = m->fh + g_61c598;
         m->height = h;
         m->f8e90 = 0;
         m->f8e94 = 0;
