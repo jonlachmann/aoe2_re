@@ -60,6 +60,130 @@ int C_vt62C064::SetShape_5ADE70(char* name)
     return 1;
 }
 
+extern char* __cdecl sub_5FF460(const char* s, const char* set);   // strstr
+extern char* __cdecl sub_5FEE50(const char* s, int c);              // strchr
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
+extern void* __cdecl sub_5F8F60(int size);                          // operator new
+
+// 0x5ADF80 — load/replace the background shape with a name transform: same
+// release as 0x5ADE70 but on the +0x154 entry (zero +0x158/+0x15A), then when
+// `name` holds a suffix marker it sprintf's a buffer (two formats for
+// dotted/plain names) and allocates T51E7F0Entry(buf, a2); a plain or missing
+// name allocates the default string with a2 (no allocation at a2 == -1). The
+// new entry is dropped when valid_14 is 0; then it reads the frame corners
+// (0x51EB90) into +0x158/+0x15A. No marker draw loop here.
+MATCH_FUNC(0x5ADF80)
+int C_vt62C064::M_5ADF80(char* name, int a2)
+{
+    int y0, y1, x0, x1;
+    T51E7F0Entry* old = shape_154;
+    if (old != 0) {
+        old->~T51E7F0Entry();
+        sub_5F90B0(old);
+        shape_154 = 0;
+        w_158 = 0;
+        h_15a = 0;
+    }
+    if (name != 0 && *name != 0 && sub_5FF460(name, ".") != 0) {
+        char buf[0x104];
+        if (sub_5FEE50(name, '.') == 0)
+            sub_5FCE14(buf, "%s", name);
+        else
+            sub_5FCE14(buf, "%s.%s", name);
+        shape_154 = new T51E7F0Entry(buf, a2);
+    } else if (a2 != -1) {
+        shape_154 = new T51E7F0Entry("", a2);
+    }
+    if (shape_154 != 0 && shape_154->valid_14 == 0) {
+        delete shape_154;
+        shape_154 = 0;
+    }
+    if (shape_154 != 0) {
+        shape_154->M_51EB90(&x0, &y0, &x1, &y1, 0);
+        w_158 = (unsigned short)(x1 - x0 + 1);
+        h_15a = (unsigned short)(y1 - y0 + 1);
+        return 1;
+    }
+    return 0;
+}
+
+// 0x5AE130 — load/replace the marker icon shape: release the cached +0x15C
+// entry (zero +0x160/+0x162), then, when `name` is non-empty, allocate a new
+// T51E7F0Entry(name, -1), read its frame corners through 0x51EB90 and store
+// the +1 sizes; then draw every legend marker (0x5AF760). Empty name returns 0.
+MATCH_FUNC(0x5AE130)
+int C_vt62C064::M_5AE130(char* name)
+{
+    T51E7F0Entry* old = shape_15c;
+    if (old != 0) {
+        old->~T51E7F0Entry();
+        sub_5F90B0(old);
+        shape_15c = 0;
+        w_160 = 0;
+        h_162 = 0;
+    }
+    if (name == 0 || *name == 0)
+        return 0;
+    shape_15c = new T51E7F0Entry(name, -1);
+    int y0, y1, x0, x1;
+    shape_15c->M_51EB90(&x0, &y0, &x1, &y1, 0);
+    w_160 = (unsigned short)(x1 - x0 + 1);
+    h_162 = (unsigned short)(y1 - y0 + 1);
+    for (int i = 0; i < count_1e4; i++) {
+        S5B0870* m = items_1e8[i];
+        if (m != 0)
+            M_5AF760(m);
+    }
+    return 1;
+}
+
+// 0x5AE260 — load the marker shape with a name transform: same release as
+// 0x5AE130 but on the +0x15C entry, then when `name` holds a suffix marker it
+// sprintf's a buffer (two formats for dotted/plain names) and allocates
+// T51E7F0Entry(buf, a2); a plain or missing name allocates the default string
+// with a2 (no allocation at a2 == -1). The new entry is dropped when valid_14
+// is 0; then it reads the frame corners (0x51EB90) into +0x160/+0x162 and draws
+// every legend marker (0x5AF760).
+MATCH_FUNC(0x5AE260)
+int C_vt62C064::M_5AE260(char* name, int a2)
+{
+    int y0, y1, x0, x1;
+    T51E7F0Entry* old = shape_15c;
+    if (old != 0) {
+        old->~T51E7F0Entry();
+        sub_5F90B0(old);
+        shape_15c = 0;
+        w_160 = 0;
+        h_162 = 0;
+    }
+    if (name != 0 && *name != 0 && sub_5FF460(name, ".") != 0) {
+        char buf[0x104];
+        if (sub_5FEE50(name, '.') == 0)
+            sub_5FCE14(buf, "%s", name);
+        else
+            sub_5FCE14(buf, "%s.%s", name);
+        shape_15c = new T51E7F0Entry(buf, a2);
+    } else if (a2 != -1) {
+        shape_15c = new T51E7F0Entry("", a2);
+    }
+    if (shape_15c != 0 && shape_15c->valid_14 == 0) {
+        delete shape_15c;
+        shape_15c = 0;
+    }
+    if (shape_15c != 0) {
+        shape_15c->M_51EB90(&x0, &y0, &x1, &y1, 0);
+        w_160 = (unsigned short)(x1 - x0 + 1);
+        h_162 = (unsigned short)(y1 - y0 + 1);
+        for (int i = 0; i < count_1e4; i++) {
+            S5B0870* m = items_1e8[i];
+            if (m != 0)
+                M_5AF760(m);
+        }
+        return 1;
+    }
+    return 0;
+}
+
 // Family 0x5AE440/70/A0/D0: four setters writing three consecutive dwords in the
 // block at +0x100 (+0x10c, +0x118, +0x124), each then calling virtual slot 0x20
 // with 1.
@@ -138,6 +262,56 @@ void C_vt62C064::Set_5AE500(int a, unsigned char b)
     field_170 = b;
 }
 
+// 0x5AE520 — draw the background frame by +0x180 mode: 1 = FrameRect with
+// +0x178, 2 = Bevel2(189,184), 3 = Bevel3(189,188,185,184), 4 = Bevel6
+// (189..184), 5 = Bevel2(184,189), 6 = Bevel3(184,185,188,189), 7 = Bevel6
+// (184..189); any other mode just unlocks. The whole rect is +0x0C/+0x10/
+// +0x14/+0x18. Mode 0 and a failed lock return directly.
+MATCH_FUNC(0x5AE520)
+void C_vt62C064::M_5AE520()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    if (field_180 == 0)
+        return;
+    if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_frame", 1))
+        return;
+    switch (field_180) {
+    case 1:
+        b->field_20->FrameRect_461130(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_178);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    case 2:
+        b->field_20->Bevel2_461590(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_189, field_184);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    case 3:
+        b->field_20->Bevel3_461640(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_189, field_188, field_185, field_184);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    case 4:
+        b->field_20->Bevel6_461760(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_189, field_188, field_187,
+                                   field_186, field_185, field_184);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    case 5:
+        b->field_20->Bevel2_461590(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_184, field_189);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    case 6:
+        b->field_20->Bevel3_461640(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_184, field_185, field_188, field_189);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    case 7:
+        b->field_20->Bevel6_461760(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_184, field_185, field_186,
+                                   field_187, field_188, field_189);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    default:
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        return;
+    }
+}
+
 #include "sim/S5AGetBulk.hpp"
 
 
@@ -160,6 +334,72 @@ void C_vt62C064::Draw_5AE710()
     M_5B0220();
     M_5AEC30();
     b->slot_11();
+}
+
+// 0x5AEAA0 — paint the graph background: the +0x154 shape tiles the rect in
+// ceil(width/w) x ceil(height/h) cells through 0x51EFF0; the +0x16C fill colour
+// paints the whole rect; otherwise the parent panel (+0x40) draws its own
+// background rect. A failed draw-area lock returns immediately.
+WIP_FUNC(0x5AEAA0)   // 400 vs 393: the rows=1 else arm is relocated past the body by /O2 value-range (original keeps it inline at 0x7b before the guard test) and the two draw temporaries rotate (original y->ecx/x->edx, ours y->eax/x->ecx); cols/prepare blocks are byte-exact, do-while guard/dec tails match
+void C_vt62C064::M_5AEAA0()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    if (shape_154 != 0) {
+        if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_background_shape", 1))
+            return;
+        int cols;
+        if ((short)w_158 >= b->field_14)
+            cols = 1;
+        else {
+            cols = b->field_14 / (short)w_158;
+            if ((short)cols * (short)w_158 < b->field_14)
+                cols++;
+        }
+        int rows;
+        if ((short)h_15a < b->field_18) {
+            rows = b->field_18 / (short)h_15a;
+            if ((short)rows * (short)h_15a < b->field_18)
+                rows++;
+        } else
+            rows = 1;
+        if ((short)rows > 0) {
+            int row = 0;
+            int left = rows;
+            do {
+                if ((short)cols > 0) {
+                    int col = 0;
+                    int n = (short)cols;
+                    do {
+                        shape_154->Draw_51EFF0(b->field_20,
+                                               b->field_0c + col * (short)w_158,
+                                               b->field_10 + row * (short)h_15a, 0, 0);
+                        col++;
+                        n--;
+                    } while (n);
+                }
+                row++;
+                left--;
+            } while (left);
+        }
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_background_shape");
+        return;
+    }
+    if (field_16c != 0) {
+        if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_background_fill", 1))
+            return;
+        b->field_20->FillRect_461490(b->field_0c, b->field_10,
+                                     b->field_0c + b->field_14 - 1,
+                                     b->field_10 + b->field_18 - 1, field_170);
+        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_background_fill");
+        return;
+    }
+    if (field_40 != 0) {
+        if (field_180 >= 2 && field_180 <= 7) {
+            field_40->DrawBackground_3C(&field_24[0]);
+        } else if (field_40->field_84 == 0) {
+            field_40->DrawBackground_34(&field_24[0]);
+        }
+    }
 }
 
 MATCH_FUNC(0x5AED50)
@@ -784,3 +1024,8 @@ void C_vt62C064::Colors_5B0DB0(int index, int* fill, int* edge)
     default: *fill = 0xffffff; *edge = 0xffffff; return;
     }
 }
+
+#ifdef MATCHED_NATIVE
+// Native stub for the not-yet-matched marker draw body 0x5AF760.
+void C_vt62C064::M_5AF760(S5B0870* m) { (void)m; }
+#endif

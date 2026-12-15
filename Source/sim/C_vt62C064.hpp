@@ -12,6 +12,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"
 
 class S5B0800 {
 public:
@@ -84,11 +85,11 @@ public:
     void Free_5B08C0();
 };
 
-class C_vt62C064 {
+// Real inheritance: the 0x62C064 screen derives from the 0x621F6C panel base
+// (ctor 0x5AD270 calls 0x4A0270; sizeof 0x27C = base 0xF8 + own fields).
+class C_vt62C064 : public C_vt621F6C {
 public:
-    char pad_00[0xdc];
-    int field_dc;    // +0xDC panel error flag
-    char pad_e0[0x104 - 0xe0];
+    char pad_f8[0x104 - 0xf8];
     int line_h_104;                // +0x104 legend line height (0x5B0220)
     char pad_108[0x10c - 0x108];
     void* font_10c;                // +0x10C HFONT for the legend (0x5B0220)
@@ -106,10 +107,23 @@ public:
     unsigned short w_158;          // +0x158 loaded shape width (0x5ADE70)
     unsigned short h_15a;          // +0x15A loaded shape height (0x5ADE70)
     T51E7F0Entry* shape_15c;       // +0x15C marker icon shape (0x51EFF0)
-    char pad_160[0x16c - 0x160];
+    unsigned short w_160;          // +0x160 marker shape width (0x5AE130)
+    unsigned short h_162;          // +0x162 marker shape height (0x5AE130)
+    char pad_164[0x16c - 0x164];
     int field_16c;   // +0x16C
     unsigned char field_170;   // +0x170
-    char pad_171[0x18c - 0x171];
+    char pad_171[0x174 - 0x171];
+    int field_174;                 // +0x174 (setup 0x5AD5E0 stores an int)
+    unsigned char field_178;       // +0x178 (setup 0x5AD5E0 stores a byte)
+    char pad_179[0x180 - 0x179];
+    int field_180;                 // +0x180 draw mode (setup stores 1; 0x5AEAA0 tests 2..7)
+    unsigned char field_184;       // +0x184..+0x189 (0x5ADE20 stores six bytes)
+    unsigned char field_185;
+    unsigned char field_186;
+    unsigned char field_187;
+    unsigned char field_188;
+    unsigned char field_189;
+    char pad_18a[0x18c - 0x18a];
     int left_18c;                  // +0x18C graph area (0x5B0530)
     int top_190;                   // +0x190
     int right_194;                 // +0x194
@@ -146,6 +160,10 @@ public:
     C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
     void Set_5ADE20(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
     int SetShape_5ADE70(char* name);   // 0x5ADE70
+    int M_5ADF80(char* name, int a2);   // 0x5ADF80 background shape with name transform
+    int M_5AE130(char* name);          // 0x5AE130 marker shape
+    int M_5AE260(char* name, int a2);  // 0x5AE260 marker shape with name transform
+    void M_5AF760(S5B0870* m);         // 0x5AF760 marker draw (this class)
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
     void Set_5AE500(int a, unsigned char b);
