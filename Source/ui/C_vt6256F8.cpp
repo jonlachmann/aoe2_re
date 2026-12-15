@@ -819,6 +819,12 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // original keeps the ba0 == -1 block first (snd load via ecx) and the "civ
 // changed" arm jumps back into it; the "same civ" arm loads snd via eax. Tried
 // three PLAY copies, a goto, arm orders, an snd local per arm.
+// W8 (jumps/ralog): the layout follows registers: the original's changed arm
+// loads g into ecx like the -1 block, so its `ba0 = M(); snd = sm` tail
+// cross-jumps into the -1 block; ours gets edx (= the same arm's copy). The
+// original makes one more rr pick first: `mov ecx,[ba0]; cmp ecx,eax` where
+// ours compares memory. It also hoists the IsPlaying arg setup above the je.
+// `M() != ba0` and a goto-fresh form compile the same.
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {

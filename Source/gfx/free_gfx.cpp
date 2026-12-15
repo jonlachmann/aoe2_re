@@ -746,6 +746,9 @@ extern void __cdecl sub_5F90B0(void* p);
 // WIP: register roles only (orig esi=empty edi=first ebx=width reloaded per
 // row and reused for solid, ebp=row*16; ours ebp=empty esi=first edi=width).
 // permute --climb 8: 71 -> 60 lines by decl moves only (not applied).
+// W8 ralog: ours keeps `any` in registers and gives empty ebp at prio 0; the
+// original spills any ([esp+0x14]) and width (reloaded per row into ebx, then
+// ebx = solid), empty esi, first edi, ebp = row*16. Not retried. Park.
 WIP_FUNC(0x446090)
 int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
 {
@@ -1097,6 +1100,8 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
 // w3 sweep (all still c->edi, p->ebx; the store order follows the registers):
 // permute safe/--types/--loose, single-def `if (n < cap || (c = cap+32) <= n)
 // c = n;`, dead `p = 0`/`c = 0` initialisers, `p != 0` return, operator new.
+// W8 (ralog: c prio 31 w16 > p prio 23 w10): n reused as c, `c = n` init,
+// while loop, `return (int)p`: still c->edi. Recommend park.
 WIP_FUNC(0x440A20)
 int S440A20::Grow_440A20(int n)
 {

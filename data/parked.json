@@ -655,5 +655,113 @@
   "tried": "see the w8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5C3660": {
+  "file": "Source/sim/C_diam_map.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "edi push shrink-wrapped; 3 sessions, SymPad flat",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x440A20": {
+  "file": "Source/gfx/free_gfx.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "c/p register swap; weights fixed by the code",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48D580": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "scheduler priority 72 vs 70; identical instruction stream",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48D680": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "scheduler priority (as 0x48D580)",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48C330": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "missing eax->edx copy; many forms",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x492890": {
+  "file": "Source/ui/C_cluster_493710.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "x87 memory homes; only a volatile stand-in comes close",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4915B0": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "d/len frame slots; slot-sort simulation finds no solution",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48CC70": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "x87 step hoisting; step locals spill d",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x54FED0": {
+  "file": "Source/sim/C_vt6295D8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "-1 constant register; constant propagation removes source fixes",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C2B50": {
+  "file": "Source/ui/C_vt6236D0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "frame-slot ties; would need a different IL order",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5C42D0": {
+  "file": "Source/sim/C_diam_map.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "cmp -1 vs test / spill layout; SymPad flat",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x446090": {
+  "file": "Source/gfx/free_gfx.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 8 (see the WIP note)",
+  "remaining": "register roles; permute flat in earlier sessions",
+  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

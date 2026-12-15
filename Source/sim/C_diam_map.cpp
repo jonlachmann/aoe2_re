@@ -154,6 +154,8 @@ void C_diam_map::DrawPings_5C3420()
 #ifndef MATCHED_NATIVE
 // W7-9: explicit `return` per arm, goto-done tail, a separate second index
 // local (function/block scope): edi push stays shrink-wrapped.
+// W8: wrapping `if (ping || f_1ac != -1)` and a duplicated dec tail per arm:
+// push edi still moves into the call block. Recommend park.
 WIP_FUNC(0x5C3660)
 void C_diam_map::JumpPing_5C3660()
 {
@@ -502,6 +504,8 @@ extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 // `cmp bp,-1 / jle`, `>= 0` gives `test bp,bp / jl`. Changing either the tx or
 // the ty test to `>= 0` fixes the layout; every `> -1` spelling tried
 // (-1 < tx, !(tx <= -1), (int)/(short) casts, split ifs, continue) does not.
+// W8: with `tx > -1`, a SymPad scan (0..64 enumerators before the function)
+// gives 98 everywhere: not the C1 symbol counter. Park.
 // 0x5C41F0 — draw an X marker (two diagonals) at map tile (x, y).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C41F0)

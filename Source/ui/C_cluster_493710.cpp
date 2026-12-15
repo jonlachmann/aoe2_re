@@ -28,6 +28,9 @@ extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
 // expressions and a bits local don't keep the vars in memory; permute: no gain.
 // W5-04: adx/ady/oy/ox written out at each use (CSE temps go to stack slots, as in
 // gta2_re) keeps adx in memory but sinks na and stores bdx (95 lines); na = inv * na: 88.
+// W8: the original's memory homes are a's/b's dead param slots (adx at a, den
+// at b) plus 3 frame dwords; struct locals (ad.x/ad.y, o.x/o.y) get enregistered
+// on x87 too (82 instrs). Park (only a volatile stand-in comes close).
 WIP_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {

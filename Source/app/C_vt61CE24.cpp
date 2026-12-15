@@ -1072,6 +1072,8 @@ extern float g_62117c;
 // Sweep 2: permuter --types claims a better score for `g_61C584 > field_B8`
 // but the real TU is worse (fld/fcomp); n = g->field_60 or an inline
 // MultiFacing(g) predicate do not produce the eax->edx copy.
+// W8: condition on sprite_10 + g inside, `(g = sprite_10) != 0`, inline
+// Facets(g)/Facets(sprite_10): either no copy or field_60 CSE'd into ax. Park.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x48C330)
 int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
@@ -1364,6 +1366,9 @@ float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
 // every d compare into `fcom qword` (original: dword), so d is a float the
 // original keeps on the x87 stack; (c / n) * d order, float-global compares
 // and a double step local before the branch did not close it either.
+// W8 (float d): (c/n)*d, a separate d2 for the second Diff, a ternary
+// `angle = d < 0 ? angle - c/n : angle + c/n` keep the fxch and the per-arm
+// step; float/double step locals spill d to memory. Park.
 struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
 struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
 struct T48CC70World { char pad_00[0x10]; unsigned int time_10; };
@@ -1461,6 +1466,12 @@ void C_vt61CE24::SyncFacing_48CE80()
 // rotated (eax/ecx/edx), costing one byte; statement-order and CSE variants
 // fix one or the other, not both. Also tried: (float)i, `float fn = n`, fn
 // declared before/between px/py/pz/i.
+// W8: snd[newT].field_08/field_0c without the `e` local fixes the scratch
+// rotation (97 -> 13): `e` was coloured globally, so the round-robin cursor
+// was one pick behind. Left: (1) the snd[newT] CSE coalesces into snd's ebp
+// (`add ebp,eax`; orig `add eax,ebp`), (2) the (float)n int temp shares fn's
+// slot, not pz's: declaring fn before px/py/pz fixes the slot but rotates the
+// px/py/pz loads (eax must stay busy with n there); 6 orders of fn/i/px/py/pz.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x48CF00)
 float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
@@ -1544,10 +1555,9 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
                     if (snd->field_00 > 0)
                         OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[snd->field_04], ox, oy, oz, byte_35, 8, -1);
                 } else {
-                    T48CF00Sound* e = &snd[newT];
-                    int s = e->field_08;
+                    int s = snd[newT].field_08;
                     if (s > 0) {
-                        float scale = (float)e->field_0c;
+                        float scale = (float)snd[newT].field_0c;
                         if ((int)(world_x_38 * scale) != (int)(ox * scale) || (int)(world_y_alias_3c * scale) != (int)(oy * scale))
                             OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 0, -1);
                     }
@@ -1631,6 +1641,9 @@ void C_vt61CE24::Post_48D550()
 // edx, chain in eax; 28 -> 24 diff lines) but VC6 then interleaves the two
 // load chains; idx-first locals, inline Get on the owner, idx[tab], byte-
 // offset forms and a cached type local do not separate them.
+// W8 sched.sh: table chain prio 72 > index chain 70 (one load longer), so any
+// source shape with the same IL loads the chain first; inline TabAt(idx, owner)
+// is worse. Recommend park.
 struct T48D580Type {
     char pad_00[0x34];
     float radius_34;              // +0x34
@@ -1669,6 +1682,7 @@ int C_vt61CE24::CanStand_48D580(float x, float y)
 // (ids, n), else just the unit's owner.
 // Remaining diff: same as 0x48D580 (the original loads the colour index
 // before the owner chain); the rest matches.
+// W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
 extern int g_66dfcc;
 WIP_FUNC(0x48D680)
 int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
@@ -1809,11 +1823,8 @@ public:
 extern T4A83B0Finder g_66FA50;
 // 0x48DA30 — vtable +0x1C8: pathfind (0x66FA50) to object id when both lie
 // in the same land zone (or the zones connect, 0x5EC0B0).
-// Remaining diff (31 lines): register choice only: the second zone-chain
-// reload after Make_5EC5D0, the Check_5EC0B0 arg loads and the a3/a6/&pts
-// loads before Find_4A83B0. Stack layout and order match (p0/p1 arrays and
-// the cached tab entry fixed those). permute.py --climb 8: no gain.
-WIP_FUNC(0x48DA30)
+// Matched (W8): `int f = w->f5e;` as a named local (see 0x48E790).
+MATCH_FUNC(0x48DA30)
 int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
 {
     int p0[2];
@@ -1825,7 +1836,8 @@ int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
     if (*zid == -1) {
         T48DA30World* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
         void* t = w->tab_60[((T48D580Type*)master_08)->color_6e];
-        w->map_34->zones_8eec->Make_5EC5D0(t, w->f5e, zid);
+        int f = w->f5e;
+        w->map_34->zones_8eec->Make_5EC5D0(t, f, zid);
     }
     T48DA30Zone* z = ((T48DA30Owner*)owner_int_0c)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
     if (!z)
@@ -2240,10 +2252,10 @@ float C_vt61CE24::PathDist_48E710(float x, float y, float z)
 
 // 0x48E790 — vtable +0x208: new point list with the path from the unit to
 // tile pt when both lie in the same land zone (or the zones connect).
-// Remaining diff: register choice only (zone-chain reload after Make_5EC5D0,
-// pt[0]/pt[1] loads vs ecx=z, Find_4A83B0 arg loads), same as 0x48DA30.
-// Tried: comparison form, no-local Make args; permute.py --climb 8: no gain.
-WIP_FUNC(0x48E790)
+// Matched (W8): `int f = w->f5e;` (a named local is coloured globally, so the
+// round-robin cursor lands like the original) and pt[0]/pt[1] in locals for
+// Check_5EC0B0 (argument load order).
+MATCH_FUNC(0x48E790)
 void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
@@ -2251,14 +2263,17 @@ void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
     if (*zid == -1) {
         T48DA30World* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
         void* t = w->tab_60[((T48D580Type*)master_08)->color_6e];
-        w->map_34->zones_8eec->Make_5EC5D0(t, w->f5e, zid);
+        int f = w->f5e;
+        w->map_34->zones_8eec->Make_5EC5D0(t, f, zid);
     }
     T48DA30Zone* z = ((T48DA30Owner*)owner_int_0c)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
     int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
     if (z->Get_5EC090(pt[0], pt[1]) != za) {
         int x0 = (int)world_x_38;
         int y0 = (int)world_y_alias_3c;
-        if (!z->Check_5EC0B0(x0, y0, pt[0], pt[1], a2, 0))
+        int p0 = pt[0];
+        int p1 = pt[1];
+        if (!z->Check_5EC0B0(x0, y0, p0, p1, a2, 0))
             return 0;
     }
     T48D8D0Pts* l = new T48D8D0Pts(-1);
@@ -2505,12 +2520,16 @@ int C_vt61CE24::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 // Remaining diff: register swap only (original: np/zero in edi, p in esi;
 // ours the reverse) plus count_0c loaded into eax for the < 2 test. Tried:
 // np declared late, combined mode/AddPath condition; permute.py --climb 8: no gain.
+// W8: `(n = count_0c) < 2` gives the original's eax load (55 -> 50). Left:
+// ralog puts the `new` temp of np (w16, prio 64) ahead of p (w12, prio 46);
+// an inner q local and reusing n for count-1 don't change it.
 WIP_FUNC(0x48EFC0)
 int C_vt61CE24::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
 {
 #ifndef MATCHED_NATIVE
     T48EAE0Path* np = 0;
-    if (!pts || ((T48EAE0Pts*)pts)->count_0c < 2)
+    int n;
+    if (!pts || (n = ((T48EAE0Pts*)pts)->count_0c) < 2)
         return 0;
     if (!pendingPath_10C) {
         pendingPath_10C = new T48EAE0Path;
@@ -3473,6 +3492,10 @@ int __cdecl sub_48BF10(int a1);
 // the original needs d refs <= 12 or len refs 5 plus a creation-order move.
 // Tried: d/e/len at function scope, Magnitude() vs explicit sqrt,
 // `len = (d = ...).Magnitude()`, symbol pads 0..63, permute (no gain).
+// W8: slotlog refs tz7 hits5 len4 i3 p19 d15 e7 (12-byte rest 6, 4 $T 1). A
+// list+K&R-qsort simulation finds no refs combination (len 3-8, hits 3-8, d
+// 10-17, tz 5-8, i 2-4) giving the original order: likely a slot shared with
+// another local, or an extra one. Park.
 WIP_FUNC(0x4915B0)
 int C_vt61CE24::Avoid_4915B0(Vector3* pos)
 {
@@ -3824,6 +3847,11 @@ public:
 // them) plus the first switch: the original has no `cmp 3; ja` range check
 // (tried int/unsigned/&3/uchar side). pt[2][3] (y row first) fixes the cursor
 // stack slots; separate xs/ys arrays land swapped whatever the decl order.
+// W8: `default: __assume(0);` drops the first switch's range check, and
+// count before found/best fixes the entry stores (185 -> 178). Left: the
+// original keeps x0 in ebp through phase 1 (`lea edx,[ebp-1]`) and xs[0] in
+// esi, reloading ys[0] after CanReach; ours splits x0 (`dec ebp`) and caches
+// both cursors (xs[0] ebp, ys[0] esi).
 WIP_FUNC(0x4923D0)
 char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
 {
@@ -3839,9 +3867,9 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
 #define ys pt[0]
     xs[0] = 0;
     ys[0] = 0;
+    count = (y1 - y0) * 2 - x0 + x1 + 3;
     found = 0;
     best = 999.0f;
-    count = (y1 - y0) * 2 - x0 + x1 + 3;
     int side = (ux - x0 > x1 - ux) ? 2 : 0;
     switch (side) {
     case 2:
@@ -3860,6 +3888,8 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
         xs[0] = ux;
         ys[0] = y1 + 1;
         break;
+    default:
+        __assume(0);
     }
     if (CanReach_4926B0(xs[0], ys[0])) {
         *outX = xs[0];

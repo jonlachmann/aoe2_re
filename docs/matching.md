@@ -1125,3 +1125,12 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   dword stores is a plain byte loop (0x58E700).
 - BFS neighbour visits: inline helpers with an (nx, ny) signature, reading the mark byte once in the
   helper, reproduce the spilled address (0x486210, 292 -> 41).
+- A conditional goto's target block is laid out right after the test and cross-jumping keeps its
+  tail: put the arm whose tail survives at the label (0x521470).
+- A named local for a call argument (`int f = w->f5e;`) is globally coloured instead of taking a
+  round-robin pick: shifts the cursor for the rest of the function (0x48E790, 0x48DA30). Conversely
+  dropping a named pointer (`T* e = &arr[i];`) for the repeated expression restores a rotation (0x48CF00).
+- `default: __assume(0);` removes VC6's `cmp N; ja` range check when the original has none (0x4923D0).
+- Frame-slot ties: simulating the slot list + K&R quicksort with slotlog reference counts predicts
+  the frame order exactly; use it to see whether any ref-count/IL-order change can reach the original
+  (0x4915B0, 0x4C2B50).

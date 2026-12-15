@@ -99,6 +99,9 @@ C_vt6295D8_54FDB0::C_vt6295D8_54FDB0(int a1, int file)
 // eax,ebx`, plus `or ebx,-1` on the skip path); ours compares an immediate
 // and loads ebx before AddCost. Tried a named/top-level -1 local, == / !=
 // spellings, folded conditions (W5-11: one combined && condition, `-1 !=`).
+// W8: ralog: our #-1 web starts at the AddCost line only; the original has
+// two defs (before the compare and on the skip path). A `none` local set to
+// -1 in both places is constant-propagated away (no change). Park.
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy

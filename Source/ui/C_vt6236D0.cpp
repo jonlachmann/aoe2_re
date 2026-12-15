@@ -418,6 +418,11 @@ void C_vt623804::GradeGrid_4C2900()
 // orders, index vs pointer list loop, row+x cell form; permute 6x60 flat.
 // W5-06: declaration order of c/wm1/hm1 is ignored; a block-scoped `int c` in
 // both loops gives hm1 the orig slot (40 lines) but moves c/wm1 elsewhere.
+// W8 slotlog: c, wm1, hm1 all refs 2 (key 500, tie). A list+K&R-qsort sim
+// gives the original order only if the slot list is wm1, hm1, c, i.e. c's
+// second memory ref must come after wm1's/hm1's in IL order (ours: the grow
+// loop's Pop(&c) precedes `x < wm1`). Block-scoped c's don't share a slot
+// (the first-loop c joins a grow-loop temp's slot). Park.
 WIP_FUNC(0x4C2B50)
 char C_vt623804::PlaceHill_4C2B50(S4C2610Rec r)
 {

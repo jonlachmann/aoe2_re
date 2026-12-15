@@ -361,42 +361,30 @@ void C_cluster_520CE0::M_5214E0()
 // decrements +0x5A4; on that miss the remembered +0x80 hit releases through
 // 0x521A10 and decrements +0x5A0. Only those two tails reach the shared
 // +0x5A8 increment; every miss returns 0.
-// WIP: same 112-byte instruction set as the original but VC6 merges the two
-// identical success tails at the later site; the original keeps the first.
-// Original layout: 5A4 path, tail, then the 5A0 path with `jmp tail`. Tried
-// (batch 12): one shared tail after if/else, goto into the first branch's
-// tail, an ok flag, early returns, inverted Find_5219E0 test: VC6 always puts
-// the 5A0 path inline before the tail.
-// Sweep 2: goto-into-tail placed after the 5A4 return (both label orders), a
-// trailing `success:` label, if/else-if, `while` for the 5A0 test, early
-// `field_0 != 0` return: all keep the 5A0 path inline before the tail.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Wave 6: jumps.sh shows the merge `L386 -> L392` (5A4 tail jumps into the
-// 5A0 copy, the head of the join's pred list); the original keeps the first
-// copy. if/else with one tail, a goto tail, 5A0-first inverted test, an ok
-// flag and while(r) give the same layout.
-// W7-6: an ok: label inside the 5A4 arm with goto from the 5A0 arm, split t
-// test: same 18-line layout.
-WIP_FUNC(0x521470)
+// Matched (W8): `if (Find_5219E0) goto sound;` with the 5A0 arm first and the
+// 5A4 arm at the label. VC6 lays the goto target out right after the test and
+// keeps its tail; the 5A0 arm's identical tail cross-jumps into it.
+MATCH_FUNC(0x521470)
 int C_cluster_520CE0::Release_521470(int a1)
 {
     if (disabled_0 == 0)
     {
         int t = Find_5219B0(a1);
         if (Find_5219E0(a1) != 0)
-        {
-            if (FreeSound_521AC0(a1) == 0)
-                return 0;
-            loaded_count_5a4--;
-            field_5a8++;
-            return 1;
-        }
+            goto sound;
         if (t != 0 && FreeBuffer_521A10(a1) != 0)
         {
             field_5a0--;
             field_5a8++;
             return 1;
         }
+        return 0;
+    sound:
+        if (FreeSound_521AC0(a1) == 0)
+            return 0;
+        loaded_count_5a4--;
+        field_5a8++;
+        return 1;
     }
     return 0;
 }
