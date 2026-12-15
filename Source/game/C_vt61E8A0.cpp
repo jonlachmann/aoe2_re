@@ -142,7 +142,9 @@ struct TCmdObjOwner {             // owning player
     virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
     virtual void V_40(); virtual void V_44();
     virtual void Waypoint_48(int unit, unsigned char* pt, int n);  // +0x48
-    char pad_04[0x9c - 0x4];
+    char pad_04[0x8c - 0x4];
+    TCmdWorld* world_8c;          // +0x8C game world
+    char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
 struct TCmdObjType {              // master object type (+0x08)
@@ -152,7 +154,10 @@ struct TCmdObjType {              // master object type (+0x08)
     short id_16;                  // +0x16
     char pad_18[0x2c - 0x18];
     float f2c;                    // +0x2C
-    char pad_30[0xc4 - 0x30];
+    char pad_30[0x34 - 0x30];
+    float f34;                    // +0x34
+    float f38;                    // +0x38
+    char pad_3c[0xc4 - 0x3c];
     float speed_c4;               // +0xC4
 };
 class C_vt62A628_588330 {         // unit action object (0x52BDA0); app/C_vt62A628.cpp
@@ -162,6 +167,9 @@ public:
                           float y, float z, float range, int a9, int a10, int a11);
     void M_4174A0(char a1);
     int Get_412BD0();             // folded getter: current order
+    void M_412BE0(int v);         // 0x412BE0
+    void M_412BF0(int v);         // 0x412BF0
+    void F_416DA0(int id, int type, float x, float y, float z);  // 0x416DA0
     char pad_04[0x190 - 0x4];
     unsigned char b190;           // +0x190
 };
@@ -208,7 +216,7 @@ struct TCmdObj {
     virtual void V_09C();
     virtual void V_0A0();
     virtual void V_0A4();
-    virtual void V_0A8();
+    virtual char Move_0A8(void* target, float x, float y, int a4);
     virtual void Move_0AC(void* target, int a2, int a3, int a4);
     virtual void V_0B0();
     virtual void V_0B4();
@@ -294,6 +302,7 @@ public:
     void M_46CE10(int a);
     void M_46D390();
     void Order_46DCE0(void* target, int a2, int a3);
+    void Order_46DEF0(void* target, float x, float y, int a4, int a5);
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
     void M_46E290();
@@ -360,6 +369,11 @@ public:
     void Scroll_4AED80(float x, float y);
     void Jump_4ACA30(float x, float y, int a3);
 };
+struct TCmdMap {                  // world map (+0x34): tile width/height
+    char pad_00[8];
+    int w_08;                     // +0x08
+    int h_0c;                     // +0x0C
+};
 class TCmdWorld {                 // the game world at +0x04
 public:
     TCmdObj* Get_5EA420(int id);
@@ -367,7 +381,9 @@ public:
     TCmdGroup* Group_5EB0F0(int id);
     TCmdGroup* NewGroup_5EB120(int a);
     int DeleteEffect_5EB210(int id);
-    char pad_00[0x48];
+    char pad_00[0x34];
+    TCmdMap* map_34;              // +0x34
+    char pad_38[0x48 - 0x38];
     short nplayers_48;            // +0x48
     char pad_4a[2];
     TCmdPlayer** players_4c;      // +0x4C
@@ -899,6 +915,211 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
     }
 }
 #endif
+
+// 0x43B4A0 — execute a kind-3 move command (TCmd03): recall the id list,
+// re-target the first unit, split the list into groups (0x665660) and order
+// each group to the point (0x46DEF0). Then the units are released from their
+// old groups; a spread-out set (more than 8 tiles either way) or a single
+// unit moves to the point, otherwise each unit keeps its offset from the
+// centre, clamped to the map.
+struct TCmd03 {
+    unsigned char kind_00;        // +0x00 = 3
+    unsigned char own_01;         // +0x01 player
+    char pad_02[2];
+    int target_04;                // +0x04
+    unsigned char count_08;       // +0x08
+    char pad_09[3];
+    float x_0c;                   // +0x0C
+    float y_10;                   // +0x10
+    int ids_14[1];                // +0x14
+};
+MATCH_FUNC(0x43B4A0)
+void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
+{
+    int* ids = Ids_43A660(cmd->own_01, &cmd->count_08, (unsigned char*)cmd, 0x14);
+    int n = cmd->count_08;
+    TCmdObj* target = (TCmdObj*)Get_43A700(cmd->target_04);
+    if (n > 0 && comm_25c0->settings_1610->field_4 > 0) {
+        TCmdObj* first = (TCmdObj*)Get_43A700(ids[0]);
+        if (first) {
+            float x, y;
+            if (abs((int)(first->x_38 - cmd->x_0c)) < 9 && abs((int)(first->y_3c - cmd->y_10)) < 9) {
+                x = cmd->x_0c;
+                y = cmd->y_10;
+            } else {
+                x = -1.0f;
+                y = -1.0f;
+            }
+            Target_43E480(first->id_04, -1, x, y);
+        }
+    }
+    g_6670ac.count = 0;
+    g_665660.Build_43ECC0(ids, n, target, cmd->x_0c, cmd->y_10, 1);
+    int i;
+    for (i = 0; i < g_665660.field_A8; i++)
+    {
+        int* gids = g_665660.Ids_43EC20(i);
+        int gcnt = g_665660.Count_43EC00(i);
+        if (gids == 0 || gcnt <= 0)
+            continue;
+        TCmdGroup* g;
+        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        if (gid != -1) {
+            g = world_04->Group_5EB0F0(gid);
+            if (g == 0)
+                continue;
+            if (g->count_d0 != gcnt)
+                g = world_04->NewGroup_5EB120(1);
+        } else
+            g = world_04->NewGroup_5EB120(1);
+        if (g == 0)
+            continue;
+        if (g->Reset_94(1) == 1)
+        {
+            g->field_c8 = g_665660.field_00;
+            for (int k = 0; k < gcnt; k++)
+                g->Add_46BCE0(gids[k], -1);
+            g->M_46CE10(0);
+            g->M_46D390();
+        }
+        if (g_6670ac.count < 40)
+        {
+            g_6670ac.ids[g_6670ac.count] = g->id_c4;
+            g_6670ac.count++;
+        }
+        g->stamp_e0 = g_669554;
+        g->Order_46DEF0(target, cmd->x_0c, cmd->y_10, 0, 0);
+    }
+    for (i = 0; i < g_6670ac.count; i++)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        if (g)
+            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+    }
+    g_669554++;
+    if (g_665660.field_04 > 1) {
+        float minX = 10000.0f;
+        float maxX = 0.0f;
+        float minY = 10000.0f;
+        float maxY = 0.0f;
+        float cx = 0.0f;
+        float cy = 0.0f;
+        int cnt = 0;
+        for (i = 0; i < g_665660.field_04; i++)
+        {
+            TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+            if (u == 0)
+                continue;
+            if (u->group_78 != -1)
+            {
+                TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+                if (g)
+                    g->Remove_46BE70(u->id_04);
+            }
+            if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+                continue;
+            cnt++;
+            if (u->x_38 < minX)
+                minX = u->x_38;
+            else if (u->x_38 > maxX)
+                maxX = u->x_38;
+            if (u->y_3c < minY)
+                minY = u->y_3c;
+            else if (u->y_3c > maxY)
+                maxY = u->y_3c;
+            cx += u->x_38;
+            cy += u->y_3c;
+        }
+        if (maxX - minX <= 8.0f && maxY - minY <= 8.0f) {
+            if (cnt > 0) {
+                cx /= cnt;
+                cy /= cnt;
+            }
+            for (i = 0; i < g_665660.field_04; i++)
+            {
+                TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+                if (u == 0)
+                    continue;
+                if (u->group_78 != -1)
+                {
+                    TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+                    if (g)
+                        g->Remove_46BE70(u->id_04);
+                }
+                if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+                    continue;
+                u->M_52C120();
+                u->SetF_148(1);
+                for (int k = 0; k < g_665660.field_04; k++)
+                {
+                    if (k != i)
+                        u->Link_52C080(g_665660.Unit_43EBB0(k));
+                }
+                float x = u->x_38 - cx + cmd->x_0c;
+                float y = u->y_3c - cy + cmd->y_10;
+                if (x < 0.0)
+                    x = 1.0f;
+                else {
+                    float w = (float)u->owner_0c->world_8c->map_34->w_08;
+                    if (x >= w)
+                        x = w - 1.0f;
+                }
+                if (y < 0.0)
+                    y = 1.0f;
+                else {
+                    float h = (float)u->owner_0c->world_8c->map_34->h_0c;
+                    if (y >= h)
+                        y = h - 1.0f;
+                }
+                if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
+                    u->Move_0A8(target, x, y, 0);
+                else
+                    u->Move_0A8(0, x, y, 0);
+                if (u->Act_52BDA0()) {
+                    u->Act_52BDA0()->M_412BE0(0x2c6);
+                    u->Act_52BDA0()->M_412BF0(0x262);
+                    if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
+                        u->Act_52BDA0()->F_416DA0(target->id_04, target->type_08->id_16, x, y, 0.0f);
+                    else
+                        u->Act_52BDA0()->F_416DA0(-1, -1, x, y, 0.0f);
+                }
+            }
+            return;
+        }
+    }
+    for (i = 0; i < g_665660.field_04; i++)
+    {
+        TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+        if (u == 0)
+            continue;
+        if (u->group_78 != -1)
+        {
+            TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+            if (g)
+                g->Remove_46BE70(u->id_04);
+        }
+        if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+            continue;
+        u->M_52C120();
+        u->SetF_148(1);
+        for (int k = 0; k < g_665660.field_04; k++)
+        {
+            if (k != i)
+                u->Link_52C080(g_665660.Unit_43EBB0(k));
+        }
+        char r = u->Move_0A8(target, cmd->x_0c, cmd->y_10, 0);
+        if (u->Act_52BDA0()) {
+            if (!r) {
+                u->Act_52BDA0()->M_412BE0(0x2c6);
+                u->Act_52BDA0()->M_412BF0(0x262);
+            }
+            if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
+                u->Act_52BDA0()->F_416DA0(target->id_04, target->type_08->id_16, cmd->x_0c, cmd->y_10, 0.0f);
+            else
+                u->Act_52BDA0()->F_416DA0(-1, -1, cmd->x_0c, cmd->y_10, 0.0f);
+        }
+    }
+}
 
 // 0x43BDF0 — execute a (possibly merged) kind-10 unit order: for every unit,
 // refresh the +0x20 value for orders 0x2BC/0x2D9, re-target (orders

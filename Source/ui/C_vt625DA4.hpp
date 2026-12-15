@@ -16,10 +16,16 @@ struct T501EB0Data {
     int field_00;
     int field_04;                 // +0x04 kind
     int field_08;                 // +0x08 (kind 2: 2 = sound)
-    char pad_0c[0x28 - 0x0c];
-    int field_28;                 // +0x28 ctor argument / owned buffer
-    int field_2c;                 // +0x2C
+    int x_0c;                     // +0x0C left
+    int y_10;                     // +0x10 top
+    int w_14;                     // +0x14 width
+    int h_18;                     // +0x18 height
+    char pad_1c[0x24 - 0x1c];
+    int field_24;                 // +0x24 shape frame / font style
+    int field_28;                 // +0x28 ctor argument / owned buffer (text)
+    int field_2c;                 // +0x2C text colour
     int field_30;                 // +0x30 sound id (-1 = none)
+    int field_34;                 // +0x34 fade level (0..100)
 };
 struct T501EB0Node {
     T501EB0Data* field_00;        // +0x00
@@ -48,7 +54,8 @@ public:
     T51E7F0Entry* field_b34;      // +0xB34 shape
     int field_b38[10];            // +0xB38
     int field_b60[4];             // +0xB60 (-1)
-    char pad_b70[0xb78 - 0xb70];
+    int field_b70;                // +0xB70 fade mode (1 = none)
+    int field_b74;                // +0xB74 draw mode (1/2)
     TDrawArea* field_b78;         // +0xB78
     TDrawArea* field_b7c;         // +0xB7C
     TDrawArea* field_b80;         // +0xB80

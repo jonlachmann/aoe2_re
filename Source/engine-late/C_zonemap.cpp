@@ -386,7 +386,7 @@ int TZoneMapData::Count_5EC1F0(unsigned char zone)
         n = 0;
         for (int i = 0; i < w; i++)
             for (int j = 0; j < h; j++)
-                if (*(rows_408[j] + i) == zone)
+                if (rows_408[j][i] == zone)
                     n++;
         *c = n;
     }

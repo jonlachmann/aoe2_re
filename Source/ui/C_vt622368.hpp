@@ -262,7 +262,12 @@ public:
     int total_18;                 // +0x18 cached x1000 position sum (0x4AC1B0)
     int total_1c;                 // +0x1C
     char b20;                     // +0x20 totals valid
-    char pad_21[0x40 - 0x21];
+    char pad_21[0x2c - 0x21];
+    int field_2c;                 // +0x2C group range (0x43ECC0, vs master r_2C)
+    char pad_30[0x34 - 0x30];
+    int field_34;                 // +0x34 grouping by distance on (0x43ECC0)
+    float field_38;               // +0x38 group distance (0x43ECC0)
+    int field_3c;                 // +0x3C height check on (0x43ECC0)
     float field_40[4];            // +0x40
     float field_50[4];            // +0x50
     float field_60[4];            // +0x60
@@ -462,7 +467,7 @@ public:
     VS4VT(33) VS4VT(37)
 #undef VS4VT
     virtual void Build_A4(int id, float x, float y, int a, int b);  // +0xA4 (0x5C7740)
-    virtual bool V42(void** out0, int* out1, int a2, int a3, int a4, int a5, int a6, int a7);  // +0xA8
+    virtual bool V42(void** out0, int* out1, int a2, int a3, int a4, int a5, char a6, int a7);  // +0xA8 (a6 pushed as a byte, 0x5C4C00)
     virtual void s430(); virtual void s440(); virtual void s450();
     virtual void V46();           // +0xB8
     virtual void V47();           // +0xBC

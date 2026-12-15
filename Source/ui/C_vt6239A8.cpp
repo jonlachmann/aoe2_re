@@ -199,6 +199,8 @@ public:
     virtual void Cmd20(RmsCmd_4C7900* c);
     virtual void Cmd24(RmsCmd_4C7900* c);
     virtual void Cmd28(RmsCmd_4C7900* c);
+    virtual void Cmd2c(RmsCmd_4C7900* c);
+    virtual void SetLand_30(int land, int player);   // +0x30 0x4C8A60
 
     char pad_04[0x2884c - 4];
     unsigned char flag_2884c;     // set by 0x4C81C0 frame 0x4F
@@ -256,6 +258,190 @@ public:
     void sub_4CC4F0(RmsCmd_4C7900* c);
     void sub_4C8B20(RmsCmd_4C7900* c);
 };
+
+// 0x4C5AF0 — finish the RMS land/area tables before generation: number the
+// teams (player i joins the team of the first lower player it is allied with),
+// run slot +0x08, place every land without a position at random inside its
+// borders (990 tries keeping the middle third clear on one axis and the
+// +0x2F2C0 or summed-radius distance to other lands; else the map centre),
+// copy the land positions into +0x2691C/+0x26F6C, scale the +0x23C34 and
+// +0x15C amounts by the map size, add one +0x24D3C/+0xAA8 entry per player
+// land, and give each +0x10DC area its lands by kind (0x40 = one copy of the
+// area per team). The `tries = 0` / `= -1` exits and the member (not local)
+// y reproduce the original's branch threading and CSE.
+MATCH_FUNC(0x4C5AF0)
+void C_vt6239A8::M_4C5AF0()
+{
+    int team[9];
+    int nteams = 0;
+    int i, j, n, k;
+    for (i = 1; i < world_140->player_count_48; i++)
+    {
+        for (j = 1; j < i; j++)
+            if (world_140->players_4c[i]->IsAlly_1C(j))
+                break;
+        if (j == i)
+            team[i] = ++nteams;
+        else
+            team[i] = team[j];
+    }
+    ((RmsParser_4C7900*)this)->v08();
+    for (n = 0; n < land_count_28830; n++)
+    {
+        if (land_27414[n].x_08 < 0 || land_27414[n].y_0c < 0)
+        {
+            int w = land_27414[n].right_28 - land_27414[n].left_20 - land_27414[n].f10 * 2;
+            int h = land_27414[n].bottom_2c - land_27414[n].top_24 - land_27414[n].f10 * 2;
+            int w3 = w / 3;
+            int w23 = w - w3;
+            int h3 = h / 3;
+            int h23 = h - h3;
+            int tries = 990;
+            while (tries > 0)
+            {
+                land_27414[n].x_08 = rand_5FCA45() * w / 0x7fff;
+                land_27414[n].y_0c = rand_5FCA45() * h / 0x7fff;
+                if ((land_27414[n].x_08 < w3 || land_27414[n].x_08 > w23) &&
+                    (land_27414[n].y_0c < h3 || land_27414[n].y_0c > h23))
+                    continue;
+                land_27414[n].x_08 = land_27414[n].x_08 + land_27414[n].f10 + land_27414[n].left_20;
+                land_27414[n].y_0c = land_27414[n].top_24 + land_27414[n].f10 + land_27414[n].y_0c;
+                for (k = 0; k < land_count_28830; k++)
+                {
+                    if (k != n && land_27414[k].x_08 > -1 && land_27414[n].y_0c > -1)
+                    {
+                        int dx = land_27414[n].x_08 - land_27414[k].x_08;
+                        int dy = land_27414[n].y_0c - land_27414[k].y_0c;
+                        if (dx < 0) dx = -dx;
+                        if (dy < 0) dy = -dy;
+                        int m = land_27414[n].f14 > land_27414[k].f14 ? land_27414[n].f14 : land_27414[k].f14;
+                        int d = arr_2f2c0[n] >= 0 ? arr_2f2c0[n] : land_27414[k].f10 + land_27414[n].f10 + m;
+                        if (dx < d && dy < d)
+                            break;
+                    }
+                }
+                if (k == land_count_28830)
+                    tries = 0;
+                else if (--tries <= 0)
+                    tries = -1;
+            }
+            if (tries == -1)
+            {
+                land_27414[n].x_08 = width / 2;
+                land_27414[n].y_0c = height / 2;
+            }
+        }
+    }
+    for (i = 0; i < land_count_28830; i++)
+    {
+        pos_2691c[i].x_00 = land_27414[i].x_08;
+        pos_2691c[i].y_04 = land_27414[i].y_0c;
+        pt_26f6c[i].x = land_27414[i].x_08;
+        pt_26f6c[i].y = land_27414[i].y_0c;
+        pt_26f6c[i].c = 0xf;
+    }
+    pt_count_27410 = land_count_28830;
+    for (i = 0; i < terr_count_24d38; i++)
+    {
+        switch (terr_kind_2f450[i])
+        {
+        case 2:
+            terr_23c34[i].f0c *= height * width;
+            terr_23c34[i].f0c /= 10000;
+            if (terr_23c34[i].f00 > 0)
+                terr_23c34[i].f00 = height * width * terr_23c34[i].f00 / 10000;
+            break;
+        case 1:
+            if (terr_23c34[i].f00 > 0)
+                terr_23c34[i].f00 = height * width * terr_23c34[i].f00 / 10000;
+            break;
+        }
+        if (terr_23c34[i].f00 < 0)
+            terr_23c34[i].f00 = height * width * terr_23c34[i].f00 / -100;
+    }
+    for (i = 0; i < land_count_28830; i++)
+    {
+        if (pos_2691c[i].f0c > 0)
+        {
+            quad_24d3c[quad_count_2536c].x = pos_2691c[i].x_00;
+            quad_24d3c[quad_count_2536c].y = pos_2691c[i].y_04;
+            quad_24d3c[quad_count_2536c].c = 0xd;
+            quad_24d3c[quad_count_2536c].d = 0x14;
+            quad_count_2536c++;
+        }
+    }
+    for (i = 0; i < elev_count_aa4; i++)
+    {
+        switch (elev_kind_2f4bc[i])
+        {
+        case 2:
+            elev_15c[i].f08 = height * width * elev_15c[i].f08 / 10000;
+            break;
+        case 1:
+            elev_15c[i].f00 = height * width * elev_15c[i].f00 / 10000;
+            break;
+        }
+    }
+    for (i = 0; i < land_count_28830; i++)
+    {
+        if (pos_2691c[i].f0c > 0)
+        {
+            quad_aa8[quad_count_10d8].x = pos_2691c[i].x_00;
+            quad_aa8[quad_count_10d8].y = pos_2691c[i].y_04;
+            quad_aa8[quad_count_10d8].c = 0xd;
+            quad_aa8[quad_count_10d8].d = 0x14;
+            quad_count_10d8++;
+        }
+    }
+    for (n = 0; n < area_count_23c30; n++)
+    {
+        switch (area_kind_2f650[n])
+        {
+        case 0x40:
+            for (j = area_count_23c30; j < area_count_23c30 + nteams - 1; j++)
+            {
+                area_kind_2f650[j] = -1;
+                area_10dc[j] = area_10dc[n];
+            }
+            for (k = 0; k < land_count_28830; k++)
+            {
+                if (pos_2691c[k].f0c > 0)
+                {
+                    int r;
+                    if (team[pos_2691c[k].f0c] > 1)
+                        r = area_count_23c30 + team[pos_2691c[k].f0c] - 2;
+                    else
+                        r = n;
+                    area_10dc[r].pts[area_10dc[r].count_318].x = pos_2691c[k].x_00;
+                    area_10dc[r].pts[area_10dc[r].count_318].y = pos_2691c[k].y_04;
+                    area_10dc[r].count_318++;
+                }
+            }
+            area_count_23c30 += nteams - 1;
+            break;
+        case 0x41:
+        case 0x42:
+            for (k = 0; k < land_count_28830; k++)
+            {
+                area_10dc[n].pts[area_10dc[n].count_318].x = pos_2691c[k].x_00;
+                area_10dc[n].pts[area_10dc[n].count_318].y = pos_2691c[k].y_04;
+                area_10dc[n].count_318++;
+            }
+            break;
+        case 0x3f:
+            for (k = 0; k < land_count_28830; k++)
+            {
+                if (pos_2691c[k].f0c > 0)
+                {
+                    area_10dc[n].pts[area_10dc[n].count_318].x = pos_2691c[k].x_00;
+                    area_10dc[n].pts[area_10dc[n].count_318].y = pos_2691c[k].y_04;
+                    area_10dc[n].count_318++;
+                }
+            }
+            break;
+        }
+    }
+}
 
 // 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
 // (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
@@ -1034,9 +1220,9 @@ void RmsParser_4C7900::sub_4CC4F0(RmsCmd_4C7900* c)
         return;
     if (c->id_68 != 0x2b)
         return;
-    int* rec = (int*)((char*)this + f2f44c * 0x2c);
-    if (*(int*)((char*)rec + 0x23c3c) == 1)
-        *(int*)((char*)rec + 0x23c5c) = 1;
+    char* rec = (char*)this + f2f44c * 0x2c;
+    if (*(int*)(rec + 0x23c3c) == 1)
+        *(int*)(rec + 0x23c5c) = 1;
 }
 #endif // MATCHED_NATIVE
 
@@ -1094,6 +1280,170 @@ char C_vt6239A8::M_4C82B0(S4C82Arg* a1)
         sub_4378C0_2(g_73fe44, (const char*)0x653d04);
     return 1;
 }
+
+// 0x4C82E0 — slot +0x14: RMS land command. Outside a land block (+0x28864
+// zero) 0x20 create_land / 0x14 create_player_lands open a land range
+// (+0x2F2B4..+0x2F2B8) through slot +0x30 and 0x13 stores the base terrain;
+// inside one, a switch on the command id writes one field of every land in the
+// range from the +0x2F7DC/+0x2F7E0 int arguments or the +0x2F97C command.
+// `last` keeps +0x2F2B8 from the range check in a register for the loops'
+// first test, like the original. Guest-only (RmsParser_4C7900 vcall view).
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4C82E0)
+char C_vt6239A8::Cmd14_4C82E0(S4C82Arg* c)
+{
+    int i;
+    if (field_28864 == 0)
+    {
+        switch (c->field_68)
+        {
+        case 0x20:
+            land_first_2f2b4 = land_count_28830;
+            land_last_2f2b8 = land_count_28830;
+            land_count_28830++;
+            ((RmsParser_4C7900*)this)->SetLand_30(land_first_2f2b4, 0);
+            b_2f2bc = 0;
+            b_2f2bd = 1;
+            return 1;
+        case 0x14:
+            i = land_count_28830;
+            land_first_2f2b4 = i;
+            land_last_2f2b8 = i + world_140->player_count_48 - 2;
+            for (; i <= land_last_2f2b8; i++)
+                ((RmsParser_4C7900*)this)->SetLand_30(i, i - land_first_2f2b4 + 1);
+            land_count_28830 += world_140->player_count_48 - 1;
+            b_2f2bc = 1;
+            b_2f2bd = 0;
+            return 1;
+        case 0x13:
+            b_28834 = (unsigned char)arg_cmd_2f97c->field_68;
+            return 1;
+        default:
+            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            return 1;
+        }
+    }
+    int last;
+    if (land_first_2f2b4 < 0 || (last = land_last_2f2b8) < 0)
+    {
+        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        return 1;
+    }
+    switch (c->field_68)
+    {
+    case 0x47:
+        if (b_2f2bd)
+        {
+            land_27414[land_first_2f2b4].x_08 = field_2f7dc * width / 100;
+            land_27414[land_first_2f2b4].y_0c = field_2f7e0 * height / 100;
+            return 1;
+        }
+        sub_4378C0_2(g_73fe44, (const char*)0x653ed8);
+        return 1;
+    case 0x12:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].area_00 = height * width * field_2f7dc / ((last - land_first_2f2b4 + 1) * 100);
+        return 1;
+    case 0x4a:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].area_00 = field_2f7dc;
+        return 1;
+    case 0x15:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].terrain_04 = arg_cmd_2f97c->field_68;
+        return 1;
+    case 0x17:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].left_20 = width * field_2f7dc / 100;
+        return 1;
+    case 0x18:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].right_28 = width - width * field_2f7dc / 100;
+        return 1;
+    case 0x19:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].top_24 = height * field_2f7dc / 100;
+        return 1;
+    case 0x1a:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].bottom_2c = height - height * field_2f7dc / 100;
+        return 1;
+    case 0x1b:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].b30 = (unsigned char)field_2f7dc;
+        return 1;
+    case 0x1c:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].b18 = (unsigned char)field_2f7dc + 10;
+        return 1;
+    case 0x1d:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+        {
+            int n = i - land_first_2f2b4 + 1;
+            int k;
+            for (k = 1; k < n; k++)
+                if (world_140->players_4c[k]->IsAlly_1C(n))
+                    break;
+            land_27414[i].b18 = (unsigned char)k + 1;
+        }
+        return 1;
+    case 0x1e:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].b18 = (unsigned char)(rand_5FCA45() * (world_140->player_count_48 - 1) / 0x7fff) + 2;
+        return 1;
+    case 0x1f:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].f14 = field_2f7dc;
+        return 1;
+    case 0x48:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            pos_2691c[i].f08 = field_2f7dc + 10;
+        return 1;
+    case 0x16:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].f10 = field_2f7dc;
+        return 1;
+    case 0x49:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            land_27414[i].f1c = field_2f7dc;
+        return 1;
+    case 0x56:
+        for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
+            arr_2f2c0[i] = field_2f7dc;
+        return 1;
+    case 0x21:
+        if (b_2f2bd)
+        {
+            int v = field_2f7dc;
+            if (v < 0 && v > 9)
+            {
+                sub_4378C0_2(g_73fe44, (const char*)0x653eb4);
+                return 1;
+            }
+            if (v >= world_140->player_count_48)
+            {
+                sub_4378C0_2(g_73fe44, (const char*)0x653e84);
+                if (b_2f2bd)
+                {
+                    land_count_28830--;
+                    field_26f4c--;
+                }
+                b_2f2bd = 0;
+                return 1;
+            }
+            pos_2691c[land_first_2f2b4].f0c = v;
+            if (pos_2691c[land_first_2f2b4].f08 == 0)
+                pos_2691c[land_first_2f2b4].f08 = 1;
+            return 1;
+        }
+        sub_4378C0_2(g_73fe44, (const char*)0x653e58);
+        return 1;
+    default:
+        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        return 1;
+    }
+}
+#endif // MATCHED_NATIVE
 
 // 0x4C8A60 — fill the 52-byte record +0x27414 and the +0x26924/+0x26928 pair
 // for index a1. WIP: the +0x2742C byte store and the first index lea are

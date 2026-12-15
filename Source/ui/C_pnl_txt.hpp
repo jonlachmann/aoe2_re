@@ -90,6 +90,7 @@ public:
     void M_4BB9E0(int a1, int a2);
     void M_4BBBD0(int a1, unsigned char a2);
     void M_4BBA80(int color, int shadow);  // 0x4BBA80 set text colours
+    void M_4BB930(int index);     // 0x4BB930 colours from app colour record (body: S4BB990 view)
     void M_4BBA40(int v);
     void M_4BBAC0(int a, unsigned char b);
     int M_4BCE40();

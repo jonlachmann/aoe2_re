@@ -263,6 +263,182 @@ void C_vt6256F8::M_4F3830()
     Base()->field_b74->M_4AF980(1);
 }
 
+// 0x4F3B70 — slot +0x15C override (fillPlayers): with a saved game loaded,
+// show each player slot's saved number, colour, team, name and civ in the
+// player rows (the +0x840.. control columns of the 0x6258F8 base).
+// WIP (full size, ~210 diff lines): register roles differ (original: this
+// in ebp at entry, p in esi, slot in edi; ours this/edi, p/ebp, slot/esi;
+// ralog: the row-pointer IV (prio 883) takes ebx, then c is coloured with
+// ebp), which also stops the hoisted `push slot` before the valid/not-valid
+// log branch. Drop-down fill: VC6 sinks the M_4B2910 call of the three
+// type arms into one copy, the original keeps the type-3 call and lets the
+// type-2/4 arm jump into the default arm's copy; the select (0x4B2A10 ->
+// 0x4B2810) follows the st==2 arm in the original. Tried: nested/switch/
+// goto shapes, per-arm select, callee alias for the type-3 call.
+extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
+typedef void (__cdecl *Log4_4F3B70)(int, int, char*, int);
+typedef void (__cdecl *Log5_4F3B70)(int, int, char*, int, int);
+typedef void (__cdecl *LogS_4F3B70)(int, int, char*, int, char*);
+typedef int (__cdecl *Sprintf2_4F3B70)(char*, char*);
+typedef int (__cdecl *Sprintf3_4F3B70)(char*, char*, int);
+typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
+#define REC hdr_ddc.players_5c4[slot]
+WIP_FUNC(0x4F3B70)
+void C_vt6256F8::M_4F3B70()
+{
+    char buf[500];
+    if (!field_da4)
+        return;
+    for (int i = 0; i < 8; i++) {
+        int p = i + 1;
+        if (!field_da4)
+            return;
+        int slot = g_664520->M_4323F0((char*)&hdr_ddc, p);
+        if (slot == 14 || slot < 0 || slot > 8)
+            return;
+        int st = g_664520->M_42D580(p);
+        int mine = g_664520->M_42D470() == p;
+        if (st == 2) {
+            ((C_vt621F6C*)pics_dbc[i])->slot_05(0);
+            Base()->field_8c0[i]->slot_05(g_6645c4->M_421860(i));
+            Base()->field_8e0[i]->slot_63((char*)g_6645c4->M_4218A0(i), 0);
+            Base()->field_8e0[i]->slot_05(1);
+        } else {
+            Base()->field_940[i]->M_5AC1C0(0);
+            Base()->field_8c0[i]->slot_05(0);
+            Base()->field_8e0[i]->slot_05(0);
+            if (hdr_ddc.players_5c4[p].type_04 == 3 || hdr_ddc.players_5c4[p].type_04 == 4)
+                st = 4;
+        }
+        int colour;
+        if (REC.used_00)
+            colour = REC.colour_94;
+        else
+            colour = 0;
+        ((Sprintf3_4F3B70)sub_5FCE14)(buf, "%d", colour);
+        Base()->field_900[i]->slot_63(buf, 0);
+        switch (colour) {
+        case 1: Base()->field_900[i]->M_4BBA80(0xff0000, 0); break;
+        case 2: Base()->field_900[i]->M_4BBA80(0xff, 0); break;
+        case 3: Base()->field_900[i]->M_4BBA80(0xff00, 0); break;
+        case 4: Base()->field_900[i]->M_4BBA80(0xffff, 0); break;
+        case 5: Base()->field_900[i]->M_4BBA80(0xffff00, 0); break;
+        case 6: Base()->field_900[i]->M_4BBA80(0xff00ff, 0); break;
+        case 7: Base()->field_900[i]->M_4BBA80(0xdfdfdf, 0); break;
+        case 8: Base()->field_900[i]->M_4BBA80(0x182ff, 0); break;
+        }
+        if (st == 2 || st == 4)
+            Base()->field_900[i]->slot_05(1);
+        else
+            Base()->field_900[i]->slot_05(0);
+        Base()->field_960[i]->M_4AF980(1);
+        int team;
+        if (REC.used_00)
+            team = REC.team_9c;
+        else
+            team = 1;
+        team--;
+        if (team == 0)
+            strcpy(buf, "-");
+        else
+            ((Sprintf3_4F3B70)sub_5FCE14)(buf, "%d", team);
+        Base()->field_920[i]->slot_63(buf, 0);
+        Base()->field_920[i]->slot_05(0);
+        if (st == 2 || st == 4)
+            Base()->field_920[i]->slot_05(1);
+        Base()->field_980[i]->M_4AF980(1);
+        Base()->field_980[i]->SetState_F4(team);
+        int c;
+        if (st == 2 && !g_664520->M_42F5C0(p))
+            c = 0xff;
+        else
+            c = 0xff00;
+        Base()->field_9a0[i]->M_4B1AB0(c, 0);
+        Base()->field_840[i]->M_4BBA80(c, 0);
+        Base()->field_9a0[i]->M_4B2AD0();
+        if (st == 2) {
+            Base()->field_9a0[i]->M_4B2910((char*)g_664520->M_42DB70(p), st);
+            Base()->field_9a0[i]->M_4B2940(0x25d4, 1);
+        } else if (!REC.used_00) {
+            Base()->field_9a0[i]->M_4B2940(0x25d4, 1);
+        } else if (REC.type_04 == 2 || REC.type_04 == 4) {
+            ((Sprintf2_4F3B70)sub_5FCE14)(buf, REC.name_10);
+            Base()->field_9a0[i]->M_4B2910(buf, 0);
+        } else if (REC.type_04 == 3) {
+            ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
+            Base()->field_9a0[i]->M_4B2910(buf, 4);
+        } else {
+            ((C_vt621F6C*)pics_dbc[i])->slot_05(1);
+            ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
+            Base()->field_9a0[i]->M_4B2940(0x25d4, 1);
+            Base()->field_9a0[i]->M_4B2910(buf, 0);
+        }
+        Base()->field_9a0[i]->M_4B2810(Base()->field_9a0[i]->M_4B2A10(REC.type_04 == 3 ? 4 : st));
+        int ready = 0;
+        if (REC.used_00) {
+            ((Log4_4F3B70)sub_4378C0)(g_664520->field_160c, 8, "fillPlayers: headerIndex is valid - %d", slot);
+            if (st == 2) {
+                if (g_664520->M_42F5C0(p))
+                    c = 0xff00;
+                else
+                    c = 0xff;
+                strcpy(buf, REC.name_10);
+            } else {
+                int t = REC.type_04;
+                if (t != 2 && t != 4) {
+                    if (t == 3) {
+                        ((Log5_4F3B70)sub_4378C0)(g_664520->field_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
+                        ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
+                        c = 0xff00;
+                    } else {
+                        ((Log5_4F3B70)sub_4378C0)(g_664520->field_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
+                        ((C_vt621F6C*)pics_dbc[i])->slot_05(1);
+                        ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
+                        c = 0xffff;
+                    }
+                } else {
+                    ((Log5_4F3B70)sub_4378C0)(g_664520->field_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
+                    ((Sprintf2_4F3B70)sub_5FCE14)(buf, REC.name_10);
+                    ready = 1;
+                    c = 0xff00;
+                }
+            }
+        } else {
+            ((Log4_4F3B70)sub_4378C0)(g_664520->field_160c, 8, "fillPlayers: headerIndex is NOT valid - %d", slot);
+            strcpy(buf, Base()->GetString_4A2180(0x25d4));
+            c = 0xff00;
+        }
+        Base()->field_840[i]->slot_63(buf, 0);
+        ((LogS_4F3B70)sub_4378C0)(g_664520->field_160c, 8, "playerNameText[%d]->set_text(%s)", i, buf);
+        Base()->field_9a0[i]->M_4B1AB0(c, 0);
+        Base()->field_840[i]->M_4BBA80(c, 0);
+        if (ready)
+            Base()->field_840[i]->M_4BB930(8);
+        int civ;
+        if (REC.used_00)
+            civ = REC.civ_98;
+        else
+            civ = 1;
+        ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", Base()->GetString_4A2180(civ + 0x27f6));
+        Base()->field_880[i]->slot_63(buf, 0);
+        Base()->field_880[i]->slot_05(0);
+        if (st == 2 || st == 4)
+            Base()->field_880[i]->slot_05(1);
+        Base()->field_9c0[i]->slot_05(0);
+        if (g_664520->M_42D490() && !mine && !field_d34
+            && (REC.type_04 == 1 || REC.type_04 == 3) && REC.used_00) {
+            Base()->field_9a0[i]->slot_05(1);
+            Base()->field_840[i]->slot_05(0);
+        } else {
+            Base()->field_9a0[i]->slot_05(0);
+            Base()->field_840[i]->slot_05(1);
+        }
+        Base()->field_8a0[i]->slot_05(0);
+    }
+}
+
+#undef REC
+
 // 0x4F4300 — slot +0x170 override: with a saved game loaded, run the base
 // refresh (0x4FE3B0), disable +0xD30, then per player show the +0x9A0
 // drop-down instead of the name label when another, open (type 1/3, used)

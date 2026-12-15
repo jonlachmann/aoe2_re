@@ -97,5 +97,5 @@ public:
     virtual void slot_084();  // slot +0x150: sub_4A5920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_085();  // slot +0x154: sub_4A6730 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    void method_000();  // sub_4D9B10 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_4D9B10 [matched]: same object, connected by this-edge call sites — Source/ui/C_scr_game.cpp
 };

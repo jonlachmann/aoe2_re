@@ -113,3 +113,205 @@ int T43EB70::AddGroup_43EC50(int* ids, int n)
     field_A8++;
     return 1;
 }
+
+// 0x43ECC0 — build the unit groups of an order: drop dead ids, take whole
+// formations (group +0xF4 == 1) or the members a group knows, add special
+// classes and units in range of the target/point singly, then repeatedly take
+// the unit with the most close neighbours (same height when the player's
+// +0x3C flag is set) together with those neighbours.
+#include "sim/C_vt62C1E0.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_vt622368.hpp"
+#include "gfx/C_vt620A64.hpp"
+extern float g_651144;
+static inline C_vt62D238* W43ECC0() { return g_6645c4->field_41c; }
+MATCH_FUNC(0x43ECC0)
+void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6)
+{
+    int list[40];
+    int group[40];
+    int i, j;
+    C_vt61CE24* obj;
+    C_vt622368* player;
+
+    Other_43EB90();
+    if (!ids || n <= 0)
+        return;
+    obj = W43ECC0()->GetObject_5EA420(ids[0]);
+    if (!obj)
+        return;
+    player = (C_vt622368*)obj->field_0C;
+    if (!player)
+        return;
+    field_00 = player->player_id;
+
+    for (int k = 0; k < n; k++) {
+        if (!W43ECC0()->GetObject_5EA420(ids[k]))
+            list[k] = -1;
+        else
+            list[k] = ids[k];
+    }
+
+    for (i = 0; i < n; i++) {
+        int id = list[i];
+        if (id == -1)
+            continue;
+        int gid = W43ECC0()->GetObject_5EA420(id)->field_78;
+        if (gid == -1)
+            continue;
+        C_vt620A64* grp = (C_vt620A64*)W43ECC0()->FindEffect_5EB0F0(gid);
+        if (!grp)
+            continue;
+        if (grp->field_F4 == 1) {
+            AddGroup_43EC50(grp->ids_D8, grp->count_D0);
+            for (j = 0; j < n; j++) {
+                if (list[j] == -1)
+                    continue;
+                C_vt61CE24* o = W43ECC0()->GetObject_5EA420(list[j]);
+                if (!o)
+                    continue;
+                int gid2 = o->field_78;
+                C_vt620A64* g = (C_vt620A64*)W43ECC0()->FindEffect_5EB0F0(gid2);
+                if (!g)
+                    continue;
+                if (g->id_C4 == grp->id_C4)
+                    list[j] = -1;
+            }
+        } else {
+            int cnt = 1;
+            group[0] = id;
+            list[i] = -1;
+            for (j = 0; j < n; j++) {
+                int id2 = list[j];
+                if (id2 != -1 && grp->Has_46C0C0(id2)) {
+                    group[cnt] = id2;
+                    cnt++;
+                    list[j] = -1;
+                }
+            }
+            if (cnt > 1)
+                AddGroup_43EC50(group, cnt);
+            else
+                Add_43EBD0(group[0]);
+        }
+    }
+
+    if (!player->field_34) {
+        for (i = 0; i < n; i++)
+            if (list[i] != -1)
+                Add_43EBD0(list[i]);
+        return;
+    }
+
+    for (i = 0; i < n; i++) {
+        if (list[i] == -1)
+            continue;
+        obj = W43ECC0()->GetObject_5EA420(list[i]);
+        S622368Obj* m = (S622368Obj*)obj->field_08;
+        short c = m->s16;
+        if (c != 4 && c != 0x3a && c != 0x15 && c != 2 && c != 0x14 && c != 0x16 && c != 0x35 && c != 0x36) {
+            if (a6)
+                continue;
+            float r = (float)player->field_2c;
+            if (r < m->r_2C)
+                r = m->r_2C;
+            if (target) {
+                if (obj->Dist_52B460(target) > r)
+                    continue;
+            } else {
+                if (x == -1.0f)
+                    continue;
+                if (obj->Dist_52B510(x, y, obj->CopyE4_407CB0().y) > r)
+                    continue;
+            }
+        }
+        if (Add_43EBD0(obj->field_04) == 1)
+            list[i] = -1;
+    }
+
+    int left = 0;
+    for (i = 0; i < n; i++)
+        if (list[i] != -1)
+            left++;
+    while (left > 0) {
+        int best = 0;
+        int bestIdx = -1;
+        int bestId = -1;
+        for (i = 0; i < n; i++) {
+            if (list[i] == -1)
+                continue;
+            C_vt61CE24* a = W43ECC0()->GetObject_5EA420(list[i]);
+            int cnt = 1;
+            for (j = 0; j < n; j++) {
+                if (list[j] == -1 || list[j] == a->field_04)
+                    continue;
+                C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
+                short ca = ((S622368Obj*)a->field_08)->s16;
+                if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->field_08)->s16 != 4 && ((S622368Obj*)b->field_08)->s16 != 0x3a)
+                    continue;
+                if (ca != 4 && ca != 0x3a) {
+                    short cb = ((S622368Obj*)b->field_08)->s16;
+                    if (cb == 4 || cb == 0x3a)
+                        continue;
+                }
+                if (player->field_3c == 1) {
+                    float ha = a->Get_48E2D0();
+                    if ((float)fabs(ha - b->Get_48E2D0()) > g_651144)
+                        continue;
+                }
+                Vector3 d;
+                d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+                double v = d.z;
+                v = (float)sqrt(d.x * d.x + v * v);
+                if (v <= player->field_38)
+                    cnt++;
+            }
+            if (cnt > best) {
+                bestIdx = i;
+                bestId = a->field_04;
+                best = cnt;
+            }
+        }
+        if (bestId == -1)
+            return;
+        group[0] = bestId;
+        list[bestIdx] = -1;
+        int cnt = 1;
+        C_vt61CE24* a = W43ECC0()->GetObject_5EA420(bestId);
+        for (j = 0; j < n; j++) {
+            if (list[j] == -1 || list[j] == bestId)
+                continue;
+            C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
+            short ca = ((S622368Obj*)a->field_08)->s16;
+            if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->field_08)->s16 != 4 && ((S622368Obj*)b->field_08)->s16 != 0x3a)
+                continue;
+            if (ca != 4 && ca != 0x3a) {
+                short cb = ((S622368Obj*)b->field_08)->s16;
+                if (cb == 4 || cb == 0x3a)
+                    continue;
+            }
+            if (player->field_3c == 1) {
+                float ha = a->Get_48E2D0();
+                if ((float)fabs(ha - b->Get_48E2D0()) > g_651144)
+                    continue;
+            }
+            Vector3 d;
+            d = a->CopyE4_407CB0() - b->CopyE4_407CB0();
+            double v = d.z;
+            v = (float)sqrt(d.x * d.x + v * v);
+            if (v <= player->field_38) {
+                list[j] = -1;
+                group[cnt] = b->field_04;
+                cnt++;
+            }
+        }
+        if (cnt > 1) {
+            AddGroup_43EC50(group, cnt);
+            left -= cnt;
+        } else {
+            Add_43EBD0(bestId);
+            left--;
+        }
+    }
+}

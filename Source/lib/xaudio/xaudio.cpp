@@ -10,6 +10,24 @@
 #include <setjmp.h>
 #endif
 
+struct XaRing {
+    unsigned base_0;                // +0x00
+    unsigned end_4;                 // +0x04
+    unsigned wr_8;                  // +0x08
+    unsigned rd_c;                  // +0x0C
+};
+
+// 0x5F4100 out of address order on purpose: VC5 register roles for this tiny
+// body depend on the TU state before it; place it first (like 0x5F3A80).
+// WIP: roles still arg ecx/rd esi/wr edx vs original arg edx/rd esi/wr ecx.
+WIP_FUNC(0x5F4100)
+int __cdecl XaRingUsed_5F4100(XaRing* r)
+{
+    if (r->rd_c <= r->wr_8)
+        return r->wr_8 - r->rd_c;
+    return (r->end_4 - r->base_0) - r->rd_c + r->wr_8;
+}
+
 // 0x5F3A80 out of address order on purpose: VC5's load scheduling for this
 // body depends on the TU state before it (it flipped as unrelated functions
 // were added above it); as the first function it is stable.
@@ -1884,12 +1902,6 @@ struct XaBits {                   // private +0x08
     int f28;                      // +0x28 next header pending
     XaHeader hdr_2c;              // +0x2C next frame's header
 };
-struct XaRing {
-    unsigned base_0;                // +0x00
-    unsigned end_4;                 // +0x04
-    unsigned wr_8;                  // +0x08
-    unsigned rd_c;                  // +0x0C
-};
 struct XaChan {                   // 0x1B04 bytes
     XaHybrid h;                   // +0x0000
     int count_1b00;               // +0x1B00
@@ -2683,14 +2695,6 @@ void __cdecl XaRingWrite_5F4020(XaRing* r, const void* src, unsigned n)
         r->wr_8 = r->base_0;
 }
 
-// WIP: register roles: original rd in esi, wr in ecx, late `push edi` in the wrap path; ours rd edx, wr esi and the short path first.
-WIP_FUNC(0x5F4100)
-int __cdecl XaRingUsed_5F4100(XaRing* r)
-{
-    if (r->rd_c > r->wr_8)
-        return (r->end_4 - r->base_0) - r->rd_c + r->wr_8;
-    return r->wr_8 - r->rd_c;
-}
 
 // Under VC6 (matches under VC5): the original pops after each call (add esp,4 twice); VC6 merges them (see 0x5EE520).
 // 0x5F4130 — read n bytes from the ring (dst 0: just skip).

@@ -30,7 +30,8 @@ public:
     int d6c[8];                   // +0x6C
     short w8c[8];                 // +0x8C
     int d9c[8];                   // +0x9C
-    int fbc, fc0, fc4;            // +0xBC
+    float fbc;                    // +0xBC rate sum
+    int fc0, fc4;                 // +0xC0
     short wc8, wca;               // +0xC8
     S538660* Init_538660(Own538660* owner, int a2);
     void M_538B50(int a2);

@@ -175,6 +175,7 @@ public:
     int M_4F4500(int a1);
     int M_4F47C0();                     // slot +0x16C override (launch)
     void M_4F3830();
+    void M_4F3B70();                    // slot +0x15C override (fillPlayers)
     int M_4F6610();                     // play the selected civ's music
     // This class derives from the 0x6258F8 setup screen; its typed controls.
     C_vt6258F8* Base() { return (C_vt6258F8*)this; }

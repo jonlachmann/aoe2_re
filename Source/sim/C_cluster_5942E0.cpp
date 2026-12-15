@@ -557,7 +557,8 @@ int C_cluster_5942E0::Root_594C00(S595420* r)
 // found child itself (its loop tests the child's count).
 // WIP: only the count==0 exit differs: the original jumps to the shared
 // loop-exit epilogue, ours (early push ebp needs the two returns) gets its own.
-// One-return forms push ebp late; tried while/for/goto/else variants.
+// One-return forms push ebp late; tried while/for/goto/else variants, and a
+// function-scope `int d;` assigned late (still late push).
 WIP_FUNC(0x594C40)
 int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
 {

@@ -14,7 +14,7 @@ public:
     virtual void slot_002();  // slot +0x008: sub_4CBFC0 [lifted]
     virtual void slot_003();  // slot +0x00C: sub_4CBD90 [matched] — Source/ui/C_vt623BA8.cpp
     virtual void slot_004();  // slot +0x010: sub_4C82B0 [matched] — Source/ui/C_vt6239A8.cpp
-    virtual void slot_005();  // slot +0x014: sub_4C82E0 [lifted]
+    virtual void slot_005();  // slot +0x014: sub_4C82E0 [matched] — Source/ui/C_vt6239A8.cpp
     virtual void slot_006();  // slot +0x018: sub_4CC4F0 [wip] — Source/ui/C_vt6239A8.cpp
     virtual void slot_007();  // slot +0x01C: sub_4C8E20 [matched] — Source/ui/C_vt6239A8.cpp
     virtual void slot_008();  // slot +0x020: sub_4C8EF0 [lifted]

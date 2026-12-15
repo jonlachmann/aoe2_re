@@ -693,6 +693,203 @@ T_55B520::T_55B520(int player, int fd)
 #pragma function(memset)
 #endif
 
+// 0x55CD10 — destructor of the AI player's +0x1658 object (vtable 0x62983C):
+// free the +0x1144 lists, and when learning is on (+0xF80 == 1) write the
+// learned state (map size, the +0xF7C and +0x2BC records still in use, the
+// four +0x114C tables, the +0x2E0 / +0x2F0 lists) to the file named at +0xF84;
+// for the human player (or all, world byte +0x216 == 0xFF) dump the +0x11E0
+// block to the +0x120C file. Then free the tables; the member lists free
+// themselves (inline dtor), the grid via 0x4734D0, the base via 0x410840.
+// One-function dtor view (match.py needs the address in the class name).
+// local view kept: address-named dtor view of the same object as T_55B520 (the
+// member lists need the inline dtor here, the ctor's unwind calls 0x40B4C0).
+// WIP, full size (50 byte misses): only scratch registers in the two list
+// writes (+0x2E0 / +0x2F0) and the +0x100 load after them. The original stores
+// the count then reuses eax for `lea eax, [v]` (ours: lea ecx, store after the
+// pushes); from there every inlined Ref/Grow pick is one register on (ralog -l:
+// L `v = list_2e0.count` eax, `&v` ecx; the original's lea is not a round-robin
+// pick). Tried an inline WriteInt(fd, v) helper, `&(v = count)`, a block local.
+// Separate block-scoped loop counters fixed the [base+index] SIB order and a
+// local for each freed pointer fixed the free() argument registers.
+#ifndef MATCHED_NATIVE
+int __cdecl sub_4BE7E0(int a1, int a2, int a3);           // open
+int __cdecl sub_4BE860(int a1);                           // close
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
+struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-line copy 0x40B4C0)
+    ~ListD55FA40()
+    {
+        if (data) {
+            sub_5F90B0(data);
+            data = 0;
+        }
+        count = 0;
+        limit = 0;
+        cap = 0;
+    }
+};
+struct World_55CD10 { char pad_00[0x216]; unsigned char human_216; };
+struct Res_55CD10 { char pad_00[0x8c]; World_55CD10* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Player_55CD10 { char pad_00[0xf0]; Res_55CD10* res_f0; };
+class T_55CD10 : public B_55B520 {
+public:
+    ~T_55CD10();
+    ListD55FA40 list_f0;           // +F0
+    Player_55CD10* player_100;  // +100
+    int f104;                   // +104
+    int a108[40];               // +108
+    int f1a8;                   // +1A8
+    int a1ac[8][4];             // +1AC
+    int a22c[8][4];             // +22C
+    int f2ac, f2b0, f2b4;       // +2AC
+    int count_2b8;              // +2B8
+    Rec55FA40* recs_2bc;        // +2BC
+    ListD55FA40 list_2c0;          // +2C0
+    ListD55FA40 list_2d0;          // +2D0
+    ListD55FA40 list_2e0;          // +2E0
+    ListD55FA40 list_2f0;          // +2F0
+    G_55B520 grid_300;          // +300
+    ListD55FA40 list_328;          // +328
+    ListD55FA40 list_338;          // +338
+    int counts_348[750];        // +348
+    int count_f00;              // +F00
+    int f04[2];                 // +F04
+    int f0c[2];                 // +F0C
+    int count_f14;              // +F14
+    Rec8_55FA40* recs_f18;      // +F18
+    int cur_f1c;                // +F1C
+    Slot55FA40 slots_f20[2];    // +F20
+    int count_f78;              // +F78
+    RecF7C_55FA40* recs_f7c;    // +F7C
+    int f80;                    // +F80
+    char name_f84[0x100];       // +F84
+    Cell55FA40 cells_1084[4][4]; // +1084
+    int** lists_1144;           // +1144
+    int* counts_1148;           // +1148
+    Rec18_55FA40* recs_114c[4]; // +114C
+    int counts_115c[4];         // +115C
+    int caps_116c[4];           // +116C
+    int a117c[4];               // +117C
+    int a118c[4];               // +118C
+    int a119c[4];               // +119C
+    int a11ac[4];               // +11AC
+    int best_11bc[4];           // +11BC
+    int ids_11cc[4];            // +11CC
+    int f11dc;                  // +11DC
+    int a11e0[11];              // +11E0
+    char name_120c[0x100];      // +120C
+    char a130c[9];              // +130C
+    char a1315[9];              // +1315
+    char pad_131e[2];
+    int f1320, f1324, f1328, f132c, f1330; // +1320
+    int f1334;                  // +1334
+    int table_1338[8][0x66];    // +1338
+    int arr_1ff8[8];            // +1FF8
+    int arr_2018[8];            // +2018
+    int arr_2038[8];            // +2038
+    int f2058;                  // +2058
+    int f205c;                  // +205C
+    ListD55FA40 list_2060;         // +2060
+    ListD55FA40 list_2070;         // +2070
+    ListD55FA40 list_2080;         // +2080
+};
+WIP_FUNC(0x55CD10)
+T_55CD10::~T_55CD10()
+{
+    for (int i1 = 0; i1 < 4; i1++) {
+        int* l = lists_1144[i1];
+        sub_5F90B0(l);
+    }
+    {
+        void* p = lists_1144;
+        sub_5F90B0(p);
+    }
+    {
+        void* p = counts_1148;
+        sub_5F90B0(p);
+    }
+    if (f80 == 1) {
+        int fd = sub_4BE7E0((int)name_f84, 0x8301, 0x180);
+        if (fd != -1) {
+            int n;
+            int v;
+            sub_4BEBD0(fd, &f2ac, 4);
+            sub_4BEBD0(fd, &f2b0, 4);
+            n = 0;
+            for (int i2 = 0; i2 < count_f78; i2++)
+                if (recs_f7c[i2].id_0 != -1)
+                    n++;
+            sub_4BEBD0(fd, &n, 4);
+            for (int i3 = 0; i3 < count_f78; i3++)
+                if (recs_f7c[i3].id_0 != -1)
+                    sub_4BEBD0(fd, &recs_f7c[i3], 0x18);
+            n = 0;
+            for (int i4 = 0; i4 < count_2b8; i4++)
+                if (recs_2bc[i4].id_0 != -1)
+                    n++;
+            sub_4BEBD0(fd, &n, 4);
+            for (int i5 = 0; i5 < count_2b8; i5++) {
+                if (recs_2bc[i5].id_0 != -1) {
+                    sub_4BEBD0(fd, &recs_2bc[i5].id_0, 4);
+                    sub_4BEBD0(fd, &recs_2bc[i5].cls_4, 2);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f6, 2);
+                    sub_4BEBD0(fd, &recs_2bc[i5].x_8, 1);
+                    sub_4BEBD0(fd, &recs_2bc[i5].y_9, 1);
+                    sub_4BEBD0(fd, &recs_2bc[i5].z_a, 1);
+                    sub_4BEBD0(fd, &recs_2bc[i5].b_b, 1);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f_c, 2);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f10, 4);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f14, 1);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f18, 4);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f1c, 4);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f20, 4);
+                    sub_4BEBD0(fd, &recs_2bc[i5].time_24, 4);
+                    sub_4BEBD0(fd, &recs_2bc[i5].f28, 4);
+                }
+            }
+            for (int i6 = 0; i6 < 4; i6++) {
+                sub_4BEBD0(fd, &caps_116c[i6], 4);
+                sub_4BEBD0(fd, &counts_115c[i6], 4);
+                if (caps_116c[i6])
+                    sub_4BEBD0(fd, recs_114c[i6], caps_116c[i6] * 0x18);
+            }
+            v = list_2e0.count;
+            sub_4BEBD0(fd, &v, 4);
+            for (int i7 = 0; i7 < list_2e0.count; i7++) {
+                v = list_2e0.Ref(i7);
+                sub_4BEBD0(fd, &v, 4);
+            }
+            v = list_2f0.count;
+            sub_4BEBD0(fd, &v, 4);
+            for (int i8 = 0; i8 < list_2f0.count; i8++) {
+                v = list_2f0.Ref(i8);
+                sub_4BEBD0(fd, &v, 4);
+            }
+            sub_4BE860(fd);
+        }
+    }
+    Res_55CD10* r = player_100->res_f0;
+    if (r->world_8c->human_216 == r->id_9c || r->world_8c->human_216 == 0xff) {
+        int fd2 = sub_4BE7E0((int)name_120c, 0x8301, 0x180);
+        if (fd2 != -1) {
+            sub_4BEBD0(fd2, a11e0, 0x2c);
+            sub_4BE860(fd2);
+        }
+    }
+    if (recs_2bc)
+        sub_5F90B0(recs_2bc);
+    if (recs_f18)
+        sub_5F90B0(recs_f18);
+    if (recs_f7c)
+        sub_5F90B0(recs_f7c);
+    for (int i9 = 0; i9 < 4; i9++) {
+        if (recs_114c[i9]) {
+            sub_5F90B0(recs_114c[i9]);
+            recs_114c[i9] = 0;
+        }
+    }
+}
+#endif
+
 // 0x55D4E0 — cache the map size (+0x2AC/+0x2B0) and build the AI file
 // name at +0x120C from the current player profile (or the default name).
 #ifndef MATCHED_NATIVE

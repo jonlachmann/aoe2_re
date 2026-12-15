@@ -8,8 +8,8 @@ class C_cluster_57E250 {
 public:
     void method_000();  // sub_57E250 [matched] — Source/sim/C_vt629C5C.cpp
     void method_001();  // sub_57E4E0 [matched] — Source/sim/C_vt629C5C.cpp
-    void method_002();  // sub_57EDF0 [lifted]
-    void method_003();  // sub_57F0E0 [lifted]
+    void method_002();  // sub_57EDF0 [matched] — Source/sim/C_vt629C5C.cpp
+    void method_003();  // sub_57F0E0 [matched] — Source/sim/C_vt629C5C.cpp
     void method_004();  // sub_580240 [matched] — Source/sim/C_vt629C5C.cpp
-    void method_005();  // sub_581340 [lifted]
+    void method_005();  // sub_581340 [matched] — Source/sim/C_cluster_580060.cpp
 };

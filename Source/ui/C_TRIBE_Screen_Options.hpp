@@ -36,6 +36,7 @@ public:
     unsigned field_844;           // +0x844 last blink time
     unsigned field_848;           // +0x848 blink interval
 
+    C_TRIBE_Screen_Options(int mode);   // 0x5038A0
     int Tick_503F40();            // slot +0x4C
     void Draw_503FE0();           // slot +0x30
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)

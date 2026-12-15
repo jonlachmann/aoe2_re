@@ -184,7 +184,7 @@ public:
     virtual void slot88_4FF020();             // +0x160
     virtual void slot_89();                   // +0x164 (0x4F5AB0)
     virtual int slot90_4F8000(int a);         // +0x168
-    virtual void slot91_4F8710();             // +0x16C
+    virtual int slot91_4F8710();              // +0x16C launch (0x4F8000 returns its result)
     virtual void slot92_4FE3B0(int a1);       // +0x170
 
     char pad_484[0x7e4 - 0x484];
@@ -198,12 +198,12 @@ public:
     char pad_814[0x840 - 0x814];
     C_pnl_txt* field_840[8];      // +0x840 per-player name labels
     char pad_860[0x880 - 0x860];
-    C_vt621F6C* field_880[8];     // +0x880
+    C_pnl_txt* field_880[8];      // +0x880 per-player civ labels
     C_pnl_txt* field_8a0[8];      // +0x8A0
     C_vt621F6C* field_8c0[8];     // +0x8C0
     C_pnl_txt* field_8e0[8];      // +0x8E0
-    C_vt621F6C* field_900[8];     // +0x900
-    C_vt621F6C* field_920[8];     // +0x920
+    C_pnl_txt* field_900[8];      // +0x900 per-player number labels
+    C_pnl_txt* field_920[8];      // +0x920 per-player team labels
     T6258Per* field_940[8];       // +0x940 per-player load percentage bars
     C_pnl_btn* field_960[8];      // +0x960 per-player colour/slot buttons
     C_pnl_btn* field_980[8];      // +0x980 per-player team buttons

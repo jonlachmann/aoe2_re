@@ -44,7 +44,7 @@ public:
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_036();  // slot +0x090: sub_5DF7A0 [matched] — Source/engine-late/C_vt62D080.cpp
-    virtual void slot_037();  // slot +0x094: sub_5DF7F0 [lifted]
+    virtual void slot_037();  // slot +0x094: sub_5DF7F0 [wip] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_039();  // slot +0x09C: sub_5DFE40 [matched] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_040();  // slot +0x0A0: sub_5DFF50 [wip] — Source/engine-late/C_vt62D080.cpp
@@ -78,11 +78,11 @@ public:
     virtual void slot_068();  // slot +0x110: sub_5D5210 [wip] — Source/engine-late/C_view.cpp
     virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/C_view.cpp
     virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/C_view.cpp
-    virtual void slot_071();  // slot +0x11C: sub_5E1070 [lifted]
-    virtual void slot_072();  // slot +0x120: sub_5E1470 [lifted]
+    virtual void slot_071();  // slot +0x11C: sub_5E1070 [matched] — Source/engine-late/C_vt62D080.cpp
+    virtual void slot_072();  // slot +0x120: sub_5E1470 [wip] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_073();  // slot +0x124: sub_5E2370 [matched] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_074();  // slot +0x128: sub_5E2450 [matched] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_075();  // slot +0x12C: sub_5E25D0 [matched] — Source/engine-late/C_vt62D080.cpp
-    virtual void slot_076();  // slot +0x130: sub_5E1F30 [lifted]
-    virtual void slot_077();  // slot +0x134: sub_5DF370 [lifted]
+    virtual void slot_076();  // slot +0x130: sub_5E1F30 [matched] — Source/engine-late/C_vt62D080.cpp
+    virtual void slot_077();  // slot +0x134: sub_5DF370 [wip] — Source/engine-late/C_vt62D080.cpp
 };

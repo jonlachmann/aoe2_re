@@ -537,9 +537,10 @@ int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
     int c = -1;
     int v2 = (int)f2;
     int v1 = (int)f1;
+    int b;
     for (; c < 2; c++)
     {
-        int b = v2 - 1;
+        b = v2 - 1;
         for (int n = 3; n != 0; n--)
         {
             ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + 0xc0))->Add_4AEF90(v1 + c, b);
@@ -565,8 +566,8 @@ int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
 WIP_FUNC(0x59A080)
 bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
 {
-    int i = a1 * 4;
-    i += a2;
+    int i = a1;
+    i = i * 4 + a2;
     i = a3 + i * 4;
     i = a4 + i * 4;
     i = i * 5;

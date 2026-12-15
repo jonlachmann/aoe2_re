@@ -10,6 +10,8 @@ extern float g_6611fc;
 #include "ui/C_cluster_51FB60.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include <math.h>
+#include <stdlib.h>
+#include "app/C_vt61C524.hpp"
 #endif
 #ifndef MATCHED_NATIVE
 struct M403DE0 {
@@ -181,7 +183,12 @@ struct M403FC0 {                  // master record
     unsigned char type_04;        // +0x04
     char pad_05[0x10 - 5];
     short id_10;                  // +0x10
-    char pad_12[0x84 - 0x12];
+    char pad_12[0x16 - 0x12];
+    short field_16;               // +0x16
+    char pad_18[0x34 - 0x18];
+    float field_34;               // +0x34
+    float field_38;               // +0x38
+    char pad_3c[0x84 - 0x3c];
     short field_84;               // +0x84 carry capacity
     char pad_86[0x104 - 0x86];
     float field_104;              // +0x104 work rate
@@ -251,7 +258,9 @@ public:
     virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
     virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
     virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
-    virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19();
+    virtual void V_40(int a);            // +0x40
+    virtual void u17(); virtual void u18();
+    virtual void V_4C(P403FC0* p);       // +0x4C
     virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
     virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
     virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31();
@@ -263,7 +272,8 @@ public:
     U4_403FC0(76) U4_403FC0(80)
     virtual void w84();
     virtual char V_154(int type);                     // +0x154
-    virtual void w86(); virtual void w87(); virtual void w88(); virtual void w89();
+    virtual void w86(); virtual char V_15C();   // +0x15C
+    virtual void w88(); virtual void w89();
     virtual void w90(); virtual void w91();
     virtual void V_170(int a, int b, int c, int d, int e, int f);  // +0x170
     virtual void w93(); virtual void w94(); virtual void w95();
@@ -301,7 +311,12 @@ struct D403FC0 {                  // task record
     short field_18;               // +0x18 resource type
     char pad_1a[0x1c - 0x1a];
     float field_1c;               // +0x1C work rate
-    char pad_20[0x48 - 0x20];
+    char pad_20[0x24 - 0x20];
+    int field_24;                 // +0x24
+    char pad_28[0x38 - 0x28];
+    int field_38;                 // +0x38
+    char pad_3c[0x44 - 0x3c];
+    C_cluster_51FB60* sound_44;   // +0x44
     C_cluster_51FB60* sound_48;   // +0x48
 };
 // Movement object at [action+0x34]: slot +0x10 reports the move result.
@@ -309,6 +324,8 @@ class V403FC0 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual unsigned char Status_10();   // +0x10
+    void Clear_4058C0();
+    void M_405F00(void* a);
 };
 class A403FC0 {
 public:
@@ -345,11 +362,16 @@ public:
     char pad_46[2];
     float field_48;               // +0x48
     float field_4c;               // +0x4C
+    unsigned char field_50;       // +0x50
+    unsigned char field_51;       // +0x51
 
     void M_403FC0(char a1);
     int M_405440(U403FC0* t, float x, float y, float z);
     int M_405510(U403FC0* t, float x, float y, float z);
     char Update_404850();
+    void SetState_4040D0(unsigned char st);
+    int M_4053A0();
+    int M_4053F0();
 };
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
@@ -386,6 +408,172 @@ void A403FC0::M_403FC0(char a1)
             V_5C(3);
     } else
         V_5C(3);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+extern float g_61c584;
+// 0x4040D0 — type-5 (gather) action state change (slot +0x5C): 3 searches
+// a drop site, 2 stops, 0xB/0xF/0xF2 move to the point, 4 moves next to
+// the target (a random spot around a non-unit target), 6 adopts the
+// target's owner, 7 starts work (sound), 8 returns the load, 1/0xD/0xE idle.
+MATCH_FUNC(0x4040D0)
+void A403FC0::SetState_4040D0(unsigned char st)
+{
+    move_34->Clear_4058C0();
+    state_0c = st;
+    switch (st) {
+    case 3: {
+        U403FC0* u = unit_08;
+        if (field_14) {
+            u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, field_14->field_04);
+            field_2c = -10.0f;
+        } else {
+            M403FC0* m = u->master_08;
+            short id = m->field_108;
+            if (id == -1) {
+                u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
+                field_2c = -10.0f;
+            } else {
+                R403FC0* r = u->owner_0c->field_78->NearestReachable_49A6F0(
+                    id, m->field_10a, u->x_38, u->y_3c, 1, 2, u);
+                u = unit_08;
+                if (r) {
+                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, r->id_04);
+                    field_2c = -10.0f;
+                } else {
+                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, 0);
+                    field_2c = -10.0f;
+                }
+            }
+        }
+        unit_08->V_40(M_4053F0());
+        return;
+    }
+    case 2:
+        field_2c = 0;
+        unit_08->V_40(M_4053F0());
+        V_54(0);
+        V_58(0);
+        field_20 = -1.0f;
+        field_24 = -1.0f;
+        field_28 = -1.0f;
+        return;
+    case 0xb: case 0xf: case 0xf2: {
+        field_2c = 0;
+        N4073F0* a = new N4073F0((U61C524*)unit_08, field_20, field_24, field_28,
+                                 field_30->field_24, M_4053A0());
+        if (!a) {
+            V_5C(0xd);
+            return;
+        }
+        a->SetByte_409E10(1);
+        move_34->M_405F00(a);
+        return;
+    }
+    case 4: {
+        field_2c = 0;
+        U403FC0* t = target_10;
+        if (!t) {
+            V_5C(0xd);
+            return;
+        }
+        field_20 = t->x_38;
+        field_24 = t->y_3c;
+        field_28 = t->z_40;
+        N4073F0* a;
+        if (field_44 == 1 || g_6645c4->field_9DC) {
+            a = (N4073F0*)new N407460((U61C524*)unit_08, (int)target_10, field_30->field_24, M_4053A0());
+        } else {
+            M403FC0* m = t->master_08;
+            int x0 = (int)(field_20 - m->field_34);
+            int y0 = (int)(field_24 - m->field_38);
+            int w = (int)(m->field_34 + m->field_34);
+            int h = (int)(m->field_38 + m->field_38);
+            int x = field_50;
+            int y = field_51;
+            for (int i = 0; i < 10; i++) {
+                if (x != field_50 || y != field_51)
+                    break;
+                x = rand() % w + x0;
+                y = rand() % h + y0;
+            }
+            field_50 = (unsigned char)x;
+            field_51 = (unsigned char)y;
+            a = new N4073F0((U61C524*)unit_08, (float)x, (float)y, field_28,
+                            field_30->field_24, M_4053A0());
+        }
+        if (!a) {
+            V_5C(0xd);
+            return;
+        }
+        move_34->M_405F00(a);
+        a->SetByte_409E10(1);
+        return;
+    }
+    case 6: {
+        U403FC0* t = target_10;
+        if (t && t->master_08->field_16 == 0x31 && t->owner_0c != unit_08->owner_0c)
+            t->V_4C(unit_08->owner_0c);
+        field_2c = 0;
+        unit_08->V_40(M_4053A0());
+        return;
+    }
+    case 7:
+        field_2c = 0;
+        {
+            short id = field_30->field_14;
+            if (unit_08->field_4c != id)
+                unit_08->V_88(id, 0);
+        }
+        unit_08->V_40(field_30->field_38);
+        if (field_30->sound_44)
+            field_30->sound_44->Play_51FF10(1, 0, 0, -1, -1);
+        return;
+    case 8:
+        field_45 = 0;
+        if (unit_08->field_44 > g_61c584) {
+            if (!field_14) {
+                if (unit_08->master_08->field_108 != -1) {
+                    if (unit_08->V_15C() == 1) {
+                        U403FC0* u = unit_08;
+                        M403FC0* m = u->master_08;
+                        V_58((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
+                            m->field_108, m->field_10a, u->x_38, u->y_3c, 1, 2, u));
+                    }
+                    if (!field_14) {
+                        U403FC0* u = unit_08;
+                        M403FC0* m = u->master_08;
+                        V_58((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
+                            m->field_108, m->field_10a, u->x_38, u->y_3c, 1, 2, 0));
+                    }
+                } else
+                    V_58(0);
+            }
+            if (field_14) {
+                N4073F0* a = (N4073F0*)new N407460((U61C524*)unit_08, (int)field_14, field_30->field_24, M_4053A0());
+                if (!a) {
+                    V_5C(0xd);
+                    return;
+                }
+                move_34->M_405F00(a);
+                a->SetByte_409E10(1);
+                return;
+            }
+            unit_08->V_170(unit_08->field_04, unit_08->field_04, 0x203, 0x261, 0, 0);
+            V_5C(0xd);
+            return;
+        }
+        if (target_10 && target_10->field_44 <= g_61c584 &&
+            !unit_08->V_154(target_10->master_08->id_10))
+            V_54(0);
+        V_5C(3);
+        return;
+    case 1: case 0xd: case 0xe:
+        field_2c = 0;
+        unit_08->V_40(M_4053F0());
+        return;
+    }
 }
 #endif
 

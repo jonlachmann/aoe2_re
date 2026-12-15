@@ -1181,6 +1181,176 @@ C_scr_game* C_scr_game::D_4D9AF0(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x4D9B10 — game screen destructor: stop the +0x1200 world sound (0x740680),
+// destroy the config dialog, release the end sound (+0x17AC), delete the
+// interface shapes (+0x1008..+0x1060), free the record lists (+0x121C..+0x1228),
+// delete the child panels (slot 0, flag 1), release the button panels through
+// 0x4A2120, then the screen base dtor 0x4B9B50. Address-suffixed dtor view
+// like 0x4D0AF0 (local view kept: real screen-base dtor for the EH frame).
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_520720.hpp"
+class Pnl_4D9B10 {
+public:
+    virtual ~Pnl_4D9B10();
+};
+class B4D9B10 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4D9B10();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x1008 - 4];
+};
+class C_scr_game_4D9B10 : public B4D9B10 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_scr_game_4D9B10();
+    T51E7F0Entry* shape_1008[8];  // +0x1008..+0x1024
+    T51E7F0Entry* shape_1028[6];  // +0x1028 ([1..4] owned)
+    T51E7F0Entry* shape_1040[9];  // +0x1040..+0x1060
+    Pnl_4D9B10* view_1064;        // +0x1064
+    Pnl_4D9B10* map_1068;         // +0x1068
+    Pnl_4D9B10* pnl_106c;         // +0x106C
+    Pnl_4D9B10* pnl_1070;         // +0x1070
+    Pnl_4D9B10* btn_1074[29];     // +0x1074
+    void* pnl_10e8;               // +0x10E8
+    void* pnl_10ec;
+    void* pnl_10f0;
+    void* pnl_10f4;
+    void* pnl_10f8;
+    void* pnl_10fc;
+    void* pnl_1100;
+    void* pnl_1104;
+    void* pnl_1108;               // +0x1108
+    T51E7F0Entry* shape_110c;     // +0x110C
+    char pad_1110[0x1118 - 0x1110];
+    void* pnl_1118;               // +0x1118
+    void* pnl_111c;
+    void* pnl_1120;
+    void* pnl_1124;
+    Pnl_4D9B10* pnl_1128;         // +0x1128
+    char pad_112c[0x1130 - 0x112c];
+    Pnl_4D9B10* pnl_1130;         // +0x1130
+    Pnl_4D9B10* pnl_1134;
+    Pnl_4D9B10* pnl_1138;
+    Pnl_4D9B10* pnl_113c[10];     // +0x113C
+    Pnl_4D9B10* pnl_1164;
+    Pnl_4D9B10* pnl_1168;
+    Pnl_4D9B10* pnl_116c;
+    Pnl_4D9B10* pnl_1170;
+    Pnl_4D9B10* pnl_1174;
+    Pnl_4D9B10* pnl_1178;
+    Pnl_4D9B10* chat_117c[8];     // +0x117C
+    int chat_n_119c;
+    Pnl_4D9B10* ovl_11a0;         // +0x11A0
+    Pnl_4D9B10* pnl_11a4;
+    Pnl_4D9B10* pnl_11a8;
+    Pnl_4D9B10* pnl_11ac;
+    Pnl_4D9B10* rows_11b0[15];    // +0x11B0
+    char pad_11ec[0x11f4 - 0x11ec];
+    Pnl_4D9B10* pnl_11f4[3];      // +0x11F4
+    SGGame* game_1200;                // +0x1200
+    char pad_1204[0x121c - 0x1204];
+    void* rec_121c;               // +0x121C
+    void* rec_1220;
+    void* rec_1224;
+    void* rec_1228;
+    char pad_122c[0x17ac - 0x122c];
+    C_cluster_520720* sound_17ac;     // +0x17AC
+};
+MATCH_FUNC(0x4D9B10)
+C_scr_game_4D9B10::~C_scr_game_4D9B10()
+{
+    int i;
+
+    if (g_740680) {
+        game_1200->cmd_70->Remove_5246F0(g_740680);
+        g_740680 = 0;
+    }
+    g_66EA48.M_49F960("Config Dialog");
+    if (sound_17ac) {
+        if (sound_17ac->IsPlaying_520C40())
+            sound_17ac->Stop_520BA0();
+        delete (SGSound*)sound_17ac;
+        sound_17ac = 0;
+    }
+    if (shape_1008[0]) { delete shape_1008[0]; shape_1008[0] = 0; }
+    if (shape_1008[1]) { delete shape_1008[1]; shape_1008[1] = 0; }
+    if (shape_1008[2]) { delete shape_1008[2]; shape_1008[2] = 0; }
+    if (shape_1008[3]) { delete shape_1008[3]; shape_1008[3] = 0; }
+    if (shape_1008[4]) { delete shape_1008[4]; shape_1008[4] = 0; }
+    if (shape_1008[5]) { delete shape_1008[5]; shape_1008[5] = 0; }
+    if (shape_1008[6]) { delete shape_1008[6]; shape_1008[6] = 0; }
+    if (shape_1008[7]) { delete shape_1008[7]; shape_1008[7] = 0; }
+    if (shape_1040[0]) { delete shape_1040[0]; shape_1040[0] = 0; }
+    if (shape_1040[1]) { delete shape_1040[1]; shape_1040[1] = 0; }
+    if (shape_1040[2]) { delete shape_1040[2]; shape_1040[2] = 0; }
+    if (shape_1040[3]) { delete shape_1040[3]; shape_1040[3] = 0; }
+    if (shape_1040[4]) { delete shape_1040[4]; shape_1040[4] = 0; }
+    if (shape_1040[5]) { delete shape_1040[5]; shape_1040[5] = 0; }
+    if (shape_1040[6]) { delete shape_1040[6]; shape_1040[6] = 0; }
+    if (shape_1040[7]) { delete shape_1040[7]; shape_1040[7] = 0; }
+    if (shape_1040[8]) { delete shape_1040[8]; shape_1040[8] = 0; }
+    for (i = 1; i < 5; i++) {
+        if (shape_1028[i]) {
+            delete shape_1028[i];
+            shape_1028[i] = 0;
+        }
+    }
+    if (rec_121c) { sub_5F90B0(rec_121c); rec_121c = 0; }
+    if (rec_1220) { sub_5F90B0(rec_1220); rec_1220 = 0; }
+    if (rec_1224) { sub_5F90B0(rec_1224); rec_1224 = 0; }
+    if (rec_1228) { sub_5F90B0(rec_1228); rec_1228 = 0; }
+    for (i = 0; i < 8; i++) {
+        if (chat_117c[i]) { delete chat_117c[i]; chat_117c[i] = 0; }
+    }
+    for (i = 0; i < 29; i++) {
+        if (btn_1074[i]) { delete btn_1074[i]; btn_1074[i] = 0; }
+    }
+    if (pnl_11ac) { delete pnl_11ac; pnl_11ac = 0; }
+    if (pnl_11a4) { delete pnl_11a4; pnl_11a4 = 0; }
+    for (i = 0; i < 15; i++) {
+        if (rows_11b0[i]) { delete rows_11b0[i]; rows_11b0[i] = 0; }
+    }
+    if (pnl_106c) { delete pnl_106c; pnl_106c = 0; }
+    if (pnl_1070) { delete pnl_1070; pnl_1070 = 0; }
+    if (pnl_1134) { delete pnl_1134; pnl_1134 = 0; }
+    if (pnl_1130) { delete pnl_1130; pnl_1130 = 0; }
+    if (pnl_1128) { delete pnl_1128; pnl_1128 = 0; }
+    for (i = 0; i < 3; i++) {
+        if (pnl_11f4[i]) { delete pnl_11f4[i]; pnl_11f4[i] = 0; }
+    }
+    if (pnl_1138) { delete pnl_1138; pnl_1138 = 0; }
+    for (i = 0; i < 10; i++) {
+        if (pnl_113c[i]) { delete pnl_113c[i]; pnl_113c[i] = 0; }
+    }
+    if (pnl_1178) { delete pnl_1178; pnl_1178 = 0; }
+    if (pnl_1174) { delete pnl_1174; pnl_1174 = 0; }
+    if (pnl_1170) { delete pnl_1170; pnl_1170 = 0; }
+    if (pnl_116c) { delete pnl_116c; pnl_116c = 0; }
+    if (pnl_1168) { delete pnl_1168; pnl_1168 = 0; }
+    if (pnl_1164) { delete pnl_1164; pnl_1164 = 0; }
+    if (ovl_11a0) { delete ovl_11a0; ovl_11a0 = 0; }
+    if (pnl_11a8) { delete pnl_11a8; pnl_11a8 = 0; }
+    if (pnl_1108) Destroy_4A2120(&pnl_1108);
+    delete shape_110c;
+    if (pnl_1118) Destroy_4A2120(&pnl_1118);
+    if (pnl_111c) Destroy_4A2120(&pnl_111c);
+    if (pnl_1120) Destroy_4A2120(&pnl_1120);
+    if (pnl_1124) Destroy_4A2120(&pnl_1124);
+    if (pnl_10ec) Destroy_4A2120(&pnl_10ec);
+    if (pnl_10f0) Destroy_4A2120(&pnl_10f0);
+    if (pnl_10f4) Destroy_4A2120(&pnl_10f4);
+    if (pnl_10f8) Destroy_4A2120(&pnl_10f8);
+    if (pnl_10e8) Destroy_4A2120(&pnl_10e8);
+    if (pnl_10fc) Destroy_4A2120(&pnl_10fc);
+    if (pnl_1100) Destroy_4A2120(&pnl_1100);
+    if (pnl_1104) Destroy_4A2120(&pnl_1104);
+    if (view_1064) { delete view_1064; view_1064 = 0; }
+    if (map_1068) { delete map_1068; map_1068 = 0; }
+}
+#endif
+
 // 0x4DA260 — re-apply the command buttons' help strings (after a language or
 // mode change): help-mode and +0x1C8C toggles pick the alternative texts.
 MATCH_FUNC(0x4DA260)
@@ -3542,6 +3712,83 @@ void C_scr_game::M_4E0A40()
         rows_11b0[k]->V_14(0);
 #endif
 }
+
+
+// 0x4E1060 — minimap mode 1 info: hide the 15 unit-count rows, then one row per
+// non-empty unit group of the current player (summed per-type counts +0x974,
+// strings 0x5023..0x502A), filled from rows_11b0[14] down; hide the rest.
+extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
+#define CNT_4E1060(id) (((C_vt622368*)game_1200->objs_4c[game_1200->cur_94])->field_974[id])
+MATCH_FUNC(0x4E1060)
+void C_scr_game::M_4E1060()
+{
+#ifndef MATCHED_NATIVE
+    int shade;
+    int color;
+    char buf[0x200];
+    int k;
+    int n;
+    int rows = 0;
+    SGPlayer* player = (SGPlayer*)g_6645c4->M_41F840();
+    int* pal = (int*)g_6645c4->Entry_41F6A0(0xb);
+    for (k = 0; k < 15; k++)
+        rows_11b0[k]->V_14(0);
+    sub_4D6FC0(player->color_158->id_4, &color, &shade);
+    n = CNT_4E1060(706) + CNT_4E1060(704) + CNT_4E1060(700) + CNT_4E1060(694) + CNT_4E1060(692) + CNT_4E1060(640) + CNT_4E1060(567) + CNT_4E1060(560) + CNT_4E1060(555) + CNT_4E1060(554) + CNT_4E1060(534) + CNT_4E1060(531) + CNT_4E1060(473) + CNT_4E1060(432) + CNT_4E1060(430) + CNT_4E1060(428) + CNT_4E1060(358) + CNT_4E1060(299) + CNT_4E1060(291) + CNT_4E1060(281) + CNT_4E1060(232) + CNT_4E1060(94) + CNT_4E1060(93) + CNT_4E1060(77) + CNT_4E1060(76) + CNT_4E1060(75) + CNT_4E1060(74) + CNT_4E1060(41) + CNT_4E1060(25);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x5023), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    n = CNT_4E1060(686) + CNT_4E1060(642) + CNT_4E1060(559) + CNT_4E1060(557) + CNT_4E1060(530) + CNT_4E1060(493) + CNT_4E1060(492) + CNT_4E1060(73) + CNT_4E1060(46) + CNT_4E1060(24) + CNT_4E1060(8) + CNT_4E1060(7) + CNT_4E1060(6) + CNT_4E1060(5) + CNT_4E1060(4);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x5024), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    n = CNT_4E1060(683) + CNT_4E1060(682) + CNT_4E1060(650) + CNT_4E1060(644) + CNT_4E1060(588) + CNT_4E1060(550) + CNT_4E1060(548) + CNT_4E1060(542) + CNT_4E1060(479) + CNT_4E1060(422) + CNT_4E1060(331) + CNT_4E1060(280) + CNT_4E1060(279) + CNT_4E1060(42) + CNT_4E1060(36) + CNT_4E1060(35);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x5025), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    n = CNT_4E1060(691) + CNT_4E1060(545) + CNT_4E1060(539) + CNT_4E1060(533) + CNT_4E1060(532) + CNT_4E1060(529) + CNT_4E1060(528) + CNT_4E1060(527) + CNT_4E1060(442) + CNT_4E1060(420) + CNT_4E1060(250) + CNT_4E1060(21);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x5026), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    n = CNT_4E1060(698) + CNT_4E1060(561) + CNT_4E1060(474) + CNT_4E1060(39) + CNT_4E1060(11);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x5028), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    n = CNT_4E1060(702) + CNT_4E1060(680) + CNT_4E1060(678) + CNT_4E1060(652) + CNT_4E1060(648) + CNT_4E1060(646) + CNT_4E1060(638) + CNT_4E1060(636) + CNT_4E1060(634) + CNT_4E1060(632) + CNT_4E1060(629) + CNT_4E1060(569) + CNT_4E1060(558) + CNT_4E1060(556) + CNT_4E1060(553) + CNT_4E1060(546) + CNT_4E1060(448) + CNT_4E1060(424) + CNT_4E1060(330) + CNT_4E1060(329) + CNT_4E1060(283) + CNT_4E1060(282) + CNT_4E1060(239) + CNT_4E1060(40) + CNT_4E1060(38) + CNT_4E1060(37);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x5029), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    n = CNT_4E1060(286) + CNT_4E1060(125);
+    if (n > 0) {
+        rows++;
+        ((Sprintf3_4E0A40)sub_5FCE14)(buf, g_6645c4->slot08_41C900(0x502a), n);
+        rows_11b0[15 - rows]->M_4B6F80(5, buf, color, shade, pal[0], pal[1], pal[2], 0, 0, 0, 0);
+        rows_11b0[15 - rows]->V_14(1);
+    }
+    for (k = 0; k < 15 - rows; k++)
+        rows_11b0[k]->V_14(0);
+#endif
+}
+#undef CNT_4E1060
+
 
 // 0x4E6680 — kind-3 arm: like 0x4E68A0 for list kind 0x76: buttons for each
 // record with an id in 0..0xE5 whose type is 2 or (player +0xA8 +0x148 > 0).

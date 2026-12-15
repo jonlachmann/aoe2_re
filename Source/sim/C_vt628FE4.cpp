@@ -148,6 +148,258 @@ void C_vt628FE4::M_549480(char ok)
     SetCode_5C(3);
 }
 
+// 0x549B20 — slot +0x28 update: drop dead/foreign targets, then step the
+// gather state machine (3 wait, 4 go to work, 6 face, 0xCA claim, 7 work,
+// 8 deliver, 0xB/0xF/0xD move/idle, 1 done, 13 stop).
+// WIP: cross-jumping only (body otherwise byte-identical, 18 B long): the
+// original keeps case 0xCA's no-target "f44 > 0 ? SetCode(8) : SetCode(3)"
+// copy and case 7 jumps into it at the fcomp; ours keeps case 7's copy. And
+// the original keeps the case-8 "!target_14 -> SetCode(8)" block (0x54A235)
+// unmerged; ours merges it into case 7's SetCode(8) (jumps.sh: L377 -> case 7,
+// n=4, as list head). Tried: swapping case 7/0xCA source order (fixes the
+// direction, breaks layout), goto into a shared 0xCA tail, break vs return
+// in either copy, case order in the case-8 sub-switch.
+#ifndef MATCHED_NATIVE
+#include <math.h>
+#include "sim/C_vt62C1E0.hpp"
+#include "sim/C_vt627094.hpp"
+WIP_FUNC(0x549B20)
+char C_vt628FE4::Update_549B20()
+{
+    if (id_18 != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(id_18))
+        SetTarget_54(0);
+    if (id_1c != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(id_1c))
+        SetTarget2_58(0);
+    if (target_10 && target_10->state_48 >= 7)
+        SetTarget_54(0);
+    if (target_14 && target_14->state_48 >= 7)
+        SetTarget2_58(0);
+    if (target_10 && target_10->holder_20 && target_10->holder_20 != unit_08)
+        SetTarget_54(0);
+    switch (state_0c) {
+    case 3:
+        if (f2c < 0.0) {
+            f2c += unit_08->owner_0c->world_8c->step_a8;
+            if (f2c > 0.0) {
+                f2c = -10.0f;
+                ((C_vt61CE24*)unit_08)->M_407BF0(unit_08->id_04, unit_08->id_04, 0x202, 0x278,
+                                                 task_30->id_0a, 0);
+                return 0;
+            }
+        }
+        break;
+    case 11:
+    case 15:
+        switch (sub_34->State_10()) {
+        case 4:
+            SetTarget_54(0);
+            if (state_0c == 11) {
+                SetCode_5C(11);
+                return 0;
+            }
+            SetCode_5C(15);
+            return 0;
+        case 3:
+            if (unit_08->owner_0c->IsHuman_48F970() == 1) {
+                SetCode_5C(13);
+                return 0;
+            }
+            SetCode_5C(3);
+            return 0;
+        case 1:
+        case 2:
+        case 5:
+            if (state_0c == 11) {
+                SetCode_5C(3);
+                return 0;
+            }
+            if (unit_08->owner_0c->IsHuman_48F970() == 1) {
+                SetCode_5C(1);
+                return 0;
+            }
+            SetCode_5C(2);
+            return 0;
+        }
+        break;
+    case 4: {
+        T628FE4Obj* t = target_10;
+        if (t) {
+            T628FE4Player* pl = unit_08->owner_0c;
+            if (t->owner_0c != pl && (t->x_38 != x_20 || t->y_3c != y_24)
+                && pl->vis_88->Get_5DDB50((int)t->x_38, (int)t->y_3c) != 15) {
+                SetTarget_54(0);
+                SetCode_5C(4);
+            }
+        }
+        switch (sub_34->State_10()) {
+        case 4:
+        case 5:
+            SetTarget_54(0);
+            SetCode_5C(11);
+            return 0;
+        case 3:
+            if (unit_08->owner_0c->IsHuman_48F970() == 1) {
+                SetCode_5C(13);
+                return 0;
+            }
+            SetCode_5C(3);
+            return 0;
+        case 1:
+        case 2:
+            SetCode_5C(6);
+            return 0;
+        }
+        break;
+    }
+    case 6:
+        if (!target_10) {
+            SetCode_5C(3);
+            return 0;
+        }
+        if (!((C_vt61CE24*)unit_08)->Turn_48CC70((C_vt61CE24*)target_10, 0, 0))
+            break;
+        if (target_10->f44 <= 0.0f
+            && !((C_vt61CE24*)unit_08)->M_407BC0(target_10->master_08->id_10)) {
+            SetTarget_54(0);
+            SetCode_5C(3);
+            return 0;
+        }
+        SetCode_5C(0xca);
+        return 0;
+    case 0xca:
+        if (!target_10) {
+            if (unit_08->f44 > 0.0f) {
+                SetCode_5C(8);
+                return 0;
+            }
+            SetCode_5C(3);
+            return 0;
+        }
+        Scan_54A7B0();
+        if (target_10->owner_0c == unit_08->owner_0c) {
+            SetCode_5C(7);
+            return 0;
+        }
+        break;
+    case 7: {
+        T628FE4Obj* t = target_10;
+        if (!t) {
+            if (unit_08->f44 > 0.0f) {
+                SetCode_5C(8);
+                return 0;
+            }
+            SetCode_5C(3);
+            return 0;
+        }
+        T628FE4Obj* u = unit_08;
+        T628FE4Player* pl = u->owner_0c;
+        if (t->owner_0c != pl) {
+            SetCode_5C(0xca);
+            return 0;
+        }
+        float dx = t->x_38 - u->x_38;
+        float dy = t->y_3c - u->y_3c;
+        if (dx > 1.0f || dx < -1.0f || dy > 1.0f || dy < -1.0f) {
+            SetCode_5C(4);
+            return 0;
+        }
+        float amt;
+        if (g_6645c4->field_9DC)
+            amt = t->f44;
+        else
+            amt = pl->world_8c->step_a8 * u->master_08->rate_104 * task_30->rate_1c;
+        if (amt > t->f44)
+            amt = t->f44;
+        float cap;
+        short r = task_30->res_16;
+        if (r != -1)
+            cap = pl->attrs_a8[r];
+        else
+            cap = 1.0f;
+        float lim = (float)u->master_08->cap_84 * cap;
+        float gain = cap * amt;
+        if (gain + u->f44 > lim) {
+            float over = gain + u->f44 - lim;
+            gain -= over;
+            amt -= over / cap;
+        }
+        t->AddAttr_8C(-amt, 1, 0);
+        unit_08->res_4c = target_10->res_4c;
+        if (target_10->f44 <= 0.0f)
+            target_10->V_74();
+        unit_08->AddAttr_8C(gain, 1, 0);
+        if (fabs(unit_08->f44 - lim) < 0.5
+            || (target_10->f44 <= 0.0f
+                && !((C_vt61CE24*)unit_08)->M_407BC0(target_10->master_08->id_10)))
+            SetCode_5C(8);
+        return 0;
+    }
+    case 8:
+        if (f2c < 0.0) {
+            f2c += unit_08->owner_0c->world_8c->step_a8;
+            if (f2c > 0.0) {
+                f2c = 0;
+                SetCode_5C(8);
+                return 0;
+            }
+            return 0;
+        }
+        switch (sub_34->State_10()) {
+        case 3:
+        case 4:
+        case 5:
+            f2c = -3.0f;
+            ((C_vt61CE24*)unit_08)->Set_48CBB0();
+            return 0;
+        case 1:
+        case 2:
+            if (target_14) {
+            if (((C_vt61CE24*)unit_08)->Dist_52B460(target_14) > 1.0) {
+                f2c = -3.0f;
+                ((C_vt61CE24*)unit_08)->Set_48CBB0();
+                return 0;
+            }
+            if (task_30->sound_48)
+                task_30->sound_48->Play_51FF10(1, 0, 0, -1, -1);
+            unit_08->f44 = (float)(int)(unit_08->f44 + 0.5f);
+            unit_08->owner_0c->AddAttr_78(unit_08->res_4c, unit_08->f44, 1);
+            unit_08->owner_0c->Notify_58(unit_08->id_04, unit_08->res_4c, (int)unit_08->f44);
+            unit_08->Set_88(-1, 0);
+            if (target_10) {
+                SetTarget2_58(0);
+                SetCode_5C(4);
+                return 0;
+            }
+            if (x_20 != -1.0f && y_24 != -1.0f && task_30->b28) {
+                SetCode_5C(11);
+                return 0;
+            }
+            if (unit_08->owner_0c->IsHuman_48F970() == 1) {
+                SetCode_5C(1);
+                return 0;
+            }
+            SetCode_5C(2);
+            return 0;
+            }
+            SetCode_5C(8);
+            return 0;
+        }
+        break;
+    case 1:
+        return 1;
+    case 13:
+        ((C_vt61CE24*)unit_08)->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x278, 0, 0);
+        if (unit_08->owner_0c->IsHuman_48F970() == 1) {
+            SetCode_5C(1);
+            return 3;
+        }
+        SetCode_5C(2);
+        return 3;
+    }
+    return 0;
+}
+#endif
+
 // 0x54A470 — new drop site: go to it (code 8) when it accepts the load,
 // else move to the point (code 0xF).
 // WIP: register roles only — the original keeps the drop-site id (DropId)

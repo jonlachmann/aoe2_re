@@ -15,7 +15,7 @@ public:
     virtual void slot_003();  // slot +0x00C: sub_46A940 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_004();  // slot +0x010: sub_46A950 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_005();  // slot +0x014: sub_46A960 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_006();  // slot +0x018: sub_488380 [lifted]
+    virtual void slot_006();  // slot +0x018: sub_488380 [matched] — Source/ui/C_vt6218FC.cpp
     virtual void slot_007();  // slot +0x01C: sub_46A970 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_008();  // slot +0x020: sub_46A980 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_009();  // slot +0x024: sub_46A9A0 [matched] — Source/gfx/C_vt620A64.cpp

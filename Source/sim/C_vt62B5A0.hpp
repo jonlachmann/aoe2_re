@@ -62,7 +62,9 @@ public:
     VB5(18) VB5(19) VB5(1a) VB5(1b)
     virtual void Built_70();      // +0x70 (0x59CD30)
     VB5(1d) VB5(1e) VB5(1f)
-    VB5(20) VB5(21) VB5(22) VB5(23) VB5(24) VB5(25) VB5(26) VB5(27) VB5(28) VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
+    VB5(20) VB5(21) VB5(22) VB5(23) VB5(24) VB5(25) VB5(26) VB5(27)
+    virtual void Task_A0(TB5Obj* target, float x, float y, float z);   // +0xA0 (0x5BE0A0)
+    VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
     virtual void SetHp_C0(float hp);   // +0xC0 (0x59CD30)
     VB5(31)
     virtual void* Find_C8(int a, int b, int c, int d);   // +0xC8
@@ -76,7 +78,7 @@ public:
     VB5(a0) VB5(a1) VB5(a2) VB5(a3) VB5(a4) VB5(a5) VB5(a6) VB5(a7) VB5(a8) VB5(a9) VB5(aa) VB5(ab) VB5(ac) VB5(ad) VB5(ae) VB5(af)
     VB5(b0) VB5(b1) VB5(b2) VB5(b3) VB5(b4) VB5(b5)
     virtual int Kind_2D8();       // +0x2D8
-    VB5(b7)
+    virtual void Lock_2DC(int on);   // +0x2DC gate lock (0x5BE0A0)
 #undef VB5
     virtual int Test_2E0(int a);  // +0x2E0
     virtual void V2E4(); virtual void V2E8(); virtual void V2EC(); virtual void V2F0();
@@ -117,7 +119,10 @@ public:
     char pad_185[0x18c - 0x185];
     int f_18c;                    // +0x18C
     int f_190;                    // +0x190
+    char pad_194[0x1c4 - 0x194];
+    int f_1c4;                    // +0x1C4 (0x5BE0A0)
     int M_530460(TB5Obj* o, int a, int b);
+    void Set_52C120();            // 0x52C120
     void M_52C240(int* a, int* b);
     void M_538150(int a);
     void M_538200();
@@ -370,19 +375,34 @@ class TB5PlayerVt {
 public:
 #define VP(n) virtual void VP_##n();
     VP(00) VP(01) VP(02) VP(03) VP(04) VP(05) VP(06) VP(07)
-    VP(08) VP(09) VP(0a) VP(0b) VP(0c) VP(0d) VP(0e) VP(0f)
+    VP(08) VP(09)
+#undef VP
+    virtual void Diplo_28(int player, int stance);   // +0x28 (0x5BE0A0)
+    virtual void VP_0b(); virtual void VP_0c();
+    virtual void Order_34(int player, int id, int task, int id2, int player2, float x, float y,
+                          float z, float range, int a, int b, int c);   // +0x34 (0x5BE0A0)
+#define VP(n) virtual void VP_##n();
+    VP(0e) VP(0f)
     VP(10) VP(11) VP(12) VP(13) VP(14) VP(15) VP(16) VP(17)
     VP(18) VP(19) VP(1a) VP(1b) VP(1c) VP(1d)
 #undef VP
     virtual void Notify_78(short id, float amount, int flag);  // +0x78
 #define VP(n) virtual void VP_##n();
     VP(1f) VP(20) VP(21) VP(22) VP(23) VP(24) VP(25) VP(26) VP(27)
-    VP(28) VP(29) VP(2a) VP(2b) VP(2c) VP(2d) VP(2e) VP(2f)
+    VP(28)
+#undef VP
+    virtual void Make_A4(int type, float x, float y, int a, int b);   // +0xA4 (0x5BE0A0)
+#define VP(n) virtual void VP_##n();
+    VP(2a) VP(2b) VP(2c) VP(2d) VP(2e) VP(2f)
     VP(30) VP(31) VP(32) VP(33) VP(34) VP(35) VP(36) VP(37)
     VP(38) VP(39) VP(3a) VP(3b) VP(3c) VP(3d) VP(3e) VP(3f)
     VP(40) VP(41) VP(42) VP(43) VP(44) VP(45) VP(46)
 #undef VP
     virtual void Event_11C(int player, int other, int code, int a4, int a5, int a6);  // +0x11C
+#define VP(n) virtual void VP_##n();
+    VP(48) VP(49) VP(4a) VP(4b) VP(4c) VP(4d) VP(4e) VP(4f) VP(50) VP(51) VP(52) VP(53) VP(54)
+#undef VP
+    virtual void Goal_154(int goal);   // +0x154 AI script goal (0x5BE0A0)
 };
 
 class TB5Obj88 { public: float M_5DDCF0(); };

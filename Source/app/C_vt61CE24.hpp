@@ -442,7 +442,7 @@ public:
     virtual float Get_407B90(int unused);                        // +0x10C 0x407B90
     virtual float Get_407C70();                                  // +0x110 0x407C70
     virtual float Get_407C80();                                  // +0x114 0x407C80
-    virtual double Get_48E2D0();                                 // +0x118 0x48E2D0
+    virtual float Get_48E2D0();                                  // +0x118 0x48E2D0 (float: 0x43ECC0 spills it as a dword)
     virtual float Get_474800();                                  // +0x11C 0x474800
     virtual float Get_4747F0(int unused);                        // +0x120 0x4747F0
     virtual void slot_073();                                     // +0x124 0x474800

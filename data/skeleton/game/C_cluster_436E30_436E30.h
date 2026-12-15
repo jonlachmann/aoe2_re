@@ -8,5 +8,5 @@ class C_cluster_436E30 {
 public:
     void method_000();  // sub_436E30 [matched] — Source/game/C_cluster_436E30.cpp
     void method_001();  // sub_436E60 [matched] — Source/game/C_cluster_436E30.cpp
-    void method_002();  // sub_436E70 [wip] — Source/game/C_cluster_436E30.cpp
+    void method_002();  // sub_436E70 [matched] — Source/game/C_cluster_436E30.cpp
 };

@@ -117,6 +117,233 @@ void S5BE940::Save_5BDFB0(int fd)
 }
 #endif
 
+// 0x5BE0A0 — execute: validate (0x5BEC70, which resolves the units, object
+// and players), then run the effect by type 1..23: diplomacy, research, chat,
+// sound, tribute, gate unlock / lock, trigger on / off, AI goal, create,
+// task, victory, kill, remove, view, unload, ownership, patrol, instructions
+// on / off, freeze, advanced buttons. Always 1.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "sim/C_vt62B5A0.hpp"
+#include "sim/S5BFCC0.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+#include "sim/C_vt62C7CC.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "game/S422D50.hpp"
+#include "game/C_vt61E8A0.hpp"
+#include "ui/C_vt622368.hpp"
+#include "ui/S4ACC60.hpp"
+#include "ui/C_scr_game.hpp"
+#include "app/C_vt61CE24.hpp"
+extern S422D50* g_664524;
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
+typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, int a);
+// local view kept: the master's +0x24 create slot (TB5Proto has no vtable) and
+// the unit AI's +0x54 slot (T61CE24AI has none modelled)
+class T5BE0A0Master { public: virtual void V00(); virtual void V04(); virtual void V08();
+    virtual void V0C(); virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20();
+    virtual char Make_24(C_vt62B5A0* p, float x, float y, int a, int b, int c, int d, int e, int f,
+                         int g, int h, int i);   // +0x24
+    int pad_04[0x34 / 4 - 1];
+    float size_34;                // +0x34
+    float size_38;                // +0x38
+};
+class T5BE0A0AI { public: virtual void V00(); virtual void V04(); virtual void V08();
+    virtual void V0C(); virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C(); virtual void V30();
+    virtual void V34(); virtual void V38(); virtual void V3C(); virtual void V40(); virtual void V44();
+    virtual void V48(); virtual void V4C(); virtual void V50();
+    virtual void Freeze_54(int on);   // +0x54
+};
+MATCH_FUNC(0x5BE0A0)
+char S5BE940::Execute_5BE0A0(C_vt62D238* world)
+{
+    TB5Obj* units[300];
+    char buf[100];
+    TB5Obj* obj = 0;
+    C_vt62B5A0* p1 = 0;
+    C_vt62B5A0* p2 = 0;
+    int count = 0;
+    int i;
+    float x, y, fx, fy;
+    if (!Valid_5BEC70(world, (C_vt61CE24**)units, &count, (C_vt61CE24**)&obj,
+                      (T5E5CF0Player**)&p1, (T5E5CF0Player**)&p2))
+        return 1;
+    switch (field_4) {
+    case 1:
+        ((TB5PlayerVt*)p1)->Diplo_28(p2->id_9c, field_18);
+        return 1;
+    case 2:
+        p1->tech_102c->M_5904DD((short)field_30);
+        return 1;
+    case 3: {
+        if (p1 != (C_vt62B5A0*)g_6645c4->M_41F840())
+            return 1;
+        if (field_34 >= 0)
+            g_664524->M_422A80(0, g_6645c4->slot08_41C900(field_34), -1, 0);
+        else
+            g_664524->M_422A80(0, (char*)field_6c, -1, 0);
+        C_cluster_520CE0* snd = g_6645c4->field_90;
+        if (!snd || !field_70)
+            return 1;
+        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", field_70);
+        int idx = snd->M_521090((int)buf, 1, 0, 6);
+        if (idx == -1) {
+            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", field_70);
+            idx = snd->M_521090((int)buf, 1, 0, 6);
+        }
+        if (idx > -1)
+            snd->M_5215F0(idx);
+        return 1;
+    }
+    case 4: {
+        if (p1 != (C_vt62B5A0*)g_6645c4->M_41F840())
+            return 1;
+        C_cluster_520CE0* snd = g_6645c4->field_90;
+        if (!snd || !field_70)
+            return 1;
+        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", field_70);
+        int idx = snd->M_521090((int)buf, 1, 0, 6);
+        if (idx == -1) {
+            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", field_70);
+            idx = snd->M_521090((int)buf, 1, 0, 6);
+        }
+        if (idx > -1)
+            snd->M_5215F0_alias(idx);
+        return 1;
+    }
+    case 5:
+        p1->Tribute_5A4E90(p2->id_9c, field_14, (float)field_10, 0, 0);
+        return 1;
+    case 6:
+        for (i = 0; i < count; i++)
+            units[i]->Lock_2DC(0);
+        return 1;
+    case 7:
+        for (i = 0; i < count; i++)
+            units[i]->Lock_2DC(1);
+        return 1;
+    case 8:
+        ((S5BFCC0*)world->obj_298)->Get_5C06B0(field_40)->SetState_5BFB50(1);
+        return 1;
+    case 9:
+        ((S5BFCC0*)world->obj_298)->Get_5C06B0(field_40)->SetState_5BFB50(0);
+        return 1;
+    case 10:
+        ((TB5PlayerVt*)p1)->Goal_154(field_0c);
+        return 1;
+    case 11: {
+        T5BE0A0Master* m = (T5BE0A0Master*)p1->masters_74[field_24];
+        if (!m)
+            return 1;
+        x = (float)field_44;
+        y = (float)field_48;
+        if (m->size_34 != 1.0f && m->size_34 != 2.0f)
+            x += 0.5f;
+        if (m->size_38 != 1.0f && m->size_38 != 2.0f)
+            y += 0.5f;
+        if (!m->Make_24(p1, x, y, 0, 0, 1, 0, 0, 1, 1, 0, 0))
+            ((TB5PlayerVt*)p1)->Make_A4(field_24, x, y, 0, 1);
+        return 1;
+    }
+    case 12:
+        for (i = 0; i < count; i++)
+            if (units[i]->proto_08->type_04 != 0x3c)
+                units[i]->Task_A0(obj, (float)field_44, (float)field_48, 0.0f);
+        return 1;
+    case 13:
+        ((S4ACC60*)p1)->SetOne_4ACB80();
+        return 1;
+    case 14:
+        for (i = 0; i < count; i++)
+            units[i]->Vb5_1d();
+        return 1;
+    case 15:
+        for (i = 0; i < count; i++)
+            units[i]->Built_70();
+        return 1;
+    case 16:
+        ((C_vt622368*)p1)->ScrollTo_4AED80((float)field_44, (float)field_48);
+        return 1;
+    case 17:
+        for (i = 0; i < count; i++) {
+            TB5Obj* u = units[i];
+            unsigned char t = u->proto_08->type_04;
+            if (t == 0x50) {
+                if (u->kids_24) {
+                    for (int k = u->kids_24->count_04 - 1; k >= 0; k--) {
+                        TB5Obj* c = u->kids_24->items_00[k];
+                        if (!u->M_530460(c, (int)0xBF800000, (int)0xBF800000))
+                            break;
+                    }
+                }
+            } else if (t == 0x46) {
+                u->Set_52C120();
+                C_vt62B5A0* o = u->owner_0c;
+                ((TB5PlayerVt*)o)->Order_34(o->id_9c, u->id_04, 0x2d1, u->id_04, o->id_9c,
+                    (float)field_44, (float)field_48, 0, 1.0f, 1, 0, 0x64);
+            }
+        }
+        return 1;
+    case 18:
+        for (i = 0; i < count; i++) {
+            units[i]->Give_4C(p2);
+            if (p2 == (C_vt62B5A0*)g_6645c4->M_41F840()) {
+                if (units[i]->proto_08->type_04 != 0x50 || units[i]->f_1c4 == 0) {
+                    g_6645c4->M_4222C0(0x26, 0, 0);
+                    C_vt62C7CC* v = (C_vt62C7CC*)g_6645c4->slot_011();
+                    if (v)
+                        v->Flash_5D3AA0(units[i]->id_04, 0x5dc, 2, 4);
+                }
+            }
+        }
+        return 1;
+    case 19: {
+        fx = (float)field_44;
+        fy = (float)field_48;
+        ((C_vt61E8A0*)g_6645c4->field_41c->sim_68)->Send15_43E0C0((TCmdObj**)units, (short)field_1c, 1,
+            (int*)&fx, (int*)&fy);
+        return 1;
+    }
+    case 20: {
+        C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+        if (!scr)
+            return 1;
+        char* text = field_34 >= 0 ? g_6645c4->slot08_41C900(field_34) : (char*)field_6c;
+        int line = 0;
+        if (field_64 >= 0 && field_64 <= 2)
+            line = field_64;
+        scr->SetMessage_4DCB30(text, field_70, field_3c, line);
+        return 1;
+    }
+    case 21: {
+        C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+        if (!scr)
+            return 1;
+        int line = 0;
+        if (field_64 >= 0 && field_64 <= 2)
+            line = field_64;
+        scr->ClearMessage_4DCBD0(line);
+        return 1;
+    }
+    case 22:
+        for (i = 0; i < count; i++)
+            if (units[i]->proto_08->type_04 != 0x3c && units[i]->Act_52BDA0()) {
+                ((T5BE0A0AI*)units[i]->Act_52BDA0())->Freeze_54(1);
+                ((T61CE24AI*)units[i]->Act_52BDA0())->SetStance_4174A0(3);
+            }
+        return 1;
+    case 23:
+        g_6645c4->field_1C8C = 1;
+        if (g_6645c4->field_149c)
+            ((C_scr_game*)g_6645c4->field_149c)->M_4E8570();
+        return 1;
+    }
+    return 1;
+}
+#endif
+
 // 0x5BE880 — reset: no type, all 23 int fields -1, free the two strings.
 MATCH_FUNC(0x5BE880)
 void S5BE940::Reset_5BE880()

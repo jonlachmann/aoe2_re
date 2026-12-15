@@ -9,13 +9,13 @@
 
 class C_vt6218FC {
 public:
-    virtual void slot_000();  // slot +0x000: sub_488330 [matched] — Source/gfx/C_vt620A64.cpp
+    virtual void slot_000();  // slot +0x000: sub_488330 [matched] — Source/ui/C_vt6218FC.cpp
     virtual void slot_001();  // slot +0x004: sub_46A900 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_002();  // slot +0x008: sub_46A910 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_003();  // slot +0x00C: sub_46A940 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_004();  // slot +0x010: sub_46A950 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_005();  // slot +0x014: sub_46A960 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_006();  // slot +0x018: sub_488380 [lifted]
+    virtual void slot_006();  // slot +0x018: sub_488380 [matched] — Source/ui/C_vt6218FC.cpp
     virtual void slot_007();  // slot +0x01C: sub_46A970 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_008();  // slot +0x020: sub_46A980 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_009();  // slot +0x024: sub_46A9A0 [matched] — Source/gfx/C_vt620A64.cpp
@@ -51,5 +51,5 @@ public:
     virtual void slot_039();  // slot +0x09C: sub_46AB60 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_040();  // slot +0x0A0: sub_48A110 [matched] — Source/ui/C_cluster_489C60.cpp
     virtual void slot_041();  // slot +0x0A4: sub_48A260 [matched] — Source/ui/C_cluster_489C60.cpp
-    void method_000();  // sub_488350 [matched]: same object, connected by this-edge call sites — Source/gfx/C_vt620A64.cpp
+    void method_000();  // sub_488350 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt6218FC.cpp
 };

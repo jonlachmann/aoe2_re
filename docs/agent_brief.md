@@ -18,6 +18,8 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - Experiment in your own scratch dir (the batch brief names it): copy Source/ + Scripts/, symlink data/
   refs/ game/ reference/ venv/. One-function TUs, unique class names. Delete the Source/ copies and .obj
   files before reporting, and leave no background processes (permute runs etc.).
+  Make scratch build/ a real dir (symlink only build/c2): a symlinked build/ makes match.py write objects
+  into the shared tree.
 - Edit real files only with small Edit-tool insertions; re-read the region right before editing. Never
   rewrite a whole file; never git add/commit/checkout/stash/reset or revert anything you did not write.
 - Put a function in its owning class TU (by vtable/ctor/neighbour evidence), in address order. free_*.cpp

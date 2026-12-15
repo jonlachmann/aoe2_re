@@ -32,14 +32,18 @@ public:
     S5BEItem** array_0;
     int field_4;
     int field_8;                // +0x08
-    char pad_0c[0x1c - 0x0c];
+    int field_0c;               // +0x0C AI goal (type 10)
+    int field_10;               // +0x10 tribute amount (type 5)
+    int field_14;               // +0x14 resource (type 5)
+    int field_18;               // +0x18 diplomacy stance (type 1)
     int field_1c;
     char pad_20[0x24 - 0x20];
     int field_24;               // +0x24 unit type (area collect)
-    char pad_28[0x34 - 0x28];
+    char pad_28[0x30 - 0x28];
+    int field_30;               // +0x30 technology (type 2)
     int field_34;
     int field_38;
-    char gap_3c[4];
+    int field_3c;               // +0x3C display time (type 20)
     int field_40;
     int field_44;
     int field_48;
@@ -49,7 +53,7 @@ public:
     int field_58;
     int field_5c;               // +0x5C object class (area collect)
     int field_60;               // +0x60 (area collect)
-    char pad_64[0x68 - 0x64];
+    int field_64;               // +0x64 instruction line 0..2 (types 20/21)
     int field_68;
     int field_6c;
     int field_70;
@@ -68,6 +72,7 @@ public:
     S5BE940* Load_5BDDF0(int fd, int** table, int a3);   // load ctor
     void Free_5BDF70();                                   // dtor body
     void Save_5BDFB0(int fd);
+    char Execute_5BE0A0(C_vt62D238* world);              // 0x5BE0A0
     char AddUnit_5BEA60(int id);
     void Reset_5BE880();
     bool SetField_5BE8E0(int index, int v);

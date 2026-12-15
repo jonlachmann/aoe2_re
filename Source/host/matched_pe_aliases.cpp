@@ -41,7 +41,7 @@ public:
 class C_vt61CE24 {
 public:
     int Get_48F970();
-    double Get_48E2D0();
+    float Get_48E2D0();
     void M_408650(int unused);
 };
 

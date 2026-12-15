@@ -24,7 +24,7 @@ void sub_4053F0();  // size 76, calls 1, matched, module app
 void sub_405680();  // size 40, calls 1, matched, module app
 void sub_4056B0();  // size 93, calls 2, matched, module app
 void sub_4057D0();  // size 24, calls 1, matched, module app
-void sub_4057F0();  // size 108, calls 3, wip, module app
+void sub_4057F0();  // size 108, calls 3, matched, module app
 void sub_405860();  // size 24, calls 0, matched, module app
 void sub_405880();  // size 57, calls 1, matched, module app
 void sub_4058C0();  // size 26, calls 1, matched, module app
@@ -128,7 +128,7 @@ void sub_40CD50();  // size 286, calls 0, matched, module app
 void sub_40CE70();  // size 255, calls 0, matched, module app
 void sub_40CF70();  // size 57, calls 0, matched, module app
 void sub_40CFB0();  // size 48, calls 0, matched, module app
-void sub_40CFE0();  // size 77, calls 1, wip, module app
+void sub_40CFE0();  // size 77, calls 1, matched, module app
 void sub_40D030();  // size 294, calls 3, matched, module app
 void sub_40D160();  // size 194, calls 1, matched, module app
 void sub_40D230();  // size 67, calls 0, matched, module app
@@ -225,7 +225,7 @@ void sub_4156B0();  // size 79, calls 0, matched, module app
 void sub_415700();  // size 77, calls 0, matched, module app
 void sub_416D50();  // size 79, calls 1, matched, module app
 void sub_416DA0();  // size 50, calls 0, matched, module app
-void sub_416E20();  // size 60, calls 0, wip, module app
+void sub_416E20();  // size 60, calls 0, matched, module app
 void sub_416E90();  // size 53, calls 1, matched, module app
 void sub_416EE0();  // size 341, calls 4, matched, module app
 void sub_417040();  // size 472, calls 1, matched, module app
@@ -240,7 +240,7 @@ void sub_419850();  // size 261, calls 1, wip, module app
 void sub_419960();  // size 32, calls 0, matched, module app
 void sub_419980();  // size 53, calls 2, matched, module app
 void sub_4199C0();  // size 340, calls 5, matched, module app
-void sub_419B20();  // size 862, calls 4, lifted, module app
+void sub_419B20();  // size 862, calls 4, matched, module app
 void sub_419E80();  // size 46, calls 0, matched, module app
 void sub_419EB0();  // size 46, calls 0, matched, module app
 void sub_419EE0();  // size 56, calls 0, matched, module app

@@ -7,5 +7,5 @@
 
 class C_vt621EC8 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_499E70 [lifted]
+    virtual void slot_000();  // slot +0x000: sub_499E70 [matched] — Source/ui/C_vt621EC8.cpp
 };

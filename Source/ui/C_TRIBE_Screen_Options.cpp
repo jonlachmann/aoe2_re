@@ -171,12 +171,18 @@ public:
     char pad_24[0x800 - 0x24];
 };
 struct S447E00Cfg {
-    char pad_00[0x8cc];
+    char pad_00[0x8a4];
+    int sound_8a4;                // +0x8A4 sound enabled
+    char pad_8a8[0x8cc - 0x8a8];
     int scroll_8cc;               // +0x8CC scroll speed
-    char pad_8d0[0x8e0 - 0x8d0];
+    char pad_8d0[0x8d4 - 0x8d0];
+    int scroll_8d4;               // +0x8D4 scroll speed (copy)
+    char pad_8d8[0x8e0 - 0x8d8];
     short hotkeys_8e0;            // +0x8E0
     char pad_8e2[0x8f4 - 0x8e2];
     int width_8f4;                // +0x8F4 screen width
+    char pad_8f8[0x8fc - 0x8f8];
+    int height_8fc;               // +0x8FC screen height
 };
 struct S447E00Snd {
     char pad_00[0x254];
@@ -545,6 +551,185 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960()
     Destroy_4A2120(&f_8cc);
     Destroy_4A2120(&f_8d0);
     Destroy_4A2120(&f_8d4);
+}
+#endif
+#ifndef MATCHED_NATIVE
+// 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
+// check box, game speed, mouse buttons, volumes and the screen size, then
+// returns to the game screen (or the main menu); the sliders apply volume
+// and scroll speed live; Cancel restores the values saved on open; Help
+// opens the options (hotkey) screen. The radio-button checks are six
+// separate `return 1` ifs: one || condition makes a single return block
+// with six jumps, which cross-jumping merges into Help's return instead of
+// the music slider's.
+#include "ui/S498DC0.hpp"
+#include "game/C_global_66451C.hpp"
+#include "ui/C_cluster_4BDE90.hpp"
+#include "sim/C_cluster_5200F0.hpp"
+#include "sim/C_vt62AAE0.hpp"
+#include "ui/C_vt6213C0.hpp"
+#include <stdio.h>
+extern int g_6542c0;
+extern unsigned char g_6645d8;
+extern void* g_66451c;
+MATCH_FUNC(0x448B70)
+int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
+{
+    if (who) {
+        if (who == ok_8cc && code == 1) {
+            if (field_800 == 0) {
+                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                    g_6645c4->Hook_41F730(0, 0);
+                if (hotkey_8a0[0]->Get_4AF9F0())
+                    ((S447E00Cfg*)g_6645c4->field_24)->hotkeys_8e0 = 2;
+                else
+                    ((S447E00Cfg*)g_6645c4->field_24)->hotkeys_8e0 = 1;
+                g_6645c4->slot86_4378C0();
+                if (check_8ac->Get_4AF9F0())
+                    g_6645c4->field_1C90 = 1;
+                else
+                    g_6645c4->field_1C90 = 0;
+                if (g_6645c4->field_1D8 != 5) {
+                    float speed = 0;
+                    if (speed_818[0]->Get_4AF9F0())
+                        speed = 1.0f;
+                    else if (speed_818[1]->Get_4AF9F0())
+                        speed = 1.5f;
+                    else if (speed_818[2]->Get_4AF9F0())
+                        speed = 2.0f;
+                    if (g_6542c0 && speed != 0.0f && speed != speed_8e0) {
+                        if (g_6645c4->Get9AA_4217C0()) {
+                            char buf[256];
+                            sprintf(buf, GetString_4A2180(0xbf3),
+                                    g_664520->M_42DB70(g_664520->M_42D470()));
+                            g_664520->M_42A6A0(buf);
+                        }
+                        ((C_vt62AAE0*)g_6645c4->field_41c->sim_68)->M_58DF50(*(int*)&speed);
+                        if (g_6645c4->Get9A9_4217B0())
+                            g_6645c4->Set108C_421CE0(*(int*)&speed);
+                    }
+                }
+                if (mouse_834[0]->Get_4AF9F0())
+                    g_6645c4->M_421F90(3);
+                else if (mouse_834[1]->Get_4AF9F0())
+                    g_6645c4->M_421F90(2);
+                else if (mouse_834[2]->Get_4AF9F0())
+                    g_6645c4->M_421F90(1);
+                if (g_6645c4->field_41c->map_34)
+                    ((C_vt6213C0*)g_6645c4->field_41c->map_34)->Flush_482F10();
+                if (g_6645c4->slot_011())
+                    ((C_vt621F6C*)g_6645c4->slot_011())->slot_08(2);
+                if (sound_8e8 != sound_8d8) {
+                    S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+                    if (sound_8e8 >= 0x63) {
+                        if (cfg->sound_8a4) {
+                            cfg->sound_8a4 = 0;
+                            g_6645c4->slot_025();
+                        }
+                    } else if (!cfg->sound_8a4) {
+                        cfg->sound_8a4 = 1;
+                        ((S4BDF50*)g_66451c)->M_4BDF50(1, (int)"Music Volume", sound_8e8 * 100);
+                        g_6645c4->slot24_41E2D0();
+                        S498DC0* snd = (S498DC0*)g_6645c4->field_84;
+                        if (snd) {
+                            if (snd->field_104 == 1)
+                                snd->M_499020(2, snd->field_248, 1, 0, 0);
+                            else if (snd->field_104 == 2)
+                                snd->M_499020(1, snd->field_248, 1, 0, 0);
+                        }
+                    }
+                    if (g_6645c4->field_80)
+                        ((S520410*)g_6645c4->field_80)->M_520410(music_8ec * -100, 1);
+                }
+                int w;
+                int h;
+                if (size_884[0]->Get_4AF9F0()) {
+                    w = 0x320;
+                    h = 0x258;
+                } else if (size_884[1]->Get_4AF9F0()) {
+                    w = 0x400;
+                    h = 0x300;
+                } else if (size_884[2]->Get_4AF9F0()) {
+                    w = 0x500;
+                    h = 0x400;
+                } else {
+                    w = 0x320;
+                    h = 0x258;
+                }
+                g_66EA48.M_49F770("Game Screen", 0);
+                slot_05(0);
+                M_4A2C70();
+                if (!g_6645d8) {
+                    if (w != 0x640 && !g_6645c4->M_422180((int)"FORCE800"))
+                        g_6645c4->M_421F60(w, h);
+                    else {
+                        S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+                        cfg->width_8f4 = w;
+                        cfg->height_8fc = h;
+                    }
+                }
+            } else
+                g_66EA48.M_49F770("Main Menu", 0);
+            g_66EA48.M_49F960("Config Dialog");
+            return 1;
+        }
+        if (who == speed_818[0] && code == 1)
+            return 1;
+        if (who == speed_818[1] && code == 1)
+            return 1;
+        if (who == speed_818[2] && code == 1)
+            return 1;
+        if (who == size_884[0])
+            return 1;
+        if (who == size_884[1])
+            return 1;
+        if (who == size_884[2])
+            return 1;
+        if (who == sound_84c && code == 4) {
+            sound_8e8 = a3;
+            if (g_6645c4->field_84) {
+                ((S498DC0*)g_6645c4->field_84)->M_498E00(a3 * -100, 1);
+                if (g_6645c4->field_80)
+                    ((S520410*)g_6645c4->field_80)->M_520410(music_8ec * -100, 1);
+            }
+            return 1;
+        }
+        if (who == music_85c && code == 4) {
+            music_8ec = a3;
+            if (g_6645c4->field_80)
+                ((S520410*)g_6645c4->field_80)->M_520410(a3 * -100, 1);
+            return 1;
+        }
+        if (who == scroll_86c && code == 4) {
+            S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+            cfg->scroll_8cc = a3 + 10;
+            cfg->scroll_8d4 = a3 + 10;
+        } else if (who == cancel_8d0 && code == 1) {
+            if (g_6645c4->field_84)
+                ((S498DC0*)g_6645c4->field_84)->M_498E00(sound_8d8 * -100, 1);
+            if (g_6645c4->field_80)
+                ((S520410*)g_6645c4->field_80)->M_520410(music_8dc * -100, 1);
+            S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+            cfg->scroll_8cc = scroll_8e4;
+            cfg->scroll_8d4 = scroll_8e4;
+            if (field_800 == 0) {
+                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
+                    g_6645c4->Hook_41F730(0, 0);
+                g_66EA48.M_49F770("Game Screen", 0);
+                slot_05(0);
+            } else
+                g_66EA48.M_49F770("Main Menu", 0);
+            g_66EA48.M_49F960("Config Dialog");
+            return 1;
+        } else if (who == help_8d4 && code == 1) {
+            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Config Dialog");
+            new C_TRIBE_Screen_Options(1);
+            g_66EA48.M_49F770("Options", 0);
+            return 1;
+        }
+    }
+    return Forward_4A1BE0(who, code, a3, a4);
 }
 #endif
 #ifndef MATCHED_NATIVE

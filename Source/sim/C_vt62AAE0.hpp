@@ -134,6 +134,9 @@ public:
     void M_58E6A0(int id);
     void M_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
     void M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);
+    void M_58E7D0_alias(T62AAE0XObj** objs, short n, int id, float x, float y);  // 0x58E7D0, floats passed
+    void M_58E5E0_alias(T62AAE0XObj** objs, short n, float x, float y, char c, int d);  // 0x58E5E0, floats passed
+    void M_58E700_alias(short player, unsigned char snd, int id, float x, float y);  // 0x58E700, player passed as a word
     void M_58E8B0(int id);
     void M_58E910(unsigned char a, unsigned char b, int c);
     void M_58E950(unsigned char a, unsigned char b, int c);

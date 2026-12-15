@@ -133,6 +133,13 @@ Structuring rules:
 - Don't edit CLAUDE.md, permissions, or tooling config.
 - Don't push.
 
+## End of every round
+Regenerate the progress reports and commit them with the round's last commit:
+```
+./venv/bin/python Scripts/module_report.py                          # -> docs/module_progress.md
+./venv/bin/python Scripts/phase_report.py data/call_phases.tsv      # -> docs/call_phases/
+```
+
 ## Progress log
 Append one line per commit to docs/agent_progress.md:
 date, commit hash, +matched, WIP parked, structuring done, anything surprising. When you

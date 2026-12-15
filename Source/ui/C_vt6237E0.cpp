@@ -255,6 +255,219 @@ char C_vt6237E0::M_4C1510()
     return 0;
 }
 
+// 0x4C1910 — slot +0x08: build the land list of the selected map type: count
+// the lands (a per-player record gives f_40 of them), copy the map type's
+// border/terrain defaults to +0x1464..+0x1478, then fill one +0x44 land per
+// record or per player (0x4C1560 places them; size = land percent x area).
+// With a1 set, reassign the land positions by team: sort every land's
+// neighbours by distance, group the players into teams by 0x4AD440, give each
+// team the nearest free positions (moving another team's land when the
+// nearest ring is full) and move the positions to their new lands.
+// WIP: all frame slots, registers and blocks match except three spots:
+// (1) `win = size` (+0x28) is stored before the `size > 0` test (original:
+// after it); (2) the retry jump repeats `mov ebp,[esp+0x20]` before its jmp
+// where the original jumps to the shared reload; (3) the last team-to-land
+// match loop does not hoist `team[i]` into ecx before the inner guard (any
+// local for it - new or reused - reallocates nl/t across the whole second
+// half: diff 23 -> 88..99). Tried while/goto/post-loop-if shapes, bounds by
+// nl or land_count_1460, permute.py (4 rounds).
+#ifndef MATCHED_NATIVE
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/S4ACC60.hpp"
+WIP_FUNC(0x4C1910)
+void C_vt6237E0::M_4C1910(int a1)
+{
+    int dist[8];
+    int team[8];
+    int order[8][8];
+    int pos[8];
+    int ypos[8];
+    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[type_3c] + 4);
+    int area = h->pct_1c * w_14 * h_18 / 100;
+    int a14 = h->f_14;
+    int i, j, k, q, n;
+    land_count_1460 = 0;
+    for (i = 0; i < h->n_24; i++) {
+        if (h->p_28[i].b_1d)
+            land_count_1460 += f_40;
+        else
+            land_count_1460++;
+    }
+    b_1464 = h->b_18;
+    f_1468 = h->f_00;
+    f_146c = h->f_04;
+    f_1470 = w_14 - h->f_08;
+    f_1474 = h_18 - h->f_0c;
+    b_1478 = h->b_10;
+    n = 0;
+    for (j = 0; j < h->n_24; j++) {
+        if (h->p_28[j].b_1d) {
+            M_4C1560(n, a14, f_40, &h->p_28[j]);
+            for (k = 0; k < f_40; k++) {
+                land_44[n].f_04 = h->p_28[j].b_04;
+                land_44[n].f_14 = h->p_28[j].f_08;
+                land_44[n].f_10 = h->p_28[j].f_0c;
+                if (h->p_28[j].b_1d == 1)
+                    land_44[n].team_18 = h->p_28[j].b_10;
+                else
+                    land_44[n].team_18 = (unsigned char)k;
+                land_44[n].size_00 = h->p_28[j].b_1c * area / (f_40 * 100);
+                land_44[n].f_1c = h->p_28[j].f_28;
+                land_44[n].f_20 = f_1468;
+                land_44[n].f_24 = f_146c;
+                land_44[n].f_28 = f_1470;
+                land_44[n].f_2c = f_1474;
+                land_44[n].b_30 = b_1478;
+                n++;
+            }
+        } else {
+            land_44[n].f_04 = h->p_28[j].b_04;
+            land_44[n].f_14 = h->p_28[j].f_08;
+            land_44[n].f_10 = h->p_28[j].f_0c;
+            land_44[n].team_18 = h->p_28[j].b_10;
+            M_4C1560(n, a14, 1, &h->p_28[j]);
+            land_44[n].size_00 = h->p_28[j].b_1c * area / 100;
+            land_44[n].f_1c = h->p_28[j].f_28;
+            land_44[n].f_20 = f_1468;
+            land_44[n].f_24 = f_146c;
+            land_44[n].f_28 = f_1470;
+            land_44[n].f_2c = f_1474;
+            land_44[n].b_30 = b_1478;
+            n++;
+        }
+    }
+    if (!(char)a1)
+        return;
+
+    int victim = 0;
+    int far_ = 0;
+    for (i = 0; i < land_count_1460; i++) {
+        for (k = 0; k < land_count_1460; k++) {
+            int dx = land_44[i].x_08 - land_44[k].x_08;
+            int dy = land_44[i].y_0c - land_44[k].y_0c;
+            dist[k] = dx * dx + dy * dy;
+        }
+        for (k = 0; k < land_count_1460; k++)
+            order[i][k] = k;
+        int sorted;
+        do {
+            sorted = 1;
+            for (k = 1; k < land_count_1460; k++) {
+                if (dist[k - 1] > dist[k]) {
+                    int t = dist[k - 1];
+                    dist[k - 1] = dist[k];
+                    dist[k] = t;
+                    t = order[i][k - 1];
+                    order[i][k - 1] = order[i][k];
+                    order[i][k] = t;
+                    sorted = 0;
+                }
+            }
+        } while (!sorted);
+    }
+    for (k = 0; k < land_count_1460; k++)
+        pos[k] = -1;
+    int nteams = 0;
+    for (i = 0; i < land_count_1460; i++) {
+        if (pos[i] == -1) {
+            pos[i] = nteams;
+            dist[nteams] = 1;
+            for (k = 0; k < land_count_1460; k++) {
+                if (!((S4ACC60*)((C_vt62D238*)f_38)->players_4c[i + 1])->M_4AD440(k + 1)) {
+                    pos[k] = nteams;
+                    dist[nteams]++;
+                }
+            }
+            nteams++;
+        }
+    }
+    int nl = land_count_1460;
+    for (k = 0; k < nl; k++)
+        team[k] = -1;
+    for (i = 0; i < nteams; i++) {
+        for (k = 0; k < nl; k++)
+            if (team[k] == -1)
+                break;
+        int slot = k;
+        int size = dist[i];
+        int win = size;
+        for (j = 0; j < size; j++) {
+            for (;;) {
+                int d;
+                for (q = 0; q < win; q++) {
+                    d = order[slot][q];
+                    if (team[d] == -1) {
+                        team[d] = i;
+                        break;
+                    }
+                }
+                if (q < win)
+                    break;
+                if (win < nl)
+                    win++;
+                for (q = nl - 1; q >= 0; q--) {
+                    d = order[slot][q];
+                    if (team[d] == -1) {
+                        far_ = d;
+                        break;
+                    }
+                }
+                int tm = -1;
+                for (q = 0; q < nl; q++) {
+                    int e = order[far_][q];
+                    if (team[e] != i && team[e] > -1) {
+                        tm = team[e];
+                        victim = e;
+                        for (k = 0; k < win; k++) {
+                            int c = order[slot][k];
+                            if (team[c] == tm) {
+                                tm = team[c];
+                                victim = c;
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                }
+                team[far_] = tm;
+                team[victim] = -1;
+                for (q = nl - 1; q >= 0; q--) {
+                    int c = order[tm][q];
+                    if (team[c] == tm) {
+                        for (k = 0; k < nl; k++) {
+                            d = order[far_][k];
+                            if (team[d] == -1 && d != victim) {
+                                team[c] = -1;
+                                team[d] = tm;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for (k = 0; k < nl; k++)
+        dist[k] = -1;
+    for (i = 0; i < nl; i++) {
+        for (k = 0; k < land_count_1460; k++) {
+            if (dist[k] == -1 && pos[k] == team[i]) {
+                dist[k] = i;
+                break;
+            }
+        }
+    }
+    for (k = 0; k < nl; k++) {
+        pos[k] = land_44[dist[k]].x_08;
+        team[k] = land_44[dist[k]].y_0c;
+    }
+    for (k = 0; k < land_count_1460; k++) {
+        land_44[k].x_08 = pos[k];
+        land_44[k].y_0c = team[k];
+    }
+}
+#endif // MATCHED_NATIVE
+
 // 0x4C2050 — slot +0x0C: copy the selected map type's terrain records into
 // +0x147C (amount = percentage x terrain area / 100) and one placement point
 // per land (+0x2584; f_40 points for a per-player entry), count at +0x2BB4.

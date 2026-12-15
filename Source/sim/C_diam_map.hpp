@@ -212,7 +212,8 @@ public:
     int explored_mask_124;        // +0x124
     char pad_128[0x158 - 0x128];
     DmColorInfo* color_158;       // +0x158
-    char pad_15c[0x1a8 - 0x15c];
+    char pad_15c[0x1a4 - 0x15c];
+    DmObj* sel_1a4;               // +0x1A4 current selection
     DmObj* sel_1a8[40];           // +0x1A8
     int pad_248;
     int sel_count_24c;            // +0x24C
@@ -225,7 +226,9 @@ struct DmWorld {
     DmPlayer** players_4c;        // +0x4C
     char pad_50[0x68 - 0x50];
     C_vt61E8A0* cmd_68;           // +0x68 command issuer (0x43E480 targets)
-    char pad_6c[0x94 - 0x6c];
+    char pad_6c[0x70 - 0x6c];
+    class C_cluster_524360* fx_70; // +0x70 sprite effects (0x5247E0)
+    char pad_74[0x94 - 0x74];
     short cur_player_94;          // +0x94
     char pad_96[0x28a - 0x96];
     unsigned char b28a;           // +0x28A
@@ -317,7 +320,9 @@ public:
     short top_138;                // +0x138
     char pad_13a[0x14c - 0x13a];
     short lines_14c;              // +0x14C
-    char pad_14e[0x15c - 0x14e];
+    char pad_14e[0x154 - 0x14e];
+    class C_vt62C7CC* view_154;   // +0x154 game view (flares, waypoints)
+    char pad_158[0x15c - 0x158];
     unsigned char color_15c;      // +0x15C
     char pad_15d[0x160 - 0x15d];
     int pass_160;                 // +0x160 draw pass (1,2,3,4,100)

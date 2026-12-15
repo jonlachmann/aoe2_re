@@ -124,6 +124,7 @@ public:
     void Hook_521500();                       // 0x521500
     void Hook_521580();                       // 0x521580
     int M_5215F0(int a1);                     // 0x5215F0
+    int M_5215F0_alias(int a1);               // 0x5215F0 (second name: keeps 0x5BE0A0's two sound tails apart)
     int M_521720(int a1);                     // 0x521720
     int M_521780(int a1, int a2);             // 0x521780
     int M_5217F0(int a1);                     // 0x5217F0

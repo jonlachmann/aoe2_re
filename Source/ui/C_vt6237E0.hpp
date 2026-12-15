@@ -11,14 +11,17 @@ struct S6237E0Land {
     int f_04;
     int x_08;
     int y_0c;
-    char pad_10[0x18 - 0x10];
+    int f_10;                     // +0x10 (map land record +0x0C)
+    int f_14;                     // +0x14 (map land record +0x08)
     unsigned char team_18;
-    char pad_19[0x20 - 0x19];
+    char pad_19[0x1c - 0x19];
+    int f_1c;                     // +0x1C (map land record +0x28)
     int f_20;
     int f_24;
     int f_28;
     int f_2c;
-    char pad_30[0x34 - 0x30];
+    unsigned char b_30;           // +0x30
+    char pad_31[0x34 - 0x31];
 };
 
 // 0x2C-byte terrain record (array at +0x147C, count at +0x2580).
@@ -61,12 +64,18 @@ struct S6237E0Spot {
 // Map type record arrays (0x4C0F90 loads them).
 struct S6237E0MapLand {           // 0x2C bytes at map record +0x2C
     int f_00;
-    char pad_04[0x1d - 0x04];
-    unsigned char b_1d;
+    unsigned char b_04;           // +0x04 land terrain
+    char pad_05[0x08 - 0x05];
+    int f_08;                     // +0x08
+    int f_0c;                     // +0x0C
+    unsigned char b_10;           // +0x10 team (b_1d == 1)
+    char pad_11[0x1c - 0x11];
+    unsigned char b_1c;           // +0x1C land percent
+    unsigned char b_1d;           // +0x1D per-player land (1: own team)
     char pad_1e[0x20 - 0x1e];
     int f_20;
     int f_24;
-    char pad_28[0x2c - 0x28];
+    int f_28;                     // +0x28
 };
 struct S6237E0MapTerr {           // 0x18 bytes at map record +0x34
     int f_00;
@@ -102,7 +111,15 @@ struct S6237E0Elev {
 };
 // The 0x2C-byte header block at map record +0x04 (0x4C2360 addresses it).
 struct S6237E0MapHdr {
-    char pad_00[0x1c];
+    int f_00;                     // +0x00 -> +0x1468
+    int f_04;                     // +0x04 -> +0x146C
+    int f_08;                     // +0x08 width margin (+0x1470 = w - f_08)
+    int f_0c;                     // +0x0C height margin (+0x1474 = h - f_0c)
+    unsigned char b_10;           // +0x10 -> +0x1478
+    char pad_11[3];
+    int f_14;                     // +0x14 (0x4C1560 argument)
+    unsigned char b_18;           // +0x18 -> +0x1464
+    char pad_19[0x1c - 0x19];
     int pct_1c;                   // +0x1C (record +0x20 terrain_pct_20)
     char pad_20[0x24 - 0x20];
     int n_24;                     // +0x24 (record +0x28)
@@ -143,7 +160,8 @@ public:
     int f_146c;
     int f_1470;
     int f_1474;
-    char pad_1478[0x147c - 0x1478];
+    unsigned char b_1478;
+    char pad_1479[0x147c - 0x1479];
     S6237E0Terrain terr_147c[99];
     int terr_count_2580;
     S6237E0Pt pts_2584[99];       // +0x2584 land placement points (0x4C2050)
@@ -161,6 +179,7 @@ public:
 
     C_vt6237E0* D_4C0F70(int flags);   // 0x4C0F70 scalar deleting dtor (slot 0)
     void M_4C1910(int a1);             // slot 8
+    void M_4C1560(int n, int a2, int count, S6237E0MapLand* rec);
     void M_4C2050();                   // slot 0xC
     void M_4C2210();
     void M_4C2360();                   // slot 0x14

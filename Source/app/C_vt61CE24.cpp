@@ -1886,7 +1886,7 @@ int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6
 }
 
 MATCH_FUNC(0x48E2D0)
-double C_vt61CE24::Get_48E2D0()
+float C_vt61CE24::Get_48E2D0()
 {
     int* v1 = (int*)this->field_10;
     if (v1 && *(float*)((char*)v1 + 100) > 0.0)

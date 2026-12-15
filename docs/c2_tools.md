@@ -315,3 +315,131 @@ What the named ralog and the ctor-aware sched.sh say about three WIPs (no source
 - **A copy temp reproduces `mov ecx,edi; push ecx` (0x4522D0).** A separate `first` local passed to the
   second call gives the original's copy and fixes the next block's scratch rotation, but `first` then
   takes a stack slot (frame 0xc vs 8).
+
+## Worked examples (batch 49)
+
+- **A zero register that ends mid-function is a split `#0` (0x4D9B10, MATCHED).** The original keeps 0 in
+  ebx only up to a `push ebp` loop, then stores immediates; ours kept 0 in ebp throughout and spilled that
+  loop's counter. ralog: `#0` (prio 21, w=41) was coloured before the loop counter (prio 4), so it got a
+  register over its whole range. Writing the panel releases as `if (p) { delete p; p = 0; }` through a
+  virtual dtor (instead of an explicit `p->Del_00(1)` slot-0 call, same bytes) dropped `#0`'s weight to
+  w=19: the counter took ebp first, `#0` was split and only its first piece got ebx. Byte-identical vcall
+  spellings can still differ in IL; `delete` through a virtual dtor is the one to try first.
+
+## Worked examples (batch 49, s4)
+
+- **jumps.sh: the list head merges into the first match (0x549B20, WIP).** A `SetCode_5C(8); return 0;`
+  block written last in source (case 8's `!target_14` exit) is the head of the return-0 join's candidate
+  list and merges (n=4) into the first earlier copy it meets (case 7's no-target exit); the original keeps
+  it whole. In the same body, swapping two cases' source order flipped which of two no-target copies is
+  kept (the original's direction) but moved the case layout with it: switch-case layout follows source
+  order, so the merge direction has to come from something other than case order. Not solved.
+- **ralog shows a negative-priority constant still taking a free register (0x501F70, WIP).** `#1` (prio -7,
+  split around x1's range) got ebx in a loop tail where the original compares and pushes 1 as immediates.
+  Removing one use (`> 1` -> `>= 2`) removed the register but changed the compare to `cmp 2; jl`.
+- **Frame-slot pairs from operand order (0x538F90, MATCHED).** Two pairs of int locals had swapped stack
+  slots; flipping the operands of the two sums they feed (`wc8 += d2c + d34`, `wca += d1c + d24`) fixed
+  it. Cheap to try before slotlog when only `[esp+X]` offsets of same-lifetime locals differ.
+
+## Worked examples (batch 49, s2)
+
+- **Frame over 0x80 bytes: equal-key slots come out in quicksort order (0x457760, MATCHED).** Five 4-byte
+  spill temps with 3 refs each sat in exactly reversed order. `c2.py raw slotlog` + `raw reflog` gave the
+  list order; a simulator of gta2_re's K&R quicksort (key `refs*1000/size`, middle pivot) over our creation
+  order reproduced our layout and showed the original needs the row-offset temp created last. Indexing the
+  row copy through a pointer local (`TTechRow* rp = &rows_804[i]; TTechRow row = *rp;`, instead of
+  `row = rows_804[i]`) changed the strength-reduced IV's creation (and its `rows + off` operand order) and
+  fixed all five slots at once.
+- **ralog tie = statement order inside a block (0x457760).** Two scratch temps (prio 36 each, both
+  `own ebp-5`) got ecx/edx the wrong way round; the first coloured takes ecx. Tie is higher for the value
+  defined earlier in the block, so moving `s.top = fdc4;` above `s.right = ... fe04 ...` flipped them.
+  Brute-forcing the order of four independent stores (12 permutations) found it in one run.
+- **A pointer walk outranks the variable you want in ebx (0x4712D0, WIP).** ralog: `t` (prio 24) took ebp
+  because the final loop's `TFormSlot* s` (pointer `s++`, prio 25) was coloured first and took ebx.
+  Indexing `s[i]` instead lets the loop's IV be a cheaper temp: t got ebx, g ebp, like the original.
+
+## Worked examples (batch 49, s1)
+
+- **sched.sh shows an IL-order tie it can't explain (0x42C2A0, WIP 8 B).** In case 3 the original puts
+  `mov ecx,ebp` (this for the out-of-line 0x42DE50 call) before the `+0x20BC = 0` store. sched.sh: both
+  nodes have priority 48 and IL order breaks the tie; ours has the store first because it carries a memory
+  edge to the later `+0x10E4` store (the 0x20F4/0x10DC/0x128C/0x1294 stores in the same window have none).
+  Store orders, field types (int/unsigned) and permute.py did not change the edge.
+- **An x87 register variable reassigned in place gives `fstp st(1)` (0x43ECC0, MATCHED).** The original's
+  `fld z; fld x; fmul x; fld st(1); fmul st(2); faddp; fsqrt; fstp st(1); fld r; fcompp` is
+  `double v = d.z; v = (float)sqrt(d.x * d.x + v * v); if (v <= r)`. Without the `(float)` C2 gives the
+  sqrt result its own web and pops the old `v` late (`fstp st(0)` after `fnstsw`); `float v`, a separate
+  `dist`, block scopes and inline helpers (48 variants) did not.
+
+## Worked examples (batch 50, s3)
+
+- **jumps.sh names the merge that steals an error block (0x4F8000, WIP).** Two identical civ-check loops
+  (`sprintf(text, Str(0x25E1), name); M_4A5D40(text, ...); return 0;`) were merged n=22 (whole block, the
+  later copy kept). The callee alias `M_4A5D40_alias` in the first copy kept both, as in the original.
+- **IL sinking is not cross-jumping (0x4F3B70, WIP).** Three if-arms ending in `dd->M_4B2910(buf, x)`
+  shared one `mov ecx,[ebx+0xA0]; call` in our build, but jumps.sh listed no `@K` merge for them: the
+  shared call is made before FlowOpts. Nested/flat/switch/goto shapes and per-arm copies of the following
+  statement all kept it; a callee alias on one arm stops it for that arm only.
+- **Out-of-line blocks follow the next unconditional transfer (0x4F8000, observation).** Error-return
+  blocks inside loops were emitted right after the next `jmp`/`ret` in our layout as in the original;
+  where the original has an extra `jmp` after a loop (and moves an `if` arm of an earlier loop behind it),
+  no source shape tried produced that `jmp`.
+- **A local for a call argument fixed the round-robin (0x500940, MATCHED).** `M_4B9B60(g->field_6c, path,
+  -1, 1)` picked ecx/eax/edx; `int dd = g->field_6c;` first gave the original's eax/ecx/eax (the field
+  load reuses the global's register). With fixed-arity typedefs for sprintf/_open (variadic prototypes
+  flush the deferred pops), that ctor matched on the third compile.
+
+## Worked examples (batch 50, s1)
+
+- **jumps.sh: one `||` return block with many jumps merges into the wrong head (0x448B70, MATCHED).** The
+  epilogue join's candidate list (reverse creation order, head = Help's `return 1`, the last in source)
+  showed the six radio-button checks' shared `return 1` (a whole `mov eax,1` block, 6 incoming jumps)
+  merging n=1 into Help's tail, while the slider returns (also whole blocks, 1-2 jumps) stayed put. The
+  original jumps them into the music slider's return. Writing the checks as six separate
+  `if (who == X && code == 1) return 1;` statements gave the original merge. Moving Help / Cancel / OK
+  bodies earlier in source through `goto` labels changed the head as predicted (the head is the latest
+  created return) but broke the OK/Cancel tail merge, so the list order alone is not the lever.
+- **Two calls differing in one push = an if/else, not a ternary (0x486BC0, MATCHED).** The original's
+  `test; jne; push 0; jmp; push 0x3f800000; L: push 0; push edi; ... call` is
+  `if (!(b & bit)) Insert(NewNode(x, y, 0, 0, ...)); else Insert(NewNode(x, y, 0, 1.0f, ...));`:
+  head merging hoists the common pushes and cross-jumping shares the tail. A `cond ? 1.0f : 0.0f`
+  argument spills a float temp (frame 0x30 vs 0x20) and `(float)(cond ? 1 : 0)` gives sbb/fild.
+  Writing `mark[x][y]` twice (test, then `+= bit`) instead of a pointer local let VC6 share the
+  stack slots of the eight neighbour blocks like the original.
+
+## Worked examples (batch 50, s4)
+
+- **jumps.sh: a per-case copy kept in the wrong case (0x5C4C00, MATCHED).** The original's rr cursor
+  needed one hidden `slot_004(0,0)` pick per switch case, so each case had its own
+  `else M_4222C0(3,0,0); slot_004(0,0); return 1;` tail; cross-jumping then kept the earliest copy
+  (case 0x82) where the original keeps the last case's. jumps.sh showed the candidate list in source
+  order (earliest = target). Fix: the last case `break`s into the tail written after the switch; that
+  jump is created last, so the earlier cases' tails merge into it (default case moved after it).
+- **Head merging explains pushes before a `?:` (0x5BE0A0, MATCHED).** `f(0, c ? g() : x, -1, 0)` hoists
+  the call before all pushes; the original's `push 0; cmp; push -1; jl` is
+  `if (c) f(0, g(), -1, 0); else f(0, x, -1, 0);`, the common pushes hoisted by FlowOpts head merging.
+  The same body also showed VC6 compiling `float == 1.0f` as integer compares (`cmp ebx, 0x3f800000`).
+- **Loop counters and SIB order (0x55CD10, WIP).** One function-scope `i` shared by eight loops gave
+  `[iv + base]`; a separate block-scoped counter per loop gave the original's `[base + iv]` everywhere.
+
+## Worked examples (batch 50, s2)
+
+- **Which loops share a counter sets the frame-slot packing (0x4C1910, WIP 314 -> 23).** VC6 packs
+  spilled locals with disjoint lifetimes into one slot, so one `i` used by four loops put four
+  counters in one slot where the original has two pairs. Reading the original's slot per loop
+  (`[esp+0x30]` = record loop and team-member loop, `[esp+0x1c]` = distance loop, team loop and
+  per-team loop) and giving each pair one named counter aligned every slot at once.
+- **ralog: a negative-priority local still takes a free register (0x4C1910).** `slot` (prio -40) got
+  edi because nothing else wanted it there; the original keeps it in memory. Searching with the
+  shared counter and copying it out (`for (k...) ...; int slot = k;`) removed its range, but moved
+  the free edi to a split piece of `t`: the colour pass hands a freed register to the next range.
+- **Member vs local for a just-stored value (0x4C5AF0, MATCHED).** The original compares
+  `land.y_0c` from a register and keeps it in a spill slot, but reloads `land.x_08`: the source
+  reads the member, and only the last store's value survives CSE. A `y` local gave the wrong slots
+  and registers; the member read matched.
+- **Loop guards and member bounds (0x4C1910, 0x4C82E0).** An inner `for (k = 0; k < n; k++)` inside
+  `for (i = 0; i < n; i++)` loses its `test n; jle` guard when `n` is a local; bounding it by the
+  member (`land_count_1460`, CSE'd into the same register) keeps the guard like the original. In
+  0x4C82E0 a register-cached bound was needed instead: `int last; if (first < 0 || (last = f2f2b8) < 0)`
+  and `for (i = first; i <= last; i++, last = f2f2b8)` keep +0x2F2B8 in eax from the range check
+  for every switch case's first loop test (reloaded at each latch), as in the original.

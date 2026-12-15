@@ -71,6 +71,7 @@ public:
     void Target_43E710(int* ids, int count, int a3, float x, float y);
     void Exec_43BDF0(TCmdBatchEntry* cmd);
     void Group_43B200(TCmd02* cmd);
+    void Move_43B4A0(struct TCmd03* cmd);
     void Poll_43A720();
     void Cmd_43B150(unsigned char* cmd);
     void Cmd_43BCA0(unsigned char* cmd);

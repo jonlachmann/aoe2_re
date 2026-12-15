@@ -1031,6 +1031,164 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
 }
 #endif
 
+// 0x4F8000 — slot +0x168 launch check (multiplayer): reset the chat filters,
+// then refuse (message box) unless the host may launch: everyone ready, the
+// scenario/colour/civ rules hold, the teams and human count are valid and the
+// computer players' names fit; on success start the countdown (a != 0) or
+// launch through slot +0x16C.
+// WIP: only block layout differs (+0x5C bytes of the team section): the
+// original puts the team loop's state-2 arm (used[team-1] test) and the 2nd
+// civ check's error block out of line right after the 2nd civ loop (behind a
+// jmp to the teams<2 test); ours keeps the arm inline and emits that error
+// block after the 0x25C3 block. Tried: continue/goto/inverted arm, inline
+// helper for the civ loop, no shared few: label (layout unchanged).
+#include "ui/C_pnl_lst.hpp"
+typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
+WIP_FUNC(0x4F8000)
+int C_vt6258F8::slot90_4F8000(int a)
+{
+    int used[8];
+    char msg[256];
+    char text[1024];
+    int i;
+    int humans;
+    int teams;
+    int k;
+    int st;
+    for (i = 1; i < 9; i++)
+        g_664524->M_422D50(i, 1);
+    if (g_6645c4->Get9A9_4217B0())
+        M_4FED00();
+    int has4;
+    has4 = 0;
+    for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+        i++;
+        if (g_664520->M_42D580(i) == 4) {
+            has4 = 1;
+            break;
+        }
+    }
+    if (g_6645c4->Get9AA_4217C0()) {
+        if (!g_664520->M_42D490())
+            goto fail;
+        if (!g_664520->M_42F680()) {
+            M_4A5CE0(0x25c1, 0, 0x1c2, 0x64, 1);
+            return 0;
+        }
+        if (has4 && g_6645c4->IsZero928_421770()
+            && (g_6645c4->Get_5BAEA0() == 0x15 || g_6645c4->Get_5BAEA0() == 0xf)) {
+            M_4A5CE0(0x9cf, 0, 0x1c2, 0x64, 1);
+            return 0;
+        }
+        if (g_6645c4->Get928_421760()) {
+            for (i = 0; i < 8; i++) {
+                if (i + 1 != g_664520->M_42D470() && g_664520->M_42D580(i + 1) == 2
+                    && field_d40[i] != field_bbc) {
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_664520->M_42DB70(i + 1));
+                    M_4A5D40_alias(text, 0, 0x1c2, 0x64, 1);
+                    return 0;
+                }
+            }
+        }
+        {
+            for (i = 0; i < 8; i++) {
+                if (i + 1 != g_664520->M_42D470() && g_664520->M_42D580(i + 1) == 2
+                    && (unsigned char)g_6645c4->Get_421880(i) != g_64d4ac) {
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e2), (int)g_664520->M_42DB70(i + 1));
+                    M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    return 0;
+                }
+            }
+        }
+    }
+    if (g_6645c4->Get928_421760() && !field_d18) {
+        M_4A5CE0(0x25c2, 0, 0x1c2, 0x64, 1);
+        return 0;
+    }
+    if (g_6645c4->Get9AA_4217C0() && g_6645c4->Get928_421760()) {
+        k = 0;
+        for (i = 0; i < 8; i++) {
+            st = g_664520->M_42D580(i + 1);
+            if (st == 2 || st == 4) {
+                g_6645c4->SetInt_5BAFD0(i, field_9e0[0]->M_4B2AB0(k));
+                k++;
+                if (k >= ((C_pnl_lst*)field_9e0[0]->field_100)->M_4BCE40())
+                    k = 0;
+            }
+        }
+    }
+    if (g_6645c4->Get9AA_4217C0()) {
+        for (i = 0; i < 8; i++)
+            used[i] = 0;
+        teams = 0;
+        for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+            st = g_664520->M_42D580(i + 1);
+            if (st == 2) {
+                if (!used[g_6645c4->Get_5BAFF0(i) - 1]) {
+                    teams++;
+                    used[g_6645c4->Get_5BAFF0(i) - 1] = 1;
+                }
+            } else if (st == 4)
+                teams++;
+        }
+        if (g_6645c4->Get928_421760()) {
+            for (i = 0; i < 8; i++) {
+                if (i + 1 != g_664520->M_42D470() && g_664520->M_42D580(i + 1) == 2
+                    && field_d40[i] != field_bbc) {
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_664520->M_42DB70(i + 1));
+                    M_4A5D40(text, 0, 0x1c2, 0x64, 1);
+                    return 0;
+                }
+            }
+        }
+        if (teams < 2)
+            goto few;
+        if (g_6645c4->Get928_421760() && teams > field_ba8) {
+            ((Sprintf3_4F8000)sub_5FCE14)(msg, GetString_4A2180(0x25c3), field_ba8);
+            M_4A5D40(msg, 0, 0x1c2, 0x64, 1);
+            return 0;
+        }
+        if (g_6645c4->Get928_421760() && field_d1c && teams != field_ba8) {
+            ((Sprintf3_4F8000)sub_5FCE14)(msg, GetString_4A2180(0x25c5), field_ba8);
+            M_4A5D40(msg, 0, 0x1c2, 0x64, 1);
+            return 0;
+        }
+        humans = 0;
+        for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+            i++;
+            if (g_664520->M_42D580(i) == 2)
+                humans++;
+        }
+        if (humans < 2) {
+        few:
+            M_4A5CE0(0x25c6, 0, 0x1c2, 0x64, 1);
+        fail:
+            return 0;
+        }
+        g_6645c4->SetBit_421BB0(g_664520->M_42D470() - 1, g_6645c4->M_41F0C0(0));
+        if (!g_6645c4->M_41F0C0(humans)) {
+            M_4A5CE0(0x7d9, 0, 0x1c2, 0x64, 1);
+            return 0;
+        }
+    }
+    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+        if (g_664520->M_42D580(i + 1) == 4 && *g_6645c4->M_5BB060(i)) {
+            if (strlen(field_9a0[i]->M_4B2A50()) - strlen(GetString_4A2180(0x34bd)) > 30) {
+                M_4A5CE0(0x34bc, 0, 0x1c2, 0x64, 1);
+                return 0;
+            }
+        }
+    }
+    if (g_6645c4->Get9AA_4217C0() && a) {
+        ((C_pnl_btn*)field_ac8)->M_4AF980(1);
+        slot92_4FE3B0(1);
+        field_dac = timeGetTime();
+        field_db0 = 0;
+        return 1;
+    }
+    return slot91_4F8710();
+}
+
 // 0x4F8D70 — when the colour drop-down offers enough colours, give every
 // human (state 2/4) a random free colour (first free one as fallback).
 extern int __cdecl rand_5FCA45();
@@ -2426,6 +2584,213 @@ void C_vt6258F8::M_4FD4A0()
 }
 
 #include "game/C_global_66451C.hpp"   // g_664520
+extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two colour ladders apart)
+#pragma intrinsic(memset)
+
+// 0x4F8710 — the launch/settings pass of the setup screen: validate the
+// scenario players, assign random colours, fix up civ/colour ids for the
+// current game mode, rebuild the per-player tables and close the setup
+// overlay; returns 1 when a game was started, 0 when the launch failed.
+// WIP remainder: (1) colors[] init loop — original `xor edx,edx` before the
+// ai rep-stosd then `lea eax,[edx+1]; mov [esp+edx*4+0x1c],eax; mov edx,eax;
+// cmp edx,8; jl` (index form); ours strength-reduces to a pointer
+// (`lea ecx,[esp+0x1c]; inc eax; mov [ecx],eax; add ecx,4`, +1 byte);
+// tried for/while/1-based/unsigned/block-scoped counters. (2) tail block
+// order: original inlines the fail path and `jne success` to a success tail
+// placed after it; ours keeps success inline and the fail epilogue after
+// (je fail), unchanged by `if (!launched)`, goto-success and launch-result
+// arg forms. (3) dup check `cmp eax,ebp` (original) vs `cmp ebp,eax` (ours).
+WIP_FUNC(0x4F8710)
+int C_vt6258F8::slot91_4F8710()
+{
+    int ready = 0;
+    char flag;
+    if (g_6645c4->Get928_421760() && g_6645c4->Get_5BB0F0()) {
+        M_4F8D70();
+        if (g_6645c4->Get9AA_4217C0())
+            ready = 1;
+    }
+    flag = 0;
+    int i;
+    for (i = 0; i < 8; i++) {
+        int state = g_664520->M_42D580(i + 1);
+        if (state == 2 || state == 4) {
+            if (g_6645c4->GetId_5BAF90(i) != 0x1e)
+                flag = 1;
+        }
+    }
+    g_6645c4->Clear_5BC460();
+    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+        if (g_664520->M_42D580(i + 1) == 4
+            || g_664520->M_42D580(i + 1) == 2) {
+            if (g_6645c4->GetId_5BAF90(i) == 0x1e) {
+                char dup;
+                int color;
+                for (;;) {
+                    color = rand_5FCA45() % 13 + 1;
+                    if (color > 13)
+                        color = 1;
+                    g_6645c4->SetByte_5BAFA0(i, color);
+                    dup = 0;
+                    int j;
+                    for (j = 0; j < i; j++) {
+                        if (flag
+                            && g_6645c4->GetIndexed9C0_421A00(j)
+                                   != g_6645c4->GetIndexed9C0_421A00(i))
+                            continue;
+                        if (g_6645c4->GetId_5BAF90(j)
+                            == g_6645c4->GetId_5BAF90(i))
+                            dup = 1;
+                    }
+                    if (!dup)
+                        break;
+                }
+            }
+            g_6645c4->SetByte2_5BB040(
+                i, g_6645c4->M_5BC3A0(g_6645c4->GetId_5BAF90(i)));
+            ready = 1;
+        }
+    }
+    int anyFour = 0;
+    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+        if (g_664520->M_42D580(i + 1) == 4) {
+            anyFour = 1;
+            break;
+        }
+    }
+    if (g_6645c4->IsZero928_421770() && g_6645c4->Get_5BAEA0() == 0x18) {
+        int color = 13;
+        if (anyFour) {
+            int rA = rand_5FCA45() % 100;
+            if (rA < 10)
+                color = 10;
+            else if (rA < 20)
+                color = 11;
+            else if (rA < 30)
+                color = 13;
+            else if (rA < 40)
+                color = 14;
+            else if (rA < 50)
+                color = 0x12;
+            else if (rA < 60)
+                color = 9;
+            else if (rA < 70)
+                color = 0x14;
+            else if (rA < 80)
+                color = 0x16;
+            else if (rA < 90)
+                color = 0x13;
+            else if (rA < 100)
+                color = 0x17;
+        } else {
+            int rB = sub_5FCA45() % 100;
+            if (rB < 9)
+                color = 10;
+            else if (rB < 18)
+                color = 11;
+            else if (rB < 28)
+                color = 13;
+            else if (rB < 37)
+                color = 14;
+            else if (rB < 46)
+                color = 0x12;
+            else if (rB < 55)
+                color = 9;
+            else if (rB < 64)
+                color = 0x14;
+            else if (rB < 73)
+                color = 0x15;
+            else if (rB < 82)
+                color = 0x16;
+            else if (rB < 91)
+                color = 0x13;
+            else if (rB < 100)
+                color = 0x17;
+        }
+        g_6645c4->M_5BAEC0(color);
+        ready = 1;
+    }
+    if (g_6645c4->Get9A9_4217B0()) {
+        int count = g_6645c4->Get9B3_4219F0();
+        if (count < 8) {
+            int p = count + 1;
+            do {
+                g_664520->M_42D5B0(p, 0);
+                p++;
+            } while (p < 9);
+        }
+    }
+    if (g_6645c4->Get9AA_4217C0()) {
+        for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+            if (g_6645c4->GetId_5BAF90(i) >= 0x32) {
+                sub_4378C0(g_669558, (char*)ADDR(0x654b3c));
+                g_6645c4->SetByte_5BAFA0(
+                    i, g_6645c4->GetId_5BAF90(i) - 0x32);
+                ready = 1;
+            }
+            if (g_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
+                sub_4378C0(g_669558, (char*)ADDR(0x654b24));
+                g_6645c4->Set_421C30(
+                    i, g_6645c4->GetIndexed9C0_421A00(i) - 0x32);
+                ready = 1;
+            }
+        }
+    }
+    if (g_6645c4->Get9AA_4217C0()) {
+        int colors[8];
+        int civs[8];
+        int ai[8];
+        for (i = 0; i < 8; i++)
+            ai[i] = 1;
+        for (i = 0; i < 8; i++)
+            civs[i] = 0x1e;
+        for (unsigned c = 0; c < 8; c++)
+            colors[c] = (int)c + 1;
+        int n = 0;
+        for (i = 0; i + 1 < 9; i++) {
+            int state = g_664520->M_42D580(i + 1);
+            if (state == 2 || state == 4) {
+                colors[n] = g_6645c4->Get_5BAFF0(i);
+                civs[n] = g_6645c4->GetId_5BAF90(i);
+                ai[n] = g_6645c4->GetIndexed9C0_421A00(i);
+                n++;
+            }
+        }
+        if (n > 0) {
+            for (i = 0; i < 8; i++) {
+                g_6645c4->Set_5BB000(i, colors[i]);
+                g_6645c4->SetByte_5BAFA0(i, civs[i]);
+                g_6645c4->Set_421C30(i, ai[i]);
+            }
+            ready = 1;
+        }
+    }
+    g_66EA48.M_49F960((const char*)ADDR(0x64d90c));
+    if (g_6645c4->Get9AA_4217C0()) {
+        if (g_6645c4->field_90) {
+            if (g_6645c4->field_90->M_5217F0(field_b9c)) {
+                g_6645c4->field_90->M_521720(field_b9c);
+                g_6645c4->field_90->M_521470(field_b9c);
+            }
+        }
+        if (ready || field_d88) {
+            g_6645c4->slot_019();
+            field_d88 = 0;
+        }
+        g_664520->M_42EE70();
+        g_664524->M_422D40(g_664528);
+        g_664520->M_42E3D0(g_664528);
+    }
+    int launched = g_6645c4->M_5B7BC0(0);
+    if (launched)
+        goto success;
+    M_4A5CE0(0x961, launched, 0x1c2, 0x64, 1);
+    return 0;
+success:
+    if (g_6645c4->Get9AA_4217C0())
+        g_664520->M_4266D0();
+    return 1;
+}
 
 // 0x4FE3B0 — show/hide and enable the setup controls for the current
 // multiplayer role (a1 = force read-only).

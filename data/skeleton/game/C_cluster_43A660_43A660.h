@@ -8,6 +8,6 @@ class C_cluster_43A660 {
 public:
     void method_000();  // sub_43A660 [matched] — Source/game/C_vt61E8A0.cpp
     void method_001();  // sub_43AB50 [lifted]
-    void method_002();  // sub_43B4A0 [lifted]
+    void method_002();  // sub_43B4A0 [matched] — Source/game/C_vt61E8A0.cpp
     void method_003();  // sub_43C1A0 [lifted]
 };

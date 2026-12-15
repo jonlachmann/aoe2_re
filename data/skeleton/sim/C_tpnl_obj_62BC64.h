@@ -50,7 +50,7 @@ public:
     virtual void slot_037();  // slot +0x094: sub_5AB7C0 [matched] — Source/sim/C_tpnl_obj.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_039();  // slot +0x09C: sub_5AB860 [matched] — Source/sim/C_tpnl_obj.cpp
-    virtual void slot_040();  // slot +0x0A0: sub_5AB8B0 [lifted]
+    virtual void slot_040();  // slot +0x0A0: sub_5AB8B0 [wip] — Source/sim/C_tpnl_obj.cpp
     virtual void slot_041();  // slot +0x0A4: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_042();  // slot +0x0A8: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -72,8 +72,8 @@ public:
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5ABE20 [wip] — Source/sim/C_tpnl_obj.cpp
-    virtual void slot_062();  // slot +0x0F8: tpnl_obj::draw_item [lifted]
+    virtual void slot_062();  // slot +0x0F8: tpnl_obj::draw_item [matched] — Source/sim/C_tpnl_obj.cpp
     void method_000();  // sub_523AC0 [matched]: same object, connected by this-edge call sites — Source/sim/C_tpnl_obj.cpp
-    void method_001();  // tpnl_obj::draw_score [lifted]: same object, connected by this-edge call sites
+    void method_001();  // tpnl_obj::draw_score [wip]: same object, connected by this-edge call sites — Source/sim/C_tpnl_obj.cpp
     void method_002();  // sub_5A77A0 [matched]: same object, connected by this-edge call sites — Source/sim/C_tpnl_obj.cpp
 };

@@ -97,7 +97,7 @@ public:
     virtual void slot_084();  // slot +0x150: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_085();  // slot +0x154: sub_422340 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_086();  // slot +0x158: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
-    void method_000();  // sub_41C330 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_41C330 [wip]: same object, connected by this-edge call sites — Source/app/C_vt61DF78.cpp
     void method_001();  // sub_41F660 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61DF78.cpp
     void method_002();  // sub_41F730 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61DF78.cpp
 };

@@ -2627,6 +2627,394 @@ int C_global_66451C::M_42C290()
     return *(int*)((char*)this + 0x12d4) = M_42D0D0();
 }
 
+// 0x42C2A0 — unlink one session level: log the status (+0x12D4), undo what
+// that level set up (2/3: full comm reset; 4: release; 5: service; 6/7: session
+// with fresh 0x438120/0x439CB0 objects; 9..15: player, settings, game), log
+// the new level and return the re-read status (0x42D0D0). Cases 2, 5, 6 and 7
+// carry 0x42DE50's body written out (it is compiled after this function).
+// WIP: 8 bytes, case 3 only: the original schedules `mov ecx,ebp` (this for
+// the 0x42DE50 call) before the +0x20BC store, ours after it. sched.sh: both
+// nodes have priority 48 and IL order decides; our +0x20BC store has a memory
+// edge to the +0x10E4 store that the original apparently lacks. Store orders,
+// field types and permute.py (4x40) did not move it.
+#ifndef MATCHED_NATIVE
+#include "gfx/C_vt61E948.hpp"
+extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
+class C438120_42C2A0 { public: char pad[0x1168]; C438120_42C2A0(C_global_66451C* owner); };  // 0x438120
+class C439CB0_42C2A0 { public: char pad[0x7f4]; C439CB0_42C2A0(C_global_66451C* owner); };  // 0x439CB0
+typedef void (__cdecl *Log2Fn_42C2A0)(int h, const char* s);
+typedef void (__cdecl *Log3Fn_42C2A0)(int h, const char* s, int a);
+extern char g_64DB20;
+#define INIT_PLAYERS_42C2A0() \
+    ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "Initialize Player List"); \
+    for (i = 1; i <= count_12d8; i++) \
+        M_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20); \
+    field_1e30 = 0; \
+    time_1e34 = 0; \
+    for (i = 1; i < 9; i++) \
+        array_46bc[i] = 5;
+WIP_FUNC(0x42C2A0)
+int C_global_66451C::M_42C2A0()
+{
+    int i;
+    unsigned long now;
+    ((Log3Fn_42C2A0)sub_4378C0)(g_669558, "Unlinking current level (%d)", field_12d4);
+    switch (field_12d4) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        field_10e4 = 0;
+        M_431680();
+        M_430A70();
+        now = timeGetTime();
+        time_34fc[0] = 0;
+        field_4704 = 0;
+        field_4708 = 0;
+        field_1614 = 0;
+        field_3528 = 0;
+        field_352c = 0;
+        field_20f0 = 0;
+        word_46fc = 0;
+        field_26c4 = 0;
+        field_2070 = 0;
+        field_206c = 0;
+        field_12b8 = 0;
+        field_12bc = 0;
+        field_12c0 = 0;
+        field_12c4 = 0;
+        field_10f0 = 0;
+        field_10f4 = 0;
+        field_2064 = 0;
+        field_15cc = 0;
+        field_1618 = 0;
+        field_2100 = 0;
+        field_10e0 = 0;
+        field_1340 = 0;
+        field_1338 = 0;
+        field_1334 = 0;
+        field_1dcc = 0;
+        field_1328 = 0;
+        field_132c = 0;
+        field_1330 = 0;
+        field_1310 = 0;
+        field_1d9c = 0;
+        field_10ec = 0;
+        field_10e8 = 0;
+        ((C_vt61E948*)g_669558)->M_440C40();
+        field_1298 = 0;
+        field_12a0 = 0;
+        field_1288 = 0;
+        field_1dd0 = 0;
+        time_1e34 = now;
+        strcpy(text_11fa, " ");
+        strcpy(text_10f8, " ");
+        strcpy((char*)&field_1179, " ");
+        field_c = 0;
+        field_10 = 0;
+        field_12d0 = 0;
+        word_2006 = 1;
+        word_2004 = count_12d8;
+        field_200c = 0;
+        field_1e38 = 3;
+        field_1e31 = 0;
+        field_1c = 0;
+        field_20 = 0;
+        field_1e70 = 2;
+        field_10c8 = 4;
+        field_1e3c = 4;
+        field_1e30 = 0;
+        field_14ac = 0;
+        field_10e0 = 0;
+        field_20bc = 0;
+        field_20f4 = 0;
+        field_10dc = 0x32;
+        field_10e4 = 0;
+        field_128c = 0;
+        field_1294 = 0;
+        INIT_PLAYERS_42C2A0();
+        M_42AE00();
+        M_42AE50();
+        for (i = 1; i < 10; i++)
+            arr_13bc[i] = 0;
+        field_34f8 = 0;
+        Init_42FD60();
+        Init_42FD20();
+        field_8 = 1;
+        M_42D1D0();
+        field_1dd4 = 0;
+        field_12a8 = 0;
+        for (i = 0; i < 10; i++) {
+            arr_1348[i + 9] = 0;
+            array_2014[i] = 0xe;
+            rows_2104[i].field_80 = -1;
+            time_34fc[i] = 0;
+            array_1bf0[i] = -1;
+            array_1c40[i] = 0;
+            array_1ab4[i] = 4;
+            array_267C[i] = 0;
+            array_1adc[i] = 0xc800;
+            array_1870[i] = 0xc800;
+        }
+        field_1ba8 = 0;
+        field_1bac = 0;
+        field_26a4 = 0;
+        field_1c68 = 0;
+        if (field_15e8)
+            field_15e8->M_437410();
+        if (field_15ec)
+            field_15ec->M_437410();
+        field_3524 = 1;
+        CoCreateGuid(block_1ff0);
+        Hook_4308C0();
+        field_10e0 = 1;
+        text_10f8[0] = 0;
+        field_1179 = 0;
+        break;
+    case 3:
+        field_10e4 = 0;
+        M_431680();
+        M_430A70();
+        field_4730 = 0;
+        now = timeGetTime();
+        time_34fc[0] = 0;
+        field_4704 = 0;
+        field_4708 = 0;
+        field_1614 = 0;
+        field_3528 = 0;
+        field_352c = 0;
+        field_20f0 = 0;
+        word_46fc = 0;
+        field_26c4 = 0;
+        field_2070 = 0;
+        field_206c = 0;
+        field_12b8 = 0;
+        field_12bc = 0;
+        field_12c0 = 0;
+        field_12c4 = 0;
+        field_10f0 = 0;
+        field_10f4 = 0;
+        field_2064 = 0;
+        field_15cc = 0;
+        field_1618 = 0;
+        field_2100 = 0;
+        field_10e0 = 0;
+        field_1340 = 0;
+        field_1338 = 0;
+        field_1334 = 0;
+        field_1dcc = 0;
+        field_1328 = 0;
+        field_132c = 0;
+        field_1330 = 0;
+        field_1310 = 0;
+        field_1d9c = 0;
+        field_10ec = 0;
+        field_10e8 = 0;
+        ((C_vt61E948*)g_669558)->M_440C40();
+        field_1298 = 0;
+        field_12a0 = 0;
+        field_1288 = 0;
+        field_1dd0 = 0;
+        time_1e34 = now;
+        strcpy(text_11fa, " ");
+        strcpy(text_10f8, " ");
+        strcpy((char*)&field_1179, " ");
+        field_c = 0;
+        field_10 = 0;
+        field_12d0 = 0;
+        word_2006 = 1;
+        word_2004 = count_12d8;
+        field_200c = 0;
+        field_1e38 = 3;
+        field_1e31 = 0;
+        field_1c = 0;
+        field_20 = 0;
+        field_1e70 = 2;
+        field_10c8 = 4;
+        field_1e3c = 4;
+        field_1e30 = 0;
+        field_14ac = 0;
+        field_10e0 = 0;
+        field_20bc = 0;
+        field_20f4 = 0;
+        field_10dc = 0x32;
+        field_10e4 = 0;
+        field_128c = 0;
+        field_1294 = 0;
+        M_42DE50();
+        M_42AE00();
+        M_42AE50();
+        for (i = 1; i < 10; i++)
+            arr_13bc[i] = 0;
+        field_34f8 = 0;
+        Init_42FD60();
+        Init_42FD20();
+        field_8 = 1;
+        M_42D1D0();
+        field_1dd4 = 0;
+        field_12a8 = 0;
+        for (i = 0; i < 10; i++) {
+            arr_1348[i + 9] = 0;
+            array_2014[i] = 0xe;
+            rows_2104[i].field_80 = -1;
+            time_34fc[i] = 0;
+            array_1bf0[i] = -1;
+            array_1c40[i] = 0;
+            array_1ab4[i] = 4;
+            array_267C[i] = 0;
+            array_1adc[i] = 0xc800;
+            array_1870[i] = 0xc800;
+        }
+        field_1ba8 = 0;
+        field_1bac = 0;
+        field_26a4 = 0;
+        field_1c68 = 0;
+        if (field_15e8)
+            field_15e8->M_437410();
+        if (field_15ec)
+            field_15ec->M_437410();
+        field_3524 = 1;
+        CoCreateGuid(block_1ff0);
+        Hook_4308C0();
+        field_10e0 = 1;
+        field_4734 = 0;
+        array_1fb4[1] = 2;
+        break;
+    case 4:
+        field_1338 = 0;
+        field_1334 = 0;
+        field_1dcc = 1;
+        field_1328 = 0;
+        field_132c = 0;
+        field_1330 = 0;
+        field_1310 = 0;
+        field_12a8 = 0;
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK ReleaseComm");
+        M_431680();
+        M_430A70();
+        M_42F8E0();
+        break;
+    case 5:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK ServiceAvailable");
+        M_42F8E0();
+        INIT_PLAYERS_42C2A0();
+        field_18->M_422D00();
+        text_11fa[0] = 0;
+        field_10e0 = 0;
+        g_665348 = 0;
+        field_12a8 = 0;
+        break;
+    case 6:
+        M_42AE50();
+        M_42D220();
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK SessionAvailable");
+        field_18->M_422D00();
+        M_42F820();
+        field_1d9c = 0;
+        INIT_PLAYERS_42C2A0();
+        word_2004 = count_12d8;
+        field_1e38 = 3;
+        field_1e70 = 2;
+        field_10c8 = 4;
+        field_1e3c = 4;
+        field_10e0 = 0;
+        g_665348 = 0;
+        field_20f4 = 0;
+        M_42AE00();
+        field_200c = 0;
+        field_12a8 = 0;
+        delete (D4382B0*)field_15f8;
+        delete (D439D40*)field_15fc;
+        for (i = 1; i < 9; i++)
+            array_4738[i] = 1;
+        field_475c = 0;
+        field_15f8 = (S438120*)new C438120_42C2A0(this);
+        field_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
+        *(TCommGuid*)guid_12fc = *(TCommGuid*)guid_1318;
+        break;
+    case 7:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK SerssionHosted");
+        field_1c = 0;
+        word_2004 = count_12d8;
+        field_1e38 = 3;
+        field_1e70 = 2;
+        field_10c8 = 4;
+        field_1e3c = 4;
+        field_2008 = 0;
+        field_20 = 0;
+        M_42F820();
+        INIT_PLAYERS_42C2A0();
+        field_18->M_422D00();
+        g_665348 = 0;
+        field_10e0 = 0;
+        field_12a8 = 0;
+        field_10c8 = field_1e70 + 2;
+        field_200c = 0;
+        delete (D4382B0*)field_15f8;
+        delete (D439D40*)field_15fc;
+        field_15f8 = (S438120*)new C438120_42C2A0(this);
+        field_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
+        break;
+    case 9:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK PlayerCreated");
+        M_42FA40();
+        field_10e0 = 0;
+        g_665348 = 0;
+        field_15e8->M_437410();
+        field_12a8 = 0;
+        break;
+    case 11:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK PlayerSet");
+        field_10e0 = 0;
+        g_665348 = 0;
+        field_12a8 = 0;
+        break;
+    case 12:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameOptionsExchanged");
+        M_42FB90();
+        field_1e30 = 0;
+        field_12a8 = 0;
+        break;
+    case 10:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK CommSettingsExcahanged");
+        Clear1E30_428C10();
+        M_42D1D0();
+        field_12a8 = 0;
+        break;
+    case 13:
+        field_1e38 = 3;
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameIsLoading");
+        field_12a8 = 0;
+        break;
+    case 14:
+        if (g_6645c4->field_41c && field_10c8 > 7)
+            g_6645c4->field_41c->M_5CD6B0();
+        for (i = 0; i < 20; i++)
+            field_4768[i] = 0;
+        field_47b8 = 0;
+        field_47bc = 0;
+        field_47c0 = 0;
+        field_18->M_422D00();
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameIsRunning");
+        field_12d0 = 0;
+        field_15e8->M_437410();
+        field_200c = 0;
+        field_12a8 = 0;
+        break;
+    case 15:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameIsPaused");
+        break;
+    case 8:
+    default:
+        ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK Unknown");
+        break;
+    }
+    ((Log3Fn_42C2A0)sub_4378C0)(g_669558, "Level is now...(%d)", field_12d4 - 1);
+    return M_42D0D0();
+}
+#undef INIT_PLAYERS_42C2A0
+#endif
+
 
 // 0x42D020 — unlink the session down to level `level` (at least 1): step
 // 0x42C2A0 until the status reaches it; a step that does not change the

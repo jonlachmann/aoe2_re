@@ -205,6 +205,7 @@ public:
     int cap_8;                    // +0x08
     int grow_c;                   // +0x0C
     char locked_10;               // +0x10
+    int& At(int i) { return data_0[i]; }
     T49AD80List* Init_49AD80(int cap, int grow);
     void Add_49ADD0(int v);
     void Grow_49AE00();
@@ -244,7 +245,8 @@ void T49AD80List::Add_49ADD0(int v)
 {
     if (count_4 == cap_8)
         Grow_49AE00();
-    data_0[count_4] = v;
+    int& slot = data_0[count_4];
+    slot = v;
     count_4++;
 }
 

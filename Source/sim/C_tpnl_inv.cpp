@@ -434,7 +434,8 @@ char C_tpnl_inv::M_5A7180(char** text, int* flag, int x, int y)
 // idx in eax, loads a2 (`mov al,[esp+0xc]`) only after the lea of the flag address,
 // old byte in bl/dx=1; ours preloads a2 into dl and folds the store address into
 // `[eax+ecx+0x130]`. Tried: direct indexing, pointer local + red local, v0 char,
-// single shared call at end. Remaining: early a2 load + addr lea vs folded store.
+// single shared call at end, and (batch 63) a goto `on:` shared tail with an
+// `unsigned char* p` address local: that added push esi/edi and movsx, so reverted.
 WIP_FUNC(0x5A72E0)
 void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
 {

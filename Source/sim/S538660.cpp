@@ -71,6 +71,124 @@ void S538660::Free_5387B0()
 #endif
 }
 
+// 0x538F90 — per-tick update: every world interval add the owner's position
+// as a point, accumulate the resource deltas (+0xC0/+0xC4/+0xC8/+0xCA, rate
+// sum +0xBC) while the gather rate is high, otherwise report the best of the
+// eight per-resource rates as a kind-11 site (0x5397F0); then re-snapshot.
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+MATCH_FUNC(0x538F90)
+void S538660::M_538F90()
+{
+    int on = 0;
+    f18++;
+    int n = g_6645c4->field_41c->file_26c[0];
+    if (f18 < n)
+        return;
+    f18 -= n;
+    Res538660* res = owner_08->res_a8;
+    if (res->f[0x94 / 4] + res->f[0xa0 / 4] < 0.0f)
+        Add_539720(0, 0, 0);
+    else
+        Add_539720(0, (short)res->f[0x94 / 4], (short)res->f[0xa0 / 4]);
+    res = owner_08->res_a8;
+    int d2c = (int)res->f[0x50 / 4] - f2c;
+    int d30 = (int)res->f[0x2a8 / 4] - f30;
+    int d1c = (int)res->f[0xac / 4] - f1c;
+    int d20 = (int)res->f[0x2b0 / 4] - f20;
+    int d34 = (int)res->f[0x268 / 4] - f34;
+    int d38 = (int)res->f[0x260 / 4] - f38;
+    int d24 = (int)res->f[0x26c / 4] - f24;
+    int d28 = (int)res->f[0x264 / 4] - f28;
+    int cnt = f54 + f58;
+    float rate;
+    float total;
+    if (cnt > 0) {
+        float fn = (float)cnt;
+        rate = (float)(d30 + d20) / fn;
+        total = (float)(d28 + d38 + d20 + d30) / fn;
+    } else {
+        rate = 0.0f;
+        total = 0;
+    }
+    if (rate >= 0.12)
+        on = 1;
+    if (f50 == 0) {
+        if (on == 1) {
+            f50 = on;
+            fc0 += d38 + d30;
+            fc4 += d28 + d20;
+            wc8 += d2c + d34;
+            wca += d1c + d24;
+            fbc = total + fbc;
+        }
+    } else if (on == 1) {
+        fc0 += d38 + d30;
+        fc4 += d28 + d20;
+        wc8 += d2c + d34;
+        wca += d1c + d24;
+        fbc = total + fbc;
+    } else {
+        float sum = fbc;
+        if (sum >= 0.15) {
+            float fcnt = (float)cnt;
+            float r0 = (float)((int)res->f[0x1f8 / 4] + (int)res->f[0x1b8 / 4] - d9c[0] - d6c[0]) / fcnt;
+            float r1 = (float)((int)res->f[0x1fc / 4] + (int)res->f[0x1bc / 4] - d9c[1] - d6c[1]) / fcnt;
+            float r2 = (float)((int)res->f[0x200 / 4] + (int)res->f[0x1c0 / 4] - d9c[2] - d6c[2]) / fcnt;
+            float r3 = (float)((int)res->f[0x204 / 4] + (int)res->f[0x1c4 / 4] - d9c[3] - d6c[3]) / fcnt;
+            float r4 = (float)((int)res->f[0x208 / 4] + (int)res->f[0x1c8 / 4] - d9c[4] - d6c[4]) / fcnt;
+            float r5 = (float)((int)res->f[0x20c / 4] + (int)res->f[0x1cc / 4] - d9c[5] - d6c[5]) / fcnt;
+            float r6 = (float)((int)res->f[0x210 / 4] + (int)res->f[0x1d0 / 4] - d9c[6] - d6c[6]) / fcnt;
+            float r7 = (float)((int)res->f[0x214 / 4] + (int)res->f[0x1d4 / 4] - d9c[7] - d6c[7]) / fcnt;
+            int best = 0;
+            float max = 0.0f;
+            if (r0 > max) { max = r0; best = 1; }
+            if (r1 > max) { max = r1; best = 2; }
+            if (r2 > max) { max = r2; best = 3; }
+            if (r3 > max) { max = r3; best = 4; }
+            if (r4 > max) { max = r4; best = 5; }
+            if (r5 > max) { max = r5; best = 6; }
+            if (r6 > max) { max = r6; best = 7; }
+            if (r7 > max) { max = r7; best = 8; }
+            M_5397F0(11, (float)best, sum, 0);
+        }
+        f50 = 0;
+        fc0 = 0;
+        fc4 = 0;
+        wc8 = 0;
+        wca = 0;
+        fbc = 0;
+    }
+    f1c = (int)owner_08->res_a8->f[0xac / 4];
+    f20 = (int)owner_08->res_a8->f[0x2b0 / 4];
+    f24 = (int)owner_08->res_a8->f[0x26c / 4];
+    f28 = (int)owner_08->res_a8->f[0x264 / 4];
+    f2c = (int)owner_08->res_a8->f[0x50 / 4];
+    f30 = (int)owner_08->res_a8->f[0x2a8 / 4];
+    f34 = (int)owner_08->res_a8->f[0x268 / 4];
+    f38 = (int)owner_08->res_a8->f[0x260 / 4];
+    f54 = (int)owner_08->res_a8->f[0x290 / 4];
+    f58 = (int)owner_08->res_a8->f[0x294 / 4];
+    if (f50 == 0) {
+        d6c[0] = (int)owner_08->res_a8->f[0x1b8 / 4];
+        d6c[1] = (int)owner_08->res_a8->f[0x1bc / 4];
+        d6c[2] = (int)owner_08->res_a8->f[0x1c0 / 4];
+        d6c[3] = (int)owner_08->res_a8->f[0x1c4 / 4];
+        d6c[4] = (int)owner_08->res_a8->f[0x1c8 / 4];
+        d6c[5] = (int)owner_08->res_a8->f[0x1cc / 4];
+        d6c[6] = (int)owner_08->res_a8->f[0x1d0 / 4];
+        d6c[7] = (int)owner_08->res_a8->f[0x1d4 / 4];
+        d9c[0] = (int)owner_08->res_a8->f[0x1f8 / 4];
+        d9c[1] = (int)owner_08->res_a8->f[0x1fc / 4];
+        d9c[2] = (int)owner_08->res_a8->f[0x200 / 4];
+        d9c[3] = (int)owner_08->res_a8->f[0x204 / 4];
+        d9c[4] = (int)owner_08->res_a8->f[0x208 / 4];
+        d9c[5] = (int)owner_08->res_a8->f[0x20c / 4];
+        d9c[6] = (int)owner_08->res_a8->f[0x210 / 4];
+        d9c[7] = (int)owner_08->res_a8->f[0x214 / 4];
+    }
+}
+
 // 0x539720 — append a point (grow by 60 when full); `skip` only counts it.
 #include <string.h>
 #pragma intrinsic(memcpy)

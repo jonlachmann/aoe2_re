@@ -8,6 +8,8 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+extern float g_61e690;   // 0x456840 line-height factor
+extern float g_61c584;   // 0x456840 top margin
 
 // 0x44F1D0 — constructor ("One Button Tech Tree Screen", vtable 0x620090,
 // background "scr6"/0xC357) for the parent screen, a player (or none) and a
@@ -1957,7 +1959,7 @@ int C_TribeTechHelpScreen::M_453FC0()
 
 // 0x455590 — mark rows whose 25 cells are all done (+0x18), then flag the
 // columns of each id run (+0x2BC) that follow a fully-done row.
-WIP_FUNC(0x455590) // 10 diff lines: register allocation matches only with the flag!=0 arm first, which flips the block order (permute.py plateau)
+WIP_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain.
 void C_TribeTechHelpScreen::M_455590()
 {
     int r, g, k;
@@ -1970,20 +1972,20 @@ void C_TribeTechHelpScreen::M_455590()
         if (all == 1)
             rows_804[r].f18 = all;
     }
-    int id = cols_7fc[0].id_4;
     int start = 0;
     int flag = 1;
+    int id = cols_7fc[0].id_4;
     for (int c = 0; c < colCount_7f8; c++) {
         if (id != cols_7fc[c].id_4) {
-            if (flag != 0) {
+            if (flag == 0) {
+                start = c;
+                id = cols_7fc[c].id_4;
+            } else {
                 while (id == cols_7fc[start].id_4) {
                     cols_7fc[start].f2bc = 1;
                     start = c;
                 }
                 id = cols_7fc[start].id_4;
-            } else {
-                start = c;
-                id = cols_7fc[c].id_4;
             }
             flag = 1;
         }
@@ -2284,6 +2286,49 @@ void C_TribeTechHelpScreen::M_456820(TTechNodeA* node, TTechNodeB* child)
         node->child[node->childCount] = child;
 }
 
+// 0x456840 — per tech-row box height -> cumulative y offsets in feec.
+// WIP 304 vs 305: everything from the outer loop head (0x456898) through the
+// tail is byte-aligned, incl. edi=rec, ebx=i, ebp=row-off, the feec pointer and
+// idx/o in memory. Remaining diff is the pre-branch prologue: the original
+// materialises BOTH `float scale = fdd8` (fld/fstp [esp+8]) and
+// `float step = fdd8 * g_61e690` (reload field, fmul global) and then
+// `sum = fld step; fadd scale``, plus a direct `cmp byte ptr [eax],0; jbe`.
+// We get a single fused step (fld g first, fmul fdd8) and remat the scale field
+// read, so no scale store and the zero register is edx not ecx. Tried:
+// step from scale (int-copy store), sum operand order, --, step-first order,
+// const scale, double intermediate, volatile field read, address-taking,
+// direct `scale + scale*g`, static inline getters, SVals struct, /Od and
+// #pragma optimize("g", off) (all 320+ or unchanged). This looks like a
+// source-shape boundary not yet found, not register allocation.
+WIP_FUNC(0x456840)
+void C_TribeTechHelpScreen::M_456840()
+{
+    float scale = fdd8;
+    int idx = 0;
+    float step = fdd8;
+    step *= g_61e690;
+    double y = g_61c584;
+    if (tech_80c->count_0 <= 0) {
+        feec[0] = 0;
+        return;
+    }
+    float sum = step + scale;
+    int o = 0;
+    for (; idx < tech_80c->count_0; idx++, o += 0x90) {
+        float base = sum + y;
+        int* rec = (int*)((char*)tech_80c->arr_4 + o);
+        float max = 0;
+        for (int i = 0; i < rowCount_800; i++) {
+            float h = (unsigned short)M_456980(rec, &rows_804[i]);
+            if (h > max)
+                max = h;
+        }
+        y = max * fdd8 + base;
+        feec[idx] = (int)y;
+    }
+    feec[0] = 0;
+}
+
 // 0x456980 — height of a row box: base part when the row matches *a1, plus
 // one line per cell of the matching column whose kind is 3, 4 or 5.
 MATCH_FUNC(0x456980)
@@ -2557,6 +2602,160 @@ found:
     }
     return result;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x457760 — TribeTechHelpScreen::draw (slot +0x30): clip to the tree view
+// (when scrolling, blit the old view over by +0xE04 and redraw only the
+// uncovered strip), draw the background, then the node pictures (pass 1,
+// locked surface) and texts (pass 2, DC) of every visible column and row
+// cell, the connector lines, the visible text children, and the buttons.
+#include "gfx/TDrawArea.hpp"
+#include "sim/C_vt62C1E0.hpp"
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
+extern "C" void __cdecl sub_619860(int a1);
+
+MATCH_FUNC(0x457760)
+void C_TribeTechHelpScreen::Draw_457760()
+{
+    int x = 0;
+    int w = 0;
+    int y = 0;
+    int h = 0;
+    TPanelRect r;
+    field_20->SetClipBounds_460740(field_0c, field_10, field_14 + field_0c - 1, field_18 + field_10 - 1);
+    if (ff10 == 0)
+        return;
+    switch (fddc) {
+    case 1: {
+        r = *(TPanelRect*)btn_1c6c->field_24;
+        area_82c->Blt_460880((TDrawArea*)field_20, r.left, r.top, 0, 0);
+        r = *(TPanelRect*)btn_1c70->field_24;
+        area_830->Blt_460880((TDrawArea*)field_20, r.left, r.top, 0, 0);
+        r = *(TPanelRect*)btn_1c74->field_24;
+        area_834->Blt_460880((TDrawArea*)field_20, r.left, r.top, 0, 0);
+        TPanelRect s;
+        if (fe08 == 2) {
+            s.top = fdc4;
+            s.bottom = fdbc + fdc4;
+            s.left = fe04 + fdc0;
+            s.right = fe04 + s.left;
+            while (s.left < fdc0 + fdb8) {
+                field_20->Blt_460880(field_20, s.left - fe04, s.top, &s.left, 0);
+                s.left += fe04;
+                s.right += fe04;
+            }
+            w = fe04;
+            x = fdc0 + fdb8 - w;
+            y = fdc4;
+            h = fdbc;
+        } else if (fe08 == 1) {
+            s.top = fdc4;
+            s.right = fdb8 - fe04 + fdc0;
+            s.bottom = fdbc + fdc4;
+            s.left = s.right - fe04;
+            while (s.right > 0) {
+                field_20->Blt_460880(field_20, s.right, s.top, &s.left, 0);
+                s.left -= fe04;
+                s.right -= fe04;
+            }
+            x = fdc0;
+            y = fdc4;
+            w = fe04;
+            h = fdbc;
+        }
+        break;
+    }
+    default:
+        x = fdc0;
+        y = fdc4;
+        w = fdb8;
+        h = fdbc;
+        break;
+    }
+    field_20->SetClipBounds_460740(x, y, x + w, y + h);
+    M_457EC0();
+    if (player_814)
+        sub_619860(player_814->civ_158->pal_0c);
+    else
+        sub_619860(color_1cf0[0]);
+    void* oldFont = 0;
+    int pass;
+    for (pass = 1; pass < 3; pass++) {
+        if (pass == 1) {
+            if (!field_20->Lock_45FD90("TribeTechHelpScreen::draw_node_pic", 1))
+                continue;
+        } else if (pass == 2) {
+            if (!field_20->GetDC_45FE50("TribeTechHelpScreen::draw_node_text"))
+                continue;
+            int* font = (int*)g_6645c4->Entry_41F6A0(font_1c48);
+            SetBkMode(field_20->field_38, 1);
+            oldFont = SelectObject(field_20->field_38, (void*)*font);
+            SetTextColor(field_20->field_38, 0xffffff);
+        }
+        int i;
+        for (i = 0; i < colCount_7f8; i++) {
+            TTechCol col = cols_7fc[i];
+            if (col.f2a0 == 1 &&
+                col.f290 + fee4 + fe4c >= x && col.f290 + fee4 <= x + w &&
+                col.f294 + fee8 + fe48 >= y && col.f294 + fee8 <= y + h) {
+                if (pass == 1)
+                    M_459090(*(TTechCell*)&col.f10);
+                else
+                    M_459310(*(TTechCell*)&col.f10);
+            }
+        }
+        for (i = 0; i < rowCount_800; i++) {
+            TTechRow* rp = &rows_804[i];
+            TTechRow row = *rp;
+            for (int r = 0; r < 5; r++) {
+                for (int k = 0; k < 5; k++) {
+                    if (row.cell[r][k].kind_204 != 0 && row.cell[r][k].kind_204 != 6 &&
+                        row.cell[r][k].f280 + fee4 + fe54 >= x && row.cell[r][k].f280 + fee4 <= x + w &&
+                        row.cell[r][k].f284 + fee8 + fe50 >= y && row.cell[r][k].f284 + fee8 <= y + h) {
+                        if (pass == 1)
+                            M_459090(row.cell[r][k]);
+                        else
+                            M_459310(row.cell[r][k]);
+                    }
+                }
+            }
+        }
+        if (pass == 1) {
+            field_20->Unlock_45FE10("TribeTechHelpScreen::draw_node_pic");
+        } else if (pass == 2) {
+            SelectObject(field_20->field_38, oldFont);
+            field_20->ReleaseDC_45FEA0("TribeTechHelpScreen::draw_node_text");
+        }
+    }
+    DrawLines_458120();
+    M_458960();
+    for (T4A2280Node* n = field_58; n; n = n->field_8) {
+        int cx = n->field_0->M_47DA00();
+        int cy = n->field_0->M_49F620();
+        int ch = n->field_0->M_5C05A0();
+        int cw = n->field_0->M_5C07A0();
+        if (n->field_0->field_f2 == 1 && cy + ch >= fdc4 && cy <= fdbc + fdc4 &&
+            cx + cw >= fdc0 && cx <= fdb8 + fdc0)
+            ((C_pnl_txt*)n->field_0)->DrawRows_4BC170();
+    }
+    field_20->SetClipBounds_460740(fdc0, fdc4, fdb8 + fdc0, fdbc + fdc4);
+    r = *(TPanelRect*)btn_1c6c->field_24;
+    field_20->Blt_460880((TField20Obj*)area_82c, 0, 0, &r.left, 0);
+    r = *(TPanelRect*)btn_1c70->field_24;
+    field_20->Blt_460880((TField20Obj*)area_830, 0, 0, &r.left, 0);
+    r = *(TPanelRect*)btn_1c74->field_24;
+    field_20->Blt_460880((TField20Obj*)area_834, 0, 0, &r.left, 0);
+    civs_1cd4->M_4B1710();
+    btn_1c6c->M_4AFAA0();
+    btn_1c70->M_4AFAA0();
+    btn_1c74->M_4AFAA0();
+    fddc = 0;
+    fe08 = 0;
+    fe0c = 0;
+}
+#endif
 
 // 0x458120 — TribeTechHelpScreen::draw_lines: the tree's connector lines in
 // colour color_1d64[11]: per row cell linked to another cell of its row, a

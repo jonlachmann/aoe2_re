@@ -144,7 +144,7 @@ void sub_45A5E0();  // size 132, calls 2, matched, module gfx
 void sub_45A670();  // size 425, calls 9, lifted, module gfx
 void sub_45A820();  // size 744, calls 8, lifted, module gfx
 void sub_45AB10();  // size 51, calls 0, matched, module gfx
-void sub_45ABD0();  // size 501, calls 1, lifted, module gfx
+void sub_45ABD0();  // size 501, calls 1, wip, module gfx
 void sub_45AE80();  // size 97, calls 0, matched, module gfx
 void sub_45AEF0();  // size 36, calls 0, matched, module gfx
 void sub_45AF20();  // size 32, calls 0, matched, module gfx
@@ -154,8 +154,8 @@ void sub_45AF70();  // size 75, calls 0, matched, module gfx
 void TribePopUpHelp::draw_border();  // size 453, calls 6, lifted, module ui
 void sub_45B520();  // size 23, calls 1, matched, module gfx
 void sub_45B600();  // size 1947, calls 34, lifted, module gfx
-void sub_45BE60();  // size 114, calls 4, wip, module gfx
-void sub_45BEE0();  // size 146, calls 2, wip, module gfx
+void sub_45BE60();  // size 114, calls 4, matched, module gfx
+void sub_45BEE0();  // size 146, calls 2, matched, module gfx
 void sub_45C2F0();  // size 471, calls 7, matched, module gfx
 void sub_45C4E0();  // size 503, calls 3, lifted, module gfx
 void sub_45C6E0();  // size 176, calls 2, matched, module gfx
@@ -361,7 +361,7 @@ void sub_46B080();  // size 294, calls 4, matched, module gfx
 void sub_46B1B0();  // size 118, calls 2, matched, module gfx
 void sub_46B230();  // size 62, calls 0, matched, module gfx
 void sub_46BB90();  // size 32, calls 0, matched, module gfx
-void sub_46BC20();  // size 181, calls 3, lifted, module gfx
+void sub_46BC20();  // size 181, calls 3, wip, module gfx
 void sub_46BCE0();  // size 386, calls 8, lifted, module gfx
 void sub_46C0E0();  // size 78, calls 1, matched, module gfx
 void sub_46C1B0();  // size 375, calls 3, matched, module gfx

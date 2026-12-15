@@ -16,7 +16,7 @@ public:
     virtual void slot_004();  // slot +0x010: sub_409880 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_005();  // slot +0x014: sub_53DA60 [matched] — Source/sim/C_vt62819C.cpp
     virtual void slot_006();  // slot +0x018: sub_409A00 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_007();  // slot +0x01C: sub_541440 [lifted]
+    virtual void slot_007();  // slot +0x01C: sub_541440 [wip] — Source/sim/C_vt6286E8.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_010();  // slot +0x028: sub_541A80 [wip] — Source/sim/C_vt6286E8.cpp
@@ -32,7 +32,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/C_vt61C62C.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_023();  // slot +0x05C: sub_5415A0 [lifted]
+    virtual void slot_023();  // slot +0x05C: sub_5415A0 [matched] — Source/sim/C_vt6286E8.cpp
     void method_000();  // sub_5413B0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt6286E8.cpp
     void method_001();  // sub_5429A0 [wip]: same object, connected by this-edge call sites — Source/sim/C_vt6286E8.cpp
 };

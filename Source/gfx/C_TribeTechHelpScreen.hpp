@@ -205,6 +205,7 @@ public:
 class TTechCivList {
 public:
     int M_4B28B0(int civ);
+    void M_4B1710();
 };
 
 // Player's tech tree (+0x102C): 0x5903AB is a tech's state (3 = researched).
@@ -213,13 +214,17 @@ public:
     short M_5903AB(int id);
 };
 
+struct TTechCiv { char pad_00[0xc]; int pal_0c; };   // +0x0C palette id (0x619860)
+
 // Player view used by 0x451DE0 (+0x814).
 struct TTechPlayer {
     char pad_00[0xa8];
     float* attrs_a8;              // +0xA8 attribute values
     char pad_ac[0x155 - 0xac];
     unsigned char civ_155;        // +0x155
-    char pad_156[0x168 - 0x156];
+    char pad_156[2];
+    struct TTechCiv* civ_158;     // +0x158 civ record (+0x0C palette id)
+    char pad_15c[0x168 - 0x15c];
     float f168;                   // +0x168 view x
     float f16c;                   // +0x16C view y
     char pad_170[0x102c - 0x170];
@@ -410,6 +415,7 @@ public:
     void M_4567C0(int v);
     int Add_4567F0(int v);
     void M_456820(TTechNodeA* node, TTechNodeB* child);
+    void M_456840();
     short M_456980(int* a1, TTechRow* row);
     int M_456A10(int d);
     int M_456A70(int v);
@@ -424,5 +430,10 @@ public:
     int M_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);
     C_TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)
+    void Draw_457760();           // 0x457760 slot +0x30 draw
+    void M_457EC0();
     void DrawLines_458120();      // 0x458120 TribeTechHelpScreen::draw_lines
+    void M_458960();
+    void M_459090(TTechCell cell);   // draw_node_pic
+    void M_459310(TTechCell cell);   // draw_node_text
 };

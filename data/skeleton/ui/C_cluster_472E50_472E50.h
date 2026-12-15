@@ -7,7 +7,7 @@
 class C_cluster_472E50 {
 public:
     void method_000();  // sub_472E50 [matched] — Source/ui/C_cluster_472E50.cpp
-    void method_001();  // sub_53A960 [lifted]
-    void method_002();  // sub_53AE30 [lifted]
-    void method_003();  // sub_53B3D0 [lifted]
+    void method_001();  // sub_53A960 [matched] — Source/game/C_global_6645C4.cpp
+    void method_002();  // sub_53AE30 [matched] — Source/game/C_global_6645C4.cpp
+    void method_003();  // sub_53B3D0 [matched] — Source/game/C_global_6645C4.cpp
 };

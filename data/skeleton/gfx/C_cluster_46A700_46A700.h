@@ -7,5 +7,5 @@
 class C_cluster_46A700 {
 public:
     void method_000();  // sub_46A700 [matched] — Source/gfx/C_cluster_46A700.cpp
-    void method_001();  // sub_488160 [lifted]
+    void method_001();  // sub_488160 [wip] — Source/gfx/C_cluster_46A700.cpp
 };

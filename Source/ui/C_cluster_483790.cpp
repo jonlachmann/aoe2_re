@@ -1697,3 +1697,137 @@ void C_cluster_483790::Pass_4866B0(char flag)
             block[i][j] &= mark[i][j];
 }
 #pragma function(memset)
+
+// 0x486BC0 — wall-gap pass (analysis flag set): clear +0x11C, then from each
+// player's view centre flood bit 1 << (player - 1) carrying a distance
+// (node +0x18; +1 when the node's cell byte is 0). At distances in (0, 3)
+// (exactly 1.0 for a non-zero cell byte) the 8 neighbours that are blocked
+// for the player are queued with the same distance; otherwise the 4
+// neighbours open in the cell's side bits are queued with distance 1.0 when
+// blocked for the player, else 0. Finally keep in +0x120 only the blocker
+// bits of reached tiles. The 0 / 1.0 pushes are
+// two NewNode calls in an if/else that cross-jumping merges (a ternary
+// argument spills a float temp instead).
+#pragma intrinsic(memset)
+MATCH_FUNC(0x486BC0)
+void C_cluster_483790::Pass_486BC0()
+{
+    int i;
+    for (i = 0; i < width; i++)
+        memset(mark[i], 0, height);
+    for (int p = 1; p < world->nplayers; p++) {
+        unsigned char bit = 1 << (p - 1);
+        int cx = world->players[p]->ViewX_5A5B10();
+        int cy = world->players[p]->ViewY_5A5B50();
+        Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
+        mark[cx][cy] += bit;
+        while (open.next) {
+            Node483790* n = open.next;
+            int x = n->x;
+            int y = n->y;
+            int xm = x - 1;
+            int xp = x + 1;
+            int ym = y - 1;
+            int yp = y + 1;
+            float d = n->dist;
+            unsigned char a = n->cell->a;
+            open.next = n->next;
+            Insert_484D80(Spare(), n, 1);
+            if (!a)
+                d += 1.0;
+            if (d > 0.0f && d < 3.0f) {
+                if (a && d != 1.0f)
+                    continue;
+                if (xm >= 0) {
+                    if (!(mark[xm][y] & bit) && (block[xm][y] & bit) == bit) {
+                        mark[xm][y] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(xm, y, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (xp < width) {
+                    if (!(mark[xp][y] & bit) && (block[xp][y] & bit) == bit) {
+                        mark[xp][y] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(xp, y, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (ym >= 0) {
+                    if (!(mark[x][ym] & bit) && (block[x][ym] & bit) == bit) {
+                        mark[x][ym] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(x, ym, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (yp < height) {
+                    if (!(mark[x][yp] & bit) && (block[x][yp] & bit) == bit) {
+                        mark[x][yp] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(x, yp, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (ym >= 0 && xm >= 0) {
+                    if (!(mark[xm][ym] & bit) && (block[xm][ym] & bit) == bit) {
+                        mark[xm][ym] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(xm, ym, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (yp < height && xm >= 0) {
+                    if (!(mark[xm][yp] & bit) && (block[xm][yp] & bit) == bit) {
+                        mark[xm][yp] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(xm, yp, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (ym >= 0 && xp < width) {
+                    if (!(mark[xp][ym] & bit) && (block[xp][ym] & bit) == bit) {
+                        mark[xp][ym] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(xp, ym, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (yp < height && xp < width) {
+                    if (!(mark[xp][yp] & bit) && (block[xp][yp] & bit) == bit) {
+                        mark[xp][yp] += bit;
+                        Insert_484D80(&open, NewNode_484DE0(xp, yp, 0, d, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+            } else {
+                if (x > 0) {
+                    if (!(mark[xm][y] & bit) && (a & 2)) {
+                        mark[xm][y] += bit;
+                        if (!(block[xm][y] & bit))
+                            Insert_484D80(&open, NewNode_484DE0(xm, y, 0, 0, 0, 0, 0, 0, 0), 1);
+                        else
+                            Insert_484D80(&open, NewNode_484DE0(xm, y, 0, 1.0f, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (x < maxX) {
+                    if (!(mark[xp][y] & bit) && (a & 4)) {
+                        mark[xp][y] += bit;
+                        if (!(block[xp][y] & bit))
+                            Insert_484D80(&open, NewNode_484DE0(xp, y, 0, 0, 0, 0, 0, 0, 0), 1);
+                        else
+                            Insert_484D80(&open, NewNode_484DE0(xp, y, 0, 1.0f, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (y > 0) {
+                    if (!(mark[x][ym] & bit) && (a & 1)) {
+                        mark[x][ym] += bit;
+                        if (!(block[x][ym] & bit))
+                            Insert_484D80(&open, NewNode_484DE0(x, ym, 0, 0, 0, 0, 0, 0, 0), 1);
+                        else
+                            Insert_484D80(&open, NewNode_484DE0(x, ym, 0, 1.0f, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+                if (y < maxY) {
+                    if (!(mark[x][yp] & bit) && (a & 8)) {
+                        mark[x][yp] += bit;
+                        if (!(block[x][yp] & bit))
+                            Insert_484D80(&open, NewNode_484DE0(x, yp, 0, 0, 0, 0, 0, 0, 0), 1);
+                        else
+                            Insert_484D80(&open, NewNode_484DE0(x, yp, 0, 1.0f, 0, 0, 0, 0, 0), 1);
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < width; i++)
+        for (int j = 0; j < height; j++)
+            block[i][j] &= mark[i][j];
+}
+#pragma function(memset)

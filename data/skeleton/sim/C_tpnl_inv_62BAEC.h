@@ -65,7 +65,7 @@ public:
     virtual void slot_052();  // slot +0x0D0: sub_4A1E20 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_055();  // slot +0x0DC: sub_5A7180 [lifted]
+    virtual void slot_055();  // slot +0x0DC: sub_5A7180 [matched] — Source/sim/C_tpnl_inv.cpp
     virtual void slot_056();  // slot +0x0E0: sub_4A2280 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_057();  // slot +0x0E4: sub_4A22A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp

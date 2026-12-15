@@ -33,6 +33,7 @@ S46A260_46A280::~S46A260_46A280()
 
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
+#include "app/C_vt61CE24.hpp"
 static inline C_vt62D238* World() { return g_6645c4->field_41c; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern void* __cdecl sub_5F8F60(int n);                    // operator new
@@ -219,13 +220,52 @@ void S46A650::Load_46A6A0(int fd)
 // and +0x368/+0x36C as inline-ctor subobjects, and the +0x174 ctor nothrow
 // (no EH state 1 store before it).
 extern unsigned g_620978;
+extern unsigned g_621880;
+// 0x488310 — 3-int subobject initialiser (the same class/body matched in
+// ui/free_ui.cpp; a duplicate definition here only gives the call its real
+// symbol).
+class S488310 {
+public:
+    int field_0;
+    int field_4;
+    int field_8;
+    S488310* Init_488310(int a, int b, int c);
+};
+// 0x4A6930 — 0x34-byte order-list holder initialiser (body in
+// ui/C_cluster_4A6990.cpp).
+class S4A6930 {
+public:
+    int id_0;
+    int field_4[11];
+    volatile int field_30;
+    S4A6930();
+    S4A6930* Init_4A6930();
+};
 class B46A700_488160 {
 public:
     B46A700_488160();
     ~B46A700_488160();
-    char pad_00[0xbc];
+    char pad_00[4];
+    int pos_04a, pos_04b, pos_04c;   // +0x04
+    S488310 dir_10;               // +0x10
+    S488310 f_1c;                 // +0x1C
+    S488310 f_28;                 // +0x28
+    int pos_34a, pos_34b, pos_34c; // +0x34
+    S488310 vec_40;               // +0x40
+    S488310 vec_4c;               // +0x4C
+    S488310 vec_58;               // +0x58
+    int f_64, f_68, f_6c, f_70, f_74, f_78, f_7c;   // +0x64..+0x78
+    int f_80, f_84;               // +0x80
+    int f_88, f_8c, f_90, f_94;   // +0x88..+0x94
+    float f_98, f_9c;             // +0x98/+0x9C
+    int f_a0;                     // +0xA0
+    float f_a4;                   // +0xA4
+    S4A6930* a8;                  // +0xA8 order list
+    int f_ac;                     // +0xAC
+    int f_b0, f_b4, f_b8;         // +0xB0..+0xB8
     void* self_bc;                // +0xBC
     void* self_c0;                // +0xC0
+    void M_488380(Vector3 a, Vector3 b, int c);
 };
 class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[0x44]; };
 class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[0x1bc]; };
@@ -312,5 +352,46 @@ C_vt620A64_46A700::C_vt620A64_46A700()
     n_370.next_1c = &n_370;
     n_370.prev_20 = &n_370;
     RandTimer_472820();
+}
+
+// 0x488160 — base constructor of the vtable-0x6218FC group object: clear the
+// two position vectors and six 3-int subobjects, set the radius/period floats
+// to FLT_MAX, allocate the +0xA8 order list (0x34 bytes), install vtable
+// 0x6218FC at the end, then run the 0x488380 setup with the two axis vectors
+// (1,0,0)/(0,1,0) and flag 1.
+WIP_FUNC(0x488160)
+B46A700_488160::B46A700_488160()
+{
+    pos_04a = 0; pos_04b = 0; pos_04c = 0;
+    dir_10.Init_488310(0, 0, 0);
+    f_1c.Init_488310(0, 0, 0);
+    f_28.Init_488310(0, 0, 0);
+    pos_34a = 0; pos_34b = 0; pos_34c = 0;
+    vec_40.Init_488310(0, 0, 0);
+    vec_4c.Init_488310(0, 0, 0);
+    vec_58.Init_488310(0, 0, 0);
+    f_64 = 0; f_68 = 0; f_6c = 0; f_70 = 0; f_74 = 0; f_78 = 0; f_7c = 0;
+    f_80 = 0; f_84 = 0;
+    f_88 = 0; f_8c = 0; f_90 = 0; f_94 = 0;
+    f_98 = 3.402823466e+38F;
+    f_9c = 3.402823466e+38F;
+    f_a0 = 0;
+    f_a4 = 3.402823466e+38F;
+    a8 = 0;
+    f_ac = 0;
+    f_b0 = 0; f_b4 = 0; f_b8 = 0;
+    *(int*)this = 0x6218fc;
+    S4A6930* p = new S4A6930;
+    a8 = p;
+    Vector3 a;
+    Vector3 b;
+    a.x = 1.0f; a.y = 0.0f; a.z = 0.0f;
+    b.x = 0.0f; b.y = 1.0f; b.z = 0.0f;
+    M_488380(a, b, 1);
+    { unsigned int* p = (unsigned int*)&f_ac; *p |= g_621880; }
+}
+S4A6930::S4A6930()
+{
+    Init_4A6930();
 }
 #endif

@@ -9,7 +9,7 @@ public:
     void method_000();  // sub_4BF6B0 [matched] — Source/ui/C_cluster_4BF6B0.cpp
     void method_001();  // sub_4BF890 [wip] — Source/ui/C_cluster_4BF6B0.cpp
     void method_002();  // sub_4BF980 [matched] — Source/ui/C_cluster_4BF6B0.cpp
-    void method_003();  // sub_4C2B50 [lifted]
-    void method_004();  // sub_4C4C00 [wip] — Source/ui/C_cluster_4BF6B0.cpp
-    void method_005();  // sub_4C4DD0 [lifted]
+    void method_003();  // sub_4C2B50 [wip] — Source/ui/C_vt6236D0.cpp
+    void method_004();  // sub_4C4C00 [matched] — Source/ui/C_cluster_4BF6B0.cpp
+    void method_005();  // sub_4C4DD0 [matched] — Source/ui/C_cluster_4BF6B0.cpp
 };

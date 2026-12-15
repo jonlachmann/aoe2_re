@@ -2,6 +2,12 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "game/C_vt61E8A0.hpp"
 #include "ui/C_vt622368.hpp"
+#include "sim/C_vt62AAE0.hpp"
+#include "sim/C_vt62C7CC.hpp"
+#include "sim/C_cluster_524360.hpp"
+#include "game/C_global_66451C.hpp"
+#include "gfx/C_diam_map_rge.hpp"
+extern int g_740680;
 
 // 0x5C3170 — constructor body of the game minimap (vtable 0x62C634): base
 // init 0x5DE810, clear the mode/blink state (+0x1AC = -1) and the 5 pings.
@@ -801,6 +807,131 @@ int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
     if (r)
         return r;
     return Base_5DEB80(a1, a2, a3, a4);
+}
+
+// 0x5C4C00 — minimap click by the game's command mode (+0x1DC), map tile from
+// 0x445560: 0 (right button only) and 0x6F send the selection queries' objects
+// to the tile (command 0x78); 0x6D adds a view marker (0x5C53E0 while a4 is set
+// and fewer than 9 exist, else 0x5C5440); 0x82/0x83 send command 0x6F (0x83
+// with flag 1 and game +0x1E0); 0x84..0x87 send the current selection with kind
+// 3..6; 0x88 sends command 0x73 for the viewing player. A miss plays sound 3.
+MATCH_FUNC(0x5C4C00)
+int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
+{
+    short col, row;
+    DiamMapTile* tile;
+    void* objs;
+    int n;
+    int mode = g_6645c4->field_1DC;
+    switch (mode) {
+    case 0: {
+        if (left)
+            return 0;
+        ((C_diam_map_rge*)this)->Hook_4A1CD0();
+        if (!((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
+            return 0;
+        int r = 0;
+        if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&objs, &n, 3, 3, -1, -1, 0, 0)) {
+            world_f8->fx_70->Show_5247E0(g_740680, 0);
+            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+                (float)col, (float)row);
+            g_6645c4->M_4222C0(0x1a, 0, 0);
+            r = 1;
+        }
+        if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&objs, &n, 3, 0x34, -1, -1, 0, 0)) {
+            world_f8->fx_70->Show_5247E0(g_740680, 0);
+            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+                (float)col, (float)row);
+            g_6645c4->M_4222C0(0x1a, 0, 0);
+            r = 1;
+        }
+        return r;
+    }
+    case 0x6f: {
+        ((C_diam_map_rge*)this)->Hook_4A1CD0();
+        if (!((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
+            return 0;
+        if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&objs, &n, 3, -1, -1, -1, 0, 0)) {
+            world_f8->fx_70->Show_5247E0(g_740680, 0);
+            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+                (float)col, (float)row);
+            g_6645c4->M_4222C0(0x1a, 0, 0);
+        }
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    }
+    case 0x6d: {
+        ((C_diam_map_rge*)this)->Hook_4A1CD0();
+        if (a4 && view_154->count_974 < 9) {
+            if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile)) {
+                view_154->Flare_5C53E0((float)col + 0.5f, (float)row + 0.5f);
+                return 1;
+            }
+            g_6645c4->M_4222C0(3, 0, 0);
+            return 1;
+        }
+        if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile)) {
+            view_154->Waypoint_5C5440((float)col + 0.5f, (float)row + 0.5f);
+            return 1;
+        }
+        g_6645c4->M_4222C0(3, 0, 0);
+        view_154->M_5C5500();
+        return 1;
+    }
+    case 0x82:
+    case 0x83: {
+        ((C_diam_map_rge*)this)->Hook_4A1CD0();
+        if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile)) {
+            void* sel;
+            int cnt;
+            if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&sel, &cnt, -1, -1, -1, -1, mode == 0x83, 0)) {
+                if (mode == 0x83)
+                    ((C_vt62AAE0*)world_f8->cmd_68)->M_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                        (float)col + 0.5f, (float)row + 0.5f, 1, g_6645c4->field_1E0);
+                else
+                    ((C_vt62AAE0*)world_f8->cmd_68)->M_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                        (float)col + 0.5f, (float)row + 0.5f, 0, -1);
+            } else
+                g_6645c4->M_4222C0(3, 0, 0);
+        } else
+            g_6645c4->M_4222C0(3, 0, 0);
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    }
+    case 0x84:
+    case 0x85:
+    case 0x86:
+    case 0x87: {
+        ((C_diam_map_rge*)this)->Hook_4A1CD0();
+        if (player_fc->sel_1a4 && ((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile)) {
+            char kind = 0;
+            switch (mode) {
+            case 0x84: kind = 3; break;
+            case 0x85: kind = 4; break;
+            case 0x86: kind = 5; break;
+            case 0x87: kind = 6; break;
+            }
+            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
+                (float)col + 0.5f, (float)row + 0.5f, kind, g_6645c4->field_1E0);
+        } else
+            g_6645c4->M_4222C0(3, 0, 0);
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    }
+    case 0x88: {
+        ((C_diam_map_rge*)this)->Hook_4A1CD0();
+        if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
+            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E700_alias((short)player_fc->team_9c,
+                (unsigned char)g_664520->M_42D470(), -1, (float)col + 0.5f, (float)row + 0.5f);
+        else
+            g_6645c4->M_4222C0(3, 0, 0);
+        break;
+    }
+    default:
+        return 0;
+    }
+    g_6645c4->slot_004(0, 0);
+    return 1;
 }
 #endif
 

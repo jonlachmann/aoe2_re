@@ -6,5 +6,5 @@
 
 class C_global_66DB74_member_8 {
 public:
-    void method_000();  // sub_531BF0 [lifted]
+    void method_000();  // sub_531BF0 [matched] — Source/sim/C_vt627428.cpp
 };

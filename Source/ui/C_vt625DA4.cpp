@@ -4,6 +4,205 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
+// 0x500940 — ctor (campaign a, scenario b, begin c): "Multimedia Screen"
+// base, reset, then find c<a>s<b>_beg/_end.mm/.slp (media dir, else the CD's
+// game\campaign\media), the backgrd<a> background and cam<a>.bln blend table,
+// pick the sequence resource id (0xCB20.. per campaign, + 2 per scenario, +1
+// for the end), load the sequence and build the shape and the three 800x600
+// draw areas. +0xDC = 1 on failure.
+#ifndef MATCHED_NATIVE
+#include "gfx/TDrawArea.hpp"
+#include "ui/T51E7F0Entry.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_4BDE90.hpp"
+#include <string.h>
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);        // sprintf
+extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...);       // _open
+extern int __cdecl sub_5FDA2B(int fd);                                     // _close
+extern "C" void __cdecl sub_619980(int a, int b);
+class B500940 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    virtual void vslot_00(int a1);
+    B500940(char* name);          // 0x4B9B30
+    ~B500940();                   // 0x4B9B50
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4A3760(char* name, int a2);
+    int M_4A3430(char* name, int a2);
+    void SetF8_4A3410(int a, int b);
+    char pad_04[0x20 - 4];
+    TDrawArea* field_20;          // +0x20
+    char pad_24[0xdc - 0x24];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x208 - 0xe0];
+    T51E7F0Entry* field_208;      // +0x208 background picture
+    char pad_20c[0x7e8 - 0x20c];
+};
+class C_vt625DA4_500940 : public B500940 {   // local view kept: one EH ctor view per ctor (0x501120 is the other)
+public:
+    virtual void vslot_00(int a1);
+    C_vt625DA4_500940(int a, int b, int c);
+    void Reset_5018A0();
+    int Load_502CB0();
+    char name_7e8[0x8ec - 0x7e8]; // +0x7E8 sequence file
+    char name_8ec[0xafc - 0x8ec]; // +0x8EC shape file
+    int field_afc;                // +0xAFC
+    char pad_b00[0xb0c - 0xb00];
+    int field_b0c;                // +0xB0C
+    int field_b10;                // +0xB10
+    char pad_b14[0xb28 - 0xb14];
+    T51E7F0Entry* field_b28;      // +0xB28
+    char pad_b2c[0xb70 - 0xb2c];
+    int field_b70;                // +0xB70
+    int field_b74;                // +0xB74
+    TDrawArea* field_b78;         // +0xB78
+    TDrawArea* field_b7c;         // +0xB7C
+    TDrawArea* field_b80;         // +0xB80
+};
+#define CFG_500940 ((char*)g_6645c4->field_24 + 0xe49)
+#define CD_500940() ((char*)((S4BE010*)g_6645c4->field_1D4)->M_4BE010(0, (int)"CDPath"))
+typedef int (__cdecl *SpII_500940)(char*, const char*, int, int);
+typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);
+typedef int (__cdecl *SpSI_500940)(char*, const char*, char*, int);
+typedef int (__cdecl *SpI_500940)(char*, const char*, int);
+typedef int (__cdecl *Open_500940)(const char*, int, int);
+MATCH_FUNC(0x500940)
+C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
+    : B500940("Multimedia Screen")
+{
+    char path[260];
+    char blend[260];
+    char cdblend[260];
+    Reset_5018A0();
+    field_b70 = 0x190;
+    field_b74 = 1;
+    field_afc = 1;
+    sub_619980(0, 0);
+    if (a > 8 || b > 8 || c > 1)
+        return;
+    if (c) {
+        ((SpII_500940)sub_5FCE14)(name_7e8, "c%ds%d_beg.mm", a, b);
+        ((SpII_500940)sub_5FCE14)(name_8ec, "c%ds%d_beg.slp", a, b);
+    } else {
+        ((SpII_500940)sub_5FCE14)(name_7e8, "c%ds%d_end.mm", a, b);
+        ((SpII_500940)sub_5FCE14)(name_8ec, "c%ds%d_end.slp", a, b);
+    }
+    ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name_7e8);
+    int fd1 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+    if (fd1 != -1)
+        strcpy(name_7e8, path);
+    ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name_8ec);
+    int fd2 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+    if (fd2 != -1)
+        strcpy(name_8ec, path);
+    if (fd1 == -1 || fd2 == -1) {
+        char* cd = CD_500940();
+        if (cd) {
+            ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s", cd, name_7e8);
+            fd1 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+            if (fd1 != -1)
+                strcpy(name_7e8, path);
+            ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s", cd, name_8ec);
+            fd2 = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+            if (fd2 != -1)
+                strcpy(name_8ec, path);
+        }
+    }
+    if (fd1 == -1 || fd2 == -1)
+        return;
+    sub_5FDA2B(fd1);
+    sub_5FDA2B(fd2);
+    ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d.sin", CFG_500940, a);
+    int fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+    if (fd == -1) {
+        char* cd = CD_500940();
+        if (cd) {
+            ((SpSI_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\backgrd%d.sin", cd, a);
+            fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
+            if (fd != -1) {
+                sub_5FDA2B(fd);
+                ((SpSI_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\backgrd%d", cd, a);
+            }
+        }
+    } else {
+        sub_5FDA2B(fd);
+        ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d", CFG_500940, a);
+    }
+    int dd = g_6645c4->field_6c;
+    if (!M_4B9B60(dd, path, -1, 1))
+        goto fail;
+    M_4A3760(path, -1);
+    M_4A3430(path, -1);
+    ((SpI_500940)sub_5FCE14)(blend, "campaign\\media\\cam%d.bln", a);
+    fd = ((Open_500940)sub_5FDCD4)(blend, 0, 0x100);
+    if (fd != -1)
+        sub_5FDA2B(fd);
+    else {
+        char* cd = CD_500940();
+        if (cd) {
+            ((SpSI_500940)sub_5FCE14)(cdblend, "%sgame\\campaign\\media\\cam%d.bln", cd, a);
+            fd = ((Open_500940)sub_5FDCD4)(cdblend, 0, 0x100);
+            if (fd != -1) {
+                sub_5FDA2B(fd);
+                strcpy(blend, cdblend);
+            }
+        }
+    }
+    field_20->LoadTables_462110(blend);
+    field_b10 = -1;
+    switch (a) {
+    case 1: field_b10 = 0xcb20; break;
+    case 2: field_b10 = 0xcb30; break;
+    case 3: field_b10 = 0xcb40; break;
+    case 4: field_b10 = 0xcb50; break;
+    case 8: field_b10 = 0xcb66; break;
+    default: goto fail;
+    }
+    switch (b) {
+    case 1: break;
+    case 2: field_b10 += 2; break;
+    case 3: field_b10 += 4; break;
+    case 4: field_b10 += 6; break;
+    case 5: field_b10 += 8; break;
+    case 6: field_b10 += 10; break;
+    case 7: field_b10 += 12; break;
+    case 8: field_b10 += 14; break;
+    default: goto fail;
+    }
+    if (!c)
+        field_b10++;
+    if (!Load_502CB0())
+        goto fail;
+    field_b28 = new T51E7F0Entry(name_8ec, -1);
+    if (!field_b28)
+        return;
+    SetF8_4A3410(0x320, 0x258);
+    if (field_b70 > 1) {
+        field_b78 = new TDrawArea("scr_mm-bak", 1);
+        if (!field_b78)
+            return;
+        field_b78->M_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        if (field_208 && field_b78->Lock_45FD90(0, 1)) {
+            field_208->Draw_51EFF0(field_b78, 0, 0, 0, 0);
+            field_b78->Unlock_45FE10(0);
+        }
+        field_b7c = new TDrawArea("scr_mm-pic", 1);
+        if (!field_b7c)
+            return;
+        field_b7c->M_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        field_b78->Blt_460880(field_b7c, 0, 0, 0, 1);
+        field_b80 = new TDrawArea("scr_mm-bln", 1);
+        if (!field_b80)
+            return;
+        field_b80->M_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+    }
+    field_b0c = 1;
+    field_afc = 0;
+    return;
+fail:
+    field_dc = 1;
+}
+#endif
+
 class Td501790 {
 public:
     void Other_501790();
@@ -253,6 +452,200 @@ void C_vt625DA4::M_501EB0()
             }
             node = node->field_04;
         }
+    }
+}
+#endif
+
+// 0x501F70 — draw the sequence list ("scr_multim::pe"): fade shape (kind 1)
+// and text (kind 0) entries in over the background (+0xB78) via the work
+// surface (+0xB7C), or redraw them all after a full redraw / no-fade mode.
+// WIP: full size, 19 B long; layout and the first 0x3CE bytes match. (1) In the
+// b74 tail the constant 1 gets ebx (ralog: '#1' web, prio -7, split around x1):
+// the original compares/pushes 1 as immediates and keeps node in ebp, SetRect
+// in ebx (ours swapped); the else-loop node is memory-only in the original
+// (ours reaches the head with it in ecx: rotated entry jmp). `>= 2` removes
+// the constant but gives cmp 2/jl. (2) Round-robin scratch picks are one off
+// in the two text blocks (SelectObject args) and the full-redraw shape draw.
+// Tried: else/any-if/level placement, separate loop nodes, while form, swapped
+// main/full-redraw order, permute (6x60, no gain).
+extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s);
+extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned fmt);
+#ifndef MATCHED_NATIVE
+WIP_FUNC(0x501F70)
+void C_vt625DA4::M_501F70()
+{
+    T501EB0Node* node;
+    T501EB0Data* d;
+    int r[4];
+    int any;
+    if (!field_b2c || field_AFC)
+        return;
+    if (field_38 == 2 || field_b70 == 1) {
+        OutputDebugStringA("RedrawFull\n");
+        for (node = field_b2c; node; node = node->field_04) {
+            d = node->field_00;
+            if (d && d->field_04 == 1) {
+                if (d->field_08 == 2 || d->field_08 == 1) {
+                    if (field_b28 && field_b28->valid_14
+                        && field_20->Lock_45FD90("scr_multim::pe", 1)) {
+                        field_b28->Draw_51EFF0(field_20, d->x_0c, d->y_10, d->field_24, 0);
+                        field_20->Unlock_45FE10("scr_multim::pe");
+                    }
+                    d->field_08 = 2;
+                } else if (d->field_08 == 3) {
+                    d->field_08 = 4;
+                }
+            }
+        }
+        for (node = field_b2c; node; node = node->field_04) {
+            d = node->field_00;
+            if (d && d->field_04 == 0) {
+                if (d->field_08 == 2 || d->field_08 == 1) {
+                    if (d->field_28 && field_20->GetDC_45FE50("scr_multim::pe")) {
+                        SetBkMode(field_20->field_38, 1);
+                        SetTextColor(field_20->field_38, d->field_2c);
+                        int font;
+                        switch (d->field_24) {
+                        case 1: font = 0x10; break;
+                        case 2: font = 0x14; break;
+                        case 3: font = 0x15; break;
+                        case 4: font = 0x17; break;
+                        case 0: font = 0xf; break;
+                        default: font = 0xf; break;
+                        }
+                        void* old = SelectObject(field_20->field_38, *(void**)g_6645c4->Entry_41F6A0(font));
+                        SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
+                        DrawTextA(field_20->field_38, (const char*)d->field_28, -1, r, 0x10);
+                        SelectObject(field_20->field_38, old);
+                        field_20->ReleaseDC_45FEA0("scr_multim::pe");
+                    }
+                    d->field_08 = 2;
+                } else if (d->field_08 == 3) {
+                    d->field_08 = 4;
+                }
+            }
+        }
+        return;
+    }
+    if (field_b74 == 1) {
+        for (node = field_b2c; node; node = node->field_04) {
+            d = node->field_00;
+            if (d && d->field_08 == 3) {
+                if (d->field_34 == 100)
+                    d->field_34 = field_b70 > 1 ? 99 : 0;
+                SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
+                if (d->field_34 > 0) {
+                    ((TDrawArea*)field_20)->BlendBlt_462250(r[0], r[1], r, field_b7c, field_b78,
+                                                            field_b80, d->field_34);
+                } else {
+                    field_b78->Blt_460880((TDrawArea*)field_20, r[0], r[1], r, 0);
+                    field_b78->Blt_460880(field_b7c, r[0], r[1], r, 0);
+                    d->field_08 = 4;
+                }
+            }
+        }
+    }
+    any = 0;
+    for (node = field_b2c; node; node = node->field_04) {
+        d = node->field_00;
+        if (d && d->field_08 == 1 && d->field_04 == 1) {
+            any = 1;
+            if (d->field_34 == 0) {
+                if (field_b74 == 2)
+                    field_b7c->Blt_460880(field_b78, 0, 0, 0, 1);
+                if (field_b28 && field_b28->valid_14
+                    && field_b7c->Lock_45FD90((int)"scr_multim::pe", 1)) {
+                    if (field_b74 == 2 && field_208)
+                        field_208->Draw_51EFF0(field_b7c, 0, 0, 0, 0);
+                    field_b28->Size_51EB40(d->field_24, &d->w_14, &d->h_18);
+                    field_b28->Draw_51EFF0(field_b7c, d->x_0c, d->y_10, d->field_24, 0);
+                    field_b7c->Unlock_45FE10((int)"scr_multim::pe");
+                }
+                d->field_34 = field_b70 > 1 ? 1 : 100;
+            }
+        }
+    }
+    for (node = field_b2c; node; node = node->field_04) {
+        d = node->field_00;
+        if (d && d->field_08 == 1 && d->field_04 == 0) {
+            any = 1;
+            if (d->field_34 == 0) {
+                if (d->field_28 && field_b7c->GetDC_45FE50((int)"scr_multim::pe")) {
+                    SetBkMode((void*)field_b7c->field_38, 1);
+                    SetTextColor((void*)field_b7c->field_38, d->field_2c);
+                    int font;
+                    switch (d->field_24) {
+                    case 1: font = 0x10; break;
+                    case 2: font = 0x14; break;
+                    case 3: font = 0x15; break;
+                    case 4: font = 0x17; break;
+                    case 0: font = 0xf; break;
+                    default: font = 0xf; break;
+                    }
+                    void* old = SelectObject((void*)field_b7c->field_38, *(void**)g_6645c4->Entry_41F6A0(font));
+                    SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
+                    DrawTextA((void*)field_b7c->field_38, (const char*)d->field_28, -1, r, 0x10);
+                    SelectObject((void*)field_b7c->field_38, old);
+                    field_b7c->ReleaseDC_45FEA0((int)"scr_multim::pe");
+                }
+                d->field_34 = field_b70 > 1 ? 1 : 100;
+            }
+        }
+    }
+    if (field_b74 == 1) {
+        if (!any)
+            return;
+        for (node = field_b2c; node; node = node->field_04) {
+            d = node->field_00;
+            if (d && d->field_08 == 1 && d->field_34 > 1) {
+                SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
+                if (d->field_34 < 100) {
+                    ((TDrawArea*)field_20)->BlendBlt_462250(r[0], r[1], r, field_b7c, field_b78,
+                                                            field_b80, d->field_34);
+                } else {
+                    field_b7c->Blt_460880((TDrawArea*)field_20, r[0], r[1], r, 1);
+                    d->field_08 = 2;
+                }
+            }
+        }
+        return;
+    }
+    int level = -1;
+    if (!any)
+        return;
+    for (node = field_b2c; node; node = node->field_04) {
+        d = node->field_00;
+        if (d && d->field_08 == 1 && d->field_34 > 1) {
+            int x0 = d->x_0c;
+            int y0 = d->y_10;
+            int x1 = d->x_0c + d->w_14 - 1;
+            int y1 = d->y_10 + d->h_18 - 1;
+            if (field_b60[0] == -1 || x0 < field_b60[0])
+                field_b60[0] = x0;
+            if (field_b60[1] == -1 || y0 < field_b60[1])
+                field_b60[1] = y0;
+            if (field_b60[2] == -1 || x1 > field_b60[2])
+                field_b60[2] = x1;
+            if (field_b60[3] == -1 || y1 > field_b60[3])
+                field_b60[3] = y1;
+            if (d->field_34 >= 100)
+                d->field_08 = 2;
+            level = d->field_34;
+        }
+    }
+    if (level >= 100) {
+        SetRect(r, field_b60[0], field_b60[1], field_b60[2], field_b60[3]);
+        field_b7c->Blt_460880((TDrawArea*)field_20, r[0], r[1], r, 1);
+        return;
+    }
+    if (level != -1) {
+        SetRect(r, field_b60[0], field_b60[1], field_b60[2], field_b60[3]);
+        ((TDrawArea*)field_20)->BlendBlt_462250(r[0], r[1], r, field_b7c, field_b78,
+                                                field_b80, level);
     }
 }
 #endif

@@ -41,7 +41,9 @@ struct SGPlayer {
              char pad_14c[0x17c - 0x14c]; float f17c; }* attr_a8; // +0xA8
     char pad_ac[0x155 - 0xac];
     unsigned char b155;           // +0x155 interface set
-    char pad_156[0x1a4 - 0x156];
+    char pad_156[0x158 - 0x156];
+    struct { int f0; int id_4; }* color_158; // +0x158 player colour (+4 = colour index, 0x4E1060)
+    char pad_15c[0x1a4 - 0x15c];
     int id_1a4;                   // +0x1A4
     GPTR(struct SGSelObj) grp_1a8[41]; // +0x1A8 selected objects
     int val_24c;                  // +0x24C selection count
@@ -142,6 +144,7 @@ class SGCmdMap {
 public:
     void M_5247B0(int a, int x, int y, int z);
     void M_5247E0(int a, int on);
+    void Remove_5246F0(int id);   // 0x5246F0
 };
 // The player's selected object as 0x4DF6B0 reads it.
 struct SGSelMaster {

@@ -18,12 +18,12 @@ public:
     virtual void slot_006();  // slot +0x018: sub_47ED40 [wip] — Source/ui/C_vt6213C0.cpp
     virtual void slot_007();  // slot +0x01C: sub_47EED0 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_008();  // slot +0x020: sub_47EEE0 [matched] — Source/ui/C_vt6213C0.cpp
-    virtual void slot_009();  // slot +0x024: sub_47F030 [lifted]
-    virtual void slot_010();  // slot +0x028: sub_47F260 [lifted]
+    virtual void slot_009();  // slot +0x024: sub_47F030 [matched] — Source/ui/C_vt6213C0.cpp
+    virtual void slot_010();  // slot +0x028: sub_47F260 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_011();  // slot +0x02C: sub_47FC30 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_012();  // slot +0x030: sub_47FD50 [matched] — Source/ui/C_vt6213C0.cpp
     virtual void slot_013();  // slot +0x034: sub_4802A0 [matched] — Source/ui/C_vt6213C0.cpp
-    virtual void slot_014();  // slot +0x038: sub_47BED0 [lifted]
-    void method_000();  // sub_47BC70 [lifted]: same object, connected by this-edge call sites
+    virtual void slot_014();  // slot +0x038: sub_47BED0 [matched] — Source/ui/C_vt6213C0.cpp
+    void method_000();  // sub_47BC70 [wip]: same object, connected by this-edge call sites — Source/ui/C_vt6213C0.cpp
     void method_001();  // sub_4813D0 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt6213C0.cpp
 };
