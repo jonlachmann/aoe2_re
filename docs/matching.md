@@ -1279,3 +1279,35 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   strength-reduced loop pointer onto that field (0x43E7F0). Re-assigning `cur = headB_824` (a CSE
   copy) instead of `cur = first` makes the loop guard test cur's register (0x452CE0).
 - Logic: 0x5A6B60 called 0x61C074 (SetBkMode) where the original calls 0x61C06C (SelectClipRgn).
+
+## Register-colour ties: the parked-WIP study (2026-12-15)
+VC6 C2 colours live ranges in priority order, `prio = sum over blocks of N_b * bw * tally`, and
+**register allocation runs before FlowOpts** (cross-jumping, tail merging). Two rules follow:
+- **Rule 1: cross-jumped duplicates raise priority.** A block that is later merged away still counts
+  in the sum. Writing identical case/arm bodies separately raises the priority of the variables
+  assigned there with zero change to the emitted code. DropId `case 2: case 3: case 56: id = 0x248;`
+  as three separate bodies: id 13 -> 17 (t and the unit temp each -2), coloured before them like the
+  original. Matched all six: 0x54A470, 0x549480, 0x54A5A0, 0x5426A0, 0x542800, 0x541440
+  (`Scripts/c2/whatif/splitcases.py` does that rewrite).
+- **Rule 2: split a hot redefinition into its own variable.** `int s = start; while (...) {...; s = c;}
+  start = s;`: both have independent definitions so they aren't coalesced; the hot web no longer pays
+  the live-through cost of cold blocks and the cold remainder takes the same register via the copy
+  preference (0x455590: s 284 > cols temp 266, 19 -> match). A copy with a single definition is always
+  coalesced away and is no lever.
+- **What-if first.** Before trying source variants on a register diff, force priorities with the
+  what-if allocator (docs/c2_tools.md): if forcing one named range matches, it's a pure priority delta
+  (read the needed delta, then pick Rule 1/2, an earlier end of a live range, or N_b in busy blocks);
+  if nothing matches, stop tuning priorities. Odd deltas only come from live-through blocks with odd N
+  at loop depth 0 (why 0x5CF1F0, needing +1, is hard).
+- Proven pure colour order, lever not found yet: 0x52B110 (vis > 26 or o < 24), 0x4B5320 (src >= 60 or
+  s <= 50), 0x440A20 (p >= 32), 0x5CF1F0 (pl +1 over o). Mostly colour order (one forced range removes
+  most of the diff): 0x433890 186 -> 15, 0x5C42D0 71 -> 13, 0x45AB50 19 -> 5, 0x4C9C30 23 -> 7,
+  0x48D580/0x48D680 14 -> 4, 0x528570 25 -> 11, 0x5A6030 35 -> 12, 0x46FA60 36 -> 16.
+- Cross-jump direction: the reversed-merge what-if tree (`build/c2/cjrev`, gta2_re
+  `flowopt/patch_c2.py --rev`) cuts 0x402230 71 -> 21 and 0x457460 56 -> 26; next step is selective
+  `--rank`. 0x403A40, 0x54B9D0, 0x4CA540, 0x52C240, 0x586820, 0x5CE750, 0x4BA6E0 are not merge order.
+- Negative: ra2-decomp's `localprobe` (0..15 dead named locals at the top) is inert for our compiler
+  (12.00.8804; theirs 12.00.8447 SP3) on all 141 parked functions.
+- Other projects' policies worth knowing: ra2-decomp marks hand-MASM last resorts `RECONSTRUCTED` and
+  lists "forcing" matches (dead locals, pads) in a REMATCH.md to replace once a natural form appears;
+  reccmp has an "effective match" for register-bijection-only diffs.

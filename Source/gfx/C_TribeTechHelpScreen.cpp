@@ -2227,7 +2227,7 @@ int C_TribeTechHelpScreen::M_453FC0()
 
 // 0x455590 — mark rows whose 25 cells are all done (+0x18), then flag the
 // columns of each id run (+0x2BC) that follow a fully-done row.
-WIP_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain. W8: ralog: cols temp and start tie at prio 254, the temp's tie (90 > 73) colours it first; def-order swaps (id first, arm order, cols[start] in the flag arm) no gain.
+MATCH_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain. W8: ralog: cols temp and start tie at prio 254, the temp's tie (90 > 73) colours it first; def-order swaps (id first, arm order, cols[start] in the flag arm) no gain.
 void C_TribeTechHelpScreen::MarkDoneRows_455590()
 {
     int r, g, k;
@@ -2249,11 +2249,15 @@ void C_TribeTechHelpScreen::MarkDoneRows_455590()
                 start = c;
                 id = cols_7fc[c].id_4;
             } else {
-                while (id == cols_7fc[start].id_4) {
-                    cols_7fc[start].f2bc = 1;
-                    start = c;
+                // own variable for the hot redefinition (docs/matching.md "split a hot
+                // redefinition"): s outranks the cols temp in the colour pass
+                int s = start;
+                while (id == cols_7fc[s].id_4) {
+                    cols_7fc[s].f2bc = 1;
+                    s = c;
                 }
-                id = cols_7fc[start].id_4;
+                start = s;
+                id = cols_7fc[s].id_4;
             }
             flag = 1;
         }

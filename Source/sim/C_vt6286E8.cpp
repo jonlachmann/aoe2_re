@@ -252,7 +252,7 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 // an int index local, a static inline DropId helper, permute.py (no gain).
 // Older: goto-label/inline-arm variants kept the fail-3 blocks inline (+86 B).
 extern float g_61c584;
-WIP_FUNC(0x541440)
+MATCH_FUNC(0x541440)
 void C_vt6286E8::Activate_541440(char a)
 {
     Release_5429A0(0);
@@ -271,7 +271,11 @@ void C_vt6286E8::Activate_541440(char a)
             int id = -1;
             switch (res) {
             case 2:
+                id = 0x248;
+                break;
             case 3:
+                id = 0x248;
+                break;
             case 56:
                 id = 0x248;
                 break;
@@ -843,7 +847,11 @@ public:
         int id = -1;
         switch (res_4c) {
         case 2:
+            id = 0x248;
+            break;
         case 3:
+            id = 0x248;
+            break;
         case 56:
             id = 0x248;
             break;
@@ -865,7 +873,11 @@ public:
         int id = -1;
         switch (Unit()->res_4c) {
         case 2:
+            id = 0x248;
+            break;
         case 3:
+            id = 0x248;
+            break;
         case 56:
             id = 0x248;
             break;
@@ -883,7 +895,7 @@ public:
 };
 // WIP: register roles only (as 0x549480): the DropId result should take ecx
 // and the unit ebp; ours swaps them (permuter --types: no gain).
-WIP_FUNC(0x5426A0)
+MATCH_FUNC(0x5426A0)
 int C_vt6286E8_5426A0::MoveTo_5426A0(U6286E8* o, float x, float y, float z)
 {
     U6286E8* p = o;
@@ -921,7 +933,7 @@ int C_vt6286E8_5426A0::MoveTo_5426A0(U6286E8* o, float x, float y, float z)
 // WIP: register roles only (as 0x5426A0): the original pushes ebx/ebp late
 // around the drop-id switch, unit in ebp and the id in ecx; ours keeps the
 // unit in ecx and the id in ebp (pushed at entry). Tried DropId helpers.
-WIP_FUNC(0x542800)
+MATCH_FUNC(0x542800)
 int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
 {
     if (o) {
@@ -933,7 +945,11 @@ int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
         int id = -1;
         switch (Unit()->res_4c) {
         case 2:
+            id = 0x248;
+            break;
         case 3:
+            id = 0x248;
+            break;
         case 56:
             id = 0x248;
             break;

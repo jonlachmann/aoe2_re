@@ -126,7 +126,7 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
 // / before id, fewer u uses (CSE'd back): no change or worse. Same family as
 // 0x54A470/0x54A5A0: in 0x54A5A0 the original pushes/pops ebp only around the
 // unit's short range, so id must be coloured before the unit.
-WIP_FUNC(0x549480)
+MATCH_FUNC(0x549480)
 void C_vt628FE4::Activate_549480(char ok)
 {
     Stop_54A720(0);
@@ -528,13 +528,17 @@ char C_vt628FE4::Update_549B20()
 // WIP: register roles only — the original keeps the drop-site id (DropId)
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
-WIP_FUNC(0x54A470)
+MATCH_FUNC(0x54A470)
 int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
 {
     int id = -1;
     switch (unit_08->res_4c) {
     case 2:
+        id = 0x248;
+        break;
     case 3:
+        id = 0x248;
+        break;
     case 56:
         id = 0x248;
         break;
@@ -572,7 +576,7 @@ int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
 // WIP: register roles only — the original keeps the drop-site id (DropId)
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
-WIP_FUNC(0x54A5A0)
+MATCH_FUNC(0x54A5A0)
 int C_vt628FE4::Work_54A5A0(T628FE4Obj* o, float x, float y, float z)
 {
     if (o) {
@@ -719,7 +723,11 @@ void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
         int id = -1;
         switch (u->res_4c) {
         case 2:
+            id = 0x248;
+            break;
         case 3:
+            id = 0x248;
+            break;
         case 56:
             id = 0x248;
             break;

@@ -443,3 +443,18 @@ What the named ralog and the ctor-aware sched.sh say about three WIPs (no source
   0x4C82E0 a register-cached bound was needed instead: `int last; if (first < 0 || (last = f2f2b8) < 0)`
   and `for (i = first; i <= last; i++, last = f2f2b8)` keep +0x2F2B8 in eax from the range check
   for every switch case's first loop test (reloaded at each latch), as in the original.
+
+## What-if register allocator (Scripts/c2/whatif/)
+From the parked-WIP study (docs/matching.md "Register-colour ties"). Work on copies in `build/study/`.
+- `mkcopy.py Source/<mod>/<TU>.cpp <name>`: copy a TU to build/study/<name>.cpp with includes rewritten.
+- `raforce.py <tree> NAME=PRIO ...`: build a C2 tree whose colour-list insert hook (0x1072215B) forces
+  the priority `[lr+0xC]` of every live range whose listing name starts with NAME (`_id$`, `_start$`).
+  Use with `VC6_ROOT=<tree> ./venv/bin/python Scripts/match.py build/study/<name>.cpp --func 0xADDR`.
+  Named symbols only; compiler temps and constants (`?` rows) can't be targeted yet.
+- `whatif.sh <name> 0xADDR 'NAME=PRIO' ...`: one forced compile (trees cached in build/study/force/).
+- `autowhatif.py [-j 8] [-r 10] [-b spec] <copy.cpp> 0xADDR ...`: for each named range in the top R
+  ralog rows, force it just above/below every other row and report re-orderings that match or reduce
+  the diff (`-b` fixes extra specs for a second-order search).
+- `cjwhatif.py`: stock vs a `build/c2/<variant>` tree (e.g. cjrev, merge lists reversed).
+- `splitcases.py in out`: the duplicate-case-body rewrite (Rule 1). `localprobe.py`: the ra2-decomp
+  dead-local probe as a sweep (inert here). `wipsrc.py`, `ra_top.sh`: helpers.

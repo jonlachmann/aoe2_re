@@ -139,7 +139,11 @@ public:
         int id = -1;
         switch (res_4c) {
         case 2:
+            id = 0x248;
+            break;
         case 3:
+            id = 0x248;
+            break;
         case 56:
             id = 0x248;
             break;
