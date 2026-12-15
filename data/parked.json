@@ -1123,5 +1123,50 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C0F90": {
+  "file": "Source/ui/C_vt6237E0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "record base wins on compiler-temp id (key); 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C1240": {
+  "file": "Source/ui/C_vt6237E0.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "record base wins on compiler-temp id (key); 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5027B0": {
+  "file": "Source/ui/C_vt625DA4.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "append branch keeps -1 in ecx; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x445270": {
+  "file": "Source/gfx/C_diam_map_rge.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "VC6 reuses earlier view_x/view_y conversion for the index; 4 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x501F70": {
+  "file": "Source/ui/C_vt625DA4.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 9 (see the WIP note)",
+  "remaining": "constant 1 takes ebx, node registers swap; 3 sessions + permute",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

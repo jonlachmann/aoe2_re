@@ -1179,3 +1179,10 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
 - Writing out case bodies VC6 merges anyway raises a local's ref count and moves its frame slot (and
   fixed 0/1 constant registers; 0x45AFE0). A `T& sp = arr[i]` reference renumbers the address temp
   and flips commutative-add order against a named local (0x45AFE0).
+- Retry loops: a flag do-while (`bad = 1; break;` ... `while (bad)`) — VC6 removes the flag — gives
+  the original's shape where `goto retry` leaves the inner loop unrotated (0x4C1560, 0x595FC0).
+- A direct N-entry jump table whose entries share one target: distinct case labels with
+  `case k: goto mid;` (duplicated bodies distort register weights; grouped labels give a compare
+  chain or byte table; 0x4447D0, 312 -> 40).
+- Another logic bug behind a register diff: "callee-saved register saved late" was a wrong call
+  argument (`span` instead of `pnew`; 0x438C50).

@@ -676,11 +676,16 @@ public:
 // the terrain colour (flat/sloped), overridden by a minimap-mode-4 object on
 // the tile or its 8 neighbours. `direct` draws straight onto the panel's
 // draw area in the +0x15C colour instead.
-// WIP: 1200 vs 1135 B; logic and block layout match (non-rotated neighbour
-// loops, 17-entry switch with per-case bodies); register roles differ from
-// the entry on (orig esi=this, ebp=y, ecx=x, edi=line then px, ebx=map then
-// the row; ours edi=this, ebx=y ...), which also turns px/py into ebp/esi.
-// Tried map_100 vs map local, operand orders; permute.py 311->274 (decl only).
+// WIP (W9-6: 312 -> 40, of which ~36 are the jump table / padding past the
+// catalog size): the switch needs 17 distinct case labels (a direct 17-entry
+// table; grouped `case 1: ... case 16:` labels give a range/compare chain or a
+// byte index table) but only two mid-colour bodies: 16 per-case bodies made
+// `map` too heavy (this=edi, map=esi, all roles rotated), so cases 2..15
+// `goto mid`. A function-scope `k` put n/k in the original y/color param
+// homes; `px += x_0c` before `py += y_10` fixed the direct-branch loads.
+// Left: the direct-branch k loop reloads px (edi) before k/n at the inner-loop
+// exit (orig k, n, px). Not symbol-counter sensitive (SymPad 0..63: no
+// change); `n` first: 102; own k for that loop: 49; a separate qx: 253.
 extern unsigned int* g_77227c[];  // per-row tile mask bits
 WIP_FUNC(0x4447D0)
 void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char color)
@@ -711,6 +716,7 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
     unsigned char t = tile->terrain_05;
     short n;
     short i;
+    short k;
     if (!direct) {
         if (color > 0)
             c = color;
@@ -723,48 +729,35 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
                 c = map->terrain_8c[t].color_mid_32;
                 break;
             case 2:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 3:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 4:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 5:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 6:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 7:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 8:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 9:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 10:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 11:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 12:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 13:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 14:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 15:
-                c = map->terrain_8c[t].color_mid_32;
-                break;
+                goto mid;
             case 16:
+            mid:
                 c = map->terrain_8c[t].color_mid_32;
                 break;
             }
@@ -808,13 +801,13 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
             for (i = 0; i < n; i++)
                 area_16c->SetPixel_460F20(px + i, py, c);
         } else {
-            for (short k = 0; k < n_14c; k++)
+            for (k = 0; k < n_14c; k++)
                 for (i = 0; i < n; i++)
                     area_16c->SetPixel_460F20(px + i, py + k, c);
         }
     } else {
-        py += y_10;
         px += x_0c;
+        py += y_10;
         n = line->n_14;
         if (n_14c == 1) {
             if (n == 1) {
@@ -829,7 +822,7 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
             for (i = 0; i < n; i++)
                 render_area_20->SetPixel_460F20(px + i, py, b_15c);
         } else {
-            for (short k = 0; k < n_14c; k++)
+            for (k = 0; k < n_14c; k++)
                 for (i = 0; i < n; i++)
                     render_area_20->SetPixel_460F20(px + i, py + k, b_15c);
         }
@@ -1040,6 +1033,8 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // W6: re-reading player_fc in the index (`(short)player_fc->view_x_168`) does
 // stop the CSE (ftol re-run), but VC6 then converts view_y before view_x and
 // keeps vy (not vx) in ebp; split/reordered index sums: same (120 lines).
+// W9-6: inline TileX/TileY getters (first part, index, or both) and `* 1.0f` /
+// `* 1.0` in the index are folded and CSE'd as well: 121.
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
 {

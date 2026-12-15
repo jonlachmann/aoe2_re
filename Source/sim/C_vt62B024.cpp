@@ -221,6 +221,11 @@ void C_vt62B024::Save_595E70(int fd)
 // on that form: nothing.
 // W8: `if (pick) do { if (start > t) break; ... } while (pick)`, a for loop with `goto store`,
 // and `if (start <= t) { ... goto scan; }` all keep the re-emitted test (or duplicate the tail).
+// W9-6: a flag loop `if (pick) { int go = 1; do { if (start > t) go = 0; else
+// { switch..; pick = next; } } while (go && pick); }` gives the original loop
+// shape exactly (VC6 threads the flag; same lever matched 0x4C1560), but then
+// ebp is pushed late (after the pick guard) and the epilogue is duplicated:
+// 68. Goto-free nesting: 74. this/zero swap: ralog prio this -50 vs #0 -54.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

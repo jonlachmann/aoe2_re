@@ -760,6 +760,8 @@ void C_vt625DA4::BuildCustom_501EB0()
 // in the two text blocks (SelectObject args) and the full-redraw shape draw.
 // Tried: else/any-if/level placement, separate loop nodes, while form, swapped
 // main/full-redraw order, permute (6x60, no gain).
+// W9-6: logic re-checked against the asm (b74 tail, bounding box, level):
+// matches. `(unsigned)draw_mode_b74 == 1u`: no change (226).
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s);
 extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
@@ -970,6 +972,9 @@ public:
 // inline name-copy helper (worse). W8 ralog: #-1 is a const live range (w=1,
 // ecx, def at the sound_30 store) only in ours; an unsigned 0xffffffff store
 // gives the same code.
+// W9-6: an inline Fill(node, src) helper for the append copy: no change (40).
+// Ours has three -1 uses in the append region (store + strlen + strcpy
+// `or ecx,-1`); the head branch has a call between them, which is why it matches.
 WIP_FUNC(0x5027B0)
 void T5027B0::Add_5027B0(T501B10Data* src)
 {

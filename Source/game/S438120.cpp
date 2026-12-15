@@ -502,17 +502,11 @@ int S438120::OptimalGran_438C10()
 // results through the out pointers and seeds the next +0x120/+0x130/+0x140
 // window on arg3.
 //
-// WIP: logic and block layout now match; only register allocation/save order
-// differs (598 vs 608 bytes). The original saves ebp at entry (so `this` is
-// [esp+0x10], sum [esp+0x1c]); ours pushes ebp late in the maxima block
-// ([esp+0xc]/[esp+0x18]) and rotates the post-loop temporaries differently:
-// original minv in ebx (old low) and pnew in ebp (old high); ours minv in ebp
-// and pnew in ebx. Fixed so far: low/i/high/p declaration order (matches
-// ebx=low, edi=i, ebp=high, esi=p) and two separate pold/pnew ifs (matches the
-// duplicated compare/jump layout). Tried without effect: else-if form, cached
-// operands, permute.py (6 rounds x40, best 74, no exact). W8: wrapping ifs
-// instead of the four early returns: worse (101, one shared epilogue).
-WIP_FUNC(0x438C50)
+// The log call's fifth argument is pnew (an earlier WIP passed span: that
+// logic bug was the whole "ebp saved late" register diff). The pold/pnew
+// arms are one `if (a && b) else if` chain; `v1 = 0` before span gives v1 the
+// lower symbol id, so `span * v1` keeps span as the imul destination.
+MATCH_FUNC(0x438C50)
 int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 {
     if (!((C66451CComm*)comm_108)->IsHost_42D490())
@@ -540,6 +534,7 @@ int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
                 high = vhi;
         }
     }
+    unsigned int v1 = 0;
     unsigned int span = ((low + 5) / 10) * 10;
     if (span > 0x96)
         span = 0x96;
@@ -549,7 +544,7 @@ int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
         span = limit;
     if (span < 0x1e)
         span = 0x1e;
-    unsigned int v1 = (high + 0x64) / span;
+    v1 = (high + 0x64) / span;
     unsigned int v2 = 0x7d0 / span;
     unsigned int minv = 0xfa / span + 1;
     if (minv <= 4)
@@ -561,17 +556,14 @@ int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
     int pnew = (int)span * (int)v1;
     int pold = buf_11c * gran_12c;
     unsigned int delta2 = abs(pnew - pold);
-    if ((unsigned int)pold > (unsigned int)pnew) {
-        if (delta2 > 0xfa) {
+    if ((unsigned int)pold > (unsigned int)pnew && delta2 > 0xfa) {
             int k = abs(pold - 0xfa);
             if ((unsigned int)k <= 0xfa)
                 k = 0xfa;
             v1 = (unsigned int)k / span;
             if (v1 <= minv)
                 v1 = minv;
-        }
-    }
-    if ((unsigned int)pold < (unsigned int)pnew) {
+    } else if ((unsigned int)pold < (unsigned int)pnew) {
         if (delta2 > 0x2ee) {
             int k = pold + 0x2ee;
             if ((unsigned int)k >= 0x7d0)
@@ -586,7 +578,7 @@ int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
     if (span == (unsigned int)gran_12c && v1 == (unsigned int)buf_11c)
         return 0;
     sub_4378C0_8(g_664520->log_160c, 6, (char*)ADDR(0x65109c),
-                 pold, (int)span, delta2, v1, (int)span);
+                 pold, pnew, delta2, v1, (int)span);
     *a1 = span;
     *a2 = v1;
     if (a3 != 0 && field_118 != 0) {

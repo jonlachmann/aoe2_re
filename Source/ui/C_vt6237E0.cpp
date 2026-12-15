@@ -191,6 +191,10 @@ C_vt6237E0* C_vt6237E0::D_4C0F70(int flags)
 // dead pads before it puts the offset first (as the original) but the base
 // load then lands in ebx after the offset load (orig: base into edx first);
 // b2-before-b3 with that: 27. A `self` copy is folded. Not counter-sensitive.
+// W9-6 (opdump5): the record add is `16d [this+0x571c]{1c007} + SR off id
+// 0x12b {14ac0}`: the base is a load through CSE temp 0xEB (&list_5718.p,
+// hash (0xEB&3)<<14 = 0xC000), so it wins; it needs a temp id = 0/1 mod 4.
+// An allocation local for the record list leaves the temp ids unchanged.
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 
@@ -322,6 +326,9 @@ void C_vt6237E0::Destroy_4C1160()
 // C_vt6237E0's own map fields.
 // W8-7: same pp+pads result as 0x4C0F90 (order fixed, base in ebx), `self`
 // copy and per-call size locals: 14.
+// W9-6 (opdump5): base temp 0xC5 (&maps_571c, hash 0x4007) vs SR offset
+// 0xF6 (0x3D80); needs temp id 0 mod 4 (0xC4/0xC8). Reading the pointer as
+// `*(S6237E0Map**)(&map_count_5718 + 1)` is canonicalised to the same temp.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 WIP_FUNC(0x4C1240)
 char C_vt6237E0::Save_4C1240(int fd)
@@ -437,7 +444,13 @@ typedef void (__cdecl* Log4C1560_3)(int, char*, int);
 typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 #pragma intrinsic(sqrt)
-WIP_FUNC(0x4C1560)
+// 0x4C1560 — place `count` lands from `first`: kind 2 = random points outside
+// the centre box at least sqrt(dsq) apart (retry on a close pair; a close
+// pair with the previous land moves that land), 1 = the record's fixed
+// point, 0 = random points. The retry is a `bad` flag do-while (VC6 threads
+// the flag); a goto retry left the j loop unrotated (138) or misplaced the
+// close block (77).
+MATCH_FUNC(0x4C1560)
 void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 {
     ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", sub_5FCA45());
@@ -462,32 +475,36 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
         x1 = w_14 - border - 2;
     if (y1 >= h_18 - border - 1)
         y1 = h_18 - border - 2;
-    int i, x, y;
+    int i, j, x, y;
     switch (((T4C1560Rec*)rec)->kind_11) {
     case 2:
         ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point3) ");
         for (i = first; i < first + count; i++) {
-        retry:
+            int bad;
             do {
-                x = sub_5FCA45() * (w_14 - border * 2) / 32767 + border;
-                y = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
-            } while (x > x0 && x < x1 && y > y0 && y < y1);
-            for (int j = first; j < i; j++) {
-                int dx = x - land_44[j].x_08;
-                if (dx < 0)
-                    dx = -dx;
-                int dy = y - land_44[j].y_0c;
-                if (dy < 0)
-                    dy = -dy;
-                if (dy * dy + dx * dx <= dsq) {
-                    if (j == i - 1) {
-                        land_44[j].x_08 = x;
-                        land_44[j].y_0c = y;
-                        ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", j, x, y);
+                do {
+                    x = sub_5FCA45() * (w_14 - border * 2) / 32767 + border;
+                    y = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
+                } while (x > x0 && x < x1 && y > y0 && y < y1);
+                bad = 0;
+                for (j = first; j < i; j++) {
+                    int dx = x - land_44[j].x_08;
+                    if (dx < 0)
+                        dx = -dx;
+                    int dy = y - land_44[j].y_0c;
+                    if (dy < 0)
+                        dy = -dy;
+                    if (dy * dy + dx * dx <= dsq) {
+                        if (j == i - 1) {
+                            land_44[j].y_0c = y;
+                            land_44[j].x_08 = x;
+                            ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", j, x, y);
+                        }
+                        bad = 1;
+                        break;
                     }
-                    goto retry;
                 }
-            }
+            } while (bad);
             land_44[i].x_08 = x;
             land_44[i].y_0c = y;
             ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", i, x, y);
@@ -528,6 +545,15 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
 // local for it - new or reused - reallocates nl/t across the whole second
 // half: diff 23 -> 88..99). Tried while/goto/post-loop-if shapes, bounds by
 // nl or land_count_1460, permute.py (4 rounds).
+// W9-6: 29 -> 23: no `size` local (`win = dist[i]; j < dist[i]`) fixed (2)
+// (the retry jump now hits the shared reload). Left: (1) win stored before
+// the guard and (3) team[i] not hoisted (ralog: no temp for it at all, so
+// the original had a named local; `int tt = team[i];` -> 156, frame slots
+// 0x14/0x18 and 0x20/0x24 swap across the first half). `team[i] == pos[k]`,
+// goto-found, `for (j = 0, win = ..)` = no change; `if (dist[i] > 0)` -> 179.
+// With tt the last loop matches except nl in ebp (orig: spilled at 0x20,
+// ebx in the tail); the rest is frame-slot renumbering (nl 0x20->0x2c, k/a14
+// 0x14<->0x18, area 0x20<->0x24): a slot-order problem (c2.py raw slotlog).
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/S4ACC60.hpp"
@@ -646,9 +672,8 @@ void C_vt6237E0::InitLands_4C1910(int a1)
             if (team[k] == -1)
                 break;
         int slot = k;
-        int size = dist[i];
-        int win = size;
-        for (j = 0; j < size; j++) {
+        int win = dist[i];
+        for (j = 0; j < dist[i]; j++) {
             for (;;) {
                 int d;
                 for (q = 0; q < win; q++) {
@@ -708,7 +733,7 @@ void C_vt6237E0::InitLands_4C1910(int a1)
         dist[k] = -1;
     for (i = 0; i < nl; i++) {
         for (k = 0; k < land_count_1460; k++) {
-            if (dist[k] == -1 && pos[k] == team[i]) {
+            if (dist[k] == -1 && team[i] == pos[k]) {
                 dist[k] = i;
                 break;
             }
