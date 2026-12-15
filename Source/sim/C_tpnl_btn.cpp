@@ -266,6 +266,8 @@ int C_tpnl_btn::HoverHit_5A5EF0(int x, int y)
 // Found: x/y must be assigned inside the field_204 branches (not += on a
 // preloaded copy), and the GDI calls must be dllimports (IAT caching in
 // ebx/ebp also fixes the text block's out-of-line layout).
+// W8: ralog -l: the 2nd Draw's [204] read lands in edi because eax/ecx/edx are all taken by the
+// preloaded args (scheduling, not colouring); not retried. Park candidate.
 WIP_FUNC(0x5A6030)
 void C_tpnl_btn::draw_5A6030()
 {

@@ -266,9 +266,9 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 // the `ratio < 0.75f` placement always runs; the changed-group centre gets
 // y = 0.0f / found; the 0x43E7F0 offset vector is passed uninitialised (mode 0
 // ignores it).
-// WIP: 1581/1581 B, two spots: hi.x = t->x + m->sx comes out m-first (fld
-// [eax+0x34]; fadd [ebx+0x38]), the original t-first (z1's order was fixed by
-// re-reading t->master_08); and the wall widening schedules `cmp [eax+0x38],
+// W8-7: hi.x's operand order is fixed by re-reading t->master_08 in lo.x (the
+// lo.x address temps were CSE'd into hi.x's fadd; C2 reshaping keys put m first).
+// WIP: 1581/1581 B, one spot left: the wall widening schedules `cmp [eax+0x38],
 // ecx` after the two fstp, the original between the fsub and fstp lo.x. Tried
 // operand order, parentheses, accessors, Vector3 locals, int compare, if/goto
 // forms and permute.py (6x50): no change.
@@ -287,7 +287,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     T43FAC0Master* m = (T43FAC0Master*)t->master_08;
     float z0 = t->world_y_alias_3c - m->sizeY_38;
     P43E7F0 lo;
-    lo.x = t->world_x_38 - m->sizeX_34;
+    lo.x = t->world_x_38 - ((T43FAC0Master*)t->master_08)->sizeX_34;
     lo.y = 0;
     lo.z = z0;
     float z1 = t->world_y_alias_3c + ((T43FAC0Master*)t->master_08)->sizeY_38;
@@ -418,10 +418,9 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
 // Original bugs kept: the null checks test the address of the formation
 // getter 0x440730 (tgt->Form without call parentheses: always true), and the
 // static axis is flipped by testing the address of 0x440720 (always -1.0).
-// WIP: 1569/1569 B, one spot: the grp + tgt unit-count argument of 0x43E7F0
-// is `add edi,esi; push edi` (into tgt's count register), the original
-// `add esi,edi; push esi`. Tried operand and declaration orders, a total local,
-// += forms, a SymPad scan 0..63 (not counter-sensitive): no change.
+// n1 + n2: C2's reshaping orders the add by symbol id (larger first); the dead
+// `n2 = 0` first reference gives n2 the smaller id, so n1 is the add's first
+// operand (`add esi,edi`) as in the original.
 class T4400F0Fn {                 // the two accessors whose addresses are tested
 public:
     int Get_440720();
@@ -432,7 +431,7 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
     V4400F0(float a, float b, float c) { x = a; y = b; z = c; }
     ~V4400F0() {}
 };
-WIP_FUNC(0x4400F0)
+MATCH_FUNC(0x4400F0)
 void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
                                  T43FAC0Path* path, float range)
 {
@@ -484,9 +483,10 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     R43E7F0 rot;
     float ang = ((C_cluster_489C60*)tgt)->Turn_489D40((Vector3*)&axis, tgt->Dir_0C(), 3.4028235e38f, 0);
     rot.Rotation_4875B0(ang, (P43E7F0*)&up);
+    int n2 = 0;                   // first reference: gives n2 the smaller C2 id
     float step = SpacingCopy43FAC0(grp);
     int n1 = grp->count_D0;
-    int n2 = tgt->count_D0;
+    n2 = tgt->count_D0;
     sub_43E7F0(&lo, &hi, step, range, (O43E7F0*)lead, (int)g_669158,
                n1 + n2, &rot, *(P43E7F0*)tgt->Pos_04(), 1);
     int start = sub_43EA90((C_cluster_5CFC50*)&c);

@@ -1633,19 +1633,13 @@ public:
 // 0x5F8FF0), the +0x168/+0x16C move floats and +0x170/+0x172 view shorts,
 // the 1..8 ally scan flag, the +0x154 valid byte, the +0xA8 attributes,
 // then the +0xD4 diplomacy bytes and +0xD8 stance classes, finally the
-// +0x84 score subobject rebuild. Strict x87 comparisons: the body runs when
-// a3 is greater than 0x6224C0 / 0x6224B8 and when it is not greater than
-// 0x61C948.
-// WIP: only layout left: frame sub 8 vs 0x10 (count/c/n/flag/i homes), zero-reg
-// phase (ours xor ebx before first read then test ax/ptr vs original cmp ax,bx /
-// cmp eax,ebx), flag kept in a register vs [esp+0x18], and field_150 zero via
-// edi vs ebx. Tried: literal zeros, int zero local, flags[1] array, flag
-// declaration orders, pl cached to ebx.
-// W6-3: the diplomacy loop counter is a short (movsx ecx,di / cmp di,[n]);
-// with it and a scalar flag 103 diff lines (was 112). The original keeps 0 in
-// ebx (cmp ax,bx / cmp eax,ebx everywhere) so flag and the counter spill;
-// ours never registers the zero, which also shrinks the frame (4 vs 0x10).
-WIP_FUNC(0x4AB2C0)
+// +0x84 score subobject rebuild. Strict x87 comparisons: nothing is read
+// when a3 > 0x6224C0; the valid byte and the stance block only when a3 is
+// greater than 0x61C948 / 0x6224B8. The per-item diplomacy skip tests the
+// ally flag (as in 0x4AB660); the item byte lands in fd's dead home.
+// W8: matched after the flag-test logic fix, `int flag = 0` placed after the
+// view reads, and the score_84 pointer cached in a local.
+MATCH_FUNC(0x4AB2C0)
 #ifndef MATCHED_NATIVE
 void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
 {
@@ -1654,7 +1648,6 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
     int i;
     short count;
     char c;
-    int flag = 0;
     sub_4BE980(fd, (char*)&count, 2);
     if (count > 0) {
         char* buf = (char*)sub_5F8FF0(count, 1);
@@ -1668,6 +1661,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
     sub_4BE980(fd, (char*)&view_y_16c, 4);
     sub_4BE980(fd, (char*)&view_170, 2);
     sub_4BE980(fd, (char*)&view_172, 2);
+    int flag = 0;
     if (g_6645c4->gameMode_1D8 != 7) {
         i = 1;
         while (i < 9) {
@@ -1696,39 +1690,37 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
     short n;
     sub_4BE980(fd, (char*)&n, 2);
     int* pl = players;
-    if (n > 0) {
-        for (short k = 0; k < n; k++) {
-            int v;
-            sub_4BE980(fd, (char*)&v, 1);
-            if (v != 0)
-                continue;
-            int id = pl[k];
-            if (id >= world_8c->player_count)
-                continue;
-            if (id < 0)
-                continue;
-            diplomacy[id] = (char)v;
-            if (id == 0) {
-                stance_d8[id] = id;
-                continue;
-            }
-            if (k == player_id) {
-                stance_d8[id] = 1;
-                continue;
-            }
-            if (v == 0)
-                stance_d8[id] = 2;
-            else if (v == 1)
-                stance_d8[id] = 3;
-            else
-                stance_d8[id] = 4;
+    for (short k = 0; k < n; k++) {
+        char v;
+        sub_4BE980(fd, &v, 1);
+        if (flag != 0)
+            continue;
+        if (pl[k] >= world_8c->player_count)
+            continue;
+        if (pl[k] < 0)
+            continue;
+        diplomacy[pl[k]] = v;
+        if (pl[k] == 0) {
+            stance_d8[pl[k]] = 0;
+            continue;
         }
+        if (k == player_id) {
+            stance_d8[pl[k]] = 1;
+            continue;
+        }
+        if (v == 0)
+            stance_d8[pl[k]] = 2;
+        else if (v == 1)
+            stance_d8[pl[k]] = 3;
+        else
+            stance_d8[pl[k]] = 4;
     }
     if (a3 > g_6224b8)
         sub_4BE980(fd, (char*)stance_d8, 0x24);
-    if (score_84) {
-        ((S5D03A0*)score_84)->D_5D03A0();
-        sub_5F90B0(score_84);
+    void* sc = score_84;
+    if (sc) {
+        ((S5D03A0*)sc)->D_5D03A0();
+        sub_5F90B0(sc);
     }
     ((C_vt622368_VT*)this)->slot_075(fd, (int)pl, 0);
 }
@@ -1766,14 +1758,13 @@ void C_vt622368::LoadState_4AB560(int stream)
 // read+copy while a3 >= 0x6224B8, the 4-byte tab target while a3 >= 0x6224D0,
 // the +0x84 score subobject rebuild, then the own +0x12C slot call with a3 == 1
 // when a3 >= 0x6224C8 and 0 otherwise.
-// WIP: layout/register only. Frame sub 0x30 vs ours 0x2c: original homes are
-// c char +3, n short +4, count short +6, flag int +8, st[9] ints +0xC..0x30;
-// ours packs count +2, flag +4, st +8 and reuses the dead arg1 home for c.
-// Original keeps flag in ebx with a spill at [esp+0x18] (xor ebx,ebx /
-// mov [esp+0x18],ebx / reload ebx each item); ours stores zero straight to
-// [esp+0x14] with no ebx. Original loads g_6645c4 then field_1D8 into eax
-// before cmp eax,7; ours folds field_1D8 to cmp dword [ecx+0x1d8],7. Tried
-// permute.py --climb 6 --pop 60 (plateau 126, no change).
+// W8: logic fix: players is read as the low short of 4-byte entries
+// (`mov cx,[eax+ecx*4]`), not a short array (signature kept, cast in the body).
+// With that, function-scope c, no n > 0 wrappers, if/else ids and a cached
+// score_84: 129 -> 70 diff lines, frame now equal. Left: register roles: the
+// original keeps flag in ebx (spill [esp+0x18]) and players in memory in the
+// item loop; ours colours players (ralog prio 29) before flag (prio 20, w 2)
+// so flag lives in memory. A gameMode local before flag: no change.
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {
@@ -1813,8 +1804,8 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
             flag = 1;
     after:;
     }
+    char c;
     if (a3 > g_61c948) {
-        char c;
         sub_4BE980(fd, &c, 1);
         if (flag == 0)
             b154 = c;
@@ -1825,44 +1816,46 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
     }
     short n;
     sub_4BE980(fd, (char*)&n, 2);
-    if (n > 0) {
-        for (short i = 0; i < n; i++) {
-            char v;
-            sub_4BE980(fd, &v, 1);
-            if (flag != 0)
-                continue;
-            short id = i;
-            if (players != 0)
-                id = players[i];
-            if (id >= world_8c->player_count)
-                continue;
-            if (id < 0)
-                continue;
-            diplomacy[id] = v;
-            if (id == 0) {
-                stance_d8[id] = 0;
-                continue;
-            }
-            if (id == player_id) {
-                stance_d8[id] = 1;
-                continue;
-            }
-            if (v == 0)
-                stance_d8[id] = 2;
-            else if (v == 1)
-                stance_d8[id] = 3;
-            else
-                stance_d8[id] = 4;
+    for (short i = 0; i < n; i++) {
+        char v;
+        sub_4BE980(fd, &v, 1);
+        if (flag != 0)
+            continue;
+        short id;
+        if (players != 0)
+            id = (short)((int*)players)[i];
+        else
+            id = i;
+        if (id >= world_8c->player_count)
+            continue;
+        if (id < 0)
+            continue;
+        diplomacy[id] = v;
+        if (id == 0) {
+            stance_d8[id] = 0;
+            continue;
         }
+        if (id == player_id) {
+            stance_d8[id] = 1;
+            continue;
+        }
+        if (v == 0)
+            stance_d8[id] = 2;
+        else if (v == 1)
+            stance_d8[id] = 3;
+        else
+            stance_d8[id] = 4;
     }
     if (a3 >= g_6224b8) {
         int st[9];
         sub_4BE980(fd, (char*)st, 0x24);
-        if (flag == 0 && n > 0) {
+        if (flag == 0) {
             for (short k = 0; k < n; k++) {
-                short id = k;
-                if (players != 0 && players[k] != -1)
-                    id = players[k];
+                short id;
+                if (players != 0 && (short)((int*)players)[k] != -1)
+                    id = (short)((int*)players)[k];
+                else
+                    id = k;
                 stance_d8[id] = st[k];
             }
         }
@@ -1873,9 +1866,10 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
         if (player_id != 0)
             SetTab_4ACB40((unsigned char)v);
     }
-    if (score_84) {
-        ((S5D03A0*)score_84)->D_5D03A0();
-        sub_5F90B0(score_84);
+    void* sc = score_84;
+    if (sc) {
+        ((S5D03A0*)sc)->D_5D03A0();
+        sub_5F90B0(sc);
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_6224c8)

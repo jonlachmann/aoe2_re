@@ -9,10 +9,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // base 0x4B9B30, background "scr2"/0xC384; title (save game / scenario),
 // name edit box (default 0x5B42E0's name), file list + scroll bar, save /
 // delete / cancel buttons, fill the list, tab ring; mode 2 starts the save.
-// WIP: one scheduling diff: the original loads `kind` (ecx) right after the
-// EH state store, before the seven zero stores; ours loads it after them.
-// Tried body vs mem-init stores, +0xA14 in the mem-init list; wave 5:
-// permute.py (3x40, no gain).
+// Only field_a08(kind) is a mem-initializer: its load then gets an earlier IL
+// seq than the zero stores (equal scheduler priority, ties keep IL order).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include <string.h>
@@ -61,13 +59,15 @@ public:
     void LogName_505380(char* buf);
     int Notify_5054C0(void* who, int code, int a3, int a4);
 };
-WIP_FUNC(0x504EB0)
+MATCH_FUNC(0x504EB0)
 C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
-    : B504EB0("Save Game Screen"), field_7e4(0), field_7e8(0), list_7ec(0), field_7f0(0),
-      field_7f4(0), field_7f8(0), field_7fc(0), field_a08(kind), field_a0c(a3), field_a10(mode)
+    : B504EB0("Save Game Screen"), field_a08(kind)
 {
     void* tab[5];
     char buf[500];
+    field_7e4 = 0; field_7e8 = 0; list_7ec = 0; field_7f0 = 0;
+    field_7f4 = 0; field_7f8 = 0; field_7fc = 0;
+    field_a0c = a3; field_a10 = mode;
     field_a14 = mode == 2;
     if (!name && !kind)
         name = g_6645c4->Get_5B42E0();

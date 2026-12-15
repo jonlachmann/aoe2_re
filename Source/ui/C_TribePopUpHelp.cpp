@@ -162,9 +162,9 @@ int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h,
 // at least 1), set it up (0x45A670) with the font, the icon geometry
 // (64x64, 36x36, 14, 3) and a8..a11. Failure sets this +0xDC and returns 0.
 // Note: the original calls it with ecx = the (still empty) out slot.
-// WIP: scratch-register rotation only, from the first branch's
-// `ext + height` sum on (orig eax/edx/ecx); the else branch, the setup call
-// args and the tail stores follow. Tried ext/height forms; permute.py no gain.
+// The first branch's `ext + h` add: C2 orders a commutative add by symbol id
+// (larger first); a named h defined before ext makes ext the first operand
+// (`add eax,edx` into ext), which also lines up every later scratch register.
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl sub_5FD067(const char* s);   // atoi
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
@@ -182,7 +182,7 @@ public:
     T45A820Pop();
 };
 struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error flag
-WIP_FUNC(0x45A820)
+MATCH_FUNC(0x45A820)
 int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font,
                                     int a8, int a9, int a10, int a11, int a12, int a13)
 {
@@ -209,10 +209,11 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
+                int h = tm.tmHeight;      // named first: ext gets the larger C2 id
                 int ext = tm.tmExternalLeading;
                 if (!ext)
                     ext = 1;
-                (*o)->field_17c = ext + tm.tmHeight;
+                (*o)->field_17c = ext + h;
             }
             ((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
         }
@@ -271,6 +272,7 @@ int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 // 9 local/expression forms and permute.py --climb 10: no change.
 // W5-02: h-(b+10)*2 / 2*(..) / -yb-yb CSE forms, th local, h -= yb*2, a lim
 // local, compare on yb: same 22-line miss (orig `lea esi,[ebx+ebx]` keeps yb).
+// W8-7: y-first copy, `h-b-10 < y`, compare on yb: 19..20.
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)

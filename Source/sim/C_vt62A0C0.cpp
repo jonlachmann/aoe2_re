@@ -150,6 +150,10 @@ int C_vt62A0C0::Group_584FE0(int cls)
 // eax<->edx): 0x278 branch V_3C (orig edx), the shared done block (V_54 orig eax,
 // V_1C orig edx) and the 0x261 V_BC (orig eax). Tried switch(task_30) (jump table),
 // duplicated drop/none tails (no merge), permute.py 5x48 (no gain).
+// W8 ralog -l: picks L341..L338 match; the original needs one extra eax pick
+// between the 0x265 slot_24 test and the 0x278 V_3C, and again before `done`.
+// A duplicated drop tail in the 0x265 arm merges but shifts nothing (3 picks);
+// a duplicated none tail doesn't merge.
 #ifndef MATCHED_NATIVE
 struct S585060Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct T585060Type { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };

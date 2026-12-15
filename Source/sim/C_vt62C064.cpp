@@ -185,7 +185,7 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
         items_1e0[i] = 0;
     }
     if (items_1e0 != 0) {
-        sub_5F90B0(items_1e0);
+        delete items_1e0;
         items_1e0 = 0;
     }
     for (i = 0; i < count_1e4; i++) {
@@ -197,7 +197,7 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
         items_1e8[i] = 0;
     }
     if (items_1e8 != 0) {
-        sub_5F90B0(items_1e8);
+        delete items_1e8;
         items_1e8 = 0;
     }
     if (shape_154 != 0) {
@@ -886,7 +886,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 struct T5AEE00Player { char pad_00[0x1674]; S5398D0* res_1674; };
 static inline C_vt62D238* T5AEE00W() { return g_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
-WIP_FUNC(0x5AEE00)   // 624 vs 625: the 0x5398D0 call matches with the world getter; left: const 1 colours ecx (ralog: the Find result temp and i hold eax), original eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, first/sub order, permute 6x60)
+WIP_FUNC(0x5AEE00)   // 625/625 (wave 8: `first = 1; sub = 0;` order fixes the immediate-0 store and size): left: const 1 web 1 colours ecx after wait0 web 2 (prio 24) takes eax; original wait0 ecx / const eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, `lastPlayer_1c8 > p`, permute 6x60)
 void C_vt62C064::FillColumns_5AEE00()
 {
     int out;
@@ -949,8 +949,8 @@ void C_vt62C064::FillColumns_5AEE00()
             first = 0;
             sub++;
             if (sub >= ((T5AEE00Groups*)this)->groups_1a8) {
-                sub = 0;
                 first = 1;
+                sub = 0;
             }
             cnt++;
             col++;
@@ -1724,7 +1724,9 @@ void C_vt62C064::DrawSpecialEvent_5B0220()
 #include "sim/S538660.hpp"
 extern void* __cdecl sub_5F8F60(int size);        // operator new
 struct T5B0530Player { char pad_00[0x1674]; S538660* res_1674; };   // local view kept: TRIBE player +0x1674 only
-WIP_FUNC(0x5B0530)   // scratch-register rotation from the first free loop on (eax/edx), 1cc store scheduled before the 1dc store (tried: inline helpers, delete, new[], store orders, world getter)
+// The array frees are `delete items` (the delete temp takes a copy-hint pick)
+// and both world reads go through the T5AEE00W() getter.
+MATCH_FUNC(0x5B0530)
 void C_vt62C064::Rebuild_5B0530()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
@@ -1737,7 +1739,7 @@ void C_vt62C064::Rebuild_5B0530()
             }
             items_1e0[i] = 0;
         }
-        sub_5F90B0(items_1e0);
+        delete items_1e0;
         items_1e0 = 0;
     }
     if (items_1e8) {
@@ -1749,10 +1751,10 @@ void C_vt62C064::Rebuild_5B0530()
                 items_1e8 = 0;
             }
         }
-        sub_5F90B0(items_1e8);
+        delete items_1e8;
         items_1e8 = 0;
     }
-    lastPlayer_1c8 = g_6645c4->world_41C->player_count_48;
+    lastPlayer_1c8 = T5AEE00W()->player_count_48;
     field_1b4 = 0;
     field_1b8 = 0;
     int w = b->GetWidth_5C07A0() - 0x3d;
@@ -1764,7 +1766,7 @@ void C_vt62C064::Rebuild_5B0530()
     right_194 = field_19c - 6;
     max_1b0 = 0;
     for (int k = 1; k < lastPlayer_1c8; k++) {
-        int n = ((C_vt621F6C*)((T5B0530Player*)g_6645c4->world_41C->players_4c[k])->res_1674)->GetY_49F620();
+        int n = ((C_vt621F6C*)((T5B0530Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
         if (max_1b0 < n)
             max_1b0 = n;
     }
@@ -1960,7 +1962,7 @@ int S5B0910::Add_5B09E0(S5B0800* src)
 #ifndef MATCHED_NATIVE
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_vt622368.hpp"
-WIP_FUNC(0x5B0A90)   // regalloc: original keeps `this` in esi outside the font loop and shares the zero register with m8 (ebp); ours spills this and zero = esi (tried: decl orders, permute)
+WIP_FUNC(0x5B0A90)   // regalloc: original keeps `this` in esi outside the font loop and shares the zero register with m8 (ebp); ours spills this and zero = esi (tried: decl orders, permute; W8: m4/m8 declared inside the if like 0x4A4600: worse)
 int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
                          int font, int a9, int a10, int a11)
 {

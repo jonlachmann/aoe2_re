@@ -238,6 +238,8 @@ struct T586330Obj {
 // and the index i in ebx (ebp = switch temp, then the row pointer); ours puts
 // n in bl, i in ebp. Tried n as int / function-scope / via a row pointer,
 // row pointer for the call, int/short switch local.
+// W8: ralog: n's byte range interferes with the eax/ecx/edx temps, so it can only take ebx
+// ("only ebx" term), which pushes i to ebp. A row pointer for n/id (before or after n): worse.
 WIP_FUNC(0x586330)
 int C_vt62A1AC::Repair_586330(int a, float* r)
 {
@@ -335,6 +337,9 @@ int C_vt62A1AC::Best_586570(float* out)
 // WIP: one scratch register: the +0xE8 call loads the vptr into edx (orig eax). The
 // if/else with a shared V_1C tail reproduces the cross-jump; permute.py, a cached task local
 // and a switch on the task did not help.
+// W8: ralog -l: the V_E8 vptr pick lands on rr cursor 1 (ecx busy -> edx); the original needs
+// one more/less rr pick between V_54(1) and V_E8. Tried a duplicated V_1C tail in arm 1 (layout
+// breaks), inverted if/else, a task local, self->V_E8, `task != 0x25c` nesting: no change. Park.
 WIP_FUNC(0x5866B0)
 int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
 {
@@ -398,6 +403,8 @@ public:
 // `Base_418880(1) == 6` the original returns eax through its own epilogue (no
 // mov eax,6); VC6 here jumps to the final `return 6` block. Tried `k = Base;
 // return k`, reusing param a, a switch; all thread into the final block.
+// W8: jumps.sh: the Base_418880 `return` joins the shared return-6 label (VC6 propagates n == 6
+// even for `n = Base(); if (n == 6) return n;`); likely an SP3/SP5 threading difference. Park.
 WIP_FUNC(0x586820)
 int C_vt62A1AC::Update_586820(int a)
 {

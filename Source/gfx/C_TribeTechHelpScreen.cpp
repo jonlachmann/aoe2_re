@@ -2225,7 +2225,7 @@ int C_TribeTechHelpScreen::M_453FC0()
 
 // 0x455590 — mark rows whose 25 cells are all done (+0x18), then flag the
 // columns of each id run (+0x2BC) that follow a fully-done row.
-WIP_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain.
+WIP_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain. W8: ralog: cols temp and start tie at prio 254, the temp's tie (90 > 73) colours it first; def-order swaps (id first, arm order, cols[start] in the flag arm) no gain.
 void C_TribeTechHelpScreen::MarkDoneRows_455590()
 {
     int r, g, k;
@@ -3383,7 +3383,9 @@ void C_TribeTechHelpScreen::Draw_457760()
 // WIP: ~13 diff lines, band-loop scheduling only: the original loads +0xDC0,
 // +0xDB8, +0xDC4, feec[i], then feec[i+1] (right = db8 + dc0 in ebp); ours
 // loads feec[i+1] first. Explicit `case 0` keeps the 0-based jump table.
-// permute.py 22 -> 20 (bot before top, applied).
+// permute.py 22 -> 20 (bot before top, applied). W8: right = fdb8 + fdc0 and
+// fdc0 + fdb8 compile identically (canonicalised); all 6 orders of the three
+// locals: 22..87; right inlined into the call: 84.
 WIP_FUNC(0x457EC0)
 void C_TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 {
@@ -3819,7 +3821,8 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 // WIP: 24 diff lines: ours keeps the first-tested +0x284 in a register (ecx)
 // for y; the original re-reads it and loads +0xE64 before the clip test (as in
 // 0x459090). Tried x/right/y locals and orders, h before the test; permute.py
-// no gain.
+// no gain. W8: ralog: the f284 param range (prio 10) gets ecx; the original
+// leaves it unallocated. h early, h-=2 early, wrapping ifs, y inlined: no gain.
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 WIP_FUNC(0x459310)
@@ -4088,7 +4091,10 @@ int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 // empty-table exits, spilled to [esp+0x10] in the loops); ours never gives ret
 // a register (ralog: no live range). Tried int ret, per-case returns, an
 // `if (count <= 0) break;` guard (fixes the exit layout but makes 0 a
-// constant register).
+// constant register). W8: case 1 as `ret = &cols[i].f10; break;` (60 -> 33):
+// the exits and registers now line up; left: ret has no live range at all in
+// ralog (memory only), the original keeps its 0 in ebp and tail-duplicates the
+// case-1 found return.
 WIP_FUNC(0x459C90)
 int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
 {
@@ -4121,8 +4127,10 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
         return (int)ret;
     case 1:
         for (i = 0; i < colCount_7f8; i++)
-            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id)
-                return (int)&cols_7fc[i].f10;
+            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id) {
+                ret = (TTechCell*)&cols_7fc[i].f10;
+                break;
+            }
         break;
     }
     return (int)ret;
@@ -4140,6 +4148,9 @@ extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 // shared column-scroll tail's temps: the original loads cols[k].f294 after
 // `mov ebx,eax` (ours before, into edx) and adds fee4 before fe4c/2 for x.
 // Operand orders, goto layouts, a found flag: no gain; pad scan flat.
+// W8 (18 lines): the x sum is canonicalised (fe4c/2 first) whatever the
+// source order, split `x +=` statements included; one shared col block via
+// goto: 104. The original's fee4-first order needs a different IL shape.
 WIP_FUNC(0x459E20)
 void C_TribeTechHelpScreen::M_459E20(int a1)
 {

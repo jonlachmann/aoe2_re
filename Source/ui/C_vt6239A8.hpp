@@ -226,7 +226,7 @@ public:
     char ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1);
     char ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1);
     char ElevationGeneration_4C96D0(RmsCmd_4C7900* a1);
-    void TerrainGeneration_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class
+    char TerrainGeneration_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class
     C_vt6239A8* D_4C5620(int flags);   // 0x4C5620 scalar deleting dtor (slot 0)
     void Init_4C8204(int unused);
     void Init_4C8222(int unused);

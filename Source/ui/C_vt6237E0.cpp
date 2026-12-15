@@ -187,6 +187,10 @@ C_vt6237E0* C_vt6237E0::D_4C0F70(int flags)
 // Tried &p[i] / i + p / int arithmetic, a {n, p} struct for the outer list,
 // direct member access without locals, all declaration/assignment orders,
 // permute --climb 5.
+// W8-7: C2 add-order lever: a `S4C0F90Rec** pp = &list_5718.p` base with 5..7
+// dead pads before it puts the offset first (as the original) but the base
+// load then lands in ebx after the offset load (orig: base into edx first);
+// b2-before-b3 with that: 27. A `self` copy is folded. Not counter-sensitive.
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 
@@ -316,6 +320,8 @@ void C_vt6237E0::Destroy_4C1160()
 // into eax and the offset into edi; the two later size/pointer push pairs
 // rotate from it. Tried i+p, p+i, &p[i], char* offset forms, a base local,
 // C_vt6237E0's own map fields.
+// W8-7: same pp+pads result as 0x4C0F90 (order fixed, base in ebx), `self`
+// copy and per-call size locals: 14.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 WIP_FUNC(0x4C1240)
 char C_vt6237E0::Save_4C1240(int fd)
@@ -820,8 +826,9 @@ void C_vt6237E0::InitObjects_4C2210()
 
 // 0x4C2360 — slot +0x14: the four fixed elevation layers (10/8/6/4 % of the
 // selected map type's land area) and one placement point per land into
-// +0x50E4 (count +0x5714), as in 0x4C2050.
-WIP_FUNC(0x4C2360)
+// +0x50E4 (count +0x5714), as in 0x4C2050. Each layer's f_14/f_10/f_0c are
+// stored in reverse field order (the original's store order).
+MATCH_FUNC(0x4C2360)
 void C_vt6237E0::InitElevation_4C2360()
 {
     S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
@@ -830,27 +837,27 @@ void C_vt6237E0::InitElevation_4C2360()
     elev_4798[0].f_00 = area * 10 / 100;
     elev_4798[0].f_04 = 1;
     elev_4798[0].f_08 = 10;
-    elev_4798[0].f_0c = 2;
-    elev_4798[0].f_10 = 0;
     elev_4798[0].f_14 = 0;
+    elev_4798[0].f_10 = 0;
+    elev_4798[0].f_0c = 2;
     elev_4798[1].f_00 = area * 8 / 100;
     elev_4798[1].f_04 = 2;
     elev_4798[1].f_08 = 8;
-    elev_4798[1].f_0c = 1;
-    elev_4798[1].f_10 = 1;
     elev_4798[1].f_14 = 0;
+    elev_4798[1].f_10 = 1;
+    elev_4798[1].f_0c = 1;
     elev_4798[2].f_00 = area * 6 / 100;
     elev_4798[2].f_04 = 3;
     elev_4798[2].f_08 = 6;
-    elev_4798[2].f_0c = 1;
-    elev_4798[2].f_10 = 2;
     elev_4798[2].f_14 = 0;
+    elev_4798[2].f_10 = 2;
+    elev_4798[2].f_0c = 1;
     elev_4798[3].f_00 = area * 4 / 100;
     elev_4798[3].f_04 = 4;
     elev_4798[3].f_08 = 4;
-    elev_4798[3].f_0c = 1;
-    elev_4798[3].f_10 = 3;
     elev_4798[3].f_14 = 0;
+    elev_4798[3].f_10 = 3;
+    elev_4798[3].f_0c = 1;
     int n = 0;
     for (int i = 0; i < h->n_24; i++) {
         if (h->p_28[i].f_20 >= 0) {

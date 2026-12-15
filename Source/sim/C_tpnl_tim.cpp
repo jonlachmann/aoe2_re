@@ -269,7 +269,8 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // straight into eax), ours folds both into `lea r,[w+l-2]` (2 bytes shorter;
 // tried l/t/r/b spellings, named width locals, increments; same code), plus
 // one lea/push order in the 2nd DrawTextA. `goto done` on both early exits
-// fixed the Blt arg registers (round-robin).
+// fixed the Blt arg registers (round-robin). W8: `r = w - 2; r += l;`, b-first
+// order, `w + l - 2`: VC6 still folds to lea.
 WIP_FUNC(0x5AC770)
 void C_tpnl_tim::Draw_5AC770()
 {

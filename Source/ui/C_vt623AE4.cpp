@@ -163,14 +163,12 @@ void C_vt623AE4::InitLands_4CA070(int a1)
 // 0x4CA390 — slot 0xC: base terrain setup 0x4C2050, scale every non-water
 // terrain amount by the map type's coverage, then 1/8 of the time reshape the
 // forest/desert/water patches.
-// Remaining diff (15 lines, 2 of them reloc noise): the last loop swaps
-// eax/ecx (pointer vs type): t (prio 40) is coloured before the pointer IV
-// (37). The record pointer local fixed the strength-reduction anchor
-// (+0x1488). W5-06: storing f_1c (and the type-13 f_0c) through a field
-// pointer (`int* q = &r->f_1c; *q = 2;`) blocks VC6 hoisting the store above
-// the f_00/f_0c loads, as in the original. permute x6: 19 -> 15. Tried in the
-// last loop: indexed/pointer forms, t before r, q pointer, r++ IV: all 15.
-WIP_FUNC(0x4CA390)
+// The record pointer local fixes the strength-reduction anchor (+0x1488);
+// storing f_1c through a field pointer blocks VC6 hoisting the store above
+// the f_00/f_0c loads. W8: the last loop's 10 and 13 tests are separate arms
+// with identical bodies (VC6 cross-jumps them; `t == 10 || t == 13` swapped
+// the pointer/type registers).
+MATCH_FUNC(0x4CA390)
 void C_vt623AE4::InitTerrain_4CA390()
 {
     int i;
@@ -214,7 +212,9 @@ void C_vt623AE4::InitTerrain_4CA390()
             int t = r->type_08;
             if (t == 6)
                 r->f_1c = 0;
-            else if (t == 10 || t == 13)
+            else if (t == 10)
+                r->f_1c = 2;
+            else if (t == 13)
                 r->f_1c = 2;
         }
     }

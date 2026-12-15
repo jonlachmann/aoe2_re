@@ -296,10 +296,10 @@ class C_vt61CC40_406830 : public C_vt61CC40 {
 public:
     void SetState_406830(unsigned char s);
 };
-// WIP: 4 x87 lines: the original forms vy+dy and r*vx as `fld st(i); fadd/fmul
-// mem`, ours `fld mem; fop st(i)` (operand order, r/nx/ny as locals or inline,
-// float vy, permute --climb 6: no change).
-WIP_FUNC(0x406830)
+// W8: `fld st(i); fadd/fmul mem` for vy+dy and r*vx comes from a copy local
+// (`ny = vy; ny += dy;`, `q = r; dx += q * vx;`); operand order alone is
+// canonicalised away.
+MATCH_FUNC(0x406830)
 void C_vt61CC40_406830::SetState_406830(unsigned char s)
 {
     state_0c = s;
@@ -324,11 +324,13 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
             double vy = (float)sin(((T406830*)target_10)->Heading_114()) * speed;
             M406830* m = ((U406830*)unit_08)->master_08;
             double nx = vx + dx;
-            double ny = dy + vy;
+            double ny = vy;
+            ny += dy;
             double t = dist - (float)sqrt(ny * ny + nx * nx + dz * dz) + m->speed_c4;
             if (t > m->speed_c4 * 0.5f) {
                 double r = dist / t;
-                dx += vx * r;
+                double q = r;
+                dx += q * vx;
                 dy += vy * r;
                 dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
             }

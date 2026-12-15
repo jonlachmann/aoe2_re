@@ -155,6 +155,9 @@ int C_cluster_4412B0::Init_441300()
 // WIP: orig keeps the new bit buffer in eax for the byte/word stores (reloads
 // only after a flush) and the constant 2 in ecx; ours registers 2 in eax and
 // reloads the buffer; the shared `return 1` also lands mid-function in orig.
+// W8: the orig's eax is the or'ed g_66A484 kept on no-flush paths and reloaded
+// after a flush (PRE-like); an int macro temp / direct (unsigned short) store:
+// no change; a `buf` local goes to ebx.
 #define PUTBYTE_441330(c) \
     while (--g_66A480 < 0) { \
         g_66A480++; \
@@ -606,6 +609,9 @@ void sub_442100(int* heap, int* freq, int n, int k)
 // hoisted maxbits-1 copy (edi) where the original uses i (eax). Without the
 // `top` local the hoisted lea lands after `sub esi,eax`. Tried in-place total,
 // int/unsigned over, while/goto/split-search forms, j counter, permute.py.
+// W8: `i >= 1`/`0 < i`, i = top in the do body, an inline Borrow(top/maxbits-1)
+// helper, do-while with guard, search-then-update: with top the test still
+// uses edi; without it the sub lands before the lea (no form gets both).
 WIP_FUNC(0x442190)
 void sub_442190(int maxbits)
 {

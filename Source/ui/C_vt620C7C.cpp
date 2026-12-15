@@ -888,6 +888,7 @@ extern int g_7407a8;
 // (below) the frame is right but w lands in `pal`'s home and -w gets its own
 // slot (29 lines). Tried declaration orders (8), field reads vs locals,
 // -h/-w locals at 5 positions, int sy local, map load order; permute.py: none.
+// W8-6: inline -h/-w args (CSE temps): instruction shape exact, frame 0xC (42).
 WIP_FUNC(0x47AC40)
 void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
                                 int outline, unsigned char color)

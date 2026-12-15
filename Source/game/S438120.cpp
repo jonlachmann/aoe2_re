@@ -263,18 +263,10 @@ void S438120::StartTurn_438700()
 // budget measure elapsed (0x4BF020), charge +0x220 while the comm object's
 // pending check passes, compute (field_11c - field_124) * field_12c into +0x22C,
 // and compare it with +0x134 + elapsed: below clears +0x23C and advances the
-// per-slot counters when a1 <= 6 (return 0); otherwise sets +0x23C and
-// decrements +0x124. A zero remaining budget returns 0.
-// WIP: 240/240 bytes; logic, block layout and unsigned branches match. Only
-// register allocation differs: original budget in edx / c result ecx / total
-// ebx+ebp; ours budget ecx / c eax / total edx+ebx. Tried budget/span locals in
-// several orders, direct expression, and permute.py (best 20 == current).
-// W4-01: five more local orders (mul/base/el named, store before/after the
-// total): identical output; the original's transient push/pop ebp around
-// `field_134 + field_228` suggests two enregistered named locals there.
-// W5-02: an inline Total(this) helper with two locals, (span-budget)*mul with
-// a named mul, base/el locals: output unchanged (20 lines).
-WIP_FUNC(0x438730)
+// per-slot counters when a1 > 6 (return 0); otherwise sets +0x23C, decrements
+// +0x124 and returns +0x12C (the original's eax still holds it; the old body
+// fell off the end without a return value). A zero remaining budget returns 0.
+MATCH_FUNC(0x438730)
 int S438120::M_438730(unsigned int a1)
 {
     if (field_23c)
@@ -307,6 +299,7 @@ int S438120::M_438730(unsigned int a1)
     }
     field_23c = 1;
     bufLeft_124 = budget - 1;
+    return gran_12c;
 }
 
 // 0x438820 — refresh the +0x104 panel's +0x2A4 clock and clear the +0x23C flag.
@@ -517,7 +510,8 @@ int S438120::OptimalGran_438C10()
 // and pnew in ebx. Fixed so far: low/i/high/p declaration order (matches
 // ebx=low, edi=i, ebp=high, esi=p) and two separate pold/pnew ifs (matches the
 // duplicated compare/jump layout). Tried without effect: else-if form, cached
-// operands, permute.py (6 rounds x40, best 74, no exact).
+// operands, permute.py (6 rounds x40, best 74, no exact). W8: wrapping ifs
+// instead of the four early returns: worse (101, one shared epilogue).
 WIP_FUNC(0x438C50)
 int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 {

@@ -2689,6 +2689,7 @@ extern int g_661450;                                             // "1.18"
 // W4-15: inline Keep() helper, m + uchar t, `!(t == 0x50 && placed)`: no gain.
 // W7-9: ralog: the type byte is a temp with no preference, tie -> eax (orig
 // cl); m/t/int/char/switch/continue/operand-order forms: 44..158 lines.
+// W8: ralog again: both write-loop type temps colour eax with no terms; no new lever. Park.
 WIP_FUNC(0x5E7330)
 void C_vt62D238::Save_5E7330(int fd, char* name)
 {
@@ -4091,6 +4092,7 @@ struct S599Obj {
 // W7-8: ralog: ours zeroes i (esi) before the c0 = rr[col] load, so col
 // interferes with i and takes eax; check/def order variants and a pad scan
 // 0..63 change nothing.
+// W8: one loop counter per loop (i/j/k/m): no change.
 WIP_FUNC(0x599E60)
 TWorldTileObj* T5E5CF0Map::FindTileObj_599E60(int a1, int a2)
 {

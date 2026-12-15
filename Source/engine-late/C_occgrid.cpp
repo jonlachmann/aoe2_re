@@ -90,7 +90,10 @@ void OccGrid::Free_5DCD10()
 // ebp, r in memory) and reuses ebx for the cell pointer in pass 2; ours has
 // this=ebp, r=ebx, cursor in memory (sweep 2: 75 -> 56 diff lines).
 // Tried: 2-D table type, index variables, r as int/uchar/char, explicit
-// table-pointer loop, block forms.
+// table-pointer loop, block forms. W8: the original keeps x (esi) and the
+// cell index (edi, y<<5 per row) as two IVs; ours merges them. `dist_20[i]`
+// twice (77, gives the orig lea/mov pair), `dist_20[y*32+x]` (61), separate
+// i++ (77): no gain.
 #pragma intrinsic(memset)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5DCDD0)

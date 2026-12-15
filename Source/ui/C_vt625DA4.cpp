@@ -967,7 +967,9 @@ public:
 // `sound_30 = -1` in ecx (shared with the strlen `or ecx,-1`), the original
 // stores it as an immediate, which shifts eax/ecx in the field copies and the
 // kind-3/name-clear tail. The head branch matches. Tried goto-link and an
-// inline name-copy helper (worse).
+// inline name-copy helper (worse). W8 ralog: #-1 is a const live range (w=1,
+// ecx, def at the sound_30 store) only in ours; an unsigned 0xffffffff store
+// gives the same code.
 WIP_FUNC(0x5027B0)
 void T5027B0::Add_5027B0(T501B10Data* src)
 {

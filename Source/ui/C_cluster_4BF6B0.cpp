@@ -844,6 +844,9 @@ extern float g_61c588;   // 0.5f
 // fix this/a1 (ebx/edi) and ebp = a (44 -> 22 lines); b is still a pointer IV
 // esi + a 50-count instead of the orig's (k+1)*0x18 stack offset IV. In-loop
 // `nodes[k+1]`, k from 1, b = a + 1, a/b both inside: 36-54.
+// W8-6: explicit byte-offset k (b = (char*)nodes + k): 23; inline nodes[k+1]
+// without b: 47; `bn = &nodes[k+1].next` gives the orig's `cmp [esi],0` but
+// swaps this/a1 to ebp/ebx (25). Orig's b = frame base + memory offset IV is not reproduced.
 WIP_FUNC(0x4BF890)
 void C_cluster_4BF6B0::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {

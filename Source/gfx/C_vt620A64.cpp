@@ -248,10 +248,8 @@ struct TUGRec {
 // (0x4727D0), then the +0x340 / +0x174 / +0x130 member dtors and the
 // 0x488350 base dtor.
 // local view: an EH dtor needs real member / base dtors.
-// WIP: two scratch-register picks differ: the member test loads +0x78 into ecx
-// and +0xC4 into eax (original: eax / ecx), and the ids_D8 free after the loop
-// uses edx (original eax); the rest is exact. Tried flipping the compare, inline
-// compare helpers, id / ids / world locals, permute.py (8 rounds, no gain).
+// W8: the member test reads +0x78 through an inline getter (fixes eax/ecx for
+// the compare), and the ids_D8 free after the loop goes through an `ids` local.
 class B46AB90_488350 {
 public:
     virtual void vslot_00();
@@ -279,7 +277,8 @@ public:
     M46AB90_43F8C0 saved_340;     // +0x340
     ~C_vt620A64_46AB90();
 };
-WIP_FUNC(0x46AB90)
+static inline int Grp46AB90(C_vt61CE24* u) { return u->group_id_78; }
+MATCH_FUNC(0x46AB90)
 C_vt620A64_46AB90::~C_vt620A64_46AB90()
 {
     C_vt620A64* g = (C_vt620A64*)this;
@@ -299,7 +298,7 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
         if (World()) {
             for (int i = 0; i < g->count_D0; i++) {
                 C_vt61CE24* u = World()->GetObject_5EA420(g->ids_D8[i]);
-                if (u && u->group_id_78 == g->id_C4) {
+                if (u && Grp46AB90(u) == g->id_C4) {
                     u->group_id_78 = -1;
                     if (u->Moving_48F7F0() == 1 && g->CanJoin_46C4B0(g->ids_D8[i]) == 1) {
                         u->Stop_48F830();
@@ -316,7 +315,8 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
                 }
             }
         }
-        sub_5F90B0(g->ids_D8);
+        int* ids = g->ids_D8;
+        sub_5F90B0(ids);
         g->ids_D8 = 0;
     }
     if (g->recs_DC) {
@@ -1045,6 +1045,10 @@ int* C_vt620A64::Count_46C750(int i)
 // (or of the unit) for stances 2 / 1 / 0.
 // WIP: this/t swap esi<->edi; the no-target arm's return-0 blocks are shared, the original
 // keeps them inline and cross-jumps only the 15.0 test (flat/goto shapes and permute tried).
+// W8 (71 -> 67): an `st` stance local in the no-target arm inlines its return-0 blocks as in
+// the original, but VC6 then keeps d on the x87 stack (orig: fstp to the id home, fld per
+// test) and the t-arm's 15.0 test is no longer cross-jumped. Arms swapped, nested ifs,
+// else-if chain, d at function scope, a copy local: no fix.
 WIP_FUNC(0x46C770)
 int C_vt620A64::InRange_46C770(int id, int targetId)
 {
@@ -1066,11 +1070,12 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
                     return 0;
             } else {
                 d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
-                if (stance_CC == 2 && d > 2.5f)
+                int st = stance_CC;
+                if (st == 2 && d > 2.5f)
                     return 0;
-                if (stance_CC == 1 && d > 5.0f)
+                if (st == 1 && d > 5.0f)
                     return 0;
-                if (stance_CC == 0 && d > 15.0f)
+                if (st == 0 && d > 15.0f)
                     return 0;
             }
             }
@@ -1583,10 +1588,9 @@ void C_vt620A64::M_46D7B0(float k)
 // +0x30 >= 1 picks the order (unit slot +0xA4); all movable -> 0x46FE80,
 // else by order: attack-type 0x46E6D0, move 0x46DEF0 / 0x46E2D0; success
 // resets the members (0x470D00).
-// WIP: the original keeps `result` in the dead z home (stored 0 before the -1 test) and
-// default jumps to the shared `return result`; ours keeps it in edi and returns 0 directly.
-// Tried result at function scope, default break/goto, per-case 0x470D00 checks.
-WIP_FUNC(0x46DCE0)
+// W8: the default case jumps (`goto done`) past the result test to a `done:` label
+// on the final return; result then lives in the dead z home as in the original.
+MATCH_FUNC(0x46DCE0)
 int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
 {
     int order = -1;
@@ -1616,11 +1620,12 @@ int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
             result = M_46E2D0(t, x, z);
             break;
         default:
-            return result;
+            goto done;
         }
     }
     if (result == 1)
         HaltMembers_470D00();
+done:
     return result;
 }
 
@@ -2534,7 +2539,9 @@ public:
 // every member that can join (0x46C4B0) and is in range (0x46C770) at the
 // target: path (+0x1BC) at its own range, then stop (+0x290) and attack (+0xA0).
 // WIP: register swap only (original: target in ebx, index in ebp spilled to the `busy`
-// home); tried nested ifs, the param as index, permute.
+// home); tried nested ifs, the param as index, permute. W8: ralog: t prio 54 < u-vptr
+// temp 60 / i 62; function-scope u, && form, a TUGPathVt local, a tid local, an inline
+// id getter (worse), a copy of t for OrderTask: no flip.
 WIP_FUNC(0x46FA60)
 void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
@@ -3808,7 +3815,10 @@ int C_vt620A64::Index_472440(int id)
 // to n entries. WIP: logic and the new[] ctor loop match; the two Reset loops
 // differ: orig keeps -1 in edx for +4/+8 in the copy-tail loop and bases the
 // record pointer at +0x14 (ours +8, -1 immediates). Tried chained/param/local
-// -1, Reset(int) — no fix.
+// -1, Reset(int) — no fix. Also the `vals == 0` fail block and the new[] fail
+// free(ids) sit inline before the success path in the original (ours: at the end).
+// W8: expanded Reset stores, a record pointer, ids store after Reset, a goto-ok
+// layout: all worse.
 WIP_FUNC(0x472470)
 int C_vt620A64::Grow_472470(int n)
 {

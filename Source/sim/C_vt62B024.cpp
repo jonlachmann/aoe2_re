@@ -118,13 +118,14 @@ public:
 // through the owning players' object lists (0x49AA90).
 // The second lookup indexes the player list with p1 (the original's own bug:
 // it tests p2 >= 0 but reads players_4c[p1]); wave 5 fixed that here.
-// WIP: only the ebx/ebp swap is left (orig this=ebx, &r->s20=ebp, ours the
-// reverse) plus the owner_4 store order that follows it; permute.py: nothing.
+// W8: `field_8 = 0` before the tail pointer (raises this' priority above the
+// &r->s20 temp: ebx/ebp swap fixed) and a new-tail local stored before the
+// link (`*t2 = 0; *tail = r; tail = t2;`, no named prev) fixed the last ecx/edx.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
 struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
-WIP_FUNC(0x595C20)
+MATCH_FUNC(0x595C20)
 C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
 {
 #ifndef MATCHED_NATIVE
@@ -135,8 +136,8 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     sub_4BE980(fd, &field_e, 2);
     sub_4BE980(fd, &field_10, 4);
     owner_4 = owner;
+    field_8 = 0;
     int* tail = &field_8;
-    *tail = 0;
     for (int i = 0; i < field_c; i++) {
         S595FC0Rec* r = (S595FC0Rec*)sub_5F8FF0(1, 0x30);
         sub_4BE980(fd, &r->start_0, 4);
@@ -159,10 +160,10 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
             r->u24 = ((T595C20Player*)((S595FC0World*)owner_4)->players_4c[p1])->objs_78->Find_49AA90(r->s28);
         else
             r->u24 = 0;
-        int* prev = tail;
-        tail = (int*)&r->next_2c;
-        *tail = 0;
-        *prev = (int)r;
+        int* t2 = (int*)&r->next_2c;
+        *t2 = 0;
+        *tail = (int)r;
+        tail = t2;
     }
 #endif
     return this;
@@ -218,6 +219,8 @@ void C_vt62B024::Save_595E70(int fd)
 // ...; pick = next; if (!pick) break; }` gets the loop shape exactly but VC6
 // then duplicates the field_10 = t epilogue per exit (400 bytes); permute.py
 // on that form: nothing.
+// W8: `if (pick) do { if (start > t) break; ... } while (pick)`, a for loop with `goto store`,
+// and `if (start <= t) { ... goto scan; }` all keep the re-emitted test (or duplicate the tail).
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

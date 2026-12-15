@@ -1326,23 +1326,20 @@ void C_vt6239A8::SetFrame_4C81C0(int id)
 
 // 0x4CC4F0 — after the 4C8B20 state update, mark the current 0x2C-byte record
 // (indexed by +0x2F44C) when not inside a brace and the command id is 0x2B.
-// WIP (80 vs 69): logic and call sequence match; only register/operand layout
-// differs. Original keeps the index in ecx and emits the *11-then-*4 lea chain
-// into ecx so the field test is `cmp [ecx+0x23c3c],edx` with edx=1; VC6 here
-// loads the index into eax, folds the base into `[esi+edx*4+0x23c3c]` and keeps
-// 1 in ecx. Tried matcher forms (combined base, split pointer, early-out ifs);
-// all keep the eax/eax double-lea shape. Parked.
-WIP_FUNC(0x4CC4F0)
-void C_vt6239A8::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
+// Returns the base handler's char result (kept in eax throughout, which is why
+// the original never touches eax).
+MATCH_FUNC(0x4CC4F0)
+char C_vt6239A8::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
 {
-    TerrainGeneration_4C8B20(c);
+    char r = TerrainGeneration_4C8B20(c);
     if (in_brace_28864 != 0)
-        return;
+        return r;
     if (c->id_68 != 0x2b)
-        return;
+        return r;
     char* rec = (char*)this + terrain_cur_2f44c * 0x2c;
     if (*(int*)(rec + 0x23c3c) == 1)
         *(int*)(rec + 0x23c5c) = 1;
+    return r;
 }
 #endif // MATCHED_NATIVE
 

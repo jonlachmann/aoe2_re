@@ -996,6 +996,9 @@ public:
     ListD55FA40 list_2070;         // +2070
     ListD55FA40 list_2080;         // +2080
 };
+// W8: first divergence +0x2FA: the `v = list_2e0.count` store is scheduled after the pushes
+// (orig before the lea, which then reuses eax); the extra pick rotates eax/ecx/edx for the rest.
+// Tried an int* store, `&(v = ...)`, n for the counts: no change.
 WIP_FUNC(0x55CD10)
 T_55CD10::~T_55CD10()
 {
@@ -1283,6 +1286,8 @@ void S55SetBulk::SetInt_55D910(int v)
 // all compile identically.
 // The block-scope `w` and the shared `v` for the strlen give the 0xC frame.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+// W8: opdump5 at the reshaping boundary already has IV first (key 0x1AD00 > load 0x18007), as
+// the original needs; the miss is the load being folded into the add in lowering, not SIB order.
 WIP_FUNC(0x55D920)
 int C_cluster_55FA40::Save_55D920(int fd)
 {
@@ -3378,6 +3383,9 @@ public:
     int id_9c;
 };
 #endif
+// W8: ralog: dx (prio 180) coalesces with the x byte held across _ftol and takes edi, so this
+// drops to ebx; the original keeps the bytes in ebx and dx in ecx. A shared byte local `c`
+// and an inline Sq() helper: no change.
 WIP_FUNC(0x563200)
 Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 {

@@ -1278,6 +1278,8 @@ void C_global_662C70::Score_4145D0(float* w)
 // WIP: second ranking loop (V_128 test) swaps esi/edi (i vs record pointer)
 // and the following loops' scratch registers rotate from it; everything
 // else matches (n-before-memset order from permute.py).
+// W8-6 ralog: loop 2's i gets prio 92 vs the record-pointer temp 88 (loops 3/4:
+// temp 96, i 88). No o local, bv/best store order: same 65.
 extern unsigned char g_662BF0[0x80];
 #pragma intrinsic(memset)
 WIP_FUNC(0x414720)
@@ -1642,6 +1644,8 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 // target), with a random 0..2 slack; move there (unit slot +0x1C0).
 // WIP: frame slots rotated (orig best 0x20 / x 0x24 / y 0x28; ours 0x24/0x28/0x20)
 // and the target-distance block keeps a = x - tx in ebx (orig spills it to x's slot).
+// W8-6 ralog: a (prio 240, w=40) is coloured before the split y piece (176) and
+// takes ebx; the orig spills a. `a = x; a -= tx` changes nothing (50).
 struct S4153Vec { int x, y, z; };
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x4153F0)
@@ -3870,7 +3874,8 @@ int C_vt61D890::CurrentPath_419820()
 // WIP: the original recomputes n - 1 for each of the three GetAt(n - 1)
 // calls (lea, lea, dec in place); VC6 here CSEs it into one register.
 // Tried int/unsigned n, n + -1, --n in the x arg (hoisted), count re-reads,
-// n = count - 1, an inline Last(list, n) helper (worse).
+// n = count - 1, an inline Last(list, n) helper (worse). W8-6: reusing the
+// loop counter `i = count` for the last point: same 37.
 WIP_FUNC(0x419850)
 int C_vt61D890::ReplayPath_419850()
 {

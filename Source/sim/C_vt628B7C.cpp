@@ -229,7 +229,9 @@ char C_vt628B7C::Update_546BA0()
 // WIP: one spot only: the original also stores the second unit_08 read (the
 // room check, kept in ebp) to the frame slot later used for the site type
 // ([esp+0x20]); ours keeps it in ebp only. Tried an inline HasRoom member /
-// static helper and permute.py (6x40, no gain).
+// static helper and permute.py (6x40, no gain). W8-6: v and the site type as
+// one int variable, u reused as v: both still ebp-only (VC6 splits the webs).
+// The store looks like the write-back of a memory-homed local cached in ebp.
 #ifndef MATCHED_NATIVE
 class T546CC0Obj;
 class T546CC0Sites { public: T546CC0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };

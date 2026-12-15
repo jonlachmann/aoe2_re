@@ -491,6 +491,8 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 // original); falling off the end (`if (Save(..)) return 1;`) drops the
 // neg/sbb but shares one epilogue (orig has two). Left: lea eax/ecx rotation
 // for the Save arg, FindValid push order, the duplicated epilogue.
+// W8-7: `goto fail`, a switch on the result, `if (r == 0) return r;` all fold
+// to neg/sbb (28-29).
 WIP_FUNC(0x439BD0)
 int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
 {

@@ -694,6 +694,11 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
 // keeps sx0+23 in a register and computes sy1/sy0 with `dec edx`, the
 // original reloads sx1 ([ebp-4]) and uses lea eax,[edx-1] / lea edx,[eax-1],
 // and stores hp (ecx) for sy2 where ours constant-folds 0.
+// W8-7 (301 -> 261): the hp-bar arms store sx2, sy2, sx3, sy3 in that order
+// (the original's store order) and `sy0 = by - 2` lines the block up to the
+// same size; left in that block: the original computes sy1 with `lea eax,
+// [edx-1]` / sy0 `lea edx,[eax-1]` (ours dec edx / add edx,-2) and reloads sx1
+// for sx2 (`sx2 = sx1` reproduces the reload but costs 313 elsewhere).
 #include "engine-late/V5D_List.hpp"
 #include "ui/T51E7F0Entry.hpp"
 extern int g_655bc0;
@@ -808,19 +813,19 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
                 sx0 = bx - 12;
                 sx1 = sx0 + 23;
                 sy1 = by - 1;
-                sy0 = sy1 - 1;
+                sy0 = by - 2;
                 if (hp == max)
                 {
                     sx2 = sx0 + 23;
-                    sx3 = -1;
                     sy2 = 1;
+                    sx3 = -1;
                     sy3 = 0;
                 }
                 else if (hp == 0)
                 {
                     sx2 = -1;
-                    sx3 = sx0;
                     sy2 = hp;
+                    sx3 = sx0;
                     sy3 = 1;
                 }
                 else
@@ -962,6 +967,10 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 // no gain (31).
 // W7-6: a static inline Bar(area, x, y, w, c) in 7 spellings (int/short x,y,
 // by local, x -= 12, + -12): 14..69 lines, no gain.
+// W8-7 (29 -> 25): `by = sy0 - 1` re-read for the second bar gives the
+// original's `lea ecx,[eax-1]` / `dec ecx` pair; left: the first bar's `add
+// ecx,-0xc` (ours sub) and the second bar's sy0/sx0 loads before the idiv
+// (ours after; named sx/len locals and sx0 + 12 forms did not move them).
 WIP_FUNC(0x528570)
 void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 {
@@ -1003,7 +1012,8 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
             int by = sy0 - 1;
             int bx = sx0 - 12;
             area->FillRect_461490(bx, by - 1, bx + 24, by, g_65e3c7);
-            area->FillRect_461490(sx0 - 12, sy0 - 2, hp * 24 / max + sx0 - 12, sy0 - 1, g_65e3c8);
+            by = sy0 - 1;
+            area->FillRect_461490(sx0 - 12, by - 1, hp * 24 / max + sx0 - 12, by, g_65e3c8);
         }
     }
 }
@@ -1714,6 +1724,7 @@ static inline int PickGfx_52A460(int cur, T627094Unit* from, T627094Unit* to)
 // before the field_58 store, this inline helper (no change).
 // Wave 5: helpers reading s->field_08 themselves / other param orders, and
 // passing field_08 re-read: 13-17 lines, the `mov eax,edx` copy never appears.
+// W8-7: ternary-chain PickGfx: 17 (ralog: u ecx, from coalesced with u).
 WIP_FUNC(0x52A460)
 void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
 {
@@ -1965,6 +1976,8 @@ void C_vt627094::NotifyVis_52AA10()
 // eax) with b in edx, ours b in eax and reloads lo into dl (bottom uses ecx).
 // Tried: v reused as lo (0x52AA10's fix: 31), char/uchar b, operand orders,
 // loop shapes (while, shifts in body).
+// W8-7: 5 for-increment orders (18..25), l before b, `l & (char)b`: no gain;
+// ralog: b is a global range coloured eax (prio 56), nothing penalises eax.
 WIP_FUNC(0x52AB60)
 void C_vt627094::TrackVis_52AB60()
 {
@@ -2164,6 +2177,7 @@ int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 // Wave 5 (ralog): char `area` wants only ebx (+200), so whichever of o/vis is
 // coloured first takes ebp; ours o prio 26 > vis 24. vis must outrank o.
 // W7-6: SymPad scan 0..63: no change.
+// W8-7: inline IsMe(o) helper (12), area arms swapped (95): no gain.
 WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {
@@ -2367,6 +2381,9 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
 // corner registers differ (original: left edi, top ebx, right ecx, bottom
 // eax, field_28+ox kept twice). Tried all 24 corner orders x 4 expression
 // forms (incl. X/Y temps, in-place x0 +=); the || pairing fixed the layout.
+// W8-7: opdump: VC6 builds x0 + (sx+ox); the 2-leaf sum outranks x0 in C2's
+// add reshaping, the original has x0 first. Dead-store X/Y ids, ox += sx,
+// operand swaps: 48..94.
 WIP_FUNC(0x52B670)
 char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {
@@ -2788,6 +2805,8 @@ struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
 // Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
 // merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
 // inline fail helper on either copy and an outer tx>=0 if still merge.
+// W8-7: explicit goto ok/fail chain (fail after the c==0 arm in source): VC6
+// still lays fail after the 0x80 arm (91).
 WIP_FUNC(0x52C240)
 char C_vt627094::SoundPos_52C240(int* x, int* y)
 {

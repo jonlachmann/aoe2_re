@@ -1070,3 +1070,33 @@ the pattern. Moves the schedule: double operands, `a += b` vs `a = b + a`, term 
 grouping, TU position, `/G6` (turns fxch scheduling off). No effect: `/G3 /G4 /G5 /GB /Op /Ox
 /Ot /Ob* /Oi- /QIfdiv- /TC`, VC5 SP3's c2 (same output as RTM), `b*w` vs `w*b`, pointer vs
 global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a scheduler model.
+
+## Wave 8 lessons (2026-12-15)
+- **Commutative add order (generalises the SIB rule).** C2 orders `a + b` by key, larger first;
+  a named symbol's key comes from its per-function id (first-reference order), a field's from its
+  own id, and a 2-leaf subtree beats a leaf. The first operand becomes the destination register.
+  Fix an `add a,b` swap by giving the second operand a named local defined first
+  (0x45A820 `int h = tm.tmHeight;`) or an earlier dead first reference (0x4400F0 `int n2 = 0;`);
+  re-reading a base breaks an address-temp CSE and renumbers it (0x43FAC0). Diagnose with
+  `c2.py raw opdump5`: opcode 16d lists operands with their keys in braces.
+- Sums of `this->` fields come out in one order whatever the source spelling (0x457EC0, 0x459E20).
+- `a == b || a == c` with one body: two `else if` arms with identical bodies (VC6 cross-jumps them
+  back) fixed a pointer/type register swap (0x4CA390).
+- `fld st(i); fop [mem]` comes from a copy local: `t = v; t += m;` / `q = r; x += q * m;`.
+  Operand order alone is canonicalised (0x406830).
+- An explicit copy of the shared fail tail at the first failing exit shifts the round-robin by one
+  pick (0x5B9240; same lever as 0x5223E0).
+- An inline getter on the LEFT compare operand fixed an eax/ecx load pair (0x46AB90).
+- `default: goto done;` with the label on the final `return result;` (0x46DCE0).
+- `delete p` instead of a direct free call gives the pointer a copy-hint pick (0x5B0530).
+- Mem-init list order sets IL sequence numbers: keep only the field whose load must come first
+  in the init list, move the rest to the body (0x504EB0).
+- `first = 1; sub = 0;` (that order) stores the 0 as an immediate, not from a zero register (0x5AEE00).
+- Store order of a struct block can simply be reversed field order: read it off the original (0x4C2360).
+- Field-store before taking its address (`field_8 = 0; int* tail = &field_8;`) adds a `this` use
+  and lifts `this` in priority; link a list via a new-tail local without a named prev (0x595C20).
+- **Logic bugs hide behind "register" diffs.** If a short override never touches eax, it may
+  return the base call's result (0x4CC4F0, was `void`); if eax holds a field at a fall-off-the-end
+  exit, that field is the return value (0x438730). `mov eax,[esp+X]` before `add esp,0xc` refers to
+  a slot 0xc lower than after the pop: 0x4AB2C0 tested the wrong variable. Check element width
+  (`mov cx,[eax+ecx*4]` = 4-byte entries, low short; 0x4AB660).

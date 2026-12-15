@@ -122,6 +122,10 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
 // W7-6: ralog: switch temp (18) and t (17) are coloured before the unit (14)
 // and id (13), so t takes ecx and id ebp; the original needs id before t.
 // Re-reading target_10, a unit local, inline tid compare: no change.
+// W8: short id (and short tid), switch default arm, u defined before the switch
+// / before id, fewer u uses (CSE'd back): no change or worse. Same family as
+// 0x54A470/0x54A5A0: in 0x54A5A0 the original pushes/pops ebp only around the
+// unit's short range, so id must be coloured before the unit.
 WIP_FUNC(0x549480)
 void C_vt628FE4::Activate_549480(char ok)
 {

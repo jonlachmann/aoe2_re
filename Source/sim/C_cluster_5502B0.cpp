@@ -118,6 +118,8 @@ struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 // `build`; the original keeps build in edi and reads key from its arg slot.
 // Also the +0x58 vcall loads the vptr via ecx (original: [eax+0x1030]).
 // Tried: build==1 compare, mark=build, decl order, member-object/cast forms.
+// W8: ralog shows build/mark are not register candidates at all here (key's split
+// piece gets edi); a7 reused as mark, `== build` compare: no change.
 WIP_FUNC(0x550600)
 int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, int a7)
 {

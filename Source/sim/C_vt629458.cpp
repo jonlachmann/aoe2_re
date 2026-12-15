@@ -254,7 +254,9 @@ public:
 // W7-6: ralog -l: the Clear_422240 id pick (L283) needs one more round-robin
 // pick before it (cursor 1, needs 2). Tried an L54CDE0* list local, found/cnt/
 // items orders, pl before u, a named id local, a direct owner chain, (short)0x114:
-// no gain. SymPad scan 0..63: no change.
+// no gain. SymPad scan 0..63: no change. W8: the Clear and SetBound picks are
+// both one round-robin step early, while the notify picks already match, so a
+// single extra pick is not enough (needs +1 before Clear and -1 after). Park.
 WIP_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {

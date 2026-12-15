@@ -639,6 +639,8 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 // `char c = *s;` read (as the orig `mov al,[ebp]`) leaves both prios as is.
 // W5-06: `src = Mbsdec(src, s)` (src reused as prev) keeps 36 lines; prev is
 // coalesced into the dead register either way.
+// W8-6: `src < s` (21, wrong cmp order), s/d defaults in an else arm (35),
+// src reused as prev (22: a new web, still ebx). SymPad scan not tried.
 WIP_FUNC(0x4B5320)
 int C_pnl_inp::DeleteChar_4B5320()
 {
@@ -1754,6 +1756,7 @@ void C_pnl_inp::SetTextLines_4BA5C0(char* a1, char* a2)
 // switch to a &tail->next IV, 29).
 // W5-06: the orig is plain if/else layout (`jle else; test; je fail; jmp copy;
 // else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
+// W8-6: an inline SetRun(tail, q, off) helper for the loop stores: same 20.
 WIP_FUNC(0x4BA6E0)
 int C_pnl_inp::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {

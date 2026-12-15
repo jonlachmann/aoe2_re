@@ -5796,9 +5796,8 @@ named:
 // with g_664530 forced, build "<name> - <date> <time>.mgl" from the local
 // date/time and save it (world +0xF0); on success write the history (world
 // +0xE4, mode 4 or 6) with +0x9D8 raised, else delete the file.
-// WIP: one register: before the +0xE4 call the original loads field_41c into
-// ecx (mov ecx,[esi+0x41c]; mov ebx,[ecx]), ours into eax. Tried a mode
-// local (worse), permute.py (19, no gain).
+// W8: the Save_F0 failure exit is an explicit copy of the `fail` tail; VC6
+// cross-jumps it away, but its register pick lines up the round-robin.
 extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long locale, unsigned long flags,
     const void* date, const char* fmt, char* out, int len);
 extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long locale, unsigned long flags,
@@ -5833,7 +5832,7 @@ public:
 typedef int (__cdecl* FnSpr5B9240_2)(char* dst, const char* fmt);
 typedef int (__cdecl* FnSpr5B9240_4)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* b, char* c);
-WIP_FUNC(0x5B9240)
+MATCH_FUNC(0x5B9240)
 int C_vt62C1E0::QuickSave_5B9240()
 {
     long t;
@@ -5858,7 +5857,10 @@ int C_vt62C1E0::QuickSave_5B9240()
         ((FnSpr5B9240_5)sub_5FCE14)(name, "%s - %s %s.mgl", GetStringStatic_020(0x2646), who, stamp);
         ((FnSpr5B9240_4)sub_5FCE14)(path, "%s%s", (char*)field_24 + 0xb3a, name);
         if (!((T5B9240World*)world_41C)->Save_F0(name, Get9D0_421820() != 0, 0))
-            goto fail;
+        {
+            remove_5FCC68(path);    // cross-jumped into `fail`; its pick aligns the round-robin
+            return 0;
+        }
         int keep = Get9D8_421790();
         Set9D8_421AC0(1);
         if (!((T5B9240World*)world_41C)->History_E4(name, Get9D0_421820() ? 4 : 6)) {
@@ -6620,6 +6622,7 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 // and loads `restore` into al (`mov al,[p]; cmp al,bl`); the orig pushes esi in the
 // entry block and tests `cmp byte [p],bl`. Tried: char/unsigned char/bool/int+(char)
 // param, nested if, goto to the end, function-scope p, SP3 compiler: no change.
+// W8: a wrapping `if (field_1C58 != 0) {...}` and `goto done`: no change.
 #pragma intrinsic(memset, strcpy)
 WIP_FUNC(0x5BB930)
 void C_vt62C1E0::LobbyLaunch_5BB930(char restore)

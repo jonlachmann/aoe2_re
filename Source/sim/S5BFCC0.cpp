@@ -35,6 +35,9 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // W5-14 (all 62): an EH ctor view class (??0.._5BFD10), chained/int-local zero
 // stores, pf + pc (&count_18) pointer locals. ralog: #0 (prio 25) beats the
 // &flag_04 temp (prio 10) for ebx.
+// W8-7: the original stores owner, cap, items, order, count, names, accum,
+// flag in that order (same 49 lines in that order); ralog: #0 prio 25 vs the
+// &flag_04 temp 24. `unsigned char* pf` / `int z` locals: 49.
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x5BFD10)
 S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)

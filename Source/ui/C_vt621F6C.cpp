@@ -639,6 +639,8 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W5-05: without the volatile every form CSEs the re-read into ebp (52-53 lines):
 // inline mask helper/getter, int* and char* typed reads, sys/s2 pointer copies.
+// W8: a float-typed `saved` copy (int <-> float views) gives 30 lines but CSEs the re-read
+// (mov edi,edx): still wrong; kept the volatile form.
 WIP_FUNC(0x4A2D50)
 void C_vt622060::SetupShadowArea_4A2D50(int force)
 {

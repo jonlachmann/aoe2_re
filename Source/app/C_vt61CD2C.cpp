@@ -181,6 +181,8 @@ void C_vt61CD2C::SetState_4075D0(int s)
 // Tried: direct Notify_170, local u (inside/outside the if), !flag_3c, inline
 // Fin(msg, ret) helper, Notify bodies with id temp / self pointer / nested inline.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W8 ralog: the inlined Notify `this` ($T, prio 32) scores ecx:-1 esi:-1 and
+// the tie goes to ecx; the original needs one more esi preference. Park.
 WIP_FUNC(0x407650)
 char C_vt61CD2C::Update_407650()
 {

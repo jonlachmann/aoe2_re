@@ -94,6 +94,11 @@ public:
 // block-scoped b/a order fixed the frame slots (a=+0x24 in loop 1, b=+0x1C in
 // loop 2). Tried struct points, an inline Set(float,float), aggregate init,
 // per-half blocks (worse), a cached sites pointer; permute.py --climb 8: none.
+// W8-6 (sched.sh): window 5 is FULL (81 nodes); the orig order (corner stores
+// before the next fld/fadd, the player_f4 load before the a[1] store) looks like
+// alias edges between the corner stores and pointer loads that ours lacks.
+// Tried: inline Clamp(this, p) helper (48), `(g->y_118)` parens on the first a[1]
+// (45, kept; no change at the first pair), `int* p0 = &a[0]` store (48), one int pt[4] (72).
 WIP_FUNC(0x580290)
 void C_vt629C5C::Paint_580290(C_vt620BF8* map)
 {
@@ -106,7 +111,7 @@ void C_vt629C5C::Paint_580290(C_vt620BF8* map)
         int r = player_f4->sites_1658.Radius_564E80(g->f_f4);
         float h = (float)(r / 2);
         a[0] = (int)(g->x_114 - h);
-        a[1] = (int)(g->y_118 - h);
+        a[1] = (int)((g->y_118) - h);
         player_f4->sites_1658.Clamp_564E20(a);
         b[0] = (int)(h + g->x_114);
         b[1] = (int)(h + g->y_118);
@@ -183,6 +188,9 @@ void C_vt629C5C::M_580680(int id)
 // 2,3,4,5,6,7: case 1 is cross-jumped into case 2's tail in the original too;
 // only case 5 keeps `lea ecx,[eax+ebp]`. Tried xy[1] = xy[1] + r, a temp,
 // dummy x stores: no change.
+// W8-6: cases that only touch xy[1] use the forwarded ftol value in eax; orig
+// case 5 computes it into ecx (lea). A `y` local for the pre-switch store
+// forwards y into every case (133). Not fixed.
 // Bucket LAYOUT (docs/wip_analysis.md).
 WIP_FUNC(0x5806B0)
 int C_vt629C5C::Locate_5806B0(int id, int* xy)
