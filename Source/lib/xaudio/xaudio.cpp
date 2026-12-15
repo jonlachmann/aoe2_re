@@ -2044,8 +2044,7 @@ extern void __cdecl sub_5F2C80(XaSynth* s);
 extern void __cdecl sub_5F4280(XaSynth* s);
 
 // 0x5F1ED0 — one synthesis step: window, DCT, output, advance the ring.
-// WIP: only the final `f8 = f4` store uses edx where the original reuses eax (tried ==/operand order, local copy, ternary, split f18 update).
-WIP_FUNC(0x5F1ED0)
+MATCH_FUNC(0x5F1ED0)
 void __cdecl XaSynthStep_5F1ED0(XaSynth* s)
 {
     if (s->b_10)
@@ -2056,8 +2055,7 @@ void __cdecl XaSynthStep_5F1ED0(XaSynth* s)
     else
         sub_5F4280(s);
     s->f18 = (s->f18 - 1) & 15;
-    if (s->f8 == s->f0)
-        s->f8 = s->f4;
+    s->f8 = (s->f8 == s->f0) ? s->f4 : s->f0;
 }
 
 MATCH_FUNC(0x5F3130)
@@ -2733,29 +2731,29 @@ extern float g_630fd0[];
 
 // 0x5F4280 — polyphase window + output of 32 PCM samples. The inner loops
 // are inline assembly (hand-written in the original: fistp through the
-// stack, explicit 16-bit clamping).
-// WIP: body incl. the __asm block is byte-exact except the frame-slot order of the C locals, which VC5 derives from the local NAMES (hash): buf/win and wrap/out fixed by renaming, stride2/out still swapped. Rename search can finish it.
-WIP_FUNC(0x5F4280)
+// stack, explicit 16-bit clamping). Frame-slot order follows the local names:
+// strideA (-0x18), step (-0x14), ov (-0x10), flag (-0xC), buf (-8), win (-4).
+MATCH_FUNC(0x5F4280)
 void __cdecl XaSynthOut_5F4280(XaSynth* s)
 {
     float* buf;
     float* win;
     int flag;
-    short* o;
+    short* ov;
     int step;
-    int stride2;
+    int strideA;
     buf = (float*)s->f8;
     win = &g_630fd0[16 - s->f18];
-    stride2 = s->stride_20 * 2;
+    strideA = s->stride_20 * 2;
     step = s->f18 * 2 * 4 - 0xc0;
     flag = s->f8 == s->f0;
-    o = s->out_1c;
+    ov = s->out_1c;
     __asm {
         mov edx, 0x10
-        mov esi, stride2
+        mov esi, strideA
         mov ebx, win
         mov ecx, buf
-        mov edi, o
+        mov edi, ov
     L5f42f1:
         fld dword ptr [ebx]
         fmul dword ptr [ecx]

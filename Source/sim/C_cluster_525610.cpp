@@ -485,16 +485,17 @@ char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal
 // Wave 5: a TU-local view with a typed T525Delta* at +0x38, (char*)+off and
 // an explicit off+=16 induction variable: no change (or worse).
 // W7-6: SymPad scan 0..63: no change (SIB order is not the symbol counter).
-WIP_FUNC(0x525F50)
+MATCH_FUNC(0x525F50)
 char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip)
 {
     int i;
+    void** pp = &data_38;
     if (frame >= count_60)
         frame = 0;
     if (count_36 > 0 && data_38 != 0) {
         for (i = 0; i < count_36; i++) {
-            C_cluster_525610* c = ((T525Delta*)data_38)[i].sprite_04;
-            T525Delta* d = &((T525Delta*)data_38)[i];
+            C_cluster_525610* c = ((T525Delta*)*pp)[i].sprite_04;
+            T525Delta* d = &((T525Delta*)*pp)[i];
             if (c->field_29 != skip && c->field_29 < 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
                 c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
         }

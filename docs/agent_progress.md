@@ -29,3 +29,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | date | commit | total | what |
 |---|---|---|---|
 | 2026-12-15 | 37e9349b | 6471 | Tools: --next / dashboard use real functions only; log restarted, old log archived |
+| 2026-12-15 | 9abb07e8 | 6602 | Matching: sim/xaudio +3 MATCH (0x525F50, 0x5F1ED0, 0x5F4280) |
