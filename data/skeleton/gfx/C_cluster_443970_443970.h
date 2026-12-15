@@ -28,7 +28,7 @@ public:
     void method_019();  // sub_5A7420 [matched] — Source/sim/C_tpnl_obj.cpp
     void method_020();  // sub_5AC0F0 [matched] — Source/sim/C_tpnl_per.cpp
     void method_021();  // sub_5AC2E0 [matched] — Source/sim/C_tpnl_tim.cpp
-    void method_022();  // sub_5AD270 [lifted]
+    void method_022();  // sub_5AD270 [matched] — Source/sim/C_vt62C064.cpp
     void method_023();  // sub_5C3170 [matched] — Source/sim/C_diam_map.cpp
     void method_024();  // sub_5C5330 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_025();  // sub_5C53B0 [matched] — Source/gfx/C_cluster_443970.cpp

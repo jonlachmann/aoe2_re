@@ -122,6 +122,104 @@ C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
         sub_4C78B0(&root_28854);
 }
 
+// 0x4C56B0 — generate the random map: needs a script name and the game world
+// (+0x140); open a fresh "aoe_rmap" log (0x440A90/0x440D40), attach the
+// world's map and build the grid, run slots +0x2C/+0x0C, parse the script
+// (0x4C6DE0) and finalise its tables (0x4C5AF0), then create the enabled
+// sub-generators (elevation, areas, terrain, objects, cliffs, lands; each
+// registers itself with this grid) and run the grid (0x4BF310). Afterwards
+// forget the generators, close the log and free the command tree.
+// WIP: everything matches except that, after Run_4BF310, the original first
+// stores each of the six generator pointers (+0x144..+0x158, interleaved
+// loads) into the new-temp slot [esp+0x10] before zeroing them - non-volatile
+// dead stores VC6 normally drops (the last one sinks past the log-global
+// load). Tried a scalar / POD struct / non-POD class local, an address-taken
+// local, `delete` through inline empty operator delete (+dtor): all dropped;
+// a volatile local keeps them but in strict order (32 vs 38 diff lines).
+class T4C56B0Log {
+public:
+    virtual void Del(int flags);
+    T4C56B0Log();                                   // 0x440A90
+    void Open_440D40(char* name, int a2);
+    char pad_04[0xcec - 4];
+};
+struct T4C56B0Blk { int v[0x131]; };
+class N_4C25B0 { public: N_4C25B0(void* map, C_vt6239A8* owner, void* src); char b[0xfb8]; };
+class N_4C9980 { public: N_4C9980(void* map, C_vt6239A8* owner, void* src); char b[0x22b90]; };
+class N_4CAE20 { public: N_4CAE20(void* map, C_vt6239A8* owner, void* src); char b[0x1778]; };
+class N_4C3A50 { public: N_4C3A50(void* map, C_vt6239A8* owner, RmsWorld6239A8* w, void* src, int a5); char b[0x1c4c]; };
+class N_4C02F0 { public: N_4C02F0(void* map, C_vt6239A8* owner, T4C56B0Blk data); char b[0x514]; };
+class N_4C3030 { public: N_4C3030(void* map, C_vt6239A8* owner, void* src); char b[0x1470]; };
+class T4C56B0VT {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08();
+    virtual void Slot_0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28();
+    virtual void Slot_2C();
+};
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+class C_vt6239A8_4C56B0 : public C_vt6239A8 {
+public:
+    char Gen_4C56B0();
+    void sub_4C6DE0(int a, char* s);
+    void sub_4C78B0(int* pp);
+};
+static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
+WIP_FUNC(0x4C56B0)
+char C_vt6239A8_4C56B0::Gen_4C56B0()
+{
+    if (!buf_38[0])
+        return 0;
+    world_140 = (RmsWorld6239A8*)g_6645c4->field_41c;
+    if (!world_140)
+        return 0;
+    if (Log_4C56B0())
+        Log_4C56B0()->Del(1);
+    Log_4C56B0() = new T4C56B0Log();
+    Log_4C56B0()->Open_440D40("aoe_rmap", 0);
+    sub_4378C0_2(g_73fe44, "Initiating random map Script generation.");
+    SetMap_4BF610(*(void**)((char*)world_140 + 0x34));
+    Clear_4BF590();
+    InitGrid_4BF4B0();
+    ((T4C56B0VT*)this)->Slot_2C();
+    ((T4C56B0VT*)this)->Slot_0C();
+    sub_4C6DE0(field_13c, buf_38);
+    M_4C5AF0();
+    unsigned char& b_28851 = ((unsigned char*)this)[0x28851];
+    if (b_2884e)
+        b_2884f = 1;
+    if (b_28851) {
+        b_2884f = 1;
+        b_2884e = 1;
+    }
+    if (b_2884c)
+        field_144 = (int)new N_4C25B0(map, this, elev_15c);
+    if (b_2884d)
+        field_148 = (int)new N_4C9980(map, this, area_10dc);
+    if (b_2884e)
+        field_14c = (int)new N_4CAE20(map, this, terr_23c34);
+    if (b_2884f)
+        field_150 = (int)new N_4C3A50(map, this, world_140, pad_25370, 1);
+    if (b_28850)
+        field_154 = (int)new N_4C02F0(map, this, *(T4C56B0Blk*)&field_26f50);
+    if (b_28851)
+        field_158 = (int)new N_4C3030(map, this, land_27414);
+    Run_4BF310();
+    field_144 = 0;
+    field_148 = 0;
+    field_14c = 0;
+    field_150 = 0;
+    field_154 = 0;
+    field_158 = 0;
+    if (Log_4C56B0())
+        Log_4C56B0()->Del(1);
+    Log_4C56B0() = 0;
+    if (field_28854)
+        sub_4C78B0(&field_28854);
+    return 1;
+}
+
 // 0x4C5A50 — zero the six large parser-state blocks (0x15C/0x10DC/0x23C34/
 // 0x25370/0x26F50/0x27414) through intrinsic memset (rep stosd), then set the
 // +0x26F50 pair/list defaults {3,9,5,0x24,2,2,9}.
@@ -441,6 +539,105 @@ void C_vt6239A8::M_4C5AF0()
             break;
         }
     }
+}
+
+// 0x4C6240 — vtable slot +0x08: place the player lands round the map edge.
+// The usable rectangle is the map less each player land's border/clumping
+// margin; the lands of the 8 teams (in a random team order) get equally
+// spaced positions on a ring of 6/10 of that rectangle, starting at a random
+// offset, and each position is mapped to the top, right, bottom or left side.
+class T4C6240 : public C_vt6239A8 {
+public:
+    char PlaceLands_4C6240();
+};
+// WIP: 39 diff lines. (1) The random start: original `mov eax,[half]; add
+// eax,eax; ...; imul ecx,eax`; `2 * half`/`half * 2`/`half + half`/inline
+// Rand(range) all fold to `imul [half]; shl 1`; `half << 1` keeps the add but
+// schedules it late (`lea edx,[eax+eax]`). (2) eax/ecx rotation from there
+// on (&order[k] pointer, the last loop's pointer setup and latch).
+WIP_FUNC(0x4C6240)
+char T4C6240::PlaceLands_4C6240()
+{
+    int order[8];
+    char used[100];
+    int ring[99];
+    int i;
+    int k;
+    int minX = width;
+    int minY = height;
+    int players = 0;
+    int left = 0;
+    int top = 0;
+    for (i = 0; i < land_count_28830; i++) {
+        if (pos_2691c[i].f0c > 0) {
+            players++;
+            int c = land_27414[i].right_28 - land_27414[i].left_20 - 2 * land_27414[i].f10;
+            if (c < minX)
+                minX = c;
+            c = land_27414[i].bottom_2c - land_27414[i].top_24 - 2 * land_27414[i].f10;
+            if (c < minY)
+                minY = c;
+            if (land_27414[i].f10 + land_27414[i].left_20 > left)
+                left = land_27414[i].f10 + land_27414[i].left_20;
+            if (land_27414[i].f10 + land_27414[i].top_24 > top)
+                top = land_27414[i].f10 + land_27414[i].top_24;
+        }
+    }
+    if (players < 1)
+        players = 1;
+    int w = minX * 6 / 10;
+    int h = minY * 6 / 10;
+    int margin = minX * 2 / 10;
+    int half = w + h;
+    int step = 2 * half / players;
+    int third = half + w;
+    for (i = 0; i < 8; i++) {
+        char ok;
+        do {
+            ok = 1;
+            order[i] = rand_5FCA45() * 8 / 0x7fff + 1;
+            if (order[i] == 9)
+                order[i] = 8;
+            for (k = 0; k < i; k++)
+                if (order[k] == order[i])
+                    ok = 0;
+        } while (!ok);
+    }
+    for (i = 0; i < land_count_28830; i++)
+        used[i] = 0;
+    int pos = rand_5FCA45() * (half << 1) / 0x7fff;
+    int n = land_count_28830;
+    for (k = 0; k < 8; k++) {
+        int team = order[k];
+        for (i = 0; i < n; i++) {
+            if (!used[i] && pos_2691c[i].f0c > 0 && pos_2691c[i].f0c == team) {
+                ring[i] = pos;
+                pos += step;
+                used[i] = 1;
+                if (pos >= 2 * half)
+                    pos -= 2 * half;
+            }
+        }
+    }
+    for (i = 0; i < land_count_28830; i++) {
+        if (pos_2691c[i].f0c > 0) {
+            int p = ring[i];
+            if (p < w) {
+                land_27414[i].x_08 = p + margin + left;
+                land_27414[i].y_0c = margin / 2 + top;
+            } else if (p < half) {
+                land_27414[i].x_08 = margin / 2 + w + left;
+                land_27414[i].y_0c = p - w + margin + top;
+            } else if (p < third) {
+                land_27414[i].x_08 = half - p + margin + w + left;
+                land_27414[i].y_0c = margin / 2 + h + top;
+            } else {
+                land_27414[i].x_08 = margin / 2 + left;
+                land_27414[i].y_0c = third - p + margin + h + top;
+            }
+        }
+    }
+    return 1;
 }
 
 // 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
@@ -1446,36 +1643,30 @@ char C_vt6239A8::Cmd14_4C82E0(S4C82Arg* c)
 #endif // MATCHED_NATIVE
 
 // 0x4C8A60 — fill the 52-byte record +0x27414 and the +0x26924/+0x26928 pair
-// for index a1. WIP: the +0x2742C byte store and the first index lea are
-// hoisted above the +0x27440/+0x27430 stores (original puts them after), and
-// the f18 reload then lands in edx instead of ebx; permute found no variant.
-WIP_FUNC(0x4C8A60)
+// for index a1 (typed land/pos fields; the earlier char* casts let VC6 hoist
+// the byte store).
+MATCH_FUNC(0x4C8A60)
 void C_vt6239A8::M_4C8A60(int a1, int a2)
 {
-    char* blk = (char*)this + a1 * 16;
-    *(int*)(blk + 0x26928) = a2;
+    pos_2691c[a1].f0c = a2;
     if (a2 > 0)
-        *(int*)(blk + 0x26924) = 1;
+        pos_2691c[a1].f08 = 1;
     else
-        *(int*)(blk + 0x26924) = 0;
-    *(int*)((char*)this + 0x26f4c) = a1 + 1;
-    char* rec = (char*)this + a1 * 52;
-    *(int*)(rec + 0x27434) = 0;
-    *(int*)(rec + 0x27438) = 0;
-    *(int*)(rec + 0x2743c) = *(int*)((char*)this + 0x14);
-    *(int*)(rec + 0x27440) = *(int*)((char*)this + 0x18);
-    *(int*)(rec + 0x27430) = 8;
-    *(char*)(rec + 0x2742c) = (char)a2;
-    int j = a1 + a1 * 2 + 0x243f;
-    *(int*)(rec + 0x27428) = 0;
-    int k = a1 + j * 4 + 0xc15;
-    *(char*)((char*)this + k * 4) = 0x14;
-    *(int*)(rec + 0x27424) = 3;
-    int v = -1;
-    *(int*)(rec + 0x2741c) = v;
-    *(int*)(rec + 0x27420) = v;
-    *(int*)(rec + 0x27414) = *(int*)((char*)this + 0x18) * *(int*)((char*)this + 0x14);
-    *(int*)((char*)this + a1 * 4 + 0x2f2c0) = v;
+        pos_2691c[a1].f08 = 0;
+    field_26f4c = a1 + 1;
+    land_27414[a1].left_20 = 0;
+    land_27414[a1].top_24 = 0;
+    land_27414[a1].right_28 = width;
+    land_27414[a1].bottom_2c = height;
+    land_27414[a1].f1c = 8;
+    land_27414[a1].b18 = (unsigned char)a2;
+    land_27414[a1].f14 = 0;
+    land_27414[a1].b30 = 0x14;
+    land_27414[a1].f10 = 3;
+    land_27414[a1].x_08 = -1;
+    land_27414[a1].y_0c = -1;
+    land_27414[a1].area_00 = height * width;
+    arr_2f2c0[a1] = -1;
 }
 
 // 0x4C8B20 — row-table record fill/update. On the first call (state +0x28864

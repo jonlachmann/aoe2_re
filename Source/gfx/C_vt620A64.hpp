@@ -245,7 +245,7 @@ public:
     void M_48A010(int a);
     void RandTimer_472820();
     void Nearest_472840();
-    void Add_46BCE0(int id, int a);
+    int Add_46BCE0(int id, int a);
     int SetRadii_4885E0(float a, float b);
     void SetPeriod_488640(float v);
     void M_488710();

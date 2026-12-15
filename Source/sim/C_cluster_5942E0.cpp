@@ -291,6 +291,119 @@ int C_cluster_5942E0::Layout_594060()
     return 1;
 }
 
+struct T5940C0Civ {
+    char pad_00[0x18];
+    short count_18;               // +0x18
+    char pad_1a[2];
+    int* avail_1c;                // +0x1C
+};
+struct T5940C0World {
+    char pad_00[0x54];
+    T5940C0Civ** civs_54;         // +0x54
+};
+struct T5940C0App {
+    char pad_00[0x41c];
+    T5940C0World* world_41c;      // +0x41C
+};
+extern T5940C0App* g_6645c4_5940C0;
+struct T5940C0Proto {
+    char pad_00[0x5a];
+    unsigned char b_5a;           // +0x5A
+};
+class T5940C0Tech {
+public:
+    void* table_00;
+    short count_04;               // +0x04
+    short M_5903AB(short idx);
+};
+struct T5940C0Player {
+    char pad_00[0x74];
+    T5940C0Proto** masters_74;    // +0x74
+    char pad_78[0x155 - 0x78];
+    unsigned char civ_155;        // +0x155
+    char pad_156[0x102c - 0x156];
+    T5940C0Tech* tech_102c;       // +0x102C
+};
+class Cv_5940C0 : public C_cluster_5942E0 {
+public:
+    int Apply_5940C0(T5940C0Player* p);
+};
+
+// 0x5940C0 — seed the tree states from player p: 0x88 rows (units) by civ
+// availability and the master +0x5A flag, 0x7C rows (buildings) and 0x84 rows
+// (techs) by the tech-tree status 0x5903AB (2 -> 4, 3 -> 5); then 0x5942E0.
+// WIP (544 vs 540): loop 1 keeps p in edi and spills i (original keeps p in
+// its arg slot, i in ebp, row offset in edi); the original re-reads r->+0x14
+// as a word for the 0x5903AB arg (ours reuses cx) and copies id with
+// mov dx,ax in loop 3. Tried: inline civ getter, per-loop counters, no row
+// pointer, permute.py --climb 6 (no gain). The header's void M_5940C0 decl is
+// left alone (it returns 1, or 0 for a null player).
+WIP_FUNC(0x5940C0)
+int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
+{
+    int i;
+    if (!p)
+        return 0;
+    for (i = 0; i < count_8; i++) {
+        S5953D0Rec* r = &arr_c[i];
+        int id = r->field_0;
+        if (id >= 0) {
+            T5940C0Civ* civ = g_6645c4_5940C0->world_41c->civs_54[p->civ_155];
+            if (id < civ->count_18 && civ->avail_1c[id]) {
+                if (id == 0x6d) {
+                    r->f8 = 5;
+                } else if (p->masters_74[id] && p->masters_74[id]->b_5a == 1) {
+                    switch (r->f8) {
+                    case 2: r->f8 = 5; break;
+                    case 3: r->f8 = 3; break;
+                    default: r->f8 = 5; break;
+                    }
+                } else {
+                    switch (r->f8) {
+                    case 2: r->f8 = 2; break;
+                    case 3: r->f8 = 3; break;
+                    default: r->f8 = 2; break;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < count_10; i++) {
+        S595420* r = &arr_14[i];
+        int id = r->field_0;
+        if (id >= 0) {
+            T5940C0Civ* civ = g_6645c4_5940C0->world_41c->civs_54[p->civ_155];
+            if (id < civ->count_18 && civ->avail_1c[id]) {
+                if (r->f14 >= 0) {
+                    short s = p->tech_102c->M_5903AB((short)r->f14);
+                    if (s == 2)
+                        r->f8 = 4;
+                    else if (s == 3)
+                        r->f8 = 5;
+                } else if (p->masters_74[id] && p->masters_74[id]->b_5a == 1 && r->f8 == 2) {
+                    S5953D0Rec* q = Find_5953D0(r->f10);
+                    if (q && q->f8 == 5)
+                        r->f8 = 5;
+                }
+            }
+        }
+    }
+    T5940C0Tech* t = p->tech_102c;
+    for (i = 0; i < count_18; i++) {
+        S595470Rec* r = &arr_1c[i];
+        int id = r->field_0;
+        if (id >= 0 && id < t->count_04) {
+            short s = t->M_5903AB((short)id);
+            if (s == 2)
+                r->f4 = 4;
+            else if (s == 3)
+                r->f4 = 5;
+        }
+    }
+    Update_5942E0();
+    return 1;
+}
+
 // 0x5945E0 — clear the per-row link/depth state of all four tables.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5945E0)

@@ -1,5 +1,105 @@
 #include "C_vt6299CC.hpp"
 
+// 0x56A880 — ctor (new computer player): the 0x61D5A8 base and the nine
+// member subsystems, parent/name wiring, then the +0x1658 unit-class lists
+// (0x566470) and the +0x1498 reset (0x40D690).
+#ifndef MATCHED_NATIVE
+extern int g_664554;
+class A56A880 {
+public:
+    void SetName_411540(int id, char* name);   // 0x411540
+    void SetLog_4115A0(int on);                // 0x4115A0
+};
+class B56A880 {
+public:
+    B56A880(int a1, int id, void* player);     // 0x4108D0
+    ~B56A880();                                // 0x410B20
+    void* vtbl_00;
+    char pad_04[0x104 - 4];
+};
+struct M104_56A880 { M104_56A880(int a1, int id); ~M104_56A880(); void SetParent_54FE60(void* p); char pad[0x1030 - 0x104]; };
+struct M1030_56A880 { M1030_56A880(int a1, int id); ~M1030_56A880(); void SetParent_550990(void* p); char pad[0x1348 - 0x1030]; };
+struct M1348_56A880 { M1348_56A880(int a1, int id); ~M1348_56A880(); void SetParent_40CBC0(void* p); char pad[0x1498 - 0x1348]; };
+struct M1498_56A880 { M1498_56A880(int a1, int id); ~M1498_56A880(); void SetParent_40CBC0(void* p); void Reset_40D690(int a); char pad[0x1658 - 0x1498]; };
+struct M1658_56A880 { M1658_56A880(int a1, int id); ~M1658_56A880(); void SetParent_55D910(void* p); void Append_566470(int k, int v); char pad[0x3720 - 0x1658]; };
+struct M3720_56A880 { M3720_56A880(int a1, int id, int a3, int a4, int a5, int a6); ~M3720_56A880(); void SetParent_40CBC0(void* p); char pad[0x3818 - 0x3720]; };
+struct M3818_56A880 { M3818_56A880(int a1, int id); ~M3818_56A880(); void SetParent_56EEF0(void* p, int a); char pad[0x40e4 - 0x3818]; };
+struct M40E4_56A880 { M40E4_56A880(int a1, int id); ~M40E4_56A880(); void SetParent_573F50(void* p); char pad[0x5184 - 0x40e4]; };
+struct M5184_56A880 { M5184_56A880(int a1, int id); ~M5184_56A880(); void SetParent_40CBC0(void* p); char pad[0x5278 - 0x5184]; };
+class C_vt6299CC_56A880 : public B56A880 {
+public:
+    M104_56A880 m104;
+    M1030_56A880 m1030;
+    M1348_56A880 m1348;
+    M1498_56A880 m1498;
+    M1658_56A880 m1658;
+    M3720_56A880 m3720;
+    M3818_56A880 m3818;
+    M40E4_56A880 m40e4;
+    M5184_56A880 m5184;
+    void* player_5278;
+    int f527c;
+    int f5280;
+    int id_5284;
+    int f5288, f528c, f5290, f5294, f5298, f529c, f52a0, f52a4, f52a8, f52ac;
+    int f52b0[9];
+    int f52d4[10];
+    C_vt6299CC_56A880(int a1, int id, char* name, void* player, int a5, int a6, int a7);
+};
+#include <string.h>
+#pragma intrinsic(memset)
+MATCH_FUNC(0x56A880)
+C_vt6299CC_56A880::C_vt6299CC_56A880(int a1, int id, char* name, void* player, int a5, int a6, int a7)
+    : B56A880(a1, id, player), m104(a1, id), m1030(a1, id), m1348(a1, id), m1498(a1, id),
+      m1658(a1, id), m3720(a1, id, 4, 0x1f4, 0, 0x3e8), m3818(a1, id), m40e4(a1, id), m5184(a1, id),
+      player_5278(player), f527c(1), f5280(1), id_5284(id), f5288(0), f528c(0), f5290(0), f5294(0),
+      f5298(0), f529c(0), f52a0(0), f52a4(0), f52a8(0), f52ac(0)
+{
+    vtbl_00 = (void*)0x6299cc;
+    ((A56A880*)this)->SetName_411540(id, name);
+    int i;
+    for (i = 0; i < 10; i++)
+        f52d4[i] = -1;
+    if (g_664554)
+        ((A56A880*)this)->SetLog_4115A0(1);
+    else
+        ((A56A880*)this)->SetLog_4115A0(0);
+    m104.SetParent_54FE60(this);
+    m1030.SetParent_550990(this);
+    m1348.SetParent_40CBC0(this);
+    m1498.SetParent_40CBC0(this);
+    m1658.SetParent_55D910(this);
+    m3720.SetParent_40CBC0(this);
+    m3818.SetParent_56EEF0(this, 0);
+    m40e4.SetParent_573F50(this);
+    m5184.SetParent_40CBC0(this);
+    ((A56A880*)&m104)->SetName_411540(id, name);
+    ((A56A880*)&m1030)->SetName_411540(id, name);
+    ((A56A880*)&m1348)->SetName_411540(id, name);
+    ((A56A880*)&m1498)->SetName_411540(id, name);
+    ((A56A880*)&m1658)->SetName_411540(id, name);
+    ((A56A880*)&m3720)->SetName_411540(id, name);
+    ((A56A880*)&m3818)->SetName_411540(id, name);
+    ((A56A880*)&m40e4)->SetName_411540(id, name);
+    ((A56A880*)&m5184)->SetName_411540(id, name);
+    m1658.Append_566470(0, 0x3b);
+    m1658.Append_566470(0, 0x30);
+    m1658.Append_566470(0, 0x41);
+    m1658.Append_566470(0, 0x35);
+    m1658.Append_566470(0, 0x32);
+    m1658.Append_566470(1, 0x11c);
+    for (i = 0x15c; i <= 0x15f; i++)
+        m1658.Append_566470(1, i);
+    for (i = 0x18f; i <= 0x19e; i++)
+        m1658.Append_566470(1, i);
+    m1658.Append_566470(2, 0x66);
+    m1658.Append_566470(3, 0x42);
+    m1498.Reset_40D690(0);
+    memset(f52b0, 0, sizeof(f52b0));
+}
+#pragma function(memset)
+#endif
+
 MATCH_FUNC(0x56ABB0)
 void C_vt6299CC::Wrap_56ABB0(int arg)
 {

@@ -230,6 +230,271 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
 }
 #endif
 
+// 0x45D280 — re-init (slot): clear the fields, base init 0x41A1D0, kind 0x19,
+// then take over target t as the 0x45CEA0 constructor does, binding the
+// visibility cell after the colours; finish with slot +0x2F0 (0x45D880).
+class V45D280Vt {
+public:
+    virtual void s000();
+    virtual void s001();
+    virtual void s002();
+    virtual void s003();
+    virtual void s004();
+    virtual void s005();
+    virtual void s006();
+    virtual void s007();
+    virtual void s008();
+    virtual void s009();
+    virtual void s010();
+    virtual void s011();
+    virtual void s012();
+    virtual void s013();
+    virtual void s014();
+    virtual void s015();
+    virtual void s016();
+    virtual void s017();
+    virtual void s018();
+    virtual void s019();
+    virtual void s020();
+    virtual void s021();
+    virtual void s022();
+    virtual void s023();
+    virtual void s024();
+    virtual void s025();
+    virtual void s026();
+    virtual void s027();
+    virtual void s028();
+    virtual void s029();
+    virtual void s030();
+    virtual void s031();
+    virtual void s032();
+    virtual void s033();
+    virtual void s034();
+    virtual void s035();
+    virtual void s036();
+    virtual void s037();
+    virtual void s038();
+    virtual void s039();
+    virtual void s040();
+    virtual void s041();
+    virtual void s042();
+    virtual void s043();
+    virtual void s044();
+    virtual void s045();
+    virtual void s046();
+    virtual void s047();
+    virtual void s048();
+    virtual void s049();
+    virtual void s050();
+    virtual void s051();
+    virtual void s052();
+    virtual void s053();
+    virtual void s054();
+    virtual void s055();
+    virtual void s056();
+    virtual void s057();
+    virtual void s058();
+    virtual void s059();
+    virtual void s060();
+    virtual void s061();
+    virtual void s062();
+    virtual void s063();
+    virtual void s064();
+    virtual void s065();
+    virtual void s066();
+    virtual void s067();
+    virtual void s068();
+    virtual void s069();
+    virtual void s070();
+    virtual void s071();
+    virtual void s072();
+    virtual void s073();
+    virtual void s074();
+    virtual void s075();
+    virtual void s076();
+    virtual void s077();
+    virtual void s078();
+    virtual void s079();
+    virtual void s080();
+    virtual void s081();
+    virtual void s082();
+    virtual void s083();
+    virtual void s084();
+    virtual void s085();
+    virtual void s086();
+    virtual void s087();
+    virtual void s088();
+    virtual void s089();
+    virtual void s090();
+    virtual void s091();
+    virtual void s092();
+    virtual void s093();
+    virtual void s094();
+    virtual void s095();
+    virtual void s096();
+    virtual void s097();
+    virtual void s098();
+    virtual void s099();
+    virtual void s100();
+    virtual void s101();
+    virtual void s102();
+    virtual void s103();
+    virtual void s104();
+    virtual void s105();
+    virtual void s106();
+    virtual void s107();
+    virtual void s108();
+    virtual void s109();
+    virtual void s110();
+    virtual void s111();
+    virtual void s112();
+    virtual void s113();
+    virtual void s114();
+    virtual void s115();
+    virtual void s116();
+    virtual void s117();
+    virtual void s118();
+    virtual void s119();
+    virtual void s120();
+    virtual void s121();
+    virtual void s122();
+    virtual void s123();
+    virtual void s124();
+    virtual void s125();
+    virtual void s126();
+    virtual void s127();
+    virtual void s128();
+    virtual void s129();
+    virtual void s130();
+    virtual void s131();
+    virtual void s132();
+    virtual void s133();
+    virtual void s134();
+    virtual void s135();
+    virtual void s136();
+    virtual void s137();
+    virtual void s138();
+    virtual void s139();
+    virtual void s140();
+    virtual void s141();
+    virtual void s142();
+    virtual void s143();
+    virtual void s144();
+    virtual void s145();
+    virtual void s146();
+    virtual void s147();
+    virtual void s148();
+    virtual void s149();
+    virtual void s150();
+    virtual void s151();
+    virtual void s152();
+    virtual void s153();
+    virtual void s154();
+    virtual void s155();
+    virtual void s156();
+    virtual void s157();
+    virtual void s158();
+    virtual void s159();
+    virtual void s160();
+    virtual void s161();
+    virtual void s162();
+    virtual void s163();
+    virtual void s164();
+    virtual void s165();
+    virtual void s166();
+    virtual void s167();
+    virtual void s168();
+    virtual void s169();
+    virtual void s170();
+    virtual void s171();
+    virtual void s172();
+    virtual void s173();
+    virtual void s174();
+    virtual void s175();
+    virtual void s176();
+    virtual void s177();
+    virtual void s178();
+    virtual void s179();
+    virtual void s180();
+    virtual void s181();
+    virtual void s182();
+    virtual void s183();
+    virtual void s184();
+    virtual void s185();
+    virtual void s186();
+    virtual void s187();
+    virtual void Meet_2F0();      // +0x2F0 (0x45D880)
+};
+class V45D280 : public C_vt6205D0 {
+public:
+    void Init_41A1D0(int a1, int a2, float x, float y, int a5);
+    void Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t);
+};
+MATCH_FUNC(0x45D280)
+void V45D280::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
+{
+    target_a8 = 0;
+    civ_ac = 0;
+    type_b0 = 0;
+    owner_b4 = 0;
+    vis_b8 = 0;
+    seen_bc = 0;
+    mask_c0 = 0;
+    b_c4 = 0;
+    color_c5 = 0;
+    group_c8 = -1;
+    radius_c6 = 0;
+    hidden_c7 = 0;
+    Init_41A1D0(a1, a2, x, y, a5);
+    kind_4e = 0x19;
+    target_a8 = t;
+    if (t) {
+        type_b0 = t->type_08;
+        owner_b4 = t->owner_0c->id_9c;
+        group_c8 = t->id_04;
+        sprite_10 = t->sprite_10;
+        char master = 0;
+        if (t->type_08->kind_04 == 0x50 && t->type_08->id_16 != 0x27 && t->type_08->master_1f8 > -1) {
+            sprite_10 = t->owner_0c->masters_74[t->type_08->master_1f8]->sprite_18;
+            master = 1;
+        }
+        unsigned char saved = g_7407cc;
+        g_7407cc = 1;
+        if (target_a8->sprite_18 != 0 && master == 0)
+            sprite_18->Set_41A740(target_a8->sprite_18->Take_41A6F0());
+        else {
+            sprite_18->M_41A690();
+            if (sprite_10 != 0)
+                sprite_18->M_41A760(sprite_10, 0, 0, 0, 0);
+        }
+        g_7407cc = saved;
+        color_35 = target_a8->color_35;
+        SetColor_52ADE0(target_a8->M_52AE00());
+        T6205D0Target* tg = target_a8;
+        civ_ac = tg->owner_0c->civ_158;
+        b_c4 = tg->type_08->b_96;
+        if (b_c4 == 3)
+            color_c5 = tg->type_08->b_98;
+        else
+            color_c5 = tg->owner_0c->civ_158->color_1c;
+        vis_b8 = &g_77227C[(int)y][(int)x];
+        seen_bc = 0;
+        mask_c0 = 0;
+        if (type_b0->kind_04 >= 0x32)
+            radius_c6 = tg->b_160;
+        if (tg->state_48 >= 7) {
+            target_a8 = 0;
+            group_c8 = -1;
+        }
+    } else {
+        group_c8 = -1;
+        type_b0 = 0;
+        owner_b4 = 0;
+        Remove_70();
+    }
+    ((V45D280Vt*)this)->Meet_2F0();
+}
+
 // 0x45D7A0 — save: base save 0x41A3B0, the target id (or -1 - owner when
 // gone), colour bytes, type id, owner, (7.06+) mask and the radius.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);

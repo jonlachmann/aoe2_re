@@ -877,6 +877,117 @@ C_TribeTechHelpScreen* C_TribeTechHelpScreen::D_451180(int flags)
     return this;
 }
 
+// 0x4511A0 — destructor body: hand the view position (+0xE10/+0xE14, when
+// both >= 0) back to the player, free the column/row tables, the tech data,
+// the close-button area, both node lists and the four shapes, drop every
+// child panel (0x4A2120), then the screen base dtor 0x4B9B50.
+#ifndef MATCHED_NATIVE
+class TScrBase_4511A0 {           // local view: screen base (dtor 0x4B9B50) with its vptr
+public:
+    virtual void vslot_00();
+    ~TScrBase_4511A0();
+    char pad_04[0x7f8 - 4];
+};
+// The view's virtual makes the compiler store the vptr at entry, before the
+// EH state store (an explicit store was scheduled after it).
+class C_TribeTechHelpScreen_4511A0 : public TScrBase_4511A0 {   // local view kept: EH dtor over the real base
+public:
+    virtual void vslot_00();
+    ~C_TribeTechHelpScreen_4511A0();
+    char pad_7f8[0x1d98 - 0x7f8];
+};
+MATCH_FUNC(0x4511A0)
+C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
+{
+    C_TribeTechHelpScreen* s = (C_TribeTechHelpScreen*)this;
+    if (s->player_814) {
+        float vx = s->fe10;
+        if (vx >= g_61c584) {
+            float vy = s->fe14;
+            if (vy >= g_61c584)
+                ((SGPlayer*)s->player_814)->SetPos_4ACA30(vx, vy, 0);
+        }
+    }
+    if (s->cols_7fc) {
+        sub_5F90B0(s->cols_7fc);
+        s->cols_7fc = 0;
+    }
+    if (s->rows_804) {
+        sub_5F90B0(s->rows_804);
+        s->rows_804 = 0;
+    }
+    if (s->tech_80c) {
+        C_cluster_5942E0* t = s->tech_80c;
+        t->Free_592960();
+        sub_5F90B0(t);
+        s->tech_80c = 0;
+    }
+    if (s->area_82c) {
+        TDrawArea* a = s->area_82c;
+        a->Destroy_45FA20();
+        sub_5F90B0(a);
+        s->area_82c = 0;
+    }
+    TTechNodeA* na = s->headA_81c;
+    while (na) {
+        TTechNodeA* n = na;
+        na = na->next;
+        sub_5F90B0(n);
+    }
+    s->headA_81c = 0;
+    TTechNodeB* nb = s->headB_824;
+    while (nb) {
+        TTechNodeB* n = nb;
+        nb = nb->next;
+        sub_5F90B0(n);
+    }
+    s->headB_824 = 0;
+    if (s->shp_1c58) {
+        T51E7F0Entry* e = s->shp_1c58;
+        e->M_51EAE0();
+        sub_5F90B0(e);
+        s->shp_1c58 = 0;
+    }
+    if (s->shp_1c5c) {
+        T51E7F0Entry* e = s->shp_1c5c;
+        e->M_51EAE0();
+        sub_5F90B0(e);
+        s->shp_1c5c = 0;
+    }
+    if (s->shp_1c60) {
+        T51E7F0Entry* e = s->shp_1c60;
+        e->M_51EAE0();
+        sub_5F90B0(e);
+        s->shp_1c60 = 0;
+    }
+    if (s->shp_1c64) {
+        T51E7F0Entry* e = s->shp_1c64;
+        e->M_51EAE0();
+        sub_5F90B0(e);
+        s->shp_1c64 = 0;
+    }
+    C_vt61DF78* d = (C_vt61DF78*)this;
+    d->Destroy_4A2120(&s->btn_1c6c);
+    d->Destroy_4A2120(&s->btn_1c70);
+    d->Destroy_4A2120(&s->btn_1c74);
+    d->Destroy_4A2120(&s->text_1c78);
+    d->Destroy_4A2120(&s->txt_1cd0);
+    d->Destroy_4A2120(&s->civs_1cd4);
+    d->Destroy_4A2120(&s->popup_1c7c);
+    int i;
+    for (i = 0; i < 5; i++)
+        for (int j = 0; j < 2; j++) {
+            d->Destroy_4A2120(&s->txt_1c80[i][j]);
+            d->Destroy_4A2120(&s->txt_1ca8[i][j]);
+        }
+    for (i = 0; i < 4; i++)
+        d->Destroy_4A2120(&s->txt_1cd8[i]);
+    for (i = 0; i < 2; i++)
+        d->Destroy_4A2120(&s->txt_1ce8[i]);
+    s->f808 = 0;
+}
+#endif
+
 // 0x451860 — mouse press: over a tree item (0x4598F0) arm the hover popup
 // for it, show the popup panel and redraw; then the panel_ez handler.
 MATCH_FUNC(0x451860)
@@ -2044,17 +2155,19 @@ int C_TribeTechHelpScreen::M_456310(TTechReqList* list)
 
 // 0x456360 — boxes a tech needs: its column span (0x594E10) over the per-box
 // width (0x5532F0), rounded up, at least 1; 0 when the record is missing.
-// WIP: register roles only (orig this in edi, width in esi; ours swapped);
-// permute.py no gain.
-WIP_FUNC(0x456360)
+// A tech-data local for the first lookup gives `this` the priority over the
+// width (esi/edi roles).
+MATCH_FUNC(0x456360)
 int C_TribeTechHelpScreen::M_456360(int id)
 {
     int per = C_cluster_456360::Get_5532F0();
-    S5953D0Rec* rec = tech_80c->Find_5953D0(id);
+    C_cluster_5942E0* t = tech_80c;
+    S5953D0Rec* rec = t->Find_5953D0(id);
     if (rec == 0)
         return 0;
     int n = tech_80c->M_594E10(rec);
-    int q = n % per > 0 ? n / per + 1 : n / per;
+    int d = n / per;
+    int q = n % per > 0 ? d + 1 : d;
     if (q <= 0)
         q = 1;
     return q;
@@ -2757,6 +2870,69 @@ void C_TribeTechHelpScreen::Draw_457760()
 }
 #endif
 
+// 0x457EC0 — TribeTechHelpScreen::draw_background_art: without
+// "techback.slp" fill one colour band per age (colour_1cf0[24..27], else
+// [23]; the last band runs to the view bottom), else tile techback frame
+// +0xE68 across the tree width; then the "techages.slp" header frames (the
+// player's age, 4 when none).
+// WIP: ~13 diff lines, band-loop scheduling only: the original loads +0xDC0,
+// +0xDB8, +0xDC4, feec[i], then feec[i+1] (right = db8 + dc0 in ebp); ours
+// loads feec[i+1] first. Explicit `case 0` keeps the 0-based jump table.
+// permute.py 22 -> 20 (bot before top, applied).
+WIP_FUNC(0x457EC0)
+void C_TribeTechHelpScreen::M_457EC0()
+{
+    if (!field_20->Lock_45FD90("TribeTechHelpScreen::draw_background_art", 1))
+        return;
+    int i;
+    if (shp_1c5c == 0) {
+        for (i = 0; i < tech_80c->count_0; i++) {
+            int right = fdc0 + fdb8;
+            int bot = feec[i + 1] + fdc4 + fee8;
+            int top = feec[i] + fdc4 + fee8;
+            if (i == tech_80c->count_0 - 1)
+                bot = fdbc + fdc4;
+            unsigned char c;
+            switch (i) {
+            case 1:
+                c = (unsigned char)color_1cf0[24];
+                break;
+            case 2:
+                c = (unsigned char)color_1cf0[25];
+                break;
+            case 3:
+                c = (unsigned char)color_1cf0[26];
+                break;
+            case 4:
+                c = (unsigned char)color_1cf0[27];
+                break;
+            case 0:
+                c = (unsigned char)color_1cf0[23];
+                break;
+            default:
+                c = (unsigned char)color_1cf0[23];
+                break;
+            }
+            field_20->FillRect_461490(fdc0, top, right, bot, c);
+        }
+    } else {
+        int n = fdd0 / fe6c + 1;
+        int x0 = fee4 + fdc0;
+        int y = fee8 + fdc4;
+        for (i = 0; i < n; i++)
+            shp_1c5c->Draw_51EFF0(field_20, fe6c * i + x0, y, fe68, 0);
+    }
+    if (shp_1c60) {
+        int age = f1c3c;
+        if (age < 0)
+            age = 4;
+        shp_1c60->Draw_51EFF0(field_20, fdc0 + fee4, fdc4 + fee8, fe70, 0);
+        shp_1c60->Draw_51EFF0(field_20, fe74 + fdc0 + fee4, fdc4 + fee8, fe70 + age + fe70 * 4 + 3, 0);
+        shp_1c60->Draw_51EFF0(field_20, fdd0 - fe78 + fdc0 + fee4, fdc4 + fee8, fe70 + age + fe70 * 4 + 3, 0);
+    }
+    field_20->Unlock_45FE10("TribeTechHelpScreen::draw_background_art");
+}
+
 // 0x458120 — TribeTechHelpScreen::draw_lines: the tree's connector lines in
 // colour color_1d64[11]: per row cell linked to another cell of its row, a
 // vertical stub; per run of columns with the same id_4, a stub down from the
@@ -2883,6 +3059,324 @@ void C_TribeTechHelpScreen::DrawLines_458120()
         }
     }
     field_20->Unlock_45FE10("TribeTechHelpScreen::draw_lines");
+}
+
+// 0x459090 — TribeTechHelpScreen::draw_node_pic: the cell's node frame
+// ("technode.slp": state 2..4 = available, +2 per colour step of +0x200;
+// state 3 adds the researched overlay frame 6) or, without the shape, a box
+// filled with the +0x200 colour; then the unit/building/button icon
+// (frame +0x10) at the icon offset (+0xE60, +0xE64).
+// WIP: same block layout; the +0x1FC switch needs separate case bodies for
+// its jump table. Register allocation differs from the start: the original
+// re-reads the first-tested +0x284 (ours keeps it in ebp) and spills the icon
+// offsets/bottom differently (see 0x459310).
+WIP_FUNC(0x459090)
+void C_TribeTechHelpScreen::M_459090(TTechCell cell)
+{
+    if (cell.f284 < 0 || cell.f280 < 0)
+        return;
+    int w;
+    int h;
+    if (cell.kind_204 == 1) {
+        w = fe4c;
+        h = fe48;
+    } else if (cell.kind_204 == 3) {
+        w = fe54;
+        h = fe50;
+    } else {
+        w = fe54;
+        h = fe50;
+    }
+    int ix = fe60;
+    int iy = fe64;
+    int x0 = fee4 + fdc0;
+    int x = x0 + cell.f280;
+    int y0 = fee8 + fdc4;
+    int y = cell.f284 + y0;
+    int r = x0 + w + cell.f280;
+    int b = y0 + h + cell.f284;
+    if (r < 0 || x >= field_14)
+        return;
+    T51E7F0Entry* pic;
+    if (cell.kind_204 == 1) {
+        if (cell.id_8 == 0x9b)
+            pic = shp_1c4c;
+        else if (cell.id_8 == 0xea)
+            pic = shp_1c4c;
+        else if (cell.id_8 == 0xeb)
+            pic = shp_1c4c;
+        else
+            pic = shp_1c54;
+    } else if (cell.kind_204 == 4)
+        pic = shp_1c4c;
+    else
+        pic = shp_1c50;
+    int sel;
+    switch (cell.f1fc) {
+    case 2:
+        sel = 1;
+        break;
+    case 3:
+        sel = 1;
+        break;
+    case 4:
+        sel = 1;
+        break;
+    case 5:
+        sel = 0;
+        break;
+    default:
+        sel = 0;
+        break;
+    }
+    int step = 0;
+    unsigned char c;
+    switch (cell.f200) {
+    case 2:
+        c = (unsigned char)color_1d64[5];
+        step = 1;
+        break;
+    case 3:
+        c = (unsigned char)color_1d64[6];
+        step = 1;
+        break;
+    case 4:
+        c = (unsigned char)color_1d64[7];
+        step = 2;
+        break;
+    case 5:
+        c = (unsigned char)color_1d64[8];
+        break;
+    case 6:
+        c = (unsigned char)color_1d64[9];
+        break;
+    default:
+        c = 0;
+        break;
+    }
+    if (shp_1c58) {
+        shp_1c58->Draw_51EFF0(field_20, x, y, sel + step * 2, 0);
+        if (pic && cell.f10 >= 0)
+            pic->Draw_51EFF0(field_20, ix + x, iy + y, cell.f10, 0);
+        if (cell.f1fc == 3)
+            shp_1c58->Draw_51EFF0(field_20, x, y, 6, 0);
+    } else {
+        field_20->FillRect_461490(x, y, r, b, c);
+        if (pic && cell.f10 >= 0)
+            pic->Draw_51EFF0(field_20, ix + x, iy + y, cell.f10, 0);
+    }
+}
+
+// 0x459310 — TribeTechHelpScreen::draw_node_text: the cell's two label lines
+// (white, set up by the caller) below the node box.
+// WIP: 24 diff lines: ours keeps the first-tested +0x284 in a register (ecx)
+// for y; the original re-reads it and loads +0xE64 before the clip test (as in
+// 0x459090). Tried x/right/y locals and orders, h before the test; permute.py
+// no gain.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+WIP_FUNC(0x459310)
+void C_TribeTechHelpScreen::M_459310(TTechCell cell)
+{
+    if (cell.f284 < 0 || cell.f280 < 0)
+        return;
+    int w;
+    if (cell.kind_204 == 1)
+        w = fe4c;
+    else if (cell.kind_204 == 3)
+        w = fe54;
+    else
+        w = fe54;
+    int x0 = fee4 + fdc0;
+    int y = fee8 + fdc4 + cell.f284;
+    int h = fe64;
+    int x = x0 + cell.f280;
+    if (x0 + w + cell.f280 < 0 || x >= field_14)
+        return;
+    h -= 2;
+    TextOutA(field_20->field_38, x + 2, y + h + 0x21, cell.line1_104, strlen(cell.line1_104));
+    TextOutA(field_20->field_38, x + 2, y + f1c44 + h + 0x21, cell.line2_17c, strlen(cell.line2_17c));
+}
+#endif
+
+// 0x459400 — mouse-edge scrolling (option +0x8C0 of the app's +0x24 config):
+// while this window is in front, this screen holds the mouse (or nobody does),
+// no arrow-key scroll runs and the close-program dialog is not up, a cursor
+// within +0x8C8 px of the left/right panel edge (no mouse button held)
+// scrolls by elapsed time (capped at 128) through 0x456A10; a scroll drops the
+// hover popup and re-lays the view (0x45A1D0). Returns the scrolling flag.
+// VC6 calls the two pure getters of `width - edge + x` in the other order
+// (check_calls KNOWN, like 0x44B500); forcing the order swaps cfg/IAT regs.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, int* rect);
+extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int key);
+struct T459400Cfg { char pad_00[0x8c0]; int on_8c0; char pad_8c4[4]; int edge_8c8; };
+MATCH_FUNC(0x459400)
+int C_TribeTechHelpScreen::M_459400()
+{
+    int moved = 0;
+    short dir = 0;
+    T451A60Point pt;
+    int rc[4];
+    if (GetForegroundWindow() != field_20->hwnd_4
+        || ((T459400Cfg*)g_6645c4->field_24)->on_8c0 == 0 || !field_78
+        || (g_66EA48.Get_48F970() && g_66EA48.Get_48F970() != (int)this)
+        || fde4
+        || (field_3c && ((S4A2060*)field_3c)->Get_4A2060()
+            && !strcmp((char*)((S4A2060*)field_3c)->Get_4A2060(), "CloseProgramDialog"))) {
+        fdf0 = 0;
+        return 0;
+    }
+    GetWindowRect(field_20->hwnd_4, rc);
+    GetCursorPos(&pt);
+    T459400Cfg* cfg = (T459400Cfg*)g_6645c4->field_24;
+    if (GetAsyncKeyState(1) < 0 || GetAsyncKeyState(2) < 0)
+        goto done;
+    if (pt.x < ((C_vt621F6C*)this)->M_47DA00() + cfg->edge_8c8)
+        dir = -1;
+    else if (pt.x > ((C_vt621F6C*)this)->M_5C07A0() - cfg->edge_8c8 + ((C_vt621F6C*)this)->M_47DA00())
+        dir = 1;
+    else
+        goto done;
+    {
+        unsigned long now = timeGetTime();
+        unsigned long el = now - fdec;
+        if (!fdf0 || el >= 0x1b) {
+            int step = (int)((float)el / fdfc * fdf8);
+            if (step > 0x80)
+                step = 0x80;
+            moved = 1;
+            if (!fdf0)
+                fdf0 = 1;
+            fe04 = 0;
+            fe00 = 0;
+            if (dir == -1) {
+                fe04 = M_456A10(step);
+                fe08 = 1;
+            } else if (dir == 1) {
+                fe04 = M_456A10(-step);
+                fe08 = 2;
+            }
+            fdec = now;
+        }
+    }
+    if (!dir)
+done:
+        fdf0 = 0;
+    if (moved && fe04 > 0) {
+        fe18 = 0;
+        fe40 = 0;
+        fe44 = 0;
+        fe28 = 0;
+        fe34 = 0;
+        fe38 = 0;
+        if (fe20 == 1) {
+            fddc = 0;
+            popup_1c7c->slot_05(0);
+            fe20 = 0;
+        } else {
+            fddc = 1;
+        }
+        M_45A1D0();
+        slot_08(1);
+    }
+    return fdf0;
+}
+#endif
+
+// 0x4596A0 — hit test: the marked column (cell view at +0x10) or row cell
+// whose box contains (x, y); 0 if none. VC6 reproduces the original's odd
+// row return (row offset IV + i * 0x405C, without the rows base) from this
+// plain source; callers only compare the result.
+// WIP: register roles: orig column-x hit in edi, the shared hit flag in ebx,
+// the row-y hit in memory; ours differ (shared flag tried; block-scoped hx/hy).
+WIP_FUNC(0x4596A0)
+int C_TribeTechHelpScreen::M_4596A0(int x, int y)
+{
+    int hit = 0;
+    int i;
+    for (i = 0; i < colCount_7f8; i++) {
+        if (cols_7fc[i].f2a0 == 1) {
+            int y0 = cols_7fc[i].f294 + fee8 + fdc4;
+            int y1 = fe48 + y0;
+            int x0 = cols_7fc[i].f290 + fee4 + fdc0;
+            int hx = 0;
+            if (x0 <= x && x <= x0 + fe4c)
+                hx = 1;
+            if (y0 <= y && y <= y1)
+                hit = 1;
+            if (hx == 1 && hit == 1)
+                return (int)&cols_7fc[i].f10;
+            hit = 0;
+        }
+    }
+    for (i = 0; i < rowCount_800; i++) {
+        for (int r = 0; r < 5; r++) {
+            for (int k = 0; k < 5; k++) {
+                int hy = 0;
+                if (rows_804[i].cell[r][k].kind_204 != 0) {
+                    int y0 = rows_804[i].cell[r][k].f284 + fee8 + fdc4;
+                    int y1 = y0 + fe50;
+                    int x0 = rows_804[i].cell[r][k].f280 + fee4 + fdc0;
+                    if (x0 <= x && x <= x0 + fe54)
+                        hit = 1;
+                    if (y0 <= y && y <= y1)
+                        hy = 1;
+                    if (hit == 1 && hy == 1)
+                        return (int)&rows_804[i].cell[r][k];
+                    hit = 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// 0x459C90 — find the item drawn for id: kind 4 (unit) / 3 (tech) search
+// the row cells (the last match wins), kind 1 the marked columns (cell
+// view at +0x10); 0 if none.
+// WIP: ~30 diff lines: the original splits ret (0 in ebp for the default and
+// empty-table exits, spilled to [esp+0x10] in the loops); ours never gives ret
+// a register (ralog: no live range). Tried int ret, per-case returns, an
+// `if (count <= 0) break;` guard (fixes the exit layout but makes 0 a
+// constant register).
+WIP_FUNC(0x459C90)
+int C_TribeTechHelpScreen::M_459C90(int id, int kind)
+{
+    TTechCell* ret = 0;
+    int i;
+    int r;
+    int k;
+    switch (kind) {
+    case 4:
+        if (rowCount_800 <= 0)
+            break;
+        for (i = 0; i < rowCount_800; i++)
+            for (r = 0; r < 5; r++)
+                for (k = 0; k < 5; k++)
+                    if (rows_804[i].cell[r][k].kind_204 == 4 && rows_804[i].cell[r][k].id_8 == id) {
+                        ret = &rows_804[i].cell[r][k];
+                        break;
+                    }
+        return (int)ret;
+    case 3:
+        if (rowCount_800 <= 0)
+            break;
+        for (i = 0; i < rowCount_800; i++)
+            for (r = 0; r < 5; r++)
+                for (k = 0; k < 5; k++)
+                    if (rows_804[i].cell[r][k].kind_204 == 3 && rows_804[i].cell[r][k].id_8 == id) {
+                        ret = &rows_804[i].cell[r][k];
+                        break;
+                    }
+        return (int)ret;
+    case 1:
+        for (i = 0; i < colCount_7f8; i++)
+            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id)
+                return (int)&cols_7fc[i].f10;
+        break;
+    }
+    return (int)ret;
 }
 
 // 0x45B540 — slot +0x64 (WM_USER): message 0x17D2 closes the screen back to

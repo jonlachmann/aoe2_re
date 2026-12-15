@@ -71,6 +71,198 @@ void S538660::Free_5387B0()
 #endif
 }
 
+// 0x5387F0 — save: marker, point count/+0x0C/capacity, marker, the points
+// (x and y from 10.57, x only before; one byte before 9.83), the site nodes
+// (count, then key/id/+0x0C/+0x10/+0x14 (a byte before 9.35)/time), the
+// counters and per-resource tables, marker.
+#ifndef MATCHED_NATIVE
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
+extern float g_6611fc;                                      // data file version
+extern char g_655f90;
+extern char g_655f91;
+extern char g_655f92;
+#endif
+class V5387F0 : public S538660 {
+public:
+    void Save_5387F0(int fd);
+};
+MATCH_FUNC(0x5387F0)
+void V5387F0::Save_5387F0(int fd)
+{
+#ifndef MATCHED_NATIVE
+    sub_4BEBD0(fd, &g_655f90, 1);
+    sub_4BEBD0(fd, &count_10, 4);
+    sub_4BEBD0(fd, &f0c, 4);
+    sub_4BEBD0(fd, &cap_14, 4);
+    sub_4BEBD0(fd, &g_655f91, 1);
+    int i;
+    if (g_6611fc >= 10.57f) {
+        for (i = 0; i < count_10; i++) {
+            sub_4BEBD0(fd, &pts_00[i].x, 2);
+            sub_4BEBD0(fd, &pts_00[i].y, 2);
+        }
+    } else if (g_6611fc >= 9.83f) {
+        for (i = 0; i < count_10; i++)
+            sub_4BEBD0(fd, &pts_00[i], 2);
+    } else {
+        for (i = 0; i < count_10; i++)
+            sub_4BEBD0(fd, &pts_00[i], 1);
+    }
+    int n = 0;
+    S539870Node* p;
+    for (p = (S539870Node*)f04; p; p = p->field_18)
+        n++;
+    sub_4BEBD0(fd, &n, 4);
+    for (p = (S539870Node*)f04; p; p = p->field_18) {
+        sub_4BEBD0(fd, &p->key_0, 1);
+        sub_4BEBD0(fd, &p->id_04, 4);
+        sub_4BEBD0(fd, &p->f0c, 4);
+        sub_4BEBD0(fd, &p->f10, 4);
+        if (g_6611fc >= 9.35f)
+            sub_4BEBD0(fd, &p->f14, 4);
+        else
+            sub_4BEBD0(fd, &p->f14, 1);
+        if (g_6611fc >= 9.83f)
+            sub_4BEBD0(fd, &p->time_08, 4);
+        else
+            sub_4BEBD0(fd, &p->time_08, 4);
+    }
+    sub_4BEBD0(fd, &f1c, 4);
+    sub_4BEBD0(fd, &f20, 4);
+    sub_4BEBD0(fd, &f24, 4);
+    sub_4BEBD0(fd, &f28, 4);
+    sub_4BEBD0(fd, &f2c, 4);
+    sub_4BEBD0(fd, &f30, 4);
+    sub_4BEBD0(fd, &f34, 4);
+    sub_4BEBD0(fd, &f38, 4);
+    sub_4BEBD0(fd, &f3c, 4);
+    sub_4BEBD0(fd, &f40, 4);
+    sub_4BEBD0(fd, &pad_44[0], 4);
+    sub_4BEBD0(fd, &pad_44[4], 4);
+    sub_4BEBD0(fd, &f4c, 4);
+    sub_4BEBD0(fd, &f50, 4);
+    sub_4BEBD0(fd, &f18, 4);
+    sub_4BEBD0(fd, &f54, 4);
+    sub_4BEBD0(fd, &f58, 4);
+    for (i = 0; i < 8; i++)
+        sub_4BEBD0(fd, &w5c[i], 2);
+    for (i = 0; i < 8; i++)
+        sub_4BEBD0(fd, &d6c[i], 4);
+    for (i = 0; i < 8; i++)
+        sub_4BEBD0(fd, &w8c[i], 2);
+    for (i = 0; i < 8; i++)
+        sub_4BEBD0(fd, &d9c[i], 4);
+    sub_4BEBD0(fd, &fbc, 4);
+    sub_4BEBD0(fd, &fc0, 4);
+    sub_4BEBD0(fd, &fc4, 4);
+    sub_4BEBD0(fd, &wc8, 2);
+    sub_4BEBD0(fd, &wca, 2);
+    sub_4BEBD0(fd, &g_655f92, 1);
+#endif
+}
+
+// 0x538B50 — load what 0x5387F0 saved (from 9.28 on with the markers): the
+// point array (allocated at the saved capacity), the site nodes (appended in
+// order; fields missing from older versions are zeroed), the counters (from
+// 10.57) and the per-resource tables (from 10.83; each table's reads all land
+// in its first element, an original bug).
+#ifndef MATCHED_NATIVE
+extern void __cdecl sub_4BE980(int fd, void* buf, int n); // read
+extern char g_740990;
+#endif
+MATCH_FUNC(0x538B50)
+void S538660::M_538B50(int fd)
+{
+#ifndef MATCHED_NATIVE
+    if (g_6611fc >= 9.28f)
+        sub_4BE980(fd, &g_740990, 1);
+    sub_4BE980(fd, &count_10, 4);
+    sub_4BE980(fd, &f0c, 4);
+    sub_4BE980(fd, &cap_14, 4);
+    if (g_6611fc >= 9.28f)
+        sub_4BE980(fd, &g_740990, 1);
+    pts_00 = (Pt538660*)sub_5F8FF0(cap_14, 4);
+    int i;
+    if (g_6611fc >= 10.57f) {
+        for (i = 0; i < count_10; i++) {
+            sub_4BE980(fd, &pts_00[i].x, 2);
+            sub_4BE980(fd, &pts_00[i].y, 2);
+        }
+    } else if (g_6611fc >= 9.83f) {
+        for (i = 0; i < count_10; i++)
+            sub_4BE980(fd, &pts_00[i], 2);
+    } else {
+        for (i = 0; i < count_10; i++)
+            sub_4BE980(fd, &pts_00[i], 1);
+    }
+    int n;
+    S539870Node** pp = (S539870Node**)&f04;
+    sub_4BE980(fd, &n, 4);
+    for (; n > 0; n--) {
+        S539870Node* p = (S539870Node*)sub_5F8FF0(1, 0x1c);
+        sub_4BE980(fd, &p->key_0, 1);
+        sub_4BE980(fd, &p->id_04, 4);
+        if (g_6611fc >= 9.32f) {
+            sub_4BE980(fd, &p->f0c, 4);
+            sub_4BE980(fd, &p->f10, 4);
+        } else {
+            p->f0c = 0;
+            p->f10 = 0;
+        }
+        if (g_6611fc >= 9.35f)
+            sub_4BE980(fd, &p->f14, 4);
+        else if (g_6611fc >= 9.34f)
+            sub_4BE980(fd, &p->f14, 1);
+        else
+            p->f14 = 0;
+        if (g_6611fc >= 9.83f)
+            sub_4BE980(fd, &p->time_08, 4);
+        else if (g_6611fc >= 9.37f)
+            sub_4BE980(fd, &p->time_08, 4);
+        else
+            p->time_08 = 0;
+        *pp = p;
+        pp = &p->field_18;
+    }
+    if (g_6611fc >= 10.57f) {
+        sub_4BE980(fd, &f1c, 4);
+        sub_4BE980(fd, &f20, 4);
+        sub_4BE980(fd, &f24, 4);
+        sub_4BE980(fd, &f28, 4);
+        sub_4BE980(fd, &f2c, 4);
+        sub_4BE980(fd, &f30, 4);
+        sub_4BE980(fd, &f34, 4);
+        sub_4BE980(fd, &f38, 4);
+        sub_4BE980(fd, &f3c, 4);
+        sub_4BE980(fd, &f40, 4);
+        sub_4BE980(fd, &pad_44[0], 4);
+        sub_4BE980(fd, &pad_44[4], 4);
+        sub_4BE980(fd, &f4c, 4);
+        sub_4BE980(fd, &f50, 4);
+        sub_4BE980(fd, &f18, 4);
+    }
+    if (g_6611fc >= 10.83f) {
+        sub_4BE980(fd, &f54, 4);
+        sub_4BE980(fd, &f58, 4);
+        for (i = 0; i < 8; i++)
+            sub_4BE980(fd, w5c, 2);
+        for (i = 0; i < 8; i++)
+            sub_4BE980(fd, d6c, 4);
+        for (i = 0; i < 8; i++)
+            sub_4BE980(fd, w8c, 2);
+        for (i = 0; i < 8; i++)
+            sub_4BE980(fd, d9c, 4);
+        sub_4BE980(fd, &fbc, 4);
+        sub_4BE980(fd, &fc0, 4);
+        sub_4BE980(fd, &fc4, 4);
+        sub_4BE980(fd, &wc8, 2);
+        sub_4BE980(fd, &wca, 2);
+    }
+    if (g_6611fc >= 9.28f)
+        sub_4BE980(fd, &g_740990, 1);
+#endif
+}
+
 // 0x538F90 — per-tick update: every world interval add the owner's position
 // as a point, accumulate the resource deltas (+0xC0/+0xC4/+0xC8/+0xCA, rate
 // sum +0xBC) while the gather rate is high, otherwise report the best of the
@@ -331,12 +523,12 @@ char S538660::Count_539910(int id, int* first, char* count)
     return 0;
 }
 
-// WIP: scheduling only: original tests p (edx) after the bestD store, ours
-// tests prev (esi) before it. Tried: for/while forms, init orders, permute (7).
+// p re-reads the list head (`p = f04`, not `p = prev`): with the copy VC6
+// tested prev before the bestD store.
 // 0x539980 — new kind-11 node n (list head): with more than three kind-11
 // nodes, drop the one among the first three whose +0x10 is furthest below
 // n's; if none is below, drop n itself.
-WIP_FUNC(0x539980)
+MATCH_FUNC(0x539980)
 char S538660::Trim_539980(S539870Node* n)
 {
 #ifndef MATCHED_NATIVE
@@ -352,9 +544,9 @@ char S538660::Trim_539980(S539870Node* n)
         return 1;
     S539870Node* prev = (S539870Node*)f04;
     int k = 0;
-    p = prev;
+    p = (S539870Node*)f04;
     float bestD = (float)k;
-    S539870Node* bestPrev = p;
+    S539870Node* bestPrev = prev;
     while (p) {
         if (k >= 3)
             break;

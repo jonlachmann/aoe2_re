@@ -88,15 +88,16 @@ void S5BE940::Free_5BDF70()
 
 // 0x5BDFB0 — save: type, field count 23 + fields, the texts (length incl.
 // NUL, 0 = none) and the unit list.
-// WIP: only the frame differs: VC6 puts n in fd's (enregistered) param
-// home; the original gives it its own slot (push ecx). Tried 3 locals (8 bytes).
-WIP_FUNC(0x5BDFB0)
+// The field count is its own local (it takes fd's dead home; n then gets
+// the push ecx slot).
+MATCH_FUNC(0x5BDFB0)
 void S5BE940::Save_5BDFB0(int fd)
 {
     int n;
+    int cnt;
     sub_4BEBD0(fd, &field_4, 4);
-    n = 0x17;
-    sub_4BEBD0(fd, &n, 4);
+    cnt = 0x17;
+    sub_4BEBD0(fd, &cnt, 4);
     sub_4BEBD0(fd, (int*)this + 3, 0x5c);
     if (field_6c)
         n = strlen((char*)field_6c) + 1;

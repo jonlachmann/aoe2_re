@@ -929,6 +929,100 @@ void C_cluster_465B10::SetStamp_468530(int v)
     }
 }
 
+#ifndef MATCHED_NATIVE
+// 0x468560 — debug draw (g_66db5c) of the layout into list 3: mode 3 goes to
+// 0x4688C0; else per live slot the member's current path (colour 0x65E3C9)
+// and a line to its record point (0x65E3C7), or to the slot point (0x65E3C5)
+// for a member without a record, plus (mode != 2) a cross at the slot point
+// coloured 0xFF - i; mode 1 also draws the group's +0xA8 order paths.
+#include "ui/C_cluster_49B030.hpp"
+#include "ui/C_cluster_494560.hpp"
+extern int g_66db5c;
+extern C_cluster_49B030* g_66db74;
+extern unsigned char g_65e3c5;
+extern unsigned char g_65e3c7;
+extern unsigned char g_65e3c9;
+extern unsigned char g_772224;
+extern float g_6209f8;   // 0.15f
+struct TFormPathList {
+    char pad_00[0x0c];
+    int count_0c;                 // +0x0C
+    TPt12 GetAt_4A6EE0(int i);
+};
+struct TFormPath {
+    char pad_00[4];
+    TFormPath* next_04;           // +0x04
+    char pad_08[0x0c - 0x08];
+    int field_0c;                 // +0x0C
+    TFormPathList* list_10;       // +0x10
+};
+// TU-local view: 0x4688C0 (debug draw mode 3) is not declared in the shared header.
+class C_cluster_465B10_Dbg : public C_cluster_465B10 {
+public:
+    void Draw3_4688C0(TFormGroup* g);
+};
+class TFormGroup468560 : public TFormGroup {
+public:
+    int RecId_46C530(int id);
+    Vector3 RecPos_46C6C0(int id);
+};
+MATCH_FUNC(0x468560)
+void C_cluster_465B10::M_468560(TFormGroup* grp)
+{
+    TFormGroup468560* g = (TFormGroup468560*)grp;
+    if (!g_66db5c)
+        return;
+    if (g_66db5c == 3) {
+        ((C_cluster_465B10_Dbg*)this)->Draw3_4688C0(grp);
+        return;
+    }
+    for (int i = 0; i < count_04; i++) {
+        if (!slots_0c[i].field_40 || !slots_0c[i].used_34 || slots_0c[i].field_2c == 3)
+            continue;
+        C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[i].id_00);
+        if (!u)
+            continue;
+        if (g->RecId_46C530(u->field_04) == 1) {
+            TFormPath* p = (TFormPath*)u->Get_407CE0();
+            if (p && p->list_10 && p->field_0c == 0) {
+                for (int k = 1; k < p->list_10->count_0c; k++)
+                    g_66db74->DrawLine_49F1C0(p->list_10->GetAt_4A6EE0(k - 1).x,
+                                              p->list_10->GetAt_4A6EE0(k - 1).z,
+                                              p->list_10->GetAt_4A6EE0(k).x,
+                                              p->list_10->GetAt_4A6EE0(k).z, g_65e3c9, 3);
+            }
+            Vector3 r;
+            r = g->RecPos_46C6C0(u->field_04);
+            g_66db74->DrawLine_49F1C0(u->CopyE4_407CB0().x, u->CopyE4_407CB0().z, r.x, r.z,
+                                      g_65e3c7, 3);
+        } else {
+            g_66db74->DrawLine_49F1C0(u->CopyE4_407CB0().x, u->CopyE4_407CB0().z,
+                                      slots_0c[i].pos_1c.x, slots_0c[i].pos_1c.z, g_65e3c5, 3);
+        }
+        if (g_66db5c != 2) {
+            float z = slots_0c[i].pos_1c.z;
+            g_66db74->DrawLine_49F1C0(slots_0c[i].pos_1c.x - g_6209f8, z, g_6209f8 + slots_0c[i].pos_1c.x,
+                                      z, 0xff - i, 3);
+            float x = slots_0c[i].pos_1c.x;
+            g_66db74->DrawLine_49F1C0(x, slots_0c[i].pos_1c.z - g_6209f8, x,
+                                      g_6209f8 + slots_0c[i].pos_1c.z, 0xff - i, 3);
+        }
+    }
+    if (g_66db5c == 1) {
+        for (TFormPath* o = *(TFormPath**)((char*)grp + 0xa8); o; o = o->next_04) {
+            if (o->list_10 && o->field_0c == 0) {
+                for (int k = 1; k < o->list_10->count_0c; k++)
+                    g_66db74->DrawLine_49F1C0(o->list_10->GetAt_4A6EE0(k - 1).x,
+                                              o->list_10->GetAt_4A6EE0(k - 1).z,
+                                              o->list_10->GetAt_4A6EE0(k).x,
+                                              o->list_10->GetAt_4A6EE0(k).z, g_772224, 3);
+            }
+        }
+    }
+}
+
+#endif
+
 // 0x468CF0 — spread n points round the lo..hi square (x/z): fixed layouts
 // for 1..8, else walk the perimeter from (hi.x, lo.z) in steps of
 // perimeter/n, widening the square first when n * spacing exceeds it.
@@ -1116,6 +1210,9 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
 // `k >= n` fixes it but flips `&tables_28[t]` in the second loop to
 // `mov ecx,ebx; add ecx,tbl` (9 lines). Tried store orders, function-scope
 // t/j/k in every order, permute.py (x2): no combination fixes both.
+// Wave 6: `(unsigned)k < (unsigned)n` keeps the second loop and gives the
+// original `cmp k,n` (but jb); `k != n`, `k - n < 0`, `!(n <= k)`, `k <= n - 1`
+// and a no-continue form were no better.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 WIP_FUNC(0x4691A0)

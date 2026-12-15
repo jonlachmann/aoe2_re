@@ -1326,8 +1326,8 @@
    {
     "address": "0x406830",
     "name": "sub_406830",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/app/C_vt61CC40.cpp"
    }
   ],
   "extra_methods": [
@@ -2196,7 +2196,7 @@
    {
     "address": "0x48D8D0",
     "name": "sub_48D8D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -2676,7 +2676,7 @@
    {
     "address": "0x48EAE0",
     "name": "sub_48EAE0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -7655,7 +7655,7 @@
    {
     "address": "0x48D8D0",
     "name": "sub_48D8D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -8135,7 +8135,7 @@
    {
     "address": "0x48EAE0",
     "name": "sub_48EAE0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -8292,8 +8292,8 @@
    {
     "address": "0x43A750",
     "name": "sub_43A750",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_vt61E8A0.cpp"
    },
    {
     "address": "0x43D9E0",
@@ -15987,8 +15987,8 @@
    {
     "address": "0x4511A0",
     "name": "sub_4511A0",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -16001,8 +16001,8 @@
    {
     "address": "0x4596A0",
     "name": "sub_4596A0",
-    "state": "lifted",
-    "file": null,
+    "state": "wip",
+    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -16015,8 +16015,8 @@
    {
     "address": "0x459400",
     "name": "sub_459400",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -16108,8 +16108,8 @@
    {
     "address": "0x45AFE0",
     "name": "TribePopUpHelp::draw",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/ui/C_TribePopUpHelp.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -18100,8 +18100,8 @@
    {
     "address": "0x45D280",
     "name": "sub_45D280",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/gfx/C_vt6205D0.cpp"
    },
    {
     "address": "0x45D880",
@@ -18430,8 +18430,8 @@
    {
     "address": "0x46AB90",
     "name": "sub_46AB90",
-    "state": "lifted",
-    "file": null,
+    "state": "wip",
+    "file": "Source/gfx/C_vt620A64.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -20504,7 +20504,7 @@
    {
     "address": "0x48D8D0",
     "name": "sub_48D8D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -20984,7 +20984,7 @@
    {
     "address": "0x48EAE0",
     "name": "sub_48EAE0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -21468,8 +21468,8 @@
    {
     "address": "0x48C860",
     "name": "sub_48C860",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61CE24.cpp"
    },
    {
     "address": "0x529DB0",
@@ -22074,7 +22074,7 @@
    {
     "address": "0x48D8D0",
     "name": "sub_48D8D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -22230,8 +22230,8 @@
    {
     "address": "0x48C430",
     "name": "sub_48C430",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/app/C_vt61CE24.cpp"
    },
    {
     "address": "0x526E10",
@@ -22554,7 +22554,7 @@
    {
     "address": "0x48EAE0",
     "name": "sub_48EAE0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    }
   ],
@@ -23819,8 +23819,8 @@
    {
     "address": "0x4AB9A0",
     "name": "sub_4AB9A0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/ui/C_vt622368.cpp"
    },
    {
     "address": "0x4AC250",
@@ -23903,7 +23903,7 @@
    {
     "address": "0x4ADD70",
     "name": "sub_4ADD70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_vt622368.cpp"
    },
    {
@@ -24151,8 +24151,8 @@
    {
     "address": "0x4AAB20",
     "name": "sub_4AAB20",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/ui/C_vt622368.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -31068,14 +31068,14 @@
    {
     "address": "0x4C56B0",
     "name": "sub_4C56B0",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/ui/C_vt6239A8.cpp"
    },
    {
     "address": "0x4C6240",
     "name": "sub_4C6240",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/ui/C_vt6239A8.cpp"
    },
    {
     "address": "0x4C65B0",
@@ -31134,7 +31134,7 @@
    {
     "address": "0x4C8A60",
     "name": "sub_4C8A60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_vt6239A8.cpp"
    }
   ],
@@ -31294,8 +31294,8 @@
    {
     "address": "0x4C56B0",
     "name": "sub_4C56B0",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/ui/C_vt6239A8.cpp"
    },
    {
     "address": "0x4CBFC0",
@@ -31360,7 +31360,7 @@
    {
     "address": "0x4C8A60",
     "name": "sub_4C8A60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_vt6239A8.cpp"
    }
   ],
@@ -48172,7 +48172,7 @@
    {
     "address": "0x48D8D0",
     "name": "sub_48D8D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -48652,7 +48652,7 @@
    {
     "address": "0x48EAE0",
     "name": "sub_48EAE0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -49570,7 +49570,7 @@
    {
     "address": "0x48D8D0",
     "name": "sub_48D8D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -50050,7 +50050,7 @@
    {
     "address": "0x48EAE0",
     "name": "sub_48EAE0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -52659,7 +52659,7 @@
    {
     "address": "0x5429A0",
     "name": "sub_5429A0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_vt6286E8.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
@@ -54345,7 +54345,7 @@
    {
     "address": "0x54A720",
     "name": "sub_54A720",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_vt628FE4.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
@@ -55549,8 +55549,8 @@
    {
     "address": "0x55D580",
     "name": "sub_55D580",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_cluster_55FA40.cpp"
    },
    {
     "address": "0x408650",
@@ -60921,8 +60921,8 @@
    {
     "address": "0x58BF30",
     "name": "sub_58BF30",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_vt62AAE0.cpp"
    },
    {
     "address": "0x58E1E0",
@@ -62374,8 +62374,8 @@
    {
     "address": "0x5A02F0",
     "name": "sub_5A02F0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x5A0640",
@@ -62602,14 +62602,14 @@
    {
     "address": "0x4ADD70",
     "name": "sub_4ADD70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_vt622368.cpp"
    },
    {
     "address": "0x5A2640",
     "name": "sub_5A2640",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x5A2800",
@@ -62794,8 +62794,8 @@
    {
     "address": "0x5A1FC0",
     "name": "sub_5A1FC0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x5A2340",
@@ -63001,8 +63001,8 @@
    {
     "address": "0x5A02F0",
     "name": "sub_5A02F0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x5A0640",
@@ -63229,14 +63229,14 @@
    {
     "address": "0x4ADD70",
     "name": "sub_4ADD70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_vt622368.cpp"
    },
    {
     "address": "0x5A2640",
     "name": "sub_5A2640",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x5A2800",
@@ -63421,8 +63421,8 @@
    {
     "address": "0x5A1FC0",
     "name": "sub_5A1FC0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62B5A0.cpp"
    },
    {
     "address": "0x5A2340",
@@ -65954,8 +65954,8 @@
    {
     "address": "0x5AD430",
     "name": "sub_5AD430",
-    "state": "lifted",
-    "file": null,
+    "state": "matched",
+    "file": "Source/sim/C_vt62C064.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -68265,26 +68265,26 @@
    {
     "address": "0x5E7CD0",
     "name": "sub_5E7CD0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E7FA0",
     "name": "sub_5E7FA0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E8290",
     "name": "sub_5E8290",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E85D0",
     "name": "sub_5E85D0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E88C0",
@@ -70129,26 +70129,26 @@
    {
     "address": "0x5E7CD0",
     "name": "sub_5E7CD0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E7FA0",
     "name": "sub_5E7FA0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E8290",
     "name": "sub_5E8290",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E85D0",
     "name": "sub_5E85D0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/engine-late/C_vt62D238.cpp"
    },
    {
     "address": "0x5E88C0",
@@ -70543,8 +70543,8 @@
    {
     "address": "0x42BF00",
     "name": "sub_42BF00",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/game/C_global_66451C.cpp"
    },
    {
     "address": "0x42F820",
@@ -70639,8 +70639,8 @@
    {
     "address": "0x431960",
     "name": "sub_431960",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/game/C_global_66451C.cpp"
    },
    {
     "address": "0x432B30",
@@ -70931,7 +70931,7 @@
    {
     "address": "0x4E4510",
     "name": "sub_4E4510",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_scr_game.cpp"
    },
    {
@@ -72103,8 +72103,8 @@
    {
     "address": "0x56A880",
     "name": "sub_56A880",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt6299CC.cpp"
    }
   ],
   "extra_methods": []
@@ -73317,8 +73317,8 @@
    {
     "address": "0x43C1A0",
     "name": "sub_43C1A0",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/game/C_vt61E8A0.cpp"
    }
   ],
   "extra_methods": []
@@ -73735,8 +73735,8 @@
    {
     "address": "0x5AD270",
     "name": "sub_5AD270",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_vt62C064.cpp"
    },
    {
     "address": "0x5C3170",
@@ -73875,7 +73875,7 @@
    {
     "address": "0x456360",
     "name": "sub_456360",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
    },
    {
@@ -73939,8 +73939,8 @@
    {
     "address": "0x45C100",
     "name": "sub_45C100",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/gfx/C_vt6203EC.cpp"
    }
   ],
   "extra_methods": []
@@ -74153,8 +74153,8 @@
    {
     "address": "0x468560",
     "name": "sub_468560",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/gfx/C_cluster_465B10.cpp"
    },
    {
     "address": "0x4688C0",
@@ -74231,8 +74231,8 @@
    {
     "address": "0x46AED0",
     "name": "sub_46AED0",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/gfx/C_vt620A64.cpp"
    },
    {
     "address": "0x46C910",
@@ -74337,8 +74337,8 @@
    {
     "address": "0x46DEF0",
     "name": "sub_46DEF0",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/gfx/C_vt620A64.cpp"
    },
    {
     "address": "0x46E1B0",
@@ -74373,8 +74373,8 @@
    {
     "address": "0x46FE80",
     "name": "sub_46FE80",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/gfx/C_vt620A64.cpp"
    },
    {
     "address": "0x470D00",
@@ -74423,7 +74423,7 @@
    {
     "address": "0x46E2D0",
     "name": "sub_46E2D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/C_vt620A64.cpp"
    },
    {
@@ -78231,8 +78231,8 @@
    {
     "address": "0x524C10",
     "name": "sub_524C10",
-    "state": "lifted",
-    "file": null
+    "state": "matched",
+    "file": "Source/sim/C_cluster_524360.cpp"
    }
   ],
   "extra_methods": []
@@ -78613,7 +78613,7 @@
    {
     "address": "0x54A3E0",
     "name": "sub_54A3E0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_cluster_54A3E0.cpp"
    },
    {
@@ -79121,7 +79121,7 @@
    {
     "address": "0x566E60",
     "name": "sub_566E60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_cluster_55FA40.cpp"
    },
    {
@@ -79449,8 +79449,8 @@
    {
     "address": "0x593D50",
     "name": "sub_593D50",
-    "state": "lifted",
-    "file": null
+    "state": "wip",
+    "file": "Source/sim/C_cluster_593D30.cpp"
    }
   ],
   "extra_methods": []
@@ -80449,7 +80449,7 @@
    {
     "address": "0x5EC0B0",
     "name": "sub_5EC0B0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/C_zonemap.cpp"
    },
    {

@@ -444,6 +444,175 @@ void __cdecl FreeGlobal_446E70(void* p)
 #endif
 }
 
+// 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
+// +8 height, negative = top-down; 0x446050 gives stride/height/direction).
+struct Rect445E70 {
+    int left, top, right, bottom;
+};
+int __cdecl Clip_445E70(int bmp, Rect445E70* clip, int* x, int* y, int* w, int* h,
+                        int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
+int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
+extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
+
+#ifndef MATCHED_NATIVE
+extern int g_66a9a4[];            // per-column source x of a scaled blit
+// 0x445850 — blit (sx,sy,sw,sh) of the 8-bit source DIB onto (x,y,w,h) of the
+// destination, clipped to `clip` (or the bitmap) when `doclip`; 1:1 rows go
+// through memcpy, else 8.8 fixed-point scaling through the 0x66A9A4 column
+// table; flipx mirrors, flipy reverses the source rows.
+// WIP: register roles and frame homes only (orig edi=dbmp, esi=xs, ebp=dstride
+// cached; sdir cached in ecx after the flip; stride/dir locals in the a1/a3/
+// a14/a16 homes, ours permuted). permute --climb 8: no change.
+WIP_FUNC(0x445850)
+void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x, int y, int w, int h,
+                         int sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,
+                         int doclip, int flipx, int flipy)
+{
+    unsigned int dstride;
+    int dheight;
+    int ddir;
+    unsigned int sstride;
+    int sheight;
+    int sdir;
+    if (doclip && !Clip_445E70(dbmp, clip, &x, &y, &w, &h, &sx, &sy, &sw, &sh, flipx, flipy))
+        return;
+    sub_446050(dbmp, &dstride, &dheight, &ddir);
+    sub_446050(sbmp, &sstride, &sheight, &sdir);
+    if (flipy)
+        sdir = -sdir;
+    int xs = (sw << 8) / w;
+    int ys = (sh << 8) / h;
+    unsigned char* d;
+    if (ddir == 1)
+        d = (unsigned char*)(dstride * y);
+    else
+        d = (unsigned char*)((dheight - y - 1) * dstride);
+    d = d + (int)dbits + x;
+    int i;
+    if (xs == 256 && ys == xs && !flipx) {
+        unsigned char* s;
+        if (sdir == 1)
+            s = (unsigned char*)(sstride * sy);
+        else
+            s = (unsigned char*)((sheight - sy - 1) * sstride);
+        sstride *= sdir;
+        dstride *= ddir;
+        s = s + (int)sbits + sx;
+        for (i = 0; i < h; i++) {
+            sub_5FE400(d, s, w);
+            d += dstride;
+            s += sstride;
+        }
+        return;
+    }
+    int acc;
+    if (!flipx) {
+        acc = sx;
+        for (i = 0; i < w; i++) {
+            g_66a9a4[i] = acc >> 8;
+            acc += xs;
+        }
+    } else {
+        acc = sx;
+        for (i = w - 1; i > -1; i--) {
+            g_66a9a4[i] = acc >> 8;
+            acc += xs;
+        }
+    }
+    dstride *= ddir;
+    int fy = sy << 8;
+    for (int row = 0; row < h; row++) {
+        int srow;
+        if (sdir == 1)
+            srow = fy >> 8;
+        else
+            srow = sheight - (fy >> 8) - 1;
+        unsigned char* s = sbits + srow * sstride + sx;
+        for (int j = 0; j < w; j++)
+            d[j] = s[g_66a9a4[j]];
+        d += dstride;
+        fy += ys;
+    }
+}
+#endif
+
+// 0x445E70 — clip a blit: the destination rect (*x,*y,*w,*h) against `clip`
+// (inclusive right/bottom) or the bitmap, trimming the source rect by the
+// 8.8 scale (mirrored edges with flipx/flipy). 0 when nothing is left.
+MATCH_FUNC(0x445E70)
+int __cdecl Clip_445E70(int bmp, Rect445E70* clip, int* x, int* y, int* w, int* h,
+                        int* sx, int* sy, int* sw, int* sh, int flipx, int flipy)
+{
+    int left, top, right, bottom;
+    if (clip) {
+        left = clip->left;
+        top = clip->top;
+        right = clip->right + 1;
+        bottom = clip->bottom + 1;
+    } else {
+        left = 0;
+        top = 0;
+        right = *(int*)(bmp + 4);
+        bottom = *(int*)(bmp + 8);
+    }
+    if (bottom < 0)
+        bottom = -bottom;
+    right--;
+    bottom--;
+    if (*x > right)
+        return 0;
+    if (*y > bottom)
+        return 0;
+    if (*x + *w - 1 < left)
+        return 0;
+    if (*y + *h - 1 < top)
+        return 0;
+    if (*w < 1)
+        return 0;
+    if (*h < 1)
+        return 0;
+    int xs = (*sw << 8) / *w;
+    int ys = (*sh << 8) / *h;
+    int d;
+    if (*x < left) {
+        d = left - *x;
+        *x = left;
+        *w -= d;
+        d = (d << 8) * xs >> 16;
+        if (!flipx)
+            *sx += d;
+        *sw -= d;
+    }
+    if (*y < top) {
+        d = top - *y;
+        *y = top;
+        *h -= d;
+        d = (d << 8) * ys >> 16;
+        if (!flipy)
+            *sy += d;
+        *sh -= d;
+    }
+    if (*w + *x - 1 > right) {
+        d = *w - right + *x - 1;
+        *w -= d;
+        d = (d << 8) * xs >> 16;
+        *sw -= d;
+        if (flipx)
+            *sx += d;
+    }
+    if (*h + *y - 1 > bottom) {
+        d = *h - bottom + *y - 1;
+        *h -= d;
+        d = (d << 8) * ys >> 16;
+        *sh -= d;
+        if (flipy)
+            *sy += d;
+    }
+    if (*w < 1 || *h < 1 || *sw < 1 || *sh < 1)
+        return 0;
+    return 1;
+}
+
 MATCH_FUNC(0x446050)
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
 {

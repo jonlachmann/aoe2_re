@@ -255,6 +255,107 @@ char C_vt6237E0::M_4C1510()
     return 0;
 }
 
+// 0x4C1560 — place `count` lands from index `first`: kind 0 random inside
+// the border, kind 1 at the record's fixed point, kind 2 random outside a
+// central box (side 0.9 x spacing) and at least `spacing` (0.9/0.8 scaled
+// for 4..6 / 7+ lands) from the lands placed before (a too-close previous
+// land is moved there instead, then retried). Logged through 0x4378C0.
+// WIP: registers and blocks match up to two spots: (1) frame slots: the
+// original keeps x0 in [esp+0x10] and both w/2, h/2 fild temps in the dead
+// `border` home, ours puts x0 in that home (the int/half-local, box-array
+// spellings don't move it); (2) the case-2 inner distance loop is not rotated
+// (ours re-tests j < i at the top with a jmp back) and computes dy*dy+dx*dx
+// in ebp instead of the original's dx-spill/eax order.
+#include <math.h>
+struct T4C1560Rec {
+    char pad_00[0x11];
+    unsigned char kind_11;        // +0x11 placement kind
+    char pad_12[2];
+    int x_14;                     // +0x14
+    int y_18;                     // +0x18
+};
+extern int g_669558;
+extern int __cdecl sub_5FCA45();   // rand
+typedef void (__cdecl* Log4C1560_2)(int, char*);
+typedef void (__cdecl* Log4C1560_3)(int, char*, int);
+typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
+extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
+#pragma intrinsic(sqrt)
+WIP_FUNC(0x4C1560)
+void C_vt6237E0::M_4C1560(int first, int border, int count, S6237E0MapLand* rec)
+{
+    ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", sub_5FCA45());
+    float d = (w_14 - border * 2) / sqrt((double)count);
+    if (count > 3 && count < 7)
+        d *= 0.9f;
+    else if (count >= 7)
+        d *= 0.8f;
+    float dsq = d * d;
+    double cx = w_14 / 2;
+    double r = d * 0.9;
+    int x0 = (int)(cx - r);
+    double cy = h_18 / 2;
+    int y0 = (int)(cy - r);
+    int x1 = (int)(r + cx);
+    int y1 = (int)(cy + r);
+    if (x0 <= border)
+        x0 = border + 1;
+    if (y0 <= border)
+        y0 = border + 1;
+    if (x1 >= w_14 - border - 1)
+        x1 = w_14 - border - 2;
+    if (y1 >= h_18 - border - 1)
+        y1 = h_18 - border - 2;
+    int i, x, y;
+    switch (((T4C1560Rec*)rec)->kind_11) {
+    case 2:
+        ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point3) ");
+        for (i = first; i < first + count; i++) {
+        retry:
+            do {
+                x = sub_5FCA45() * (w_14 - border * 2) / 32767 + border;
+                y = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
+            } while (x > x0 && x < x1 && y > y0 && y < y1);
+            for (int j = first; j < i; j++) {
+                int dx = x - land_44[j].x_08;
+                if (dx < 0)
+                    dx = -dx;
+                int dy = y - land_44[j].y_0c;
+                if (dy < 0)
+                    dy = -dy;
+                if (dy * dy + dx * dx <= dsq) {
+                    if (j == i - 1) {
+                        land_44[j].x_08 = x;
+                        land_44[j].y_0c = y;
+                        ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", j, x, y);
+                    }
+                    goto retry;
+                }
+            }
+            land_44[i].x_08 = x;
+            land_44[i].y_0c = y;
+            ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", i, x, y);
+        }
+        break;
+    case 1:
+        ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point2) ");
+        for (i = first; i < first + count; i++) {
+            land_44[i].x_08 = ((T4C1560Rec*)rec)->x_14;
+            land_44[i].y_0c = ((T4C1560Rec*)rec)->y_18;
+        }
+        break;
+    case 0:
+        ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point1) ");
+        for (i = first; i < first + count; i++) {
+            land_44[i].x_08 = sub_5FCA45() * (w_14 - border * 2) / 32767 + border;
+            land_44[i].y_0c = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
+        }
+        break;
+    }
+    ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end, rand:");
+}
+#pragma function(sqrt)
+
 // 0x4C1910 — slot +0x08: build the land list of the selected map type: count
 // the lands (a per-player record gives f_40 of them), copy the map type's
 // border/terrain defaults to +0x1464..+0x1478, then fill one +0x44 land per

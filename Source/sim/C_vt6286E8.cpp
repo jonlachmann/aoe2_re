@@ -852,37 +852,34 @@ char C_vt6286E8_5429A0::Update_541A80()
 
 // 0x5429A0 — drop the carried resource (unit slot +0x88) unless the unit
 // still works the target's matching resource (kind-0 types only).
-// WIP: tail merging only — ours merges the f44<=0 drop call into the final
-// generic drop; the original keeps its own copy (tried !(>)/<=, if/else,
-// u-> vs unit_08-> calls, kind check placement). Inverse of 0x54A720.
-WIP_FUNC(0x5429A0)
+// As 0x54A720: the `i != -1` arm falls through to the final drop (VC6
+// duplicates that short tail back into the arm).
+MATCH_FUNC(0x5429A0)
 void C_vt6286E8_5429A0::Release_5429A0(int all)
 {
     T5429A0Unit* u = unit_08;
-    if (u->f44 <= 0.0f) {
+    if (!(u->f44 > 0.0f)) {
         u->Set_88(-1, 0);
-    } else {
-        short r = u->res_4c;
-        if (r == 0x39)
-            return;
-        if (!all) {
-            T5429A0Unit* t = target_10;
-            if (t && type_30->kind_30 == 0) {
-                if (t->res_4c == 0xc) {
-                    short i = t->Group_536FF0(r);
-                    if (i != -1) {
-                        if (t->carry_170[i] > 0)
-                            return;
-                        unit_08->Set_88(-1, 0);
+        return;
+    }
+    short r = u->res_4c;
+    if (r == 0x39)
+        return;
+    if (!all) {
+        T5429A0Unit* t = target_10;
+        if (t && type_30->kind_30 == 0) {
+            if (t->res_4c == 0xc) {
+                short i = t->Group_536FF0(r);
+                if (i != -1) {
+                    if (t->carry_170[i] > 0)
                         return;
-                    }
-                } else if (r == t->res_4c) {
-                    return;
                 }
+            } else if (r == t->res_4c) {
+                return;
             }
         }
-        unit_08->Set_88(-1, 0);
     }
+    unit_08->Set_88(-1, 0);
 }
 #endif
 

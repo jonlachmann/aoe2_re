@@ -95,30 +95,60 @@ char __cdecl sub_499BA0(unsigned char* a1)
 
 // 0x4A9630 — line-length helper: sort the two coordinate pairs, derive the
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
-// WIP first attempt.
-#pragma optimize("y", off)
-WIP_FUNC(0x4A9630)
+// The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
+// with xchg); the native build keeps the C equivalent.
+extern int g_66f64c[];
+MATCH_FUNC(0x4A9630)
 int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 {
-    if (a3 < a1)
-    {
-        int t = a1;
-        a1 = a3;
-        a3 = t;
+#ifndef MATCHED_NATIVE
+    int result;
+    __asm {
+        push ebx
+        push ecx
+        push edx
+        mov eax, a3
+        mov ebx, a4
+        mov ecx, a1
+        mov edx, a2
+        cmp eax, ecx
+        jge l1
+        xchg eax, ecx
+    l1:
+        cmp ebx, edx
+        jge l2
+        xchg ebx, edx
+    l2:
+        sub eax, ecx
+        sub ebx, edx
+        cmp eax, ebx
+        jl l3
+        sub eax, ebx
+        xchg ebx, eax
+        jmp l4
+    l3:
+        sub ebx, eax
+    l4:
+        and eax, 0xff
+        shl ebx, 4
+        mov eax, g_66f64c[eax*4]
+        add eax, ebx
+        mov result, eax
+        pop edx
+        pop ecx
+        pop ebx
     }
-    if (a4 < a2)
-    {
-        int t = a2;
-        a2 = a4;
-        a4 = t;
-    }
+    return result;
+#else
+    if (a3 < a1) { int t = a1; a1 = a3; a3 = t; }
+    if (a4 < a2) { int t = a2; a2 = a4; a4 = t; }
     int dx = a3 - a1;
     int dy = a4 - a2;
     int smaller = dx < dy ? dx : dy;
     int larger = dx < dy ? dy - dx : dx - dy;
     return ((int*)(0x66f64c))[smaller & 0xff] + (larger << 4);
+#endif
 }
-#pragma optimize("y", on)
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 class S4A9F20 {

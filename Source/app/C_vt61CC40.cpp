@@ -218,21 +218,9 @@ public:
     unsigned char field_58;       // +0x58
     void GetAim_4066B0(float* x, float* y, float* z);
 };
-static inline float Div_4066B0(float v, U4066B0* u)
-{
-    int n = u->field_164;
-    if (n > 0)
-    {
-        short id = u->master_08->field_10;
-        if (id != 0x20f && id == 0x210)
-            return v / n;
-    }
-    return v;
-}
-// Only the scatter divide differs: the original keeps spread*dist on the FPU
-// stack through the 0x164/0x210 tests (fidiv in place, one fst at the join);
-// inline/ternary/if-else/compound forms all spill or split the paths.
-WIP_FUNC(0x4066B0)
+// The scatter spread*dist is a double local: it stays on the FPU stack through
+// the 0x164/0x210 tests (fidiv in place, one fst at the join).
+MATCH_FUNC(0x4066B0)
 void T_4066B0::GetAim_4066B0(float* x, float* y, float* z)
 {
     *x = this->field_20;
@@ -270,10 +258,171 @@ void T_4066B0::GetAim_4066B0(float* x, float* y, float* z)
         if (!this->field_58)
             this->field_58 = 1;
         u = this->unit_08;
-        float k = Div_4066B0(spread * dist, u);
+        double k0 = spread * dist;
+        int n = u->field_164;
+        if (n > 0)
+        {
+            short id = u->master_08->field_10;
+            if (id != 0x20f && id == 0x210)
+                k0 /= n;
+        }
+        float k = (float)k0;
         float half = k * 0.5f;
         *x += rand_5FCA45() * k * 3.0518509e-05f - half;
         *y += rand_5FCA45() * k * 3.0518509e-05f - half;
+    }
+}
+#endif
+#ifndef MATCHED_NATIVE
+// 0x406830 — slot +0x5C (set state): 1 stops the projectile unit (+0x74);
+// 3 launches it: aim (0x4066B0), lead a moving target (+0x110 speed capped at
+// 1.15, +0x114 heading) when the master leads (+0x16D), store the direction
+// for the arc type (+0x16C: 0 straight, 3 instant, 1/2 go to state 4), the
+// ballistic vertical speed/gravity from +0x174, and the facing frame.
+#include <math.h>
+struct M406830 {
+    char pad_00[0xc4];
+    float speed_c4;               // +0xC4
+    char pad_c8[0x16c - 0xc8];
+    unsigned char arc_16c;        // +0x16C
+    unsigned char lead_16d;       // +0x16D
+    char pad_16e[0x174 - 0x16e];
+    float arc_174;                // +0x174
+};
+struct S406830 {
+    char pad_00[0x5e];
+    short frames_5e;              // +0x5E
+    char pad_60[0x70 - 0x60];
+    unsigned char flags_70;       // +0x70
+};
+class G406830 {
+public:
+    virtual void g00(); virtual void g04(); virtual void g08(); virtual void g0C();
+    virtual void g10(); virtual void g14(); virtual void g18();
+    virtual void SetFrame_1C(S406830* s, int frame);              // +0x1C
+};
+class U406830 {
+public:
+    virtual void u_000(); virtual void u_004(); virtual void u_008(); virtual void u_00C(); virtual void u_010(); virtual void u_014();
+    virtual void u_018(); virtual void u_01C(); virtual void u_020(); virtual void u_024(); virtual void u_028(); virtual void u_02C();
+    virtual void u_030(); virtual void u_034(); virtual void u_038(); virtual void u_03C(); virtual void u_040(); virtual void u_044();
+    virtual void u_048(); virtual void u_04C(); virtual void u_050(); virtual void u_054(); virtual void u_058(); virtual void u_05C();
+    virtual void u_060(); virtual void u_064(); virtual void u_068(); virtual void u_06C(); virtual void u_070();
+    virtual void Stop_74();                                      // +0x74
+    virtual void u_078(); virtual void u_07C(); virtual void u_080(); virtual void u_084(); virtual void u_088(); virtual void u_08C();
+    virtual void u_090(); virtual void u_094(); virtual void u_098(); virtual void u_09C(); virtual void u_0A0(); virtual void u_0A4();
+    virtual void u_0A8(); virtual void u_0AC(); virtual void u_0B0(); virtual void u_0B4(); virtual void u_0B8(); virtual void u_0BC();
+    virtual void Face_C0(float a);                               // +0xC0
+    char pad_04[4];
+    M406830* master_08;           // +0x08
+    char pad_0c[4];
+    S406830* sprite_10;           // +0x10
+    char pad_14[4];
+    G406830* gfx_18;              // +0x18
+    char pad_1c[0x38 - 0x1c];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+};
+class T406830 {
+public:
+    virtual void t_000(); virtual void t_004(); virtual void t_008(); virtual void t_00C(); virtual void t_010(); virtual void t_014();
+    virtual void t_018(); virtual void t_01C(); virtual void t_020(); virtual void t_024(); virtual void t_028(); virtual void t_02C();
+    virtual void t_030(); virtual void t_034(); virtual void t_038(); virtual void t_03C(); virtual void t_040(); virtual void t_044();
+    virtual void t_048(); virtual void t_04C(); virtual void t_050(); virtual void t_054(); virtual void t_058(); virtual void t_05C();
+    virtual void t_060(); virtual void t_064(); virtual void t_068(); virtual void t_06C(); virtual void t_070(); virtual void t_074();
+    virtual void t_078(); virtual void t_07C(); virtual void t_080(); virtual void t_084(); virtual void t_088(); virtual void t_08C();
+    virtual void t_090(); virtual void t_094(); virtual void t_098(); virtual void t_09C(); virtual void t_0A0(); virtual void t_0A4();
+    virtual void t_0A8(); virtual void t_0AC(); virtual void t_0B0(); virtual void t_0B4(); virtual void t_0B8(); virtual void t_0BC();
+    virtual void t_0C0(); virtual void t_0C4(); virtual void t_0C8(); virtual void t_0CC(); virtual void t_0D0(); virtual void t_0D4();
+    virtual void t_0D8(); virtual void t_0DC(); virtual void t_0E0(); virtual void t_0E4(); virtual void t_0E8(); virtual void t_0EC();
+    virtual void t_0F0(); virtual void t_0F4(); virtual void t_0F8(); virtual void t_0FC(); virtual void t_100(); virtual void t_104();
+    virtual void t_108(); virtual void t_10C();
+    virtual float Speed_110();                                  // +0x110
+    virtual float Heading_114();                                // +0x114
+};
+extern float g_61cca4;   // 1/pi
+class C_vt61CC40_406830 : public C_vt61CC40 {
+public:
+    void SetState_406830(unsigned char s);
+};
+// WIP: 4 x87 lines: the original forms vy+dy and r*vx as `fld st(i); fadd/fmul
+// mem`, ours `fld mem; fop st(i)` (operand order, r/nx/ny as locals or inline,
+// float vy, permute --climb 6: no change).
+WIP_FUNC(0x406830)
+void C_vt61CC40_406830::SetState_406830(unsigned char s)
+{
+    state_0c = s;
+    switch (s) {
+    case 1:
+        ((U406830*)unit_08)->Stop_74();
+        break;
+    case 3: {
+        float x, y, z;
+        ((T_4066B0*)this)->GetAim_4066B0(&x, &y, &z);
+        U406830* u = (U406830*)unit_08;
+        float dx = x - u->x_38;
+        float dy = y - u->y_3c;
+        float dz = z - u->z_40;
+        float dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
+        field_54 = dist;
+        if (u->master_08->lead_16d == 1 && target_10 != 0 && ((T406830*)target_10)->Speed_110() > 0.0) {
+            float speed = ((T406830*)target_10)->Speed_110();
+            if (speed > 1.15f)
+                speed = 1.15f;
+            float vx = (float)cos(((T406830*)target_10)->Heading_114()) * speed;
+            double vy = (float)sin(((T406830*)target_10)->Heading_114()) * speed;
+            M406830* m = ((U406830*)unit_08)->master_08;
+            double nx = vx + dx;
+            double ny = dy + vy;
+            double t = dist - (float)sqrt(ny * ny + nx * nx + dz * dz) + m->speed_c4;
+            if (t > m->speed_c4 * 0.5f) {
+                double r = dist / t;
+                dx += vx * r;
+                dy += vy * r;
+                dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
+            }
+        }
+        U406830* v = (U406830*)unit_08;
+        switch (v->master_08->arc_16c) {
+        case 0:
+            field_40 = dx / dist;
+            field_44 = dy / dist;
+            field_48 = dz / dist;
+            v->Face_C0((float)atan2(field_44, field_40));
+            dist_2c = 0;
+            break;
+        case 1:
+            SetState_5C(4);
+            break;
+        case 2:
+            SetState_5C(4);
+            break;
+        case 3:
+            field_40 = dx;
+            field_44 = dy;
+            field_48 = dz;
+            v->Face_C0((float)atan2(dy, dx));
+            break;
+        }
+        v = (U406830*)unit_08;
+        M406830* m = v->master_08;
+        if (m->arc_174 != 0.0f) {
+            double ht = (m->speed_c4 > 0.0f ? dist / m->speed_c4 : 0.0f) * 0.5f;
+            double h = m->arc_174 > 0.0f ? -(dist * m->arc_174) : dist * m->arc_174 * dist;
+            field_50 = 2.0f * h / (ht * ht);
+            field_4c = -(field_50 * ht);
+        } else {
+            field_4c = 0;
+            field_50 = 0;
+        }
+        S406830* sp = v->sprite_10;
+        if (sp->frames_5e > 1 && (sp->flags_70 & 1) != 1)
+            v->gfx_18->SetFrame_1C(sp, (int)((float)atan2(v->master_08->speed_c4,
+                                         (field_48 + field_4c) * 0.5f) * sp->frames_5e * g_61cca4));
+        SetState_5C(4);
+        break;
+    }
     }
 }
 #endif

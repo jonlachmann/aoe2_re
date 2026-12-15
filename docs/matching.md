@@ -805,3 +805,49 @@ Pragmas
 - Two walks over one list: reuse one cursor and re-read the head ("head in ecx, cursor in eax") (0x41A760).
 - A rotation miss at function start can come from load order: move a pointer-chain load ahead of a field read (0x434CB0).
 - `[base+index]` SIB operand order depends on surrounding code, not on spelling (see the 0x414D30 note).
+
+## Lessons from wave 6 (former local-agent files, gfx/, 2026-12-15)
+
+- Shared tails: when the original merges the final call into an early arm's copy but a middle arm keeps its own copy, write the middle arm as a fall-through to the final call; VC6 copies the short tail back and the round-robin lines up (0x54A720, 0x5429A0).
+- Give one early exit an explicit duplicate of the shared `goto fail` tail: VC6 merges it away but its register pick still moves the round-robin cursor (0x5223E0).
+- When the original re-reads an array base after every store, index `recs[k][i].f` directly each time; a record pointer local adds frame and changes roles (0x566E60).
+- `W()->map_34->Fn()` through a view with a typed `map_34` reproduces the `mov eax,[g]; mov eax,[eax+41c]; mov ecx,[eax+34]` chain; a map getter doesn't (0x567EB0).
+- Ref-grow layout: a local helper with the grow test inverted (`if (n >= cap) nc = ...; else nc = n;`) (0x56A0A0).
+- Using a struct returned through eax (`fld [eax]`): consume it as a reference (`*sum += o->Pos()` with `operator+=(const Vec&)`); a local copy reads the stack temp (0x569C80).
+- A `new`-per-case switch whose original shows two alternating copies of the null/store exit: end each case with `break` to one shared store, not `return` (0x4ABBD0, first try).
+- A body with xchg, a 1-byte `push ebx` pair and `mov [ebp-4]` around user-saved registers is an inline `__asm` block (0x4A9630).
+- `cmp word [mem], dx` after `movzx dx, byte [arg]` = comparing a short against `(short)(unsigned char)arg` (0x4ADD70; signed `jge` = `(short)x < a3`).
+- Early-out tests that read the member rather than its local copy keep the loop-entry null test and an immediate compare in the loop (0x488730).
+- Original loads the call's object first, then `lea reg,[arg]` right before the push: put the object pointer in a named local first (`S* src = g->f; src->M(&s);`) (0x4FE070, 0x4F9520).
+- Typed member/array fields instead of `*(int*)((char*)this+off)` casts stop VC6 hoisting a byte store (0x4C8A60).
+- `f(c ? 0 : g())` gives `xor eax`; `if (c) f(0); else f(g());` gives `push 0; jmp` (0x4FED00).
+- `test ecx,ecx; jle` around `rep stosd/stosb` = a plain zeroing loop, not memset (0x4C6240).
+- Separate `return 1` blocks kept apart in the original need distinct exits (0x4F9170).
+- Watch for swallowed pragmas: `#ifndef MATCHED_NATIVE#pragma intrinsic(strcpy)` on one line silently drops the pragma (0x5049E0).
+- An FP value that must stay on the x87 stack through a conditional `fidiv` is a `double` local (0x4066B0).
+- Reset a counter before its guarding if, not inside it, to keep it in its frame slot (0x42B300).
+- A byte-perfect switch dispatcher can still call the wrong targets: case bodies must be in original body-address order, and check_calls catches it (0x43A750).
+- A call argument in a named local (`int n = cmd[2];`) before a store of 0 lets the zero constant take the original's register (0x43C1A0).
+- A cross-jumped duplicate tail still makes a round-robin pick: `if (r) { f(r); return; } ...; if (r) f(r);` fixed a vptr register (0x5A5840).
+- A 2-entry byte switch table needs explicit case labels that goto the default label; a plain `break` case is dropped before lowering, and a separate `return 0` adds a third entry (0x59F6B0/0x59F750).
+- Compare-before-branch on struct bytes: put the right-hand field first (`c->x1 > c->x0`) for the original's load order (0x58B360).
+- Constant-arm ternaries (`b == 1 ? 2 : 3`) become setcc; `push 2 / push 3` before one shared call comes from if/else with a call in each arm (0x593D50).
+- `static inline C_vt62D238* W() { return g_6645c4->field_41c; }` then `W()->players_4c[p]` makes the global load come before the call args (fixed arg rotation in 0x5AF080 and this ebx/ebp in 0x5AF540).
+- A separate index local (`int ix = (p-1)*cols + col; r = items[ix];`) fixed an index/base register swap; reading an array element into a local before stores reproduces an early load (0x5AF080).
+- One body shared by many cases gives a byte-indexed two-level table; writing identical case bodies separately gives a single jump table (0x5AF760).
+- `acc += frac` loads the operand defined first: define frac before acc to fix fld/fadd order (0x5AEE00).
+- The first local to die with a param's home free takes that home: add an earlier-defined local to absorb it when a local needs its own slot (0x5BDFB0).
+- A byte write into a dead int's home (`*(unsigned char*)&x = z;`) reproduces a zone-byte store in place (0x5EC0B0; a real byte store, not a volatile hack).
+- A switch table covering a value that goes to default needs that case written with its own body; grouped labels (`case 2: case 3: case 4:`) can turn the table into a range compare (0x457EC0, 0x459090, 0x45AFE0).
+- A pointer local for the first member read (`t = tech_80c; t->Find(...)`) can raise `this` above another callee-saved candidate (0x456360).
+- Overload pitfall: `F(0)` binds to the int overload, so two identical tails can't cross-jump; write `(const char*)0` (0x45A820).
+- A float local compared inside a nested `if (vy >= 0)` gives `fld; fst [local]; fcomp`; with `&&` in one condition it is copied through an integer register (0x4511A0).
+- Pure-getter call order in a commutative sum (0x44B500, 0x459400) is a known VC6 order flip that every source spelling either keeps or trades for a register swap; both are whitelisted in check_calls.py KNOWN.
+- An inline helper taking a local by reference (`AddXZ(p, pos)`) stops VC6 caching member reads in stack temps (0x46BC20); `Add(sum, u->Get())` with a `const Vector3&` param adds straight from the returned temporary (`fadd [eax]`, 0x46D500).
+- A vector copy into a member through a pointer base (`lea r,[esi+off]`) comes from an inline setter on a view of the enclosing record (`((Rec*)&target_34C)->Set(v, r)`), not a pointer local or struct assignment (0x46E2D0, 0x46FE80).
+- Dead stores the original keeps (a reset then overwrites) come from an inline `Reset()` on a record view (0x46FE80).
+- `fld [g]; fadd [mem]` with the constant loaded first needs the rdata float global (`g_6209f8 + x`); a literal gets commuted (0x468560).
+- A colour counter `dec ebx` set after the zero-trip test is `0xff - i` written inline, not a separate counter (0x468560).
+- Float zeros as immediates instead of the int-zero register: construct the zeroing struct before `int n = 0` (0x46D500).
+- `{ unsigned* f = &flags; *f &= ~m; }` keeps the flags load late, after an x87 sequence (0x46E2D0, 0x46FE80).
+- Open: `Z(v)*Z(v)` does not reproduce `fld st0; fmulp` in 0x46DEF0/0x4701F0; the scheduler hoists x*x, so the 0x5EAF70 fix is context-dependent.

@@ -13,6 +13,157 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 
+#ifndef MATCHED_NATIVE
+// 0x58EA60 — "Objective Dialog" constructor (vtable 0x62AC80): dlg_obj
+// background, objtabs.slp tab shapes (+0x818), title, objectives text with
+// scroll bar, the two tab buttons (+0x810/+0x814, hidden without a second
+// page) and the close button (+0x80C).
+extern char g_662be0[];
+class T58EA60Aux {                // 0x1C bytes: shape file (ctor 0x51E7F0, dtor 0x51EAE0)
+public:
+    T58EA60Aux(char* name, int id);
+    ~T58EA60Aux();
+    char pad_00[0x14];
+    unsigned char valid_14;       // +0x14
+    char pad_15[0x1c - 0x15];
+};
+class T58EA60Btn {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C(); virtual void V10();
+    virtual void Show_14(int on);   // +0x14
+    char pad_04[0x2a8 - 4];
+    int f_2a8;                    // +0x2A8
+    int f_2ac;                    // +0x2AC
+    int f_2b0;                    // +0x2B0
+    int f_2b4;                    // +0x2B4
+    void M_4AF4D0(int index, T58EA60Aux* shape, int frame);
+    void M_5AED50(int a1);
+    void SetInt_4AF350(int v);
+    void M_4AF400(T58EA60Btn** list, short n);
+    int M_4AF870();
+};
+class T58EA60List {
+public:
+    char pad_00[0x138];
+    int f_138;                    // +0x138
+    int f_13c;                    // +0x13C
+    void M_4BBA80(int color, int a2);
+    void M_4BBA40(int v);
+    void M_4BBA60(int v);
+    void M_4BBAA0(int a1, int a2);
+    void M_4BB990(int* a1, int a2, int a3);
+};
+class T58EA60Obj6C { public: char* GetStr_4CFA00(int which); };
+struct T58EA60World { char pad_00[0x6c]; T58EA60Obj6C* obj_6c; };
+class B58EA60_4B0F30 {
+public:
+    B58EA60_4B0F30(char* name);   // 0x4B0F30
+    ~B58EA60_4B0F30();            // 0x4B11A0
+    char pad_00[0x800];
+};
+class C_vt62AC80_58EA60 : public B58EA60_4B0F30 {
+public:
+    void* p_800;                  // +0x800 title
+    T58EA60List* p_804;           // +0x804 objectives text
+    void* p_808;                  // +0x808 scroll bar
+    T58EA60Btn* p_80c;            // +0x80C close button
+    T58EA60Btn* p_810;            // +0x810 tab 0
+    T58EA60Btn* p_814;            // +0x814 tab 1
+    T58EA60Aux* aux_818;          // +0x818 tab shapes
+    int f_81c;                    // +0x81C
+    C_vt62AC80_58EA60(C_vt621F6C* parent);
+    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+                     int a9, int a10, int a11);
+    int Text_4A4830(void* parent, T58EA60List** out, char* text, int x, int y, int w, int h, int a8,
+                    int a9, int a10, int a11);
+    int Scroll_4A55F0(void** out, T58EA60List* list, int w);
+    int Add_4A3D40(void* parent, T58EA60Btn** out, int text, int text2, int x, int y, int w,
+                   int h, int a9, int a10, int id);
+    void M_58EF30(int mode);
+    void Tabs_4A1FF0(void** list, short n);
+    void SetCurrChild_4A1DD0(void* child);
+    void SetInt_4A38F0(int v);
+};
+
+// WIP (992 vs 985): in this TU only a scratch-register rotation is left: the
+// two slot +0x14 calls use edx/eax (original eax/edx) and the 0x41F6A0 colour
+// loads ecx/edx/eax (original eax/ecx/edx, stored in call order). Alone in a
+// scratch TU &p_804/&p_810 also swap edi/ebp. Tried: all 6 orders of the
+// p_810/p_814/p_804 zero stores, named GetStr result, world local, void 4AF870.
+WIP_FUNC(0x58EA60)
+C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
+    : B58EA60_4B0F30("Objective Dialog")
+{
+    int colors[4];
+    void* tabs[3];
+    *(int*)this = 0x62ac80;
+    p_800 = 0;
+    p_80c = 0;
+    p_810 = 0;
+    p_814 = 0;
+    p_804 = 0;
+    p_808 = 0;
+    f_81c = 0;
+    if (!Setup_4B0FA0(parent->M_460650(), parent, 0x1e5, 0x20b, "dlg_obj", 0xc360, 1))
+        return;
+    aux_818 = new T58EA60Aux("objtabs.slp", 0xcf0d);
+    if (aux_818 && !aux_818->valid_14) {
+        delete aux_818;
+        aux_818 = 0;
+    }
+    if (!Label_4A4570(this, &p_800, 0x2a9e, 0x28, 0x12, 0x18c, 0x28, 1, 1, 1, 0))
+        return;
+    if (!Text_4A4830(this, &p_804, g_662be0, 0x28, 0x42, 0x181, 0x167, 0x16, 0, 0, 1))
+        return;
+    if (!Scroll_4A55F0(&p_808, p_804, 0x14))
+        return;
+    p_804->M_4BBA80(p_804->f_138, p_804->f_13c);
+    p_804->M_4BBA40(0);
+    p_804->M_4BBA80(0, 0);
+    p_804->M_4BBA60(0);
+    p_804->M_4BBAA0(0, 0);
+    if (!Add_4A3D40(this, &p_810, 0x2a9e, 0, 0x1f, 0x1a9, 0x74, 0x3f, 0xb, 0, 0))
+        return;
+    p_810->M_4AF4D0(0, aux_818, 0);
+    p_810->M_4AF4D0(1, aux_818, 0);
+    p_810->M_5AED50(4);
+    p_810->SetInt_4AF350(0);
+    if (!Add_4A3D40(this, &p_814, 0x2aa0, 0, 0x94, 0x1a9, 0x74, 0x3f, 0xb, 0, 0))
+        return;
+    p_814->M_4AF4D0(0, aux_818, 2);
+    p_814->M_4AF4D0(1, aux_818, 2);
+    p_814->M_5AED50(4);
+    p_814->SetInt_4AF350(0);
+    if (!Add_4A3D40(this, &p_80c, 0xfa1, 0, 0x10e, 0x1bd, 0x91, 0x1e, 0, 0, 0))
+        return;
+    p_810->M_4AF400(&p_810, 2);
+    p_814->M_4AF400(&p_810, 2);
+    p_810->M_4AF870();
+    if (!((T58EA60World*)g_6645c4->field_41c)->obj_6c->GetStr_4CFA00(1)) {
+        p_810->Show_14(0);
+        p_814->Show_14(0);
+    }
+    T58EA60Btn* b = p_80c;
+    b->f_2a8 = 0x1b;
+    b->f_2ac = 0;
+    b->f_2b0 = 0;
+    b->f_2b4 = 0;
+    colors[0] = *(int*)g_6645c4->Entry_41F6A0(0x16);
+    colors[1] = *(int*)g_6645c4->Entry_41F6A0(0x1c);
+    colors[2] = *(int*)g_6645c4->Entry_41F6A0(0x16);
+    int* e = (int*)g_6645c4->Entry_41F6A0(0x16);
+    colors[3] = e[0];
+    p_804->M_4BB990(colors, e[1], e[2]);
+    M_58EF30(0);
+    tabs[0] = p_80c;
+    tabs[1] = p_804;
+    Tabs_4A1FF0(tabs, 2);
+    SetCurrChild_4A1DD0(p_80c);
+    SetInt_4A38F0(0);
+}
+#endif
+
 class Td58ee60 {
 public:
     void Other_58ee60();

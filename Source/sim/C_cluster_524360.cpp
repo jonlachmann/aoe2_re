@@ -380,6 +380,125 @@ void C_cluster_524360::Load_524AB0(int fd)
 #endif
 }
 
+// 0x524C10 — file an entry on its map tile's chain (+0x18, moving it off the
+// old one), raise its height (+0x24) to the tile's elevation plus the slope
+// offset at (x, y), and compute its screen offset (+0x00/+0x04).
+struct Tile524C10 {
+    char pad_00[4];
+    unsigned char shape_04;       // +0x04 slope shape 0..16
+    char pad_05;
+    unsigned char elev_06;        // +0x06
+    char pad_07[0x18 - 7];
+    T524Node* list_18;            // +0x18
+    char pad_1c[0x1c - 0x1c];
+};
+struct Map524C10 {
+    char pad_0000[0x8e8c];
+    Tile524C10** rows_8e8c;       // +0x8E8C
+    char pad_8e90[0x8eb2 - 0x8e90];
+    short tile_h_8eb2;            // +0x8EB2
+    short tile_w_8eb4;            // +0x8EB4
+};
+struct World524C10 { char pad_00[0x34]; Map524C10* map_34; };
+static inline float& Height524C10(T524Node* n) { return *(float*)&n->field_24; }
+MATCH_FUNC(0x524C10)
+void C_cluster_524360::Place_524C10(T524Node* n)
+{
+#ifndef MATCHED_NATIVE
+    int ix = (int)n->x_1c;
+    int iy = (int)n->y_20;
+    float fx = n->x_1c - ix;
+    float fy = n->y_20 - iy;
+    float v = 0;
+    float dz = 0;
+    if (n->owner_2c) {
+        T524Node** pp = &n->owner_2c->list_18;
+        while (*pp) {
+            if (*pp == n) {
+                *pp = (*pp)->chain_3c;
+                break;
+            }
+            pp = &(*pp)->chain_3c;
+        }
+    }
+    Tile524C10* tile = &((World524C10*)world_100)->map_34->rows_8e8c[iy][ix];
+    n->owner_2c = (T524Owner*)tile;
+    n->chain_3c = tile->list_18;
+    tile->list_18 = n;
+    switch (tile->shape_04) {
+    case 0:
+        dz = 0;
+        break;
+    case 1:
+        if (fy + fx < 1.0f) dz = fy; else dz = 1.0f - fx;
+        break;
+    case 2:
+        if (fy + fx < 1.0f) dz = fx; else dz = 1.0f - fy;
+        v = 1.0f;
+        break;
+    case 3:
+        if (fx > fy) dz = 1.0f - fx; else dz = 1.0f - fy;
+        break;
+    case 4:
+        if (fx > fy) dz = fy; else dz = fx;
+        break;
+    case 5:
+        dz = 1.0f - fx;
+        break;
+    case 6:
+        dz = 1.0f - fy;
+        v = 1.0f;
+        break;
+    case 7:
+        dz = fy;
+        break;
+    case 8:
+        dz = fx;
+        v = 1.0f;
+        break;
+    case 9:
+        dz = fx - fy;
+        if (dz < 0.0f) dz = -dz; else dz = 0;
+        break;
+    case 10:
+        dz = fx - fy;
+        if (!(dz > 0.0f)) dz = 0;
+        v = 1.0f;
+        break;
+    case 11:
+        dz = fy + fx;
+        if (dz < 1.0f) dz = 1.0f - dz; else dz = 0;
+        break;
+    case 12:
+        dz = fy + fx;
+        if (dz > 1.0f) dz = dz - 1.0f; else dz = 0;
+        break;
+    case 13:
+        if (fy + fx < 1.0f) dz = 1.0f - fx; else dz = fy;
+        break;
+    case 14:
+        if (fy + fx < 1.0f) dz = 1.0f - fy; else dz = fx;
+        v = 1.0f;
+        break;
+    case 15:
+        if (fx > fy) dz = fx; else dz = fy;
+        v = 1.0f;
+        break;
+    case 16:
+        if (fx > fy) dz = 1.0f - fy; else dz = 1.0f - fx;
+        v = 1.0f;
+        break;
+    }
+    float z = tile->elev_06 + dz;
+    if (z > Height524C10(n))
+        Height524C10(n) = z;
+    Map524C10* map = ((World524C10*)world_100)->map_34;
+    n->x_00 = (short)((fy + fx) * map->tile_w_8eb4);
+    float a = v + fy + 1.0f - fx;
+    n->field_04 = (short)((a - Height524C10(n)) * ((World524C10*)world_100)->map_34->tile_h_8eb2);
+#endif
+}
+
 // 0x524F30 — play an entry's sound (flag 8) panned/attenuated by its map
 // position relative to the view: pan from the screen x offset, volume from
 // the depth and the off-screen distance; inaudible below -5000.

@@ -162,7 +162,7 @@ void sub_42AFB0();  // size 243, calls 2, wip, module game
 void sub_42B0B0();  // size 268, calls 2, matched, module game
 void sub_42B1C0();  // size 179, calls 5, matched, module game
 void sub_42B280();  // size 113, calls 1, matched, module game
-void sub_42B300();  // size 232, calls 2, wip, module game
+void sub_42B300();  // size 232, calls 2, matched, module game
 void sub_42B3F0();  // size 958, calls 6, lifted, module game
 void sub_42B7B0();  // size 520, calls 8, matched, module game
 void sub_42B9C0();  // size 192, calls 3, matched, module game

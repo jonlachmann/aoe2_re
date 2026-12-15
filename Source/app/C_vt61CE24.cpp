@@ -1110,6 +1110,207 @@ int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     return 1;
 }
 
+// 0x48C430 — vtable load slot (base load of the 0x48C860 save): reset via
+// 0x492340, base load 0x41A280, +0x4E = 0x1E, the movement fields, the +0x108
+// path chain (each node new'd and loaded through 0x4A6C90, linked in front),
+// the +0x10C path and +0x110 mover (presence flags, version >= 10.1), the
+// three vectors, +0x114, the +0xD8 record array (grown by 0x48E4F0) and the
+// version-gated +0x118/+0x11C/+0x128 fields. Returns 0 when an allocation fails.
+struct T48C860Vec {
+    float x, y, z;
+    T48C860Vec() : x(0), y(0), z(0) {}
+};
+class T48C860Path {
+public:
+    char pad_00[4];
+    T48C860Path* next_04;         // +0x04
+    char pad_08[0x34 - 8];
+    T48C860Path();                // 0x4A6930
+    void Load_4A6C90(int fd);
+    void Save_4A6BF0(void* fd);
+};
+class T48C860Mover {
+public:
+    T48C860Vec vel;               // +0x00
+    T48C860Vec acc;               // +0x0C
+    T48C860Mover();               // 0x4A68A0
+};
+class T48C860Unit {
+public:
+    virtual void v00();
+    char pad_04[0x4e - 4];
+    char b_4e;                                // +0x4E
+    char pad_4f[0xa8 - 0x4f];
+    int f_a8, f_ac, f_b0, f_b4, f_b8, f_bc;   // +0xA8..+0xBC
+    char f_c0;                                // +0xC0
+    char pad_c1[3];
+    int f_c4, f_c8, f_cc, f_d0;               // +0xC4..+0xD0
+    char f_d4, f_d5;                          // +0xD4/+0xD5
+    char pad_d6[2];
+    char* records_d8;                         // +0xD8, 12-byte stride
+    int count_dc;                             // +0xDC
+    int f_e0;                                 // +0xE0
+    char vec_e4[12];                          // +0xE4
+    char vec_f0[12];                          // +0xF0
+    char vec_fc[12];                          // +0xFC
+    T48C860Path* path_108;                    // +0x108
+    T48C860Path* path_10c;                    // +0x10C
+    char* mover_110;                          // +0x110
+    int f_114;                                // +0x114
+    int f_118;                                // +0x118
+    char f_11c[12];                           // +0x11C
+    int f_128;                                // +0x128
+    void Base_41A3B0(void* fd);
+    void Save_48C860(void* fd);
+    void Reset_492340(int fd);
+    void Base_41A280(int fd, int a2);
+    int Grow_48E4F0(int n);
+    int Load_48C430(int fd, int a2);
+};
+MATCH_FUNC(0x48C430)
+int T48C860Unit::Load_48C430(int fd, int a2)
+{
+    Reset_492340(fd);
+    Base_41A280(fd, a2);
+    b_4e = 0x1e;
+    sub_4BE980(fd, (char*)&f_a8, 4);
+    sub_4BE980(fd, (char*)&f_ac, 4);
+    sub_4BE980(fd, (char*)&f_b0, 4);
+    sub_4BE980(fd, (char*)&f_b4, 4);
+    sub_4BE980(fd, (char*)&f_b8, 4);
+    sub_4BE980(fd, (char*)&f_bc, 4);
+    sub_4BE980(fd, (char*)&f_c4, 4);
+    sub_4BE980(fd, (char*)&f_c8, 4);
+    sub_4BE980(fd, (char*)&f_cc, 4);
+    sub_4BE980(fd, (char*)&f_d0, 4);
+    sub_4BE980(fd, &f_d4, 1);
+    sub_4BE980(fd, &f_d5, 1);
+    if (g_6611fc >= 9.58f)
+        sub_4BE980(fd, &f_c0, 1);
+    int n;
+    T48C860Path* prev = 0;
+    sub_4BE980(fd, (char*)&n, 4);
+    for (int i = 0; i < n; i++) {
+        T48C860Path* p = new T48C860Path();
+        if (!p)
+            return 0;
+        p->Load_4A6C90(fd);
+        p->next_04 = prev;
+        prev = p;
+    }
+    path_108 = prev;
+    if (g_6611fc >= 10.1f) {
+        int has;
+        sub_4BE980(fd, (char*)&has, 4);
+        if (has == 1) {
+            path_10c = new T48C860Path();
+            if (!path_10c)
+                return 0;
+            path_10c->Load_4A6C90(fd);
+        }
+    }
+    int has2;
+    T48C860Vec v;
+    sub_4BE980(fd, (char*)&has2, 4);
+    if (has2 == 1) {
+        mover_110 = (char*)new T48C860Mover();
+        if (!mover_110)
+            return 0;
+        sub_4BE980(fd, (char*)&v, 12);
+        ((T48C860Mover*)mover_110)->vel = v;
+        sub_4BE980(fd, (char*)&v, 12);
+        ((T48C860Mover*)mover_110)->acc = v;
+    }
+    sub_4BE980(fd, vec_e4, 12);
+    sub_4BE980(fd, vec_f0, 12);
+    sub_4BE980(fd, vec_fc, 12);
+    sub_4BE980(fd, (char*)&f_114, 4);
+    int cnt;
+    sub_4BE980(fd, (char*)&cnt, 4);
+    if (cnt > 0) {
+        if (!Grow_48E4F0(cnt))
+            return 0;
+        for (int j = 0; j < cnt; j++) {
+            sub_4BE980(fd, (char*)&v, 12);
+            ((T48C860Vec*)records_d8)[j] = v;
+        }
+    }
+    count_dc = cnt;
+    if (g_6611fc >= 10.05f) {
+        sub_4BE980(fd, (char*)&f_118, 4);
+        sub_4BE980(fd, f_11c, 12);
+        if (g_6611fc >= 10.06f)
+            sub_4BE980(fd, (char*)&f_128, 4);
+        else
+            f_128 = 0;
+    } else {
+        f_118 = 0;
+        f_128 = 0;
+    }
+    if (g_6611fc == 10.64f) {
+        int tmp;
+        sub_4BE980(fd, (char*)&tmp, 4);
+    }
+    return 1;
+}
+
+// 0x48C860 — vtable save slot: the base save 0x41A3B0, the movement fields
+// +0xA8..+0xD5/+0xC0, the +0x108 path chain (count, then each node through
+// 0x4A6BF0, last first), the +0x10C path and +0x110 mover (presence flags),
+// the three +0xE4/+0xF0/+0xFC vectors, +0x114, the +0xD8 record array
+// (+0xDC count, 12 bytes each), +0x118, +0x11C and +0x128.
+MATCH_FUNC(0x48C860)
+void T48C860Unit::Save_48C860(void* fd)
+{
+    Base_41A3B0(fd);
+    sub_4BEBD0(fd, &f_a8, 4);
+    sub_4BEBD0(fd, &f_ac, 4);
+    sub_4BEBD0(fd, &f_b0, 4);
+    sub_4BEBD0(fd, &f_b4, 4);
+    sub_4BEBD0(fd, &f_b8, 4);
+    sub_4BEBD0(fd, &f_bc, 4);
+    sub_4BEBD0(fd, &f_c4, 4);
+    sub_4BEBD0(fd, &f_c8, 4);
+    sub_4BEBD0(fd, &f_cc, 4);
+    sub_4BEBD0(fd, &f_d0, 4);
+    sub_4BEBD0(fd, &f_d4, 1);
+    sub_4BEBD0(fd, &f_d5, 1);
+    sub_4BEBD0(fd, &f_c0, 1);
+    int n = 0;
+    T48C860Path* p = path_108;
+    while (p) {
+        p = p->next_04;
+        n++;
+    }
+    sub_4BEBD0(fd, &n, 4);
+    for (int i = 0; i < n; i++) {
+        T48C860Path* q = path_108;
+        for (int k = n - i - 1; k > 0; k--)
+            q = q->next_04;
+        q->Save_4A6BF0(fd);
+    }
+    int has = path_10c != 0;
+    sub_4BEBD0(fd, &has, 4);
+    if (has == 1)
+        path_10c->Save_4A6BF0(fd);
+    int has2 = mover_110 != 0;
+    sub_4BEBD0(fd, &has2, 4);
+    if (has2 == 1) {
+        sub_4BEBD0(fd, mover_110, 12);
+        sub_4BEBD0(fd, mover_110 + 12, 12);
+    }
+    sub_4BEBD0(fd, vec_e4, 12);
+    sub_4BEBD0(fd, vec_f0, 12);
+    sub_4BEBD0(fd, vec_fc, 12);
+    sub_4BEBD0(fd, &f_114, 4);
+    sub_4BEBD0(fd, &count_dc, 4);
+    for (int j = 0; j < count_dc; j++)
+        sub_4BEBD0(fd, records_d8 + j * 12, 12);
+    sub_4BEBD0(fd, &f_118, 4);
+    sub_4BEBD0(fd, f_11c, 12);
+    sub_4BEBD0(fd, &f_128, 4);
+}
+
 // 0x48CAE0 — vtable +0x40: set the graphic (null = the unit's default at
 // [+0x08]+0x18), remembering the previous one, then resync the facing.
 struct T48CAE0Unit {
@@ -1209,6 +1410,10 @@ float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
 // step once before the d < 0 branch (fsubr/fadd [+0xB8]) and hoists the
 // fld +0xB8 shared by the wrap arms. Tried: a double step local, a float
 // temp for the snap value, field = field + c / c + field forms.
+// W6-3: `double d` fixes the snap-path fxch and the step block shape but turns
+// every d compare into `fcom qword` (original: dword), so d is a float the
+// original keeps on the x87 stack; (c / n) * d order, float-global compares
+// and a double step local before the branch did not close it either.
 struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
 struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
 struct T48CC70World { char pad_00[0x10]; unsigned int time_10; };
@@ -1597,12 +1802,12 @@ struct T48D8D0Owner {
     int f9c;                      // +0x9C
 };
 extern int g_66dfc0;
+static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 // 0x48D8D0 — vtable +0x1C4: can the unit reach object id (obstruction path
 // finder, ignoring the target)? Optionally returns the path length.
-// Remaining diff: only the length copy; the original moves +0x18 with
-// fld/fstp, ours with mov. Tried: inline float/double getter, *1.0f,
-// (float)(double) cast, pragma sweep (none closer).
-WIP_FUNC(0x48D8D0)
+// The length is copied through a static inline field getter (fld/fstp, not
+// mov), the fix W3-A found for 0x4A7CC0.
+MATCH_FUNC(0x48D8D0)
 int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
 {
     C_vt61CE24* u = ((T48D580Owner*)field_0C)->f8c->Find_5EA420(id);
@@ -1619,7 +1824,7 @@ int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
         return 0;
     if (out) {
         pts.Len_4A70C0();
-        *out = pts.len_18;
+        *out = LenP_48D8D0(&pts);
     }
     return 1;
 }
@@ -2231,8 +2436,11 @@ public:
 extern unsigned int g_6219a8;
 extern unsigned int g_6219ac;
 #endif
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x48EAE0)
+// x87 shape: `double dz` keeps d.z on the stack for the first length, an
+// inline Z() accessor called twice gives the second square from the stack,
+// and the GetAt index in a named local fixes the scratch-register rotation.
+static inline float Z_48EAE0(const Vector3& v) { return v.z; }
+MATCH_FUNC(0x48EAE0)
 int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8)
 {
 #ifndef MATCHED_NATIVE
@@ -2250,7 +2458,7 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
     if (field_10C && ((T48EAE0Path*)field_10C)->pts_10 && ((T48EAE0Path*)field_10C)->state_1c == 2) {
         Vector3 d;
         d = vec_E4 - ((T48EAE0Path*)field_10C)->pts_10->GetAt_4A6EE0(0);
-        float dz = d.z;
+        double dz = d.z;
         if ((float)sqrt(d.x * d.x + dz * dz) > 1.0000000e-7f)
             p->PushFront_4A6F50(vec_E4);
         for (int i = 0; i < ((T48EAE0Path*)field_10C)->pts_10->count_0c; i++)
@@ -2284,8 +2492,9 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
             goal.y = z;           // sic: the original stores (x, z, y)
             goal.z = y;
             Vector3 d;
-            d = goal - p->GetAt_4A6EE0(p->count_0c - 1);
-            if ((float)sqrt(d.z * d.z + d.x * d.x) > 1.0000000e-7f)
+            int k = p->count_0c - 1;
+            d = goal - p->GetAt_4A6EE0(k);
+            if ((float)sqrt(Z_48EAE0(d) * Z_48EAE0(d) + d.x * d.x) > 1.0000000e-7f)
                 p->Append_4A6FF0(goal);
         }
         ((T48EAE0Path*)field_108)->Set_4A6AC0(p, a5, a1);

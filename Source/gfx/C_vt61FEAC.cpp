@@ -7,8 +7,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // Dialog"), mode a2 at +0x808, then the dialog frame (0x4B0FA0, 540x35),
 // the label (0x4A4570, string 0x2668 / 0x266D by mode) and the message edit
 // box (0x4A4CE0), focused (0x4A1DD0).
-// WIP: one register rotation in the label call (orig label id in eax, slot
-// address in ecx; ours ecx/edx); &&-chain, early returns, ternary forms same.
+// The label id as an if/else-assigned local (not an inline ternary argument)
+// gives the original's eax/ecx picks in the label call.
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
 class S44EE00Area { public: int Get_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
 extern int g_66BDAC;
@@ -31,14 +31,19 @@ public:
     int mode_808;
     C_vt61FEAC_44EE00(S44EE00Area* area, int mode);
 };
-WIP_FUNC(0x44EE00)
+MATCH_FUNC(0x44EE00)
 C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
     : B44EE00_4B0F30("Send Quick Message Dialog"), mode_808(mode)
 {
     *(int*)this = 0x61feac;
     if (!Setup_4B0FA0(area->Get_460650(), area, 0x21c, 0x23, area->M_4A3D20(area->M_4A3D30(1))))
         return;
-    if (!AddLabel_4A4570(this, &label_804, mode_808 ? 0x266d : 0x2668, 5, 5, 0x78, 0x19, 4, 1, 1, 0))
+    int text;
+    if (mode_808 == 0)
+        text = 0x2668;
+    else
+        text = 0x266d;
+    if (!AddLabel_4A4570(this, &label_804, text, 5, 5, 0x78, 0x19, 4, 1, 1, 0))
         return;
     if (!AddEdit_4A4CE0(this, &edit_800, (void*)0x662be0, 0x41, 0, 0x82, 5, 0x195, 0x19, 0xb, 1,
                         g_66BDAC, 1))

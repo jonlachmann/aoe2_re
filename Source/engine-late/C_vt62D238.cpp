@@ -2996,6 +2996,344 @@ void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* 
                                                             name, civ, 1);
 }
 
+// 0x5E7CD0 — slot +0x84: restore the player part of a v1.01 saved game:
+// read +0x80, slots +0x110 / +0x78, build the setup's player map, reset the
+// players (0x4AE920), skip the per-player byte pairs, read every player's
+// objects (slot +0x5C under the fixed id), skip 13 bytes, let each player
+// read its block (slot +0x64, version 1.0; gaia stands in for unmapped ones)
+// and reassign the AI files (slot +0x2C).
+extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
+#include "ui/S4CGetBulk.hpp"
+class T5E7CD0World : public C_vt62D238 {
+public:
+    void LoadPlayers_5E7CD0(int fd, void* setup);
+    void LoadPlayers_5E7FA0(int fd, void* setup);
+    void LoadPlayers_5E8290(int fd, void* setup);
+    void LoadPlayers_5E85D0(int fd, void* setup);
+};
+MATCH_FUNC(0x5E7CD0)
+void T5E7CD0World::LoadPlayers_5E7CD0(int fd, void* setup)
+{
+    int a;
+    int b;
+    int c;
+    int id;
+    int f20;
+    char f24;
+    short f28;
+    int objs;
+    char skip13[13];
+    int map[9];
+    int i;
+    int v80;
+    char x;
+    char y;
+    sub_4BE980(fd, &v80, 4);
+    Init6C_110(fd, this);
+    Load_078(fd);
+    short n = player_count_48;
+    for (i = 0; i < n; i++)
+        for (i = 0; i < 9; i++)
+            map[i] = -1;
+    for (i = 0; i < player_count_48; i++)
+        map[((int*)((char*)setup + 0x270))[i]] = i;
+    for (i = 0; i < player_count_48; i++)
+        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+    int count;
+    sub_4BE980(fd, &count, 4);
+    for (i = 0; i < count; i++) {
+        sub_4BE980(fd, &x, 1);
+        sub_4BE980(fd, &y, 1);
+    }
+    field_80 = v80;
+    for (int k = 0; k < count; k++) {
+        sub_4BE980(fd, &objs, 4);
+        for (int j = 0; j < objs; j++) {
+            sub_4BE980(fd, &a, 4);
+            sub_4BE980(fd, &b, 4);
+            sub_4BE980(fd, &c, 4);
+            sub_4BE980(fd, &id, 4);
+            sub_4BE980(fd, &f28, 2);
+            sub_4BE980(fd, &f24, 1);
+            sub_4BE980(fd, &f20, 4);
+            if (k < player_count_48 && map[k] >= 0 && players_4c[k] != 0) {
+                fixed_8c = 1;
+                fixed_id_88 = id;
+                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                fixed_8c = 0;
+            }
+        }
+    }
+    sub_4BE980(fd, skip13, 13);
+    for (i = 1; i < count; i++) {
+        T5E5CF0Player* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
+            p->LoadA_064(fd, map, 1.0f);
+        else
+            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.0f);
+    }
+    sub_4BE860(fd);
+    for (int j = 1; j < player_count_48; j++) {
+        int q = j - 1;
+        if (j >= count)
+            break;
+        if (players_4c[j])
+            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+                ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
+                ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
+                ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
+                ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
+    }
+}
+
+// 0x5E7FA0 — slot +0x88: 0x5E7CD0 for a v1.02/1.03 saved game (clears
+// g_7726b8 first, version 1.03, objects need only a mapped player).
+MATCH_FUNC(0x5E7FA0)
+void T5E7CD0World::LoadPlayers_5E7FA0(int fd, void* setup)
+{
+    int a;
+    int b;
+    int c;
+    int id;
+    int f20;
+    char f24;
+    short f28;
+    int objs;
+    char skip13[13];
+    int map[9];
+    int i;
+    int v80;
+    char x;
+    char y;
+    g_7726b8 = 0;
+    sub_4BE980(fd, &v80, 4);
+    Init6C_110(fd, this);
+    Load_078(fd);
+    short n = player_count_48;
+    for (i = 0; i < n; i++)
+        for (i = 0; i < 9; i++)
+            map[i] = -1;
+    for (i = 0; i < player_count_48; i++)
+        map[((int*)((char*)setup + 0x270))[i]] = i;
+    for (i = 0; i < player_count_48; i++)
+        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+    int count;
+    sub_4BE980(fd, &count, 4);
+    for (i = 0; i < count; i++) {
+        sub_4BE980(fd, &x, 1);
+        sub_4BE980(fd, &y, 1);
+    }
+    field_80 = v80;
+    for (int k = 0; k < count; k++) {
+        sub_4BE980(fd, &objs, 4);
+        for (int j = 0; j < objs; j++) {
+            sub_4BE980(fd, &a, 4);
+            sub_4BE980(fd, &b, 4);
+            sub_4BE980(fd, &c, 4);
+            sub_4BE980(fd, &id, 4);
+            sub_4BE980(fd, &f28, 2);
+            sub_4BE980(fd, &f24, 1);
+            sub_4BE980(fd, &f20, 4);
+            if (map[k] >= 0 && players_4c[map[k]] != 0) {
+                fixed_8c = 1;
+                fixed_id_88 = id;
+                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                fixed_8c = 0;
+            }
+        }
+    }
+    sub_4BE980(fd, skip13, 13);
+    for (i = 1; i < count; i++) {
+        T5E5CF0Player* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
+            p->LoadA_064(fd, map, 1.03f);
+        else
+            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.03f);
+    }
+    sub_4BE860(fd);
+    for (int j = 1; j < player_count_48; j++) {
+        int q = j - 1;
+        if (j >= count)
+            break;
+        if (players_4c[j] && map[j] > -1)
+            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+                ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
+                ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
+                ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
+                ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
+    }
+}
+
+// 0x5E8290 — slot +0x8C: 0x5E7FA0 for a v1.04 saved game (skips a leading
+// raw block first).
+MATCH_FUNC(0x5E8290)
+void T5E7CD0World::LoadPlayers_5E8290(int fd, void* setup)
+{
+    int a;
+    int b;
+    int c;
+    int id;
+    int f20;
+    char f24;
+    short f28;
+    int objs;
+    char skip13[13];
+    int map[9];
+    int i;
+    int v80;
+    char x;
+    char y;
+    int skip;
+    g_7726b8 = 0;
+    sub_4BE920(fd, &skip, 4);
+    if (skip > 0) {
+        void* buf = sub_5F8F80(skip);
+        if (buf == 0) {
+            sub_4BE860(fd);
+            return;
+        }
+        sub_4BE920(fd, buf, skip);
+        sub_5F90B0(buf);
+    }
+    sub_4BE980(fd, &v80, 4);
+    Init6C_110(fd, this);
+    Load_078(fd);
+    short n = player_count_48;
+    for (i = 0; i < n; i++)
+        for (i = 0; i < 9; i++)
+            map[i] = -1;
+    for (i = 0; i < player_count_48; i++)
+        map[((int*)((char*)setup + 0x270))[i]] = i;
+    for (i = 0; i < player_count_48; i++)
+        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+    int count;
+    sub_4BE980(fd, &count, 4);
+    for (i = 0; i < count; i++) {
+        sub_4BE980(fd, &x, 1);
+        sub_4BE980(fd, &y, 1);
+    }
+    field_80 = v80;
+    for (int k = 0; k < count; k++) {
+        sub_4BE980(fd, &objs, 4);
+        for (int j = 0; j < objs; j++) {
+            sub_4BE980(fd, &a, 4);
+            sub_4BE980(fd, &b, 4);
+            sub_4BE980(fd, &c, 4);
+            sub_4BE980(fd, &id, 4);
+            sub_4BE980(fd, &f28, 2);
+            sub_4BE980(fd, &f24, 1);
+            sub_4BE980(fd, &f20, 4);
+            if (map[k] >= 0 && players_4c[map[k]] != 0) {
+                fixed_8c = 1;
+                fixed_id_88 = id;
+                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                fixed_8c = 0;
+            }
+        }
+    }
+    sub_4BE980(fd, skip13, 13);
+    for (i = 1; i < count; i++) {
+        T5E5CF0Player* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
+            p->LoadA_064(fd, map, 1.04f);
+        else
+            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.04f);
+    }
+    sub_4BE860(fd);
+    for (int j = 1; j < player_count_48; j++) {
+        int q = j - 1;
+        if (j >= count)
+            break;
+        if (players_4c[j] && map[j] > -1)
+            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+                ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
+                ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
+                ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
+                ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
+    }
+}
+
+// 0x5E85D0 — slot +0x90: v1.05 saved game, 0x5E88C0 without the second
+// per-player block (LoadA only, version 1.04).
+MATCH_FUNC(0x5E85D0)
+void T5E7CD0World::LoadPlayers_5E85D0(int fd, void* setup)
+{
+    int skip;
+    int a;
+    int b;
+    int c;
+    int id;
+    int f20;
+    char f24;
+    short f28;
+    int objs;
+    int map[9];
+    int i;
+    g_7726b8 = 0;
+    sub_4BE920(fd, &skip, 4);
+    if (skip > 0) {
+        void* buf = sub_5F8F80(skip);
+        if (buf == 0) {
+            sub_4BE860(fd);
+            return;
+        }
+        sub_4BE920(fd, buf, skip);
+        sub_5F90B0(buf);
+    }
+    int v80;
+    sub_4BE980(fd, &v80, 4);
+    Init6C_110(fd, this);
+    Load_078(fd);
+    short n = player_count_48;
+    for (i = 0; i < n; i++)
+        for (i = 0; i < 9; i++)
+            map[i] = -1;
+    for (i = 0; i < player_count_48; i++)
+        map[((int*)((char*)setup + 0x270))[i]] = i;
+    for (i = 0; i < player_count_48; i++)
+        ((T5E5CF0Player*)players_4c[i])->M_4AE920();
+    int count;
+    sub_4BE980(fd, &count, 4);
+    for (i = 1; i < count; i++) {
+        T5E5CF0Player* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
+            p->LoadA_064(fd, map, 1.04f);
+        else
+            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.04f);
+    }
+    field_80 = v80;
+    for (int k = 0; k < count; k++) {
+        sub_4BE980(fd, &objs, 4);
+        for (int j = 0; j < objs; j++) {
+            sub_4BE980(fd, &a, 4);
+            sub_4BE980(fd, &b, 4);
+            sub_4BE980(fd, &c, 4);
+            sub_4BE980(fd, &id, 4);
+            sub_4BE980(fd, &f28, 2);
+            sub_4BE980(fd, &f24, 1);
+            sub_4BE980(fd, &f20, 4);
+            if (map[k] >= 0 && players_4c[map[k]] != 0) {
+                fixed_id_88 = id;
+                fixed_8c = 1;
+                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                fixed_8c = 0;
+            }
+        }
+    }
+    sub_4BE860(fd);
+    for (int j = 1; j < player_count_48; j++) {
+        int q = j - 1;
+        if (j >= count)
+            break;
+        if (players_4c[j] && map[j] > -1)
+            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+                ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
+                ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
+                ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
+                ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
+    }
+}
+
 // 0x5E88C0 — slot +0x94: restore the player part of a v1.06 saved game:
 // skip a block, read +0x80, slots +0x110 / +0x78, build the setup's player
 // map, reset the players (0x4AE920), let each player read its two blocks

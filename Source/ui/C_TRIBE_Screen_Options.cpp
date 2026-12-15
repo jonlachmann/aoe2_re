@@ -3418,6 +3418,55 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
     }
 }
 
+// 0x504560 — fill the selected-line list (+0x828) with the hotkeys of a
+// group: one line per named entry, value (group << 16) + index, text the key
+// name (with the ctrl/alt/shift bits cleared) or "???" when unbound; keep the
+// selection.
+class T504560Hk {
+public:
+    int Count_4731E0(int group);
+    int Key_472E50(int row, int col, unsigned char* a, unsigned char* b,
+                   unsigned char* c);
+};
+#define Lst504560(p) ((C_pnl_lst*)(p))
+#define Hk504560(p) ((T504560Hk*)(p))
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x504560)
+void C_TRIBE_Screen_Options::M_504560(int group)
+{
+    char buf[256] = "";
+    char name[256];
+    unsigned char a, b, c;
+    int sel = Lst504560(field_828)->M_4BD3E0();
+    Lst504560(field_828)->M_4BD5E0();
+    int n = Hk504560(field_83c)->Count_4731E0(group);
+    for (int i = 0; i < n; i++) {
+        field_83c->Name_473010(group, i, name);
+        if (name[0]) {
+            int v = (group << 16) + i;
+            int key = Hk504560(field_83c)->Key_472E50(group, i, &a, &b, &c);
+            if (!key && !a && !b && !c)
+                sub_5FCE14(buf, "???");
+            else {
+                if (a)
+                    key &= 0xbfffffff;
+                if (b)
+                    key &= 0xdfffffff;
+                if (c)
+                    key &= 0xefffffff;
+                strcpy(buf, g_6645c4->Name_5BCAD0(key, a, b, c));
+            }
+            int line = Lst504560(field_828)->M_4BD400(v);
+            if (line < 0)
+                Lst504560(field_828)->M_4BCFB0((int)name, (int)buf, v);
+            else
+                Lst504560(field_828)->M_4BD2B0(line, (int)name, (int)buf, v);
+        }
+    }
+    Lst504560(field_828)->M_4BCEB0(sel);
+}
+#pragma function(strcpy)
+
 // 0x504720 — refill the hotkey list from the hotkey table's group names.
 MATCH_FUNC(0x504720)
 void C_TRIBE_Screen_Options::Fill_504720()
@@ -3554,8 +3603,11 @@ int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
 // WIP: 45 diff lines. Original keeps `col` (sel & 0xFF) memory-only (computed
 // in eax) with spill slots line=+4, col=+8; ours computes col via edi and
 // swaps the two slots. Tried hit[3]/hit[2] arrays, sel reuse as line,
-// in-place row/col, declaration order, permute.py.
-#ifndef MATCHED_NATIVE#pragma intrinsic(strcpy)
+// in-place row/col, declaration order, permute.py; w6: separate v/row/col
+// locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
+// on one line (the strcpy pragma was swallowed; strcpy is now inline).
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
 #define Lst5049E0(p) ((C_pnl_lst*)(p))
 WIP_FUNC(0x5049E0)
 void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,

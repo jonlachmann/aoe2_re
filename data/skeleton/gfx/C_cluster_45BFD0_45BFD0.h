@@ -7,5 +7,5 @@
 class C_cluster_45BFD0 {
 public:
     void method_000();  // sub_45BFD0 [wip] — Source/gfx/C_vt6203EC.cpp
-    void method_001();  // sub_45C100 [lifted]
+    void method_001();  // sub_45C100 [matched] — Source/gfx/C_vt6203EC.cpp
 };

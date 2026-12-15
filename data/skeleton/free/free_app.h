@@ -45,7 +45,7 @@ void sub_406230();  // size 150, calls 2, matched, module app
 void sub_4062D0();  // size 47, calls 1, matched, module app
 void sub_406460();  // size 207, calls 2, matched, module app
 void sub_406550();  // size 162, calls 3, matched, module app
-void sub_4066B0();  // size 369, calls 1, wip, module app
+void sub_4066B0();  // size 369, calls 1, matched, module app
 void sub_407360();  // size 103, calls 2, matched, module app
 void sub_4073F0();  // size 103, calls 1, matched, module app
 void sub_407460();  // size 162, calls 2, matched, module app

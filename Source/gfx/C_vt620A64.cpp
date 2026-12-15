@@ -246,6 +246,118 @@ struct TUGRec {
 
 
 
+#ifndef MATCHED_NATIVE
+// 0x46AB90 — destructor body: release every member still linked to the
+// group (+0x78), stopping the ones that may rejoin and, for a whole-world
+// group with an order, re-sending them at the order target (slot +0xA0);
+// free the id / record / formation / +0x330 arrays, clear the event list
+// (0x4727D0), then the +0x340 / +0x174 / +0x130 member dtors and the
+// 0x488350 base dtor.
+// local view: an EH dtor needs real member / base dtors.
+// WIP: two scratch-register picks differ: the member test loads +0x78 into ecx
+// and +0xC4 into eax (original: eax / ecx), and the ids_D8 free after the loop
+// uses edx (original eax); the rest is exact. Tried flipping the compare, inline
+// compare helpers, id / ids / world locals, permute.py (8 rounds, no gain).
+class B46AB90_488350 {
+public:
+    virtual void vslot_00();
+    ~B46AB90_488350();            // 0x488350
+    char pad_04[0x130 - 4];
+};
+struct M46AB90_4695B0 {
+    ~M46AB90_4695B0();            // 0x4695B0 formation path list
+    char pad_00[0x44];
+};
+struct M46AB90_46A280 {
+    ~M46AB90_46A280();            // 0x46A280 per-rank groups
+    char pad_00[0x1bc];
+};
+struct M46AB90_43F8C0 {
+    ~M46AB90_43F8C0();            // 0x43F8C0 saved formation list
+    char pad_00[0xc];
+};
+struct TUGEff46AB90 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+class C_vt620A64_46AB90 : public B46AB90_488350 {
+public:
+    M46AB90_4695B0 path_130;      // +0x130
+    M46AB90_46A280 ranks_174;     // +0x174
+    char pad_330[0x340 - 0x330];
+    M46AB90_43F8C0 saved_340;     // +0x340
+    ~C_vt620A64_46AB90();
+};
+WIP_FUNC(0x46AB90)
+C_vt620A64_46AB90::~C_vt620A64_46AB90()
+{
+    C_vt620A64* g = (C_vt620A64*)this;
+    C_vt61CE24* t = 0;
+    if (g->target_34C != -1) {
+        if (g->field_350 == 1)
+            t = World()->GetObject_5EA420(g->target_34C);
+        else {
+            TUGEff46AB90* e = (TUGEff46AB90*)World()->FindEffect_5EB0F0(g->target_34C);
+            if (e && e->count_d0 > 0) {
+                int* ids = e->ids_d8;
+                t = World()->GetObject_5EA420(ids[0]);
+            }
+        }
+    }
+    if (g->ids_D8) {
+        if (World()) {
+            for (int i = 0; i < g->count_D0; i++) {
+                C_vt61CE24* u = World()->GetObject_5EA420(g->ids_D8[i]);
+                if (u && u->field_78 == g->id_C4) {
+                    u->field_78 = -1;
+                    if (u->Moving_48F7F0() == 1 && g->CanJoin_46C4B0(g->ids_D8[i]) == 1) {
+                        u->Stop_48F830();
+                        u->M_4921F0();
+                    }
+                    if (g->field_F4 == 1 && g->field_33C != -1) {
+                        u->M_4088A0();
+                        u->Stop_48F830();
+                        if (t)
+                            u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+                        else
+                            u->M_408060(0, g->pos_354[0], g->pos_354[2], 0);
+                    }
+                }
+            }
+        }
+        sub_5F90B0(g->ids_D8);
+        g->ids_D8 = 0;
+    }
+    if (g->recs_DC) {
+        sub_5F90B0(g->recs_DC);
+        g->recs_DC = 0;
+    }
+    g->count_D0 = 0;
+    g->cap_D4 = 0;
+    if (g->ids_E4) {
+        sub_5F90B0(g->ids_E4);
+        g->ids_E4 = 0;
+    }
+    g->count_E4 = 0;
+    C_cluster_465B10* f = g->form_EC;
+    if (f) {
+        f->Clear_465B50();
+        sub_5F90B0(f);
+        g->form_EC = 0;
+    }
+    f = g->form_F0;
+    if (f) {
+        f->Clear_465B50();
+        sub_5F90B0(f);
+        g->form_F0 = 0;
+    }
+    if (g->arr_330) {
+        sub_5F90B0(g->arr_330);
+        g->arr_330 = 0;
+        g->count_334 = 0;
+        g->cap_338 = 0;
+    }
+    g->ClearList_4727D0();
+}
+#endif
+
 // 0x46AE40 — set the group's world id (+0xC4); 0x5E5CF0 hands out ids.
 MATCH_FUNC(0x46AE40)
 void C_vt620A64::SetId_46AE40(int v)
@@ -264,6 +376,67 @@ void C_vt620A64::SetStance_46AE50(int v)
             C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u && u->AI_52BDA0())
                 u->AI_52BDA0()->SetStance_4174A0(v);
+        }
+    }
+}
+
+// 0x46AED0 — pick the group stance (+0xCC) as the most common member AI
+// +0x169 mode (0..3, ties to the lower one), then store `stance` in every
+// member's AI +0x190 vote; with a1 == 1 also push the picked stance (0x4174A0).
+struct TUGAI169 {
+    char pad_00[0x169];
+    unsigned char mode_169;       // +0x169
+};
+MATCH_FUNC(0x46AED0)
+void C_vt620A64::M_46AED0(int a1, int stance)
+{
+    int n0 = 0;
+    int n1 = 0;
+    int n2 = 0;
+    int n3 = 0;
+    int i;
+    C_vt61CE24* u;
+    for (i = 0; i < count_D0; i++) {
+        u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u && u->AI_52BDA0()) {
+            if (((TUGAI169*)u->AI_52BDA0())->mode_169 == 0)
+                n0++;
+            else if (((TUGAI169*)u->AI_52BDA0())->mode_169 == 1)
+                n1++;
+            else if (((TUGAI169*)u->AI_52BDA0())->mode_169 == 2)
+                n2++;
+            else if (((TUGAI169*)u->AI_52BDA0())->mode_169 == 3)
+                n3++;
+        }
+    }
+    if (n0 >= n1 && n0 >= n2 && n0 >= n3)
+        field_CC = 0;
+    else if (n1 >= n2 && n1 >= n3)
+        field_CC = 1;
+    else if (n2 >= n3)
+        field_CC = 2;
+    else
+        field_CC = 3;
+    for (i = 0; i < count_D0; i++) {
+        u = World()->GetObject_5EA420(ids_D8[i]);
+        if (u && u->AI_52BDA0()) {
+            u->AI_52BDA0()->byte_190 = (unsigned char)stance;
+            if (a1 == 1) {
+                switch (field_CC) {
+                case 0:
+                    u->AI_52BDA0()->SetStance_4174A0(0);
+                    break;
+                case 1:
+                    u->AI_52BDA0()->SetStance_4174A0(1);
+                    break;
+                case 2:
+                    u->AI_52BDA0()->SetStance_4174A0(2);
+                    break;
+                case 3:
+                    u->AI_52BDA0()->SetStance_4174A0(3);
+                    break;
+                }
+            }
         }
     }
 }
@@ -547,15 +720,12 @@ void C_vt620A64::M_46BBB0()
 // a formation object and mode not 3: zero list 3 (0x49F240), re-stack the
 // group (0x468560), then draw a local copy of the heading +0x10 (Vector3)
 // shifted by +0x04/+0xC as list 3, colour 0xFE (0x49F1C0).
-// WIP (192 vs 181): source shape only. The original copies all three floats
-// (x,y,z; y unused) into a 12-byte frame and adds pos x/z in place; ours
-// allocates 0x14 and emits alias temps because the Vector3 local is a
-// class copy. Tried three separate float locals (y dead-eliminated, frame 8),
-// Three46 struct copy (0x14), float[3] aggregate init, pointer casts:
-// all keep the extra temp stores. Needs a form VC6 copies field-wise without
-// address-taking.
+// The x/z shift goes through an inline helper taking the copy by reference:
+// that keeps pos x/z re-read for the draw call (a plain `p.x += pos_04[0]`
+// CSEs them into stack temps).
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x46BC20)
+static inline void AddXZ46BC20(Vector3& p, const float* a) { p.x += a[0]; p.z += a[2]; }
+MATCH_FUNC(0x46BC20)
 void C_vt620A64::M_46BC20()
 {
     if (g_64d4d8 != -1 && g_64d4d8 != id_C4)
@@ -570,12 +740,51 @@ void C_vt620A64::M_46BC20()
     form_F0->M_468560((TFormGroup*)this);
     if (g_66db5c == 3)
         return;
-    float p[3] = { *(float*)&dir_10.a, *(float*)&dir_10.b, *(float*)&dir_10.c };
-    p[0] += pos_04[0];
-    p[2] += pos_04[2];
-    g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p[0], p[2], 0xfe, 3);
+    Vector3 p = *(Vector3*)&dir_10;
+    AddXZ46BC20(p, pos_04);
+    g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p.x, p.z, 0xfe, 3);
 }
 #endif
+
+// 0x46BCE0 — add member id (rank group arg a2): skip unknown / unranked
+// units and existing members, grow the arrays (10 first, then doubling),
+// move the unit out of its old group (+0x78, 0x46BE70), append it with a
+// clean record, add it to the rank groups (0x46A300), track the largest
+// doubled speed at +0x118 and raise mask bit 1 of +0xFC.
+extern float __cdecl sub_465860(void* u);
+extern int __cdecl sub_465770(void* unit, void* target);
+MATCH_FUNC(0x46BCE0)
+int C_vt620A64::Add_46BCE0(int id, int a2)
+{
+    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    if (!u)
+        return 0;
+    if (sub_465770(u, 0) == -1)
+        return 0;
+    if (Has_46C0C0(id) == 1)
+        return 1;
+    if (count_D0 >= cap_D4 || cap_D4 == 0) {
+        if (cap_D4 == 0 && !Grow_472470(10))
+            return 0;
+        if (!Grow_472470(cap_D4 * 2))
+            return 0;
+    }
+    if (u->field_78 != -1) {
+        C_vt620A64* g = (C_vt620A64*)World()->FindEffect_5EB0F0(u->field_78);
+        if (g && g->Remove_46BE70(u->field_04) == 1)
+            u->field_78 = -1;
+    }
+    u->field_78 = id_C4;
+    ids_D8[count_D0] = id;
+    recs_DC[count_D0].Reset();
+    count_D0++;
+    ranks_174.Add_46A300(id, a2);
+    float s = sub_465860(u) * 2;
+    if (s > *(float*)&field_118)
+        *(float*)&field_118 = s;
+    flags_FC |= g_620958[1];
+    return 1;
+}
 
 // 0x46BE70 — remove member id: clear the unit's +0x78 group link, close the
 // id / record gap, reset the last record, drop it from its rank group and
@@ -945,20 +1154,18 @@ void C_vt620A64::GoNearest_46D390()
 
 // 0x46D500 — face the group along the members' mean +0xF0 direction
 // (slot +0x2C8), normalized, with up (0, 1, 0), through slot +0x18.
-// WIP: only the sum init differs: the original stores the three float zeros as
-// immediates before spilling n (ebx); ours reuses ebx for them (Vector3 / TUGVec ctor tried).
-WIP_FUNC(0x46D500)
+// The sum is constructed before n = 0 (its zeros stay immediates) and the
+// direction is added straight from the returned temporary (inline Add).
+static inline void Add46D500(TUGVec& s, const Vector3& v) { s.x += v.x; s.y += v.y; s.z += v.z; }
+MATCH_FUNC(0x46D500)
 void C_vt620A64::M_46D500()
 {
-    int n = 0;
     TUGVec sum;
+    int n = 0;
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
-            Vector3 v = u->CopyF0_407D00();
-            sum.x += v.x;
-            sum.y += v.y;
-            sum.z += v.z;
+            Add46D500(sum, u->CopyF0_407D00());
             n++;
         }
     }
@@ -1161,6 +1368,105 @@ struct TUGPoint {
     void Set(const Vector3& v) { x = v.x; y = v.y; z = v.z; }
 };
 
+#ifndef MATCHED_NATIVE
+// 0x46DEF0 — move the group to (x, z): drop the target; all movable ->
+// 0x46FE80; else (speed +0xB0 > 0) build a world path (0x5EACE0) through
+// +0x04, the +0x330 waypoints and (x, +0x10C, z), flag it direct (bit 0 of
+// +0x20 when a5, bit 1 unless within 5 of the goal), queue it on the +0xA8
+// order list (0x4A6AC0) and start order 1, picking a formation stance.
+struct TUGPath46DEF0 {
+    char pad_00[0x18];
+    float dist_18;                // +0x18
+    char pad_1c[0x20 - 0x1c];
+    unsigned int flags_20;        // +0x20
+    int Append_4A6FF0(void* p);
+    int M_4A70C0();
+};
+struct TUGA8_46DEF0 {
+    char pad_00[0xc];
+    int kind_0c;                  // +0x0C
+    void M_4A6990();
+    void Add_4A6AC0(TUGPath46DEF0* p, float r, int target);
+};
+struct TUGPlayer46DEF0 { char pad_00[0x2c]; int count_2c; };
+extern unsigned int g_620978;
+struct TUGGoal46DEF0 {
+    float x, y, z;
+    TUGGoal46DEF0(float a, float b, float c) { x = a; y = b; z = c; }
+};
+static inline float Dist46DEF0(TUGPath46DEF0* p) { return p->dist_18; }
+static inline float Z46DEF0(const Vector3& v) { return v.z; }
+// WIP: only the goal-distance square differs: the original squares z first
+// (fld z; fld st0; fmulp; fld x; fmul x); ours loads z, then the x87 scheduler
+// hoists x*x above z*z (fld st1; fmul st2; fstp st1 later). `d.x*d.x + d.z*Z(d)`
+// gives the right order with `fmul [z]`. Tried Z()/X() accessors in both
+// orders, Sq(), a LenXZ inline, float/double locals.
+WIP_FUNC(0x46DEF0)
+int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
+{
+    field_350 = -1;
+    target_34C = -1;
+    ((TUGPoint*)pos_354)->Zero();
+    range_360 = 0;
+    field_364 = 0;
+    M_472970(-1);
+    FillInf_472A70();
+    if (AllMovable_46C130() == 1)
+        return M_46FE80(1, t, x, z, r);
+    if (*(float*)&field_B0 < 1e-07f)
+        return 0;
+    TUGPath46DEF0* p = (TUGPath46DEF0*)World()->AddPath_5EACE0();
+    if (!p)
+        return 0;
+    p->Append_4A6FF0(pos_04);
+    if (count_334 > 0) {
+        for (int i = 0; i < count_334; i++)
+            p->Append_4A6FF0(&arr_330[i]);
+        count_334 = 0;
+    }
+    TUGGoal46DEF0 goal(x, *(float*)&field_10C, z);
+    p->Append_4A6FF0(&goal);
+    if (a5 == 0) {
+        p->flags_20 &= ~g_620958[0];
+        { unsigned int* f = &p->flags_20; *f |= g_620958[1]; }
+    } else {
+        p->flags_20 |= g_620958[0];
+        Vector3 d;
+        d = *(Vector3*)pos_04 - *(Vector3*)&goal;
+        if ((float)sqrt(d.x * d.x + Z46DEF0(d) * Z46DEF0(d)) < 5.0f)
+            p->flags_20 &= ~g_620958[1];
+        else {
+            unsigned int* f = &p->flags_20; *f |= g_620958[1];
+        }
+    }
+    p->M_4A70C0();
+    ((TUGA8_46DEF0*)field_A8)->M_4A6990();
+    if (t)
+        ((TUGA8_46DEF0*)field_A8)->Add_4A6AC0(p, r, t->field_04);
+    else
+        ((TUGA8_46DEF0*)field_A8)->Add_4A6AC0(p, r, -1);
+    ((TUGA8_46DEF0*)field_A8)->kind_0c = 2;
+    M_470D00();
+    pos_354[0] = x;
+    field_33C = 1;
+    pos_354[2] = z;
+    if (field_F4 == 0) {
+        if (!Check_94(1)) {
+            if (!(Dist46DEF0(p) > ((TUGPlayer46DEF0*)World()->players_4c[field_C8])->count_2c))
+                M_46C980(2);
+            else
+                M_46C980(1);
+        }
+        flags_FC |= g_620978;
+        return 1;
+    }
+    if (!Check_94(1))
+        M_46C980(field_F8);
+    return 1;
+}
+
+#endif
+
 // 0x46E1B0 — drop the target, reset the per-unit state and append the
 // waypoint (x, +0x10C, z) to the +0x330 list (growing it 5, then x2).
 struct TUGWay {
@@ -1209,13 +1515,21 @@ int C_vt620A64::Reset_46E290()
 // target, lay the path (0x46DEF0, own range when not a world group) and on
 // success record the target, its position, range and footprint radius
 // (order 9).
-// WIP: the +0x354 position copy (original: lea edx base, ecx data) and the closing
-// +0xFC mask registers differ; tried Vector3 / TUGPoint::Set / pointer-local copies.
+// The position + range go through an inline setter on a view of the +0x34C
+// order record (lea of the point, as the original); the mask clear goes
+// through a pointer so the +0xFC load stays after the radius.
 #include "ui/C_cluster_46E2D0.hpp"
 struct TUGFoot { char pad_00[0x34]; float r_34; float r_38; };
 extern unsigned int g_620964;
 extern unsigned int g_620968;
-WIP_FUNC(0x46E2D0)
+struct TUGRec46E2D0 {
+    int target_00;                // +0x34C
+    int kind_04;                  // +0x350
+    Vector3 pos_08;               // +0x354
+    float range_14;               // +0x360
+    void Set(const Vector3& v, float r) { pos_08 = v; range_14 = r; }
+};
+MATCH_FUNC(0x46E2D0)
 int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
 {
     if (t) {
@@ -1246,12 +1560,11 @@ int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
             if (res == 1) {
                 target_34C = u->field_04;
                 field_350 = res;
-                ((TUGPoint*)pos_354)->Set(u->CopyE4_407CB0());
-                range_360 = r;
+                ((TUGRec46E2D0*)&target_34C)->Set(u->CopyE4_407CB0(), r);
                 TUGFoot* m = (TUGFoot*)u->field_08;
                 field_364 = (float)sqrt(m->r_34 * m->r_34 + m->r_38 * m->r_38);
                 field_33C = 9;
-                flags_FC &= ~g_620964;
+                { unsigned int* f = &flags_FC; *f &= ~g_620964; }
                 flags_FC |= g_620968;
                 return 1;
             }
@@ -1613,6 +1926,59 @@ void C_vt620A64::Load_46ECF0(int fd)
         count_3A4 = 0;
 }
 
+// 0x46F530 — load a pre-9.73 group save: id, path flags (9.69+), two skipped
+// per-unit record lists, the state bits, goal and the +0x10C..+0x118 fields,
+// (9.68+) the attack range and two dropped words, then the formation path.
+MATCH_FUNC(0x46F530)
+void C_vt620A64::Load_46F530(int fd)
+{
+    int n1;
+    int n2;
+    int f;
+    TUGVec v;
+    int tmp;
+    int i;
+    sub_4BE980(fd, (char*)&id_C4, 4);
+    if (g_6611fc >= 9.69f)
+        sub_4BE980(fd, (char*)&field_C8, 4);
+    else
+        field_C8 = -1;
+    sub_4BE980(fd, (char*)&tmp, 4);
+    sub_4BE980(fd, (char*)&n1, 4);
+    sub_4BE980(fd, (char*)&n2, 4);
+    for (i = 0; i < n1; i++) {
+        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, (char*)&v, 12);
+        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, (char*)&f, 4);
+        sub_4BE980(fd, (char*)&tmp, 4);
+        if (g_6611fc >= 9.7f)
+            sub_4BE980(fd, (char*)&tmp, 4);
+    }
+    for (i = 0; i < n2; i++) {
+        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, (char*)&v, 12);
+        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, (char*)&f, 4);
+        sub_4BE980(fd, (char*)&tmp, 4);
+        if (g_6611fc >= 9.7f)
+            sub_4BE980(fd, (char*)&tmp, 4);
+    }
+    sub_4BE980(fd, (char*)&tmp, 4);
+    flags_FC = tmp;
+    sub_4BE980(fd, (char*)&goal_100, 12);
+    sub_4BE980(fd, (char*)&field_10C, 4);
+    sub_4BE980(fd, (char*)&field_110, 4);
+    sub_4BE980(fd, (char*)&field_114, 4);
+    sub_4BE980(fd, (char*)&field_118, 4);
+    if (g_6611fc >= 9.68f) {
+        sub_4BE980(fd, (char*)&field_11C, 4);
+        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, (char*)&tmp, 4);
+    }
+    path_130.Load_469B70(fd);
+}
+
 MATCH_FUNC(0x46F770)
 int C_vt620A64::M_46F770(int id)
 {
@@ -1621,6 +1987,86 @@ int C_vt620A64::M_46F770(int id)
             return 1;
     }
     return 0;
+}
+
+// 0x46F7B0 — pick up to count/4 (1..4) members to answer target into the
+// +0x3A8 list: up to three of master 0x2E and three of the 0x149/0x14A/0x11A/
+// 0x22C classes by target type, else the first rank groups (0x46A500).
+struct TUGMasterIds {
+    char pad_00[0x10];
+    short cls_10;                 // +0x10
+    char pad_12[0x16 - 0x12];
+    short type_16;                // +0x16
+};
+MATCH_FUNC(0x46F7B0)
+void C_vt620A64::M_46F7B0(C_vt61CE24* target)
+{
+    count_3A4 = 0;
+    if (!target)
+        return;
+    int max = count_D0 / 4;
+    if (count_D0 > 4)
+        max = 4;
+    else if (max <= 0)
+        max = 1;
+    int na = 0;
+    int nb = 0;
+    int a[4];
+    int b[4];
+    int i;
+    for (i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        if (na < 3 && ((TUGMasterIds*)u->field_08)->type_16 == 0x2e)
+            a[na++] = u->field_04;
+        if (nb < 3) {
+            short c = ((TUGMasterIds*)u->field_08)->cls_10;
+            if (c == 0x149 || c == 0x14a || c == 0x11a || c == 0x22c)
+                b[nb++] = u->field_04;
+        }
+    }
+    short t = ((TUGMasterIds*)target->field_08)->type_16;
+    if (t == 0x18 || t == 0x39 || t == 0xc || t == 0x23 || t == 0x2f) {
+        for (i = 0; i < nb; i++) {
+            if (count_3A4 >= max)
+                break;
+            ids_3A8[count_3A4] = b[i];
+            count_3A4++;
+        }
+        for (i = 0; i < na; i++) {
+            if (count_3A4 >= max)
+                break;
+            ids_3A8[count_3A4] = a[i];
+            count_3A4++;
+        }
+        return;
+    }
+    short c = ((TUGMasterIds*)target->field_08)->cls_10;
+    if (c == 7 || c == 6) {
+        for (i = 0; i < na; i++) {
+            if (count_3A4 >= max)
+                break;
+            ids_3A8[count_3A4] = a[i];
+            count_3A4++;
+        }
+        return;
+    }
+    if (t == 4 || t == 0x12 || t == 0x2b || t == 0xd || t == 0x36 || t == 0x33 || t == 0x3b) {
+        for (int r = 0; r < 4; r++) {
+            if (count_3A4 >= max)
+                return;
+            C_cluster_469D80* g = ranks_174.Find_46A500(r);
+            if (g && g->count_C > 0) {
+                for (int j = 0; j < g->count_C; j++) {
+                    if (count_3A4 >= max)
+                        break;
+                    ids_3A8[count_3A4] = g->arr_14[j];
+                    count_3A4++;
+                }
+            }
+        }
+    }
 }
 
 // Unit slot +0x1BC (C_vt61CE24::Path_48D820) with its range passed as float.
@@ -1796,6 +2242,274 @@ void C_vt620A64::SetFormation_46FDE0(TFormSaved* L)
 #endif
 
 #ifndef MATCHED_NATIVE
+// 0x46FE80 — order the whole group (order, target t or point (x, z), range
+// flag): record the target / point, path the nearest member (+0xB8) there
+// (the unit-class pathfinder 0x483F00, else the 0x66FA50 tile search) into a
+// local point list, then copy that path (minus its first point for the
+// others) into a fresh world path per member, hand it over (slot +0x254) and
+// re-send the member at the target (slot +0xA0).
+#include "ui/C_cluster_494560.hpp"
+#include "ui/C_cluster_483790.hpp"
+class TPtList_4A6ED0 : public TPtList_4A6E60 {
+public:
+    TPtList_4A6ED0(int a) : TPtList_4A6E60(a) {}
+    ~TPtList_4A6ED0();            // 0x4A6ED0
+};
+class TUGObj74_46FE80 {
+public:
+    C_cluster_483790* Find_487370(void* type);
+};
+class TUGFind_46FE80 {
+public:
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt61CE24* u, float r,
+                              int target, float* len, int a9, int a10,
+                              TPtList_4A6E60* path, char a12);
+};
+extern TUGFind_46FE80 g_66fa50;
+class TUGUnit_46FE80 {
+public:
+    virtual void s000();
+    virtual void s001();
+    virtual void s002();
+    virtual void s003();
+    virtual void s004();
+    virtual void s005();
+    virtual void s006();
+    virtual void s007();
+    virtual void s008();
+    virtual void s009();
+    virtual void s010();
+    virtual void s011();
+    virtual void s012();
+    virtual void s013();
+    virtual void s014();
+    virtual void s015();
+    virtual void s016();
+    virtual void s017();
+    virtual void s018();
+    virtual void s019();
+    virtual void s020();
+    virtual void s021();
+    virtual void s022();
+    virtual void s023();
+    virtual void s024();
+    virtual void s025();
+    virtual void s026();
+    virtual void s027();
+    virtual void s028();
+    virtual void s029();
+    virtual void s030();
+    virtual void s031();
+    virtual void s032();
+    virtual void s033();
+    virtual void s034();
+    virtual void s035();
+    virtual void s036();
+    virtual void s037();
+    virtual void s038();
+    virtual void s039();
+    virtual void s040();
+    virtual void s041();
+    virtual void s042();
+    virtual void s043();
+    virtual void s044();
+    virtual void s045();
+    virtual void s046();
+    virtual void s047();
+    virtual void s048();
+    virtual void s049();
+    virtual void s050();
+    virtual void s051();
+    virtual void s052();
+    virtual void s053();
+    virtual void s054();
+    virtual void s055();
+    virtual void s056();
+    virtual void s057();
+    virtual void s058();
+    virtual void s059();
+    virtual void s060();
+    virtual void s061();
+    virtual void s062();
+    virtual void s063();
+    virtual void s064();
+    virtual void s065();
+    virtual void s066();
+    virtual void s067();
+    virtual void s068();
+    virtual void s069();
+    virtual void s070();
+    virtual void s071();
+    virtual void s072();
+    virtual void s073();
+    virtual void s074();
+    virtual void s075();
+    virtual void s076();
+    virtual void s077();
+    virtual void s078();
+    virtual void s079();
+    virtual void s080();
+    virtual void s081();
+    virtual void s082();
+    virtual void s083();
+    virtual void s084();
+    virtual void s085();
+    virtual void s086();
+    virtual void s087();
+    virtual void s088();
+    virtual void s089();
+    virtual void s090();
+    virtual void s091();
+    virtual void s092();
+    virtual void s093();
+    virtual void s094();
+    virtual void s095();
+    virtual void s096();
+    virtual void s097();
+    virtual void s098();
+    virtual void s099();
+    virtual void s100();
+    virtual void s101();
+    virtual void s102();
+    virtual void s103();
+    virtual void s104();
+    virtual void s105();
+    virtual void s106();
+    virtual void s107();
+    virtual void s108();
+    virtual void s109();
+    virtual void s110();
+    virtual void s111();
+    virtual void s112();
+    virtual void s113();
+    virtual void s114();
+    virtual void s115();
+    virtual void s116();
+    virtual void s117();
+    virtual void s118();
+    virtual void s119();
+    virtual void s120();
+    virtual void s121();
+    virtual void s122();
+    virtual void s123();
+    virtual void s124();
+    virtual void s125();
+    virtual void s126();
+    virtual void s127();
+    virtual void s128();
+    virtual void s129();
+    virtual void s130();
+    virtual void s131();
+    virtual void s132();
+    virtual void s133();
+    virtual void s134();
+    virtual void s135();
+    virtual void s136();
+    virtual void s137();
+    virtual void s138();
+    virtual void s139();
+    virtual void s140();
+    virtual void s141();
+    virtual void s142();
+    virtual void s143();
+    virtual void s144();
+    virtual void s145();
+    virtual void s146();
+    virtual void s147();
+    virtual void s148();
+    virtual int SetPending_254(TWorldPath* p, int target, float r, int mode);   // +0x254
+};
+struct TUGType_46FE80 { char pad_00[0x34]; float r_34; };
+struct TUGNear_46FE80 {
+    char pad_00[0x08];
+    TUGType_46FE80* type_08;      // +0x08
+    int owner_0c;                 // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+};
+extern unsigned int g_620970;
+// The +0x34C order record (S46A650 layout) with its inline reset.
+struct TUGOrd46FE80 {
+    int target_00;                // +0x34C
+    int kind_04;                  // +0x350
+    TUGPoint pos_08;              // +0x354
+    float range_14;               // +0x360
+    float radius_18;              // +0x364
+    void Reset()
+    {
+        kind_04 = -1;
+        target_00 = -1;
+        pos_08.Zero();
+        range_14 = 0;
+        radius_18 = 0;
+    }
+};
+static inline void Assign46FE80(Vector3& d, const Vector3& s) { d = s; }
+static inline TUGOrd46FE80* Ord46FE80(C_vt620A64* g) { return (TUGOrd46FE80*)&g->target_34C; }
+static inline TUGNear_46FE80* NB46FE80(C_vt620A64* g) { return (TUGNear_46FE80*)g->nearest_B8; }
+static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b * b); }
+MATCH_FUNC(0x46FE80)
+int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
+{
+    Ord46FE80(this)->Reset();
+    M_472970(-1);
+    FillInf_472A70();
+    Nearest_472840();
+    if (!nearest_B8) {
+        flags_FC |= g_620970;
+        return 0;
+    }
+    if (!t) {
+        Ord46FE80(this)->Reset();
+        Ord46FE80(this)->pos_08.x = x;
+        Ord46FE80(this)->pos_08.z = z;
+        Ord46FE80(this)->range_14 = flag;
+        Ord46FE80(this)->radius_18 = 0;
+    } else {
+        target_34C = t->field_04;
+        field_350 = 1;
+        Assign46FE80(*(Vector3*)pos_354, t->CopyE4_407CB0());
+        range_360 = flag + 2.0f;
+        TUGFoot* m = (TUGFoot*)t->field_08;
+        field_364 = Hyp46FE80(m->r_34, m->r_38);
+    }
+    TPtList_4A6ED0 list(-1);
+    C_vt62D238* w = World();
+    C_cluster_483790* pf = ((TUGObj74_46FE80*)w->obj_74)->Find_487370(((TUGNear_46FE80*)nearest_B8)->type_08);
+    if (pf)
+        pf->FindPath_483F00((C_cluster_483790_Path*)&list, NB46FE80(this)->x_38, NB46FE80(this)->y_3c, x, z,
+                            NB46FE80(this)->type_08->r_34 + field_364, flag, NB46FE80(this)->owner_0c, 0, 0);
+    else {
+        TUGNear_46FE80* nb = NB46FE80(this);
+        g_66fa50.Find_4A83B0((int)nb->x_38, (int)nb->y_3c, (int)x, (int)z, (C_vt61CE24*)nb, flag,
+                             target_34C, 0, -1, -1, &list, 0);
+    }
+    for (int i = 0; i < count_D0; i++) {
+        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        if (!u)
+            continue;
+        TWorldPath* p = World()->AddPath_5EACE0();
+        if (!p)
+            continue;
+        int k = 0;
+        if (u != nearest_B8)
+            k = 1;
+        for (; k < list.count_0c; k++)
+            ((TPtList_4A6E60*)p)->Append_4A6FF0(list.GetAt_4A6EE0(k));
+        if (((TPtList_4A6E60*)p)->count_0c > 1)
+            ((TUGUnit_46FE80*)u)->SetPending_254(p, target_34C, flag, 2);
+        else
+            World()->RemovePath_5EAD90(p);
+        u->M_408060(t, x, z, 1.0f);
+    }
+    field_33C = order;
+    { unsigned int* f = &flags_FC; *f |= g_620970; }
+    return 1;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x4701F0 — steer member id (record i) to its formation slot s: settle it
 // when it is on the point, drop units that can't join (0x46C4B0 == 0), path
 // it there (0x4A7720 to the point, then up to 4 steps further along the
@@ -1824,6 +2538,9 @@ public:
 // squares v.z with `fld [v.z]; fld st(0); fmulp`, ours `fld [v.z]; fmul [v.z]`
 // (same size; the open 0x5EAF70/0x46B270 pattern). Tried z/x orders, v.y = 0 +
 // Magnitude, float/double locals, Sq()/Len2D() inlines, casts, compare forms.
+// Wave 6: the 0x5EAF70 fix (`v.x*v.x + Z(v)*Z(v)`, any order) does give
+// `fld st0`-style squaring here, but the x87 scheduler then hoists x*x above
+// z*z (fld st1; fmul st2; fstp st1): 60 lines. Same in 0x46DEF0.
 WIP_FUNC(0x4701F0)
 void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
 {
@@ -2713,16 +3430,14 @@ void C_vt620A64::M_488710()
 // 0x488730 — drop finished orders off the front of the +0xA8 list up to the
 // first kind-2 (or last) entry; a kind-2 head is re-armed (+0x18 = 1,
 // +0x1C = 2, +0x2C = 10), any other head is reset (0x4A6990).
-// WIP: VC6 keeps the constant 2 in eax across the loop (3 uses); the
-// original compares the loop with an immediate and loads eax=2 only for the
-// tail. Tried while/for/break shapes, inline IsHold(), 2u/2L, switch tail,
-// cached kind, permute --climb 6: best 19 lines.
-WIP_FUNC(0x488730)
+// The early-out tests read the +0xA8 field, not the local: VC6 then keeps
+// the loop-entry null test and the 2 stays an immediate in the loop.
+MATCH_FUNC(0x488730)
 void C_vt620A64::M_488730()
 {
-    TUGOrder* p = (TUGOrder*)field_A8;
-    if (!p || !p->next_04)
+    if (!field_A8 || !((TUGOrder*)field_A8)->next_04)
         return;
+    TUGOrder* p = (TUGOrder*)field_A8;
     TUGOrder* n;
     for (; p; p = n) {
         if (p->kind_0c == 2 || !p->next_04)

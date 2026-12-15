@@ -6,6 +6,125 @@
 #include "sim/C_vt62C064.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
+// 0x5AD270 — C_vt62C064 constructor (0x27C bytes, new'd by 0x4A6730): panel
+// base ctor 0x4A0270, zero/default the screen fields, install vtable 0x62C064,
+// clear the two 10-entry and two 8-entry pointer tables, marker size 16x16.
+#include "ui/C_vt621F6C.hpp"
+class C_vt62C064_5AD270 : public C_vt621F6C_4A0270 {
+public:
+    char pad_f8[0x100 - 0xf8];
+    int f100, f104, f108, f10c, f110, f114, f118, f11c, f120, f124, f128, f12c;
+    int f130;
+    int f134;
+    int f138;
+    int f13c;
+    char pad_140[0x144 - 0x140];
+    int f144;
+    int f148;
+    int f14c;
+    int f150;
+    int f154;
+    short f158;
+    short f15a;
+    int f15c;
+    short f160;
+    short f162;
+    int f164;
+    short f168;
+    short f16a;
+    int f16c;
+    unsigned char f170;
+    char pad_171[3];
+    int f174;
+    unsigned char f178;
+    char pad_179[0x180 - 0x179];
+    int f180;
+    unsigned char f184, f185, f186, f187, f188, f189;
+    char pad_18a[0x1a8 - 0x18a];
+    int f1a8;
+    char pad_1ac[0x1bc - 0x1ac];
+    unsigned char f1bc;
+    char pad_1bd[3];
+    int f1c0;
+    int f1c4;
+    char pad_1c8[0x1d8 - 0x1c8];
+    int f1d8;
+    int f1dc;
+    int f1e0;
+    int f1e4;
+    int f1e8;
+    int a_1ec[10];
+    int b_214[10];
+    int c_23c[8];
+    int d_25c[8];
+    C_vt62C064_5AD270();
+};
+MATCH_FUNC(0x5AD270)
+C_vt62C064_5AD270::C_vt62C064_5AD270()
+{
+    f100 = 0;
+    f104 = 0;
+    f108 = 0;
+    f10c = 0;
+    f110 = 0;
+    f114 = 0;
+    f118 = 0;
+    f11c = 0;
+    f120 = 0;
+    f124 = 0;
+    f128 = 0;
+    f12c = 0;
+    f130 = 2;
+    f134 = 0xffffff;
+    f138 = 0;
+    f13c = 0;
+    f144 = 0xffffff;
+    f148 = 0;
+    f14c = 0xffffff;
+    f1c0 = 1;
+    f1c4 = 1;
+    f150 = 0;
+    f154 = 0;
+    f158 = 0;
+    f15a = 0;
+    f15c = 0;
+    f160 = 0;
+    f162 = 0;
+    f164 = 0;
+    f168 = 0;
+    f16a = 0;
+    f16c = 0;
+    f170 = 0xff;
+    f174 = 0;
+    f178 = 0;
+    f180 = 0;
+    f184 = 0;
+    f185 = 0;
+    f186 = 0;
+    f187 = 0;
+    f188 = 0;
+    f189 = 0;
+    f1d8 = 0;
+    f1dc = 0;
+    f1e0 = 0;
+    f1e4 = 0;
+    f1e8 = 0;
+    field_00 = 0x62c064;
+    field_80 = 0;
+    f1a8 = 0xc;
+    f1bc = 0;
+    for (int i = 0; i < 10; i++) {
+        a_1ec[i] = 0;
+        b_214[i] = 0;
+    }
+    for (int j = 0; j < 8; j++) {
+        c_23c[j] = 0;
+        d_25c[j] = 0;
+    }
+    f160 = 0x10;
+    f162 = 0x10;
+}
+
 // ---- 0x5AD410-0x5AED60: methods of the screen itself (formerly sim/free_sim.cpp).
 extern void __cdecl sub_5F90B0(void* p);
 class Td5ad430 {
@@ -20,6 +139,89 @@ C_vt62C064* C_vt62C064::D_5AD410(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+// 0x5AD430 — C_vt62C064 destructor body (called by the deleting dtor 0x5AD410):
+// free the column records (+0x1E0, 0x5B0970 each) and the legend markers
+// (+0x1E8, 0x5B08C0 each) with their arrays, the three shapes (+0x154/+0x15C/
+// +0x164), destroy the four text-panel tables (0x4A2120), then the panel base
+// dtor 0x4A03B0. The vtable store is compiler-emitted (EH state 0 = base).
+#ifndef MATCHED_NATIVE
+class B5AD430 {
+public:
+    virtual void vslot_00(int a1);
+    ~B5AD430();                    // 0x4A03B0
+};
+class C_vt62C064_5AD430 : public B5AD430 {
+public:
+    virtual void vslot_00(int a1);
+    char pad_04[0x154 - 0x04];
+    T51E7F0Entry* shape_154;
+    char pad_158[0x15c - 0x158];
+    T51E7F0Entry* shape_15c;
+    char pad_160[0x164 - 0x160];
+    T51E7F0Entry* shape_164;
+    char pad_168[0x1dc - 0x168];
+    int count_1dc;
+    S5B0910** items_1e0;
+    int count_1e4;
+    S5B08C0** items_1e8;
+    void* a_1ec[10];
+    void* b_214[10];
+    void* c_23c[8];
+    void* d_25c[8];
+    ~C_vt62C064_5AD430();
+    void Destroy_4A2120(void* slot);
+};
+MATCH_FUNC(0x5AD430)
+C_vt62C064_5AD430::~C_vt62C064_5AD430()
+{
+    int i;
+    for (i = 0; i < count_1dc; i++) {
+        S5B0910* r = items_1e0[i];
+        if (r != 0) {
+            r->Free_5B0970();
+            sub_5F90B0(r);
+        }
+        items_1e0[i] = 0;
+    }
+    if (items_1e0 != 0) {
+        sub_5F90B0(items_1e0);
+        items_1e0 = 0;
+    }
+    for (i = 0; i < count_1e4; i++) {
+        S5B08C0* m = items_1e8[i];
+        if (m != 0) {
+            m->Free_5B08C0();
+            sub_5F90B0(m);
+        }
+        items_1e8[i] = 0;
+    }
+    if (items_1e8 != 0) {
+        sub_5F90B0(items_1e8);
+        items_1e8 = 0;
+    }
+    if (shape_154 != 0) {
+        delete shape_154;
+        shape_154 = 0;
+    }
+    if (shape_15c != 0) {
+        delete shape_15c;
+        shape_15c = 0;
+    }
+    if (shape_164 != 0) {
+        delete shape_164;
+        shape_164 = 0;
+    }
+    for (i = 0; i < 10; i++) {
+        Destroy_4A2120(&a_1ec[i]);
+        Destroy_4A2120(&b_214[i]);
+    }
+    for (i = 0; i < 8; i++) {
+        Destroy_4A2120(&c_23c[i]);
+        Destroy_4A2120(&d_25c[i]);
+    }
+}
+#endif
 
 MATCH_FUNC(0x5ADE20)
 void C_vt62C064::Set_5ADE20(int a, unsigned char b, unsigned char c,
@@ -336,6 +538,73 @@ void C_vt62C064::Draw_5AE710()
     b->slot_11();
 }
 
+// 0x5AE770 — draw the graph axes: five filled bars (colours +0x140/+0x141)
+// around the graph area (+0x19C wide, +0x1A0 high) offset from the panel
+// origin, then the three axis labels (strings 0x2C57/0x2C56/0x2C64) with the
+// legend font (+0x100) and text colour (+0x144) through GDI on the surface DC.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+class T5AE770View {
+public:
+    int Get_47DA00();   // +0x0C x
+    int Get_49F620();   // +0x10 y
+};
+struct T5AE770Fields {
+    char pad_00[0x100];
+    void* font_100;                // +0x100 axis label font
+    char pad_104[0x141 - 0x104];
+    unsigned char line_141;        // +0x141 second bar colour
+};
+MATCH_FUNC(0x5AE770)
+void C_vt62C064::M_5AE770()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    T5AE770View* v = (T5AE770View*)this;
+    T5AE770Fields* f = (T5AE770Fields*)this;
+    char buf[100];
+    if (b->field_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
+        b->field_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
+                                     v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19, line_140);
+        b->field_20->FillRect_461490(v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19,
+                                     v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + field_1a0 + 0x19, line_140);
+        b->field_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + field_1a0 + 0x15,
+                                     v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + field_1a0 + 0x19, f->line_141);
+        b->field_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
+                                     v->Get_47DA00() + 0x27, v->Get_49F620() + field_1a0 + 0x19, f->line_141);
+        b->field_20->FillRect_461490(v->Get_47DA00() + 0xa, v->Get_49F620() + 0x19,
+                                     v->Get_47DA00() + 0x23, v->Get_49F620() + 0x1a, f->line_141);
+        b->field_20->Unlock_45FE10("tpnl_tml::draw_axis");
+    }
+    if (b->field_20->GetDC_45FE50("tpnl_tml::draw_axis")) {
+        SetBkMode(b->field_20->field_38, 1);
+        void* old = SelectObject(b->field_20->field_38, f->font_100);
+        if (Hook_4A2140(0x2c57, buf, 100)) {
+            int x = v->Get_47DA00() + 8;
+            int y = v->Get_49F620() + field_1a0 + 0x1d;
+            SetTextColor(b->field_20->field_38, text_color_144);
+            TextOutA(b->field_20->field_38, x, y, buf, strlen(buf));
+        }
+        if (Hook_4A2140(0x2c56, buf, 100)) {
+            int x = v->Get_47DA00() + 8;
+            int y = v->Get_49F620() + field_1a0 + 0x2c;
+            SetTextColor(b->field_20->field_38, text_color_144);
+            TextOutA(b->field_20->field_38, x, y, buf, strlen(buf));
+        }
+        if (Hook_4A2140(0x2c64, buf, 100)) {
+            int x = v->Get_47DA00() + 0xa;
+            int y = v->Get_49F620() + 6;
+            SetTextColor(b->field_20->field_38, text_color_144);
+            TextOutA(b->field_20->field_38, x, y, buf, strlen(buf));
+        }
+        SelectObject(b->field_20->field_38, old);
+        b->field_20->ReleaseDC_45FEA0("tpnl_tml::draw_axis");
+    }
+}
+#endif
+
 // 0x5AEAA0 — paint the graph background: the +0x154 shape tiles the rect in
 // ceil(width/w) x ceil(height/h) cells through 0x51EFF0; the +0x16C fill colour
 // paints the whole rect; otherwise the parent panel (+0x40) draws its own
@@ -402,6 +671,35 @@ void C_vt62C064::M_5AEAA0()
     }
 }
 
+// 0x5AEC30 — draw the seven legend key icons of the marker shape (+0x15C,
+// frames 0,1,2,7,8,3,9) in a row along the bottom edge: x from +0x0C + 17 in
+// (width - 27) / 7 steps, y = height + top - 26. Missing shape/frames: no-op.
+class T5AEC30View {
+public:
+    int Get_47DA00();   // +0x0C
+    int Get_5C07A0();   // +0x14
+    int Get_5C05A0();   // +0x18
+    int Get_49F620();   // +0x10
+};
+MATCH_FUNC(0x5AEC30)
+void C_vt62C064::M_5AEC30()
+{
+    C_vt621F6C* b = (C_vt621F6C*)this;
+    T5AEC30View* v = (T5AEC30View*)this;
+    if (shape_15c == 0 || shape_15c->count_18 == 0)
+        return;
+    int x = v->Get_47DA00() + 17;
+    int step = (v->Get_5C07A0() - 27) / 7;
+    int y = v->Get_5C05A0() + v->Get_49F620() - 26;
+    shape_15c->Draw_51EFF0(b->field_20, x, y, 0, 0);
+    shape_15c->Draw_51EFF0(b->field_20, x + step, y, 1, 0);
+    shape_15c->Draw_51EFF0(b->field_20, x + step * 2, y, 2, 0);
+    shape_15c->Draw_51EFF0(b->field_20, x + step * 2 + step, y, 7, 0);
+    shape_15c->Draw_51EFF0(b->field_20, x + step * 4, y, 8, 0);
+    shape_15c->Draw_51EFF0(b->field_20, x + step * 4 + step, y, 3, 0);
+    shape_15c->Draw_51EFF0(b->field_20, x + step * 3 * 2, y, 9, 0);
+}
+
 MATCH_FUNC(0x5AED50)
 void C_vt62C064::SetInt_5AED50(int v)
 {
@@ -454,6 +752,637 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
     return r;
 #endif
 }
+
+// 0x5AEE00 — fill the column records: walk the history (+0x1B0 entries) and
+// lay out one column per entry (0x5AF080 then 0x5AF320 at the running x),
+// x advancing by the +0x1A4 scale with its fraction carried; while skipping
+// (+0x1D0 > 0), up to +0x1D0 entries with no player event (0x5398D0) are
+// dropped, one every +0x1D4 columns (fraction carried). Column groups of
+// +0x1A8 (steps / 12, at least 1) start a new label; then build the legend
+// markers (0x5AF540).
+// Views for the column/marker helpers 0x5AF080..0x5AF540 (not in the class header).
+class T5AF080View : public C_vt62C064 {
+public:
+    void M_5AF080(int entry, int col, int first);
+};
+class T5AF320View : public C_vt62C064 {
+public:
+    int M_5AF320(int col, int x);
+};
+class T5AF540View : public C_vt62C064 {
+public:
+    int M_5AF540();
+};
+#ifndef MATCHED_NATIVE
+#include "sim/S538660.hpp"
+struct T5AEE00Player { char pad_00[0x1674]; S5398D0* res_1674; };
+static inline C_vt62D238* T5AEE00W() { return g_6645c4->field_41c; }
+struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
+WIP_FUNC(0x5AEE00)   // 624 vs 625: the 0x5398D0 call matches with the world getter; left: const 1 colours ecx (ralog: the Find result temp and i hold eax), original eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, first/sub order, permute 6x60)
+void C_vt62C064::M_5AEE00()
+{
+    int out;
+    float skipf = 0.0f;
+    int skipped = 0;
+    int skipping = 0;
+    if (skip_1d0 > 0) {
+        skipf = skip_1d4;
+        skipping = 1;
+    }
+    int cnt = 0;
+    int si = (int)skipf;
+    int wait0 = si - 1;
+    int wait = wait0;
+    if (wait < 1)
+        wait = 1;
+    float frac1 = skipf - si;
+    float acc1 = 0.0f;
+    int x = left_18c;
+    int sub = 0;
+    int sc = (int)scale_1a4;
+    float frac2 = scale_1a4 - sc;
+    float acc2 = 0.0f;
+    if (steps_1ac < 12)
+        ((T5AEE00Groups*)this)->groups_1a8 = 1;
+    else
+        ((T5AEE00Groups*)this)->groups_1a8 = (int)((steps_1ac - 1) * 0.083333336f);
+    int first = 1;
+    int i = 0;
+    int col = 0;
+    for (; i < max_1b0; i++) {
+        if (col >= field_1cc)
+            break;
+        int any = 0;
+        for (int p = 1; p < field_1c8; p++) {
+            if (((T5AEE00Player*)T5AEE00W()->players_4c[p])->res_1674->Find_5398D0(i, &out))
+                any = 1;
+        }
+        if (skipping == 1 && any != 1 && skipped < skip_1d0 && cnt >= wait) {
+            wait = wait0;
+            if (wait < 1)
+                wait = 1;
+            acc1 += frac1;
+            if (acc1 >= 1.0) {
+                acc1 -= 1.0f;
+                wait++;
+            }
+            skipped++;
+            cnt = 0;
+        } else {
+            ((T5AF080View*)this)->M_5AF080(i, col, first);
+            ((T5AF320View*)this)->M_5AF320(col, x);
+            int w = sc;
+            acc2 += frac2;
+            if (acc2 >= 1.0) {
+                acc2 -= 1.0;
+                w++;
+            }
+            x += w;
+            first = 0;
+            sub++;
+            if (sub >= ((T5AEE00Groups*)this)->groups_1a8) {
+                sub = 0;
+                first = 1;
+            }
+            cnt++;
+            col++;
+        }
+    }
+    ((T5AF540View*)this)->M_5AF540();
+}
+#endif
+
+// 0x5AF080 — fill history entry `entry` into column `col`: sum every player's
+// two resource values (0x5397A0) as the column total (new maximum -> +0x1B4/
+// +0x1B8), then per player row store entry/col/total/value/parts/row into the
+// column record and copy the player's site events of this entry (0x539910 /
+// 0x539890; kinds 11/12 only at f14 == 1.0) into it (0x5B09E0). With `first`
+// set, a kind-3 total event goes to record [entry]. Note: the event copy
+// writes +0x14 twice (f10, then f14) and never +0x18 (original bug).
+#ifndef MATCHED_NATIVE
+class T5AF080Ev {
+public:
+    unsigned char key_00;
+    char pad_01[3];
+    int f04;
+    int f08;
+    int f0c;
+    float f10;
+    float f14;
+    float f18;
+    T5AF080Ev();                   // 0x5B0800
+    ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
+};
+struct T5AF080Player { char pad_00[0x1674]; S538660* res_1674; };
+static inline C_vt62D238* T5AF080W() { return g_6645c4->field_41c; }
+MATCH_FUNC(0x5AF080)
+void T5AF080View::M_5AF080(int entry, int col, int first)
+{
+    T5AF080Ev ev;
+    float a;
+    float b;
+    int total = 0;
+    int p;
+    for (p = 1; p < field_1c8; p++) {
+        ((T5AF080Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
+        total += (int)(a + b);
+    }
+    if (total > field_1b4) {
+        field_1b4 = total;
+        field_1b8 = entry;
+    }
+    for (p = 1; p < field_1c8; p++) {
+        int ix = (p - 1) * cols_1d8 + col;
+        S5B0910* r = items_1e0[ix];
+        ((T5AF080Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
+        int v = (int)(a + b);
+        r->key_00 = entry;
+        r->key_04 = col;
+        r->field_08 = total;
+        r->key_0c = -1;
+        r->field_14 = v;
+        r->field_18 = (int)a;
+        r->field_1c = (int)b;
+        r->key_10 = p;
+        T5AF080Player* pl = (T5AF080Player*)T5AF080W()->players_4c[p];
+        if (pl != 0) {
+            int start;
+            unsigned char n;
+            if (pl->res_1674->Count_539910(entry, &start, (char*)&n) == 1) {
+                for (int k = 0; k < n; k++) {
+                    S539870Node* e;
+                    if (((S539890*)pl->res_1674)->Find_539890(start + k, (int*)&e) == 1) {
+                        if (e->key_0 == 11 && e->f14 != 1.0f)
+                            continue;
+                        if (e->key_0 == 12 && e->f14 != 1.0f)
+                            continue;
+                        ev.key_00 = e->key_0;
+                        ev.f04 = entry;
+                        ev.f08 = col;
+                        ev.f0c = e->time_08;
+                        ev.f10 = e->f0c;
+                        ev.f14 = e->f10;
+                        ev.f14 = e->f14;
+                        r->Add_5B09E0((S5B0800*)&ev);
+                    }
+                }
+            }
+        }
+    }
+    if (first == 1) {
+        S5B0910* t = items_1e0[entry];
+        ev.key_00 = 3;
+        ev.f04 = entry;
+        ev.f08 = col;
+        ev.f0c = 0;
+        ev.f10 = (float)total;
+        ev.f14 = 0.0f;
+        t->Add_5B09E0((S5B0800*)&ev);
+    }
+}
+#endif
+
+// 0x5AF320 — lay out one graph column `col` at screen x: per player row
+// (1..+0x1C8-1) the bar height = share (+0x14 / +0x08) of the graph height
+// (+0x198), >= 2, with the fractional rest carried; clipped to the graph; the
+// last row takes the remaining height when any row below it is non-empty. The
+// record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
+WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
+int T5AF320View::M_5AF320(int col, int x)
+{
+    if (col < 0 || col >= cols_1d8)
+        return 0;
+    float acc = 0.0f;
+    float gh = (float)bottom_198;
+    int y = 0;
+    for (int p = 1; p < field_1c8; p++) {
+        int cols = cols_1d8;
+        S5B0910** items = items_1e0;
+        S5B0910* r = items[(p - 1) * cols + col];
+        int hi;
+        int n = r->field_14;
+        if (n <= 0)
+            hi = 0;
+        else {
+            float fn = (float)n;
+            float fd = (float)r->field_08;
+            double v = fn / fd * gh;
+            hi = (int)v;
+            if (hi < 2)
+                hi = 2;
+            else {
+                acc += v - hi;
+                if (acc >= 1.0) {
+                    acc -= 1.0f;
+                    hi++;
+                }
+            }
+            if (y + hi > bottom_198) {
+                hi = bottom_198 - y;
+                if (hi < 0)
+                    hi = 0;
+            }
+        }
+        int k = field_1c8 - 1;
+        if (p == k) {
+            for (; k >= 1; k--) {
+                int v = items[(k - 1) * cols + col]->field_14;
+                if (v > 0)
+                    break;
+            }
+            if (k >= 1)
+                hi = bottom_198 - y;
+        }
+        r->rec_20->field_0 = x;
+        r->rec_20->field_4 = top_190 + y;
+        r->rec_20->field_8 = hi;
+        r->rec_20->field_c = 0;
+        r->rec_20->field_10 = 0;
+        n = r->field_14;
+        if (n > 0) {
+            int part = r->field_18;
+            if (part >= 0) {
+                int e = (int)((float)part / n * hi + 0.5);
+                if (e < 1)
+                    e = 1;
+                r->rec_20->field_c = e;
+                r->rec_20->field_10 = hi - e;
+            } else {
+                r->rec_20->field_c = 0;
+                r->rec_20->field_10 = hi;
+            }
+        }
+        y += hi;
+    }
+    return 1;
+}
+
+// 0x5AF540 — turn the column records' pending event lists into legend
+// markers: count the non-null events of every (column, player row) record,
+// allocate +0x1E8 for them, then per event new a 0xB0 marker (0x5B0870) with
+// the event time, the record's bar rect, the player colour byte (+0x155) and
+// row, move the event into it, build its labels (0x5AF760) and append it.
+#ifndef MATCHED_NATIVE
+class T5AF540Marker {
+public:
+    S5B0800* rec_00;
+    int f04;
+    int x_08;
+    int y_0c;
+    int len_10;
+    unsigned char color_14;
+    unsigned char player_15;
+    char pad_16[2];
+    int value_18;
+    char pad_1c[0xb0 - 0x1c];
+    T5AF540Marker();               // 0x5B0870
+};
+struct T5AF540Player { char pad_00[0x155]; unsigned char color_155; };
+MATCH_FUNC(0x5AF540)
+int T5AF540View::M_5AF540()
+{
+    int total = 0;
+    int c;
+    for (c = 0; c < cols_1d8; c++) {
+        for (int p = 1; p < field_1c8; p++) {
+            S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
+            for (int k = 0; k < r->count_28; k++) {
+                if (r->items_2c[k] != 0)
+                    total++;
+            }
+        }
+    }
+    count_1e4 = total;
+    items_1e8 = (S5B0870**)sub_5F8F60(total * 4);
+    for (int i = 0; i < count_1e4; i++)
+        items_1e8[i] = 0;
+    int idx = 0;
+    for (c = 0; c < cols_1d8; c++) {
+        for (int p = 1; p < field_1c8; p++) {
+            S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
+            T5AF540Player* pl = (T5AF540Player*)T5AF080W()->players_4c[p];
+            for (int k = 0; k < r->count_28; k++) {
+                S5B0800* e = r->items_2c[k];
+                if (e != 0) {
+                    T5AF540Marker* m = new T5AF540Marker;
+                    m->f04 = e->f04;
+                    m->x_08 = r->rec_20->field_0;
+                    m->y_0c = r->rec_20->field_4;
+                    m->len_10 = r->rec_20->field_8;
+                    m->color_14 = pl->color_155;
+                    m->player_15 = (unsigned char)p;
+                    m->value_18 = r->field_08;
+                    m->rec_00 = e;
+                    r->items_2c[k] = 0;
+                    M_5AF760((S5B0870*)m);
+                    items_1e8[idx] = (S5B0870*)m;
+                    idx++;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x5AF760 — build a legend marker's two label lines by event kind: kinds
+// 0..2 load string 0x106A..0x106C into line 1, kind 3 prints the value (+0x18)
+// and the event time (world +0x26C * +0x04, as h:mm) into lines 1/2 with
+// their lengths; then the icon flag from 0x5AF950, cleared for kinds 6/7/12.
+struct T5AF760Marker {
+    S5B0800* rec_00;
+    int time_04;
+    char pad_08[0x18 - 0x08];
+    int value_18;
+    char pad_1c[0x3c - 0x1c];
+    int len_3c;
+    char text_40[0x34];
+    int len_74;
+    char text_78[0x34];
+    int icon_ac;
+};
+class T5AF950View {
+public:
+    int M_5AF950(S5B0870* m);
+};
+MATCH_FUNC(0x5AF760)
+int C_vt62C064::M_5AF760(S5B0870* mk)
+{
+    T5AF760Marker* m = (T5AF760Marker*)mk;
+    char buf[0x32];
+    if (m == 0)
+        return 0;
+    switch (m->rec_00->key_00) {
+    case 0:
+        if (Hook_4A2140(0x106a, buf, 0x32))
+            sub_5FCE14(m->text_40, "%s", buf);
+        else
+            m->text_40[0] = 0;
+        break;
+    case 1:
+        if (Hook_4A2140(0x106b, buf, 0x32))
+            sub_5FCE14(m->text_40, "%s", buf);
+        else
+            m->text_40[0] = 0;
+        break;
+    case 2:
+        if (Hook_4A2140(0x106c, buf, 0x32))
+            sub_5FCE14(m->text_40, "%s", buf);
+        else
+            m->text_40[0] = 0;
+        break;
+    case 4:
+        m->text_40[0] = 0;
+        break;
+    case 5:
+        m->text_40[0] = 0;
+        break;
+    case 6:
+        m->text_40[0] = 0;
+        break;
+    case 7:
+        m->text_40[0] = 0;
+        break;
+    case 8:
+        m->text_40[0] = 0;
+        break;
+    case 9:
+        m->text_40[0] = 0;
+        break;
+    case 10:
+        m->text_40[0] = 0;
+        break;
+    case 11:
+        m->text_40[0] = 0;
+        break;
+    case 12:
+        m->text_40[0] = 0;
+        break;
+    case 3: {
+        sub_5FCE14(m->text_40, "%ld", m->value_18);
+        m->len_3c = strlen(m->text_40);
+        int h = 0;
+        int t = g_6645c4->field_41c->file_26c[0] * m->time_04;
+        int mn = 0;
+        if (t > 59) {
+            mn = t / 60;
+            if (mn > 59) {
+                h = mn / 60;
+                mn -= h * 60;
+            }
+        }
+        ((int (__cdecl*)(char*, const char*, int, int))sub_5FCE14)(buf, "%1ld:%02ld", h, mn);
+        ((int (__cdecl*)(char*, const char*, char*))sub_5FCE14)(m->text_78, "%s", buf);
+        m->len_74 = strlen(m->text_78);
+        break;
+    }
+    case 14: case 15: case 19: case 20:
+        break;
+    default:
+        m->text_40[0] = 0;
+        m->text_78[0] = 0;
+        break;
+    }
+    m->icon_ac = ((T5AF950View*)this)->M_5AF950(mk);
+    switch (m->rec_00->key_00) {
+    case 6:
+        m->icon_ac = 0;
+        break;
+    case 7:
+        m->icon_ac = 0;
+        break;
+    case 12:
+        m->icon_ac = 0;
+        break;
+    }
+    return 1;
+}
+
+#endif
+
+// 0x5AF950 — place a legend marker's icon and label: the icon frame by event
+// kind (as 0x5B0220) must exist in the marker shape (+0x15C; 16x16 without
+// one) and fit the bar (+0x10) and the graph x range, else no icon (returns
+// 0). The icon is centred on the bar at x; the label goes right of x (kinds
+// 0/2: clamped to the graph, below the bar; kind 1: at the top; kind 9: two
+// characters under the icon).
+#ifndef MATCHED_NATIVE
+struct T5AF950Marker {
+    S5B0800* rec_00;
+    int f04;
+    int x_08;
+    int y_0c;
+    int len_10;
+    char pad_14[0x24 - 0x14];
+    int icon_x_24;
+    int icon_y_28;
+    int text_x_2c;
+    int text_y_30;
+    char pad_34[0x3c - 0x34];
+    int len_3c;
+    char text_40[0x34];
+};
+struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
+WIP_FUNC(0x5AF950)   // 1120 vs 1003: frame switch, inits and icon checks match; the label switch is a byte-indexed two-level table in the original (ours one level, also with explicit empty cases 3..8) and arms 0/2 are cross-jumped there, plus a zero register (ecx vs edi) in the size checks
+int T5AF950View::M_5AF950(S5B0870* mk)
+{
+    C_vt62C064* t = (C_vt62C064*)this;
+    T5AF950Fields* f = (T5AF950Fields*)this;
+    T5AF950Marker* m = (T5AF950Marker*)mk;
+    int h = 0;
+    int w = 0;
+    int ix = 0;
+    int iy = 0;
+    int tx = 0;
+    int ty = 0;
+    if (m == 0)
+        return 0;
+    short frame;
+    switch (m->rec_00->key_00) {
+    case 1:
+    case 10:
+        frame = 1;
+        break;
+    case 2:
+        frame = 2;
+        break;
+    case 4:
+        frame = 7;
+        break;
+    case 5:
+        frame = 8;
+        break;
+    case 8:
+        frame = 0xd;
+        break;
+    case 11:
+        frame = 3;
+        break;
+    case 3:
+        frame = -1;
+        break;
+    case 14:
+        frame = 0xa;
+        break;
+    case 15:
+        frame = 0xb;
+        break;
+    case 19:
+        frame = 0xc;
+        break;
+    case 20:
+        frame = 9;
+        break;
+    case 0:
+        frame = 0;
+        break;
+    default:
+        frame = 0;
+        break;
+    }
+    int ok = 1;
+    if (t->shape_15c == 0) {
+        ok = 0;
+        w = 16;
+        h = 16;
+    } else if (t->shape_15c->count_18 == 0)
+        ok = 0;
+    if (t->shape_15c != 0 && (frame >= t->shape_15c->count_18 || frame < 0))
+        ok = 0;
+    else if (ok == 1) {
+        t->shape_15c->Size_51EB40(frame, &w, &h);
+        if (w <= 0)
+            ok = 0;
+        if (h <= 0)
+            ok = 0;
+        else if (ok == 1) {
+            if (h > m->len_10 + 2)
+                ok = 0;
+            else
+                iy = m->len_10 / 2 - h / 2 + m->y_0c;
+            int hw = w / 2;
+            if (m->x_08 + hw > t->left_18c + t->right_194)
+                ok = 0;
+            else if (m->x_08 - hw < t->left_18c)
+                ok = 0;
+            else
+                ix = m->x_08 - hw;
+        }
+    }
+    switch (m->rec_00->key_00) {
+    case 0: {
+        m->len_3c = strlen(m->text_40);
+        int tw = f->cw_110 * m->len_3c;
+        if (tw + m->x_08 + 2 >= t->left_18c + t->right_194)
+            tx = t->left_18c - tw + t->right_194 - 3;
+        else
+            tx = m->x_08 + 2;
+        int yy = m->len_10 + m->y_0c - f->lh_114 - 2;
+        if (yy <= t->top_190)
+            ty = t->top_190 + 2;
+        else if (yy >= t->bottom_198 + t->top_190)
+            ty = t->bottom_198 - f->lh_114 + t->top_190 - 3;
+        else
+            ty = yy;
+        break;
+    }
+    case 1: {
+        m->len_3c = strlen(m->text_40);
+        int tw = f->cw_110 * m->len_3c;
+        if (tw + m->x_08 + 2 >= t->left_18c + t->right_194)
+            tx = t->left_18c - tw + t->right_194 - 8;
+        else
+            tx = m->x_08 + 2;
+        if (f->lh_114 + m->y_0c + 2 >= t->bottom_198 + t->top_190)
+            ty = t->bottom_198 - f->lh_114 + t->top_190 - 2;
+        else
+            ty = m->y_0c + 2;
+        break;
+    }
+    case 2: {
+        m->len_3c = strlen(m->text_40);
+        int tw = f->cw_110 * m->len_3c;
+        if (tw + m->x_08 + 2 >= t->left_18c + t->right_194)
+            tx = t->left_18c - tw + t->right_194 - 3;
+        else
+            tx = m->x_08 + 2;
+        int yy = m->len_10 + m->y_0c - f->lh_114 - 2;
+        if (yy <= t->top_190)
+            ty = t->top_190 + 2;
+        else if (yy >= t->bottom_198 + t->top_190)
+            ty = t->bottom_198 - f->lh_114 + t->top_190 - 3;
+        else
+            ty = yy;
+        break;
+    }
+    case 9:
+        if ((int)strlen(m->text_40) * f->cw_110 + m->x_08 > t->left_18c + t->right_194)
+            m->len_3c = (t->left_18c - m->x_08 + t->right_194) / f->cw_110;
+        else
+            m->len_3c = strlen(m->text_40);
+        if (m->len_3c > 2)
+            m->len_3c = 2;
+        if (f->lh_114 + iy + h + 1 > t->bottom_198 + t->top_190)
+            iy = t->bottom_198 - f->lh_114 - h + t->top_190 - 1;
+        tx = ix;
+        ty = iy + h + 1;
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        break;
+    }
+    m->icon_x_24 = ix;
+    m->text_x_2c = tx;
+    m->icon_y_28 = iy;
+    m->text_y_30 = ty;
+    return ok;
+}
+#endif
 
 // 0x5AFDB0 — bar height between two counts (clamped to >= 2), interpolated by
 // step/total; called by the graph draw 0x5AFE40.
@@ -1026,6 +1955,6 @@ void C_vt62C064::Colors_5B0DB0(int index, int* fill, int* edge)
 }
 
 #ifdef MATCHED_NATIVE
-// Native stub for the not-yet-matched marker draw body 0x5AF760.
-void C_vt62C064::M_5AF760(S5B0870* m) { (void)m; }
+// Native stub for the marker label body 0x5AF760 (guest-only: world/string helpers).
+int C_vt62C064::M_5AF760(S5B0870* m) { (void)m; return 0; }
 #endif

@@ -170,6 +170,163 @@ void C_vt6203EC::RefreshRows_45BFD0()
     }
 }
 
+// 0x45C100 — per-tick vote check: refresh the rows; when every other comm
+// player has left or dropped and the host's vote count holds, close the
+// dialog (0x45C880). Otherwise flag players silent for over 20 s as PROBLEM
+// (state 5, old state kept at +0x90C) and restore them once they speak again.
+class B45C100 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61();
+    virtual void F8_45C100(int msg);
+};
+class V45C100 : public C_vt6203EC {
+public:
+    void Tick_45C100();
+    int Row_45C100(int player)
+    {
+        for (int k = 0; k < 8; k++) {
+            if (players_89c[k] == player)
+                return k;
+        }
+        return -1;
+    }
+};
+struct S45C100 {
+    char pad_00[0x90c];
+    int saved_90c[9];             // +0x90C state before PROBLEM
+    char pad_930[0x938 - 0x930];
+    int humans_938;               // +0x938 player count when opened
+};
+MATCH_FUNC(0x45C100)
+void V45C100::Tick_45C100()
+{
+    int ok = 1;
+    RefreshRows_45BFD0();
+    int i;
+    for (i = 1; i < 9; i++) {
+        if (i == g_664520->M_42D470())
+            continue;
+        if (g_664520->M_42D580(i) != 2 || g_6645c4->array_1095[i] || g_664520->Get_428AE0(i))
+            ok = 0;
+    }
+    if (!ok && player_940 && CountHumans_45BE30() == ((S45C100*)this)->humans_938
+        && g_664520->M_42AAF0()) {
+        Close_45C880();
+        return;
+    }
+    for (i = 1; i < 9; i++) {
+        unsigned long last = g_664520->time_1344[i];
+        if (timeGetTime() - last > 20000 && g_664520->M_42D580(i) == 2
+            && i != g_664520->M_42D470() && state_8e4[i] != 4 && state_8e4[i] != 5) {
+            int k = Row_45C100(i);
+            if (k == -1)
+                continue;
+            B45C100* b = (B45C100*)buttons_850[k];
+            if (!b)
+                continue;
+            b->F8_45C100(0x23be);
+            ((S45C100*)this)->saved_90c[i] = state_8e4[i];
+            state_8e4[i] = 5;
+            sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to PROBLEM", i);
+        } else {
+            unsigned long last2 = g_664520->time_1344[i];
+            if (timeGetTime() - last2 <= 20000 && g_664520->M_42D580(i) == 2
+                && i != g_664520->M_42D470() && state_8e4[i] == 5) {
+                M_45C2F0(i, ((S45C100*)this)->saved_90c[i]);
+                sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to %d", i,
+                           ((S45C100*)this)->saved_90c[i]);
+            }
+        }
+    }
+}
+
+// 0x45C4E0 — game-can-continue status: 1 when nobody has voted yet (or, on
+// the host, when somebody voted 2); 0 while any player is 0/5/3; otherwise
+// log, and unless two players still voting 2 are not mutual allies (slot
+// +0x1C, +0x154 flag), clear the game screen flag (0x4E8610).
+class P45C4E0 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual int Ally_1C(int player);   // +0x1C
+    char pad_04[0x154 - 4];
+    char flag_154;                // +0x154
+};
+class V45C4E0 : public C_vt6203EC {
+public:
+    int CanContinue_45C4E0();
+};
+MATCH_FUNC(0x45C4E0)
+int V45C4E0::CanContinue_45C4E0()
+{
+    int i;
+    if (player_940) {
+        for (i = 1; i < 9; i++) {
+            if (state_8e4[i] != 0)
+                break;
+        }
+        if (i >= 9)
+            return 1;
+    }
+    if (!player_940) {
+        for (i = 1; i < 9; i++) {
+            if (state_8e4[i] == 2)
+                return 1;
+        }
+    }
+    for (i = 1; i < 9; i++) {
+        int v = state_8e4[i];
+        if (v == 0 || v == 5 || v == 3)
+            return 0;
+    }
+    sub_4378C0(log_93c, 1, "UpdateStatus - getGameCanContinue returns TRUE");
+    int bad = 0;
+    if (g_6645c4->field_41c) {
+        for (i = 1; i < 9; i++) {
+            if (state_8e4[i] != 2)
+                continue;
+            int a = g_6645c4->Get_422210(i);
+            if (a <= 0 || a >= g_6645c4->field_41c->player_count_48)
+                continue;
+            P45C4E0* pa = (P45C4E0*)g_6645c4->field_41c->players_4c[a];
+            if (!pa)
+                continue;
+            for (int j = 1; j < 9; j++) {
+                if (state_8e4[j] != 2)
+                    continue;
+                int b = g_6645c4->Get_422210(j);
+                if (b <= 0 || a == b || b >= g_6645c4->field_41c->player_count_48)
+                    continue;
+                P45C4E0* pb = (P45C4E0*)g_6645c4->field_41c->players_4c[b];
+                if (!pb)
+                    continue;
+                if (!pa->Ally_1C(b) || !pb->Ally_1C(a) || !pa->flag_154 || !pb->flag_154)
+                    bad = 1;
+            }
+        }
+        if (bad)
+            return 1;
+    }
+    if (g_6645c4->field_149c)
+        ((C_scr_game*)g_6645c4->field_149c)->SetInt_4E8610(0);
+    return 1;
+}
+
 // 0x45C6E0 — game-can-save status: returns 0 while any of the eight opponent
 // slots (state_8e4[1..8]) is 0/2/5; otherwise logs, fills the caller's name
 // buffer (from name_944, or the 0x26E2 status string), writes field_a48 to the

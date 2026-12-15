@@ -29,7 +29,7 @@ public:
     void method_020();  // sub_4E3CD0 [matched] — Source/ui/C_scr_game.cpp
     void method_021();  // sub_4E3F50 [matched] — Source/ui/C_scr_game.cpp
     void method_022();  // sub_4E4140 [matched] — Source/ui/C_scr_game.cpp
-    void method_023();  // sub_4E4510 [wip] — Source/ui/C_scr_game.cpp
+    void method_023();  // sub_4E4510 [matched] — Source/ui/C_scr_game.cpp
     void method_024();  // sub_4E6070 [matched] — Source/ui/C_scr_game.cpp
     void method_025();  // sub_4E6160 [matched] — Source/ui/C_scr_game.cpp
     void method_026();  // sub_4E61F0 [matched] — Source/ui/C_scr_game.cpp

@@ -382,7 +382,7 @@ public:
     int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
     int Idle_451A60();            // 0x451A60
     int Scroll_451BA0();          // 0x451BA0 arrow-key scrolling
-    void M_459400();
+    int M_459400();
     void M_45A1D0();
     int Mouse_451860(int a1, int x, int y, int a4, int a5);   // 0x451860
     int Move_4518E0(int x, int y, int a3, int a4);            // 0x4518E0

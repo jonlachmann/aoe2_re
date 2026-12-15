@@ -430,35 +430,34 @@ char C_tpnl_inv::M_5A7180(char** text, int* flag, int x, int y)
 // 0x5A72E0 — toggle one of the seven +0x130 row flags: no-op when the byte
 // already matches; otherwise set the flag, recompute blink_13c (1 when the new
 // value is on or any other row is on, else 0) and ask redraw through v_020.
-// WIP: 112 vs 94 bytes; only register rotation/scheduling differs. Original keeps
-// idx in eax, loads a2 (`mov al,[esp+0xc]`) only after the lea of the flag address,
-// old byte in bl/dx=1; ours preloads a2 into dl and folds the store address into
-// `[eax+ecx+0x130]`. Tried: direct indexing, pointer local + red local, v0 char,
-// single shared call at end, and (batch 63) a goto `on:` shared tail with an
-// `unsigned char* p` address local: that added push esi/edi and movsx, so reverted.
+// WIP: 96 vs 94 (wave 6: goto `on:` tail with a reused v0 and field_13c = a2 in the
+// a2 == 0 arm gives the original's block layout). Left: the original keeps the
+// red = 1 constant in edx (push edx / mov [..],dl), v0 in bl through the loop
+// (ebx saved to the end) and loads a2 after the old byte and the lea of its
+// address; ours preloads a2 into dl and uses immediates (tried char red).
 WIP_FUNC(0x5A72E0)
 void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
 {
     unsigned int i0 = a1 & 0xff;
     unsigned char v0 = row_on_130[i0];
+    unsigned char* p = &row_on_130[i0];
     if (v0 == (unsigned char)a2)
         return;
-    unsigned char* p = &row_on_130[i0];
     *p = (unsigned char)a2;
     int red = 1;
-    if (a2 != 0) {
-        field_13c = (char)red;
+    if (a2 == 0) {
+        field_13c = a2;
+        for (int i = 0; i < 7; i++) {
+            v0 = row_on_130[i];
+            if (v0 != 0)
+                goto on;
+        }
         v_020(red);
-    } else {
-        field_13c = 0;
-        int i;
-        for (i = 0; i < 7; i++)
-            if (row_on_130[i] != 0)
-                break;
-        if (i < 7)
-            field_13c = (char)red;
-        v_020(red);
+        return;
     }
+on:
+    field_13c = (char)red;
+    v_020(red);
 }
 
 // 0x5A7340 — help lookup at (x, y): when the panel is hit (slot +0xCC), the

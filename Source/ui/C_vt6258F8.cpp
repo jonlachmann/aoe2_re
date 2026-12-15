@@ -1281,6 +1281,82 @@ void C_vt6258F8::M_4F8EE0()
     delete ip;
 }
 
+// 0x4F9170 — cancel the setup screen: single player (or a scenario game) goes
+// back to "Select Scenario Screen" / "Main Menu"; outside a lobby launch the
+// session is closed (0x42D020(5)) and the main menu is built; a lobby launch
+// (a1) or a host's first cancel shows the "Main Error Screen" (0x96A) or the
+// "SessionCancelledOKDialog". Returns 1 when the cancel was deferred.
+#ifndef MATCHED_NATIVE
+#include "ui/S4FFDE0.hpp"         // S4FFE00 (screen text forwarder)
+class T4F9170Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
+public:
+    T4F9170Menu();                // 0x4EB4B0
+    char pad_00[0xd2c];
+};
+class T4F9170Err {                // local view kept: real ctor (0x4F2390) for the new-expression EH state
+public:
+    T4F9170Err();                 // 0x4F2390
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7f0 - 0xe0];
+};
+MATCH_FUNC(0x4F9170)
+int C_vt6258F8::M_4F9170(int a)
+{
+    sub_4378C0(*(int*)pad_da0, 8, "cancelScreen()");
+    if (g_6645c4->Get9A9_4217B0()) {
+        g_6645c4->Hook_421E60();
+        if (g_6645c4->Get928_421760()) {
+            new T6258ScnScreen;
+            g_66EA48.M_49F770("Select Scenario Screen", 0);
+        } else {
+            new T4F9170Menu;
+            g_66EA48.M_49F770("Main Menu", 0);
+        }
+        g_66EA48.M_49F960("MP Setup Screen");
+        return 0;
+    }
+    if (g_664520->M_42DBB0()) {
+        sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - lobby launched");
+        if (a) {
+            sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - lobbyTimeout");
+            T4F9170Err* e = new T4F9170Err;
+            if (e && !e->field_dc) {
+                ((S4FFE00*)e)->M_4FFE00(0x96a);
+                g_66EA48.M_49F770("Main Error Screen", 0);
+                g_66EA48.M_49F960("MP Setup Screen");
+                return 0;
+            }
+        } else if (!g_664520->M_42D490() && !field_da8) {
+            field_da8 = 1;
+            sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - !lobbyTimeout");
+            if ((C_vt6258F8*)g_66EA48.Get_49F620() != this) {
+                T4F9170Err* e = new T4F9170Err;
+                if (e && !e->field_dc) {
+                    ((S4FFE00*)e)->M_4FFE00(0x96a);
+                    g_66EA48.M_49F770("Main Error Screen", 0);
+                    g_66EA48.M_49F960("MP Setup Screen");
+                    return 1;
+                }
+            } else {
+                C_vt622060* cur = (C_vt622060*)g_66EA48.Get_49F620();
+                if (cur)
+                    cur->M_4A5CE0(0x25ca, (int)"SessionCancelledOKDialog", 0x1c2, 0x64, 1);
+            }
+            return 1;
+        }
+        g_6645c4->M_41F5F0();
+        return 0;
+    }
+    g_6645c4->Hook_421E60();
+    g_664520->M_42D020(5);
+    new T4F9170Menu;
+    g_66EA48.M_49F770("Main Menu", 0);
+    g_66EA48.M_49F960("MP Setup Screen");
+    return 0;
+}
+#endif
+
 #include "ui/C_pnl_lst.hpp"
 // 0x4F9480 — append a chat line (dropping the oldest at 100), optionally
 // colour it, and keep the list scrolled to the end if it was there.
@@ -1300,6 +1376,134 @@ void C_vt6258F8::M_4F9480(int name, int a2)
         chat_a08->M_4BD710(chat_a08->M_4BCE40() - 1, 0xffff, 0, 0, 0xffffff);
     if (at_end)
         chat_a08->M_4BBF20(7, 0, 1);
+}
+
+// 0x4F9520 — show the start countdown: 666/667 (cancelled) re-enable the
+// controls and print the cancel text, 10 prints the three-line warning, >1
+// "starting in %d", else "starting"; scroll the chat to the end, and at 10
+// (our civ's theme) or -1 (the countdown stream) play the music.
+MATCH_FUNC(0x4F9520)
+void C_vt6258F8::M_4F9520(int secs)
+{
+    char path[260];
+    char text[1024];
+    sub_4378C0(g_664520->field_160c, 5, "showCountdown() - timeTillStart %d", secs);
+    if (secs == 0x29a) {
+        if (g_664520->M_42D490())
+            ((C_pnl_btn*)field_ac8)->M_4AF980(0);
+        slot92_4FE3B0(0);
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x2f4d));
+        M_4F9480((int)text, 1);
+    } else if (secs == 0x29b) {
+        if (g_664520->M_42D490())
+            ((C_pnl_btn*)field_ac8)->M_4AF980(0);
+        slot92_4FE3B0(0);
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x333a));
+        M_4F9480((int)text, 1);
+    } else if (secs == 10) {
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x2f4a), secs);
+        M_4F9480((int)text, 1);
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x2f4e));
+        M_4F9480((int)text, 1);
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x2f4f));
+        M_4F9480((int)text, 1);
+    } else if (secs > 1) {
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x2f4a), secs);
+        M_4F9480((int)text, 1);
+    } else {
+        sub_5FCE14(text, g_6645c4->slot08_41C900(0x2f4b));
+        M_4F9480((int)text, 1);
+    }
+    chat_a08->M_4BBF20(7, 0, 1);
+    if ((secs == 10 || secs == -1) && g_6645c4->field_90) {
+        int me = g_664520->M_42D470() - 1;
+        if (me >= 0 && me <= 7 && field_9c0[me]) {
+            if (secs == -1)
+                sub_5FCE14(path, "stream\\countdwn.mp3");
+            else {
+                switch (field_9c0[me]->M_4B2A90()) {
+                case 1: sub_5FCE14(path, "stream\\british.mp3"); break;
+                case 7: sub_5FCE14(path, "stream\\byzantin.mp3"); break;
+                case 13: sub_5FCE14(path, "stream\\celt.mp3"); break;
+                case 6: sub_5FCE14(path, "stream\\chinese.mp3"); break;
+                case 2: sub_5FCE14(path, "stream\\french.mp3"); break;
+                case 3: sub_5FCE14(path, "stream\\goth.mp3"); break;
+                case 5: sub_5FCE14(path, "stream\\japanese.mp3"); break;
+                case 12: sub_5FCE14(path, "stream\\mongol.mp3"); break;
+                case 8: sub_5FCE14(path, "stream\\persian.mp3"); break;
+                case 9: sub_5FCE14(path, "stream\\saracen.mp3"); break;
+                case 4: sub_5FCE14(path, "stream\\teuton.mp3"); break;
+                case 10: sub_5FCE14(path, "stream\\turk.mp3"); break;
+                case 11: sub_5FCE14(path, "stream\\viking.mp3"); break;
+                case 30: sub_5FCE14(path, "stream\\random.mp3"); break;
+                default: return;
+                }
+            }
+            C_cluster_520CE0* snd = g_6645c4->field_90;
+            field_b9c = snd->M_521090((int)path, 1, 0, 6);
+            g_6645c4->field_90->M_5215F0(field_b9c);
+        }
+    }
+}
+
+// 0x4F9890 — apply a player-setting change received from the host (called by
+// the comm object, 0x432ECC..): 0x17CF colour, 0x17D0 civ, 0x17D1 team of
+// player `player` (1-based) set to `value`; refresh its labels, store it in
+// the game object and re-send it when that player is us. Ignored once the
+// session status (0x42D0D0) is 13 or more. The view's name is the caller's
+// (game/C_global_66451C.cpp).
+class T4F9890 : public C_vt6258F8 {
+public:
+    void M_4F9890(int id, int player, int arg);
+};
+MATCH_FUNC(0x4F9890)
+void T4F9890::M_4F9890(int id, int player, int arg)
+{
+    char* line1;
+    int i;
+    switch (id) {
+    case 0x17d1: {
+        char* line2;
+        if (g_664520->M_42D0D0() >= 0xd)
+            return;
+        i = player - 1;
+        field_980[i]->SetState_F4(arg - 1);
+        int c = field_980[i]->Get_4AF9F0();
+        field_980[i]->GetText_4AFA20(c, &line1, &line2);
+        field_920[i]->slot_63(line1, 0);
+        g_6645c4->Set_421C30(i, field_980[i]->Get_4AF9F0() + 1);
+        M_4FA9E0(i, g_664520->M_42D470() == i + 1);
+        break;
+    }
+    case 0x17d0:
+        if (g_664520->M_42D0D0() >= 0xd)
+            return;
+        i = player - 1;
+        field_9c0[i]->M_4B28B0(arg);
+        field_880[i]->slot_63(field_9c0[i]->M_4B2A50(), 0);
+        field_960[i]->slot_08(1);
+        field_900[i]->slot_08(1);
+        g_6645c4->SetByte_5BAFA0(i, field_9c0[i]->M_4B2A90());
+        M_4FAA80(i, g_664520->M_42D470() == i + 1);
+        break;
+    case 0x17cf: {
+        char* line2;
+        int color;
+        int shadow;
+        if (g_664520->M_42D0D0() >= 0xd)
+            return;
+        i = player - 1;
+        field_960[i]->M_4AF8F0(arg);
+        int c = field_960[i]->Get_4AF9F0();
+        field_960[i]->GetText_4AFA20(c, &line1, &line2);
+        field_960[i]->GetColors_4AFA60(c, &color, &shadow);
+        field_900[i]->slot_63(line1, 0);
+        field_900[i]->M_4BBA80(color, shadow);
+        g_6645c4->Set_5BB000(i, field_960[i]->Get_4AFA00());
+        M_4FA930(i, g_664520->M_42D470() == i + 1);
+        break;
+    }
+    }
 }
 
 // 0x4F9AE0 — slot 25 (+0x64): user/comm command handler of the setup screen
@@ -2792,6 +2996,148 @@ success:
     return 1;
 }
 
+// 0x4FDEA0 — reset the game settings to the defaults (random map, 13
+// map type, 75 population, no victory text, the 8 players to slot 1 / civ
+// 0x1E), refresh the colour buttons for a local game or clear the scenario
+// name for a multiplayer one, then refill the drop-downs (0x4FD4A0) and the
+// summary (0x4FB500).
+MATCH_FUNC(0x4FDEA0)
+void C_vt6258F8::M_4FDEA0()
+{
+    g_6645c4->Set9D0_421B60(0);
+    g_6645c4->Set9AE_421B40(0);
+    g_6645c4->M_5BAD80(1);
+    g_6645c4->M_5BAEC0(0xd);
+    g_6645c4->SetInt_5BAD60(0);
+    g_6645c4->SetInt_5BAF20(1);
+    g_6645c4->SetInt_5BAF40(1);
+    g_6645c4->Set_5BAF70(0, 0);
+    g_6645c4->SetByte_5BB170(1);
+    g_6645c4->SetByte_5BB190(0);
+    g_6645c4->SetByte_5BB1A0(0);
+    g_6645c4->SetInt_5BB1B0(0);
+    g_6645c4->SetInt_5BB1C0(0);
+    g_6645c4->SetByte_5BB1D0(0);
+    g_6645c4->SetByte_5BB200(0x4b);
+    g_6645c4->M_5BAEE0(g_662be0);
+    if (!g_6645c4->Get9AA_4217C0()) {
+        for (int i = 0; i < 8; i++) {
+            g_6645c4->Set_421C30(i, 1);
+            g_6645c4->SetByte_5BAFA0(i, 0x1e);
+        }
+        field_960[0]->SetState_F4(0);
+        g_6645c4->Set_5BB000(0, field_960[0]->Get_4AFA00());
+        g_6645c4->Set9B3_421B90(3);
+    } else {
+        g_6645c4->Set928_421A60(0);
+        g_6645c4->M_421A80(g_662be0);
+        g_6645c4->SetByte_5BB1E0(0);
+        g_6645c4->SetByte_5BB1F0(0);
+    }
+    g_6645c4->Set9BE_421C20(3);
+    g_6645c4->ConditionC9_421D70(0);
+    g_6645c4->ConditionCA_421D90(0);
+    field_b2c->slot_05(0);
+    field_b28->slot_05(0);
+    M_4FD4A0();
+    M_4FB500();
+}
+
+// 0x4FE070 — multiplayer: show the +0xD30 button unless the host's settings
+// block (comm +0x15F0, 0x434530, same defaults as 0x4FF020) locks any option;
+// M_42D490 false: hide. Get4FE070 loads the source before &s (the original's
+// lea-after-load order).
+struct T4FE070Src {
+    char pad_00[0x178];
+    int field_178;                // +0x178 settings present
+};
+#pragma intrinsic(strcpy)
+static inline void Init4FE070(T4FF020Settings* s)
+{
+    memset(s->flags_00, 1, sizeof(s->flags_00));
+    s->field_0f = 0;
+    s->field_10 = 0;
+    s->field_11 = 0;
+    strcpy(s->name_12, g_662be0);
+    s->field_126 = 0;
+    memset(s->flags_116, 1, sizeof(s->flags_116));
+    s->field_127 = 2;
+    s->field_128 = 0;
+    s->field_157 = 3;
+    s->field_155 = 1;
+    s->field_156 = 0;
+    s->field_129 = 2;
+    s->field_12a = 0;
+    s->field_12b = 0;
+    s->field_12c = 0;
+    s->field_130 = 100;
+    s->field_134 = 0;
+    s->field_135 = 1;
+    s->field_136 = 0;
+    s->field_137 = 0;
+    s->field_138 = 0;
+    s->field_139 = 0;
+    s->field_13a = 0;
+    s->field_13c = 0;
+    s->field_140 = 0;
+    s->field_141 = 0;
+    s->field_142 = 0;
+    s->field_143 = 0;
+    s->field_144 = 0;
+    s->field_147 = 0;
+    s->field_148 = 0;
+    s->field_145 = 0;
+    s->field_146 = 0;
+    s->field_149 = 0;
+    s->field_14a = 0;
+    s->field_14b = 0;
+    s->field_14c = 0;
+    s->field_14d = 0;
+    s->field_14e = 0;
+    s->field_14f = 0xe;
+    s->field_150 = 0;
+    s->field_151 = 1;
+    s->field_152 = 0;
+    s->field_153 = 1;
+    s->field_154 = 0;
+}
+static inline int Get4FE070(T4FF020Settings* s)
+{
+    S434530* src = g_664520->field_15f0;
+    return src->M_434530(s);
+}
+MATCH_FUNC(0x4FE070)
+void C_vt6258F8::M_4FE070()
+{
+    T4FF020Settings s;
+    if (g_664520->M_42D490()) {
+        if (!g_664520->M_42DBB0())
+            goto fail;
+        if (!((T4FE070Src*)(S434530*)g_664520->field_15f0)->field_178)
+            goto ok;
+        Init4FE070(&s);
+        if (!Get4FE070(&s)) {
+fail:
+            field_d30->slot_05(1);
+            return;
+        }
+        if (s.field_0f || s.field_11 || s.field_126 || s.field_128 ||
+            s.field_12a || s.field_12c || s.field_134 || s.field_136 ||
+            s.field_138 || s.field_13a || s.field_140 || s.field_142 ||
+            s.field_144 || s.field_146 || s.field_148 || s.field_14a ||
+            s.field_14c || s.field_14e || s.field_150 || s.field_152 ||
+            s.field_154 || s.field_156) {
+            field_d30->slot_05(0);
+            return;
+        }
+ok:
+        field_d30->slot_05(1);
+        return;
+    }
+    field_d30->slot_05(0);
+}
+#pragma function(strcpy)
+
 // 0x4FE3B0 — show/hide and enable the setup controls for the current
 // multiplayer role (a1 = force read-only).
 MATCH_FUNC(0x4FE3B0)
@@ -2993,6 +3339,93 @@ void C_vt6258F8::slot92_4FE3B0(int a1)
         ((C_pnl_btn*)field_d30)->M_4AF980(field_d34);
     }
     slot88_4FF020();
+}
+
+// 0x4FED00 — copy the option drop-downs/check boxes into the game settings
+// (map type, scenario name, map/size/style, ages, resources, population,
+// victory, cheats, path finding, speed, lock teams, ...), then the settings
+// update (slot +0x4C) and clear the dirty flag. Speeds are float bits
+// (1.0f/1.5f/2.0f) through the int setters.
+MATCH_FUNC(0x4FED00)
+void C_vt6258F8::M_4FED00()
+{
+    if (g_6645c4->Get9AA_4217C0()) {
+        if (field_aec->M_4B2A90() == 3) {
+            g_6645c4->Set928_421A60(1);
+            g_6645c4->M_421A80((char*)((C_pnl_lst*)field_a14)->M_4BD490());
+        } else {
+            g_6645c4->Set928_421A60(0);
+            g_6645c4->M_421A80(g_662be0);
+        }
+        g_6645c4->SetByte_5BB1E0(field_aec->M_4B2A90() == 2);
+        g_6645c4->SetByte_5BB1F0(field_aec->M_4B2A90() == 1);
+    }
+    if (g_6645c4->IsZero928_421770()) {
+        g_6645c4->M_5BAEE0(field_af4->M_4B2A50());
+        g_6645c4->M_5BAEC0(field_af4->M_4B2A90());
+        g_6645c4->M_5BAD80(field_afc->M_4B2A90());
+    }
+    g_6645c4->Set9BE_421C20(field_b04->M_4B2A90());
+    if (g_6645c4->Get9A9_4217B0())
+        g_6645c4->Set_422330(field_b04->M_4B2A90());
+    if (g_6645c4->Get_5BB140())
+        g_6645c4->SetInt_5BB1B0(0);
+    else
+        g_6645c4->SetInt_5BB1B0(field_b0c->M_4B2A90());
+    g_6645c4->SetInt_5BB1C0(field_b14->M_4B2A90());
+    g_6645c4->SetByte_5BB200(field_b1c->M_4B2A90());
+    switch (field_b24->M_4B2A90()) {
+    case 7:
+        g_6645c4->Set_5BAF70(7, field_b34->M_4B2A90());
+        break;
+    case 8:
+        g_6645c4->Set_5BAF70(8, field_b2c->M_4B2A90());
+        break;
+    default:
+        g_6645c4->Set_5BAF70(field_b24->M_4B2A90(), 1);
+        break;
+    }
+    g_6645c4->SetByte_5BB190(!field_b3c->Get_4AF9F0());
+    g_6645c4->SetInt_5BAD60(field_b6c->M_4B2A90());
+    g_6645c4->SetByte_5BB1A0(field_b44->Get_4AF9F0());
+    if (field_b7c->Get_4AF9F0())
+        g_6645c4->SetCA_421D00();
+    else
+        g_6645c4->ClearCA_421D40();
+    if (g_6645c4->Get9AA_4217C0()) {
+        if (field_b74->Get_4AF9F0())
+            g_6645c4->SetC9_421CF0();
+        else
+            g_6645c4->ClearC9_421D30();
+        if (g_6645c4->Get9A9_4217B0()) {
+            switch (field_b64->M_4B2A90()) {
+            case 0:
+                g_6645c4->Set108C_421CE0(0x3f800000);
+                break;
+            case 1:
+                g_6645c4->Set108C_421CE0(0x3fc00000);
+                break;
+            default:
+                g_6645c4->Set108C_421CE0(0x40000000);
+                break;
+            }
+        } else {
+            switch (field_b64->M_4B2A90()) {
+            case 0:
+                g_6645c4->Set9CC_421CD0(0x3f800000);
+                break;
+            case 1:
+                g_6645c4->Set9CC_421CD0(0x3fc00000);
+                break;
+            default:
+                g_6645c4->Set9CC_421CD0(0x40000000);
+                break;
+            }
+        }
+        g_6645c4->Set9AE_421B40(field_b48->Get_4AF9F0());
+    }
+    g_6645c4->slot_019();
+    field_d88 = 0;
 }
 
 #include "globals.hpp"               // g_662be0

@@ -527,6 +527,162 @@ void C_vt61E8A0::Poll_43A720()
 }
 
 #include "ui/C_scr_game.hpp"
+#ifndef MATCHED_NATIVE
+// 0x43A750 — slot +0x0C: execute one received command by its kind byte
+// (0x00..0x1F); kind 0x1B is chat: a cheat/message line goes to the world
+// (+0xF0); outside single player (or with the +0xA2 player type) a plain
+// chat line only reseeds rand.
+class TComm43A750 {
+public:
+    int M_42D490();
+    void M_4256A0(int a1);
+    void M_431DA0(int a1, int a2, int player);
+    void M_4322F0(char* name, int valid);
+    void M_4329C0(int v);
+};
+class TWorld43A750 {
+public:
+    virtual void w00(); virtual void w04(); virtual void w08(); virtual void w0C(); virtual void w10(); virtual void w14();
+    virtual void w18(); virtual void w1C(); virtual void w20(); virtual void w24(); virtual void w28(); virtual void w2C();
+    virtual void w30(); virtual void w34(); virtual void w38(); virtual void w3C(); virtual void w40(); virtual void w44();
+    virtual void w48(); virtual void w4C(); virtual void w50(); virtual void w54(); virtual void w58(); virtual void w5C();
+    virtual void w60(); virtual void w64(); virtual void w68(); virtual void w6C(); virtual void w70(); virtual void w74();
+    virtual void w78(); virtual void w7C(); virtual void w80(); virtual void w84(); virtual void w88(); virtual void w8C();
+    virtual void w90(); virtual void w94(); virtual void w98(); virtual void w9C(); virtual void wA0(); virtual void wA4();
+    virtual void wA8(); virtual void wAC(); virtual void wB0(); virtual void wB4(); virtual void wB8(); virtual void wBC();
+    virtual void wC0(); virtual void wC4(); virtual void wC8(); virtual void wCC(); virtual void wD0(); virtual void wD4();
+    virtual void wD8(); virtual void wDC(); virtual void wE0(); virtual void wE4(); virtual void wE8(); virtual void wEC();
+    virtual unsigned char Chat_F0(char* text, int a2, int a3);   // +0xF0
+};
+class TSelf43A750 {
+public:
+    virtual void Cmd_00(unsigned char* cmd);
+    virtual void Cmd_04(unsigned char* cmd);
+};
+extern "C" int __cdecl sub_5FCA45();                     // rand
+extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
+class C_vt61E8A0_43AB50 : public C_vt61E8A0 {
+public:
+    void Exec_43AB50(unsigned char* cmd);
+};
+class C_vt61E8A0_43C1A0 : public C_vt61E8A0 {
+public:
+    void Cmd_43C1A0(unsigned char* cmd);
+};
+class C_vt61E8A0_43C9B0 : public C_vt61E8A0 {
+public:
+    void Cmd_43C9B0(unsigned char* cmd);
+};
+class C_vt61E8A0_43A750 : public C_vt61E8A0 {
+public:
+    void Handle_43A750(unsigned char* cmd);
+};
+MATCH_FUNC(0x43A750)
+void C_vt61E8A0_43A750::Handle_43A750(unsigned char* cmd)
+{
+    switch (cmd[0]) {
+    case 27:
+        if (comm_25c0->settings_1610->field_4 > 0 || g_6645c4->M_41F840()->field_a2) {
+            if (!cmd[1])
+                sub_5FCA3B(sub_5FCA45());
+            break;
+        }
+        if (!cmd[1]) {
+            if (((TComm43A750*)comm_25c0)->M_42D490() && !cmd[1])
+                ((TComm43A750*)comm_25c0)->M_4256A0(0);
+            char text[0x104];
+            strcpy(text, (char*)cmd + 3);
+            int ok = ((TWorld43A750*)world_04)->Chat_F0(text, 2, 0);
+            ((TComm43A750*)comm_25c0)->M_4329C0(*(int*)(cmd + 0x108));
+            if (ok) {
+                ((TComm43A750*)comm_25c0)->M_4322F0(text, 1);
+                break;
+            }
+            ((TComm43A750*)comm_25c0)->M_4322F0(0, 1);
+            C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+            if (scr)
+                scr->Sound_4DCB10((int)g_6645c4->slot08_41C900(0x2331), 0);
+        } else
+            ((TComm43A750*)comm_25c0)->M_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
+        break;
+    case 0:
+        ((C_vt61E8A0_43AB50*)this)->Exec_43AB50(cmd);
+        break;
+    case 1:
+        Cmd_43B150(cmd);
+        break;
+    case 2:
+        Group_43B200((TCmd02*)cmd);
+        break;
+    case 3:
+        Move_43B4A0((TCmd03*)cmd);
+        break;
+    case 4:
+        ((TSelf43A750*)this)->Cmd_00(cmd);
+        break;
+    case 5:
+        Cmd_43BCA0(cmd);
+        break;
+    case 7:
+        ((TSelf43A750*)this)->Cmd_04(cmd);
+        break;
+    case 10:
+        Exec_43BDF0((TCmdBatchEntry*)cmd);
+        break;
+    case 17:
+        Cmd_43BF40((TCmdOrder*)cmd);
+        break;
+    case 11:
+        Cmd_43C050(cmd);
+        break;
+    case 12:
+        Cmd_43C160(cmd);
+        break;
+    case 16:
+        ((C_vt61E8A0_43C1A0*)this)->Cmd_43C1A0(cmd);
+        break;
+    case 31:
+        Cmd_43C410(cmd);
+        break;
+    case 18:
+        Cmd_43C6E0(cmd);
+        break;
+    case 19:
+        Cmd_43C7E0(cmd);
+        break;
+    case 20:
+        Cmd_43C8C0(cmd);
+        break;
+    case 21:
+        ((C_vt61E8A0_43C9B0*)this)->Cmd_43C9B0(cmd);
+        break;
+    case 22:
+        Cmd_43CE30((TCmdPoint*)cmd);
+        break;
+    case 23:
+        Cmd_43CEC0(cmd);
+        break;
+    case 24:
+        Cmd_43D180(cmd);
+        break;
+    case 25:
+        Cmd_43D1C0(cmd);
+        break;
+    case 26:
+        Cmd_43D1F0(cmd);
+        break;
+    case 28:
+        Cmd_43D210((TCmdPlayerSet*)cmd);
+        break;
+    case 29:
+        Cmd_43D2A0(cmd);
+        break;
+    case 30:
+        Cmd_43D2D0(cmd);
+        break;
+    }
+}
+#endif
 
 // 0x43D180 — delete the world unit group *(cmd+4); refresh the game screen
 // for the local player (cmd[1]).
@@ -1338,6 +1494,87 @@ void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 {
     if (world_04->Get_5EA420(*(int*)(cmd + 4)))
         ((TPl43C160*)world_04->players_4c[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
+}
+
+// 0x43C1A0 — single-waypoint group order: regroup the player cmd[1] unit
+// list (0x43A660, ids at cmd+5) through 0x665660, give each world group the
+// tile point (cmd[3], cmd[4]) centred +0.5 (0x46E1B0), cross-link the touched
+// groups, then hand every combat unit with a speed the point through its
+// owner's slot +0x48.
+// WIP: only the pt[2] = 0 store is scheduled after the pt push (original:
+// before the owner load), the same miss as 0x43C410. Tried: pt[2] first, a
+// struct (with and without ctor), pt at function scope / 4 bytes, store via a
+// pointer local, inline fill/send helpers, named id/obj locals: no change.
+// `int n = cmd[2];` before the count clear fixed the zero register (esi).
+WIP_FUNC(0x43C1A0)
+void C_vt61E8A0_43C1A0::Cmd_43C1A0(unsigned char* cmd)
+{
+    int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
+    int n = cmd[2];
+    g_6670ac.count = 0;
+    g_665660.Build_43ECC0(ids, n, 0, -1.0f, -1.0f, 0);
+    int i;
+    for (i = 0; i < g_665660.field_A8; i++)
+    {
+        int* gids = g_665660.Ids_43EC20(i);
+        int gcnt = g_665660.Count_43EC00(i);
+        if (gids == 0 || gcnt <= 0)
+            continue;
+        TCmdGroup* g;
+        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        if (gid != -1) {
+            g = world_04->Group_5EB0F0(gid);
+            if (g == 0)
+                continue;
+            if (g->count_d0 != gcnt)
+                g = world_04->NewGroup_5EB120(1);
+        } else
+            g = world_04->NewGroup_5EB120(1);
+        if (g == 0)
+            continue;
+        if (g->Reset_94(1) == 1)
+        {
+            g->field_c8 = g_665660.field_00;
+            for (int k = 0; k < gcnt; k++)
+                g->Add_46BCE0(gids[k], -1);
+            g->M_46CE10(0);
+            g->M_46D390();
+        }
+        if (g_6670ac.count < 40)
+        {
+            g_6670ac.ids[g_6670ac.count] = g->id_c4;
+            g_6670ac.count++;
+        }
+        g->stamp_e0 = g_669554;
+        g->M_46E1B0((float)cmd[3] + 0.5f, (float)cmd[4] + 0.5f);
+    }
+    for (i = 0; i < g_6670ac.count; i++)
+    {
+        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        if (g)
+            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+    }
+    g_669554++;
+    for (i = 0; i < g_665660.field_04; i++)
+    {
+        TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+        if (o == 0)
+            continue;
+        if (o->group_78 != -1)
+        {
+            TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+            if (g)
+                g->Remove_46BE70(o->id_04);
+        }
+        if (o->type_08->kind_04 >= 0x1e && o->type_08->speed_c4 > 0.0f)
+        {
+            unsigned char pt[3];
+            pt[0] = cmd[3];
+            pt[1] = cmd[4];
+            pt[2] = 0;
+            o->owner_0c->Waypoint_48(o->id_04, pt, 1);
+        }
+    }
 }
 
 // 0x43C410 — waypoint group order: regroup the cmd[1] units at cmd+3

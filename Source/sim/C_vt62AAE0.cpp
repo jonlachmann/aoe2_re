@@ -411,7 +411,7 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 // building (tech slots +0x24/+0x68) and send the units to it (slot +0xA0).
 // Remaining diff: scheduling of the b->b21c store vs the 0x43E710 pushes and
 // the final loop's count copy register (ecx vs edx). Tried bid/flag locals,
-// &ids[0], pointer-walk loop; an uid=501(jonlachmann) gid=20(staff) groups=20(staff),102(access_bpf),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),98(_lpadmin),33(_appstore),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1) local in the last loop fixed its body.
+// &ids[0], pointer-walk loop; an `id` local in the last loop fixed its body.
 class T58B050Obj {
 public:
     VD10(a) VD10(b) VD10(c) VD10(d)
@@ -741,6 +741,154 @@ public:
     char pad_12[0x6c - 0x12];
     char b6c;                     // +0x6C
 };
+
+// 0x58B360 — command 105 (wall/line placement): send the units toward
+// (x0, y0), check one usable unit, then lay the building along the line
+// (x0,y0)-(x1,y1) with 0x58B5F0: a diagonal directly, otherwise the longer
+// axis first, then the remainder from the corner. Units walk to the first
+// placed building (slot +0xA0).
+// 0x58B5F0 — place tech t on every tile from (x0,y0) to (x1,y1) (stop when
+// unaffordable); unless the +0x04 flag is set, extend the ends with
+// 0x58B870 (all 8 directions for a single tile).
+extern "C" int __cdecl abs(int);
+struct T58B360Cmd {               // command 105 (0x69): count, player, two tiles
+    char kind;                    // +0x00
+    unsigned char count;          // +0x01
+    unsigned char player;         // +0x02
+    unsigned char x0;             // +0x03
+    unsigned char y0;             // +0x04
+    unsigned char x1;             // +0x05
+    unsigned char y1;             // +0x06
+    char pad7;
+    short tech;                   // +0x08
+    short pada;
+    int a2;                       // +0x0C
+    int ids[1];                   // +0x10
+};
+class T58B360Obj {
+public:
+    VD10(a) VD10(b) VD10(c) VD10(d)
+    virtual void Do_A0(T58B360Obj* b, float x, float y, int z);   // +0xA0
+    int id_4;                     // +0x04
+    char pad_08[0x38 - 8];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    int M_52C040();
+    void M_52C120();
+};
+class T58B5F0Player : public T62AAE0XBPlayer {
+public:
+    int M_48F970();
+    char pad_00[0x74];
+    T62AAE0XBTech** techs_74;     // +0x74
+};
+class T62AAE0Line : public C_vt62AAE0 {
+public:
+    void Do105_58B360(T58B360Cmd* c);
+    void Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out);
+};
+
+MATCH_FUNC(0x58B360)
+void T62AAE0Line::Do105_58B360(T58B360Cmd* c)
+{
+    int count = c->count;
+    int* ids = c->ids;
+    M_43E710(ids, count, -1, (float)c->x0, (float)c->y0);
+    T58B5F0Player* p = (T58B5F0Player*)(T62AAE0Player*)world_4->players_4c[c->player];
+    if (!p)
+        return;
+    if (c->tech == -1)
+        return;
+    T62AAE0XBTech* t = p->techs_74[c->tech];
+    if (!t)
+        return;
+    if (p->M_48F970() && *ids == -1) {
+        count = 0;
+    } else if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            T58B360Obj* o = (T58B360Obj*)Find_43A700(ids[i]);
+            if (o && !o->M_52C040())
+                goto found;
+        }
+        return;
+    }
+found:
+    T58B360Obj* out = 0;
+    int ady = abs(c->y1 - c->y0);
+    int adx = abs(c->x1 - c->x0);
+    if (ady == adx) {
+        Line_58B5F0(p, t, c->a2, c->x0, c->y0, c->x1, c->y1, (T62AAE0XObj**)&out);
+    } else if (ady >= adx) {
+        Line_58B5F0(p, t, c->a2, c->x0, c->y0, c->x0, c->y1, (T62AAE0XObj**)&out);
+        if (c->x1 > c->x0)
+            Line_58B5F0(p, t, c->a2, c->x0 + 1, c->y1, c->x1, c->y1, (T62AAE0XObj**)&out);
+        else if (c->x0 > c->x1)
+            Line_58B5F0(p, t, c->a2, c->x0 - 1, c->y1, c->x1, c->y1, (T62AAE0XObj**)&out);
+    } else {
+        Line_58B5F0(p, t, c->a2, c->x0, c->y0, c->x1, c->y0, (T62AAE0XObj**)&out);
+        if (c->y1 > c->y0)
+            Line_58B5F0(p, t, c->a2, c->x1, c->y0 + 1, c->x1, c->y1, (T62AAE0XObj**)&out);
+        else if (c->y0 > c->y1)
+            Line_58B5F0(p, t, c->a2, c->x1, c->y0 - 1, c->x1, c->y1, (T62AAE0XObj**)&out);
+    }
+    if (count > 0 && out) {
+        for (int k = 0; k < count; k++) {
+            T58B360Obj* o = (T58B360Obj*)Find_43A700(ids[k]);
+            if (o && !o->M_52C040()) {
+                o->M_52C120();
+                o->Do_A0(out, out->x_38, out->y_3c, 0);
+            }
+        }
+    }
+}
+
+MATCH_FUNC(0x58B5F0)
+void T62AAE0Line::Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out)
+{
+    int dx, dy;
+    if (x0 == x1)
+        dx = 0;
+    else
+        dx = (x1 > x0) ? 1 : -1;
+    if (y0 == y1)
+        dy = 0;
+    else
+        dy = (y1 > y0) ? 1 : -1;
+    int x = x0;
+    int y = y0;
+    for (;;) {
+        float fx = x + 0.5f;
+        float fy = y + 0.5f;
+        if (!t->Can_24(p, fx, fy, 0, 1, t->b6c, 0, 1, 1, 1, 0, 0)) {
+            if (!p->M_59F980(t->w10, 1.0f, 0))
+                break;
+            T62AAE0XObj* o = t->Make_68(p, fx, fy, 0, a2);
+            if (o && !*out)
+                *out = o;
+        }
+        if (x == x1 && y == y1)
+            break;
+        x += dx;
+        y += dy;
+    }
+    if (p->M_48F970())
+        return;
+    if (dx == 0 && dy == 0) {
+        Place_58B870(p, t, a2, x0, y0, 1, 1, 1, out);
+        Place_58B870(p, t, a2, x0, y0, 1, -1, 1, out);
+        Place_58B870(p, t, a2, x0, y0, -1, 1, 1, out);
+        Place_58B870(p, t, a2, x0, y0, -1, -1, 1, out);
+        Place_58B870(p, t, a2, x0, y0, 1, 0, 1, out);
+        Place_58B870(p, t, a2, x0, y0, 0, 1, 1, out);
+        Place_58B870(p, t, a2, x0, y0, -1, 0, 1, out);
+        Place_58B870(p, t, a2, x0, y0, 0, -1, 1, out);
+    } else {
+        Place_58B870(p, t, a2, x0, y0, -dx, -dy, 0, out);
+        Place_58B870(p, t, a2, x1, y1, dx, dy, 0, out);
+    }
+}
+
+// (0x58B870, see the note above the T62AAE0XBPlayer view.)
 MATCH_FUNC(0x58B870)
 int C_vt62AAE0::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out)
 {
@@ -959,6 +1107,88 @@ void C_vt62AAE0::Do107_58BEA0(unsigned char* c)
         }
     }
 }
+
+#ifndef MATCHED_NATIVE   // view keeps a raw world pointer at +0x04
+// 0x58BF30 — command 108 (vtable 0x62AAE0 slot +0x14): tribute amount of
+// resource res from player from to player to; the fee (rate * amount when the
+// amount is positive) is charged on top and both are capped by the sender's
+// stock. Updates the tribute statistics (0x35/0xAF/0xAB, per-player 0x66../
+// 0x9C..), notifies the game (msg 7) and the receiver (slot +0x11C).
+// WIP: only the two fee products differ: the original loads rate before amt
+// (fld [c+8]; fmul amt) and *have before rate; ours the other way round for
+// either source order (also tried a ternary amt, have as base+offset).
+extern float g_61c584;
+extern double g_61c690;
+struct T58BF30Cmd {               // command 108 (0x6C): tribute
+    char kind;                    // +0x00
+    unsigned char from;           // +0x01
+    unsigned char to;             // +0x02
+    unsigned char res;            // +0x03
+    float amount;                 // +0x04
+    float rate;                   // +0x08 tribute fee
+};
+class T58BF30Player {
+public:
+    VD10(a) VD10(b) VD10(c)
+    virtual void Notify_78(short id, float v, int flag);   // +0x78
+    VD10(d) VD10(e) VD10(f) VD10(g)
+    virtual void Tribute_11C(int from, int to, int msg, int res, int amount, int a);   // +0x11C
+    char pad_04[0xa8 - 4];
+    float* attr_a8;               // +0xA8
+};
+struct T58BF30World { char pad_00[0x4c]; T58BF30Player** players_4c; };
+class Cv_58BF30 {
+public:
+    int vt_00;
+    T58BF30World* world_4;        // +0x04
+    void Do108_58BF30(T58BF30Cmd* c);
+};
+
+WIP_FUNC(0x58BF30)
+void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
+{
+    float tax = 0.0f;
+    float amt;
+    if (c->amount >= g_61c584)
+        amt = c->amount;
+    else
+        amt = 0.0f;
+    if (amt > g_61c690)
+        tax = amt * c->rate;
+    float* have = &world_4->players_4c[c->from]->attr_a8[c->res];
+    if (amt + tax > *have) {
+        tax = c->rate * *have;
+        amt = *have - tax;
+    }
+    world_4->players_4c[c->to]->Notify_78(c->res, amt, 0);
+    world_4->players_4c[c->from]->Notify_78(c->res, -(amt + tax), 0);
+    world_4->players_4c[c->from]->Notify_78(0x35, amt, 0);
+    world_4->players_4c[c->from]->Notify_78(0xaf, amt + tax, 0);
+    switch (c->to) {
+    case 1: world_4->players_4c[c->from]->Notify_78(0x66, amt, 0); break;
+    case 2: world_4->players_4c[c->from]->Notify_78(0x67, amt, 0); break;
+    case 3: world_4->players_4c[c->from]->Notify_78(0x68, amt, 0); break;
+    case 4: world_4->players_4c[c->from]->Notify_78(0x69, amt, 0); break;
+    case 5: world_4->players_4c[c->from]->Notify_78(0x6a, amt, 0); break;
+    case 6: world_4->players_4c[c->from]->Notify_78(0x6b, amt, 0); break;
+    case 7: world_4->players_4c[c->from]->Notify_78(0x6c, amt, 0); break;
+    case 8: world_4->players_4c[c->from]->Notify_78(0x6d, amt, 0); break;
+    }
+    world_4->players_4c[c->to]->Notify_78(0xab, amt, 0);
+    switch (c->from) {
+    case 1: world_4->players_4c[c->to]->Notify_78(0x9c, amt, 0); break;
+    case 2: world_4->players_4c[c->to]->Notify_78(0x9d, amt, 0); break;
+    case 3: world_4->players_4c[c->to]->Notify_78(0x9e, amt, 0); break;
+    case 4: world_4->players_4c[c->to]->Notify_78(0x9f, amt, 0); break;
+    case 5: world_4->players_4c[c->to]->Notify_78(0xa0, amt, 0); break;
+    case 6: world_4->players_4c[c->to]->Notify_78(0xa1, amt, 0); break;
+    case 7: world_4->players_4c[c->to]->Notify_78(0xa2, amt, 0); break;
+    case 8: world_4->players_4c[c->to]->Notify_78(0xa3, amt, 0); break;
+    }
+    g_6645c4X->Notify_40(7, c->from, c->to, c->res, (int)amt);
+    world_4->players_4c[c->to]->Tribute_11C(c->from, c->to, 0x20a, c->res, (int)c->amount, 0);
+}
+#endif
 
 // 0x58C2F0 — command 109: set +0x4C of every listed unit (+8 ids).
 MATCH_FUNC(0x58C2F0)

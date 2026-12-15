@@ -52,5 +52,5 @@ public:
     virtual void slot_040();  // slot +0x0A0: sub_46E8B0 [lifted]
     virtual void slot_041();  // slot +0x0A4: sub_46ECF0 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_042();  // slot +0x0A8: sub_46B270 [wip] — Source/gfx/C_vt620A64.cpp
-    void method_000();  // sub_46AB90 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_46AB90 [wip]: same object, connected by this-edge call sites — Source/gfx/C_vt620A64.cpp
 };

@@ -163,7 +163,7 @@ public:
     int M_5ADF80(char* name, int a2);   // 0x5ADF80 background shape with name transform
     int M_5AE130(char* name);          // 0x5AE130 marker shape
     int M_5AE260(char* name, int a2);  // 0x5AE260 marker shape with name transform
-    void M_5AF760(S5B0870* m);         // 0x5AF760 marker draw (this class)
+    int M_5AF760(S5B0870* m);          // 0x5AF760 marker labels (returns 0 for a null marker, else 1)
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
     void Set_5AE500(int a, unsigned char b);

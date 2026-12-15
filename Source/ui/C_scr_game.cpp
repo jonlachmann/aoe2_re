@@ -3128,10 +3128,11 @@ void C_scr_game::SetPlayer_4DF230(int unused, int id)
 // map with the selection's target when it is an own building (type 0x50)
 // with a pending target, and rebuild the command buttons (0x4E4CE0). No
 // change refreshes them via 0x4E8180.
-// WIP: one diff: the selection test loads +0x1214 into eax and copies it to
-// edi (original loads edi directly). Tried: assignment in the condition,
-// testing the field, reusing `changed`, goto, function-scope local,
-// if/else vs early return; permute.py --climb 6: no change.
+// WIP: one diff: the ORIGINAL loads +0x1214 into eax, tests it and copies it
+// to edi (`mov edi,eax`); ours loads edi directly. Tried: assignment in the
+// condition, testing the field, reusing `changed`, goto, function-scope local,
+// if/else vs early return, a separate `sel` copy, an inline getter
+// (w6); permute.py --climb 6: no change.
 extern int g_740680;
 WIP_FUNC(0x4DF6B0)
 void C_scr_game::M_4DF6B0()
@@ -6172,10 +6173,8 @@ void C_scr_game::M_4E4490()
 
 // 0x4E4510 — does the current player own a building (master type 0x28..0x50)
 // whose slot +0x164 test fails? Walks the 40-entry +0x1A8 object table.
-// WIP (loop layout only): the original ends the loop with `cmp i,40; jge
-// exit; jmp top` and places the return-1 block before the return-0 block;
-// VC6 rotates ours to `jl top`. Tried for/while/for(;;)/goto shapes, break vs
-// return 0 at the top test.
+// The `cmp i,40; jge exit; jmp top` latch is an explicit `if (++i >= 40)
+// break;` inside while (1).
 class T4E4510Master { public: char pad_00[4]; unsigned char type_4; };
 class T4E4510Obj {
 public:
@@ -6193,19 +6192,16 @@ public:
     char pad_248[0x24c - 0x248];
     int count_24c;                // +0x24C
 };
-WIP_FUNC(0x4E4510)
+MATCH_FUNC(0x4E4510)
 int C_scr_game::M_4E4510()
 {
     T4E4510Player* p = (T4E4510Player*)g_6645c4->M_41F840();
-    int i;
-    int n;
-
-    i = 0;
-    n = 0;
-    for (; i < 40; i++)
+    int i = 0;
+    int n = 0;
+    while (1)
     {
         if (n >= p->count_24c)
-            return 0;
+            break;
         T4E4510Obj* o = p->obj_1a8[i];
         if (o)
         {
@@ -6214,6 +6210,8 @@ int C_scr_game::M_4E4510()
                 return 1;
             n++;
         }
+        if (++i >= 40)
+            break;
     }
     return 0;
 }

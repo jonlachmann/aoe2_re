@@ -226,6 +226,8 @@ void S4260C0::Free_4260E0()
 // objects and close the +0x1650 dialog (0x4254F0).
 // WIP: only the row-loop SIB order differs (orig [edi+edx+4]/lea [edi+edx],
 // ours [edx+edi]); tried row local, (i + rows), char* offset, permute.py.
+// W6: row pointer local (in/outside the if), int i / i < 502, continue form,
+// a per-iteration `rows = rows_1DD8` copy (swaps this to edi): no fix.
 struct V426110 { virtual ~V426110(); };
 struct R426110 { int f[14]; ~R426110(); };
 struct R426110b { int f[6]; ~R426110b(); };
@@ -2447,21 +2449,18 @@ int C_global_66451C::M_42B280(int id, int player)
 
 // 0x42B300 — drop every pending +0x1DD8 row that no live player still owes
 // an acknowledgement for, then add the rows still pending to +0x1DD4.
-// WIP: register roles only: original keeps the row offset in edi (spilled
-// around rep stosd) and the owed counter in memory (frame 8); ours puts owed
-// in edi (frame 4). Tried function-scope counter, permute.py (47).
-WIP_FUNC(0x42B300)
+// `owed = 0` before the row test keeps the counter in memory (frame 8).
+MATCH_FUNC(0x42B300)
 int C_global_66451C::M_42B300()
 {
     int owed;
     for (unsigned int i = 0; i <= 501; i++) {
+        owed = 0;
         if (rows_1DD8[i].field_4) {
-            owed = 0;
             for (unsigned int j = 1; j <= count_12d8; j++) {
                 if (M_42D610(j) && (unsigned int)rows_1DD8[i].slot_10[j] > 0)
                     ++owed;
             }
-            
             if (!owed) {
                 S42AF60Row* e = rows_1DD8 + i;
                 e->field_0 = 0;
@@ -2610,6 +2609,129 @@ unsigned char C_global_66451C::M_42BA80(int seq)
     return N42BA80;
 }
 #undef N42BA80
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x42BF00 — reset the session: drop our player (0x42FA40), clear the turn,
+// message and file-transfer state, blank the three name buffers, re-init the
+// player list (0x42DEC0 per slot), the per-player tables (10 slots) and the
+// receive windows, and make a fresh session GUID (+0x1FF0).
+#include "gfx/C_vt61E948.hpp"
+extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
+typedef void (__cdecl *Log2Fn_42BF00)(int h, const char* s);
+#define F42BF00(T, o) (*(T*)((char*)this + (o)))
+MATCH_FUNC(0x42BF00)
+void C_global_66451C::M_42BF00()
+{
+    M_42FA40();
+    unsigned long now = timeGetTime();
+    F42BF00(int, 0x34fc) = 0;
+    F42BF00(int, 0x4704) = 0;
+    F42BF00(int, 0x4708) = 0;
+    F42BF00(int, 0x1614) = 0;
+    F42BF00(int, 0x3528) = 0;
+    F42BF00(int, 0x352c) = 0;
+    F42BF00(int, 0x20f0) = 0;
+    F42BF00(short, 0x46fc) = 0;
+    F42BF00(int, 0x26c4) = 0;
+    F42BF00(int, 0x2070) = 0;
+    F42BF00(int, 0x206c) = 0;
+    F42BF00(int, 0x12b8) = 0;
+    F42BF00(int, 0x12bc) = 0;
+    F42BF00(int, 0x12c0) = 0;
+    F42BF00(int, 0x12c4) = 0;
+    F42BF00(int, 0x10f0) = 0;
+    F42BF00(int, 0x10f4) = 0;
+    F42BF00(int, 0x2064) = 0;
+    F42BF00(int, 0x15cc) = 0;
+    F42BF00(char, 0x1618) = 0;
+    F42BF00(int, 0x2100) = 0;
+    F42BF00(int, 0x10e0) = 0;
+    F42BF00(int, 0x1340) = 0;
+    F42BF00(int, 0x1338) = 0;
+    F42BF00(int, 0x1334) = 0;
+    F42BF00(char, 0x1dcc) = 0;
+    F42BF00(int, 0x1328) = 0;
+    F42BF00(int, 0x132c) = 0;
+    F42BF00(int, 0x1330) = 0;
+    F42BF00(int, 0x1310) = 0;
+    F42BF00(int, 0x1d9c) = 0;
+    F42BF00(int, 0x10ec) = 0;
+    F42BF00(int, 0x10e8) = 0;
+    ((C_vt61E948*)g_669558)->M_440C40();
+    F42BF00(int, 0x1298) = 0;
+    F42BF00(int, 0x12a0) = 0;
+    F42BF00(int, 0x1288) = 0;
+    F42BF00(int, 0x1dd0) = 0;
+    F42BF00(unsigned long, 0x1e34) = now;
+    strcpy((char*)this + 0x11fa, " ");
+    strcpy((char*)this + 0x10f8, " ");
+    strcpy((char*)this + 0x1179, " ");
+    F42BF00(int, 0xc) = 0;
+    F42BF00(int, 0x10) = 0;
+    F42BF00(int, 0x12d0) = 0;
+    F42BF00(short, 0x2006) = 1;
+    F42BF00(short, 0x2004) = count_12d8;
+    F42BF00(int, 0x200c) = 0;
+    F42BF00(int, 0x1e38) = 3;
+    F42BF00(char, 0x1e31) = 0;
+    F42BF00(int, 0x1c) = 0;
+    F42BF00(int, 0x20) = 0;
+    F42BF00(char, 0x1e70) = 2;
+    F42BF00(int, 0x10c8) = 4;
+    F42BF00(int, 0x1e3c) = 4;
+    F42BF00(char, 0x1e30) = 0;
+    F42BF00(int, 0x14ac) = 0;
+    F42BF00(int, 0x20bc) = 0;
+    F42BF00(int, 0x20f4) = 0;
+    F42BF00(int, 0x10dc) = 0x32;
+    F42BF00(int, 0x10e0) = 0;
+    F42BF00(int, 0x10e4) = 0;
+    F42BF00(int, 0x128c) = 0;
+    F42BF00(int, 0x1294) = 0;
+    ((Log2Fn_42BF00)sub_4378C0)(g_669558, "Initialize Player List");
+    for (int p = 1; p <= count_12d8; p++)
+        M_42DEC0(p, 0, (int)" ", (int)" ");
+    F42BF00(char, 0x1e30) = 0;
+    F42BF00(int, 0x1e34) = 0;
+    int k;
+    for (k = 0; k < 8; k++)
+        F42BF00(int, 0x46c0 + k * 4) = 5;
+    M_42AE00();
+    M_42AE50();
+    Clear_42C270();
+    F42BF00(int, 0x34f8) = 0;
+    Init_42FD60();
+    Init_42FD20();
+    F42BF00(int, 0x8) = 1;
+    M_42D1D0();
+    F42BF00(int, 0x1dd4) = 0;
+    F42BF00(int, 0x12a8) = 0;
+    for (k = 0; k < 10; k++) {
+        F42BF00(int, 0x136c + k * 4) = 0;
+        F42BF00(int, 0x2014 + k * 4) = 0xe;
+        F42BF00(int, 0x2184 + k * 0x8c) = -1;
+        F42BF00(int, 0x34fc + k * 4) = 0;
+        F42BF00(int, 0x1bf0 + k * 4) = -1;
+        F42BF00(int, 0x1c40 + k * 4) = 0;
+        F42BF00(int, 0x1ab4 + k * 4) = 4;
+        F42BF00(int, 0x267c + k * 4) = 0;
+        F42BF00(int, 0x1adc + k * 4) = 0xc800;
+        F42BF00(int, 0x1870 + k * 4) = 0xc800;
+    }
+    F42BF00(int, 0x1ba8) = 0;
+    F42BF00(int, 0x1bac) = 0;
+    F42BF00(int, 0x26a4) = 0;
+    F42BF00(int, 0x1c68) = 0;
+    if (field_15e8)
+        field_15e8->M_437410();
+    if (field_15ec)
+        field_15ec->M_437410();
+    F42BF00(int, 0x3524) = 1;
+    CoCreateGuid((char*)this + 0x1ff0);
+    Hook_4308C0();
+}
+#undef F42BF00
 #endif
 
 // 0x42C270 — clear the nine dwords at +0x13C0.
@@ -5236,6 +5358,99 @@ void C_global_66451C::M_4317A0(int player, int a2)
     M_427550(array_1e44[player], (char*)&pkt, 0x20c, 0, 0, 1);
     ((Log5sFn_4317A0)sub_4378C0)(field_160c, 3, "Sending MAX_PACKET at Pos %ld - %s", pkt.pos_8, text_18c0);
     array_1a64[player] += pkt.len_4;
+}
+
+typedef void (__cdecl *Log3Fn_431960)(int h, int lvl, const char* fmt);
+typedef void (__cdecl *Log4Fn_431960)(int h, int lvl, const char* fmt, int a);
+typedef void (__cdecl *Log5Fn_431960)(int h, int lvl, const char* fmt, int a, int b);
+typedef void (__cdecl *Log5sFn_431960)(int h, int lvl, const char* fmt, int a, char* b);
+class C66451C_431960 : public C_global_66451C {
+public:
+    int M_431960();
+};
+// 0x431960 — file transfer tick: time out a stalled receive (120 s), then for
+// the open send file re-prime stalled players (state 2, 5 s, at most 10
+// times), re-announce (state 5, every 0.5 s), restart players stalled before
+// DONE (state 6) at their last acked position, stream blocks to state-1
+// players within a 4 KB window, and close the file once every player is idle
+// (4) or gave up.
+// WIP: 126 lines. The loop's strength-reduced base is +0x1A64 (orig +0x1AB4),
+// the constant 1 sits in edi (orig eax, copied to edi), the second `st == 1`
+// re-test is folded away (orig re-tests and recomputes pos - ack), 4 extra
+// frame bytes from the strcpy. Tried goto exit for the all-done scan, `> 0xfff`.
+WIP_FUNC(0x431960)
+int C66451C_431960::M_431960()
+{
+    unsigned long now = timeGetTime();
+    if (field_17e4 != -1) {
+        if (now - time_17ec > 120000) {
+            Hook_4316A0();
+            ((Log3Fn_431960)sub_4378C0)(field_160c, 3, "ERROR: File receive timed out");
+        } else
+            M_430170(0);
+    }
+    if (field_1a50 == -1)
+        return 1;
+    int announce = now - time_1a58 > 500;
+    for (unsigned int p = 1; p <= count_12d8; p++) {
+        if (M_42D580(p) != 2)
+            array_1ab4[p] = 4;
+        if (array_1ab4[p] == 2 && (int)(now - time_1c18[p]) > 5000 && array_1c40[p] <= 10) {
+            time_1c18[p] = now;
+            array_1c40[p]++;
+            ((Log4Fn_431960)sub_4378C0)(field_160c, 3, "ERROR: Player %d stalled - Priming", p);
+            int save = array_1a64[p];
+            array_1ab4[p] = 1;
+            M_4317A0(p, 0);
+            array_1ab4[p] = 2;
+            array_1a64[p] = save;
+        }
+        if (array_1ab4[p] == 5 && announce) {
+            Pkt4312B0 pkt;
+            char path[0x104];
+            pkt.kind_194 = field_1a60;
+            pkt.type_0 = 0x23;
+            pkt.sub_1 = 1;
+            strcpy(pkt.name_2, text_18c0);
+            array_1ab4[p] = 5;
+            array_1a8c[p] = 0;
+            pkt.size_19c = field_1a54;
+            time_1a58 = now;
+            if (pkt.kind_194 == 1) {
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, pkt.name_2);
+                pkt.checksum_198 = g_6645c4->M_4221E0(path);
+            }
+            if (pkt.kind_194 == 2)
+                pkt.checksum_198 = field_2c3c;
+            M_427550(array_1e44[p], (char*)&pkt, 0x1a0, 0, 0, 1);
+            ((Log5sFn_431960)sub_4378C0)(field_160c, 3, "Resending Announcement to Player %d - %s.", p, text_18c0);
+        }
+        int st = array_1ab4[p];
+        if (st == 6 && (int)(now - time_1c18[p]) > 5000) {
+            time_1c18[p] = now;
+            array_1a64[p] = array_1a8c[p];
+            array_1c40[p]++;
+            array_1ab4[p] = 1;
+            ((Log5Fn_431960)sub_4378C0)(field_160c, 3, "ERROR: Player %d stalled while waiting for DONE - Restarting Player at LastAckPos - Total stalls: %d", p, array_1c40[p]);
+        } else if (st == 1 && array_1a64[p] - array_1a8c[p] < 0x1000)
+            M_4317A0(p, 0);
+        else if (st == 1 && array_1a64[p] - array_1a8c[p] >= 0x1000) {
+            array_1ab4[p] = 2;
+            time_1c18[p] = now;
+            array_1c40[p]++;
+        }
+        unsigned int j;
+        for (j = 1; j <= count_12d8; j++)
+            if (array_1ab4[j] != 4 && array_1c40[j] <= 10)
+                break;
+        if (j > count_12d8) {
+            Other_431710();
+            ((Log3Fn_431960)sub_4378C0)(field_160c, 3, "All done sending file.");
+            M_428470(0x17aa, -1);
+            return 1;
+        }
+    }
+    return 1;
 }
 
 MATCH_FUNC(0x431CD0)

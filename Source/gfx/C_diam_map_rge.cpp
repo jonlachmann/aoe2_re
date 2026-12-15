@@ -851,6 +851,9 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // w3 sweep: (short)(int)/(double)/(float)/(long) casts on either side are all
 // still CSE'd (124 lines); permute reaches 114 by line moves only (not applied).
+// W6: re-reading player_fc in the index (`(short)player_fc->view_x_168`) does
+// stop the CSE (ftol re-run), but VC6 then converts view_y before view_x and
+// keeps vy (not vx) in ebp; split/reordered index sums: same (120 lines).
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
 {

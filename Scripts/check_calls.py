@@ -33,6 +33,8 @@ IMG_LO, IMG_HI = 0x400000, 0x800000
 KNOWN = {
     0x44B500: "the two side-effect-free getters 0x5C07A0/0x47DA00 in one sum; VC6 emits them in the "
               "other order and every spelling that forces the original order breaks the bytes",
+    0x459400: "same pure getters 0x5C07A0 (width) / 0x47DA00 (x) in `w - edge + x`; a local, a unary "
+              "plus or an inline helper restores the order but swaps the cfg/IAT registers",
 }
 ADDR = re.compile(r"_([0-9A-Fa-f]{6})(?![0-9A-Fa-f])")
 

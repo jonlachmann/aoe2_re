@@ -14,7 +14,7 @@ public:
     virtual void slot_002();  // slot +0x008: sub_58AA70 [matched] — Source/sim/C_vt62AAE0.cpp
     virtual void slot_003();  // slot +0x00C: sub_58AAA0 [matched] — Source/sim/C_vt62AAE0.cpp
     virtual void slot_004();  // slot +0x010: sub_43D9E0 [matched] — Source/game/C_vt61E8A0.cpp
-    virtual void slot_005();  // slot +0x014: sub_58BF30 [lifted]
+    virtual void slot_005();  // slot +0x014: sub_58BF30 [wip] — Source/sim/C_vt62AAE0.cpp
     virtual void slot_006();  // slot +0x018: sub_58E1E0 [matched] — Source/sim/C_vt62AAE0.cpp
     void method_000();  // sub_58AA90 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62AAE0.cpp
 };

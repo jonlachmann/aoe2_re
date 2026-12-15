@@ -13,7 +13,7 @@ public:
     virtual void slot_001();  // slot +0x004: sub_59E1F0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_002();  // slot +0x008: sub_4AAE60 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_003();  // slot +0x00C: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_004();  // slot +0x010: sub_5A02F0 [lifted]
+    virtual void slot_004();  // slot +0x010: sub_5A02F0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_005();  // slot +0x014: sub_5A0640 [wip] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_006();  // slot +0x018: sub_4AAEA0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_007();  // slot +0x01C: sub_4AAEE0 [matched] — Source/ui/C_vt622368.cpp
@@ -51,8 +51,8 @@ public:
     virtual void slot_039();  // slot +0x09C: sub_5A3500 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_040();  // slot +0x0A0: sub_5A3580 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_041();  // slot +0x0A4: sub_59E600 [matched] — Source/sim/C_vt62B5A0.cpp
-    virtual void slot_042();  // slot +0x0A8: sub_4ADD70 [wip] — Source/ui/C_vt622368.cpp
-    virtual void slot_043();  // slot +0x0AC: sub_5A2640 [lifted]
+    virtual void slot_042();  // slot +0x0A8: sub_4ADD70 [matched] — Source/ui/C_vt622368.cpp
+    virtual void slot_043();  // slot +0x0AC: sub_5A2640 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_044();  // slot +0x0B0: sub_5A2800 [wip] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_045();  // slot +0x0B4: sub_4ADFB0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_046();  // slot +0x0B8: sub_4AE030 [matched] — Source/ui/C_vt622368.cpp
@@ -83,7 +83,7 @@ public:
     virtual void slot_071();  // slot +0x11C: sub_5A19C0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_072();  // slot +0x120: sub_5A1CF0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_073();  // slot +0x124: sub_5A1CD0 [matched] — Source/sim/C_vt62B5A0.cpp
-    virtual void slot_074();  // slot +0x128: sub_5A1FC0 [lifted]
+    virtual void slot_074();  // slot +0x128: sub_5A1FC0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_075();  // slot +0x12C: sub_5A2340 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_076();  // slot +0x130: sub_5A23B0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_077();  // slot +0x134: sub_5A5190 [matched] — Source/sim/C_vt62B5A0.cpp

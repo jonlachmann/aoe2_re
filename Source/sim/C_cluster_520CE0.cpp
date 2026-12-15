@@ -371,6 +371,10 @@ void C_cluster_520CE0::M_5214E0()
 // trailing `success:` label, if/else-if, `while` for the 5A0 test, early
 // `field_0 != 0` return: all keep the 5A0 path inline before the tail.
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Wave 6: jumps.sh shows the merge `L386 -> L392` (5A4 tail jumps into the
+// 5A0 copy, the head of the join's pred list); the original keeps the first
+// copy. if/else with one tail, a goto tail, 5A0-first inverted test, an ok
+// flag and while(r) give the same layout.
 WIP_FUNC(0x521470)
 int C_cluster_520CE0::M_521470(int a1)
 {
@@ -963,10 +967,10 @@ int C_cluster_520CE0::M_5223C0(T5210D0Rec* rec, void* buf)
 // "data", copy the WAVEFORMATEX to +0x25C, size the buffer to +0x78 seconds
 // (even), CreateSoundBuffer on +0x70, then record the data start/size and
 // split the buffer into the two streaming halves.
-// WIP (19 diff lines): only the three "fact"-skip _read calls rotate their
-// scratch registers by one (orig fh/addr in edx/ecx, ecx/eax, eax/edx; ours
-// start at ecx/eax). Tried: inverted fact test, permute.py --climb 6 (no gain).
-WIP_FUNC(0x5223E0)
+// The RIFF/PCM test closes the file in its own copy (VC6 merges it into the
+// shared fail tail): that copy's round-robin pick sets the "fact"-skip reads'
+// register rotation.
+MATCH_FUNC(0x5223E0)
 int C_cluster_520CE0::M_5223E0(T5210D0Rec* rec)
 {
     T5223E0Hdr hdr;
@@ -975,8 +979,10 @@ int C_cluster_520CE0::M_5223E0(T5210D0Rec* rec)
         sub_5FDA2B(rec->fh_214);
         return 0;
     }
-    if (sub_5FF7F0(hdr.riff_0, "RIFF", 4) != 0 || hdr.tag_14 != 1)
-        goto fail;
+    if (sub_5FF7F0(hdr.riff_0, "RIFF", 4) != 0 || hdr.tag_14 != 1) {
+        sub_5FDA2B(rec->fh_214);
+        return 0;
+    }
     if (sub_5FF7F0(hdr.data_24, "data", 4) != 0) {
         if (sub_5FF7F0(hdr.data_24, "fact", 4) != 0)
             goto fail;

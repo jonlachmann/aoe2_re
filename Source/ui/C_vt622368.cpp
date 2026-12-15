@@ -159,6 +159,112 @@ C_vt622368* C_vt622368::D_4AA5E0(int flags)
         sub_5F90B0(this);
     return this;
 }
+// 0x4AAB20 — player dtor: free the three object lists (+0x78/+0x7C/+0x80),
+// the +0x84 subobject, the stance bytes, every +0x74 type record (slot 0
+// deleting dtor), the +0x88/+0x90/+0x94/+0x164 owned objects, the name and
+// the attribute array, then the two +0xAC/+0xC0 member vectors.
+class T622368L_49A240 { public: void D_49A240(); };
+class T622368S_5D03A0 { public: void D_5D03A0(); };
+class T622368O_5DDA80 { public: void D_5DDA80(); };
+class T622368O_45D9B0 { public: void D_45D9B0(); };
+class T622368O_436E60 { public: void D_436E60(); };
+class T622368M_5DD430 { public: void D_5DD430(); };
+class T622368Rec_4AAB20 { public: virtual void Del(int flags); };
+class V622368Vec_4AF0A0 {
+public:
+    char pad_00[0x14];
+    ~V622368Vec_4AF0A0();
+};
+class C_vt622368_4AAB20 {
+public:
+    virtual void V00();
+    char pad_04[0x70 - 0x04];
+    int obj_count;                // +0x70
+    T622368Rec_4AAB20** objs;     // +0x74
+    T622368L_49A240* list_78;     // +0x78
+    T622368L_49A240* list_7c;     // +0x7C
+    T622368L_49A240* list_80;     // +0x80
+    T622368S_5D03A0* field_84;    // +0x84
+    T622368O_5DDA80* field_88;    // +0x88
+    char pad_8c[4];
+    T622368O_45D9B0* field_90;    // +0x90
+    T622368O_436E60* field_94;    // +0x94
+    char* str_98;                 // +0x98
+    char pad_9c[0xa4 - 0x9c];
+    int attr_count;               // +0xA4
+    float* attrs;                 // +0xA8
+    V622368Vec_4AF0A0 member_ac;  // +0xAC
+    V622368Vec_4AF0A0 member_c0;  // +0xC0
+    char* diplomacy;              // +0xD4
+    char pad_d8[0x164 - 0xd8];
+    T622368M_5DD430* map_164;     // +0x164
+    ~C_vt622368_4AAB20();
+};
+MATCH_FUNC(0x4AAB20)
+C_vt622368_4AAB20::~C_vt622368_4AAB20()
+{
+    T622368L_49A240* l;
+    l = list_78;
+    if (l) {
+        l->D_49A240();
+        sub_5F90B0(l);
+    }
+    l = list_7c;
+    if (l) {
+        l->D_49A240();
+        sub_5F90B0(l);
+    }
+    l = list_80;
+    if (l) {
+        l->D_49A240();
+        sub_5F90B0(l);
+    }
+    T622368S_5D03A0* s = field_84;
+    if (s) {
+        s->D_5D03A0();
+        sub_5F90B0(s);
+    }
+    sub_5F90B0(diplomacy);
+    diplomacy = 0;
+    if (obj_count > 0) {
+        for (short i = 0; i < obj_count; i++) {
+            if (objs[i])
+                objs[i]->Del(1);
+        }
+        sub_5F90B0(objs);
+        objs = 0;
+        obj_count = 0;
+    }
+    T622368O_5DDA80* o88 = field_88;
+    if (o88) {
+        o88->D_5DDA80();
+        sub_5F90B0(o88);
+    }
+    T622368O_45D9B0* o90 = field_90;
+    if (o90) {
+        o90->D_45D9B0();
+        sub_5F90B0(o90);
+    }
+    T622368O_436E60* o94 = field_94;
+    if (o94) {
+        o94->D_436E60();
+        sub_5F90B0(o94);
+    }
+    T622368M_5DD430* m = map_164;
+    if (m) {
+        m->D_5DD430();
+        sub_5F90B0(m);
+    }
+    if (str_98) {
+        sub_5F90B0(str_98);
+        str_98 = 0;
+    }
+    if (attr_count > 0) {
+        sub_5F90B0(attrs);
+        attr_count = 0;
+    }
+}
+
 MATCH_FUNC(0x4AB240)
 void C_vt622368::Inc_4AB240()
 {
@@ -670,10 +776,10 @@ void C_vt622368::M_4AD860(S622368Item* o)
 // scan at most 40 slots but stop after field_24c non-null entries, and when an
 // entry of kind 2 passes every gate store it in the 0x73E29C table. Return the
 // table address and count through the two out params.
-// WIP: ours 416 vs original 384; original keeps the slot index in ebp and the
-// slot pointer in esi (saving ebx for the a8 byte), ours swaps ebx/ebp; the
-// a4/a5/a6 byte filters want `movzx` from the stack but ours emits mov cx+dl;
-// the seen/found [esp] homes are swapped too. permute --climb 6 plateau 101.
+// The tier test is a signed 16-bit compare ((short)b95 < a3), the class/
+// type filters compare shorts against (short)(unsigned char) args (cmp word
+// with movzx dx) and bytes against (char); `found` is a short declared first,
+// and the table gets the slot re-read (field_1a8[j]).
 // 0x4AD8B0 — drop queue slot i: clear the entry's +0x36 flag, close the gap
 // (shift the later slots down), and when it was the +0x1A4 current entry
 // make the nearest live slot at or below i current.
@@ -701,6 +807,70 @@ void C_vt622368::M_4AD8B0(short i)
             }
         }
     }
+}
+
+// 0x4AD970 — assign a control group: id -1 picks the first free group number
+// (11..126, else rebuild the used-map from the object list and take 1..126),
+// a given id first clears it from every object; then stamp every queued own
+// entry (not +0x36 bit 8) with it (id -1 leaves groups 1..9 alone).
+class C_vt622368_4AD970 : public C_vt622368 {
+public:
+    int Select_4AD970(int id);
+};
+MATCH_FUNC(0x4AD970)
+int C_vt622368_4AD970::Select_4AD970(int id)
+{
+    unsigned char grp = 0;
+    if (field_24c == 0)
+        return 0;
+    if (id == -1) {
+        int i;
+        for (i = 11; i < 0x7f; i++) {
+            if (!field_250[i]) {
+                grp = (unsigned char)i;
+                field_250[i] = 1;
+                break;
+            }
+        }
+        if (i == 0x7f) {
+            for (i = 1; i < 0x7f; i++)
+                field_250[i] = 0;
+            for (int k = 0; k < list_78->count; k++) {
+                grp = ((S622368QUnit*)list_78->items[k])->b37;
+                if (grp && !field_250[grp])
+                    field_250[grp] = 1;
+            }
+            for (i = 1; i < 0x7f; i++) {
+                if (!field_250[i]) {
+                    grp = (unsigned char)i;
+                    field_250[i] = 1;
+                    break;
+                }
+            }
+            if (i == 0x7f)
+                return 0;
+        }
+    } else {
+        grp = (unsigned char)id;
+        for (int k = 0; k < list_78->count; k++) {
+            S622368QUnit* u = (S622368QUnit*)list_78->items[k];
+            if (u->b37 == (unsigned char)id)
+                u->b37 = 0;
+        }
+    }
+    int j = 0;
+    int n = 0;
+    for (; j < 40; j++) {
+        if (n >= field_24c)
+            break;
+        S622368QUnit* p = (S622368QUnit*)ADDR(field_1a8[j]);
+        if (p && (C_vt622368*)p->owner_c == this && !(p->b36 & 8)) {
+            n++;
+            if (id != -1 || !p->b37 || p->b37 > 9)
+                p->b37 = grp;
+        }
+    }
+    return 1;
 }
 
 // 0x4ADB70/0x4ADBC0/0x4ADC10/0x4ADC60 — is there a queued entry whose type
@@ -880,10 +1050,11 @@ void C_vt622368::ScrollTo_4AED80(float x, float y)
     field_18c = (float)sqrt(dx * dx + dy * dy);
 }
 
-WIP_FUNC(0x4ADD70)
+MATCH_FUNC(0x4ADD70)
 bool C_vt622368::M_4ADD70(int* outArr, short* outCount, short a3, short a4,
                           short a5, short a6, char a7, char a8)
 {
+    short found = 0;
     *outArr = 0;
     *outCount = 0;
     if (field_24c == 0)
@@ -894,7 +1065,6 @@ bool C_vt622368::M_4ADD70(int* outArr, short* outCount, short a3, short a4,
     if (cls == 2)
         cls = 10;
     int seen = 0;
-    int found = 0;
     for (int j = 0; j < 40; j++) {
         if (seen >= field_24c)
             break;
@@ -906,15 +1076,15 @@ bool C_vt622368::M_4ADD70(int* outArr, short* outCount, short a3, short a4,
                 if (s->owner_c != (S622368Owner*)this && !a7)
                     break;
                 S622368Obj* r = s->type_8;
-                if ((unsigned short)r->b95 < (unsigned short)a3 && player_id != 0)
+                if ((short)r->b95 < a3 && player_id != 0)
                     break;
-                if (a4 != -1 && (unsigned short)r->s16 != (unsigned char)a4)
+                if (a4 != -1 && r->s16 != (short)(unsigned char)a4)
                     break;
-                if (a5 != -1 && (unsigned short)r->s10 != (unsigned char)a5)
+                if (a5 != -1 && r->s10 != (short)(unsigned char)a5)
                     break;
-                if (a6 != -1 && r->b97 != (unsigned char)a6)
+                if (a6 != -1 && r->b97 != (char)a6)
                     break;
-                if (cls != -1 && r->b97 != (unsigned char)cls)
+                if (cls != -1 && r->b97 != (char)cls)
                     break;
                 if (r->type < 0x28)
                     break;
@@ -922,16 +1092,16 @@ bool C_vt622368::M_4ADD70(int* outArr, short* outCount, short a3, short a4,
                     break;
                 if (a8 == 2 && ((C_vt627094*)s)->HasGroup_52C040())
                     break;
-                g_73e29c[(short)found] = (int)s;
+                g_73e29c[found] = field_1a8[j];
                 found++;
             } while (0);
             seen++;
         }
     }
-    if ((short)found == 0)
+    if (found == 0)
         return false;
     *outArr = (int)(g_73e29c);
-    *outCount = (short)found;
+    *outCount = found;
     return true;
 }
 extern S622368View* g_66db7c;
@@ -1108,6 +1278,10 @@ public:
 // cmp eax,ebx), flag kept in a register vs [esp+0x18], and field_150 zero via
 // edi vs ebx. Tried: literal zeros, int zero local, flags[1] array, flag
 // declaration orders, pl cached to ebx.
+// W6-3: the diplomacy loop counter is a short (movsx ecx,di / cmp di,[n]);
+// with it and a scalar flag 103 diff lines (was 112). The original keeps 0 in
+// ebx (cmp ax,bx / cmp eax,ebx everywhere) so flag and the counter spill;
+// ours never registers the zero, which also shrinks the frame (4 vs 0x10).
 WIP_FUNC(0x4AB2C0)
 #ifndef MATCHED_NATIVE
 void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
@@ -1117,8 +1291,7 @@ void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
     int i;
     short count;
     char c;
-    int flags[1];
-    flags[0] = 0;
+    int flag = 0;
     sub_4BE980(fd, (char*)&count, 2);
     if (count > 0) {
         char* buf = (char*)sub_5F8FF0(count, 1);
@@ -1146,12 +1319,12 @@ void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
         goto after;
     found:
         if (g_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
-            flags[0] = 1;
+            flag = 1;
     after:;
     }
     if (a3 > g_61c948) {
         sub_4BE980(fd, &c, 1);
-        if (flags[0] == 0)
+        if (flag == 0)
             b154 = c;
     }
     ally_all_150 = 0;
@@ -1161,12 +1334,12 @@ void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
     sub_4BE980(fd, (char*)&n, 2);
     int* pl = players;
     if (n > 0) {
-        for (i = 0; i < n; i++) {
+        for (short k = 0; k < n; k++) {
             int v;
             sub_4BE980(fd, (char*)&v, 1);
             if (v != 0)
                 continue;
-            int id = pl[i];
+            int id = pl[k];
             if (id >= world_8c->player_count)
                 continue;
             if (id < 0)
@@ -1176,7 +1349,7 @@ void C_vt622368::M_4AB2C0(int fd, int* players, float a3)
                 stance_d8[id] = id;
                 continue;
             }
-            if (i == player_id) {
+            if (k == player_id) {
                 stance_d8[id] = 1;
                 continue;
             }
@@ -1347,6 +1520,138 @@ void C_vt622368::M_4AB660(int fd, short* players, float a3)
     else
         ((C_vt622368_VT*)this)->slot_075(fd, (int)players, 0);
 #endif
+}
+
+// 0x4AB9A0 — load the player's objects: the type-record table (count,
+// pointers, then each present record through 0x4ABBD0), the +0x88 / +0x164
+// helpers, then the three object lists (+0x78/+0x7C/+0x80, sized by gaia or
+// not) and their contents.
+class T4AB9A0Obj_5DD960 { public: T4AB9A0Obj_5DD960(int fd, void* w); char pad_00[0x38]; };
+class T4AB9A0Obj_5DD310 { public: T4AB9A0Obj_5DD310(int fd, void* p); char pad_00[0x14]; };
+class T4AB9A0List_49A160 {
+public:
+    T4AB9A0List_49A160(int size, int grow);
+    void Load_49A1A0(int fd, void* w);
+    char pad_00[0x18];
+};
+struct T4AB9A0World {
+    char pad_00[0x3c];
+    int f_3c;                     // +0x3C
+    char pad_40[4];
+    int f_44;                     // +0x44
+};
+class C_vt622368_4AB9A0 : public C_vt622368 {
+public:
+    void LoadObjs_4AB9A0(int fd);
+    void LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b);
+};
+MATCH_FUNC(0x4AB9A0)
+void C_vt622368_4AB9A0::LoadObjs_4AB9A0(int fd)
+{
+    int kind;
+    sub_4BE980(fd, (char*)&obj_count, 4);
+    if (obj_count > 0) {
+        objs = (S622368Obj**)sub_5F8FF0(obj_count, 4);
+        sub_4BE980(fd, (char*)objs, obj_count * 4);
+        for (short i = 0; i < obj_count; i++) {
+            if (objs[i]) {
+                sub_4BE980(fd, (char*)&kind, 1);
+                LoadRec_4ABBD0(fd, i, kind, ((T4AB9A0World*)world_8c)->f_44,
+                               ((T4AB9A0World*)world_8c)->f_3c);
+            }
+        }
+    } else {
+        objs = 0;
+    }
+    field_88 = (T5DDB90*)new T4AB9A0Obj_5DD960(fd, world_8c);
+    map_164 = (S622368Map*)new T4AB9A0Obj_5DD310(fd, this);
+    list_78 = (S622368List*)new T4AB9A0List_49A160(0x800, 0x200);
+    if (!player_id)
+        list_7c = (S622368List*)new T4AB9A0List_49A160(0x4000, 0x2000);
+    else
+        list_7c = (S622368List*)new T4AB9A0List_49A160(0x40, 0x80);
+    list_80 = (S622368List*)new T4AB9A0List_49A160(0x200, 0x200);
+    ((T4AB9A0List_49A160*)list_78)->Load_49A1A0(fd, world_8c);
+    ((T4AB9A0List_49A160*)list_7c)->Load_49A1A0(fd, world_8c);
+    ((T4AB9A0List_49A160*)list_80)->Load_49A1A0(fd, world_8c);
+}
+
+// 0x4ABBD0 — load type record i of the given kind (10 basic, 20 animated,
+// 25 doppelganger, 30 moving, 40 action, 50 combat, 60 missile); from save
+// version 10.8 the ctor also gets the civ's graphics set (world +0x54[civ]
+// ->+0x1C). Unknown kinds leave the slot untouched.
+// Each case ends in `break` to one shared slot store: VC6 then keeps the
+// original's second copy of the null/store exit (after the kind-20 case)
+// that the kind-60/50 cases jump to; `return` per case duplicates every tail.
+class N_477E60 { public: N_477E60(int fd, int set, int a, int b, int f); char pad_00[0xc4]; };
+class N_474930 { public: N_474930(int fd, int set, int a, int b, int f); char pad_00[0xc8]; };
+class N_477420 { public: N_477420(int fd, int set, int a, int b, int f); char pad_00[0xf8]; };
+class N_476CA0 { public: N_476CA0(int fd, int set, int a, int b, int f); char pad_00[0x178]; };
+class N_473DC0 { public: N_473DC0(int fd, int set, int a, int b, int f); char pad_00[0x11c]; };
+class N_474E80 { public: N_474E80(int fd, int set, int a, int b, int f); char pad_00[0x16c]; };
+class N_476860 { public: N_476860(int fd, int set, int a, int b, int f); char pad_00[0xc8]; };
+class N_477DF0 { public: N_477DF0(int fd, int a, int b, int f); char pad_00[0xc4]; };
+class N_474840 { public: N_474840(int fd, int a, int b, int f); char pad_00[0xc8]; };
+class N_4772F0 { public: N_4772F0(int fd, int a, int b, int f); char pad_00[0xf8]; };
+class N_476BB0 { public: N_476BB0(int fd, int a, int b, int f); char pad_00[0x178]; };
+class N_473CD0 { public: N_473CD0(int fd, int a, int b, int f); char pad_00[0x11c]; };
+class N_474D90 { public: N_474D90(int fd, int a, int b, int f); char pad_00[0x16c]; };
+class N_476770 { public: N_476770(int fd, int a, int b, int f); char pad_00[0xc8]; };
+extern float g_6611fc;            // save-file version
+struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
+struct T4ABBD0World { char pad_00[0x54]; T4ABBD0Civ** civs_54; };
+MATCH_FUNC(0x4ABBD0)
+void C_vt622368_4AB9A0::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
+{
+    if (g_6611fc >= 10.8f) {
+        switch (kind) {
+        case 10:
+            objs[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        case 20:
+            objs[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        case 30:
+            objs[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        case 60:
+            objs[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        case 40:
+            objs[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        case 50:
+            objs[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        case 25:
+            objs[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            break;
+        }
+    } else {
+        switch (kind) {
+        case 10:
+            objs[i] = (S622368Obj*)new N_477DF0(fd, a, b, 1);
+            break;
+        case 20:
+            objs[i] = (S622368Obj*)new N_474840(fd, a, b, 1);
+            break;
+        case 30:
+            objs[i] = (S622368Obj*)new N_4772F0(fd, a, b, 1);
+            break;
+        case 60:
+            objs[i] = (S622368Obj*)new N_476BB0(fd, a, b, 1);
+            break;
+        case 40:
+            objs[i] = (S622368Obj*)new N_473CD0(fd, a, b, 1);
+            break;
+        case 50:
+            objs[i] = (S622368Obj*)new N_474D90(fd, a, b, 1);
+            break;
+        case 25:
+            objs[i] = (S622368Obj*)new N_476770(fd, a, b, 1);
+            break;
+        }
+    }
 }
 
 // 0x4AC250 — clamp and scale one attribute through the +0xA8 array.

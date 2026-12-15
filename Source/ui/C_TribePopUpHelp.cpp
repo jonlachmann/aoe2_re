@@ -113,6 +113,153 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 }
 #endif
 
+// 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
+// text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
+// the full size when too small) with fonts 10/0x11/0x12/0x13.
+#ifndef MATCHED_NATIVE
+class S45SetBulk {
+public:
+    void SetByte_45AF60(unsigned char v);
+};
+class C_TribePopUpHelp_45A670 : public C_TribePopUpHelp {   // local view: no new members in the shared header
+public:
+    int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
+                     int a10, int a11, int a12, int a13, int a14);
+};
+MATCH_FUNC(0x45A670)
+int C_TribePopUpHelp_45A670::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7,
+                                          int a8, int a9, int a10, int a11, int a12, int a13,
+                                          int a14)
+{
+    int fonts[4];
+    ((C_vt621F6C*)this)->M_4A0460(a1, a2, a3, a4, w, h, 0);
+    SetStyle_F4(0, 0, 0, 0, 0, 0, 0);
+    ((S45SetBulk*)this)->SetByte_45AF60(0);
+    txt_188 = (C_pnl_txt*)new C_pnl_txt_4B9F70;
+    if (!txt_188)
+        return 0;
+    int x = 0x1c;
+    if (w - 0x1c < x)
+        x = 0;
+    int r = w - 8;
+    if (r < x)
+        r = w;
+    int y = 0xd;
+    if (h - 0xd < y)
+        y = 0;
+    int b = h - 0xd;
+    if (b < y)
+        b = h;
+    fonts[0] = *(int*)g_6645c4->Entry_41F6A0(10);
+    fonts[1] = *(int*)g_6645c4->Entry_41F6A0(0x11);
+    fonts[2] = *(int*)g_6645c4->Entry_41F6A0(0x12);
+    fonts[3] = *(int*)g_6645c4->Entry_41F6A0(0x13);
+    if (!txt_188->M_4BA190((void*)a1, (int)this, x, y, r, b, fonts, a8, a9, 0, 0, 0, 0, 0, 0, a14))
+        return 0;
+    width_184 = r - x;
+    txt_188->M_4BB9E0(3, 1);
+    txt_188->M_4BBA20(1);
+    txt_188->M_4BBA40(0);
+    return 1;
+}
+#endif
+
+// 0x45A820 — panel_ez-style creator: new a popup (0x19C, ctor 0x45A510) into
+// *out, read string 0x65 (atoi, result unused), take the font record (font,
+// else 10) and its line height (GetTextMetrics: height + external leading,
+// at least 1), set it up (0x45A670) with the font, the icon geometry
+// (64x64, 36x36, 14, 3) and a8..a11. Failure sets this +0xDC and returns 0.
+// Note: the original calls it with ecx = the (still empty) out slot.
+// WIP: scratch-register rotation only, from the first branch's
+// `ext + height` sum on (orig eax/edx/ecx); the else branch, the setup call
+// args and the tail stores follow. Tried ext/height forms; permute.py no gain.
+#ifndef MATCHED_NATIVE
+extern "C" int __cdecl sub_5FD067(const char* s);   // atoi
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void* dc, void* tm);
+struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
+    int tmHeight;
+    int tmAscent;
+    int tmDescent;
+    int tmInternalLeading;
+    int tmExternalLeading;
+    int rest[9];
+};
+class T45A820Pop : public C_TribePopUpHelp_45A670 {   // ctor 0x45A510
+public:
+    T45A820Pop();
+};
+struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error flag
+WIP_FUNC(0x45A820)
+int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font,
+                                    int a8, int a9, int a10, int a11, int a12, int a13)
+{
+    C_TribePopUpHelp_45A670** o = (C_TribePopUpHelp_45A670**)out;
+    char buf[12];
+    T45A820Metrics tm;
+    *o = new T45A820Pop;
+    if (!*o || *(int*)((char*)*o + 0xdc)) {
+        ((T45A820Err*)this)->err_dc = 1;
+        return 0;
+    }
+    buf[0] = 0;
+    g_6645c4->slot09_41C920(0x65, buf, 10);
+    if (buf[0])
+        sub_5FD067(buf);
+    for (int i = 0; i < 14; i++)
+        ((int*)&tm)[i] = 0;
+    int* f = (int*)g_6645c4->Entry_41F6A0(font);
+    if (f) {
+        (*o)->field_180 = font;
+        (*o)->field_178 = f[1];
+        (*o)->field_17c = f[2];
+        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->GetDC_45FE50((const char*)0x652724);
+        if (dc) {
+            SelectObject(dc, (void*)f[0]);
+            if (GetTextMetricsA(dc, &tm) == 1) {
+                int ext = tm.tmExternalLeading;
+                if (!ext)
+                    ext = 1;
+                (*o)->field_17c = ext + tm.tmHeight;
+            }
+            ((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->ReleaseDC_45FEA0((const char*)0x652724);
+        }
+    } else {
+        f = (int*)g_6645c4->Entry_41F6A0(10);
+        (*o)->field_180 = 10;
+        (*o)->field_178 = f[1];
+        (*o)->field_17c = f[2];
+        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->GetDC_45FE50((const char*)0x652724);
+        if (dc) {
+            SelectObject(dc, (void*)f[0]);
+            if (GetTextMetricsA(dc, &tm) == 1) {
+                int ext = tm.tmExternalLeading;
+                if (!ext)
+                    ext = 1;
+                (*o)->field_17c = ext + tm.tmHeight;
+            }
+            ((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->ReleaseDC_45FEA0((const char*)0);
+        }
+    }
+    if (!(*o)->Setup_45A670((int)((C_vt621F6C*)parent)->M_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
+                            0, 0, 0, 0, 0)) {
+        ((T45A820Err*)this)->err_dc = 1;
+        return 0;
+    }
+    (*o)->field_150 = a8;
+    (*o)->field_154 = a11;
+    (*o)->field_158 = a9;
+    (*o)->field_15c = a10;
+    (*o)->field_160[0] = 0x40;
+    (*o)->field_160[1] = 0x40;
+    (*o)->field_160[2] = 0x24;
+    (*o)->field_160[3] = 0x24;
+    (*o)->field_160[4] = 0xe;
+    (*o)->field_160[5] = 3;
+    return 1;
+}
+#endif
+
 // 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
 // inside the border (x = border + 25, y = border + 10, or 0 when too small).
 // WIP: register roles only (orig border in eax, y base in ebx kept for the
@@ -282,6 +429,222 @@ void C_TribePopUpHelp::SetStyle_45AF70(int style)
         border_198 = 0;
         return;
     }
+}
+
+class TPopBorder_45B330 {         // local view: panel base fields + the popup's border state
+public:
+    char pad_00[0xc];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    char pad_1c[4];
+    TField20Obj* field_20;        // +0x20 draw area
+    char pad_24[0x18c - 0x24];
+    int style_18c;                // +0x18C
+    unsigned char col_190[6];     // +0x190
+    unsigned char col_196;        // +0x196 frame colour
+    void DrawBorder_45B330();
+};
+
+// 0x45AFE0 — TribePopUpHelp::draw (slot +0x30): the panel base draw, then
+// for each hot spot holding a tree item: its "technode" frame (state and
+// colour steps like 0x459090) and its icon (picture +0x150/+0x154/+0x158 by
+// kind 1/3/4, offset +0x170/+0x174) when it fits inside the border, then
+// (DC pass) its two label lines in white, and finally the border (0x45B330).
+// WIP: ~87 diff lines, structure right: the zero/one constant registers are
+// swapped (orig 0 in ebp, 1 in ebx, both reused for pic/temps) and the
+// sel/step/i/ty frame slots differ. Separate case bodies keep both jump
+// tables. permute.py no gain.
+#ifndef MATCHED_NATIVE
+#include <string.h>
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+struct TPopCell_45AFE0 {          // tree cell shown in a hot spot (TechHelp TTechCell)
+    char pad_00[0x10];
+    int frame_10;                 // +0x10 icon frame
+    char pad_14[0x104 - 0x14];
+    char line1_104[120];          // +0x104
+    char line2_17c[120];          // +0x17C
+    char pad_1f4[0x1fc - 0x1f4];
+    int state_1fc;                // +0x1FC
+    int colour_200;               // +0x200
+};
+class TPopDraw_45AFE0 {           // local view: panel base fields + the popup's hot spots
+public:
+    char pad_00[0xc];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    char pad_1c[4];
+    TField20Obj* field_20;        // +0x20 draw area
+    char pad_24[0x6c - 0x24];
+    int field_6c;                 // +0x6C
+    int field_70;                 // +0x70
+    char pad_74[0xf8 - 0x74];
+    int field_f8;                 // +0xF8 hot spots valid
+    int field_fc;                 // +0xFC hot spot count
+    struct Spot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];
+    T51E7F0Entry* pic_150;        // +0x150 kind 1 picture
+    T51E7F0Entry* pic_154;        // +0x154 kind 3
+    T51E7F0Entry* pic_158;        // +0x158 kind 4
+    T51E7F0Entry* node_15c;       // +0x15C node frames
+    int h_160;                    // +0x160
+    int w_164;                    // +0x164
+    int f168;
+    int f16c;
+    int ox_170;                   // +0x170 icon offset
+    int oy_174;                   // +0x174
+    int f178;
+    int lineh_17c;                // +0x17C line height
+    int font_180;                 // +0x180
+    char pad_184[0x198 - 0x184];
+    int border_198;               // +0x198
+    void Draw_45AFE0();
+};
+WIP_FUNC(0x45AFE0)
+void TPopDraw_45AFE0::Draw_45AFE0()
+{
+    int ty = 0;
+    if (!field_20 || !field_70 || !field_6c)
+        return;
+    ((C_vt621F6C*)this)->Draw_4A0A50();
+    int ox = ox_170;
+    int oy = oy_174;
+    int i;
+    if (field_20->Lock_45FD90("TribePopUpHelp::draw", 1)) {
+        if (field_f8 == 1) {
+            for (i = 0; i < field_fc; i++) {
+                if (!spot_100[i].cell)
+                    continue;
+                int sel;
+                switch (spot_100[i].cell->state_1fc) {
+                case 2:
+                    sel = 1;
+                    break;
+                case 3:
+                    sel = 1;
+                    break;
+                case 4:
+                    sel = 1;
+                    break;
+                case 5:
+                    sel = 0;
+                    break;
+                default:
+                    sel = 0;
+                    break;
+                }
+                int step;
+                switch (spot_100[i].cell->colour_200) {
+                case 2:
+                case 3:
+                    step = 1;
+                    break;
+                case 4:
+                    step = 2;
+                    break;
+                case 5:
+                case 6:
+                    step = 0;
+                    break;
+                default:
+                    step = 0;
+                    break;
+                }
+                T51E7F0Entry* pic;
+                switch (spot_100[i].kind) {
+                case 1:
+                    ty = oy_174;
+                    pic = pic_150;
+                    break;
+                case 3:
+                    ty = oy_174;
+                    pic = pic_154;
+                    break;
+                case 4:
+                    ty = oy_174;
+                    pic = pic_158;
+                    break;
+                default:
+                    ty = oy_174;
+                    continue;
+                }
+                if (pic && node_15c && w_164 + spot_100[i].x < field_14 + field_0c - border_198
+                    && h_160 + spot_100[i].y < field_18 + field_10 - border_198) {
+                    node_15c->Draw_51EFF0(field_20, spot_100[i].x, spot_100[i].y, sel + step * 2, 0);
+                    pic->Draw_51EFF0(field_20, spot_100[i].x + ox, spot_100[i].y + oy, spot_100[i].cell->frame_10, 0);
+                }
+            }
+        }
+        field_20->Unlock_45FE10("TribePopUpHelp::draw");
+    }
+    if (field_20->GetDC_45FE50("TribePopUpHelp::draw_node")) {
+        if (field_f8 == 1) {
+            for (i = 0; i < field_fc; i++) {
+                if (!spot_100[i].cell)
+                    continue;
+                int* font = (int*)g_6645c4->Entry_41F6A0(font_180);
+                SetBkMode(field_20->field_38, 1);
+                void* old = SelectObject(field_20->field_38, (void*)*font);
+                SetTextColor(field_20->field_38, 0xffffff);
+                TextOutA(field_20->field_38, spot_100[i].x + 2, ty + spot_100[i].y + 0x21,
+                         spot_100[i].cell->line1_104, strlen(spot_100[i].cell->line1_104));
+                TextOutA(field_20->field_38, spot_100[i].x + 2, lineh_17c + ty + spot_100[i].y + 0x1d,
+                         spot_100[i].cell->line2_17c, strlen(spot_100[i].cell->line2_17c));
+                SelectObject(field_20->field_38, old);
+            }
+        }
+        field_20->ReleaseDC_45FEA0("TribePopUpHelp::draw_node");
+    }
+    ((TPopBorder_45B330*)this)->DrawBorder_45B330();
+}
+#endif
+
+// 0x45B330 — TribePopUpHelp::draw_border: style +0x18C (0 = none) picks the
+// draw-area primitive like pnl_txt's 0x4BC560: 1 frame (+0x196), 2/5
+// two-colour, 3/6 four-colour, 4/7 six-colour bevels from +0x190..+0x195.
+// Unlock runs even when Lock fails.
+MATCH_FUNC(0x45B330)
+void TPopBorder_45B330::DrawBorder_45B330()
+{
+    if (style_18c == 0)
+        return;
+    if (field_20->Lock_45FD90("TribePopUpHelp::draw_border", 1))
+    {
+        switch (style_18c)
+        {
+        case 1:
+            field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_196);
+            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 2:
+            field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[5], col_190[0]);
+            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 3:
+            field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[5], col_190[4], col_190[1], col_190[0]);
+            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 4:
+            field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[5], col_190[4], col_190[3], col_190[2], col_190[1], col_190[0]);
+            break;
+        case 5:
+            field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[0], col_190[5]);
+            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 6:
+            field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[0], col_190[1], col_190[4], col_190[5]);
+            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 7:
+            field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[0], col_190[1], col_190[2], col_190[3], col_190[4], col_190[5]);
+            break;
+        }
+    }
+    field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
 }
 
 MATCH_FUNC(0x4A0C10)

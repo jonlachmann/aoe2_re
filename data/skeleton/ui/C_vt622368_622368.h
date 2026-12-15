@@ -37,7 +37,7 @@ public:
     virtual void slot_025();  // slot +0x064: sub_4AB2C0 [wip] — Source/ui/C_vt622368.cpp
     virtual void slot_026();  // slot +0x068: sub_4AB560 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_027();  // slot +0x06C: sub_4AB660 [wip] — Source/ui/C_vt622368.cpp
-    virtual void slot_028();  // slot +0x070: sub_4AB9A0 [lifted]
+    virtual void slot_028();  // slot +0x070: sub_4AB9A0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_029();  // slot +0x074: sub_4AC250 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_030();  // slot +0x078: sub_4AC310 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_031();  // slot +0x07C: sub_4AC440 [matched] — Source/ui/C_vt622368.cpp
@@ -51,7 +51,7 @@ public:
     virtual void slot_039();  // slot +0x09C: sub_4AD150 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_040();  // slot +0x0A0: sub_4AD2E0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_041();  // slot +0x0A4: sub_4AD4F0 [matched] — Source/ui/C_vt622368.cpp
-    virtual void slot_042();  // slot +0x0A8: sub_4ADD70 [wip] — Source/ui/C_vt622368.cpp
+    virtual void slot_042();  // slot +0x0A8: sub_4ADD70 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_043();  // slot +0x0AC: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_044();  // slot +0x0B0: sub_4ADF90 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_045();  // slot +0x0B4: sub_4ADFB0 [matched] — Source/ui/C_vt622368.cpp
@@ -92,6 +92,6 @@ public:
     virtual void slot_080();  // slot +0x140: sub_5E2CC0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_081();  // slot +0x144: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_082();  // slot +0x148: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
-    void method_000();  // sub_4AAB20 [lifted]: same object, connected by this-edge call sites
+    void method_000();  // sub_4AAB20 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt622368.cpp
     void method_001();  // sub_5A5890 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62B5A0.cpp
 };

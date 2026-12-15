@@ -1537,15 +1537,14 @@ void C_vt62B5A0::LoadObjs_59DB40(int fd)
 // units (0x46) and doppelgangers (0xF) get their tribe master class (from
 // 10.8 with the civ's sound/graphics set world +0x54[civ]->+0x1C), the rest
 // go to the base loader 0x4ABBD0.
-// WIP: EH states and bodies right; the original gives the 0x46 case its own
-// null/store epilogues (the pre-10.8 0x46 case jumps into them) where VC6
-// shares ours; tried return/break shapes and case orders.
+// Every case ends in `break` (not `return`): that gives the original's two
+// alternating null/store exit copies (hint from 0x4ABBD0, W6-3).
 class T59DF30Civ { public: char pad_00[0x1c]; int set_1c; };
 struct T59DF30World { char pad_00[0x54]; T59DF30Civ** civs_54; };
 class T59DF30Bldg { public: T59DF30Bldg(int fd, int set, int a, int b, int f); T59DF30Bldg(int fd, int a, int b, int f); char pad_00[0x214]; };   // 0x5962A0 / 0x5961B0
 class T59DF30Unit { public: T59DF30Unit(int fd, int set, int a, int b, int f); T59DF30Unit(int fd, int a, int b, int f); char pad_00[0x1b8]; };   // 0x597B30 / 0x597A40
 class T59DF30Dopp { public: T59DF30Dopp(int fd, int set, int a, int b, int f); T59DF30Dopp(int fd, int a, int b, int f); char pad_00[0xc4]; };    // 0x5990B0 / 0x598FB0
-WIP_FUNC(0x59DF30)
+MATCH_FUNC(0x59DF30)
 void C_vt62B5A0::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
 {
 #ifndef MATCHED_NATIVE
@@ -1553,31 +1552,31 @@ void C_vt62B5A0::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
         switch (kind) {
         case 0x46:
             masters_74[i] = (TB5Proto*)new T59DF30Unit(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
-            return;
+            break;
         case 0x50:
             masters_74[i] = (TB5Proto*)new T59DF30Bldg(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
-            return;
+            break;
         case 0xf:
             masters_74[i] = (TB5Proto*)new T59DF30Dopp(fd, ((T59DF30World*)world_8c)->civs_54[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
-            return;
+            break;
         default:
             Base_4ABBD0(fd, i, kind, a, b);
-            return;
+            break;
         }
     } else {
         switch (kind) {
         case 0x46:
             masters_74[i] = (TB5Proto*)new T59DF30Unit(fd, a, b, 1);
-            return;
+            break;
         case 0x50:
             masters_74[i] = (TB5Proto*)new T59DF30Bldg(fd, a, b, 1);
-            return;
+            break;
         case 0xf:
             masters_74[i] = (TB5Proto*)new T59DF30Dopp(fd, a, b, 1);
-            return;
+            break;
         default:
             Base_4ABBD0(fd, i, kind, a, b);
-            return;
+            break;
         }
     }
 #endif
@@ -1766,6 +1765,167 @@ TB5Obj* C_vt62B5A0::Make_59E600(int a1, int a2, int a3, int a4, int a5)
         }
     }
     return obj;
+}
+
+// 0x59E740 / 0x59E910 — build a calloc'd list of 0x28-byte entries (id, index,
+// +0x2C/+0x54 word, three cost (kind, amount) pairs, two dwords) for the
+// available techs (0x59E740, tech-tree status 1 and record +0x30 == kind) or
+// master objects (0x59E910, +0x180 == kind; kind 0x76 may append 0x26D).
+// The second 0x59E910 loop tests masters[0x26D]->+0x5B, not masters[i] (original).
+struct T59E740Item {              // 0x28 bytes
+    int id_00;                    // +0x00
+    short idx_04;                 // +0x04
+    short w_06;                   // +0x06
+    short k0_08;                  // +0x08
+    char pad_0a[2];
+    float a0_0c;                  // +0x0C
+    short k1_10;                  // +0x10
+    char pad_12[2];
+    float a1_14;                  // +0x14
+    short k2_18;                  // +0x18
+    char pad_1a[2];
+    float a2_1c;                  // +0x1C
+    int f_20;                     // +0x20
+    int f_24;                     // +0x24
+};
+struct T59E740World {
+    char pad_00[0x1f4];
+    C_cluster_58F260* techs_1f4;  // +0x1F4
+};
+class Cv_59E740 {
+public:
+    char pad_00[0x8c];
+    T59E740World* world_8c;       // +0x8C
+    char pad_90[0x102c - 0x90];
+    TB5Tech* tech_102c;           // +0x102C
+    void List_59E740(T59E740Item** out, short* count, short kind);
+};
+
+MATCH_FUNC(0x59E740)
+void Cv_59E740::List_59E740(T59E740Item** out, short* count, short kind)
+{
+    short n = 0;
+    C_cluster_58F260_Rec* recs = world_8c->techs_1f4->recs_0;
+    short i;
+    short k0, a0, k1, a1, k2, a2;
+    for (i = 0; i < tech_102c->count_04; i++) {
+        if (((short*)((char*)tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind)
+            n++;
+    }
+    if (*out) {
+        sub_5F90B0(*out);
+        *out = 0;
+    }
+    *count = n;
+    if (n == 0)
+        return;
+    *out = (T59E740Item*)sub_5F8FF0(n, 0x28);
+    short j = 0;
+    for (i = 0; i < tech_102c->count_04; i++) {
+        if (((short*)((char*)tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind) {
+            (*out)[j].idx_04 = i;
+            (*out)[j].w_06 = recs[i].w2c;
+            (*out)[j].id_00 = (int)recs[i].name_0;
+            tech_102c->Costs_59088F(i, &k0, &a0, &k1, &a1, &k2, &a2);
+            (*out)[j].k0_08 = k0;
+            (*out)[j].a0_0c = a0;
+            (*out)[j].k1_10 = k1;
+            (*out)[j].a1_14 = a1;
+            (*out)[j].k2_18 = k2;
+            (*out)[j].a2_1c = a2;
+            (*out)[j].f_20 = tech_102c->M_591AD5(i);
+            (*out)[j].f_24 = tech_102c->M_591B0E(i);
+            j++;
+        }
+    }
+}
+
+class T59E910Proto {
+public:
+    char pad_00[4];
+    unsigned char type_04;        // +0x04
+    char pad_05[3];
+    int name_08;                  // +0x08
+    char pad_0c[0x54 - 0x0c];
+    short w_54;                   // +0x54
+    char pad_56[0x5a - 0x56];
+    unsigned char b_5a;           // +0x5A
+    unsigned char b_5b;           // +0x5B
+    char pad_5c[0x180 - 0x5c];
+    short w_180;                  // +0x180
+    int Get_40A430();
+    int Get_47ADA0();
+};
+class Cv_59E910 : public C_vt62B5A0 {
+public:
+    void List_59E910(T59E740Item** out, short* count, short kind);
+};
+#define P59E910(i) ((T59E910Proto*)masters_74[i])
+
+MATCH_FUNC(0x59E910)
+void Cv_59E910::List_59E910(T59E740Item** out, short* count, short kind)
+{
+    short n = 0;
+    short flag = 0;
+    short i;
+    short k0, a0, k1, a1, k2, a2;
+    for (i = 0; i < masterCount_70; i++) {
+        T59E910Proto* m = P59E910(i);
+        if (m && m->type_04 >= 0x46 && m->b_5a && m->w_180 == kind && !m->b_5b)
+            n++;
+    }
+    if (kind == 0x76 && attr_a8[0x30] == g_61c584 && !P59E910(0x26d)->b_5b &&
+        masterCount_70 > 0x26d && P59E910(0x26d) && !P59E910(0x26d)->b_5a) {
+        flag = 1;
+        for (int k = 0; k < list_78->count_08; k++) {
+            short id = list_78->items_04[k]->proto_08->id_10;
+            if (id == 0x26d || id == 0x6d)
+                flag = 0;
+        }
+        if (flag)
+            n++;
+    }
+    if (*out) {
+        sub_5F90B0(*out);
+        *out = 0;
+    }
+    *count = n;
+    if (n == 0)
+        return;
+    *out = (T59E740Item*)sub_5F8FF0(n, 0x28);
+    short j = 0;
+    for (i = 0; i < masterCount_70; i++) {
+        if (P59E910(i) && P59E910(i)->type_04 >= 0x46 && P59E910(i)->b_5a &&
+            P59E910(i)->w_180 == kind && !P59E910(0x26d)->b_5b) {
+            (*out)[j].idx_04 = i;
+            (*out)[j].w_06 = P59E910(i)->w_54;
+            (*out)[j].id_00 = P59E910(i)->name_08;
+            GetCost_59E300(i, 0, &k0, &a0, &k1, &a1, &k2, &a2, 1.0f);
+            (*out)[j].k0_08 = k0;
+            (*out)[j].a0_0c = a0;
+            (*out)[j].k1_10 = k1;
+            (*out)[j].a1_14 = a1;
+            (*out)[j].k2_18 = k2;
+            (*out)[j].a2_1c = a2;
+            (*out)[j].f_20 = P59E910(i)->Get_40A430();
+            (*out)[j].f_24 = P59E910(i)->Get_47ADA0();
+            j++;
+        }
+    }
+    if (flag) {
+        (*out)[j].idx_04 = 0x26d;
+        (*out)[j].w_06 = P59E910(0x26d)->w_54;
+        (*out)[j].id_00 = P59E910(0x26d)->name_08;
+        GetCost_59E300(0x26d, 0, &k0, &a0, &k1, &a1, &k2, &a2, 1.0f);
+        (*out)[j].k0_08 = k0;
+        (*out)[j].a0_0c = a0;
+        (*out)[j].k1_10 = k1;
+        (*out)[j].a1_14 = a1;
+        (*out)[j].k2_18 = k2;
+        (*out)[j].a2_1c = a2;
+        (*out)[j].f_20 = P59E910(0x26d)->Get_40A430();
+        (*out)[j].f_24 = P59E910(0x26d)->Get_47ADA0();
+    }
 }
 
 // ---- command senders 0x59EF10..0x59F250: queue a world command (+0x8C +0x68).
@@ -2120,11 +2280,10 @@ char C_vt62B5A0::Cmd_59F500(TB5Obj* t)
 
 // 0x59F6B0 / 0x59F750 — commands 0x58E910 / 0x58E950 for kinds 0, 1, 2 and
 // 0x38 with the +0x1A4 object's id (-1 none).
-// WIP (both): the original dispatches through a byte-indexed jump table (2
-// entries: body, default); ours emits compares. Tried 75 case groupings/orders,
-// an explicit `case 3: return 0` (gives the table but a 3rd entry), `case 3:
-// default:`, switch on (a & 0xff), break + common tail.
-WIP_FUNC(0x59F6B0)
+// The original's byte-indexed jump table (2 entries) needs explicit labels for
+// 3..0x37 that `goto` the default (a `break` is dropped before lowering, a
+// separate `return 0` gives a third entry).
+MATCH_FUNC(0x59F6B0)
 char C_vt62B5A0::Cmd_59F6B0(unsigned char a)
 {
     switch (a) {
@@ -2134,11 +2293,19 @@ char C_vt62B5A0::Cmd_59F6B0(unsigned char a)
     case 0x38:
         world_8c->f_68->M_58E910((char)id_9c, a, obj_1a4 ? obj_1a4->id_04 : -1);
         return 1;
+    case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
+    case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26:
+    case 27: case 28: case 29: case 30: case 31: case 32: case 33: case 34: case 35: case 36: case 37: case 38:
+    case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47: case 48: case 49: case 50:
+    case 51: case 52: case 53: case 54: case 55:
+        goto none;
+    default:
+    none:
+        return 0;
     }
-    return 0;
 }
 
-WIP_FUNC(0x59F750)
+MATCH_FUNC(0x59F750)
 char C_vt62B5A0::Cmd_59F750(unsigned char a)
 {
     switch (a) {
@@ -2148,8 +2315,16 @@ char C_vt62B5A0::Cmd_59F750(unsigned char a)
     case 0x38:
         world_8c->f_68->M_58E950((char)id_9c, a, obj_1a4 ? obj_1a4->id_04 : -1);
         return 1;
+    case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
+    case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26:
+    case 27: case 28: case 29: case 30: case 31: case 32: case 33: case 34: case 35: case 36: case 37: case 38:
+    case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47: case 48: case 49: case 50:
+    case 51: case 52: case 53: case 54: case 55:
+        goto none;
+    default:
+    none:
+        return 0;
     }
-    return 0;
 }
 
 // 0x59F7F0 — can the player afford master object id (cost scaled by mult)?
@@ -2413,6 +2588,170 @@ int C_vt62B5A0::Check_5A02C0(int index)
     if ((row != 0 && row->field_5a != 0) || index == 0x6d)
         return 1;
     return 0;
+}
+
+// 0x5A02F0 — turn the player into a computer player: create the AI object
+// (0x56A880), name it, then feed its knowledge base every visible tile
+// (0x55EB20) and the objects there (0x55FF90: own type-0x19 objects; gold
+// (class 0xF) within 30 and class 5 within 100 tiles of the town center
+// 0x6D when there is one), add the player's own objects (+0x40) and start
+// the plan (+0x3818 slot +0x30).
+extern "C" int __cdecl abs(int);
+extern char g_662be0[];
+
+struct T5A02F0Proto {
+    char pad_00[4];
+    unsigned char type_04;        // +0x04
+    char pad_05[0x16 - 5];
+    short class_16;               // +0x16
+    char pad_18[0x6d - 0x18];
+    unsigned char b_6d;           // +0x6D
+};
+struct T5A02F0Obj {
+    char pad_00[4];
+    int id_04;                    // +0x04
+    T5A02F0Proto* proto_08;       // +0x08
+    void* owner_0c;               // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0xa8 - 0x40];
+    int f_a8;                     // +0xA8
+};
+struct T5A02F0Tile {              // 0x1C bytes
+    char pad_00[0xd];
+    unsigned char count_0d;       // +0x0D
+    char pad_0e[0x14 - 0xe];
+    T5A02F0Obj** objs_14;         // +0x14
+    char pad_18[4];
+};
+struct T5A02F0Map {
+    char pad_00[8];
+    int w_08;                     // +0x08
+    int h_0c;                     // +0x0C
+    char pad_10[0x8e8c - 0x10];
+    T5A02F0Tile** rows_8e8c;      // +0x8E8C
+};
+struct T5A02F0World { char pad_00[0x34]; T5A02F0Map* map_34; };
+class T5A02F0Vis { public: char M_5DDB50(int x, int y); };
+struct T5A02F0List {
+    char pad_00[4];
+    T5A02F0Obj** items_04;        // +0x04
+    int count_08;                 // +0x08
+    T5A02F0Obj* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+};
+class T5A02F0Know { public: void M_55EB20(int x, int y); void M_55FF90(T5A02F0Obj* o, int a); };
+class T5A02F0Plan {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void Start_30(int a);   // +0x30
+};
+class T5A02F0Ai {
+public:
+    T5A02F0Ai(int a, int id, char* name, void* player, char* s1, char* s2, char* s3);   // 0x56A880
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
+    virtual void Add_40(T5A02F0Obj* o);   // +0x40
+    char pad_04[0x1658 - 4];
+    T5A02F0Know know_1658;        // +0x1658
+    char pad_1659[0x3818 - 0x1659];
+    T5A02F0Plan plan_3818;        // +0x3818
+    char pad_381c[0x52fc - 0x381c];
+};
+class Cv_5A02F0 {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28();
+    virtual void Name_2C(char* a, char* b, char* c, int d, int e);   // +0x2C
+    int f_04;                     // +0x04
+    char pad_08[0x78 - 8];
+    T5A02F0List* list_78;         // +0x78
+    char pad_7c[0x88 - 0x7c];
+    T5A02F0Vis* vis_88;           // +0x88
+    T5A02F0World* world_8c;       // +0x8C
+    char pad_90[0x98 - 0x90];
+    char* name_98;                // +0x98
+    int id_9c;                    // +0x9C
+    unsigned char b_a0;           // +0xA0
+    char pad_a1[0x1068 - 0xa1];
+    T5A02F0Ai* ai_1068;           // +0x1068
+    void MakeAi_5A02F0();
+};
+
+MATCH_FUNC(0x5A02F0)
+void Cv_5A02F0::MakeAi_5A02F0()
+{
+    char buf[256];
+    if (ai_1068)
+        return;
+    b_a0 = 3;
+    f_04 = 1;
+    ai_1068 = new T5A02F0Ai(0, id_9c, name_98, this, g_662be0, g_662be0, g_662be0);
+    g_6645c4->slot09_41C920(0x277b, buf, 0x100);
+    Name_2C(buf, buf, buf, 0, g_6645c4->Get_5BAEA0());
+    int x = -1;
+    int y = -1;
+    if (list_78) {
+        T5A02F0Obj* tc = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+        if (tc) {
+            x = (int)tc->x_38;
+            y = (int)tc->y_3c;
+        }
+    }
+    for (int row = 0; row < world_8c->map_34->h_0c; row++) {
+        for (int col = 0; col < world_8c->map_34->w_08; col++) {
+            char vis = vis_88->M_5DDB50(col, row);
+            if (vis) {
+                ai_1068->know_1658.M_55EB20(col, row);
+                T5A02F0Tile* tile = &world_8c->map_34->rows_8e8c[row][col];
+                if (tile && tile->count_0d > 0) {
+                    for (int k = 0; k < tile->count_0d; k++) {
+                        T5A02F0Obj* o = tile->objs_14[k];
+                        if (o->id_04 > 0) {
+                            T5A02F0Proto* pr = o->proto_08;
+                            if (pr->type_04 != 0x19) {
+                                if (vis != 0xf && (vis != (char)0x80 || !pr->b_6d))
+                                    continue;
+                                int cls = pr->class_16;
+                                if (cls == 0xf) {
+                                    if (x != -1) {
+                                        if (abs(x - (int)o->x_38) > 30)
+                                            continue;
+                                        if (abs(y - (int)o->y_3c) > 30)
+                                            continue;
+                                    }
+                                } else if (cls == 5) {
+                                    if (x != -1) {
+                                        if (abs(x - (int)o->x_38) > 100)
+                                            continue;
+                                        if (abs(y - (int)o->y_3c) > 100)
+                                            continue;
+                                    }
+                                }
+                            } else {
+                                if (vis != (char)0x80 || o->owner_0c != this || !o->f_a8)
+                                    continue;
+                            }
+                            ai_1068->know_1658.M_55FF90(o, 0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (list_78) {
+        for (int i = 0; i < list_78->count_08; i++) {
+            T5A02F0Obj* o = list_78->items_04[i];
+            if (o && o->id_04 > 0)
+                ai_1068->Add_40(o);
+        }
+    }
+    ai_1068->plan_3818.Start_30(0);
 }
 
 // 0x5A0640 — AI debug status line `line` (1..6) into the matching +0x106C
@@ -2958,6 +3297,90 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
     }
 }
 
+// 0x5A1FC0 — debug dump of the player to FILE f (fprintf 0x5FD58E): id, civ /
+// AI names (detail 1), score points, population, kills, resources and the
+// AI tactical civilian/soldier counts.
+extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
+typedef int (__cdecl* Fn5A1FC0P2)(void* f, const char* fmt);
+typedef int (__cdecl* Fn5A1FC0P3)(void* f, const char* fmt, int a);
+typedef int (__cdecl* Fn5A1FC0P3s)(void* f, const char* fmt, char* a);
+typedef int (__cdecl* Fn5A1FC0P7)(void* f, const char* fmt, int a, int b, int c, int d, int e);
+class T5A1FC0Name { public: char* M_40C520(); };
+class T5A1FC0Plan { public: char* M_56F2D0(); };
+class T5A1FC0Tac {
+public:
+    int M_579580(); int M_579590(); int M_5795A0(); int M_5795B0(); int M_5795C0(); int M_5795D0();
+};
+struct T5A1FC0View {
+    char pad_00[0x1030];
+    T5A1FC0Name name_1030;        // +0x1030
+    char pad_1031[0x3818 - 0x1031];
+    T5A1FC0Plan plan_3818;        // +0x3818
+    char pad_3819[0x40e4 - 0x3819];
+    T5A1FC0Tac tac_40e4;          // +0x40E4
+};
+class T5A1FC0Score {
+public:
+    int M_5D1ED0(int i); int M_5D1F00(int i); int M_5D1F20(int i); int M_4A2060();
+};
+class Cv_5A1FC0 {
+public:
+    char pad_00[0x84];
+    T5A1FC0Score* score_84;       // +0x84
+    char pad_88[0x9c - 0x88];
+    int id_9c;                    // +0x9C
+    char pad_a0[0xa8 - 0xa0];
+    float* attr_a8;               // +0xA8
+    char pad_ac[0x155 - 0xac];
+    unsigned char civ_155;        // +0x155
+    char pad_156[0x1068 - 0x156];
+    T5A1FC0View* view_1068;       // +0x1068
+    void Dump_5A1FC0(void* f, int detail);
+};
+
+MATCH_FUNC(0x5A1FC0)
+void Cv_5A1FC0::Dump_5A1FC0(void* f, int detail)
+{
+    char buf[256];
+    if (!f)
+        return;
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "Player %d:\n", id_9c);
+    if (detail == 1) {
+        g_6645c4->slot09_41C920(civ_155 + 0x27f6, buf, 0x100);
+        if (!view_1068) {
+            ((Fn5A1FC0P3s)sub_5FD58E)(f, "  Human Player, %s.\n", buf);
+        } else {
+            ((Fn5A1FC0P3s)sub_5FD58E)(f, "  Computer Player, %s.\n", buf);
+            ((Fn5A1FC0P3s)sub_5FD58E)(f, "  City Plan:       %s.\n", view_1068->name_1030.M_40C520());
+            ((Fn5A1FC0P3s)sub_5FD58E)(f, "  VC File:         %s.\n", view_1068->plan_3818.M_56F2D0());
+        }
+    }
+    ((Fn5A1FC0P2)sub_5FD58E)(f, "  Points:\n");
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Combat         %d.\n", score_84->M_5D1ED0(0));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Economy        %d.\n", score_84->M_5D1ED0(1));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Religion       %d.\n", score_84->M_5D1ED0(2));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Science        %d.\n", score_84->M_5D1ED0(3));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Survival       %d.\n", score_84->M_5D1F00(0x16));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Wonder         %d.\n", score_84->M_5D1F00(0x17));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "      Total:       %d.\n", score_84->M_4A2060());
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Population:      %d.\n", (int)attr_a8[0xb]);
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Kills:           %d.\n", score_84->M_5D1F20(0));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Kill Ratio:      %d.\n", score_84->M_5D1F20(2));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Razings:         %d.\n", score_84->M_5D1F20(1));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Food:            %d.\n", (int)attr_a8[0]);
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Gold:            %d.\n", (int)attr_a8[3]);
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Stone:           %d.\n", (int)attr_a8[2]);
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Wood:            %d.\n", (int)attr_a8[1]);
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Technology:      %d.\n", score_84->M_5D1F20(0x11));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Exploration:     %d.\n", score_84->M_5D1F20(7));
+    if (view_1068) {
+        ((Fn5A1FC0P7)sub_5FD58E)(f, "Civilians: Total=%d, Exp(%d/%d), Gat(%d/%d).\n",
+            view_1068->tac_40e4.M_579580(), view_1068->tac_40e4.M_579590(), view_1068->tac_40e4.M_5795B0(),
+            view_1068->tac_40e4.M_5795A0(), view_1068->tac_40e4.M_5795C0());
+        ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", view_1068->tac_40e4.M_5795D0());
+    }
+}
+
 // 0x5A2310 — forward the three command args to the +0x40E4 stat holder entry
 // (0x580B30) when the view exists.
 MATCH_FUNC(0x5A2310)
@@ -3029,6 +3452,98 @@ void C_vt62B5A0::AddAttr_5A2480(short attr, float v, char flag)
             g_6645c4->Notify_40(0x80, attr, 0, 0, 0);
     } else if (attr == 3) {
         g_6645c4->Notify_40(0x80, 3, 0, 0, 0);
+    }
+}
+
+// 0x5A2640: rebuild the +0x248 selection-flag mask from the 40 selected units
+// (+0x1A8, +0x24C non-null count); g_75FC54/g_75FC50 count/remember class-0x12 units.
+struct T5A2640Master {
+    char pad_00[0x10];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+};
+struct T5A2640Player {
+    char pad_00[0x9c];
+    int id_9c;                    // +0x9C
+};
+struct T5A2640Obj {
+    char pad_00[4];
+    int id_04;                    // +0x04
+    T5A2640Master* master_08;     // +0x08
+    T5A2640Player* player_0c;     // +0x0C
+    char pad_10[0x44 - 0x10];
+    float f_44;                   // +0x44
+    char pad_48[0x4c - 0x48];
+    short w_4c;                   // +0x4C
+};
+extern int g_75FC50;
+extern int g_75FC54;
+extern int g_65ca20;              // class flag table size
+extern int g_65c930[];            // per-class flag bits
+
+class Cv_5A2640 {
+public:
+    char pad_00[0x9c];
+    int id_9c;                    // +0x9C
+    char pad_a0[0x1a8 - 0xa0];
+    T5A2640Obj* units_1a8[40];    // +0x1A8
+    int flags_248;                // +0x248
+    int count_24c;                // +0x24C
+    void Flags_5A2640();
+};
+
+MATCH_FUNC(0x5A2640)
+void Cv_5A2640::Flags_5A2640()
+{
+    g_75FC54 = 0;
+    flags_248 = 0;
+    if (count_24c == 0)
+        return;
+    int n = 0;
+    for (int i = 0; i < 40; i++) {
+        if (n >= count_24c)
+            return;
+        if (units_1a8[i]) {
+            if (units_1a8[i]->player_0c->id_9c == id_9c) {
+                int cls = units_1a8[i]->master_08->class_16;
+                if (cls >= 0 && cls < g_65ca20) {
+                    if (cls == 0x12) {
+                        flags_248 |= 0x116;
+                        g_75FC54++;
+                        g_75FC50 = units_1a8[i]->id_04;
+                        if (units_1a8[i]->f_44 >= g_61d990)
+                            flags_248 |= 0x80;
+                    } else {
+                        flags_248 |= g_65c930[cls];
+                        if (cls == 4) {
+                            if (units_1a8[i]->f_44 > g_61c584) {
+                                switch (units_1a8[i]->w_4c) {
+                                case 2: case 3:
+                                    flags_248 |= 0x2000;
+                                    break;
+                                case 1:
+                                    flags_248 |= 0x1000;
+                                    break;
+                                case 0: case 15: case 16: case 17:
+                                    flags_248 |= 0x800;
+                                    break;
+                                }
+                            }
+                        } else if (units_1a8[i]->master_08->id_10 == 0xd) {
+                            if (units_1a8[i]->f_44 > g_61c584)
+                                flags_248 |= 0x4000;
+                        } else if (cls == 0x2b) {
+                            flags_248 |= 0x8000;
+                        }
+                    }
+                }
+                int id = units_1a8[i]->master_08->id_10;
+                if (id == 0x4f || id == 0xea || id == 0xeb || id == 0xec)
+                    flags_248 |= 1;
+            }
+            n++;
+        }
     }
 }
 
@@ -4583,20 +5098,21 @@ void C_vt62B5A0::Apply_5A56C0(int k, TB5Obj* o)
 
 // 0x5A5840 — o's +0x130 component 0x83 (created through o's slot +0x310
 // when missing) gets value a.
-// WIP: only the vptr load register differs (ours edx, original eax); tried
-// the r == 0 / combined-test shapes and permute.py.
-WIP_FUNC(0x5A5840)
+// The found case's own `SetInt; return;` (cross-jumped into the second one)
+// makes the round-robin pick that puts the vptr load in edx.
+MATCH_FUNC(0x5A5840)
 void C_vt62B5A0::M_5A5840(int a, TB5Obj* o)
 {
 #ifndef MATCHED_NATIVE
     TB5Obj130Res* r = o->obj_130->Get_406180(0x83);
-    if (r == 0) {
-        o->Make_310(0x83);
-        r = o->obj_130->Get_406180(0x83);
-        if (r == 0)
-            return;
+    if (r) {
+        r->SetInt_548110(a);
+        return;
     }
-    r->SetInt_548110(a);
+    o->Make_310(0x83);
+    r = o->obj_130->Get_406180(0x83);
+    if (r)
+        r->SetInt_548110(a);
 #endif
 }
 

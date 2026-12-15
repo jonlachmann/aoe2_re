@@ -489,10 +489,10 @@ int C_vt628FE4::M_54A5A0(T628FE4Obj* o, float x, float y, float z)
 
 // 0x54A720 — drop the carried resource (unit slot 0x88) unless the unit
 // still works the target's matching resource.
-// WIP: tail merging only — the original shares the f44<=0 drop call with the
-// generic drop at the end (reloading +0x08 there); ours (this shape) keeps them
-// apart. The same source shape in 0x5429A0's TU merges (see C_vt6286E8.cpp).
-WIP_FUNC(0x54A720)
+// The `i != -1` arm falls through to the final drop: VC6 duplicates that
+// short tail into the arm (dupB) and merges the final copy into the f44<=0
+// arm's call, which is what the original's round-robin picks need.
+MATCH_FUNC(0x54A720)
 void C_vt628FE4::Stop_54A720(int force)
 {
     T628FE4Obj* u = unit_08;
@@ -511,8 +511,6 @@ void C_vt628FE4::Stop_54A720(int force)
                 if (i != -1) {
                     if (t->carry_170[i] > 0)
                         return;
-                    unit_08->Set_88(-1, 0);
-                    return;
                 }
             } else if (r == t->res_4c) {
                 return;

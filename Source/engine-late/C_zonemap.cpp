@@ -321,13 +321,13 @@ unsigned char TZoneMapData::Get_5EC090(int byte_index, int row_index)
 #include <math.h>
 
 // 0x5EC0B0 — Find_5EC0F0 for the zone of tile (x, y).
-// WIP: one diff: the original spills the zone byte into x's home ([esp+4]),
-// ours into y's ([esp+8]). Tried row local, char, inline helper, `x = ...`.
-WIP_FUNC(0x5EC0B0)
+// The zone byte lives in x's home ([esp+4]): written through the low byte of
+// x (a plain local lands in y's home).
+MATCH_FUNC(0x5EC0B0)
 int TZoneMapData::FindAt_5EC0B0(int x, int y, int cx, int cy, float r, int* out)
 {
-    unsigned char zone = rows_408[y][x];
-    return Find_5EC0F0(zone, cx, cy, r, out);
+    *(unsigned char*)&x = rows_408[y][x];
+    return Find_5EC0F0(*(unsigned char*)&x, cx, cy, r, out);
 }
 
 // 0x5EC0F0 — first tile of `zone` within distance r of (x, y), scanning

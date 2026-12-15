@@ -9,7 +9,7 @@ public:
     void method_000();  // sub_426110 [wip] — Source/game/C_global_66451C.cpp
     void method_001();  // sub_427120 [matched] — Source/game/C_global_66451C.cpp
     void method_002();  // sub_42AC10 [matched] — Source/game/C_global_66451C.cpp
-    void method_003();  // sub_42BF00 [lifted]
+    void method_003();  // sub_42BF00 [matched] — Source/game/C_global_66451C.cpp
     void method_004();  // sub_42F820 [matched] — Source/game/C_global_66451C.cpp
     void method_005();  // sub_42F8E0 [matched] — Source/game/C_global_66451C.cpp
     void method_006();  // sub_42FA40 [matched] — Source/game/C_global_66451C.cpp
@@ -25,7 +25,7 @@ public:
     void method_016();  // sub_431680 [matched] — Source/game/C_global_66451C.cpp
     void method_017();  // sub_4316A0 [matched] — Source/game/C_global_66451C.cpp
     void method_018();  // sub_431710 [matched] — Source/game/C_global_66451C.cpp
-    void method_019();  // sub_431960 [lifted]
+    void method_019();  // sub_431960 [wip] — Source/game/C_global_66451C.cpp
     void method_020();  // sub_432B30 [matched] — Source/game/C_global_66451C.cpp
     void method_021();  // sub_432C50 [matched] — Source/game/C_global_66451C.cpp
     void method_022();  // sub_432CC0 [matched] — Source/game/C_global_66451C.cpp

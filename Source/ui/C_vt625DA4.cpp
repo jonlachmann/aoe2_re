@@ -425,6 +425,148 @@ void C_vt625DA4::Draw_501AC0()
     field_38 = 0;
 }
 
+// 0x501B10 — step the sequence at elapsed time +0xAF8: start the entries
+// whose time has come (text/picture: fade in, sound: play "campaign\\<name>"),
+// poll playing sounds once a second, end the entries whose duration ran out
+// (text/picture: fade out) and update the fade levels (redraw on change).
+// Each step is logged through OutputDebugStringA.
+#include "sim/C_cluster_520CE0.hpp"
+extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s);
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+struct T501B10Data {
+    int id_00;                    // +0x00
+    int kind_04;                  // +0x04 0 text, 1 picture, 2 sound
+    int state_08;                 // +0x08 0 wait, 1 fade in, 2 on, 3 fade out, 4 done
+    int x_0c;                     // +0x0C
+    int y_10;                     // +0x10
+    int pad_14[2];
+    unsigned start_1c;            // +0x1C start time
+    unsigned len_20;              // +0x20 duration
+    int frame_24;                 // +0x24
+    char* name_28;                // +0x28 sound file
+    int pad_2c;
+    int sound_30;                 // +0x30 sound id
+    int fade_34;                  // +0x34 fade level (0..100)
+    unsigned time_38;             // +0x38 last sound poll
+};
+struct T501B10Node {
+    T501B10Data* d;               // +0x00
+    T501B10Node* next;            // +0x04
+};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x501B10)
+void C_vt625DA4::M_501B10()
+{
+    char line[0x400];
+    char path[0x104];
+    T501B10Node* n;
+    for (n = (T501B10Node*)field_b2c; n; n = n->next) {
+        if (!n->d)
+            continue;
+        if (n->d->start_1c <= field_af8 && n->d->state_08 == 0) {
+            switch (n->d->kind_04) {
+            case 0:
+                n->d->state_08 = 1;
+                n->d->fade_34 = 0;
+                sub_5FCE14(line, "%d s-txt %d (%d) @%d,%d\n", n->d->id_00, n->d->start_1c,
+                           field_af8, n->d->x_0c, n->d->y_10);
+                OutputDebugStringA(line);
+                slot_08(field_b70 > 1 ? 1 : 2);
+                break;
+            case 1:
+                n->d->fade_34 = 0;
+                n->d->state_08 = 1;
+                sub_5FCE14(line, "%d s-pic %d (%d) @%d,%d f%d\n", n->d->id_00, n->d->start_1c,
+                           field_af8, n->d->x_0c, n->d->y_10, n->d->frame_24);
+                OutputDebugStringA(line);
+                slot_08(field_b70 > 1 ? 1 : 2);
+                break;
+            case 2: {
+                sub_5FCE14(line, "%d s-snd %d (%d)\n", n->d->id_00, n->d->start_1c, field_af8);
+                OutputDebugStringA(line);
+                C_cluster_520CE0* snd = g_6645c4->field_90;
+                if (snd) {
+                    sub_5FCE14(path, "campaign\\%s", n->d->name_28);
+                    int h = snd->M_521090((int)path, 0, 0, 6);
+                    if (h != -1) {
+                        n->d->state_08 = 2;
+                        n->d->sound_30 = h;
+                        snd->M_5215F0(h);
+                        n->d->time_38 = timeGetTime();
+                    } else
+                        n->d->state_08 = 4;
+                } else
+                    n->d->state_08 = 4;
+                break;
+            }
+            default:
+                n->d->state_08 = 2;
+                break;
+            }
+        }
+        if (n->d->kind_04 == 2 && n->d->state_08 == 2) {
+            unsigned now = timeGetTime();
+            if (now - n->d->time_38 >= 1000) {
+                C_cluster_520CE0* snd = g_6645c4->field_90;
+                if (snd) {
+                    int h = n->d->sound_30;
+                    if (h != -1 && !snd->M_5217F0(h)) {
+                        n->d->state_08 = 4;
+                        snd->M_521470(h);
+                    }
+                }
+                n->d->time_38 = now;
+            }
+        }
+        unsigned end = n->d->len_20 + n->d->start_1c;
+        if (end <= field_af8 && (n->d->state_08 == 2 || n->d->state_08 == 1)) {
+            switch (n->d->kind_04) {
+            case 0:
+                n->d->state_08 = 3;
+                n->d->fade_34 = 100;
+                sub_5FCE14(line, "%d e-txt %d (%d) @%d,%d\n", n->d->id_00, end, field_af8,
+                           n->d->x_0c, n->d->y_10);
+                OutputDebugStringA(line);
+                slot_08(field_b70 > 1 ? 1 : 2);
+                break;
+            case 1:
+                n->d->state_08 = 3;
+                n->d->fade_34 = 100;
+                sub_5FCE14(line, "%d e-pic %d (%d) @%d,%d f%d\n", n->d->id_00, end, field_af8,
+                           n->d->x_0c, n->d->y_10, n->d->frame_24);
+                OutputDebugStringA(line);
+                slot_08(field_b70 > 1 ? 1 : 2);
+                break;
+            case 2:
+                break;
+            default:
+                n->d->state_08 = 4;
+                break;
+            }
+        }
+        T501B10Data* d = n->d;
+        if (d->state_08 == 1 && d->fade_34 > 0) {
+            int v = (int)(field_af8 - d->start_1c) * 10 / field_b70 * 10 + 1;
+            if (v != d->fade_34) {
+                d->fade_34 = v;
+                slot_08(1);
+            }
+        }
+        d = n->d;
+        if (d->state_08 == 3 && d->fade_34 < 100) {
+            int dt = field_af8 - end;
+            int v = 99 - dt * 10 / field_b70 * 10;
+            if (dt >= field_b70)
+                v = 0;
+            if (v != d->fade_34) {
+                d->fade_34 = v;
+                slot_08(1);
+            }
+        }
+    }
+}
+#endif
+
 // 0x501EB0 — for each kind-4 entry of the sequence list build the custom
 // multimedia screen (0xB90 bytes, ctor 0x501120) and show it.
 class T501EB0Scr {
@@ -649,6 +791,137 @@ void C_vt625DA4::M_501F70()
     }
 }
 #endif
+
+// 0x5027B0 — append a copy of a parsed sequence entry to the +0xB2C list:
+// copy the fields, no sound (-1), fade 0, and a private copy of the text for
+// text/sound/custom entries (kind 0/2/4; a numeric text is a string id, whose
+// lookup result is unused). A kind-3 entry sets the screen duration instead.
+extern void* __cdecl sub_5F8F60(int n);                     // operator new
+extern void* __cdecl sub_5F8F80(int size);                  // malloc
+extern "C" int __cdecl sub_5FD0A0(int c);                   // isdigit
+extern "C" int __cdecl sub_5FD067(const char* s);           // atoi
+struct T5027B0Node {
+    T501B10Data* d;               // +0x00
+    T5027B0Node* next;            // +0x04
+    T5027B0Node* prev;            // +0x08
+};
+class T5027B0 : public C_vt625DA4 {
+public:
+    void Add_5027B0(T501B10Data* src);
+};
+#define HEAD5027B0 (*(T5027B0Node**)&field_b2c)
+#pragma intrinsic(memset)
+#pragma intrinsic(strlen)
+#pragma intrinsic(strcpy)
+// WIP: ~35 diff lines, all in the append branch: ours keeps the -1 of
+// `sound_30 = -1` in ecx (shared with the strlen `or ecx,-1`), the original
+// stores it as an immediate, which shifts eax/ecx in the field copies and the
+// kind-3/name-clear tail. The head branch matches. Tried goto-link and an
+// inline name-copy helper (worse).
+WIP_FUNC(0x5027B0)
+void T5027B0::Add_5027B0(T501B10Data* src)
+{
+    if (!HEAD5027B0) {
+        HEAD5027B0 = (T5027B0Node*)sub_5F8F60(0xc);
+        HEAD5027B0->prev = 0;
+        HEAD5027B0->next = 0;
+        HEAD5027B0->d = (T501B10Data*)sub_5F8F60(0x3c);
+        memset(HEAD5027B0->d, 0, 0x3c);
+        if (!HEAD5027B0->d)
+            return;
+        HEAD5027B0->d->id_00 = src->id_00;
+        HEAD5027B0->d->kind_04 = src->kind_04;
+        HEAD5027B0->d->state_08 = src->state_08;
+        HEAD5027B0->d->x_0c = src->x_0c;
+        HEAD5027B0->d->y_10 = src->y_10;
+        HEAD5027B0->d->pad_14[0] = src->pad_14[0];
+        HEAD5027B0->d->pad_14[1] = src->pad_14[1];
+        HEAD5027B0->d->start_1c = src->start_1c;
+        HEAD5027B0->d->len_20 = src->len_20;
+        HEAD5027B0->d->frame_24 = src->frame_24;
+        HEAD5027B0->d->pad_2c = src->pad_2c;
+        HEAD5027B0->d->sound_30 = -1;
+        HEAD5027B0->d->fade_34 = 0;
+        HEAD5027B0->d->time_38 = 0;
+        int kind = HEAD5027B0->d->kind_04;
+        if (kind == 0 || kind == 2 || kind == 4) {
+            if (sub_5FD0A0(*src->name_28)) {
+                GetString_4A2180(sub_5FD067(src->name_28));
+                int len = strlen(src->name_28);
+                if (len <= 0)
+                    return;
+                HEAD5027B0->d->name_28 = (char*)sub_5F8F80(len + 1);
+                memset(HEAD5027B0->d->name_28, 0, len + 1);
+                strcpy(HEAD5027B0->d->name_28, src->name_28);
+                return;
+            }
+            if (!src->name_28)
+                return;
+            int len = strlen(src->name_28);
+            if (len <= 0)
+                return;
+            HEAD5027B0->d->name_28 = (char*)sub_5F8F80(len + 1);
+            memset(HEAD5027B0->d->name_28, 0, len + 1);
+            strcpy(HEAD5027B0->d->name_28, src->name_28);
+            return;
+        }
+        if (kind == 3) {
+            field_b04 = 0;
+            field_b08 = src->len_20;
+        }
+        return;
+    }
+    T5027B0Node* p = HEAD5027B0;
+    T5027B0Node* last = p;
+    while (p) {
+        last = p;
+        p = p->next;
+    }
+    T5027B0Node* n = (T5027B0Node*)sub_5F8F60(0xc);
+    n->prev = 0;
+    n->next = 0;
+    n->d = 0;
+    if (n) {
+        n->d = (T501B10Data*)sub_5F8F60(0x3c);
+        memset(n->d, 0, 0x3c);
+        if (n->d) {
+            n->d->id_00 = src->id_00;
+            n->d->kind_04 = src->kind_04;
+            n->d->state_08 = src->state_08;
+            n->d->x_0c = src->x_0c;
+            n->d->y_10 = src->y_10;
+            n->d->pad_14[0] = src->pad_14[0];
+            n->d->pad_14[1] = src->pad_14[1];
+            n->d->start_1c = src->start_1c;
+            n->d->len_20 = src->len_20;
+            n->d->frame_24 = src->frame_24;
+            n->d->pad_2c = src->pad_2c;
+            n->d->sound_30 = -1;
+            n->d->fade_34 = 0;
+            n->d->time_38 = 0;
+            int kind = n->d->kind_04;
+            if (kind == 0 || kind == 2 || kind == 4) {
+                int len = strlen(src->name_28);
+                if (len > 0) {
+                    n->d->name_28 = (char*)sub_5F8F80(len + 1);
+                    memset(n->d->name_28, 0, len + 1);
+                    strcpy(n->d->name_28, src->name_28);
+                }
+            } else {
+                if (kind == 3) {
+                    field_b04 = 0;
+                    field_b08 = src->len_20;
+                }
+                n->d->name_28 = 0;
+            }
+        }
+    }
+    n->prev = last;
+    last->next = n;
+}
+#pragma function(strcpy)
+#pragma function(strlen)
+#pragma function(memset)
 
 #include "sim/C_cluster_520CE0.hpp"
 // 0x502BA0 — free the sequence list from the tail back to the head: stop

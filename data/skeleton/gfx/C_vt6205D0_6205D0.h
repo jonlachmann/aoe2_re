@@ -194,7 +194,7 @@ public:
     virtual void slot_184();  // slot +0x2E0: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_185();  // slot +0x2E4: sub_407C60 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_186();  // slot +0x2E8: sub_41A210 [matched] — Source/app/C_vt61DA40.cpp
-    virtual void slot_187();  // slot +0x2EC: sub_45D280 [lifted]
+    virtual void slot_187();  // slot +0x2EC: sub_45D280 [matched] — Source/gfx/C_vt6205D0.cpp
     virtual void slot_188();  // slot +0x2F0: sub_45D880 [matched] — Source/gfx/C_vt6205D0.cpp
     virtual void slot_189();  // slot +0x2F4: sub_45D4B0 [matched] — Source/gfx/C_vt6205D0.cpp
 };
