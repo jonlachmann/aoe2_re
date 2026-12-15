@@ -1,0 +1,74 @@
+{
+ "0x4F8710": {
+  "file": "Source/ui/C_vt6258F8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~180 turns (opencode 14-15 Dec)",
+  "remaining": "index-form counter loop (ours strength-reduces to a pointer), success/fail tail block order, cmp operand order",
+  "tried": "loops: for/while/1-based/unsigned/block-scoped; if(!launched), goto success, launch-result arg forms",
+  "diff": 113,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x488160": {
+  "file": "Source/gfx/C_cluster_46A700.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~160 turns (opencode 14-15 Dec)",
+  "remaining": "base ctor of the 0x6218FC group object: member init/store order",
+  "tried": "see the comment above the WIP",
+  "diff": 6,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x401930": {
+  "file": "Source/app/C_vt61C524.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~120 turns + large-function pass",
+  "remaining": "poll-switch case 4 loads SetState vtable into edx (orig eax): cross-jump, 5 bytes short",
+  "tried": "switch on a local, every case order, goto shared 0x1FB tail, permute.py",
+  "diff": 98,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x456840": {
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~95 turns (opencode) + wave agents",
+  "remaining": "x87: fused step and rematerialised scale field read (no scale store)",
+  "tried": "operand orders, const/double/volatile, getters, SVals struct, /Od, optimize(g,off)",
+  "diff": 43,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x49ADD0": {
+  "file": "Source/ui/free_ui.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~50 turns + wave 7",
+  "remaining": "&data[count] formed before v is loaded (lea eax,[edx+ecx*4])",
+  "tried": "pointer local, int& accessor, data[count++], struct copy, memcpy intrinsic, placement new, St() helpers",
+  "diff": 6,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x5AEAA0": {
+  "file": "Source/sim/C_vt62C064.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~50 turns (opencode)",
+  "remaining": "rows=1 else-arm relocated past the body by /O2 value-range; draw temporaries rotate (y/x -> ecx/edx vs eax/ecx)",
+  "tried": "int/short rows, init-else, goto label, for/while, guard variants",
+  "diff": 43,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x457460": {
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "parked": "2026-12-15",
+  "attempts": "~40 turns (opencode)",
+  "remaining": "zero-trip loop exit picks a later return block; recursive call loads row late",
+  "tried": "goto/break/return shapes",
+  "diff": 57,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ },
+ "0x45BFD0": {
+  "file": "Source/gfx/C_vt6203EC.cpp",
+  "parked": "2026-12-15",
+  "attempts": "opencode 14 Dec",
+  "remaining": "sprintf dst materialised in ecx, original eax (allocator phase)",
+  "tried": "typedef returns, variadic extern, fmt cast, buf forms and placement, ADDR",
+  "diff": 6,
+  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
+ }
+}

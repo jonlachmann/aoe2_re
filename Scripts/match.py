@@ -17,8 +17,10 @@ other functions, globals, jump tables) are masked.
 
     match.py                       # all marked TUs; [N/M] MATCH_FUNCs OK; exit 1 on a broken match
     match.py Source/gfx/x.cpp      # one TU, diff every non-matching function
+    match.py x.cpp --func 0xADDR   # one TU, report/diff only that function (+ any broken MATCH)
+    match.py x.cpp --asm           # also write VC6's listing to build/vc6/<dir>/x.asm
     match.py --target 0x461370     # original asm, call targets named from the catalog
-    match.py --next 20             # smallest unmarked functions: candidates to match next
+    match.py --next 20             # unmarked functions, then open (unparked) WIPs closest first
 
 Toolchain: VC6_ROOT, else refs/gta2_re_compile_tools
 (git clone https://github.com/CriminalRETeam/gta2_re_compile_tools refs/gta2_re_compile_tools).
@@ -33,7 +35,13 @@ import struct
 import subprocess
 import sys
 
-import pefile
+try:
+    import pefile
+except ImportError:                              # run with plain python3: re-exec under the venv
+    _venv = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "venv", "bin", "python")
+    if os.path.exists(_venv) and os.path.realpath(sys.prefix) != os.path.realpath(os.path.dirname(os.path.dirname(_venv))):
+        os.execv(_venv, [_venv] + sys.argv)
+    raise
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +49,8 @@ EXE = os.path.abspath(os.environ.get("AOE_BIN")
                        or os.path.join(ROOT, "reference", "AOE2.EXE"))
 CATALOG = os.path.join(ROOT, "data", "disasm32_catalog.json")
 OUT = os.path.join(ROOT, "build", "vc6")
+PARKED = os.path.join(ROOT, "data", "parked.json")
+WIP_STATUS = os.path.join(OUT, "wip_status.json")   # last diff size per WIP (written by every run)
 VC6 = os.environ.get("VC6_ROOT", os.path.join(ROOT, "refs", "gta2_re_compile_tools"))
 # Measured on sub_461370: /O2 reproduces the original byte for byte. The
 # original calls memset rather than inlining it, so intrinsics the original
@@ -87,8 +97,9 @@ def winpath(p):
     return "Z:" + os.path.abspath(p).replace("/", "\\")
 
 
-def compile_tus(cpps):
-    """One cl.exe run per output directory (wine startup dominates)."""
+def compile_tus(cpps, listing=False):
+    """One cl.exe run per output directory (wine startup dominates). listing: also
+    write the /FAs asm listing next to the obj (build/vc6/<dir>/<tu>.asm)."""
     by_dir = {}
     for c in cpps:
         by_dir.setdefault(os.path.dirname(os.path.relpath(c, ROOT)), []).append(c)
@@ -103,7 +114,8 @@ def compile_tus(cpps):
             obj = os.path.join(od, os.path.splitext(os.path.basename(f))[0] + ".obj")
             if os.path.exists(obj):
                 os.remove(obj)
-        r = subprocess.run(["wine", cl, *CFLAGS,
+        extra = ["/FAs", "/Fa" + winpath(od) + "\\"] if listing else []
+        r = subprocess.run(["wine", cl, *CFLAGS, *extra,
                             "/Fo" + winpath(od) + "\\", *[winpath(f) for f in files]],
                            cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
         for line in r.stdout.splitlines():
@@ -187,6 +199,14 @@ def asm_lines(code, base, masked=()):
     return out
 
 
+def diff_count(orig, ours, masked):
+    """Instructions that differ (masked relocations compared by shape): the WIP distance."""
+    a = [t for _, t in asm_lines(orig, 0, masked)]
+    b = [t for _, t in asm_lines(ours, 0, masked)]
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    return sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
+
+
 def show_diff(orig, ours, masked):
     a = asm_lines(orig, 0, masked)
     b = asm_lines(ours, 0, masked)
@@ -201,15 +221,19 @@ def show_diff(orig, ours, masked):
             print(f"  {mark} {ls:<44} {rs}")
 
 
-def check(cpp, catalog, diff):
+def check(cpp, catalog, diff, only=None, status=None):
+    """only: set of VAs to report/diff (others are still checked, silently).
+    status: dict filled with {"0xVA": instructions differing} for WIPs."""
     obj = os.path.join(OUT, os.path.splitext(os.path.relpath(cpp, ROOT))[0] + ".obj")
     funcs = read_coff(obj) if os.path.exists(obj) else {}
     results = []
     for kind, va in markers(cpp):
+        show = only is None or va in only
         sym = find_symbol(funcs, va)
         if not isinstance(sym, str):
             why = "no symbol with suffix _%X in the obj" % va if not sym else f"ambiguous: {sym}"
-            print(f"{kind}_FUNC 0x{va:X}: {why}")
+            if show or kind == "MATCH":
+                print(f"{kind}_FUNC 0x{va:X}: {why}")
             results.append((kind, va, False))
             continue
         ours, masked = funcs[sym]
@@ -225,11 +249,18 @@ def check(cpp, catalog, diff):
                       for i, b in enumerate(extra))
         same = len(ours) >= size and tail_ok and all(
             o in masked or orig[o] == ours[o] for o in range(size))
-        status = "OK" if same else "FAIL!" if kind == "MATCH" else "differs"
-        print(f"{kind}_FUNC 0x{va:X} {sym}: {status}"
-              + ("" if same else f"  (ours {len(ours)} bytes, original {size})"))
-        if not same and diff:
-            show_diff(orig[:size], ours, masked)
+        st = "OK" if same else "FAIL!" if kind == "MATCH" else "differs"
+        body = ours                              # drop our trailing /Gy alignment padding for the diff
+        while body and body[-1] in (0x90, 0xCC) and (len(body) > size or orig[len(body) - 1] != body[-1]):
+            body = body[:-1]
+        nd = 0 if same else diff_count(orig[:size], body, masked)
+        if status is not None and kind == "WIP":
+            status[f"0x{va:X}"] = {"diff": nd, "ours": len(ours), "orig": size}
+        if show or (kind == "MATCH" and not same):
+            print(f"{kind}_FUNC 0x{va:X} {sym}: {st}"
+                  + ("" if same else f"  (ours {len(ours)} bytes, original {size}, {nd} instructions differ)"))
+            if not same and diff and show:
+                show_diff(orig[:size], body, masked)
         results.append((kind, va, same))
     return results
 
@@ -282,12 +313,23 @@ def next_targets(n, catalog):
     for f in sorted(cand, key=lambda f: (f["size"], len(f["calls_to"])))[:n]:
         print(f"0x{f['address']:06X}  {f['size']:5d} bytes  {len(f['calls_to'])} calls  unmarked")
     if len(cand) < n:
-        wip = sorted({va for k, va in marks if k == "WIP"} - {va for k, va in marks if k == "MATCH"},
-                     key=lambda va: catalog.get(va, {}).get("size", 0))
+        parked = load_parked()
+        ws = json.load(open(WIP_STATUS)) if os.path.exists(WIP_STATUS) else {}
+        wip = {va for k, va in marks if k == "WIP"} - {va for k, va in marks if k == "MATCH"}
+        open_ = [va for va in wip if f"0x{va:X}" not in parked]
+        # closest first: fewest differing instructions from the last full run, then size
+        key = lambda va: (ws.get(f"0x{va:X}", {}).get("diff", 10**6), catalog.get(va, {}).get("size", 0))
         if not cand:
-            print(f"no unmarked functions left outside the library bands; {len(wip)} WIPs remain (smallest first):")
-        for va in wip[:n - len(cand)]:
-            print(f"0x{va:06X}  {catalog.get(va, {}).get('size', 0):5d} bytes  WIP")
+            print(f"no unmarked functions left outside the library bands; {len(open_)} open WIPs "
+                  f"({len(wip) - len(open_)} parked in data/parked.json), closest first:")
+        for va in sorted(open_, key=key)[:n - len(cand)]:
+            d = ws.get(f"0x{va:X}", {}).get("diff")
+            print(f"0x{va:06X}  {catalog.get(va, {}).get('size', 0):5d} bytes  WIP"
+                  + (f"  {d} instructions differ" if d is not None else "  (no diff yet: run match.py)"))
+
+
+def load_parked():
+    return json.load(open(PARKED)) if os.path.exists(PARKED) else {}
 
 
 def main():
@@ -296,6 +338,10 @@ def main():
     ap.add_argument("--target", help="print the original asm of a function")
     ap.add_argument("--next", type=int, metavar="N", help="list N unmarked candidates")
     ap.add_argument("-v", "--verbose", action="store_true", help="diff non-matching functions in the full run too")
+    ap.add_argument("--func", action="append", metavar="0xADDR",
+                    help="with a TU: report/diff only this function (repeatable); MATCH breaks still print")
+    ap.add_argument("--asm", action="store_true",
+                    help="also write the VC6 /FAs listing to build/vc6/<dir>/<tu>.asm")
     args = ap.parse_args()
     catalog = load_catalog()
     if args.target:
@@ -307,8 +353,13 @@ def main():
     cpps = [os.path.abspath(f) for f in args.files] or all_marked()
     if not cpps:
         sys.exit("no TU with MATCH_FUNC/WIP_FUNC markers")
-    compiled = compile_tus(cpps)
-    results = [r for c in cpps for r in check(c, catalog, args.verbose or bool(args.files))]
+    only = {int(a, 16) for a in args.func} if args.func else None
+    compiled = compile_tus(cpps, listing=args.asm)
+    status = {}
+    results = [r for c in cpps for r in check(c, catalog, args.verbose or bool(args.files), only, status)]
+    if not args.files:                           # a full run refreshes the WIP distance cache
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(status, open(WIP_STATUS, "w"), indent=0, sort_keys=True)
     claimed = [r for r in results if r[0] == "MATCH"]
     ok = sum(1 for r in claimed if r[2])
     wip_ok = [f"0x{va:X}" for k, va, s in results if k == "WIP" and s]

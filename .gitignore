@@ -17,3 +17,6 @@ re/
 
 # extracted game archives (proprietary)
 data/*.drs
+
+# VC6 /FAs listings: match.py --asm writes them to build/vc6/
+/*.asm

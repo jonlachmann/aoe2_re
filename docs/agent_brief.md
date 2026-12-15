@@ -8,6 +8,8 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - AOE_BIN defaults to reference/AOE2.EXE; no export needed.
 - `./venv/bin/python Scripts/match.py --target 0xADDR` = original asm with callees named.
 - `./venv/bin/python Scripts/match.py Source/<mod>/<file>.cpp` = compile that TU, diff misses. Left = original, right = ours.
+  Add `--func 0xADDR` to see only that function (plus any MATCH you broke), `--asm` for the VC6 listing in build/vc6/.
+- `./venv/bin/python Scripts/lookup.py 0xADDR` = real start/fragment, size, owner, marker, last diff, parked note (data/parked.json). Its docstring has the data-file shapes.
 - `./venv/bin/python Scripts/check_calls.py <file.cpp>` after match.py: 0 MATCH mismatches (call targets/globals).
 - Near misses: the patched-C2 logs, `Scripts/c2/{ralog,prio,jumps,inl,sched}.sh <file.cpp> <0xADDR>` (docs/c2_tools.md).
 - Lifted C for a readable start: `grep -n "sub_00ADDR" Source/lifted/*.c`.
