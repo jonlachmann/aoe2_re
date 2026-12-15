@@ -194,7 +194,9 @@ def asm_lines(code, base, masked=()):
         reloc = any(o in masked for o in range(off, off + ins.size))
         text = f"{ins.mnemonic} {ins.op_str}".strip()
         if reloc:                                # relocated operand: compare shape only
-            text = re.sub(r"0x[0-9a-f]+", "<reloc>", text)
+            # hex and decimal operands alike: an unresolved reloc in our obj encodes as 0
+            # (`push 0`, `[0]`), which would otherwise count as a differing instruction
+            text = re.sub(r"(?<![\w(])(0x[0-9a-f]+|\d+)(?![\w)])", "<reloc>", text)
         out.append((off, text))
     return out
 
@@ -253,6 +255,11 @@ def check(cpp, catalog, diff, only=None, status=None):
         body = ours                              # drop our trailing /Gy alignment padding for the diff
         while body and body[-1] in (0x90, 0xCC) and (len(body) > size or orig[len(body) - 1] != body[-1]):
             body = body[:-1]
+        # and our appended jump tables (whole relocated dwords at the end): data, not code
+        while len(body) >= 4 and all(o in masked for o in range(len(body) - 4, len(body))):
+            body = body[:-4]
+            while body and body[-1] in (0x90, 0xCC) and len(body) > size:
+                body = body[:-1]
         nd = 0 if same else diff_count(orig[:size], body, masked)
         if status is not None and kind == "WIP":
             status[f"0x{va:X}"] = {"diff": nd, "ours": len(ours), "orig": size}
