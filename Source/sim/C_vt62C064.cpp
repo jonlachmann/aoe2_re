@@ -4,6 +4,7 @@
 #include "Function.hpp"
 #include "C_vt62C064.hpp"
 #include "sim/C_vt62C064.hpp"
+#include "ui/T51E7F0Entry.hpp"
 
 // ---- 0x5AD410-0x5AED60: methods of the screen itself (formerly sim/free_sim.cpp).
 extern void __cdecl sub_5F90B0(void* p);
@@ -32,6 +33,31 @@ void C_vt62C064::Set_5ADE20(int a, unsigned char b, unsigned char c,
     *(unsigned char*)((char*)this + 0x187) = e;
     *(unsigned char*)((char*)this + 0x188) = f;
     *(unsigned char*)((char*)this + 0x189) = g;
+}
+
+// 0x5ADE70 — load/replace the background shape: release the +0x154 entry,
+// zero its width/height (+0x158/+0x15A), then, when `name` is non-empty,
+// allocate a new T51E7F0Entry(name, -1), get its frame corners through
+// 0x51EB90 and store the +1 sizes; false when the name is empty.
+MATCH_FUNC(0x5ADE70)
+int C_vt62C064::SetShape_5ADE70(char* name)
+{
+    T51E7F0Entry* old = shape_154;
+    if (old != 0) {
+        old->~T51E7F0Entry();
+        sub_5F90B0(old);
+        shape_154 = 0;
+        w_158 = 0;
+        h_15a = 0;
+    }
+    if (name == 0 || *name == 0)
+        return 0;
+    shape_154 = new T51E7F0Entry(name, -1);
+    int y0, y1, x0, x1;
+    shape_154->M_51EB90(&x0, &y0, &x1, &y1, 0);
+    w_158 = (unsigned short)(x1 - x0 + 1);
+    h_15a = (unsigned short)(y1 - y0 + 1);
+    return 1;
 }
 
 // Family 0x5AE440/70/A0/D0: four setters writing three consecutive dwords in the

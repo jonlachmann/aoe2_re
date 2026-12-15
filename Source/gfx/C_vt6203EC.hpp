@@ -41,6 +41,7 @@ public:
     int player_940;               // +0x940 this player (read as a byte by 45BF80)
     char name_944[0xa48 - 0x944]; // +0x944 text/name buffer (0x104 bytes)
     int field_a48;                // +0xA48 status value returned through out
+    unsigned int time_a4c;        // +0xA4C last vote-row refresh time
 
     C_vt6203EC* D_45BDA0(int flags);
     int User_45BDC0(unsigned msg, int player);    // 0x45BDC0 slot +0x64
@@ -48,6 +49,7 @@ public:
     int CountVoters_45BE60();     // 0x45BE60
     int DropRecommended_45BEE0(int player);   // 0x45BEE0
     void SendVote_45BF80(int status);         // 0x45BF80
+    void RefreshRows_45BFD0();                // 0x45BFD0 per-row latency text
     void M_45C2F0(int player, int state);     // 0x45C2F0
     void Close_45C880();          // 0x45C880
     int M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4); // 0x45CBA0 button notify

@@ -99,7 +99,12 @@ public:
     unsigned char line_140;        // +0x140 marker line colour (0x5B0220)
     char pad_141[0x144 - 0x141];
     int text_color_144;            // +0x144 legend text colour (0x5B0220)
-    char pad_148[0x15c - 0x148];
+    int field_148;                 // +0x148 (ctor 0)
+    int field_14c;                 // +0x14C (ctor 0xffffff)
+    int field_150;                 // +0x150 (ctor 0)
+    T51E7F0Entry* shape_154;       // +0x154 background shape (0x5ADE70 load/store)
+    unsigned short w_158;          // +0x158 loaded shape width (0x5ADE70)
+    unsigned short h_15a;          // +0x15A loaded shape height (0x5ADE70)
     T51E7F0Entry* shape_15c;       // +0x15C marker icon shape (0x51EFF0)
     char pad_160[0x16c - 0x160];
     int field_16c;   // +0x16C
@@ -140,6 +145,7 @@ public:
     void M_5B0530();                   // 0x5B0530
     C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
     void Set_5ADE20(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
+    int SetShape_5ADE70(char* name);   // 0x5ADE70
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
     void Set_5AE500(int a, unsigned char b);

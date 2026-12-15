@@ -10,6 +10,7 @@
 #include "app/S48F970Get.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_inp.hpp"
+#include "ui/C_pnl_txt.hpp"
 #include "ui/C_cluster_4B3220.hpp"
 #include "ui/C_cluster_4AF870.hpp"
 #include "ui/C_scr_game.hpp"
@@ -119,6 +120,54 @@ void C_vt6203EC::SendVote_45BF80(int status)
     m.player = player_940;
     g_664520->M_431D60((char*)&m);
     sub_4378C0(log_93c, 1, "VoteDialog sendVoteMessage - status %d", status);
+}
+
+// 0x45BFD0 — refresh the eight vote-row labels from each voter's ping:
+// every 200 ms, per non-empty row, show "connection lost" when the state is 5,
+// else the latency text (or clear it when negative / this player), then set
+// the visible flag and colour the text by latency bands.
+// PARKED (register rotation): body is byte-aligned except the state==5 arm,
+// where the original materialises the sprintf dst in eax (`lea eax,[esp+0xc]`
+// / `push eax`) and we get ecx. Tried: typedef return int/void/char, direct
+// variadic extern call, `(char*)0x6527b8` fmt, `&buf[0]` vs `buf` vs a local
+// `char* pb`, buf declared inside/at-top/after-lat, `ADDR`. All still ecx; the
+// eax/ecx rotation is intrinsic to the allocator phase (docs/matching.md 190).
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
+typedef int (__cdecl* Sprintf2_45BFD0)(char*, int);
+typedef int (__cdecl* Sprintf3_45BFD0)(char*, int, int);
+WIP_FUNC(0x45BFD0)
+void C_vt6203EC::RefreshRows_45BFD0()
+{
+    unsigned long now = timeGetTime();
+    if (now - time_a4c <= 200)
+        return;
+    time_a4c = now;
+    for (int i = 0; i < 8; i++) {
+        char buf[20];
+        if (arr_830[i] == 0)
+            continue;
+        int lat = g_664520->field_15f8->Latency_438910(i + 1);
+        if (state_8e4[i + 1] == 5) {
+            ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], 0x6527b8);
+            ((C_pnl_txt*)arr_830[i])->slot_05(1);
+        } else if (lat >= 0 && i != g_664520->M_42D470() - 1) {
+            ((Sprintf3_45BFD0)sub_5FCE14)(buf, 0x64daf4, lat);
+            ((C_pnl_txt*)arr_830[i])->slot_05(1);
+        } else {
+            buf[0] = 0;
+            ((C_pnl_txt*)arr_830[i])->slot_63(g_662be0, 0);
+            ((C_pnl_txt*)arr_830[i])->slot_05(0);
+        }
+        if (state_8e4[i + 1] == 5)
+            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xff, 0);
+        else if ((unsigned int)lat <= 500)
+            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xff00, 0);
+        else if ((unsigned int)lat <= 1100)
+            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xffff, 0);
+        else
+            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xff, 0);
+        ((C_pnl_txt*)arr_830[i])->slot_63(buf, 0);
+    }
 }
 
 // 0x45C6E0 — game-can-save status: returns 0 while any of the eight opponent
