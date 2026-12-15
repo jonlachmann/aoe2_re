@@ -21,6 +21,7 @@ public:
     S5BDBD0* Init_5BD520(int** table, int a2);          // ctor
     S5BDBD0* Load_5BD550(int fd, int** table, int a3);  // load ctor
     void Save_5BD600(int fd);
+    unsigned char Check_5BD640(int time, C_vt62D238* world);  // 0x5BD640 evaluate: 0 / 1 / 2 (invalid)
     void Init_5BDBD0();
     char Set_5BDBF0(int a2, int a3);
     char Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** obj2,

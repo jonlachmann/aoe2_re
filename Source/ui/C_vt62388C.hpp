@@ -22,5 +22,5 @@ public:
 
     C_vt62388C* Init_4C3030(int a1, int a2, void* a3);
     char M_4C3090();
-    void M_4C33C0();
+    char M_4C33C0();
 };

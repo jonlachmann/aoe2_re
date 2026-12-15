@@ -724,3 +724,32 @@ void C_mouseptr::DrawPrimary_48B5B0()
     }
     field_138 = 1;
 }
+
+// 0x48B8D0 — map a DirectDraw HRESULT to the engine's small error code
+// (0 for DD_OK, -1 for anything unknown).
+MATCH_FUNC(0x48B8D0)
+int C_mouseptr::MapError_48B8D0(long hr)
+{
+    switch (hr) {
+    case (long)0x80004005: return 1;
+    case (long)0x80004001: return 0x11;
+    case (long)0x80070057: return 4;
+    case (long)0x88760037: return 0x12;
+    case (long)0x8876006E: return 2;
+    case (long)0x88760082: return 3;
+    case (long)0x88760096: return 5;
+    case (long)0x887600B4: return 6;
+    case (long)0x887600CD: return 8;
+    case (long)0x887600FA: return 0xa;
+    case (long)0x88760118: return 0xb;
+    case (long)0x88760122: return 0xc;
+    case (long)0x88760136: return 0xd;
+    case (long)0x88760154: return 0xe;
+    case (long)0x887601AE: return 0xf;
+    case (long)0x8876023F: return 7;
+    case (long)0x887601C2: return 0x10;
+    case (long)0x88760240: return 9;
+    case 0: return 0;
+    default: return -1;
+    }
+}

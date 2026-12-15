@@ -36,23 +36,23 @@ public:
     virtual void InitGaia_060();                // +0x60 0x5E5170
     virtual void slot_064();
     virtual void InitPlayers_068(struct TWorldScen* setup); // +0x68 0x5E5200
-    virtual void slot_06c();
-    virtual void slot_070();
+    virtual char Init_06c(struct TWorldScen* scen); // +0x6C 0x5E5B30
+    virtual void Save_070(int fd, int a2);      // +0x70 0x5E6A70
     virtual void slot_074();
     virtual void Load_078(int fd);              // +0x78 0x5E7CB0
-    virtual void slot_07c();
+    virtual char Load_07c(struct TWorldScen* scen); // +0x7C 0x5E7A00
     virtual char Load_080(int scen, struct TWorldScen* setup); // +0x80 0x5E7710
-    virtual void slot_084();
-    virtual void slot_088();
-    virtual void slot_08c();
-    virtual void slot_090();
-    virtual void slot_094();
-    virtual void slot_098();
-    virtual void slot_09c();
-    virtual void slot_0a0();
-    virtual void slot_0a4();
-    virtual void slot_0a8();
-    virtual void slot_0ac();
+    virtual void Load_084(int fd, int setup);   // +0x84 0x5E7CD0 v1.01 save
+    virtual void Load_088(int fd, int setup);   // +0x88 0x5E7FA0 v1.02/1.03
+    virtual void Load_08c(int fd, int setup);   // +0x8C 0x5E8290 v1.04
+    virtual void Load_090(int fd, int setup);   // +0x90 0x5E85D0 v1.05
+    virtual void Load_094(int fd, int setup);   // +0x94 0x5E88C0 v1.06
+    virtual void Load_098(int fd, int setup);   // +0x98 0x5E8C20 v1.07
+    virtual void Load_09c(int fd, int setup);   // +0x9C 0x5E8F80 v1.08
+    virtual void Load_0a0(int fd, int setup);   // +0xA0 0x5E92E0 v1.09-1.11
+    virtual void Load_0a4(int fd, int setup);   // +0xA4 0x5E9640 v1.12
+    virtual void Load_0a8(int fd, int setup);   // +0xA8 0x5E9990 v1.13
+    virtual void Load_0ac(int fd, int setup, int ver); // +0xAC 0x5E9D50 v1.14+
     virtual void WriteStatus_0b0(void* f, int full);
     virtual void Destroy_0b4(int flag);     // +0xB4 deleting destructor (0x5B57F0)
     virtual void slot_0b8();
@@ -81,6 +81,11 @@ public:
 
     char Init_5E3C00(void* f);         // 0x5E3C00 (slot +0x00)
     void LoadPlayers_5E88C0(int fd, void* setup); // 0x5E88C0 (slot +0x94) restore v1.06 player data
+    void LoadPlayers_5E8C20(int fd, void* setup); // 0x5E8C20 (slot +0x98) v1.07
+    void LoadPlayers_5E8F80(int fd, void* setup); // 0x5E8F80 (slot +0x9C) v1.08
+    void LoadPlayers_5E92E0(int fd, void* setup); // 0x5E92E0 (slot +0xA0) v1.11
+    void LoadPlayers_5E9640(int fd, void* setup); // 0x5E9640 (slot +0xA4) v1.12
+    void LoadPlayers_5E9990(int fd, void* setup); // 0x5E9990 (slot +0xA8)
     void LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
                         class TWorldSound** sounds, char* a9); // 0x5E3B50 (slot +0x28)
     char LoadEntry_5E3DE0(int fd, short id, char flag); // 0x5E3DE0 (slot +0x30)
@@ -96,6 +101,7 @@ public:
     void InitPlayers_5E5200(struct TWorldScen* setup); // 0x5E5200 (slot +0x68)
     void LoadEntry_5E3740(short id, short flag, void* src); // 0x5E3740 (slot +0x20)
     void LoadPlayer_5E4830(int fd, char type, short id);    // 0x5E4830 (slot +0x38)
+    char LoadGame_5E48C0(int fd, int full); // 0x5E48C0 (slot +0xE0)
     void Save_5E7060(int fd);          // 0x5E7060 (slot +0xF8)
     void InitSounds_5E30D0(char on);   // 0x5E30D0 (slot +0x108)
     char LoadSoundsText_5E3140(char* name);  // 0x5E3140 (slot +0x14)
@@ -107,6 +113,8 @@ public:
     char Start_5E5450(int a1, int a2); // 0x5E5450 (slot +0xE8)
     void Load_5E9D50(int fd, int a2, int ver); // 0x5E9D50 (slot +0xAC)
     void Save_5E6A70(int fd, int a2);  // 0x5E6A70 (slot +0x70)
+    char Save_5E6E50(char* name, int mode, char a3); // 0x5E6E50 (slot +0xF0)
+    void Save_5E7330(int fd, char* name); // 0x5E7330 (slot +0x100)
     static bool M_5E51F0();
     void M_5CD6B0();                          // 0x5CD6B0
     void SyncA_5E5C70(unsigned now);   // 0x5E5C70

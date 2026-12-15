@@ -182,6 +182,46 @@ int C_vt620BF8::Raise_4737A0(int x, int y, unsigned char amount)
     return 1;
 }
 
+// 0x473820 — clamp the world rectangle to the grid (rows clamped against the
+// width too, as in 0x4739A0), then raise every cell below the +0x24 ceiling
+// by value, capped just below it.
+MATCH_FUNC(0x473820)
+int C_vt620BF8::FillRectAt_473820(int x1, int y1, int x2, int y2, int value)
+{
+    x1 -= field_c;
+    x2 -= field_c;
+    y1 -= field_10;
+    y2 -= field_10;
+    if (x1 < 0)
+        x1 = 0;
+    else if (x1 >= field_4)
+        x1 = field_4 - 1;
+    if (y1 < 0)
+        y1 = 0;
+    else if (y1 >= field_4)
+        y1 = field_4 - 1;
+    if (x2 < 0)
+        x2 = 0;
+    else if (x2 >= field_4)
+        x2 = field_4 - 1;
+    if (y2 < 0)
+        y2 = 0;
+    else if (y2 >= field_4)
+        y2 = field_4 - 1;
+    for (int y = y1; y <= y2; y++) {
+        for (int x = x1; x <= x2; x++) {
+            if ((unsigned char)field_18[y][x] < field_24) {
+                int v = (unsigned char)field_18[y][x] + (unsigned char)value;
+                if (v >= field_24)
+                    field_18[y][x] = field_24 - 1;
+                else
+                    field_18[y][x] = (char)v;
+            }
+        }
+    }
+    return 1;
+}
+
 // 0x473930 — lower one cell below the +0x24 ceiling by amount, saturating at
 // 0. 0 when outside the grid.
 MATCH_FUNC(0x473930)

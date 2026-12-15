@@ -97,6 +97,7 @@ public:
     void Load_49A1A0(int fd, int arg);
     void Grow_49A290();
     void Remove_49A310(TArrItem* p, TArrItem** slot);
+    void LoadItem_49A3A0(unsigned char kind, int fd, int arg); // 0x49A3A0 slot 0
     void Save_49A610(int fd);
     TArrItem* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner, unsigned char owner, TArrUnitRef* ref);
     TArrItem* Nearest_49A920(int type, float x, float y, char byOwner, unsigned char owner, TArrZoneRef* ref);

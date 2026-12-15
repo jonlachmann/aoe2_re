@@ -953,31 +953,32 @@ void C_vt627428::M_530360(C_vt627428* a1)
 
 // 0x530F40 — return the resource type at item index a1 by walking the
 // +0x1DC {type, amount} pairs; -1 when out of range.
-// WIP: original keeps `this` in ecx and reloads [ecx+0x1DC] per iteration with
-// the scratch in ebp; ours spills `this` to the stack and strength-reduces the
-// pair index into a pointer (esi+2/esi+4) using ecx for the amount, plus a
-// rotated loop guard. Tried: while / for / break / early return / local
-// amount; all give the same 112-byte shape.
-WIP_FUNC(0x530F40)
+// The nested for(;;) pair with `goto next` to the shared k++ keeps the
+// original's top-tested, non-strength-reduced walk (a single loop rotates).
+MATCH_FUNC(0x530F40)
 short C_vt627428::M_530F40(int a1)
 {
     short count = field_1E2;
     if (count == 0)
         return -1;
-    int j = 0;
     int k = 0;
-    for (int i = 0;; i++) {
-        if (i == a1)
-            return id_1DC[j * 2];
-        short amount = id_1DC[j * 2 + 1];
-        k++;
-        if (k >= amount) {
-            k = count;
-            j++;
-            if (j >= k)
-                return -1;
-            k = 0;
+    int j = 0;
+    int n = 0;
+    for (;;) {
+        for (;;) {
+            if (a1 == k)
+                return id_1DC[j * 2];
+            n++;
+            if (n < id_1DC[j * 2 + 1])
+                goto next;
+            break;
         }
+        j++;
+        if (j >= count)
+            return -1;
+        n = 0;
+    next:
+        k++;
     }
 }
 
@@ -1087,6 +1088,108 @@ void C_vt627428::M_531050()
     *(short*)((char*)this + 0x1E4) = 0;
     change++;
     *(unsigned char*)((char*)this + 0x1EC) = change;
+}
+
+// 0x530CA0 — drop up to `amt` of carried resource `type`: find its entry in
+// the +0x1DC {type, amount} pairs (from the back), call the owner's 59FA00
+// once per unit, notify Vt_78(0x50, -value*n, 0), decrement the entry and the
+// carried total, bump the change counter and compact the list when the entry
+// empties; removing entry 0 also clears the stance notify and the acts list.
+class T530CA0Owner { public: void M_59FA00(short type); };
+MATCH_FUNC(0x530CA0)
+void C_vt627428::M_530CA0(short type, short amt)
+{
+    short count = field_1E2;
+    if (count == 0)
+        return;
+    int i;
+    for (i = count - 1; i >= 0; i--) {
+        if (((P530FA0*)id_1DC)[i].type == type)
+            goto found;
+    }
+    return;
+found:
+    if (amt > ((P530FA0*)id_1DC)[i].amount)
+        amt = ((P530FA0*)id_1DC)[i].amount;
+    int n = amt;
+    if (n > 0) {
+        for (int c = n; c != 0; c--)
+            ((T530CA0Owner*)owner_0C)->M_59FA00(type);
+    }
+    ((Owner531120*)owner_0C)->Vt_78(0x50,
+        -(((Owner531120*)owner_0C)->M_5A5AD0(type) * n), 0);
+    ((P530FA0*)id_1DC)[i].amount -= amt;
+    unsigned char change = *(unsigned char*)((char*)this + 0x1EC);
+    *(short*)((char*)this + 0x1E4) -= amt;
+    change++;
+    *(unsigned char*)((char*)this + 0x1EC) = change;
+    if (((P530FA0*)id_1DC)[i].amount > 0)
+        return;
+    field_1E2--;
+    for (short k = i; k < field_1E2; k++) {
+        ((P530FA0*)id_1DC)[k].type = ((P530FA0*)id_1DC)[k + 1].type;
+        ((P530FA0*)id_1DC)[k].amount = ((P530FA0*)id_1DC)[k + 1].amount;
+    }
+    if (i == 0) {
+        if (field_1EE != -1) {
+            g_6645c4->Notify_40(0x7d, ((Owner531120*)owner_0C)->id_9c, field_1EE, 0, 0);
+            field_1EE = -1;
+        }
+        ((T531050Acts*)acts_1E8)->Clear_4058C0();
+    }
+}
+
+// 0x530E00 — drop one unit of the carried item at flat index `index`
+// (walking the {type, amount} pairs, same loop shape as 0x530F40), as
+// 0x530CA0 with a count of one.
+MATCH_FUNC(0x530E00)
+void C_vt627428::M_530E00(int index)
+{
+    short count = field_1E2;
+    if (count == 0)
+        return;
+    int k = 0;
+    int j = 0;
+    int n = 0;
+    for (;;) {
+        for (;;) {
+            if (index == k)
+                goto found;
+            n++;
+            if (n < id_1DC[j * 2 + 1])
+                goto next;
+            break;
+        }
+        j++;
+        if (j >= count)
+            return;
+        n = 0;
+    next:
+        k++;
+    }
+found:
+    short type = ((P530FA0*)id_1DC)[j].type;
+    ((T530CA0Owner*)owner_0C)->M_59FA00(type);
+    ((Owner531120*)owner_0C)->Vt_78(0x50, -((Owner531120*)owner_0C)->M_5A5AD0(type), 0);
+    ((P530FA0*)id_1DC)[j].amount--;
+    unsigned char change = *(unsigned char*)((char*)this + 0x1EC);
+    *(short*)((char*)this + 0x1E4) -= 1;
+    change++;
+    *(unsigned char*)((char*)this + 0x1EC) = change;
+    if (((P530FA0*)id_1DC)[j].amount <= 0) {
+        field_1E2--;
+        for (short m = j; m < field_1E2; m++) {
+            ((P530FA0*)id_1DC)[m].type = ((P530FA0*)id_1DC)[m + 1].type;
+            ((P530FA0*)id_1DC)[m].amount = ((P530FA0*)id_1DC)[m + 1].amount;
+        }
+    }
+    if (index == 0) {
+        if (field_1EE != -1) {
+            g_6645c4->Notify_40(0x7d, ((Owner531120*)owner_0C)->id_9c, field_1EE, 0, 0);
+            field_1EE = -1;
+        }
+        ((T531050Acts*)acts_1E8)->Clear_4058C0();
+    }
 }
 
 // 0x537DB0 — class-0x2A returns; class-0x3A returns only when the +0x44
@@ -2098,7 +2201,156 @@ void C_vt627428::M_531BC0(int a1)
     field_23C = a1;
     if (a1 == 1)
         field_114 = ((W531BC0*)g_6645c4)->f41c->f10;
-}// Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
+}
+
+// 0x531BF0 / 0x531D80 — two-ended (gate/wall-pair) open/close logic: the two
+// +0x1C8/+0x1CC end objects' positions are cached at +0x224/+0x230 when
+// +0x240 is set; 0x531D80 scans the obstruction grid between the ends
+// (skipping this and both ends, margin 0.4) for live units and counts those
+// the owner treats as allied (vtable +0x1C == 1). Guest-only (g_66db74 view).
+#ifndef MATCHED_NATIVE
+struct V3_531BF0 { float x, y, z; };
+struct M531BF0 {
+    char pad_00[0x16];
+    short class_16;               // +0x16
+    char pad_18[0x3c - 0x18];
+    float f3c;                    // +0x3C
+    char pad_40[0x1fa - 0x40];
+    short f1fa;                   // +0x1FA
+};
+struct T531BF0Map { char pad_00[0xa8]; float dt_a8; };
+class T531BF0Owner {
+public:
+    virtual void o00(); virtual void o01(); virtual void o02(); virtual void o03(); virtual void o04(); virtual void o05(); virtual void o06();
+    virtual int Vt_1c(int player);                                  // +0x1C
+    virtual void p00(); virtual void p01(); virtual void p02(); virtual void p03(); virtual void p04(); virtual void p05(); virtual void p06(); virtual void p07();
+    virtual void p08(); virtual void p09(); virtual void p0a(); virtual void p0b(); virtual void p0c(); virtual void p0d(); virtual void p0e(); virtual void p0f();
+    virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();
+    virtual void p18(); virtual void p19(); virtual void p1a(); virtual void p1b(); virtual void p1c(); virtual void p1d(); virtual void p1e(); virtual void p1f();
+    virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27();
+    virtual void p28(); virtual void p29(); virtual void p2a(); virtual void p2b(); virtual void p2c(); virtual void p2d(); virtual void p2e(); virtual void p2f();
+    virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37();
+    virtual void p38(); virtual void p39(); virtual void p3a(); virtual void p3b(); virtual void p3c(); virtual void p3d(); virtual void p3e(); virtual void p3f();
+    virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47();
+    virtual void p48();
+    virtual void Vt_144(int id);                                    // +0x144
+    virtual void Vt_148(int id);                                    // +0x148
+    char pad_04[0x8c - 0x04];
+    T531BF0Map* map_8c;           // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+};
+class U531BF0 {
+public:
+    virtual void u00(); virtual void u01(); virtual void u02(); virtual void u03(); virtual void u04(); virtual void u05(); virtual void u06(); virtual void u07();
+    virtual void u08(); virtual void u09(); virtual void u0a(); virtual void u0b(); virtual void u0c(); virtual void u0d(); virtual void u0e(); virtual void u0f();
+    virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17();
+    virtual void u18(); virtual void u19(); virtual void u1a(); virtual void u1b(); virtual void u1c(); virtual void u1d(); virtual void u1e(); virtual void u1f();
+    virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
+    virtual void u28(); virtual void u29(); virtual void u2a(); virtual void u2b(); virtual void u2c(); virtual void u2d(); virtual void u2e(); virtual void u2f();
+    virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37();
+    virtual void u38(); virtual void u39(); virtual void u3a(); virtual void u3b(); virtual void u3c(); virtual void u3d(); virtual void u3e(); virtual void u3f();
+    virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45();
+    virtual float Vt_118();                                         // +0x118
+    virtual void w00(); virtual void w01(); virtual void w02(); virtual void w03(); virtual void w04(); virtual void w05(); virtual void w06(); virtual void w07();
+    virtual void w08(); virtual void w09(); virtual void w0a(); virtual void w0b(); virtual void w0c(); virtual void w0d(); virtual void w0e(); virtual void w0f();
+    virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17();
+    virtual void w18(); virtual void w19(); virtual void w1a(); virtual void w1b(); virtual void w1c(); virtual void w1d(); virtual void w1e(); virtual void w1f();
+    virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27();
+    virtual void w28(); virtual void w29(); virtual void w2a(); virtual void w2b(); virtual void w2c(); virtual void w2d(); virtual void w2e(); virtual void w2f();
+    virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37();
+    virtual void w38(); virtual void w39(); virtual void w3a(); virtual void w3b(); virtual void w3c(); virtual void w3d(); virtual void w3e(); virtual void w3f();
+    virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47();
+    virtual V3_531BF0 Pos_23C();                                    // +0x23C
+    int id_04;                    // +0x04
+    M531BF0* master_08;           // +0x08
+    T531BF0Owner* owner_0c;       // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+};
+struct H531D80 { char pad_00[8]; U531BF0* unit_08; };
+class T531D80Obs {
+public:
+    void SetSkip_49C270(unsigned char on, int* skip, int count);
+    void Set_49C2F0(unsigned char on, float v);
+    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
+                     H531D80** hits, int max, int p10, int p11, int p12);
+};
+extern float g_61d998;
+extern int g_7408ec[3];
+extern int g_7408fc[];
+MATCH_FUNC(0x531BF0)
+void C_vt627428::M_531BF0()
+{
+    if (((M531BF0*)field_08)->f1fa == -1)
+        return;
+    if (field_48 != 2)
+        return;
+    if (field_240 == 1) {
+        *(V3_531BF0*)&field_224[0] = ((U531BF0*)table[0])->Pos_23C();
+        *(V3_531BF0*)&field_224[3] = ((U531BF0*)table[1])->Pos_23C();
+        field_240 = 0;
+    }
+    if (field_23C == 1 && ((M531BF0*)field_08)->f3c > g_61d998)
+        return;
+    int allied, count;
+    Scan_531D80(g_7408fc, &count, 0x19, &allied);
+    if (((M531BF0*)field_08)->f3c > g_61d998 && allied > 0 && field_23C == 0) {
+        ((T531BF0Owner*)owner_0C)->Vt_148(field_04);
+        *(float*)&field_244 = 0;
+        return;
+    }
+    if (((M531BF0*)field_08)->f3c < g_61d998 && count == 0) {
+        if (*(float*)&field_244 > g_61C584) {
+            T531BF0Owner* o = (T531BF0Owner*)owner_0C;
+            *(float*)&field_244 -= o->map_8c->dt_a8;
+            if (*(float*)&field_244 < g_61C584) {
+                *(float*)&field_244 = 0;
+                o->Vt_144(field_04);
+            }
+        } else {
+            *(float*)&field_244 = 0.5f;
+        }
+    }
+}
+
+MATCH_FUNC(0x531D80)
+void C_vt627428::Scan_531D80(int* ids, int* count, int max, int* allied)
+{
+    g_7408ec[0] = field_04;
+    g_7408ec[1] = ((U531BF0*)table[0])->id_04;
+    g_7408ec[2] = ((U531BF0*)table[1])->id_04;
+    ((T531D80Obs*)g_66db74)->SetSkip_49C270(1, g_7408ec, 3);
+    ((T531D80Obs*)g_66db74)->Set_49C2F0(1, 0.4f);
+    int n;
+    H531D80* hits[10];
+    ((T531D80Obs*)g_66db74)->Scan_49CF60(((U531BF0*)table[0])->x_38, ((U531BF0*)table[0])->y_3c,
+        ((U531BF0*)table[1])->x_38, ((U531BF0*)table[1])->y_3c, 0x10, &n, hits, 10, -2, 0, 0);
+    *count = 0;
+    *allied = 0;
+    if (n > 0) {
+        for (int i = 0; i < n; i++) {
+            if (*count >= max)
+                break;
+            if (hits[i]->unit_08) {
+                short c = hits[i]->unit_08->master_08->class_16;
+                if (c != 0x1b && c != 3 && c != 0x27 && c != 0x34) {
+                    if (hits[i]->unit_08->Vt_118() >= g_61d998
+                        || hits[i]->unit_08->owner_0c->id_9c != 0) {
+                        ids[*count] = hits[i]->unit_08->id_04;
+                        (*count)++;
+                        if (((T531BF0Owner*)owner_0C)->Vt_1c(hits[i]->unit_08->owner_0c->id_9c) == 1)
+                            (*allied)++;
+                    }
+                }
+            }
+        }
+    }
+    ((T531D80Obs*)g_66db74)->Set_49C2F0(0, 0);
+}
+#endif
+// Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
 // that is what gives the original's fresh `xor eax,eax` stores.
 MATCH_FUNC(0x532FB0)
 int C_vt627428::Vt_532FB0(int a1, int a2, int a3, int a4, int a5)

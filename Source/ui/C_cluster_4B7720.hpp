@@ -34,7 +34,9 @@ public:
     int field_308;                 // +0x308 font
     int field_30c;                 // +0x30C
     int field_310;                 // +0x310
-    char pad_314[0x318 - 0x314];
+    unsigned char color_314;       // +0x314 text colour (0x4B6C60)
+    unsigned char shadow_315;      // +0x315 shadow colour
+    char pad_316[0x318 - 0x316];
     int field_318;                 // +0x318 colours from the player palette
     int field_31c;                 // +0x31C text colour
     int field_320;                 // +0x320 shadow colour

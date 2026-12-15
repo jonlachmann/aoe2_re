@@ -99,6 +99,146 @@ public:
 };
 extern int g_ej_741f5c;
 
+// 0x551480 — the same wildcard expansion with a one-argument callback.
+typedef int (*EJ_Cb1)(int);
+MATCH_FUNC(0x551480)
+extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
+{
+    int i;
+    switch (which) {
+    case -101:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->id != i && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i)) {
+                g_ej_740b00[0].player = i;
+                g_ej_740b00[0].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -102:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f70->players[i]->IsActive_48F970() && cb(i)) {
+                g_ej_740b00[1].player = i;
+                g_ej_740b00[1].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -103:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->id != i && g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i)) {
+                g_ej_740b00[2].player = i;
+                g_ej_740b00[2].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -104:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i)) {
+                g_ej_740b00[3].player = i;
+                g_ej_740b00[3].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -105:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i)) {
+                g_ej_740b00[4].player = i;
+                g_ej_740b00[4].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -106:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->Stance_4AD440(i) == 3 && cb(i)) {
+                g_ej_740b00[5].player = i;
+                g_ej_740b00[5].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -107:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (!g_ej_741f70->players[i]->IsActive_48F970() && cb(i)) {
+                g_ej_740b00[6].player = i;
+                g_ej_740b00[6].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -108:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->id != i && !g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i)) {
+                g_ej_740b00[7].player = i;
+                g_ej_740b00[7].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -109:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i)) {
+                g_ej_740b00[8].player = i;
+                g_ej_740b00[8].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -110:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i)) {
+                g_ej_740b00[9].player = i;
+                g_ej_740b00[9].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -111:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->Stance_4AD440(i) == 1 && cb(i)) {
+                g_ej_740b00[10].player = i;
+                g_ej_740b00[10].value = g_ej_741f6c->Get_40E2A0();
+                return 1;
+            }
+        }
+        break;
+    case -201:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->id != i && g_ej_741f68->Stance_4AD440(i) == 0 && !cb(i))
+                return 0;
+        }
+        return 1;
+    case -202:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f70->players[i]->IsActive_48F970() && !cb(i))
+                return 0;
+        }
+        return 1;
+    case -203:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->Stance_4AD440(i) == 3 && !cb(i))
+                return 0;
+        }
+        return 1;
+    case -204:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (!g_ej_741f70->players[i]->IsActive_48F970() && !cb(i))
+                return 0;
+        }
+        return 1;
+    case -205:
+        for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+            if (g_ej_741f68->Stance_4AD440(i) == 1 && !cb(i))
+                return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
 MATCH_FUNC(0x551B90)
 int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
 {
@@ -1808,6 +1948,369 @@ extern float g_ej_ver_741f9c;
 class C_TribeWorld;
 int __cdecl False_409A10();          // COMDAT-folded `return 0` body
 extern "C" bool __cdecl sub_555010(int v); // sim/C_cluster_551480.cpp
+
+// 0x556D50 — refresh the rule engine's game-setup symbols: cache the game
+// settings in 0x741F78..0x741F94, then (unless skip) define each player's
+// my-player-number / my-civ / unique-unit constants and civ flag, and the map
+// size, map type, victory, starting age, difficulty, population cap,
+// resources and lock flags. With useTable the player contexts come from
+// table[] (a guest pointer, -1 = none), otherwise from each active AI player (+0x3F48).
+#include "sim/C_vt62C1E0.hpp"
+extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90, g_741f94;
+#ifdef MATCHED_NATIVE
+#define TBL_556D50(t) ((int*)ADDR(t))
+#else
+#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
+#endif
+MATCH_FUNC(0x556D50)
+void __cdecl sub_556D50(int skip, int useTable, int table)
+{
+    int i;
+    int val;
+    g_741f78 = g_6645c4->Get_5BB140();
+    g_741f7c = g_6645c4->Get_5BB150();
+    g_741f80 = g_6645c4->Get_5BAD70();
+    g_741f84 = g_6645c4->Get_5BAEA0();
+    g_741f88 = g_6645c4->Get_5BB110();
+    g_741f8c = g_6645c4->Get_5BB120();
+    g_741f90 = g_6645c4->Get9AE_421800();
+    g_741f94 = g_6645c4->Get9BE_4219E0();
+    if (!g_741f8c)
+        g_741f8c = 2;
+    if (!g_741f88)
+        g_741f88 = 1;
+    if (skip)
+        return;
+    for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+        EJ_Player552* p = g_ej_741f70->players[i];
+        if (!p)
+            continue;
+        if (useTable) {
+            val = TBL_556D50(table)[i];
+            if (val == -1)
+                continue;
+        } else {
+            if (!p->IsActive_48F970())
+                continue;
+            if (!p->ai_1068)
+                continue;
+            val = *(int*)(p->ai_1068 + 0x3f48);
+        }
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-player-number", (short)p->id);
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-civ", p->b155);
+        int a = 0, b = 0, c = 0, d = 0;
+        switch (p->b155) {
+            case 1:
+                a = 8;
+                b = 360;
+                c = 530;
+                d = -278;
+                break;
+            case 7:
+                a = 40;
+                b = 361;
+                c = 553;
+                d = -282;
+                break;
+            case 13:
+                a = 232;
+                b = 370;
+                c = 534;
+                d = -271;
+                break;
+            case 6:
+                a = 73;
+                b = 362;
+                c = 559;
+                d = -281;
+                break;
+            case 2:
+                a = 281;
+                b = 363;
+                c = 531;
+                d = -273;
+                break;
+            case 3:
+                a = 41;
+                b = 365;
+                c = 555;
+                d = -280;
+                break;
+            case 5:
+                a = 291;
+                b = 366;
+                c = 560;
+                d = -275;
+                break;
+            case 12:
+                a = 11;
+                b = 371;
+                c = 561;
+                d = -276;
+                break;
+            case 8:
+                a = 239;
+                b = 367;
+                c = 558;
+                d = -272;
+                break;
+            case 9:
+                a = 282;
+                b = 368;
+                c = 556;
+                d = -277;
+                break;
+            case 4:
+                a = 25;
+                b = 364;
+                c = 554;
+                d = -274;
+                break;
+            case 10:
+                a = 46;
+                b = 369;
+                c = 557;
+                d = -279;
+                break;
+            case 11:
+                a = 692;
+                b = 398;
+                c = 694;
+                d = -283;
+                break;
+        }
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-unique-unit", a);
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-unique-unit-upgrade", b);
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-elite-unique-unit", c);
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-unique-unit-line", d);
+    }
+    if (g_741f78)
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DEATH-MATCH");
+    if (g_741f7c)
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("REGICIDE");
+    for (i = 1; i < g_ej_741f70->numPlayers; i++) {
+        EJ_Player552* p = g_ej_741f70->players[i];
+        if (!p)
+            continue;
+        if (useTable) {
+            val = TBL_556D50(table)[i];
+            if (val == -1)
+                continue;
+        } else {
+            if (!p->IsActive_48F970())
+                continue;
+            if (!p->ai_1068)
+                continue;
+            val = *(int*)(p->ai_1068 + 0x3f48);
+        }
+        switch (p->b155) {
+        case 0:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "GAIA");
+            break;
+        case 1:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "BRITON-CIV");
+            break;
+        case 7:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "BYZANTINE-CIV");
+            break;
+        case 13:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "CELTIC-CIV");
+            break;
+        case 6:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "CHINESE-CIV");
+            break;
+        case 2:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "FRANKISH-CIV");
+            break;
+        case 3:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "GOTHIC-CIV");
+            break;
+        case 5:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "JAPANESE-CIV");
+            break;
+        case 12:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "MONGOL-CIV");
+            break;
+        case 8:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "PERSIAN-CIV");
+            break;
+        case 9:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "SARACEN-CIV");
+            break;
+        case 4:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "TEUTONIC-CIV");
+            break;
+        case 10:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "TURKISH-CIV");
+            break;
+        case 11:
+            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "VIKING-CIV");
+            break;
+        }
+    }
+    switch (g_741f80) {
+    case 0:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TINY-MAP");
+        break;
+    case 1:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("SMALL-MAP");
+        break;
+    case 2:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MEDIUM-MAP");
+        break;
+    case 3:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("NORMAL-MAP");
+        break;
+    case 4:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("LARGE-MAP");
+        break;
+    case 5:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("GIANT-MAP");
+        break;
+    }
+    switch (g_741f84) {
+    case 9:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("ARABIA-MAP");
+        break;
+    case 10:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("ARCHIPELAGO-MAP");
+        break;
+    case 11:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("BALTIC-MAP");
+        break;
+    case 12:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("BLACK-FOREST-MAP");
+        break;
+    case 13:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("COASTAL-MAP");
+        break;
+    case 14:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("CONTINENTAL-MAP");
+        break;
+    case 15:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("CRATER-LAKE-MAP");
+        break;
+    case 16:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("FORTRESS-MAP");
+        break;
+    case 17:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("GOLD-RUSH-MAP");
+        break;
+    case 18:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("HIGHLAND-MAP");
+        break;
+    case 19:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("ISLANDS-MAP");
+        break;
+    case 20:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MEDITERRANEAN-MAP");
+        break;
+    case 21:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MIGRATION-MAP");
+        break;
+    case 22:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("RIVERS-MAP");
+        break;
+    case 23:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TEAM-ISLANDS-MAP");
+        break;
+    default:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("SCENARIO-MAP");
+        break;
+    }
+    switch (g_ej_741f70->f200) {
+    case 0:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-STANDARD");
+        break;
+    case 1:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-CONQUEST");
+        break;
+    case 2:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-TIME-LIMIT");
+        break;
+    case 3:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-SCORE");
+        break;
+    case 4:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-CUSTOM");
+        break;
+    }
+    switch (g_741f8c) {
+    case 2:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DARK-AGE-START");
+        break;
+    case 3:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("FEUDAL-AGE-START");
+        break;
+    case 4:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("CASTLE-AGE-START");
+        break;
+    case 5:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("IMPERIAL-AGE-START");
+        break;
+    case 6:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POST-IMPERIAL-AGE-START");
+        break;
+    }
+    switch (g_741f94) {
+    case 4:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-EASIEST");
+        break;
+    case 3:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-EASY");
+        break;
+    case 2:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-MODERATE");
+        break;
+    case 1:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-HARD");
+        break;
+    case 0:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-HARDEST");
+        break;
+    }
+    switch (g_6645c4->Get_5BB160()) {
+    case 25:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-25");
+        break;
+    case 50:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-50");
+        break;
+    case 75:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-75");
+        break;
+    case 100:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-100");
+        break;
+    case 125:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-125");
+        break;
+    case 150:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-150");
+        break;
+    case 175:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-175");
+        break;
+    case 200:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-200");
+        break;
+    }
+    switch (g_741f88) {
+    case 3:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("HIGH-RESOURCES-START");
+        break;
+    case 2:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MEDIUM-RESOURCES-START");
+        break;
+    case 1:
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("LOW-RESOURCES-START");
+        break;
+    }
+    if (g_6645c4->GetC9_421D50())
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("GAME-SPEED-LOCKED");
+    if (g_6645c4->GetCA_421D60())
+        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TEAMS-LOCKED");
+}
 MATCH_FUNC(0x5575D0)
 void __cdecl Vocab_5575D0(C_TribeWorld* w, C_cluster_40F0C0* s)
 {

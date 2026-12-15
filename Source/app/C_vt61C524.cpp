@@ -1291,12 +1291,9 @@ void C_vt61C524::M_402960(int a1)
     this->Hook_409AD0(a1);
 }
 
-// Register-only diff: the last two SetState_4015F0(0xd)/SetState_4015F0(6) blocks load the
-// vtable into eax/edx swapped vs the original (tried 5 if/else/goto shapes).
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Sweep 2: permute --loose --types stays at 17; ternary/goto/nested/else-if
-// tail shapes keep the swap (goto `six` tail-merges with the early 0xd blocks).
-WIP_FUNC(0x401500)
+// The final state choice is a nested `if (r == 0) { out == 1 ? 6 : 0xd; return; } 6`:
+// its codegen order gives the original's eax/edx vtable loads.
+MATCH_FUNC(0x401500)
 void C_vt61C524::M_401500(char a1)
 {
     int out;
@@ -1324,10 +1321,15 @@ void C_vt61C524::M_401500(char a1)
             return;
         }
     }
-    if (r != 0 || out == 1)
-        SetState_4015F0(6);
-    else
-        SetState_4015F0(0xd);
+    if (r == 0)
+    {
+        if (out == 1)
+            SetState_4015F0(6);
+        else
+            SetState_4015F0(0xd);
+        return;
+    }
+    SetState_4015F0(6);
 }
 
 #ifndef MATCHED_NATIVE

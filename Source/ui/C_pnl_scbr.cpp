@@ -140,6 +140,177 @@ int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
     return 0;
 }
 
+// 0x4B8FA0 — mouse move: on a pressed arrow/page part (+0x148 1,2,4,5)
+// re-arm the auto-repeat when the pointer is back over it (first step at
+// once) or drop it when it left; on the thumb (3) drag it along the
+// orientation axis, clamped to its track, map it to a position (0x4B93B0
+// case 4) and keep the grab point; record the pointer while pressed.
+#include "ui/C_pnl_pic.hpp"   // 0x4B8A80 (thumb placement, filed under C_pnl_pic)
+// WIP: x/y register swap only: the original keeps x in ebp and y in ebx (ours
+// the reverse; ralog: y's tie 333 > x's 332 at equal prio -21, so y is coloured
+// first and takes ebp). The original also has a dead `if (d > 0) mov ecx,[+0x13C]`
+// (resp. +0x12C) before the thumb tests; a plain C form is optimised away, so the
+// volatile read stands in for it (natural form: 111 diff lines, this: 47).
+// Tried: condition order/nesting, ternary/unused locals, end-store order,
+// if (orientation != 1) arm order, compare spelling, permute.py (10 rounds).
+WIP_FUNC(0x4B8FA0)
+int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
+{
+    switch (field_148)
+    {
+    case 1:
+        if (M_4A1D50(x, y, obj_168))
+        {
+            if (!field_14c)
+            {
+                field_14c = 1;
+                field_158 = 2;
+                field_15c = g_61C3C8();
+                M_4B93B0(0, 0);
+                slot_08(1);
+            }
+        }
+        else if (field_14c)
+        {
+            field_14c = 0;
+            field_158 = 0;
+            slot_08(1);
+        }
+        break;
+    case 2:
+        if (M_4A1D50(x, y, obj_178))
+        {
+            if (!field_14c)
+            {
+                field_14c = 1;
+                field_158 = 2;
+                field_15c = g_61C3C8();
+                M_4B93B0(1, 0);
+                slot_08(1);
+            }
+        }
+        else if (field_14c)
+        {
+            field_14c = 0;
+            field_158 = 0;
+            slot_08(1);
+        }
+        break;
+    case 4:
+        if (M_4A1D50(x, y, obj_198))
+        {
+            if (!field_14c)
+            {
+                field_14c = 1;
+                field_158 = 2;
+                field_15c = g_61C3C8();
+                M_4B93B0(2, 0);
+                slot_08(1);
+            }
+        }
+        else if (field_14c)
+        {
+            field_14c = 0;
+            field_158 = 0;
+            slot_08(1);
+        }
+        break;
+    case 5:
+        if (M_4A1D50(x, y, obj_1a8))
+        {
+            if (!field_14c)
+            {
+                field_14c = 1;
+                field_158 = 2;
+                field_15c = g_61C3C8();
+                M_4B93B0(3, 0);
+                slot_08(1);
+            }
+        }
+        else if (field_14c)
+        {
+            field_14c = 0;
+            field_158 = 0;
+            slot_08(1);
+        }
+        break;
+    case 3:
+        if (field_1b8 == 1)
+        {
+            int d = x - field_150;
+            if (d > 0)
+                *(volatile int*)&field_13c;   // the original's dead load (see WIP note)
+            if (field_138 == field_13c && d > 0 && x < field_144 + field_138)
+                break;
+            if (field_138 == field_140 && d < 0 && x >= field_144 + field_138)
+                break;
+            if (d == 0)
+                break;
+            field_138 = d + field_138;
+            if (field_138 < field_13c)
+                field_138 = field_13c;
+            else if (field_138 > field_140)
+                field_138 = field_140;
+            ((C_pnl_pic*)this)->M_4B8A80();
+            slot_08(1);
+            int v;
+            if (field_13c == field_140)
+                v = 0;
+            else
+            {
+                v = (field_138 - field_13c) * field_fc / (field_140 - field_13c);
+                if (v < 0)
+                    v = 0;
+                else if (v > field_fc - 1)
+                    v = field_fc - 1;
+            }
+            int before = field_138;
+            M_4B93B0(4, v);
+            x += field_138 - before;
+        }
+        else
+        {
+            int d = y - field_154;
+            if (d > 0)
+                *(volatile int*)&field_12c;
+            if (field_128 == field_12c && d > 0 && y < field_134 + field_128)
+                break;
+            if (field_128 == field_130 && d < 0 && y >= field_134 + field_128)
+                break;
+            if (d == 0)
+                break;
+            field_128 = d + field_128;
+            if (field_128 < field_12c)
+                field_128 = field_12c;
+            else if (field_128 > field_130)
+                field_128 = field_130;
+            ((C_pnl_pic*)this)->M_4B8A80();
+            slot_08(1);
+            int v;
+            if (field_12c == field_130)
+                v = 0;
+            else
+            {
+                v = (field_128 - field_12c) * field_fc / (field_130 - field_12c);
+                if (v < 0)
+                    v = 0;
+                else if (v > field_fc - 1)
+                    v = field_fc - 1;
+            }
+            int before = field_128;
+            M_4B93B0(4, v);
+            y += field_128 - before;
+        }
+        break;
+    }
+    if (field_148)
+    {
+        field_150 = x;
+        field_154 = y;
+    }
+    return 0;
+}
+
 // 0x4B8CC0 — slot +0x4C scrollbar tick dispatcher. Read the +0x158 mode:
 // mode 1 jumps to the one-shot handler at the end; any other mode but 2
 // returns 0. In mode 2, bail when +0x14C is clear, then compare the tick delta

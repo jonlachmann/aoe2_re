@@ -23,9 +23,11 @@ class C_vt6236D0 : public C_cluster_4BF6B0 {
 public:
     int f38;                      // +0x38 start
     int f3c;                      // +0x3C range end
-    char pad_40[0x4c - 0x40];
+    int f40;                      // +0x40 walk length min
+    int f44;                      // +0x44 walk length max
+    int f48;                      // +0x48 turn chance (percent)
     int f4c;                      // +0x4C source-merge argument
-    char pad_50[0x54 - 0x50];
+    int f50;                      // +0x50 walk clear radius
     Src4C0380 src_54[99];         // +0x54 .. +0x4F8 (99 0xC-byte triples)
     int count_4f8;                // +0x4F8 source-triple count
     GridNode4BF6B0 head_4fc;      // +0x4FC grid list head

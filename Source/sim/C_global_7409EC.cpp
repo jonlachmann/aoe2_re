@@ -1139,6 +1139,144 @@ done:
 #endif
 }
 
+// 0x54F640 — register the AI rule-script actions with the script parser
+// (cdecl, from C_TribeWorld 0x5C85D0): remember the world and parser, create
+// the shared AI log (0x10D4 bytes, 0x410850) once and start it, then add each
+// action (0x40ED40: name, argc, handler); entries newer than script version
+// 0.03..0.22 are gated on the loaded version at 0x741F9C.
+#include "app/C_cluster_40F0C0.hpp"
+class C_TribeWorld;
+class T40E8D0;
+class T54F640Log {
+public:
+    T54F640Log();                              // 0x410850
+    void Open_440D40(char* name, int a2);      // 0x440D40
+    void M_440B40(int on);                     // 0x440B40
+    void M_440B80(int on);                     // 0x440B80
+    char pad[0x10d4];
+};
+#define LOG_54F640 (*(T54F640Log**)&g_7409DC)   // g_7409DC is declared char*
+extern float g_ej_ver_741f9c;
+void Zero_54DDE0(int unused, int index);
+int __cdecl sub_54E490(int a1, int a2);
+int __cdecl sub_54E660(int a1, int a2);
+int __cdecl sub_54E830(int a1, int a2);
+void __cdecl Nop_4378C0();                     // COMDAT-folded empty body
+MATCH_FUNC(0x54F640)
+void __cdecl sub_54F640(C_TribeWorld* w, T40E8D0* parser)
+{
+    g_7409F4 = (char*)w;
+    g_7409F0 = (char*)parser;
+    if (!LOG_54F640)
+        LOG_54F640 = new T54F640Log;
+    LOG_54F640->Open_440D40("AILog", 1);
+    LOG_54F640->M_440B40(1);
+    LOG_54F640->M_440B80(1);
+    sub_4108A0(g_7409DC, "AILog LOGGING STARTED --------------------------------------------");
+    C_cluster_40F0C0* s = (C_cluster_40F0C0*)parser;
+    s->AddAction_40ED40("acknowledge-event", 2, (int)Zero_54DDE0);
+    if (g_ej_ver_741f9c >= 0.08f) {
+        s->AddAction_40ED40("acknowledge-taunt", 2, (int)sub_54DE00);
+    }
+    if (g_ej_ver_741f9c >= 0.06f) {
+        s->AddAction_40ED40("attack-now", 0, (int)sub_54DF30);
+    }
+    s->AddAction_40ED40("build", 1, (int)sub_54DF40);
+    if (g_ej_ver_741f9c >= 0.07f) {
+        s->AddAction_40ED40("build-forward", 1, (int)sub_54E010);
+    }
+    s->AddAction_40ED40("build-gate", 1, (int)sub_54E0E0);
+    s->AddAction_40ED40("build-wall", 2, (int)sub_54E190);
+    s->AddAction_40ED40("buy-commodity", 1, (int)sub_54E260);
+    if (g_ej_ver_741f9c >= 0.18f) {
+        s->AddAction_40ED40("cc-add-resource", 2, (int)sub_54E280);
+    }
+    s->AddAction_40ED40("chat-local", 1, (int)sub_54E2B0);
+    if (g_ej_ver_741f9c >= 0.03f) {
+        s->AddAction_40ED40("chat-local-using-id", 1, (int)sub_54E2E0);
+        if (g_ej_ver_741f9c >= 0.03f) {
+            s->AddAction_40ED40("chat-local-using-range", 2, (int)sub_54E320);
+        }
+    }
+    s->AddAction_40ED40("chat-local-to-self", 1, (int)sub_54E370);
+    s->AddAction_40ED40("chat-to-all", 1, (int)sub_54E3C0);
+    if (g_ej_ver_741f9c >= 0.03f) {
+        s->AddAction_40ED40("chat-to-all-using-id", 1, (int)sub_54E420);
+        if (g_ej_ver_741f9c >= 0.03f) {
+            s->AddAction_40ED40("chat-to-all-using-range", 2, (int)sub_54E490);
+        }
+    }
+    s->AddAction_40ED40("chat-to-allies", 1, (int)sub_54E4B0);
+    if (g_ej_ver_741f9c >= 0.03f) {
+        s->AddAction_40ED40("chat-to-allies-using-id", 1, (int)sub_54E580);
+        if (g_ej_ver_741f9c >= 0.03f) {
+            s->AddAction_40ED40("chat-to-allies-using-range", 2, (int)sub_54E660);
+        }
+    }
+    s->AddAction_40ED40("chat-to-enemies", 1, (int)sub_54E680);
+    if (g_ej_ver_741f9c >= 0.03f) {
+        s->AddAction_40ED40("chat-to-enemies-using-id", 1, (int)sub_54E750);
+        if (g_ej_ver_741f9c >= 0.03f) {
+            s->AddAction_40ED40("chat-to-enemies-using-range", 2, (int)sub_54E830);
+        }
+    }
+    s->AddAction_40ED40("chat-to-player", 2, (int)sub_54E850);
+    if (g_ej_ver_741f9c >= 0.03f) {
+        s->AddAction_40ED40("chat-to-player-using-id", 2, (int)sub_54E9D0);
+        if (g_ej_ver_741f9c >= 0.03f) {
+            s->AddAction_40ED40("chat-to-player-using-range", 3, (int)sub_54EB60);
+        }
+    }
+    s->AddAction_40ED40("chat-trace", 1, (int)sub_54EB80);
+    s->AddAction_40ED40("clear-tribute-memory", 2, (int)sub_54EBD0);
+    s->AddAction_40ED40("delete-building", 1, (int)sub_54ED50);
+    s->AddAction_40ED40("delete-unit", 1, (int)sub_54EE00);
+    s->AddAction_40ED40("disable-rule", 1, (int)sub_54EF20);
+    s->AddAction_40ED40("disable-self", 0, (int)sub_54EF40);
+    s->AddAction_40ED40("disable-timer", 1, (int)sub_54EF50);
+    s->AddAction_40ED40("do-nothing", 0, (int)Nop_4378C0);
+    s->AddAction_40ED40("enable-rule", 1, (int)sub_54EF70);
+    s->AddAction_40ED40("enable-timer", 2, (int)sub_54EF90);
+    if (g_ej_ver_741f9c >= 0.22f) {
+        s->AddAction_40ED40("enable-wall-placement", 1, (int)sub_54EFC0);
+    }
+    s->AddAction_40ED40("generate-random-number", 1, (int)sub_54EFE0);
+    s->AddAction_40ED40("log", 1, (int)sub_54F000);
+    s->AddAction_40ED40("log-trace", 1, (int)sub_54F030);
+    s->AddAction_40ED40("release-escrow", 1, (int)sub_54F050);
+    s->AddAction_40ED40("research", 1, (int)sub_54F070);
+    s->AddAction_40ED40("resign", 0, (int)sub_54F0D0);
+    s->AddAction_40ED40("sell-commodity", 1, (int)sub_54F100);
+    if (g_ej_ver_741f9c >= 0.2f) {
+        s->AddAction_40ED40("set-author-name", 1, (int)Nop_4378C0);
+        if (g_ej_ver_741f9c >= 0.2f) {
+            s->AddAction_40ED40("set-author-email", 1, (int)Nop_4378C0);
+            if (g_ej_ver_741f9c >= 0.2f) {
+                s->AddAction_40ED40("set-author-version", 1, (int)Nop_4378C0);
+            }
+        }
+    }
+    s->AddAction_40ED40("set-difficulty-parameter", 2, (int)sub_54F120);
+    s->AddAction_40ED40("set-doctrine", 1, (int)sub_54F160);
+    s->AddAction_40ED40("set-escrow-percentage", 2, (int)sub_54F180);
+    s->AddAction_40ED40("set-goal", 2, (int)sub_54F1A0);
+    if (g_ej_ver_741f9c >= 0.09f) {
+        s->AddAction_40ED40("set-shared-goal", 2, (int)Set_54F1C0);
+    }
+    s->AddAction_40ED40("set-signal", 1, (int)Set_54F1E0);
+    s->AddAction_40ED40("set-stance", 2, (int)sub_54F200);
+    s->AddAction_40ED40("set-strategic-number", 2, (int)sub_54F320);
+    if (g_ej_ver_741f9c >= 0.04f) {
+        s->AddAction_40ED40("spy", 0, (int)sub_54F380);
+    }
+    s->AddAction_40ED40("taunt", 1, (int)sub_54F3B0);
+    if (g_ej_ver_741f9c >= 0.03f) {
+        s->AddAction_40ED40("taunt-using-range", 2, (int)sub_54F3F0);
+    }
+    s->AddAction_40ED40("train", 1, (int)sub_54F430);
+    s->AddAction_40ED40("tribute-to-player", 3, (int)sub_54F4D0);
+}
+
 // 0x54FCF0 — bind the AI rule globals to AI player ai (+0x1068 = its AI).
 MATCH_FUNC(0x54FCF0)
 void __cdecl sub_54FCF0(char* ai)

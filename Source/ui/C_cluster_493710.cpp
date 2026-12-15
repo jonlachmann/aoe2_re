@@ -20,15 +20,21 @@ extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
 // (frame 0x14) and only bdy/bdx/na on the x87 stack, ours enregisters
 // oy/ox/ady (frame 0xc) and evaluates na after the den test.
 // Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W3-H: `volatile` on adx and oy (stand-in for whatever kept them in memory)
+// puts adx/ady/oy/ox in memory, na before the den test, frame 0x14: 91 -> 25
+// diff lines. Left: the volatile oy load is a scheduling barrier, so the
+// `[esp+0x10] = 0` (fild hi dword) and den `and 0x7fffffff` sink below it
+// (orig: at entry / before `fstp ox`). (void)&x, reference helpers, all-inline
+// expressions and a bits local don't keep the vars in memory; permute: no gain.
 WIP_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
     float bdy = b->b.y - b->a.y;
-    float adx = a->b.x - a->a.x;
+    volatile float adx = a->b.x - a->a.x;
     float ady = a->b.y - a->a.y;
     float bdx = b->b.x - b->a.x;
     float den = adx * bdy - bdx * ady;
-    float oy = a->a.y - b->a.y;
+    volatile float oy = a->a.y - b->a.y;
     float ox = a->a.x - b->a.x;
     float na = oy * bdx - ox * bdy;
     if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f)
@@ -261,6 +267,12 @@ static inline float Angle_492F80(float dy, float dx)
 // lines. Root: VC6 enregisters g_66e804 in ebp across the dedup loop and
 // spills the count; orig keeps the count in ebp and reloads the global after
 // each int store. A fresh count local instead of reusing n changes nothing.
+// W3-H: the two dedup appends through a volatile view of g_66e804 (GV_492F80)
+// stop the global's register range: count in ebp like the orig, 292 -> 259.
+// Left: orig frame 0x28 (ours 0x24; ours re-spills n to its param home after
+// the loop), the start scan re-runs `fld r->y; fcomp start.y` for `>` (ours
+// reuses the flags), and the later loops' scheduling.
+#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
@@ -288,8 +300,8 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
             }
         }
         if (i == count) {
-            g_66e804[n].x = q->x;
-            g_66e804[n].y = q->y;
+            GV_492F80[n].x = q->x;
+            GV_492F80[n].y = q->y;
             n++;
         }
     }

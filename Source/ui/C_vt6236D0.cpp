@@ -23,7 +23,13 @@ public:
     C_vt623804* Init_4C25B0(int a1, int a2, int a3);
     void M_4C2900();
     char Gen_4C2610();
-    void Place_4C2B50(S4C2610Rec r);
+    char Place_4C2B50(S4C2610Rec r);
+    float M_4C2A00(int t, int x, int y);   // 0x4C2A00 (thiscall at this site)
+};
+class RmMap_4C2790 {
+public:
+    unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius,
+        unsigned char need, unsigned char minElev);
 };
 
 extern int __cdecl sub_5FCA45();   // rand
@@ -166,6 +172,103 @@ void C_vt6236D0::M_4C0380()
 
 // 0x4C09F0 — clear and unlink the occupied cells inside the square around
 // (a1,a2) with radius a3, on the 3x3-band coordinate scale: lower bounds clamp
+// 0x4C0630 — one random walk: pop occupied start cells off the +0x4FC list,
+// then step up to a random length in [+0x40,+0x44) along a turning direction
+// (4C0910 tries dir, dir+1, dir-1 and, on the first step only, dir-2),
+// collecting cells in a local list; finally draw each segment through the
+// +0x0C map's slots 0x10/0x20 and clear the cells around it (4C09F0).
+class T4C0630Map {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void Line_10(int x0, int y0, int x1, int y1, int a5, int a6);
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void Line_20(int x0, int y0, int x1, int y1, int a5, int a6);
+};
+MATCH_FUNC(0x4C0630)
+void C_vt6236D0::M_4C0630()
+{
+    int lo = f40;
+    int x = 0;
+    int y = 0;
+    int px = -1;
+    int py = -1;
+    int len = sub_5FCA45() * (f44 - lo) / 32767 + lo;
+    char first = 1;
+    if (head_4fc.next == 0 || len < 3)
+        return;
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+    int c;
+    GridNode4BF6B0* head = &head_4fc;
+    while (1)
+    {
+        Pop_4BF790(head, &x, &y, &c);
+        if (((unsigned char**)pool_2c)[y][x] != 0)
+            break;
+        if (head_4fc.next == 0)
+            return;
+    }
+    int terr = ((unsigned char**)pool_2c)[y][x];
+    Push_4BF700(&node, x, y, 0, 0);
+    ((unsigned char**)pool_2c)[y][x] = 0;
+    int dir = sub_5FCA45() * 4 / 32767;
+    for (int i = 0; i < len; i++)
+    {
+        char stuck = 0;
+        int r = sub_5FCA45() * 100 / 32767;
+        if (r < f48 >> 1)
+        {
+            if (dir <= 0)
+                dir = 3;
+            else
+                dir--;
+        }
+        else if (r < f48)
+        {
+            if (dir >= 3)
+                dir = 0;
+            else
+                dir++;
+        }
+        if (!M_4C0910(dir, &x, &y, terr))
+            if (!M_4C0910(dir + 1, &x, &y, terr))
+                if (!M_4C0910(dir - 1, &x, &y, terr))
+                {
+                    if (first)
+                    {
+                        if (!M_4C0910(dir - 2, &x, &y, terr))
+                            stuck = 1;
+                    }
+                    else
+                        stuck = 1;
+                }
+        first = 0;
+        if (stuck)
+            break;
+        Push_4BF700(&node, x, y, 0, 0);
+        ((unsigned char**)pool_2c)[y][x] = 0;
+    }
+    while (node.next != 0)
+    {
+        Pop_4BF790(&node, &x, &y, &c);
+        if (px == -1)
+        {
+            px = x;
+            py = y;
+        }
+        ((T4C0630Map*)map)->Line_10(px * 3 + 1, py * 3 + 1, x * 3 + 1, y * 3 + 1, 1, 0x10);
+        ((T4C0630Map*)map)->Line_20(px * 3 + 1, py * 3 + 1, x * 3 + 1, y * 3 + 1, 0, 0);
+        px = x;
+        py = y;
+        M_4C09F0(x, y, f50);
+    }
+}
+
 // to 0, upper bounds to width/3-1 and height/3-1, then walk the bands row by
 // row (countdown) and clear/unlink each occupied cell inside.
 // WIP (240 vs 235): logic and call sequence exact; only allocation/slots differ.
@@ -374,3 +477,107 @@ void C_vt623804::M_4C2900()
     }
 }
 #pragma function(memset)
+
+// 0x4C2B50 — raise one hill record: r.v[2] (<= 999) seeds from the cells
+// matching terrain v[5] / elevation v[4] (4C2A20) that pass 4C26C0, each
+// marked with height v[1] and given its own node list; then grow every seed
+// list round-robin (keys rand%100 + 4C2A00 score) until v[0] tiles are raised.
+// WIP (1248 vs 1245, 42 lines): control flow/calls exact. Left: stack slots
+// (orig hm1 [esp+0x2c], c [0x30], wm1 [0x34]; ours wm1/hm1/c), the grow loop
+// entry puts `lea ebx,nodes` before its jle, and the cell setup keeps y*4 in
+// edi / cell in ebp (ours swapped, x loaded earlier). Tried declaration
+// orders, index vs pointer list loop, row+x cell form; permute 6x60 flat.
+WIP_FUNC(0x4C2B50)
+char C_vt623804::Place_4C2B50(S4C2610Rec r)
+{
+    GridNode4BF6B0 nodes[1000];
+    GridNode4BF6B0 head;
+    int x, y, c;
+    int placed = 0;
+    int wm1 = width - 1;
+    int hm1 = height - 1;
+    if (r.v[2] > 999)
+        r.v[2] = 999;
+    for (int k = 0; k < r.v[2]; k++)
+        Set_4BF6B0((int*)&nodes[k]);
+    Set_4BF6B0((int*)&head);
+    M_4C2A20(&head, (unsigned char)r.v[5], (unsigned char)r.v[4]);
+    int radius = (int)sqrt((float)r.v[0] / r.v[2]) / 2;
+    if (radius < 2)
+        radius = 2;
+    for (int i = 0; i < r.v[2];)
+    {
+        if (!Pop_4BF790(&head, &x, &y, &c))
+            break;
+        if (((unsigned char**)pool_2c)[y][x] == 0
+            && M_4C26C0(x, y, (unsigned char)r.v[5], (unsigned char)r.v[4], r.v[3]))
+        {
+            M_4C2AD0(x, y, radius);
+            tiles[y][x].elevation = (unsigned char)r.v[1];
+            if (x > 0)
+                Push_4BF700(&nodes[i], x - 1, y, 0, 0);
+            if (y > 0)
+                Push_4BF700(&nodes[i], x, y - 1, 0, 0);
+            if (x < width - 1)
+                Push_4BF700(&nodes[i], x + 1, y, 0, 0);
+            if (y < height - 1)
+                Push_4BF700(&nodes[i], x, y + 1, 0, 0);
+            placed++;
+            i++;
+        }
+    }
+    char done;
+    do
+    {
+        done = 1;
+        GridNode4BF6B0* list = nodes;
+        for (int k = r.v[2]; k > 0; k--, list++)
+        {
+            if (placed >= r.v[0])
+                continue;
+            if (!Pop_4BF790(list, &x, &y, &c))
+                continue;
+            done = 0;
+            int yy = y;
+            unsigned char* cell = &((unsigned char**)pool_2c)[yy][x];
+            if (*cell <= sub_5FCA45() * 100 / 32767)
+            {
+                MapTile4BF6B0* t = &tiles[yy][x];
+                int t2 = ((RmMap_4C2790*)this)->Check_4C2790((unsigned char)r.v[1], x, y,
+                    r.v[3], (unsigned char)r.v[5], (unsigned char)r.v[4]);
+                if (t->elevation == r.v[4] && t2 > 0)
+                {
+                    float f = M_4C2A00(t2, x, y);
+                    t->elevation = (unsigned char)r.v[1];
+                    int rr;
+                    if (x > 0 && t[-1].elevation == r.v[4])
+                    {
+                        rr = sub_5FCA45() * 100 / 32767;
+                        Push_4BF700_alias(list, x - 1, y, 0, (float)rr + f);
+                    }
+                    if (x < wm1 && t[1].elevation == r.v[4])
+                    {
+                        rr = sub_5FCA45() * 100 / 32767;
+                        Push_4BF700_alias(list, x + 1, y, 0, (float)rr + f);
+                    }
+                    if (y > 0 && (t - width)->elevation == r.v[4])
+                    {
+                        rr = sub_5FCA45() * 100 / 32767;
+                        Push_4BF700_alias(list, x, y - 1, 0, (float)rr + f);
+                    }
+                    if (y < hm1 && t[width].elevation == r.v[4])
+                    {
+                        rr = sub_5FCA45() * 100 / 32767;
+                        Push_4BF700_alias(list, x, y + 1, 0, (float)rr + f);
+                    }
+                    placed++;
+                }
+            }
+            else
+                *cell = 0x65;
+        }
+    } while (!done);
+    for (int m = 0; m < r.v[2]; m++)
+        M_4BF6E0(&nodes[m]);
+    return 1;
+}

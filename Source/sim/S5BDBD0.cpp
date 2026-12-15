@@ -55,6 +55,201 @@ void S5BDBD0::Save_5BD600(int fd)
 
 #endif
 
+// 0x5BD640 — evaluate the condition at game time `time`: 2 when it is not
+// valid (0x5BDC20) or of an unknown type, else 1 when it holds, 0 when not.
+// Types: 1 object in area, 2 two objects close, 3/4/5 object counts (at least /
+// at most / in area), 6 object destroyed, 7 owned by the player, 8 attribute
+// reached, 9/17 research state 3/2, 10 timer, 11 object selected, 12 AI
+// signal, 13 player defeated, 14 object garrisoned in / of type, 15/16 unit
+// visible / not, 18 garrison count, 19 difficulty.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+class T5BD640Type { public: char pad_00[0x10]; short id_10; char pad_12[0x34 - 0x12]; float radius_34; };
+class T5BD640Obj {
+public:
+    char pad_00[0x4];
+    int id_4;                                 // +0x04
+    T5BD640Type* type_8;                      // +0x08
+    void* owner_c;                            // +0x0C
+    char pad_10[0x24 - 0x10];
+    struct T5BD640Garr { int pad_0; int count_4; }* garr_24;  // +0x24
+    char pad_28[0x38 - 0x28];
+    float x_38;                               // +0x38
+    float y_3c;                               // +0x3C
+};
+class T5BD640ObjV {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53();
+    virtual T5BD640Obj* Container_d8();       // +0xD8
+};
+class T5BD640Obst { public: int M_49AC80(int player, int type, int mode, int x0, int y0, int x1, int y1, int a8, int a9); };
+class T5BD640Tech { public: short M_5903AB(short id); };
+class T5BD640Player {
+public:
+    char pad_00[0x78];
+    T5BD640Obst* list_78;                     // +0x78
+    T5BD640Obst* list_7c;                     // +0x7C
+    char pad_80[0xa2 - 0x80];
+    unsigned char state_a2;                   // +0xA2
+    char pad_a3[0xa8 - 0xa3];
+    float* attrs_a8;                          // +0xA8
+    char pad_ac[0x102c - 0xac];
+    T5BD640Tech* tech_102c;                   // +0x102C
+};
+class T5BD640Sel { public: int M_4ADC60(T5BD640Obj* o); };
+class T5BD640View { public: char M_5DB240(int id, int a2); };
+class T5BD640App {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10();
+    virtual T5BD640View* View_2c();           // +0x2C
+    int Get9AA_4217C0();
+    int Get9BE_4219E0();
+    T5BD640Sel* M_41F840();
+};
+extern "C" int __cdecl sub_55A0C0(int id);
+#define APP_5BD640 ((T5BD640App*)g_6645c4)
+MATCH_FUNC(0x5BD640)
+unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
+{
+    unsigned char r = 0;
+    C_vt61CE24* obj1;
+    C_vt61CE24* obj2;
+    T5E5CF0Player* player;
+    if (!Valid_5BDC20(world, &obj1, &obj2, &player))
+        goto invalid;
+    switch (field_4) {
+    case 1: {
+        int x = (int)((T5BD640Obj*)obj1)->x_38;
+        int y = (int)((T5BD640Obj*)obj1)->y_3c;
+        if (x >= field_0c[9] && y >= field_0c[10] && x <= field_0c[11] && y <= field_0c[12])
+            r = 1;
+        break;
+    }
+    case 2: {
+        int dx = (int)(((T5BD640Obj*)obj1)->x_38 - ((T5BD640Obj*)obj2)->x_38);
+        int dy = (int)(((T5BD640Obj*)obj1)->y_3c - ((T5BD640Obj*)obj2)->y_3c);
+        int d = (int)(((T5BD640Obj*)obj1)->type_8->radius_34 + ((T5BD640Obj*)obj2)->type_8->radius_34) + 2;
+        if (dx >= -d && dy >= -d && dx <= d && dy <= d)
+            r = 1;
+        break;
+    }
+    case 3: {
+        int n = ((T5BD640Player*)player)->list_78->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        n += ((T5BD640Player*)player)->list_7c->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        if (n >= field_0c[0])
+            r = 1;
+        break;
+    }
+    case 4: {
+        int n = ((T5BD640Player*)player)->list_78->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        n += ((T5BD640Player*)player)->list_7c->M_49AC80(field_0c[4], field_0c[13], 2, -1, -1, -1, -1, field_0c[14], 0);
+        if (n <= field_0c[0])
+            r = 1;
+        break;
+    }
+    case 5: {
+        int n = ((T5BD640Player*)player)->list_78->M_49AC80(field_0c[4], field_0c[13], 2, field_0c[9], field_0c[10],
+                                      field_0c[11], field_0c[12], field_0c[14], 0);
+        n += ((T5BD640Player*)player)->list_7c->M_49AC80(field_0c[4], field_0c[13], 2, field_0c[9], field_0c[10],
+                                   field_0c[11], field_0c[12], field_0c[14], 0);
+        if (n >= field_0c[0])
+            r = 1;
+        break;
+    }
+    case 6:
+        if (!((T5BD640Obj*)obj1))
+            r = 1;
+        break;
+    case 7:
+        if (((T5BD640Obj*)obj1)->owner_c == ((T5BD640Player*)player))
+            r = 1;
+        break;
+    case 8:
+        if (field_0c[0] <= ((T5BD640Player*)player)->attrs_a8[field_0c[1]])
+            r = 1;
+        break;
+    case 9:
+        if (((T5BD640Player*)player)->tech_102c->M_5903AB((short)field_0c[6]) == 3)
+            r = 1;
+        break;
+    case 10:
+        if (time >= field_0c[7])
+            r = 1;
+        break;
+    case 11:
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->M_41F840()->M_4ADC60(((T5BD640Obj*)obj1)))
+            r = 1;
+        break;
+    case 12:
+        if (!APP_5BD640->Get9AA_4217C0() && sub_55A0C0(field_0c[15]))
+            r = 1;
+        break;
+    case 13:
+        if (((T5BD640Player*)player)->state_a2 == 2)
+            r = 1;
+        break;
+    case 14: {
+        T5BD640Obj* c = ((T5BD640ObjV*)obj1)->Container_d8();
+        if (c) {
+            if (((T5BD640Obj*)obj2) && ((T5BD640Obj*)obj2) == c)
+                r = 1;
+            else if (field_0c[4] >= 0 && c->type_8->id_10 == field_0c[4])
+                r = 1;
+            else if (field_0c[13] >= 0 && c->type_8->id_10 == field_0c[13])
+                r = 1;
+            else if (field_0c[14] >= 0 && c->type_8->id_10 == field_0c[14])
+                r = 1;
+            else
+                r = 1;
+        }
+        break;
+    }
+    case 15:
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && ((T5BD640Obj*)obj1)
+            && APP_5BD640->View_2c()->M_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
+            r = 1;
+        break;
+    case 16:
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && ((T5BD640Obj*)obj1)
+            && !APP_5BD640->View_2c()->M_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
+            r = 1;
+        break;
+    case 17:
+        if (((T5BD640Player*)player)->tech_102c->M_5903AB((short)field_0c[6]) == 2)
+            r = 1;
+        break;
+    case 18:
+        if (((T5BD640Obj*)obj1)->garr_24 && ((T5BD640Obj*)obj1)->garr_24->count_4 >= field_0c[0])
+            r = 1;
+        break;
+    case 19:
+        if (APP_5BD640->Get9BE_4219E0() >= field_0c[0])
+            r = 1;
+        break;
+    default:
+    invalid:
+        r = 2;
+        break;
+    }
+    return r;
+}
+#endif
+
 // 0x5BDBD0 — clear the type and set all 16 fields to -1.
 MATCH_FUNC(0x5BDBD0)
 void S5BDBD0::Init_5BDBD0()

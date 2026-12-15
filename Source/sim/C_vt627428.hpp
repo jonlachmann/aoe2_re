@@ -180,6 +180,10 @@ public:
     void M_537DB0();
     void M_5306F0(int a1, int a2);
     void M_530AC0();
+    void M_530CA0(short type, short amt);
+    void M_530E00(int index);
+    void M_531BF0();
+    void Scan_531D80(int* ids, int* count, int max, int* allied);
     short M_530F40(int a1);
     void M_530FA0();
     void M_531050();

@@ -80,11 +80,11 @@ public:
     unsigned char** grid;       // +0x2C, grid[y][x] zone ids
     char pad30[0x4c - 0x30];
     RmZone_4C3110 zones[1];     // +0x4C, stride 0x34
-    unsigned char Check_4C3110(int a0, unsigned char idx, int x, int y);
+    unsigned char Check_4C3110(unsigned char a0, unsigned char idx, int x, int y);
 };
 
 WIP_FUNC(0x4C3110)
-unsigned char RmLand_4C3110::Check_4C3110(int a0, unsigned char idx, int x, int y)
+unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {
     int count = 0;
     int r = zones[idx].radius;
@@ -201,3 +201,135 @@ unsigned char RmLand_4C32F0::Score_4C32F0(int x, int y, int idx)
 }
 
 
+
+// 0x4C33C0 — RMS land growth: seed every zone's square (paint terrain via
+// 481BA0, mark the +0x2C grid with the zone id, queue the four border strips),
+// then grow the zones round-robin (4C32F0 distance penalty vs rand, 4C3110
+// placement score, neighbours keyed rand - weight*score + 250) until each has
+// its tile target, then repaint cells whose two opposite neighbours share
+// the zone id. Returns 1.
+extern int __cdecl sub_5FCA45();   // rand
+struct RmZone_4C33C0 {
+    int target;                 // +0x00 tile target
+    unsigned char terrain;      // +0x04
+    char pad05[3];
+    int x;                      // +0x08
+    int y;                      // +0x0C
+    int size;                   // +0x10 seed half-size
+    int radius;                 // +0x14
+    unsigned char id;           // +0x18
+    char pad19[3];
+    int weight;                 // +0x1C
+    char pad20[0x34 - 0x20];
+};
+class RmLand_4C33C0 {
+public:
+    char pad_00[0x38];
+    RmZone_4C33C0 zones[99];    // +0x38
+    int count;                  // +0x1454
+};
+WIP_FUNC(0x4C33C0)
+char C_vt62388C::M_4C33C0()
+{
+    RmZone_4C33C0* zones = ((RmLand_4C33C0*)this)->zones;
+    int counts[99];
+    GridNode4BF6B0 heads[99];
+    int x, y, c;
+    int i;
+    C_cluster_4BF6B0* g = (C_cluster_4BF6B0*)this;
+    int wm1 = g->width - 1;
+    int hm1 = g->height - 1;
+    for (i = 0; i < f1454; i++)
+    {
+        g->Set_4BF6B0((int*)&heads[i]);
+        counts[i] = 0;
+        int x0 = zones[i].x - zones[i].size;
+        int y0 = zones[i].y - zones[i].size;
+        int x1 = zones[i].x + zones[i].size;
+        int y1 = zones[i].y + zones[i].size;
+        if (x0 < 0)
+            x0 = 0;
+        if (y0 < 0)
+            y0 = 0;
+        if (x1 >= g->width)
+            x1 = g->width - 1;
+        if (y1 >= g->height)
+            y1 = g->height - 1;
+        ((T4C3090World*)obj_0c)->M_481BA0(0, 0, x0, y0, x1, y1, zones[i].terrain, 1, 0);
+        unsigned char id = zones[i].id;
+        counts[id] = (y1 - y0 + 1) * (x1 - x0 + 1);
+        int yy, xx;
+        for (yy = y0; yy <= y1; yy++)
+            for (xx = x0; xx <= x1; xx++)
+                ((unsigned char**)g->pool_2c)[yy][xx] = id;
+        if (x0 > 0)
+            for (yy = y0; yy <= y1; yy++)
+                g->Push_4BF700_alias(&heads[i], x0 - 1, yy, (float)i, 0);
+        if (y0 > 0)
+            for (xx = x0; xx <= x1; xx++)
+                g->Push_4BF700_alias(&heads[i], xx, y0 - 1, (float)i, 0);
+        if (x1 < g->width - 1)
+            for (yy = y0; yy <= y1; yy++)
+                g->Push_4BF700_alias(&heads[i], x1 + 1, yy, (float)i, 0);
+        if (y1 < g->height - 1)
+            for (xx = x0; xx <= x1; xx++)
+                g->Push_4BF700_alias(&heads[i], xx, y1 + 1, (float)i, 0);
+    }
+    char done;
+    do
+    {
+        done = 1;
+        for (i = 0; i < f1454; i++)
+        {
+            if (counts[i] >= zones[i].target)
+                continue;
+            if (!g->Pop_4BF790(&heads[i], &x, &y, &c))
+                continue;
+            done = 0;
+            int pen = ((RmLand_4C32F0*)this)->Score_4C32F0(x, y, i);
+            if (pen <= sub_5FCA45() * 100 / 32767)
+            {
+                MapTile4BF6B0* t = &g->tiles[y][x];
+                unsigned char terr = zones[i].terrain;
+                int s = ((RmLand_4C3110*)this)->Check_4C3110(terr, i, x, y);
+                if (((unsigned char**)g->pool_2c)[y][x] == 0xfe && s > 0)
+                {
+                    t->terrain = terr;
+                    ((unsigned char**)g->pool_2c)[y][x] = zones[i].id;
+                    if (x > 0 && ((unsigned char**)g->pool_2c)[y][x - 1] == 0xfe)
+                        g->Push_4BF700(&heads[i], x - 1, y, 0,
+                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                    if (x < wm1 && ((unsigned char**)g->pool_2c)[y][x + 1] == 0xfe)
+                        g->Push_4BF700(&heads[i], x + 1, y, 0,
+                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                    if (y > 0 && ((unsigned char**)g->pool_2c)[y - 1][x] == 0xfe)
+                        g->Push_4BF700(&heads[i], x, y - 1, 0,
+                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                    if (y < hm1 && ((unsigned char**)g->pool_2c)[y + 1][x] == 0xfe)
+                        g->Push_4BF700(&heads[i], x, y + 1, 0,
+                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                    counts[i]++;
+                }
+            }
+            else
+                ((unsigned char**)g->pool_2c)[y][x] = 0xff;
+        }
+    } while (!done);
+    for (i = 0; i < f1454; i++)
+    {
+        unsigned char terr = zones[i].terrain;
+        unsigned char id = zones[i].id;
+        while (g->Pop_4BF790(&heads[i], &x, &y, &c))
+        {
+            MapTile4BF6B0* t = &g->tiles[y][x];
+            if ((x >= 1 && ((unsigned char**)g->pool_2c)[y][x - 1] == id
+                    && x < wm1 && ((unsigned char**)g->pool_2c)[y][x + 1] == id)
+                || (y >= 1 && ((unsigned char**)g->pool_2c)[y - 1][x] == id
+                    && y < hm1 && ((unsigned char**)g->pool_2c)[y + 1][x] == id))
+                t->terrain = terr;
+        }
+    }
+    for (i = 0; i < f1454; i++)
+        g->M_4BF6E0(&heads[i]);
+    return 1;
+}

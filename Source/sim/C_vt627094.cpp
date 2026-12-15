@@ -1056,6 +1056,59 @@ void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
     area->Lock_45FD90(0, 1);
 }
 
+// 0x5294D0 — draw the selection frame around the frame box at (x, y) and,
+// for live objects (state <= 2) whose type has hit points, a 26x5 hp bar
+// above it (frame g_65E3C4, background g_65E3C7, fill g_65E3C8).
+class T5294D0Area {
+public:
+    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
+    void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);
+};
+class T5294D0Box { public: int Box_52AD70(short* x0, short* y0, short* x1, short* y1); };
+class T5294D0Sprite {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a();
+    virtual short SetFacing(C_cluster_525610* rec, short facing);   // +0x2c
+};
+MATCH_FUNC(0x5294D0)
+void C_vt627094::DrawBox_5294D0(int area, short x, short y)
+{
+    if (!field_10)
+        return;
+    int frame;
+    if (field_18) {
+        frame = ((T5294D0Sprite*)field_18)->SetFacing((C_cluster_525610*)field_10, field_35);
+    } else {
+        frame = 0;
+        ((C_cluster_525610*)field_10)->Frame_525A40(field_35, 0, &frame);
+    }
+    short x0, y0, y1, x1;
+    if (!((T5294D0Box*)this)->Box_52AD70(&x0, &y0, &x1, &y1))
+        return;
+    int left = x0 + x + field_28 - 1;
+    int top = y0 + y + field_2a - 1;
+    ((T5294D0Area*)area)->FrameRect_461130(left, top, x1 + x + field_28 + 1,
+        y1 + y + field_2a + 1, g_65e3c4);
+    if (field_48 <= 2) {
+        int hp = (int)field_30;
+        if (hp < 1)
+            hp = 0;
+        int max = field_08->field_2a;
+        if (max > 0) {
+            top -= 6;
+            int right = left + 0x1a;
+            int bottom = top + 5;
+            ((T5294D0Area*)area)->FrameRect_461130(left, top, right, bottom, g_65e3c4);
+            int bx = left + 1;
+            int by = top + 1;
+            ((T5294D0Area*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_65e3c7);
+            ((T5294D0Area*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_65e3c8);
+        }
+    }
+}
+
 // 0x529640 — action update tick (vtable slot +0x24): replay pending owner
 // notifications, else advance the state machine in field_48.
 MATCH_FUNC(0x529640)

@@ -569,6 +569,97 @@ C_vt62B0A8* C_vt62B0A8::Clone_596F50()
 }
 #endif
 
+// 0x596FC0 — vtable +0x38: draw the building's graphic (+0x18; frame from
+// +0x1C2, or a5 - 1 / 2 when +0x1C0 is set) at (sx, sy), then (when +0x1C6
+// is set) each extra sub-graphic of the graphic's +0x38 list at its offset
+// with the draw-order bias 0x7407A0 raised by the y offset; then when outline
+// is set queue the +0x34/+0x38 footprint diamond on the 0x7407B0 draw list.
+struct T596FC0Sprite;
+struct T596FC0Part {
+    int f0;
+    T596FC0Sprite* sprite_4;      // +0x04
+    short dx_8;                   // +0x08
+    short dy_a;                   // +0x0A
+    int fc;
+};
+struct T596FC0Sprite {
+    char pad_00[0x36];
+    short count_36;               // +0x36
+    T596FC0Part* parts_38;        // +0x38
+    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, void* pal, void* area,
+                    unsigned char a9);
+    T596FC0Part* Part(short i) { return i < count_36 ? &parts_38[i] : 0; }
+};
+class T596FC0Map {
+public:
+    void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
+};
+struct T596FC0World { char pad_00[0x34]; T596FC0Map* map_34; };
+struct T596FC0Game { char pad_00[0x41c]; T596FC0World* world_41c; };
+class T596FC0List {
+public:
+    void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                     int a10, int a11, int a12, int a13);
+};
+extern T596FC0Game* g_6645c4_596FC0;
+extern T596FC0List* g_7407b0_596FC0;
+extern int g_7407a8_596FC0;
+extern int g_7407a0_596FC0;
+// WIP (240 diff lines): frame/register layout. The original keeps the frame
+// in ebx and `this` in ebp (saved at [esp+0x20]), reuses the dead frame
+// param's home as the part-offset induction variable and a1's for -h; ours
+// spills the frame and gets a 0x24 frame. Same shape as base 0x47AC40 (WIP).
+WIP_FUNC(0x596FC0)
+void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
+                             int outline, unsigned char color)
+{
+    T596FC0Sprite* spr = *(T596FC0Sprite**)((char*)this + 0x18);
+    if (!spr)
+        return;
+    int f = f1c2;
+    if (f1c0) {
+        f = frame;
+        if (f)
+            f--;
+        else
+            f = 2;
+    }
+    spr->Draw_525D20(f, a6, sx, sy, sx, sy, pal, area, 10);
+    if (f1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
+        short n = (*(T596FC0Sprite**)((char*)this + 0x18))->count_36;
+        if (n > 1) {
+            int save = g_7407a0_596FC0;
+            for (short i = 0; i < n; i++) {
+                T596FC0Sprite* s = *(T596FC0Sprite**)((char*)this + 0x18);
+                T596FC0Part* p = s->Part(i);
+                if (!p || p->sprite_4 == s)
+                    continue;
+                int dy = p->dy_a;
+                if (!dy)
+                    continue;
+                g_7407a0_596FC0 = save + dy;
+                int y = dy + sy;
+                int x = p->dx_8 + sx;
+                p->sprite_4->Draw_525D20(f, a6, x, y, x, y, pal, area, 10);
+            }
+            g_7407a0_596FC0 = save;
+        }
+    }
+    if (!outline)
+        return;
+    short x0, y0, x1, y1, x2, y2, x3, y3;
+    T596FC0Map* map = g_6645c4_596FC0->world_41c->map_34;
+    float w = rx_34;
+    float h = ry_38;
+    float nh = -h;
+    float nw = -w;
+    map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
+    map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x2, &y2, nw, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
+    g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8_596FC0);
+}
+
 // 0x597680 — make room for a building of this type at (x, y): every object
 // overlapping the footprint (tiles within 8; not self/skip, not dead, no
 // allied completed walls/buildings, solid types only) is pushed out of it

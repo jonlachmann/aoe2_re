@@ -66,7 +66,10 @@ public:
     char field_B0;                // +0xB0
     char pad_B1[0xB4 - 0xB1];
     unsigned char field_B4;       // +0xB4 (bit 0: 0x5D5210 outline arg)
-    char pad_B5[0xC4 - 0xB5];
+    char pad_B5[0xB8 - 0xB5];
+    float field_B8;               // +0xB8 outline half-width (0x47AC40)
+    float field_BC;               // +0xBC outline half-height
+    char pad_C0[0xC4 - 0xC0];
     float field_C4;               // +0xC4
     class S4779C8* field_C8;      // +0xC8
     class S4779C8* field_CC;      // +0xCC
@@ -119,8 +122,10 @@ public:
                                S47A080Obj* skip, int unused11);
     C_vt621110* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
     void M_4778B0();
-    void Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c, short* d,
+    char Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c, short* d,
                           short* e, short* f, short* g, short* h);   // 0x47AAE0
+    void Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
+                        int outline, unsigned char color);   // 0x47AC40 (slot +0x38)
 };
 
 // Own-vtable view for the slot calls (no real vptr in the layout): +0x24

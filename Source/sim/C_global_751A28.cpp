@@ -92,6 +92,146 @@ next:
 }
 #endif
 
+// 0x568840 — order the candidates into +0xD01C: first those scoring >= 100,
+// then six passes over the +0x1C / +0x0C / +0x08 flag combinations, each pass
+// picking the best remaining total until none qualifies.
+#include <string.h>
+extern char g_75fa54[0x80];   // per-candidate "already ordered" flags
+#pragma intrinsic(memset)
+MATCH_FUNC(0x568840)
+void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
+{
+    int j = 0;
+    memset(g_75fa54, 0, sizeof(g_75fa54));
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->total_30 < 100.0f)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 1 || c->f8 == 0)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 1 || c->f8 == 1)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 0 || c->f8 == 0)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 1 || c->f8 == 0)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 1 || c->f8 == 1)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+    while (j < count_d018) {
+        float best = 0.0f;
+        int bi = -1;
+        for (int k = 0; k < count_d018; k++) {
+            Cand751A28* c = &cands_18[k];
+            if (g_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 0 || c->f8 == 0)
+                continue;
+            if (best < c->total_30 || bi == -1) {
+                best = c->total_30;
+                bi = k;
+            }
+        }
+        if (bi == -1)
+            break;
+        order_d01c[j] = bi;
+        g_75fa54[bi] = 1;
+        j++;
+    }
+}
+#pragma function(memset)
+
 // 0x568C30 — append a record, growing to 10 / doubling when full.
 MATCH_FUNC(0x568C30)
 int C_global_751A28::Add_568C30(int a, int b, int c, int d)

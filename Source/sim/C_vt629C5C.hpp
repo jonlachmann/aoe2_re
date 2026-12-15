@@ -151,6 +151,7 @@ struct T629C5CSite {
 class C_vt629C5C_Sites {
 public:
     int Nearest_569F40(float x, float y);
+    T629C5CSite* Find_5671F0(int unit);
     int Count_55F0E0(int a, int b);
     T629C5CSite* Find_568DA0(int id, T629C5CGroup* g, unsigned int time, int* found, int a,
                              int b, int* ok);
@@ -168,6 +169,7 @@ public:
     void M_565B70(int v);
     void Check_567C90();
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
+    int Mark_567020(int k, int id, char v);
     int Pick_55EB60(int a, C_vt61CE24* o, int* p1, int* p2, int* p3, int* skip, int nskip); // target id or -1
     int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
     int M_55FF90(C_vt61CE24* o, int flag);
@@ -367,7 +369,11 @@ public:
     int f508;                     // +0x508 sn[216]
     char pad_50c[0x530 - 0x50c];
     int f530;                     // +0x530 sn[226]
-    char pad_534[0x564 - 0x534];
+    int f534;                     // +0x534 sn[227] % of 0x57E4E0 candidates to group
+    int f538;                     // +0x538 sn[228] % of 0x57F0E0 candidates to group
+    int f53c;                     // +0x53C
+    int f540;                     // +0x540 sn[230] grouping radius
+    char pad_544[0x564 - 0x544];
     T629C5CRec recs_564[50];      // +0x564 tracked (gatherer) units
     int recCount_a14;             // +0xA14
     int fa18;                     // +0xA18
@@ -465,9 +471,12 @@ public:
     int Hit_57BF70(int id, int flag);
     int Order_57C830(int id, T629C5CUnit* t);
     int Order_57CB10(int id, T629C5CUnit* t);
+    int Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried);
+    int Rate_580B20(int slot);    // sn[148]
     int Assign_57D730(int id, int b, float x, float y);
     int Order_57DAC0(int id, int target);
     int Order_57DBE0(int id, float x, float y);
+    int MoveBeside_5754B0(int id, float x0, float y0, float x1, float y1);
     void Add_575660(T629C5CUnit* u);
     void Drop_575C20(int id);
     void Prune_579070();
@@ -501,7 +510,13 @@ public:
     T629C5CRec* AddRec_580950(int id);
     void Assign_57E250();
     int Collect_57E4E0();
+    void Fill_57EDF0();
+    int Collect_57F0E0();
+    void Form_581340();
+    int Collect_57F320();
+    int Collect_57F560();
     int Collect_57F7A0();
+    int Collect_57F9E0();
     int Locate_5806B0(int id, int* xy); // xy[0], xy[1] tile position
     int RemoveRec_580A20(int id);
     int M_580BA0();

@@ -73,6 +73,7 @@ public:
     int err_8c8;                  // +0x8C8 parse error code (0..26)
 
     void SetAi_56EEF0(Ai629B74* ai, int noScript);
+    int Save_56EF40(int fd);
     static char* __cdecl Resolve_56F2E0(char* out, char* name);
     int SetNames_56F350(char* name, int setFile, char* file);
     int Load_56F3B0();

@@ -11,15 +11,20 @@
 
 // One 0x38-byte row of the +0x3C table, passed to 4C3CD0 by address (+9 state).
 struct S4C3Row {
-    char pad_00[9];
+    int type_00;                 // +0x00 object type id (player +0x74 index)
+    int terrain_04;              // +0x04 required terrain (<0 = any)
+    unsigned char mode_08;       // +0x08 placement mode (0 single, 1, 2 clump)
     unsigned char state_09;      // +0x09
     char pad_0a[0x14 - 0x0a];
-    int field_14;                // +0x14
-    char pad_18[0x20 - 0x18];
+    int field_14;                // +0x14 count
+    char pad_18[0x1c - 0x18];
+    int player_1c;               // +0x1C player index (<= -1 = 0)
     int field_20;                // +0x20
     int field_24;                // +0x24
     int field_28;                // +0x28
-    char pad_2c[0x38 - 0x2c];
+    int clear_2c;                // +0x2C unlink radius / paint radius
+    int clear_30;                // +0x30 second unlink radius
+    int spread_34;               // +0x34 uniform-terrain radius
 };
 
 // One 0x10-byte entry of the +0x15E8 table (x,y,id,value).
@@ -92,5 +97,6 @@ public:
     void M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6);
     void M_4C4460(S4C3Row* row);
     void M_4C41A0(S4C3Row* row, int a3);
+    void M_4C52D0(S4C3Row* row, int r, int a5, int pi);
     C_vt623920* D_4C3B40(int flags);   // 0x4C3B40 scalar deleting dtor
 };

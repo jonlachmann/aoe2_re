@@ -31,12 +31,13 @@ public:
     float minz_10, maxz_14;       // +0x10
     Cand751A28 cands_18[1024];    // +0x18
     int count_d018;               // +0xD018
-    char pad_d01c[0xe01c - 0xd01c];
+    int order_d01c[0x400];        // +0xD01C candidate order (0x568840)
     Rec751A28* recs_e01c;         // +0xE01C
     int count_e020;               // +0xE020
     int cap_e024;                 // +0xE024
 
     void Score_5685F0(C_cluster_55FA40* ai);
+    void Order_568840(C_cluster_55FA40* ai);
     int Add_568C30(int a, int b, int c, int d);
     int Grow_568CF0(int n);
 };

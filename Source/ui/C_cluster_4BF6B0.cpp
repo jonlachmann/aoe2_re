@@ -1025,6 +1025,7 @@ public:
     virtual void V08();
     virtual char V24(void* a1, float fa, float fb, int a4, int a5,
         int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    virtual void V28(float* fx, float* fy, void* map, int a4);
     char pad_04[0x34 - 4];
     float f34;                    // +0x34
     float f38;                    // +0x38
@@ -1078,7 +1079,7 @@ public:
     S4C4C00Tile** tiles_74;       // +0x74 array indexed by a1->index_00
 };
 
-WIP_FUNC(0x4C4C00)
+MATCH_FUNC(0x4C4C00)
 void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
@@ -1089,18 +1090,14 @@ void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
 
     int budget = tgt->count_0c;
     int scale = tgt->scale_10;
-    int r = rand_5FCA45();
-    int twice = scale * 2;
-    int prod = r * twice;
-    budget += prod / 32767 - scale;
+    budget += rand_5FCA45() * (scale << 1) / 32767 - scale;
     if (budget < 1)
         budget = 1;
 
     int a, b, c;
-    if (Pop_4BF790(&node, &a, &b, &c))
     {
         S4C4C00Obj* obj = (S4C4C00Obj*)a4;
-        for (;;)
+        while (Pop_4BF790(&node, &a, &b, &c))
         {
             if (budget <= 0)
                 break;
@@ -1134,10 +1131,78 @@ void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
                     budget--;
                 }
             }
-            if (!Pop_4BF790(&node, &a, &b, &c))
-                break;
         }
     }
     M_4BF6E0(&node);
 }
 
+
+// 0x4C4DD0 — clump placement (mode 2): flood outward from (x,y) through the
+// node list. Each popped cell places one a1->index_00 object (the tile's
+// slot 0x28 snaps the position, a4's slot 0xA4 creates it), clears the
+// +0x2C cell, then pushes each of the four neighbours inside the radius-
+// a1->size_18 box that the tile's slot 0x24 accepts, keyed by rand().
+MATCH_FUNC(0x4C4DD0)
+void C_cluster_4BF6B0::M_4C4DD0(int a1, int a2, int a3, int a4)
+{
+    S4C4C00Target* tgt = (S4C4C00Target*)a1;
+    S4C4C00Obj* obj = (S4C4C00Obj*)a4;
+    float fx, fy;
+    GridNode4BF6B0 node;
+    node.next = 0;
+    node.prev = 0;
+    Set_4BF6B0((int*)&node);
+    Insert_4BF7D0(&node, &rows[a3][a2]);
+    int r = tgt->size_18;
+    int x0 = a2 - r;
+    int y0 = a3 - r;
+    int x1 = a2 + r;
+    int y1 = a3 + r;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    int budget = tgt->count_0c;
+    int scale = tgt->scale_10;
+    budget += rand_5FCA45() * (scale << 1) / 32767 - scale;
+    if (budget < 1)
+        budget = 1;
+    int x, y, c;
+    while (Pop_4BF790(&node, &x, &y, &c))
+    {
+        if (budget <= 0)
+            break;
+        S4C4C00Tile* tile = obj->tiles_74[tgt->index_00];
+        fx = (float)x;
+        fy = (float)y;
+        if (tile->f34 - (short)tile->f34 > g_61c584)
+        {
+            float t = fx;
+            t += g_61c588;
+            fx = t;
+        }
+        if (tile->f38 - (short)tile->f38 > g_61c584)
+        {
+            float t = fy;
+            t += g_61c588;
+            fy = t;
+        }
+        tile->V28(&fx, &fy, *(void**)((char*)this + 0x38), 1);
+        obj->VA4(tgt->index_00, fx, fy, 0, 1);
+        budget--;
+        ((unsigned char**)pool_2c)[y][x] = 0;
+        if (x > x0 && !tile->V24(obj, fx - 1.0f, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
+            Push_4BF700_alias(&node, x - 1, y, 0, (float)rand_5FCA45());
+        if (x < x1 && !tile->V24(obj, fx + 1.0f, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
+            Push_4BF700_alias(&node, x + 1, y, 0, (float)rand_5FCA45());
+        if (y > y0 && !tile->V24(obj, fx, fy - 1.0f, 0, 0, 1, 1, 1, 0, 1, 0, 1))
+            Push_4BF700_alias(&node, x, y - 1, 0, (float)rand_5FCA45());
+        if (y < y1 && !tile->V24(obj, fx, fy + 1.0f, 0, 0, 1, 1, 1, 0, 1, 0, 1))
+            Push_4BF700_alias(&node, x, y + 1, 0, (float)rand_5FCA45());
+    }
+    M_4BF6E0(&node);
+}

@@ -5983,6 +5983,191 @@ void C_vt62C1E0::M_5BA5C0()
 }
 #endif // !MATCHED_NATIVE
 
+// 0x5BB930 — lobby launch (COMM_LOBBY_GAME / COMM_LOBBY_RESTORE_GAME): once
+// the +0x1C58 launch flag is set, clear it; a restore reads the lobby's
+// settings block, loads the named saved-game header and primes the comm
+// object from it (log on failure), then rebuilds the "MP Setup Screen"
+// (loading the game into it on restore); always ends with comm 0x42F0E0.
+#ifndef MATCHED_NATIVE
+#include "game/C_cluster_438F10.hpp"
+struct T5BB930Settings {
+    unsigned char flags_00[15];   // +0x00
+    unsigned char field_0f;
+    unsigned char field_10;
+    unsigned char field_11;
+    char name_12[0x116 - 0x12];   // +0x12
+    unsigned char flags_116[16];  // +0x116
+    unsigned char field_126, field_127, field_128, field_129, field_12a, field_12b, field_12c;
+    char pad_12d[3];
+    int field_130;
+    unsigned char field_134, field_135, field_136, field_137, field_138, field_139, field_13a;
+    char pad_13b;
+    int field_13c;
+    unsigned char field_140, field_141, field_142, field_143, field_144, field_145, field_146, field_147;
+    unsigned char field_148, field_149, field_14a, field_14b, field_14c, field_14d, field_14e, field_14f;
+    unsigned char field_150, field_151, field_152, field_153, field_154, field_155, field_156, field_157;
+};
+class T5BB930Lobby {
+public:
+    char pad_00[0x17c];
+    int field_17c;
+    int Presets_434530(T5BB930Settings* out);
+};
+class T5BB930Comm {
+public:
+    char pad_00[0x15f0];
+    T5BB930Lobby* field_15f0;
+    char pad_15f4[0x160c - 0x15f4];
+    int field_160c;
+    void M_4328E0(int a1);
+    void M_42E2F0(char* name);
+    void M_4320E0(int a1);
+    void M_432110(char* name);
+    int M_42D490();
+    void M_42F0E0();
+};
+class T5BB930Setup {
+public:
+    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
+    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
+    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
+    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
+    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
+    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
+    virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
+    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
+    virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
+    virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104();
+    virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
+    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134();
+    virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
+    virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c();
+    virtual void slot_160();
+    void M_4FB500();
+    void M_4FED00();
+    void Load_4F3560(char* game);
+};
+#define COMM_5BB930 ((T5BB930Comm*)g_664520)
+extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
+typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
+typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
+typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);
+// WIP (1040 vs 1034 B; everything after the restore test matches): ours sinks
+// `push esi` below the +0x1C58 early exit (partial prologue, `je` into mid-epilogue)
+// and loads `restore` into al (`mov al,[p]; cmp al,bl`); the orig pushes esi in the
+// entry block and tests `cmp byte [p],bl`. Tried: char/unsigned char/bool/int+(char)
+// param, nested if, goto to the end, function-scope p, SP3 compiler: no change.
+#pragma intrinsic(memset, strcpy)
+WIP_FUNC(0x5BB930)
+void C_vt62C1E0::M_5BB930(char restore)
+{
+    T5BB930Settings s;
+    R439840Hdr hdr;
+    T5BB930Setup* p;
+    if (field_1C58 == 0)
+        return;
+    if (restore != 0) {
+        if (COMM_5BB930->field_15f0->field_17c == 1)
+            M_41F5F0();
+        ((Log5BB930a)sub_4378C0)(COMM_5BB930->field_160c, 8, "Got COMM_LOBBY_RESTORE_GAME");
+        memset(s.flags_00, 1, sizeof(s.flags_00));
+        field_1C58 = 0;
+        s.field_0f = 0;
+        s.field_10 = 0;
+        s.field_11 = 0;
+        strcpy(s.name_12, g_662be0);
+        s.field_126 = 0;
+        memset(s.flags_116, 1, sizeof(s.flags_116));
+        s.field_127 = 2;
+        s.field_128 = 0;
+        s.field_157 = 3;
+        s.field_155 = 1;
+        s.field_156 = 0;
+        s.field_129 = 2;
+        s.field_12a = 0;
+        s.field_12b = 0;
+        s.field_12c = 0;
+        s.field_130 = 100;
+        s.field_134 = 0;
+        s.field_135 = 1;
+        s.field_136 = 0;
+        s.field_137 = 0;
+        s.field_138 = 0;
+        s.field_139 = 0;
+        s.field_13a = 0;
+        s.field_13c = 0;
+        s.field_140 = 0;
+        s.field_141 = 0;
+        s.field_142 = 0;
+        s.field_143 = 0;
+        s.field_144 = 0;
+        s.field_147 = 0;
+        s.field_148 = 0;
+        s.field_145 = 0;
+        s.field_146 = 0;
+        s.field_149 = 0;
+        s.field_14a = 0;
+        s.field_14b = 0;
+        s.field_14c = 0;
+        s.field_14d = 0;
+        s.field_14e = 0;
+        s.field_14f = 0xe;
+        s.field_150 = 0;
+        s.field_151 = 1;
+        s.field_152 = 0;
+        s.field_153 = 1;
+        s.field_154 = 0;
+        COMM_5BB930->field_15f0->Presets_434530(&s);
+        ((Log5BB930b)sub_4378C0)(COMM_5BB930->field_160c, 8, "Attempting to load header %s", s.name_12);
+        int ok = ((C_cluster_438F10*)g_66450c)->Load_439C90(&hdr, s.name_12);
+        if (!hdr.field_14 || !ok) {
+            ((Log5BB930c)sub_4378C0)(COMM_5BB930->field_160c, 8, "Failed: hi.valid %d, hi.validSaveGame %d, retval %d",
+                hdr.field_14, hdr.field_18, ok);
+            M_41F5F0();
+        }
+        if (!hdr.field_18)
+            COMM_5BB930->M_4328E0(1);
+        else
+            COMM_5BB930->M_4328E0(0);
+        char* name = hdr.players_5c4[hdr.field_590].name_10;
+        int idx = M_41CE50();
+        M_41CE90(idx, name);
+        COMM_5BB930->M_42E2F0(name);
+        COMM_5BB930->M_4320E0(1);
+        Set9BF_421710(1);
+        COMM_5BB930->M_432110(s.name_12);
+        M_421AF0(1);
+        p = (T5BB930Setup*)g_66EA48.M_49F630("MP Setup Screen");
+        if (p) {
+            p->slot_160();
+            p->M_4FB500();
+        }
+        g_66EA48.M_49F770("MP Setup Screen", 0);
+        g_66EA48.M_49F960("Status Screen");
+        p = (T5BB930Setup*)g_66EA48.M_49F630("MP Setup Screen");
+        if (p)
+            p->Load_4F3560(s.name_12);
+    } else {
+        field_1C58 = 0;
+        ((Log5BB930a)sub_4378C0)(COMM_5BB930->field_160c, 8, "Got COMM_LOBBY_GAME");
+        Set9BF_421710(0);
+        M_421AF0(1);
+        p = (T5BB930Setup*)g_66EA48.M_49F630("MP Setup Screen");
+        if (p) {
+            p->slot_160();
+            if (COMM_5BB930->M_42D490())
+                p->M_4FED00();
+            p->M_4FB500();
+        }
+        g_66EA48.M_49F770("MP Setup Screen", 0);
+        g_66EA48.M_49F960("Status Screen");
+    }
+    COMM_5BB930->M_42F0E0();
+}
+#pragma function(memset, strcpy)
+#endif
+
 // 0x5BBD40 — slot +0x11C override: comm/session notification ids. In mode 3
 // (lobby) a lost-connection id tears down the wait/status screens and shows a
 // message box (0x25C9 / 0x25F6); in game modes 4/5/6 it routes chat, sync and

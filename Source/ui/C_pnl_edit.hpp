@@ -43,6 +43,7 @@ public:
     void M_5ED9F4();
     void M_5ED9FA();
     void M_4B32F0(int a1);
+    void Focus_4B3330(int on);   // 0x4B3330 slot +0xD0 override (focus)
     int M_4B3860(int a1, int a2, unsigned int a3, int a4);
     int M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam);   // edit subclass proc
     int M_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
@@ -59,4 +60,5 @@ public:
     int M_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
     C_pnl_edit* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
     void M_4B3830(int a, int b, int c);
+    void Draw_4B4030();          // 0x4B4030 pnl_edit::draw (slot +0x30)
 };

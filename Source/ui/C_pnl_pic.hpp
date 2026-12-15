@@ -74,6 +74,7 @@ public:
     void M_4B8A80();
     int M_4B81C0();
     void M_4B83D0();
+    void Draw_4B8580();          // 0x4B8580 pnl_pic::draw (slot +0x30)
     int M_4AF510(__int16 a2, char* Source);
     int M_4AF720(__int16 a1, int stringId);
     C_pnl_pic* D_4B7FD0(int flags);   // 0x4B7FD0 scalar deleting dtor

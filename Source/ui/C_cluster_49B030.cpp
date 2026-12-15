@@ -1089,13 +1089,14 @@ public:
 };
 
 struct S49D460Item {
-    char pad_00[4];
+    int type_00;                  // +0x00
     unsigned char kind_04;        // +0x04
-    char pad_05;
+    unsigned char b_05;           // +0x05
     unsigned char flags_06;       // +0x06
-    char pad_07;
+    unsigned char b_07;           // +0x07
     S49D460Owner* owner_08;       // +0x08
-    char pad_0C[0x18 - 0xC];
+    int field_0C;                 // +0x0C
+    char pad_10[0x18 - 0x10];
     int id_18;                    // +0x18
     unsigned char ix_1C;          // +0x1C
     unsigned char ix_1D;          // +0x1D
@@ -1137,7 +1138,9 @@ public:
     char pad_00[0x8];
     int width_8;                  // +0x08
     int height_C;                 // +0x0C
-    char pad_10[0x8C - 0x10];
+    float fwidth_10;              // +0x10
+    float fheight_14;             // +0x14
+    char pad_18[0x8C - 0x18];
     int levelCount_8C;            // +0x8C
     S49D460Cell* cells_90;        // +0x90
     char pad_94[0x98 - 0x94];
@@ -1158,12 +1161,14 @@ public:
     float margin_1EC;             // +0x1EC
     char pad_1F0[0x1FC - 0x1F0];
     int filter_1FC;               // +0x1FC
+    S49D460Item* spare_200[4];    // +0x200 map-edge items (Edge_49CB40)
     char M_49DB10(S49D460Item* it);
     char M_49E290(S49D460Item* it);
     char M_49DEC0(S49D460Item* it);
     char M_49E5A0(S49D460Item* it);
     void Edge_49CB40(float x0, float y0, float x1, float y1, int* n, S49D460Item** out, int max);
     char Any_49C760(int row, int a2, int* ids, int nids);
+    char AnyPoint_49C960(int row, int a2, int* ids, int nids);
     char Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, S49D460Item** out, int max, int filter, int* ids, int nids);
     char Collect_49E8D0(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
     char Collect_49D460(int row, int a2, int* n, S49D460Item** out, int max, int* ids, int nids);
@@ -1267,6 +1272,177 @@ char S49D460::Any_49C760(int row, int a2, int* ids, int nids)
     (void)row; (void)a2; (void)ids; (void)nids;
     return 0;
 #endif
+}
+
+// 0x49C960 — point-query sibling of Any_49C760: 1 at the first selectable
+// item of grid row `row` whose (margin-grown) box contains the global pick
+// point; no shape test.
+MATCH_FUNC(0x49C960)
+char S49D460::AnyPoint_49C960(int row, int a2, int* ids, int nids)
+{
+#ifndef MATCHED_NATIVE
+    S49D460Cell* cell = &this->cells_90[row];
+    for (int i = 0; i < cell->count_4; i++) {
+        S49D460Item* it = cell->items_0[i];
+        if (!(it->flags_06 & 1))
+            continue;
+        if (this->useIds_1E9 && (it->flags_06 & 0x10)) {
+            int k;
+            for (k = 0; k < nids; k++)
+                if (ids[k] == it->id_18)
+                    break;
+            if (k >= nids)
+                continue;
+        }
+        if (this->useMargin_1EA) {
+            g_66E810 = it->v_20[it->ix_1E] + this->margin_1EC;
+            g_66E814 = it->v_20[it->ix_1C] - this->margin_1EC;
+            g_66E818 = it->v_20[it->ix_1F] + this->margin_1EC;
+            g_66E81C = it->v_20[it->ix_1D] - this->margin_1EC;
+        } else {
+            g_66E810 = it->v_20[it->ix_1E];
+            g_66E814 = it->v_20[it->ix_1C];
+            g_66E818 = it->v_20[it->ix_1F];
+            g_66E81C = it->v_20[it->ix_1D];
+        }
+        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+            continue;
+        if (this->useSkip_1D0) {
+            int id = it->id_18;
+            int k;
+            for (k = 0; k < this->skipCount_1D4; k++)
+                if (this->skip_1D8[k] == id)
+                    break;
+            if (k < this->skipCount_1D4)
+                continue;
+        }
+        if (this->filter_1FC != -2 && it->owner_08 != 0 &&
+            ((S49D460Vt*)it->owner_08)->Vt_2E0(this->filter_1FC))
+            continue;
+        return 1;
+    }
+    return 0;
+#else
+    (void)row; (void)a2; (void)ids; (void)nids;
+    return 0;
+#endif
+}
+
+void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
+                              float x3, float y3, float x4, float y4, float* ox, float* oy);
+
+// 0x49CB40 — map-edge hits for a pick rect that leaves the map: for each
+// crossed edge (x0 < 0, y0 < 0, x1 > width, y1 > height) intersect the segment
+// with that edge line (0x49CEE0), fill the edge's spare item (+0x200..+0x20C:
+// kind 3, 1x1 box at the integer crossing, id (x|0xFFFCFF00)<<8|y) and
+// append it to out[*n], stopping once *n reaches max.
+MATCH_FUNC(0x49CB40)
+void S49D460::Edge_49CB40(float x0, float y0, float x1, float y1, int* n, S49D460Item** out, int max)
+{
+    float ox, oy;
+    int ix, iy;
+    if (x0 < 0.0f) {
+        Intersect_49CEE0(x0, y0, x1, y1, 0.0f, 0.0f, 0.0f, fheight_14, &ox, &oy);
+        ix = (int)ox;
+        iy = (int)oy;
+        S49D460Item* it = spare_200[0];
+        it->v_20[0] = (float)ix;
+        it->v_20[1] = (float)iy;
+        it->flags_06 = 1;
+        it->owner_08 = 0;
+        it->b_05 = 0;
+        it->b_07 = 0xED;
+        it->field_0C = 0;
+        it->id_18 = ((ix | 0xFFFCFF00) << 8) | iy;
+        it->kind_04 = 3;
+        it->ix_1C = 0;
+        it->v_20[2] = (float)ix + 1.0f;
+        it->ix_1D = 1;
+        it->ix_1E = 2;
+        it->ix_1F = 3;
+        it->type_00 = 2;
+        it->v_20[3] = (float)iy + 1.0f;
+        out[*n] = it;
+        (*n)++;
+        if (*n >= max)
+            return;
+    }
+    if (y0 < 0.0f) {
+        Intersect_49CEE0(x0, y0, x1, y1, 0.0f, 0.0f, fheight_14, 0.0f, &ox, &oy);
+        ix = (int)ox;
+        iy = (int)oy;
+        S49D460Item* it = spare_200[1];
+        it->v_20[0] = (float)ix;
+        it->v_20[1] = (float)iy;
+        it->flags_06 = 1;
+        it->owner_08 = 0;
+        it->b_05 = 0;
+        it->b_07 = 0xED;
+        it->field_0C = 0;
+        it->id_18 = ((ix | 0xFFFCFF00) << 8) | iy;
+        it->kind_04 = 3;
+        it->ix_1C = 0;
+        it->v_20[2] = (float)ix + 1.0f;
+        it->ix_1D = 1;
+        it->ix_1E = 2;
+        it->ix_1F = 3;
+        it->type_00 = 2;
+        it->v_20[3] = (float)iy + 1.0f;
+        out[*n] = it;
+        (*n)++;
+        if (*n >= max)
+            return;
+    }
+    if (x1 > fwidth_10) {
+        Intersect_49CEE0(x0, y0, x1, y1, fwidth_10, 0.0f, fwidth_10, fheight_14, &ox, &oy);
+        ix = (int)ox;
+        iy = (int)oy;
+        S49D460Item* it = spare_200[2];
+        it->v_20[0] = (float)ix;
+        it->v_20[1] = (float)iy;
+        it->flags_06 = 1;
+        it->owner_08 = 0;
+        it->b_05 = 0;
+        it->b_07 = 0xED;
+        it->field_0C = 0;
+        it->id_18 = ((ix | 0xFFFCFF00) << 8) | iy;
+        it->kind_04 = 3;
+        it->ix_1C = 0;
+        it->v_20[2] = (float)ix + 1.0f;
+        it->ix_1D = 1;
+        it->ix_1E = 2;
+        it->ix_1F = 3;
+        it->type_00 = 2;
+        it->v_20[3] = (float)iy + 1.0f;
+        out[*n] = it;
+        (*n)++;
+        if (*n >= max)
+            return;
+    }
+    if (y1 > fheight_14) {
+        Intersect_49CEE0(x0, y0, x1, y1, 0.0f, fheight_14, fwidth_10, fheight_14, &ox, &oy);
+        ix = (int)ox;
+        iy = (int)oy;
+        S49D460Item* it = spare_200[3];
+        it->v_20[0] = (float)ix;
+        it->v_20[1] = (float)iy;
+        it->flags_06 = 1;
+        it->owner_08 = 0;
+        it->b_05 = 0;
+        it->b_07 = 0xED;
+        it->field_0C = 0;
+        it->id_18 = ((ix | 0xFFFCFF00) << 8) | iy;
+        it->kind_04 = 3;
+        it->ix_1C = 0;
+        it->v_20[2] = (float)ix + 1.0f;
+        it->ix_1D = 1;
+        it->ix_1E = 2;
+        it->ix_1F = 3;
+        it->type_00 = 2;
+        it->v_20[3] = (float)iy + 1.0f;
+        out[*n] = it;
+        (*n)++;
+    }
 }
 
 // 0x49CEE0 — intersection of the line (x1,y1)-(x2,y2) with the line

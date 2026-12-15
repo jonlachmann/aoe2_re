@@ -62,6 +62,8 @@ struct Info62A1AC {
     Tbl62A1AC* table_8c;          // +0x8C
     char pad_90[0x9c - 0x90];
     int f9c;                      // +0x9C
+    char pad_a0[0xa8 - 0xa0];
+    struct Attr62A1AC* attr_a8;   // +0xA8 player attribute values
     int Active_48F970();
 };
 class Unit62A1AC {
@@ -86,13 +88,24 @@ public:
     virtual void u110(); virtual void u114(); virtual void u118(); virtual void u11c();
     virtual void u120(); virtual void u124();
     virtual float Range_128(int a);   // +0x128
+    virtual void u12c(); virtual void u130(); virtual void u134(); virtual void u138();
+    virtual void u13c(); virtual void u140(); virtual void u144(); virtual void u148();
+    virtual void u14c(); virtual void u150(); virtual void u154(); virtual void u158();
+    virtual void u15c(); virtual void u160(); virtual void u164(); virtual void u168();
+    virtual void u16c(); virtual void u170(); virtual void u174(); virtual void u178();
+    virtual void u17c(); virtual void u180(); virtual void u184(); virtual void u188();
+    virtual void u18c(); virtual void u190(); virtual void u194(); virtual void u198();
+    virtual void u19c(); virtual void u1a0(); virtual void u1a4(); virtual void u1a8();
+    virtual void u1ac(); virtual void u1b0(); virtual void u1b4(); virtual void u1b8();
+    virtual int CanReach_1bc(int id, int a, int b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
     struct Type62A1AC* type_8;    // +0x08
     Info62A1AC* info_c;           // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
+    float hp_44;                  // +0x44
 };
-struct Type62A1AC { char pad_00[0x16]; short class_16; char pad_18[0x2c - 0x18]; float range_2c; };
+struct Type62A1AC { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; char pad_18[0x2c - 0x18]; float range_2c; };
 struct Obj62A1AC { char pad_00[4]; int id_4; };
 
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
@@ -119,6 +132,80 @@ int C_vt62A1AC::M_586070(int v)
 }
 
 #ifndef MATCHED_NATIVE
+// 0x586090 — slot 48 (+0xC0): whether object id is a target worth attacking.
+// Unit class 0x2B never; below 100 hp only when forced (a). The object's
+// player must be active (+0x9C), the attribute +0x10C positive, and its class
+// not 0x3A. Units of type 0x35 take classes 2/20/21/22/53 only; others skip
+// those while attribute +0x15C is 0, skip walls/gates/neutral ids and the
+// listed classes, and need attribute +0x70 / +0x6C for the guarded classes.
+struct Attr62A1AC {
+    char pad_00[0x6c];
+    float f6c;                    // +0x6C
+    float f70;                    // +0x70
+    char pad_74[0x10c - 0x74];
+    float f10c;                   // +0x10C
+    char pad_110[0x15c - 0x110];
+    float f15c;                   // +0x15C
+};
+struct T586090Obj {
+    char pad_00[8];
+    Type62A1AC* type_8;           // +0x08
+    Info62A1AC* info_c;           // +0x0C
+};
+MATCH_FUNC(0x586090)
+int C_vt62A1AC::Accepts_586090(int id, int force)
+{
+    Unit62A1AC* u = unit_04;
+    if (u->type_8->class_16 == 0x2b)
+        return 0;
+    if (!force && u->hp_44 < 100.0f)
+        return 0;
+    T586090Obj* o = (T586090Obj*)u->info_c->table_8c->Find_5EA420(id);
+    if (!o)
+        return 0;
+    if (!o->info_c->f9c)
+        return 0;
+    Type62A1AC* t = o->type_8;
+    short cls = t->class_16;
+    int c = cls;
+    Attr62A1AC* at = unit_04->info_c->attr_a8;
+    if (!(at->f10c > 0.0f))
+        return 0;
+    if (c == 0x3a)
+        return 0;
+    if (unit_04->type_8->id_10 == 0x35) {
+        switch (c) {
+        case 2: case 20: case 21: case 22: case 53:
+            return 1;
+        }
+        return 0;
+    }
+    if (!(at->f15c > 0.0f)) {
+        switch (c) {
+        case 2: case 20: case 21: case 22: case 53:
+            return 0;
+        }
+    }
+    short tid = t->id_10;
+    if (tid == 0x6d || tid == 0x26a || tid == 0x26b || tid == 0x26c || tid == 0x26d)
+        return 0;
+    if (c == 0x1b || c == 0x27)
+        return 0;
+    if ((cls == 0xd || tid == 0x117 || tid == 0x21e || cls == 0x36 || cls == 0x33) && !(at->f70 > 0.0f))
+        return 0;
+    if (tid == 0x9f || tid == 0x114 || tid == 0x68 || tid == 0x52 || tid == 0x32 || tid == 0xc7)
+        return 0;
+    if (c == 0x1e)
+        return 0;
+    if (tid == 0x1ae || tid == 0x275)
+        return 0;
+    if ((c == 0x12 || c == 0x2b) && !(at->f6c > 0.0f))
+        return 0;
+    if ((c == 3 || c == 0x34) && !(at->f70 > 0.0f))
+        return 0;
+    return c != 0x3b;
+}
+
 // 0x586300 — slot 19: whether the player's +0x9C flag is set and the object
 // passes slot +0xC0.
 MATCH_FUNC(0x586300)
@@ -127,6 +214,77 @@ int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
     if (unit_04->info_c->f9c && o)
         return V_C0(o->id_4, 0);
     return 0;
+}
+
+// 0x586330 — slot 57 (+0xE4): pick a damaged object to repair from the
+// per-distance-band object lists (counts 0x772250, 8-byte rows 0x772264):
+// bands 1..2 (1..4 when the player is inactive); skip our own unit, the
+// listed classes, healthy or dying (state >= 3) objects and rows above *r
+// (above 5 unless a; above 2 when inactive) and unreachable ones; the lowest
+// max hp - hp / workers wins per band. -1 when none (or r is 0).
+extern int g_772250[5];
+struct T586330Row { int id; unsigned char n; char pad_5[3]; };
+extern T586330Row* g_772264[5];
+struct T586330Type { char pad_00[0x16]; short class_16; char pad_18[0x2a - 0x18]; short s2a; };
+struct T586330Obj {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    T586330Type* type_8;          // +0x08
+    char pad_0c[0x30 - 0xc];
+    float hp_30;                  // +0x30
+    char pad_34[0x48 - 0x34];
+    unsigned char state_48;       // +0x48
+};
+// WIP: register choice only -- the original keeps the row count byte n in dl
+// and the index i in ebx (ebp = switch temp, then the row pointer); ours puts
+// n in bl, i in ebp. Tried n as int / function-scope / via a row pointer,
+// row pointer for the call, int/short switch local.
+WIP_FUNC(0x586330)
+int C_vt62A1AC::Repair_586330(int a, float* r)
+{
+    if (!r)
+        return -1;
+    V_20(unit_04->x_38, unit_04->y_3c, 1);
+    int best = -1;
+    float bestv = 0;
+    int bands = 2;
+    if (!unit_04->info_c->f9c)
+        bands = 4;
+    for (int lvl = 1; lvl <= bands; lvl++) {
+        for (int i = 0; i < g_772250[lvl - 1]; i++) {
+            if (g_772264[lvl - 1][i].id == ((Obj62A1AC*)unit_04)->id_4)
+                continue;
+            T586330Obj* o = (T586330Obj*)Lookup_419790(g_772264[lvl - 1][i].id);
+            if (!o)
+                continue;
+            switch (o->type_8->class_16) {
+            case 2: case 3: case 13: case 20: case 21: case 22: case 27: case 39:
+            case 49: case 51: case 52: case 53: case 54: case 55:
+                continue;
+            }
+            if ((float)o->type_8->s2a <= o->hp_30)
+                continue;
+            if (o->state_48 >= 3)
+                continue;
+            unsigned char n = g_772264[lvl - 1][i].n;
+            if ((float)n > *r)
+                continue;
+            if (!a && n > 5)
+                continue;
+            if (!unit_04->info_c->f9c && n > 2)
+                continue;
+            if (!unit_04->CanReach_1bc(g_772264[lvl - 1][i].id, 0, 0, -1, -1, 0))
+                continue;
+            float v = (float)o->type_8->s2a - o->hp_30 / (float)g_772264[lvl - 1][i].n;
+            if (best == -1 || v < bestv) {
+                bestv = v;
+                best = o->id_4;
+            }
+        }
+        if (best != -1)
+            return best;
+    }
+    return -1;
 }
 
 // 0x586570 — slot 58: the g_772270 row whose live object (state < 3,

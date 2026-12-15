@@ -577,6 +577,9 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
 // after it, NEW last behind `goto newobs`) still gets NEW right after the
 // loop. Declaring m before found fixed the init-store swap (applied).
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W3-H: the orig `mov eax,ebp; ...; mov [found],eax; je 0x19e` (skips the
+// found reload) suggests `found = i; if (!m) return found;` with eax known;
+// that form (90) and a case-0-first switch (dec chain), while+i++ (68) don't help.
 WIP_FUNC(0x495880)
 int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
 {
@@ -691,6 +694,11 @@ static inline float Abs_495AD0(float v)
 // Bucket RA-CS (docs/wip_analysis.md): only the hoisting order of the two
 // w2: obsI == m->f1c / vert == m->f20 flips, nested if, `int vv = vert`: no change.
 // loop-invariant args differs. Scripts/permute.py: no exact form.
+// W3-H: the two loads are the split-piece reloads at the closed loop's
+// preheader (sched window: data, obsI, vert at equal prio, IL order). ralog
+// colours obsI web 1/2 (prio -2) before vert (-8); orig needs vert first
+// (equal prio would do: vert's tie 49 > 48). Nested ifs/continue/re-indexed
+// m: no change.
 WIP_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {

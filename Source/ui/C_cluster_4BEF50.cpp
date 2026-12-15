@@ -64,10 +64,8 @@ int S4BEF50::Avg_4BEFD0(int n)
 
 // 0x4BF040 — frame tick: the ms since the last tick into +0x108 and the
 // ring, min/max at +0x100/+0x104, logged to the +0x2B0 file when open.
-// WIP: the original keeps `now` in eax (now-prev computed in edx), copies the
-// incremented cursor (inc edx; mov eax,edx) and reloads +0x108 for the ring
-// store; ours CSEs both. [-1]/pointer table views and a 5-round permute
-// climb did not move it.
+// Matched by reading +0x2A4 directly (no `prev` local) and storing +0x108
+// before +0x2A4.
 extern int (__cdecl *g_61C3C8)();
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
 typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, int c);
@@ -81,15 +79,14 @@ public:
     T4BF040Game* field_15f8;      // +0x15F8
 };
 extern T4BF040Comm* g_664520;
-WIP_FUNC(0x4BF040)
+MATCH_FUNC(0x4BF040)
 int S4BEF50::M_4BF040()
 {
     int now = g_61C3C8();
-    int prev = field_2a4;
-    if (prev == now)
+    if (field_2a4 == now)
         return 0;
+    field_108 = now - field_2a4;
     field_2a4 = now;
-    field_108 = now - prev;
     if (++field_2a0 > 100)
         field_2a0 = 0;
     table_10c[field_2a0] = field_108;

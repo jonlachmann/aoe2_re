@@ -28,10 +28,12 @@ class C_vt621A28_Calls {
 public:
     void Reset_492210();
     void Setup_48C330(int a1, int a2, int a3, int a4, int a5);
+    void Load_48C430(int a1, int a2);
 };
 class C_vt621A28_Base {
 public:
     C_vt621A28_Base(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x419FA0
+    C_vt621A28_Base(int a1, int a2, int a3);                           // 0x41A160 (load)
     ~C_vt621A28_Base();                                                // 0x526980
     virtual void vslot_00();
 };
@@ -41,6 +43,41 @@ public:
 class C_vt621A28_Mid : public C_vt621A28_Base {
 public:
     C_vt621A28_Mid(int a1, int a2, int a3, int a4, int a5) : C_vt621A28_Base(a1, a2, a3, a4, a5, 0)
+    {
+        f_a8 = 0;
+        f_ac = 0;
+        f_b0 = 0;
+        f_b4 = 0;
+        f_b8 = 0;
+        f_bc = 0;
+        f_c0 = 0;
+        f_c4 = 0;
+        f_c8 = 0;
+        f_cc = -1;
+        f_d0 = -1;
+        f_d4 = 0;
+        f_d5 = 0;
+        f_d8 = 0;
+        f_e4 = 0;
+        f_e8 = 0;
+        f_ec = 0;
+        f_f0 = 1.0f;
+        f_f4 = 0;
+        f_f8 = 0;
+        f_fc = 0;
+        f_100 = 0;
+        f_104 = -1.0f;
+        f_108 = 0;
+        f_10c = 0;
+        f_110 = 0;
+        f_114 = 0;
+        f_118 = 0;
+        f_11c = 0;
+        f_120 = 0;
+        f_124 = 0;
+    }
+    // 0x48C0B0's load path: base 0x41A160(a1, a2, 0), same clears.
+    C_vt621A28_Mid(int a1, int a2) : C_vt621A28_Base(a1, a2, 0)
     {
         f_a8 = 0;
         f_ac = 0;
@@ -121,6 +158,26 @@ C_vt621A28* C_vt621A28::D_48C090(int flags)
         sub_5F90B0(this);
     return this;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x48C0B0 — load constructor: base 0x41A160(a1, a2, 0), the same field
+// clears as 0x48BF30, vtable, reset via 0x492210 and with a3 != 0 the
+// 0x48C430 load (a1, a2).
+class C_vt621A28_Ctor_48C0B0 : public C_vt621A28_Mid {
+public:
+    C_vt621A28_Ctor_48C0B0(int a1, int a2, int a3);
+};
+MATCH_FUNC(0x48C0B0)
+C_vt621A28_Ctor_48C0B0::C_vt621A28_Ctor_48C0B0(int a1, int a2, int a3)
+    : C_vt621A28_Mid(a1, a2)
+{
+    f_128 = 0;
+    *(int*)this = 0x621a28;
+    ((C_vt621A28_Calls*)this)->Reset_492210();
+    if (a3)
+        ((C_vt621A28_Calls*)this)->Load_48C430(a1, a2);
+}
+#endif
 
 #ifndef MATCHED_NATIVE
 // 0x48C1F0 — destructor body: vtable, reset via 0x492210, then the base

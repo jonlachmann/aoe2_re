@@ -1348,6 +1348,10 @@ void C_pnl_inp::M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
 // Bucket RA-CS (docs/wip_analysis.md): the original leaves ebx unused and puts
 // `this` in ebp, so it had one more register candidate that was coalesced away
 // (look for a missing copy/temp). Scripts/permute.py: no exact form.
+// W3-H ralog: n esi (164), next edi (72), then `this` (prio -1) is coloured
+// last and takes ebx; the orig had a prio > -1 range live across the calls
+// that took ebx and was later deleted. `T** head = &field_f8` and a static
+// inline FreeNodes(this) helper give the same allocation.
 WIP_FUNC(0x4BD5F0)
 void C_pnl_inp::M_4BD5F0()
 {
@@ -1608,6 +1612,12 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
 // (ternary or if/else), explicit `goto copy`, else-inline free+return, and
 // `if (nn == 0)` / pos-before-tail store orders -- all 23+ diff lines.
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W3-H: jumps.sh shows no cross-jump merge; ours places the else-arm guard
+// after the returns (`jle 0xc7`, `test; jne copy`). The `if (p && pos >
+// offset) {..} if (!prev) goto fail;` forms, `offset < pos`, `<=` with arms
+// swapped, a `copy:` label and per-arm free+return (38) all compile the same
+// or worse; `tail = tail->next` / `if (nn == 0)` keep the eax stores (or
+// switch to a &tail->next IV, 29).
 WIP_FUNC(0x4BA6E0)
 int C_pnl_inp::M_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
@@ -1718,6 +1728,9 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W3-H ralog: p web 1/2 (prio 200) is coloured before s (191) and takes esi;
+// s then gets ebp. The orig needs s first (s=esi, p=edi): raise s or cut p's
+// web-1 weight by ~10 (ebx carries +600 from ownDC's only-ebx term).
 WIP_FUNC(0x4BA810)
 int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
 {
@@ -1964,6 +1977,9 @@ struct T4BC750Run {
 struct R4BC750 { int l, t, r, b; };
 
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W3-H ralog (277 diff lines): dc esi (452), p ebp (290), cnt edi, x ebx
+// (136), `this` split piece ebx (127), y ebp (76): ebx is the "only" choice
+// of a dozen low-prio neighbours (+26200), so x/this/y order decides it.
 WIP_FUNC(0x4BC750)
 void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
 {

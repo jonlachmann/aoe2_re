@@ -126,6 +126,113 @@ C_vt629B74* C_vt629B74::D_56E010(int flags)
     return this;
 }
 
+// 0x56E030 — load ctor (from the AI player's 0x56AC30): base 0x411980 (0, id),
+// empty lists, the strategic-number table (0x56C630), then the module state
+// from the save file; the three number lists are rebuilt through their Add
+// paths (the first two inline, the third via 0x440A20).
+#ifndef MATCHED_NATIVE
+extern float g_6611fc;
+extern char g_662be0[];
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
+class B56E030 {
+public:
+    B56E030(int a, int id);        // 0x411980
+    ~B56E030();                    // 0x4119D0
+    void* vtbl_00;
+    char pad_04[0xf0 - 4];
+};
+struct L56E030 : List55FA40 {
+    L56E030() { data = 0; count = 0; limit = 0; cap = 0; }
+    ~L56E030();                    // 0x40B4C0
+};
+struct S56E030 {
+    S56E030();                     // 0x56C630
+    ~S56E030();                    // 0x56CB50
+    char pad[0x3c0];
+};
+class C_vt629B74_56E030 : public B56E030 {
+public:
+    Ai629B74* ai_f0;               // +0xF0
+    int f0f4;                      // +0xF4
+    char name_f8[0x101];           // +0xF8
+    char file_1f9[0x101];          // +0x1F9
+    char pad_2fa[2];
+    int f2fc[4];                   // +0x2FC
+    float f30c[3];                 // +0x30C
+    int f318;                      // +0x318
+    float f31c[3];                 // +0x31C
+    int f328;                      // +0x328
+    int f32c;                      // +0x32C
+    int f330;                      // +0x330
+    int f334;                      // +0x334
+    L56E030 sns_338;               // +0x338
+    L56E030 set_348;               // +0x348
+    L56E030 rest_358;              // +0x358
+    S56E030 sn_368;                // +0x368
+    int f728;                      // +0x728
+    Rules629B74* rules_72c;        // +0x72C
+    int ctx_730;                   // +0x730
+    short f734;                    // +0x734
+    short f736;                    // +0x736
+    int f738;                      // +0x738
+    int failed_73c;                // +0x73C
+    int SetNames_56F350(char* name, int setFile, char* file);
+    C_vt629B74_56E030(int id, int fd);
+};
+// WIP: full size except 20 bytes; register roles only. The original keeps the
+// zero in edi and &f728 / name_f8 in esi (ours swaps them: the zero web is
+// coloured first and takes esi), and the inlined Grow computes cap+32 with
+// `lea edi,[edx+0x20]` (ours `add edx,0x20; mov edi,edx`). Tried: f728 as a
+// mem-init, pointer locals for &f728 / name_f8, a real vptr, 5 Grow spellings.
+WIP_FUNC(0x56E030)
+C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
+    : B56E030(0, id), ai_f0(0)
+{
+    f728 = 0;
+    vtbl_00 = (void*)0x629b74;
+    sub_4BE980(fd, &f0f4, 4);
+    sub_4BE980(fd, &f2fc[0], 4);
+    sub_4BE980(fd, &f2fc[2], 4);
+    sub_4BE980(fd, &f2fc[3], 4);
+    sub_4BE980(fd, f30c, 16);
+    sub_4BE980(fd, f31c, 16);
+    sub_4BE980(fd, &f32c, 4);
+    sub_4BE980(fd, &f330, 4);
+    sub_4BE980(fd, &f334, 4);
+    if (g_6611fc >= 1.5f)
+        sub_4BE980(fd, &f728, 4);
+    int v;
+    sub_4BE980(fd, &v, 4);
+    sub_4BE980(fd, name_f8, v);
+    name_f8[v] = 0;
+    SetNames_56F350(name_f8, 0, 0);
+    strcpy(file_1f9, g_662be0);
+    int cnt;
+    int i;
+    sub_4BE980(fd, &cnt, 4);
+    for (i = 0; i < cnt; i++) {
+        sub_4BE980(fd, &v, 4);
+        sns_338.AddInline(v);
+    }
+    sub_4BE980(fd, &cnt, 4);
+    for (i = 0; i < cnt; i++) {
+        sub_4BE980(fd, &v, 4);
+        set_348.AddInline(v);
+    }
+    sub_4BE980(fd, &cnt, 4);
+    for (i = 0; i < cnt; i++) {
+        sub_4BE980(fd, &v, 4);
+        rest_358.Add(v);
+    }
+    if (g_6611fc >= 9.71f)
+        sub_4BE980(fd, &ctx_730, 4);
+    f734 = 0;
+    f736 = 0;
+    f738 = 0;
+    failed_73c = 0;
+}
+#endif
+
 // 0x56E4F0 — destructor: the +0x368 sub-module (0x56CB50), the three
 // buffers at +0x358/+0x348/+0x338, then the 0x61D6C8 base dtor (0x4119D0).
 // local view kept: dtor views need the address in the class name.
@@ -308,6 +415,63 @@ void C_vt629B74::SetAi_56EEF0(Ai629B74* ai, int noScript)
     this->rules_72c = ai->player_5278->world_8c->rules_1f8;
     if (this->rules_72c && !noScript)
         this->ctx_730 = this->rules_72c->New_40ED90(1000);
+}
+
+// 0x56EF40 — save: the module fields, the strategy name (length + bytes) and
+// the three strategic-number lists (count, then each entry).
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+static inline int& Ref_56EF40(List55FA40& l, int i)
+{
+    if (i > l.cap - 1)
+        l.Grow(i + 1);
+    return *(i + l.data);
+}
+static inline int& At2_56EF40(List55FA40& l, int i)
+{
+    if (i > l.cap - 1)
+        l.Resize_440A20(i + 1);
+    return l.data[i];
+}
+MATCH_FUNC(0x56EF40)
+int C_vt629B74::Save_56EF40(int fd)
+{
+    int v;
+    char buf[260];
+    int i;
+    sub_4BEBD0(fd, &f0f4, 4);
+    sub_4BEBD0(fd, &f2fc[0], 4);
+    sub_4BEBD0(fd, &f2fc[2], 4);
+    sub_4BEBD0(fd, &f2fc[3], 4);
+    sub_4BEBD0(fd, f30c, 16);
+    sub_4BEBD0(fd, f31c, 16);
+    sub_4BEBD0(fd, &f32c, 4);
+    sub_4BEBD0(fd, &f330, 4);
+    sub_4BEBD0(fd, &f334, 4);
+    sub_4BEBD0(fd, &f728, 4);
+    strcpy(buf, name_f8);
+    v = strlen(buf);
+    sub_4BEBD0(fd, &v, 4);
+    sub_4BEBD0(fd, buf, strlen(buf));
+    v = sns_338.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < sns_338.count; i++) {
+        v = At2_56EF40(sns_338, i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = set_348.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < set_348.count; i++) {
+        v = Ref_56EF40(set_348, i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    v = rest_358.count;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < rest_358.count; i++) {
+        v = Ref_56EF40(rest_358, i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    sub_4BEBD0(fd, &ctx_730, 4);
+    return 1;
 }
 
 

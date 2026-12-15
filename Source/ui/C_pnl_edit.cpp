@@ -415,6 +415,74 @@ void __cdecl sub_4B2F30(void* a1, int a2)
         g_61C2F4(p, 0x282, (void*)((a2 != 0) + 1), 0);
 }
 
+// 0x4B3330 — slot +0xD0 (focus): remember the IME open state when losing
+// focus, run the base 0x4A1E20, then move the Win32 focus to the edit window
+// (attaching/opening its IME context and arming the 0xF029 timer 0x4B3550)
+// or back to the draw area's window; pull the text when focus was lost,
+// select all on gain (+0x14C), hide the window when unfocused (+0x108), and
+// notify the parent (slot +0xC4, code 3 gained / 4 lost).
+extern int __stdcall sub_5ED9E8(int himc);                  // ImmGetOpenStatus
+extern int __stdcall sub_5ED9E2(void* hwnd);                // ImmGetContext
+extern int __stdcall sub_5ED9D6(int hwnd, int himc);        // ImmAssociateContext
+extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
+extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
+extern void* (__stdcall *g_61C39C)();                       // GetFocus
+extern int (__stdcall *g_61C300)(void* hwnd);               // SetFocus
+extern int (__stdcall *g_61C304)(void* hwnd, int id, int ms, void* proc); // SetTimer
+extern int g_73E344;
+extern int g_73E348;
+extern int g_73E34C;
+MATCH_FUNC(0x4B3330)
+void C_pnl_edit::Focus_4B3330(int on)
+{
+    int had = field_78;
+    if (!on && field_164 && field_168 && field_170)
+        field_16C = sub_5ED9E8(field_164);
+    Focus_4A1E20(on);
+    if (field_f8) {
+        void* f = g_61C39C();
+        if (field_78) {
+            if (f != field_f8)
+                g_61C300(field_f8);
+            if (!field_164) {
+                if (field_168)
+                    field_164 = sub_5ED9E2(field_f8);
+                else
+                    field_164 = sub_5ED9D6((int)field_f8, 0);
+            }
+            if (field_164 && field_168) {
+                if (field_16C)
+                    g_73E344 = sub_5ED9DC(field_164, 1);
+                else
+                    g_73E344 = sub_5ED9DC(field_164, 0);
+                g_61C304(field_f8, 0xF029, 1, (void*)sub_4B3550);
+                sub_5ED9F4(field_164, 0x15, 4, 0);
+            }
+        } else if (f == field_f8 && f != field_20->hwnd_4) {
+            if (field_164 && field_168) {
+                sub_5ED9F4(field_164, 0x15, 4, 0);
+                sub_4B2F30(field_f8, 0);
+            }
+            g_61C300(field_20->hwnd_4);
+        }
+    }
+    if (had && !field_78) {
+        M_4B3220();
+        slot_08(1);
+    }
+    if (field_f8 && field_78 && !had && field_14c)
+        g_61C2F4(field_f8, 0xB1, 0, (void*)-1);
+    if (!g_73E348 && field_f8 && !field_78 && !field_108) {
+        g_61C2FC(field_f8, 0);
+        field_108 = 1;
+    }
+    if (field_78) {
+        g_73E34C = 0;
+        field_40->slot_49(this, 3, 0, 0);
+    } else
+        field_40->slot_49(this, 4, 0, 0);
+}
+
 #ifndef MATCHED_NATIVE
 
 MATCH_FUNC(0x4B2F60)
@@ -793,5 +861,130 @@ int C_pnl_edit::M_4B3DB0(int ch)
     }
     MessageBeep(0xffffffff);
     return 0;
+}
+#endif  // MATCHED_NATIVE
+
+// 0x4B4030 — pnl_edit::draw: clear +0x38; when visible, pre-draw (slot +0x28)
+// and paint the background (focused +0x10C: the +0x128 colour's palette
+// index; else the parent's background, slot +0x3C for frame styles 2..7 or
+// +0x34 when the parent has no +0x84; else colour +0xF3), then the +0x154
+// frame style (1 frame, 2/5 two-colour, 3/6 four-colour, 4/7 six-colour
+// bevels from +0x158..+0x15D). When the edit window is active: focused it is
+// shown and invalidated; unfocused it is hidden and
+// its text drawn on the area's DC (shadow +0x11C offset by one, text +0x118).
+// VC6 tail-duplicates the final post-draw into the show-window branch.
+#ifndef MATCHED_NATIVE
+struct T4B4030Rect { int l, t, r, b; };
+extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(int pal, unsigned int color);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(int dc, int rgn);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, unsigned int color);
+extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, T4B4030Rect* r,
+                                                           unsigned int fmt, void* params);
+MATCH_FUNC(0x4B4030)
+void C_pnl_edit::Draw_4B4030()
+{
+    field_38 = 0;
+    if (!field_70)
+        return;
+    slot_10(0);
+    if (field_10C && field_6c && field_78)
+    {
+        unsigned char c = (unsigned char)GetNearestPaletteIndex(
+            ((int*)field_20->field_00)[2], field_114[5]);
+        field_20->Fill_460180(field_24, c);
+    }
+    else if (field_40)
+    {
+        if (field_154 >= 2 && field_154 <= 7)
+            field_40->DrawBackground_3C(field_24);
+        else if (!field_40->field_84)
+            field_40->DrawBackground_34(field_24);
+    }
+    else
+        field_20->Fill_460180(field_24, field_f3);
+    if (field_154)
+    {
+        if (field_20->Lock_45FD90(0x653704, 1))
+        {
+            switch (field_154)
+            {
+            case 1:
+                field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1,
+                                           field_10 + field_18 - 1, array_158[0]);
+                break;
+            case 2:
+                field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1,
+                                        field_10 + field_18 - 1, array_158[5], array_158[0]);
+                break;
+            case 3:
+                field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1,
+                                        field_10 + field_18 - 1, array_158[5], array_158[4],
+                                        array_158[1], array_158[0]);
+                break;
+            case 4:
+                field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1,
+                                        field_10 + field_18 - 1, array_158[5], array_158[4],
+                                        array_158[3], array_158[2], array_158[1], array_158[0]);
+                break;
+            case 5:
+                field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1,
+                                        field_10 + field_18 - 1, array_158[0], array_158[5]);
+                break;
+            case 6:
+                field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1,
+                                        field_10 + field_18 - 1, array_158[0], array_158[1],
+                                        array_158[4], array_158[5]);
+                break;
+            case 7:
+                field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1,
+                                        field_10 + field_18 - 1, array_158[0], array_158[1],
+                                        array_158[2], array_158[3], array_158[4], array_158[5]);
+                break;
+            }
+        }
+        field_20->Unlock_45FE10(0x653704);
+    }
+    if (field_f8 && field_6c)
+    {
+        if (field_78)
+        {
+            if (field_108)
+            {
+                g_61C2FC(field_f8, 5);
+                g_61C278(field_f8, 0, 1);
+                field_108 = 0;
+            }
+        }
+        else
+        {
+            if (!field_108)
+            {
+                g_61C2FC(field_f8, 0);
+                field_108 = 1;
+            }
+            int dc = field_20->GetDC_45FE50(0x653704);
+            if (dc)
+            {
+                SelectClipRgn(dc, field_8c);
+                int old = SelectObject(dc, field_130);
+                SetBkMode(dc, 1);
+                SetTextColor(dc, field_114[2]);
+                T4B4030Rect r;
+                r.l = field_138 - 1;
+                r.t = field_13c + 1;
+                r.r = field_140 - 1;
+                r.b = field_144 + 1;
+                DrawTextExA(dc, (char*)field_100, -1, &r, field_148, 0);
+                SetTextColor(dc, field_114[1]);
+                DrawTextExA(dc, (char*)field_100, -1, (T4B4030Rect*)&field_138, field_148, 0);
+                SelectObject(dc, old);
+                SelectClipRgn(dc, 0);
+                field_20->ReleaseDC_45FEA0(0x653704);
+            }
+        }
+    }
+    slot_11();
 }
 #endif  // MATCHED_NATIVE

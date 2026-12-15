@@ -76,5 +76,6 @@ public:
     void M_4C4100(int a1, int a2, int a3);
     void M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5);
     void M_4C4C00(int a1, int a2, int a3, int a4);
+    void M_4C4DD0(int a1, int a2, int a3, int a4);
     void M_4BF890(GridNode4BF6B0* a1);
 };

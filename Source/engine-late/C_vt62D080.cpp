@@ -232,6 +232,152 @@ S5DEF00_5DEFD0::~S5DEF00_5DEFD0()
 }
 #endif
 
+// 0x5DF370 — main game view slot 77 (+0x134): arrow-key scrolling. In game
+// modes 4..7 with our window foreground and the +0x78 flag set: on screen 0x12
+// each held arrow moves the +0x10C world's +0x1A4 object (slot +0x38) by
+// cfg+0x8DC; otherwise the arrows scroll the world (0x4ACA30) by an elapsed-
+// time step clamped to cfg+0x8D8 (double for vertical), as 0x5DF040 does for
+// the mouse. Redraws this view and +0x8B0 when anything moved.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
+struct E5DF_KCfg {
+    char pad_00[0x8d4];
+    unsigned step_div;            // +0x8D4
+    float max_step;               // +0x8D8
+    float obj_step;               // +0x8DC
+};
+class E5DF_KObj {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual float Move(float x, float y, int a3);                // +0x38
+    char pad_04[0x38 - 4];
+    float x;                      // +0x38
+    float y;                      // +0x3C
+};
+class E5DF_KWorld {
+public:
+    char pad_00[0x168];
+    float x;                      // +0x168
+    float y;                      // +0x16C
+    char pad_170[0x1a4 - 0x170];
+    E5DF_KObj* obj_1a4;           // +0x1A4
+    void Scroll_4ACA30(float x, float y, int a3);
+};
+class E5DF_KView : public E5DF_Panel {
+public:
+    char pad_04[0x20 - 4];
+    E5DF_Area* area;              // +0x20
+    char pad_24[0x78 - 0x24];
+    int f78;                      // +0x78
+    char pad_7c[0x10c - 0x7c];
+    E5DF_KWorld* world;           // +0x10C
+    char pad_110[0x8b0 - 0x110];
+    E5DF_Panel* f8b0;             // +0x8B0
+    char pad_8b4[0x8c4 - 0x8b4];
+    unsigned long last_8c4;       // +0x8C4
+    int scrolling_8c8;            // +0x8C8
+    int KeyScroll_5DF370();
+};
+// WIP (full size). TU-state sensitive like 0x5DF040: here VC6 sinks `elapsed =
+// now - last` into the else arm (the `(elapsed = 0, 1)` trick does not hold it);
+// as the first function of a TU it stays ahead as in the orig. Left then: the
+// orig calls the first +0x1A4 Move through `o` (esi; condition temp in eax), ours
+// through the CSE'd condition temp (ecx); and the orig loads +0x8B0 into ebp
+// (`mov ecx,ebp` before the call), ours into ecx. Tried: o in the condition /
+// o->Move first (coalesces into esi), o at function/block scope, a reassigned
+// view local or inline helper for the +0x8B0 redraw, SP3, permute --climb 6.
+WIP_FUNC(0x5DF370)
+int E5DF_KView::KeyScroll_5DF370()
+{
+    int moved = 0;
+    int mode;
+    if (!g_6645c4->Hook_41F660(0)
+        && ((mode = g_6645c4->field_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)
+        && GetForegroundWindow() == this->area->hwnd
+        && this->f78) {
+    {
+        unsigned char keys[256];
+        GetKeyboardState(keys);
+        short dx = 0;
+        short dy = 0;
+        E5DF_KCfg* cfg = (E5DF_KCfg*)g_6645c4->field_24;
+        if (g_6645c4->field_1DC == 0x12 && this->world && this->world->obj_1a4) {
+            E5DF_KObj* o = this->world->obj_1a4;
+            if (keys[0x26] > 1) {
+                this->world->obj_1a4->Move(o->x + cfg->obj_step, o->y - cfg->obj_step, 0);
+                moved = 1;
+            }
+            if (keys[0x28] > 1) {
+                this->world->obj_1a4->Move(o->x - cfg->obj_step, o->y + cfg->obj_step, 0);
+                moved = 1;
+            }
+            if (keys[0x25] > 1) {
+                this->world->obj_1a4->Move(o->x - cfg->obj_step, o->y - cfg->obj_step, 0);
+                moved = 1;
+            }
+            if (keys[0x27] > 1) {
+                this->world->obj_1a4->Move(o->x + cfg->obj_step, o->y + cfg->obj_step, 0);
+                moved = 1;
+            }
+        } else if (this->world) {
+            if (keys[0x25] > 1)
+                dx = -1;
+            else if (keys[0x27] > 1)
+                dx = 1;
+            if (keys[0x26] > 1)
+                dy = -1;
+            else if (keys[0x28] > 1)
+                dy = 1;
+            if (dx || dy) {
+                unsigned long now = timeGetTime();
+                unsigned long elapsed = now - this->last_8c4;
+                float step;
+                if (!this->scrolling_8c8 && (elapsed = 0, 1)) {
+                    step = 1.0f;
+                    this->scrolling_8c8 = 1;
+                } else {
+                    step = (float)elapsed / (float)cfg->step_div;
+                    float whole = (float)(int)step;
+                    step = whole + ((step - whole < 0.5f) ? 0.0f : 0.5f);
+                }
+                if (step > cfg->max_step)
+                    step = cfg->max_step;
+                if (step > 0.0f) {
+                    float step2 = step + step;
+                    if (step2 > cfg->max_step)
+                        step2 = cfg->max_step;
+                    if (dx == -1)
+                        this->world->Scroll_4ACA30(this->world->x - step, this->world->y - step, 0);
+                    else if (dx == 1)
+                        this->world->Scroll_4ACA30(step + this->world->x, step + this->world->y, 0);
+                    if (dy == -1)
+                        this->world->Scroll_4ACA30(step2 + this->world->x, this->world->y - step2, 0);
+                    else if (dy == 1)
+                        this->world->Scroll_4ACA30(this->world->x - step2, step2 + this->world->y, 0);
+                    this->last_8c4 = now;
+                    moved = 1;
+                }
+            }
+        }
+        if (!dx && !dy)
+            this->scrolling_8c8 = 0;
+    }
+    if (moved) {
+        this->SetRedraw(1);
+        E5DF_Panel* p = this->f8b0;
+        if (p)
+            p->SetRedraw(1);
+    }
+    return moved;
+    }
+    this->scrolling_8c8 = moved;
+    return 0;
+}
+#endif
+
 // Main game view (0x62D080) input/mouse slot overrides. One local view: slots
 // 8 (+0x20 set redraw), 63 (+0xFC 0x5E0F30), 64 (+0x100 0x5E0F80), 65 (+0x104).
 class E5DF_VWorld {
@@ -535,7 +681,9 @@ public:
     E5E2Obj* Make_524690(int id, int a2, int a3, int a4, int a5, char flags, int a7);
 };
 struct E5E2Table {
-    char pad_00[0x70];
+    char pad_00[0x4c];
+    E5E2Player** players_4c;      // +0x4C
+    char pad_50[0x70 - 0x50];
     E5E2Mgr* mgr_70;              // +0x70
 };
 struct E5E2Entry {                // 0x14 bytes
@@ -564,7 +712,8 @@ public:
     virtual void v44();
     virtual unsigned char Cmd_b4(E5E2Obj* o, float x, float y);  // +0xB4
     virtual unsigned char Cmd_b8(E5E2Obj* o, float x, float y);  // +0xB8
-    virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
+    virtual void v47(); virtual void v48(); virtual void v49();
+    virtual char Place_c8(int pl, float x, float y, int a4);     // +0xC8
     virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
     virtual void Goto_dc(float x, float y, float z);             // +0xDC
     char pad_04[0x88 - 4];
@@ -633,7 +782,9 @@ public:
 };
 class E5E2_View {
 public:
-    char pad_00[0x40];
+    char pad_00[0x20];
+    struct T5DF7Area* area_20;    // +0x20
+    char pad_24[0x40 - 0x24];
     E5DFOwner40* owner_40;        // +0x40
     char pad_44[0xf0 - 0x44];
     unsigned char mouse_f0;       // +0xF0 panel mouse state
@@ -678,6 +829,8 @@ public:
     void M_5D40F0(int a, int b, int c, int d);
     int Slot45_5E0C90(int x, int y, int ctrl, int shift);
     int Slot40_5DFF50(int x, int y, int c, int d);
+    unsigned char Click_5E1070(int x, int y, int notify);
+    int Slot37_5DF7F0(int a, int b, int c, int d);
 };
 
 // 0x5C5500 — clear the view's live markers, then run the game object's
@@ -759,6 +912,197 @@ void E5E2_View::ClearMarks_5E2850()
     }
     mark_next_920 = 0;
 }
+
+// 0x5DF7F0 — slot 37 (+0x94, button up) base: in game modes 4..7 (no
+// 0x41F660 hold), by screen: 18 select the picked unit and warp the cursor to
+// its box (slot +0xFC code 4); 1 place for the selected player (its +0x74
+// controller, else gaia's); 9/10/19/22 drop the selection (screen 19 resets
+// the game screen) then slot +0xFC code 9; 2/3/17 drop it and 21: code 3;
+// 24 notify the +0x40 owner (0x19 unit / 0x1A point + 0x5D40F0 box); 15 the
+// garrison pick: record the unit (+0x178) and its four +0x1C8 riders (+0x17C)
+// at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
+// capture the mouse.
+#ifndef MATCHED_NATIVE
+struct T5DF7Kind { char pad_00[0x10]; short w10; char pad_12[4]; short w16; };
+struct T5DF7Owner { char pad_00[0x9c]; short w9c; };
+struct T5DF7Sel {
+    char pad_00[0x424];
+    short a_424;
+    short b_426;
+    unsigned char c_428;
+    void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
+};
+class T5DF7Lv18 { public: unsigned char M_41ABD0(); };
+class T5DF7Lv10 { public: unsigned char M_526430(); };
+class T5DF7Unit {
+public:
+    void Box_52AD70(short* x0, short* y0, short* x1, short* y1);
+};
+class T5DF7Ctl {
+public:
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void c8(); virtual void c9();
+    virtual void Prep_28(float* x, float* y, void* table, int flag);  // +0x28
+};
+struct T5DF7Draw { char pad_00[0x3d]; unsigned char b3d; };
+struct T5DF7Area { T5DF7Draw* draw_0; void* hwnd_4; };
+struct tagPOINT_5DF7 { long x, y; };
+extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* h, tagPOINT_5DF7* p);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* h, tagPOINT_5DF7* p);
+static inline unsigned char Level_5DF7F0(E5E2Obj* u)
+{
+    if (u->attr_18)
+        return ((T5DF7Lv18*)u->attr_18)->M_41ABD0();
+    if (u->attr_10)
+        return ((T5DF7Lv10*)u->attr_10)->M_526430();
+    return 0x14;
+}
+#define SV_5DF7F0 ((E5DF_SView*)this)
+#define CTLS_5DF7F0(p) (*(T5DF7Ctl***)((char*)(p) + 0x74))
+// WIP (full size, 3 local diffs): (1) case 15's Pick argument loads rotate
+// (orig player in edx / pick in ecx, ours ecx / eax); (2) the `out` (+0x17C)
+// spill store lands at its definition, the orig stores it in the 0x50 arm
+// (defining it there instead makes SP5 cross-jump case 9's code-9 tail into
+// case 15's); (3) the rider base is `mov ebp,[f178]; add ebp,0x1C8`, orig
+// `mov eax,[f178]; lea ebp,[eax+0x1C8]`. Tried: &sub[0], index loop, an f178
+// local, ?: / macro min (the explicit per-arm `if (lv >= L) lv = L` matches).
+WIP_FUNC(0x5DF7F0)
+int E5E2_View::Slot37_5DF7F0(int a, int b, int c, int d)
+{
+    short x0, y0, x1, y1;
+    tagPOINT_5DF7 pt;
+    E5E2Pick pick;
+    int mode;
+    if (!g_6645c4->Hook_41F660(0)
+        && ((mode = g_6645c4->field_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)) {
+    int screen = g_6645c4->field_1DC;
+    switch (screen) {
+    case 18:
+        if (Pick_5E1A50(0x29, 0, a, b, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34) {
+            player_10c->Unsel_4AD800();
+            player_10c->Add_4AD680(pick.obj, 1);
+            ((E5E2VT*)this)->Redraw_20(1);
+            if (pick.obj->attr_10) {
+                ((T5DF7Unit*)pick.obj)->Box_52AD70(&x0, &y0, &x1, &y1);
+                pt.x = pick.sx - x0;
+                pt.y = pick.sy - y0;
+                if (area_20->draw_0->b3d == 1)
+                    ClientToScreen(area_20->hwnd_4, &pt);
+                if (area_20->draw_0->b3d == 1)
+                    ScreenToClient(area_20->hwnd_4, &pt);
+                SV_5DF7F0->Slot63(4, pt.x, pt.y, c, d);
+            }
+        }
+        return 1;
+    case 1:
+        if (Pick_5E1A50(0x28, 0, a, b, &pick, 0, 1) == 0x33) {
+            Clamp_5E2690(&pick.x);
+            int pl = g_6645c4->field_424;
+            if (pl != -1) {
+                T5DF7Ctl* ctl = CTLS_5DF7F0(player_10c)[pl];
+                if (ctl) {
+                    ctl->Prep_28(&pick.x, &pick.y, table_108, 0);
+                    player_10c->Place_c8(pl, pick.x, pick.y, 0);
+                    return 1;
+                }
+                ctl = CTLS_5DF7F0(table_108->players_4c[0])[pl];
+                if (ctl) {
+                    ctl->Prep_28(&pick.x, &pick.y, table_108, 0);
+                    table_108->players_4c[0]->Place_c8(pl, pick.x, pick.y, 0);
+                }
+            }
+        }
+        return 1;
+    case 9:
+    case 10:
+    case 19:
+    case 22:
+        if (player_10c->sel_1a4) {
+            player_10c->Unsel_4AD800();
+            ((E5E2VT*)this)->Redraw_20(1);
+        }
+        if (screen == 0x13)
+            g_6645c4->slot_004(screen, 0);
+        SV_5DF7F0->Slot63(9, a, b, c, d);
+        return 1;
+    case 2:
+    case 3:
+    case 17:
+        if (player_10c->sel_1a4) {
+            player_10c->Unsel_4AD800();
+            ((E5E2VT*)this)->Redraw_20(1);
+        }
+    case 21:
+        SV_5DF7F0->Slot63(3, a, b, c, d);
+        return 1;
+    case 24: {
+        char r = Pick_5E1A50(0x2a, 1, a, b, &pick, 0, 1);
+        if (owner_40) {
+            if (r == 0x34) {
+                owner_40->Notify_c4(this, 0x19, pick.obj, (int)pick.obj);
+                player_10c->Add_4AD680(pick.obj, 1);
+            } else {
+                owner_40->Notify_c4(this, 0x1a, (E5E2Obj*)(int)pick.x, (int)pick.y);
+                M_5D40F0((int)pick.x, (int)pick.y, (int)pick.x, (int)pick.y);
+            }
+            ((E5E2VT*)this)->Redraw_20(1);
+        }
+        g_6645c4->slot_004(0, 0);
+        return 1;
+    }
+    case 15:
+        if (Pick_5E1A50(0x29, 0, a, b, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34
+            && ((T5DF7Kind*)pick.obj->kind_8)->w16 != 0x22) {
+            unsigned char lv = Level_5DF7F0(pick.obj);
+            f8cc = (E5E2Obj*)g_6645c4->M_41F840();
+            g_6645c4->slot_005(((T5DF7Owner*)pick.obj->owner_c)->w9c);
+            ((T5DF7Sel*)g_6645c4)->Set(((T5DF7Kind*)pick.obj->kind_8)->w10, 0, 0);
+            f178 = pick.obj;
+            pick.obj->b48 = 7;
+            E5E2Obj** out = f17c;
+            for (int i = 0; i < 4; i++)
+                f17c[i] = 0;
+            if (f178->kind_8->kind_4 == 0x50) {
+                ((T5DF7Sel*)g_6645c4)->Set(((T5DF7Kind*)pick.obj->kind_8)->w10, 0, 0);
+                E5E2Obj** src = f178->sub_1c8;
+                for (int k = 0; k < 4; k++, src++, out++) {
+                    E5E2Obj* u = *src;
+                    if (u) {
+                        if (u->attr_18) {
+                            if (lv >= ((T5DF7Lv18*)u->attr_18)->M_41ABD0())
+                                lv = ((T5DF7Lv18*)u->attr_18)->M_41ABD0();
+                        } else if (u->attr_10) {
+                            if (lv >= ((T5DF7Lv10*)u->attr_10)->M_526430())
+                                lv = ((T5DF7Lv10*)u->attr_10)->M_526430();
+                        } else if (lv >= 0x14)
+                            lv = 0x14;
+                        *out = u;
+                        u->b48 = 7;
+                    }
+                }
+            }
+            if (lv == 0)
+                ((E5E2VT*)this)->Redraw_20(2);
+            g_6645c4->slot_004(8, 1);
+            if (f178->attr_10) {
+                ((T5DF7Unit*)f178)->Box_52AD70(&x0, &y0, &x1, &y1);
+                pt.x = pick.sx - x0;
+                pt.y = pick.sy - y0;
+                if (area_20->draw_0->b3d == 1)
+                    ClientToScreen(area_20->hwnd_4, &pt);
+            }
+            SV_5DF7F0->Slot63(9, a, b, c, d);
+        }
+        return 1;
+    default:
+        SV_5DF7F0->CaptureMouse_4A1C70();
+        return 1;
+    }
+    }
+    return 0;
+}
+#endif
 
 // 0x5DFF50 — slot 40 (left button down) base: in game modes 4..7. With
 // +0x16C set: cancel (slot +0x104; on screen 0x15 re-run the +0x148 box), then
@@ -1170,6 +1514,202 @@ int E5E2_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     return 0;
 #endif
 }
+
+// 0x5E1070 — slot 71 (+0x11C): click at (x, y) on the map. Picks the map
+// point (0x5E1A50 mode 0x28), clamps it and runs the selected player's
+// controller (+0x74[+0x424]) prepare (+0x28) and command (+0x24). Result 0:
+// screen 1 places through the player's +0xC8 (game slot 4 when `notify`);
+// screen 8 moves the +0x178 unit (and the four +0x17C units by the same
+// offset) in state 1, else creates one (+0xA4), applies the type's variant
+// and random frame, records the selection; redraws (2 when the unit's level
+// is 0). Result 9 on screen 8: the new unit (+0xA4) targets the clicked unit
+// (+0x1C4 of a 0x50-class one) and returns 9.
+#ifndef MATCHED_NATIVE
+class T5E10Type { public: char pad_00[0x5e]; short w5e; short w60; char pad_62[0x70 - 0x62]; unsigned char b70; };
+class T5E10Attr18 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void Set_1c(void* a, short v);                       // +0x1C
+    unsigned char M_41ABD0();
+};
+class T5E10Unit {
+public:
+#define T5E10V(n) virtual void u##n##a(); virtual void u##n##b(); virtual void u##n##c(); \
+    virtual void u##n##d();
+    T5E10V(0) T5E10V(1) T5E10V(2)
+    virtual void u3a(); virtual void u3b();
+    virtual float Move_38(float x, float y, int a3);              // +0x38
+    virtual void u3d();
+    T5E10V(4) T5E10V(5) T5E10V(6) T5E10V(7) T5E10V(8) T5E10V(9) T5E10V(10) T5E10V(11)
+    T5E10V(12) T5E10V(13)
+#undef T5E10V
+    virtual void Target_e0(T5E10Unit* t, int a2);                 // +0xE0
+    char pad_04[4];
+    E5E2Kind* kind_8;             // +0x08
+    char pad_0c[4];
+    E5DFAttr10* attr_10;          // +0x10
+    char pad_14[4];
+    T5E10Attr18* attr_18;         // +0x18
+    char pad_1c[0x38 - 0x1c];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x1c4 - 0x40];
+    T5E10Unit* ref_1c4;           // +0x1C4
+    char pad_1c8[0x21c - 0x1c8];
+    unsigned char b21c;           // +0x21C
+    void M_52C200(char v);
+};
+class T5E10Ctl {
+public:
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void c8(); 
+    virtual unsigned char Cmd_24(void* player, float x, float y, int* id, char sel, char b6c,
+                                 int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
+    virtual void Prep_28(float* x, float* y, void* table, int flag);                  // +0x28
+    char pad_04[0x18 - 4];
+    T5E10Type* type_18;           // +0x18
+    char pad_1c[0x6c - 0x1c];
+    char b6c;                     // +0x6C
+};
+class T5E10Game {
+public:
+#define T5E10V(n) virtual void g##n##a(); virtual void g##n##b(); virtual void g##n##c(); \
+    virtual void g##n##d();
+    T5E10V(0) T5E10V(1) T5E10V(2) T5E10V(3) T5E10V(4) T5E10V(5) T5E10V(6) T5E10V(7) T5E10V(8)
+    T5E10V(9)
+    virtual void g10x();
+    virtual T5E10Unit* Make_a4(int pl, float x, float y, int a4, int a5);        // +0xA4
+    virtual void g10b(); virtual void g10c(); virtual void g10d();
+    T5E10V(11)
+    virtual void g12x();
+    virtual char Place_c8(int pl, float x, float y, int a4);                      // +0xC8
+#undef T5E10V
+    char pad_04[0x74 - 4];
+    T5E10Ctl** ctls_74;           // +0x74
+};
+struct T5E10Sel {
+    char pad_00[0x424];
+    short a_424;
+    short b_426;
+    unsigned char c_428;
+    void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
+};
+class T5E10World { public: T5E10Unit* GetObject_5EA420(int id); };
+// Inline world getter: loads the id into edx ahead of the world (orig order).
+static inline T5E10World* W_5E1070() { return (T5E10World*)g_6645c4->field_41c; }
+extern int __cdecl rand_5FCA45();
+static inline unsigned char Level_5E1070(T5E10Unit* u)
+{
+    if (u->attr_18)
+        return u->attr_18->M_41ABD0();
+    if (u->attr_10)
+        return u->attr_10->M_526430();
+    return 0x14;
+}
+#define GAME_5E1070 ((T5E10Game*)g_6645c4->M_41F840())
+MATCH_FUNC(0x5E1070)
+unsigned char E5E2_View::Click_5E1070(int x, int y, int notify)
+{
+    char sel = 1;
+    int id = -1;
+    E5E2Pick pick;
+    if (!g_6542c0)
+        return 0;
+    if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33)
+        return 0;
+    Clamp_5E2690(&pick.x);
+    int pl = g_6645c4->field_424;
+    if (pl == -1)
+        return 0;
+    if (GAME_5E1070->ctls_74[pl] == 0)
+        return 0;
+    T5E10Ctl* ctl = GAME_5E1070->ctls_74[pl];
+    int flag = 1;
+    if (g_6645c4->field_1E0 == 3)
+        flag = 0;
+    ctl->Prep_28(&pick.x, &pick.y, table_108, flag);
+    if (g_6645c4->field_1DC == 8)
+        sel = 0;
+    int r = ctl->Cmd_24(g_6645c4->M_41F840(), pick.x, pick.y, &id, sel, ctl->b6c,
+                                  0, 1, 1, 1, 0, 0);
+    if (r == 0) {
+        int screen = g_6645c4->field_1DC;
+        if (screen == 1) {
+            if (!GAME_5E1070->Place_c8(pl, pick.x, pick.y, 0))
+                return 0;
+            if (notify)
+                g_6645c4->slot_004(0, 0);
+            return 1;
+        }
+        if (screen != 8)
+            return 0;
+        T5E10Unit* u;
+        if (g_6645c4->field_1E0 == 1) {
+            for (int i = 0; i < 4; i++) {
+                T5E10Unit* v = (T5E10Unit*)f17c[i];
+                if (v)
+                    v->Move_38(pick.x - f178->x_38 + v->x_38, pick.y - f178->y_3c + v->y_3c, 0);
+            }
+            u = (T5E10Unit*)f178;
+            u->Move_38(pick.x, pick.y, 0);
+        } else {
+            u = GAME_5E1070->Make_a4(pl, pick.x, pick.y, 0, 1);
+            if (!u)
+                return 0;
+            if (ctl && ctl->type_18 && (ctl->type_18->b70 & 4)) {
+                short v = g_6645c4->field_426;
+                short n;
+                if (ctl->type_18->w60 == 1) {
+                    if (u->attr_18)
+                        u->attr_18->Set_1c(u->attr_10, (unsigned char)v);
+                    if (u->kind_8->kind_4 == 0x50)
+                        u->b21c = (unsigned char)v;
+                    short m = ctl->type_18->w5e;
+                    n = (short)(rand_5FCA45() * m / 0x7fff);
+                    if (n >= m)
+                        n = m - 1;
+                } else {
+                    u->M_52C200((char)v);
+                    short m = ctl->type_18->w60;
+                    n = (short)(rand_5FCA45() * m / 0x7fff);
+                    if (n >= m)
+                        n = m - 1;
+                }
+                ((T5E10Sel*)g_6645c4)->Set(pl, n, g_6645c4->field_428);
+            }
+        }
+        if (!u)
+            return 0;
+        if (Level_5E1070(u) == 0) {
+            ((E5E2VT*)this)->Redraw_20(2);
+            return 1;
+        }
+        ((E5E2VT*)this)->Redraw_20(1);
+        return 1;
+    }
+    if (r == 9 && g_6645c4->field_1DC == 8) {
+        T5E10Unit* t = W_5E1070()->GetObject_5EA420(id);
+        if (!t)
+            return 0;
+        T5E10Unit* q = GAME_5E1070->Make_a4(pl, pick.x, pick.y, 0, 1);
+        if (!q)
+            return 0;
+        if (t->kind_8->kind_4 == 0x50) {
+            if (t->ref_1c4) {
+                q->Target_e0(t->ref_1c4, 0);
+                return 9;
+            }
+            q->Target_e0(t, 0);
+            return 9;
+        }
+        q->Target_e0(t, 0);
+        return 9;
+    }
+    return 0;
+}
+#endif
 
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
 // unless the pick hit the 0x32 class; a successful command drops marker

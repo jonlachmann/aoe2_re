@@ -88,6 +88,109 @@ C_vt628E24_548220::C_vt628E24_548220(T548120Unit* unit, int target)
         unit_08->Get_52BDA0()->M_412BF0(0x277);
     }
 }
+
+// 0x5482B0 — destructor: tell the unit (when it has a sound object) via its
+// +0x170 slot (0x1FA / 0x277); if the world is not in play-state 0x29 and
+// +0x44 is 1, clear it, restore the type's +0x18 graphic and recreate the
+// four +0x1C8 attachments from the type's +0x1D0 ids at the +0x1D8/+0x1E8
+// offsets; then the base action dtor 0x409630.
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "engine-late/C_vt62D238.hpp"
+class K5482B0 {
+public:
+    char pad_00[0x30];
+    int f30;                      // +0x30
+    char pad_34[0x1c4 - 0x34];
+    void* owner_1c4;              // +0x1C4
+};
+class P5482B0;
+class T5482B0Type {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06();
+    virtual K5482B0* Make_1C(P5482B0* owner, float x, float y, float z);   // +0x1C
+};
+class P5482B0 { public: char pad_00[0x74]; T5482B0Type** types_74; };
+struct M5482B0 {
+    char pad_00[0x18];
+    int gfx_18;                   // +0x18
+    char pad_1c[0x1d0 - 0x1c];
+    short att_1d0[4];             // +0x1D0
+    float dx_1d8[4];              // +0x1D8
+    float dy_1e8[4];              // +0x1E8
+};
+class U5482B0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void SetGraphic_40(int g);                                     // +0x40
+    virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+    virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c();
+    virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20();
+    virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24();
+    virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28();
+    virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c();
+    virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30();
+    virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34();
+    virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38();
+    virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c();
+    virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40();
+    virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44();
+    virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48();
+    virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c();
+    virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50();
+    virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54();
+    virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58();
+    virtual void s59(); virtual void s5a(); virtual void s5b();
+    virtual void Notify_170(int a, int b, int c, int d, int e, int f);      // +0x170
+    void* Get_52BDA0();
+    int id_04;                    // +0x04
+    M5482B0* master_08;           // +0x08
+    P5482B0* owner_0c;            // +0x0C
+    char pad_10[0x30 - 0x10];
+    int f30;                      // +0x30
+    char pad_34[0x38 - 0x34];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+    char pad_44[0x1c8 - 0x44];
+    K5482B0* att_1c8[4];          // +0x1C8
+};
+static inline C_vt62D238* W5482B0() { return g_6645c4->field_41c; }
+class C_vt628E24_5482B0 : public T548120Action {
+public:
+    ~C_vt628E24_5482B0();
+};
+MATCH_FUNC(0x5482B0)
+C_vt628E24_5482B0::~C_vt628E24_5482B0()
+{
+    if (((U5482B0*)unit_08)->Get_52BDA0()) {
+        U5482B0* u = (U5482B0*)unit_08;
+        u->Notify_170(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
+    }
+    if (W5482B0()->game_state_29 == 0 && b44 == 1) {
+        b44 = 0;
+        ((U5482B0*)unit_08)->SetGraphic_40(((U5482B0*)unit_08)->master_08->gfx_18);
+        M5482B0* m = ((U5482B0*)unit_08)->master_08;
+        for (int i = 0; i < 4; i++) {
+            short id = m->att_1d0[i];
+            if (id != -1) {
+                U5482B0* u = (U5482B0*)unit_08;
+                ((U5482B0*)unit_08)->att_1c8[i] =
+                    u->owner_0c->types_74[m->att_1d0[i]]->Make_1C(
+                        u->owner_0c, u->x_38 + m->dx_1d8[i],
+                        m->dy_1e8[i] + u->y_3c, u->z_40);
+                if (((U5482B0*)unit_08)->att_1c8[i]) {
+                    ((U5482B0*)unit_08)->att_1c8[i]->owner_1c4 = unit_08;
+                    ((U5482B0*)unit_08)->att_1c8[i]->f30 = ((U5482B0*)unit_08)->f30;
+                }
+            }
+        }
+    }
+}
 #endif
 
 // 0x548400 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) / +0x2C.

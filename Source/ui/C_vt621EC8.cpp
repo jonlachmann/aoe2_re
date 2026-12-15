@@ -157,6 +157,50 @@ S499E40Value* S499E40::Find_499E40(int key)
     return 0;
 }
 
+// 0x499E70 — slot 0: create a master object of type `kind` (10/20/25/30/60/
+// 40/50, cases in body order) loaded from fd through that type's load ctor
+// (fd, a3, 1). Written void: the original leaves the new object in eax only
+// as the ctor's return (no zeroing on the default/null paths).
+#ifndef MATCHED_NATIVE
+class C_vt627094_526920 { public: C_vt627094_526920(int fd, int a2, int a3); char pad[0xa4]; };
+class T_41A160 { public: T_41A160(int fd, int a2, int a3); char pad[0xa8]; };
+class C_vt6205D0_Ctor_45D110 { public: C_vt6205D0_Ctor_45D110(int fd, int a2, int a3); char pad[0xcc]; };
+class C_vt621A28_Ctor_48C0B0 { public: C_vt621A28_Ctor_48C0B0(int fd, int a2, int a3); char pad[0x12c]; };
+class C_vt621518_487970 { public: C_vt621518_487970(int fd, int a2, int a3); char pad[0x180]; };
+class T_407D50 { public: T_407D50(int fd, int a2, int a3); char pad[0x138]; };
+class C_vt61E328_4347F0 { public: C_vt61E328_4347F0(int fd, int a2, int a3); char pad[0x170]; };
+#endif
+MATCH_FUNC(0x499E70)
+void C_vt621EC8::Create_499E70(unsigned char kind, int fd, int a3)
+{
+#ifndef MATCHED_NATIVE
+    switch (kind) {
+    case 10:
+        new C_vt627094_526920(fd, a3, 1);
+        break;
+    case 20:
+        new T_41A160(fd, a3, 1);
+        break;
+    case 25:
+        new C_vt6205D0_Ctor_45D110(fd, a3, 1);
+        break;
+    case 30:
+        new C_vt621A28_Ctor_48C0B0(fd, a3, 1);
+        break;
+    case 60:
+        new C_vt621518_487970(fd, a3, 1);
+        break;
+    case 40:
+        new T_407D50(fd, a3, 1);
+        break;
+    case 50:
+        new C_vt61E328_4347F0(fd, a3, 1);
+    }
+#else
+    (void)kind; (void)fd; (void)a3;
+#endif
+}
+
 // 0x49A0E0 — move the item's node to just after the node at position index.
 MATCH_FUNC(0x49A0E0)
 void C_vt621EC8::MoveAfter_49A0E0(TListItem* data, int index)

@@ -104,6 +104,48 @@ void C_vt621ECC::Remove_49A310(TArrItem* p, TArrItem** slot)
     }
 }
 
+// 0x49A3A0 — slot 0: load one item of master-object type `kind` from fd
+// (byte-identical to 0x499E70: the type's load ctor with (fd, arg, 1)).
+#ifndef MATCHED_NATIVE
+class C_vt627094_526920 { public: C_vt627094_526920(int fd, int a2, int a3); char pad[0xa4]; };
+class T_41A160 { public: T_41A160(int fd, int a2, int a3); char pad[0xa8]; };
+class C_vt6205D0_Ctor_45D110 { public: C_vt6205D0_Ctor_45D110(int fd, int a2, int a3); char pad[0xcc]; };
+class C_vt621A28_Ctor_48C0B0 { public: C_vt621A28_Ctor_48C0B0(int fd, int a2, int a3); char pad[0x12c]; };
+class C_vt621518_487970 { public: C_vt621518_487970(int fd, int a2, int a3); char pad[0x180]; };
+class T_407D50 { public: T_407D50(int fd, int a2, int a3); char pad[0x138]; };
+class C_vt61E328_4347F0 { public: C_vt61E328_4347F0(int fd, int a2, int a3); char pad[0x170]; };
+#endif
+MATCH_FUNC(0x49A3A0)
+void C_vt621ECC::LoadItem_49A3A0(unsigned char kind, int fd, int a3)
+{
+#ifndef MATCHED_NATIVE
+    switch (kind) {
+    case 10:
+        new C_vt627094_526920(fd, a3, 1);
+        break;
+    case 20:
+        new T_41A160(fd, a3, 1);
+        break;
+    case 25:
+        new C_vt6205D0_Ctor_45D110(fd, a3, 1);
+        break;
+    case 30:
+        new C_vt621A28_Ctor_48C0B0(fd, a3, 1);
+        break;
+    case 60:
+        new C_vt621518_487970(fd, a3, 1);
+        break;
+    case 40:
+        new T_407D50(fd, a3, 1);
+        break;
+    case 50:
+        new C_vt61E328_4347F0(fd, a3, 1);
+    }
+#else
+    (void)kind; (void)fd; (void)a3;
+#endif
+}
+
 // 0x49A610 — save: capacity, grow step, every item (slot 0x30), a 0 end byte.
 MATCH_FUNC(0x49A610)
 void C_vt621ECC::Save_49A610(int fd)

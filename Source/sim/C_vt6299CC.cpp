@@ -33,6 +33,119 @@ C_vt6299CC* C_vt6299CC::D_56AC10(int flags)
     return this;
 }
 
+// 0x56AC30 — load ctor (computer players, from 0x59BC60): the 0x61D5A8 base and
+// the nine member subsystems from the save file, then parent/name wiring and
+// the version-dependent tail fields.
+#ifndef MATCHED_NATIVE
+#include <string.h>
+extern float g_6611fc;
+extern int g_664554;
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
+class A56AC30 {
+public:
+    void SetName_411540(int id, char* name);   // 0x411540
+    void SetLog_4115A0(int on);                // 0x4115A0
+};
+class B56AC30 {
+public:
+    B56AC30(int id, int player, int fd);       // 0x410970
+    ~B56AC30();                                // 0x410B20
+    void* vtbl_00;
+    char pad_04[0x104 - 4];
+};
+struct M104_56AC30 { M104_56AC30(int id, int fd); ~M104_56AC30(); void SetParent_54FE60(void* p); char pad[0x1030 - 0x104]; };
+struct M1030_56AC30 { M1030_56AC30(int id, int fd); ~M1030_56AC30(); void SetParent_550990(void* p); char pad[0x1348 - 0x1030]; };
+struct M1348_56AC30 { M1348_56AC30(int id, int fd); ~M1348_56AC30(); void SetParent_40CBC0(void* p); char pad[0x1498 - 0x1348]; };
+struct M1498_56AC30 { M1498_56AC30(int id, int fd); ~M1498_56AC30(); void SetParent_40CBC0(void* p); char pad[0x1658 - 0x1498]; };
+struct M1658_56AC30 { M1658_56AC30(int id, int fd); ~M1658_56AC30(); void SetParent_55D910(void* p); char pad[0x3720 - 0x1658]; };
+struct M3720_56AC30 { M3720_56AC30(int id, int fd); ~M3720_56AC30(); void SetParent_40CBC0(void* p); char pad[0x3818 - 0x3720]; };
+struct M3818_56AC30 { M3818_56AC30(int id, int fd); ~M3818_56AC30(); void SetParent_56EEF0(void* p, int a); char pad[0x40e4 - 0x3818]; };
+struct M40E4_56AC30 { M40E4_56AC30(int id, int fd); ~M40E4_56AC30(); void SetParent_573F50(void* p); char pad[0x5184 - 0x40e4]; };
+struct M5184_56AC30 { M5184_56AC30(int id, int fd); ~M5184_56AC30(); void SetParent_40CBC0(void* p); char pad[0x5278 - 0x5184]; };
+class C_vt6299CC_56AC30 : public B56AC30 {
+public:
+    M104_56AC30 m104;
+    M1030_56AC30 m1030;
+    M1348_56AC30 m1348;
+    M1498_56AC30 m1498;
+    M1658_56AC30 m1658;
+    M3720_56AC30 m3720;
+    M3818_56AC30 m3818;
+    M40E4_56AC30 m40e4;
+    M5184_56AC30 m5184;
+    void* player_5278;
+    int f527c;
+    int f5280;
+    int id_5284;
+    int f5288;
+    int f528c;
+    int f5290[6];
+    int f52a8;
+    int f52ac;
+    int f52b0[9];
+    int f52d4[10];
+    C_vt6299CC_56AC30(int id, char* name, void* player, int fd);
+};
+#pragma intrinsic(memset)
+MATCH_FUNC(0x56AC30)
+C_vt6299CC_56AC30::C_vt6299CC_56AC30(int id, char* name, void* player, int fd)
+    : B56AC30(id, (int)player, fd), m104(id, fd), m1030(id, fd), m1348(id, fd), m1498(id, fd),
+      m1658(id, fd), m3720(id, fd), m3818(id, fd), m40e4(id, fd), m5184(id, fd),
+      player_5278(player), f527c(0), f5280(0), id_5284(id), f5288(0), f528c(0), f52a8(0), f52ac(0)
+{
+    vtbl_00 = (void*)0x6299cc;
+    ((A56AC30*)this)->SetName_411540(id, name);
+    if (g_664554)
+        ((A56AC30*)this)->SetLog_4115A0(1);
+    else
+        ((A56AC30*)this)->SetLog_4115A0(0);
+    m104.SetParent_54FE60(this);
+    m1030.SetParent_550990(this);
+    m1348.SetParent_40CBC0(this);
+    m1498.SetParent_40CBC0(this);
+    m1658.SetParent_55D910(this);
+    m3720.SetParent_40CBC0(this);
+    m3818.SetParent_56EEF0(this, 1);
+    m40e4.SetParent_573F50(this);
+    m5184.SetParent_40CBC0(this);
+    ((A56AC30*)&m104)->SetName_411540(id, name);
+    ((A56AC30*)&m1030)->SetName_411540(id, name);
+    ((A56AC30*)&m1348)->SetName_411540(id, name);
+    ((A56AC30*)&m1498)->SetName_411540(id, name);
+    ((A56AC30*)&m1658)->SetName_411540(id, name);
+    ((A56AC30*)&m3720)->SetName_411540(id, name);
+    ((A56AC30*)&m3818)->SetName_411540(id, name);
+    ((A56AC30*)&m40e4)->SetName_411540(id, name);
+    ((A56AC30*)&m5184)->SetName_411540(id, name);
+    sub_4BE980(fd, &id_5284, 4);
+    sub_4BE980(fd, &f5288, 4);
+    sub_4BE980(fd, &f528c, 4);
+    if (g_6611fc >= 1.2f) {
+        sub_4BE980(fd, &f5290[0], 4);
+        sub_4BE980(fd, &f5290[1], 4);
+        sub_4BE980(fd, &f5290[2], 4);
+        sub_4BE980(fd, &f5290[3], 4);
+        sub_4BE980(fd, &f5290[4], 4);
+        sub_4BE980(fd, &f5290[5], 4);
+    }
+    if (g_6611fc >= 7.08f) {
+        sub_4BE980(fd, &f52a8, 4);
+        sub_4BE980(fd, &f52ac, 4);
+        sub_4BE980(fd, f52b0, 0x24);
+    } else
+        memset(f52b0, 0, sizeof(f52b0));
+    int i;
+    if (g_6611fc >= 10.89f) {
+        for (i = 0; i < 10; i++)
+            sub_4BE980(fd, &f52d4[i], 4);
+    } else {
+        for (i = 0; i < 10; i++)
+            f52d4[i] = -1;
+    }
+}
+#pragma function(memset)
+#endif
+
 // 0x56AFA0 — destructor: the nine member subsystems in reverse order, then
 // the 0x61D5A8 base (0x410B20). Written as an address-suffixed view so the
 // vptr and EH-state stores are compiler-emitted.

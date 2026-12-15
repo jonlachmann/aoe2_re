@@ -69,9 +69,12 @@ public:
     O5AADPal* f158; // 0x158
     char pad_15c[0x48];
     O5AADObj* f1a4; // 0x1a4
-    char pad_1a8[0xa4];
+    O5AADObj* sel_1a8[0x28]; // 0x1a8 selection
+    char pad_248[0x24c - 0x248];
     int f24c; // 0x24c
     void Select_4AD860(O5AADObj* o);
+    void Clear_4AD800();
+    void Set_4AD680(O5AADObj* o, int a2);
 };
 class O5AADObj {
 public:
@@ -508,6 +511,7 @@ public:
     virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
     void Draw_5A7950();           // slot +0x30
     void M_5A9040();
+    void AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str); // body of slot +0xF8
     void M_5AA4C0();
     void M_5A9C40(int y);
     void M_5A9780(int act, int x, int y);
@@ -523,6 +527,9 @@ public:
     void M_5ABD60();
     int M_5ABD90(int a1, int a2);
     int M_5AB860(int a1, int a2, int a3, int a4);
+    int M_5AB8B0(int a1, int a2, int a3, int a4);    // slot +0x98 mouse up
+    void AddCell_5ABB40(int idx, int x, int y, int w, int h, class T51E7F0Entry* shape, int frame,
+                        O5AADPlr* player, int v20, int v24, int v18, int v1c);
     int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
     void DrawCell_5AC070(class T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);

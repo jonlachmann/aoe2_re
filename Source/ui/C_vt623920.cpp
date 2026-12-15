@@ -3,6 +3,7 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "ui/C_vt623920.hpp"
+#include "ui/C_cluster_4C5170.hpp"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -325,4 +326,346 @@ void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
             }
         }
     }
+}
+
+// ---- 0x4C41A0..0x4C4700 placement passes ----
+extern float g_61c588;   // 0.5f
+extern int __cdecl rand_5FCA45();
+struct S4C4Costs { float v[0x20]; };
+class S4C4Zones {
+public:
+    int Get_5EC5D0(float* costs, int n, int* index);
+};
+class S4C4Type {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual char V24(void* player, float fx, float fy, int a4, int a5,
+        int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    char pad_04[0x10 - 4];
+    short class_10;              // +0x10
+    char pad_12[0x16 - 0x12];
+    short kind_16;               // +0x16
+    char pad_18[0x34 - 0x18];
+    float f34;                   // +0x34
+    float f38;                   // +0x38
+    char pad_3c[0x6e - 0x3c];
+    short terrain_6e;            // +0x6E
+};
+class S4C4Attrs {
+public:
+    char pad_00[0x148];
+    float f148;                  // +0x148
+    char pad_14c[0x150 - 0x14c];
+    float f150;                  // +0x150
+};
+class S4C4Player {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual char VA4(int type, float fx, float fy, int a4, int a5);
+    char pad_04[0x74 - 4];
+    S4C4Type** types_74;         // +0x74
+    char pad_78[0xa8 - 0x78];
+    S4C4Attrs* attrs_a8;         // +0xA8
+    int Get_48F970();
+};
+
+// 0x4C41A0 — row id -2: scatter the row's objects over the whole map (like
+// 4C4460) but skip cells inside any +0x15E8 entry square (4C3F70).
+MATCH_FUNC(0x4C41A0)
+void C_vt623920::M_4C41A0(S4C3Row* row, int a3)
+{
+    int spread = row->spread_34;
+    int inner = spread * 10 / 14;
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+    M_4C3DB0(&node, -1, -1, -1, -1);
+    int pi = row->player_1c > -1 ? row->player_1c : 0;
+    S4C4Player* pl = ((S4C4Player**)map_38->field_4c)[pi];
+    S4C4Type* ty = pl->types_74[row->type_00];
+    int idx;
+    field_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
+        ((float**)map_38->field_60)[ty->terrain_6e], 0x20, &idx);
+    int budget = row->field_14;
+    int x, y, c;
+    {
+        while (Pop_4BF790(&node, &x, &y, &c))
+        {
+            if (budget <= 0)
+                break;
+            if (((C_cluster_4C5170*)this)->Uniform_4C5170(x, y, spread, inner))
+            {
+                if ((row->terrain_04 < 0 || tiles[y][x].terrain == row->terrain_04)
+                    && !M_4C3F70(row, x, y))
+                {
+                    float fx = (float)x;
+                    float fy = (float)y;
+                    if (ty->f34 - (short)ty->f34 > g_61c584)
+                    {
+                        float t = fx;
+                        t += g_61c588;
+                        fx = t;
+                    }
+                    if (ty->f38 - (short)ty->f38 > g_61c584)
+                    {
+                        float t = fy;
+                        t += g_61c588;
+                        fy = t;
+                    }
+                    if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
+                    {
+                        M_4C4100(x, y, row->clear_2c);
+                        M_4C4100(x, y, row->clear_30);
+                        switch (row->mode_08)
+                        {
+                        case 2:
+                            M_4C4DD0((int)row, x, y, (int)pl);
+                            break;
+                        case 1:
+                            M_4C4C00((int)row, x, y, (int)pl);
+                            break;
+                        case 0:
+                            pl->VA4(row->type_00, fx, fy, 0, 1);
+                            break;
+                        }
+                        M_4C3FD0(x, y, row->clear_2c, 0, row->type_00);
+                        budget--;
+                    }
+                }
+            }
+        }
+    }
+    M_4BF6E0(&node);
+}
+
+// 0x4C4460 — row id -1: random pass over all occupied cells; each cell with a
+// uniform terrain ring (4C5170), the wanted terrain and a free slot (type
+// slot 0x24) places the object (mode 0 direct via slot 0xA4, 1 = 4C4C00,
+// 2 = 4C4DD0 clump), unlinks two radii and paints the minimap square.
+// `while (Pop)` (rotated by VC6) gives the original two-Pop loop.
+MATCH_FUNC(0x4C4460)
+void C_vt623920::M_4C4460(S4C3Row* row)
+{
+    int spread = row->spread_34;
+    int inner = spread * 10 / 14;
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+    M_4C3DB0(&node, -1, -1, -1, -1);
+    int pi = row->player_1c > -1 ? row->player_1c : 0;
+    S4C4Player* pl = ((S4C4Player**)map_38->field_4c)[pi];
+    S4C4Type* ty = pl->types_74[row->type_00];
+    int idx;
+    field_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
+        ((float**)map_38->field_60)[ty->terrain_6e], 0x20, &idx);
+    int budget = row->field_14;
+    int x, y, c;
+    {
+        while (Pop_4BF790(&node, &x, &y, &c))
+        {
+            if (budget <= 0)
+                break;
+            if (((C_cluster_4C5170*)this)->Uniform_4C5170(x, y, spread, inner))
+            {
+                if (row->terrain_04 < 0 || tiles[y][x].terrain == row->terrain_04)
+                {
+                    float fx = (float)x;
+                    float fy = (float)y;
+                    if (ty->f34 - (short)ty->f34 > g_61c584)
+                    {
+                        float t = fx;
+                        t += g_61c588;
+                        fx = t;
+                    }
+                    if (ty->f38 - (short)ty->f38 > g_61c584)
+                    {
+                        float t = fy;
+                        t += g_61c588;
+                        fy = t;
+                    }
+                    if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
+                    {
+                        M_4C4100(x, y, row->clear_2c);
+                        M_4C4100(x, y, row->clear_30);
+                        switch (row->mode_08)
+                        {
+                        case 2:
+                            M_4C4DD0((int)row, x, y, (int)pl);
+                            break;
+                        case 1:
+                            M_4C4C00((int)row, x, y, (int)pl);
+                            break;
+                        case 0:
+                            pl->VA4(row->type_00, fx, fy, 0, 1);
+                            break;
+                        }
+                        M_4C3FD0(x, y, row->clear_2c, 0, row->type_00);
+                        budget--;
+                    }
+                }
+            }
+        }
+    }
+    M_4BF6E0(&node);
+}
+
+// 0x4C4700 — place the row's objects around entry (x,y) (radius a4): zone-map
+// costs from the type's terrain table with the start terrain forced to 1.0,
+// cells must share the start zone and lie on the box border; type kind 0x1B
+// delegates to 4C52D0. Struct copy of the 0x20-float table = rep movsd.
+MATCH_FUNC(0x4C4700)
+void C_vt623920::M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
+{
+    int spread = row->spread_34;
+    int inner = spread * 10 / 14;
+    int x0 = x - a4;
+    int y0 = y - a4;
+    int x1 = x + a4;
+    int y1 = y + a4;
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y1 >= height)
+        y1 = height - 1;
+    GridNode4BF6B0 node;
+    Set_4BF6B0((int*)&node);
+    M_4C3DB0(&node, x, y, a4, a5);
+    int pi = 0;
+    if (row->player_1c > -1)
+        pi = row->player_1c;
+    else if (entries_15e8[a6].value > 0)
+        pi = entries_15e8[a6].value;
+    S4C4Player* pl = ((S4C4Player**)map_38->field_4c)[pi];
+    S4C4Type* ty = pl->types_74[row->type_00];
+    if (ty == 0)
+        return;
+    if (ty->kind_16 == 0x1b)
+    {
+        M_4C52D0(row, a4, a5, pi);
+        field_1c40 = 0;
+        M_4BF6E0(&node);
+        return;
+    }
+    S4C4Costs costs = *((S4C4Costs**)map_38->field_60)[ty->terrain_6e];
+    int idx;
+    costs.v[tiles[y][x].terrain] = 1.0f;
+    field_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(costs.v, 0x20, &idx);
+    unsigned char zone = ((S5EC090*)field_1c40)->Get_5EC090(x, y);
+    int budget = row->field_14;
+    if (row->type_00 == 0x53 && budget == 1)
+        budget = (int)pl->attrs_a8->f150;
+    int px, py, c;
+    while (Pop_4BF790(&node, &px, &py, &c))
+    {
+        if (budget <= 0)
+            break;
+        if (M_4C3F70(row, px, py))
+            continue;
+        if (zone != ((S5EC090*)field_1c40)->Get_5EC090(px, py))
+            continue;
+        if (!((C_cluster_4C5170*)this)->Uniform_4C5170(px, py, spread, inner))
+            continue;
+        if (row->terrain_04 >= 0 && tiles[py][px].terrain != row->terrain_04)
+            continue;
+        if (px > x0 && px < x1 && py > y0 && py < y1)
+            continue;
+        float fx = (float)px;
+        float fy = (float)py;
+        if (ty->f34 - (short)ty->f34 > g_61c584)
+        {
+            float t = fx;
+            t += g_61c588;
+            fx = t;
+        }
+        if (ty->f38 - (short)ty->f38 > g_61c584)
+        {
+            float t = fy;
+            t += g_61c588;
+            fy = t;
+        }
+        if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 1, 1, 0, 1))
+        {
+            M_4C4100(px, py, row->clear_2c);
+            M_4C4100(px, py, row->clear_30);
+            switch (row->mode_08)
+            {
+            case 2:
+                M_4C4DD0((int)row, px, py, (int)pl);
+                break;
+            case 1:
+                M_4C4C00((int)row, px, py, (int)pl);
+                break;
+            case 0:
+            {
+                int t = row->type_00;
+                if (t == 0x6d && pl->attrs_a8->f148 > g_61c584 && !pl->Get_48F970())
+                    t = 0x1bc;
+                if (row->type_00 == 0x53 && rand_5FCA45() > 0x3fff)
+                    t = 0x125;
+                pl->VA4(t, fx, fy, 0, 1);
+                break;
+            }
+            }
+            M_4C3FD0(px, py, row->clear_2c, 0, row->type_00);
+            budget--;
+        }
+        else
+        {
+            M_4C4100(px, py, row->clear_2c);
+            if (row->mode_08 == 0 && node.next == 0 && ty->class_10 != 0x32)
+                pl->VA4(row->type_00, fx, fy, 0, 1);
+            M_4C3FD0(px, py, row->clear_2c, 0, row->type_00);
+        }
+    }
+    field_1c40 = 0;
+    M_4BF6E0(&node);
 }

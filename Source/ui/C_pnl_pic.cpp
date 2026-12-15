@@ -580,6 +580,66 @@ void S4B84F0::M_4B84F0(int v)
     Vat_20(1);
 }
 
+// 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
+// (slot +0x28), load the picture on demand (0x4B81C0), lock the area, paint
+// the background (+0x23C mode 0: the +0x238 shape or the parent's background;
+// mode 1: fill with colour +0x23D), then the picture at +0x230/+0x234 by its
+// +0x20C kind (0 bitmap, 1 SLP frame +0x218, 2 sprite +0x240); unlock, drop
+// an on-demand picture again (0x4B83D0) and post-draw (slot +0x2C).
+class T4B8580Sprite {
+public:
+    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
+                    TField20Obj* area, int a9);
+};
+MATCH_FUNC(0x4B8580)
+void C_pnl_pic::Draw_4B8580()
+{
+    if (field_20 && field_70 && field_6c)
+    {
+        slot_10(0);
+        if (field_208 && !field_204)
+            M_4B81C0();
+        if (field_20->Lock_45FD90(0x6537c0, 1))
+        {
+            if (field_23c == 0)
+            {
+                if (field_238)
+                    ((T51E7F0Entry*)field_238)->Draw_51EFF0(field_20, 0, 0, 0, 0);
+                else if (field_40)
+                    field_40->DrawBackground_34(field_24);
+            }
+            else if (field_23c == 1)
+            {
+                field_20->FillRect_461490(field_0c, field_10, field_0c + field_14 - 1,
+                                          field_10 + field_18 - 1, field_23d);
+            }
+            if (field_20c == 0)
+            {
+                if (field_210)
+                    ((T4B83D0Obj210*)field_210)->Draw_4A9F30((TDrawArea*)field_20,
+                        field_0c + field_230, field_10 + field_234, 0, 0);
+            }
+            else if (field_20c == 1)
+            {
+                if (field_214)
+                    field_214->Draw_51EFF0(field_20, field_0c + field_230,
+                                           field_10 + field_234, field_218, 0);
+            }
+            else if (field_20c == 2)
+            {
+                if (field_240)
+                    ((T4B8580Sprite*)field_240)->Draw_525D20(0, field_218,
+                        field_230 + field_0c, field_10 + field_234,
+                        field_230 + field_0c, field_10 + field_234, 0, field_20, 0);
+            }
+            field_20->Unlock_45FE10(0x6537c0);
+        }
+        if (field_208 && !field_204)
+            M_4B83D0();
+        slot_11();
+    }
+}
+
 // 0x4B7F20 — panel-picture reset constructor: run the base 0x4A0270 init and
 // clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
 // 0x622D6C vtable pointer, set the +0xF2 mode byte to 2 and +0x1FC to -1.

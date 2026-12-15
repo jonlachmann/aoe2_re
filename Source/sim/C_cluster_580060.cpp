@@ -588,6 +588,68 @@ int S581310::Sum_581310()
     return result;
 }
 
+// 0x581340 — form new groups (type 100 from 0x57E4E0's candidates at sn[227]%,
+// type 102 from 0x57F0E0's at sn[228]%): split list +0xCB8 with the grouping
+// helper (0x43F460, radius sn[230]) and fill one numbered group per split.
+class T581340Grouper {
+public:
+    char pad_00[0xa8];
+    int count_a8;                 // +0xA8 group count
+    void Build_43F460(T629C5CList* list, int n, float radius, int a, C_vt629C5C* ai);
+    int* Ids_43EC20(int g);
+    int Count_43EC00(int g);
+};
+extern T581340Grouper g_665660_581340;
+extern int g_6670ac_581340;
+extern unsigned int g_629d04_581340;
+MATCH_FUNC(0x581340)
+void C_vt629C5C::Form_581340()
+{
+    for (int k = 0; k < 2; k++) {
+        int n;
+        if (k == 0) {
+            if (f534 <= 0)
+                continue;
+            n = Collect_57E4E0();
+            n = (int)ceil((float)f534 * n * 0.01f);
+        } else {
+            if (k == 1 && f538 <= 0)
+                continue;
+            n = Collect_57F0E0();
+            n = (int)ceil((float)f538 * n * 0.01f);
+        }
+        g_6670ac_581340 = 0;
+        g_665660_581340.Build_43F460(&list_cb8, n, (float)f540, 0, this);
+        int done = 0;
+        for (int i = 0; i < g_665660_581340.count_a8; i++) {
+            int* ids = g_665660_581340.Ids_43EC20(i);
+            int cnt = g_665660_581340.Count_43EC00(i);
+            if (!ids || cnt <= 0)
+                continue;
+            T629C5CGroup* g = NewGroup_57FC20(1);
+            if (!g)
+                break;
+            if (k == 0)
+                g->type_48 = 100;
+            else
+                g->type_48 = 102;
+            g->sub_f8 = 1;
+            g->f_fc = -1;
+            g->f100 = -1;
+            g->f44 = 0;
+            { unsigned* p = &g->flags_1a0.bits; *p |= g_629d04_581340; }
+            for (int j = 0; j < cnt; j++) {
+                if (done >= n)
+                    break;
+                g->AddUnit_570790(ids[j]);
+                Order_57BE80(ids[j], 100);
+                done++;
+            }
+            g->f_f4 = g->count_f0;
+        }
+    }
+}
+
 MATCH_FUNC(0x581510)
 bool C_vt629C5C::M_581510(int id)
 {

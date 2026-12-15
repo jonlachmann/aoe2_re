@@ -88,6 +88,143 @@ C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
 }
 #endif
 
+// 0x56FB00 — load a group from a saved game; the layout depends on the save
+// version g_6611fc (dropped pre-10.86 fields are read into dummies).
+#include <string.h>
+extern float g_6611fc;
+extern int g_75faf0[60];
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+#pragma intrinsic(memset)
+MATCH_FUNC(0x56FB00)
+int C_vt629C38::Load_56FB00(int fd)
+{
+    int tmp10;
+    char buf[16];
+    int i;
+    sub_4BE980(fd, &id_40, 4);
+    sub_4BE980(fd, &f44, 4);
+    if (g_6611fc >= 10.62f) {
+        for (i = 0; i < 40; i++) {
+            sub_4BE980(fd, &units_50[i], 4);
+            if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+        }
+    } else {
+        for (i = 0; i < 25; i++) {
+            sub_4BE980(fd, &units_50[i], 4);
+            if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+        }
+        for (i = 25; i < 40; i++)
+            units_50[i] = -1;
+    }
+    sub_4BE980(fd, &count_f0, 4);
+    sub_4BE980(fd, &f_f4, 4);
+    if (g_6611fc < 10.86f) {
+        int d;
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &d, 4);
+        if (g_6611fc < 10.86f)
+            sub_4BE980(fd, buf, 16);
+    }
+    sub_4BE980(fd, &sub_f8, 4);
+    sub_4BE980(fd, &f_fc, 4);
+    sub_4BE980(fd, &f100, 4);
+    sub_4BE980(fd, &f104, 16);
+    sub_4BE980(fd, &x_114, 16);
+    if (g_6611fc < 10.86f)
+        sub_4BE980(fd, buf, 16);
+    sub_4BE980(fd, &f124, 4);
+    if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+    sub_4BE980(fd, &f128, 4);
+    sub_4BE980(fd, &f12c, 4);
+    sub_4BE980(fd, &type_48, 4);
+    sub_4BE980(fd, &f4c, 4);
+    sub_4BE980(fd, &time_130, 4);
+    if (g_6611fc < 10.86f) {
+        int d;
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, &d, 4);
+        sub_4BE980(fd, g_75faf0, 0xf0);
+        sub_4BE980(fd, &tmp10, 4);
+    }
+    if (g_6611fc >= 6.94f)
+        sub_4BE980(fd, &b134, 1);
+    else
+        b134 = 0;
+    if (g_6611fc >= 7.13f) {
+        sub_4BE980(fd, &f138, 4);
+        sub_4BE980(fd, f13c, 0x50);
+        sub_4BE980(fd, &f18c, 4);
+        if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+    }
+    if (g_6611fc >= 7.14f && g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+    if (g_6611fc >= 7.2f)
+        sub_4BE980(fd, &time_190, 4);
+    if (g_6611fc >= 10.86f)
+        sub_4BE980(fd, &f194, 12);
+    else {
+        f194 = 0; f198 = 0; f19c = 0;
+    }
+    if (g_6611fc >= 10.87f) {
+        int d;
+        sub_4BE980(fd, &d, 4);
+        flags_1a0.bits = d;
+    } else
+        flags_1a0.bits = 0;
+    if (g_6611fc >= 10.92f) {
+        sub_4BE980(fd, f1a4, 0xa0);
+        sub_4BE980(fd, &f244, 12);
+        sub_4BE980(fd, &f250, 4);
+    } else {
+        memset(f1a4, 0, sizeof(f1a4));
+        f244 = 0; f248 = 0; f24c = 0; f250 = 0;
+    }
+    f254 = 0;
+    if (g_6611fc >= 11.18f)
+        ((TPtList_4A6E60*)pad_04)->Load_4A7440(fd);
+    else
+        f10 = 0;
+    return 1;
+}
+#pragma function(memset)
+
+// 0x56FF90 — save a group (the current-version layout of 0x56FB00).
+MATCH_FUNC(0x56FF90)
+int C_vt629C38::Save_56FF90(int fd)
+{
+    sub_4BEBD0(fd, &id_40, 4);
+    sub_4BEBD0(fd, &f44, 4);
+    for (int i = 0; i < 40; i++)
+        sub_4BEBD0(fd, &units_50[i], 4);
+    sub_4BEBD0(fd, &count_f0, 4);
+    sub_4BEBD0(fd, &f_f4, 4);
+    sub_4BEBD0(fd, &sub_f8, 4);
+    sub_4BEBD0(fd, &f_fc, 4);
+    sub_4BEBD0(fd, &f100, 4);
+    sub_4BEBD0(fd, &f104, 16);
+    sub_4BEBD0(fd, &x_114, 16);
+    sub_4BEBD0(fd, &f124, 4);
+    sub_4BEBD0(fd, &f128, 4);
+    sub_4BEBD0(fd, &f12c, 4);
+    sub_4BEBD0(fd, &type_48, 4);
+    sub_4BEBD0(fd, &f4c, 4);
+    sub_4BEBD0(fd, &time_130, 4);
+    sub_4BEBD0(fd, &b134, 1);
+    sub_4BEBD0(fd, &f138, 4);
+    sub_4BEBD0(fd, f13c, 0x50);
+    sub_4BEBD0(fd, &f18c, 4);
+    sub_4BEBD0(fd, &time_190, 4);
+    sub_4BEBD0(fd, &f194, 12);
+    unsigned int bits = flags_1a0.bits;
+    sub_4BEBD0(fd, &bits, 4);
+    sub_4BEBD0(fd, f1a4, 0xa0);
+    sub_4BEBD0(fd, &f244, 12);
+    sub_4BEBD0(fd, &f250, 4);
+    ((TPtList_4A6E60*)pad_04)->Save_4A7370(fd);
+    return 1;
+}
+
 // ---- unit group methods (0x570790..) ----
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4

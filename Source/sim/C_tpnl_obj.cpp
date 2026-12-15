@@ -473,7 +473,8 @@ unsigned char S5AGetBulk::Get_5A7940()
 // the original; `if (!busy) { busy = Busy(); ... }` moves the Busy block.
 #include "sim/C_vt62B5A0.hpp"
 extern "C" void __cdecl sub_619860(int pal);
-extern void __cdecl sub_5A9690(C_tpnl_obj* p, int row, char* label, int v);
+extern void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...);
+typedef void (__cdecl *Fn5A9690)(C_tpnl_obj* p, int row, const char* fmt, int v);
 typedef int (__cdecl *Sprintf5A7950a)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A7950b)(char* dst, const char* fmt, int a, char* b);
 typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
@@ -681,7 +682,7 @@ void C_tpnl_obj::Draw_5A7950()
         } else if (t->b4 >= 0x46) {
             O5AADGrp* grp;
             if (o->f78 != -1 && (grp = ((O5AADWld2*)g_6645c4->field_41c)->M_5EB0F0(o->f78)) != 0) {
-                sub_5A9690(this, 0, "Group %d", grp->fc4);
+                ((Fn5A9690)sub_5A9690)(this, 0, "Group %d", grp->fc4);
                 row = 1;
             }
             M_5A9580(row, "rate", t->f104);
@@ -993,6 +994,329 @@ void C_tpnl_obj::Draw_5A7950()
     }
     slot_11();
     M_5ABD60();
+#endif
+}
+
+// 0x5A9040 — the score page (mode byte +0x864 == 2): clear the panel, then
+// for players 1..8 that exist, one row 14 px apart: the name (0x42DB70 of the
+// comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
+// score (+0x84 0x4A2060) right-aligned through DrawTextA.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rect,
+                                                         unsigned int fmt);
+extern "C" __declspec(dllimport) int __stdcall SetRect(int* rect, int l, int t, int r, int b);
+class T5A9040Comm { public: char* Name_42DB70(int player); };
+extern T5A9040Comm* g_5A9040_664520;
+class T5A9040Color { public: char pad_0[4]; int index_4; };
+class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0x88]; T5A9040Color* f158; };
+#endif
+// WIP (94 diff lines, registers only): the original keeps (int)y in esi and
+// spills ty = y + off to a frame slot (bottom = esi + ebp + 0xE, frame 0x90);
+// ours keeps ty in esi (frame 0x8C). y + off + 0xE for the bottom instead
+// gives y a register (120); off must stay declared after y (else ebp is lost).
+WIP_FUNC(0x5A9040)
+void C_tpnl_obj::M_5A9040()
+{
+#ifndef MATCHED_NATIVE
+    if (!field_20 || !field_70 || !field_6c) {
+        field_38 = 0;
+        return;
+    }
+    slot_10(0);
+    field_20->Fill_460180(field_24, 0);
+    if (field_20->GetDC_45FE50("tpnl_obj::draw_score")) {
+        char name[100];
+        int rect[4];
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0);
+        void* font = SelectObject(field_20->field_38, (void*)field_f8);
+        short x1 = field_0c + 3;
+        short x2 = field_0c + 0x5a;
+        short y = field_10 - 1;
+        int off = 0;
+        for (int i = 1; i < 9; i++) {
+            int p = g_O5AAD_6645C4->Player_422210(i);
+            if (p <= 0 || p >= g_O5AAD_6645C4->f41c->w48)
+                continue;
+            T5A9040Plr* pl = (T5A9040Plr*)g_O5AAD_6645C4->f41c->f4c[p];
+            unsigned long color;
+            switch (pl->f158->index_4) {
+            case 0: color = 0xff0000; break;
+            case 1: color = 0x2139c6; break;
+            case 2: color = 0xffff; break;
+            case 3: color = 0x4f73a3; break;
+            case 4: color = 0xf77f3; break;
+            case 5: color = 0xc700; break;
+            case 6: color = 0x7b90a2; break;
+            case 7: color = 0xadad00; break;
+            default: color = 0xffffff; break;
+            }
+            SetTextColor(field_20->field_38, color);
+            strcpy(name, g_5A9040_664520->Name_42DB70(i));
+            int ty = y + off;
+            TextOutA(field_20->field_38, x1, ty, name, strlen(name));
+            ((Sprintf524130a)sub_5FCE14)(name, "%d", pl->f84->Get_4A2060());
+            SetRect(rect, x2, ty, field_14 + field_0c - 3, ty + 0xe);
+            DrawTextA(field_20->field_38, name, -1, rect, 0x22);
+            off += 0xe;
+        }
+        SelectObject(field_20->field_38, font);
+        field_20->ReleaseDC_45FEA0("tpnl_obj::draw_score");
+    }
+    slot_11();
+#endif
+}
+
+// 0x5A92C0 — slot +0xF8: stat row `row` (0..3) of the object panel: the
+// itemicon frame `icon`, the value text by mode (0 "%d" a; 1 a[+bonus];
+// 5 a[+bonus] [(c)]; 4 "a[+b-a]/c[+d-c]"; 2 "a/b"; 3 "a%"), in black, then
+// append the row's help string id `str` to the +0x838 list.
+typedef int (__cdecl *Sprintf5A92C0c)(char* dst, const char* fmt, int a, int b, int c);
+typedef int (__cdecl *Sprintf5A92C0s)(char* dst, const char* fmt, char* a, char* b);
+MATCH_FUNC(0x5A92C0)
+void C_tpnl_obj::AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str)
+{
+#ifndef MATCHED_NATIVE
+    char s2[20];
+    char s1[20];
+    char text[40];
+    if (row > 3)
+        return;
+    if (field_108 && icon != -1 && field_20->Lock_45FD90("tpnl_obj::draw_item", 1)) {
+        field_108->Draw_51EFF0(field_20, field_0c + 0xf, field_10 + row * 20 + 0x48, icon, 0);
+        field_20->Unlock_45FE10("tpnl_obj::draw_item");
+    }
+    switch (mode) {
+    case 0:
+        ((Sprintf524130a)sub_5FCE14)(text, "%d", a);
+        break;
+    case 1:
+        if (b > a)
+            ((Sprintf524130b)sub_5FCE14)(text, "%d+%d", a, b - a);
+        else
+            ((Sprintf524130a)sub_5FCE14)(text, "%d", a);
+        break;
+    case 5:
+        if (b > a) {
+            if (c > 0)
+                ((Sprintf5A92C0c)sub_5FCE14)(text, "%d+%d (%d)", a, b - a, c);
+            else
+                ((Sprintf524130b)sub_5FCE14)(text, "%d+%d", a, b - a);
+        } else {
+            if (c > 0)
+                ((Sprintf524130b)sub_5FCE14)(text, "%d (%d)", a, c);
+            else
+                ((Sprintf524130a)sub_5FCE14)(text, "%d", a);
+        }
+        break;
+    case 4:
+        if (b > a)
+            ((Sprintf524130b)sub_5FCE14)(s1, "%d+%d", a, b - a);
+        else
+            ((Sprintf524130a)sub_5FCE14)(s1, "%d", a);
+        if (d > c)
+            ((Sprintf524130b)sub_5FCE14)(s2, "%d+%d", c, d - c);
+        else
+            ((Sprintf524130a)sub_5FCE14)(s2, "%d", c);
+        ((Sprintf5A92C0s)sub_5FCE14)(text, "%s/%s", s1, s2);
+        break;
+    case 2:
+        ((Sprintf524130b)sub_5FCE14)(text, "%d/%d", a, b);
+        break;
+    case 3:
+        ((Sprintf524130a)sub_5FCE14)(text, "%d%%", a);
+        break;
+    default:
+        goto done;
+    }
+    if (text[0] && field_20->GetDC_45FE50("tpnl_obj::draw_item")) {
+        void** font = (void**)g_6645c4->Entry_41F6A0(6);
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0);
+        void* old = SelectObject(field_20->field_38, *font);
+        TextOutA(field_20->field_38, field_0c + 0x39, field_10 + row * 20 + 0x4a, text, strlen(text));
+        SelectObject(field_20->field_38, old);
+        field_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
+    }
+done:
+    f838[f834] = str;
+    f834++;
+#endif
+}
+
+// 0x5A9580 — debug stat row `row` (0..5): "label" and the value as "%6.2f"
+// in black through GDI, at y = row*13 + 0x1a.
+typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
+MATCH_FUNC(0x5A9580)
+void C_tpnl_obj::M_5A9580(int row, char* label, float v)
+{
+#ifndef MATCHED_NATIVE
+    char text[20];
+    if (row > 5)
+        return;
+    ((Sprintf5A9580)sub_5FCE14)(text, "%6.2f", v);
+    if (field_20->GetDC_45FE50("tpnl_obj::draw_item")) {
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0);
+        void* old = SelectObject(field_20->field_38, (void*)field_f8);
+        int y = row * 13 + 0x1a;
+        TextOutA(field_20->field_38, field_0c + 0x7c, field_10 + y, label, strlen(label));
+        TextOutA(field_20->field_38, field_0c + 0x96, field_10 + y, text, strlen(text));
+        SelectObject(field_20->field_38, old);
+        field_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
+    }
+#endif
+}
+
+// 0x5A9690 — printf-style debug row `row` (0..5) of panel `p`, in black
+// through GDI at y = row*13 + 0x1a.
+extern "C" int __cdecl sub_5FD11E(char* buf, const char* fmt, void* args);   // vsprintf
+MATCH_FUNC(0x5A9690)
+void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
+{
+#ifndef MATCHED_NATIVE
+    char text[1024];
+    if (row > 5)
+        return;
+    sub_5FD11E(text, fmt, (char*)&fmt + 4);
+    if (p->field_20->GetDC_45FE50("tpnl_obj::draw_item")) {
+        SetBkMode(p->field_20->field_38, 1);
+        SetTextColor(p->field_20->field_38, 0);
+        void* old = SelectObject(p->field_20->field_38, (void*)p->field_f8);
+        TextOutA(p->field_20->field_38, p->field_0c + 0x7c, p->field_10 + row * 13 + 0x1a, text, strlen(text));
+        SelectObject(p->field_20->field_38, old);
+        p->field_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
+    }
+#endif
+}
+
+// 0x5AA4C0 — group page (several units selected): the selection (+0x1A8,
+// newest first, at most 40) as a grid of 40x40 buttons (0x5ABB40, id -2),
+// up to three rows of `per` cells 41 px apart (squeezed when more), each
+// with its hp bar; the help string is 0xA488 for one unit, 0xA489 when all
+// share a type (or are all class 3), else 0xA48A.
+#ifndef MATCHED_NATIVE
+class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
+#endif
+// WIP (control flow and x87 match; frame slots and two registers differ):
+// the original keeps the type t in ebx and y in a frame slot (ours y in
+// ebx, t in a slot), and assigns slots col 0x10, y 0x14, skip 0x18, per 0x1C,
+// k 0x20, str 0x24, step 0x28, shape 0x2C, shape1 0x34, shape2 0x38; ours
+// shift most of them by one. The a/b float locals give the fild/fdivp step,
+// the break + i < cnt test the 0xA48A/0xA489 block order.
+WIP_FUNC(0x5AA4C0)
+void C_tpnl_obj::M_5AA4C0()
+{
+#ifndef MATCHED_NATIVE
+    int cols = (field_14 - 8) / 40;
+    float step = 41.0f;
+    if (!field_20->Lock_45FD90("tpnl_obj::draw_group", 1))
+        return;
+    int n = f850->f24c;
+    int per;
+    if (n <= cols * 3)
+        per = cols;
+    else {
+        per = (int)(n * 0.33333334f + 0.5f);
+        if (per * 3 < n)
+            per++;
+        float a = (float)(cols - 1);
+        float b = (float)(per - 1);
+        step = a * 41.0f / b;
+    }
+    int shape1 = ((T5AA4C0Scr*)field_40)->Get_4E8540();
+    int shape2 = ((T5AA4C0Scr*)field_40)->M_4E8510();
+    O5AADPlr* pl = f850;
+    int skip = 0;
+    int cnt = pl->f24c;
+    if (cnt > 0x28)
+        skip = cnt - 0x28;
+    int row, col;
+    if (cnt <= per) {
+        row = 0;
+        col = cnt - 1;
+    } else {
+        row = (cnt - 1) / per;
+        if (row == 0)
+            col = per - 1;
+        else {
+            col = cnt - per - 1;
+            while (col >= per)
+                col -= per;
+        }
+    }
+    int str;
+    if (cnt == 1)
+        str = 0xa488;
+    else {
+        O5AADObj* first = 0;
+        int i;
+        for (i = 0; i < cnt; i++) {
+            O5AADObj* o = pl->sel_1a8[i];
+            if (!o)
+                continue;
+            if (!first) {
+                first = o;
+                continue;
+            }
+            if (o->f8->w10 != first->f8->w10 && (o->f8->b97 != 3 || first->f8->b97 != 3)) {
+                break;
+            }
+        }
+        if (i < cnt)
+            str = 0xa48a;
+        else
+            str = 0xa489;
+    }
+    int y = row * 42 + 4;
+    int k = 0;
+    for (int j = 0x27; j >= 0; j--) {
+        if (k >= f850->f24c)
+            break;
+        if (skip > 0) {
+            skip--;
+            continue;
+        }
+        O5AADObj* o = f850->sel_1a8[j];
+        if (!o)
+            continue;
+        O5AADType* t = o->f8;
+        int shape;
+        if (t->b97 == 2 || t->b97 == 0xa)
+            shape = shape2;
+        else
+            shape = shape1;
+        int x = (int)(col * step + 8.0f);
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->w54, o->fc, -2, o->f4, str, t->w0c);
+        t = o->f8;
+        if (!(t->bb4 & 2)) {
+            int hp = (int)o->f30;
+            int maxhp = t->w2a;
+            if (hp > 0 && maxhp > 0) {
+                field_20->Hook_460660((int)field_24);
+                int w = (int)step - 2;
+                if (w >= 0x24)
+                    w = 0x24;
+                if (hp == maxhp)
+                    field_20->FillRect_461490(field_0c + x + 2, field_10 + y + 0x24, field_0c + w + x + 1,
+                                              field_10 + y + 0x25, 0xf1);
+                else {
+                    field_20->FillRect_461490(field_0c + x + 2, field_10 + y + 0x24, field_0c + w + x + 1,
+                                              field_10 + y + 0x25, 0x24);
+                    field_20->FillRect_461490(field_0c + x + 2, field_10 + y + 0x24,
+                                              w * hp / maxhp + field_0c + x + 1, field_10 + y + 0x25, 0xf1);
+                }
+            }
+        }
+        if (col == 0) {
+            y -= 42;
+            col = per - 1;
+        } else
+            col--;
+        k++;
+    }
+    field_20->Hook_460660((int)field_24);
+    field_20->Unlock_45FE10("tpnl_obj::draw_group");
 #endif
 }
 
@@ -1342,6 +1666,154 @@ int C_tpnl_obj::M_5AB860(int a1, int a2, int a3, int a4)
         f830 = eq;
     }
     return 1;
+}
+
+// 0x5AB8B0 — C_tpnl_obj slot +0x98 (mouse up): release the capture; in game
+// modes 4/6/7 act on the pressed +0x82C record when the press is still on it
+// (+0x830): -3 orders the shown object (+0x854) at the record's target
+// (kind 3..6 by a3/a4), -2 selects the record's object (a4: every other
+// shown object of the same / a different type; a3: add; else select only),
+// -1 toggles the mode page (0x5A7920 3 / 1), anything else goes to the parent
+// panel's slot +0xC4. Then clear the press and redraw.
+#ifndef MATCHED_NATIVE
+class T5AB8B0Cmd {
+public:
+    void Order_58E5E0(O5AADObj** objs, int n, float x, float y, char kind, int target);
+};
+class T5AB8B0World {
+public:
+    char pad_00[0x68];
+    T5AB8B0Cmd* cmd_68;           // +0x68
+    O5AADObj* Get_5EA420(int id);
+};
+struct T5AB8B0Game {
+    char pad_00[0x1d8];
+    int f1d8;                     // +0x1D8 game mode
+    char pad_1dc[0x41c - 0x1dc];
+    T5AB8B0World* world_41c;      // +0x41C
+};
+extern T5AB8B0Game* g_5AB8B0_6645C4;
+#endif
+// WIP (145 diff lines, one cause): the original keeps o in ebp and both 0x28
+// record loops count down in a3's dead home; ours colours o last (ebx, then
+// clobbered by the `mov bl,3` constant and reloaded from a spill slot) and
+// puts the second loop's counter in ebp. Tried o at function scope, an a3
+// copy, if/else nesting, condition spellings.
+WIP_FUNC(0x5AB8B0)
+int C_tpnl_obj::M_5AB8B0(int a1, int a2, int a3, int a4)
+{
+#ifndef MATCHED_NATIVE
+    ((C_vt621F6C*)this)->Hook_4A1CD0();
+    T5AB8B0Game* g = g_5AB8B0_6645C4;
+    int mode = g->f1d8;
+    if (mode != 4 && mode != 6 && mode != 7)
+        return 1;
+    if (f82c == -1)
+        return 1;
+    if (!f830) {
+        f82c = -1;
+        return 1;
+    }
+    switch (rec[f82c].f20) {
+    case -3: {
+        char kind;
+        if (a4) {
+            if (a3)
+                kind = 6;
+            else
+                kind = 4;
+        } else {
+            if (a3)
+                kind = 5;
+            else
+                kind = 3;
+        }
+        g->world_41c->cmd_68->Order_58E5E0(&f854, 1, -1.0f, -1.0f, kind, rec[f82c].f24);
+        break;
+    }
+    case -2: {
+        O5AADObj* o = g->world_41c->Get_5EA420(rec[f82c].f24);
+        if (!o)
+            break;
+        if (a4) {
+            int i;
+            if (a3) {
+                for (i = 0; i < 0x28; i++) {
+                    if (rec[i].b28 && rec[i].f20 == -2) {
+                        O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
+                        if (p && (o->f8->w10 == p->f8->w10 || (o->f8->b97 == 3 && p->f8->b97 == 3)))
+                            f850->Select_4AD860(p);
+                    }
+                }
+            } else {
+                for (i = 0; i < 0x28; i++) {
+                    if (rec[i].b28 && rec[i].f20 == -2) {
+                        O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
+                        if (p && o->f8->w10 != p->f8->w10 && (o->f8->b97 != 3 || p->f8->b97 != 3))
+                            f850->Select_4AD860(p);
+                    }
+                }
+            }
+        } else if (a3)
+            f850->Select_4AD860(o);
+        else {
+            f850->Clear_4AD800();
+            f850->Set_4AD680(o, 0);
+        }
+        break;
+    }
+    case -1:
+        if (b864 == 1)
+            M_5A7920(3);
+        else
+            M_5A7920(1);
+        break;
+    default:
+        ((O5AADScr*)field_40)->v_0c4(this, 2, rec[f82c].f20, rec[f82c].f24);
+        break;
+    }
+    f82c = -1;
+    f830 = 0;
+    slot_08(1);
+#endif
+    return 1;
+}
+
+// 0x5ABB40 — C_tpnl_obj: fill record idx (rect, shape/frame, the +0x18..+0x24
+// values, active) and draw its button: the frame shape (+0x114, pressed frame
+// 0x25 while the press +0x82C/+0x830 is on it) at the bottom-right corner and
+// top-left, then the icon `shape` frame `frame` (in player's palette),
+// shifted by the press and by 1 (2 for the +0x10C shape).
+MATCH_FUNC(0x5ABB40)
+void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entry* shape,
+                                int frame, O5AADPlr* player, int v20, int v24, int v18, int v1c)
+{
+    rec[idx].f0 = x;
+    rec[idx].f4 = y;
+    rec[idx].f8 = w;
+    rec[idx].fc = h;
+    rec[idx].f10 = (int)shape;
+    rec[idx].f14 = frame;
+    rec[idx].f20 = v20;
+    rec[idx].f24 = v24;
+    rec[idx].b28 = 1;
+    rec[idx].f18 = v18;
+    rec[idx].f1c = v1c;
+    field_20->SetClipBounds_460740(field_0c + x, field_10 + y, field_0c + x + w - 1, field_10 + y + h - 1);
+    ((T51E7F0Entry*)field_114)->Draw_51EFF0(field_20, field_0c + x + w - 0x36, field_10 + y + h - 0x36,
+                                            (f82c == idx && f830 ? 1 : 0) + 0x24, 0);
+    field_20->SetClipBounds_460740(field_0c + x, field_10 + y, field_0c + x + w - 3, field_10 + y + h - 3);
+    ((T51E7F0Entry*)field_114)->Draw_51EFF0(field_20, field_0c + x, field_10 + y,
+                                            (f82c == idx && f830 ? 1 : 0) + 0x24, 0);
+    if (player && player->f158)
+        sub_619860(player->f158->fc);
+    int p = idx == f82c && f830 ? 1 : 0;
+    int d = 1;
+    if ((int)shape == field_10c)
+        d = 2;
+    field_20->SetClipBounds_460740(field_0c + p + x + 2, field_10 + p + y + 2, field_0c + x + w - 3,
+                                   field_10 + y + h - 3);
+    shape->Draw_51EFF0(field_20, field_0c + d + p + x, field_10 + d + p + y, frame, 0);
 }
 
 // 0x5ABEA0 — C_tpnl_obj: hit selector over the +0x120 records. Two fixed

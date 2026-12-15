@@ -251,6 +251,7 @@ public:
     void RandomMap_47FC30(int w, int h, int a3, int a4);
     void RandomMap_47FD50(void* world, int w, int h, int a4, int a5);
     bool ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v);  // slot +0x18
+    bool BrushLine_47F260(int x0, int y0, int x1, int y1);  // slot +0x28
     void Project_47D410(float x, float y, int* sx, int* sy, int a5);
     void Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v);
     bool Place_47CB80(int x0, int y0, int x1, int y1);
@@ -259,6 +260,7 @@ public:
     bool Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1);
     int AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1);
     void AddPair_47D1C0(struct M6213Pair* list, int a, int b);
+    void Load_47D2C0(int fd);
     char Smooth_47DA10(int x0, int y0, int x1, int y1, unsigned char h);
     void Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h);
     void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h);

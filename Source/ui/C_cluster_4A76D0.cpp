@@ -108,14 +108,228 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
         mask, (Path_496480*)path, keepBounds, a12, a7, a8, 0);
 }
 
+// 0x4A7900 — cdecl path from `from` to `to` for unit u toward object id:
+// 0 when either point is off the map. With quick == 1 and a terrain
+// quadtree for u's proto, a coarse 0x483F00 pass first (range +3 for a
+// type-0x2D / class-0x21 target; 0 unless it ends 0/1). Within 10 tiles try
+// the fine obstruction path (0x4A7720, ignoring u and the target) and return
+// 1 with the length on success. Otherwise give up when already within 1 of
+// the target (or point), else return the 0x66FA50 tile search (0x4A83B0).
+// The coarse failure jumps to the shared `fail` exit placed after the
+// distance test, where the original keeps its destroy-and-return-0 block.
+struct PProto_4A7900 {
+    char pad[0x10]; short type_10; char pad12[0x16 - 0x12]; short class_16;
+    char pad18[0x34 - 0x18]; float radius_34; char pad38[0x6e - 0x38]; short color_6e;
+};
+struct PTab_4A7900 { char pad[0x60]; float** tab_60; };
+struct POwner_4A7900 { char pad[0x8c]; PTab_4A7900* f8c; char pad90[0x9c - 0x90]; int f9c; };
+struct PUnit_4A7900 {
+    char pad[4]; int id_04; PProto_4A7900* proto_08; POwner_4A7900* owner_0c;
+    float Dist_52B460(PUnit_4A7900* o);
+    float Dist_52B510(float x, float y, float z);
+};
+class PList_4A7900 {
+public:
+    char pad[0xc];
+    int count_0c;
+    char pad10[0x18 - 0x10];
+    float len_18;
+    char pad1c[0x34 - 0x1c];
+    PList_4A7900(int a1);
+    ~PList_4A7900();
+    void M_4A70C0();
+};
+static inline float LenP4A7900(PList_4A7900* p) { return p->len_18; }
+struct PQuad_4A7900 {
+    unsigned char FindPath_483F00(PList_4A7900* path, float sx, float sy, float gx, float gy,
+                         float r1, float r2, int unused, int nblk, int* blk);
+};
+struct PQuads_4A7900 { PQuad_4A7900* Get_487370(PProto_4A7900* p); };
+class PFinder_4A7900 {
+public:
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7900* u, float r, int a7,
+                              float* a8, int a9, int a10, int a11, int a12);
+};
+extern int g_66F640[2];
+extern "C" double __cdecl sqrt(double);
+MATCH_FUNC(0x4A7900)
+int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, float range,
+                       float* len, int a7, int a8, char quick, int a9, char keepBounds)
+{
+    PMap_4A7720* map = World_4A7720()->map_34;
+    if (from.x < 0.0f || from.z < 0.0)
+        return 0;
+    float w = (float)map->w;
+    if (!(from.x < w))
+        return 0;
+    float h = (float)map->h;
+    if (!(from.z < h))
+        return 0;
+    if (to.x < 0.0f || to.z < 0.0)
+        return 0;
+    if (!(to.x < w))
+        return 0;
+    if (!(to.z < h))
+        return 0;
+    float dz, dx, d;
+    PUnit_4A7900* t = 0;
+    if (id != -1)
+        t = (PUnit_4A7900*)World_4A7720()->GetObject_5EA420(id);
+    PList_4A7900 pts(-1);
+    int big = 0;
+    if (t && (t->proto_08->type_10 == 0x2d || t->proto_08->class_16 == 0x21))
+        big = 1;
+    PQuad_4A7900* q = ((PQuads_4A7900*)World_4A7720()->quads_74)->Get_487370(u->proto_08);
+    if (quick == 1 && q)
+    {
+        float r = 0.0f;
+        if (t)
+            r = t->proto_08->radius_34;
+        int res;
+        if (big == 1)
+            res = q->FindPath_483F00(&pts, from.x, from.z, to.x, to.z,
+                                     r + u->proto_08->radius_34, range + 3.0f, 0, 0, 0);
+        else
+            res = q->FindPath_483F00(&pts, from.x, from.z, to.x, to.z,
+                                     r + u->proto_08->radius_34, range, 0, 0, 0);
+        if (res != 1 && res != 0)
+            goto fail;
+    }
+    dz = to.z - from.z;
+    dx = to.x - from.x;
+    if ((float)sqrt(dx * dx + dz * dz) <= 10.0f)
+    {
+        pts.count_0c = 0;
+        g_66F640[0] = u->id_04;
+        int n = 1;
+        if (id != -1)
+        {
+            g_66F640[1] = id;
+            n = 2;
+        }
+        int res = sub_4A7720(&from, &to, u->proto_08->radius_34, range, id, g_66F640, n, 0, 0,
+                             (PList_4A7720*)&pts,
+                             u->owner_0c->f8c->tab_60[u->proto_08->color_6e], keepBounds,
+                             u->owner_0c->f9c);
+        if (res == 0 || res == 1)
+        {
+            if (len)
+            {
+                pts.M_4A70C0();
+                *len = LenP4A7900(&pts);
+            }
+            return 1;
+        }
+    }
+    if (t)
+        d = u->Dist_52B460(t);
+    else
+        d = u->Dist_52B510(to.x, to.z, to.y);
+    if (d < 1.0f)
+    {
+fail:
+        return 0;
+    }
+    return ((PFinder_4A7900*)0x66fa50)->Find_4A83B0((int)from.x, (int)from.z, (int)to.x, (int)to.z,
+        u, range, id, len, a7, a8, 0, a9);
+}
+
+// 0x4A7CC0 — cdecl reachability test from (x0,y0) to (x1,y1) for unit u
+// toward target t: 0 when either point is off the map; a class-0x21 target
+// zeroes the range. With a terrain quadtree for u's proto, run 0x483F00 into
+// `path` (or a local point list), optionally returning the length; 1 unless
+// it fails with 2/3. Otherwise the 0x66FA50 tile search (0x4A83B0).
+struct PProto_4A7CC0 { char pad[0x16]; short class_16; char pad18[0x34 - 0x18]; float radius_34; };
+struct PUnit_4A7CC0 { char pad[4]; int id_04; PProto_4A7CC0* proto_08; };
+class PList_4A7CC0 {
+public:
+    char pad[0x18];
+    float len_18;
+    char pad1c[0x34 - 0x1c];
+    PList_4A7CC0(int a1);
+    ~PList_4A7CC0();
+    void M_4A70C0();
+};
+struct PQuad_4A7CC0 {
+    unsigned char FindPath_483F00(PList_4A7CC0* path, float sx, float sy, float gx, float gy,
+                         float r1, float r2, int unused, int nblk, int* blk);
+};
+struct PQuads_4A7CC0 { PQuad_4A7CC0* Get_487370(PProto_4A7CC0* p); };
+class PFinder_4A7CC0 {
+public:
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7CC0* u, float r, int a7,
+                              float* a8, int a9, int a10, int a11, int a12);
+};
+// The length goes through a pointer getter: VC6 copies it with fld/fstp like
+// the original (a direct `*len = p->len_18` becomes a mov pair).
+static inline float LenP4A7CC0(PList_4A7CC0* p) { return p->len_18; }
+MATCH_FUNC(0x4A7CC0)
+int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, float y0,
+                       float x1, float z1, float y1, float range, float* len, int a11, int a12,
+                       int nblk, int* blk, PList_4A7CC0* path)
+{
+    PMap_4A7720* map = World_4A7720()->map_34;
+    if (x0 < 0.0f || y0 < 0.0f)
+        return 0;
+    float w = (float)map->w;
+    if (!(x0 < w))
+        return 0;
+    float h = (float)map->h;
+    if (!(y0 < h))
+        return 0;
+    if (x1 < 0.0f || y1 < 0.0f)
+        return 0;
+    if (!(x1 < w))
+        return 0;
+    if (!(y1 < h))
+        return 0;
+    if (!path)
+        PList_4A7CC0(-1);
+    if (t && t->proto_08->class_16 == 0x21)
+        range = 0.0f;
+    PQuad_4A7CC0* q = ((PQuads_4A7CC0*)World_4A7720()->quads_74)->Get_487370(u->proto_08);
+    if (q)
+    {
+        float r = 0.0f;
+        if (t)
+            r = t->proto_08->radius_34;
+        int res;
+        if (path)
+        {
+            res = q->FindPath_483F00(path, x0, y0, x1, y1, r + u->proto_08->radius_34, range, 0,
+                                     nblk, blk);
+            if (len)
+            {
+                path->M_4A70C0();
+                *len = LenP4A7CC0(path);
+            }
+        }
+        else
+        {
+            PList_4A7CC0 tmp(-1);
+            res = q->FindPath_483F00(&tmp, x0, y0, x1, y1, r + u->proto_08->radius_34, range, 0,
+                                     nblk, blk);
+            if (len)
+            {
+                tmp.M_4A70C0();
+                *len = LenP4A7CC0(&tmp);
+            }
+        }
+        if (res == 1 || res == 0)
+            return 1;
+        return 0;
+    }
+    return ((PFinder_4A7CC0*)0x66fa50)->Find_4A83B0((int)x0, (int)y0, (int)x1, (int)y1, u, range,
+        t->id_04, len, a11, a12, 0, 0);
+}
+
 // 0x4A8010 — cdecl path test between two map points for unit u: 0 when off
 // the map; with quick == 1 and a terrain quadtree, run 0x483F00 into a local
 // point list (1 unless it fails with 2/3), optionally returning the length;
 // otherwise the 0x66FA50 tile search (0x4A83B0) on the truncated points.
-// WIP: only the length copy differs: the original moves list+0x18 to *len with
-// fld/fstp, ours with mov (same as 48D8D0); the A83B0 arg register rotation
-// follows from it. Tried: inline float/double getter (with the 4A70C0 call
-// inside), raw cast, *1.0f, +0.0f, local float/double, pragma sweep.
+// The original copies list+0x18 to *len with fld/fstp: reading it through a
+// static inline pointer getter gives that (a member/direct read gives a mov
+// pair), as in 0x4A7CC0.
 struct PProto_4A8010 { char pad[0x34]; float radius_34; };
 struct PUnit_4A8010 { char pad[8]; PProto_4A8010* proto_08; };
 class PList_4A8010 {
@@ -126,8 +340,8 @@ public:
     PList_4A8010(int a1);
     ~PList_4A8010();
     void M_4A70C0();
-    float Len() { M_4A70C0(); return len_18; }
 };
+static inline float LenP4A8010(PList_4A8010* p) { return p->len_18; }
 struct PQuad_4A8010 {
     unsigned char FindPath_483F00(PList_4A8010* path, float sx, float sy, float gx, float gy,
                          float r1, float r2, int unused, int nblk, int* blk);
@@ -139,7 +353,7 @@ public:
                               float* a8, int a9, int a10, int a11, int a12);
 };
 
-WIP_FUNC(0x4A8010)
+MATCH_FUNC(0x4A8010)
 int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, float r,
                        float* len, int a7, int a8, char quick)
 {
@@ -167,7 +381,8 @@ int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, 
             return 0;
         if (len)
         {
-            *len = list.Len();
+            list.M_4A70C0();
+            *len = LenP4A8010(&list);
         }
         return 1;
     }

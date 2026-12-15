@@ -9,6 +9,98 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" int __cdecl Strncmp_5FF7F0(const char* a, const char* b, unsigned int n);
 extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
+// 0x4B6C60 — show (or queue) a message. Unless the same state/text/font is
+// already shown: when no sound is pending here or on the +0x390/+0x394
+// sibling panels, take the font triple (when font is given), state and text,
+// mark it shown, restart the timer (+0x304 period when a8 > 0), take the
+// colours, redraw, activate and redraw self and parent (as 0x4B6F80); then
+// run a10 through 0x4222C0 and start the scenario\a9.mp3 (else .wav) sound
+// (0x521090/0x5215F0). Otherwise append a 0x244-byte copy to the +0x38C queue.
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+extern void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4B6C60)
+void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsigned char shadow,
+                                int font, int a6, int a7, int a8, char* a9, int a10)
+{
+    char buf[100];
+    if (field_2fc && field_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
+        (!font || font == field_308))
+        return;
+    if (field_384 == -1 && (!field_390 || field_390->field_384 == -1) &&
+        (!field_394 || field_394->field_384 == -1))
+    {
+        if (font)
+        {
+            field_308 = font;
+            field_30c = a6;
+            field_310 = a7;
+        }
+        field_f8 = state;
+        memset(text_fc, 0, sizeof(text_fc));
+        Hook_5FCB40(text_fc, text, 0x1ff);
+        ((C_vt621F6C*)this)->field_e4++;
+        field_2fc = 1;
+        field_300 = timeGetTime();
+        if (a8 > 0)
+            field_304 = a8;
+        field_318 = 1;
+        color_314 = color;
+        shadow_315 = shadow;
+        if (field_334)
+            Draw_4B7850();
+        ((C_vt621F6C*)this)->slot_05(1);
+        ((C_vt621F6C*)this)->slot_08(1);
+        if (((C_vt621F6C*)this)->field_40)
+            ((C_vt621F6C*)this)->field_40->slot_08(1);
+        if (a10 > -1)
+            g_6645c4->M_4222C0(a10, 0, 0);
+        if (!a9)
+            return;
+        C_cluster_520CE0* snd = g_6645c4->field_90;
+        if (!snd)
+            return;
+        sub_5FCE14(buf, "scenario\\%s.mp3", a9);
+        field_384 = snd->M_521090((int)buf, 0, 0, 6);
+        if (field_384 == -1)
+        {
+            sub_5FCE14(buf, "scenario\\%s.wav", a9);
+            field_384 = snd->M_521090((int)buf, 0, 0, 6);
+        }
+        if (field_384 > -1)
+        {
+            snd->M_5215F0(field_384);
+            field_388 = timeGetTime();
+        }
+        return;
+    }
+    T4B77B0Msg* m = (T4B77B0Msg*)sub_5F8FF0(1, sizeof(T4B77B0Msg));
+    if (!m)
+        return;
+    m->time_00 = timeGetTime();
+    m->state_04 = state;
+    Hook_5FCB40(m->text_08, text, 0x1ff);
+    Hook_5FCB40(m->text_208, a9, 0x20);
+    m->field_228 = a10;
+    m->field_22c = a8;
+    m->field_234 = a6;
+    m->font_230 = font;
+    m->field_238 = a7;
+    m->color_23c = color;
+    m->shadow_23d = shadow;
+    m->next_240 = 0;
+    if (queue_38c)
+    {
+        T4B77B0Msg* p = queue_38c;
+        while (p->next_240)
+            p = p->next_240;
+        p->next_240 = m;
+    }
+    else
+        queue_38c = m;
+}
+#pragma function(memset)
+
 // 0x4B6F80 — show a message: unless the same text/state/font/a8..a11 are
 // already shown, record the font triple (when a5 is given), the state and
 // a8..a11, copy the text (0x1FF bytes into the zeroed +0xFC buffer), mark it

@@ -56,9 +56,11 @@ public:
 
     int Order_586000(int id, int a2);
     int Handles_586300(Obj62A1AC* o);
+    int Repair_586330(int a, float* r);   // slot 57 (+0xE4)
     int Update_5869D0();
     int Base_418930();
     int M_586070(int v);
+    int Accepts_586090(int id, int force);   // slot 48 (+0xC0)
     int Keeps_588C00(int cls);      // slot 20
     int Notify_5866B0(S62A1ACNotify* n, unsigned long t);   // slot 53
     int Notify_417A40(S62A1ACNotify* n, unsigned long t);   // base slot 53

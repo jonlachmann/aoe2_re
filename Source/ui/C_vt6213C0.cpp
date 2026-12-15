@@ -530,6 +530,40 @@ void C_vt6213C0::Save_47D220(int fd)
     }
 }
 
+// 0x47D2C0 — load what 0x47D220 saved: free the old pair lists and tables,
+// read the counts, reallocate both capacity-sized tables, then read the
+// extent table and each extent's pair list (count, capacity count+1, pairs).
+MATCH_FUNC(0x47D2C0)
+void C_vt6213C0::Load_47D2C0(int fd)
+{
+    int n;
+    if (nExt_8ed0 > 0 && pairs_8edc) {
+        for (int i = 0; i < nExt_8ed0; i++)
+            sub_5F90B0(pairs_8edc[i]);
+    }
+    if (pairs_8edc)
+        sub_5F90B0(pairs_8edc);
+    if (ext_8ed8)
+        sub_5F90B0(ext_8ed8);
+    pairs_8edc = 0;
+    ext_8ed8 = 0;
+    sub_4BE980(fd, (char*)&nExt_8ed0, 4);
+    sub_4BE980(fd, (char*)&capExt_8ed4, 4);
+    ext_8ed8 = (M6213Ext*)operator new(capExt_8ed4 * 4);
+    pairs_8edc = (M6213Pair**)operator new(capExt_8ed4 * 4);
+    if (nExt_8ed0 > 0) {
+        sub_4BE980(fd, (char*)ext_8ed8, nExt_8ed0 * 4);
+        for (int i = 0; i < nExt_8ed0; i++) {
+            sub_4BE980(fd, (char*)&n, 4);
+            pairs_8edc[i] = (M6213Pair*)operator new(n * 8 + 16);
+            M6213Pair* p = pairs_8edc[i];
+            p[0].a = n;
+            p[0].b = n + 1;
+            sub_4BE980(fd, (char*)&p[1], n * 8);
+        }
+    }
+}
+
 // 0x47D7E0 — save the tiles as width, height, then terrain / elevation / 0
 // bytes per tile (both loops run to the height).
 MATCH_FUNC(0x47D7E0)
@@ -1178,6 +1212,50 @@ bool C_vt6213C0::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
         y1 = t + w;
     }
     Settle_47E0D0(x0, y0, x1, y1, (unsigned char)v);
+    return true;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x47F260 (slot +0x28) — clip the end points to the map, step along the
+// line in unit increments and apply the slot +0x24 brush (0x47F030) at every
+// step and the exact end point while it grows the touched rect, then settle
+// (0x47E0D0) that rect.
+class C_vt6213C0_Vt24 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08();
+    virtual char Brush_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy);   // slot +0x24
+};
+
+MATCH_FUNC(0x47F260)
+bool C_vt6213C0::BrushLine_47F260(int x0, int y0, int x1, int y1)
+{
+    int minx = x0;
+    int miny = y0;
+    int maxx = x0;
+    int maxy = y0;
+    if (x0 < 0) x0 = 0;
+    if (x1 >= width) x1 = width - 1;
+    if (y0 < 0) y0 = 0;
+    if (y1 >= height) y1 = height - 1;
+    double dx = x1 - x0;
+    double dy = y1 - y0;
+    int n = (int)sqrt(dx * dx + dy * dy);
+    dx /= n;
+    dy /= n;
+    double x = x0;
+    double y = y0;
+    ((C_vt6213C0_Vt24*)this)->Brush_47F030(x0, y0, &minx, &miny, &maxx, &maxy);
+    for (int i = 0; i < n; i++) {
+        x += dx;
+        y += dy;
+        ((C_vt6213C0_Vt24*)this)->Brush_47F030((int)x, (int)y, &minx, &miny, &maxx, &maxy);
+    }
+    if (x1 != x || y1 != y)
+        ((C_vt6213C0_Vt24*)this)->Brush_47F030(x1, y1, &minx, &miny, &maxx, &maxy);
+    Settle_47E0D0(minx, miny, maxx, maxy, 4);
     return true;
 }
 #endif

@@ -842,6 +842,95 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
     return 0;
 }
 
+// 0x47AAE0 — footprint corners: snap (x, y) to the tile fraction plus the
+// +0x34/+0x38 radii, then project the four corners (x,y), (x-2rx,y),
+// (x-2rx,y-2ry), (x,y-2ry) to screen with the map's +0x8EB4/+0x8EB2 tile
+// half-width/height. Returns 1.
+struct S47AAE0Map {
+    char pad_00[0x8eb2];
+    short h_8eb2;                 // +0x8EB2 tile half-height
+    short w_8eb4;                 // +0x8EB4 tile half-width
+};
+struct S47AAE0Tbl {
+    char pad_00[0x34];
+    S47AAE0Map* map_34;           // +0x34
+};
+
+MATCH_FUNC(0x47AAE0)
+char C_vt621110::Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c,
+                                  short* d, short* e, short* f, short* g, short* h)
+{
+    float fx = x - (short)x + radius_x_34;
+    float fy = y - (short)y + radius_y_38;
+    short w = ((S47AAE0Tbl*)tbl)->map_34->w_8eb4;
+    short hh = ((S47AAE0Tbl*)tbl)->map_34->h_8eb2;
+    *a = (short)((fy + fx) * w);
+    *b = (short)((fy + 1.0 - fx) * hh);
+    fx = fx - (radius_x_34 + radius_x_34);
+    *c = (short)((fy + fx) * w);
+    *d = (short)((fy + 1.0 - fx) * hh);
+    float y2 = fy - (radius_y_38 + radius_y_38);
+    *e = (short)((y2 + fx) * w);
+    *f = (short)((y2 + 1.0 - fx) * hh);
+    fx += radius_x_34 + radius_x_34;
+    *g = (short)((y2 + fx) * w);
+    *h = (short)((y2 + 1.0 - fx) * hh);
+    return 1;
+}
+
+// 0x47AC40 — vtable +0x38: draw the standing graphic (+0x18) at (sx, sy), then
+// when outline is set queue the +0xB8/+0xBC footprint diamond on the 0x7407B0
+// draw list (kind 1, colour byte).
+class T47AC40Shape {
+public:
+    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, void* pal, void* area,
+                    unsigned char a9);
+};
+class T47AC40Map {
+public:
+    void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
+};
+struct T47AC40World {
+    char pad_00[0x34];
+    T47AC40Map* map_34;           // +0x34
+};
+class T47AC40List {
+public:
+    void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                     int a10, int a11, int a12, int a13);
+};
+extern T47AC40List* g_7407b0;
+extern int g_7407a8;
+
+// WIP: frame-slot assignment only (348 bytes either way). The original keeps w
+// (+0xB8) at [ebp-0xC] and reuses it for -w, h at [-8], -h in the saved-this
+// slot, and puts y0 in the dead `outline` home; with w/h/-h computed lazily
+// ours gets a 0xC frame and parks w in a param home, and with eager nh/nw
+// (below) the frame is right but w lands in `pal`'s home and -w gets its own
+// slot (29 lines). Tried declaration orders (8), field reads vs locals,
+// -h/-w locals at 5 positions, int sy local, map load order; permute.py: none.
+WIP_FUNC(0x47AC40)
+void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
+                                int outline, unsigned char color)
+{
+    if (!field_18)
+        return;
+    ((T47AC40Shape*)field_18)->Draw_525D20(frame, a6, sx, sy, sx, sy, pal, area, 10);
+    if (!outline)
+        return;
+    short x0, y0, x1, y1, x2, y2, x3, y3;
+    T47AC40Map* map = ((T47AC40World*)g_6645c4->field_41c)->map_34;
+    float w = field_B8;
+    float h = field_BC;
+    float nh = -h;
+    float nw = -w;
+    map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
+    map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x2, &y2, nw, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
+    g_7407b0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8);
+}
+
 // 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C
 // array (stride 4, starting +2) when the +0x128 count is positive, keeping only
 // entries above g_61c690; clamp to 1.0 when below g_61c948, return (int)total.
