@@ -3,7 +3,7 @@
 // Signatures are unknown; these are placeholders, not an ABI claim.
 #pragma once
 
-void sub_4400F0();  // size 1569, calls 11, wip, module gfx
+void sub_4400F0();  // size 1569, calls 11, matched, module gfx
 void sub_440720();  // size 4, calls 0, matched, module gfx
 void sub_440730();  // size 7, calls 0, matched, module gfx
 void sub_440740();  // size 1, calls 0, matched, module gfx
@@ -142,7 +142,7 @@ void sub_459E20();  // size 939, calls 3, wip, module gfx
 void sub_45A1D0();  // size 820, calls 0, wip, module gfx
 void sub_45A5E0();  // size 132, calls 2, matched, module gfx
 void sub_45A670();  // size 425, calls 9, matched, module gfx
-void sub_45A820();  // size 744, calls 8, wip, module gfx
+void sub_45A820();  // size 744, calls 8, matched, module gfx
 void sub_45AB10();  // size 51, calls 0, matched, module gfx
 void sub_45ABD0();  // size 501, calls 1, wip, module gfx
 void sub_45AE80();  // size 97, calls 0, matched, module gfx
@@ -207,7 +207,7 @@ void sub_460620();  // size 45, calls 0, matched, module gfx
 void sub_460650();  // size 4, calls 0, matched, module gfx
 void sub_460880();  // size 865, calls 3, wip, module gfx
 void sub_460BF0();  // size 331, calls 1, matched, module gfx
-void sub_460EC0();  // size 95, calls 0, wip, module gfx
+void sub_460EC0();  // size 95, calls 0, matched, module gfx
 void sub_460F20();  // size 91, calls 0, matched, module gfx
 void sub_460F80();  // size 64, calls 0, matched, module gfx
 void sub_460FC0();  // size 362, calls 1, wip, module gfx
@@ -323,7 +323,7 @@ void sub_467F70();  // size 227, calls 2, matched, module gfx
 void sub_468110();  // size 751, calls 4, matched, module gfx
 void sub_468530();  // size 46, calls 0, matched, module gfx
 void sub_468CF0();  // size 1146, calls 0, wip, module gfx
-void sub_4691A0();  // size 209, calls 5, wip, module gfx
+void sub_4691A0();  // size 209, calls 5, matched, module gfx
 void sub_469340();  // size 367, calls 2, matched, module gfx
 void sub_4694B0();  // size 191, calls 4, matched, module gfx
 void sub_469570();  // size 63, calls 0, matched, module gfx
@@ -376,7 +376,7 @@ void sub_46D390();  // size 362, calls 4, matched, module gfx
 void sub_46D500();  // size 317, calls 1, matched, module gfx
 void sub_46D640();  // size 368, calls 3, matched, module gfx
 void sub_46D7B0();  // size 1315, calls 3, matched, module gfx
-void sub_46DCE0();  // size 363, calls 7, wip, module gfx
+void sub_46DCE0();  // size 363, calls 7, matched, module gfx
 void sub_46F530();  // size 574, calls 2, matched, module gfx
 void sub_46F770();  // size 50, calls 0, matched, module gfx
 void sub_46F7B0();  // size 674, calls 2, matched, module gfx

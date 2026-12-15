@@ -121,7 +121,7 @@ public:
     virtual void slot_111();  // slot +0x1BC: sub_48D820 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_112();  // slot +0x1C0: sub_48D790 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_113();  // slot +0x1C4: sub_48D8D0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_114();  // slot +0x1C8: sub_48DA30 [wip] — Source/app/C_vt61CE24.cpp
+    virtual void slot_114();  // slot +0x1C8: sub_48DA30 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_115();  // slot +0x1CC: sub_48DC00 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_116();  // slot +0x1D0: sub_48DCD0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_117();  // slot +0x1D4: sub_407C30 [matched] — Source/app/C_vt61CE24.cpp
@@ -137,7 +137,7 @@ public:
     virtual void slot_127();  // slot +0x1FC: sub_48E5C0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_128();  // slot +0x200: sub_48E710 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_129();  // slot +0x204: sub_48E6A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_130();  // slot +0x208: sub_48E790 [wip] — Source/app/C_vt61CE24.cpp
+    virtual void slot_130();  // slot +0x208: sub_48E790 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_131();  // slot +0x20C: sub_408BD0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_132();  // slot +0x210: sub_48E9F0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_133();  // slot +0x214: sub_407C50 [matched] — Source/app/C_vt61CE24.cpp
@@ -212,7 +212,7 @@ public:
     virtual void slot_202();  // slot +0x328: sub_407E80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_203();  // slot +0x32C: sub_407F50 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_204();  // slot +0x330: sub_434CB0 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_205();  // slot +0x334: sub_435170 [wip] — Source/game/C_vt61E328.cpp
+    virtual void slot_205();  // slot +0x334: sub_435170 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_206();  // slot +0x338: sub_434FB0 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_207();  // slot +0x33C: sub_4354E0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_208();  // slot +0x340: sub_435840 [matched] — Source/game/C_vt61E328.cpp

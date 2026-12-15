@@ -1,8 +1,8 @@
 # 3_click_single_player
 
-285 functions called (60 first seen in this phase): 176 matched, 9 left to match (8 of them WIP), 100 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+285 functions called (60 first seen in this phase): 177 matched, 8 left to match (7 of them WIP), 100 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (9)
+## Left to match (8)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -10,13 +10,12 @@
 | 38 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | C_pnl_inp::ExpandMarkup_4BAFB0 |
 | 48 | `sub_4BA810` | 1 | WIP | 1_boot_to_menu | C_pnl_inp::WordWrapAppend_4BA810 |
 | 56 | `sub_4BA6E0` | 2 | WIP | 1_boot_to_menu | C_pnl_inp::SliceStyleRuns_4BA6E0 |
-| 109 | `sub_460740` | 160 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 172 | `sub_4AFAC0` | 9 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 183 | `sub_5A6030` | 19 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 198 | `sub_4BC750` | 24 | WIP | 1_boot_to_menu | C_pnl_inp::DrawRow_4BC750 |
 | 232 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
 
-## Matched (176)
+## Matched (177)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -108,6 +107,7 @@
 | 106 | `sub_4A2F30` | 30 | MATCH | 1_boot_to_menu | C_vt622060::M_4A2F30 |
 | 107 | `sub_4A0C10` | 80 | MATCH | 1_boot_to_menu | S4A0C10::M_4A0C10 |
 | 108 | `sub_460660` | 160 | MATCH | 1_boot_to_menu | TDrawArea::SetClipRect_460660 |
+| 109 | `sub_460740` | 160 | MATCH | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 110 | `sub_523060` | 160 | MATCH | 1_boot_to_menu | C_cluster_522EB0::Begin_523060 |
 | 111 | `sub_522E90` | 160 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522E90 |
 | 112 | `sub_522FF0` | 160 | MATCH | 1_boot_to_menu | C_cluster_522EB0::SetRect_522FF0 |

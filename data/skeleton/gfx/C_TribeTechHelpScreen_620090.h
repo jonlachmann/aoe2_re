@@ -100,6 +100,6 @@ public:
     void method_000();  // sub_4511A0 [matched]: same object, connected by this-edge call sites — Source/gfx/C_TribeTechHelpScreen.cpp
     void method_001();  // sub_4598F0 [wip]: same object, connected by this-edge call sites — Source/gfx/C_TribeTechHelpScreen.cpp
     void method_002();  // sub_4596A0 [wip]: same object, connected by this-edge call sites — Source/gfx/C_TribeTechHelpScreen.cpp
-    void method_003();  // sub_451BA0 [wip]: same object, connected by this-edge call sites — Source/gfx/C_TribeTechHelpScreen.cpp
+    void method_003();  // sub_451BA0 [matched]: same object, connected by this-edge call sites — Source/gfx/C_TribeTechHelpScreen.cpp
     void method_004();  // sub_459400 [matched]: same object, connected by this-edge call sites — Source/gfx/C_TribeTechHelpScreen.cpp
 };

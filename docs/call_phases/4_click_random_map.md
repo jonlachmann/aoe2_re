@@ -1,15 +1,14 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 462 matched, 13 left to match (12 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 463 matched, 12 left to match (11 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (13)
+## Left to match (12)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 22 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | C_pnl_inp::ExpandMarkup_4BAFB0 |
 | 38 | `sub_4BA810` | 2 | WIP | 1_boot_to_menu | C_pnl_inp::WordWrapAppend_4BA810 |
 | 46 | `sub_4BA6E0` | 3 | WIP | 1_boot_to_menu | C_pnl_inp::SliceStyleRuns_4BA6E0 |
-| 98 | `sub_460740` | 569 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 161 | `sub_4AFAC0` | 60 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 172 | `sub_5A6030` | 9 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 187 | `sub_4BC750` | 102 | WIP | 1_boot_to_menu | C_pnl_inp::DrawRow_4BC750 |
@@ -20,7 +19,7 @@
 | 534 | `sub_4FF020` | 1 | WIP | 4_click_random_map | C_vt6258F8::ReadSettings_4FF020 |
 | 556 | `sub_460880` | 272 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
 
-## Matched (462)
+## Matched (463)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -103,6 +102,7 @@
 | 95 | `sub_4A2F30` | 114 | MATCH | 1_boot_to_menu | C_vt622060::M_4A2F30 |
 | 96 | `sub_4A0C10` | 284 | MATCH | 1_boot_to_menu | S4A0C10::M_4A0C10 |
 | 97 | `sub_460660` | 569 | MATCH | 1_boot_to_menu | TDrawArea::SetClipRect_460660 |
+| 98 | `sub_460740` | 569 | MATCH | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 99 | `sub_523060` | 569 | MATCH | 1_boot_to_menu | C_cluster_522EB0::Begin_523060 |
 | 100 | `sub_522E90` | 569 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522E90 |
 | 101 | `sub_522FF0` | 571 | MATCH | 1_boot_to_menu | C_cluster_522EB0::SetRect_522FF0 |

@@ -1,14 +1,11 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 603 matched, 12 left to match (12 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 606 matched, 9 left to match (9 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (12)
+## Left to match (9)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 89 | `sub_473410` | 3 | WIP | 1_boot_to_menu | C_vt620BF8::Init_473410 |
-| 257 | `sub_460740` | 151 | WIP | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
-| 310 | `sub_460EC0` | 19 | WIP | 1_boot_to_menu | TDrawArea::SetMode_460EC0 |
 | 391 | `sub_520170` | 1 | WIP | 1_boot_to_menu | C_cluster_5200F0::Hook_520170 |
 | 455 | `sub_439030` | 1 | WIP | 1_boot_to_menu | C_cluster_438F10::Scan_439030 |
 | 473 | `sub_5207B0` | 3 | WIP | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
@@ -19,7 +16,7 @@
 | 756 | `sub_4AFAC0` | 2 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 766 | `sub_5A6030` | 18 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 
-## Matched (603)
+## Matched (606)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -61,6 +58,7 @@
 | 86 | `sub_4A7700` | 1 | MATCH | 1_boot_to_menu | sub_4A7700 |
 | 87 | `sub_55A590` | 1 | MATCH | 1_boot_to_menu | sub_55A590 |
 | 88 | `sub_55A5A0` | 1 | MATCH | 1_boot_to_menu | sub_55A5A0 |
+| 89 | `sub_473410` | 3 | MATCH | 1_boot_to_menu | C_vt620BF8::Init_473410 |
 | 90 | `sub_5F8F60` | 286 | MATCH | 1_boot_to_menu | sub_5F8F60 |
 | 94 | `sub_55A5C0` | 1 | MATCH | 1_boot_to_menu | sub_55A5C0 |
 | 95 | `sub_55A5E0` | 1 | MATCH | 1_boot_to_menu | sub_55A5E0 |
@@ -198,6 +196,7 @@
 | 254 | `sub_45FB60` | 23 | MATCH | 1_boot_to_menu | TDrawArea::Attach_45FB60 |
 | 255 | `sub_45FED0` | 25 | MATCH | 1_boot_to_menu | TDrawArea::SetSize_45FED0 |
 | 256 | `sub_460660` | 151 | MATCH | 1_boot_to_menu | TDrawArea::SetClipRect_460660 |
+| 257 | `sub_460740` | 151 | MATCH | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 258 | `sub_522EB0` | 48 | MATCH | 1_boot_to_menu | C_cluster_522EB0::C_cluster_522EB0 |
 | 259 | `sub_522C70` | 48 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522C70 |
 | 260 | `sub_5DCC30` | 48 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_5DCC30 |
@@ -237,6 +236,7 @@
 | 305 | `sub_48AB80` | 1 | MATCH | 1_boot_to_menu | C_mouseptr::CreateSurfaces_48AB80 |
 | 308 | `sub_48B3C0` | 2 | MATCH | 1_boot_to_menu | S48B3C0::M_48B3C0 |
 | 309 | `sub_48B420` | 2 | MATCH | 1_boot_to_menu | S48B3C0::M_48B420 |
+| 310 | `sub_460EC0` | 19 | MATCH | 1_boot_to_menu | TDrawArea::SetMode_460EC0 |
 | 311 | `sub_45FD90` | 61 | MATCH | 1_boot_to_menu | TDrawArea::Lock_45FD90 |
 | 312 | `sub_461490` | 19 | MATCH | 1_boot_to_menu | TDrawArea::FillRect_461490 |
 | 313 | `sub_51EFF0` | 125 | MATCH | 1_boot_to_menu | T51E7F0Entry::Draw_51EFF0 |

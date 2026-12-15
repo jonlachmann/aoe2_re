@@ -32,7 +32,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_5C8F90 [matched] — Source/engine-late/C_vt62C9CC.cpp
     virtual void slot_021();  // slot +0x054: sub_5E4380 [matched] — Source/engine-late/C_vt62C9CC.cpp
     virtual void slot_022();  // slot +0x058: sub_5C8E70 [matched] — Source/engine-late/C_vt62C9CC.cpp
-    virtual void slot_023();  // slot +0x05C: sub_5C8FF0 [wip] — Source/engine-late/C_vt62C9CC.cpp
+    virtual void slot_023();  // slot +0x05C: sub_5C8FF0 [matched] — Source/engine-late/C_vt62C9CC.cpp
     virtual void slot_024();  // slot +0x060: sub_5C9710 [matched] — Source/engine-late/C_vt62C9CC.cpp
     virtual void slot_025();  // slot +0x064: sub_5C9790 [matched] — Source/engine-late/C_vt62C9CC.cpp
     virtual void slot_026();  // slot +0x068: sub_5C9900 [matched] — Source/engine-late/C_vt62C9CC.cpp

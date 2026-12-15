@@ -34,7 +34,7 @@ public:
     virtual void slot_022();  // slot +0x058: sub_4AA5D0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_023();  // slot +0x05C: sub_4AB250 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_024();  // slot +0x060: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_025();  // slot +0x064: sub_4AB2C0 [wip] — Source/ui/C_vt622368.cpp
+    virtual void slot_025();  // slot +0x064: sub_4AB2C0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_026();  // slot +0x068: sub_4AB560 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_027();  // slot +0x06C: sub_4AB660 [wip] — Source/ui/C_vt622368.cpp
     virtual void slot_028();  // slot +0x070: sub_4AB9A0 [matched] — Source/ui/C_vt622368.cpp

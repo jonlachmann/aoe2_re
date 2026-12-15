@@ -107,7 +107,7 @@ void sub_424850();  // size 525, calls 5, matched, module game
 void sub_424A60();  // size 141, calls 2, matched, module game
 void sub_424AF0();  // size 198, calls 4, matched, module game
 void sub_424BC0();  // size 18, calls 0, matched, module game
-void sub_424C20();  // size 1734, calls 2, wip, module game
+void sub_424C20();  // size 1734, calls 2, matched, module game
 void sub_425490();  // size 52, calls 2, matched, module game
 void sub_4254D0();  // size 21, calls 0, matched, module game
 void sub_4254F0();  // size 57, calls 2, matched, module game
@@ -158,7 +158,7 @@ void sub_42AB80();  // size 132, calls 2, matched, module game
 void sub_42AE00();  // size 73, calls 1, matched, module game
 void sub_42AE50();  // size 136, calls 1, matched, module game
 void sub_42AF40();  // size 29, calls 0, matched, module game
-void sub_42AFB0();  // size 243, calls 2, wip, module game
+void sub_42AFB0();  // size 243, calls 2, matched, module game
 void sub_42B0B0();  // size 268, calls 2, matched, module game
 void sub_42B1C0();  // size 179, calls 5, matched, module game
 void sub_42B280();  // size 113, calls 1, matched, module game
@@ -194,7 +194,7 @@ void sub_42DE50();  // size 109, calls 2, matched, module game
 void sub_42DEC0();  // size 231, calls 2, matched, module game
 void sub_42DFB0();  // size 365, calls 2, matched, module game
 void sub_42E120();  // size 192, calls 2, matched, module game
-void sub_42E1E0();  // size 217, calls 4, wip, module game
+void sub_42E1E0();  // size 217, calls 4, matched, module game
 void sub_42E2C0();  // size 46, calls 0, matched, module game
 void sub_42E3D0();  // size 13, calls 0, matched, module game
 void sub_42E730();  // size 481, calls 10, matched, module game
@@ -322,7 +322,7 @@ void sub_438680();  // size 7, calls 0, matched, module game
 void sub_438690();  // size 14, calls 0, matched, module game
 void sub_4386A0();  // size 94, calls 0, matched, module game
 void sub_438700();  // size 45, calls 2, matched, module game
-void sub_438730();  // size 240, calls 4, wip, module game
+void sub_438730();  // size 240, calls 4, matched, module game
 void sub_438820();  // size 26, calls 1, matched, module game
 void sub_438840();  // size 60, calls 0, matched, module game
 void sub_438880();  // size 101, calls 1, matched, module game
@@ -332,7 +332,7 @@ void sub_438950();  // size 168, calls 2, matched, module game
 void sub_438A40();  // size 94, calls 2, matched, module game
 void sub_438AA0();  // size 213, calls 2, matched, module game
 void sub_438C00();  // size 14, calls 1, matched, module game
-void sub_438C50();  // size 598, calls 5, wip, module game
+void sub_438C50();  // size 598, calls 5, matched, module game
 void sub_438F00();  // size 16, calls 1, matched, module game
 void sub_438FA0();  // size 33, calls 0, matched, module game
 void sub_438FD0();  // size 96, calls 1, matched, module game

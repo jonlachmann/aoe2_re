@@ -6,15 +6,14 @@ a round; don't grow it. Append log lines without reading the file first:
 docs/agent_progress_archive.md (frozen; grep it, don't read it).
 
 ## Current state (2026-12-15)
-- Gate: `[6575/6575] MATCH_FUNCs OK, 443 WIP` (incl. 104 generated asm-band functions). 7,420 real functions (data/function_map.json).
+- Gate: `[6646/6646] MATCH_FUNCs OK, 373 WIP` (incl. 104 generated asm-band functions).
 - Every game function outside the CRT carries a marker. Unmarked left: 10
   XAudio bodies (VC5 toolchain, `Source/lib/xaudio/`) and the CRT band (>= 0x5F8EE0, last).
 - The work queue is the open WIPs: `./venv/bin/python Scripts/match.py --next 30` lists them
   closest first (instructions differing, from the last full run). Many differ by 1–5
   instructions.
-- Parked (do not reopen without a new lever): data/parked.json, shown by
-  `Scripts/lookup.py 0xADDR`. Seeded with 0x4F8710, 0x488160, 0x401930, 0x456840,
-  0x49ADD0, 0x5AEAA0, 0x457460, 0x45BFD0: together ~700 turns without a match.
+- Parked (do not reopen without a new lever): 207 WIPs in data/parked.json (`Scripts/lookup.py
+  0xADDR` shows the reason). ~40% are register-allocation ties, ~15% cross-jump/block layout.
 - New levers since the old log (docs/matching.md): SIB base/index order (named field pointer
   or dead locals), the C1 symbol counter (`SymPad_<ADDR>` enum), x87 parenthesised
   operands, and the C2 logs (`Scripts/c2/*.sh`, docs/c2_tools.md) for register/block diffs.
@@ -30,3 +29,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 |---|---|---|---|
 | 2026-12-15 | 37e9349b | 6471 | Tools: --next / dashboard use real functions only; log restarted, old log archived |
 | 2026-12-15 | 9abb07e8 | 6602 | Matching: sim/xaudio +3 MATCH (0x525F50, 0x5F1ED0, 0x5F4280) |
+| 2026-12-15 | (waves 8-11) | 6646 | 4 Claude agent waves: +~70 MATCH, 13 logic bugs fixed in WIP bodies, 207 parked; lessons in docs/matching.md |

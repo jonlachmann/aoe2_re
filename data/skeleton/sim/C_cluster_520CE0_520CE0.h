@@ -9,7 +9,7 @@ public:
     void method_000();  // sub_520CE0 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_001();  // sub_520F10 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_002();  // sub_520F70 [matched] — Source/sim/C_cluster_520CE0.cpp
-    void method_003();  // sub_521470 [wip] — Source/sim/C_cluster_520CE0.cpp
+    void method_003();  // sub_521470 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_004();  // sub_5214E0 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_005();  // sub_521500 [matched] — Source/sim/C_cluster_520CE0.cpp
     void method_006();  // sub_521580 [matched] — Source/sim/C_cluster_520CE0.cpp

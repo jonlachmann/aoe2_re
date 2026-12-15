@@ -10,7 +10,7 @@ public:
     void method_001();  // sub_427080 [matched] — Source/game/C_global_66451C.cpp
     void method_002();  // sub_428460 [matched] — Source/game/C_global_669558.cpp
     void method_003();  // sub_428470 [matched] — Source/game/C_global_669558.cpp
-    void method_004();  // sub_42BA80 [wip] — Source/game/C_global_66451C.cpp
+    void method_004();  // sub_42BA80 [matched] — Source/game/C_global_66451C.cpp
     void method_005();  // sub_42D260 [matched] — Source/game/C_global_66451C.cpp
     void method_006();  // sub_42D280 [matched] — Source/game/C_global_66451C.cpp
     void method_007();  // sub_42D320 [matched] — Source/game/C_global_66451C.cpp
