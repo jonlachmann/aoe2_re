@@ -1056,3 +1056,17 @@ Inline-assembler quirks the generator handles: string ops drop their implicit op
 (`rep movsd`); reg,reg `xchg` is encoded with the operands swapped relative to capstone's
 spelling; absolute memory needs `ds:`, which adds a 3E prefix, so those instructions and
 branches into another function's interior are `_emit`ted verbatim. Regenerate, don't edit.
+
+## XAudio x87 kernels (feasibility study, 2026-12-15)
+0x5F2C80 (synthesis window + clamp, mpg123 `synth_1to1` shape), 0x5F16A0 (dct12),
+0x5F0E20 (dct36) and 0x5F1F20 (DCT-32, dct64 family) are parked (data/parked.json).
+XAudio shares mpg123's algorithms (dct36 pre-adds are identical) but not its source: constants
+are compile-time literals in .rdata 0x62EC34–0x62ECF0. On 0x5F2C80 the integer code and every
+x87 expression tree match (`Scripts/x87tree.py` compares trees: equal trees + different bytes
+= pure scheduling diff), yet 433 instructions differ. The blocker: VC5 folds a float operand
+into `fmul [mem]`; the original loads both operands (`fld; fld; fmulp`) and hoists them.
+`(double)` casts produce split loads but no float/double mix (all 3^8 on one block) reproduced
+the pattern. Moves the schedule: double operands, `a += b` vs `a = b + a`, term order and
+grouping, TU position, `/G6` (turns fxch scheduling off). No effect: `/G3 /G4 /G5 /GB /Op /Ox
+/Ot /Ob* /Oi- /QIfdiv- /TC`, VC5 SP3's c2 (same output as RTM), `b*w` vs `w*b`, pointer vs
+global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a scheduler model.
