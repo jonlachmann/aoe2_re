@@ -11,31 +11,11 @@ void __cdecl sub_4BEBD0(int fd, char* buf, int n);
 // allocate width*count bytes for +0x14, fill that buffer with the low byte of
 // the third argument, allocate count*4 bytes of row pointers for +0x18 and
 // point each row at the flat buffer offset i*width. Returns this.
-// WIP: identical except the row store scheduling: original emits `mov edi,
-// [esi+14h]; mov edx,ecx; add edx,edi` (base loaded into the scratch register,
-// then off copied into the sum register) in 159 bytes; ours emits `mov edx,
-// [esi+14h]; add edx,ecx` and pads to 160 bytes. Tried int/char* fields, both
-// operand orders (&base[off], off+base), int casts, base/sum/row locals,
-// while/do/for shapes, i*width (gives imul), inline helper and the
-// int-pointer-arithmetic form -- the latter only worsened allocation (ebx
-// temp, swapped loop counters); none emit the copy+add form. Round 4 also
-// tried: function-scope i/off, reusing a1/a2/a3/size as the counters, a
-// cached rows local, unsigned casts, store-then-+=, a buffer local before the
-// memset and (unsigned char)/plain a3 memset args -- all give the same
-// 14-line miss or worse. Looks like a register-choice phase, not source shape.
-// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// w3 sweep: moving `field_c = 0;` after the memset (permute --loose) makes the
-// row loop byte-exact (mov edi,[esi+14h]; mov edx,ecx; add edx,edi) but then
-// the field_c store itself is in the wrong place (5 lines). So the loop form
-// is right and the miss is a statement-numbering effect of the early stores;
-// all 6 positions of the vptr store, `field_c = field_10 = 0`, size moves
-// don't reproduce it.
-// W5-02: a real C++ ctor on a TU-local virtual view (field_4/8/c/10 in the
-// mem-init list, vptr automatic) reproduces the same bytes and the same loop
-// miss; mem-init field_c(0) only + `field_10 = 0;` after the memset gives the
-// exact loop but a late field_10 store (5 lines). Loop forms/origin sub-object
-// ctor: no exact form.
-WIP_FUNC(0x473410)
+// SIB/add order (docs/matching.md "SIB base/index order"): the row sum is
+// add(off, [bp]) with off first. A named field pointer `bp` at symbol id 8
+// (two dead pads first) gives the load hash 7 < off's, so off becomes the
+// add destination (`mov edx,ecx; add edx,edi`) (wave 10).
+MATCH_FUNC(0x473410)
 C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
 {
     int size;
@@ -45,16 +25,16 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     origin_x_c = 0;
     origin_y_10 = 0;
     *(int*)this = 0x620BF8;
-    buffer_14 = (char*)Hook_5F8F60(size);
-    memset((void*)buffer_14, a3 & 0xff, size);
+    int pad0 = 0, pad1 = 0;  // symbol-id padding: bp gets id 8
+    char** bp = &buffer_14;
+    *bp = (char*)Hook_5F8F60(size);
+    memset((void*)*bp, a3 & 0xff, size);
     row_ptrs_18 = (char**)Hook_5F8F60(rows_8 * 4);
     if (row_ptrs_18 != 0)
     {
         for (int i = 0, off = 0; i < rows_8; i++, off += row_width_4)
         {
-            int addr = off;
-            addr = addr + (int)buffer_14;
-            row_ptrs_18[i] = (char*)addr;
+            row_ptrs_18[i] = *bp + off;
         }
     }
     return this;

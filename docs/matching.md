@@ -1258,3 +1258,15 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   the round-robin cursor by two picks and fixed a function-long rotation (0x527B60, 232 -> 134).
 - Logic: check call arguments that read through an out-pointer; 0x5BEC70 read `*player1` where the
   original uses the `p1` local it just stored there (192 -> 125).
+- **The symbol-id hash wraps**: a named symbol's key is `(id*32) & 0xFFFF`, so id 0x800 hashes to 0.
+  ~1945 dead locals (macro-generated, `ZM_PAD*`) push a symbol there so the competing operand wins
+  the add order (0x5EC1F0, the only way to beat a temp hash of 7). Padding can also renumber compiler
+  temps (0x42AFB0: 823 pads moved them ~800), so check opdump5 after padding.
+- Named field pointers (`char** bp = &buffer_14;` at id 8 via pads) closed 0x473410 and fixed
+  0x50A060's SIB orders; route every use of the field through the pointer or a CSE folds it back.
+- VC5 (xaudio): if/else with one shared trailing return stops the neg/sbb select (0x5F0AA0); where a
+  pointer increment sits between two stores decides two walked pointers vs a difference index
+  (0x5F6D60). VC5 codegen depends on earlier functions in the file (0x5F3740 changes broke 0x5F6D60).
+- Open (tooling decision): 0x5F87D0/0x5F8900 are byte-exact except the 3-byte filler before the jump
+  table (original `8d 49 00`, our VC5 `90 8b ff`); every xaudio table filler in the original is
+  `8d 49 00` (0x5F3AB0 too).

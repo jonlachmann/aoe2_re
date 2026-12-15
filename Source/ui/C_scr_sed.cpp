@@ -2637,7 +2637,10 @@ void C_scr_sed::M_509F70(int player)
 // 0x50A060 — pick unit record `sel` of the +0xAD8 table as the brush unit
 // (game +0x424) with a random frame (+0x426) of its master's frame count;
 // -1 clears it. Selects the line in +0xAD0.
-// WIP: record load SIB order [esi+eax] (ours [eax+esi]); the master pointer
+// Wave 10 (40 -> 36): a named field pointer `pp` at symbol id 8 (four pads)
+// fixes both record SIB orders ([esi+eax]); reading the tail record into `r`
+// before g fixes the tail store order (left: r in si, original cx).
+// WIP: the master pointer
 // stays in ecx with a `mov edx,ecx` copy (ralog: our master CSE temp takes eax
 // because u dies there, prio 38, no preference); rand()*n movsx temp eax vs
 // ours edx follows from it. Wave 5: `m = u->master_18` after the test plus
@@ -2673,7 +2676,9 @@ void C_scr_sed::M_50A060(short sel)
     else
     {
         short v = 0;
-        short id = rec_table_ad8[sel].id_64;
+        int pad0 = 0, pad1 = 0, pad2 = 0, pad3 = 0;  // symbol-id padding: pp gets id 8
+        TSedRec** pp = &rec_table_ad8;
+        short id = (*pp)[sel].id_64;
         if (id >= 0)
         {
             T50A060World* w = (T50A060World*)field_eb4;
@@ -2702,9 +2707,10 @@ void C_scr_sed::M_50A060(short sel)
                 }
             }
         }
+        short r = (*pp)[sel].id_64;
         C_vt62C1E0* g = g_6645c4;
         g->field_428 = 0;
-        g->field_424 = rec_table_ad8[sel].id_64;
+        g->field_424 = r;
         g->field_426 = v;
     }
     field_ad0->MoveSelection_4B60B0(1, sel, 1);
@@ -8919,6 +8925,8 @@ static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
     return mode;
 }
 // W7-6: SymPad scan 0..63: no change.
+// W10: `mode += 2; return mode;` also folds to mov eax,3; an `!=`/&& last arm
+// or a ternary loses the return-in-arm layout (448 bytes). Park candidate.
 WIP_FUNC(0x5199A0)
 int C_scr_sed::Mode_5199A0(int id)
 {

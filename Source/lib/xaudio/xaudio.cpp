@@ -19,13 +19,21 @@ struct XaRing {
 
 // 0x5F4100 out of address order on purpose: VC5 register roles for this tiny
 // body depend on the TU state before it; place it first (like 0x5F3A80).
-// WIP: roles still arg ecx/rd esi/wr edx vs original arg edx/rd esi/wr ecx.
+// WIP (wave 10, 11 -> 2): rd/wr locals and one `n` return fix the register
+// roles; left: VC5 emits size + wr - rd, the original size - rd + wr. Every
+// spelling (parens, (rd - wr), n += wr, int casts, wr + size - rd) gives the
+// same order; wr declared first or ~2045 dead pads between rd and wr: worse.
 WIP_FUNC(0x5F4100)
 int __cdecl XaRingUsed_5F4100(XaRing* r)
 {
-    if (r->rd_c <= r->wr_8)
-        return r->wr_8 - r->rd_c;
-    return (r->end_4 - r->base_0) - r->rd_c + r->wr_8;
+    unsigned rd = r->rd_c;
+    unsigned wr = r->wr_8;
+    unsigned n;
+    if (rd <= wr)
+        n = wr - rd;
+    else
+        n = (r->end_4 - r->base_0) - rd + wr;
+    return n;
 }
 
 // 0x5F3A80 out of address order on purpose: VC5's load scheduling for this
@@ -1681,8 +1689,9 @@ int __cdecl XaMemDesc_5F0950(XaModuleDesc* d, unsigned flags)
     return 0;
 }
 
-// WIP: the -100/-102 returns set eax before the pops in the original (xaudio-lib codegen, see 0x5F0810); also our final malloc test becomes neg/sbb select and sscanf targets are not the dead param slots.
-WIP_FUNC(0x5F0AA0)
+// The trailing `return 0` shared by both arms (if/else, no return in the
+// sscanf arm) keeps VC5 from folding the last malloc test into neg/sbb.
+MATCH_FUNC(0x5F0AA0)
 int __cdecl XaMemOpen_5F0AA0(XaMemIn** out, const char* name, int a, int b)
 {
     XaMemIn* o = (XaMemIn*)sub_5F8F80(0x10);
@@ -1703,12 +1712,12 @@ int __cdecl XaMemOpen_5F0AA0(XaMemIn** out, const char* name, int a, int b)
         ((XaMemBuf*)o->p_c)->pos_0 = 0;
         ((XaMemBuf*)o->p_c)->data_8 = addr;
         ((XaMemBuf*)o->p_c)->size_4 = size;
-        return 0;
+    } else {
+        o->type_8 = 1;
+        o->p_c = sub_5F8F80(0x10010);
+        if (o->p_c == 0)
+            return -100;
     }
-    o->type_8 = 1;
-    o->p_c = sub_5F8F80(0x10010);
-    if (o->p_c == 0)
-        return -100;
     return 0;
 }
 
@@ -3435,8 +3444,9 @@ int __cdecl XaL3Scale_5F5080(int a, XaL3* s, int c, int e)
     return sub_5F5A20(a, s, e);
 }
 
-// WIP: the original walks two pointers (eax/ecx, counter edx, this in esi); VC6 turns the second into a difference index [ecx+eax] (tried indices, pointers, down counter).
-WIP_FUNC(0x5F6D60)
+// Two walked pointers: `a++` between the two stores keeps VC5 from turning b
+// into a difference index (a++/b++ both at the end does).
+MATCH_FUNC(0x5F6D60)
 void __cdecl XaL3MidSide_5F6D60(XaL3* s)
 {
     float* a = (float*)s->ch[0].h.a;
@@ -3444,8 +3454,8 @@ void __cdecl XaL3MidSide_5F6D60(XaL3* s)
     for (int i = 576; i != 0; i--) {
         float t = *a;
         *a = *b + *a;
-        *b = t - *b;
         a++;
+        *b = t - *b;
         b++;
     }
     if (s->ch[0].count_1b00 < s->ch[1].count_1b00)
@@ -3894,7 +3904,10 @@ extern void __cdecl sub_5F1ED0(XaSynth* s);
 
 // 0x5F8DC0 — Layer I: run the 12 sample slots through the synthesis filters
 // (mixed to one channel when both outputs are the same filter).
-// WIP: first pass; loop/pointer induction shape differs.
+// WIP: logic checked against the asm (offsets, 0.5 mix, shift). Original keeps
+// a byte-offset IV (esi = 0x40/0x10 + 4j, `lea eax,[ebp+esi+0x34]`, cmp 0x70);
+// VC5 gives us a down counter + pointer. Float-index loops j = 4..16 / 16..28
+// compile to the same down-counter code (W10).
 WIP_FUNC(0x5F8DC0)
 void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
 {

@@ -104,13 +104,10 @@ typedef void (__cdecl *Log2Fn_42AFB0)(int h, const char* s);
 
 // 0x42AFB0 — store a copy of a guaranteed-delivery block in the first free
 // +0x1DDC row (unless (id, key) is already stored); 1 always.
-// WIP: one SIB order only: the `rows[i].field_8 = size` store is
-// [ebx+edx+8] in the original, ours [edx+ebx+8]. Tried (rows + i)->,
-// (i + rows)->, i[rows], char-offset casts, a cached rows local (worse),
-// permute.py (+--types) stuck at 14.
-// W5-01: same SIB-order family as 0x414D30/0x416610/0x41C330 (see the
-// 0x414D30 note in app/C_vt61D890.cpp): context-dependent, not spelling.
-WIP_FUNC(0x42AFB0)
+// SIB order: a named `rows` local for the free-slot scan (hash id*32, below
+// the row-offset temp's) puts the offset first in [ebx+edx+8]; the row
+// pointer is then re-read from the field for the copy (wave 10).
+MATCH_FUNC(0x42AFB0)
 int C_global_66451C::StoreGtd_42AFB0(int id, void* data, unsigned int size, int key, int a5)
 {
     unsigned int i;
@@ -118,9 +115,10 @@ int C_global_66451C::StoreGtd_42AFB0(int id, void* data, unsigned int size, int 
         if (rows_1DDC[i].field_4 == id && rows_1DDC[i].field_c == key)
             return 1;
     }
+    R42AE50Row18* rows = rows_1DDC;
     for (i = 0; i < 0x1f5; i++) {
-        if (rows_1DDC[i].field_8 == 0 && size) {
-            rows_1DDC[i].field_8 = size;
+        if (rows[i].field_8 == 0 && size) {
+            rows[i].field_8 = size;
             R42AE50Row18* e = &rows_1DDC[i];
             e->field_0 = (int)sub_5F8F60(e->field_8);
             if (e->field_0) {

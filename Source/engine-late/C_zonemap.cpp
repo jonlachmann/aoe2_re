@@ -373,19 +373,25 @@ int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* ou
 }
 
 // 0x5EC1F0 — tiles in this zone (cached in +0x000 once counted).
-// WIP: operand flip (`rows_408[j][i] == zone`) reproduces the original's
-// `cmp [mem], bl` right operand; only the address base/index roles remain
-// (original `[eax + esi]` row-as-base, ours `[esi + eax]` i-as-base). Tried
-// *(i + row), *(row + i), row locals, inline helpers, casts, permute --types.
-// W7-9: SymPad scan (0..63): no change (SIB order family of 0x414D30).
-// SIB study (docs/matching.md "SIB base/index order"): the add is (i, [rowIV])
-// with i a named symbol (hash 0xE0) and the row IV a compiler temp id 0xBC
-// (mem hash 0x0007); i always wins. The original needs the temp id to be
-// 1..3 mod 4; dead-local pads, inline accessors and removing the previous
-// function did not move 0xBC, and a named row pointer changes the loop.
-WIP_FUNC(0x5EC1F0)
+// The operand flip (`rows_408[j][i] == zone`) gives the `cmp [mem], bl`.
+// SIB order (docs/matching.md "SIB base/index order"): the add is (i, [rowIV]),
+// i a named symbol (hash id*32), the row load hash 7 (temp id 0 mod 4). The
+// original puts the row first, so i's hash must be < 7: 1945 dead locals put
+// i at symbol id 0x800, whose 16-bit hash wraps to 0 (wave 10).
+#define ZM_PAD10(p) int p##0 = 0, p##1 = 0, p##2 = 0, p##3 = 0, p##4 = 0, \
+    p##5 = 0, p##6 = 0, p##7 = 0, p##8 = 0, p##9 = 0;
+#define ZM_PAD100(p) ZM_PAD10(p##0) ZM_PAD10(p##1) ZM_PAD10(p##2) ZM_PAD10(p##3) \
+    ZM_PAD10(p##4) ZM_PAD10(p##5) ZM_PAD10(p##6) ZM_PAD10(p##7) ZM_PAD10(p##8) ZM_PAD10(p##9)
+#define ZM_PAD1000(p) ZM_PAD100(p##0) ZM_PAD100(p##1) ZM_PAD100(p##2) ZM_PAD100(p##3) \
+    ZM_PAD100(p##4) ZM_PAD100(p##5) ZM_PAD100(p##6) ZM_PAD100(p##7) ZM_PAD100(p##8) ZM_PAD100(p##9)
+MATCH_FUNC(0x5EC1F0)
 int TZoneMapData::Count_5EC1F0(unsigned char zone)
 {
+    ZM_PAD1000(pa)  // 1945 dead locals: symbol-id padding (see above)
+    ZM_PAD100(pb0) ZM_PAD100(pb1) ZM_PAD100(pb2) ZM_PAD100(pb3) ZM_PAD100(pb4)
+    ZM_PAD100(pb5) ZM_PAD100(pb6) ZM_PAD100(pb7) ZM_PAD100(pb8)
+    ZM_PAD10(pc0) ZM_PAD10(pc1) ZM_PAD10(pc2) ZM_PAD10(pc3)
+    int pd0 = 0, pd1 = 0, pd2 = 0, pd3 = 0, pd4 = 0;
     int* c = &counts_0[zone];
     int n = *c;
     if (n <= 0) {
@@ -408,6 +414,8 @@ int TZoneMapData::Count_5EC1F0(unsigned char zone)
 // frame with y0/y1 in the r/x param homes (tried explicit dx/dy, decl orders,
 // function-scope i/j, cached map, permute.py).
 // W7-9: SymPad scan (0..63): no change.
+// W10: dx via the dead param (`r = x - i`, `r--` walk) or a dx local: no change
+// (the x - i strength-reduced temp keeps its own slot). Park candidate.
 WIP_FUNC(0x5EC270)
 int TZoneMapData::Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r)
 {
