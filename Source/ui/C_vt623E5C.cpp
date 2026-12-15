@@ -31,7 +31,6 @@ public:
     char pad_107c[0x19f0 - 0x107c];
     int field_19f0;               // +0x19F0
     C_vt623E5C_4CD4D0(int a1);
-    void Reset_4CE130();
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4CD4D0)
@@ -45,7 +44,7 @@ C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(int a1)
     slots_1068[2] = -1;
     slots_1068[3] = -1;
     slots_1068[4] = -1;
-    Reset_4CE130();
+    ((C_vt623E5C*)this)->Reset_4CE130();
     flag_0c = 1;
     field_19f0 = 0;
     for (int i = 0; i < 16; i++)
@@ -129,7 +128,6 @@ public:
     int a_19b0[16];
     T4CD5C0Obj* obj_19f0;         // +0x19F0
     C_vt623E5C_4CD5C0(int fd, int owner);
-    void Reset_4CE130();
     void SetStr_4CF740(char* s, int which);
 };
 #pragma intrinsic(memset, strcpy)
@@ -142,7 +140,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
     short len;
     int i;
     owner_08 = owner;
-    Reset_4CE130();
+    ((C_vt623E5C*)this)->Reset_4CE130();
     sub_4BE980(fd, &ver_18ec, 4);
     if (ver_18ec > 1.13f)
         for (i = 0; i < 16; i++)
@@ -395,54 +393,21 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
 // 0xE0-byte names (0xFAF, 0xFAE, 0x65407C) and mark the slot enabled.
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern void* __cdecl sub_5F8F60(int n);
-class T623E5C_Players {
-public:
-    int vtbl_00;
-    int sub_04;
-    int owner_08;
-    char flag_0c;
-    char rows_0d[16][0x100];      // +0x0D
-    char pad_100d[3];
-    int ids_1010[16];             // +0x1010
-    char* p_1050;                 // +0x1050
-    int f_1054[5];                // +0x1054..+0x1064
-    char pad_1068[0x131c - 0x1068];
-    char* name_131c[16];          // +0x131C
-    char* name_135c[16];          // +0x135C
-    char* name_139c[16];          // +0x139C
-    unsigned char on_13dc[16];    // +0x13DC
-    int a_13ec[16];               // +0x13EC
-    int a_142c[16];
-    int a_146c[16];
-    int a_14ac[16];
-    int a_14ec[16];
-    int a_152c[16];
-    char str_156c[0xe0];          // +0x156C
-    char str_164c[0xe0];
-    char str_172c[0xe0];
-    char str_180c[0xe0];          // ..+0x18EC
-    int pad_18ec;
-    int a_18f0[16];               // +0x18F0
-    int a_1930[16];
-    int a_1970[16];
-    int a_19b0[16];               // ..+0x19F0
-    void Reset_4CE130();
-};
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4CE130)
-void T623E5C_Players::Reset_4CE130()
+void C_vt623E5C::Reset_4CE130()
 {
     char str1[0x20];
     char str2[0x20];
     g_6645c4->slot09_41C920(0xfae, str1, 0x1e);
     g_6645c4->slot09_41C920(0xfaf, str2, 0x1e);
-    f_1054[0] = 0;
-    f_1054[1] = 0;
-    f_1054[2] = 0;
-    f_1054[3] = 0;
-    f_1054[4] = 0;
-    p_1050 = (char*)sub_5F8F60(0xe0);
-    memset(p_1050, 0, 0xe0);
+    str_1054 = 0;
+    str_1058 = 0;
+    str_105c = 0;
+    str_1060 = 0;
+    str_1064 = 0;
+    str_1050 = (char*)sub_5F8F60(0xe0);
+    memset(str_1050, 0, 0xe0);
     strcpy(str_156c, str1);
     strcpy(str_164c, str1);
     strcpy(str_172c, str1);
@@ -454,22 +419,22 @@ void T623E5C_Players::Reset_4CE130()
         a_1970[i] = 0;
         a_19b0[i] = 0;
         rows_0d[i][0] = 0;
-        name_131c[i] = (char*)sub_5F8F60(0xe0);
-        memset(name_131c[i], 0, 0xe0);
-        strcpy(name_131c[i], str2);
-        name_135c[i] = (char*)sub_5F8F60(0xe0);
-        memset(name_135c[i], 0, 0xe0);
-        strcpy(name_135c[i], str1);
-        name_139c[i] = (char*)sub_5F8F60(0xe0);
-        memset(name_139c[i], 0, 0xe0);
-        strcpy(name_139c[i], (char*)0x65407c);
-        on_13dc[i] = 1;
-        a_13ec[i] = 0;
-        a_142c[i] = 0;
-        a_146c[i] = 0;
-        a_14ac[i] = 0;
-        a_14ec[i] = 0;
-        a_152c[i] = 0;
+        str_131c[i] = (char*)sub_5F8F60(0xe0);
+        memset(str_131c[i], 0, 0xe0);
+        strcpy(str_131c[i], str2);
+        str_135c[i] = (char*)sub_5F8F60(0xe0);
+        memset(str_135c[i], 0, 0xe0);
+        strcpy(str_135c[i], str1);
+        str_139c[i] = (char*)sub_5F8F60(0xe0);
+        memset(str_139c[i], 0, 0xe0);
+        strcpy(str_139c[i], (char*)0x65407c);
+        b_13dc[i] = 1;
+        str_13ec[i] = 0;
+        str_142c[i] = 0;
+        str_146c[i] = 0;
+        len_14ac[i] = 0;
+        len_14ec[i] = 0;
+        len_152c[i] = 0;
     }
 }
 #pragma function(memset, strcpy)

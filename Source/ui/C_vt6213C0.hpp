@@ -263,6 +263,8 @@ public:
     T51E7F0Entry* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
     C_vt6213C0* Load_47B730(int fd, int* remap, char loadTiles);
+    C_vt6213C0* Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h,
+                            short elev, int* remap);   // 0x47B840 ctor body
     void SetOff_4813D0(unsigned char i, short a, short b, short c);
     bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
     bool Elev_47ECA0(int x, int y, int w, int v);    // slot +0x14

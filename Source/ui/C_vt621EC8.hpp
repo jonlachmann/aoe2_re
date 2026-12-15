@@ -20,6 +20,7 @@ public:
     void FreeNodes_499D50();
     TListNode* AddHead_499D90(TListItem* data);
     void Remove_499DD0(TListItem* data, TListNode* node);
+    TListItem* Find_499E40(int key);     // first item with +0x04 id == key
     void MoveAfter_49A0E0(TListItem* data, int index);
     C_vt621EC8* Init_499CA0();
     void Create_499E70(unsigned char kind, int fd, int a3); // 0x499E70 slot 0

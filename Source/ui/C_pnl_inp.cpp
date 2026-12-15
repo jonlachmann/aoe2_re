@@ -30,55 +30,9 @@ int C_pnl_inp::M_4B0BA0(int x, int y)
 }
 #include "ui/S5C07A0.hpp"
 
-// sub_4BD680 (VA 0x4BD680, 20 bytes) - member: store the arg at +0x178, then
-// notify through vtable +0x20 with (this, 1). The base supplies eight leading
-// virtual slots so slot 0x20 is fn_20.
-class S4BD680;
-class B4BD680 {
-public:
-    virtual int v00();
-    virtual int v04();
-    virtual int v08();
-    virtual int v0C();
-    virtual int v10();
-    virtual int v14();
-    virtual int v18();
-    virtual int v1C();
-    virtual int fn_20(int on);
-};
-class S4BD680 : public B4BD680 {
-public:
-    char pad_04[0x178 - 0x04];
-    int field_178;
-    void M_4BD680(int v);
-};
-
 class Td4b4630 {
 public:
     void Other_4b4630();
-};
-
-// 0x4BA530 — bind an optional source at +0x148 and its value at +0x14C; when
-// the source exists, cache its result at +0x180 and notify slot +0x0C.
-class S4BA530 {
-public:
-    virtual void slot_000();
-    virtual void slot_004();
-    virtual void slot_008();
-    virtual void Vat_0c(int a1, int a2, int a3, int a4);
-
-    char pad_04[0x0c - 4];        // 0x04..0x0C
-    int field_0c;                 // +0x0C
-    int field_10;                 // +0x10
-    int field_14;                 // +0x14
-    int field_18;                 // +0x18
-    char pad_1c[0x148 - 0x1c];    // 0x1C..0x148
-    void* field_148;              // +0x148
-    int field_14c;                // +0x14C
-    char pad_150[0x180 - 0x150];  // 0x150..0x180
-    int field_180;                // +0x180
-
-    void M_4BA530(S5C07A0* a1, int a2);
 };
 
 // 0x4BA580 — classify a string's first byte: 2 when the 0x61C0D0 predicate
@@ -86,19 +40,7 @@ public:
 extern int (__stdcall *g_pfn_61c0d0)(char a1);
 
 
-// 0x4BD6A0 — look up the 0x6538D4 entry on the +0x20 registry, report through
-// the global +0x108 translation pair, run the same-object 0x4BCBC0 update with
-// six arguments, then drop the entry.
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
-class S4BD6A0 {
-public:
-    char pad_00[0x20];
-    T4BD6A0Registry* field_20;      // +0x20 registry
-    char pad_24[0x108 - 0x24];
-    int field_108;                  // +0x108
-    void M_4BCBC0(void* a1, int a2, int a3, int a4, int a5, int a6);
-    int M_4BD6A0(int a1);
-};
 extern int (__stdcall *g_61C038)(void* a1, int a2);
 
 #ifndef MATCHED_NATIVE
@@ -919,15 +861,17 @@ void C_pnl_inp::LineFromCaret_4B5810()
         M_4BBF20(2, 1, 1);
 }
 
+// 0x4BA530 (pnl_txt) — bind an optional source at +0x148 and its value at +0x14C;
+// when the source exists, cache its result at +0x180 and notify slot +0x0C.
 MATCH_FUNC(0x4BA530)
-void S4BA530::M_4BA530(S5C07A0* a1, int a2)
+void C_pnl_txt::M_4BA530(S5C07A0* a1, int a2)
 {
     field_148 = a1;
     field_14c = a2;
     if (a1)
     {
         field_180 = a1->Get_5C07A0();
-        this->Vat_0c(field_0c, field_10, field_14, field_18);
+        this->slot_03(field_0c, field_10, field_14, field_18);
     }
 }
 MATCH_FUNC(0x4BA580)
@@ -946,24 +890,27 @@ int __stdcall sub_4BA580(unsigned char* a1)
     return 0;
 }
 
+// 0x4BD680 (pnl_txt) — store the arg at +0x178, then redraw (slot +0x20, 1).
 MATCH_FUNC(0x4BD680)
-void S4BD680::M_4BD680(int v)
+void C_pnl_txt::M_4BD680(int v)
 {
     field_178 = v;
-    fn_20(1);
+    slot_08(1);
 }
 
+// 0x4BD6A0 (pnl_txt) — get the +0x20 area's DC (0x6538D4), select the +0x108 font,
+// run the 0x4BCBC0 row draw with six arguments, then restore and release.
 MATCH_FUNC(0x4BD6A0)
-int S4BD6A0::M_4BD6A0(int a1)
+int C_pnl_txt::M_4BD6A0(int a1)
 {
-    void* found = field_20->M_45FE50(0x6538d4);
+    void* found = ((T4BD6A0Registry*)field_20)->M_45FE50(0x6538d4);
     if (found != 0)
     {
         int (__stdcall *fn)(void*, int) = g_61C038;
         int saved = fn(found, field_108);
         M_4BCBC0(found, 0, 0, a1, 0, 0);
         fn(found, saved);
-        field_20->M_45FEA0(0x6538d4);
+        ((T4BD6A0Registry*)field_20)->M_45FEA0(0x6538d4);
         return 1;
     }
     return 0;

@@ -30,14 +30,8 @@ S4BEF50* S4BEF50::M_4BEF50()
 
 // 0x4BEFB0 — call the helper on the nonzero field at +0x2b0.
 extern void __cdecl sub_5FCD00v(int a1);
-class S4BEFB0 {
-public:
-    char pad_00[0x2b0];
-    int field_2b0;                // +0x2b0
-    void M_4BEFB0();
-};
 MATCH_FUNC(0x4BEFB0)
-void S4BEFB0::M_4BEFB0()
+void S4BEF50::Dtor_4BEFB0()
 {
     if (this->field_2b0)
         sub_5FCD00v(this->field_2b0);
@@ -137,15 +131,9 @@ int S4BEF50::M_4BF130(int n)
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
-class S4BF020 {
-public:
-    char pad_00[0x2a4];
-    unsigned long field_2a4;
-    int Elapsed_4BF020();
-};
-
+// 0x4BF020 — ms elapsed since the +0x2A4 baseline.
 MATCH_FUNC(0x4BF020)
-int S4BF020::Elapsed_4BF020()
+int S4BEF50::M_4BF020()
 {
     return timeGetTime() - field_2a4;
 }
@@ -153,13 +141,9 @@ int S4BF020::Elapsed_4BF020()
 // sub_4BF110 (VA 0x4BF110, 0x15 bytes) - member: field_2a4 <- global function
 // pointer 0x61C3C8's result.
 extern int (__cdecl *g_61C3C8)();
-class S4BF110 {
-public:
-    void M_4BF110();
-};
 
 MATCH_FUNC(0x4BF110)
-void S4BF110::M_4BF110()
+void S4BEF50::M_4BF110()
 {
-    *(int*)((char*)this + 0x2a4) = g_61C3C8();
+    field_2a4 = g_61C3C8();
 }

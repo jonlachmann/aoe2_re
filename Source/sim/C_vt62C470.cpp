@@ -102,17 +102,10 @@ int C_vt62C470::M_5C0A60()
 #ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE950(int fd, void* buf, int n);
 class T4CD430Base { public: void Save_4CD430(int fd); };
-class C_vt62C470_5C0A70 : public T4CD430Base {
-public:
-    char pad_00[0x14];
-    int f14;                      // +0x14
-    int f18;                      // +0x18
-    void Save_5C0A70(int fd);
-};
 MATCH_FUNC(0x5C0A70)
-void C_vt62C470_5C0A70::Save_5C0A70(int fd)
+void C_vt62C470::Save_5C0A70(int fd)
 {
-    Save_4CD430(fd);
+    ((T4CD430Base*)this)->Save_4CD430(fd);
     sub_4BE950(fd, &f14, 4);
     sub_4BE950(fd, &f18, 4);
 }

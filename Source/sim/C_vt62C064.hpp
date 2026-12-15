@@ -89,11 +89,22 @@ public:
 // (ctor 0x5AD270 calls 0x4A0270; sizeof 0x27C = base 0xF8 + own fields).
 class C_vt62C064 : public C_vt621F6C {
 public:
-    char pad_f8[0x104 - 0xf8];
+    char pad_f8[0x100 - 0xf8];
+    // +0x100..+0x12C: four {font, height, a3} triples, set by 0x5AE440/70/A0/D0
+    // (Setup 0x5AD5E0 passes each from a 3-dword record).
+    void* font_100;                // +0x100
     int line_h_104;                // +0x104 legend line height (0x5B0220)
-    char pad_108[0x10c - 0x108];
+    int field_108;                 // +0x108
     void* font_10c;                // +0x10C HFONT for the legend (0x5B0220)
-    char pad_110[0x134 - 0x110];
+    int field_110;                 // +0x110
+    int field_114;                 // +0x114
+    void* font_118;                // +0x118
+    int field_11c;                 // +0x11C
+    int field_120;                 // +0x120
+    void* font_124;                // +0x124
+    int field_128;                 // +0x128
+    int field_12c;                 // +0x12C
+    char pad_130[0x134 - 0x130];
     int color_134;                 // +0x134..+0x13C text colours (0x5B0A90)
     int color_138;
     int color_13c;
@@ -131,7 +142,7 @@ public:
     int field_19c;                 // +0x19C
     int field_1a0;                 // +0x1A0
     float scale_1a4;               // +0x1A4 pixels per step (>= 1.0)
-    char pad_1a8[0x1ac - 0x1a8];
+    int groups_1a8;                // +0x1A8 columns per label group (0x5AEE00)
     int steps_1ac;                 // +0x1AC columns drawn
     int max_1b0;                   // +0x1B0 longest history
     int field_1b4;                 // +0x1B4
@@ -166,7 +177,14 @@ public:
     int M_5AF760(S5B0870* m);          // 0x5AF760 marker labels (returns 0 for a null marker, else 1)
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
+    void M_5AE440(void* font, int h, int c);   // 0x5AE440 set +0x100 triple, redraw
+    void M_5AE470(void* font, int h, int c);   // 0x5AE470 set +0x10C triple
+    void M_5AE4A0(void* font, int h, int c);   // 0x5AE4A0 set +0x118 triple
+    void M_5AE4D0(void* font, int h, int c);   // 0x5AE4D0 set +0x124 triple
     void Set_5AE500(int a, unsigned char b);
+    void M_5AF080(int entry, int col, int first);   // 0x5AF080 fill one column record
+    int M_5AF320(int col, int x);                   // 0x5AF320 column bar rects
+    int M_5AF540();                                 // 0x5AF540 build the legend markers
     float Lerp_5AFDB0(int a, int b, int step, int total);
     void Draw_5AE710();                // slot +0x30
     void M_5AE520();

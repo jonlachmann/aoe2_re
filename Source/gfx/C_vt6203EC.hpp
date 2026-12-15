@@ -36,7 +36,10 @@ public:
     unsigned long created_8dc;    // +0x8DC creation time (timeGetTime)
     char pad_8e0[0x8e4 - 0x8e0];
     int state_8e4[9];             // +0x8E4 per-player vote state (4 = resigned)
-    char pad_908[0x93c - 0x908];
+    char pad_908[0x90c - 0x908];
+    int saved_90c[9];             // +0x90C vote state before PROBLEM (0x45C100)
+    char pad_930[0x938 - 0x930];
+    int humans_938;               // +0x938 player count when opened
     void* log_93c;                // +0x93C debug log sink
     int player_940;               // +0x940 this player (read as a byte by 45BF80)
     char name_944[0xa48 - 0x944]; // +0x944 text/name buffer (0x104 bytes)
@@ -60,4 +63,14 @@ public:
     void M_45CD80();              // 0x45CD80 draw the vote rows
     void M_45CE10(int a1);        // 0x45CE10 append player chat line
     int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
+    void Tick_45C100();           // 0x45C100 per-tick PROBLEM/close check
+    int CanContinue_45C4E0();     // 0x45C4E0 game-can-continue status
+    int Row_45C100(int player)    // row of `player` (inlined in 0x45C100)
+    {
+        for (int k = 0; k < 8; k++) {
+            if (players_89c[k] == player)
+                return k;
+        }
+        return -1;
+    }
 };

@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "sim/TActionView.hpp"   // TActList
 
 #define T628368_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 
@@ -63,9 +64,10 @@ public:
     T628368Obj* target_10;        // +0x10
     char pad_14[0x20 - 0x14];
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[0x4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
+    int f2c;                      // +0x2C work task timer (master +0x140)
+    int field_30;                 // +0x30 type record (T53FB30Type)
+    TActList* actions_34;         // +0x34
+    char pad_38[0x8];
     char byte_40;                 // +0x40
     char pad_41[0x3];
     float range_44;               // +0x44
@@ -77,6 +79,8 @@ public:
     float seen_x_54, seen_y_58;   // +0x54
     int target_id_5c;             // +0x5C
 
+    void Save_53F5E0(int file);                  // slot +0x14
+    void SetState_53FB30(unsigned char s);       // slot +0x5C
     int Target_540510(T628368Obj* o, float x, float y, float z);
     int Update_540580();
     int Engage_540700();

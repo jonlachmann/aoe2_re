@@ -1,34 +1,146 @@
-// C_vt62D080 — vtable class 0x62D080. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the fields (and vtable slots) present are the ones those views used, placed at
-// their offsets; the rest of the layout and the base class are not modelled yet.
+// C_vt62D080 — the main game view (vtable 0x62D080, 78 slots; derives from
+// C_view 0x62CC3C, which is not modelled as a base here). Owner header created
+// by the S6 structure pass; S7 folded the TU-local views of C_vt62D080.cpp
+// (E5DF_View, E5DF_SView, E5E0_View, E5E2_View) into it. Fields are the ones
+// the bodies use, at their offsets; the rest is padding. Slot names follow
+// their callers; record types (E5E2*) are TU-local views in C_vt62D080.cpp.
 #pragma once
 
 #include "Function.hpp"
 
+struct E5DF_Area;                 // +0x20 draw area (hwnd at +4)
+class E5DFOwner40;                // +0x40 owner panel
+struct E5E2Table;                 // +0x108 object table (world)
+class E5E2Player;                 // +0x10C current player
+struct E5E2Map;                   // +0x110 map
+struct E5E2Obj;                   // game object
+struct E5E2Entry;                 // +0x36C 0x14-byte entries
+struct E5E2Pick;                  // 0x5E1A50 pick result
+struct E5E2Kind;                  // object master
+class C_vt621F6C;                 // RGE panel base (ui/C_vt621F6C.hpp)
+
+struct E5E0_Rect { int left, top, right, bottom; };
+
 class C_vt62D080 {
 public:
-    int vtbl_00;                  // +0x00
-    char pad_4[0xc0];
+    virtual void slot_00(); virtual void slot_01(); virtual void slot_02(); virtual void slot_03();
+    virtual void slot_04(); virtual void slot_05(); virtual void slot_06(); virtual void slot_07();
+    virtual void Redraw_20(int on);                                   // +0x20 set redraw
+    virtual void slot_09();
+    virtual void BeginDraw_28(int a);                                 // +0x28 pre-draw
+    virtual void EndDraw_2c();                                        // +0x2C post-draw
+    virtual void slot_12(); virtual void slot_13(); virtual void slot_14(); virtual void slot_15();
+    virtual void slot_16(); virtual void slot_17(); virtual void slot_18(); virtual void slot_19();
+    virtual void slot_20(); virtual void slot_21(); virtual void slot_22(); virtual void slot_23();
+    virtual void slot_24(); virtual void slot_25(); virtual void slot_26(); virtual void slot_27();
+    virtual void slot_28(); virtual void slot_29(); virtual void slot_30(); virtual void slot_31();
+    virtual void slot_32(); virtual void slot_33(); virtual void slot_34(); virtual void slot_35();
+    virtual void slot_36(); virtual void slot_37(); virtual void slot_38(); virtual void slot_39();
+    virtual void slot_40(); virtual void slot_41(); virtual void slot_42(); virtual void slot_43();
+    virtual void slot_44(); virtual void slot_45(); virtual void slot_46(); virtual void slot_47();
+    virtual void slot_48(); virtual void slot_49(); virtual void slot_50(); virtual void slot_51();
+    virtual void slot_52(); virtual void slot_53(); virtual void slot_54(); virtual void slot_55();
+    virtual void slot_56(); virtual void slot_57(); virtual void slot_58(); virtual void slot_59();
+    virtual void slot_60(); virtual void slot_61();
+    virtual int Score_f8(E5E2Obj* o, int level);                      // +0xF8
+    virtual int Slot63(int code, int a, int b, int c, int d);         // +0xFC (0x5E0F30)
+    virtual int Slot64(int a, int b);                                  // +0x100 (0x5E0F80)
+    virtual void Cancel_104();                                         // +0x104
+    virtual void slot_66(); virtual void slot_67(); virtual void slot_68();
+    virtual int Hits_114(int x, int y, int a3, int a4, int a5, int a6, int a7); // +0x114
+    virtual void slot_70();
+    virtual char Click_11c(int x, int y, int a3);                     // +0x11C (0x5E1070)
+    virtual int Select_120(int x, int y, int a3, int a4, int alt);    // +0x120
+    virtual void Click_124(int x, int y);                              // +0x124
+    virtual void Click_128(int x, int y, int a3);                      // +0x128
+    virtual void Box_12c(int a, int b, int c, int d, int e);           // +0x12C (0x5E25D0)
+    virtual E5E2Obj* Find_130(int x, int y, int* out, int a4, int a5, int a6, int a7, int a8); // +0x130
+    virtual void Slot77();                                             // +0x134 arrow-key scroll (0x5DF370)
+    char pad_04[0x20 - 4];
+    E5DF_Area* area_20;           // +0x20
+    E5E0_Rect rect_24;            // +0x24
+    char pad_34[0x40 - 0x34];
+    E5DFOwner40* owner_40;        // +0x40
+    char pad_44[0xc4 - 0x44];
     int field_c4;                 // +0xC4
-    char pad_c8[0x2a4];
-    void* table_36c;              // +0x36C
+    int fc8;                      // +0xC8 last mouse x
+    int fcc;                      // +0xCC last mouse y
+    char pad_d0[0xf0 - 0xd0];
+    unsigned char mouse_f0;       // +0xF0 panel mouse state
+    char pad_f1[0xf3 - 0xf1];
+    unsigned char bg_color;       // +0xF3
+    char pad_f4[0x108 - 0xf4];
+    E5E2Table* table_108;         // +0x108
+    E5E2Player* player_10c;       // +0x10C
+    E5E2Map* map_110;             // +0x110
+    char pad_114[0x148 - 0x114];
+    int box_148[4];               // +0x148..+0x154
+    char pad_158[0x16c - 0x158];
+    unsigned char f16c;           // +0x16C
+    char pad_16d[0x178 - 0x16d];
+    E5E2Obj* f178;                // +0x178
+    E5E2Obj* f17c[4];             // +0x17C
+    char pad_18c[0x36c - 0x18c];
+    E5E2Entry* table_36c;         // +0x36C
     char pad_370[0x4];
     int table_n_374;              // +0x374
-    char pad_378[0x538];
-    int field_8b0;                // +0x8B0
-    int field_8b4;                // +0x8B4
-    int field_8b8;                // +0x8B8
-    int field_8bc;                // +0x8BC
-    int field_8c0;                // +0x8C0
+    char pad_378[0x8b0 - 0x378];
+    C_vt621F6C* f8b0;             // +0x8B0 child panel redrawn with the view
+    unsigned long last_8b4;       // +0x8B4 edge-scroll time
+    int scrolling_8b8;            // +0x8B8
+    int last_x_8bc;               // +0x8BC last select click
+    int last_y_8c0;               // +0x8C0
     int field_8c4;                // +0x8C4
-    int field_8c8;                // +0x8C8
-    int field_8cc;                // +0x8CC
-    int field_8d0[10];            // +0x8D0
-    int field_8f8[10];            // +0x8F8
-    int field_920;                // +0x920
+    int f8c8;                     // +0x8C8
+    E5E2Obj* f8cc;                // +0x8CC
+    E5E2Obj* marks_8d0[10];       // +0x8D0 marker objects
+    int mark_ids_8f8[10];         // +0x8F8 their type ids
+    int mark_next_920;            // +0x920 next marker slot
+
     void Init_5D1F50();
     C_vt62D080* Init_5DEF00();
     void Dtor_5DEFD0();
     C_vt62D080* Delete_5DEFB0(int flags);
+    // main game view
+    int EdgeScroll_5DF040();
+    int Base_4A1160();
+    int Update_5DF020();
+    int Base_4A19E0(int a, int b, int c, int d, int e);
+    int CaptureMouse_4A1C70();
+    void Hook_4A1CD0();
+    int Base_5DA620(int a, int b, int c, int d, int e);
+    int Base_5DA7F0(int a, int b);
+    int Slot30_5DF750(int a, int b, int c, int d, int e);
+    int Slot36_5DF7A0(int a, int b, int c, int d);
+    int Slot37_5DF7F0(int a, int b, int c, int d);
+    int Slot39_5DFE40(int a, int b, int c, int d);
+    int Slot40_5DFF50(int x, int y, int c, int d);
+    int Slot42_5E0B60(int a, int b, int c, int d);
+    int Slot44_5E0C10(int a, int b, int c, int d);
+    int Slot45_5E0C90(int x, int y, int ctrl, int shift);
+    int Slot63_5E0F30(int a, int b, int c, int d, int e);
+    int Slot64_5E0F80(int a, int b);
+    void Draw_5D46C0();
+    void Draw_5E0FC0();
+    unsigned char Click_5E1070(int x, int y, int notify);
+    int Order_5E1470(int x, int y, int a3, int a4, int a5);
+    char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, E5E2Pick* out,
+                     E5E2Obj* sel, int any);
+    E5E2Obj* Find_5E1F30(int x, int y, int* out, short act, int score_only, E5E2Kind* kind,
+                         E5E2Obj* actor, int a8);
+    int Cmd_5E2370(int x, int y);
+    int Cmd_5E2450(int x, int y, int a3);
+    int Slot75_5E25D0(int a, int b, int c, int d, int e);
+    char Tip_5E25F0(char** text, int* value, int x, int y);
+    void Clamp_5E2690(float* p);
+    void Sub_5E2710(int v);
+    E5E2Obj* Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear);
+    void Mark_5E2760(int id, float x, float y, char flags, int a5, int clear);
+    void ClearMarks_5E2850();
+    void M_5C5500();
+    int M_5C56B0(int code, int a, int b, int c, int d);
+    void M_5D40F0(int a, int b, int c, int d);
+    void Flash_5D3AA0(int id, int ms, int kind, int clear);
+    char* Text_4A2180(int id);
+    char Tip_4A21D0(char** text, int* value, int x, int y);
 };

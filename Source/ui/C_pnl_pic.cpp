@@ -190,25 +190,7 @@ int C_pnl_pic::M_4B81C0()
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
-class T4B83D0Obj210 {
-public:
-    int field_00;
-    int field_04;
-    int field_08;
-    int field_0c;
-    int field_10;
-    int field_14;
-    int field_18;
-    short field_1c;
-    short field_1e;
-    int field_20;
-    T4B83D0Obj210* Init_4A9AE0(int a1, int a2, int a3, int a4, int a5);
-    T4B83D0Obj210* Init_4A9B30(int a1, int a2);
-    void M_4A9D80(int a1, int a2, int a3, int a4, int a5);
-    void M_4A9CA0();
-    void Save_4A9D00(int fd);
-    void Draw_4A9F30(class TDrawArea* dst, int x, int y, int a4, int a5);
-};
+#include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void* __cdecl sub_5F8F80(unsigned int size);
@@ -227,7 +209,7 @@ extern void __cdecl sub_5FCC68(char* s);
 // 0x4A9AE0 — initialise the 0x24 bitmap object: zero +0x00..+0x18, word +0x1c = 1,
 // then run the 0x4A9D80 setup with the five arguments; returns this.
 MATCH_FUNC(0x4A9AE0)
-T4B83D0Obj210* T4B83D0Obj210::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5)
+C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5)
 {
     field_00 = 0;
     field_04 = 0;
@@ -246,7 +228,7 @@ T4B83D0Obj210* T4B83D0Obj210::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5
 // to 2 when nonzero, allocate the +0x00..+0x08 buffer for positive +0x14/+0x18
 // sizes, then register the +0x0c 0x18 record through 0x446090 when a2 and +0 exist.
 MATCH_FUNC(0x4A9B30)
-T4B83D0Obj210* T4B83D0Obj210::Init_4A9B30(int a1, int a2)
+C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
 {
     field_00 = 0;
     field_04 = 0;
@@ -309,7 +291,7 @@ T4B83D0Obj210* T4B83D0Obj210::Init_4A9B30(int a1, int a2)
 // the +0x0c detail structure (its +0x14 bits when the +0 field is set) then the
 // detail, then free +0 depending on the mode (2 = plain free, else GlobalAlloc).
 MATCH_FUNC(0x4A9CA0)
-void T4B83D0Obj210::M_4A9CA0()
+void C_cluster_4A9AE0::M_4A9CA0()
 {
     if (*(int*)((char*)this + 0x10) == 0)
         return;
@@ -333,7 +315,7 @@ void T4B83D0Obj210::M_4A9CA0()
 // then the 0x428-byte header/palette and the rows when the size is positive.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4A9D00)
-void T4B83D0Obj210::Save_4A9D00(int fd)
+void C_cluster_4A9AE0::Save_4A9D00(int fd)
 {
     sub_4BEBD0(fd, &field_10, 4);
     sub_4BEBD0(fd, &field_14, 4);
@@ -356,7 +338,7 @@ void T4B83D0Obj210::Save_4A9D00(int fd)
 // the +0x0C 0x18 record registered through 446090 at the mode-3 buffer.
 // Matched with the 446090 data pointer chosen into a local first and one call.
 MATCH_FUNC(0x4A9D80)
-void T4B83D0Obj210::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
+void C_cluster_4A9AE0::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
 {
     char buf[0x104];
     int v;
@@ -444,7 +426,7 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
                            int w, int h, int* sblk, unsigned char* sbits,
                            int sl, int st, int sw, int sh, int a14, int a15, int a16);
 MATCH_FUNC(0x4A9F30)
-void T4B83D0Obj210::Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5)
+void C_cluster_4A9AE0::Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5)
 {
     if (field_0c)
         sub_445AC0(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, field_14, field_18,
@@ -464,7 +446,7 @@ void C_pnl_pic::M_4B83D0()
     {
         if (field_208 != 0 && field_210 != 0)
         {
-            ((T4B83D0Obj210*)field_210)->M_4A9CA0();
+            ((C_cluster_4A9AE0*)field_210)->M_4A9CA0();
             sub_5F90B0(p);
         }
         field_210 = 0;
@@ -513,29 +495,11 @@ void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 
 // sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
 // slot 0x20 with the constant 1.
-class S4B84F0 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-
-    char pad_04[0x238 - 4];
-    int field_0x238;
-
-    void M_4B84F0(int v);
-};
-
 MATCH_FUNC(0x4B84F0)
-void S4B84F0::M_4B84F0(int v)
+void C_pnl_pic::M_4B84F0(int v)
 {
-    field_0x238 = v;
-    Vat_20(1);
+    field_238 = v;
+    slot_08(1);
 }
 
 // 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
@@ -574,7 +538,7 @@ void C_pnl_pic::Draw_4B8580()
             if (field_20c == 0)
             {
                 if (field_210)
-                    ((T4B83D0Obj210*)field_210)->Draw_4A9F30((TDrawArea*)field_20,
+                    ((C_cluster_4A9AE0*)field_210)->Draw_4A9F30((TDrawArea*)field_20,
                         field_0c + field_230, field_10 + field_234, 0, 0);
             }
             else if (field_20c == 1)

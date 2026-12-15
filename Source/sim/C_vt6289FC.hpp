@@ -217,6 +217,7 @@ public:
     int vt_0;     // +0x00
     int field_4;  // +0x04
     TNode546180* list_8;  // +0x08
+    C_vt6289FC* Init_545050(int a1);   // 0x545050 ctor wrapper (0x405790 base)
     void M_545090();
     TObj545850* Load_5450A0(int file, short type);
     int Purge_546180();

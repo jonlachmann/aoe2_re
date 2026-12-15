@@ -416,13 +416,8 @@ public:
     virtual void s187();
     virtual void Meet_2F0();      // +0x2F0 (0x45D880)
 };
-class V45D280 : public C_vt6205D0 {
-public:
-    void Init_41A1D0(int a1, int a2, float x, float y, int a5);
-    void Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t);
-};
 MATCH_FUNC(0x45D280)
-void V45D280::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
+void C_vt6205D0::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
 {
     target_a8 = 0;
     civ_ac = 0;

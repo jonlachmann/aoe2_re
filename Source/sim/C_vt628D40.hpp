@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "sim/TActionView.hpp"
 
 class T628D40Master {
 public:
@@ -29,16 +30,20 @@ public:
     int f40;                      // +0x40
 };
 
-class C_vt628D40 {
+class U628D40Obj;   // drop-site view (sim/C_vt628D40.cpp)
+class C_vt628D40 : public TActView {
 public:
-    virtual void V0();
-    int pad_04;
-    T628D40Unit* unit_08;         // +0x08
-    char pad_0c[0x30 - 0x0c];
-    T628D40Target* target_30;     // +0x30
+    // +0x30 (type_30) = T628D40Target*, +0x08 (unit_08) = T628D40Unit*
+    int f40;                      // +0x40 target record id (-1: none)
+    int f44;                      // +0x44 site id (0x5A5400)
 
+    C_vt628D40* Init_5478B0(int a1, T628D40Target* a2, float x, float y, float z);
+    void M_547900(int a1);
+    void M_547930(char a);                       // slot +0x1C
+    void SetState_547980(unsigned char s);       // slot +0x5C
     int Value_547EF0();
     int Value_547F20();
+    int M_547F60(U628D40Obj* o, float x, float y, float z);   // slot +0x30
+    int M_548060(U628D40Obj* o, float x, float y, float z);   // slot +0x34
     void SetInt_548110(int v);    // +0x40
-    void M_547900(int a1);
 };

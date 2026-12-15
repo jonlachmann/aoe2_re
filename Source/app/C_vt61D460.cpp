@@ -231,23 +231,12 @@ int C_vt61D460::M_40CF70(int p)
 
 // 0x40CFB0 — set the +0x144 per-player flag when the player index is in
 // range (callers pass the module at AI +0x1348). Kept on its raw view.
-class S40CFB0Indexed {
-public:
-    char pad_00[0xf0];
-    int field_f0;                // 0xf0 pointer to the owning table
-    char pad_f4[0x144 - 0xf4];
-    unsigned char entries[0x100]; // 0x144 indexed byte table
-
-    int Set_40CFB0(int index, unsigned char value);
-};
-
 MATCH_FUNC(0x40CFB0)
-int S40CFB0Indexed::Set_40CFB0(int index, unsigned char value)
+int C_vt61D460::Set_40CFB0(int index, unsigned char value)
 {
     int result = index;
-    if (index > 0 &&
-        index < *(short*)(*(int*)(*(int*)(this->field_f0 + 0xf0) + 0x8c) + 0x48))
-        this->entries[index] = value;
+    if (index > 0 && index < this->player_f0->world_f0->scen_8c->count_48)
+        this->field_144[index] = value;
     return result;
 }
 

@@ -1,16 +1,28 @@
-// C_vt61E15C — vtable class 0x61E15C. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the fields (and vtable slots) present are the ones those views used, placed at
-// their offsets; the rest of the layout and the base class are not modelled yet.
+// C_vt61E15C — the colour-remap (palette map) object, vtable 0x61E15C: type
+// +0x04, 256-entry nearest-colour table +0x08, eight saved dwords +0x0C..+0x28.
+// Ctors 0x423260 (world file), 0x423380 (text line), 0x4233E0 (blend toward a
+// tint); scalar deleting dtor 0x423360, dtor body 0x4235C0, save 0x4235F0.
+// Owner header created by the S6 structure pass; S7 folded the TU-local view
+// TPalMap4233E0 into it. The vtable word is a plain field (the ctors store it).
 #pragma once
 
 #include "Function.hpp"
 
+class TDrawArea;                  // gfx/TDrawArea.hpp
+struct PalEntry422FF0;            // game/PalEntry422FF0.hpp
+
 class C_vt61E15C {
 public:
     int field_00;                 // +0x00 vtable word
-    char pad_4[0x4];
-    void* field_08;               // +0x08 palette map
+    int field_04;                 // +0x04 type
+    unsigned char* map_08;        // +0x08 256-entry nearest-colour table
+    int f_0C, f_10, f_14, f_18, f_1C, f_20, f_24, f_28, f_2C, f_30;   // +0x0C..+0x30
+    unsigned char b34, b35, b36, b37;                                 // +0x34..+0x37
+    C_vt61E15C* Init_423260(int fd);
     C_vt61E15C* D_423360(int flags);   // 0x423360 scalar deleting dtor (slot 0)
+    C_vt61E15C* Init_423380(void* f, int type);
+    C_vt61E15C* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
+                            PalEntry422FF0* src);
     void Other_4235c0();
+    void Save_4235F0(int fd);
 };

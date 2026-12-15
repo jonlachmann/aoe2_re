@@ -66,7 +66,8 @@ public:
     void M_4AF490(short n);       // entry count
     void M_4AF4B0(short index, int a2, int a3);
     int M_4AF510(short index, char* text);
-    void M_4AF800(int index, int color, int a3);
+    void M_4AF800(int index, int color, int shadow);   // text colours of state index
+    void M_4AF830(int index, int color, int shadow);   // highlight colours of state index
     void draw_4AFAC0();           // slot 12 override (pnl_btn::draw)
     void M_4AFAA0();
     void M_4AF620(short index, char* a2, char* a3);

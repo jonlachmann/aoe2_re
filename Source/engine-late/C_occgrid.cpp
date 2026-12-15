@@ -10,8 +10,7 @@ extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void* __cdecl sub_5F8F80(int size);
 
 // 0x5DCEF0 — per-layer occupant lists (rows = layers, columns = slots).
-struct OccEntry { int id; unsigned char b4, b5, b6, b7; };   // 8 bytes
-struct OccCell { OccEntry* items; short cap; short count; };
+#include "engine-late/C_occgrid.hpp"
 class OccObj {
 public:
     char pad_00[0x138];
@@ -20,20 +19,6 @@ public:
 struct V5DD_Src;
 extern V5DD_Src** g_772274;       // 0x772274 object table by id
 extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
-class OccGrid {
-public:
-    OccCell** rows_00;            // +0x00
-    void* buckets_04[5];          // +0x04 per-class gather buffers (0x772260)
-    int nrows_18;                 // +0x18
-    int ncols_1c;                 // +0x1C
-    unsigned char* dist_20;       // +0x20 32x32 distance table
-    OccGrid* Init_5DCC40(int nrows, int ncols);
-    void Free_5DCD10();
-    void Reset_5DCDD0();
-    void Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned char b7,
-                       unsigned char b4, int col, unsigned old_bits, unsigned new_bits,
-                       OccEntry** slots);
-};
 
 extern int g_77224c[5];
 extern void* g_772260[5];
@@ -202,20 +187,11 @@ void OccGrid::Update_5DCEF0(int id, unsigned char b5, unsigned char b6, unsigned
 // 0x5DD0B0 — gather the occupant entries of `n` cells of one layer row that
 // lie within `range` (+7) of (x, y) into the five per-class buckets
 // 0x772260[k] (counts 0x77224C[k], 256 max); the hot loop is inline asm.
-class OccGrid2 {
-public:
-    OccCell** rows_00;            // +0x00
-    char pad_04[0x18 - 4];
-    int nrows_18;                 // +0x18
-    int ncols_1c;                 // +0x1C
-    unsigned char* dist_20;       // +0x20 32x32 distance table
-    int Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds);
-};
 
 // x_lo is computed before x_hi: that alone gives the original's prologue
 // registers (zero in edx, rows_00 in edi; Scripts/permute.py).
 MATCH_FUNC(0x5DD0B0)
-int OccGrid2::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds)
+int OccGrid::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds)
 {
 #ifndef MATCHED_NATIVE
     int count = 0;

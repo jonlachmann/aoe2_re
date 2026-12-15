@@ -96,6 +96,8 @@ void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(in
 // 0x4106F0 — kind 3: refresh the +0x08 value through the +0x10 member
 // function pointer (caller 0x40E2B0 walks the +0x10 operator array). Kept on
 // its S4106F0 view: the original calls fn_10 as a thiscall member pointer.
+// (Not folded onto C_cluster_40F0C0_Op: any member added to C_cluster_40F0C0.hpp
+// breaks the fragile MATCH 0x556D50 in sim/C_cluster_456360.cpp.)
 class S4106F0 {
 public:
     int state_0;              // +0x00
@@ -1293,7 +1295,9 @@ void C_cluster_40F0C0::Error_410570(int code, const char* msg)
 }
 
 // 0x411900 — construct the rule at +0x44 (header + 16 parse nodes; the
-// rule-engine ctor 0x40E8D0 runs it on this+0x44). Raw view.
+// rule-engine ctor 0x40E8D0 runs it on this+0x44). Raw view of
+// C_cluster_40F0C0_RuleNodes, kept: adding Init_411900 to C_cluster_40F0C0.hpp
+// breaks the fragile MATCH 0x556D50 in sim/C_cluster_456360.cpp.
 struct S411900Entry {
     int field_0;
     unsigned short field_4;
@@ -1335,8 +1339,7 @@ S411900* S411900::Init_411900()
 }
 
 // 0x411940 — clear the rule at +0x44 (header + 16 parse nodes) and return
-// the end pointer. Kept on its table view (the rule header declares
-// Reset_411940 with a void return).
+// the end pointer (the nodes follow the 0x10-byte header).
 struct S411940Entry {
     short tag;                   // +0
     int field_04;                // +4
@@ -1346,30 +1349,15 @@ struct S411940Entry {
 };
 
 
-// local view kept: not the C_cluster_40F0C0 object (separate record; owner class unknown)
-class S411940Table {
-public:
-    int field_00;                // 0x00
-    int field_04;                // 0x04
-    short field_08;              // 0x08
-    short field_0a;              // 0x0a
-    unsigned char field_0c;      // 0x0c
-    unsigned char field_0d;      // 0x0d
-    char pad_0e[0x10 - 0x0e];
-    int lead_zero;              // 0x10, also the prior record's last field
-    S411940Entry entries[16];   // 0x14, stride 0x18
-
-    char* Init_411940();
-};
 MATCH_FUNC(0x411940)
-char* S411940Table::Init_411940()
+char* C_cluster_40F0C0_Rule::Reset_411940()
 {
-    this->field_08 = -1;
-    this->field_00 = 0;
-    this->field_04 = 0;
-    this->field_0a = -1;
-    this->field_0c = 0;
-    this->field_0d = 0;
+    ((short*)&this->pad_8)[0] = -1;   // +0x08
+    this->field_0 = 0;
+    this->field_4 = 0;
+    ((short*)&this->pad_8)[1] = -1;   // +0x0A
+    this->lhs_end = 0;
+    this->rhs_end = 0;
     char* result = (char*)this + 0x14;
     int count = 16;
     do {

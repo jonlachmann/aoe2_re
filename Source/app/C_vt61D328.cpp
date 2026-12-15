@@ -14,22 +14,6 @@ public:
 // 0x40A190) and four names ("" and three "None").
 #include <string.h>
 #include "matched_mem.h"
-class B40A480 {
-public:
-    B40A480(char* name, int id, int player, int a4);   // 0x411450
-    ~B40A480();
-    void* vtbl_00;                // +0x00
-    char pad_04[0xf0 - 4];
-};
-class N40A480 {
-public:
-    N40A480();                    // 0x40A190
-    ~N40A480();
-    char pad_00[0x6c];
-    N40A480* next_6c;             // +0x6C
-    N40A480* prev_70;             // +0x70
-    char pad_74[0xb0 - 0x74];
-};
 class T_40A480 : public B40A480 {
 public:
     N40A480 list_f0;              // +0xF0
@@ -105,37 +89,6 @@ public:
     N40A5E0* prev_70;             // +0x70
     char pad_74[0xb0 - 0x74];
     int field_b0;                 // +0xB0
-};
-struct A40A5E0 {
-    void* p_00;
-    int a_04;
-    int b_08;
-    int c_0c;
-    A40A5E0() : p_00(0), a_04(0), b_08(0), c_0c(0) {}
-    ~A40A5E0()
-    {
-        if (p_00) {
-            sub_5F90B0(p_00);
-            p_00 = 0;
-        }
-        a_04 = 0;
-        b_08 = 0;
-        c_0c = 0;
-    }
-};
-class T_40A5E0 : public B40A480 {
-public:
-    N40A480 list_f0;              // +0xF0
-    int pad_1a0;                  // +0x1A0
-    int field_1a4;                // +0x1A4
-    char name_1a8[0x101];         // +0x1A8
-    char name_2a9[0x101];         // +0x2A9
-    char name_3aa[0x101];         // +0x3AA
-    char name_4ab[0x101];         // +0x4AB
-    int field_5ac;                // +0x5AC
-    A40A5E0 block_5b0;            // +0x5B0
-
-    T_40A5E0(int a1, int fd);
 };
 MATCH_FUNC(0x40A5E0)
 T_40A5E0::T_40A5E0(int a1, int fd)
@@ -267,12 +220,11 @@ public:
     char pad_1a0[0x5b0 - 0x1a0];
     A40AAA0 block_5b0;            // +0x5B0
     ~T_40AAA0();
-    void Clear_40B440();
 };
 MATCH_FUNC(0x40AAA0)
 T_40AAA0::~T_40AAA0()
 {
-    Clear_40B440();
+    ((C_vt61D328*)this)->Clear_40B440();
 }
 #endif
 
@@ -290,27 +242,15 @@ public:
     int Get_47ADA0();
     int Get_40A390();
 };
-class T40AB40 {
-public:
-    char pad_00[0xf0];
-    N40AB40 list_f0;              // +0xF0 (links at +0x15C/+0x160)
-    int field_1a4;                // +0x1A4
-    char name_1a8[0x101];         // +0x1A8
-    char name_2a9[0x101];         // +0x2A9
-    char name_3aa[0x101];         // +0x3AA
-    char name_4ab[0x101];         // +0x4AB
-    int field_5ac;                // +0x5AC
-    int Save_40AB40(int fd);
-};
 MATCH_FUNC(0x40AB40)
-int T40AB40::Save_40AB40(int fd)
+int C_vt61D328::Save_40AB40(int fd)
 {
     char buf[0x104];
     int iv;
     int jv;
     int n;
     N40AB40* p;
-    sub_4BEBD0(fd, &field_1a4, 4);
+    sub_4BEBD0(fd, &count_1a4, 4);
     strcpy(buf, name_1a8);
     iv = strlen(buf);
     sub_4BEBD0(fd, &iv, 4);
@@ -403,21 +343,13 @@ public:
     int Get_47DA00();
     int Get_47ADA0();
 };
-class T40B060 {
-public:
-    char pad_00[0xf0];
-    N40B060 list_f0;              // +0xF0 (links at +0x15C/+0x160)
-    char pad_19d[0x1a8 - 0xf0 - sizeof(N40B060)];
-    char name_1a8[0x101];         // +0x1A8
-    void Dump_40B060();
-};
-extern "C" void __cdecl Log_40B060(T40B060* m, char* fmt, ...);   // 0x411630
-typedef void (__cdecl* FnLog3_40B060)(T40B060* m, char* fmt, char* a);
-typedef void (__cdecl* FnLog15_40B060)(T40B060* m, char* fmt, int a1, char* a2, int a3,
+extern "C" void __cdecl Log_40B060(C_vt61D328* m, char* fmt, ...);   // 0x411630
+typedef void (__cdecl* FnLog3_40B060)(C_vt61D328* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog15_40B060)(C_vt61D328* m, char* fmt, int a1, char* a2, int a3,
                                        int a4, int a5, int a6, int a7, int a8, int a9,
                                        int a10, int a11, int a12, int a13);
 MATCH_FUNC(0x40B060)
-void T40B060::Dump_40B060()
+void C_vt61D328::Dump_40B060()
 {
     ((FnLog3_40B060)Log_40B060)(this, (char*)0x64d214, name_1a8);
     for (N40B060* n = (N40B060*)list_f0.field_6c; n != &list_f0 && n; n = (N40B060*)n->field_6c) {
@@ -512,7 +444,7 @@ int C_vt61D328::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int 
     n->SetInt_40A450(0);
     n->SetByte_40A470(0);
     n->field_b0 = a6;
-    N40B1A0* t = tail_160;
+    N40B1A0* t = (N40B1A0*)list_f0.field_70;
     n->prev_70 = t;
     n->next_6c = t->next_6c;
     n->next_6c->prev_70 = n;
@@ -537,19 +469,9 @@ public:
     int Get_40A320();
     int Get_40A330();
 };
-class T40B3B0 {
-public:
-    char pad_00[0xf0];
-    N40B3B0 list_f0;              // +0xF0 sentinel
-    void Remove_40B3B0(N40B3B0* n);
-    void Clear_40B440();
-    N40B3B0* Find_40B480(int id);
-    int Count_40B3E0(int a, int b);
-};
-
 // 0x40B3B0 — unlink node n and delete it (virtual deleting dtor).
 MATCH_FUNC(0x40B3B0)
-void T40B3B0::Remove_40B3B0(N40B3B0* n)
+void C_vt61D328::Remove_40B3B0(N40B3B0* n)
 {
     if (n) {
         n->prev_70->next_6c = n->next_6c;
@@ -561,10 +483,10 @@ void T40B3B0::Remove_40B3B0(N40B3B0* n)
 // 0x40B3E0 — nodes with 0x48F970 == a and 0x40A310 == b whose 0x40A330 or
 // 0x40A320 flag is 1.
 MATCH_FUNC(0x40B3E0)
-int T40B3B0::Count_40B3E0(int a, int b)
+int C_vt61D328::Count_40B3E0(int a, int b)
 {
     int n = 0;
-    for (N40B3B0* p = list_f0.next_6c; p != &list_f0 && p; p = p->next_6c)
+    for (N40B3B0* p = (N40B3B0*)list_f0.field_6c; p != (N40B3B0*)&list_f0 && p; p = p->next_6c)
         if (p->Get_48F970() == a && p->Get_40A310() == b
             && (p->Get_40A330() == 1 || p->Get_40A320() == 1))
             n++;
@@ -573,36 +495,28 @@ int T40B3B0::Count_40B3E0(int a, int b)
 
 // 0x40B440 — delete every node and reset the sentinel links.
 MATCH_FUNC(0x40B440)
-void T40B3B0::Clear_40B440()
+void C_vt61D328::Clear_40B440()
 {
-    N40B3B0* n = list_f0.next_6c;
-    while (n != &list_f0 && n) {
+    N40B3B0* n = (N40B3B0*)list_f0.field_6c;
+    while (n != (N40B3B0*)&list_f0 && n) {
         N40B3B0* next = n->next_6c;
         n->Delete(1);
         n = next;
     }
-    list_f0.next_6c = &list_f0;
-    list_f0.prev_70 = &list_f0;
+    list_f0.field_6c = (int)&list_f0;
+    list_f0.field_70 = (int)&list_f0;
 }
 
 // 0x40B480 — the node whose 0x47DA00 id equals `id`, else 0.
 MATCH_FUNC(0x40B480)
-N40B3B0* T40B3B0::Find_40B480(int id)
+N40B3B0* C_vt61D328::Find_40B480(int id)
 {
-    for (N40B3B0* n = list_f0.next_6c; n != &list_f0 && n; n = n->next_6c)
+    for (N40B3B0* n = (N40B3B0*)list_f0.field_6c; n != (N40B3B0*)&list_f0 && n; n = n->next_6c)
         if (n->Id_47DA00() == id)
             return n;
     return 0;
 }
 
-// local view kept: not the C_vt61D328 object (separate record; owner class unknown)
-struct A40B4C0 {
-    void* p_00;                   // +0x00
-    int a_04;                     // +0x04
-    int b_08;                     // +0x08
-    int c_0c;                     // +0x0C
-    void Free_40B4C0();
-};
 // 0x40B4C0 — free the +0x00 block and clear the four fields.
 MATCH_FUNC(0x40B4C0)
 void A40B4C0::Free_40B4C0()

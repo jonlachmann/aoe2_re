@@ -60,6 +60,7 @@ public:
 
     C_vt623E5C* D_4CD5A0(int flags);   // 0x4CD5A0 scalar deleting dtor (slot 0)
     void Dtor_4CE010();                // 0x4CE010 dtor body
+    void Reset_4CE130();               // 0x4CE130 reset the sixteen player slots
     float Version_4CEAD0();            // 0x4CEAD0 current version (1.21f)
     void Save_4CEDF0(int fd);          // 0x4CEDF0 slot 3
 };

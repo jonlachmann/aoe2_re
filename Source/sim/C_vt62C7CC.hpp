@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-struct G7A00Obj;   // TU-local view in sim/C_vt62C7CC.cpp
+struct G7AB0Obj;   // TU-local view in sim/C_vt62C7CC.cpp
 struct G68A0Map;   // TU-local view in sim/C_vt62C7CC.cpp
 struct G62C7CCPick;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCMap;   // TU-local view in sim/C_vt62C7CC.cpp
@@ -27,7 +27,8 @@ public:
     virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
     virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50();
+    virtual int Notify_C4(C_vt62C7CC* who, int code, int id1, int id2);   // +0xC4 (parent panel)
+    virtual void v50();
     virtual int Slot51(int x, int y);                            // +0xCC
     virtual void v52();
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
@@ -44,7 +45,11 @@ public:
                                  int a8);                                   // +0x130
     char pad_4[0x1c];
     void* area_20;                // +0x20
-    char pad_24[0x6c];
+    char pad_24[0x40 - 0x24];
+    C_vt62C7CC* parent_40;        // +0x40 parent panel
+    char pad_44[0x78 - 0x44];
+    int active_78;                // +0x78 has focus
+    char pad_7c[0x90 - 0x7c];
     int left_90;                  // +0x90
     int top_94;                   // +0x94
     int right_98;                 // +0x98
@@ -61,7 +66,12 @@ public:
     char pad_11c[0x1ec];
     int f308;                     // +0x308 last drag tile x
     int f30c;                     // +0x30C last drag tile y
-    char pad_310[0x614];
+    char pad_310[0x8b0 - 0x310];
+    C_vt62C7CC* child_8b0;        // +0x8B0 redrawn with the view
+    char pad_8b4[0x8c4 - 0x8b4];
+    unsigned long last_8c4;       // +0x8C4 last scroll time
+    int scrolling_8c8;            // +0x8C8
+    char pad_8cc[0x924 - 0x8cc];
     float x_924[10];              // +0x924
     float y_94c[10];              // +0x94C
     int count_974;                // +0x974
@@ -70,7 +80,7 @@ public:
     void Sub_5D5AB0();
     void Draw_5C6BD0();
     int Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
-    G7A00Obj* FindNear_5C7AB0(int x, int y);
+    G7AB0Obj* FindNear_5C7AB0(int x, int y);   // 0x5C7AB0
     int Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
     bool Key_5C84A0(int group, int idx, unsigned char* keys);
     void M_5E2760(int code, float x, float y, int a, int b, int c);
@@ -106,4 +116,13 @@ public:
     int Slot62_5C7CE0(G62C7CCObj* o, int m);
     int Thunk_5C7E30(int a, int b, int c, int d, int e);
     int Slot66_5C84F0(int a, int b, int c, int d, int e);
+    int Slot41_5C66F0(int x, int y, int ctrl, int shift);   // 0x5C66F0 double-click select
+    char Visible_5DB240(int id, int a2);
+    char Base_5E1070(int x, int y, int a3);
+    char Place_5C73C0(int x, int y, int force);             // 0x5C73C0 place a building
+    int Wall_5C7570(int x0, int y0, int x1, int y1, int reset);   // 0x5C7570 wall drag
+    void Line_5C7740(G62C7CCWorld* p, void* type, int x0, int y0, int x1, int y1);   // 0x5C7740
+    void Outline_5D40F0(int a, int b, int c, int d);
+    int KeyScroll_5C7E60();                                  // 0x5C7E60 keyboard/edge scroll
+    int Scroll_5C81F0(int dir);                              // 0x5C81F0
 };

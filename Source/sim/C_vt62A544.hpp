@@ -61,7 +61,6 @@ public:
     void F_419820();
     int F_419850();
     void F_419980();
-    int F_419B20(int id, float r, int f);
     int CanTarget_587A20(T62A544U* o);   // slot +0x4C
     int Nearest_587D20();
     int Notify_587DC0(S62A544Notify* n, unsigned long t);

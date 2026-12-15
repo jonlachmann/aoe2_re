@@ -6,9 +6,17 @@
 #include "Function.hpp"
 #include "C_cluster_4BF6B0.hpp"
 
-struct S4C82Arg {
-    char pad_00[0x68];
-    int field_68;                // +0x68 category/reference dword
+// 0x78-byte RMS command/label node (0x4C7540/0x4C7660), kept in a name-sorted
+// binary tree at +0x28854 (left +0x70 when the node name is greater). The
+// command handlers (0x4C82B0, 0x4C8E20, ...) read its +0x68 id/reference.
+struct RmsCmd_4C7900 {
+    char name_00[0x64];
+    unsigned char kind_64;        // 0 = label, 1/2 = defined constants
+    char pad_65[3];
+    int id_68;                    // +0x68 command id / category reference
+    unsigned char arg_type_6c[4];
+    RmsCmd_4C7900* left_70;
+    RmsCmd_4C7900* right_74;
 };
 
 // View of the game world at +0x140 (C_vt62D238 player_count_48/players_4c) and
@@ -121,23 +129,27 @@ public:
     int land_count_28830;        // +0x28830
     unsigned char b_28834;       // +0x28834
     char pad_28835[0x2884c - 0x28835];
-    unsigned char b_2884c;       // +0x2884C
-    unsigned char b_2884d;       // +0x2884D
-    unsigned char b_2884e;       // +0x2884E
-    unsigned char b_2884f;       // +0x2884F
-    unsigned char b_28850;       // +0x28850
-    int field_28854;             // +0x28854 RMS command tree root
-    int field_28858;             // +0x28858
-    int field_2885c;             // +0x2885C
-    int field_28860;             // +0x28860
-    int field_28864;             // +0x28864
-    int field_28868;             // +0x28868
-    char pad_2886c[0x289f8 - 0x2886c];
-    int field_289f8;             // +0x289F8
-    char pad_289fc[0x2ef8c - 0x289fc];
-    int field_2ef8c;             // +0x2EF8C
-    unsigned char b_2ef90;       // +0x2EF90
-    char pad_2ef91[0x2f2b4 - 0x2ef91];
+    // Sub-generator enables, set by the 0x4C81C0 frames of reference.
+    unsigned char flag_2884c;    // +0x2884C frame 0x4F (elevation)
+    unsigned char flag_2884d;    // +0x2884D frame 0x3E (areas)
+    unsigned char flag_2884e;    // +0x2884E frame 0x2A (terrain)
+    unsigned char flag_2884f;    // +0x2884F frame 0x2F (objects)
+    unsigned char flag_28850;    // +0x28850 frame 0x22 (cliffs)
+    unsigned char flag_28851;    // +0x28851 frame 0x11 (lands)
+    char pad_28852[2];
+    RmsCmd_4C7900* cmds_28854;   // +0x28854 RMS command name tree root
+    RmsCmd_4C7900* label_28858;  // +0x28858 last label hit by 0x4C7420/0x4C74C0
+    int frame_2885c;             // +0x2885C current frame of reference
+    int remark_depth_28860;      // +0x28860
+    int in_brace_28864;          // +0x28864
+    int if_state_28868[(0x289f8 - 0x28868) / 4];  // +0x28868 if/elseif nesting
+    int if_depth_289f8;          // +0x289F8
+    char slot_str_289fc[100][0x104];   // +0x289FC 0x4C6E50 include-guard line slots
+    int slot_depth_2ef8c;        // +0x2EF8C bumped while parsing one line
+    unsigned char random_depth_2ef90;  // +0x2EF90
+    char pad_2ef91[3];
+    int random_pct_2ef94[(0x2f124 - 0x2ef94) / 4];   // +0x2EF94
+    int random_state_2f124[(0x2f2b4 - 0x2f124) / 4]; // +0x2F124
     int land_first_2f2b4;        // +0x2F2B4 current land range (first, last)
     int land_last_2f2b8;         // +0x2F2B8
     unsigned char b_2f2bc;       // +0x2F2BC create_player_lands
@@ -152,21 +164,42 @@ public:
     int field_2f648;             // +0x2F648
     int field_2f64c;             // +0x2F64C
     int area_kind_2f650[99];     // +0x2F650 (0x3F..0x42)
-    int field_2f7dc;             // +0x2F7DC value copied by M_4C8E20
-    int field_2f7e0;             // +0x2F7E0 second int argument
-    char pad_2f7e4[0x2f97c - 0x2f7e4];
-    S4C82Arg* arg_cmd_2f97c;     // +0x2F97C first command argument
+    // Parsed arguments of the current command (0x4C7900, by argument type).
+    int arg_int_2f7dc[4];        // +0x2F7DC int arguments (M_4C8E20 copies [0])
+    char arg_str_2f7ec[4][100];  // +0x2F7EC word arguments
+    RmsCmd_4C7900* arg_cmd_2f97c[4];   // +0x2F97C command-reference arguments
 
     char Init_4C5540(char* s, int v);  // member-shaped, helper ctor below
+    char Gen_4C56B0();
     void Init_4C5A50();
     void M_4C5AF0();
-    char M_4C82B0(S4C82Arg* a1);
-    char Cmd14_4C82E0(S4C82Arg* c);    // slot +0x14
+    // RMS script parser (0x4C65B0..0x4C81C0).
+    void sub_4C65B0();
+    void sub_4C6DE0(int a, char* s);
+    int sub_4C6E50(char* s, char a);
+    char sub_4C70C0(int tok, char* out);
+    char sub_4C70E0(char* tok, RmsCmd_4C7900** out);
+    char sub_4C7190(int tok, int* out);
+    char sub_4C7220(int tok, char* out);
+    char sub_4C7420(int tok, char* out);
+    char sub_4C74C0(int tok, RmsCmd_4C7900** out);
+    void sub_4C7540(char* s, int a, int b, int c, int d, int e, int f);
+    void sub_4C7620(int a, int b, int c, int d, int e, int f);
+    void sub_4C7660(char* s, int a, int b, int c, int d, int e, int f);
+    RmsCmd_4C7900* sub_4C7730(RmsCmd_4C7900* p, int n, char dir);
+    int sub_4C77F0(char* a, char* b);
+    RmsCmd_4C7900* sub_4C7870(char* s);
+    void sub_4C78B0(RmsCmd_4C7900** pp);
+    char Parse_4C7900(int tok, RmsCmd_4C7900* cmd);
+    void sub_4C81C0(int id);
+    char M_4C82B0(RmsCmd_4C7900* a1);
+    char Cmd14_4C82E0(RmsCmd_4C7900* c);    // slot +0x14
     void M_4C8A60(int a1, int a2);
-    char M_4C8B20(S4C82Arg* a1);
-    char M_4C8E20(S4C82Arg* a1);
-    char M_4C94B0(S4C82Arg* a1);
-    char M_4C96D0(S4C82Arg* a1);
+    char M_4C8B20(RmsCmd_4C7900* a1);
+    char M_4C8E20(RmsCmd_4C7900* a1);
+    char M_4C94B0(RmsCmd_4C7900* a1);
+    char M_4C96D0(RmsCmd_4C7900* a1);
+    void sub_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class
     C_vt6239A8* D_4C5620(int flags);   // 0x4C5620 scalar deleting dtor (slot 0)
     void Init_4C8204(int unused);
     void Init_4C8222(int unused);

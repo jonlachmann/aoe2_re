@@ -49,5 +49,11 @@ public:
     char Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);  // mirrored variant
     void* Cache_51F360(int index);           // frame span cache (built on demand)
     char BuildCache_51F3D0(int index);       // decode frame index's SLP rows into spans
+    // Dirty-span recorder (0x51F850..0x51F9B0): thiscall members that keep
+    // their state in the g_7407B4.. globals and never use `this`.
+    void Span_51F850(char opaque, int* pos, int n);
+    void FlushSpan_51F8B0(int* pos, int n);
+    void AddSpan_51F910(int start, int end);
+    void TrimSpans_51F9B0();
     char M_51FA10(int index);      // free frame index's cached buffers
 };

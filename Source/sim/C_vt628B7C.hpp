@@ -81,6 +81,7 @@ public:
     float progress_44;            // +0x44
     int f48;                      // +0x48
 
+    void Save_5469F0(int file);                  // slot +0x14
     void Done_546A30(unsigned char ok);
     void SetState_546B40(unsigned char s);
     char Update_546BA0();

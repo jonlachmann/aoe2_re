@@ -1,21 +1,34 @@
-// C_vt621028 — vtable class 0x621028. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the field layout and base class are not modelled yet.
+// C_vt621028 — vtable class 0x621028: the type-60 (missile) master object record
+// (formerly the TU-local view TMasterMissileObj in ui/C_cluster_473C10.cpp). Base =
+// type 50 (C_vt620E50). Ctors: copy 0x476B30, load 0x476BB0, text-read 0x476C20,
+// table-load 0x476CA0 (views in the cluster TU); size 0x178 (0x477040).
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt620E50.hpp"
 
-struct S4778C0Arg;
-
-class C_vt621028 {
+class C_vt621028 : public C_vt620E50 {
 public:
-    char pad_00[4];               // +0x00 guest vptr
-    char type_04;                 // +0x04 master type
-    char pad_05[0xB0 - 0x05];
-    char field_B0;                // +0xB0 reuse pooled objects
+    char f16c;              // +0x16c
+    char f16d;              // +0x16d
+    char f16e;              // +0x16e
+    char f16f;              // +0x16f
+    char f170;              // +0x170
+    char pad171[3];
+    int f174;               // +0x174
 
-    void* Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
-    void M_476F60();
-    void M_4771A0(int a1);
     C_vt621028* D_476B90(int flags);
+    int Copy_476D20(C_vt621028* src);
+    int Load_476D90(int fd, void** tbl2, void** tbl3);
+    int Read_476E20(void* f, int a2, int a3, int a4);
+    int Load_476EC0(int fd, void** tbl, int a3, int a4);
+    void M_476F60();
+    void* Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    C_vt621028* Clone_477040();
+    void Update_4770B0(C_vt621028* src);
+    void Set_477110(float v, int id);
+    void Add_477140(float v, int id);
+    void Mul_477170(float v, int id);
+    void M_4771A0(int a1);
+    void Save_4771D0(int fd);
 };

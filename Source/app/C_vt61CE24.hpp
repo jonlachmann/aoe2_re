@@ -1,16 +1,20 @@
 // C_vt61CE24 — vtable class 0x61CE24 (skeleton: Source/skeleton/app/
 // C_vt61CE24_61CE24.h holds all 204 slots and every lifted method).
 // Authoritative declaration: every TU that uses this class includes this
-// header. The vtable below lists all 204 slots; the data layout is partial
-// (only the offsets the matched methods touch are reconstructed). Evidence
-// points at C_vt627094 as an ancestor (slots 3/10/60/61/140 are its bodies,
-// SetLocation_48CF00 calls its 0x529E50), but the chain has intermediate
-// vtables and the field types disagree, so no base is introduced yet. Fields at +0x08, +0x10,
-// +0x18 and +0x24 are generic pointers because different methods address
-// different subobjects there; each body casts to its own helper type.
+// header. Object size 0x138 (ctor 0x407AA0, `new` 0x138 at 0x47432B).
+// Ctor chain: 0x407AA0 calls the 0x621A28 moving-object ctor 0x48BF30, which
+// calls the 0x61DA40 animated-object ctor 0x419FA0, which calls the 0x627094
+// static-object ctor 0x526890 (size 0xA4). So C_vt61CE24 derives from
+// C_vt627094; the two intermediate levels (C_vt61DA40 0xA8, C_vt621A28 0x12C)
+// are folded into this class until their headers join the chain, so their
+// slots (186) and fields (+0xA4..+0x12B) are declared here. The data layout is
+// partial (only the offsets the matched methods touch are reconstructed).
+// Pointer fields are generic where different methods address different
+// subobjects there; each body casts to its own helper type.
 #pragma once
 
 #include "Function.hpp"
+#include "sim/C_vt627094.hpp"
 #include <math.h>
 
 // Engine float 3-vector. The arithmetic operators are out-of-line engine
@@ -341,50 +345,29 @@ struct T48F860Sub {               // [this+0x10]
     float scale_64;               // +0x64
 };
 
-class C_vt61CE24 {
+class C_vt61CE24 : public C_vt627094 {
 public:
-    // Full vtable 0x61CE24 (204 slots, data/class_map.json order). Unreconstructed
-    // slots, and repeats of a folded body already named once, stay slot_NNN.
-    virtual C_vt61CE24* D_407D30(int flags);                     // +0x000 0x407D30
+    // Vtable 0x61CE24 (204 slots). Slots 0..185 are inherited from C_vt627094
+    // (which carries the full 186-slot dispatch list); the unit's overrides with
+    // a matched body are redeclared here. Slots 186..203 are added below the
+    // static object (0x61DA40 adds slot 186, the rest come from the 0x621A28 /
+    // 0x61CE24 levels, which are folded into this class). Overrides whose body
+    // is called directly (D_407D30, M_407E30, SetZ_48D400, SetGraphic_48CAE0,
+    // M_48CB20, Less_52AE20) are non-virtual below; the slot keeps the base name.
     virtual void M_407E50(int a1, int a2, int a3, int a4, int a5); // +0x004 0x407E50
-    virtual void M_407E30();                                     // +0x008 0x407E30
-    virtual void slot_003();                                     // +0x00C 0x5276E0
-    virtual void slot_004();                                     // +0x010 0x5278A0
-    virtual void slot_005();                                     // +0x014 0x527940
-    virtual void slot_006();                                     // +0x018 0x527A10
-    virtual void slot_007();                                     // +0x01C 0x527A90
-    virtual void slot_008();                                     // +0x020 0x5294D0
     virtual unsigned char Update_4088C0();                       // +0x024 0x4088C0
-    virtual void slot_010();                                     // +0x028 0x529870
     virtual void M_407FB0();                                     // +0x02C 0x407FB0
     virtual void M_407FD0(void* a1);                             // +0x030 0x407FD0
-    virtual void slot_013();                                     // +0x034 0x529DB0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
-    virtual float SetZ_48D400(float z);                          // +0x03C 0x48D400
-    virtual void SetGraphic_48CAE0(void* p);                     // +0x040 0x48CAE0
-    virtual void slot_017();                                     // +0x044 0x52A410
     virtual void M_52A440(int v);                                // +0x048 0x52A440
     virtual void M_408960(int a1);                                // +0x04C 0x408960
-    virtual void slot_020();                                     // +0x050 0x52A5A0
-    virtual void slot_021();                                     // +0x054 0x52A680
-    virtual void slot_022();                                     // +0x058 0x52A710
     virtual void M_408010(int a1);                               // +0x05C 0x408010
     virtual void M_408990(int a1);                                // +0x060 0x408990
-    virtual void slot_025();                                     // +0x064 0x52AC50
-    virtual void slot_026();                                     // +0x068 0x52AA10
-    virtual void slot_027();                                     // +0x06C 0x52AB60
     virtual void M_408030();                                     // +0x070 0x408030
-    virtual void slot_029();                                     // +0x074 0x52A9E0
-    virtual void slot_030();                                     // +0x078 0x52B220
-    virtual void slot_031();                                     // +0x07C 0x52B2C0
     virtual void Turn_48E940(int steps);                                     // +0x080 0x48E940
     virtual bool M_407B30();                                     // +0x084 0x407B30
     virtual void Set_52B330(unsigned short a, int b);            // +0x088 0x52B330
-    virtual void slot_035();                                     // +0x08C 0x52B350
-    virtual void slot_036();                                     // +0x090 0x407C00
-    virtual void slot_037();                                     // +0x094 0x52B3A0
     virtual int M_407B40();                                      // +0x098 0x407B40
-    virtual void slot_039();                                     // +0x09C 0x408050
     virtual void M_408060(void* a1, float a2, float a3, float a4); // +0x0A0 0x408060
     virtual int M_4080A0(void* a1, float a2, float a3, float a4, float* a5); // +0x0A4 0x4080A0
     virtual char M_408200(C_vt61CE24* target, float x, float y, float z); // +0x0A8 0x408200
@@ -394,20 +377,11 @@ public:
     virtual void Wrap_408660();                                  // +0x0B8 0x408660
     virtual void Wrap_408670();                                  // +0x0BC 0x408670
     virtual void M_48D470(void* p);                              // +0x0C0 0x48D470
-    virtual void* M_48CB20();                                    // +0x0C4 0x48CB20
     virtual void* M_408680(void* a1, float a2, float a3, float a4); // +0x0C8 0x408680
-    virtual void slot_051();                                     // +0x0CC 0x41A3F0
     virtual char Dec_41A410(int unused);                         // +0x0D0 0x41A410
     virtual unsigned char M_48CB90();                            // +0x0D4 0x48CB90
     virtual int M_408A90();                                      // +0x0D8 0x408A90
-    virtual bool Less_52AE20();                                  // +0x0DC 0x52AE20
-    virtual void slot_056();                                     // +0x0E0 0x52AE50
     virtual void M_52AF30();                                     // +0x0E4 0x52AF30
-    virtual void slot_058();                                     // +0x0E8 0x52AF50
-    virtual void slot_059();                                     // +0x0EC 0x52AF90
-    virtual void slot_060();                                     // +0x0F0 0x52AFE0
-    virtual void slot_061();                                     // +0x0F4 0x52B110
-    virtual void slot_062();                                     // +0x0F8 0x52AFB0
     virtual void M_407B50(void* a1);                             // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                            // +0x100 0x407B80
     virtual char Get_52BC80();                                   // +0x104 0x52BC80
@@ -418,15 +392,11 @@ public:
     virtual float Get_48E2D0();                                  // +0x118 0x48E2D0 (float: 0x43ECC0 spills it as a dword)
     virtual float Get_474800();                                  // +0x11C 0x474800
     virtual float Get_4747F0(int unused);                        // +0x120 0x4747F0
-    virtual void slot_073();                                     // +0x124 0x474800
     virtual float F_474800();                               // +0x128 0x474800
-    virtual void slot_075();                                     // +0x12C 0x474800
     virtual int CanStand_48D680(float x, float y, int* ids, int n); // +0x130 0x48D680
     virtual int CanStand_48D580(float x, float y); // +0x134 0x48D580
     virtual int M_407BA0();                                      // +0x138 0x407BA0
     virtual float Get_407BB0();                                  // +0x13C 0x407BB0
-    virtual void slot_080();                                     // +0x140 0x407BB0
-    virtual void slot_081();                                     // +0x144 0x407BB0
     virtual void SetByte_48E330(unsigned char v);                // +0x148 0x48E330
     virtual unsigned char M_48E300();                            // +0x14C 0x48E300
     virtual unsigned char M_408B90();                            // +0x150 0x408B90
@@ -435,27 +405,8 @@ public:
     virtual bool M_407BE0();                                     // +0x15C 0x407BE0
     virtual float Get_408BC0();                                  // +0x160 0x408BC0
     virtual bool M_408A00();                                // +0x164 0x408A00
-    virtual void slot_090();                                     // +0x168 0x52BCA0
-    virtual void slot_091();                                     // +0x16C 0x4378C0
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f); // +0x170 0x407BF0
-    virtual void slot_093();                                     // +0x174 0x407C10
-    virtual void slot_094();                                     // +0x178 0x407C00
     virtual int M_407C30(int a, int b, int c, int d, int e, int f); // +0x17C 0x407C30
-    virtual void slot_096();                                     // +0x180 0x407C20
-    virtual void slot_097();                                     // +0x184 0x407C00
-    virtual void slot_098();                                     // +0x188 0x407C00
-    virtual void slot_099();                                     // +0x18C 0x407C00
-    virtual void slot_100();                                     // +0x190 0x407C00
-    virtual void slot_101();                                     // +0x194 0x407C00
-    virtual void slot_102();                                     // +0x198 0x407C00
-    virtual void slot_103();                                     // +0x19C 0x407C00
-    virtual void slot_104();                                     // +0x1A0 0x407C00
-    virtual void slot_105();                                     // +0x1A4 0x407C20
-    virtual void slot_106();                                     // +0x1A8 0x407C00
-    virtual void slot_107();                                     // +0x1AC 0x407C10
-    virtual void slot_108();                                     // +0x1B0 0x407C10
-    virtual void slot_109();                                     // +0x1B4 0x407B40
-    virtual void slot_110();                                     // +0x1B8 0x407B40
     virtual int Path_48D820(int id, int a2, int a3, int a4, int a5, int a6); // +0x1BC 0x48D820
     virtual int Path_48D790(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
     virtual int Path_48D8D0(int id, int a2, float* out);        // +0x1C4 0x48D8D0
@@ -463,8 +414,6 @@ public:
     virtual int Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                             int a9, int a10, int a11, void* a12); // +0x1CC 0x48DC00
     virtual int Line_48DCD0(int a1, float* x, float* y, void* pts); // +0x1D0 0x48DCD0
-    virtual void slot_117();                                     // +0x1D4 0x407C30
-    virtual void slot_118();                                     // +0x1D8 0x407C40
     virtual int Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC 0x48E120
     virtual bool M_4089C0();                                     // +0x1E0 0x4089C0
     virtual int M_4089E0();                                // +0x1E4 0x4089E0
@@ -481,19 +430,13 @@ public:
     virtual int PathTime_48E9F0();                                     // +0x210 0x48E9F0
     virtual void M_407C50(int unused);                           // +0x214 0x407C50
     virtual int Get_52C6A0();                                    // +0x218 0x52C6A0
-    virtual void slot_135();                                     // +0x21C 0x407B40
-    virtual void slot_136();                                     // +0x220 0x407B40
-    virtual void slot_137();                                     // +0x224 0x407B40
     virtual float Get_41A0A0(int a, int b, int c, int d);        // +0x228 0x41A0A0
     virtual int Load_407ED0(int fd, int a2);                     // +0x22C 0x407ED0
-    virtual void slot_140();                                     // +0x230 0x526E10
     virtual void* Make_5274A0();                                     // +0x234 0x5274A0
-    virtual void slot_142();                                     // +0x238 0x527500
-    virtual S407CB0Vec3 CopyE4_407CB0();                         // +0x23C 0x407CB0
+    virtual Vector3 CopyE4_407CB0();                         // +0x23C 0x407CB0
     virtual int Get_407CE0();                                    // +0x240 0x407CE0
     virtual int M_408C00();                                // +0x244 0x408C00
     virtual int M_408C20(int a1);                                // +0x248 0x408C20
-    virtual void slot_147();                                     // +0x24C 0x407C40
     virtual int SetPath_48EEB0(void* pts, int a2, int a3, int mode);                                     // +0x250 0x48EEB0
     virtual int SetPending_48EFC0(void* pts, int a2, int a3, int mode);                                     // +0x254 0x48EFC0
     virtual void Halt_48F170();                                     // +0x258 0x48F170
@@ -515,7 +458,6 @@ public:
     virtual int Get_407CF0();                                    // +0x298 0x407CF0
     virtual void M_48F950(int v);                                // +0x29C 0x48F950
     virtual int Get_48F970();                                    // +0x2A0 0x48F970
-    virtual int slot_169();                                      // +0x2A4 0x48F980
     virtual double Get_4919A0(int unused);                       // +0x2A8 0x4919A0
     virtual int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out); // +0x2AC 0x4919E0
     virtual float TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped); // +0x2B0 0x491AA0
@@ -524,13 +466,10 @@ public:
     virtual int UpdateSpeed_491CF0(Vector3* target, float t, int mode); // +0x2BC 0x491CF0
     virtual Vector3 Project_492040(Vector3* dir, float t);       // +0x2C0 0x492040
     virtual int PathFlag_492180();                                     // +0x2C4 0x492180
-    virtual S407CB0Vec3 CopyF0_407D00();                         // +0x2C8 0x407D00
+    virtual Vector3 CopyF0_407D00();                         // +0x2C8 0x407D00
     virtual int UseCC_4921B0();                                  // +0x2CC 0x4921B0
     virtual int UseC8_4921D0();                                  // +0x2D0 0x4921D0
     virtual int M_4921F0();                                      // +0x2D4 0x4921F0
-    virtual void slot_182();                                     // +0x2D8 0x407B40
-    virtual void slot_183();                                     // +0x2DC 0x407C50
-    virtual void slot_184();                                     // +0x2E0 0x407B80
     virtual int M_407C60(int unused);                            // +0x2E4 0x407C60
     virtual void slot_186();                                     // +0x2E8 0x41A210
     virtual void Set_48CBB0();                                   // +0x2EC 0x48CBB0
@@ -551,44 +490,32 @@ public:
     virtual int M_407E80(int a1, int a2, int a3, int a4, int a5); // +0x328 0x407E80
     virtual void* Make_407F50();                              // +0x32C 0x407F50
 
-    int field_04;                 // +0x04 owning player id
-    void* field_08;               // +0x08, generic subobject pointer
-    int field_0C;                 // +0x0C
-    void* field_10;               // +0x10, generic subobject pointer
-    void* field_14;               // +0x14, previous graphic (0x48CAE0)
-    void* field_18;               // +0x18, generic subobject pointer
-    T48CF00Tile* field_1C;        // +0x1C, current map tile
-    T52AF30Sub* field_20;         // +0x20, subobject dispatched by 0x52AF30
-    void* field_24;               // +0x24, generic subobject pointer
-    int field_28;                 // +0x28
-    char pad_2c[0x35 - 0x2c];
-    unsigned char byte_35;        // +0x35
-    char pad_36[0x38 - 0x36];
-    float field_38;              // +0x38
-    float field_3C;               // +0x3C
-    float field_40;               // +0x40
-    int field_44;                 // +0x44
-    unsigned char state_48;       // +0x48
-    char pad_49[0x4C - 0x49];
-    unsigned short field_4C;      // +0x4C
-    char byte_4e;                 // +0x4E
-    char field_4F;                // +0x4F
-    char pad_50[0x6C - 0x50];
-    T61CE24AI* field_6C;          // +0x6C unit AI (may be null)
-    char pad_70[0x76 - 0x70];
-    char field_76;                // +0x76
-    char pad_77[0x78 - 0x77];
-    int field_78;                 // +0x78 target object id
-    char pad_7c[0xA4 - 0x7C];
+    C_vt61CE24* D_407D30(int flags);   // 0x407D30 scalar deleting dtor (slot 0, dispatch Del)
+    void M_407E30();               // 0x407E30 slot +0x08 body (dispatch Destroy_526CA0)
+    float SetZ_48D400(float z);    // 0x48D400 slot +0x3C body (dispatch SetZ_52A340)
+    void SetGraphic_48CAE0(void* p);  // 0x48CAE0 slot +0x40 body (dispatch SetGraphic_52A380)
+    void* M_48CB20();              // 0x48CB20 slot +0xC4 body (dispatch Corpse_529AB0)
+    bool Less_52AE20();            // 0x52AE20 slot +0xDC body (dispatch CanAttach_DC)
+
+    // +0x04..+0xA3: C_vt627094 (static object) fields; the unit spellings
+    // (field_0C, field_1C, field_3C, field_4C, byte_35, state_48, byte_4e,
+    // field_6C, field_28i, field_44i) are union aliases there.
     float field_A4;               // +0xA4
     float field_A8;               // +0xA8, trail distance carry
-    char pad_AC[0xB8 - 0xAC];
+    int field_AC;                 // +0xAC (saved by 0x48C860)
+    int field_B0;                 // +0xB0
+    int field_B4;                 // +0xB4
     float field_B8;               // +0xB8
     float field_BC;               // +0xBC last turn time (0x48CC70)
     char field_C0;                // +0xC0, terrain sounds enabled
-    char pad_C1[0xD4 - 0xC1];
+    char pad_C1[0xC4 - 0xC1];
+    int field_C4;                 // +0xC4 (saved by 0x48C860)
+    int field_C8;                 // +0xC8
+    int field_CC;                 // +0xCC
+    int field_D0;                 // +0xD0
     unsigned char byte_D4;        // +0xD4 (set by 0x48E330)
-    char pad_D5[0xD8 - 0xD5];
+    char byte_D5;                 // +0xD5
+    char pad_D6[0xD8 - 0xD6];
     int* records;                 // +0xD8, 12-byte stride
     int count;                    // +0xDC
     int field_E0;                 // +0xE0 (cleared by 0x48E4C0)
@@ -599,7 +526,9 @@ public:
     void* field_10C;              // +0x10C, pending path (0x48EAE0)
     void* field_110;              // +0x110, generic subobject pointer
     int field_114;                // +0x114
-    char pad_118[0x12c - 0x118];
+    int field_118;                // +0x118 (version >= 10.05, 0x48C430)
+    char field_11C[12];           // +0x11C
+    int field_128;                // +0x128 (version >= 10.06)
     char byte_12c;                // +0x12C
     char pad_12d[0x130 - 0x12d];
     T4058C0Target* field_130;     // +0x130
@@ -611,13 +540,16 @@ public:
     void Hook_48C240(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
     int Init_41A210(int a1, int a2, int a3, int a4, int a5);  // base init 0x41A210 (C_vt61DA40)
     void Reset_492210();          // 0x492210
-    void SetGraphic_52A380(void* g);  // base 0x52A380 (C_vt627094 slot +0x40)
     void Set_52C120();            // 0x52C120 (C_vt627094)
 
     void Base_52A460(int a1);     // 0x52A460 (C_vt627094)
     void M_48E8F0(int a1);        // 0x48E8F0
     int Grow_48E4F0(int n);       // 0x48E4F0 grow the +0xD8 record array
     int Load_48C430(int fd, int a2);  // 0x48C430 base load
+    void Save_48C860(void* fd);   // 0x48C860 base save
+    void Base_41A3B0(void* fd);   // 0x41A3B0 C_vt61DA40 save
+    void Base_41A280(int fd, int a2);  // 0x41A280 C_vt61DA40 load
+    void Reset_492340(int fd);    // 0x492340
     C_vt61CE24* Base_529AB0();    // 0x529AB0 (C_vt627094)
     void Dtor_407DC0();         // destructor body (0x407DC0), called by D_407D30
     unsigned char Base_48D490();  // base update (0x48D490)
@@ -626,7 +558,6 @@ public:
     char CanReach_4926B0(int x, int y);  // 0x4926B0
     void Post_48D550();           // 0x48D550
     float SetLocation_529E50(float x, float y, float z);  // base-class method (C_vt627094)
-    float SetZ_52A340(float z);   // base-class method 0x52A340 (C_vt627094)
     float Diff_48CBC0(C_vt61CE24* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
     float Dist_52B460(void* o);   // 0x52B460 (C_vt627094 Dist_52B460), used by the AI experts
     float Dist_52B510(float x, float y, float z);  // 0x52B510 (C_vt627094) distance to a point

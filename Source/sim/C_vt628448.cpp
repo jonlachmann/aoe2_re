@@ -8,7 +8,7 @@ C_vt628448* C_vt628448::Init_540750(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628448;
-    this->type_04 = 0x85;
+    this->code_04 = 0x85;
     return this;
 }
 
@@ -48,10 +48,10 @@ MATCH_FUNC(0x540800)
 void C_vt628448::M_540800(unsigned char unused)
 {
     (void)unused;
-    if (field_10 != 0)
-        Vat_5C(4);
+    if (target_10 != 0)
+        SetCode_5C(4);
     else
-        Vat_5C(0xd);
+        SetCode_5C(0xd);
 }
 
 // 0x540820 — vtable +0x5C: store the state; 4 / 100 queue a 0x44 move-to-
@@ -59,7 +59,6 @@ void C_vt628448::M_540800(unsigned char unused)
 // when it cannot be built); 6 hands the target to the unit (slot +0x338),
 // stops (state 1) and faces it (slot +0xAC).
 #ifndef MATCHED_NATIVE
-class T540820List { public: void Clear_4058C0(); void M_405F00(void* a); };
 class T540820Obj {
 public:
     virtual void a000(); virtual void a001(); virtual void a002(); virtual void a003(); virtual void a004(); virtual void a005();
@@ -104,30 +103,12 @@ public:
 };
 class T540820Move {
 public:
-    T540820Move(T540820Obj* unit, T540820Obj* target, float range, int a4);
+    T540820Move(TActUnit* unit, TActUnit* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-class C_vt628448_540820 {
-public:
-    virtual void s000(); virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005();
-    virtual void s006(); virtual void s007(); virtual void s008(); virtual void s009(); virtual void s010(); virtual void s011();
-    virtual void s012(); virtual void s013(); virtual void s014(); virtual void s015(); virtual void s016(); virtual void s017();
-    virtual void s018(); virtual void s019(); virtual void s020(); virtual void s021(); virtual void s022();
-    virtual void SetState_5C(unsigned char s);                       // +0x5C
-    int pad_04;
-    T540820Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T540820Obj* target_10;        // +0x10
-    char pad_14[0x34 - 0x14];
-    T540820List* actions_34;      // +0x34
-    int Get_540BD0();
-    int Get_540BE0();
-    void SetState_540820(unsigned char s);
-};
 MATCH_FUNC(0x540820)
-void C_vt628448_540820::SetState_540820(unsigned char s)
+void C_vt628448::SetState_540820(unsigned char s)
 {
     actions_34->Clear_4058C0();
     state_0c = s;
@@ -135,7 +116,7 @@ void C_vt628448_540820::SetState_540820(unsigned char s)
     case 4: {
         T540820Move* a = new T540820Move(unit_08, target_10, 2.0f, Get_540BD0());
         if (!a) {
-            SetState_5C(0xd);
+            SetCode_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
@@ -143,14 +124,14 @@ void C_vt628448_540820::SetState_540820(unsigned char s)
         break;
     }
     case 6:
-        unit_08->Take_338(target_10, unit_08);
-        SetState_5C(1);
-        unit_08->Face_AC(target_10, target_10->x_38, target_10->y_3c, target_10->z_40);
+        ((T540820Obj*)unit_08)->Take_338((T540820Obj*)target_10, (T540820Obj*)unit_08);
+        SetCode_5C(1);
+        ((T540820Obj*)unit_08)->Face_AC((T540820Obj*)target_10, ((T540820Obj*)target_10)->x_38, ((T540820Obj*)target_10)->y_3c, ((T540820Obj*)target_10)->z_40);
         break;
     case 100: {
         T540820Move* a = new T540820Move(unit_08, target_10, 0, Get_540BE0());
         if (!a) {
-            SetState_5C(0xd);
+            SetCode_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
@@ -171,52 +152,23 @@ void C_vt628448_540820::SetState_540820(unsigned char s)
 class T5409A0World { public: char pad_00[0xa8]; float dt_a8; void* Get_5EA420(int id); };
 class T5409A0Player { public: char pad_00[0x8c]; T5409A0World* world_8c; };
 class T5409A0Obj { public: char pad_00[0x0c]; T5409A0Player* owner_0c; char pad_10[0x48 - 0x10]; unsigned char state_48; };
-class T5409A0List {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual unsigned char Status_10();                               // +0x10
-};
-class C_vt628448_5409A0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20();
-    virtual void SetTarget_54(void* t);                              // +0x54
-    virtual void s22();
-    virtual void SetState_5C(unsigned char s);                       // +0x5C
-    int pad_04;
-    T5409A0Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T5409A0Obj* target_10;        // +0x10
-    int pad_14;
-    int target_id_18;             // +0x18
-    char pad_1c[0x2c - 0x1c];
-    float timer_2c;               // +0x2C
-    char pad_30[0x34 - 0x30];
-    T5409A0List* actions_34;      // +0x34
-    char Update_5409A0();
-};
 MATCH_FUNC(0x5409A0)
-char C_vt628448_5409A0::Update_5409A0()
+char C_vt628448::Update_5409A0()
 {
-    if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(target_id_18))
+    if (target_id_18 != -1 && !((T5409A0Obj*)unit_08)->owner_0c->world_8c->Get_5EA420(target_id_18))
         SetTarget_54(0);
-    if (target_10 && target_10->state_48 >= 7)
+    if (target_10 && ((T5409A0Obj*)target_10)->state_48 >= 7)
         SetTarget_54(0);
     switch (state_0c) {
     case 4:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += ((T5409A0Obj*)unit_08)->owner_0c->world_8c->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 if (target_10)
-                    SetState_5C(4);
+                    SetCode_5C(4);
                 else
-                    SetState_5C(0xd);
+                    SetCode_5C(0xd);
             }
         } else {
             switch (actions_34->Status_10()) {
@@ -226,24 +178,24 @@ char C_vt628448_5409A0::Update_5409A0()
                 break;
             case 5:
                 SetTarget_54(0);
-                SetState_5C(0xd);
+                SetCode_5C(0xd);
                 break;
             case 1:
             case 2:
-                SetState_5C(100);
+                SetCode_5C(100);
                 break;
             }
         }
         break;
     case 100:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += ((T5409A0Obj*)unit_08)->owner_0c->world_8c->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 if (target_10)
-                    SetState_5C(100);
+                    SetCode_5C(100);
                 else
-                    SetState_5C(0xd);
+                    SetCode_5C(0xd);
             }
         } else {
             switch (actions_34->Status_10()) {
@@ -253,11 +205,11 @@ char C_vt628448_5409A0::Update_5409A0()
                 break;
             case 5:
                 SetTarget_54(0);
-                SetState_5C(0xd);
+                SetCode_5C(0xd);
                 break;
             case 1:
             case 2:
-                SetState_5C(6);
+                SetCode_5C(6);
                 break;
             }
         }
@@ -271,30 +223,18 @@ char C_vt628448_5409A0::Update_5409A0()
 }
 #endif
 
-class S540BD0 {
-public:
-    char pad_00[8];
-    int* field_8;
-    int Get_540BD0();
-};
 MATCH_FUNC(0x540BD0)
-int S540BD0::Get_540BD0()
+int C_vt628448::Get_540BD0()
 {
-    int* p = *(int**)((char*)field_8 + 8);
+    int* p = *(int**)((char*)unit_08 + 8);
     return *(int*)((char*)p + 0xc8);
 }
 
 // 0x540BE0 — choose between a fallback and a table value using a signed index.
-class S540BE0 {
-public:
-    char pad_00[8];
-    int* field_08;                // self[2]
-    int Get_540BE0();
-};
 MATCH_FUNC(0x540BE0)
-int S540BE0::Get_540BE0()
+int C_vt628448::Get_540BE0()
 {
-    int* v1 = this->field_08;
+    int* v1 = (int*)this->unit_08;
     int* v2 = *(int**)((char*)v1 + 8);
     int v3 = *(int*)((char*)v2 + 428);
     if (v3 >= 0) {

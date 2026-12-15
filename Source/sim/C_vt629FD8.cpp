@@ -46,13 +46,8 @@ C_vt629FD8_584870::C_vt629FD8_584870(int a, int b) : C_cluster_411D20(a, b)
 // unit class / the given unit class?
 struct T5849E0Type { char pad_00[0x16]; short f16; };
 struct T5849E0Obj { char pad_00[8]; T5849E0Type* type_8; };
-class C_vt629FD8_Slots {
-public:
-    int Handles_5849E0(T5849E0Obj* o);
-    int Keeps_584A60(int cls);
-};
 MATCH_FUNC(0x5849E0)
-int C_vt629FD8_Slots::Handles_5849E0(T5849E0Obj* o)
+int C_vt629FD8::Handles_5849E0(T5849E0Obj* o)
 {
     if (!o)
         return 0;
@@ -66,7 +61,7 @@ int C_vt629FD8_Slots::Handles_5849E0(T5849E0Obj* o)
 }
 
 MATCH_FUNC(0x584A60)
-int C_vt629FD8_Slots::Keeps_584A60(int cls)
+int C_vt629FD8::Keeps_584A60(int cls)
 {
     switch (cls) {
     case 0xd: case 0x16: case 0x34: case 0x36: case 0x37:
@@ -92,36 +87,13 @@ struct Unit584AC0 {
     Info584AC0* info_c;           // +0x0C
     float Dist_52B460(void* o);
 };
-class C_vt629FD8_584AC0 {
-public:
-    virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
-    virtual void m_10(); virtual void m_14(); virtual void m_18();
-    virtual void V_1C(Msg584AC0* m);    // +0x1C
-    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C();
-    virtual void m_30(); virtual void m_34(); virtual void m_38(); virtual void m_3C();
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
-    virtual void m_50();
-    virtual void V_54(int a);           // +0x54
-    virtual void V_58(int id, int f);   // +0x58
-
-    Unit584AC0* unit_04;             // +0x04
-    char pad_08[0x34 - 8];
-    int target_34;                   // +0x34
-    char pad_38[0x13c - 0x38];
-    int period_13c;                  // +0x13C
-
-    void GiveUp_416D20();
-    void ResetTimer_416E60();
-    int Base_417A40(Msg584AC0* m, int a2);
-    int Notify_584AC0(Msg584AC0* m, int a2);
-};
 MATCH_FUNC(0x584AC0)
-int C_vt629FD8_584AC0::Notify_584AC0(Msg584AC0* m, int a2)
+int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
 {
     switch (m->kind_8) {
     case 0x1fc: {
-        void* t = unit_04->info_c->table_8c->Find_5EA420(target_34);
-        if (t && unit_04->Dist_52B460(t) <= unit_04->type_8->range_2c) {
+        void* t = ((Unit584AC0*)unit_04)->info_c->table_8c->Find_5EA420(target_34);
+        if (t && ((Unit584AC0*)unit_04)->Dist_52B460(t) <= ((Unit584AC0*)unit_04)->type_8->range_2c) {
             V_58(target_34, 1);
             return 3;
         }

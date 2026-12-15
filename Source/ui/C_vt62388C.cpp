@@ -146,57 +146,36 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
 }
 
 // 0x4C32F0 — RMS land distance penalty of (x,y) against zone idx's box
-// (+0x0C..+0x18), scaled by the zone's weight byte (+0x1C), capped at 101.
+// (+0x20..+0x2C), scaled by the zone's weight byte (+0x30), capped at 101.
 // The weight is re-read for the multiply (a cached k swaps ebx/ebp).
-struct RmZone_4C32F0 {
-    int radius;                 // +0x00
-    unsigned char id;           // +0x04
-    char pad05[0x0c - 5];
-    int x0;                     // +0x0C
-    int y0;                     // +0x10
-    int x1;                     // +0x14
-    int y1;                     // +0x18
-    unsigned char weight;       // +0x1C
-    char pad1d[0x34 - 0x1d];
-};
-class RmLand_4C32F0 {
-public:
-    char pad0[0x14];
-    int w;                      // +0x14
-    int h;                      // +0x18
-    char pad1c[0x4c - 0x1c];
-    RmZone_4C32F0 zones[1];     // +0x4C, stride 0x34
-    unsigned char Score_4C32F0(int x, int y, int idx);
-};
-
 MATCH_FUNC(0x4C32F0)
-unsigned char RmLand_4C32F0::Score_4C32F0(int x, int y, int idx)
+unsigned char C_vt62388C::Score_4C32F0(int x, int y, int idx)
 {
-    unsigned char k = zones[idx].weight;
+    unsigned char k = zones_38[idx].weight_30;
     if (k > 0) {
-        int a = zones[idx].x0 - x;
-        int b = x - zones[idx].x1;
+        int a = zones_38[idx].x0_20 - x;
+        int b = x - zones_38[idx].x1_28;
         int dx = (a > b) ? a : b;
-        a += zones[idx].x0;
-        b += w - zones[idx].x1;
+        a += zones_38[idx].x0_20;
+        b += width_14 - zones_38[idx].x1_28;
         int m = (a > b) ? a : b;
         int lo, hi;
         if (m > 0) {
-            int q = (zones[idx].y1 - zones[idx].y0) / 3;
+            int q = (zones_38[idx].y1_2c - zones_38[idx].y0_24) / 3;
             if (m > q)
                 m = q;
-            lo = zones[idx].y0 - y + m;
-            hi = m - zones[idx].y1 + y;
+            lo = zones_38[idx].y0_24 - y + m;
+            hi = m - zones_38[idx].y1_2c + y;
         } else {
-            lo = zones[idx].y0 - y;
-            hi = y - zones[idx].y1;
+            lo = zones_38[idx].y0_24 - y;
+            hi = y - zones_38[idx].y1_2c;
         }
         int dy = (lo > hi) ? lo : hi;
         if (dx < 0)
             dx = 0;
         if (dy < 0)
             dy = 0;
-        int s = (dy + dx) * zones[idx].weight;
+        int s = (dy + dx) * zones_38[idx].weight_30;
         if (s >= 100)
             return 101;
         return s;
@@ -293,7 +272,7 @@ char C_vt62388C::M_4C33C0()
             if (!g->Pop_4BF790(&heads[i], &x, &y, &c))
                 continue;
             done = 0;
-            int pen = ((RmLand_4C32F0*)this)->Score_4C32F0(x, y, i);
+            int pen = Score_4C32F0(x, y, i);
             if (pen <= sub_5FCA45() * 100 / 32767)
             {
                 MapTile4BF6B0* t = &g->tiles[y][x];

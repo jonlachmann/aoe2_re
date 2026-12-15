@@ -486,37 +486,22 @@ void Obs_496480::Insert_493710(Pt2_496480* p, int at, int v)
     vals[at] = v;
 }
 
-// 0x4937A0 — bounded pointer-table lookup by count field at +0.
-class S4937A0 {
-public:
-    int count;                    // self[0]
-    char pad_04[3*4 - 4];
-    int* table;                   // self[3]
-
-    int Get_4937A0(int a2);
-};
-
-class S493780 {
-public:
-    int count;
-    char pad_04[8];
-    int* array_0c;
-    void Reset_493780();
-};
+// 0x493780 — set every per-point value to -1.
 MATCH_FUNC(0x493780)
-void S493780::Reset_493780()
+void Obs_496480::Reset_493780()
 {
-    for (int i = 0; i < *(int*)((char*)this); ++i)
-        ((int*)(*(int*)((char*)this + 0x0c)))[i] = -1;
+    for (int i = 0; i < count; ++i)
+        vals[i] = -1;
 }
 
+// 0x4937A0 — per-point value of point a2 (-1 when out of range).
 MATCH_FUNC(0x4937A0)
-int S4937A0::Get_4937A0(int a2)
+int Obs_496480::Find_4937A0(int a2)
 {
     if (a2 < 0 || a2 >= this->count)
         return -1;
     else
-        return *(int*)((char*)this->table + 4 * a2);
+        return vals[a2];
 }
 
 // 0x4937C0 — set the point count to n, growing both arrays by 16 if needed.

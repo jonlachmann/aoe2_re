@@ -406,12 +406,9 @@ class C_vt6251E4_4EB4B0 : public TScreen6251, public F6251E4Fields {
 public:
     C_vt6251E4_4EB4B0();
 
-    void M_4ECF00();
     void M_4ED000();
     void M_4ED180();
-    void M_4ECF80();
     void M_4ED280();
-    void M_4ED360(int a1);
     void M_4F0D70();
     void M_4ED630(int a1);
     void M_4EFD70(int a1);
@@ -553,10 +550,10 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     sprintf(text, GetString_4A2180(0x3ee), g_64d4b0);
     M_4A4830(this, &field_7fc, text, 0x186, 0x1fb, 0x195, 0x5a, 10, 0, 0, 1);
     M_4A66F0(field_7fc);
-    M_4ECF00();
+    ((C_vt6251E4*)this)->M_4ECF00();
     M_4ED000();
     M_4ED180();
-    M_4ECF80();
+    ((C_vt6251E4*)this)->M_4ECF80();
     M_4ED280();
 
     if (!M_4A4830(this, &field_9a0, "", 0x1c2, 5, 0x144, 0x35, 0xb, 0, 0, 1))
@@ -763,7 +760,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     field_994->Vt_05(0);
     field_998->Vt_05(0);
     field_99c->Vt_05(0);
-    M_4ED360(0);
+    ((C_vt6251E4*)this)->M_4ED360(0);
     M_4F0D70();
 
     M_4A4830(this, &field_8a4, "", 0x1b4, 0x49, 0x152, 0x199, 0xa, 0, 0, 0);
@@ -975,101 +972,16 @@ public:
     char pad_00[0x8e0];
     short field_8e0;                // +0x8E0
 };
-class S4ECF80 {
-public:
-    virtual void slot_000();
-    virtual void slot_001();
-    virtual void slot_002();
-    virtual void slot_003();
-    virtual void slot_004();
-    virtual void slot_005();
-    virtual void slot_006();
-    virtual void slot_007();
-    virtual void slot_008();
-    virtual void slot_009();
-    virtual void slot_010();
-    virtual void slot_011();
-    virtual void slot_012();
-    virtual void slot_013();
-    virtual void slot_014();
-    virtual void slot_015();
-    virtual void slot_016();
-    virtual void slot_017();
-    virtual void slot_018();
-    virtual void slot_019();
-    virtual void slot_020();
-    virtual void slot_021();
-    virtual void slot_022();
-    virtual void slot_023();
-    virtual void slot_024();
-    virtual void slot_025();
-    virtual void slot_026();
-    virtual void slot_027();
-    virtual void slot_028();
-    virtual void slot_029();
-    virtual void slot_030();
-    virtual void slot_031();
-    virtual void slot_032();
-    virtual void slot_033();
-    virtual void slot_034();
-    virtual void slot_035();
-    virtual void slot_036();
-    virtual void slot_037();
-    virtual void slot_038();
-    virtual void slot_039();
-    virtual void slot_040();
-    virtual void slot_041();
-    virtual void slot_042();
-    virtual void slot_043();
-    virtual void slot_044();
-    virtual void slot_045();
-    virtual void slot_046();
-    virtual void slot_047();
-    virtual void slot_048();
-    virtual void slot_049();
-    virtual void slot_050();
-    virtual void slot_051();
-    virtual void slot_052();
-    virtual void slot_053();
-    virtual void slot_054();
-    virtual void slot_055();
-    virtual void slot_056();
-    virtual void slot_057();
-    virtual void slot_058();
-    virtual void slot_059();
-    virtual void slot_060();
-    virtual void slot_061();
-    virtual void slot_062();
-    virtual void slot_063();
-    virtual void slot_064();
-    virtual void slot_065();
-    virtual void slot_066();
-    virtual int slot_067(void* a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8);
-    virtual void slot_068();
-    virtual void slot_069();
-    virtual void slot_070();
-    virtual void slot_071();
-    virtual int slot_072(void* a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
-
-    char pad_04[0x930 - 0x04];
-    void* field_930;                // +0x930
-    void* field_934;                // +0x934
-    char pad_938[0x970 - 0x938];
-    void* field_970;                // +0x970
-    void* field_974;                // +0x974
-    void M_4ECF00();
-    void M_4ECF80();
-};
 
 // 0x4ECF00 — the +0x934 sibling of 0x4ECF80: two slot guards on this object
 // (+0x10C then +0x120), then the +0xF4 subobject call only when the deep
 // +0x6645C4+0x24 object reports the word +0x8E0 equal to 2.
 MATCH_FUNC(0x4ECF00)
-void S4ECF80::M_4ECF00()
+void C_vt6251E4::M_4ECF00()
 {
-    if (slot_067(this, &field_934, 0x24e, 0x1cd, 0x1c, 0x1c, 0, 0) != 0)
+    if (Vt_67(this, &field_934, 0x24e, 0x1cd, 0x1c, 0x1c, 0, 0) != 0)
     {
-        if (slot_072(this, &field_930, 0x2538, 0x272, 0x1ca, 0x9e, 0x26,
+        if (Vt_72(this, &field_930, 0x2538, 0x272, 0x1ca, 0x9e, 0x26,
                     0xb, 0, 1, 1) != 0)
         {
             if (((T4ECF80Deep*)g_6645c4->field_24)->field_8e0 == 2)
@@ -1081,11 +993,11 @@ void S4ECF80::M_4ECF00()
 }
 
 MATCH_FUNC(0x4ECF80)
-void S4ECF80::M_4ECF80()
+void C_vt6251E4::M_4ECF80()
 {
-    if (slot_067(this, &field_974, 0x24e, 0x1a7, 0x1c, 0x1c, 0, 0) != 0)
+    if (Vt_67(this, &field_974, 0x24e, 0x1a7, 0x1c, 0x1c, 0, 0) != 0)
     {
-        if (slot_072(this, &field_970, 0x2537, 0x272, 0x1a4, 0x9e, 0x26,
+        if (Vt_72(this, &field_970, 0x2537, 0x272, 0x1a4, 0x9e, 0x26,
                     0xb, 0, 1, 1) != 0)
         {
             if (g_6645c4->field_1C90 != 0)
@@ -1100,13 +1012,13 @@ void S4ECF80::M_4ECF80()
 // reset the text colour (0x4BBA80: 0xFAFAFA, 0) of the label panels. The
 // +0x938/+0x958 rows and +0x980 are optional; +0x990 is recoloured twice.
 MATCH_FUNC(0x4ED360)
-void C_vt6251E4_4EB4B0::M_4ED360(int a1)
+void C_vt6251E4::M_4ED360(int a1)
 {
     int i;
 
-    field_900->Vt_05(a1);
-    field_904->Vt_05(a1);
-    field_908->Vt_05(a1);
+    ((T6251Ctl*)slider_900)->Vt_05(a1);
+    ((T6251Ctl*)slider_904)->Vt_05(a1);
+    ((T6251Ctl*)slider_908)->Vt_05(a1);
     field_90c->Vt_05(a1);
     field_910->Vt_05(a1);
     field_914->Vt_05(a1);
@@ -1127,8 +1039,8 @@ void C_vt6251E4_4EB4B0::M_4ED360(int a1)
     for (i = 0; i < 3; i++) {
         if (field_958[i])
             field_958[i]->Vt_05(a1);
-        if (field_964[i])
-            field_964[i]->Vt_05(a1);
+        if (field_958[i + 3])
+            field_958[i + 3]->Vt_05(a1);
     }
     field_970->Vt_05(a1);
     field_974->Vt_05(a1);
@@ -1137,7 +1049,7 @@ void C_vt6251E4_4EB4B0::M_4ED360(int a1)
     if (field_980)
         field_980->Vt_05(a1);
     field_990->Vt_05(a1);
-    field_988->Vt_05(a1);
+    ((T6251Ctl*)list_988)->Vt_05(a1);
     field_994->Vt_05(a1);
     field_998->Vt_05(a1);
     field_99c->Vt_05(a1);
@@ -2113,58 +2025,6 @@ struct T4EF220CtlState {
     int field_2c8;                // +0x2C8 disabled
 };
 
-class C_vt6251E4_4EF220 : public C_vt6251E4 {
-public:
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54(T6251Ctl** list, int n);   // +0xD8 set tab order
-
-    int Setup_4EF220();
-    void M_4A1DD0(T6251Ctl* p);
-};
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {
@@ -2172,7 +2032,7 @@ static inline int Usable_4EF220(T6251Ctl* c)
 }
 
 MATCH_FUNC(0x4EF220)
-int C_vt6251E4_4EF220::Setup_4EF220()
+int C_vt6251E4::Setup_4EF220()
 {
     T6251Ctl* list[10];
     char path[100];
@@ -2488,7 +2348,7 @@ void C_vt6251E4::M_4EFD70(int mode)
             APP->field_9e0 = 1;
         }
         field_80c->Switch_5A67D0(1);
-        M_4EF220();
+        Setup_4EF220();
         field_c24 = 0;
         APP->field_4 = 0;
         break;

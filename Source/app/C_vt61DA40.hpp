@@ -43,10 +43,12 @@ struct S52C470Spr {
 class C_vt61DA40 {
 public:
     char pad_00[8];
-    void* field_08;               // +0x08, generic pointer in 0x52C610/0x41A060
-    char pad_0C[4];
-    S52C470Spr* field_10;         // +0x10 sprite (facing count at +0x60)
-    char pad_14[0x38 - 0x14];
+    void* field_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
+    void* field_0c;               // +0x0C owner player
+    S52C470Spr* field_10;         // +0x10 current graphic (facing count at +0x60)
+    char pad_14[4];
+    void* field_18;               // +0x18 sprite list (slot +0x238 result)
+    char pad_1c[0x38 - 0x1c];
     float field_38;               // +0x38
     float field_3C;               // +0x3C
     float field_40;               // +0x40
@@ -58,7 +60,9 @@ public:
     int M_41A070(int a, int b, int c, int d, int e, int f, int g, int h, int i);
     int M_41A080(int a, int b, int c, int d, int e, int f, int g, int h,
                  int i, int j, int k, int l);
-    char pad_44[0xa];
+    char pad_44[4];
+    unsigned char state_48;       // +0x48
+    char pad_49[0x4e - 0x49];
     unsigned char field_4e;       // +0x4E
     char pad_4f[0x55];
     int field_a4;                 // +0xA4
@@ -83,4 +87,8 @@ public:
     void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
     void Base_526FD0(int fd, int a2);
     int Load_41A280(int fd, int a2);
+    int Init_526E10(int a1, int a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
+    int Init_41A210(int a1, int a2, int a3, int a4, int a5);   // 0x41A210 slot +0x2E8
+    unsigned char Base_529640();                                // base update (slot +0x24)
+    unsigned char Update_41A2C0();                              // 0x41A2C0 slot +0x24
 };

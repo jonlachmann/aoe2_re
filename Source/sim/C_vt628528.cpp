@@ -56,33 +56,17 @@ extern void __stdcall sub_409600(int a1, int a2);
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628528f;
 extern int __cdecl sub_5F8FF0(int a1, int a2);
-class Sc540D30 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[2];
-    void* field_08;               // +8
-    char pad_0c[0x14];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    int field_40;                 // +0x40
-    Sc540D30* Init_540D30(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x540D30)
-Sc540D30* Sc540D30::Init_540D30(int a1, int a2, int a3, int a4, int a5)
+C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
     sub_409600(a1, 1);
     this->field_30 = a2;
-    this->field_20 = a3;
+    this->x_20 = a3;
     *(void**)this = &g_vt_628528f;
     this->type_04 = 0x6c;
-    this->field_24 = a4;
-    this->field_28 = a5;
-    this->field_40 = sub_5F8FF0(*(short*)((char*)*(int*)((char*)*(int*)((char*)this->field_08 + 0xc) + 0x8c) + 0x48), 1);
+    this->y_24 = a4;
+    this->z_28 = a5;
+    this->seen_40 = (char*)sub_5F8FF0(*(short*)((char*)*(int*)((char*)*(int*)((char*)this->unit_08 + 0xc) + 0x8c) + 0x48), 1);
     return this;
 }
 

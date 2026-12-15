@@ -37,3 +37,83 @@ public:
     void Hook_5DC590(int a1);                           // 0x5DC590 grow
     void M_5DCC30();                                    // 0x5DCC30
 };
+
+// The draw list (0x7407B0 object, 0x5DC3F0..0x5DCC30) on this container: the
+// node pool is the base block (stride 0x50). Also viewed as ViewOverlay
+// (engine-late/C_view.hpp) and V5D_List (engine-late/V5D_List.hpp).
+struct TDrawRow5DC {
+    char pad_00[0x10];
+    int w10;                      // +0x10
+    int h14;                      // +0x14
+    int hx18;                     // +0x18
+    int hy1c;                     // +0x1c
+};
+
+struct TDrawNode5DC {
+    TDrawNode5DC* next;           // +0x00
+    int f4;                       // +0x04
+    int f8;                       // +0x08
+    TDrawRow5DC* row;             // +0x0c
+    int f10;                      // +0x10
+    int x;                        // +0x14
+    int y;                        // +0x18
+    int flags;                    // +0x1c
+    void* data;                   // +0x20
+    int color;                    // +0x24
+    int f28;                      // +0x28
+    char b2c;                     // +0x2c
+    char b2d;                     // +0x2d
+    short w2e;                    // +0x2e
+    union {
+        struct {
+            short r30, r32, r34, r36; // +0x30 bounds
+            short x38, y3a;           // +0x38
+            short w3c, w3e;           // +0x3c
+        };
+        short w30[8];             // +0x30 as x/y pairs (0x5DCA40)
+    };
+    union {
+        struct {
+            void* shape;          // +0x40
+            int frame;            // +0x44
+            int f48;              // +0x48
+            int f4c;
+        };
+        short w40[8];             // +0x40 polygon points (kinds 6..8)
+    };
+};
+
+class TDrawList5DC : public C_cluster_522D20 {
+public:
+    // +0x38 is the base's field_38
+    int clip_l;                   // +0x3c
+    int clip_r;                   // +0x40
+    int clip_t;                   // +0x44
+    int clip_b;                   // +0x48
+    int nlayers;                  // +0x4c layer count (<= 0x28)
+    int lay_min;                  // +0x50
+    int lay_max;                  // +0x54
+    TDrawNode5DC** buckets;       // +0x58
+    int* arr_5c;                  // +0x5c per-layer array (nlayers + 1)
+    int* arr_60;                  // +0x60 per-layer array (nlayers + 1)
+    int base;                     // +0x64
+    int nbuckets;                 // +0x68
+    TDrawNode5DC** list;          // +0x6c
+    int cap;                      // +0x70
+    int count;                    // +0x74
+    short* rect;                  // +0x78
+
+    TDrawList5DC* Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Free_5DC4C0();
+    void Prep_5DC550(int a, int b);
+    TDrawNode5DC* Alloc_5DC620();
+    void SetClip_5DC6A0(int l, int t, int r, int b);
+    TDrawNode5DC* Find_5DC9D0(int id, int lo, int hi, int b);
+    TDrawNode5DC* AddPrim_5DC8F0(unsigned char kind, int a2, short a3, short a4, short a5,
+                                 short a6, short a7, short a8, short a9, short a10, int layer,
+                                 int flags, int id);
+    void Scroll_5DCA40(int dx, int dy);
+    void Clear_5DCBB0();
+    void Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y, int flags, int color,
+                    int a8, int a9, int a10, void* shape, int frame);
+};

@@ -152,40 +152,18 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p)
 }
 #endif
 
-class S43F8B0 {
-public:
-    S43F8B0* Reset_43F8B0();
-};
+#include "game/S43F8C0.hpp"
+// 0x43F8B0 — record vector ctor: empty, no storage.
 MATCH_FUNC(0x43F8B0)
-S43F8B0* S43F8B0::Reset_43F8B0()
+S43F8C0* S43F8C0::Init_43F8B0()
 {
-    *(int*)((char*)this) = 0;
-    *(int*)((char*)this + 4) = 0;
-    *(int*)((char*)this + 8) = 0;
+    count_00 = 0;
+    cap_04 = 0;
+    data_08 = 0;
     return this;
 }
 
 extern void __cdecl sub_5F90B0(void* p);
-struct V43F8C0 { int x, y, z; V43F8C0() { x = 0; y = 0; z = 0; } };
-struct R43F8C0 {
-    int a_00, b_04, c_08;         // +0x00..+0x08 (-1 = unset)
-    V43F8C0 v_0c;                 // +0x0C
-    V43F8C0 v_18;                 // +0x18
-    int d_24;                     // +0x24
-    R43F8C0() : a_00(-1), b_04(-1), c_08(-1), d_24(0) {}
-    void Set(int a, int b, int c, V43F8C0 v1, V43F8C0 v2, int d)
-    { a_00 = a; b_04 = b; c_08 = c; v_0c = v1; v_18 = v2; d_24 = d; }
-};
-class S43F8C0 {
-public:
-    int count_00;                 // +0x00
-    int cap_04;                   // +0x04
-    R43F8C0* data_08;             // +0x08
-    void Clear_43F8C0();
-    int Add_43F8F0(int a, int b, int c, int d, V43F8C0* v1, V43F8C0* v2);
-    int Has_43F9C0(int id);
-    int Reserve_43F9F0(int n);
-};
 // 0x43F8C0..0x43F9F0 — the 0x28-byte record vector (count +0, capacity +4,
 // records +8; ctor 0x43F8B0): clear, append (growing 5, then doubling),
 // id lookup and reserve.
@@ -266,15 +244,11 @@ S43FAB0* S43FAB0::Self_43FAB0()
 
 #pragma intrinsic(strcpy)
 
-class S43SetImmBulk {
-public:
-    void Set_43F9B0();
-};
-
+// 0x43F9B0 — record vector: drop the records (count = 0), keep the storage.
 MATCH_FUNC(0x43F9B0)
-void S43SetImmBulk::Set_43F9B0()
+void S43F8C0::Empty_43F9B0()
 {
-    *(int*)((char*)this + 0x0) = 0x0;
+    count_00 = 0;
 }
 
 // ---------------------------------------------------------------------------

@@ -887,17 +887,11 @@ int C_vt622744::M_4B2940(int a1, int a2)
 // S4BCE40: ui/C_pnl_lst.hpp
 // 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
 // +0x100 child pointer, zero when the child is absent.
-class Sc4B26F0 {
-public:
-    char pad_00[0x100];
-    S4BCE40* field_100;           // +0x100
-    int M_4B26F0();
-};
 MATCH_FUNC(0x4B26F0)
-int Sc4B26F0::M_4B26F0()
+int C_vt622744::M_4B26F0()
 {
     if (this->field_100)
-        return this->field_100->Get_4BCE40();
+        return ((S4BCE40*)this->field_100)->Get_4BCE40();
     return 0;
 }
 
@@ -998,18 +992,12 @@ public:
     int field_174;
 };
 
-class S4B27F0 {
-public:
-    char pad_00[0x100];
-    S4B27F0Node* field_100;
-    void Set_4B27F0(int v);
-};
 
 MATCH_FUNC(0x4B27F0)
-void S4B27F0::Set_4B27F0(int v)
+void C_vt622744::M_4B27F0(int v)
 {
     if (field_100 != 0)
-        field_100->field_174 = v;
+        ((S4B27F0Node*)field_100)->field_174 = v;
 }
 
 // 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is
@@ -1033,17 +1021,11 @@ class Tc4BD5B0 {
 public:
     int Other_4BD5B0(int a1);
 };
-class Sc4B2AB0 {
-public:
-    char pad_00[0x100];
-    Tc4BD5B0* field_100;          // +0x100
-    int M_4B2AB0(int a1);
-};
 MATCH_FUNC(0x4B2AB0)
-int Sc4B2AB0::M_4B2AB0(int a1)
+int C_vt622744::M_4B2AB0(int a1)
 {
     if (this->field_100)
-        return this->field_100->Other_4BD5B0(a1);
+        return ((Tc4BD5B0*)this->field_100)->Other_4BD5B0(a1);
     return 0;
 }
 
@@ -1098,46 +1080,28 @@ class Tc4BD310 {
 public:
     int Other_4BD310(int a1);
 };
-class Sc4B29D0 {
-public:
-    char pad_00[0x100];
-    Tc4BD310* field_100;          // +0x100
-    int M_4B29D0(int a1);
-};
 MATCH_FUNC(0x4B29D0)
-int Sc4B29D0::M_4B29D0(int a1)
+int C_vt622744::M_4B29D0(int a1)
 {
     if (this->field_100)
-        return this->field_100->Other_4BD310(a1);
+        return ((Tc4BD310*)this->field_100)->Other_4BD310(a1);
     return 0;
 }
 
-class Sc4B29F0 {
-public:
-    char pad_00[0x100];
-    C_pnl_lst* field_100;         // +0x100
-    int M_4B29F0();
-};
 MATCH_FUNC(0x4B29F0)
-int Sc4B29F0::M_4B29F0()
+int C_vt622744::M_4B29F0()
 {
     if (this->field_100)
-        return this->field_100->M_4BD3E0();
+        return ((C_pnl_lst*)this->field_100)->M_4BD3E0();
     return 0;
 }
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-class Sc4B2A10 {
-public:
-    char pad_00[0x100];
-    Tc4BD400* field_100;          // +0x100
-    int M_4B2A10(int a1);
-};
 MATCH_FUNC(0x4B2A10)
-int Sc4B2A10::M_4B2A10(int a1)
+int C_vt622744::M_4B2A10(int a1)
 {
     if (this->field_100)
-        return this->field_100->Other_4BD400(a1);
+        return ((Tc4BD400*)this->field_100)->Other_4BD400(a1);
     return 0;
 }
 

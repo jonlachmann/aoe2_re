@@ -107,7 +107,7 @@ public:
     unsigned char rhs_end;        // +0xd
     short pad_e;
 
-    void Reset_411940();
+    char* Reset_411940();         // 0x411940 clear header + 16 nodes; returns the end pointer
 };
 
 class C_cluster_40F0C0 {

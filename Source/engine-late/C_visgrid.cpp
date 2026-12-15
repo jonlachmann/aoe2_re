@@ -10,49 +10,10 @@ extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void* __cdecl sub_5F8F80(int size);
 extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 #include "engine-late/VisSpan.hpp"
+#include "engine-late/C_visgrid.hpp"
 extern int g_77267c;
 
-// 0x5DDB50 — visibility of tile (x, y) for the +0x08 player masks: 0x0F
-// when the explored-now mask (+0x124) hits, 0x80 for the seen mask (+0x120).
 extern int* g_77227c[];
-struct V5DD_Masks {
-    char pad_00[0x120];
-    int seen_120;                 // +0x120
-    int visible_124;              // +0x124
-};
-class V5DD_VisMap {
-public:
-    int pad_0[2];
-    V5DD_Masks* masks_8;          // +0x08
-    unsigned char Get_5DDB50(int x, int y);
-};
-MATCH_FUNC(0x5DDB50)
-unsigned char V5DD_VisMap::Get_5DDB50(int x, int y)
-{
-    int v = g_77227c[y][x];
-    V5DD_Masks* m = masks_8;
-    if (v & m->visible_124)
-        return 0xf;
-    unsigned char r = (m->seen_120 & v) ? 0x80 : 0;
-    return r;
-}
-
-// 0x5DDCF0 — integer ratio converted to float.
-class S5DDCF0 {
-public:
-    char pad_00[0x1c];
-    int field_1c;                 // +0x1c
-    int field_20;                 // +0x20
-    float M_5DDCF0();
-};
-MATCH_FUNC(0x5DDCF0)
-float S5DDCF0::M_5DDCF0()
-{
-    return (float)this->field_1c / this->field_20;
-}
-
-// Visibility map (fog of war) helpers 0x5DDD40..0x5DE320.
-extern int* g_77227c[];           // 0x77227C per-row visibility bit words
 struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[0x1c - 0xa]; };  // 28 bytes
 class VisExplore {
 public:
@@ -82,6 +43,8 @@ public:
     VisExplore explore_ac;        // +0xAC
     char pad_ac2[0xfc - 0xac - sizeof(VisExplore)];
     int shared_fc[9];             // +0xFC
+    int seen_120;                 // +0x120 explored mask (0x5DDB50)
+    int visible_124;              // +0x124 visible mask
     int Get_48F970();
 };
 class VisMap {
@@ -94,34 +57,28 @@ public:
     char Sub_47CC40(int x, int y, int* col, int* row);
     char Sub_47CCF0(int x, int y, int* a, int* b, int* c, int* d);
 };
-class VisGrid {
-public:
-    unsigned char** rows_00;      // +0x00 per-tile visibility counters
-    VisPlayer* player_04;         // +0x04
-    VisPlayer* player_08;         // +0x08
-    VisMap* map_0c;               // +0x0C
-    unsigned char* grid_10;       // +0x10 w*h counters (rows_00 point into it)
-    int w_14;                     // +0x14
-    int h_18;                     // +0x18
-    int explored_1c;              // +0x1C
-    int size_20;                  // +0x20
-    int or_24;                    // +0x24
-    int and_28;                   // +0x28
-    int or_2c;                    // +0x2C
-    int and_30;                   // +0x30
-    VisGrid* Init_5DD890(VisMap* map, VisPlayer* player);
-    VisGrid* Load_5DD960(int fd, VisPlayer* world);
-    void Free_5DDA80();
-    void Save_5DDAC0(int fd);
-    void Fill_5DDB90(unsigned char v);
-    void ExploreAll_5DDC60();
-    int Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7);
-    int ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6);
-    void Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7);
-    int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
-    void UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
-    VisSpan* Spans_5DDD00(int r, int square);
-};
+// 0x5DDB50 — visibility of tile (x, y) for the +0x08 player masks: 0x0F
+// when the explored-now mask (+0x124) hits, 0x80 for the seen mask (+0x120).
+MATCH_FUNC(0x5DDB50)
+unsigned char VisGrid::Get_5DDB50(int x, int y)
+{
+    int v = g_77227c[y][x];
+    VisPlayer* m = player_08;
+    if (v & m->visible_124)
+        return 0xf;
+    unsigned char r = (m->seen_120 & v) ? 0x80 : 0;
+    return r;
+}
+
+// 0x5DDCF0 — explored ratio: explored tiles / grid size, as a float.
+MATCH_FUNC(0x5DDCF0)
+float VisGrid::Ratio_5DDCF0()
+{
+    return (float)this->explored_1c / this->size_20;
+}
+
+// Visibility map (fog of war) helpers 0x5DDD40..0x5DE320.
+extern int* g_77227c[];           // 0x77227C per-row visibility bit words
 
 // 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's
 // visible / explored bit masks.
@@ -558,17 +515,6 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
 }
 
 // 0x5DE630 — the global w x h visibility bit words (g_77267c cleared).
-class VisBits {
-public:
-    int w_0;                      // +0x00
-    int h_4;                      // +0x04
-    int* bits_8;                  // +0x08
-    VisBits* Init_5DE630(int w, int h);
-    void Load_5DE690(int fd);
-    void Free_5DE730();
-    void Clear_5DE7B0();
-    void Save_5DE760(int fd);
-};
 MATCH_FUNC(0x5DE630)
 VisBits* VisBits::Init_5DE630(int w, int h)
 {
@@ -645,12 +591,9 @@ void VisBits::Clear_5DE7B0()
         g_77227c[i] = 0;
 }
 
-class S5DE800 {
-public:
-    void Set_5DE800(int v);
-};
+// 0x5DE800 — set the visibility flag g_77267c.
 MATCH_FUNC(0x5DE800)
-void S5DE800::Set_5DE800(int v)
+void VisBits::Set_5DE800(int v)
 {
     g_77267c = v;
 }

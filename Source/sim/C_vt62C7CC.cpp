@@ -63,7 +63,12 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void Slot16(int x0, int y0, int x1, int y1, int a5);     // +0x40
-    char pad4[0x8ece - 4];
+    int f4;
+    int width_8;                  // +0x08
+    int height_c;                 // +0x0C
+    char pad10[0x8e8c - 0x10];
+    struct G7AB0Tile** rows_8e8c; // +0x8E8C tile rows
+    char pad8e90[0x8ece - 0x8e90];
     char f8ece;                   // +0x8ECE
 };
 class G62C7CCWorld {
@@ -79,9 +84,13 @@ public:
     virtual char Cmd_F0(float x, float y);                        // +0xF0
     char pad_04[0x74 - 4];
     class G73C0Type** types_74;   // +0x74
-    char pad_78[0x9c - 0x78];
+    struct G66F0List* sel_78;     // +0x78 selection list
+    char pad_7c[0x9c - 0x7c];
     int id_9c;                    // +0x9C player id
-    char pad_a0[0x1a4 - 0xa0];
+    char pad_a0[0x168 - 0xa0];
+    float x_168;                  // +0x168 view position
+    float y_16c;                  // +0x16C
+    char pad_170[0x1a4 - 0x170];
     int f1a4;                     // +0x1A4 selected object
     G62C7CCObj* sel_1a8[40];      // +0x1A8
     int f248;                     // +0x248
@@ -92,6 +101,10 @@ public:
     char Cmd_59F400(G62C7CCObj* o);
     char Cmd_59F490(float x, float y);
     char Cmd_59F500(G62C7CCObj* o);
+    void Add_4AD680(struct G66F0Obj* o, int a2);
+    char Place_59ED30(int id, float x, float y, short frame);
+    char Wall_59EE50(short id, int x0, int y0, int x1, int y1);
+    void SetView_4ACA30(float x, float y, int a3);
 };
 struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; };
 
@@ -611,68 +624,36 @@ struct G66F0Type {
 };
 struct G66F0Obj { char pad0[4]; int id_4; G66F0Type* type_8; void* owner_c; };
 struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
-class G66F0Player {
-public:
-    char pad0[0x78];
-    G66F0List* sel_78;            // +0x78
-    void M_4AD800();
-    void Add_4AD680(G66F0Obj* o, int a2);
-};
-class C_vt62C7CC_66F0 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void SetRedraw(int a);                               // +0x20
-    virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
-    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
-    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual int Notify(C_vt62C7CC_66F0* who, int code, int id1, int id2); // +0xC4
-    char pad4[0x40 - 4];
-    C_vt62C7CC_66F0* parent_40;   // +0x40
-    char pad44[0x10c - 0x44];
-    G66F0Player* player_10c;      // +0x10C
-    char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out,
-                     void* sel, int any);
-    char Visible_5DB240(int id, int a2);
-    int Slot41_5C66F0(int x, int y, int ctrl, int shift);
-};
 MATCH_FUNC(0x5C66F0)
-int C_vt62C7CC_66F0::Slot41_5C66F0(int x, int y, int ctrl, int shift)
+int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 {
     G62C7CCPick pick;
     if (g_6645c4->field_1DC == 0 && Pick_5E1A50(0x29, 1, x, y, &pick, 0, 1) == 0x34) {
         unsigned char k = ((G66F0Obj*)pick.obj)->type_8->f95;
-        if ((k == 4 || k == 3) && ((G66F0Obj*)pick.obj)->owner_c == player_10c
+        if ((k == 4 || k == 3) && ((G66F0Obj*)pick.obj)->owner_c == world_10c
             && ((G66F0Obj*)pick.obj)->type_8->f16 != 0x1b) {
             if (!ctrl && !shift)
-                player_10c->M_4AD800();
-            player_10c->Add_4AD680((G66F0Obj*)pick.obj, 0);
+                world_10c->M_4AD800();
+            world_10c->Add_4AD680((G66F0Obj*)pick.obj, 0);
             G66F0Type* t = ((G66F0Obj*)pick.obj)->type_8;
             unsigned char cls = t->f97;
             short id = t->id_10;
             if (cls != 3)
                 cls = 0xff;
-            G66F0List* l = player_10c->sel_78;
+            G66F0List* l = world_10c->sel_78;
             G66F0Obj** p = l->items_4;
             int n = l->count_8;
             for (int i = 0; i < n; i++) {
                 G66F0Obj* e = p[i];
                 if (e->type_8->id_10 == id || e->type_8->f97 == cls) {
                     if (Visible_5DB240(e->id_4, 0))
-                        player_10c->Add_4AD680(e, 0);
+                        world_10c->Add_4AD680(e, 0);
                 }
             }
-            player_10c->Add_4AD680((G66F0Obj*)pick.obj, 0);
+            world_10c->Add_4AD680((G66F0Obj*)pick.obj, 0);
             if (g_6645c4->field_1E0 == 5) {
                 if (parent_40) {
-                    parent_40->Notify(this, 0, 0, 0);
+                    parent_40->Notify_C4(this, 0, 0, 0);
                     SetRedraw(1);
                 }
                 g_6645c4->slot_004(0, 5);
@@ -1001,23 +982,6 @@ public:
     char pad1c[0x6c - 0x1c];
     unsigned char f6c;            // +0x6C
 };
-class G73C0Player {
-public:
-    char pad0[0x74];
-    G73C0Type** types_74;         // +0x74
-    char Place_59ED30(int id, float x, float y, short frame);
-};
-class C_vt62C7CC_73C0 {
-public:
-    char pad0[0x108];
-    void* map_108;                // +0x108
-    G73C0Player* player_10c;      // +0x10C
-    char Base_5E1070(int x, int y, int a3);
-    char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out,
-                     void* sel, int any);
-    void Snap_5E2690(G62C7CCPick* p);
-    char Place_5C73C0(int x, int y, int force);
-};
 static inline void SetPlaceSel_5C73C0(C_vt62C1E0* g, short id, unsigned char c, short frame)
 {
     g->field_424 = id;
@@ -1025,7 +989,7 @@ static inline void SetPlaceSel_5C73C0(C_vt62C1E0* g, short id, unsigned char c, 
     g->field_426 = frame;
 }
 MATCH_FUNC(0x5C73C0)
-char C_vt62C7CC_73C0::Place_5C73C0(int x, int y, int force)
+char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
 {
     if (g_6542c0) {
         if (g_6645c4->field_1DC != 7)
@@ -1035,17 +999,17 @@ char C_vt62C7CC_73C0::Place_5C73C0(int x, int y, int force)
             Snap_5E2690(&pick);
             int id = g_6645c4->field_424;
             if (id != -1) {
-                G73C0Type* o = player_10c->types_74[id];
+                G73C0Type* o = world_10c->types_74[id];
                 if (o) {
                     o->Slot10(&pick.x, &pick.y, map_108, 0);
-                    if (!o->Slot9(player_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, 0, 0)) {
+                    if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, 0, 0)) {
                         if (force || id == 0x26d)
                             g_6645c4->slot_004(0, 0);
                         C_vt62C1E0* g = g_6645c4;
                         float py = pick.y;
                         float px = pick.x;
                         short fr = g->field_426;
-                        if (player_10c->Place_59ED30(id, px, py, fr)) {
+                        if (world_10c->Place_59ED30(id, px, py, fr)) {
                             if (g_6645c4->field_1DC) {
                                 short frame = 0;
                                 if (o->master_18->flags_70 & 4) {
@@ -1071,25 +1035,8 @@ char C_vt62C7CC_73C0::Place_5C73C0(int x, int y, int force)
 // other modes: the player places it (0x59EE50), `reset` resets the app screen.
 // Then clear the drag outline (0x5D40F0) and redraw.
 extern "C" int __cdecl abs(int v);
-class G7570Player {
-public:
-    char pad0[0x74];
-    void** types_74;              // +0x74
-    char Wall_59EE50(short id, int x0, int y0, int x1, int y1);
-};
-class C_vt62C7CC_7570 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void SetRedraw(int a);                               // +0x20
-    char pad4[0x10c - 4];
-    G7570Player* player_10c;      // +0x10C
-    void Line_5C7740(G7570Player* p, void* type, int x0, int y0, int x1, int y1);
-    void Outline_5D40F0(int a, int b, int c, int d);
-    int Wall_5C7570(int x0, int y0, int x1, int y1, int reset);
-};
 MATCH_FUNC(0x5C7570)
-int C_vt62C7CC_7570::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
+int C_vt62C7CC::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
 {
     int result = 0;
     if (!g_6542c0)
@@ -1097,31 +1044,31 @@ int C_vt62C7CC_7570::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
     short id = g_6645c4->field_424;
     if (g_6645c4->field_1D8 == 7) {
         if (id != -1) {
-            void* type = player_10c->types_74[id];
+            void* type = world_10c->types_74[id];
             if (type) {
                 int dx = abs(x1 - x0);
                 int dy = abs(y1 - y0);
                 if (dy == dx) {
-                    Line_5C7740(player_10c, type, x0, y0, x1, y1);
+                    Line_5C7740(world_10c, type, x0, y0, x1, y1);
                 } else if (dy >= dx) {
-                    Line_5C7740(player_10c, type, x0, y0, x0, y1);
+                    Line_5C7740(world_10c, type, x0, y0, x0, y1);
                     if (x0 < x1)
-                        Line_5C7740(player_10c, type, x0 + 1, y1, x1, y1);
+                        Line_5C7740(world_10c, type, x0 + 1, y1, x1, y1);
                     else if (x0 > x1)
-                        Line_5C7740(player_10c, type, x0 - 1, y1, x1, y1);
+                        Line_5C7740(world_10c, type, x0 - 1, y1, x1, y1);
                 } else {
-                    Line_5C7740(player_10c, type, x0, y0, x1, y0);
+                    Line_5C7740(world_10c, type, x0, y0, x1, y0);
                     if (y0 < y1)
-                        Line_5C7740(player_10c, type, x1, y0 + 1, x1, y1);
+                        Line_5C7740(world_10c, type, x1, y0 + 1, x1, y1);
                     else if (y0 > y1)
-                        Line_5C7740(player_10c, type, x1, y0 - 1, x1, y1);
+                        Line_5C7740(world_10c, type, x1, y0 - 1, x1, y1);
                 }
                 result = 1;
             }
         }
     } else {
-        if (id != -1 && player_10c->types_74[id]) {
-            if (player_10c->Wall_59EE50(id, x0, y0, x1, y1))
+        if (id != -1 && world_10c->types_74[id]) {
+            if (world_10c->Wall_59EE50(id, x0, y0, x1, y1))
                 result = 1;
         }
         if (reset)
@@ -1135,7 +1082,7 @@ int C_vt62C7CC_7570::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
 // 0x5C7740 — place `type` on every tile of the straight/diagonal line
 // (x0, y0)..(x1, y1) where the type's slot 9 test fails (player slot +0xA4).
 MATCH_FUNC(0x5C7740)
-void C_vt62C7CC_7570::Line_5C7740(G7570Player* p, void* type, int x0, int y0, int x1, int y1)
+void C_vt62C7CC::Line_5C7740(G62C7CCWorld* p, void* type, int x0, int y0, int x1, int y1)
 {
     G73C0Type* t = (G73C0Type*)type;
     int dx, dy;
@@ -1203,14 +1150,22 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
 
 // 0x5C7A00 — C_vt62C7CC (main view) hit list: the C_view hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
-struct G7A00Obj { int f0; int id_4; };
+struct G7AB0Type { char pad0[0x10]; short id_10; };
+struct G7AB0Obj {
+    int f0;
+    int id_4;               // +0x04
+    G7AB0Type* type_8;      // +0x08
+    char padc[0x38 - 0xc];
+    float x_38;             // +0x38
+    float y_3c;             // +0x3c
+};
 MATCH_FUNC(0x5C7A00)
 int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level,
                                   int need_id)
 {
     int n = Hits_5D9B00(x, y, lo, hi, slop, max_level, need_id);
     if (n < 64) {
-        G7A00Obj* o = FindNear_5C7AB0(x, y);
+        G7AB0Obj* o = FindNear_5C7AB0(x, y);
         if (o) {
             g_771f08[n].id = o->id_4;
             g_771f08[n].level = 4;
@@ -1238,14 +1193,6 @@ int C_vt62C7CC::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, in
 // WIP: only diff is the tile address in the inner loop: original
 // `mov eax,[rowp]; mov eax,[eax]; add eax,edx; mov cl,[eax+0xd]`, ours copies
 // the offset first (`mov eax,edx; mov ebp,[ecx]; mov cl,[eax+ebp+0xd]; add eax,ebp`).
-struct G7AB0Type { char pad0[0x10]; short id_10; };
-struct G7AB0Obj {
-    char pad0[8];
-    G7AB0Type* type_8;      // +0x08
-    char padc[0x38 - 0xc];
-    float x_38;             // +0x38
-    float y_3c;             // +0x3c
-};
 struct G7AB0Tile {          // 28 bytes
     char pad0[5];
     unsigned char terrain_5;   // +0x05
@@ -1255,39 +1202,23 @@ struct G7AB0Tile {          // 28 bytes
     G7AB0Obj** objs_14;        // +0x14
     char pad18[0x1c - 0x18];
 };
-struct G7AB0Map {
-    char pad0[8];
-    int width_8;            // +0x08
-    int height_c;           // +0x0c
-    char pad10[0x8e8c - 0x10];
-    G7AB0Tile** rows_8e8c;  // +0x8e8c
-};
-struct G7AB0Pick { float x; float y; short sx; short sy; void* obj; int f10; };
-class C_vt62C7CC_7AB0 {
-public:
-    char pad0[0x110];
-    G7AB0Map* map_110;      // +0x110
-    char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, G7AB0Pick* out,
-                     void* sel, int any);
-    G7AB0Obj* FindNear_5C7AB0(int x, int y);
-};
 
 // height/rows re-read map_110 and the type id is re-read per compare (no
 // cached `map`/`id` uses there): register weights then match (Scripts/permute.py).
 MATCH_FUNC(0x5C7AB0)
-G7AB0Obj* C_vt62C7CC_7AB0::FindNear_5C7AB0(int x, int y)
+G7AB0Obj* C_vt62C7CC::FindNear_5C7AB0(int x, int y)
 {
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    G7AB0Pick pick;
+    G62C7CCPick pick;
     if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 0) != 0x33)
         return 0;
     int tx = (int)pick.x;
     int ty = (int)pick.y;
     if (tx < 0)
         return 0;
-    G7AB0Map* map = map_110;
+    G62C7CCMap* map = map_110;
     int w = map->width_8;
     if (tx >= w || ty < 0)
         return 0;
@@ -1422,12 +1353,6 @@ struct G7E60World {
     unsigned long scroll_div_8d4;     // +0x8d4
     float scroll_max_8d8;   // +0x8d8
 };
-struct G7E60View {
-    char pad0[0x168];
-    float x_168;            // +0x168
-    float y_16c;            // +0x16c
-    void SetView_4ACA30(float x, float y, int a3);
-};
 struct G7E60Wnd {
     int f0;
     void* hwnd_4;           // +0x4
@@ -1443,39 +1368,13 @@ extern G7E60Game* g_G7E60_6645C4;
 extern int g_G7E60_7715D8;   // 0x7715D8 edge-scroll active
 extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 
-class C_vt62C7CC_7E60 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void Redraw_20(int a);
-    char pad4[0x20 - 4];
-    G7E60Wnd* wnd_20;       // +0x20
-    char pad24[0x78 - 0x24];
-    int active_78;          // +0x78
-    char pad7c[0x10c - 0x7c];
-    G7E60View* view_10c;    // +0x10c
-    char pad110[0x8b0 - 0x110];
-    C_vt62C7CC_7E60* child_8b0; // +0x8b0
-    char pad8b4[0x8c4 - 0x8b4];
-    unsigned long last_8c4; // +0x8c4
-    int scrolling_8c8;      // +0x8c8
-    bool Key_5C84A0(int group, int idx, unsigned char* keys);
-    int KeyScroll_5C7E60();
-    int Scroll_5C81F0(int dir);
-};
 
 // 0x5C7E60 — keyboard/edge scroll of the main view. `elapsed` is read twice
 // (in f and in t's quotient): with one use VC6 sinks `now - last` into the
 // else arm; two uses keep it before the branch as in the original.
 // Edge-scroll direction 3 really sets dy = -1 (jump table: cases 2 and 3 share).
 MATCH_FUNC(0x5C7E60)
-int C_vt62C7CC_7E60::KeyScroll_5C7E60()
+int C_vt62C7CC::KeyScroll_5C7E60()
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -1487,7 +1386,7 @@ int C_vt62C7CC_7E60::KeyScroll_5C7E60()
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
-    if (GetForegroundWindow() != wnd_20->hwnd_4 || !active_78)
+    if (GetForegroundWindow() != ((G7E60Wnd*)area_20)->hwnd_4 || !active_78)
         goto fail;
     {
         unsigned char keys[256];
@@ -1496,7 +1395,7 @@ int C_vt62C7CC_7E60::KeyScroll_5C7E60()
         short dy = 0;
         int result = 0;
         G7E60World* world = g_G7E60_6645C4->world_24;
-        if (view_10c) {
+        if (world_10c) {
             if (Key_5C84A0(2, 0, keys))
                 dx = -1;
             else if (Key_5C84A0(2, 1, keys))
@@ -1546,13 +1445,13 @@ int C_vt62C7CC_7E60::KeyScroll_5C7E60()
                     if (step2 > world->scroll_max_8d8)
                         step2 = world->scroll_max_8d8;
                     if (dx == -1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 - step, view_10c->y_16c - step, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 - step, world_10c->y_16c - step, 0);
                     else if (dx == 1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 + step, view_10c->y_16c + step, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 + step, world_10c->y_16c + step, 0);
                     if (dy == -1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 + step2, view_10c->y_16c - step2, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 + step2, world_10c->y_16c - step2, 0);
                     else if (dy == 1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 - step2, view_10c->y_16c + step2, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 - step2, world_10c->y_16c + step2, 0);
                     last_8c4 = now;
                     result = 1;
                 }
@@ -1561,9 +1460,9 @@ int C_vt62C7CC_7E60::KeyScroll_5C7E60()
         if (dx == 0 && dy == 0)
             scrolling_8c8 = 0;
         if (result) {
-            Redraw_20(1);
+            SetRedraw(1);
             if (child_8b0)
-                child_8b0->Redraw_20(1);
+                child_8b0->SetRedraw(1);
         }
         return result;
     }
@@ -1577,7 +1476,7 @@ fail:
 // -y, +y), same timing/step rules as the key scroll 0x5C7E60.
 // Same two-use `elapsed` shape as 0x5C7E60.
 MATCH_FUNC(0x5C81F0)
-int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
+int C_vt62C7CC::Scroll_5C81F0(int dir)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -1589,14 +1488,14 @@ int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
-    if (GetForegroundWindow() != wnd_20->hwnd_4 || !active_78)
+    if (GetForegroundWindow() != ((G7E60Wnd*)area_20)->hwnd_4 || !active_78)
         goto fail;
     {
         G7E60World* world = g_G7E60_6645C4->world_24;
         int result = 0;
         short dx = 0;
         short dy = 0;
-        if (view_10c) {
+        if (world_10c) {
             switch (dir) {
             case 0:
                 dx = -1;
@@ -1630,13 +1529,13 @@ int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
                     if (step2 > world->scroll_max_8d8)
                         step2 = world->scroll_max_8d8;
                     if (dx == -1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 - step, view_10c->y_16c - step, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 - step, world_10c->y_16c - step, 0);
                     else if (dx == 1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 + step, view_10c->y_16c + step, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 + step, world_10c->y_16c + step, 0);
                     if (dy == -1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 + step2, view_10c->y_16c - step2, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 + step2, world_10c->y_16c - step2, 0);
                     else if (dy == 1)
-                        view_10c->SetView_4ACA30(view_10c->x_168 - step2, view_10c->y_16c + step2, 0);
+                        world_10c->SetView_4ACA30(world_10c->x_168 - step2, world_10c->y_16c + step2, 0);
                     last_8c4 = now;
                     result = 1;
                 }
@@ -1645,9 +1544,9 @@ int C_vt62C7CC_7E60::Scroll_5C81F0(int dir)
         if (dx == 0 && dy == 0)
             scrolling_8c8 = 0;
         if (result) {
-            Redraw_20(1);
+            SetRedraw(1);
             if (child_8b0)
-                child_8b0->Redraw_20(1);
+                child_8b0->SetRedraw(1);
         }
         return result;
     }

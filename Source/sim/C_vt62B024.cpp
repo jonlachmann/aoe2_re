@@ -7,39 +7,20 @@
 #include <math.h>
 
 
-// Inlined-constructor shape: returns this.
-class S595DF0 {
-public:
-    int vtbl_0;
-    S595DF0* owner_4;
-    int field_8;
-    short field_c;
-    short field_e;
-    float field_10;
-    S595DF0* Init_595DF0(S595DF0* owner);
-    void Dtor_595E20();
-    void Update_595FC0();
-    void Save_595E70(int fd);
-    S595DF0* Load_595C20(int fd, S595DF0* owner);
-};
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td595e20 {
-public:
-    void Other_595e20();
-};
 MATCH_FUNC(0x595DD0)
 C_vt62B024* C_vt62B024::D_595DD0(int flags)
 {
-    ((Td595e20*)this)->Other_595e20();
+    Dtor_595E20();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x595DF0)
-S595DF0* S595DF0::Init_595DF0(S595DF0* owner)
+C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
 {
     owner_4 = owner;
     vtbl_0 = 0x62b024;
@@ -55,7 +36,7 @@ S595DF0* S595DF0::Init_595DF0(S595DF0* owner)
 // reset the fields.
 struct S595E20Node { char pad_00[0x2c]; int next_2c; };
 MATCH_FUNC(0x595E20)
-void S595DF0::Dtor_595E20()
+void C_vt62B024::Dtor_595E20()
 {
 #ifndef MATCHED_NATIVE
     vtbl_0 = 0x62b024;
@@ -144,7 +125,7 @@ extern void* __cdecl sub_5F8FF0(int n, int size);
 class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
 struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
 WIP_FUNC(0x595C20)
-S595DF0* S595DF0::Load_595C20(int fd, S595DF0* owner)
+C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
 {
 #ifndef MATCHED_NATIVE
     short p1;
@@ -193,7 +174,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
 struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
 MATCH_FUNC(0x595E70)
-void S595DF0::Save_595E70(int fd)
+void C_vt62B024::Save_595E70(int fd)
 {
 #ifndef MATCHED_NATIVE
     sub_4BEBD0(fd, &field_c, 2);
@@ -238,7 +219,7 @@ void S595DF0::Save_595E70(int fd)
 // then duplicates the field_10 = t epilogue per exit (400 bytes); permute.py
 // on that form: nothing.
 WIP_FUNC(0x595FC0)
-void S595DF0::Update_595FC0()
+void C_vt62B024::Update_595FC0()
 {
     float t = (float)((unsigned __int64)((S595FC0World*)owner_4)->time_10) * g_61e158;
     S595FC0Rec* r = (S595FC0Rec*)field_8;

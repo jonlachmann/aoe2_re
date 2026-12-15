@@ -123,24 +123,23 @@ public:
     virtual void vslot_51();
     virtual void vslot_52();
     virtual void vslot_53();
-    virtual int M_588830(int a1);        // slot +0xD8
-    virtual int M_588890();              // slot +0xDC
+    virtual int M_588830(int a1);        // slot +0xD8 (body: C_vt62A628::M_588830)
+    virtual int M_588890();              // slot +0xDC (body: C_vt62A628::M_588890)
     int Notify_588560(S62ANote* n, unsigned long t);   // slot 53
-    void M_4174A0(char a1);
 };
 
 // 0x4174A0 — method_001: store the stance byte and the unit's x/y as the
 // +0x16C/+0x170 floats, then on stance 3 with either of the two town
 // coordinates call slot +0x54(1) and reset the snapshot.
 MATCH_FUNC(0x4174A0)
-void C_vt62A628_588330::M_4174A0(char a1)
+void C_vt61D890::M_4174A0(char a1)
 {
-    f169 = a1;
-    VtU588830* u = (VtU588830*)field_04;
-    field_16c = u->x_38;
-    field_170 = u->y_3c;
-    if (a1 == 3 && (field_28 == 0x2bc || field_30 == 0x258)) {
-        vslot_54(1);
+    mode_169 = a1;
+    VtU588830* u = (VtU588830*)unit_04;
+    hx_16c = u->x_38;
+    hy_170 = u->y_3c;
+    if (a1 == 3 && (order_28 == 0x2bc || field_30 == 0x258)) {
+        V_54(1);
         ((C_vt62A628*)this)->M_416D20();
     }
 }
@@ -250,9 +249,9 @@ reset:
 // 0x588830 — slot +0xD8: six-arg vtable query (-1,-1,-1,-1,-1,0); return 6
 // when the found object's +0x0C differs from the unit's owner, else 5.
 MATCH_FUNC(0x588830)
-int C_vt62A628_588330::M_588830(int)
+int C_vt62A628::M_588830(int)
 {
-    int r = vslot_3C(-1, -1, -1, -1, -1, 0);
+    int r = V_3C(-1, -1, -1, -1, -1, 0);
     if (g_6642ec > 1) {
         return 5;
     }
@@ -270,11 +269,11 @@ int C_vt62A628_588330::M_588830(int)
 // 0x588890 — slot +0xDC: slot +0xD8 with 1; only result 6 resets the timer,
 // calls slot +0x54 and clears +0x134 (returning 10), else 9.
 MATCH_FUNC(0x588890)
-int C_vt62A628_588330::M_588890()
+int C_vt62A628::M_588890()
 {
     if (M_588830(1) == 6) {
-        ((C_vt62A628*)this)->M_416D20();
-        vslot_54(1);
+        M_416D20();
+        V_54(1);
         field_134 = 0;
         return 10;
     }

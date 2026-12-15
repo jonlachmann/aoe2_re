@@ -61,6 +61,8 @@ public:
     void M_488120();
     C_vt621518* D_487950(int flags);   // 0x487950 scalar deleting dtor (slot 0)
     void M_487A30();
+    int Init_434970(int a1, int a2, int a3, int a4, int a5);   // base init (C_vt61E328)
+    int Init_487A50(int a1, int a2, int a3, int a4, int a5);
     int Load_4349F0(int fd, int a2);
     int Load_487AA0(int fd, int a2);
     void Save_434B20(int fd);

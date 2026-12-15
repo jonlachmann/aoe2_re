@@ -105,4 +105,5 @@ public:
     T402AF0List* list_34;         // +0x34
     C_vt61C62C* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
     C_vt61C62C* Init_402990(int a1, int a2);
+    C_vt61C62C* Init_4029C0(int a1, int a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)
 };

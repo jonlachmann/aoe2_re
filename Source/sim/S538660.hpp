@@ -37,6 +37,7 @@ public:
     void M_538B50(int a2);
     void M_538F90();              // 0x538F90 per-tick update
     void Free_5387B0();           // 0x5387B0 dtor body
+    void Save_5387F0(int fd);     // 0x5387F0 save
     void Add_539720(char skip, float x, float y);
     int Get_5397A0(char raw, int i, float* x, float* y);
     void M_5397F0(char mode, float a2, float a3, unsigned char a4);   // 0x5397F0 append site node

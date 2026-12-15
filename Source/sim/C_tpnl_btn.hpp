@@ -187,6 +187,8 @@ public:
     void M_4B0E30();
     void M_5A6700(int v);
     void M_5A6720(int count, int total);
+    void Set_5A6780();            // +0x2D4 = 0
+    void Set_5A6790();            // +0x2D4 = 1
     void M_5A67A0();
     void M_5AED50(int a1);        // pnl_btn 0x5AED50
     void M_5A67B0(int frame);

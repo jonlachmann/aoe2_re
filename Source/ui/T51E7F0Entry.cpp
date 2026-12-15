@@ -485,15 +485,8 @@ extern TSpan51F* g_7407c0;            // pair list
 extern int g_7407c4;                  // pair count
 extern int g_7407c8;                  // pair capacity
 extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
-// The recorder entry points are thiscall members that never use `this`
-// (ecx passes through untouched, which shapes the register choice).
-class TSpanRec51F {               // local view kept: owner class unknown (only `this`-free members)
-public:
-    void Span_51F850(char opaque, int* pos, int n);
-    void FlushSpan_51F8B0(int* pos, int n);
-    void AddSpan_51F910(int start, int end);
-    void TrimSpans_51F9B0();
-};
+// The recorder entry points are T51E7F0Entry thiscall members that never use
+// `this` (0x51F3D0 passes its ecx through, which shapes the register choice).
 
 // 0x51F3D0 — build frame index's span cache: decode each SLP row's commands
 // into opaque runs (0x51F850/0x51F8B0) between its outline edges, recording
@@ -542,7 +535,7 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
         pos = edge[y].left;
         unsigned char* p = shp + cmds[y];
         rowbuf[y] = g_7407c4;
-        ((TSpanRec51F*)this)->AddSpan_51F910(-1, -1);
+        AddSpan_51F910(-1, -1);
         char opaque = 1;
         char cont = 1;
         while (pos <= end && cont) {
@@ -554,30 +547,30 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
             case 8:
             case 12:
                 c = b >> 2;
-                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                Span_51F850(opaque, &pos, c);
                 p += c;
                 break;
             case 2:
                 c = (b & 0xf0) << 4 | *p;
-                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                Span_51F850(opaque, &pos, c);
                 p += c + 1;
                 break;
             case 1:
             case 5:
             case 9:
             case 13:
-                ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, b >> 2);
+                FlushSpan_51F8B0(&pos, b >> 2);
                 break;
             case 3:
                 c = (b & 0xf0) << 4 | *p;
                 p++;
-                ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, c);
+                FlushSpan_51F8B0(&pos, c);
                 break;
             case 6:
                 c = b >> 4;
                 if (!c)
                     c = *p++;
-                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                Span_51F850(opaque, &pos, c);
                 p += c;
                 break;
             case 7:
@@ -585,14 +578,14 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
                 c = b >> 4;
                 if (!c)
                     c = *p++;
-                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                Span_51F850(opaque, &pos, c);
                 p++;
                 break;
             case 11:
                 c = b >> 4;
                 if (!c)
                     c = *p++;
-                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                Span_51F850(opaque, &pos, c);
                 break;
             case 14:
                 switch (b) {
@@ -605,15 +598,15 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
                     continue;
                 case 0x4e:
                 case 0x6e:
-                    ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, 1);
+                    FlushSpan_51F8B0(&pos, 1);
                     break;
                 case 0x5e:
                 case 0x7e:
-                    ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, *p++);
+                    FlushSpan_51F8B0(&pos, *p++);
                     break;
                 case 0x8e:
                     c = *p;
-                    ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c * 2 - 1);
+                    Span_51F850(opaque, &pos, c * 2 - 1);
                     p += c + 1;
                     break;
                 default:
@@ -622,7 +615,7 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
                 }
                 break;
             case 15:
-                ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, 0);
+                FlushSpan_51F8B0(&pos, 0);
             default:
                 cont = 0;
                 break;
@@ -630,15 +623,15 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
             opaque = 1;
         }
         if (g_7407b4) {
-            ((TSpanRec51F*)this)->AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
+            AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
             g_7407b4 = 0;
             g_7407b8 = 0;
             g_7407bc = 0;
         }
     }
     rowbuf[rows] = g_7407c4;
-    ((TSpanRec51F*)this)->AddSpan_51F910(-1, -1);
-    ((TSpanRec51F*)this)->TrimSpans_51F9B0();
+    AddSpan_51F910(-1, -1);
+    TrimSpans_51F9B0();
     for (y = 0; y <= rows; y++)
         rowbuf[y] = (int)&g_7407c0[rowbuf[y]];
     rec->spans_10 = g_7407c0;
@@ -653,7 +646,7 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
 // 0x51F850 — advance *pos by n; opaque pixels extend (or open) the run,
 // transparent ones close it (0x51F8B0).
 MATCH_FUNC(0x51F850)
-void TSpanRec51F::Span_51F850(char opaque, int* pos, int n)
+void T51E7F0Entry::Span_51F850(char opaque, int* pos, int n)
 {
     if (opaque) {
         if (!g_7407b4) {
@@ -670,7 +663,7 @@ void TSpanRec51F::Span_51F850(char opaque, int* pos, int n)
 
 // 0x51F8B0 — close an open run into the pair list, then advance *pos by n.
 MATCH_FUNC(0x51F8B0)
-void TSpanRec51F::FlushSpan_51F8B0(int* pos, int n)
+void T51E7F0Entry::FlushSpan_51F8B0(int* pos, int n)
 {
     if (g_7407b4) {
         AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
@@ -686,7 +679,7 @@ void TSpanRec51F::FlushSpan_51F8B0(int* pos, int n)
 // 0x51F910 — append {start, end}, doubling the list when full.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x51F910)
-void TSpanRec51F::AddSpan_51F910(int start, int end)
+void T51E7F0Entry::AddSpan_51F910(int start, int end)
 {
     if (g_7407c4 >= g_7407c8) {
         int cap = g_7407c8 * 2;
@@ -703,7 +696,7 @@ void TSpanRec51F::AddSpan_51F910(int start, int end)
 
 // 0x51F9B0 — shrink the pair list to its count.
 MATCH_FUNC(0x51F9B0)
-void TSpanRec51F::TrimSpans_51F9B0()
+void T51E7F0Entry::TrimSpans_51F9B0()
 {
     if (g_7407c4 < g_7407c8) {
         TSpan51F* p = (TSpan51F*)sub_5F8F60(g_7407c4 * 8);

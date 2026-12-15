@@ -686,11 +686,9 @@ void C_vt622060::M_4A2F30(int a1)
 }
 
 // 0x4A2F40 — two flag bytes at +0xF6/+0xF7: reset the +0x480 subobject on
-// the first flag, then drive vtable slot 0xFC from the second.
-class T4A2D50 {
-public:
-    void Other_4A2D50(int a1);
-};
+// the first flag, then drive vtable slot 0xFC from the second. S4A2F40 is a
+// call-only view for the one-argument +0xFC slot (local view kept: the
+// header's slot_63 takes no argument).
 class S4A2F40 {
 public:
     virtual void Vt_00();
@@ -757,27 +755,21 @@ public:
     virtual void Vt_61();
     virtual void Vt_62();
     virtual void Dispatch_fc(int a1);
-    char pad_04[0xf6 - 0x04];
-    unsigned char field_f6;       // +0xF6
-    unsigned char field_f7;       // +0xF7
-    char pad_f8[0x480 - 0xf8];
-    int field_480;                // +0x480 subobject
-    void M_4A2F40();
 };
 
 MATCH_FUNC(0x4A2F40)
-void S4A2F40::M_4A2F40()
+void C_vt622060::Draw_4A2F40()
 {
     if (field_f7)
     {
         if (field_480)
-            ((T4A2D50*)this)->Other_4A2D50(1);
+            SetupShadowArea_4A2D50(1);
         field_f7 = 0;
     }
     if (field_f6)
-        Dispatch_fc(1);
+        ((S4A2F40*)this)->Dispatch_fc(1);
     else
-        Dispatch_fc(0);
+        ((S4A2F40*)this)->Dispatch_fc(0);
 }
 
 // The parent panel: only its +0x18/+0x1C extent is read.
@@ -1323,7 +1315,8 @@ int S4AGetBulk::Get_4A3D30()
 
 // 0x4A55F0 — eight-argument virtual dispatch at slot 0x13C: reject a zero
 // result, otherwise push the +0x40 subobject's first dword and one into
-// a2's 0x4BA530 method and report success.
+// a2's 0x4BA530 method and report success. S4A55F0: call-only view for slot
+// +0x13C (local view kept: C_vt622060 declares slots up to +0x134 only).
 class S4A55F0 {
 public:
     virtual void Vt_00();
@@ -1407,7 +1400,6 @@ public:
     virtual void Vt_78();
     virtual int Dispatch_13c(int a1, int a2, int a3, int a4, int a5,
                             int a6, int a7, int a8);
-    int M_4A55F0(int a1, void* a2, void* a3);
 };
 
 class T4BA530_4A55F0 {
@@ -1416,10 +1408,10 @@ public:
 };
 
 MATCH_FUNC(0x4A55F0)
-int S4A55F0::M_4A55F0(int a1, void* a2, void* a3)
+int C_vt622060::M_4A55F0(int a1, void* a2, void* a3)
 {
     int sub = *(int*)((char*)a2 + 0x40);
-    if (Dispatch_13c(sub, a1, (int)a2, 0, 0, 0, (int)a3, 0) == 0)
+    if (((S4A55F0*)this)->Dispatch_13c(sub, a1, (int)a2, 0, 0, 0, (int)a3, 0) == 0)
         return 0;
     ((T4BA530_4A55F0*)a2)->Other_4BA530(*(int*)a1, 1);
     return 1;
@@ -1585,14 +1577,8 @@ int C_vt622060::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
     return Forward_4A1BE0((C_vt621F6C*)a1, a2, a3, a4);
 }
 
-class S4ASetImmBulk {
-public:
-    void Set_4A64F0();
-    void Set_4A8310();
-};
-
 MATCH_FUNC(0x4A64F0)
-void S4ASetImmBulk::Set_4A64F0()
+void C_vt622060::Set_4A64F0()
 {
     *(int*)((char*)this + 0x494) = 0x0;
 }
@@ -1610,18 +1596,13 @@ void S4ASetBulk::SetInt_4A6510(int v)
 }
 
 // 0x4A6520 — append one triple into the three +0x498/+0x5B0/+0x6C8 tables.
-class Sc4A6520 {
-public:
-    char pad_00[0x494];
-    int field_494;                // +0x494 next index, cap 0x46
-    void M_4A6520(int a1, int a2, int a3);
-};
 MATCH_FUNC(0x4A6520)
-void Sc4A6520::M_4A6520(int a1, int a2, int a3)
+void C_vt622060::M_4A6520(C_vt621F6C* child, int a2, int a3)
 {
+    int& field_494 = *(int*)((char*)this + 0x494);   // next index, cap 0x46
     if (field_494 == 0x46)
         return;
-    *(int*)((char*)this + field_494 * 4 + 0x498) = a1;
+    *(C_vt621F6C**)((char*)this + field_494 * 4 + 0x498) = child;
     *(int*)((char*)this + field_494 * 4 + 0x5b0) = a2;
     *(int*)((char*)this + field_494 * 4 + 0x6c8) = a3;
     field_494++;
@@ -1743,15 +1724,8 @@ void C_vt622060::M_4A66A0(S4BBA00* a1)
 }
 
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
-class Sc4A66F0 {
-public:
-    char pad_00[0x330];
-    int field_330;                // +0x330
-    int field_334;                // +0x334
-    void M_4A66F0(S4BBA00* a1);
-};
 MATCH_FUNC(0x4A66F0)
-void Sc4A66F0::M_4A66F0(S4BBA00* a1)
+void C_vt622060::M_4A66F0(S4BBA00* a1)
 {
     if (!a1)
         return;

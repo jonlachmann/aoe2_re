@@ -42,11 +42,24 @@ struct C_vt621A28_Sprite {
     unsigned char flags_70;       // +0x70
 };
 
+// Master (type) record at +0x08: moving (+0xC8) / standing (+0xCC) sprites.
+struct C_vt621A28_Master {
+    char pad_00[0xc8];
+    void* sprite_c8;              // +0xC8
+    void* sprite_cc;              // +0xCC
+};
+
 class C_vt621A28;
+// Mover at +0x110 (0x18 bytes, ctor 0x4A68A0, step 0x4A68C0; bodies in
+// ui/S4A68A0.cpp). vel.z (+0x08) is the speed the step keeps.
 class C_vt621A28_Mover {
 public:
     C_vt621A28_Vec3 vel;  // +0x00
-    void Step_4A68C0(C_vt621A28* owner, float dt);
+    int field_c;          // +0x0C
+    int field_10;         // +0x10
+    float field_14;       // +0x14 speed factor (slot +0x294 argument)
+    C_vt621A28_Mover* Init_4A68A0();
+    int Step_4A68C0(C_vt621A28* owner, float dt);
 };
 
 class C_vt621A28 {
@@ -54,7 +67,8 @@ public:
     virtual void V_000();
     // slot +0x284: virtual void Notify_284(void* p) — declared via helper.
 
-    int pad_04[2];
+    int id_04;                      // +0x04
+    C_vt621A28_Master* master_08;   // +0x08
     C_vt621A28_Outer* outer_0c;     // +0x0C
     C_vt621A28_Sprite* sprite_10;   // +0x10
     char pad_14[0xa4 - 0x14];
@@ -88,5 +102,7 @@ public:
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);
     unsigned char Update_48D490();
     void Reset_492210();
+    void Change_48E8F0(C_vt621A28_Master* m);   // slot: master-type change
+    void Base_52A8B0(C_vt621A28_Master* m);     // base master-type change
     C_vt621A28* D_48C090(int flags);   // 0x48C090 scalar deleting dtor
 };

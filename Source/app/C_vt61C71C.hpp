@@ -25,10 +25,10 @@ public:
     virtual void Vt_4();
     virtual void Vt_5();
     virtual void Vt_6();
-    virtual void Vt_7();          // slot +0x1C (0x402EC0)
+    virtual void M_402EC0(char a1);   // slot +0x1C (0x402EC0)
     virtual void Vt_8();
     virtual void Vt_9();
-    virtual void Vt_10();
+    virtual char Update_403250();     // slot +0x28 (0x403250)
     virtual void Vt_11();
     virtual void Vt_12();
     virtual void Vt_13();
@@ -39,8 +39,8 @@ public:
     virtual void Vt_18();
     virtual void Vt_19();
     virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
+    virtual void Hook_409AD0(int a1);       // slot +0x54 (0x409AD0)
+    virtual void M_409B50(U61C524* t);      // slot +0x58 (0x409B50)
     virtual void SetState_402F50(unsigned char st);   // slot +0x5C
 
     C_vt61C71C* D_402DF0(int flags);   // 0x402DF0 scalar deleting dtor (slot 0)
@@ -54,13 +54,17 @@ public:
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
     U61C524* target_10;           // +0x10
-    char pad_14[0x20 - 0x14];
+    char pad_14[4];
+    int target_id_18;             // +0x18 target id
+    int field_1c;                 // +0x1C second object id (slot +0x58 clears it)
     float field_20;               // +0x20
     float field_24;               // +0x24
     float field_28;               // +0x28
     float field_2c;               // +0x2C
     D61C71C* field_30;            // +0x30
     C_vt61CAB4* list_34;          // +0x34
-    char pad_38[0x40 - 0x38];
+    char pad_38[4];
+    unsigned char field_3c;       // +0x3C quiet flag (no 0x1F9/0x1FA notify)
+    char pad_3d[3];
     int field_40;                 // +0x40
 };

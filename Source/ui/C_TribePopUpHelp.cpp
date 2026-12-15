@@ -118,15 +118,10 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 // the full size when too small) with fonts 10/0x11/0x12/0x13.
 #ifndef MATCHED_NATIVE
 #include "gfx/S45SetBulk.hpp"
-class C_TribePopUpHelp_45A670 : public C_TribePopUpHelp {   // local view: no new members in the shared header
-public:
-    int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
-                     int a10, int a11, int a12, int a13, int a14);
-};
 MATCH_FUNC(0x45A670)
-int C_TribePopUpHelp_45A670::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7,
-                                          int a8, int a9, int a10, int a11, int a12, int a13,
-                                          int a14)
+int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7,
+                                    int a8, int a9, int a10, int a11, int a12, int a13,
+                                    int a14)
 {
     int fonts[4];
     ((C_vt621F6C*)this)->M_4A0460(a1, a2, a3, a4, w, h, 0);
@@ -182,7 +177,7 @@ struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
     int tmExternalLeading;
     int rest[9];
 };
-class T45A820Pop : public C_TribePopUpHelp_45A670 {   // ctor 0x45A510
+class T45A820Pop : public C_TribePopUpHelp {   // ctor 0x45A510
 public:
     T45A820Pop();
 };
@@ -191,7 +186,7 @@ WIP_FUNC(0x45A820)
 int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font,
                                     int a8, int a9, int a10, int a11, int a12, int a13)
 {
-    C_TribePopUpHelp_45A670** o = (C_TribePopUpHelp_45A670**)out;
+    C_TribePopUpHelp** o = (C_TribePopUpHelp**)out;
     char buf[12];
     T45A820Metrics tm;
     *o = new T45A820Pop;
@@ -428,21 +423,6 @@ void C_TribePopUpHelp::SetStyle_45AF70(int style)
     }
 }
 
-class TPopBorder_45B330 {         // local view: panel base fields + the popup's border state
-public:
-    char pad_00[0xc];
-    int field_0c;                 // +0x0C x
-    int field_10;                 // +0x10 y
-    int field_14;                 // +0x14 width
-    int field_18;                 // +0x18 height
-    char pad_1c[4];
-    TField20Obj* field_20;        // +0x20 draw area
-    char pad_24[0x18c - 0x24];
-    int style_18c;                // +0x18C
-    unsigned char col_190[6];     // +0x190
-    unsigned char col_196;        // +0x196 frame colour
-    void DrawBorder_45B330();
-};
 
 // 0x45AFE0 — TribePopUpHelp::draw (slot +0x30): the panel base draw, then
 // for each hot spot holding a tree item: its "technode" frame (state and
@@ -596,7 +576,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
         }
         field_20->ReleaseDC_45FEA0("TribePopUpHelp::draw_node");
     }
-    ((TPopBorder_45B330*)this)->DrawBorder_45B330();
+    ((C_TribePopUpHelp*)this)->DrawBorder_45B330();
 }
 #endif
 
@@ -605,7 +585,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
 // two-colour, 3/6 four-colour, 4/7 six-colour bevels from +0x190..+0x195.
 // Unlock runs even when Lock fails.
 MATCH_FUNC(0x45B330)
-void TPopBorder_45B330::DrawBorder_45B330()
+void C_TribePopUpHelp::DrawBorder_45B330()
 {
     if (style_18c == 0)
         return;
@@ -614,7 +594,7 @@ void TPopBorder_45B330::DrawBorder_45B330()
         switch (style_18c)
         {
         case 1:
-            field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_196);
+            field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_196);
             field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 2:

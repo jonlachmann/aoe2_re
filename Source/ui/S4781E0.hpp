@@ -102,5 +102,6 @@ public:
     void Set_479760(float v, unsigned char attr);
     void Update_479350(S4781E0* src);
     void Save_479A30(int fd);
+    void SaveAll_479B10(int fd);   // full type-10 record save (loader 0x4781E0 order)
     S4781E0* D_477DD0(int flags);
 };

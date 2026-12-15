@@ -80,6 +80,7 @@ public:
     void M_4AF4B0(int a1, int a2, int a3);
     void M_4AF510(int a1, char* text2);
     void M_4AF720(int a1, int id);
+    void M_4BBA80(int c0, int c1);   // 0x4BBA80 set the text colour pair (pnl_txt)
 
     char pad_04[0x6c - 0x04];
     int f_6c;                     // +0x6C active
@@ -150,6 +151,14 @@ public:
     virtual void Vt_50(); virtual void Vt_51(); virtual void Vt_52();
     virtual void Vt_53();
     virtual void Vt_54(T6251Ctl** list, int n);   // +0xD8 set tab order (panel base 0x4A1FF0)
+    virtual void Vt_55(); virtual void Vt_56(); virtual void Vt_57(); virtual void Vt_58();
+    virtual void Vt_59(); virtual void Vt_60(); virtual void Vt_61(); virtual void Vt_62();
+    virtual void Vt_63(); virtual void Vt_64(); virtual void Vt_65(); virtual void Vt_66();
+    virtual int Vt_67(void* parent, void* out, int x, int y, int w, int h, int a7,
+                      int a8);                  // +0x10C create picture button (panel_ez 0x4A4010)
+    virtual void Vt_68(); virtual void Vt_69(); virtual void Vt_70(); virtual void Vt_71();
+    virtual int Vt_72(void* parent, void* out, int text, int x, int y, int w, int h,
+                      int a8, int a9, int a10, int a11);   // +0x120 create text (0x4A4570)
     char pad_04[0x20 - 0x04];
     void* field_20;               // +0x20 render area
     char pad_24[0x78 - 0x24];
@@ -182,18 +191,29 @@ public:
     class C_cluster_4B8B20* slider_900; // +0x900 music volume (0x4EEC90)
     class C_cluster_4B8B20* slider_904; // +0x904 sound volume
     class C_cluster_4B8B20* slider_908; // +0x908 scroll speed
-    char pad_90c[0x934 - 0x90c];
+    T6251Ctl* field_90c;          // +0x90C .. +0x92C labels (0x4ED360 recolours them)
+    T6251Ctl* field_910;
+    T6251Ctl* field_914;
+    T6251Ctl* field_918;
+    T6251Ctl* field_91c;
+    T6251Ctl* field_920;
+    T6251Ctl* field_924;
+    T6251Ctl* field_928;
+    T6251Ctl* field_92c;
+    T6251Ctl* field_930;          // +0x930 caption of +0x934
     T6251Ctl* field_934;          // +0x934
-    char pad_938[0x958 - 0x938];
+    T6251Ctl* field_938[4];       // +0x938 optional, paired with +0x948
+    T6251Ctl* field_948[4];       // +0x948
     T6251Ctl* field_958[6];       // +0x958 mode 7 option controls
-    char pad_970[0x974 - 0x970];
+    T6251Ctl* field_970;          // +0x970 caption of +0x974
     T6251Ctl* field_974;          // +0x974
-    char pad_978[0x97c - 0x978];
+    T6251Ctl* field_978;          // +0x978
     T6251Ctl* field_97c;          // +0x97C
     T6251Ctl* field_980;          // +0x980
     char pad_984[0x988 - 0x984];
     class C_pnl_lst* list_988;    // +0x988 (mode 7 list)
-    char pad_98c[0x994 - 0x98c];
+    T6251Ctl* field_98c;          // +0x98C
+    T6251Ctl* field_990;          // +0x990
     T6251Ctl* field_994;          // +0x994
     T6251Ctl* field_998;          // +0x998
     T6251Ctl* field_99c;          // +0x99C
@@ -235,6 +255,8 @@ public:
 
     // menu-local
     void M_4ECE90();
+    void M_4ECF00();              // 0x4ECF00 +0x934/+0x930 pair
+    void M_4ECF80();              // 0x4ECF80 +0x974/+0x970 pair
     void M_4ED310(int a1);
     void M_4ED360(int a1);
     void M_4ED630(int a1);
@@ -245,7 +267,7 @@ public:
     int M_4EEC90();               // 0x4EEC90 mode 7 (options) sub-panel
     int M_4EEFC0();
     void M_4EF0D0();              // 0x4EF0D0 (called when the PlayerName dialog closes)
-    void M_4EF220();
+    int Setup_4EF220();           // 0x4EF220 enable the mode-0 buttons, tab order
     int M_4EF780();               // 0x4EF780 multiplayer sub-panel
     void M_4F1010();              // 0x4F1010 host on the selected service
     int M_4EFB00();

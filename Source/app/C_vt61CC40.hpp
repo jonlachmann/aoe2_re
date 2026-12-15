@@ -14,7 +14,8 @@ struct CC40HitList;
 class C_vt61CC40 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void M_406670(bool a1);                                    // +0x1C (slot 7)
     virtual void v08(); virtual void v09();
     virtual char Update_406B70();                                      // +0x28 (slot 10)
     virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
@@ -48,4 +49,5 @@ public:
     CC40HitList* hits_5c;         // +0x5C objects already hit
     C_vt61CC40* D_406530(int flags);   // 0x406530 scalar deleting dtor (slot 0)
     void M_407300(void* a1);
+    void GetAim_4066B0(float* x, float* y, float* z);   // 0x4066B0 aim point (stored point + scatter)
 };

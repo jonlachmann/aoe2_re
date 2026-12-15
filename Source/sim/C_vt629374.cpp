@@ -98,7 +98,6 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
 // targets and goal; 11 / 4 queue a 0x44 move to the goal point (0x4073F0) /
 // to the target (0x407460, goal = target position) on the +0x34 list (state
 // 0xD when it cannot be built); 1 and 13 set the master's task.
-class T54C850List { public: void Clear_4058C0(); void M_405F00(void* a); };
 class T54C850Map { public: struct T54C850Unit* M_49A920(int a1, float x, float y, int a4, int a5, struct T54C850Unit* u); };
 class T54C850Player { public: char pad_00[0x78]; T54C850Map* map_78; };
 class T54C850Master { public: char pad_00[0x18]; int task_18; };
@@ -129,47 +128,22 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-class C_vt629374_54C850 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20();
-    virtual void SetTarget_54(T54C850Unit* t);                // +0x54
-    virtual void SetTarget2_58(T54C850Unit* t);               // +0x58
-    virtual void SetState_5C(unsigned char s);                // +0x5C
-    short code_04;
-    short pad_06;
-    T54C850Unit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T54C850Unit* target_10;       // +0x10
-    char pad_14[0x20 - 0x14];
-    float x_20;                   // +0x20
-    float y_24;                   // +0x24
-    float z_28;                   // +0x28
-    char pad_2c[0x34 - 0x2c];
-    T54C850List* actions_34;      // +0x34
-    void SetState_54C850(unsigned char s);
-};
 MATCH_FUNC(0x54C850)
-void C_vt629374_54C850::SetState_54C850(unsigned char s)
+void C_vt629374::SetState_54C850(unsigned char s)
 {
     actions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:
-        SetTarget_54(unit_08->owner_0c->map_78->M_49A920(0x6d, unit_08->x_38, unit_08->y_3c, 1, 2, unit_08));
+        SetTarget_54((TActUnit*)((T54C850Unit*)unit_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)unit_08)->x_38, ((T54C850Unit*)unit_08)->y_3c, 1, 2, ((T54C850Unit*)unit_08)));
         if (target_10) {
-            SetState_5C(4);
+            SetCode_5C(4);
             return;
         }
-        SetState_5C(2);
+        SetCode_5C(2);
         return;
     case 2:
-        unit_08->SetTask_40(unit_08->master_08->task_18);
+        ((T54C850Unit*)unit_08)->SetTask_40(((T54C850Unit*)unit_08)->master_08->task_18);
         SetTarget_54(0);
         SetTarget2_58(0);
         x_20 = -1.0f;
@@ -177,9 +151,9 @@ void C_vt629374_54C850::SetState_54C850(unsigned char s)
         z_28 = -1.0f;
         return;
     case 11: {
-        T54C850Move3* a = new T54C850Move3(unit_08, x_20, y_24, z_28, 0, 0);
+        T54C850Move3* a = new T54C850Move3(((T54C850Unit*)unit_08), x_20, y_24, z_28, 0, 0);
         if (!a) {
-            SetState_5C(0xd);
+            SetCode_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
@@ -192,9 +166,9 @@ void C_vt629374_54C850::SetState_54C850(unsigned char s)
             y_24 = target_10->y_3c;
             z_28 = target_10->z_40;
         }
-        T54C850Move* a = new T54C850Move(unit_08, target_10, 0, 0);
+        T54C850Move* a = new T54C850Move(((T54C850Unit*)unit_08), (T54C850Unit*)target_10, 0, 0);
         if (!a) {
-            SetState_5C(0xd);
+            SetCode_5C(0xd);
             return;
         }
         actions_34->M_405F00(a);
@@ -203,7 +177,7 @@ void C_vt629374_54C850::SetState_54C850(unsigned char s)
     }
     case 1:
     case 13:
-        unit_08->SetTask_40(unit_08->master_08->task_18);
+        ((T54C850Unit*)unit_08)->SetTask_40(((T54C850Unit*)unit_08)->master_08->task_18);
         return;
     }
 }

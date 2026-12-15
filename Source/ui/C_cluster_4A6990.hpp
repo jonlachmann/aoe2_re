@@ -1,4 +1,5 @@
-// C_cluster_4A6990 - path object views (S4A69F0: +0x04 list, +0x10/+0x14; held at +0x108 by app/C_vt61CE24.cpp callers).
+// C_cluster_4A6990 - path object (S4A69F0 is a narrower view of the same object:
+// +0x04 list, +0x10/+0x14; held at +0x108 by app/C_vt61CE24.cpp callers).
 #pragma once
 
 class S4A69F0 {
@@ -13,14 +14,38 @@ public:
     int M_4A6A10();
 };
 
+// The path-follow state object (reset 0x4A6990, save/load 0x4A6BF0/0x4A6C90):
+// a chain of these hangs off +0x04 (each node is itself a path object).
+class S4A6Child;   // ui/C_cluster_4A6990.cpp: world path entry (+0x08 id, +0x28 refs)
 class C_cluster_4A6990 {
 public:
     char pad_0[0x4];
-    char* list_4;   // +0x4
-    char pad_8[0x14];
-    int field_1c;   // +0x1C
-    char pad_20[0xc];
-    int field_2c;   // +0x2C
-    int M_4A6B70();
+    union {
+        char* list_4;                     // +0x04 next node (raw walk in 0x4A6A90)
+        C_cluster_4A6990* field_04;       // +0x04 next node
+    };
+    int field_08;                         // +0x08
+    int field_0c;                         // +0x0C
+    S4A6Child* field_10;                  // +0x10 current path entry
+    int field_14;                         // +0x14 entry id (-1 none)
+    int field_18;                         // +0x18 step index
+    int field_1c;                         // +0x1C state
+    int field_20;                         // +0x20
+    int field_24;                         // +0x24
+    int field_28;                         // +0x28
+    int field_2c;                         // +0x2C
+    int field_30;                         // +0x30 category mask (0x6221BC bits)
+
+    void M_4A6990();                      // reset
+    C_cluster_4A6990* M_4A6A30();         // last node of the +0x04 chain
+    int M_4A6A50();
     int M_4A6A90(int v);
+    void M_4A6AC0(S4A6Child* obj, int a2, int a3);
+    void M_4A6B10(S4A6Child* obj);
+    void M_4A6B50(int a, int b);          // store +0x04/+0x08
+    int M_4A6B70();
+    void M_4A6B90(int a, int b);
+    void Save_4A6BF0(int fd);
+    void Load_4A6C90(int fd);
+    void M_4A6DD0();                      // release the current entry
 };

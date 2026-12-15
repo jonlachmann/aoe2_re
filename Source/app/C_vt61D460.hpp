@@ -68,5 +68,6 @@ public:
     int M_40D2D0(int p);
     int M_40CBD0(int a1);
     void Add_40CD50(int p, int kind, int d);
+    int Set_40CFB0(int index, unsigned char value);   // 0x40CFB0 +0x144[index] for a valid player
     C_vt61D460* D_40CAD0(int flags);   // 0x40CAD0 scalar deleting dtor (slot 0)
 };

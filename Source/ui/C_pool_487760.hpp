@@ -13,6 +13,7 @@ public:
     T487760Block() { data = 0; next = 0; }
     bool Init_4876F0(int size, int count);
     void Append_487710(T487760Block* node);
+    T487760Block* D_487880(int flags);   // free data, delete the chain, free this when flags & 1
 };
 class C_pool_487760 {
 public:

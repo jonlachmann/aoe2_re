@@ -160,20 +160,16 @@ C_vt628368_53F590::~C_vt628368_53F590()
 #ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class C_vt628368_53F5E0 : public C_vt628368_53F310 {
-public:
-    void Save_53F5E0(int file);
-};
 MATCH_FUNC(0x53F5E0)
-void C_vt628368_53F5E0::Save_53F5E0(int file)
+void C_vt628368::Save_53F5E0(int file)
 {
     ((Ta4098D0*)this)->Other_4098D0(file);
-    sub_4BEBD0(file, &b40, 1);
-    sub_4BEBD0(file, &f44, 4);
-    sub_4BEBD0(file, &f48, 4);
-    sub_4BEBD0(file, &b4c, 1);
-    sub_4BEBD0(file, &b4d, 1);
-    sub_4BEBD0(file, &f50, 4);
+    sub_4BEBD0(file, &byte_40, 1);
+    sub_4BEBD0(file, &range_44, 4);
+    sub_4BEBD0(file, &field_48, 4);
+    sub_4BEBD0(file, &engaged_4c, 1);
+    sub_4BEBD0(file, &byte_4d, 1);
+    sub_4BEBD0(file, &field_50, 4);
     sub_4BEBD0(file, &seen_x_54, 4);
     sub_4BEBD0(file, &seen_y_58, 4);
     sub_4BEBD0(file, &target_id_5c, 4);
@@ -420,55 +416,35 @@ public:
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
 };
-class T53FB30List { public: void Clear_4058C0(); void M_405F00(void* a); };
 class T53FB30Move {
 public:
-    T53FB30Move(T53FB30Obj* unit, T53FB30Obj* target, float range, int a4);
-    T53FB30Move(T53FB30Obj* unit, float x, float y, float z, float range, int a6);
+    T53FB30Move(T628368Obj* unit, T628368Obj* target, float range, int a4);
+    T53FB30Move(T628368Obj* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char mode_3d;        // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
-class C_vt628368_53FB30 {
-public:
-    T628368_PAD4(a) T628368_PAD4(b) T628368_PAD4(c) T628368_PAD4(d) T628368_PAD4(e) virtual void f0(); virtual void f1(); virtual void f2();
-    virtual void SetState_5C(unsigned char s);             // +0x5C
-    int pad_04;
-    T53FB30Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T53FB30Obj* target_10;        // +0x10
-    char pad_14[0x20 - 0x14];
-    float x_20, y_24, z_28;       // +0x20
-    int f2c;                      // +0x2C
-    T53FB30Type* type_30;         // +0x30
-    T53FB30List* actions_34;      // +0x34
-    char pad_38[0x44 - 0x38];
-    float range_44;               // +0x44
-    float f48;                    // +0x48
-    void SetState_53FB30(unsigned char s);
-};
 MATCH_FUNC(0x53FB30)
-void C_vt628368_53FB30::SetState_53FB30(unsigned char s)
+void C_vt628368::SetState_53FB30(unsigned char s)
 {
     actions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:
         ((C_vt628368*)this)->Release_540730();
-        unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x202, 0x25c, 0, 0);
-        unit_08->Task_40(*(int*)(unit_08->master_08 + 0x18));
+        ((T53FB30Obj*)unit_08)->Notify_170(((T53FB30Obj*)unit_08)->id_04, ((T53FB30Obj*)unit_08)->id_04, 0x202, 0x25c, 0, 0);
+        ((T53FB30Obj*)unit_08)->Task_40(*(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x18));
         break;
     case 2:
         ((C_vt628368*)this)->Release_540730();
-        unit_08->Task_40(*(int*)(unit_08->master_08 + 0x18));
+        ((T53FB30Obj*)unit_08)->Task_40(*(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x18));
         break;
     case 11: {
         ((C_vt628368*)this)->Release_540730();
-        T53FB30Move* a = new T53FB30Move(unit_08, x_20, y_24, z_28, range_44, type_30->task_34);
+        T53FB30Move* a = new T53FB30Move(unit_08, x_20, y_24, z_28, range_44, ((T53FB30Type*)field_30)->task_34);
         if (!a) {
-            SetState_5C(0xd);
+            Vat_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
@@ -476,12 +452,12 @@ void C_vt628368_53FB30::SetState_53FB30(unsigned char s)
         break;
     }
     case 4: {
-        x_20 = target_10->x_38;
-        y_24 = target_10->y_3c;
-        z_28 = target_10->z_40;
-        T53FB30Move* a = new T53FB30Move(unit_08, target_10, range_44, type_30->task_34);
+        x_20 = ((T53FB30Obj*)target_10)->x_38;
+        y_24 = ((T53FB30Obj*)target_10)->y_3c;
+        z_28 = ((T53FB30Obj*)target_10)->z_40;
+        T53FB30Move* a = new T53FB30Move(unit_08, target_10, range_44, ((T53FB30Type*)field_30)->task_34);
         if (!a) {
-            SetState_5C(0xd);
+            Vat_5C(0xd);
             return;
         }
         actions_34->M_405F00(a);
@@ -490,26 +466,26 @@ void C_vt628368_53FB30::SetState_53FB30(unsigned char s)
         break;
     }
     case 6:
-        unit_08->Task_40(type_30->task_34);
-        if (*(short*)(unit_08->master_08 + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
-            SetState_5C(0xd);
+        ((T53FB30Obj*)unit_08)->Task_40(((T53FB30Type*)field_30)->task_34);
+        if (*(short*)(((T53FB30Obj*)unit_08)->master_08 + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
+            Vat_5C(0xd);
         break;
     case 7:
-        unit_08->Task_40(type_30->task_38);
-        if (type_30->snd_44)
-            type_30->snd_44->Play_51FF10(1, 0, 0, -1, -1);
-        if (target_10 && target_10->player_0c->id_9c > 0)
-            target_10->player_0c->Effect_A4(0x70, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 0);
-        f2c = *(int*)(unit_08->master_08 + 0x140);
-        if (f48 < 0.0f)
-            f48 = 0;
+        ((T53FB30Obj*)unit_08)->Task_40(((T53FB30Type*)field_30)->task_38);
+        if (((T53FB30Type*)field_30)->snd_44)
+            ((T53FB30Type*)field_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+        if (target_10 && ((T53FB30Obj*)target_10)->player_0c->id_9c > 0)
+            ((T53FB30Obj*)target_10)->player_0c->Effect_A4(0x70, ((T53FB30Obj*)unit_08)->x_38, ((T53FB30Obj*)unit_08)->y_3c, ((T53FB30Obj*)unit_08)->z_40, 0);
+        f2c = *(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x140);
+        if (field_48 < 0.0f)
+            field_48 = 0;
         break;
     case 1:
     case 13:
     case 14:
         ((C_vt628368*)this)->Release_540730();
-        unit_08->Task_40(*(int*)(unit_08->master_08 + 0x18));
-        unit_08->Stop_258();
+        ((T53FB30Obj*)unit_08)->Task_40(*(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x18));
+        ((T53FB30Obj*)unit_08)->Stop_258();
         break;
     }
 }

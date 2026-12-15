@@ -187,7 +187,7 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->field_24) {
         for (int i = t->field_24->count - 1; i >= 0; i--)
-            t->field_24->items[i]->VE4();
+            t->field_24->items[i]->M_52AF30();
         delete t->field_24;
         t->field_24 = 0;
     }
@@ -256,7 +256,7 @@ void C_vt627094::Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y
         if (field_35 >= field_10->field_60)
             field_35 = field_10->field_60 - 1;
     }
-    SetLocation(x, y, z);
+    SetLocation_48CF00(x, y, z);
     field_58 = field_0c->V110(this, field_49, field_4a);
     Set_52C120();
     if (!g_664544 && field_08->field_44 && field_0c->field_9c == field_0c->field_8c->field_94)
@@ -290,7 +290,7 @@ void C_vt627094::Destroy_526CA0()
         }
         if (field_24) {
             for (int i = field_24->count - 1; i >= 0; i--)
-                field_24->items[i]->VE4();
+                field_24->items[i]->M_52AF30();
             delete field_24;
             field_24 = 0;
         }
@@ -356,7 +356,7 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
         if (field_35 >= field_10->field_60)
             field_35 = field_10->field_60 - 1;
     }
-    SetLocation(x, y, z);
+    SetLocation_48CF00(x, y, z);
     field_58 = field_0c->V110(this, field_49, field_4a);
     if (!g_664544 && field_08->field_44 && field_0c->field_9c == field_0c->field_8c->field_94)
         field_08->field_44->Play_51FF10(1, 0, 0, -1, -1);
@@ -572,6 +572,14 @@ void C_vt627094::M_527680()
 
 // 0x5276E0 — draw: set the selection/player-colour globals, draw the sprite
 // (field_18) or the static graphic (field_10) at the screen offsets.
+// Fields of the type-0x19 derived object read by 0x5276E0 (past the static
+// object's 0xA4 bytes; kept as a view so the base keeps its real size).
+struct T5276E0Ext {
+    char pad_00[0xa8];
+    T627094Hit* field_a8;         // +0xa8
+    char pad_ac[0xc0 - 0xac];
+    unsigned int field_c0;        // +0xc0
+};
 MATCH_FUNC(0x5276E0)
 void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
 {
@@ -587,10 +595,10 @@ void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
     if (field_08->field_a0 & 2)
         g_772215 = 1;
     if (field_4e == 0x19) {
-        if (field_c0 & (1 << field_0c->field_8c->field_94))
+        if (((T5276E0Ext*)this)->field_c0 & (1 << field_0c->field_8c->field_94))
             goto done;
-        if (field_a8)
-            g_7407a8 = field_a8->field_04;
+        if (((T5276E0Ext*)this)->field_a8)
+            g_7407a8 = ((T5276E0Ext*)this)->field_a8->field_04;
         else
             g_7407a8 = -1;
     }
@@ -1380,7 +1388,7 @@ class S529AF0Ids { public: C_vt627094* Get_529B40(int id); };
 MATCH_FUNC(0x529AF0)
 void C_vt627094::M_529AF0()
 {
-    SetLocation(field_38, field_3c, field_40);
+    SetLocation_48CF00(field_38, field_3c, field_40);
     int id = (int)field_20;
     if (id)
     {
@@ -1871,7 +1879,7 @@ void C_vt627094::Kill_52A990()
 {
     if (field_48 < 7) {
         if (field_20)
-            VE4();
+            M_52AF30();
         if (field_36 & 1)
             ((C_vt622368*)field_0c)->M_4AD860((S622368Item*)this);
         field_30 = 0;
@@ -2059,7 +2067,7 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
     if (!force && !o->CanAttach_DC())
         return;
     if (field_20)
-        field_20->VE4();
+        field_20->M_52AF30();
     if (field_1c) {
         VF4(field_0c, 0, -1, 0);
         ((T627094World*)g_6645c4->field_41c)->field_34->Remove_482760(field_1c, this);
@@ -2454,8 +2462,8 @@ char C_vt627094::Scatter_52B840(int zone)
         while (k > 0) {
             if (Place_52B9C0(zone, &px, &py, (T52B9C0Type*)t->field_08, (T52B9C0Obj*)t, x[k], y[k], w[k], h[k])) {
                 t->M_52B820(field_38, field_3c, field_40);
-                t->VE4();
-                t->SetLocation(px, py, field_40);
+                t->M_52AF30();
+                t->SetLocation_48CF00(px, py, field_40);
                 if (t->M_52BDA0())
                     t->M_52BDA0()->Set(px, py);
                 n++;
@@ -2530,20 +2538,7 @@ char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, T
 #endif
 }
 
-struct T52BC00Node {
-    int a_00;                     // +0x00
-    int b_04;                     // +0x04
-    int c_08;                     // +0x08
-    char d_0c;                    // +0x0C
-    T52BC00Node* next_10;         // +0x10
-};
-class S52BC00 {
-public:
-    T52BC00Node* head_00;         // +0x00
-    S52BC00* Init_52BC00();
-    void Free_52BC10();
-    void Push_52BC40(int a, int b, int c, char d);
-};
+#include "sim/S52BC00.hpp"
 MATCH_FUNC(0x52BC00)
 S52BC00* S52BC00::Init_52BC00()
 {
@@ -2861,7 +2856,7 @@ MATCH_FUNC(0x52C620)
 int C_vt627094::IsMode_52C620(int mode)
 {
     if (mode == 2) {
-        if (Speed_118() == 0.0f)
+        if (Get_48E2D0() == 0.0f)
             return 1;
         return 0;
     }

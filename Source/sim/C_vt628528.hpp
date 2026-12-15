@@ -33,16 +33,20 @@ public:
     virtual void slot_022();
     virtual void Vat_5c(int v);
 
-    char pad_04[0x08 - 4];
+    short type_04;                // +0x04 action code (0x6C)
+    char pad_06[0x08 - 6];
     class T628528Unit* unit_08;   // +0x08
     unsigned char field_0C;       // +0x0C
     char pad_0D[0x10 - 0x0D];
     int field_10;                 // +0x10
-    char pad_14[0x2C - 0x14];
+    char pad_14[0x20 - 0x14];
+    float x_20, y_24, z_28;       // +0x20 goal
     float field_2C;               // +0x2C
-    char pad_30[0x40 - 0x30];
+    int field_30;                 // +0x30
+    char pad_34[0x40 - 0x34];
     char* seen_40;                // +0x40 per-player flags (calloc'd)
 
+    C_vt628528* Init_540D30(int a1, int a2, float x, float y, float z);
     void M_540DD0(unsigned char v);
     void M_540DF0(unsigned char v);
     char Update_540E10();

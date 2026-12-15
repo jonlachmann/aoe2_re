@@ -282,6 +282,7 @@ public:
     void M_408990(C_vt61E328* a1);
     void M_52AE50(int a1, int a2);
     void M_434BF0(int a);
+    bool Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6); // 0x434CB0 area damage
     bool M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6);
     void M_435DF0(C_vt61E328* a1);
     void M_435A50(int a1, int a2);

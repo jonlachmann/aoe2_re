@@ -86,6 +86,7 @@ public:
     int F_415160(int kind, int id, int maxv, int* out);
     int F_4153F0(int* outx, int* outy, int checkVisited);
     unsigned char F_416E20(int a, int x, int y);
+    int F_418880_418880(int a);   // 0x418880
     int F_4156B0_4156B0(int a1, int a2);
     int F_415700_415700(int a1, int a2);
     int F_415760_415760(int a);
@@ -112,7 +113,7 @@ public:
     int F_416C40(int a1, int a2, int a3, int a4);
     int F_416CB0(int a1, int a2, int a3);
     void F_416DA0(int a1, int a2, float a3, float a4, float a5);
-    void M_4174A0(char a1);       // 0x4174A0 stance (matched as C_vt62A628_588330::M_4174A0)
+    void M_4174A0(char a1);       // 0x4174A0 stance (body in app/C_vt62A628.cpp)
     int F_416DE0(int v);
     int F_4175B0();
     void ResetTimer_416E60();
@@ -144,6 +145,8 @@ public:
     int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
     S413Obj* Lookup_419790(int id);
+    int F_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
+    int F_414CA0(float* out);     // 0x414CA0 slot +0x34
     int F_414D30(float* out);
     bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
     bool F_419E80_419E80(S4199Rec* r);

@@ -1130,23 +1130,18 @@ struct T4215B0Opts {
 };
 #ifndef MATCHED_NATIVE
 // 0x421430 — apply a 0xB0 options record (inverse of 0x4215B0). The setters
-// take their byte as an int here (callers zero-extend), so a local view.
-// local view kept: setter param widths differ from the C_vt61DF78 declarations.
-class C_vt61DF78_421430 : public C_vt61DF78 {
+// take their byte as an int here (callers zero-extend): the five setters whose
+// C_vt61DF78 declarations take a byte are called through a call-signature view.
+class T421430Args : public C_vt61DF78 {
 public:
-    void M_421430(int a1);
-    void Set928_421A60(int v);
     void M_421B10(int a, int b, int c);
-    void Set9AE_421B40(int v);
     void Set9B0_421B50(int v);
-    void Set9D0_421B60(int v);
     void Set9B1_421B70(int v);
     void Set9B2_421B80(int v);
     void Clear9B4_421BA0(int v);
-    void Set9BF_421710(int v);
 };
 MATCH_FUNC(0x421430)
-void C_vt61DF78_421430::M_421430(int a1)
+void C_vt61DF78::M_421430(int a1)
 {
     T4215B0Opts* s = (T4215B0Opts*)a1;
     Set924Raw_421A70(*(int*)&s->f00);
@@ -1154,14 +1149,14 @@ void C_vt61DF78_421430::M_421430(int a1)
     M_421A80(s->name_05);
     M_421AD0(s->b85);
     M_421AF0(s->b86);
-    M_421B10(s->b87, s->b88, s->b89);
+    ((T421430Args*)this)->M_421B10(s->b87, s->b88, s->b89);
     Set9AE_421B40(s->b8a);
-    Set9B0_421B50(s->b8c);
+    ((T421430Args*)this)->Set9B0_421B50(s->b8c);
     Set9D0_421B60(s->bac);
-    Set9B1_421B70(s->b8d);
-    Set9B2_421B80(s->b8e);
+    ((T421430Args*)this)->Set9B1_421B70(s->b8d);
+    ((T421430Args*)this)->Set9B2_421B80(s->b8e);
     Set9B3_421B90(s->b8f);
-    Clear9B4_421BA0(s->b90);
+    ((T421430Args*)this)->Clear9B4_421BA0(s->b90);
     Set9BE_421C20(s->b9a);
     Set_421C60(s->b8b);
     Set9BF_421710(s->b9b);

@@ -2585,26 +2585,14 @@ void C_cluster_55FA40::SetSlot_562520(int i)
 
 // sub_562550 (VA 0x562550) - member: dword +8 of entry i in the 44-byte table
 // at +0xf20, when entry+0 is nonzero and entry+4 >= 1.
-struct E562550 {
-    int field_0;
-    int field_4;
-    int field_8;
-    char pad_c[0x2c - 0xc];
-};
-class S562550 {
-public:
-    char pad_00[0xf20];
-    E562550 entries[1];
-    int M_562550(int i);
-};
 
 MATCH_FUNC(0x562550)
-int S562550::M_562550(int i)
+int C_cluster_55FA40::M_562550(int i)
 {
-    E562550* e = &entries[i];
-    if (e->field_0 == 0 || e->field_4 < 1)
+    Slot55FA40* e = &slots_f20[i];
+    if (e->flag_0 == 0 || e->count_4 < 1)
         return 0;
-    return e->field_8;
+    return e->value_8;
 }
 
 // 0x562580 — percentage of slot i (100 when the slot is unset or empty).
@@ -4479,12 +4467,8 @@ struct Tile567440 {
     char pad_18[0x1c - 0x18];
 };
 struct Map567440 { char pad_00[0x8e8c]; Tile567440** rows_8e8c; };
-class V567440 : public C_cluster_55FA40 {
-public:
-    void Scan_567440();
-};
 MATCH_FUNC(0x567440)
-void V567440::Scan_567440()
+void C_cluster_55FA40::Scan_567440()
 {
     Map567440* map = (Map567440*)player_100->f0f0->world_8c->map_34;
     for (int x = 0; x < width_2ac; x++) {
@@ -4583,12 +4567,8 @@ struct World5677B0 {
 #ifndef MATCHED_NATIVE
 static inline World5677B0* W5677B0() { return (World5677B0*)g_6645c4->field_41c; }
 #endif
-class V5677B0 : public C_cluster_55FA40 {
-public:
-    void Hit_5677B0(int id, int other);
-};
 MATCH_FUNC(0x5677B0)
-void V5677B0::Hit_5677B0(int id, int other)
+void C_cluster_55FA40::Hit_5677B0(int id, int other)
 {
 #ifndef MATCHED_NATIVE
     if (id < 0)
@@ -4975,12 +4955,8 @@ public:
     int id_4;                     // +4
     Type55FA40* type_8;           // +8
 };
-class V569C80 : public C_cluster_55FA40 {
-public:
-    int Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first);
-};
 MATCH_FUNC(0x569C80)
-int V569C80::Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first)
+int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first)
 {
 #ifndef MATCHED_NATIVE
     sum->x = 0;
@@ -5137,12 +5113,8 @@ public:
     float hp_30;                // +30
     float Dist_52B510(float x, float y, float z);
 };
-class V569F40 : public C_cluster_55FA40 {
-public:
-    int Nearest_569F40(float x, float y);
-};
 MATCH_FUNC(0x569F40)
-int V569F40::Nearest_569F40(float x, float y)
+int C_cluster_55FA40::Nearest_569F40(float x, float y)
 {
 #ifndef MATCHED_NATIVE
     float bestD = 3.402823466e+38f;
@@ -5191,14 +5163,6 @@ public:
     unsigned char state_48;     // +48
 };
 struct Attr56A0A0 { int Cost_582960(short type); };
-class V56A720 : public C_cluster_55FA40 {
-public:
-    char Crowded_56A720(int id);
-};
-class V56A0A0 : public V56A720 {
-public:
-    int Pick_56A0A0(Obj56A0A0* self);
-};
 // The out-of-line-growing form of List55FA40::Ref (0x440A20).
 static inline int& RefR56A0A0(List55FA40* l, int i)
 {
@@ -5226,7 +5190,7 @@ static inline int& RefA56A0A0(List55FA40* l, int i)
     return l->data[i];
 }
 MATCH_FUNC(0x56A0A0)
-int V56A0A0::Pick_56A0A0(Obj56A0A0* self)
+int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
 {
 #ifndef MATCHED_NATIVE
     if (!self)
@@ -5338,7 +5302,7 @@ public:
     char state_48;              // +48
 };
 MATCH_FUNC(0x56A720)
-char V56A720::Crowded_56A720(int id)
+char C_cluster_55FA40::Crowded_56A720(int id)
 {
     Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
     if (!o)

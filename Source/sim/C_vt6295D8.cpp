@@ -61,6 +61,9 @@ int C_vt6295D8::Save_54FE70(int file)
 // the 600-int table at +0x5C4 and the two words after it.
 #ifndef MATCHED_NATIVE
 extern int __cdecl sub_4BE980(int file, void* buf, int len);
+// B54FDB0 stands in for the build-AI module load ctor 0x40A5E0 (app/C_vt61D328.hpp:
+// T_40A5E0, being folded onto C_vt61D328 by the app structure pass). Once that
+// settles, derive from the real class (sizeof must stay 0x5C0) and drop this view.
 class B54FDB0 {
 public:
     B54FDB0(int a1, int file);    // 0x40A5E0

@@ -138,19 +138,6 @@ extern void __cdecl sub_5F90B0(void* p);
 // index of the nearest original colour (squared RGB distance) in the 256-byte
 // table at +0x08.
 extern void* __cdecl sub_5F8F60(int a1);
-class TPalMap4233E0 {
-public:
-    virtual void slot_000();
-    int field_04;               // +0x04
-    unsigned char* map_08;      // +0x08, 256-entry nearest-colour table
-    int f_0C, f_10, f_14, f_18, f_1C, f_20, f_24, f_28, f_2C, f_30;
-    unsigned char b34, b35, b36, b37;
-    TPalMap4233E0* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
-                               PalEntry422FF0* src);
-    TPalMap4233E0* Init_423260(int fd);
-    TPalMap4233E0* Init_423380(void* f, int type);
-    void Save_4235F0(int fd);
-};
 void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
                           int percent, int a5, int a6);
 // 0x423260 — ctor from a world file (TWorldColor, read by 0x5E3FD0): read
@@ -162,7 +149,7 @@ extern int __cdecl sub_5FCD00(void* f);                                // fclose
 extern int __cdecl sub_5FE1FC(void* f, const char* fmt, ...);          // fscanf
 typedef int (__cdecl *Fscanf3Fn_423260)(void* f, const char* fmt, int* v);
 MATCH_FUNC(0x423260)
-TPalMap4233E0* TPalMap4233E0::Init_423260(int fd)
+C_vt61E15C* C_vt61E15C::Init_423260(int fd)
 {
     *(int*)this = 0x61e15c;
     rge_read_4BE980(fd, &field_04, 4);
@@ -201,7 +188,7 @@ TPalMap4233E0* TPalMap4233E0::Init_423260(int fd)
 MATCH_FUNC(0x423360)
 C_vt61E15C* C_vt61E15C::D_423360(int flags)
 {
-    ((C_vt61E15C*)this)->Other_4235c0();
+    Other_4235c0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -211,7 +198,7 @@ C_vt61E15C* C_vt61E15C::D_423360(int flags)
 typedef int (__cdecl *Fscanf8Fn_423380)(void* f, const char* fmt, int* a, int* b, int* c,
                                         int* d, int* e, int* g, int* h, int* k);
 MATCH_FUNC(0x423380)
-TPalMap4233E0* TPalMap4233E0::Init_423380(void* f, int type)
+C_vt61E15C* C_vt61E15C::Init_423380(void* f, int type)
 {
     *(int*)this = 0x61e15c;
     field_04 = type;
@@ -227,8 +214,8 @@ TPalMap4233E0* TPalMap4233E0::Init_423380(void* f, int type)
     return this;
 }
 MATCH_FUNC(0x4233E0)
-TPalMap4233E0* TPalMap4233E0::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
-                                          PalEntry422FF0* src)
+C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
+                                    PalEntry422FF0* src)
 {
     PalEntry422FF0 target;
     PalEntry422FF0 pal[256];
@@ -310,19 +297,19 @@ TPalMap4233E0* TPalMap4233E0::Init_4233E0(TDrawArea* area, int percent, PalEntry
 MATCH_FUNC(0x4235C0)
 void C_vt61E15C::Other_4235c0()
 {
-    void* p = field_08;
+    void* p = map_08;
     field_00 = 0x61e15c;
     if (p)
     {
         sub_5F90B0(p);
-        field_08 = 0;
+        map_08 = 0;
     }
 }
 
 // 0x4235F0 — write the nine dwords +0x04, +0x0C..+0x28 (rge_write 0x4BEBD0).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4235F0)
-void TPalMap4233E0::Save_4235F0(int fd)
+void C_vt61E15C::Save_4235F0(int fd)
 {
     sub_4BEBD0(fd, &field_04, 4);
     sub_4BEBD0(fd, &f_0C, 4);

@@ -118,17 +118,17 @@ C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, int target, T54AFE0Obj* 
 }
 #endif
 MATCH_FUNC(0x54B1A0)
-C_vt6291AC* C_vt6291AC::Init_54B1A0(int a1, int a2, int a3, int a4, int a5)
+C_vt6291AC* C_vt6291AC::Init_54B1A0(int a1, int a2, float a3, float a4, float a5)
 {
     sub_409600(a1, 1);
-    this->field_30 = a2;
+    this->type_30 = a2;
     *(void**)this = &g_vt_6291ACf;
-    this->type_04 = 0x6f;
-    this->field_20 = a3;
-    this->field_24 = a4;
+    this->code_04 = 0x6f;
+    this->x_20 = a3;
+    this->y_24 = a4;
     this->field_40 = -1.0f;
     this->field_44 = -1.0f;
-    this->field_28 = a5;
+    this->z_28 = a5;
     return this;
 }
 
@@ -149,30 +149,19 @@ void C_vt6291AC::Init_54B1F0()
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class C_vt6291AC_54B210 : public TActView {
-public:
-    int f40;                      // +0x40
-    int f44;                      // +0x44
-    unsigned char f48;            // +0x48
-    char pad_49[3];
-    int f4c;                      // +0x4C
-    int f50;                      // +0x50
-    void Save_54B210(int file);
-    void M_54B270(char a);
-};
 MATCH_FUNC(0x54B210)
-void C_vt6291AC_54B210::Save_54B210(int file)
+void C_vt6291AC::Save_54B210(int file)
 {
     ((Ta4098D0*)this)->Other_4098D0(file);
-    sub_4BEBD0(file, &f48, 1);
+    sub_4BEBD0(file, &b48, 1);
     sub_4BEBD0(file, &f4c, 4);
     sub_4BEBD0(file, &f50, 4);
-    sub_4BEBD0(file, &f40, 4);
-    sub_4BEBD0(file, &f44, 4);
+    sub_4BEBD0(file, &field_40, 4);
+    sub_4BEBD0(file, &field_44, 4);
 }
 
 MATCH_FUNC(0x54B270)
-void C_vt6291AC_54B210::M_54B270(char a)
+void C_vt6291AC::M_54B270(char a)
 {
     if (a) {
         if (target_10)
@@ -196,7 +185,6 @@ void C_vt6291AC_54B210::M_54B270(char a)
 #include <math.h>
 #ifndef MATCHED_NATIVE
 #define T54B2B0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-class T54B2B0List { public: void Clear_4058C0(); void M_405F00(void* a); };
 struct T54B2B0Obj;
 class T54B2B0Map { public: T54B2B0Obj* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, T54B2B0Obj* u); };
 class T54B2B0Res { public: char pad_00[8]; int n_08; };
@@ -276,52 +264,18 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-class C_vt6291AC_54B2B0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20();
-    virtual void SetTarget_54(T54B2B0Obj* t);                 // +0x54
-    virtual void SetTarget2_58(T54B2B0Obj* t);                // +0x58
-    virtual void SetState_5C(unsigned char s);                // +0x5C
-    short code_04;
-    short pad_06;
-    T54B2B0Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T54B2B0Obj* target_10;        // +0x10
-    T54B2B0Obj* target2_14;       // +0x14
-    char pad_18[0x20 - 0x18];
-    float x_20;                   // +0x20
-    float y_24;                   // +0x24
-    float z_28;                   // +0x28
-    float timer_2c;               // +0x2C
-    T54B2B0Type* type_30;         // +0x30
-    T54B2B0List* actions_34;      // +0x34
-    char pad_38[0x40 - 0x38];
-    float f40;                    // +0x40
-    float f44;                    // +0x44
-    char pad_48[0x50 - 0x48];
-    float f50;                    // +0x50
-    int Get_54BDB0();
-    int Get_54BDE0();
-    void SetState_54B2B0(unsigned char s);
-};
 MATCH_FUNC(0x54B2B0)
-void C_vt6291AC_54B2B0::SetState_54B2B0(unsigned char s)
+void C_vt6291AC::SetState_54B2B0(unsigned char s)
 {
     actions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:
-        unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x202, 0x267, 0, 0);
-        unit_08->SetTask_40(Get_54BDE0());
+        ((T54B2B0Obj*)unit_08)->Sound_170(((T54B2B0Obj*)unit_08)->id_04, ((T54B2B0Obj*)unit_08)->id_04, 0x202, 0x267, 0, 0);
+        ((T54B2B0Obj*)unit_08)->SetTask_40(Get_54BDE0());
         return;
     case 2:
-        unit_08->SetTask_40(Get_54BDE0());
+        ((T54B2B0Obj*)unit_08)->SetTask_40(Get_54BDE0());
         SetTarget_54(0);
         SetTarget2_58(0);
         x_20 = -1.0f;
@@ -329,9 +283,9 @@ void C_vt6291AC_54B2B0::SetState_54B2B0(unsigned char s)
         z_28 = -1.0f;
         return;
     case 11: {
-        T54B2B0Move3* a = new T54B2B0Move3(unit_08, x_20, y_24, z_28, 0, Get_54BDB0());
+        T54B2B0Move3* a = new T54B2B0Move3(((T54B2B0Obj*)unit_08), x_20, y_24, z_28, 0, Get_54BDB0());
         if (!a) {
-            SetState_5C(0xd);
+            SetCode_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
@@ -340,15 +294,15 @@ void C_vt6291AC_54B2B0::SetState_54B2B0(unsigned char s)
     }
     case 4: {
         if (!target_10) {
-            SetState_5C(8);
+            SetCode_5C(8);
             return;
         }
-        x_20 = target_10->x_38;
-        y_24 = target_10->y_3c;
-        z_28 = target_10->z_40;
-        T54B2B0Move* a = new T54B2B0Move(unit_08, target_10, type_30->range_24, Get_54BDB0());
+        x_20 = ((T54B2B0Obj*)target_10)->x_38;
+        y_24 = ((T54B2B0Obj*)target_10)->y_3c;
+        z_28 = ((T54B2B0Obj*)target_10)->z_40;
+        T54B2B0Move* a = new T54B2B0Move(((T54B2B0Obj*)unit_08), (T54B2B0Obj*)target_10, ((T54B2B0Type*)type_30)->range_24, Get_54BDB0());
         if (!a) {
-            SetState_5C(0xd);
+            SetCode_5C(0xd);
             return;
         }
         actions_34->M_405F00(a);
@@ -356,77 +310,77 @@ void C_vt6291AC_54B2B0::SetState_54B2B0(unsigned char s)
         return;
     }
     case 6:
-        if (target_10 && target_10->player_0c->id_9c != unit_08->player_0c->id_9c) {
-            unit_08->SetTask_40(Get_54BDB0());
+        if (target_10 && ((T54B2B0Obj*)target_10)->player_0c->id_9c != ((T54B2B0Obj*)unit_08)->player_0c->id_9c) {
+            ((T54B2B0Obj*)unit_08)->SetTask_40(Get_54BDB0());
             return;
         }
         SetTarget_54(0);
-        SetState_5C(8);
+        SetCode_5C(8);
         return;
     case 100:
-        f40 = target_10->x_38;
-        f44 = target_10->y_3c;
-        unit_08->SetTask_40(type_30->task_38);
-        if (type_30->snd_44)
-            type_30->snd_44->Play_51FF10(1, 0, 0, -1, -1);
-        unit_08->kind_4c = 3;
-        unit_08->amount_44 = 1.0f;
-        SetState_5C(8);
+        field_40 = ((T54B2B0Obj*)target_10)->x_38;
+        field_44 = ((T54B2B0Obj*)target_10)->y_3c;
+        ((T54B2B0Obj*)unit_08)->SetTask_40(((T54B2B0Type*)type_30)->task_38);
+        if (((T54B2B0Type*)type_30)->snd_44)
+            ((T54B2B0Type*)type_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((T54B2B0Obj*)unit_08)->kind_4c = 3;
+        ((T54B2B0Obj*)unit_08)->amount_44 = 1.0f;
+        SetCode_5C(8);
         return;
     case 8: {
         float x, y;
-        if (!target2_14 || target2_14->master_08->id_10 != unit_08->master_08->drop_108
-            || target2_14->player_0c != unit_08->player_0c) {
-            T54B2B0Obj* u = unit_08;
+        if (!target2_14 || ((T54B2B0Obj*)target2_14)->master_08->id_10 != ((T54B2B0Obj*)unit_08)->master_08->drop_108
+            || ((T54B2B0Obj*)target2_14)->player_0c != ((T54B2B0Obj*)unit_08)->player_0c) {
+            T54B2B0Obj* u = ((T54B2B0Obj*)unit_08);
             short d = u->master_08->drop_108;
             if (d != -1)
-                SetTarget2_58(u->player_0c->map_78->M_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
+                SetTarget2_58((TActUnit*)u->player_0c->map_78->M_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
             else
                 SetTarget2_58(0);
         }
         if (target2_14) {
-            T54B2B0Move* a = new T54B2B0Move(unit_08, target2_14, 0, Get_54BDB0());
+            T54B2B0Move* a = new T54B2B0Move(((T54B2B0Obj*)unit_08), (T54B2B0Obj*)target2_14, 0, Get_54BDB0());
             if (!a) {
-                SetState_5C(0xd);
+                SetCode_5C(0xd);
                 return;
             }
             actions_34->M_405F00(a);
             a->SetByte_409E10(1);
-            if (target_10 && (f44 < 0.0f || f40 < 0.0f)) {
-                f44 = target_10->y_3c;
-                f40 = target_10->x_38;
+            if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
+                field_44 = ((T54B2B0Obj*)target_10)->y_3c;
+                field_40 = ((T54B2B0Obj*)target_10)->x_38;
             }
-            y = f44;
+            y = field_44;
             if (!(y < 0.0f)) {
-                x = f40;
+                x = field_40;
                 if (!(x < 0.0f)) {
-                    if (unit_08->amount_44 > 0.0f) {
-                        unit_08->amount_44 = target2_14->Work_228(x, y, unit_08->master_08->f104, unit_08->master_08->fc4);
-                        unit_08->kind_4c = 3;
+                    if (((T54B2B0Obj*)unit_08)->amount_44 > 0.0f) {
+                        ((T54B2B0Obj*)unit_08)->amount_44 = ((T54B2B0Obj*)target2_14)->Work_228(x, y, ((T54B2B0Obj*)unit_08)->master_08->f104, ((T54B2B0Obj*)unit_08)->master_08->fc4);
+                        ((T54B2B0Obj*)unit_08)->kind_4c = 3;
                     }
                     return;
                 }
             }
-            unit_08->amount_44 = 0;
-            unit_08->kind_4c = -1;
+            ((T54B2B0Obj*)unit_08)->amount_44 = 0;
+            ((T54B2B0Obj*)unit_08)->kind_4c = -1;
             return;
         }
-        unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x203, 0x267, 0, 0);
-        SetState_5C(0xd);
+        ((T54B2B0Obj*)unit_08)->Sound_170(((T54B2B0Obj*)unit_08)->id_04, ((T54B2B0Obj*)unit_08)->id_04, 0x203, 0x267, 0, 0);
+        SetCode_5C(0xd);
         return;
     }
     case 101: {
-        T54B2B0Obj* u = unit_08;
+        T54B2B0Obj* u = ((T54B2B0Obj*)unit_08);
         if (!(u->amount_44 > 0.0f))
             return;
-        if (target_10 && (f44 < 0.0f || f40 < 0.0f)) {
-            f44 = target_10->y_3c;
-            f40 = target_10->x_38;
+        if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
+            field_44 = ((T54B2B0Obj*)target_10)->y_3c;
+            field_40 = ((T54B2B0Obj*)target_10)->x_38;
         }
-        if (f44 >= 0.0f && f40 >= 0.0f) {
-            T54B2B0Obj* t = target2_14;
-            float dx = f40 - t->x_38;
-            float dy = f44 - t->y_3c;
+        if (field_44 >= 0.0f && field_40 >= 0.0f) {
+            T54B2B0Obj* t = (T54B2B0Obj*)target2_14;
+            float dx = field_40 - t->x_38;
+            float dy = field_44 - t->y_3c;
             if (dx < 0.0f)
                 dx = -dx;
             if (dy < 0.0f)
@@ -443,10 +397,10 @@ void C_vt6291AC_54B2B0::SetState_54B2B0(unsigned char s)
             float v = (d / u->player_0c->world_8c->res_34->n_08 + 0.3f) * u->master_08->f104 * d * 2.0f / u->master_08->fc4;
             f50 = v;
             u->player_0c->Drop_78(3, v, 1);
-            unit_08->player_0c->Drop_78(0x65, f50, 0);
+            ((T54B2B0Obj*)unit_08)->player_0c->Drop_78(0x65, f50, 0);
         }
-        unit_08->amount_44 = 0;
-        unit_08->kind_4c = -1;
+        ((T54B2B0Obj*)unit_08)->amount_44 = 0;
+        ((T54B2B0Obj*)unit_08)->kind_4c = -1;
         return;
     }
     }
@@ -668,7 +622,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 MATCH_FUNC(0x54BDB0)
 int C_vt6291AC::Get_54BDB0()
 {
-    if (*(float*)((char*)this->object + 68) > 0.0f) {
+    if (*(float*)((char*)((int*)this->unit_08) + 68) > 0.0f) {
         int result = *(int*)((char*)*(int**)((char*)this + 48) + 64);
         if (result)
             return result;
@@ -680,8 +634,8 @@ int C_vt6291AC::Get_54BDB0()
 MATCH_FUNC(0x54BDE0)
 int C_vt6291AC::Get_54BDE0()
 {
-    int* v1 = this->object;
-    int* v2 = (*(int **)&this->field_30);
+    int* v1 = ((int*)this->unit_08);
+    int* v2 = (*(int **)&this->type_30);
     if (*(float*)((char*)v1 + 68) > 0.0f) {
         int result = *(int*)((char*)v2 + 64);
         if (result)
@@ -702,13 +656,8 @@ public:
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48
 };
-class C_vt6291AC_54BE20 : public TActView {
-public:
-    int M_54BE20(U6291ACObj* o, float x, float y, float z);
-    int M_54BEB0(U6291ACObj* o, float x, float y, float z);
-};
 MATCH_FUNC(0x54BE20)
-int C_vt6291AC_54BE20::M_54BE20(U6291ACObj* o, float x, float y, float z)
+int C_vt6291AC::M_54BE20(U6291ACObj* o, float x, float y, float z)
 {
     if (o) {
         U6291ACObj* u = (U6291ACObj*)unit_08;
@@ -729,7 +678,7 @@ int C_vt6291AC_54BE20::M_54BE20(U6291ACObj* o, float x, float y, float z)
 }
 
 MATCH_FUNC(0x54BEB0)
-int C_vt6291AC_54BE20::M_54BEB0(U6291ACObj* o, float x, float y, float z)
+int C_vt6291AC::M_54BEB0(U6291ACObj* o, float x, float y, float z)
 {
     if (o && o->state_48 == 2) {
         if (o == (U6291ACObj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))

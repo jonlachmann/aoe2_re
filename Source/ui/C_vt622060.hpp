@@ -117,7 +117,7 @@ public:
     void M_4A2AC0();
     void M_4A2C70();
     void SetupShadowArea_4A2D50(int force);
-    void Draw_4A2F40();           // 0x4A2F40 panel_ez draw (body: S4A2F40 in C_vt621F6C.cpp)
+    void Draw_4A2F40();           // 0x4A2F40 panel_ez draw
     int M_4A3370(int a1, int a2, int a3, int a4, int a5);
     void M_4A33C0(char* a1, int a2);
     int M_4A3430(char* Str, int FileHandle);
@@ -142,6 +142,8 @@ public:
     int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
     void M_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
+    void M_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
+    int M_4A55F0(int a1, void* a2, void* a3);   // slot +0x13C create + 0x4BA530 attach
     int M_4A6730(C_vt621F6C* parent, class C_vt62C064** out, int a3, int a4,
                  int a5, int a6, int c7, int c8, int c9, int c10, int a11,
                  int a12);                              // slot +0x154

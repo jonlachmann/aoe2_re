@@ -65,15 +65,13 @@ void sub_4927C0()
     sub_4927D0();
 }
 
-class S49F240 {
-public:
-    char pad_00[0x68];
-    void Zero_49F240(int index);
-};
+// 0x49F240 — obstruction manager (C_cluster_49B030): clear +0x68 counter
+// [index] (gfx/C_vt620A64.cpp calls it on g_66db74).
+#include "ui/C_cluster_49B030.hpp"
 MATCH_FUNC(0x49F240)
-void S49F240::Zero_49F240(int index)
+void C_cluster_49B030::Zero_49F240(int index)
 {
-    *(int*)((char*)this + 0x68 + index * 4) = 0;
+    count_68[index] = 0;
 }
 
 // Batch 20: verified leaf helpers written manually as class methods.
@@ -213,24 +211,9 @@ int __stdcall sub_492340(int a2)
 extern int __cdecl sub_5F90B0(int a1);
 extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void __cdecl sub_5F90B0v(int a1);
-// Growable int list (0x49AD80 ctor, 0x49ADC0 dtor): +0 data, +4 count,
-// +8 capacity, +0xC growth step, +0x10 locked flag.
+// Growable int list (0x49AD80 ctor, 0x49ADC0 dtor), ui/T49AD80List.hpp.
 extern void* __cdecl sub_5F8F60(int size);
-class T49AD80List {
-public:
-    int* data_0;                  // +0x00
-    int count_4;                  // +0x04
-    int cap_8;                    // +0x08
-    int grow_c;                   // +0x0C
-    char locked_10;               // +0x10
-    int& At(int i) { return data_0[i]; }
-    T49AD80List* Init_49AD80(int cap, int grow);
-    void Add_49ADD0(int v);
-    void Grow_49AE00();
-    void Remove_49AE60(int v);
-    int Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,
-                       class C_vt61CE24** out);
-};
+#include "ui/T49AD80List.hpp"
 MATCH_FUNC(0x49AD80)
 T49AD80List* T49AD80List::Init_49AD80(int cap, int grow)
 {
@@ -242,16 +225,10 @@ T49AD80List* T49AD80List::Init_49AD80(int cap, int grow)
     return this;
 }
 
-class S49ADC0 {
-public:
-    int field_0;
-
-    void M_49ADC0();
-};
 MATCH_FUNC(0x49ADC0)
-void S49ADC0::M_49ADC0()
+void T49AD80List::Free_49ADC0()
 {
-    sub_5F90B0v(field_0);
+    sub_5F90B0(data_0);
 }
 
 // 0x49ADD0 — append v, growing first when full.

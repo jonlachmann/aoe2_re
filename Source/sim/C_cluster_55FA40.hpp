@@ -501,5 +501,12 @@ public:
     int Get_55F940();
     int Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                      unsigned int start, unsigned int budget, int* st);
+    int M_562550(int i);
+    void Scan_567440();
+    void Hit_5677B0(int id, int other);
+    int Center_569C80(int* ids, int n, int* water, int* zone, struct Vec569C80* sum, int* all12, int* first);
+    int Nearest_569F40(float x, float y);
+    int Pick_56A0A0(class Obj56A0A0* self);
+    char Crowded_56A720(int id);
 };
 

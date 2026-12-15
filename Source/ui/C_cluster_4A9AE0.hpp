@@ -1,0 +1,29 @@
+// C_cluster_4A9AE0 — the 0x24-byte bitmap object (functions 0x4A9AE0..0x4A9F30,
+// bodies in ui/C_pnl_pic.cpp; formerly the TU-local view T4B83D0Obj210). Owned
+// at C_pnl_pic +0x210, at C_vt623E5C +0x19F0 (view T623E5C19F0) and at the
+// victory screen +0x804. 0x4A9F20 (row pitch, S4A9F20 in ui/free_ui.cpp) is a
+// method of the same object.
+#pragma once
+
+class TDrawArea;
+
+class C_cluster_4A9AE0 {
+public:
+    int field_00;                 // +0x00 bitmap handle / buffer
+    int field_04;                 // +0x04 header + palette (0x428 bytes)
+    int field_08;                 // +0x08 pixel rows
+    int field_0c;                 // +0x0C 0x18-byte detail record (0x446090)
+    int field_10;                 // +0x10 mode (2 = heap buffer)
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    short field_1c;               // +0x1C sign word
+    short field_1e;
+    int field_20;                 // +0x20
+
+    C_cluster_4A9AE0* Init_4A9AE0(int a1, int a2, int a3, int a4, int a5);
+    C_cluster_4A9AE0* Init_4A9B30(int a1, int a2);   // load from fd a1
+    void M_4A9CA0();                                  // release
+    void Save_4A9D00(int fd);
+    void M_4A9D80(int a1, int a2, int a3, int a4, int a5);
+    void Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5);
+};

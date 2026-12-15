@@ -1,53 +1,33 @@
 // C_vt628F04 — vtable class 0x628F04 (skeleton: Source/skeleton/sim/
 // C_vt628F04_628F04.h holds all slots and lifted methods).
-// This TU carries the single byte-verified slot dispatch (0x548840).
+// Base: the unit action (0x61D2C0 layout, sim/TActionView.hpp); code 0x6A.
 #pragma once
 
 #include "Function.hpp"
+#include "sim/TActionView.hpp"
 
-class C_vt628F04 {
+struct T628F04Res {               // the worked resource (+0x194 user count)
+    char pad_00[0x194];
+    unsigned char users_194;      // +0x194
+};
+
+class C_vt628F04 : public TActView {
 public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vat_5C(int v);
-
-    short type_04;                // +4
-    char pad_6[0xa];
-    int field_10;                 // +0x10
-    char pad_14[0xc];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[0x4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    char byte_40;                 // +0x40
+    unsigned char b40;            // +0x40 dock spot claim (target +0x134)
     char pad_41[0x3];
-    int field_44;                 // +0x44
+    int f44;                      // +0x44 1: counted in the resource's users
 
-    void M_548840(unsigned char v);
     C_vt628F04* D_548620(int flags);   // 0x548620 scalar deleting dtor
+    C_vt628F04* Init_5486D0(int a1, int a2, float x, float y, float z);
+    int Load_548790(int file, int unit);
     void M_548810(int a1);
-    C_vt628F04* Init_5486D0(int a1, int a2, int a3, int a4, int a5);
+    void M_548840(unsigned char v);
+    void SetState_548870(unsigned char s);       // slot +0x5C
+    char Update_548BC0();                        // slot +0x28
+    int M_548FF0(TActUnit* t, float x, float y, float z);
+    int M_549030(TActUnit* t, float x, float y, float z);
+    void Aim_5490C0();
+    void SetTarget_549260(TActUnit* t);          // slot +0x54
+    T628F04Res* Res_53E790();                    // 0x53E790 (C_vt62819C helper)
+    void M_409AD0(TActUnit* t);                  // base action set target
 };

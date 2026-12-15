@@ -49,8 +49,11 @@ public:
     unsigned char state_0c;       // +0x0C
     char pad_0d[0x2c - 0x0d];
     float progress_2c;            // +0x2C
-    char pad_30[0x44 - 0x30];
+    char pad_30[0x40 - 0x30];
+    int f40;                      // +0x40 target
     unsigned char b44;            // +0x44
+    void Save_548400(int file);                  // slot +0x14
+    void SetCode_548440(unsigned char c);        // slot +0x5C
     void Percent_548550(short* pct);
     char Update_548490();
     C_vt628E24* D_548200(int flags);   // 0x548200 scalar deleting dtor

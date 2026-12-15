@@ -1,11 +1,14 @@
 // C_vt61D4E8 — vtable class 0x61D4E8. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
-// the field layout and base class are not modelled yet.
+// Derives from the AI module base C_vt61D608 (ctor 0x4107F0: base 0x411450 with
+// module id 0x3ED, then this vtable).
 #pragma once
 
 #include "Function.hpp"
+#include "app/C_vt61D604.hpp"
 
-class C_vt61D4E8 {
+class C_vt61D4E8 : public C_vt61D608 {
 public:
+    C_vt61D4E8* Init_4107F0(int a4, int player);   // 0x4107F0 ctor
     C_vt61D4E8* D_410820(int flags);
 };

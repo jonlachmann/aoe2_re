@@ -78,14 +78,10 @@ C_vt6213C0* C_vt6213C0::D_47B820(int flags)
 // 0x47B840 — constructor: tile geometry from (w, h, elev), the 19 per-direction
 // offset triples, cleared terrain/border records, then the terrain and border
 // tables loaded by name (ids remapped through remap); runtime pointers reset.
-class C_vt6213C0Init : public C_vt6213C0 {
-public:
-    C_vt6213C0* Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h, short elev, int* remap);
-};
 #define S8(o) (*(short*)((char*)this + (o)))
 #define I8(o) (*(int*)((char*)this + (o)))
 MATCH_FUNC(0x47B840)
-C_vt6213C0* C_vt6213C0Init::Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h, short elev, int* remap)
+C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h, short elev, int* remap)
 {
     int i, j;
     *(int*)this = 0x6213c0;

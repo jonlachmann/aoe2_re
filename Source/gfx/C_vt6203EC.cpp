@@ -194,26 +194,8 @@ public:
     virtual void v60(); virtual void v61();
     virtual void F8_45C100(int msg);
 };
-class V45C100 : public C_vt6203EC {
-public:
-    void Tick_45C100();
-    int Row_45C100(int player)
-    {
-        for (int k = 0; k < 8; k++) {
-            if (players_89c[k] == player)
-                return k;
-        }
-        return -1;
-    }
-};
-struct S45C100 {
-    char pad_00[0x90c];
-    int saved_90c[9];             // +0x90C state before PROBLEM
-    char pad_930[0x938 - 0x930];
-    int humans_938;               // +0x938 player count when opened
-};
 MATCH_FUNC(0x45C100)
-void V45C100::Tick_45C100()
+void C_vt6203EC::Tick_45C100()
 {
     int ok = 1;
     RefreshRows_45BFD0();
@@ -224,7 +206,7 @@ void V45C100::Tick_45C100()
         if (g_664520->M_42D580(i) != 2 || g_6645c4->array_1095[i] || g_664520->Get_428AE0(i))
             ok = 0;
     }
-    if (!ok && player_940 && CountHumans_45BE30() == ((S45C100*)this)->humans_938
+    if (!ok && player_940 && CountHumans_45BE30() == humans_938
         && g_664520->M_42AAF0()) {
         Close_45C880();
         return;
@@ -240,16 +222,16 @@ void V45C100::Tick_45C100()
             if (!b)
                 continue;
             b->F8_45C100(0x23be);
-            ((S45C100*)this)->saved_90c[i] = state_8e4[i];
+            saved_90c[i] = state_8e4[i];
             state_8e4[i] = 5;
             sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to PROBLEM", i);
         } else {
             unsigned long last2 = g_664520->time_1344[i];
             if (timeGetTime() - last2 <= 20000 && g_664520->M_42D580(i) == 2
                 && i != g_664520->M_42D470() && state_8e4[i] == 5) {
-                M_45C2F0(i, ((S45C100*)this)->saved_90c[i]);
+                M_45C2F0(i, saved_90c[i]);
                 sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to %d", i,
-                           ((S45C100*)this)->saved_90c[i]);
+                           saved_90c[i]);
             }
         }
     }
@@ -267,12 +249,8 @@ public:
     char pad_04[0x154 - 4];
     char flag_154;                // +0x154
 };
-class V45C4E0 : public C_vt6203EC {
-public:
-    int CanContinue_45C4E0();
-};
 MATCH_FUNC(0x45C4E0)
-int V45C4E0::CanContinue_45C4E0()
+int C_vt6203EC::CanContinue_45C4E0()
 {
     int i;
     if (player_940) {

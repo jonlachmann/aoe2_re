@@ -66,6 +66,8 @@ class T62AAE0XBPlayer;   // view in sim/C_vt62AAE0.cpp
 class T62AAE0XBTech;   // view in sim/C_vt62AAE0.cpp
 struct T62AAE0XIds;   // packet view in sim/C_vt62AAE0.cpp
 class T62AAE0XObj;   // view in sim/C_vt62AAE0.cpp
+struct T58B360Cmd;   // command 105 record, view in sim/C_vt62AAE0.cpp
+class T58B5F0Player;   // view in sim/C_vt62AAE0.cpp
 class C_vt62AAE0 {
 public:
     int vtable_00;   // +0x0
@@ -144,4 +146,7 @@ public:
     void M_58E9D0(T62AAE0XObj* o, char c);
     void M_58EA20(T62AAE0XObj* o);
     C_vt62AAE0* Init_58AA50(int a1, int a2);
+    void Do105_58B360(T58B360Cmd* c);   // 0x58B360 command 105: build a line of walls
+    void Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1,
+                     T62AAE0XObj** out);   // 0x58B5F0
 };

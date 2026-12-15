@@ -15,21 +15,13 @@ extern void __cdecl Free_5F90B0(void* p);
 // 0x6645C4 object's vtable slot +0x24, parse it with 0x5FCFDC, and write the
 // 12-byte row selected by a1/a2 (value, then the three byte fields).
 extern int __cdecl sub_5FCFDC(char* a1);
-class S472EF0 {
-public:
-    char pad_00[0x08];
-    int field_08;                  // +0x08 row count
-    int field_0c;                  // +0x0C row pointer array
-    int field_10;                  // +0x10 per-row count array
-    void M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-};
 MATCH_FUNC(0x472EF0)
-void S472EF0::M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
-                       int a7)
+void C_global_6645C4::M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
+                               int a7)
 {
-    if (a1 < 0 || a1 >= field_08)
+    if (a1 < 0 || a1 >= field_8)
         return;
-    if (a2 < 0 || a2 >= *(int*)(field_10 + a1 * 4))
+    if (a2 < 0 || a2 >= field_10[a1])
         return;
     int value;
     if (a7 > -1)
@@ -47,10 +39,10 @@ void S472EF0::M_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
     else
         value = a3;
     int off = a2 * 12;
-    *(int*)(*(int*)(field_0c + a1 * 4) + off) = value;
-    *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 8) = (unsigned char)a4;
-    *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 9) = (unsigned char)a5;
-    *(unsigned char*)(*(int*)(field_0c + a1 * 4) + off + 0xa) = (unsigned char)a6;
+    *(int*)((char*)field_c[a1] + off) = value;
+    *((unsigned char*)field_c[a1] + off + 8) = (unsigned char)a4;
+    *((unsigned char*)field_c[a1] + off + 9) = (unsigned char)a5;
+    *((unsigned char*)field_c[a1] + off + 0xa) = (unsigned char)a6;
 }
 
 // 12-byte hotkey cell of the +0x0C row blocks.
@@ -95,21 +87,12 @@ char C_global_6645C4::Name_473010(int row, int col, char* out)
     return 0;
 }
 
-// local view kept: not the C_global_6645C4 object (separate record; owner class unknown)
-class S4731E0 {
-public:
-    char pad_00[8];
-    int count;                    // self[2]
-    int field_0c;
-    int* table;                   // self[4]
-
-    int Get_4731E0(int a2);
-};
+// 0x4731E0 — capacity of row a2 (the +0x10 table), 0 when out of range.
 MATCH_FUNC(0x4731E0)
-int S4731E0::Get_4731E0(int a2)
+int C_global_6645C4::Get_4731E0(int a2)
 {
     int v2;
-    if (a2 >= 0 && a2 < this->count && (v2 = (int)this->table) != 0)
+    if (a2 >= 0 && a2 < this->field_8 && (v2 = (int)this->field_10) != 0)
         return *(int*)(v2 + 4 * a2);
     else
         return 0;
@@ -868,7 +851,7 @@ int C_global_6645C4::M_53B9E0(int* row, int key, int a3, int ctrl, int shift)
     int i;
     if (!row)
         return 0;
-    int n = ((S4731E0*)this)->Get_4731E0(*row);
+    int n = Get_4731E0(*row);
     if (*row != 1) {
         for (i = 0; i < n; i++) {
             if ((unsigned char)g->Get_472E50(*row, i, &f8, &f9, &fa) == key && a3 == f9 &&
@@ -893,7 +876,7 @@ int C_global_6645C4::M_53B9E0(int* row, int key, int a3, int ctrl, int shift)
     }
     for (int r = 0; r < 14; r++) {
         if (r != 1) {
-            n = ((S4731E0*)this)->Get_4731E0(r);
+            n = Get_4731E0(r);
             for (i = 0; i < n; i++) {
                 if ((unsigned char)g->Get_472E50(r, i, &f8, &f9, &fa) == key && a3 == f9 &&
                     f8 == ctrl && shift == fa) {

@@ -59,6 +59,7 @@ public:
                  short maxlen, char* text, int style, int a11);
     int M_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
     C_pnl_edit* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
+    void M_4B3740(int a1, int a2);   // +0x118/+0x11C, redraw
     void M_4B3830(int a, int b, int c);
     void Draw_4B4030();          // 0x4B4030 pnl_edit::draw (slot +0x30)
 };

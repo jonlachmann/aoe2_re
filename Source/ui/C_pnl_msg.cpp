@@ -65,9 +65,6 @@ public:
     int field_38c;                // +0x38C
     int field_390;                // +0x390
     int field_394;                // +0x394
-    void M_4B6AA0(int a1, int a2, int a3, int a4);
-    void GetRect_4B75E0(int* out);
-    void SetText_4B7EE0(int a1, int a2, int a3);
 };
 
 // 0x4B6890 — constructor: panel base, keep a1/a2/a3 at +0x308/+0x30C/+0x310,
@@ -220,7 +217,7 @@ extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern void* __cdecl sub_5F8F60(int n);
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4B6AA0)
-void C_pnl_msg_4B6890::M_4B6AA0(int a1, int a2, int a3, int a4)
+void C_pnl_msg::M_4B6AA0(int a1, int a2, int a3, int a4)
 {
     M_4A0630(a1, a2, a3, a4);
     int old;
@@ -265,9 +262,9 @@ tail:
 MATCH_FUNC(0x4B6C30)
 void C_pnl_msg::M_4B6C30(int a, int b, int c)
 {
-    field_a = a;
-    field_b = b;
-    field_c = c;
+    field_324 = a;
+    field_328 = b;
+    field_32c = c;
 }
 
 #ifndef MATCHED_NATIVE
@@ -277,7 +274,7 @@ struct S4B75E0Rect {
     int l, t, r, b;
 };
 MATCH_FUNC(0x4B75E0)
-void C_pnl_msg_4B6890::GetRect_4B75E0(int* out)
+void C_pnl_msg::GetRect_4B75E0(int* out)
 {
     if (field_334 && field_20 && *(int*)((char*)this + 0x70) && *(int*)((char*)this + 0x6c)
         && field_2fc)
@@ -289,7 +286,7 @@ void C_pnl_msg_4B6890::GetRect_4B75E0(int* out)
 // 0x4B7EE0 — set the message (a1) with its two parameters; on change mark
 // dirty (+0xF7) and redraw (slot +0x20).
 MATCH_FUNC(0x4B7EE0)
-void C_pnl_msg_4B6890::SetText_4B7EE0(int a1, int a2, int a3)
+void C_pnl_msg::SetText_4B7EE0(int a1, int a2, int a3)
 {
     if (field_308 != a1)
     {

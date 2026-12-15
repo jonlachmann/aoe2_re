@@ -2,6 +2,7 @@
 // entries each): ctor 0x5DD260, scan 0x5DD520, add 0x5DD5F0, remove 0x5DD6E0
 // (moved out of free_engine-late.cpp).
 #include "Function.hpp"
+#include "engine-late/C_objlists.hpp"
 
 extern int __cdecl sub_5F90B0(int a1);
 extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
@@ -54,32 +55,12 @@ struct V5DD_Src {
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };
-struct V5DD_Ent {
-    int id;
-    char b4, b5, b6, b7;
-};
 extern V5DD_Src** g_772274;
 
-class V5DD_ObjLists {
-public:
-    V5DD_Ent** lists_0;           // +0x00 per-class entry arrays
-    int* cap_4;                   // +0x04 per-class capacity
-    int* count_8;                 // +0x08 per-class count
-    V5DD_Player* player_c;        // +0x0C
-    int enabled_10;               // +0x10
-    V5DD_ObjLists* Init_5DD260(V5DD_Player* player, int n);
-    V5DD_ObjLists* Load_5DD310(int fd, V5DD_Player* player);
-    void Free_5DD430();
-    void Save_5DD490(int fd);
-    void Scan_5DD520(V5DD_PtSrc* src);
-    void Add_5DD5F0(int id, int cls);
-    int Remove_5DD6E0(int id, int cls);
-    V5DD_Ent* Nearest_5DD750(int x, int y, int zone, int cls, int* skip, int nskip);
-};
 
 // 0x5DD260 — n per-class entry lists of 32 entries each.
 MATCH_FUNC(0x5DD260)
-V5DD_ObjLists* V5DD_ObjLists::Init_5DD260(V5DD_Player* player, int n)
+C_objlists* C_objlists::Init_5DD260(V5DD_Player* player, int n)
 {
     enabled_10 = n;
     if (n > 0) {
@@ -105,7 +86,7 @@ V5DD_ObjLists* V5DD_ObjLists::Init_5DD260(V5DD_Player* player, int n)
 extern float g_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 MATCH_FUNC(0x5DD310)
-V5DD_ObjLists* V5DD_ObjLists::Load_5DD310(int fd, V5DD_Player* player)
+C_objlists* C_objlists::Load_5DD310(int fd, V5DD_Player* player)
 {
     if (g_6611fc >= 7.11f)
         sub_4BE980(fd, &enabled_10, 4);
@@ -135,7 +116,7 @@ V5DD_ObjLists* V5DD_ObjLists::Load_5DD310(int fd, V5DD_Player* player)
 
 // 0x5DD430 — free the per-class lists and the three arrays.
 MATCH_FUNC(0x5DD430)
-void V5DD_ObjLists::Free_5DD430()
+void C_objlists::Free_5DD430()
 {
     for (int i = 0; i < enabled_10; i++)
         if (lists_0[i] != 0)
@@ -151,7 +132,7 @@ void V5DD_ObjLists::Free_5DD430()
 // 0x5DD490 — save: the class count, each class's capacity and count, then
 // the live entries of every non-empty list.
 MATCH_FUNC(0x5DD490)
-void V5DD_ObjLists::Save_5DD490(int fd)
+void C_objlists::Save_5DD490(int fd)
 {
     int i;
     sub_4BEBD0(fd, &enabled_10, 4);
@@ -165,7 +146,7 @@ void V5DD_ObjLists::Save_5DD490(int fd)
 }
 
 MATCH_FUNC(0x5DD520)
-void V5DD_ObjLists::Scan_5DD520(V5DD_PtSrc* src)
+void C_objlists::Scan_5DD520(V5DD_PtSrc* src)
 {
     V5DD_Pt* pts;
     int n;
@@ -186,7 +167,7 @@ void V5DD_ObjLists::Scan_5DD520(V5DD_PtSrc* src)
 }
 
 MATCH_FUNC(0x5DD5F0)
-void V5DD_ObjLists::Add_5DD5F0(int id, int cls)
+void C_objlists::Add_5DD5F0(int id, int cls)
 {
     if (enabled_10 == 0)
         return;
@@ -216,7 +197,7 @@ void V5DD_ObjLists::Add_5DD5F0(int id, int cls)
 // 0x5DD6E0 — drop id from class list cls (last entry moves into its slot);
 // its old index, or -1.
 MATCH_FUNC(0x5DD6E0)
-int V5DD_ObjLists::Remove_5DD6E0(int id, int cls)
+int C_objlists::Remove_5DD6E0(int id, int cls)
 {
     if (enabled_10 == 0)
         return -1;
@@ -242,7 +223,7 @@ int V5DD_ObjLists::Remove_5DD6E0(int id, int cls)
 // `zone` (3rd arg, caller 0x415160) is unused; the best distance lives in
 // the dead cls home.
 MATCH_FUNC(0x5DD750)
-V5DD_Ent* V5DD_ObjLists::Nearest_5DD750(int x, int y, int zone, int cls, int* skip, int nskip)
+V5DD_Ent* C_objlists::Nearest_5DD750(int x, int y, int zone, int cls, int* skip, int nskip)
 {
     if (cls < 0 || !enabled_10 || cls >= enabled_10)
         return 0;

@@ -160,11 +160,12 @@ public:
     T6288B8_PAD4(v0) T6288B8_PAD4(v1) T6288B8_PAD4(v2) T6288B8_PAD4(v3)
     T6288B8_PAD4(v4)
     virtual void V_50();
-    virtual void M_54(int v);                    // +0x54
+    virtual void M_54(T6288B8Unit* t);           // +0x54 set target
     virtual void M_58(T6288B8Unit* target);      // +0x58
     virtual void Vat_5C(int v);                  // +0x5C set state
 
-    int pad_04;
+    short code_04;                // +0x04
+    short pad_06;
     T6288B8Unit* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
@@ -184,6 +185,10 @@ public:
     float f50;                    // +0x50
     float f54;                    // +0x54
 
+    C_vt6288B8* Init_5433C0(int a1, T6288B8Type* a2, float x, float y, float z);
+    void Save_543420(int file);                  // slot +0x14
+    int M_544990();                              // slot +0x2C
+    int M_5449D0(class U5449D0Obj* o, float x, float y, float z);   // slot +0x30
     void Hook_409AD0(T6288B8Unit* t);
     void Done_543480(unsigned char ok);
     int M_544960();

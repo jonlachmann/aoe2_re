@@ -459,62 +459,23 @@ int C_vt62A0C0::M_589AE0(int unused)
 
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 
-// 0x4C-byte record (ctor 0x589AF0, load 0x589B70).
-class T589B70Rec {
-public:
-    short kind_00;                // +0x00
-    short field_02;               // +0x02
-    char field_04;                // +0x04
-    char pad_05;
-    short field_06;               // +0x06
-    short field_08;               // +0x08
-    short field_0a;               // +0x0A
-    char field_0c;                // +0x0C
-    char field_0d;                // +0x0D
-    short field_0e;               // +0x0E
-    char field_10;                // +0x10
-    char field_11;                // +0x11
-    char field_12;                // +0x12
-    char pad_13;
-    short field_14;               // +0x14
-    short field_16;               // +0x16
-    short field_18;               // +0x18
-    short field_1a;               // +0x1A
-    int field_1c;                 // +0x1C
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    char field_28;                // +0x28
-    char pad_29[3];
-    int field_2c;                 // +0x2C
-    short field_30;               // +0x30
-    short field_32;               // +0x32
-    void* ref_34;                 // +0x34
-    void* ref_38;                 // +0x38
-    void* ref_3c;                 // +0x3C
-    void* ref_40;                 // +0x40
-    void* ref_44;                 // +0x44
-    void* ref_48;                 // +0x48
-
-    T589B70Rec* Init_589AF0(short id);
-    void Load_589B70(int fd, void** tab_a, void** tab_b);
-    void LoadText_589D90(void* f, void** tab_a, void** tab_b);
-    void Save_589F20(int fd);
-};
+// 0x4C-byte record (ctor 0x589AF0, load 0x589B70): sim/S589AF0.hpp.
+#include "sim/S589AF0.hpp"
 
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x589AF0 — record constructor: kind 1, id, everything else cleared (-1 ids).
 MATCH_FUNC(0x589AF0)
-T589B70Rec* T589B70Rec::Init_589AF0(short id)
+S589AF0* S589AF0::Init_589AF0(short id)
 {
     field_02 = id;
     kind_00 = 1;
     field_04 = 0;
-    field_06 = 0;
-    field_08 = 0;
-    field_0a = 0;
-    field_0e = -1;
+    id_06 = 0;
+    class_08 = 0;
+    type_0a = 0;
+    terrain_0e = -1;
     field_14 = -1;
     field_16 = -1;
     field_18 = -1;
@@ -524,12 +485,12 @@ T589B70Rec* T589B70Rec::Init_589AF0(short id)
     field_24 = 0;
     field_28 = 0;
     field_2c = 0;
-    field_0c = 0;
+    weak_0c = 0;
     field_0d = 0;
     field_30 = 0;
     field_32 = 0;
-    field_10 = 0;
-    field_11 = 0;
+    kind_10 = 0;
+    live_11 = 0;
     field_12 = 0;
     ref_34 = 0;
     ref_38 = 0;
@@ -545,15 +506,15 @@ T589B70Rec* T589B70Rec::Init_589AF0(short id)
 // (+0x44, +0x48); id -1 gives null. The record has no vtable: it is the
 // 0x4C-byte entry next to C_vt62A0C0 (ctor 0x589AF0), not that class.
 MATCH_FUNC(0x589B70)
-void T589B70Rec::Load_589B70(int fd, void** tab_a, void** tab_b)
+void S589AF0::Load_589B70(int fd, void** tab_a, void** tab_b)
 {
     short id;
     sub_4BE980(fd, (char*)&field_02, 2);
     sub_4BE980(fd, (char*)&field_04, 1);
-    sub_4BE980(fd, (char*)&field_06, 2);
-    sub_4BE980(fd, (char*)&field_08, 2);
-    sub_4BE980(fd, (char*)&field_0a, 2);
-    sub_4BE980(fd, (char*)&field_0e, 2);
+    sub_4BE980(fd, (char*)&id_06, 2);
+    sub_4BE980(fd, (char*)&class_08, 2);
+    sub_4BE980(fd, (char*)&type_0a, 2);
+    sub_4BE980(fd, (char*)&terrain_0e, 2);
     sub_4BE980(fd, (char*)&field_14, 2);
     sub_4BE980(fd, (char*)&field_16, 2);
     sub_4BE980(fd, (char*)&field_18, 2);
@@ -563,12 +524,12 @@ void T589B70Rec::Load_589B70(int fd, void** tab_a, void** tab_b)
     sub_4BE980(fd, (char*)&field_24, 4);
     sub_4BE980(fd, (char*)&field_28, 1);
     sub_4BE980(fd, (char*)&field_2c, 4);
-    sub_4BE980(fd, (char*)&field_0c, 1);
+    sub_4BE980(fd, (char*)&weak_0c, 1);
     sub_4BE980(fd, (char*)&field_0d, 1);
     sub_4BE980(fd, (char*)&field_30, 2);
     sub_4BE980(fd, (char*)&field_32, 2);
-    sub_4BE980(fd, (char*)&field_10, 1);
-    sub_4BE980(fd, (char*)&field_11, 1);
+    sub_4BE980(fd, (char*)&kind_10, 1);
+    sub_4BE980(fd, (char*)&live_11, 1);
     sub_4BE980(fd, (char*)&field_12, 1);
     sub_4BE980(fd, (char*)&id, 2);
     ref_34 = (id == -1) ? 0 : tab_a[id];
@@ -587,22 +548,22 @@ void T589B70Rec::Load_589B70(int fd, void** tab_a, void** tab_b)
 // 0x589D90 — text form of 0x589B70: one fscanf line ("%hd ... %f ...", 28
 // fields; byte fields go through short temps), then the six ids resolved.
 MATCH_FUNC(0x589D90)
-void T589B70Rec::LoadText_589D90(void* f, void** tab_a, void** tab_b)
+void S589AF0::LoadText_589D90(void* f, void** tab_a, void** tab_b)
 {
     short b04, b0c, b0d, b28, b10, b11, b12;
     short i0, i1, i2, i3, i4, i5;
     fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %f %f %f %hd %f %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd",
-        &field_02, &b04, &field_06, &field_08,
-        &field_0a, &field_0e, &field_14, &field_16, &field_18, &field_1a,
+        &field_02, &b04, &id_06, &class_08,
+        &type_0a, &terrain_0e, &field_14, &field_16, &field_18, &field_1a,
         &field_1c, &field_20, &field_24, &b28, &field_2c, &b0c, &b0d,
         &field_30, &field_32, &b10, &b11, &b12,
         &i0, &i1, &i2, &i3, &i4, &i5);
     field_04 = (char)b04;
-    field_0c = (char)b0c;
+    weak_0c = (char)b0c;
     field_0d = (char)b0d;
     field_28 = (char)b28;
-    field_10 = (char)b10;
-    field_11 = (char)b11;
+    kind_10 = (char)b10;
+    live_11 = (char)b11;
     field_12 = (char)b12;
     ref_34 = (i0 == -1) ? 0 : tab_a[i0];
     ref_38 = (i1 == -1) ? 0 : tab_a[i1];
@@ -615,16 +576,16 @@ void T589B70Rec::LoadText_589D90(void* f, void** tab_a, void** tab_b)
 // 0x589F20 — write the record (0x4BEBD0) field by field in load order, then
 // the six refs as ids (+0x72 on the first four, +0x0C on the last two; -1 = null).
 MATCH_FUNC(0x589F20)
-void T589B70Rec::Save_589F20(int fd)
+void S589AF0::Save_589F20(int fd)
 {
     short id;
     sub_4BEBD0(fd, &kind_00, 2);
     sub_4BEBD0(fd, &field_02, 2);
     sub_4BEBD0(fd, &field_04, 1);
-    sub_4BEBD0(fd, &field_06, 2);
-    sub_4BEBD0(fd, &field_08, 2);
-    sub_4BEBD0(fd, &field_0a, 2);
-    sub_4BEBD0(fd, &field_0e, 2);
+    sub_4BEBD0(fd, &id_06, 2);
+    sub_4BEBD0(fd, &class_08, 2);
+    sub_4BEBD0(fd, &type_0a, 2);
+    sub_4BEBD0(fd, &terrain_0e, 2);
     sub_4BEBD0(fd, &field_14, 2);
     sub_4BEBD0(fd, &field_16, 2);
     sub_4BEBD0(fd, &field_18, 2);
@@ -634,12 +595,12 @@ void T589B70Rec::Save_589F20(int fd)
     sub_4BEBD0(fd, &field_24, 4);
     sub_4BEBD0(fd, &field_28, 1);
     sub_4BEBD0(fd, &field_2c, 4);
-    sub_4BEBD0(fd, &field_0c, 1);
+    sub_4BEBD0(fd, &weak_0c, 1);
     sub_4BEBD0(fd, &field_0d, 1);
     sub_4BEBD0(fd, &field_30, 2);
     sub_4BEBD0(fd, &field_32, 2);
-    sub_4BEBD0(fd, &field_10, 1);
-    sub_4BEBD0(fd, &field_11, 1);
+    sub_4BEBD0(fd, &kind_10, 1);
+    sub_4BEBD0(fd, &live_11, 1);
     sub_4BEBD0(fd, &field_12, 1);
     id = (ref_34 == 0) ? -1 : *(short*)((char*)ref_34 + 0x72);
     sub_4BEBD0(fd, &id, 2);

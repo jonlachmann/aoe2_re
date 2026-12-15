@@ -7,5 +7,7 @@
 
 class C_vt61D524 {
 public:
+    C_vt61D524* Init_410850();         // 0x410850 ctor body: base 0x440A90, vptr, empty +0xCEC log buffer
     C_vt61D524* D_410870(int flags);   // 0x410870 scalar deleting dtor (slot 0)
+    static void __cdecl Log_4108A0(C_vt61D524* self, char* fmt, ...);   // 0x4108A0 format into +0xCEC, debug sink
 };

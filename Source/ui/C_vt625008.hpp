@@ -20,6 +20,7 @@ public:
     C_pnl_btn* f_7f4;             // +0x7F4 load
     C_pnl_btn* f_7f8;             // +0x7F8 cancel
     C_pnl_btn* f_7fc;             // +0x7FC delete
+    int Msg_4EB080(unsigned a4, int a5);   // slot +0x64 (WM_USER)
     int Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
     void Fill_4EAF20();
     C_vt625008* D_4EAE50(int flags);   // 0x4EAE50 scalar deleting dtor (slot 0)

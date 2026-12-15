@@ -60,6 +60,7 @@ public:
     virtual void slot_28();
     virtual void slot_29();
     virtual int Done_488680();        // +0x78 0x488680
+    int M_4886C0();                   // 0x4886C0 head order (+0xA8 +0x1C) is 1 or 2
     virtual void slot_31();
     virtual void slot_32();
     virtual void slot_33();

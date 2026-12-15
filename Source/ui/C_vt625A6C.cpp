@@ -124,14 +124,8 @@ void S4FFE00::M_4FFE00(int v)
 
 // 0x4FFE20 — slot +0xC4 (child notify): the +0x7EC button -> game 0x41F5F0;
 // else the panel_ez handler.
-class S4FFE20 : public C_vt622060 {
-public:
-    char pad_484[0x7ec - 0x484];
-    C_vt621F6C* field_7ec;        // +0x7EC
-    int Notify_4FFE20(C_vt621F6C* who, int code, int a3, int a4);
-};
 MATCH_FUNC(0x4FFE20)
-int S4FFE20::Notify_4FFE20(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt625A6C::Notify_4FFE20(C_vt621F6C* who, int code, int a3, int a4)
 {
     if (who && who == field_7ec && code == 1)
     {

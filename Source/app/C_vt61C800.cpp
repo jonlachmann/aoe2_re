@@ -3,14 +3,8 @@
 
 // 0x4039B0 — two-argument constructor wrapper with type word 4.
 extern char g_vt_61C800f;
-class Sc4039B0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    Sc4039B0* Init_4039B0(int a1, int a2);
-};
 MATCH_FUNC(0x4039B0)
-Sc4039B0* Sc4039B0::Init_4039B0(int a1, int a2)
+C_vt61C800* C_vt61C800::Init_4039B0(int a1, int a2)
 {
     ((Tc4095A0*)this)->Other_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C800f;
@@ -21,28 +15,16 @@ Sc4039B0* Sc4039B0::Init_4039B0(int a1, int a2)
 extern void __stdcall sub_409600(int a1, int a2);
 // 0x4039E0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C800f;
-class Sc4039E0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    Sc4039E0* Init_4039E0(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x4039E0)
-Sc4039E0* Sc4039E0::Init_4039E0(int a1, int a2, int a3, int a4, int a5)
+C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, int a3, int a4, int a5)
 {
     sub_409600(a1, 1);
-    this->field_30 = a2;
+    this->target_30 = (T61C800Target*)a2;
     *(void**)this = &g_vt_61C800f;
     this->type_04 = 4;
-    this->field_20 = a3;
-    this->field_24 = a4;
-    this->field_28 = a5;
+    *(int*)&this->field_20 = a3;
+    *(int*)&this->field_24 = a4;
+    *(int*)&this->field_28 = a5;
     return this;
 }
 

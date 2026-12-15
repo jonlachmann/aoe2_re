@@ -13,18 +13,6 @@ public:
     void Other_4b2e30();
 };
 
-// 0x4B3740 — store two arguments then vtable call with constant one.
-struct VT4B3740 {
-    char pad_00[0x20];
-    void (__stdcall *slot_20)(int a1);
-};
-class S4B3740 {
-public:
-    char pad_00[0x118];
-    int field_118;                // +0x118
-    int field_11c;                // +0x11c
-    void M_4B3740(int a1, int a2);
-};
 MATCH_FUNC(0x4B2E10)
 C_pnl_edit* C_pnl_edit::D_4B2E10(int flags)
 {
@@ -106,12 +94,13 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
 #endif
 }
 
+// 0x4B3740 — store two arguments then vtable call with constant one.
 MATCH_FUNC(0x4B3740)
-void S4B3740::M_4B3740(int a1, int a2)
+void C_pnl_edit::M_4B3740(int a1, int a2)
 {
-    this->field_118 = a1;
-    this->field_11c = a2;
-    ((VT4B3740*)*(void**)this)->slot_20(1);
+    this->field_114[1] = a1;      // +0x118
+    this->field_114[2] = a2;      // +0x11C
+    slot_08(1);
 }
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.

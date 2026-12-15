@@ -191,4 +191,5 @@ public:
     T6280B4Owner* owner_30;       // +0x30
     T6280B4ActionList* actions_34; // +0x34
     C_vt6280B4* Init_53CC60(int a1, int a2);
+    C_vt6280B4* Init_53CD00(int a1, T6280B4Owner* a2, float x, float y, float z);
 };

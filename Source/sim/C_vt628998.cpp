@@ -57,7 +57,7 @@ C_vt628998* C_vt628998::Init_544D80(int a1, int a2)
     sub_409600(a1, 1);
     *(void**)this = &g_vt_628998f;
     this->field_40 = a2;
-    this->type_04 = 0x7b;
+    this->code_04 = 0x7b;
     return this;
 }
 
@@ -84,12 +84,8 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
 // to code 6, or code 0xD when it cannot be paid.
 #include "sim/TActionView.hpp"
 extern float g_6289f8;
-class C_vt628998_544E20 : public TActView {
-public:
-    void M_544E20(char a);
-};
 MATCH_FUNC(0x544E20)
-void C_vt628998_544E20::M_544E20(char a)
+void C_vt628998::M_544E20(char a)
 {
     if (!a)
         return;
@@ -105,12 +101,12 @@ void C_vt628998_544E20::M_544E20(char a)
 MATCH_FUNC(0x544E70)
 void C_vt628998::M_544E70(unsigned char v)
 {
-    field_0C = v;
+    state_0c = v;
     if (v == 6) {
-        char* a = (char*)field_08;
+        char* a = (char*)unit_08;
         char* b = *(char**)(a + 0xc);
         char* c = *(char**)(b + 0xa8);
-        field_2C = *(int*)(c + 0xf8);
+        *(int*)&timer_2c = *(int*)(c + 0xf8);
     }
 }
 
@@ -191,24 +187,8 @@ public:
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
 };
-class C_vt628998_544EA0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22();
-    virtual void SetCode_5C(int code);                        // +0x5C
-    int pad_04;
-    U544EA0Unit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[0x2c - 0x0d];
-    float timer_2c;               // +0x2C
-    char Update_544EA0();
-};
 MATCH_FUNC(0x544EA0)
-char C_vt628998_544EA0::Update_544EA0()
+char C_vt628998::Update_544EA0()
 {
     switch (state_0c) {
     case 13:
@@ -219,7 +199,7 @@ char C_vt628998_544EA0::Update_544EA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            U544EA0Unit* u = unit_08;
+            U544EA0Unit* u = (U544EA0Unit*)unit_08;
             rate = u->owner_0c->world_8c->dt_a8 * u->master_08->rate_104;
             float hp = u->master_08->hp_2a;
             if (hp > u->hp_30) {
@@ -231,15 +211,15 @@ char C_vt628998_544EA0::Update_544EA0()
         }
         timer_2c -= rate;
         if (timer_2c <= 0.0f) {
-            U544EA0Unit* u = unit_08;
+            U544EA0Unit* u = (U544EA0Unit*)unit_08;
             float v = 0.0f;
             if (u->res_4c == 4)
                 v = u->carry_44;
             u->Load_88(4, v + 5.0f);
-            unit_08->Done_360();
-            unit_08->owner_0c->AddAttr_78(4, 5.0f, 0);
+            ((U544EA0Unit*)unit_08)->Done_360();
+            ((U544EA0Unit*)unit_08)->owner_0c->AddAttr_78(4, 5.0f, 0);
             SetCode_5C(1);
-            U544EA0Player* p = unit_08->owner_0c;
+            U544EA0Player* p = ((U544EA0Unit*)unit_08)->owner_0c;
             if (p->id_9c == p->world_8c->viewed_94)
                 g_6645c4->M_4222C0(0x13, 0, 0);
             return 1;
@@ -255,8 +235,8 @@ char C_vt628998_544EA0::Update_544EA0()
 MATCH_FUNC(0x544FD0)
 int C_vt628998::M_544FD0()
 {
-    Vat_5c(1);
-    C544FD0* c = ((A544FD0*)field_08)->field_c->field_a8;
+    SetCode_5C(1);
+    C544FD0* c = ((A544FD0*)unit_08)->field_c->field_a8;
     float t = c->field_4;
     t += g_6289F8;
     c->field_4 = t;
@@ -268,13 +248,13 @@ int C_vt628998::M_544FD0()
 MATCH_FUNC(0x545000)
 void C_vt628998::Progress_545000(short* pct)
 {
-    if (field_0C == 1) {
+    if (state_0c == 1) {
         *pct = 100;
         return;
     }
-    char* a = (char*)field_08;
+    char* a = (char*)unit_08;
     char* b = *(char**)(a + 0xc);
     char* c = *(char**)(b + 0xa8);
     float t = *(float*)(c + 0xf8);
-    *pct = (short)((t - *(float*)&field_2C) / t * 100.0f);
+    *pct = (short)((t - timer_2c) / t * 100.0f);
 }

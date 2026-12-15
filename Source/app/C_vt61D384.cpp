@@ -233,22 +233,6 @@ void C_vt61D384::Clear_40CA20()
 }
 
 #ifndef MATCHED_NATIVE
-class B40B6B0 {
-public:
-    B40B6B0(char* name, int id, int player, int a4);   // 0x411450
-    ~B40B6B0();
-    void* vtbl_00;                // +0x00
-    char pad_04[0xf0 - 4];
-};
-class N40B6B0 {
-public:
-    N40B6B0();                    // 0x40B4F0
-    ~N40B6B0();
-    char pad_00[0x6c];
-    N40B6B0* next_6c;             // +0x6C
-    N40B6B0* prev_70;             // +0x70
-    char pad_74[0x80 - 0x74];
-};
 class T_40B6B0 : public B40B6B0 {
 public:
     int field_f0;                 // +0xF0
@@ -302,22 +286,6 @@ public:
     N40B7D0* next_6c;             // +0x6C
     N40B7D0* prev_70;             // +0x70
     char pad_74[0x80 - 0x74];
-};
-class T_40B7D0 : public B40B6B0 {
-public:
-    int field_f0;                 // +0xF0
-    N40B6B0 list_f4;              // +0xF4
-    int field_174;                // +0x174
-    N40B6B0 list_178;             // +0x178
-    char name_1f8[0x104];         // +0x1F8
-    float field_2fc;              // +0x2FC
-    float field_300;              // +0x300
-    float field_304;              // +0x304
-    int field_308;                // +0x308
-    int field_30c;                // +0x30C
-    int field_310;                // +0x310
-
-    T_40B7D0(int a1, int fd);
 };
 MATCH_FUNC(0x40B7D0)
 T_40B7D0::T_40B7D0(int a1, int fd)

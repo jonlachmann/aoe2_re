@@ -1,22 +1,26 @@
 // C_vt628280 — vtable class 0x628280 (skeleton: Source/skeleton/sim/
 // C_vt628280_628280.h). This TU carries the 11-byte vtable store plus thiscall
-// tail-jump into 0x409630 (method 0x53E8D0). The target is a placeholder until
-// its class TU carries the body.
+// tail-jump into 0x409630 (method 0x53E8D0). Base: the unit action (0x61D2C0
+// layout, sim/TActionView.hpp); code 0x87 (gold cart / relic pickup).
 #pragma once
 
 #include "Function.hpp"
 #include "sim/T409630.hpp"
+#include "sim/TActionView.hpp"
 
-class C_vt628280 {
+class U628280;   // the unit / drop site (TActUnit + carried resource), sim/C_vt628280.cpp
+class C_vt628280 : public TActView {
 public:
-    char pad_0[0x4];
-    short type_04;                // +4
-    char pad_6[0x2];
-    int* field_8;   // +0x8
-    void Init_53E8D0();
+    C_vt628280* Init_53E820(int a1, int a2);
     C_vt628280* D_53E850(int flags);   // 0x53E850 scalar deleting dtor
-    int Get_53F060();
+    void Init_53E8D0();
+    void M_53E8E0(char ok);                      // slot +0x1C
+    void SetState_53E9B0(unsigned char s);       // slot +0x5C
     int M_53F020();
     int M_53F040();
-    C_vt628280* Init_53E820(int a1, int a2);
+    int Get_53F060();
+    int M_53F070();                              // slot +0x2C
+    int M_53F0B0(U628280* o, float x, float y, float z);   // slot +0x30
+    int M_53F150(U628280* o, float x, float y, float z);   // slot +0x34
+    void M_53F200();
 };

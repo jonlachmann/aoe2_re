@@ -324,11 +324,14 @@ public:
 };
 
 struct E_402890;   // TU-local view in app/C_vt61C524.cpp
+class U_402110;   // TU-local view in app/C_vt61C524.cpp (target unit)
+struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
+struct E_409BD0;
 class C_vt61C524 {
 public:
     virtual void Vt_0();
     virtual int M_4097C0(U61C524* a1);  // slot +0x04
-    virtual void Vt_2();
+    virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
     virtual C_vt61CAB4* M_409810(int a1);  // slot +0x0C
     virtual void Vt_4();
     virtual void Vt_5();
@@ -342,8 +345,8 @@ public:
     virtual void Vt_13();
     virtual void Vt_14();
     virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
+    virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)
+    virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);  // slot +0x44
     virtual void Vt_18();
     virtual U61C524* M_409E20();  // slot +0x4C
     virtual void Vt_20();
@@ -409,6 +412,9 @@ public:
     void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
     void StateName_409CC0(char* buf);
     void Save_4013F0(int fd);
+    C_vt61C524* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
+    C_vt61C524* Init_409600(int a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
+    int Retarget_402110(U_402110* t, int a2, int a3, int a4);   // 0x402110
 };
 
 // Actions the action classes queue on their +0x34 list (0x4073F0 move to a

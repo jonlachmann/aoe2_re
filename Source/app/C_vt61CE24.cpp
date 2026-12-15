@@ -28,7 +28,7 @@ int C_vt61CE24::M_4079B0()
             return 1;
         return 0;
     }
-    if (((T52B460Target*)this->field_08)->Method_52B510((int)this->field_20, (int)this->field_24, this->field_28) <= this->field_40)
+    if (((T52B460Target*)this->field_08)->Method_52B510((int)this->field_20, (int)this->field_24, this->field_28i) <= this->field_40)
         return 1;
     return 0;
 }
@@ -51,12 +51,7 @@ extern void sub_4114F0();
 // module's name string and id (0x3ED / 0x3F0 / 0x3F1), then the derived vtable.
 #include "app/C_vt61D604.hpp"
 #include "matched_mem.h"
-class C_vt61D608Ctors : public C_vt61D608 {
-public:
-    C_vt61D608Ctors* Init_4107F0(int a4, int player);
-    C_vt61D608Ctors* Init_411980(int a4, int player);
-    C_vt61D608Ctors* Init_4119E0(int a4, int player);
-};
+// (ctors declared in app/C_vt61D4E8.hpp, C_vt61D6C8.hpp, C_vt61D704.hpp)
 
 // 0x4119D0 — install the vtable at 0x61D6C8 and forward to 0x4114F0.
 
@@ -443,7 +438,7 @@ void S40SetBulk::SetInt_40CBC0(int v)
     *(int*)((char*)this + 0xf0) = v;
 }
 MATCH_FUNC(0x4107F0)
-C_vt61D608Ctors* C_vt61D608Ctors::Init_4107F0(int a4, int player)
+C_vt61D4E8* C_vt61D4E8::Init_4107F0(int a4, int player)
 {
     Init_411450((char*)ADDR(0x64d3bc), 0x3ed, player, a4);
     vtbl_00 = (void*)0x61d4e8;
@@ -472,7 +467,7 @@ C_vt61D608* C_vt61D608::D_411430(int flags)
     return this;
 }
 MATCH_FUNC(0x411980)
-C_vt61D608Ctors* C_vt61D608Ctors::Init_411980(int a4, int player)
+C_vt61D6C8* C_vt61D6C8::Init_411980(int a4, int player)
 {
     Init_411450((char*)ADDR(0x64d46c), 0x3f0, player, a4);
     vtbl_00 = (void*)0x61d6c8;
@@ -493,7 +488,7 @@ void C_vt61D6C8::M_4119D0()
     sub_4114F0();
 }
 MATCH_FUNC(0x4119E0)
-C_vt61D608Ctors* C_vt61D608Ctors::Init_4119E0(int a4, int player)
+C_vt61D704* C_vt61D704::Init_4119E0(int a4, int player)
 {
     Init_411450((char*)ADDR(0x64d478), 0x3f1, player, a4);
     vtbl_00 = (void*)0x61d704;
@@ -1122,58 +1117,26 @@ public:
     T48C860Vec acc;               // +0x0C
     T48C860Mover();               // 0x4A68A0
 };
-class T48C860Unit {
-public:
-    virtual void v00();
-    char pad_04[0x4e - 4];
-    char b_4e;                                // +0x4E
-    char pad_4f[0xa8 - 0x4f];
-    int f_a8, f_ac, f_b0, f_b4, f_b8, f_bc;   // +0xA8..+0xBC
-    char f_c0;                                // +0xC0
-    char pad_c1[3];
-    int f_c4, f_c8, f_cc, f_d0;               // +0xC4..+0xD0
-    char f_d4, f_d5;                          // +0xD4/+0xD5
-    char pad_d6[2];
-    char* records_d8;                         // +0xD8, 12-byte stride
-    int count_dc;                             // +0xDC
-    int f_e0;                                 // +0xE0
-    char vec_e4[12];                          // +0xE4
-    char vec_f0[12];                          // +0xF0
-    char vec_fc[12];                          // +0xFC
-    T48C860Path* path_108;                    // +0x108
-    T48C860Path* path_10c;                    // +0x10C
-    char* mover_110;                          // +0x110
-    int f_114;                                // +0x114
-    int f_118;                                // +0x118
-    char f_11c[12];                           // +0x11C
-    int f_128;                                // +0x128
-    void Base_41A3B0(void* fd);
-    void Save_48C860(void* fd);
-    void Reset_492340(int fd);
-    void Base_41A280(int fd, int a2);
-    int Grow_48E4F0(int n);
-    int Load_48C430(int fd, int a2);
-};
 MATCH_FUNC(0x48C430)
-int T48C860Unit::Load_48C430(int fd, int a2)
+int C_vt61CE24::Load_48C430(int fd, int a2)
 {
     Reset_492340(fd);
     Base_41A280(fd, a2);
-    b_4e = 0x1e;
-    sub_4BE980(fd, (char*)&f_a8, 4);
-    sub_4BE980(fd, (char*)&f_ac, 4);
-    sub_4BE980(fd, (char*)&f_b0, 4);
-    sub_4BE980(fd, (char*)&f_b4, 4);
-    sub_4BE980(fd, (char*)&f_b8, 4);
-    sub_4BE980(fd, (char*)&f_bc, 4);
-    sub_4BE980(fd, (char*)&f_c4, 4);
-    sub_4BE980(fd, (char*)&f_c8, 4);
-    sub_4BE980(fd, (char*)&f_cc, 4);
-    sub_4BE980(fd, (char*)&f_d0, 4);
-    sub_4BE980(fd, &f_d4, 1);
-    sub_4BE980(fd, &f_d5, 1);
+    byte_4e = 0x1e;
+    sub_4BE980(fd, (char*)&field_A8, 4);
+    sub_4BE980(fd, (char*)&field_AC, 4);
+    sub_4BE980(fd, (char*)&field_B0, 4);
+    sub_4BE980(fd, (char*)&field_B4, 4);
+    sub_4BE980(fd, (char*)&field_B8, 4);
+    sub_4BE980(fd, (char*)&field_BC, 4);
+    sub_4BE980(fd, (char*)&field_C4, 4);
+    sub_4BE980(fd, (char*)&field_C8, 4);
+    sub_4BE980(fd, (char*)&field_CC, 4);
+    sub_4BE980(fd, (char*)&field_D0, 4);
+    sub_4BE980(fd, (char*)&byte_D4, 1);
+    sub_4BE980(fd, &byte_D5, 1);
     if (g_6611fc >= 9.58f)
-        sub_4BE980(fd, &f_c0, 1);
+        sub_4BE980(fd, &field_C0, 1);
     int n;
     T48C860Path* prev = 0;
     sub_4BE980(fd, (char*)&n, 4);
@@ -1185,33 +1148,33 @@ int T48C860Unit::Load_48C430(int fd, int a2)
         p->next_04 = prev;
         prev = p;
     }
-    path_108 = prev;
+    field_108 = prev;
     if (g_6611fc >= 10.1f) {
         int has;
         sub_4BE980(fd, (char*)&has, 4);
         if (has == 1) {
-            path_10c = new T48C860Path();
-            if (!path_10c)
+            field_10C = new T48C860Path();
+            if (!field_10C)
                 return 0;
-            path_10c->Load_4A6C90(fd);
+            ((T48C860Path*)field_10C)->Load_4A6C90(fd);
         }
     }
     int has2;
     T48C860Vec v;
     sub_4BE980(fd, (char*)&has2, 4);
     if (has2 == 1) {
-        mover_110 = (char*)new T48C860Mover();
-        if (!mover_110)
+        field_110 = new T48C860Mover();
+        if (!field_110)
             return 0;
         sub_4BE980(fd, (char*)&v, 12);
-        ((T48C860Mover*)mover_110)->vel = v;
+        ((T48C860Mover*)field_110)->vel = v;
         sub_4BE980(fd, (char*)&v, 12);
-        ((T48C860Mover*)mover_110)->acc = v;
+        ((T48C860Mover*)field_110)->acc = v;
     }
-    sub_4BE980(fd, vec_e4, 12);
-    sub_4BE980(fd, vec_f0, 12);
-    sub_4BE980(fd, vec_fc, 12);
-    sub_4BE980(fd, (char*)&f_114, 4);
+    sub_4BE980(fd, (char*)&vec_E4, 12);
+    sub_4BE980(fd, (char*)&vec_F0, 12);
+    sub_4BE980(fd, (char*)&vec_FC, 12);
+    sub_4BE980(fd, (char*)&field_114, 4);
     int cnt;
     sub_4BE980(fd, (char*)&cnt, 4);
     if (cnt > 0) {
@@ -1219,20 +1182,20 @@ int T48C860Unit::Load_48C430(int fd, int a2)
             return 0;
         for (int j = 0; j < cnt; j++) {
             sub_4BE980(fd, (char*)&v, 12);
-            ((T48C860Vec*)records_d8)[j] = v;
+            ((T48C860Vec*)records)[j] = v;
         }
     }
-    count_dc = cnt;
+    count = cnt;
     if (g_6611fc >= 10.05f) {
-        sub_4BE980(fd, (char*)&f_118, 4);
-        sub_4BE980(fd, f_11c, 12);
+        sub_4BE980(fd, (char*)&field_118, 4);
+        sub_4BE980(fd, field_11C, 12);
         if (g_6611fc >= 10.06f)
-            sub_4BE980(fd, (char*)&f_128, 4);
+            sub_4BE980(fd, (char*)&field_128, 4);
         else
-            f_128 = 0;
+            field_128 = 0;
     } else {
-        f_118 = 0;
-        f_128 = 0;
+        field_118 = 0;
+        field_128 = 0;
     }
     if (g_6611fc == 10.64f) {
         int tmp;
@@ -1247,55 +1210,55 @@ int T48C860Unit::Load_48C430(int fd, int a2)
 // the three +0xE4/+0xF0/+0xFC vectors, +0x114, the +0xD8 record array
 // (+0xDC count, 12 bytes each), +0x118, +0x11C and +0x128.
 MATCH_FUNC(0x48C860)
-void T48C860Unit::Save_48C860(void* fd)
+void C_vt61CE24::Save_48C860(void* fd)
 {
     Base_41A3B0(fd);
-    sub_4BEBD0(fd, &f_a8, 4);
-    sub_4BEBD0(fd, &f_ac, 4);
-    sub_4BEBD0(fd, &f_b0, 4);
-    sub_4BEBD0(fd, &f_b4, 4);
-    sub_4BEBD0(fd, &f_b8, 4);
-    sub_4BEBD0(fd, &f_bc, 4);
-    sub_4BEBD0(fd, &f_c4, 4);
-    sub_4BEBD0(fd, &f_c8, 4);
-    sub_4BEBD0(fd, &f_cc, 4);
-    sub_4BEBD0(fd, &f_d0, 4);
-    sub_4BEBD0(fd, &f_d4, 1);
-    sub_4BEBD0(fd, &f_d5, 1);
-    sub_4BEBD0(fd, &f_c0, 1);
+    sub_4BEBD0(fd, &field_A8, 4);
+    sub_4BEBD0(fd, &field_AC, 4);
+    sub_4BEBD0(fd, &field_B0, 4);
+    sub_4BEBD0(fd, &field_B4, 4);
+    sub_4BEBD0(fd, &field_B8, 4);
+    sub_4BEBD0(fd, &field_BC, 4);
+    sub_4BEBD0(fd, &field_C4, 4);
+    sub_4BEBD0(fd, &field_C8, 4);
+    sub_4BEBD0(fd, &field_CC, 4);
+    sub_4BEBD0(fd, &field_D0, 4);
+    sub_4BEBD0(fd, (char*)&byte_D4, 1);
+    sub_4BEBD0(fd, &byte_D5, 1);
+    sub_4BEBD0(fd, &field_C0, 1);
     int n = 0;
-    T48C860Path* p = path_108;
+    T48C860Path* p = (T48C860Path*)field_108;
     while (p) {
         p = p->next_04;
         n++;
     }
     sub_4BEBD0(fd, &n, 4);
     for (int i = 0; i < n; i++) {
-        T48C860Path* q = path_108;
+        T48C860Path* q = (T48C860Path*)field_108;
         for (int k = n - i - 1; k > 0; k--)
             q = q->next_04;
         q->Save_4A6BF0(fd);
     }
-    int has = path_10c != 0;
+    int has = field_10C != 0;
     sub_4BEBD0(fd, &has, 4);
     if (has == 1)
-        path_10c->Save_4A6BF0(fd);
-    int has2 = mover_110 != 0;
+        ((T48C860Path*)field_10C)->Save_4A6BF0(fd);
+    int has2 = field_110 != 0;
     sub_4BEBD0(fd, &has2, 4);
     if (has2 == 1) {
-        sub_4BEBD0(fd, mover_110, 12);
-        sub_4BEBD0(fd, mover_110 + 12, 12);
+        sub_4BEBD0(fd, field_110, 12);
+        sub_4BEBD0(fd, (char*)field_110 + 12, 12);
     }
-    sub_4BEBD0(fd, vec_e4, 12);
-    sub_4BEBD0(fd, vec_f0, 12);
-    sub_4BEBD0(fd, vec_fc, 12);
-    sub_4BEBD0(fd, &f_114, 4);
-    sub_4BEBD0(fd, &count_dc, 4);
-    for (int j = 0; j < count_dc; j++)
-        sub_4BEBD0(fd, records_d8 + j * 12, 12);
-    sub_4BEBD0(fd, &f_118, 4);
-    sub_4BEBD0(fd, f_11c, 12);
-    sub_4BEBD0(fd, &f_128, 4);
+    sub_4BEBD0(fd, (char*)&vec_E4, 12);
+    sub_4BEBD0(fd, (char*)&vec_F0, 12);
+    sub_4BEBD0(fd, (char*)&vec_FC, 12);
+    sub_4BEBD0(fd, &field_114, 4);
+    sub_4BEBD0(fd, &count, 4);
+    for (int j = 0; j < count; j++)
+        sub_4BEBD0(fd, (char*)records + j * 12, 12);
+    sub_4BEBD0(fd, &field_118, 4);
+    sub_4BEBD0(fd, field_11C, 12);
+    sub_4BEBD0(fd, &field_128, 4);
 }
 
 // 0x48CAE0 — vtable +0x40: set the graphic (null = the unit's default at
@@ -1310,8 +1273,8 @@ void C_vt61CE24::SetGraphic_48CAE0(void* p)
     if (!p)
         p = ((T48CAE0Unit*)field_08)->field_18;
     if (field_10 != p) {
-        field_14 = field_10;
-        SetGraphic_52A380(p);
+        field_14 = (int)field_10;
+        C_vt627094::SetGraphic_52A380((int)p);
         SyncFacing_48CE80();
     }
 }
@@ -1618,7 +1581,7 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
 MATCH_FUNC(0x48D400)
 float C_vt61CE24::SetZ_48D400(float z)
 {
-    if (SetZ_52A340(z) == z)
+    if (C_vt627094::SetZ_52A340(z) == z)
         field_C0 = 1;
     else
         field_C0 = 0;
@@ -3023,7 +2986,7 @@ int C_vt61CE24::UseCC_4921B0()
 {
     int* p = ((S492100Sub*)field_08)->field_cc;
     if (p != 0) {
-        SetGraphic_48CAE0(p);
+        SetGraphic_52A380((int)p);
         return 1;
     }
     return 0;
@@ -3034,7 +2997,7 @@ int C_vt61CE24::UseC8_4921D0()
 {
     int* p = ((S492100Sub*)field_08)->field_c8;
     if (p != 0) {
-        SetGraphic_48CAE0(p);
+        SetGraphic_52A380((int)p);
         return 1;
     }
     return 0;
@@ -3045,7 +3008,7 @@ int C_vt61CE24::M_4921F0()
 {
     char* q = ((T4921F0*)field_08)->field_18;
     if (q != 0) {
-        SetGraphic_48CAE0(q);
+        SetGraphic_52A380((int)q);
         return 1;
     }
     return 0;
@@ -3238,26 +3201,6 @@ void C_vt61CE24::M_52A440(int v)
 }
 
 
-class S52ADSub {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vat_1c(int a, int b);
-};
-
-class S52ADE0 {
-public:
-    char pad_00[0x10];
-    int field_10;
-    char pad_14[0x18 - 0x14];
-    S52ADSub* field_18;
-    void Call_52ADE0(int v);
-};
 
 class S57SetBulk {
 public:
@@ -3277,10 +3220,7 @@ class Td532eb0 {
 public:
     void Other_532eb0();
 };
-class Sd532DC0 {
-public:
-    Sd532DC0* D_532DC0(int flags);
-};
+#include "sim/C_vt627844.hpp"
 
 // sub_5336C0 (VA 0x5336C0) - C_vt627844 slot +0x24 update: class-specific
 // resource gain/decay on field_44, the +0x19d sprite overlay toggle, then the
@@ -3376,45 +3316,6 @@ public:
     virtual void V330(float x, float y, float z, C_vt627844* o, int a, int b);  // +0x330
 };
 
-class C5336C0Base {
-public:
-    unsigned char M_435AD0();
-};
-
-class C_vt627844 : public C5336C0Base {
-public:
-    void* vtbl;
-    int field_04;
-    T5336C0Master* field_08;      // +0x08
-    T5336C0Player* field_0c;      // +0x0c
-    char pad_10[0x18 - 0x10];
-    T5336C0Sprites* field_18;     // +0x18
-    char pad_1c[0x30 - 0x1c];
-    float field_30;               // +0x30 hp
-    char pad_34;
-    unsigned char field_35;       // +0x35
-    char pad_36[0x38 - 0x36];
-    float field_38;               // +0x38
-    float field_3c;               // +0x3c
-    float field_40;               // +0x40
-    float field_44;               // +0x44
-    unsigned char field_48;       // +0x48
-    char pad_49[0x4c - 0x49];
-    short field_4c;               // +0x4c
-    char pad_4e[0x6c - 0x4e];
-    T5336C0Check4175B0* field_6c; // +0x6c
-    char pad_70[0x130 - 0x70];
-    T5336C0Check4060A0* field_130; // +0x130
-    char pad_134[0x170 - 0x134];
-    short field_170[6];           // +0x170
-    short field_17c;              // +0x17c
-    char pad_17e[0x19d - 0x17e];
-    char field_19d;               // +0x19d
-    char pad_19e[0x1a8 - 0x19e];
-    float field_1a8;              // +0x1a8
-
-    unsigned char Update_5336C0();
-};
 
 class Td55cd10 {
 public:
@@ -3423,39 +3324,27 @@ public:
 
 
 
+#include "sim/C_vt627094.hpp"
 MATCH_FUNC(0x52ADE0)
-void S52ADE0::Call_52ADE0(int v)
+void C_vt627094::Call_52ADE0(int v)
 {
     if (field_10 != 0 && field_18 != 0)
-        field_18->Vat_1c(field_10, v);
+        field_18->Set_1C((int)field_10, v);
 }
 
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
-class T52AE00 {
-public:
-    virtual void Vt_0();
-    virtual short Vat_4(int v);
-};
-class S52AE00 {
-public:
-    char pad_00[0x10];
-    int field_10;
-    char pad_14[0x18 - 0x14];
-    T52AE00* field_18;
-    short M_52AE00();
-};
 
 MATCH_FUNC(0x52AE00)
-short S52AE00::M_52AE00()
+short C_vt627094::M_52AE00()
 {
     if (field_10 != 0 && field_18 != 0)
-        return field_18->Vat_4(field_10);
+        return field_18->Frame_04((int)field_10);
     return 0;
 }
 MATCH_FUNC(0x532DC0)
-Sd532DC0* Sd532DC0::D_532DC0(int flags)
+C_vt627844* C_vt627844::D_532DC0(int flags)
 {
     ((Td532eb0*)this)->Other_532eb0();
     if (flags & 1)
@@ -3466,54 +3355,54 @@ Sd532DC0* Sd532DC0::D_532DC0(int flags)
 MATCH_FUNC(0x5336C0)
 unsigned char C_vt627844::Update_5336C0()
 {
-    T5336C0Master* m = field_08;
+    T5336C0Master* m = (T5336C0Master*)field_08;
     if (m->field_16 == 0x12 && field_48 == 2) {
-        field_44 += field_0c->field_8c->field_a8 * field_0c->field_a8->field_8c;
+        field_44 += ((T5336C0Player*)field_0c)->field_8c->field_a8 * ((T5336C0Player*)field_0c)->field_a8->field_8c;
         if (!(field_44 < 100.0f))
             field_44 = 100.0f;
         field_4c = 0x22;
     }
     if (m->field_16 == 0x35 && field_48 == 2) {
-        field_44 += field_0c->field_a8->field_14c * field_0c->field_8c->field_a8;
+        field_44 += ((T5336C0Player*)field_0c)->field_a8->field_14c * ((T5336C0Player*)field_0c)->field_8c->field_a8;
         if (!(field_44 < 100.0f))
             field_44 = 100.0f;
         field_4c = 0x22;
     }
     if (m->field_16 == 0x28 && field_44 > 0.0f) {
-        field_17c -= field_0c->field_8c->field_18;
-        if (field_17c <= 0) {
+        field_17C -= ((T5336C0Player*)field_0c)->field_8c->field_18;
+        if (field_17C <= 0) {
             field_44 -= 1.0f;
             for (int i = 0; i < 6; i++)
                 field_170[i]--;
-            field_17c = (short)(field_0c->field_a8->field_104 * 1000.0f);
+            field_17C = (short)(((T5336C0Player*)field_0c)->field_a8->field_104 * 1000.0f);
         }
     }
-    if (field_08->field_1b0 == 2 && field_08->field_1ac > -1) {
-        if (field_6c && field_6c->Check_4175B0() && !field_130->Check_4060A0()) {
-            if (!field_19d) {
-                int id = field_0c->field_8c->field_44[field_08->field_1ac];
-                field_18->M_41A760(id, 0x3c, 0, 0, field_35);
-                field_18->Set_41AC00(id, 2);
-                field_19d = 1;
+    if (((T5336C0Master*)field_08)->field_1b0 == 2 && ((T5336C0Master*)field_08)->field_1ac > -1) {
+        if (field_6c && ((T5336C0Check4175B0*)field_6c)->Check_4175B0() && !((T5336C0Check4060A0*)field_130)->Check_4060A0()) {
+            if (!field_19D) {
+                int id = ((T5336C0Player*)field_0c)->field_8c->field_44[((T5336C0Master*)field_08)->field_1ac];
+                ((T5336C0Sprites*)field_18)->M_41A760(id, 0x3c, 0, 0, field_35);
+                ((T5336C0Sprites*)field_18)->Set_41AC00(id, 2);
+                field_19D = 1;
             }
-        } else if (field_19d) {
-            field_18->Other_41A820(field_0c->field_8c->field_44[field_08->field_1ac]);
-            field_19d = 0;
+        } else if (field_19D) {
+            ((T5336C0Sprites*)field_18)->Other_41A820(((T5336C0Player*)field_0c)->field_8c->field_44[((T5336C0Master*)field_08)->field_1ac]);
+            field_19D = 0;
         }
     }
     if (field_30 < 1.0f && field_48 == 2) {
-        short id = field_08->field_10;
+        short id = ((T5336C0Master*)field_08)->field_10;
         if (id == 0x20f || id == 0x210 || id == 0x2c2)
             ((T5336C0Vt*)this)->V330(field_38, field_3c, field_40, this, 0, 0);
     }
     unsigned char r = M_435AD0();
-    T5336C0Master* u = field_08;
+    T5336C0Master* u = (T5336C0Master*)field_08;
     if ((u->field_10 == 0x2b4 || u->field_10 == 0x2b6) && field_30 >= 1.0f) {
-        T5336C0Player* p = field_0c;
+        T5336C0Player* p = (T5336C0Player*)field_0c;
         if (p->field_a8->field_180 > 0.0f && u->field_2a > field_30) {
-            field_1a8 += p->field_8c->field_a8;
-            while (field_1a8 >= p->field_a8->field_180) {
-                field_1a8 -= p->field_a8->field_180;
+            field_1A8 += p->field_8c->field_a8;
+            while (field_1A8 >= p->field_a8->field_180) {
+                field_1A8 -= p->field_a8->field_180;
                 field_30 += 1.0f;
                 if (field_30 >= u->field_2a) {
                     field_30 = u->field_2a;
@@ -3599,7 +3488,7 @@ MATCH_FUNC(0x52B330)
 void C_vt61CE24::Set_52B330(unsigned short a, int b)
 {
     field_4C = a;
-    field_44 = b;
+    field_44i = b;
 }
 
 MATCH_FUNC(0x52BC80)
@@ -3626,7 +3515,7 @@ int C_vt61CE24::Get_52C6A0()
 MATCH_FUNC(0x52AF30)
 void C_vt61CE24::M_52AF30()
 {
-    T52AF30Sub* sub = field_20;
+    T52AF30Sub* sub = (T52AF30Sub*)field_20;
     if (sub)
         sub->Vat_EC(this);
 }

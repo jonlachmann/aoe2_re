@@ -782,14 +782,9 @@ public:
     char pad_00[0x74];
     T62AAE0XBTech** techs_74;     // +0x74
 };
-class T62AAE0Line : public C_vt62AAE0 {
-public:
-    void Do105_58B360(T58B360Cmd* c);
-    void Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out);
-};
 
 MATCH_FUNC(0x58B360)
-void T62AAE0Line::Do105_58B360(T58B360Cmd* c)
+void C_vt62AAE0::Do105_58B360(T58B360Cmd* c)
 {
     int count = c->count;
     int* ids = c->ids;
@@ -843,7 +838,7 @@ found:
 }
 
 MATCH_FUNC(0x58B5F0)
-void T62AAE0Line::Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out)
+void C_vt62AAE0::Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out)
 {
     int dx, dy;
     if (x0 == x1)

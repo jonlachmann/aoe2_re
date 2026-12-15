@@ -19,15 +19,10 @@ extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* hwnd, unsigned
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
-class S424BE0 {
-public:
-    void* hwnd_0;                 // +0x00
-    void Post_424BE0(int msg, int param);
-};
 MATCH_FUNC(0x424BE0)
-void S424BE0::Post_424BE0(int msg, int param)
+void S424BC0::Post_424BE0(int msg, int param)
 {
-    PostMessageA(hwnd_0, 0x400, msg, param);
+    PostMessageA((void*)field_0, 0x400, msg, param);
     ((Log4Fn_424BE0)sub_4378C0)(g_669558,
         "COMM: Send msg to window WM_USER  Msg=%d  Param=%d ", msg, param);
 }
@@ -49,7 +44,7 @@ void S424BC0::M_424C20(long hr, const char* where)
     field_4 = hr;
     switch (hr) {
     case (long)0x80004002:
-        ((S424BE0*)this)->Post_424BE0(0x17b5, 0);
+        Post_424BE0(0x17b5, 0);
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No Interface");
         break;
     case (long)0x80004001:
@@ -66,14 +61,14 @@ void S424BC0::M_424C20(long hr, const char* where)
         break;
     case (long)0x80004005:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! GENERIC (Undefined) ERROR ");
-        ((S424BE0*)this)->Post_424BE0(0x17b5, 0);
+        Post_424BE0(0x17b5, 0);
         break;
     case (long)0x80004004:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Aborted");
         break;
     case (long)0x80070005:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM error Access Denied");
-        ((S424BE0*)this)->Post_424BE0(0x17b7, 0);
+        Post_424BE0(0x17b7, 0);
         break;
     case (long)0x80070057:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Params");
@@ -92,14 +87,14 @@ void S424BC0::M_424C20(long hr, const char* where)
         break;
     case (long)0x8877000A:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Access Denied - busy service or invalid use of host commands.");
-        ((S424BE0*)this)->Post_424BE0(0x17b7, 0);
+        Post_424BE0(0x17b7, 0);
         break;
     case (long)0x8877001E:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Buffer size failure (SMALL)");
         break;
     case (long)0x88770028:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't Add Player");
-        ((S424BE0*)this)->Post_424BE0(0x17b4, 0);
+        Post_424BE0(0x17b4, 0);
         break;
     case (long)0x88770032:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't Create Group");
@@ -154,7 +149,7 @@ void S424BC0::M_424C20(long hr, const char* where)
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The secure password is invalid.");
         break;
     case (long)0x8877014A:
-        ((S424BE0*)this)->Post_424BE0(0x17b4, 0);
+        Post_424BE0(0x17b4, 0);
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The session is in the process of connecting");
         break;
     case (long)0x887700D2:
@@ -171,22 +166,22 @@ void S424BC0::M_424C20(long hr, const char* where)
         break;
     case (long)0x88770136:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Lost connection to session.");
-        ((S424BE0*)this)->Post_424BE0(0x17b1, 0);
+        Post_424BE0(0x17b1, 0);
         break;
     case (long)0x887700F0:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! COMM TIMEOUT Rcvd from HOST connection.");
-        ((S424BE0*)this)->Post_424BE0(0x17c2, 0);
+        Post_424BE0(0x17c2, 0);
         break;
     case (long)0x887700FA:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Communications / Session is Unavailable");
-        ((S424BE0*)this)->Post_424BE0(0x17b4, 0);
+        Post_424BE0(0x17b4, 0);
         break;
     case (long)0x88770140:
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unknown application specified");
-        ((S424BE0*)this)->Post_424BE0(0x17b7, 0);
+        Post_424BE0(0x17b7, 0);
         break;
     case (long)0x88770118:
-        ((S424BE0*)this)->Post_424BE0(0x17b7, 0);
+        Post_424BE0(0x17b7, 0);
         ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! User Cancel");
         break;
     case (long)0x887703E8:

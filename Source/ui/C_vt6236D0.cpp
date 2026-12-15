@@ -6,26 +6,8 @@
 
 
 #include "ui/T4BF1C0.hpp"
-struct S4C2900Rec {
-    int x;                        // +0x00
-    int y;                        // +0x04
-    int radius;                   // +0x08
-    int weight;                   // +0x0C
-};
-struct S4C2610Rec { int v[6]; };   // 0x18-byte placement record
+#include "ui/C_vt623804.hpp"   // the elevation generator (0x4C25B0..0x4C2B50)
 struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h); };
-class C_vt623804 : public C_cluster_4BF6B0 {
-public:
-    S4C2610Rec rec_38[99];        // +0x38..+0x980
-    int count_980;                // +0x980 record count
-    S4C2900Rec rec_984[99];       // +0x984..+0xFB4 (99 0x10-byte records)
-    int count_fb4;                // +0xFB4 record count (object ends at 0xFB8)
-    C_vt623804* Init_4C25B0(int a1, int a2, int a3);
-    void M_4C2900();
-    char Gen_4C2610();
-    char Place_4C2B50(S4C2610Rec r);
-    float M_4C2A00(int t, int x, int y);   // 0x4C2A00 (thiscall at this site)
-};
 #include "ui/RmMap_4C2790.hpp"
 
 extern int __cdecl sub_5FCA45();   // rand

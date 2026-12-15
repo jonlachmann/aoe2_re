@@ -241,13 +241,9 @@ public:
     C_vt621F6C* field_100;        // +0x100
     C_vt621F6C* field_104;        // +0x104
 };
-class C_pnl_btn_4B2C50 : public C_pnl_btn {
-public:
-    C_pnl_btn_4B2C50Owner* field_2d4; // +0x2D4
-    int M_4B2C50(int x, int y, int ctrl, int shift);
-};
+#include "ui/C_vt622838.hpp"
 MATCH_FUNC(0x4B2C50)
-int C_pnl_btn_4B2C50::M_4B2C50(int x, int y, int ctrl, int shift)
+int C_vt622838::M_4B2C50(int x, int y, int ctrl, int shift)
 {
     if (field_68 != 0)
     {
@@ -310,45 +306,24 @@ void S4AF7D0::M_4AF7D0(int a, int b, int c)
 }
 
 // 0x4AF800/0x4AF830 — bounded two-table setters on the +0x20 refresh slot.
-class S4AF830 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_20(int v);
-
-    char pad_04[0x214 - 4];
-    int array_214[9];             // +0x214
-    int array_238[9];             // +0x238
-    int array_25c[9];             // +0x25C
-    int array_280[9];             // +0x280
-
-    void Set_4AF800(int index, int a, int b);
-    void Set_4AF830(int index, int a, int b);
-};
 MATCH_FUNC(0x4AF800)
-void S4AF830::Set_4AF800(int index, int a, int b)
+void C_pnl_btn::M_4AF800(int index, int a, int b)
 {
     if (index < 0 || index > 8)
         return;
-    array_214[index] = a;
-    array_238[index] = b;
-    Vt_20(1);
+    field_214[index] = a;
+    field_238[index] = b;
+    slot_08(1);
 }
 
 MATCH_FUNC(0x4AF830)
-void S4AF830::Set_4AF830(int index, int a, int b)
+void C_pnl_btn::M_4AF830(int index, int a, int b)
 {
     if (index < 0 || index > 8)
         return;
-    array_25c[index] = a;
-    array_280[index] = b;
-    Vt_20(1);
+    field_25c[index] = a;
+    field_280[index] = b;
+    slot_08(1);
 }
 
 MATCH_FUNC(0x4AF860)

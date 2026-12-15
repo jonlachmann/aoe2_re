@@ -1,19 +1,24 @@
-// C_cluster_422A40 — class. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the fields (and vtable slots) present are the ones those views used, placed at
-// their offsets; the rest of the layout and the base class are not modelled yet.
+// C_cluster_422A40 — the chat log object: the S422D50 arrays (player flags
+// +0x04/+0x2C, the 51-line ring +0x54), ring wrap +0x120, ring index +0x124
+// and the on-screen chat object +0x128 (0x58A780 family). Owner header created
+// by the S6 structure pass; S7 folded the per-function views of
+// C_cluster_422A40.cpp (S422980, Sr422A80, S422DD0, S422DE0) into it.
+// game/T4ED280Global.hpp is another view of the same object (0x422A70/0x422E10).
 #pragma once
 
 #include "Function.hpp"
+#include "game/S422D50.hpp"
 
-class Tr58A7E0;   // TU-local view in game/C_cluster_422A40.cpp
-class C_cluster_422A40 {
+class Tr58A7E0;   // chat display object (sim/S58A780.hpp)
+class C_cluster_422A40 : public S422D50 {
 public:
-    char pad_0[0x54];
-    void* array_54[0x33];         // +0x54..+0x11F
-    char pad_120[0x4];
-    int field_124;                // +0x124
-    Tr58A7E0* field_128;          // +0x128
+    int field_120;                // +0x120 ring wrapped
+    int field_124;                // +0x124 ring index
+    Tr58A7E0* field_128;          // +0x128 chat display
+    C_cluster_422A40* Init_422980(int a1);
     void M_422A40();
+    int Add_422A80(const char* from, const char* text, int player, int priv);
     void M_422D00();
+    void M_422DD0();
+    int M_422DE0(int a);
 };

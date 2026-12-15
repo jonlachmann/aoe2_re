@@ -2,7 +2,7 @@
 // (0x4876F0 allocates a block's storage, 0x487710 appends it to the block
 // list) and a free-pointer stack at +0x14. 0x487740 (configure size/count/zero
 // flag), 0x487860 (push a free pointer) and 0x487880 (block-chain deleting
-// dtor) are on local views below.
+// dtor of T487760Block).
 #include "Function.hpp"
 #include "C_pool_487760.hpp"
 
@@ -19,20 +19,13 @@ bool T487760Block::Init_4876F0(int size, int count)
 // sub_487710 (VA 0x487710) - member: appends node at the tail of the +4 list.
 // The object is itself the head node: the walk starts at `this`, and the
 // empty-list store `[ecx+4]` is the same `p->next = node` with p == this.
-class S487710 {
-public:
-    char pad_00[4];
-    S487710* field_4;
-    void Append_487710(S487710* node);
-};
-
 MATCH_FUNC(0x487710)
-void S487710::Append_487710(S487710* node)
+void T487760Block::Append_487710(T487760Block* node)
 {
-    S487710* p = this;
-    while (p->field_4)
-        p = p->field_4;
-    p->field_4 = node;
+    T487760Block* p = this;
+    while (p->next)
+        p = p->next;
+    p->next = node;
 }
 
 // 0x487740 — configure element size, per-block count and the zero-fill flag.
@@ -90,16 +83,10 @@ void C_pool_487760::M_487860(int v)
 // 0x487880 — chained buffer node: free the buffer at +0, delete the next
 // node (+4) the same way, free this when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
-class S487880 {
-public:
-    void* buf;                    // +0x00
-    S487880* next;                // +0x04
-    S487880* D_487880(int flags);
-};
 MATCH_FUNC(0x487880)
-S487880* S487880::D_487880(int flags)
+T487760Block* T487760Block::D_487880(int flags)
 {
-    sub_5F90B0(buf);
+    sub_5F90B0(data);
     if (next)
         next->D_487880(1);
     if (flags & 1)

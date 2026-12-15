@@ -6,15 +6,24 @@
 
 #include "Function.hpp"
 
-struct R423670;   // TU-local view in game/C_cluster_423670.cpp
+// One 160-byte address record (ctor 0x423740, empty dtor 0x4237A0).
+struct R423670 {
+    char name_00[0x20];           // +0x00 dotted address
+    char name_20[0x80];           // +0x20 alias
+    R423670();
+    ~R423670();
+    R423670* Init_423740();       // the ctor body: clear both strings
+};
 class C_cluster_423670 {
 public:
     int field_00;                 // +0x00
-    char wsa_04[0x214 - 4];       // +0x04 WSADATA
-    int wsa_214;                  // +0x214
+    char wsa_04[0x194 - 4];       // +0x04 WSADATA
+    char host_194[0x214 - 0x194]; // +0x194 local host name
+    int wsa_214;                  // +0x214 Winsock started
     unsigned int count_218;       // +0x218 address count
-    char pad_21c[0x4];
-    R423670* recs_220;            // +0x220
+    int count_21c;                // +0x21C alias count
+    R423670* recs_220;            // +0x220 eight 160-byte records
+    char* Entry(unsigned i) { return (char*)recs_220 + 160 * i; }
     C_cluster_423670* Ctor_423670(int owner);
     void Reset_423A30();
     char* M_423810();

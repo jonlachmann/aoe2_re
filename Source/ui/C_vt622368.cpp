@@ -113,17 +113,6 @@ done:
 }
 
 
-// 0x4ADF40 — reset four trailing short slots to -1.
-class S4ADF40 {
-public:
-    char pad_00[202*2];
-    __int16 field_194;            // self[202], word stride
-    __int16 field_196;            // self[203]
-    __int16 field_198;            // self[204]
-    __int16 field_19a;            // self[205]
-
-    int Reset_4ADF40();
-};
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
@@ -271,14 +260,15 @@ void C_vt622368::Inc_4AB240()
     ++field_10;
 }
 
+// 0x4ADF40 — reset the first four +0x194 short sentinels to -1.
 MATCH_FUNC(0x4ADF40)
-int S4ADF40::Reset_4ADF40()
+int C_vt622368::Reset_4ADF40()
 {
     int result = -1;
-    this->field_194 = -1;
-    this->field_196 = -1;
-    this->field_198 = -1;
-    this->field_19a = -1;
+    this->field_194[0] = -1;
+    this->field_194[1] = -1;
+    this->field_194[2] = -1;
+    this->field_194[3] = -1;
     return result;
 }
 MATCH_FUNC(0x4AE910)
@@ -813,12 +803,8 @@ void C_vt622368::M_4AD8B0(short i)
 // (11..126, else rebuild the used-map from the object list and take 1..126),
 // a given id first clears it from every object; then stamp every queued own
 // entry (not +0x36 bit 8) with it (id -1 leaves groups 1..9 alone).
-class C_vt622368_4AD970 : public C_vt622368 {
-public:
-    int Select_4AD970(int id);
-};
 MATCH_FUNC(0x4AD970)
-int C_vt622368_4AD970::Select_4AD970(int id)
+int C_vt622368::Select_4AD970(int id)
 {
     unsigned char grp = 0;
     if (field_24c == 0)
@@ -1540,13 +1526,8 @@ struct T4AB9A0World {
     char pad_40[4];
     int f_44;                     // +0x44
 };
-class C_vt622368_4AB9A0 : public C_vt622368 {
-public:
-    void LoadObjs_4AB9A0(int fd);
-    void LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b);
-};
 MATCH_FUNC(0x4AB9A0)
-void C_vt622368_4AB9A0::LoadObjs_4AB9A0(int fd)
+void C_vt622368::LoadObjs_4AB9A0(int fd)
 {
     int kind;
     sub_4BE980(fd, (char*)&obj_count, 4);
@@ -1601,7 +1582,7 @@ extern float g_6611fc;            // save-file version
 struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
 struct T4ABBD0World { char pad_00[0x54]; T4ABBD0Civ** civs_54; };
 MATCH_FUNC(0x4ABBD0)
-void C_vt622368_4AB9A0::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
+void C_vt622368::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
 {
     if (g_6611fc >= 10.8f) {
         switch (kind) {
@@ -2442,6 +2423,9 @@ void C_vt622368::M_5A47A0(short p, char v)
 
 
 
+// The 0x5A4800..0x5A5AD0 bodies are TRIBE player methods (sim/C_vt62B5A0.hpp:
+// b_16cf/b_16d8, M_5A4A60); local views kept until that header's owner folds
+// them (the header belongs to the sim group).
 class S5A4800 {
 public:
     char pad_00[0x16cf];

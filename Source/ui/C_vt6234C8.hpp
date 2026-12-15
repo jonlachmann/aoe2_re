@@ -121,5 +121,6 @@ public:
     void M_4BDDE0();
     void M_4BDE00();
     short M_4BDE70();
+    C_vt6234C8* Init_4BD970(int a1);   // 0x4BD970 ctor: base 0x44B980, vptr 0x6234C8
     C_vt6234C8* D_4BD990(int flags);   // 0x4BD990 scalar deleting dtor
 };

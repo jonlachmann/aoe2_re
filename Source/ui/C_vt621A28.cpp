@@ -164,27 +164,16 @@ unsigned char C_vt621A28::Update_48D490()
 // 0x48E8F0 — master-type change: when the current sprite (+0x10) is the old
 // master's moving (+0xC8) or standing (+0xCC) sprite, switch to the new
 // master's one through slot +0x40; then the base 0x52A8B0.
-struct T48E8F0Master {
-    char pad_00[0xc8];
-    void* sprite_c8;              // +0xC8
-    void* sprite_cc;              // +0xCC
-};
-class T48E8F0 {
+class T48E8F0VT {                 // call-only view for slot +0x40 (set sprite)
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void SetSprite_40(void* s);
-    int id_04;                    // +0x04
-    T48E8F0Master* master_08;     // +0x08
-    int pad_0c;
-    void* sprite_10;              // +0x10
-    void Base_52A8B0(T48E8F0Master* m);
-    void Change_48E8F0(T48E8F0Master* m);
 };
 MATCH_FUNC(0x48E8F0)
-void T48E8F0::Change_48E8F0(T48E8F0Master* m)
+void C_vt621A28::Change_48E8F0(C_vt621A28_Master* m)
 {
     void* s;
     if (sprite_10 == master_08->sprite_c8)
@@ -194,7 +183,7 @@ void T48E8F0::Change_48E8F0(T48E8F0Master* m)
     else
         goto done;
     if (s)
-        SetSprite_40(s);
+        ((T48E8F0VT*)this)->SetSprite_40(s);
 done:
     Base_52A8B0(m);
 }

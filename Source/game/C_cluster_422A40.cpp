@@ -1,5 +1,5 @@
 // C_cluster_422A40 — bodies moved out of free_game.cpp by owner evidence
-// (class map or same-class address neighbours); declarations are local views.
+// (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "C_cluster_422A40.hpp"
 #include "matched_mem.h"
@@ -30,24 +30,17 @@ public:
     char pad_00[0x198];
     S422980Name(int a1);
 };
-class S422980 : public S422D50 {
-public:
-    int field_120;                // +0x120
-    int field_124;                // +0x124
-    void* field_128;              // +0x128
-    S422980* Init_422980(int a1);
-};
 // The 0x58A780 ctor argument must come through an inline const getter: a plain
 // ->field_80 read makes VC6 load it into edx instead of the original's ecx.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x422980)
-S422980* S422980::Init_422980(int a1)
+C_cluster_422A40* C_cluster_422A40::Init_422980(int a1)
 {
     memset(arr_04, 0, sizeof(arr_04));
     memset(arr_2c, 0, sizeof(arr_2c));
     S422980Name* p = new S422980Name(((TG6645L*)g_6645c4)->Get_80());
     *(int*)((char*)this) = a1;
-    field_128 = (void*)p;
+    field_128 = (Tr58A7E0*)p;
     field_120 = 0;
     for (int i3 = 0; i3 < 51; i3++)
         arr_54[i3] = 0;
@@ -59,16 +52,12 @@ S422980* S422980::Init_422980(int a1)
 #pragma function(memset)
 
 // 0x422A40 — helper call then release the pointer field at +0x128.
-class Tr422D00 {
-public:
-    void Other_422D00();
-};
 #include "sim/S58A780.hpp"   // Tr58A7E0
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x422A40)
 void C_cluster_422A40::M_422A40()
 {
-    ((Tr422D00*)this)->Other_422D00();
+    M_422D00();
     Tr58A7E0* p = this->field_128;
     if (p) {
         p->Other_58A7E0();
@@ -90,13 +79,6 @@ class Tr58A810 {
 public:
     void Show_58A810(char* text, unsigned char own);
 };
-class Sr422A80 : public S422D50 {
-public:
-    int field_120;                // +0x120 ring wrapped
-    int field_124;                // +0x124 ring index
-    Tr58A810* field_128;          // +0x128
-    int Add_422A80(const char* from, const char* text, int player, int priv);
-};
 extern int (__stdcall* g_61C32C)(void* hwnd, int msg, int w, unsigned int l); // PostMessageA
 extern char g_662BE0[];
 typedef int (__cdecl* Sprintf3_422A80)(char* buf, const char* fmt, const char* a, const char* b, const char* c);
@@ -105,7 +87,7 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern "C" void* sub_5F8FF0(int n, int size);
 
 MATCH_FUNC(0x422A80)
-int Sr422A80::Add_422A80(const char* from, const char* text, int player, int priv)
+int C_cluster_422A40::Add_422A80(const char* from, const char* text, int player, int priv)
 {
 #ifndef MATCHED_NATIVE
     char prefix[0x400];
@@ -143,7 +125,7 @@ int Sr422A80::Add_422A80(const char* from, const char* text, int player, int pri
         g_61C32C(*(void**)pad_00, 0x400, 0x17d5, field_124);
     if (field_128) {
         if (player == -1 || !arr_2c[player])
-            field_128->Show_58A810(msg, player == g_664520->M_42D470());
+            ((Tr58A810*)field_128)->Show_58A810(msg, player == g_664520->M_42D470());
     }
     return 1;
 #else
@@ -162,21 +144,17 @@ MATCH_FUNC(0x422D00)
 void C_cluster_422A40::M_422D00()
 {
     for (int i = 0; i < 0x33; ++i) {
-        void* p = array_54[i];
+        void* p = (void*)arr_54[i];
         if (p)
             sub_5F90B0(p);
-        array_54[i] = 0;
+        arr_54[i] = 0;
     }
     field_124 = 0;
 }
 
-class S42SetBulk {
-public:
-    void SetInt_422D40(int v);
-};
-
+// 0x422D40 — set +0x00 (the window that receives the chat notifications).
 MATCH_FUNC(0x422D40)
-void S42SetBulk::SetInt_422D40(int v)
+void S422D50::M_422D40(int v)
 {
     *(int*)((char*)this + 0x0) = v;
 }
@@ -217,15 +195,10 @@ class T58A9A0 {
 public:
     void Other_58A9A0();
 };
-class S422DD0 {
-public:
-    void M_422DD0();
-};
-
 MATCH_FUNC(0x422DD0)
-void S422DD0::M_422DD0()
+void C_cluster_422A40::M_422DD0()
 {
-    char* a = *(char**)((char*)this + 0x128);
+    Tr58A7E0* a = field_128;
     if (a != 0)
         ((T58A9A0*)a)->Other_58A9A0();
 }
@@ -235,18 +208,12 @@ class T58A9D0 {
 public:
     int Other_58A9D0(int a);
 };
-class S422DE0 {
-public:
-    char pad_00[0x128];
-    T58A9D0* field_128;           // +0x128
-    int M_422DE0(int a);
-};
 
 MATCH_FUNC(0x422DE0)
-int S422DE0::M_422DE0(int a)
+int C_cluster_422A40::M_422DE0(int a)
 {
     if (field_128)
-        return field_128->Other_58A9D0(a);
+        return ((T58A9D0*)field_128)->Other_58A9D0(a);
     return 1;
 }
 

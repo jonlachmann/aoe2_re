@@ -100,6 +100,7 @@ public:
     char Start_5CC840(int a1, int a2);                   // slot +0xEC
     void Load_5CEFB0(int fd, int a2, int ver);           // slot +0xAC
     void Save_5C92D0(int fd, int a2);                    // slot +0x70
+    char Update_5CC990();                                // 0x5CC990 victory countdowns, then 0x5E68E0
 
     int zone_sent_2a4;                                   // +0x2A4 zone score sent (0x5CD6B0)
 };

@@ -119,29 +119,8 @@ T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
 extern void __stdcall sub_409600(int a1, int a2);
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
-class Sc403EF0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    int field_40;                 // +0x40
-    char byte_44;                 // +0x44
-    char byte_45;                 // +0x45
-    char pad_46[2];
-    int field_48;                 // +0x48
-    int field_4c;                 // +0x4c
-    char byte_50;                 // +0x50
-    char byte_51;                 // +0x51
-    Sc403EF0* Init_403EF0(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x403EF0)
-Sc403EF0* Sc403EF0::Init_403EF0(int a1, int a2, int a3, int a4, int a5)
+C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, D403FC0* a2, float a3, float a4, float a5)
 {
     sub_409600(a1, 1);
     this->field_30 = a2;
@@ -149,14 +128,14 @@ Sc403EF0* Sc403EF0::Init_403EF0(int a1, int a2, int a3, int a4, int a5)
     this->type_04 = 5;
     this->field_20 = a3;
     this->field_24 = a4;
-    this->byte_45 = 0;
+    this->field_45 = 0;
     this->field_48 = 0;
     this->field_4c = 0;
-    this->byte_50 = 0;
-    this->byte_51 = 0;
+    this->field_50 = 0;
+    this->field_51 = 0;
     this->field_28 = a5;
     this->field_40 = -1;
-    this->byte_44 = 1;
+    this->field_44 = 1;
     return this;
 }
 
@@ -327,56 +306,10 @@ public:
     void Clear_4058C0();
     void M_405F00(void* a);
 };
-class A403FC0 {
-public:
-    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
-    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
-    virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
-    virtual void a12();
-    virtual void V_34(U403FC0* t, float x, float y, float z);  // +0x34
-    virtual void a14(); virtual void a15();
-    virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
-    virtual void a20();
-    virtual void V_54(U403FC0* t);        // +0x54
-    virtual void V_58(U403FC0* t);        // +0x58
-    virtual void V_5C(unsigned char st);  // +0x5C
-    short type_04;                /* +0x04 */
-    char pad_06[2];
-    U403FC0* unit_08;             // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    U403FC0* target_10;           // +0x10
-    U403FC0* field_14;            // +0x14
-    int target_id_18;             // +0x18
-    int target_id_1c;             // +0x1C
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    float field_2c;               // +0x2C
-    D403FC0* field_30;            // +0x30
-    V403FC0* move_34;             // +0x34
-    char pad_38[0x40 - 0x38];
-    int field_40;                 // +0x40
-    unsigned char field_44;       // +0x44
-    unsigned char field_45;       // +0x45
-    char pad_46[2];
-    float field_48;               // +0x48
-    float field_4c;               // +0x4C
-    unsigned char field_50;       // +0x50
-    unsigned char field_51;       // +0x51
-
-    void M_403FC0(char a1);
-    int M_405440(U403FC0* t, float x, float y, float z);
-    int M_405510(U403FC0* t, float x, float y, float z);
-    char Update_404850();
-    void SetState_4040D0(unsigned char st);
-    int M_4053A0();
-    int M_4053F0();
-};
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
 MATCH_FUNC(0x403FC0)
-void A403FC0::M_403FC0(char a1)
+void C_vt61C8E4::M_403FC0(char a1)
 {
     if (unit_08->field_4c != field_30->field_14)
         unit_08->V_88(field_30->field_14, 0);
@@ -418,7 +351,7 @@ extern float g_61c584;
 // the target (a random spot around a non-unit target), 6 adopts the
 // target's owner, 7 starts work (sound), 8 returns the load, 1/0xD/0xE idle.
 MATCH_FUNC(0x4040D0)
-void A403FC0::SetState_4040D0(unsigned char st)
+void C_vt61C8E4::SetState_4040D0(unsigned char st)
 {
     move_34->Clear_4058C0();
     state_0c = st;
@@ -597,7 +530,7 @@ void A403FC0::SetState_4040D0(unsigned char st)
 // final V_5C(8), which falls into it). Small extra: case 8 stores the resource
 // type to [esp+0x10] in both arms of the -1 fallback (original once after).
 WIP_FUNC(0x404850)
-char A403FC0::Update_404850()
+char C_vt61C8E4::Update_404850()
 {
     U403FC0* u;
     U403FC0* t;
@@ -927,25 +860,14 @@ public:
 };
 
 // 0x4053A0 — guard on the +0x30 node id, then float threshold lookup.
-class Sc4053A0 {
-public:
-    char pad_00[8];
-    T4053A0Data* field_08;        // +0x08
-    char pad_0c[0x24];
-    T4053A0Node* field_30;        // +0x30
-    int field_34;                 // +0x34
-    char pad_38[8];
-    int field_40;                 // +0x40
-    int M_4053A0();
-};
 MATCH_FUNC(0x4053A0)
-int Sc4053A0::M_4053A0()
+int C_vt61C8E4::M_4053A0()
 {
-    T4053A0Node* node = this->field_30;
+    T4053A0Node* node = (T4053A0Node*)this->field_30;
     unsigned short id = node->field_14;
     if (id != 0xffff)
     {
-        T4053A0Data* data = this->field_08;
+        T4053A0Data* data = (T4053A0Data*)this->unit_08;
         if (data->field_4c == id)
         {
             int value = (int)data->field_44;
@@ -965,22 +887,14 @@ public:
     char pad_00[0x18];
     int field_18;                 // +0x18
 };
-class Sc4053F0 {
-public:
-    char pad_00[8];
-    void* field_08;               // +0x08
-    char pad_0c[0x24];
-    T4053A0Node* field_30;        // +0x30
-    int M_4053F0();
-};
 MATCH_FUNC(0x4053F0)
-int Sc4053F0::M_4053F0()
+int C_vt61C8E4::M_4053F0()
 {
-    T4053A0Node* node = this->field_30;
+    T4053A0Node* node = (T4053A0Node*)this->field_30;
     unsigned short id = node->field_14;
     if (id != 0xffff)
     {
-        void* data = this->field_08;
+        void* data = this->unit_08;
         if (id == *(unsigned short*)((char*)data + 0x4c))
         {
             int value = (int)*(float*)((char*)data + 0x44);
@@ -991,14 +905,14 @@ int Sc4053F0::M_4053F0()
             }
         }
     }
-    return ((T4053F0Inner*)*(int*)((char*)this->field_08 + 8))->field_18;
+    return ((T4053F0Inner*)*(int*)((char*)this->unit_08 + 8))->field_18;
 }
 
 #ifndef MATCHED_NATIVE
 // 0x405440 — new target: a drop site of the carried type takes the load
 // (state 8), anything else moves to the point (state 0xF).
 MATCH_FUNC(0x405440)
-int A403FC0::M_405440(U403FC0* t, float x, float y, float z)
+int C_vt61C8E4::M_405440(U403FC0* t, float x, float y, float z)
 {
     U403FC0* t2 = t;
     if (t) {
@@ -1033,7 +947,7 @@ int A403FC0::M_405440(U403FC0* t, float x, float y, float z)
 // 0x405510 — new work target: keep a running gather, refuse an occupied
 // 0x31 source, take a drop site (state 8), else approach it (state 4).
 MATCH_FUNC(0x405510)
-int A403FC0::M_405510(U403FC0* t, float x, float y, float z)
+int C_vt61C8E4::M_405510(U403FC0* t, float x, float y, float z)
 {
     if (t) {
         if (t == target_10) {
@@ -1083,6 +997,6 @@ int A403FC0::M_405510(U403FC0* t, float x, float y, float z)
 MATCH_FUNC(0x54BE10)
 int C_vt61C8E4::M_54BE10()
 {
-    Vat_5C(2);
+    V_5C(2);
     return 1;
 }

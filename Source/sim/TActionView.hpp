@@ -41,6 +41,14 @@ public:
     unsigned char state_48;       // +0x48
 };
 
+class TActList {                 // action +0x34: the unit's action list (0x61CAB4 object,
+public:                           // app/T4058C0Target.hpp is its unit-side view)
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual unsigned char Status_10();                        // +0x10
+    void Clear_4058C0();
+    void M_405F00(void* a);
+};
+
 class TActView {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -60,9 +68,16 @@ public:
     char pad_0d[3];
     TActUnit* target_10;          // +0x10
     TActUnit* target2_14;         // +0x14 (slot +0x58)
-    char pad_18[0x20 - 0x18];
+    int target_id_18;             // +0x18 (-1: none)
+    int target2_id_1c;            // +0x1C (-1: none)
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28
-    char pad_2c[0x40 - 0x2c];
+    float timer_2c;               // +0x2C
+    int type_30;                  // +0x30 (task / unit type, per action)
+    TActList* actions_34;         // +0x34
+    int f38;                      // +0x38
+    unsigned char b3c;            // +0x3C
+    unsigned char b3d;            // +0x3D
+    char pad_3e[2];
 };

@@ -1,0 +1,29 @@
+// C_vt623804 — RMS elevation generator (vtable 0x623804, 0xFB8 bytes) deriving
+// from the grid C_cluster_4BF6B0. Created by 0x4C56B0 (C_vt6239A8) with the
+// parser's +0x15C elevation block; bodies in ui/C_vt6236D0.cpp (0x4C25B0..
+// 0x4C2B50, the next class's address run after C_vt6236D0).
+#pragma once
+
+#include "Function.hpp"
+#include "C_cluster_4BF6B0.hpp"
+
+struct S4C2610Rec { int v[6]; };   // 0x18-byte placement (hill) record
+struct S4C2900Rec {
+    int x;                        // +0x00
+    int y;                        // +0x04
+    int radius;                   // +0x08
+    int weight;                   // +0x0C
+};
+
+class C_vt623804 : public C_cluster_4BF6B0 {
+public:
+    S4C2610Rec rec_38[99];        // +0x38..+0x980
+    int count_980;                // +0x980 record count
+    S4C2900Rec rec_984[99];       // +0x984..+0xFB4 (99 0x10-byte records)
+    int count_fb4;                // +0xFB4 record count (object ends at 0xFB8)
+    C_vt623804* Init_4C25B0(int a1, int a2, int a3);   // 0x4C25B0 ctor body
+    void M_4C2900();
+    char Gen_4C2610();
+    char Place_4C2B50(S4C2610Rec r);
+    float M_4C2A00(int t, int x, int y);   // 0x4C2A00 (thiscall at this site)
+};

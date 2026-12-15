@@ -10,7 +10,18 @@ class T406330Data;   // TU-local view in app/C_vt61C524.cpp
 class T406330Node;   // TU-local view in app/C_vt61C524.cpp
 class C_vt61CB58 {
 public:
-    char pad_0[0x8];
+    virtual void Vt_0(); virtual void Vt_1(); virtual void Vt_2(); virtual void Vt_3();
+    virtual void Vt_4(); virtual void Vt_5(); virtual void Vt_6();
+    virtual void Start_406300(char a1);   // +0x1C (0x406300)
+    virtual void Vt_8(); virtual void Vt_9();
+    virtual char Update_406380();         // +0x28 (0x406380)
+    virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14();
+    virtual void Vt_15(); virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18();
+    virtual void Vt_19(); virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22();
+    virtual void M_406330(char a1);       // +0x5C set state (0x406330)
+
+    short type_04;                // +0x04 action type (0x15)
+    char pad_6[0x2];
     T406330Data* field_08;        // +0x08
     char field_0c;                // +0x0C
     char pad_d[0x1f];
@@ -18,6 +29,5 @@ public:
     T406330Node* field_30;        // +0x30
     char pad_34[0xc];
     int field_40;                 // +0x40
-    void M_406330(char a1);
-    char Update_406380();
+    C_vt61CB58* Init_4062D0(int a1, int a2);   // 0x4062D0 ctor body (unit, target)
 };

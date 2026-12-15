@@ -17,14 +17,8 @@ public:
 class C_vt621518_4878C0 : public T4878C0Base {
 public:
     C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int a6);
-    int Init_487A50(int a1, int a2, int a3, int a4, int a5);
     char pad_04[0x4e - 4];
     unsigned char f4e;          // +0x4E
-    char pad_4f[0x174 - 0x4f];
-    unsigned char f174;         // +0x174
-    char pad_175[3];
-    int f178;                   // +0x178
-    unsigned char f17c;         // +0x17C
 };
 
 // 0x4878C0 — ctor: base (0x434740, no init) then the 0x621518 vptr; a6 != 0
@@ -34,7 +28,7 @@ C_vt621518_4878C0::C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int
     : T4878C0Base(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
-        Init_487A50(a1, a2, a3, a4, a5);
+        ((C_vt621518*)this)->Init_487A50(a1, a2, a3, a4, a5);
     f4e = 0x3c;
 }
 #endif // MATCHED_NATIVE
@@ -110,13 +104,13 @@ void C_vt621518::M_487A30()
 // 0x487A50 — init: +0x174 = 1, no target, base init 0x434970, +0x4E = 60,
 // shared master.
 MATCH_FUNC(0x487A50)
-int C_vt621518_4878C0::Init_487A50(int a1, int a2, int a3, int a4, int a5)
+int C_vt621518::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 {
-    f174 = 1;
-    f178 = -1;
+    field_174 = 1;
+    target_178 = -1;
     Init_434970(a1, a2, a3, a4, a5);
     f4e = 0x3c;
-    f17c = 0;
+    own_master_17c = 0;
     return 1;
 }
 #endif

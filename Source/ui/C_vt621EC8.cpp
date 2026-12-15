@@ -1,7 +1,6 @@
 // C_vt621EC8 — a doubly linked list of owned polymorphic objects (vtable
 // 0x621EC8): head +0x04, short count +0x08, iteration cursor +0x0C; nodes
-// {data, next, prev} from calloc. Init 0x499CA0 and Find 0x499E40 are
-// matched below on the C_vt621EC8 / S499E40 views.
+// {data, next, prev} from calloc.
 #include "Function.hpp"
 #include "C_vt621EC8.hpp"
 
@@ -11,6 +10,7 @@ extern void __cdecl sub_5F90B0(void* p);                    // free
 class TListItem {
 public:
     virtual ~TListItem();
+    int id_4;                             // +0x04 key (0x499E40)
 };
 
 struct TListNode {
@@ -126,33 +126,15 @@ void C_vt621EC8::Remove_499DD0(TListItem* data, TListNode* node)
     count_8--;
 }
 
-class S499E40Value {
-public:
-    char pad_00[4];
-    int field_4;
-};
-
-class S499E40Node {
-public:
-    S499E40Value* field_0;
-    S499E40Node* field_4;
-};
-
-class S499E40 {
-public:
-    char pad_00[4];
-    S499E40Node* field_4;
-    S499E40Value* Find_499E40(int key);
-};
-
+// 0x499E40 — the first item whose +0x04 id equals key, else 0.
 MATCH_FUNC(0x499E40)
-S499E40Value* S499E40::Find_499E40(int key)
+TListItem* C_vt621EC8::Find_499E40(int key)
 {
-    S499E40Node* n = field_4;
+    TListNode* n = head_4;
     while (n != 0) {
-        if (n->field_0 != 0 && n->field_0->field_4 == key)
-            return n->field_0;
-        n = n->field_4;
+        if (n->data_0 != 0 && n->data_0->id_4 == key)
+            return n->data_0;
+        n = n->next_4;
     }
     return 0;
 }

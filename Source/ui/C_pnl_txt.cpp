@@ -77,28 +77,6 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
     }
 }
 
-// 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
-// then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
-class S4BB990 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Dispatch_20(int a1);
-    char pad_04[0x108 - 0x04];
-    int field_108[4];             // +0x108..+0x118
-    int field_118;                // +0x118
-    int field_11c;                // +0x11C
-    void M_4BBD30(int a1);
-    void M_4BB930(int index);
-    void M_4BB990(int* a1, int a2, int a3);
-};
-
 // 0x4BB930 — look up the 12-byte app colour record a1 (10 when negative;
 // 0x41F6A0) and apply its first word to all four +0x108 colours and the
 // other two as the +0x118/+0x11C pair (0x4BB990); zeros when absent.
@@ -108,7 +86,7 @@ struct T4BB930Rec {
 #ifndef MATCHED_NATIVE   // g_6645c4 is declared guest-only in this TU
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x4BB930)
-void S4BB990::M_4BB930(int index)
+void C_pnl_txt::M_4BB930(int index)
 {
     int v[4];
     T4BB930Rec* r;
@@ -131,16 +109,18 @@ void S4BB990::M_4BB930(int index)
 }
 #endif
 
+// 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
+// then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
 MATCH_FUNC(0x4BB990)
-void S4BB990::M_4BB990(int* a1, int a2, int a3)
+void C_pnl_txt::M_4BB990(int* a1, int a2, int a3)
 {
     int i;
     for (i = 0; i < 4; i++)
-        field_108[i] = a1[i];
+        (&field_108)[i] = a1[i];   // +0x108..+0x114
     field_118 = a2;
     field_11c = a3;
     M_4BBD30(1);
-    Dispatch_20(1);
+    slot_08(1);
 }
 
 // 0x4BB9E0 — store two arguments then vtable call with constant one.

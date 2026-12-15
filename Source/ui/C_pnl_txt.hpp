@@ -48,7 +48,7 @@ public:
     int field_13c;                // +0x13C
     int field_140;                // +0x140 (default 0xFFFF)
     int field_144;                // +0x144
-    int field_148;                // +0x148
+    void* field_148;              // +0x148 value source (S5C07A0, 0x4BA530)
     int field_14c;                // +0x14C
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];
@@ -90,7 +90,9 @@ public:
     void M_4BB9E0(int a1, int a2);
     void M_4BBBD0(int a1, unsigned char a2);
     void M_4BBA80(int color, int shadow);  // 0x4BBA80 set text colours
-    void M_4BB930(int index);     // 0x4BB930 colours from app colour record (body: S4BB990 view)
+    void M_4BB930(int index);     // 0x4BB930 colours from app colour record
+    void M_4BB990(int* colors, int a2, int a3);   // 0x4BB990 four +0x108 colours, +0x118/+0x11C
+    void M_4BBD30(int a1);        // 0x4BBD30 (not matched yet)
     void M_4BBA40(int v);
     void M_4BBAC0(int a, unsigned char b);
     int M_4BCE40();
@@ -102,6 +104,11 @@ public:
                  int m4, int m8, int a10, int a11, int a12, int a13, int a14,
                  int a15, int a16);   // 0x4BA190 setup (body in ui/C_pnl_lst.cpp)
     void M_4BBA20(int v);         // 0x4BBA20 (body in ui/C_pnl_txt.cpp, S4BBA00)
+    // bodies in ui/C_pnl_inp.cpp:
+    void M_4BA530(class S5C07A0* src, int a2);   // 0x4BA530 bind the +0x148 value source
+    void M_4BCBC0(void* dc, int a2, int a3, int a4, int a5, int a6);   // 0x4BCBC0 (body on C_pnl_inp)
+    void M_4BD680(int v);         // 0x4BD680 set +0x178, redraw
+    int M_4BD6A0(int a1);         // 0x4BD6A0 draw through the +0x20 area's DC
 };
 
 // 0x4BB9E0 view (body in ui/C_pnl_txt.cpp).

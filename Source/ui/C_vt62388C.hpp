@@ -4,6 +4,27 @@
 
 #include "Function.hpp"
 
+// One RMS land zone (0x34 bytes; the parser's RmsLand6239A8 record, copied
+// in by the 0x4C3030 ctor).
+struct RmZone_62388C {
+    int target_00;                // +0x00 tile target
+    unsigned char terrain_04;     // +0x04
+    char pad_05[3];
+    int x_08;                     // +0x08 seed centre
+    int y_0c;                     // +0x0C
+    int size_10;                  // +0x10 seed half-size
+    int radius_14;                // +0x14
+    unsigned char id_18;          // +0x18
+    char pad_19[3];
+    int weight_1c;                // +0x1C growth weight (0x4C33C0)
+    int x0_20;                    // +0x20 border box
+    int y0_24;                    // +0x24
+    int x1_28;                    // +0x28
+    int y1_2c;                    // +0x2C
+    unsigned char weight_30;      // +0x30 distance-penalty weight (0x4C32F0)
+    char pad_31[3];
+};
+
 class C_vt62388C {
 public:
     char pad_00[0xC];
@@ -15,12 +36,13 @@ public:
     float f24;                    // +0x24
     int* buf_28;                  // +0x28
     char pad_2c[0x38 - 0x2c];
-    int arr_38[0x507];            // +0x38 (through +0x1454)
-    int f1454;                    // +0x1454
+    RmZone_62388C zones_38[99];   // +0x38 (through +0x1454)
+    int f1454;                    // +0x1454 zone count
     unsigned char f1458;          // +0x1458
     char pad_1459[0x1470 - 0x1459];
 
     C_vt62388C* Init_4C3030(int a1, int a2, void* a3);
     char M_4C3090();
+    unsigned char Score_4C32F0(int x, int y, int idx);
     char M_4C33C0();
 };

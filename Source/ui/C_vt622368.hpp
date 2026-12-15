@@ -448,6 +448,10 @@ public:
     C_vt622368* D_4AA5E0(int flags);   // 0x4AA5E0 scalar deleting dtor
     int M_4AE910();
     void Inc_4AB240();
+    int Reset_4ADF40();           // 0x4ADF40 field_194[0..3] = -1
+    int Select_4AD970(int id);    // 0x4AD970 assign a control group
+    void LoadObjs_4AB9A0(int fd);
+    void LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b);
 };
 
 // Own-vtable view for the slot calls (no real vptr in the layout).

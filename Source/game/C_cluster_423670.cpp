@@ -1,5 +1,5 @@
 // C_cluster_423670 — bodies moved out of free_game.cpp by owner evidence
-// (class map or same-class address neighbours); declarations are local views.
+// (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "C_cluster_423670.hpp"
 #include "matched_mem.h"
@@ -10,7 +10,6 @@
 // allocate the eight 160-byte records (ctor 0x423740, dtor 0x4237A0), read the
 // local host name and list its addresses and aliases into a scratch buffer.
 extern "C" int __stdcall sub_6087E0(int ver, void* data);
-struct R423670 { char d[0xa0]; R423670(); ~R423670(); };
 MATCH_FUNC(0x423670)
 C_cluster_423670* C_cluster_423670::Ctor_423670(int owner)
 {
@@ -30,15 +29,8 @@ C_cluster_423670* C_cluster_423670::Ctor_423670(int owner)
 
 // 0x423740 — clear the two name strings at +0x00 / +0x20; returns this.
 extern char g_662BE0[];
-class S423740 {
-public:
-    char name_00[0x20];           // +0x00
-    char name_20[0x80];           // +0x20
-    S423740* Init_423740();
-};
-
 MATCH_FUNC(0x423740)
-S423740* S423740::Init_423740()
+R423670* R423670::Init_423740()
 {
     strcpy(name_00, g_662BE0);
     strcpy(name_20, g_662BE0);
@@ -66,15 +58,10 @@ void C_cluster_423670::Dtor_4237B0()
 // 0x423810 — fill the 0x80-byte host name at +0x194 (gethostname thunk
 // 0x6087EC) and return it; same object as 0x423830/0x423930.
 extern "C" void __stdcall sub_6087EC(char* buf, int len);
-class S423810 {
-public:
-    char* M_423810();
-};
-
 MATCH_FUNC(0x423810)
-char* S423810::M_423810()
+char* C_cluster_423670::M_423810()
 {
-    char* p = (char*)this + 0x194;
+    char* p = host_194;
     sub_6087EC(p, 0x80);
     return p;
 }
@@ -87,17 +74,8 @@ struct S423830Hostent {
     char** h_aliases;
 };
 extern "C" S423830Hostent* __stdcall sub_6087F2(const char* name);
-class S423830 {
-public:
-    char pad_00[0x194];
-    char host_194[0x21c - 0x194]; // +0x194
-    int count_21c;                // +0x21C
-    char* base_220;               // +0x220 160-byte records
-    int Resolve_423830(char* out);
-};
-
 MATCH_FUNC(0x423830)
-int S423830::Resolve_423830(char* out)
+int C_cluster_423670::Resolve_423830(char* out)
 {
     char* name = host_194;
     if (!name)
@@ -109,7 +87,7 @@ int S423830::Resolve_423830(char* out)
     char** p = h->h_aliases;
     count_21c = 0;
     while (*p) {
-        strcpy(base_220 + count_21c * 160 + 0x20, *p);
+        strcpy((char*)recs_220 + count_21c * 160 + 0x20, *p);
         count_21c++;
         p++;
     }
@@ -128,18 +106,8 @@ struct S423930Hostent {
 };
 typedef int (__cdecl* Sprintf4_423930)(char* buf, const char* fmt, int a, int b, int c, int d);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
-class S423930 {
-public:
-    char pad_00[0x194];
-    char host_194[0x218 - 0x194]; // +0x194
-    int count_218;                // +0x218
-    int count_21c;                // +0x21C
-    char* base_220;               // +0x220 160-byte records
-    int Resolve_423930(char* out);
-};
-
 MATCH_FUNC(0x423930)
-int S423930::Resolve_423930(char* out)
+int C_cluster_423670::Resolve_423930(char* out)
 {
     char buf[28];
     char* name = host_194;
@@ -155,7 +123,7 @@ int S423930::Resolve_423930(char* out)
         unsigned char* a = *p;
         ((Sprintf4_423930)sub_5FCE14)(buf, "%d.%d.%d.%d\n", a[0], a[1], a[2], a[3]);
         strcat(out, buf);
-        strcpy(base_220 + count_218 * 160, buf);
+        strcpy((char*)recs_220 + count_218 * 160, buf);
         count_218++;
         p++;
     }
@@ -166,21 +134,10 @@ int S423930::Resolve_423930(char* out)
 // sub_4238D0 (VA 0x4238D0) - member: pointer to entry index (160-byte stride)
 // of the table based at +0x220; out of range/null returns global 0x64DB20.
 extern char g_64DB20;
-class S4238D0 {
-public:
-    char pad_00[0x218];
-    unsigned int count_218;
-    char pad_21c[0x220 - 0x21c];
-    char* base_220;               // 160-byte entries
-    char* Entry(unsigned i) { return base_220 + 160 * i; }
-    char* M_4238D0(unsigned a2);
-    void* Get_423900(unsigned int a1);
-};
-
 // The original recomputes the entry address for the return (inline getter
 // called twice); a single local folds the null test into the add's flags.
 MATCH_FUNC(0x4238D0)
-char* S4238D0::M_4238D0(unsigned a2)
+char* C_cluster_423670::M_4238D0(unsigned int a2)
 {
     if (Entry(a2) == 0 || a2 > count_218)
         return &g_64DB20;
@@ -190,28 +147,20 @@ char* S4238D0::M_4238D0(unsigned a2)
 // 0x423900 — record a1 against the +0x21C count; out of range or null
 // returns the global 0x64DB20.
 MATCH_FUNC(0x423900)
-void* S4238D0::Get_423900(unsigned int a1)
+char* C_cluster_423670::M_423900(unsigned int a1)
 {
-    if (a1 > *(unsigned int*)((char*)this + 0x21c))
-        return (void*)&g_64DB20;
-    char* base = this->base_220;
-    void* p = (void*)(base + (int)(a1 * 160 + 0x20));
+    if (a1 > (unsigned int)count_21c)
+        return &g_64DB20;
+    char* base = (char*)this->recs_220;
+    char* p = base + (int)(a1 * 160 + 0x20);
     if (p != 0)
         return p;
-    return (void*)&g_64DB20;
+    return &g_64DB20;
 }
 
 // 0x423A30 — reset: clear the +0x194 host name and both record counts.
-class S423A30 {
-public:
-    char pad_00[0x194];
-    char host_194[0x218 - 0x194]; // +0x194
-    int count_218;                // +0x218
-    int count_21c;                // +0x21C
-    void Reset_423A30();
-};
 MATCH_FUNC(0x423A30)
-void S423A30::Reset_423A30()
+void C_cluster_423670::Reset_423A30()
 {
     strcpy(host_194, g_662BE0);
     count_21c = 0;

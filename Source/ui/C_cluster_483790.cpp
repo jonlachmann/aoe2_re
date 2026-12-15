@@ -174,36 +174,14 @@ void C_cluster_483790::Update_4838A0(int a, int b, int c, int d)
 // 0x483970 — recursive quadtree cell update: level-0 cells refresh through
 // 0x483D70 when inside the bounds; higher levels combine their four children's
 // edge bits (a) and flags (b), marking a cell mixed (0x40) when the children
-// disagree. Called from 0x4838A0; S483970 is a local view of this quadtree.
-struct S483970Cell {
-    unsigned char a;    // +0 edge bits
-    unsigned char b;    // +1 low nibble = blocked children, 0x40 mixed, 0x20
-};
-
-class S483970 {
-public:
-    S483970Cell*** map; // +0x00 [level][x][y]
-    char pad4[0x94];
-    struct S483970Tile { char pad0[5]; unsigned char terrain; char pad6[0x16]; }** tiles; // +0x98 [y][x]
-    float* passable;    // +0x9c per-terrain cost, > 0 = passable
-    char padA0[0x4c];
-    int lastX;          // +0xec
-    int lastY;          // +0xf0
-    int minX;           // +0xf4
-    int minY;           // +0xf8
-    int maxX;           // +0xfc
-    int maxY;           // +0x100
-    void Leaf_483D70(int x, int y, S483970Cell* cell);
-    void Update_483970(unsigned char level, int x, int y, unsigned char* outA, unsigned char* outB);
-};
-
+// disagree. Called from 0x4838A0.
 MATCH_FUNC(0x483970)
-void S483970::Update_483970(unsigned char level, int x, int y, unsigned char* outA, unsigned char* outB)
+void C_cluster_483790::Update_483970(unsigned char level, int x, int y, unsigned char* outA, unsigned char* outB)
 {
-    S483970Cell* cell = &map[level][x][y];
+    Cell483790* cell = &levels[level][x][y];
     if (level == 0) {
-        cell->b &= 0xf;
-        if (minX <= x && minY <= y && maxX >= x && maxY >= y)
+        cell->mask &= 0xf;
+        if (minXb <= x && minYb <= y && maxXb >= x && maxYb >= y)
             Leaf_483D70(x, y, cell);
     } else {
         unsigned char a[4];
@@ -214,14 +192,14 @@ void S483970::Update_483970(unsigned char level, int x, int y, unsigned char* ou
         int x2p = x2 + 1;
         int y2p = y2 + 1;
         unsigned char sub = level - 1;
-        if (cell->b & 0xf) {
-            if (!(cell->b & 1)) Update_483970(sub, x2, y2, &a[0], &b[0]);
+        if (cell->mask & 0xf) {
+            if (!(cell->mask & 1)) Update_483970(sub, x2, y2, &a[0], &b[0]);
             else { a[0] = 0; b[0] = 0; }
-            if (!(cell->b & 2)) Update_483970(sub, x2p, y2, &a[2], &b[2]);
+            if (!(cell->mask & 2)) Update_483970(sub, x2p, y2, &a[2], &b[2]);
             else { a[2] = 0; b[2] = 0; }
-            if (!(cell->b & 4)) Update_483970(sub, x2, y2p, &a[1], &b[1]);
+            if (!(cell->mask & 4)) Update_483970(sub, x2, y2p, &a[1], &b[1]);
             else { a[1] = 0; b[1] = 0; }
-            if (!(cell->b & 8)) Update_483970(sub, x2p, y2p, &a[3], &b[3]);
+            if (!(cell->mask & 8)) Update_483970(sub, x2p, y2p, &a[3], &b[3]);
             else { a[3] = 0; b[3] = 0; }
         } else {
             Update_483970(sub, x2, y2, &a[0], &b[0]);
@@ -230,7 +208,7 @@ void S483970::Update_483970(unsigned char level, int x, int y, unsigned char* ou
             Update_483970(sub, x2p, y2p, &a[3], &b[3]);
         }
         unsigned char na = ((a[3] | a[1]) & 8) + ((a[3] | a[2]) & 4) + ((a[1] | a[0]) & 2) + ((a[2] | a[0]) & 1);
-        unsigned char nb = cell->b & 0xf;
+        unsigned char nb = cell->mask & 0xf;
         if (level > 0 && ((b[0] & 0x40) || (b[2] & 0x40) || (b[1] & 0x40) || (b[3] & 0x40))) {
             nb += 0x40;
         } else {
@@ -261,16 +239,16 @@ void S483970::Update_483970(unsigned char level, int x, int y, unsigned char* ou
             else if (level == 3) nb += 0x20;
         }
         if (nb & 0x40) {
-            if (!(b[0] & 0x60)) map[sub][x2][y2].b += 0x20;
-            if (!(b[2] & 0x60)) map[sub][x2p][y2].b += 0x20;
-            if (!(b[1] & 0x60)) map[sub][x2][y2p].b += 0x20;
-            if (!(b[3] & 0x60)) map[sub][x2p][y2p].b += 0x20;
+            if (!(b[0] & 0x60)) levels[sub][x2][y2].mask += 0x20;
+            if (!(b[2] & 0x60)) levels[sub][x2p][y2].mask += 0x20;
+            if (!(b[1] & 0x60)) levels[sub][x2][y2p].mask += 0x20;
+            if (!(b[3] & 0x60)) levels[sub][x2p][y2p].mask += 0x20;
         }
-        cell->b = nb;
+        cell->mask = nb;
         cell->a = na;
     }
     *outA = cell->a;
-    *outB = cell->b;
+    *outB = cell->mask;
 }
 
 // 0x483D70 — level-0 cell edge bits: 0 unless the tile is passable and not
@@ -281,17 +259,17 @@ extern float g_61c584;  // 0.0f
 extern S483D70Vis* g_66db74;
 
 MATCH_FUNC(0x483D70)
-void S483970::Leaf_483D70(int x, int y, S483970Cell* cell)
+void C_cluster_483790::Leaf_483D70(int x, int y, Cell483790* cell)
 {
-    if (passable[tiles[y][x].terrain] > g_61c584 && !(g_66db74->rows[y][x] & 0x4000)) {
+    if (terrainCost[rows[y][x].terrain] > g_61c584 && !(g_66db74->rows[y][x] & 0x4000)) {
         cell->a = 0;
-        if (x > 0 && passable[tiles[y][x - 1].terrain] > g_61c584 && !(g_66db74->rows[y][x - 1] & 0x4000))
+        if (x > 0 && terrainCost[rows[y][x - 1].terrain] > g_61c584 && !(g_66db74->rows[y][x - 1] & 0x4000))
             cell->a = 2;
-        if (y > 0 && passable[tiles[y - 1][x].terrain] > g_61c584 && !(g_66db74->rows[y - 1][x] & 0x4000))
+        if (y > 0 && terrainCost[rows[y - 1][x].terrain] > g_61c584 && !(g_66db74->rows[y - 1][x] & 0x4000))
             cell->a++;
-        if (x < lastX && passable[tiles[y][x + 1].terrain] > g_61c584 && !(g_66db74->rows[y][x + 1] & 0x4000))
+        if (x < maxX && terrainCost[rows[y][x + 1].terrain] > g_61c584 && !(g_66db74->rows[y][x + 1] & 0x4000))
             cell->a += 4;
-        if (y < lastY && passable[tiles[y + 1][x].terrain] > g_61c584 && !(g_66db74->rows[y + 1][x] & 0x4000))
+        if (y < maxY && terrainCost[rows[y + 1][x].terrain] > g_61c584 && !(g_66db74->rows[y + 1][x] & 0x4000))
             cell->a += 8;
     } else {
         cell->a = 0;
@@ -1404,49 +1382,7 @@ char C_cluster_483790::HasWallOrGate_485ED0(int x, int y)
 // 0x485F50 neighbourhood: a grid path-search object (open list +0x08,
 // 0x2C-byte nodes from 0x484DE0, per-tile flag map +0x00, terrain rows +0x98,
 // blocker rows +0x120, search box +0xF4..+0x100, map edge +0xEC/+0xF0).
-// Same object as this quadtree (0x484D80/0x484DE0/0x485ED0 are its methods);
-// S485F50 is a local view.
-struct T485Cell {
-    unsigned char flags;          // bit 0x10: queued
-    unsigned char b1;
-};
-struct T485Map {
-    T485Cell** rows;              // [x][y]
-};
-struct T485Tile {
-    char pad_0[5];
-    unsigned char kind_5;         // 4 = cheap terrain
-    char pad_6[0x1c - 6];
-};
-struct T485Node {
-    char pad_00[0x1c];
-    float cost_1c;                // +0x1C accumulated cost
-    T485Node* next_20;            // +0x20
-};
-class S485F50 {
-public:
-    T485Map* map_0;               // +0x00
-    int field_4;
-    void* open_8;                 // +0x08 open list head
-    char pad_0c[0x98 - 0x0c];
-    T485Tile** tiles_98;          // +0x98 [y][x]
-    char pad_9c[0xec - 0x9c];
-    int max_x_ec;                 // +0xEC
-    int max_y_f0;                 // +0xF0
-    int x0_f4;                    // +0xF4
-    int y0_f8;                    // +0xF8
-    int x1_fc;                    // +0xFC
-    int y1_100;                   // +0x100
-    char pad_104[0x120 - 0x104];
-    char** block_120;             // +0x120 [x][y]
-
-    void Insert_484D80(void* list, T485Node* node, char at_head);
-    T485Node* NewNode_484DE0(int x, int y, int a3, float cost, float dist,
-                             T485Node* parent, int a7, int a8, int a9);
-    char Blocked_485ED0(int x, int y);
-    void Expand_485F50(int x, int y, T485Node* parent, unsigned char dir, char diag);
-};
-
+// Same object as this quadtree (0x484D80/0x484DE0/0x485ED0 are its methods).
 // 0x485F50 — queue tile (x,y) from `parent` (direction 1/2/4/8): skip tiles
 // outside the search box or already queued; step cost 0 on the start edge /
 // -100 on the goal edge, else 10 on the map border, 300 next to a blocked
@@ -1456,67 +1392,67 @@ public:
 // Marks the tile queued. The bool temp for the 0x485ED0 chain is
 // load-bearing (a direct `if (a || b ...)` moves the 300 block last).
 MATCH_FUNC(0x485F50)
-void S485F50::Expand_485F50(int x, int y, T485Node* parent, unsigned char dir, char diag)
+void C_cluster_483790::Expand_485F50(int x, int y, Node483790* parent, unsigned char dir, char diag)
 {
-    if (x < x0_f4 || x > x1_fc || y < y0_f8 || y > y1_100)
+    if (x < minXb || x > maxXb || y < minYb || y > maxYb)
         return;
-    T485Cell* cell = &map_0->rows[x][y];
-    if (cell->flags & 0x10)
+    Cell483790* cell = &levels[0][x][y];
+    if (cell->a & 0x10)
         return;
     int cost = -1;
     if (dir != 2 && dir != 4) {
-        if (x == x0_f4)
+        if (x == minXb)
             cost = 0;
-        if (x == x1_fc)
+        if (x == maxXb)
             cost = -100;
     } else {
-        if (y == y0_f8)
+        if (y == minYb)
             cost = 0;
-        if (y == y1_100)
+        if (y == maxYb)
             cost = -100;
     }
     if (cost == -1) {
-        if (x == 0 || y == 0 || x == max_x_ec || y == max_y_f0) {
+        if (x == 0 || y == 0 || x == maxX || y == maxY) {
             cost = 10;
-        } else if (cell->flags == 0) {
-            char b = Blocked_485ED0(x, y) || Blocked_485ED0(x + 1, y) || Blocked_485ED0(x, y + 1)
-                || Blocked_485ED0(x - 1, y) || Blocked_485ED0(x, y - 1);
+        } else if (cell->a == 0) {
+            char b = HasWallOrGate_485ED0(x, y) || HasWallOrGate_485ED0(x + 1, y) || HasWallOrGate_485ED0(x, y + 1)
+                || HasWallOrGate_485ED0(x - 1, y) || HasWallOrGate_485ED0(x, y - 1);
             if (b) {
                 cost = 300;
             } else {
                 cost = 10;
                 switch (dir) {
                 case 2:
-                    cost = x - x0_f4 + 10;
+                    cost = x - minXb + 10;
                     break;
                 case 4:
-                    cost = x1_fc - x + 10;
+                    cost = maxXb - x + 10;
                     break;
                 case 1:
-                    cost = y - y0_f8 + 10;
+                    cost = y - minYb + 10;
                     break;
                 case 8:
-                    cost = y1_100 - y + 10;
+                    cost = maxYb - y + 10;
                     break;
                 }
             }
         } else {
-            cost = (tiles_98[y][x].kind_5 != 4 ? -200 : 0) + 300;
+            cost = (rows[y][x].terrain != 4 ? -200 : 0) + 300;
             if (diag)
                 cost += 10;
         }
-        if (block_120[x][y] != 0)
+        if (block[x][y] != 0)
             cost = 2000;
     }
-    cost += (int)parent->cost_1c;
+    cost += (int)parent->travelled;
     int dist;
     if (dir != 2 && dir != 4)
-        dist = x1_fc - x;
+        dist = maxXb - x;
     else
-        dist = y1_100 - y;
-    T485Node* node = NewNode_484DE0(x, y, 0, (float)cost, (float)dist, parent, 0, 0, 0);
-    Insert_484D80(&open_8, node, 0);
-    cell->flags += 0x10;
+        dist = maxYb - y;
+    Node483790* node = NewNode_484DE0(x, y, 0, (float)cost, (float)dist, parent, 0, 0, 0);
+    Insert_484D80(&open, node, 0);
+    cell->a += 0x10;
 }
 
 // 0x4861C0 — tile (x, y) terrain has a positive cost.

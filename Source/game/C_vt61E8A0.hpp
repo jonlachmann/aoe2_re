@@ -125,4 +125,12 @@ public:
                       unsigned char a6, float f14, float f18, float f1c, float f20,
                       unsigned char a11, unsigned char a12, unsigned char a13);
     C_vt61E8A0* D_43A3D0(int flags);   // 0x43A3D0 scalar deleting dtor (slot 0)
+    C_vt61E8A0* Init_43A380(TCmdWorld* world, TCmdComm* comm); // 0x43A380 ctor body
+    void Dtor_43A3F0();                // 0x43A3F0 dtor body
+    int Init_43A420();                 // 0x43A420 clear +0x28/+0x2C/+0xD0
+    void ResetBatch_43A440();          // 0x43A440 batch_count_25bc = 0
+    void Handle_43A750(unsigned char* cmd);  // 0x43A750 (slot +0x0C)
+    void Exec_43AB50(unsigned char* cmd);    // 0x43AB50
+    void Cmd_43C1A0(unsigned char* cmd);     // 0x43C1A0
+    void Cmd_43C9B0(unsigned char* cmd);     // 0x43C9B0
 };

@@ -15,6 +15,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
+#include "app/C_vt61D890.hpp"   // base unit AI (0x419B20)
 
 #ifndef MATCHED_NATIVE
 class C_vt629EF4_584580 : public C_cluster_411D20 {
@@ -390,7 +391,7 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
             int id = n->p1_c;
             if (id == -1 || n->type_8 != 0x1fe)
                 id = field_34;
-            if (F_419B20(id, r, f) == 1)
+            if (((C_vt61D890*)this)->F_419B20(id, r, f) == 1)   // base unit-AI 0x419B20
                 return 3;
         }
         return 2;

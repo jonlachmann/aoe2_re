@@ -409,42 +409,28 @@ void C_tpnl_btn::M_5A6720(int count, int total)
 
 #include "sim/S5AGetBulk.hpp"
 
-class S5ASetImmBulk {
-public:
-    void Set_5A6780();
-    void Set_5A6790();
-    void Set_5A67A0();
-};
 
 MATCH_FUNC(0x5A6780)
-void S5ASetImmBulk::Set_5A6780()
+void C_tpnl_btn::Set_5A6780()
 {
-    *(unsigned char*)((char*)this + 0x2d4) = 0x0;
+    field_2d4 = 0x0;
 }
 
 MATCH_FUNC(0x5A6790)
-void S5ASetImmBulk::Set_5A6790()
+void C_tpnl_btn::Set_5A6790()
 {
-    *(unsigned char*)((char*)this + 0x2d4) = 0x1;
+    field_2d4 = 0x1;
 }
 
 MATCH_FUNC(0x5A67A0)
-void S5ASetImmBulk::Set_5A67A0()
+void C_tpnl_btn::M_5A67A0()
 {
-    *(int*)((char*)this + 0x61c) = 0x1;
+    field_61c = 0x1;
 }
 
-class S5A67B0 {
-public:
-    char pad_00[0x600];
-    int field_600;
-    char pad_604[0x620 - 0x604];
-    int field_620;
-    void Set_5A67B0(int v);
-};
 
 MATCH_FUNC(0x5A67B0)
-void S5A67B0::Set_5A67B0(int v)
+void C_tpnl_btn::M_5A67B0(int v)
 {
     if (v < 0)
         v = field_600;
@@ -508,37 +494,16 @@ void C_tpnl_btn::M_5A6810(int a1)
 
 // 0x5A6830 — state setter on the object with a vtable at +0: update the two
 // +0x600/+0x2F0 targets together, reset +0x38, then notify slot +0x20.
-class S5A6830 {
-public:
-    virtual void slot_000();
-    virtual void slot_004();
-    virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
-    virtual void slot_014();
-    virtual void slot_018();
-    virtual void slot_01c();
-    virtual void Vat_20(int v);
-
-    char pad_04[0x38 - 4];        // 0x04..0x38
-    int field_38;                 // +0x38
-    char pad_3c[0x2f0 - 0x3c];    // 0x3C..0x2F0
-    int field_2f0;                // +0x2F0
-    char pad_2f4[0x600 - 0x2f4];  // 0x2F4..0x600
-    int field_600;                // +0x600
-
-    void M_5A6830(int a1);
-};
 
 MATCH_FUNC(0x5A6830)
-void S5A6830::M_5A6830(int a1)
+void C_tpnl_btn::M_5A6830(int a1)
 {
     if (field_600 != a1 || field_2f0 != a1)
     {
         field_600 = a1;
         field_2f0 = a1;
         field_38 = 0;
-        this->Vat_20(1);
+        this->slot_008(1);
     }
 }
 

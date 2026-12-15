@@ -203,12 +203,6 @@ C_vt620A64* C_vt620A64::D_46AB70(int flags)
 }
 
 
-class S4886C0 {
-public:
-    char pad_00[0xa8];
-    char* field_a8;
-    int M_4886C0();
-};
 
 class TUGOrder;
 extern int __cdecl rand_5FCA45();
@@ -1694,7 +1688,7 @@ int C_vt620A64::M_46E810(int mode)
         return 1;
     if (field_33C == 1 && M_46E890() == 1)
         return 1;
-    if (Done_488680() == 1 || ((S4886C0*)this)->M_4886C0() == 1)
+    if (Done_488680() == 1 || M_4886C0() == 1)
         return 0;
     int o = field_33C;
     if (o != -1) {
@@ -2628,7 +2622,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                 dir.x = 0;
                 dir.y = 0;
                 dir.z = 0;
-                if (Done_488680() == 0 && ((S4886C0*)this)->M_4886C0() == 0)
+                if (Done_488680() == 0 && M_4886C0() == 0)
                     dir = s->pos_1c - u->CopyE4_407CB0();
                 else
                     dir = *(Vector3*)&dir_10;
@@ -2672,7 +2666,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                 }
             }
             if (res == 1 || res == 2) {
-                if (Done_488680() == 0 && ((S4886C0*)this)->M_4886C0() == 0) {
+                if (Done_488680() == 0 && M_4886C0() == 0) {
                     Vector3 v;
                     int n = ((TUGList_4701F0*)path)->count_0c;
                     v = s->pos_1c - ((TUGList_4701F0*)path)->GetAt_4A6EE0(n - 1);
@@ -2756,7 +2750,7 @@ int C_vt620A64::M_470DA0(int* done)
         *done = 1;
         return 0;
     }
-    if (field_B4 == 0 && ((S4886C0*)this)->M_4886C0() == 0) {
+    if (field_B4 == 0 && M_4886C0() == 0) {
         field_33C = -1;
         unsigned* pf = &flags_FC;
         *pf &= ~g_620960;
@@ -2927,7 +2921,7 @@ int C_vt620A64::Step_470EA0(int* done)
     }
     if (Done_488680() == 1)
         *done = 1;
-    else if (((S4886C0*)this)->M_4886C0() == 0)
+    else if (M_4886C0() == 0)
         flags_FC |= g_620964;
     if (((T52B460Target*)t)->Method_52B510(*(int*)&pos_04[0], *(int*)&pos_04[2], *(int*)&pos_04[1]) <= range_360) {
         slot_32();
@@ -3401,8 +3395,9 @@ int C_vt620A64::Done_488680()
 }
 
 MATCH_FUNC(0x4886C0)
-int S4886C0::M_4886C0()
-{    char* p = field_a8;
+int C_vt620A64::M_4886C0()
+{
+    char* p = (char*)field_A8;
     if (!p)
         return 0;
     int v = *(int*)(p + 0x1c);

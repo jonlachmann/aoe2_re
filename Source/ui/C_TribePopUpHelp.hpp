@@ -173,8 +173,13 @@ public:
     virtual void slot_58(); virtual void slot_59(); virtual void slot_60();
     virtual void SetStyle_F4(int style, int c0, int c1, int c2, int c3, int c4, int c5); // +0xF4 (slot 61)
 
-    char pad_04[0x20 - 4];
-    int field_20;                 // +0x20 gate object
+    char pad_04[0x0c - 4];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    char pad_1c[0x20 - 0x1c];
+    class TField20Obj* field_20;  // +0x20 draw area (0x4A1440 gates on its +0x04)
     char pad_24[0x38 - 0x24];
     int field_38;                 // +0x38 active data
     T4A1E20Sub* field_3c;         // +0x3C
@@ -224,5 +229,8 @@ public:
     void Set_45AE80(int a, int b, int c, int d, int e, int f);    // 0x45AE80 (body: S45AE80 in gfx/free_gfx.cpp)
     void M_45B520(int a1);        // 0x45B520 (body: Sc45B520 in gfx/free_gfx.cpp)
     int M_4A1440();
+    int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
+                     int a10, int a11, int a12, int a13, int a14);   // 0x45A670
+    void DrawBorder_45B330();     // 0x45B330 border by style +0x18C
     C_TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
 };

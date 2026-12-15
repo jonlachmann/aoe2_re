@@ -9,31 +9,17 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
 // this panel; formerly in sim/free_sim.cpp).
 // 0x523A40 / 0x523AD0 unit-info panel view (vtable 0x626E04, 0x970 bytes).
-class S523A40 {
-public:
-    S523A40* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
-                         int a7, int a8, int a9);
-    S523A40* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
-                         int a7, int a8);
-    void* vtbl_00;
-    char pad_04[0x850 - 4];
-    int player_850;                 // +0x850
-    char pad_854[0x968 - 0x854];
-    int unit_968;                   // +0x968
-    int field_96c;                  // +0x96C player +0xA1 byte
-    void Set_523AD0(int unit, int player);
-};
 
 // 0x523A40 — unit-info panel ctor (vtable 0x626E04, 0x970 bytes): the
 // 0x5A7420 base with a 0 inserted as its 6th argument, then clear the
 // +0x968 unit and +0x96C byte copy.
 MATCH_FUNC(0x523A40)
-S523A40* S523A40::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
+C_vt626E04* C_vt626E04::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
                               int a7, int a8)
 {
     Base_5A7420(a1, a2, a3, a4, a5, 0, a6, a7, a8);
     *(void**)this = (void*)0x626E04;
-    unit_968 = 0;
+    type_968 = 0;
     field_96c = 0;
     return this;
 }
@@ -46,7 +32,7 @@ public:
     void Other_523ac0();
 };
 MATCH_FUNC(0x523AA0)
-C_tpnl_obj* C_tpnl_obj::D_523AA0(int flags)
+C_vt626E04* C_vt626E04::D_523AA0(int flags)
 {
     ((Td523ac0*)this)->Other_523ac0();
     if (flags & 1)
@@ -57,7 +43,7 @@ C_tpnl_obj* C_tpnl_obj::D_523AA0(int flags)
 // 0x523AC0 — install the vtable at 0x626E04 and forward to 0x5A77A0.
 extern void sub_5A77A0();
 MATCH_FUNC(0x523AC0)
-void C_tpnl_obj::M_523AC0()
+void C_vt626E04::M_523AC0()
 {
     *(void**)this = (void*)0x626E04;
     sub_5A77A0();
@@ -65,10 +51,10 @@ void C_tpnl_obj::M_523AC0()
 
 // 0x523AD0 — set the shown unit and its player (+0x96C = player +0xA1 byte).
 MATCH_FUNC(0x523AD0)
-void S523A40::Set_523AD0(int unit, int player)
+void C_vt626E04::Set_523AD0(int unit, int player)
 {
-    unit_968 = unit;
-    player_850 = player;
+    type_968 = unit;
+    f850 = (O5AADPlr*)player;
     if (!player)
         field_96c = 0;
     else
@@ -349,7 +335,7 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 MATCH_FUNC(0x524130)
-void C_tpnl_obj::DrawLine_524130(int row, int icon, int mode, int a, int b)
+void C_vt626E04::DrawLine_524130(int row, int icon, int mode, int a, int b)
 {
 #ifndef MATCHED_NATIVE
     char text[20];
@@ -413,9 +399,9 @@ int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
 // 0x524320 — first matching word pair in a small tag list.
 
 MATCH_FUNC(0x524320)
-int C_tpnl_obj::Lookup_524320()
+int C_vt626E04::Lookup_524320()
 {
-    int* v1 = this->field_968;
+    int* v1 = (int*)this->type_968;
     if (!v1)
         return 0;
     if (*(unsigned char*)((char*)v1 + 4) != 70)

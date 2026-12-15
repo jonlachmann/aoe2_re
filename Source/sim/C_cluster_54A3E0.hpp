@@ -11,6 +11,7 @@ class C_cluster_54A3E0 {
 public:
     char pad_0[0x8];
     Aa53F020* field_08;           // +8
+    int Other_54A3E0();
     int M_54A430();
     int M_54A450();
 };

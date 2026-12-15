@@ -140,33 +140,23 @@ int C_global_66451C::M_4256C0()
 }
 
 // 0x426070 — ten-dword clear constructor, returns this.
-class S426070 {
-public:
-    int field_0;                  // +0x00
-    int field_4;                  // +0x04
-    int field_8;                  // +0x08
-    int field_c;                  // +0x0C
-    int array_10[10];             // +0x10
-    S426070* Init_426070();
-    void Free_426090();
-};
 MATCH_FUNC(0x426070)
-S426070* S426070::Init_426070()
+S42AF60Row* S42AF60Row::Init_426070()
 {
     field_0 = 0;
     field_8 = 0;
     field_4 = 0;
     field_c = 0;
     for (int i = 0; i < 10; ++i)
-        array_10[i] = 0;
+        slot_10[i] = 0;
     return this;
 }
 
-// 0x426090 — S426070 destructor (vector dtor of the +0x1DD8 rows): free the
+// 0x426090 — row destructor (vector dtor of the +0x1DD8 rows): free the
 // +0x08 block and clear the row.
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x426090)
-void S426070::Free_426090()
+void S42AF60Row::Free_426090()
 {
 #ifndef MATCHED_NATIVE
     field_0 = 0;
@@ -176,25 +166,14 @@ void S426070::Free_426090()
     field_4 = 0;
     field_c = 0;
     for (int i = 0; i < 10; ++i)
-        array_10[i] = 0;
+        slot_10[i] = 0;
 #endif
 }
 
 // 0x4260C0 — clear constructor of the 0x18-byte +0x1DDC rows (0x425750's vector).
 
-// local view kept: not the C_global_66451C object (separate record; owner class unknown)
-class S4260C0 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    int field_c;
-    int field_10;
-    S4260C0* Clear_4260C0();
-    void Free_4260E0();
-};
 MATCH_FUNC(0x4260C0)
-S4260C0* S4260C0::Clear_4260C0()
+R42AE50Row18* R42AE50Row18::Clear_4260C0()
 {
     field_0 = 0;
     field_4 = 0;
@@ -204,10 +183,10 @@ S4260C0* S4260C0::Clear_4260C0()
     return this;
 }
 
-// 0x4260E0 — C_global_66451C destructor (vector dtor of the +0x1DDC rows): free the
+// 0x4260E0 — row destructor (vector dtor of the +0x1DDC rows): free the
 // +0x00 block and clear the row.
 MATCH_FUNC(0x4260E0)
-void S4260C0::Free_4260E0()
+void R42AE50Row18::Free_4260E0()
 {
 #ifndef MATCHED_NATIVE
     if (field_0)

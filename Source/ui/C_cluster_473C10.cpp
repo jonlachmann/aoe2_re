@@ -1,6 +1,7 @@
 #include "Function.hpp"
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
+#include "C_vt621028.hpp"   // type 60 (and type 50 C_vt620E50)
 
 // Genie master object-type record loaders (DAT unit-type chain), cluster
 // C_cluster_473C10. Each derived Load_ calls its base loader, then sets the
@@ -44,10 +45,6 @@ public:
     void Load_58A160(int fd, void** tbl2, void** tbl3);
 };
 
-struct TMasterAttack {
-    short a;
-    short b;
-};
 
 
 // Type 25 (vtable 0x620F40): the type-20 record with byte +0x6d forced to 3.
@@ -105,78 +102,6 @@ public:
     void Update_474480(TMasterActionObj* src);   // 0x474480 (C_vt620C7C::Vt_474480)
     void Save_474610(int fd);                    // 0x474610 (C_vt620C7C::Save_474610)
     int Load_474160(int fd, void** tbl, int a3, int a4);
-};
-
-// local view kept: the 0x621110/0x620C7C headers model this layout with a raw vptr pad (C_vt621110 fields), this chain with real virtuals; needs a layout merge
-class TMasterCombatObj : public TMasterActionObj {
-public:
-    void* f11c;             // +0x11c
-    unsigned char f120;     // +0x120
-    char pad121;
-    short f122;             // +0x122
-    TMasterAttack* f124;           // +0x124
-    short f128;             // +0x128
-    short pad12a;
-    TMasterAttack* f12c;           // +0x12c
-    short f130;             // +0x130
-    short pad132;
-    float f134;             // +0x134
-    float f138;             // +0x138
-    char f13c;              // +0x13c
-    char pad13d[3];
-    float f140;             // +0x140
-    short f144;             // +0x144
-    short f146;             // +0x146
-    char f148;              // +0x148
-    char pad149;
-    short f14a;             // +0x14a
-    int f14c;               // +0x14c
-    int f150;               // +0x150
-    int f154;               // +0x154
-    int f158;               // +0x158
-    short f15c;             // +0x15c
-    short f15e;             // +0x15e
-    float f160;             // +0x160
-    float f164;             // +0x164
-    float f168;             // +0x168
-
-    int Copy_474F00(TMasterCombatObj* src);
-    int Load_4750D0(int fd, void** tbl2, void** tbl3);
-    int Read_475450(void* f, int a2, int a3, int a4);
-    void* Clone_475AA0();
-    int Load_475720(int fd, void** tbl, int a3, int a4);
-    void Dtor_475980();
-    void Add_475E70(float v, int id);       // slot +0x0C
-    void Mul_476090(float v, int id);       // slot +0x10
-    void Update_475B10(TMasterCombatObj* src);
-    void Set_475D00(float v, int id);       // slot +0x08
-    void Save_476450(int fd);
-    void Write_476350(int fd);
-    int Damage_476620(TMasterCombatObj* attacker);
-};
-
-// Type 60 (vtable 0x621028).
-// local view kept: the 0x621110/0x620C7C headers model this layout with a raw vptr pad (C_vt621110 fields), this chain with real virtuals; needs a layout merge
-class TMasterMissileObj : public TMasterCombatObj {
-public:
-    char f16c;              // +0x16c
-    char f16d;              // +0x16d
-    char f16e;              // +0x16e
-    char f16f;              // +0x16f
-    char f170;              // +0x170
-    char pad171[3];
-    int f174;               // +0x174
-
-    int Copy_476D20(TMasterMissileObj* src);
-    int Load_476D90(int fd, void** tbl2, void** tbl3);
-    int Read_476E20(void* f, int a2, int a3, int a4);
-    int Load_476EC0(int fd, void** tbl, int a3, int a4);
-    TMasterMissileObj* Clone_477040();
-    void Update_4770B0(TMasterMissileObj* src);
-    void Set_477110(float v, int id);
-    void Add_477140(float v, int id);
-    void Mul_477170(float v, int id);
-    void Save_4771D0(int fd);
 };
 
 #ifndef MATCHED_NATIVE
@@ -651,7 +576,7 @@ TMasterCopy50_474D10::TMasterCopy50_474D10(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620e50;
     if (copy)
-        ((TMasterCombatObj*)this)->Copy_474F00((TMasterCombatObj*)src);
+        ((C_vt620E50*)this)->Copy_474F00((C_vt620E50*)src);
 }
 
 // 0x474D90 — type-50 load ctor (vtable 0x620E50).
@@ -661,7 +586,7 @@ TMasterLoad50_474D90::TMasterLoad50_474D90(int fd, void** tbl2, void** tbl3, int
 {
     *(int*)this = 0x620e50;
     if (load)
-        ((TMasterCombatObj*)this)->Load_4750D0(fd, tbl2, tbl3);
+        ((C_vt620E50*)this)->Load_4750D0(fd, tbl2, tbl3);
 }
 
 // 0x474E00 — type-50 text-read ctor (vtable 0x620E50).
@@ -671,7 +596,7 @@ TMasterRead50_474E00::TMasterRead50_474E00(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620e50;
     if (rd)
-        ((TMasterCombatObj*)this)->Read_475450(f, a2, a3, a4);
+        ((C_vt620E50*)this)->Read_475450(f, a2, a3, a4);
 }
 
 // 0x474E80 — type-50 table-load ctor (vtable 0x620E50).
@@ -681,18 +606,18 @@ TMasterTbl50_474E80::TMasterTbl50_474E80(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620e50;
     if (ld)
-        ((TMasterCombatObj*)this)->Load_475720(fd, tbl, a3, a4);
+        ((C_vt620E50*)this)->Load_475720(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x474F00 — copy the type-50 (combat) record from src after the base copy.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x474F00)
-int TMasterCombatObj::Copy_474F00(TMasterCombatObj* src)
+int C_vt620E50::Copy_474F00(C_vt620E50* src)
 {
 #ifndef MATCHED_NATIVE
-    Copy_473E40(src);
-    type = 50;
+    ((TMasterActionObj*)this)->Copy_473E40((TMasterActionObj*)src);
+    type_04 = 50;
     f11c = src->f11c;
     f120 = src->f120;
     f128 = src->f128;
@@ -732,14 +657,14 @@ int TMasterCombatObj::Copy_474F00(TMasterCombatObj* src)
 }
 
 MATCH_FUNC(0x4750D0)
-int TMasterCombatObj::Load_4750D0(int fd, void** tbl2, void** tbl3)
+int C_vt620E50::Load_4750D0(int fd, void** tbl2, void** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short s;
     int i;
 
-    Load_473EE0(fd, tbl2, tbl3);
-    type = 50;
+    ((TMasterActionObj*)this)->Load_473EE0(fd, tbl2, tbl3);
+    type_04 = 50;
     sub_4BE980(fd, (char*)&f120, 1);
     sub_4BE980(fd, (char*)&f128, 2);
     if (f128 > 0) {
@@ -824,7 +749,7 @@ int TMasterCombatObj::Load_4750D0(int fd, void** tbl2, void** tbl3)
 // scalars, then the armour (+0x124) and attack (+0x12c) pair lists, then the
 // derived +0x15c/+0x15e maxima as in 0x4750D0.
 MATCH_FUNC(0x475450)
-int TMasterCombatObj::Read_475450(void* f, int a2, int a3, int a4)
+int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short s, c120, c148, c14a, c13c;
@@ -832,8 +757,8 @@ int TMasterCombatObj::Read_475450(void* f, int a2, int a3, int a4)
     int j;
     void** tbl2 = (void**)a2;
 
-    Read_474050(f, a2, a3, a4);
-    type = 50;
+    ((TMasterActionObj*)this)->Read_474050(f, a2, a3, a4);
+    type_04 = 50;
     ((TMasterScan18)sub_5FE1FC)(f, (char*)ADDR(0x652db4), &s, &c120, &f122, &f128, &f130, &f134,
                                 &f138, &f140, &f144, &f146, &c148, &c14a, &f14c, &f150, &f154,
                                 &c13c, &f158, &f168);
@@ -893,12 +818,12 @@ int TMasterCombatObj::Read_475450(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), then read the attack/armour
 // arrays and the overrides from fd.
 MATCH_FUNC(0x475720)
-int TMasterCombatObj::Load_475720(int fd, void** tbl, int a3, int a4)
+int C_vt620E50::Load_475720(int fd, void** tbl, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
-    Load_474160(fd, tbl, a3, a4);
-    TMasterCombatObj* src = (TMasterCombatObj*)tbl[((S4781E0*)this)->f12];
-    type = 50;
+    ((TMasterActionObj*)this)->Load_474160(fd, tbl, a3, a4);
+    C_vt620E50* src = (C_vt620E50*)tbl[((S4781E0*)this)->f12];
+    type_04 = 50;
     if (src) {
         f11c = src->f11c;
         f120 = src->f120;
@@ -956,7 +881,7 @@ public:
     void Dtor40_474250();
 };
 MATCH_FUNC(0x475980)
-void TMasterCombatObj::Dtor_475980()
+void C_vt620E50::Dtor_475980()
 {
     *(int*)this = 0x620e50;
     if (f12c) {
@@ -972,7 +897,7 @@ void TMasterCombatObj::Dtor_475980()
 
 // 0x475AA0 — clone: new 0x16C-byte type-50 record copied from this.
 MATCH_FUNC(0x475AA0)
-void* TMasterCombatObj::Clone_475AA0()
+void* C_vt620E50::Clone_475AA0()
 {
 #ifndef MATCHED_NATIVE
     return new TMasterCopy50_474D10(this, 1);
@@ -996,10 +921,10 @@ public:
 // 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the
 // type-50 fields, reallocating the attack (+0x12C) and armour (+0x124) tables.
 MATCH_FUNC(0x475B10)
-void TMasterCombatObj::Update_475B10(TMasterCombatObj* src)
+void C_vt620E50::Update_475B10(C_vt620E50* src)
 {
 #ifndef MATCHED_NATIVE
-    Update_474480(src);
+    Vt_474480(src);
     f11c = src->f11c;
     f120 = src->f120;
     f128 = src->f128;
@@ -1045,7 +970,7 @@ void TMasterCombatObj::Update_475B10(TMasterCombatObj* src)
 // id (fields as 0x475E70); ids 8/9 set the armour/attack entry indexed by the
 // next byte of (int)v to its low byte. Other ids go to the type-40 slot 0x474510.
 MATCH_FUNC(0x475D00)
-void TMasterCombatObj::Set_475D00(float v, int id)
+void C_vt620E50::Set_475D00(float v, int id)
 {
     switch ((unsigned char)id) {
     case 8: {
@@ -1093,7 +1018,7 @@ void TMasterCombatObj::Set_475D00(float v, int id)
 }
 
 MATCH_FUNC(0x475E70)
-void TMasterCombatObj::Add_475E70(float v, int id)
+void C_vt620E50::Add_475E70(float v, int id)
 {
     switch ((unsigned char)id) {
     case 8: {
@@ -1123,7 +1048,7 @@ void TMasterCombatObj::Add_475E70(float v, int id)
         return;
     }
     case 6:
-        *(float*)&fd0 += v;
+        field_D0 += v;
         return;
     case 10:
         f140 += v;
@@ -1161,7 +1086,7 @@ void TMasterCombatObj::Add_475E70(float v, int id)
 // The float temps pct/fb give the original's fild + fmulp (no fimul) and its
 // shared tail between cases 8 and 9.
 MATCH_FUNC(0x476090)
-void TMasterCombatObj::Mul_476090(float v, int id)
+void C_vt620E50::Mul_476090(float v, int id)
 {
     int iv;
     unsigned short i;
@@ -1199,7 +1124,7 @@ void TMasterCombatObj::Mul_476090(float v, int id)
         return;
     }
     case 6:
-        *(float*)&fd0 *= v;
+        field_D0 *= v;
         return;
     case 10:
         f140 *= v;
@@ -1236,9 +1161,9 @@ void TMasterCombatObj::Mul_476090(float v, int id)
 // armour byte, attack and armour tables (count + entries), then the combat
 // scalars (+0x134 twice, as in the original).
 MATCH_FUNC(0x476350)
-void TMasterCombatObj::Write_476350(int fd)
+void C_vt620E50::Write_476350(int fd)
 {
-    Save_4745D0(fd);
+    ((TMasterActionObj*)this)->Save_4745D0(fd);
     sub_4BEBD0(fd, (char*)&f120, 1);
     sub_4BEBD0(fd, (char*)&f128, 2);
     if (f128 > 0)
@@ -1263,7 +1188,7 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 MATCH_FUNC(0x476450)
-void TMasterCombatObj::Save_476450(int fd)
+void C_vt620E50::Save_476450(int fd)
 {
     short id;
     Save_474610(fd);
@@ -1303,7 +1228,7 @@ void TMasterCombatObj::Save_476450(int fd)
 // entry, (attack - matching armour, default +0x120) when positive, summed;
 // at least 1.
 MATCH_FUNC(0x476620)
-int TMasterCombatObj::Damage_476620(TMasterCombatObj* att)
+int C_vt620E50::Damage_476620(C_vt620E50* att)
 {
     float total = 0.0f;
     int n = att->f128;
@@ -1647,7 +1572,7 @@ TMasterCopy60_476B30::TMasterCopy60_476B30(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x621028;
     if (copy)
-        ((TMasterMissileObj*)this)->Copy_476D20((TMasterMissileObj*)src);
+        ((C_vt621028*)this)->Copy_476D20((C_vt621028*)src);
 }
 
 // 0x476BB0 — type-60 load ctor (vtable 0x621028).
@@ -1657,7 +1582,7 @@ TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, void** tbl2, void** tbl3, int
 {
     *(int*)this = 0x621028;
     if (load)
-        ((TMasterMissileObj*)this)->Load_476D90(fd, tbl2, tbl3);
+        ((C_vt621028*)this)->Load_476D90(fd, tbl2, tbl3);
 }
 
 // 0x476C20 — type-60 text-read ctor (vtable 0x621028).
@@ -1667,7 +1592,7 @@ TMasterRead60_476C20::TMasterRead60_476C20(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x621028;
     if (rd)
-        ((TMasterMissileObj*)this)->Read_476E20(f, a2, a3, a4);
+        ((C_vt621028*)this)->Read_476E20(f, a2, a3, a4);
 }
 
 // 0x476CA0 — type-60 table-load ctor (vtable 0x621028).
@@ -1677,16 +1602,16 @@ TMasterTbl60_476CA0::TMasterTbl60_476CA0(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x621028;
     if (ld)
-        ((TMasterMissileObj*)this)->Load_476EC0(fd, tbl, a3, a4);
+        ((C_vt621028*)this)->Load_476EC0(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x476D20 — copy the type-60 record from src after the base copy.
 MATCH_FUNC(0x476D20)
-int TMasterMissileObj::Copy_476D20(TMasterMissileObj* src)
+int C_vt621028::Copy_476D20(C_vt621028* src)
 {
     Copy_474F00(src);
-    type = 60;
+    type_04 = 60;
     f16c = src->f16c;
     f16d = src->f16d;
     f16e = src->f16e;
@@ -1698,10 +1623,10 @@ int TMasterMissileObj::Copy_476D20(TMasterMissileObj* src)
 
 // 0x476D90 — load the type-60 record after the base load.
 MATCH_FUNC(0x476D90)
-int TMasterMissileObj::Load_476D90(int fd, void** tbl2, void** tbl3)
+int C_vt621028::Load_476D90(int fd, void** tbl2, void** tbl3)
 {
     Load_4750D0(fd, tbl2, tbl3);
-    type = 60;
+    type_04 = 60;
     sub_4BE980(fd, &f16c, 1);
     sub_4BE980(fd, &f16d, 1);
     sub_4BE980(fd, &f16e, 1);
@@ -1713,12 +1638,12 @@ int TMasterMissileObj::Load_476D90(int fd, void** tbl2, void** tbl3)
 
 // 0x476E20 — text-read the type-60 record after the base read.
 MATCH_FUNC(0x476E20)
-int TMasterMissileObj::Read_476E20(void* f, int a2, int a3, int a4)
+int C_vt621028::Read_476E20(void* f, int a2, int a3, int a4)
 {
     short c16c, c16d, c16e, c16f, c170;
     Read_475450(f, a2, a3, a4);
-    fb0 = 1;
-    type = 60;
+    field_B0 = 1;
+    type_04 = 60;
     ((TMasterScan6)sub_5FE1FC)(f, (char*)ADDR(0x652df4), &c16c, &c16d, &c16e, &c16f, &c170, &f174);
     f16d = (char)c16d;
     f16e = (char)c16e;
@@ -1731,11 +1656,11 @@ int TMasterMissileObj::Read_476E20(void* f, int a2, int a3, int a4)
 // 0x476EC0 — table-load the type-60 record: base load, then copy the type-60
 // fields from the same-id record in tbl (if any) and read byte +0x16d.
 MATCH_FUNC(0x476EC0)
-int TMasterMissileObj::Load_476EC0(int fd, void** tbl, int a3, int a4)
+int C_vt621028::Load_476EC0(int fd, void** tbl, int a3, int a4)
 {
     Load_475720(fd, tbl, a3, a4);
-    TMasterMissileObj* src = (TMasterMissileObj*)tbl[((S4781E0*)this)->f12];
-    type = 60;
+    C_vt621028* src = (C_vt621028*)tbl[((S4781E0*)this)->f12];
+    type_04 = 60;
     if (src) {
         f16c = src->f16c;
         f16d = src->f16d;
@@ -1750,10 +1675,10 @@ int TMasterMissileObj::Load_476EC0(int fd, void** tbl, int a3, int a4)
 
 // 0x477040 — clone: new 0x178-byte type-60 record copied from this.
 MATCH_FUNC(0x477040)
-TMasterMissileObj* TMasterMissileObj::Clone_477040()
+C_vt621028* C_vt621028::Clone_477040()
 {
 #ifndef MATCHED_NATIVE
-    return (TMasterMissileObj*)new TMasterCopy60_476B30(this, 1);
+    return (C_vt621028*)new TMasterCopy60_476B30(this, 1);
 #else
     return 0;
 #endif
@@ -1761,7 +1686,7 @@ TMasterMissileObj* TMasterMissileObj::Clone_477040()
 
 // 0x4770B0 — type-60 update-from: base update 0x475B10, then the type-60 fields.
 MATCH_FUNC(0x4770B0)
-void TMasterMissileObj::Update_4770B0(TMasterMissileObj* src)
+void C_vt621028::Update_4770B0(C_vt621028* src)
 {
     Update_475B10(src);
     f16c = src->f16c;
@@ -1774,7 +1699,7 @@ void TMasterMissileObj::Update_4770B0(TMasterMissileObj* src)
 
 // 0x477110 — type-60 slot +0x08 (set): id 19 also sets byte +0x16d.
 MATCH_FUNC(0x477110)
-void TMasterMissileObj::Set_477110(float v, int id)
+void C_vt621028::Set_477110(float v, int id)
 {
     if ((unsigned char)id == 19)
         f16d = (char)v;
@@ -1783,7 +1708,7 @@ void TMasterMissileObj::Set_477110(float v, int id)
 
 // 0x477140 — type-60 slot +0x0C (add): id 19 also sets byte +0x16d.
 MATCH_FUNC(0x477140)
-void TMasterMissileObj::Add_477140(float v, int id)
+void C_vt621028::Add_477140(float v, int id)
 {
     if ((unsigned char)id == 19)
         f16d = (char)v;
@@ -1792,7 +1717,7 @@ void TMasterMissileObj::Add_477140(float v, int id)
 
 // 0x477170 — type-60 slot +0x10 (mul): id 19 also sets byte +0x16d.
 MATCH_FUNC(0x477170)
-void TMasterMissileObj::Mul_477170(float v, int id)
+void C_vt621028::Mul_477170(float v, int id)
 {
     if ((unsigned char)id == 19)
         f16d = (char)v;
@@ -1801,7 +1726,7 @@ void TMasterMissileObj::Mul_477170(float v, int id)
 
 // 0x4771D0 — save the type-60 record after the base save 0x476450.
 MATCH_FUNC(0x4771D0)
-void TMasterMissileObj::Save_4771D0(int fd)
+void C_vt621028::Save_4771D0(int fd)
 {
     Save_476450(fd);
     sub_4BEBD0(fd, &f16c, 1);
@@ -2768,14 +2693,10 @@ void S4781E0::Save_479A30(int fd)
 // -1 when null), the name with its terminator.
 struct S479B10Gfx { char pad[0x72]; short id; };
 struct S479B10Snd { char pad[0xc]; short id; };
-class S4781E0Save : public S4781E0 {
-public:
-    void SaveAll_479B10(int fd);
-};
 #include <string.h>
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x479B10)
-void S4781E0Save::SaveAll_479B10(int fd)
+void S4781E0::SaveAll_479B10(int fd)
 {
     short len8 = 0;
     short s2_0 = -1, s2_1 = -1, s2_2 = -1, s2_3 = -1;

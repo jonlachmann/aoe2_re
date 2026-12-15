@@ -12,10 +12,6 @@
 #include "sim/Cb53F040.hpp"
 
 // 0x54A430 — helper test then nested field at +0xc8.
-class Th54A3E0 {
-public:
-    int Other_54A3E0();
-};
 
 // 0x54A450 — helper test then nested field at +0x18.
 extern float g_61c584;
@@ -30,7 +26,7 @@ struct T54A3E0Tbl { char pad_00[0x1904]; int f1904; char pad_1908[0x1e98 - 0x190
 // table local put the master in eax and the global in ecx).
 static inline T54A3E0Tbl* W54A3E0() { return *(T54A3E0Tbl**)((char*)g_6645c4->field_41c + 0x44); }
 MATCH_FUNC(0x54A3E0)
-int Th54A3E0::Other_54A3E0()
+int C_cluster_54A3E0::Other_54A3E0()
 {
     U54A3E0* u = (U54A3E0*)*(char**)((char*)this + 8);
     if (u->f44 > g_61c584) {
@@ -47,7 +43,7 @@ int Th54A3E0::Other_54A3E0()
 MATCH_FUNC(0x54A430)
 int C_cluster_54A3E0::M_54A430()
 {
-    int r = ((Th54A3E0*)this)->Other_54A3E0();
+    int r = Other_54A3E0();
     if (r)
         return r;
     return ((Cc53F020*)((Bb53F020*)this->field_08)->field_08)->field_c8;
@@ -55,7 +51,7 @@ int C_cluster_54A3E0::M_54A430()
 MATCH_FUNC(0x54A450)
 int C_cluster_54A3E0::M_54A450()
 {
-    int r = ((Th54A3E0*)this)->Other_54A3E0();
+    int r = Other_54A3E0();
     if (r)
         return r;
     return ((Cb53F040*)((Bb53F040*)this->field_08)->field_08)->field_18;

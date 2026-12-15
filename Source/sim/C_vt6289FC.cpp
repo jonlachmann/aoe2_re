@@ -7,12 +7,8 @@ class Tc405790 {
 public:
     void Other_405790(int a1);
 };
-class Sc545050 {
-public:
-    Sc545050* Init_545050(int a1);
-};
 MATCH_FUNC(0x545050)
-Sc545050* Sc545050::Init_545050(int a1)
+C_vt6289FC* C_vt6289FC::Init_545050(int a1)
 {
     ((Tc405790*)this)->Other_405790(a1);
     *(void**)this = &g_vt_6289FC;

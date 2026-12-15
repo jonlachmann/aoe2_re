@@ -37,6 +37,8 @@ struct S42AF60Row {
     int field_8;                  // +0x08 heap block
     int field_c;                  // +0x0C
     int slot_10[(0x38 - 0x10) / 4]; // +0x10..+0x38
+    S42AF60Row* Init_426070();    // 0x426070 ctor: clear
+    void Free_426090();           // 0x426090 dtor: free +0x08, clear
 };
 
 // 0x18-byte row, 0x1F5 of them under +0x1DDC.
@@ -47,6 +49,8 @@ struct R42AE50Row18 {
     int field_c;                  // +0x0C
     int field_10;                 // +0x10
     char pad_14[0x18 - 0x14];
+    R42AE50Row18* Clear_4260C0(); // 0x4260C0 ctor: clear
+    void Free_4260E0();           // 0x4260E0 dtor: free +0x00, clear
 };
 
 // 0xA0-byte per-player record, 10 of them under +0x2C74 (= save header +0x5C4).

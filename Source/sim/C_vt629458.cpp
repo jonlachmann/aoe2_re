@@ -102,7 +102,7 @@ MATCH_FUNC(0x54CF90)
 void C_vt629458::M_54CF90(unsigned char v)
 {
     if (v != 0)
-        Vat_5C(2);
+        SetCode_5C(2);
 }
 
 // 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
@@ -144,16 +144,8 @@ public:
     char bA2;                     // +0xA2
     void M_4ACBC0();
 };
-class C_vt629458_54CFB0 : public T54CC60Action {
-public:
-    float f40;                    // +0x40
-    unsigned char b44;            // +0x44
-    unsigned char b45;            // +0x45
-    void SetState_54CFB0(unsigned char st);
-    char Update_54D120();
-};
 MATCH_FUNC(0x54CFB0)
-void C_vt629458_54CFB0::SetState_54CFB0(unsigned char st)
+void C_vt629458::SetState_54CFB0(unsigned char st)
 {
     state_0c = st;
     switch (st) {
@@ -191,27 +183,27 @@ void C_vt629458_54CFB0::SetState_54CFB0(unsigned char st)
 // 0x422260 countdown, warns at 1000 / 500 (0x82 / 0x83, once each) and ends
 // the game for the owner (0x4ACBC0, world +0x2A = 100) when it runs out.
 MATCH_FUNC(0x54D120)
-char C_vt629458_54CFB0::Update_54D120()
+char C_vt629458::Update_54D120()
 {
     U54CFB0* u = (U54CFB0*)unit_08;
     if (((P54D120*)u->owner_0c)->bA2)
         u->Update_74();
     switch (state_0c) {
     case 7:
-        if (f2c > 0.0f) {
+        if (timer_2c > 0.0f) {
             U54CFB0* v = (U54CFB0*)unit_08;
-            f2c = f2c - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
-            if (f2c < 0.0f)
-                f2c = 0.0f;
+            timer_2c = timer_2c - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
+            if (timer_2c < 0.0f)
+                timer_2c = 0.0f;
             if (g_6645c4->field_41c->field_200)
                 break;
-            g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)f2c);
-            if (f2c == 0.0f) {
+            g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)timer_2c);
+            if (timer_2c == 0.0f) {
                 ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->M_4ACBC0();
                 g_6645c4->field_41c->game_over_2a = 100;
                 return 0;
             }
-            int t = (int)f2c;
+            int t = (int)timer_2c;
             if (t < 1000 && !b44) {
                 g_6645c4->Notify_40(0x82, ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->id_9c, 1000,
                                     ((U54CFB0*)unit_08)->field_04, 0);
@@ -226,11 +218,11 @@ char C_vt629458_54CFB0::Update_54D120()
         break;
     case 6:
         if (((U54CFB0*)unit_08)->state_48 == 2)
-            ((C_vt629458*)this)->Vat_5C(7);
+            SetCode_5C(7);
         break;
     case 2:
         if (!((U54CFB0*)unit_08)->b21d)
-            ((C_vt629458*)this)->Vat_5C(6);
+            SetCode_5C(6);
         break;
     }
     return 0;

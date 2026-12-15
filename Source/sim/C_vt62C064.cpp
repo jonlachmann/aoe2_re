@@ -389,71 +389,41 @@ int C_vt62C064::M_5AE260(char* name, int a2)
 // Family 0x5AE440/70/A0/D0: four setters writing three consecutive dwords in the
 // block at +0x100 (+0x10c, +0x118, +0x124), each then calling virtual slot 0x20
 // with 1.
-class S5AE440 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vat_20(int v);
-    char pad_04[0x100 - 0x04];
-    int f100;
-    int f104;
-    int f108;
-    int f10c;
-    int f110;
-    int f114;
-    int f118;
-    int f11c;
-    int f120;
-    int f124;
-    int f128;
-    int f12c;
-
-    void M_5AE440(int a, int b, int c);
-    void M_5AE470(int a, int b, int c);
-    void M_5AE4A0(int a, int b, int c);
-    void M_5AE4D0(int a, int b, int c);
-};
 
 MATCH_FUNC(0x5AE440)
-void S5AE440::M_5AE440(int a, int b, int c)
+void C_vt62C064::M_5AE440(void* a, int b, int c)
 {
-    f100 = a;
-    f104 = b;
-    f108 = c;
-    Vat_20(1);
+    font_100 = a;
+    line_h_104 = b;
+    field_108 = c;
+    slot_08(1);
 }
 
 MATCH_FUNC(0x5AE470)
-void S5AE440::M_5AE470(int a, int b, int c)
+void C_vt62C064::M_5AE470(void* a, int b, int c)
 {
-    f10c = a;
-    f110 = b;
-    f114 = c;
-    Vat_20(1);
+    font_10c = a;
+    field_110 = b;
+    field_114 = c;
+    slot_08(1);
 }
 
 MATCH_FUNC(0x5AE4A0)
-void S5AE440::M_5AE4A0(int a, int b, int c)
+void C_vt62C064::M_5AE4A0(void* a, int b, int c)
 {
-    f118 = a;
-    f11c = b;
-    f120 = c;
-    Vat_20(1);
+    font_118 = a;
+    field_11c = b;
+    field_120 = c;
+    slot_08(1);
 }
 
 MATCH_FUNC(0x5AE4D0)
-void S5AE440::M_5AE4D0(int a, int b, int c)
+void C_vt62C064::M_5AE4D0(void* a, int b, int c)
 {
-    f124 = a;
-    f128 = b;
-    f12c = c;
-    Vat_20(1);
+    font_124 = a;
+    field_128 = b;
+    field_12c = c;
+    slot_08(1);
 }
 
 
@@ -760,19 +730,6 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 // dropped, one every +0x1D4 columns (fraction carried). Column groups of
 // +0x1A8 (steps / 12, at least 1) start a new label; then build the legend
 // markers (0x5AF540).
-// Views for the column/marker helpers 0x5AF080..0x5AF540 (not in the class header).
-class T5AF080View : public C_vt62C064 {
-public:
-    void M_5AF080(int entry, int col, int first);
-};
-class T5AF320View : public C_vt62C064 {
-public:
-    int M_5AF320(int col, int x);
-};
-class T5AF540View : public C_vt62C064 {
-public:
-    int M_5AF540();
-};
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 struct T5AEE00Player { char pad_00[0x1674]; S5398D0* res_1674; };
@@ -829,8 +786,8 @@ void C_vt62C064::M_5AEE00()
             skipped++;
             cnt = 0;
         } else {
-            ((T5AF080View*)this)->M_5AF080(i, col, first);
-            ((T5AF320View*)this)->M_5AF320(col, x);
+            M_5AF080(i, col, first);
+            M_5AF320(col, x);
             int w = sc;
             acc2 += frac2;
             if (acc2 >= 1.0) {
@@ -848,7 +805,7 @@ void C_vt62C064::M_5AEE00()
             col++;
         }
     }
-    ((T5AF540View*)this)->M_5AF540();
+    M_5AF540();
 }
 #endif
 
@@ -876,7 +833,7 @@ public:
 struct T5AF080Player { char pad_00[0x1674]; S538660* res_1674; };
 static inline C_vt62D238* T5AF080W() { return g_6645c4->field_41c; }
 MATCH_FUNC(0x5AF080)
-void T5AF080View::M_5AF080(int entry, int col, int first)
+void C_vt62C064::M_5AF080(int entry, int col, int first)
 {
     T5AF080Ev ev;
     float a;
@@ -948,7 +905,7 @@ void T5AF080View::M_5AF080(int entry, int col, int first)
 // last row takes the remaining height when any row below it is non-empty. The
 // record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
 WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
-int T5AF320View::M_5AF320(int col, int x)
+int C_vt62C064::M_5AF320(int col, int x)
 {
     if (col < 0 || col >= cols_1d8)
         return 0;
@@ -1039,7 +996,7 @@ public:
 };
 struct T5AF540Player { char pad_00[0x155]; unsigned char color_155; };
 MATCH_FUNC(0x5AF540)
-int T5AF540View::M_5AF540()
+int C_vt62C064::M_5AF540()
 {
     int total = 0;
     int c;

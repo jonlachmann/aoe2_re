@@ -196,14 +196,8 @@ extern "C" long __cdecl sub_5FEB15(const char* spec, T5002D0Find* fd);   // _fin
 extern "C" int __cdecl sub_5FEBDF(long h, T5002D0Find* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 extern C_cluster_438F10* g_66450c;
-class S5002D0 : public C_vt622060 {
-public:
-    char pad_484[0x7ec - 0x484];
-    C_pnl_lst* field_7ec;         // +0x7EC saved game list
-    void Fill_5002D0();
-};
 MATCH_FUNC(0x5002D0)
-void S5002D0::Fill_5002D0()
+void C_vt625C48::Fill_5002D0()
 {
     long h;
     char buf[260];

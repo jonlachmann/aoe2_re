@@ -14,42 +14,6 @@ public:
 };
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
-// 0x406670 — gate on a bool and two -1.0f bit patterns, dispatch slot +0x5C.
-class Sc406670 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vat_5C(int v);
-
-    char pad_04[0xc];             // +0x04..+0x10
-    int field_10;                 // +0x10
-    char pad_14[0xc];             // +0x14..+0x20
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    void M_406670(bool a1);
-};
-
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
 #ifndef MATCHED_NATIVE
@@ -157,22 +121,23 @@ T_406600::~T_406600()
 }
 #endif
 MATCH_FUNC(0x406670)
-void Sc406670::M_406670(bool a1)
+// 0x406670 — slot +0x1C: gate on a bool and two -1.0f bit patterns, dispatch slot +0x5C.
+void C_vt61CC40::M_406670(bool a1)
 {
     if (a1)
     {
-        if (this->field_10 == 0)
+        if (this->target_10 == 0)
         {
-            if (this->field_20 == (int)0xbf800000 || this->field_24 == (int)0xbf800000)
+            if (*(int*)&this->field_20 == (int)0xbf800000 || *(int*)&this->field_24 == (int)0xbf800000)
             {
-                Vat_5C(1);
+                SetState_5C(1);
                 return;
             }
         }
-        Vat_5C(3);
+        SetState_5C(3);
     }
     else
-        Vat_5C(4);
+        SetState_5C(4);
 }
 #ifndef MATCHED_NATIVE
 // 0x4066B0 — aim point: the stored point, scattered by a random offset that
@@ -203,49 +168,34 @@ struct U4066B0 {
     char pad_40[0x164 - 0x40];
     int field_164;                // +0x164
 };
-class T_4066B0 {
-public:
-    char pad_00[8];
-    U4066B0* unit_08;             // +0x08
-    char pad_0c[4];
-    U4066B0* field_10;            // +0x10
-    U4066B0* field_14;            // +0x14
-    char pad_18[8];
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    char pad_2c[0x58 - 0x2c];
-    unsigned char field_58;       // +0x58
-    void GetAim_4066B0(float* x, float* y, float* z);
-};
 // The scatter spread*dist is a double local: it stays on the FPU stack through
 // the 0x164/0x210 tests (fidiv in place, one fst at the join).
 MATCH_FUNC(0x4066B0)
-void T_4066B0::GetAim_4066B0(float* x, float* y, float* z)
+void C_vt61CC40::GetAim_4066B0(float* x, float* y, float* z)
 {
     *x = this->field_20;
     *y = this->field_24;
     *z = this->field_28;
-    U4066B0* u = this->unit_08;
+    U4066B0* u = (U4066B0*)this->unit_08;
     float dx = *x - u->field_38;
     float dy = *y - u->field_3c;
     float dist = (float)sqrt(dx * dx + dy * dy);
     float spread;
     int acc;
-    if (this->field_14 != 0)
+    if (((U4066B0*)this->attacker_14) != 0)
     {
-        spread = this->field_14->master_08->field_168;
-        acc = this->field_14->master_08->field_146;
+        spread = ((U4066B0*)this->attacker_14)->master_08->field_168;
+        acc = ((U4066B0*)this->attacker_14)->master_08->field_146;
     }
     else
     {
         acc = u->master_08->field_146;
         spread = u->master_08->field_168;
     }
-    if (this->field_14 != 0 && this->field_10 != 0 &&
-        this->field_14->master_08->field_16 == 0x36)
+    if (((U4066B0*)this->attacker_14) != 0 && ((U4066B0*)this->target_10) != 0 &&
+        ((U4066B0*)this->attacker_14)->master_08->field_16 == 0x36)
     {
-        M4066B0* m = this->field_10->master_08;
+        M4066B0* m = ((U4066B0*)this->target_10)->master_08;
         if (m->field_34 < 1.0f)
         {
             short c = m->field_16;
@@ -255,9 +205,9 @@ void T_4066B0::GetAim_4066B0(float* x, float* y, float* z)
     }
     if (acc < rand_5FCA45() * 100 / 32767)
     {
-        if (!this->field_58)
-            this->field_58 = 1;
-        u = this->unit_08;
+        if (!this->mode_58)
+            this->mode_58 = 1;
+        u = (U4066B0*)this->unit_08;
         double k0 = spread * dist;
         int n = u->field_164;
         if (n > 0)
@@ -359,7 +309,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         break;
     case 3: {
         float x, y, z;
-        ((T_4066B0*)this)->GetAim_4066B0(&x, &y, &z);
+        ((C_vt61CC40*)this)->GetAim_4066B0(&x, &y, &z);
         U406830* u = (U406830*)unit_08;
         float dx = x - u->x_38;
         float dy = y - u->y_3c;

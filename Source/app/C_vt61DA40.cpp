@@ -153,26 +153,11 @@ public:
     virtual void r0(); virtual void r1(); virtual void r2(); virtual void r3();
     virtual void r4();                             // +0x44..+0x234
     virtual void* NewSprite_238();                 // +0x238
-
-    int field_04;
-    C_vt61DA40_InitUnit* field_08;
-    int field_0c;
-    int field_10;
-    int field_14;
-    void* field_18;
-    char pad_1c[0x4e - 0x1c];
-    unsigned char field_4e;
-    char pad_4f[0xa4 - 0x4f];
-    int field_a4;
-
-    int Init_526E10(int a1, int a2, int a3, int a4, int a5);
-    void Other_52C190(int v);
-    int Init_41A210(int a1, int a2, int a3, int a4, int a5);
 };
 #undef V41A210_S8
 
 MATCH_FUNC(0x41A210)
-int C_vt61DA40_Init::Init_41A210(int a1, int a2, int a3, int a4, int a5)
+int C_vt61DA40::Init_41A210(int a1, int a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
     Init_526E10(a1, a2, a3, a4, a5);
@@ -180,9 +165,9 @@ int C_vt61DA40_Init::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     field_a4 = 0;
     Other_52C190(0);
     if (!field_18) {
-        field_18 = NewSprite_238();
+        field_18 = ((C_vt61DA40_Init*)this)->NewSprite_238();
         field_10 = 0;
-        SetGraphic_40(field_08->field_18);
+        ((C_vt61DA40_Init*)this)->SetGraphic_40(((C_vt61DA40_InitUnit*)field_08)->field_18);
     }
 #endif
     return 1;
@@ -232,51 +217,37 @@ public:
     virtual void V_44(); virtual void V_48(); virtual void V_4C(); virtual void V_50();
     virtual void V_54(); virtual void V_58(); virtual void V_5C(); virtual void V_60();
     virtual void SetState_64(int s);
-
-    int pad_04;
-    C_vt61DA40_UpdOwner* owner_08;
-    C_vt61DA40_UpdOuter* field_0c;
-    int target_10;
-    char pad_14[4];
-    C_vt61DA40_UpdTgt* tgt_18;
-    char pad_1c[0x48 - 0x1c];
-    unsigned char state_48;
-    char pad_49[0xa4 - 0x49];
-    int field_a4;
-
-    unsigned char Base_529640();
-    unsigned char Update_41A2C0();
 };
 
 MATCH_FUNC(0x41A2C0)
-unsigned char C_vt61DA40_Upd::Update_41A2C0()
+unsigned char C_vt61DA40::Update_41A2C0()
 {
 #ifndef MATCHED_NATIVE
     unsigned char r = Base_529640();
     switch (state_48) {
     case 4:
-        if (!tgt_18->Test_18(target_10)) {
+        if (!((C_vt61DA40_UpdTgt*)field_18)->Test_18((int)field_10)) {
             state_48 = 5;
             field_a4 = 0;
         }
         break;
     case 3:
-        if (owner_08->field_20 == 0)
-            SetState_64(5);
+        if (((C_vt61DA40_UpdOwner*)field_08)->field_20 == 0)
+            ((C_vt61DA40_Upd*)this)->SetState_64(5);
         else
-            SetState_64(4);
+            ((C_vt61DA40_Upd*)this)->SetState_64(4);
         break;
     }
-    tgt_18->Set_08(field_0c->field_8c->field_a8, field_a4);
-    if (owner_08->id_1c) {
-        if (target_10 == owner_08->id_18) {
-            if (tgt_18->Test_28(target_10) && rand_5FCA45() > 0x3fff) {
-                Target_40(owner_08->id_1c);
+    ((C_vt61DA40_UpdTgt*)field_18)->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, field_a4);
+    if (((C_vt61DA40_UpdOwner*)field_08)->id_1c) {
+        if ((int)field_10 == ((C_vt61DA40_UpdOwner*)field_08)->id_18) {
+            if (((C_vt61DA40_UpdTgt*)field_18)->Test_28((int)field_10) && rand_5FCA45() > 0x3fff) {
+                ((C_vt61DA40_Upd*)this)->Target_40(((C_vt61DA40_UpdOwner*)field_08)->id_1c);
                 return r;
             }
-        } else if (target_10 == owner_08->id_1c) {
-            if (tgt_18->Test_28(target_10) && rand_5FCA45() > 0x3fff)
-                Target_40(owner_08->id_18);
+        } else if ((int)field_10 == ((C_vt61DA40_UpdOwner*)field_08)->id_1c) {
+            if (((C_vt61DA40_UpdTgt*)field_18)->Test_28((int)field_10) && rand_5FCA45() > 0x3fff)
+                ((C_vt61DA40_Upd*)this)->Target_40(((C_vt61DA40_UpdOwner*)field_08)->id_18);
         }
     }
     return r;

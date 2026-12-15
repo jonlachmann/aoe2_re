@@ -229,7 +229,9 @@ public:
     float step_a8;                // +0xA8 seconds per tick
     char pad_ac[0x11c - 0xac];
     int player_11c;               // +0x11C current player index
-    char pad_120[0x216 - 0x120];
+    char pad_120[0x1f4 - 0x120];
+    C_cluster_58F260* techs_1f4;  // +0x1F4 tech source records (0x59E740)
+    char pad_1f8[0x216 - 0x1f8];
     unsigned char b_216;          // +0x216 controlled computer player (0x5A0640)
     void M_5EA1F0(int id);
     void M_5C9E10(short player, int a1, int a2, int a3, int a4);
@@ -320,6 +322,7 @@ public:
     void M_583E60(int a1);
     int Get_579640(int index);
     int Get_579580();             // total civilians (0x5A0640)
+    int M_579590(); int M_5795A0(); int M_5795B0(); int M_5795C0(); int M_5795D0();   // counts (0x5A1FC0)
     const char* StepName_573680();
     int Get_580E50(int i);        // gatherer count i (0x5A0640)
     int M_580180(int a1);
@@ -329,6 +332,8 @@ public:
     TB5Rec40E4* M_580920(int id);
 };
 class TB5View1348 { public: void M_40CD50(int a1, int a2, int a3); };
+class TB5View1030 { public: char* M_40C520(); };   // +0x1030 city plan name
+class TB5View3818 { public: char* M_56F2D0(); };   // +0x3818 VC file name
 class TB5View {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -339,9 +344,13 @@ public:
     virtual void Remove_44(int id);     // +0x44
     char pad_04[0x104 - 4];
     TB5List104 list_104;          // +0x104
-    char pad_105[0x1658 - 0x105];
+    char pad_105[0x1030 - 0x105];
+    TB5View1030 name_1030;        // +0x1030
+    char pad_1031[0x1658 - 0x1031];
     TB5Obj1658 obj_1658;          // +0x1658
-    char pad_1760[0x3f4c - 0x1760];   // +0x3720 resource module (C_vt629AB0)
+    char pad_1760[0x3818 - 0x1760];   // +0x3720 resource module (C_vt629AB0)
+    TB5View3818 plan_3818;        // +0x3818
+    char pad_3819[0x3f4c - 0x3819];
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
     short rulesFired_3f4e;        // +0x3F4E rules fired per loop
     int loopMs_3f50;              // +0x3F50 ms per loop
@@ -366,6 +375,7 @@ class TB5Obj84 {
 public:
     TB5Obj84(void* owner);        // 0x5C30C0
     TB5Obj84(void* owner, int a1, int a2, int a3);   // 0x5C3090
+    int M_5D1ED0(int i); int M_5D1F00(int i); int M_5D1F20(int i); int M_4A2060();   // scores (0x5A1FC0)
     char pad[0x28];
 };
 
@@ -460,13 +470,18 @@ public:
     unsigned char* rel_d4;        // +0xD4 diplomacy relation per player
     char pad_d8[0x150 - 0xd8];
     int f_150;                    // +0x150
-    char pad_154[0x15c - 0x154];
+    char pad_154;
+    unsigned char civ_155;        // +0x155 civilization (0x5A1FC0)
+    char pad_156[0x15c - 0x156];
     int f_15c;                    // +0x15C civ bonus id (0x59D890)
     char pad_160[4];
     void* obj_164;                // +0x164
     char pad_168[0x1a4 - 0x168];
     TB5Obj* obj_1a4;              // +0x1A4 (0x59EF10)
-    char pad_1a8[0x634 - 0x1a8];
+    TB5Obj* units_1a8[40];        // +0x1A8 selected units (0x5A2640)
+    int flags_248;                // +0x248 selection class flags (0x5A2640)
+    int count_24c;                // +0x24C selected count
+    char pad_250[0x634 - 0x250];
     short w_634;                  // +0x634
     char pad_636[0x102c - 0x636];
     TB5Tech* tech_102c;           // +0x102C
@@ -623,6 +638,10 @@ public:
     int M_5A5B90();
     void Base_4AACE0(char st);
     int M_5A5890();
+    void List_59E740(struct T59E740Item** out, short* count, short kind);   // 0x59E740 tech list
+    void List_59E910(struct T59E740Item** out, short* count, short kind);   // 0x59E910 unit list
+    void Dump_5A1FC0(void* f, int detail);   // 0x5A1FC0 debug dump
+    void Flags_5A2640();          // 0x5A2640 selection class flags
     void SetState_59E1F0(char st);
     void Base_4AB2C0(int fd, int a2, float ver);
     void Load_59D890(int fd, int a2, float ver);

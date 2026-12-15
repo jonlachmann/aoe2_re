@@ -161,52 +161,29 @@ S4AF060Vec* S4AF060Vec::Init_4AF060(int n)
 // Slot accessors 0x4AF0A0/0x4AF0B0/0x4AF0D0 read the S4AF060Vec layout
 // (+0x04 count, +0x08 total, +0x10 data); 0x4AF0A0 frees data_10.
 extern int __cdecl sub_5F90B0(int a1);
-class S4AF0A0 {
-public:
-    char pad_00[0x10];
-    int field_10;
-
-    int M_4AF0A0();
-};
 #pragma optimize("s", on)
 MATCH_FUNC(0x4AF0A0)
-int S4AF0A0::M_4AF0A0()
+int S4AF060Vec::Free_4AF0A0()
 {
-    int result = field_10;
+    int result = *(int*)&data_10;
     if (result)
         result = sub_5F90B0(result);
     return result;
 }
 #pragma optimize("", on)
 
-// sub_4AF0B0 (VA 0x4AF0B0) - member: writes field_10 and field_4 into the
-// two out pointers.
-class S4AF0B0 {
-public:
-    char pad_00[4];
-    int field_4;
-    char pad_08[0x10 - 0x08];
-    int field_10;
-    void M_4AF0B0(int* a, int* b);
-};
-
+// 0x4AF0B0 — hand out the data pointer and the count.
 MATCH_FUNC(0x4AF0B0)
-void S4AF0B0::M_4AF0B0(int* a, int* b)
+void S4AF060Vec::Get_4AF0B0(S4AF060Pair** a, int* b)
 {
-    *a = field_10;
-    *b = field_4;
+    *a = data_10;
+    *b = count_04;
 }
 
-class S4AF0D0 {
-public:
-    char pad_00[8];
-    int field_8;
-    int Take_4AF0D0();
-};
 MATCH_FUNC(0x4AF0D0)
-int S4AF0D0::Take_4AF0D0()
+int S4AF060Vec::Take_4AF0D0()
 {
-    int v = *(int*)((char*)this + 8);
-    *(int*)((char*)this + 8) = 0;
+    int v = total_08;
+    total_08 = 0;
     return v;
 }

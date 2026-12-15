@@ -217,30 +217,23 @@ public:
     char pad_0c[0x1c8 - 0x0c];
     K548440* att_1c8[4];          // +0x1C8
 };
-class C_vt628E24_548400 : public TActView {
-public:
-    int f40;                      // +0x40
-    unsigned char f44;            // +0x44
-    void Save_548400(int file);
-    void SetCode_548440(unsigned char c);
-};
 MATCH_FUNC(0x548400)
-void C_vt628E24_548400::Save_548400(int file)
+void C_vt628E24::Save_548400(int file)
 {
     ((Ta4098D0*)this)->Other_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
-    sub_4BEBD0(file, &f44, 1);
+    sub_4BEBD0(file, &b44, 1);
     sub_4BEBD0(file, (char*)this + 0x2c, 4);
 }
 
 // 0x548440 — vtable +0x5C: set the code; code 6 flags +0x44, switches the
 // unit to its type's +0x1BC graphic and kills the four +0x1C8 attachments.
 MATCH_FUNC(0x548440)
-void C_vt628E24_548400::SetCode_548440(unsigned char c)
+void C_vt628E24::SetCode_548440(unsigned char c)
 {
     state_0c = c;
     if (c == 6) {
-        f44 = 1;
+        b44 = 1;
         U548440* u = (U548440*)unit_08;
         u->SetGraphic_40(u->master_08->gfx_1bc);
         *(int*)((char*)this + 0x2c) = 0;

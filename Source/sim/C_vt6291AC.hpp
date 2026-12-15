@@ -8,24 +8,28 @@
 #include "Function.hpp"
 #include "sim/T409630.hpp"
 
-class C_vt6291AC {
+#include "sim/TActionView.hpp"
+
+class U6291ACObj;   // TU-local object view in sim/C_vt6291AC.cpp
+
+// Unit action 0x6291AC (code 0x6F, gather/carry): the generic action layout
+// (TActView) plus its own +0x40..+0x50.
+class C_vt6291AC : public TActView {
 public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_6[0x2];
-    int* object;                  // self[2]
-    char pad_c[0x14];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[0x4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    float field_40;               // +0x40
+    float field_40;               // +0x40 pickup point (saves >= 10.07)
     float field_44;               // +0x44
+    unsigned char b48;            // +0x48 (saves >= 10.04)
+    char pad_49[3];
+    int f4c;                      // +0x4C
+    float f50;                    // +0x50 last delivered amount (0x54B2B0)
     void Init_54B1F0();
+    void Save_54B210(int file);   // 0x54B210 slot +0x14 save
+    void M_54B270(char a);        // 0x54B270 slot +0x1C
+    void SetState_54B2B0(unsigned char s);   // 0x54B2B0 slot +0x5C set state
+    int M_54BE20(U6291ACObj* o, float x, float y, float z);   // 0x54BE20 slot +0x30
+    int M_54BEB0(U6291ACObj* o, float x, float y, float z);   // 0x54BEB0 slot +0x34
     C_vt6291AC* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
-    C_vt6291AC* Init_54B1A0(int a1, int a2, int a3, int a4, int a5);
+    C_vt6291AC* Init_54B1A0(int a1, int a2, float a3, float a4, float a5);
     int Get_54BDB0();
     int Get_54BDE0();
 };

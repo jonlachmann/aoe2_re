@@ -6,9 +6,27 @@
 
 #include "Function.hpp"
 
+// World setup block (slot +0xEC start, +0x68 players, +0xBC colors).
+struct TWorldScen {
+    char names[9][0x41];                      // +0x000
+    char types[9];                            // +0x249 (0xFF = none)
+    char civs[9];                             // +0x252
+    char pad_25b;
+    short player_color_25c[28];               // +0x25C, player i uses [i-1]
+    short color_count_294;                    // +0x294 player count (without gaia)
+    short pad_296;
+    int scen_298;                             // +0x298 scenario to load (slot +0x80)
+    char* map_29c;                            // +0x29C
+    short ai_2a0;                             // +0x2A0 AI type for generated maps
+    short width_2a2;                          // +0x2A2
+    short height_2a4;                         // +0x2A4
+    short pad_2a6;
+    char campaign_2a8;                        // +0x2A8 load through slot +0x7C
+};
+
 class C_vt62D238 {
 public:
-    virtual void slot_000();
+    virtual char Init_000(void* f);             // +0x00 0x5E3C00 init from a text file
     virtual char LoadTables_004(char* name);    // +0x04 0x5E3280
     virtual void Load_008(char* name);          // +0x08
     virtual void Load_00c(char* name);          // +0x0C
@@ -70,8 +88,8 @@ public:
     virtual void slot_0e8();
     virtual unsigned char Start_0ec(void* setup, int a2);  // +0xEC new world from a setup block (0x5E5A00)
     virtual char Save_0f0(char* path, int a2, int a3); // +0xF0 save game (0x4321B0)
-    virtual void slot_0f4();
-    virtual void slot_0f8();
+    virtual void Save_0f4(char* name);         // +0xF4 0x5E7250 save to a file
+    virtual void Save_0f8(int fd);             // +0xF8 0x5E7060
     virtual char Save_0fc(char* name);         // +0xFC save to <save dir><name> (0x5E7290)
     virtual void Save_100(int fd, char* name); // +0x100
     virtual void slot_104();
@@ -80,6 +98,12 @@ public:
     virtual void Init6C_110(int a1, void* a2); // +0x110 0x5E41F0
 
     char Init_5E3C00(void* f);         // 0x5E3C00 (slot +0x00)
+    char Load_5E3D90(char* out_name, char* in_name); // 0x5E3D90 init from text, then slot +0xF4
+    void Save_5E7250(char* name);      // 0x5E7250 (slot +0xF4)
+    void LoadPlayers_5E7CD0(int fd, void* setup); // 0x5E7CD0 (slot +0x84) v1.01
+    void LoadPlayers_5E7FA0(int fd, void* setup); // 0x5E7FA0 (slot +0x88) v1.02/1.03
+    void LoadPlayers_5E8290(int fd, void* setup); // 0x5E8290 (slot +0x8C) v1.04
+    void LoadPlayers_5E85D0(int fd, void* setup); // 0x5E85D0 (slot +0x90) v1.05
     void LoadPlayers_5E88C0(int fd, void* setup); // 0x5E88C0 (slot +0x94) restore v1.06 player data
     void LoadPlayers_5E8C20(int fd, void* setup); // 0x5E8C20 (slot +0x98) v1.07
     void LoadPlayers_5E8F80(int fd, void* setup); // 0x5E8F80 (slot +0x9C) v1.08

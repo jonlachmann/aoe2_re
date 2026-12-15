@@ -163,8 +163,6 @@ public:
     void F_419190();
     void F_419700(unsigned long t);
     S412C30Obj* Lookup_419790(int id);
-    int F_414BD0(float* out);
-    int F_414CA0(float* out);
 
     S412C30Obj* unit_04;             // +0x04
     char pad_08[8];
@@ -391,7 +389,10 @@ public:
     int id_9c;                       // +0x9c
     char pad_a0[0x38];
     int field_d8;                    // +0xd8
-    char pad_dc[0x164 - 0xdc];
+    char pad_dc[0x120 - 0xdc];
+    int field_120;                   // +0x120 relation mask (0x80)
+    int field_124;                   // +0x124 relation mask (0xF)
+    char pad_128[0x164 - 0x128];
     void* map_164;                   // +0x164 tile-object map (0x5DD750)
     char pad_168[0x1020 - 0x168];
     int field_1020;                  // +0x1020
@@ -1448,16 +1449,16 @@ int C_vt61D890::F_414D30(float* out)
 // first/nearest row id (bestRec) by that distance. The out pointer receives the
 // best distance; the winner row id is returned.
 MATCH_FUNC(0x414BD0)
-int S412C30AI::F_414BD0(float* out)
+int C_vt61D890::F_414BD0(float* out)
 {
     V_20(unit_04->x_38, unit_04->y_3c, 1);
     float best = 0;
     int bestRec = -1;
     for (int i = 0; i < g_77225C; i++) {
-        S412C30Obj* o = Lookup_419790(g_772270[i * 2]);
+        S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_772270[i * 2]);
         if (o != 0) {
-            float d = unit_04->V_7C(o->master_08->field_128, o->master_08->ndist_12c,
-                                    unit_04->V_10C(o, o->owner_0c, o));
+            float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->field_128, o->master_08->ndist_12c,
+                                    ((S412C30Obj*)unit_04)->V_10C(o, o->owner_0c, o));
             if (bestRec == -1 || d > best) {
                 best = d;
                 bestRec = g_772270[i * 2];
@@ -1474,13 +1475,13 @@ int S412C30AI::F_414BD0(float* out)
 // +0x30 range. When the out pointer is non-null the best range goes there; the
 // winner row id is returned.
 MATCH_FUNC(0x414CA0)
-int S412C30AI::F_414CA0(float* out)
+int C_vt61D890::F_414CA0(float* out)
 {
     V_20(unit_04->x_38, unit_04->y_3c, 1);
     float best = 0;
     int bestRec = -1;
     for (int i = 0; i < g_77225C; i++) {
-        S412C30Obj* o = Lookup_419790(g_772270[i * 2]);
+        S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_772270[i * 2]);
         if (o != 0) {
             if (bestRec == -1 || o->r_30 < best) {
                 best = o->r_30;
@@ -3352,13 +3353,10 @@ public:
     virtual int V_D8(int a);   // +0xD8
     virtual void M_DC();
     virtual int V_E0();   // +0xE0
-    int F_418880_418880(int a);
     void F_416D20();
-    unsigned char F_416E20(int a, int x, int y);
     void F_416E90(int ms);
     void F_4174F0();
     int F_413810(S418930Pt p);
-    S418930Obj* Lookup_419790(int id);
     int F_419810();
     void F_419850();
     void F_419850_alias();           // also 0x419850 (identical body, linker-folded)
@@ -3391,7 +3389,7 @@ public:
 // the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
 // Returns unsigned char (the original masks with `and edx, 0x80`, not -0x80).
 MATCH_FUNC(0x416E20)
-unsigned char S418930AI::F_416E20(int a, int x, int y)
+unsigned char C_vt61D890::F_416E20(int a, int x, int y)
 {
     int v = g_77227c[y][x];
     if (unit_04->owner_0c->field_124 & v)
@@ -3402,15 +3400,15 @@ unsigned char S418930AI::F_416E20(int a, int x, int y)
 }
 
 MATCH_FUNC(0x418880)
-int S418930AI::F_418880_418880(int a)
+int C_vt61D890::F_418880_418880(int a)
 {
     if (a == 1 && V_E0() == 8)
         return 6;
     if (mode_169 == 3) {
-        V_20(unit_04->x_38, unit_04->y_38, 1);
+        V_20(unit_04->x_38, unit_04->y_3c, 1);
         return 5;
     }
-    int id = F_413810(unit_04->Pos_23C(0, 1, 1, 0, 0, 1, 0));
+    int id = ((S418930AI*)this)->F_413810(((S418930Obj*)unit_04)->Pos_23C(0, 1, 1, 0, 0, 1, 0));
     if (id != -1 && V_58(id, 1) == 1)
         return 6;
     return 5;
@@ -3426,7 +3424,7 @@ int C_vt61D890::Order_418930()
 
     switch (self->CurOrder()) {
     case 0x2C8: {
-        obj = self->Lookup_419790(self->target_34);
+        obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
         if (obj == 0 || obj->state_48 > 2) {
             self->field_4c = -1;
             self->F_416D20();
@@ -3434,7 +3432,7 @@ int C_vt61D890::Order_418930()
             self->order_28 = -1;
             return 9;
         }
-        if (self->F_416E20(self->unit_04->owner_0c->field_88, (int)obj->x_38, (int)obj->y_38) != 0xF) {
+        if (((C_vt61D890*)self)->F_416E20(self->unit_04->owner_0c->field_88, (int)obj->x_38, (int)obj->y_38) != 0xF) {
             self->field_4c = -1;
             self->F_416D20();
             self->V_54(1);
@@ -3469,7 +3467,7 @@ int C_vt61D890::Order_418930()
     case 0x2BD:
         obj = 0;
         if (self->field_4c != -1) {
-            obj = self->Lookup_419790(self->field_4c);
+            obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->field_4c);
             if (obj == 0 || !self->unit_04->owner_0c->IsEnemy_1C(obj->owner_0c->id_9c)) {
                 self->field_4c = -1;
                 self->F_416D20();
@@ -3586,7 +3584,7 @@ int C_vt61D890::Order_418930()
 
     char flag = 0;
     if (self->target_34 != -1) {
-        obj = self->Lookup_419790(self->target_34);
+        obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
         if (obj != 0) {
             if (obj->owner_0c->id_9c == 0)
                 return 9;
@@ -3611,7 +3609,7 @@ int C_vt61D890::Order_418930()
     if (self->target_34 == -1)
         obj = 0;
     else
-        obj = self->Lookup_419790(self->target_34);
+        obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
     int k = self->unit_04->V_150();
     char flag2 = 0;
     if (k == 6 || k == 7) {
@@ -3844,15 +3842,15 @@ void __cdecl C_vt61D890::F_4197C0_4197C0(char* fmt, int val)
 }
 
 MATCH_FUNC(0x419790)
-S418930Obj* S418930AI::Lookup_419790(int id)
+S413Obj* C_vt61D890::Lookup_419790(int id)
 {
-    S418930Obj* unit = unit_04;
+    S413Obj* unit = unit_04;
     if (unit != 0) {
-        S418930Player* owner = unit->owner_0c;
+        S413Player* owner = unit->owner_0c;
         if (owner != 0) {
             S413World* world = owner->world_8c;
             if (world != 0)
-                return (S418930Obj*)world->Get_5EA420(id);
+                return (S413Obj*)world->Get_5EA420(id);
         }
     }
     return 0;

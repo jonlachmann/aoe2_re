@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-// 8-byte pair vector (0x4AEF90..0x4AF060): capacity, count, running total,
+// 8-byte pair vector (0x4AEF90..0x4AF0D0): capacity, count, running total,
 // a "shrink on reset" flag and the calloc'd data.
 struct S4AF060Pair { int a, b; };
 class S4AF060Vec {
@@ -20,4 +20,7 @@ public:
     void Add_4AEF90(int a, int b);
     void Reset_4AF020();
     S4AF060Vec* Init_4AF060(int n);
+    int Free_4AF0A0();                                    // destructor body: free data_10
+    void Get_4AF0B0(S4AF060Pair** data, int* count);
+    int Take_4AF0D0();                                    // return and clear total_08
 };

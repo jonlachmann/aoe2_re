@@ -992,19 +992,8 @@ char C_vt62D238::Init_5E3C00(void* f)
 // 0x5E3D90 — slot +0xC0: init from the text file `in_name` (slot +0x00),
 // then slot +0xF4 with `out_name` (the FIRST argument: the old "volatile
 // reload" diff was the original reading arg 1, not arg 2).
-class V5E3D90 {
-public:
-    virtual char Init_000(void* f);                  // +0x00
-#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10) V4(11) V4(12) V4(13) V4(14)
-#undef V4
-    virtual void Save_0f4(char* name);               // +0xF4 (0x5E7250)
-    virtual void Save_0f8(int fd);                   // +0xF8 (0x5E7060)
-    char Load_5E3D90(char* out_name, char* in_name);
-    void Save_5E7250(char* name);
-};
 MATCH_FUNC(0x5E3D90)
-char V5E3D90::Load_5E3D90(char* out_name, char* in_name)
+char C_vt62D238::Load_5E3D90(char* out_name, char* in_name)
 {
     void* f = fopen_5FCE01(in_name, "r");
     if (f) {
@@ -1240,23 +1229,6 @@ void C_vt62D238::PlayersInit_5E4630()
     }
 }
 
-// World setup block (slot +0xEC start, +0x68 players, +0xBC colors).
-struct TWorldScen {
-    char names[9][0x41];                      // +0x000
-    char types[9];                            // +0x249 (0xFF = none)
-    char civs[9];                             // +0x252
-    char pad_25b;
-    short player_color_25c[28];               // +0x25C, player i uses [i-1]
-    short color_count_294;                    // +0x294 player count (without gaia)
-    short pad_296;
-    int scen_298;                             // +0x298 scenario to load (slot +0x80)
-    char* map_29c;                            // +0x29C
-    short ai_2a0;                             // +0x2A0 AI type for generated maps
-    short width_2a2;                          // +0x2A2
-    short height_2a4;                         // +0x2A4
-    short pad_2a6;
-    char campaign_2a8;                        // +0x2A8 load through slot +0x7C
-};
 
 // 0x5E4660 — slot +0xCC: shut the world down: reset state, clear the seven
 // lists and id tables, init sounds, free the +0x6C object and the players,
@@ -2628,7 +2600,7 @@ extern void __cdecl sub_4BE860(int fd);                          // _close
 
 // 0x5E7250 — slot +0xF4: create `name` and write the world through slot +0xF8.
 MATCH_FUNC(0x5E7250)
-void V5E3D90::Save_5E7250(char* name)
+void C_vt62D238::Save_5E7250(char* name)
 {
     int fd = sub_4BE7E0(name, 0x8309, 0x180);
     if (fd != -1) {
@@ -3004,15 +2976,8 @@ void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* 
 // and reassign the AI files (slot +0x2C).
 extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 #include "ui/S4CGetBulk.hpp"
-class T5E7CD0World : public C_vt62D238 {
-public:
-    void LoadPlayers_5E7CD0(int fd, void* setup);
-    void LoadPlayers_5E7FA0(int fd, void* setup);
-    void LoadPlayers_5E8290(int fd, void* setup);
-    void LoadPlayers_5E85D0(int fd, void* setup);
-};
 MATCH_FUNC(0x5E7CD0)
-void T5E7CD0World::LoadPlayers_5E7CD0(int fd, void* setup)
+void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
 {
     int a;
     int b;
@@ -3089,7 +3054,7 @@ void T5E7CD0World::LoadPlayers_5E7CD0(int fd, void* setup)
 // 0x5E7FA0 — slot +0x88: 0x5E7CD0 for a v1.02/1.03 saved game (clears
 // g_7726b8 first, version 1.03, objects need only a mapped player).
 MATCH_FUNC(0x5E7FA0)
-void T5E7CD0World::LoadPlayers_5E7FA0(int fd, void* setup)
+void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
 {
     int a;
     int b;
@@ -3167,7 +3132,7 @@ void T5E7CD0World::LoadPlayers_5E7FA0(int fd, void* setup)
 // 0x5E8290 — slot +0x8C: 0x5E7FA0 for a v1.04 saved game (skips a leading
 // raw block first).
 MATCH_FUNC(0x5E8290)
-void T5E7CD0World::LoadPlayers_5E8290(int fd, void* setup)
+void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
 {
     int a;
     int b;
@@ -3256,7 +3221,7 @@ void T5E7CD0World::LoadPlayers_5E8290(int fd, void* setup)
 // 0x5E85D0 — slot +0x90: v1.05 saved game, 0x5E88C0 without the second
 // per-player block (LoadA only, version 1.04).
 MATCH_FUNC(0x5E85D0)
-void T5E7CD0World::LoadPlayers_5E85D0(int fd, void* setup)
+void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
 {
     int skip;
     int a;

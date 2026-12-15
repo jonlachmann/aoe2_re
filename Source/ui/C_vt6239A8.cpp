@@ -65,12 +65,10 @@ public:
     ~SdBase5640();
     char pad_04[0x28854 - 4];
 };
-struct RmsCmd9A8;
 class C_vt6239A8_4C5640 : public SdBase5640 {
 public:
-    RmsCmd9A8* root_28854;        // +0x28854
+    RmsCmd_4C7900* root_28854;    // +0x28854 (C_vt6239A8::cmds_28854)
     ~C_vt6239A8_4C5640();
-    void sub_4C78B0(RmsCmd9A8** pp);
 };
 
 #pragma intrinsic(strcpy)
@@ -119,7 +117,7 @@ MATCH_FUNC(0x4C5640)
 C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
 {
     if (root_28854 != 0)
-        sub_4C78B0(&root_28854);
+        ((C_vt6239A8*)this)->sub_4C78B0(&root_28854);
 }
 
 // 0x4C56B0 — generate the random map: needs a script name and the game world
@@ -159,15 +157,9 @@ public:
     virtual void Slot_2C();
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-class C_vt6239A8_4C56B0 : public C_vt6239A8 {
-public:
-    char Gen_4C56B0();
-    void sub_4C6DE0(int a, char* s);
-    void sub_4C78B0(int* pp);
-};
 static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
 WIP_FUNC(0x4C56B0)
-char C_vt6239A8_4C56B0::Gen_4C56B0()
+char C_vt6239A8::Gen_4C56B0()
 {
     if (!buf_38[0])
         return 0;
@@ -187,21 +179,21 @@ char C_vt6239A8_4C56B0::Gen_4C56B0()
     sub_4C6DE0(field_13c, buf_38);
     M_4C5AF0();
     unsigned char& b_28851 = ((unsigned char*)this)[0x28851];
-    if (b_2884e)
-        b_2884f = 1;
+    if (flag_2884e)
+        flag_2884f = 1;
     if (b_28851) {
-        b_2884f = 1;
-        b_2884e = 1;
+        flag_2884f = 1;
+        flag_2884e = 1;
     }
-    if (b_2884c)
+    if (flag_2884c)
         field_144 = (int)new N_4C25B0(map, this, elev_15c);
-    if (b_2884d)
+    if (flag_2884d)
         field_148 = (int)new N_4C9980(map, this, area_10dc);
-    if (b_2884e)
+    if (flag_2884e)
         field_14c = (int)new N_4CAE20(map, this, terr_23c34);
-    if (b_2884f)
+    if (flag_2884f)
         field_150 = (int)new N_4C3A50(map, this, world_140, pad_25370, 1);
-    if (b_28850)
+    if (flag_28850)
         field_154 = (int)new N_4C02F0(map, this, *(T4C56B0Blk*)&field_26f50);
     if (b_28851)
         field_158 = (int)new N_4C3030(map, this, land_27414);
@@ -215,8 +207,8 @@ char C_vt6239A8_4C56B0::Gen_4C56B0()
     if (Log_4C56B0())
         Log_4C56B0()->Del(1);
     Log_4C56B0() = 0;
-    if (field_28854)
-        sub_4C78B0(&field_28854);
+    if (cmds_28854)
+        sub_4C78B0(&cmds_28854);
     return 1;
 }
 
@@ -253,22 +245,11 @@ void C_vt6239A8::Init_4C5A50()
 // +0x2F7DC / +0x2F97C, then track remark (+0x28860), if/elseif/else/endif
 // (+0x28868[+0x289F8]) and start_random/percent_chance/end_random
 // (+0x2EF90/+0x2EF94/+0x2F124) nesting and dispatch the command id; unknown
-// ids go to the frame handler vtable slots by +0x2885C. RmsParser_4C7900 is a
-// local view of C_vt6239A8 itself: the 0x4C5540 ctor clears the +0x2884C/
+// ids go to the frame handler vtable slots by +0x2885C. These parser bodies are
+// C_vt6239A8 methods: the 0x4C5540 ctor clears the +0x2884C/
 // +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
 // 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
 #ifndef MATCHED_NATIVE
-// 0x78-byte command/label node (0x4C7540/0x4C7660), kept in a name-sorted
-// binary tree at parser +0x28854 (left +0x70 when the node name is greater).
-struct RmsCmd_4C7900 {
-    char name_00[0x64];
-    unsigned char kind_64;        // 0 = label, 1/2 = defined constants
-    char pad_65[3];
-    int id_68;
-    unsigned char arg_type_6c[4];
-    RmsCmd_4C7900* left_70;
-    RmsCmd_4C7900* right_74;
-};
 extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocator
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -284,7 +265,10 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
 extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
 
-class RmsParser_4C7900 {
+// Vtable-slot view of C_vt6239A8 for the frame-handler and SetLand vcalls (the
+// header class has no virtuals: its C_cluster_4BF6B0 base keeps the vptr as
+// field_00). local view kept: calls only, no bodies.
+class RmsVt6239A8 {
 public:
     virtual void v00();
     virtual void v04();
@@ -299,62 +283,6 @@ public:
     virtual void Cmd28(RmsCmd_4C7900* c);
     virtual void Cmd2c(RmsCmd_4C7900* c);
     virtual void SetLand_30(int land, int player);   // +0x30 0x4C8A60
-
-    char pad_04[0x2884c - 4];
-    unsigned char flag_2884c;     // set by 0x4C81C0 frame 0x4F
-    unsigned char flag_2884d;     // frame 0x3E
-    unsigned char flag_2884e;     // frame 0x2A
-    unsigned char flag_2884f;     // frame 0x2F
-    unsigned char flag_28850;     // frame 0x22
-    unsigned char flag_28851;     // frame 0x11
-    char pad_28852[2];
-    RmsCmd_4C7900* cmds_28854;    // name tree root
-    RmsCmd_4C7900* label_28858;   // last label hit by 0x4C7420/0x4C74C0
-    int frame_2885c;
-    int remark_depth_28860;
-    int in_brace_28864;
-    int if_state_28868[(0x289f8 - 0x28868) / 4];
-    int if_depth_289f8;
-    char slot_str_289fc[100][0x104];   // 0x4C6E50 include-guard line slots
-    int slot_depth_2ef8c;              // bumped while parsing one line
-    unsigned char random_depth_2ef90;
-    char pad_2ef91[3];
-    int random_pct_2ef94[(0x2f124 - 0x2ef94) / 4];
-    int random_state_2f124[(0x2f2b4 - 0x2f124) / 4];
-    int f2f2b4;
-    int f2f2b8;
-    char pad_2f2bc[0x2f44c - 0x2f2bc];
-    int f2f44c;
-    char pad_2f450[0x2f4b4 - 0x2f450];
-    int f2f4b4;
-    int f2f4b8;
-    char pad_2f4bc[0x2f64c - 0x2f4bc];
-    int f2f64c;
-    char pad_2f650[0x2f7dc - 0x2f650];
-    int arg_int_2f7dc[4];
-    char arg_str_2f7ec[4][100];
-    RmsCmd_4C7900* arg_cmd_2f97c[4];
-
-    void sub_4C65B0();
-    void sub_4C6DE0(int a, char* s);
-    int sub_4C6E50(char* s, char a);
-    char sub_4C70C0(int tok, char* out);
-    char sub_4C70E0(char* tok, RmsCmd_4C7900** out);
-    char sub_4C7190(int tok, int* out);
-    char sub_4C7220(int tok, char* out);
-    char sub_4C7420(int tok, char* out);
-    char sub_4C74C0(int tok, RmsCmd_4C7900** out);
-    void sub_4C7540(char* s, int a, int b, int c, int d, int e, int f);
-    void sub_4C7620(int a, int b, int c, int d, int e, int f);
-    void sub_4C7660(char* s, int a, int b, int c, int d, int e, int f);
-    RmsCmd_4C7900* sub_4C7730(RmsCmd_4C7900* p, int n, char dir);
-    int sub_4C77F0(char* a, char* b);
-    RmsCmd_4C7900* sub_4C7870(char* s);
-    void sub_4C78B0(RmsCmd_4C7900** pp);
-    void sub_4C81C0(int id);
-    char Parse_4C7900(int tok, RmsCmd_4C7900* cmd);
-    void sub_4CC4F0(RmsCmd_4C7900* c);
-    void sub_4C8B20(RmsCmd_4C7900* c);
 };
 
 // 0x4C5AF0 — finish the RMS land/area tables before generation: number the
@@ -383,7 +311,7 @@ void C_vt6239A8::M_4C5AF0()
         else
             team[i] = team[j];
     }
-    ((RmsParser_4C7900*)this)->v08();
+    ((RmsVt6239A8*)this)->v08();
     for (n = 0; n < land_count_28830; n++)
     {
         if (land_27414[n].x_08 < 0 || land_27414[n].y_0c < 0)
@@ -653,7 +581,7 @@ extern void __cdecl sub_5FCC68(char* s);
 // +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
 // The derived 0x623BA8 setup 0x4CBD90 calls it as Base_4C65B0.
 MATCH_FUNC(0x4C65B0)
-void RmsParser_4C7900::sub_4C65B0()
+void C_vt6239A8::sub_4C65B0()
 {
     sub_4C7620(0x2134, 0, 1, 0, 0, 0);
     sub_4C7620(0x2135, 1, 1, 0, 0, 0);
@@ -756,7 +684,7 @@ void RmsParser_4C7900::sub_4C65B0()
 // the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
 // release it through 5FCC68. The second argument is unused.
 MATCH_FUNC(0x4C6DE0)
-void RmsParser_4C7900::sub_4C6DE0(int a, char* s)
+void C_vt6239A8::sub_4C6DE0(int a, char* s)
 {
     int v = 0;
     char buf[0x104];
@@ -782,7 +710,7 @@ void RmsParser_4C7900::sub_4C6DE0(int a, char* s)
 // emits both log calls separately (registers differ: eax/ecx vs ecx/edx).
 #pragma intrinsic(strcmp)
 WIP_FUNC(0x4C6E50)
-int RmsParser_4C7900::sub_4C6E50(char* s, char a)
+int C_vt6239A8::sub_4C6E50(char* s, char a)
 {
     bool found = false;
     RmsCmd_4C7900* cmd;
@@ -846,7 +774,7 @@ out:
 // whether the CRT-wrapped formatter succeeded (result != -1). A char return
 // with an explicit 0/1 tail gives the original's direct `setne al`.
 MATCH_FUNC(0x4C70C0)
-char RmsParser_4C7900::sub_4C70C0(int tok, char* out)
+char C_vt6239A8::sub_4C70C0(int tok, char* out)
 {
     if (sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) == -1)
         return 0;
@@ -859,7 +787,7 @@ extern int __cdecl sub_5FD067(char* a1);   // atoi-like token converter
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
-char RmsParser_4C7900::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
+char C_vt6239A8::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
 {
     char buf[100];
     buf[0] = g_662be0[0];
@@ -880,7 +808,7 @@ char RmsParser_4C7900::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
 // label and converts the word to an int through the atoi helper when the label
 // is not a plain name.
 MATCH_FUNC(0x4C7190)
-char RmsParser_4C7900::sub_4C7190(int tok, int* out)
+char C_vt6239A8::sub_4C7190(int tok, int* out)
 {
     char buf[100];
     buf[0] = g_662be0[0];
@@ -903,7 +831,7 @@ char RmsParser_4C7900::sub_4C7190(int tok, int* out)
 // strcpy+return-1 block, reproduced with `goto fail_call/fail_label` labels
 // stacked after the loop and a function-scope command pointer `c`.
 MATCH_FUNC(0x4C7220)
-char RmsParser_4C7900::sub_4C7220(int tok, char* out)
+char C_vt6239A8::sub_4C7220(int tok, char* out)
 {
     char buf[100] = "";
     int count = 0;
@@ -961,7 +889,7 @@ fail_call:
 }
 
 MATCH_FUNC(0x4C7420)
-char RmsParser_4C7900::sub_4C7420(int tok, char* out)
+char C_vt6239A8::sub_4C7420(int tok, char* out)
 {
     char buf[100] = "";
     if (!sub_4C70C0(tok, buf))
@@ -976,7 +904,7 @@ char RmsParser_4C7900::sub_4C7420(int tok, char* out)
 }
 
 MATCH_FUNC(0x4C74C0)
-char RmsParser_4C7900::sub_4C74C0(int tok, RmsCmd_4C7900** out)
+char C_vt6239A8::sub_4C74C0(int tok, RmsCmd_4C7900** out)
 {
     char buf[100] = "";
     if (!sub_4C70C0(tok, buf))
@@ -991,7 +919,7 @@ char RmsParser_4C7900::sub_4C74C0(int tok, RmsCmd_4C7900** out)
 }
 
 MATCH_FUNC(0x4C7540)
-void RmsParser_4C7900::sub_4C7540(char* s, int a, int b, int c, int d, int e, int f)
+void C_vt6239A8::sub_4C7540(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
@@ -1031,13 +959,13 @@ void RmsParser_4C7900::sub_4C7540(char* s, int a, int b, int c, int d, int e, in
 }
 
 MATCH_FUNC(0x4C7620)
-void RmsParser_4C7900::sub_4C7620(int a, int b, int c, int d, int e, int f)
+void C_vt6239A8::sub_4C7620(int a, int b, int c, int d, int e, int f)
 {
     sub_4C7660(g_6645c4->slot08_41C900(a), 0, b, c, d, e, f);
 }
 
 MATCH_FUNC(0x4C7660)
-void RmsParser_4C7900::sub_4C7660(char* s, int a, int b, int c, int d, int e, int f)
+void C_vt6239A8::sub_4C7660(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
@@ -1069,7 +997,7 @@ void RmsParser_4C7900::sub_4C7660(char* s, int a, int b, int c, int d, int e, in
 }
 
 MATCH_FUNC(0x4C7730)
-RmsCmd_4C7900* RmsParser_4C7900::sub_4C7730(RmsCmd_4C7900* p, int n, char dir)
+RmsCmd_4C7900* C_vt6239A8::sub_4C7730(RmsCmd_4C7900* p, int n, char dir)
 {
     if (n <= 2)
         return p;
@@ -1098,7 +1026,7 @@ RmsCmd_4C7900* RmsParser_4C7900::sub_4C7730(RmsCmd_4C7900* p, int n, char dir)
 }
 
 MATCH_FUNC(0x4C77F0)
-int RmsParser_4C7900::sub_4C77F0(char* a, char* b)
+int C_vt6239A8::sub_4C77F0(char* a, char* b)
 {
     int i = 0;
     if (!a || !b)
@@ -1113,7 +1041,7 @@ int RmsParser_4C7900::sub_4C77F0(char* a, char* b)
 }
 
 MATCH_FUNC(0x4C7870)
-RmsCmd_4C7900* RmsParser_4C7900::sub_4C7870(char* s)
+RmsCmd_4C7900* C_vt6239A8::sub_4C7870(char* s)
 {
     RmsCmd_4C7900* p = cmds_28854;
     while (p) {
@@ -1129,7 +1057,7 @@ RmsCmd_4C7900* RmsParser_4C7900::sub_4C7870(char* s)
 }
 
 MATCH_FUNC(0x4C78B0)
-void RmsParser_4C7900::sub_4C78B0(RmsCmd_4C7900** pp)
+void C_vt6239A8::sub_4C78B0(RmsCmd_4C7900** pp)
 {
     if ((*pp)->left_70)
         sub_4C78B0(&(*pp)->left_70);
@@ -1144,7 +1072,7 @@ void RmsParser_4C7900::sub_4C78B0(RmsCmd_4C7900** pp)
 // over that switch and reloads cmd (eax) per use. With <=6 of the 7 frame
 // vtable calls taking cmd, ours flips to ebp=2 and that region matches.
 WIP_FUNC(0x4C7900)
-char RmsParser_4C7900::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
+char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
     char line[500] = "";
     char text[500] = "";
@@ -1338,25 +1266,25 @@ char RmsParser_4C7900::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
     default:
         switch (frame_2885c) {
         case 0x0b:
-            Cmd10(cmd);
+            ((RmsVt6239A8*)this)->Cmd10(cmd);
             return 1;
         case 0x11:
-            Cmd14(cmd);
+            ((RmsVt6239A8*)this)->Cmd14(cmd);
             return 1;
         case 0x22:
-            Cmd1c(cmd);
+            ((RmsVt6239A8*)this)->Cmd1c(cmd);
             return 1;
         case 0x2a:
-            Cmd18(cmd);
+            ((RmsVt6239A8*)this)->Cmd18(cmd);
             return 1;
         case 0x2f:
-            Cmd20(cmd);
+            ((RmsVt6239A8*)this)->Cmd20(cmd);
             return 1;
         case 0x3e:
-            Cmd24(cmd);
+            ((RmsVt6239A8*)this)->Cmd24(cmd);
             return 1;
         case 0x4f:
-            Cmd28(cmd);
+            ((RmsVt6239A8*)this)->Cmd28(cmd);
             return 1;
         default:
             sub_4378C0(g_73fe44, "ERROR: Command is not valid in this frame of referance.");
@@ -1370,33 +1298,33 @@ char RmsParser_4C7900::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
 // 0x4C81C0 — enter a frame of reference: remember the id at +0x2885C and
 // flag/reset that section's state.
 MATCH_FUNC(0x4C81C0)
-void RmsParser_4C7900::sub_4C81C0(int id)
+void C_vt6239A8::sub_4C81C0(int id)
 {
     frame_2885c = id;
     switch (id) {
     case 0x11:
         flag_28851 = 1;
-        f2f2b4 = -1;
-        f2f2b8 = -1;
+        land_first_2f2b4 = -1;
+        land_last_2f2b8 = -1;
         break;
     case 0x22:
         flag_28850 = 1;
         break;
     case 0x2a:
-        f2f44c = -1;
+        field_2f44c = -1;
         flag_2884e = 1;
         break;
     case 0x2f:
         flag_2884f = 1;
         break;
     case 0x3e:
-        f2f64c = -1;
+        field_2f64c = -1;
         flag_2884d = 1;
         break;
     case 0x4f:
         flag_2884c = 1;
-        f2f4b4 = -1;
-        f2f4b8 = -1;
+        field_2f4b4 = -1;
+        field_2f4b8 = -1;
         break;
     }
 }
@@ -1410,14 +1338,14 @@ void RmsParser_4C7900::sub_4C81C0(int id)
 // 1 in ecx. Tried matcher forms (combined base, split pointer, early-out ifs);
 // all keep the eax/eax double-lea shape. Parked.
 WIP_FUNC(0x4CC4F0)
-void RmsParser_4C7900::sub_4CC4F0(RmsCmd_4C7900* c)
+void C_vt6239A8::sub_4CC4F0(RmsCmd_4C7900* c)
 {
-    sub_4C8B20(c);
+    M_4C8B20(c);
     if (in_brace_28864 != 0)
         return;
     if (c->id_68 != 0x2b)
         return;
-    char* rec = (char*)this + f2f44c * 0x2c;
+    char* rec = (char*)this + field_2f44c * 0x2c;
     if (*(int*)(rec + 0x23c3c) == 1)
         *(int*)(rec + 0x23c5c) = 1;
 }
@@ -1450,9 +1378,9 @@ void C_vt6239A8::Init_4C8222(int unused)
 // 0x4C8E20 — switch on (arg->+0x68) - 0x23 to copy the +0x2F7DC dword into
 // the +0x26F50 default pairs; values outside 0..6 log through 0x4378C0.
 MATCH_FUNC(0x4C8E20)
-char C_vt6239A8::M_4C8E20(S4C82Arg* a1)
+char C_vt6239A8::M_4C8E20(RmsCmd_4C7900* a1)
 {
-    int v = a1->field_68 + -0x23;
+    int v = a1->id_68 + -0x23;
     int* b = (int*)((char*)this + 0x2f7dc);
     switch (v)
     {
@@ -1470,9 +1398,9 @@ char C_vt6239A8::M_4C8E20(S4C82Arg* a1)
 }
 
 MATCH_FUNC(0x4C82B0)
-char C_vt6239A8::M_4C82B0(S4C82Arg* a1)
+char C_vt6239A8::M_4C82B0(RmsCmd_4C7900* a1)
 {
-    int v = a1->field_68;
+    int v = a1->id_68;
     if (v < 0xc || v > 0x10)
         sub_4378C0_2(g_73fe44, (const char*)0x653d04);
     return 1;
@@ -1484,21 +1412,21 @@ char C_vt6239A8::M_4C82B0(S4C82Arg* a1)
 // inside one, a switch on the command id writes one field of every land in the
 // range from the +0x2F7DC/+0x2F7E0 int arguments or the +0x2F97C command.
 // `last` keeps +0x2F2B8 from the range check in a register for the loops'
-// first test, like the original. Guest-only (RmsParser_4C7900 vcall view).
+// first test, like the original. Guest-only (RmsVt6239A8 vcall view).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C82E0)
-char C_vt6239A8::Cmd14_4C82E0(S4C82Arg* c)
+char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
 {
     int i;
-    if (field_28864 == 0)
+    if (in_brace_28864 == 0)
     {
-        switch (c->field_68)
+        switch (c->id_68)
         {
         case 0x20:
             land_first_2f2b4 = land_count_28830;
             land_last_2f2b8 = land_count_28830;
             land_count_28830++;
-            ((RmsParser_4C7900*)this)->SetLand_30(land_first_2f2b4, 0);
+            ((RmsVt6239A8*)this)->SetLand_30(land_first_2f2b4, 0);
             b_2f2bc = 0;
             b_2f2bd = 1;
             return 1;
@@ -1507,13 +1435,13 @@ char C_vt6239A8::Cmd14_4C82E0(S4C82Arg* c)
             land_first_2f2b4 = i;
             land_last_2f2b8 = i + world_140->player_count_48 - 2;
             for (; i <= land_last_2f2b8; i++)
-                ((RmsParser_4C7900*)this)->SetLand_30(i, i - land_first_2f2b4 + 1);
+                ((RmsVt6239A8*)this)->SetLand_30(i, i - land_first_2f2b4 + 1);
             land_count_28830 += world_140->player_count_48 - 1;
             b_2f2bc = 1;
             b_2f2bd = 0;
             return 1;
         case 0x13:
-            b_28834 = (unsigned char)arg_cmd_2f97c->field_68;
+            b_28834 = (unsigned char)arg_cmd_2f97c[0]->id_68;
             return 1;
         default:
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
@@ -1526,52 +1454,52 @@ char C_vt6239A8::Cmd14_4C82E0(S4C82Arg* c)
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
         return 1;
     }
-    switch (c->field_68)
+    switch (c->id_68)
     {
     case 0x47:
         if (b_2f2bd)
         {
-            land_27414[land_first_2f2b4].x_08 = field_2f7dc * width / 100;
-            land_27414[land_first_2f2b4].y_0c = field_2f7e0 * height / 100;
+            land_27414[land_first_2f2b4].x_08 = arg_int_2f7dc[0] * width / 100;
+            land_27414[land_first_2f2b4].y_0c = arg_int_2f7dc[1] * height / 100;
             return 1;
         }
         sub_4378C0_2(g_73fe44, (const char*)0x653ed8);
         return 1;
     case 0x12:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].area_00 = height * width * field_2f7dc / ((last - land_first_2f2b4 + 1) * 100);
+            land_27414[i].area_00 = height * width * arg_int_2f7dc[0] / ((last - land_first_2f2b4 + 1) * 100);
         return 1;
     case 0x4a:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].area_00 = field_2f7dc;
+            land_27414[i].area_00 = arg_int_2f7dc[0];
         return 1;
     case 0x15:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].terrain_04 = arg_cmd_2f97c->field_68;
+            land_27414[i].terrain_04 = arg_cmd_2f97c[0]->id_68;
         return 1;
     case 0x17:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].left_20 = width * field_2f7dc / 100;
+            land_27414[i].left_20 = width * arg_int_2f7dc[0] / 100;
         return 1;
     case 0x18:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].right_28 = width - width * field_2f7dc / 100;
+            land_27414[i].right_28 = width - width * arg_int_2f7dc[0] / 100;
         return 1;
     case 0x19:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].top_24 = height * field_2f7dc / 100;
+            land_27414[i].top_24 = height * arg_int_2f7dc[0] / 100;
         return 1;
     case 0x1a:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].bottom_2c = height - height * field_2f7dc / 100;
+            land_27414[i].bottom_2c = height - height * arg_int_2f7dc[0] / 100;
         return 1;
     case 0x1b:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].b30 = (unsigned char)field_2f7dc;
+            land_27414[i].b30 = (unsigned char)arg_int_2f7dc[0];
         return 1;
     case 0x1c:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].b18 = (unsigned char)field_2f7dc + 10;
+            land_27414[i].b18 = (unsigned char)arg_int_2f7dc[0] + 10;
         return 1;
     case 0x1d:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
@@ -1590,28 +1518,28 @@ char C_vt6239A8::Cmd14_4C82E0(S4C82Arg* c)
         return 1;
     case 0x1f:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].f14 = field_2f7dc;
+            land_27414[i].f14 = arg_int_2f7dc[0];
         return 1;
     case 0x48:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            pos_2691c[i].f08 = field_2f7dc + 10;
+            pos_2691c[i].f08 = arg_int_2f7dc[0] + 10;
         return 1;
     case 0x16:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].f10 = field_2f7dc;
+            land_27414[i].f10 = arg_int_2f7dc[0];
         return 1;
     case 0x49:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].f1c = field_2f7dc;
+            land_27414[i].f1c = arg_int_2f7dc[0];
         return 1;
     case 0x56:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            arr_2f2c0[i] = field_2f7dc;
+            arr_2f2c0[i] = arg_int_2f7dc[0];
         return 1;
     case 0x21:
         if (b_2f2bd)
         {
-            int v = field_2f7dc;
+            int v = arg_int_2f7dc[0];
             if (v < 0 && v > 9)
             {
                 sub_4378C0_2(g_73fe44, (const char*)0x653eb4);
@@ -1682,12 +1610,12 @@ void C_vt6239A8::M_4C8A60(int a1, int a2)
 // ours folds `1` (mov al,1) and `lea eax,[eax+eax*2]; lea eax,[eax+eax*4]`.
 // Tried an `int ok=1` local (still folded), `(char)ok`, literal paths; same.
 WIP_FUNC(0x4C8B20)
-char C_vt6239A8::M_4C8B20(S4C82Arg* a1)
+char C_vt6239A8::M_4C8B20(RmsCmd_4C7900* a1)
 {
     int ok = 1;
-    if (field_28864 == 0)
+    if (in_brace_28864 == 0)
     {
-        if (a1->field_68 != 0x2b)
+        if (a1->id_68 != 0x2b)
             return ok;
         int row = *(int*)((char*)this + 0x24d38);
         *(int*)((char*)this + 0x2f44c) = row;
@@ -1710,7 +1638,7 @@ char C_vt6239A8::M_4C8B20(S4C82Arg* a1)
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
     else
     {
-        switch (a1->field_68)
+        switch (a1->id_68)
         {
         case 0x13:
             *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x14) =
@@ -1772,11 +1700,11 @@ char C_vt6239A8::M_4C8B20(S4C82Arg* a1)
 // folds -1/-1 immediates with 1 hoisted in eax; final row store reload order
 // also differs. permute.py 6 rounds/60 variants kept 71 diff lines.
 WIP_FUNC(0x4C94B0)
-char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
+char C_vt6239A8::M_4C94B0(RmsCmd_4C7900* a1)
 {
-    if (field_28864 == 0)
+    if (in_brace_28864 == 0)
     {
-        if (a1->field_68 < 0x3f || a1->field_68 > 0x42)
+        if (a1->id_68 < 0x3f || a1->id_68 > 0x42)
         {
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
             return 1;
@@ -1798,7 +1726,7 @@ char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
                 (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = neg;
         }
         *(int*)((char*)this + 0x2f650 +
-            *(int*)((char*)this + 0x2f64c) * 4) = a1->field_68;
+            *(int*)((char*)this + 0x2f64c) * 4) = a1->id_68;
         return 1;
     }
 
@@ -1808,7 +1736,7 @@ char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
         return 1;
     }
-    switch (a1->field_68 - 0x52)
+    switch (a1->id_68 - 0x52)
     {
     case 0:
     {
@@ -1817,30 +1745,30 @@ char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
         {
             *(int*)((char*)this + 0x1538 +
                 (*(int*)((char*)this + 0x2f64c) * 359 + j) * 4) =
-                ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68;
+                ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
         }
         return 1;
     }
     case 1:
         *(int*)((char*)this + 0x1538 +
             (row * 359 +
-             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
-            ((S4C82Arg*)*(void**)((char*)this + 0x2f980))->field_68;
+             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
+            ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f980))->id_68;
         return 1;
     case 2:
         *(float*)((char*)this + 0x15d8 +
             (row * 359 +
-             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
             (float)*(int*)((char*)this + 0x2f7e0);
         return 1;
     case 3:
         *(int*)((char*)this + 0x13f8 +
             (row * 359 +
-             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
             *(int*)((char*)this + 0x2f7e0);
         *(int*)((char*)this + 0x1498 +
             (*(int*)((char*)this + 0x2f64c) * 359 +
-             ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68) * 4) =
+             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
             *(int*)((char*)this + 0x2f7e4);
         break;
     default:
@@ -1862,11 +1790,11 @@ char C_vt6239A8::M_4C94B0(S4C82Arg* a1)
 // arm's counter/base pair rotates (counter edx/base eax ours vs eax/edx orig).
 // Tried shared vs per-arm counters and member-bound loops; no change.
 WIP_FUNC(0x4C96D0)
-char C_vt6239A8::M_4C96D0(S4C82Arg* a1)
+char C_vt6239A8::M_4C96D0(RmsCmd_4C7900* a1)
 {
-    if (field_28864 == 0)
+    if (in_brace_28864 == 0)
     {
-        if (a1->field_68 != 0x50)
+        if (a1->id_68 != 0x50)
             return 1;
         int i = *(int*)((char*)this + 0xaa4);
         int end = *(int*)((char*)this + 0x2f7dc) + i;
@@ -1898,14 +1826,14 @@ char C_vt6239A8::M_4C96D0(S4C82Arg* a1)
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
         return 1;
     }
-    switch (a1->field_68 - 0x13)
+    switch (a1->id_68 - 0x13)
     {
     case 0:
     {
         int j;
         for (j = start; j < *(int*)((char*)this + 0x2f4b8); j++)
             *(int*)((char*)this + j * 0x18 + 0x170) =
-                ((S4C82Arg*)*(void**)((char*)this + 0x2f97c))->field_68;
+                ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
         return 1;
     }
     case 26:

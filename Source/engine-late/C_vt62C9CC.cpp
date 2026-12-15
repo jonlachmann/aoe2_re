@@ -1672,39 +1672,8 @@ struct Fg5CCPlayer {
 };
 
 
-struct Fg5CCWorldBase {
-    char M_5E68E0();
-};
-
-struct Fg5CCWorld : Fg5CCWorldBase {
-    char pad_00[0x29];
-    char field_29;                // +0x29
-    char field_2a;                // +0x2A
-    char pad_2b[0x48 - 0x2b];
-    short field_48;               // +0x48 player count
-    char pad_4a[0x4c - 0x4a];
-    Fg5CCPlayer** field_4c;       // +0x4C players
-    char pad_50[0xa8 - 0x50];
-    float field_a8;               // +0xA8 tick length
-    char pad_ac[0x200 - 0xac];
-    int field_200;                // +0x200
-    int field_204;                // +0x204
-    int field_208;                // +0x208
-    char field_20c;               // +0x20C
-    char pad_20d[0x210 - 0x20d];
-    float field_210;              // +0x210
-    char pad_214[0x288 - 0x214];
-    char field_288;
-    char field_289;
-    char field_28a;
-    char pad_28b[0x294 - 0x28b];
-    char field_294;
-    char field_295;
-    char Update_5CC990();
-};
-
 MATCH_FUNC(0x5CC990)
-char Fg5CCWorld::Update_5CC990()
+char C_TribeWorld::Update_5CC990()
 {
     int i;
     int j;
@@ -1717,29 +1686,29 @@ char Fg5CCWorld::Update_5CC990()
     int counts[9];
     Fg5CCPlayer* teams[9][9];
 
-    if (!field_29) {
+    if (!game_state_29) {
         if (field_200 == 2 && field_20c) {
-            if (field_210 < 1000.0f && !field_295) {
+            if (*(float*)&field_210 < 1000.0f && !field_295) {
                 g_6645c4->Notify_40(0x8f, -1, 1000, 0, 0);
                 field_295 = 1;
             }
-            if (field_210 < 500.0f && !field_294) {
+            if (*(float*)&field_210 < 500.0f && !field_294) {
                 g_6645c4->Notify_40(0x90, -1, 500, 0, 0);
                 field_294 = 1;
             }
-            if (!(field_210 < 1.0f)) {
-                field_210 -= field_a8 + field_a8;
-                if (field_210 < 1.0f) {
+            if (!(*(float*)&field_210 < 1.0f)) {
+                *(float*)&field_210 -= delta_sec_a8 + delta_sec_a8;
+                if (*(float*)&field_210 < 1.0f) {
                     for (i = 0; i < 9; i++)
                         teamOf[i] = -1;
-                    for (i = 1; i < field_48; i++) {
-                        teamOf[i] = field_4c[i]->field_84->Get_4A2060();
+                    for (i = 1; i < player_count_48; i++) {
+                        teamOf[i] = ((Fg5CCPlayer**)players_4c)[i]->field_84->Get_4A2060();
                         count = 1;
-                        if (field_4c[i]->field_154) {
-                            for (j = 1; j < field_48; j++) {
-                                if (j != i && !field_4c[i]->M_4AD440(j) && !field_4c[j]->M_4AD440(i)
-                                    && field_4c[j]->field_154) {
-                                    teamOf[i] += field_4c[j]->field_84->Get_4A2060();
+                        if (((Fg5CCPlayer**)players_4c)[i]->field_154) {
+                            for (j = 1; j < player_count_48; j++) {
+                                if (j != i && !((Fg5CCPlayer**)players_4c)[i]->M_4AD440(j) && !((Fg5CCPlayer**)players_4c)[j]->M_4AD440(i)
+                                    && ((Fg5CCPlayer**)players_4c)[j]->field_154) {
+                                    teamOf[i] += ((Fg5CCPlayer**)players_4c)[j]->field_84->Get_4A2060();
                                     count++;
                                 }
                             }
@@ -1748,22 +1717,22 @@ char Fg5CCWorld::Update_5CC990()
                     }
                     Fg5CCPlayer* best = 0;
                     int bestScore = -1;
-                    for (i = 1; i < field_48; i++) {
+                    for (i = 1; i < player_count_48; i++) {
                         if (teamOf[i] > bestScore) {
-                            best = field_4c[i];
+                            best = ((Fg5CCPlayer**)players_4c)[i];
                             bestScore = teamOf[i];
                         }
                     }
                     if (best) {
                         best->M_4ACBC0();
-                        field_2a = 0x67;
+                        game_over_2a = 0x67;
                     }
                 }
             }
         }
 
         if (field_204 > 0 || field_208 > 0) {
-            int n = field_48;
+            int n = player_count_48;
             for (k = 0; k < n; k++) {
                 teamOf[k] = -1;
                 counts[k] = 0;
@@ -1772,19 +1741,19 @@ char Fg5CCWorld::Update_5CC990()
             for (i = 1; i < n; i++) {
                 if (teamOf[i] == -1) {
                     teamOf[i] = teamCount;
-                    teams[teamCount][counts[teamCount]++] = field_4c[i];
-                    if (field_4c[i]->field_154) {
-                        for (j = 1; j < field_48; j++) {
-                            if (teamOf[j] == -1 && field_4c[j]->field_154 && !field_4c[i]->M_4AD440(j)
-                                && !field_4c[j]->M_4AD440(i)) {
+                    teams[teamCount][counts[teamCount]++] = ((Fg5CCPlayer**)players_4c)[i];
+                    if (((Fg5CCPlayer**)players_4c)[i]->field_154) {
+                        for (j = 1; j < player_count_48; j++) {
+                            if (teamOf[j] == -1 && ((Fg5CCPlayer**)players_4c)[j]->field_154 && !((Fg5CCPlayer**)players_4c)[i]->M_4AD440(j)
+                                && !((Fg5CCPlayer**)players_4c)[j]->M_4AD440(i)) {
                                 teamOf[j] = teamCount;
-                                teams[teamCount][counts[teamCount]++] = field_4c[j];
+                                teams[teamCount][counts[teamCount]++] = ((Fg5CCPlayer**)players_4c)[j];
                             }
                         }
                     }
                     teamCount++;
                 }
-                n = field_48;
+                n = player_count_48;
             }
 
             if (field_204 > 0 && teamCount > 0) {
@@ -1828,7 +1797,7 @@ char Fg5CCWorld::Update_5CC990()
                             }
                         } else if (!(v < 1.0f) && field_200 == 0) {
                             field_28a = 1;
-                            v -= field_a8 + field_a8;
+                            v -= delta_sec_a8 + delta_sec_a8;
                             for (k = 0; k < count; k++)
                                 teams[i][k]->field_1670 = v;
                             if (v < 1000.0f && !field_289) {
@@ -1841,7 +1810,7 @@ char Fg5CCWorld::Update_5CC990()
                             }
                             if (v < 1.0f) {
                                 lead->M_4ACBC0();
-                                field_2a = 0x65;
+                                game_over_2a = 0x65;
                             }
                         }
                     } else {
@@ -1878,12 +1847,12 @@ char Fg5CCWorld::Update_5CC990()
                                 g_6645c4->Notify_40(0x74, lead->field_9c, 0, 0, 0);
                             }
                         } else if (!(v < 1.0f) && field_200 == 0) {
-                            v -= field_a8 + field_a8;
+                            v -= delta_sec_a8 + delta_sec_a8;
                             for (k = 0; k < count; k++)
                                 teams[i][k]->field_166c = v;
                             if (v < 1.0f) {
                                 lead->M_4ACBC0();
-                                field_2a = 0x66;
+                                game_over_2a = 0x66;
                             }
                         }
                     } else {
@@ -1902,7 +1871,7 @@ char Fg5CCWorld::Update_5CC990()
             }
         }
     }
-    return M_5E68E0();
+    return CheckGameOver_5E68E0();
 }
 
 // 0x5CD1A0 — ask the sim object (+0x68) 0x58E1A0 for the current player.

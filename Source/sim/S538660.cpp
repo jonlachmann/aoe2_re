@@ -82,12 +82,8 @@ extern char g_655f90;
 extern char g_655f91;
 extern char g_655f92;
 #endif
-class V5387F0 : public S538660 {
-public:
-    void Save_5387F0(int fd);
-};
 MATCH_FUNC(0x5387F0)
-void V5387F0::Save_5387F0(int fd)
+void S538660::Save_5387F0(int fd)
 {
 #ifndef MATCHED_NATIVE
     sub_4BEBD0(fd, &g_655f90, 1);

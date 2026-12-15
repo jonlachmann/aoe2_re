@@ -215,13 +215,8 @@ void C_vt625008::Fill_4EAF20()
 #pragma function(strlen)
 
 // 0x4EB080 — slot +0x64 (WM_USER): message 0x17CA shows message box 0x2337.
-#include "ui/C_vt622060.hpp"
-class S4EB080 : public C_vt622060 {
-public:
-    int Msg_4EB080(unsigned a4, int a5);
-};
 MATCH_FUNC(0x4EB080)
-int S4EB080::Msg_4EB080(unsigned a4, int a5)
+int C_vt625008::Msg_4EB080(unsigned a4, int a5)
 {
     if (a4 == 0x17ca)
         M_4A5CE0(0x2337, 0, 0x1c2, 0x64, 1);

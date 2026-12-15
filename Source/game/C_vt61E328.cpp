@@ -423,10 +423,6 @@ struct T434CB0Map {
 };
 struct T434CB0Type { char pad_00[0x34]; float f34; float f38; char pad_3c[0x93 - 0x3c]; unsigned char b_93;
                      char pad_94[0x13c - 0x94]; unsigned char b_13c; };
-class T434CB0Obj : public C_vt61E328 {
-public:
-    bool Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6);
-};
 class T434CB0Tgt {
 public:
 #define V4E(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -436,7 +432,7 @@ public:
     virtual void V_78(int a1, int a2, int a3, void* a4, int a5, int a6); // +0x78
 };
 MATCH_FUNC(0x434CB0)
-bool T434CB0Obj::Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6)
+bool C_vt61E328::Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6)
 {
     T434CB0Map* map = (T434CB0Map*)owner_0c->world_8c->map_34;
     float r = ((T435AD0Type*)field_08)->f138;

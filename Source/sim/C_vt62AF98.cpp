@@ -8,12 +8,8 @@ class Tc462500 {
 public:
     void Other_462500(int a1);
 };
-class Sc595A90 {
-public:
-    Sc595A90* Init_595A90(int a1);
-};
 MATCH_FUNC(0x595A90)
-Sc595A90* Sc595A90::Init_595A90(int a1)
+C_vt62AF98* C_vt62AF98::Init_595A90(int a1)
 {
     ((Tc462500*)this)->Other_462500(a1);
     *(void**)this = &g_vt_62AF98;

@@ -113,10 +113,20 @@ public:
     void Unlink_49C210(TObNode* p);
     void SetSkip_49C270(unsigned char on, int* skip, int count);
     char Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids);
-    char Any_49C760(int cell, unsigned int flags, int* ids, int nids);     // body on the S49D460 view
+    char Any_49C760(int cell, unsigned int flags, int* ids, int nids);
     char AnyPoint_49C960(int cell, unsigned int flags, int* ids, int nids);
+    void Edge_49CB40(float x0, float y0, float x1, float y1, int* n, TObNode** out, int max);
+    char Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out,
+                     int max, int filter, int* ids, int nids);
+    char Collect_49D460(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
     char AddHit_49D770(TObNode* it, TObPoint* p);
+    char Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it);
+    char M_49DB10(TObNode* it);
+    char M_49DEC0(TObNode* it);
+    char M_49E290(TObNode* it);
+    char M_49E5A0(TObNode* it);
     char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
+    char DrawShape_49EAE0(TObNode* s, int key, int color, int id);   // debug outline
     void AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list);
     void DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list);
     void Zero_49F240(int index);

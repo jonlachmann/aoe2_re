@@ -506,7 +506,6 @@ public:
     float f960; // 0x960
     short w964; // 0x964
     char pad_966[0x2];
-    int* field_968;               // self[602]
     virtual int slot_61(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
     virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
     void Draw_5A7950();           // slot +0x30
@@ -533,11 +532,24 @@ public:
     int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
     void DrawCell_5AC070(class T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
-    C_tpnl_obj* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
     C_tpnl_obj* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
-    void M_523AC0();
+};
+
+// The unit-info panel (vtable 0x626E04, 0x970 bytes): C_tpnl_obj plus the
+// shown unit type. Ctor 0x523A40 (the 0x5A7420 base with a 0 6th argument).
+class C_vt626E04 : public C_tpnl_obj {
+public:
+    int type_968;                 // +0x968 shown unit's type (master) record
+    int field_96c;                // +0x96C player +0xA1 byte
+    C_vt626E04* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
+                            int a7, int a8, int a9);   // the C_tpnl_obj ctor
+    C_vt626E04* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
+                            int a7, int a8);
+    C_vt626E04* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
+    void M_523AC0();                   // 0x523AC0 dtor
+    void Set_523AD0(int unit, int player);
+    void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC
     int Lookup_524320();
-    void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC of the unit-info panel 0x626E04
 };
 #ifndef MATCHED_NATIVE
 extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4

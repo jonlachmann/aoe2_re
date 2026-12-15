@@ -17,6 +17,5 @@ public:
     int F_419810();                 // 0x419810
     int CanTarget_588FC0(class S62AUnit* o);   // slot +0x4C
     int Notify_589310(S62ANote* n, unsigned long t);   // slot 53
-    int F_419B20(int id, float r, int f);      // 0x419B20
 };
 #endif

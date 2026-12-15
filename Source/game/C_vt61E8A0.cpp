@@ -1,5 +1,5 @@
 // C_vt61E8A0 — bodies moved out of free_game.cpp by owner evidence
-// (class map or same-class address neighbours); declarations are local views.
+// (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "C_vt61E8A0.hpp"
 #include "matched_mem.h"
@@ -11,59 +11,32 @@
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td43a3f0 {
-public:
-    void* vtbl;                   // +0x00
-    int world_04;                 // +0x04
-    void* last_08;                // +0x08
-    char pad_0c[0x25c0 - 0x0c];
-    int comm_25c0;                // +0x25C0
-    void Other_43a3f0();
-};
 // 0x43A380 — constructor (vtable 0x61E8A0): world (+0x04) and comm object
 // (+0x25C0), no last command, cleared state (0x43A420) and order batch
 // (0x43A440), no cached target (+0x14/+0x18 = -1).
-class T43A420Self { public: int Init_43A420(); };
-class T43A440Self { public: void Set_43A440(); };
 extern char g_vt_61E8A0;
-class TCmd43A380 {
-public:
-    void* vtbl;                   // +0x00
-    int world_04;                 // +0x04
-    int last_08;                  // +0x08
-    int last_size_0c;             // +0x0C
-    int last_time_10;             // +0x10
-    int target_14;                // +0x14
-    int target_18;                // +0x18
-    int time_1c;                  // +0x1C
-    int time_20;                  // +0x20
-    int field_24;                 // +0x24
-    char pad_28[0x25c0 - 0x28];
-    int comm_25c0;                // +0x25C0
-    TCmd43A380* Init_43A380(int world, int comm);
-};
 MATCH_FUNC(0x43A380)
-TCmd43A380* TCmd43A380::Init_43A380(int world, int comm)
+C_vt61E8A0* C_vt61E8A0::Init_43A380(TCmdWorld* world, TCmdComm* comm)
 {
     world_04 = world;
     comm_25c0 = comm;
-    vtbl = &g_vt_61E8A0;
+    *(void**)this = &g_vt_61E8A0;   // vptr
     last_08 = 0;
     last_size_0c = 0;
-    ((T43A420Self*)this)->Init_43A420();
-    ((T43A440Self*)this)->Set_43A440();
+    Init_43A420();
+    ResetBatch_43A440();
     time_1c = 0;
     target_14 = -1;
     target_18 = -1;
     time_20 = 0;
-    field_24 = 0;
+    time_24 = 0;
     return this;
 }
 
 MATCH_FUNC(0x43A3D0)
 C_vt61E8A0* C_vt61E8A0::D_43A3D0(int flags)
 {
-    ((Td43a3f0*)this)->Other_43a3f0();
+    Dtor_43A3F0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -73,9 +46,9 @@ C_vt61E8A0* C_vt61E8A0::D_43A3D0(int flags)
 // last command.
 extern char g_vt_61E8A0;
 MATCH_FUNC(0x43A3F0)
-void Td43a3f0::Other_43a3f0()
+void C_vt61E8A0::Dtor_43A3F0()
 {
-    vtbl = &g_vt_61E8A0;
+    *(void**)this = &g_vt_61E8A0;   // vptr
     world_04 = 0;
     comm_25c0 = 0;
     if (last_08)
@@ -100,20 +73,20 @@ struct T43A420Tail {
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x43A420)
-int T43A420Self::Init_43A420()
+int C_vt61E8A0::Init_43A420()
 {
-    *(unsigned short*)((char*)this + 0x28) = 0;
-    *(int*)((char*)this + 0x2c) = 0;
-    T43A420Tail* t = (T43A420Tail*)((char*)this + 0xd0);
+    w_28 = 0;
+    i_2c = 0;
+    T43A420Tail* t = (T43A420Tail*)b_d0;
     return (int)memset(t, 0, 9);
 }
 #pragma function(memset)
 
 // 0x43A440 — empty the order batch (+0x25BC = 0).
 MATCH_FUNC(0x43A440)
-void T43A440Self::Set_43A440()
+void C_vt61E8A0::ResetBatch_43A440()
 {
-    *(int*)((char*)this + 0x25bc) = 0x0;
+    batch_count_25bc = 0;
 }
 
 // The RGE command object (vtable 0x61E8A0): queues outgoing player commands,
@@ -549,24 +522,8 @@ public:
 };
 extern "C" int __cdecl sub_5FCA45();                     // rand
 extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
-class C_vt61E8A0_43AB50 : public C_vt61E8A0 {
-public:
-    void Exec_43AB50(unsigned char* cmd);
-};
-class C_vt61E8A0_43C1A0 : public C_vt61E8A0 {
-public:
-    void Cmd_43C1A0(unsigned char* cmd);
-};
-class C_vt61E8A0_43C9B0 : public C_vt61E8A0 {
-public:
-    void Cmd_43C9B0(unsigned char* cmd);
-};
-class C_vt61E8A0_43A750 : public C_vt61E8A0 {
-public:
-    void Handle_43A750(unsigned char* cmd);
-};
 MATCH_FUNC(0x43A750)
-void C_vt61E8A0_43A750::Handle_43A750(unsigned char* cmd)
+void C_vt61E8A0::Handle_43A750(unsigned char* cmd)
 {
     switch (cmd[0]) {
     case 27:
@@ -594,7 +551,7 @@ void C_vt61E8A0_43A750::Handle_43A750(unsigned char* cmd)
             ((TComm43A750*)comm_25c0)->M_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;
     case 0:
-        ((C_vt61E8A0_43AB50*)this)->Exec_43AB50(cmd);
+        Exec_43AB50(cmd);
         break;
     case 1:
         Cmd_43B150(cmd);
@@ -627,7 +584,7 @@ void C_vt61E8A0_43A750::Handle_43A750(unsigned char* cmd)
         Cmd_43C160(cmd);
         break;
     case 16:
-        ((C_vt61E8A0_43C1A0*)this)->Cmd_43C1A0(cmd);
+        Cmd_43C1A0(cmd);
         break;
     case 31:
         Cmd_43C410(cmd);
@@ -642,7 +599,7 @@ void C_vt61E8A0_43A750::Handle_43A750(unsigned char* cmd)
         Cmd_43C8C0(cmd);
         break;
     case 21:
-        ((C_vt61E8A0_43C9B0*)this)->Cmd_43C9B0(cmd);
+        Cmd_43C9B0(cmd);
         break;
     case 22:
         Cmd_43CE30((TCmdPoint*)cmd);
@@ -1495,7 +1452,7 @@ void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 // pointer local, inline fill/send helpers, named id/obj locals: no change.
 // `int n = cmd[2];` before the count clear fixed the zero register (esi).
 WIP_FUNC(0x43C1A0)
-void C_vt61E8A0_43C1A0::Cmd_43C1A0(unsigned char* cmd)
+void C_vt61E8A0::Cmd_43C1A0(unsigned char* cmd)
 {
     int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
     int n = cmd[2];

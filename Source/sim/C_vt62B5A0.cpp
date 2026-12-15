@@ -1788,21 +1788,9 @@ struct T59E740Item {              // 0x28 bytes
     int f_20;                     // +0x20
     int f_24;                     // +0x24
 };
-struct T59E740World {
-    char pad_00[0x1f4];
-    C_cluster_58F260* techs_1f4;  // +0x1F4
-};
-class Cv_59E740 {
-public:
-    char pad_00[0x8c];
-    T59E740World* world_8c;       // +0x8C
-    char pad_90[0x102c - 0x90];
-    TB5Tech* tech_102c;           // +0x102C
-    void List_59E740(T59E740Item** out, short* count, short kind);
-};
 
 MATCH_FUNC(0x59E740)
-void Cv_59E740::List_59E740(T59E740Item** out, short* count, short kind)
+void C_vt62B5A0::List_59E740(T59E740Item** out, short* count, short kind)
 {
     short n = 0;
     C_cluster_58F260_Rec* recs = world_8c->techs_1f4->recs_0;
@@ -1856,14 +1844,10 @@ public:
     int Get_40A430();
     int Get_47ADA0();
 };
-class Cv_59E910 : public C_vt62B5A0 {
-public:
-    void List_59E910(T59E740Item** out, short* count, short kind);
-};
 #define P59E910(i) ((T59E910Proto*)masters_74[i])
 
 MATCH_FUNC(0x59E910)
-void Cv_59E910::List_59E910(T59E740Item** out, short* count, short kind)
+void C_vt62B5A0::List_59E910(T59E740Item** out, short* count, short kind)
 {
     short n = 0;
     short flag = 0;
@@ -3305,41 +3289,9 @@ typedef int (__cdecl* Fn5A1FC0P2)(void* f, const char* fmt);
 typedef int (__cdecl* Fn5A1FC0P3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn5A1FC0P3s)(void* f, const char* fmt, char* a);
 typedef int (__cdecl* Fn5A1FC0P7)(void* f, const char* fmt, int a, int b, int c, int d, int e);
-class T5A1FC0Name { public: char* M_40C520(); };
-class T5A1FC0Plan { public: char* M_56F2D0(); };
-class T5A1FC0Tac {
-public:
-    int M_579580(); int M_579590(); int M_5795A0(); int M_5795B0(); int M_5795C0(); int M_5795D0();
-};
-struct T5A1FC0View {
-    char pad_00[0x1030];
-    T5A1FC0Name name_1030;        // +0x1030
-    char pad_1031[0x3818 - 0x1031];
-    T5A1FC0Plan plan_3818;        // +0x3818
-    char pad_3819[0x40e4 - 0x3819];
-    T5A1FC0Tac tac_40e4;          // +0x40E4
-};
-class T5A1FC0Score {
-public:
-    int M_5D1ED0(int i); int M_5D1F00(int i); int M_5D1F20(int i); int M_4A2060();
-};
-class Cv_5A1FC0 {
-public:
-    char pad_00[0x84];
-    T5A1FC0Score* score_84;       // +0x84
-    char pad_88[0x9c - 0x88];
-    int id_9c;                    // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    float* attr_a8;               // +0xA8
-    char pad_ac[0x155 - 0xac];
-    unsigned char civ_155;        // +0x155
-    char pad_156[0x1068 - 0x156];
-    T5A1FC0View* view_1068;       // +0x1068
-    void Dump_5A1FC0(void* f, int detail);
-};
 
 MATCH_FUNC(0x5A1FC0)
-void Cv_5A1FC0::Dump_5A1FC0(void* f, int detail)
+void C_vt62B5A0::Dump_5A1FC0(void* f, int detail)
 {
     char buf[256];
     if (!f)
@@ -3356,28 +3308,28 @@ void Cv_5A1FC0::Dump_5A1FC0(void* f, int detail)
         }
     }
     ((Fn5A1FC0P2)sub_5FD58E)(f, "  Points:\n");
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Combat         %d.\n", score_84->M_5D1ED0(0));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Economy        %d.\n", score_84->M_5D1ED0(1));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Religion       %d.\n", score_84->M_5D1ED0(2));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Science        %d.\n", score_84->M_5D1ED0(3));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Survival       %d.\n", score_84->M_5D1F00(0x16));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Wonder         %d.\n", score_84->M_5D1F00(0x17));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "      Total:       %d.\n", score_84->M_4A2060());
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Combat         %d.\n", obj_84->M_5D1ED0(0));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Economy        %d.\n", obj_84->M_5D1ED0(1));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Religion       %d.\n", obj_84->M_5D1ED0(2));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Science        %d.\n", obj_84->M_5D1ED0(3));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Survival       %d.\n", obj_84->M_5D1F00(0x16));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "    Wonder         %d.\n", obj_84->M_5D1F00(0x17));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "      Total:       %d.\n", obj_84->M_4A2060());
     ((Fn5A1FC0P3)sub_5FD58E)(f, "  Population:      %d.\n", (int)attr_a8[0xb]);
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Kills:           %d.\n", score_84->M_5D1F20(0));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Kill Ratio:      %d.\n", score_84->M_5D1F20(2));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Razings:         %d.\n", score_84->M_5D1F20(1));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Kills:           %d.\n", obj_84->M_5D1F20(0));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Kill Ratio:      %d.\n", obj_84->M_5D1F20(2));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Razings:         %d.\n", obj_84->M_5D1F20(1));
     ((Fn5A1FC0P3)sub_5FD58E)(f, "  Food:            %d.\n", (int)attr_a8[0]);
     ((Fn5A1FC0P3)sub_5FD58E)(f, "  Gold:            %d.\n", (int)attr_a8[3]);
     ((Fn5A1FC0P3)sub_5FD58E)(f, "  Stone:           %d.\n", (int)attr_a8[2]);
     ((Fn5A1FC0P3)sub_5FD58E)(f, "  Wood:            %d.\n", (int)attr_a8[1]);
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Technology:      %d.\n", score_84->M_5D1F20(0x11));
-    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Exploration:     %d.\n", score_84->M_5D1F20(7));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Technology:      %d.\n", obj_84->M_5D1F20(0x11));
+    ((Fn5A1FC0P3)sub_5FD58E)(f, "  Exploration:     %d.\n", obj_84->M_5D1F20(7));
     if (view_1068) {
         ((Fn5A1FC0P7)sub_5FD58E)(f, "Civilians: Total=%d, Exp(%d/%d), Gat(%d/%d).\n",
-            view_1068->tac_40e4.M_579580(), view_1068->tac_40e4.M_579590(), view_1068->tac_40e4.M_5795B0(),
-            view_1068->tac_40e4.M_5795A0(), view_1068->tac_40e4.M_5795C0());
-        ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", view_1068->tac_40e4.M_5795D0());
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579580(), ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_579590(), ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_5795B0(),
+            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_5795A0(), ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_5795C0());
+        ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_5795D0());
     }
 }
 
@@ -3457,44 +3409,14 @@ void C_vt62B5A0::AddAttr_5A2480(short attr, float v, char flag)
 
 // 0x5A2640: rebuild the +0x248 selection-flag mask from the 40 selected units
 // (+0x1A8, +0x24C non-null count); g_75FC54/g_75FC50 count/remember class-0x12 units.
-struct T5A2640Master {
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-};
-struct T5A2640Player {
-    char pad_00[0x9c];
-    int id_9c;                    // +0x9C
-};
-struct T5A2640Obj {
-    char pad_00[4];
-    int id_04;                    // +0x04
-    T5A2640Master* master_08;     // +0x08
-    T5A2640Player* player_0c;     // +0x0C
-    char pad_10[0x44 - 0x10];
-    float f_44;                   // +0x44
-    char pad_48[0x4c - 0x48];
-    short w_4c;                   // +0x4C
-};
 extern int g_75FC50;
 extern int g_75FC54;
 extern int g_65ca20;              // class flag table size
 extern int g_65c930[];            // per-class flag bits
 
-class Cv_5A2640 {
-public:
-    char pad_00[0x9c];
-    int id_9c;                    // +0x9C
-    char pad_a0[0x1a8 - 0xa0];
-    T5A2640Obj* units_1a8[40];    // +0x1A8
-    int flags_248;                // +0x248
-    int count_24c;                // +0x24C
-    void Flags_5A2640();
-};
 
 MATCH_FUNC(0x5A2640)
-void Cv_5A2640::Flags_5A2640()
+void C_vt62B5A0::Flags_5A2640()
 {
     g_75FC54 = 0;
     flags_248 = 0;
@@ -3505,20 +3427,20 @@ void Cv_5A2640::Flags_5A2640()
         if (n >= count_24c)
             return;
         if (units_1a8[i]) {
-            if (units_1a8[i]->player_0c->id_9c == id_9c) {
-                int cls = units_1a8[i]->master_08->class_16;
+            if (units_1a8[i]->owner_0c->id_9c == id_9c) {
+                int cls = units_1a8[i]->proto_08->class_16;
                 if (cls >= 0 && cls < g_65ca20) {
                     if (cls == 0x12) {
                         flags_248 |= 0x116;
                         g_75FC54++;
                         g_75FC50 = units_1a8[i]->id_04;
-                        if (units_1a8[i]->f_44 >= g_61d990)
+                        if (units_1a8[i]->f44 >= g_61d990)
                             flags_248 |= 0x80;
                     } else {
                         flags_248 |= g_65c930[cls];
                         if (cls == 4) {
-                            if (units_1a8[i]->f_44 > g_61c584) {
-                                switch (units_1a8[i]->w_4c) {
+                            if (units_1a8[i]->f44 > g_61c584) {
+                                switch (units_1a8[i]->civ_4c) {
                                 case 2: case 3:
                                     flags_248 |= 0x2000;
                                     break;
@@ -3530,15 +3452,15 @@ void Cv_5A2640::Flags_5A2640()
                                     break;
                                 }
                             }
-                        } else if (units_1a8[i]->master_08->id_10 == 0xd) {
-                            if (units_1a8[i]->f_44 > g_61c584)
+                        } else if (units_1a8[i]->proto_08->id_10 == 0xd) {
+                            if (units_1a8[i]->f44 > g_61c584)
                                 flags_248 |= 0x4000;
                         } else if (cls == 0x2b) {
                             flags_248 |= 0x8000;
                         }
                     }
                 }
-                int id = units_1a8[i]->master_08->id_10;
+                int id = units_1a8[i]->proto_08->id_10;
                 if (id == 0x4f || id == 0xea || id == 0xeb || id == 0xec)
                     flags_248 |= 1;
             }

@@ -100,15 +100,8 @@ C_vt625340_4F2510::~C_vt625340_4F2510()
 
 // 0x4F2580 — slot +0xC4 (child notify): either button (+0x7E8/+0x7EC)
 // clicked -> game 0x41F5F0; else the panel_ez handler.
-class S4F2580 : public C_vt622060 {
-public:
-    char pad_484[0x7e8 - 0x484];
-    C_vt621F6C* field_7e8;        // +0x7E8
-    C_vt621F6C* field_7ec;        // +0x7EC
-    int Notify_4F2580(C_vt621F6C* who, int code, int a3, int a4);
-};
 MATCH_FUNC(0x4F2580)
-int S4F2580::Notify_4F2580(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt625340::Notify_4F2580(C_vt621F6C* who, int code, int a3, int a4)
 {
     if (who && ((who == field_7e8 && code == 1) || (who == field_7ec && code == 1)))
     {

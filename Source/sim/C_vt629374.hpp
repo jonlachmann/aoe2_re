@@ -5,8 +5,13 @@
 
 #include "Function.hpp"
 
-class C_vt629374 {
+#include "sim/TActionView.hpp"
+
+// Unit action 0x629374: the generic action layout (TActView) plus +0x40.
+class C_vt629374 : public TActView {
 public:
+    int f40;                           // +0x40 owner +0x74 table index
+    void SetState_54C850(unsigned char s);   // 0x54C850 slot +0x5C set state
     C_vt629374* D_54C720(int flags);   // 0x54C720 scalar deleting dtor (slot 0)
     char Update_54CAB0();              // 0x54CAB0 vtable slot +0x28 state update
 };

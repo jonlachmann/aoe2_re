@@ -114,44 +114,24 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
 extern void __stdcall sub_409600(int a1, int a2);
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
 extern char g_vt_6288B8f;
-class Sc5433C0 {
-public:
-    int vtable_00;                // +0
-    short type_04;                // +4
-    char pad_06[0x1a];
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    int field_28;                 // +0x28
-    char pad_2c[4];
-    int field_30;                 // +0x30
-    char pad_34[0xc];
-    int field_40;                 // +0x40
-    int field_44;                 // +0x44
-    int field_48;                 // +0x48
-    short word_4c;               // +0x4c
-    char pad_4e[2];
-    float field_50;               // +0x50
-    float field_54;               // +0x54
-    Sc5433C0* Init_5433C0(int a1, int a2, int a3, int a4, int a5);
-};
 MATCH_FUNC(0x5433C0)
-Sc5433C0* Sc5433C0::Init_5433C0(int a1, int a2, int a3, int a4, int a5)
+C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, T6288B8Type* a2, float a3, float a4, float a5)
 {
     // Store order found by hill-climbing over all 12 stores (VC6's scheduler
     // reorders `this` stores freely; source order only steers it).
     sub_409600(a1, 1);
-    this->field_44 = 0;
-    this->field_30 = a2;
+    this->f44 = 0;
+    this->type_30 = a2;
     *(void**)this = &g_vt_6288B8f;
-    this->type_04 = 0x6e;
-    this->word_4c = 0;
-    this->field_50 = -1.0f;
-    this->field_54 = -1.0f;
-    this->field_48 = -1;
-    this->field_20 = a3;
-    this->field_24 = a4;
-    this->field_28 = a5;
-    this->field_40 = -1;
+    this->code_04 = 0x6e;
+    this->w4c = 0;
+    this->f50 = -1.0f;
+    this->f54 = -1.0f;
+    this->f48 = -1;
+    this->x_20 = a3;
+    this->y_24 = a4;
+    this->z_28 = a5;
+    this->f40 = -1;
     return this;
 }
 
@@ -160,25 +140,13 @@ Sc5433C0* Sc5433C0::Init_5433C0(int a1, int a2, int a3, int a4, int a5)
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class C_vt6288B8_543420 : public TActView {
-public:
-    int f40;                      // +0x40
-    int f44;                      // +0x44
-    int f48;                      // +0x48
-    short f4c;                    // +0x4C
-    short pad_4e;
-    int f50;                      // +0x50
-    int f54;                      // +0x54
-    void Save_543420(int file);
-    int M_544990();
-};
 MATCH_FUNC(0x543420)
-void C_vt6288B8_543420::Save_543420(int file)
+void C_vt6288B8::Save_543420(int file)
 {
     ((Ta4098D0*)this)->Other_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &f44, 4);
-    sub_4BEBD0(file, &f4c, 2);
+    sub_4BEBD0(file, &w4c, 2);
     sub_4BEBD0(file, &f50, 4);
     sub_4BEBD0(file, &f54, 4);
     sub_4BEBD0(file, &f48, 4);
@@ -951,13 +919,13 @@ int C_vt6288B8::M_544960()
 
 // 0x544990 — vtable +0x2C: code 1 when the player's 0x48F970 is set, else 2.
 MATCH_FUNC(0x544990)
-int C_vt6288B8_543420::M_544990()
+int C_vt6288B8::M_544990()
 {
-    if (!unit_08->player_0c->M_48F970()) {
-        SetCode_5C(2);
+    if (!((T6288B8Player*)unit_08->owner_0c)->M_48F970()) {
+        Vat_5C(2);
         return 1;
     }
-    SetCode_5C(1);
+    Vat_5C(1);
     return 1;
 }
 
@@ -980,37 +948,33 @@ public:
     char pad_10[0x44 - 0x10];
     float carry_44;               // +0x44
 };
-class C_vt6288B8_5449D0 : public TActView {
-public:
-    int M_5449D0(U5449D0Obj* o, float x, float y, float z);
-};
 MATCH_FUNC(0x5449D0)
-int C_vt6288B8_5449D0::M_5449D0(U5449D0Obj* o, float x, float y, float z)
+int C_vt6288B8::M_5449D0(U5449D0Obj* o, float x, float y, float z)
 {
     if (o) {
         U5449D0Obj* u = (U5449D0Obj*)unit_08;
         if (o->player_0c == u->player_0c
             && (o->master_08->id_10 == u->master_08->drop_108 || o->master_08->id_10 == u->master_08->drop_10a)
             && u->carry_44 > 0.0f) {
-            SetTarget_54(0);
+            M_54(0);
             x_20 = -1.0f;
             y_24 = -1.0f;
             z_28 = -1.0f;
             *(int*)((char*)this + 0x2c) = 0;
-            SetTarget2_58((TActUnit*)o);
-            SetCode_5C(8);
+            M_58((T6288B8Unit*)o);
+            Vat_5C(8);
             return 1;
         }
-        SetTarget_54((TActUnit*)o);
-        SetTarget2_58(0);
-        SetCode_5C(4);
+        M_54((T6288B8Unit*)o);
+        M_58(0);
+        Vat_5C(4);
         return 1;
     }
     x_20 = x;
     y_24 = y;
     z_28 = z;
-    SetTarget_54(0);
-    SetCode_5C(0xf);
+    M_54(0);
+    Vat_5C(0xf);
     return 1;
 }
 

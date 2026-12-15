@@ -11,12 +11,8 @@ class Tc44B980 {
 public:
     void Other_44B980(int a1);
 };
-class Sc4BD970 {
-public:
-    Sc4BD970* Init_4BD970(int a1);
-};
 MATCH_FUNC(0x4BD970)
-Sc4BD970* Sc4BD970::Init_4BD970(int a1)
+C_vt6234C8* C_vt6234C8::Init_4BD970(int a1)
 {
     ((Tc44B980*)this)->Other_44B980(a1);
     *(void**)this = &g_vt_6234C8;
