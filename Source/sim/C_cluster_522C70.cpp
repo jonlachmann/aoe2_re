@@ -30,7 +30,7 @@ C_cluster_522D20::C_cluster_522D20(int a1, int a2, int a3)
     if (a1 > 0)
     {
         Hook_5DC590(8);
-        M_522D20(a1);
+        Grow_522D20(a1);
     }
 }
 
@@ -52,7 +52,7 @@ C_cluster_522D20* C_cluster_522D20::M_522C70(int a1, int a2, int a3)
     if (a1 > 0)
     {
         Hook_5DC590(8);
-        M_522D20(a1);
+        Grow_522D20(a1);
     }
     return this;
 }

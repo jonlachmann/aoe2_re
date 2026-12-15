@@ -16,17 +16,17 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern int (__stdcall *g_61C32C)(int a1, int a2, int a3, int a4);
 
 MATCH_FUNC(0x428460)
-void C_global_66451C::M_428460(int a1)
+void C_global_66451C::PostNotify_428460(int a1)
 {
-    M_428470(a1, 0);
+    PostToWindow_428470(a1, 0);
 }
 
 // 0x428470 — post a 0x400 (WM_USER) message to the +0x130C window with the
 // two arguments, then log the same pair through 0x4378C0.
 MATCH_FUNC(0x428470)
-void C_global_66451C::M_428470(int a1, int a2)
+void C_global_66451C::PostToWindow_428470(int a1, int a2)
 {
-    int hwnd = field_130c;
+    int hwnd = hwnd_130c;
     g_61C32C(hwnd, 0x400, a1, a2);
     sub_4378C0(g_669558, 0x64db80, a1, a2);
 }
@@ -36,16 +36,16 @@ extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
 MATCH_FUNC(0x439CB0)
 Sc439CB0* Sc439CB0::Init_439CB0(int a1)
 {
-    field_0 = a1;
+    comm_0 = a1;
     field_4 = 0x3e8;
-    field_8 = 0xa;
+    nextCheck_8 = 0xa;
     Hook_439CB0_log(g_669558, 0x651134, 0xa);
     int v = 1;
     field_c = v;
-    field_24 = v;
+    enabled_24 = v;
     field_1c = v;
     field_18 = 0;
-    field_20 = 0;
+    recIndex_20 = 0;
     field_28 = 0;
     field_2c = 0;
     field_14 = 0;
@@ -63,7 +63,7 @@ Sc439CB0* Sc439CB0::Init_439CB0(int a1)
         rec[-2] = 0;
         rec += 0x24 / 4;
     }
-    field_34 = 0x28;
+    interval_34 = 0x28;
     return this;
 }
 
@@ -94,22 +94,22 @@ int* Sc439CB0::Clear_439D40()
 // store the nine values into that record (stored order a1 a2 a3 a5 a6 a7 a8
 // a9 a4), raise +0x18 and run the compare 0x439E50.
 MATCH_FUNC(0x439D70)
-int Sc439CB0::M_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+int Sc439CB0::AddRecord_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
                        int a6, int a7, int a8, int a9)
 {
-    if (!field_24)
+    if (!enabled_24)
         return 0;
-    if ((unsigned)++field_20 >= 0x36)
-        field_20 = 0;
-    recs_38[field_20].field_4 = a2;
-    recs_38[field_20].field_8 = a3;
-    recs_38[field_20].field_c = a5;
-    recs_38[field_20].field_10 = a6;
-    recs_38[field_20].field_14 = a7;
-    recs_38[field_20].field_18 = a8;
-    recs_38[field_20].field_1c = a9;
-    recs_38[field_20].field_20 = a4;
-    recs_38[field_20].field_0 = a1;
+    if ((unsigned)++recIndex_20 >= 0x36)
+        recIndex_20 = 0;
+    recs_38[recIndex_20].field_4 = a2;
+    recs_38[recIndex_20].field_8 = a3;
+    recs_38[recIndex_20].field_c = a5;
+    recs_38[recIndex_20].field_10 = a6;
+    recs_38[recIndex_20].field_14 = a7;
+    recs_38[recIndex_20].field_18 = a8;
+    recs_38[recIndex_20].field_1c = a9;
+    recs_38[recIndex_20].field_20 = a4;
+    recs_38[recIndex_20].player_0 = a1;
     field_18 = 1;
     return Compare_439E50(a1, a2, a3, a4, a5, a6, a7, a8, a9);
 }
@@ -138,7 +138,7 @@ int Sc439CB0::Compare_439E50(int a1, unsigned a2, unsigned a3, int a4, unsigned 
                  || r->field_18 != a8 || r->field_1c != a9 || r->field_20 != a4))
             || diff) {
             Nop_43A080(a1, a2, a3, a5, a6, a7, a8, a9, a4);
-            ((C_global_66451C*)field_0)->M_428470(0x17b9, a3);
+            ((C_global_66451C*)comm_0)->PostToWindow_428470(0x17b9, a3);
             field_30 = a3;
             field_1c = 0;
             return 0;

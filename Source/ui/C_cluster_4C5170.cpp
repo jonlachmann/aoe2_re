@@ -7,18 +7,18 @@ unsigned char C_cluster_4C5170::Uniform_4C5170(int x, int y, int r, int d)
 {
     if (grid == 0 || r <= 0 || d < 0)
         return 1;
-    unsigned char c = Get_4C5280(x, y);
-    if (Get_4C5280(x, y - r) != c || Get_4C5280(x + d, y - d) != c
-        || Get_4C5280(x + r, y) != c || Get_4C5280(x + d, y + d) != c
-        || Get_4C5280(x, y + r) != c || Get_4C5280(x - d, y + d) != c
-        || Get_4C5280(x - r, y) != c || Get_4C5280(x - d, y - d) != c)
+    unsigned char c = GetClamped_4C5280(x, y);
+    if (GetClamped_4C5280(x, y - r) != c || GetClamped_4C5280(x + d, y - d) != c
+        || GetClamped_4C5280(x + r, y) != c || GetClamped_4C5280(x + d, y + d) != c
+        || GetClamped_4C5280(x, y + r) != c || GetClamped_4C5280(x - d, y + d) != c
+        || GetClamped_4C5280(x - r, y) != c || GetClamped_4C5280(x - d, y - d) != c)
         return 0;
     return 1;
 }
 
 // 0x4C5280 — grid cell with x clamped to [0,max_x] and y to [0,max_y].
 MATCH_FUNC(0x4C5280)
-unsigned char C_cluster_4C5170::Get_4C5280(int x, int y)
+unsigned char C_cluster_4C5170::GetClamped_4C5280(int x, int y)
 {
     if (x < 0)
         x = 0;
@@ -76,8 +76,8 @@ void C_vt623920::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
     used[3] = 0;
     if (!array_1c48)
         array_1c48 = ((T4C52D0Own*)obj_1c44)->M_487370(
-            ((S4C52D0Player**)map_38->field_4c)[0]->types_74[0x53], r, a5, 1)->M_485620();
-    S4C52D0Player* pl = ((S4C52D0Player**)map_38->field_4c)[pi];
+            ((S4C52D0Player**)map_38->players_4c)[0]->types_74[0x53], r, a5, 1)->M_485620();
+    S4C52D0Player* pl = ((S4C52D0Player**)map_38->players_4c)[pi];
     S4C52D0Arr* arr = (S4C52D0Arr*)array_1c48;
     if (!arr || pi <= 0)
         return;

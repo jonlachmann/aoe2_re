@@ -122,7 +122,7 @@ public:
 MATCH_FUNC(0x54C110)
 C_vt629294_54C110::~C_vt629294_54C110()
 {
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     if (!w->game_state_29 && b44 == 1) {
         T54C060Unit* u = unit_08;
         short id = u->master_08->id_1fa;
@@ -153,10 +153,10 @@ void C_vt629294::Save_54C1A0(int file)
 }
 
 MATCH_FUNC(0x54C1F0)
-void C_vt629294::M_54C1F0(unsigned char v)
+void C_vt629294::Activate_54C1F0(unsigned char v)
 {
     if (v != 0)
-        SetCode_5C(0xb);
+        SetState_5C(0xb);
 }
 
 // 0x54C210 — vtable +0x5C: store the state; 11 queues a 0x44 move to the
@@ -217,23 +217,23 @@ void C_vt629294::SetState_54C210(unsigned char s)
         else
             a = (T54C210Move*)new T54C210Move3(((T54C210Unit*)unit_08), x_20, y_24, 0, range_48, ((T54C210Unit*)unit_08)->master_08->f_c8);
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         return;
     }
     case 6: {
         T54C210Unit* u = ((T54C210Unit*)unit_08);
         short id = u->master_08->id_1fa;
         if (id == -1) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         void* t = u->owner_0c->types_74[id];
         if (!t) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         int r = u->stack_130->M_406020();
@@ -347,25 +347,25 @@ unsigned char C_vt629294::Update_54C3D0()
         switch (r) {
         case 4:
             SetTarget_54(0);
-            SetCode_5C(0xb);
+            SetState_5C(0xb);
             break;
         case 1:
         case 2:
-            SetCode_5C(6);
+            SetState_5C(6);
             break;
         case 0:
         case 3:
             if (target_10) {
                 if (((T54C3D0Unit*)unit_08)->Dist_52B460((T54C3D0Unit*)target_10) <= range_48) {
-                    SetCode_5C(6);
+                    SetState_5C(6);
                     return 0;
                 }
             } else if (r == 3 || ((T54C3D0Unit*)unit_08)->Dist_52B510(x_20, y_24, 0) <= range_48) {
-                SetCode_5C(6);
+                SetState_5C(6);
                 return 0;
             }
             if (r == 3)
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
             break;
         }
         break;
@@ -393,7 +393,7 @@ unsigned char C_vt629294::Update_54C3D0()
             }
         }
         b44 = 2;
-        SetCode_5C(1);
+        SetState_5C(1);
         if (target_10) {
             T54C3D0Snd* snd = ((T54C3D0Unit*)unit_08)->Get_52BDA0();
             snd->Play_10(((T54C3D0Unit*)unit_08)->owner_0c->id_9c, 0x2bc, ((T54C3D0Unit*)target_10)->id_04, ((T54C3D0Unit*)target_10)->owner_0c->id_9c,

@@ -26,7 +26,7 @@ C_vt61ECBC* C_vt61ECBC::D_447BE0(int flags)
 MATCH_FUNC(0x447C00)
 void C_vt61ECBC::M_447C00()
 {
-    g_66EA48.M_49F960((const char*)&g_652304);
+    g_66EA48.DestroyPanel_49F960((const char*)&g_652304);
 }
 
 #ifndef MATCHED_NATIVE
@@ -102,7 +102,7 @@ int C_vt61ECBC::Handle_447D10(int src, int code, int a3, int a4)
             }
         } else if (src == (int)list_814) {
             if (code == 1) {
-                edit_804->M_4B3160(buf_858[list_814->M_4BD5A0()]);
+                edit_804->SetText_4B3160(buf_858[list_814->GetSelectedValue_4BD5A0()]);
                 return 1;
             }
             if (code == 3) {

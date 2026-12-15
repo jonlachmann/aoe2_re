@@ -334,7 +334,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
 
 // 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
 MATCH_FUNC(0x47C850)
-void C_cluster_480C20::M_47C850()
+void C_cluster_480C20::RefreshAll_47C850()
 {
     Refresh_47C870(0, 0, width - 1, height - 1);
 }
@@ -370,14 +370,14 @@ void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
         S480C20Tile* tile = &rows[y][a1];
         for (int x = a1; x <= a3; tile++, x++)
         {
-            tile->f0 = (short)((y + x) * f8eb4);
-            short a = (short)((y - x) * f8eb2);
-            short b = (short)(tile->elev * f8eb6);
+            tile->f0 = (short)((y + x) * halfTileX_8eb4);
+            short a = (short)((y - x) * halfTileY_8eb2);
+            short b = (short)(tile->elev * elevScale_8eb6);
             tile->f2 = a - b;
             switch (tile->shade)
             {
             case 2: case 6: case 8: case 10: case 14: case 15: case 16:
-                tile->f2 -= f8eb6;
+                tile->f2 -= elevScale_8eb6;
                 break;
             case 3: case 4: case 5: case 7: case 9: case 11: case 12: case 13:
                 break;

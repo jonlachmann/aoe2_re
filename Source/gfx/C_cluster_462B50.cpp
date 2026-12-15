@@ -25,7 +25,7 @@ typedef int(__cdecl* Sprintf5_462BA0)(char*, char*, char*, char*, char*);
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x462B50)
-S462B50* S462B50::M_462B50()
+S462B50* S462B50::Init_462B50()
 {
     char* p = Hook_5FF0A3();
     field_00 = p;

@@ -53,8 +53,8 @@ public:
 class T4CFC10Graph {              // local view kept: this caller passes the colours int-widened (owner C_vt62C064 declares 0x5ADE20 with byte params)
 public:
     void Set_5ADE20(int a, int b, int c, int d, int e, int f, int g);
-    void M_5AE260(char* name, int id);    // 0x5AE260 marker shape
-    void M_5ADF80(char* name, int id);    // 0x5ADF80 background shape
+    void SetMarkerShapeX_5AE260(char* name, int id);    // 0x5AE260 marker shape
+    void SetBackgroundShape_5ADF80(char* name, int id);    // 0x5ADF80 background shape
 };
 struct TAchColor { int f0; int index_4; };
 struct TAchPl { char pad_00[0x98]; char* name_98; char pad_9c[0x158 - 0x9c]; TAchColor* color_158; };
@@ -118,7 +118,7 @@ public:
     C_pnl_txt* field_c94;         // +0xC94
     int field_c98;                // +0xC98
 };
-#define ACH_CW() ((TAchWorld*)g_6645c4->field_41c)
+#define ACH_CW() ((TAchWorld*)g_6645c4->world_41C)
 MATCH_FUNC(0x4CFC10)
 C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievements Screen")
 {
@@ -162,14 +162,14 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     field_c60 = 0;
     field_c88 = 0;
     field_c8c = 0;
-    C_cluster_520CE0* snd = g_6645c4->field_90;
+    C_cluster_520CE0* snd = g_6645c4->soundManager_90;
     field_c84 = snd;
     field_c98 = 0;
     g_74067C = 0;
     field_81c = 8;
     field_820 = 0xc;
     {
-        int* e = (int*)g_6645c4->Entry_41F6A0(0x1d);
+        int* e = (int*)g_6645c4->Font_41F6A0(0x1d);
         if (e) {
             int w = e[1];
             field_81c = w;
@@ -196,7 +196,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     field_c10 = 0;
     strcpy(bg, "scr10");
     SetF8_4A3410(0x320, 0x258);
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38d, 1)) {
         field_dc = 1;
         return;
@@ -259,7 +259,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         ((AchCtorSprintf)sub_5FCE14)(text, "%02ld:%02ld:%02ld", hrs, mins, secs);
     }
     M_4A4830(this, &field_82c, text, 0x276, 0x10, 0x6e, 0x19, 0xb, 0, 0, 0);
-    field_82c->M_4BB9E0(3, 2);
+    field_82c->SetAlign_4BB9E0(3, 2);
     if (!Text_4A4570(this, &field_824, 0x26d0, 0x113, 1, 0x12c, 0x23, 1, 1, 1, 1)) {
         field_dc = 1;
         return;
@@ -278,15 +278,15 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     }
     ((T4CFC10Graph*)field_c90)->Set_5ADE20(3, field_328[0], field_328[1], field_328[2],
                                          field_328[3], field_328[4], field_328[5]);
-    ((T4CFC10Graph*)field_c90)->M_5AE260("AchDecal.slp", 0xc64e);
-    ((T4CFC10Graph*)field_c90)->M_5ADF80("tml_bck.slp", 0xc64b);
-    field_c90->slot_05(0);
+    ((T4CFC10Graph*)field_c90)->SetMarkerShapeX_5AE260("AchDecal.slp", 0xc64e);
+    ((T4CFC10Graph*)field_c90)->SetBackgroundShape_5ADF80("tml_bck.slp", 0xc64b);
+    field_c90->SetActive_14(0);
     ((S4A1E50*)field_c90)->M_4A1E50(1, 0);
     if (!Text_4A4570(this, &field_c94, 0, 0x21, 0x26, 0x2d4, 0x1c1, 0x1d, 0, 0, 0)) {
         field_dc = 1;
         return;
     }
-    field_c94->slot_05(1);
+    field_c94->SetActive_14(1);
     field_c94->SetHelp_4A21B0(0xa597, -1);
     SetInt_4A38F0(1);
     if (!Button_4A3D40(this, &field_c60, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
@@ -294,8 +294,8 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         return;
     }
     SetInt_4A38F0(0);
-    field_c60->slot_05(0);
-    field_c60->slot_06(9, 4, 4, 4, 4, 0x14, 0x14, 0x14, 0x14, 0, 0, 0, 0);
+    field_c60->SetActive_14(0);
+    field_c60->SetPositioning_18(9, 4, 4, 4, 4, 0x14, 0x14, 0x14, 0x14, 0, 0, 0, 0);
     for (i = 0; i < 6; i++) {
         if (!Text_4A4570(this, &field_ab0[i], 0, i * 0x6c + 0x50, 0x217, 0x64, 0x3c, 0xb, 1, 1, 1)) {
             field_dc = 1;
@@ -303,60 +303,60 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         }
         field_ab0[i]->SetText_104(i + 0x268f, 0, 0);
         field_ab0[i]->SetHelp_4A21B0(i + 0xa4ec, -1);
-        field_ab0[i]->M_4BB9E0(0, 0);
+        field_ab0[i]->SetAlign_4BB9E0(0, 0);
         ((S4A1E50*)field_ab0[i])->M_4A1E50(1, 0);
-        field_ab0[i]->slot_05(1);
+        field_ab0[i]->SetActive_14(1);
     }
     field_c80 = 1;
-    field_c7c = g_6645c4->Hook_41F6E0(1);
+    field_c7c = g_6645c4->Sound_41F6E0(1);
     if (!CreateButton_4A3DE0(this, &field_ac8, g_662be0, 0, 0x282, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
         field_dc = 1;
         return;
     }
     field_ac8->M_5AED50(4);
-    field_ac8->SetInt_4AF350(0);
-    field_ac8->M_4AF4D0(0, field_c78, 0);
-    field_ac8->M_4AF4D0(1, field_c78, 1);
+    field_ac8->SetBevelStyle_4AF350(0);
+    field_ac8->SetShape_4AF4D0(0, field_c78, 0);
+    field_ac8->SetShape_4AF4D0(1, field_c78, 1);
     if (field_7e4 == 0) {
-        field_ac8->M_4AF720(0, 0x2699);
+        field_ac8->SetTextId_4AF720(0, 0x2699);
         field_ac8->SetHelp_4A21B0(0xa4f3, -1);
         field_7ec = 1;
     } else {
-        field_c60->slot_05(1);
+        field_c60->SetActive_14(1);
         if (g_6645c4->Get9A9_4217B0() != 1) {
             if (field_7e4 == 1) {
-                field_ac8->M_4AF720(0, 0x2699);
+                field_ac8->SetTextId_4AF720(0, 0x2699);
                 field_ac8->SetHelp_4A21B0(0xa4f3, -1);
                 field_7ec = 2;
-            } else if (g_664520 && g_664520->M_42DBB0() == 1) {
-                field_ac8->M_4AF720(0, 0x269c);
+            } else if (g_664520 && g_664520->IsLobbyLaunched_42DBB0() == 1) {
+                field_ac8->SetTextId_4AF720(0, 0x269c);
                 field_ac8->SetHelp_4A21B0(0xa4f6, -1);
                 field_7ec = 3;
             } else {
-                field_ac8->M_4AF720(0, 0x269a);
+                field_ac8->SetTextId_4AF720(0, 0x269a);
                 field_ac8->SetHelp_4A21B0(0xa4f5, -1);
                 field_7ec = 4;
             }
         } else if (g_6645c4->Get9D4_421780() == 1 && g_6645c4->IsZero928_421770() != 1) {
             if (field_7e4 == 1) {
-                field_ac8->M_4AF720(0, 0x2699);
+                field_ac8->SetTextId_4AF720(0, 0x2699);
                 field_ac8->SetHelp_4A21B0(0xa4f3, -1);
                 field_7ec = 2;
             } else {
-                field_ac8->M_4AF720(0, 0x269b);
+                field_ac8->SetTextId_4AF720(0, 0x269b);
                 field_ac8->SetHelp_4A21B0(0xa4f4, -1);
                 field_7ec = 5;
             }
         } else if (g_6645c4->Get9D4_421780() == 1 && g_6645c4->Get9D8_421790() == 1) {
-            field_ac8->M_4AF720(0, 0x269b);
+            field_ac8->SetTextId_4AF720(0, 0x269b);
             field_ac8->SetHelp_4A21B0(0xa4f4, -1);
             field_7ec = 5;
         } else if (field_7e4 == 1) {
-            field_ac8->M_4AF720(0, 0x2699);
+            field_ac8->SetTextId_4AF720(0, 0x2699);
             field_ac8->SetHelp_4A21B0(0xa4f3, -1);
             field_7ec = 2;
         } else {
-            field_ac8->M_4AF720(0, 0x269a);
+            field_ac8->SetTextId_4AF720(0, 0x269a);
             field_ac8->SetHelp_4A21B0(0xa4f5, -1);
             field_7ec = 4;
         }
@@ -367,9 +367,9 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             return;
         }
         field_acc->M_5AED50(4);
-        field_acc->SetInt_4AF350(0);
-        field_acc->M_4AF4D0(0, field_c78, 0);
-        field_acc->M_4AF4D0(1, field_c78, 1);
+        field_acc->SetBevelStyle_4AF350(0);
+        field_acc->SetShape_4AF4D0(0, field_c78, 0);
+        field_acc->SetShape_4AF4D0(1, field_c78, 1);
         field_acc->SetHelp_4A21B0(0xa4f2, -1);
     }
     for (i = 0; i < 8; i++) {
@@ -385,39 +385,39 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             field_dc = 1;
             return;
         }
-        field_bf0[i]->M_4BBA80(color, shadow);
-        field_bf0[i]->M_4BB9E0(0, 1);
+        field_bf0[i]->SetTextColors_4BBA80(color, shadow);
+        field_bf0[i]->SetAlign_4BB9E0(0, 1);
         if (!Text_4A4570(this, &field_c14[i], 0, 0x2dd, y, 0x1e, 0x14, 0x1d, 1, 1, 0)) {
             field_dc = 1;
             return;
         }
         color = 0xffffff;
         shadow = 0;
-        field_c14[i]->M_4BBA80(color, shadow);
+        field_c14[i]->SetTextColors_4BBA80(color, shadow);
     }
     if (!Text_4A4570(this, &field_c10, 0, 5, 0x55, 0x7d, 0x186, 0x1d, 0, 0, 0)) {
         field_dc = 1;
         return;
     }
-    field_c10->slot_05(1);
+    field_c10->SetActive_14(1);
     field_c10->SetHelp_4A21B0(0xa596, -1);
     if (!Text_4A4570(this, &field_c5c, 0x26d1, 0x19, 0x37, 0x82, 0x37, 0x1d, 1, 0, 0)) {
         field_dc = 1;
         return;
     }
-    field_c5c->M_4BB9E0(3, 1);
+    field_c5c->SetAlign_4BB9E0(3, 1);
     if (!Text_4A4570(this, &field_c34, 0x26d9, 0x2d5, 0x38, 0x50, 0x19, 0x1d, 1, 0, 0)) {
         field_dc = 1;
         return;
     }
-    field_c34->M_4BB9E0(3, 1);
+    field_c34->SetAlign_4BB9E0(3, 1);
     for (i = 0; i < 8; i++) {
         if (!Text_4A4570(this, &field_c38[i], 0, i * 0x5f + 0x8c, 0x3a, 0x64, 0x32, 0x1d, 0, 0, 1)) {
             field_dc = 1;
             return;
         }
         field_c38[i]->SetText_104(i + 0x269e, 0, 0);
-        field_c38[i]->M_4BB9E0(3, 1);
+        field_c38[i]->SetAlign_4BB9E0(3, 1);
     }
     for (i = 0; i < 8; i++) {
         if (i + 1 < ACH_CW()->count_48)
@@ -431,8 +431,8 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
                 field_dc = 1;
                 return;
             }
-            field_ad0[i][j]->M_4BBA80(color, shadow);
-            field_ad0[i][j]->M_4BB9E0(3, 0);
+            field_ad0[i][j]->SetTextColors_4BBA80(color, shadow);
+            field_ad0[i][j]->SetAlign_4BB9E0(3, 0);
             field_ad0[i][j]->M_4BBA40(0);
         }
     }
@@ -441,7 +441,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             field_dc = 1;
             return;
         }
-        field_bd0[i]->slot_05(1);
+        field_bd0[i]->SetActive_14(1);
         field_bd0[i]->SetHelp_4A21B0(-1, -1);
     }
     ((S4A1E50*)field_ac8)->M_4A1E50(1, 0);
@@ -528,7 +528,7 @@ C_scr_ach_4D0AF0::~C_scr_ach_4D0AF0()
     int j;
 
     StopMusic_4D3A70();
-    g_66EA48.M_49F960("YesNoDialog");
+    g_66EA48.DestroyPanel_49F960("YesNoDialog");
     if (field_c64)
     {
         delete field_c64;
@@ -602,8 +602,8 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
 struct AchBest { unsigned max; unsigned v[8]; };
 
-#define ACH_WORLD() ((C_TribeWorld*)g_6645c4->field_41c)
-#define ACH_PLAYER(i) ((C_vt62B5A0*)g_6645c4->field_41c->players_4c[i])
+#define ACH_WORLD() ((C_TribeWorld*)g_6645c4->world_41C)
+#define ACH_PLAYER(i) ((C_vt62B5A0*)g_6645c4->world_41C->players_4c[i])
 #define ACH_SCORE(pl) ((C_cluster_5C30C0*)(pl)->obj_84)
 
 // Largest positive value wins column c.
@@ -679,7 +679,7 @@ struct AchBest { unsigned max; unsigned v[8]; };
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4D0D60)
-void C_scr_ach::M_4D0D60(int page)
+void C_scr_ach::ShowPage_4D0D60(int page)
 {
     char numbuf[64];
     AchBest best[8];
@@ -704,14 +704,14 @@ void C_scr_ach::M_4D0D60(int page)
     pctbuf[0] = 0;
     line[0] = 0;
     g_6645c4->Hook_421E60();
-    n = g_6645c4->field_41c->player_count_48;
-    field_7e8 = page;
-    field_c90->slot_05(0);
-    field_828->slot_05(1);
-    field_c5c->slot_05(1);
-    field_c10->slot_05(1);
-    field_c94->slot_05(0);
-    field_82c->slot_05(1);
+    n = g_6645c4->world_41C->player_count_48;
+    page_7e8 = page;
+    field_c90->SetActive_14(0);
+    title_828->SetActive_14(1);
+    field_c5c->SetActive_14(1);
+    field_c10->SetActive_14(1);
+    field_c94->SetActive_14(0);
+    field_82c->SetActive_14(1);
     for (i = 0; i < 8; i++)
     {
         rows_a30[i].score = 0;
@@ -735,148 +735,148 @@ void C_scr_ach::M_4D0D60(int page)
         {
             teambuf[0] = 0;
             sub_6087FE(p - 1, teambuf, 10);
-            field_c14[i - 1]->slot_63(teambuf, 0);
+            teams_c14[i - 1]->SetTextLines_FC(teambuf, 0);
         }
         else
-            field_c14[i - 1]->slot_63("", 0);
+            teams_c14[i - 1]->SetTextLines_FC("", 0);
         rows_a30[i - 1].leader = ACH_WORLD()->TeamLeader_5CF750(i);
     }
     switch (page)
     {
     case 1:
-        field_7f0 = 5;
-        field_828->SetTextId_F8(0x26d2);
+        columns_7f0 = 5;
+        title_828->SetTextId_F8(0x26d2);
         for (i = 0; i < 8; i++)
         {
-            field_bd0[i]->SetHelp_4A21B0(-1, -1);
+            col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
             if (i < 5)
-                field_bd0[i]->SetHelp_4A21B0(i + 0xa53c, -1);
+                col_headers_bd0[i]->SetHelp_4A21B0(i + 0xa53c, -1);
         }
         for (i = 0; i < 8; i++)
-            field_c38[i]->SetText_104(i + 0x269e, 0, 0);
+            col_labels_c38[i]->SetText_104(i + 0x269e, 0, 0);
         for (i = 1; i < n; i++)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Sum_5D1ED0(0);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][0]->slot_63(numbuf, 0);
+            table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Sum_5D1ED0(1);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][1]->slot_63(numbuf, 0);
+            table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Sum_5D1ED0(3);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][2]->slot_63(numbuf, 0);
+            table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Sum_5D1ED0(5);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][3]->slot_63(numbuf, 0);
+            table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Get_4A2060();
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][4]->slot_63(numbuf, 0);
+            table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
         }
         ACH_MARK()
         break;
     case 2:
-        field_7f0 = 6;
-        field_828->SetTextId_F8(0x26d3);
+        columns_7f0 = 6;
+        title_828->SetTextId_F8(0x26d3);
         for (i = 0; i < 8; i++)
         {
-            field_bd0[i]->SetHelp_4A21B0(-1, -1);
+            col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
             if (i < 6)
-                field_bd0[i]->SetHelp_4A21B0(i + 0xa546, -1);
+                col_headers_bd0[i]->SetHelp_4A21B0(i + 0xa546, -1);
         }
         for (i = 0; i < 8; i++)
-            field_c38[i]->SetText_104(i + 0x26a8, 0, 0);
+            col_labels_c38[i]->SetText_104(i + 0x26a8, 0, 0);
         for (i = 1; i < n; i++)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Best_5D1F20(0);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][0]->slot_63(numbuf, 0);
+            table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(0, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x58);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][1]->slot_63(numbuf, 0);
+            table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(1, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(1);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][2]->slot_63(numbuf, 0);
+            table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(2, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x59);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][3]->slot_63(numbuf, 0);
+            table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(3, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0xa);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][4]->slot_63(numbuf, 0);
+            table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(3);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][5]->slot_63(numbuf, 0);
+            table_ad0[i - 1][5]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(5, v, i)
         }
         ACH_MARK()
         break;
     case 3:
-        field_7f0 = 6;
-        field_828->SetTextId_F8(0x26d4);
+        columns_7f0 = 6;
+        title_828->SetTextId_F8(0x26d4);
         for (i = 0; i < 8; i++)
         {
-            field_bd0[i]->SetHelp_4A21B0(-1, -1);
+            col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
             if (i < 6)
-                field_bd0[i]->SetHelp_4A21B0(i + 0xa550, -1);
+                col_headers_bd0[i]->SetHelp_4A21B0(i + 0xa550, -1);
             if (i == 6)
-                field_bd0[6]->SetHelp_4A21B0(0xa556, -1);
+                col_headers_bd0[6]->SetHelp_4A21B0(0xa556, -1);
         }
         for (i = 0; i < 8; i++)
-            field_c38[i]->SetText_104(i + 0x26b2, 0, 0);
+            col_labels_c38[i]->SetText_104(i + 0x26b2, 0, 0);
         for (i = 1; i < n; i++)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Best_5D1F20(0x54);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][0]->slot_63(numbuf, 0);
+            table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(0, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x55);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][1]->slot_63(numbuf, 0);
+            table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(1, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x56);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][2]->slot_63(numbuf, 0);
+            table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(2, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x57);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][3]->slot_63(numbuf, 0);
+            table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(3, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x1c);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][4]->slot_63(numbuf, 0);
+            table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x5b);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][5]->slot_63(numbuf, 0);
+            table_ad0[i - 1][5]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(5, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x20);
             sub_6087FE(v, pctbuf, 10);
             ACH_MAX(6, v, i)
             line[0] = 0;
             ((AchSprintf4)sub_5FCE14)(line, "%s/%s", numbuf, pctbuf);
-            field_ad0[i - 1][5]->slot_63(line, 0);
+            table_ad0[i - 1][5]->SetTextLines_FC(line, 0);
         }
         ACH_MARK()
         break;
     case 4:
-        field_7f0 = 6;
-        field_828->SetTextId_F8(0x26d5);
+        columns_7f0 = 6;
+        title_828->SetTextId_F8(0x26d5);
         for (i = 0; i < 8; i++)
         {
-            field_bd0[i]->SetHelp_4A21B0(-1, -1);
+            col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
             if (i < 6)
-                field_bd0[i]->SetHelp_4A21B0(i + 0xa55a, -1);
+                col_headers_bd0[i]->SetHelp_4A21B0(i + 0xa55a, -1);
         }
         for (i = 0; i < 8; i++)
-            field_c38[i]->SetText_104(i + 0x26bc, 0, 0);
+            col_labels_c38[i]->SetText_104(i + 0x26bc, 0, 0);
         for (i = 1; i < n; i++)
         {
             t0 = 0;
@@ -898,37 +898,37 @@ void C_scr_ach::M_4D0D60(int page)
             if (t0 > 0)
             {
                 ACH_TIME(t0)
-                field_ad0[i - 1][0]->slot_63(timebuf, 0);
+                table_ad0[i - 1][0]->SetTextLines_FC(timebuf, 0);
                 ACH_MIN(0, t0, i)
             }
             else
-                field_ad0[i - 1][0]->slot_63(" ", 0);
+                table_ad0[i - 1][0]->SetTextLines_FC(" ", 0);
             if (t1 > 0)
             {
                 ACH_TIME(t1)
-                field_ad0[i - 1][1]->slot_63(timebuf, 0);
+                table_ad0[i - 1][1]->SetTextLines_FC(timebuf, 0);
                 ACH_MIN(1, t1, i)
             }
             else
-                field_ad0[i - 1][1]->slot_63(" ", 0);
+                table_ad0[i - 1][1]->SetTextLines_FC(" ", 0);
             if (t2 > 0)
             {
                 ACH_TIME(t2)
-                field_ad0[i - 1][2]->slot_63(timebuf, 0);
+                table_ad0[i - 1][2]->SetTextLines_FC(timebuf, 0);
                 ACH_MIN(2, t2, i)
             }
             else
-                field_ad0[i - 1][2]->slot_63(" ", 0);
+                table_ad0[i - 1][2]->SetTextLines_FC(" ", 0);
             v = ACH_SCORE(pl)->Best_5D1F20(7);
             sub_6087FE(v, numbuf, 10);
             ((AchSprintf3)sub_5FCE14)(pctbuf, "%s%%", numbuf);
-            field_ad0[i - 1][3]->slot_63(pctbuf, 0);
+            table_ad0[i - 1][3]->SetTextLines_FC(pctbuf, 0);
             if (ACH_SCORE(pl)->Last_5D1F00(8) > 0)
                 cells_830[i - 1][3].hi = 1;
             ACH_MAX(3, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x11);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][4]->slot_63(numbuf, 0);
+            table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             {
                 unsigned r = ((C_cluster_5942E0*)pl->obj_16c0)->Count_595A20();
@@ -940,39 +940,39 @@ void C_scr_ach::M_4D0D60(int page)
                 sub_6087FE(pct, numbuf, 10);
             }
             ((AchSprintf3)sub_5FCE14)(pctbuf, "%s%%", numbuf);
-            field_ad0[i - 1][5]->slot_63(pctbuf, 0);
+            table_ad0[i - 1][5]->SetTextLines_FC(pctbuf, 0);
         }
         ACH_MARK()
         break;
     case 5:
-        field_7f0 = 6;
-        field_828->SetTextId_F8(0x26d6);
+        columns_7f0 = 6;
+        title_828->SetTextId_F8(0x26d6);
         for (i = 0; i < 8; i++)
         {
-            field_bd0[i]->SetHelp_4A21B0(-1, -1);
+            col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
             if (i < 6)
-                field_bd0[i]->SetHelp_4A21B0(i + 0xa564, -1);
+                col_headers_bd0[i]->SetHelp_4A21B0(i + 0xa564, -1);
         }
         for (i = 0; i < 8; i++)
-            field_c38[i]->SetText_104(i + 0x26c6, 0, 0);
+            col_labels_c38[i]->SetText_104(i + 0x26c6, 0, 0);
         for (i = 1; i < n; i++)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Best_5D1F20(0x53);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][0]->slot_63(numbuf, 0);
+            table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(0, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x51);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][1]->slot_63(numbuf, 0);
+            table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(1, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0xd);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][2]->slot_63(numbuf, 0);
+            table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(2, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x1b);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][3]->slot_63(numbuf, 0);
+            table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             if (best[3].max <= v && v > 0)
             {
                 best[3].max = v;
@@ -989,71 +989,71 @@ void C_scr_ach::M_4D0D60(int page)
             }
             v = ACH_SCORE(pl)->Best_5D1F20(5);
             sub_6087FE(v, numbuf, 10);
-            field_ad0[i - 1][4]->slot_63(numbuf, 0);
+            table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             if (ACH_SCORE(pl)->Best_5D1F20(0x16) > 0)
-                field_ad0[i - 1][5]->SetTextId_F8(0xfa3);
+                table_ad0[i - 1][5]->SetTextId_F8(0xfa3);
             else
-                field_ad0[i - 1][5]->slot_63("", 0);
+                table_ad0[i - 1][5]->SetTextLines_FC("", 0);
         }
         ACH_MARK()
         break;
     case 6:
-        field_7f0 = 0;
+        columns_7f0 = 0;
         for (i = 0; i < 8; i++)
-            field_bd0[i]->SetHelp_4A21B0(-1, -1);
-        field_c90->slot_05(1);
-        field_828->slot_05(0);
-        field_c10->slot_05(0);
-        field_c94->slot_05(1);
+            col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
+        field_c90->SetActive_14(1);
+        title_828->SetActive_14(0);
+        field_c10->SetActive_14(0);
+        field_c94->SetActive_14(1);
         break;
     case 7:
-        if (field_7e4)
+        if (end_mode_7e4)
         {
             StopMusic_4D3A70();
-            g_6645c4->M_5B5360();
-            g_66EA48.M_49F960("Achievements Screen");
+            g_6645c4->GameOver_5B5360();
+            g_66EA48.DestroyPanel_49F960("Achievements Screen");
             return;
         }
         if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.M_49F770("Blank Screen", 0);
+        g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
         g_6645c4->M_421F20();
-        g_66EA48.M_49F770("Game Screen", 0);
-        g_66EA48.M_49F960("Achievements Screen");
+        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+        g_66EA48.DestroyPanel_49F960("Achievements Screen");
         return;
     }
-    field_c34->slot_05(0);
-    field_c5c->slot_05(0);
+    field_c34->SetActive_14(0);
+    field_c5c->SetActive_14(0);
     for (i = 0; i < 8; i++)
     {
-        field_bf0[i]->slot_05(0);
-        field_c14[i]->slot_05(0);
+        names_bf0[i]->SetActive_14(0);
+        teams_c14[i]->SetActive_14(0);
         for (j = 0; j < 8; j++)
         {
-            field_ad0[i][j]->slot_05(0);
-            field_c38[j]->slot_05(0);
+            table_ad0[i][j]->SetActive_14(0);
+            col_labels_c38[j]->SetActive_14(0);
         }
     }
     if (page != 6)
     {
-        field_c34->slot_05(1);
-        field_c5c->slot_05(1);
+        field_c34->SetActive_14(1);
+        field_c5c->SetActive_14(1);
     }
     for (i = 1; i < n; i++)
     {
         if (page != 6)
         {
-            field_c14[i - 1]->slot_05(1);
-            field_bf0[i - 1]->slot_05(1);
-            for (j = 0; j < 8 && j < field_7f0; j++)
+            teams_c14[i - 1]->SetActive_14(1);
+            names_bf0[i - 1]->SetActive_14(1);
+            for (j = 0; j < 8 && j < columns_7f0; j++)
             {
-                field_ad0[i - 1][j]->slot_05(1);
-                field_c38[j]->slot_05(1);
+                table_ad0[i - 1][j]->SetActive_14(1);
+                col_labels_c38[j]->SetActive_14(1);
             }
         }
     }
-    ((C_vt621F6C*)this)->slot_08(2);
+    ((C_vt621F6C*)this)->SetRedraw_20(2);
 }
 #pragma function(memset)
 
@@ -1064,8 +1064,8 @@ void C_scr_ach::M_4D0D60(int page)
 struct TAchDrawColor { int f0; int index_4; };
 struct TAchDrawPl { char pad_00[0xa2]; char b_a2; char pad_a3[0x158 - 0xa3]; TAchDrawColor* color_158; };
 class TAchDrawTxt { public: char* M_4BD490(); };
-#define ACH_DPL(i) ((TAchDrawPl*)g_6645c4->field_41c->players_4c[i])
-#define ACH_AREA() (((C_vt621F6C*)this)->field_20)
+#define ACH_DPL(i) ((TAchDrawPl*)g_6645c4->world_41C->players_4c[i])
+#define ACH_AREA() (((C_vt621F6C*)this)->render_area_20)
 // The j == 6 marker indexes [j - 1]/[j]: VC6 folds j to 6 there, after
 // strength reduction gave strlen's [5] its own pointer (two IVs, as orig).
 MATCH_FUNC(0x4D2900)
@@ -1085,10 +1085,10 @@ void C_scr_ach::Draw_4D2900()
 
     Draw_4B9B90();
     ((C_vt621F6C*)this)->slot_10(0);
-    n = g_6645c4->field_41c->player_count_48;
+    n = g_6645c4->world_41C->player_count_48;
     if (ACH_AREA()->Lock_45FD90("scr_ach::draw", 1))
     {
-        if (field_c70)
+        if (tab_shape_c70)
         {
             for (i = 0; i < 6; i++)
             {
@@ -1104,17 +1104,17 @@ void C_scr_ach::Draw_4D2900()
                 frame = i;
                 switch (i)
                 {
-                case 0: if (field_7e8 != 1) frame = 1; break;
-                case 1: frame = (field_7e8 != 2) + 2; break;
-                case 2: frame = (field_7e8 != 3) + 4; break;
-                case 3: frame = (field_7e8 != 4) + 6; break;
-                case 4: frame = (field_7e8 != 5) + 8; break;
-                case 5: frame = (field_7e8 != 6) + 10; break;
+                case 0: if (page_7e8 != 1) frame = 1; break;
+                case 1: frame = (page_7e8 != 2) + 2; break;
+                case 2: frame = (page_7e8 != 3) + 4; break;
+                case 3: frame = (page_7e8 != 4) + 6; break;
+                case 4: frame = (page_7e8 != 5) + 8; break;
+                case 5: frame = (page_7e8 != 6) + 10; break;
                 }
-                field_c70->Draw_51EFF0(ACH_AREA(), x, y, frame, 0);
+                tab_shape_c70->Draw_51EFF0(ACH_AREA(), x, y, frame, 0);
             }
         }
-        if (field_c68 && field_7e8 != 6)
+        if (color_shape_c68 && page_7e8 != 6)
         {
             for (i = 1; i < n; i++)
             {
@@ -1122,25 +1122,25 @@ void C_scr_ach::Draw_4D2900()
                 pl = ACH_DPL(i);
                 if (pl && pl->color_158)
                 {
-                    field_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_158->index_4, 0);
-                    int team = ((C_vt62C9CC*)g_6645c4->field_41c)->Get_5CF980(i);
+                    color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_158->index_4, 0);
+                    int team = ((C_vt62C9CC*)g_6645c4->world_41C)->Get_5CF980(i);
                     if (team > 1 && team <= 5)
-                        field_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
+                        team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
                     else
-                        field_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, 4, 0);
+                        team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, 4, 0);
                 }
             }
         }
-        if (field_c64 && n > 1)
+        if (marker_shape_c64 && n > 1)
         {
             for (i = 1; i < n; i++)
             {
                 pl = ACH_DPL(i);
                 mark = 0;
                 lead = 0;
-                if (pl && field_7e8 != 6)
+                if (pl && page_7e8 != 6)
                 {
-                    if (field_7e4 && pl->b_a2 == 1)
+                    if (end_mode_7e4 && pl->b_a2 == 1)
                         mark = 1;
                     if (rows_a30[i - 1].leader == 1)
                         lead = 1;
@@ -1148,36 +1148,36 @@ void C_scr_ach::Draw_4D2900()
                     {
                         if (lead == mark)
                         {
-                            field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620(), 5, 0);
-                            field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620() + 0x11, 4, 0);
+                            marker_shape_c64->Draw_51EFF0(ACH_AREA(), 8, names_bf0[i - 1]->GetY_49F620(), 5, 0);
+                            marker_shape_c64->Draw_51EFF0(ACH_AREA(), 8, names_bf0[i - 1]->GetY_49F620() + 0x11, 4, 0);
                         }
                         else
-                            field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620(), 5, 0);
+                            marker_shape_c64->Draw_51EFF0(ACH_AREA(), 8, names_bf0[i - 1]->GetY_49F620(), 5, 0);
                     }
                     else if (lead == 1)
-                        field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620(), 4, 0);
+                        marker_shape_c64->Draw_51EFF0(ACH_AREA(), 8, names_bf0[i - 1]->GetY_49F620(), 4, 0);
                 }
                 for (j = 0; j < 8; j++)
                 {
                     if (cells_830[i - 1][j].hi == 1)
                     {
-                        if (field_7e8 == 3 && j == 6)
+                        if (page_7e8 == 3 && j == 6)
                         {
                             off = 0;
-                            len = (int)strlen(((TAchDrawTxt*)field_ad0[i - 1][5])->M_4BD490()) / 2;
+                            len = (int)strlen(((TAchDrawTxt*)table_ad0[i - 1][5])->M_4BD490()) / 2;
                             if (len > 0)
-                                off = field_81c * len + 0x34;
-                            field_c64->Draw_51EFF0(ACH_AREA(), field_ad0[i - 1][j - 1]->M_47DA00() + off + 0xf,
-                                                   field_ad0[i - 1][j]->M_49F620(), 6, 0);
+                                off = cell_char_w_81c * len + 0x34;
+                            marker_shape_c64->Draw_51EFF0(ACH_AREA(), table_ad0[i - 1][j - 1]->GetX_47DA00() + off + 0xf,
+                                                   table_ad0[i - 1][j]->GetY_49F620(), 6, 0);
                         }
                         else
                         {
                             off = 0;
-                            len = (field_820 - (int)strlen(((TAchDrawTxt*)field_ad0[i - 1][j])->M_4BD490())) / 2;
+                            len = (cell_chars_820 - (int)strlen(((TAchDrawTxt*)table_ad0[i - 1][j])->M_4BD490())) / 2;
                             if (len > 0)
-                                off = field_81c * len;
-                            field_c64->Draw_51EFF0(ACH_AREA(), field_ad0[i - 1][j]->M_47DA00() + off - 0xf,
-                                                   field_ad0[i - 1][j]->M_49F620(), 6, 0);
+                                off = cell_char_w_81c * len;
+                            marker_shape_c64->Draw_51EFF0(ACH_AREA(), table_ad0[i - 1][j]->GetX_47DA00() + off - 0xf,
+                                                   table_ad0[i - 1][j]->GetY_49F620(), 6, 0);
                         }
                     }
                 }
@@ -1191,8 +1191,8 @@ void C_scr_ach::Draw_4D2900()
 class T4D2DB0Snd {
 public:
     void M_520A80(int a1);
-    void M_520BA0();
-    int M_520C40();
+    void Stop_520BA0();
+    int IsPlaying_520C40();
 };
 
 // 0x4D2DB0 — slot +0x48 input dispatcher: on a click, find the page tab under
@@ -1200,74 +1200,74 @@ public:
 // Plain else-if arms, each with its own sound block: VC6 rebuilds the
 // original's push N / shared-call cross-jumps and the late `push ebp`.
 MATCH_FUNC(0x4D2DB0)
-int C_scr_ach::M_4D2DB0(char a1, int a2, int a3, int a4, int a5)
+int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
 {
     if (a1 == 1)
     {
         int i;
         for (i = 0; i < 8; i++)
         {
-            if (field_bd0[i]->slot_51(a2, a3))
+            if (col_headers_bd0[i]->Contains_CC(a2, a3))
                 break;
         }
-        if (field_ab0[0]->slot_51(a2, a3))
+        if (tabs_ab0[0]->Contains_CC(a2, a3))
         {
-            M_4D0D60(1);
-        if (field_C7C)
+            ShowPage_4D0D60(1);
+        if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
+                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
+            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
         }
         }
-        else if (field_ab0[1]->slot_51(a2, a3))
+        else if (tabs_ab0[1]->Contains_CC(a2, a3))
         {
-            M_4D0D60(2);
-        if (field_C7C)
+            ShowPage_4D0D60(2);
+        if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
+                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
+            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
         }
         }
-        else if (field_ab0[2]->slot_51(a2, a3))
+        else if (tabs_ab0[2]->Contains_CC(a2, a3))
         {
-            M_4D0D60(3);
-        if (field_C7C)
+            ShowPage_4D0D60(3);
+        if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
+                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
+            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
         }
         }
-        else if (field_ab0[3]->slot_51(a2, a3))
+        else if (tabs_ab0[3]->Contains_CC(a2, a3))
         {
-            M_4D0D60(4);
-        if (field_C7C)
+            ShowPage_4D0D60(4);
+        if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
+                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
+            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
         }
         }
-        else if (field_ab0[4]->slot_51(a2, a3))
+        else if (tabs_ab0[4]->Contains_CC(a2, a3))
         {
-            M_4D0D60(5);
-        if (field_C7C)
+            ShowPage_4D0D60(5);
+        if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
+                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
+            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
         }
         }
-        else if (field_ab0[5]->slot_51(a2, a3))
+        else if (tabs_ab0[5]->Contains_CC(a2, a3))
         {
-            M_4D0D60(6);
-        if (field_C7C)
+            ShowPage_4D0D60(6);
+        if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
+                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
+            ((T4D2DB0Snd*)sound_C7C)->M_520A80(1);
         }
         }
     }
@@ -1275,27 +1275,27 @@ int C_scr_ach::M_4D2DB0(char a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x4D2EF0)
-int C_scr_ach::M_4D2EF0(void* who, int code, int a3, int a4)
+int C_scr_ach::Notify_4D2EF0(void* who, int code, int a3, int a4)
 {
     if (code == 1)
     {
-        if (who == field_c60)
+        if (who == back_btn_c60)
         {
             StopMusic_4D3A70();
             g_6645c4->M_41F5F0();
             return 1;
         }
-        if (who == field_ab0[6])
+        if (who == tabs_ab0[6])
         {
-            switch (field_7ec)
+            switch (exit_kind_7ec)
             {
             case 1:
                 if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
                     g_6645c4->Hook_41F730(0, 0);
             case 2:
-                g_66EA48.M_49F770("Blank Screen", 0);
+                g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
                 g_6645c4->M_421F20();
-                g_66EA48.M_49F770("Game Screen", 0);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
                 break;
             case 3:
                 StopMusic_4D3A70();
@@ -1304,22 +1304,22 @@ int C_scr_ach::M_4D2EF0(void* who, int code, int a3, int a4)
             case 4:
             case 5:
                 StopMusic_4D3A70();
-                g_6645c4->M_5B5360();
+                g_6645c4->GameOver_5B5360();
                 break;
             }
-            g_66EA48.M_49F960("Achievements Screen");
+            g_66EA48.DestroyPanel_49F960("Achievements Screen");
             return 1;
         }
         if (who == field_acc)
         {
-            C_scr_game* game = (C_scr_game*)g_66EA48.M_49F630("Game Screen");
-            if (game && game->M_4E85F0())
+            C_scr_game* game = (C_scr_game*)g_66EA48.FindPanel_49F630("Game Screen");
+            if (game && game->HelpActive_4E85F0())
             {
-                g_6645c4->slot03_41BC00(5);
-                g_664520->M_428460(0x17cb);
+                g_6645c4->SetGameMode_00C(5);
+                g_664520->PostNotify_428460(0x17cb);
                 return 1;
             }
-            g_6645c4->M_5B55A0();
+            g_6645c4->Restart_5B55A0();
             return 1;
         }
     }
@@ -1327,11 +1327,11 @@ int C_scr_ach::M_4D2EF0(void* who, int code, int a3, int a4)
 }
 
 MATCH_FUNC(0x4D3070)
-int C_scr_ach::M_4D3070()
+int C_scr_ach::Idle_4D3070()
 {
     if (!g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
-    if (!field_c98 && field_78 && field_7e4)
+    if (!music_started_c98 && have_focus_78 && end_mode_7e4)
         PlayMusic_4D3970();
     return Sub_4A1160();
 }
@@ -1361,35 +1361,35 @@ int C_scr_ach::M_4D30C0(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4D30E0)
 void C_scr_ach::SelectPage_4D30E0(int page)
 {
-    field_ab0[0]->M_4BBA80(0xffffff, 0);
-    field_ab0[1]->M_4BBA80(0xffffff, 0);
-    field_ab0[2]->M_4BBA80(0xffffff, 0);
-    field_ab0[3]->M_4BBA80(0xffffff, 0);
-    field_ab0[4]->M_4BBA80(0xffffff, 0);
-    field_ab0[5]->M_4BBA80(0xffffff, 0);
-    field_ab0[6]->M_4BBA80(0xffffff, 0);
+    tabs_ab0[0]->SetTextColors_4BBA80(0xffffff, 0);
+    tabs_ab0[1]->SetTextColors_4BBA80(0xffffff, 0);
+    tabs_ab0[2]->SetTextColors_4BBA80(0xffffff, 0);
+    tabs_ab0[3]->SetTextColors_4BBA80(0xffffff, 0);
+    tabs_ab0[4]->SetTextColors_4BBA80(0xffffff, 0);
+    tabs_ab0[5]->SetTextColors_4BBA80(0xffffff, 0);
+    tabs_ab0[6]->SetTextColors_4BBA80(0xffffff, 0);
     switch (page)
     {
     case 1:
-        field_ab0[0]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[0]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 2:
-        field_ab0[1]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[1]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 3:
-        field_ab0[2]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[2]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 4:
-        field_ab0[3]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[3]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 5:
-        field_ab0[4]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[4]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 6:
-        field_ab0[5]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[5]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 7:
-        field_ab0[6]->M_4BBA80(0x94edfc, 0);
+        tabs_ab0[6]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     }
     ((T4D30E0Vt*)this)->slot_08(1);
@@ -1410,141 +1410,141 @@ int C_scr_ach::Mouse_4D3270(int x, int y, int a3, int a4)
     char t2[256];
     int i;
 
-    if (field_ab0[0]->slot_51(x, y))
+    if (tabs_ab0[0]->Contains_CC(x, y))
     {
-        if (field_7f8 != field_ab0[0])
+        if (hover_tab_7f8 != tabs_ab0[0])
         {
             SelectPage_4D30E0(1);
-            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[0]), 0, 0);
-            field_7f4 = 1;
-            field_7f8 = field_ab0[0];
+            ACH_STATUS()->SetText_104(ACH_HELP(tabs_ab0[0]), 0, 0);
+            tab_hover_7f4 = 1;
+            hover_tab_7f8 = tabs_ab0[0];
         }
     }
-    else if (field_ab0[1]->slot_51(x, y))
+    else if (tabs_ab0[1]->Contains_CC(x, y))
     {
-        if (field_7f8 != field_ab0[1])
+        if (hover_tab_7f8 != tabs_ab0[1])
         {
             SelectPage_4D30E0(2);
-            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[1]), 0, 0);
-            field_7f8 = field_ab0[1];
-            field_7f4 = 1;
+            ACH_STATUS()->SetText_104(ACH_HELP(tabs_ab0[1]), 0, 0);
+            hover_tab_7f8 = tabs_ab0[1];
+            tab_hover_7f4 = 1;
         }
     }
-    else if (field_ab0[2]->slot_51(x, y))
+    else if (tabs_ab0[2]->Contains_CC(x, y))
     {
-        if (field_7f8 != field_ab0[2])
+        if (hover_tab_7f8 != tabs_ab0[2])
         {
             SelectPage_4D30E0(3);
-            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[2]), 0, 0);
-            field_7f4 = 1;
-            field_7f8 = field_ab0[2];
+            ACH_STATUS()->SetText_104(ACH_HELP(tabs_ab0[2]), 0, 0);
+            tab_hover_7f4 = 1;
+            hover_tab_7f8 = tabs_ab0[2];
         }
     }
-    else if (field_ab0[3]->slot_51(x, y))
+    else if (tabs_ab0[3]->Contains_CC(x, y))
     {
-        if (field_7f8 != field_ab0[3])
+        if (hover_tab_7f8 != tabs_ab0[3])
         {
             SelectPage_4D30E0(4);
-            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[3]), 0, 0);
-            field_7f8 = field_ab0[3];
-            field_7f4 = 1;
+            ACH_STATUS()->SetText_104(ACH_HELP(tabs_ab0[3]), 0, 0);
+            hover_tab_7f8 = tabs_ab0[3];
+            tab_hover_7f4 = 1;
         }
     }
-    else if (field_ab0[4]->slot_51(x, y))
+    else if (tabs_ab0[4]->Contains_CC(x, y))
     {
-        if (field_7f8 != field_ab0[4])
+        if (hover_tab_7f8 != tabs_ab0[4])
         {
             SelectPage_4D30E0(5);
-            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[4]), 0, 0);
-            field_7f4 = 1;
-            field_7f8 = field_ab0[4];
+            ACH_STATUS()->SetText_104(ACH_HELP(tabs_ab0[4]), 0, 0);
+            tab_hover_7f4 = 1;
+            hover_tab_7f8 = tabs_ab0[4];
         }
     }
-    else if (field_ab0[5]->slot_51(x, y))
+    else if (tabs_ab0[5]->Contains_CC(x, y))
     {
-        if (field_7f8 != field_ab0[5])
+        if (hover_tab_7f8 != tabs_ab0[5])
         {
             SelectPage_4D30E0(6);
-            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[5]), 0, 0);
-            field_7f8 = field_ab0[5];
-            field_7f4 = 1;
+            ACH_STATUS()->SetText_104(ACH_HELP(tabs_ab0[5]), 0, 0);
+            hover_tab_7f8 = tabs_ab0[5];
+            tab_hover_7f4 = 1;
         }
     }
     else
     {
-        if (field_7f4 == 1)
+        if (tab_hover_7f4 == 1)
         {
             SelectPage_4D30E0(0);
-            ACH_STATUS()->slot_66(" ", 0, 0);
-            field_7f8 = 0;
-            field_7f4 = 1;
+            ACH_STATUS()->SetMarkupText_108(" ", 0, 0);
+            hover_tab_7f8 = 0;
+            tab_hover_7f4 = 1;
         }
-        ACH_STATUS()->slot_66(" ", 0, 0);
+        ACH_STATUS()->SetMarkupText_108(" ", 0, 0);
         for (i = 0; i < 8; i++)
         {
-            if (field_bd0[i]->slot_51(x, y))
+            if (col_headers_bd0[i]->Contains_CC(x, y))
             {
                 buf[0] = 0;
-                switch (field_7e8)
+                switch (page_7e8)
                 {
                 case 1:
                     if (i < 5)
-                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 case 2:
                     if (i < 6)
-                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 case 3:
                     if (i < 6)
                     {
-                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                         if (i == 5)
                         {
                             t1[0] = 0;
                             t2[0] = 0;
-                            g_6645c4->slot09_41C920(ACH_HELP(field_bd0[5]), t1, 0xff);
-                            g_6645c4->slot09_41C920(ACH_HELP(field_bd0[6]), t2, 0xff);
+                            g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[5]), t1, 0xff);
+                            g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[6]), t2, 0xff);
                             sub_5FCE14(buf, "%s / %s", t1, t2);
                         }
                     }
                     break;
                 case 4:
                     if (i < 6)
-                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 case 5:
                     if (i < 6)
-                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 }
-                ACH_STATUS()->slot_66(buf, 0, 0);
+                ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
                 break;
             }
         }
-        if (field_c10->slot_51(x, y))
+        if (field_c10->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->slot09_41C920(ACH_HELP(field_c10), buf, 0xff);
-            ACH_STATUS()->slot_66(buf, 0, 0);
+            g_6645c4->GetString_41C920(ACH_HELP(field_c10), buf, 0xff);
+            ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
-        else if (field_c94->slot_51(x, y))
+        else if (field_c94->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->slot09_41C920(ACH_HELP(field_c94), buf, 0xff);
-            ACH_STATUS()->slot_66(buf, 0, 0);
+            g_6645c4->GetString_41C920(ACH_HELP(field_c94), buf, 0xff);
+            ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
-        else if (field_ab0[6]->slot_51(x, y))
+        else if (tabs_ab0[6]->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->slot09_41C920(ACH_HELP(field_ab0[6]), buf, 0xff);
-            ACH_STATUS()->slot_66(buf, 0, 0);
+            g_6645c4->GetString_41C920(ACH_HELP(tabs_ab0[6]), buf, 0xff);
+            ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
-        else if (field_acc && ((C_vt621F6C*)field_acc)->slot_51(x, y))
+        else if (field_acc && ((C_vt621F6C*)field_acc)->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->slot09_41C920(ACH_HELP(field_acc), buf, 0xff);
-            ACH_STATUS()->slot_66(buf, 0, 0);
+            g_6645c4->GetString_41C920(ACH_HELP(field_acc), buf, 0xff);
+            ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
     }
     return M_4A6570(x, y, a3, a4);
@@ -1563,18 +1563,18 @@ int C_scr_ach::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
     {
         if (key == 0x1b)
         {
-            if (!field_7e4)
+            if (!end_mode_7e4)
             {
                 if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
                     g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.M_49F770("Blank Screen", 0);
+                g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
                 g_6645c4->M_421F20();
-                g_66EA48.M_49F770("Game Screen", 0);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
             }
             else
             {
                 StopMusic_4D3A70();
-                g_6645c4->M_5B5360();
+                g_6645c4->GameOver_5B5360();
             }
         }
         else
@@ -1582,21 +1582,21 @@ int C_scr_ach::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
     }
     else
     {
-        if (field_7e4)
+        if (end_mode_7e4)
         {
             StopMusic_4D3A70();
-            g_6645c4->M_5B5360();
+            g_6645c4->GameOver_5B5360();
         }
         else
         {
             if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Blank Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
             g_6645c4->M_421F20();
-            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
         }
     }
-    g_66EA48.M_49F960("Achievements Screen");
+    g_66EA48.DestroyPanel_49F960("Achievements Screen");
     return 1;
 }
 
@@ -1606,48 +1606,48 @@ int C_scr_ach::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
 MATCH_FUNC(0x4D3970)
 void C_scr_ach::PlayMusic_4D3970()
 {
-    if (field_c98 == 0)
+    if (music_started_c98 == 0)
     {
-        field_c84 = g_6645c4->field_90;
-        if (field_c84)
+        sound_mgr_c84 = g_6645c4->soundManager_90;
+        if (sound_mgr_c84)
         {
-            if (g_6645c4->M_41F840()->field_a2 == 1)
+            if (g_6645c4->CurrentPlayer_41F840()->field_a2 == 1)
             {
-                if (g_6645c4->field_10 == -1)
+                if (g_6645c4->victoryMusic_10 == -1)
                 {
-                    char k = g_6645c4->field_41c->game_over_2a;
+                    char k = g_6645c4->world_41C->game_over_2a;
                     if (k == 0x64 || k == 0x65)
-                        g_6645c4->field_10 = field_c84->M_521090((int)"stream\\won2.mp3", 0, 0, 6);
+                        g_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won2.mp3", 0, 0, 6);
                     else
-                        g_6645c4->field_10 = field_c84->M_521090((int)"stream\\won1.mp3", 0, 0, 6);
+                        g_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won1.mp3", 0, 0, 6);
                 }
-                field_c84->M_5215F0(g_6645c4->field_10);
+                sound_mgr_c84->Play_5215F0(g_6645c4->victoryMusic_10);
             }
             else
             {
-                if (g_6645c4->field_14 == -1)
-                    g_6645c4->field_14 = field_c84->M_521090((int)"stream\\lost.mp3", 0, 0, 6);
-                field_c84->M_5215F0(g_6645c4->field_14);
+                if (g_6645c4->defeatMusic_14 == -1)
+                    g_6645c4->defeatMusic_14 = sound_mgr_c84->LoadEx_521090((int)"stream\\lost.mp3", 0, 0, 6);
+                sound_mgr_c84->Play_5215F0(g_6645c4->defeatMusic_14);
             }
         }
-        field_c98 = 1;
+        music_started_c98 = 1;
     }
 }
 
 MATCH_FUNC(0x4D3A70)
 void C_scr_ach::StopMusic_4D3A70()
 {
-    field_c84 = g_6645c4->field_90;
-    if (field_c84)
+    sound_mgr_c84 = g_6645c4->soundManager_90;
+    if (sound_mgr_c84)
     {
-        field_c84->M_521720(g_6645c4->field_10);
-        field_c84->M_521470(g_6645c4->field_10);
-        g_6645c4->field_10 = -1;
-        field_c84->M_521720(g_6645c4->field_14);
-        field_c84->M_521470(g_6645c4->field_14);
-        g_6645c4->field_14 = -1;
+        sound_mgr_c84->Stop_521720(g_6645c4->victoryMusic_10);
+        sound_mgr_c84->Release_521470(g_6645c4->victoryMusic_10);
+        g_6645c4->victoryMusic_10 = -1;
+        sound_mgr_c84->Stop_521720(g_6645c4->defeatMusic_14);
+        sound_mgr_c84->Release_521470(g_6645c4->defeatMusic_14);
+        g_6645c4->defeatMusic_14 = -1;
     }
-    field_c98 = 0;
+    music_started_c98 = 0;
 }
 
 // 0x4D3B00 — the colour pair of achievement row `index` (0..7; white
@@ -1697,15 +1697,15 @@ void C_scr_ach::GetColors_4D3B00(int index, int* color, int* shadow)
 MATCH_FUNC(0x4D3C10)
 void C_scr_ach::M_4D3C10()
 {
-    if (field_C7C != 0)
-        field_C7C = 0;
+    if (sound_C7C != 0)
+        sound_C7C = 0;
     Sub_4A2280();
 }
 
 MATCH_FUNC(0x4D3C30)
 int C_scr_ach::M_4D3C30()
 {
-    if (field_c80 != -1)
-        field_C7C = g_6645c4->Hook_41F6E0(field_c80);
+    if (sound_id_c80 != -1)
+        sound_C7C = g_6645c4->Sound_41F6E0(sound_id_c80);
     return Sub_4A22A0();
 }

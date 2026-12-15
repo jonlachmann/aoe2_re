@@ -6,14 +6,14 @@
 extern int (__stdcall *g_61C2A0)(int a1);
 
 MATCH_FUNC(0x407C20)
-int C_TribePopUpHelp::M_407C20(int a, int b, int c)
+int C_TribePopUpHelp::Nop_407C20(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
     return 0;
 }
 
 MATCH_FUNC(0x407C40)
-int C_TribePopUpHelp::M_407C40(int a, int b, int c, int d, int e)
+int C_TribePopUpHelp::Nop_407C40(int a, int b, int c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
     return 0;
@@ -124,7 +124,7 @@ int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h,
                                     int a14)
 {
     int fonts[4];
-    ((C_vt621F6C*)this)->M_4A0460(a1, a2, a3, a4, w, h, 0);
+    ((C_vt621F6C*)this)->Setup_4A0460(a1, a2, a3, a4, w, h, 0);
     SetStyle_F4(0, 0, 0, 0, 0, 0, 0);
     ((S45SetBulk*)this)->SetByte_45AF60(0);
     txt_188 = (C_pnl_txt*)new C_pnl_txt_4B9F70;
@@ -142,14 +142,14 @@ int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h,
     int b = h - 0xd;
     if (b < y)
         b = h;
-    fonts[0] = *(int*)g_6645c4->Entry_41F6A0(10);
-    fonts[1] = *(int*)g_6645c4->Entry_41F6A0(0x11);
-    fonts[2] = *(int*)g_6645c4->Entry_41F6A0(0x12);
-    fonts[3] = *(int*)g_6645c4->Entry_41F6A0(0x13);
-    if (!txt_188->M_4BA190((void*)a1, (int)this, x, y, r, b, fonts, a8, a9, 0, 0, 0, 0, 0, 0, a14))
+    fonts[0] = *(int*)g_6645c4->Font_41F6A0(10);
+    fonts[1] = *(int*)g_6645c4->Font_41F6A0(0x11);
+    fonts[2] = *(int*)g_6645c4->Font_41F6A0(0x12);
+    fonts[3] = *(int*)g_6645c4->Font_41F6A0(0x13);
+    if (!txt_188->Setup16_4BA190((void*)a1, (int)this, x, y, r, b, fonts, a8, a9, 0, 0, 0, 0, 0, 0, a14))
         return 0;
     width_184 = r - x;
-    txt_188->M_4BB9E0(3, 1);
+    txt_188->SetAlign_4BB9E0(3, 1);
     txt_188->M_4BBA20(1);
     txt_188->M_4BBA40(0);
     return 1;
@@ -195,17 +195,17 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
         return 0;
     }
     buf[0] = 0;
-    g_6645c4->slot09_41C920(0x65, buf, 10);
+    g_6645c4->GetString_41C920(0x65, buf, 10);
     if (buf[0])
         sub_5FD067(buf);
     for (int i = 0; i < 14; i++)
         ((int*)&tm)[i] = 0;
-    int* f = (int*)g_6645c4->Entry_41F6A0(font);
+    int* f = (int*)g_6645c4->Font_41F6A0(font);
     if (f) {
         (*o)->field_180 = font;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -214,14 +214,14 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
                     ext = 1;
                 (*o)->field_17c = ext + tm.tmHeight;
             }
-            ((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->ReleaseDC_45FEA0((const char*)0x652724);
+            ((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
         }
     } else {
-        f = (int*)g_6645c4->Entry_41F6A0(10);
+        f = (int*)g_6645c4->Font_41F6A0(10);
         (*o)->field_180 = 10;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -230,10 +230,10 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
                     ext = 1;
                 (*o)->field_17c = ext + tm.tmHeight;
             }
-            ((TField20Obj*)((C_vt621F6C*)parent)->M_460650())->ReleaseDC_45FEA0((const char*)0);
+            ((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
         }
     }
-    if (!(*o)->Setup_45A670((int)((C_vt621F6C*)parent)->M_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
+    if (!(*o)->Setup_45A670((int)((C_vt621F6C*)parent)->GetRenderArea_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
                             0, 0, 0, 0, 0)) {
         ((T45A820Err*)this)->err_dc = 1;
         return 0;
@@ -308,7 +308,7 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
     field_f8 = 0;
     if (icons && icons->count > 0)
     {
-        ((C_vt621F6C*)this)->slot_06(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
+        ((C_vt621F6C*)this)->SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
         int cx = border_198 + 0x1e;
         int per = (w - cx * 2) / 64;
         int rows = icons->count / per;
@@ -406,10 +406,10 @@ void C_TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int u
 
 // 0x45AEF0 — forward to the text panel's slot +0x108 when there is one.
 MATCH_FUNC(0x45AEF0)
-void C_TribePopUpHelp::M_45AEF0(int a, int b, int c)
+void C_TribePopUpHelp::SetMarkupText_45AEF0(int a, int b, int c)
 {
     if (txt_188 != 0)
-        txt_188->slot_66((char*)a, b, c);
+        txt_188->SetMarkupText_108((char*)a, b, c);
 }
 
 #ifndef MATCHED_NATIVE
@@ -418,7 +418,7 @@ int C_TribePopUpHelp::Lines_45AF20()
 {
     int r = 0;
     if (txt_188)
-        r = txt_188->M_4BCE40();
+        r = txt_188->GetLineCount_4BCE40();
     return r;
 }
 #endif
@@ -428,7 +428,7 @@ MATCH_FUNC(0x45AF40)
 void C_TribePopUpHelp::SetColor_45AF40(int color, int shadow)
 {
     if (txt_188)
-        txt_188->M_4BBA80(color, shadow);
+        txt_188->SetTextColors_4BBA80(color, shadow);
 }
 #endif
 
@@ -597,15 +597,15 @@ void TPopDraw_45AFE0::Draw_45AFE0()
             for (i = 0; i < field_fc; i++) {
                 if (!spot_100[i].cell)
                     continue;
-                int* font = (int*)g_6645c4->Entry_41F6A0(font_180);
-                SetBkMode(field_20->field_38, 1);
-                void* old = SelectObject(field_20->field_38, (void*)*font);
-                SetTextColor(field_20->field_38, 0xffffff);
-                TextOutA(field_20->field_38, spot_100[i].x + 2, ty + spot_100[i].y + 0x21,
+                int* font = (int*)g_6645c4->Font_41F6A0(font_180);
+                SetBkMode(field_20->dc_38, 1);
+                void* old = SelectObject(field_20->dc_38, (void*)*font);
+                SetTextColor(field_20->dc_38, 0xffffff);
+                TextOutA(field_20->dc_38, spot_100[i].x + 2, ty + spot_100[i].y + 0x21,
                          spot_100[i].cell->line1_104, strlen(spot_100[i].cell->line1_104));
-                TextOutA(field_20->field_38, spot_100[i].x + 2, lineh_17c + ty + spot_100[i].y + 0x1d,
+                TextOutA(field_20->dc_38, spot_100[i].x + 2, lineh_17c + ty + spot_100[i].y + 0x1d,
                          spot_100[i].cell->line2_17c, strlen(spot_100[i].cell->line2_17c));
-                SelectObject(field_20->field_38, old);
+                SelectObject(field_20->dc_38, old);
             }
         }
         field_20->ReleaseDC_45FEA0("TribePopUpHelp::draw_node");
@@ -623,39 +623,39 @@ void C_TribePopUpHelp::DrawBorder_45B330()
 {
     if (style_18c == 0)
         return;
-    if (field_20->Lock_45FD90("TribePopUpHelp::draw_border", 1))
+    if (render_area_20->Lock_45FD90("TribePopUpHelp::draw_border", 1))
     {
         switch (style_18c)
         {
         case 1:
-            field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_196);
-            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            render_area_20->FrameRect_461130(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, field_196);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 2:
-            field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[5], col_190[0]);
-            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[0]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 3:
-            field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[5], col_190[4], col_190[1], col_190[0]);
-            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[4], col_190[1], col_190[0]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 4:
-            field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[5], col_190[4], col_190[3], col_190[2], col_190[1], col_190[0]);
+            render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[4], col_190[3], col_190[2], col_190[1], col_190[0]);
             break;
         case 5:
-            field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[0], col_190[5]);
-            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[5]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 6:
-            field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[0], col_190[1], col_190[4], col_190[5]);
-            field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[1], col_190[4], col_190[5]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 7:
-            field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, col_190[0], col_190[1], col_190[2], col_190[3], col_190[4], col_190[5]);
+            render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[1], col_190[2], col_190[3], col_190[4], col_190[5]);
             break;
         }
     }
-    field_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+    render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
 }
 
 // 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
@@ -680,15 +680,15 @@ void S4A0C10::M_4A0C10(int a1)
 }
 
 MATCH_FUNC(0x4A1E20)
-void C_TribePopUpHelp::M_4A1E20(int v)
+void C_TribePopUpHelp::SetFocus_4A1E20(int v)
 {
-    if (v == field_78)
+    if (v == have_focus_78)
         return;
-    field_78 = v;
-    slot_08(1);
-    if (field_3c) {
-        T4A1E20Sub* sub = field_3c;
-        sub->Vat_d0(field_78);
+    have_focus_78 = v;
+    SetRedraw_20(1);
+    if (curr_child_3c) {
+        T4A1E20Sub* sub = curr_child_3c;
+        sub->Vat_d0(have_focus_78);
     }
 }
 
@@ -701,24 +701,24 @@ void C_TribePopUpHelp::M_4A1E20(int v)
 MATCH_FUNC(0x4A1440)
 int C_TribePopUpHelp::M_4A1440()
 {
-    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+    if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return 0;
     if (*(int*)(((char*)ADDR(g_6645c4)) + 0x30) == 0)
         return 0;
-    if (g_61C2A0(((T4A1440Field20*)field_20)->field_4) != 0)
+    if (g_61C2A0(((T4A1440Field20*)render_area_20)->field_4) != 0)
         return 0;
-    if (field_38 != 0)
+    if (need_redraw_38 != 0)
     {
-        for (T4A1440Node* n = field_58; n; n = n->field_8)
-            ((T4A1440Obj*)n->obj_0)->Vt_08(field_38);
-        if (field_40 != 0 && ((T4A1440Field40*)field_40)->field_7c != 0)
-            ((T4A1440Field40*)field_40)->Vt_09((int)this, (int)this, field_38);
+        for (T4A1440Node* n = first_child_58; n; n = n->field_8)
+            ((T4A1440Obj*)n->obj_0)->Vt_08(need_redraw_38);
+        if (parent_40 != 0 && ((T4A1440Field40*)parent_40)->field_7c != 0)
+            ((T4A1440Field40*)parent_40)->Vt_09((int)this, (int)this, need_redraw_38);
         this->slot_12();
-        field_38 = 0;
-        field_84 = 1;
+        need_redraw_38 = 0;
+        just_drawn_84 = 1;
     }
-    for (T4A1440Node* n = field_58; n; n = n->field_8)
+    for (T4A1440Node* n = first_child_58; n; n = n->field_8)
         ((T4A1440Obj*)n->obj_0)->Vt_21();
-    field_84 = 0;
+    just_drawn_84 = 0;
     return 0;
 }

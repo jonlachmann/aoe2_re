@@ -32,9 +32,9 @@ C_cluster_49F630* C_cluster_49F630::Init_49F4E0()
 {
     field_ac4 = 1;
     field_ad4 = 1;
-    field_04 = 0;
+    capturePanel_04 = 0;
     field_08 = 0;
-    field_0c = 0;
+    focusPanel_0c = 0;
     current_10 = 0;
     head_14 = 0;
     count_18 = 0;
@@ -46,12 +46,12 @@ C_cluster_49F630* C_cluster_49F630::Init_49F4E0()
     field_ad8 = 0;
     *(void**)this = &g_vt_621F64f;
     for (int i = 0; i < 10; i++) {
-        array_20[i] = 0;
-        array_48[i * 0x104] = 0;
-        array_a70[i] = 0;
-        array_a98[i] = 0;
+        palettes_20[i] = 0;
+        palettePaths_48[i * 0x104] = 0;
+        paletteRefs_a70[i] = 0;
+        paletteIds_a98[i] = 0;
     }
-    this->M_49F9F0();
+    this->AllocList_49F9F0();
     return this;
 }
 
@@ -64,39 +64,39 @@ void C_cluster_49F630::Destroy_49F570()
     *(void**)this = &g_vt_621F64f;
     M_4A0040();
     if (head_14 != 0) {
-        S49FA50Node* n = head_14->field_8;
+        S49FA50Node* n = head_14->next_8;
         while (n != head_14) {
-            n = n->field_8;
-            if (n->field_4->field_0 != 0)
-                n->field_4->field_0->Vt_00(1);
-            sub_5F90B0(n->field_4);
+            n = n->next_8;
+            if (n->prev_4->panel_0 != 0)
+                n->prev_4->panel_0->Vt_00(1);
+            sub_5F90B0(n->prev_4);
         }
         sub_5F90B0(head_14);
         head_14 = 0;
     }
     for (int i = 0; i < 10; i++) {
-        if (array_20[i] != 0) {
-            DeleteObject((void*)array_20[i]);
-            array_20[i] = 0;
-            array_48[i * 0x104] = 0;
-            array_a70[i] = 0;
-            array_a98[0] = 0;
+        if (palettes_20[i] != 0) {
+            DeleteObject((void*)palettes_20[i]);
+            palettes_20[i] = 0;
+            palettePaths_48[i * 0x104] = 0;
+            paletteRefs_a70[i] = 0;
+            paletteIds_a98[0] = 0;
         }
     }
-    M_49FE90();
+    ReleaseHandle_49FE90();
 }
 
 // 0x49F9F0 — allocate the +0x14 pool and the two +0xADC/+0xAE0 node pools.
 MATCH_FUNC(0x49F9F0)
-int C_cluster_49F630::M_49F9F0()
+int C_cluster_49F630::AllocList_49F9F0()
 {
     head_14 = (S49FA50Node*)sub_5F8FF0(1, 0xc);
     if (!head_14)
         return 0;
-    head_14->field_0 = 0;
+    head_14->panel_0 = 0;
     int (__stdcall *fn)(int) = g_61C378;
-    head_14->field_4 = head_14;
-    head_14->field_8 = head_14;
+    head_14->prev_4 = head_14;
+    head_14->next_8 = head_14;
     field_adc = fn(5);
     field_ae0 = fn(8);
     field_ad8 = 1;
@@ -139,10 +139,10 @@ int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
     int slot = -1;
     int i;
     for (i = 0; i < 10; i++) {
-        if (array_20[i] != 0) {
-            if ((id != -1 && array_a98[i] == id) || strcmp(&array_48[i * 0x104], path) == 0) {
-                array_a70[i]++;
-                return array_20[i];
+        if (palettes_20[i] != 0) {
+            if ((id != -1 && paletteIds_a98[i] == id) || strcmp(&palettePaths_48[i * 0x104], path) == 0) {
+                paletteRefs_a70[i]++;
+                return palettes_20[i];
             }
         } else if (slot == -1) {
             slot = i;
@@ -150,8 +150,8 @@ int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
     }
     if (slot == -1)
         return 0;
-    array_20[slot] = (int)sub_4461F0(path, id, flag);
-    if (array_20[slot] == 0)
+    palettes_20[slot] = (int)sub_4461F0(path, id, flag);
+    if (palettes_20[slot] == 0)
         return 0;
     int rec = *(int*)((char*)ADDR(g_6645c4) + 0x68);
     if (rec != 0 && ((char*)ADDR(rec))[0x3d] == 2) {
@@ -164,21 +164,21 @@ int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
                 part[i].b = entries[i + 1].b;
                 part[i].flags = 0;
             }
-            SetPaletteEntries((void*)array_20[slot], 1, 9, part);
+            SetPaletteEntries((void*)palettes_20[slot], 1, 9, part);
             for (i = 0; i < 9; i++) {
                 part[i].r = entries[i + 0xf6].r;
                 part[i].g = entries[i + 0xf6].g;
                 part[i].b = entries[i + 0xf6].b;
                 part[i].flags = 0;
             }
-            SetPaletteEntries((void*)array_20[slot], 0xf6, 9, part);
+            SetPaletteEntries((void*)palettes_20[slot], 0xf6, 9, part);
             DeleteObject(tmp);
         }
     }
-    array_a70[slot]++;
-    strcpy(&array_48[slot * 0x104], path);
-    array_a98[slot] = id;
-    return array_20[slot];
+    paletteRefs_a70[slot]++;
+    strcpy(&palettePaths_48[slot * 0x104], path);
+    paletteIds_a98[slot] = id;
+    return palettes_20[slot];
 }
 
 // 0x49FED0 — lazy load of the 0x64 record from the global 0x6645C4 object.
@@ -196,14 +196,14 @@ void C_cluster_49F630::M_49FED0()
 
 // 0x49FE00 — drop one reference from the indexed +0x20/+0xA70 record pair.
 MATCH_FUNC(0x49FE00)
-void C_cluster_49F630::M_49FE00(int a1)
+void C_cluster_49F630::ReleasePalette_49FE00(int a1)
 {
     for (int i = 0; i < 10; i++) {
-        if (array_20[i] == a1) {
-            if (--array_a70[i] == 0) {
-                g_61C098((void*)array_20[i]);
-                array_20[i] = 0;
-                array_48[i * 0x104] = 0;
+        if (palettes_20[i] == a1) {
+            if (--paletteRefs_a70[i] == 0) {
+                g_61C098((void*)palettes_20[i]);
+                palettes_20[i] = 0;
+                palettePaths_48[i * 0x104] = 0;
             }
             return;
         }

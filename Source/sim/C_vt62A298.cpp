@@ -62,7 +62,7 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
         }
         break;
     case 0x202:
-        if (field_30 == 0x267) {
+        if (action_30 == 0x267) {
             int id;
             if (((S62AUnit*)unit_04)->type_08->class_16 == 2)
                 id = V_3C(-1, 0, 2, 0x2d, -1, 0);
@@ -76,24 +76,24 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
                 id = V_3C(-1, 1, 2, 0x54, -1, 0);
             if (id != -1 && V_78(id, 1) == 1)
                 return 6;
-        } else if (field_30 == 0x25d) {
+        } else if (action_30 == 0x25d) {
             int x, y;
-            if (V_44(&x, &y, 1) != 1 || (F_4156B0_4156B0(x, y), V_7C(x, y, 1) == 0)) {
+            if (V_44(&x, &y, 1) != 1 || (AddVisited_4156B0(x, y), V_7C(x, y, 1) == 0)) {
                 F_416D20();
                 V_54(1);
-                V_1C((S413Note*)n);
+                ForwardNotify_1C((S413Note*)n);
             }
         }
         F_416D20();
         V_54(1);
-        V_1C((S413Note*)n);
+        ForwardNotify_1C((S413Note*)n);
         return 2;
     case 0x1f4:
         break;
     default:
         return Notify_417A40((struct S417A40Notify*)n, t);
     }
-    F_413580((S413Note*)n);
+    NotifyGroup_413580((S413Note*)n);
     if (n->p2_10 <= 0) {
         ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
         F_419700(t);
@@ -102,16 +102,16 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
     if (num_a0 == 0 || ((S62AUnit*)unit_04)->owner_0c->F_48F970() == 1)
         ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
     if (!Contains(n->caller_0) && !((S62AUnit*)unit_04)->owner_0c->F_48F970() && target_34 != n->caller_0)
-        F_417250(n->caller_0);
+        CallForHelp_417250(n->caller_0);
     AddUnique(n->caller_0);
     ((S62AUnit*)unit_04)->SetByte_108(1);
     if (!((S62AUnit*)unit_04)->owner_0c->F_48F970() && order_28 != -1)
         return 2;
-    if (field_30 != 0x262) {
+    if (action_30 != 0x262) {
         V_10(((S62AUnit*)unit_04)->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 0, field_2c);
         V_54(1);
     }
-    V_A0(1, -1);
+    Flee_A0(1, -1);
     return 3;
 }
 

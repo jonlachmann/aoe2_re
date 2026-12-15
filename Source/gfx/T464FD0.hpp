@@ -16,17 +16,17 @@ public:
     int count_c;              // +0x0C campaign file count
     char** tables_10;         // +0x10 campaign files (0x20c-byte, ctor 0x422460)
     char name_14[0x104];      // +0x14 list file name
-    int field_118;            // +0x118 next record id
+    int next_id_118;            // +0x118 next record id
 
     T464FD0* Init_4647C0(char* name);   // ctor body (returns this)
     void Free_464980();
     void Save_464A30(char* name);
     void Scan_464AF0();
     char Add_464CA0(char* name);
-    char M_464D70(char* a1);
+    char SetName_464D70(char* a1);
     bool Set_464D90(int value);
-    char M_464DB0(int a1);
-    char M_464DE0(int a1, int a2);
+    char SelectCampaign_464DB0(int a1);
+    char SelectScenario_464DE0(int a1, int a2);
     int Names_464E10(char*** out, int* sel);
     int Tables_464E80(char*** out, int* sel);
     // Inline wrapper: clearing *out inside it places the zero store after
@@ -36,19 +36,19 @@ public:
         *out = 0;
         return Tables_464E80(out, sel);
     }
-    int M_464F00(int a1, int* sel);
-    int M_464F50();
-    int M_464F70();
-    int M_464F90();
+    int ScenarioNames_464F00(int a1, int* sel);
+    int GetScenario_464F50();
+    int CampaignIndex_464F70();
+    int ScenarioCount_464F90();
     void M_464FB0(int v);
     char* Other_464FD0();
-    int M_464FF0();
-    void M_465010();
-    char M_465040(int a1);
-    int M_465070();
+    int ProfileId_464FF0();
+    void CompleteScenario_465010();
+    char IsScenarioDone_465040(int a1);
+    int OpenScenario_465070();
     void Remove_465090(int idx);
-    void M_465100();
-    void M_465110();
-    void M_465120();
+    void ReadSetup_465100();
+    void ApplySetup_465110();
+    void ReadSetup2_465120();
     void Apply_465140();
 };

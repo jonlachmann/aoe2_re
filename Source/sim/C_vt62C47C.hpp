@@ -80,12 +80,12 @@ public:
     void Set_5C1610(int index, int v);
     void Set_5C1810(int index, int v);
     void Set_5C1830(int index, int v);
-    void M_5C2100();
+    void ApplyLists_5C2100();
     void Save_4CEDF0(int fd);     // base 0x4CD4D0 save body (slot 3)
     void Save_5C1080(int fd);     // 0x5C1080 save override
     void Apply_5C1A50();          // 0x5C1A50 push the settings into the players
-    void M_5C1C30(int apply);     // 0x5C1C30 refresh before saving
-    void M_5C21F0(T5C2100Player* p);
+    void Refresh_5C1C30(int apply);     // 0x5C1C30 refresh before saving
+    void ApplyPlayerLists_5C21F0(T5C2100Player* p);
     // raw-offset accessors (0x5C1360..0x5C1A40)
     int Set_5C1360(int value);
     void M_5C13A0(int v);

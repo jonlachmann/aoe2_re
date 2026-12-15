@@ -20,21 +20,21 @@ public:
     // Own fields (ctor 0x5038A0, dtor 0x503E00); the panel_ez part ends
     // below +0x7E4.
     char pad_484[0x7e4 - 0x484];
-    int field_7e4;                // +0x7E4 mode (1: return to the 0x64E3BC screen)
-    unsigned char field_7e8;      // +0x7E8 caret blink enabled
+    int mode_7e4;                // +0x7E4 mode (1: return to the 0x64E3BC screen)
+    unsigned char waitingForKey_7e8;      // +0x7E8 caret blink enabled
     char pad_7e9[0x81c - 0x7e9];
-    C_pnl_lst* field_81c;         // +0x81C hotkey list
+    C_pnl_lst* groupList_81c;         // +0x81C hotkey list
     char pad_820[0x828 - 0x820];
-    T503FE0Txt* field_828;        // +0x828 text panel with the caret
+    T503FE0Txt* keyList_828;        // +0x828 text panel with the caret
     char pad_82c[0x830 - 0x82c];
-    C_vt621F6C* field_830;        // +0x830 panel re-activated after a rebind
+    C_vt621F6C* reactivatePanel_830;        // +0x830 panel re-activated after a rebind
     unsigned char field_834;      // +0x834 rebinding
     char pad_835[0x838 - 0x835];
-    int field_838;                // +0x838 selected hotkey group
-    C_global_6645C4* field_83c;   // +0x83C hotkey table (0x53B9E0, 0x472EF0)
-    int field_840;                // +0x840 caret visible
-    unsigned field_844;           // +0x844 last blink time
-    unsigned field_848;           // +0x848 blink interval
+    int group_838;                // +0x838 selected hotkey group
+    C_global_6645C4* hotkeys_83c;   // +0x83C hotkey table (0x53B9E0, 0x472EF0)
+    int caretOn_840;                // +0x840 caret visible
+    unsigned lastBlink_844;           // +0x844 last blink time
+    unsigned blinkInterval_848;           // +0x848 blink interval
 
     C_TRIBE_Screen_Options(int mode);   // 0x5038A0
     int Tick_503F40();            // slot +0x4C
@@ -49,16 +49,16 @@ public:
     void Bind_5049E0(int key, int a2, int a3, int ctrl, int shift); // rebind the selected hotkey
     int Key_504BB0(int key, int a5, int alt, int ctrl, int shift); // slot +0x58
 
-    int M_407C00(int a, int b);
-    int M_407C10(int a, int b, int c, int d);
-    void M_4237A0();
-    int M_4364F0(int a, int b);
-    int Get_4474F0();
-    int Get_447500();
-    int M_5C6890(int a, int b, int c, int d, int e);
+    int Nop_407C00(int a, int b);
+    int Nop_407C10(int a, int b, int c, int d);
+    void Nop_4237A0();
+    int Nop_4364F0(int a, int b);
+    int GetDesignH_4474F0();
+    int GetDesignW_447500();
+    int Nop_5C6890(int a, int b, int c, int d, int e);
     C_TRIBE_Screen_Options* D_503880(int flags);   // 0x503880 scalar deleting dtor
-    void M_504560(int group);
-    void Fill_504720();
+    void FillKeys_504560(int group);
+    void FillGroups_504720();
     void Reload_5047A0();
     void M_5047D0();
     void LogName_505380(char* out);

@@ -1,4 +1,7 @@
-// C_cluster_423AC0 — game cluster anchored at 0x423AC0. This TU carries the
+// C_cluster_423AC0 — the command log / replay recorder (comm handler +0x1610):
+// typed records (0 sync, 1 command, 2 turn, 3) with a sequence byte, written
+// while recording (+0x00) and read back on playback (+0x04, "Replaying Started").
+// This TU carries the
 // byte-verified reset pair 0x4241B0/0x4242F0 and their shared caller 0x423AC0.
 // Fields +0x00/+0x04/+0x08/+0x14/+0x524/+0x544 are proven across those bodies.
 #pragma once
@@ -7,15 +10,15 @@
 
 class C_cluster_423AC0 {
 public:
-    int field_0;                  // +0x00
-    int field_4;                  // +0x04
-    int field_8;                  // +0x08
-    int field_c;                  // +0x0C countdown (0x424560)
-    int field_10;                 // +0x10 countdown reload
-    unsigned char field_14;       // +0x14 sequence byte
+    int recording_0;                  // +0x00
+    int playing_4;                  // +0x04
+    int file_8;                  // +0x08
+    int syncCountdown_c;                  // +0x0C countdown (0x424560)
+    int syncInterval_10;                 // +0x10 countdown reload
+    unsigned char seq_14;       // +0x14 sequence byte
     char pad_15[0x18 - 0x15];
-    int field_18;                 // +0x18 sequence bytes enabled
-    int field_1c;                 // +0x1C log file handle (0x424200)
+    int useSeq_18;                 // +0x18 sequence bytes enabled
+    int log_1c;                 // +0x1C log file handle (0x424200)
     char buf_20[0x400];           // +0x20 log line buffer
     char text_420[0x104];         // +0x420 (copied by 0x426420)
     int field_524;                // +0x524
@@ -29,36 +32,36 @@ public:
     int field_544;                // +0x544
     int field_548;                // +0x548
 
-    void M_4241B0();
-    int M_424320();
-    int M_424350();
-    int M_424560(unsigned a1, unsigned a2, unsigned a3);
-    int M_424620(int* a1, int* a2, int* a3); // 0x424620
-    int M_424720();
-    int M_424850(int dt); // 0x424850
+    void CloseRecord_4241B0();
+    int WriteSeq_424320();
+    int ReadSeq_424350();
+    int WriteTurn_424560(unsigned a1, unsigned a2, unsigned a3);
+    int ReadTurn_424620(int* a1, int* a2, int* a3); // 0x424620
+    int WriteSync_424720();
+    int ReadSync_424850(int dt); // 0x424850
     int M_424A60(int a1, int a2, int a3); // 0x424A60
     int M_424AF0(int* a1, int* a2, int* a3); // 0x424AF0
-    int M_424430(int* a1, int* a2, int* a3); // 0x424430
-    int M_4243A0(int a1, int a2, unsigned int a3); // 0x4243A0
-    void M_4242F0();
-    void M_423AC0();
-    int M_423AE0();               // 0x423AE0 write the file header
-    int M_423D70();               // 0x423D70 read the file header
-    int M_424240(char* name);     // 0x424240 open for playback
-    void M_4240E0();
-    int M_424110(char* name);
+    int ReadCommand_424430(int* a1, int* a2, int* a3); // 0x424430
+    int WriteCommand_4243A0(int a1, int a2, unsigned int a3); // 0x4243A0
+    void ClosePlayback_4242F0();
+    void Reset_423AC0();
+    int WriteHeader_423AE0();               // 0x423AE0 write the file header
+    int ReadHeader_423D70();               // 0x423D70 read the file header
+    int StartPlayback_424240(char* name);     // 0x424240 open for playback
+    void Close_4240E0();
+    int StartRecord_424110(char* name);
 };
 
 // 0x423A70 ctor view of the same 0x54C object as C_cluster_423AC0 (callers in app/C_vt61DF78.cpp and game/free_game.cpp use this name).
 class S423A70 {
 public:
-    int field_0;
-    int field_4;
-    int field_8;
+    int recording_0;
+    int playing_4;
+    int file_8;
     char pad_0c[0x14 - 0x0c];
-    unsigned char field_14;
+    unsigned char seq_14;
     char pad_15[0x1c - 0x15];
-    int field_1c;
+    int log_1c;
     char pad_20[0x420 - 0x20];
     unsigned char field_420;
     char pad_421[0x524 - 0x421];

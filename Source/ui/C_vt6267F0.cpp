@@ -137,8 +137,8 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
 {
     Reset_51C790();
     field_850 = 0;
-    field_834 = (void*)g_66EA48.M_49F630("MP Setup Screen");
-    int dd = g_6645c4->field_6c;
+    field_834 = (void*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr2", 0xc384, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
         return;
@@ -228,24 +228,24 @@ C_vt6267F0* C_vt6267F0::D_51C770(int flags)
 MATCH_FUNC(0x51C790)
 void C_vt6267F0::Reset_51C790()
 {
-    field_844 = -1;
-    field_7e4 = 0;
-    field_7e8 = 0;
+    selected_844 = -1;
+    title_7e4 = 0;
+    select_label_7e8 = 0;
     field_7ec = 0;
-    field_800 = 0;
-    field_804 = 0;
-    field_808 = 0;
-    field_80c = 0;
+    scenario_list_800 = 0;
+    scrollbar_804 = 0;
+    name_count_808 = 0;
+    names_80c = 0;
     field_810 = 0;
-    field_814 = 0;
+    list_filled_814 = 0;
     field_818 = 0;
     field_82c = 0;
     field_830 = 0;
-    field_838 = 0;
-    field_83c = 0;
-    field_840 = 0;
-    field_848 = 0;
-    field_84c = 0;
+    ok_btn_838 = 0;
+    cancel_btn_83c = 0;
+    help_btn_840 = 0;
+    difficulty_label_848 = 0;
+    difficulty_drop_84c = 0;
 }
 
 // 0x51C810 — dtor: release the child panels (0x4A2120), free the +0x80C
@@ -328,23 +328,23 @@ C_vt6267F0_51C810::~C_vt6267F0_51C810()
 MATCH_FUNC(0x51C990)
 int C_vt6267F0::Tick_51C990()
 {
-    if (!field_814)
+    if (!list_filled_814)
     {
         Fill_51CD10();
-        M_51CE40();
-        field_814 = 1;
+        ReadSelection_51CE40();
+        list_filled_814 = 1;
         Tabs_51CF50();
-        SetCurrChild_4A1DD0(field_800);
+        SetCurrChild_4A1DD0(scenario_list_800);
     }
     if (g_6645c4->field_200 == 0)
         g_6645c4->Hook_421EC0();
-    if (field_834 && field_850)
+    if (mp_setup_834 && relookup_850)
     {
-        field_850 = 0;
-        field_834 = (C_vt621F6C*)g_66EA48.M_49F630("MP Setup Screen");
+        relookup_850 = 0;
+        mp_setup_834 = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
     }
-    if (field_834)
-        field_834->slot_19();
+    if (mp_setup_834)
+        mp_setup_834->slot_19();
     return M_4A1160();
 }
 
@@ -353,7 +353,7 @@ MATCH_FUNC(0x51CA30)
 int C_vt6267F0::Msg_51CA30(unsigned a4, int a5)
 {
     int r;
-    if (!field_834 || !(r = field_834->slot_25(a4, a5)))
+    if (!mp_setup_834 || !(r = mp_setup_834->User_64(a4, a5)))
         r = M_4364F0(a4, a5);
     return r;
 }
@@ -371,60 +371,60 @@ public:
 MATCH_FUNC(0x51CA70)
 int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
 {
-    if (who && field_814)
+    if (who && list_filled_814)
     {
-        if (who == field_838 && code == 1)
+        if (who == ok_btn_838 && code == 1)
         {
-            SetCurrChild_4A1DD0(field_800);
+            SetCurrChild_4A1DD0(scenario_list_800);
             Apply_51CEC0();
             if (g_6645c4->Get9AA_4217C0())
             {
                 g_6645c4->Hook_421E60();
-                C_vt621F6C* mp = (C_vt621F6C*)g_66EA48.M_49F630("MP Setup Screen");
+                C_vt621F6C* mp = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
-                    mp->slot_49(this, 1, 0, 0);
-                g_66EA48.M_49F770("MP Setup Screen", 0);
-                g_66EA48.M_49F960("Select Scenario Screen");
+                    mp->Notify_C4(this, 1, 0, 0);
+                g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
                 return 1;
             }
             g_6645c4->ClearCA_421D40();
             if (g_6645c4->M_5B8260(g_6645c4->Ptr9A9_4217A0(), 0))
-                g_66EA48.M_49F960("Select Scenario Screen");
+                g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
             return 1;
         }
-        if (who == field_83c && code == 1)
+        if (who == cancel_btn_83c && code == 1)
         {
             g_6645c4->Hook_421E60();
             if (g_6645c4->Get9AA_4217C0())
             {
-                C_vt621F6C* mp = (C_vt621F6C*)g_66EA48.M_49F630("MP Setup Screen");
+                C_vt621F6C* mp = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
-                    mp->slot_49(this, 2, 0, 0);
-                g_66EA48.M_49F770("MP Setup Screen", 0);
-                g_66EA48.M_49F960("Select Scenario Screen");
+                    mp->Notify_C4(this, 2, 0, 0);
+                g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+                g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
                 return 1;
             }
-            SetCurrChild_4A1DD0(field_800);
+            SetCurrChild_4A1DD0(scenario_list_800);
             new T51CA70Menu;
-            g_66EA48.M_49F770("Main Menu", 0);
-            g_66EA48.M_49F960("Select Scenario Screen");
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
             return 1;
         }
-        if (who == field_840 && code == 1)
+        if (who == help_btn_840 && code == 1)
         {
             g_6645c4->M_41F5F0();
             return 1;
         }
-        if (who == field_800)
+        if (who == scenario_list_800)
         {
             if (code == 3)
             {
-                slot_49(field_838, 1, 0, 0);
+                Notify_C4(ok_btn_838, 1, 0, 0);
                 return 1;
             }
             if (code == 1)
             {
-                M_51CE40();
+                ReadSelection_51CE40();
                 Tabs_51CF50();
                 return 1;
             }
@@ -441,8 +441,8 @@ void C_vt6267F0::Fill_51CD10()
     long h;
     char buf[260];
     T51CD10Find fd;
-    field_800->M_4BD5E0();
-    field_800->field_174 = 1;
+    scenario_list_800->Clear_4BD5E0();
+    scenario_list_800->bulkAdd_174 = 1;
     ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
@@ -453,7 +453,7 @@ void C_vt6267F0::Fill_51CD10()
             sub_5FCB40(buf, fd.name, len);
             buf[len] = 0;
             if (strcmp(buf, "aoecomb") && sub_5FF7F0(buf, "default", 7))
-                field_800->Other_4BCF90((int)buf, 0, 0);
+                scenario_list_800->AddLine_4BCF90((int)buf, 0, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
 }
@@ -462,24 +462,24 @@ void C_vt6267F0::Fill_51CD10()
 // sub_51CE40 (VA 0x51CE40) - member: field_844 <- M_4BD3E0() of the object at
 // +0x800.
 MATCH_FUNC(0x51CE40)
-void C_vt6267F0::M_51CE40()
+void C_vt6267F0::ReadSelection_51CE40()
 {
-    field_844 = field_800->M_4BD3E0();
+    selected_844 = scenario_list_800->GetSelection_4BD3E0();
 }
 
 // 0x51CE60 — select the current scenario name (game +0x9A9) in the list.
 MATCH_FUNC(0x51CE60)
 void C_vt6267F0::Select_51CE60()
 {
-    field_844 = -1;
-    int i = field_800->M_4BD430(g_6645c4->Ptr9A9_4217A0());
+    selected_844 = -1;
+    int i = scenario_list_800->FindText_4BD430(g_6645c4->Ptr9A9_4217A0());
     if (i != -1)
     {
-        field_800->Hook_4B60B0(1, i, 1);
-        field_844 = i - 1;
+        scenario_list_800->MoveSelection_4B60B0(1, i, 1);
+        selected_844 = i - 1;
         return;
     }
-    field_800->Hook_4B60B0(1, 0, 1);
+    scenario_list_800->MoveSelection_4B60B0(1, 0, 1);
 }
 
 // 0x51CEC0 — store the selected scenario name in the game object; for a
@@ -487,11 +487,11 @@ void C_vt6267F0::Select_51CE60()
 MATCH_FUNC(0x51CEC0)
 void C_vt6267F0::Apply_51CEC0()
 {
-    g_6645c4->M_421A80((char*)field_800->M_4BD490());
+    g_6645c4->M_421A80((char*)scenario_list_800->GetCurLineValue_4BD490());
     if (g_6645c4->Get9A9_4217B0())
     {
-        g_6645c4->Set9BE_421C20(field_84c->M_4B2A90());
-        g_6645c4->Set_422330(field_84c->M_4B2A90());
+        g_6645c4->Set9BE_421C20(difficulty_drop_84c->M_4B2A90());
+        g_6645c4->Set_422330(difficulty_drop_84c->M_4B2A90());
         g_6645c4->Set928_421A60(1);
         g_6645c4->SetByte_5BB1E0(0);
         g_6645c4->SetByte_5BB1F0(0);
@@ -505,18 +505,18 @@ MATCH_FUNC(0x51CF50)
 void C_vt6267F0::Tabs_51CF50()
 {
     C_vt621F6C* ring[5];
-    ring[0] = field_800;
+    ring[0] = scenario_list_800;
     int n = 1;
-    if (field_84c)
+    if (difficulty_drop_84c)
     {
-        ring[1] = field_84c;
+        ring[1] = difficulty_drop_84c;
         n = 2;
     }
-    ring[n++] = field_838;
-    ring[n++] = field_83c;
+    ring[n++] = ok_btn_838;
+    ring[n++] = cancel_btn_83c;
     slot54_4A1FF0(ring, n);
-    if (!field_3c || !((C_vt621F6C*)field_3c)->field_6c)
-        SetCurrChild_4A1DD0(field_838);
+    if (!curr_child_3c || !((C_vt621F6C*)curr_child_3c)->active_6c)
+        SetCurrChild_4A1DD0(ok_btn_838);
 }
 
 // 0x51CFC0 — slot +0xD0 (focus): on activation re-find the MP setup screen on
@@ -525,6 +525,6 @@ MATCH_FUNC(0x51CFC0)
 void C_vt6267F0::Focus_51CFC0(int on)
 {
     if (on)
-        field_850 = 1;
-    M_4B9BB0(on);
+        relookup_850 = 1;
+    Focus_4B9BB0(on);
 }

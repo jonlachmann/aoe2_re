@@ -43,7 +43,7 @@ public:
     void* log_93c;                // +0x93C debug log sink
     int player_940;               // +0x940 this player (read as a byte by 45BF80)
     char name_944[0xa48 - 0x944]; // +0x944 text/name buffer (0x104 bytes)
-    int field_a48;                // +0xA48 status value returned through out
+    int status_a48;                // +0xA48 status value returned through out
     unsigned int time_a4c;        // +0xA4C last vote-row refresh time
 
     C_vt6203EC* D_45BDA0(int flags);
@@ -53,15 +53,15 @@ public:
     int DropRecommended_45BEE0(int player);   // 0x45BEE0
     void SendVote_45BF80(int status);         // 0x45BF80
     void RefreshRows_45BFD0();                // 0x45BFD0 per-row latency text
-    void M_45C2F0(int player, int state);     // 0x45C2F0
+    void SetVote_45C2F0(int player, int state);     // 0x45C2F0
     void Close_45C880();          // 0x45C880
-    int M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4); // 0x45CBA0 button notify
+    int Notify_45CBA0(C_vt621F6C* who, int a2, int a3, int a4); // 0x45CBA0 button notify
     int ChatEdit_Inline_45CBA0(int a2);      // inlined chat-edit branch of 0x45CBA0
     int VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2); // inlined button branch
-    int M_45C6E0(char* buffer, int* out);   // 0x45C6E0 can-save status
+    int CanSave_45C6E0(char* buffer, int* out);   // 0x45C6E0 can-save status
     int IsHostOrCandidate_45C790();         // 0x45C790 host/candidate test
-    void M_45CD80();              // 0x45CD80 draw the vote rows
-    void M_45CE10(int a1);        // 0x45CE10 append player chat line
+    void DrawRows_45CD80();              // 0x45CD80 draw the vote rows
+    void AddChat_45CE10(int a1);        // 0x45CE10 append player chat line
     int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
     void Tick_45C100();           // 0x45C100 per-tick PROBLEM/close check
     int CanContinue_45C4E0();     // 0x45C4E0 game-can-continue status

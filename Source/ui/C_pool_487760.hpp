@@ -38,5 +38,5 @@ public:
     }
     void* Alloc_487760();
     bool Set_487740(int a, int b, unsigned char c);
-    void M_487860(int v);
+    void Free_487860(int v);
 };

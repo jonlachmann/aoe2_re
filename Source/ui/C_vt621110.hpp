@@ -14,11 +14,11 @@ class C_vt621110;
 // its +0x8C object pool hands out recycled objects by type (0x5EA880).
 class T5EA880 {
 public:
-    void* M_5EA880(char type);
+    void* GetFree_5EA880(char type);
 };
 struct S4778C0Arg {
     char pad_00[0x8c];
-    T5EA880* field_8c;            // +0x8C
+    T5EA880* pool_8c;            // +0x8C
 };
 // A recycled object: slot +0x04 re-initialises it.
 class T4778C0Ret {
@@ -36,62 +36,63 @@ public:
     char pad_62[0x70 - 0x62];
     unsigned char field_70;       // +0x70 flags (bit 2: 0x5D5210)
     char pad_71;
-    short field_72;               // +0x72
+    short id_72;               // +0x72
 };
 
 // Type 30 (moving) master object record (vtable 0x621110), size 0xF8 (0x477AE0
 // clones 0xF8 bytes); formerly also the TU-local view TMasterMovingObj in
 // ui/C_cluster_473C10.cpp. Base = type 20 (the ctors 0x477240/0x4772F0 run the
 // type-20 ctors first); derived = type 40 (C_vt620C7C).
+// engine: RGE_Master_Moving_Object (type 30; fields in DAT order, text format 0x652e0c)
 class C_vt621110 : public C_vt620D6C {
 public:
-    GPTR(S4779C8) field_C8;       // +0xC8
-    GPTR(S4779C8) field_CC;       // +0xCC
-    float field_D0;               // +0xD0 ('%f' in the text dump)
-    char field_D4;                // +0xD4
+    GPTR(S4779C8) walk_graphic_C8;       // +0xC8
+    GPTR(S4779C8) run_graphic_CC;       // +0xCC
+    float turn_speed_D0;               // +0xD0 ('%f' in the text dump)
+    char old_size_class_D4;                // +0xD4
     char pad_D5;
-    short field_D6;               // +0xD6
-    char field_D8;                // +0xD8
+    short trail_unit_D6;               // +0xD6
+    char trail_options_D8;                // +0xD8
     char pad_D9[3];
-    float field_DC;               // +0xDC ('%f' in the text dump)
-    char field_E0;                // +0xE0
+    float trail_spacing_DC;               // +0xDC ('%f' in the text dump)
+    char old_move_algorithm_E0;                // +0xE0
     char pad_E1[0xE4 - 0xE1];
-    float field_E4;               // +0xE4
-    float field_E8;               // +0xE8
-    float field_EC;               // +0xEC
-    float field_F0;               // +0xF0
-    float field_F4;               // +0xF4
+    float turn_radius_E4;               // +0xE4
+    float turn_radius_speed_E8;               // +0xE8
+    float max_yaw_moving_EC;               // +0xEC
+    float stationary_yaw_time_F0;               // +0xF0
+    float max_yaw_stationary_F4;               // +0xF4
 
     int Copy_4774C0(C_vt621110* src);
     int Load_477570(int fd, void** tbl2, void** tbl3);
     int Read_4776E0(void* f, int a2, int a3, int a4);
     int Load_4777D0(int fd, void** tbl, int a3, int a4);
     void Save_477C60(int fd);     // 0x477C60 (body: Sb477C60::M_477C60, ui/C_vt620C7C.cpp)
-    float Get_473C70();
-    float Get_473C80();
-    float Get_473C90();
-    float Get_473CA0();
-    float Get_477990(int unused);
+    float GetTurnRadius_473C70();
+    float GetTurnRadiusSpeed_473C80();
+    float GetMaxYawMoving_473C90();
+    float GetMaxYawStationary_473CA0();
+    float GetSpeed_477990(int unused);
     float Get_4779A0(int unused);
     float Get_4779B0(int unused);
-    void Vt_477B50(C_vt621110* src);
-    void Vt_477BD0(float v, char id);
-    void Vt_477C00(float v, char id);
-    void Vt_477C30(float v, char id);
-    int Vt_477A40(float a, float b);
-    char M_47A930(float* px, float* py, S47A930Arg* arg, char flag);
-    void Vt_477C90(int stream);
-    void* Vt_4778C0(S4778C0Arg* arg, int a2, int a3, int a4);
-    void* Vt_477AE0();
-    int Vt_4779C0();
-    void Vt_477AA0(float v);
-    int Vt_47ADB0(S47ADB0Arg* arg);
+    void Update_477B50(C_vt621110* src);
+    void Set_477BD0(float v, char id);
+    void Add_477C00(float v, char id);
+    void Mul_477C30(float v, char id);
+    int SetTurnRadius_477A40(float a, float b);
+    char Snap_47A930(float* px, float* py, S47A930Arg* arg, char flag);
+    void Save_477C90(int stream);
+    void* Make_4778C0(S4778C0Arg* arg, int a2, int a3, int a4);
+    void* Clone_477AE0();
+    int InitTurning_4779C0();
+    void SetStationaryYawTime_477AA0(float v);
+    int Damage_47ADB0(S47ADB0Arg* arg);
     char CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                char check_visible, char check_terrain, int unused6,
                                char use_alt_radius, char ignore_height, char check_objects,
                                S47A080Obj* skip, int unused11);
     C_vt621110* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
-    void M_4778B0();
+    void Dtor_4778B0();
     char Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c, short* d,
                           short* e, short* f, short* g, short* h);   // 0x47AAE0
     void Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
@@ -102,15 +103,15 @@ public:
 // 0x47A080, +0x28 0x47A930, +0x38 0x47AC40 (placement preview, 0x5D5210).
 class C_vt621110_VT {
 public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
-    virtual void V20();
+    virtual void V00(); virtual void Update_04(); virtual void Set_08(); virtual void Add_0C();
+    virtual void Mul_10(); virtual void Save_14(); virtual void V18(); virtual void Make_1C();
+    virtual void Clone_20();
     virtual char CheckPlacement_24(S47A080Player* player, float x, float y, int* out_id,
                                    char check_visible, char check_terrain, int unused6,
                                    char use_alt_radius, char ignore_height, char check_objects,
                                    S47A080Obj* skip, int unused11);
     virtual char Snap_28(float* px, float* py, S47A930Arg* arg, char flag);
-    virtual void V2C(); virtual void V30(); virtual void V34();
+    virtual void Damage_2C(); virtual void V30(); virtual void V34();
     virtual void Outline_38(void* area, short sx, short sy, int color, int a5, int a6, char a7,
                             char a8);
 };

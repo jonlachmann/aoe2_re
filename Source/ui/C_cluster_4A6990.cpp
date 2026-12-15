@@ -69,9 +69,9 @@ public:
     int Other_4A6990();
 };
 MATCH_FUNC(0x4A6990)
-void C_cluster_4A6990::M_4A6990()
+void C_cluster_4A6990::Reset_4A6990()
 {
-    M_4A6DD0();
+    ReleaseEntry_4A6DD0();
     C_cluster_4A6990* node = field_04;
     if (node) {
         ((T4A6990*)node)->Other_4A6990();
@@ -80,13 +80,13 @@ void C_cluster_4A6990::M_4A6990()
     }
     field_08 = 0;
     field_0c = 0;
-    field_10 = 0;
-    field_18 = 0;
-    field_1c = 0;
+    entry_10 = 0;
+    step_18 = 0;
+    state_1c = 0;
     field_20 = 0;
     field_28 = 0;
-    field_30 = 0;
-    field_14 = -1;
+    categoryMask_30 = 0;
+    entryId_14 = -1;
     field_24 = -1;
     field_2c = 10;
 }
@@ -112,7 +112,7 @@ MATCH_FUNC(0x4A6A10)
 int S4A69F0::M_4A6A10()
 {
     char* p = list_4;
-    int r = field_10;
+    int r = entry_10;
     while (p != 0) {
         r = *(int*)(p + 0x10);
         p = *(char**)(p + 4);
@@ -125,7 +125,7 @@ int S4A69F0::M_4A6A10()
 // 0x4A6B70 — call the reset helper and set the state field to 6.
 
 MATCH_FUNC(0x4A6A30)
-C_cluster_4A6990* C_cluster_4A6990::M_4A6A30()
+C_cluster_4A6990* C_cluster_4A6990::LastNode_4A6A30()
 {
     C_cluster_4A6990* p = this;
     if (!p->field_04)
@@ -141,24 +141,24 @@ C_cluster_4A6990* C_cluster_4A6990::M_4A6A30()
 // `while (1) { loads; if (!next) break; p = next; }` loop: VC6 keeps it
 // top-tested (for/while(cond)/do/goto/tail-recursion all rotate it).
 MATCH_FUNC(0x4A6A50)
-int C_cluster_4A6990::M_4A6A50()
+int C_cluster_4A6990::HasMoreSteps_4A6A50()
 {
     C_cluster_4A6990* p = this;
     S4A6Child* e;
     int id;
     while (1) {
-        e = p->field_10;
-        id = p->field_14;
+        e = p->entry_10;
+        id = p->entryId_14;
         if (!p->field_04)
             break;
         p = p->field_04;
     }
     if (e == 0) {
-        e = (S4A6Child*)g_6645c4->field_41c->FindPath_5EACB0(id);
+        e = (S4A6Child*)g_6645c4->world_41C->FindPath_5EACB0(id);
         if (e == 0)
             return 0;
     }
-    return p->field_18 < e->field_0c - 1;
+    return p->step_18 < e->field_0c - 1;
 }
 
 // sub_4A6A90 (VA 0x4A6A90) - member: walks the +4 list to its tail, then when
@@ -180,12 +180,12 @@ MATCH_FUNC(0x4A6AC0)
 void C_cluster_4A6990::M_4A6AC0(S4A6Child* obj, int a2, int a3)
 {
     if (obj) {
-        M_4A6DD0();
+        ReleaseEntry_4A6DD0();
         obj->field_28++;
-        field_10 = obj;
-        field_14 = obj->field_08;
-        field_18 = 1;
-        field_1c = 2;
+        entry_10 = obj;
+        entryId_14 = obj->field_08;
+        step_18 = 1;
+        state_1c = 2;
         field_20 = a2;
         field_24 = a3;
         field_2c = 10;
@@ -196,12 +196,12 @@ MATCH_FUNC(0x4A6B10)
 void C_cluster_4A6990::M_4A6B10(S4A6Child* obj)
 {
     if (obj) {
-        M_4A6DD0();
+        ReleaseEntry_4A6DD0();
         obj->field_28++;
-        field_10 = obj;
-        field_14 = obj->field_08;
-        field_18 = 1;
-        field_1c = 3;
+        entry_10 = obj;
+        entryId_14 = obj->field_08;
+        step_18 = 1;
+        state_1c = 3;
     }
 }
 
@@ -216,7 +216,7 @@ MATCH_FUNC(0x4A6B70)
 int C_cluster_4A6990::M_4A6B70()
 {
     int result = ((T4A6990*)this)->Other_4A6990();
-    field_1c = 6;
+    state_1c = 6;
     return result;
 }
 
@@ -224,7 +224,7 @@ int C_cluster_4A6990::M_4A6B70()
 // 0x6221BC table when 0<=a<0x20; then walk the +4 node chain and keep setting
 // the bit when a==2.
 MATCH_FUNC(0x4A6B90)
-void C_cluster_4A6990::M_4A6B90(int a, int b)
+void C_cluster_4A6990::SetCategory_4A6B90(int a, int b)
 {
     int mode = b;
     int cat = a;
@@ -234,12 +234,12 @@ void C_cluster_4A6990::M_4A6B90(int a, int b)
         if (mode == 1)
         {
             if (cat >= 0 && cat < 0x20)
-                p->field_30 |= g_6221bc[cat];
+                p->categoryMask_30 |= g_6221bc[cat];
         }
         else
         {
             if (cat >= 0 && cat < 0x20)
-                p->field_30 &= ~g_6221bc[cat];
+                p->categoryMask_30 &= ~g_6221bc[cat];
         }
         p = p->field_04;
         if (!p || cat != 2)
@@ -259,14 +259,14 @@ void C_cluster_4A6990::Save_4A6BF0(int fd)
     sub_4BEBD0(fd, this, 4);
     sub_4BEBD0(fd, &field_08, 4);
     sub_4BEBD0(fd, &field_0c, 4);
-    sub_4BEBD0(fd, &field_14, 4);
-    sub_4BEBD0(fd, &field_18, 4);
-    sub_4BEBD0(fd, &field_1c, 4);
+    sub_4BEBD0(fd, &entryId_14, 4);
+    sub_4BEBD0(fd, &step_18, 4);
+    sub_4BEBD0(fd, &state_1c, 4);
     sub_4BEBD0(fd, &field_20, 4);
     sub_4BEBD0(fd, &field_24, 4);
     sub_4BEBD0(fd, &field_28, 4);
     sub_4BEBD0(fd, &field_2c, 4);
-    int v = field_30;
+    int v = categoryMask_30;
     sub_4BEBD0(fd, &v, 4);
 }
 
@@ -283,25 +283,25 @@ void C_cluster_4A6990::Load_4A6C90(int fd)
         *(int*)this = -1;
     sub_4BE980(fd, &field_08, 4);
     sub_4BE980(fd, &field_0c, 4);
-    sub_4BE980(fd, &field_14, 4);
-    sub_4BE980(fd, &field_18, 4);
+    sub_4BE980(fd, &entryId_14, 4);
+    sub_4BE980(fd, &step_18, 4);
     if (g_6611fc <= 10.24f) {
         sub_4BE980(fd, &v, 4);
-        M_4A6B90(0, v);
+        SetCategory_4A6B90(0, v);
         if (g_6611fc >= 10.2f) {
             sub_4BE980(fd, &v, 4);
-            M_4A6B90(1, v);
+            SetCategory_4A6B90(1, v);
         }
-        M_4A6B90(1, 0);
+        SetCategory_4A6B90(1, 0);
     }
-    sub_4BE980(fd, &field_1c, 4);
+    sub_4BE980(fd, &state_1c, 4);
     sub_4BE980(fd, &field_20, 4);
     sub_4BE980(fd, &field_24, 4);
     sub_4BE980(fd, &field_28, 4);
     sub_4BE980(fd, &field_2c, 4);
     if (g_6611fc >= 10.25f) {
         sub_4BE980(fd, &v, 4);
-        field_30 = v;
+        categoryMask_30 = v;
     }
 }
 
@@ -309,20 +309,20 @@ void C_cluster_4A6990::Load_4A6C90(int fd)
 // entry is null, skip while the world list is locked (+0x29), decrement the
 // entry's +0x28 refcount and hand it back to the world when it reaches 0.
 MATCH_FUNC(0x4A6DD0)
-void C_cluster_4A6990::M_4A6DD0()
+void C_cluster_4A6990::ReleaseEntry_4A6DD0()
 {
-    if (field_14 == -1)
+    if (entryId_14 == -1)
         return;
-    if (!field_10)
+    if (!entry_10)
         return;
     if (*(char*)((char*)*(T4A6World**)((char*)g_6645c4 + 0x41c) + 0x29))
         return;
-    field_10->field_28--;
-    if (field_10->field_28 > 0)
+    entry_10->field_28--;
+    if (entry_10->field_28 > 0)
         return;
-    (*(T4A6World**)((char*)g_6645c4 + 0x41c))->M_5EAD90(field_10);
-    field_10 = 0;
-    field_14 = -1;
+    (*(T4A6World**)((char*)g_6645c4 + 0x41c))->M_5EAD90(entry_10);
+    entry_10 = 0;
+    entryId_14 = -1;
 }
 
 // 0x4A6E30/0x4A6E40 — static initializer of the zero float triple at

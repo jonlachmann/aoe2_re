@@ -260,7 +260,7 @@ void __cdecl sub_54E2E0(int id)
 {
 #ifndef MATCHED_NATIVE
     ((T422A80Chat*)g_664524)->Chat_422A80(*(int*)(g_7409EC + 0x98),
-        g_6645c4->slot09_41C920(id, g_7409F8, 0x100), -1, 0);
+        g_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
 
@@ -271,7 +271,7 @@ void __cdecl sub_54E320(int a, int b)
 #ifndef MATCHED_NATIVE
     int id = rand() % b + a;
     ((T422A80Chat*)g_664524)->Chat_422A80(*(int*)(g_7409EC + 0x98),
-        g_6645c4->slot09_41C920(id, g_7409F8, 0x100), -1, 0);
+        g_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
 
@@ -291,7 +291,7 @@ MATCH_FUNC(0x54E370)
 void __cdecl sub_54E370(int a)
 {
 #ifndef MATCHED_NATIVE
-    if ((char*)g_6645c4->M_41F840() == g_7409EC)
+    if ((char*)g_6645c4->CurrentPlayer_41F840() == g_7409EC)
         ((T422A80Call2*)g_664524)->M_422A80(*(int*)(g_7409EC + 0x98), ((T40E270*)g_7409F0)->M_40E270(a, -1, 0));
 #endif
 }
@@ -321,7 +321,7 @@ void __cdecl sub_54E420(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->slot09_41C920(id, g_7409F8, 0x100));
+    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 
@@ -372,7 +372,7 @@ void __cdecl sub_54E580(int id)
                 to[i] = 'Y';
         }
     }
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->slot09_41C920(id, g_7409F8, 0x100));
+    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 
@@ -422,7 +422,7 @@ void __cdecl sub_54E750(int id)
                 to[i] = 'Y';
         }
     }
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->slot09_41C920(id, g_7409F8, 0x100));
+    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 #pragma function(memset)
@@ -630,7 +630,7 @@ void __cdecl sub_54E9D0(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->slot09_41C920(v, g_7409F8, 0x100));
+    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(v, g_7409F8, 0x100));
 #endif
 }
 #pragma function(memset)
@@ -765,7 +765,7 @@ MATCH_FUNC(0x54EF50)
 void __cdecl sub_54EF50(int a)
 {
 #ifndef MATCHED_NATIVE
-    g_741f58->M_411AF0(*(int*)(g_7409EC + 0x9c), a);
+    g_741f58->DisableTimer_411AF0(*(int*)(g_7409EC + 0x9c), a);
 #endif
 }
 
@@ -782,7 +782,7 @@ MATCH_FUNC(0x54EF90)
 void __cdecl sub_54EF90(int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    g_741f58->M_411B10(*(int*)(g_7409EC + 0x9c), a, b);
+    g_741f58->EnableTimer_411B10(*(int*)(g_7409EC + 0x9c), a, b);
 #endif
 }
 
@@ -896,7 +896,7 @@ void __cdecl sub_54F100(int a)
 // [[g_7409EC + 0x8C] + 0x68] for kind 0/1.
 class T58E030 {
 public:
-    void M_58E030(short player, int kind, int v);
+    void SendAISettings_58E030(short player, int kind, int v);
 };
 MATCH_FUNC(0x54F120)
 void __cdecl sub_54F120(int kind, int v)
@@ -904,10 +904,10 @@ void __cdecl sub_54F120(int kind, int v)
 #ifndef MATCHED_NATIVE
     switch (kind) {
     case 1:
-        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->M_58E030(*(short*)(g_7409EC + 0x9c), 2, v);
+        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 2, v);
         break;
     case 0:
-        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->M_58E030(*(short*)(g_7409EC + 0x9c), 1, v);
+        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 1, v);
         break;
     }
 #endif
@@ -1011,13 +1011,13 @@ void __cdecl sub_54F320(int kind, int v)
         ((T579660*)g_7409E0)->M_579660(kind, v);
         break;
     case 0xdb:
-        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->M_58E030(*(short*)(g_7409EC + 0x9c), 4, v);
+        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 4, v);
         break;
     case 0xda:
-        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->M_58E030(*(short*)(g_7409EC + 0x9c), 3, v);
+        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 3, v);
         break;
     case 0x8f:
-        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->M_58E030(*(short*)(g_7409EC + 0x9c), 5, v);
+        (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 5, v);
         break;
     }
 #endif

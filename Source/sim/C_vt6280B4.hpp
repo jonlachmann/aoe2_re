@@ -83,7 +83,7 @@ public:
     virtual unsigned char Status_10();   // +0x10
     bool Check_4060A0();
     void Clear_4058C0();
-    void M_405F00(void* a1);
+    void Prepend_405F00(void* a1);
 };
 // Virtual view of the +0x08 unit (slots used by 0x53CF70).
 class T6280B4UnitV {
@@ -148,32 +148,32 @@ public:
 
 class C_vt6280B4 {
 public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
+    virtual void Destroy_00();
+    virtual void Setup_04();
+    virtual void Load_08();
+    virtual void NewList_0C();
+    virtual void Relink_10();
+    virtual void Save_14();
+    virtual void Type_18();
     virtual void Activate_53CD50(unsigned char on); // +0x1C
-    virtual void slot_08();
-    virtual void slot_09();
+    virtual void Validate_20();
+    virtual void Validate2_24();
     virtual unsigned char Update_53CF70();        // +0x28
-    virtual int Reset_53D750();                   // +0x2C
-    virtual int SetTarget_53D790(T6280B4Target* t, float x, float y, float z); // +0x30
-    virtual int SetTarget_53D7F0(T6280B4Target* t, float x, float y, float z); // +0x34
+    virtual int Stop_53D750();                   // +0x2C
+    virtual int MoveTo_53D790(T6280B4Target* t, float x, float y, float z); // +0x30
+    virtual int Work_53D7F0(T6280B4Target* t, float x, float y, float z); // +0x34
     virtual void slot_14();
     virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21(T6280B4Target* t);       // +0x54: 0x409AD0 set target
-    virtual void slot_22();
+    virtual void RemapTask_40();
+    virtual void RemapTask2_44();
+    virtual void StateName_48();
+    virtual void GetTarget_4C();
+    virtual void GetTarget2_50();
+    virtual void SetTarget_54(T6280B4Target* t);       // +0x54: 0x409AD0 set target
+    virtual void SetTarget2_58();
     virtual void SetState_53CD90(unsigned char s); // +0x5C
 
-    int M_53D0E0();               // find the next target (948 bytes)
+    int PickEnemy_53D0E0();               // find the next target (948 bytes)
     void M_53D4A0(int a1);
 
     // +0x00 vtable

@@ -74,7 +74,7 @@ public:
 #ifdef MATCHED_NATIVE
 // Under VC6 the dtor must stay undefined in this TU: a local definition made
 // the 0x494570 delete[] iterator push a null dtor.
-TPtListC0::~TPtListC0() { M_4A6ED0(); }
+TPtListC0::~TPtListC0() { ClearThunk_4A6ED0(); }
 #endif
 
 
@@ -404,7 +404,7 @@ void C_cluster_49B030::Reset_49B060()
     helper_1B8 = 0;
     SetSkip_49C270(0, 0, 0);
     SetHits_49C2C0(0, 0, 0);
-    Set_49C2F0(0, 0);
+    SetMargin_49C2F0(0, 0);
     for (int i = 0; i < 8; i++) {
         if (bufA_28[i] == 0)
             bufA_28[i] = sub_5F8F60(0x4000);
@@ -660,7 +660,7 @@ char C_cluster_49B030::Add_49B660(TObUnit* u)
     n->idx_14 = idx;
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653494), n->id_18, u->id_4, cls, cell, idx,
-                           g_6645c4->field_41c->world_time_10);
+                           g_6645c4->world_41C->world_time_10);
     switch (cls) {
     case 5:
         n->shape_0 = 2;
@@ -729,7 +729,7 @@ char C_cluster_49B030::Remove_49BBB0(TObUnit* u)
         return 0;
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6534c4), node->id_18, u->id_4, cls,
-                           g_6645c4->field_41c->world_time_10);
+                           g_6645c4->world_41C->world_time_10);
     Unlink_49C210(node);
     u->node_50 = 0;
     return 1;
@@ -899,10 +899,10 @@ char C_cluster_49B030::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
 
 // 0x49C1B0 — store the obstruction callback pointer and its context.
 MATCH_FUNC(0x49C1B0)
-void C_cluster_49B030::Set_49C1B0(void* cb, void* ctx)
+void C_cluster_49B030::SetCallback_49C1B0(TObCallback cb, int ctx)
 {
-    cb_1F0 = (TObCallback)cb;
-    cbCtx_1F4 = (int)ctx;
+    cb_1F0 = cb;
+    cbCtx_1F4 = ctx;
 }
 
 // 0x49C1D0 — unlink every node of the unit's +0x54 chain.
@@ -972,7 +972,7 @@ void C_cluster_49B030::SetHits_49C2C0(TObHit* hits, int* count, int max)
 
 // 0x49C2F0 — store the margin flag byte and the margin value.
 MATCH_FUNC(0x49C2F0)
-void C_cluster_49B030::Set_49C2F0(unsigned char a, float b)
+void C_cluster_49B030::SetMargin_49C2F0(unsigned char a, float b)
 {
     useMargin_1EA = a;
     margin_1EC = b;
@@ -1131,9 +1131,9 @@ char C_cluster_49B030::Any_49C760(int row, unsigned int a2, int* ids, int nids)
         char ok;
         unsigned char kind = it->cls_4;
         if (kind == 2 || kind == 3)
-            ok = this->M_49DEC0(it);
+            ok = this->HitSegmentAny_49DEC0(it);
         else if (kind == 5)
-            ok = this->M_49E5A0(it);
+            ok = this->HitBoxAny_49E5A0(it);
         else
             continue;
         if (ok)
@@ -1499,9 +1499,9 @@ char C_cluster_49B030::Collect_49D460(int row, int a2, int* n, TObNode** out, in
         char ok;
         unsigned char kind = it->cls_4;
         if (kind == 2 || kind == 3)
-            ok = this->M_49DB10(it);
+            ok = this->HitSegment_49DB10(it);
         else if (kind == 5)
-            ok = this->M_49E290(it);
+            ok = this->HitBox_49E290(it);
         else
             continue;
         if (ok) {
@@ -1630,7 +1630,7 @@ char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNod
 // arms, (float)/(double) casts on the ternary, `b > (double)a`, unary plus:
 // none moves it through the FPU (75-132 lines vs 106).
 WIP_FUNC(0x49DB10)
-char C_cluster_49B030::M_49DB10(TObNode* it)
+char C_cluster_49B030::HitSegment_49DB10(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     char hit = 0;
@@ -1688,7 +1688,7 @@ char C_cluster_49B030::M_49DB10(TObNode* it)
 // WIP: same min/max prologue difference as 0x49DB10; it also makes VC6
 // load v_20[2] before margin_1EC in the three `margin + x1` sums.
 WIP_FUNC(0x49DEC0)
-char C_cluster_49B030::M_49DEC0(TObNode* it)
+char C_cluster_49B030::HitSegmentAny_49DEC0(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     float minx = it->v_20[0] < it->v_20[2] ? it->v_20[0] : it->v_20[2];
@@ -1741,7 +1741,7 @@ char C_cluster_49B030::M_49DEC0(TObNode* it)
 // inverted fourth test keeps the shared `hit = 1` tail at the end; the
 // end-point tests are one || (first success jumps past the second).
 MATCH_FUNC(0x49E290)
-char C_cluster_49B030::M_49E290(TObNode* it)
+char C_cluster_49B030::HitBox_49E290(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     char hit = 0;
@@ -1795,7 +1795,7 @@ char C_cluster_49B030::M_49E290(TObNode* it)
 
 // 0x49E5A0 — 0x49E290 that stops at the first crossing edge.
 MATCH_FUNC(0x49E5A0)
-char C_cluster_49B030::M_49E5A0(TObNode* it)
+char C_cluster_49B030::HitBoxAny_49E5A0(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     if (useMargin_1EA) {

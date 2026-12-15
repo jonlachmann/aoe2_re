@@ -344,38 +344,38 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         {
             if (ids_1010[i] >= 0)
             {
-                g_6645c4->slot09_41C920(ids_1010[i], buf, 0xff);
+                g_6645c4->GetString_41C920(ids_1010[i], buf, 0xff);
                 if (buf[0])
                     strcpy(rows_0d[i], buf);
             }
         }
         if (slots_1068[0] >= 0)
         {
-            g_6645c4->slot09_41C920(slots_1068[0], buf, 0x1000);
+            g_6645c4->GetString_41C920(slots_1068[0], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 0);
         }
         if (slots_1068[1] >= 0)
         {
-            g_6645c4->slot09_41C920(slots_1068[1], buf, 0x1000);
+            g_6645c4->GetString_41C920(slots_1068[1], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 1);
         }
         if (slots_1068[2] >= 0)
         {
-            g_6645c4->slot09_41C920(slots_1068[2], buf, 0x1000);
+            g_6645c4->GetString_41C920(slots_1068[2], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 2);
         }
         if (slots_1068[3] >= 0)
         {
-            g_6645c4->slot09_41C920(slots_1068[3], buf, 0x1000);
+            g_6645c4->GetString_41C920(slots_1068[3], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 3);
         }
         if (slots_1068[4] >= 0)
         {
-            g_6645c4->slot09_41C920(slots_1068[4], buf, 0x1000);
+            g_6645c4->GetString_41C920(slots_1068[4], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 4);
         }
@@ -399,8 +399,8 @@ void C_vt623E5C::Reset_4CE130()
 {
     char str1[0x20];
     char str2[0x20];
-    g_6645c4->slot09_41C920(0xfae, str1, 0x1e);
-    g_6645c4->slot09_41C920(0xfaf, str2, 0x1e);
+    g_6645c4->GetString_41C920(0xfae, str1, 0x1e);
+    g_6645c4->GetString_41C920(0xfaf, str2, 0x1e);
     str_1054 = 0;
     str_1058 = 0;
     str_105c = 0;
@@ -586,7 +586,7 @@ void C_vt623E5C::Save_4CEDF0(int fd)
         sub_4BEBD0(fd, str_180c, (short)len);
     sub_5FCE14(bmp, "%s.bmp", str_180c);
     T623E5C19F0* o = new T623E5C19F0(bmp, -1, 0, 0, 0);
-    if (obj_19f0 && !o->field_0) {
+    if (obj_19f0 && !o->loaded_0) {
         delete o;
     } else {
         delete obj_19f0;

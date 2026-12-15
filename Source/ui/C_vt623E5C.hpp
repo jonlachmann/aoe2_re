@@ -16,7 +16,7 @@ public:
     ~T623E5C19F0();               // 0x4A9CA0 (same body as Dtor_4A9CA0)
     void Dtor_4A9CA0();
     void Save_4A9D00(int fd);     // 0x4A9D00
-    int field_0;                  // +0x00 loaded
+    int loaded_0;                  // +0x00 loaded
     char pad_04[0x24 - 4];        // 0x24 bytes
 };
 

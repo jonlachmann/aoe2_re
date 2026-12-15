@@ -86,7 +86,7 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
     g_6645c4->M_421A50();
     Init_4E8880();
     M_4E8C40();
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "cam", 0xc45b, 1)) {
         field_dc = 1;
         return;
@@ -110,7 +110,7 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
     b->f_2b4 = 0;
     if (!M_4A3D40(this, &f_978, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    f_978->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    f_978->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     M_4E8EA0();
     ((S4A1E50*)f_984)->M_4A1E50(1, 0);
     list[0] = (C_vt621F6C*)f_974;
@@ -198,7 +198,7 @@ MATCH_FUNC(0x4E8880)
 void C_vt624AF4::Init_4E8880()
 {
     f_7e8 = 0;
-    f_7e4 = 0;
+    title_7e4 = 0;
     f_984 = 0;
     f_988 = 0;
     f_7fc = 0;
@@ -206,9 +206,9 @@ void C_vt624AF4::Init_4E8880()
     f_804 = 0;
     f_808 = 0;
     f_80c = 0;
-    f_970 = 0;
-    f_974 = 0;
-    f_978 = 0;
+    back_btn_970 = 0;
+    main_menu_btn_974 = 0;
+    x_btn_978 = 0;
     f_97c = 0;
     f_980 = 0;
     g_6645c4->Set9BE_421C20(g_6645c4->Get_422320());
@@ -242,29 +242,29 @@ MATCH_FUNC(0x4E8A70)
 int C_vt624AF4::Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2)
 {
     if (who) {
-        if (who == f_970 && code == 1) {
+        if (who == back_btn_970 && code == 1) {
             OpenMission_4E9110();
             return 1;
         }
-        if (who == f_974 && code == 1) {
+        if (who == main_menu_btn_974 && code == 1) {
             g_6645c4->M_5BC9F0(0);
             g_6645c4->Hook_421E60();
             new T4E8A70Menu();
-            g_66EA48.M_49F770("Main Menu", 0);
-            g_66EA48.M_49F960("Campaign Game Screen");
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_66EA48.DestroyPanel_49F960("Campaign Game Screen");
             return 1;
         }
-        if (who == f_978 && code == 1) {
+        if (who == x_btn_978 && code == 1) {
             g_6645c4->M_5BC9F0(0);
             g_6645c4->M_41F5F0();
             return 1;
         }
         if ((code == 1 || code == 7) && (unsigned)id1 >= 1 && (unsigned)id1 <= 8) {
             int idx = id1 - 1;
-            ((T464FD0*)g_6645c4->field_1C)->M_464DB0(scen_8b0[idx]);
-            ((T464FD0*)g_6645c4->field_1C)->M_464FB0(idx + 1);
+            ((T464FD0*)g_6645c4->playerProfile_1C)->SelectCampaign_464DB0(scen_8b0[idx]);
+            ((T464FD0*)g_6645c4->playerProfile_1C)->M_464FB0(idx + 1);
             g_6645c4->SetByte_5B4550((unsigned char)(idx + 1));
-            slot_08(1);
+            SetRedraw_20(1);
             g_6645c4->M_41F8A0();
             OpenMission_4E9110();
             return 1;
@@ -377,7 +377,7 @@ void C_vt624AF4::M_4E8EA0()
     int cur;
     int i, j;
     char buf[8];
-    int n = ((T464FD0*)g_6645c4->field_1C)->GetTables(&names, &cur);
+    int n = ((T464FD0*)g_6645c4->playerProfile_1C)->GetTables(&names, &cur);
     if (!n)
         return;
     for (i = 0; i < n; i++)
@@ -395,21 +395,21 @@ void C_vt624AF4::M_4E8EA0()
     for (i = 0; i < n; i++)
         sub_5F90B0(names[i]);
     sub_5F90B0(names);
-    int* font = (int*)g_6645c4->Entry_41F6A0(6);
-    int pal = g_6645c4->Hook_41F6E0(0);
+    int* font = (int*)g_6645c4->Font_41F6A0(6);
+    int pal = g_6645c4->Sound_41F6E0(0);
     Set_4A64F0();
     for (j = 0; j < 8; j++)
     {
         if (a_830[j] != -1)
         {
-            f_810[j] = (C_vt621F6C*)new C_tpnl_btn((int)field_20, (int)this, pal, font[0], font[1],
-                                                  font[2], (int)field_208);
+            f_810[j] = (C_vt621F6C*)new C_tpnl_btn((int)render_area_20, (int)this, pal, font[0], font[1],
+                                                  font[2], (int)bg_pic_208);
             if (f_810[j])
             {
                 ((C_tpnl_btn*)f_810[j])->slot_007(a_830[j], a_850[j], a_870[j], a_890[j]);
                 ((C_tpnl_btn*)f_810[j])->M_5A6830(j * 4 + 1);
                 ((C_tpnl_btn*)f_810[j])->M_5A67B0(j * 4 + 2);
-                ((C_tpnl_btn*)f_810[j])->M_4AF4B0(0, j + 1, 0);
+                ((C_tpnl_btn*)f_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);
                 ((C_tpnl_btn*)f_810[j])->M_5A67A0();
                 M_4A6520(f_810[j], 0x28c58 + j * 30, 0x23);
             }
@@ -431,7 +431,7 @@ void C_vt624AF4::OpenMission_4E9110()
 {
     g_6645c4->Hook_421E60();
     new T4E91A0_4E91A0((void*)"", 0, 0, 1);
-    g_66EA48.M_49F770("Game Mission Dialog", 0);
-    g_66EA48.M_49F960("Campaign Game Screen");
+    g_66EA48.SetCurrentPanel_49F770("Game Mission Dialog", 0);
+    g_66EA48.DestroyPanel_49F960("Campaign Game Screen");
 }
 #endif

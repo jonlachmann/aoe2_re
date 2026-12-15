@@ -11,7 +11,7 @@
 class C_vt624AF4 : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* f_7e4;            // +0x7E4
+    C_vt621F6C* title_7e4;            // +0x7E4
     int f_7e8;                    // +0x7E8
     char pad_7ec[0x7fc - 0x7ec];
     C_vt621F6C* f_7fc;            // +0x7FC
@@ -30,9 +30,9 @@ public:
     int a_910[8];                 // +0x910
     int a_930[8];                 // +0x930
     int a_950[8];                 // +0x950
-    C_vt621F6C* f_970;            // +0x970 back button
-    C_vt621F6C* f_974;            // +0x974 main menu button
-    C_vt621F6C* f_978;            // +0x978
+    C_vt621F6C* back_btn_970;            // +0x970 back button
+    C_vt621F6C* main_menu_btn_974;            // +0x974 main menu button
+    C_vt621F6C* x_btn_978;            // +0x978
     C_vt621F6C* f_97c;            // +0x97C
     C_vt621F6C* f_980;            // +0x980
     C_vt621F6C* f_984;            // +0x984

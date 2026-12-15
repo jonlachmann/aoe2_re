@@ -27,11 +27,11 @@ C_vt6222D4* C_vt6222D4::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
     vtbl_00 = 0x6222d4;
     field_04 = -1;
     field_08 = -1;
-    field_ce62c = 0;
+    heap_count_ce62c = 0;
     field_ce630 = 0;
     field_0c = 0;
     field_10 = 0;
-    this->M_4A8320(a1, a2, a4, a5);
+    this->Init_4A8320(a1, a2, a4, a5);
     field_ce83c = -1;
     field_ce840 = -1;
     field_ce844 = -1;
@@ -61,7 +61,7 @@ void C_vt6222D4::SetVt_4A8310()
 // 0x4A8320 — initializer: store the passed extent/step pair, derive +4/+8 from
 // the optional subobject (a3), then clear the three regions and set the tail.
 MATCH_FUNC(0x4A8320)
-bool C_vt6222D4::M_4A8320(int a1, int a2, int a3, int a4)
+bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 {
     field_0c = a3;
     field_10 = a4;
@@ -85,10 +85,10 @@ bool C_vt6222D4::M_4A8320(int a1, int a2, int a3, int a4)
     memset(region_fe18, 0xff, 0x3f804);
     memset(region_4f61c, 0xff, 0x7f010);
 
-    field_ce62c = 0;
+    heap_count_ce62c = 0;
     field_ce630 = 0;
     field_ce634 = 0xf0;
-    field_ce638 = 0;
+    id_count_ce638 = 0;
     return true;
 }
 
@@ -274,7 +274,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
     }
     int mask1 = g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[u->master_08->terrain_6e]) ^ 0xff;
     int mask2 = (g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[u->master_08->terrain_6e]) ^ 0xff) | 0x4000;
-    field_ce638 = 0;
+    id_count_ce638 = 0;
     int ids[255];
     ids[0] = u->id_04;
     int nids = 1;
@@ -310,7 +310,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
     } else {
         field_ce634 += 8;
     }
-    field_ce62c = 1;
+    heap_count_ce62c = 1;
     field_ce630 = 0;
     int h = sub_4A9630(sx, sy, gx, gy);
     TPathNode_4A83B0 best;
@@ -330,7 +330,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
     if (((S48F970Get*)u->owner_0c)->Get_48F970() == 1)
         budget = d * 2500 / 100;
     int cx, cy;
-    while (field_ce62c > 0) {
+    while (heap_count_ce62c > 0) {
         if (g_64d4c8 != -1 && iter > budget)
             break;
         if (iter > 20000)
@@ -364,11 +364,11 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         }
         field_ce630++;
         {
-            int n = field_ce62c;
+            int n = heap_count_ce62c;
             heap_4f61c[1].x = heap_4f61c[n].x;
             heap_4f61c[1].y = heap_4f61c[n].y;
             heap_4f61c[1].cost = heap_4f61c[n].cost;
-            field_ce62c = n - 1;
+            heap_count_ce62c = n - 1;
             HeapDown(1);
         }
         int idx = cx * 255 + cy;
@@ -781,7 +781,7 @@ MATCH_FUNC(0x4A9A00)
 void C_vt6222D4::CopyIds_4A9A00(TIdSet_4A9A00* set)
 {
     set->count_04 = 0;
-    if (field_ce638 > 0)
-        for (int i = field_ce638; i >= 0; i--)
+    if (id_count_ce638 > 0)
+        for (int i = id_count_ce638; i >= 0; i--)
             set->AddUnique(list_ce63c[i]);
 }

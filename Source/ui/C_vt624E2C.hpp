@@ -10,10 +10,10 @@
 class C_vt624E2C : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* f_7e4;            // +0x7E4 list
+    C_vt621F6C* topic_list_7e4;            // +0x7E4 list
     C_vt621F6C* f_7e8;            // +0x7E8
     C_vt621F6C* f_7ec;            // +0x7EC
-    C_vt621F6C* f_7f0;            // +0x7F0
+    C_vt621F6C* text_7f0;            // +0x7F0
     C_vt621F6C* f_7f4;            // +0x7F4
     C_vt621F6C* f_7f8;            // +0x7F8
     C_vt621F6C* f_7fc;            // +0x7FC

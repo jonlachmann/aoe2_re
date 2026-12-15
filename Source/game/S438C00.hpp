@@ -8,7 +8,7 @@ class T4BEFD0;
 class S438C00 {
 public:
     char pad_00[0x104];
-    T4BEFD0* field_104;
+    T4BEFD0* frameTimer_104;
 
     int M_438C00();
 };

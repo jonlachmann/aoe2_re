@@ -4,13 +4,13 @@
 class Tc5E3100 {
 public:
     char pad_00[0x34];
-    void* field_34;
+    void* map_34;
     void Other_5E3100(int v);
 };
 
 class Tc5E3120 {
 public:
     char pad_00[0x34];
-    void* field_34;
+    void* map_34;
     void Other_5E3120(int v);
 };

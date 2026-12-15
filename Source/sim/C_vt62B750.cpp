@@ -295,7 +295,7 @@ void C_vt62B750::Added_5A46E0(S622368Ent* e, int a2, int a3)
         list_1C5C->AddHead_499D90(e);
         list_1C5C->MoveAfter_49A0E0(e, rand() * (list_1C5C->count_8 - 1) / 0x7fff);
     }
-    M_5A0F60(e, a2, a3);
+    AddObject_5A0F60(e, a2, a3);
 }
 
 // 0x5A4750 — object removed: drop a type-0x7E object from the +0x1C5C list,

@@ -62,7 +62,7 @@ public:
     void Other_4098D0(int a1);
 };
 MATCH_FUNC(0x53CD40)
-void C_vt628448::M_53CD40(int a1)
+void C_vt628448::Save_53CD40(int a1)
 {
     ((T4098D0*)this)->Other_4098D0(a1);
 }
@@ -106,11 +106,11 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         T53CD90Action4* a = new T53CD90Action4(unit_08, x_20, y_24, z_28, 0, owner_30->field_34);
         if (a)
         {
-            actions_34->M_405F00(a);
+            actions_34->Prepend_405F00(a);
             SetState_53CD90(6);
             return;
         }
-        slot_21(0);
+        SetTarget_54(0);
         x_20 = -1.0f;
         y_24 = -1.0f;
         z_28 = -1.0f;
@@ -128,11 +128,11 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         T53CD90Action5* a = new T53CD90Action5(unit_08, target_10, range, owner_30->field_34);
         if (a)
         {
-            actions_34->M_405F00(a);
+            actions_34->Prepend_405F00(a);
             SetState_53CD90(6);
             return;
         }
-        slot_21(0);
+        SetTarget_54(0);
         x_20 = -1.0f;
         y_24 = -1.0f;
         z_28 = -1.0f;
@@ -166,7 +166,7 @@ unsigned char C_vt6280B4::Update_53CF70()
             x_20 = -1.0f;
             y_24 = -1.0f;
             z_28 = -1.0f;
-            slot_21(0);
+            SetTarget_54(0);
         }
     }
     switch (state_0c)
@@ -181,7 +181,7 @@ unsigned char C_vt6280B4::Update_53CF70()
         break;
     case 6:
     {
-        int t = M_53D0E0();
+        int t = PickEnemy_53D0E0();
         if (t)
         {
             actions_34->Clear_4058C0();
@@ -216,7 +216,7 @@ extern float g_628114;
 // RA-CS: orig computes y1 before x1, keeps cx in di (`mov di,ax`), x0 in ebp,
 // map in ebx; permute.py --climb 8 finds nothing further.
 WIP_FUNC(0x53D0E0)
-int C_vt6280B4::M_53D0E0()
+int C_vt6280B4::PickEnemy_53D0E0()
 {
     T6280B4Unit* u = unit_08;
     short cx = (short)u->x_38;
@@ -328,7 +328,7 @@ int C_vt6280B4::M_53D0E0()
 // 0x53D750 — vtable +0x2C: drop a running action (clear the list, reset the
 // position, clear the target), then state 6.
 MATCH_FUNC(0x53D750)
-int C_vt6280B4::Reset_53D750()
+int C_vt6280B4::Stop_53D750()
 {
     if (actions_34->Check_4060A0())
     {
@@ -336,7 +336,7 @@ int C_vt6280B4::Reset_53D750()
         x_20 = -1.0f;
         y_24 = -1.0f;
         z_28 = -1.0f;
-        slot_21(0);
+        SetTarget_54(0);
     }
     SetState_53CD90(6);
     return 1;
@@ -345,12 +345,12 @@ int C_vt6280B4::Reset_53D750()
 // 0x53D790 — vtable +0x30: attack a target object (state 5) or move to a
 // position (state 4).
 MATCH_FUNC(0x53D790)
-int C_vt6280B4::SetTarget_53D790(T6280B4Target* t, float x, float y, float z)
+int C_vt6280B4::MoveTo_53D790(T6280B4Target* t, float x, float y, float z)
 {
     if (t)
     {
-        slot_21(0);
-        slot_21(t);
+        SetTarget_54(0);
+        SetTarget_54(t);
         SetState_53CD90(5);
         return 1;
     }
@@ -363,15 +363,15 @@ int C_vt6280B4::SetTarget_53D790(T6280B4Target* t, float x, float y, float z)
 
 // 0x53D7F0 — vtable +0x34: as 0x53D790 without dropping the old target first.
 MATCH_FUNC(0x53D7F0)
-int C_vt6280B4::SetTarget_53D7F0(T6280B4Target* t, float x, float y, float z)
+int C_vt6280B4::Work_53D7F0(T6280B4Target* t, float x, float y, float z)
 {
     if (t)
     {
-        slot_21(t);
+        SetTarget_54(t);
         SetState_53CD90(5);
         return 1;
     }
-    slot_21(0);
+    SetTarget_54(0);
     x_20 = x;
     y_24 = y;
     z_28 = z;

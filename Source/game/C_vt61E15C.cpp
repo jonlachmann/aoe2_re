@@ -152,7 +152,7 @@ MATCH_FUNC(0x423260)
 C_vt61E15C* C_vt61E15C::Init_423260(int fd)
 {
     *(int*)this = 0x61e15c;
-    rge_read_4BE980(fd, &field_04, 4);
+    rge_read_4BE980(fd, &type_04, 4);
     rge_read_4BE980(fd, &f_0C, 4);
     rge_read_4BE980(fd, &f_10, 4);
     rge_read_4BE980(fd, &f_14, 4);
@@ -162,7 +162,7 @@ C_vt61E15C* C_vt61E15C::Init_423260(int fd)
     rge_read_4BE980(fd, &f_24, 4);
     rge_read_4BE980(fd, &f_28, 4);
     map_08 = 0;
-    if (field_04 == 10)
+    if (type_04 == 10)
     {
         map_08 = (unsigned char*)sub_5F8F60(0x100);
         void* f = sub_5FCE01("data\\shadow.col", "r");
@@ -201,7 +201,7 @@ MATCH_FUNC(0x423380)
 C_vt61E15C* C_vt61E15C::Init_423380(void* f, int type)
 {
     *(int*)this = 0x61e15c;
-    field_04 = type;
+    type_04 = type;
     ((Fscanf8Fn_423380)sub_5FE1FC)(f, "%d %d %d %d %d %d %d %d", &f_0C, &f_10, &f_14, &f_18,
                                    &f_1C, &f_20, &f_24, &f_28);
     map_08 = 0;
@@ -251,7 +251,7 @@ C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0
         target.g = tint->g;
         target.f = tint->f;
     }
-    field_04 = -1;
+    type_04 = -1;
     f_0C = -1;
     f_10 = -1;
     f_14 = -1;
@@ -298,7 +298,7 @@ MATCH_FUNC(0x4235C0)
 void C_vt61E15C::Other_4235c0()
 {
     void* p = map_08;
-    field_00 = 0x61e15c;
+    vptr_00 = 0x61e15c;
     if (p)
     {
         sub_5F90B0(p);
@@ -311,7 +311,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4235F0)
 void C_vt61E15C::Save_4235F0(int fd)
 {
-    sub_4BEBD0(fd, &field_04, 4);
+    sub_4BEBD0(fd, &type_04, 4);
     sub_4BEBD0(fd, &f_0C, 4);
     sub_4BEBD0(fd, &f_10, 4);
     sub_4BEBD0(fd, &f_14, 4);

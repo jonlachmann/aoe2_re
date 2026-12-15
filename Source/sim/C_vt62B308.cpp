@@ -28,7 +28,7 @@ public:
     C_vt62B308_599220(int fd, int* remap, char world);
     virtual void vslot_00();
     void Vt_599820(int a1);
-    void M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10);
+    void SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10);
     int f916c[4];                 // +0x916C
     char pad_917c[4];
     T599220Entry tab_9180[0x100]; // +0x9180
@@ -55,26 +55,26 @@ C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
         tab_9180[i].tile[2] = -1;
         tab_9180[i].tile[3] = -1;
     }
-    M_599DD0(1, 0, 0, 0, 0x108, 0x10, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, 1, 0, 0, 0x108, 0x12, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, 0, 1, 0, 0x108, 0x11, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, 0, 0, 1, 0x108, 0x13, -1, -1, 1.5f, 1.5f);
-    M_599DD0(-1, 0, 0, 0, 0x10a, 0x14, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, -1, 0, 0, 0x109, 0x16, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, 0, -1, 0, 0x10a, 0x15, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, 0, 0, -1, 0x109, 0x17, -1, -1, 1.5f, 1.5f);
-    M_599DD0(-1, 1, 0, 0, 0x10e, 0, -1, -1, 1.5f, 2.0f);
-    M_599DD0(0, -1, -1, 0, 0x110, 9, -1, -1, 1.0f, 2.0f);
-    M_599DD0(0, 0, 1, -1, 0x10c, 6, -1, -1, 1.0f, 1.5f);
-    M_599DD0(1, 0, 0, 1, 0x108, 3, -1, -1, 1.5f, 1.5f);
-    M_599DD0(1, -1, 0, 0, 0x10b, 0xc, -1, -1, 2.0f, 1.5f);
-    M_599DD0(0, 1, 1, 0, 0x108, 0xf, -1, -1, 1.5f, 1.5f);
-    M_599DD0(0, 0, -1, 1, 0x10d, 0xe, -1, -1, 1.5f, 1.0f);
-    M_599DD0(-1, 0, 0, -1, 0x10f, 0xd, -1, -1, 2.0f, 1.0f);
-    M_599DD0(1, 0, 1, 0, 0x108, 4, 0x108, 5, 1.5f, 1.5f);
-    M_599DD0(0, 1, 0, 1, 0x108, 1, 0x108, 2, 1.5f, 1.5f);
-    M_599DD0(-1, 0, -1, 0, 0x10a, 0xb, 0x10a, 0xa, 1.5f, 1.5f);
-    M_599DD0(0, -1, 0, -1, 0x109, 8, 0x109, 7, 1.5f, 1.5f);
+    SetEntry_599DD0(1, 0, 0, 0, 0x108, 0x10, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 1, 0, 0, 0x108, 0x12, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 0, 1, 0, 0x108, 0x11, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 0, 0, 1, 0x108, 0x13, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(-1, 0, 0, 0, 0x10a, 0x14, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, -1, 0, 0, 0x109, 0x16, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 0, -1, 0, 0x10a, 0x15, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 0, 0, -1, 0x109, 0x17, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(-1, 1, 0, 0, 0x10e, 0, -1, -1, 1.5f, 2.0f);
+    SetEntry_599DD0(0, -1, -1, 0, 0x110, 9, -1, -1, 1.0f, 2.0f);
+    SetEntry_599DD0(0, 0, 1, -1, 0x10c, 6, -1, -1, 1.0f, 1.5f);
+    SetEntry_599DD0(1, 0, 0, 1, 0x108, 3, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(1, -1, 0, 0, 0x10b, 0xc, -1, -1, 2.0f, 1.5f);
+    SetEntry_599DD0(0, 1, 1, 0, 0x108, 0xf, -1, -1, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 0, -1, 1, 0x10d, 0xe, -1, -1, 1.5f, 1.0f);
+    SetEntry_599DD0(-1, 0, 0, -1, 0x10f, 0xd, -1, -1, 2.0f, 1.0f);
+    SetEntry_599DD0(1, 0, 1, 0, 0x108, 4, 0x108, 5, 1.5f, 1.5f);
+    SetEntry_599DD0(0, 1, 0, 1, 0x108, 1, 0x108, 2, 1.5f, 1.5f);
+    SetEntry_599DD0(-1, 0, -1, 0, 0x10a, 0xb, 0x10a, 0xa, 1.5f, 1.5f);
+    SetEntry_599DD0(0, -1, 0, -1, 0x109, 8, 0x109, 7, 1.5f, 1.5f);
 }
 #endif
 
@@ -419,7 +419,7 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
 // 0x599DD0 — compute the +0x9180 table entry index from (a1..a4), then store
 // a5..a8, the float a9 at +0x91A0, a10 at +0x91A4, and a1..a4 at +0x9190..9C.
 MATCH_FUNC(0x599DD0)
-void C_vt62B308::M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
+void C_vt62B308::SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
                           int a7, int a8, float a9, int a10)
 {
     int i = a2 + a1 * 4;
@@ -462,7 +462,7 @@ struct S599FD0Item {
     float f_3c;
 };
 MATCH_FUNC(0x599FD0)
-S59A0Rect C_vt62B308::M_599FD0(S599FD0Item* item)
+S59A0Rect C_vt62B308::ItemRect_599FD0(S599FD0Item* item)
 {
     S59A0Rect r;
     r.f0 = 0;
@@ -582,7 +582,7 @@ bool C_vt62B308::M_59A080(int a1, int a2, int a3, int a4)
 // player's +0xC0 vector, destroy the object through its slot 0, zero
 // rect[opposite-dir] and rebuild the footprint through 59A0C0(x, y, rect).
 MATCH_FUNC(0x59A240)
-void C_vt62B308::M_59A240(int x, int y, int dir)
+void C_vt62B308::Step_59A240(int x, int y, int dir)
 {
     switch (dir)
     {
@@ -608,9 +608,9 @@ void C_vt62B308::M_59A240(int x, int y, int dir)
         break;
     }
 
-    S599FD0Item* found = M_599E60(x, y);
+    S599FD0Item* found = FindTileObj_599E60(x, y);
     S59A0Rect rect;
-    rect = M_599FD0(found);
+    rect = ItemRect_599FD0(found);
     if (found == 0)
         return;
 
@@ -626,14 +626,14 @@ void C_vt62B308::M_59A240(int x, int y, int dir)
     }
 
     found->D_00(1);
-    int k = M_59A3B0(dir);
+    int k = Opposite_59A3B0(dir);
     ((int*)&rect)[k] = 0;
     M_59A0C0(x, y, rect);
 }
 
 // 0x59A3B0 — return the opposite direction (dir + 2 modulo 4).
 MATCH_FUNC(0x59A3B0)
-int C_vt62B308::M_59A3B0(int dir)
+int C_vt62B308::Opposite_59A3B0(int dir)
 {
     int d = dir + 2;
     if (d >= 4)
@@ -676,17 +676,17 @@ public:
 // every set direction of its +0x9180 tuple, enqueue its 3x3 footprint on the
 // current player's +0xC0 vector and delete it.
 MATCH_FUNC(0x59A8C0)
-void C_vt62B308::M_59A8C0(int x, int y)
+void C_vt62B308::RemoveItem_59A8C0(int x, int y)
 {
-    S599FD0Item* found = M_599E60(x, y);
-    S59A0Rect rect = M_599FD0(found);
+    S599FD0Item* found = FindTileObj_599E60(x, y);
+    S59A0Rect rect = ItemRect_599FD0(found);
     if (found == 0)
         return;
-    rect = M_599FD0(found);
+    rect = ItemRect_599FD0(found);
     for (int k = 0; k < 4; k++)
     {
         if (((int*)&rect)[k])
-            M_59A240(x, y, k);
+            Step_59A240(x, y, k);
     }
     for (int i = -1; i < 2; i++)
     {
@@ -774,7 +774,7 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     }
     t1 = M_59A3D0(oldx, *(int*)((char*)this + 0x9170), mode, 0,
                    *(int*)((char*)this + 0x917c));
-    t2 = M_59A3B0(mode);   // 0x59A3B0 (own method; S59A3B0 in free_sim is its folded twin)
+    t2 = Opposite_59A3B0(mode);   // 0x59A3B0 (own method; S59A3B0 in free_sim is its folded twin)
     *(int*)((char*)this + 0x917c) = t2;
     *(int*)((char*)this + 0x916c) = qx;
     *(int*)((char*)this + 0x9170) = qy;
@@ -789,7 +789,7 @@ fail:
 // (a1,a2) cell differs, then forward the six bounds to the inherited line
 // drawer and report success.
 MATCH_FUNC(0x59AB70)
-bool C_vt62B308::M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
+bool C_vt62B308::Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (*(int*)((char*)this + 0x9174) != a1 / 3 ||
         *(int*)((char*)this + 0x9178) != a2 / 3)

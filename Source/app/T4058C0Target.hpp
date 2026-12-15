@@ -17,13 +17,13 @@ public:
     virtual void Update_18(int a1);    // slot +0x18 (0x408990)
     T4058C0Target(C_vt61CE24* owner);  // 0x405790 (0x407F50)
     char pad_04[4];
-    void* field_08;               // +0x08 (0x4088C0)
+    void* head_08;               // +0x08 (0x4088C0)
 
     void Clear_4058C0();          // unresolved callee at 0x4058C0
-    void Hook_405FD0();           // unresolved callee at 0x405FD0
+    void PopFront_405FD0();           // unresolved callee at 0x405FD0
     void Clear_405860();          // unresolved callee at 0x405860
     void Method_405880(void* a1); // unresolved callee at 0x405880
-    int Get_4060F0();             // 0x4060F0 (0x4088A0)
+    int IsBusy_4060F0();             // 0x4060F0 (0x4088A0)
     int Find_4060B0(int a1);      // 0x4060B0 (0x4087D0)
     void Load_4057F0(int fd);     // 0x4057F0 (0x407ED0)
     int Find_406110(void* target, float x, float y, float z);  // 0x406110 (0x408200)

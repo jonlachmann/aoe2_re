@@ -93,7 +93,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     field_81c = 0;
     field_820 = 0;
     field_824 = 0;
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr4", 0xc386, 1)) {
         field_dc = 1;
         return;
@@ -122,10 +122,10 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     M_4A3D40(this, &field_80c, 0xfa1, 0, 0xd4, 0x226, 0xaf, 0x25, 0, 0, 0);
     M_4A3D40(this, &field_810, 0xfa2, 0, 0x19c, 0x226, 0xaf, 0x25, 0, 0, 0);
     C_pnl_btn* b = field_810;
-    b->field_2a8 = 0x1b;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
     list[0] = field_828;
     list[1] = field_814;
     list[2] = field_7f8;
@@ -139,7 +139,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     SetCurrChild_4A1DD0(field_828);
     FillScenarios_4D4710();
     FillCampaigns_4D4600();
-    field_7fc->M_4BD5E0();
+    field_7fc->Clear_4BD5E0();
     Open_4D48E0();
     field_7e4 = 0;
 }
@@ -222,8 +222,8 @@ public:
 MATCH_FUNC(0x4D4480)
 C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
 {
-    g_66EA48.M_49F960("Cancel Dialog");
-    g_66EA48.M_49F960("Load Dialog");
+    g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+    g_66EA48.DestroyPanel_49F960("Load Dialog");
     if (field_7e8)
         delete field_7e8;
     if (field_7f0)
@@ -273,8 +273,8 @@ void C_vt6242DC::FillCampaigns_4D4600()
     long h;
     int len;
 
-    field_828->M_4B27F0(1);
-    field_828->M_4B2AD0();
+    campaign_drop_828->M_4B27F0(1);
+    campaign_drop_828->Clear_4B2AD0();
     sub_5FCE14(buf, "%s*.cpn", (char*)g_6645c4->field_24 + 0xe49);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
@@ -285,12 +285,12 @@ void C_vt6242DC::FillCampaigns_4D4600()
             sub_5FCB40(buf, fd.name, len);
             buf[len] = 0;
             if (sub_5FF7F0(buf, "cam", 3) != 0 || len != 4)
-                field_828->M_4B2910(buf, 0);
+                campaign_drop_828->AddText_4B2910(buf, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
-    field_828->SetCurrChild_4A1DD0(field_808);
-    SetCurrChild_4A1DD0(field_828);
-    SetCurrChild_4A1DD0(field_810);
+    campaign_drop_828->SetCurrChild_4A1DD0(name_edit_808);
+    SetCurrChild_4A1DD0(campaign_drop_828);
+    SetCurrChild_4A1DD0(exit_btn_810);
 #endif
 }
 
@@ -305,8 +305,8 @@ void C_vt6242DC::FillScenarios_4D4710()
     long h;
     int len;
 
-    field_7f8->field_174 = 1;
-    field_7f8->M_4BD5E0();
+    scenario_list_7f8->bulkAdd_174 = 1;
+    scenario_list_7f8->Clear_4BD5E0();
     sub_5FCE14(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
@@ -316,7 +316,7 @@ void C_vt6242DC::FillScenarios_4D4710()
             len = strlen(fd.name) - 4;
             sub_5FCB40(buf, fd.name, len);
             buf[len] = 0;
-            field_7f8->Other_4BCF90((int)buf, 0, 0);
+            scenario_list_7f8->AddLine_4BCF90((int)buf, 0, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
 #endif
@@ -330,15 +330,15 @@ void C_vt6242DC::LoadCampaign_4D47E0()
     int n;
     int i;
 
-    if (field_82c)
+    if (campaign_82c)
     {
-        field_7fc->M_4BD5E0();
-        n = field_82c->GetNames_4228F0(&names);
+        campaign_list_7fc->Clear_4BD5E0();
+        n = campaign_82c->GetNames_4228F0(&names);
         if (names)
         {
             for (i = 0; i < n; i++)
             {
-                field_7fc->Other_4BCF90((int)names[i], 0, 0);
+                campaign_list_7fc->AddLine_4BCF90((int)names[i], 0, 0);
                 sub_5F90B0(names[i]);
             }
             sub_5F90B0(names);
@@ -351,14 +351,14 @@ void C_vt6242DC::LoadCampaign_4D47E0()
 MATCH_FUNC(0x4D4860)
 bool C_vt6242DC::CheckScenarios_4D4860()
 {
-    int n = field_7fc->M_4BCE40();
+    int n = campaign_list_7fc->GetLineCount_4BCE40();
     int i;
 
     for (i = 0; i < n; i++)
-        if (field_7f8->M_4BD430((char*)field_7fc->slot_71(i)) == -1)
+        if (scenario_list_7f8->FindText_4BD430((char*)campaign_list_7fc->GetLineText_11C(i)) == -1)
             return false;
     for (i = 0; i < n; i++)
-        field_7f8->M_4BD310(field_7f8->M_4BD430((char*)field_7fc->slot_71(i)));
+        scenario_list_7f8->RemoveLine_4BD310(scenario_list_7f8->FindText_4BD430((char*)campaign_list_7fc->GetLineText_11C(i)));
     return true;
 }
 
@@ -376,24 +376,24 @@ void C_vt6242DC::Open_4D48E0()
 
     if (M_4D5340())
     {
-        sub_499BC0(&fname, field_808->GetText_4B32E0(), ".cpn");
+        sub_499BC0(&fname, name_edit_808->GetText_4B32E0(), ".cpn");
         sub_499BC0(&path, (char*)g_6645c4->field_24 + 0xe49, fname);
         if (sub_5FEB15(path, &fd) != -1)
         {
-            field_82c = (C_cluster_422460*)new T4D4A30Cpn(fname);
+            campaign_82c = (C_cluster_422460*)new T4D4A30Cpn(fname);
             FillScenarios_4D4710();
             LoadCampaign_4D47E0();
             ok = CheckScenarios_4D4860();
-            delete (T4D4A30Cpn*)field_82c;
-            field_82c = 0;
+            delete (T4D4A30Cpn*)campaign_82c;
+            campaign_82c = 0;
             if (ok)
                 goto done;
         }
-        field_7fc->M_4BD5E0();
+        campaign_list_7fc->Clear_4BD5E0();
 done:
         sub_5F90B0(fname);
         sub_5F90B0(path);
-        field_7e4 = 0;
+        modified_7e4 = 0;
     }
 }
 #endif
@@ -415,30 +415,30 @@ void C_vt6242DC::Save_4D4A30()
     g_6645c4->Hook_421E60();
     if (!M_4D5340())
         return;
-    name = field_808->GetText_4B32E0();
+    name = name_edit_808->GetText_4B32E0();
     if (name)
     {
         if (*name == 0 || *name == ' ')
         {
-            M_4A5CE0(0x2bcc, 0, 0x1c2, 0x64, 1);
+            MessageBoxId_4A5CE0(0x2bcc, 0, 0x1c2, 0x64, 1);
             return;
         }
         sub_499BC0(&fname, name, ".cpn");
-        n = field_7fc->M_4BCE40();
+        n = campaign_list_7fc->GetLineCount_4BCE40();
         if (n > 0)
         {
             disp = (char**)sub_5F8FF0(n, 4);
             files = (char**)sub_5F8FF0(n, 4);
             for (i = 0; i < n; i++)
             {
-                sub_499C40(&disp[i], (char*)field_7fc->slot_71(i));
-                sub_499C40(&files[i], (char*)field_7fc->slot_71(i));
+                sub_499C40(&disp[i], (char*)campaign_list_7fc->GetLineText_11C(i));
+                sub_499C40(&files[i], (char*)campaign_list_7fc->GetLineText_11C(i));
                 sub_499BC0(&files[i], files[i], ".scn");
             }
             cpn = new T4D4A30Cpn(fname, name, n, files, disp);
-            field_82c = (C_cluster_422460*)cpn;
+            campaign_82c = (C_cluster_422460*)cpn;
             delete cpn;
-            field_82c = 0;
+            campaign_82c = 0;
             for (i = 0; i < n; i++)
             {
                 sub_5F90B0(disp[i]);
@@ -448,59 +448,59 @@ void C_vt6242DC::Save_4D4A30()
             sub_5F90B0(files);
         }
         else
-            M_4A5CE0(0x2bcb, 0, 0x1c2, 0x64, 1);
+            MessageBoxId_4A5CE0(0x2bcb, 0, 0x1c2, 0x64, 1);
         sub_5F90B0(fname);
         FillCampaigns_4D4600();
         g_6645c4->M_421A50();
     }
-    field_7e4 = 0;
+    modified_7e4 = 0;
 }
 
 // 0x4D4C60 — move the selected available scenario into the campaign list.
 MATCH_FUNC(0x4D4C60)
 void C_vt6242DC::Add_4D4C60()
 {
-    char* t = (char*)field_7f8->M_4BD490();
+    char* t = (char*)scenario_list_7f8->GetCurLineValue_4BD490();
     if (t && *t)
     {
-        field_7fc->Other_4BCF90((int)t, 0, 0);
-        field_7fc->M_4BCEB0(field_7fc->M_4BD430(t));
-        field_7f8->M_4BD310(field_7f8->M_4BD3E0());
-        field_7fc->Hook_4B60B0(1, field_7fc->M_4BD3E0(), 1);
+        campaign_list_7fc->AddLine_4BCF90((int)t, 0, 0);
+        campaign_list_7fc->SetCurLine_4BCEB0(campaign_list_7fc->FindText_4BD430(t));
+        scenario_list_7f8->RemoveLine_4BD310(scenario_list_7f8->GetSelection_4BD3E0());
+        campaign_list_7fc->MoveSelection_4B60B0(1, campaign_list_7fc->GetSelection_4BD3E0(), 1);
     }
-    field_7e4 = 1;
+    modified_7e4 = 1;
 }
 
 // 0x4D4CE0 — move the selected campaign scenario back to the available list.
 MATCH_FUNC(0x4D4CE0)
 void C_vt6242DC::Remove_4D4CE0()
 {
-    char* t = (char*)field_7fc->M_4BD490();
+    char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
     if (t && *t)
     {
-        field_7f8->Other_4BCF90((int)t, 0, 0);
-        field_7f8->M_4BCEB0(field_7f8->M_4BD430(t));
-        field_7fc->M_4BD310(field_7fc->M_4BD3E0());
-        field_7f8->Hook_4B60B0(1, field_7f8->M_4BD3E0(), 1);
+        scenario_list_7f8->AddLine_4BCF90((int)t, 0, 0);
+        scenario_list_7f8->SetCurLine_4BCEB0(scenario_list_7f8->FindText_4BD430(t));
+        campaign_list_7fc->RemoveLine_4BD310(campaign_list_7fc->GetSelection_4BD3E0());
+        scenario_list_7f8->MoveSelection_4B60B0(1, scenario_list_7f8->GetSelection_4BD3E0(), 1);
     }
-    field_7e4 = 1;
+    modified_7e4 = 1;
 }
 
 // 0x4D4D60 — move the selected campaign scenario one row up.
 MATCH_FUNC(0x4D4D60)
 void C_vt6242DC::MoveUp_4D4D60()
 {
-    if (field_7fc->M_4BD3E0() > 0)
+    if (campaign_list_7fc->GetSelection_4BD3E0() > 0)
     {
-        char* t = (char*)field_7fc->M_4BD490();
+        char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
         if (t && *t)
         {
-            field_7fc->M_4BD000(field_7fc->M_4BD3E0() - 1, (int)t, 0, 0);
-            field_7fc->M_4BD310(field_7fc->M_4BD3E0() + 1);
-            field_7fc->M_4BCEB0(field_7fc->M_4BD3E0() - 1);
-            field_7fc->Hook_4B60B0(1, field_7fc->M_4BD3E0(), 1);
+            campaign_list_7fc->InsertLineText_4BD000(campaign_list_7fc->GetSelection_4BD3E0() - 1, (int)t, 0, 0);
+            campaign_list_7fc->RemoveLine_4BD310(campaign_list_7fc->GetSelection_4BD3E0() + 1);
+            campaign_list_7fc->SetCurLine_4BCEB0(campaign_list_7fc->GetSelection_4BD3E0() - 1);
+            campaign_list_7fc->MoveSelection_4B60B0(1, campaign_list_7fc->GetSelection_4BD3E0(), 1);
         }
-        field_7e4 = 1;
+        modified_7e4 = 1;
     }
 }
 
@@ -508,18 +508,18 @@ void C_vt6242DC::MoveUp_4D4D60()
 MATCH_FUNC(0x4D4E00)
 void C_vt6242DC::MoveDown_4D4E00()
 {
-    int last = field_7fc->M_4BCE40() - 1;
-    if (field_7fc->M_4BD3E0() < last)
+    int last = campaign_list_7fc->GetLineCount_4BCE40() - 1;
+    if (campaign_list_7fc->GetSelection_4BD3E0() < last)
     {
-        char* t = (char*)field_7fc->M_4BD490();
+        char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
         if (t && *t)
         {
-            field_7fc->M_4BD000(field_7fc->M_4BD3E0() + 2, (int)t, 0, 0);
-            field_7fc->M_4BD310(field_7fc->M_4BD3E0());
-            field_7fc->M_4BCEB0(field_7fc->M_4BD3E0() + 1);
-            field_7fc->Hook_4B60B0(1, field_7fc->M_4BD3E0(), 1);
+            campaign_list_7fc->InsertLineText_4BD000(campaign_list_7fc->GetSelection_4BD3E0() + 2, (int)t, 0, 0);
+            campaign_list_7fc->RemoveLine_4BD310(campaign_list_7fc->GetSelection_4BD3E0());
+            campaign_list_7fc->SetCurLine_4BCEB0(campaign_list_7fc->GetSelection_4BD3E0() + 1);
+            campaign_list_7fc->MoveSelection_4B60B0(1, campaign_list_7fc->GetSelection_4BD3E0(), 1);
         }
-        field_7e4 = 1;
+        modified_7e4 = 1;
     }
 }
 
@@ -543,99 +543,99 @@ int C_vt6242DC::Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4)
     if (!who)
         return M_4A6360((T4A6360Panel*)who, code, a3, a4);
     {
-        if (who == field_828 && code == 2)
+        if (who == campaign_drop_828 && code == 2)
         {
-            field_828->SetCurrChild_4A1DD0(field_808);
-            SetCurrChild_4A1DD0(field_828);
+            campaign_drop_828->SetCurrChild_4A1DD0(name_edit_808);
+            SetCurrChild_4A1DD0(campaign_drop_828);
         }
         else if (code == 3)
         {
-            if (who == field_7f8)
+            if (who == scenario_list_7f8)
                 Add_4D4C60();
-            else if (who == field_7fc)
+            else if (who == campaign_list_7fc)
                 Remove_4D4CE0();
         }
-        if (who == field_828 && code == 0)
+        if (who == campaign_drop_828 && code == 0)
         {
-            if (field_7e4 > 0 && field_7fc->M_4BCE40() > 0)
+            if (modified_7e4 > 0 && campaign_list_7fc->GetLineCount_4BCE40() > 0)
             {
                 if (!M_4D5340())
                     return 1;
                 Hook_4A2140(0x2bc9, fmt1, 0x100);
-                sub_5FCE14(buf, fmt1, field_808->GetText_4B32E0());
-                M_4A6090(buf, "Load Dialog", 0x1c2, 0x64);
+                sub_5FCE14(buf, fmt1, name_edit_808->GetText_4B32E0());
+                YesNoDialog_4A6090(buf, "Load Dialog", 0x1c2, 0x64);
             }
             else
             {
-                ((C_pnl_edit*)field_808)->M_4B3160(field_828->M_4B2A50());
+                ((C_pnl_edit*)name_edit_808)->SetText_4B3160(campaign_drop_828->GetSelectedText_4B2A50());
                 Open_4D48E0();
             }
         }
         else if (code == 1)
         {
-            if (who == field_80c)
+            if (who == cancel_btn_80c)
             {
-                if (field_7e4 > 0 && field_7fc->M_4BCE40() > 0)
+                if (modified_7e4 > 0 && campaign_list_7fc->GetLineCount_4BCE40() > 0)
                 {
                     if (!M_4D5340())
                         return 1;
                     Hook_4A2140(0x2bc9, fmt2, 0x100);
-                    sub_5FCE14(buf, fmt2, field_808->GetText_4B32E0());
-                    M_4A6090(buf, "Cancel Dialog", 0x1c2, 0x64);
+                    sub_5FCE14(buf, fmt2, name_edit_808->GetText_4B32E0());
+                    YesNoDialog_4A6090(buf, "Cancel Dialog", 0x1c2, 0x64);
                 }
                 else
                 {
                     g_6645c4->Hook_421E60();
-                    if (!g_66EA48.M_49F630("Main Menu"))
+                    if (!g_66EA48.FindPanel_49F630("Main Menu"))
                         new T4D4EB0Menu;
-                    g_66EA48.M_49F770("Main Menu", 0);
-                    g_66EA48.M_49F960("Campaign Editor Screen");
+                    g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+                    g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
                     return 1;
                 }
             }
-            else if (who == field_814)
+            else if (who == save_btn_814)
                 Save_4D4A30();
-            else if (who == field_810)
+            else if (who == exit_btn_810)
             {
                 g_6645c4->Hook_421E60();
-                if (!g_66EA48.M_49F630("Main Menu"))
+                if (!g_66EA48.FindPanel_49F630("Main Menu"))
                     new T4D4EB0Menu;
-                g_66EA48.M_49F770("Main Menu", 0);
-                g_66EA48.M_49F960("Campaign Editor Screen");
+                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+                g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
                 return 1;
             }
-            else if (who == field_818)
+            else if (who == add_btn_818)
                 Add_4D4C60();
-            else if (who == field_81c)
+            else if (who == remove_btn_81c)
                 Remove_4D4CE0();
-            else if (who == field_820)
+            else if (who == up_btn_820)
                 MoveUp_4D4D60();
-            else if (who == field_824)
+            else if (who == down_btn_824)
                 MoveDown_4D4E00();
         }
         if (((T4D4EB0Who*)who)->Get_4A2060() && !strcmp(((T4D4EB0Who*)who)->Get_4A2060(), "Cancel Dialog"))
         {
-            g_66EA48.M_49F960("Cancel Dialog");
+            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
             if (code == 0)
                 Save_4D4A30();
             else if (code != 1)
                 goto out1;
             g_6645c4->Hook_421E60();
-            if (!g_66EA48.M_49F630("Main Menu"))
+            if (!g_66EA48.FindPanel_49F630("Main Menu"))
                 new T4D4EB0Menu;
-            g_66EA48.M_49F770("Main Menu", 0);
-            g_66EA48.M_49F960("Campaign Editor Screen");
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
 out1:
             return 1;
         }
         if (((T4D4EB0Who*)who)->Get_4A2060() && !strcmp(((T4D4EB0Who*)who)->Get_4A2060(), "Load Dialog"))
         {
-            g_66EA48.M_49F960("Load Dialog");
+            g_66EA48.DestroyPanel_49F960("Load Dialog");
             if (code == 0)
                 Save_4D4A30();
             else if (code != 1)
                 goto out2;
-            ((C_pnl_edit*)field_808)->M_4B3160(field_828->M_4B2A50());
+            ((C_pnl_edit*)name_edit_808)->SetText_4B3160(campaign_drop_828->GetSelectedText_4B2A50());
             Open_4D48E0();
 out2:
             return 1;
@@ -653,13 +653,13 @@ MATCH_FUNC(0x4D5340)
 int C_vt6242DC::M_4D5340()
 {
     char buf[0x104];
-    char* t = field_808->GetText_4B32E0();
+    char* t = name_edit_808->GetText_4B32E0();
     if (t && *t)
     {
         strcpy(buf, t);
         if (strlen(buf) != 4 || (sub_608925(buf), sub_5FF7F0(buf, "cam", 3) != 0))
             return 1;
-        M_4A5CE0(0x2bd7, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x2bd7, 0, 0x1c2, 0x64, 1);
     }
     return 0;
 }

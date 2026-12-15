@@ -7,7 +7,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern unsigned g_620978;
 // Inline world accessor (the original evaluates the game pointer before the
 // GetObject argument).
-static inline C_vt62D238* World() { return g_6645c4->field_41c; }
+static inline C_vt62D238* World() { return g_6645c4->world_41C; }
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -175,9 +175,9 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
     float prev = 0;
     for (r = 0; r < 4; r++) {
         C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
-        if (!rk || rk->field_24 <= 0)
+        if (!rk || rk->type_count_24 <= 0)
             continue;
-        int cls = (rk->field_24 == 1) ? -1 : 0;
+        int cls = (rk->type_count_24 == 1) ? -1 : 0;
         memset(g_66d3e4, 0, sizeof(g_66d3e4));
         Vector3 origin;
         origin.x = 0;
@@ -224,14 +224,14 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
                 }
                 VZero3(slots_0c[slot].pos_10);
                 VZero3(slots_0c[slot].pos_1c);
-                slots_0c[slot].field_28 = g_6645c4->field_41c->world_time_10;
-                slots_0c[slot].field_2c = 0;
+                slots_0c[slot].stamp_28 = g_6645c4->world_41C->world_time_10;
+                slots_0c[slot].kind_2c = 0;
                 slots_0c[slot].field_30 = row;
                 slots_0c[slot].used_34 = 0;
                 slots_0c[slot].field_40 = 1;
                 slots_0c[slot].rank_38 = r;
                 if (cls > -1)
-                    slots_0c[slot].field_3c = rk->arr_28[cls];
+                    slots_0c[slot].field_3c = rk->types_28[cls];
                 else
                     slots_0c[slot].field_3c = -1;
                 tables_28[row].Set_4659A0(j, slot);
@@ -239,20 +239,20 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
                 slot++;
                 if (cls > -1) {
                     g_66d3e4[cls]++;
-                    if (rk->field_24 != 2 || j < n - 1)
+                    if (rk->type_count_24 != 2 || j < n - 1)
                         cls++;
-                    if (cls >= rk->field_24)
+                    if (cls >= rk->type_count_24)
                         cls = 0;
-                    if (g_66d3e4[cls] >= rk->arr_F0[cls]) {
+                    if (g_66d3e4[cls] >= rk->type_counts_f0[cls]) {
                         int start = cls;
                         cls++;
-                        if (cls >= rk->field_24)
+                        if (cls >= rk->type_count_24)
                             cls = 0;
                         while (cls != start) {
-                            if (g_66d3e4[cls] < rk->arr_F0[cls])
+                            if (g_66d3e4[cls] < rk->type_counts_f0[cls])
                                 break;
                             cls++;
-                            if (cls >= rk->field_24)
+                            if (cls >= rk->type_count_24)
                                 cls = 0;
                         }
                         if (cls == start)
@@ -347,8 +347,8 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
             slots_0c[idx].dir_04 = g_66d7e8[j];
             VZero(slots_0c[idx].pos_10);
             VZero(slots_0c[idx].pos_1c);
-            slots_0c[idx].field_28 = g_6645c4->field_41c->world_time_10;
-            slots_0c[idx].field_2c = 0;
+            slots_0c[idx].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[idx].kind_2c = 0;
             slots_0c[idx].field_30 = 0;
             slots_0c[idx].used_34 = 0;
             slots_0c[idx].field_40 = 1;
@@ -398,8 +398,8 @@ int C_cluster_465B10::Load_466730(TFormGroup* g, TFormSaved* L, int a3)
             slots_0c[i].pos_10 = recs[i].pos_0c;
             slots_0c[i].pos_1c = recs[i].pos_0c;
             slots_0c[i].field_44 = 1;
-            slots_0c[i].field_28 = g_6645c4->field_41c->world_time_10;
-            slots_0c[i].field_2c = 0;
+            slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[i].kind_2c = 0;
             slots_0c[i].field_30 = recs[i].field_24;
             slots_0c[i].used_34 = 1;
             slots_0c[i].field_40 = 1;
@@ -440,8 +440,8 @@ int C_cluster_465B10::Build_4668F0(TFormGroup* g)
             slots_0c[i].pos_10 = u->CopyE4_407CB0();
             slots_0c[i].pos_1c = u->CopyE4_407CB0();
             slots_0c[i].field_44 = 1;
-            slots_0c[i].field_28 = g_6645c4->field_41c->world_time_10;
-            slots_0c[i].field_2c = 0;
+            slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[i].kind_2c = 0;
             slots_0c[i].field_30 = 0;
             slots_0c[i].used_34 = 1;
             slots_0c[i].field_40 = 1;
@@ -481,8 +481,8 @@ int C_cluster_465B10::Loose_466B00(TFormGroup* g)
             slots_0c[i].pos_10 = u->CopyE4_407CB0();
             slots_0c[i].pos_1c = u->CopyE4_407CB0();
             slots_0c[i].field_44 = 1;
-            slots_0c[i].field_28 = g_6645c4->field_41c->world_time_10;
-            slots_0c[i].field_2c = 0;
+            slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[i].kind_2c = 0;
             slots_0c[i].field_30 = 0;
             slots_0c[i].used_34 = 1;
             slots_0c[i].field_40 = 1;
@@ -600,11 +600,11 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
             continue;
         Vector3 d;
         d = slots_0c[i].pos_1c - u->CopyE4_407CB0();
-        g_66d254[n] = u->field_04;
+        g_66d254[n] = u->id_04;
         n++;
         sumA += (float)sqrt(d.x * d.x + d.z * d.z);
         if (first == -1)
-            first = u->field_04;
+            first = u->id_04;
         cntA++;
     }
     int k = 1;
@@ -622,9 +622,9 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
         sumB += (float)sqrt(d.x * d.x + d.z * d.z);
         if (once == 1) {
             once = 0;
-            g_66d254[0] = u->field_04;
+            g_66d254[0] = u->id_04;
         } else {
-            g_66d254[k] = u->field_04;
+            g_66d254[k] = u->id_04;
             k++;
         }
         cntB++;
@@ -759,7 +759,7 @@ int C_cluster_465B10::Place_467D60(int a1, Matrix3* rot, Vector3* center, int id
     slots_0c[idx].pos_10 = *center + off;
     slots_0c[idx].pos_1c = *center + off;
     slots_0c[idx].field_44 = 1;
-    slots_0c[idx].field_28 = g_6645c4->field_41c->world_time_10;
+    slots_0c[idx].stamp_28 = g_6645c4->world_41C->world_time_10;
     sub_4655B0(&slots_0c[idx].pos_10);
     sub_4655B0(&slots_0c[idx].pos_1c);
     return 1;
@@ -796,8 +796,8 @@ void C_cluster_465B10::Save_467F70(int fd)
         sub_4BEBD0(fd, &slots_0c[i].id_00, 4);
         sub_4BEBD0(fd, &slots_0c[i].dir_04, 12);
         sub_4BEBD0(fd, &slots_0c[i].pos_1c, 12);
-        sub_4BEBD0(fd, &slots_0c[i].field_28, 4);
-        sub_4BEBD0(fd, &slots_0c[i].field_2c, 4);
+        sub_4BEBD0(fd, &slots_0c[i].stamp_28, 4);
+        sub_4BEBD0(fd, &slots_0c[i].kind_2c, 4);
         sub_4BEBD0(fd, &slots_0c[i].field_30, 4);
         sub_4BEBD0(fd, &slots_0c[i].pos_10, 12);
         sub_4BEBD0(fd, &slots_0c[i].used_34, 4);
@@ -839,8 +839,8 @@ void C_cluster_465B10::Load_468110(int fd)
             sub_4BE980(fd, &slots_0c[i].id_00, 4);
             sub_4BE980(fd, &slots_0c[i].dir_04, 12);
             sub_4BE980(fd, &slots_0c[i].pos_1c, 12);
-            sub_4BE980(fd, &slots_0c[i].field_28, 4);
-            sub_4BE980(fd, &slots_0c[i].field_2c, 4);
+            sub_4BE980(fd, &slots_0c[i].stamp_28, 4);
+            sub_4BE980(fd, &slots_0c[i].kind_2c, 4);
             sub_4BE980(fd, &slots_0c[i].field_30, 4);
             if (g_6611fc >= 9.74f && g_6611fc <= 10.1f) {
                 sub_4BE980(fd, &skipA, 4);
@@ -925,7 +925,7 @@ void C_cluster_465B10::SetStamp_468530(int v)
 {
     for (int i = 0; i < count_04; i++) {
         if (slots_0c[i].id_00 != -1)
-            slots_0c[i].field_2c = v;
+            slots_0c[i].kind_2c = v;
     }
 }
 
@@ -977,12 +977,12 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         return;
     }
     for (int i = 0; i < count_04; i++) {
-        if (!slots_0c[i].field_40 || !slots_0c[i].used_34 || slots_0c[i].field_2c == 3)
+        if (!slots_0c[i].field_40 || !slots_0c[i].used_34 || slots_0c[i].kind_2c == 3)
             continue;
         C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[i].id_00);
         if (!u)
             continue;
-        if (g->RecId_46C530(u->field_04) == 1) {
+        if (g->RecId_46C530(u->id_04) == 1) {
             TFormPath* p = (TFormPath*)u->Get_407CE0();
             if (p && p->list_10 && p->field_0c == 0) {
                 for (int k = 1; k < p->list_10->count_0c; k++)
@@ -992,7 +992,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
                                               p->list_10->GetAt_4A6EE0(k).z, g_65e3c9, 3);
             }
             Vector3 r;
-            r = g->RecPos_46C6C0(u->field_04);
+            r = g->RecPos_46C6C0(u->id_04);
             g_66db74->DrawLine_49F1C0(u->CopyE4_407CB0().x, u->CopyE4_407CB0().z, r.x, r.z,
                                       g_65e3c7, 3);
         } else {
@@ -1267,8 +1267,8 @@ int C_cluster_465B10::Grow_469340(int n)
         VZero(p[i].dir_04);
         VZero(p[i].pos_10);
         VZero(p[i].pos_1c);
-        p[i].field_28 = 0;
-        p[i].field_2c = 0;
+        p[i].stamp_28 = 0;
+        p[i].kind_2c = 0;
         p[i].field_30 = 0;
         p[i].used_34 = 0;
         p[i].rank_38 = -1;
@@ -1284,8 +1284,8 @@ int C_cluster_465B10::Grow_469340(int n)
             p[i].dir_04 = s->dir_04;
             p[i].pos_10 = s->pos_10;
             p[i].pos_1c = s->pos_1c;
-            p[i].field_28 = s->field_28;
-            p[i].field_2c = s->field_2c;
+            p[i].stamp_28 = s->stamp_28;
+            p[i].kind_2c = s->kind_2c;
             p[i].field_30 = s->field_30;
             p[i].used_34 = s->used_34;
             p[i].rank_38 = s->rank_38;

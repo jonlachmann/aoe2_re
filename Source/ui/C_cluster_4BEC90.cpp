@@ -26,7 +26,7 @@ public:
     char Other_4BEE10();
 };
 MATCH_FUNC(0x4BECB0)
-void C_cluster_4BEC90::M_4BECB0()
+void C_cluster_4BEC90::CloseIfOpen_4BECB0()
 {
     if (*(char*)((char*)this + 0x105))
         ((T4BEE10*)this)->Other_4BEE10();

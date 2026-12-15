@@ -118,24 +118,26 @@ struct R3658Row {
     char pad_209[0x20c - 0x209];
 };
 
+// engine: the Com_hand.cpp communications handler ("C:\age2\Com_hand.cpp" is used by its
+// ctor 0x425750; method names from its debug strings: KillAnyMissingPlayers, EvaluatePlayerMessage, ...)
 class C_global_66451C {
 public:
     char pad_00[0x4];
-    GPTR(char) field_4;           // +0x04 host options block (0x42FAE0)
+    GPTR(char) hostOptions_4;           // +0x04 host options block (0x42FAE0)
     int field_8;                  // +0x08 (= 1 after an unlink to level 2/3, 0x42C2A0)
     int field_c;                  // +0x0C
     int field_10;                 // +0x10
     char pad_14[0x18 - 0x14];
-    GPTR(S422D50) field_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
-    int field_1c;                 // +0x1C (0x42D5B0)
+    GPTR(S422D50) chatLog_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
+    int isHost_1c;                 // +0x1C (0x42D5B0)
     int field_20;                 // +0x20
     char buf_24[0xfc5 - 0x24];    // +0x24 receive buffer (0xFA0 bytes + NUL, 0x427200)
     char text_fc5[0x10c8 - 0xfc5]; // +0xFC5 player label buffer (0x425530)
-    unsigned int field_10c8;      // +0x10C8 turn (0x42F5F0)
+    unsigned int turn_10c8;      // +0x10C8 turn (0x42F5F0)
     char pad_10cc[0x10dc - 0x10cc];
     int field_10dc;               // +0x10DC (0x427600: = settings +0x3C)
-    int field_10e0;               // +0x10E0 notify id (0x4316A0)
-    int field_10e4;               // +0x10E4 (0x42F5F0)
+    int me_10e0;               // +0x10E0 notify id (0x4316A0)
+    int multiplayer_10e4;               // +0x10E4 (0x42F5F0)
     int field_10e8;               // +0x10E8
     int field_10ec;               // +0x10EC
     int field_10f0;               // +0x10F0
@@ -145,7 +147,7 @@ public:
     unsigned char field_1179;     // +0x1179 host slot digit (0x429A50)
     char pad_117a[0x11fa - 0x117a];
     char text_11fa[0x127c - 0x11fa]; // +0x11FA (blanked by 0x42C2A0)
-    int field_127c;               // +0x127C current player count (0x42F6E0)
+    int curPlayers_127c;               // +0x127C current player count (0x42F6E0)
     char pad_1280[0x1288 - 0x1280];
     int field_1288;               // +0x1288
     int field_128c;               // +0x128C
@@ -155,36 +157,36 @@ public:
     char pad_129c[0x12a0 - 0x129c];
     int field_12a0;               // +0x12A0
     char pad_12a4[0x12a8 - 0x12a4];
-    int field_12a8;               // +0x12A8 (0x4271C0)
+    int shuttingDown_12a8;               // +0x12A8 (0x4271C0)
     char pad_12ac[0x12b8 - 0x12ac];
-    unsigned long field_12b8;     // +0x12B8 bytes received (0x427200)
+    unsigned long bytesRx_12b8;     // +0x12B8 bytes received (0x427200)
     unsigned long field_12bc;     // +0x12BC
-    unsigned long field_12c0;     // +0x12C0 bytes sent (0x42B1C0)
+    unsigned long bytesTx_12c0;     // +0x12C0 bytes sent (0x42B1C0)
     unsigned long field_12c4;     // +0x12C4
-    GPTR(char) field_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
+    GPTR(char) names_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
     GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
     int field_12d0;               // +0x12D0
-    int field_12d4;               // +0x12D4 session status (0x42D020)
+    int sessionStatus_12d4;               // +0x12D4 session status (0x42D020)
     unsigned short count_12d8;    // +0x12D8 player/slot count
     char pad_12da[0x12dc - 0x12da];
     unsigned char guid_12dc[0x10]; // +0x12DC GUID (0x42D0D0)
     char pad_12ec[0x12fc - 0x12ec];
     unsigned char guid_12fc[0x10]; // +0x12FC GUID (0x42D0D0)
-    int field_130c;               // +0x130C window handle (0x428470)
+    int hwnd_130c;               // +0x130C window handle (0x428470)
     int field_1310;               // +0x1310
     char pad_1314[0x1318 - 0x1314];
     unsigned char guid_1318[0x10]; // +0x1318 GUID compared with +0x12FC/+0x12DC (0x42D0D0)
     int field_1328;               // +0x1328
     int field_132c;               // +0x132C
-    int field_1330;               // +0x1330 out-of-order GTD messages stored (0x427600)
-    int field_1334;               // +0x1334 messages received (0x427200)
+    int storedOutOfOrder_1330;               // +0x1330 out-of-order GTD messages stored (0x427600)
+    int msgsRx_1334;               // +0x1334 messages received (0x427200)
     int field_1338;               // +0x1338
     char pad_133c[0x1340 - 0x133c];
     int field_1340;               // +0x1340
     unsigned long time_1344[1];   // +0x1344 per-player receive time, indexed by +0x10E0 (0x433320)
     int arr_1348[19];             // +0x1348..+0x1394
-    unsigned long time_1394[10];  // +0x1394 per-player last ping time, [1..n] (0x427410/0x427490)
-    int arr_13bc[10];             // +0x13BC per-player flag (0x4262E0)
+    unsigned long pingTime_1394[10];  // +0x1394 per-player last ping time, [1..n] (0x427410/0x427490)
+    int stopTurn_13bc[10];             // +0x13BC per-player flag (0x4262E0)
     int a_13e4[10];               // +0x13E4, cleared per slot by 0x42AE00
     int a_140c[10];               // +0x140C
     int a_1434[10];               // +0x1434
@@ -198,27 +200,27 @@ public:
     int state_157c[20];           // +0x157C per-player route state, 0x42 waiting / 0x45 timed out (0x431CE0)
     int field_15cc;               // +0x15CC (0x431CE0)
     unsigned long caps_15d0[6];   // +0x15D0 player caps (0x42EFD0)
-    GPTR(C_cluster_437740) field_15e8; // +0x15E8 0x7D0 object (0x437100)
+    GPTR(C_cluster_437740) cmdQueue_15e8; // +0x15E8 0x7D0 object (0x437100)
     GPTR(C_cluster_437740) field_15ec; // +0x15EC second record table (0x425490)
-    GPTR(S434530) field_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
+    GPTR(S434530) lobby_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
     char pad_15f4[0x15f8 - 0x15f4];
-    GPTR(S438120) field_15f8;     // +0x15F8 0x1168 object (0x438120)
-    GPTR(Sc439CB0) field_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
+    GPTR(S438120) turnTiming_15f8;     // +0x15F8 0x1168 object (0x438120)
+    GPTR(Sc439CB0) syncCheck_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
     char pad_1600[0x1604 - 0x1600];
-    GPTR(S424BC0) field_1604;     // +0x1604 0x8 error reporter (0x424BC0)
+    GPTR(S424BC0) errors_1604;     // +0x1604 0x8 error reporter (0x424BC0)
     char pad_1608[0x160c - 0x1608];
-    int field_160c;               // +0x160C log handle (0x4378C0)
-    GPTR(C_cluster_423AC0) field_1610; // +0x1610 player settings (0x423AC0) [mD]
+    int log_160c;               // +0x160C log handle (0x4378C0)
+    GPTR(C_cluster_423AC0) cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
     unsigned int field_1614;      // +0x1614 world time of the last settings check (0x426420)
     unsigned char field_1618;     // +0x1618
     char pad_1619[0x1650 - 0x1619];
-    GPTR(C_dlg_45C880) field_1650; // +0x1650 dialog (0x4254F0)
+    GPTR(C_dlg_45C880) voteDlg_1650; // +0x1650 dialog (0x4254F0)
     char pad_1654[0x17e4 - 0x1654];
-    int field_17e4;               // +0x17E4 file handle (-1 = closed)
-    unsigned int field_17e8;      // +0x17E8 size of the file being received (0x431760)
+    int recvFile_17e4;               // +0x17E4 file handle (-1 = closed)
+    unsigned int recvSize_17e8;      // +0x17E8 size of the file being received (0x431760)
     unsigned long time_17ec;      // +0x17EC last receive time (0x430060)
     char pad_17f0[0x17f8 - 0x17f0];
-    int field_17f8;               // +0x17F8 receive position
+    int recvPos_17f8;               // +0x17F8 receive position
     char pad_17fc[0x1820 - 0x17fc];
     int field_1820;               // +0x1820 last acknowledged position (0x430170)
     char pad_1824[0x1870 - 0x1824];
@@ -226,8 +228,8 @@ public:
     char pad_1898[0x18c0 - 0x1898];
     char text_18c0[0x104];        // +0x18C0 name of the file being sent (0x4317A0)
     char pad_19c4[0x1a50 - 0x19c4];
-    int field_1a50;               // +0x1A50 send file handle
-    unsigned int field_1a54;      // +0x1A54 size of the file being sent (0x4317A0)
+    int sendFile_1a50;               // +0x1A50 send file handle
+    unsigned int sendSize_1a54;      // +0x1A54 size of the file being sent (0x4317A0)
     unsigned long time_1a58;      // +0x1A58 announce time (0x4312B0)
     char pad_1a5c[0x1a60 - 0x1a5c];
     int field_1a60;               // +0x1A60 send kind (1/2 clear the +0x267C slot, 0x430F40)
@@ -253,56 +255,56 @@ public:
     int array_1c40[10];           // +0x1C40 (0x430F40)
     int field_1c68;               // +0x1C68
     char text_1c6c[0x1d9c - 0x1c6c]; // +0x1C6C file name announced by '5'/'2' messages (0x432D70)
-    int field_1d9c;               // +0x1D9C
+    int mySerial_1d9c;               // +0x1D9C
     char pad_1da0[0x1dcc - 0x1da0];
-    unsigned char field_1dcc;     // +0x1DCC (0x427120)
+    unsigned char gtdEnabled_1dcc;     // +0x1DCC (0x427120)
     char pad_1dcd[0x1dd0 - 0x1dcd];
     int field_1dd0;               // +0x1DD0
     int field_1dd4;               // +0x1DD4 pending rows (0x42B300)
     GPTR(S42AF60Row) rows_1DD8;   // +0x1DD8, 0x38-byte rows
     GPTR(R42AE50Row18) rows_1DDC; // +0x1DDC, 0x18-byte rows
-    int a_1de0[10];               // +0x1DE0
+    int expectedSerial_1de0[10];               // +0x1DE0
     char pad_1e08[0x1e30 - 0x1e08];
-    unsigned char field_1e30;     // +0x1E30
+    unsigned char sharedDirty_1e30;     // +0x1E30
     unsigned char field_1e31;     // +0x1E31
     char pad_1e32[0x1e34 - 0x1e32];
-    unsigned long time_1e34;      // +0x1E34 last shared-data send (0x428C20)
-    int field_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
+    unsigned long sharedSentTime_1e34;      // +0x1E34 last shared-data send (0x428C20)
+    int programState_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
     int field_1e3c;               // +0x1E3C settings turn (0x427600)
     char pad_1e40[0x1e44 - 0x1e40];
-    int array_1e44[10];           // +0x1E44
+    int dpId_1e44[10];           // +0x1E44
     int field_1e6c;               // +0x1E6C (0x427600)
-    unsigned char field_1e70;     // +0x1E70 command turn offset (0x426620)
+    unsigned char cmdTurnOffset_1e70;     // +0x1E70 command turn offset (0x426620)
     char pad_1e71[0x1e74 - 0x1e71];
-    int array_1e74[10];           // +0x1E74 (0x42F130)
+    int ready_1e74[10];           // +0x1E74 (0x42F130)
     int civ_1e9c[10];             // +0x1E9C player settings 2..8 (0x42F540, 0x42F3E0)
     unsigned int slot_1ec4[10];   // +0x1EC4
-    int ready_1eec[10];           // +0x1EEC
+    int opt3_1eec[10];           // +0x1EEC
     int color_1f14[10];           // +0x1F14
     int team_1f3c[10];            // +0x1F3C
     int array_1f64[10];           // +0x1F64
     int array_1f8c[10];           // +0x1F8C
-    int array_1fb4[10];           // +0x1FB4 player-data state 0..6 (0x42F130)
+    int playerState_1fb4[10];           // +0x1FB4 player-data state 0..6 (0x42F130)
     unsigned char flags_1fdc[0x10]; // +0x1FDC per-slot byte, cleared by 0x429770 (settings block +0x1AC)
-    int field_1fec;               // +0x1FEC (0x432470)
+    int randomSeed_1fec;               // +0x1FEC (0x432470)
     int block_1ff0[5];            // +0x1FF0 passed to 0x438FA0 (0x432470)
     unsigned short word_2004;     // +0x2004 last player slot (0x430F40)
     unsigned short word_2006;     // +0x2006 first player slot (0x430F40)
-    int field_2008;               // +0x2008
+    int hostPlayer_2008;               // +0x2008
     int field_200c;               // +0x200C (set by 0x42EE70)
-    int field_2010;               // +0x2010 host options size (0x42FAE0)
-    int array_2014[10];           // +0x2014 per-player id; [1] read by 0x4323F0
-    unsigned int array_203c[10];  // +0x203C per-player state (0x425570)
+    int hostOptionsSize_2010;               // +0x2010 host options size (0x42FAE0)
+    int savedPos_2014[10];           // +0x2014 per-player id; [1] read by 0x4323F0
+    unsigned int playerTurn_203c[10];  // +0x203C per-player state (0x425570)
     int field_2064;               // +0x2064
     int field_2068;               // +0x2068 COM initialised (0x426110)
-    GPTR(char) field_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
+    GPTR(char) closeDlg_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
     int field_2070;               // +0x2070
     char pad_2074[0x20bc - 0x2074];
     int field_20bc;               // +0x20BC
     char pad_20c0[0x20f0 - 0x20c0];
     int field_20f0;               // +0x20F0
     unsigned int field_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
-    int field_20f8;               // +0x20F8 save checksum (0x4329C0)
+    int saveChecksum_20f8;               // +0x20F8 save checksum (0x4329C0)
     char pad_20fc[0x2100 - 0x20fc];
     int field_2100;               // +0x2100
     R2104Row rows_2104[10];       // +0x2104..+0x267C
@@ -311,10 +313,10 @@ public:
     char pad_26a8[0x26b0 - 0x26a8];
     int block_26b0[5];            // +0x26B0 S26B0SaveHdr start (passed to 0x432470 / the 0x66450C object)
     int field_26c4;               // +0x26C4 (hdr +0x14)
-    int field_26c8;               // +0x26C8 valid save (hdr +0x18)
+    int validSave_26c8;               // +0x26C8 valid save (hdr +0x18)
     char text_26cc[0x2c3c - 0x26cc]; // +0x26CC save name (hdr +0x1C)
-    int field_2c3c;               // +0x2C3C checksum (hdr +0x58C)
-    int field_2c40;               // +0x2C40 our slot (hdr +0x590; 0x429A50)
+    int hdrChecksum_2c3c;               // +0x2C3C checksum (hdr +0x58C)
+    int mySlot_2c40;               // +0x2C40 our slot (hdr +0x590; 0x429A50)
     int field_2c44;               // +0x2C44
     char pad_2c48[0x2c74 - 0x2c48];
     R2C74Rec recs_2c74[10];       // +0x2C74..+0x32B4 (hdr +0x5C4; 0x432070)
@@ -327,17 +329,17 @@ public:
     char text_3530[0x100];        // +0x3530 copied name buffer
     int array_3630[10];           // +0x3630 per-player flag, [1..n] set by 0x429700
     R3658Row rows_3658[8];        // +0x3658..+0x46B8 receive window (0x4309C0; 0x4308C0 clears used_208)
-    int field_46b8;               // +0x46B8 (0x431D60)
+    int voteCount_46b8;               // +0x46B8 (0x431D60)
     int array_46bc[9];            // +0x46BC per player, [1..8] = 5 (0x42DE50)
     char pad_46e0[0x46fc - 0x46e0];
     short word_46fc;              // +0x46FC
     char pad_46fe[0x4700 - 0x46fe];
-    int field_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
+    int gameScreen_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
     int field_4704;               // +0x4704
     int field_4708;               // +0x4708
-    int field_470c;               // +0x470C drop received game messages (0x427200)
+    int dropRx_470c;               // +0x470C drop received game messages (0x427200)
     char pad_4710[0x4718 - 0x4710];
-    unsigned long field_4718;     // +0x4718 FastTX bytes sent (0x427550)
+    unsigned long fastTxBytes_4718;     // +0x4718 FastTX bytes sent (0x427550)
     char pad_471c[0x4730 - 0x471c];
     int field_4730;               // +0x4730
     unsigned int field_4734;      // +0x4734 turn the close-game dialog opened (0x429A50)
@@ -353,154 +355,154 @@ public:
 
     void M_425490();              // 0x425490
     void M_4254F0();              // 0x4254F0
-    char* M_425530(int player);   // 0x425530 player label
-    char* M_425570(int player);   // 0x425570 player state string
+    char* PlayerLabel_425530(int player);   // 0x425530 player label
+    char* PlayerStateText_425570(int player);   // 0x425570 player state string
     void M_425650(int a1);        // 0x425650
     void M_425680(int a1);        // 0x425680
     void M_4256A0(int a1);        // 0x4256A0
-    int M_4256C0();               // 0x4256C0 first/last player slot
-    void M_4262E0();              // 0x4262E0
-    int M_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
-    int M_426420();               // 0x426420 settings check
-    int M_426600(int a1, int a2, int a3);          // 0x426600 -> 0x426620(a1, a2, 0, a3)
-    int M_426620(int a1, int a2, int a3, int a4);  // 0x426620 queue/send a command
-    long M_42BAF0(int a, int b, int p, int n, int c); // 0x42BAF0 send message
+    int UpdatePlayerRange_4256C0();               // 0x4256C0 first/last player slot
+    void KillAnyMissingPlayers_4262E0();              // 0x4262E0
+    int QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
+    int CheckSettings_426420();               // 0x426420 settings check
+    int NewCommand_426600(int a1, int a2, int a3);          // 0x426600 -> 0x426620(a1, a2, 0, a3)
+    int NewCommand_426620(int a1, int a2, int a3, int a4);  // 0x426620 queue/send a command
+    long TxMessage_42BAF0(int a, int b, int p, int n, int c); // 0x42BAF0 send message
     void M_4266B0(int a1);        // 0x4266B0
-    int M_426740(unsigned int t); // 0x426740
-    void M_426F10();              // 0x426F10
-    void M_427120();              // 0x427120 receive pump
+    int StartTurn_426740(unsigned int t); // 0x426740
+    void IncrementVoteCount_426F10();              // 0x426F10
+    void ReceivePump_427120();              // 0x427120 receive pump
     void M_4271C0();              // 0x4271C0
-    void M_427200();              // 0x427200
-    void M_427410(int a1);        // 0x427410
-    int M_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
-    void M_4284B0(unsigned long size, int player, int a3, unsigned char type, unsigned char sub,
+    void ReceiveMessages_427200();              // 0x427200
+    void PingIdlePlayers_427410(int a1);        // 0x427410
+    int HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5); // 0x427600 dispatch a message
+    void EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type, unsigned char sub,
                   char* data, int len, int from, int to); // 0x4284B0 evaluate a player message
-    void M_429A50(unsigned long size, char* buf, int a3, int to); // 0x429A50 system message
-    int M_427490(int player);     // 0x427490
-    int M_42AC10();               // 0x42AC10 deliver stored guaranteed blocks in order
-    void M_42A6A0(char* text);    // 0x42A6A0 chat/status message
-    void M_42B3F0();              // 0x42B3F0
-    int M_42B7B0(unsigned int ser, int player); // 0x42B7B0 resend a requested serial
-    int M_427550(int a1, char* a2, int a3, int a4, int a5, int a6); // 0x427550 FastTX
-    long M_427510(int from, int to, unsigned long flags, void* data, unsigned long size); // 0x427510 raw Send
-    void M_428AA0(int player, int turn); // 0x428AA0 set +0x13BC stop turn
-    void M_428AF0(int turn);      // 0x428AF0 CheckPlayerStopTurn
-    void M_428E80(P429280* p);    // 0x428E80 pack the +0x1E30 settings block
-    void M_429280(D429280* d, P429280* s); // 0x429280 unpack settings message
-    void M_429650();              // 0x429650 find own DirectPlay id
-    void M_429700();              // 0x429700 "I Dropped."
-    void M_429930(char* text);    // 0x429930 send chat '{'
-    void M_429A10(int player, char* msg); // 0x429A10 show chat
-    void M_42A630(int a1);        // 0x42A630
-    long M_42A6E0(unsigned int from, char* flags, char* text); // 0x42A6E0 chat
+    void HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to); // 0x429A50 system message
+    int SendPing_427490(int player);     // 0x427490
+    int DeliverStoredGtd_42AC10();               // 0x42AC10 deliver stored guaranteed blocks in order
+    void ChatToAll_42A6A0(char* text);    // 0x42A6A0 chat/status message
+    void ResendStored_42B3F0();              // 0x42B3F0
+    int ResendSerial_42B7B0(unsigned int ser, int player); // 0x42B7B0 resend a requested serial
+    int FastSend_427550(int a1, char* a2, int a3, int a4, int a5, int a6); // 0x427550 FastTX
+    long Send_427510(int from, int to, unsigned long flags, void* data, unsigned long size); // 0x427510 raw Send
+    void SetStopTurn_428AA0(int player, int turn); // 0x428AA0 set +0x13BC stop turn
+    void CheckPlayerStopTurn_428AF0(int turn);      // 0x428AF0 CheckPlayerStopTurn
+    void PackSettings_428E80(P429280* p);    // 0x428E80 pack the +0x1E30 settings block
+    void UnpackSettings_429280(D429280* d, P429280* s); // 0x429280 unpack settings message
+    void SetSelfId_429650();              // 0x429650 find own DirectPlay id
+    void SelfDropped_429700();              // 0x429700 "I Dropped."
+    void SendChat_429930(char* text);    // 0x429930 send chat '{'
+    void LogChat_429A10(int player, char* msg); // 0x429A10 show chat
+    void ChatToSelected_42A630(int a1);        // 0x42A630
+    long TXChat_42A6E0(unsigned int from, char* flags, char* text); // 0x42A6E0 chat
     void M_42A930(short a, short b, int turn); // 0x42A930 message 0x53
-    void M_42A990();              // 0x42A990 send '5''8' three times
-    int M_42AAF0();               // 0x42AAF0 all players reached the turn
-    long M_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x42AB80 SendChecksum
-    int M_42AFB0(int id, void* data, unsigned int size, int key, int a5); // 0x42AFB0 store GTD block
-    int M_42B0B0(int id, void* data, unsigned int size, int* flags); // 0x42B0B0 queue GTD message
-    int M_42B1C0(int v, int player); // 0x42B1C0 send GTD ack 'A'
-    void M_42F0E0();              // 0x42F0E0
+    void SendHostExit_42A990();              // 0x42A990 send '5''8' three times
+    int AllReachedTurn_42AAF0();               // 0x42AAF0 all players reached the turn
+    long SendChecksum_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x42AB80 SendChecksum
+    int StoreGtd_42AFB0(int id, void* data, unsigned int size, int key, int a5); // 0x42AFB0 store GTD block
+    int QueueGtd_42B0B0(int id, void* data, unsigned int size, int* flags); // 0x42B0B0 queue GTD message
+    int SendGtdAck_42B1C0(int v, int player); // 0x42B1C0 send GTD ack 'A'
+    void UpdateAllPlayers_42F0E0();              // 0x42F0E0
     void M_433500(int player, int v); // 0x433500
     void Nop_408650(int v);       // 0x408650 COMDAT-folded empty `ret 4`
-    void M_428460(int a1);        // 0x428460
-    void M_429770(int slot, int id); // 0x429770 drop a player
-    void M_428470(int a1, int a2);// 0x428470
+    void PostNotify_428460(int a1);        // 0x428460
+    void DropPlayer_429770(int slot, int id); // 0x429770 drop a player
+    void PostToWindow_428470(int a1, int a2);// 0x428470
     long M_42FBD0(int dp, int a2); // 0x42FBD0
-    long M_42F7A0();              // 0x42F7A0 query DirectPlay caps
+    long GetCaps_42F7A0();              // 0x42F7A0 query DirectPlay caps
     void M_426110();              // 0x426110 teardown
     void M_42BF00();              // 0x42BF00
-    long M_42F820();              // 0x42F820 close session
-    long M_42F6E0();              // 0x42F6E0 session desc
+    long CloseSession_42F820();              // 0x42F820 close session
+    long GetSessionDesc_42F6E0();              // 0x42F6E0 session desc
     int M_42B9C0(int id, int p);  // 0x42B9C0
     void M_42E120(char* s, char* name, int* num, char* rest); // 0x42E120
-    long M_42EFD0();              // 0x42EFD0
-    int M_42FC30(void* data, unsigned int len); // 0x42FC30
-    int M_42F940(unsigned int p); // 0x42F940 kick
+    long GetPlayerCaps_42EFD0();              // 0x42EFD0
+    int SendZoneMessage_42FC30(void* data, unsigned int len); // 0x42FC30
+    int Kick_42F940(unsigned int p); // 0x42F940 kick
     int M_42B300();               // 0x42B300
     void M_42DFB0(char* name, void* guid, int n); // 0x42DFB0
     int M_433350();               // 0x433350 comm tick
-    long M_42E730(int a1, int a2, int a3); // 0x42E730 host a session
-    void M_431960();              // 0x431960 file transfer tick
-    int M_42F8E0();               // 0x42F8E0 release the DirectPlay object
-    long M_42FA40();              // 0x42FA40 destroy our player
-    long M_428C20(int force, unsigned char flag); // 0x428C20 send the shared data (settings + options)
-    void M_42AE00();              // 0x42AE00
+    long HostSession_42E730(int a1, int a2, int a3); // 0x42E730 host a session
+    void FileTransferTick_431960();              // 0x431960 file transfer tick
+    int ReleaseComm_42F8E0();               // 0x42F8E0 release the DirectPlay object
+    long ReleasePlayer_42FA40();              // 0x42FA40 destroy our player
+    long SendSharedData_428C20(int force, unsigned char flag); // 0x428C20 send the shared data (settings + options)
+    void ClearSerials_42AE00();              // 0x42AE00
     void M_42AE50();              // 0x42AE50
     int Count_42AF40();           // 0x42AF40
-    void M_42AF60(int arg);       // 0x42AF60
-    void M_42AEE0(int player);    // 0x42AEE0
-    void M_42AF90(int player);    // 0x42AF90
-    void M_42D1D0();              // 0x42D1D0
-    int M_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
+    void ClearGtdAcks_42AF60(int arg);       // 0x42AF60
+    void FreeGtdFrom_42AEE0(int player);    // 0x42AEE0
+    void ClearPlayerGtd_42AF90(int player);    // 0x42AF90
+    void ResetPingTimes_42D1D0();              // 0x42D1D0
+    int GetMe_42D470();               // 0x42D470 (also C_cluster_42A9F0::Get_42D470) [mD]
     int M_42FBC0();               // 0x42FBC0 first comm player index
-    int M_42D490();               // 0x42D490 [mD]
-    int M_42D0D0();               // 0x42D0D0 session status code 1..15
-    int M_42D210();               // 0x42D210 field_1e38 == 4
-    int M_42D580(unsigned int player); // 0x42D580 player state (2 = human, 4 = ...)
-    void M_42F540(int player, int* a2, int* civ, unsigned int* slot, int* ready,
+    int IsHost_42D490();               // 0x42D490 [mD]
+    int SessionStatus_42D0D0();               // 0x42D0D0 session status code 1..15
+    int IsPaused_42D210();               // 0x42D210 programState_1e38 == 4
+    int PlayerState_42D580(unsigned int player); // 0x42D580 player state (2 = human, 4 = ...)
+    void GetPlayerOptions_42F540(int player, int* ready, int* civ, unsigned int* slot, int* opt3,
                   int* color, int* team, int* a8, int* a9); // 0x42F540
-    int M_42F5C0(int player);     // 0x42F5C0
+    int IsReady_42F5C0(int player);     // 0x42F5C0
     int M_42F5F0();               // 0x42F5F0
     int M_42F640();               // 0x42F640
-    int M_42FAE0(char* buf, unsigned int len); // 0x42FAE0 host options block
-    void M_42FB90();              // 0x42FB90
-    int M_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
-    int M_42DB70(int player);     // 0x42DB70
-    int M_42DBB0();               // 0x42DBB0
-    int M_42DBC0();               // 0x42DBC0 start from a lobby launch
-    void M_42E2F0(char* name);    // 0x42E2F0 own name
+    int SetHostOptions_42FAE0(char* buf, unsigned int len); // 0x42FAE0 host options block
+    void FreeHostOptions_42FB90();              // 0x42FB90
+    int GetLoadPercent_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
+    int PlayerName_42DB70(int player);     // 0x42DB70
+    int IsLobbyLaunched_42DBB0();               // 0x42DBB0
+    int CheckLobbyLaunch_42DBC0();               // 0x42DBC0 start from a lobby launch
+    void SetMyName_42E2F0(char* name);    // 0x42E2F0 own name
     void SetName_42E360(int id, char* name); // 0x42E360
-    void M_42E3D0(int v);         // 0x42E3D0
-    void M_4266D0();              // 0x4266D0
-    int M_42F680();               // 0x42F680 [mD]
+    void SetWindow_42E3D0(int v);         // 0x42E3D0
+    void ResetSaveChecksum_4266D0();              // 0x4266D0
+    int AllReady_42F680();               // 0x42F680 [mD]
     void M_433320();              // 0x433320
-    void M_42D5B0(unsigned int a1, int a2); // 0x42D5B0
-    int M_42D610(unsigned int i); // 0x42D610
-    int M_42B280(int id, int player);   // 0x42B280 drop GTD rows of id
-    unsigned char M_42BA80(int seq);    // 0x42BA80 commands per turn
-    void M_42D220();              // 0x42D220
-    void M_42D260(int a1);        // 0x42D260 state 5, post 0x17A3
-    void M_42D280(int a1);        // 0x42D280 state 4, post 0x17A2
-    void M_42D2A0(int a1);        // 0x42D2A0 send 0x50/0x55
-    int M_42D2E0();               // 0x42D2E0
-    void M_42D320(int a1);        // 0x42D320
-    void M_42D380(int a1);        // 0x42D380
-    void M_42D3F0(int seed);      // 0x42D3F0
-    int M_42D440();               // 0x42D440 random seed
+    void SetPlayerState_42D5B0(unsigned int a1, int a2); // 0x42D5B0
+    int IsHumanPlayer_42D610(unsigned int i); // 0x42D610
+    int RxGtdAck_42B280(int id, int player);   // 0x42B280 drop GTD rows of id
+    unsigned char CommandsPerTurn_42BA80(int seq);    // 0x42BA80 commands per turn
+    void KickAll_42D220();              // 0x42D220
+    void SetResumed_42D260(int a1);        // 0x42D260 state 5, post 0x17A3
+    void SetPaused_42D280(int a1);        // 0x42D280 state 4, post 0x17A2
+    void SendPause_42D2A0(int a1);        // 0x42D2A0 send 0x50/0x55
+    int TogglePause_42D2E0();               // 0x42D2E0
+    void RequestPause_42D320(int a1);        // 0x42D320
+    void RequestResume_42D380(int a1);        // 0x42D380
+    void SetRandomSeed_42D3F0(int seed);      // 0x42D3F0
+    int GetRandomSeed_42D440();               // 0x42D440 random seed
     int M_42D690(unsigned int i); // 0x42D690
-    void M_42DE50();              // 0x42DE50 initialize the player list
+    void InitPlayerList_42DE50();              // 0x42DE50 initialize the player list
     void M_42E2C0(char* name);    // 0x42E2C0
-    int M_42ECB0(struct TCommGuid* inst); // 0x42ECB0 join a session
+    int JoinSession_42ECB0(struct TCommGuid* inst); // 0x42ECB0 join a session
     void M_42EC50(int host, int a2); // 0x42EC50
-    void M_42EE70();              // 0x42EE70 start the game session (serials, acks)
+    void StartGameSession_42EE70();              // 0x42EE70 start the game session (serials, acks)
     void M_42E920();              // 0x42E920
-    long M_42E3E0(int addr);      // 0x42E3E0 connect DirectPlay through the lobby address addr (char*)
-    long M_42E650();              // 0x42E650 create DirectPlay
-    int M_42EB70();               // 0x42EB70 create own player
-    int M_42E1E0(char* name, char* given); // 0x42E1E0 session name
-    int M_430890(int* out);       // 0x430890 first free +0x3860 record
-    int M_4308E0(struct Msg4309C0* m); // 0x4308E0 queue a block into the window
-    void M_430AF0(char* name);    // 0x430AF0
+    long LobbyConnect_42E3E0(int addr);      // 0x42E3E0 connect DirectPlay through the lobby address addr (char*)
+    long CreateDirectPlay_42E650();              // 0x42E650 create DirectPlay
+    int AddSelfPlayer_42EB70();               // 0x42EB70 create own player
+    int SetSessionName_42E1E0(char* name, char* given); // 0x42E1E0 session name
+    int FindFreeRecvSlot_430890(int* out);       // 0x430890 first free +0x3860 record
+    int QueueRecvBlock_4308E0(struct Msg4309C0* m); // 0x4308E0 queue a block into the window
+    void SetReceivingFile_430AF0(char* name);    // 0x430AF0
     void M_432430();              // 0x432430
     void Trace_427080(int ser, int from, int exec_turn, unsigned char cmd,
                       unsigned char seq);  // 0x427080
     char* Stats_4270D0();         // 0x4270D0
     void M_4328E0(int flag);      // 0x4328E0
     void M_432970(int a1, int* out); // 0x432970
-    int M_42D650(unsigned int i); // 0x42D650
-    void M_430A70();              // 0x430A70
-    void M_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0
-    void M_42F130(int a1, int a2);// 0x42F130
-    int M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0 set my readiness
-    int Get_42FBC0();
-    void Init_42FD20();
-    void Init_42FD60();
-    void Hook_4308C0();           // 0x4308C0
-    void M_431680();              // 0x431680
-    void Hook_4316A0();           // 0x4316A0
-    void Other_431710();          // 0x431710
-    int M_431740();               // 0x431740 field_17e4 != -1
+    int IsComputerPlayer_42D650(unsigned int i); // 0x42D650
+    void ClearReceivingFile_430A70();              // 0x430A70
+    void InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0
+    void UpdatePlayer_42F130(int a1, int a2);// 0x42F130
+    int SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0 set my readiness
+    int GetHostPlayer_42FBC0();
+    void ResetRecv_42FD20();
+    void ResetSend_42FD60();
+    void ClearRecvWindow_4308C0();           // 0x4308C0
+    void AbortTransfers_431680();              // 0x431680
+    void AbortReceive_4316A0();           // 0x4316A0
+    void AbortSend_431710();          // 0x431710
+    int IsReceiving_431740();               // 0x431740 recvFile_17e4 != -1
     void M_4254D0();              // 0x4254D0 +0x1528 defaults to 1
     int Get_428AE0(int index);    // 0x428AE0 +0x13BC[index]
     void SetGuid_42F0B0(struct TCommGuid r); // 0x42F0B0 +0x12DC
@@ -508,15 +510,15 @@ public:
     int Cmp_42F620();             // 0x42F620 +0x10C8 > 6
     void Clear1E30_428C10();      // 0x428C10
     void Clear_42C270();          // 0x42C270 nine dwords at +0x13C0
-    int M_42C290();               // 0x42C290 +0x12D4 = 0x42D0D0()
-    int M_42C2A0();               // 0x42C2A0 unlink one level
-    void M_42D020(int level);     // 0x42D020
-    char* M_42D4B0();             // 0x42D4B0
+    int UpdateSessionStatus_42C290();               // 0x42C290 +0x12D4 = 0x42D0D0()
+    int UnlinkLevel_42C2A0();               // 0x42C2A0 unlink one level
+    void UnlinkToLevel_42D020(int level);     // 0x42D020
+    char* ReadyString_42D4B0();             // 0x42D4B0
     void Clear206C_431D90();      // 0x431D90
-    int Get_42FB70(int* out);     // 0x42FB70 host options block / size
+    int GetHostOptions_42FB70(int* out);     // 0x42FB70 host options block / size
     int M_432040();               // 0x432040
     int Get_4334F0(int index);    // 0x4334F0 +0x46BC[index]
-    int M_431750();               // 0x431750 field_1a50 != -1
+    int IsSending_431750();               // 0x431750 sendFile_1a50 != -1
     int Get2C44_432060();
     int Get1E31_432100();
     void Set1C68_4329B0(int v);
@@ -528,42 +530,42 @@ public:
     void M_432CC0(char* name);    // 0x432CC0
     void M_432D30();              // 0x432D30
     void M_432B70(char kind, int player); // 0x432B70
-    void M_432BD0();              // 0x432BD0 broadcast receive progress
-    int M_4332E0(void* msg, int to); // 0x4332E0 send a game message (to -1 = all)
-    void M_433520(int i, int v);  // 0x433520 PlayerOptions.SavedPos
-    void M_426F50(char* buf, char* name, int a3); // 0x426F50
-    int M_42FDB0(int a1, char* msg, int from, int a4); // 0x42FDB0 file-transfer message dispatch
-    void M_430060(void* msg, int from); // 0x430060 file-transfer data packet
-    void M_430B20(char* msg, int from); // 0x430B20 file-transfer announce
-    void M_430170(int force);     // 0x430170 send the receive-window ACK
-    void M_4302F0(void* msg);     // 0x4302F0 write a received block
-    int M_4308E0(void* msg);      // 0x4308E0 queue a block in the receive window
-    void M_4309C0();              // 0x4309C0 flush in-order queued blocks
-    int M_430F40(char* msg, int from, int a3); // 0x430F40 file-transfer ACK (FILEACK_*)
-    int M_4312B0(int player, char* name, int kind); // 0x4312B0 FILESEND_ANNOUNCE
-    int M_431760();               // 0x431760 receive percentage (-1 = none)
-    void M_4317A0(int player, int a2); // 0x4317A0 send the next file packet
-    void M_431CE0();              // 0x431CE0 time out unrouted players
+    void BroadcastRecvProgress_432BD0();              // 0x432BD0 broadcast receive progress
+    int SendGameMessage_4332E0(void* msg, int to); // 0x4332E0 send a game message (to -1 = all)
+    void SetSavedPos_433520(int i, int v);  // 0x433520 PlayerOptions.SavedPos
+    void MakeSaveName_426F50(char* buf, char* name, int a3); // 0x426F50
+    int FileXferMessage_42FDB0(int a1, char* msg, int from, int a4); // 0x42FDB0 file-transfer message dispatch
+    void RecvFilePacket_430060(void* msg, int from); // 0x430060 file-transfer data packet
+    void RecvFileAnnounce_430B20(char* msg, int from); // 0x430B20 file-transfer announce
+    void SendRecvAck_430170(int force);     // 0x430170 send the receive-window ACK
+    void WriteRecvBlock_4302F0(void* msg);     // 0x4302F0 write a received block
+    int QueueRecvBlock_4308E0(void* msg);      // 0x4308E0 queue a block in the receive window
+    void FlushRecvWindow_4309C0();              // 0x4309C0 flush in-order queued blocks
+    int HandleFileAck_430F40(char* msg, int from, int a3); // 0x430F40 file-transfer ACK (FILEACK_*)
+    int SendFileAnnounce_4312B0(int player, char* name, int kind); // 0x4312B0 FILESEND_ANNOUNCE
+    int RecvPercent_431760();               // 0x431760 receive percentage (-1 = none)
+    void SendNextFilePacket_4317A0(int player, int a2); // 0x4317A0 send the next file packet
+    void TimeoutNoRoute_431CE0();              // 0x431CE0 time out unrouted players
     long M_431D60(char* msg);     // 0x431D60 send message 0x38
-    void M_431DA0(int a1, int a2, int player); // 0x431DA0 close game screens
+    void CloseGameScreens_431DA0(int a1, int a2, int player); // 0x431DA0 close game screens
     void M_431F50(char* name, int checksum);   // 0x431F50 save the multiplayer game
     void M_42A9F0();              // 0x42A9F0 send the 0x51/0x44 turn messages
     int M_432070(int player);     // 0x432070
     void M_432110(char* name);    // 0x432110
     void M_4321B0();              // 0x4321B0 save the multiplayer game
-    void M_4322F0(char* name, int valid); // 0x4322F0 SaveMultiplayerGameHeader
+    void SaveMultiplayerGameHeader_4322F0(char* name, int valid); // 0x4322F0 SaveMultiplayerGameHeader
     int M_4323F0(char* p, int n); // 0x4323F0
-    int M_432470(S26B0SaveHdr* hdr); // 0x432470 fill the save header
-    void M_4329C0(int v);         // 0x4329C0 SetSaveChecksums
+    int FillSaveHeader_432470(S26B0SaveHdr* hdr); // 0x432470 fill the save header
+    void SetSaveChecksums_4329C0(int v);         // 0x4329C0 SetSaveChecksums
     void M_4329F0(int a1, int a2);// 0x4329F0
-    int M_432A60(char* name, int a1); // 0x432A60
-    int M_432D70(void* a1, char* msg, int* from, unsigned long size); // 0x432D70 '5' game message
+    int IssueSave_432A60(char* name, int a1); // 0x432A60
+    int HandleGameMessage_432D70(void* a1, char* msg, int* from, unsigned long size); // 0x432D70 '5' game message
     // Inlined slot search of 0x430F40: slot whose +0x1E44 id matches (0 = none).
     int FindPlayer_430F40(int id)
     {
         if (id != 0)
             for (int i = word_2006; i <= word_2004; ++i)
-                if (array_1e44[i] == id)
+                if (dpId_1e44[i] == id)
                     return i;
         return 0;
     }

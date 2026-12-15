@@ -78,7 +78,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     int i;
     *(void**)this = &g_vt_624E2C;
     Init_4EA730();
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr_hist", 0xc38e, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
         return;
@@ -92,17 +92,17 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     if (!((C_vt622060*)this)->M_4A55F0(&f_7e8, f_7e4, 0x14))
         return;
     M_4A66A0(f_7e4);
-    ((C_pnl_txt*)f_7e4)->slot_67(0, field_328[0], field_328[1], field_328[2], field_328[3],
+    ((C_pnl_txt*)f_7e4)->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
                                  field_328[4], field_328[5]);
     ((S4BSetBulk*)f_7e4)->SetInt_4B67D0(0);
     ((C_pnl_txt*)f_7e4)->M_4BBAA0(0, 0x15cad7);
     ((S4BBA00*)f_7e4)->M_4BBA60(3);
-    f_7e4->Set_4B6860(1, 0);
+    f_7e4->SetSeparator_4B6860(1, 0);
     ((S4BSetBulk*)f_7e4)->SetInt_4B6880(1);
-    f_7e4->M_4BD5E0();
+    f_7e4->Clear_4BD5E0();
     int n = sub_5FD067(GetString_4A2180(0x4f56));
     for (i = 0; i < n; i++)
-        ((C_cluster_4BAE20*)f_7e4)->M_4BCFE0(i + 0x4f57, i);
+        ((C_cluster_4BAE20*)f_7e4)->AppendLineId_4BCFE0(i + 0x4f57, i);
     f_7f8 = new T4EA260Pic();
     if (!f_7f8)
         return;
@@ -116,29 +116,29 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     if (!M_4A3D40(this, &f_800, 0x4f4c, 0, 0x1b0, 0x214, 0xbe, 0x25, 0, 0, 0))
         return;
     C_pnl_btn* b = f_800;
-    b->field_2a8 = 0x1b;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
     if (!M_4A4830(this, &f_7f0, g_662be0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
         return;
-    fonts[0] = *(int*)g_6645c4->Entry_41F6A0(0x1a);
-    fonts[1] = *(int*)g_6645c4->Entry_41F6A0(0x21);
-    fonts[2] = *(int*)g_6645c4->Entry_41F6A0(0x22);
-    int* e = (int*)g_6645c4->Entry_41F6A0(0x23);
+    fonts[0] = *(int*)g_6645c4->Font_41F6A0(0x1a);
+    fonts[1] = *(int*)g_6645c4->Font_41F6A0(0x21);
+    fonts[2] = *(int*)g_6645c4->Font_41F6A0(0x22);
+    int* e = (int*)g_6645c4->Font_41F6A0(0x23);
     fonts[3] = e[0];
-    f_7f0->M_4BB990(fonts, e[1], e[2]);
+    f_7f0->SetFont_4BB990(fonts, e[1], e[2]);
     if (!M_4A3D40(this, &f_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    f_804->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    f_804->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     T51E7F0Entry* shape = new T51E7F0Entry("btn_hist.slp", 0xc5b5);
     if (shape) {
-        ((C_cluster_4B8B20*)f_7e8)->Set_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)f_7e8)->Set_4B8C30((int)shape, 0, 1, 3, 6);
-        ((C_cluster_4B8B20*)f_7f4)->Set_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)f_7f4)->Set_4B8C30((int)shape, 5, 1, 3, 6);
+        ((C_cluster_4B8B20*)f_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
+        ((S4B8C30*)f_7e8)->SetFrames_4B8C30((int)shape, 0, 1, 3, 6);
+        ((C_cluster_4B8B20*)f_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
+        ((S4B8C30*)f_7f4)->SetFrames_4B8C30((int)shape, 5, 1, 3, 6);
     }
     SetCurrChild_4A1DD0((C_vt621F6C*)f_7f0);
     Notify_4EA870((C_vt621F6C*)f_7e4, 2, 0, 0);
@@ -164,9 +164,9 @@ void C_vt624E2C::Init_4EA730()
 {
     sel_808 = -1;
     f_7ec = 0;
-    f_7e4 = 0;
+    topic_list_7e4 = 0;
     f_7e8 = 0;
-    f_7f0 = 0;
+    text_7f0 = 0;
     f_7f4 = 0;
     f_7f8 = 0;
     f_7fc = 0;
@@ -249,24 +249,24 @@ MATCH_FUNC(0x4EA870)
 int C_vt624E2C::Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2)
 {
     char path[0x104];
-    if (who == f_7e4 && code == 2)
+    if (who == topic_list_7e4 && code == 2)
     {
         g_6645c4->Hook_421E60();
-        int sel = ((C_pnl_lst*)f_7e4)->M_4BD5A0();
+        int sel = ((C_pnl_lst*)topic_list_7e4)->GetSelectedValue_4BD5A0();
         if (sel == sel_808)
             return 1;
         if (sel == -1)
         {
-            f_7ec->slot_05(0);
-            f_7f8->slot_05(0);
-            f_7fc->slot_05(0);
-            f_7f0->slot_05(0);
+            f_7ec->SetActive_14(0);
+            f_7f8->SetActive_14(0);
+            f_7fc->SetActive_14(0);
+            text_7f0->SetActive_14(0);
             return 1;
         }
-        ((C_pnl_txt*)f_7ec)->slot_63((char*)((C_pnl_lst*)f_7e4)->M_4BD490(), 0);
-        ((C_pnl_pic*)f_7f8)->M_4B8440(sel);
+        ((C_pnl_txt*)f_7ec)->SetTextLines_FC((char*)((C_pnl_lst*)topic_list_7e4)->GetCurLineValue_4BD490(), 0);
+        ((C_pnl_pic*)f_7f8)->SetFrame_4B8440(sel);
         int first = sub_5FD067(GetString_4A2180(0x4f56)) - 1;
-        ((C_pnl_pic*)f_7fc)->M_4B8440(first + sel);
+        ((C_pnl_pic*)f_7fc)->SetFrame_4B8440(first + sel);
         char* text = 0;
         sub_5FCE14(path, "history\\%s", GetString_4A2180(sel + 0x4fbb));
         void* f = sub_5FCE01(path, "rb");
@@ -285,12 +285,12 @@ int C_vt624E2C::Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2)
             }
             sub_5FCD00(f);
         }
-        ((C_pnl_txt*)f_7f0)->slot_66(text, 0, 0);
-        f_7ec->slot_05(1);
-        f_7f8->slot_05(1);
-        f_7fc->slot_05(1);
-        f_7f0->slot_05(1);
-        slot_08(1);
+        ((C_pnl_txt*)text_7f0)->SetMarkupText_108(text, 0, 0);
+        f_7ec->SetActive_14(1);
+        f_7f8->SetActive_14(1);
+        f_7fc->SetActive_14(1);
+        text_7f0->SetActive_14(1);
+        SetRedraw_20(1);
         sel_808 = sel;
         return 1;
     }
@@ -298,8 +298,8 @@ int C_vt624E2C::Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2)
     {
         g_6645c4->Hook_421E60();
         new T4EA870Menu();
-        g_66EA48.M_49F770("Main Menu", 0);
-        g_66EA48.M_49F960("History Screen");
+        g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+        g_66EA48.DestroyPanel_49F960("History Screen");
         return 1;
     }
     if (who == f_804 && code == 1)

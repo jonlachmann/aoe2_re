@@ -126,7 +126,7 @@ void C_vt62C7CC::Flare_5C53E0(float x, float y)
         x_924[count_974] = x;
         y_94c[count_974] = y;
         count_974++;
-        M_5E2760(0xb92, x, y, 0, 0, 0);
+        Mark_5E2760(0xb92, x, y, 0, 0, 0);
     }
 }
 #endif
@@ -142,9 +142,9 @@ void C_vt62C7CC::Waypoint_5C5440(float x, float y)
     count_974++;
     M_5E2850();
     if (!world_10c->Path_EC((unsigned char)count_974, x_924, y_94c))
-        g_6645c4->M_4222C0(3, 0, 0);
+        g_6645c4->PlaySound_4222C0(3, 0, 0);
     else
-        M_5E2760(0xb91, x, y, 0, -1, 1);
+        Mark_5E2760(0xb91, x, y, 0, -1, 1);
     g_6645c4->slot_004(0, 0);
 }
 #endif
@@ -155,7 +155,7 @@ void C_vt62C7CC::Waypoint_5C5440(float x, float y)
 MATCH_FUNC(0x5C5520)
 int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     if (g_6645c4->Hook_41F660(0))
@@ -172,10 +172,10 @@ int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
 
 class G7840Cmd {                  // world +0x68 command issuer
 public:
-    void M_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
-    void M_58E5E0(void** objs, short n, float x, float y, char c, int d);
-    void M_58E700(short player, unsigned char snd, int id, float x, float y);
-    void M_58E7D0(void** objs, short n, int id, float x, float y);
+    void SendUnitOrder_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
+    void Send111_58E5E0(void** objs, short n, float x, float y, char c, int d);
+    void Send115_58E700(short player, unsigned char snd, int id, float x, float y);
+    void Send120_58E7D0(void** objs, short n, int id, float x, float y);
 };
 // local view kept: C_cluster_524360 declares 0x5247B0's z as int and 0x5247E0
 // as a stdcall free function; the main view calls both as thiscall members.
@@ -200,7 +200,7 @@ extern G7A00Hit g_771f08[64];
 MATCH_FUNC(0x5C55D0)
 int C_vt62C7CC::Slot40_5C55D0(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     if (int r = M_5C56B0(1, a, b, c, d))
@@ -212,7 +212,7 @@ int C_vt62C7CC::Slot40_5C55D0(int a, int b, int c, int d)
 MATCH_FUNC(0x5C5640)
 int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     if (int r = M_5C56B0(1, a, b, c, d))
@@ -241,7 +241,7 @@ extern int g_740680;
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     if (g_6645c4->Hook_41F660(0))
@@ -265,7 +265,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         if (mode_f0 == 1 || mode_f0 == 2) {
             M_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33) {
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
                 g_6645c4->slot_004(0, 0);
                 return 1;
             }
@@ -286,9 +286,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 }
             }
             if (world_10c->Cmd_59F030(pick.x, pick.y))
-                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -297,7 +297,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         if (mode_f0 == 1 || mode_f0 == 2) {
             M_5E2850();
             if (!Order_120(x, y, 0, 0x69, 0))
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -306,7 +306,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         if (mode_f0 == 1 || mode_f0 == 2) {
             M_5E2850();
             if (!Order_120(x, y, 0, 0x68, 0))
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -315,7 +315,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         if (mode_f0 == 1 || mode_f0 == 2) {
             M_5E2850();
             if (!Order_120(x, y, 0, 7, 0))
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -330,7 +330,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -345,7 +345,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -360,9 +360,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 if (world_10c->Cmd_59F400(obj))
                     Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
                 else
-                    g_6645c4->M_4222C0(3, 0, 0);
+                    g_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -373,11 +373,11 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                 Snap_5E2690(&pick);
                 if (world_10c->Cmd_59F490(pick.x, pick.y))
-                    M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                    Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 else
-                    g_6645c4->M_4222C0(3, 0, 0);
+                    g_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -390,17 +390,17 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 Snap_5E2690(&pick);
                 void* objs;
                 int n;
-                if (((C_vt622368_VT*)world_10c)->V42(&objs, &n, -1, -1, -1, -1, scr == 0x83, 0)) {
+                if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, -1, -1, -1, -1, scr == 0x83, 0)) {
                     if (scr == 0x83)
-                        map_108->cmd_68->M_58E5E0((void**)objs, n, pick.x, pick.y, 1,
+                        map_108->cmd_68->Send111_58E5E0((void**)objs, n, pick.x, pick.y, 1,
                                                   g_6645c4->field_1E0);
                     else
-                        map_108->cmd_68->M_58E5E0((void**)objs, n, pick.x, pick.y, 0, -1);
-                    M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                        map_108->cmd_68->Send111_58E5E0((void**)objs, n, pick.x, pick.y, 0, -1);
+                    Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 } else
-                    g_6645c4->M_4222C0(3, 0, 0);
+                    g_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -420,11 +420,11 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 case 0x86: st = 5; break;
                 case 0x87: st = 6; break;
                 }
-                map_108->cmd_68->M_58E5E0((void**)&world_10c->f1a4, 1, pick.x, pick.y, st,
+                map_108->cmd_68->Send111_58E5E0((void**)&world_10c->f1a4, 1, pick.x, pick.y, st,
                                           g_6645c4->field_1E0);
-                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
         }
         g_6645c4->slot_004(0, 0);
         return 1;
@@ -439,7 +439,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -454,7 +454,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -465,11 +465,11 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                 Snap_5E2690(&pick);
                 if (world_10c->Cmd_F0(pick.x, pick.y))
-                    M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                    Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 else
-                    g_6645c4->M_4222C0(3, 0, 0);
+                    g_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -482,7 +482,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     Flare_5C53E0(pick.x, pick.y);
                     return 1;
                 }
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
                 return 1;
             }
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -490,7 +490,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 Waypoint_5C5440(pick.x, pick.y);
                 return 1;
             }
-            g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->PlaySound_4222C0(3, 0, 0);
             M_5C5500();
         }
         return 1;
@@ -548,34 +548,34 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 }
                 if (obj || Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                     Snap_5E2690(&pick);
-                    if (((C_vt622368_VT*)world_10c)->V42(&objs, &n, 3, -1, -1, -1, 0, 0)) {
+                    if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
                         if (obj) {
                             if (!hit || (float)((C_vt61CE24*)obj)->Get_48E2D0() <= 0.0f)
                                 goto special;
                             pick.x = obj->x_38;
                             pick.y = obj->y_3c;
                         }
-                        map_108->cmd_68->M_58E7D0((void**)objs, n, -1, pick.x, pick.y);
-                        M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                        map_108->cmd_68->Send120_58E7D0((void**)objs, n, -1, pick.x, pick.y);
+                        Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                         if (g_740680) {
                             map_108->marks_70->Move_5247B0(g_740680, pick.x, pick.y, -1.0f);
                             map_108->marks_70->Show_5247E0(g_740680, 1);
                         }
                     common:
-                        g_6645c4->M_4222C0(0x1a, 0, 0);
+                        g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
                         SetRedraw(1);
                     } else
-                        g_6645c4->M_4222C0(3, 0, 0);
+                        g_6645c4->PlaySound_4222C0(3, 0, 0);
                 }
                 g_6645c4->slot_004(0, 0);
                 return 1;
             special:
                 if (g_6645c4->field_1E0 == 1 && (obj->f36 & 1)) {
-                    map_108->cmd_68->M_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
+                    map_108->cmd_68->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
                     if (g_740680)
                         map_108->marks_70->Show_5247E0(g_740680, 0);
                 } else {
-                    map_108->cmd_68->M_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
+                    map_108->cmd_68->Send120_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
                     Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
                     if (g_740680) {
                         map_108->marks_70->Move_5247B0(g_740680, obj->x_38, obj->y_3c,
@@ -593,11 +593,11 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             M_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                 Snap_5E2690(&pick);
-                map_108->cmd_68->M_58E700((short)world_10c->id_9c,
-                                          (unsigned char)g_664520->M_42D470(), -1, pick.x, pick.y);
-                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                map_108->cmd_68->Send115_58E700((short)world_10c->id_9c,
+                                          (unsigned char)g_664520->GetMe_42D470(), -1, pick.x, pick.y);
+                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -711,7 +711,7 @@ void C_vt62C7CC::Draw_5C68A0()
     short sel = g_6645c4->field_424;
     if (sel == -1)
         return;
-    G68A0Type* t = ((G68A0Player*)g_6645c4->M_41F840())->types_74[sel];
+    G68A0Type* t = ((G68A0Player*)g_6645c4->CurrentPlayer_41F840())->types_74[sel];
     if (!t || t->f4 != 0x50)
         return;
     short* ann = t->annex_1d0;
@@ -733,7 +733,7 @@ void C_vt62C7CC::Draw_5C68A0()
     short b10, b12, b14, b16, b18, b1a;
     int b2c, b30;
     t->Bounds_47AAE0(map_108, pick.x, pick.y, &b10, &b1a, &b18, &b12, &b2c, &b16, &b14, &b30);
-    short ok = t->Slot9(g_6645c4->M_41F840(), pick.x, pick.y, 0, 1, t->f6c, 0, 1, 1, 1, 0, 0);
+    short ok = t->Slot9(g_6645c4->CurrentPlayer_41F840(), pick.x, pick.y, 0, 1, t->f6c, 0, 1, 1, 1, 0, 0);
     g_74079c = 1;
     if (!ok)
         g_74079c = 5;
@@ -750,7 +750,7 @@ void C_vt62C7CC::Draw_5C68A0()
     for (i = 0; i < 4; i++) {
         if (t->annex_1d0[i] == -1)
             continue;
-        G68A0Type* at = ((G68A0Player*)g_6645c4->M_41F840())->types_74[t->annex_1d0[i]];
+        G68A0Type* at = ((G68A0Player*)g_6645c4->CurrentPlayer_41F840())->types_74[t->annex_1d0[i]];
         if (!at || !at->master_18)
             continue;
         int w = tile_w_118;
@@ -760,7 +760,7 @@ void C_vt62C7CC::Draw_5C68A0()
         float b = -h * t->annex_dx_1d8[i];
         int y = (int)(b + h * t->annex_dy_1e8[i] + (short)sy);
         g_7407a0 = (short)y;
-        at->Slot14(area_20, x, y, ((G68A0Player*)g_6645c4->M_41F840())->f158, 0, 0, 0, 0);
+        at->Slot14(area_20, x, y, ((G68A0Player*)g_6645c4->CurrentPlayer_41F840())->f158, 0, 0, 0, 0);
     }
     g_74079c = 0;
 }
@@ -943,7 +943,7 @@ int C_vt62C7CC::Ghost_5C7220(int tx, int ty, G68A0Type* t, int frame)
             sx += (b10 - (short)b2c) / 2 + b2c;
             sy += (b12 - (short)b30) / 2 + b30;
             g_7407a0 = (short)sy;
-            t->Slot14(area_20, sx, sy, ((G68A0Player*)g_6645c4->M_41F840())->f158, frame + 1, 0, 0, 0);
+            t->Slot14(area_20, sx, sy, ((G68A0Player*)g_6645c4->CurrentPlayer_41F840())->f158, frame + 1, 0, 0, 0);
         }
     }
     g_74079c = 0;
@@ -1042,7 +1042,7 @@ int C_vt62C7CC::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
     if (!g_6542c0)
         return 0;
     short id = g_6645c4->field_424;
-    if (g_6645c4->field_1D8 == 7) {
+    if (g_6645c4->gameMode_1D8 == 7) {
         if (id != -1) {
             void* type = world_10c->types_74[id];
             if (type) {
@@ -1133,12 +1133,12 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
             Snap_5E2690(&pick);
             o->Slot10(&pick.x, &pick.y, map_108, 0);
             if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, world_10c->f1a4, 0)) {
-                M_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 void* obj;
                 int oid;
-                if (((C_vt622368_VT*)world_10c)->V42(&obj, &oid, -1, 0x33, -1, -1, 0, 0)
-                    || ((C_vt622368_VT*)world_10c)->V42(&obj, &oid, -1, -1, 0x6d, -1, 0, 0))
-                    map_108->cmd_68->M_58E4A0(obj, oid, 2, 0, 0, pick.x, pick.y, -1);
+                if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&obj, &oid, -1, 0x33, -1, -1, 0, 0)
+                    || ((C_vt622368_VT*)world_10c)->GetSelected_A8(&obj, &oid, -1, -1, 0x6d, -1, 0, 0))
+                    map_108->cmd_68->SendUnitOrder_58E4A0(obj, oid, 2, 0, 0, pick.x, pick.y, -1);
                 g_6645c4->slot_004(0, 0);
                 return 1;
             }
@@ -1567,7 +1567,7 @@ MATCH_FUNC(0x5C84A0)
 bool C_vt62C7CC::Key_5C84A0(int group, int idx, unsigned char* keys)
 {
     unsigned char f8, f9, fa;
-    int key = ((G84A0Grid*)g_6645c4->field_10A4)->Get_472E50(group, idx, &f8, &f9, &fa);
+    int key = ((G84A0Grid*)g_6645c4->hotkeys_10A4)->Get_472E50(group, idx, &f8, &f9, &fa);
     if (g_G7E60_7715D8)
         return 1;
     if (keys[key] > 1)

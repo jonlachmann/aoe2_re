@@ -16,6 +16,6 @@ public:
     char pad_00[0xF8];
     N4BD5B0* list_F8;             // +0xF8
 
-    int M_4BD5B0(int idx);
-    int M_4BD560(int a1);
+    int GetLineValue_4BD5B0(int idx);
+    int GetLineText2_4BD560(int a1);
 };

@@ -1,10 +1,10 @@
 #include "C_cluster_42A9F0.hpp"
 
 MATCH_FUNC(0x42D470)
-int C_cluster_42A9F0::Get_42D470()
+int C_cluster_42A9F0::GetMe_42D470()
 {
-    if (field_10E4 != 0)
-        return field_10E0;
+    if (multiplayer_10E4 != 0)
+        return me_10E0;
     return 1;
 }
 

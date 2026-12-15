@@ -444,11 +444,11 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         ((C_vt628368*)this)->Release_540730();
         T53FB30Move* a = new T53FB30Move(unit_08, x_20, y_24, z_28, range_44, ((T53FB30Type*)field_30)->task_34);
         if (!a) {
-            Vat_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         break;
     }
     case 4: {
@@ -457,10 +457,10 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         z_28 = ((T53FB30Obj*)target_10)->z_40;
         T53FB30Move* a = new T53FB30Move(unit_08, target_10, range_44, ((T53FB30Type*)field_30)->task_34);
         if (!a) {
-            Vat_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         a->mode_3d = 2;
         break;
@@ -468,7 +468,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     case 6:
         ((T53FB30Obj*)unit_08)->Task_40(((T53FB30Type*)field_30)->task_34);
         if (*(short*)(((T53FB30Obj*)unit_08)->master_08 + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
-            Vat_5C(0xd);
+            SetState_5C(0xd);
         break;
     case 7:
         ((T53FB30Obj*)unit_08)->Task_40(((T53FB30Type*)field_30)->task_38);
@@ -802,14 +802,14 @@ int C_vt628368::Target_540510(T628368Obj* o, float x, float y, float z)
     if (o) {
         if (o == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
-        M_54(o);
+        SetTarget_54(o);
         x_20 = o->x_38;
         y_24 = o->y_3c;
         z_28 = o->z_40;
         seen_x_54 = x_20;
         seen_y_58 = y_24;
         target_id_5c = -1;
-        Slot_1C(1);
+        Activate_1C(1);
         return 1;
     }
     return 0;
@@ -824,7 +824,7 @@ int C_vt628368::Update_540580()
     if (state_0c != 6 && state_0c != 7 && !target_10) {
         T628368Obj* o = unit_08->owner_0c->world_8c->Get_5EA420(target_id_5c);
         if (o && unit_08->Dist_52B460(o) < unit_08->master_08->range_2c) {
-            Attack_34(o, o->x_38, o->y_3c, o->z_40);
+            Work_34(o, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
@@ -851,13 +851,13 @@ int C_vt628368::Update_540580()
             x_20 = seen_x_54;
             y_24 = seen_y_58;
             target_id_5c = target_10->id_04;
-            M_54(0);
-            Vat_5C(0xb);
+            SetTarget_54(0);
+            SetState_5C(0xb);
             return 3;
         }
     }
     if (d > unit_08->master_08->range_2c) {
-        Vat_5C(4);
+        SetState_5C(4);
         return 4;
     }
     return 5;

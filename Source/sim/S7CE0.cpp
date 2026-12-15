@@ -106,19 +106,19 @@ int C_vt62B198::Load_597CE0(int fd, void** tbl2, void** tbl3)
         return 1;
     }
     f184 = -1;
-    if (f124) {
-        for (int j = 0; j < f122; j++) {
-            if (f124[j].a == 3 && f124[j].b > f184)
-                f184 = f124[j].b;
+    if (armors_124) {
+        for (int j = 0; j < armor_count_122; j++) {
+            if (armors_124[j].cls == 3 && armors_124[j].amount > f184)
+                f184 = armors_124[j].amount;
         }
     }
     if (f184 == -1)
-        f184 = f120;
-    f15c = 0;
-    if (f124) {
-        for (int j = 0; j < f122; j++) {
-            if (f124[j].a == 4 && f124[j].b > f15c)
-                f15c = f124[j].b;
+        f184 = base_armor_120;
+    displayed_armor_15c = 0;
+    if (armors_124) {
+        for (int j = 0; j < armor_count_122; j++) {
+            if (armors_124[j].cls == 4 && armors_124[j].amount > displayed_armor_15c)
+                displayed_armor_15c = armors_124[j].amount;
         }
     }
     return 1;

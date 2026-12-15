@@ -1118,7 +1118,7 @@ int stub_370() { return 0; }
 extern "C" __attribute__((weak)) int stub_371() __asm__("__ZN10Attr55FA4010Get_579640Ei");
 int stub_371() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_372() __asm__("__ZN10Base52D2E09Vt_532FB0EP12Master52D2E0P11Owner531120fff");
+extern "C" __attribute__((weak)) int stub_372() __asm__("__ZN10Base52D2E012Setup_532FB0EP12Master52D2E0P11Owner531120fff");
 int stub_372() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_373() __asm__("__ZN10C_diam_map11Init_5DE810Ev");
@@ -1133,37 +1133,37 @@ int stub_375() { return 0; }
 extern "C" __attribute__((weak)) int stub_376() __asm__("__ZN10C_pnl_edit17GetTrimmed_4B4400EPci");
 int stub_376() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_377() __asm__("__ZN10C_pnl_edit8M_4B3220Ev");
+extern "C" __attribute__((weak)) int stub_377() __asm__("__ZN10C_pnl_edit21ReadWindowText_4B3220Ev");
 int stub_377() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_378() __asm__("__ZN10C_pnl_edit8M_4B4550Ev");
+extern "C" __attribute__((weak)) int stub_378() __asm__("__ZN10C_pnl_edit23GetImeOpenStatus_4B4550Ev");
 int stub_378() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_379() __asm__("__ZN10C_pnl_scbr8M_4B8B20Ei");
+extern "C" __attribute__((weak)) int stub_379() __asm__("__ZN10C_pnl_scbr13SetPos_4B8B20Ei");
 int stub_379() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_380() __asm__("__ZN10C_scr_game16GetString_4A2180Ei");
 int stub_380() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_381() __asm__("__ZN10C_scr_game8M_4A0CD0Eijji");
+extern "C" __attribute__((weak)) int stub_381() __asm__("__ZN10C_scr_game16SlotIndex_4DFC90Eh");
 int stub_381() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_382() __asm__("__ZN10C_scr_game8M_4A3370Eciiii");
+extern "C" __attribute__((weak)) int stub_382() __asm__("__ZN10C_scr_game18SetupButton_4DFF50Eissiiiiiiiii");
 int stub_382() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_383() __asm__("__ZN10C_scr_game8M_4A6240Ev");
+extern "C" __attribute__((weak)) int stub_383() __asm__("__ZN10C_scr_game8M_4A0CD0Eijji");
 int stub_383() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_384() __asm__("__ZN10C_scr_game8M_4DF990Ev");
+extern "C" __attribute__((weak)) int stub_384() __asm__("__ZN10C_scr_game8M_4A3370Eciiii");
 int stub_384() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_385() __asm__("__ZN10C_scr_game8M_4DFA70EPcPvii");
+extern "C" __attribute__((weak)) int stub_385() __asm__("__ZN10C_scr_game8M_4A6240Ev");
 int stub_385() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_386() __asm__("__ZN10C_scr_game8M_4DFC90Eh");
+extern "C" __attribute__((weak)) int stub_386() __asm__("__ZN10C_scr_game8M_4DF990Ev");
 int stub_386() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_387() __asm__("__ZN10C_scr_game8M_4DFF50Eissiiiiiiiii");
+extern "C" __attribute__((weak)) int stub_387() __asm__("__ZN10C_scr_game8M_4DFA70EPcPvii");
 int stub_387() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_388() __asm__("__ZN10C_scr_game8M_4E03B0Ev");
@@ -1181,25 +1181,25 @@ int stub_391() { return 0; }
 extern "C" __attribute__((weak)) int stub_392() __asm__("__ZN10C_tpnl_btn12Sound_4B0EA0Ei");
 int stub_392() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_393() __asm__("__ZN10C_tpnl_btn13HelpId_4A21A0Ev");
+extern "C" __attribute__((weak)) int stub_393() __asm__("__ZN10C_tpnl_btn13Cancel_4B0E30Ev");
 int stub_393() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_394() __asm__("__ZN10C_tpnl_btn8M_4A21B0Eii");
+extern "C" __attribute__((weak)) int stub_394() __asm__("__ZN10C_tpnl_btn13HelpId_4A21A0Ev");
 int stub_394() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_395() __asm__("__ZN10C_tpnl_btn8M_4AF4B0Esii");
+extern "C" __attribute__((weak)) int stub_395() __asm__("__ZN10C_tpnl_btn14SetHelp_4A21B0Eii");
 int stub_395() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_396() __asm__("__ZN10C_tpnl_btn8M_4AF4D0Eiii");
+extern "C" __attribute__((weak)) int stub_396() __asm__("__ZN10C_tpnl_btn14SetName_5A5E10EPc");
 int stub_396() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_397() __asm__("__ZN10C_tpnl_btn8M_4AF980Ei");
+extern "C" __attribute__((weak)) int stub_397() __asm__("__ZN10C_tpnl_btn15SetShape_4AF4D0Eiii");
 int stub_397() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_398() __asm__("__ZN10C_tpnl_btn8M_4B0E30Ev");
+extern "C" __attribute__((weak)) int stub_398() __asm__("__ZN10C_tpnl_btn18SetDisabled_4AF980Ei");
 int stub_398() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_399() __asm__("__ZN10C_tpnl_btn8M_5A5E10EPc");
+extern "C" __attribute__((weak)) int stub_399() __asm__("__ZN10C_tpnl_btn19SetNotifyIds_4AF4B0Esii");
 int stub_399() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_400() __asm__("__ZN10C_tpnl_btn9Id_4AFA10Ev");
@@ -1208,7 +1208,7 @@ int stub_400() { return 0; }
 extern "C" __attribute__((weak)) int stub_401() __asm__("__ZN10C_tpnl_inv16GetString_4A2180Ei");
 int stub_401() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_402() __asm__("__ZN10C_vt61C52411Hook_409AD0Ei");
+extern "C" __attribute__((weak)) int stub_402() __asm__("__ZN10C_vt61C52416SetTarget_409AD0Ei");
 int stub_402() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_403() __asm__("__ZN10C_vt61C5248M_402230EPi");
@@ -1304,19 +1304,19 @@ int stub_432() { return 0; }
 extern "C" __attribute__((weak)) int stub_433() __asm__("__ZN10C_vt61CE248F_474800Ev");
 int stub_433() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_434() __asm__("__ZN10C_vt61CE248M_48E8F0Ei");
+extern "C" __attribute__((weak)) int stub_434() __asm__("__ZN10C_vt61CE248Init_2E8Ev");
 int stub_434() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_435() __asm__("__ZN10C_vt61CE248slot_186Ev");
+extern "C" __attribute__((weak)) int stub_435() __asm__("__ZN10C_vt61CE248M_48E8F0Ei");
 int stub_435() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_436() __asm__("__ZN10C_vt61CE249AI_52BDA0Ev");
 int stub_436() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_437() __asm__("__ZN10C_vt61D8908F_419700Em");
+extern "C" __attribute__((weak)) int stub_437() __asm__("__ZN10C_vt61D89016SetStance_4174A0Ec");
 int stub_437() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_438() __asm__("__ZN10C_vt61D8908M_4174A0Ec");
+extern "C" __attribute__((weak)) int stub_438() __asm__("__ZN10C_vt61D8908F_419700Em");
 int stub_438() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_439() __asm__("__ZN10C_vt61DF7811Save_41CCC0Ei");
@@ -1325,7 +1325,7 @@ int stub_439() { return 0; }
 extern "C" __attribute__((weak)) int stub_440() __asm__("__ZN10C_vt61DF7814Destroy_4A2120EPv");
 int stub_440() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_441() __asm__("__ZN10C_vt61DF788M_41CB00EPci");
+extern "C" __attribute__((weak)) int stub_441() __asm__("__ZN10C_vt61DF7815LoadGame_41CB00EPci");
 int stub_441() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_442() __asm__("__ZN10C_vt61DF788M_41F710Ev");
@@ -1454,67 +1454,67 @@ int stub_482() { return 0; }
 extern "C" __attribute__((weak)) int stub_483() __asm__("__ZN10C_vt621A2813Update_41A2C0Ev");
 int stub_483() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_484() __asm__("__ZN10C_vt621F6C11Hook_4A0270Ev");
+extern "C" __attribute__((weak)) int stub_484() __asm__("__ZN10C_vt621F6C11DblClick_7CEciiii");
 int stub_484() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_485() __asm__("__ZN10C_vt621F6C11Hook_4A2140EiPvi");
+extern "C" __attribute__((weak)) int stub_485() __asm__("__ZN10C_vt621F6C11GetX_47DA00Ev");
 int stub_485() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_486() __asm__("__ZN10C_vt621F6C12Focus_4A1E20Ei");
+extern "C" __attribute__((weak)) int stub_486() __asm__("__ZN10C_vt621F6C11GetY_49F620Ev");
 int stub_486() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_487() __asm__("__ZN10C_vt621F6C13Insert_4A0530EP11T4A2280NodeS1_i");
+extern "C" __attribute__((weak)) int stub_487() __asm__("__ZN10C_vt621F6C11Hook_4A0270Ev");
 int stub_487() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_488() __asm__("__ZN10C_vt621F6C13Unlink_4A05D0EP11T4A2280Node");
+extern "C" __attribute__((weak)) int stub_488() __asm__("__ZN10C_vt621F6C11Hook_4A2140EiPvi");
 int stub_488() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_489() __asm__("__ZN10C_vt621F6C14SetHelp_4A21B0Eii");
+extern "C" __attribute__((weak)) int stub_489() __asm__("__ZN10C_vt621F6C12Focus_4A1E20Ei");
 int stub_489() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_490() __asm__("__ZN10C_vt621F6C16GetString_4A2180Ei");
+extern "C" __attribute__((weak)) int stub_490() __asm__("__ZN10C_vt621F6C13Insert_4A0530EP11T4A2280NodeS1_i");
 int stub_490() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_491() __asm__("__ZN10C_vt621F6C7slot_31Eciiii");
+extern "C" __attribute__((weak)) int stub_491() __asm__("__ZN10C_vt621F6C13Unlink_4A05D0EP11T4A2280Node");
 int stub_491() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_492() __asm__("__ZN10C_vt621F6C8M_460650Ev");
+extern "C" __attribute__((weak)) int stub_492() __asm__("__ZN10C_vt621F6C14SetHelp_4A21B0Eii");
 int stub_492() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_493() __asm__("__ZN10C_vt621F6C8M_47DA00Ev");
+extern "C" __attribute__((weak)) int stub_493() __asm__("__ZN10C_vt621F6C15GetWidth_5C07A0Ev");
 int stub_493() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_494() __asm__("__ZN10C_vt621F6C8M_49F620Ev");
+extern "C" __attribute__((weak)) int stub_494() __asm__("__ZN10C_vt621F6C16GetHeight_5C05A0Ev");
 int stub_494() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_495() __asm__("__ZN10C_vt621F6C8M_4A1D50EiiPv");
+extern "C" __attribute__((weak)) int stub_495() __asm__("__ZN10C_vt621F6C16GetString_4A2180Ei");
 int stub_495() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_496() __asm__("__ZN10C_vt621F6C8M_5C05A0Ev");
+extern "C" __attribute__((weak)) int stub_496() __asm__("__ZN10C_vt621F6C20GetRenderArea_460650Ev");
 int stub_496() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_497() __asm__("__ZN10C_vt621F6C8M_5C07A0Ev");
+extern "C" __attribute__((weak)) int stub_497() __asm__("__ZN10C_vt621F6C8M_4A1D50EiiPv");
 int stub_497() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_498() __asm__("__ZN10C_vt62206014M_4A5D40_aliasEPciiii");
 int stub_498() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_499() __asm__("__ZN10C_vt6220608M_4A5CE0Eiiiii");
+extern "C" __attribute__((weak)) int stub_499() __asm__("__ZN10C_vt62206015YesNoBox_4A5EA0EPcS0_ii");
 int stub_499() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_500() __asm__("__ZN10C_vt6220608M_4A5D40EPciiii");
+extern "C" __attribute__((weak)) int stub_500() __asm__("__ZN10C_vt62206017MessageBox_4A5D40EPciiii");
 int stub_500() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_501() __asm__("__ZN10C_vt6220608M_4A5E50EiPcii");
+extern "C" __attribute__((weak)) int stub_501() __asm__("__ZN10C_vt62206017YesNoBoxId_4A5E50EiPcii");
 int stub_501() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_502() __asm__("__ZN10C_vt6220608M_4A5EA0EPcS0_ii");
+extern "C" __attribute__((weak)) int stub_502() __asm__("__ZN10C_vt62206019MessageBoxId_4A5CE0Eiiiii");
 int stub_502() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_503() __asm__("__ZN10C_vt6220608M_4A6160EiPciii");
 int stub_503() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_504() __asm__("__ZN10C_vt6223688M_4AD420Ec");
+extern "C" __attribute__((weak)) int stub_504() __asm__("__ZN10C_vt62236818ResetStance_4AD420Ec");
 int stub_504() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_505() __asm__("__ZN10C_vt6227448M_4B2730Ei");
@@ -1526,10 +1526,10 @@ int stub_506() { return 0; }
 extern "C" __attribute__((weak)) int stub_507() __asm__("__ZN10C_vt6230B011Hook_4B8730Ev");
 int stub_507() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_508() __asm__("__ZN10C_vt6230B08M_4B8A80Ev");
+extern "C" __attribute__((weak)) int stub_508() __asm__("__ZN10C_vt6230B022FixPictureRects_4B8A80Ev");
 int stub_508() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_509() __asm__("__ZN10C_vt6234C88M_4BD9B0Eiiiii");
+extern "C" __attribute__((weak)) int stub_509() __asm__("__ZN10C_vt6234C812Setup_4BD9B0Eiiiii");
 int stub_509() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_510() __asm__("__ZN10C_vt6234C8C1EPc");
@@ -1538,34 +1538,34 @@ int stub_510() { return 0; }
 extern "C" __attribute__((weak)) int stub_511() __asm__("__ZN10C_vt6237E011Ctor_4C0AE0Eiiii");
 int stub_511() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_512() __asm__("__ZN10C_vt6237E08M_4C1910Ei");
+extern "C" __attribute__((weak)) int stub_512() __asm__("__ZN10C_vt6237E016InitLands_4C1910Ei");
 int stub_512() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_513() __asm__("__ZN10C_vt6238048M_4C2A00Eiii");
+extern "C" __attribute__((weak)) int stub_513() __asm__("__ZN10C_vt62380412Score_4C2A00Eiii");
 int stub_513() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_514() __asm__("__ZN10C_vt6239A810sub_4C6DE0EiPc");
+extern "C" __attribute__((weak)) int stub_514() __asm__("__ZN10C_vt6239A815FreeTree_4C78B0EPP13RmsCmd_4C7900");
 int stub_514() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_515() __asm__("__ZN10C_vt6239A810sub_4C78B0EPP13RmsCmd_4C7900");
+extern "C" __attribute__((weak)) int stub_515() __asm__("__ZN10C_vt6239A817LoadScript_4C6DE0EiPc");
 int stub_515() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_516() __asm__("__ZN10C_vt6239A88M_4C5AF0Ev");
+extern "C" __attribute__((weak)) int stub_516() __asm__("__ZN10C_vt6239A819PrepareLands_4C5AF0Ev");
 int stub_516() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_517() __asm__("__ZN10C_vt623B2018Check_4CB0E0_aliasEii10S4CB4A0Rec");
+extern "C" __attribute__((weak)) int stub_517() __asm__("__ZN10C_vt623B2014IsWater_4C9A70Eh");
 int stub_517() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_518() __asm__("__ZN10C_vt623B2019Scale4_4CB3A0_aliasEiiii");
+extern "C" __attribute__((weak)) int stub_518() __asm__("__ZN10C_vt623B2018Check_4CB0E0_aliasEii10S4CB4A0Rec");
 int stub_518() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_519() __asm__("__ZN10C_vt623B208M_4C9A70Eh");
+extern "C" __attribute__((weak)) int stub_519() __asm__("__ZN10C_vt623B2019Scale4_4CB3A0_aliasEiiii");
 int stub_519() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_520() __asm__("__ZN10C_vt623BA811Base_4C65B0Ev");
+extern "C" __attribute__((weak)) int stub_520() __asm__("__ZN10C_vt623BA818DefineLabel_4C7540EPciiiiii");
 int stub_520() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_521() __asm__("__ZN10C_vt623BA813Define_4C7540EPciiiiii");
+extern "C" __attribute__((weak)) int stub_521() __asm__("__ZN10C_vt623BA821DefineCommands_4C65B0Ev");
 int stub_521() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_522() __asm__("__ZN10C_vt6241008M_4A1160Ev");
@@ -1583,94 +1583,94 @@ int stub_525() { return 0; }
 extern "C" __attribute__((weak)) int stub_526() __asm__("__ZN10C_vt6251E410Set_4A64F0Ev");
 int stub_526() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_527() __asm__("__ZN10C_vt6251E412Setup_4EF220Ev");
+extern "C" __attribute__((weak)) int stub_527() __asm__("__ZN10C_vt6251E411Join_4F1390Ei");
 int stub_527() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_528() __asm__("__ZN10C_vt6251E416GetString_4A2180Ei");
+extern "C" __attribute__((weak)) int stub_528() __asm__("__ZN10C_vt6251E412Setup_4EF220Ev");
 int stub_528() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_529() __asm__("__ZN10C_vt6251E48M_4A1DD0EP8T6251Ctl");
+extern "C" __attribute__((weak)) int stub_529() __asm__("__ZN10C_vt6251E413Redraw_4A66F0EP8T6251Ctl");
 int stub_529() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_530() __asm__("__ZN10C_vt6251E48M_4A5CE0Eiiiii");
+extern "C" __attribute__((weak)) int stub_530() __asm__("__ZN10C_vt6251E414SetHelp_4A6520EP8T6251Btnii");
 int stub_530() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_531() __asm__("__ZN10C_vt6251E48M_4A6520EP8T6251Btnii");
+extern "C" __attribute__((weak)) int stub_531() __asm__("__ZN10C_vt6251E416GetString_4A2180Ei");
 int stub_531() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_532() __asm__("__ZN10C_vt6251E48M_4A66F0EP8T6251Ctl");
+extern "C" __attribute__((weak)) int stub_532() __asm__("__ZN10C_vt6251E419OptionsPanel_4EEC90Ev");
 int stub_532() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_533() __asm__("__ZN10C_vt6251E48M_4ED310Ei");
+extern "C" __attribute__((weak)) int stub_533() __asm__("__ZN10C_vt6251E419SetCurrChild_4A1DD0EP8T6251Ctl");
 int stub_533() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_534() __asm__("__ZN10C_vt6251E48M_4ED630Ei");
+extern "C" __attribute__((weak)) int stub_534() __asm__("__ZN10C_vt6251E422RefreshSessions_4EDD40Ev");
 int stub_534() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_535() __asm__("__ZN10C_vt6251E48M_4EDD40Ev");
+extern "C" __attribute__((weak)) int stub_535() __asm__("__ZN10C_vt6251E423MultiplayerPanel_4EF780Ev");
 int stub_535() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_536() __asm__("__ZN10C_vt6251E48M_4EE2D0Ev");
+extern "C" __attribute__((weak)) int stub_536() __asm__("__ZN10C_vt6251E48M_4A5CE0Eiiiii");
 int stub_536() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_537() __asm__("__ZN10C_vt6251E48M_4EEC90Ev");
+extern "C" __attribute__((weak)) int stub_537() __asm__("__ZN10C_vt6251E48M_4ED310Ei");
 int stub_537() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_538() __asm__("__ZN10C_vt6251E48M_4EF780Ev");
+extern "C" __attribute__((weak)) int stub_538() __asm__("__ZN10C_vt6251E48M_4ED630Ei");
 int stub_538() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_539() __asm__("__ZN10C_vt6251E48M_4F1390Ei");
+extern "C" __attribute__((weak)) int stub_539() __asm__("__ZN10C_vt6251E48M_4EE2D0Ev");
 int stub_539() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_540() __asm__("__ZN10C_vt6251E48M_4F22F0EP8T6251Ctli");
 int stub_540() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_541() __asm__("__ZN10C_vt6256F88M_4A5CE0Eiiiii");
+extern "C" __attribute__((weak)) int stub_541() __asm__("__ZN10C_vt6256F818UserCommand_4F9AE0Eji");
 int stub_541() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_542() __asm__("__ZN10C_vt6256F88M_4F9AE0Eji");
+extern "C" __attribute__((weak)) int stub_542() __asm__("__ZN10C_vt6256F821UpdateControls_4FE3B0Ei");
 int stub_542() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_543() __asm__("__ZN10C_vt6256F88M_4FE3B0Ei");
+extern "C" __attribute__((weak)) int stub_543() __asm__("__ZN10C_vt6256F88M_4A5CE0Eiiiii");
 int stub_543() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_544() __asm__("__ZN10C_vt6258F88M_4F9170Ei");
+extern "C" __attribute__((weak)) int stub_544() __asm__("__ZN10C_vt6258F813Cancel_4F9170Ei");
 int stub_544() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_545() __asm__("__ZN10C_vt6258F88M_4FA930Eii");
+extern "C" __attribute__((weak)) int stub_545() __asm__("__ZN10C_vt6258F814SyncCiv_4FAA80Eii");
 int stub_545() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_546() __asm__("__ZN10C_vt6258F88M_4FA9E0Eii");
+extern "C" __attribute__((weak)) int stub_546() __asm__("__ZN10C_vt6258F815SyncTeam_4FA9E0Eii");
 int stub_546() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_547() __asm__("__ZN10C_vt6258F88M_4FAA80Eii");
+extern "C" __attribute__((weak)) int stub_547() __asm__("__ZN10C_vt6258F816SyncColor_4FA930Eii");
 int stub_547() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_548() __asm__("__ZN10C_vt625DA411Draw_4B9B90Ev");
 int stub_548() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_549() __asm__("__ZN10C_vt625DA48M_4B9BB0Ei");
+extern "C" __attribute__((weak)) int stub_549() __asm__("__ZN10C_vt625DA411Step_501B10Ev");
 int stub_549() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_550() __asm__("__ZN10C_vt625DA48M_501B10Ev");
+extern "C" __attribute__((weak)) int stub_550() __asm__("__ZN10C_vt625DA412Focus_4B9BB0Ei");
 int stub_550() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_551() __asm__("__ZN10C_vt625DA48M_501EB0Ev");
+extern "C" __attribute__((weak)) int stub_551() __asm__("__ZN10C_vt625DA412Parse_502E00EPci");
 int stub_551() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_552() __asm__("__ZN10C_vt625DA48M_501F70Ev");
+extern "C" __attribute__((weak)) int stub_552() __asm__("__ZN10C_vt625DA418BuildCustom_501EB0Ev");
 int stub_552() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_553() __asm__("__ZN10C_vt625DA48M_502E00EPci");
+extern "C" __attribute__((weak)) int stub_553() __asm__("__ZN10C_vt625DA419DrawSequence_501F70Ev");
 int stub_553() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_554() __asm__("__ZN10C_vt6267F011Fill_51CD10Ev");
 int stub_554() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_555() __asm__("__ZN10C_vt6267F08M_4364F0Eji");
+extern "C" __attribute__((weak)) int stub_555() __asm__("__ZN10C_vt6267F012Focus_4B9BB0Ei");
 int stub_555() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_556() __asm__("__ZN10C_vt6267F08M_4B9BB0Ei");
+extern "C" __attribute__((weak)) int stub_556() __asm__("__ZN10C_vt6267F08M_4364F0Eji");
 int stub_556() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_557() __asm__("__ZN10C_vt62694C14Refresh_51D500Ev");
@@ -1679,202 +1679,202 @@ int stub_557() { return 0; }
 extern "C" __attribute__((weak)) int stub_558() __asm__("__ZN10C_vt626E0411Base_5A7420Eiiiiiiiii");
 int stub_558() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_559() __asm__("__ZN10C_vt62709410DrawPre_1CEiss");
+extern "C" __attribute__((weak)) int stub_559() __asm__("__ZN10C_vt62709410DrawBox_20Ev");
 int stub_559() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_560() __asm__("__ZN10C_vt62709410Set_52C120Ev");
+extern "C" __attribute__((weak)) int stub_560() __asm__("__ZN10C_vt62709410DrawObj_14Ev");
 int stub_560() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_561() __asm__("__ZN10C_vt62709411DrawPost_18Eiss");
+extern "C" __attribute__((weak)) int stub_561() __asm__("__ZN10C_vt62709410DrawPre_1CEiss");
 int stub_561() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_562() __asm__("__ZN10C_vt62709412CanAttach_DCEv");
+extern "C" __attribute__((weak)) int stub_562() __asm__("__ZN10C_vt62709410Explore_F0EP12T627094Owneriii");
 int stub_562() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_563() __asm__("__ZN10C_vt62709412Other_52C190Ei");
+extern "C" __attribute__((weak)) int stub_563() __asm__("__ZN10C_vt62709410Set_52C120Ev");
 int stub_563() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_564() __asm__("__ZN10C_vt62709413NewSprite_238Ev");
+extern "C" __attribute__((weak)) int stub_564() __asm__("__ZN10C_vt62709410Unplace_34Ev");
 int stub_564() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_565() __asm__("__ZN10C_vt6270943DelEi");
+extern "C" __attribute__((weak)) int stub_565() __asm__("__ZN10C_vt62709411DrawPost_18Eiss");
 int stub_565() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_566() __asm__("__ZN10C_vt6270943V28Ev");
+extern "C" __attribute__((weak)) int stub_566() __asm__("__ZN10C_vt62709411TrackVis_6CEv");
 int stub_566() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_567() __asm__("__ZN10C_vt6270943V68Ev");
+extern "C" __attribute__((weak)) int stub_567() __asm__("__ZN10C_vt62709412AddWorker_CCEv");
 int stub_567() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_568() __asm__("__ZN10C_vt6270943V6CEv");
+extern "C" __attribute__((weak)) int stub_568() __asm__("__ZN10C_vt62709412CanAttach_DCEv");
 int stub_568() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_569() __asm__("__ZN10C_vt6270943VF0EP12T627094Owneriii");
+extern "C" __attribute__((weak)) int stub_569() __asm__("__ZN10C_vt62709412NotifyVis_68Ev");
 int stub_569() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_570() __asm__("__ZN10C_vt6270943VF4EP12T627094Owneriii");
+extern "C" __attribute__((weak)) int stub_570() __asm__("__ZN10C_vt62709412Other_52C190Ei");
 int stub_570() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_571() __asm__("__ZN10C_vt6270946Sum_7CEiP11T52B2C0Pairfii");
+extern "C" __attribute__((weak)) int stub_571() __asm__("__ZN10C_vt62709412Unexplore_F4EP12T627094Owneriii");
 int stub_571() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_572() __asm__("__ZN10C_vt6270948slot_003Ev");
+extern "C" __attribute__((weak)) int stub_572() __asm__("__ZN10C_vt62709413DrawShadow_10Ev");
 int stub_572() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_573() __asm__("__ZN10C_vt6270948slot_004Ev");
+extern "C" __attribute__((weak)) int stub_573() __asm__("__ZN10C_vt62709413NewSprite_238Ev");
 int stub_573() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_574() __asm__("__ZN10C_vt6270948slot_005Ev");
+extern "C" __attribute__((weak)) int stub_574() __asm__("__ZN10C_vt62709415UpdateDamage_28Ev");
 int stub_574() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_575() __asm__("__ZN10C_vt6270948slot_008Ev");
+extern "C" __attribute__((weak)) int stub_575() __asm__("__ZN10C_vt62709416SpriteGraphic_44Ev");
 int stub_575() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_576() __asm__("__ZN10C_vt6270948slot_013Ev");
+extern "C" __attribute__((weak)) int stub_576() __asm__("__ZN10C_vt6270943DelEi");
 int stub_576() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_577() __asm__("__ZN10C_vt6270948slot_017Ev");
+extern "C" __attribute__((weak)) int stub_577() __asm__("__ZN10C_vt6270946Sum_7CEiP11T52B2C0Pairfii");
 int stub_577() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_578() __asm__("__ZN10C_vt6270948slot_020Ev");
+extern "C" __attribute__((weak)) int stub_578() __asm__("__ZN10C_vt6270947Draw_0CEv");
 int stub_578() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_579() __asm__("__ZN10C_vt6270948slot_021Ev");
+extern "C" __attribute__((weak)) int stub_579() __asm__("__ZN10C_vt6270947Heal_94Ev");
 int stub_579() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_580() __asm__("__ZN10C_vt6270948slot_022Ev");
+extern "C" __attribute__((weak)) int stub_580() __asm__("__ZN10C_vt6270947Log_168Ev");
 int stub_580() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_581() __asm__("__ZN10C_vt6270948slot_029Ev");
+extern "C" __attribute__((weak)) int stub_581() __asm__("__ZN10C_vt6270948AddHp_54Ev");
 int stub_581() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_582() __asm__("__ZN10C_vt6270948slot_030Ev");
+extern "C" __attribute__((weak)) int stub_582() __asm__("__ZN10C_vt6270948Init_230Ev");
 int stub_582() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_583() __asm__("__ZN10C_vt6270948slot_036Ev");
+extern "C" __attribute__((weak)) int stub_583() __asm__("__ZN10C_vt6270948MulHp_58Ev");
 int stub_583() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_584() __asm__("__ZN10C_vt6270948slot_037Ev");
+extern "C" __attribute__((weak)) int stub_584() __asm__("__ZN10C_vt6270948SetHp_50Ev");
 int stub_584() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_585() __asm__("__ZN10C_vt6270948slot_039Ev");
+extern "C" __attribute__((weak)) int stub_585() __asm__("__ZN10C_vt6270948Spans_F8Ev");
 int stub_585() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_586() __asm__("__ZN10C_vt6270948slot_051Ev");
+extern "C" __attribute__((weak)) int stub_586() __asm__("__ZN10C_vt6270948slot_036Ev");
 int stub_586() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_587() __asm__("__ZN10C_vt6270948slot_059Ev");
+extern "C" __attribute__((weak)) int stub_587() __asm__("__ZN10C_vt6270948slot_039Ev");
 int stub_587() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_588() __asm__("__ZN10C_vt6270948slot_062Ev");
+extern "C" __attribute__((weak)) int stub_588() __asm__("__ZN10C_vt6270948slot_073Ev");
 int stub_588() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_589() __asm__("__ZN10C_vt6270948slot_073Ev");
+extern "C" __attribute__((weak)) int stub_589() __asm__("__ZN10C_vt6270948slot_075Ev");
 int stub_589() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_590() __asm__("__ZN10C_vt6270948slot_075Ev");
+extern "C" __attribute__((weak)) int stub_590() __asm__("__ZN10C_vt6270948slot_080Ev");
 int stub_590() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_591() __asm__("__ZN10C_vt6270948slot_080Ev");
+extern "C" __attribute__((weak)) int stub_591() __asm__("__ZN10C_vt6270948slot_081Ev");
 int stub_591() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_592() __asm__("__ZN10C_vt6270948slot_081Ev");
+extern "C" __attribute__((weak)) int stub_592() __asm__("__ZN10C_vt6270948slot_091Ev");
 int stub_592() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_593() __asm__("__ZN10C_vt6270948slot_090Ev");
+extern "C" __attribute__((weak)) int stub_593() __asm__("__ZN10C_vt6270948slot_093Ev");
 int stub_593() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_594() __asm__("__ZN10C_vt6270948slot_091Ev");
+extern "C" __attribute__((weak)) int stub_594() __asm__("__ZN10C_vt6270948slot_094Ev");
 int stub_594() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_595() __asm__("__ZN10C_vt6270948slot_093Ev");
+extern "C" __attribute__((weak)) int stub_595() __asm__("__ZN10C_vt6270948slot_096Ev");
 int stub_595() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_596() __asm__("__ZN10C_vt6270948slot_094Ev");
+extern "C" __attribute__((weak)) int stub_596() __asm__("__ZN10C_vt6270948slot_097Ev");
 int stub_596() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_597() __asm__("__ZN10C_vt6270948slot_096Ev");
+extern "C" __attribute__((weak)) int stub_597() __asm__("__ZN10C_vt6270948slot_098Ev");
 int stub_597() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_598() __asm__("__ZN10C_vt6270948slot_097Ev");
+extern "C" __attribute__((weak)) int stub_598() __asm__("__ZN10C_vt6270948slot_099Ev");
 int stub_598() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_599() __asm__("__ZN10C_vt6270948slot_098Ev");
+extern "C" __attribute__((weak)) int stub_599() __asm__("__ZN10C_vt6270948slot_100Ev");
 int stub_599() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_600() __asm__("__ZN10C_vt6270948slot_099Ev");
+extern "C" __attribute__((weak)) int stub_600() __asm__("__ZN10C_vt6270948slot_101Ev");
 int stub_600() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_601() __asm__("__ZN10C_vt6270948slot_100Ev");
+extern "C" __attribute__((weak)) int stub_601() __asm__("__ZN10C_vt6270948slot_102Ev");
 int stub_601() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_602() __asm__("__ZN10C_vt6270948slot_101Ev");
+extern "C" __attribute__((weak)) int stub_602() __asm__("__ZN10C_vt6270948slot_103Ev");
 int stub_602() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_603() __asm__("__ZN10C_vt6270948slot_102Ev");
+extern "C" __attribute__((weak)) int stub_603() __asm__("__ZN10C_vt6270948slot_104Ev");
 int stub_603() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_604() __asm__("__ZN10C_vt6270948slot_103Ev");
+extern "C" __attribute__((weak)) int stub_604() __asm__("__ZN10C_vt6270948slot_105Ev");
 int stub_604() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_605() __asm__("__ZN10C_vt6270948slot_104Ev");
+extern "C" __attribute__((weak)) int stub_605() __asm__("__ZN10C_vt6270948slot_106Ev");
 int stub_605() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_606() __asm__("__ZN10C_vt6270948slot_105Ev");
+extern "C" __attribute__((weak)) int stub_606() __asm__("__ZN10C_vt6270948slot_107Ev");
 int stub_606() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_607() __asm__("__ZN10C_vt6270948slot_106Ev");
+extern "C" __attribute__((weak)) int stub_607() __asm__("__ZN10C_vt6270948slot_108Ev");
 int stub_607() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_608() __asm__("__ZN10C_vt6270948slot_107Ev");
+extern "C" __attribute__((weak)) int stub_608() __asm__("__ZN10C_vt6270948slot_109Ev");
 int stub_608() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_609() __asm__("__ZN10C_vt6270948slot_108Ev");
+extern "C" __attribute__((weak)) int stub_609() __asm__("__ZN10C_vt6270948slot_110Ev");
 int stub_609() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_610() __asm__("__ZN10C_vt6270948slot_109Ev");
+extern "C" __attribute__((weak)) int stub_610() __asm__("__ZN10C_vt6270948slot_117Ev");
 int stub_610() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_611() __asm__("__ZN10C_vt6270948slot_110Ev");
+extern "C" __attribute__((weak)) int stub_611() __asm__("__ZN10C_vt6270948slot_118Ev");
 int stub_611() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_612() __asm__("__ZN10C_vt6270948slot_117Ev");
+extern "C" __attribute__((weak)) int stub_612() __asm__("__ZN10C_vt6270948slot_135Ev");
 int stub_612() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_613() __asm__("__ZN10C_vt6270948slot_118Ev");
+extern "C" __attribute__((weak)) int stub_613() __asm__("__ZN10C_vt6270948slot_136Ev");
 int stub_613() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_614() __asm__("__ZN10C_vt6270948slot_135Ev");
+extern "C" __attribute__((weak)) int stub_614() __asm__("__ZN10C_vt6270948slot_137Ev");
 int stub_614() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_615() __asm__("__ZN10C_vt6270948slot_136Ev");
+extern "C" __attribute__((weak)) int stub_615() __asm__("__ZN10C_vt6270948slot_147Ev");
 int stub_615() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_616() __asm__("__ZN10C_vt6270948slot_137Ev");
+extern "C" __attribute__((weak)) int stub_616() __asm__("__ZN10C_vt6270948slot_169Ev");
 int stub_616() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_617() __asm__("__ZN10C_vt6270948slot_140Ev");
+extern "C" __attribute__((weak)) int stub_617() __asm__("__ZN10C_vt6270948slot_182Ev");
 int stub_617() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_618() __asm__("__ZN10C_vt6270948slot_147Ev");
+extern "C" __attribute__((weak)) int stub_618() __asm__("__ZN10C_vt6270948slot_183Ev");
 int stub_618() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_619() __asm__("__ZN10C_vt6270948slot_169Ev");
+extern "C" __attribute__((weak)) int stub_619() __asm__("__ZN10C_vt6270948slot_184Ev");
 int stub_619() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_620() __asm__("__ZN10C_vt6270948slot_182Ev");
+extern "C" __attribute__((weak)) int stub_620() __asm__("__ZN10C_vt6270949Attach_E0EPS_i");
 int stub_620() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_621() __asm__("__ZN10C_vt6270948slot_183Ev");
+extern "C" __attribute__((weak)) int stub_621() __asm__("__ZN10C_vt6270949Attach_E8EPS_");
 int stub_621() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_622() __asm__("__ZN10C_vt6270948slot_184Ev");
+extern "C" __attribute__((weak)) int stub_622() __asm__("__ZN10C_vt6270949Damage_78Ev");
 int stub_622() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_623() __asm__("__ZN10C_vt6270949Attach_E0EPS_i");
+extern "C" __attribute__((weak)) int stub_623() __asm__("__ZN10C_vt6270949Detach_ECEv");
 int stub_623() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_624() __asm__("__ZN10C_vt6270949Attach_E8EPS_");
+extern "C" __attribute__((weak)) int stub_624() __asm__("__ZN10C_vt6270949ZeroHp_74Ev");
 int stub_624() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_625() __asm__("__ZN10C_vt62742811Base_408960EP11Owner531120");
@@ -1907,10 +1907,10 @@ int stub_633() { return 0; }
 extern "C" __attribute__((weak)) int stub_634() __asm__("__ZN10C_vt62742814Connect_52F210Ei");
 int stub_634() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_635() __asm__("__ZN10C_vt6274288M_5275B0Ev");
+extern "C" __attribute__((weak)) int stub_635() __asm__("__ZN10C_vt62742816GiveAttrs_5275B0Ev");
 int stub_635() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_636() __asm__("__ZN10C_vt6274288M_527680Ev");
+extern "C" __attribute__((weak)) int stub_636() __asm__("__ZN10C_vt62742821TakeMode2Attrs_527680Ev");
 int stub_636() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_637() __asm__("__ZN10C_vt6274288M_52F320Ev");
@@ -1982,13 +1982,13 @@ int stub_658() { return 0; }
 extern "C" __attribute__((weak)) int stub_659() __asm__("__ZN10C_vt62AAE013Submit_43D4A0EPvii");
 int stub_659() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_660() __asm__("__ZN10C_vt62AAE08M_43E480Eiiff");
+extern "C" __attribute__((weak)) int stub_660() __asm__("__ZN10C_vt62AAE013Target_43E480Eiiff");
 int stub_660() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_661() __asm__("__ZN10C_vt62AAE08M_43E710EPiiiff");
+extern "C" __attribute__((weak)) int stub_661() __asm__("__ZN10C_vt62AAE013Target_43E710EPiiiff");
 int stub_661() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_662() __asm__("__ZN10C_vt62B3088M_599E60Eii");
+extern "C" __attribute__((weak)) int stub_662() __asm__("__ZN10C_vt62B30818FindTileObj_599E60Eii");
 int stub_662() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_663() __asm__("__ZN10C_vt62B3088M_59A3D0Eiiiii");
@@ -2054,13 +2054,13 @@ int stub_682() { return 0; }
 extern "C" __attribute__((weak)) int stub_683() __asm__("__ZN10C_vt62C06412Setup_5AD5E0EPvS0_iiiiS0_S0_S0_S0_iiiiiii");
 int stub_683() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_684() __asm__("__ZN10C_vt62C0648M_5AE770Ev");
+extern "C" __attribute__((weak)) int stub_684() __asm__("__ZN10C_vt62C06414Rebuild_5B0530Ev");
 int stub_684() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_685() __asm__("__ZN10C_vt62C0648M_5B0220Ev");
+extern "C" __attribute__((weak)) int stub_685() __asm__("__ZN10C_vt62C06415DrawAxis_5AE770Ev");
 int stub_685() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_686() __asm__("__ZN10C_vt62C0648M_5B0530Ev");
+extern "C" __attribute__((weak)) int stub_686() __asm__("__ZN10C_vt62C06423DrawSpecialEvent_5B0220Ev");
 int stub_686() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_687() __asm__("__ZN10C_vt62C064C1Ev");
@@ -2075,22 +2075,22 @@ int stub_689() { return 0; }
 extern "C" __attribute__((weak)) int stub_690() __asm__("__ZN10C_vt62C1E013SetInt_5B4530Ei");
 int stub_690() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_691() __asm__("__ZN10C_vt62C1E08M_5B50D0Ei");
+extern "C" __attribute__((weak)) int stub_691() __asm__("__ZN10C_vt62C1E014Restart_5B55A0Ev");
 int stub_691() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_692() __asm__("__ZN10C_vt62C1E08M_5B5360Ev");
+extern "C" __attribute__((weak)) int stub_692() __asm__("__ZN10C_vt62C1E015GameOver_5B5360Ev");
 int stub_692() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_693() __asm__("__ZN10C_vt62C1E08M_5B55A0Ev");
+extern "C" __attribute__((weak)) int stub_693() __asm__("__ZN10C_vt62C1E015LoadGame_5B7D90EPc");
 int stub_693() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_694() __asm__("__ZN10C_vt62C1E08M_5B7BC0Ei");
+extern "C" __attribute__((weak)) int stub_694() __asm__("__ZN10C_vt62C1E015QuitGame_5B8800Ev");
 int stub_694() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_695() __asm__("__ZN10C_vt62C1E08M_5B7D90EPc");
+extern "C" __attribute__((weak)) int stub_695() __asm__("__ZN10C_vt62C1E016StartGame_5B7BC0Ei");
 int stub_695() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_696() __asm__("__ZN10C_vt62C1E08M_5B8800Ev");
+extern "C" __attribute__((weak)) int stub_696() __asm__("__ZN10C_vt62C1E017OpenEditor_5B50D0Ei");
 int stub_696() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_697() __asm__("__ZN10C_vt62C1E08M_5BA080EPci");
@@ -2135,31 +2135,31 @@ int stub_709() { return 0; }
 extern "C" __attribute__((weak)) int stub_710() __asm__("__ZN10C_vt62C7CC11Hits_5D9B00Eiiiiiii");
 int stub_710() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_711() __asm__("__ZN10C_vt62C7CC11Pick_5D5BD0EhhiiP11G62C7CCPicki");
+extern "C" __attribute__((weak)) int stub_711() __asm__("__ZN10C_vt62C7CC11Mark_5E2760Eiffiii");
 int stub_711() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_712() __asm__("__ZN10C_vt62C7CC11Pick_5E1A50EhhiiP11G62C7CCPickPvi");
+extern "C" __attribute__((weak)) int stub_712() __asm__("__ZN10C_vt62C7CC11Pick_5D5BD0EhhiiP11G62C7CCPicki");
 int stub_712() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_713() __asm__("__ZN10C_vt62C7CC11Rect_5D4190EPiS0_S0_S0_i");
+extern "C" __attribute__((weak)) int stub_713() __asm__("__ZN10C_vt62C7CC11Pick_5E1A50EhhiiP11G62C7CCPickPvi");
 int stub_713() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_714() __asm__("__ZN10C_vt62C7CC11Snap_5E2690EP11G62C7CCPick");
+extern "C" __attribute__((weak)) int stub_714() __asm__("__ZN10C_vt62C7CC11Rect_5D4190EPiS0_S0_S0_i");
 int stub_714() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_715() __asm__("__ZN10C_vt62C7CC13Screen_5D6000EiiPiS0_i");
+extern "C" __attribute__((weak)) int stub_715() __asm__("__ZN10C_vt62C7CC11Snap_5E2690EP11G62C7CCPick");
 int stub_715() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_716() __asm__("__ZN10C_vt62C7CC14Outline_5D40F0Eiiii");
+extern "C" __attribute__((weak)) int stub_716() __asm__("__ZN10C_vt62C7CC13Screen_5D6000EiiPiS0_i");
 int stub_716() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_717() __asm__("__ZN10C_vt62C7CC14Visible_5DB240Eii");
+extern "C" __attribute__((weak)) int stub_717() __asm__("__ZN10C_vt62C7CC14Outline_5D40F0Eiiii");
 int stub_717() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_718() __asm__("__ZN10C_vt62C7CC8M_5C56B0Eiiiii");
+extern "C" __attribute__((weak)) int stub_718() __asm__("__ZN10C_vt62C7CC14Visible_5DB240Eii");
 int stub_718() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_719() __asm__("__ZN10C_vt62C7CC8M_5E2760Eiffiii");
+extern "C" __attribute__((weak)) int stub_719() __asm__("__ZN10C_vt62C7CC8M_5C56B0Eiiiii");
 int stub_719() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_720() __asm__("__ZN10C_vt62C7CC8M_5E2850Ev");
@@ -2300,16 +2300,16 @@ int stub_764() { return 0; }
 extern "C" __attribute__((weak)) int stub_765() __asm__("__ZN10Grid55FA4011Save_473540Ei");
 int stub_765() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_766() __asm__("__ZN10Item5375108M_537290EPif");
+extern "C" __attribute__((weak)) int stub_766() __asm__("__ZN10Item53751014AddRate_537290EPif");
 int stub_766() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_767() __asm__("__ZN10Item5375108M_5372E0EPif");
+extern "C" __attribute__((weak)) int stub_767() __asm__("__ZN10Item53751014SubRate_5372E0EPif");
 int stub_767() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_768() __asm__("__ZN10Item5376108M_537290EPif");
+extern "C" __attribute__((weak)) int stub_768() __asm__("__ZN10Item53761014AddRate_537290EPif");
 int stub_768() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_769() __asm__("__ZN10Item5376108M_5372E0EPif");
+extern "C" __attribute__((weak)) int stub_769() __asm__("__ZN10Item53761014SubRate_5372E0EPif");
 int stub_769() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_770() __asm__("__ZN10List52D63011Load_4057F0Ei");
@@ -2519,7 +2519,7 @@ int stub_837() { return 0; }
 extern "C" __attribute__((weak)) int stub_838() __asm__("__ZN10T4A5920Ctl12Setup_4B8040EPviiiiiiiii");
 int stub_838() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_839() __asm__("__ZN10T4A5920Ctl8M_4B83D0Ev");
+extern "C" __attribute__((weak)) int stub_839() __asm__("__ZN10T4A5920Ctl18FreePicture_4B83D0Ev");
 int stub_839() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_840() __asm__("__ZN10T4A5920Ctl8M_4B84F0EP12T51E7F0Entry");
@@ -2615,13 +2615,13 @@ int stub_869() { return 0; }
 extern "C" __attribute__((weak)) int stub_870() __asm__("__ZN10T4C56B0LogC1Ev");
 int stub_870() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_871() __asm__("__ZN10T4D2DB0Snd8M_520A80Ei");
+extern "C" __attribute__((weak)) int stub_871() __asm__("__ZN10T4D2DB0Snd11Stop_520BA0Ev");
 int stub_871() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_872() __asm__("__ZN10T4D2DB0Snd8M_520BA0Ev");
+extern "C" __attribute__((weak)) int stub_872() __asm__("__ZN10T4D2DB0Snd16IsPlaying_520C40Ev");
 int stub_872() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_873() __asm__("__ZN10T4D2DB0Snd8M_520C40Ev");
+extern "C" __attribute__((weak)) int stub_873() __asm__("__ZN10T4D2DB0Snd8M_520A80Ei");
 int stub_873() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_874() __asm__("__ZN10T4D4A30CpnC1EPcS0_iPS0_S1_");
@@ -2639,7 +2639,7 @@ int stub_877() { return 0; }
 extern "C" __attribute__((weak)) int stub_878() __asm__("__ZN10T4E3020App8M_421C90Ec");
 int stub_878() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_879() __asm__("__ZN10T4ED280Ctl8M_4BBA80Eii");
+extern "C" __attribute__((weak)) int stub_879() __asm__("__ZN10T4ED280Ctl20SetTextColors_4BBA80Eii");
 int stub_879() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_880() __asm__("__ZN10T4EFD70App11Hook_421E60Ev");
@@ -2786,7 +2786,7 @@ int stub_926() { return 0; }
 extern "C" __attribute__((weak)) int stub_927() __asm__("__ZN10T5A01F0Out10Add_4118E0Eii");
 int stub_927() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_928() __asm__("__ZN10T5A02F0Vis8M_5DDB50Eii");
+extern "C" __attribute__((weak)) int stub_928() __asm__("__ZN10T5A02F0Vis10Get_5DDB50Eii");
 int stub_928() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_929() __asm__("__ZN10T5A0F60Set10Add_499D90EP10T5A0F60Obj");
@@ -2825,19 +2825,19 @@ int stub_939() { return 0; }
 extern "C" __attribute__((weak)) int stub_940() __asm__("__ZN10T5E5CF0Sim11Save_43A450Ei");
 int stub_940() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_941() __asm__("__ZN10T5E5CF0Sim8M_43A420Ev");
+extern "C" __attribute__((weak)) int stub_941() __asm__("__ZN10T5E5CF0Sim13Target_43E480Eiiff");
 int stub_941() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_942() __asm__("__ZN10T5E5CF0Sim8M_43A440Ev");
+extern "C" __attribute__((weak)) int stub_942() __asm__("__ZN10T5E5CF0Sim8M_43A420Ev");
 int stub_942() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_943() __asm__("__ZN10T5E5CF0Sim8M_43A720Ev");
+extern "C" __attribute__((weak)) int stub_943() __asm__("__ZN10T5E5CF0Sim8M_43A440Ev");
 int stub_943() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_944() __asm__("__ZN10T5E5CF0Sim8M_43DAD0Ev");
+extern "C" __attribute__((weak)) int stub_944() __asm__("__ZN10T5E5CF0Sim8M_43A720Ev");
 int stub_944() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_945() __asm__("__ZN10T5E5CF0Sim8M_43E480Eiiff");
+extern "C" __attribute__((weak)) int stub_945() __asm__("__ZN10T5E5CF0Sim8M_43DAD0Ev");
 int stub_945() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_946() __asm__("__ZN10T5E6E50Hdr8M_439410EPv");
@@ -2954,19 +2954,19 @@ int stub_982() { return 0; }
 extern "C" __attribute__((weak)) int stub_983() __asm__("__ZN10TB5Obj165810Get_562EE0Ei");
 int stub_983() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_984() __asm__("__ZN10TB5Obj16588M_408650Ei");
+extern "C" __attribute__((weak)) int stub_984() __asm__("__ZN10TB5Obj165811Spot_55E710EiffPiS0_");
 int stub_984() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_985() __asm__("__ZN10TB5Obj16588M_55E710EiffPiS0_");
+extern "C" __attribute__((weak)) int stub_985() __asm__("__ZN10TB5Obj165812Clear_55EB20Eii");
 int stub_985() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_986() __asm__("__ZN10TB5Obj16588M_55EB20Eii");
+extern "C" __attribute__((weak)) int stub_986() __asm__("__ZN10TB5Obj165812Track_569DD0Eii");
 int stub_986() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_987() __asm__("__ZN10TB5Obj16588M_5603C0Ei");
+extern "C" __attribute__((weak)) int stub_987() __asm__("__ZN10TB5Obj16588M_408650Ei");
 int stub_987() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_988() __asm__("__ZN10TB5Obj16588M_569DD0Eii");
+extern "C" __attribute__((weak)) int stub_988() __asm__("__ZN10TB5Obj16588M_5603C0Ei");
 int stub_988() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_989() __asm__("__ZN10TB5ObjList11Find_49A920Eiffiii");
@@ -2975,46 +2975,46 @@ int stub_989() { return 0; }
 extern "C" __attribute__((weak)) int stub_990() __asm__("__ZN10TB5ObjList11Find_49AC80EiiiiiiiiPP6TB5Obj");
 int stub_990() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_991() __asm__("__ZN10TB5Visible8M_5DDB50Eii");
+extern "C" __attribute__((weak)) int stub_991() __asm__("__ZN10TB5Visible10Get_5DDB50Eii");
 int stub_991() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_992() __asm__("__ZN10TB5World688M_43D7B0EiPviiiii");
+extern "C" __attribute__((weak)) int stub_992() __asm__("__ZN10TB5World6812Cmd02_43D7B0EiPviiiii");
 int stub_992() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_993() __asm__("__ZN10TB5World688M_43D9A0Eiif");
+extern "C" __attribute__((weak)) int stub_993() __asm__("__ZN10TB5World6814Send100_58D8D0Eiiii");
 int stub_993() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_994() __asm__("__ZN10TB5World688M_58D8D0Eiiii");
+extern "C" __attribute__((weak)) int stub_994() __asm__("__ZN10TB5World6814Send101_58D950EP6TB5Obji");
 int stub_994() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_995() __asm__("__ZN10TB5World688M_58D950EP6TB5Obji");
+extern "C" __attribute__((weak)) int stub_995() __asm__("__ZN10TB5World6814Send101_58D9D0Eiiii");
 int stub_995() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_996() __asm__("__ZN10TB5World688M_58D9D0Eiiii");
+extern "C" __attribute__((weak)) int stub_996() __asm__("__ZN10TB5World6814Send102_58DB40EiPviiiii");
 int stub_996() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_997() __asm__("__ZN10TB5World688M_58DB40EiPviiiii");
+extern "C" __attribute__((weak)) int stub_997() __asm__("__ZN10TB5World6814Send105_58DD40EiPviiiiiii");
 int stub_997() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_998() __asm__("__ZN10TB5World688M_58DD40EiPviiiiiii");
+extern "C" __attribute__((weak)) int stub_998() __asm__("__ZN10TB5World6814Send106_58E080EP6TB5Obj");
 int stub_998() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_999() __asm__("__ZN10TB5World688M_58DE90Esss");
+extern "C" __attribute__((weak)) int stub_999() __asm__("__ZN10TB5World6814Send109_58E2E0Eiii");
 int stub_999() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1000() __asm__("__ZN10TB5World688M_58DFD0Es");
+extern "C" __attribute__((weak)) int stub_1000() __asm__("__ZN10TB5World6814Send122_58E910Echi");
 int stub_1000() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1001() __asm__("__ZN10TB5World688M_58E080EP6TB5Obj");
+extern "C" __attribute__((weak)) int stub_1001() __asm__("__ZN10TB5World6814Send123_58E950Echi");
 int stub_1001() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1002() __asm__("__ZN10TB5World688M_58E2E0Eiii");
+extern "C" __attribute__((weak)) int stub_1002() __asm__("__ZN10TB5World6817SendStance_58DE90Esss");
 int stub_1002() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1003() __asm__("__ZN10TB5World688M_58E910Echi");
+extern "C" __attribute__((weak)) int stub_1003() __asm__("__ZN10TB5World6819Send103Sub10_58DFD0Es");
 int stub_1003() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1004() __asm__("__ZN10TB5World688M_58E950Echi");
+extern "C" __attribute__((weak)) int stub_1004() __asm__("__ZN10TB5World6823SendAddAttribute_43D9A0Eiif");
 int stub_1004() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1005() __asm__("__ZN10TFormGroup11Pick_46C1B0EP7Vector3iiPii");
@@ -3065,7 +3065,7 @@ int stub_1019() { return 0; }
 extern "C" __attribute__((weak)) int stub_1020() __asm__("__ZN10TWorldPathD1Ev");
 int stub_1020() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1021() __asm__("__ZN10Tech52EDA08M_5904DDEs");
+extern "C" __attribute__((weak)) int stub_1021() __asm__("__ZN10Tech52EDA015Research_5904DDEs");
 int stub_1021() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1022() __asm__("__ZN10Unit5304608M_52B820Efff");
@@ -3110,16 +3110,16 @@ int stub_1034() { return 0; }
 extern "C" __attribute__((weak)) int stub_1035() __asm__("__ZN11C4AF870View8M_4AF870Ev");
 int stub_1035() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1036() __asm__("__ZN11C66451CComm8M_42A930Eiii");
+extern "C" __attribute__((weak)) int stub_1036() __asm__("__ZN11C66451CComm13IsHost_42D490Ev");
 int stub_1036() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1037() __asm__("__ZN11C66451CComm8M_42AAF0Ev");
+extern "C" __attribute__((weak)) int stub_1037() __asm__("__ZN11C66451CComm20IsHumanPlayer_42D610Ei");
 int stub_1037() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1038() __asm__("__ZN11C66451CComm8M_42D490Ev");
+extern "C" __attribute__((weak)) int stub_1038() __asm__("__ZN11C66451CComm21AllReachedTurn_42AAF0Ev");
 int stub_1038() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1039() __asm__("__ZN11C66451CComm8M_42D610Ei");
+extern "C" __attribute__((weak)) int stub_1039() __asm__("__ZN11C66451CComm8M_42A930Eiii");
 int stub_1039() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1040() __asm__("__ZN11C66451CComm8M_42F620Ev");
@@ -3212,19 +3212,19 @@ int stub_1068() { return 0; }
 extern "C" __attribute__((weak)) int stub_1069() __asm__("__ZN11S622368List11Find_49A920Eiffiii");
 int stub_1069() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1070() __asm__("__ZN11S622368List8M_49A260EPv");
+extern "C" __attribute__((weak)) int stub_1070() __asm__("__ZN11S622368List16SweepDead_49A6A0Ev");
 int stub_1070() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1071() __asm__("__ZN11S622368List8M_49A310EPvi");
+extern "C" __attribute__((weak)) int stub_1071() __asm__("__ZN11S622368List8M_49A260EPv");
 int stub_1071() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1072() __asm__("__ZN11S622368List8M_49A610Ei");
+extern "C" __attribute__((weak)) int stub_1072() __asm__("__ZN11S622368List8M_49A310EPvi");
 int stub_1072() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1073() __asm__("__ZN11S622368List8M_49A670Ev");
+extern "C" __attribute__((weak)) int stub_1073() __asm__("__ZN11S622368List8M_49A610Ei");
 int stub_1073() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1074() __asm__("__ZN11S622368List8M_49A6A0Ev");
+extern "C" __attribute__((weak)) int stub_1074() __asm__("__ZN11S622368List8M_49A670Ev");
 int stub_1074() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1075() __asm__("__ZN11S622368Obj210Act_52BDA0Ev");
@@ -3512,13 +3512,13 @@ int stub_1168() { return 0; }
 extern "C" __attribute__((weak)) int stub_1169() __asm__("__ZN11T533A80Call8M_533A80EPv");
 int stub_1169() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1170() __asm__("__ZN11T534700Call8M_534700EP10C_vt627428");
+extern "C" __attribute__((weak)) int stub_1170() __asm__("__ZN11T534700Call19TravelFactor_534700EP10C_vt627428");
 int stub_1170() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1171() __asm__("__ZN11T536B20Call8M_536B20Ef");
 int stub_1171() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1172() __asm__("__ZN11T5370E0Call8M_5370E0Eii");
+extern "C" __attribute__((weak)) int stub_1172() __asm__("__ZN11T5370E0Call20LeaveBuilding_5370E0Eii");
 int stub_1172() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1173() __asm__("__ZN11T537510Call8M_537510EP10C_vt627428");
@@ -3584,7 +3584,7 @@ int stub_1192() { return 0; }
 extern "C" __attribute__((weak)) int stub_1193() __asm__("__ZN11T59D370View8M_5C3260EP6TB5Obji");
 int stub_1193() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1194() __asm__("__ZN11T5A02F0Know8M_55EB20Eii");
+extern "C" __attribute__((weak)) int stub_1194() __asm__("__ZN11T5A02F0Know12Clear_55EB20Eii");
 int stub_1194() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1195() __asm__("__ZN11T5A02F0Know8M_55FF90EP10T5A02F0Obji");
@@ -3611,7 +3611,7 @@ int stub_1201() { return 0; }
 extern "C" __attribute__((weak)) int stub_1202() __asm__("__ZN11T5AEC30View10Get_5C07A0Ev");
 int stub_1202() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1203() __asm__("__ZN11T5C2100Tech8M_591290Ev");
+extern "C" __attribute__((weak)) int stub_1203() __asm__("__ZN11T5C2100Tech12Sweep_591290Ev");
 int stub_1203() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1204() __asm__("__ZN11T5E48C0Game8M_5BCA60Eicc");
@@ -3674,16 +3674,16 @@ int stub_1222() { return 0; }
 extern "C" __attribute__((weak)) int stub_1223() __asm__("__ZN11T6242DCEdit14GetText_4B32E0Ev");
 int stub_1223() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1224() __asm__("__ZN11T6244B8Prof8M_464DB0Ei");
+extern "C" __attribute__((weak)) int stub_1224() __asm__("__ZN11T6244B8Prof19SelectPlayer_464DB0Ei");
 int stub_1224() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1225() __asm__("__ZN11T6244B8Prof8M_464DE0Eii");
+extern "C" __attribute__((weak)) int stub_1225() __asm__("__ZN11T6244B8Prof21GetPlayerNames_464E80EPPPcPi");
 int stub_1225() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1226() __asm__("__ZN11T6244B8Prof8M_464E80EPPPcPi");
+extern "C" __attribute__((weak)) int stub_1226() __asm__("__ZN11T6244B8Prof21SelectCampaign_464DE0Eii");
 int stub_1226() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1227() __asm__("__ZN11T6244B8Prof8M_464F00EPPPcPi");
+extern "C" __attribute__((weak)) int stub_1227() __asm__("__ZN11T6244B8Prof23GetCampaignNames_464F00EPPPcPi");
 int stub_1227() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1228() __asm__("__ZN11T6251ButtonC1EiPviiiiS0_");
@@ -3722,10 +3722,10 @@ int stub_1238() { return 0; }
 extern "C" __attribute__((weak)) int stub_1239() __asm__("__ZN11T629C5CUnit11Dist_52B510Efff");
 int stub_1239() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1240() __asm__("__ZN11T629C5CUnit8M_52BDB0Eii");
+extern "C" __attribute__((weak)) int stub_1240() __asm__("__ZN11T629C5CUnit12Sound_52BDB0Eii");
 int stub_1240() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1241() __asm__("__ZN11T629C5CUnit8M_52BEA0Ev");
+extern "C" __attribute__((weak)) int stub_1241() __asm__("__ZN11T629C5CUnit12Sound_52BEA0Ev");
 int stub_1241() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1242() __asm__("__ZN11T62AAE0XCfg8M_422D70Ei");
@@ -3737,28 +3737,28 @@ int stub_1243() { return 0; }
 extern "C" __attribute__((weak)) int stub_1244() __asm__("__ZN11T62AAE0XMap8M_4DF6B0Ev");
 int stub_1244() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1245() __asm__("__ZN11T62AAE0XObj8M_52B820Efff");
+extern "C" __attribute__((weak)) int stub_1245() __asm__("__ZN11T62AAE0XObj17AddCarried_530AD0Ess");
 int stub_1245() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1246() __asm__("__ZN11T62AAE0XObj8M_52B9C0EiPfS0_P12T62AAE0XTypePS_ffff");
+extern "C" __attribute__((weak)) int stub_1246() __asm__("__ZN11T62AAE0XObj18DropCarried_530CA0Ess");
 int stub_1246() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1247() __asm__("__ZN11T62AAE0XObj8M_52C040Ev");
+extern "C" __attribute__((weak)) int stub_1247() __asm__("__ZN11T62AAE0XObj8M_52B820Efff");
 int stub_1247() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1248() __asm__("__ZN11T62AAE0XObj8M_52C120Ev");
+extern "C" __attribute__((weak)) int stub_1248() __asm__("__ZN11T62AAE0XObj8M_52B9C0EiPfS0_P12T62AAE0XTypePS_ffff");
 int stub_1248() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1249() __asm__("__ZN11T62AAE0XObj8M_52C240EPiS0_");
+extern "C" __attribute__((weak)) int stub_1249() __asm__("__ZN11T62AAE0XObj8M_52C040Ev");
 int stub_1249() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1250() __asm__("__ZN11T62AAE0XObj8M_530460EPS_ff");
+extern "C" __attribute__((weak)) int stub_1250() __asm__("__ZN11T62AAE0XObj8M_52C120Ev");
 int stub_1250() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1251() __asm__("__ZN11T62AAE0XObj8M_530AD0Ess");
+extern "C" __attribute__((weak)) int stub_1251() __asm__("__ZN11T62AAE0XObj8M_52C240EPiS0_");
 int stub_1251() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1252() __asm__("__ZN11T62AAE0XObj8M_530CA0Ess");
+extern "C" __attribute__((weak)) int stub_1252() __asm__("__ZN11T62AAE0XObj8M_530460EPS_ff");
 int stub_1252() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1253() __asm__("__ZN11T62AAE0XObj8M_536CE0EPS_");
@@ -3800,58 +3800,58 @@ int stub_1264() { return 0; }
 extern "C" __attribute__((weak)) int stub_1265() __asm__("__ZN11TArrZoneRef11Zone_52BDB0Eii");
 int stub_1265() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1266() __asm__("__ZN11TB5View10308M_40C520Ev");
+extern "C" __attribute__((weak)) int stub_1266() __asm__("__ZN11TB5View103010Get_40C520Ev");
 int stub_1266() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1267() __asm__("__ZN11TB5View13488M_40CD50Eiii");
+extern "C" __attribute__((weak)) int stub_1267() __asm__("__ZN11TB5View134810Add_40CD50Eiii");
 int stub_1267() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1268() __asm__("__ZN11TB5View38188M_56F2D0Ev");
+extern "C" __attribute__((weak)) int stub_1268() __asm__("__ZN11TB5View381810Get_56F2D0Ev");
 int stub_1268() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1269() __asm__("__ZN11TB5View40E410Get_579580Ev");
 int stub_1269() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1270() __asm__("__ZN11TB5View40E410Get_579640Ei");
+extern "C" __attribute__((weak)) int stub_1270() __asm__("__ZN11TB5View40E410Get_579590Ev");
 int stub_1270() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1271() __asm__("__ZN11TB5View40E410Get_580E50Ei");
+extern "C" __attribute__((weak)) int stub_1271() __asm__("__ZN11TB5View40E410Get_5795A0Ev");
 int stub_1271() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1272() __asm__("__ZN11TB5View40E415StepName_573680Ev");
+extern "C" __attribute__((weak)) int stub_1272() __asm__("__ZN11TB5View40E410Get_5795B0Ev");
 int stub_1272() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1273() __asm__("__ZN11TB5View40E48M_579590Ev");
+extern "C" __attribute__((weak)) int stub_1273() __asm__("__ZN11TB5View40E410Get_5795C0Ev");
 int stub_1273() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1274() __asm__("__ZN11TB5View40E48M_5795A0Ev");
+extern "C" __attribute__((weak)) int stub_1274() __asm__("__ZN11TB5View40E410Get_5795D0Ev");
 int stub_1274() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1275() __asm__("__ZN11TB5View40E48M_5795B0Ev");
+extern "C" __attribute__((weak)) int stub_1275() __asm__("__ZN11TB5View40E410Get_579640Ei");
 int stub_1275() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1276() __asm__("__ZN11TB5View40E48M_5795C0Ev");
+extern "C" __attribute__((weak)) int stub_1276() __asm__("__ZN11TB5View40E410Get_580E50Ei");
 int stub_1276() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1277() __asm__("__ZN11TB5View40E48M_5795D0Ev");
+extern "C" __attribute__((weak)) int stub_1277() __asm__("__ZN11TB5View40E411Mark_57D3D0Eiii");
 int stub_1277() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1278() __asm__("__ZN11TB5View40E48M_579600Ei");
+extern "C" __attribute__((weak)) int stub_1278() __asm__("__ZN11TB5View40E413Detask_579600Ei");
 int stub_1278() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1279() __asm__("__ZN11TB5View40E48M_57D3D0Eiii");
+extern "C" __attribute__((weak)) int stub_1279() __asm__("__ZN11TB5View40E414Disband_57FCD0Ei");
 int stub_1279() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1280() __asm__("__ZN11TB5View40E48M_57FCD0Ei");
+extern "C" __attribute__((weak)) int stub_1280() __asm__("__ZN11TB5View40E415StepName_573680Ev");
 int stub_1280() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1281() __asm__("__ZN11TB5View40E48M_5800B0Ei");
+extern "C" __attribute__((weak)) int stub_1281() __asm__("__ZN11TB5View40E416FindGroup_5800B0Ei");
 int stub_1281() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1282() __asm__("__ZN11TB5View40E48M_580180Ei");
+extern "C" __attribute__((weak)) int stub_1282() __asm__("__ZN11TB5View40E418ScatterFrom_583E60Ei");
 int stub_1282() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1283() __asm__("__ZN11TB5View40E48M_583E60Ei");
+extern "C" __attribute__((weak)) int stub_1283() __asm__("__ZN11TB5View40E48M_580180Ei");
 int stub_1283() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1284() __asm__("__ZN11TDrawSys51E8M_5DC6D0EPvP10TShpRow51EiiiiiiiiS0_i");
@@ -4070,7 +4070,7 @@ int stub_1354() { return 0; }
 extern "C" __attribute__((weak)) int stub_1355() __asm__("__ZN11ViewRectSrc10Get_4AF0B0EPiS0_");
 int stub_1355() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1356() __asm__("__ZN11World52D2E08M_5C9E10Essffi");
+extern "C" __attribute__((weak)) int stub_1356() __asm__("__ZN11World52D2E021ClearFootprint_5C9E10Essffi");
 int stub_1356() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1357() __asm__("__ZN11World53046010Get_5EA420Ei");
@@ -4172,13 +4172,13 @@ int stub_1388() { return 0; }
 extern "C" __attribute__((weak)) int stub_1389() __asm__("__ZN12SGDlg_44EE00C1EP10C_scr_gamei");
 int stub_1389() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1390() __asm__("__ZN12SGMgr_4E44908M_58E8B0Ei");
+extern "C" __attribute__((weak)) int stub_1390() __asm__("__ZN12SGMgr_4E449014Send121_58E8B0Ei");
 int stub_1390() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1391() __asm__("__ZN12SGMgr_4E5E408M_58E4A0Eiiiiiffi");
+extern "C" __attribute__((weak)) int stub_1391() __asm__("__ZN12SGMgr_4E5E4014Send111_58E5E0Eiiffii");
 int stub_1391() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1392() __asm__("__ZN12SGMgr_4E5E408M_58E5E0Eiiffii");
+extern "C" __attribute__((weak)) int stub_1392() __asm__("__ZN12SGMgr_4E5E4020SendUnitOrder_58E4A0Eiiiiiffi");
 int stub_1392() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1393() __asm__("__ZN12SGPly_4E36508M_4AD800Ev");
@@ -4424,19 +4424,19 @@ int stub_1472() { return 0; }
 extern "C" __attribute__((weak)) int stub_1473() __asm__("__ZN12T628B7CWorld17Difficulty_5EA3A0Ev");
 int stub_1473() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1474() __asm__("__ZN12T629C5CDiplo10Nop_408050Eii");
+extern "C" __attribute__((weak)) int stub_1474() __asm__("__ZN12T629C5CDiplo10Get_40CCC0Eii");
 int stub_1474() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1475() __asm__("__ZN12T629C5CDiplo10Set_40CE70Eiii");
+extern "C" __attribute__((weak)) int stub_1475() __asm__("__ZN12T629C5CDiplo10Nop_408050Eii");
 int stub_1475() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1476() __asm__("__ZN12T629C5CDiplo11Pick_40D030Eiiii");
+extern "C" __attribute__((weak)) int stub_1476() __asm__("__ZN12T629C5CDiplo10Set_40CE70Eiii");
 int stub_1476() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1477() __asm__("__ZN12T629C5CDiplo11Pick_40D160Eii");
+extern "C" __attribute__((weak)) int stub_1477() __asm__("__ZN12T629C5CDiplo11Pick_40D030Eiiii");
 int stub_1477() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1478() __asm__("__ZN12T629C5CDiplo8M_40CCC0Eii");
+extern "C" __attribute__((weak)) int stub_1478() __asm__("__ZN12T629C5CDiplo11Pick_40D160Eii");
 int stub_1478() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1479() __asm__("__ZN12T629C5CDiplo8M_40CF70Ei");
@@ -4574,28 +4574,28 @@ int stub_1522() { return 0; }
 extern "C" __attribute__((weak)) int stub_1523() __asm__("__ZN13T4058C0Target10Cur_406170Ev");
 int stub_1523() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1524() __asm__("__ZN13T4058C0Target10Get_4060F0Ev");
+extern "C" __attribute__((weak)) int stub_1524() __asm__("__ZN13T4058C0Target10Get_4061B0Ev");
 int stub_1524() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1525() __asm__("__ZN13T4058C0Target10Get_4061B0Ev");
+extern "C" __attribute__((weak)) int stub_1525() __asm__("__ZN13T4058C0Target11Find_4060B0Ei");
 int stub_1525() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1526() __asm__("__ZN13T4058C0Target11Find_4060B0Ei");
+extern "C" __attribute__((weak)) int stub_1526() __asm__("__ZN13T4058C0Target11Load_4057F0Ei");
 int stub_1526() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1527() __asm__("__ZN13T4058C0Target11Hook_405FD0Ev");
+extern "C" __attribute__((weak)) int stub_1527() __asm__("__ZN13T4058C0Target12Clear_4058C0Ev");
 int stub_1527() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1528() __asm__("__ZN13T4058C0Target11Load_4057F0Ei");
+extern "C" __attribute__((weak)) int stub_1528() __asm__("__ZN13T4058C0Target12State_4060A0Ev");
 int stub_1528() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1529() __asm__("__ZN13T4058C0Target12Clear_4058C0Ev");
+extern "C" __attribute__((weak)) int stub_1529() __asm__("__ZN13T4058C0Target13IsBusy_4060F0Ev");
 int stub_1529() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1530() __asm__("__ZN13T4058C0Target12State_4060A0Ev");
+extern "C" __attribute__((weak)) int stub_1530() __asm__("__ZN13T4058C0Target13Method_405880EPv");
 int stub_1530() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1531() __asm__("__ZN13T4058C0Target13Method_405880EPv");
+extern "C" __attribute__((weak)) int stub_1531() __asm__("__ZN13T4058C0Target15PopFront_405FD0Ev");
 int stub_1531() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1532() __asm__("__ZN13T4058C0TargetC1EP10C_vt61CE24");
@@ -5003,22 +5003,22 @@ int stub_1665() { return 0; }
 extern "C" __attribute__((weak)) int stub_1666() __asm__("__ZN14T593D50Effects8M_462B20Es");
 int stub_1666() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1667() __asm__("__ZN14T62AAE0XPlayer8M_59E910EPPvPss");
+extern "C" __attribute__((weak)) int stub_1667() __asm__("__ZN14T62AAE0XPlayer13Unload_5A3E70EP11T62AAE0XObj");
 int stub_1667() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1668() __asm__("__ZN14T62AAE0XPlayer8M_5A3780Eii");
+extern "C" __attribute__((weak)) int stub_1668() __asm__("__ZN14T62AAE0XPlayer15AllClear_5A3C10Ei");
 int stub_1668() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1669() __asm__("__ZN14T62AAE0XPlayer8M_5A38C0Ei");
+extern "C" __attribute__((weak)) int stub_1669() __asm__("__ZN14T62AAE0XPlayer15TownBell_5A38C0Ei");
 int stub_1669() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1670() __asm__("__ZN14T62AAE0XPlayer8M_5A3C10Ei");
+extern "C" __attribute__((weak)) int stub_1670() __asm__("__ZN14T62AAE0XPlayer19DiploMessage_5A4840EsccccccsPv");
 int stub_1670() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1671() __asm__("__ZN14T62AAE0XPlayer8M_5A3E70EP11T62AAE0XObj");
+extern "C" __attribute__((weak)) int stub_1671() __asm__("__ZN14T62AAE0XPlayer8M_59E910EPPvPss");
 int stub_1671() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1672() __asm__("__ZN14T62AAE0XPlayer8M_5A4840EsccccccsPv");
+extern "C" __attribute__((weak)) int stub_1672() __asm__("__ZN14T62AAE0XPlayer8M_5A3780Eii");
 int stub_1672() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1673() __asm__("__ZN14T62AAE0XPlayer8M_5A4A60EsccsPv");
@@ -5042,106 +5042,106 @@ int stub_1678() { return 0; }
 extern "C" __attribute__((weak)) int stub_1679() __asm__("__ZN15C_global_66451C10Get_428AE0Ei");
 int stub_1679() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1680() __asm__("__ZN15C_global_66451C14Get1E31_432100Ev");
+extern "C" __attribute__((weak)) int stub_1680() __asm__("__ZN15C_global_66451C11Kick_42F940Ej");
 int stub_1680() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1681() __asm__("__ZN15C_global_66451C14Set1C68_4329B0Ei");
+extern "C" __attribute__((weak)) int stub_1681() __asm__("__ZN15C_global_66451C12GetMe_42D470Ev");
 int stub_1681() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1682() __asm__("__ZN15C_global_66451C16Clear206C_431D90Ev");
+extern "C" __attribute__((weak)) int stub_1682() __asm__("__ZN15C_global_66451C13IsHost_42D490Ev");
 int stub_1682() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1683() __asm__("__ZN15C_global_66451C8M_4254D0Ev");
+extern "C" __attribute__((weak)) int stub_1683() __asm__("__ZN15C_global_66451C14Get1E31_432100Ev");
 int stub_1683() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1684() __asm__("__ZN15C_global_66451C8M_425650Ei");
+extern "C" __attribute__((weak)) int stub_1684() __asm__("__ZN15C_global_66451C14Set1C68_4329B0Ei");
 int stub_1684() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1685() __asm__("__ZN15C_global_66451C8M_425680Ei");
+extern "C" __attribute__((weak)) int stub_1685() __asm__("__ZN15C_global_66451C15FastSend_427550EiPciiii");
 int stub_1685() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1686() __asm__("__ZN15C_global_66451C8M_4256A0Ei");
+extern "C" __attribute__((weak)) int stub_1686() __asm__("__ZN15C_global_66451C15SendChat_429930EPc");
 int stub_1686() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1687() __asm__("__ZN15C_global_66451C8M_4256C0Ev");
+extern "C" __attribute__((weak)) int stub_1687() __asm__("__ZN15C_global_66451C16ChatToAll_42A6A0EPc");
 int stub_1687() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1688() __asm__("__ZN15C_global_66451C8M_4266D0Ev");
+extern "C" __attribute__((weak)) int stub_1688() __asm__("__ZN15C_global_66451C16Clear206C_431D90Ev");
 int stub_1688() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1689() __asm__("__ZN15C_global_66451C8M_426740Ej");
+extern "C" __attribute__((weak)) int stub_1689() __asm__("__ZN15C_global_66451C16StartTurn_426740Ej");
 int stub_1689() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1690() __asm__("__ZN15C_global_66451C8M_426F50EPcS0_i");
+extern "C" __attribute__((weak)) int stub_1690() __asm__("__ZN15C_global_66451C18ReceivePump_427120Ev");
 int stub_1690() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1691() __asm__("__ZN15C_global_66451C8M_427120Ev");
+extern "C" __attribute__((weak)) int stub_1691() __asm__("__ZN15C_global_66451C18RecvPercent_431760Ev");
 int stub_1691() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1692() __asm__("__ZN15C_global_66451C8M_427550EiPciiii");
+extern "C" __attribute__((weak)) int stub_1692() __asm__("__ZN15C_global_66451C18SelfDropped_429700Ev");
 int stub_1692() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1693() __asm__("__ZN15C_global_66451C8M_428C20Eih");
+extern "C" __attribute__((weak)) int stub_1693() __asm__("__ZN15C_global_66451C19MakeSaveName_426F50EPcS0_i");
 int stub_1693() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1694() __asm__("__ZN15C_global_66451C8M_429700Ev");
+extern "C" __attribute__((weak)) int stub_1694() __asm__("__ZN15C_global_66451C19SendChecksum_42AB80Eiiiiiii");
 int stub_1694() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1695() __asm__("__ZN15C_global_66451C8M_429930EPc");
+extern "C" __attribute__((weak)) int stub_1695() __asm__("__ZN15C_global_66451C21AllReachedTurn_42AAF0Ev");
 int stub_1695() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1696() __asm__("__ZN15C_global_66451C8M_42A630Ei");
+extern "C" __attribute__((weak)) int stub_1696() __asm__("__ZN15C_global_66451C21ChatToSelected_42A630Ei");
 int stub_1696() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1697() __asm__("__ZN15C_global_66451C8M_42A6A0EPc");
+extern "C" __attribute__((weak)) int stub_1697() __asm__("__ZN15C_global_66451C21GetLoadPercent_431CD0Ei");
 int stub_1697() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1698() __asm__("__ZN15C_global_66451C8M_42AAF0Ev");
+extern "C" __attribute__((weak)) int stub_1698() __asm__("__ZN15C_global_66451C21SendSharedData_428C20Eih");
 int stub_1698() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1699() __asm__("__ZN15C_global_66451C8M_42AB80Eiiiiiii");
+extern "C" __attribute__((weak)) int stub_1699() __asm__("__ZN15C_global_66451C23FileTransferTick_431960Ev");
 int stub_1699() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1700() __asm__("__ZN15C_global_66451C8M_42D470Ev");
+extern "C" __attribute__((weak)) int stub_1700() __asm__("__ZN15C_global_66451C23SendFileAnnounce_4312B0EiPci");
 int stub_1700() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1701() __asm__("__ZN15C_global_66451C8M_42D490Ev");
+extern "C" __attribute__((weak)) int stub_1701() __asm__("__ZN15C_global_66451C23SetSaveChecksums_4329C0Ei");
 int stub_1701() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1702() __asm__("__ZN15C_global_66451C8M_42E920Ev");
+extern "C" __attribute__((weak)) int stub_1702() __asm__("__ZN15C_global_66451C24ResetSaveChecksum_4266D0Ev");
 int stub_1702() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1703() __asm__("__ZN15C_global_66451C8M_42F940Ej");
+extern "C" __attribute__((weak)) int stub_1703() __asm__("__ZN15C_global_66451C24UpdatePlayerRange_4256C0Ev");
 int stub_1703() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1704() __asm__("__ZN15C_global_66451C8M_42FBC0Ev");
+extern "C" __attribute__((weak)) int stub_1704() __asm__("__ZN15C_global_66451C28BroadcastRecvProgress_432BD0Ev");
 int stub_1704() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1705() __asm__("__ZN15C_global_66451C8M_42FBD0Eii");
+extern "C" __attribute__((weak)) int stub_1705() __asm__("__ZN15C_global_66451C8M_4254D0Ev");
 int stub_1705() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1706() __asm__("__ZN15C_global_66451C8M_4312B0EiPci");
+extern "C" __attribute__((weak)) int stub_1706() __asm__("__ZN15C_global_66451C8M_425650Ei");
 int stub_1706() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1707() __asm__("__ZN15C_global_66451C8M_431760Ev");
+extern "C" __attribute__((weak)) int stub_1707() __asm__("__ZN15C_global_66451C8M_425680Ei");
 int stub_1707() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1708() __asm__("__ZN15C_global_66451C8M_431960Ev");
+extern "C" __attribute__((weak)) int stub_1708() __asm__("__ZN15C_global_66451C8M_4256A0Ei");
 int stub_1708() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1709() __asm__("__ZN15C_global_66451C8M_431CD0Ei");
+extern "C" __attribute__((weak)) int stub_1709() __asm__("__ZN15C_global_66451C8M_42E920Ev");
 int stub_1709() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1710() __asm__("__ZN15C_global_66451C8M_431D60EPc");
+extern "C" __attribute__((weak)) int stub_1710() __asm__("__ZN15C_global_66451C8M_42FBC0Ev");
 int stub_1710() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1711() __asm__("__ZN15C_global_66451C8M_4323F0EPci");
+extern "C" __attribute__((weak)) int stub_1711() __asm__("__ZN15C_global_66451C8M_42FBD0Eii");
 int stub_1711() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1712() __asm__("__ZN15C_global_66451C8M_4329C0Ei");
+extern "C" __attribute__((weak)) int stub_1712() __asm__("__ZN15C_global_66451C8M_431D60EPc");
 int stub_1712() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1713() __asm__("__ZN15C_global_66451C8M_432BD0Ev");
+extern "C" __attribute__((weak)) int stub_1713() __asm__("__ZN15C_global_66451C8M_4323F0EPci");
 int stub_1713() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1714() __asm__("__ZN15C_global_66451C8M_433500Eii");
@@ -5180,70 +5180,70 @@ int stub_1724() { return 0; }
 extern "C" __attribute__((weak)) int stub_1725() __asm__("__ZN15C_vt621A28_PathD1Ev");
 int stub_1725() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1726() __asm__("__ZN15S622368WorldSub8M_43D500EPiiiii");
+extern "C" __attribute__((weak)) int stub_1726() __asm__("__ZN15S622368WorldSub13Send00_43D500EPiiiii");
 int stub_1726() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1727() __asm__("__ZN15S622368WorldSub8M_43D620EPvs");
+extern "C" __attribute__((weak)) int stub_1727() __asm__("__ZN15S622368WorldSub13Send01_43D620EPvs");
 int stub_1727() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1728() __asm__("__ZN15S622368WorldSub8M_43D6D0EPviS0_ii");
+extern "C" __attribute__((weak)) int stub_1728() __asm__("__ZN15S622368WorldSub13Send02_43D6D0EPviS0_ii");
 int stub_1728() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1729() __asm__("__ZN15S622368WorldSub8M_43D830EPviiii");
+extern "C" __attribute__((weak)) int stub_1729() __asm__("__ZN15S622368WorldSub13Send03_43D830EPviiii");
 int stub_1729() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1730() __asm__("__ZN15S622368WorldSub8M_43D950Eisiii");
+extern "C" __attribute__((weak)) int stub_1730() __asm__("__ZN15S622368WorldSub13Send04_43D950Eisiii");
 int stub_1730() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1731() __asm__("__ZN15S622368WorldSub8M_43D9A0Eiif");
+extern "C" __attribute__((weak)) int stub_1731() __asm__("__ZN15S622368WorldSub13Send05_43D9A0Eiif");
 int stub_1731() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1732() __asm__("__ZN15S622368WorldSub8M_43DA20Eiiiiiiiiiiiii");
+extern "C" __attribute__((weak)) int stub_1732() __asm__("__ZN15S622368WorldSub13Send0B_43DC40Eiii");
 int stub_1732() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1733() __asm__("__ZN15S622368WorldSub8M_43DC40Eiii");
+extern "C" __attribute__((weak)) int stub_1733() __asm__("__ZN15S622368WorldSub13Send0C_43DC80Eiiii");
 int stub_1733() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1734() __asm__("__ZN15S622368WorldSub8M_43DC80Eiiii");
+extern "C" __attribute__((weak)) int stub_1734() __asm__("__ZN15S622368WorldSub13Send10_43DCF0EPviii");
 int stub_1734() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1735() __asm__("__ZN15S622368WorldSub8M_43DCF0EPviii");
+extern "C" __attribute__((weak)) int stub_1735() __asm__("__ZN15S622368WorldSub13Send12_43DEC0EPvii");
 int stub_1735() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1736() __asm__("__ZN15S622368WorldSub8M_43DEC0EPvii");
+extern "C" __attribute__((weak)) int stub_1736() __asm__("__ZN15S622368WorldSub13Send13_43DF60EPvii");
 int stub_1736() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1737() __asm__("__ZN15S622368WorldSub8M_43DF60EPvii");
+extern "C" __attribute__((weak)) int stub_1737() __asm__("__ZN15S622368WorldSub13Send14_43E010EPvii");
 int stub_1737() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1738() __asm__("__ZN15S622368WorldSub8M_43E010EPvii");
+extern "C" __attribute__((weak)) int stub_1738() __asm__("__ZN15S622368WorldSub13Send15_43E0C0EPviiii");
 int stub_1738() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1739() __asm__("__ZN15S622368WorldSub8M_43E0C0EPviiii");
+extern "C" __attribute__((weak)) int stub_1739() __asm__("__ZN15S622368WorldSub13Send16_43E1A0EPviii");
 int stub_1739() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1740() __asm__("__ZN15S622368WorldSub8M_43E1A0EPviii");
+extern "C" __attribute__((weak)) int stub_1740() __asm__("__ZN15S622368WorldSub13Send17_43E240EPvici");
 int stub_1740() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1741() __asm__("__ZN15S622368WorldSub8M_43E240EPvici");
+extern "C" __attribute__((weak)) int stub_1741() __asm__("__ZN15S622368WorldSub13Send18_43E2E0Eci");
 int stub_1741() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1742() __asm__("__ZN15S622368WorldSub8M_43E2E0Eci");
+extern "C" __attribute__((weak)) int stub_1742() __asm__("__ZN15S622368WorldSub13Send19_43E320Ecii");
 int stub_1742() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1743() __asm__("__ZN15S622368WorldSub8M_43E320Ecii");
+extern "C" __attribute__((weak)) int stub_1743() __asm__("__ZN15S622368WorldSub13Send1A_43E360Eci");
 int stub_1743() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1744() __asm__("__ZN15S622368WorldSub8M_43E360Eci");
+extern "C" __attribute__((weak)) int stub_1744() __asm__("__ZN15S622368WorldSub13Send1C_43E3A0Eciiiiii");
 int stub_1744() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1745() __asm__("__ZN15S622368WorldSub8M_43E3A0Eciiiiii");
+extern "C" __attribute__((weak)) int stub_1745() __asm__("__ZN15S622368WorldSub13Send1D_43E400Eci");
 int stub_1745() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1746() __asm__("__ZN15S622368WorldSub8M_43E400Eci");
+extern "C" __attribute__((weak)) int stub_1746() __asm__("__ZN15S622368WorldSub13Send1E_43E440Ecii");
 int stub_1746() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1747() __asm__("__ZN15S622368WorldSub8M_43E440Ecii");
+extern "C" __attribute__((weak)) int stub_1747() __asm__("__ZN15S622368WorldSub8M_43DA20Eiiiiiiiiiiiii");
 int stub_1747() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1748() __asm__("__ZN15T622368L_49A2408D_49A240Ev");
@@ -5285,7 +5285,7 @@ int stub_1759() { return 0; }
 extern "C" __attribute__((weak)) int stub_1760() __asm__("__ZN16C_cluster_4374108M_437740Ej");
 int stub_1760() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1761() __asm__("__ZN16C_cluster_4377408M_437520Eiiiihii");
+extern "C" __attribute__((weak)) int stub_1761() __asm__("__ZN16C_cluster_43774010Add_437520Eiiiihii");
 int stub_1761() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1762() __asm__("__ZN16C_cluster_438ED011Hook_439030Ev");
@@ -5312,13 +5312,13 @@ int stub_1768() { return 0; }
 extern "C" __attribute__((weak)) int stub_1769() __asm__("__ZN16C_cluster_465B1013Layout_4678E0EP10TFormGroupPii");
 int stub_1769() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1770() __asm__("__ZN16C_cluster_472AA08M_473200Eii");
+extern "C" __attribute__((weak)) int stub_1770() __asm__("__ZN16C_cluster_472AA013AddRow_473200Eii");
 int stub_1770() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1771() __asm__("__ZN16C_cluster_472AA08M_4732B0Ei");
+extern "C" __attribute__((weak)) int stub_1771() __asm__("__ZN16C_cluster_472AA017InitGroups_4732B0Ei");
 int stub_1771() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1772() __asm__("__ZN16C_cluster_472AA08M_4732E0Eii");
+extern "C" __attribute__((weak)) int stub_1772() __asm__("__ZN16C_cluster_472AA017ReserveRow_4732E0Eii");
 int stub_1772() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1773() __asm__("__ZN16C_cluster_480C2011Edge_482080Eii");
@@ -5348,25 +5348,25 @@ int stub_1780() { return 0; }
 extern "C" __attribute__((weak)) int stub_1781() __asm__("__ZN16C_cluster_498AD08M_499660Ev");
 int stub_1781() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1782() __asm__("__ZN16C_cluster_498F008M_499510Ev");
+extern "C" __attribute__((weak)) int stub_1782() __asm__("__ZN16C_cluster_498F0012Pause_499510Ev");
 int stub_1782() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1783() __asm__("__ZN16C_cluster_498F008M_4995B0Ev");
+extern "C" __attribute__((weak)) int stub_1783() __asm__("__ZN16C_cluster_498F0013Resume_4995B0Ev");
 int stub_1783() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1784() __asm__("__ZN16C_cluster_498F008M_499760Ev");
+extern "C" __attribute__((weak)) int stub_1784() __asm__("__ZN16C_cluster_498F0015FadeTick_499760Ev");
 int stub_1784() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1785() __asm__("__ZN16C_cluster_498F008M_4999B0Ev");
+extern "C" __attribute__((weak)) int stub_1785() __asm__("__ZN16C_cluster_498F0016TrackDone_4999B0Ev");
 int stub_1785() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1786() __asm__("__ZN16C_cluster_4A9AE08M_4A9D80Eiiiii");
+extern "C" __attribute__((weak)) int stub_1786() __asm__("__ZN16C_cluster_4A9AE011Load_4A9D80Eiiiii");
 int stub_1786() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1787() __asm__("__ZN16C_cluster_4B8B2011Hook_4B8B20Ei");
 int stub_1787() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1788() __asm__("__ZN16C_cluster_4B8B208M_4B8A80Ev");
+extern "C" __attribute__((weak)) int stub_1788() __asm__("__ZN16C_cluster_4B8B2021UpdateGeometry_4B8A80Ev");
 int stub_1788() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1789() __asm__("__ZN16C_cluster_4BF6B017Push_4BF700_aliasEP14GridNode4BF6B0iiff");
@@ -5471,10 +5471,10 @@ int stub_1821() { return 0; }
 extern "C" __attribute__((weak)) int stub_1822() __asm__("__ZN16C_vt629C5C_Sites13Radius_564E80Ei");
 int stub_1822() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1823() __asm__("__ZN16C_vt629C5C_Sites8M_5605B0EP10C_vt61CE24");
+extern "C" __attribute__((weak)) int stub_1823() __asm__("__ZN16C_vt629C5C_Sites13SetInt_565B70Ei");
 int stub_1823() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1824() __asm__("__ZN16C_vt629C5C_Sites8M_565B70Ei");
+extern "C" __attribute__((weak)) int stub_1824() __asm__("__ZN16C_vt629C5C_Sites8M_5605B0EP10C_vt61CE24");
 int stub_1824() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1825() __asm__("__ZN16T41F8B0Obj48B4F08M_48B4F0Ev");
@@ -5582,10 +5582,10 @@ int stub_1858() { return 0; }
 extern "C" __attribute__((weak)) int stub_1859() __asm__("__ZN17T6280B4ActionList12Clear_4058C0Ev");
 int stub_1859() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1860() __asm__("__ZN17T6280B4ActionList8M_405F00EPv");
+extern "C" __attribute__((weak)) int stub_1860() __asm__("__ZN17T6280B4ActionList14Prepend_405F00EPv");
 int stub_1860() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1861() __asm__("__ZN17T629C5CWorldGroup8M_46E810Ei");
+extern "C" __attribute__((weak)) int stub_1861() __asm__("__ZN17T629C5CWorldGroup13IsIdle_46E810Ei");
 int stub_1861() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1862() __asm__("__ZN17V622368Vec_4AF0A0D1Ev");
@@ -5717,28 +5717,28 @@ int stub_1903() { return 0; }
 extern "C" __attribute__((weak)) int stub_1904() __asm__("__ZN6TB5Obj10Act_52BDA0Ev");
 int stub_1904() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1905() __asm__("__ZN6TB5Obj8M_52C240EPiS0_");
+extern "C" __attribute__((weak)) int stub_1905() __asm__("__ZN6TB5Obj11Scan_531D80EPiS0_iS0_");
 int stub_1905() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1906() __asm__("__ZN6TB5Obj8M_52F5D0Ef");
+extern "C" __attribute__((weak)) int stub_1906() __asm__("__ZN6TB5Obj13Resume_538200Ev");
 int stub_1906() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1907() __asm__("__ZN6TB5Obj8M_530460EPS_ii");
+extern "C" __attribute__((weak)) int stub_1907() __asm__("__ZN6TB5Obj8M_52C240EPiS0_");
 int stub_1907() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1908() __asm__("__ZN6TB5Obj8M_531D80EPiS0_iS0_");
+extern "C" __attribute__((weak)) int stub_1908() __asm__("__ZN6TB5Obj8M_52F5D0Ef");
 int stub_1908() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1909() __asm__("__ZN6TB5Obj8M_537610Ev");
+extern "C" __attribute__((weak)) int stub_1909() __asm__("__ZN6TB5Obj8M_530460EPS_ii");
 int stub_1909() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1910() __asm__("__ZN6TB5Obj8M_537690Ev");
+extern "C" __attribute__((weak)) int stub_1910() __asm__("__ZN6TB5Obj8M_537610Ev");
 int stub_1910() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1911() __asm__("__ZN6TB5Obj8M_538150Ei");
+extern "C" __attribute__((weak)) int stub_1911() __asm__("__ZN6TB5Obj8M_537690Ev");
 int stub_1911() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1912() __asm__("__ZN6TB5Obj8M_538200Ev");
+extern "C" __attribute__((weak)) int stub_1912() __asm__("__ZN6TB5Obj8M_538150Ei");
 int stub_1912() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1913() __asm__("__ZN6TB5Set13Remove_499DD0EP6TB5Obji");
@@ -5882,7 +5882,7 @@ int stub_1958() { return 0; }
 extern "C" __attribute__((weak)) int stub_1959() __asm__("__ZN7S4333208M_433320Ev");
 int stub_1959() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1960() __asm__("__ZN7S4345308M_434530EP15T4FF020Settings");
+extern "C" __attribute__((weak)) int stub_1960() __asm__("__ZN7S43453018GetSettings_434530EP15T4FF020Settings");
 int stub_1960() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1961() __asm__("__ZN7S440B408M_440A90Ev");
@@ -5912,7 +5912,7 @@ int stub_1968() { return 0; }
 extern "C" __attribute__((weak)) int stub_1969() __asm__("__ZN7S4AF2E08M_4A0460Eiiiiiii");
 int stub_1969() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1970() __asm__("__ZN7S4AF3A08M_4AF510Eii");
+extern "C" __attribute__((weak)) int stub_1970() __asm__("__ZN7S4AF3A014SetText_4AF510Eii");
 int stub_1970() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1971() __asm__("__ZN7S4BD3E08M_4BD3E0Ev");
@@ -5924,13 +5924,13 @@ int stub_1972() { return 0; }
 extern "C" __attribute__((weak)) int stub_1973() __asm__("__ZN7S4BEF50C1Ev");
 int stub_1973() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1974() __asm__("__ZN7S520A808M_520A80Ei");
+extern "C" __attribute__((weak)) int stub_1974() __asm__("__ZN7S520A8011Stop_520BA0Ev");
 int stub_1974() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1975() __asm__("__ZN7S520A808M_520BA0Ev");
+extern "C" __attribute__((weak)) int stub_1975() __asm__("__ZN7S520A8016IsPlaying_520C40Ev");
 int stub_1975() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1976() __asm__("__ZN7S520A808M_520C40Ev");
+extern "C" __attribute__((weak)) int stub_1976() __asm__("__ZN7S520A808M_520A80Ei");
 int stub_1976() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1977() __asm__("__ZN7S57BAC013Assign_57CCA0EiiimPi");
@@ -5963,7 +5963,7 @@ int stub_1985() { return 0; }
 extern "C" __attribute__((weak)) int stub_1986() __asm__("__ZN7SGSoundD1Ev");
 int stub_1986() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_1987() __asm__("__ZN7SObjB988M_537330EPvii");
+extern "C" __attribute__((weak)) int stub_1987() __asm__("__ZN7SObjB9813CanUse_537330EPvii");
 int stub_1987() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_1988() __asm__("__ZN7T4057D011Init_4057D0Ev");
@@ -6248,10 +6248,10 @@ int stub_2080() { return 0; }
 extern "C" __attribute__((weak)) int stub_2081() __asm__("__ZN7T4DB7908M_4DB790Eii");
 int stub_2081() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2082() __asm__("__ZN7T4DF8F08M_4DF1A0Eii");
+extern "C" __attribute__((weak)) int stub_2082() __asm__("__ZN7T4DF8F018SetChatText_4DF8F0EPcS0_");
 int stub_2082() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2083() __asm__("__ZN7T4DF8F08M_4DF8F0EPcS0_");
+extern "C" __attribute__((weak)) int stub_2083() __asm__("__ZN7T4DF8F08M_4DF1A0Eii");
 int stub_2083() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2084() __asm__("__ZN7T4E818012Other_4E8180Ev");
@@ -6323,22 +6323,22 @@ int stub_2105() { return 0; }
 extern "C" __attribute__((weak)) int stub_2106() __asm__("__ZN7T514Scn13SetVal_5C15F0Ei");
 int stub_2106() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2107() __asm__("__ZN7T514Scn14SetFlag_5C1360Ei");
+extern "C" __attribute__((weak)) int stub_2107() __asm__("__ZN7T514Scn14Refresh_5C1C30Ei");
 int stub_2107() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2108() __asm__("__ZN7T514Scn14SetMode_5C13A0Ei");
+extern "C" __attribute__((weak)) int stub_2108() __asm__("__ZN7T514Scn14SetFlag_5C1360Ei");
 int stub_2108() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2109() __asm__("__ZN7T514Scn14SetTime_5C13F0Ei");
+extern "C" __attribute__((weak)) int stub_2109() __asm__("__ZN7T514Scn14SetMode_5C13A0Ei");
 int stub_2109() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2110() __asm__("__ZN7T514Scn15SetScore_5C13D0Ei");
+extern "C" __attribute__((weak)) int stub_2110() __asm__("__ZN7T514Scn14SetTime_5C13F0Ei");
 int stub_2110() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2111() __asm__("__ZN7T514Scn8M_5C1590Ei");
+extern "C" __attribute__((weak)) int stub_2111() __asm__("__ZN7T514Scn15SetScore_5C13D0Ei");
 int stub_2111() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2112() __asm__("__ZN7T514Scn8M_5C1C30Ei");
+extern "C" __attribute__((weak)) int stub_2112() __asm__("__ZN7T514Scn8M_5C1590Ei");
 int stub_2112() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2113() __asm__("__ZN7T51EB408M_51EB40EiPiS0_");
@@ -6467,19 +6467,19 @@ int stub_2153() { return 0; }
 extern "C" __attribute__((weak)) int stub_2154() __asm__("__ZN7T5BF47010Get_5BFBF0Ev");
 int stub_2154() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2155() __asm__("__ZN7T5BF47011Init_5BEF30EP7S5BFCC0");
+extern "C" __attribute__((weak)) int stub_2155() __asm__("__ZN7T5BF47011Free_5BF270Ev");
 int stub_2155() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2156() __asm__("__ZN7T5BF4708M_5BF270Ev");
+extern "C" __attribute__((weak)) int stub_2156() __asm__("__ZN7T5BF47011Init_5BEF30EP7S5BFCC0");
 int stub_2156() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2157() __asm__("__ZN7T5BF4708M_5BF470Ei");
+extern "C" __attribute__((weak)) int stub_2157() __asm__("__ZN7T5BF47011Tick_5BF470Ei");
 int stub_2157() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2158() __asm__("__ZN7T5BF4708M_5BFBD0EPPcPi");
+extern "C" __attribute__((weak)) int stub_2158() __asm__("__ZN7T5BF47015FixIndex_5BFC10Ei");
 int stub_2158() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2159() __asm__("__ZN7T5BF4708M_5BFC10Ei");
+extern "C" __attribute__((weak)) int stub_2159() __asm__("__ZN7T5BF4708M_5BFBD0EPPcPi");
 int stub_2159() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2160() __asm__("__ZN7T5BF8209Id_5BF820Ev");
@@ -6500,19 +6500,19 @@ int stub_2164() { return 0; }
 extern "C" __attribute__((weak)) int stub_2165() __asm__("__ZN7T5EA42012Other_5EA420Ei");
 int stub_2165() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2166() __asm__("__ZN7T5EA8808M_5EA880Ec");
+extern "C" __attribute__((weak)) int stub_2166() __asm__("__ZN7T5EA88014GetFree_5EA880Ec");
 int stub_2166() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2167() __asm__("__ZN7T662Obj9AI_52BDA0Ev");
 int stub_2167() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2168() __asm__("__ZN7TB5View8M_56BC40Ei");
+extern "C" __attribute__((weak)) int stub_2168() __asm__("__ZN7TB5View10Add_56BDF0Eiii");
 int stub_2168() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2169() __asm__("__ZN7TB5View8M_56BDF0Eiii");
+extern "C" __attribute__((weak)) int stub_2169() __asm__("__ZN7TB5View13Notify_56BE30Eiiiii");
 int stub_2169() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2170() __asm__("__ZN7TB5View8M_56BE30Eiiiii");
+extern "C" __attribute__((weak)) int stub_2170() __asm__("__ZN7TB5View8M_56BC40Ei");
 int stub_2170() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2171() __asm__("__ZN7TCmdObj10Act_52BDA0Ev");
@@ -6638,7 +6638,7 @@ int stub_2210() { return 0; }
 extern "C" __attribute__((weak)) int stub_2211() __asm__("__ZN8EJ_Obj8410Get_4A2060Ev");
 int stub_2211() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2212() __asm__("__ZN8G7840Cmd8M_58E4A0EPviiiiffi");
+extern "C" __attribute__((weak)) int stub_2212() __asm__("__ZN8G7840Cmd20SendUnitOrder_58E4A0EPviiiiffi");
 int stub_2212() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2213() __asm__("__ZN8N_473CD0C1Eiiii");
@@ -6758,19 +6758,19 @@ int stub_2250() { return 0; }
 extern "C" __attribute__((weak)) int stub_2251() __asm__("__ZN8T6251Btn13Switch_5A67D0Ei");
 int stub_2251() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2252() __asm__("__ZN8T6251Ctl8M_4A1E50Eii");
+extern "C" __attribute__((weak)) int stub_2252() __asm__("__ZN8T6251Ctl19SetTextColor_4BBA80Eii");
 int stub_2252() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2253() __asm__("__ZN8T6251Ctl8M_4AF4B0Eiii");
+extern "C" __attribute__((weak)) int stub_2253() __asm__("__ZN8T6251Ctl21ClearSelection_4BD5E0Ev");
 int stub_2253() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2254() __asm__("__ZN8T6251Ctl8M_4AF720Eii");
+extern "C" __attribute__((weak)) int stub_2254() __asm__("__ZN8T6251Ctl8M_4A1E50Eii");
 int stub_2254() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2255() __asm__("__ZN8T6251Ctl8M_4BBA80Eii");
+extern "C" __attribute__((weak)) int stub_2255() __asm__("__ZN8T6251Ctl8M_4AF4B0Eiii");
 int stub_2255() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2256() __asm__("__ZN8T6251Ctl8M_4BD5E0Ev");
+extern "C" __attribute__((weak)) int stub_2256() __asm__("__ZN8T6251Ctl8M_4AF720Eii");
 int stub_2256() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2257() __asm__("__ZN8T6251Pic10Get_47DA00Ev");
@@ -6785,7 +6785,7 @@ int stub_2259() { return 0; }
 extern "C" __attribute__((weak)) int stub_2260() __asm__("__ZN8T6251Reg8M_4BE010EiPc");
 int stub_2260() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2261() __asm__("__ZN8T6258Per8M_5AC1C0Ei");
+extern "C" __attribute__((weak)) int stub_2261() __asm__("__ZN8T6258Per17SetPercent_5AC1C0Ei");
 int stub_2261() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2262() __asm__("__ZN8TAchHelp13HelpId_4A21A0Ev");
@@ -6797,16 +6797,16 @@ int stub_2263() { return 0; }
 extern "C" __attribute__((weak)) int stub_2264() __asm__("__ZN8TArrPathD1Ev");
 int stub_2264() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2265() __asm__("__ZN8TB5Obj848M_4A2060Ev");
+extern "C" __attribute__((weak)) int stub_2265() __asm__("__ZN8TB5Obj8410Sum_5D1ED0Ei");
 int stub_2265() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2266() __asm__("__ZN8TB5Obj848M_5D1ED0Ei");
+extern "C" __attribute__((weak)) int stub_2266() __asm__("__ZN8TB5Obj8411Best_5D1F20Ei");
 int stub_2266() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2267() __asm__("__ZN8TB5Obj848M_5D1F00Ei");
+extern "C" __attribute__((weak)) int stub_2267() __asm__("__ZN8TB5Obj8411Last_5D1F00Ei");
 int stub_2267() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2268() __asm__("__ZN8TB5Obj848M_5D1F20Ei");
+extern "C" __attribute__((weak)) int stub_2268() __asm__("__ZN8TB5Obj848M_4A2060Ev");
 int stub_2268() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2269() __asm__("__ZN8TB5Obj84C1EPv");
@@ -6815,7 +6815,7 @@ int stub_2269() { return 0; }
 extern "C" __attribute__((weak)) int stub_2270() __asm__("__ZN8TB5Obj84C1EPviii");
 int stub_2270() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2271() __asm__("__ZN8TB5Obj888M_5DDCF0Ev");
+extern "C" __attribute__((weak)) int stub_2271() __asm__("__ZN8TB5Obj8812Ratio_5DDCF0Ev");
 int stub_2271() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2272() __asm__("__ZN8TB5World10Get_5EA420Ei");
@@ -6833,19 +6833,19 @@ int stub_2275() { return 0; }
 extern "C" __attribute__((weak)) int stub_2276() __asm__("__ZN8TB5World15RateDown_5CE3F0Eh");
 int stub_2276() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2277() __asm__("__ZN8TB5World8M_5C9E10Esiiii");
+extern "C" __attribute__((weak)) int stub_2277() __asm__("__ZN8TB5World17NextPlayer_5EA1F0Ei");
 int stub_2277() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2278() __asm__("__ZN8TB5World8M_5EA1F0Ei");
+extern "C" __attribute__((weak)) int stub_2278() __asm__("__ZN8TB5World19UpdateAllies_5EA9D0Ev");
 int stub_2278() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2279() __asm__("__ZN8TB5World8M_5EA9D0Ev");
+extern "C" __attribute__((weak)) int stub_2279() __asm__("__ZN8TB5World21ClearFootprint_5C9E10Esiiii");
 int stub_2279() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2280() __asm__("__ZN8TCmdComm10Get_42D470Ev");
+extern "C" __attribute__((weak)) int stub_2280() __asm__("__ZN8TCmdComm12GetMe_42D470Ev");
 int stub_2280() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2281() __asm__("__ZN8TCmdComm8M_426420Ev");
+extern "C" __attribute__((weak)) int stub_2281() __asm__("__ZN8TCmdComm20CheckSettings_426420Ev");
 int stub_2281() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2282() __asm__("__ZN8TSedTrig10Eff_5BF970Ei");
@@ -6917,7 +6917,7 @@ int stub_2303() { return 0; }
 extern "C" __attribute__((weak)) int stub_2304() __asm__("__ZN8TUGOrder10Cur_4A6A30Ev");
 int stub_2304() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2305() __asm__("__ZN8TUGOrder8M_4A6990Ev");
+extern "C" __attribute__((weak)) int stub_2305() __asm__("__ZN8TUGOrder12Reset_4A6990Ev");
 int stub_2305() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2306() __asm__("__ZN8TUGOrderD1Ev");
@@ -7391,121 +7391,121 @@ int stub_2461() { return 0; }
 extern "C" __attribute__((weak)) int stub_2462() __asm__("__ZN9Act531120C1EPvsii");
 int stub_2462() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2463() __asm__("__ZN9C_pnl_btn8M_4AF490Es");
+extern "C" __attribute__((weak)) int stub_2463() __asm__("__ZN9C_pnl_btn14SetFont_4AF7D0Eiii");
 int stub_2463() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2464() __asm__("__ZN9C_pnl_btn8M_4AF4B0Esii");
+extern "C" __attribute__((weak)) int stub_2464() __asm__("__ZN9C_pnl_btn14SetText_4AF510EsPc");
 int stub_2464() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2465() __asm__("__ZN9C_pnl_btn8M_4AF510EsPc");
+extern "C" __attribute__((weak)) int stub_2465() __asm__("__ZN9C_pnl_btn16SetTextId_4AF720Esi");
 int stub_2465() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2466() __asm__("__ZN9C_pnl_btn8M_4AF720Esi");
+extern "C" __attribute__((weak)) int stub_2466() __asm__("__ZN9C_pnl_btn18SelectRadio_4AF870Ev");
 int stub_2466() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2467() __asm__("__ZN9C_pnl_btn8M_4AF7D0Eiii");
+extern "C" __attribute__((weak)) int stub_2467() __asm__("__ZN9C_pnl_btn19SetNotifyIds_4AF4B0Esii");
 int stub_2467() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2468() __asm__("__ZN9C_pnl_btn8M_4AF870Ev");
+extern "C" __attribute__((weak)) int stub_2468() __asm__("__ZN9C_pnl_btn20SetMultiState_4AF490Es");
 int stub_2468() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2469() __asm__("__ZN9C_pnl_btn8M_5AED50Ei");
 int stub_2469() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2470() __asm__("__ZN9C_pnl_inp11Hook_4BA810EPvS0_i");
+extern "C" __attribute__((weak)) int stub_2470() __asm__("__ZN9C_pnl_inp13Scroll_4BBF20Eisi");
 int stub_2470() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2471() __asm__("__ZN9C_pnl_inp11Hook_4BBD30Ei");
+extern "C" __attribute__((weak)) int stub_2471() __asm__("__ZN9C_pnl_inp15SetAlign_4BB9E0Eii");
 int stub_2471() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2472() __asm__("__ZN9C_pnl_inp8M_4B5690Ev");
+extern "C" __attribute__((weak)) int stub_2472() __asm__("__ZN9C_pnl_inp17MeasureRow_4BCBC0EissPvii");
 int stub_2472() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2473() __asm__("__ZN9C_pnl_inp8M_4BA310Eiiiiiiiiiiiiiiii");
+extern "C" __attribute__((weak)) int stub_2473() __asm__("__ZN9C_pnl_inp18ResyncLines_4B5690Ev");
 int stub_2473() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2474() __asm__("__ZN9C_pnl_inp8M_4BB9E0Eii");
+extern "C" __attribute__((weak)) int stub_2474() __asm__("__ZN9C_pnl_inp19SetupColor16_4BA310Eiiiiiiiiiiiiiiii");
 int stub_2474() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2475() __asm__("__ZN9C_pnl_inp8M_4BBA20Ei");
+extern "C" __attribute__((weak)) int stub_2475() __asm__("__ZN9C_pnl_inp19UpdateScroll_4BBD30Ei");
 int stub_2475() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2476() __asm__("__ZN9C_pnl_inp8M_4BBF20Eisi");
+extern "C" __attribute__((weak)) int stub_2476() __asm__("__ZN9C_pnl_inp21WordWrapAppend_4BA810EPvS0_i");
 int stub_2476() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2477() __asm__("__ZN9C_pnl_inp8M_4BCBC0EissPvii");
+extern "C" __attribute__((weak)) int stub_2477() __asm__("__ZN9C_pnl_inp22GetCurLineValue_4BD490Ev");
 int stub_2477() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2478() __asm__("__ZN9C_pnl_inp8M_4BD490Ev");
+extern "C" __attribute__((weak)) int stub_2478() __asm__("__ZN9C_pnl_inp8M_4BBA20Ei");
 int stub_2478() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2479() __asm__("__ZN9C_pnl_lst11Hook_4BA5C0Eii");
+extern "C" __attribute__((weak)) int stub_2479() __asm__("__ZN9C_pnl_lst12Clear_4BD5E0Ev");
 int stub_2479() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2480() __asm__("__ZN9C_pnl_lst12Other_4BCF90Eiii");
+extern "C" __attribute__((weak)) int stub_2480() __asm__("__ZN9C_pnl_lst14AddLine_4BCF90Eiii");
 int stub_2480() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2481() __asm__("__ZN9C_pnl_lst8M_4BA810Eiii");
+extern "C" __attribute__((weak)) int stub_2481() __asm__("__ZN9C_pnl_lst14SetFont_4BB990EPiii");
 int stub_2481() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2482() __asm__("__ZN9C_pnl_lst8M_4BB990EPiii");
+extern "C" __attribute__((weak)) int stub_2482() __asm__("__ZN9C_pnl_lst15SetAlign_4BB9E0Eii");
 int stub_2482() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2483() __asm__("__ZN9C_pnl_lst8M_4BB9E0Eii");
+extern "C" __attribute__((weak)) int stub_2483() __asm__("__ZN9C_pnl_lst15SetBevel_4BBC20Eiiiiiii");
 int stub_2483() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2484() __asm__("__ZN9C_pnl_lst8M_4BBC20Eiiiiiii");
+extern "C" __attribute__((weak)) int stub_2484() __asm__("__ZN9C_pnl_lst16FindValue_4BD400Ei");
 int stub_2484() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2485() __asm__("__ZN9C_pnl_lst8M_4BCBC0EissPiii");
+extern "C" __attribute__((weak)) int stub_2485() __asm__("__ZN9C_pnl_lst17MeasureRow_4BCBC0EissPiii");
 int stub_2485() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2486() __asm__("__ZN9C_pnl_lst8M_4BCE40Ev");
+extern "C" __attribute__((weak)) int stub_2486() __asm__("__ZN9C_pnl_lst19GetLineCount_4BCE40Ev");
 int stub_2486() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2487() __asm__("__ZN9C_pnl_lst8M_4BD000Eiiii");
+extern "C" __attribute__((weak)) int stub_2487() __asm__("__ZN9C_pnl_lst19InsertLineId_4BD260Eiiii");
 int stub_2487() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2488() __asm__("__ZN9C_pnl_lst8M_4BD260Eiiii");
+extern "C" __attribute__((weak)) int stub_2488() __asm__("__ZN9C_pnl_lst19SetTextLines_4BA5C0Eii");
 int stub_2488() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2489() __asm__("__ZN9C_pnl_lst8M_4BD400Ei");
+extern "C" __attribute__((weak)) int stub_2489() __asm__("__ZN9C_pnl_lst21InsertLineText_4BD000Eiiii");
 int stub_2489() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2490() __asm__("__ZN9C_pnl_lst8M_4BD5A0Ev");
+extern "C" __attribute__((weak)) int stub_2490() __asm__("__ZN9C_pnl_lst21WordWrapAppend_4BA810Eiii");
 int stub_2490() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2491() __asm__("__ZN9C_pnl_lst8M_4BD5E0Ev");
+extern "C" __attribute__((weak)) int stub_2491() __asm__("__ZN9C_pnl_lst23GetSelectedValue_4BD5A0Ev");
 int stub_2491() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2492() __asm__("__ZN9C_pnl_txt8M_4BB930Ei");
+extern "C" __attribute__((weak)) int stub_2492() __asm__("__ZN9C_pnl_txt15SetAlign_4BB9E0Eii");
 int stub_2492() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2493() __asm__("__ZN9C_pnl_txt8M_4BB9E0Eii");
+extern "C" __attribute__((weak)) int stub_2493() __asm__("__ZN9C_pnl_txt15SetFrame_4BBBD0Eih");
 int stub_2493() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2494() __asm__("__ZN9C_pnl_txt8M_4BBA40Ei");
+extern "C" __attribute__((weak)) int stub_2494() __asm__("__ZN9C_pnl_txt16SetFontId_4BB930Ei");
 int stub_2494() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2495() __asm__("__ZN9C_pnl_txt8M_4BBA80Eii");
+extern "C" __attribute__((weak)) int stub_2495() __asm__("__ZN9C_pnl_txt17MeasureRow_4BCBC0EPviiiii");
 int stub_2495() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2496() __asm__("__ZN9C_pnl_txt8M_4BBBD0Eih");
+extern "C" __attribute__((weak)) int stub_2496() __asm__("__ZN9C_pnl_txt19GetLineCount_4BCE40Ev");
 int stub_2496() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2497() __asm__("__ZN9C_pnl_txt8M_4BBD30Ei");
+extern "C" __attribute__((weak)) int stub_2497() __asm__("__ZN9C_pnl_txt19UpdateScroll_4BBD30Ei");
 int stub_2497() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2498() __asm__("__ZN9C_pnl_txt8M_4BCBC0EPviiiii");
+extern "C" __attribute__((weak)) int stub_2498() __asm__("__ZN9C_pnl_txt20SetTextColors_4BBA80Eii");
 int stub_2498() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2499() __asm__("__ZN9C_pnl_txt8M_4BCE40Ev");
+extern "C" __attribute__((weak)) int stub_2499() __asm__("__ZN9C_pnl_txt22GetVisibleLines_4BCE50Ev");
 int stub_2499() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2500() __asm__("__ZN9C_pnl_txt8M_4BCE50Ev");
+extern "C" __attribute__((weak)) int stub_2500() __asm__("__ZN9C_pnl_txt27GetCurLineValueThunk_4BCE80Ev");
 int stub_2500() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2501() __asm__("__ZN9C_pnl_txt8M_4BCE80Ev");
+extern "C" __attribute__((weak)) int stub_2501() __asm__("__ZN9C_pnl_txt8M_4BBA40Ei");
 int stub_2501() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2502() __asm__("__ZN9C_scr_ach10Sub_4A1160Ev");
@@ -7535,37 +7535,37 @@ int stub_2509() { return 0; }
 extern "C" __attribute__((weak)) int stub_2510() __asm__("__ZN9C_scr_sed15Modified_514400Ev");
 int stub_2510() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2511() __asm__("__ZN9C_scr_sed8M_4A6040EiPKcii");
+extern "C" __attribute__((weak)) int stub_2511() __asm__("__ZN9C_scr_sed17PlayersTab_5099A0Escc");
 int stub_2511() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2512() __asm__("__ZN9C_scr_sed8M_507F10Ei");
+extern "C" __attribute__((weak)) int stub_2512() __asm__("__ZN9C_scr_sed19DumpTriggers_519B40Ev");
 int stub_2512() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2513() __asm__("__ZN9C_scr_sed8M_5099A0Escc");
+extern "C" __attribute__((weak)) int stub_2513() __asm__("__ZN9C_scr_sed20FillUnitLists_514980Eii");
 int stub_2513() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2514() __asm__("__ZN9C_scr_sed8M_513EE0Eii");
+extern "C" __attribute__((weak)) int stub_2514() __asm__("__ZN9C_scr_sed8M_4A6040EiPKcii");
 int stub_2514() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2515() __asm__("__ZN9C_scr_sed8M_514980Eii");
+extern "C" __attribute__((weak)) int stub_2515() __asm__("__ZN9C_scr_sed8M_507F10Ei");
 int stub_2515() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2516() __asm__("__ZN9C_scr_sed8M_515780EP7TSedReciP13T41F840Playeri");
+extern "C" __attribute__((weak)) int stub_2516() __asm__("__ZN9C_scr_sed8M_513EE0Eii");
 int stub_2516() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2517() __asm__("__ZN9C_scr_sed8M_516EA0EP8TSedTrig");
+extern "C" __attribute__((weak)) int stub_2517() __asm__("__ZN9C_scr_sed8M_515780EP7TSedReciP13T41F840Playeri");
 int stub_2517() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2518() __asm__("__ZN9C_scr_sed8M_517440EP8TSedTrig");
+extern "C" __attribute__((weak)) int stub_2518() __asm__("__ZN9C_scr_sed8M_516EA0EP8TSedTrig");
 int stub_2518() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2519() __asm__("__ZN9C_scr_sed8M_5181C0Eiii");
+extern "C" __attribute__((weak)) int stub_2519() __asm__("__ZN9C_scr_sed8M_517440EP8TSedTrig");
 int stub_2519() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2520() __asm__("__ZN9C_scr_sed8M_518850Ei");
+extern "C" __attribute__((weak)) int stub_2520() __asm__("__ZN9C_scr_sed8M_5181C0Eiii");
 int stub_2520() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2521() __asm__("__ZN9C_scr_sed8M_519B40Ev");
+extern "C" __attribute__((weak)) int stub_2521() __asm__("__ZN9C_scr_sed8M_518850Ei");
 int stub_2521() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2522() __asm__("__ZN9Clr52EDA012Clear_4058C0Ev");
@@ -7763,16 +7763,16 @@ int stub_2585() { return 0; }
 extern "C" __attribute__((weak)) int stub_2586() __asm__("__ZN9Spr533A8011Stop_41A820Ei");
 int stub_2586() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2587() __asm__("__ZN9T407650AI10Get_412BD0Ev");
+extern "C" __attribute__((weak)) int stub_2587() __asm__("__ZN9T407650AI12Order_412BD0Ev");
 int stub_2587() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2588() __asm__("__ZN9T407650AI8F_419810Ev");
+extern "C" __attribute__((weak)) int stub_2588() __asm__("__ZN9T407650AI14HasPath_419810Ev");
 int stub_2588() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2589() __asm__("__ZN9T407650AI8F_419960Ev");
+extern "C" __attribute__((weak)) int stub_2589() __asm__("__ZN9T407650AI15FreePath_419980Ev");
 int stub_2589() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2590() __asm__("__ZN9T407650AI8F_419980Ev");
+extern "C" __attribute__((weak)) int stub_2590() __asm__("__ZN9T407650AI19PathHasFlags_419960Ev");
 int stub_2590() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2591() __asm__("__ZN9T419700AI8M_419700Ei");
@@ -7970,7 +7970,7 @@ int stub_2654() { return 0; }
 extern "C" __attribute__((weak)) int stub_2655() __asm__("__ZN9Vis52C24010Get_5DDB50Eii");
 int stub_2655() { return 0; }
 
-extern "C" __attribute__((weak)) int stub_2656() __asm__("__ZN9Vis5314708M_5DDB50Eii");
+extern "C" __attribute__((weak)) int stub_2656() __asm__("__ZN9Vis53147010Get_5DDB50Eii");
 int stub_2656() { return 0; }
 
 extern "C" __attribute__((weak)) int stub_2657() __asm__("__ZN9VisPlayer10Get_48F970Ev");

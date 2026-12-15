@@ -118,7 +118,7 @@ void S4CGetBulk::SetRowId_4CE5F0(int index, int id)
     char buf[256];
     *(int*)((char*)this + 0x1010 + index * 4) = id;
     if (id > -1) {
-        g_6645c4->slot09_41C920(id, buf, 0xff);
+        g_6645c4->GetString_41C920(id, buf, 0xff);
         if (strcmp(buf, "") != 0)
             SetRow_4CE5B0(index, buf);
     }
@@ -141,8 +141,8 @@ static inline char* AiFileBody_4CE6E0(S4CGetBulk* self, int index, int build_lis
     char none_s[50];
     char random_s[50];
     char dir[260];
-    g_6645c4->slot09_41C920(0xfaf, none_s, 0x32);
-    g_6645c4->slot09_41C920(0xfae, random_s, 0x32);
+    g_6645c4->GetString_41C920(0xfaf, none_s, 0x32);
+    g_6645c4->GetString_41C920(0xfae, random_s, 0x32);
     if (!GetTempPathA(0x104, dir))
         strcpy(dir, ".");
     if (build_list == 1) {
@@ -167,7 +167,7 @@ static inline char* AiFileBody_4CE6E0(S4CGetBulk* self, int index, int build_lis
 MATCH_FUNC(0x4CE6E0)
 char* S4CGetBulk::AiFile_4CE6E0(int index, int build_list)
 {
-    if (g_6645c4->field_1D8 == 7)
+    if (g_6645c4->gameMode_1D8 == 7)
         return str_131c[index];
     return AiFileBody_4CE6E0(this, index, build_list);
 }
@@ -182,8 +182,8 @@ static inline char* CityFileBody_4CE8D0(S4CGetBulk* self, int index, int build_l
     char none_s[50];
     char random_s[50];
     char dir[260];
-    g_6645c4->slot09_41C920(0xfaf, none_s, 0x32);
-    g_6645c4->slot09_41C920(0xfae, random_s, 0x32);
+    g_6645c4->GetString_41C920(0xfaf, none_s, 0x32);
+    g_6645c4->GetString_41C920(0xfae, random_s, 0x32);
     if (!GetTempPathA(0x104, dir))
         strcpy(dir, ".");
     if (build_list == 1) {
@@ -210,7 +210,7 @@ static inline char* CityFileBody_4CE8D0(S4CGetBulk* self, int index, int build_l
 MATCH_FUNC(0x4CE8D0)
 char* S4CGetBulk::CityFile_4CE8D0(int index, int build_list)
 {
-    if (g_6645c4->field_1D8 == 7)
+    if (g_6645c4->gameMode_1D8 == 7)
         return str_135c[index];
     return CityFileBody_4CE8D0(this, index, build_list);
 }
@@ -225,8 +225,8 @@ static inline char* RulesFileBody_4CEAF0(S4CGetBulk* self, int index, int build_
     char none_s[50];
     char random_s[50];
     char dir[260];
-    g_6645c4->slot09_41C920(0xfaf, none_s, 0x32);
-    g_6645c4->slot09_41C920(0xfae, random_s, 0x32);
+    g_6645c4->GetString_41C920(0xfaf, none_s, 0x32);
+    g_6645c4->GetString_41C920(0xfae, random_s, 0x32);
     if (!GetTempPathA(0x104, dir))
         strcpy(dir, ".");
     if (build_list == 1) {
@@ -253,7 +253,7 @@ static inline char* RulesFileBody_4CEAF0(S4CGetBulk* self, int index, int build_
 MATCH_FUNC(0x4CEAF0)
 char* S4CGetBulk::RulesFile_4CEAF0(int index, int build_list)
 {
-    if (g_6645c4->field_1D8 == 7)
+    if (g_6645c4->gameMode_1D8 == 7)
         return str_139c[index];
     return RulesFileBody_4CEAF0(this, index, build_list);
 }
@@ -417,7 +417,7 @@ void S4CGetBulk::SetStrId_4CF870(int id, int which)
     case 0:
         str_id_1068[0] = id;
         if (id > -1) {
-            g_6645c4->slot09_41C920(id, buf, 0x1000);
+            g_6645c4->GetString_41C920(id, buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 0);
         }
@@ -425,7 +425,7 @@ void S4CGetBulk::SetStrId_4CF870(int id, int which)
     case 1:
         str_id_1068[1] = id;
         if (id > -1) {
-            g_6645c4->slot09_41C920(id, buf, 0x1000);
+            g_6645c4->GetString_41C920(id, buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 1);
         }
@@ -433,7 +433,7 @@ void S4CGetBulk::SetStrId_4CF870(int id, int which)
     case 2:
         str_id_1068[2] = id;
         if (id > -1) {
-            g_6645c4->slot09_41C920(id, buf, 0x1000);
+            g_6645c4->GetString_41C920(id, buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 2);
         }
@@ -441,7 +441,7 @@ void S4CGetBulk::SetStrId_4CF870(int id, int which)
     case 3:
         str_id_1068[3] = id;
         if (id > -1) {
-            g_6645c4->slot09_41C920(id, buf, 0x1000);
+            g_6645c4->GetString_41C920(id, buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 3);
         }
@@ -449,7 +449,7 @@ void S4CGetBulk::SetStrId_4CF870(int id, int which)
     case 4:
         str_id_1068[4] = id;
         if (id > -1) {
-            g_6645c4->slot09_41C920(id, buf, 0x1000);
+            g_6645c4->GetString_41C920(id, buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 4);
         }

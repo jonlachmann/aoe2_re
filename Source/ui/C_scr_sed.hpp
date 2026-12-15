@@ -19,46 +19,46 @@ class C_scr_sed : public C_vt622060 {
 public:
     char pad_484[0x7e8 - 0x484];
     void* field_7e8;              // +0x7E8 (zeroed by 0x50DCA0)
-    struct TSedObj* field_7ec;    // +0x7EC first picked unit
-    struct TSedObj* field_7f0;    // +0x7F0 second picked unit
+    struct TSedObj* pick_unit1_7ec;    // +0x7EC first picked unit
+    struct TSedObj* pick_unit2_7f0;    // +0x7F0 second picked unit
     char pad_7f4[0x80c - 0x7f4];
-    struct TSedObj* field_80c;    // +0x80C trigger source unit
-    int field_810;                // +0x810 its id
-    struct TSedObj* field_814;    // +0x814 trigger target unit
-    int field_818;                // +0x818 its id
-    int field_81c, field_820, field_824, field_828; // +0x81C picked area
-    int field_82c, field_830;     // +0x82C picked point
-    int field_834;                // +0x834 picked unit count
-    int field_838[25];            // +0x838 picked unit ids
-    TSedRec* field_89c;           // +0x89C unit drop-down records
-    short field_8a0;              // +0x8A0 their count
+    struct TSedObj* trig_source_80c;    // +0x80C trigger source unit
+    int trig_source_id_810;                // +0x810 its id
+    struct TSedObj* trig_target_814;    // +0x814 trigger target unit
+    int trig_target_id_818;                // +0x818 its id
+    int pick_area_81c, pick_area_820, pick_area_824, pick_area_828; // +0x81C picked area
+    int pick_x_82c, pick_y_830;     // +0x82C picked point
+    int pick_count_834;                // +0x834 picked unit count
+    int pick_ids_838[25];            // +0x838 picked unit ids
+    TSedRec* unit_recs_89c;           // +0x89C unit drop-down records
+    short unit_rec_count_8a0;              // +0x8A0 their count
     short pad_8a2;
-    int field_8a4;                // +0x8A4 trigger list selection
-    int field_8a8;                // +0x8A8 condition/effect list selection
-    int field_8ac;                // +0x8AC effect drop-down value
-    int field_8b0;                // +0x8B0 condition drop-down value
+    int trig_sel_8a4;                // +0x8A4 trigger list selection
+    int cond_sel_8a8;                // +0x8A8 condition/effect list selection
+    int effect_val_8ac;                // +0x8AC effect drop-down value
+    int cond_val_8b0;                // +0x8B0 condition drop-down value
     int field_8b4, field_8b8, field_8bc, field_8c0;   // +0x8B4 row colours (flagged)
     int field_8c4, field_8c8, field_8cc, field_8d0;   // +0x8C4 row colours (normal)
-    int field_8d4;                // +0x8D4 map pick mode
-    int field_8d8;                // +0x8D8 current tab (1..10)
-    int field_8dc;                // +0x8DC map generation mode
+    int pick_mode_8d4;                // +0x8D4 map pick mode
+    int tab_8d8;                // +0x8D8 current tab (1..10)
+    int gen_mode_8dc;                // +0x8DC map generation mode
     int field_8e0;                // +0x8E0
-    int field_8e4;                // +0x8E4 brush size button (1..5)
-    int field_8e8;                // +0x8E8 list mode
-    int field_8ec;                // +0x8EC unit list kind
-    int field_8f0;                // +0x8F0 record filter mode
+    int brush_size_8e4;                // +0x8E4 brush size button (1..5)
+    int list_mode_8e8;                // +0x8E8 list mode
+    int unit_list_kind_8ec;                // +0x8EC unit list kind
+    int rec_filter_8f0;                // +0x8F0 record filter mode
     int field_8f4;                // +0x8F4
-    short field_8f8;              // +0x8F8 player selection
-    short field_8fa;              // +0x8FA player being edited
+    short player_sel_8f8;              // +0x8F8 player selection
+    short edit_player_8fa;              // +0x8FA player being edited
     int field_8fc;                // +0x8FC
-    unsigned char field_900;      // +0x900 unsaved changes
-    unsigned char field_901;      // +0x901 mark edits as unsaved
+    unsigned char unsaved_900;      // +0x900 unsaved changes
+    unsigned char mark_unsaved_901;      // +0x901 mark edits as unsaved
     char pad_902[0x904 - 0x902];
     void* field_904;              // +0x904 (zeroed by 0x50DCA0)
     C_vt621F6C* field_908;        // +0x908
     C_vt621F6C* field_90c;        // +0x90C
-    C_vt621F6C* field_910;        // +0x910 help text
-    C_vt621F6C* field_914;        // +0x914 parent panel of the editor controls
+    C_vt621F6C* help_text_910;        // +0x910 help text
+    C_vt621F6C* ctl_parent_914;        // +0x914 parent panel of the editor controls
     C_pnl_btn* field_918[10];     // +0x918 buttons
     C_pnl_btn* field_940;         // +0x940 button
     C_pnl_btn* field_944;         // +0x944 button
@@ -94,8 +94,8 @@ public:
     C_vt621F6C* field_9e4;        // +0x9E4 label
     C_vt621F6C* field_9e8;        // +0x9E8 label
     C_vt621F6C* field_9ec;        // +0x9EC label
-    C_pnl_lst* field_9f0;         // +0x9F0 list
-    C_vt621F6C* field_9f4;        // +0x9F4 list scroll bar
+    C_pnl_lst* list_9f0;         // +0x9F0 list
+    C_vt621F6C* list_scroll_9f4;        // +0x9F4 list scroll bar
     C_pnl_btn* field_9f8;         // +0x9F8 button
     C_pnl_btn* field_9fc;         // +0x9FC button
     C_pnl_btn* field_a00;         // +0xA00 button
@@ -136,7 +136,7 @@ public:
     C_vt621F6C* field_acc;        // +0xACC label
     C_pnl_lst* field_ad0;         // +0xAD0 list
     C_vt621F6C* field_ad4;        // +0xAD4 list scroll bar
-    TSedRec* field_ad8;           // +0xAD8 record table
+    TSedRec* rec_table_ad8;           // +0xAD8 record table
     C_vt621F6C* field_adc;        // +0xADC label
     C_pnl_lst* field_ae0;         // +0xAE0 list
     C_vt621F6C* field_ae4;        // +0xAE4 button
@@ -145,10 +145,10 @@ public:
     C_pnl_btn* field_af0[9];      // +0xAF0 button
     C_pnl_btn* field_b14[4];      // +0xB14 toggle buttons
     struct TSed515120* field_b24; // +0xB24
-    T51E7F0Entry* field_b28;      // +0xB28 "btnunit.shp"
-    T51E7F0Entry* field_b2c[5];   // +0xB2C "ico_bld%d.shp" ([0] = [1])
-    class T523A40Panel* field_b40;// +0xB40 0x970-byte panel (ctor 0x523A40)
-    short field_b44;              // +0xB44 record count
+    T51E7F0Entry* unit_btn_shape_b28;      // +0xB28 "btnunit.shp"
+    T51E7F0Entry* bld_icons_b2c[5];   // +0xB2C "ico_bld%d.shp" ([0] = [1])
+    class T523A40Panel* unit_panel_b40;// +0xB40 0x970-byte panel (ctor 0x523A40)
+    short rec_count_b44;              // +0xB44 record count
     char pad_b46[0xb48 - 0xb46];
     C_pnl_btn* field_b48;         // +0xB48 check button
     C_pnl_btn* field_b4c;         // +0xB4C check button
@@ -313,11 +313,11 @@ public:
     int M_513700(int unused);
     void M_513790();
     int Setup_513A90(int load, int unused, int mode, int w, int h, int progress);
-    void M_5099A0(short player, char save, char load); // 0x5099A0 switch the players tab
+    void PlayersTab_5099A0(short player, char save, char load); // 0x5099A0 switch the players tab
     void Open_513DB0();
     void Quit_513E50();
     void M_514140(int a1);        // 0x514140 (scenario menu button 3)
-    char* M_5142F0();             // 0x5142F0 scenario to test (0 = none)
+    char* TestScenario_5142F0();             // 0x5142F0 scenario to test (0 = none)
     void SetVisible_514450(int on);
     int SetCiv_5145C0(int player, int civ);
     int SetAge_514730(int player, int age);
@@ -332,21 +332,21 @@ public:
     void M_506270(char* dst, int id, int len);              // 0x506270
     // Control factories (0x506290..0x507100, 0x513970/0x513A00): create one
     // control on `parent` into *out through the panel_ez creators; 0 on failure.
-    int M_506290(C_vt621F6C* parent, void* out, int text, int a4);  // button
+    int MakeButton_506290(C_vt621F6C* parent, void* out, int text, int a4);  // button
     int M_5062E0(C_vt621F6C* parent, void* out, const char* text, int a4, int a5, int a6);
-    int M_5063B0(C_vt621F6C* parent, void* out, int text);          // label
-    int M_506400(C_vt621F6C* parent, void* out, const char* text);  // text
+    int MakeLabel_5063B0(C_vt621F6C* parent, void* out, int text);          // label
+    int MakeText_506400(C_vt621F6C* parent, void* out, const char* text);  // text
     int M_506450(C_vt621F6C* parent, void* out, const char* text, int max,
                  int a5, int a6, int a7);                             // edit box
-    int M_5064B0(C_vt621F6C* parent, void* out);                    // drop-down
-    int M_507100(C_vt621F6C* parent, void* out, void* scroll);      // list
+    int MakeDropDown_5064B0(C_vt621F6C* parent, void* out);                    // drop-down
+    int MakeList_507100(C_vt621F6C* parent, void* out, void* scroll);      // list
     void M_50A190(int a1, int on);
     int Resize_50A1C0(int w, int h);                                 // slot +0x50
     int Tick_50A1F0();                                               // slot +0x4C
     int Mouse_50A2A0(int x, int y, int a3, int a4);
     int Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
-    int M_51A2E0();               // 0x51A2E0 export the scenario string table
-    int M_519B40();               // 0x519B40 debug dump of the trigger texts
+    int ExportStrings_51A2E0();               // 0x51A2E0 export the scenario string table
+    int DumpTriggers_519B40();               // 0x519B40 debug dump of the trigger texts
     void Layout_511830();         // 0x511830 lay out the controls
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
@@ -372,7 +372,7 @@ public:
     void M_513EE0(int close, int mode);
     void SaveAs_514140(int mode);
     char* SaveDefault_5142F0();
-    int M_514980(int kind, int player); // 0x514980 fill the units-tab lists
+    int FillUnitLists_514980(int kind, int player); // 0x514980 fill the units-tab lists
     int M_516DB0(int a, int b, int c);
     int M_516E20(int a, int b, int c);
     void M_516920();
@@ -387,8 +387,8 @@ public:
     int M_518850(int t);
     int M_5181C0(int t, int kind, int v);
     int M_519230(int t, int sel);
-    int M_518950(TSedTrig* c);      // 0x518950 condition controls -> condition
-    int M_518C20(TSedTrig* e);      // 0x518C20 effect controls -> effect
+    int ReadCondition_518950(TSedTrig* c);      // 0x518950 condition controls -> condition
+    int ReadEffect_518C20(TSedTrig* e);      // 0x518C20 effect controls -> effect
     void M_519380();
     int M_5194A0();
     int M_5195E0();
@@ -404,13 +404,13 @@ public:
     int Mode_5199A0(int id);
     int DumpTriggers_51A120();     // 0x51A120 write trigger_info.txt       // 0x5199A0 record-filter mode of a master type
     void Setup_50E2C0();                                             // 0x50E2C0 build controls
-    int M_513970(C_vt621F6C* parent, void* out);                    // check button
-    int M_513A00(C_vt621F6C* parent, void* out);                    // toggle button
+    int MakeCheckButton_513970(C_vt621F6C* parent, void* out);                    // check button
+    int MakeToggleButton_513A00(C_vt621F6C* parent, void* out);                    // toggle button
     int M_515780(TSedRec* recs, int n, T41F840Player* p, int mode); // 0x515780
     int M_516220(int player);
     int M_5162E0(int sel);
     void M_516540(int sel);
-    int M_516600(int t);        // 0x516600 show trigger t
+    int ShowTrigger_516600(int t);        // 0x516600 show trigger t
     void M_5168A0();
     C_scr_sed* D_5061F0(int flags);   // 0x5061F0 scalar deleting dtor
 };

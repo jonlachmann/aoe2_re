@@ -10,9 +10,9 @@
 
 // 16-byte rule set (+0x20 array): +0 enabled, +0xA rule count, +0xC rules.
 struct C_cluster_40E1C0_Set {
-    int field_0;                  // +0x0 (0x40E6E0 tests it)
-    int field_4;                  // +0x4
-    short field_8;                // +0x8
+    int used_0;                  // +0x0 (0x40E6E0 tests it)
+    int index_4;                  // +0x4
+    short capacity_8;                // +0x8
     short count_0a;               // +0xA
     C_cluster_40F0C0_RuleNodes* rules_0c; // +0xC, 0x190-byte rules
 };
@@ -32,10 +32,10 @@ public:
     short nops_0e;                // +0x0E operator count
     C_cluster_40F0C0_Op* ops_10;  // +0x10
     char pad_14[0x1C - 0x14];
-    short count_1C;               // +0x1C
+    short nsets_1C;               // +0x1C
     char pad_1E[0x20 - 0x1E];
-    C_cluster_40E1C0_Set* arr_20; // +0x20, stride 16 bytes
-    int (*arr_24)[2];             // +0x24, stride 8 bytes
+    C_cluster_40E1C0_Set* sets_20; // +0x20, stride 16 bytes
+    int (*idtabs_24)[2];             // +0x24, stride 8 bytes
     C_cluster_40F0C0_RuleNodes* cur_28; // +0x28 rule being fired
     C_cluster_40E1C0_Set* cur_2c; // +0x2C set being run
     int* cur_30;                  // +0x30
@@ -43,12 +43,12 @@ public:
     int AddId_40E1C0(int i);      // 0x40E1C0
     int AddSet_40E2E0(short n);
     int Reset_40E400(int i);      // 0x40E400   // 0x40E2E0 claim a free rule set
-    int M_40E530(int i, C_cluster_40E1C0_Result* out);
-    int M_40E6E0(int i);
+    int RunSet_40E530(int i, C_cluster_40E1C0_Result* out);
+    int IsSetUsed_40E6E0(int i);
     int Disable_40E620(int idx);  // 0x40E620
     int Enable_40E680(int idx);   // 0x40E680
     int M_40E2A0();
-    char* M_40E270(int index);
+    char* Item_40E270(int index);
 };
 
 // 0x40E600 view (body in app/C_cluster_40E1C0.cpp; also called from sim/C_global_7409EC.cpp).

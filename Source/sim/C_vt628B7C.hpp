@@ -66,7 +66,7 @@ public:
     T628B7C_PAD4(v0) T628B7C_PAD4(v1) T628B7C_PAD4(v2) T628B7C_PAD4(v3)
     T628B7C_PAD4(v4)
     virtual void v50(); virtual void v54(); virtual void v58();
-    virtual void Vat_5C(int v);   // +0x5C set state
+    virtual void SetState_5C(int v);   // +0x5C set state
 
     int pad_04;
     T628B7CUnit* unit_08;         // +0x08

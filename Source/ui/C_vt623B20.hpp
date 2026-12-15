@@ -24,21 +24,21 @@ struct S4CB2A0Rec {
 class C_vt623B20 : public C_cluster_4BF6B0 {
 public:
     char pad_38[0x1104];         // +0x38..+0x113C, 99 entries of S4CB4A0Rec
-    int count_113c;              // +0x113C entry count
-    S4CB2A0Rec records_1140[99]; // +0x1140..+0x1770
-    int count_1770;              // +0x1770 scoring entry count
+    int terrain_count_113c;              // +0x113C entry count
+    S4CB2A0Rec avoid_1140[99]; // +0x1140..+0x1770
+    int avoid_count_1770;              // +0x1770 scoring entry count
     int field_1774;              // +0x1774 (after the copied payload)
     char pad_1778[4];            // +0x1778
 
     C_vt623B20* Init_4CAE20(int a1, int a2, void* src);
     char Build_4CAE60();
-    void M_4CB2A0();
-    void M_4CB3C0(GridNode4BF6B0* head, int a2);
-    char M_4CB4A0(S4CB4A0Rec rec);
+    void GradeGrid_4CB2A0();
+    void LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2);
+    char PlaceTerrain_4CB4A0(S4CB4A0Rec rec);
     unsigned char Check_4CB0E0_alias(int x, int y, S4CB4A0Rec rec);  // 0x4CB0E0, args as the by-value record
     float Scale4_4CB3A0_alias(int a1, int a2, int a3, int a4);  // 0x4CB3A0 called with ecx = this
-    void M_4CAF60();
-    char M_4C9A70(unsigned char a1);
+    void MarkBeach_4CAF60();
+    char IsWater_4C9A70(unsigned char a1);
     unsigned char Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5,
         int radius, int terr2, int a8, int a9, int lo, int hi, int noObj);
 };

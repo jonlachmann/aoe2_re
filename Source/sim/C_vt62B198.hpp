@@ -71,7 +71,7 @@ class SObjB98 {
 public:
     char pad0[8];
     SObjType98* type_8;     // +0x08
-    int M_537330(void* player, int idx, int z);
+    int CanUse_537330(void* player, int idx, int z);
 };
 class SObjList98 { public: SObjB98* Find_5EA420(int id); };
 
@@ -86,6 +86,7 @@ public:
 // ctors 0x5979C0/0x597A40/0x597AB0/0x597B30 run the type-50 ctors first);
 // derived = type 80 (C_vt62B0A8). Formerly also the view S7CE0
 // (copy 0x597BB0 / load 0x597CE0, bodies in sim/S7CE0.cpp).
+// engine: TRIBE_Master_Combat_Object (type 70)
 class C_vt62B198 : public C_vt620E50 {
 public:
     struct Ent6 { short type; short val; char on; char pad; };
@@ -119,13 +120,13 @@ public:
     int Load_5981A0(int fd, void** tbl, int a3, int a4);
     void Init_598350();
     void Copy_5983B0(C_vt62B198* src);
-    void Vt_5984D0(float v, int id);
+    void Set_5984D0(float v, int id);
     void Save_5988C0(int fd);
     C_vt62B198* Clone_598AA0();
-    void* Vt_598A20(int a1, int a2, int a3, int a4);
-    void Vt_5985E0(float v, int id);
-    void Vt_598700(float v, int id);
-    void Vt_598850(int a1);
+    void* Make_598A20(int a1, int a2, int a3, int a4);
+    void Add_5985E0(float v, int id);
+    void Mul_598700(float v, int id);
+    void Write_598850(int a1);
     char Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, SObj98* skip, char mode);
     C_vt62B198* D_597A20(int flags);   // 0x597A20 scalar deleting dtor

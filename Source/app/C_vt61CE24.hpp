@@ -254,20 +254,20 @@ public:
 // Types used by SetLocation_48CF00 (0x48CF00).
 struct T48CF00Tile {
     char pad_00[5];
-    unsigned char field_05;       // +0x05 terrain id
+    unsigned char terrain_05;       // +0x05 terrain id
 };
 
 struct T48CF00Unit {
     char pad_00[0x34];
-    float field_34;               // +0x34 radius x
-    float field_38;               // +0x38 radius y
+    float radiusX_34;               // +0x34 radius x
+    float radiusY_38;               // +0x38 radius y
     char pad_3c[0x6e - 0x3c];
-    short field_6e;               // +0x6e terrain sound table index
+    short terrainSounds_6E;               // +0x6e terrain sound table index
     char pad_70[0xd6 - 0x70];
-    short field_d6;               // +0xd6 trail graphic id
-    unsigned char field_d8;       // +0xd8 trail mode
+    short trailGraphic_D6;               // +0xd6 trail graphic id
+    unsigned char trailMode_D8;       // +0xd8 trail mode
     char pad_d9[0xdc - 0xd9];
-    float field_dc;               // +0xdc trail spacing
+    float trailSpacing_DC;               // +0xdc trail spacing
 };
 
 struct T48CF00Graphic {
@@ -284,7 +284,7 @@ struct T48CF00Sound {
 
 struct T48CF00Map {
     char pad_00[8];
-    int field_08;                 // +0x08 width
+    int width_08;                 // +0x08 width
 };
 
 class T48CF00Effects {
@@ -346,6 +346,7 @@ struct T48F860Sub {               // [this+0x10]
     float scale_64;               // +0x64
 };
 
+// engine: type-40 action object (RGE_Action_Object: master-object factories, type byte 0x28)
 class C_vt61CE24 : public C_vt627094 {
 public:
     // Vtable 0x61CE24 (204 slots). Slots 0..185 are inherited from C_vt627094
@@ -353,8 +354,8 @@ public:
     // a matched body are redeclared here. Slots 186..203 are added below the
     // static object (0x61DA40 adds slot 186, the rest come from the 0x621A28 /
     // 0x61CE24 levels, which are folded into this class). Overrides whose body
-    // is called directly (D_407D30, M_407E30, SetZ_48D400, SetGraphic_48CAE0,
-    // M_48CB20, Less_52AE20) are non-virtual below; the slot keeps the base name.
+    // is called directly (D_407D30, Destroy_407E30, SetZ_48D400, SetGraphic_48CAE0,
+    // Corpse_48CB20, Less_52AE20) are non-virtual below; the slot keeps the base name.
     virtual void M_407E50(int a1, int a2, int a3, int a4, int a5); // +0x004 0x407E50
     virtual unsigned char Update_4088C0();                       // +0x024 0x4088C0
     virtual void M_407FB0();                                     // +0x02C 0x407FB0
@@ -472,7 +473,7 @@ public:
     virtual int UseC8_4921D0();                                  // +0x2D0 0x4921D0
     virtual int M_4921F0();                                      // +0x2D4 0x4921F0
     virtual int M_407C60(int unused);                            // +0x2E4 0x407C60
-    virtual void slot_186();                                     // +0x2E8 0x41A210
+    virtual void Init_2E8();                                     // +0x2E8 0x41A210
     virtual void Set_48CBB0();                                   // +0x2EC 0x48CBB0
     virtual bool Turn_48CC70(C_vt61CE24* t, float x, float y); // +0x2F0 0x48CC70
     virtual void SyncFacing_48CE80();                            // +0x2F4 0x48CE80
@@ -482,33 +483,33 @@ public:
     virtual int SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8); // +0x304 0x48EAE0
     virtual void Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6); // +0x308 0x408370
     virtual void Attach_408770(short id);                        // +0x30C 0x408770
-    virtual void M_4087D0(int a1);                                // +0x310 0x4087D0
+    virtual void AttachById_4087D0(int a1);                                // +0x310 0x4087D0
     virtual void M_408830(int a1);                               // +0x314 0x408830
-    virtual void M_408850(void* a1);                             // +0x318 0x408850
+    virtual void SetAction_408850(void* a1);                             // +0x318 0x408850
     virtual void M_408880(int a1);                               // +0x31C 0x408880
-    virtual void* M_408AB0(void* a1, float a2, float a3, float a4, int a5); // +0x320 0x408AB0
-    virtual void M_408C40(int kind, C_vt61CE24* target, float x, float y, float z); // +0x324 0x408C40
-    virtual int M_407E80(int a1, int a2, int a3, int a4, int a5); // +0x328 0x407E80
+    virtual void* MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5); // +0x320 0x408AB0
+    virtual void NotifyAI_408C40(int kind, C_vt61CE24* target, float x, float y, float z); // +0x324 0x408C40
+    virtual int Init_407E80(int a1, int a2, int a3, int a4, int a5); // +0x328 0x407E80
     virtual void* Make_407F50();                              // +0x32C 0x407F50
 
     C_vt61CE24* D_407D30(int flags);   // 0x407D30 scalar deleting dtor (slot 0, dispatch Del)
-    void M_407E30();               // 0x407E30 slot +0x08 body (dispatch Destroy_526CA0)
+    void Destroy_407E30();               // 0x407E30 slot +0x08 body (dispatch Destroy_526CA0)
     float SetZ_48D400(float z);    // 0x48D400 slot +0x3C body (dispatch SetZ_52A340)
     void SetGraphic_48CAE0(void* p);  // 0x48CAE0 slot +0x40 body (dispatch SetGraphic_52A380)
-    void* M_48CB20();              // 0x48CB20 slot +0xC4 body (dispatch Corpse_529AB0)
+    void* Corpse_48CB20();              // 0x48CB20 slot +0xC4 body (dispatch Corpse_529AB0)
     bool Less_52AE20();            // 0x52AE20 slot +0xDC body (dispatch CanAttach_DC)
 
     // +0x04..+0xA3: C_vt627094 (static object) fields; the unit spellings
     // (field_0C, field_1C, field_3C, field_4C, byte_35, state_48, byte_4e,
     // field_6C, field_28i, field_44i) are union aliases there.
     float field_A4;               // +0xA4
-    float field_A8;               // +0xA8, trail distance carry
+    float trailRemainder_A8;               // +0xA8, trail distance carry
     int field_AC;                 // +0xAC (saved by 0x48C860)
     int field_B0;                 // +0xB0
     int field_B4;                 // +0xB4
-    float field_B8;               // +0xB8
-    float field_BC;               // +0xBC last turn time (0x48CC70)
-    char field_C0;                // +0xC0, terrain sounds enabled
+    float angle_B8;               // +0xB8
+    float turnTime_BC;               // +0xBC last turn time (0x48CC70)
+    char onGround_C0;                // +0xC0, terrain sounds enabled
     char pad_C1[0xC4 - 0xC1];
     int field_C4;                 // +0xC4 (saved by 0x48C860)
     int field_C8;                 // +0xC8
@@ -517,26 +518,26 @@ public:
     unsigned char byte_D4;        // +0xD4 (set by 0x48E330)
     char byte_D5;                 // +0xD5
     char pad_D6[0xD8 - 0xD6];
-    int* records;                 // +0xD8, 12-byte stride
-    int count;                    // +0xDC
-    int field_E0;                 // +0xE0 (cleared by 0x48E4C0)
-    S407CB0Vec3 vec_E4;           // +0xE4
-    S407CB0Vec3 vec_F0;           // +0xF0
-    Vector3 vec_FC;               // +0xFC
-    void* field_108;              // +0x108, generic subobject pointer
-    void* field_10C;              // +0x10C, pending path (0x48EAE0)
-    void* field_110;              // +0x110, generic subobject pointer
-    int field_114;                // +0x114
+    int* waypoints_D8;                 // +0xD8, 12-byte stride
+    int waypointCount_DC;                    // +0xDC
+    int waypointCapacity_E0;                 // +0xE0 (cleared by 0x48E4C0)
+    S407CB0Vec3 position_E4;           // +0xE4
+    S407CB0Vec3 forward_F0;           // +0xF0
+    Vector3 side_FC;               // +0xFC
+    void* path_108;              // +0x108, generic subobject pointer
+    void* pendingPath_10C;              // +0x10C, pending path (0x48EAE0)
+    void* mover_110;              // +0x110, generic subobject pointer
+    int moveTime_114;                // +0x114
     int field_118;                // +0x118 (version >= 10.05, 0x48C430)
     char field_11C[12];           // +0x11C
     int field_128;                // +0x128 (version >= 10.06)
     char byte_12c;                // +0x12C
     char pad_12d[0x130 - 0x12d];
     union {
-        T4058C0Target* field_130; // +0x130 action list
+        T4058C0Target* actions_130; // +0x130 action list
         class Acts531120* acts_130; //     (C_vt627428 bodies' typed view)
     };
-    char byte_134;                // +0x134
+    char orders_134;                // +0x134
 
     void Hook_526CA0();           // unresolved callee at 0x526CA0
     void Hook_529AF0();           // unresolved callee at 0x529AF0
@@ -548,7 +549,7 @@ public:
 
     void Base_52A460(int a1);     // 0x52A460 (C_vt627094)
     void M_48E8F0(int a1);        // 0x48E8F0
-    int Grow_48E4F0(int n);       // 0x48E4F0 grow the +0xD8 record array
+    int GrowWaypoints_48E4F0(int n);       // 0x48E4F0 grow the +0xD8 record array
     int Load_48C430(int fd, int a2);  // 0x48C430 base load
     void Save_48C860(void* fd);   // 0x48C860 base save
     void Base_41A3B0(void* fd);   // 0x41A3B0 C_vt61DA40 save
@@ -573,8 +574,8 @@ public:
 
     int Value()
     {
-        if (!field_24)
+        if (!objects_24)
             return 0;
-        return ((S52AE20A*)field_24)->field_4;
+        return ((S52AE20A*)objects_24)->field_4;
     }
 };

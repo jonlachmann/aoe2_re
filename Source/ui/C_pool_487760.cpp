@@ -74,7 +74,7 @@ void* C_pool_487760::Alloc_487760()
 // +0x14 using the count at +0xc.
 
 MATCH_FUNC(0x487860)
-void C_pool_487760::M_487860(int v)
+void C_pool_487760::Free_487860(int v)
 {
     (*(int **)&free_list)[free_count] = v;
     free_count++;

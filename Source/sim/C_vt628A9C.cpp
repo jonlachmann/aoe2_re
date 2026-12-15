@@ -100,7 +100,7 @@ C_vt628A9C_546350::~C_vt628A9C_546350()
 {
     if (unit_08->Get_52BDA0()) {
         C_vt61CE24* u = (C_vt61CE24*)unit_08;
-        u->M_407BF0(u->field_04, u->field_04, 0x1fa, 0x277, 0, 0);
+        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 #endif
@@ -124,14 +124,14 @@ void C_vt628A9C::SetState_5463D0(unsigned char s)
         if (target_10 && target_10->master_08->id_10 == 0x68) {
             T5463D0Move* a = new T5463D0Move(unit_08, target_10, 0, Get_5477D0());
             if (!a) {
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
                 return;
             }
             a->SetByte_409E10(1);
-            actions_34->M_405F00(a);
+            actions_34->Prepend_405F00(a);
             return;
         }
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
     }
 }
 #endif
@@ -233,14 +233,14 @@ char C_vt628A9C::Update_5464C0()
     switch (state_0c) {
     case 4:
         if (!target_10 || target_10->master_08->id_10 != 0x68) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             break;
         }
         if (timer_2c < 0.0) {
             timer_2c += ((T5464C0Obj*)unit_08)->owner_0c->world_8c->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
-                SetCode_5C(4);
+                SetState_5C(4);
             }
         } else {
             switch (actions_34->Status_10()) {
@@ -250,11 +250,11 @@ char C_vt628A9C::Update_5464C0()
                 break;
             case 5:
                 SetTarget_54(0);
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
                 break;
             case 1:
             case 2:
-                SetCode_5C(6);
+                SetState_5C(6);
                 break;
             }
         }
@@ -277,7 +277,7 @@ char C_vt628A9C::Update_5464C0()
         return 1;
     case 13:
         ((T5464C0Obj*)unit_08)->Sound_170(((T5464C0Obj*)unit_08)->id_04, ((T5464C0Obj*)unit_08)->id_04, 0x1f9, 0x267, 0, 0);
-        SetCode_5C(2);
+        SetState_5C(2);
         return 3;
     }
     return 0;
@@ -288,22 +288,22 @@ char C_vt628A9C::Update_5464C0()
 // otherwise code 0xD and 0.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x546720)
-int C_vt628A9C::M_546720(TActUnit* t, float x, float y, float z)
+int C_vt628A9C::Work_546720(TActUnit* t, float x, float y, float z)
 {
     if (t && t->master_08->id_10 == 0x68) {
         if (t == target_10)
             return 1;
         SetTarget_54(t);
-        SetCode_5C(4);
+        SetState_5C(4);
         return 1;
     }
-    SetCode_5C(0xd);
+    SetState_5C(0xd);
     return 0;
 }
 
 MATCH_FUNC(0x547370)
-void C_vt628A9C::M_547370(int unused)
+void C_vt628A9C::Activate_547370(int unused)
 {
     (void)unused;
-    SetCode_5C(4);
+    SetState_5C(4);
 }

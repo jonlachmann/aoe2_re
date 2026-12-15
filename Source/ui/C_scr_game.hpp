@@ -361,34 +361,34 @@ public:
     void ShowGroup_4DA590(int v);
     void Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg);
     void M_4E4080();
-    void M_4E0110();
-    void M_4E40D0();
+    void FillScores_4E0110();
+    void CenterOnSelected_4E40D0();
     void SetPlayer_4DF230(int unused, int id);
-    void M_4DF1A0(int a, int b);
+    void SetMode_4DF1A0(int a, int b);
     void M_4E8560();
     void M_4DF990();
-    void M_4E8020();
+    void FreeButtons_4E8020();
     void Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
                     unsigned char d, unsigned char e, unsigned char f);
-    void M_4DF6B0();
-    void M_4E00D0();
-    void M_4E1850(int res);
+    void TrackSelected_4DF6B0();
+    void ResetTooltip_4E00D0();
+    void RefreshResource_4E1850(int res);
     void M_4E8180();
     void M_4E4CE0();
-    int M_4E85F0();
-    void M_4E2C00();
-    void M_4DF830();
+    int HelpActive_4E85F0();
+    void MenuKey_4E2C00();
+    void CacheAge_4DF830();
     void ResetButtons_4DF9A0();
     void ShowButtons_4DFA20();
-    void M_4E7840();
-    void M_4E7930();
-    SGUnit_4E7A80* M_4E7A80(int id);
-    void M_4E7B90(int v, int which);
-    char M_4E7C10(int v, int which);
-    void M_4E7C60(int mode);
-    SGUnit_4E7A80* M_4E7CA0(int id);
+    void NextIdleVillager_4E7840();
+    void NextIdleMilitary_4E7930();
+    SGUnit_4E7A80* FindIdleVillager_4E7A80(int id);
+    void HistoryAdd_4E7B90(int v, int which);
+    char HistoryHas_4E7C10(int v, int which);
+    void HistoryReset_4E7C60(int mode);
+    SGUnit_4E7A80* FindIdleMilitary_4E7CA0(int id);
     void M_4E7E40(int cmd);
-    void M_4E1800();
+    void RedrawMapOverlay_4E1800();
     void M_4E03B0();
     void M_4E1060();
     void M_4E0A40();
@@ -419,7 +419,7 @@ public:
     void M_4A5E50(int str, const char* name, int a, int b);
     int M_4A6360(SGPnl* who, int code, int a, int b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
-    void M_4E3850();
+    void TogglePause_4E3850();
     void TerrainMusic_4E1E10();
     void UpdateTip_4E1FD0();
     void GetHelpInfo_4E2370(int x, int y);
@@ -431,18 +431,18 @@ public:
                         int a8, int color, char* text, char* text2, int a12);
     void M_4E45B0();
     void Flash_4E6480();
-    void M_4E6430();
+    void ToggleButton_4E6430();
     int Update_4DB730();
     void Draw_4E1AC0();
     void SetActive_514410(int a);
-    void M_4E3020();
+    void ToggleExplored_4E3020();
     void M_4E6070(int mode);
     void M_4E7EC0();
     void M_4E7F70();
     void TechTree_4E80B0();
     void M_4E6520();
     void M_4E65D0();
-    void M_4E84C0(char on);
+    void SetPanelMode_4E84C0(char on);
     int M_4E8510();
     void M_4A6240();
     void SetMode_4E3F50(char mode);
@@ -453,7 +453,7 @@ public:
     void M_4E3CD0();
     int M_4E4510();
     void M_4E4570();
-    void M_4E4140();
+    void ToggleAllVisible_4E4140();
     void Layout_4E45C0(int show, int width, int height);
     void M_4E29E0();
     void M_4E2A50(int id);
@@ -464,7 +464,7 @@ public:
     void M_4E2F90();
     void M_4E3070();
     void M_4E30C0();
-    void M_4E3140(int faster);
+    void StepSpeed_4E3140(int faster);
     void M_4E32D0();
     void M_4E3310(int id);
     void M_4E3360();
@@ -496,16 +496,16 @@ public:
     void M_4E5F60(int a);
     void M_4E6280();
     void M_4E6340();
-    void M_4DF960(int a, char* text, int c, int d);
+    void SetStatusText_4DF960(int a, char* text, int c, int d);
     char* M_4DFA70(char* out, void* rec, int type, int id);
-    short M_4DFC90(unsigned char id);
+    short SlotIndex_4DFC90(unsigned char id);
     void M_4E68A0();
     void M_4E6680();
     void M_4E6A90();
     void M_4E6BA0();
     void M_4E6C30();
-    void M_4E6C10();
-    short M_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    void ResetButtons_4E6C10();
+    short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
     void M_4E8570();
 
     char pad_00[0x14];
@@ -515,7 +515,7 @@ public:
     SGWin* win_20;                // +0x20 render area (hwnd at +4)
     char pad_24[0x38 - 0x24];
     int redraw_38;                // +0x38
-    int f3c;                      // +0x3C focused child panel
+    int curr_child_3c;                      // +0x3C focused child panel
     SGDrawPnl* parent_40;         // +0x40
     char pad_44[0x58 - 0x44];
     SGDrawNode* children_58;      // +0x58
@@ -523,11 +523,11 @@ public:
     int active_6c;                // +0x6C
     int visible_70;               // +0x70
     char pad_74[0x78 - 0x74];
-    int f78;                      // +0x78
+    int have_focus_78;                      // +0x78
     char pad_7c[0x84 - 0x7c];
     int drawing_84;               // +0x84
     char pad_88[0x470 - 0x88];
-    unsigned char f470;           // +0x470 modal (0x4E2C00)
+    unsigned char modal_470;           // +0x470 modal (0x4E2C00)
     char pad_471[0x82c - 0x471];
     int mode_82c;                 // +0x82C map mode (0x4E34C0)
     int arr_830[250];             // +0x830 reset table (1000 bytes)
@@ -540,10 +540,10 @@ public:
     T51E7F0Entry* shape_1014;     // +0x1014
     T51E7F0Entry* shape_1018;     // +0x1018
     int f101c;                    // +0x101C
-    int f1020;                    // +0x1020 research button shape (0x4E6C30)
-    int f1024;                    // +0x1024 train button shape
+    int research_shape_1020;                    // +0x1020 research button shape (0x4E6C30)
+    int train_shape_1024;                    // +0x1024 train button shape
     int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
-    int f1040;                    // +0x1040 button background shape
+    int btn_bg_shape_1040;                    // +0x1040 button background shape
     int f1044;                    // +0x1044 (0x4E6480 button value)
     char pad_1048[0x104c - 0x1048];
     int f104c;                    // +0x104C (0x4E4CE0 button shape)
@@ -663,8 +663,8 @@ public:
     int chat_pos_17e0;            // +0x17E0 first shown chat line
     unsigned char chat_jump_17e4; // +0x17E4
     char pad_17e5[0x17ec - 0x17e5];
-    int f17ec;                    // +0x17EC last idle villager id (0x4E7A80)
-    int f17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
+    int last_idle_vill_17ec;                    // +0x17EC last idle villager id (0x4E7A80)
+    int last_idle_mil_17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
     char pad_17f4[0x5];
     unsigned char field_17f9;   // +0x17F9
     unsigned char field_17fa;   // +0x17FA

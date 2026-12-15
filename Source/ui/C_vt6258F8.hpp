@@ -10,7 +10,7 @@ class C_pnl_lst;                  // ui/C_pnl_lst.hpp
 // Load-percentage bar (tpnl_per, vtable 0x62BD70, ctor 0x5AC0F0).
 class T6258Per : public C_vt621F6C {
 public:
-    void M_5AC1C0(int percent);   // 0x5AC1C0 set_percentage (clamped 0..100)
+    void SetPercent_5AC1C0(int percent);   // 0x5AC1C0 set_percentage (clamped 0..100)
 };
 
 // Drop-down list panel (vtable 0x622744, ctor 0x4B1230, created by panel_ez
@@ -18,8 +18,8 @@ public:
 // ui/C_pnl_lst.cpp and use the fields and method signatures declared here.
 class C_vt622744 : public C_vt621F6C {
 public:
-    C_vt622744* M_4B1230();                 // ctor body
-    int M_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+    C_vt622744* Ctor_4B1230();                 // ctor body
+    int Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                  unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                  short a15, int a16, int a17, int a18, int a19, int a20,
                  int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
@@ -28,67 +28,67 @@ public:
     int MouseMove_4B1870(int x, int y, int ctrl, int shift);
     int Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift);  // slot +0x58
     int Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2);       // slot +0xC4
-    void M_4B1A20(int a1, int a2, int a3, int a4);
+    void Resize_4B1A20(int a1, int a2, int a3, int a4);
     void M_4B1AE0(int v);
-    void M_4B1AB0(int color, int b);   // 0x4B1AB0 set text colours
+    void SetTextColors_4B1AB0(int color, int b);   // 0x4B1AB0 set text colours
     void M_4B1B10(int v);
     void M_4B1B40(int v);
     void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
-    void M_4B1B80(int mode, int a2, int a3, int a4,
+    void SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
                   int a5, int a6, int a7);
-    void M_4B1E60(int v);
+    void SetDropState_4B1E60(int v);
     int M_4B2710();
     void M_4B2730(int v);         // 0x4B2730 -> 0x4B2810
     void M_4B2740(int a1);
-    void M_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);   // slot +0xD4 override
-    void M_4B2810(int v);         // select by value
+    void SetTabLinks_4B27C0(C_vt621F6C* prev, C_vt621F6C* next);   // slot +0xD4 override
+    void SelectByValue_4B2810(int v);         // select by value
     int M_4B28B0(int v);
-    int M_4B2910(char* text, int value);
-    int M_4B2940(int text, int value);
+    int AddText_4B2910(char* text, int value);
+    int AddString_4B2940(int text, int value);
     int M_4B2970(int a, int b, int c);
     int M_4B29A0(int a, int b, int c);
     int M_4B2A10(int v);
     int M_4B2A30(int a1);         // 0x4B2A30 list 0x4BD430
     int M_4B2A70(int a1);
-    char* M_4B2A50();             // selected text
+    char* GetSelectedText_4B2A50();             // selected text
     int M_4B2A90();
-    void M_4B2AD0();              // clear
-    void M_4B2860(char* text);    // select by text
+    void Clear_4B2AD0();              // clear
+    void SelectByText_4B2860(char* text);    // select by text
     int M_4B26F0();
     void M_4B27F0(int v);
-    void M_4B2AF0(int v);
-    void M_4B1710();
+    void SetHighlight_4B2AF0(int v);
+    void Redraw_4B1710();
     int M_4B27A0();
     int M_4B29D0(int a);
     int M_4B29F0();
     int M_4B2AB0(int a);
 
-    void* field_f8;               // +0xF8 text panel node
-    void* field_fc;               // +0xFC drop button table owner
-    void* field_100;              // +0x100 row-owner pointer (list)
-    void* field_104;              // +0x104 shape owner (scroll bar)
-    int field_108;                // +0x108 drop state (1 closed, 2 open)
-    short field_10c;              // +0x10C
+    void* text_f8;               // +0xF8 text panel node
+    void* button_fc;               // +0xFC drop button table owner
+    void* list_100;              // +0x100 row-owner pointer (list)
+    void* scrollbar_104;              // +0x104 shape owner (scroll bar)
+    int drop_state_108;                // +0x108 drop state (1 closed, 2 open)
+    short row_base_10c;              // +0x10C
     char pad_10e[0x110 - 0x10e];
-    int field_110;                // +0x110 text width
-    int field_114;                // +0x114 text height
-    int field_118;                // +0x118 button width
-    int field_11c;                // +0x11C button height
-    int field_120;                // +0x120 list width
-    int field_124;                // +0x124 list height
-    int field_128;                // +0x128 scroll bar width
+    int text_w_110;                // +0x110 text width
+    int text_h_114;                // +0x114 text height
+    int btn_w_118;                // +0x118 button width
+    int btn_h_11c;                // +0x11C button height
+    int list_w_120;                // +0x120 list width
+    int list_h_124;                // +0x124 list height
+    int scroll_w_128;                // +0x128 scroll bar width
     int field_12c;                // +0x12C
     int field_130;                // +0x130
-    unsigned char field_134;      // +0x134 opened upwards
+    unsigned char opens_up_134;      // +0x134 opened upwards
     char pad_135[0x138 - 0x135];
-    int field_138;                // +0x138 row height
+    int row_h_138;                // +0x138 row height
     unsigned char field_13c;      // +0x13C (stored as a dword by 0x4B1390)
     char pad_13d[0x140 - 0x13d];
     int field_140;                // +0x140
     int field_144;                // +0x144
-    void* field_148;              // +0x148
-    int field_14c;                // +0x14C colour scheme
-    unsigned char field_150[6];   // +0x150 scheme colours
+    void* highlight_148;              // +0x148
+    int scheme_14c;                // +0x14C colour scheme
+    unsigned char scheme_colors_150[6];   // +0x150 scheme colours
     char pad_156[0x158 - 0x156];
     int field_158;                // +0x158
     int field_15c;                // +0x15C
@@ -104,60 +104,60 @@ public:
 // the controls by 0x4FF020. Each value byte is followed by its "present" flag.
 class S434530;
 struct T4FF020Settings {
-    unsigned char Flag(int i) { if (i > 15) return 0; return flags_00[i]; }
-    int IsSet(int i) { return i <= 15 && flags_00[i] == 1; }
-    unsigned char flags_00[15];   // +0x00 per-entry availability (1 = offer)
-    unsigned char field_0f;       // +0x0F apply the availability lists
-    unsigned char field_10;       // +0x10
-    unsigned char field_11;       // +0x11
+    unsigned char Flag(int i) { if (i > 15) return 0; return civs_00[i]; }
+    int IsSet(int i) { return i <= 15 && civs_00[i] == 1; }
+    unsigned char civs_00[15];   // +0x00 per-entry availability (1 = offer)
+    unsigned char civs_set_0f;       // +0x0F apply the availability lists
+    unsigned char game_type_10;       // +0x10
+    unsigned char game_type_set_11;       // +0x11
     char name_12[0x116 - 0x12];   // +0x12
-    unsigned char flags_116[16];  // +0x116
-    unsigned char field_126;      // +0x126
-    unsigned char field_127;
-    unsigned char field_128;
-    unsigned char field_129;
-    unsigned char field_12a;
-    unsigned char field_12b;
-    unsigned char field_12c;
+    unsigned char map_types_116[16];  // +0x116
+    unsigned char map_types_set_126;      // +0x126
+    unsigned char map_size_127;
+    unsigned char map_size_set_128;
+    unsigned char difficulty_129;
+    unsigned char difficulty_set_12a;
+    unsigned char resources_12b;
+    unsigned char resources_set_12c;
     char pad_12d[0x130 - 0x12d];
-    int field_130;                // +0x130
-    unsigned char field_134;
-    unsigned char field_135;
-    unsigned char field_136;
-    unsigned char field_137;
-    unsigned char field_138;
-    unsigned char field_139;
-    unsigned char field_13a;
+    int population_130;                // +0x130
+    unsigned char population_set_134;
+    unsigned char game_speed_135;
+    unsigned char game_speed_set_136;
+    unsigned char start_age_137;
+    unsigned char start_age_set_138;
+    unsigned char victory_139;
+    unsigned char victory_set_13a;
     char pad_13b[0x13c - 0x13b];
-    int field_13c;                // +0x13C
-    unsigned char field_140;
-    unsigned char field_141;
-    unsigned char field_142;
-    unsigned char field_143;
-    unsigned char field_144;
-    unsigned char field_145;
-    unsigned char field_146;
-    unsigned char field_147;
-    unsigned char field_148;
-    unsigned char field_149;
-    unsigned char field_14a;
-    unsigned char field_14b;
-    unsigned char field_14c;
-    unsigned char field_14d;
-    unsigned char field_14e;
-    unsigned char field_14f;
-    unsigned char field_150;
-    unsigned char field_151;
-    unsigned char field_152;
-    unsigned char field_153;
-    unsigned char field_154;
+    int victory_value_13c;                // +0x13C
+    unsigned char victory_value_set_140;
+    unsigned char team_together_141;
+    unsigned char team_together_set_142;
+    unsigned char lock_teams_143;
+    unsigned char lock_teams_set_144;
+    unsigned char lock_speed_145;
+    unsigned char lock_speed_set_146;
+    unsigned char record_set_147;
+    unsigned char record_148;
+    unsigned char reveal_map_149;
+    unsigned char reveal_map_set_14a;
+    unsigned char all_techs_14b;
+    unsigned char all_techs_set_14c;
+    unsigned char cheats_14d;
+    unsigned char cheats_set_14e;
+    unsigned char my_civ_14f;
+    unsigned char my_civ_set_150;
+    unsigned char my_color_151;
+    unsigned char my_color_set_152;
+    unsigned char my_team_153;
+    unsigned char my_team_set_154;
     unsigned char field_155;
     unsigned char field_156;
     unsigned char field_157;
 };
 class S434530 {
 public:
-    int M_434530(T4FF020Settings* out);
+    int GetSettings_434530(T4FF020Settings* out);
 };
 // Game message passed to C_global_66451C::M_4332E0 (0x4FAB10, 0x4FB500).
 struct T6258Msg {
@@ -178,159 +178,159 @@ class C_vt6258F8 : public C_vt622060 {
 public:
     // panel_ez slots 78..86 (not named yet; 75..77 are declared in
     // ui/C_vt622060.hpp), then this class's 87..92.
-    virtual void slot_78(); virtual void slot_79(); virtual void slot_80();
+    virtual void MakeList_138(); virtual void slot_79(); virtual void slot_80();
     virtual void slot_81(); virtual void slot_82(); virtual void slot_83();
     virtual void slot_84(); virtual void slot_85(); virtual void slot_86();
-    virtual void slot87_4FAB10();             // +0x15C refresh
-    virtual void slot88_4FF020();             // +0x160
-    virtual void slot_89();                   // +0x164 (0x4F5AB0)
-    virtual int slot90_4F8000(int a);         // +0x168
-    virtual int slot91_4F8710();              // +0x16C launch (0x4F8000 returns its result)
-    virtual void slot92_4FE3B0(int a1);       // +0x170
+    virtual void RefreshPlayers_4FAB10();             // +0x15C refresh
+    virtual void ReadSettings_4FF020();             // +0x160
+    virtual void ResetFields_164();                   // +0x164 (0x4F5AB0)
+    virtual int LaunchCheck_4F8000(int a);         // +0x168
+    virtual int Launch_4F8710();              // +0x16C launch (0x4F8000 returns its result)
+    virtual void UpdateControls_4FE3B0(int a1);       // +0x170
 
     char pad_484[0x7e4 - 0x484];
-    int field_7e4;                // +0x7E4 music pending (0x4F6C50)
-    C_vt621F6C* field_7e8;        // +0x7E8 deferred notify: who
-    int field_7ec;                // +0x7EC deferred notify: code
-    int field_7f0;                // +0x7F0 deferred notify: id1
-    int field_7f4;                // +0x7F4 deferred notify: id2
+    int music_pending_7e4;                // +0x7E4 music pending (0x4F6C50)
+    C_vt621F6C* notify_who_7e8;        // +0x7E8 deferred notify: who
+    int notify_code_7ec;                // +0x7EC deferred notify: code
+    int notify_id1_7f0;                // +0x7F0 deferred notify: id1
+    int notify_id2_7f4;                // +0x7F4 deferred notify: id2
     char pad_7f8[0x810 - 0x7f8];
-    C_pnl_txt* field_810;         // +0x810 title
+    C_pnl_txt* title_810;         // +0x810 title
     char pad_814[0x840 - 0x814];
-    C_pnl_txt* field_840[8];      // +0x840 per-player name labels
+    C_pnl_txt* name_label_840[8];      // +0x840 per-player name labels
     char pad_860[0x880 - 0x860];
-    C_pnl_txt* field_880[8];      // +0x880 per-player civ labels
+    C_pnl_txt* civ_label_880[8];      // +0x880 per-player civ labels
     C_pnl_txt* field_8a0[8];      // +0x8A0
-    C_vt621F6C* field_8c0[8];     // +0x8C0
+    C_vt621F6C* cd_label_8c0[8];     // +0x8C0
     C_pnl_txt* field_8e0[8];      // +0x8E0
-    C_pnl_txt* field_900[8];      // +0x900 per-player number labels
-    C_pnl_txt* field_920[8];      // +0x920 per-player team labels
-    T6258Per* field_940[8];       // +0x940 per-player load percentage bars
-    C_pnl_btn* field_960[8];      // +0x960 per-player colour/slot buttons
-    C_pnl_btn* field_980[8];      // +0x980 per-player team buttons
-    C_vt622744* field_9a0[8];     // +0x9A0 per-player drop-downs
-    C_vt622744* field_9c0[8];     // +0x9C0 per-player civ drop-downs
+    C_pnl_txt* color_label_900[8];      // +0x900 per-player number labels
+    C_pnl_txt* team_label_920[8];      // +0x920 per-player team labels
+    T6258Per* percent_940[8];       // +0x940 per-player load percentage bars
+    C_pnl_btn* color_btn_960[8];      // +0x960 per-player colour/slot buttons
+    C_pnl_btn* team_btn_980[8];      // +0x980 per-player team buttons
+    C_vt622744* player_drop_9a0[8];     // +0x9A0 per-player drop-downs
+    C_vt622744* civ_drop_9c0[8];     // +0x9C0 per-player civ drop-downs
     C_vt622744* field_9e0[8];     // +0x9E0 per-player drop-downs (second column)
-    C_vt621F6C* field_a00;        // +0xA00 (tab ring member, has +0x6C active)
+    C_vt621F6C* chat_input_a00;        // +0xA00 (tab ring member, has +0x6C active)
     char pad_a04[0xa08 - 0xa04];
     C_pnl_lst* chat_a08;          // +0xA08 chat lines
     char pad_a0c[0xa10 - 0xa0c];
-    C_vt621F6C* field_a10;        // +0xA10
-    C_pnl_txt* field_a14;         // +0xA14
+    C_vt621F6C* settings_btn_a10;        // +0xA10
+    C_pnl_txt* info_text_a14;         // +0xA14
     char pad_a18[0xa1c - 0xa18];
-    C_pnl_txt* field_a1c[20];     // +0xA1C summary text lines (0x4FB500)
+    C_pnl_txt* summary_a1c[20];     // +0xA1C summary text lines (0x4FB500)
     char pad_a6c[0xabc - 0xa6c];
-    C_pnl_txt* field_abc;         // +0xABC
-    C_vt622744* field_ac0;        // +0xAC0
+    C_pnl_txt* other_players_lbl_abc;         // +0xABC
+    C_vt622744* other_players_ac0;        // +0xAC0
     char pad_ac4[0xac8 - 0xac4];
-    C_vt621F6C* field_ac8;        // +0xAC8 (tab ring member)
+    C_vt621F6C* start_btn_ac8;        // +0xAC8 (tab ring member)
     char pad_acc[0xad4 - 0xacc];
-    C_vt621F6C* field_ad4;        // +0xAD4 (tab ring member)
+    C_vt621F6C* cancel_btn_ad4;        // +0xAD4 (tab ring member)
     C_vt621F6C* field_ad8;        // +0xAD8 button (0x4F6C50: busy)
-    C_vt621F6C* field_adc;        // +0xADC (tab ring member)
-    C_vt621F6C* field_ae0;        // +0xAE0 button (0x4F6C50: leave)
+    C_vt621F6C* ready_btn_adc;        // +0xADC (tab ring member)
+    C_vt621F6C* close_btn_ae0;        // +0xAE0 button (0x4F6C50: leave)
     char pad_ae4[0xae8 - 0xae4];
-    C_pnl_txt* field_ae8;         // +0xAE8 label/drop-down pairs
-    C_vt622744* field_aec;
-    C_pnl_txt* field_af0;
-    C_vt622744* field_af4;
-    C_pnl_txt* field_af8;
-    C_vt622744* field_afc;
-    C_pnl_txt* field_b00;
-    C_vt622744* field_b04;
-    C_pnl_txt* field_b08;
-    C_vt622744* field_b0c;
-    C_pnl_txt* field_b10;
-    C_vt622744* field_b14;
-    C_pnl_txt* field_b18;
-    C_vt622744* field_b1c;
-    C_pnl_txt* field_b20;
-    C_vt622744* field_b24;
-    C_pnl_txt* field_b28;
-    C_vt622744* field_b2c;
-    C_pnl_txt* field_b30;
-    C_vt622744* field_b34;
+    C_pnl_txt* game_type_lbl_ae8;         // +0xAE8 label/drop-down pairs
+    C_vt622744* game_type_aec;
+    C_pnl_txt* map_type_lbl_af0;
+    C_vt622744* map_type_af4;
+    C_pnl_txt* map_size_lbl_af8;
+    C_vt622744* map_size_afc;
+    C_pnl_txt* difficulty_lbl_b00;
+    C_vt622744* difficulty_b04;
+    C_pnl_txt* resources_lbl_b08;
+    C_vt622744* resources_b0c;
+    C_pnl_txt* start_age_lbl_b10;
+    C_vt622744* start_age_b14;
+    C_pnl_txt* population_lbl_b18;
+    C_vt622744* population_b1c;
+    C_pnl_txt* victory_lbl_b20;
+    C_vt622744* victory_b24;
+    C_pnl_txt* score_lbl_b28;
+    C_vt622744* score_b2c;
+    C_pnl_txt* time_lbl_b30;
+    C_vt622744* time_b34;
     char pad_b38[0xb3c - 0xb38];
-    C_pnl_btn* field_b3c;         // +0xB3C check buttons
+    C_pnl_btn* team_together_b3c;         // +0xB3C check buttons
     char pad_b40[0xb44 - 0xb40];
-    C_pnl_btn* field_b44;
-    C_pnl_btn* field_b48;
+    C_pnl_btn* all_techs_b44;
+    C_pnl_btn* allow_cheats_b48;
     char pad_b4c[0xb50 - 0xb4c];
-    C_pnl_txt* field_b50;
+    C_pnl_txt* team_together_lbl_b50;
     char pad_b54[0xb58 - 0xb54];
-    C_pnl_txt* field_b58;
-    C_pnl_txt* field_b5c;
-    C_pnl_txt* field_b60;
-    C_vt622744* field_b64;
-    C_pnl_txt* field_b68;
-    C_vt622744* field_b6c;
-    C_pnl_txt* field_b70;
-    C_pnl_btn* field_b74;
-    C_pnl_txt* field_b78;
-    C_pnl_btn* field_b7c;
-    C_pnl_txt* field_b80;
-    C_pnl_btn* field_b84;
+    C_pnl_txt* all_techs_lbl_b58;
+    C_pnl_txt* allow_cheats_lbl_b5c;
+    C_pnl_txt* game_speed_lbl_b60;
+    C_vt622744* game_speed_b64;
+    C_pnl_txt* reveal_map_lbl_b68;
+    C_vt622744* reveal_map_b6c;
+    C_pnl_txt* lock_speed_lbl_b70;
+    C_pnl_btn* lock_speed_b74;
+    C_pnl_txt* lock_teams_lbl_b78;
+    C_pnl_btn* lock_teams_b7c;
+    C_pnl_txt* record_lbl_b80;
+    C_pnl_btn* record_b84;
     char pad_b88[0xb94 - 0xb88];
-    int field_b94;                // +0xB94 selected map-type index
+    int map_type_index_b94;                // +0xB94 selected map-type index
     char pad_b98[0xb9c - 0xb98];
-    int field_b9c;                // +0xB9C sound id (0x4F9AE0 launch)
+    int sound_b9c;                // +0xB9C sound id (0x4F9AE0 launch)
     char pad_ba0[0xba4 - 0xba0];
-    int field_ba4;                // +0xBA4 player being kicked (0x4FC310)
-    int field_ba8;                // +0xBA8 player count
-    int field_bac;                // +0xBAC my civ (reset by 0x4F9AE0)
+    int kick_player_ba4;                // +0xBA4 player being kicked (0x4FC310)
+    int player_count_ba8;                // +0xBA8 player count
+    int my_civ_bac;                // +0xBAC my civ (reset by 0x4F9AE0)
     int field_bb0;                // +0xBB0
-    int field_bb4;                // +0xBB4 my colour
-    int field_bb8;                // +0xBB8 my team (reset by 0x4F9AE0)
+    int my_color_bb4;                // +0xBB4 my colour
+    int my_team_bb8;                // +0xBB8 my team (reset by 0x4F9AE0)
     int field_bbc;                // +0xBBC
     char name_bc0[0x100];         // +0xBC0 last scenario name (0x4FB500)
-    int field_cc0;                // +0xCC0 no scenario loaded
+    int no_scenario_cc0;                // +0xCC0 no scenario loaded
     int field_cc4;                // +0xCC4 last sent +0xBBC
-    int field_cc8[8];             // +0xCC8 per-player reset flags
+    int reset_flags_cc8[8];             // +0xCC8 per-player reset flags
     char pad_ce8[0xd18 - 0xce8];
-    C_cluster_4CED80* field_d18;  // +0xD18 scenario player table
+    C_cluster_4CED80* player_table_d18;  // +0xD18 scenario player table
     int field_d1c;                // +0xD1C (0x5C21A0 of the table)
-    int field_d20;                // +0xD20 selectable player count
+    int selectable_count_d20;                // +0xD20 selectable player count
     int field_d24;                // +0xD24
-    C_vt621F6C* field_d28;        // +0xD28 button (0x4F6C50: IP dialog)
-    C_pnl_btn* field_d2c;         // +0xD2C
-    C_vt621F6C* field_d30;        // +0xD30 button
-    int field_d34;                // +0xD34 ready flag
-    unsigned char field_d38[8];   // +0xD38 default player colours
+    C_vt621F6C* ip_btn_d28;        // +0xD28 button (0x4F6C50: IP dialog)
+    C_pnl_btn* tech_tree_btn_d2c;         // +0xD2C
+    C_vt621F6C* reset_btn_d30;        // +0xD30 button
+    int ready_d34;                // +0xD34 ready flag
+    unsigned char default_colors_d38[8];   // +0xD38 default player colours
     int field_d40[8];             // +0xD40
     char pad_d60[0xd88 - 0xd60];
-    int field_d88;                // +0xD88 settings dirty
+    int settings_dirty_d88;                // +0xD88 settings dirty
     char pad_d8c[0xd9c - 0xd8c];
     int field_d9c;                // +0xD9C
     char pad_da0[0xda8 - 0xda0];
-    int field_da8;                // +0xDA8 ignore user commands
-    unsigned long field_dac;      // +0xDAC countdown end time
-    int field_db0;                // +0xDB0 countdown seconds
+    int ignore_commands_da8;                // +0xDA8 ignore user commands
+    unsigned long countdown_end_dac;      // +0xDAC countdown end time
+    int countdown_secs_db0;                // +0xDB0 countdown seconds
     int field_db4;                // +0xDB4
     int field_db8;                // +0xDB8
 
-    void M_4F6B70(int a);
+    void StopCountdown_4F6B70(int a);
     void Countdown_4F6BE0(int code);
     int Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
-    void M_4FDEA0();
-    void M_4FED00();
-    int M_4F9170(int a);          // returns nonzero when it handled the request
-    void M_4F8D70();              // random colour slots for the humans
-    void M_4F8EE0();              // "IPDialog": list our host addresses
-    void M_4F9480(int name, int a2);
-    void M_4F9520(int a);
-    int M_4F9AE0(unsigned msg, int arg);   // slot 25 (+0x64) user/comm commands
-    void M_4FB4D0(int a);
-    void M_4FC310(int player);
-    void M_4FA930(int index, int flag);
-    void M_4FA9E0(int index, int flag);
-    void M_4FAA80(int index, int flag);
-    void M_4FB500();
-    void M_4FC370(int a);
-    void M_4FC3B0();              // set the tab ring
-    void M_4FC490();              // copy the player setup into the game object
-    void M_4FC680();              // fill the per-player colour buttons
-    void M_4FC7D0();              // create the option labels/drop-downs
-    void M_4FD4A0();              // fill the drop-downs from the game settings
-    void M_4FE070();
+    void ResetSettings_4FDEA0();
+    void StoreSettings_4FED00();
+    int Cancel_4F9170(int a);          // returns nonzero when it handled the request
+    void RandomColors_4F8D70();              // random colour slots for the humans
+    void ShowIP_4F8EE0();              // "IPDialog": list our host addresses
+    void AddChat_4F9480(int name, int a2);
+    void ShowCountdown_4F9520(int a);
+    int UserCommand_4F9AE0(unsigned msg, int arg);   // slot 25 (+0x64) user/comm commands
+    void AddChatName_4FB4D0(int a);
+    void AskKick_4FC310(int player);
+    void SyncColor_4FA930(int index, int flag);
+    void SyncTeam_4FA9E0(int index, int flag);
+    void SyncCiv_4FAA80(int index, int flag);
+    void UpdateSummary_4FB500();
+    void CancelMessage_4FC370(int a);
+    void SetTabRing_4FC3B0();              // set the tab ring
+    void CopyPlayerSetup_4FC490();              // copy the player setup into the game object
+    void FillColorButtons_4FC680();              // fill the per-player colour buttons
+    void CreateOptionRows_4FC7D0();              // create the option labels/drop-downs
+    void FillOptions_4FD4A0();              // fill the drop-downs from the game settings
+    void UpdateResetButton_4FE070();
     C_vt6258F8* D_4F5A90(int flags);   // 0x4F5A90 scalar deleting dtor
 };

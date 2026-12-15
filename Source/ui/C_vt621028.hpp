@@ -7,28 +7,29 @@
 #include "Function.hpp"
 #include "ui/C_vt620E50.hpp"
 
+// engine: RGE_Master_Missile_Object (type 60; text format 0x652df4, attribute 19 = smart mode)
 class C_vt621028 : public C_vt620E50 {
 public:
-    char f16c;              // +0x16c
-    char f16d;              // +0x16d
-    char f16e;              // +0x16e
-    char f16f;              // +0x16f
-    char f170;              // +0x170
+    char projectile_type_16c;              // +0x16c
+    char smart_mode_16d;              // +0x16d
+    char drop_anim_mode_16e;              // +0x16e
+    char penetration_mode_16f;              // +0x16f
+    char area_effect_170;              // +0x170
     char pad171[3];
-    int f174;               // +0x174
+    float projectile_arc_174;               // +0x174
 
     C_vt621028* D_476B90(int flags);
     int Copy_476D20(C_vt621028* src);
     int Load_476D90(int fd, void** tbl2, void** tbl3);
     int Read_476E20(void* f, int a2, int a3, int a4);
     int Load_476EC0(int fd, void** tbl, int a3, int a4);
-    void M_476F60();
-    void* Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void Dtor_476F60();
+    void* Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
     C_vt621028* Clone_477040();
     void Update_4770B0(C_vt621028* src);
     void Set_477110(float v, int id);
     void Add_477140(float v, int id);
     void Mul_477170(float v, int id);
-    void M_4771A0(int a1);
+    void Write_4771A0(int a1);
     void Save_4771D0(int fd);
 };

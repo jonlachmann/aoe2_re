@@ -120,8 +120,8 @@ TZoneMap_5EB690::~TZoneMap_5EB690()
     operator delete(grid_404);
     operator delete(rows_408);
     operator delete(costs_510);
-    operator delete(field_520);
-    operator delete(field_524);
+    operator delete(links_520);
+    operator delete(via_524);
 }
 
 // 0x5EB6E0 — save the zone table, counts, grid, cost table and zone count.
@@ -180,7 +180,7 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
 {
     if (a > zone_count_51c || b > zone_count_51c)
         return 0;
-    return field_520[zone_count_51c * a + b];
+    return links_520[zone_count_51c * a + b];
 }
 
 // 0x5EB8F0 — build the n x n zone tables: +0x520[a][b] = 1 when a tile of
@@ -198,12 +198,12 @@ WIP_FUNC(0x5EB8F0)
 void TZoneMapData::Compute_5EB8F0()
 {
     int n2 = zone_count_51c * zone_count_51c;
-    field_520 = (unsigned char*)operator new(n2);
-    field_524 = (unsigned char*)operator new(n2);
-    if (!field_520 || !field_524)
+    links_520 = (unsigned char*)operator new(n2);
+    via_524 = (unsigned char*)operator new(n2);
+    if (!links_520 || !via_524)
         return;
-    memset(field_520, 0, n2);
-    memset(field_524, 0xff, n2);
+    memset(links_520, 0, n2);
+    memset(via_524, 0xff, n2);
     int y;
     int x;
     for (y = 0; y < map_518->height_c; y++) {
@@ -212,7 +212,7 @@ void TZoneMapData::Compute_5EB8F0()
 #define ZLINK(c, r) \
             if ((c) < map_518->width_8 && (c) >= 0 && (r) < map_518->width_8 && (r) >= 0 && \
                 (int)z <= zone_count_51c) \
-                field_520[z * zone_count_51c + rows_408[r][c]] = 1;
+                links_520[z * zone_count_51c + rows_408[r][c]] = 1;
             ZLINK(x - 2, y - 1)
             ZLINK(x - 1, y - 1)
             ZLINK(x, y - 1)
@@ -244,7 +244,7 @@ void TZoneMapData::SetVia_5EBD00(unsigned char a, unsigned char b)
     int i;
     for (i = 0; i < zone_count_51c; i++) {
         if (Get_5EB8B0(a, i) && Get_5EB8B0(b, i)) {
-            field_524[a * zone_count_51c + b] = i;
+            via_524[a * zone_count_51c + b] = i;
             return;
         }
     }

@@ -380,13 +380,13 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
         for (i = 0; i < 8; i++)
             if (!field_eb4->scn_6c->M_4CEDC0(i))
                 break;
-        field_a2c->M_4B2810(i - 1);
+        field_a2c->SelectByValue_4B2810(i - 1);
     }
     else
     {
         M_509F50(0, 1);
         M_509F50(1, 1);
-        field_a2c->M_4B2810(1);
+        field_a2c->SelectByValue_4B2810(1);
     }
     M_513790();
     SetCurrChild_4A1DD0(field_914);
@@ -436,9 +436,9 @@ MATCH_FUNC(0x506210)
 void C_scr_sed::M_506210()
 {
     ((T506210Map*)field_908)->SetWorld_5D4000(field_eb4);
-    ((T506210Map*)field_908)->SetPlayer_5D40C0(g_6645c4->M_41F840());
+    ((T506210Map*)field_908)->SetPlayer_5D40C0(g_6645c4->CurrentPlayer_41F840());
     ((T506210Mini*)field_90c)->SetWorld_443D90(field_eb4);
-    ((T506210Mini*)field_90c)->SetPlayer_4441C0(g_6645c4->M_41F840());
+    ((T506210Mini*)field_90c)->SetPlayer_4441C0(g_6645c4->CurrentPlayer_41F840());
 }
 
 // Scenario object at the editor world's +0x6C.
@@ -466,7 +466,7 @@ public:
     void M_5C1590(int a);
     void M_5C1810(int a, int b);
     void M_5C1830(int player, int age);
-    void M_5C1C30(int a);         // 0x5C1C30 refresh before saving
+    void Refresh_5C1C30(int a);         // 0x5C1C30 refresh before saving
     int Players_4CF690();         // 0x4CF690 (< 1: message 0x2742)
     int Players_4CF6C0();         // 0x4CF6C0 (< 1: message 0x2743)
     char* Name_4CE680();          // 0x4CE680 file name
@@ -638,7 +638,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x506290)
-int C_scr_sed::M_506290(C_vt621F6C* parent, void* out, int text, int a4)
+int C_scr_sed::MakeButton_506290(C_vt621F6C* parent, void* out, int text, int a4)
 {
     char buf[0x78];
     Hook_4A2140(text, buf, 0x78);
@@ -658,32 +658,32 @@ int C_scr_sed::M_5062E0(C_vt621F6C* parent, void* out, const char* text,
     if (a6)
         (*o)->M_4AF510(3, a6);
     (*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
-    if (field_320)
-        (*o)->M_4AF930(3, field_328[0], field_328[1], field_328[2],
-                       field_328[3], field_328[4], field_328[5]);
+    (*o)->SetActive_14(0);
+    if (draw_fill_320)
+        (*o)->M_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+                       bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
 
 MATCH_FUNC(0x5063B0)
-int C_scr_sed::M_5063B0(C_vt621F6C* parent, void* out, int text)
+int C_scr_sed::MakeLabel_5063B0(C_vt621F6C* parent, void* out, int text)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T506290Ez*)this)->M_4A4570(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
         return 0;
     (*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
+    (*o)->SetActive_14(0);
     return 1;
 }
 
 MATCH_FUNC(0x506400)
-int C_scr_sed::M_506400(C_vt621F6C* parent, void* out, const char* text)
+int C_scr_sed::MakeText_506400(C_vt621F6C* parent, void* out, const char* text)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T506290Ez*)this)->M_4A4830(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
         return 0;
     (*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
+    (*o)->SetActive_14(0);
     return 1;
 }
 
@@ -695,7 +695,7 @@ int C_scr_sed::M_506450(C_vt621F6C* parent, void* out, const char* text,
     if (!((T506290Ez*)this)->M_4A4CE0(parent, out, text, max, a5, 0, 0, 0, 0, 0xa, a6, a7, 1))
         return 0;
     (*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
+    (*o)->SetActive_14(0);
     return 1;
 }
 
@@ -706,7 +706,7 @@ int C_scr_sed::M_506450(C_vt621F6C* parent, void* out, const char* text,
 #include "sim/C_cluster_58F260.hpp"
 extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix); // _itoa
 typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char* b);
-#define SEDTECH ((C_cluster_58F260*)g_6645c4->field_41c->obj_1f4)
+#define SEDTECH ((C_cluster_58F260*)g_6645c4->world_41C->obj_1f4)
 // WIP: same size (3140 of 3143 B); 2 diffs, both tail-merge/rotation: (1) the
 // original cross-jumps the two c08 FillFiles calls (c08[3] arm = 5 pushes +
 // jmp into the c08[0..2] block's `mov edx,[esi]; mov ecx,edi; push edx; call`);
@@ -717,7 +717,7 @@ typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char*
 // `goto both_978` reproduces the original's inline 978||a20 body (a plain ||
 // put it after the last arm).
 WIP_FUNC(0x5064B0)
-int C_scr_sed::M_5064B0(C_vt621F6C* parent, void* out)
+int C_scr_sed::MakeDropDown_5064B0(C_vt621F6C* parent, void* out)
 {
     C_vt622744** o = (C_vt622744**)out;
     char num[32];
@@ -748,130 +748,130 @@ int C_scr_sed::M_5064B0(C_vt621F6C* parent, void* out)
         w = 0x96;
     else
         w = 0x82;
-    if (!M_4A4ED0((int)parent, (T4A4ED0Drop**)out, w, 100, 0, 0, w, 0x16, 0xa))
+    if (!CreateDropDown_4A4ED0((int)parent, (T4A4ED0Drop**)out, w, 100, 0, 0, w, 0x16, 0xa))
         return 0;
     ((T506290Ctl*)*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
-    (*o)->M_4B2AD0();
+    (*o)->SetActive_14(0);
+    (*o)->Clear_4B2AD0();
     if (out == &field_970) {
-        field_970->M_4B2940(0x2973, 0);
-        field_970->M_4B2940(0x2974, 0);
-        field_970->M_4B2940(0x2975, 0);
-        field_970->M_4B2940(0x2976, 0);
-        field_970->M_4B2940(0x2977, 0);
-        field_970->M_4B2940(0x2978, 0);
-        field_970->M_4B2810(1);
+        field_970->AddString_4B2940(0x2973, 0);
+        field_970->AddString_4B2940(0x2974, 0);
+        field_970->AddString_4B2940(0x2975, 0);
+        field_970->AddString_4B2940(0x2976, 0);
+        field_970->AddString_4B2940(0x2977, 0);
+        field_970->AddString_4B2940(0x2978, 0);
+        field_970->SelectByValue_4B2810(1);
     } else if (out == &field_978) {
         goto both_978;
     } else if (out == &field_a20) {
 both_978:
-        (*o)->M_4B2940(0x2a7b, 9);
-        (*o)->M_4B2940(0x2a7c, 0xa);
-        (*o)->M_4B2940(0x2a7d, 0xb);
-        (*o)->M_4B2940(0x2a7e, 0xc);
-        (*o)->M_4B2940(0x2a7f, 0xd);
-        (*o)->M_4B2940(0x2a80, 0xe);
-        (*o)->M_4B2940(0x2a81, 0xf);
-        (*o)->M_4B2940(0x2a82, 0x10);
-        (*o)->M_4B2940(0x2a83, 0x11);
-        (*o)->M_4B2940(0x2a84, 0x12);
-        (*o)->M_4B2940(0x2a85, 0x13);
-        (*o)->M_4B2940(0x2a86, 0x14);
-        (*o)->M_4B2940(0x2a87, 0x15);
-        (*o)->M_4B2940(0x2a88, 0x16);
-        (*o)->M_4B2940(0x2a89, 0x17);
-        (*o)->M_4B2810(0);
+        (*o)->AddString_4B2940(0x2a7b, 9);
+        (*o)->AddString_4B2940(0x2a7c, 0xa);
+        (*o)->AddString_4B2940(0x2a7d, 0xb);
+        (*o)->AddString_4B2940(0x2a7e, 0xc);
+        (*o)->AddString_4B2940(0x2a7f, 0xd);
+        (*o)->AddString_4B2940(0x2a80, 0xe);
+        (*o)->AddString_4B2940(0x2a81, 0xf);
+        (*o)->AddString_4B2940(0x2a82, 0x10);
+        (*o)->AddString_4B2940(0x2a83, 0x11);
+        (*o)->AddString_4B2940(0x2a84, 0x12);
+        (*o)->AddString_4B2940(0x2a85, 0x13);
+        (*o)->AddString_4B2940(0x2a86, 0x14);
+        (*o)->AddString_4B2940(0x2a87, 0x15);
+        (*o)->AddString_4B2940(0x2a88, 0x16);
+        (*o)->AddString_4B2940(0x2a89, 0x17);
+        (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_a2c) {
         for (i = 0; i < 8; i++)
-            field_a2c->M_4B2940(i + 0x2877, 0);
-        field_a2c->M_4B2810(0);
+            field_a2c->AddString_4B2940(i + 0x2877, 0);
+        field_a2c->SelectByValue_4B2810(0);
     } else if (out == &field_968) {
-        field_968->M_4B2940(0x297d, 0);
-        field_968->M_4B2940(0x297e, 6);
-        field_968->M_4B2940(0x2980, 1);
-        field_968->M_4B2810(0);
+        field_968->AddString_4B2940(0x297d, 0);
+        field_968->AddString_4B2940(0x297e, 6);
+        field_968->AddString_4B2940(0x2980, 1);
+        field_968->SelectByValue_4B2810(0);
     } else if (out == &field_a84[0]) {
-        ((C_vt622744*)field_a84[0])->M_4B2940(0x27e3, 0);
-        ((C_vt622744*)field_a84[0])->M_4B2940(0x27e4, 0);
-        ((C_vt622744*)field_a84[0])->M_4B2810(0);
+        ((C_vt622744*)field_a84[0])->AddString_4B2940(0x27e3, 0);
+        ((C_vt622744*)field_a84[0])->AddString_4B2940(0x27e4, 0);
+        ((C_vt622744*)field_a84[0])->SelectByValue_4B2810(0);
     } else if (out == &field_a84[1]) {
         for (i = 0; i < 13; i++)
-            ((C_vt622744*)field_a84[1])->M_4B2940(i + 0x27f7, 2);
-        ((C_vt622744*)field_a84[1])->M_4B2810(0);
+            ((C_vt622744*)field_a84[1])->AddString_4B2940(i + 0x27f7, 2);
+        ((C_vt622744*)field_a84[1])->SelectByValue_4B2810(0);
     } else if (out == &field_a8c) {
         (*o)->M_4B27F0(1);
         FillFiles_5135E0((C_vt622744*)field_a8c, "ai\\", ".ai", 0, 0, 0);
         (*o)->M_4B27F0(0);
         ((C_vt622744*)field_a8c)->M_4B29A0(0, 0x2896, -2);
         ((C_vt622744*)field_a8c)->M_4B29A0(1, 0x2897, -3);
-        (*o)->M_4B2810(0);
+        (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_a9c) {
-        (*o)->M_4B2940(0x2988, 0);
-        (*o)->M_4B2940(0x2989, 1);
-        (*o)->M_4B2940(0x298d, 2);
-        (*o)->M_4B2940(0x298a, 3);
-        (*o)->M_4B2940(0x298f, 4);
-        (*o)->M_4B2940(0x298b, 5);
-        (*o)->M_4B2940(0x298e, 6);
-        (*o)->M_4B2940(0x298c, 7);
-        (*o)->M_4B2810(0);
+        (*o)->AddString_4B2940(0x2988, 0);
+        (*o)->AddString_4B2940(0x2989, 1);
+        (*o)->AddString_4B2940(0x298d, 2);
+        (*o)->AddString_4B2940(0x298a, 3);
+        (*o)->AddString_4B2940(0x298f, 4);
+        (*o)->AddString_4B2940(0x298b, 5);
+        (*o)->AddString_4B2940(0x298e, 6);
+        (*o)->AddString_4B2940(0x298c, 7);
+        (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_c08[0] || out == &field_c08[1] || out == &field_c08[2]) {
         FillFiles_5135E0(*o, (char*)g_6645c4->field_24 + 0x1671, ".avi", 1, 0, 0);
-        (*o)->M_4B2810(0);
+        (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_c08[3]) {
         FillFiles_5135E0(*o, g_662be0, ".bmp", 1, 0, 0);
-        (*o)->M_4B2810(0);
+        (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_e3c) {
         field_e3c->M_4B27F0(1);
         for (i = 0; i < SEDTECH->count_4; i++) {
             char* s = GetString_4A2180(SEDTECH->recs_0[i].w32);
             if (s && *s)
-                field_e3c->M_4B2910(s, i);
+                field_e3c->AddText_4B2910(s, i);
         }
-        field_e3c->M_4B2810(0);
+        field_e3c->SelectByValue_4B2810(0);
     } else if (out == &field_e24) {
         field_e24->M_4B27F0(0);
-        field_e24->M_4B2AD0();
+        field_e24->Clear_4B2AD0();
         field_8f4 = 1;
         M_519890();
-        field_e24->M_4B2810(0);
+        field_e24->SelectByValue_4B2810(0);
     } else if (out == &field_e1c) {
         field_e1c->M_4B27F0(0);
-        field_e1c->M_4B2AD0();
-        field_e1c->M_4B2940(0x2a0d, 1);
-        field_e1c->M_4B2940(0x2a0e, 2);
-        field_e1c->M_4B2940(0x2a0f, 4);
-        field_e1c->M_4B2940(0x2a10, 3);
-        field_e1c->M_4B2810(0);
+        field_e1c->Clear_4B2AD0();
+        field_e1c->AddString_4B2940(0x2a0d, 1);
+        field_e1c->AddString_4B2940(0x2a0e, 2);
+        field_e1c->AddString_4B2940(0x2a0f, 4);
+        field_e1c->AddString_4B2940(0x2a10, 3);
+        field_e1c->SelectByValue_4B2810(0);
     } else if (out == &field_e4c) {
         field_e4c->M_4B27F0(1);
-        field_e4c->M_4B2940(0x285c, 0);
-        field_e4c->M_4B2940(0x285d, 1);
-        field_e4c->M_4B2940(0x285b, 3);
-        field_e4c->M_4B2940(0x285e, 2);
-        field_e4c->M_4B2940(0x285f, 0xb);
-        field_e4c->M_4B2940(0x2882, 0x2b);
-        field_e4c->M_4B2940(0x2883, 0x29);
-        field_e4c->M_4B2940(0x2884, 0x2c);
-        field_e4c->M_4B2940(0x2886, 0x28);
-        field_e4c->M_4B2940(0x2887, 0x15);
-        field_e4c->M_4B2940(0x2888, 0x14);
-        field_e4c->M_4B2940(0x2889, 0x25);
-        field_e4c->M_4B2940(0x2898, 7);
-        field_e4c->M_4B2810(0);
+        field_e4c->AddString_4B2940(0x285c, 0);
+        field_e4c->AddString_4B2940(0x285d, 1);
+        field_e4c->AddString_4B2940(0x285b, 3);
+        field_e4c->AddString_4B2940(0x285e, 2);
+        field_e4c->AddString_4B2940(0x285f, 0xb);
+        field_e4c->AddString_4B2940(0x2882, 0x2b);
+        field_e4c->AddString_4B2940(0x2883, 0x29);
+        field_e4c->AddString_4B2940(0x2884, 0x2c);
+        field_e4c->AddString_4B2940(0x2886, 0x28);
+        field_e4c->AddString_4B2940(0x2887, 0x15);
+        field_e4c->AddString_4B2940(0x2888, 0x14);
+        field_e4c->AddString_4B2940(0x2889, 0x25);
+        field_e4c->AddString_4B2940(0x2898, 7);
+        field_e4c->SelectByValue_4B2810(0);
     } else if (out == &field_e54) {
         field_e54->M_4B27F0(1);
-        field_e54->M_4B2940(0x285c, 0);
-        field_e54->M_4B2940(0x285d, 1);
-        field_e54->M_4B2940(0x285b, 3);
-        field_e54->M_4B2940(0x285e, 2);
-        field_e54->M_4B2810(0);
+        field_e54->AddString_4B2940(0x285c, 0);
+        field_e54->AddString_4B2940(0x285d, 1);
+        field_e54->AddString_4B2940(0x285b, 3);
+        field_e54->AddString_4B2940(0x285e, 2);
+        field_e54->SelectByValue_4B2810(0);
     } else if (out == &field_e88) {
         field_e88->M_4B27F0(1);
-        field_e88->M_4B2940(0x29cd, 0);
-        field_e88->M_4B2940(0x29ce, 1);
-        field_e88->M_4B2940(0x29cf, 3);
-        field_e88->M_4B2810(0);
+        field_e88->AddString_4B2940(0x29cd, 0);
+        field_e88->AddString_4B2940(0x29ce, 1);
+        field_e88->AddString_4B2940(0x29cf, 3);
+        field_e88->SelectByValue_4B2810(0);
     } else if (out == &field_ddc) {
         M_5168E0();
     } else if (out == &field_de4) {
@@ -879,81 +879,81 @@ both_978:
     } else if (out == &field_e64) {
     } else if (out == &field_e90) {
         name[0] = 0;
-        g_6645c4->slot09_41C920(0x29d4, name, 0x100);
+        g_6645c4->GetString_41C920(0x29d4, name, 0x100);
         for (i = 1; i <= 0x100; i++) {
             num[0] = 0;
             sub_6087FE(i, num, 10);
             ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
-            field_e90->M_4B2910(line, i);
+            field_e90->AddText_4B2910(line, i);
         }
-        field_e90->M_4B2810(0);
+        field_e90->SelectByValue_4B2810(0);
     } else if (out == &field_e98) {
         name[0] = 0;
-        g_6645c4->slot09_41C920(0x2a15, name, 0x100);
+        g_6645c4->GetString_41C920(0x2a15, name, 0x100);
         for (i = 0; i <= 0xff; i++) {
             num[0] = 0;
             sub_6087FE(i, num, 10);
             ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
-            field_e98->M_4B2910(line, i);
+            field_e98->AddText_4B2910(line, i);
         }
-        field_e98->M_4B2810(0);
+        field_e98->SelectByValue_4B2810(0);
     } else if (out == &field_ea0) {
-        field_ea0->M_4B2940(0x2775, -1);
-        field_ea0->M_4B2940(0x28a0, 0);
-        field_ea0->M_4B2940(0x28a2, 2);
-        field_ea0->M_4B2940(0x28a3, 3);
-        field_ea0->M_4B2940(0x28a4, 4);
-        field_ea0->M_4B2940(0x28a5, 6);
-        field_ea0->M_4B2940(0x28a6, 0xc);
-        field_ea0->M_4B2940(0x28a7, 0xd);
-        field_ea0->M_4B2940(0x28aa, 0x12);
-        field_ea0->M_4B2940(0x28ab, 0x14);
-        field_ea0->M_4B2940(0x28ac, 0x15);
-        field_ea0->M_4B2940(0x28ad, 0x16);
-        field_ea0->M_4B2940(0x28b2, 0x1b);
-        field_ea0->M_4B2940(0x28b5, 0x1e);
-        field_ea0->M_4B2940(0x28b7, 0x24);
-        field_ea0->M_4B2940(0x28b8, 0x27);
-        field_ea0->M_4B2940(0x28bb, 0x2c);
-        field_ea0->M_4B2940(0x28bc, 0x2d);
-        field_ea0->M_4B2940(0x28bd, 0x2e);
-        field_ea0->M_4B2940(0x28be, 0x2f);
-        field_ea0->M_4B2940(0x28bf, 0x31);
-        field_ea0->M_4B2940(0x28c0, 0x32);
-        field_ea0->M_4B2940(0x28c1, 0x33);
-        field_ea0->M_4B2940(0x28c2, 0x34);
-        field_ea0->M_4B2940(0x28c4, 0x36);
-        field_ea0->M_4B2940(0x28c8, 0x3a);
-        field_ea0->M_4B2940(0x28c9, 0x3b);
-        field_ea0->M_4B2810(0);
+        field_ea0->AddString_4B2940(0x2775, -1);
+        field_ea0->AddString_4B2940(0x28a0, 0);
+        field_ea0->AddString_4B2940(0x28a2, 2);
+        field_ea0->AddString_4B2940(0x28a3, 3);
+        field_ea0->AddString_4B2940(0x28a4, 4);
+        field_ea0->AddString_4B2940(0x28a5, 6);
+        field_ea0->AddString_4B2940(0x28a6, 0xc);
+        field_ea0->AddString_4B2940(0x28a7, 0xd);
+        field_ea0->AddString_4B2940(0x28aa, 0x12);
+        field_ea0->AddString_4B2940(0x28ab, 0x14);
+        field_ea0->AddString_4B2940(0x28ac, 0x15);
+        field_ea0->AddString_4B2940(0x28ad, 0x16);
+        field_ea0->AddString_4B2940(0x28b2, 0x1b);
+        field_ea0->AddString_4B2940(0x28b5, 0x1e);
+        field_ea0->AddString_4B2940(0x28b7, 0x24);
+        field_ea0->AddString_4B2940(0x28b8, 0x27);
+        field_ea0->AddString_4B2940(0x28bb, 0x2c);
+        field_ea0->AddString_4B2940(0x28bc, 0x2d);
+        field_ea0->AddString_4B2940(0x28bd, 0x2e);
+        field_ea0->AddString_4B2940(0x28be, 0x2f);
+        field_ea0->AddString_4B2940(0x28bf, 0x31);
+        field_ea0->AddString_4B2940(0x28c0, 0x32);
+        field_ea0->AddString_4B2940(0x28c1, 0x33);
+        field_ea0->AddString_4B2940(0x28c2, 0x34);
+        field_ea0->AddString_4B2940(0x28c4, 0x36);
+        field_ea0->AddString_4B2940(0x28c8, 0x3a);
+        field_ea0->AddString_4B2940(0x28c9, 0x3b);
+        field_ea0->SelectByValue_4B2810(0);
     } else if (out == &field_ea8) {
-        field_ea8->M_4B2940(0x2775, -1);
-        field_ea8->M_4B2940(0x2a08, 2);
-        field_ea8->M_4B2940(0x2a09, 3);
-        field_ea8->M_4B2940(0x2a0a, 4);
-        field_ea8->M_4B2940(0x2a0b, 1);
-        field_ea8->M_4B2810(0);
+        field_ea8->AddString_4B2940(0x2775, -1);
+        field_ea8->AddString_4B2940(0x2a08, 2);
+        field_ea8->AddString_4B2940(0x2a09, 3);
+        field_ea8->AddString_4B2940(0x2a0a, 4);
+        field_ea8->AddString_4B2940(0x2a0b, 1);
+        field_ea8->SelectByValue_4B2810(0);
     } else if (out == &field_eb0) {
-        field_eb0->M_4B2940(0x2a1e, 4);
-        field_eb0->M_4B2940(0x2a1f, 3);
-        field_eb0->M_4B2940(0x2a20, 2);
-        field_eb0->M_4B2940(0x2a21, 1);
-        field_eb0->M_4B2940(0x2a22, 0);
-        field_eb0->M_4B2810(0);
+        field_eb0->AddString_4B2940(0x2a1e, 4);
+        field_eb0->AddString_4B2940(0x2a1f, 3);
+        field_eb0->AddString_4B2940(0x2a20, 2);
+        field_eb0->AddString_4B2940(0x2a21, 1);
+        field_eb0->AddString_4B2940(0x2a22, 0);
+        field_eb0->SelectByValue_4B2810(0);
     }
-    return field_dc == 0;
+    return error_dc == 0;
 }
 #undef SEDTECH
 
 // 0x507100 — list factory: create the list, hide and clear it, attach the
 // scroll bar (0x4A55F0, 0x14).
 MATCH_FUNC(0x507100)
-int C_scr_sed::M_507100(C_vt621F6C* parent, void* out, void* scroll)
+int C_scr_sed::MakeList_507100(C_vt621F6C* parent, void* out, void* scroll)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T506290Ez*)this)->M_4A5230(parent, out, 0, 0, 0, 0, 0xa))
         return 0;
-    (*o)->slot_05(0);
+    (*o)->SetActive_14(0);
     (*o)->M_4BD5E0();
     return ((C_vt622060*)this)->M_4A55F0(scroll, *o, 0x14) != 0;
 }
@@ -1005,7 +1005,7 @@ public:
 // Game object fields read here (app/C_vt61DF78.hpp pads).
 struct TSedGame { char pad_00[0x48]; int field_48; int pad_4c; int field_50; char pad_54[0x42e - 0x54]; short field_42e; };
 #define SEDGAME ((TSedGame*)g_6645c4)
-#define SEDPL ((TSedPlayer*)g_6645c4->M_41F840())
+#define SEDPL ((TSedPlayer*)g_6645c4->CurrentPlayer_41F840())
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 extern unsigned char g_664544;
 extern "C" int __cdecl sub_5FD067(const char* s);                // atoi
@@ -1299,11 +1299,11 @@ C_scr_sed_507160::~C_scr_sed_507160()
 {
     int i;
 
-    g_66EA48.M_49F960("QuitSaveDialog");
-    g_66EA48.M_49F960("OpenSaveDialog");
-    g_66EA48.M_49F960("NewSaveDialog");
-    g_66EA48.M_49F960("Save Game Screen");
-    g_66EA48.M_49F960("Scenario Menu Dialog");
+    g_66EA48.DestroyPanel_49F960("QuitSaveDialog");
+    g_66EA48.DestroyPanel_49F960("OpenSaveDialog");
+    g_66EA48.DestroyPanel_49F960("NewSaveDialog");
+    g_66EA48.DestroyPanel_49F960("Save Game Screen");
+    g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
     Destroy_4A2120(&field_960);
     for (i = 0; i < 3; i++)
     {
@@ -1622,12 +1622,12 @@ void C_scr_sed::M_507F10(int tab)
     int i;
 
     cur = 1;
-    field_901 = 0;
+    mark_unsaved_901 = 0;
     for (pass = 0; pass < 2; pass++)
     {
         if (pass == 0)
         {
-            cur = field_8d8;
+            cur = tab_8d8;
             show = 0;
         }
         else
@@ -1639,172 +1639,172 @@ void C_scr_sed::M_507F10(int tab)
         switch (cur)
         {
         case 1:
-            field_960->slot_05(show);
+            field_960->SetActive_14(show);
             for (i = 0; i < 3; i++)
             {
-                field_948[i]->slot_05(show);
-                (&field_954)[i]->slot_05(show);
+                field_948[i]->SetActive_14(show);
+                (&field_954)[i]->SetActive_14(show);
             }
-            field_98c->slot_05(show);
-            field_90c->slot_05(show);
+            field_98c->SetActive_14(show);
+            field_90c->SetActive_14(show);
             if (show)
-                M_509060(field_8dc, 1);
+                M_509060(gen_mode_8dc, 1);
             else
                 M_509060(0, 0);
             break;
         case 2:
-            field_994->slot_05(show);
-            field_9c0->slot_05(show);
-            field_9ec->slot_05(show);
-            field_9f0->slot_05(show);
-            field_a10->slot_05(0);
+            field_994->SetActive_14(show);
+            field_9c0->SetActive_14(show);
+            field_9ec->SetActive_14(show);
+            list_9f0->SetActive_14(show);
+            field_a10->SetActive_14(0);
             field_a10->SetState_F4(0);
-            field_a14->slot_05(0);
-            field_a18->slot_05(0);
+            field_a14->SetActive_14(0);
+            field_a18->SetActive_14(0);
             for (i = 0; i < 5; i++)
             {
-                field_998[i]->slot_05(show);
-                (&field_9ac)[i]->slot_05(show);
+                field_998[i]->SetActive_14(show);
+                (&field_9ac)[i]->SetActive_14(show);
             }
             for (i = 0; i < 5; i++)
             {
-                field_9c4[i]->slot_05(show);
-                (&field_9d8)[i]->slot_05(show);
+                field_9c4[i]->SetActive_14(show);
+                (&field_9d8)[i]->SetActive_14(show);
             }
-            field_90c->slot_05(show);
+            field_90c->SetActive_14(show);
             if (show)
             {
-                M_509320(field_8e4);
-                M_5093F0(field_8e8, 1);
+                M_509320(brush_size_8e4);
+                M_5093F0(list_mode_8e8, 1);
             }
             else
             {
                 M_509320(0);
                 M_5093F0(0, 0);
             }
-            field_a1c->slot_05(show);
-            field_a20->slot_05(show);
+            field_a1c->SetActive_14(show);
+            field_a20->SetActive_14(show);
             if (show)
             {
-                field_a20->M_4B2810(0);
+                field_a20->SelectByValue_4B2810(0);
                 field_a20->M_4B28B0(g_6645c4->Get_5BAEA0());
             }
             break;
         case 3:
-            field_b40->slot_05(0);
-            field_a28->slot_05(show);
-            field_a2c->slot_05(show);
+            unit_panel_b40->SetActive_14(0);
+            field_a28->SetActive_14(show);
+            field_a2c->SetActive_14(show);
             for (i = 0; i < 4; i++)
             {
-                field_a38[i]->slot_05(show);
-                field_a54[i]->slot_05(show);
+                field_a38[i]->SetActive_14(show);
+                field_a54[i]->SetActive_14(show);
             }
-            field_a74->slot_05(show);
-            field_a70->slot_05(show);
+            field_a74->SetActive_14(show);
+            field_a70->SetActive_14(show);
             for (i = 0; i < 2; i++)
             {
-                field_a78[i]->slot_05(show);
-                field_a84[i]->slot_05(show);
+                field_a78[i]->SetActive_14(show);
+                field_a84[i]->SetActive_14(show);
             }
-            field_a24->slot_05(show);
-            field_a30->slot_05(show);
-            field_a30->slot_08(2);
-            field_a80->slot_05(show);
-            field_a98->slot_05(show);
-            field_a94->slot_05(show);
-            field_a90->slot_05(show);
-            field_a8c->slot_05(show);
-            field_a9c->slot_05(show);
-            field_aa0->slot_05(show);
+            field_a24->SetActive_14(show);
+            field_a30->SetActive_14(show);
+            field_a30->SetRedraw_20(2);
+            field_a80->SetActive_14(show);
+            field_a98->SetActive_14(show);
+            field_a94->SetActive_14(show);
+            field_a90->SetActive_14(show);
+            field_a8c->SetActive_14(show);
+            field_a9c->SetActive_14(show);
+            field_aa0->SetActive_14(show);
             if (show)
             {
-                field_a30->M_4B2730(field_eb4->scn_6c->Age_5C1A40(field_8f8 - 1));
-                M_5099A0(field_8f8, 0, 1);
-                field_a54[0]->slot_05(1);
-                field_914->SetCurrChild_4A1DD0(0);
-                field_90c->slot_05(0);
+                field_a30->M_4B2730(field_eb4->scn_6c->Age_5C1A40(player_sel_8f8 - 1));
+                PlayersTab_5099A0(player_sel_8f8, 0, 1);
+                field_a54[0]->SetActive_14(1);
+                ctl_parent_914->SetCurrChild_4A1DD0(0);
+                field_90c->SetActive_14(0);
             }
             else
             {
-                M_5099A0(field_8f8, 1, 0);
-                field_90c->slot_05(1);
+                PlayersTab_5099A0(player_sel_8f8, 1, 0);
+                field_90c->SetActive_14(1);
                 M_513790();
             }
             SetVisible_514450(show);
             break;
         case 4:
-            field_aa4->slot_05(show);
-            field_ad0->slot_05(show);
-            field_ae0->slot_05(show);
-            field_adc->slot_05(show);
-            field_ae4->slot_05(show);
-            field_ae8->slot_05(show);
-            field_b40->slot_05(show);
-            field_aa8[0]->slot_05(show);
-            field_aa8[1]->slot_05(show);
-            field_aa8[2]->slot_05(show);
-            field_aa8[3]->slot_05(show);
-            field_aa8[4]->slot_05(show);
+            field_aa4->SetActive_14(show);
+            field_ad0->SetActive_14(show);
+            field_ae0->SetActive_14(show);
+            field_adc->SetActive_14(show);
+            field_ae4->SetActive_14(show);
+            field_ae8->SetActive_14(show);
+            unit_panel_b40->SetActive_14(show);
+            field_aa8[0]->SetActive_14(show);
+            field_aa8[1]->SetActive_14(show);
+            field_aa8[2]->SetActive_14(show);
+            field_aa8[3]->SetActive_14(show);
+            field_aa8[4]->SetActive_14(show);
             if (show)
-                field_aa8[0]->M_4AF870();
-            field_abc->slot_05(show);
-            field_ac0->slot_05(show);
-            field_ac4->slot_05(show);
-            field_ac8->slot_05(show);
-            field_acc->slot_05(show);
-            field_af0[0]->slot_05(0);
-            field_af0[1]->slot_05(0);
-            field_af0[2]->slot_05(0);
-            field_af0[3]->slot_05(0);
-            field_af0[4]->slot_05(0);
-            field_af0[5]->slot_05(0);
-            field_af0[6]->slot_05(0);
-            field_af0[7]->slot_05(0);
-            field_af0[8]->slot_05(0);
-            field_b14[0]->slot_05(show);
-            field_b14[1]->slot_05(show);
-            field_b14[2]->slot_05(show);
-            field_b14[3]->slot_05(show);
-            field_90c->slot_05(show);
+                field_aa8[0]->SelectRadio_4AF870();
+            field_abc->SetActive_14(show);
+            field_ac0->SetActive_14(show);
+            field_ac4->SetActive_14(show);
+            field_ac8->SetActive_14(show);
+            field_acc->SetActive_14(show);
+            field_af0[0]->SetActive_14(0);
+            field_af0[1]->SetActive_14(0);
+            field_af0[2]->SetActive_14(0);
+            field_af0[3]->SetActive_14(0);
+            field_af0[4]->SetActive_14(0);
+            field_af0[5]->SetActive_14(0);
+            field_af0[6]->SetActive_14(0);
+            field_af0[7]->SetActive_14(0);
+            field_af0[8]->SetActive_14(0);
+            field_b14[0]->SetActive_14(show);
+            field_b14[1]->SetActive_14(show);
+            field_b14[2]->SetActive_14(show);
+            field_b14[3]->SetActive_14(show);
+            field_90c->SetActive_14(show);
             if (show)
             {
-                field_8f0 = 1;
-                ((T507F10Self*)this)->M_509F70(field_8f8);
-                M_50A060(field_ad0->M_4BCE60());
+                rec_filter_8f0 = 1;
+                ((T507F10Self*)this)->M_509F70(player_sel_8f8);
+                M_50A060(field_ad0->GetCurLine_4BCE60());
                 SetCurrChild_4A1DD0(field_ad0);
                 M_509000();
                 g_6645c4->slot_004(g_6645c4->field_1DC, 4);
-                if (g_6645c4->field_424 != -1 && g_6645c4->M_41F840())
+                if (g_6645c4->field_424 != -1 && g_6645c4->CurrentPlayer_41F840())
                 {
                     short id = g_6645c4->field_424;
-                    field_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
+                    unit_panel_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
                 }
                 else
-                    field_b40->Set_523AD0(0, 0);
-                field_b40->slot_08(1);
+                    unit_panel_b40->Set_523AD0(0, 0);
+                unit_panel_b40->SetRedraw_20(1);
                 Hide_515210();
             }
             else
             {
-                if (field_8f8 < 1 || field_8f8 > 8)
+                if (player_sel_8f8 < 1 || player_sel_8f8 > 8)
                 {
-                    field_8f8 = 1;
-                    M_5099A0(1, 0, 0);
+                    player_sel_8f8 = 1;
+                    PlayersTab_5099A0(1, 0, 0);
                 }
                 g_6645c4->slot_004(0, 0);
                 M_50A060(-1);
-                field_914->slot_08(2);
-                SetCurrChild_4A1DD0(field_914);
+                ctl_parent_914->SetRedraw_20(2);
+                SetCurrChild_4A1DD0(ctl_parent_914);
             }
             break;
         case 6:
-            field_b5c->slot_05(show);
+            field_b5c->SetActive_14(show);
             for (i = 0; i < 5; i++)
             {
-                (&field_b88)[i]->slot_05(show);
-                field_b9c[i]->slot_05(show);
+                (&field_b88)[i]->SetActive_14(show);
+                field_b9c[i]->SetActive_14(show);
             }
-            field_90c->slot_05(show);
+            field_90c->SetActive_14(show);
             if (show)
             {
                 LoadVictory_50D960();
@@ -1819,12 +1819,12 @@ void C_scr_sed::M_507F10(int tab)
         case 8:
             for (i = 0; i < 5; i++)
             {
-                field_bc4[i]->slot_05(show);
-                field_bd8[i]->slot_05(show);
+                field_bc4[i]->SetActive_14(show);
+                field_bd8[i]->SetActive_14(show);
             }
-            field_bc4[field_bf4]->M_4AF870();
-            field_bf0->slot_05(show);
-            field_bec->slot_05(show);
+            field_bc4[field_bf4]->SelectRadio_4AF870();
+            field_bf0->SetActive_14(show);
+            field_bec->SetActive_14(show);
             if (show)
             {
                 SEDCTL(field_bc0)->Set_4B3160(field_eb4->scn_6c->Text_4CFA00(field_bf4));
@@ -1853,8 +1853,8 @@ void C_scr_sed::M_507F10(int tab)
                     break;
                 }
                 M_50A190(field_8fc, 1);
-                field_90c->slot_05(0);
-                field_914->SetCurrChild_4A1DD0(field_bc0);
+                field_90c->SetActive_14(0);
+                ctl_parent_914->SetCurrChild_4A1DD0(field_bc0);
             }
             else
             {
@@ -1867,28 +1867,28 @@ void C_scr_sed::M_507F10(int tab)
                     v = sub_5FD067(buf);
                 field_eb4->scn_6c->Set_4CF870(v, field_bf4);
                 M_50A190(0, 0);
-                field_90c->slot_05(1);
+                field_90c->SetActive_14(1);
                 ((T507F10Self*)this)->M_4378C0();
             }
             break;
         case 9:
             for (i = 0; i < 4; i++)
             {
-                field_bf8[i]->slot_05(show);
-                field_c08[i]->slot_05(show);
+                field_bf8[i]->SetActive_14(show);
+                field_c08[i]->SetActive_14(show);
             }
             if (show)
             {
                 for (i = 0; i < 4; i++)
-                    field_c08[i]->M_4B2810(0);
-                field_914->SetCurrChild_4A1DD0(field_c08[0]);
+                    field_c08[i]->SelectByValue_4B2810(0);
+                ctl_parent_914->SetCurrChild_4A1DD0(field_c08[0]);
                 field_c08[0]->M_4B2730(SEDCTL(field_c08[0])->M_4B2A30(field_eb4->scn_6c->M_4CE6A0()));
                 field_c08[1]->M_4B2730(SEDCTL(field_c08[1])->M_4B2A30(field_eb4->scn_6c->M_4CE6B0()));
                 field_c08[2]->M_4B2730(SEDCTL(field_c08[2])->M_4B2A30(field_eb4->scn_6c->M_4CE6C0()));
                 int v = SEDCTL(field_c08[3])->M_4B2A30(field_eb4->scn_6c->M_4CE6D0());
                 if (v == -1)
                 {
-                    field_c08[3]->M_4B2910(field_eb4->scn_6c->M_4CE6D0(), 0);
+                    field_c08[3]->AddText_4B2910(field_eb4->scn_6c->M_4CE6D0(), 0);
                     v = SEDCTL(field_c08[3])->M_4B2A30(field_eb4->scn_6c->M_4CE6D0());
                 }
                 field_c08[3]->M_4B2730(v);
@@ -1902,174 +1902,174 @@ void C_scr_sed::M_507F10(int tab)
             }
             break;
         case 5:
-            if (field_8f8 < 1)
-                field_8f8 = 1;
-            field_cb8->slot_05(show);
+            if (player_sel_8f8 < 1)
+                player_sel_8f8 = 1;
+            field_cb8->SetActive_14(show);
             for (i = 0; i <= field_a2c->M_4B29F0(); i++)
             {
-                field_c98[i]->slot_05(show);
-                if (i == field_8f8 - 1)
-                    field_d2c[i]->slot_05(show);
+                field_c98[i]->SetActive_14(show);
+                if (i == player_sel_8f8 - 1)
+                    field_d2c[i]->SetActive_14(show);
                 else
                 {
-                    field_d2c[i]->slot_05(0);
-                    field_ccc[i][0]->slot_05(show);
-                    field_ccc[i][1]->slot_05(show);
-                    field_ccc[i][2]->slot_05(show);
+                    field_d2c[i]->SetActive_14(0);
+                    field_ccc[i][0]->SetActive_14(show);
+                    field_ccc[i][1]->SetActive_14(show);
+                    field_ccc[i][2]->SetActive_14(show);
                 }
             }
-            field_cbc->slot_05(show);
-            field_cc0->slot_05(show);
-            field_cc4->slot_05(show);
-            field_cc8->slot_05(show);
-            field_90c->slot_05(show);
+            field_cbc->SetActive_14(show);
+            field_cc0->SetActive_14(show);
+            field_cc4->SetActive_14(show);
+            field_cc8->SetActive_14(show);
+            field_90c->SetActive_14(show);
             if (show)
-                M_50DC00(field_8f8 - 1);
+                M_50DC00(player_sel_8f8 - 1);
             else
-                M_50DB40(field_8f8 - 1);
+                M_50DB40(player_sel_8f8 - 1);
             break;
         case 7:
             if (show == 0)
             {
-                field_90c->slot_05(1);
-                Fill_514FE0(field_8ec, field_c20->M_4B29F0());
-                field_8ec = 0;
+                field_90c->SetActive_14(1);
+                Fill_514FE0(unit_list_kind_8ec, field_c20->M_4B29F0());
+                unit_list_kind_8ec = 0;
             }
             else
             {
-                field_8ec = 0;
-                field_90c->slot_05(0);
+                unit_list_kind_8ec = 0;
+                field_90c->SetActive_14(0);
                 field_c1c->SetState_F4(field_eb4->scn_6c->M_5C1A30(2));
                 if (field_eb4->scn_6c->view_x_61f0 == -1)
-                    field_c74->M_4AF980(1);
+                    field_c74->SetDisabled_4AF980(1);
                 else
-                    field_c74->M_4AF980(0);
-                if (field_8f8 != 0)
-                    field_c20->M_4B2730(field_8f8 - 1);
+                    field_c74->SetDisabled_4AF980(0);
+                if (player_sel_8f8 != 0)
+                    field_c20->M_4B2730(player_sel_8f8 - 1);
                 else
                 {
                     field_c20->M_4B2730(0);
-                    field_8f8 = 1;
+                    player_sel_8f8 = 1;
                 }
             }
-            field_c18->slot_05(show);
-            field_c1c->slot_05(show);
-            field_c20->slot_05(show);
+            field_c18->SetActive_14(show);
+            field_c1c->SetActive_14(show);
+            field_c20->SetActive_14(show);
             if (show)
-                field_c20->M_4B2810(field_8f8 - 1);
+                field_c20->SelectByValue_4B2810(player_sel_8f8 - 1);
             else
-                field_8f8 = field_c20->M_4B29F0() + 1;
-            field_c44->slot_05(show);
-            field_c24->slot_05(show);
-            field_c28->slot_05(show);
+                player_sel_8f8 = field_c20->M_4B29F0() + 1;
+            field_c44->SetActive_14(show);
+            field_c24->SetActive_14(show);
+            field_c28->SetActive_14(show);
             for (i = 0; i < 3; i++)
             {
-                field_c2c[i]->slot_05(show);
-                field_c38[i]->slot_05(show);
+                field_c2c[i]->SetActive_14(show);
+                field_c38[i]->SetActive_14(show);
             }
-            field_c48->slot_05(show);
-            field_c4c->slot_05(show);
-            SEDCTL(field_c50)->slot_05(show);
-            field_c58->slot_05(show);
-            field_c60->slot_05(show);
-            field_c64->slot_05(show);
-            field_c68->slot_05(show);
-            field_c6c->slot_05(show);
-            field_c70->slot_05(show);
-            field_c74->slot_05(show);
+            field_c48->SetActive_14(show);
+            field_c4c->SetActive_14(show);
+            SEDCTL(field_c50)->SetActive_14(show);
+            field_c58->SetActive_14(show);
+            field_c60->SetActive_14(show);
+            field_c64->SetActive_14(show);
+            field_c68->SetActive_14(show);
+            field_c6c->SetActive_14(show);
+            field_c70->SetActive_14(show);
+            field_c74->SetActive_14(show);
             break;
         case 10:
-            field_d4c->slot_05(show);
-            field_d54->slot_05(show);
-            field_d58->slot_05(show);
-            field_d5c->slot_05(show);
-            field_d60->slot_05(show);
-            field_d74->slot_05(show);
-            field_d6c->slot_05(show);
-            field_d64->slot_05(show);
-            field_d68->slot_05(show);
-            field_d78->slot_05(show);
-            field_d7c->slot_05(show);
-            field_d80->slot_05(show);
-            field_d84->slot_05(show);
-            field_d88->slot_05(show);
-            field_90c->slot_05(show);
-            field_b40->slot_05(0);
+            field_d4c->SetActive_14(show);
+            field_d54->SetActive_14(show);
+            field_d58->SetActive_14(show);
+            field_d5c->SetActive_14(show);
+            field_d60->SetActive_14(show);
+            field_d74->SetActive_14(show);
+            field_d6c->SetActive_14(show);
+            field_d64->SetActive_14(show);
+            field_d68->SetActive_14(show);
+            field_d78->SetActive_14(show);
+            field_d7c->SetActive_14(show);
+            field_d80->SetActive_14(show);
+            field_d84->SetActive_14(show);
+            field_d88->SetActive_14(show);
+            field_90c->SetActive_14(show);
+            unit_panel_b40->SetActive_14(0);
             M_516920();
             if (show == 1)
             {
                 g_6645c4->slot_004(0, 0);
                 SEDPL->M_4AD800();
-                field_80c = 0;
-                field_810 = -1;
-                field_814 = 0;
-                field_818 = -1;
-                field_81c = -1;
-                field_820 = -1;
-                field_824 = -1;
-                field_828 = -1;
-                field_82c = -1;
-                field_830 = -1;
-                field_834 = 0;
-                field_8a4 = -1;
-                field_8a8 = -1;
-                field_8ac = -1;
-                field_8b0 = -1;
+                trig_source_80c = 0;
+                trig_source_id_810 = -1;
+                trig_target_814 = 0;
+                trig_target_id_818 = -1;
+                pick_area_81c = -1;
+                pick_area_820 = -1;
+                pick_area_824 = -1;
+                pick_area_828 = -1;
+                pick_x_82c = -1;
+                pick_y_830 = -1;
+                pick_count_834 = 0;
+                trig_sel_8a4 = -1;
+                cond_sel_8a8 = -1;
+                effect_val_8ac = -1;
+                cond_val_8b0 = -1;
                 list[0] = field_da8;
                 list[1] = field_da0;
                 list[2] = field_dc4;
                 list[3] = field_d98;
                 slot54_4A1FF0(list, 4);
-                field_e34->slot_53(0, 0);
+                field_e34->SetTabLinks_D4(0, 0);
                 M_5162E0(-1);
-                field_8a4 = field_d4c->M_4BD3E0();
-                int t = field_d4c->M_4BD5B0(field_8a4);
+                trig_sel_8a4 = field_d4c->GetSelection_4BD3E0();
+                int t = field_d4c->GetLineValue_4BD5B0(trig_sel_8a4);
                 M_5181C0(t, 0, -1);
-                M_516600(t);
+                ShowTrigger_516600(t);
                 field_8f4 = 1;
                 field_e1c->M_4B28B0(1);
                 M_519890();
                 SEDCTL(field_d4c)->M_4B67D0(1);
-                field_d4c->slot_08(2);
+                field_d4c->SetRedraw_20(2);
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
+                field_d6c->SetRedraw_20(2);
             }
             else
             {
-                int t = field_d4c->M_4BD5B0(field_8a4);
-                int s = field_8a8;
+                int t = field_d4c->GetLineValue_4BD5B0(trig_sel_8a4);
+                int s = cond_sel_8a8;
                 M_518850(t);
                 M_519230(t, s);
-                field_d94->slot_05(0);
-                field_d98->slot_05(0);
-                field_d9c->slot_05(0);
-                field_da0->slot_05(0);
-                field_da4->slot_05(0);
-                field_da8->slot_05(0);
-                field_dac->slot_05(0);
-                field_db0[0]->slot_05(0);
-                field_db0[1]->slot_05(0);
-                field_db8->slot_05(0);
-                field_dbc[0]->slot_05(0);
-                field_dbc[1]->slot_05(0);
-                field_dc4->slot_05(0);
-                field_dc8->slot_05(0);
-                field_dcc->slot_05(0);
-                field_dd0[0]->slot_05(0);
-                field_dd0[1]->slot_05(0);
+                field_d94->SetActive_14(0);
+                field_d98->SetActive_14(0);
+                field_d9c->SetActive_14(0);
+                field_da0->SetActive_14(0);
+                field_da4->SetActive_14(0);
+                field_da8->SetActive_14(0);
+                field_dac->SetActive_14(0);
+                field_db0[0]->SetActive_14(0);
+                field_db0[1]->SetActive_14(0);
+                field_db8->SetActive_14(0);
+                field_dbc[0]->SetActive_14(0);
+                field_dbc[1]->SetActive_14(0);
+                field_dc4->SetActive_14(0);
+                field_dc8->SetActive_14(0);
+                field_dcc->SetActive_14(0);
+                field_dd0[0]->SetActive_14(0);
+                field_dd0[1]->SetActive_14(0);
             }
             break;
         }
     }
     if (tab != 0xb)
     {
-        field_8d8 = tab;
+        tab_8d8 = tab;
         if (tab)
-            field_918[tab - 1]->M_4AF870();
-        slot_20(field_14, field_18);
-        slot_08(1);
+            field_918[tab - 1]->SelectRadio_4AF870();
+        Resize_50(width_14, height_18);
+        SetRedraw_20(1);
     }
-    field_901 = 1;
+    mark_unsaved_901 = 1;
 }
 #endif
 
@@ -2092,7 +2092,7 @@ void C_scr_sed::M_509000()
     int t = g_6645c4->field_424;
     if (t != -1)
     {
-        T509000Obj* o = ((T509000Player*)field_eb4->players_4c[field_8f8])->objs_74[t];
+        T509000Obj* o = ((T509000Player*)field_eb4->players_4c[player_sel_8f8])->objs_74[t];
         if (o && o->type_4 == 0x50 && o->id_16 == 0x1b)
         {
             g_6645c4->slot_004(0x15, 0);
@@ -2113,7 +2113,7 @@ void C_scr_sed::M_509060(int mode, int show)
         int on;
         if (pass == 0)
         {
-            m = field_8dc;
+            m = gen_mode_8dc;
             on = 0;
         }
         else
@@ -2128,34 +2128,34 @@ void C_scr_sed::M_509060(int mode, int show)
         switch (m)
         {
         case 3:
-            field_96c->slot_05(on);
-            field_970->slot_05(on);
-            field_974->slot_05(on);
-            field_978->slot_05(on);
-            field_97c->slot_05(on);
-            field_980->slot_05(on);
+            field_96c->SetActive_14(on);
+            field_970->SetActive_14(on);
+            field_974->SetActive_14(on);
+            field_978->SetActive_14(on);
+            field_97c->SetActive_14(on);
+            field_980->SetActive_14(on);
             if (on)
-                field_914->SetCurrChild_4A1DD0(field_980);
+                ctl_parent_914->SetCurrChild_4A1DD0(field_980);
             break;
         case 2:
-            field_96c->slot_05(on);
-            field_970->slot_05(on);
-            field_974->slot_05(on);
-            field_978->slot_05(on);
-            field_984->slot_05(on);
-            field_988->slot_05(on);
+            field_96c->SetActive_14(on);
+            field_970->SetActive_14(on);
+            field_974->SetActive_14(on);
+            field_978->SetActive_14(on);
+            field_984->SetActive_14(on);
+            field_988->SetActive_14(on);
             break;
         case 1:
-            field_96c->slot_05(on);
-            field_970->slot_05(on);
-            field_964->slot_05(on);
-            field_968->slot_05(on);
+            field_96c->SetActive_14(on);
+            field_970->SetActive_14(on);
+            field_964->SetActive_14(on);
+            field_968->SetActive_14(on);
             break;
         }
     }
-    field_8dc = mode;
-    field_948[mode - 1]->M_4AF870();
-    field_914->slot_08(1);
+    gen_mode_8dc = mode;
+    field_948[mode - 1]->SelectRadio_4AF870();
+    ctl_parent_914->SetRedraw_20(1);
 }
 
 // 0x5091B0 — switch the "units" tab sub-mode (3..5): hide the old mode's
@@ -2186,36 +2186,36 @@ void C_scr_sed::M_5091B0(int mode, int show)
         {
         case 5:
             for (i = 0; i < 3; i++)
-                (&field_b48)[i]->slot_05(on);
+                (&field_b48)[i]->SetActive_14(on);
             for (i = 0; i < 2; i++)
             {
-                field_b54[i]->slot_05(on);
-                (&field_b68)[i]->slot_05(on);
+                field_b54[i]->SetActive_14(on);
+                (&field_b68)[i]->SetActive_14(on);
             }
-            field_90c->slot_05(on);
-            field_b60->slot_05(on);
-            field_b70->slot_05(on);
-            field_b74->slot_05(on);
-            field_b7c->slot_05(on);
-            field_b80->slot_05(on);
-            field_b84->slot_05(on);
+            field_90c->SetActive_14(on);
+            field_b60->SetActive_14(on);
+            field_b70->SetActive_14(on);
+            field_b74->SetActive_14(on);
+            field_b7c->SetActive_14(on);
+            field_b80->SetActive_14(on);
+            field_b84->SetActive_14(on);
             if (on == 1)
-                field_914->SetCurrChild_4A1DD0(field_b80);
+                ctl_parent_914->SetCurrChild_4A1DD0(field_b80);
             break;
         case 4:
-            field_bb8->slot_05(on);
-            field_bbc->slot_05(on);
+            field_bb8->SetActive_14(on);
+            field_bbc->SetActive_14(on);
             break;
         case 3:
-            field_bb0->slot_05(on);
-            field_bb4->slot_05(on);
+            field_bb0->SetActive_14(on);
+            field_bb4->SetActive_14(on);
             break;
         }
     }
     field_8e0 = mode;
-    field_b9c[mode - 1]->M_4AF870();
-    field_908->slot_08(2);
-    field_914->slot_08(1);
+    field_b9c[mode - 1]->SelectRadio_4AF870();
+    field_908->SetRedraw_20(2);
+    ctl_parent_914->SetRedraw_20(1);
 }
 
 // 0x509320 — brush size button i (1..5): mark it and set the game's brush
@@ -2225,10 +2225,10 @@ void C_scr_sed::M_509320(int i)
 {
     if (i)
     {
-        field_8e4 = i;
-        field_998[i - 1]->M_4AF870();
+        brush_size_8e4 = i;
+        field_998[i - 1]->SelectRadio_4AF870();
         int sz;
-        switch (field_8e4)
+        switch (brush_size_8e4)
         {
         case 1:
             sz = 1;
@@ -2248,7 +2248,7 @@ void C_scr_sed::M_509320(int i)
         default:
             sz = 2;
         }
-        g_6645c4->field_42E = sz;
+        g_6645c4->editorBrushSize_42E = sz;
     }
 }
 
@@ -2264,7 +2264,7 @@ void C_scr_sed::M_5093F0(int mode, int show)
         int i;
         if (pass == 0)
         {
-            m = field_8e8;
+            m = list_mode_8e8;
             on = 0;
         }
         else
@@ -2277,54 +2277,54 @@ void C_scr_sed::M_5093F0(int mode, int show)
             on = 1;
         }
         FillList_515F40(m);
-        field_994->slot_05(on);
+        field_994->SetActive_14(on);
         for (i = 0; i < 5; i++)
         {
-            field_998[i]->slot_05(on);
-            (&field_9ac)[i]->slot_05(on);
+            field_998[i]->SetActive_14(on);
+            (&field_9ac)[i]->SetActive_14(on);
         }
         switch (m)
         {
         case 1:
-            field_9f0->slot_05(on);
-            field_9ec->slot_05(on);
+            list_9f0->SetActive_14(on);
+            field_9ec->SetActive_14(on);
             if (on)
             {
-                M_509930(SEDCTL(field_9f0)->M_4BD5A0());
+                M_509930(SEDCTL(list_9f0)->M_4BD5A0());
                 g_6645c4->slot_004(9, 0);
             }
             else
                 g_6645c4->slot_004(0, 0);
             break;
         case 4:
-            field_9f0->slot_05(0);
-            field_9ec->slot_05(0);
-            field_994->slot_05(0);
+            list_9f0->SetActive_14(0);
+            field_9ec->SetActive_14(0);
+            field_994->SetActive_14(0);
             for (i = 0; i < 5; i++)
             {
-                field_998[i]->slot_05(0);
-                (&field_9ac)[i]->slot_05(0);
+                field_998[i]->SetActive_14(0);
+                (&field_9ac)[i]->SetActive_14(0);
             }
             if (on)
             {
-                field_9f8->slot_05(on);
-                field_a0c->slot_05(on);
-                field_9fc->slot_05(on);
-                field_a00->slot_05(on);
-                field_a04->slot_05(on);
-                field_a08->slot_05(on);
-                field_a10->slot_05(1);
+                field_9f8->SetActive_14(on);
+                field_a0c->SetActive_14(on);
+                field_9fc->SetActive_14(on);
+                field_a00->SetActive_14(on);
+                field_a04->SetActive_14(on);
+                field_a08->SetActive_14(on);
+                field_a10->SetActive_14(1);
                 SEDCTL(field_a10)->SetState_F4(0);
-                field_a14->slot_05(0);
-                field_a18->slot_05(0);
+                field_a14->SetActive_14(0);
+                field_a18->SetActive_14(0);
                 int w, h;
                 if (field_eb4->map_34->GetSize_47F770(&w, &h))
                 {
-                    field_9fc->M_4AF980(0);
-                    field_a00->M_4AF980(0);
-                    field_a04->M_4AF980(0);
-                    field_a08->M_4AF980(0);
-                    field_a10->M_4AF980(0);
+                    field_9fc->SetDisabled_4AF980(0);
+                    field_a00->SetDisabled_4AF980(0);
+                    field_a04->SetDisabled_4AF980(0);
+                    field_a08->SetDisabled_4AF980(0);
+                    field_a10->SetDisabled_4AF980(0);
                     SEDGAME->field_42e = (short)(w > h ? w : h);
                     SEDCTL(field_9f8)->M_4AF720(0, 0x29c3);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
@@ -2332,14 +2332,14 @@ void C_scr_sed::M_5093F0(int mode, int show)
                 }
                 else
                 {
-                    field_9fc->M_4AF980(1);
-                    field_a00->M_4AF980(1);
-                    field_a04->M_4AF980(1);
-                    field_a08->M_4AF980(1);
-                    field_a10->M_4AF980(1);
+                    field_9fc->SetDisabled_4AF980(1);
+                    field_a00->SetDisabled_4AF980(1);
+                    field_a04->SetDisabled_4AF980(1);
+                    field_a08->SetDisabled_4AF980(1);
+                    field_a10->SetDisabled_4AF980(1);
                     SEDCTL(field_a10)->SetState_F4(0);
-                    field_a14->slot_05(0);
-                    field_a18->slot_05(0);
+                    field_a14->SetActive_14(0);
+                    field_a18->SetActive_14(0);
                     SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
                     g_6645c4->slot_004(0x11, 0);
@@ -2347,39 +2347,39 @@ void C_scr_sed::M_5093F0(int mode, int show)
             }
             else
             {
-                field_9f8->slot_05(0);
-                field_9fc->slot_05(0);
-                field_a00->slot_05(0);
-                field_a04->slot_05(0);
-                field_a08->slot_05(0);
-                field_a0c->slot_05(0);
-                field_a10->slot_05(0);
+                field_9f8->SetActive_14(0);
+                field_9fc->SetActive_14(0);
+                field_a00->SetActive_14(0);
+                field_a04->SetActive_14(0);
+                field_a08->SetActive_14(0);
+                field_a0c->SetActive_14(0);
+                field_a10->SetActive_14(0);
                 SEDCTL(field_a10)->SetState_F4(0);
-                field_a14->slot_05(0);
-                field_a18->slot_05(0);
-                M_509320(field_8e4);
+                field_a14->SetActive_14(0);
+                field_a18->SetActive_14(0);
+                M_509320(brush_size_8e4);
                 g_6645c4->slot_004(0, 0);
             }
             break;
         case 2:
-            field_9ec->slot_05(on);
-            field_9f0->slot_05(on);
+            field_9ec->SetActive_14(on);
+            list_9f0->SetActive_14(on);
             if (on)
             {
-                M_509970(SEDCTL(field_9f0)->M_4BCE60());
+                M_509970(SEDCTL(list_9f0)->M_4BCE60());
                 g_6645c4->slot_004(10, 0);
             }
             else
                 g_6645c4->slot_004(0, 0);
             break;
         case 3:
-            field_9f0->slot_05(0);
-            field_9ec->slot_05(0);
-            field_994->slot_05(0);
+            list_9f0->SetActive_14(0);
+            field_9ec->SetActive_14(0);
+            field_994->SetActive_14(0);
             for (i = 0; i < 5; i++)
             {
-                field_998[i]->slot_05(0);
-                (&field_9ac)[i]->slot_05(0);
+                field_998[i]->SetActive_14(0);
+                (&field_9ac)[i]->SetActive_14(0);
             }
             if (on)
                 g_6645c4->slot_004(0x13, 0);
@@ -2387,28 +2387,28 @@ void C_scr_sed::M_5093F0(int mode, int show)
                 g_6645c4->slot_004(0, 0);
             break;
         case 5:
-            field_9f0->slot_05(on);
-            field_9ec->slot_05(on);
-            field_994->slot_05(on);
+            list_9f0->SetActive_14(on);
+            field_9ec->SetActive_14(on);
+            field_994->SetActive_14(on);
             for (i = 0; i < 5; i++)
             {
-                field_998[i]->slot_05(on);
-                (&field_9ac)[i]->slot_05(on);
+                field_998[i]->SetActive_14(on);
+                (&field_9ac)[i]->SetActive_14(on);
             }
-            M_509320(field_8e4);
+            M_509320(brush_size_8e4);
             if (on)
             {
-                SEDCTL(field_9f0)->M_4BCEB0(0);
-                g_6645c4->slot_004(0x7c, SEDCTL(field_9f0)->M_4BD5A0());
+                SEDCTL(list_9f0)->M_4BCEB0(0);
+                g_6645c4->slot_004(0x7c, SEDCTL(list_9f0)->M_4BD5A0());
             }
             else
                 g_6645c4->slot_004(0, 0);
             break;
         }
     }
-    field_8e8 = mode;
-    field_9c4[mode - 1]->M_4AF870();
-    field_914->slot_08(1);
+    list_mode_8e8 = mode;
+    field_9c4[mode - 1]->SelectRadio_4AF870();
+    ctl_parent_914->SetRedraw_20(1);
 }
 
 // 0x509930 — select terrain v: store it in the game (+0x42A) and select its
@@ -2416,8 +2416,8 @@ void C_scr_sed::M_5093F0(int mode, int show)
 MATCH_FUNC(0x509930)
 void C_scr_sed::M_509930(short v)
 {
-    g_6645c4->field_42A = v;
-    field_9f0->Hook_4B60B0(1, field_9f0->M_4BD400(v), 1);
+    g_6645c4->editorTerrain_42A = v;
+    list_9f0->MoveSelection_4B60B0(1, list_9f0->FindValue_4BD400(v), 1);
 }
 
 // 0x509970 — select elevation line v: store it in the game (+0x42C), select
@@ -2425,8 +2425,8 @@ void C_scr_sed::M_509930(short v)
 MATCH_FUNC(0x509970)
 void C_scr_sed::M_509970(int v)
 {
-    g_6645c4->field_42C = v;
-    field_9f0->Hook_4B60B0(1, v, 1);
+    g_6645c4->editorElevation_42C = v;
+    list_9f0->MoveSelection_4B60B0(1, v, 1);
 }
 
 // 0x5099A0 — switch the players tab to player `player` (1..8): with `save`,
@@ -2463,16 +2463,16 @@ class T5099A0Tab { public: int M_4ACB60(); };
 typedef int (__cdecl *Sprintf1_5099A0)(char* dst, const char* fmt, int v);
 typedef int (__cdecl *Sprintf0_5099A0)(char* dst, const char* fmt);
 #define SCN5099A0 ((T5099A0Scn*)field_eb4->scn_6c)
-#define PL5099A0 ((T5099A0Pl*)field_eb4->players_4c[field_8f8])
+#define PL5099A0 ((T5099A0Pl*)field_eb4->players_4c[player_sel_8f8])
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5099A0)
-void C_scr_sed::M_5099A0(short player, char save, char load)
+void C_scr_sed::PlayersTab_5099A0(short player, char save, char load)
 {
     int v;
     char buf[32];
     char name[1024];
-    int old = field_8f8;
+    int old = player_sel_8f8;
     if (!old)
         old = 8;
     else
@@ -2521,14 +2521,14 @@ void C_scr_sed::M_5099A0(short player, char save, char load)
         }
         SEDPL->SetTab_4ACB40(field_a9c->M_4B2A90());
     }
-    field_8f8 = player;
+    player_sel_8f8 = player;
     int np = player;
     if (!np)
         np = 8;
     else
         np--;
-    field_a28->M_4B2810(player);
-    g_6645c4->slot_005(player);
+    field_a28->SelectByValue_4B2810(player);
+    g_6645c4->SelectPlayer_014(player);
     if (load == 1)
     {
         SetVisible_514450(1);
@@ -2551,9 +2551,9 @@ void C_scr_sed::M_5099A0(short player, char save, char load)
         {
             ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", sid);
             SEDCTL(field_a98)->Set_4B3160(buf);
-            field_a98->slot_08(2);
+            field_a98->SetRedraw_20(2);
             name[0] = 0;
-            g_6645c4->slot09_41C920(sid, name, 0xff);
+            g_6645c4->GetString_41C920(sid, name, 0xff);
             if (strcmp(name, g_662be0))
                 SEDCTL(field_a74)->Set_4B3160(name);
         }
@@ -2561,15 +2561,15 @@ void C_scr_sed::M_5099A0(short player, char save, char load)
         ((C_vt622744*)field_a84[1])->M_4B2730(SCN5099A0->Color_4CEDA0(np) - 1);
         field_a30->M_4B2730(SCN5099A0->Age_5C1A40(np));
         int sel = SEDCTL(field_a8c)->M_4B2A30(SCN5099A0->Ai_4CEAF0(np, 0));
-        field_a9c->M_4B2740(((T5099A0Tab*)g_6645c4->M_41F840())->M_4ACB60());
+        field_a9c->M_4B2740(((T5099A0Tab*)g_6645c4->CurrentPlayer_41F840())->M_4ACB60());
         if (SCN5099A0->AiMode_4CEAE0(np) == 1)
-            ((C_vt622744*)field_a8c)->M_4B2810(0);
+            ((C_vt622744*)field_a8c)->SelectByValue_4B2810(0);
         else if (SCN5099A0->AiMode_4CEAE0(np) == 2)
-            ((C_vt622744*)field_a8c)->M_4B2810(1);
+            ((C_vt622744*)field_a8c)->SelectByValue_4B2810(1);
         else if (sel < 0)
-            ((C_vt622744*)field_a8c)->M_4B2810(0);
+            ((C_vt622744*)field_a8c)->SelectByValue_4B2810(0);
         else
-            ((C_vt622744*)field_a8c)->M_4B2810(sel);
+            ((C_vt622744*)field_a8c)->SelectByValue_4B2810(sel);
     }
 }
 #pragma function(strcpy)
@@ -2611,24 +2611,24 @@ public:
 MATCH_FUNC(0x509F70)
 void C_scr_sed::M_509F70(int player)
 {
-    T509F70Player* p = (T509F70Player*)g_6645c4->M_41F840();
+    T509F70Player* p = (T509F70Player*)g_6645c4->CurrentPlayer_41F840();
     float x = p->x_168;
     float y = p->y_16c;
     short a = p->a_170;
     short b = p->b_172;
     ((T509F70Game*)g_6645c4)->SetPlayer_14(player);
-    field_8f8 = player;
-    T509F70Player* np = (T509F70Player*)g_6645c4->M_41F840();
+    player_sel_8f8 = player;
+    T509F70Player* np = (T509F70Player*)g_6645c4->CurrentPlayer_41F840();
     np->SetPos_4ACA30(x, y, 0);
     np->Set_4ACA10(a, b);
     ((T506210Map*)field_908)->SetPlayer_5D40C0((T41F840Player*)np);
     ((T506210Mini*)field_90c)->SetPlayer_4441C0((T41F840Player*)np);
     field_aa4->M_4B2730((short)player);
-    field_ad0->M_4BD5E0();
-    if (field_ad8)
+    field_ad0->Clear_4BD5E0();
+    if (rec_table_ad8)
     {
-        sub_5F90B0(field_ad8);
-        field_ad8 = 0;
+        sub_5F90B0(rec_table_ad8);
+        rec_table_ad8 = 0;
     }
     if (np)
         M_5152D0();
@@ -2673,7 +2673,7 @@ void C_scr_sed::M_50A060(short sel)
     else
     {
         short v = 0;
-        short id = field_ad8[sel].id_64;
+        short id = rec_table_ad8[sel].id_64;
         if (id >= 0)
         {
             T50A060World* w = (T50A060World*)field_eb4;
@@ -2704,10 +2704,10 @@ void C_scr_sed::M_50A060(short sel)
         }
         C_vt62C1E0* g = g_6645c4;
         g->field_428 = 0;
-        g->field_424 = field_ad8[sel].id_64;
+        g->field_424 = rec_table_ad8[sel].id_64;
         g->field_426 = v;
     }
-    field_ad0->Hook_4B60B0(1, sel, 1);
+    field_ad0->MoveSelection_4B60B0(1, sel, 1);
 }
 #endif
 
@@ -2716,8 +2716,8 @@ extern unsigned (__cdecl *g_61C3C8)();   // timeGetTime
 MATCH_FUNC(0x50A190)
 void C_scr_sed::M_50A190(int a1, int on)
 {
-    field_bc0->slot_05(on);
-    field_914->slot_08(1);
+    field_bc0->SetActive_14(on);
+    ctl_parent_914->SetRedraw_20(1);
 }
 
 // 0x50A1C0 — slot +0x50 (resize): base resize, re-layout (0x511830), base
@@ -2736,9 +2736,9 @@ int C_scr_sed::Resize_50A1C0(int w, int h)
 MATCH_FUNC(0x50A1F0)
 int C_scr_sed::Tick_50A1F0()
 {
-    if (g_6645c4->field_1D8 == 7)
+    if (g_6645c4->gameMode_1D8 == 7)
     {
-        int obj = g_6645c4->M_41F840()->field_1a4;
+        int obj = g_6645c4->CurrentPlayer_41F840()->field_1a4;
         if (obj != (int)field_b24)
         {
             field_b24 = (struct TSed515120*)obj;
@@ -2746,12 +2746,12 @@ int C_scr_sed::Tick_50A1F0()
             M_515F00();
         }
         unsigned now = g_61C3C8();
-        if (field_ebc - now >= field_eb8 && !g_66EA48.Get_47DA00())
+        if (field_ebc - now >= field_eb8 && !g_66EA48.GetFocusPanel_47DA00())
         {
-            field_908->slot_08(1);
+            field_908->SetRedraw_20(1);
             if (field_ec4 - now >= field_ec0)
             {
-                field_90c->slot_08(1);
+                field_90c->SetRedraw_20(1);
                 field_ec4 = now;
             }
         }
@@ -2773,13 +2773,13 @@ MATCH_FUNC(0x50A2A0)
 int C_scr_sed::Mouse_50A2A0(int x, int y, int a3, int a4)
 {
     int found = 0;
-    field_910->slot_05(0);
-    T4A2280Node* n = field_58;
+    help_text_910->SetActive_14(0);
+    T4A2280Node* n = first_child_58;
     if (n)
     {
         for (; n; n = n->field_8)
         {
-            if (n->field_0->field_6c == 1 && n->field_0->slot_51(x, y) == 1)
+            if (n->field_0->active_6c == 1 && n->field_0->Contains_CC(x, y) == 1)
             {
                 int id = ((T50A2A0Panel*)n->field_0)->GetId_4A21A0();
                 if (id >= 0)
@@ -2788,8 +2788,8 @@ int C_scr_sed::Mouse_50A2A0(int x, int y, int a3, int a4)
                     if (text)
                     {
                         found = 1;
-                        ((T50A2A0Txt*)field_910)->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, 0, -1);
-                        field_910->slot_05(1);
+                        ((T50A2A0Txt*)help_text_910)->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, 0, -1);
+                        help_text_910->SetActive_14(1);
                     }
                 }
             }
@@ -2797,9 +2797,9 @@ int C_scr_sed::Mouse_50A2A0(int x, int y, int a3, int a4)
         if (found == 1)
             goto done;
     }
-    for (n = field_914->field_58; n; n = n->field_8)
+    for (n = ctl_parent_914->first_child_58; n; n = n->field_8)
     {
-        if (n->field_0->field_6c == 1 && n->field_0->slot_51(x, y) == 1)
+        if (n->field_0->active_6c == 1 && n->field_0->Contains_CC(x, y) == 1)
         {
             int id = ((T50A2A0Panel*)n->field_0)->GetId_4A21A0();
             if (id >= 0)
@@ -2807,14 +2807,14 @@ int C_scr_sed::Mouse_50A2A0(int x, int y, int a3, int a4)
                 char* text = GetString_4A2180(id);
                 if (text)
                 {
-                    ((T50A2A0Txt*)field_910)->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, 0, -1);
-                    field_910->slot_05(1);
+                    ((T50A2A0Txt*)help_text_910)->M_4B6C60(0, text, 0xff, 0, 0, 0, 0, -1, 0, -1);
+                    help_text_910->SetActive_14(1);
                 }
             }
         }
     }
 done:
-    field_910->slot_08(2);
+    help_text_910->SetRedraw_20(2);
     return M_4A6570(x, y, a3, a4);
 }
 
@@ -2826,7 +2826,7 @@ extern int g_772208;
 MATCH_FUNC(0x50A3E0)
 int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 {
-    if (g_66EA48.Get_47DA00())
+    if (g_66EA48.GetFocusPanel_47DA00())
         return 0;
     if (alt)
         return 0;
@@ -2886,13 +2886,13 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
             }
             else if (g_772208 > 1)
                 g_772208 = 0;
-            field_908->slot_08(2);
+            field_908->SetRedraw_20(2);
             return 0;
         case 'X':
         case 'x':
             if (g_6645c4->Get9B4_421850() == 1)
             {
-                M_51A2E0();
+                ExportStrings_51A2E0();
                 return 0;
             }
             break;
@@ -2900,7 +2900,7 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
         case 'z':
             if (g_6645c4->Get9B4_421850() == 1)
             {
-                M_519B40();
+                DumpTriggers_519B40();
                 return 0;
             }
             break;
@@ -2921,48 +2921,48 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
     case '5': case '6': case '7': case '8':
     {
         int d = key - '0';
-        if (field_8d8 == 7 && d > 0)
+        if (tab_8d8 == 7 && d > 0)
         {
-            Fill_514FE0(field_8ec, field_c20->M_4B29F0());
+            Fill_514FE0(unit_list_kind_8ec, field_c20->M_4B29F0());
             field_c20->M_4B2730(d - 1);
-            slot_49(field_c20, 3, 0, 0);
-            M_5099A0(d, 0, 0);
-            field_8f8 = d;
-            M_514980(field_8ec, field_c20->M_4B29F0());
+            Notify_C4(field_c20, 3, 0, 0);
+            PlayersTab_5099A0(d, 0, 0);
+            player_sel_8f8 = d;
+            FillUnitLists_514980(unit_list_kind_8ec, field_c20->M_4B29F0());
             return 0;
         }
-        if (field_8d8 == 3 && d > 0)
+        if (tab_8d8 == 3 && d > 0)
         {
-            if (field_914->field_3c)
+            if (ctl_parent_914->curr_child_3c)
                 return 0;
             field_a28->M_4B2730(d);
-            slot_49(field_a28, 0, 0, 0);
+            Notify_C4(field_a28, 0, 0, 0);
             return 0;
         }
-        if (field_8d8 == 4)
+        if (tab_8d8 == 4)
         {
             field_aa4->M_4B2730(d);
-            slot_49(field_aa4, 0, 0, 0);
+            Notify_C4(field_aa4, 0, 0, 0);
             return 0;
         }
-        if (field_8d8 == 5)
+        if (tab_8d8 == 5)
         {
             if (d <= 0)
                 return 0;
             field_cb8->M_4B2730(d - 1);
-            slot_49(field_cb8, 1, 0, 0);
+            Notify_C4(field_cb8, 1, 0, 0);
             return 0;
         }
         if (d > 0)
         {
-            M_5099A0(d, 0, 0);
-            field_8f8 = d;
+            PlayersTab_5099A0(d, 0, 0);
+            player_sel_8f8 = d;
         }
         return 0;
     }
     case 9:
-        if (field_8d8 == 3 && !field_914->field_3c)
-            field_914->SetCurrChild_4A1DD0(field_a54[0]);
+        if (tab_8d8 == 3 && !ctl_parent_914->curr_child_3c)
+            ctl_parent_914->SetCurrChild_4A1DD0(field_a54[0]);
         return 0;
     case 0x1b:
         M_50D610();
@@ -3001,104 +3001,104 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         return 0;
     if (who != field_908)
     {
-        if (field_7ec)
-            SEDPL->M_4AD680(field_7ec, 0);
-        if (field_7f0)
-            SEDPL->M_4AD680(field_7f0, 0);
-        if (field_80c)
-            SEDPL->M_4AD680(field_80c, 0);
-        if (field_814)
-            SEDPL->M_4AD680(field_814, 0);
+        if (pick_unit1_7ec)
+            SEDPL->M_4AD680(pick_unit1_7ec, 0);
+        if (pick_unit2_7f0)
+            SEDPL->M_4AD680(pick_unit2_7f0, 0);
+        if (trig_source_80c)
+            SEDPL->M_4AD680(trig_source_80c, 0);
+        if (trig_target_814)
+            SEDPL->M_4AD680(trig_target_814, 0);
     }
     if (code == 0)
     {
         if (who == field_980 || who == field_a54[0] || who == field_a54[1] ||
             who == field_a54[2] || who == field_a54[3] || who == field_a74 ||
             who == field_b80 || who == field_b84 || who == field_bc0)
-            field_900 = 1;
+            unsaved_900 = 1;
     }
     if (who == field_908)
     {
         if (code == 0x10)
         {
             SEDPL->M_4AD800();
-            if (field_8d4 == 1)
-                field_7ec = (TSedObj*)id1;
-            if (field_8d4 == 2)
-                field_7f0 = (TSedObj*)id1;
-            if (field_7ec)
-                SEDPL->M_4AD680(field_7ec, 0);
-            if (field_7f0)
-                SEDPL->M_4AD680(field_7f0, 0);
-            if (field_8d4 == 5)
+            if (pick_mode_8d4 == 1)
+                pick_unit1_7ec = (TSedObj*)id1;
+            if (pick_mode_8d4 == 2)
+                pick_unit2_7f0 = (TSedObj*)id1;
+            if (pick_unit1_7ec)
+                SEDPL->M_4AD680(pick_unit1_7ec, 0);
+            if (pick_unit2_7f0)
+                SEDPL->M_4AD680(pick_unit2_7f0, 0);
+            if (pick_mode_8d4 == 5)
             {
-                field_80c = (TSedObj*)id1;
-                field_810 = ((TSedObj*)id1)->id_4;
-                field_838[field_834] = field_810;
-                field_834++;
+                trig_source_80c = (TSedObj*)id1;
+                trig_source_id_810 = ((TSedObj*)id1)->id_4;
+                pick_ids_838[pick_count_834] = trig_source_id_810;
+                pick_count_834++;
             }
-            if (field_8d4 == 6)
+            if (pick_mode_8d4 == 6)
             {
-                field_814 = (TSedObj*)id1;
-                field_818 = ((TSedObj*)id1)->id_4;
+                trig_target_814 = (TSedObj*)id1;
+                trig_target_id_818 = ((TSedObj*)id1)->id_4;
             }
-            if (field_80c)
-                SEDPL->M_4AD680(field_80c, 0);
-            if (field_814)
-                SEDPL->M_4AD680(field_814, 0);
+            if (trig_source_80c)
+                SEDPL->M_4AD680(trig_source_80c, 0);
+            if (trig_target_814)
+                SEDPL->M_4AD680(trig_target_814, 0);
             g_6645c4->slot_004(0, 0);
             return 1;
         }
         if (code == 0x19)
         {
-            field_814 = (TSedObj*)id2;
+            trig_target_814 = (TSedObj*)id2;
             if (id2)
             {
-                field_818 = ((TSedObj*)id2)->id_4;
-                if (field_814)
-                    SEDPL->M_4AD680(field_814, 0);
+                trig_target_id_818 = ((TSedObj*)id2)->id_4;
+                if (trig_target_814)
+                    SEDPL->M_4AD680(trig_target_814, 0);
             }
-            field_82c = -1;
-            field_830 = -1;
+            pick_x_82c = -1;
+            pick_y_830 = -1;
             SEDCTL(field_908)->M_5D40F0(-1, -1, -1, -1);
             g_6645c4->slot_004(0, 0);
             return 1;
         }
         if (code == 0x1a)
         {
-            field_82c = id1;
-            field_830 = id2;
-            if (field_814)
-                SEDPL->M_4AD860(field_814);
-            field_814 = 0;
-            field_818 = -1;
+            pick_x_82c = id1;
+            pick_y_830 = id2;
+            if (trig_target_814)
+                SEDPL->M_4AD860(trig_target_814);
+            trig_target_814 = 0;
+            trig_target_id_818 = -1;
             g_6645c4->slot_004(0, 0);
             return 1;
         }
         if (code == 0x11)
         {
             SEDCTL(field_908)->GetRect_5D4190(&x0, &y0, &x1, &y1, 1);
-            field_81c = x0;
-            field_820 = y0;
-            field_824 = x1;
-            field_828 = y1;
-            field_82c = -1;
-            field_830 = -1;
-            field_8d4 = 0;
+            pick_area_81c = x0;
+            pick_area_820 = y0;
+            pick_area_824 = x1;
+            pick_area_828 = y1;
+            pick_x_82c = -1;
+            pick_y_830 = -1;
+            pick_mode_8d4 = 0;
             g_6645c4->slot_004(0, 0);
             return 1;
         }
         if (code == 0 && g_6645c4->field_1DC == 5)
         {
             for (i = 0; i < SEDPL->sel_count_24c; i++)
-                field_838[i] = SEDPL->sels_1a8[i]->id_4;
+                pick_ids_838[i] = SEDPL->sels_1a8[i]->id_4;
             if (SEDPL->sel_1a4)
             {
-                field_80c = SEDPL->sel_1a4;
-                field_810 = SEDPL->sel_1a4->id_4;
+                trig_source_80c = SEDPL->sel_1a4;
+                trig_source_id_810 = SEDPL->sel_1a4->id_4;
             }
-            field_834 = SEDPL->sel_count_24c;
-            field_8d4 = 0;
+            pick_count_834 = SEDPL->sel_count_24c;
+            pick_mode_8d4 = 0;
             g_6645c4->slot_004(0, 0);
             return 1;
         }
@@ -3136,17 +3136,17 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
     {
         if (code == 0)
         {
-            g_66EA48.M_49F960("OKDialog");
+            g_66EA48.DestroyPanel_49F960("OKDialog");
             M_507F10(3);
         }
         return 1;
     }
 
-    switch (field_8d8)
+    switch (tab_8d8)
     {
     case 8:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (code == 3 || code == 4)
         {
             if (who == field_bc0 || who == field_bf0)
@@ -3196,8 +3196,8 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         break;
 
     case 1:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (code == 1)
         {
             for (i = 0; i < 3; i++)
@@ -3214,9 +3214,9 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 int seed;
                 int saved;
                 float fhalf;
-                field_990->slot_05(1);
-                slot_08(2);
-                InvalidateRect(g_6645c4->field_28, 0, 0);
+                field_990->SetActive_14(1);
+                SetRedraw_20(2);
+                InvalidateRect(g_6645c4->hwnd_28, 0, 0);
                 g_6645c4->M_41F8A0();
                 size = SEDCTL(field_970)->M_4B2710();
                 cells = 0;
@@ -3234,7 +3234,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 case 6: cells = 0xff; g_6645c4->M_5BAD80(5); break;
                 }
                 seed = SEDCTL(field_a2c)->M_4B29F0() + 1;
-                if (field_8dc == 1)
+                if (gen_mode_8dc == 1)
                 {
                     field_eb4->map_34->Gen_47C210(field_eb4->players_4c[0], field_eb4,
                                                   SEDCTL(field_968)->M_4B2A90(), cells, cells);
@@ -3242,7 +3242,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 else
                 {
                     saved = SEDGAME->field_48;
-                    if (field_8dc == 3)
+                    if (gen_mode_8dc == 3)
                         SEDGAME->field_48 = sub_5FD067(SEDCTL(field_980)->Get_4B32E0());
                     else
                         SEDGAME->field_48 = -1;
@@ -3270,30 +3270,30 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     field_eb4->players_4c[i]->M_4AE910();
                 }
                 M_506210();
-                field_990->slot_05(0);
+                field_990->SetActive_14(0);
                 return 1;
             }
         }
         break;
 
     case 2:
-        if (field_901)
-            field_900 = 1;
-        if ((code == 2 || code == 1) && who == field_9f0)
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
+        if ((code == 2 || code == 1) && who == list_9f0)
         {
-            if (field_8e8 == 1)
+            if (list_mode_8e8 == 1)
             {
-                M_509930(SEDCTL(field_9f0)->M_4BD5A0());
-                field_998[0]->slot_05(1);
+                M_509930(SEDCTL(list_9f0)->M_4BD5A0());
+                field_998[0]->SetActive_14(1);
                 return 1;
             }
-            if (field_8e8 == 5)
+            if (list_mode_8e8 == 5)
             {
-                g_6645c4->slot_004(0x7c, SEDCTL(field_9f0)->M_4BD5A0());
+                g_6645c4->slot_004(0x7c, SEDCTL(list_9f0)->M_4BD5A0());
                 return 1;
             }
-            if (field_8e8 == 2)
-                M_509970(SEDCTL(field_9f0)->M_4BD3E0());
+            if (list_mode_8e8 == 2)
+                M_509970(SEDCTL(list_9f0)->M_4BD3E0());
             return 1;
         }
         if (code == 0)
@@ -3308,8 +3308,8 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         }
         else if (code == 1)
         {
-            if (field_901)
-                field_900 = 1;
+            if (mark_unsaved_901)
+                unsaved_900 = 1;
             if (who == field_9f8)
             {
                 if (g_6645c4->field_1DC == 0x11)
@@ -3322,11 +3322,11 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                         field_eb4->map_34->SetArea_47F3F0(ax0, ay0, ax1, ay1);
                         if (field_eb4->map_34->GetSize_47F770(&w, &h))
                         {
-                            field_9fc->M_4AF980(0);
-                            field_a00->M_4AF980(0);
-                            field_a04->M_4AF980(0);
-                            field_a08->M_4AF980(0);
-                            field_a10->M_4AF980(0);
+                            field_9fc->SetDisabled_4AF980(0);
+                            field_a00->SetDisabled_4AF980(0);
+                            field_a04->SetDisabled_4AF980(0);
+                            field_a08->SetDisabled_4AF980(0);
+                            field_a10->SetDisabled_4AF980(0);
                             SEDCTL(field_a10)->SetState_F4(0);
                             SEDCTL(field_9f8)->M_4AF720(0, 0x29c3);
                             SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
@@ -3337,14 +3337,14 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 }
                 else
                 {
-                    field_9fc->M_4AF980(1);
-                    field_a00->M_4AF980(1);
-                    field_a04->M_4AF980(1);
-                    field_a08->M_4AF980(1);
-                    field_a10->M_4AF980(1);
+                    field_9fc->SetDisabled_4AF980(1);
+                    field_a00->SetDisabled_4AF980(1);
+                    field_a04->SetDisabled_4AF980(1);
+                    field_a08->SetDisabled_4AF980(1);
+                    field_a10->SetDisabled_4AF980(1);
                     SEDCTL(field_a10)->SetState_F4(0);
-                    field_a14->slot_05(0);
-                    field_a18->slot_05(0);
+                    field_a14->SetActive_14(0);
+                    field_a18->SetActive_14(0);
                     SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
                     g_6645c4->slot_004(0x11, 0);
@@ -3362,24 +3362,24 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 if (!SEDCTL(field_a10)->Get_4AF9F0())
                 {
-                    field_a14->slot_05(0);
-                    field_a18->slot_05(0);
-                    field_9fc->M_4AF980(1);
-                    field_a00->M_4AF980(1);
-                    field_a04->M_4AF980(1);
-                    field_a08->M_4AF980(1);
-                    field_a10->M_4AF980(1);
+                    field_a14->SetActive_14(0);
+                    field_a18->SetActive_14(0);
+                    field_9fc->SetDisabled_4AF980(1);
+                    field_a00->SetDisabled_4AF980(1);
+                    field_a04->SetDisabled_4AF980(1);
+                    field_a08->SetDisabled_4AF980(1);
+                    field_a10->SetDisabled_4AF980(1);
                     SEDCTL(field_a10)->SetState_F4(0);
-                    field_a14->slot_05(0);
-                    field_a18->slot_05(0);
+                    field_a14->SetActive_14(0);
+                    field_a18->SetActive_14(0);
                     SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
                     g_6645c4->slot_004(0x11, 0);
                 }
                 else
                 {
-                    field_a14->slot_05(1);
-                    field_a18->slot_05(1);
+                    field_a14->SetActive_14(1);
+                    field_a18->SetActive_14(1);
                     M_516220(SEDCTL(field_a14)->M_4B29F0() + 1);
                 }
             }
@@ -3399,8 +3399,8 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         break;
 
     case 3:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (who == field_a9c && code == 2)
         {
             SEDPL->SetTab_4ACB40((unsigned char)SEDCTL(field_a9c)->M_4B2A90());
@@ -3409,22 +3409,22 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         if (code == 0)
         {
             if (who == field_a98)
-                SEDCTL(field_914)->M_4A1DD0(0);
+                SEDCTL(ctl_parent_914)->M_4A1DD0(0);
             else
                 for (i = 0; i < 4; i++)
                     if (who == field_a54[i])
                     {
-                        SEDCTL(field_914)->M_4A1DD0(0);
+                        SEDCTL(ctl_parent_914)->M_4A1DD0(0);
                         break;
                     }
-            if (field_901)
-                field_900 = 1;
+            if (mark_unsaved_901)
+                unsaved_900 = 1;
             if (who == field_a30)
             {
                 int age;
                 int p;
-                if (field_901)
-                    field_900 = 1;
+                if (mark_unsaved_901)
+                    unsaved_900 = 1;
                 sel = SEDCTL(field_a28)->M_4B29F0();
                 p = sel ? sel - 1 : 8;
                 age = SEDCTL(field_a30)->M_4B2710();
@@ -3433,14 +3433,14 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             }
             if (who == field_a28)
             {
-                M_5099A0(SEDCTL(field_a28)->M_4B29F0(), 1, 1);
-                field_a54[0]->slot_05(1);
+                PlayersTab_5099A0(SEDCTL(field_a28)->M_4B29F0(), 1, 1);
+                field_a54[0]->SetActive_14(1);
             }
             if (who == field_a2c)
             {
-                M_5099A0(field_8f8, 1, 0);
+                PlayersTab_5099A0(player_sel_8f8, 1, 0);
                 M_513790();
-                M_5099A0(field_8f8, 0, 1);
+                PlayersTab_5099A0(player_sel_8f8, 0, 1);
                 break;
             }
             if (who == field_a84[1])
@@ -3456,7 +3456,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             char text[0x400];
             char name[0x400];
             char cur[0x400];
-            int p = field_8f8 - 1;
+            int p = player_sel_8f8 - 1;
             if (p < 0)
                 p = 0;
             strcpy(text, SEDCTL(field_a98)->Get_4B32E0());
@@ -3475,25 +3475,25 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         break;
 
     case 4:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (code == 0)
         {
-            if (field_901)
-                field_900 = 1;
+            if (mark_unsaved_901)
+                unsaved_900 = 1;
             if (who != field_aa4)
                 break;
             M_5152D0();
             M_509F70(SEDCTL(field_aa4)->M_4B29F0());
             g_6645c4->slot_004(g_6645c4->field_1DC, 4);
-            if (g_6645c4->field_424 != -1 && g_6645c4->M_41F840())
+            if (g_6645c4->field_424 != -1 && g_6645c4->CurrentPlayer_41F840())
             {
                 short id = g_6645c4->field_424;
-                field_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
+                unit_panel_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
             }
             else
-                field_b40->Set_523AD0(0, 0);
-            field_b40->slot_08(1);
+                unit_panel_b40->Set_523AD0(0, 0);
+            unit_panel_b40->SetRedraw_20(1);
             M_509000();
             return 1;
         }
@@ -3506,17 +3506,17 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 st = g_6645c4->field_1DC;
                 if (st != 8 && st != 0x15)
                     SEDCTL(field_aa8[0])->M_4AF870();
-                if (g_6645c4->field_424 != -1 && g_6645c4->M_41F840())
+                if (g_6645c4->field_424 != -1 && g_6645c4->CurrentPlayer_41F840())
                 {
                     short id = g_6645c4->field_424;
-                    field_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
+                    unit_panel_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
                 }
                 else
-                    field_b40->Set_523AD0(0, 0);
+                    unit_panel_b40->Set_523AD0(0, 0);
                 M_509000();
                 Hide_515210();
-                field_b40->slot_05(1);
-                field_b40->slot_08(2);
+                unit_panel_b40->SetActive_14(1);
+                unit_panel_b40->SetRedraw_20(2);
                 return 1;
             }
             if (code == 1)
@@ -3525,16 +3525,16 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 {
                     M_509000();
                     Hide_515210();
-                    field_b40->slot_05(1);
-                    field_b40->slot_08(2);
-                    field_908->slot_08(2);
+                    unit_panel_b40->SetActive_14(1);
+                    unit_panel_b40->SetRedraw_20(2);
+                    field_908->SetRedraw_20(2);
                 }
                 else if (who == field_aa8[1])
                 {
                     SEDCTL(field_ae0)->Clear_4BD5E0();
                     Hide_515210();
-                    field_b40->slot_05(0);
-                    field_908->slot_08(2);
+                    unit_panel_b40->SetActive_14(0);
+                    field_908->SetRedraw_20(2);
                     SEDPL->M_4AD800();
                     g_6645c4->slot_004(0xe, 0);
                 }
@@ -3542,23 +3542,23 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 {
                     SEDCTL(field_ae0)->Clear_4BD5E0();
                     Hide_515210();
-                    field_b40->slot_05(0);
-                    field_908->slot_08(2);
+                    unit_panel_b40->SetActive_14(0);
+                    field_908->SetRedraw_20(2);
                     g_6645c4->slot_004(0xf, 0);
                 }
                 else if (who == field_aa8[3])
                 {
                     SEDCTL(field_ae0)->Clear_4BD5E0();
                     Hide_515210();
-                    field_b40->slot_05(0);
-                    field_908->slot_08(2);
+                    unit_panel_b40->SetActive_14(0);
+                    field_908->SetRedraw_20(2);
                     g_6645c4->slot_004(0x14, 0);
                 }
                 else if (who == field_aa8[4])
                 {
                     Show_515270();
-                    field_b40->slot_05(0);
-                    field_908->slot_08(2);
+                    unit_panel_b40->SetActive_14(0);
+                    field_908->SetRedraw_20(2);
                     g_6645c4->slot_004(6, 0);
                     M_515120();
                     M_515F00();
@@ -3580,27 +3580,27 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 }
                 else if (who == field_b14[0])
                 {
-                    field_8f0 = 1;
+                    rec_filter_8f0 = 1;
                     M_5152D0();
-                    field_908->slot_08(2);
+                    field_908->SetRedraw_20(2);
                 }
                 else if (who == field_b14[1])
                 {
-                    field_8f0 = 2;
+                    rec_filter_8f0 = 2;
                     M_5152D0();
-                    field_908->slot_08(2);
+                    field_908->SetRedraw_20(2);
                 }
                 else if (who == field_b14[2])
                 {
-                    field_8f0 = 4;
+                    rec_filter_8f0 = 4;
                     M_5152D0();
-                    field_908->slot_08(2);
+                    field_908->SetRedraw_20(2);
                 }
                 else if (who == field_b14[3])
                 {
-                    field_8f0 = 3;
+                    rec_filter_8f0 = 3;
                     M_5152D0();
-                    field_908->slot_08(2);
+                    field_908->SetRedraw_20(2);
                 }
                 else
                 {
@@ -3613,8 +3613,8 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         break;
 
     case 6:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (code == 1)
         {
             for (i = 0; i < 5; i++)
@@ -3632,34 +3632,34 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         break;
 
     case 5:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (code == 0 || code == 1)
         {
             if (who == field_cb8)
             {
-                field_ccc[field_8f8 - 1][0]->slot_05(1);
-                field_ccc[field_8f8 - 1][1]->slot_05(1);
-                field_ccc[field_8f8 - 1][2]->slot_05(1);
-                field_d2c[field_8f8 - 1]->slot_05(0);
-                field_8f8 = (short)(SEDCTL(field_cb8)->M_4B29F0() + 1);
-                field_ccc[field_8f8 - 1][0]->slot_05(0);
-                field_ccc[field_8f8 - 1][1]->slot_05(0);
-                field_ccc[field_8f8 - 1][2]->slot_05(0);
-                field_d2c[field_8f8 - 1]->slot_05(1);
+                field_ccc[player_sel_8f8 - 1][0]->SetActive_14(1);
+                field_ccc[player_sel_8f8 - 1][1]->SetActive_14(1);
+                field_ccc[player_sel_8f8 - 1][2]->SetActive_14(1);
+                field_d2c[player_sel_8f8 - 1]->SetActive_14(0);
+                player_sel_8f8 = (short)(SEDCTL(field_cb8)->M_4B29F0() + 1);
+                field_ccc[player_sel_8f8 - 1][0]->SetActive_14(0);
+                field_ccc[player_sel_8f8 - 1][1]->SetActive_14(0);
+                field_ccc[player_sel_8f8 - 1][2]->SetActive_14(0);
+                field_d2c[player_sel_8f8 - 1]->SetActive_14(1);
                 M_50DC00(SEDCTL(field_cb8)->M_4B29F0());
             }
             if (code == 1)
             {
-                M_50DB40(field_8f8 - 1);
+                M_50DB40(player_sel_8f8 - 1);
                 return 1;
             }
         }
         break;
 
     case 7:
-        if (field_901)
-            field_900 = 1;
+        if (mark_unsaved_901)
+            unsaved_900 = 1;
         if (code == 1)
         {
             if (who == field_c1c)
@@ -3668,7 +3668,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 field_eb4->scn_6c->view_x_61f0 = (int)SEDPL->x_168;
                 field_eb4->scn_6c->view_y_61f4 = (int)SEDPL->y_16c;
-                field_c74->M_4AF980(0);
+                field_c74->SetDisabled_4AF980(0);
             }
             else if (who == field_c74)
             {
@@ -3678,24 +3678,24 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             }
             else if (who == field_c2c[0])
             {
-                Fill_514FE0(field_8ec, SEDCTL(field_c20)->M_4B29F0());
+                Fill_514FE0(unit_list_kind_8ec, SEDCTL(field_c20)->M_4B29F0());
                 SEDCTL(field_c44)->SetTextId_F8(0x32e5);
-                M_514980(1, SEDCTL(field_c20)->M_4B29F0());
-                field_8ec = 1;
+                FillUnitLists_514980(1, SEDCTL(field_c20)->M_4B29F0());
+                unit_list_kind_8ec = 1;
             }
             else if (who == field_c2c[1])
             {
-                Fill_514FE0(field_8ec, SEDCTL(field_c20)->M_4B29F0());
+                Fill_514FE0(unit_list_kind_8ec, SEDCTL(field_c20)->M_4B29F0());
                 SEDCTL(field_c44)->SetTextId_F8(0x32e4);
-                M_514980(2, SEDCTL(field_c20)->M_4B29F0());
-                field_8ec = 2;
+                FillUnitLists_514980(2, SEDCTL(field_c20)->M_4B29F0());
+                unit_list_kind_8ec = 2;
             }
             else if (who == field_c2c[2])
             {
-                Fill_514FE0(field_8ec, SEDCTL(field_c20)->M_4B29F0());
+                Fill_514FE0(unit_list_kind_8ec, SEDCTL(field_c20)->M_4B29F0());
                 SEDCTL(field_c44)->SetTextId_F8(0x32d7);
-                M_514980(3, SEDCTL(field_c20)->M_4B29F0());
-                field_8ec = 3;
+                FillUnitLists_514980(3, SEDCTL(field_c20)->M_4B29F0());
+                unit_list_kind_8ec = 3;
             }
             else if (who == field_c60)
             {
@@ -3729,17 +3729,17 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             }
             if (who == field_c20)
             {
-                Fill_514FE0(field_8ec, field_8f8 - 1);
+                Fill_514FE0(unit_list_kind_8ec, player_sel_8f8 - 1);
                 SEDCTL(field_c2c[0])->SetState_F4(0);
-                field_c2c[0]->M_4B0E70();
+                field_c2c[0]->ForceCancel_4B0E70();
                 SEDCTL(field_c2c[1])->SetState_F4(0);
-                field_c2c[1]->M_4B0E70();
+                field_c2c[1]->ForceCancel_4B0E70();
                 SEDCTL(field_c2c[2])->SetState_F4(0);
-                field_c2c[2]->M_4B0E70();
+                field_c2c[2]->ForceCancel_4B0E70();
                 SEDCTL(field_c50)->Clear_4BD5E0();
                 SEDCTL(field_c58)->Clear_4BD5E0();
-                field_8ec = 0;
-                field_8f8 = (short)(SEDCTL(field_c20)->M_4B2710() + 1);
+                unit_list_kind_8ec = 0;
+                player_sel_8f8 = (short)(SEDCTL(field_c20)->M_4B2710() + 1);
             }
         }
         break;
@@ -3749,179 +3749,179 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         {
             if (who == field_d58)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
                 M_518850(t);
-                M_519230(t, field_8a8);
+                M_519230(t, cond_sel_8a8);
                 M_5162E0(t);
                 M_5181C0(t, 0, -1);
-                M_516600(t);
-                field_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
-                field_8a8 = -1;
+                ShowTrigger_516600(t);
+                trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
+                cond_sel_8a8 = -1;
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d5c)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
                 M_518850(t);
-                M_519230(t, field_8a8);
+                M_519230(t, cond_sel_8a8);
                 t = M_518110();
                 M_5162E0(t);
-                M_516600(t);
-                field_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
+                ShowTrigger_516600(t);
+                trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
                 M_5181C0(t, 0, -1);
-                field_8a8 = -1;
+                cond_sel_8a8 = -1;
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d60)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
-                TSedTrigList* tl = ((T514World*)g_6645c4->field_41c)->trig_298;
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
+                TSedTrigList* tl = ((T514World*)g_6645c4->world_41C)->trig_298;
                 if (tl)
                 {
                     tl->Del_5C06D0(t);
-                    t = field_8a4 - 1;
+                    t = trig_sel_8a4 - 1;
                     M_5162E0(t >= 0 ? SEDCTL(field_d4c)->M_4BD5B0(t) : -1);
                     t = SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0());
-                    field_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
-                    M_516600(t);
+                    trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
+                    ShowTrigger_516600(t);
                     M_5181C0(t, 0, -1);
                 }
-                field_8a8 = -1;
+                cond_sel_8a8 = -1;
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d64)
             {
                 M_519720();
-                field_8a8 = -1;
+                cond_sel_8a8 = -1;
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d68)
             {
                 M_5197D0();
-                field_8a8 = -1;
+                cond_sel_8a8 = -1;
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d78)
             {
                 M_5194A0();
-                field_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
+                cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                 SEDCTL(field_d6c)->M_4B67D0(1);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d7c)
             {
                 M_5195E0();
-                field_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
+                cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                 SEDCTL(field_d6c)->M_4B67D0(1);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d80)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
                 TSedTrigList* tl;
                 M_518850(t);
-                M_519230(t, field_8a8);
-                tl = ((T514World*)g_6645c4->field_41c)->trig_298;
+                M_519230(t, cond_sel_8a8);
+                tl = ((T514World*)g_6645c4->world_41C)->trig_298;
                 if (tl && (o = tl->Get_5C06B0(t)) != 0)
                 {
                     M_5181C0(t, 2, o->Cond_5BF570(0)->Get_47D9F0());
-                    field_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
+                    cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                 }
                 SEDCTL(field_d6c)->M_4B67D0(1);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d84)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
                 TSedTrigList* tl;
                 M_518850(t);
-                M_519230(t, field_8a8);
-                tl = ((T514World*)g_6645c4->field_41c)->trig_298;
+                M_519230(t, cond_sel_8a8);
+                tl = ((T514World*)g_6645c4->world_41C)->trig_298;
                 if (tl && (o = tl->Get_5C06B0(t)) != 0)
                 {
                     M_5181C0(t, 1, o->Eff_5BF830(0)->Get_47D9F0());
-                    field_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
+                    cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                 }
                 SEDCTL(field_d6c)->M_4B67D0(1);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d88)
             {
-                M_518730(SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()), field_8a8);
+                M_518730(SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()), cond_sel_8a8);
                 if (SEDCTL(field_d6c)->M_4BCE40())
                 {
-                    field_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
+                    cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                     SEDCTL(field_d6c)->M_4B67D0(1);
                 }
                 else
                 {
-                    field_8a8 = -1;
+                    cond_sel_8a8 = -1;
                     SEDCTL(field_d6c)->M_4B67D0(0);
                 }
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_df0)
             {
-                field_8d4 = 3;
+                pick_mode_8d4 = 3;
                 g_6645c4->slot_004(0x11, 0);
             }
             else if (who == field_df4)
             {
                 int cx, cy;
-                if (field_8d4 == 3)
+                if (pick_mode_8d4 == 3)
                 {
                     SEDCTL(field_908)->GetRect_5D4190(&x0, &y0, &x1, &y1, 1);
-                    field_81c = x0;
-                    field_820 = y0;
-                    field_824 = x1;
-                    field_828 = y1;
-                    field_82c = -1;
-                    field_830 = -1;
-                    field_8d4 = 0;
+                    pick_area_81c = x0;
+                    pick_area_820 = y0;
+                    pick_area_824 = x1;
+                    pick_area_828 = y1;
+                    pick_x_82c = -1;
+                    pick_y_830 = -1;
+                    pick_mode_8d4 = 0;
                 }
-                if (field_81c < 0 || field_820 < 0 || field_824 < 0 || field_828 < 0)
+                if (pick_area_81c < 0 || pick_area_820 < 0 || pick_area_824 < 0 || pick_area_828 < 0)
                     return 1;
-                cx = field_824 - (field_824 - field_81c) / 2;
-                cy = field_828 - (field_828 - field_820) / 2;
-                SEDCTL(field_908)->M_5D40F0(field_81c, field_820, field_824, field_828);
+                cx = pick_area_824 - (pick_area_824 - pick_area_81c) / 2;
+                cy = pick_area_828 - (pick_area_828 - pick_area_820) / 2;
+                SEDCTL(field_908)->M_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
                 SEDPL->SetPos_4ACA30((float)cx, (float)cy, 0);
                 SEDPL->Set_4ACA10(cx, cy);
                 return 1;
             }
             else if (who == field_df8)
             {
-                field_8d4 = 4;
+                pick_mode_8d4 = 4;
                 g_6645c4->slot_004(0x18, 0);
             }
             else if (who == field_dfc)
             {
-                field_8d4 = 0;
-                if (field_82c >= 0 && field_830 >= 0)
+                pick_mode_8d4 = 0;
+                if (pick_x_82c >= 0 && pick_y_830 >= 0)
                 {
-                    SEDCTL(field_908)->M_5D40F0(field_82c, field_830, field_82c, field_830);
-                    SEDPL->SetPos_4ACA30((float)field_82c, (float)field_830, 0);
-                    SEDPL->Set_4ACA10(field_82c, field_830);
+                    SEDCTL(field_908)->M_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
+                    SEDPL->SetPos_4ACA30((float)pick_x_82c, (float)pick_y_830, 0);
+                    SEDPL->Set_4ACA10(pick_x_82c, pick_y_830);
                     return 1;
                 }
-                if (field_814)
+                if (trig_target_814)
                 {
-                    x0 = (int)field_814->x_38;
-                    y0 = (int)field_814->y_3c;
+                    x0 = (int)trig_target_814->x_38;
+                    y0 = (int)trig_target_814->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
                     SEDPL->Set_4ACA10(x0, y0);
                 }
@@ -3929,21 +3929,21 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             }
             else if (who == field_e00)
             {
-                field_8d4 = 5;
+                pick_mode_8d4 = 5;
                 M_519380();
                 g_6645c4->slot_004(0x10, 0);
                 SEDPL->M_4AD800();
-                if (field_80c)
-                    SEDPL->M_4AD680(field_80c, 0);
+                if (trig_source_80c)
+                    SEDPL->M_4AD680(trig_source_80c, 0);
                 return 1;
             }
             else if (who == field_e04)
             {
-                field_8d4 = 0;
-                if (field_80c)
+                pick_mode_8d4 = 0;
+                if (trig_source_80c)
                 {
-                    x0 = (int)field_80c->x_38;
-                    y0 = (int)field_80c->y_3c;
+                    x0 = (int)trig_source_80c->x_38;
+                    y0 = (int)trig_source_80c->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
                     SEDPL->Set_4ACA10(x0, y0);
                 }
@@ -3952,17 +3952,17 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             else if (who == field_e08)
             {
                 M_519380();
-                field_8d4 = 7;
+                pick_mode_8d4 = 7;
                 g_6645c4->slot_004(0, 5);
                 return 1;
             }
             else if (who == field_e0c)
             {
-                field_8d4 = 0;
-                if (field_80c)
+                pick_mode_8d4 = 0;
+                if (trig_source_80c)
                 {
-                    x0 = (int)field_80c->x_38;
-                    y0 = (int)field_80c->y_3c;
+                    x0 = (int)trig_source_80c->x_38;
+                    y0 = (int)trig_source_80c->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
                     SEDPL->Set_4ACA10(x0, y0);
                 }
@@ -3970,19 +3970,19 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             }
             else if (who == field_e10)
             {
-                field_8d4 = 6;
+                pick_mode_8d4 = 6;
                 g_6645c4->slot_004(0x10, 0);
                 SEDPL->M_4AD800();
-                if (field_814)
-                    SEDPL->M_4AD680(field_814, 0);
+                if (trig_target_814)
+                    SEDPL->M_4AD680(trig_target_814, 0);
             }
             else if (who == field_e14)
             {
-                field_8d4 = 0;
-                if (field_814)
+                pick_mode_8d4 = 0;
+                if (trig_target_814)
                 {
-                    x0 = (int)field_814->x_38;
-                    y0 = (int)field_814->y_3c;
+                    x0 = (int)trig_target_814->x_38;
+                    y0 = (int)trig_target_814->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
                     SEDPL->Set_4ACA10(x0, y0);
                 }
@@ -3993,10 +3993,10 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         {
             if (who == field_d4c)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
-                int c = field_8a8;
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
+                int c = cond_sel_8a8;
                 int n;
-                v = SEDCTL(field_d6c)->M_4BD5B0(field_8a8);
+                v = SEDCTL(field_d6c)->M_4BD5B0(cond_sel_8a8);
                 if (!SEDCTL(field_d6c)->M_4BCE40() || !SEDCTL(field_d6c)->M_4B67E0())
                     c = -1;
                 M_518850(t);
@@ -4005,25 +4005,25 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 M_5162E0(n);
                 if (t == n)
                 {
-                    o = ((T514World*)g_6645c4->field_41c)->trig_298->Get_5C06B0(n);
+                    o = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(n);
                     if (o)
                         M_5181C0(n, (c < o->Count_460650()) + 1, v);
                 }
                 else
                     M_5181C0(n, 0, -1);
-                field_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
-                M_516600(n);
+                trig_sel_8a4 = SEDCTL(field_d4c)->M_4BD3E0();
+                ShowTrigger_516600(n);
                 SEDCTL(field_d4c)->M_4B67D0(1);
-                field_d4c->slot_08(2);
-                field_8a8 = -1;
+                field_d4c->SetRedraw_20(2);
+                cond_sel_8a8 = -1;
                 SEDCTL(field_d6c)->M_4B67D0(0);
-                field_d6c->slot_08(2);
-                field_908->slot_08(2);
+                field_d6c->SetRedraw_20(2);
+                field_908->SetRedraw_20(2);
             }
             else if (who == field_d6c)
             {
-                int t = SEDCTL(field_d4c)->M_4BD5B0(field_8a4);
-                o = ((T514World*)g_6645c4->field_41c)->trig_298->Get_5C06B0(t);
+                int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
+                o = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(t);
                 if (o)
                 {
                     int s, c;
@@ -4036,22 +4036,22 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     else
                     {
                         if (SEDCTL(field_d6c)->M_4B67E0())
-                            M_519230(t, field_8a8);
+                            M_519230(t, cond_sel_8a8);
                         s = SEDCTL(field_d6c)->M_4BD3E0();
                         c = SEDCTL(field_d6c)->M_4BD5B0(s);
                     }
                     M_5181C0(t, (s < o->Count_460650()) + 1, c);
                     SEDCTL(field_d6c)->M_4BCEB0((short)s);
-                    field_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
+                    cond_sel_8a8 = SEDCTL(field_d6c)->M_4BD3E0();
                     if (SEDCTL(field_d6c)->M_4BCE40())
                         SEDCTL(field_d6c)->M_4B67D0(1);
                     else
-                        field_8a8 = -1;
+                        cond_sel_8a8 = -1;
                     if (SEDCTL(field_d4c)->M_4BCE40())
                         SEDCTL(field_d4c)->M_4B67D0(1);
-                    field_d6c->slot_08(2);
-                    field_d4c->slot_08(2);
-                    field_908->slot_08(2);
+                    field_d6c->SetRedraw_20(2);
+                    field_d4c->SetRedraw_20(2);
+                    field_908->SetRedraw_20(2);
                 }
             }
         }
@@ -4059,9 +4059,9 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
         {
             if (who == field_ddc)
             {
-                if (field_8b0 != SEDCTL(field_ddc)->M_4B29F0())
+                if (cond_val_8b0 != SEDCTL(field_ddc)->M_4B29F0())
                 {
-                    T514World* w = (T514World*)g_6645c4->field_41c;
+                    T514World* w = (T514World*)g_6645c4->world_41C;
                     if (w->trig_298 &&
                         (o = w->trig_298->Get_5C06B0(SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()))) != 0 &&
                         (e = o->Cond_5BF6B0(SEDCTL(field_d6c)->M_4BD5B0(SEDCTL(field_d6c)->M_4BD3E0()))) != 0)
@@ -4070,27 +4070,27 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                         e->SetType_5BE8D0(SEDCTL(field_ddc)->M_4B2AB0(SEDCTL(field_ddc)->M_4B29F0()));
                         g_6645c4->slot_004(0, 0);
                         SEDPL->M_4AD800();
-                        field_80c = 0;
-                        field_810 = -1;
-                        field_814 = 0;
-                        field_818 = -1;
-                        field_81c = -1;
-                        field_820 = -1;
-                        field_824 = -1;
-                        field_828 = -1;
-                        field_82c = -1;
-                        field_830 = -1;
+                        trig_source_80c = 0;
+                        trig_source_id_810 = -1;
+                        trig_target_814 = 0;
+                        trig_target_id_818 = -1;
+                        pick_area_81c = -1;
+                        pick_area_820 = -1;
+                        pick_area_824 = -1;
+                        pick_area_828 = -1;
+                        pick_x_82c = -1;
+                        pick_y_830 = -1;
                         M_516DB0(e->Get_48F970(), e->Get_47D9F0(),
                                  SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()));
                     }
                 }
-                field_8b0 = SEDCTL(field_ddc)->M_4B29F0();
+                cond_val_8b0 = SEDCTL(field_ddc)->M_4B29F0();
             }
             else if (who == field_de4)
             {
-                if (field_8ac != SEDCTL(field_de4)->M_4B29F0())
+                if (effect_val_8ac != SEDCTL(field_de4)->M_4B29F0())
                 {
-                    T514World* w = (T514World*)g_6645c4->field_41c;
+                    T514World* w = (T514World*)g_6645c4->world_41C;
                     if (w->trig_298 &&
                         (o = w->trig_298->Get_5C06B0(SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()))) != 0 &&
                         (e = o->Eff_5BF970(SEDCTL(field_d6c)->M_4BD5B0(SEDCTL(field_d6c)->M_4BD3E0()))) != 0)
@@ -4099,28 +4099,28 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                         e->SetType_5BE8D0(SEDCTL(field_de4)->M_4B2AB0(SEDCTL(field_de4)->M_4B29F0()));
                         g_6645c4->slot_004(0, 0);
                         SEDPL->M_4AD800();
-                        field_80c = 0;
-                        field_810 = -1;
-                        field_814 = 0;
-                        field_818 = -1;
-                        field_81c = -1;
-                        field_820 = -1;
-                        field_824 = -1;
-                        field_828 = -1;
-                        field_82c = -1;
-                        field_830 = -1;
+                        trig_source_80c = 0;
+                        trig_source_id_810 = -1;
+                        trig_target_814 = 0;
+                        trig_target_id_818 = -1;
+                        pick_area_81c = -1;
+                        pick_area_820 = -1;
+                        pick_area_824 = -1;
+                        pick_area_828 = -1;
+                        pick_x_82c = -1;
+                        pick_y_830 = -1;
                         M_516E20(e->Get_48F970(), e->Get_47D9F0(),
                                  SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()));
                     }
                 }
-                field_8ac = SEDCTL(field_de4)->M_4B29F0();
+                effect_val_8ac = SEDCTL(field_de4)->M_4B29F0();
             }
             else if (who == field_e1c)
             {
                 field_8f4 = SEDCTL(field_e1c)->M_4B2AB0(SEDCTL(field_e1c)->M_4B29F0());
                 M_519890();
                 SEDCTL(field_e24)->M_4B2810(0);
-                field_e24->slot_08(2);
+                field_e24->SetRedraw_20(2);
             }
         }
         break;
@@ -4128,8 +4128,8 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 done:
     if (SEDCTL(who)->Get_4A2060() && !strcmp(SEDCTL(who)->Get_4A2060(), "QuitSaveDialog"))
     {
-        g_66EA48.M_49F770("Scenario Editor Screen", 0);
-        g_66EA48.M_49F960("QuitSaveDialog");
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+        g_66EA48.DestroyPanel_49F960("QuitSaveDialog");
         if (code == 0)
         {
             M_513EE0(0, 1);
@@ -4137,17 +4137,17 @@ done:
         }
         if (code == 1)
         {
-            if (!g_6645c4->M_5B50D0(1))
+            if (!g_6645c4->OpenEditor_5B50D0(1))
                 g_6645c4->M_41F5F0();
             else
-                g_66EA48.M_49F960("Scenario Editor Screen");
+                g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
         }
         return 1;
     }
     if (SEDCTL(who)->Get_4A2060() && !strcmp(SEDCTL(who)->Get_4A2060(), "OpenSaveDialog"))
     {
-        g_66EA48.M_49F770("Scenario Editor Screen", 0);
-        g_66EA48.M_49F960("OpenSaveDialog");
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+        g_66EA48.DestroyPanel_49F960("OpenSaveDialog");
         if (code == 0)
         {
             M_513EE0(0, 2);
@@ -4156,14 +4156,14 @@ done:
         if (code == 1)
         {
             new T51BB40Dlg;
-            g_66EA48.M_49F770("Scenario Editor Open", 0);
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
         }
         return 1;
     }
     if (!SEDCTL(who)->Get_4A2060() || strcmp(SEDCTL(who)->Get_4A2060(), "NewSaveDialog"))
         return 0;
-    g_66EA48.M_49F770("Scenario Editor Screen", 0);
-    g_66EA48.M_49F960("NewSaveDialog");
+    g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+    g_66EA48.DestroyPanel_49F960("NewSaveDialog");
     if (code == 0)
     {
         M_513EE0(0, 3);
@@ -4183,20 +4183,20 @@ MATCH_FUNC(0x50D4C0)
 void C_scr_sed::Draw_50D4C0()
 {
     Draw_4A2F40();
-    if (field_320 && field_908 && field_90 == field_24[0] && field_94 == field_24[1]
-        && field_98 == field_24[2] && field_9c == field_24[3])
+    if (draw_fill_320 && field_908 && rect_l_90 == clip_rect_24[0] && rect_t_94 == clip_rect_24[1]
+        && rect_r_98 == clip_rect_24[2] && rect_b_9c == clip_rect_24[3])
     {
         slot_10(0);
-        if (field_20->Lock_45FD90("scr_sed::draw", 1))
+        if (render_area_20->Lock_45FD90("scr_sed::draw", 1))
         {
-            TPanelRect r = *(TPanelRect*)&field_908->field_90;
-            field_20->Bevel6_461760(0, 0, field_14 - 1, r.top - 1, field_328[0],
-                                    field_328[1], field_328[2], field_328[3],
-                                    field_328[4], field_328[5]);
-            field_20->Bevel6_461760(0, r.bottom + 1, field_14 - 1, field_18 - 1,
-                                    field_328[0], field_328[1], field_328[2],
-                                    field_328[3], field_328[4], field_328[5]);
-            field_20->Unlock_45FE10("scr_sed::draw");
+            TPanelRect r = *(TPanelRect*)&field_908->rect_l_90;
+            render_area_20->Bevel6_461760(0, 0, width_14 - 1, r.top - 1, bevel_colors_328[0],
+                                    bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3],
+                                    bevel_colors_328[4], bevel_colors_328[5]);
+            render_area_20->Bevel6_461760(0, r.bottom + 1, width_14 - 1, height_18 - 1,
+                                    bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+                                    bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
+            render_area_20->Unlock_45FE10("scr_sed::draw");
         }
         slot_11();
     }
@@ -4211,8 +4211,8 @@ public:
 MATCH_FUNC(0x50D610)
 void C_scr_sed::M_50D610()
 {
-    ((T50D610Player*)g_6645c4->M_41F840())->M_4AD800();
-    ((T50D610Player*)g_6645c4->M_41F840())->M_4ADF40();
+    ((T50D610Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD800();
+    ((T50D610Player*)g_6645c4->CurrentPlayer_41F840())->M_4ADF40();
 }
 
 // 0x50D640 — open the 0x824-byte dialog (ctor 0x44D1B0 on this screen);
@@ -4274,28 +4274,28 @@ void C_scr_sed::SaveVictory_50D710()
     }
     field_eb4->scn_6c->SetScore_5C13D0(field_bb4->M_4B2A90());
     field_eb4->scn_6c->SetTime_5C13F0(field_bbc->M_4B2A90());
-    if (field_b9c[0]->Get_4AF9F0())
+    if (field_b9c[0]->GetState_4AF9F0())
         field_eb4->scn_6c->SetMode_5C13A0(0);
-    else if (field_b9c[1]->Get_4AF9F0())
+    else if (field_b9c[1]->GetState_4AF9F0())
         field_eb4->scn_6c->SetMode_5C13A0(1);
-    else if (field_b9c[2]->Get_4AF9F0())
+    else if (field_b9c[2]->GetState_4AF9F0())
         field_eb4->scn_6c->SetMode_5C13A0(2);
-    else if (field_b9c[3]->Get_4AF9F0())
+    else if (field_b9c[3]->GetState_4AF9F0())
         field_eb4->scn_6c->SetMode_5C13A0(3);
     else
         field_eb4->scn_6c->SetMode_5C13A0(4);
     field_eb4->scn_6c->SetScore_5C13D0(field_bb4->M_4B2A90());
     field_eb4->scn_6c->SetTime_5C13F0(field_bbc->M_4B2A90());
-    if (field_b54[1]->Get_4AF9F0())
+    if (field_b54[1]->GetState_4AF9F0())
         field_eb4->scn_6c->SetFlag_5C1360(1);
     else
         field_eb4->scn_6c->SetFlag_5C1360(0);
-    if (field_b48->Get_4AF9F0())
+    if (field_b48->GetState_4AF9F0())
         field_eb4->scn_6c->M_5C1590(1);
     else
         field_eb4->scn_6c->M_5C1590(0);
     int n = sub_5FD067(SEDCTL(field_b80)->Get_4B32E0());
-    if (field_b4c->Get_4AF9F0())
+    if (field_b4c->GetState_4AF9F0())
     {
         if (n < 1)
             n = 1;
@@ -4306,7 +4306,7 @@ void C_scr_sed::SaveVictory_50D710()
     else
         field_eb4->scn_6c->SetVal_5C15F0(0);
     n = sub_5FD067(SEDCTL(field_b84)->Get_4B32E0());
-    if (field_b50->Get_4AF9F0())
+    if (field_b50->GetState_4AF9F0())
         field_eb4->scn_6c->SetVal_5C15D0(n);
     else
         field_eb4->scn_6c->SetVal_5C15D0(0);
@@ -4339,18 +4339,18 @@ void C_scr_sed::LoadVictory_50D960()
     }
     int v = field_eb4->scn_6c->Score_5C13E0();
     if (v)
-        field_bb4->M_4B2810(field_bb4->M_4B2A10(v));
+        field_bb4->SelectByValue_4B2810(field_bb4->M_4B2A10(v));
     else
-        field_bb4->M_4B2810(field_bb4->M_4B2A10(0x384));
+        field_bb4->SelectByValue_4B2810(field_bb4->M_4B2A10(0x384));
     v = field_eb4->scn_6c->Time_5C1400();
     if (v)
-        field_bbc->M_4B2810(field_bbc->M_4B2A10(v));
+        field_bbc->SelectByValue_4B2810(field_bbc->M_4B2A10(v));
     else
-        field_bbc->M_4B2810(field_bbc->M_4B2A10(0x2328));
+        field_bbc->SelectByValue_4B2810(field_bbc->M_4B2A10(0x2328));
     if (field_eb4->scn_6c->Flag_5C1390())
-        field_b54[1]->M_4AF870();
+        field_b54[1]->SelectRadio_4AF870();
     else
-        field_b54[0]->M_4AF870();
+        field_b54[0]->SelectRadio_4AF870();
     if (field_eb4->scn_6c->Flag_5C19D0())
         field_b48->SetState_F4(1);
     else
@@ -4379,7 +4379,7 @@ void C_scr_sed::LoadVictory_50D960()
         field_b50->SetState_F4(0);
         SEDCTL(field_b84)->Set_4B3160("0");
     }
-    field_eb4->scn_6c->M_5C1C30(1);
+    field_eb4->scn_6c->Refresh_5C1C30(1);
 }
 
 // 0x50DB40 — store player's diplomacy row (ally / neutral / enemy toggles
@@ -4445,8 +4445,8 @@ void C_scr_sed::Zero_50DCA0()
     field_904 = 0;
     field_908 = 0;
     field_90c = 0;
-    field_910 = 0;
-    field_914 = 0;
+    help_text_910 = 0;
+    ctl_parent_914 = 0;
     field_7e8 = 0;
     for (i = 0; i < 10; i++) field_918[i] = 0;
     field_940 = 0;
@@ -4484,8 +4484,8 @@ void C_scr_sed::Zero_50DCA0()
         field_9c4[i] = 0;
         (&field_9d8)[i] = 0;
     }
-    field_9f0 = 0;
-    field_9f4 = 0;
+    list_9f0 = 0;
+    list_scroll_9f4 = 0;
     field_9f8 = 0;
     field_a0c = 0;
     field_9fc = 0;
@@ -4533,13 +4533,13 @@ void C_scr_sed::Zero_50DCA0()
     field_ae8 = 0;
     for (i = 0; i < 9; i++) field_af0[i] = 0;
     for (i = 0; i < 4; i++) field_b14[i] = 0;
-    field_ad8 = 0;
-    field_b44 = 0;
-    field_89c = 0;
-    field_8a0 = 0;
-    field_b28 = 0;
-    for (i = 0; i < 5; i++) field_b2c[i] = 0;
-    field_b40 = 0;
+    rec_table_ad8 = 0;
+    rec_count_b44 = 0;
+    unit_recs_89c = 0;
+    unit_rec_count_8a0 = 0;
+    unit_btn_shape_b28 = 0;
+    for (i = 0; i < 5; i++) bld_icons_b2c[i] = 0;
+    unit_panel_b40 = 0;
     for (i = 0; i < 3; i++) (&field_b48)[i] = 0;
     for (i = 0; i < 2; i++)
     {
@@ -4716,369 +4716,369 @@ void C_scr_sed::Setup_50E2C0()
     char num[140];
     int* color;
     int i;
-    if (!M_506290(this, field_918, 0x271a, 1))
+    if (!MakeButton_506290(this, field_918, 0x271a, 1))
         return;
     ((S4A2100*)field_918[0])->SetE8_4A21B0(0x7724, -1);
-    if (!M_506290(this, &field_918[1], 0x271b, 1))
+    if (!MakeButton_506290(this, &field_918[1], 0x271b, 1))
         return;
     ((S4A2100*)field_918[1])->SetE8_4A21B0(0x7725, -1);
-    if (!M_506290(this, &field_918[2], 0x271c, 1))
+    if (!MakeButton_506290(this, &field_918[2], 0x271c, 1))
         return;
     ((S4A2100*)field_918[2])->SetE8_4A21B0(0x7726, -1);
-    if (!M_506290(this, &field_918[3], 0x271d, 1))
+    if (!MakeButton_506290(this, &field_918[3], 0x271d, 1))
         return;
     ((S4A2100*)field_918[3])->SetE8_4A21B0(0x7727, -1);
-    if (!M_506290(this, &field_918[4], 0x2722, 1))
+    if (!MakeButton_506290(this, &field_918[4], 0x2722, 1))
         return;
     ((S4A2100*)field_918[4])->SetE8_4A21B0(0x772c, -1);
-    if (!M_506290(this, &field_918[5], 0x2723, 1))
+    if (!MakeButton_506290(this, &field_918[5], 0x2723, 1))
         return;
     ((S4A2100*)field_918[5])->SetE8_4A21B0(0x772d, -1);
-    if (!M_506290(this, &field_918[6], 0x2721, 1))
+    if (!MakeButton_506290(this, &field_918[6], 0x2721, 1))
         return;
     ((S4A2100*)field_918[6])->SetE8_4A21B0(0x772b, -1);
-    if (!M_506290(this, &field_918[7], 0x271f, 1))
+    if (!MakeButton_506290(this, &field_918[7], 0x271f, 1))
         return;
     ((S4A2100*)field_918[7])->SetE8_4A21B0(0x7729, -1);
-    if (!M_506290(this, &field_918[8], 0x2720, 1))
+    if (!MakeButton_506290(this, &field_918[8], 0x2720, 1))
         return;
     ((S4A2100*)field_918[8])->SetE8_4A21B0(0x772a, -1);
-    if (!M_506290(this, &field_918[9], 0x2725, 1))
+    if (!MakeButton_506290(this, &field_918[9], 0x2725, 1))
         return;
     ((S4A2100*)field_918[9])->SetE8_4A21B0(0x772e, -1);
     for (i = 0; i < 10; i++)
     {
-        ((S4AF400*)field_918[i])->M_4AF400((int*)field_918, 10);
-        field_918[i]->slot_05(1);
+        ((S4AF400*)field_918[i])->SetRadioGroup_4AF400((int*)field_918, 10);
+        field_918[i]->SetActive_14(1);
     }
-    if (!M_506290(this, &field_940, 0x2724, 0))
+    if (!MakeButton_506290(this, &field_940, 0x2724, 0))
         return;
     ((S4A2100*)field_940)->SetE8_4A21B0(0x77b0, -1);
-    field_940->slot_05(1);
-    if (!M_506290(this, &field_944, 0xfa9, 0))
+    field_940->SetActive_14(1);
+    if (!MakeButton_506290(this, &field_944, 0xfa9, 0))
         return;
-    field_944->slot_05(0);
-    if (!M_5063B0(field_914, &field_960, 0x29a6))
+    field_944->SetActive_14(0);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_960, 0x29a6))
         return;
-    if (!M_513A00(field_914, field_948))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_948))
         return;
     ((S4A2100*)field_948[0])->SetE8_4A21B0(0x7733, -1);
-    if (!M_513A00(field_914, &field_948[1]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_948[1]))
         return;
     ((S4A2100*)field_948[1])->SetE8_4A21B0(0x7734, -1);
-    if (!M_513A00(field_914, &field_948[2]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_948[2]))
         return;
     ((S4A2100*)field_948[2])->SetE8_4A21B0(0x7735, -1);
-    if (!M_5063B0(field_914, &field_954, 0x299c))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_954, 0x299c))
         return;
-    if (!M_5063B0(field_914, &field_958, 0x299d))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_958, 0x299d))
         return;
-    if (!M_5063B0(field_914, &field_95c, 0x299e))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_95c, 0x299e))
         return;
-    if (!M_5063B0(field_914, &field_964, 0x299f))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_964, 0x299f))
         return;
-    if (!M_5064B0(field_914, &field_968))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_968))
         return;
     ((S4A2100*)field_968)->SetE8_4A21B0(0x773a, -1);
     if (!((S4A4570*)this)->M_4A4570(field_908, &field_990, 0x29a5, 0, 0,
                   ((S5C07A0*)this)->Get_5C07A0(),
                   ((S5C05A0*)this)->Get_5C05A0() - 200, 1, 1, 1, 0))
         return;
-    field_990->slot_05(0);
-    if (!M_5063B0(field_914, &field_96c, 0x29a0))
+    field_990->SetActive_14(0);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_96c, 0x29a0))
         return;
-    if (!M_5064B0(field_914, &field_970))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_970))
         return;
     ((S4A2100*)field_970)->SetE8_4A21B0(0x7736, -1);
-    if (!M_5063B0(field_914, &field_974, 0x29a1))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_974, 0x29a1))
         return;
-    if (!M_5064B0(field_914, &field_978))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_978))
         return;
     ((S4A2100*)field_978)->SetE8_4A21B0(0x7737, -1);
-    if (!M_5063B0(field_914, &field_97c, 0x29a2))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_97c, 0x29a2))
         return;
-    if (!M_506450(field_914, &field_980, "0", 5, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_980, "0", 5, 3, 0, 0))
         return;
     ((S4A2100*)field_980)->SetE8_4A21B0(0x7738, -1);
-    if (!M_5063B0(field_914, &field_984, 0x29a3))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_984, 0x29a3))
         return;
-    if (!M_506400(field_914, &field_988, "0"))
+    if (!MakeText_506400(ctl_parent_914, &field_988, "0"))
         return;
-    if (!M_506290(field_914, &field_98c, 0x29a4, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_98c, 0x29a4, 0))
         return;
     ((S4A2100*)field_98c)->SetE8_4A21B0(0x7739, -1);
     for (i = 0; i < 3; i++)
-        ((S4AF400*)field_948[i])->M_4AF400((int*)field_948, 3);
-    if (!M_5063B0(field_914, &field_a1c, 0x29a7))
+        ((S4AF400*)field_948[i])->SetRadioGroup_4AF400((int*)field_948, 3);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a1c, 0x29a7))
         return;
-    if (!M_5064B0(field_914, &field_a20))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a20))
         return;
     ((S4A2100*)field_a20)->SetE8_4A21B0(0x773b, -1);
-    if (!M_5063B0(field_914, &field_994, 0x29af))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_994, 0x29af))
         return;
-    if (!M_5063B0(field_914, &field_9ec, 0x29bc))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9ec, 0x29bc))
         return;
-    if (!M_513A00(field_914, field_998))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_998))
         return;
     ((S4A2100*)field_998[0])->SetE8_4A21B0(0x773d, -1);
-    if (!M_513A00(field_914, &field_998[1]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[1]))
         return;
     ((S4A2100*)field_998[1])->SetE8_4A21B0(0x773e, -1);
-    if (!M_513A00(field_914, &field_998[2]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[2]))
         return;
     ((S4A2100*)field_998[2])->SetE8_4A21B0(0x773f, -1);
-    if (!M_513A00(field_914, &field_998[3]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[3]))
         return;
     ((S4A2100*)field_998[3])->SetE8_4A21B0(0x7740, -1);
-    if (!M_513A00(field_914, &field_998[4]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[4]))
         return;
     ((S4A2100*)field_998[4])->SetE8_4A21B0(0x7741, -1);
-    if (!M_5063B0(field_914, &field_9ac, 0x29b0))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9ac, 0x29b0))
         return;
-    if (!M_5063B0(field_914, &field_9b0, 0x29b1))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9b0, 0x29b1))
         return;
-    if (!M_5063B0(field_914, &field_9b4, 0x29b2))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9b4, 0x29b2))
         return;
-    if (!M_5063B0(field_914, &field_9b8, 0x29b3))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9b8, 0x29b3))
         return;
-    if (!M_5063B0(field_914, &field_9bc, 0x29b4))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9bc, 0x29b4))
         return;
-    if (!M_5063B0(field_914, &field_9c0, 0x29b9))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9c0, 0x29b9))
         return;
-    if (!M_513A00(field_914, field_9c4))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_9c4))
         return;
     ((S4A2100*)field_9c4[0])->SetE8_4A21B0(0x7742, -1);
-    if (!M_513A00(field_914, &field_9c4[1]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[1]))
         return;
     ((S4A2100*)field_9c4[1])->SetE8_4A21B0(0x7743, -1);
-    if (!M_513A00(field_914, &field_9c4[2]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[2]))
         return;
     ((S4A2100*)field_9c4[2])->SetE8_4A21B0(0x7744, -1);
-    if (!M_513A00(field_914, &field_9c4[3]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[3]))
         return;
     ((S4A2100*)field_9c4[3])->SetE8_4A21B0(0x7747, -1);
-    if (!M_513A00(field_914, &field_9c4[4]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[4]))
         return;
     ((S4A2100*)field_9c4[4])->SetE8_4A21B0(0x7748, -1);
-    if (!M_5063B0(field_914, &field_9d8, 0x271a))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9d8, 0x271a))
         return;
-    if (!M_5063B0(field_914, &field_9dc, 0x2987))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9dc, 0x2987))
         return;
-    if (!M_5063B0(field_914, &field_9e0, 0x29ba))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9e0, 0x29ba))
         return;
-    if (!M_5063B0(field_914, &field_9e4, 0x29bd))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9e4, 0x29bd))
         return;
-    if (!M_5063B0(field_914, &field_9e8, 0x29be))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_9e8, 0x29be))
         return;
-    if (!M_507100(field_914, &field_9f0, &field_9f4))
+    if (!MakeList_507100(ctl_parent_914, &list_9f0, &list_scroll_9f4))
         return;
-    ((S4A2100*)field_9f0)->SetE8_4A21B0(0x7745, -1);
-    if (!M_506290(field_914, &field_9f8, 0x29bb, 0))
+    ((S4A2100*)list_9f0)->SetE8_4A21B0(0x7745, -1);
+    if (!MakeButton_506290(ctl_parent_914, &field_9f8, 0x29bb, 0))
         return;
     ((S4A2100*)field_9f8)->SetE8_4A21B0(0x77dd, -1);
-    if (!M_506290(field_914, &field_9fc, 0x29c4, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_9fc, 0x29c4, 0))
         return;
     ((S4A2100*)field_9fc)->SetE8_4A21B0(0x77df, -1);
-    if (!M_506290(field_914, &field_a00, 0x29c5, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_a00, 0x29c5, 0))
         return;
     ((S4A2100*)field_a00)->SetE8_4A21B0(0x77de, -1);
-    if (!M_506290(field_914, &field_a04, 0x29c6, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_a04, 0x29c6, 0))
         return;
     ((S4A2100*)field_a04)->SetE8_4A21B0(0x77e0, -1);
-    if (!M_506290(field_914, &field_a08, 0x29c7, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_a08, 0x29c7, 0))
         return;
     ((S4A2100*)field_a08)->SetE8_4A21B0(0x77e1, -1);
-    if (!M_5063B0(field_914, &field_a0c, 0x29c8))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a0c, 0x29c8))
         return;
-    if (!M_506290(field_914, &field_a10, 0x29cc, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_a10, 0x29cc, 0))
         return;
     ((S4A2100*)field_a10)->SetE8_4A21B0(0x77e2, -1);
-    ((S48SetBulk*)field_a10)->SetInt_48A850(3);
-    field_a10->M_4AF490(2);
+    ((S48SetBulk*)field_a10)->SetHotRectActive_48A850(3);
+    field_a10->SetMultiState_4AF490(2);
     ((S4AF720*)field_a10)->M_4AF720(0, 0x29cc);
     ((S4AF720*)field_a10)->M_4AF720(1, 0x29ca);
     field_a10->SetState_F4(0);
-    if (!M_5063B0(field_914, &field_a18, 0x29cb))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a18, 0x29cb))
         return;
-    if (!M_5064B0(field_914, &field_a14))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a14))
         return;
     ((S4A2100*)field_a14)->SetE8_4A21B0(0x77e3, -1);
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_998[i])->M_4AF400((int*)field_998, 5);
+        ((S4AF400*)field_998[i])->SetRadioGroup_4AF400((int*)field_998, 5);
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_9c4[i])->M_4AF400((int*)field_9c4, 5);
-    if (!M_513A00(field_914, field_aa8))
+        ((S4AF400*)field_9c4[i])->SetRadioGroup_4AF400((int*)field_9c4, 5);
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_aa8))
         return;
     ((S4A2100*)field_aa8[0])->SetE8_4A21B0(0x775c, -1);
-    if (!M_513A00(field_914, &field_aa8[1]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[1]))
         return;
     ((S4A2100*)field_aa8[1])->SetE8_4A21B0(0x775b, -1);
-    if (!M_513A00(field_914, &field_aa8[2]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[2]))
         return;
     ((S4A2100*)field_aa8[2])->SetE8_4A21B0(0x775d, -1);
-    if (!M_513A00(field_914, &field_aa8[3]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[3]))
         return;
     ((S4A2100*)field_aa8[3])->SetE8_4A21B0(0x775e, -1);
-    if (!M_513A00(field_914, &field_aa8[4]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[4]))
         return;
     ((S4A2100*)field_aa8[4])->SetE8_4A21B0(0x775a, -1);
-    if (!M_5063B0(field_914, &field_abc, 0x2777))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_abc, 0x2777))
         return;
-    if (!M_5063B0(field_914, &field_ac0, 0x2778))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_ac0, 0x2778))
         return;
-    if (!M_5063B0(field_914, &field_ac4, 0x2779))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_ac4, 0x2779))
         return;
-    if (!M_5063B0(field_914, &field_ac8, 0x277a))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_ac8, 0x277a))
         return;
-    if (!M_5063B0(field_914, &field_acc, 0x277c))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_acc, 0x277c))
         return;
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_aa8[i])->M_4AF400((int*)field_aa8, 5);
-    field_aa8[0]->M_4AF870();
-    if (!M_507100(this, &field_ad0, &field_ad4))
+        ((S4AF400*)field_aa8[i])->SetRadioGroup_4AF400((int*)field_aa8, 5);
+    field_aa8[0]->SelectRadio_4AF870();
+    if (!MakeList_507100(this, &field_ad0, &field_ad4))
         return;
     ((S4A2100*)field_ad0)->SetE8_4A21B0(0x775f, -1);
     ((S4A1E50*)field_ad0)->M_4A1E50(1, 0);
-    if (!M_507100(field_914, &field_ae0, &field_aec))
+    if (!MakeList_507100(ctl_parent_914, &field_ae0, &field_aec))
         return;
     ((S4A2100*)field_ae0)->SetE8_4A21B0(0x775f, -1);
     ((S4A1E50*)field_ae0)->M_4A1E50(2, 0);
-    if (!M_5063B0(field_914, &field_adc, 0x277d))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_adc, 0x277d))
         return;
-    if (!M_506290(field_914, &field_ae4, 0, 1))
+    if (!MakeButton_506290(ctl_parent_914, &field_ae4, 0, 1))
         return;
-    if (!M_5063B0(field_914, &field_ae8, 0x277e))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_ae8, 0x277e))
         return;
     for (i = 0; i < 9; i++)
     {
-        if (!M_506290(field_914, &field_af0[i], 0, 1))
+        if (!MakeButton_506290(ctl_parent_914, &field_af0[i], 0, 1))
             return;
     }
-    if (!M_5064B0(field_914, &field_aa4))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_aa4))
         return;
     ((S4A2100*)field_aa4)->SetE8_4A21B0(0x7760, -1);
-    color = (int*)g_6645c4->Entry_41F6A0(10);
-    if (!M_513A00(this, field_b14))
+    color = (int*)g_6645c4->Font_41F6A0(10);
+    if (!MakeToggleButton_513A00(this, field_b14))
         return;
     ((S4A2100*)field_b14[0])->SetE8_4A21B0(0x7761, -1);
     ((S4AF720*)field_b14[0])->M_4AF720(0, 0x277f);
     field_b14[0]->M_5AED50(3);
-    field_b14[0]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_513A00(this, &field_b14[1]))
+    field_b14[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeToggleButton_513A00(this, &field_b14[1]))
         return;
     ((S4A2100*)field_b14[1])->SetE8_4A21B0(0x7762, -1);
     ((S4AF720*)field_b14[1])->M_4AF720(0, 0x2780);
     field_b14[1]->M_5AED50(3);
-    field_b14[1]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_513A00(this, &field_b14[2]))
+    field_b14[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeToggleButton_513A00(this, &field_b14[2]))
         return;
     ((S4A2100*)field_b14[2])->SetE8_4A21B0(0x7763, -1);
     ((S4AF720*)field_b14[2])->M_4AF720(0, 0x2782);
     field_b14[2]->M_5AED50(3);
-    field_b14[2]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_513A00(this, &field_b14[3]))
+    field_b14[2]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeToggleButton_513A00(this, &field_b14[3]))
         return;
     ((S4A2100*)field_b14[3])->SetE8_4A21B0(0x7764, -1);
     ((S4AF720*)field_b14[3])->M_4AF720(0, 0x2781);
     field_b14[3]->M_5AED50(3);
-    field_b14[3]->M_4AF7D0(color[0], color[1], color[2]);
-    ((S4AF400*)field_b14[0])->M_4AF400((int*)field_b14, 4);
-    ((S4AF400*)field_b14[1])->M_4AF400((int*)field_b14, 4);
-    ((S4AF400*)field_b14[2])->M_4AF400((int*)field_b14, 4);
-    ((S4AF400*)field_b14[3])->M_4AF400((int*)field_b14, 4);
-    field_b14[0]->M_4AF870();
-    field_8f0 = 1;
-    field_b28 = new T51E7F0Entry("btnunit.shp", 0xc62a);
-    if (!field_b28 || !field_b28->valid_14)
+    field_b14[3]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    ((S4AF400*)field_b14[0])->SetRadioGroup_4AF400((int*)field_b14, 4);
+    ((S4AF400*)field_b14[1])->SetRadioGroup_4AF400((int*)field_b14, 4);
+    ((S4AF400*)field_b14[2])->SetRadioGroup_4AF400((int*)field_b14, 4);
+    ((S4AF400*)field_b14[3])->SetRadioGroup_4AF400((int*)field_b14, 4);
+    field_b14[0]->SelectRadio_4AF870();
+    rec_filter_8f0 = 1;
+    unit_btn_shape_b28 = new T51E7F0Entry("btnunit.shp", 0xc62a);
+    if (!unit_btn_shape_b28 || !unit_btn_shape_b28->valid_14)
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     for (i = 1; i <= 4; i++)
     {
         sub_5FCE14(name, "ico_bld%d.shp", i);
-        field_b2c[i] = new T51E7F0Entry(name, i + 0xc610);
-        if (!field_b2c[i] || !field_b2c[i]->valid_14)
+        bld_icons_b2c[i] = new T51E7F0Entry(name, i + 0xc610);
+        if (!bld_icons_b2c[i] || !bld_icons_b2c[i]->valid_14)
         {
-            field_dc = 1;
+            error_dc = 1;
             return;
         }
     }
-    field_b2c[0] = field_b2c[1];
-    color = (int*)g_6645c4->Entry_41F6A0(10);
-    field_b40 = new T523A40Panel(field_20, field_914, color[0], color[1], color[2],
-                                 field_b28, field_b2c, 0);
-    if (!field_b40 || field_b40->field_dc)
+    bld_icons_b2c[0] = bld_icons_b2c[1];
+    color = (int*)g_6645c4->Font_41F6A0(10);
+    unit_panel_b40 = new T523A40Panel(render_area_20, ctl_parent_914, color[0], color[1], color[2],
+                                 unit_btn_shape_b28, bld_icons_b2c, 0);
+    if (!unit_panel_b40 || unit_panel_b40->error_dc)
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
-    field_b40->slot_05(0);
-    ((S4A1E50*)field_b40)->M_4A1E50(2, 0);
+    unit_panel_b40->SetActive_14(0);
+    ((S4A1E50*)unit_panel_b40)->M_4A1E50(2, 0);
     ((S4A1E50*)field_aa4)->M_4A1E50(1, 0);
-    if (!M_5063B0(field_914, &field_a24, 0x2864))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a24, 0x2864))
         return;
-    if (!M_5063B0(field_914, &field_a80, 0x2815))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a80, 0x2815))
         return;
     ((S4A1E50*)field_a80)->M_4A1E50(1, 0);
-    if (!M_5064B0(field_914, &field_a30))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a30))
         return;
     ((S4A2100*)field_a30)->SetE8_4A21B0(0x7756, -1);
     M_513700(0);
     ((S4A1E50*)field_a30)->M_4A1E50(1, 0);
-    if (!M_5064B0(field_914, &field_a28))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a28))
         return;
     ((S4A2100*)field_a28)->SetE8_4A21B0(0x774a, -1);
-    if (!M_5064B0(field_914, &field_a2c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a2c))
         return;
     ((S4A2100*)field_a2c)->SetE8_4A21B0(0x774b, -1);
-    if (!M_5063B0(field_914, field_a38, 0x280b))
+    if (!MakeLabel_5063B0(ctl_parent_914, field_a38, 0x280b))
         return;
-    if (!M_5063B0(field_914, &field_a38[1], 0x280c))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[1], 0x280c))
         return;
-    if (!M_5063B0(field_914, &field_a38[2], 0x280d))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[2], 0x280d))
         return;
-    if (!M_5063B0(field_914, &field_a38[3], 0x280e))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[3], 0x280e))
         return;
     for (i = 0; i < 4; i++)
     {
-        if (!M_506450(field_914, &field_a54[i], "0", 5, 3, 0, 0))
+        if (!M_506450(ctl_parent_914, &field_a54[i], "0", 5, 3, 0, 0))
             return;
     }
     ((S4A2100*)field_a54[0])->SetE8_4A21B0(0x774c, 1);
     ((S4A2100*)field_a54[1])->SetE8_4A21B0(0x774d, 1);
     ((S4A2100*)field_a54[2])->SetE8_4A21B0(0x774f, 1);
     ((S4A2100*)field_a54[3])->SetE8_4A21B0(0x774e, 1);
-    if (!M_5063B0(field_914, &field_a70, 0x280a))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a70, 0x280a))
         return;
-    if (!M_506450(field_914, &field_a74, "", 0x1c, 0, 1, 1))
+    if (!M_506450(ctl_parent_914, &field_a74, "", 0x1c, 0, 1, 1))
         return;
     ((S4A2100*)field_a74)->SetE8_4A21B0(0x7750, 1);
-    if (!M_5063B0(field_914, &field_a94, 0x2a3a))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a94, 0x2a3a))
         return;
-    if (!M_506450(field_914, &field_a98, "", 0xa, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_a98, "", 0xa, 3, 0, 0))
         return;
     ((S4A2100*)field_a98)->SetE8_4A21B0(0x77e6, -1);
-    if (!M_5063B0(field_914, field_a78, 0x2810))
+    if (!MakeLabel_5063B0(ctl_parent_914, field_a78, 0x2810))
         return;
-    if (!M_5063B0(field_914, &field_a78[1], 0x2811))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a78[1], 0x2811))
         return;
     for (i = 0; i < 2; i++)
     {
-        if (!M_5064B0(field_914, &field_a84[i]))
+        if (!MakeDropDown_5064B0(ctl_parent_914, &field_a84[i]))
             return;
     }
     ((S4A2100*)field_a84[0])->SetE8_4A21B0(0x7751, -1);
     ((S4A2100*)field_a84[1])->SetE8_4A21B0(0x7752, -1);
-    if (!M_5064B0(field_914, &field_a8c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a8c))
         return;
     ((S4A2100*)field_a8c)->SetE8_4A21B0(0x7755, -1);
-    if (!M_5064B0(field_914, &field_a9c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_a9c))
         return;
     ((S4A2100*)field_a9c)->SetE8_4A21B0(0x77e5, -1);
-    if (!M_5063B0(field_914, &field_a90, 0x2812))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_a90, 0x2812))
         return;
-    if (!M_5063B0(field_914, &field_aa0, 0x2818))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_aa0, 0x2818))
         return;
     tab[0] = field_a54[0];
     tab[1] = field_a54[1];
@@ -5087,112 +5087,112 @@ void C_scr_sed::Setup_50E2C0()
     tab[4] = field_a74;
     tab[5] = field_a98;
     slot54_4A1FF0(tab, 6);
-    if (!M_513970(field_914, &field_b48))
+    if (!MakeCheckButton_513970(ctl_parent_914, &field_b48))
         return;
     ((S4A2100*)field_b48)->SetE8_4A21B0(0x7768, -1);
-    if (!M_513970(field_914, &field_b4c))
+    if (!MakeCheckButton_513970(ctl_parent_914, &field_b4c))
         return;
     ((S4A2100*)field_b4c)->SetE8_4A21B0(0x776a, -1);
-    if (!M_513970(field_914, &field_b50))
+    if (!MakeCheckButton_513970(ctl_parent_914, &field_b50))
         return;
     ((S4A2100*)field_b50)->SetE8_4A21B0(0x776c, -1);
-    if (!M_513A00(field_914, field_b54))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_b54))
         return;
     ((S4A2100*)field_b54[0])->SetE8_4A21B0(0x7765, -1);
-    if (!M_513A00(field_914, &field_b54[1]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_b54[1]))
         return;
     ((S4A2100*)field_b54[1])->SetE8_4A21B0(0x7767, -1);
     for (i = 0; i < 2; i++)
-        ((S4AF400*)field_b54[i])->M_4AF400((int*)field_b54, 2);
-    field_b54[0]->M_4AF870();
-    if (!M_5063B0(field_914, &field_b68, 0x288a))
+        ((S4AF400*)field_b54[i])->SetRadioGroup_4AF400((int*)field_b54, 2);
+    field_b54[0]->SelectRadio_4AF870();
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b68, 0x288a))
         return;
-    if (!M_5063B0(field_914, &field_b6c, 0x288b))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b6c, 0x288b))
         return;
-    if (!M_5063B0(field_914, &field_b60, 0x288c))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b60, 0x288c))
         return;
-    if (!M_5063B0(field_914, &field_b64, 0x288d))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b64, 0x288d))
         return;
-    if (!M_5063B0(field_914, &field_b5c, 0x10e0))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b5c, 0x10e0))
         return;
-    if (!M_5063B0(field_914, &field_b70, 0x10e1))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b70, 0x10e1))
         return;
-    if (!M_5063B0(field_914, &field_b74, 0x10e2))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b74, 0x10e2))
         return;
-    if (!M_5063B0(field_914, &field_b78, 0x10e7))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b78, 0x10e7))
         return;
-    if (!M_5063B0(field_914, &field_b7c, 0x10e4))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b7c, 0x10e4))
         return;
-    if (!M_506450(field_914, &field_b80, " ", 3, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_b80, " ", 3, 3, 0, 0))
         return;
     ((S4A2100*)field_b80)->SetE8_4A21B0(0x776f, -1);
-    if (!M_506450(field_914, &field_b84, " ", 2, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_b84, " ", 2, 3, 0, 0))
         return;
     ((S4A2100*)field_b84)->SetE8_4A21B0(0x776e, -1);
     tab[0] = field_b80;
     tab[1] = field_b84;
     slot54_4A1FF0(tab, 2);
-    if (!M_5063B0(field_914, &field_b88, 0x10ec))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b88, 0x10ec))
         return;
-    if (!M_5063B0(field_914, &field_b8c, 0x10e1))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b8c, 0x10e1))
         return;
-    if (!M_5063B0(field_914, &field_b90, 0x10ea))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b90, 0x10ea))
         return;
-    if (!M_5063B0(field_914, &field_b94, 0x10e9))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b94, 0x10e9))
         return;
-    if (!M_5063B0(field_914, &field_b98, 0x10eb))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_b98, 0x10eb))
         return;
-    if (!M_513A00(field_914, field_b9c))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_b9c))
         return;
     ((S4A2100*)field_b9c[0])->SetE8_4A21B0(0x77ba, -1);
-    if (!M_513A00(field_914, &field_b9c[1]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[1]))
         return;
     ((S4A2100*)field_b9c[1])->SetE8_4A21B0(0x77bb, -1);
-    if (!M_513A00(field_914, &field_b9c[2]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[2]))
         return;
     ((S4A2100*)field_b9c[2])->SetE8_4A21B0(0x77bc, -1);
-    if (!M_513A00(field_914, &field_b9c[3]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[3]))
         return;
     ((S4A2100*)field_b9c[3])->SetE8_4A21B0(0x77bd, -1);
-    if (!M_513A00(field_914, &field_b9c[4]))
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[4]))
         return;
     ((S4A2100*)field_b9c[4])->SetE8_4A21B0(0x77be, -1);
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_b9c[i])->M_4AF400((int*)field_b9c, 5);
-    field_b9c[1]->M_4AF870();
-    if (!M_5063B0(field_914, &field_bb0, 0x10ea))
+        ((S4AF400*)field_b9c[i])->SetRadioGroup_4AF400((int*)field_b9c, 5);
+    field_b9c[1]->SelectRadio_4AF870();
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bb0, 0x10ea))
         return;
-    if (!M_5064B0(field_914, &field_bb4))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_bb4))
         return;
     ((S4A2100*)field_bb4)->SetE8_4A21B0(0x77bf, -1);
-    field_bb4->M_4B2AD0();
-    field_bb4->M_4B2910("14000", 0x36b0);
-    field_bb4->M_4B2910("13000", 0x32c8);
-    field_bb4->M_4B2910("12000", 0x2ee0);
-    field_bb4->M_4B2910("11000", 0x2af8);
-    field_bb4->M_4B2910("10000", 0x2710);
-    field_bb4->M_4B2910("9000", 0x2328);
-    field_bb4->M_4B2910("8000", 0x1f40);
-    field_bb4->M_4B2910("7000", 0x1b58);
-    field_bb4->M_4B2910("6000", 0x1770);
-    field_bb4->M_4B2910("5000", 0x1388);
-    field_bb4->M_4B2910("4000", 0xfa0);
-    if (!M_5063B0(field_914, &field_bb8, 0x10e9))
+    field_bb4->Clear_4B2AD0();
+    field_bb4->AddText_4B2910("14000", 0x36b0);
+    field_bb4->AddText_4B2910("13000", 0x32c8);
+    field_bb4->AddText_4B2910("12000", 0x2ee0);
+    field_bb4->AddText_4B2910("11000", 0x2af8);
+    field_bb4->AddText_4B2910("10000", 0x2710);
+    field_bb4->AddText_4B2910("9000", 0x2328);
+    field_bb4->AddText_4B2910("8000", 0x1f40);
+    field_bb4->AddText_4B2910("7000", 0x1b58);
+    field_bb4->AddText_4B2910("6000", 0x1770);
+    field_bb4->AddText_4B2910("5000", 0x1388);
+    field_bb4->AddText_4B2910("4000", 0xfa0);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bb8, 0x10e9))
         return;
-    if (!M_5064B0(field_914, &field_bbc))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_bbc))
         return;
     ((S4A2100*)field_bbc)->SetE8_4A21B0(0x77c0, -1);
-    field_bbc->M_4B2AD0();
-    field_bbc->M_4B2940(0x2634, 0x3a98);
-    field_bbc->M_4B2940(0x2635, 0x32c8);
-    field_bbc->M_4B2940(0x2636, 0x2af8);
-    field_bbc->M_4B2940(0x2637, 0x2328);
-    field_bbc->M_4B2940(0x2638, 0x1b58);
-    field_bbc->M_4B2940(0x2639, 0x1388);
-    field_bbc->M_4B2940(0x263a, 0xbb8);
+    field_bbc->Clear_4B2AD0();
+    field_bbc->AddString_4B2940(0x2634, 0x3a98);
+    field_bbc->AddString_4B2940(0x2635, 0x32c8);
+    field_bbc->AddString_4B2940(0x2636, 0x2af8);
+    field_bbc->AddString_4B2940(0x2637, 0x2328);
+    field_bbc->AddString_4B2940(0x2638, 0x1b58);
+    field_bbc->AddString_4B2940(0x2639, 0x1388);
+    field_bbc->AddString_4B2940(0x263a, 0xbb8);
     for (i = 0; i < 5; i++)
     {
-        if (!M_513A00(field_914, &field_bc4[i]))
+        if (!MakeToggleButton_513A00(ctl_parent_914, &field_bc4[i]))
             return;
     }
     field_bf4 = 0;
@@ -5201,157 +5201,157 @@ void C_scr_sed::Setup_50E2C0()
     ((S4A2100*)field_bc4[2])->SetE8_4A21B0(0x7782, -1);
     ((S4A2100*)field_bc4[3])->SetE8_4A21B0(0x7783, -1);
     ((S4A2100*)field_bc4[4])->SetE8_4A21B0(0x7784, -1);
-    if (!M_5063B0(field_914, &field_bec, 0x2a3a))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bec, 0x2a3a))
         return;
-    if (!M_506450(field_914, &field_bf0, "", 6, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_bf0, "", 6, 3, 0, 0))
         return;
     ((S4A2100*)field_bf0)->SetE8_4A21B0(0x7786, -1);
-    if (!M_506450(field_914, &field_bc0, "", 0xfff, 7, 1, 1))
+    if (!M_506450(ctl_parent_914, &field_bc0, "", 0xfff, 7, 1, 1))
         return;
     ((S4A2100*)field_bc0)->SetE8_4A21B0(-1, -1);
-    if (!M_5063B0(field_914, &field_bd8[0], 0x2a36))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[0], 0x2a36))
         return;
-    if (!M_5063B0(field_914, &field_bd8[1], 0x2a37))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[1], 0x2a37))
         return;
-    if (!M_5063B0(field_914, &field_bd8[2], 0x2a38))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[2], 0x2a38))
         return;
-    if (!M_5063B0(field_914, &field_bd8[3], 0x2a39))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[3], 0x2a39))
         return;
-    if (!M_5063B0(field_914, &field_bd8[4], 0x2a31))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[4], 0x2a31))
         return;
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_bc4[i])->M_4AF400((int*)field_bc4, 5);
+        ((S4AF400*)field_bc4[i])->SetRadioGroup_4AF400((int*)field_bc4, 5);
     tab[0] = field_bc0;
     tab[1] = field_bf0;
     slot54_4A1FF0(tab, 2);
-    if (!M_5063B0(field_914, &field_bf8[0], 0x2af9))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bf8[0], 0x2af9))
         return;
-    if (!M_5063B0(field_914, &field_bf8[1], 0x2afa))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bf8[1], 0x2afa))
         return;
-    if (!M_5063B0(field_914, &field_bf8[2], 0x2afb))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_bf8[2], 0x2afb))
         return;
-    if (!M_5063B0(field_914, &field_c04, 0x2afc))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_c04, 0x2afc))
         return;
     for (i = 0; i < 4; i++)
     {
-        if (!M_5064B0(field_914, &field_c08[i]))
+        if (!MakeDropDown_5064B0(ctl_parent_914, &field_c08[i]))
             return;
     }
     ((S4A2100*)field_c08[0])->SetE8_4A21B0(0x7788, -1);
     ((S4A2100*)field_c08[1])->SetE8_4A21B0(0x7789, -1);
     ((S4A2100*)field_c08[2])->SetE8_4A21B0(0x778a, -1);
     ((S4A2100*)field_c08[3])->SetE8_4A21B0(0x778b, -1);
-    if (!M_5063B0(field_914, &field_c18, 0x2604))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_c18, 0x2604))
         return;
-    if (!M_513970(field_914, &field_c1c))
+    if (!MakeCheckButton_513970(ctl_parent_914, &field_c1c))
         return;
     ((S4A2100*)field_c1c)->SetE8_4A21B0(0x778d, -1);
-    if (!M_506400(field_914, &field_c44, ""))
+    if (!MakeText_506400(ctl_parent_914, &field_c44, ""))
         return;
-    if (!M_5064B0(field_914, &field_c20))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_c20))
         return;
     ((S4A2100*)field_c20)->SetE8_4A21B0(0x778f, -1);
     for (i = 0; i < 3; i++)
     {
-        if (!M_513A00(field_914, &field_c2c[i]))
+        if (!MakeToggleButton_513A00(ctl_parent_914, &field_c2c[i]))
             return;
-        if (!M_5063B0(field_914, &field_c38[i], i + 0x32db))
+        if (!MakeLabel_5063B0(ctl_parent_914, &field_c38[i], i + 0x32db))
             return;
     }
     for (i = 0; i < 3; i++)
-        ((S4AF400*)field_c2c[i])->M_4AF400((int*)field_c2c, 3);
+        ((S4AF400*)field_c2c[i])->SetRadioGroup_4AF400((int*)field_c2c, 3);
     ((S4A2100*)field_c2c[0])->SetE8_4A21B0(0x77f0, -1);
     ((S4A2100*)field_c2c[1])->SetE8_4A21B0(0x77f1, -1);
     ((S4A2100*)field_c2c[2])->SetE8_4A21B0(0x77f2, -1);
-    if (!M_5063B0(field_914, &field_c24, 0x32da))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_c24, 0x32da))
         return;
-    if (!M_5064B0(field_914, &field_c28))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_c28))
         return;
     ((S4A2100*)field_c28)->SetE8_4A21B0(0x77ed, -1);
-    field_c28->M_4B2940(0x2bd4, 4);
-    field_c28->M_4B2940(0x2bd3, 3);
-    field_c28->M_4B2940(0x2bd2, 2);
-    field_c28->M_4B2940(0x2bd1, 1);
-    field_c28->M_4B2940(0x2bd0, 0);
-    field_8fa = (short)g_6645c4->Get9BE_4219E0();
-    if (!M_5063B0(field_914, &field_c48, 0x32de))
+    field_c28->AddString_4B2940(0x2bd4, 4);
+    field_c28->AddString_4B2940(0x2bd3, 3);
+    field_c28->AddString_4B2940(0x2bd2, 2);
+    field_c28->AddString_4B2940(0x2bd1, 1);
+    field_c28->AddString_4B2940(0x2bd0, 0);
+    edit_player_8fa = (short)g_6645c4->Get9BE_4219E0();
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_c48, 0x32de))
         return;
-    if (!M_5063B0(field_914, &field_c4c, 0x32df))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_c4c, 0x32df))
         return;
-    if (!M_507100(field_914, &field_c50, &field_c54))
+    if (!MakeList_507100(ctl_parent_914, &field_c50, &field_c54))
         return;
     ((S4A2100*)field_c50)->SetE8_4A21B0(0x77e8, -1);
-    if (!M_507100(field_914, &field_c58, &field_c5c))
+    if (!MakeList_507100(ctl_parent_914, &field_c58, &field_c5c))
         return;
     ((S4A2100*)field_c58)->SetE8_4A21B0(0x77e7, -1);
-    if (!M_506290(field_914, &field_c60, 0x32e0, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_c60, 0x32e0, 0))
         return;
     ((S4A2100*)field_c60)->SetE8_4A21B0(0x77eb, -1);
-    if (!M_506290(field_914, &field_c64, 0x32e1, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_c64, 0x32e1, 0))
         return;
     ((S4A2100*)field_c64)->SetE8_4A21B0(0x77ec, -1);
-    if (!M_506290(field_914, &field_c68, 0x32e2, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_c68, 0x32e2, 0))
         return;
     ((S4A2100*)field_c68)->SetE8_4A21B0(0x77e9, -1);
-    if (!M_506290(field_914, &field_c6c, 0x32e3, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_c6c, 0x32e3, 0))
         return;
     ((S4A2100*)field_c6c)->SetE8_4A21B0(0x77ea, -1);
-    if (!M_506290(field_914, &field_c70, 0x32e6, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_c70, 0x32e6, 0))
         return;
     ((S4A2100*)field_c70)->SetE8_4A21B0(0x77ee, -1);
-    if (!M_506290(field_914, &field_c74, 0x32e7, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_c74, 0x32e7, 0))
         return;
     ((S4A2100*)field_c74)->SetE8_4A21B0(0x77ef, -1);
     for (i = 0; i < 8; i++)
     {
         sub_5FCE14(num, "%d", i + 1);
-        if (!M_506400(field_914, &field_c98[i], num))
+        if (!MakeText_506400(ctl_parent_914, &field_c98[i], num))
             return;
     }
-    if (!M_5064B0(field_914, &field_cb8))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_cb8))
         return;
     ((S4A2100*)field_cb8)->SetE8_4A21B0(0x77a1, -1);
     for (i = 0; i < 8; i++)
     {
-        if (!M_513A00(field_914, &field_ccc[i][0]))
+        if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][0]))
             return;
         ((S4A2100*)field_ccc[i][0])->SetE8_4A21B0(0x77a3, -1);
-        if (!M_513A00(field_914, &field_ccc[i][1]))
+        if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][1]))
             return;
         ((S4A2100*)field_ccc[i][1])->SetE8_4A21B0(0x77a4, -1);
-        if (!M_513A00(field_914, &field_ccc[i][2]))
+        if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][2]))
             return;
         ((S4A2100*)field_ccc[i][2])->SetE8_4A21B0(0x77a5, -1);
-        ((S4AF400*)field_ccc[i][0])->M_4AF400((int*)field_ccc[i], 3);
-        ((S4AF400*)field_ccc[i][1])->M_4AF400((int*)field_ccc[i], 3);
-        ((S4AF400*)field_ccc[i][2])->M_4AF400((int*)field_ccc[i], 3);
-        field_ccc[i][1]->M_4AF870();
-        if (!M_513970(field_914, &field_d2c[i]))
+        ((S4AF400*)field_ccc[i][0])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
+        ((S4AF400*)field_ccc[i][1])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
+        ((S4AF400*)field_ccc[i][2])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
+        field_ccc[i][1]->SelectRadio_4AF870();
+        if (!MakeCheckButton_513970(ctl_parent_914, &field_d2c[i]))
             return;
         ((S4A2100*)field_d2c[i])->SetE8_4A21B0(0x77a2, -1);
     }
-    if (!M_5063B0(field_914, &field_cbc, 0x29cd))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_cbc, 0x29cd))
         return;
-    if (!M_5063B0(field_914, &field_cc0, 0x29ce))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_cc0, 0x29ce))
         return;
-    if (!M_5063B0(field_914, &field_cc4, 0x29cf))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_cc4, 0x29cf))
         return;
-    if (!M_5063B0(field_914, &field_cc8, 0x29d0))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_cc8, 0x29d0))
         return;
-    if (!M_5063B0(this, &field_d54, 0x29db))
+    if (!MakeLabel_5063B0(this, &field_d54, 0x29db))
         return;
-    ((S4BB9E0*)field_d54)->M_4BB9E0(0, 0);
-    if (!M_507100(this, &field_d4c, &field_d50))
+    ((S4BB9E0*)field_d54)->SetAlign_4BB9E0(0, 0);
+    if (!MakeList_507100(this, &field_d4c, &field_d50))
         return;
     ((S4A2100*)field_d4c)->SetE8_4A21B0(0x77f6, -1);
     ((S4A1E50*)field_d4c)->M_4A1E50(1, 0);
-    if (!M_506290(this, &field_d58, 0x29d5, 0))
+    if (!MakeButton_506290(this, &field_d58, 0x29d5, 0))
         return;
     ((S4A2100*)field_d58)->SetE8_4A21B0(0x77f7, -1);
-    if (!M_506290(this, &field_d5c, 0x29d6, 0))
+    if (!MakeButton_506290(this, &field_d5c, 0x29d6, 0))
         return;
     ((S4A2100*)field_d5c)->SetE8_4A21B0(0x77f8, -1);
-    if (!M_506290(this, &field_d60, 0x29d7, 0))
+    if (!MakeButton_506290(this, &field_d60, 0x29d7, 0))
         return;
     ((S4A2100*)field_d60)->SetE8_4A21B0(0x77f9, -1);
     if (!M_5062E0(this, &field_d64, "^", 0, 0, 0))
@@ -5360,11 +5360,11 @@ void C_scr_sed::Setup_50E2C0()
     if (!M_5062E0(this, &field_d68, "v", 0, 0, 0))
         return;
     ((S4A2100*)field_d68)->SetE8_4A21B0(0x77fb, -1);
-    if (!M_5063B0(this, &field_d74, 0x29dc))
+    if (!MakeLabel_5063B0(this, &field_d74, 0x29dc))
         return;
-    ((S4BB9E0*)field_d74)->M_4BB9E0(0, 0);
-    ((S4BB9E0*)field_d74)->M_4BB9E0(0, 0);
-    if (!M_507100(this, &field_d6c, &field_d70))
+    ((S4BB9E0*)field_d74)->SetAlign_4BB9E0(0, 0);
+    ((S4BB9E0*)field_d74)->SetAlign_4BB9E0(0, 0);
+    if (!MakeList_507100(this, &field_d6c, &field_d70))
         return;
     ((S4A2100*)field_d6c)->SetE8_4A21B0(0x77fc, -1);
     ((S4A1E50*)field_d6c)->M_4A1E50(1, 0);
@@ -5374,223 +5374,223 @@ void C_scr_sed::Setup_50E2C0()
     if (!M_5062E0(this, &field_d7c, "v", 0, 0, 0))
         return;
     ((S4A2100*)field_d7c)->SetE8_4A21B0(0x77fe, -1);
-    if (!M_506290(this, &field_d80, 0x29d8, 0))
+    if (!MakeButton_506290(this, &field_d80, 0x29d8, 0))
         return;
     ((S4A2100*)field_d80)->SetE8_4A21B0(0x77ff, -1);
-    if (!M_506290(this, &field_d84, 0x29d9, 0))
+    if (!MakeButton_506290(this, &field_d84, 0x29d9, 0))
         return;
     ((S4A2100*)field_d84)->SetE8_4A21B0(0x7800, -1);
-    if (!M_506290(this, &field_d88, 0x29da, 0))
+    if (!MakeButton_506290(this, &field_d88, 0x29da, 0))
         return;
     ((S4A2100*)field_d88)->SetE8_4A21B0(0x7801, -1);
-    if (!M_5063B0(field_914, &field_d8c, 0x29f7))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_d8c, 0x29f7))
         return;
-    if (!M_5064B0(field_914, &field_d90))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_d90))
         return;
     ((S4A2100*)field_d90)->SetE8_4A21B0(0x7802, -1);
-    if (!M_5063B0(field_914, &field_d94, 0x29df))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_d94, 0x29df))
         return;
-    if (!M_506450(field_914, &field_d98, "", 0xfff, 7, 1, 1))
+    if (!M_506450(ctl_parent_914, &field_d98, "", 0xfff, 7, 1, 1))
         return;
     ((S4A2100*)field_d98)->SetE8_4A21B0(0x7803, -1);
-    if (!M_5063B0(field_914, &field_d9c, 0x29e0))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_d9c, 0x29e0))
         return;
-    if (!M_506450(field_914, &field_da0, "", 0x14, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_da0, "", 0x14, 3, 0, 0))
         return;
     ((S4A2100*)field_da0)->SetE8_4A21B0(0x7804, -1);
-    if (!M_5063B0(field_914, &field_da4, 0x29de))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_da4, 0x29de))
         return;
-    if (!M_506450(field_914, &field_da8, "", 0xfff, 0, 1, 1))
+    if (!M_506450(ctl_parent_914, &field_da8, "", 0xfff, 0, 1, 1))
         return;
     ((S4A2100*)field_da8)->SetE8_4A21B0(0x7805, -1);
-    color = (int*)g_6645c4->Entry_41F6A0(10);
-    if (!M_5063B0(field_914, &field_dac, 0x29fe))
+    color = (int*)g_6645c4->Font_41F6A0(10);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_dac, 0x29fe))
         return;
-    if (!M_513A00(field_914, field_db0))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_db0))
         return;
     ((S4A2100*)field_db0[0])->SetE8_4A21B0(0x7806, -1);
     ((S4AF720*)field_db0[0])->M_4AF720(0, 0x29ff);
     field_db0[0]->M_5AED50(3);
-    field_db0[0]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_513A00(field_914, &field_db0[1]))
+    field_db0[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_db0[1]))
         return;
     ((S4A2100*)field_db0[1])->SetE8_4A21B0(0x7807, -1);
     ((S4AF720*)field_db0[1])->M_4AF720(0, 0x2a00);
     field_db0[1]->M_5AED50(3);
-    field_db0[1]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_5063B0(field_914, &field_db8, 0x2a01))
+    field_db0[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_db8, 0x2a01))
         return;
-    if (!M_513A00(field_914, field_dbc))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_dbc))
         return;
     ((S4A2100*)field_dbc[0])->SetE8_4A21B0(0x7808, -1);
     ((S4AF720*)field_dbc[0])->M_4AF720(0, 0x2a02);
     field_dbc[0]->M_5AED50(3);
-    field_dbc[0]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_513A00(field_914, &field_dbc[1]))
+    field_dbc[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_dbc[1]))
         return;
     ((S4A2100*)field_dbc[1])->SetE8_4A21B0(0x7809, -1);
     ((S4AF720*)field_dbc[1])->M_4AF720(0, 0x2a03);
     field_dbc[1]->M_5AED50(3);
-    field_dbc[1]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_5063B0(field_914, &field_dc8, 0x2a12))
+    field_dbc[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_dc8, 0x2a12))
         return;
-    if (!M_506450(field_914, &field_dc4, "", 0xfff, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_dc4, "", 0xfff, 3, 0, 0))
         return;
     ((S4A2100*)field_dc4)->SetE8_4A21B0(0x780a, -1);
-    if (!M_5063B0(field_914, &field_dcc, 0x2a11))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_dcc, 0x2a11))
         return;
-    if (!M_513A00(field_914, field_dd0))
+    if (!MakeToggleButton_513A00(ctl_parent_914, field_dd0))
         return;
     ((S4A2100*)field_dd0[0])->SetE8_4A21B0(0x780b, -1);
     ((S4AF720*)field_dd0[0])->M_4AF720(0, 0x2a02);
     field_dd0[0]->M_5AED50(3);
-    field_dd0[0]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_513A00(field_914, &field_dd0[1]))
+    field_dd0[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeToggleButton_513A00(ctl_parent_914, &field_dd0[1]))
         return;
     ((S4A2100*)field_dd0[1])->SetE8_4A21B0(0x780c, -1);
     ((S4AF720*)field_dd0[1])->M_4AF720(0, 0x2a03);
     field_dd0[1]->M_5AED50(3);
-    field_dd0[1]->M_4AF7D0(color[0], color[1], color[2]);
-    if (!M_5063B0(field_914, &field_dd8, 0x29e1))
+    field_dd0[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_dd8, 0x29e1))
         return;
-    if (!M_5064B0(field_914, &field_ddc))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_ddc))
         return;
     ((S4A2100*)field_ddc)->SetE8_4A21B0(0x780d, -1);
-    if (!M_5063B0(field_914, &field_de0, 0x29e2))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_de0, 0x29e2))
         return;
-    if (!M_5064B0(field_914, &field_de4))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_de4))
         return;
     ((S4A2100*)field_de4)->SetE8_4A21B0(0x780e, -1);
-    if (!M_5063B0(field_914, &field_de8, 0x29e3))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_de8, 0x29e3))
         return;
-    if (!M_506450(field_914, &field_dec, "", 0xa, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_dec, "", 0xa, 3, 0, 0))
         return;
     ((S4A2100*)field_dec)->SetE8_4A21B0(0x780f, -1);
-    if (!M_506290(field_914, &field_df0, 0x29e4, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_df0, 0x29e4, 0))
         return;
     ((S4A2100*)field_df0)->SetE8_4A21B0(0x7810, -1);
-    if (!M_506290(field_914, &field_df4, 0x29e5, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_df4, 0x29e5, 0))
         return;
     ((S4A2100*)field_df4)->SetE8_4A21B0(0x7811, -1);
-    if (!M_506290(field_914, &field_df8, 0x29fc, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_df8, 0x29fc, 0))
         return;
     ((S4A2100*)field_df8)->SetE8_4A21B0(0x7812, -1);
-    if (!M_506290(field_914, &field_dfc, 0x29fd, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_dfc, 0x29fd, 0))
         return;
     ((S4A2100*)field_dfc)->SetE8_4A21B0(0x7813, -1);
-    if (!M_506290(field_914, &field_e00, 0x29e6, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_e00, 0x29e6, 0))
         return;
     ((S4A2100*)field_e00)->SetE8_4A21B0(0x7814, -1);
-    if (!M_506290(field_914, &field_e04, 0x29e7, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_e04, 0x29e7, 0))
         return;
     ((S4A2100*)field_e04)->SetE8_4A21B0(0x7815, -1);
-    if (!M_506290(field_914, &field_e08, 0x2a06, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_e08, 0x2a06, 0))
         return;
     ((S4A2100*)field_e08)->SetE8_4A21B0(0x7818, -1);
-    if (!M_506290(field_914, &field_e0c, 0x2a07, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_e0c, 0x2a07, 0))
         return;
     ((S4A2100*)field_e0c)->SetE8_4A21B0(0x7819, -1);
-    if (!M_506290(field_914, &field_e10, 0x29e8, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_e10, 0x29e8, 0))
         return;
     ((S4A2100*)field_e10)->SetE8_4A21B0(0x7816, -1);
-    if (!M_506290(field_914, &field_e14, 0x29e9, 0))
+    if (!MakeButton_506290(ctl_parent_914, &field_e14, 0x29e9, 0))
         return;
     ((S4A2100*)field_e14)->SetE8_4A21B0(0x7817, -1);
-    if (!M_5063B0(field_914, &field_e18, 0x2a0c))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e18, 0x2a0c))
         return;
-    if (!M_5064B0(field_914, &field_e1c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e1c))
         return;
     ((S4A2100*)field_e1c)->SetE8_4A21B0(0x781a, -1);
-    if (!M_5063B0(field_914, &field_e20, 0x29ea))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e20, 0x29ea))
         return;
-    if (!M_5064B0(field_914, &field_e24))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e24))
         return;
     ((S4A2100*)field_e24)->SetE8_4A21B0(0x781b, -1);
-    if (!M_5063B0(field_914, &field_e48, 0x29ee))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e48, 0x29ee))
         return;
-    if (!M_5064B0(field_914, &field_e4c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e4c))
         return;
     ((S4A2100*)field_e4c)->SetE8_4A21B0(0x781f, -1);
-    if (!M_5063B0(field_914, &field_e50, 0x29f8))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e50, 0x29f8))
         return;
-    if (!M_5064B0(field_914, &field_e54))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e54))
         return;
     ((S4A2100*)field_e54)->SetE8_4A21B0(0x7820, -1);
-    if (!M_5063B0(field_914, &field_e28, 0x29eb))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e28, 0x29eb))
         return;
-    if (!M_506450(field_914, &field_e2c, "", 0xa, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_e2c, "", 0xa, 3, 0, 0))
         return;
     ((S4A2100*)field_e2c)->SetE8_4A21B0(0x781c, -1);
-    if (!M_5063B0(field_914, &field_e30, 0x2a13))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e30, 0x2a13))
         return;
-    if (!M_506450(field_914, &field_e34, "", 1, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_e34, "", 1, 3, 0, 0))
         return;
     ((S4A2100*)field_e34)->SetE8_4A21B0(0x782a, -1);
-    if (!M_5063B0(field_914, &field_e38, 0x29ec))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e38, 0x29ec))
         return;
-    if (!M_5064B0(field_914, &field_e3c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e3c))
         return;
     ((S4A2100*)field_e3c)->SetE8_4A21B0(0x781d, -1);
-    if (!M_5063B0(field_914, &field_e40, 0x29ed))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e40, 0x29ed))
         return;
-    if (!M_5064B0(field_914, &field_e44))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e44))
         return;
     ((S4A2100*)field_e44)->SetE8_4A21B0(0x781e, -1);
-    if (!M_5063B0(field_914, &field_e58, 0x29f6))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e58, 0x29f6))
         return;
-    if (!M_5064B0(field_914, &field_e5c))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e5c))
         return;
     ((S4A2100*)field_e5c)->SetE8_4A21B0(0x7821, -1);
-    if (!M_5063B0(field_914, &field_e60, 0x29f0))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e60, 0x29f0))
         return;
-    if (!M_5064B0(field_914, &field_e64))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e64))
         return;
     ((S4A2100*)field_e64)->SetE8_4A21B0(0x7822, -1);
-    if (!M_5064B0(field_914, &field_e68))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e68))
         return;
-    if (!M_5063B0(field_914, &field_e6c, 0x29fb))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e6c, 0x29fb))
         return;
-    if (!M_506450(field_914, &field_e70, "", 0xa, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_e70, "", 0xa, 3, 0, 0))
         return;
     ((S4A2100*)field_e70)->SetE8_4A21B0(0x7823, -1);
-    if (!M_5063B0(field_914, &field_e74, 0x29f1))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e74, 0x29f1))
         return;
-    if (!M_506450(field_914, &field_e78, "", 0x32, 7, 1, 1))
+    if (!M_506450(ctl_parent_914, &field_e78, "", 0x32, 7, 1, 1))
         return;
     ((S4A2100*)field_e78)->SetE8_4A21B0(0x7824, -1);
-    if (!M_5063B0(field_914, &field_e7c, 0x29e0))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e7c, 0x29e0))
         return;
-    if (!M_506450(field_914, &field_e80, "", 0x14, 3, 0, 0))
+    if (!M_506450(ctl_parent_914, &field_e80, "", 0x14, 3, 0, 0))
         return;
     ((S4A2100*)field_e80)->SetE8_4A21B0(0x7825, -1);
-    if (!M_5063B0(field_914, &field_e84, 0x29f2))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e84, 0x29f2))
         return;
-    if (!M_5064B0(field_914, &field_e88))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e88))
         return;
     ((S4A2100*)field_e88)->SetE8_4A21B0(0x7826, -1);
-    if (!M_5063B0(field_914, &field_e8c, 0x29f3))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e8c, 0x29f3))
         return;
-    if (!M_5064B0(field_914, &field_e90))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e90))
         return;
     ((S4A2100*)field_e90)->SetE8_4A21B0(0x7827, -1);
-    if (!M_5063B0(field_914, &field_e94, 0x2a14))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e94, 0x2a14))
         return;
-    if (!M_5064B0(field_914, &field_e98))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_e98))
         return;
     ((S4A2100*)field_e98)->SetE8_4A21B0(0x782b, -1);
-    if (!M_5063B0(field_914, &field_e9c, 0x2a04))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_e9c, 0x2a04))
         return;
-    if (!M_5064B0(field_914, &field_ea0))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_ea0))
         return;
     ((S4A2100*)field_ea0)->SetE8_4A21B0(0x7828, -1);
-    if (!M_5063B0(field_914, &field_ea4, 0x2a05))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_ea4, 0x2a05))
         return;
-    if (!M_5064B0(field_914, &field_ea8))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_ea8))
         return;
     ((S4A2100*)field_ea8)->SetE8_4A21B0(0x7829, -1);
-    if (!M_5063B0(field_914, &field_eac, 0x2a16))
+    if (!MakeLabel_5063B0(ctl_parent_914, &field_eac, 0x2a16))
         return;
-    if (!M_5064B0(field_914, &field_eb0))
+    if (!MakeDropDown_5064B0(ctl_parent_914, &field_eb0))
         return;
     ((S4A2100*)field_eb0)->SetE8_4A21B0(0x782c, -1);
     field_e64->M_4B27F0(1);
@@ -5598,20 +5598,20 @@ void C_scr_sed::Setup_50E2C0()
     field_e68->M_4B27F0(1);
     FillFiles_5135E0(field_e68, (char*)(g_6645c4->field_24 + 0x125d), ".wav", 0, 0, 0);
     for (i = 0; i < field_e68->M_4B26F0(); i++)
-        field_e64->M_4B2910((char*)field_e68->M_4B2A70(i), field_e68->M_4B2AB0(i));
-    field_e64->M_4B2810(0);
-    ((S4AF400*)field_db0[0])->M_4AF400((int*)field_db0, 2);
-    ((S4AF400*)field_db0[1])->M_4AF400((int*)field_db0, 2);
-    ((S4AF400*)field_dbc[0])->M_4AF400((int*)field_dbc, 2);
-    ((S4AF400*)field_dbc[1])->M_4AF400((int*)field_dbc, 2);
-    ((S4AF400*)field_dd0[0])->M_4AF400((int*)field_dd0, 2);
-    ((S4AF400*)field_dd0[1])->M_4AF400((int*)field_dd0, 2);
+        field_e64->AddText_4B2910((char*)field_e68->M_4B2A70(i), field_e68->M_4B2AB0(i));
+    field_e64->SelectByValue_4B2810(0);
+    ((S4AF400*)field_db0[0])->SetRadioGroup_4AF400((int*)field_db0, 2);
+    ((S4AF400*)field_db0[1])->SetRadioGroup_4AF400((int*)field_db0, 2);
+    ((S4AF400*)field_dbc[0])->SetRadioGroup_4AF400((int*)field_dbc, 2);
+    ((S4AF400*)field_dbc[1])->SetRadioGroup_4AF400((int*)field_dbc, 2);
+    ((S4AF400*)field_dd0[0])->SetRadioGroup_4AF400((int*)field_dd0, 2);
+    ((S4AF400*)field_dd0[1])->SetRadioGroup_4AF400((int*)field_dd0, 2);
     tab4[0] = field_da8;
     tab4[1] = field_da0;
     tab4[2] = field_dc4;
     tab4[3] = field_d98;
     slot54_4A1FF0(tab4, 4);
-    field_e34->slot_53(0, 0);
+    field_e34->SetTabLinks_D4(0, 0);
 #endif
 }
 
@@ -5648,63 +5648,63 @@ void C_scr_sed::Layout_511830()
     if (!field_908)
         return;
     for (i = 0; i < 5; i++)
-        field_918[i]->slot_06(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (int)field_918[i - 1], 0, 0, 0);
+        field_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (int)field_918[i - 1], 0, 0, 0);
     for (i = 5; i < 10; i++)
-        field_918[i]->slot_06(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (int)field_918[i - 1], (int)field_918[i - 5], 0, 0);
-    field_940->slot_06(9, 2, 5, 3, 3, 58, 58, 20, 40, 0, 0, 0, 0);
-    field_944->slot_06(10, 5, 5, 5, 5, 20, 20, 20, 20, 0, 0, 0, 0);
-    field_90c->slot_06(10, 0, 2, 0, 2, 230, 230, 135, 135, 0, 0, 0, 0);
-    field_914->slot_06(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, (int)field_90c, 0);
-    field_b14[0]->slot_06(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, (int)field_b14[2]);
-    field_b14[1]->slot_06(8, 1, 1, 1, 2, 114, 114, 23, 23, (int)field_b14[0], 0, 0, (int)field_b14[2]);
-    field_b14[2]->slot_06(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, (int)field_b14[0], 0, (int)field_914);
-    field_b14[3]->slot_06(8, 1, 0, 1, 2, 114, 114, 23, 23, (int)field_b14[2], (int)field_b14[0], 0, (int)field_914);
-    field_d88->slot_06(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, (int)field_914);
-    field_d80->slot_06(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, (int)field_d88);
-    field_d84->slot_06(8, 1, 0, 0, 1, 112, 112, 22, 22, (int)field_d80, 0, 0, (int)field_d88);
+        field_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (int)field_918[i - 1], (int)field_918[i - 5], 0, 0);
+    field_940->SetPositioning_18(9, 2, 5, 3, 3, 58, 58, 20, 40, 0, 0, 0, 0);
+    field_944->SetPositioning_18(10, 5, 5, 5, 5, 20, 20, 20, 20, 0, 0, 0, 0);
+    field_90c->SetPositioning_18(10, 0, 2, 0, 2, 230, 230, 135, 135, 0, 0, 0, 0);
+    ctl_parent_914->SetPositioning_18(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, (int)field_90c, 0);
+    field_b14[0]->SetPositioning_18(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, (int)field_b14[2]);
+    field_b14[1]->SetPositioning_18(8, 1, 1, 1, 2, 114, 114, 23, 23, (int)field_b14[0], 0, 0, (int)field_b14[2]);
+    field_b14[2]->SetPositioning_18(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, (int)field_b14[0], 0, (int)ctl_parent_914);
+    field_b14[3]->SetPositioning_18(8, 1, 0, 1, 2, 114, 114, 23, 23, (int)field_b14[2], (int)field_b14[0], 0, (int)ctl_parent_914);
+    field_d88->SetPositioning_18(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, (int)ctl_parent_914);
+    field_d80->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, (int)field_d88);
+    field_d84->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, (int)field_d80, 0, 0, (int)field_d88);
     below = 0;
-    if (field_8d8 == 4) {
-        field_ad0->slot_06(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, (int)field_940, 0, (int)field_b14[0]);
+    if (tab_8d8 == 4) {
+        field_ad0->SetPositioning_18(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, (int)field_940, 0, (int)field_b14[0]);
         below = field_ad0;
-        vis = ((S4BCE50*)below)->Get_4BCE50();
-        if (field_ad0->M_4BCE40() > vis) {
-            field_ad0->slot_06(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, (int)field_940, 0, (int)field_b14[0]);
-            field_ad4->slot_06(7, 1, 1, 1, 0, 20, 20, 0, 0, (int)field_ad0, (int)field_940, 0, (int)field_b14[0]);
+        vis = ((S4BCE50*)below)->GetVisibleLines_4BCE50();
+        if (field_ad0->GetLineCount_4BCE40() > vis) {
+            field_ad0->SetPositioning_18(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, (int)field_940, 0, (int)field_b14[0]);
+            field_ad4->SetPositioning_18(7, 1, 1, 1, 0, 20, 20, 0, 0, (int)field_ad0, (int)field_940, 0, (int)field_b14[0]);
             below = field_ad4;
         }
-    } else if (field_8d8 == 10) {
-        h = M_5C05A0() - 190;
+    } else if (tab_8d8 == 10) {
+        h = GetHeight_5C05A0() - 190;
         below = field_d54;
-        field_d54->slot_06(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (int)field_940, 0, 0);
+        field_d54->SetPositioning_18(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (int)field_940, 0, 0);
         lh = (h - 66) / 3;
-        field_d4c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)below, 0, 0);
-        half = field_d4c->M_5C05A0() / 2;
-        field_d64->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d4c, (int)field_d54, 0, (int)field_d68);
-        field_d68->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d4c, (int)field_d64, 0, (int)field_d5c);
-        if (field_d4c->M_4BCE40() > ((S4BCE50*)field_d4c)->Get_4BCE50()) {
-            field_d4c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)field_d54, 0, 0);
-            field_d50->slot_06(7, 1, 0, 1, 0, 20, 20, 100, lh, (int)field_d4c, (int)field_d54, 0, 0);
-            field_d64->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d50, (int)field_d54, 0, (int)field_d68);
-            field_d68->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d50, (int)field_d64, 0, (int)field_d5c);
+        field_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)below, 0, 0);
+        half = field_d4c->GetHeight_5C05A0() / 2;
+        field_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d4c, (int)field_d54, 0, (int)field_d68);
+        field_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d4c, (int)field_d64, 0, (int)field_d5c);
+        if (field_d4c->GetLineCount_4BCE40() > ((S4BCE50*)field_d4c)->GetVisibleLines_4BCE50()) {
+            field_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)field_d54, 0, 0);
+            field_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, lh, (int)field_d4c, (int)field_d54, 0, 0);
+            field_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d50, (int)field_d54, 0, (int)field_d68);
+            field_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d50, (int)field_d64, 0, (int)field_d5c);
         }
-        field_d58->slot_06(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (int)field_d4c, 0, 0);
-        field_d5c->slot_06(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)field_d58, (int)field_d4c, 0, 0);
-        field_d60->slot_06(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)field_d5c, (int)field_d4c, 0, 0);
-        field_d74->slot_06(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (int)field_d58, 0, 0);
-        field_d6c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)field_d74, 0, (int)field_d80);
-        half = field_d6c->M_5C05A0() / 2;
-        field_d78->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d6c, (int)field_d74, 0, (int)field_d7c);
-        field_d7c->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d6c, (int)field_d78, 0, (int)field_d80);
-        if (field_d6c->M_4BCE40() > ((S4BCE50*)field_d6c)->Get_4BCE50()) {
-            field_d6c->slot_06(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)field_d74, 0, (int)field_d80);
-            field_d70->slot_06(7, 1, 0, 1, 1, 20, 20, 100, h, (int)field_d6c, (int)field_d74, 0, (int)field_d80);
-            field_d78->slot_06(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d70, (int)field_d74, 0, (int)field_d7c);
-            field_d7c->slot_06(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d70, (int)field_d78, 0, (int)field_d80);
+        field_d58->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (int)field_d4c, 0, 0);
+        field_d5c->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)field_d58, (int)field_d4c, 0, 0);
+        field_d60->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)field_d5c, (int)field_d4c, 0, 0);
+        field_d74->SetPositioning_18(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (int)field_d58, 0, 0);
+        field_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)field_d74, 0, (int)field_d80);
+        half = field_d6c->GetHeight_5C05A0() / 2;
+        field_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d6c, (int)field_d74, 0, (int)field_d7c);
+        field_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d6c, (int)field_d78, 0, (int)field_d80);
+        if (field_d6c->GetLineCount_4BCE40() > ((S4BCE50*)field_d6c)->GetVisibleLines_4BCE50()) {
+            field_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)field_d74, 0, (int)field_d80);
+            field_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, (int)field_d6c, (int)field_d74, 0, (int)field_d80);
+            field_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)field_d70, (int)field_d74, 0, (int)field_d7c);
+            field_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)field_d70, (int)field_d78, 0, (int)field_d80);
         }
     }
-    field_908->slot_06(7, 1, 6, 0, 3, 0, 0, 0, 0, (int)below, (int)field_940, 0, (int)field_914);
-    field_908->slot_08(2);
-    field_910->slot_06(8, 4, 4, 4, 4, 0, 0, 50, 50, 0, 0, 0, 0);
+    field_908->SetPositioning_18(7, 1, 6, 0, 3, 0, 0, 0, 0, (int)below, (int)field_940, 0, (int)ctl_parent_914);
+    field_908->SetRedraw_20(2);
+    help_text_910->SetPositioning_18(8, 4, 4, 4, 4, 0, 0, 50, 50, 0, 0, 0, 0);
     field_960->slot_07(4, 4, 120, 22);
     field_948[0]->slot_07(4, 22, 22, 22);
     field_948[1]->slot_07(4, 44, 22, 22);
@@ -5734,7 +5734,7 @@ void C_scr_sed::Layout_511830()
     field_9e0->slot_07(27, 67, 130, 22);
     field_9e4->slot_07(27, 89, 130, 22);
     field_9e8->slot_07(27, 111, 130, 22);
-    field_9f0->slot_07(158, 20, 200, 85);
+    list_9f0->slot_07(158, 20, 200, 85);
     field_9ec->slot_07(158, 1, 200, 18);
     field_994->slot_07(360, 1, 110, 18);
     field_998[0]->slot_07(363, 20, 25, 20);
@@ -5748,7 +5748,7 @@ void C_scr_sed::Layout_511830()
     field_9b8->slot_07(389, 80, 130, 20);
     field_9bc->slot_07(389, 100, 130, 20);
     field_a0c->slot_07(158, 1, 400, 18);
-    ((C_pnl_txt*)field_a0c)->M_4BB9E0(0, 3);
+    ((C_pnl_txt*)field_a0c)->SetAlign_4BB9E0(0, 3);
     field_9f8->slot_07(158, 20, 400, 20);
     field_9fc->slot_07(158, 40, 200, 20);
     field_a00->slot_07(358, 40, 200, 20);
@@ -5785,7 +5785,7 @@ void C_scr_sed::Layout_511830()
     field_a8c->slot_07(400, 110, 330, 22);
     field_aa0->slot_07(200, 92, 150, 20);
     field_a9c->slot_07(200, 110, 150, 20);
-    field_b40->slot_06(8, 3, 3, 3, 3, 150, 150, 105, 105, 0, 0, 0, 0);
+    unit_panel_b40->SetPositioning_18(8, 3, 3, 3, 3, 150, 150, 105, 105, 0, 0, 0, 0);
     field_aa4->slot_07(4, 4, 150, 22);
     field_ae0->slot_07(160, 22, 230, 90);
     field_adc->slot_07(160, 2, 230, 22);
@@ -5844,7 +5844,7 @@ void C_scr_sed::Layout_511830()
         field_bd8[i]->slot_07(36, y, 200, 22);
         i++;
     }
-    field_bc0->slot_06(7, 240, 24, 40, 4, 0, 0, 0, 0, 0, 0, 0, 0);
+    field_bc0->SetPositioning_18(7, 240, 24, 40, 4, 0, 0, 0, 0, 0, 0, 0, 0);
     field_bec->slot_07(330, 2, 150, 20);
     field_bf0->slot_07(240, 2, 90, 20);
     i = 0;
@@ -5979,11 +5979,11 @@ int C_scr_sed::FillFiles_5135E0(C_vt622744* list, const char* dir,
     char name[260];
     char spec[260];
     int count = 0;
-    list->M_4B2AD0();
+    list->Clear_4B2AD0();
     if (none1)
-        list->M_4B2940(0x2775, -1);
+        list->AddString_4B2940(0x2775, -1);
     if (none2)
-        list->M_4B2940(0x277b, -1);
+        list->AddString_4B2940(0x277b, -1);
     sub_5FCE14(spec, "%s*%s", dir, ext);
     long h = sub_5FEB15(spec, &fd);
     extLen = strlen(ext);
@@ -5999,7 +5999,7 @@ int C_scr_sed::FillFiles_5135E0(C_vt622744* list, const char* dir,
                 len = strlen(fd.name) - extLen;
             sub_5FCB40(name, fd.name, len);
             name[len] = 0;
-            list->M_4B2910(name, count);
+            list->AddText_4B2910(name, count);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
     return count;
@@ -6012,14 +6012,14 @@ int C_scr_sed::FillFiles_5135E0(C_vt622744* list, const char* dir,
 MATCH_FUNC(0x513700)
 int C_scr_sed::M_513700(int unused)
 {
-    field_a30->M_4B2AD0();
-    field_a30->M_4B2940(0x1069, 2);
-    field_a30->M_4B2940(0x106a, 3);
-    field_a30->M_4B2940(0x106b, 4);
-    field_a30->M_4B2940(0x106c, 5);
-    field_a30->M_4B2940(0x106d, 6);
+    field_a30->Clear_4B2AD0();
+    field_a30->AddString_4B2940(0x1069, 2);
+    field_a30->AddString_4B2940(0x106a, 3);
+    field_a30->AddString_4B2940(0x106b, 4);
+    field_a30->AddString_4B2940(0x106c, 5);
+    field_a30->AddString_4B2940(0x106d, 6);
     field_a30->M_4B2730(0);
-    field_a30->slot_05(0);
+    field_a30->SetActive_14(0);
     return 1;
 }
 
@@ -6033,33 +6033,33 @@ void C_scr_sed::M_513790()
     int i;
     for (i = 0; i < field_eb4->player_count_48 - 1; i++)
         ((S4CE590*)field_eb4->scn_6c)->Set_4CE590(i, i < n);
-    field_c20->M_4B2AD0();
-    field_cb8->M_4B2AD0();
-    field_a28->M_4B2AD0();
-    field_aa4->M_4B2AD0();
-    ((S4BD5E0*)field_ae0)->M_4BD5E0();
-    field_d90->M_4B2AD0();
-    field_e44->M_4B2AD0();
-    field_aa4->M_4B2940(0x2776, 0);
-    field_a28->M_4B2940(0x2776, 0);
+    field_c20->Clear_4B2AD0();
+    field_cb8->Clear_4B2AD0();
+    field_a28->Clear_4B2AD0();
+    field_aa4->Clear_4B2AD0();
+    ((S4BD5E0*)field_ae0)->Clear_4BD5E0();
+    field_d90->Clear_4B2AD0();
+    field_e44->Clear_4B2AD0();
+    field_aa4->AddString_4B2940(0x2776, 0);
+    field_a28->AddString_4B2940(0x2776, 0);
     for (i = 0; i < n; i++)
     {
-        field_aa4->M_4B2940(i + 0x2865, i + 1);
-        field_c20->M_4B2940(i + 0x2865, i + 1);
-        field_cb8->M_4B2940(i + 0x2865, i + 1);
-        field_a28->M_4B2940(i + 0x2865, i + 1);
-        field_d90->M_4B2940(i + 0x2865, i + 1);
-        field_e44->M_4B2940(i + 0x2865, i + 1);
+        field_aa4->AddString_4B2940(i + 0x2865, i + 1);
+        field_c20->AddString_4B2940(i + 0x2865, i + 1);
+        field_cb8->AddString_4B2940(i + 0x2865, i + 1);
+        field_a28->AddString_4B2940(i + 0x2865, i + 1);
+        field_d90->AddString_4B2940(i + 0x2865, i + 1);
+        field_e44->AddString_4B2940(i + 0x2865, i + 1);
     }
-    if (field_8f8 >= n)
-        M_5099A0(n, 0, 0);
-    field_c20->M_4B2810(field_8f8 - 1);
-    field_c28->M_4B2810(field_c28->M_4B2A10(g_6645c4->Get9BE_4219E0()));
-    field_cb8->M_4B2810(field_8f8 - 1);
-    field_a28->M_4B2810(field_8f8);
-    field_aa4->M_4B2810(field_8f8);
-    field_d90->M_4B2810(field_8f8);
-    field_e44->M_4B2810(field_8f8);
+    if (player_sel_8f8 >= n)
+        PlayersTab_5099A0(n, 0, 0);
+    field_c20->SelectByValue_4B2810(player_sel_8f8 - 1);
+    field_c28->SelectByValue_4B2810(field_c28->M_4B2A10(g_6645c4->Get9BE_4219E0()));
+    field_cb8->SelectByValue_4B2810(player_sel_8f8 - 1);
+    field_a28->SelectByValue_4B2810(player_sel_8f8);
+    field_aa4->SelectByValue_4B2810(player_sel_8f8);
+    field_d90->SelectByValue_4B2810(player_sel_8f8);
+    field_e44->SelectByValue_4B2810(player_sel_8f8);
 }
 
 // 0x513970 / 0x513A00 — check / toggle button factories (0x4A4010 /
@@ -6072,30 +6072,30 @@ public:
                  int font, int id);
 };
 MATCH_FUNC(0x513970)
-int C_scr_sed::M_513970(C_vt621F6C* parent, void* out)
+int C_scr_sed::MakeCheckButton_513970(C_vt621F6C* parent, void* out)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T513970Ez*)this)->M_4A4010(parent, out, 0, 0, 0, 0, 1, 0))
         return 0;
     (*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
-    if (field_320)
-        (*o)->M_4AF930(3, field_328[0], field_328[1], field_328[2],
-                       field_328[3], field_328[4], field_328[5]);
+    (*o)->SetActive_14(0);
+    if (draw_fill_320)
+        (*o)->M_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+                       bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
 
 MATCH_FUNC(0x513A00)
-int C_scr_sed::M_513A00(C_vt621F6C* parent, void* out)
+int C_scr_sed::MakeToggleButton_513A00(C_vt621F6C* parent, void* out)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T513970Ez*)this)->M_4A4270(parent, out, 0, 0, 0, 0, 1, 0))
         return 0;
     (*o)->M_4A1E50(1, 0);
-    (*o)->slot_05(0);
-    if (field_320)
-        (*o)->M_4AF930(3, field_328[0], field_328[1], field_328[2],
-                       field_328[3], field_328[4], field_328[5]);
+    (*o)->SetActive_14(0);
+    if (draw_fill_320)
+        (*o)->M_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+                       bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
 
@@ -6134,19 +6134,19 @@ int C_scr_sed::Setup_513A90(int load, int unused, int mode, int w, int h, int pr
     int i;
     int ok;
     int useScn;
-    field_900 = 0;
-    if (g_6645c4->field_41c == 0)
+    unsaved_900 = 0;
+    if (g_6645c4->world_41C == 0)
     {
         if (progress)
             g_6645c4->M_5B44D0(0x44d, 0, -1, 0);
-        if (!g_6645c4->M_5B57F0())
+        if (!g_6645c4->CreateWorld_5B57F0())
         {
             if (progress)
                 g_6645c4->M_5B4520();
             return 0;
         }
     }
-    field_eb4 = (T514World*)g_6645c4->field_41c;
+    field_eb4 = (T514World*)g_6645c4->world_41C;
     if (progress)
     {
         if (!load)
@@ -6174,33 +6174,33 @@ int C_scr_sed::Setup_513A90(int load, int unused, int mode, int w, int h, int pr
     }
     s.index_270[i] = i;
     s.f_3b0 = 0;
-    if (g_6645c4->field_80)
-        ((TSedMusic*)g_6645c4->field_80)->busy_5 = 1;
+    if (g_6645c4->soundSystem_80)
+        ((TSedMusic*)g_6645c4->soundSystem_80)->busy_5 = 1;
     ok = ((C_vt62D238*)field_eb4)->Start_0ec(&s, mode);
     if (ok && field_eb4->player_count_48 < 8)
     {
         ok = 0;
-        ((C_vt62D238*)field_eb4)->slot_0cc();
+        ((C_vt62D238*)field_eb4)->Shutdown_0cc();
     }
-    if (g_6645c4->field_80)
-        ((TSedMusic*)g_6645c4->field_80)->busy_5 = 0;
+    if (g_6645c4->soundSystem_80)
+        ((TSedMusic*)g_6645c4->soundSystem_80)->busy_5 = 0;
     useScn = 0;
     if (load)
         useScn = 1;
-    for (i = 0; i < g_6645c4->field_41c->player_count_48; i++)
+    for (i = 0; i < g_6645c4->world_41C->player_count_48; i++)
     {
         if (useScn == 1)
         {
             int k = i == 0 ? 8 : i - 1;
             int c = ((S4CEDA0*)field_eb4->scn_6c)->Get_4CEDA0(k);
-            if (c < 0 || c > g_6645c4->field_41c->entry_count_50)
+            if (c < 0 || c > g_6645c4->world_41C->entry_count_50)
                 c = 1;
             SetCiv_5145C0(i, c);
             SetAge_514730(i, field_eb4->scn_6c->Age_5C1A40(k));
         }
         else
         {
-            SetCiv_5145C0(i, ((TSedPlayer*)g_6645c4->field_41c->players_4c[i])->civ_155);
+            SetCiv_5145C0(i, ((TSedPlayer*)g_6645c4->world_41C->players_4c[i])->civ_155);
             SetAge_514730(i, 3);
         }
     }
@@ -6213,7 +6213,7 @@ int C_scr_sed::Setup_513A90(int load, int unused, int mode, int w, int h, int pr
                 break;
         }
         if (j < 8 && j > 0)
-            field_a2c->M_4B2810(j - 1);
+            field_a2c->SelectByValue_4B2810(j - 1);
         M_513790();
     }
     return ok;
@@ -6239,7 +6239,7 @@ void C_scr_sed::Open_513DB0()
         return;
     }
     new T513DB0Open;
-    g_66EA48.M_49F770("Scenario Editor Open", 0);
+    g_66EA48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
 }
 
 // 0x513E50 — leave the editor: store the edited player, ask to save when
@@ -6247,20 +6247,20 @@ void C_scr_sed::Open_513DB0()
 MATCH_FUNC(0x513E50)
 void C_scr_sed::Quit_513E50()
 {
-    g_6645c4->Set9BE_421C20(field_8fa);
+    g_6645c4->Set9BE_421C20(edit_player_8fa);
     if (g_6645c4->Get9A9_4217B0())
-        g_6645c4->Set_422330(field_8fa);
+        g_6645c4->Set_422330(edit_player_8fa);
     if (((C_cluster_4A6040*)this)->Get_514400())
     {
         M_4A6040(0x2447, "QuitSaveDialog", 0x1c2, 100);
         return;
     }
-    if (!g_6645c4->M_5B50D0(1))
+    if (!g_6645c4->OpenEditor_5B50D0(1))
     {
         g_6645c4->M_41F5F0();
         return;
     }
-    g_66EA48.M_49F960("Scenario Editor Screen");
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
 }
 
 // 0x513EE0 — save the scenario under its name (a nameless one goes to
@@ -6299,15 +6299,15 @@ void C_scr_sed::M_513EE0(int close, int mode)
 {
     char buf[0x104];
     M_507F10(0xb);
-    field_eb4->scn_6c->M_5C1C30(1);
+    field_eb4->scn_6c->Refresh_5C1C30(1);
     if (field_eb4->scn_6c->Players_4CF690() < 1) {
-        g_66EA48.M_49F960("Scenario Menu Dialog");
-        M_4A5CE0(0x2742, 0, 0x1c2, 0x64, 1);
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
+        MessageBoxId_4A5CE0(0x2742, 0, 0x1c2, 0x64, 1);
         return;
     }
     if (field_eb4->scn_6c->Players_4CF6C0() < 1) {
-        g_66EA48.M_49F960("Scenario Menu Dialog");
-        M_4A5CE0(0x2743, 0, 0x1c2, 0x64, 1);
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
+        MessageBoxId_4A5CE0(0x2743, 0, 0x1c2, 0x64, 1);
         return;
     }
     char* name = field_eb4->scn_6c->Name_4CE680();
@@ -6317,26 +6317,26 @@ void C_scr_sed::M_513EE0(int close, int mode)
     }
     g_6645c4->M_5B44D0(0x450, 0, -1, 0);
     if ((char)close)
-        g_66EA48.M_49F960("Scenario Menu Dialog");
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
     if (!((T513EE0World*)field_eb4)->Save_0fc(name)) {
         g_6645c4->M_5B4520();
-        M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return;
     }
     g_6645c4->M_5B4520();
     ((Sprintf1_513EE0)sub_5FCE14)(buf, "default%d", ((T513EE0Game*)g_6645c4)->M_409A10());
     if (strcmp(name, buf))
-        field_900 = 0;
+        unsaved_900 = 0;
     char m = (char)mode;
     if (m == 1) {
-        if (!g_6645c4->M_5B50D0(1)) {
+        if (!g_6645c4->OpenEditor_5B50D0(1)) {
             g_6645c4->M_41F5F0();
             return;
         }
-        g_66EA48.M_49F960("Scenario Editor Screen");
+        g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
     } else if (m == 2) {
         new T513EE0Open;
-        g_66EA48.M_49F770("Scenario Editor Open", 0);
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
     } else if (m == 3) {
         g_6645c4->M_5BA080(0, 0);
     }
@@ -6354,19 +6354,19 @@ void C_scr_sed::SaveAs_514140(int mode)
 {
     char buf[0xe0];
     M_507F10(0xb);
-    field_eb4->scn_6c->M_5C1C30(1);
+    field_eb4->scn_6c->Refresh_5C1C30(1);
     if (field_eb4->scn_6c->Players_4CF690() < 1) {
-        M_4A5CE0(0x2742, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x2742, 0, 0x1c2, 0x64, 1);
         return;
     }
     if (field_eb4->scn_6c->Players_4CF6C0() < 1) {
-        M_4A5CE0(0x2743, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x2743, 0, 0x1c2, 0x64, 1);
         return;
     }
     buf[0] = 0;
     new T514140Save(2, buf, (unsigned char)mode, 0);
-    g_66EA48.M_49F770("Save Game Screen", 0);
-    g_66EA48.M_49F960("Scenario Menu Dialog");
+    g_66EA48.SetCurrentPanel_49F770("Save Game Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
 }
 #endif
 
@@ -6413,20 +6413,20 @@ MATCH_FUNC(0x5142F0)
 char* C_scr_sed::SaveDefault_5142F0()
 {
     M_507F10(0xb);
-    field_eb4->scn_6c->M_5C1C30(1);
+    field_eb4->scn_6c->Refresh_5C1C30(1);
     if (field_eb4->scn_6c->Players_4CF690() < 1) {
-        M_4A5CE0(0x2742, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x2742, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     if (field_eb4->scn_6c->Players_4CF6C0() < 1) {
-        M_4A5CE0(0x2743, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x2743, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     g_6645c4->M_5B44D0(0x450, 0, -1, 0);
     ((Sprintf1_513EE0)sub_5FCE14)(g_740698, "default%d.scn", ((T513EE0Game*)g_6645c4)->M_409A10());
     if (!((T513EE0World*)field_eb4)->Save_0fc(g_740698)) {
         g_6645c4->M_5B4520();
-        M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return 0;
     }
     ((Sprintf1_513EE0)sub_5FCE14)(g_740698, "default%d", ((T513EE0Game*)g_6645c4)->M_409A10());
@@ -6440,38 +6440,38 @@ MATCH_FUNC(0x514450)
 void C_scr_sed::SetVisible_514450(int on)
 {
     int i;
-    field_a24->slot_05(on);
-    field_a28->slot_05(on);
-    field_a2c->slot_05(on);
-    field_a30->slot_05(on);
-    field_a80->slot_05(on);
-    field_a8c->slot_05(on);
-    field_a90->slot_05(on);
-    field_aa0->slot_05(on);
-    field_a94->slot_05(on);
-    field_a98->slot_05(on);
+    field_a24->SetActive_14(on);
+    field_a28->SetActive_14(on);
+    field_a2c->SetActive_14(on);
+    field_a30->SetActive_14(on);
+    field_a80->SetActive_14(on);
+    field_a8c->SetActive_14(on);
+    field_a90->SetActive_14(on);
+    field_aa0->SetActive_14(on);
+    field_a94->SetActive_14(on);
+    field_a98->SetActive_14(on);
     for (i = 0; i < 4; i++)
     {
-        field_a38[i]->slot_05(on);
-        field_a54[i]->slot_05(on);
+        field_a38[i]->SetActive_14(on);
+        field_a54[i]->SetActive_14(on);
     }
-    field_a74->slot_05(on);
-    field_a70->slot_05(on);
+    field_a74->SetActive_14(on);
+    field_a70->SetActive_14(on);
     for (i = 0; i < 2; i++)
     {
-        field_a78[i]->slot_05(on);
-        field_a84[i]->slot_05(on);
+        field_a78[i]->SetActive_14(on);
+        field_a84[i]->SetActive_14(on);
     }
     if (on && (short)field_a28->M_4B29F0() == 0)
     {
-        field_a8c->slot_05(0);
-        field_a90->slot_05(0);
-        field_a94->slot_05(0);
-        field_a98->slot_05(0);
-        field_a74->slot_05(0);
-        field_a70->slot_05(0);
-        field_a78[0]->slot_05(0);
-        field_a84[0]->slot_05(0);
+        field_a8c->SetActive_14(0);
+        field_a90->SetActive_14(0);
+        field_a94->SetActive_14(0);
+        field_a98->SetActive_14(0);
+        field_a74->SetActive_14(0);
+        field_a70->SetActive_14(0);
+        field_a78[0]->SetActive_14(0);
+        field_a84[0]->SetActive_14(0);
     }
 }
 
@@ -6483,13 +6483,13 @@ MATCH_FUNC(0x5145C0)
 int C_scr_sed::SetCiv_5145C0(int player, int civ)
 {
 #ifndef MATCHED_NATIVE
-    if (civ >= 0 && civ <= g_6645c4->field_41c->entry_count_50 &&
-        player >= 0 && player <= g_6645c4->field_41c->player_count_48)
+    if (civ >= 0 && civ <= g_6645c4->world_41C->entry_count_50 &&
+        player >= 0 && player <= g_6645c4->world_41C->player_count_48)
     {
-        TSedCiv* c = (TSedCiv*)g_6645c4->field_41c->entries_54[civ];
+        TSedCiv* c = (TSedCiv*)g_6645c4->world_41C->entries_54[civ];
         if (c)
         {
-            TSedPlayer* p = (TSedPlayer*)g_6645c4->field_41c->players_4c[player];
+            TSedPlayer* p = (TSedPlayer*)g_6645c4->world_41C->players_4c[player];
             if (p && p->civ_155 != civ)
             {
                 int i;
@@ -6518,15 +6518,15 @@ int C_scr_sed::SetCiv_5145C0(int player, int civ)
                 for (i = 0; i < p->objs_78->count_8; i++)
                 {
                     C_vt627094* o = p->objs_78->items_4[i];
-                    int id = o->field_08->field_10;
+                    int id = o->master_08->id_10;
                     int facing;
-                    o->field_08 = (T627094Unit*)p->units_74[id];
-                    facing = o->field_35;
+                    o->master_08 = (T627094Unit*)p->units_74[id];
+                    facing = o->facet_35;
                     o->SetGraphic_52A380(p->units_74[id]->graphic_18);
                     o->SetFacing_52C200(facing);
                 }
                 if (field_908)
-                    field_908->slot_08(2);
+                    field_908->SetRedraw_20(2);
                 return 1;
             }
         }
@@ -6542,16 +6542,16 @@ MATCH_FUNC(0x514730)
 int C_scr_sed::SetAge_514730(int player, int age)
 {
 #ifndef MATCHED_NATIVE
-    if (player >= 0 && player <= g_6645c4->field_41c->player_count_48)
+    if (player >= 0 && player <= g_6645c4->world_41C->player_count_48)
     {
-        TSedPlayer* p = (TSedPlayer*)g_6645c4->field_41c->players_4c[player];
+        TSedPlayer* p = (TSedPlayer*)g_6645c4->world_41C->players_4c[player];
         if (p)
         {
             int civ = ((S4CEDA0*)field_eb4->scn_6c)->Get_4CEDA0(player == 0 ? 8 : player - 1);
             TSedCiv* c;
-            if (civ < 0 || civ > g_6645c4->field_41c->entry_count_50)
+            if (civ < 0 || civ > g_6645c4->world_41C->entry_count_50)
                 civ = 1;
-            c = (TSedCiv*)g_6645c4->field_41c->entries_54[civ];
+            c = (TSedCiv*)g_6645c4->world_41C->entries_54[civ];
             if (c)
             {
                 int i;
@@ -6609,15 +6609,15 @@ int C_scr_sed::SetAge_514730(int player, int age)
                 for (i = 0; i < p->objs_78->count_8; i++)
                 {
                     C_vt627094* o = p->objs_78->items_4[i];
-                    int id = o->field_08->field_10;
+                    int id = o->master_08->id_10;
                     int facing;
-                    o->field_08 = (T627094Unit*)p->units_74[id];
-                    facing = o->field_35;
+                    o->master_08 = (T627094Unit*)p->units_74[id];
+                    facing = o->facet_35;
                     o->SetGraphic_52A380(p->units_74[id]->graphic_18);
                     o->SetFacing_52C200(facing);
                 }
                 if (field_908)
-                    field_908->slot_08(2);
+                    field_908->SetRedraw_20(2);
                 return 1;
             }
         }
@@ -6656,7 +6656,7 @@ public:
     int count2_59f0[(0x61b0 - 0x59f0) / 4];
     int count1_61b0[8];
 };
-#define PL514980 ((T514980Pl*)g_6645c4->M_41F840())
+#define PL514980 ((T514980Pl*)g_6645c4->CurrentPlayer_41F840())
 #define SCN514980 ((T514980Scn*)field_eb4->scn_6c)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
@@ -6666,7 +6666,7 @@ public:
 // all four up front. The rest of the body lines up. Tried `int i = 0` at the
 // top (with and without the per-case `i = 0`), sid locals, permute.py (6x40).
 WIP_FUNC(0x514980)
-int C_scr_sed::M_514980(int kind, int player)
+int C_scr_sed::FillUnitLists_514980(int kind, int player)
 {
     int i;
     int id;
@@ -6708,8 +6708,8 @@ int C_scr_sed::M_514980(int kind, int player)
             id = PL514980->lists_16c0->recs_14[i].id;
             if (id >= 0)
             {
-                g_6645c4->M_41F840();
-                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                g_6645c4->CurrentPlayer_41F840();
+                civ = ((T514980World*)g_6645c4->world_41C)->civs_54[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6724,8 +6724,8 @@ int C_scr_sed::M_514980(int kind, int player)
             id = SCN514980->Disabled2_5C1890(player, i);
             if (id >= 0)
             {
-                g_6645c4->M_41F840();
-                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                g_6645c4->CurrentPlayer_41F840();
+                civ = ((T514980World*)g_6645c4->world_41C)->civs_54[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6742,8 +6742,8 @@ int C_scr_sed::M_514980(int kind, int player)
             id = PL514980->lists_16c0->recs_c[i].id;
             if (id >= 0)
             {
-                g_6645c4->M_41F840();
-                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                g_6645c4->CurrentPlayer_41F840();
+                civ = ((T514980World*)g_6645c4->world_41C)->civs_54[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6758,8 +6758,8 @@ int C_scr_sed::M_514980(int kind, int player)
             id = SCN514980->Disabled1_5C18D0(player, i);
             if (id >= 0)
             {
-                g_6645c4->M_41F840();
-                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                g_6645c4->CurrentPlayer_41F840();
+                civ = ((T514980World*)g_6645c4->world_41C)->civs_54[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6788,18 +6788,18 @@ int C_scr_sed::Fill_514FE0(int kind, int player)
     {
     case 3:
         field_eb4->scn_6c->Clear3_5C1720(player);
-        for (i = 0; i < ((S4BCE40*)field_c50)->Get_4BCE40(); i++)
-            field_eb4->scn_6c->Add3_5C1630(player, field_c50->M_4BD5B0(i));
+        for (i = 0; i < ((S4BCE40*)field_c50)->GetLineCount_4BCE40(); i++)
+            field_eb4->scn_6c->Add3_5C1630(player, field_c50->GetLineValue_4BD5B0(i));
         break;
     case 2:
         field_eb4->scn_6c->Clear2_5C1770(player);
-        for (i = 0; i < ((S4BCE40*)field_c50)->Get_4BCE40(); i++)
-            field_eb4->scn_6c->Add2_5C1680(player, field_c50->M_4BD5B0(i));
+        for (i = 0; i < ((S4BCE40*)field_c50)->GetLineCount_4BCE40(); i++)
+            field_eb4->scn_6c->Add2_5C1680(player, field_c50->GetLineValue_4BD5B0(i));
         break;
     case 1:
         field_eb4->scn_6c->Clear1_5C17C0(player);
-        for (i = 0; i < ((S4BCE40*)field_c50)->Get_4BCE40(); i++)
-            field_eb4->scn_6c->Add1_5C16D0(player, field_c50->M_4BD5B0(i));
+        for (i = 0; i < ((S4BCE40*)field_c50)->GetLineCount_4BCE40(); i++)
+            field_eb4->scn_6c->Add1_5C16D0(player, field_c50->GetLineValue_4BD5B0(i));
         break;
     }
     return 1;
@@ -6819,7 +6819,7 @@ void C_scr_sed::M_515120()
     char text[128];
     int n;
     int i;
-    ((S4BD5E0*)field_ae0)->M_4BD5E0();
+    ((S4BD5E0*)field_ae0)->Clear_4BD5E0();
     if (field_b24)
     {
         if (field_b24->list_24 == 0)
@@ -6830,12 +6830,12 @@ void C_scr_sed::M_515120()
         {
             TSed515Entry* e = field_b24->list_24->items_0[i];
             text[0] = 0;
-            g_6645c4->slot09_41C920(e->info_8->id_c, text, 0x80);
+            g_6645c4->GetString_41C920(e->info_8->id_c, text, 0x80);
             if (!text[0])
                 strcpy(text, e->info_8->name_8);
-            field_ae0->Other_4BCF90((int)text, e->value_4, 0);
+            field_ae0->AddLine_4BCF90((int)text, e->value_4, 0);
         }
-        field_ae0->slot_08(1);
+        field_ae0->SetRedraw_20(1);
     }
 #endif
 }
@@ -6848,11 +6848,11 @@ void C_scr_sed::Hide_515210()
 {
     int i;
     for (i = 0; i < 9; i++)
-        field_af0[i]->slot_05(0);
-    field_adc->slot_05(0);
-    field_ae0->slot_05(0);
-    field_ae4->slot_05(0);
-    field_ae8->slot_05(0);
+        field_af0[i]->SetActive_14(0);
+    field_adc->SetActive_14(0);
+    field_ae0->SetActive_14(0);
+    field_ae4->SetActive_14(0);
+    field_ae8->SetActive_14(0);
 }
 
 MATCH_FUNC(0x515270)
@@ -6860,11 +6860,11 @@ void C_scr_sed::Show_515270()
 {
     int i;
     for (i = 0; i < 9; i++)
-        field_af0[i]->slot_05(0);
-    field_adc->slot_05(1);
-    field_ae0->slot_05(1);
-    field_ae4->slot_05(1);
-    field_ae8->slot_05(1);
+        field_af0[i]->SetActive_14(0);
+    field_adc->SetActive_14(1);
+    field_ae0->SetActive_14(1);
+    field_ae4->SetActive_14(1);
+    field_ae8->SetActive_14(1);
 }
 
 // 0x5152D0 — rebuild the +0xAD8 record table for the current player
@@ -6884,43 +6884,43 @@ int C_scr_sed::M_5152D0()
     char** rows;
     int sel;
     int i;
-    ((S4BD5E0*)field_ad0)->M_4BD5E0();
-    p = g_6645c4->M_41F840();
+    ((S4BD5E0*)field_ad0)->Clear_4BD5E0();
+    p = g_6645c4->CurrentPlayer_41F840();
     if (p == 0)
         return 0;
     if (p->field_70 < 1)
         return 0;
-    if (field_ad8)
+    if (rec_table_ad8)
     {
-        sub_5F90B0(field_ad8);
-        field_ad8 = 0;
+        sub_5F90B0(rec_table_ad8);
+        rec_table_ad8 = 0;
     }
-    field_b44 = (short)(M_5154F0((TSedPlayer*)p, field_8f0) + 1);
-    field_ad8 = 0;
-    field_ad8 = (TSedRec*)sub_5F8FF0(field_b44, 0x66);
-    if (field_ad8 == 0)
+    rec_count_b44 = (short)(M_5154F0((TSedPlayer*)p, rec_filter_8f0) + 1);
+    rec_table_ad8 = 0;
+    rec_table_ad8 = (TSedRec*)sub_5F8FF0(rec_count_b44, 0x66);
+    if (rec_table_ad8 == 0)
         return 0;
-    field_ad8[0].id_64 = -1;
-    M_506270(field_ad8[0].name, 0x2775, 0x14);
-    if (!M_515780(field_ad8, field_b44, p, field_8f0))
+    rec_table_ad8[0].id_64 = -1;
+    M_506270(rec_table_ad8[0].name, 0x2775, 0x14);
+    if (!M_515780(rec_table_ad8, rec_count_b44, p, rec_filter_8f0))
         return 0;
-    rows = (char**)sub_5F8FF0(field_b44, 4);
+    rows = (char**)sub_5F8FF0(rec_count_b44, 4);
     if (rows == 0)
         return 0;
     sel = 0;
-    for (i = 0; i < field_b44; i++)
+    for (i = 0; i < rec_count_b44; i++)
     {
         rows[i] = (char*)sub_5F8FF0(0x64, 1);
         if (rows[i] == 0)
             goto done;
-        strcpy(rows[i], field_ad8[i].name);
-        if (field_ad8[i].id_64 == g_6645c4->field_424)
+        strcpy(rows[i], rec_table_ad8[i].name);
+        if (rec_table_ad8[i].id_64 == g_6645c4->field_424)
             sel = i;
     }
-    ((TSed5152List*)field_ad0)->SetRows_F4(rows, field_b44);
-    ((C_pnl_lst*)field_ad0)->Hook_4B60B0(1, sel, 1);
+    ((TSed5152List*)field_ad0)->SetRows_F4(rows, rec_count_b44);
+    ((C_pnl_lst*)field_ad0)->MoveSelection_4B60B0(1, sel, 1);
 done:
-    for (i = 0; i < field_b44; i++)
+    for (i = 0; i < rec_count_b44; i++)
     {
         if (rows[i])
             sub_5F90B0(rows[i]);
@@ -7013,7 +7013,7 @@ extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size
     r->id_64 = (short)i;                                                    \
     r->name[0] = 0;                                                         \
     if (UNIT515780->str_c > 0)                                              \
-        g_6645c4->slot07_41C950(2, UNIT515780->str_c, r->name, 100);        \
+        g_6645c4->GetMessage_01C(2, UNIT515780->str_c, r->name, 100);        \
     if (!r->name[0])                                                        \
         strcpy(r->name, UNIT515780->name_8);                                \
     n++;
@@ -7063,8 +7063,8 @@ int C_scr_sed::M_515780(TSedRec* recs, int max, T41F840Player* p, int mode)
                 r->id_64 = (short)i;
                 r->name[0] = 0;
                 if (UNIT515780->str_c > 0)
-                    g_6645c4->slot07_41C950(2, UNIT515780->str_c, r->name, 100);
-                if (!field_ad8[n].name[0])
+                    g_6645c4->GetMessage_01C(2, UNIT515780->str_c, r->name, 100);
+                if (!rec_table_ad8[n].name[0])
                     strcpy(r->name, UNIT515780->name_8);
                 n++;
             }
@@ -7116,10 +7116,10 @@ int C_scr_sed::M_515780(TSedRec* recs, int max, T41F840Player* p, int mode)
 MATCH_FUNC(0x515F00)
 void C_scr_sed::M_515F00()
 {
-    if (g_6645c4->M_41F840()->field_1a4)
+    if (g_6645c4->CurrentPlayer_41F840()->field_1a4)
     {
-        field_af0[0]->M_4AF510(0, "wk");
-        field_af0[0]->M_4AF4B0(0, 1, 0);
+        field_af0[0]->SetText_4AF510(0, "wk");
+        field_af0[0]->SetNotifyIds_4AF4B0(0, 1, 0);
     }
 }
 
@@ -7133,54 +7133,54 @@ void C_scr_sed::FillList_515F40(int mode)
     char name[50];
     char text[60];
     int i;
-    ((S4BD5E0*)field_9f0)->M_4BD5E0();
-    ((S4A2100*)field_9f0)->SetE8_4A21B0(0x7745, -1);
+    ((S4BD5E0*)list_9f0)->Clear_4BD5E0();
+    ((S4A2100*)list_9f0)->SetE8_4A21B0(0x7745, -1);
     switch (mode)
     {
     case 1:
-        field_9f0->field_174 = 1;
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x297d, 0);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x297e, 6);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x297f, 0xa);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2980, 1);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2995, 0x18);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2981, 0xd);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2982, 0x14);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2984, 0x13);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2983, 4);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2985, 0x16);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2994, 0x17);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2990, 0xc);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2991, 9);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2992, 0xb);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2993, 3);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2996, 0x19);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2998, 0xe);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x2999, 0x12);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x299a, 5);
-        field_9f0->M_4BCEB0(0);
-        field_9f0->field_174 = 0;
+        list_9f0->bulkAdd_174 = 1;
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x297d, 0);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x297e, 6);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x297f, 0xa);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2980, 1);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2995, 0x18);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2981, 0xd);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2982, 0x14);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2984, 0x13);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2983, 4);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2985, 0x16);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2994, 0x17);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2990, 0xc);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2991, 9);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2992, 0xb);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2993, 3);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2996, 0x19);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2998, 0xe);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2999, 0x12);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x299a, 5);
+        list_9f0->SetCurLine_4BCEB0(0);
+        list_9f0->bulkAdd_174 = 0;
         break;
     case 2:
         M_506270(name, 0x2987, 0x32);
         for (i = 0; i < 7; i++)
         {
             sub_5FCE14(text, "%s %d", name, i + 1);
-            field_9f0->Other_4BCF90((int)text, 0, 0);
+            list_9f0->AddLine_4BCF90((int)text, 0, 0);
         }
-        field_9f0->M_4BCEB0(0);
+        list_9f0->SetCurLine_4BCEB0(0);
         break;
     case 4:
-        field_a14->M_4B2AD0();
+        field_a14->Clear_4B2AD0();
         for (i = 0; i < field_a2c->M_4B29F0() + 1; i++)
-            field_a14->M_4B2940(i + 0x2865, 0);
-        field_a14->M_4B2810(0);
+            field_a14->AddString_4B2940(i + 0x2865, 0);
+        field_a14->SelectByValue_4B2810(0);
         break;
     case 5:
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x29d1, 0x46);
-        ((C_cluster_4BAE20*)field_9f0)->M_4BCFE0(0x29d2, 0x50);
-        field_9f0->M_4BCEB0(0);
-        ((S4A2100*)field_9f0)->SetE8_4A21B0(0x7749, -1);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x29d1, 0x46);
+        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x29d2, 0x50);
+        list_9f0->SetCurLine_4BCEB0(0);
+        ((S4A2100*)list_9f0)->SetE8_4A21B0(0x7749, -1);
         break;
     }
 #endif
@@ -7192,12 +7192,12 @@ void C_scr_sed::FillList_515F40(int mode)
 MATCH_FUNC(0x516220)
 int C_scr_sed::M_516220(int player)
 {
-    if (g_6645c4->field_1DC == 0x16 && field_a10->Get_4AF9F0() == 1)
+    if (g_6645c4->field_1DC == 0x16 && field_a10->GetState_4AF9F0() == 1)
     {
         int n = field_a2c->M_4B29F0() + 1;
         if (player >= 1 && player <= n)
         {
-            C_vt62D238* w = g_6645c4->field_41c;
+            C_vt62D238* w = g_6645c4->world_41C;
             T516RecList* l;
             if (w->map_34 && (l = w->map_34->list_8ef8) != 0)
             {
@@ -7207,7 +7207,7 @@ int C_scr_sed::M_516220(int player)
                     T516Unit* u = ((TSedPlayer*)w->players_4c[player])->units_74[l->recs_c[i].id_0];
                     if (u && (u->type_4 == 0x50 || u->type_4 == 0x46))
                         l->recs_c[i].owner_4 = player;
-                    w = g_6645c4->field_41c;
+                    w = g_6645c4->world_41C;
                     l = w->map_34->list_8ef8;
                 }
             }
@@ -7224,23 +7224,23 @@ int C_scr_sed::M_516220(int player)
 // (like W518110); `vis - 1` is a named local defined after the first Set call,
 // and slot_08(2) is written in both arms (VC6 merges them; one copy after the
 // if/else leaves the round-robin one pick short).
-static inline T514World* W5162E0() { return (T514World*)g_6645c4->field_41c; }
+static inline T514World* W5162E0() { return (T514World*)g_6645c4->world_41C; }
 MATCH_FUNC(0x5162E0)
 int C_scr_sed::M_5162E0(int sel)
 {
 #ifndef MATCHED_NATIVE
-    int last = field_d4c->field_102;
-    int first = field_d4c->field_100;
+    int last = field_d4c->bottomLine_102;
+    int first = field_d4c->topLine_100;
     int n;
     int vis;
     int cnt;
     int idx;
-    ((S4BD5E0*)field_d4c)->M_4BD5E0();
+    ((S4BD5E0*)field_d4c)->Clear_4BD5E0();
     if (!W5162E0()->trig_298)
         return 0;
     n = ((S5C05A0*)W5162E0()->trig_298)->Get_5C05A0();
     if (n < 1)
-        ((C_cluster_4BAE20*)field_d4c)->M_4BCFE0(0x2775, -1);
+        ((C_cluster_4BAE20*)field_d4c)->AppendLineId_4BCFE0(0x2775, -1);
     else
     {
         int* ids = (int*)((S5C07A0*)W5162E0()->trig_298)->Get_5C07A0();
@@ -7255,7 +7255,7 @@ int C_scr_sed::M_5162E0(int sel)
             {
                 int name;
                 e->Get_5BFBB0(&name);
-                field_d4c->Other_4BCF90(name, id, 0);
+                field_d4c->AddLine_4BCF90(name, id, 0);
                 if (((T516Entry*)e)->M_5BFC40() == 1)
                     ((T516List*)field_d4c)->SetColors_4BD710(i, field_8b4, field_8b8, field_8bc, field_8c0);
                 else
@@ -7263,40 +7263,40 @@ int C_scr_sed::M_5162E0(int sel)
             }
         }
     }
-    vis = ((S4BCE50*)field_d4c)->Get_4BCE50();
-    cnt = ((S4BCE40*)field_d4c)->Get_4BCE40();
-    idx = ((S4BD400*)field_d4c)->M_4BD400(sel);
+    vis = ((S4BCE50*)field_d4c)->GetVisibleLines_4BCE50();
+    cnt = ((S4BCE40*)field_d4c)->GetLineCount_4BCE40();
+    idx = ((S4BD400*)field_d4c)->FindValue_4BD400(sel);
     if (idx >= 0)
     {
         if (cnt > vis)
         {
             if (first <= idx && idx <= last)
             {
-                field_d4c->M_4BCEB0(idx);
+                field_d4c->SetCurLine_4BCEB0(idx);
                 ((S4BCEA0*)field_d4c)->Set_4BCEA0(first);
                 ((S4BCE90*)field_d4c)->Set_4BCE90(last);
-                field_d4c->slot_08(2);
+                field_d4c->SetRedraw_20(2);
             }
             else
             {
                 ((S4BCEA0*)field_d4c)->Set_4BCEA0(0);
                 int vm1 = vis - 1;
                 ((S4BCE90*)field_d4c)->Set_4BCE90(vm1);
-                field_d4c->M_4BCEB0(idx);
+                field_d4c->SetCurLine_4BCEB0(idx);
                 if (idx > vm1)
                 {
                     ((S4BCEA0*)field_d4c)->Set_4BCEA0(idx - vis + 1);
                     ((S4BCE90*)field_d4c)->Set_4BCE90(idx);
                 }
-                field_d4c->slot_08(2);
+                field_d4c->SetRedraw_20(2);
             }
         }
         else
-            field_d4c->M_4BCEB0(idx);
+            field_d4c->SetCurLine_4BCEB0(idx);
     }
     else
-        field_d4c->M_4BCEB0(0);
-    M_516600(((C_cluster_4BD5A0*)field_d4c)->M_4BD5B0(field_d4c->M_4BD3E0()));
+        field_d4c->SetCurLine_4BCEB0(0);
+    ShowTrigger_516600(((C_cluster_4BD5A0*)field_d4c)->GetLineValue_4BD5B0(field_d4c->GetSelection_4BD3E0()));
     return 1;
 #else
     return 0;
@@ -7309,32 +7309,32 @@ MATCH_FUNC(0x516540)
 void C_scr_sed::M_516540(int sel)
 {
 #ifndef MATCHED_NATIVE
-    field_e5c->M_4B2AD0();
-    C_vt62D238* w = g_6645c4->field_41c;
+    field_e5c->Clear_4B2AD0();
+    C_vt62D238* w = g_6645c4->world_41C;
     if (w->obj_298)
     {
         int n = ((S5C05A0*)w->obj_298)->Get_5C05A0();
         if (n < 1)
-            field_e5c->M_4B2940(0x2775, -1);
+            field_e5c->AddString_4B2940(0x2775, -1);
         else
         {
             int i;
             for (i = 0; i < n; i++)
             {
-                C_vt62D238* w2 = g_6645c4->field_41c;
+                C_vt62D238* w2 = g_6645c4->world_41C;
                 S5BFBB0* e = (S5BFBB0*)((S5C06B0*)w2->obj_298)->Get_5C06B0(i);
                 if (e)
                 {
                     int name;
                     e->Get_5BFBB0(&name);
-                    field_e5c->M_4B2910((char*)name, i);
+                    field_e5c->AddText_4B2910((char*)name, i);
                 }
             }
         }
         if (sel >= 0)
-            field_e5c->M_4B2810(sel);
+            field_e5c->SelectByValue_4B2810(sel);
         else
-            field_e5c->M_4B2810(0);
+            field_e5c->SelectByValue_4B2810(0);
     }
 #endif
 }
@@ -7342,9 +7342,9 @@ void C_scr_sed::M_516540(int sel)
 // 0x516600 — show trigger t in the editor: clear the line controls
 // (0x516920), activate the trigger controls and fill name, description,
 // its number, the order value and the state/objective/loop toggles.
-static inline T514World* W516600() { return (T514World*)g_6645c4->field_41c; }
+static inline T514World* W516600() { return (T514World*)g_6645c4->world_41C; }
 MATCH_FUNC(0x516600)
-int C_scr_sed::M_516600(int t)
+int C_scr_sed::ShowTrigger_516600(int t)
 {
     char* name = 0;
     char* desc = 0;
@@ -7357,28 +7357,28 @@ int C_scr_sed::M_516600(int t)
     TSedTrig* tr = W516600()->trig_298->Get_5C06B0(t);
     if (!tr)
         return 0;
-    field_d94->slot_05(1);
-    field_d98->slot_05(1);
+    field_d94->SetActive_14(1);
+    field_d98->SetActive_14(1);
     if (g_6645c4->Get9B4_421850() == 1)
     {
-        field_d9c->slot_05(1);
-        field_da0->slot_05(1);
+        field_d9c->SetActive_14(1);
+        field_da0->SetActive_14(1);
     }
-    field_da4->slot_05(1);
-    field_da8->slot_05(1);
-    field_da8->slot_52(1);
-    field_dac->slot_05(1);
-    field_db0[0]->slot_05(1);
-    field_db0[1]->slot_05(1);
-    field_db8->slot_05(1);
-    field_dbc[0]->slot_05(1);
-    field_dbc[1]->slot_05(1);
-    field_dc8->slot_05(1);
-    field_dc4->slot_05(1);
-    field_dcc->slot_05(1);
-    field_dd0[0]->slot_05(1);
-    field_dd0[1]->slot_05(1);
-    field_914->SetCurrChild_4A1DD0(field_da8);
+    field_da4->SetActive_14(1);
+    field_da8->SetActive_14(1);
+    field_da8->SetFocus_D0(1);
+    field_dac->SetActive_14(1);
+    field_db0[0]->SetActive_14(1);
+    field_db0[1]->SetActive_14(1);
+    field_db8->SetActive_14(1);
+    field_dbc[0]->SetActive_14(1);
+    field_dbc[1]->SetActive_14(1);
+    field_dc8->SetActive_14(1);
+    field_dc4->SetActive_14(1);
+    field_dcc->SetActive_14(1);
+    field_dd0[0]->SetActive_14(1);
+    field_dd0[1]->SetActive_14(1);
+    ctl_parent_914->SetCurrChild_4A1DD0(field_da8);
     tr->Name_5BFBB0(&name);
     tr->Desc_5BFBD0(&desc, &num);
     SEDCTL(field_da8)->Set_4B3160(name);
@@ -7398,17 +7398,17 @@ int C_scr_sed::M_516600(int t)
         SEDCTL(field_dc4)->Set_4B3160(buf);
     }
     if (tr->State_5BFBC0() == 1)
-        field_dd0[0]->M_4AF870();
+        field_dd0[0]->SelectRadio_4AF870();
     else
-        field_dd0[1]->M_4AF870();
+        field_dd0[1]->SelectRadio_4AF870();
     if (tr->Objective_5BFBF0() == 1)
-        field_db0[0]->M_4AF870();
+        field_db0[0]->SelectRadio_4AF870();
     else
-        field_db0[1]->M_4AF870();
+        field_db0[1]->SelectRadio_4AF870();
     if (tr->Loop_5BFC00() == 1)
-        field_dbc[0]->M_4AF870();
+        field_dbc[0]->SelectRadio_4AF870();
     else
-        field_dbc[1]->M_4AF870();
+        field_dbc[1]->SelectRadio_4AF870();
     return 1;
 }
 
@@ -7417,10 +7417,10 @@ MATCH_FUNC(0x5168A0)
 void C_scr_sed::M_5168A0()
 {
     int i;
-    field_de4->M_4B2AD0();
+    field_de4->Clear_4B2AD0();
     for (i = 0; i < 24; i++)
-        field_de4->M_4B2940(i + 0x2936, i);
-    field_de4->M_4B2810(0);
+        field_de4->AddString_4B2940(i + 0x2936, i);
+    field_de4->SelectByValue_4B2810(0);
 }
 
 // 0x5168E0 — fill the +0xDDC drop-down with the 20 condition names
@@ -7429,10 +7429,10 @@ MATCH_FUNC(0x5168E0)
 void C_scr_sed::M_5168E0()
 {
     int i;
-    field_ddc->M_4B2AD0();
+    field_ddc->Clear_4B2AD0();
     for (i = 0; i < 20; i++)
-        field_ddc->M_4B2940(i + 0x2904, i);
-    field_ddc->M_4B2810(0);
+        field_ddc->AddString_4B2940(i + 0x2904, i);
+    field_ddc->SelectByValue_4B2810(0);
 }
 
 // 0x516920 — hide every trigger / condition / effect editor control
@@ -7440,100 +7440,100 @@ void C_scr_sed::M_5168E0()
 MATCH_FUNC(0x516920)
 void C_scr_sed::M_516920()
 {
-    field_dd8->slot_05(0);
-    field_ddc->slot_05(0);
-    field_de0->slot_05(0);
-    field_de4->slot_05(0);
-    field_d94->slot_05(0);
-    field_d98->slot_05(0);
-    field_d98->slot_52(0);
-    field_d9c->slot_05(0);
-    field_da0->slot_05(0);
-    field_da0->slot_52(0);
-    field_da4->slot_05(0);
-    field_da8->slot_05(0);
-    field_da8->slot_52(0);
-    field_dac->slot_05(0);
-    field_db0[0]->slot_05(0);
-    field_db0[1]->slot_05(0);
-    field_db8->slot_05(0);
-    field_dbc[0]->slot_05(0);
-    field_dbc[1]->slot_05(0);
-    field_dc8->slot_05(0);
-    field_dc4->slot_05(0);
-    field_dc4->slot_52(0);
-    field_dcc->slot_05(0);
-    field_dd0[0]->slot_05(0);
-    field_dd0[1]->slot_05(0);
-    field_de8->slot_05(0);
-    field_dec->slot_05(0);
-    field_dec->slot_52(0);
-    field_df0->slot_05(0);
-    field_df4->slot_05(0);
-    field_df8->slot_05(0);
-    field_dfc->slot_05(0);
-    field_e00->slot_05(0);
-    field_e04->slot_05(0);
-    field_e08->slot_05(0);
-    field_e0c->slot_05(0);
-    field_e10->slot_05(0);
-    field_e14->slot_05(0);
-    field_e18->slot_05(0);
-    field_e1c->slot_05(0);
-    field_e20->slot_05(0);
-    field_e24->slot_05(0);
-    field_e48->slot_05(0);
-    field_e4c->slot_05(0);
-    field_e50->slot_05(0);
-    field_e54->slot_05(0);
-    field_e28->slot_05(0);
-    field_e2c->slot_05(0);
-    field_e2c->slot_52(0);
-    field_e30->slot_05(0);
-    field_e34->slot_05(0);
-    field_e38->slot_05(0);
-    field_e3c->slot_05(0);
-    field_e40->slot_05(0);
-    field_e44->slot_05(0);
-    field_d8c->slot_05(0);
-    field_d90->slot_05(0);
-    field_e58->slot_05(0);
-    field_e5c->slot_05(0);
-    field_e60->slot_05(0);
-    field_e64->slot_05(0);
-    field_e68->slot_05(0);
-    field_e6c->slot_05(0);
-    field_e70->slot_05(0);
-    field_e70->slot_52(0);
-    field_e74->slot_05(0);
-    field_e78->slot_05(0);
-    field_e78->slot_52(0);
-    field_e7c->slot_05(0);
-    field_e80->slot_05(0);
-    field_e80->slot_52(0);
-    field_e84->slot_05(0);
-    field_e88->slot_05(0);
-    field_e8c->slot_05(0);
-    field_e90->slot_05(0);
-    field_e94->slot_05(0);
-    field_e98->slot_05(0);
-    field_dd8->slot_05(0);
-    field_ddc->slot_05(0);
-    field_de0->slot_05(0);
-    field_de4->slot_05(0);
-    field_e9c->slot_05(0);
-    field_ea0->slot_05(0);
-    field_ea4->slot_05(0);
-    field_ea8->slot_05(0);
-    field_eac->slot_05(0);
-    field_eb0->slot_05(0);
+    field_dd8->SetActive_14(0);
+    field_ddc->SetActive_14(0);
+    field_de0->SetActive_14(0);
+    field_de4->SetActive_14(0);
+    field_d94->SetActive_14(0);
+    field_d98->SetActive_14(0);
+    field_d98->SetFocus_D0(0);
+    field_d9c->SetActive_14(0);
+    field_da0->SetActive_14(0);
+    field_da0->SetFocus_D0(0);
+    field_da4->SetActive_14(0);
+    field_da8->SetActive_14(0);
+    field_da8->SetFocus_D0(0);
+    field_dac->SetActive_14(0);
+    field_db0[0]->SetActive_14(0);
+    field_db0[1]->SetActive_14(0);
+    field_db8->SetActive_14(0);
+    field_dbc[0]->SetActive_14(0);
+    field_dbc[1]->SetActive_14(0);
+    field_dc8->SetActive_14(0);
+    field_dc4->SetActive_14(0);
+    field_dc4->SetFocus_D0(0);
+    field_dcc->SetActive_14(0);
+    field_dd0[0]->SetActive_14(0);
+    field_dd0[1]->SetActive_14(0);
+    field_de8->SetActive_14(0);
+    field_dec->SetActive_14(0);
+    field_dec->SetFocus_D0(0);
+    field_df0->SetActive_14(0);
+    field_df4->SetActive_14(0);
+    field_df8->SetActive_14(0);
+    field_dfc->SetActive_14(0);
+    field_e00->SetActive_14(0);
+    field_e04->SetActive_14(0);
+    field_e08->SetActive_14(0);
+    field_e0c->SetActive_14(0);
+    field_e10->SetActive_14(0);
+    field_e14->SetActive_14(0);
+    field_e18->SetActive_14(0);
+    field_e1c->SetActive_14(0);
+    field_e20->SetActive_14(0);
+    field_e24->SetActive_14(0);
+    field_e48->SetActive_14(0);
+    field_e4c->SetActive_14(0);
+    field_e50->SetActive_14(0);
+    field_e54->SetActive_14(0);
+    field_e28->SetActive_14(0);
+    field_e2c->SetActive_14(0);
+    field_e2c->SetFocus_D0(0);
+    field_e30->SetActive_14(0);
+    field_e34->SetActive_14(0);
+    field_e38->SetActive_14(0);
+    field_e3c->SetActive_14(0);
+    field_e40->SetActive_14(0);
+    field_e44->SetActive_14(0);
+    field_d8c->SetActive_14(0);
+    field_d90->SetActive_14(0);
+    field_e58->SetActive_14(0);
+    field_e5c->SetActive_14(0);
+    field_e60->SetActive_14(0);
+    field_e64->SetActive_14(0);
+    field_e68->SetActive_14(0);
+    field_e6c->SetActive_14(0);
+    field_e70->SetActive_14(0);
+    field_e70->SetFocus_D0(0);
+    field_e74->SetActive_14(0);
+    field_e78->SetActive_14(0);
+    field_e78->SetFocus_D0(0);
+    field_e7c->SetActive_14(0);
+    field_e80->SetActive_14(0);
+    field_e80->SetFocus_D0(0);
+    field_e84->SetActive_14(0);
+    field_e88->SetActive_14(0);
+    field_e8c->SetActive_14(0);
+    field_e90->SetActive_14(0);
+    field_e94->SetActive_14(0);
+    field_e98->SetActive_14(0);
+    field_dd8->SetActive_14(0);
+    field_ddc->SetActive_14(0);
+    field_de0->SetActive_14(0);
+    field_de4->SetActive_14(0);
+    field_e9c->SetActive_14(0);
+    field_ea0->SetActive_14(0);
+    field_ea4->SetActive_14(0);
+    field_ea8->SetActive_14(0);
+    field_eac->SetActive_14(0);
+    field_eb0->SetActive_14(0);
 
 }
 
 // 0x516DB0 / 0x516E20 — show trigger c's condition (effect) b in the editor
 // controls and select a in the +0xDDC (+0xDE4) drop-down; 0 without the
 // trigger list or the trigger.
-static inline T514World* W516DB0() { return (T514World*)g_6645c4->field_41c; }
+static inline T514World* W516DB0() { return (T514World*)g_6645c4->world_41C; }
 MATCH_FUNC(0x516DB0)
 int C_scr_sed::M_516DB0(int a, int b, int c)
 {
@@ -7577,7 +7577,7 @@ int C_scr_sed::M_516E20(int a, int b, int c)
 // label and control and load the value; a complete area is then marked on
 // the map (+0x908). Twin of 0x517440.
 #ifndef MATCHED_NATIVE
-static inline C_vt62D238* W516EA0() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W516EA0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x516EA0)
 void C_scr_sed::M_516EA0(TSedTrig* c)
 {
@@ -7593,10 +7593,10 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
     a1 = 0;
     a2 = 0;
     a3 = 0;
-    field_dd8->slot_05(1);
-    field_ddc->slot_05(1);
-    field_e00->M_4AF720(0, 0x29e6);
-    field_e04->M_4AF720(0, 0x29e7);
+    field_dd8->SetActive_14(1);
+    field_ddc->SetActive_14(1);
+    field_e00->SetTextId_4AF720(0, 0x29e6);
+    field_e04->SetTextId_4AF720(0, 0x29e7);
     if (!c)
         return;
     type = c->Get_48F970();
@@ -7606,14 +7606,14 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
         switch (i) {
         case 0:
             if (type == 0x13) {
-                field_eac->slot_05(1);
-                field_eb0->slot_05(1);
+                field_eac->SetActive_14(1);
+                field_eb0->SetActive_14(1);
                 if (val >= 0)
                     field_eb0->M_4B28B0(val);
             } else {
-                field_e28->slot_05(1);
-                field_e2c->slot_05(1);
-                field_e2c->slot_52(1);
+                field_e28->SetActive_14(1);
+                field_e2c->SetActive_14(1);
+                field_e2c->SetFocus_D0(1);
                 SEDCTL(field_e2c)->Set_4B3160(g_662be0);
                 if (val >= 0) {
                     sub_6087FE(val, buf, 10);
@@ -7622,57 +7622,57 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
             }
             break;
         case 1:
-            field_e4c->M_4B2810(0);
-            field_e48->slot_05(1);
-            field_e4c->slot_05(1);
+            field_e4c->SelectByValue_4B2810(0);
+            field_e48->SetActive_14(1);
+            field_e4c->SetActive_14(1);
             field_e4c->M_4B28B0(val);
             break;
         case 2:
-            field_e00->slot_05(1);
-            field_e04->slot_05(1);
-            field_810 = val;
-            field_80c = (TSedObj*)W516EA0()->GetObject_5EA420(val);
-            if (field_80c)
-                SEDPL->M_4AD680(field_80c, 0);
+            field_e00->SetActive_14(1);
+            field_e04->SetActive_14(1);
+            trig_source_id_810 = val;
+            trig_source_80c = (TSedObj*)W516EA0()->GetObject_5EA420(val);
+            if (trig_source_80c)
+                SEDPL->M_4AD680(trig_source_80c, 0);
             break;
         case 3:
-            field_e10->slot_05(1);
-            field_e14->slot_05(1);
-            field_818 = val;
-            field_814 = (TSedObj*)W516EA0()->GetObject_5EA420(val);
-            if (field_814)
-                SEDPL->M_4AD680(field_814, 0);
+            field_e10->SetActive_14(1);
+            field_e14->SetActive_14(1);
+            trig_target_id_818 = val;
+            trig_target_814 = (TSedObj*)W516EA0()->GetObject_5EA420(val);
+            if (trig_target_814)
+                SEDPL->M_4AD680(trig_target_814, 0);
             break;
         case 4: {
-            field_e24->M_4B2810(0);
+            field_e24->SelectByValue_4B2810(0);
             int m = Mode_5199A0(val);
-            field_e18->slot_05(1);
-            field_e1c->slot_05(1);
+            field_e18->SetActive_14(1);
+            field_e1c->SetActive_14(1);
             field_8f4 = m;
             field_e1c->M_4B28B0(m);
             M_519890();
-            field_e20->slot_05(1);
-            field_e24->slot_05(1);
+            field_e20->SetActive_14(1);
+            field_e24->SetActive_14(1);
             field_e24->M_4B28B0(val);
             break;
         }
         case 5:
             M_5193A0(0);
-            field_d90->M_4B2810(0);
-            field_d8c->slot_05(1);
-            field_d90->slot_05(1);
+            field_d90->SelectByValue_4B2810(0);
+            field_d8c->SetActive_14(1);
+            field_d90->SetActive_14(1);
             field_d90->M_4B28B0(val);
             break;
         case 6:
-            field_e3c->M_4B2810(0);
-            field_e38->slot_05(1);
-            field_e3c->slot_05(1);
+            field_e3c->SelectByValue_4B2810(0);
+            field_e38->SetActive_14(1);
+            field_e3c->SetActive_14(1);
             field_e3c->M_4B28B0(val);
             break;
         case 7:
-            field_de8->slot_05(1);
-            field_dec->slot_05(1);
-            field_dec->slot_52(1);
+            field_de8->SetActive_14(1);
+            field_dec->SetActive_14(1);
+            field_dec->SetFocus_D0(1);
             SEDCTL(field_dec)->Set_4B3160(g_662be0);
             if (val >= 0) {
                 sub_6087FE(val, buf, 10);
@@ -7681,61 +7681,61 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
             break;
         case 8:
             M_516540(-1);
-            field_e5c->M_4B2810(0);
-            field_e58->slot_05(1);
-            field_e5c->slot_05(1);
+            field_e5c->SelectByValue_4B2810(0);
+            field_e58->SetActive_14(1);
+            field_e5c->SetActive_14(1);
             field_e5c->M_4B28B0(val);
             break;
         case 9:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            field_81c = val;
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            pick_area_81c = val;
             if (val >= 0)
                 a0 = 1;
             break;
         case 10:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            field_820 = val;
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            pick_area_820 = val;
             if (val >= 0)
                 a1 = 1;
             break;
         case 11:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            field_824 = val;
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            pick_area_824 = val;
             if (val >= 0)
                 a2 = 1;
             break;
         case 12:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            field_828 = val;
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            pick_area_828 = val;
             if (val >= 0)
                 a3 = 1;
             break;
         case 13:
-            field_ea0->M_4B2810(0);
-            field_ea0->slot_05(1);
-            field_e9c->slot_05(1);
+            field_ea0->SelectByValue_4B2810(0);
+            field_ea0->SetActive_14(1);
+            field_e9c->SetActive_14(1);
             field_ea0->M_4B28B0(val);
             break;
         case 14:
-            field_ea8->M_4B2810(0);
-            field_ea8->slot_05(1);
-            field_ea4->slot_05(1);
+            field_ea8->SelectByValue_4B2810(0);
+            field_ea8->SetActive_14(1);
+            field_ea4->SetActive_14(1);
             field_ea8->M_4B28B0(val);
             break;
         case 15:
-            field_e98->M_4B2810(0);
-            field_e94->slot_05(1);
-            field_e98->slot_05(1);
+            field_e98->SelectByValue_4B2810(0);
+            field_e94->SetActive_14(1);
+            field_e98->SetActive_14(1);
             field_e98->M_4B28B0(val);
             break;
         }
     }
     if (a0 == 1 && a1 == 1 && a2 == 1 && a3 == 1)
-        SEDCTL(field_908)->M_5D40F0(field_81c, field_820, field_824, field_828);
+        SEDCTL(field_908)->M_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #endif
 
@@ -7748,7 +7748,7 @@ void C_scr_sed::M_516EA0(TSedTrig* c)
 // The default-type unit loop takes `units++, field_834++` in the for increment
 // (as statements in the body, field_834 lands in edi instead of edx).
 #ifndef MATCHED_NATIVE
-static inline C_vt62D238* W517440() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W517440() { return g_6645c4->world_41C; }
 #define SEDW517440 W517440()
 MATCH_FUNC(0x517440)
 void C_scr_sed::M_517440(TSedTrig* e)
@@ -7776,10 +7776,10 @@ void C_scr_sed::M_517440(TSedTrig* e)
     a3 = 0;
     pt1 = 0;
     pt2 = 0;
-    field_de0->slot_05(1);
-    field_de4->slot_05(1);
-    field_e08->M_4AF720(0, 0x2a06);
-    field_e0c->M_4AF720(0, 0x2a07);
+    field_de0->SetActive_14(1);
+    field_de4->SetActive_14(1);
+    field_e08->SetTextId_4AF720(0, 0x2a06);
+    field_e0c->SetTextId_4AF720(0, 0x2a07);
     if (!e)
         return;
     type = e->Get_48F970();
@@ -7788,15 +7788,15 @@ void C_scr_sed::M_517440(TSedTrig* e)
             continue;
         switch (i) {
         case 0:
-            field_e90->M_4B2810(0);
-            field_e8c->slot_05(1);
-            field_e90->slot_05(1);
+            field_e90->SelectByValue_4B2810(0);
+            field_e8c->SetActive_14(1);
+            field_e90->SetActive_14(1);
             field_e90->M_4B28B0(val);
             break;
         case 1:
-            field_e28->slot_05(1);
-            field_e2c->slot_05(1);
-            field_e2c->slot_52(1);
+            field_e28->SetActive_14(1);
+            field_e2c->SetActive_14(1);
+            field_e2c->SetFocus_D0(1);
             SEDCTL(field_e2c)->Set_4B3160(g_662be0);
             if (val >= 0) {
                 sub_6087FE(val, buf, 10);
@@ -7805,27 +7805,27 @@ void C_scr_sed::M_517440(TSedTrig* e)
             break;
         case 2:
             if (type == 5) {
-                field_e54->M_4B2810(0);
-                field_e50->slot_05(1);
-                field_e54->slot_05(1);
+                field_e54->SelectByValue_4B2810(0);
+                field_e50->SetActive_14(1);
+                field_e54->SetActive_14(1);
                 field_e54->M_4B28B0(val);
             } else {
-                field_e48->slot_05(1);
-                field_e4c->M_4B2810(0);
-                field_e4c->slot_05(1);
+                field_e48->SetActive_14(1);
+                field_e4c->SelectByValue_4B2810(0);
+                field_e4c->SetActive_14(1);
                 field_e4c->M_4B28B0(val);
             }
             break;
         case 3:
-            field_e84->slot_05(1);
-            field_e88->M_4B2810(0);
-            field_e88->slot_05(1);
+            field_e84->SetActive_14(1);
+            field_e88->SelectByValue_4B2810(0);
+            field_e88->SetActive_14(1);
             field_e88->M_4B28B0(val);
             break;
         case 22:
-            field_e30->slot_05(1);
-            field_e34->slot_05(1);
-            field_e34->slot_52(1);
+            field_e30->SetActive_14(1);
+            field_e34->SetActive_14(1);
+            field_e34->SetFocus_D0(1);
             if (val >= 0) {
                 sub_6087FE(val, buf, 10);
                 SEDCTL(field_e34)->Set_4B3160(buf);
@@ -7838,59 +7838,59 @@ void C_scr_sed::M_517440(TSedTrig* e)
             nunits = 0;
             e->Units_5BEC10(&units, &nunits);
             if (type == 6) {
-                field_e00->M_4AF720(0, 0x29f9);
-                field_e04->M_4AF720(0, 0x29fa);
-                field_e00->slot_05(1);
-                field_e04->slot_05(1);
+                field_e00->SetTextId_4AF720(0, 0x29f9);
+                field_e04->SetTextId_4AF720(0, 0x29fa);
+                field_e00->SetActive_14(1);
+                field_e04->SetActive_14(1);
                 if (nunits > 0) {
-                    field_810 = *units;
-                    field_838[field_834] = field_810;
-                    field_834++;
+                    trig_source_id_810 = *units;
+                    pick_ids_838[pick_count_834] = trig_source_id_810;
+                    pick_count_834++;
                 } else {
-                    field_810 = -1;
-                    field_834 = 0;
+                    trig_source_id_810 = -1;
+                    pick_count_834 = 0;
                 }
-                field_80c = (TSedObj*)SEDW517440->GetObject_5EA420(field_810);
-                if (field_80c)
-                    SEDPL->Show_4AD680(field_80c, 0);
+                trig_source_80c = (TSedObj*)SEDW517440->GetObject_5EA420(trig_source_id_810);
+                if (trig_source_80c)
+                    SEDPL->Show_4AD680(trig_source_80c, 0);
             } else if (type == 7) {
-                field_e00->M_4AF720(0, 0x29f9);
-                field_e04->M_4AF720(0, 0x29fa);
-                field_e00->slot_05(1);
-                field_e04->slot_05(1);
+                field_e00->SetTextId_4AF720(0, 0x29f9);
+                field_e04->SetTextId_4AF720(0, 0x29fa);
+                field_e00->SetActive_14(1);
+                field_e04->SetActive_14(1);
                 if (nunits > 0) {
-                    field_810 = *units;
-                    field_838[field_834] = field_810;
-                    field_834++;
+                    trig_source_id_810 = *units;
+                    pick_ids_838[pick_count_834] = trig_source_id_810;
+                    pick_count_834++;
                 } else {
-                    field_810 = -1;
-                    field_834 = 0;
+                    trig_source_id_810 = -1;
+                    pick_count_834 = 0;
                 }
-                field_80c = (TSedObj*)SEDW517440->GetObject_5EA420(field_810);
-                if (field_80c)
-                    SEDPL->M_4AD680(field_80c, 0);
+                trig_source_80c = (TSedObj*)SEDW517440->GetObject_5EA420(trig_source_id_810);
+                if (trig_source_80c)
+                    SEDPL->M_4AD680(trig_source_80c, 0);
             } else {
-                field_e08->slot_05(1);
-                field_e0c->slot_05(1);
-                field_834 = 0;
+                field_e08->SetActive_14(1);
+                field_e0c->SetActive_14(1);
+                pick_count_834 = 0;
                 if (nunits > 0) {
-                    for (int j = 0; j < nunits; j++, units++, field_834++) {
+                    for (int j = 0; j < nunits; j++, units++, pick_count_834++) {
                         TSedObj* obj;
                         int id;
                         if (j >= 25)
                             break;
                         if (j == 0) {
-                            field_810 = *units;
-                            field_80c = (TSedObj*)SEDW517440->GetObject_5EA420(field_810);
-                            id = field_810;
-                            obj = field_80c;
-                            if (field_80c)
-                                SEDPL->M_4AD680(field_80c, 0);
+                            trig_source_id_810 = *units;
+                            trig_source_80c = (TSedObj*)SEDW517440->GetObject_5EA420(trig_source_id_810);
+                            id = trig_source_id_810;
+                            obj = trig_source_80c;
+                            if (trig_source_80c)
+                                SEDPL->M_4AD680(trig_source_80c, 0);
                         } else {
                             id = *units;
                             obj = (TSedObj*)SEDW517440->GetObject_5EA420(id);
                         }
-                        field_838[field_834] = id;
+                        pick_ids_838[pick_count_834] = id;
                         if (obj)
                             SEDPL->M_4AD680(obj, 0);
                     }
@@ -7898,29 +7898,29 @@ void C_scr_sed::M_517440(TSedTrig* e)
             }
             break;
         case 5:
-            field_e08->slot_05(1);
-            field_e0c->slot_05(1);
-            field_818 = val;
-            field_814 = (TSedObj*)SEDW517440->GetObject_5EA420(val);
-            if (field_814)
-                SEDPL->M_4AD680(field_814, 0);
+            field_e08->SetActive_14(1);
+            field_e0c->SetActive_14(1);
+            trig_target_id_818 = val;
+            trig_target_814 = (TSedObj*)SEDW517440->GetObject_5EA420(val);
+            if (trig_target_814)
+                SEDPL->M_4AD680(trig_target_814, 0);
             break;
         case 6:
-            field_e24->M_4B2810(0);
+            field_e24->SelectByValue_4B2810(0);
             if (type == 0x12) {
-                field_e18->slot_05(0);
-                field_e1c->slot_05(0);
+                field_e18->SetActive_14(0);
+                field_e1c->SetActive_14(0);
                 field_8f4 = 0;
             } else {
                 int m = Mode_5199A0(val);
-                field_e18->slot_05(1);
-                field_e1c->slot_05(1);
+                field_e18->SetActive_14(1);
+                field_e1c->SetActive_14(1);
                 field_e1c->M_4B28B0(m);
                 field_8f4 = m;
             }
             M_519890();
-            field_e20->slot_05(1);
-            field_e24->slot_05(1);
+            field_e20->SetActive_14(1);
+            field_e24->SetActive_14(1);
             field_e24->M_4B28B0(val);
             break;
         case 7:
@@ -7928,9 +7928,9 @@ void C_scr_sed::M_517440(TSedTrig* e)
                 M_5193A0(0);
             else
                 M_5193A0(1);
-            field_d90->M_4B2810(0);
-            field_d8c->slot_05(1);
-            field_d90->slot_05(1);
+            field_d90->SelectByValue_4B2810(0);
+            field_d8c->SetActive_14(1);
+            field_d90->SetActive_14(1);
             field_d90->M_4B28B0(val);
             break;
         case 8:
@@ -7938,15 +7938,15 @@ void C_scr_sed::M_517440(TSedTrig* e)
                 M_519420(0);
             else
                 M_519420(1);
-            field_e44->M_4B2810(0);
-            field_e40->slot_05(1);
-            field_e44->slot_05(1);
+            field_e44->SelectByValue_4B2810(0);
+            field_e40->SetActive_14(1);
+            field_e44->SetActive_14(1);
             field_e44->M_4B28B0(val);
             break;
         case 9:
-            field_e3c->M_4B2810(0);
-            field_e38->slot_05(1);
-            field_e3c->slot_05(1);
+            field_e3c->SelectByValue_4B2810(0);
+            field_e38->SetActive_14(1);
+            field_e3c->SetActive_14(1);
             field_e3c->M_4B28B0(val);
             break;
         case 10:
@@ -7956,13 +7956,13 @@ void C_scr_sed::M_517440(TSedTrig* e)
                 SEDCTL(field_e78)->M_4B36D0(0x100);
             SEDCTL(field_e78)->Set_4B3160(g_662be0);
             SEDCTL(field_e80)->Set_4B3160(g_662be0);
-            field_e74->slot_05(1);
-            field_e78->slot_05(1);
-            field_e78->slot_52(1);
+            field_e74->SetActive_14(1);
+            field_e78->SetActive_14(1);
+            field_e78->SetFocus_D0(1);
             if (g_6645c4->Get9B4_421850() == 1) {
-                field_e7c->slot_05(1);
-                field_e80->slot_05(1);
-                field_e80->slot_52(1);
+                field_e7c->SetActive_14(1);
+                field_e80->SetActive_14(1);
+                field_e80->SetFocus_D0(1);
             }
             if (e->Text_5BEBB0(&text, &num) == 1) {
                 if (num >= 0 && g_6645c4->Get9B4_421850() == 1) {
@@ -7974,13 +7974,13 @@ void C_scr_sed::M_517440(TSedTrig* e)
             }
             break;
         case 11:
-            field_e64->M_4B2810(0);
-            field_e60->slot_05(1);
-            field_e64->slot_05(1);
+            field_e64->SelectByValue_4B2810(0);
+            field_e60->SetActive_14(1);
+            field_e64->SetActive_14(1);
             if (g_6645c4->Get9B4_421850() == 1) {
-                field_e6c->slot_05(1);
-                field_e70->slot_05(1);
-                field_e70->slot_52(1);
+                field_e6c->SetActive_14(1);
+                field_e70->SetActive_14(1);
+                field_e70->SetFocus_D0(1);
                 SEDCTL(field_e70)->Set_4B3160(g_662be0);
             }
             if (e->Sound_5BEBE0(&snd, &snum) == 1) {
@@ -7989,16 +7989,16 @@ void C_scr_sed::M_517440(TSedTrig* e)
                         sub_6087FE(snum, buf, 10);
                         SEDCTL(field_e70)->Set_4B3160(buf);
                     }
-                    field_e64->M_4B2810(0);
+                    field_e64->SelectByValue_4B2810(0);
                 }
                 if (snd)
-                    field_e64->M_4B2860(snd);
+                    field_e64->SelectByText_4B2860(snd);
             }
             break;
         case 12:
-            field_de8->slot_05(1);
-            field_dec->slot_05(1);
-            field_dec->slot_52(1);
+            field_de8->SetActive_14(1);
+            field_dec->SetActive_14(1);
+            field_dec->SetFocus_D0(1);
             SEDCTL(field_dec)->Set_4B3160(g_662be0);
             if (type == 0x14 && val < 0) {
                 sub_6087FE(10, buf, 10);
@@ -8010,71 +8010,71 @@ void C_scr_sed::M_517440(TSedTrig* e)
             }
             break;
         case 13:
-            field_e5c->M_4B2810(0);
+            field_e5c->SelectByValue_4B2810(0);
             M_516540(val);
-            field_e58->slot_05(1);
-            field_e5c->slot_05(1);
+            field_e58->SetActive_14(1);
+            field_e5c->SetActive_14(1);
             break;
         case 14:
-            field_df8->slot_05(1);
-            field_dfc->slot_05(1);
-            e->Point_5BEB40(&field_82c, &field_830);
-            if (field_82c >= 0)
+            field_df8->SetActive_14(1);
+            field_dfc->SetActive_14(1);
+            e->Point_5BEB40(&pick_x_82c, &pick_y_830);
+            if (pick_x_82c >= 0)
                 pt1 = 1;
             break;
         case 15:
-            field_df8->slot_05(1);
-            field_dfc->slot_05(1);
-            e->Point_5BEB40(&field_82c, &field_830);
-            if (field_830 >= 0)
+            field_df8->SetActive_14(1);
+            field_dfc->SetActive_14(1);
+            e->Point_5BEB40(&pick_x_82c, &pick_y_830);
+            if (pick_y_830 >= 0)
                 pt2 = 1;
             break;
         case 20:
-            field_ea0->M_4B2810(0);
-            field_e9c->slot_05(1);
-            field_ea0->slot_05(1);
+            field_ea0->SelectByValue_4B2810(0);
+            field_e9c->SetActive_14(1);
+            field_ea0->SetActive_14(1);
             field_ea0->M_4B28B0(val);
             break;
         case 21:
-            field_ea8->M_4B2810(0);
-            field_ea4->slot_05(1);
-            field_ea8->slot_05(1);
+            field_ea8->SelectByValue_4B2810(0);
+            field_ea4->SetActive_14(1);
+            field_ea8->SetActive_14(1);
             field_ea8->M_4B28B0(val);
             break;
         case 16:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            e->Area_5BEB70(&field_81c, &field_820, &field_824, &field_828);
-            if (field_81c >= 0)
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            e->Area_5BEB70(&pick_area_81c, &pick_area_820, &pick_area_824, &pick_area_828);
+            if (pick_area_81c >= 0)
                 a0 = 1;
             break;
         case 17:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            e->Area_5BEB70(&field_81c, &field_820, &field_824, &field_828);
-            if (field_820 >= 0)
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            e->Area_5BEB70(&pick_area_81c, &pick_area_820, &pick_area_824, &pick_area_828);
+            if (pick_area_820 >= 0)
                 a1 = 1;
             break;
         case 18:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            e->Area_5BEB70(&field_81c, &field_820, &field_824, &field_828);
-            if (field_824 >= 0)
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            e->Area_5BEB70(&pick_area_81c, &pick_area_820, &pick_area_824, &pick_area_828);
+            if (pick_area_824 >= 0)
                 a2 = 1;
             break;
         case 19:
-            field_df0->slot_05(1);
-            field_df4->slot_05(1);
-            e->Area_5BEB70(&field_81c, &field_820, &field_824, &field_828);
-            if (field_828 >= 0)
+            field_df0->SetActive_14(1);
+            field_df4->SetActive_14(1);
+            e->Area_5BEB70(&pick_area_81c, &pick_area_820, &pick_area_824, &pick_area_828);
+            if (pick_area_828 >= 0)
                 a3 = 1;
             break;
         }
     }
     if (pt1 == 1 && pt2 == 1)
-        SEDCTL(field_908)->M_5D40F0(field_82c, field_830, field_82c, field_830);
+        SEDCTL(field_908)->M_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
     if (a0 == 1 && a1 == 1 && a2 == 1 && a3 == 1)
-        SEDCTL(field_908)->M_5D40F0(field_81c, field_820, field_824, field_828);
+        SEDCTL(field_908)->M_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #undef SEDW517440
 #endif
@@ -8096,7 +8096,7 @@ public:
     int Count_5C05A0();
     T518110Trig* Get_5C06B0(int i);
 };
-static inline T514World* W518110() { return (T514World*)g_6645c4->field_41c; }
+static inline T514World* W518110() { return (T514World*)g_6645c4->world_41C; }
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl *Sprintf2_518110)(char* dst, const char* fmt, char* a, char* b);
 MATCH_FUNC(0x518110)
@@ -8271,14 +8271,14 @@ int C_scr_sed::M_5181C0(int t, int kind, int v)
                     L5181C0->M_4BCEA0(sel - first + 1);
                     L5181C0->M_4BCE90(sel);
                 }
-                L5181C0->slot_08(2);
+                L5181C0->SetRedraw_20(2);
             }
             else
             {
                 L5181C0->M_4BCEB0(sel);
                 L5181C0->M_4BCEA0(bot);
                 L5181C0->M_4BCE90(top);
-                L5181C0->slot_08(2);
+                L5181C0->SetRedraw_20(2);
             }
         }
         else
@@ -8395,7 +8395,7 @@ int C_scr_sed::M_518730(int t, int sel)
 // edit-box number or picked unit/area into field i (0x5BDBF0).
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x518950)
-int C_scr_sed::M_518950(TSedTrig* c)
+int C_scr_sed::ReadCondition_518950(TSedTrig* c)
 {
     int i;
     int type;
@@ -8424,10 +8424,10 @@ int C_scr_sed::M_518950(TSedTrig* c)
             c->Set_5BDBF0(1, SEDCTL(field_e4c)->M_4B2AB0(SEDCTL(field_e4c)->M_4B29F0()));
             break;
         case 2:
-            c->Set_5BDBF0(2, field_810);
+            c->Set_5BDBF0(2, trig_source_id_810);
             break;
         case 3:
-            c->Set_5BDBF0(3, field_818);
+            c->Set_5BDBF0(3, trig_target_id_818);
             break;
         case 4:
             c->Set_5BDBF0(4, SEDCTL(field_e24)->M_4B2AB0(SEDCTL(field_e24)->M_4B29F0()));
@@ -8447,16 +8447,16 @@ int C_scr_sed::M_518950(TSedTrig* c)
             c->Set_5BDBF0(8, SEDCTL(field_e5c)->M_4B2AB0(SEDCTL(field_e5c)->M_4B29F0()));
             break;
         case 9:
-            c->Set_5BDBF0(9, field_81c);
+            c->Set_5BDBF0(9, pick_area_81c);
             break;
         case 10:
-            c->Set_5BDBF0(10, field_820);
+            c->Set_5BDBF0(10, pick_area_820);
             break;
         case 11:
-            c->Set_5BDBF0(11, field_824);
+            c->Set_5BDBF0(11, pick_area_824);
             break;
         case 12:
-            c->Set_5BDBF0(12, field_828);
+            c->Set_5BDBF0(12, pick_area_828);
             break;
         case 13:
             c->Set_5BDBF0(13, SEDCTL(field_ea0)->M_4B2AB0(SEDCTL(field_ea0)->M_4B29F0()));
@@ -8482,7 +8482,7 @@ int C_scr_sed::M_518950(TSedTrig* c)
 // buf in eax. Tried literal "", swapped args, inline helper.
 #pragma intrinsic(strcpy, strcmp)
 WIP_FUNC(0x518C20)
-int C_scr_sed::M_518C20(TSedTrig* e)
+int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
 {
     int n;
     int i;
@@ -8525,16 +8525,16 @@ int C_scr_sed::M_518C20(TSedTrig* e)
             break;
         case 4:
             e->ClearUnits_5BEA30();
-            for (j = 0; j < field_834; j++)
+            for (j = 0; j < pick_count_834; j++)
             {
                 if (j >= 25)
                     break;
-                if (field_838[j] >= 0)
-                    e->AddUnit_5BEA60(field_838[j]);
+                if (pick_ids_838[j] >= 0)
+                    e->AddUnit_5BEA60(pick_ids_838[j]);
             }
             break;
         case 5:
-            e->SetE_5BE8E0(5, field_818);
+            e->SetE_5BE8E0(5, trig_target_id_818);
             break;
         case 6:
             e->SetE_5BE8E0(6, SEDCTL(field_e24)->M_4B2AB0(SEDCTL(field_e24)->M_4B29F0()));
@@ -8575,10 +8575,10 @@ int C_scr_sed::M_518C20(TSedTrig* e)
             e->SetE_5BE8E0(13, SEDCTL(field_e5c)->M_4B2AB0(SEDCTL(field_e5c)->M_4B29F0()));
             break;
         case 14:
-            e->SetPoint_5BE940(field_82c, field_830);
+            e->SetPoint_5BE940(pick_x_82c, pick_y_830);
             break;
         case 15:
-            e->SetPoint_5BE940(field_82c, field_830);
+            e->SetPoint_5BE940(pick_x_82c, pick_y_830);
             break;
         case 20:
             e->SetE_5BE8E0(20, SEDCTL(field_ea0)->M_4B2AB0(SEDCTL(field_ea0)->M_4B29F0()));
@@ -8587,14 +8587,14 @@ int C_scr_sed::M_518C20(TSedTrig* e)
             e->SetE_5BE8E0(21, SEDCTL(field_ea8)->M_4B2AB0(SEDCTL(field_ea8)->M_4B29F0()));
             break;
         case 17:
-            e->SetArea_5BE970(field_81c, field_820, field_824, field_828);
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 18:
-            e->SetArea_5BE970(field_81c, field_820, field_824, field_828);
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 16:
         case 19:
-            e->SetArea_5BE970(field_81c, field_820, field_824, field_828);
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         }
     }
@@ -8615,14 +8615,14 @@ int C_scr_sed::M_519230(int t, int sel)
         return 0;
     if (sel < 0)
         return 0;
-    if (field_8d4 == 3)
+    if (pick_mode_8d4 == 3)
     {
         SEDCTL(field_908)->GetRect_5D4190(&x0, &y0, &x1, &y1, 1);
-        field_81c = x0;
-        field_820 = y0;
-        field_824 = x1;
-        field_828 = y1;
-        field_8d4 = 0;
+        pick_area_81c = x0;
+        pick_area_820 = y0;
+        pick_area_824 = x1;
+        pick_area_828 = y1;
+        pick_mode_8d4 = 0;
     }
     int nc = tr->Count_460650();
     int ne = tr->Count_5BF820();
@@ -8632,9 +8632,9 @@ int C_scr_sed::M_519230(int t, int sel)
     if (ne + nc <= 0)
         return 0;
     if (sel < nc)
-        M_518950(((TSedTrig*)tr)->Cond_5BF6B0(v));
+        ReadCondition_518950(((TSedTrig*)tr)->Cond_5BF6B0(v));
     else
-        M_518C20(((TSedTrig*)tr)->Eff_5BF970(v));
+        ReadEffect_518C20(((TSedTrig*)tr)->Eff_5BF970(v));
     return 1;
 }
 
@@ -8643,8 +8643,8 @@ MATCH_FUNC(0x519380)
 void C_scr_sed::M_519380()
 {
     for (int i = 0; i < 25; i++)
-        field_838[i] = -1;
-    field_834 = 0;
+        pick_ids_838[i] = -1;
+    pick_count_834 = 0;
 }
 
 // 0x5193A0 / 0x519420 — fill the +0xD90 (+0xE44) player drop-down: optional
@@ -8653,25 +8653,25 @@ void C_scr_sed::M_519380()
 MATCH_FUNC(0x5193A0)
 void C_scr_sed::M_5193A0(int none)
 {
-    field_d90->M_4B2AD0();
+    field_d90->Clear_4B2AD0();
     if (none == 1)
-        field_d90->M_4B2940(0x2776, 0);
+        field_d90->AddString_4B2940(0x2776, 0);
     int n = field_a2c->M_4B29F0() + 1;
     for (int i = 0; i < n; i++)
-        field_d90->M_4B2940(i + 0x2865, i + 1);
-    field_d90->M_4B2810(field_8f8);
+        field_d90->AddString_4B2940(i + 0x2865, i + 1);
+    field_d90->SelectByValue_4B2810(player_sel_8f8);
 }
 
 MATCH_FUNC(0x519420)
 void C_scr_sed::M_519420(int none)
 {
-    field_e44->M_4B2AD0();
+    field_e44->Clear_4B2AD0();
     if (none == 1)
-        field_e44->M_4B2940(0x2776, 0);
+        field_e44->AddString_4B2940(0x2776, 0);
     int n = field_a2c->M_4B29F0() + 1;
     for (int i = 0; i < n; i++)
-        field_e44->M_4B2940(i + 0x2865, i + 1);
-    field_e44->M_4B2810(field_8f8);
+        field_e44->AddString_4B2940(i + 0x2865, i + 1);
+    field_e44->SelectByValue_4B2810(player_sel_8f8);
 }
 
 // 0x5194A0 / 0x5195E0 — move the selected condition/effect line of the
@@ -8684,11 +8684,11 @@ int C_scr_sed::M_5194A0()
         return 0;
     if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
     {
-        t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->M_4BD3E0());
+        t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->GetSelection_4BD3E0());
         T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
         if (!tr)
             return 0;
-        int sel = field_d6c->M_4BD3E0();
+        int sel = field_d6c->GetSelection_4BD3E0();
         if (sel < 0)
             return 0;
         int nc = tr->Count_460650();
@@ -8711,9 +8711,9 @@ int C_scr_sed::M_5194A0()
         }
         sel--;
         M_5181C0(t, sel, -1);
-        field_d6c->M_4BCEB0(sel);
-        field_8a8 = field_d6c->M_4BD3E0();
-        field_d6c->slot_08(2);
+        field_d6c->SetCurLine_4BCEB0(sel);
+        cond_sel_8a8 = field_d6c->GetSelection_4BD3E0();
+        field_d6c->SetRedraw_20(2);
     }
     return 1;
 }
@@ -8728,11 +8728,11 @@ int C_scr_sed::M_5195E0()
         return 0;
     if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
     {
-        t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->M_4BD3E0());
+        t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->GetSelection_4BD3E0());
         T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
         if (!tr)
             return 0;
-        int sel = field_d6c->M_4BD3E0();
+        int sel = field_d6c->GetSelection_4BD3E0();
         if (sel < 0)
             return 0;
         int nc = tr->Count_460650();
@@ -8755,9 +8755,9 @@ int C_scr_sed::M_5195E0()
         }
         int n = sel + 1;
         M_5181C0(t, n, -1);
-        field_d6c->M_4BCEB0(n);
-        field_8a8 = field_d6c->M_4BD3E0();
-        field_d6c->slot_08(2);
+        field_d6c->SetCurLine_4BCEB0(n);
+        cond_sel_8a8 = field_d6c->GetSelection_4BD3E0();
+        field_d6c->SetRedraw_20(2);
     }
     return 1;
 }
@@ -8769,7 +8769,7 @@ public:
     int Count_5C05A0();
     int Move_5C07B0(int from, int to);
 };
-static inline T514World* W519720() { return (T514World*)g_6645c4->field_41c; }
+static inline T514World* W519720() { return (T514World*)g_6645c4->world_41C; }
 MATCH_FUNC(0x519720)
 int C_scr_sed::M_519720()
 {
@@ -8777,7 +8777,7 @@ int C_scr_sed::M_519720()
         return 0;
     if (((T519720Trigs*)W519720()->trig_298)->Count_5C05A0() > 0)
     {
-        int sel = field_d4c->M_4BD3E0();
+        int sel = field_d4c->GetSelection_4BD3E0();
         if (sel < 0)
             return 0;
         if (sel != 0)
@@ -8787,8 +8787,8 @@ int C_scr_sed::M_519720()
                 return 0;
             M_518850(v);
             M_5162E0(v);
-            M_516600(v);
-            field_8a4 = field_d4c->M_4BD3E0();
+            ShowTrigger_516600(v);
+            trig_sel_8a4 = field_d4c->GetSelection_4BD3E0();
         }
     }
     return 1;
@@ -8802,7 +8802,7 @@ int C_scr_sed::M_5197D0()
     int n = ((T519720Trigs*)W519720()->trig_298)->Count_5C05A0();
     if (n > 0)
     {
-        int sel = field_d4c->M_4BD3E0();
+        int sel = field_d4c->GetSelection_4BD3E0();
         if (sel < 0)
             return 0;
         if (sel != n - 1)
@@ -8812,8 +8812,8 @@ int C_scr_sed::M_5197D0()
                 return 0;
             M_518850(v);
             M_5162E0(v);
-            M_516600(v);
-            field_8a4 = field_d4c->M_4BD3E0();
+            ShowTrigger_516600(v);
+            trig_sel_8a4 = field_d4c->GetSelection_4BD3E0();
         }
     }
     return 1;
@@ -8825,28 +8825,28 @@ int C_scr_sed::M_5197D0()
 MATCH_FUNC(0x519890)
 int C_scr_sed::M_519890()
 {
-    field_e24->M_4B2AD0();
-    T41F840Player* p = g_6645c4->M_41F840();
+    field_e24->Clear_4B2AD0();
+    T41F840Player* p = g_6645c4->CurrentPlayer_41F840();
     if (!p)
         return 0;
     if (p->field_70 < 1)
         return 0;
-    if (field_89c)
+    if (unit_recs_89c)
     {
-        sub_5F90B0(field_89c);
-        field_89c = 0;
+        sub_5F90B0(unit_recs_89c);
+        unit_recs_89c = 0;
     }
-    field_8a0 = M_5154F0((TSedPlayer*)p, field_8f4) + 1;
-    field_89c = 0;
-    field_89c = (TSedRec*)sub_5F8FF0(field_8a0, 0x66);
-    if (!field_89c)
+    unit_rec_count_8a0 = M_5154F0((TSedPlayer*)p, field_8f4) + 1;
+    unit_recs_89c = 0;
+    unit_recs_89c = (TSedRec*)sub_5F8FF0(unit_rec_count_8a0, 0x66);
+    if (!unit_recs_89c)
         return 0;
-    field_89c->id_64 = -1;
-    M_506270(field_89c->name, 0x2775, 0x14);
-    if (!M_515780(field_89c, field_8a0, p, field_8f4))
+    unit_recs_89c->id_64 = -1;
+    M_506270(unit_recs_89c->name, 0x2775, 0x14);
+    if (!M_515780(unit_recs_89c, unit_rec_count_8a0, p, field_8f4))
         return 0;
-    for (int i = 0; i < field_8a0; i++)
-        field_e24->M_4B2910(field_89c[i].name, field_89c[i].id_64);
+    for (int i = 0; i < unit_rec_count_8a0; i++)
+        field_e24->AddText_4B2910(unit_recs_89c[i].name, unit_recs_89c[i].id_64);
     return 1;
 }
 
@@ -8948,12 +8948,12 @@ typedef int (__cdecl *SprintfS_519B40)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *SprintfIS_519B40)(char* dst, const char* fmt, int a, char* b);
 typedef int (__cdecl *SprintfSS_519B40)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl *Fprintf_519B40)(void* f, const char* text);
-static inline T514World* W519B40() { return (T514World*)g_6645c4->field_41c; }
+static inline T514World* W519B40() { return (T514World*)g_6645c4->world_41C; }
 #define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x519B40)
-int C_scr_sed::M_519B40()
+int C_scr_sed::DumpTriggers_519B40()
 {
     char* name = 0;
     int num;
@@ -9109,7 +9109,7 @@ int C_scr_sed::DumpTriggers_51A120()
     char text[256];
     if (g_6645c4->Get9B4_421850() != 1)
         return 0;
-    if (!((T514World*)g_6645c4->field_41c)->trig_298)
+    if (!((T514World*)g_6645c4->world_41C)->trig_298)
         return 0;
     if (*field_eb4->scn_6c->Name_4CE680() == 0)
     {
@@ -9119,9 +9119,9 @@ int C_scr_sed::DumpTriggers_51A120()
     }
     else if ((f = Open_5FCE01("trigger_info.txt", "w")) == 0)
         return 0;
-    for (int i = 0; i < ((T514World*)g_6645c4->field_41c)->trig_298->Count_5C05A0(); i++)
+    for (int i = 0; i < ((T514World*)g_6645c4->world_41C)->trig_298->Count_5C05A0(); i++)
     {
-        TSedTrig* t = ((T514World*)g_6645c4->field_41c)->trig_298->Get_5C06B0(i);
+        TSedTrig* t = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(i);
         if (t)
         {
             text[0] = 0;
@@ -9193,7 +9193,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 
 #pragma intrinsic(strcmp, strlen, strcat)
 WIP_FUNC(0x51A2E0)
-int C_scr_sed::M_51A2E0()
+int C_scr_sed::ExportStrings_51A2E0()
 {
     char* text = 0;
     char out[1025];
@@ -9374,11 +9374,11 @@ int C_scr_sed::M_51A2E0()
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   /////////////////////////////////////////////  \n");
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   //scenario trigger text\n");
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   /////////////////////////////////////////////  \n");
-    if (((T514World*)g_6645c4->field_41c)->trig_298)
+    if (((T514World*)g_6645c4->world_41C)->trig_298)
     {
-        for (t = 0; t < ((T514World*)g_6645c4->field_41c)->trig_298->Count_5C05A0(); t++)
+        for (t = 0; t < ((T514World*)g_6645c4->world_41C)->trig_298->Count_5C05A0(); t++)
         {
-            trig = ((T514World*)g_6645c4->field_41c)->trig_298->Get_5C06B0(t);
+            trig = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(t);
             if (trig)
             {
                 if (trig->State_5BFBC0() == 1)
@@ -9424,15 +9424,15 @@ int C_scr_sed::M_51A2E0()
             }
         }
     }
-    if (field_8f8 >= 1 && field_8f8 <= 8)
-        i = field_8f8;
+    if (player_sel_8f8 >= 1 && player_sel_8f8 <= 8)
+        i = player_sel_8f8;
     else
         i = 1;
     i--;
     buf[0] = 0;
     sub_5FCB40(buf, field_eb4->scn_6c->Name_4CED60(i), 0x400);
     SEDCTL(field_a74)->Set_4B3160(buf);
-    field_a74->slot_08(2);
+    field_a74->SetRedraw_20(2);
     n = field_eb4->scn_6c->Val_4CED70(i);
     buf2[0] = 0;
     if (n < 0)
@@ -9440,9 +9440,9 @@ int C_scr_sed::M_51A2E0()
     else
         sub_5FCE14(buf2, "%d", n);
     SEDCTL(field_a98)->Set_4B3160(buf2);
-    field_a98->slot_08(2);
+    field_a98->SetRedraw_20(2);
     SEDCTL(field_bc0)->Set_4B3160(field_eb4->scn_6c->Text_4CFA00(field_bf4));
-    field_bc0->slot_08(2);
+    field_bc0->SetRedraw_20(2);
     n = field_eb4->scn_6c->Val_4CFA60(field_bf4);
     buf2[0] = 0;
     if (n < 0)
@@ -9450,7 +9450,7 @@ int C_scr_sed::M_51A2E0()
     else
         sub_5FCE14(buf2, "%d", n);
     SEDCTL(field_bf0)->Set_4B3160(buf2);
-    field_bf0->slot_08(2);
+    field_bf0->SetRedraw_20(2);
     sub_5FCD00(f);
     return 1;
 fail_1: fail_2: fail_3:

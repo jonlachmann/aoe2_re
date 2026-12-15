@@ -273,11 +273,11 @@ void C_TribeWorld::WriteStatus_5C88A0(void* f, int full)
             fprintf_5FD58E(f, "Scenario:                %s\n", scen);
             return;
         }
-        g_6645c4->slot09_41C920(g_6645c4->Get_5BAD70() + 0x2973, buf, 0x100);
+        g_6645c4->GetString_41C920(g_6645c4->Get_5BAD70() + 0x2973, buf, 0x100);
         fprintf_5FD58E(f, "Map Size:                %s\n", buf);
-        g_6645c4->slot09_41C920(g_6645c4->Get_5BAEA0() + 0x296a, buf, 0x100);
+        g_6645c4->GetString_41C920(g_6645c4->Get_5BAEA0() + 0x296a, buf, 0x100);
         fprintf_5FD58E(f, "Map Type:                %s\n", buf);
-        g_6645c4->slot09_41C920(g_6645c4->Get_5BAF50() + 0x28a6, buf, 0x100);
+        g_6645c4->GetString_41C920(g_6645c4->Get_5BAF50() + 0x28a6, buf, 0x100);
         fprintf_5FD58E(f, "Victory Condition:       %s\n", buf);
     }
 #endif
@@ -429,7 +429,7 @@ MATCH_FUNC(0x5C8F90)
 void C_TribeWorld::Load58_5C8F90(int fd)
 {
 #ifndef MATCHED_NATIVE
-    field_58 = (int)new TTribe58(fd);
+    tech_58 = (int)new TTribe58(fd);
 #endif
 }
 
@@ -901,7 +901,7 @@ void C_TribeWorld::ClearFootprint_5C9E10(short player, short type, float x, floa
                 if (dx < 0.0f)
                     dx = -dx;
                 if (dx < orx + rx && ory + ry > dy) {
-                    if (!force && g_6645c4->field_1D8 != 7)
+                    if (!force && g_6645c4->gameMode_1D8 != 7)
                         o->Remove_070();
                     else {
                         ((T5C9E10Map*)map_34)->RemoveAt_482670(tile, i);
@@ -946,7 +946,7 @@ void C_TribeWorld::Shutdown_5CA1C0()
         delete script_1fc;
         script_1fc = 0;
     }
-    C_vt62D238::slot_0cc();
+    C_vt62D238::Shutdown_0cc();
     if (obj_298) {
         delete obj_298;
         obj_298 = 0;
@@ -1117,14 +1117,14 @@ char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
                 P5CA(me)->Reveal_A4(0x14c, u->x_38, u->y_3c, u->z_40, 0);
         }
 
-    me = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D470();
+    me = ((T5CA7E0Sim*)sim_68)->comm_25c0->GetMe_42D470();
     team = g_6645c4->GetIndexed9C0_421A00(me - 1);
     grp = g_6645c4->Get_422210(me);
     for (i = 1; i < 9; i++) {
         if (i == me)
             continue;
-        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D580(i);
-        log = g_664520->field_160c;
+        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
+        log = g_664520->log_160c;
         ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
             g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
         if ((st == 2 || st == 4)
@@ -1133,26 +1133,26 @@ char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
             goto mates;
     }
     for (i = 1; i < 9; i++) {
-        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D580(i);
+        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
         if (st == 2 || st == 4)
-            g_664524->M_422D50(i, 1);
+            g_664524->SetChatTo_422D50(i, 1);
     }
     goto groups_done;
 mates:
     for (i = 1; i < 9; i++) {
-        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->M_42D580(i);
+        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
         if (st != 2 && st != 4)
             continue;
         if (g_6645c4->GetIndexed9C0_421A00(i - 1) != team && g_6645c4->Get_422210(i) != grp) {
-            log = g_664520->field_160c;
+            log = g_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, FALSE) - %d, %d, %d, %d, %d", i,
                 g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
-            g_664524->M_422D50(i, 0);
+            g_664524->SetChatTo_422D50(i, 0);
         } else {
-            log = g_664520->field_160c;
+            log = g_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, TRUE) - %d, %d, %d, %d, %d", i,
                 g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
-            g_664524->M_422D50(i, 1);
+            g_664524->SetChatTo_422D50(i, 1);
         }
     }
 groups_done:
@@ -1163,115 +1163,115 @@ groups_done:
         if (!g_6645c4->Get9D4_421780() && g_6645c4->IsZero928_421770())
             ((S4CGetBulk*)obj_6c)->M_4CE380(g_662be0);
         if (g_6645c4->Get_5BB150())
-            g_6645c4->slot09_41C920(0x2676, text, 0x1000);
+            g_6645c4->GetString_41C920(0x2676, text, 0x1000);
         else switch (g_6645c4->Get_5BAF50()) {
         case 0:
         case 9:
             if (g_6645c4->Get_5BB150())
-                g_6645c4->slot09_41C920(0x2676, text, 0x1000);
+                g_6645c4->GetString_41C920(0x2676, text, 0x1000);
             else
-                g_6645c4->slot09_41C920(0x265c, text, 0x1000);
+                g_6645c4->GetString_41C920(0x265c, text, 0x1000);
             break;
         case 1:
             if (g_6645c4->Get_5BB150())
-                g_6645c4->slot09_41C920(0x2679, text, 0x1000);
+                g_6645c4->GetString_41C920(0x2679, text, 0x1000);
             else
-                g_6645c4->slot09_41C920(0x265f, text, 0x1000);
+                g_6645c4->GetString_41C920(0x265f, text, 0x1000);
             break;
         case 7:
             if (g_6645c4->Get_5BB150())
-                g_6645c4->slot09_41C920(0x2677, text, 0x1000);
+                g_6645c4->GetString_41C920(0x2677, text, 0x1000);
             else
-                g_6645c4->slot09_41C920(0x265d, text, 0x1000);
+                g_6645c4->GetString_41C920(0x265d, text, 0x1000);
             break;
         case 8:
             if (g_6645c4->Get_5BB150())
-                g_6645c4->slot09_41C920(0x2678, text, 0x1000);
+                g_6645c4->GetString_41C920(0x2678, text, 0x1000);
             else
-                g_6645c4->slot09_41C920(0x265e, text, 0x1000);
+                g_6645c4->GetString_41C920(0x265e, text, 0x1000);
             break;
         }
         switch (g_6645c4->Get_5BAD70()) {
-        case 0: strcpy(line, g_6645c4->slot08_41C900(0x2973)); break;
-        case 1: strcpy(line, g_6645c4->slot08_41C900(0x2974)); break;
-        case 2: strcpy(line, g_6645c4->slot08_41C900(0x2975)); break;
-        case 3: strcpy(line, g_6645c4->slot08_41C900(0x2976)); break;
-        case 4: strcpy(line, g_6645c4->slot08_41C900(0x2977)); break;
-        case 5: strcpy(line, g_6645c4->slot08_41C900(0x2978)); break;
+        case 0: strcpy(line, g_6645c4->GetStringStatic_020(0x2973)); break;
+        case 1: strcpy(line, g_6645c4->GetStringStatic_020(0x2974)); break;
+        case 2: strcpy(line, g_6645c4->GetStringStatic_020(0x2975)); break;
+        case 3: strcpy(line, g_6645c4->GetStringStatic_020(0x2976)); break;
+        case 4: strcpy(line, g_6645c4->GetStringStatic_020(0x2977)); break;
+        case 5: strcpy(line, g_6645c4->GetStringStatic_020(0x2978)); break;
         }
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25da), line);
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25da), line);
         sprintf_5FCE14(text, "%s\n%s", text, item);
         if (g_6645c4->IsZero928_421770()) {
             switch (g_6645c4->Get_5BAEA0()) {
-            case 9: strcpy(line, g_6645c4->slot08_41C900(0x2a7b)); break;
-            case 10: strcpy(line, g_6645c4->slot08_41C900(0x2a7c)); break;
-            case 11: strcpy(line, g_6645c4->slot08_41C900(0x2a7d)); break;
-            case 12: strcpy(line, g_6645c4->slot08_41C900(0x2a7e)); break;
-            case 13: strcpy(line, g_6645c4->slot08_41C900(0x2a7f)); break;
-            case 14: strcpy(line, g_6645c4->slot08_41C900(0x2a80)); break;
-            case 15: strcpy(line, g_6645c4->slot08_41C900(0x2a81)); break;
-            case 16: strcpy(line, g_6645c4->slot08_41C900(0x2a82)); break;
-            case 17: strcpy(line, g_6645c4->slot08_41C900(0x2a83)); break;
-            case 18: strcpy(line, g_6645c4->slot08_41C900(0x2a84)); break;
-            case 19: strcpy(line, g_6645c4->slot08_41C900(0x2a85)); break;
-            case 20: strcpy(line, g_6645c4->slot08_41C900(0x2a86)); break;
-            case 21: strcpy(line, g_6645c4->slot08_41C900(0x2a87)); break;
-            case 22: strcpy(line, g_6645c4->slot08_41C900(0x2a88)); break;
-            case 23: strcpy(line, g_6645c4->slot08_41C900(0x2a89)); break;
-            case 24: strcpy(line, g_6645c4->slot08_41C900(0x2a8a)); break;
+            case 9: strcpy(line, g_6645c4->GetStringStatic_020(0x2a7b)); break;
+            case 10: strcpy(line, g_6645c4->GetStringStatic_020(0x2a7c)); break;
+            case 11: strcpy(line, g_6645c4->GetStringStatic_020(0x2a7d)); break;
+            case 12: strcpy(line, g_6645c4->GetStringStatic_020(0x2a7e)); break;
+            case 13: strcpy(line, g_6645c4->GetStringStatic_020(0x2a7f)); break;
+            case 14: strcpy(line, g_6645c4->GetStringStatic_020(0x2a80)); break;
+            case 15: strcpy(line, g_6645c4->GetStringStatic_020(0x2a81)); break;
+            case 16: strcpy(line, g_6645c4->GetStringStatic_020(0x2a82)); break;
+            case 17: strcpy(line, g_6645c4->GetStringStatic_020(0x2a83)); break;
+            case 18: strcpy(line, g_6645c4->GetStringStatic_020(0x2a84)); break;
+            case 19: strcpy(line, g_6645c4->GetStringStatic_020(0x2a85)); break;
+            case 20: strcpy(line, g_6645c4->GetStringStatic_020(0x2a86)); break;
+            case 21: strcpy(line, g_6645c4->GetStringStatic_020(0x2a87)); break;
+            case 22: strcpy(line, g_6645c4->GetStringStatic_020(0x2a88)); break;
+            case 23: strcpy(line, g_6645c4->GetStringStatic_020(0x2a89)); break;
+            case 24: strcpy(line, g_6645c4->GetStringStatic_020(0x2a8a)); break;
             default: strcpy(line, g_6645c4->Get_5BAEB0()); break;
             }
-            sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25b6), line);
+            sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25b6), line);
             sprintf_5FCE14(text, "%s\n%s", text, item);
         }
         v = g_6645c4->Get_5BB120();
         if (!v)
-            g_6645c4->slot09_41C920(0x10e7, line, 0x100);
+            g_6645c4->GetString_41C920(0x10e7, line, 0x100);
         else if (v == 1)
-            g_6645c4->slot09_41C920(0x106e, line, 0x100);
+            g_6645c4->GetString_41C920(0x106e, line, 0x100);
         else
-            g_6645c4->slot09_41C920(v + 0x1067, line, 0x100);
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25e4), line);
+            g_6645c4->GetString_41C920(v + 0x1067, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25e4), line);
         sprintf_5FCE14(text, "%s\n%s", text, item);
         v = g_6645c4->Get_5BB110();
         if (!v)
-            g_6645c4->slot09_41C920(0x10e7, line, 0x100);
+            g_6645c4->GetString_41C920(0x10e7, line, 0x100);
         else
-            g_6645c4->slot09_41C920(v + 0x25e5, line, 0x100);
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25e5), line);
+            g_6645c4->GetString_41C920(v + 0x25e5, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25e5), line);
         sprintf_5FCE14(text, "%s\n%s", text, item);
         g_6645c4->Get9BE_4219E0();
-        g_6645c4->slot09_41C920(g_6645c4->Get9BE_4219E0() + 0x2bd0, line, 0x100);
-        g_6645c4->slot09_41C920(0x25e0, item, 0x100);
+        g_6645c4->GetString_41C920(g_6645c4->Get9BE_4219E0() + 0x2bd0, line, 0x100);
+        g_6645c4->GetString_41C920(0x25e0, item, 0x100);
         sprintf_5FCE14(item2, item, line);
         sprintf_5FCE14(text, "%s\n%s", text, item2);
         if (g_6645c4->Get_5BB0F0())
-            g_6645c4->slot09_41C920(0xfa4, line, 0x100);
+            g_6645c4->GetString_41C920(0xfa4, line, 0x100);
         else
-            g_6645c4->slot09_41C920(0xfa3, line, 0x100);
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25e9), line);
+            g_6645c4->GetString_41C920(0xfa3, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25e9), line);
         sprintf_5FCE14(text, "%s\n%s", text, item);
         if (g_6645c4->Get_5BAD50())
-            strcpy(line, g_6645c4->slot08_41C900(0xfa3));
+            strcpy(line, g_6645c4->GetStringStatic_020(0xfa3));
         else
-            strcpy(line, g_6645c4->slot08_41C900(0xfa4));
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25b8), line);
+            strcpy(line, g_6645c4->GetStringStatic_020(0xfa4));
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25b8), line);
         sprintf_5FCE14(text, "%s\n%s", text, item);
         if (g_6645c4->Get_5BB100())
-            g_6645c4->slot09_41C920(0xfa3, line, 0x100);
+            g_6645c4->GetString_41C920(0xfa3, line, 0x100);
         else
-            g_6645c4->slot09_41C920(0xfa4, line, 0x100);
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25ec), line);
+            g_6645c4->GetString_41C920(0xfa4, line, 0x100);
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25ec), line);
         sprintf_5FCE14(text, "%s\n%s", text, item);
         if (g_6645c4->Get9AA_4217C0()) {
             if (g_6645c4->Get9AE_421800())
-                strcpy(line, g_6645c4->slot08_41C900(0xfa3));
+                strcpy(line, g_6645c4->GetStringStatic_020(0xfa3));
             else
-                strcpy(line, g_6645c4->slot08_41C900(0xfa4));
-            sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25bb), line);
+                strcpy(line, g_6645c4->GetStringStatic_020(0xfa4));
+            sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25bb), line);
             sprintf_5FCE14(text, "%s\n%s", text, item);
         }
-        sprintf_5FCE14(item, g_6645c4->slot08_41C900(0x25f0), (int)g_6645c4->Get_5BB160());
+        sprintf_5FCE14(item, g_6645c4->GetStringStatic_020(0x25f0), (int)g_6645c4->Get_5BB160());
         sprintf_5FCE14(text, "%s\n%s", text, item);
         ((S4CGetBulk*)obj_6c)->M_4CF700(text);
     }
@@ -1323,7 +1323,7 @@ groups_done:
                 ((S5CSetBulk*)obj_6c)->SetInt_5C1600(v);
                 break;
             }
-            O6C->M_5C1C30(0);
+            O6C->Refresh_5C1C30(0);
             switch (g_6645c4->Get_5BAF50()) {
             case 8:
                 for (i = 1; i < player_count_48; i++)
@@ -1378,7 +1378,7 @@ groups_done:
     if (!g_6645c4->Get_5BB100() && !O6C->Get_5C1A30(2)) {
         char* seen = (char*)malloc_5F8F80(entry_count_50);
         for (i = 1; i < player_count_48; i++) {
-            ((T5CA7E0Obj58*)field_58)->Give_08(P5CA(i)->w_15c, P5CA(i));
+            ((T5CA7E0Obj58*)tech_58)->Give_08(P5CA(i)->w_15c, P5CA(i));
             if (!seen || g_6645c4->Get_5BB0E0())
                 continue;
             memset(seen, 0, entry_count_50);
@@ -1388,7 +1388,7 @@ groups_done:
                     seen[P5CA(j)->civ_155] = 1;
             for (j = 1; j < entry_count_50; j++)
                 if (seen[j] && ((T5CA7E0Civ**)entries_54)[j]->w_2c != -1)
-                    ((T5CA7E0Obj58*)field_58)->Give_08(((T5CA7E0Civ**)entries_54)[j]->w_2c, P5CA(i));
+                    ((T5CA7E0Obj58*)tech_58)->Give_08(((T5CA7E0Civ**)entries_54)[j]->w_2c, P5CA(i));
         }
         if (seen)
             sub_5F90B0(seen);
@@ -1552,9 +1552,9 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
         if (P5CA(i) && P5CA(i)->Get_48F970())
             me = 1;
     if (script_1f8)
-        ((T5BB_Scene*)this)->M_5C9DC0();
+        ((T5BB_Scene*)this)->ResetScripts_5C9DC0();
     else if (me)
-        ((T5BB_Scene*)this)->M_5C9B90();
+        ((T5BB_Scene*)this)->RegisterAnims_5C9B90();
     sprintf_5FCE14(spec, "data\\load\\*.per");
     long h = sub_5FEB15(spec, &fd);
     int n = 0;
@@ -1875,12 +1875,12 @@ char C_TribeWorld::Update_5CC990()
 }
 
 // 0x5CD1A0 — ask the sim object (+0x68) 0x58E1A0 for the current player.
-class T5CD1A0Sim { public: int M_58E1A0(short player, int a1); };
+class T5CD1A0Sim { public: int Send103Sub6_58E1A0(short player, int a1); };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5CD1A0)
 int C_TribeWorld::SimQuery_5CD1A0(int a1)
 {
-    return ((T5CD1A0Sim*)sim_68)->M_58E1A0(curr_player_94, a1);
+    return ((T5CD1A0Sim*)sim_68)->Send103Sub6_58E1A0(curr_player_94, a1);
 }
 #endif
 
@@ -1967,10 +1967,10 @@ void C_TribeWorld::SendZoneScore_5CD6B0()
     int alive;
     if (zone_sent_2a4 == 1)
         return;
-    if (g_664520->field_10c8 < 7)
+    if (g_664520->turn_10c8 < 7)
         return;
     zone_sent_2a4 = 1;
-    sub_4378C0(g_664520->field_160c, 8, "send_zone_score_info");
+    sub_4378C0(g_664520->log_160c, 8, "send_zone_score_info");
     memset(&rec, 0, sizeof(rec));
     alive = 0;
     for (i = 1; i < player_count_48; i++)
@@ -1995,7 +1995,7 @@ void C_TribeWorld::SendZoneScore_5CD6B0()
     default: rec.result_29 = 8; break;
     }
     rec.f34 = g_6645c4->Get924_421750();
-    g_6645c4->M_5BAC30((int)&s);
+    g_6645c4->ReadSettings_5BAC30((int)&s);
     rec.b38 = s.f00;
     rec.b39 = s.f04;
     rec.b3c = s.f14;
@@ -2015,7 +2015,7 @@ void C_TribeWorld::SendZoneScore_5CD6B0()
             continue;
         int idx = g_6645c4->Get_422210(p);
         rec.slots_20++;
-        strcpy(rec.players_48[p - 1].name_00, (char*)COMMZ->M_42DB70(p));
+        strcpy(rec.players_48[p - 1].name_00, (char*)COMMZ->PlayerName_42DB70(p));
         rec.players_48[p - 1].id_10 = PZ(idx)->score_84->Get_4A2060();
         for (i = 1; i < 9; i++)
             if (g_6645c4->Get_422210(i) > 0)
@@ -2036,7 +2036,7 @@ void C_TribeWorld::SendZoneScore_5CD6B0()
             COMMZ->M_433500(p, 1);
         else
             COMMZ->M_433500(p, 0);
-        if (p == COMMZ->M_42D470())
+        if (p == COMMZ->GetMe_42D470())
             rec.me_828 = p - 1;
         rec.players_48[p - 1].i2c = COMMZ->Get_4334F0(p);
         rec.players_48[p - 1].b27 = 0xff;
@@ -2106,7 +2106,7 @@ void C_TribeWorld::SendZoneScore_5CD6B0()
         rec.players_48[p - 1].ba4 = PZ(idx)->score_84->Best_5D1F20(0xd);
         rec.players_48[p - 1].ua6 = (unsigned char)PZ(idx)->score_84->Best_5D1F20(5);
     }
-    COMMZ->M_42FC30(&rec, sizeof(rec));
+    COMMZ->SendZoneMessage_42FC30(&rec, sizeof(rec));
 }
 #pragma function(memset)
 #undef PZ
@@ -2428,7 +2428,7 @@ void C_TribeWorld::Load_5CEFB0(int fd, int a2, int ver)
                 char* data = (char*)malloc_5F8F80(size);
                 if (data) {
                     sub_4BE980(fd, data, size);
-                    if (g_6645c4->field_1D8 != 7) {
+                    if (g_6645c4->gameMode_1D8 != 7) {
                         sprintf_5FCE14(path, "data\\load\\%s.per", name);
                         void* f = fopen_5FCE01(path, "wb");
                         if (f) {
@@ -2735,15 +2735,15 @@ public:
 MATCH_FUNC(0x5E3100)
 void Tc5E3100::Other_5E3100(int v)
 {
-    if (field_34 != 0)
-        ((T47C1F0*)field_34)->Other_47C1F0(v);
+    if (map_34 != 0)
+        ((T47C1F0*)map_34)->Other_47C1F0(v);
 }
 
 MATCH_FUNC(0x5E3120)
 void Tc5E3120::Other_5E3120(int v)
 {
-    if (field_34 != 0)
-        ((T47C200*)field_34)->Other_47C200(v);
+    if (map_34 != 0)
+        ((T47C200*)map_34)->Other_47C200(v);
 }
 MATCH_FUNC(0x5E7CB0)
 void C_vt62D238::M_5E7CB0(int a1)
@@ -2766,5 +2766,5 @@ void C_vt62C9CC::M_5E4380(int arg)
 MATCH_FUNC(0x5E3BE0)
 void C_vt62C9CC::M_5E3BE0(int a, int b, int c, int d)
 {
-    field_34->Vt_2(a, b, c, d);
+    map_34->Vt_2(a, b, c, d);
 }

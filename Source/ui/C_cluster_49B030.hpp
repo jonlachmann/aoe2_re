@@ -85,9 +85,9 @@ public:
     void Mark_49BD80(int x, int y);
     char MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask);
     int Mask_49C070(float* w);
-    void Set_49C1B0(void* cb, void* ctx);      // 0x49C1B0 cb/ctx setters
+    void SetCallback_49C1B0(TObCallback cb, int ctx);      // 0x49C1B0 cb/ctx setters
     void SetHits_49C2C0(TObHit* hits, int* count, int max); // 0x49C2C0 hit slots
-    void Set_49C2F0(unsigned char a, float b); // 0x49C2F0 margin setters
+    void SetMargin_49C2F0(unsigned char a, float b); // 0x49C2F0 margin setters
     int CellOf4(int x0, int y0, int x1, int y1)
     {
         int lv = levelOf_98[(x0 ^ x1) >> 3];
@@ -121,10 +121,10 @@ public:
     char Collect_49D460(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
     char AddHit_49D770(TObNode* it, TObPoint* p);
     char Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it);
-    char M_49DB10(TObNode* it);
-    char M_49DEC0(TObNode* it);
-    char M_49E290(TObNode* it);
-    char M_49E5A0(TObNode* it);
+    char HitSegment_49DB10(TObNode* it);
+    char HitSegmentAny_49DEC0(TObNode* it);
+    char HitBox_49E290(TObNode* it);
+    char HitBoxAny_49E5A0(TObNode* it);
     char CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids);
     char DrawShape_49EAE0(TObNode* s, int key, int color, int id);   // debug outline
     void AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list);

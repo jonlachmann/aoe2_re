@@ -37,13 +37,13 @@ struct T463320Slot {
 class T463320 {
 public:
     char name_00[0x100];        // +0x000
-    int field_100;              // +0x100
+    int selected_100;              // +0x100
     int field_104;              // +0x104
     int count_108;              // +0x108
     T462C10** items_10c;        // +0x10c
-    int field_110;              // +0x110 campaign file count
-    int field_114;              // +0x114 campaign file table (C_cluster_422460**)
-    int field_118;              // +0x118 profile id
+    int campaign_count_110;              // +0x110 campaign file count
+    int campaigns_114;              // +0x114 campaign file table (C_cluster_422460**)
+    int profile_id_118;              // +0x118 profile id
     int field_11c;              // +0x11c
     int field_120;              // +0x120
     int field_124;              // +0x124
@@ -61,18 +61,18 @@ public:
     T463320* Init_463AC0(char* name, int a2, int a3, int a4);
     void Free_463D60();
     void Save_463DF0(int fd);
-    void M_464240(int a1, int a2);
+    void SetCampaigns_464240(int a1, int a2);
     int Get_464290();             // +0x118
-    void M_4642A0(char* src);     // copy name_00
-    char M_4642D0(int idx);
-    int M_464420();
+    void SetName_4642A0(char* src);     // copy name_00
+    char SelectCampaign_4642D0(int idx);
+    int CampaignIndex_464420();
     void SetInt_464480(int v);    // +0x104
-    int M_464490();
-    char M_4644C0(int a1, int a2);
-    int M_464500(int a1, int a2);
-    void M_464530();
-    char M_464550(int a1);
-    int M_464580();
+    int GetScenario_464490();
+    char SelectScenario_4644C0(int a1, int a2);
+    int ScenarioNames_464500(int a1, int a2);
+    void CompleteScenario_464530();
+    char IsScenarioDone_464550(int a1);
+    int OpenScenario_464580();
     void Other_4645A0();          // read back the game setup (guest-only)
     void Other_464610();          // apply the game setup (guest-only)
     void Other_4646D0();

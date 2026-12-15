@@ -27,8 +27,8 @@ MATCH_FUNC(0x51FA70)
 C_cluster_51FB60* C_cluster_51FB60::InitText_51FA70(void* f, short id)
 {
 #ifndef MATCHED_NATIVE
-    field_0c = id;
-    id_00 = 0;
+    id_0c = id;
+    playDelay_00 = 0;
     ((TScan1_51FA70)sub_5FE1FC)(f, (char*)0x652e58, &count_02);
     if (count_02 > 0) {
         items_04 = (TSoundItem51F*)sub_5F8FF0(count_02, 0x28);
@@ -52,8 +52,8 @@ MATCH_FUNC(0x51FB60)
 C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)
 {
 #ifndef MATCHED_NATIVE
-    sub_4BE980(fd, (char*)&field_0c, 2);
-    sub_4BE980(fd, (char*)&id_00, 2);
+    sub_4BE980(fd, (char*)&id_0c, 2);
+    sub_4BE980(fd, (char*)&playDelay_00, 2);
     sub_4BE980(fd, (char*)&count_02, 2);
     sub_4BE980(fd, (char*)&cache_08, 4);
     if (count_02 > 0) {
@@ -79,7 +79,7 @@ extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x51FCB0)
 void C_cluster_51FB60::Free_51FCB0()
 {
-    id_00 = 0;
+    playDelay_00 = 0;
     if (items_04) {
         for (int i = 0; i < count_02; i++) {
             items_04[i].name_00[0] = 0;
@@ -102,8 +102,8 @@ extern void __cdecl sub_4BEBD0(int fd, void* data, int size);
 MATCH_FUNC(0x51FD20)
 void C_cluster_51FB60::Save_51FD20(int fd)
 {
-    sub_4BEBD0(fd, &field_0c, 2);
-    sub_4BEBD0(fd, &id_00, 2);
+    sub_4BEBD0(fd, &id_0c, 2);
+    sub_4BEBD0(fd, &playDelay_00, 2);
     sub_4BEBD0(fd, &count_02, 2);
     sub_4BEBD0(fd, &cache_08, 4);
     if (count_02 > 0) {
@@ -173,7 +173,7 @@ void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, sho
     short n = count_02;
     if (n <= 0)
         return;
-    int r = g_6645c4->field_41c->random_seed_90 * 100 / 0x7fff;
+    int r = g_6645c4->world_41C->random_seed_90 * 100 / 0x7fff;
     for (int i = n - 1; i >= 0; i--) {
         TSoundItem51F* it = &items_04[i];
         if ((it->civ_16 == -1 || it->civ_16 == civ) && (it->player_18 == -1 || it->player_18 == player)) {
@@ -208,7 +208,7 @@ TSoundItem51F* C_cluster_51FB60::Pick_520030()
     short n = count_02;
     if (n <= 0)
         return 0;
-    int r = g_6645c4->field_41c->random_seed_90 * 100 / 0x7fff;
+    int r = g_6645c4->world_41C->random_seed_90 * 100 / 0x7fff;
     for (int i = 0; i < n; i++) {
         r -= items_04[i].prob_14;
         if (r <= 0) {

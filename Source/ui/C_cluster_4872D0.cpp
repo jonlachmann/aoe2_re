@@ -54,7 +54,7 @@ void C_cluster_4872D0::Clear_487300()
 
 // 0x487370 — the quadtree for a unit's terrain-cost table (0 if none).
 MATCH_FUNC(0x487370)
-C_cluster_483790* C_cluster_4872D0::Get_487370(S4873F0Unit* u)
+C_cluster_483790* C_cluster_4872D0::GetQuadtree_487370(S4873F0Unit* u)
 {
     if (!u)
         return 0;

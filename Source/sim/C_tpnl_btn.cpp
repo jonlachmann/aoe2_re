@@ -162,18 +162,18 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int
 // 0x5A5D90 — set the button text from a string-table id: null or -1 uses the
 // 0x662BE0 global, otherwise the +0x2F97C-style lookup 0x4A2180(id).
 MATCH_FUNC(0x5A5D90)
-void C_tpnl_btn::M_5A5D90(int id)
+void C_tpnl_btn::SetTextId_5A5D90(int id)
 {
     if (id != 0 && id != -1)
-        M_5A5DD0(sub_4A2180(id));
+        SetText_5A5DD0(sub_4A2180(id));
     else
-        M_5A5DD0((char*)0x662be0);
+        SetText_5A5DD0((char*)0x662be0);
 }
 
 // 0x5A5DD0 — set the +0x2F4 text buffer: null clears its first byte; else
 // copy 0x100 bytes through strncpy and force the last byte (+0x3F3) to zero.
 MATCH_FUNC(0x5A5DD0)
-void C_tpnl_btn::M_5A5DD0(char* text)
+void C_tpnl_btn::SetText_5A5DD0(char* text)
 {
     if (!text)
     {
@@ -187,7 +187,7 @@ void C_tpnl_btn::M_5A5DD0(char* text)
 // 0x5A5E10 — set the +0x3FC name buffer: null clears its first byte; else
 // copy 0x200 bytes through strncpy and force the last byte (+0x5FB) to zero.
 MATCH_FUNC(0x5A5E10)
-void C_tpnl_btn::M_5A5E10(char* name)
+void C_tpnl_btn::SetName_5A5E10(char* name)
 {
     if (!name)
     {
@@ -202,16 +202,16 @@ void C_tpnl_btn::M_5A5E10(char* name)
 // the +0xCC test, then (unless +0x19C) the background-shape pixel test, which
 // arms the +0x5FE animation on a hit.
 MATCH_FUNC(0x5A5E50)
-int C_tpnl_btn::M_5A5E50(int x, int y)
+int C_tpnl_btn::MouseHit_5A5E50(int x, int y)
 {
     if (field_2e4 == 100)
-        return ((C_pnl_btn*)this)->M_4B0BA0(x, y);
+        return ((C_pnl_btn*)this)->HitTest_4B0BA0(x, y);
     if (!HitTest_CC(x, y))
         return 0;
-    if (field_19c == 0 && field_2e8 != 0 && field_2f0 != -1)
+    if (field_19c == 0 && bg_shape_2e8 != 0 && running_total_2f0 != -1)
     {
-        if (field_2e8->HitTest_51EC30(x - field_c, y - field_10, field_2f0, 0, 0, 1))
-            field_5fe = 1;
+        if (bg_shape_2e8->HitTest_51EC30(x - x_0c, y - y_10, running_total_2f0, 0, 0, 1))
+            reset_5fe = 1;
         else
             return 0;
     }
@@ -222,24 +222,24 @@ int C_tpnl_btn::M_5A5E50(int x, int y)
 // frame to base+1 (unless the +0x1068 sub-panel of the parent claims it);
 // otherwise restore the base frame.
 MATCH_FUNC(0x5A5EF0)
-int C_tpnl_btn::M_5A5EF0(int x, int y)
+int C_tpnl_btn::HoverHit_5A5EF0(int x, int y)
 {
-    if (M_4A1D10(x, y))
+    if (Contains_4A1D10(x, y))
     {
-        if (field_2e8 == 0 || field_2f0 == -1 || !M_4A1D10(x, y)
-            || field_2e8->HitTest_51EC30(x - field_c, y - field_10, field_2f0, 0, 0, 1))
+        if (bg_shape_2e8 == 0 || running_total_2f0 == -1 || !Contains_4A1D10(x, y)
+            || bg_shape_2e8->HitTest_51EC30(x - x_0c, y - y_10, running_total_2f0, 0, 0, 1))
         {
-            if (field_2d4 && field_40->field_1068 && field_40->field_1068->HitTest_CC(x, y))
+            if (field_2d4 && parent_40->field_1068 && parent_40->field_1068->HitTest_CC(x, y))
                 return 0;
-            if (field_5fc && !field_5fe)
-                SetFrame_5A6870(field_600 + 1);
+            if (enabled_5fc && !reset_5fe)
+                SetFrame_5A6870(base_frame_600 + 1);
             if (field_61c)
                 SetFrame_5A6870(field_620 + 1);
             return 1;
         }
     }
-    if (field_5fc && !field_5fe)
-        SetFrame_5A6870(field_600);
+    if (enabled_5fc && !reset_5fe)
+        SetFrame_5A6870(base_frame_600);
     if (field_61c)
     {
         if (field_618)
@@ -247,7 +247,7 @@ int C_tpnl_btn::M_5A5EF0(int x, int y)
             SetFrame_5A6870(field_620);
             return 0;
         }
-        SetFrame_5A6870(field_600);
+        SetFrame_5A6870(base_frame_600);
     }
     return 0;
 }
@@ -274,107 +274,107 @@ void C_tpnl_btn::draw_5A6030()
         ((C_pnl_btn*)this)->draw_4AFAC0();
         return;
     }
-    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+    if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
     {
-        field_38 = 0;
+        need_redraw_38 = 0;
         return;
     }
-    if (field_14c != 7 && field_40 != 0)
-        field_40->slot_13(&field_24);
+    if (drawMode_14c != 7 && parent_40 != 0)
+        parent_40->slot_13(&rect_left_24);
     slot_010(0);
-    if (field_2e8 != 0 && field_2f0 != -1 && field_20->Lock_45FD90((int)"tpnl_btn::draw", 1))
+    if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90((int)"tpnl_btn::draw", 1))
     {
-        if (field_40 == (C_tpnl_btn_parent*)g_6645c4->field_149c)
+        if (parent_40 == (C_tpnl_btn_parent*)g_6645c4->field_149c)
         {
-            field_2e8->Draw_51EFF0(field_20, field_c - 14, field_10 - 14, field_2f0 + (field_204 != 0), 0);
-            field_20->SetClipBounds_460740(field_c, field_10, field_c + 0x25, field_10 + 0x25);
-            field_2e8->Draw_51EFF0(field_20, field_c, field_10, field_2f0 + (field_204 != 0), 0);
-            field_20->SetClipRect_460660(&field_24);
-            field_20->Unlock_45FE10((int)"tpnl_btn::draw");
+            bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c - 14, y_10 - 14, running_total_2f0 + (isDown_204 != 0), 0);
+            render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + 0x25, y_10 + 0x25);
+            bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
+            render_area_20->SetClipRect_460660(&rect_left_24);
+            render_area_20->Unlock_45FE10((int)"tpnl_btn::draw");
         }
         else
         {
-            field_2e8->Draw_51EFF0(field_20, field_c, field_10, field_2f0 + (field_204 != 0), 0);
-            field_20->Unlock_45FE10((int)"tpnl_btn::draw");
+            bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
+            render_area_20->Unlock_45FE10((int)"tpnl_btn::draw");
         }
     }
     else
     {
-        field_40->slot_13(&field_24);
+        parent_40->slot_13(&rect_left_24);
     }
     int idx = 0;
-    if (field_202 > 0 && field_17c[field_202] >= 0)
-        idx = field_202;
-    if (field_158 != 0 && field_17c[idx] >= 0)
+    if (curState_202 > 0 && shapeFrames_17c[curState_202] >= 0)
+        idx = curState_202;
+    if (shapes_158 != 0 && shapeFrames_17c[idx] >= 0)
     {
-        if (field_20->Lock_45FD90((int)"tpnl_btn::draw3", 1))
+        if (render_area_20->Lock_45FD90((int)"tpnl_btn::draw3", 1))
         {
-            short frame = field_17c[idx];
+            short frame = shapeFrames_17c[idx];
             int x;
             int y;
-            if (field_204 == 0)
+            if (isDown_204 == 0)
             {
-                x = field_c + 2;
-                y = field_10 + 2;
-                field_20->SetClipBounds_460740(field_24 + 2, field_28 + 2, field_2c - 2, field_30 - 2);
+                x = x_0c + 2;
+                y = y_10 + 2;
+                render_area_20->SetClipBounds_460740(rect_left_24 + 2, rect_top_28 + 2, rect_right_2c - 2, rect_bottom_30 - 2);
             }
             else
             {
-                x = field_c + 3;
-                y = field_10 + 3;
-                field_20->SetClipBounds_460740(field_24 + 3, field_28 + 3, field_2c - 2, field_30 - 3);
+                x = x_0c + 3;
+                y = y_10 + 3;
+                render_area_20->SetClipBounds_460740(rect_left_24 + 3, rect_top_28 + 3, rect_right_2c - 2, rect_bottom_30 - 3);
             }
-            if (field_2c8 != 0 || field_3f8 != 0)
+            if (disabled_2c8 != 0 || field_3f8 != 0)
             {
                 g_74079c = 1;
                 sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             }
-            if (((S5A6030Player*)g_6645c4->M_41F840())->field_158 != 0)
+            if (((S5A6030Player*)g_6645c4->CurrentPlayer_41F840())->field_158 != 0)
             {
-                sub_619860(((S5A6030Player*)g_6645c4->M_41F840())->field_158->field_c);
-                field_158->Draw_51EFF0(field_20, x, y, frame, field_2ec);
+                sub_619860(((S5A6030Player*)g_6645c4->CurrentPlayer_41F840())->field_158->field_c);
+                shapes_158->Draw_51EFF0(render_area_20, x, y, frame, player_color_2ec);
             }
             else
             {
-                field_158->Draw_51EFF0(field_20, x, y, frame, 0);
+                shapes_158->Draw_51EFF0(render_area_20, x, y, frame, 0);
             }
-            if (field_2c8 != 0 || field_3f8 != 0)
+            if (disabled_2c8 != 0 || field_3f8 != 0)
                 g_74079c = 0;
-            field_20->Unlock_45FE10((int)"tpnl_btn::draw3");
+            render_area_20->Unlock_45FE10((int)"tpnl_btn::draw3");
         }
     }
-    else if (field_1a4[0] != 0 && *field_1a4[0] != 0 && field_20->GetDC_45FE50((int)"tpnl_btn::draw"))
+    else if (text1_1a4[0] != 0 && *text1_1a4[0] != 0 && render_area_20->GetDC_45FE50((int)"tpnl_btn::draw"))
     {
-        SelectObject_61C06C(field_20->field_38, field_8c);
-        SetBkMode_61C074(field_20->field_38, 1);
-        SetTextColor_61C07C(field_20->field_38, 0xffffff);
-        if (field_1c8[0] != 0 && *field_1c8[0] != 0)
+        SelectObject_61C06C(render_area_20->DC_38, field_8c);
+        SetBkMode_61C074(render_area_20->DC_38, 1);
+        SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
+        if (text2_1c8[0] != 0 && *text2_1c8[0] != 0)
         {
-            TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 3, field_1a4[0], strlen(field_1a4[0]));
-            TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 0x13, field_1c8[0], strlen(field_1c8[0]));
+            TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 3, text1_1a4[0], strlen(text1_1a4[0]));
+            TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 0x13, text2_1c8[0], strlen(text2_1c8[0]));
         }
         else
         {
-            TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 0xc, field_1a4[0], strlen(field_1a4[0]));
+            TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 0xc, text1_1a4[0], strlen(text1_1a4[0]));
         }
-        SelectObject_61C06C(field_20->field_38, 0);
-        field_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw");
+        SelectObject_61C06C(render_area_20->DC_38, 0);
+        render_area_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw");
     }
-    if (field_2d8 != 0 && (field_2dc > 0 || field_2d8 != 2) && field_20->GetDC_45FE50((int)"tpnl_btn::draw2"))
+    if (count_mode_2d8 != 0 && (count_2dc > 0 || count_mode_2d8 != 2) && render_area_20->GetDC_45FE50((int)"tpnl_btn::draw2"))
     {
         char buf[12];
-        SelectObject_61C06C(field_20->field_38, field_8c);
-        SetBkMode_61C074(field_20->field_38, 1);
-        sub_5FCE14(buf, "%d", field_2dc);
-        SetTextColor_61C07C(field_20->field_38, 0);
-        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 2, field_10 + (field_204 != 0) + 1, buf, strlen(buf));
-        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 2, field_10 + (field_204 != 0) + 3, buf, strlen(buf));
-        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 1, buf, strlen(buf));
-        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 4, field_10 + (field_204 != 0) + 3, buf, strlen(buf));
-        SetTextColor_61C07C(field_20->field_38, 0xffffff);
-        TextOutA_61C078(field_20->field_38, field_c + (field_204 != 0) + 3, field_10 + (field_204 != 0) + 2, buf, strlen(buf));
-        SelectObject_61C06C(field_20->field_38, 0);
-        field_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw2");
+        SelectObject_61C06C(render_area_20->DC_38, field_8c);
+        SetBkMode_61C074(render_area_20->DC_38, 1);
+        sub_5FCE14(buf, "%d", count_2dc);
+        SetTextColor_61C07C(render_area_20->DC_38, 0);
+        TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 2, y_10 + (isDown_204 != 0) + 1, buf, strlen(buf));
+        TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 2, y_10 + (isDown_204 != 0) + 3, buf, strlen(buf));
+        TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 1, buf, strlen(buf));
+        TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 3, buf, strlen(buf));
+        SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
+        TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 3, y_10 + (isDown_204 != 0) + 2, buf, strlen(buf));
+        SelectObject_61C06C(render_area_20->DC_38, 0);
+        render_area_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw2");
     }
     slot_011();
 }
@@ -382,28 +382,28 @@ void C_tpnl_btn::draw_5A6030()
 
 // 0x5A6700 — set the count mode; redraw (slot +0x20) on a change.
 MATCH_FUNC(0x5A6700)
-void C_tpnl_btn::M_5A6700(int v)
+void C_tpnl_btn::SetCountMode_5A6700(int v)
 {
-    if (field_2d8 != v) {
-        field_2d8 = v;
-        slot_008(1);
+    if (count_mode_2d8 != v) {
+        count_mode_2d8 = v;
+        SetRedraw_20(1);
     }
 }
 
 // 0x5A6720 — set the shown count / total; redraw when the count changes in a
 // counting mode, or the total in mode 3.
 MATCH_FUNC(0x5A6720)
-void C_tpnl_btn::M_5A6720(int count, int total)
+void C_tpnl_btn::SetCount_5A6720(int count, int total)
 {
-    if (field_2dc != count) {
-        field_2dc = count;
-        if (field_2d8)
-            slot_008(1);
+    if (count_2dc != count) {
+        count_2dc = count;
+        if (count_mode_2d8)
+            SetRedraw_20(1);
     }
-    if (field_2e0 != total) {
-        field_2e0 = total;
-        if (field_2d8 == 3)
-            slot_008(1);
+    if (total_2e0 != total) {
+        total_2e0 = total;
+        if (count_mode_2d8 == 3)
+            SetRedraw_20(1);
     }
 }
 
@@ -433,24 +433,24 @@ MATCH_FUNC(0x5A67B0)
 void C_tpnl_btn::M_5A67B0(int v)
 {
     if (v < 0)
-        v = field_600;
+        v = base_frame_600;
     field_620 = v;
 }
 
 // 0x5A67D0 — switch the background frame between the +0x600 base and the
 // +0x620 dragged frame, tracking the choice in +0x618.
 MATCH_FUNC(0x5A67D0)
-void C_tpnl_btn::M_5A67D0(int a1)
+void C_tpnl_btn::SetDragFrame_5A67D0(int a1)
 {
     if (a1)
     {
         field_618 = 1;
-        field_2f0 = field_620;
+        running_total_2f0 = field_620;
     }
     else
     {
         field_618 = 0;
-        field_2f0 = field_600;
+        running_total_2f0 = base_frame_600;
     }
 }
 
@@ -459,36 +459,36 @@ void C_tpnl_btn::M_5A67D0(int a1)
 // into +0x2F0 (resetting everything once it reaches 20), notify the button
 // through slot +0x20 with 2, then store the new timestamp in +0x610.
 MATCH_FUNC(0x5A6680)
-int C_tpnl_btn::M_5A6680()
+int C_tpnl_btn::Tick_5A6680()
 {
-    if (field_5fc == 0)
+    if (enabled_5fc == 0)
         return 0;
-    if (field_5fe == 0)
+    if (reset_5fe == 0)
         return 0;
     int (__stdcall *now)() = g_61C3C8;
-    if ((unsigned int)(now() - field_610) <= field_60c)
+    if ((unsigned int)(now() - last_time_610) <= elapsed_threshold_60c)
         return 0;
-    field_2f0 = field_600 + field_608;
-    field_608++;
-    if (field_608 >= 0x14)
+    running_total_2f0 = base_frame_600 + tick_count_608;
+    tick_count_608++;
+    if (tick_count_608 >= 0x14)
     {
-        field_608 = 0;
-        field_5fe = 0;
-        field_2f0 = field_600;
+        tick_count_608 = 0;
+        reset_5fe = 0;
+        running_total_2f0 = base_frame_600;
     }
-    slot_008(2);
-    field_610 = now();
+    SetRedraw_20(2);
+    last_time_610 = now();
     return 0;
 }
 
 // 0x5A6810 — toggle focus (4A1E20 stores +0x78 and notifies +0x3C), then
 // re-frame from the stored +0x78 value.
 MATCH_FUNC(0x5A6810)
-void C_tpnl_btn::M_5A6810(int a1)
+void C_tpnl_btn::ToggleFocus_5A6810(int a1)
 {
 #ifndef MATCHED_NATIVE
-    ((C_TribePopUpHelp*)this)->M_4A1E20(a1);
-    M_5A67D0(field_78);
+    ((C_TribePopUpHelp*)this)->SetFocus_4A1E20(a1);
+    SetDragFrame_5A67D0(have_focus_78);
 #endif
 }
 
@@ -498,12 +498,12 @@ void C_tpnl_btn::M_5A6810(int a1)
 MATCH_FUNC(0x5A6830)
 void C_tpnl_btn::M_5A6830(int a1)
 {
-    if (field_600 != a1 || field_2f0 != a1)
+    if (base_frame_600 != a1 || running_total_2f0 != a1)
     {
-        field_600 = a1;
-        field_2f0 = a1;
-        field_38 = 0;
-        this->slot_008(1);
+        base_frame_600 = a1;
+        running_total_2f0 = a1;
+        need_redraw_38 = 0;
+        this->SetRedraw_20(1);
     }
 }
 
@@ -512,10 +512,10 @@ void C_tpnl_btn::M_5A6830(int a1)
 MATCH_FUNC(0x5A6870)
 void C_tpnl_btn::SetFrame_5A6870(int frame)
 {
-    if (field_2f0 != frame)
+    if (running_total_2f0 != frame)
     {
-        field_2f0 = frame;
-        field_38 = 0;
-        slot_008(1);
+        running_total_2f0 = frame;
+        need_redraw_38 = 0;
+        SetRedraw_20(1);
     }
 }

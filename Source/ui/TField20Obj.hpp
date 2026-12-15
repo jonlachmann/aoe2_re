@@ -10,14 +10,14 @@ public:
     int field_00;                 // +0x00
     void* hwnd_4;                 // +0x04 owner HWND (pnl_edit)
     char pad_08[0x18 - 0x08];
-    int field_18;                 // +0x18 width
-    int field_1c;                 // +0x1C height
+    int width_18;                 // +0x18 width
+    int height_1c;                 // +0x1C height
     char pad_20[0x28 - 0x20];
     int clip_28;                  // +0x28..+0x34 clip rect
     int clip_2c;
     int clip_30;
     int clip_34;
-    void* field_38;               // +0x38 cached DC
+    void* dc_38;               // +0x38 cached DC
     void Hook_460660(int a1);     // SetClipRect_460660
     int Lock_45FD90(const char* who, int flags);
     int Lock_45FD90(int who, int flags);

@@ -71,7 +71,7 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     field_a14 = mode == 2;
     if (!name && !kind)
         name = g_6645c4->Get_5B42E0();
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -83,7 +83,7 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     if (!M_4A4570(this, &field_7e4, (field_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
     if (!M_4A4CE0(this, &field_7e8, name,
-                  0xf6 - strlen(g_6645c4->text_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->text_210),
+                  0xf6 - strlen(g_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->installDir_210),
                   5, 0x68, 0x46, 0x258, 0x17, 0xb, 1, field_a08 != 0, 1))
         return;
     field_7e8->SetE8_4A21B0(0x7670, -1);
@@ -105,18 +105,18 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     ((T504EB0Ctl*)field_7f4)->SetE8_4A21B0(0x7531, -1);
     ((T504EB0Ctl*)field_7f8)->SetE8_4A21B0(0x7532, -1);
     C_pnl_btn* b = field_7f8;
-    b->field_2a8 = 0x1b;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
     b = field_7fc;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
-    b->field_2a8 = 0x2e;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
+    b->hotkey_2a8 = 0x2e;
     Fill_5053C0();
-    if (*(char*)list_7ec->M_4BCE80() == 0)
-        field_7fc->M_4AF980(1);
+    if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0)
+        field_7fc->SetDisabled_4AF980(1);
     SetCurrChild_4A1DD0(field_7e8);
     tab[0] = field_7e8;
     tab[1] = list_7ec;
@@ -169,7 +169,7 @@ public:
 MATCH_FUNC(0x5052C0)
 C_vt62615C_5052C0::~C_vt62615C_5052C0()
 {
-    g_66EA48.M_49F960("Cancel Dialog");
+    g_66EA48.DestroyPanel_49F960("Cancel Dialog");
     Destroy_4A2120(&f_7e4);
     Destroy_4A2120(&f_7e8);
     Destroy_4A2120(&f_7ec);
@@ -202,9 +202,9 @@ void C_vt62615C::Fill_5053C0()
     long h;
     char buf[260];
     T5053C0Find fd;
-    list_7ec->M_4BD5E0();
-    list_7ec->field_174 = 1;
-    if (!field_a08) {
+    list_7ec->Clear_4BD5E0();
+    list_7ec->bulkAdd_174 = 1;
+    if (!is_scenario_a08) {
         ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", (char*)g_6645c4->field_24 + 0xb3a);
         h = sub_5FEB15(buf, &fd);
     } else {
@@ -218,7 +218,7 @@ void C_vt62615C::Fill_5053C0()
             int len = strlen(fd.name) - 4;
             sub_5FCB40(buf, fd.name, len);
             buf[len] = 0;
-            list_7ec->Other_4BCF90((int)buf, 0, 0);
+            list_7ec->AddLine_4BCF90((int)buf, 0, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
 }
@@ -239,7 +239,7 @@ extern int __cdecl sub_5FCD00(void* f);                                 // fclos
 typedef int (__cdecl *Sprintf2_5054C0)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl *Sprintf1_5054C0)(char* dst, const char* fmt, char* a);
 #define WHO5054C0 ((T5054C0Who*)who)
-#define EDIT5054C0 ((T5054C0Edit*)field_7e8)
+#define EDIT5054C0 ((T5054C0Edit*)name_edit_7e8)
 // WIP (~250 diff lines, layout): the original keeps two full copies of the
 // save-kind dispatch (save button and "YesNoDialog" yes) and a separate
 // "OKDialog" epilogue; ours cross-jumps them into each other. It also loads
@@ -255,80 +255,80 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
     {
         if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "Cancel Dialog"))
         {
-            g_66EA48.M_49F960("Cancel Dialog");
+            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
             if (!code)
             {
-                if (!field_a08)
+                if (!is_scenario_a08)
                 {
                     char* dir = (char*)g_6645c4->field_24 + 0xb3a;
-                    ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.gam", dir, (char*)list_7ec->M_4BCE80());
+                    ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 else
                 {
                     char* dir = (char*)g_6645c4->field_24 + 0xd44;
-                    ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.scn", dir, (char*)list_7ec->M_4BCE80());
+                    ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 sub_5FCC68(buf);
-                list_7ec->M_4BD310(list_7ec->M_4BD3E0());
-                EDIT5054C0->Set_4B3160((char*)list_7ec->M_4BCE80());
-                if (*(char*)list_7ec->M_4BCE80() == 0)
-                    ((C_pnl_btn*)field_7fc)->M_4AF980(1);
+                list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
+                EDIT5054C0->Set_4B3160((char*)list_7ec->GetCurLineValueThunk_4BCE80());
+                if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0)
+                    ((C_pnl_btn*)delete_btn_7fc)->SetDisabled_4AF980(1);
             }
             return 1;
         }
-        if (who == field_7fc && code == 1 && *(char*)list_7ec->M_4BCE80())
+        if (who == delete_btn_7fc && code == 1 && *(char*)list_7ec->GetCurLineValueThunk_4BCE80())
         {
             Hook_4A2140(0x24ca, buf, 0x100);
-            ((Sprintf1_5054C0)sub_5FCE14)(msg, buf, (char*)list_7ec->M_4BCE80());
-            M_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
+            ((Sprintf1_5054C0)sub_5FCE14)(msg, buf, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
+            YesNoBox_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
         }
         if (who == list_7ec && code == 1)
         {
-            EDIT5054C0->Set_4B3160((char*)list_7ec->M_4BCE80());
+            EDIT5054C0->Set_4B3160((char*)list_7ec->GetCurLineValueThunk_4BCE80());
             return code;
         }
-        if ((who == field_7f4 && code == 1) || (who == field_7e8 && code == 0) ||
+        if ((who == ok_btn_7f4 && code == 1) || (who == name_edit_7e8 && code == 0) ||
             (who == list_7ec && code == 3))
         {
             char* nm = name_800 + 0x104;
             EDIT5054C0->Get_4B4400(nm, 0x104);
             if (strlen(nm) == 0)
             {
-                if (!field_a08)
+                if (!is_scenario_a08)
                 {
-                    M_4A5CE0(0x24c6, 0, 0x1c2, 0x64, 1);
+                    MessageBoxId_4A5CE0(0x24c6, 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
-                M_4A5CE0(0x24c7, 0, 0x1c2, 0x64, 1);
+                MessageBoxId_4A5CE0(0x24c7, 0, 0x1c2, 0x64, 1);
                 return 1;
             }
-            if (!field_a08)
+            if (!is_scenario_a08)
                 ((Sprintf1_5054C0)sub_5FCE14)(name_800, "%s.gam", nm);
             else
                 ((Sprintf1_5054C0)sub_5FCE14)(name_800, "%s.scn", nm);
             int base = g_6645c4->field_24;
             ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s",
-                !field_a08 ? (char*)base + 0xb3a : (char*)base + 0xd44, name_800);
+                !is_scenario_a08 ? (char*)base + 0xb3a : (char*)base + 0xd44, name_800);
             void* f = sub_5FCE01(buf, "rb");
             if (!f)
             {
-                if (!field_a08)
+                if (!is_scenario_a08)
                 {
                     if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
                     {
-                        M_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
+                        MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
                         return 1;
                     }
                 }
-                else if (field_a08 == 1)
+                else if (is_scenario_a08 == 1)
                 {
                     if (!g_6645c4->Save_5B59C0(name_800))
                     {
-                        M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+                        MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
                         return 1;
                     }
                 }
-                else if (field_a08 == 2)
+                else if (is_scenario_a08 == 2)
                 {
                     SaveScenario_505AE0();
                     return 1;
@@ -337,53 +337,53 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
             else
             {
                 sub_5FCD00(f);
-                M_4A5E50(0x24c8, 0, 0x1c2, 0x64);
+                YesNoBoxId_4A5E50(0x24c8, 0, 0x1c2, 0x64);
             }
             return 1;
         }
-        if ((who == field_7f8 && code == 1) || (who == field_7e8 && code == 1))
+        if ((who == cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
         {
             if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
                 g_6645c4->Hook_41F730(0, 0);
-            if (field_a08 == 2)
-                g_66EA48.M_49F770("Scenario Editor Screen", 0);
+            if (is_scenario_a08 == 2)
+                g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
             else
-                g_66EA48.M_49F770("Game Screen", 0);
-            g_66EA48.M_49F960("Save Game Screen");
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Save Game Screen");
             return 1;
         }
         if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "OKDialog"))
         {
-            g_66EA48.M_49F960("OKDialog");
-            SetCurrChild_4A1DD0(field_7e8);
+            g_66EA48.DestroyPanel_49F960("OKDialog");
+            SetCurrChild_4A1DD0(name_edit_7e8);
             return 1;
         }
         if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "YesNoDialog"))
         {
             if (code)
             {
-                g_66EA48.M_49F960("YesNoDialog");
-                SetCurrChild_4A1DD0(field_7e8);
+                g_66EA48.DestroyPanel_49F960("YesNoDialog");
+                SetCurrChild_4A1DD0(name_edit_7e8);
                 return 1;
             }
-            g_66EA48.M_49F960("YesNoDialog");
-            if (!field_a08)
+            g_66EA48.DestroyPanel_49F960("YesNoDialog");
+            if (!is_scenario_a08)
             {
                 if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
                 {
-                    M_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
+                    MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
             }
-            else if (field_a08 == 1)
+            else if (is_scenario_a08 == 1)
             {
                 if (!g_6645c4->Save_5B59C0(name_800))
                 {
-                    M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+                    MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
             }
-            else if (field_a08 == 2)
+            else if (is_scenario_a08 == 2)
             {
                 SaveScenario_505AE0();
                 return 1;
@@ -414,31 +414,31 @@ MATCH_FUNC(0x505AE0)
 void C_vt62615C::SaveScenario_505AE0()
 {
     g_6645c4->M_5B44D0(0x450, 0, -1, 0);
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     ((S4CGetBulk*)w->obj_6c)->M_4CE380(name_800);
-    if (!g_6645c4->field_41c->Save_0fc(name_800)) {
-        M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+    if (!g_6645c4->world_41C->Save_0fc(name_800)) {
+        MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return;
     }
-    char* ed = (char*)g_66EA48.M_49F630("Scenario Editor Screen");
+    char* ed = (char*)g_66EA48.FindPanel_49F630("Scenario Editor Screen");
     if (ed)
         ed[0x900] = 0;
     int mode = field_a0c;
     if (mode == 1) {
-        if (!g_6645c4->M_5B50D0(1)) {
+        if (!g_6645c4->OpenEditor_5B50D0(1)) {
             g_6645c4->M_41F5F0();
             return;
         }
-        g_66EA48.M_49F960("Scenario Editor Screen");
+        g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
     } else if (mode == 2) {
         new T505AE0Scr;
-        g_66EA48.M_49F770("Scenario Editor Open", 0);
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
     } else if (mode == 3) {
         g_6645c4->M_5BA080(0, 0);
     } else {
-        g_66EA48.M_49F770("Scenario Editor Screen", 0);
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
     }
-    g_66EA48.M_49F960("Status Screen");
-    g_66EA48.M_49F960("Save Game Screen");
+    g_66EA48.DestroyPanel_49F960("Status Screen");
+    g_66EA48.DestroyPanel_49F960("Save Game Screen");
 }
 #endif

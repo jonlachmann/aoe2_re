@@ -89,11 +89,12 @@ class T403EF0 : public TObj405B70 { public: T403EF0(TGame405B70*, TKey405B70*, i
 class T4062D0 : public TObj405B70 { public: T4062D0(TGame405B70*, TKey405B70*); char pad_[0x44 - 4]; };
 class T4056B0 : public TObj405B70 { public: T4056B0(TGame405B70*, TSrc405B70*); char pad_[0x40 - 4]; };
 
+// engine: unit action list (RGE_Action_List)
 class C_vt61CAB4 {
 public:
     char pad_00[4];
-    void* field_04;               // +0x04
-    N4061C0* field_08;            // +0x08 list head
+    void* owner_04;               // +0x04
+    N4061C0* head_08;            // +0x08 list head
 
     void M_4061C0(int v);
     void Clear_406220(char* p);
@@ -102,20 +103,20 @@ public:
     void Save_405880(int fd);
     void Clear_4058C0();
     void Append_405F50(int a1);
-    void Hook_405FD0();           // unresolved callee at 0x405FD0
-    int Get_4060F0();
+    void PopFront_405FD0();           // unresolved callee at 0x405FD0
+    int IsBusy_4060F0();
     int M_406110(int a1, int a2, int a3, int a4);
-    int M_406140(int a1, int a2, int a3, int a4);
-    int Find_4060B0(int a1);
-    void* Get_406180(int a1);
-    int Get_406170();             // head node obj (current action)
-    int M_4061B0();               // current action +0x30
+    int Retarget_406140(int a1, int a2, int a3, int a4);
+    int HasActionType_4060B0(int a1);
+    void* FindByType_406180(int a1);
+    int CurrentAction_406170();             // head node obj (current action)
+    int CurrentTask_4061B0();               // current action +0x30
     void M_406060(int a1);
     void* M_406020();
-    void M_405F00(int a1);
+    void Prepend_405F00(int a1);
     char M_405E60();
-    char M_405EB0();
-    void M_4061F0(int a1, int a2, int a3);
+    char Update_405EB0();
+    void RemapTasks_4061F0(int a1, int a2, int a3);
     TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5);
     C_vt61CAB4* D_4057B0(int flags);   // 0x4057B0 scalar deleting dtor
     char* Make_4058E0(int fd, short type);

@@ -37,9 +37,9 @@ public:
     char pad_8eaa[0x4];
     short tileW;                // +0x8EAE
     short tileH;                // +0x8EB0
-    short f8eb2;                // +0x8EB2 y half-tile
-    short f8eb4;                // +0x8EB4 x half-tile
-    short f8eb6;                // +0x8EB6 elevation scale
+    short halfTileY_8eb2;                // +0x8EB2 y half-tile
+    short halfTileX_8eb4;                // +0x8EB4 x half-tile
+    short elevScale_8eb6;                // +0x8EB6 elevation scale
     char pad_8eb8[0x8ee8 - 0x8eb8];
     S481AA0World* world;        // +0x8EE8
     void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
@@ -53,7 +53,7 @@ public:
     void Refresh_47C870(int x0, int y0, int x1, int y1);
     void New_47C210(S480C20Player* pl, class C_vt62D238* world, unsigned char terr, int w, int h);
     void Resize_47C270(int w, int h);
-    void M_47C850();
+    void RefreshAll_47C850();
     void Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
                       unsigned char terr, char replace, int remove);
     void Edge_482080(int x, int y);

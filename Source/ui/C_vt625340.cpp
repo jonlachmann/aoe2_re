@@ -40,7 +40,7 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
     *(void**)this = &g_vt_625340;
     field_7e4 = 0;
     field_7e8 = 0;
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr1", 0xc383, 0)) {
         field_dc = 1;
         return;
@@ -49,8 +49,8 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
     M_4A4830(this, &field_7e4, g_662be0, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
     M_4A3D40(this, &field_7e8, 0xfa1, 0, 0xc8, 0x1b8, 0xf0, 0x1e, 0, 0, 0);
     if (M_4A3D40(this, &field_7ec, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
-        field_7ec->slot_05(1);
-        field_7ec->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+        field_7ec->SetActive_14(1);
+        field_7ec->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
         M_4A1DD0(field_7e8);
     }
 }
@@ -103,7 +103,7 @@ C_vt625340_4F2510::~C_vt625340_4F2510()
 MATCH_FUNC(0x4F2580)
 int C_vt625340::Notify_4F2580(C_vt621F6C* who, int code, int a3, int a4)
 {
-    if (who && ((who == field_7e8 && code == 1) || (who == field_7ec && code == 1)))
+    if (who && ((who == ok_btn_7e8 && code == 1) || (who == x_btn_7ec && code == 1)))
     {
         g_6645c4->M_41F5F0();
         return 1;

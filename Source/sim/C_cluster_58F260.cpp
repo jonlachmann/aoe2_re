@@ -236,7 +236,7 @@ int C_cluster_58F260::M_58FF05(short i)
 // 0x58FF3F — return record i's +0x00 name pointer; out-of-range returns the
 // shared default string at 0x75FBE4 (original behaviour).
 MATCH_FUNC(0x58FF3F)
-char* C_cluster_58F260::M_58FF3F(short i)
+char* C_cluster_58F260::GetName_58FF3F(short i)
 {
     if (i < 0 || i > count_4)
         return (char*)0x75fbe4;
@@ -258,7 +258,7 @@ short C_cluster_58F260::M_58FF79(short i)
 // then each pair whose odd value is <= 0 resets its even value to -1. The six
 // defaults are -1/0/-1/0/-1/0; a bad index leaves them at those defaults.
 MATCH_FUNC(0x58FFB4)
-void C_cluster_58F260::M_58FFB4(short i, short* p0, short* p1, short* p2,
+void C_cluster_58F260::GetCosts_58FFB4(short i, short* p0, short* p1, short* p2,
                                 short* p3, short* p4, short* p5)
 {
     *p0 = -1;

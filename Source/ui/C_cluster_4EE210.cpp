@@ -16,9 +16,9 @@ void Free_4EE210()
     if (sub == 0)
         return;
     if ((((T4EE210Global*)ADDR(g_6645c4)))->field_8 == -1)
-        (((T4EE210Global*)ADDR(g_6645c4)))->field_8 = sub->M_521090(0x654658, 0, 0, 8);
+        (((T4EE210Global*)ADDR(g_6645c4)))->field_8 = sub->LoadEx_521090(0x654658, 0, 0, 8);
     if ((((T4EE210Global*)ADDR(g_6645c4)))->field_c == -1)
-        (((T4EE210Global*)ADDR(g_6645c4)))->field_c = sub->M_521090(0x654648, 0, 0, 8);
+        (((T4EE210Global*)ADDR(g_6645c4)))->field_c = sub->LoadEx_521090(0x654648, 0, 0, 8);
     if (g_740690 != 0)
         return;
     if ((((T4EE210Global*)ADDR(g_6645c4)))->field_84 != 0)
@@ -26,9 +26,9 @@ void Free_4EE210()
         int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_6645c4)))->field_84)->field_254;
         if (v > -0x2328)
         {
-            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->M_521780(
+            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->SetVolume_521780(
                 (((T4EE210Global*)ADDR(g_6645c4)))->field_8, v);
-            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->M_5215F0(
+            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->Play_5215F0(
                 (((T4EE210Global*)ADDR(g_6645c4)))->field_8);
         }
     }
@@ -43,18 +43,18 @@ MATCH_FUNC(0x4EE2D0)
 void sub_4EE2D0()
 {
     C_vt62C1E0* g = g_6645c4;
-    C_cluster_520CE0* child = g->field_90;
-    int a = g->field_08;
-    int b = g->field_0C;
+    C_cluster_520CE0* child = g->soundManager_90;
+    int a = g->sound_08;
+    int b = g->sound_0C;
     if (child != 0)
     {
-        if (child->M_5217F0(a) != 0)
-            child->M_521720(a);
-        if (child->M_5217F0(b) != 0)
-            child->M_521720(b);
-        child->M_521470(a);
-        g_6645c4->field_08 = -1;
-        child->M_521470(b);
-        g_6645c4->field_0C = -1;
+        if (child->IsPlaying_5217F0(a) != 0)
+            child->Stop_521720(a);
+        if (child->IsPlaying_5217F0(b) != 0)
+            child->Stop_521720(b);
+        child->Release_521470(a);
+        g_6645c4->sound_08 = -1;
+        child->Release_521470(b);
+        g_6645c4->sound_0C = -1;
     }
 }

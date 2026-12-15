@@ -64,7 +64,7 @@ public:
                               TPtList_4A6E60* path, char a12);   // A* tile search
     bool Trace_4A9710(TPathUnit_4A83B0* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
-    bool M_4A8320(int a1, int a2, int a3, int a4);
+    bool Init_4A8320(int a1, int a2, int a3, int a4);
     C_vt6222D4* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
     bool Blocked_4A9680(int x, int y, int* ids, int n);
     void CopyIds_4A9A00(TIdSet_4A9A00* set);
@@ -86,11 +86,11 @@ public:
         char region_4f61c[0x7f010];   // 0x4f61c..0xce62c
         TPathNode_4A83B0 heap_4f61c[0xfe02];   // open-list heap, 1-based, [0] = sentinel
     };
-    int field_ce62c;
+    int heap_count_ce62c;
     int field_ce630;
     char field_ce634;
     char pad_ce635[3];
-    int field_ce638;              // +0xCE638 id count (0x4A9710)
+    int id_count_ce638;              // +0xCE638 id count (0x4A9710)
     int list_ce63c[0x80];         // +0xCE63C ids collected by 0x4A9710
     int field_ce83c;
     int field_ce840;
@@ -105,9 +105,9 @@ public:
         unsigned char ty = heap_4f61c[k].y;
         int tc = heap_4f61c[k].cost;
         int k0 = k;
-        while (k < field_ce62c / 2) {
+        while (k < heap_count_ce62c / 2) {
             int j = k + k;
-            if (j < field_ce62c && heap_4f61c[j].cost > heap_4f61c[j + 1].cost)
+            if (j < heap_count_ce62c && heap_4f61c[j].cost > heap_4f61c[j + 1].cost)
                 j++;
             if (tc < heap_4f61c[j].cost)
                 break;
@@ -123,11 +123,11 @@ public:
     // Open-list heap (0x4A83B0): append (x, y, cost) and sift it up.
     void HeapPush(int x, int y, int cost)
     {
-        field_ce62c++;
-        heap_4f61c[field_ce62c].x = (unsigned char)x;
-        heap_4f61c[field_ce62c].y = (unsigned char)y;
-        heap_4f61c[field_ce62c].cost = cost;
-        int n = field_ce62c;
+        heap_count_ce62c++;
+        heap_4f61c[heap_count_ce62c].x = (unsigned char)x;
+        heap_4f61c[heap_count_ce62c].y = (unsigned char)y;
+        heap_4f61c[heap_count_ce62c].cost = cost;
+        int n = heap_count_ce62c;
         int k = n;
         if (n < 1)
             return;

@@ -3,8 +3,8 @@
 #include "guest_ptr.hpp"
 
 struct S4781E0Entry {
-    GPTR(void) ptr; // +0 (8-byte entry)
-    char b4;        // +4 (read as 2 bytes)
-    char b5;        // +5
+    GPTR(void) graphic_00; // +0 (8-byte entry)
+    char damage_percent_04;        // +4 (read as 2 bytes)
+    char apply_mode_05;        // +5
     short pad6;
 };

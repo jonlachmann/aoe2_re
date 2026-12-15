@@ -190,7 +190,7 @@ public:
     char pad_17c[0x1c4 - 0x17c];
     T5429A0Unit* f1c4;            // +0x1C4 transport
     short Group_536FF0(int res);  // 0x536FF0 (C_vt627428)
-    int M_537090(int i);          // 0x537090 (C_vt627428)
+    int GroupIdInv_537090(int i);          // 0x537090 (C_vt627428)
     void M_435830();              // 0x435830
     float Dist_52B460(T5429A0Unit* o); // 0x52B460 (C_vt627094)
 };
@@ -237,7 +237,7 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
     ((C_vt6286E8*)this)->Release_5429A0(1);
     if (type_30->kind_30 == 1 && unit_08->Get_52BDA0()) {
         C_vt61CE24* u = (C_vt61CE24*)unit_08;
-        u->M_407BF0(u->field_04, u->field_04, 0x1fa, 0x277, 0, 0);
+        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 
@@ -253,13 +253,13 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 // Older: goto-label/inline-arm variants kept the fail-3 blocks inline (+86 B).
 extern float g_61c584;
 WIP_FUNC(0x541440)
-void C_vt6286E8::M_541440(char a)
+void C_vt6286E8::Activate_541440(char a)
 {
     Release_5429A0(0);
     T5429A0Unit* unit = (T5429A0Unit*)unit_08;
     short res = unit->res_4c;
     if (res == 0x39) {
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
         return;
     }
     if (a) {
@@ -290,17 +290,17 @@ void C_vt6286E8::M_541440(char a)
                     x_20 = -1.0f;
                     y_24 = -1.0f;
                     z_28 = -1.0f;
-                    SetCode_5C(8);
+                    SetState_5C(8);
                     return;
                 }
             }
-            SetCode_5C(4);
+            SetState_5C(4);
             return;
         }
-        SetCode_5C(3);
+        SetState_5C(3);
         return;
     }
-    SetCode_5C(3);
+    SetState_5C(3);
 }
 
 // 0x5415A0 — vtable +0x5C: store the state; 3 reports 0x202/0x261 for
@@ -371,7 +371,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
     switch (s) {
     case 3:
         if (((T5415A0Type*)type_30)->kind_30 != 0 || !((T5415A0Type*)type_30)->f28) {
-            SetCode_5C(2);
+            SetState_5C(2);
             return;
         }
         ((T5415A0Obj*)unit_08)->Note_170(((T5415A0Obj*)unit_08)->id_04, ((T5415A0Obj*)unit_08)->id_04, 0x202, 0x261, target_id_40, 0);
@@ -392,17 +392,17 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
         timer_2c = 0;
         T5415A0Move* a = new T5415A0Move(unit_08, x_20, y_24, z_28, ((T5415A0Type*)type_30)->range_24, Task_542660());
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         break;
     }
     case 4: {
         timer_2c = 0;
         if (!target_10) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         x_20 = ((T5415A0Obj*)target_10)->x_38;
@@ -410,10 +410,10 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
         z_28 = ((T5415A0Obj*)target_10)->z_40;
         T5415A0Move* a = new T5415A0Move(unit_08, target_10, ((T5415A0Type*)type_30)->range_24, Task_542660());
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         break;
     }
@@ -453,20 +453,20 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             if (target2_14) {
                 T5415A0Move* a = new T5415A0Move(unit_08, target2_14, ((T5415A0Type*)type_30)->range_24, Task_542660());
                 if (!a) {
-                    SetCode_5C(2);
+                    SetState_5C(2);
                     return;
                 }
-                actions_34->M_405F00(a);
+                actions_34->Prepend_405F00(a);
                 a->SetByte_409E10(1);
                 return;
             }
             ((T5415A0Obj*)unit_08)->Note_170(((T5415A0Obj*)unit_08)->id_04, ((T5415A0Obj*)unit_08)->id_04, 0x203, 0x261, 0, 0);
-            SetCode_5C(2);
+            SetState_5C(2);
             return;
         }
         if (target_10 && ((T5415A0Obj*)target_10)->f44 <= 0.0f && !u->Has_154(((T5415A0Obj*)target_10)->master_08->id_10))
             SetTarget_54(0);
-        SetCode_5C(3);
+        SetState_5C(3);
         break;
     }
     case 1:
@@ -529,10 +529,10 @@ char C_vt6286E8::Update_541A80()
         case 4:
             SetTarget_54(0);
             if (state_0c == 0xb) {
-                SetCode_5C(0xb);
+                SetState_5C(0xb);
                 return 0;
             }
-            SetCode_5C(0xf);
+            SetState_5C(0xf);
             return 0;
         case 3:
             goto retry;
@@ -540,14 +540,14 @@ char C_vt6286E8::Update_541A80()
         case 2:
         case 5:
             if (state_0c == 0xb) {
-                SetCode_5C(3);
+                SetState_5C(3);
                 return 0;
             }
             if (((T5429A0Unit*)unit_08)->owner_0c->M_48F970() == 1) {
-                SetCode_5C(1);
+                SetState_5C(1);
                 return 0;
             }
-            SetCode_5C(2);
+            SetState_5C(2);
             return 0;
         }
         break;
@@ -556,38 +556,38 @@ char C_vt6286E8::Update_541A80()
         case 4:
         case 5:
             SetTarget_54(0);
-            SetCode_5C(0xb);
+            SetState_5C(0xb);
             return 0;
         case 3:
         retry:
             if (((T5429A0Unit*)unit_08)->owner_0c->M_48F970() == 1) {
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
                 return 0;
             }
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         case 1:
         case 2:
-            SetCode_5C(6);
+            SetState_5C(6);
             return 0;
         }
         break;
     case 6:
         if (!target_10) {
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         }
         if (((T5429A0Unit*)unit_08)->Turn_2F0((T5429A0Unit*)target_10, 0, 0)) {
             if (((T541250Type*)type_30)->kind_30 == 0) {
                 if (!(((T5429A0Unit*)target_10)->f44 > 0.0f) && !((T5429A0Unit*)unit_08)->M_154(((T5429A0Unit*)target_10)->master_08->id_10)) {
                     SetTarget_54(0);
-                    SetCode_5C(3);
+                    SetState_5C(3);
                     return 0;
                 }
-                SetCode_5C(7);
+                SetState_5C(7);
                 return 0;
             }
-            SetCode_5C(7);
+            SetState_5C(7);
             return 0;
         }
         break;
@@ -595,10 +595,10 @@ char C_vt6286E8::Update_541A80()
         T5429A0Unit* t = (T5429A0Unit*)target_10;
         if (!t) {
             if (((T5429A0Unit*)unit_08)->f44 > 0.0f) {
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 0;
             }
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         }
         short list[6];
@@ -619,8 +619,8 @@ char C_vt6286E8::Update_541A80()
                     amt = 25.0f;
                 n = 0;
                 for (int i = 0; i < 6; i++) {
-                    if (m->f20e[i] == 1 && t->owner_0c->res_a8[t->M_537090(i)] > 0.0f)
-                        list[n++] = (short)t->M_537090(i);
+                    if (m->f20e[i] == 1 && t->owner_0c->res_a8[t->GroupIdInv_537090(i)] > 0.0f)
+                        list[n++] = (short)t->GroupIdInv_537090(i);
                 }
                 if (n > 0) {
                     short k = (short)(rand_5FCA45() % n);
@@ -634,12 +634,12 @@ char C_vt6286E8::Update_541A80()
                         if (amt > 0.0f) {
                             res[r] -= amt;
                             ((T5429A0Unit*)unit_08)->Set_88(r, amt);
-                            SetCode_5C(8);
+                            SetState_5C(8);
                             return 0;
                         }
                     }
                 }
-                SetCode_5C(2);
+                SetState_5C(2);
                 return 0;
             }
             break;
@@ -690,8 +690,8 @@ char C_vt6286E8::Update_541A80()
                     if (got)
                         ((T5429A0Unit*)unit_08)->Add_8C(cap, 1, 0);
                     else
-                        ((T5429A0Unit*)unit_08)->Set_88(t->M_537090(g), cap);
-                    SetCode_5C(8);
+                        ((T5429A0Unit*)unit_08)->Set_88(t->GroupIdInv_537090(g), cap);
+                    SetState_5C(8);
                     return 0;
                 }
             }
@@ -710,7 +710,7 @@ char C_vt6286E8::Update_541A80()
             else
                 ((T5429A0Unit*)unit_08)->Set_88(res, cap);
         done:
-            SetCode_5C(8);
+            SetState_5C(8);
             return 0;
         }
     }
@@ -719,7 +719,7 @@ char C_vt6286E8::Update_541A80()
             timer_2c += ((T5429A0Unit*)unit_08)->owner_0c->world_8c->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 0;
             }
             break;
@@ -736,7 +736,7 @@ char C_vt6286E8::Update_541A80()
         case 1:
         case 2:
             if (!target2_14) {
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 0;
             }
             if (((T5429A0Unit*)unit_08)->Dist_52B460((T5429A0Unit*)target2_14) > 1.0) {
@@ -751,23 +751,23 @@ char C_vt6286E8::Update_541A80()
             ((T5429A0Unit*)unit_08)->owner_0c->Credit_58(((T5429A0Unit*)unit_08)->id_04, ((T5429A0Unit*)unit_08)->res_4c, (int)((T5429A0Unit*)unit_08)->f44);
             ((T5429A0Unit*)unit_08)->Set_88(-1, 0);
             if (((T541250Type*)type_30)->kind_30 == 1) {
-                SetCode_5C(1);
+                SetState_5C(1);
                 return 0;
             }
             if (target_10) {
                 SetTarget2_58(0);
-                SetCode_5C(4);
+                SetState_5C(4);
                 return 0;
             }
             if (x_20 != -1.0f && y_24 != -1.0f && ((T541250Type*)type_30)->f28) {
-                SetCode_5C(0xb);
+                SetState_5C(0xb);
                 return 0;
             }
             if (((T5429A0Unit*)unit_08)->owner_0c->M_48F970() == 1) {
-                SetCode_5C(1);
+                SetState_5C(1);
                 return 0;
             }
-            SetCode_5C(2);
+            SetState_5C(2);
             return 0;
         }
         break;
@@ -776,10 +776,10 @@ char C_vt6286E8::Update_541A80()
     case 13:
         ((T5429A0Unit*)unit_08)->Note_170(((T5429A0Unit*)unit_08)->id_04, ((T5429A0Unit*)unit_08)->id_04, 0x1f9, 0x261, 0, 0);
         if (((T5429A0Unit*)unit_08)->owner_0c->M_48F970() == 1) {
-            SetCode_5C(1);
+            SetState_5C(1);
             return 3;
         }
-        SetCode_5C(2);
+        SetState_5C(2);
         return 3;
     }
     return 0;
@@ -876,13 +876,13 @@ public:
         }
         return id;
     }
-    int M_5426A0(U6286E8* o, float x, float y, float z);
-    int M_542800(U6286E8* o, float x, float y, float z);
+    int MoveTo_5426A0(U6286E8* o, float x, float y, float z);
+    int Work_542800(U6286E8* o, float x, float y, float z);
 };
 // WIP: register roles only (as 0x549480): the DropId result should take ecx
 // and the unit ebp; ours swaps them (permuter --types: no gain).
 WIP_FUNC(0x5426A0)
-int C_vt6286E8_5426A0::M_5426A0(U6286E8* o, float x, float y, float z)
+int C_vt6286E8_5426A0::MoveTo_5426A0(U6286E8* o, float x, float y, float z)
 {
     U6286E8* p = o;
     if (o && o->master_08->kind_04 == 0x50 && o->f1c4)
@@ -900,7 +900,7 @@ int C_vt6286E8_5426A0::M_5426A0(U6286E8* o, float x, float y, float z)
                 z_28 = -1.0f;
             }
             SetTarget2_58((TActUnit*)o);
-            SetCode_5C(8);
+            SetState_5C(8);
             return 1;
         }
     }
@@ -909,7 +909,7 @@ int C_vt6286E8_5426A0::M_5426A0(U6286E8* o, float x, float y, float z)
     z_28 = z;
     if (Type()->kind_30 == 0)
         SetTarget_54(0);
-    SetCode_5C(0xf);
+    SetState_5C(0xf);
     return 1;
 }
 
@@ -920,7 +920,7 @@ int C_vt6286E8_5426A0::M_5426A0(U6286E8* o, float x, float y, float z)
 // around the drop-id switch, unit in ebp and the id in ecx; ours keeps the
 // unit in ecx and the id in ebp (pushed at entry). Tried DropId helpers.
 WIP_FUNC(0x542800)
-int C_vt6286E8_5426A0::M_542800(U6286E8* o, float x, float y, float z)
+int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
 {
     if (o) {
         if (o == (U6286E8*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -953,7 +953,7 @@ int C_vt6286E8_5426A0::M_542800(U6286E8* o, float x, float y, float z)
                     z_28 = -1.0f;
                 }
                 SetTarget2_58((TActUnit*)o);
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 1;
             }
         }
@@ -963,7 +963,7 @@ int C_vt6286E8_5426A0::M_542800(U6286E8* o, float x, float y, float z)
         z_28 = o->z_40;
         SetTarget2_58(0);
         ((C_vt6286E8*)this)->Release_5429A0(0);
-        SetCode_5C(4);
+        SetState_5C(4);
         return 1;
     }
     x_20 = x;
@@ -971,7 +971,7 @@ int C_vt6286E8_5426A0::M_542800(U6286E8* o, float x, float y, float z)
     z_28 = z;
     if (Type()->kind_30 == 0)
         SetTarget_54(0);
-    SetCode_5C(0xf);
+    SetState_5C(0xf);
     return 1;
 }
 #endif

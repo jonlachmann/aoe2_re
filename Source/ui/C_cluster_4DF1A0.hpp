@@ -11,5 +11,5 @@ class C_cluster_4DF1A0 {
 public:
     char pad_0[0x1164];
     T4B70F0* field_1164;   // +0x1164
-    void M_4E8560();
+    void HideMessage_4E8560();
 };

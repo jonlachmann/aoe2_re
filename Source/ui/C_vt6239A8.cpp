@@ -117,7 +117,7 @@ MATCH_FUNC(0x4C5640)
 C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
 {
     if (root_28854 != 0)
-        ((C_vt6239A8*)this)->sub_4C78B0(&root_28854);
+        ((C_vt6239A8*)this)->FreeTree_4C78B0(&root_28854);
 }
 
 // 0x4C56B0 — generate the random map: needs a script name and the game world
@@ -159,11 +159,11 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
 WIP_FUNC(0x4C56B0)
-char C_vt6239A8::Gen_4C56B0()
+char C_vt6239A8::Generate_4C56B0()
 {
     if (!buf_38[0])
         return 0;
-    world_140 = (RmsWorld6239A8*)g_6645c4->field_41c;
+    world_140 = (RmsWorld6239A8*)g_6645c4->world_41C;
     if (!world_140)
         return 0;
     if (Log_4C56B0())
@@ -176,39 +176,39 @@ char C_vt6239A8::Gen_4C56B0()
     InitGrid_4BF4B0();
     ((T4C56B0VT*)this)->Slot_2C();
     ((T4C56B0VT*)this)->Slot_0C();
-    sub_4C6DE0(field_13c, buf_38);
-    M_4C5AF0();
+    LoadScript_4C6DE0(script_id_13c, buf_38);
+    PrepareLands_4C5AF0();
     unsigned char& b_28851 = ((unsigned char*)this)[0x28851];
-    if (flag_2884e)
-        flag_2884f = 1;
+    if (use_terrain_2884e)
+        use_objects_2884f = 1;
     if (b_28851) {
-        flag_2884f = 1;
-        flag_2884e = 1;
+        use_objects_2884f = 1;
+        use_terrain_2884e = 1;
     }
-    if (flag_2884c)
-        field_144 = (int)new N_4C25B0(map, this, elev_15c);
-    if (flag_2884d)
-        field_148 = (int)new N_4C9980(map, this, area_10dc);
-    if (flag_2884e)
-        field_14c = (int)new N_4CAE20(map, this, terr_23c34);
-    if (flag_2884f)
-        field_150 = (int)new N_4C3A50(map, this, world_140, pad_25370, 1);
-    if (flag_28850)
-        field_154 = (int)new N_4C02F0(map, this, *(T4C56B0Blk*)&field_26f50);
+    if (use_elev_2884c)
+        elev_gen_144 = (int)new N_4C25B0(map, this, elev_15c);
+    if (use_connect_2884d)
+        connect_gen_148 = (int)new N_4C9980(map, this, connect_10dc);
+    if (use_terrain_2884e)
+        terrain_gen_14c = (int)new N_4CAE20(map, this, terr_23c34);
+    if (use_objects_2884f)
+        object_gen_150 = (int)new N_4C3A50(map, this, world_140, pad_25370, 1);
+    if (use_cliffs_28850)
+        cliff_gen_154 = (int)new N_4C02F0(map, this, *(T4C56B0Blk*)&cliff_min_count_26f50);
     if (b_28851)
-        field_158 = (int)new N_4C3030(map, this, land_27414);
+        land_gen_158 = (int)new N_4C3030(map, this, land_27414);
     Run_4BF310();
-    field_144 = 0;
-    field_148 = 0;
-    field_14c = 0;
-    field_150 = 0;
-    field_154 = 0;
-    field_158 = 0;
+    elev_gen_144 = 0;
+    connect_gen_148 = 0;
+    terrain_gen_14c = 0;
+    object_gen_150 = 0;
+    cliff_gen_154 = 0;
+    land_gen_158 = 0;
     if (Log_4C56B0())
         Log_4C56B0()->Del(1);
     Log_4C56B0() = 0;
     if (cmds_28854)
-        sub_4C78B0(&cmds_28854);
+        FreeTree_4C78B0(&cmds_28854);
     return 1;
 }
 
@@ -296,7 +296,7 @@ public:
 // area per team). The `tries = 0` / `= -1` exits and the member (not local)
 // y reproduce the original's branch threading and CSE.
 MATCH_FUNC(0x4C5AF0)
-void C_vt6239A8::M_4C5AF0()
+void C_vt6239A8::PrepareLands_4C5AF0()
 {
     int team[9];
     int nteams = 0;
@@ -316,8 +316,8 @@ void C_vt6239A8::M_4C5AF0()
     {
         if (land_27414[n].x_08 < 0 || land_27414[n].y_0c < 0)
         {
-            int w = land_27414[n].right_28 - land_27414[n].left_20 - land_27414[n].f10 * 2;
-            int h = land_27414[n].bottom_2c - land_27414[n].top_24 - land_27414[n].f10 * 2;
+            int w = land_27414[n].right_28 - land_27414[n].left_20 - land_27414[n].base_size_10 * 2;
+            int h = land_27414[n].bottom_2c - land_27414[n].top_24 - land_27414[n].base_size_10 * 2;
             int w3 = w / 3;
             int w23 = w - w3;
             int h3 = h / 3;
@@ -330,8 +330,8 @@ void C_vt6239A8::M_4C5AF0()
                 if ((land_27414[n].x_08 < w3 || land_27414[n].x_08 > w23) &&
                     (land_27414[n].y_0c < h3 || land_27414[n].y_0c > h23))
                     continue;
-                land_27414[n].x_08 = land_27414[n].x_08 + land_27414[n].f10 + land_27414[n].left_20;
-                land_27414[n].y_0c = land_27414[n].top_24 + land_27414[n].f10 + land_27414[n].y_0c;
+                land_27414[n].x_08 = land_27414[n].x_08 + land_27414[n].base_size_10 + land_27414[n].left_20;
+                land_27414[n].y_0c = land_27414[n].top_24 + land_27414[n].base_size_10 + land_27414[n].y_0c;
                 for (k = 0; k < land_count_28830; k++)
                 {
                     if (k != n && land_27414[k].x_08 > -1 && land_27414[n].y_0c > -1)
@@ -340,8 +340,8 @@ void C_vt6239A8::M_4C5AF0()
                         int dy = land_27414[n].y_0c - land_27414[k].y_0c;
                         if (dx < 0) dx = -dx;
                         if (dy < 0) dy = -dy;
-                        int m = land_27414[n].f14 > land_27414[k].f14 ? land_27414[n].f14 : land_27414[k].f14;
-                        int d = arr_2f2c0[n] >= 0 ? arr_2f2c0[n] : land_27414[k].f10 + land_27414[n].f10 + m;
+                        int m = land_27414[n].zone_avoid_14 > land_27414[k].zone_avoid_14 ? land_27414[n].zone_avoid_14 : land_27414[k].zone_avoid_14;
+                        int d = min_dist_2f2c0[n] >= 0 ? min_dist_2f2c0[n] : land_27414[k].base_size_10 + land_27414[n].base_size_10 + m;
                         if (dx < d && dy < d)
                             break;
                     }
@@ -372,22 +372,22 @@ void C_vt6239A8::M_4C5AF0()
         switch (terr_kind_2f450[i])
         {
         case 2:
-            terr_23c34[i].f0c *= height * width;
-            terr_23c34[i].f0c /= 10000;
-            if (terr_23c34[i].f00 > 0)
-                terr_23c34[i].f00 = height * width * terr_23c34[i].f00 / 10000;
+            terr_23c34[i].clumps_0c *= height * width;
+            terr_23c34[i].clumps_0c /= 10000;
+            if (terr_23c34[i].amount_00 > 0)
+                terr_23c34[i].amount_00 = height * width * terr_23c34[i].amount_00 / 10000;
             break;
         case 1:
-            if (terr_23c34[i].f00 > 0)
-                terr_23c34[i].f00 = height * width * terr_23c34[i].f00 / 10000;
+            if (terr_23c34[i].amount_00 > 0)
+                terr_23c34[i].amount_00 = height * width * terr_23c34[i].amount_00 / 10000;
             break;
         }
-        if (terr_23c34[i].f00 < 0)
-            terr_23c34[i].f00 = height * width * terr_23c34[i].f00 / -100;
+        if (terr_23c34[i].amount_00 < 0)
+            terr_23c34[i].amount_00 = height * width * terr_23c34[i].amount_00 / -100;
     }
     for (i = 0; i < land_count_28830; i++)
     {
-        if (pos_2691c[i].f0c > 0)
+        if (pos_2691c[i].player_0c > 0)
         {
             quad_24d3c[quad_count_2536c].x = pos_2691c[i].x_00;
             quad_24d3c[quad_count_2536c].y = pos_2691c[i].y_04;
@@ -401,16 +401,16 @@ void C_vt6239A8::M_4C5AF0()
         switch (elev_kind_2f4bc[i])
         {
         case 2:
-            elev_15c[i].f08 = height * width * elev_15c[i].f08 / 10000;
+            elev_15c[i].clumps_08 = height * width * elev_15c[i].clumps_08 / 10000;
             break;
         case 1:
-            elev_15c[i].f00 = height * width * elev_15c[i].f00 / 10000;
+            elev_15c[i].tiles_00 = height * width * elev_15c[i].tiles_00 / 10000;
             break;
         }
     }
     for (i = 0; i < land_count_28830; i++)
     {
-        if (pos_2691c[i].f0c > 0)
+        if (pos_2691c[i].player_0c > 0)
         {
             quad_aa8[quad_count_10d8].x = pos_2691c[i].x_00;
             quad_aa8[quad_count_10d8].y = pos_2691c[i].y_04;
@@ -419,49 +419,49 @@ void C_vt6239A8::M_4C5AF0()
             quad_count_10d8++;
         }
     }
-    for (n = 0; n < area_count_23c30; n++)
+    for (n = 0; n < connect_count_23c30; n++)
     {
-        switch (area_kind_2f650[n])
+        switch (connect_kind_2f650[n])
         {
         case 0x40:
-            for (j = area_count_23c30; j < area_count_23c30 + nteams - 1; j++)
+            for (j = connect_count_23c30; j < connect_count_23c30 + nteams - 1; j++)
             {
-                area_kind_2f650[j] = -1;
-                area_10dc[j] = area_10dc[n];
+                connect_kind_2f650[j] = -1;
+                connect_10dc[j] = connect_10dc[n];
             }
             for (k = 0; k < land_count_28830; k++)
             {
-                if (pos_2691c[k].f0c > 0)
+                if (pos_2691c[k].player_0c > 0)
                 {
                     int r;
-                    if (team[pos_2691c[k].f0c] > 1)
-                        r = area_count_23c30 + team[pos_2691c[k].f0c] - 2;
+                    if (team[pos_2691c[k].player_0c] > 1)
+                        r = connect_count_23c30 + team[pos_2691c[k].player_0c] - 2;
                     else
                         r = n;
-                    area_10dc[r].pts[area_10dc[r].count_318].x = pos_2691c[k].x_00;
-                    area_10dc[r].pts[area_10dc[r].count_318].y = pos_2691c[k].y_04;
-                    area_10dc[r].count_318++;
+                    connect_10dc[r].pts[connect_10dc[r].count_318].x = pos_2691c[k].x_00;
+                    connect_10dc[r].pts[connect_10dc[r].count_318].y = pos_2691c[k].y_04;
+                    connect_10dc[r].count_318++;
                 }
             }
-            area_count_23c30 += nteams - 1;
+            connect_count_23c30 += nteams - 1;
             break;
         case 0x41:
         case 0x42:
             for (k = 0; k < land_count_28830; k++)
             {
-                area_10dc[n].pts[area_10dc[n].count_318].x = pos_2691c[k].x_00;
-                area_10dc[n].pts[area_10dc[n].count_318].y = pos_2691c[k].y_04;
-                area_10dc[n].count_318++;
+                connect_10dc[n].pts[connect_10dc[n].count_318].x = pos_2691c[k].x_00;
+                connect_10dc[n].pts[connect_10dc[n].count_318].y = pos_2691c[k].y_04;
+                connect_10dc[n].count_318++;
             }
             break;
         case 0x3f:
             for (k = 0; k < land_count_28830; k++)
             {
-                if (pos_2691c[k].f0c > 0)
+                if (pos_2691c[k].player_0c > 0)
                 {
-                    area_10dc[n].pts[area_10dc[n].count_318].x = pos_2691c[k].x_00;
-                    area_10dc[n].pts[area_10dc[n].count_318].y = pos_2691c[k].y_04;
-                    area_10dc[n].count_318++;
+                    connect_10dc[n].pts[connect_10dc[n].count_318].x = pos_2691c[k].x_00;
+                    connect_10dc[n].pts[connect_10dc[n].count_318].y = pos_2691c[k].y_04;
+                    connect_10dc[n].count_318++;
                 }
             }
             break;
@@ -497,18 +497,18 @@ char T4C6240::PlaceLands_4C6240()
     int left = 0;
     int top = 0;
     for (i = 0; i < land_count_28830; i++) {
-        if (pos_2691c[i].f0c > 0) {
+        if (pos_2691c[i].player_0c > 0) {
             players++;
-            int c = land_27414[i].right_28 - land_27414[i].left_20 - 2 * land_27414[i].f10;
+            int c = land_27414[i].right_28 - land_27414[i].left_20 - 2 * land_27414[i].base_size_10;
             if (c < minX)
                 minX = c;
-            c = land_27414[i].bottom_2c - land_27414[i].top_24 - 2 * land_27414[i].f10;
+            c = land_27414[i].bottom_2c - land_27414[i].top_24 - 2 * land_27414[i].base_size_10;
             if (c < minY)
                 minY = c;
-            if (land_27414[i].f10 + land_27414[i].left_20 > left)
-                left = land_27414[i].f10 + land_27414[i].left_20;
-            if (land_27414[i].f10 + land_27414[i].top_24 > top)
-                top = land_27414[i].f10 + land_27414[i].top_24;
+            if (land_27414[i].base_size_10 + land_27414[i].left_20 > left)
+                left = land_27414[i].base_size_10 + land_27414[i].left_20;
+            if (land_27414[i].base_size_10 + land_27414[i].top_24 > top)
+                top = land_27414[i].base_size_10 + land_27414[i].top_24;
         }
     }
     if (players < 1)
@@ -538,7 +538,7 @@ char T4C6240::PlaceLands_4C6240()
     for (k = 0; k < 8; k++) {
         int team = order[k];
         for (i = 0; i < n; i++) {
-            if (!used[i] && pos_2691c[i].f0c > 0 && pos_2691c[i].f0c == team) {
+            if (!used[i] && pos_2691c[i].player_0c > 0 && pos_2691c[i].player_0c == team) {
                 ring[i] = pos;
                 pos += step;
                 used[i] = 1;
@@ -548,7 +548,7 @@ char T4C6240::PlaceLands_4C6240()
         }
     }
     for (i = 0; i < land_count_28830; i++) {
-        if (pos_2691c[i].f0c > 0) {
+        if (pos_2691c[i].player_0c > 0) {
             int p = ring[i];
             if (p < w) {
                 land_27414[i].x_08 = p + margin + left;
@@ -581,110 +581,110 @@ extern void __cdecl sub_5FCC68(char* s);
 // +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
 // The derived 0x623BA8 setup 0x4CBD90 calls it as Base_4C65B0.
 MATCH_FUNC(0x4C65B0)
-void C_vt6239A8::sub_4C65B0()
+void C_vt6239A8::DefineCommands_4C65B0()
 {
-    sub_4C7620(0x2134, 0, 1, 0, 0, 0);
-    sub_4C7620(0x2135, 1, 1, 0, 0, 0);
-    sub_4C7620(0x2136, 2, 1, 2, 0, 0);
-    sub_4C7620(0x2137, 3, 4, 0, 0, 0);
-    sub_4C7620(0x2138, 4, 4, 0, 0, 0);
-    sub_4C7620(0x2139, 5, 0, 0, 0, 0);
-    sub_4C7620(0x213a, 6, 0, 0, 0, 0);
-    sub_4C7620(0x213b, 7, 0, 0, 0, 0);
-    sub_4C7620(0x213c, 8, 2, 0, 0, 0);
-    sub_4C7620(0x213d, 9, 0, 0, 0, 0);
-    sub_4C7620(0x213e, 0xa, 5, 0, 0, 0);
-    sub_4C7620(0x213f, 0xb, 0, 0, 0, 0);
-    sub_4C7620(0x2140, 0xc, 0, 0, 0, 0);
-    sub_4C7620(0x2141, 0xd, 0, 0, 0, 0);
-    sub_4C7620(0x2142, 0xe, 0, 0, 0, 0);
-    sub_4C7620(0x2143, 0xf, 0, 0, 0, 0);
-    sub_4C7620(0x2144, 0x10, 0, 0, 0, 0);
-    sub_4C7620(0x2145, 0x11, 0, 0, 0, 0);
-    sub_4C7620(0x2146, 0x12, 2, 0, 0, 0);
-    sub_4C7620(0x217b, 0x47, 2, 2, 0, 0);
-    sub_4C7620(0x217c, 0x48, 2, 0, 0, 0);
-    sub_4C7620(0x2147, 0x13, 3, 0, 0, 0);
-    sub_4C7620(0x2148, 0x14, 0, 0, 0, 0);
-    sub_4C7620(0x2149, 0x15, 3, 0, 0, 0);
-    sub_4C7620(0x214a, 0x16, 2, 0, 0, 0);
-    sub_4C7620(0x214b, 0x17, 2, 0, 0, 0);
-    sub_4C7620(0x214c, 0x18, 2, 0, 0, 0);
-    sub_4C7620(0x214d, 0x19, 2, 0, 0, 0);
-    sub_4C7620(0x214e, 0x1a, 2, 0, 0, 0);
-    sub_4C7620(0x214f, 0x1b, 2, 0, 0, 0);
-    sub_4C7620(0x2150, 0x1c, 2, 0, 0, 0);
-    sub_4C7620(0x2151, 0x1d, 0, 0, 0, 0);
-    sub_4C7620(0x2152, 0x1e, 0, 0, 0, 0);
-    sub_4C7620(0x2153, 0x1f, 2, 0, 0, 0);
-    sub_4C7620(0x2154, 0x20, 0, 0, 0, 0);
-    sub_4C7620(0x2155, 0x21, 2, 0, 0, 0);
-    sub_4C7620(0x2156, 0x22, 0, 0, 0, 0);
-    sub_4C7620(0x2157, 0x23, 2, 0, 0, 0);
-    sub_4C7620(0x2158, 0x24, 2, 0, 0, 0);
-    sub_4C7620(0x2159, 0x25, 2, 0, 0, 0);
-    sub_4C7620(0x215a, 0x26, 2, 0, 0, 0);
-    sub_4C7620(0x215b, 0x27, 2, 0, 0, 0);
-    sub_4C7620(0x215c, 0x28, 2, 0, 0, 0);
-    sub_4C7620(0x215d, 0x29, 2, 0, 0, 0);
-    sub_4C7620(0x215e, 0x2a, 0, 0, 0, 0);
-    sub_4C7620(0x215f, 0x2b, 3, 0, 0, 0);
-    sub_4C7620(0x2160, 0x2c, 2, 0, 0, 0);
-    sub_4C7620(0x2161, 0x2d, 2, 0, 0, 0);
-    sub_4C7620(0x2162, 0x2e, 2, 0, 0, 0);
-    sub_4C7620(0x2163, 0x2f, 0, 0, 0, 0);
-    sub_4C7620(0x2164, 0x30, 3, 0, 0, 0);
-    sub_4C7620(0x2165, 0x31, 0, 0, 0, 0);
-    sub_4C7620(0x2166, 0x32, 2, 0, 0, 0);
-    sub_4C7620(0x2167, 0x33, 2, 0, 0, 0);
-    sub_4C7620(0x2168, 0x34, 2, 0, 0, 0);
-    sub_4C7620(0x2169, 0x35, 2, 0, 0, 0);
-    sub_4C7620(0x216a, 0x36, 0, 0, 0, 0);
-    sub_4C7620(0x216b, 0x37, 0, 0, 0, 0);
-    sub_4C7620(0x216c, 0x38, 3, 0, 0, 0);
-    sub_4C7620(0x216d, 0x39, 0, 0, 0, 0);
-    sub_4C7620(0x216e, 0x3a, 0, 0, 0, 0);
-    sub_4C7620(0x216f, 0x3b, 2, 0, 0, 0);
-    sub_4C7620(0x2170, 0x3c, 2, 0, 0, 0);
-    sub_4C7620(0x2171, 0x3d, 2, 0, 0, 0);
-    sub_4C7620(0x2172, 0x3e, 0, 0, 0, 0);
-    sub_4C7620(0x2173, 0x3f, 0, 0, 0, 0);
-    sub_4C7620(0x2174, 0x40, 0, 0, 0, 0);
-    sub_4C7620(0x2175, 0x41, 0, 0, 0, 0);
-    sub_4C7620(0x2176, 0x42, 0, 0, 0, 0);
-    sub_4C7620(0x2177, 0x43, 0, 0, 0, 0);
-    sub_4C7620(0x2178, 0x44, 0, 0, 0, 0);
-    sub_4C7620(0x2179, 0x45, 0, 0, 0, 0);
-    sub_4C7620(0x217a, 0x46, 0, 0, 0, 0);
-    sub_4C7620(0x217d, 0x49, 2, 0, 0, 0);
-    sub_4C7620(0x217e, 0x4a, 2, 0, 0, 0);
-    sub_4C7620(0x217f, 0x4b, 0, 0, 0, 0);
-    sub_4C7620(0x2180, 0x4c, 0, 0, 0, 0);
-    sub_4C7620(0x2181, 0x4d, 0, 0, 0, 0);
-    sub_4C7620(0x2182, 0x4e, 2, 0, 0, 0);
-    sub_4C7620(0x2183, 0x4f, 0, 0, 0, 0);
-    sub_4C7620(0x2184, 0x50, 2, 0, 0, 0);
-    sub_4C7620(0x2185, 0x51, 2, 0, 0, 0);
-    sub_4C7620(0x2186, 0x52, 3, 0, 0, 0);
-    sub_4C7620(0x2187, 0x53, 3, 3, 0, 0);
-    sub_4C7620(0x2188, 0x54, 3, 2, 0, 0);
-    sub_4C7620(0x2189, 0x55, 3, 2, 2, 0);
-    sub_4C7620(0x218a, 0x56, 2, 0, 0, 0);
-    sub_4C7620(0x218b, 0x57, 0, 0, 0, 0);
-    sub_4C7620(0x218c, 0x58, 2, 2, 0, 0);
-    sub_4C7620(0x218d, 0x59, 0, 0, 0, 0);
-    sub_4C7620(0x218e, 0x5a, 3, 0, 0, 0);
-    sub_4C7620(0x218f, 0x5b, 2, 0, 0, 0);
-    sub_4C7620(0x2190, 0x5c, 5, 2, 0, 0);
-    sub_4C7620(0x2191, 0x5d, 2, 0, 0, 0);
-    cmds_28854 = sub_4C7730(cmds_28854, 0x5e, 1);
+    AddCommand_4C7620(0x2134, 0, 1, 0, 0, 0);
+    AddCommand_4C7620(0x2135, 1, 1, 0, 0, 0);
+    AddCommand_4C7620(0x2136, 2, 1, 2, 0, 0);
+    AddCommand_4C7620(0x2137, 3, 4, 0, 0, 0);
+    AddCommand_4C7620(0x2138, 4, 4, 0, 0, 0);
+    AddCommand_4C7620(0x2139, 5, 0, 0, 0, 0);
+    AddCommand_4C7620(0x213a, 6, 0, 0, 0, 0);
+    AddCommand_4C7620(0x213b, 7, 0, 0, 0, 0);
+    AddCommand_4C7620(0x213c, 8, 2, 0, 0, 0);
+    AddCommand_4C7620(0x213d, 9, 0, 0, 0, 0);
+    AddCommand_4C7620(0x213e, 0xa, 5, 0, 0, 0);
+    AddCommand_4C7620(0x213f, 0xb, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2140, 0xc, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2141, 0xd, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2142, 0xe, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2143, 0xf, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2144, 0x10, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2145, 0x11, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2146, 0x12, 2, 0, 0, 0);
+    AddCommand_4C7620(0x217b, 0x47, 2, 2, 0, 0);
+    AddCommand_4C7620(0x217c, 0x48, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2147, 0x13, 3, 0, 0, 0);
+    AddCommand_4C7620(0x2148, 0x14, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2149, 0x15, 3, 0, 0, 0);
+    AddCommand_4C7620(0x214a, 0x16, 2, 0, 0, 0);
+    AddCommand_4C7620(0x214b, 0x17, 2, 0, 0, 0);
+    AddCommand_4C7620(0x214c, 0x18, 2, 0, 0, 0);
+    AddCommand_4C7620(0x214d, 0x19, 2, 0, 0, 0);
+    AddCommand_4C7620(0x214e, 0x1a, 2, 0, 0, 0);
+    AddCommand_4C7620(0x214f, 0x1b, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2150, 0x1c, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2151, 0x1d, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2152, 0x1e, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2153, 0x1f, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2154, 0x20, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2155, 0x21, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2156, 0x22, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2157, 0x23, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2158, 0x24, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2159, 0x25, 2, 0, 0, 0);
+    AddCommand_4C7620(0x215a, 0x26, 2, 0, 0, 0);
+    AddCommand_4C7620(0x215b, 0x27, 2, 0, 0, 0);
+    AddCommand_4C7620(0x215c, 0x28, 2, 0, 0, 0);
+    AddCommand_4C7620(0x215d, 0x29, 2, 0, 0, 0);
+    AddCommand_4C7620(0x215e, 0x2a, 0, 0, 0, 0);
+    AddCommand_4C7620(0x215f, 0x2b, 3, 0, 0, 0);
+    AddCommand_4C7620(0x2160, 0x2c, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2161, 0x2d, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2162, 0x2e, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2163, 0x2f, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2164, 0x30, 3, 0, 0, 0);
+    AddCommand_4C7620(0x2165, 0x31, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2166, 0x32, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2167, 0x33, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2168, 0x34, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2169, 0x35, 2, 0, 0, 0);
+    AddCommand_4C7620(0x216a, 0x36, 0, 0, 0, 0);
+    AddCommand_4C7620(0x216b, 0x37, 0, 0, 0, 0);
+    AddCommand_4C7620(0x216c, 0x38, 3, 0, 0, 0);
+    AddCommand_4C7620(0x216d, 0x39, 0, 0, 0, 0);
+    AddCommand_4C7620(0x216e, 0x3a, 0, 0, 0, 0);
+    AddCommand_4C7620(0x216f, 0x3b, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2170, 0x3c, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2171, 0x3d, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2172, 0x3e, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2173, 0x3f, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2174, 0x40, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2175, 0x41, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2176, 0x42, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2177, 0x43, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2178, 0x44, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2179, 0x45, 0, 0, 0, 0);
+    AddCommand_4C7620(0x217a, 0x46, 0, 0, 0, 0);
+    AddCommand_4C7620(0x217d, 0x49, 2, 0, 0, 0);
+    AddCommand_4C7620(0x217e, 0x4a, 2, 0, 0, 0);
+    AddCommand_4C7620(0x217f, 0x4b, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2180, 0x4c, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2181, 0x4d, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2182, 0x4e, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2183, 0x4f, 0, 0, 0, 0);
+    AddCommand_4C7620(0x2184, 0x50, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2185, 0x51, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2186, 0x52, 3, 0, 0, 0);
+    AddCommand_4C7620(0x2187, 0x53, 3, 3, 0, 0);
+    AddCommand_4C7620(0x2188, 0x54, 3, 2, 0, 0);
+    AddCommand_4C7620(0x2189, 0x55, 3, 2, 2, 0);
+    AddCommand_4C7620(0x218a, 0x56, 2, 0, 0, 0);
+    AddCommand_4C7620(0x218b, 0x57, 0, 0, 0, 0);
+    AddCommand_4C7620(0x218c, 0x58, 2, 2, 0, 0);
+    AddCommand_4C7620(0x218d, 0x59, 0, 0, 0, 0);
+    AddCommand_4C7620(0x218e, 0x5a, 3, 0, 0, 0);
+    AddCommand_4C7620(0x218f, 0x5b, 2, 0, 0, 0);
+    AddCommand_4C7620(0x2190, 0x5c, 5, 2, 0, 0);
+    AddCommand_4C7620(0x2191, 0x5d, 2, 0, 0, 0);
+    cmds_28854 = BalanceTree_4C7730(cmds_28854, 0x5e, 1);
 }
 
 // 0x4C6DE0 — load the named 'anib' chunk for arg1 into a 0x100 buffer, convert
 // the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
 // release it through 5FCC68. The second argument is unused.
 MATCH_FUNC(0x4C6DE0)
-void C_vt6239A8::sub_4C6DE0(int a, char* s)
+void C_vt6239A8::LoadScript_4C6DE0(int a, char* s)
 {
     int v = 0;
     char buf[0x104];
@@ -692,7 +692,7 @@ void C_vt6239A8::sub_4C6DE0(int a, char* s)
     if (sub_4BE550(0x62696e61, a, buf, &v))
     {
         sub_5FCD00(v);
-        sub_4C6E50(buf, 1);
+        ParseText_4C6E50(buf, 1);
         sub_5FCC68(buf);
     }
 }
@@ -710,7 +710,7 @@ void C_vt6239A8::sub_4C6DE0(int a, char* s)
 // emits both log calls separately (registers differ: eax/ecx vs ecx/edx).
 #pragma intrinsic(strcmp)
 WIP_FUNC(0x4C6E50)
-int C_vt6239A8::sub_4C6E50(char* s, char a)
+int C_vt6239A8::ParseText_4C6E50(char* s, char a)
 {
     bool found = false;
     RmsCmd_4C7900* cmd;
@@ -751,10 +751,10 @@ int C_vt6239A8::sub_4C6E50(char* s, char a)
     sub_4378C0_3(g_73fe44, (char*)0x653c70, s);
     sub_4378C0_2(g_73fe44, (char*)0x662be0);
     cmd = 0;
-    while (sub_4C70E0(tok, &cmd))
+    while (ReadLabel_4C70E0(tok, &cmd))
     {
         if (cmd != 0)
-            Parse_4C7900((int)tok, cmd);
+            ParseCommand_4C7900((int)tok, cmd);
     }
     sub_5FCD00((int)tok);
     if (remark_depth_28860 > 0)
@@ -774,7 +774,7 @@ out:
 // whether the CRT-wrapped formatter succeeded (result != -1). A char return
 // with an explicit 0/1 tail gives the original's direct `setne al`.
 MATCH_FUNC(0x4C70C0)
-char C_vt6239A8::sub_4C70C0(int tok, char* out)
+char C_vt6239A8::ReadWord_4C70C0(int tok, char* out)
 {
     if (sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) == -1)
         return 0;
@@ -787,15 +787,15 @@ extern int __cdecl sub_5FD067(char* a1);   // atoi-like token converter
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
-char C_vt6239A8::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
+char C_vt6239A8::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
 {
     char buf[100];
     buf[0] = g_662be0[0];
     memset(buf + 1, 0, 99);
     if (!label_28858) {
-        if (!sub_4C70C0((int)tok, buf))
+        if (!ReadWord_4C70C0((int)tok, buf))
             return 0;
-        label_28858 = sub_4C7870(buf);
+        label_28858 = FindCommand_4C7870(buf);
     }
     *out = label_28858;
     if (!label_28858 && !remark_depth_28860)
@@ -808,14 +808,14 @@ char C_vt6239A8::sub_4C70E0(char* tok, RmsCmd_4C7900** out)
 // label and converts the word to an int through the atoi helper when the label
 // is not a plain name.
 MATCH_FUNC(0x4C7190)
-char C_vt6239A8::sub_4C7190(int tok, int* out)
+char C_vt6239A8::ReadInt_4C7190(int tok, int* out)
 {
     char buf[100];
     buf[0] = g_662be0[0];
     memset(buf + 1, 0, 99);
-    if (!sub_4C70C0(tok, buf))
+    if (!ReadWord_4C70C0(tok, buf))
         return 0;
-    RmsCmd_4C7900* c = sub_4C7870(buf);
+    RmsCmd_4C7900* c = FindCommand_4C7870(buf);
     if (c && !c->kind_64) {
         label_28858 = c;
         return 0;
@@ -831,17 +831,17 @@ char C_vt6239A8::sub_4C7190(int tok, int* out)
 // strcpy+return-1 block, reproduced with `goto fail_call/fail_label` labels
 // stacked after the loop and a function-scope command pointer `c`.
 MATCH_FUNC(0x4C7220)
-char C_vt6239A8::sub_4C7220(int tok, char* out)
+char C_vt6239A8::ReadString_4C7220(int tok, char* out)
 {
     char buf[100] = "";
     int count = 0;
     char more = 1;
     RmsCmd_4C7900* c = 0;
     while (1) {
-        if (!sub_4C70C0(tok, buf))
+        if (!ReadWord_4C70C0(tok, buf))
             goto fail_call;
         if (!count) {
-            c = sub_4C7870(buf);
+            c = FindCommand_4C7870(buf);
             if (c && !c->kind_64)
                 goto fail_label;
         }
@@ -889,12 +889,12 @@ fail_call:
 }
 
 MATCH_FUNC(0x4C7420)
-char C_vt6239A8::sub_4C7420(int tok, char* out)
+char C_vt6239A8::ReadName_4C7420(int tok, char* out)
 {
     char buf[100] = "";
-    if (!sub_4C70C0(tok, buf))
+    if (!ReadWord_4C70C0(tok, buf))
         return 0;
-    RmsCmd_4C7900* c = sub_4C7870(buf);
+    RmsCmd_4C7900* c = FindCommand_4C7870(buf);
     if (c && !c->kind_64) {
         label_28858 = c;
         return 0;
@@ -904,12 +904,12 @@ char C_vt6239A8::sub_4C7420(int tok, char* out)
 }
 
 MATCH_FUNC(0x4C74C0)
-char C_vt6239A8::sub_4C74C0(int tok, RmsCmd_4C7900** out)
+char C_vt6239A8::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
 {
     char buf[100] = "";
-    if (!sub_4C70C0(tok, buf))
+    if (!ReadWord_4C70C0(tok, buf))
         return 0;
-    RmsCmd_4C7900* c = sub_4C7870(buf);
+    RmsCmd_4C7900* c = FindCommand_4C7870(buf);
     *out = c;
     if (c && !c->kind_64) {
         label_28858 = c;
@@ -919,7 +919,7 @@ char C_vt6239A8::sub_4C74C0(int tok, RmsCmd_4C7900** out)
 }
 
 MATCH_FUNC(0x4C7540)
-void C_vt6239A8::sub_4C7540(char* s, int a, int b, int c, int d, int e, int f)
+void C_vt6239A8::DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
@@ -937,7 +937,7 @@ void C_vt6239A8::sub_4C7540(char* s, int a, int b, int c, int d, int e, int f)
         return;
     }
     while (p) {
-        int r = sub_4C77F0(p->name_00, s);
+        int r = CompareNames_4C77F0(p->name_00, s);
         if (r == 0) {
             sub_4378C0(g_73fe44, "ERROR: label (%s) allready defined.", s);
             return;
@@ -959,13 +959,13 @@ void C_vt6239A8::sub_4C7540(char* s, int a, int b, int c, int d, int e, int f)
 }
 
 MATCH_FUNC(0x4C7620)
-void C_vt6239A8::sub_4C7620(int a, int b, int c, int d, int e, int f)
+void C_vt6239A8::AddCommand_4C7620(int a, int b, int c, int d, int e, int f)
 {
-    sub_4C7660(g_6645c4->slot08_41C900(a), 0, b, c, d, e, f);
+    InsertSorted_4C7660(g_6645c4->GetStringStatic_020(a), 0, b, c, d, e, f);
 }
 
 MATCH_FUNC(0x4C7660)
-void C_vt6239A8::sub_4C7660(char* s, int a, int b, int c, int d, int e, int f)
+void C_vt6239A8::InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
@@ -983,7 +983,7 @@ void C_vt6239A8::sub_4C7660(char* s, int a, int b, int c, int d, int e, int f)
     }
     RmsCmd_4C7900** pp = &cmds_28854;
     while (*pp) {
-        if (sub_4C77F0((*pp)->name_00, s) > 0) {
+        if (CompareNames_4C77F0((*pp)->name_00, s) > 0) {
             node->right_74 = *pp;
             *pp = node;
             return;
@@ -997,7 +997,7 @@ void C_vt6239A8::sub_4C7660(char* s, int a, int b, int c, int d, int e, int f)
 }
 
 MATCH_FUNC(0x4C7730)
-RmsCmd_4C7900* C_vt6239A8::sub_4C7730(RmsCmd_4C7900* p, int n, char dir)
+RmsCmd_4C7900* C_vt6239A8::BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir)
 {
     if (n <= 2)
         return p;
@@ -1016,17 +1016,17 @@ RmsCmd_4C7900* C_vt6239A8::sub_4C7730(RmsCmd_4C7900* p, int n, char dir)
         }
     }
     if (dir) {
-        p->right_74 = sub_4C7730(p->right_74, n - half - 1, 1);
-        p->left_70 = sub_4C7730(p->left_70, half, 0);
+        p->right_74 = BalanceTree_4C7730(p->right_74, n - half - 1, 1);
+        p->left_70 = BalanceTree_4C7730(p->left_70, half, 0);
     } else {
-        p->right_74 = sub_4C7730(p->right_74, half, 1);
-        p->left_70 = sub_4C7730(p->left_70, n - half - 1, 0);
+        p->right_74 = BalanceTree_4C7730(p->right_74, half, 1);
+        p->left_70 = BalanceTree_4C7730(p->left_70, n - half - 1, 0);
     }
     return p;
 }
 
 MATCH_FUNC(0x4C77F0)
-int C_vt6239A8::sub_4C77F0(char* a, char* b)
+int C_vt6239A8::CompareNames_4C77F0(char* a, char* b)
 {
     int i = 0;
     if (!a || !b)
@@ -1041,11 +1041,11 @@ int C_vt6239A8::sub_4C77F0(char* a, char* b)
 }
 
 MATCH_FUNC(0x4C7870)
-RmsCmd_4C7900* C_vt6239A8::sub_4C7870(char* s)
+RmsCmd_4C7900* C_vt6239A8::FindCommand_4C7870(char* s)
 {
     RmsCmd_4C7900* p = cmds_28854;
     while (p) {
-        int r = sub_4C77F0(p->name_00, s);
+        int r = CompareNames_4C77F0(p->name_00, s);
         if (r == 0)
             return p;
         if (r > 0)
@@ -1057,12 +1057,12 @@ RmsCmd_4C7900* C_vt6239A8::sub_4C7870(char* s)
 }
 
 MATCH_FUNC(0x4C78B0)
-void C_vt6239A8::sub_4C78B0(RmsCmd_4C7900** pp)
+void C_vt6239A8::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 {
     if ((*pp)->left_70)
-        sub_4C78B0(&(*pp)->left_70);
+        FreeTree_4C78B0(&(*pp)->left_70);
     if ((*pp)->right_74)
-        sub_4C78B0(&(*pp)->right_74);
+        FreeTree_4C78B0(&(*pp)->right_74);
     sub_5F90B0(*pp);
     *pp = 0;
 }
@@ -1072,7 +1072,7 @@ void C_vt6239A8::sub_4C78B0(RmsCmd_4C7900** pp)
 // over that switch and reloads cmd (eax) per use. With <=6 of the 7 frame
 // vtable calls taking cmd, ours flips to ebp=2 and that region matches.
 WIP_FUNC(0x4C7900)
-char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
+char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
     char line[500] = "";
     char text[500] = "";
@@ -1082,28 +1082,28 @@ char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
 
     for (i = 0; i < 4 && cmd->arg_type_6c[i] > 0 && ok; i++) {
         if (cmd->arg_type_6c[i] == 5) {
-            if (!sub_4C7220(tok, arg_str_2f7ec[i]))
+            if (!ReadString_4C7220(tok, arg_str_2f7ec[i]))
                 ok = 0;
             else
                 sub_5FCE14(line, (char*)"%s %s", line, arg_str_2f7ec[i]);
         }
         if (cmd->arg_type_6c[i] == 1) {
-            if (!sub_4C7420(tok, arg_str_2f7ec[i]))
+            if (!ReadName_4C7420(tok, arg_str_2f7ec[i]))
                 ok = 0;
             else
                 sub_5FCE14(line, (char*)"%s %s", line, arg_str_2f7ec[i]);
         } else if (cmd->arg_type_6c[i] == 2) {
-            if (!sub_4C7190(tok, &arg_int_2f7dc[i]))
+            if (!ReadInt_4C7190(tok, &arg_int_2f7dc[i]))
                 ok = 0;
             else
                 sub_5FCE14(line, (char*)"%s %d", line, arg_int_2f7dc[i]);
         } else if (cmd->arg_type_6c[i] == 3) {
-            if (!sub_4C74C0(tok, &arg_cmd_2f97c[i]) || arg_cmd_2f97c[i] == 0)
+            if (!ReadCommand_4C74C0(tok, &arg_cmd_2f97c[i]) || arg_cmd_2f97c[i] == 0)
                 ok = 0;
             else
                 sub_5FCE14(line, (char*)"%s %s", line, arg_cmd_2f97c[i]);
         } else if (cmd->arg_type_6c[i] == 4) {
-            if (!sub_4C74C0(tok, &arg_cmd_2f97c[i]))
+            if (!ReadCommand_4C74C0(tok, &arg_cmd_2f97c[i]))
                 ok = 0;
             else
                 sub_5FCE14(line, (char*)"%s %s", line, arg_cmd_2f97c[i]);
@@ -1210,10 +1210,10 @@ char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
 
     switch (cmd->id_68) {
     case 0:
-        sub_4C7540(arg_str_2f7ec[0], 1, 0, 0, 0, 0, 0);
+        DefineLabel_4C7540(arg_str_2f7ec[0], 1, 0, 0, 0, 0, 0);
         return 1;
     case 2:
-        sub_4C7540(arg_str_2f7ec[0], 2, arg_int_2f7dc[1], 0, 0, 0, 0);
+        DefineLabel_4C7540(arg_str_2f7ec[0], 2, arg_int_2f7dc[1], 0, 0, 0, 0);
         return 1;
     case 0x45:
         remark_depth_28860++;
@@ -1222,11 +1222,11 @@ char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
         sub_4378C0(g_73fe44, "ERROR: end remark without begining remark");
         return 1;
     case 10:
-        sub_4C6E50(arg_str_2f7ec[0], 0);
+        ParseText_4C6E50(arg_str_2f7ec[0], 0);
         return 1;
     case 0x5c:
         sub_5FCE14(path, (char*)"%s%s", g_6645c4->field_24 + 0x187b, arg_str_2f7ec[0]);
-        sub_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
+        LoadScript_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
         return 1;
     case 0x0b:
     case 0x11:
@@ -1235,7 +1235,7 @@ char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
     case 0x2f:
     case 0x3e:
     case 0x4f:
-        sub_4C81C0(cmd->id_68);
+        SetFrame_4C81C0(cmd->id_68);
         return 1;
     case 0x43:
         if (in_brace_28864 == 0) {
@@ -1298,33 +1298,33 @@ char C_vt6239A8::Parse_4C7900(int tok, RmsCmd_4C7900* cmd)
 // 0x4C81C0 — enter a frame of reference: remember the id at +0x2885C and
 // flag/reset that section's state.
 MATCH_FUNC(0x4C81C0)
-void C_vt6239A8::sub_4C81C0(int id)
+void C_vt6239A8::SetFrame_4C81C0(int id)
 {
     frame_2885c = id;
     switch (id) {
     case 0x11:
-        flag_28851 = 1;
+        use_lands_28851 = 1;
         land_first_2f2b4 = -1;
         land_last_2f2b8 = -1;
         break;
     case 0x22:
-        flag_28850 = 1;
+        use_cliffs_28850 = 1;
         break;
     case 0x2a:
-        field_2f44c = -1;
-        flag_2884e = 1;
+        terrain_cur_2f44c = -1;
+        use_terrain_2884e = 1;
         break;
     case 0x2f:
-        flag_2884f = 1;
+        use_objects_2884f = 1;
         break;
     case 0x3e:
-        field_2f64c = -1;
-        flag_2884d = 1;
+        connect_cur_2f64c = -1;
+        use_connect_2884d = 1;
         break;
     case 0x4f:
-        flag_2884c = 1;
-        field_2f4b4 = -1;
-        field_2f4b8 = -1;
+        use_elev_2884c = 1;
+        elev_first_2f4b4 = -1;
+        elev_last_2f4b8 = -1;
         break;
     }
 }
@@ -1338,14 +1338,14 @@ void C_vt6239A8::sub_4C81C0(int id)
 // 1 in ecx. Tried matcher forms (combined base, split pointer, early-out ifs);
 // all keep the eax/eax double-lea shape. Parked.
 WIP_FUNC(0x4CC4F0)
-void C_vt6239A8::sub_4CC4F0(RmsCmd_4C7900* c)
+void C_vt6239A8::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
 {
-    M_4C8B20(c);
+    TerrainGeneration_4C8B20(c);
     if (in_brace_28864 != 0)
         return;
     if (c->id_68 != 0x2b)
         return;
-    char* rec = (char*)this + field_2f44c * 0x2c;
+    char* rec = (char*)this + terrain_cur_2f44c * 0x2c;
     if (*(int*)(rec + 0x23c3c) == 1)
         *(int*)(rec + 0x23c5c) = 1;
 }
@@ -1378,7 +1378,7 @@ void C_vt6239A8::Init_4C8222(int unused)
 // 0x4C8E20 — switch on (arg->+0x68) - 0x23 to copy the +0x2F7DC dword into
 // the +0x26F50 default pairs; values outside 0..6 log through 0x4378C0.
 MATCH_FUNC(0x4C8E20)
-char C_vt6239A8::M_4C8E20(RmsCmd_4C7900* a1)
+char C_vt6239A8::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68 + -0x23;
     int* b = (int*)((char*)this + 0x2f7dc);
@@ -1398,7 +1398,7 @@ char C_vt6239A8::M_4C8E20(RmsCmd_4C7900* a1)
 }
 
 MATCH_FUNC(0x4C82B0)
-char C_vt6239A8::M_4C82B0(RmsCmd_4C7900* a1)
+char C_vt6239A8::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68;
     if (v < 0xc || v > 0x10)
@@ -1415,7 +1415,7 @@ char C_vt6239A8::M_4C82B0(RmsCmd_4C7900* a1)
 // first test, like the original. Guest-only (RmsVt6239A8 vcall view).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C82E0)
-char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
+char C_vt6239A8::LandGeneration_4C82E0(RmsCmd_4C7900* c)
 {
     int i;
     if (in_brace_28864 == 0)
@@ -1427,8 +1427,8 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
             land_last_2f2b8 = land_count_28830;
             land_count_28830++;
             ((RmsVt6239A8*)this)->SetLand_30(land_first_2f2b4, 0);
-            b_2f2bc = 0;
-            b_2f2bd = 1;
+            player_lands_2f2bc = 0;
+            single_land_2f2bd = 1;
             return 1;
         case 0x14:
             i = land_count_28830;
@@ -1437,11 +1437,11 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
             for (; i <= land_last_2f2b8; i++)
                 ((RmsVt6239A8*)this)->SetLand_30(i, i - land_first_2f2b4 + 1);
             land_count_28830 += world_140->player_count_48 - 1;
-            b_2f2bc = 1;
-            b_2f2bd = 0;
+            player_lands_2f2bc = 1;
+            single_land_2f2bd = 0;
             return 1;
         case 0x13:
-            b_28834 = (unsigned char)arg_cmd_2f97c[0]->id_68;
+            base_terrain_28834 = (unsigned char)arg_cmd_2f97c[0]->id_68;
             return 1;
         default:
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
@@ -1457,7 +1457,7 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
     switch (c->id_68)
     {
     case 0x47:
-        if (b_2f2bd)
+        if (single_land_2f2bd)
         {
             land_27414[land_first_2f2b4].x_08 = arg_int_2f7dc[0] * width / 100;
             land_27414[land_first_2f2b4].y_0c = arg_int_2f7dc[1] * height / 100;
@@ -1495,11 +1495,11 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
         return 1;
     case 0x1b:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].b30 = (unsigned char)arg_int_2f7dc[0];
+            land_27414[i].fuzziness_30 = (unsigned char)arg_int_2f7dc[0];
         return 1;
     case 0x1c:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].b18 = (unsigned char)arg_int_2f7dc[0] + 10;
+            land_27414[i].zone_18 = (unsigned char)arg_int_2f7dc[0] + 10;
         return 1;
     case 0x1d:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
@@ -1509,35 +1509,35 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
             for (k = 1; k < n; k++)
                 if (world_140->players_4c[k]->IsAlly_1C(n))
                     break;
-            land_27414[i].b18 = (unsigned char)k + 1;
+            land_27414[i].zone_18 = (unsigned char)k + 1;
         }
         return 1;
     case 0x1e:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].b18 = (unsigned char)(rand_5FCA45() * (world_140->player_count_48 - 1) / 0x7fff) + 2;
+            land_27414[i].zone_18 = (unsigned char)(rand_5FCA45() * (world_140->player_count_48 - 1) / 0x7fff) + 2;
         return 1;
     case 0x1f:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].f14 = arg_int_2f7dc[0];
+            land_27414[i].zone_avoid_14 = arg_int_2f7dc[0];
         return 1;
     case 0x48:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            pos_2691c[i].f08 = arg_int_2f7dc[0] + 10;
+            pos_2691c[i].land_id_08 = arg_int_2f7dc[0] + 10;
         return 1;
     case 0x16:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].f10 = arg_int_2f7dc[0];
+            land_27414[i].base_size_10 = arg_int_2f7dc[0];
         return 1;
     case 0x49:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            land_27414[i].f1c = arg_int_2f7dc[0];
+            land_27414[i].clumping_1c = arg_int_2f7dc[0];
         return 1;
     case 0x56:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
-            arr_2f2c0[i] = arg_int_2f7dc[0];
+            min_dist_2f2c0[i] = arg_int_2f7dc[0];
         return 1;
     case 0x21:
-        if (b_2f2bd)
+        if (single_land_2f2bd)
         {
             int v = arg_int_2f7dc[0];
             if (v < 0 && v > 9)
@@ -1548,17 +1548,17 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
             if (v >= world_140->player_count_48)
             {
                 sub_4378C0_2(g_73fe44, (const char*)0x653e84);
-                if (b_2f2bd)
+                if (single_land_2f2bd)
                 {
                     land_count_28830--;
-                    field_26f4c--;
+                    pos_count_26f4c--;
                 }
-                b_2f2bd = 0;
+                single_land_2f2bd = 0;
                 return 1;
             }
-            pos_2691c[land_first_2f2b4].f0c = v;
-            if (pos_2691c[land_first_2f2b4].f08 == 0)
-                pos_2691c[land_first_2f2b4].f08 = 1;
+            pos_2691c[land_first_2f2b4].player_0c = v;
+            if (pos_2691c[land_first_2f2b4].land_id_08 == 0)
+                pos_2691c[land_first_2f2b4].land_id_08 = 1;
             return 1;
         }
         sub_4378C0_2(g_73fe44, (const char*)0x653e58);
@@ -1574,32 +1574,32 @@ char C_vt6239A8::Cmd14_4C82E0(RmsCmd_4C7900* c)
 // for index a1 (typed land/pos fields; the earlier char* casts let VC6 hoist
 // the byte store).
 MATCH_FUNC(0x4C8A60)
-void C_vt6239A8::M_4C8A60(int a1, int a2)
+void C_vt6239A8::SetLand_4C8A60(int a1, int a2)
 {
-    pos_2691c[a1].f0c = a2;
+    pos_2691c[a1].player_0c = a2;
     if (a2 > 0)
-        pos_2691c[a1].f08 = 1;
+        pos_2691c[a1].land_id_08 = 1;
     else
-        pos_2691c[a1].f08 = 0;
-    field_26f4c = a1 + 1;
+        pos_2691c[a1].land_id_08 = 0;
+    pos_count_26f4c = a1 + 1;
     land_27414[a1].left_20 = 0;
     land_27414[a1].top_24 = 0;
     land_27414[a1].right_28 = width;
     land_27414[a1].bottom_2c = height;
-    land_27414[a1].f1c = 8;
-    land_27414[a1].b18 = (unsigned char)a2;
-    land_27414[a1].f14 = 0;
-    land_27414[a1].b30 = 0x14;
-    land_27414[a1].f10 = 3;
+    land_27414[a1].clumping_1c = 8;
+    land_27414[a1].zone_18 = (unsigned char)a2;
+    land_27414[a1].zone_avoid_14 = 0;
+    land_27414[a1].fuzziness_30 = 0x14;
+    land_27414[a1].base_size_10 = 3;
     land_27414[a1].x_08 = -1;
     land_27414[a1].y_0c = -1;
     land_27414[a1].area_00 = height * width;
-    arr_2f2c0[a1] = -1;
+    min_dist_2f2c0[a1] = -1;
 }
 
 // 0x4C8B20 — row-table record fill/update. On the first call (state +0x28864
 // zero) category 0x2b takes the next free row from +0x24D38 and seeds the
-// 0x3C-byte record fields (+0x23C34 row base) plus the +0x2F450 byte and the
+// 0x2C-byte record fields (+0x23C34 row base) plus the +0x2F450 byte and the
 // +0xD02 row's first dword; afterwards a sparse switch on the category fills
 // one record field, the byte or the +0xD02 dword from the +0x2F97C/+0x2F7DC/
 // +0x2F7E0 values; invalid category/negative row log and return.
@@ -1609,8 +1609,10 @@ void C_vt6239A8::M_4C8A60(int a1, int a2)
 // arg at [esp+0xc] and scales idx via `lea esi,[idx*5]; lea eax,[idx+esi*2]`;
 // ours folds `1` (mov al,1) and `lea eax,[eax+eax*2]; lea eax,[eax+eax*4]`.
 // Tried an `int ok=1` local (still folded), `(char)ok`, literal paths; same.
+// S8: the row stride is 0x2C (`lea [i*5]; lea [i+that*2]` = i*11, then *4),
+// matching RmsTerr6239A8 and 0x4CC4F0; this body used 0x3C before.
 WIP_FUNC(0x4C8B20)
-char C_vt6239A8::M_4C8B20(RmsCmd_4C7900* a1)
+char C_vt6239A8::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
 {
     int ok = 1;
     if (in_brace_28864 == 0)
@@ -1620,18 +1622,18 @@ char C_vt6239A8::M_4C8B20(RmsCmd_4C7900* a1)
         int row = *(int*)((char*)this + 0x24d38);
         *(int*)((char*)this + 0x2f44c) = row;
         *(int*)((char*)this + 0x24d38) = row + 1;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 8) =
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 8) =
             *(int*)(*(int*)((char*)this + 0x2f97c) + 0x68);
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c) =
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c) =
             *(int*)((char*)this + 0x14);
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0xc) = ok;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x10) = 0;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x18) = 0x14;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x1c) = 0;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0xc) = ok;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x10) = 0;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x18) = 0x14;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x1c) = 0;
         *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = 0;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x20) = 0;
-        *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x3c) = 0xff;
-        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x28) = 0;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x20) = 0;
+        *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x2c) = 0xff;
+        *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x28) = 0;
         return ok;
     }
     if (*(int*)((char*)this + 0x2f44c) < 0)
@@ -1641,31 +1643,31 @@ char C_vt6239A8::M_4C8B20(RmsCmd_4C7900* a1)
         switch (a1->id_68)
         {
         case 0x13:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x14) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x14) =
                 *(int*)(*(int*)((char*)this + 0x2f97c) + 0x68);
             break;
         case 0x12:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c) =
                 -*(int*)((char*)this + 0x2f7dc);
             break;
         case 0x4a:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c) =
                 *(int*)((char*)this + 0x2f7dc);
             break;
         case 0x2d:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0xc) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0xc) =
                 *(int*)((char*)this + 0x2f7dc);
             break;
         case 0x2e:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x10) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x10) =
                 *(int*)((char*)this + 0x2f7dc);
             break;
         case 0x49:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x18) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x18) =
                 *(int*)((char*)this + 0x2f7dc);
             break;
         case 0x4d:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x1c) = ok;
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x1c) = ok;
             break;
         case 0x4b:
             *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = 2;
@@ -1674,13 +1676,13 @@ char C_vt6239A8::M_4C8B20(RmsCmd_4C7900* a1)
             *(char*)((char*)this + *(int*)((char*)this + 0x2f44c) + 0x2f450) = (char)ok;
             break;
         case 0x58:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x20) =
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x20) =
                 *(int*)((char*)this + 0x2f7dc);
-            *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x3c) =
+            *(int*)((char*)this + (*(int*)((char*)this + 0x2f44c) + 0xd02) * 0x2c) =
                 *(int*)((char*)this + 0x2f7e0);
             break;
         case 0x59:
-            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x3c + 0x28) = ok;
+            *(int*)((char*)((char*)this + 0x23c34) + *(int*)((char*)this + 0x2f44c) * 0x2c + 0x28) = ok;
             break;
         default:
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
@@ -1700,7 +1702,7 @@ char C_vt6239A8::M_4C8B20(RmsCmd_4C7900* a1)
 // folds -1/-1 immediates with 1 hoisted in eax; final row store reload order
 // also differs. permute.py 6 rounds/60 variants kept 71 diff lines.
 WIP_FUNC(0x4C94B0)
-char C_vt6239A8::M_4C94B0(RmsCmd_4C7900* a1)
+char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {
     if (in_brace_28864 == 0)
     {
@@ -1790,7 +1792,7 @@ char C_vt6239A8::M_4C94B0(RmsCmd_4C7900* a1)
 // arm's counter/base pair rotates (counter edx/base eax ours vs eax/edx orig).
 // Tried shared vs per-arm counters and member-bound loops; no change.
 WIP_FUNC(0x4C96D0)
-char C_vt6239A8::M_4C96D0(RmsCmd_4C7900* a1)
+char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
 {
     if (in_brace_28864 == 0)
     {

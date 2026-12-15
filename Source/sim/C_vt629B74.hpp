@@ -39,6 +39,7 @@ struct Ai629B74 {
     Player629B74* player_5278;    // +0x5278
 };
 
+// engine: TribeStrategyAIModule
 class C_vt629B74 {
 public:
     void* vtbl_00;                // +0x000

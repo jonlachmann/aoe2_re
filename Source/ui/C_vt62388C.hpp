@@ -12,16 +12,16 @@ struct RmZone_62388C {
     char pad_05[3];
     int x_08;                     // +0x08 seed centre
     int y_0c;                     // +0x0C
-    int size_10;                  // +0x10 seed half-size
-    int radius_14;                // +0x14
-    unsigned char id_18;          // +0x18
+    int base_size_10;                  // +0x10 seed half-size
+    int zone_avoid_14;                // +0x14
+    unsigned char zone_18;          // +0x18
     char pad_19[3];
-    int weight_1c;                // +0x1C growth weight (0x4C33C0)
+    int clumping_1c;                // +0x1C growth weight (0x4C33C0)
     int x0_20;                    // +0x20 border box
     int y0_24;                    // +0x24
     int x1_28;                    // +0x28
     int y1_2c;                    // +0x2C
-    unsigned char weight_30;      // +0x30 distance-penalty weight (0x4C32F0)
+    unsigned char fuzziness_30;      // +0x30 distance-penalty weight (0x4C32F0)
     char pad_31[3];
 };
 
@@ -37,12 +37,12 @@ public:
     int* buf_28;                  // +0x28
     char pad_2c[0x38 - 0x2c];
     RmZone_62388C zones_38[99];   // +0x38 (through +0x1454)
-    int f1454;                    // +0x1454 zone count
+    int zone_count_1454;                    // +0x1454 zone count
     unsigned char f1458;          // +0x1458
     char pad_1459[0x1470 - 0x1459];
 
     C_vt62388C* Init_4C3030(int a1, int a2, void* a3);
-    char M_4C3090();
-    unsigned char Score_4C32F0(int x, int y, int idx);
-    char M_4C33C0();
+    char Generate_4C3090();
+    unsigned char DistPenalty_4C32F0(int x, int y, int idx);
+    char GrowLands_4C33C0();
 };

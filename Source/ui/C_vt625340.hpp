@@ -9,9 +9,9 @@
 class C_vt625340 : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* field_7e4;        // +0x7E4 full-screen text
-    C_vt621F6C* field_7e8;        // +0x7E8 OK button
-    C_vt621F6C* field_7ec;        // +0x7EC hidden-frame button (id 0x3EA)
+    C_vt621F6C* text_7e4;        // +0x7E4 full-screen text
+    C_vt621F6C* ok_btn_7e8;        // +0x7E8 OK button
+    C_vt621F6C* x_btn_7ec;        // +0x7EC hidden-frame button (id 0x3EA)
     C_vt625340* D_4F24F0(int flags);   // 0x4F24F0 scalar deleting dtor (slot 0)
     int Notify_4F2580(C_vt621F6C* who, int code, int a3, int a4);   // slot +0xC4
 };

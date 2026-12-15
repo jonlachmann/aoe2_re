@@ -120,7 +120,7 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
 WIP_FUNC(0x549480)
-void C_vt628FE4::M_549480(char ok)
+void C_vt628FE4::Activate_549480(char ok)
 {
     Stop_54A720(0);
     if (ok) {
@@ -135,17 +135,17 @@ void C_vt628FE4::M_549480(char ok)
                     x_20 = -1.0f;
                     y_24 = -1.0f;
                     z_28 = -1.0f;
-                    SetCode_5C(8);
+                    SetState_5C(8);
                     return;
                 }
             }
-            SetCode_5C(4);
+            SetState_5C(4);
             return;
         }
-        SetCode_5C(3);
+        SetState_5C(3);
         return;
     }
-    SetCode_5C(3);
+    SetState_5C(3);
 }
 
 // 0x549B20 — slot +0x28 update: drop dead/foreign targets, then step the
@@ -194,30 +194,30 @@ char C_vt628FE4::Update_549B20()
         case 4:
             SetTarget_54(0);
             if (state_0c == 11) {
-                SetCode_5C(11);
+                SetState_5C(11);
                 return 0;
             }
-            SetCode_5C(15);
+            SetState_5C(15);
             return 0;
         case 3:
             if (unit_08->owner_0c->IsHuman_48F970() == 1) {
-                SetCode_5C(13);
+                SetState_5C(13);
                 return 0;
             }
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         case 1:
         case 2:
         case 5:
             if (state_0c == 11) {
-                SetCode_5C(3);
+                SetState_5C(3);
                 return 0;
             }
             if (unit_08->owner_0c->IsHuman_48F970() == 1) {
-                SetCode_5C(1);
+                SetState_5C(1);
                 return 0;
             }
-            SetCode_5C(2);
+            SetState_5C(2);
             return 0;
         }
         break;
@@ -228,32 +228,32 @@ char C_vt628FE4::Update_549B20()
             if (t->owner_0c != pl && (t->x_38 != x_20 || t->y_3c != y_24)
                 && pl->vis_88->Get_5DDB50((int)t->x_38, (int)t->y_3c) != 15) {
                 SetTarget_54(0);
-                SetCode_5C(4);
+                SetState_5C(4);
             }
         }
         switch (sub_34->State_10()) {
         case 4:
         case 5:
             SetTarget_54(0);
-            SetCode_5C(11);
+            SetState_5C(11);
             return 0;
         case 3:
             if (unit_08->owner_0c->IsHuman_48F970() == 1) {
-                SetCode_5C(13);
+                SetState_5C(13);
                 return 0;
             }
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         case 1:
         case 2:
-            SetCode_5C(6);
+            SetState_5C(6);
             return 0;
         }
         break;
     }
     case 6:
         if (!target_10) {
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         }
         if (!((C_vt61CE24*)unit_08)->Turn_48CC70((C_vt61CE24*)target_10, 0, 0))
@@ -261,23 +261,23 @@ char C_vt628FE4::Update_549B20()
         if (target_10->f44 <= 0.0f
             && !((C_vt61CE24*)unit_08)->M_407BC0(target_10->master_08->id_10)) {
             SetTarget_54(0);
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         }
-        SetCode_5C(0xca);
+        SetState_5C(0xca);
         return 0;
     case 0xca:
         if (!target_10) {
             if (unit_08->f44 > 0.0f) {
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 0;
             }
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         }
         Scan_54A7B0();
         if (target_10->owner_0c == unit_08->owner_0c) {
-            SetCode_5C(7);
+            SetState_5C(7);
             return 0;
         }
         break;
@@ -285,22 +285,22 @@ char C_vt628FE4::Update_549B20()
         T628FE4Obj* t = target_10;
         if (!t) {
             if (unit_08->f44 > 0.0f) {
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 0;
             }
-            SetCode_5C(3);
+            SetState_5C(3);
             return 0;
         }
         T628FE4Obj* u = unit_08;
         T628FE4Player* pl = u->owner_0c;
         if (t->owner_0c != pl) {
-            SetCode_5C(0xca);
+            SetState_5C(0xca);
             return 0;
         }
         float dx = t->x_38 - u->x_38;
         float dy = t->y_3c - u->y_3c;
         if (dx > 1.0f || dx < -1.0f || dy > 1.0f || dy < -1.0f) {
-            SetCode_5C(4);
+            SetState_5C(4);
             return 0;
         }
         float amt;
@@ -331,7 +331,7 @@ char C_vt628FE4::Update_549B20()
         if (fabs(unit_08->f44 - lim) < 0.5
             || (target_10->f44 <= 0.0f
                 && !((C_vt61CE24*)unit_08)->M_407BC0(target_10->master_08->id_10)))
-            SetCode_5C(8);
+            SetState_5C(8);
         return 0;
     }
     case 8:
@@ -339,7 +339,7 @@ char C_vt628FE4::Update_549B20()
             f2c += unit_08->owner_0c->world_8c->step_a8;
             if (f2c > 0.0) {
                 f2c = 0;
-                SetCode_5C(8);
+                SetState_5C(8);
                 return 0;
             }
             return 0;
@@ -367,21 +367,21 @@ char C_vt628FE4::Update_549B20()
             unit_08->Set_88(-1, 0);
             if (target_10) {
                 SetTarget2_58(0);
-                SetCode_5C(4);
+                SetState_5C(4);
                 return 0;
             }
             if (x_20 != -1.0f && y_24 != -1.0f && task_30->b28) {
-                SetCode_5C(11);
+                SetState_5C(11);
                 return 0;
             }
             if (unit_08->owner_0c->IsHuman_48F970() == 1) {
-                SetCode_5C(1);
+                SetState_5C(1);
                 return 0;
             }
-            SetCode_5C(2);
+            SetState_5C(2);
             return 0;
             }
-            SetCode_5C(8);
+            SetState_5C(8);
             return 0;
         }
         break;
@@ -390,10 +390,10 @@ char C_vt628FE4::Update_549B20()
     case 13:
         ((C_vt61CE24*)unit_08)->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x278, 0, 0);
         if (unit_08->owner_0c->IsHuman_48F970() == 1) {
-            SetCode_5C(1);
+            SetState_5C(1);
             return 3;
         }
-        SetCode_5C(2);
+        SetState_5C(2);
         return 3;
     }
     return 0;
@@ -406,7 +406,7 @@ char C_vt628FE4::Update_549B20()
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
 WIP_FUNC(0x54A470)
-int C_vt628FE4::M_54A470(T628FE4Obj* o, float x, float y, float z)
+int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
 {
     int id = -1;
     switch (unit_08->res_4c) {
@@ -432,7 +432,7 @@ int C_vt628FE4::M_54A470(T628FE4Obj* o, float x, float y, float z)
             y_24 = -1.0f;
             z_28 = -1.0f;
             SetTarget2_58(o);
-            SetCode_5C(8);
+            SetState_5C(8);
         }
         return 1;
     }
@@ -440,7 +440,7 @@ int C_vt628FE4::M_54A470(T628FE4Obj* o, float x, float y, float z)
     y_24 = y;
     z_28 = z;
     SetTarget_54(0);
-    SetCode_5C(0xf);
+    SetState_5C(0xf);
     return 1;
 }
 
@@ -450,7 +450,7 @@ int C_vt628FE4::M_54A470(T628FE4Obj* o, float x, float y, float z)
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
 WIP_FUNC(0x54A5A0)
-int C_vt628FE4::M_54A5A0(T628FE4Obj* o, float x, float y, float z)
+int C_vt628FE4::Work_54A5A0(T628FE4Obj* o, float x, float y, float z)
 {
     if (o) {
         if (o == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -466,7 +466,7 @@ int C_vt628FE4::M_54A5A0(T628FE4Obj* o, float x, float y, float z)
             y_24 = -1.0f;
             z_28 = -1.0f;
             SetTarget2_58(o);
-            SetCode_5C(8);
+            SetState_5C(8);
             return 1;
             }
         }
@@ -476,14 +476,14 @@ int C_vt628FE4::M_54A5A0(T628FE4Obj* o, float x, float y, float z)
         z_28 = o->z_40;
         SetTarget2_58(0);
         Stop_54A720(0);
-        SetCode_5C(4);
+        SetState_5C(4);
         return 1;
     }
     x_20 = x;
     y_24 = y;
     z_28 = z;
     SetTarget_54(0);
-    SetCode_5C(0xf);
+    SetState_5C(0xf);
     return 1;
 }
 

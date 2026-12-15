@@ -56,7 +56,7 @@ public:
     virtual void InitPlayers_068(struct TWorldScen* setup); // +0x68 0x5E5200
     virtual char Init_06c(struct TWorldScen* scen); // +0x6C 0x5E5B30
     virtual void Save_070(int fd, int a2);      // +0x70 0x5E6A70
-    virtual void slot_074();
+    virtual void AddPlayer_074();
     virtual void Load_078(int fd);              // +0x78 0x5E7CB0
     virtual char Load_07c(struct TWorldScen* scen); // +0x7C 0x5E7A00
     virtual char Load_080(int scen, struct TWorldScen* setup); // +0x80 0x5E7710
@@ -74,18 +74,18 @@ public:
     virtual void WriteStatus_0b0(void* f, int full);
     virtual void Destroy_0b4(int flag);     // +0xB4 deleting destructor (0x5B57F0)
     virtual void slot_0b8();
-    virtual void slot_0bc(void* scen);
+    virtual void AssignColors_0bc(struct TWorldScen* scen);
     virtual char Load_0c0(char* dir, char* name);  // +0xC0 load by name (0x5B5740)
     virtual char Load_0c4(char* dir, void* a, void* b);  // +0xC4 load (0x5B57F0)
     virtual void SoundsInit_0c8();              // +0xC8 0x5E45E0
-    virtual void slot_0cc();
+    virtual void Shutdown_0cc();
     virtual char Update_0d0();
     virtual void Timeout_0d4();
     virtual char slot_0d8();                    // +0xD8 (0x44C412 tests the byte)
     virtual void PostUpdate_0dc();
     virtual void LoadGame_0e0(int fd, int full);   // +0xE0 (0x5E48C0)
     virtual unsigned char Load_0e4(char* name, int mode);  // +0xE4 load a saved game (0x5B84F0)
-    virtual void slot_0e8();
+    virtual void Start_0e8();
     virtual unsigned char Start_0ec(void* setup, int a2);  // +0xEC new world from a setup block (0x5E5A00)
     virtual char Save_0f0(char* path, int a2, int a3); // +0xF0 save game (0x4321B0)
     virtual void Save_0f4(char* name);         // +0xF4 0x5E7250 save to a file
@@ -93,9 +93,9 @@ public:
     virtual char Save_0fc(char* name);         // +0xFC save to <save dir><name> (0x5E7290)
     virtual void Save_100(int fd, char* name); // +0x100
     virtual void slot_104();
-    virtual void slot_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
-    virtual void slot_10c(void* world);       // +0x10C 0x5E4250
-    virtual void Init6C_110(int a1, void* a2); // +0x110 0x5E41F0
+    virtual void InitSounds_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
+    virtual void Init6C_10c(C_vt62D238* world);       // +0x10C 0x5E4250
+    virtual void Init6C_110(int a1, C_vt62D238* a2); // +0x110 0x5E41F0
 
     char Init_5E3C00(void* f);         // 0x5E3C00 (slot +0x00)
     char Load_5E3D90(char* out_name, char* in_name); // 0x5E3D90 init from text, then slot +0xF4
@@ -114,7 +114,7 @@ public:
                         class TWorldSound** sounds, char* a9); // 0x5E3B50 (slot +0x28)
     char LoadEntry_5E3DE0(int fd, short id, char flag); // 0x5E3DE0 (slot +0x30)
     void Init6C_5E41F0(int a1, int a2);  // 0x5E41F0 (slot +0x110)
-    void Init6C_5E4250(void* w);         // 0x5E4250 (slot +0x10C)
+    void Init6C_5E4250(C_vt62D238* w);         // 0x5E4250 (slot +0x10C)
     void LoadMap_5E42B0(int fd, int a2); // 0x5E42B0 (slot +0x4C)
     void Load58_5E4320(int fd);          // 0x5E4320 (slot +0x50)
     void LoadSim_5E4390(int fd, int a2); // 0x5E4390 (slot +0x58)
@@ -140,7 +140,7 @@ public:
     char Save_5E6E50(char* name, int mode, char a3); // 0x5E6E50 (slot +0xF0)
     void Save_5E7330(int fd, char* name); // 0x5E7330 (slot +0x100)
     static bool M_5E51F0();
-    void M_5CD6B0();                          // 0x5CD6B0
+    void SendZoneScore_5CD6B0();                          // 0x5CD6B0
     void SyncA_5E5C70(unsigned now);   // 0x5E5C70
     void SyncB_5E5CB0(unsigned now);   // 0x5E5CB0
     void ClearEffects_5EAF10();        // 0x5EAF10
@@ -226,7 +226,7 @@ public:
     short entry_count_50;                     // +0x50
     short pad_052;
     class TWorldEntry** entries_54;           // +0x54 (filled by slot +0x30)
-    int field_58;                             // +0x58
+    int tech_58;                             // +0x58
     short tbl_rows_5c;                        // +0x5C
     short tbl_cols_5e;                        // +0x5E
     int** tbl_60;                             // +0x60 [rows][cols] dwords
@@ -238,8 +238,8 @@ public:
     short color_count_78;                     // +0x78
     short pad_07a;
     class TWorldColor** colors_7c;            // +0x7C
-    int field_80;                             // +0x80 next free id >= 0 (0x5EA470; 0x5E3090)
-    int field_84;                             // +0x84 next negative id, counts down (0x5EA4D0; 0x5E4660: -2)
+    int next_id_80;                             // +0x80 next free id >= 0 (0x5EA470; 0x5E3090)
+    int next_neg_id_84;                             // +0x84 next negative id, counts down (0x5EA4D0; 0x5E4660: -2)
     int fixed_id_88;                          // +0x88 id handed out while +0x8C is set
     unsigned char fixed_8c;                   // +0x8C (cleared by 0x5EA510 on replace)
     char pad_08d[3];
@@ -252,10 +252,10 @@ public:
     int field_a4;                             // +0xA4
     float delta_sec_a8;                       // +0xA8
     int* ids_ac;                              // +0xAC
-    int field_b0;                             // +0xB0 registered ids (0x5EA510)
+    int id_used_b0;                             // +0xB0 registered ids (0x5EA510)
     int id_count_b4;                          // +0xB4 capacity of ids_ac
     int* neg_ids_b8;                          // +0xB8
-    int field_bc;                             // +0xBC registered negative ids
+    int neg_id_used_bc;                             // +0xBC registered negative ids
     int neg_id_count_c0;                      // +0xC0 capacity of neg_ids_b8
     int field_c4;                             // +0xC4 (0x5E68E0: -1 = none)
     int field_c8;                             // +0xC8
@@ -265,7 +265,7 @@ public:
     class TWorldList* lists_f8[7];            // +0xF8..+0x110 (0x5EA880: ids 10,20,30,40,50,60,25)
     unsigned base_ms_114;                     // +0x114
     int scaled_ms_118;                        // +0x118
-    int field_11c;                            // +0x11C player index (0x5EA1F0)
+    int player_index_11c;                            // +0x11C player index (0x5EA1F0)
     char autosave_120[0x64];                  // +0x120 last auto-save name (0x5E4E80)
     int autosave_n_184;                       // +0x184 auto-save counter
     int timeout_188;                          // +0x188

@@ -7,9 +7,9 @@ class S4779C8;   // graphic record (ui/C_vt621110.hpp)
 
 // Type-10 master object record (vtable 0x621200), size 0xC4: base of the DAT
 // unit-type chain 10 -> 20 (C_vt620D6C) -> 25/30 -> 40 -> 50 -> 60 -> 70 -> 80.
-// The anonymous unions carry the names the derived-class bodies use for the
-// same bytes (C_vt621110 placement code); pointer fields are GPTR (4 bytes
-// natively too).
+// engine: RGE_Master_Static_Object. Field names follow the DAT load order
+// (0x4781E0) with genieutils' unit attribute names; pointer fields are GPTR
+// (4 bytes natively too).
 class S4781E0 {
 public:
     GPTR(void) vtbl;        // +0x00
@@ -18,141 +18,84 @@ public:
         unsigned char type_04;
     };
     char pad5[3];
-    GPTR(void) buf8;        // +0x08 name
-    short fc;               // +0x0c
-    short fe;               // +0x0e
-    union {
-        short f10;          // +0x10 master id
-        short id_10;
-    };
-    short f12;              // +0x12
-    short f14;              // +0x14
-    union {
-        short f16;          // +0x16 class
-        short cls_16;
-    };
-    union {
-        GPTR(void) f18;     // +0x18 standing graphic
-        GPTR(S4779C8) field_18;
-    };
-    GPTR(void) f1c;         // +0x1c
-    GPTR(void) f20;         // +0x20
-    GPTR(void) f24;         // +0x24
-    char f28;               // +0x28
+    GPTR(void) name_08;     // +0x08 name
+    short lang_name_0c;     // +0x0c language DLL name id
+    short lang_creation_0e; // +0x0e language DLL creation id (data >= 10.34)
+    short id_10;            // +0x10 master id
+    short copy_id_12;       // +0x12 copy id (table-load source)
+    short base_id_14;       // +0x14 base id
+    short cls_16;           // +0x16 class
+    GPTR(S4779C8) standing_graphic_18;  // +0x18
+    GPTR(void) standing_graphic2_1c;    // +0x1c
+    GPTR(void) dying_graphic_20;        // +0x20
+    GPTR(void) undead_graphic_24;       // +0x24
+    char death_mode_28;     // +0x28
     char pad29;
-    short f2a;              // +0x2a
-    float f2c;              // +0x2c
-    char f30;               // +0x30
+    short hit_points_2a;    // +0x2a
+    float line_of_sight_2c; // +0x2c
+    char garrison_capacity_30;  // +0x30
     char pad31[3];
-    union {
-        float f34;          // +0x34
-        float radius_x_34;
-    };
-    union {
-        float f38;          // +0x38
-        float radius_y_38;
-    };
-    union {
-        int f3c;            // +0x3c
-        float height_3C;
-    };
-    GPTR(void) f40;         // +0x40
-    GPTR(void) f44;         // +0x44
-    GPTR(void) f48;         // +0x48
-    GPTR(void) f4c;         // +0x4c
-    short f50;              // +0x50
-    char f52;               // +0x52
-    union {
-        char f53;           // +0x53
-        unsigned char flag_53;
-    };
-    short f54;              // +0x54
-    char f56;               // +0x56
+    float radius_x_34;      // +0x34 collision size x
+    float radius_y_38;      // +0x38 collision size y
+    float height_3c;        // +0x3c collision size z
+    GPTR(void) selection_sound_40;  // +0x40
+    GPTR(void) train_sound_44;      // +0x44
+    GPTR(void) dying_sound_48;      // +0x48
+    GPTR(void) damage_sound_4c;     // +0x4c
+    short dead_unit_id_50;  // +0x50
+    char sort_number_52;    // +0x52
+    unsigned char can_be_built_on_53;   // +0x53
+    short icon_id_54;       // +0x54
+    char hide_in_editor_56; // +0x56
     char pad57;
-    short f58;              // +0x58
-    char f5a;               // +0x5a
-    char f5b;               // +0x5b
-    union {
-        short f5c;          // +0x5c
-        short border_terrain_a_5C;
-    };
-    union {
-        short f5e;          // +0x5e
-        short border_terrain_b_5E;
-    };
-    union {
-        short f60;          // +0x60
-        short foundation_a_60;
-    };
-    union {
-        short f62;          // +0x62
-        short foundation_b_62;
-    };
-    union {
-        int f64;            // +0x64
-        float alt_radius_x_64;
-    };
-    union {
-        int f68;            // +0x68
-        float alt_radius_y_68;
-    };
-    union {
-        char f6c;           // +0x6c
-        unsigned char terrain_mode_6C;
-    };
-    char f6d;               // +0x6d
-    union {
-        short f6e;          // +0x6e
-        short terrain_table_6E;
-    };
-    char f70;               // +0x70
+    short portrait_58;      // +0x58 old portrait picture
+    char enabled_5a;        // +0x5a
+    char disabled_5b;       // +0x5b (data >= 11.48)
+    short border_terrain_a_5C;  // +0x5c placement side terrain
+    short border_terrain_b_5E;  // +0x5e
+    short foundation_a_60;  // +0x60 placement terrain
+    short foundation_b_62;  // +0x62
+    float alt_radius_x_64;  // +0x64 clearance size x
+    float alt_radius_y_68;  // +0x68 clearance size y
+    unsigned char terrain_mode_6C;  // +0x6c hill mode
+    char fog_visibility_6d; // +0x6d
+    short terrain_table_6E; // +0x6e terrain restriction
+    char fly_mode_70;       // +0x70
     char pad71;
-    short f72[3];           // +0x72
-    float f78[3];           // +0x78
-    short f84;              // +0x84
+    short resource_type_72[3];      // +0x72 resource storages: type
+    float resource_amount_78[3];    // +0x78 amount
+    short resource_capacity_84;     // +0x84
     short pad86;
-    int f88;                // +0x88
-    int f8c;                // +0x8c
-    char f90[3];            // +0x90
-    char f93;               // +0x93
-    char f94;               // +0x94
-    char f95;               // +0x95
-    char f96;               // +0x96
-    char f97;               // +0x97
-    char f98;               // +0x98
-    char f99;               // +0x99
-    char f9a;               // +0x9a
-    unsigned char f9b;      // +0x9b
-    GPTR(S4781E0Entry) f9c; // +0x9c
-    char fa0;               // +0xa0
-    char fa1;               // +0xa1
-    char fa2;               // +0xa2
+    float resource_decay_88;        // +0x88
+    float multiple_attribute_mode_8c;  // +0x8c
+    char resource_mode_90[3];       // +0x90 storage mode
+    char blast_level_93;    // +0x93
+    char combat_level_94;   // +0x94
+    char interaction_mode_95;   // +0x95
+    char minimap_mode_96;   // +0x96
+    char interface_kind_97; // +0x97
+    char minimap_color_98;  // +0x98
+    char attack_reaction_99;    // +0x99
+    char convert_terrain_9a;    // +0x9a
+    unsigned char damage_graphic_count_9b;  // +0x9b
+    GPTR(S4781E0Entry) damage_graphics_9c;  // +0x9c
+    char occlusion_mode_a0; // +0xa0 (data >= 9.15)
+    char obstruction_type_a1;   // +0xa1 (data >= 9.53)
+    char obstruction_class_a2;  // +0xa2 (data >= 9.56)
     char pada3;
-    int fa4;                // +0xa4
-    int fa8;                // +0xa8
-    int fac;                // +0xac
-    union {
-        char fb0;           // +0xb0 pooled (make slot)
-        char field_B0;
-    };
-    char fb1;               // +0xb1
-    char fb2;               // +0xb2
-    char fb3;               // +0xb3
-    union {
-        char fb4;           // +0xb4 (bit 0: 0x5D5210 outline arg)
-        unsigned char field_B4;
-    };
-    char fb5;               // +0xb5
+    int lang_help_a4;       // +0xa4 language DLL help id
+    int lang_hotkey_text_a8;    // +0xa8
+    int hotkey_ac;          // +0xac
+    char recyclable_b0;     // +0xb0 pooled (make slot)
+    char auto_gather_b1;    // +0xb1
+    char doppelganger_b2;   // +0xb2 create doppelganger on death
+    char gather_group_b3;   // +0xb3 resource gather group
+    unsigned char selection_effect_b4;  // +0xb4 (bit 0: 0x5D5210 outline arg)
+    char editor_color_b5;   // +0xb5 editor selection colour
     short padb6;
-    union {
-        float fb8;          // +0xb8 outline half-width (0x47AC40)
-        float field_B8;
-    };
-    union {
-        float fbc;          // +0xbc outline half-height
-        float field_BC;
-    };
-    int fc0;                // +0xc0
+    float outline_x_b8;     // +0xb8 outline half-width (0x47AC40)
+    float outline_y_bc;     // +0xbc outline half-height
+    float outline_z_c0;     // +0xc0
 
     int Copy_477EA0(S4781E0* src);
     int Load_4781E0(int fd, void** tbl2, void** tbl3);

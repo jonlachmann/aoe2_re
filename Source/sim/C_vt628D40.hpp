@@ -38,12 +38,12 @@ public:
     int f44;                      // +0x44 site id (0x5A5400)
 
     C_vt628D40* Init_5478B0(int a1, T628D40Target* a2, float x, float y, float z);
-    void M_547900(int a1);
-    void M_547930(char a);                       // slot +0x1C
+    void Save_547900(int a1);
+    void Activate_547930(char a);                       // slot +0x1C
     void SetState_547980(unsigned char s);       // slot +0x5C
     int Value_547EF0();
     int Value_547F20();
-    int M_547F60(U628D40Obj* o, float x, float y, float z);   // slot +0x30
-    int M_548060(U628D40Obj* o, float x, float y, float z);   // slot +0x34
+    int MoveTo_547F60(U628D40Obj* o, float x, float y, float z);   // slot +0x30
+    int Work_548060(U628D40Obj* o, float x, float y, float z);   // slot +0x34
     void SetInt_548110(int v);    // +0x40
 };

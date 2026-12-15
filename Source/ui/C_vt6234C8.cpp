@@ -39,9 +39,9 @@ C_vt6234C8* C_vt6234C8::D_4BD990(int flags)
 // the object stored in the 0x6645C4 global, otherwise return -1. (A switch,
 // not an if: the switch form is what picks eax for the global pointer.)
 MATCH_FUNC(0x4BDE70)
-short C_vt6234C8::M_4BDE70()
+short C_vt6234C8::CurrentId_4BDE70()
 {
-    switch (field_81C)
+    switch (mode_81c)
     {
     case 1:
         return ((T6234C8G*)ADDR(g_6645c4))->field_424;
@@ -64,30 +64,30 @@ public:
 };
 #pragma intrinsic(strlen, strcpy)
 MATCH_FUNC(0x4BD9B0)
-int C_vt6234C8::M_4BD9B0(int a1, int a2, int a3, int a4, int a5)
+int C_vt6234C8::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5)
 {
-    field_81C = a4;
-    field_824 = 0;
-    field_828 = 0;
-    if (field_dc)
+    mode_81c = a4;
+    records_824 = 0;
+    names_828 = 0;
+    if (error_dc)
         return 0;
-    if (slot_91() == 0)
+    if (Load_16C() == 0)
         return 0;
-    M_4BDDE0();
-    M_4BDE00();
-    field_828 = (char**)sub_5F8FF0(field_820, 4);
-    if (field_828 == 0)
+    Sort_4BDDE0();
+    FindCurrent_4BDE00();
+    names_828 = (char**)sub_5F8FF0(count_820, 4);
+    if (names_828 == 0)
         return 0;
-    for (int i = 0; i < field_820; i++)
+    for (int i = 0; i < count_820; i++)
     {
-        field_828[i] = (char*)sub_5F8FF0(strlen(field_824 + i * 0x66) + 1, 1);
-        if (field_828[i] == 0)
+        names_828[i] = (char*)sub_5F8FF0(strlen(records_824 + i * 0x66) + 1, 1);
+        if (names_828[i] == 0)
             return 0;
-        strcpy(field_828[i], field_824 + i * 0x66);
+        strcpy(names_828[i], records_824 + i * 0x66);
     }
     if (((T44BAB0Dlg*)this)->M_44BAB0(a1, a2, a3, 0x136, 0x190, 10, 10,
-        0x122, 0x19, a5, 10, 0x2d, 0x122, 0x131, field_828, field_820,
-        field_822, 10, 0xa0, 0x168, 0x8c, 0x1e))
+        0x122, 0x19, a5, 10, 0x2d, 0x122, 0x131, names_828, count_820,
+        current_822, 10, 0xa0, 0x168, 0x8c, 0x1e))
         return 1;
     return 0;
 }
@@ -109,19 +109,19 @@ public:
     void Other_44BA10();
 };
 MATCH_FUNC(0x4BDB20)
-void C_vt6234C8::M_4BDB20()
+void C_vt6234C8::Destroy_4BDB20()
 {
     *(void**)this = &g_vt_6234C8;
-    if (field_828) {
-        for (int i = 0; i < field_820; i++)
-            if (field_828[i])
-                sub_5F90B0(field_828[i]);
-        sub_5F90B0(field_828);
-        field_828 = 0;
+    if (names_828) {
+        for (int i = 0; i < count_820; i++)
+            if (names_828[i])
+                sub_5F90B0(names_828[i]);
+        sub_5F90B0(names_828);
+        names_828 = 0;
     }
-    if (field_824) {
-        sub_5F90B0(field_824);
-        field_824 = 0;
+    if (records_824) {
+        sub_5F90B0(records_824);
+        records_824 = 0;
     }
     ((T44BA10*)this)->Other_44BA10();
 }
@@ -130,20 +130,20 @@ void C_vt6234C8::M_4BDB20()
 MATCH_FUNC(0x4BDBB0)
 short C_vt6234C8::Sel_4BDBB0()
 {
-    short s = field_814;
+    short s = selected_814;
     if (s == -1)
         return s;
-    return *(short*)(field_824 + s * 0x66 + 0x64);
+    return *(short*)(records_824 + s * 0x66 + 0x64);
 }
 
 #ifndef MATCHED_NATIVE   // probe TU: these call out
 MATCH_FUNC(0x4BDBE0)
-int C_vt6234C8::M_4BDBE0()
+int C_vt6234C8::Load_4BDBE0()
 {
-    switch (field_81C)
+    switch (mode_81c)
     {
     case 1:
-        return M_4BDC00();
+        return LoadUnitTypes_4BDC00();
     }
     return 0;
 }
@@ -163,34 +163,34 @@ struct T4BDC00List {
 };
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4BDC00)
-int C_vt6234C8::M_4BDC00()
+int C_vt6234C8::LoadUnitTypes_4BDC00()
 {
-    T4BDC00List* list = (T4BDC00List*)g_6645c4->M_41F840();
+    T4BDC00List* list = (T4BDC00List*)g_6645c4->CurrentPlayer_41F840();
     if (!list)
         return 0;
-    field_820 = 1;
+    count_820 = 1;
     short n = list->count_70;
     short j;
     for (j = 0; j < n; j++)
         if (list->items_74[j] && !list->items_74[j]->hidden_56)
-            field_820++;
-    if (field_820 == 0)
+            count_820++;
+    if (count_820 == 0)
         return 0;
-    field_824 = (char*)sub_5F8FF0(field_820, 0x66);
-    if (!field_824)
+    records_824 = (char*)sub_5F8FF0(count_820, 0x66);
+    if (!records_824)
         return 0;
-    *(short*)(field_824 + 0x64) = -1;
-    strcpy(field_824, " <None> ");
+    *(short*)(records_824 + 0x64) = -1;
+    strcpy(records_824, " <None> ");
     short k = 1;
     for (j = 0; j < n; j++) {
         if (list->items_74[j] && !list->items_74[j]->hidden_56) {
             int o = k * 0x66;
-            *(short*)(field_824 + o + 0x64) = j;
-            field_824[o] = 0;
+            *(short*)(records_824 + o + 0x64) = j;
+            records_824[o] = 0;
             if (list->items_74[j]->str_0c > 0)
-                g_6645c4->slot07_41C950(2, list->items_74[j]->str_0c, field_824 + o, 100);
-            if (field_824[o] == 0)
-                strcpy(field_824 + o, list->items_74[j]->name_08);
+                g_6645c4->GetMessage_01C(2, list->items_74[j]->str_0c, records_824 + o, 100);
+            if (records_824[o] == 0)
+                strcpy(records_824 + o, list->items_74[j]->name_08);
             k++;
         }
     }
@@ -212,26 +212,26 @@ int __cdecl C_vt6234C8::Cmp_4BDDB0(const void* a, const void* b)
 extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
                                    int (__cdecl* cmp)(const void*, const void*));   // qsort
 MATCH_FUNC(0x4BDDE0)
-void C_vt6234C8::M_4BDDE0()
+void C_vt6234C8::Sort_4BDDE0()
 {
-    sub_5FF9BF(field_824, field_820, 0x66, Cmp_4BDDB0);
+    sub_5FF9BF(records_824, count_820, 0x66, Cmp_4BDDB0);
 }
 
 MATCH_FUNC(0x4BDE00)
-void C_vt6234C8::M_4BDE00()
+void C_vt6234C8::FindCurrent_4BDE00()
 {
-    field_822 = -1;
-    short id = slot_92();
+    current_822 = -1;
+    short id = CurrentId_170();
     if (id != -1) {
-        short n = field_820;
+        short n = count_820;
         for (short i = 0; i < n; i++) {
-            if (*(short*)(field_824 + i * 0x66 + 0x64) == id) {
-                field_822 = i;
+            if (*(short*)(records_824 + i * 0x66 + 0x64) == id) {
+                current_822 = i;
                 break;
             }
         }
     }
-    if (field_822 == -1)
-        field_822 = 0;
+    if (current_822 == -1)
+        current_822 = 0;
 }
 #endif

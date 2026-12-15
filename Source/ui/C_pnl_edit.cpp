@@ -100,7 +100,7 @@ void C_pnl_edit::M_4B3740(int a1, int a2)
 {
     this->field_114[1] = a1;      // +0x118
     this->field_114[2] = a2;      // +0x11C
-    slot_08(1);
+    SetRedraw_20(1);
 }
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
@@ -127,34 +127,34 @@ extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
 MATCH_FUNC(0x4B3220)
-void C_pnl_edit::M_4B3220()
+void C_pnl_edit::ReadWindowText_4B3220()
 {
     int end;
     int start;
-    if (field_f8)
+    if (hwnd_f8)
     {
-        g_61C280(field_f8, field_100, field_fc + 1);
-        field_104 = strlen((char*)field_100);
-        ((char*)field_100)[field_fc - 1] = 0;
-        if (field_104 > field_fc - 1)
+        g_61C280(hwnd_f8, text_100, maxLen_fc + 1);
+        textLen_104 = strlen((char*)text_100);
+        ((char*)text_100)[maxLen_fc - 1] = 0;
+        if (textLen_104 > maxLen_fc - 1)
         {
-            g_61C318((int)field_f8, (char*)field_100);
+            g_61C318((int)hwnd_f8, (char*)text_100);
             MessageBeep(0xffffffff);
         }
         start = 0;
         end = 0;
-        g_61C2F4_e(field_f8, 0xb0, &start, &end);
+        g_61C2F4_e(hwnd_f8, 0xb0, &start, &end);
         field_150 = end - start;
     }
 }
 #endif
 
 MATCH_FUNC(0x4B32F0)
-void C_pnl_edit::M_4B32F0(int a1)
+void C_pnl_edit::SetActive_4B32F0(int a1)
 {
-    this->M_4A07A0(a1);
-    if (field_f8 != 0 && field_6c == 0) {
-        g_61C2FC(field_f8, 0);
+    this->SetActive_4A07A0(a1);
+    if (hwnd_f8 != 0 && active_6c == 0) {
+        g_61C2FC(hwnd_f8, 0);
         field_108 = 1;
     }
 }
@@ -165,13 +165,13 @@ void C_pnl_edit::M_4378C0()
 }
 
 MATCH_FUNC(0x5ED9F4)
-void C_pnl_edit::M_5ED9F4()
+void C_pnl_edit::ImmNotifyIME_5ED9F4()
 {
     g_pfn_61c0b8();
 }
 
 MATCH_FUNC(0x5ED9FA)
-void C_pnl_edit::M_5ED9FA()
+void C_pnl_edit::ImmGetDefaultIMEWnd_5ED9FA()
 {
     g_pfn_61c0bc();
 }
@@ -183,11 +183,11 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);
 
 // 0x4B3690 — slot 8: clear the +0x6c flag then free the +0xf8 block.
 MATCH_FUNC(0x4B3690)
-void C_pnl_edit::slot08_4B3690(int a1)
+void C_pnl_edit::Hide_4B3690(int a1)
 {
     this->Hook_4A08C0(1);
-    if (field_6c != 0 && a1 != 0 && field_f8 != 0 && field_108 == 0)
-        g_61C278(field_f8, 0, 1);
+    if (active_6c != 0 && a1 != 0 && hwnd_f8 != 0 && field_108 == 0)
+        g_61C278(hwnd_f8, 0, 1);
 }
 
 // 0x4B2D50 — panel-edit reset constructor: run the base 0x4A0270 init and
@@ -197,14 +197,14 @@ void C_pnl_edit::slot08_4B3690(int a1)
 // and +0x80 = 1 come first (VC6 sinks them below the zero stores); putting
 // them at the end hoists the vtable store above the zeros instead.
 MATCH_FUNC(0x4B2D50)
-C_pnl_edit* C_pnl_edit::M_4B2D50()
+C_pnl_edit* C_pnl_edit::Init_4B2D50()
 {
     this->Hook_4A0270();
     *(int*)((char*)this) = 0x622934;
-    field_80 = 1;
-    field_f8 = 0;
-    field_100 = 0;
-    field_fc = 0;
+    handle_mouse_80 = 1;
+    hwnd_f8 = 0;
+    text_100 = 0;
+    maxLen_fc = 0;
     field_10C = 0;
     field_114[0] = 0;
     field_114[1] = 0;
@@ -219,14 +219,14 @@ C_pnl_edit* C_pnl_edit::M_4B2D50()
     array_158[3] = 0;
     array_158[4] = 0;
     array_158[5] = 0;
-    field_160 = 0;
+    border_160 = 0;
     field_164 = 0;
     field_168 = 0;
     field_16C = 0;
     field_170 = 0;
     field_108 = 1;
     field_154 = 1;
-    field_f2 = 0xA;
+    panel_type_f2 = 0xA;
     return this;
 }
 
@@ -270,9 +270,9 @@ MATCH_FUNC(0x4B4400)
 char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
 {
     char buf[256];
-    M_4B3220();
+    ReadWindowText_4B3220();
     memset(buf, 0, sizeof(buf));
-    strcpy(buf, (char*)field_100);
+    strcpy(buf, (char*)text_100);
     memset(out, 0, n);
     char* p = buf;
     char* q = out;
@@ -304,17 +304,17 @@ extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
 MATCH_FUNC(0x4B44F0)
 void C_pnl_edit::SyncFocus_4B44F0()
 {
-    if (field_f8 && field_78)
+    if (hwnd_f8 && have_focus_78)
     {
         void* h = GetFocus();
-        void* w = field_f8;
+        void* w = hwnd_f8;
         if (h != w)
             SetFocus(w);
     }
 }
 
 MATCH_FUNC(0x4B4520)
-void C_pnl_edit::slot28_4B4520(int a1, int a2, int a3, int a4, int a5)
+void C_pnl_edit::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
 {
     MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
@@ -364,34 +364,34 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 // W5-05: int return with `return b` (eax preference) in the non-7 arm: 30; per-arm
 // `b = field_160` in if/else (void view): 21, but VC6 no longer hoists the load.
 WIP_FUNC(0x4B3580)
-int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
+int C_pnl_edit::SetPosition_4B3580(int a2, int a3, int a4, int a5)
 {
-    M_4A0630(a2, a3, a4, a5);
-    if (field_f8 != 0)
+    SetPosSize_4A0630(a2, a3, a4, a5);
+    if (hwnd_f8 != 0)
     {
         int repaint;
-        if (field_108 == 0 && field_70 != 0 && field_6c != 0)
+        if (field_108 == 0 && visible_70 != 0 && active_6c != 0)
             repaint = 1;
         else
             repaint = 0;
-        MoveWindow(field_f8, field_0c + field_160, field_10 + field_160,
-                   field_14 - field_160 * 2 - 1, field_18 - field_160 * 2 - 1, repaint);
+        MoveWindow(hwnd_f8, x_0c + border_160, y_10 + border_160,
+                   width_14 - border_160 * 2 - 1, height_18 - border_160 * 2 - 1, repaint);
     }
-    int v8 = field_90;
-    if (field_12c == 7)
+    int v8 = rect_l_90;
+    if (editStyle_12c == 7)
     {
-        field_138 = v8 + field_160 + 1;
-        field_13c = field_160 + field_94;
-        int b = field_160;
-        field_140 = field_98 - b - GetSystemMetrics(21) - 1;
-        field_144 = field_9c - b;
+        field_138 = v8 + border_160 + 1;
+        field_13c = border_160 + rect_t_94;
+        int b = border_160;
+        field_140 = rect_r_98 - b - GetSystemMetrics(21) - 1;
+        field_144 = rect_b_9c - b;
         return field_144;
     }
-    field_138 = v8 + field_160 + 8;
-    field_13c = field_160 + field_94;
-    field_140 = field_98 - field_160;
-    field_144 = field_9c - field_160;
-    return field_160;
+    field_138 = v8 + border_160 + 8;
+    field_13c = border_160 + rect_t_94;
+    field_140 = rect_r_98 - border_160;
+    field_144 = rect_b_9c - border_160;
+    return border_160;
 }
 
 #endif
@@ -429,96 +429,96 @@ extern int g_73E34C;
 MATCH_FUNC(0x4B3330)
 void C_pnl_edit::Focus_4B3330(int on)
 {
-    int had = field_78;
+    int had = have_focus_78;
     if (!on && field_164 && field_168 && field_170)
         field_16C = sub_5ED9E8(field_164);
     Focus_4A1E20(on);
-    if (field_f8) {
+    if (hwnd_f8) {
         void* f = g_61C39C();
-        if (field_78) {
-            if (f != field_f8)
-                g_61C300(field_f8);
+        if (have_focus_78) {
+            if (f != hwnd_f8)
+                g_61C300(hwnd_f8);
             if (!field_164) {
                 if (field_168)
-                    field_164 = sub_5ED9E2(field_f8);
+                    field_164 = sub_5ED9E2(hwnd_f8);
                 else
-                    field_164 = sub_5ED9D6((int)field_f8, 0);
+                    field_164 = sub_5ED9D6((int)hwnd_f8, 0);
             }
             if (field_164 && field_168) {
                 if (field_16C)
                     g_73E344 = sub_5ED9DC(field_164, 1);
                 else
                     g_73E344 = sub_5ED9DC(field_164, 0);
-                g_61C304(field_f8, 0xF029, 1, (void*)sub_4B3550);
+                g_61C304(hwnd_f8, 0xF029, 1, (void*)sub_4B3550);
                 sub_5ED9F4(field_164, 0x15, 4, 0);
             }
-        } else if (f == field_f8 && f != field_20->hwnd_4) {
+        } else if (f == hwnd_f8 && f != render_area_20->hwnd_4) {
             if (field_164 && field_168) {
                 sub_5ED9F4(field_164, 0x15, 4, 0);
-                sub_4B2F30(field_f8, 0);
+                sub_4B2F30(hwnd_f8, 0);
             }
-            g_61C300(field_20->hwnd_4);
+            g_61C300(render_area_20->hwnd_4);
         }
     }
-    if (had && !field_78) {
-        M_4B3220();
-        slot_08(1);
+    if (had && !have_focus_78) {
+        ReadWindowText_4B3220();
+        SetRedraw_20(1);
     }
-    if (field_f8 && field_78 && !had && field_14c)
-        g_61C2F4(field_f8, 0xB1, 0, (void*)-1);
-    if (!g_73E348 && field_f8 && !field_78 && !field_108) {
-        g_61C2FC(field_f8, 0);
+    if (hwnd_f8 && have_focus_78 && !had && field_14c)
+        g_61C2F4(hwnd_f8, 0xB1, 0, (void*)-1);
+    if (!g_73E348 && hwnd_f8 && !have_focus_78 && !field_108) {
+        g_61C2FC(hwnd_f8, 0);
         field_108 = 1;
     }
-    if (field_78) {
+    if (have_focus_78) {
         g_73E34C = 0;
-        field_40->slot_49(this, 3, 0, 0);
+        parent_40->Notify_C4(this, 3, 0, 0);
     } else
-        field_40->slot_49(this, 4, 0, 0);
+        parent_40->Notify_C4(this, 4, 0, 0);
 }
 
 #ifndef MATCHED_NATIVE
 
 MATCH_FUNC(0x4B2F60)
-int C_pnl_edit::M_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
+int C_pnl_edit::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                          short maxlen, char* text, int style, int a11)
 {
-    field_12c = style;
+    editStyle_12c = style;
     if (maxlen > 0)
         maxlen++;
-    field_fc = maxlen;
-    field_130 = font;
+    maxLen_fc = maxlen;
+    font_130 = font;
     field_14c = a11;
-    if (!M_4A0460((int)area, (int)parent, x, y, w, h, 0xff))
+    if (!Setup_4A0460((int)area, (int)parent, x, y, w, h, 0xff))
         return 0;
-    unsigned long ws = (field_12c == 7) ? 0x40200044 : 0x40000080;
-    field_f8 = CreateWindowExA(0, s_edit_6536F8, 0, ws, x + 1, y + 1, w - 2, h - 2,
-        ((TField20Obj*)area)->hwnd_4, (void*)1, **(void***)field_20, 0);
-    if (field_f8 == 0)
+    unsigned long ws = (editStyle_12c == 7) ? 0x40200044 : 0x40000080;
+    hwnd_f8 = CreateWindowExA(0, s_edit_6536F8, 0, ws, x + 1, y + 1, w - 2, h - 2,
+        ((TField20Obj*)area)->hwnd_4, (void*)1, **(void***)render_area_20, 0);
+    if (hwnd_f8 == 0)
         return 0;
-    SetWindowLongA(field_f8, -21, (long)this);
-    field_114[0] = GetWindowLongA(field_f8, -4);
-    SetWindowLongA(field_f8, -4, (long)WndProc_4B3120);
-    field_100 = (int)sub_5F8FF0(field_fc + 2, 1);
-    if (field_100 == 0)
+    SetWindowLongA(hwnd_f8, -21, (long)this);
+    field_114[0] = GetWindowLongA(hwnd_f8, -4);
+    SetWindowLongA(hwnd_f8, -4, (long)WndProc_4B3120);
+    text_100 = (int)sub_5F8FF0(maxLen_fc + 2, 1);
+    if (text_100 == 0)
         return 0;
-    *(char*)field_100 = 0;
-    field_104 = 0;
+    *(char*)text_100 = 0;
+    textLen_104 = 0;
     if (text != 0 && *text != 0)
-        M_4B3160(text);
+        SetText_4B3160(text);
     field_10C = (int)GetStockObject(4);
     field_114[1] = 0xffffff;
     field_114[3] = 0xffffff;
     field_114[5] = 0;
     field_114[2] = 0;
     field_114[4] = 0;
-    if (field_130 != 0)
-        SendMessageA(field_f8, 0x30, field_130, 0);
-    field_148 = 0x2000;
-    if (field_12c == 7)
-        field_148 = 0x2010;
+    if (font_130 != 0)
+        SendMessageA(hwnd_f8, 0x30, font_130, 0);
+    formatFlags_148 = 0x2000;
+    if (editStyle_12c == 7)
+        formatFlags_148 = 0x2010;
     else
-        field_148 = 0x2020;
+        formatFlags_148 = 0x2020;
     return 1;
 }
 #endif
@@ -544,20 +544,20 @@ void C_pnl_edit::M_4B3830(int a, int b, int c)
 //            triple and return +0x10C;
 // default -> M_4A0CD0(a1, a2, a3, a4).
 MATCH_FUNC(0x4B3860)
-int C_pnl_edit::M_4B3860(int a1, int a2, unsigned int a3, int a4)
+int C_pnl_edit::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 {
-    if (field_f8 != 0 && field_6c != 0 && field_70 != 0 && field_108 == 0)
+    if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
     {
         switch (a2)
         {
         case 7:
             return C_vt621F6C::M_4A0CD0(a1, 7, a3, a4);
         case 0x111:
-            if (a4 == (int)field_f8 && (unsigned short)(a3 >> 16) == 0x400)
-                g_61C278(field_f8, 0, 1);
+            if (a4 == (int)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
+                g_61C278(hwnd_f8, 0, 1);
             break;
         case 0x133:
-            if (field_10C != 0 && a4 == (int)field_f8)
+            if (field_10C != 0 && a4 == (int)hwnd_f8)
             {
                 cv_61C084(a3, field_114[5]);
                 cv_61C074(a3, 2);
@@ -613,19 +613,19 @@ extern int (__stdcall *g_61C2CC)(void* hwnd);                                 //
 extern int (__stdcall *g_61C284)(void* cursor);                               // SetCursor
 
 MATCH_FUNC(0x4B3950)
-int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
+int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
 {
     int pt[2];
     int a4;
     T4B3950Rect rc;
-    if (field_f8 != 0 && field_6c != 0 && field_70 != 0 && field_108 == 0)
+    if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
     {
         switch (msg)
         {
         case 0x100:
-            if (field_40 != 0)
+            if (parent_40 != 0)
             {
-                if (field_40->M_4A0CD0((int)hwnd, msg, wparam, lparam))
+                if (parent_40->M_4A0CD0((int)hwnd, msg, wparam, lparam))
                     return 0;
                 if (wparam == 9)
                 {
@@ -633,25 +633,25 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
                     int ctrl = GetKeyState(0x11) < 0;
                     int shift = GetKeyState(0x10) < 0;
                     g_73E348 = 1;
-                    slot_22(9, lparam, alt, ctrl, shift);
+                    Key_58(9, lparam, alt, ctrl, shift);
                     g_73E348 = 0;
                     return 0;
                 }
                 if (wparam == 0xd)
                 {
-                    field_40->slot_49(this, 0, 0, 0);
+                    parent_40->Notify_C4(this, 0, 0, 0);
                     return 0;
                 }
                 if (wparam == 0x1b)
                 {
-                    if (field_40->slot_49(this, 1, 0, 0) == 0)
-                        g_61C2F4(field_f8, 0xc7, 0, 0);
+                    if (parent_40->Notify_C4(this, 1, 0, 0) == 0)
+                        g_61C2F4(hwnd_f8, 0xc7, 0, 0);
                     return 0;
                 }
             }
             else if (wparam == 0x1b)
             {
-                g_61C2F4(field_f8, 0xc7, 0, 0);
+                g_61C2F4(hwnd_f8, 0xc7, 0, 0);
                 return 0;
             }
             break;
@@ -672,14 +672,14 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
             }
             break;
         case 0x102:
-            if (M_4B3DB0(wparam) == 0)
+            if (FilterChar_4B3DB0(wparam) == 0)
                 return 0;
             break;
         case 0x104:
             if (field_164 == 0 || field_168 == 0)
             {
-                g_61C300(field_20->hwnd_4);
-                g_61C32C(field_20->hwnd_4, 0x104, wparam, lparam);
+                g_61C300(render_area_20->hwnd_4);
+                g_61C32C(render_area_20->hwnd_4, 0x104, wparam, lparam);
             }
             return 0;
         case 0x200:
@@ -688,11 +688,11 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
                 g_664508 = 1;
                 g_6645c4->M_41F920();
             }
-            if (field_40 != 0)
+            if (parent_40 != 0)
             {
                 int a5;
                 M_4A1C10(wparam, lparam, pt, &a4, &a5);
-                field_40->slot_29(field_0c + pt[0], field_10 + pt[1], a4, a5);
+                parent_40->MouseMove_74(x_0c + pt[0], y_10 + pt[1], a4, a5);
             }
             break;
         }
@@ -702,33 +702,33 @@ int C_pnl_edit::M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int 
     int e1 = 0;
     int s2 = 0;
     int e2 = 0;
-    if (field_f8 != 0 && msg != 0xb0)
+    if (hwnd_f8 != 0 && msg != 0xb0)
     {
         sel = 1;
-        g_61C2F4(field_f8, 0xb0, &s1, &e1);
+        g_61C2F4(hwnd_f8, 0xb0, &s1, &e1);
     }
     int r = g_61C364(field_114[0], hwnd, msg, wparam, lparam);
     if (sel)
     {
-        g_61C2F4(field_f8, 0xb0, &s2, &e2);
+        g_61C2F4(hwnd_f8, 0xb0, &s2, &e2);
         if (s2 != s1 || e2 != e1)
         {
-            g_61C278(field_f8, 0, 1);
-            g_61C2CC(field_f8);
+            g_61C278(hwnd_f8, 0, 1);
+            g_61C2CC(hwnd_f8);
         }
     }
     if (msg == 0x302)
     {
-        M_4B3220();
+        ReadWindowText_4B3220();
         if (g_6645c4->field_1f8 == 0 && g_664508 == 0)
             g_61C284(0);
     }
     else if (msg == 0x201 || msg == 0x202 || msg == 0x204 || msg == 0x205)
     {
-        int x = (unsigned short)lparam + field_0c;
-        int y = (unsigned short)(lparam >> 16) + field_10;
-        C_vt621F6C* t = (C_vt621F6C*)g_66EA48.Get_49F620();
-        r = t->M_4A0CD0((int)field_20->hwnd_4, msg, wparam,
+        int x = (unsigned short)lparam + x_0c;
+        int y = (unsigned short)(lparam >> 16) + y_10;
+        C_vt621F6C* t = (C_vt621F6C*)g_66EA48.GetCurrentPanel_49F620();
+        r = t->M_4A0CD0((int)render_area_20->hwnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
     return r;
@@ -758,7 +758,7 @@ extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
 extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 WIP_FUNC(0x4B3DB0)
-int C_pnl_edit::M_4B3DB0(int ch)
+int C_pnl_edit::FilterChar_4B3DB0(int ch)
 {
     if (g_73E34C)
     {
@@ -769,65 +769,65 @@ int C_pnl_edit::M_4B3DB0(int ch)
         return 0;
     if (ch == 13)
     {
-        if (field_12c != 7)
+        if (editStyle_12c != 7)
             return 0;
     }
     else if (ch == 8)
         return 1;
-    M_4B3220();
-    if (!field_150 && field_104 >= field_fc - 1)
+    ReadWindowText_4B3220();
+    if (!field_150 && textLen_104 >= maxLen_fc - 1)
     {
         MessageBeep(0xffffffff);
         return 0;
     }
-    if (!field_150 && field_104 >= field_fc - 2 && IsDBCSLeadByte(ch))
+    if (!field_150 && textLen_104 >= maxLen_fc - 2 && IsDBCSLeadByte(ch))
     {
         g_73E34C = 1;
         MessageBeep(0xffffffff);
         return 0;
     }
-    switch (field_12c)
+    switch (editStyle_12c)
     {
     case 8:
-        if (field_104 < 2 && ch >= '0' && ch <= '9')
+        if (textLen_104 < 2 && ch >= '0' && ch <= '9')
             return 1;
-        if (field_104 != 2 || ch != '0')
+        if (textLen_104 != 2 || ch != '0')
             break;
-        if (Mbscmp_5FF55F(s_10_653700, (char*)field_100) == 0)
+        if (Mbscmp_5FF55F(s_10_653700, (char*)text_100) == 0)
             return 1;
         MessageBeep(0xffffffff);
         return 0;
     case 1:
     case 2:
     case 3:
-        M_4B3220();
+        ReadWindowText_4B3220();
         if (ch >= '0' && ch <= '9')
             return 1;
         if (ch == '-')
         {
-            if (*(char*)field_100 != 0)
+            if (*(char*)text_100 != 0)
                 break;
-            if (field_12c != 3)
+            if (editStyle_12c != 3)
                 return 1;
             MessageBeep(0xffffffff);
             return 0;
         }
         if (ch != '.')
             break;
-        if (!Mbschr_5FF4EC((char*)field_100, ch))
+        if (!Mbschr_5FF4EC((char*)text_100, ch))
             break;
-        if (field_12c == 1)
+        if (editStyle_12c == 1)
             return 1;
         MessageBeep(0xffffffff);
         return 0;
     case 4:
     case 5:
-        M_4B3220();
+        ReadWindowText_4B3220();
         if (ch == '.')
         {
-            if (field_12c != 4)
+            if (editStyle_12c != 4)
                 break;
-            if (!Mbschr_5FF4EC((char*)field_100, ch))
+            if (!Mbschr_5FF4EC((char*)text_100, ch))
                 return 1;
             MessageBeep(0xffffffff);
             return 0;
@@ -837,10 +837,10 @@ int C_pnl_edit::M_4B3DB0(int ch)
             break;
         return 1;
     case 6:
-        M_4B3220();
+        ReadWindowText_4B3220();
         if (ch == ':')
         {
-            if (field_104 != 1)
+            if (textLen_104 != 1)
                 break;
             return 1;
         }
@@ -879,75 +879,75 @@ extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, i
 MATCH_FUNC(0x4B4030)
 void C_pnl_edit::Draw_4B4030()
 {
-    field_38 = 0;
-    if (!field_70)
+    need_redraw_38 = 0;
+    if (!visible_70)
         return;
     slot_10(0);
-    if (field_10C && field_6c && field_78)
+    if (field_10C && active_6c && have_focus_78)
     {
         unsigned char c = (unsigned char)GetNearestPaletteIndex(
-            ((int*)field_20->field_00)[2], field_114[5]);
-        field_20->Fill_460180(field_24, c);
+            ((int*)render_area_20->field_00)[2], field_114[5]);
+        render_area_20->Fill_460180(clip_rect_24, c);
     }
-    else if (field_40)
+    else if (parent_40)
     {
         if (field_154 >= 2 && field_154 <= 7)
-            field_40->DrawBackground_3C(field_24);
-        else if (!field_40->field_84)
-            field_40->DrawBackground_34(field_24);
+            parent_40->DrawBackground_3C(clip_rect_24);
+        else if (!parent_40->just_drawn_84)
+            parent_40->DrawBackground_34(clip_rect_24);
     }
     else
-        field_20->Fill_460180(field_24, field_f3);
+        render_area_20->Fill_460180(clip_rect_24, color_f3);
     if (field_154)
     {
-        if (field_20->Lock_45FD90(0x653704, 1))
+        if (render_area_20->Lock_45FD90(0x653704, 1))
         {
             switch (field_154)
             {
             case 1:
-                field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1,
-                                           field_10 + field_18 - 1, array_158[0]);
+                render_area_20->FrameRect_461130(x_0c, y_10, x_0c + width_14 - 1,
+                                           y_10 + height_18 - 1, array_158[0]);
                 break;
             case 2:
-                field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1,
-                                        field_10 + field_18 - 1, array_158[5], array_158[0]);
+                render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1,
+                                        y_10 + height_18 - 1, array_158[5], array_158[0]);
                 break;
             case 3:
-                field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1,
-                                        field_10 + field_18 - 1, array_158[5], array_158[4],
+                render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1,
+                                        y_10 + height_18 - 1, array_158[5], array_158[4],
                                         array_158[1], array_158[0]);
                 break;
             case 4:
-                field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1,
-                                        field_10 + field_18 - 1, array_158[5], array_158[4],
+                render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1,
+                                        y_10 + height_18 - 1, array_158[5], array_158[4],
                                         array_158[3], array_158[2], array_158[1], array_158[0]);
                 break;
             case 5:
-                field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1,
-                                        field_10 + field_18 - 1, array_158[0], array_158[5]);
+                render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1,
+                                        y_10 + height_18 - 1, array_158[0], array_158[5]);
                 break;
             case 6:
-                field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1,
-                                        field_10 + field_18 - 1, array_158[0], array_158[1],
+                render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1,
+                                        y_10 + height_18 - 1, array_158[0], array_158[1],
                                         array_158[4], array_158[5]);
                 break;
             case 7:
-                field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1,
-                                        field_10 + field_18 - 1, array_158[0], array_158[1],
+                render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1,
+                                        y_10 + height_18 - 1, array_158[0], array_158[1],
                                         array_158[2], array_158[3], array_158[4], array_158[5]);
                 break;
             }
         }
-        field_20->Unlock_45FE10(0x653704);
+        render_area_20->Unlock_45FE10(0x653704);
     }
-    if (field_f8 && field_6c)
+    if (hwnd_f8 && active_6c)
     {
-        if (field_78)
+        if (have_focus_78)
         {
             if (field_108)
             {
-                g_61C2FC(field_f8, 5);
-                g_61C278(field_f8, 0, 1);
+                g_61C2FC(hwnd_f8, 5);
+                g_61C278(hwnd_f8, 0, 1);
                 field_108 = 0;
             }
         }
@@ -955,14 +955,14 @@ void C_pnl_edit::Draw_4B4030()
         {
             if (!field_108)
             {
-                g_61C2FC(field_f8, 0);
+                g_61C2FC(hwnd_f8, 0);
                 field_108 = 1;
             }
-            int dc = field_20->GetDC_45FE50(0x653704);
+            int dc = render_area_20->GetDC_45FE50(0x653704);
             if (dc)
             {
-                SelectClipRgn(dc, field_8c);
-                int old = SelectObject(dc, field_130);
+                SelectClipRgn(dc, clip_rgn_8c);
+                int old = SelectObject(dc, font_130);
                 SetBkMode(dc, 1);
                 SetTextColor(dc, field_114[2]);
                 T4B4030Rect r;
@@ -970,12 +970,12 @@ void C_pnl_edit::Draw_4B4030()
                 r.t = field_13c + 1;
                 r.r = field_140 - 1;
                 r.b = field_144 + 1;
-                DrawTextExA(dc, (char*)field_100, -1, &r, field_148, 0);
+                DrawTextExA(dc, (char*)text_100, -1, &r, formatFlags_148, 0);
                 SetTextColor(dc, field_114[1]);
-                DrawTextExA(dc, (char*)field_100, -1, (T4B4030Rect*)&field_138, field_148, 0);
+                DrawTextExA(dc, (char*)text_100, -1, (T4B4030Rect*)&field_138, formatFlags_148, 0);
                 SelectObject(dc, old);
                 SelectClipRgn(dc, 0);
-                field_20->ReleaseDC_45FEA0(0x653704);
+                render_area_20->ReleaseDC_45FEA0(0x653704);
             }
         }
     }

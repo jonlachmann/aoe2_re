@@ -635,7 +635,7 @@ T_55B520::T_55B520(int player, int fd)
         sub_4BE980(fd, (char*)&f1330, 4);
     else
         f1330 = 0;
-    unsigned int t = g_6645c4->field_41c->world_time_10;
+    unsigned int t = g_6645c4->world_41C->world_time_10;
     if (g_6611fc > 10.99f) {
         sub_4BE980(fd, (char*)&f1334, 4);
         sub_4BE980(fd, (char*)table_1338, 0xcc0);
@@ -913,7 +913,7 @@ int C_cluster_55FA40::Init_55D4E0()
     Map55D4E0* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
     width_2ac = m->width_8;
     height_2b0 = m->height_c;
-    T464FD0* prof = (T464FD0*)g_6645c4->field_1C;
+    T464FD0* prof = (T464FD0*)g_6645c4->playerProfile_1C;
     if (prof->Other_464FD0()) {
         sub_5FCE14(name_120c, g_659384, prof->Other_464FD0());
         return 1;
@@ -970,7 +970,7 @@ struct GWorld55D580 {
     MapSize55D580* map_34;      // +34
 };
 #ifndef MATCHED_NATIVE
-static inline GWorld55D580* W55D580() { return (GWorld55D580*)g_6645c4->field_41c; }
+static inline GWorld55D580* W55D580() { return (GWorld55D580*)g_6645c4->world_41C; }
 #endif
 void __cdecl sub_567C80();
 class V55D580 : public C_cluster_55FA40 {
@@ -1010,7 +1010,7 @@ int V55D580::Update_55D580(int a1)
                     continue;
                 int type = o->type_8->f16;
                 if (IsType_5603F0(type) == 1)
-                    M_55FF90((Obj55FA40*)o, 0);
+                    NoteObject_55FF90((Obj55FA40*)o, 0);
                 if (type == 0xf)
                     c++;
             }
@@ -1814,7 +1814,7 @@ int C_cluster_55FA40::Add_55F9B0(void* obj)
 // it in the id lists by type class, optionally forward it to allied AIs, and
 // add it to the record table.
 MATCH_FUNC(0x55FF90)
-int C_cluster_55FA40::M_55FF90(Obj55FA40* o, int flag)
+int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
 {
     if (!o || o->id_4 < 0)
         return 0;
@@ -1838,7 +1838,7 @@ int C_cluster_55FA40::M_55FF90(Obj55FA40* o, int flag)
             Vt55FA40* pl = w->players_4c[i];
             if (pl->Active_48F970() && player_100->f0f0->Check_1c(i) &&
                 pl->Check_1c(player_100->f0f0->id_9c))
-                ((C_cluster_55FA40*)(pl->ai_1068 + 0x1658))->M_55FF90(p, 1);
+                ((C_cluster_55FA40*)(pl->ai_1068 + 0x1658))->NoteObject_55FF90(p, 1);
         }
     }
     int added = M_562F20(p);
@@ -1846,7 +1846,7 @@ int C_cluster_55FA40::M_55FF90(Obj55FA40* o, int flag)
     if (IsType_560430(type) == 1) {
         list_2d0.AddInline(p->id_4);
     } else if (p->type_8->f10 != 0x7e && IsType_560520(type) == 1) {
-        M_566500(p);
+        RecordBuilding_566500(p);
     } else if (((C_cluster_55FF90*)this)->M_560590(type) == 1) {
         list_2e0.AddInline(p->id_4);
     }
@@ -1861,7 +1861,7 @@ MATCH_FUNC(0x5603C0)
 int C_cluster_55FA40::M_5603C0(int id)
 {
     Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
-    return M_55FF90(o, 0);
+    return NoteObject_55FF90(o, 0);
 }
 
 // 0x5603F0 — object-type class test: any of the three type sets.
@@ -2178,7 +2178,7 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
     C_vt61CE24* tgt;
     int v;
     if (ai->list_f8.count <= 0 || (v = ai->list_f8.Ref(0)) < 0
-        || (tgt = g_6645c4->field_41c->GetObject_5EA420(v)) == 0) {
+        || (tgt = g_6645c4->world_41C->GetObject_5EA420(v)) == 0) {
         st->state_10c = 0;
         return 0;
     }
@@ -2904,20 +2904,20 @@ void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
         list_338.AddInline(o->id_4);
         short t = o->type_8->f10;
         if (t == 0x6d) {
-            M_566E60(0);
-            M_566E60(1);
-            M_566E60(3);
-            M_566E60(2);
+            RefreshNearest_566E60(0);
+            RefreshNearest_566E60(1);
+            RefreshNearest_566E60(3);
+            RefreshNearest_566E60(2);
         } else if (t == 0x248) {
-            M_566E60(3);
-            M_566E60(2);
+            RefreshNearest_566E60(3);
+            RefreshNearest_566E60(2);
         } else if (t == 0x44 || t == 0x2d) {
-            M_566E60(0);
+            RefreshNearest_566E60(0);
         } else if (t == 0x232) {
-            M_566E60(1);
+            RefreshNearest_566E60(1);
         }
         if (o->type_8->f10 == 0x32)
-            M_566500(o);
+            RecordBuilding_566500(o);
         count_f00++;
     }
     counts_348[o->type_8->f10]++;
@@ -2939,17 +2939,17 @@ void C_cluster_55FA40::Remove_562D50(int id)
         r->b_b = (unsigned char)o->info_c->f9c;
     short t = o->type_8->f10;
     if (t == 0x6d) {
-        M_566E60(0);
-        M_566E60(1);
-        M_566E60(3);
-        M_566E60(2);
+        RefreshNearest_566E60(0);
+        RefreshNearest_566E60(1);
+        RefreshNearest_566E60(3);
+        RefreshNearest_566E60(2);
     } else if (t == 0x248) {
-        M_566E60(3);
-        M_566E60(2);
+        RefreshNearest_566E60(3);
+        RefreshNearest_566E60(2);
     } else if (t == 0x44) {
-        M_566E60(0);
+        RefreshNearest_566E60(0);
     } else if (t == 0x232) {
-        M_566E60(1);
+        RefreshNearest_566E60(1);
     }
     if (M_560680(o) == 1)
         Nop_408650(o->f24c);
@@ -3298,7 +3298,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             Clamp_564E20(b);
             if (mode == 3 || mode == 4)
                 MAP_5633D0.FillRectAt_473820(a[0], a[1], b[0], b[1], 1);
-            else if (g_6645c4->field_41c->world_time_10 - recs_f7c[i].time_10 < 300000)
+            else if (g_6645c4->world_41C->world_time_10 - recs_f7c[i].time_10 < 300000)
                 MAP_5633D0.Decay_4739A0(a[0], a[1], b[0], b[1], 0x10);
         }
         st[0] = 3;
@@ -4037,7 +4037,7 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // i*24 in ebp; ours puts i*24 in edi and spills (int)d. Tried shared d/id/di
 // locals, di + di, inline Upd/Best helpers.
 WIP_FUNC(0x566500)
-int C_cluster_55FA40::M_566500(Obj55FA40* o)
+int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {
 #ifndef MATCHED_NATIVE
     int k;
@@ -4153,7 +4153,7 @@ int C_cluster_55FA40::M_566500(Obj55FA40* o)
 // class can use (by building class; walls 0x6D only if walls) in o's map zone;
 // its id goes to *id (-1 if none).
 #ifndef MATCHED_NATIVE
-inline World55FA40* World_566A50() { return (World55FA40*)g_6645c4->field_41c; }
+inline World55FA40* World_566A50() { return (World55FA40*)g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x566A50)
 float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
@@ -4262,7 +4262,7 @@ Obj55FA40* C_cluster_55FA40::Nearest_566C80(Obj55FA40* u)
 // Every access indexes recs_114c[k][i] directly (the original re-reads the
 // array pointer after each store); a record pointer local gave a frame.
 MATCH_FUNC(0x566E60)
-void C_cluster_55FA40::M_566E60(int k)
+void C_cluster_55FA40::RefreshNearest_566E60(int k)
 {
     best_11bc[k] = 0x7fffffff;
     ids_11cc[k] = -1;
@@ -4483,7 +4483,7 @@ void C_cluster_55FA40::Scan_567440()
                 Obj55FA40* o = t->objs_14[i];
                 int type = o->type_8->f16;
                 if (IsType_5603F0(type) == 1)
-                    M_55FF90(o, 0);
+                    NoteObject_55FF90(o, 0);
                 if (type == 0xf)
                     n++;
             }
@@ -4565,7 +4565,7 @@ struct World5677B0 {
     Sim5677B0* sim_68;          // +68
 };
 #ifndef MATCHED_NATIVE
-static inline World5677B0* W5677B0() { return (World5677B0*)g_6645c4->field_41c; }
+static inline World5677B0* W5677B0() { return (World5677B0*)g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, int other)
@@ -4608,7 +4608,7 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
 int __cdecl sub_55A680(short a, short b);
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
-inline C_vt62D238* World_567BF0() { return g_6645c4->field_41c; }
+inline C_vt62D238* World_567BF0() { return g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x567770)
 void C_cluster_55FA40::Set_567770(int index, unsigned char value)
@@ -4795,7 +4795,7 @@ void C_cluster_55FA40::Check_567C90()
 #ifndef MATCHED_NATIVE
 class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
 struct W567EB0 { char pad_00[0x34]; Map567EB0* map_34; };
-inline W567EB0* W_567EB0() { return (W567EB0*)g_6645c4->field_41c; }
+inline W567EB0* W_567EB0() { return (W567EB0*)g_6645c4->world_41C; }
 #endif
 // The world getter returns a view with a typed map_34 and the body spells
 // `W_567EB0()->map_34->Width()` (a map getter put the chain in other regs).
@@ -5245,7 +5245,7 @@ void C_cluster_55FA40::Refresh_56A3B0()
             if (id != -1) {
                 Obj55FA40* o = ((Ctx55FA40*)player_100->f0f0)->world_8c->Find_5EA420(id);
                 if (o)
-                    M_56A470(o);
+                    FilterCandidate_56A470(o);
             }
         }
     }
@@ -5255,7 +5255,7 @@ void C_cluster_55FA40::Refresh_56A3B0()
 // Filter a candidate object (within attr 0x4a range of the 0x6d unit) into one
 // of the three id lists.
 MATCH_FUNC(0x56A470)
-void C_cluster_55FA40::M_56A470(Obj55FA40* o)
+void C_cluster_55FA40::FilterCandidate_56A470(Obj55FA40* o)
 {
     if (!o)
         return;

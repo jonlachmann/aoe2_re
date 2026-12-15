@@ -3,5 +3,5 @@
 
 class S4ACC84 {
 public:
-    bool M_5D17D0();
+    bool Check_5D17D0();
 };

@@ -30,30 +30,30 @@ public:
 class S5BE940 {
 public:
     S5BEItem** array_0;
-    int field_4;
+    int type_4;
     int field_8;                // +0x08
-    int field_0c;               // +0x0C AI goal (type 10)
-    int field_10;               // +0x10 tribute amount (type 5)
-    int field_14;               // +0x14 resource (type 5)
-    int field_18;               // +0x18 diplomacy stance (type 1)
-    int field_1c;
+    int aiGoal_0c;               // +0x0C AI goal (type 10)
+    int amount_10;               // +0x10 tribute amount (type 5)
+    int resource_14;               // +0x14 resource (type 5)
+    int diplomacy_18;               // +0x18 diplomacy stance (type 1)
+    int numSelected_1c;
     char pad_20[0x24 - 0x20];
-    int field_24;               // +0x24 unit type (area collect)
+    int unitConst_24;               // +0x24 unit type (area collect)
     char pad_28[0x30 - 0x28];
-    int field_30;               // +0x30 technology (type 2)
-    int field_34;
+    int tech_30;               // +0x30 technology (type 2)
+    int stringId_34;
     int field_38;
-    int field_3c;               // +0x3C display time (type 20)
-    int field_40;
-    int field_44;
-    int field_48;
-    int field_4c;
-    int field_50;
-    int field_54;
-    int field_58;
-    int field_5c;               // +0x5C object class (area collect)
-    int field_60;               // +0x60 (area collect)
-    int field_64;               // +0x64 instruction line 0..2 (types 20/21)
+    int displayTime_3c;               // +0x3C display time (type 20)
+    int triggerIndex_40;
+    int locX_44;
+    int locY_48;
+    int areaX1_4c;
+    int areaY1_50;
+    int areaX2_54;
+    int areaY2_58;
+    int unitGroup_5c;               // +0x5C object class (area collect)
+    int unitType_60;               // +0x60 (area collect)
+    int panel_64;               // +0x64 instruction line 0..2 (types 20/21)
     int field_68;
     int field_6c;
     int field_70;

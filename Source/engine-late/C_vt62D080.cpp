@@ -232,13 +232,13 @@ MATCH_FUNC(0x5DF040)
 int C_vt62D080::EdgeScroll_5DF040()
 {
 #ifndef MATCHED_NATIVE
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if ((mode == 4 || mode == 6 || mode == 7 || mode == 5)
         && !g_6645c4->Hook_41F660(0)
         && ((E5DF_Cfg*)g_6645c4->field_24)->scroll_on
         && GetForegroundWindow() == this->area_20->hwnd_4
-        && !((C_cluster_49F630*)0x66ea48)->Get_47DA00()
-        && (!((C_cluster_49F630*)0x66ea48)->Get_48F970() || ((C_cluster_49F630*)0x66ea48)->Get_48F970() == (int)this)
+        && !((C_cluster_49F630*)0x66ea48)->GetFocusPanel_47DA00()
+        && (!((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() || ((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
         && !this->f8c8) {
         tagRECT_ r;
         tagPOINT_ pt;
@@ -283,8 +283,8 @@ int C_vt62D080::EdgeScroll_5DF040()
                     else if (dy == 1)
                         this->player_10c->Scroll_4ACA30(this->player_10c->x_168 - step2, step2 + this->player_10c->y_16c, 0);
                     this->Redraw_20(1);
-                    if (this->f8b0)
-                        this->f8b0->slot_08(1);
+                    if (this->child_8b0)
+                        this->child_8b0->SetRedraw_20(1);
                     this->last_8b4 = now;
                 }
             }
@@ -324,7 +324,7 @@ C_vt62D080* C_vt62D080::Init_5DEF00()
     Init_5D1F50();
     *(int*)this = 0x62d080;   // vptr
     field_c4 = 10;
-    f8b0 = 0;
+    child_8b0 = 0;
     last_8b4 = 0;
     scrolling_8b8 = 0;
     last_x_8bc = -1;
@@ -438,7 +438,7 @@ int E5DF_KView::KeyScroll_5DF370()
     int moved = 0;
     int mode;
     if (!g_6645c4->Hook_41F660(0)
-        && ((mode = g_6645c4->field_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)
+        && ((mode = g_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)
         && GetForegroundWindow() == this->area->hwnd_4
         && this->f78) {
     {
@@ -543,7 +543,7 @@ int C_vt62D080::Slot30_5DF750(int a, int b, int c, int d, int e)
 MATCH_FUNC(0x5DF7A0)
 int C_vt62D080::Slot36_5DF7A0(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     int s = g_6645c4->field_1DC;
@@ -561,24 +561,24 @@ int C_vt62D080::Slot36_5DF7A0(int a, int b, int c, int d)
 MATCH_FUNC(0x5DFE40)
 int C_vt62D080::Slot39_5DFE40(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     if (g_6645c4->Hook_41F660(0)) {
-        if (f16c)
+        if (drag_16c)
             Cancel_104();
         else
             Hook_4A1CD0();
         return 0;
     }
-    if (f16c) {
+    if (drag_16c) {
         Slot64(a, b);
         return 1;
     }
     switch (g_6645c4->field_1DC) {
     case 0:
         Hook_4A1CD0();
-        Slot63(2, fc8, fcc, c, d);
+        Slot63(2, mouse_x_c8, mouse_y_cc, c, d);
         Slot64(a, b);
         return 1;
     case 1:
@@ -598,7 +598,7 @@ MATCH_FUNC(0x5E0B60)
 int C_vt62D080::Slot42_5E0B60(int a, int b, int c, int d)
 {
     if (!g_6645c4->Hook_41F660(0)) {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
             if (g_6645c4->field_1DC != 0x13)
                 CaptureMouse_4A1C70();
@@ -620,17 +620,17 @@ int C_vt62D080::Slot42_5E0B60(int a, int b, int c, int d)
 MATCH_FUNC(0x5E0C10)
 int C_vt62D080::Slot44_5E0C10(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     if (g_6645c4->Hook_41F660(0)) {
-        if (f16c)
+        if (drag_16c)
             Cancel_104();
         else
             Hook_4A1CD0();
         return 0;
     }
-    if (f16c) {
+    if (drag_16c) {
         Slot64(a, b);
         return 1;
     }
@@ -642,8 +642,8 @@ MATCH_FUNC(0x5E0F30)
 int C_vt62D080::Slot63_5E0F30(int a, int b, int c, int d, int e)
 {
     if (Base_5DA620(a, b, c, d, e)) {
-        if (f8b0)
-            f8b0->slot_08(1);
+        if (child_8b0)
+            child_8b0->SetRedraw_20(1);
         return 1;
     }
     return 0;
@@ -654,8 +654,8 @@ MATCH_FUNC(0x5E0F80)
 int C_vt62D080::Slot64_5E0F80(int a, int b)
 {
     if (Base_5DA7F0(a, b)) {
-        if (f8b0)
-            f8b0->slot_08(1);
+        if (child_8b0)
+            child_8b0->SetRedraw_20(1);
         return 1;
     }
     return 0;
@@ -701,7 +701,7 @@ int C_vt62D080::Slot75_5E25D0(int a, int b, int c, int d, int e)
 // 0x5C5500 — clear the view's live markers, then run the game object's
 // slot +0x10 (main tick callback) with (0,0).
 MATCH_FUNC(0x5C5500)
-void C_vt62D080::M_5C5500()
+void C_vt62D080::ClearMarkers_5C5500()
 {
     ClearMarks_5E2850();
     g_6645c4->slot_004(0, 0);
@@ -837,7 +837,7 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
     E5E2Pick pick;
     int mode;
     if (!g_6645c4->Hook_41F660(0)
-        && ((mode = g_6645c4->field_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)) {
+        && ((mode = g_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)) {
     int screen = g_6645c4->field_1DC;
     switch (screen) {
     case 18:
@@ -917,17 +917,17 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
         if (Pick_5E1A50(0x29, 0, a, b, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34
             && ((T5DF7Kind*)pick.obj->kind_8)->w16 != 0x22) {
             unsigned char lv = Level_5DF7F0(pick.obj);
-            f8cc = (E5E2Obj*)g_6645c4->M_41F840();
-            g_6645c4->slot_005(((T5DF7Owner*)pick.obj->owner_c)->w9c);
+            f8cc = (E5E2Obj*)g_6645c4->CurrentPlayer_41F840();
+            g_6645c4->SelectPlayer_014(((T5DF7Owner*)pick.obj->owner_c)->w9c);
             ((T5DF7Sel*)g_6645c4)->Set(((T5DF7Kind*)pick.obj->kind_8)->w10, 0, 0);
-            f178 = pick.obj;
+            preview_178 = pick.obj;
             pick.obj->b48 = 7;
             E5E2Obj** out = f17c;
             for (int i = 0; i < 4; i++)
                 f17c[i] = 0;
-            if (f178->kind_8->kind_4 == 0x50) {
+            if (preview_178->kind_8->kind_4 == 0x50) {
                 ((T5DF7Sel*)g_6645c4)->Set(((T5DF7Kind*)pick.obj->kind_8)->w10, 0, 0);
-                E5E2Obj** src = f178->sub_1c8;
+                E5E2Obj** src = preview_178->sub_1c8;
                 for (int k = 0; k < 4; k++, src++, out++) {
                     E5E2Obj* u = *src;
                     if (u) {
@@ -947,8 +947,8 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
             if (lv == 0)
                 Redraw_20(2);
             g_6645c4->slot_004(8, 1);
-            if (f178->attr_10) {
-                ((T5DF7Unit*)f178)->Box_52AD70(&x0, &y0, &x1, &y1);
+            if (preview_178->attr_10) {
+                ((T5DF7Unit*)preview_178)->Box_52AD70(&x0, &y0, &x1, &y1);
                 pt.x = pick.sx - x0;
                 pt.y = pick.sy - y0;
                 if (area_20->draw_0->b3d == 1)
@@ -993,12 +993,12 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
 {
     E5E2Pick pick;
     {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
             return 0;
     }
     int screen = g_6645c4->field_1DC;
-    if (f16c) {
+    if (drag_16c) {
         Cancel_104();
         if (g_6645c4->field_1DC == 0x15)
             Box_12c(box_148[0], box_148[1], box_148[2], box_148[3],
@@ -1008,8 +1008,8 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 return 1;
             Click_11c(x, y, 1);
             if (g_6645c4->field_1E0 == 1) {
-                f178->b48 = 2;
-                f178 = 0;
+                preview_178->b48 = 2;
+                preview_178 = 0;
                 for (int i = 0; i < 4; i++) {
                     if (f17c[i]) {
                         f17c[i]->b48 = 2;
@@ -1018,7 +1018,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 }
                 g_6645c4->slot_004(0xf, 0);
                 if (f8cc) {
-                    g_6645c4->slot_005(f8cc->w9c);
+                    g_6645c4->SelectPlayer_014(f8cc->w9c);
                     f8cc = 0;
                     return 1;
                 }
@@ -1084,8 +1084,8 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             player_10c->Add_4AD680(pick.obj, 0);
         }
         if (g_6645c4->field_1E0 == 1) {
-            f178->b48 = 2;
-            f178 = 0;
+            preview_178->b48 = 2;
+            preview_178 = 0;
             for (int i = 0; i < 4; i++) {
                 if (f17c[i]) {
                     f17c[i]->b48 = 2;
@@ -1094,7 +1094,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             }
             g_6645c4->slot_004(0xf, 0);
             if (f8cc) {
-                g_6645c4->slot_005(f8cc->w9c);
+                g_6645c4->SelectPlayer_014(f8cc->w9c);
                 f8cc = 0;
                 return 1;
             }
@@ -1110,7 +1110,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             lvl = pick.obj->attr_10->M_526430();
         else
             lvl = 0x14;
-        if (g_6645c4->field_1D8 == 7) {
+        if (g_6645c4->gameMode_1D8 == 7) {
             if (pick.obj->kind_8->kind_4 == 0x50) {
                 E5E2Obj** pp = pick.obj->sub_1c8;
                 for (int k = 0; k < 4; k++) {
@@ -1229,7 +1229,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
         last_x_8bc = -1;
         last_y_8c0 = -1;
         if (r == 0x34) {
-            int mode = g_6645c4->field_1D8;
+            int mode = g_6645c4->gameMode_1D8;
             if (mode != 5 && player_10c->nsel_24c > 0 && mode != 7) {
                 if (Select_120(x, y, 0, -1, alt))
                     return 1;
@@ -1245,7 +1245,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 return 1;
             }
             if (pick.obj->owner_c != player_10c && player_10c->nsel_24c) {
-                mode = g_6645c4->field_1D8;
+                mode = g_6645c4->gameMode_1D8;
                 if (mode != 5 && mode != 7) {
                     if (Select_120(x, y, 1, -1, alt))
                         return 1;
@@ -1275,7 +1275,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             return 1;
         }
         if (r == 0x33) {
-            int mode = g_6645c4->field_1D8;
+            int mode = g_6645c4->gameMode_1D8;
             if (mode == 5 || mode == 7)
                 return 1;
             if (!d) {
@@ -1315,12 +1315,12 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
 #ifndef MATCHED_NATIVE
     E5E2Pick pick;
     {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
             return 0;
     }
     int screen = g_6645c4->field_1DC;
-    if (f16c) {
+    if (drag_16c) {
         Cancel_104();
         return 1;
     }
@@ -1336,7 +1336,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     if (mouse_f0 != 1 && mouse_f0 != 2)
         return 0;
     if (*(short*)(g_6645c4->field_24 + 0x8e0) == 2) {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode == 5 || mode == 7)
             return 1;
         screen = g_6645c4->field_1DC;
@@ -1362,7 +1362,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
         g_6645c4->slot_004(0, 0);
         return 1;
     }
-    if (g_6645c4->field_1D8 == 7)
+    if (g_6645c4->gameMode_1D8 == 7)
         return 1;
     ClearMarks_5E2850();
     if (g_6645c4->field_1DC) {
@@ -1460,7 +1460,7 @@ struct T5E10Sel {
 };
 class T5E10World { public: T5E10Unit* GetObject_5EA420(int id); };
 // Inline world getter: loads the id into edx ahead of the world (orig order).
-static inline T5E10World* W_5E1070() { return (T5E10World*)g_6645c4->field_41c; }
+static inline T5E10World* W_5E1070() { return (T5E10World*)g_6645c4->world_41C; }
 extern int __cdecl rand_5FCA45();
 static inline unsigned char Level_5E1070(T5E10Unit* u)
 {
@@ -1470,7 +1470,7 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
         return u->attr_10->M_526430();
     return 0x14;
 }
-#define GAME_5E1070 ((T5E10Game*)g_6645c4->M_41F840())
+#define GAME_5E1070 ((T5E10Game*)g_6645c4->CurrentPlayer_41F840())
 MATCH_FUNC(0x5E1070)
 unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
 {
@@ -1494,7 +1494,7 @@ unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
     ctl->Prep_28(&pick.x, &pick.y, table_108, flag);
     if (g_6645c4->field_1DC == 8)
         sel = 0;
-    int r = ctl->Cmd_24(g_6645c4->M_41F840(), pick.x, pick.y, &id, sel, ctl->b6c,
+    int r = ctl->Cmd_24(g_6645c4->CurrentPlayer_41F840(), pick.x, pick.y, &id, sel, ctl->b6c,
                                   0, 1, 1, 1, 0, 0);
     if (r == 0) {
         int screen = g_6645c4->field_1DC;
@@ -1512,9 +1512,9 @@ unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
             for (int i = 0; i < 4; i++) {
                 T5E10Unit* v = (T5E10Unit*)f17c[i];
                 if (v)
-                    v->Move_38(pick.x - f178->x_38 + v->x_38, pick.y - f178->y_3c + v->y_3c, 0);
+                    v->Move_38(pick.x - preview_178->x_38 + v->x_38, pick.y - preview_178->y_3c + v->y_3c, 0);
             }
-            u = (T5E10Unit*)f178;
+            u = (T5E10Unit*)preview_178;
             u->Move_38(pick.x, pick.y, 0);
         } else {
             u = GAME_5E1070->Make_a4(pl, pick.x, pick.y, 0, 1);

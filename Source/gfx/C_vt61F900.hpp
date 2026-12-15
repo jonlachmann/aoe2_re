@@ -16,7 +16,7 @@ class C_vt61F900 : public C_vt622060 {
 public:
     char pad_484[0x800 - 0x484];
     int mode_800;                 // +0x800
-    int field_804;                // +0x804 profile index to delete (-1 none)
+    int delete_index_804;                // +0x804 profile index to delete (-1 none)
     C_vt6251E4* parent_808;       // +0x808 main menu
     void* text_80c;               // +0x80C
     void* label_810;              // +0x810
@@ -24,9 +24,9 @@ public:
     C_pnl_btn* ok_818;            // +0x818
     C_pnl_btn* cancel_81c;        // +0x81C
     C_pnl_edit* edit_820;         // +0x820 name edit box
-    int field_824;                // +0x824 main-menu mode to return to
+    int return_mode_824;                // +0x824 main-menu mode to return to
 
     C_vt61F900* D_44CEE0(int flags);
-    void SetInt_44CFC0(int v);    // 0x44CFC0 field_804 = v
+    void SetInt_44CFC0(int v);    // 0x44CFC0 delete_index_804 = v
     int Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4);   // slot +0xC4
 };

@@ -26,7 +26,7 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
     *(int*)this = 0x6213c0;
     *(int*)((char*)this + 0x8eec) = 0;
     sub_4BE980(fd, (char*)this, 0x9158);
-    *(void**)((char*)this + 0x8ee8) = g_6645c4->field_41c;
+    *(void**)((char*)this + 0x8ee8) = g_6645c4->world_41C;
     *(int*)((char*)this + 0x4) = 0;
     *(int*)((char*)this + 0x8ec4) = 0;
     rows = 0;
@@ -88,7 +88,7 @@ C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, 
     sub_8eec = 0;
     zone_8ee4 = 0;
     field_9150 = 0;
-    world_8ee8 = g_6645c4->field_41c;
+    world_8ee8 = g_6645c4->world_41C;
     S8(0x8eae) = w;
     S8(0x8eb0) = h;
     tileW_8eb4 = w / 2;
@@ -139,20 +139,20 @@ C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, 
     f8ece = 1;
     for (i = 0; i < 32; i++) {
         trec[i].nObj_19c = 0;
-        trec[i].fc2 = 0;
-        trec[i].fc4 = 0;
+        trec[i].dim_rows_c2 = 0;
+        trec[i].dim_cols_c4 = 0;
         for (j = 0; j < 30; j++) {
             trec[i].objId_106[j] = 0;
             trec[i].objDens_142[j] = 0;
         }
         for (j = 0; j < 32; j++)
-            trec[i].fc6[j] = 0;
+            trec[i].borders_c6[j] = 0;
         trec[i].h.shape_20 = 0;
-        trec[i].h.idx_24 = 0;
+        trec[i].h.sound_24 = 0;
     }
     for (i = 15; i >= 0; i--) {
         brec[i].h.shape_20 = 0;
-        brec[i].h.idx_24 = 0;
+        brec[i].h.sound_24 = 0;
     }
     LoadTerrains_480430(terrName, remap);
     LoadBorders_480820(bordName, remap);
@@ -1902,17 +1902,17 @@ void C_vt6213C0::SaveBlock_4802A0(int fd)
     int i;
     for (i = 0; i < 32; i++) {
         if (trec[i].h.enabled) {
-            if (trec[i].h.idx_24)
-                c->trec[i].h.idx_24 = ((M6213Sound*)trec[i].h.idx_24)->id_0c;
+            if (trec[i].h.sound_24)
+                c->trec[i].h.sound_24 = ((M6213Sound*)trec[i].h.sound_24)->id_0c;
             else
-                c->trec[i].h.idx_24 = -1;
+                c->trec[i].h.sound_24 = -1;
         }
     }
     for (i = 0; i < 16; i++) {
-        if (brec[i].h.idx_24 && brec[i].h.enabled)
-            c->brec[i].h.idx_24 = ((M6213Sound*)brec[i].h.idx_24)->id_0c;
+        if (brec[i].h.sound_24 && brec[i].h.enabled)
+            c->brec[i].h.sound_24 = ((M6213Sound*)brec[i].h.sound_24)->id_0c;
         else
-            c->brec[i].h.idx_24 = -1;
+            c->brec[i].h.sound_24 = -1;
     }
     sub_4BEBD0(fd, c, 0x9158);
     ((TZoneNew_47C120*)zone_8ee4)->Save_4C1240(fd);
@@ -1933,13 +1933,13 @@ void C_vt6213C0::LoadTerrainShapes_480360(int* remap)
     for (int i = 31; i >= 0; i--) {
         if (trec[i].h.enabled) {
             sub_499BC0(&name, trec[i].h.name, (char*)ADDR(0x653158));
-            trec[i].h.shape_20 = new T51E7F0Entry(name, trec[i].h.id_1c);
+            trec[i].h.shape_20 = new T51E7F0Entry(name, trec[i].h.slp_1c);
             if (!trec[i].h.shape_20->valid_14)
                 trec[i].h.enabled = 0;
-            if (trec[i].h.idx_24 >= 0)
-                trec[i].h.idx_24 = remap[trec[i].h.idx_24];
+            if (trec[i].h.sound_24 >= 0)
+                trec[i].h.sound_24 = remap[trec[i].h.sound_24];
             else
-                trec[i].h.idx_24 = 0;
+                trec[i].h.sound_24 = 0;
         }
     }
     if (name)
@@ -1985,42 +1985,42 @@ void C_vt6213C0::LoadTerrains_480430(char* name, int* remap)
                 && idx < 32 && idx >= 0) {
                 M6213TerrRec* r = &trec[idx];
                 for (int j = 0; j < 19; j++) {
-                    ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &r->fr_4e[j].a, &r->fr_4e[j].b);
-                    r->fr_4e[j].ofs = sum;
-                    sum += r->fr_4e[j].a * r->fr_4e[j].b;
+                    ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &r->elev_graphics_4e[j].a, &r->elev_graphics_4e[j].b);
+                    r->elev_graphics_4e[j].ofs = sum;
+                    sum += r->elev_graphics_4e[j].a * r->elev_graphics_4e[j].b;
                 }
                 for (short k = 0; k < cnt; k++) {
                     ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &idx, &val);
-                    r->fc6[idx] = val;
+                    r->borders_c6[idx] = val;
                 }
-                r->height_28 = h;
-                r->f2c = f2c;
-                r->h.idx_24 = snd >= 0 ? remap[snd] : 0;
-                r->c32 = (unsigned char)a10;
-                r->c31 = (unsigned char)a8;
-                r->c30 = (unsigned char)a9;
-                r->c33 = (unsigned char)a19;
-                r->c34 = (unsigned char)a20;
-                r->c36 = (unsigned char)a21;
-                r->c35 = (unsigned char)a22;
+                r->blend_priority_28 = h;
+                r->blend_type_2c = f2c;
+                r->h.sound_24 = snd >= 0 ? remap[snd] : 0;
+                r->color_low_32 = (unsigned char)a10;
+                r->color_med_31 = (unsigned char)a8;
+                r->color_hi_30 = (unsigned char)a9;
+                r->cliff_lt_33 = (unsigned char)a19;
+                r->cliff_rt_34 = (unsigned char)a20;
+                r->impassable_36 = (unsigned char)a21;
+                r->passable_35 = (unsigned char)a22;
                 sub_499BA0((unsigned char*)s1);
                 strcpy(r->h.name1_02, s1);
                 strcpy(r->h.name, s2);
-                r->h.id_1c = id;
-                r->f48 = 0;
+                r->h.slp_1c = id;
+                r->anim_last_48 = 0;
                 r->h.enabled = 1;
-                r->fc2 = a17;
-                r->fc4 = a18;
-                r->c37 = (unsigned char)a12;
-                r->f38 = a13;
-                r->f3a = f14 == 0.0f ? 0 : (int)(f15 / f14);
-                r->f3c = f14;
-                r->f40 = f15;
-                r->f44 = 0;
-                r->f46 = 0;
-                r->f4c = 0;
-                r->f4d = 0;
-                r->alias_c0 = a16;
+                r->dim_rows_c2 = a17;
+                r->dim_cols_c4 = a18;
+                r->animated_37 = (unsigned char)a12;
+                r->anim_frames_38 = a13;
+                r->pause_frames_3a = f14 == 0.0f ? 0 : (int)(f15 / f14);
+                r->interval_3c = f14;
+                r->pause_time_40 = f15;
+                r->frame_44 = 0;
+                r->draw_frame_46 = 0;
+                r->frame_changed_4c = 0;
+                r->drawn_4d = 0;
+                r->replacement_c0 = a16;
             }
         }
     }
@@ -2036,13 +2036,13 @@ void C_vt6213C0::LoadBorderShapes_480750(int* remap)
     for (int i = 15; i >= 0; i--) {
         if (brec[i].h.enabled) {
             sub_499BC0(&name, brec[i].h.name, (char*)ADDR(0x653158));
-            brec[i].h.shape_20 = new T51E7F0Entry(name, brec[i].h.id_1c);
+            brec[i].h.shape_20 = new T51E7F0Entry(name, brec[i].h.slp_1c);
             if (!brec[i].h.shape_20->valid_14)
                 brec[i].h.enabled = 0;
-            if (brec[i].h.idx_24 >= 0)
-                brec[i].h.idx_24 = remap[brec[i].h.idx_24];
+            if (brec[i].h.sound_24 >= 0)
+                brec[i].h.sound_24 = remap[brec[i].h.sound_24];
             else
-                brec[i].h.idx_24 = 0;
+                brec[i].h.sound_24 = 0;
         }
     }
     if (name)
@@ -2078,7 +2078,7 @@ void C_vt6213C0::LoadBorders_480820(char* name, int* remap)
                 && idx < 16 && idx >= 0) {
                 M6213BordRec* r = &brec[idx];
                 for (short j = 0; j < 19; j++) {
-                    M6213Frames* fr = r->fr_42[j];
+                    M6213Frames* fr = r->frames_42[j];
                     for (short k = 0; k < 12; k++) {
                         ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &fr->a, &fr->b);
                         fr->ofs = sum;
@@ -2086,28 +2086,28 @@ void C_vt6213C0::LoadBorders_480820(char* name, int* remap)
                         fr++;
                     }
                 }
-                r->h.idx_24 = snd >= 0 ? remap[snd] : 0;
-                r->c2a = (unsigned char)a8;
-                r->c29 = (unsigned char)a6;
-                r->c28 = (unsigned char)a7;
+                r->h.sound_24 = snd >= 0 ? remap[snd] : 0;
+                r->color_low_2a = (unsigned char)a8;
+                r->color_med_29 = (unsigned char)a6;
+                r->color_hi_28 = (unsigned char)a7;
                 sub_499BA0((unsigned char*)s1);
                 strcpy(r->h.name1_02, s1);
                 strcpy(r->h.name, s2);
-                r->h.id_1c = id;
+                r->h.slp_1c = id;
                 r->h.enabled = 1;
-                r->c2b = (unsigned char)a10;
-                r->f2c = a11;
-                r->f2e = f12 == 0.0f ? 0 : (int)(f13 / f12);
-                r->f30 = f12;
-                r->f34 = f13;
-                r->f38 = 0;
-                r->f3a = 0;
-                r->f3c = 0;
-                r->f40 = 0;
-                r->f41 = 0;
-                r->f59a = (char)a14;
-                r->f59c = a15;
-                r->f59e = a16;
+                r->animated_2b = (unsigned char)a10;
+                r->anim_frames_2c = a11;
+                r->pause_frames_2e = f12 == 0.0f ? 0 : (int)(f13 / f12);
+                r->interval_30 = f12;
+                r->pause_time_34 = f13;
+                r->frame_38 = 0;
+                r->draw_frame_3a = 0;
+                r->anim_last_3c = 0;
+                r->frame_changed_40 = 0;
+                r->drawn_41 = 0;
+                r->draw_tile_59a = (char)a14;
+                r->underlay_59c = a15;
+                r->style_59e = a16;
             }
         }
     }
@@ -2161,9 +2161,9 @@ void C_vt6213C0::Edge_482080(int x, int y)
     if (x < 0 || x >= width || y < 0 || y >= height) return;
     M6213Tile* t = &rows[y][x];
     int tt = t->terrain;
-    if (terr[tt].alias != -1) tt = terr[tt].alias;
+    if (terr[tt].replacement != -1) tt = terr[tt].replacement;
     char higher = 0;
-    int h = terr[tt].height;
+    int h = terr[tt].blend_priority;
     if (t->f10) Touch_483470(t);
     for (int yy = y - 1; yy <= y + 1; yy++) {
         if (higher) break;
@@ -2171,10 +2171,10 @@ void C_vt6213C0::Edge_482080(int x, int y)
             if (yy >= 0 && xx >= 0 && yy < height && xx < width) {
                 M6213Tile* n = &rows[yy][xx];
                 int nt = n->terrain;
-                if (terr[nt].alias != -1) nt = terr[nt].alias;
+                if (terr[nt].replacement != -1) nt = terr[nt].replacement;
                 if (n->f10) Touch_483470(t);    // passes the centre tile (original)
                 if (nt != tt) {
-                    int nh = terr[nt].height;
+                    int nh = terr[nt].blend_priority;
                     if (h < nh) { higher = 1; break; }
                     if (h > nh) n->flags |= 1;
                 }
@@ -2695,7 +2695,7 @@ void C_vt6213C0::Flush_482F10()
         for (M6213CNode* n = (M6213CNode*)tab_90d0[k]; n; n = n->next) {
             T51E7F0Entry* s = (T51E7F0Entry*)n->p;
             if (s) {
-                s->M_51EAE0();
+                s->Dtor_51EAE0();
                 sub_5F90B0(s);
             }
             n->p = 0;
@@ -2706,7 +2706,7 @@ void C_vt6213C0::Flush_482F10()
         if (o) {
             T51E7F0Entry* s = o->shape;
             if (s) {
-                s->M_51EAE0();
+                s->Dtor_51EAE0();
                 sub_5F90B0(s);
             }
             ((M6213CObj*)((M6213CNode*)cache_903c)[i].p)->shape = 0;
@@ -2735,7 +2735,7 @@ void C_vt6213C0::FreeShapes_483010()
     for (int k = 0; k < 17; k++) {
         T51E7F0Entry* s = shapes_9114[k];
         if (s) {
-            s->M_51EAE0();
+            s->Dtor_51EAE0();
             sub_5F90B0(s);
         }
         shapes_9114[k] = 0;

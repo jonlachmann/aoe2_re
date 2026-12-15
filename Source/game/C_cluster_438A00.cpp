@@ -13,5 +13,5 @@ public:
 MATCH_FUNC(0x438C00)
 int S438C00::M_438C00()
 {
-    return field_104->Other_4BEFD0(50);
+    return frameTimer_104->Other_4BEFD0(50);
 }

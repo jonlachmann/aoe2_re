@@ -10,6 +10,6 @@ class C_pnl_btn_4B2C50Owner;   // the owning scroll bar: +0x100/+0x104 panels
 
 class C_vt622838 : public C_pnl_btn {
 public:
-    C_pnl_btn_4B2C50Owner* field_2d4;   // +0x2D4 owner
-    int M_4B2C50(int x, int y, int ctrl, int shift);   // mouse move
+    C_pnl_btn_4B2C50Owner* owner_2d4;   // +0x2D4 owner
+    int MouseMove_4B2C50(int x, int y, int ctrl, int shift);   // mouse move
 };

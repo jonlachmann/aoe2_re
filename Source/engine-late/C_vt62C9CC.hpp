@@ -34,9 +34,9 @@ public:
     virtual void Vat_34(int v);
 
     char pad_04[0x29 - 0x04];
-    char field_29;                // +0x29
+    char game_state_29;                // +0x29
     char pad_2A[0x34 - 0x2A];
-    T5E3BE0Sub* field_34;         // +0x34, subobject dispatched by 0x5E3BE0
+    T5E3BE0Sub* map_34;         // +0x34, subobject dispatched by 0x5E3BE0
 
     char Get_5E68D0();
     void M_5E4380(int arg);

@@ -10,9 +10,9 @@
 class T43EB70 {
 public:
     int field_00;                 // +0x00
-    int field_04;                 // +0x04 unit count
+    int unitCount_04;                 // +0x04 unit count
     int units_08[0x28];           // +0x08
-    int field_A8;                 // +0xA8 group count
+    int groupCount_A8;                 // +0xA8 group count
     int counts_AC[0x28];          // +0xAC group sizes
     int ids_14C[0x28][0x28];      // +0x14C group id rows
     int field_1A4C;               // +0x1A4C

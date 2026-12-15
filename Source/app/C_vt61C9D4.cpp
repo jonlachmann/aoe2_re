@@ -13,7 +13,7 @@ C_vt61C9D4* C_vt61C9D4::Init_405680(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C9D4;
-    this->field_04 = 0xd;
+    this->actionType_04 = 0xd;
     return this;
 }
 
@@ -63,11 +63,11 @@ public:
 MATCH_FUNC(0x405710)
 void C_vt61C9D4::M_405710(char a1)
 {
-    if (a1 && ((A405710*)field_08)->Get_52BDA0() && field_10)
-        ((A405710*)field_08)->Get_52BDA0()->V_10(((A405710*)field_08)->owner_0c->id_9c, 0x2bd,
-            ((U405710*)field_10)->id_04, ((U405710*)field_10)->owner_0c->id_9c,
-            ((U405710*)field_10)->x_38, ((U405710*)field_10)->y_3c,
-            ((U405710*)field_10)->z_40, 2.0f, 0, 0, 100);
+    if (a1 && ((A405710*)actor_08)->Get_52BDA0() && target_10)
+        ((A405710*)actor_08)->Get_52BDA0()->V_10(((A405710*)actor_08)->owner_0c->id_9c, 0x2bd,
+            ((U405710*)target_10)->id_04, ((U405710*)target_10)->owner_0c->id_9c,
+            ((U405710*)target_10)->x_38, ((U405710*)target_10)->y_3c,
+            ((U405710*)target_10)->z_40, 2.0f, 0, 0, 100);
     SetState_4015F0(1);
 }
 #endif

@@ -13,19 +13,19 @@
 // original tail-calls it in both branches and returns nothing). The statement
 // order inside each branch was found by search against VC6's scheduler.
 MATCH_FUNC(0x4B8910)
-void C_vt6230B0::Hook_4B8910(int a2, int a3, int a4, int a5)
+void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
 {
-    ((C_TRIBE_Screen_Options*)this)->M_4A0630(a2, a3, a4, a5);
+    ((C_TRIBE_Screen_Options*)this)->SetPosSize_4A0630(a2, a3, a4, a5);
     if (field_1b8 == 1)
     {
-        int v6 = field_10;
+        int v6 = y_10;
         int v8 = v6 + 2;
-        int v7 = field_18;
+        int v7 = height_18;
         int v9 = v7 + v6 - 5;
-        int v10 = field_c;
+        int v10 = x_0c;
         int v12 = v10 + 2;
         field_174 = v9;
-        int v11 = field_14 - v7;
+        int v11 = width_14 - v7;
         field_168 = v12;
         int v13 = v10 + v11 + 2;
         int v14 = v12 + v7 - 5;
@@ -47,14 +47,14 @@ void C_vt6230B0::Hook_4B8910(int a2, int a3, int a4, int a5)
     }
     else
     {
-        int v17 = field_10;
-        int v19 = field_c + 2;
+        int v17 = y_10;
+        int v19 = x_0c + 2;
         field_168 = v19;
         int v20 = v17 + 2;
-        int v16 = field_14;
+        int v16 = width_14;
         int v23 = v16 + v19 - 5;
         field_16c = v20;
-        int v18 = field_18 - v16;
+        int v18 = height_18 - v16;
         field_170 = v23;
         field_178 = v19;
         int v21 = v17 + v18 + 2;
@@ -73,7 +73,7 @@ void C_vt6230B0::Hook_4B8910(int a2, int a3, int a4, int a5)
         field_128 = v22 + 1;
         field_130 = v21 - v16 + 4;
     }
-    ((C_pnl_pic*)this)->M_4B8A80();
+    ((C_pnl_pic*)this)->UpdateGeometry_4B8A80();
 }
 
 MATCH_FUNC(0x4B9D20)
@@ -121,9 +121,9 @@ void __cdecl sub_4B9F60()
 }
 
 MATCH_FUNC(0x4B9E00)
-void C_vt6230B0::slot03_4B9E00(int a1, int a2, int a3, int a4)
+void C_vt6230B0::SetPos_4B9E00(int a1, int a2, int a3, int a4)
 {
-    this->Hook_4B8910(a1, a2, a3, a4);
+    this->Layout_4B8910(a1, a2, a3, a4);
 }
 
 // 0x4B9E70 — setup of the 0x1D0-byte 0x6231A4 scroll panel (ctor 0x4B9E20,
@@ -139,7 +139,7 @@ int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
 {
     field_1c8 = a13;
     field_1cc = a14;
-    if (((C_pnl_pic*)this)->M_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
+    if (((C_pnl_pic*)this)->Setup_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
                                      a9, 0, a10, 1) == 0)
         return 0;
     field_100 = a11;

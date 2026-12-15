@@ -101,15 +101,15 @@ int C_vt62A7F0::CanTarget_588FC0(S62AUnit* o)
         return 0;
     if (!o->owner_0c->id_9c)
         return 0;
-    if (mode_169 == 3)
+    if (stance_169 == 3)
         return 0;
     float d = o->Dist_52B510(hx_16c, hy_170, ((S62AUnit*)unit_04)->z_40);
     float lim = ((S62AUnit*)unit_04)->Range_128() + 0.5f;
     if (!o->owner_0c->id_9c)
         lim += 1.5f;
-    if (mode_169 == 2 && order_28 != 0x2bd && d > lim)
+    if (stance_169 == 2 && order_28 != 0x2bd && d > lim)
         return 0;
-    if (mode_169 == 1) {
+    if (stance_169 == 1) {
         if (order_28 == 0x2c7 && ((S62AUnit*)unit_04)->V_2C4() == 1) {
             float dd = ((S62AUnit*)unit_04)->Dist_200(o->Pos_23C());
             if (((S62AUnit*)unit_04)->Range_128() + 5.0f < dd)
@@ -186,13 +186,13 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
                 break;
             if (((S62AUnit*)unit_04)->Range_128() < 1.0f)
                 break;
-            if (Get_412C10() == 3 || Get_412C10() == 0x1b || Get_412C10() == 0x27
-                || Get_412C10() == 0x31 || Get_412C10() == 4)
+            if (TargetType_412C10() == 3 || TargetType_412C10() == 0x1b || TargetType_412C10() == 0x27
+                || TargetType_412C10() == 0x31 || TargetType_412C10() == 4)
                 break;
             if (((S62AUnit*)unit_04)->owner_0c->f16c5 > rand_5FCA45() * 100 / 0x7fff)
                 break;
         }
-        if (field_30 == 0x258 || n->type_8 == 0x1fe) {
+        if (action_30 == 0x258 || n->type_8 == 0x1fe) {
             float r;
             int f;
             if (n->type_8 == 0x1fe) {
@@ -205,14 +205,14 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
             int id = n->p1_c;
             if (id == -1 || n->type_8 != 0x1fe)
                 id = target_34;
-            if (F_419B20(id, r, f) == 1)
+            if (BackAway_419B20(id, r, f) == 1)
                 return 3;
         }
         return 2;
     case 0x1f4:
         if (((S62AUnit*)unit_04)->type_08->class_16 != 0x33 || !((S62AUnit*)unit_04)->owner_0c->F_48F970())
             break;
-        F_413580((S413Note*)n);
+        NotifyGroup_413580((S413Note*)n);
         if (n->p2_10 <= 0) {
             ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
             F_419700(t);

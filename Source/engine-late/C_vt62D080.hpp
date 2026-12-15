@@ -23,24 +23,24 @@ struct E5E0_Rect { int left, top, right, bottom; };
 
 class C_vt62D080 {
 public:
-    virtual void slot_00(); virtual void slot_01(); virtual void slot_02(); virtual void slot_03();
-    virtual void slot_04(); virtual void slot_05(); virtual void slot_06(); virtual void slot_07();
+    virtual void Destroy_00(); virtual void slot_01(); virtual void SetRect_08(); virtual void SetPos_0c();
+    virtual void slot_04(); virtual void SetActive_14(); virtual void slot_06(); virtual void slot_07();
     virtual void Redraw_20(int on);                                   // +0x20 set redraw
     virtual void slot_09();
     virtual void BeginDraw_28(int a);                                 // +0x28 pre-draw
     virtual void EndDraw_2c();                                        // +0x2C post-draw
-    virtual void slot_12(); virtual void slot_13(); virtual void slot_14(); virtual void slot_15();
-    virtual void slot_16(); virtual void slot_17(); virtual void slot_18(); virtual void slot_19();
-    virtual void slot_20(); virtual void slot_21(); virtual void slot_22(); virtual void slot_23();
-    virtual void slot_24(); virtual void slot_25(); virtual void slot_26(); virtual void slot_27();
-    virtual void slot_28(); virtual void slot_29(); virtual void slot_30(); virtual void slot_31();
-    virtual void slot_32(); virtual void slot_33(); virtual void slot_34(); virtual void slot_35();
+    virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void DrawBackground2_3c();
+    virtual void slot_16(); virtual void slot_17(); virtual void Input_48(); virtual void slot_19();
+    virtual void Resize_50(); virtual void slot_21(); virtual void Key_58(); virtual void Char_5c();
+    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void slot_27();
+    virtual void MouseDown_70(); virtual void MouseMove_74(); virtual void MouseUp_78(); virtual void DoubleClick_7c();
+    virtual void Wheel_80(); virtual void slot_33(); virtual void slot_34(); virtual void slot_35();
     virtual void slot_36(); virtual void slot_37(); virtual void slot_38(); virtual void slot_39();
-    virtual void slot_40(); virtual void slot_41(); virtual void slot_42(); virtual void slot_43();
-    virtual void slot_44(); virtual void slot_45(); virtual void slot_46(); virtual void slot_47();
-    virtual void slot_48(); virtual void slot_49(); virtual void slot_50(); virtual void slot_51();
-    virtual void slot_52(); virtual void slot_53(); virtual void slot_54(); virtual void slot_55();
-    virtual void slot_56(); virtual void slot_57(); virtual void slot_58(); virtual void slot_59();
+    virtual void slot_40(); virtual void LeftDoubleClick_a4(); virtual void slot_42(); virtual void slot_43();
+    virtual void slot_44(); virtual void slot_45(); virtual void RightDoubleClick_b8(); virtual void OwnKey_bc();
+    virtual void OwnChar_c0(); virtual void Notify_c4(); virtual void slot_50(); virtual void Contains_cc();
+    virtual void Focus_d0(); virtual void TabLinks_d4(); virtual void LinkTabRing_d8(); virtual void HelpText_dc();
+    virtual void slot_56(); virtual void ChildrenOk_e4(); virtual void slot_58(); virtual void slot_59();
     virtual void slot_60(); virtual void slot_61();
     virtual int Score_f8(E5E2Obj* o, int level);                      // +0xF8
     virtual int Slot63(int code, int a, int b, int c, int d);         // +0xFC (0x5E0F30)
@@ -63,8 +63,8 @@ public:
     E5DFOwner40* owner_40;        // +0x40
     char pad_44[0xc4 - 0x44];
     int field_c4;                 // +0xC4
-    int fc8;                      // +0xC8 last mouse x
-    int fcc;                      // +0xCC last mouse y
+    int mouse_x_c8;                      // +0xC8 last mouse x
+    int mouse_y_cc;                      // +0xCC last mouse y
     char pad_d0[0xf0 - 0xd0];
     unsigned char mouse_f0;       // +0xF0 panel mouse state
     char pad_f1[0xf3 - 0xf1];
@@ -76,16 +76,16 @@ public:
     char pad_114[0x148 - 0x114];
     int box_148[4];               // +0x148..+0x154
     char pad_158[0x16c - 0x158];
-    unsigned char f16c;           // +0x16C
+    unsigned char drag_16c;           // +0x16C
     char pad_16d[0x178 - 0x16d];
-    E5E2Obj* f178;                // +0x178
+    E5E2Obj* preview_178;                // +0x178
     E5E2Obj* f17c[4];             // +0x17C
     char pad_18c[0x36c - 0x18c];
     E5E2Entry* table_36c;         // +0x36C
     char pad_370[0x4];
     int table_n_374;              // +0x374
     char pad_378[0x8b0 - 0x378];
-    C_vt621F6C* f8b0;             // +0x8B0 child panel redrawn with the view
+    C_vt621F6C* child_8b0;             // +0x8B0 child panel redrawn with the view
     unsigned long last_8b4;       // +0x8B4 edge-scroll time
     int scrolling_8b8;            // +0x8B8
     int last_x_8bc;               // +0x8BC last select click
@@ -137,7 +137,7 @@ public:
     E5E2Obj* Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear);
     void Mark_5E2760(int id, float x, float y, char flags, int a5, int clear);
     void ClearMarks_5E2850();
-    void M_5C5500();
+    void ClearMarkers_5C5500();
     int M_5C56B0(int code, int a, int b, int c, int d);
     void M_5D40F0(int a, int b, int c, int d);
     void Flash_5D3AA0(int id, int ms, int kind, int clear);

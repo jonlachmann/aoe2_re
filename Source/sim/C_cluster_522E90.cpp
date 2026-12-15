@@ -16,7 +16,7 @@ void S522E10::Add_522E10(S522E10Node* node)
 // 0x522E30 — return the span chain first..last (to the end when last is 0)
 // to the +0x10 free list; counts the nodes into +0x20 and returns the count.
 MATCH_FUNC(0x522E30)
-int C_cluster_522EB0::M_522E30(T5230F0Span* first, T5230F0Span* last)
+int C_cluster_522EB0::FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last)
 {
     int n = 0;
     T5230F0Span* p = first;
@@ -140,7 +140,7 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
 
     if (field_3c[y] == 0)
     {
-        T5230F0Span* n = (T5230F0Span*)M_522D90();
+        T5230F0Span* n = (T5230F0Span*)Pop_522D90();
         n->prev_4 = 0;
         n->next_0 = 0;
         n->x0_8 = x0;
@@ -159,7 +159,7 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
     {
         if (x1 < field_44[y] - 1)
         {
-            T5230F0Span* n = (T5230F0Span*)M_522D90();
+            T5230F0Span* n = (T5230F0Span*)Pop_522D90();
             n->prev_4 = 0;
             n->next_0 = head;
             head->prev_4 = n;
@@ -172,7 +172,7 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
         }
         if (x1 >= field_48[y])
         {
-            field_4c[y] -= M_522E30(head->next_0, 0);
+            field_4c[y] -= FreeSpans_522E30(head->next_0, 0);
             head->prev_4 = 0;
             head->next_0 = 0;
             head->x0_8 = x0;
@@ -210,7 +210,7 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
     {
         if (x0 > field_48[y] + 1)
         {
-            T5230F0Span* n = (T5230F0Span*)M_522D90();
+            T5230F0Span* n = (T5230F0Span*)Pop_522D90();
             n->prev_4 = tail;
             n->next_0 = 0;
             tail->next_0 = n;
@@ -250,7 +250,7 @@ void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
         cur = cur->next_0;
     if (cur->x0_8 > x1 + 1)
     {
-        s = (T5230F0Span*)M_522D90();
+        s = (T5230F0Span*)Pop_522D90();
         s->prev_4 = cur->prev_4;
         s->next_0 = cur;
         cur->prev_4 = s;
@@ -426,7 +426,7 @@ void C_cluster_522EB0::EraseRuns_523750(unsigned char* p, int dx, int dy)
         int y = p[0];
         if (y == 0xff)
             return;
-        M_5237A0(p[1] + dx, p[2] + dx, y + dy);
+        EraseRun_5237A0(p[1] + dx, p[2] + dx, y + dy);
     }
 }
 
@@ -436,7 +436,7 @@ void C_cluster_522EB0::EraseRuns_523750(unsigned char* p, int dx, int dy)
 // covered ones (0x522E10) and trim the next. The loop needs the explicit
 // `if (!s) break;` at its end for the original latch layout.
 MATCH_FUNC(0x5237A0)
-void C_cluster_522EB0::M_5237A0(int x0, int x1, int y)
+void C_cluster_522EB0::EraseRun_5237A0(int x0, int x1, int y)
 {
     if (y < field_60 || y > field_64)
         return;
@@ -459,7 +459,7 @@ void C_cluster_522EB0::M_5237A0(int x0, int x1, int y)
         return;
     if (x0 <= field_44[y] && x1 >= field_48[y])
     {
-        M_522E30(field_3c[y], field_40[y]);
+        FreeSpans_522E30(field_3c[y], field_40[y]);
         field_3c[y] = 0;
         field_40[y] = 0;
         field_4c[y] = 0;
@@ -474,7 +474,7 @@ void C_cluster_522EB0::M_5237A0(int x0, int x1, int y)
         s = s->next_0;
     if (x0 > s->x0_8 && x1 < s->x1_c)
     {
-        T5230F0Span* n = (T5230F0Span*)M_522D90();
+        T5230F0Span* n = (T5230F0Span*)Pop_522D90();
         n->prev_4 = s;
         n->next_0 = s->next_0;
         s->next_0 = n;
@@ -523,7 +523,7 @@ void C_cluster_522EB0::M_5237A0(int x0, int x1, int y)
 // 0x5239A0 — rebuild from the union of two same-sized span sets: reset, then
 // re-add every span of a and b row by row, widened to 4-column alignment.
 MATCH_FUNC(0x5239A0)
-void C_cluster_522EB0::M_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b)
+void C_cluster_522EB0::Union_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b)
 {
     Begin_523060();
     if (field_50 != a->field_50 || field_50 != b->field_50)

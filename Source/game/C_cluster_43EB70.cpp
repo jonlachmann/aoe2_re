@@ -48,8 +48,8 @@ MATCH_FUNC(0x43EB90)
 void T43EB70::Other_43EB90()
 {
     field_00 = -1;
-    field_04 = 0;
-    field_A8 = 0;
+    unitCount_04 = 0;
+    groupCount_A8 = 0;
     field_1A4C = 0;
 }
 
@@ -63,7 +63,7 @@ void sub_43EB60()
 MATCH_FUNC(0x43EBB0)
 int T43EB70::Unit_43EBB0(int i)
 {
-    if (i < 0 || i >= field_04)
+    if (i < 0 || i >= unitCount_04)
         return -1;
     else
         return units_08[i];
@@ -73,10 +73,10 @@ int T43EB70::Unit_43EBB0(int i)
 MATCH_FUNC(0x43EBD0)
 int T43EB70::Add_43EBD0(int v)
 {
-    if (field_04 >= 0x28)
+    if (unitCount_04 >= 0x28)
         return 0;
-    units_08[field_04] = v;
-    field_04++;
+    units_08[unitCount_04] = v;
+    unitCount_04++;
     return 1;
 }
 
@@ -84,7 +84,7 @@ int T43EB70::Add_43EBD0(int v)
 MATCH_FUNC(0x43EC00)
 int T43EB70::Count_43EC00(int g)
 {
-    if (g < 0 || g >= field_A8)
+    if (g < 0 || g >= groupCount_A8)
         return 0;
     else
         return counts_AC[g];
@@ -94,7 +94,7 @@ int T43EB70::Count_43EC00(int g)
 MATCH_FUNC(0x43EC20)
 int* T43EB70::Ids_43EC20(int g)
 {
-    if (g < 0 || g >= field_A8)
+    if (g < 0 || g >= groupCount_A8)
         return 0;
     else
         return ids_14C[g];
@@ -105,12 +105,12 @@ int* T43EB70::Ids_43EC20(int g)
 MATCH_FUNC(0x43EC50)
 int T43EB70::AddGroup_43EC50(int* ids, int n)
 {
-    if (field_A8 >= 0x28 || n > 0x28)
+    if (groupCount_A8 >= 0x28 || n > 0x28)
         return 0;
     for (int i = 0; i < n; i++)
-        ids_14C[field_A8][i] = *ids++;
-    counts_AC[field_A8] = n;
-    field_A8++;
+        ids_14C[groupCount_A8][i] = *ids++;
+    counts_AC[groupCount_A8] = n;
+    groupCount_A8++;
     return 1;
 }
 
@@ -125,7 +125,7 @@ int T43EB70::AddGroup_43EC50(int* ids, int n)
 #include "ui/C_vt622368.hpp"
 #include "gfx/C_vt620A64.hpp"
 extern float g_651144;
-static inline C_vt62D238* W43ECC0() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W43ECC0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x43ECC0)
 void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6)
 {
@@ -141,7 +141,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
     obj = W43ECC0()->GetObject_5EA420(ids[0]);
     if (!obj)
         return;
-    player = (C_vt622368*)obj->field_0C;
+    player = (C_vt622368*)obj->owner_int_0c;
     if (!player)
         return;
     field_00 = player->player_id;
@@ -157,13 +157,13 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
         int id = list[i];
         if (id == -1)
             continue;
-        int gid = W43ECC0()->GetObject_5EA420(id)->field_78;
+        int gid = W43ECC0()->GetObject_5EA420(id)->group_id_78;
         if (gid == -1)
             continue;
         C_vt620A64* grp = (C_vt620A64*)W43ECC0()->FindEffect_5EB0F0(gid);
         if (!grp)
             continue;
-        if (grp->field_F4 == 1) {
+        if (grp->pending_F4 == 1) {
             AddGroup_43EC50(grp->ids_D8, grp->count_D0);
             for (j = 0; j < n; j++) {
                 if (list[j] == -1)
@@ -171,7 +171,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                 C_vt61CE24* o = W43ECC0()->GetObject_5EA420(list[j]);
                 if (!o)
                     continue;
-                int gid2 = o->field_78;
+                int gid2 = o->group_id_78;
                 C_vt620A64* g = (C_vt620A64*)W43ECC0()->FindEffect_5EB0F0(gid2);
                 if (!g)
                     continue;
@@ -208,7 +208,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
         if (list[i] == -1)
             continue;
         obj = W43ECC0()->GetObject_5EA420(list[i]);
-        S622368Obj* m = (S622368Obj*)obj->field_08;
+        S622368Obj* m = (S622368Obj*)obj->master_08;
         short c = m->s16;
         if (c != 4 && c != 0x3a && c != 0x15 && c != 2 && c != 0x14 && c != 0x16 && c != 0x35 && c != 0x36) {
             if (a6)
@@ -226,7 +226,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                     continue;
             }
         }
-        if (Add_43EBD0(obj->field_04) == 1)
+        if (Add_43EBD0(obj->id_04) == 1)
             list[i] = -1;
     }
 
@@ -244,14 +244,14 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             C_vt61CE24* a = W43ECC0()->GetObject_5EA420(list[i]);
             int cnt = 1;
             for (j = 0; j < n; j++) {
-                if (list[j] == -1 || list[j] == a->field_04)
+                if (list[j] == -1 || list[j] == a->id_04)
                     continue;
                 C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
-                short ca = ((S622368Obj*)a->field_08)->s16;
-                if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->field_08)->s16 != 4 && ((S622368Obj*)b->field_08)->s16 != 0x3a)
+                short ca = ((S622368Obj*)a->master_08)->s16;
+                if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->master_08)->s16 != 4 && ((S622368Obj*)b->master_08)->s16 != 0x3a)
                     continue;
                 if (ca != 4 && ca != 0x3a) {
-                    short cb = ((S622368Obj*)b->field_08)->s16;
+                    short cb = ((S622368Obj*)b->master_08)->s16;
                     if (cb == 4 || cb == 0x3a)
                         continue;
                 }
@@ -269,7 +269,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             }
             if (cnt > best) {
                 bestIdx = i;
-                bestId = a->field_04;
+                bestId = a->id_04;
                 best = cnt;
             }
         }
@@ -283,11 +283,11 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             if (list[j] == -1 || list[j] == bestId)
                 continue;
             C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
-            short ca = ((S622368Obj*)a->field_08)->s16;
-            if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->field_08)->s16 != 4 && ((S622368Obj*)b->field_08)->s16 != 0x3a)
+            short ca = ((S622368Obj*)a->master_08)->s16;
+            if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->master_08)->s16 != 4 && ((S622368Obj*)b->master_08)->s16 != 0x3a)
                 continue;
             if (ca != 4 && ca != 0x3a) {
-                short cb = ((S622368Obj*)b->field_08)->s16;
+                short cb = ((S622368Obj*)b->master_08)->s16;
                 if (cb == 4 || cb == 0x3a)
                     continue;
             }
@@ -302,7 +302,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             v = (float)sqrt(d.x * d.x + v * v);
             if (v <= player->field_38) {
                 list[j] = -1;
-                group[cnt] = b->field_04;
+                group[cnt] = b->id_04;
                 cnt++;
             }
         }

@@ -31,9 +31,9 @@ public:
 
     C_vt628998* D_544D60(int flags);   // 0x544D60 scalar deleting dtor
     C_vt628998* Init_544D80(int a1, int a2);
-    void M_544E20(char a);                       // slot +0x1C
-    void M_544E70(unsigned char v);              // slot +0x5C
+    void Activate_544E20(char a);                       // slot +0x1C
+    void SetState_544E70(unsigned char v);              // slot +0x5C
     char Update_544EA0();                        // slot +0x28
-    int M_544FD0();
+    int Stop_544FD0();
     void Progress_545000(short* pct);   // 0x545000
 };

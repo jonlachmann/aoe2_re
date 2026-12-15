@@ -15,23 +15,23 @@ public:
     virtual void slot_05();
     virtual void slot_06();
     virtual void slot_07();
-    virtual void Vt_20(int v);
+    virtual void SetRedraw_20(int v);
 
     char pad_4[0x144];
-    int field_148;   // +0x148
+    int buttonType_148;   // +0x148
     char pad_14c[0xc];
-    int array_158[9];             // +0x158, int values
-    short array_17c[10];          // +0x17C, short flags
-    int field_190;                // +0x190
-    int field_194;                // +0x194
-    int field_198;                // +0x198
+    int shapes_158[9];             // +0x158, int values
+    short shapeFrames_17c[10];          // +0x17C, short flags
+    int centerShape_190;                // +0x190
+    int shapeX_194;                // +0x194
+    int shapeY_198;                // +0x198
     int field_19c;                // +0x19C
     char pad_1a0[0x60];
-    short field_200;   // +0x200
+    short stateCount_200;   // +0x200
 
     void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
-    void M_4AF4D0(short index, int value, short flag);
-    void M_4AF490(short v);
+    void SetShape_4AF4D0(short index, int value, short flag);
+    void SetMultiState_4AF490(short v);
 };
 
 // 0x4AF400 view (body in ui/C_cluster_4AF360.cpp; callers in ui/C_cluster_4ED280.cpp, ui/C_scr_sed.cpp).
@@ -98,14 +98,14 @@ public:
     virtual void slot_058();
     virtual void slot_059();
     virtual void slot_060();
-    virtual void slot_061(int a1);
+    virtual void SetState_F4(int a1);
 
     char pad_04[0x148 - 0x04];
-    int field_148;                // +0x148
+    int buttonType_148;                // +0x148
     char pad_14c[0x204 - 0x14c];
-    int field_204;                // +0x204
-    int* field_208;                // +0x208
-    short field_20c;              // +0x20C
+    int isDown_204;                // +0x204
+    int* radioGroup_208;                // +0x208
+    short radioCount_20c;              // +0x20C
 
-    void M_4AF400(int* a1, short a2);
+    void SetRadioGroup_4AF400(int* a1, short a2);
 };

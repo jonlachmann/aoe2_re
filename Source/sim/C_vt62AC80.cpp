@@ -105,7 +105,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     p_804 = 0;
     p_808 = 0;
     f_81c = 0;
-    if (!Setup_4B0FA0(parent->M_460650(), parent, 0x1e5, 0x20b, "dlg_obj", 0xc360, 1))
+    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x1e5, 0x20b, "dlg_obj", 0xc360, 1))
         return;
     aux_818 = new T58EA60Aux("objtabs.slp", 0xcf0d);
     if (aux_818 && !aux_818->valid_14) {
@@ -140,7 +140,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     p_810->M_4AF400(&p_810, 2);
     p_814->M_4AF400(&p_810, 2);
     p_810->M_4AF870();
-    if (!((T58EA60World*)g_6645c4->field_41c)->obj_6c->GetStr_4CFA00(1)) {
+    if (!((T58EA60World*)g_6645c4->world_41C)->obj_6c->GetStr_4CFA00(1)) {
         p_810->Show_14(0);
         p_814->Show_14(0);
     }
@@ -149,10 +149,10 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     b->f_2ac = 0;
     b->f_2b0 = 0;
     b->f_2b4 = 0;
-    colors[0] = *(int*)g_6645c4->Entry_41F6A0(0x16);
-    colors[1] = *(int*)g_6645c4->Entry_41F6A0(0x1c);
-    colors[2] = *(int*)g_6645c4->Entry_41F6A0(0x16);
-    int* e = (int*)g_6645c4->Entry_41F6A0(0x16);
+    colors[0] = *(int*)g_6645c4->Font_41F6A0(0x16);
+    colors[1] = *(int*)g_6645c4->Font_41F6A0(0x1c);
+    colors[2] = *(int*)g_6645c4->Font_41F6A0(0x16);
+    int* e = (int*)g_6645c4->Font_41F6A0(0x16);
     colors[3] = e[0];
     p_804->M_4BB990(colors, e[1], e[2]);
     M_58EF30(0);
@@ -256,16 +256,16 @@ void C_vt62AC80::M_58EF30(int mode)
         ((T58EF30Txt*)p_804)->M_4BD5E0();
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
         ((T58EF30Txt*)p_804)->M_4BA7C0(0x2a9f, 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->field_41c)->hist_6c->M_4CFA00(1), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->M_4CFA00(1), 0, 0);
     } else {
         ((T58EF30Txt*)p_800)->SetTitle_F8(0x2a9e);
         ((T58EF30Txt*)p_804)->M_4BD5E0();
         char any = 0;
         char is2;
-        S5BFCC0* tr = ((T58EF30World*)g_6645c4->field_41c)->trig_298;
+        S5BFCC0* tr = ((T58EF30World*)g_6645c4->world_41C)->trig_298;
         if (tr) {
             tr->flag_04 = 0;
-            tr->M_5C0840();
+            tr->Restart_5C0840();
             int st[3];
             st[0] = 0;
             st[2] = 0;
@@ -283,7 +283,7 @@ void C_vt62AC80::M_58EF30(int mode)
                 return;
         }
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->field_41c)->hist_6c->M_4CFA00(0), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30World*)g_6645c4->world_41C)->hist_6c->M_4CFA00(0), 0, 0);
     }
 #endif
 }
@@ -298,14 +298,14 @@ int C_vt62AC80::Action_58F080(C_vt621F6C* p, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     if (((S4A2060*)p)->Get_4A2060() && !strcmp((char*)((S4A2060*)p)->Get_4A2060(), "CloseProgramDialog")) {
-        if (g_6645c4->field_90)
-            g_6645c4->field_90->M_520F10();
+        if (g_6645c4->soundManager_90)
+            g_6645c4->soundManager_90->StopAll_520F10();
         if (!a2) {
-            g_66EA48.M_49F960("CloseProgramDialog");
+            g_66EA48.DestroyPanel_49F960("CloseProgramDialog");
             g_6645c4->M_41F5F0();
             return 1;
         }
-        g_66EA48.M_49F960("CloseProgramDialog");
+        g_66EA48.DestroyPanel_49F960("CloseProgramDialog");
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
         f81c = 0;
@@ -315,8 +315,8 @@ int C_vt62AC80::Action_58F080(C_vt621F6C* p, int a2, int a3, int a4)
         if (p == p_80c) {
             if (g_6645c4->Get9A9_4217B0() == a2 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Game Screen", 0);
-            g_66EA48.M_49F960("Objective Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Objective Dialog");
             return 1;
         }
         if (p == p_814)
@@ -338,7 +338,7 @@ int C_vt62AC80::Input_58F200(int a1, unsigned a2, unsigned a3, int a4)
 {
     if (a2 == 0x10 && f81c != 1) {
         f81c = 1;
-        M_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
+        YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
         return 1;
     }
     return C_vt621F6C::M_4A0CD0(a1, a2, a3, a4);

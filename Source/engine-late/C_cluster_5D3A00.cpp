@@ -114,8 +114,8 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         this->map->terrain[t].used = 0;
     int i;
 
-    int emask = this->f10c->f120;
-    int vmask = this->f10c->f124;
+    int emask = this->player_10c->f120;
+    int vmask = this->player_10c->f124;
     g_77220c = emask;
     g_772210 = vmask;
     g_7407b0 = this->f34c;
@@ -126,7 +126,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     row_start -= 8;
     rows += 12;
     int all_explored;
-    if (this->f10c->f88 && !this->map->b8ecd)
+    if (this->player_10c->f88 && !this->map->b8ecd)
         all_explored = 0;
     else
         all_explored = 1;
@@ -294,7 +294,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 this->f34c->Prep_5DC550(0, 0x28);
                 g_74079c = 0;
                 if (tile->objs)
-                    this->f108->f70->Draw_524810(tile->objs, x, y + tile->b6 * this->tile_hh,
+                    this->table_108->f70->Draw_524810(tile->objs, x, y + tile->b6 * this->tile_hh,
                                                  this->f338, vis);
                 g_7407ac = 0;
             }
@@ -316,7 +316,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     this->bottom += dy;
     g_7407ac = 1;
     if (this->b16c == 2)
-        this->f34c->Add_5DC8F0(4, 0x14, this->fc8 - dx, this->fcc - dy, this->f170 - dx,
+        this->f34c->Add_5DC8F0(4, 0x14, this->mouse_x_c8 - dx, this->mouse_y_cc - dy, this->f170 - dx,
                                this->f174 - dy, 0, 0, 0, 0, 0x28, 0xff, 0);
     int st = g_6645c4->field_1DC;
     if (st == 1 || (st > 6 && st <= 8))
@@ -348,7 +348,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
             }
             g_7407a4 = n->f14;
             g_7407a8 = -1;
-            n->gfx->Draw_51EFF0(this->f20, n->x - this->origin_x, n->y - this->origin_y,
+            n->gfx->Draw_51EFF0(this->render_area_20, n->x - this->origin_x, n->y - this->origin_y,
                                 n->frame, n->f24);
         }
         if (redraw)
@@ -392,7 +392,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         this->f18c->SetRect_522FF0(this->left, this->top, this->right, this->bottom);
         this->f190->SetRect_522FF0(this->left, this->top, this->right, this->bottom);
     }
-    sub_6199C0(this->f108->f7c->f28->f8);
+    sub_6199C0(this->table_108->f7c->f28->f8);
 
     for (k = 0; k <= 5; k++) {
         V5D_Node* n;
@@ -415,13 +415,13 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     int hit_id = 0;
     int pick_a = 0;
     int pick_b = 0;
-    if (g_6645c4->field_1D8 == 4 && this->f78 && g_66db7c->Enabled_48A860()) {
+    if (g_6645c4->gameMode_1D8 == 4 && this->f78 && g_66db7c->Enabled_48A860()) {
         unsigned long t0 = timeGetTime();
         if (Mouse_5D95E0(pt, -dx, -dy)) {
             int tile_id = Tile_5D9680(pt[0], pt[1], &tx, &ty);
             int found = 0;
             unsigned long t1 = timeGetTime();
-            if (this->f10c->f24c > 0) {
+            if (this->player_10c->f24c > 0) {
                 int dummy;
                 V5D_Hit* hit = Hit_130(pt[0], pt[1], &dummy, -1, found, found, found, 1);
                 if (hit) {
@@ -448,7 +448,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
             g_6645c4->Add_41C800(0x11, timeGetTime() - t1);
             if (!found)
                 found = Find_5DA140(this->f34c, pt[0], pt[1], 10, 0x28, &hit_id);
-            this->f10c->Pick_B0(found, hit_id, tile_id, tx, ty, &pick_a, &pick_b);
+            this->player_10c->Pick_B0(found, hit_id, tile_id, tx, ty, &pick_a, &pick_b);
             g_66db7c->Set_48B420(pick_a);
             this->f350 = found;
             this->f360 = pick_b;
@@ -553,7 +553,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     this->top += dy;
     this->right += dx;
     this->bottom += dy;
-    this->f338->Blit_460BF0(this->f20, this->left, this->top, &this->f338->f28, this->f194->f3c);
+    this->f338->Blit_460BF0(this->render_area_20, this->left, this->top, &this->f338->f28, this->f194->f3c);
     ((C_view*)this)->Post_5D8280();
     this->left -= dx;
     this->top -= dy;
@@ -562,7 +562,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
 
     V5D_Clip* cl = this->f194;
     sub_619820(this->f340, cl->f3c, cl->f40, cl->f58, cl->f60, cl->f5c, cl->f64);
-    this->f20->fd0 = this->f194;
+    this->render_area_20->cur_clip_spans_d0 = this->f194;
     sub_619940(g_65e3c7, (unsigned char)g_65e3c8);
     sub_619980(0, 0);
 
@@ -605,13 +605,13 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 }
             }
             } else
-                Draw_5D8650(n, this->f20);
+                Draw_5D8650(n, this->render_area_20);
         }
     }
 
     sub_619980(-1, -1);
-    this->f20->Unlock_45FE10("view::view_function_terrain");
-    this->f20->fd0 = this->f20->fcc;
+    this->render_area_20->Unlock_45FE10("view::view_function_terrain");
+    this->render_area_20->cur_clip_spans_d0 = this->render_area_20->clip_spans_cc;
     V5D_List* tmp = this->f348;
     this->f348 = this->f34c;
     this->f34c = tmp;

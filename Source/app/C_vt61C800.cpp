@@ -21,9 +21,9 @@ C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, int a3, int a4, int a5)
     this->target_30 = (T61C800Target*)a2;
     *(void**)this = &g_vt_61C800f;
     this->type_04 = 4;
-    *(int*)&this->field_20 = a3;
-    *(int*)&this->field_24 = a4;
-    *(int*)&this->field_28 = a5;
+    *(int*)&this->targetX_20 = a3;
+    *(int*)&this->targetY_24 = a4;
+    *(int*)&this->targetZ_28 = a5;
     return this;
 }
 
@@ -34,9 +34,9 @@ int C_vt61C800::M_403C90(float unused, float a1, float a2, float a3)
     (void)unused;
     if (a1 >= g_61c584 && a2 >= g_61c584)
     {
-        this->field_20 = a1;
-        this->field_24 = a2;
-        this->field_28 = a3;
+        this->targetX_20 = a1;
+        this->targetY_24 = a2;
+        this->targetZ_28 = a3;
         Vat_5C(0xb);
     }
     else
@@ -74,7 +74,7 @@ WIP_FUNC(0x403A40)
 void C_vt61C800::SetState_403A40(unsigned char s)
 {
 #ifndef MATCHED_NATIVE
-    list_34->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:
@@ -88,9 +88,9 @@ void C_vt61C800::SetState_403A40(unsigned char s)
         unit_08->M_40(unit_08->master_08->f18);
         M_54(0);
         M_58(0);
-        field_20 = -1.0f;
-        field_24 = -1.0f;
-        field_28 = -1.0f;
+        targetX_20 = -1.0f;
+        targetY_24 = -1.0f;
+        targetZ_28 = -1.0f;
         return;
     case 11: {
         int a;
@@ -98,13 +98,13 @@ void C_vt61C800::SetState_403A40(unsigned char s)
             a = target_30->f34;
         else
             a = unit_08->master_08->fc8;
-        T61C800Move* m = new T61C800Move(unit_08, field_20, field_24, field_28, 0, a);
+        T61C800Move* m = new T61C800Move(unit_08, targetX_20, targetY_24, targetZ_28, 0, a);
         if (m == 0) {
             Vat_5C(0xd);
             return;
         }
         m->M_409E10(1);
-        list_34->M_405F00(m);
+        subActions_34->M_405F00(m);
         return;
     }
     }
@@ -124,7 +124,7 @@ char C_vt61C800::Update_403BD0()
         return 3;
     }
     case 11:
-        switch (list_34->State_10()) {
+        switch (subActions_34->State_10()) {
         case 4:
             M_54(0);
             Vat_5C(0xb);

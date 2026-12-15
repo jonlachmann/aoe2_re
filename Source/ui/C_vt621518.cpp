@@ -239,7 +239,7 @@ void Scan_48BAF0(C_vt621518* obj, float* p0, float* p1, int* list, int count, ch
 // 0x487C50 — queue a 0x406550 target task at a2's position; record a3/a4
 // and the target id (a1, or -1).
 MATCH_FUNC(0x487C50)
-void C_vt621518::M_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4)
+void C_vt621518::TargetObj_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4)
 {
     field_164 = a4;
     T621518Task* t = new T621518Task(this, a1, (int)a2, a2->x_38, a2->y_3c, a2->z_40);
@@ -254,7 +254,7 @@ void C_vt621518::M_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4)
 
 // 0x487D10 — same as 0x487C50 with an explicit point (x, y, z).
 MATCH_FUNC(0x487D10)
-void C_vt621518::M_487D10(C_vt621518* a1, float x, float y, float z, int a5, int a6, int a7)
+void C_vt621518::TargetPoint_487D10(C_vt621518* a1, float x, float y, float z, int a5, int a6, int a7)
 {
     T621518Task* t = new T621518Task(this, a1, a7, x, y, z);
     if (t)
@@ -270,7 +270,7 @@ void C_vt621518::M_487D10(C_vt621518* a1, float x, float y, float z, int a5, int
 // 0x487DE0 — next position = pos + velocity; off-map -> Remove (+0x74);
 // returns 1 when the terrain height (+0x38) there equals the current z.
 MATCH_FUNC(0x487DE0)
-int C_vt621518::M_487DE0()
+int C_vt621518::Move_487DE0()
 {
     float x = vx_ac + x_38;
     float y = vy_b0 + y_3c;
@@ -287,7 +287,7 @@ int C_vt621518::M_487DE0()
 // collect hits whose z lies within both objects' heights; null when empty.
 // Members are read via inline getters (fld/fstp copies).
 MATCH_FUNC(0x487E90)
-T621518List* C_vt621518::M_487E90(float x, float y, float z)
+T621518List* C_vt621518::LineHits_487E90(float x, float y, float z)
 {
     if (master_08->f34 <= 0.0f || master_08->f38 <= 0.0f)
         return 0;
@@ -331,7 +331,7 @@ float C_vt621518::M_488000(int a)
 // 0x488030 — make the master private (clone via +0x20) and copy src's
 // master list/params into it.
 MATCH_FUNC(0x488030)
-int C_vt621518::M_488030(C_vt621518* src)
+int C_vt621518::MakePrivateMaster_488030(C_vt621518* src)
 {
     if (own_master_17c)
         return 1;
@@ -358,7 +358,7 @@ int C_vt621518::M_488030(C_vt621518* src)
 
 // 0x488120 — restore the shared master from the owner's table, delete the copy.
 MATCH_FUNC(0x488120)
-void C_vt621518::M_488120()
+void C_vt621518::RestoreMaster_488120()
 {
     if (own_master_17c) {
         T621518Master* m = master_08;

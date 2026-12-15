@@ -8,19 +8,19 @@ extern int (__cdecl *g_61C3C8)();
 MATCH_FUNC(0x4A1160)
 int C_vt621F6C::M_4A1160()
 {
-    if (field_6c != 0 && field_f0 == 1)
+    if (active_6c != 0 && mouse_action_f0 == 1)
     {
         int t = g_61C3C8();
-        if ((t - field_d8) >= field_c0)
+        if ((t - down_time_d8) >= hold_interval_c0)
         {
-            field_f0 = 2;
-            if (field_f1 == 1)
-                slot_38(field_c8, field_cc, field_d0, field_d4);
+            mouse_action_f0 = 2;
+            if (down_button_f1 == 1)
+                slot_38(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
             else
-                slot_43(field_c8, field_cc, field_d0, field_d4);
+                slot_43(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
         }
     }
-    for (T4A2280Node* n = field_5c; n; n = n->field_4)
+    for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
     {
         int r = n->field_0->slot_19();
         if (r != 0)
@@ -34,21 +34,21 @@ int C_vt621F6C::M_4A1160()
 // counter (wrapping at +0x224), drive slot +0x20 with one and stamp the clock
 // into +0x22C; then forward the same-object 0x4A1160 update.
 MATCH_FUNC(0x4B8510)
-void C_pnl_pic::M_4B8510()
+void C_pnl_pic::Tick_4B8510()
 {
-    if (field_21c != 0)
+    if (animate_21c != 0)
     {
         int t = g_61C3C8();
-        unsigned int diff = (unsigned int)(t - field_22c);
-        if (diff >= (unsigned int)field_228)
+        unsigned int diff = (unsigned int)(t - lastTick_22c);
+        if (diff >= (unsigned int)frameDelay_228)
         {
-            int phase = field_218;
-            if (phase == field_224)
-                field_218 = 0;
+            int phase = frame_218;
+            if (phase == frameCount_224)
+                frame_218 = 0;
             else
-                field_218 = phase + 1;
-            slot_08(1);
-            field_22c = t;
+                frame_218 = phase + 1;
+            SetRedraw_20(1);
+            lastTick_22c = t;
         }
     }
     M_4A1160();
@@ -58,28 +58,28 @@ void C_pnl_pic::M_4B8510()
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.
 MATCH_FUNC(0x4B88B0)
-int C_pnl_pic::M_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
+int C_pnl_pic::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14, int a15)
 {
     field_1b8 = a15;
     field_120 = a11;
     field_124 = a12;
-    field_f8 = a13;
+    fileName_f8 = a13;
     field_fc = a14;
-    M_4A0460(a1, a2, a3, a4, a5, a6, 0);
+    Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
     return 1;
 }
 
 // 0x4B8A80 — recompute the display geometry slots from the current +0x1B8 mode
 // (1 uses +0x138/+0x18/+0x170/+0x178, otherwise +0x128/+0x14/+0x174/+0x17C).
 MATCH_FUNC(0x4B8A80)
-void C_pnl_pic::M_4B8A80()
+void C_pnl_pic::UpdateGeometry_4B8A80()
 {
     if (field_1b8 == 1)
     {
         field_188 = field_138;
-        field_190 = field_18 + field_138 - 5;
+        field_190 = height_18 + field_138 - 5;
         field_198 = field_170 + 1;
         field_1a0 = field_138 - 1;
         field_1a8 = field_190 + 1;
@@ -87,7 +87,7 @@ void C_pnl_pic::M_4B8A80()
         return;
     }
     field_18c = field_128;
-    field_194 = field_14 + field_128 - 5;
+    field_194 = width_14 + field_128 - 5;
     field_19c = field_174 + 1;
     field_1a4 = field_128 - 1;
     field_1ac = field_194 + 1;
@@ -125,12 +125,12 @@ extern int (__cdecl *g_61C3C8)();
 MATCH_FUNC(0x4B8160)
 void T4A5920Ctl::M_4B8160(int a1, int a2)
 {
-    M_4B83D0();
+    FreePicture_4B83D0();
     field_20c = 1;
-    field_214 = (T4A5920Shape*)a1;
-    field_1fc = a2;
-    field_208 = 0;
-    Redraw_20(1);
+    shape_214 = (T4A5920Shape*)a1;
+    resId_1fc = a2;
+    ownsPicture_208 = 0;
+    SetRedraw_20(1);
 }
 
 // 0x4B81A0 — store the two +0x23C/+0x23D bytes, then redraw.
@@ -139,52 +139,52 @@ void T4A5920Ctl::M_4B81A0(int a1, int a2)
 {
     field_23c = (unsigned char)a1;
     field_23d = (unsigned char)a2;
-    Redraw_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4B81C0)
-int C_pnl_pic::M_4B81C0()
+int C_pnl_pic::LoadPicture_4B81C0()
 {
     char buf[80];
-    M_4B83D0();
-    if (field_1fc != -1 && *(char*)&field_f8 != 0)
+    FreePicture_4B83D0();
+    if (resId_1fc != -1 && *(char*)&fileName_f8 != 0)
     {
-        if (sub_5FCC80((char*)&field_f8, ".slp") != 0)
+        if (sub_5FCC80((char*)&fileName_f8, ".slp") != 0)
         {
-            sub_5FCE14(buf, "%s", (char*)&field_f8);
-            field_214 = new T51E7F0Entry(buf, field_1fc);
+            sub_5FCE14(buf, "%s", (char*)&fileName_f8);
+            shape_214 = new T51E7F0Entry(buf, resId_1fc);
         }
         else
         {
-            sub_5FCE14(buf, "%s.shp", (char*)&field_f8);
-            field_214 = new T51E7F0Entry(buf, field_1fc);
+            sub_5FCE14(buf, "%s.shp", (char*)&fileName_f8);
+            shape_214 = new T51E7F0Entry(buf, resId_1fc);
         }
     }
-    if (field_214 == 0 && field_1fc != -1)
-        field_214 = new T51E7F0Entry("", field_1fc);
-    if (field_214 == 0)
+    if (shape_214 == 0 && resId_1fc != -1)
+        shape_214 = new T51E7F0Entry("", resId_1fc);
+    if (shape_214 == 0)
         return 0;
-    if (field_214->valid_14 != 0)
+    if (shape_214->valid_14 != 0)
     {
         field_20c = 1;
-        field_208 = 1;
+        ownsPicture_208 = 1;
         return 1;
     }
-    delete field_214;
-    field_214 = 0;
-    sub_5FCE14(buf, "%s.bmp", (char*)&field_f8);
+    delete shape_214;
+    shape_214 = 0;
+    sub_5FCE14(buf, "%s.bmp", (char*)&fileName_f8);
     T4B81C0Bitmap* bmp = new T4B81C0Bitmap(buf, -1, 0, 0, 0);
-    field_210 = bmp;
+    picture_210 = (C_cluster_4A9AE0*)bmp;
     if (bmp == 0)
         return 0;
     if (bmp->field_00 != 0)
     {
         field_20c = 0;
-        field_208 = 1;
+        ownsPicture_208 = 1;
         return 1;
     }
     delete bmp;
-    field_210 = 0;
+    picture_210 = 0;
     return 0;
 }
 
@@ -211,15 +211,15 @@ extern void __cdecl sub_5FCC68(char* s);
 MATCH_FUNC(0x4A9AE0)
 C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5)
 {
-    field_00 = 0;
-    field_04 = 0;
-    field_08 = 0;
-    field_0c = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_18 = 0;
+    buffer_00 = 0;
+    bmi_04 = 0;
+    rows_08 = 0;
+    detail_0c = 0;
+    mode_10 = 0;
+    width_14 = 0;
+    height_18 = 0;
     field_1c = 1;
-    M_4A9D80(a1, a2, a3, a4, a5);
+    Load_4A9D80(a1, a2, a3, a4, a5);
     return this;
 }
 
@@ -230,56 +230,56 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9AE0(int a1, int a2, int a3, int a4, 
 MATCH_FUNC(0x4A9B30)
 C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
 {
-    field_00 = 0;
-    field_04 = 0;
-    field_08 = 0;
-    field_0c = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_18 = 0;
+    buffer_00 = 0;
+    bmi_04 = 0;
+    rows_08 = 0;
+    detail_0c = 0;
+    mode_10 = 0;
+    width_14 = 0;
+    height_18 = 0;
     field_1c = 1;
-    sub_4BE980(a1, &field_10, 4);
-    sub_4BE980(a1, &field_14, 4);
-    sub_4BE980(a1, &field_18, 4);
+    sub_4BE980(a1, &mode_10, 4);
+    sub_4BE980(a1, &width_14, 4);
+    sub_4BE980(a1, &height_18, 4);
     sub_4BE980(a1, &field_1c, 2);
-    if (field_10 != 0)
-        field_10 = 2;
-    if (field_14 > 0 && field_18 > 0)
+    if (mode_10 != 0)
+        mode_10 = 2;
+    if (width_14 > 0 && height_18 > 0)
     {
-        field_00 = (int)sub_5F8FF0(
-            ((S4A9F20*)this)->Round_4A9F20() * field_18 + 0x428, 1);
-        int sz = ((S4A9F20*)this)->Round_4A9F20() * field_18 + 0x428;
-        sub_4BE980(a1, (void*)field_00, sz);
-        field_04 = field_00;
-        field_08 = field_00 + 0x428;
+        buffer_00 = (int)sub_5F8FF0(
+            ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18 + 0x428, 1);
+        int sz = ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18 + 0x428;
+        sub_4BE980(a1, (void*)buffer_00, sz);
+        bmi_04 = buffer_00;
+        rows_08 = buffer_00 + 0x428;
     }
     else
     {
-        field_00 = 0;
-        field_04 = 0;
-        field_08 = 0;
+        buffer_00 = 0;
+        bmi_04 = 0;
+        rows_08 = 0;
     }
-    field_0c = 0;
-    if (a2 != 0 && field_00 != 0)
+    detail_0c = 0;
+    if (a2 != 0 && buffer_00 != 0)
     {
-        field_0c = (int)sub_5F8F80(0x18);
-        if (field_0c != 0)
+        detail_0c = (int)sub_5F8F80(0x18);
+        if (detail_0c != 0)
         {
-            char* b = (char*)field_00;
+            char* b = (char*)buffer_00;
             if (*(int*)(b + 0x10) == 3)
-                sub_446090(b, (void*)field_0c, (char*)(*(int*)b + (int)b + 0xc));
+                sub_446090(b, (void*)detail_0c, (char*)(*(int*)b + (int)b + 0xc));
             else
-                sub_446090(b, (void*)field_0c,
+                sub_446090(b, (void*)detail_0c,
                     (char*)(*(int*)b + *(int*)(b + 0x20) * 4 + (int)b));
         }
         else
         {
-            FreeGlobal_446E70((void*)field_00);
-            field_00 = 0;
-            field_04 = 0;
-            field_10 = 0;
-            field_14 = 0;
-            field_18 = 0;
+            FreeGlobal_446E70((void*)buffer_00);
+            buffer_00 = 0;
+            bmi_04 = 0;
+            mode_10 = 0;
+            width_14 = 0;
+            height_18 = 0;
             field_1c = 1;
         }
     }
@@ -291,7 +291,7 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
 // the +0x0c detail structure (its +0x14 bits when the +0 field is set) then the
 // detail, then free +0 depending on the mode (2 = plain free, else GlobalAlloc).
 MATCH_FUNC(0x4A9CA0)
-void C_cluster_4A9AE0::M_4A9CA0()
+void C_cluster_4A9AE0::Destroy_4A9CA0()
 {
     if (*(int*)((char*)this + 0x10) == 0)
         return;
@@ -317,13 +317,13 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4A9D00)
 void C_cluster_4A9AE0::Save_4A9D00(int fd)
 {
-    sub_4BEBD0(fd, &field_10, 4);
-    sub_4BEBD0(fd, &field_14, 4);
-    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &mode_10, 4);
+    sub_4BEBD0(fd, &width_14, 4);
+    sub_4BEBD0(fd, &height_18, 4);
     sub_4BEBD0(fd, &field_1c, 2);
-    if (field_14 > 0 && field_18 > 0) {
-        sub_4BEBD0(fd, (void*)field_04, 0x428);
-        sub_4BEBD0(fd, (void*)field_08, ((S4A9F20*)this)->Round_4A9F20() * field_18);
+    if (width_14 > 0 && height_18 > 0) {
+        sub_4BEBD0(fd, (void*)bmi_04, 0x428);
+        sub_4BEBD0(fd, (void*)rows_08, ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18);
     }
 }
 
@@ -338,78 +338,78 @@ void C_cluster_4A9AE0::Save_4A9D00(int fd)
 // the +0x0C 0x18 record registered through 446090 at the mode-3 buffer.
 // Matched with the 446090 data pointer chosen into a local first and one call.
 MATCH_FUNC(0x4A9D80)
-void C_cluster_4A9AE0::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
+void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
 {
     char buf[0x104];
     int v;
-    field_0c = 0;
-    field_10 = 1;
-    if (field_00 == 0)
+    detail_0c = 0;
+    mode_10 = 1;
+    if (buffer_00 == 0)
     {
         if (a2 != -1)
         {
             if (sub_4BE550(0x62696e61, a2, buf, &v))
             {
                 sub_5FCD00(v);
-                field_00 = (int)sub_4464E0(buf);
+                buffer_00 = (int)sub_4464E0(buf);
                 sub_5FCC68(buf);
             }
         }
-        if (field_00 == 0)
-            field_00 = (int)sub_4464E0((void*)a1);
+        if (buffer_00 == 0)
+            buffer_00 = (int)sub_4464E0((void*)a1);
     }
-    if (field_00 != 0)
+    if (buffer_00 != 0)
     {
-        field_04 = field_00;
-        char* b = (char*)field_00;
-        field_08 = (*(int*)(b + 0x10) == 3)
+        bmi_04 = buffer_00;
+        char* b = (char*)buffer_00;
+        rows_08 = (*(int*)(b + 0x10) == 3)
             ? *(int*)b + (int)b + 0xc
             : *(int*)b + *(int*)(b + 0x20) * 4 + (int)b;
-        field_14 = *(int*)(b + 4);
+        width_14 = *(int*)(b + 4);
         int h8 = *(int*)(b + 8);
-        field_18 = h8;
+        height_18 = h8;
         if (h8 < 0)
         {
             field_1c = 1;
-            field_18 = -h8;
+            height_18 = -h8;
         }
         else
             field_1c = -1;
         if (a4 != 0)
-            sub_446840((void*)field_00, a4, a3, a5);
+            sub_446840((void*)buffer_00, a4, a3, a5);
         if (a3 == 0)
             return;
-        field_0c = (int)sub_5F8F80(0x18);
-        if (field_0c != 0)
+        detail_0c = (int)sub_5F8F80(0x18);
+        if (detail_0c != 0)
         {
-            char* r = (char*)field_00;
+            char* r = (char*)buffer_00;
             char* data;
             if (*(int*)(r + 0x10) == 3)
                 data = (char*)(*(int*)r + (int)r + 0xc);
             else
                 data = (char*)(*(int*)r + *(int*)(r + 0x20) * 4 + (int)r);
-            sub_446090(r, (void*)field_0c, data);
+            sub_446090(r, (void*)detail_0c, data);
         }
         else
         {
-            FreeGlobal_446E70((void*)field_00);
-            field_00 = 0;
-            field_04 = 0;
-            field_10 = 0;
-            field_14 = 0;
-            field_18 = 0;
+            FreeGlobal_446E70((void*)buffer_00);
+            buffer_00 = 0;
+            bmi_04 = 0;
+            mode_10 = 0;
+            width_14 = 0;
+            height_18 = 0;
             field_1c = 1;
         }
     }
     else
     {
-        field_00 = 0;
-        field_04 = 0;
-        field_08 = 0;
-        field_0c = 0;
-        field_10 = 0;
-        field_14 = 0;
-        field_18 = 0;
+        buffer_00 = 0;
+        bmi_04 = 0;
+        rows_08 = 0;
+        detail_0c = 0;
+        mode_10 = 0;
+        width_14 = 0;
+        height_18 = 0;
         field_1c = 1;
     }
 }
@@ -428,54 +428,54 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
 MATCH_FUNC(0x4A9F30)
 void C_cluster_4A9AE0::Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5)
 {
-    if (field_0c)
-        sub_445AC0(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, field_14, field_18,
-                   (int*)field_04, (unsigned char*)field_08, field_0c, 0, 0,
-                   field_14, field_18, 1, a4, a5, 0);
+    if (detail_0c)
+        sub_445AC0(dst->BitmapInfo_C, dst->Bits, &dst->ClipLeft, x, y, width_14, height_18,
+                   (int*)bmi_04, (unsigned char*)rows_08, detail_0c, 0, 0,
+                   width_14, height_18, 1, a4, a5, 0);
     else
-        sub_445850(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, field_14, field_18,
-                   (int*)field_04, (unsigned char*)field_08, 0, 0,
-                   field_14, field_18, 1, a4, a5);
+        sub_445850(dst->BitmapInfo_C, dst->Bits, &dst->ClipLeft, x, y, width_14, height_18,
+                   (int*)bmi_04, (unsigned char*)rows_08, 0, 0,
+                   width_14, height_18, 1, a4, a5);
 }
 
 MATCH_FUNC(0x4B83D0)
-void C_pnl_pic::M_4B83D0()
+void C_pnl_pic::FreePicture_4B83D0()
 {
-    void* p = field_210;
+    void* p = picture_210;
     if (p != 0)
     {
-        if (field_208 != 0 && field_210 != 0)
+        if (ownsPicture_208 != 0 && picture_210 != 0)
         {
-            ((C_cluster_4A9AE0*)field_210)->M_4A9CA0();
+            ((C_cluster_4A9AE0*)picture_210)->Destroy_4A9CA0();
             sub_5F90B0(p);
         }
-        field_210 = 0;
+        picture_210 = 0;
     }
-    p = field_214;
+    p = shape_214;
     if (p != 0)
     {
-        if (field_208 != 0 && field_214 != 0)
+        if (ownsPicture_208 != 0 && shape_214 != 0)
         {
-            field_214->M_51EAE0();
+            shape_214->Dtor_51EAE0();
             sub_5F90B0(p);
         }
-        field_214 = 0;
+        shape_214 = 0;
     }
-    field_208 = 0;
+    ownsPicture_208 = 0;
 }
 
 // 0x4B8440 — show frame a1; with a valid shape resize the control to the
 // frame size (0x51EB40) at its current position (slot +0x0C).
 MATCH_FUNC(0x4B8440)
-void T4A5920Ctl::M_4B8440(int a1)
+void T4A5920Ctl::SetFrame_4B8440(int a1)
 {
     int w;
     int h;
-    field_218 = a1;
-    if (field_200 && field_20c == 1 && field_214)
+    frame_218 = a1;
+    if (field_200 && field_20c == 1 && shape_214)
     {
-        field_214->Size_51EB40(a1, &w, &h);
-        SetPos_0C(field_0c, field_10, w, h);
+        shape_214->Size_51EB40(a1, &w, &h);
+        SetPosSize_0C(x_0c, y_10, w, h);
     }
 }
 
@@ -485,12 +485,12 @@ MATCH_FUNC(0x4B84A0)
 void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 {
     field_220 = a1;
-    field_224 = a2;
-    field_218 = a1;
-    field_21c = 1;
-    field_228 = a3;
-    Redraw_20(1);
-    field_22c = g_61C3C8();
+    frameCount_224 = a2;
+    frame_218 = a1;
+    animate_21c = 1;
+    frameDelay_228 = a3;
+    SetRedraw_20(1);
+    lastTick_22c = g_61C3C8();
 }
 
 // sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
@@ -499,7 +499,7 @@ MATCH_FUNC(0x4B84F0)
 void C_pnl_pic::M_4B84F0(int v)
 {
     field_238 = v;
-    slot_08(1);
+    SetRedraw_20(1);
 }
 
 // 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
@@ -516,48 +516,48 @@ public:
 MATCH_FUNC(0x4B8580)
 void C_pnl_pic::Draw_4B8580()
 {
-    if (field_20 && field_70 && field_6c)
+    if (render_area_20 && visible_70 && active_6c)
     {
         slot_10(0);
-        if (field_208 && !field_204)
-            M_4B81C0();
-        if (field_20->Lock_45FD90(0x6537c0, 1))
+        if (ownsPicture_208 && !field_204)
+            LoadPicture_4B81C0();
+        if (render_area_20->Lock_45FD90(0x6537c0, 1))
         {
             if (field_23c == 0)
             {
                 if (field_238)
-                    ((T51E7F0Entry*)field_238)->Draw_51EFF0(field_20, 0, 0, 0, 0);
-                else if (field_40)
-                    field_40->DrawBackground_34(field_24);
+                    ((T51E7F0Entry*)field_238)->Draw_51EFF0(render_area_20, 0, 0, 0, 0);
+                else if (parent_40)
+                    parent_40->DrawBackground_34(clip_rect_24);
             }
             else if (field_23c == 1)
             {
-                field_20->FillRect_461490(field_0c, field_10, field_0c + field_14 - 1,
-                                          field_10 + field_18 - 1, field_23d);
+                render_area_20->FillRect_461490(x_0c, y_10, x_0c + width_14 - 1,
+                                          y_10 + height_18 - 1, field_23d);
             }
             if (field_20c == 0)
             {
-                if (field_210)
-                    ((C_cluster_4A9AE0*)field_210)->Draw_4A9F30((TDrawArea*)field_20,
-                        field_0c + field_230, field_10 + field_234, 0, 0);
+                if (picture_210)
+                    ((C_cluster_4A9AE0*)picture_210)->Draw_4A9F30((TDrawArea*)render_area_20,
+                        x_0c + field_230, y_10 + field_234, 0, 0);
             }
             else if (field_20c == 1)
             {
-                if (field_214)
-                    field_214->Draw_51EFF0(field_20, field_0c + field_230,
-                                           field_10 + field_234, field_218, 0);
+                if (shape_214)
+                    shape_214->Draw_51EFF0(render_area_20, x_0c + field_230,
+                                           y_10 + field_234, frame_218, 0);
             }
             else if (field_20c == 2)
             {
                 if (field_240)
-                    ((T4B8580Sprite*)field_240)->Draw_525D20(0, field_218,
-                        field_230 + field_0c, field_10 + field_234,
-                        field_230 + field_0c, field_10 + field_234, 0, field_20, 0);
+                    ((T4B8580Sprite*)field_240)->Draw_525D20(0, frame_218,
+                        field_230 + x_0c, y_10 + field_234,
+                        field_230 + x_0c, y_10 + field_234, 0, render_area_20, 0);
             }
-            field_20->Unlock_45FE10(0x6537c0);
+            render_area_20->Unlock_45FE10(0x6537c0);
         }
-        if (field_208 && !field_204)
-            M_4B83D0();
+        if (ownsPicture_208 && !field_204)
+            FreePicture_4B83D0();
         slot_11();
     }
 }
@@ -566,23 +566,23 @@ void C_pnl_pic::Draw_4B8580()
 // clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
 // 0x622D6C vtable pointer, set the +0xF2 mode byte to 2 and +0x1FC to -1.
 MATCH_FUNC(0x4B7F20)
-C_pnl_pic* C_pnl_pic::M_4B7F20()
+C_pnl_pic* C_pnl_pic::Init_4B7F20()
 {
     this->Hook_4A0270();
     field_204 = 1;
     field_200 = 0;
-    field_208 = 0;
+    ownsPicture_208 = 0;
     field_20c = 0;
-    field_210 = 0;
-    field_214 = 0;
-    field_80 = 0;
+    picture_210 = 0;
+    shape_214 = 0;
+    handle_mouse_80 = 0;
     ((unsigned char*)this)[0xf8] = 0;
-    field_218 = 0;
-    field_21c = 0;
+    frame_218 = 0;
+    animate_21c = 0;
     field_220 = 0;
-    field_224 = 0;
-    field_228 = 0;
-    field_22c = 0;
+    frameCount_224 = 0;
+    frameDelay_228 = 0;
+    lastTick_22c = 0;
     field_230 = 0;
     field_234 = 0;
     field_238 = 0;
@@ -590,8 +590,8 @@ C_pnl_pic* C_pnl_pic::M_4B7F20()
     field_23d = 0;
     field_240 = 0;
     *(int*)this = 0x622D6C;
-    field_f2 = 2;
-    field_1fc = -1;
+    panel_type_f2 = 2;
+    resId_1fc = -1;
     return this;
 }
 
@@ -637,7 +637,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 #ifdef MATCHED_NATIVE
     *(int*)this = 0x622D6C;
 #endif
-    ((C_pnl_pic*)this)->M_4B83D0();
+    ((C_pnl_pic*)this)->FreePicture_4B83D0();
 #ifdef MATCHED_NATIVE
     ((T4A03B0*)this)->Other_4A03B0();
 #endif
@@ -648,13 +648,13 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 // inserted at positions 8, 9, 11, 13 and 15; on success store the +0x100/
 // +0x104 pair from the middle arguments and return 1, otherwise return 0.
 MATCH_FUNC(0x4B9D80)
-int C_pnl_pic::M_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
+int C_pnl_pic::Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14)
 {
     field_1c8 = a13;
     field_1cc = a14;
-    if (M_4B88B0(a1, a2, a3, a4, a5, a6, a7, 0, 0, a8, 0, a9, 0, a10, 0) == 0)
+    if (Setup_4B88B0(a1, a2, a3, a4, a5, a6, a7, 0, 0, a8, 0, a9, 0, a10, 0) == 0)
         return 0;
     field_100 = a11;
     field_104 = a12;
@@ -672,7 +672,7 @@ int C_pnl_pic::M_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
 MATCH_FUNC(0x4AF510)
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
-int C_pnl_pic::M_4AF510(__int16 a2, char* Source)
+int C_pnl_pic::SetText_4AF510_4AF510(__int16 a2, char* Source)
 {
     if (((int*)this)[a2 + 105])
     {
@@ -710,7 +710,7 @@ int C_pnl_pic::M_4AF510(__int16 a2, char* Source)
             }
         }
     }
-    return slot_08(1);
+    return SetRedraw_20(1);
 }
 #pragma function(strcpy)
 #pragma function(strlen)
@@ -719,9 +719,9 @@ int C_pnl_pic::M_4AF510(__int16 a2, char* Source)
 // 0x4AF720 — set state a1's text from string-table id stringId: look it up
 // into a 256-byte buffer through 0x4A2140, then hand it to 0x4AF510.
 MATCH_FUNC(0x4AF720)
-int C_pnl_pic::M_4AF720(__int16 a1, int stringId)
+int C_pnl_pic::SetTextId_4AF720_4AF720(__int16 a1, int stringId)
 {
     char buf[256];
     Hook_4A2140(stringId, buf, 256);
-    return M_4AF510(a1, buf);
+    return SetText_4AF510_4AF510(a1, buf);
 }

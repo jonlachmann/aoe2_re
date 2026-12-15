@@ -25,6 +25,6 @@ public:
     char pad_20[0x2c - 0x20];
     int field_2c;                 // +0x2C
     ~TUGOrder();                  // 0x4A6980
-    void M_4A6990();
+    void Reset_4A6990();
     TUGOrderEnt* Cur_4A6A30();
 };

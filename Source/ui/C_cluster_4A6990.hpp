@@ -7,8 +7,8 @@ public:
     char pad_00[4];
     char* list_4;             // +0x04
     char pad_08[0x10 - 0x08];
-    int field_10;             // +0x10
-    int field_14;             // +0x14
+    int entry_10;             // +0x10
+    int entryId_14;             // +0x14
 
     int M_4A69F0();
     int M_4A6A10();
@@ -26,26 +26,26 @@ public:
     };
     int field_08;                         // +0x08
     int field_0c;                         // +0x0C
-    S4A6Child* field_10;                  // +0x10 current path entry
-    int field_14;                         // +0x14 entry id (-1 none)
-    int field_18;                         // +0x18 step index
-    int field_1c;                         // +0x1C state
+    S4A6Child* entry_10;                  // +0x10 current path entry
+    int entryId_14;                         // +0x14 entry id (-1 none)
+    int step_18;                         // +0x18 step index
+    int state_1c;                         // +0x1C state
     int field_20;                         // +0x20
     int field_24;                         // +0x24
     int field_28;                         // +0x28
     int field_2c;                         // +0x2C
-    int field_30;                         // +0x30 category mask (0x6221BC bits)
+    int categoryMask_30;                         // +0x30 category mask (0x6221BC bits)
 
-    void M_4A6990();                      // reset
-    C_cluster_4A6990* M_4A6A30();         // last node of the +0x04 chain
-    int M_4A6A50();
+    void Reset_4A6990();                      // reset
+    C_cluster_4A6990* LastNode_4A6A30();         // last node of the +0x04 chain
+    int HasMoreSteps_4A6A50();
     int M_4A6A90(int v);
     void M_4A6AC0(S4A6Child* obj, int a2, int a3);
     void M_4A6B10(S4A6Child* obj);
     void M_4A6B50(int a, int b);          // store +0x04/+0x08
     int M_4A6B70();
-    void M_4A6B90(int a, int b);
+    void SetCategory_4A6B90(int a, int b);
     void Save_4A6BF0(int fd);
     void Load_4A6C90(int fd);
-    void M_4A6DD0();                      // release the current entry
+    void ReleaseEntry_4A6DD0();                      // release the current entry
 };

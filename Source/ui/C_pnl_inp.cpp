@@ -11,9 +11,9 @@ extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 #include "ui/T51E7F0Entry.hpp"
 
 MATCH_FUNC(0x4B0BA0)
-int C_pnl_inp::M_4B0BA0(int x, int y)
+int C_pnl_inp::HitTest_4B0BA0_4B0BA0(int x, int y)
 {
-    if (!slot_51(x, y))
+    if (!Contains_CC(x, y))
         return 0;
     if (field_19c == 0)
     {
@@ -21,7 +21,7 @@ int C_pnl_inp::M_4B0BA0(int x, int y)
         T51E7F0Entry* p = *(T51E7F0Entry**)((char*)this + idx * 4 + 0x158);
         if (p)
         {
-            return p->Hit_51EC30(x - field_194 - field_0c, y - field_198 - field_10,
+            return p->Hit_51EC30(x - field_194 - x_0c, y - borderWidth_198 - y_10,
                                  *(short*)((char*)this + idx * 2 + 0x17c),
                                  0, 0, 1) != 0;
         }
@@ -73,7 +73,7 @@ C_pnl_inp_4B4570::C_pnl_inp_4B4570()
     field_1ac = GetCaretBlinkTime();
     field_1b4 = 1;
     field_1d0 = 1;
-    field_80 = 1;
+    handle_mouse_80 = 1;
     field_188 = 1;
     field_1b0 = 0;
     field_1b8 = 0;
@@ -84,7 +84,7 @@ C_pnl_inp_4B4570::C_pnl_inp_4B4570()
     field_1ce = 0;
     field_1d4 = 0;
     *(int*)((char*)this + 0) = 0x622A28;
-    field_f2 = 7;
+    panel_type_f2 = 7;
     field_124 = 5;
 }
 #endif
@@ -167,37 +167,37 @@ int C_pnl_inp::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int 
                             unsigned char a15, short maxlen, C_cluster_520720* sound,
                             int a18, int mode)
 {
-    if (!M_4BA310(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14,
+    if (!SetupColor16_4BA310(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14,
                   mode == 7 ? 0 : maxlen, 0))
         return 0;
     field_1a8 = a15;
-    field_1bc = mode;
-    if (field_78)
+    inputMode_1bc = mode;
+    if (have_focus_78)
     {
-        field_1b4 = 1;
-        field_1b0 = timeGetTime();
+        edited_1b4 = 1;
+        editTime_1b0 = timeGetTime();
     }
     if (maxlen)
-        field_1b8 = sound;
+        fullSound_1b8 = sound;
     else
-        field_1b8 = 0;
-    if (field_1bc == 7)
+        fullSound_1b8 = 0;
+    if (inputMode_1bc == 7)
     {
-        M_4BB9E0(3, 1);
+        SetAlign_4BB9E0(3, 1);
         M_4BBA20(1);
     }
     else
-        M_4BB9E0(0, 5);
-    field_1c4 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
-    if (!field_1c4)
+        SetAlign_4BB9E0(0, 5);
+    textA_1c4 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
+    if (!textA_1c4)
         return 0;
-    field_1c8 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
-    if (!field_1c8)
+    textB_1c8 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
+    if (!textB_1c8)
         return 0;
-    field_1c0 = field_1c4;
-    Vat_124(a18);
-    field_1ce = maxlen;
-    M_4B5690();
+    text_1c0 = textA_1c4;
+    SetText_124(a18);
+    maxLen_1ce = maxlen;
+    ResyncLines_4B5690();
     return 1;
 }
 
@@ -206,10 +206,10 @@ MATCH_FUNC(0x4B4820)
 void C_pnl_inp::Focus_4B4820(int on)
 {
     Focus_4A1E20(on);
-    if (field_78)
+    if (have_focus_78)
     {
-        field_1b4 = 1;
-        field_1b0 = timeGetTime();
+        edited_1b4 = 1;
+        editTime_1b0 = timeGetTime();
     }
 }
 
@@ -218,13 +218,13 @@ void C_pnl_inp::Focus_4B4820(int on)
 MATCH_FUNC(0x4B4850)
 int C_pnl_inp::Tick_4B4850()
 {
-    if (field_78)
+    if (have_focus_78)
     {
-        if (timeGetTime() - field_1b0 >= field_1ac)
+        if (timeGetTime() - editTime_1b0 >= blinkInterval_1ac)
         {
-            field_1b4 = field_1b4 == 0;
-            slot_08(1);
-            field_1b0 = timeGetTime();
+            edited_1b4 = edited_1b4 == 0;
+            SetRedraw_20(1);
+            editTime_1b0 = timeGetTime();
         }
     }
     return M_4A1160();
@@ -247,14 +247,14 @@ int C_pnl_inp::Char_4B48B0(int ch, short count)
         return 1;
     for (;;)
     {
-        switch (field_1bc)
+        switch (inputMode_1bc)
         {
         case 8:
-            if (Mbslen_5FF6C5(M_4BD490()) < 2 && ch >= '0' && ch <= '9')
+            if (Mbslen_5FF6C5(GetCurLineValue_4BD490()) < 2 && ch >= '0' && ch <= '9')
                 break;
-            if (Mbslen_5FF6C5(M_4BD490()) != 2 || ch != '0')
+            if (Mbslen_5FF6C5(GetCurLineValue_4BD490()) != 2 || ch != '0')
                 goto reject;
-            if (Mbscmp_5FF55F(s_10_653700, M_4BD490()) != 0)
+            if (Mbscmp_5FF55F(s_10_653700, GetCurLineValue_4BD490()) != 0)
                 goto reject;
             break;
         case 1:
@@ -264,20 +264,20 @@ int C_pnl_inp::Char_4B48B0(int ch, short count)
                 break;
             if (ch == '-')
             {
-                if (*field_1c0 != 0 || field_1bc == 3)
+                if (*text_1c0 != 0 || inputMode_1bc == 3)
                     goto reject;
                 break;
             }
             if (ch != '.')
                 goto reject;
-            if (Mbschr_5FF4EC(field_1c0, ch) == 0 || field_1bc != 1)
+            if (Mbschr_5FF4EC(text_1c0, ch) == 0 || inputMode_1bc != 1)
                 goto reject;
             break;
         case 4:
         case 5:
             if (ch == '.')
             {
-                if (field_1bc != 4 || Mbschr_5FF4EC(field_1c0, ch) != 0)
+                if (inputMode_1bc != 4 || Mbschr_5FF4EC(text_1c0, ch) != 0)
                     goto reject;
                 break;
             }
@@ -288,7 +288,7 @@ int C_pnl_inp::Char_4B48B0(int ch, short count)
         case 6:
             if (ch == ':')
             {
-                if (field_1cc != 1)
+                if (textLen_1cc != 1)
                     goto reject6;
                 break;
             }
@@ -304,17 +304,17 @@ int C_pnl_inp::Char_4B48B0(int ch, short count)
             return 1;
         continue;
     reject:
-        if (field_1b8)
+        if (fullSound_1b8)
         {
-            field_1b8->Play_520A80(1);
+            fullSound_1b8->Play_520A80(1);
             return 1;
         }
         MessageBeep(0xffffffff);
         return 1;
     reject6:
-        if (field_1b8)
+        if (fullSound_1b8)
         {
-            field_1b8->Play_520A80(1);
+            fullSound_1b8->Play_520A80(1);
             return 1;
         }
         MessageBeep(0xffffffff);
@@ -339,77 +339,77 @@ int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
     case 0x25:
         if (field_fc < 1)
             return 1;
-        if (field_106s > 0)
-            field_106s--;
+        if (caretColumn_106 > 0)
+            caretColumn_106--;
         else
         {
-            if (field_104s <= 0)
+            if (caretLine_104 <= 0)
                 return 1;
-            field_104s--;
-            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+            caretLine_104--;
+            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         }
         CaretFromLine_4B56F0();
-        slot_08(1);
+        SetRedraw_20(1);
         return 1;
     case 0x27:
     {
         if (field_fc < 1)
             return 1;
-        short col = field_106s;
-        if (col < (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+        short col = caretColumn_106;
+        if (col < (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
         {
-            field_106s = col + 1;
+            caretColumn_106 = col + 1;
             CaretFromLine_4B56F0();
-            slot_08(1);
+            SetRedraw_20(1);
         }
-        else if (field_104s < field_fc - 1)
+        else if (caretLine_104 < field_fc - 1)
         {
-            field_104s++;
-            field_106s = 0;
+            caretLine_104++;
+            caretColumn_106 = 0;
             CaretFromLine_4B56F0();
-            slot_08(1);
+            SetRedraw_20(1);
         }
         return 1;
     }
     case 0x26:
         if (field_fc < 1)
             return 1;
-        if (field_104s <= 0)
+        if (caretLine_104 <= 0)
             return 1;
-        field_104s--;
-        if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
-            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        caretLine_104--;
+        if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         CaretFromLine_4B56F0();
-        slot_08(1);
+        SetRedraw_20(1);
         return 1;
     case 0x28:
         if (field_fc < 1)
             return 1;
-        if (field_104s >= field_fc - 1)
+        if (caretLine_104 >= field_fc - 1)
             return 1;
-        field_104s++;
-        if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
-            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        caretLine_104++;
+        if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         CaretFromLine_4B56F0();
-        slot_08(1);
+        SetRedraw_20(1);
         return 1;
     case 0x24:
         if (field_fc < 1)
             return 1;
         if (ctrl)
         {
-            if (field_106s == 0 && field_104s == 0)
+            if (caretColumn_106 == 0 && caretLine_104 == 0)
                 return 1;
-            field_106s = 0;
-            field_104s = 0;
+            caretColumn_106 = 0;
+            caretLine_104 = 0;
             CaretFromLine_4B56F0();
-            slot_08(1);
+            SetRedraw_20(1);
             return 1;
         }
-        if (field_106s == 0)
+        if (caretColumn_106 == 0)
             return 1;
-        field_106s = 0;
-        slot_08(1);
+        caretColumn_106 = 0;
+        SetRedraw_20(1);
         CaretFromLine_4B56F0();
         return 1;
     case 0x23:
@@ -417,61 +417,61 @@ int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
             return 1;
         if (ctrl)
         {
-            if (field_104s == field_fc - 1
-                && field_106s == (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+            if (caretLine_104 == field_fc - 1
+                && caretColumn_106 == (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
                 return 1;
-            field_104s = field_fc - 1;
-            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
-            slot_08(1);
+            caretLine_104 = field_fc - 1;
+            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            SetRedraw_20(1);
             CaretFromLine_4B56F0();
             return 1;
         }
-        if (field_106s == (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+        if (caretColumn_106 == (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
             return 1;
-        field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
-        slot_08(1);
+        caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        SetRedraw_20(1);
         CaretFromLine_4B56F0();
         return 1;
     case 0x21:
     {
         if (field_fc < 1)
             return 1;
-        short cur = field_104s;
+        short cur = caretLine_104;
         if (cur <= 0)
             return 1;
-        short top = field_100s;
-        if (cur < top || cur > field_102s)
-            field_104s = top;
-        if (field_104s == top)
+        short top = topLine_100;
+        if (cur < top || cur > bottomLine_102)
+            caretLine_104 = top;
+        if (caretLine_104 == top)
         {
-            M_4BBF20(5, 0, 1);
-            top = field_100s;
+            Scroll_4BBF20(5, 0, 1);
+            top = topLine_100;
         }
-        field_104s = top;
-        if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
-            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        caretLine_104 = top;
+        if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         CaretFromLine_4B56F0();
-        slot_08(1);
+        SetRedraw_20(1);
         return 1;
     }
     case 0x22:
         if (field_fc < 1)
             return 1;
-        if (field_104s < field_fc - 1)
+        if (caretLine_104 < field_fc - 1)
         {
-            if (field_104s < field_100s || field_104s > field_102s)
-                field_104s = field_102s;
-            short bot = field_102s;
-            if (field_104s == bot)
+            if (caretLine_104 < topLine_100 || caretLine_104 > bottomLine_102)
+                caretLine_104 = bottomLine_102;
+            short bot = bottomLine_102;
+            if (caretLine_104 == bot)
             {
-                M_4BBF20(4, 0, 1);
-                bot = field_102s;
+                Scroll_4BBF20(4, 0, 1);
+                bot = bottomLine_102;
             }
-            field_104s = bot;
-            if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
-                field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+            caretLine_104 = bot;
+            if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+                caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
             CaretFromLine_4B56F0();
-            slot_08(1);
+            SetRedraw_20(1);
         }
         return 1;
     case 0x2e:
@@ -484,23 +484,23 @@ int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
             return 1;
         }
         if (!ctrl)
-            field_1d0 = field_1d0 == 0;
+            insertMode_1d0 = insertMode_1d0 == 0;
         return 1;
     case 8:
         Backspace_4B54B0();
         return 1;
     case 0xd:
-        if (field_1bc == 7)
+        if (inputMode_1bc == 7)
         {
             InsertChar_4B5210(10);
             return 1;
         }
-        if (field_40)
-            field_40->slot_49(this, 0, 0, 0);
+        if (parent_40)
+            parent_40->Notify_C4(this, 0, 0, 0);
         return 1;
     case 0x1b:
-        if (field_40)
-            field_40->slot_49(this, 1, 0, 0);
+        if (parent_40)
+            parent_40->Notify_C4(this, 1, 0, 0);
         return 1;
     case 0x56:
         if (ctrl)
@@ -520,23 +520,23 @@ int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
 MATCH_FUNC(0x4B5190)
 void C_pnl_inp::SetText_4B5190(char* text)
 {
-    if (field_1c0)
+    if (text_1c0)
     {
         if (text == 0)
-            *field_1c0 = 0;
+            *text_1c0 = 0;
         else
-            strcpy(field_1c0, text);
-        short len = Mbslen_5FF6C5(field_1c0);
-        field_1cc = len;
-        field_1d4 = 0;
-        field_104s = 0;
-        field_106s = 0;
-        if (field_1bc != 7 && len > 0)
+            strcpy(text_1c0, text);
+        short len = Mbslen_5FF6C5(text_1c0);
+        textLen_1cc = len;
+        caret_1d4 = 0;
+        caretLine_104 = 0;
+        caretColumn_106 = 0;
+        if (inputMode_1bc != 7 && len > 0)
         {
-            field_1d4 = len;
-            field_106s = len;
+            caret_1d4 = len;
+            caretColumn_106 = len;
         }
-        M_4B5690();
+        ResyncLines_4B5690();
     }
 }
 #pragma intrinsic(strcpy)
@@ -551,29 +551,29 @@ void C_pnl_inp::Draw_4B5040()
     int w;
     int rect[4];
     ((C_pnl_txt*)this)->draw_4BC260();
-    if (field_20 && field_70 && field_6c && field_78 && field_1b4
-        && field_104s >= field_100s && field_104s <= field_102s)
+    if (render_area_20 && visible_70 && active_6c && have_focus_78 && edited_1b4
+        && caretLine_104 >= topLine_100 && caretLine_104 <= bottomLine_102)
     {
         slot_10(0);
-        int dc = field_20->GetDC_45FE50(0x653714);
+        int dc = render_area_20->GetDC_45FE50(0x653714);
         if (dc)
         {
             int (__stdcall *fn)(void*, int) = g_61C038;
-            int old = fn((void*)dc, (int)&field_108);
-            M_4BCBC0(dc, field_104s - field_100s, field_104s, rect, (int)&w, 0);
+            int old = fn((void*)dc, (int)&font_108);
+            MeasureRow_4BCBC0(dc, caretLine_104 - topLine_100, caretLine_104, rect, (int)&w, 0);
             fn((void*)dc, old);
-            field_20->ReleaseDC_45FEA0(0x653714);
-            if (field_20->Lock_45FD90(0x653714, 1))
+            render_area_20->ReleaseDC_45FEA0(0x653714);
+            if (render_area_20->Lock_45FD90(0x653714, 1))
             {
                 int x = rect[0] + w;
                 int y = rect[1];
                 int len = rect[3] - y + 1;
-                if (x < field_98)
+                if (x < rect_r_98)
                 {
-                    field_20->VLine_461400(x, y, len, field_1a8);
-                    field_20->VLine_461400(x + 1, y, len, field_1a8);
+                    render_area_20->VLine_461400(x, y, len, field_1a8);
+                    render_area_20->VLine_461400(x + 1, y, len, field_1a8);
                 }
-                field_20->Unlock_45FE10(0x653714);
+                render_area_20->Unlock_45FE10(0x653714);
             }
         }
         slot_11();
@@ -587,42 +587,42 @@ void C_pnl_inp::Draw_4B5040()
 MATCH_FUNC(0x4B5210)
 int C_pnl_inp::InsertChar_4B5210(char ch)
 {
-    if (field_1cc >= field_1ce)
+    if (textLen_1cc >= maxLen_1ce)
     {
-        if (field_1b8)
+        if (fullSound_1b8)
         {
-            field_1b8->Play_520A80(1);
+            fullSound_1b8->Play_520A80(1);
             return 0;
         }
         MessageBeep(0xffffffff);
         return 0;
     }
     char* src;
-    char* dst = field_1c4;
-    if (field_1c0 == dst)
+    char* dst = textA_1c4;
+    if (text_1c0 == dst)
     {
         src = dst;
-        dst = field_1c8;
+        dst = textB_1c8;
     }
     else
-        src = field_1c8;
-    field_1c0 = dst;
+        src = textB_1c8;
+    text_1c0 = dst;
     *dst = 0;
-    if (field_1d4 > 0)
+    if (caret_1d4 > 0)
     {
-        Mbsnbcpy_5FF645(dst, src, field_1d4);
-        src = Mbsninc_5FD7A5(src, field_1d4);
-        dst = Mbsninc_5FD7A5(dst, field_1d4);
+        Mbsnbcpy_5FF645(dst, src, caret_1d4);
+        src = Mbsninc_5FD7A5(src, caret_1d4);
+        dst = Mbsninc_5FD7A5(dst, caret_1d4);
     }
     Mbsnbcpy_5FF645(dst, &ch, 1);
     char* rest = Mbsinc_5FF5E6(dst);
-    Mbsnbcpy_5FF645(rest, src, field_1cc - field_1d4 + 1);
-    field_1cc++;
-    field_1d4++;
-    M_4B5690();
+    Mbsnbcpy_5FF645(rest, src, textLen_1cc - caret_1d4 + 1);
+    textLen_1cc++;
+    caret_1d4++;
+    ResyncLines_4B5690();
     LineFromCaret_4B5810();
-    field_1b4 = 1;
-    field_1b0 = timeGetTime();
+    edited_1b4 = 1;
+    editTime_1b0 = timeGetTime();
     return 1;
 }
 
@@ -642,27 +642,27 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 WIP_FUNC(0x4B5320)
 int C_pnl_inp::DeleteChar_4B5320()
 {
-    if (field_1d4 >= field_1cc)
+    if (caret_1d4 >= textLen_1cc)
         return 0;
     int back = 0;
     char* src;
-    char* dst = field_1c4;
-    if (field_1c0 == dst)
+    char* dst = textA_1c4;
+    if (text_1c0 == dst)
     {
         src = dst;
-        dst = field_1c8;
+        dst = textB_1c8;
     }
     else
-        src = field_1c8;
-    field_1c0 = dst;
+        src = textB_1c8;
+    text_1c0 = dst;
     *dst = 0;
     char* s = src;
     char* d = dst;
-    if (field_1d4 > 0)
+    if (caret_1d4 > 0)
     {
-        Mbsnbcpy_5FF645(dst, src, field_1d4);
-        s = Mbsninc_5FD7A5(src, field_1d4);
-        d = Mbsninc_5FD7A5(dst, field_1d4);
+        Mbsnbcpy_5FF645(dst, src, caret_1d4);
+        s = Mbsninc_5FD7A5(src, caret_1d4);
+        d = Mbsninc_5FD7A5(dst, caret_1d4);
     }
     int n;
     char* next;
@@ -697,14 +697,14 @@ int C_pnl_inp::DeleteChar_4B5320()
         next = Mbsinc_5FF5E6(s);
         n = 1;
     }
-    Mbsnbcpy_5FF645(d, next, field_1cc - field_1d4 + 1);
+    Mbsnbcpy_5FF645(d, next, textLen_1cc - caret_1d4 + 1);
     if (back)
-        field_1d4--;
-    field_1cc -= n;
-    M_4B5690();
+        caret_1d4--;
+    textLen_1cc -= n;
+    ResyncLines_4B5690();
     LineFromCaret_4B5810();
-    field_1b4 = 1;
-    field_1b0 = timeGetTime();
+    edited_1b4 = 1;
+    editTime_1b0 = timeGetTime();
     return 1;
 }
 
@@ -712,9 +712,9 @@ int C_pnl_inp::DeleteChar_4B5320()
 MATCH_FUNC(0x4B54B0)
 int C_pnl_inp::Backspace_4B54B0()
 {
-    if (field_1d4 > 0)
+    if (caret_1d4 > 0)
     {
-        field_1d4--;
+        caret_1d4--;
         return DeleteChar_4B5320();
     }
     return 0;
@@ -731,7 +731,7 @@ int C_pnl_inp::Paste_4B54D0()
     buf[0] = 0;
     if (!IsClipboardFormatAvailable(1))
         return 0;
-    if (!OpenClipboard(field_20->hwnd_4))
+    if (!OpenClipboard(render_area_20->hwnd_4))
         return 0;
     void* h = GetClipboardData(1);
     if (h)
@@ -748,39 +748,39 @@ int C_pnl_inp::Paste_4B54D0()
         }
     }
     CloseClipboard();
-    if (field_1cc + len >= field_1ce)
+    if (textLen_1cc + len >= maxLen_1ce)
     {
-        if (field_1b8)
+        if (fullSound_1b8)
         {
-            field_1b8->Play_520A80(1);
+            fullSound_1b8->Play_520A80(1);
             return 0;
         }
         MessageBeep(0xffffffff);
         return 0;
     }
     char* src;
-    char* dst = field_1c4;
-    if (field_1c0 == dst)
+    char* dst = textA_1c4;
+    if (text_1c0 == dst)
     {
         src = dst;
-        dst = field_1c8;
+        dst = textB_1c8;
     }
     else
-        src = field_1c8;
-    field_1c0 = dst;
+        src = textB_1c8;
+    text_1c0 = dst;
     *dst = 0;
-    Mbsnbcpy_5FF645(dst, src, field_1d4);
-    src = Mbsninc_5FD7A5(src, field_1d4);
-    dst = Mbsninc_5FD7A5(dst, field_1d4);
+    Mbsnbcpy_5FF645(dst, src, caret_1d4);
+    src = Mbsninc_5FD7A5(src, caret_1d4);
+    dst = Mbsninc_5FD7A5(dst, caret_1d4);
     Mbsnbcpy_5FF645(dst, buf, len);
     char* rest = Mbsninc_5FD7A5(dst, len);
-    Mbsnbcpy_5FF645(rest, src, field_1cc - field_1d4 + 1);
-    field_1cc += len;
-    field_1d4 += len;
-    M_4B5690();
+    Mbsnbcpy_5FF645(rest, src, textLen_1cc - caret_1d4 + 1);
+    textLen_1cc += len;
+    caret_1d4 += len;
+    ResyncLines_4B5690();
     LineFromCaret_4B5810();
-    field_1b4 = 1;
-    field_1b0 = timeGetTime();
+    edited_1b4 = 1;
+    editTime_1b0 = timeGetTime();
     return 1;
 }
 
@@ -793,35 +793,35 @@ int C_pnl_inp::Paste_4B54D0()
 MATCH_FUNC(0x4B56F0)
 void C_pnl_inp::CaretFromLine_4B56F0()
 {
-    T4BD4B0Node* n = field_f8;
-    field_1d4 = 0;
-    for (short i = 0; n && i < field_104s; i++)
+    T4BD4B0Node* n = lines_f8;
+    caret_1d4 = 0;
+    for (short i = 0; n && i < caretLine_104; i++)
     {
-        field_1d4 += Mbslen_5FF6C5((char*)n->field_0);
+        caret_1d4 += Mbslen_5FF6C5((char*)n->field_0);
         n = n->next_24;
     }
-    short col = field_106s;
-    field_1d4 += col;
-    short pos = field_1d4;
-    if (col > 0 && pos > 0 && field_1c0[pos - 1] == '\n')
+    short col = caretColumn_106;
+    caret_1d4 += col;
+    short pos = caret_1d4;
+    if (col > 0 && pos > 0 && text_1c0[pos - 1] == '\n')
     {
-        field_1d4 = pos - 1;
-        field_106s = col - 1;
+        caret_1d4 = pos - 1;
+        caretColumn_106 = col - 1;
     }
-    col = field_106s;
+    col = caretColumn_106;
     if (col > 0)
     {
-        pos = field_1d4;
-        if (pos > 0 && field_1c0[pos - 1] == '\r')
+        pos = caret_1d4;
+        if (pos > 0 && text_1c0[pos - 1] == '\r')
         {
-            field_1d4 = pos - 1;
-            field_106s = col - 1;
+            caret_1d4 = pos - 1;
+            caretColumn_106 = col - 1;
         }
     }
-    while (field_104s < field_100s)
-        M_4BBF20(3, 1, 1);
-    while (field_104s > field_102s)
-        M_4BBF20(2, 1, 1);
+    while (caretLine_104 < topLine_100)
+        Scroll_4BBF20(3, 1, 1);
+    while (caretLine_104 > bottomLine_102)
+        Scroll_4BBF20(2, 1, 1);
 }
 
 // 0x4B5810 — caret line/column from the caret position: walk the lines while
@@ -831,47 +831,47 @@ void C_pnl_inp::CaretFromLine_4B56F0()
 MATCH_FUNC(0x4B5810)
 void C_pnl_inp::LineFromCaret_4B5810()
 {
-    field_104s = 0;
-    field_106s = 0;
+    caretLine_104 = 0;
+    caretColumn_106 = 0;
     short total = 0;
-    T4BD4B0Node* n = field_f8;
-    while (n && field_104s != field_fc - 1)
+    T4BD4B0Node* n = lines_f8;
+    while (n && caretLine_104 != field_fc - 1)
     {
         short len = Mbslen_5FF6C5((char*)n->field_0);
-        if (len + total > field_1d4)
+        if (len + total > caret_1d4)
             break;
         total += len;
-        field_104s++;
+        caretLine_104++;
         n = n->next_24;
     }
-    field_106s = field_1d4 - total;
-    if (field_106s > 0 && field_1d4 > 0 && field_1c0[field_1d4 - 1] == '\n')
+    caretColumn_106 = caret_1d4 - total;
+    if (caretColumn_106 > 0 && caret_1d4 > 0 && text_1c0[caret_1d4 - 1] == '\n')
     {
-        field_1d4--;
-        field_106s--;
+        caret_1d4--;
+        caretColumn_106--;
     }
-    if (field_106s > 0 && field_1d4 > 0 && field_1c0[field_1d4 - 1] == '\r')
+    if (caretColumn_106 > 0 && caret_1d4 > 0 && text_1c0[caret_1d4 - 1] == '\r')
     {
-        field_1d4--;
-        field_106s--;
+        caret_1d4--;
+        caretColumn_106--;
     }
-    while (field_104s < field_100s)
-        M_4BBF20(3, 1, 1);
-    while (field_104s > field_102s)
-        M_4BBF20(2, 1, 1);
+    while (caretLine_104 < topLine_100)
+        Scroll_4BBF20(3, 1, 1);
+    while (caretLine_104 > bottomLine_102)
+        Scroll_4BBF20(2, 1, 1);
 }
 
 // 0x4BA530 (pnl_txt) — bind an optional source at +0x148 and its value at +0x14C;
 // when the source exists, cache its result at +0x180 and notify slot +0x0C.
 MATCH_FUNC(0x4BA530)
-void C_pnl_txt::M_4BA530(S5C07A0* a1, int a2)
+void C_pnl_txt::SetScrollbar_4BA530(S5C07A0* a1, int a2)
 {
-    field_148 = a1;
+    scrollbar_148 = a1;
     field_14c = a2;
     if (a1)
     {
         field_180 = a1->Get_5C07A0();
-        this->slot_03(field_0c, field_10, field_14, field_18);
+        this->SetPosSize_0C(x_0c, y_10, width_14, height_18);
     }
 }
 MATCH_FUNC(0x4BA580)
@@ -895,34 +895,34 @@ MATCH_FUNC(0x4BD680)
 void C_pnl_txt::M_4BD680(int v)
 {
     field_178 = v;
-    slot_08(1);
+    SetRedraw_20(1);
 }
 
 // 0x4BD6A0 (pnl_txt) — get the +0x20 area's DC (0x6538D4), select the +0x108 font,
 // run the 0x4BCBC0 row draw with six arguments, then restore and release.
 MATCH_FUNC(0x4BD6A0)
-int C_pnl_txt::M_4BD6A0(int a1)
+int C_pnl_txt::GetTextRect_4BD6A0(int a1)
 {
-    void* found = ((T4BD6A0Registry*)field_20)->M_45FE50(0x6538d4);
+    void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50(0x6538d4);
     if (found != 0)
     {
         int (__stdcall *fn)(void*, int) = g_61C038;
-        int saved = fn(found, field_108);
-        M_4BCBC0(found, 0, 0, a1, 0, 0);
+        int saved = fn(found, font_108);
+        MeasureRow_4BCBC0(found, 0, 0, a1, 0, 0);
         fn(found, saved);
-        ((T4BD6A0Registry*)field_20)->M_45FEA0(0x6538d4);
+        ((T4BD6A0Registry*)render_area_20)->ReleaseDC_45FEA0(0x6538d4);
         return 1;
     }
     return 0;
 }
 
 MATCH_FUNC(0x4BBCE0)
-void C_pnl_inp::M_4BBCE0(int a1)
+void C_pnl_inp::SetActive_4BBCE0(int a1)
 {
-    this->M_4A07A0(a1);
-    if (field_14c != 0 && field_148 != 0) {
-        T4BBCE0Sub* sub = field_148;
-        if (field_6c != 0)
+    this->SetActive_4A07A0(a1);
+    if (field_14c != 0 && scrollbar_148 != 0) {
+        T4BBCE0Sub* sub = scrollbar_148;
+        if (active_6c != 0)
             sub->Vat_14(field_184);
         else
             sub->Vat_14(0);
@@ -934,24 +934,24 @@ void C_pnl_inp::M_4BBCE0(int a1)
 MATCH_FUNC(0x4BC0B0)
 int C_pnl_inp::Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2)
 {
-    if (field_148 != 0 && who == (C_vt621F6C*)field_148)
+    if (scrollbar_148 != 0 && who == (C_vt621F6C*)scrollbar_148)
     {
         switch (code)
         {
         case 0:
-            M_4BBF20(3, 0, 1);
+            Scroll_4BBF20(3, 0, 1);
             return 1;
         case 1:
-            M_4BBF20(2, 0, 1);
+            Scroll_4BBF20(2, 0, 1);
             return 1;
         case 2:
-            M_4BBF20(5, 0, 1);
+            Scroll_4BBF20(5, 0, 1);
             return 1;
         case 3:
-            M_4BBF20(4, 0, 1);
+            Scroll_4BBF20(4, 0, 1);
             return 1;
         case 4:
-            M_4BBF20(1, id1, 0);
+            Scroll_4BBF20(1, id1, 0);
             return 1;
         }
     }
@@ -959,10 +959,10 @@ int C_pnl_inp::Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2)
 }
 
 MATCH_FUNC(0x4BD4B0)
-char* C_pnl_inp::M_4BD4B0(int index)
+char* C_pnl_inp::GetLineText_4BD4B0(int index)
 {
     int i = 0;
-    for (T4BD4B0Node* node = field_f8; node; node = node->next_24)
+    for (T4BD4B0Node* node = lines_f8; node; node = node->next_24)
     {
         if (i == index)
             return (char*)node->field_0;
@@ -985,10 +985,10 @@ void C_pnl_inp::SetInt_4B4600(int v)
 }
 
 MATCH_FUNC(0x4BAF60)
-void C_pnl_inp::M_4BAF60(int a, int b, int c, int d)
+void C_pnl_inp::SetTextArrayFwd_4BAF60(int a, int b, int c, int d)
 {
     (void)c; (void)d;
-    Vat_f4(a, b);
+    SetTextArray_F4(a, b);
 }
 
 // 0x4BAF80 — append s at the cursor *out (_mbscat) and advance the cursor by
@@ -1007,33 +1007,33 @@ void __cdecl Append_4BAF80(char** out, char* s)
 }
 
 MATCH_FUNC(0x4BCE20)
-int C_pnl_inp::M_4BCE20(int a, int b, int c, int d)
+int C_pnl_inp::LeftDown_4BCE20(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    C_vt621F6C* s = field_40;
+    C_vt621F6C* s = parent_40;
     if (s)
-        s->slot_49(this, 1, 0, 0);
+        s->Notify_C4(this, 1, 0, 0);
     return 0;
 }
 
 // 0x4BA7C0 — string-table id variant of word_wrap_append (0x4BA810): fetch
 // string a1 into a 0x1000-byte stack buffer and append it with a2/a3.
 MATCH_FUNC(0x4BA7C0)
-int C_pnl_inp::M_4BA7C0(int a1, void* a2, int a3)
+int C_pnl_inp::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 {
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
-    return Hook_4BA810(buffer, a2, a3);
+    return WordWrapAppend_4BA810(buffer, a2, a3);
 }
 
 // 0x4BADD0 — build a 0x1000-byte stack buffer, pass it through the 0x4A2140
 // capture helper, then hand it to vtable slot 0xFC with the zero mode.
 MATCH_FUNC(0x4BADD0)
-void C_pnl_inp::M_4BADD0(int a1)
+void C_pnl_inp::SetTextLinesId_4BADD0(int a1)
 {
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
-    Vat_fc(buffer, 0);
+    SetTextLines_FC(buffer, 0);
 }
 
 // 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
@@ -1042,31 +1042,31 @@ void C_pnl_inp::M_4BADD0(int a1)
 extern char g_73E358[];
 extern void* __cdecl New_5F8F60_inp(unsigned int n);
 MATCH_FUNC(0x4BAE80)
-void C_pnl_inp::M_4BAE80(char* text, int id, int mode)
+void C_pnl_inp::SetMarkupText_4BAE80(char* text, int id, int mode)
 {
     int len = strlen(text) * 2;
     if (len < 0x1000)
     {
-        int runs = M_4BAFB0(text, g_73E358, id, mode);
-        Vat_fc(g_73E358, runs);
+        int runs = ExpandMarkup_4BAFB0(text, g_73E358, id, mode);
+        SetTextLines_FC(g_73E358, runs);
         return;
     }
     char* buf = (char*)New_5F8F60_inp(len);
     if (buf != 0)
     {
-        int runs = M_4BAFB0(text, buf, id, mode);
-        Vat_fc(buf, runs);
+        int runs = ExpandMarkup_4BAFB0(text, buf, id, mode);
+        SetTextLines_FC(buf, runs);
         Free_5F90B0(buf);
     }
 }
 
 // 0x4BAF10 — string-table id variant of slot +0x108.
 MATCH_FUNC(0x4BAF10)
-void C_pnl_inp::M_4BAF10(int a1, int a2, int a3)
+void C_pnl_inp::SetMarkupTextId_4BAF10(int a1, int a2, int a3)
 {
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
-    Vat_108(buffer, a2, a3);
+    SetMarkupText_108(buffer, a2, a3);
 }
 
 // 0x4BAFB0 — tooltip markup expander. Copies `src` into `dst`, replacing
@@ -1144,7 +1144,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 // o+0x16E with a 3-count (food/wood in memory). permute --pragmas: best 794 ("a",on).
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4BAFB0)
-int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
+int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
     char* out;
     short amount[3];
@@ -1171,15 +1171,15 @@ int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
     stone = 0;
     gold = 0;
     T4BAFB0Obj* o = 0;
-    T4BAFB0Player* player = (T4BAFB0Player*)g_6645c4->M_41F840();
+    T4BAFB0Player* player = (T4BAFB0Player*)g_6645c4->CurrentPlayer_41F840();
     if (player == 0)
     {
         if (mode == 1)
         {
-            if (g_6645c4->field_41c != 0 && ((T4BAFB0Master*)g_6645c4->field_41c)->techs_1f4 != 0 &&
-                id >= 0 && id < ((T4BAFB0Master*)g_6645c4->field_41c)->techs_1f4->count_04)
+            if (g_6645c4->world_41C != 0 && ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4 != 0 &&
+                id >= 0 && id < ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->count_04)
             {
-                ((T4BAFB0Master*)g_6645c4->field_41c)->techs_1f4->M_58FFB4(id, &type[0], &amount[0],
+                ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->M_58FFB4(id, &type[0], &amount[0],
                     &type[1], &amount[1], &type[2], &amount[2]);
                 for (i = 0; i < 3; i++)
                 {
@@ -1194,9 +1194,9 @@ int C_pnl_inp::M_4BAFB0(char* src, char* dst, int id, int mode)
             }
             goto parse;
         }
-        if (g_6645c4->field_41c != 0)
+        if (g_6645c4->world_41C != 0)
         {
-            T4BAFB0ObjList* l = *((T4BAFB0Master*)g_6645c4->field_41c)->lists_54;
+            T4BAFB0ObjList* l = *((T4BAFB0Master*)g_6645c4->world_41C)->lists_54;
             if (id >= 0 && id < l->count_18)
                 o = l->objs_1c[id];
             else
@@ -1450,13 +1450,13 @@ parse:
 // the +0x00/+0x0C results; when the +0x10 flag is set and both optional output
 // pointers exist, copy one of the two +0x14/+0x18 or +0x1C/+0x20 pairs.
 MATCH_FUNC(0x4BD4E0)
-void C_pnl_inp::M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
+void C_pnl_inp::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
                          unsigned char flag)
 {
     *(void**)a2 = 0;
     *(void**)a3 = 0;
     int i = 0;
-    for (T4BD4B0Node* node = field_f8; node; node = node->next_24)
+    for (T4BD4B0Node* node = lines_f8; node; node = node->next_24)
     {
         if (i == index)
         {
@@ -1487,11 +1487,11 @@ void C_pnl_inp::M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
 // The +0xF8 store is `field_f8 = 0` (VC6 stores the loop's zero esi): the
 // constant 0 is the extra register candidate that pushes `this` into ebp.
 MATCH_FUNC(0x4BD5F0)
-void C_pnl_inp::M_4BD5F0()
+void C_pnl_inp::ClearLines_4BD5F0()
 {
-    if (field_f8 != 0)
+    if (lines_f8 != 0)
     {
-        T4BD4B0Node* n = field_f8;
+        T4BD4B0Node* n = lines_f8;
         while (n != 0)
         {
             if (n->field_0 != 0)
@@ -1509,11 +1509,11 @@ void C_pnl_inp::M_4BD5F0()
             n = n->next_24;
             Free_5F90B0(old);
         }
-        field_f8 = 0;
+        lines_f8 = 0;
     }
     field_fc = 0;
-    Hook_4BBD30(1);
-    slot_08(1);
+    UpdateScroll_4BBD30(1);
+    SetRedraw_20(1);
 }
 
 // 0x4BD760 — mouse wheel (slot +0x80): scroll the view up/down by one step.
@@ -1523,12 +1523,12 @@ int C_pnl_inp::Wheel_4BD760(unsigned msg, unsigned w, int l)
     short delta = (short)(unsigned short)(w >> 16);
     if (delta > 0)
     {
-        M_4BBF20(3, 0, 1);
+        Scroll_4BBF20(3, 0, 1);
         return 1;
     }
     if (delta < 0)
     {
-        M_4BBF20(2, 0, 1);
+        Scroll_4BBF20(2, 0, 1);
         return 1;
     }
     return 0;
@@ -1539,35 +1539,35 @@ int C_pnl_inp::Wheel_4BD760(unsigned msg, unsigned w, int l)
 // (a1-1) switch: 1 for indices 0/1/4, 2 for 2/5, 3 for 3/6 and 0 otherwise;
 // finish by pushing 1 through 0x4BBD30.
 MATCH_FUNC(0x4BBC20)
-void C_pnl_inp::M_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, char a7)
+void C_pnl_inp::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, char a7)
 {
-    field_188 = a1;
-    field_18c = a2;
-    field_18d = a3;
-    field_18e = a4;
-    field_18f = a5;
-    field_190 = a6;
-    field_191 = a7;
+    bevelType_188 = a1;
+    bevelColor0_18c = a2;
+    bevelColor1_18d = a3;
+    bevelColor2_18e = a4;
+    bevelColor3_18f = a5;
+    bevelColor4_190 = a6;
+    bevelColor5_191 = a7;
     switch (a1 - 1)
     {
     case 0:
     case 1:
     case 4:
-        field_198 = 1;
+        borderWidth_198 = 1;
         break;
     case 2:
     case 5:
-        field_198 = 2;
+        borderWidth_198 = 2;
         break;
     case 3:
     case 6:
-        field_198 = 3;
+        borderWidth_198 = 3;
         break;
     default:
-        field_198 = 0;
+        borderWidth_198 = 0;
         break;
     }
-    Hook_4BBD30(1);
+    UpdateScroll_4BBD30(1);
 }
 
 #pragma intrinsic(memset)
@@ -1578,9 +1578,9 @@ void C_pnl_inp::M_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, ch
 // clears the first byte and length. Then notify 61C318(+0xF8, buffer), clear
 // +0x150 and always dispatch slot +0x20 with 1.
 MATCH_FUNC(0x4B3160)
-void C_pnl_inp::M_4B3160(char* a2)
+void C_pnl_inp::SetText_4B3160(char* a2)
 {
-    if (field_f8 != 0)
+    if (lines_f8 != 0)
     {
         if (a2 != 0)
         {
@@ -1594,10 +1594,10 @@ void C_pnl_inp::M_4B3160(char* a2)
             *(char*)field_100 = 0;
             field_104 = 0;
         }
-        g_61C318((int)field_f8, field_100);
+        g_61C318((int)lines_f8, field_100);
         field_150 = 0;
     }
-    slot_08(1);
+    SetRedraw_20(1);
 }
 
 #pragma function(memset)
@@ -1628,22 +1628,22 @@ extern void __cdecl Free_5F90B0(void* p);
 struct R4BA410 { int l, t, r, b; };
 
 MATCH_FUNC(0x4BA410)
-void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
+void C_pnl_inp::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 {
-    M_4A0630(a1, a2, a3, a4);
+    SetPosSize_4A0630(a1, a2, a3, a4);
     *(int*)((char*)this + 0x17c) = *(int*)((char*)this + 0x14);
-    if (field_14c != 0 && field_148 != 0)
+    if (field_14c != 0 && scrollbar_148 != 0)
     {
-        field_148->Vat_14(0);
+        scrollbar_148->Vat_14(0);
         *(int*)((char*)this + 0x184) = 0;
         int d0c;
         int d10;
-        if (field_40 != 0)
+        if (parent_40 != 0)
         {
             d0c = *(int*)((char*)this + 0xc) -
-                  ((C_cluster_47DA00*)field_40)->Get_47DA00();
+                  ((C_cluster_47DA00*)parent_40)->GetX_47DA00();
             d10 = *(int*)((char*)this + 0x10) -
-                  ((TPnlInpParent49F620*)field_40)->Get_49F620();
+                  ((TPnlInpParent49F620*)parent_40)->GetY_49F620();
         }
         else
         {
@@ -1651,10 +1651,10 @@ void C_pnl_inp::M_4BA410(int a1, int a2, int a3, int a4)
             d10 = *(int*)((char*)this + 0x10);
         }
         int base = *(int*)((char*)this + 0x180);
-        field_148->Vat_1c(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
+        scrollbar_148->Vat_1c(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
                           *(int*)((char*)this + 0x18));
     }
-    Hook_4BBD30(1);
+    UpdateScroll_4BBD30(1);
     if (*(int*)((char*)this + 0x178) != 0)
     {
         if (*(int*)((char*)this + 0x194) != 0)
@@ -1687,23 +1687,23 @@ extern char* __cdecl sub_5FF4EC(char* a1, int a2);   // CRT strchr-like (exempt 
 // last segment it feeds (remainder, 0, a2). When +0x12C is set or +0x124 is 6,
 // it word-wraps a1 through Hook_4BA810(a1, a2, 0) and frees a2's +0x08 chain.
 MATCH_FUNC(0x4BA5C0)
-void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
+void C_pnl_inp::SetTextLines_4BA5C0(char* a1, char* a2)
 {
     char buf[0x100];
     *(int*)((char*)this + 0xe4) = *(int*)((char*)this + 0xe4) + 1;
-    if (field_40 != 0)
-        field_40->slot_08(1);
-    Vat_120();
+    if (parent_40 != 0)
+        parent_40->SetRedraw_20(1);
+    ClearLines_120();
     if (a1 == 0)
     {
         if (*(short*)((char*)this + 0x150) == 0)
             return;
-        ((C_cluster_4BAE20*)this)->M_4BCF90(0x662be0, 0, 0);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90(0x662be0, 0, 0);
         return;
     }
     if (*a1 == 0)
     {
-        ((C_cluster_4BAE20*)this)->M_4BCF90(0x662be0, 0, 0);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90(0x662be0, 0, 0);
         return;
     }
     if (*(int*)((char*)this + 0x12c) == 0 &&
@@ -1720,13 +1720,13 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
             short n = (short)(nl - a1);
             Hook_5FCB40(buf, a1, n);
             buf[n] = 0;
-            ((C_cluster_4BAE20*)this)->M_4BCF90((int)buf, 0, 0);
+            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, 0);
             a1 = nl + 1;
         }
-        ((C_cluster_4BAE20*)this)->M_4BCF90((int)a1, 0, (int)a2);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)a1, 0, (int)a2);
         return;
     }
-    Hook_4BA810(a1, a2, 0);
+    WordWrapAppend_4BA810(a1, a2, 0);
     while (a2 != 0)
     {
         char* next = *(char**)(a2 + 8);
@@ -1755,7 +1755,7 @@ void C_pnl_inp::M_4BA5C0(char* a1, char* a2)
 // W5-06: the orig is plain if/else layout (`jle else; test; je fail; jmp copy;
 // else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
 WIP_FUNC(0x4BA6E0)
-int C_pnl_inp::M_4BA6E0(char* text, char* s, int n, int a2, int offset)
+int C_pnl_inp::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
     T4BAFB0Run* src = (T4BAFB0Run*)a2;
     if (src != 0)
@@ -1868,7 +1868,7 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 // s then gets ebp. The orig needs s first (s=esi, p=edi): raise s or cut p's
 // web-1 weight by ~10 (ebx carries +600 from ownDC's only-ebx term).
 WIP_FUNC(0x4BA810)
-int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
+int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
 {
     int t0 = (int)timeGetTime();
     int offset = 0;
@@ -1990,8 +1990,8 @@ int C_pnl_inp::Hook_4BA810(void* a1, void* a2, int a3)
                 n--;
                 if (dbcs)
                 {
-                    int k1 = M_4BA580(p);
-                    int k2 = M_4BA580(next);
+                    int k1 = CharClass_4BA580(p);
+                    int k2 = CharClass_4BA580(next);
                     if (k1 == 0)
                     {
                         if (k2 == 0)
@@ -2051,15 +2051,15 @@ copy:
             }
         }
         int t = (int)timeGetTime();
-        int r = M_4BA6E0((char*)a1, s, k, (int)a2, offset);
+        int r = SliceStyleRuns_4BA6E0((char*)a1, s, k, (int)a2, offset);
         g_73F360 += (int)timeGetTime() - t;
         if (a3)
         {
-            ((C_cluster_4BAE20*)this)->M_4BD000(cnt, (int)buf, 0, r);
+            ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)buf, 0, r);
             cnt++;
         }
         else
-            ((C_cluster_4BAE20*)this)->M_4BCF90((int)buf, 0, r);
+            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, r);
         s = sub_5FD7A5(s, k);
         offset += k;
         if (cr)
@@ -2075,12 +2075,12 @@ copy:
         }
     }
     int t = (int)timeGetTime();
-    int r = M_4BA6E0((char*)a1, s, n, (int)a2, offset);
+    int r = SliceStyleRuns_4BA6E0((char*)a1, s, n, (int)a2, offset);
     g_73F360 += (int)timeGetTime() - t;
     if (a3)
-        ((C_cluster_4BAE20*)this)->M_4BD000(cnt, (int)s, 0, r);
+        ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);
     else
-        ((C_cluster_4BAE20*)this)->M_4BCF90((int)s, 0, r);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)s, 0, r);
     cv_61C038((void*)hdc, oldFont);
     if (ownDC)
         g_61C2B4(0, (void*)hdc);
@@ -2117,7 +2117,7 @@ struct R4BC750 { int l, t, r, b; };
 // (136), `this` split piece ebx (127), y ebp (76): ebx is the "only" choice
 // of a dozen low-prio neighbours (+26200), so x/this/y order decides it.
 WIP_FUNC(0x4BC750)
-void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
+void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {
     int c1;
     int c2;
@@ -2138,14 +2138,14 @@ void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
     }
     char* str1;
     T4BC750Run* runs;
-    M_4BD4E0(row, &str1, &runs, &c1, &c2, flag);
-    char* str2 = M_4BD560(row);
+    GetLineInfo_4BD4E0(row, &str1, &runs, &c1, &c2, flag);
+    char* str2 = GetLineText2_4BD560(row);
     if (str1 == 0 && str2 == 0)
         return;
     if (str2 != 0)
         len2 = strlen(str2);
     R4BC750 pt;
-    M_4BCBC0(dc, a2, row, &pt, 0, 0);
+    MeasureRow_4BCBC0(dc, a2, row, &pt, 0, 0);
     int x0 = pt.l;
     if (I32(0x124) != 0 && I32(0x124) != 6)
         x0 += 5;
@@ -2229,7 +2229,7 @@ void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
     }
     if (I32(0x128) != 7)
     {
-        M_4BCBC0(dc, a2, row, &pt, 0, 1);
+        MeasureRow_4BCBC0(dc, a2, row, &pt, 0, 1);
         x2 = pt.l;
         if (I32(0x128) != 0 && I32(0x128) != 6)
             x2 += 5;
@@ -2278,7 +2278,7 @@ void C_pnl_inp::M_4BC750(int dc, int a2, short row, unsigned char flag)
 // The unused second _mbslen result is kept as a local (the original calls it).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4BCBC0)
-void C_pnl_inp::M_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6)
+void C_pnl_inp::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6)
 {
     int mode;
     char* str;
@@ -2290,7 +2290,7 @@ void C_pnl_inp::M_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6
     int size[2];
     char buf[256];
     mode = (char)a6 ? I32(0x128) : I32(0x124);
-    str = (char)a6 ? M_4BD560(row) : Vat_11c(row);
+    str = (char)a6 ? GetLineText2_4BD560(row) : GetLineText_11C(row);
     if (str != 0)
     {
         if (*(short*)((char*)this + 0x106) != 0)
@@ -2384,7 +2384,7 @@ extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid
                                                               const char* s1, int n1, const char* s2, int n2);
 
 MATCH_FUNC(0x4BD030)
-int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
+int C_pnl_inp::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
 {
     T4BD030Node* node = (T4BD030Node*)sub_5F8FF0(1, 0x28);
     if (node == 0)
@@ -2425,13 +2425,13 @@ int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
     node->next_24 = 0;
     node->value_c = a5;
     node->flag_10 = 0;
-    T4BD030Node* p = (T4BD030Node*)field_f8;
+    T4BD030Node* p = (T4BD030Node*)lines_f8;
     if (p == 0)
-        field_f8 = (T4BD4B0Node*)node;
+        lines_f8 = (T4BD4B0Node*)node;
     else if (I32(0x174) != 0)
     {
         T4BD030Node* prev = 0;
-        for (p = (T4BD030Node*)field_f8; p; prev = p, p = p->next_24)
+        for (p = (T4BD030Node*)lines_f8; p; prev = p, p = p->next_24)
         {
             if (CompareStringA(0x400, 1, node->text_0, -1, p->text_0, -1) == 1)
             {
@@ -2439,7 +2439,7 @@ int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
                 if (prev)
                     prev->next_24 = node;
                 else
-                    field_f8 = (T4BD4B0Node*)node;
+                    lines_f8 = (T4BD4B0Node*)node;
                 break;
             }
         }
@@ -2449,7 +2449,7 @@ int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
     else if (index == 0)
     {
         node->next_24 = p;
-        field_f8 = (T4BD4B0Node*)node;
+        lines_f8 = (T4BD4B0Node*)node;
     }
     else if (index >= field_fc)
     {
@@ -2476,8 +2476,8 @@ int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
         p->next_24 = node;
     }
     field_fc++;
-    Hook_4BBD30(1);
-    slot_08(1);
+    UpdateScroll_4BBD30(1);
+    SetRedraw_20(1);
     return 1;
 }
 
@@ -2493,7 +2493,7 @@ int C_pnl_inp::M_4BD030(int index, char* text, char* text2, int a4, int a5)
 // a2 capacity at +0xFC, write a terminator at the new buffer start, clear the
 // +0x104 measured length, and return 1.
 MATCH_FUNC(0x4B36D0)
-int C_pnl_inp::M_4B36D0(int a2)
+int C_pnl_inp::SetCapacity_4B36D0(int a2)
 {
     if (a2 <= 0)
         return 0;

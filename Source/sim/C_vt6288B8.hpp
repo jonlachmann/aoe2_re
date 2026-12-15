@@ -44,7 +44,7 @@ public:
     int M_48F970();
 };
 class T6288B8Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
-class T6288B8List { public: void Clear_4058C0(); void M_405F00(void* a); };
+class T6288B8List { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
 #define T6288B8_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 class T6288B8Unit {
 public:
@@ -159,10 +159,10 @@ class C_vt6288B8 {
 public:
     T6288B8_PAD4(v0) T6288B8_PAD4(v1) T6288B8_PAD4(v2) T6288B8_PAD4(v3)
     T6288B8_PAD4(v4)
-    virtual void V_50();
-    virtual void M_54(T6288B8Unit* t);           // +0x54 set target
-    virtual void M_58(T6288B8Unit* target);      // +0x58
-    virtual void Vat_5C(int v);                  // +0x5C set state
+    virtual void GetTarget2_50();
+    virtual void SetTarget_54(T6288B8Unit* t);           // +0x54 set target
+    virtual void SetTarget2_58(T6288B8Unit* target);      // +0x58
+    virtual void SetState_5C(int v);                  // +0x5C set state
 
     short code_04;                // +0x04
     short pad_06;
@@ -187,8 +187,8 @@ public:
 
     C_vt6288B8* Init_5433C0(int a1, T6288B8Type* a2, float x, float y, float z);
     void Save_543420(int file);                  // slot +0x14
-    int M_544990();                              // slot +0x2C
-    int M_5449D0(class U5449D0Obj* o, float x, float y, float z);   // slot +0x30
+    int Stop_544990();                              // slot +0x2C
+    int Work_5449D0(class U5449D0Obj* o, float x, float y, float z);   // slot +0x30
     void Hook_409AD0(T6288B8Unit* t);
     void Done_543480(unsigned char ok);
     int M_544960();

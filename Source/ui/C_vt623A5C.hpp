@@ -9,10 +9,10 @@
 
 struct Group623A5C {
     int count;                   // +0x00
-    int f_04[40];                // 0x4CACC0 defaults 1
-    int f_a4[40];                // defaults 0
-    int f_144[40];               // defaults -1
-    float f_1e4[40];             // defaults 1.0f
+    int size_04[40];                // 0x4CACC0 defaults 1
+    int size_var_a4[40];                // defaults 0
+    int replace_144[40];               // defaults -1
+    float cost_1e4[40];             // defaults 1.0f
     char pad_284[0x59c - 0x284];
 };
 
@@ -22,10 +22,10 @@ struct Group623A5C {
 struct GroupRec623A5C {
     struct { int x, y; } pos[99];  // +0x000
     int count;                     // +0x318
-    int f_04[40];                  // +0x31C
-    int f_a4[40];                  // +0x3BC
-    int f_144[40];                 // +0x45C
-    float f_1e4[40];               // +0x4FC
+    int size_04[40];                  // +0x31C
+    int size_var_a4[40];                  // +0x3BC
+    int replace_144[40];                 // +0x45C
+    float cost_1e4[40];               // +0x4FC
 };
 
 // Image of C_vt623A5C +0x38..+0x22B90: the 0x4C9980 ctor's `src` block.
@@ -45,6 +45,6 @@ public:
     char Build_4C99D0();
     bool IsWater_4C9A70(unsigned char terrain);
     void MarkShore_4C9AA0();
-    void Link_4C9C30(int group, int a, int b);
+    void Connect_4C9C30(int group, int a, int b);
     C_vt623A5C* Ctor_4C9980(int a1, int a2, void* src);
 };

@@ -19,9 +19,10 @@ class T5336C0Check4060A0;
 
 struct Spr627428 { char pad_00[5]; unsigned char color_5; };
 
+// engine: TRIBE_Combat_Object (type 70)
 class C_vt627844 : public C_vt61CE24 {
 public:
-    struct Spr627428* field_138[9]; // +0x138 attached sprites
+    struct Spr627428* sprites_138[9]; // +0x138 attached sprites
     char pad_15c[0x160 - 0x15c];
     char field_160;               // +0x160
     char field_161;               // +0x161
@@ -31,10 +32,10 @@ public:
     char field_16C;               // +0x16C
     char pad_16D[3];
     union {
-        short field_170[6];       // +0x170 carried resource ids (0x5336C0 decays them)
-        float field_170f[3];      //       cleared as three floats by 0x532FB0
+        short carried_170[6];       // +0x170 carried resource ids (0x5336C0 decays them)
+        float carried_170f[3];      //       cleared as three floats by 0x532FB0
     };
-    short field_17C;              // +0x17C decay timer
+    short decayTimer_17C;              // +0x17C decay timer
     char pad_17E[2];
     int field_180;                // +0x180
     char field_184;               // +0x184
@@ -47,14 +48,14 @@ public:
     char pad_196[2];
     int field_198;                // +0x198
     char field_19C;               // +0x19C
-    char field_19D;               // +0x19D sprite overlay shown (0x5336C0)
+    char overlayShown_19D;               // +0x19D sprite overlay shown (0x5336C0)
     char pad_19E[2];
     int field_1A0;                // +0x1A0
     char field_1A4;               // +0x1A4
     char pad_1A5[3];
     union {
-        float field_1A8;          // +0x1A8 regeneration carry (0x5336C0)
-        int field_1A8i;           //       cleared/saved as an int by the 0x627428 bodies
+        float regenCarry_1A8;          // +0x1A8 regeneration carry (0x5336C0)
+        int regenCarryI_1A8;           //       cleared/saved as an int by the 0x627428 bodies
     };
 
     unsigned char M_435AD0();     // 0x435AD0 C_vt61E328 slot +0x24 update (base call)

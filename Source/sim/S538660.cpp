@@ -52,7 +52,7 @@ S538660* S538660::Init_538660(Own538660* owner, int a2)
     f24 = (int)owner_08->res_a8->f[0x26c / 4];
     f28 = (int)owner_08->res_a8->f[0x264 / 4];
     if (a2 >= 0)
-        M_538B50(a2);
+        Load_538B50(a2);
     return this;
 }
 
@@ -167,7 +167,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n); // read
 extern char g_740990;
 #endif
 MATCH_FUNC(0x538B50)
-void S538660::M_538B50(int fd)
+void S538660::Load_538B50(int fd)
 {
 #ifndef MATCHED_NATIVE
     if (g_6611fc >= 9.28f)
@@ -266,11 +266,11 @@ void S538660::M_538B50(int fd)
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 MATCH_FUNC(0x538F90)
-void S538660::M_538F90()
+void S538660::Update_538F90()
 {
     int on = 0;
     f18++;
-    int n = g_6645c4->field_41c->file_26c[0];
+    int n = g_6645c4->world_41C->file_26c[0];
     if (f18 < n)
         return;
     f18 -= n;
@@ -338,7 +338,7 @@ void S538660::M_538F90()
             if (r5 > max) { max = r5; best = 6; }
             if (r6 > max) { max = r6; best = 7; }
             if (r7 > max) { max = r7; best = 8; }
-            M_5397F0(11, (float)best, sum, 0);
+            AddSite_5397F0(11, (float)best, sum, 0);
         }
         f50 = 0;
         fc0 = 0;
@@ -419,14 +419,14 @@ int S538660::Get_5397A0(char raw, int i, float* x, float* y)
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 MATCH_FUNC(0x5397F0)
-void S538660::M_5397F0(char mode, float a2, float a3, unsigned char a4)
+void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
 {
 #ifndef MATCHED_NATIVE
     if (count_10 > 0) {
         S539870Node* n = (S539870Node*)sub_5F8FF0(1, 0x1c);
         n->field_18 = (S539870Node*)f04;
         n->id_04 = count_10;
-        int t = g_6645c4->field_41c->world_time_10;
+        int t = g_6645c4->world_41C->world_time_10;
         n->f0c = a2;
         n->f10 = a3;
         n->time_08 = t;

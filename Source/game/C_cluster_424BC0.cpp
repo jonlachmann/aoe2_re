@@ -8,8 +8,8 @@
 MATCH_FUNC(0x424BC0)
 S424BC0* S424BC0::Init_424BC0(int v)
 {
-    field_0 = v;
-    field_4 = 0;
+    hwnd_0 = v;
+    lastError_4 = 0;
     return this;
 }
 
@@ -22,7 +22,7 @@ typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
 MATCH_FUNC(0x424BE0)
 void S424BC0::Post_424BE0(int msg, int param)
 {
-    PostMessageA((void*)field_0, 0x400, msg, param);
+    PostMessageA((void*)hwnd_0, 0x400, msg, param);
     ((Log4Fn_424BE0)sub_4378C0)(g_669558,
         "COMM: Send msg to window WM_USER  Msg=%d  Param=%d ", msg, param);
 }
@@ -36,12 +36,12 @@ typedef void (__cdecl *Log2Fn_424C20)(int h, const char* s);
 typedef void (__cdecl *Log4Fn_424C20)(int h, const char* s, long a, const char* b);
 typedef void (__cdecl *Log5Fn_424C20)(int h, const char* s, const char* a, long b, long c);
 WIP_FUNC(0x424C20)
-void S424BC0::M_424C20(long hr, const char* where)
+void S424BC0::ReportError_424C20(long hr, const char* where)
 {
     if (hr == 0)
         return;
     ((Log4Fn_424C20)sub_4378C0)(g_669558, "+++COMM______DP CALL FAILED_(Code %u)_____ %s____", hr, where);
-    field_4 = hr;
+    lastError_4 = hr;
     switch (hr) {
     case (long)0x80004002:
         Post_424BE0(0x17b5, 0);

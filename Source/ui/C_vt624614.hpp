@@ -10,7 +10,7 @@ class C_vt624614 : public C_vt622060 {
 public:
     C_vt624614();                 // 0x4D6120
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* field_7e4;        // +0x7E4 credits list (C_scr_cred)
+    C_vt621F6C* credits_7e4;        // +0x7E4 credits list (C_scr_cred)
     int field_7e8;                // +0x7E8
     int field_7ec;                // +0x7EC
     int field_7f0;                // +0x7F0
@@ -18,11 +18,11 @@ public:
     int field_7f8;                // +0x7F8
     int pal_7fc[256];             // +0x7FC palette snapshot for the fades
     unsigned char rgb_bfc[4];     // +0xBFC fade target colour (passed as a dword)
-    T51E7F0Entry* field_c00[3];   // +0xC00 background pictures ([0] = the screen's own)
+    T51E7F0Entry* pics_c00[3];   // +0xC00 background pictures ([0] = the screen's own)
     int field_c0c[4];             // +0xC0C
     int field_c1c;                // +0xC1C
     int field_c20;                // +0xC20
-    int field_c24;                // +0xC24 music stream (-1 = none)
+    int music_c24;                // +0xC24 music stream (-1 = none)
 
     void M_4B9B90();              // 0x4B9B90 screen draw
     int Idle_4D64B0();            // slot +0x4C idle: fade/picture cycle

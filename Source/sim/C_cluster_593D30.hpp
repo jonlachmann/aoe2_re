@@ -14,6 +14,6 @@ public:
 
 class C_cluster_593D30 {
 public:
-    int M_593D30(S593D30Arg* a1);
-    int M_593D50(int a1);             // returns 1
+    int ApplyCiv_593D30(S593D30Arg* a1);
+    int ApplyCivTree_593D50(int a1);             // returns 1
 };

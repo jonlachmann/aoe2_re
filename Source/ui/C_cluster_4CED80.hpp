@@ -15,7 +15,7 @@ public:
     int Get_4CED80(int index);
     int Get_4CEDC0(int index);
     int Get_4CEDA0(int index);
-    int M_5C21A0();               // 0x5C21A0
+    int AnyActive_5C21A0();               // 0x5C21A0
     int Set_5C1410(int value);
     int Get_5C1A00(int a2);
     char* Ref_4CED60(int index);

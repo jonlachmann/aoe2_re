@@ -10,7 +10,7 @@
 
 // sub_474400 (VA 0x474400) - member getter: dword id of the object at +0xf8,
 // bounded by its signed word count at +8; 0 for id -1 or out of range.
-// S474400: C_vt620C7C::M_474400 (ui/C_vt620C7C.hpp)
+// S474400: C_vt620C7C::GetAct_474400 (ui/C_vt620C7C.hpp)
 
 // sub_47A910 (VA 0x47A910, 0x11 bytes) - member: stores the arg byte at +0x5a
 // only when the +0x5b flag byte is 0.
@@ -63,10 +63,10 @@ void S474250::M_474250()
 }
 
 MATCH_FUNC(0x474400)
-int C_vt620C7C::M_474400(short id)
+int C_vt620C7C::GetAct_474400(short id)
 {
-    if (id != -1 && id < *(short*)((char*)(void*)field_F8 + 8))
-        return (*(int**)((char*)(void*)field_F8 + 4))[id];
+    if (id != -1 && id < *(short*)((char*)(void*)actions_F8 + 8))
+        return (*(int**)((char*)(void*)actions_F8 + 4))[id];
     return 0;
 }
 extern float g_62117c;
@@ -82,7 +82,7 @@ public:
 };
 
 MATCH_FUNC(0x474260)
-void* C_vt620C7C::Vt_474260()
+void* C_vt620C7C::MakeActList_474260()
 {
     return new SNew474260();
 }
@@ -98,10 +98,10 @@ public:
 };
 
 MATCH_FUNC(0x4742C0)
-void* C_vt620C7C::Vt_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* C_vt620C7C::Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
-    if (field_B0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+    if (recyclable_b0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
             r->V_4(this, arg, a2, a3, a4);
             return r;
@@ -113,33 +113,33 @@ void* C_vt620C7C::Vt_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
 // 0x474480 — vtable +0x04 override: copy base state through 477B50, then the
 // +0xF8..+0x114 block of the same master object.
 MATCH_FUNC(0x474480)
-void C_vt620C7C::Vt_474480(C_vt620C7C* src)
+void C_vt620C7C::Update_474480(C_vt620C7C* src)
 {
-    Vt_477B50(src);
-    field_FC = src->field_FC;
-    field_100 = src->field_100;
-    field_104 = src->field_104;
-    field_108 = src->field_108;
-    field_10A = src->field_10A;
-    field_10C = src->field_10C;
-    field_110 = src->field_110;
-    field_114 = src->field_114;
-    field_F8 = src->field_F8;
+    Update_477B50(src);
+    default_task_FC = src->default_task_FC;
+    search_radius_100 = src->search_radius_100;
+    work_rate_104 = src->work_rate_104;
+    drop_site_108 = src->drop_site_108;
+    drop_site2_10A = src->drop_site2_10A;
+    task_swap_group_10C = src->task_swap_group_10C;
+    attack_sound_110 = src->attack_sound_110;
+    move_sound_114 = src->move_sound_114;
+    actions_F8 = src->actions_F8;
 }
 
 // 0x474510 — vtable +0x08 override: id 0xd replaces +0x104, id 0x17 replaces
 // +0x100; other ids go through base 477BD0.
 MATCH_FUNC(0x474510)
-void C_vt620C7C::Vt_474510(float v, char id)
+void C_vt620C7C::Set_474510(float v, char id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
-            Vt_477BD0(v, id);
+            Set_477BD0(v, id);
             return;
         }
-        field_100 = v;
+        search_radius_100 = v;
     } else {
-        field_104 = v;
+        work_rate_104 = v;
     }
 }
 
@@ -147,30 +147,30 @@ void C_vt620C7C::Vt_474510(float v, char id)
 // accumulator floats (+0x100 id 0x17, +0x104 id 0xD); other ids go through the
 // 477C00/477C30 dispatchers (method slots of this same object).
 MATCH_FUNC(0x474550)
-void C_vt620C7C::Vt_474550(float v, int id)
+void C_vt620C7C::Add_474550(float v, int id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
-            Vt_477C00(v, id);
+            Add_477C00(v, id);
             return;
         }
-        field_100 += v;
+        search_radius_100 += v;
     } else {
-        field_104 += v;
+        work_rate_104 += v;
     }
 }
 
 MATCH_FUNC(0x474590)
-void C_vt620C7C::Vt_474590(float v, int id)
+void C_vt620C7C::Mul_474590(float v, int id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
-            Vt_477C30(v, id);
+            Mul_477C30(v, id);
             return;
         }
-        field_100 *= v;
+        search_radius_100 *= v;
     } else {
-        field_104 *= v;
+        work_rate_104 *= v;
     }
 }
 
@@ -178,15 +178,15 @@ void C_vt620C7C::Vt_474590(float v, int id)
 // play item 1 (mode 1, pan 0, volume 0) with civ/player bytes from the arg or
 // -1/-1 when there is no arg.
 MATCH_FUNC(0x4746F0)
-void C_vt620C7C::Vt_4746F0(int a1)
+void C_vt620C7C::PlayAttackSound_4746F0(int a1)
 {
-    if (!field_110)
+    if (!attack_sound_110)
         return;
     if (a1)
-        field_110->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
+        attack_sound_110->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
                                *(unsigned char*)(a1 + 0xa1));
     else
-        field_110->Play_51FF10(1, 0, 0, -1, -1);
+        attack_sound_110->Play_51FF10(1, 0, 0, -1, -1);
 }
 
 // 0x474610 — save: the base block (0x477C90), then +0xFC..+0x10C, the two
@@ -196,33 +196,33 @@ void C_vt620C7C::Save_474610(int fd)
 {
     short id1 = -1;
     short id2 = -1;
-    Vt_477C90(fd);
-    if (field_110)
-        id1 = field_110->field_0c;
-    if (field_114)
-        id2 = field_114->field_0c;
-    sub_4BEBD0(fd, &field_FC, 2);
-    sub_4BEBD0(fd, &field_100, 4);
-    sub_4BEBD0(fd, &field_104, 4);
-    sub_4BEBD0(fd, &field_108, 2);
-    sub_4BEBD0(fd, &field_10A, 2);
-    sub_4BEBD0(fd, &field_10C, 1);
+    Save_477C90(fd);
+    if (attack_sound_110)
+        id1 = attack_sound_110->id_0c;
+    if (move_sound_114)
+        id2 = move_sound_114->id_0c;
+    sub_4BEBD0(fd, &default_task_FC, 2);
+    sub_4BEBD0(fd, &search_radius_100, 4);
+    sub_4BEBD0(fd, &work_rate_104, 4);
+    sub_4BEBD0(fd, &drop_site_108, 2);
+    sub_4BEBD0(fd, &drop_site2_10A, 2);
+    sub_4BEBD0(fd, &task_swap_group_10C, 1);
     sub_4BEBD0(fd, &id1, 2);
     sub_4BEBD0(fd, &id2, 2);
-    sub_4BEBD0(fd, &field_118, 1);
+    sub_4BEBD0(fd, &run_pattern_118, 1);
 }
 
 // 0x474740 — vtable +0x34 override: same gate on the +0x114 sound manager.
 MATCH_FUNC(0x474740)
-void C_vt620C7C::Vt_474740(int a1)
+void C_vt620C7C::PlayMoveSound_474740(int a1)
 {
-    if (!field_114)
+    if (!move_sound_114)
         return;
     if (a1)
-        field_114->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
+        move_sound_114->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
                                *(unsigned char*)(a1 + 0xa1));
     else
-        field_114->Play_51FF10(1, 0, 0, -1, -1);
+        move_sound_114->Play_51FF10(1, 0, 0, -1, -1);
 }
 
 
@@ -248,7 +248,7 @@ C_vt620D6C* C_vt620D6C::D_474820(int flags)
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
 extern void sub_4791D0();
 MATCH_FUNC(0x474AB0)
-void C_vt620D6C::M_474AB0()
+void C_vt620D6C::Dtor_474AB0()
 {
     *(void**)this = (void*)0x620D6C;
     sub_4791D0();
@@ -264,10 +264,10 @@ public:
 };
 
 MATCH_FUNC(0x474AC0)
-void* C_vt620D6C::Vt_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* C_vt620D6C::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
-    if (fb0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type);
+    if (recyclable_b0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type);
         if (r) {
             r->V_4(this, arg, a2, a3, a4);
             return r;
@@ -320,10 +320,10 @@ public:
 };
 
 MATCH_FUNC(0x4759D0)
-void* C_vt620E50::Vt_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* C_vt620E50::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
-    if (field_B0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+    if (recyclable_b0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
             r->V_4(this, arg, a2, a3, a4);
             return r;
@@ -347,7 +347,7 @@ C_vt620F40* C_vt620F40::D_476750(int flags)
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
 MATCH_FUNC(0x4769A0)
-void C_vt620F40::M_4769A0()
+void C_vt620F40::Dtor_4769A0()
 {
     *(void**)this = (void*)0x620F40;
     sub_474AB0();
@@ -359,21 +359,21 @@ public:
     void Other_474C00(int a1);
 };
 MATCH_FUNC(0x476B00)
-void C_vt620F40::M_476B00(int a1)
+void C_vt620F40::Update_476B00(int a1)
 {
     ((T474C00*)this)->Other_474C00(a1);
 }
 
 // 0x476B10 — thiscall forwarder to 0x474CB0.
 MATCH_FUNC(0x476B10)
-void C_vt620F40::M_476B10(int a1)
+void C_vt620F40::Save_476B10(int a1)
 {
     ((T474CB0*)this)->Other_474CB0(a1);
 }
 
 // 0x476B20 — thiscall forwarder to 0x474CE0.
 MATCH_FUNC(0x476B20)
-void C_vt620F40::M_476B20(int a1)
+void C_vt620F40::SaveAll_476B20(int a1)
 {
     ((T474CE0*)this)->Other_474CE0(a1);
 }
@@ -387,7 +387,7 @@ C_vt621028* C_vt621028::D_476B90(int flags)
     return this;
 }
 MATCH_FUNC(0x476F60)
-void C_vt621028::M_476F60()
+void C_vt621028::Dtor_476F60()
 {
     *(void**)this = &g_vt_621028;
     Dtor_475980();
@@ -403,10 +403,10 @@ public:
 };
 
 MATCH_FUNC(0x476F70)
-void* C_vt621028::Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
+void* C_vt621028::Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
 {
-    if (field_B0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->field_8c->M_5EA880(type_04);
+    if (recyclable_b0) {
+        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
             r->V_4(this, arg, a2, a3, a4);
             return r;
@@ -415,13 +415,13 @@ void* C_vt621028::Vt_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
     return new SNew476F70(this, arg, a2, a3, a4, 1);
 }
 MATCH_FUNC(0x4771A0)
-void C_vt621028::M_4771A0(int a1)
+void C_vt621028::Write_4771A0(int a1)
 {
     Write_476350(a1);
     sub_4BEBD0(a1, (char*)this + 0x16d, 1);
 }
 MATCH_FUNC(0x4778B0)
-void C_vt621110::M_4778B0()
+void C_vt621110::Dtor_4778B0()
 {
     *(void**)this = (void*)0x621110;
     sub_474AB0();
@@ -473,7 +473,7 @@ extern float g_61c598;
 // dy/bound_y slots swap. The integral-radius test is one expression; a separate
 // `short r` local lets VC6 keep the radius on x87 across the ftol.
 MATCH_FUNC(0x47A930)
-char C_vt621110::M_47A930(float* px, float* py, S47A930Arg* arg, char flag)
+char C_vt621110::Snap_47A930(float* px, float* py, S47A930Arg* arg, char flag)
 {
     float dx = *px - radius_x_34;
     float dy = *py - radius_y_38;
@@ -531,24 +531,24 @@ int S47GetBulk::Get_47ADA0()
 // `short` locals give the raw `mov ax`/`mov cx` field loads; the ternaries share
 // the -1 register between the two ids.
 MATCH_FUNC(0x477C90)
-void C_vt621110::Vt_477C90(int stream)
+void C_vt621110::Save_477C90(int stream)
 {
-    short c8 = field_C8 ? field_C8->field_72 : -1;
-    short cc = field_CC ? field_CC->field_72 : -1;
+    short c8 = walk_graphic_C8 ? walk_graphic_C8->id_72 : -1;
+    short cc = run_graphic_CC ? run_graphic_CC->id_72 : -1;
     ((T474CE0*)this)->M_474CE0(stream);
     sub_4BEBD0(stream, &c8, 2);
     sub_4BEBD0(stream, &cc, 2);
-    sub_4BEBD0(stream, &field_D0, 4);
-    sub_4BEBD0(stream, &field_D4, 1);
-    sub_4BEBD0(stream, &field_D6, 2);
-    sub_4BEBD0(stream, &field_D8, 1);
-    sub_4BEBD0(stream, &field_DC, 4);
-    sub_4BEBD0(stream, &field_E0, 1);
-    sub_4BEBD0(stream, &field_E4, 4);
-    sub_4BEBD0(stream, &field_E8, 4);
-    sub_4BEBD0(stream, &field_EC, 4);
-    sub_4BEBD0(stream, &field_F0, 4);
-    sub_4BEBD0(stream, &field_F4, 4);
+    sub_4BEBD0(stream, &turn_speed_D0, 4);
+    sub_4BEBD0(stream, &old_size_class_D4, 1);
+    sub_4BEBD0(stream, &trail_unit_D6, 2);
+    sub_4BEBD0(stream, &trail_options_D8, 1);
+    sub_4BEBD0(stream, &trail_spacing_DC, 4);
+    sub_4BEBD0(stream, &old_move_algorithm_E0, 1);
+    sub_4BEBD0(stream, &turn_radius_E4, 4);
+    sub_4BEBD0(stream, &turn_radius_speed_E8, 4);
+    sub_4BEBD0(stream, &max_yaw_moving_EC, 4);
+    sub_4BEBD0(stream, &stationary_yaw_time_F0, 4);
+    sub_4BEBD0(stream, &max_yaw_stationary_F4, 4);
 }
 
 // 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
@@ -556,13 +556,13 @@ void C_vt621110::Vt_477C90(int stream)
 // (0x61C584 = 0.0f, 0x62117C = 2*pi) alias the +0xF0 store and keep the
 // compare below it.
 MATCH_FUNC(0x477AA0)
-void C_vt621110::Vt_477AA0(float v)
+void C_vt621110::SetStationaryYawTime_477AA0(float v)
 {
-    field_F0 = v;
+    stationary_yaw_time_F0 = v;
     if (v == 0.0f)
-        field_F4 = 3.40282347e38f;
+        max_yaw_stationary_F4 = 3.40282347e38f;
     else
-        field_F4 = 6.2831855f / v;
+        max_yaw_stationary_F4 = 6.2831855f / v;
 }
 
 // sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).
@@ -730,7 +730,7 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
             if (tbl[map->rows_8E8C[cy][cx].terrain_05] <= 0.05f)
                 return 2;
             if (check_visible) {
-                if (g_6645c4->field_1D8 == 7 ||
+                if (g_6645c4->gameMode_1D8 == 7 ||
                     player->visible_88->Check_5DDB50(cx, cy))
                     visible = 1;
             }
@@ -775,8 +775,8 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
     if (ty1 >= map->height_0C)
         ty1 = map->height_0C - 1;
     if (id_10 == 0x3b)
-        height_3C = 1.0f;
-    if (check_objects && (ignore_height || height_3C > 0.0f)) {
+        height_3c = 1.0f;
+    if (check_objects && (ignore_height || height_3c > 0.0f)) {
         for (cy = ty0; cy <= ty1; cy++) {
             S47A080Tile* t = &map->rows_8E8C[cy][tx0];
             for (cx = tx0; cx <= tx1; cx++, t++) {
@@ -788,11 +788,11 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                         if (o->state_48 >= 7)
                             continue;
                         C_vt621110* m = o->master_08;
-                        if (m->flag_53 == 1)
+                        if (m->can_be_built_on_53 == 1)
                             continue;
                         float mrx = m->radius_x_34;
                         float mry = m->radius_y_38;
-                        float mh = m->height_3C;
+                        float mh = m->height_3c;
                         if (m->id_10 == 0x3b || (cls_16 == 0xf && m->cls_16 == 0x31) ||
                             (mh == 0.0f && m->type_04 == 0x50 && m->id_10 != 0x32))
                             mh = 1.0f;
@@ -800,7 +800,7 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                             continue;
                         if (mh <= 0.0f)
                             continue;
-                        if (height_3C <= 0.0f)
+                        if (height_3c <= 0.0f)
                             continue;
                         float dx = o->x_38 - x;
                         float dy = o->y_3C - y;
@@ -892,15 +892,15 @@ WIP_FUNC(0x47AC40)
 void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
                                 int outline, unsigned char color)
 {
-    if (!field_18)
+    if (!standing_graphic_18)
         return;
-    ((T47AC40Shape*)(void*)field_18)->Draw_525D20(frame, a6, sx, sy, sx, sy, pal, area, 10);
+    ((T47AC40Shape*)(void*)standing_graphic_18)->Draw_525D20(frame, a6, sx, sy, sx, sy, pal, area, 10);
     if (!outline)
         return;
     short x0, y0, x1, y1, x2, y2, x3, y3;
-    T47AC40Map* map = ((T47AC40World*)g_6645c4->field_41c)->map_34;
-    float w = field_B8;
-    float h = field_BC;
+    T47AC40Map* map = ((T47AC40World*)g_6645c4->world_41C)->map_34;
+    float w = outline_x_b8;
+    float h = outline_y_bc;
     float nh = -h;
     float nw = -w;
     map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
@@ -924,7 +924,7 @@ extern double g_61c948;
 extern float g_61c598;
 
 MATCH_FUNC(0x47ADB0)
-int C_vt621110::Vt_47ADB0(S47ADB0Arg* arg)
+int C_vt621110::Damage_47ADB0(S47ADB0Arg* arg)
 {
     float total = g_61c584;
     int count = arg->field_128;

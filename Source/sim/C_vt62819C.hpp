@@ -12,7 +12,7 @@ public:
     int f40;                      // +0x40 1: counted in the target's +0x194 workers
     C_vt62819C* D_53D8E0(int flags);   // 0x53D8E0 scalar deleting dtor (slot 0)
     C_vt62819C* Init_53D9A0(int a1, int a2, float x, float y, float z);
-    void M_53DA60(int a1);
+    void Save_53DA60(int a1);
     void Slot_53DA90(char a1);                   // slot +0x1C
     void SetState_53DAC0(unsigned char s);       // slot +0x5C
     char Update_53E1C0();                        // slot +0x28

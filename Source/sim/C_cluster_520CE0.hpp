@@ -77,77 +77,77 @@ struct T5210D0Node {
 // {prev,next,rec} chain whose records carry a DS buffer object at +0x4C).
 class C_cluster_520CE0 {
 public:
-    int field_0;                  // +0x00 key / disable gate (nonzero = off)
-    int field_4;                  // +0x04 hwnd (ctor a2)
+    int disabled_0;                  // +0x00 key / disable gate (nonzero = off)
+    int hwnd_4;                  // +0x04 hwnd (ctor a2)
     int field_8;                  // +0x08
     int field_c;                  // +0x0C ctor a1 (config +0x410)
     int field_10[0x18];           // +0x10..+0x70 (0x60 bytes)
-    int field_70;                 // +0x70 IDirectSound* (SetInt_520F50)
+    int dsound_70;                 // +0x70 IDirectSound* (SetInt_520F50)
     int field_74;                 // +0x74
-    int field_78;                 // +0x78 selector stored by 0x521090
-    T5210D0Node* field_7c;        // +0x7C sound list head (search gate)
-    int* field_80;                // +0x80 second node chain head
+    int buf_seconds_78;                 // +0x78 selector stored by 0x521090
+    T5210D0Node* sounds_7c;        // +0x7C sound list head (search gate)
+    int* buffers_80;                // +0x80 second node chain head
     char name_84[0x104];          // +0x84..+0x188 sound directory
     char name_188[0x104];         // +0x188..+0x28C
     char name_28c[0x104];         // +0x28C..+0x390
     char name_390[0x104];         // +0x390..+0x494
     char name_494[0x104];         // +0x494..+0x598 base path ("<+0x494>game\\...")
-    int field_598;                // +0x598 entry count
-    int field_59c;                // +0x59C next id (0x520F60)
+    int entry_count_598;                // +0x598 entry count
+    int next_id_59c;                // +0x59C next id (0x520F60)
     int field_5a0;                // +0x5A0
-    int field_5a4;                // +0x5A4
+    int loaded_count_5a4;                // +0x5A4
     int field_5a8;                // +0x5A8
-    int field_5ac;                // +0x5AC volume passed to buffer +0x3C
+    int volume_5ac;                // +0x5AC volume passed to buffer +0x3C
     int field_5b0;                // +0x5B0 entry cursor / validity counter
     int field_5b4;                // +0x5B4
     int field_5b8;                // +0x5B8
-    void* field_5bc;              // +0x5BC handle for g_pfn_61c2f4/61c2ec
+    void* list_wnd_5bc;              // +0x5BC handle for g_pfn_61c2f4/61c2ec
                                   // sizeof == 0x5C0 (`new` size in 0x41E070)
 
     C_cluster_520CE0(int a1, int a2);         // 0x520CC0 (for `new`; VC6 only)
     C_cluster_520CE0* Init_520CC0(int a1, int a2); // 0x520CC0 same body, named
     void Teardown_520CE0();                   // 0x520CE0 dtor body
-    void M_520D20();                          // 0x520D20 full reset
+    void Reset_520D20();                          // 0x520D20 full reset
     void CopyName_520DD0(char* a1);           // 0x520DD0 -> name_84
     void CopyName_520E10(char* a1);           // 0x520E10 -> name_188
     void CopyName_520E50(char* a1);           // 0x520E50 -> name_28c
     void CopyName_520E90(char* a1);           // 0x520E90 -> name_390
     void CopyName_520ED0(char* a1);           // 0x520ED0 -> name_494
-    void SetInt_520F50(int v);                // 0x520F50 -> field_70
-    int M_520F60();                           // 0x520F60 field_59c++
-    void M_520F10();                          // 0x520F10
-    int M_520F70(int id, int v);              // 0x520F70 seek (1 = done)
-    int M_521090(int a1, int a2, int a3, int a4); // 0x521090
-    int M_5210D0(char* name, int a2, int a3); // 0x5210D0
-    int M_521470(int a1);                     // 0x521470
+    void SetInt_520F50(int v);                // 0x520F50 -> dsound_70
+    int NextId_520F60();                           // 0x520F60 next_id_59c++
+    void StopAll_520F10();                          // 0x520F10
+    int Seek_520F70(int id, int v);              // 0x520F70 seek (1 = done)
+    int LoadEx_521090(int a1, int a2, int a3, int a4); // 0x521090
+    int Load_5210D0(char* name, int a2, int a3); // 0x5210D0
+    int Release_521470(int a1);                     // 0x521470
     void M_5214E0();                          // 0x5214E0
     void Hook_521500();                       // 0x521500
     void Hook_521580();                       // 0x521580
-    int M_5215F0(int a1);                     // 0x5215F0
-    int M_5215F0_alias(int a1);               // 0x5215F0 (second name: keeps 0x5BE0A0's two sound tails apart)
-    int M_521720(int a1);                     // 0x521720
-    int M_521780(int a1, int a2);             // 0x521780
-    int M_5217F0(int a1);                     // 0x5217F0
-    void M_521870();                          // 0x521870 free the +0x7C list
-    void M_521970();                          // 0x521970 per-entry 0x521A10
+    int Play_5215F0(int a1);                     // 0x5215F0
+    int Play_5215F0_alias(int a1);               // 0x5215F0 (second name: keeps 0x5BE0A0's two sound tails apart)
+    int Stop_521720(int a1);                     // 0x521720
+    int SetVolume_521780(int a1, int a2);             // 0x521780
+    int IsPlaying_5217F0(int a1);                     // 0x5217F0
+    void FreeSounds_521870();                          // 0x521870 free the +0x7C list
+    void ReleaseAll_521970();                          // 0x521970 per-entry 0x521A10
     int Stub_5EA410(int id);                  // 0x5EA410 folded `return 0` (ret 4)
     int Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
     int Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
-    int M_521A10(int a1);
-    int M_521AC0(int a1);
-    int M_521BE0(int a1);                     // 0x521BE0 stream poll (rec)
-    int M_520FB0(int max, char* names, int* pos);
-    int M_521DC0(T5210D0Rec* rec);
-    int M_521F30(T5210D0Rec* rec);
-    int M_5220B0(T5210D0Rec* rec);
-    int M_522190(T5210D0Rec* rec, void* p, unsigned long n);
-    int M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half);
-    int M_522370(T5210D0Rec* rec);
-    int M_5223C0(T5210D0Rec* rec, void* buf);
-    int M_5223E0(T5210D0Rec* rec);
-    int M_522640(T5210D0Rec* rec);
-    int M_522920(T5210D0Rec* rec);
-    void M_522C30();
-    void M_522C50();
+    int FreeBuffer_521A10(int a1);
+    int FreeSound_521AC0(int a1);
+    int StreamPoll_521BE0(int a1);                     // 0x521BE0 stream poll (rec)
+    int ListPlaying_520FB0(int max, char* names, int* pos);
+    int Refill0_521DC0(T5210D0Rec* rec);
+    int Refill1_521F30(T5210D0Rec* rec);
+    int Rewind_5220B0(T5210D0Rec* rec);
+    int Silence_522190(T5210D0Rec* rec, void* p, unsigned long n);
+    int DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half);
+    int ReadChunk_522370(T5210D0Rec* rec);
+    int DecodeFrame_5223C0(T5210D0Rec* rec, void* buf);
+    int OpenWav_5223E0(T5210D0Rec* rec);
+    int PrimeMp3_522640(T5210D0Rec* rec);
+    int OpenMp3_522920(T5210D0Rec* rec);
+    void ResetList_522C30();
+    void DestroyWnd_522C50();
     void M_5204C0();
 };

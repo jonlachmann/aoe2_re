@@ -22,16 +22,16 @@ class S62AUnit;   // sim/S62AExpert.hpp
 // 0x58A3C0 lookup, slot 3 = 0x58A5E0 filter), +0x04 record array, +0x08 count.
 class C_vt62AA3C {
 public:
-    virtual S589AF0* Make_00(int kind, short i);   // +0x00 (0x58A350, body Vt_58A350)
-    virtual void v_04();                           // +0x04 (0x58A3C0, called direct)
-    virtual void v_08();
+    virtual S589AF0* Make_00(int kind, short i);   // +0x00 (0x58A350, body MakeTask_58A350)
+    virtual void Find_04();                           // +0x04 (0x58A3C0, called direct)
+    virtual void Check_08();      // +0x08 (0x58A5C0)
     virtual int Accepts_58A5E0(S589AF0* r, S62AUnit* who, S62AUnit* obj);   // +0x0C
     S589AF0** recs_04;            // +0x04
     short count_08;               // +0x08
 
     static bool __stdcall M_58A5C0(char* p);
-    void* Vt_58A350(short mode, int arg);
-    void M_58A150();                                // 0x58A150 base dtor body
+    void* MakeTask_58A350(short mode, int arg);
+    void Dtor_58A150();                                // 0x58A150 base dtor body
     void Load_58A160(int fd, void** a, void** b);   // 0x58A160
     void LoadText_58A200(void* f, void** a, void** b);   // 0x58A200
     void Save_58A2B0(int fd);                       // 0x58A2B0

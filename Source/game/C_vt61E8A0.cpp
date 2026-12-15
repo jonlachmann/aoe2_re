@@ -58,9 +58,9 @@ void C_vt61E8A0::Dtor_43A3F0()
 // 0x43A410 — set the comm object pointer (+0x25C0, C_vt61E8A0::comm_25c0).
 #include "game/T43A410.hpp"
 MATCH_FUNC(0x43A410)
-void T43A410::Other_43A410(int v)
+void T43A410::SetComm_43A410(int v)
 {
-    field_25c0 = v;
+    comm_25c0 = v;
 }
 
 // 0x43A420 — clear +0x28/+0x2C and the 9 per-player bytes at +0xD0. The tail
@@ -101,10 +101,10 @@ extern int g_665638;              // batch flush in progress
 class TCmdComm {                  // the comm object at +0x25C0
 public:
     void Send_426600(unsigned char* cmd, int size, int flag);
-    int M_426420();               // next received command (0 = none)
-    int Get_42D470();             // own player id
+    int CheckSettings_426420();               // next received command (0 = none)
+    int GetMe_42D470();             // own player id
     char pad_00[0x1610];
-    C_cluster_423AC0* settings_1610; // +0x1610 player settings
+    C_cluster_423AC0* cmdLog_1610; // +0x1610 command log recorder
 };
 
 class TCmdPlayer;
@@ -483,7 +483,7 @@ void C_vt61E8A0::Poll_43A720()
     if (comm_25c0 == 0)
         return;
     int cmd;
-    while ((cmd = comm_25c0->M_426420()) != 0)
+    while ((cmd = comm_25c0->CheckSettings_426420()) != 0)
         Handle_0C(cmd);
 }
 
@@ -495,11 +495,11 @@ void C_vt61E8A0::Poll_43A720()
 // chat line only reseeds rand.
 class TComm43A750 {
 public:
-    int M_42D490();
+    int IsHost_42D490();
     void M_4256A0(int a1);
-    void M_431DA0(int a1, int a2, int player);
-    void M_4322F0(char* name, int valid);
-    void M_4329C0(int v);
+    void CloseGameScreens_431DA0(int a1, int a2, int player);
+    void SaveMultiplayerGameHeader_4322F0(char* name, int valid);
+    void SetSaveChecksums_4329C0(int v);
 };
 class TWorld43A750 {
 public:
@@ -523,50 +523,50 @@ public:
 extern "C" int __cdecl sub_5FCA45();                     // rand
 extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 MATCH_FUNC(0x43A750)
-void C_vt61E8A0::Handle_43A750(unsigned char* cmd)
+void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
 {
     switch (cmd[0]) {
     case 27:
-        if (comm_25c0->settings_1610->field_4 > 0 || g_6645c4->M_41F840()->field_a2) {
+        if (comm_25c0->cmdLog_1610->playing_4 > 0 || g_6645c4->CurrentPlayer_41F840()->field_a2) {
             if (!cmd[1])
                 sub_5FCA3B(sub_5FCA45());
             break;
         }
         if (!cmd[1]) {
-            if (((TComm43A750*)comm_25c0)->M_42D490() && !cmd[1])
+            if (((TComm43A750*)comm_25c0)->IsHost_42D490() && !cmd[1])
                 ((TComm43A750*)comm_25c0)->M_4256A0(0);
             char text[0x104];
             strcpy(text, (char*)cmd + 3);
             int ok = ((TWorld43A750*)world_04)->Chat_F0(text, 2, 0);
-            ((TComm43A750*)comm_25c0)->M_4329C0(*(int*)(cmd + 0x108));
+            ((TComm43A750*)comm_25c0)->SetSaveChecksums_4329C0(*(int*)(cmd + 0x108));
             if (ok) {
-                ((TComm43A750*)comm_25c0)->M_4322F0(text, 1);
+                ((TComm43A750*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(text, 1);
                 break;
             }
-            ((TComm43A750*)comm_25c0)->M_4322F0(0, 1);
+            ((TComm43A750*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
             C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
             if (scr)
-                scr->Sound_4DCB10((int)g_6645c4->slot08_41C900(0x2331), 0);
+                scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
         } else
-            ((TComm43A750*)comm_25c0)->M_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
+            ((TComm43A750*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;
     case 0:
-        Exec_43AB50(cmd);
+        DoOrder_43AB50(cmd);
         break;
     case 1:
-        Cmd_43B150(cmd);
+        DoStop_43B150(cmd);
         break;
     case 2:
         Group_43B200((TCmd02*)cmd);
         break;
     case 3:
-        Move_43B4A0((TCmd03*)cmd);
+        DoMove_43B4A0((TCmd03*)cmd);
         break;
     case 4:
         ((TSelf43A750*)this)->Cmd_00(cmd);
         break;
     case 5:
-        Cmd_43BCA0(cmd);
+        DoAddAttribute_43BCA0(cmd);
         break;
     case 7:
         ((TSelf43A750*)this)->Cmd_04(cmd);
@@ -578,34 +578,34 @@ void C_vt61E8A0::Handle_43A750(unsigned char* cmd)
         Cmd_43BF40((TCmdOrder*)cmd);
         break;
     case 11:
-        Cmd_43C050(cmd);
+        DoResign_43C050(cmd);
         break;
     case 12:
         Cmd_43C160(cmd);
         break;
     case 16:
-        Cmd_43C1A0(cmd);
+        DoWaypoint_43C1A0(cmd);
         break;
     case 31:
         Cmd_43C410(cmd);
         break;
     case 18:
-        Cmd_43C6E0(cmd);
+        DoStance_43C6E0(cmd);
         break;
     case 19:
-        Cmd_43C7E0(cmd);
+        DoGuard_43C7E0(cmd);
         break;
     case 20:
-        Cmd_43C8C0(cmd);
+        DoFollow_43C8C0(cmd);
         break;
     case 21:
-        Cmd_43C9B0(cmd);
+        DoPatrol_43C9B0(cmd);
         break;
     case 22:
         Cmd_43CE30((TCmdPoint*)cmd);
         break;
     case 23:
-        Cmd_43CEC0(cmd);
+        DoFormation_43CEC0(cmd);
         break;
     case 24:
         Cmd_43D180(cmd);
@@ -636,7 +636,7 @@ void C_vt61E8A0::Cmd_43D180(unsigned char* cmd)
 {
     world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
     if ((short)cmd[1] == world_04->player_94 && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 
 // 0x43D1C0 — group *(cmd+4) takes the angle *(cmd+8) degrees (0x46E620).
@@ -679,7 +679,7 @@ void C_vt61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
     world_04->players_4c[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
         cmd->a_10, cmd->f_14, cmd->b_18);
     if ((short)cmd->player_01 == world_04->player_94 && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 
 // 0x43D2A0 — player cmd[1] +0x34 = *(cmd+4).
@@ -825,7 +825,7 @@ struct TCmd00 {
     int ids_14[1];                // +0x14
 };
 MATCH_FUNC(0x43D500)
-void C_vt61E8A0::Send00_43D500(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+void C_vt61E8A0::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
 {
     unsigned char count = (unsigned char)n;
     int bytes = Remember_43A580(units, n, &count);
@@ -849,7 +849,7 @@ void C_vt61E8A0::Send00_43D500(TCmdObj** units, short n, TCmdObj* target, int a4
     else
         c->a_04 = -1;
     c->kind_00 = 0;
-    c->own_01 = (unsigned char)comm_25c0->Get_42D470();
+    c->own_01 = (unsigned char)comm_25c0->GetMe_42D470();
     if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
         c->own_01 = 0;
     c->count_08 = count;
@@ -861,7 +861,7 @@ void C_vt61E8A0::Send00_43D500(TCmdObj** units, short n, TCmdObj* target, int a4
 
 // 0x43D620 — send a kind-1 (release) command for the n units.
 MATCH_FUNC(0x43D620)
-void C_vt61E8A0::Send01_43D620(TCmdObj** units, short n)
+void C_vt61E8A0::SendStop_43D620(TCmdObj** units, short n)
 {
     int size = n * 4 + 2;
     if (units == 0 || n < 1)
@@ -913,7 +913,7 @@ void C_vt61E8A0::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4
 // exactly one existing world group releases the group (0x46E290); otherwise
 // each unit leaves its group and is released (slots +0xB0, +0x258).
 MATCH_FUNC(0x43B150)
-void C_vt61E8A0::Cmd_43B150(unsigned char* cmd)
+void C_vt61E8A0::DoStop_43B150(unsigned char* cmd)
 {
     int* ids = (int*)(cmd + 2);
     int n = cmd[1];
@@ -959,7 +959,7 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
     g_6670ac.count = 0;
     g_665660.Build_43ECC0(ids, n, target, cmd->a_0c, cmd->a_10, 0);
     int i;
-    for (i = 0; i < g_665660.field_A8; i++)
+    for (i = 0; i < g_665660.groupCount_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -994,7 +994,7 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    for (int j = 0; j < g_665660.field_04; j++)
+    for (int j = 0; j < g_665660.unitCount_04; j++)
     {
         TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(j));
         if (u == 0)
@@ -1007,7 +1007,7 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
         }
         u->M_52C120();
         u->SetF_148(1);
-        for (int k = 0; k < g_665660.field_04; k++)
+        for (int k = 0; k < g_665660.unitCount_04; k++)
         {
             if (k != j)
                 u->Link_52C080(g_665660.Unit_43EBB0(k));
@@ -1035,12 +1035,12 @@ struct TCmd03 {
     int ids_14[1];                // +0x14
 };
 MATCH_FUNC(0x43B4A0)
-void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
+void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
 {
     int* ids = Ids_43A660(cmd->own_01, &cmd->count_08, (unsigned char*)cmd, 0x14);
     int n = cmd->count_08;
     TCmdObj* target = (TCmdObj*)Get_43A700(cmd->target_04);
-    if (n > 0 && comm_25c0->settings_1610->field_4 > 0) {
+    if (n > 0 && comm_25c0->cmdLog_1610->playing_4 > 0) {
         TCmdObj* first = (TCmdObj*)Get_43A700(ids[0]);
         if (first) {
             float x, y;
@@ -1057,7 +1057,7 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
     g_6670ac.count = 0;
     g_665660.Build_43ECC0(ids, n, target, cmd->x_0c, cmd->y_10, 1);
     int i;
-    for (i = 0; i < g_665660.field_A8; i++)
+    for (i = 0; i < g_665660.groupCount_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -1098,7 +1098,7 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    if (g_665660.field_04 > 1) {
+    if (g_665660.unitCount_04 > 1) {
         float minX = 10000.0f;
         float maxX = 0.0f;
         float minY = 10000.0f;
@@ -1106,7 +1106,7 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
         float cx = 0.0f;
         float cy = 0.0f;
         int cnt = 0;
-        for (i = 0; i < g_665660.field_04; i++)
+        for (i = 0; i < g_665660.unitCount_04; i++)
         {
             TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
             if (u == 0)
@@ -1136,7 +1136,7 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
                 cx /= cnt;
                 cy /= cnt;
             }
-            for (i = 0; i < g_665660.field_04; i++)
+            for (i = 0; i < g_665660.unitCount_04; i++)
             {
                 TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
                 if (u == 0)
@@ -1151,7 +1151,7 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
                     continue;
                 u->M_52C120();
                 u->SetF_148(1);
-                for (int k = 0; k < g_665660.field_04; k++)
+                for (int k = 0; k < g_665660.unitCount_04; k++)
                 {
                     if (k != i)
                         u->Link_52C080(g_665660.Unit_43EBB0(k));
@@ -1177,18 +1177,18 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
                 else
                     u->Move_0A8(0, x, y, 0);
                 if (u->Act_52BDA0()) {
-                    u->Act_52BDA0()->M_412BE0(0x2c6);
-                    u->Act_52BDA0()->M_412BF0(0x262);
+                    u->Act_52BDA0()->SetOrder_412BE0(0x2c6);
+                    u->Act_52BDA0()->SetAction_412BF0(0x262);
                     if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
-                        u->Act_52BDA0()->F_416DA0(target->id_04, target->type_08->id_16, x, y, 0.0f);
+                        u->Act_52BDA0()->SetTarget_416DA0(target->id_04, target->type_08->id_16, x, y, 0.0f);
                     else
-                        u->Act_52BDA0()->F_416DA0(-1, -1, x, y, 0.0f);
+                        u->Act_52BDA0()->SetTarget_416DA0(-1, -1, x, y, 0.0f);
                 }
             }
             return;
         }
     }
-    for (i = 0; i < g_665660.field_04; i++)
+    for (i = 0; i < g_665660.unitCount_04; i++)
     {
         TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
         if (u == 0)
@@ -1203,7 +1203,7 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
             continue;
         u->M_52C120();
         u->SetF_148(1);
-        for (int k = 0; k < g_665660.field_04; k++)
+        for (int k = 0; k < g_665660.unitCount_04; k++)
         {
             if (k != i)
                 u->Link_52C080(g_665660.Unit_43EBB0(k));
@@ -1211,13 +1211,13 @@ void C_vt61E8A0::Move_43B4A0(TCmd03* cmd)
         char r = u->Move_0A8(target, cmd->x_0c, cmd->y_10, 0);
         if (u->Act_52BDA0()) {
             if (!r) {
-                u->Act_52BDA0()->M_412BE0(0x2c6);
-                u->Act_52BDA0()->M_412BF0(0x262);
+                u->Act_52BDA0()->SetOrder_412BE0(0x2c6);
+                u->Act_52BDA0()->SetAction_412BF0(0x262);
             }
             if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
-                u->Act_52BDA0()->F_416DA0(target->id_04, target->type_08->id_16, cmd->x_0c, cmd->y_10, 0.0f);
+                u->Act_52BDA0()->SetTarget_416DA0(target->id_04, target->type_08->id_16, cmd->x_0c, cmd->y_10, 0.0f);
             else
-                u->Act_52BDA0()->F_416DA0(-1, -1, cmd->x_0c, cmd->y_10, 0.0f);
+                u->Act_52BDA0()->SetTarget_416DA0(-1, -1, cmd->x_0c, cmd->y_10, 0.0f);
         }
     }
 }
@@ -1293,7 +1293,7 @@ void C_vt61E8A0::Cmd_43BC60(unsigned char* cmd)
 }
 
 MATCH_FUNC(0x43BCA0)
-void C_vt61E8A0::Cmd_43BCA0(unsigned char* cmd)
+void C_vt61E8A0::DoAddAttribute_43BCA0(unsigned char* cmd)
 {
     if (((S48F970Get*)world_04->players_4c[cmd[1]])->Get_48F970()
         || g_6645c4->Get9AE_421800() || g_6645c4->Get9B4_421850())
@@ -1399,7 +1399,7 @@ class TView43C050 { public: virtual void V00(); virtual void V04(); virtual void
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void Refresh_20(int a); };
 class TPl43C050 { public: virtual void V00(); virtual void V04(); virtual void Slot_08(int a); };
 MATCH_FUNC(0x43C050)
-void C_vt61E8A0::Cmd_43C050(unsigned char* cmd)
+void C_vt61E8A0::DoResign_43C050(unsigned char* cmd)
 {
     g_6645c4->array_1095[cmd[2]] = 1;
     if (g_6645c4->Get9AA_4217C0() && cmd[2] == g_6645c4->M_422440()) {
@@ -1452,14 +1452,14 @@ void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 // pointer local, inline fill/send helpers, named id/obj locals: no change.
 // `int n = cmd[2];` before the count clear fixed the zero register (esi).
 WIP_FUNC(0x43C1A0)
-void C_vt61E8A0::Cmd_43C1A0(unsigned char* cmd)
+void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 {
     int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
     int n = cmd[2];
     g_6670ac.count = 0;
     g_665660.Build_43ECC0(ids, n, 0, -1.0f, -1.0f, 0);
     int i;
-    for (i = 0; i < g_665660.field_A8; i++)
+    for (i = 0; i < g_665660.groupCount_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -1500,7 +1500,7 @@ void C_vt61E8A0::Cmd_43C1A0(unsigned char* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    for (i = 0; i < g_665660.field_04; i++)
+    for (i = 0; i < g_665660.unitCount_04; i++)
     {
         TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
         if (o == 0)
@@ -1540,7 +1540,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
     unsigned char* ys = cmd + 3 + n * 4 + m;
     g_6670ac.count = 0;
     g_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
-    for (int i = 0; i < g_665660.field_A8; i++)
+    for (int i = 0; i < g_665660.groupCount_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -1576,7 +1576,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    for (int u = 0; u < g_665660.field_04; u++)
+    for (int u = 0; u < g_665660.unitCount_04; u++)
     {
         TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
         if (o == 0)
@@ -1606,7 +1606,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
 // with an action object through 0x4174A0 (stances 1/2 skip type ids 0x33 and
 // 0x36). Refreshes the game screen when a selected local unit changed.
 MATCH_FUNC(0x43C6E0)
-void C_vt61E8A0::Cmd_43C6E0(unsigned char* cmd)
+void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
 {
     int n = cmd[1];
     int* ids = (int*)(cmd + 3);
@@ -1625,19 +1625,19 @@ void C_vt61E8A0::Cmd_43C6E0(unsigned char* cmd)
             if ((cmd[2] == 2 || cmd[2] == 1)
                 && (o->type_08->id_16 == 0x36 || o->type_08->id_16 == 0x33))
                 continue;
-            o->Act_52BDA0()->M_4174A0(cmd[2]);
+            o->Act_52BDA0()->SetStance_4174A0(cmd[2]);
             if (o->owner_0c->id_9c == world_04->player_94 && o->b36)
                 changed = 1;
         }
     }
     if (changed && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
 // the object *(cmd+4), dropping their world groups first.
 MATCH_FUNC(0x43C7E0)
-void C_vt61E8A0::Cmd_43C7E0(unsigned char* cmd)
+void C_vt61E8A0::DoGuard_43C7E0(unsigned char* cmd)
 {
     TCmdObj* t = world_04->Get_5EA420(*(int*)(cmd + 4));
     int n = cmd[1];
@@ -1660,7 +1660,7 @@ void C_vt61E8A0::Cmd_43C7E0(unsigned char* cmd)
 // 0x43C8C0 — as 0x43C7E0 with order 0x2C8 and half the unit type's +0x2C
 // as the range.
 MATCH_FUNC(0x43C8C0)
-void C_vt61E8A0::Cmd_43C8C0(unsigned char* cmd)
+void C_vt61E8A0::DoFollow_43C8C0(unsigned char* cmd)
 {
     TCmdObj* t = world_04->Get_5EA420(*(int*)(cmd + 4));
     int n = cmd[1];
@@ -1716,7 +1716,7 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // ids in esi, object in edi). Rest matches modulo that. Tried: ids before n,
 // pointer walk vs index, function-scope object; permute.py: 34 lines left.
 WIP_FUNC(0x43CEC0)
-void C_vt61E8A0::Cmd_43CEC0(unsigned char* cmd)
+void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 {
     int n = cmd[1];
     int* ids = (int*)(cmd + 8);
@@ -1728,7 +1728,7 @@ void C_vt61E8A0::Cmd_43CEC0(unsigned char* cmd)
         TCmdObj* o = (TCmdObj*)Get_43A700(*ids);
         if (o && o->Act_52BDA0())
         {
-            int ord = o->Act_52BDA0()->Get_412BD0();
+            int ord = o->Act_52BDA0()->Order_412BD0();
             if (ord == 0x2bd || ord == 0x2c8)
             {
                 o->M_52C120();
@@ -1739,7 +1739,7 @@ void C_vt61E8A0::Cmd_43CEC0(unsigned char* cmd)
     }
     g_6670ac.count = 0;
     g_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
-    for (i = 0; i < g_665660.field_A8; i++)
+    for (i = 0; i < g_665660.groupCount_A8; i++)
     {
         int* gids = g_665660.Ids_43EC20(i);
         int gcnt = g_665660.Count_43EC00(i);
@@ -1760,7 +1760,7 @@ void C_vt61E8A0::Cmd_43CEC0(unsigned char* cmd)
                 TCmdObj* o = world_04->Get_5EA420(gids[i]);   // sic: outer index
                 if (o && o->Act_52BDA0())
                 {
-                    int ord = o->Act_52BDA0()->Get_412BD0();
+                    int ord = o->Act_52BDA0()->Order_412BD0();
                     if (ord == 0x2bd || ord == 0x2c8)
                     {
                         o->M_52C120();
@@ -1788,7 +1788,7 @@ void C_vt61E8A0::Cmd_43CEC0(unsigned char* cmd)
     }
     g_669554++;
     if ((short)cmd[2] == world_04->player_94 && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->M_4DF6B0();
+        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 #endif
 
@@ -1881,7 +1881,7 @@ void C_vt61E8A0::Flush_43DAD0()
 
 // 0x43D830 — send a kind-3 command (as 0x43D500, flag from the first unit).
 MATCH_FUNC(0x43D830)
-void C_vt61E8A0::Send03_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+void C_vt61E8A0::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
 {
     if (units == 0 || n < 1)
         return;
@@ -1905,7 +1905,7 @@ void C_vt61E8A0::Send03_43D830(TCmdObj** units, short n, TCmdObj* target, int a4
     else
         c->a_04 = -1;
     c->kind_00 = 3;
-    c->own_01 = (unsigned char)comm_25c0->Get_42D470();
+    c->own_01 = (unsigned char)comm_25c0->GetMe_42D470();
     if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
         c->own_01 = 0;
     c->count_08 = count;
@@ -1942,7 +1942,7 @@ void C_vt61E8A0::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
 
 // 0x43D9A0 — send a kind-5 command.
 MATCH_FUNC(0x43D9A0)
-void C_vt61E8A0::Send05_43D9A0(int a1, unsigned char a2, int a3)
+void C_vt61E8A0::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
     c[0] = 5;
@@ -1967,7 +1967,7 @@ void C_vt61E8A0::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a
 
 // 0x43DC40 — send a kind-0xB command.
 MATCH_FUNC(0x43DC40)
-void C_vt61E8A0::Send0B_43DC40(int a1, unsigned char a2, unsigned char a3)
+void C_vt61E8A0::SendResign_43DC40(int a1, unsigned char a2, unsigned char a3)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 4);
     c[0] = 0xb;
@@ -2015,7 +2015,7 @@ struct TCmd10 {
     int ids_05[1];
 };
 MATCH_FUNC(0x43DCF0)
-void C_vt61E8A0::Send10_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4)
+void C_vt61E8A0::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4)
 {
     unsigned char count = (unsigned char)n;
     int bytes = Remember_43A580(units, n, &count);
@@ -2035,7 +2035,7 @@ void C_vt61E8A0::Send10_43DCF0(TCmdObj** units, short n, unsigned char a3, unsig
         }
     }
     c[0] = 0x10;
-    c[1] = (unsigned char)comm_25c0->Get_42D470();
+    c[1] = (unsigned char)comm_25c0->GetMe_42D470();
     if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
         c[1] = 0;
     c[2] = count;
@@ -2074,7 +2074,7 @@ void C_vt61E8A0::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
 
 // 0x43DEC0 — send a kind-0x12 command for the n units.
 MATCH_FUNC(0x43DEC0)
-void C_vt61E8A0::Send12_43DEC0(TCmdObj** units, short n, unsigned char a3)
+void C_vt61E8A0::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
 {
     if (units == 0 || n < 1)
         return;
@@ -2093,7 +2093,7 @@ void C_vt61E8A0::Send12_43DEC0(TCmdObj** units, short n, unsigned char a3)
 
 // 0x43DF60 — send a kind-0x13 command for the n units on target.
 MATCH_FUNC(0x43DF60)
-void C_vt61E8A0::Send13_43DF60(TCmdObj** units, short n, TCmdObj* target)
+void C_vt61E8A0::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
 {
     if (units == 0 || n < 1 || target == 0)
         return;
@@ -2112,7 +2112,7 @@ void C_vt61E8A0::Send13_43DF60(TCmdObj** units, short n, TCmdObj* target)
 
 // 0x43E010 — send a kind-0x14 command for the n units on target.
 MATCH_FUNC(0x43E010)
-void C_vt61E8A0::Send14_43E010(TCmdObj** units, short n, TCmdObj* target)
+void C_vt61E8A0::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
 {
     if (units == 0 || n < 1 || target == 0)
         return;
@@ -2131,7 +2131,7 @@ void C_vt61E8A0::Send14_43E010(TCmdObj** units, short n, TCmdObj* target)
 
 // 0x43E0C0 — send a kind-0x15 command for the n units with k (a, b) pairs.
 MATCH_FUNC(0x43E0C0)
-void C_vt61E8A0::Send15_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b)
+void C_vt61E8A0::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b)
 {
     if (units == 0 || n < 1 || k == 0)
         return;
@@ -2175,7 +2175,7 @@ void C_vt61E8A0::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
 
 // 0x43E240 — send a kind-0x17 command for the n units.
 MATCH_FUNC(0x43E240)
-void C_vt61E8A0::Send17_43E240(TCmdObj** units, short n, unsigned char a3, int a4)
+void C_vt61E8A0::SendFormation_43E240(TCmdObj** units, short n, unsigned char a3, int a4)
 {
     if (units == 0 || n < 1)
         return;
@@ -2296,8 +2296,8 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 WIP_FUNC(0x43E480)
 void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
 {
-    C_cluster_423AC0* ps = comm_25c0->settings_1610;
-    if (ps->field_4 <= 0 || ps->field_528 == 0)
+    C_cluster_423AC0* ps = comm_25c0->cmdLog_1610;
+    if (ps->playing_4 <= 0 || ps->field_528 == 0)
         return;
     int changed;
     if (id == -1 && id2 == -1)
@@ -2320,7 +2320,7 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
     else
     {
         if (id != target_14 && timeGetTime() - time_20 < 400
-            && comm_25c0->settings_1610->field_534 != world_04->player_94)
+            && comm_25c0->cmdLog_1610->field_534 != world_04->player_94)
             return;
         time_20 = timeGetTime();
         if (id != -1)
@@ -2354,7 +2354,7 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
         if (snd)
             snd->Ping_5D3AA0(id2, 0x5dc, 2, 2);
     }
-    if (comm_25c0->settings_1610->field_534 == world_04->player_94)
+    if (comm_25c0->cmdLog_1610->field_534 == world_04->player_94)
         return;
     if (x < 0.0f || y < 0.0f)
     {

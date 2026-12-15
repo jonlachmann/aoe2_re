@@ -14,13 +14,13 @@ public:
     C_vt628280* Init_53E820(int a1, int a2);
     C_vt628280* D_53E850(int flags);   // 0x53E850 scalar deleting dtor
     void Init_53E8D0();
-    void M_53E8E0(char ok);                      // slot +0x1C
+    void Activate_53E8E0(char ok);                      // slot +0x1C
     void SetState_53E9B0(unsigned char s);       // slot +0x5C
     int M_53F020();
     int M_53F040();
     int Get_53F060();
-    int M_53F070();                              // slot +0x2C
-    int M_53F0B0(U628280* o, float x, float y, float z);   // slot +0x30
-    int M_53F150(U628280* o, float x, float y, float z);   // slot +0x34
+    int Stop_53F070();                              // slot +0x2C
+    int MoveTo_53F0B0(U628280* o, float x, float y, float z);   // slot +0x30
+    int Work_53F150(U628280* o, float x, float y, float z);   // slot +0x34
     void M_53F200();
 };

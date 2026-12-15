@@ -14,5 +14,5 @@ struct S472420 {
 
 class C_cluster_46E2D0 {
 public:
-    static S472420* __stdcall M_472420(S472420* p);
+    static S472420* __stdcall Resolve_472420(S472420* p);
 };

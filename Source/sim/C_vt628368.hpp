@@ -46,15 +46,15 @@ class C_vt628368 {
 public:
     T628368_PAD4(v0)
     virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void Slot_1C(int a);  // +0x1C
+    virtual void Activate_1C(int a);  // +0x1C
     T628368_PAD4(v2)
     virtual void v30();
-    virtual void Attack_34(T628368Obj* o, float x, float y, float z);   // +0x34
+    virtual void Work_34(T628368Obj* o, float x, float y, float z);   // +0x34
     virtual void v38(); virtual void v3c();
     T628368_PAD4(v4) virtual void v50();
-    virtual void M_54(T628368Obj* t);     // +0x54 set target
+    virtual void SetTarget_54(T628368Obj* t);     // +0x54 set target
     virtual void v58();
-    virtual void Vat_5C(int v);   // +0x5C set state
+    virtual void SetState_5C(int v);   // +0x5C set state
 
     short type_04;                // +4
     char pad_6[0x2];

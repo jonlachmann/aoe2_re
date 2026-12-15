@@ -13,5 +13,5 @@ public:
     char pad_0[0x8];
     int field_08;                 // +8
     void M_53D4A0(int a1);
-    void M_53D4C0(T53Obj* a1, T53Plr* a2, int a3);
+    void NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3);
 };

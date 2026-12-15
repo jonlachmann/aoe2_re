@@ -26,9 +26,9 @@ struct M6213Tile {              // 0x1C bytes
 };
 
 struct M6213Terrain {           // 0x1A0 bytes, array at map+0xB4
-    int height;                 // +0x00 (map+0xB4)
+    int blend_priority;                 // +0x00 (map+0xB4)
     char pad_04[0x94];
-    short alias;                // +0x98 (map+0x14C), -1 = none
+    short replacement;                // +0x98 (map+0x14C), -1 = none
     char pad_9a[0x1a0 - 0x9a];
 };
 
@@ -131,9 +131,9 @@ struct M6213ShapeHdr {
     char pad_01;
     char name1_02[13];          // +0x02 (text table name, 0x480430)
     char name[13];              // +0x0F
-    int id_1c;                  // +0x1C resource id
+    int slp_1c;                  // +0x1C resource id
     T51E7F0Entry* shape_20;     // +0x20
-    int idx_24;                 // +0x24 sound, remapped through the caller's table
+    int sound_24;                 // +0x24 sound, remapped through the caller's table
 };
 // Shape frame run: count a x b, ofs = running frame offset (0x480430).
 struct M6213Frames {
@@ -143,23 +143,23 @@ struct M6213Frames {
 };
 struct M6213TerrRec {
     M6213ShapeHdr h;
-    int height_28;              // +0x28 (M6213Terrain::height)
-    int f2c;                    // +0x2C
-    unsigned char c30, c31, c32, c33, c34, c35, c36, c37; // +0x30..+0x37
-    short f38;                  // +0x38
-    short f3a;                  // +0x3A f40 / f3c (0 when f3c == 0)
-    float f3c;                  // +0x3C
-    float f40;                  // +0x40
-    short f44;                  // +0x44
-    short f46;                  // +0x46
-    int f48;                    // +0x48
-    char f4c;                   // +0x4C
-    char f4d;                   // +0x4D
-    M6213Frames fr_4e[19];      // +0x4E
-    short alias_c0;             // +0xC0 (M6213Terrain::alias)
-    short fc2;                  // +0xC2
-    short fc4;                  // +0xC4
-    short fc6[32];              // +0xC6
+    int blend_priority_28;              // +0x28 (M6213Terrain::blend_priority)
+    int blend_type_2c;                    // +0x2C
+    unsigned char color_hi_30, color_med_31, color_low_32, cliff_lt_33, cliff_rt_34, passable_35, impassable_36, animated_37; // +0x30..+0x37
+    short anim_frames_38;                  // +0x38
+    short pause_frames_3a;                  // +0x3A pause_time_40 / interval_3c (0 when interval_3c == 0)
+    float interval_3c;                  // +0x3C
+    float pause_time_40;                  // +0x40
+    short frame_44;                  // +0x44
+    short draw_frame_46;                  // +0x46
+    int anim_last_48;                    // +0x48
+    char frame_changed_4c;                   // +0x4C
+    char drawn_4d;                   // +0x4D
+    M6213Frames elev_graphics_4e[19];      // +0x4E
+    short replacement_c0;             // +0xC0 (M6213Terrain::replacement; terrain to draw)
+    short dim_rows_c2;                  // +0xC2
+    short dim_cols_c4;                  // +0xC4
+    short borders_c6[32];              // +0xC6
     short objId_106[30];        // +0x106 terrain objects (0x480AD0)
     short objDens_142[30];      // +0x142 density
     char objPlace_17e[30];      // +0x17E placement flag
@@ -168,21 +168,21 @@ struct M6213TerrRec {
 };
 struct M6213BordRec {
     M6213ShapeHdr h;
-    unsigned char c28, c29, c2a, c2b; // +0x28..+0x2B
-    short f2c;                  // +0x2C
-    short f2e;                  // +0x2E f34 / f30 (0 when f30 == 0)
-    float f30;                  // +0x30
-    float f34;                  // +0x34
-    short f38;                  // +0x38
-    short f3a;                  // +0x3A
-    int f3c;                    // +0x3C
-    char f40;                   // +0x40
-    char f41;                   // +0x41
-    M6213Frames fr_42[19][12];  // +0x42
-    char f59a;                  // +0x59A
+    unsigned char color_hi_28, color_med_29, color_low_2a, animated_2b; // +0x28..+0x2B
+    short anim_frames_2c;                  // +0x2C
+    short pause_frames_2e;                  // +0x2E pause_time_34 / interval_30 (0 when interval_30 == 0)
+    float interval_30;                  // +0x30
+    float pause_time_34;                  // +0x34
+    short frame_38;                  // +0x38
+    short draw_frame_3a;                  // +0x3A
+    int anim_last_3c;                    // +0x3C
+    char frame_changed_40;                   // +0x40
+    char drawn_41;                   // +0x41
+    M6213Frames frames_42[19][12];  // +0x42
+    char draw_tile_59a;                  // +0x59A
     char pad_59b;
-    short f59c;                 // +0x59C
-    short f59e;                 // +0x59E
+    short underlay_59c;                 // +0x59C
+    short style_59e;                 // +0x59E
 };
 
 // Copied map block at map+0x8EF8 (paste 0x47F030, rotate 0x47F7A0, flip 0x47F9F0).
@@ -203,6 +203,7 @@ struct M6213Copy {
     unsigned char* elev;        // +0x14 w*h
 };
 
+// engine: RGE_Map (terrain/border records follow the DAT terrain/border layout)
 class C_vt6213C0 {
 public:
     int vt_00;

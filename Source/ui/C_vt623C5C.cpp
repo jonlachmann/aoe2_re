@@ -89,14 +89,14 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
             g_6645c4->slot_004(0, 0);
             return code;
         }
-        if (who == (C_vt621F6C*)obj_108 && code == 1) {
+        if (who == (C_vt621F6C*)object_list_btn_108 && code == 1) {
             dialog_120 = new C_vt6234C8("Object List Dialog");
             if (dialog_120) {
-                if (!dialog_120->M_4BD9B0(field_f8, (int)((S4AGetBulk*)field_f8)->Get_4A3D20(),
+                if (!dialog_120->Setup_4BD9B0(field_f8, (int)((S4AGetBulk*)field_f8)->Get_4A3D20(),
                                           ((S4AGetBulk*)field_f8)->Get_4A3D30(), 1,
                                           (int)GetString_4A2180(0x232a))) {
                     if (dialog_120)
-                        dialog_120->slot_00(1);
+                        dialog_120->Delete_00(1);
                     dialog_120 = 0;
                     return 1;
                 }
@@ -120,30 +120,30 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
             return code;
         }
         if (who == (C_vt621F6C*)obj_11c && code == 1) {
-            if (g_6645c4->field_1D8 == 4) {
-                g_6645c4->slot03_41BC00(6);
-                g_6645c4->field_41c->resync_28 = (char)code;
+            if (g_6645c4->gameMode_1D8 == 4) {
+                g_6645c4->SetGameMode_00C(6);
+                g_6645c4->world_41C->resync_28 = (char)code;
                 return code;
             }
-            g_6645c4->slot03_41BC00(4);
+            g_6645c4->SetGameMode_00C(4);
             return 1;
         }
         if (who == (C_vt621F6C*)dialog_120) {
             if (strcmp((char*)((S4A2060*)dialog_120)->Get_4A2060(), "Object List Dialog") == 0) {
                 if (code == 1) {
-                    int sel = dialog_120->slot_89();
+                    int sel = dialog_120->SelectedId_164();
                     C_vt62C1E0* g = g_6645c4;
                     g->field_424 = sel;
                     g->field_428 = 0;
                     g->field_426 = 0;
                     g_6645c4->Destroy_4A2120(&dialog_120);
                     g_6645c4->slot_004(code, 0);
-                    ((T4AD800Player*)g_6645c4->M_41F840())->ClearSel_4AD800();
+                    ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
                     return code;
                 }
             } else if (strcmp((char*)((S4A2060*)dialog_120)->Get_4A2060(), "Terrain List Dialog") == 0) {
                 if (code == 1) {
-                    g_6645c4->field_42A = dialog_120->slot_89();
+                    g_6645c4->editorTerrain_42A = dialog_120->SelectedId_164();
                     g_6645c4->Destroy_4A2120(&dialog_120);
                     g_6645c4->slot_004(2, 0);
                     return code;
@@ -153,7 +153,7 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
             }
             if (code == 2) {
                 g_6645c4->Destroy_4A2120(&dialog_120);
-                M_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
+                SelectTool_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
             }
             return 1;
         }
@@ -175,19 +175,19 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
     int x0, y0, x1, y1;
     if (g_6645c4->Hook_41F660(0))
         return 0;
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7)
         return 0;
     switch (key) {
     case 0x2e:
         if (g_6645c4->field_1DC == 0x12) {
-            C_vt61CE24* u = (C_vt61CE24*)g_6645c4->M_41F840()->field_1a4;
+            C_vt61CE24* u = (C_vt61CE24*)g_6645c4->CurrentPlayer_41F840()->field_1a4;
             if (u) {
                 unsigned char level;
-                if (u->field_18)
-                    level = ((C_vt61DDB0*)u->field_18)->Min_41ABD0();
-                else if (u->field_10)
-                    level = ((C_cluster_525610*)u->field_10)->MinType_526430();
+                if (u->sprite_list_18)
+                    level = ((C_vt61DDB0*)u->sprite_list_18)->Min_41ABD0();
+                else if (u->sprite_10)
+                    level = ((C_cluster_525610*)u->sprite_10)->MinType_526430();
                 else
                     level = 20;
                 u->M_408030();
@@ -200,22 +200,22 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
     case 0x21:
         if (g_6645c4->field_1DC == 3) {
             view_fc->GetRect_5D4190(&y1, &x1, &y0, &x0, 1);
-            g_6645c4->field_41c->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, 1, 1);
-            g_6645c4->field_41c->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
+            g_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, 1, 1);
+            g_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
             view_fc->SetRedraw_20(2);
             if (panel_100)
-                panel_100->slot_08(2);
+                panel_100->SetRedraw_20(2);
             return 1;
         }
         break;
     case 0x22:
         if (g_6645c4->field_1DC == 3) {
             view_fc->GetRect_5D4190(&y1, &x1, &y0, &x0, 1);
-            g_6645c4->field_41c->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, -1, 1);
-            g_6645c4->field_41c->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
+            g_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, -1, 1);
+            g_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
             view_fc->SetRedraw_20(2);
             if (panel_100)
-                panel_100->slot_08(2);
+                panel_100->SetRedraw_20(2);
             return 1;
         }
         break;
@@ -224,15 +224,15 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
 }
 
 MATCH_FUNC(0x4CD0F0)
-void C_vt623C5C::M_4CD0F0(int a1, int a2)
+void C_vt623C5C::SelectTool_4CD0F0(int a1, int a2)
 {
     switch (a1)
     {
     case 1:
-        ((T4AD800Player*)g_6645c4->M_41F840())->ClearSel_4AD800();
+        ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
         break;
     case 18:
-        ((T4AD800Player*)g_6645c4->M_41F840())->ClearSel_4AD800();
+        ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
         break;
     case 2:
         view_fc->M_5D40F0(-1, -1, -1, -1);
@@ -246,7 +246,7 @@ void C_vt623C5C::M_4CD0F0(int a1, int a2)
     switch (a2)
     {
     case 1:
-        obj_108->M_4AF870();
+        object_list_btn_108->M_4AF870();
         return;
     case 18:
         obj_110->M_4AF870();
@@ -267,7 +267,7 @@ void C_vt623C5C::M_4CD0F0(int a1, int a2)
         obj_104->M_4AF870();
         return;
     }
-    ((T4AD800Player*)g_6645c4->M_41F840())->ClearSel_4AD800();
+    ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
 }
 
 // 0x4CD220 — slot +0x30 draw: when it has a draw area and is visible and
@@ -275,9 +275,9 @@ void C_vt623C5C::M_4CD0F0(int a1, int a2)
 MATCH_FUNC(0x4CD220)
 void C_vt623C5C::Draw_4CD220()
 {
-    if (field_20 && field_70 && field_6c) {
+    if (render_area_20 && visible_70 && active_6c) {
         slot_10(0);
-        field_20->Fill_460180(field_24, 0);
+        render_area_20->Fill_460180(clip_rect_24, 0);
         slot_11();
     }
 }

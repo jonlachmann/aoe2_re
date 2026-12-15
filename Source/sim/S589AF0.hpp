@@ -8,40 +8,41 @@
 
 #include "Function.hpp"
 
+// engine: RGE_Task (DAT unit task record)
 class S589AF0 {
 public:
     short kind_00;                // +0x00 record kind (1)
-    short field_02;               // +0x02 index in the table
-    char field_04;                // +0x04
+    short taskId_02;               // +0x02 index in the table
+    char isDefault_04;                // +0x04
     char pad_05;
     short id_06;                  // +0x06 action id (0x58A3C0 filter; 3 / 0x6A never apply)
     short class_08;               // +0x08 target object class
     short type_0a;                // +0x0A target object type
     unsigned char weak_0c;        // +0x0C weak-unit record (> 0: tried first)
-    char field_0d;                // +0x0D
+    char combatLevel_0d;                // +0x0D
     short terrain_0e;             // +0x0E target terrain (-1 none)
     unsigned char kind_10;        // +0x10 target relation (0x58A5E0 switch 1..6)
     unsigned char live_11;        // +0x11 1 = needs a live +0x4C target
-    char field_12;                // +0x12
+    char pickForBuild_12;                // +0x12
     char pad_13;
-    short field_14;               // +0x14
-    short field_16;               // +0x16
-    short field_18;               // +0x18
-    short field_1a;               // +0x1A
-    int field_1c;                 // +0x1C
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
-    char field_28;                // +0x28
+    short resIn_14;               // +0x14
+    short resMult_16;               // +0x16
+    short resOut_18;               // +0x18
+    short resUnused_1a;               // +0x1A
+    float workValue1_1c;                 // +0x1C
+    float workValue2_20;                 // +0x20
+    float workRange_24;                 // +0x24
+    char autoSearch_28;                // +0x28
     char pad_29[3];
-    int field_2c;                 // +0x2C
-    short field_30;               // +0x30
-    short field_32;               // +0x32
-    void* ref_34;                 // +0x34 (saved as +0x72 ids)
-    void* ref_38;                 // +0x38
-    void* ref_3c;                 // +0x3C
-    void* ref_40;                 // +0x40
-    void* ref_44;                 // +0x44 (saved as +0x0C ids)
-    void* ref_48;                 // +0x48
+    float searchWait_2c;                 // +0x2C
+    short gatherType_30;               // +0x30
+    short workFlag2_32;               // +0x32
+    void* moveGfx_34;                 // +0x34 (saved as +0x72 ids)
+    void* procGfx_38;                 // +0x38
+    void* workGfx_3c;                 // +0x3C
+    void* carryGfx_40;                 // +0x40
+    void* gatherSnd_44;                 // +0x44 (saved as +0x0C ids)
+    void* depositSnd_48;                 // +0x48
     // sizeof == 0x4C (0x58A350 news it)
 
     ~S589AF0();                                                   // 0x4378C0 (empty)

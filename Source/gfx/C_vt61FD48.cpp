@@ -113,7 +113,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     field_8c4 = 0;
     field_89c = g_66bda4 & 0xff;
     shape_8cc = 0;
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     shape_8c8 = new T51E7F0Entry("dlg_plbn.shp", 0xc63a);
     if (!shape_8c8)
         return;
@@ -129,13 +129,13 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     }
     int y;
     if (count <= 5) {
-        if (!Setup_4B0FA0(parent->M_460650(), parent, 0x253, 0x224, "dlg_cha1", 0xc361, 1))
+        if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x253, 0x224, "dlg_cha1", 0xc361, 1))
             return;
         y = 0x14;
     } else {
-        if (!Setup_4B0FA0(parent->M_460650(), parent, 0x253, 0x275, "dlg_cha2", 0xc363, 1))
+        if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x253, 0x275, "dlg_cha2", 0xc363, 1))
             return;
-        M_4A0890(parent->M_5C07A0() / 2 - 0x122, parent->M_5C05A0() / 2 - 0x12c, 0x253, 0x275);
+        M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x122, parent->GetHeight_5C05A0() / 2 - 0x12c, 0x253, 0x275);
         y = 10;
     }
     if (!Label_4A4570(this, &title_800, 0x2668, 0x1c, y, width_14 - 0x6e, 0x28, 1, 1, 1, 0))
@@ -153,7 +153,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     if (!Add_4A3D40(this, &to_884[3], 0x26de, 0, 0x1a5, y, 0x78, 0x1e, 10, 0, 0))
         return;
     for (i = 0; i < 4; i++)
-        to_884[i]->M_4AF400(to_884, 4);
+        to_884[i]->SetRadioGroup_4AF400(to_884, 4);
     to_884[3]->SetState_F4(1);
     to_884[0]->SetHelp_4A21B0(0x7851, -1);
     to_884[1]->SetHelp_4A21B0(0x7852, -1);
@@ -170,14 +170,14 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
         int color;
         if (((C_vt622368*)w->players_4c[p])->b_a2 == 2)
             goto eight;
-        if (!g_6645c4->Get9AA_4217C0() || g_664520->M_42D580(i) == 2
-            || g_664520->M_42D580(i) == 4)
+        if (!g_6645c4->Get9AA_4217C0() || g_664520->PlayerState_42D580(i) == 2
+            || g_664520->PlayerState_42D580(i) == 4)
             color = 0xb;
         else
         eight:
             color = 8;
-        if (g_664520->M_42D580(i) == 2) {
-            if (!Text_4A4830(this, &col_804[row], (char*)g_664520->M_42DB70(i), 0x4e, y, 0xbe,
+        if (g_664520->PlayerState_42D580(i) == 2) {
+            if (!Text_4A4830(this, &col_804[row], (char*)g_664520->PlayerName_42DB70(i), 0x4e, y, 0xbe,
                              0x1e, color, 0, 1, 0))
                 return;
         } else {
@@ -185,24 +185,24 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
                              y, 0xbe, 0x1e, color, 0, 1, 0))
                 return;
         }
-        g_6645c4->slot_010(0x69, ((C_vt622368*)w->players_4c[p])->b155, 0, (int)civ, 100);
+        g_6645c4->GetMessageText_028(0x69, ((C_vt622368*)w->players_4c[p])->b155, 0, (int)civ, 100);
         if (!Text_4A4830(this, &col_824[row], civ, 0x120, y, 0x78, 0x1e, 0xb, 0, 1, 0))
             return;
-        if (i != g_664520->M_42D470()
-            && (g_664520->M_42D580(i) == 2 || g_664520->M_42D580(i) == 4)) {
+        if (i != g_664520->GetMe_42D470()
+            && (g_664520->PlayerState_42D580(i) == 2 || g_664520->PlayerState_42D580(i) == 4)) {
             if (!Check_4A4010(this, &checkA_844[row], 0x26, y, 0x1e, 0x1e, 0, 0))
                 return;
             checkA_844[row]->SetHelp_4A21B0(0x7855, -1);
             if (!Check_4A4010(this, &checkB_864[row], 0x1fc, y, 0x1e, 0x1e, 0, 0))
                 return;
-            checkB_864[row]->M_4AF4D0(0, shape_8cc, 0);
-            checkB_864[row]->M_4AF4D0(1, shape_8cc, 2);
+            checkB_864[row]->SetShape_4AF4D0(0, shape_8cc, 0);
+            checkB_864[row]->SetShape_4AF4D0(1, shape_8cc, 2);
             checkB_864[row]->M_5AED50(2);
             if (g_664524->M_422DB0(i))
                 checkB_864[row]->SetState_F4(1);
             else
                 checkB_864[row]->SetState_F4(0);
-            if (g_664524->M_422D70(i))
+            if (g_664524->GetChatTo_422D70(i))
                 checkA_844[row]->SetState_F4(1);
             else
                 checkA_844[row]->SetState_F4(0);
@@ -227,9 +227,9 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     if (!Scroll_4A55F0(&field_894, chat_8ac, 0x14))
         return;
     y += field_8f8 + 4;
-    chat_8ac->slot_67(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
+    chat_8ac->SetBevel_10C(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
                       colors_328[4], colors_328[5]);
-    chat_8ac->M_4BD5E0();
+    chat_8ac->Clear_4BD5E0();
     if (!Label_4A4570(this, &label_8a8, 0x2668, 0x1c, y, 0x63, 0x1e, 4, 1, 1, 0))
         return;
     y += 5;
@@ -245,9 +245,9 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     y += 5;
     List_4A5230(this, &taunts_8c0, 0x7f, y, 0x199, 0x55, 0xb);
     Scroll_4A55F0(&field_8c4, taunts_8c0, 0x14);
-    taunts_8c0->M_4BD5E0();
+    taunts_8c0->Clear_4BD5E0();
     y += 0x5a;
-    taunts_8c0->field_174 = 1;
+    taunts_8c0->bulkAdd_174 = 1;
     sprintf(name, "%s*.mp3", (char*)g_6645c4->field_24 + 0x1776);
     long h = _findfirst(name, &fd);
     if (h != -1) {
@@ -264,7 +264,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
                     name[len] = 0;
                 }
                 sprintf(line, "%3d) %s", id, name);
-                taunts_8c0->Other_4BCF90((int)line, id, 0);
+                taunts_8c0->AddLine_4BCF90((int)line, id, 0);
             }
         } while (_findnext(h, &fd) != -1);
     }
@@ -272,10 +272,10 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
         return;
     send_8b0->SetHelp_4A21B0(0x7531, -1);
     C_pnl_btn* esc = send_8b0;
-    esc->field_2a8 = 0x1b;
-    esc->field_2ac = 0;
-    esc->field_2b0 = 0;
-    esc->field_2b4 = 0;
+    esc->hotkey_2a8 = 0x1b;
+    esc->hotkeyShift_2ac = 0;
+    esc->hotkeyCtrl_2b0 = 0;
+    esc->hotkeyAlt_2b4 = 0;
     if (!Add_4A3D40(this, &cancel_8b4, 0x4e85, 0, 0x134, y, 0xc8, 0x1e, 0, 0, 0))
         return;
     cancel_8b4->SetHelp_4A21B0(0x7531, -1);
@@ -284,16 +284,16 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     if (g_664524->Get_422E10()) {
         last = g_664524->Get_438680();
         for (j = last + 1; j < 50; j++)
-            chat_8ac->M_4BA810(g_664524->M_422CE0(j), 0, 0);
+            chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
         for (j = 0; j <= last; j++)
-            chat_8ac->M_4BA810(g_664524->M_422CE0(j), 0, 0);
+            chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
     } else {
         last = g_664524->Get_438680();
         for (j = 0; j <= last; j++)
-            chat_8ac->M_4BA810(g_664524->M_422CE0(j), 0, 0);
+            chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
     }
     Toggle_44EA30();
-    chat_8ac->M_4BBF20(7, 0, 1);
+    chat_8ac->Scroll_4BBF20(7, 0, 1);
     SetCurrChild_4A1DD0(edit_8a4);
     SetInt_4A38F0(0);
 }
@@ -390,34 +390,34 @@ WIP_FUNC(0x44EA30)
 void C_vt61FD48::Toggle_44EA30()
 {
     int i;
-    if (!field_89c) {
+    if (!no_icons_89c) {
         for (i = 0; i < 8; i++) {
             if (col_804[i])
-                col_804[i]->slot_05(1);
+                col_804[i]->SetActive_14(1);
             if (col_824[i])
-                col_824[i]->slot_05(1);
+                col_824[i]->SetActive_14(1);
             if (checkA_844[i])
-                checkA_844[i]->slot_05(1);
+                checkA_844[i]->SetActive_14(1);
             if (checkB_864[i])
-                checkB_864[i]->slot_05(1);
+                checkB_864[i]->SetActive_14(1);
         }
-        chat_8ac->slot_07(0x26, field_8f4, 0x1f4, field_8f8);
-        toggle_898->M_4AF720(0, 0x266f);
+        chat_8ac->slot_07(0x26, chat_top_8f4, 0x1f4, chat_h_8f8);
+        toggle_898->SetTextId_4AF720(0, 0x266f);
     } else {
         for (i = 0; i < 8; i++) {
             if (col_804[i])
-                col_804[i]->slot_05(0);
+                col_804[i]->SetActive_14(0);
             if (col_824[i])
-                col_824[i]->slot_05(0);
+                col_824[i]->SetActive_14(0);
             if (checkA_844[i])
-                checkA_844[i]->slot_05(0);
+                checkA_844[i]->SetActive_14(0);
             if (checkB_864[i])
-                checkB_864[i]->slot_05(0);
+                checkB_864[i]->SetActive_14(0);
         }
-        chat_8ac->slot_07(0x26, field_8f0, 0x1f4, field_8f8 + field_8f4 - field_8f0);
-        toggle_898->M_4AF720(0, 0x2670);
+        chat_8ac->slot_07(0x26, row_y_8f0, 0x1f4, chat_h_8f8 + chat_top_8f4 - row_y_8f0);
+        toggle_898->SetTextId_4AF720(0, 0x2670);
     }
-    slot_08(2);
+    SetRedraw_20(2);
 }
 
 // 0x44EB40 — store both check boxes of every used row into the 0x664524
@@ -427,11 +427,11 @@ void C_vt61FD48::Apply_44EB40()
 {
     for (int i = 0; i < 8; i++) {
         if (players_8d0[i] && checkA_844[i]) {
-            if (!checkA_844[i]->Get_4AF9F0())
-                g_664524->M_422D50(players_8d0[i], 0);
+            if (!checkA_844[i]->GetState_4AF9F0())
+                g_664524->SetChatTo_422D50(players_8d0[i], 0);
             else
-                g_664524->M_422D50(players_8d0[i], 1);
-            if (!checkB_864[i]->Get_4AF9F0())
+                g_664524->SetChatTo_422D50(players_8d0[i], 1);
+            if (!checkB_864[i]->GetState_4AF9F0())
                 g_664524->M_422D90(players_8d0[i], 0);
             else
                 g_664524->M_422D90(players_8d0[i], 1);
@@ -457,16 +457,16 @@ void C_vt61FD48::Draw_44EBB0()
     M_4A2F40();
     if (!shape_8c8)
         return;
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     slot_10(0);
-    if (field_89c)
+    if (no_icons_89c)
         return;
     for (int i = 0, y = 0; y < 0xf0; i++, y += 0x1e) {
         if (players_8d0[i] > 0) {
             int idx = g_6645c4->Get_422210(players_8d0[i]);
             if (((T44EBB0Player*)w->players_4c[idx])->civ_158) {
                 sub_619860(((T44EBB0Player*)w->players_4c[idx])->civ_158->field_0c);
-                shape_8c8->M_51EFF0(field_20, field_0c + 0x50, field_8f0 + field_10 + y, 0, 0);
+                shape_8c8->M_51EFF0(render_area_20, x_0c + 0x50, row_y_8f0 + y_10 + y, 0, 0);
             }
         }
     }
@@ -481,26 +481,26 @@ void C_vt61FD48::AddChat_44EC60(int player)
 {
     if (g_6645c4->Get9A9_4217B0())
         return;
-    int n = chat_8ac->M_4BCE40();
+    int n = chat_8ac->GetLineCount_4BCE40();
     int atEnd;
-    if (n > 0 && chat_8ac->field_102 == n - 1)
+    if (n > 0 && chat_8ac->bottomLine_102 == n - 1)
         atEnd = 1;
     else
         atEnd = 0;
     if (n >= 100)
-        chat_8ac->M_4BD310(0);
-    chat_8ac->M_4BA810(g_664524->M_422CE0(player), 0, 0);
+        chat_8ac->RemoveLine_4BD310(0);
+    chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(player), 0, 0);
     if (atEnd)
-        chat_8ac->M_4BBF20(7, 0, 1);
+        chat_8ac->Scroll_4BBF20(7, 0, 1);
 }
 
 // 0x44ECF0 — mouse handler: a press outside the screen (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44ECF0)
-int C_vt61FD48::M_44ECF0(int a1, int x, int y, int a4, int a5)
+int C_vt61FD48::Mouse_44ECF0(int a1, int x, int y, int a4, int a5)
 {
-    if (!slot_51(x, y)) {
-        slot_49(ok_8a4, 1, 0, 0);
+    if (!Contains_CC(x, y)) {
+        Notify_C4(ok_8a4, 1, 0, 0);
         return 1;
     }
     return M_4A3370(a1, x, y, a4, a5);
@@ -526,16 +526,16 @@ void C_vt61FD48::Send_44ED50(char* text)
         return;
     if (*text == ';') {
         for (i = 0; i < 9; i++)
-            saved[i] = g_664524->M_422D70(i);
+            saved[i] = g_664524->GetChatTo_422D70(i);
         for (i = 0; i < 9; i++) {
             int id = g_6645c4->Get_422210(i);
             if (id > 0)
-                g_664524->M_422D50(i, ((T44ED50Player*)g_6645c4->M_41F840())->IsAlly_1C(id));
+                g_664524->SetChatTo_422D50(i, ((T44ED50Player*)g_6645c4->CurrentPlayer_41F840())->IsAlly_1C(id));
         }
-        g_664520->M_42A630((int)text);
+        g_664520->ChatToSelected_42A630((int)text);
         for (i = 0; i < 9; i++)
-            g_664524->M_422D50(i, saved[i]);
+            g_664524->SetChatTo_422D50(i, saved[i]);
         return;
     }
-    g_664520->M_42A630((int)text);
+    g_664520->ChatToSelected_42A630((int)text);
 }

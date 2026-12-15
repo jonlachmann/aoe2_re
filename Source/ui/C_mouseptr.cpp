@@ -28,10 +28,10 @@ extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
 MATCH_FUNC(0x48A410)
 C_mouseptr* C_mouseptr::Init_48A410(int skip_prerender)
 {
-    field_0 = 0;
+    initialised_0 = 0;
     sys_4 = 0;
     surf_8 = 0;
-    field_c = 0;
+    primaryArea_c = 0;
     entry_64 = 0;
     width_6c = 0;
     height_70 = 0;
@@ -41,8 +41,8 @@ C_mouseptr* C_mouseptr::Init_48A410(int skip_prerender)
     field_80 = 0;
     field_84 = 0;
     field_88 = 0;
-    field_94 = 0;
-    field_98 = 0;
+    row_94 = 0;
+    altRow_98 = 0;
     field_9c = 0;
     field_a0 = 0;
     field_a4 = 0;
@@ -61,17 +61,17 @@ C_mouseptr* C_mouseptr::Init_48A410(int skip_prerender)
     rect_e8 = rect_c8;
     rect_f8 = rect_c8;
     rect_108 = rect_c8;
-    field_134 = 0;
+    enabled_134 = 0;
     field_138 = 0;
-    field_13c = 0;
+    detached_13c = 0;
     field_140 = 0;
-    field_8c = -32767;
-    field_90 = -32767;
-    field_68 = skip_prerender;
-    field_128 = 0;
-    field_12c = 0;
-    field_144 = 0;
-    field_148 = 0;
+    lastX_8c = -32767;
+    lastY_90 = -32767;
+    skipPrerender_68 = skip_prerender;
+    savedSurf_128 = 0;
+    backBuffer_12c = 0;
+    hotRectOn_144 = 0;
+    hotRectActive_148 = 0;
     field_14c = 0;
     count_10 = 0;
     count_14 = 0;
@@ -79,8 +79,8 @@ C_mouseptr* C_mouseptr::Init_48A410(int skip_prerender)
     name_158[0] = 0;
     for (int i = 0; i < 19; i++)
         surf_18[i] = 0;
-    field_150 = timeGetTime() - 0x24;
-    field_c4 = 0;
+    lastDraw_150 = timeGetTime() - 0x24;
+    drawn_c4 = 0;
     field_154 = 0;
     field_264 = 1;
     field_260 = 0;
@@ -106,20 +106,20 @@ void C_mouseptr::Shutdown_48A5D0()
 MATCH_FUNC(0x48A610)
 int C_mouseptr::Detach_48A610()
 {
-    if (field_13c)
+    if (detached_13c)
         return 0;
-    if (!field_0)
+    if (!initialised_0)
         return 1;
     if (!field_140)
         return 0;
-    ((C_mouseptr*)this)->Init_48B530();
+    ((C_mouseptr*)this)->Reset_48B530();
     sys_4 = 0;
-    field_128 = 0;
-    field_12c = 0;
-    field_130 = 0;
-    field_c = 0;
-    field_134 = 0;
-    field_13c = 1;
+    savedSurf_128 = 0;
+    backBuffer_12c = 0;
+    primary_130 = 0;
+    primaryArea_c = 0;
+    enabled_134 = 0;
+    detached_13c = 1;
     return 1;
 }
 
@@ -128,18 +128,18 @@ int C_mouseptr::Detach_48A610()
 MATCH_FUNC(0x48A670)
 int C_mouseptr::Reattach_48A670(TMousePtrSys* sys)
 {
-    if (!field_13c)
+    if (!detached_13c)
         return 0;
-    if (field_0) {
+    if (initialised_0) {
         if (!field_140)
             return 0;
         sys_4 = sys;
-        field_12c = sys->field_3c;
-        field_130 = sys->inner_0->field_1c;
-        field_c = sys->inner_0->field_10;
+        backBuffer_12c = sys->field_3c;
+        primary_130 = sys->inner_0->field_1c;
+        primaryArea_c = sys->inner_0->field_10;
         if (!LoadCursors_48A8C0(0, -1, 1))
             return 0;
-        field_13c = 0;
+        detached_13c = 0;
     }
     return 1;
 }
@@ -153,15 +153,15 @@ int C_mouseptr::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, 
 {
     char buf[260];
     g_66db7c = (int)this;
-    field_0 = enable;
+    initialised_0 = enable;
     sys_4 = sys;
     if (enable == 0)
         return 1;
     if (sys->inner_0->field_3c == 1)
         return 0;
-    field_12c = sys->field_3c;
-    field_130 = sys->inner_0->field_1c;
-    field_c = sys->inner_0->field_10;
+    backBuffer_12c = sys->field_3c;
+    primary_130 = sys->inner_0->field_1c;
+    primaryArea_c = sys->inner_0->field_10;
     SetCursor(0);
     sub_5FCE14(buf, (char*)ADDR(0x653204), name);
     entry_64 = new T51E7F0Entry(buf, id);
@@ -186,20 +186,20 @@ int C_mouseptr::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, 
 // S48SetBulk: ui/C_mouseptr.hpp
 
 MATCH_FUNC(0x48A840)
-void S48SetBulk::SetInt_48A840(int v)
+void S48SetBulk::SetHotRectOn_48A840(int v)
 {
     *(int*)((char*)this + 0x144) = v;
 }
 
 MATCH_FUNC(0x48A850)
-void S48SetBulk::SetInt_48A850(int v)
+void S48SetBulk::SetHotRectActive_48A850(int v)
 {
     *(int*)((char*)this + 0x148) = v;
 }
 
 
 MATCH_FUNC(0x48A860)
-int C_mouseptr::Get_48A860()
+int C_mouseptr::GetHotRect_48A860()
 {
     return *(int*)((char*)this + 0x148);
 }
@@ -208,13 +208,13 @@ int C_mouseptr::Get_48A860()
 MATCH_FUNC(0x48A870)
 int C_mouseptr::Both_48A870()
 {
-    if (field_144 && field_148)
+    if (hotRectOn_144 && hotRectActive_148)
         return 1;
     return 0;
 }
 
 MATCH_FUNC(0x48A890)
-void C_mouseptr::Set_48A890(int a, int b, int c, int d)
+void C_mouseptr::SetHotRect_48A890(int a, int b, int c, int d)
 {
     *(int*)((char*)this + 0x118) = a;
     *(int*)((char*)this + 0x11c) = b;
@@ -257,11 +257,11 @@ int C_mouseptr::LoadCursors_48A8C0(char* name, int id, int keep)
         return 0;
     width_6c = 0x40;
     height_70 = 0x40;
-    if (surf_8 == 0 && M_48AB80() == 0)
+    if (surf_8 == 0 && CreateSurfaces_48AB80() == 0)
         return 0;
-    ((S48B3C0*)this)->M_48B3C0(field_94);
-    ((S48B3C0*)this)->M_48B420(field_98);
-    if (field_68 == 0) {
+    ((S48B3C0*)this)->M_48B3C0(row_94);
+    ((S48B3C0*)this)->M_48B420(altRow_98);
+    if (skipPrerender_68 == 0) {
         if (count_10 > count_14)
             return 0;
         for (i = 0; i < count_10; i++) {
@@ -293,7 +293,7 @@ int C_mouseptr::LoadCursors_48A8C0(char* name, int id, int keep)
 MATCH_FUNC(0x48AB10)
 void C_mouseptr::FreeSurfaces_48AB10()
 {
-    if (field_0 == 0)
+    if (initialised_0 == 0)
         return;
     if (surf_8 != 0) {
         delete surf_8;
@@ -306,33 +306,33 @@ void C_mouseptr::FreeSurfaces_48AB10()
         }
     }
     count_10 = 0;
-    ((C_mouseptr*)this)->Init_48B530();
+    ((C_mouseptr*)this)->Reset_48B530();
 }
 
 // 0x48AB80 — create the surfaces when enabled: the primary +0x08 surface
 // (width x height on the owner's draw system), then unless +0x68 one
 // per-frame +0x18 surface per +0x14 slot, named by the 0x653224 format.
 MATCH_FUNC(0x48AB80)
-int C_mouseptr::M_48AB80()
+int C_mouseptr::CreateSurfaces_48AB80()
 {
     char buf[32];
-    if (field_0 == 0)
+    if (initialised_0 == 0)
         return 1;
     if (surf_8 == 0 && width_6c > 0 && height_70 > 0) {
         surf_8 = new TDrawArea((char*)ADDR(0x653238), 0);
         if (surf_8 == 0)
             return 0;
-        if (surf_8->M_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
+        if (surf_8->Attach_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
             return 0;
     }
-    if (field_68 == 0) {
+    if (skipPrerender_68 == 0) {
         for (int i = 0; i < count_14; i++) {
             if (surf_18[i] == 0) {
                 sub_5FCE14(buf, (char*)ADDR(0x653224), i);
                 surf_18[i] = new TDrawArea(buf, 0);
                 if (surf_18[i] == 0)
                     return 0;
-                if (surf_18[i]->M_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
+                if (surf_18[i]->Attach_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
                     return 0;
             }
         }
@@ -353,7 +353,7 @@ MATCH_FUNC(0x48ACF0)
 int C_mouseptr::Track_48ACF0()
 {
     TMousePtrPoint pt;
-    if (field_0 == 0)
+    if (initialised_0 == 0)
         return 0;
     GetCursorPos(&pt);
     if (sys_4->inner_0->field_3d == 1) {
@@ -366,19 +366,19 @@ int C_mouseptr::Track_48ACF0()
     field_84 = pt.x;
     field_88 = pt.y;
     int alt;
-    if (field_144 != 0 && field_148 != 0
+    if (hotRectOn_144 != 0 && hotRectActive_148 != 0
         && field_84 >= rect_118.left && field_84 < rect_118.right
         && field_88 >= rect_118.top && field_88 < rect_118.bottom) {
-        field_9c = field_98;
+        field_9c = altRow_98;
         alt = 1;
     } else {
-        field_9c = field_94;
+        field_9c = row_94;
         alt = 0;
     }
-    if (field_c4 != 0 && pt.x == field_8c && pt.y == field_90 && field_9c == field_a0)
+    if (drawn_c4 != 0 && pt.x == lastX_8c && pt.y == lastY_90 && field_9c == field_a0)
         return 0;
-    field_8c = pt.x;
-    field_90 = pt.y;
+    lastX_8c = pt.x;
+    lastY_90 = pt.y;
     rect_f8.left = 0;
     rect_f8.top = 0;
     if (alt != 0) {
@@ -441,73 +441,73 @@ void C_mouseptr::Draw_48B000(int force)
 {
     void* clip = 0;
     long hr;
-    if (field_134 == 0 || field_0 == 0)
+    if (enabled_134 == 0 || initialised_0 == 0)
         return;
     unsigned long now = timeGetTime();
-    if (field_144 != 0 && field_148 != 0 && force == 0 && now - field_150 < 0x22)
+    if (hotRectOn_144 != 0 && hotRectActive_148 != 0 && force == 0 && now - lastDraw_150 < 0x22)
         return;
     if (Track_48ACF0() == 0 && force == 0)
         return;
-    field_150 = now;
-    if (field_c4 != 0 && field_128 != field_130) {
-        hr = field_128->lpVtbl->Blt(field_128, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
+    lastDraw_150 = now;
+    if (drawn_c4 != 0 && savedSurf_128 != primary_130) {
+        hr = savedSurf_128->lpVtbl->Blt(savedSurf_128, &rect_108, (TMPSurf*)surf_8->Surface_3C, &rect_c8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             return;
         }
     }
     if (field_14c != 0) {
-        hr = ((TMPSurf*)surf_8->field_3C)->lpVtbl->Blt((TMPSurf*)surf_8->field_3C, &rect_f8, field_12c, &rect_d8, 0x1000000, 0);
+        hr = ((TMPSurf*)surf_8->Surface_3C)->lpVtbl->Blt((TMPSurf*)surf_8->Surface_3C, &rect_f8, backBuffer_12c, &rect_d8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             return;
         }
-        field_128 = field_12c;
+        savedSurf_128 = backBuffer_12c;
         rect_108 = rect_d8;
         rect_c8 = rect_f8;
-        field_c4 = 1;
-        if (field_68 == 0) {
-            hr = field_12c->lpVtbl->GetClipper(field_12c, &clip);
+        drawn_c4 = 1;
+        if (skipPrerender_68 == 0) {
+            hr = backBuffer_12c->lpVtbl->GetClipper(backBuffer_12c, &clip);
             if (hr == (long)0x88760238) {
                 clip = 0;
             } else if (hr != 0) {
                 field_154 = hr;
                 return;
             } else if (clip != 0) {
-                hr = field_12c->lpVtbl->SetClipper(field_12c, 0);
+                hr = backBuffer_12c->lpVtbl->SetClipper(backBuffer_12c, 0);
                 if (hr != 0) {
                     field_154 = hr;
                     return;
                 }
             }
         }
-        if (field_68 == 1 && ((TDrawArea*)sys_4)->Lock_45FD90((int)ADDR(0x653248), 1) != 0) {
+        if (skipPrerender_68 == 1 && ((TDrawArea*)sys_4)->Lock_45FD90((int)ADDR(0x653248), 1) != 0) {
             TShapeRow* row = &entry_64->rows_10[field_9c];
             entry_64->Draw_51EFF0((TDrawArea*)sys_4, row->hotspot_x_18 + rect_d8.left,
                                   row->hotspot_y_1c + rect_d8.top, field_9c, 0);
             ((TDrawArea*)sys_4)->Unlock_45FE10((int)ADDR(0x653248));
         }
-        if (field_68 == 0) {
+        if (skipPrerender_68 == 0) {
             surf_18[field_9c]->SetMode_460EC0(1, 0);
-            hr = field_12c->lpVtbl->BltFast(field_12c, rect_d8.left, rect_d8.top,
-                                            (TMPSurf*)surf_18[field_9c]->field_3C, &rect_e8, 0x11);
+            hr = backBuffer_12c->lpVtbl->BltFast(backBuffer_12c, rect_d8.left, rect_d8.top,
+                                            (TMPSurf*)surf_18[field_9c]->Surface_3C, &rect_e8, 0x11);
             if (hr != 0) {
                 field_154 = hr;
                 return;
             }
         }
         field_a0 = field_9c;
-        if (field_68 == 0 && clip != 0) {
-            hr = field_12c->lpVtbl->SetClipper(field_12c, clip);
+        if (skipPrerender_68 == 0 && clip != 0) {
+            hr = backBuffer_12c->lpVtbl->SetClipper(backBuffer_12c, clip);
             if (hr != 0) {
                 field_154 = hr;
                 return;
             }
         }
     } else {
-        field_c4 = 0;
+        drawn_c4 = 0;
     }
-    if (field_144 == 0 || field_148 == 0)
+    if (hotRectOn_144 == 0 || hotRectActive_148 == 0)
         InvalidateRect(sys_4->hwnd_4, &rect_d8, 0);
     field_138 = 1;
 }
@@ -520,21 +520,21 @@ MATCH_FUNC(0x48B300)
 void C_mouseptr::Erase_48B300()
 {
     long hr;
-    if (field_134 == 0 || field_0 == 0 || field_138 == 0 || field_c4 == 0
-        || field_128 == field_130)
+    if (enabled_134 == 0 || initialised_0 == 0 || field_138 == 0 || drawn_c4 == 0
+        || savedSurf_128 == primary_130)
         return;
-    hr = field_128->lpVtbl->Blt(field_128, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
+    hr = savedSurf_128->lpVtbl->Blt(savedSurf_128, &rect_108, (TMPSurf*)surf_8->Surface_3C, &rect_c8, 0x1000000, 0);
     if (hr != 0) {
         field_154 = hr;
         return;
     }
-    if (field_144 != 0 && field_148 != 0) {
-        field_c4 = 1;
-        field_128 = field_130;
+    if (hotRectOn_144 != 0 && hotRectActive_148 != 0) {
+        drawn_c4 = 1;
+        savedSurf_128 = primary_130;
         return;
     }
     InvalidateRect(sys_4->hwnd_4, &rect_108, 0);
-    field_c4 = 0;
+    drawn_c4 = 0;
 }
 
 // 0x48B3C0 — select row a1 from the +0x64 source table's +0x10 stride-0x20
@@ -582,14 +582,14 @@ public:
 MATCH_FUNC(0x48B490)
 void C_mouseptr::Disable_48B490()
 {
-    if (field_13c == 0) {
-        if (field_0 && field_138 && field_c4) {
+    if (detached_13c == 0) {
+        if (initialised_0 && field_138 && drawn_c4) {
             Erase_48B300();
             ((T48B490Draw*)sys_4->inner_0)->Present_45EF10(&rect_108);
         }
         SetCursor(0);
-        field_134 = 0;
-        ((C_mouseptr*)this)->Init_48B530();
+        enabled_134 = 0;
+        ((C_mouseptr*)this)->Reset_48B530();
     }
 }
 
@@ -599,15 +599,15 @@ extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const c
 MATCH_FUNC(0x48B4F0)
 void C_mouseptr::Enable_48B4F0()
 {
-    if (field_13c == 0) {
-        if (field_0 == 0)
+    if (detached_13c == 0) {
+        if (initialised_0 == 0)
             SetCursor(LoadCursorA(0, (const char*)0x7f00));
-        field_134 = 1;
+        enabled_134 = 1;
     }
 }
 
 MATCH_FUNC(0x48B530)
-void C_mouseptr::Init_48B530()
+void C_mouseptr::Reset_48B530()
 {
     int zero = 0;
     *(int*)((char*)this + 0xc4) = zero;
@@ -641,7 +641,7 @@ void C_mouseptr::Center_48B540()
 // background (and on the primary too when it was saved elsewhere), save the
 // new one (errors mapped through 0x48B8D0), draw the frame and reattach.
 MATCH_FUNC(0x48B5B0)
-void C_mouseptr::DrawPrimary_48B5B0()
+void C_mouseptr::Poll_48B5B0()
 {
     void* clip = 0;
     long hr;
@@ -650,35 +650,35 @@ void C_mouseptr::DrawPrimary_48B5B0()
         field_260 = now;
         (*(S433320**)ADDR(0x664520))->M_433320();
     }
-    if (field_134 == 0 || field_0 == 0 || field_144 == 0 || field_148 == 0
-        || now - field_150 < 0x22)
+    if (enabled_134 == 0 || initialised_0 == 0 || hotRectOn_144 == 0 || hotRectActive_148 == 0
+        || now - lastDraw_150 < 0x22)
         return;
     if (Track_48ACF0() == 0)
         return;
-    field_150 = now;
-    if (field_68 == 0) {
-        hr = field_130->lpVtbl->GetClipper(field_130, &clip);
+    lastDraw_150 = now;
+    if (skipPrerender_68 == 0) {
+        hr = primary_130->lpVtbl->GetClipper(primary_130, &clip);
         if (hr == (long)0x88760238) {
             clip = 0;
         } else if (hr != 0) {
             field_154 = hr;
             return;
         } else if (clip != 0) {
-            hr = field_130->lpVtbl->SetClipper(field_130, 0);
+            hr = primary_130->lpVtbl->SetClipper(primary_130, 0);
             if (hr != 0) {
                 field_154 = hr;
                 return;
             }
         }
     }
-    if (field_c4 != 0) {
-        hr = field_128->lpVtbl->Blt(field_128, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
+    if (drawn_c4 != 0) {
+        hr = savedSurf_128->lpVtbl->Blt(savedSurf_128, &rect_108, (TMPSurf*)surf_8->Surface_3C, &rect_c8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             return;
         }
-        if (field_128 != field_130) {
-            hr = field_130->lpVtbl->Blt(field_130, &rect_108, (TMPSurf*)surf_8->field_3C, &rect_c8, 0x1000000, 0);
+        if (savedSurf_128 != primary_130) {
+            hr = primary_130->lpVtbl->Blt(primary_130, &rect_108, (TMPSurf*)surf_8->Surface_3C, &rect_c8, 0x1000000, 0);
             if (hr != 0) {
                 field_154 = hr;
                 return;
@@ -686,37 +686,37 @@ void C_mouseptr::DrawPrimary_48B5B0()
         }
     }
     if (field_14c != 0) {
-        hr = ((TMPSurf*)surf_8->field_3C)->lpVtbl->Blt((TMPSurf*)surf_8->field_3C, &rect_f8, field_130, &rect_d8, 0x1000000, 0);
+        hr = ((TMPSurf*)surf_8->Surface_3C)->lpVtbl->Blt((TMPSurf*)surf_8->Surface_3C, &rect_f8, primary_130, &rect_d8, 0x1000000, 0);
         if (hr != 0) {
             field_154 = hr;
             field_154 = MapError_48B8D0(hr);
             return;
         }
-        field_128 = field_130;
+        savedSurf_128 = primary_130;
         rect_108 = rect_d8;
         rect_c8 = rect_f8;
-        field_c4 = 1;
-        if (field_68 == 0) {
+        drawn_c4 = 1;
+        if (skipPrerender_68 == 0) {
             surf_18[field_9c]->SetMode_460EC0(1, 0);
-            hr = field_130->lpVtbl->BltFast(field_130, rect_d8.left, rect_d8.top,
-                                            (TMPSurf*)surf_18[field_9c]->field_3C, &rect_e8, 0x11);
+            hr = primary_130->lpVtbl->BltFast(primary_130, rect_d8.left, rect_d8.top,
+                                            (TMPSurf*)surf_18[field_9c]->Surface_3C, &rect_e8, 0x11);
             if (hr != 0) {
                 field_154 = hr;
                 return;
             }
         }
-        if (field_68 == 1 && field_c->Lock_45FD90((int)ADDR(0x653258), 1) != 0) {
+        if (skipPrerender_68 == 1 && primaryArea_c->Lock_45FD90((int)ADDR(0x653258), 1) != 0) {
             TShapeRow* row = &entry_64->rows_10[field_9c];
-            entry_64->Draw_51EFF0(field_c, row->hotspot_x_18 + rect_d8.left,
+            entry_64->Draw_51EFF0(primaryArea_c, row->hotspot_x_18 + rect_d8.left,
                                   row->hotspot_y_1c + rect_d8.top, field_9c, 0);
-            field_c->Unlock_45FE10((int)ADDR(0x653258));
+            primaryArea_c->Unlock_45FE10((int)ADDR(0x653258));
         }
         field_a0 = field_9c;
     } else {
-        field_c4 = 0;
+        drawn_c4 = 0;
     }
-    if (field_68 == 0 && clip != 0) {
-        hr = field_130->lpVtbl->SetClipper(field_130, clip);
+    if (skipPrerender_68 == 0 && clip != 0) {
+        hr = primary_130->lpVtbl->SetClipper(primary_130, clip);
         if (hr != 0) {
             field_154 = hr;
             return;

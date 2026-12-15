@@ -57,15 +57,15 @@ static void* GuestPtr(unsigned va)
 }
 
 MATCH_FUNC(0x41FA40)
-void C_vt61DF78::M_41FA40(int a1)
+void C_vt61DF78::SetCursor_41FA40(int a1)
 {
     field_1fc = a1;
     if (a1 != 0)
         g_66459C = a1;
     if (field_1f4 != 0) {
-        if (field_74 == 0 || field_1f8 != 0) {
+        if (customMouse_74 == 0 || field_1f8 != 0) {
             g_61C284(field_1fc);
-            g_61C288(field_28, -0xc, field_1fc);
+            g_61C288(hwnd_28, -0xc, field_1fc);
         }
     }
 }
@@ -186,9 +186,9 @@ unsigned char C_vt61DF78::SumPlayers_421DB0(int* a1, int* a2, int* a3)
     *a1 = 0;
     *a2 = 0;
     *a3 = 0;
-    if (field_41c) {
-        for (int i = 0; i < field_41c->player_count_48; i++) {
-            ((S421DB0Player*)field_41c->players_4c[i])->Totals_4AC180(&x, &y, &z);
+    if (world_41C) {
+        for (int i = 0; i < world_41C->player_count_48; i++) {
+            ((S421DB0Player*)world_41C->players_4c[i])->Totals_4AC180(&x, &y, &z);
             *a1 += x;
             *a2 += y;
             *a3 += z;
@@ -248,18 +248,18 @@ class T5B2D00Panel { public: void M_5A72E0(int k, int on); };
 class T5B2D00Scr { public: void SetPlayer_4DF230(int old_id, int id); };
 extern T5B2D00Panel* g_75fc5c;
 MATCH_FUNC(0x5B2D00)
-void C_vt62C1E0::M_5B2D00(short player)
+void C_vt62C1E0::SetViewPlayer_5B2D00(short player)
 {
-    if (field_41c == 0 || player >= field_41c->player_count_48)
+    if (world_41C == 0 || player >= world_41C->player_count_48)
         return;
-    short old = field_41c->curr_player_94;
-    M_41F630(player);
+    short old = world_41C->curr_player_94;
+    SelectPlayer_41F630(player);
     int i;
     for (i = 0; i < 7; i++) {
         ((unsigned char*)this)[0x1c68 + i] = 0;
         ((int*)((char*)this + 0x1c70))[i] = 0;
     }
-    T5B2D00Player* p = ((T5B2D00Player**)field_41c->players_4c)[player];
+    T5B2D00Player* p = ((T5B2D00Player**)world_41C->players_4c)[player];
     if (p->list_78) {
         for (int j = 0; j < p->list_78->count_8; j++) {
             T5B2D00Unit* u = p->list_78->items_4[j];
@@ -288,8 +288,8 @@ void C_vt62C1E0::M_5B2D00(short player)
                 g_75fc5c->M_5A72E0(i, 0);
         }
     }
-    if (field_41c && field_149c)
-        ((T5B2D00Scr*)field_149c)->SetPlayer_4DF230(old, field_41c->curr_player_94);
+    if (world_41C && field_149c)
+        ((T5B2D00Scr*)field_149c)->SetPlayer_4DF230(old, world_41C->curr_player_94);
 }
 #endif
 
@@ -324,356 +324,356 @@ char* C_vt62C1E0::Text_5B2F20(int kind, int id, int a3, char* buf, int len)
     case 0x64:
         switch (id) {
         case 0x0: case 0xf: case 0x10: case 0x11:
-            return slot09_41C920(0x10cd, buf, len);
+            return GetString_41C920(0x10cd, buf, len);
         case 0x1:
-            return slot09_41C920(0x10ce, buf, len);
+            return GetString_41C920(0x10ce, buf, len);
         case 0x2:
-            return slot09_41C920(0x10cf, buf, len);
+            return GetString_41C920(0x10cf, buf, len);
         case 0x3:
-            return slot09_41C920(0x10d0, buf, len);
+            return GetString_41C920(0x10d0, buf, len);
         case 0x38:
-            return slot09_41C920(0x10dd, buf, len);
+            return GetString_41C920(0x10dd, buf, len);
         case 0x9:
-            return slot09_41C920(0x10db, buf, len);
+            return GetString_41C920(0x10db, buf, len);
         case 0x4:
-            return slot09_41C920(0x10de, buf, len);
+            return GetString_41C920(0x10de, buf, len);
         }
         break;
     case 0x65:
         switch (id) {
         case 0x1:
-            return slot09_41C920(0x1069, buf, len);
+            return GetString_41C920(0x1069, buf, len);
         case 0x2:
-            return slot09_41C920(0x106a, buf, len);
+            return GetString_41C920(0x106a, buf, len);
         case 0x3:
-            return slot09_41C920(0x106b, buf, len);
+            return GetString_41C920(0x106b, buf, len);
         case 0x4:
-            return slot09_41C920(0x106c, buf, len);
+            return GetString_41C920(0x106c, buf, len);
         }
         break;
     case 0x69:
         if (id >= 1 && id <= 0x12)
-            slot09_41C920(id + 0x27f6, buf, len);
+            GetString_41C920(id + 0x27f6, buf, len);
         else
-            slot09_41C920(0x27f7, buf, len);
+            GetString_41C920(0x27f7, buf, len);
         break;
     case 0x66:
         switch (id) {
         case 0x1:
-            return slot09_41C920(0x1005, buf, len);
+            return GetString_41C920(0x1005, buf, len);
         case 0x2:
-            return slot09_41C920(0x1006, buf, len);
+            return GetString_41C920(0x1006, buf, len);
         case 0x3:
-            return slot09_41C920(0x1007, buf, len);
+            return GetString_41C920(0x1007, buf, len);
         case 0x4:
-            return slot09_41C920(0x1008, buf, len);
+            return GetString_41C920(0x1008, buf, len);
         case 0x5:
-            return slot09_41C920(0x1009, buf, len);
+            return GetString_41C920(0x1009, buf, len);
         case 0x6:
-            return slot09_41C920(0x100a, buf, len);
+            return GetString_41C920(0x100a, buf, len);
         case 0x7:
-            return slot09_41C920(0x100b, buf, len);
+            return GetString_41C920(0x100b, buf, len);
         case 0x8:
-            return slot09_41C920(0x100c, buf, len);
+            return GetString_41C920(0x100c, buf, len);
         case 0x9:
-            return slot09_41C920(0x100d, buf, len);
+            return GetString_41C920(0x100d, buf, len);
         case 0xa:
-            return slot09_41C920(0x100e, buf, len);
+            return GetString_41C920(0x100e, buf, len);
         case 0xb: case 0x89:
-            return slot09_41C920(0x100f, buf, len);
+            return GetString_41C920(0x100f, buf, len);
         case 0xc:
-            return slot09_41C920(0x1010, buf, len);
+            return GetString_41C920(0x1010, buf, len);
         case 0xd:
-            return slot09_41C920(0x1011, buf, len);
+            return GetString_41C920(0x1011, buf, len);
         case 0xe:
-            return slot09_41C920(0x1012, buf, len);
+            return GetString_41C920(0x1012, buf, len);
         case 0xf:
-            return slot09_41C920(0x1013, buf, len);
+            return GetString_41C920(0x1013, buf, len);
         case 0x10:
-            return slot09_41C920(0x1014, buf, len);
+            return GetString_41C920(0x1014, buf, len);
         case 0x11:
-            return slot09_41C920(0x1015, buf, len);
+            return GetString_41C920(0x1015, buf, len);
         case 0x13:
-            return slot09_41C920(0x1017, buf, len);
+            return GetString_41C920(0x1017, buf, len);
         case 0x14:
-            return slot09_41C920(0x1018, buf, len);
+            return GetString_41C920(0x1018, buf, len);
         case 0x15:
-            return slot09_41C920(0x9cad, buf, len);
+            return GetString_41C920(0x9cad, buf, len);
         case 0x16:
-            return slot09_41C920(0x101a, buf, len);
+            return GetString_41C920(0x101a, buf, len);
         case 0x17:
-            return slot09_41C920(0x101b, buf, len);
+            return GetString_41C920(0x101b, buf, len);
         case 0x18:
-            return slot09_41C920(0x1024, buf, len);
+            return GetString_41C920(0x1024, buf, len);
         case 0x1c:
-            return slot09_41C920(0x101c, buf, len);
+            return GetString_41C920(0x101c, buf, len);
         case 0x1d:
-            return slot09_41C920(0x101d, buf, len);
+            return GetString_41C920(0x101d, buf, len);
         case 0x1e:
-            return slot09_41C920(0x101e, buf, len);
+            return GetString_41C920(0x101e, buf, len);
         case 0x1f:
-            return slot09_41C920(0x101f, buf, len);
+            return GetString_41C920(0x101f, buf, len);
         case 0x96:
-            return slot09_41C920(0x1034, buf, len);
+            return GetString_41C920(0x1034, buf, len);
         case 0x21:
-            return slot09_41C920(0x1025, buf, len);
+            return GetString_41C920(0x1025, buf, len);
         case 0x22:
-            return slot09_41C920(0x1026, buf, len);
+            return GetString_41C920(0x1026, buf, len);
         case 0x23:
-            return slot09_41C920(0x1027, buf, len);
+            return GetString_41C920(0x1027, buf, len);
         case 0x24:
-            return slot09_41C920(0x1028, buf, len);
+            return GetString_41C920(0x1028, buf, len);
         case 0x25:
-            return slot09_41C920(0x1029, buf, len);
+            return GetString_41C920(0x1029, buf, len);
         case 0x26:
-            return slot09_41C920(0x102a, buf, len);
+            return GetString_41C920(0x102a, buf, len);
         case 0x27:
-            return slot09_41C920(0x102b, buf, len);
+            return GetString_41C920(0x102b, buf, len);
         case 0x28:
-            return slot09_41C920(0x9c72, buf, len);
+            return GetString_41C920(0x9c72, buf, len);
         case 0x29:
-            return slot09_41C920(0x9c73, buf, len);
+            return GetString_41C920(0x9c73, buf, len);
         case 0x2a:
-            return slot09_41C920(0x9c74, buf, len);
+            return GetString_41C920(0x9c74, buf, len);
         case 0x2b:
-            return slot09_41C920(0x9c75, buf, len);
+            return GetString_41C920(0x9c75, buf, len);
         case 0x32:
-            return slot09_41C920(0x102c, buf, len);
+            return GetString_41C920(0x102c, buf, len);
         case 0x31:
-            return slot09_41C920(0x102d, buf, len);
+            return GetString_41C920(0x102d, buf, len);
         case 0x30:
-            return slot09_41C920(0x1033, buf, len);
+            return GetString_41C920(0x1033, buf, len);
         case 0x33:
-            return slot09_41C920(0x1030, buf, len);
+            return GetString_41C920(0x1030, buf, len);
         case 0x34:
-            return slot09_41C920(0x1032, buf, len);
+            return GetString_41C920(0x1032, buf, len);
         case 0x4f:
-            return slot09_41C920(0x102f, buf, len);
+            return GetString_41C920(0x102f, buf, len);
         case 0x35:
-            return slot09_41C920(0x9c40, buf, len);
+            return GetString_41C920(0x9c40, buf, len);
         case 0x36:
-            return slot09_41C920(0x9c41, buf, len);
+            return GetString_41C920(0x9c41, buf, len);
         case 0x37:
-            return slot09_41C920(0x9c42, buf, len);
+            return GetString_41C920(0x9c42, buf, len);
         case 0x38:
-            return slot09_41C920(0x9c43, buf, len);
+            return GetString_41C920(0x9c43, buf, len);
         case 0x39:
-            return slot09_41C920(0x9c44, buf, len);
+            return GetString_41C920(0x9c44, buf, len);
         case 0x3a:
-            return slot09_41C920(0x9c45, buf, len);
+            return GetString_41C920(0x9c45, buf, len);
         case 0x3b:
-            return slot09_41C920(0x9c46, buf, len);
+            return GetString_41C920(0x9c46, buf, len);
         case 0x3c:
-            return slot09_41C920(0x9c47, buf, len);
+            return GetString_41C920(0x9c47, buf, len);
         case 0x47:
-            return slot09_41C920(0x9c48, buf, len);
+            return GetString_41C920(0x9c48, buf, len);
         case 0x48:
-            return slot09_41C920(0x9c49, buf, len);
+            return GetString_41C920(0x9c49, buf, len);
         case 0x49:
-            return slot09_41C920(0x9c4a, buf, len);
+            return GetString_41C920(0x9c4a, buf, len);
         case 0x4a:
-            return slot09_41C920(0x9c4b, buf, len);
+            return GetString_41C920(0x9c4b, buf, len);
         case 0x4b:
-            return slot09_41C920(0x9c4c, buf, len);
+            return GetString_41C920(0x9c4c, buf, len);
         case 0x4c:
-            return slot09_41C920(0x9c4d, buf, len);
+            return GetString_41C920(0x9c4d, buf, len);
         case 0x4d: case 0x4e:
-            return slot09_41C920(0x9c4e, buf, len);
+            return GetString_41C920(0x9c4e, buf, len);
         case 0xab:
-            return slot09_41C920(0x9c4f, buf, len);
+            return GetString_41C920(0x9c4f, buf, len);
         case 0x50:
-            return slot09_41C920(0x9c50, buf, len);
+            return GetString_41C920(0x9c50, buf, len);
         case 0x51:
-            return slot09_41C920(0x9c51, buf, len);
+            return GetString_41C920(0x9c51, buf, len);
         case 0x52:
-            return slot09_41C920(0x9c52, buf, len);
+            return GetString_41C920(0x9c52, buf, len);
         case 0x53:
-            return slot09_41C920(0x9c53, buf, len);
+            return GetString_41C920(0x9c53, buf, len);
         case 0x54:
-            return slot09_41C920(0x9c54, buf, len);
+            return GetString_41C920(0x9c54, buf, len);
         case 0x55:
-            return slot09_41C920(0x9c55, buf, len);
+            return GetString_41C920(0x9c55, buf, len);
         case 0x56:
-            return slot09_41C920(0x9c56, buf, len);
+            return GetString_41C920(0x9c56, buf, len);
         case 0x57:
-            return slot09_41C920(0x9c57, buf, len);
+            return GetString_41C920(0x9c57, buf, len);
         case 0x58:
-            return slot09_41C920(0x9c58, buf, len);
+            return GetString_41C920(0x9c58, buf, len);
         case 0x6e:
-            return slot09_41C920(0x9c77, buf, len);
+            return GetString_41C920(0x9c77, buf, len);
         case 0x6f:
-            return slot09_41C920(0x9c78, buf, len);
+            return GetString_41C920(0x9c78, buf, len);
         case 0x70:
-            return slot09_41C920(0x9c79, buf, len);
+            return GetString_41C920(0x9c79, buf, len);
         case 0x72:
-            return slot09_41C920(0x9c7c, buf, len);
+            return GetString_41C920(0x9c7c, buf, len);
         case 0x73:
-            return slot09_41C920(0x9c7d, buf, len);
+            return GetString_41C920(0x9c7d, buf, len);
         case 0x74:
-            return slot09_41C920(0x9c7e, buf, len);
+            return GetString_41C920(0x9c7e, buf, len);
         case 0x75:
-            return slot09_41C920(0x9c7f, buf, len);
+            return GetString_41C920(0x9c7f, buf, len);
         case 0x77:
-            return slot09_41C920(0x9c81, buf, len);
+            return GetString_41C920(0x9c81, buf, len);
         case 0x79:
-            return slot09_41C920(0x9c82, buf, len);
+            return GetString_41C920(0x9c82, buf, len);
         case 0x7a:
-            return slot09_41C920(0x9c83, buf, len);
+            return GetString_41C920(0x9c83, buf, len);
         case 0x7b:
-            return slot09_41C920(0x9c84, buf, len);
+            return GetString_41C920(0x9c84, buf, len);
         case 0x7c:
-            return slot09_41C920(0x9c85, buf, len);
+            return GetString_41C920(0x9c85, buf, len);
         case 0x7d:
-            return slot09_41C920(0x9c86, buf, len);
+            return GetString_41C920(0x9c86, buf, len);
         case 0x7e:
-            return slot09_41C920(0x9c87, buf, len);
+            return GetString_41C920(0x9c87, buf, len);
         case 0x7f:
-            sub_5FCE14(buf, slot08_41C900(0x9c88), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c88), a3);
             break;
         case 0x80:
-            sub_5FCE14(buf, slot08_41C900(0x9c89), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c89), a3);
             break;
         case 0x81:
-            sub_5FCE14(buf, slot08_41C900(0x9c8a), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c8a), a3);
             break;
         case 0x82:
-            sub_5FCE14(buf, slot08_41C900(0x9c8b), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c8b), a3);
             break;
         case 0x83:
-            sub_5FCE14(buf, slot08_41C900(0x9c8c), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c8c), a3);
             break;
         case 0x84:
-            sub_5FCE14(buf, slot08_41C900(0x9c8d), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c8d), a3);
             break;
         case 0x85:
-            sub_5FCE14(buf, slot08_41C900(0x9c8e), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c8e), a3);
             break;
         case 0x86:
-            sub_5FCE14(buf, slot08_41C900(0x9c8f), a3);
+            sub_5FCE14(buf, GetStringStatic_020(0x9c8f), a3);
             break;
         case 0x87:
-            return slot09_41C920(0x9c90, buf, len);
+            return GetString_41C920(0x9c90, buf, len);
         case 0x88:
-            return slot09_41C920(0x9c91, buf, len);
+            return GetString_41C920(0x9c91, buf, len);
         case 0x98:
-            return slot09_41C920(0x1035, buf, len);
+            return GetString_41C920(0x1035, buf, len);
         case 0x99:
-            return slot09_41C920(0x1036, buf, len);
+            return GetString_41C920(0x1036, buf, len);
         case 0x95:
-            return slot09_41C920(0x9ca5, buf, len);
+            return GetString_41C920(0x9ca5, buf, len);
         case 0x9b:
-            return slot09_41C920(0x9ca6, buf, len);
+            return GetString_41C920(0x9ca6, buf, len);
         case 0x9c:
-            return slot09_41C920(0x9ca7, buf, len);
+            return GetString_41C920(0x9ca7, buf, len);
         case 0x9d:
-            return slot09_41C920(0x9ca8, buf, len);
+            return GetString_41C920(0x9ca8, buf, len);
         case 0x9e:
-            return slot09_41C920(0x9ca9, buf, len);
+            return GetString_41C920(0x9ca9, buf, len);
         case 0x9f:
-            return slot09_41C920(0x9caa, buf, len);
+            return GetString_41C920(0x9caa, buf, len);
         case 0xa0:
-            return slot09_41C920(0x9cab, buf, len);
+            return GetString_41C920(0x9cab, buf, len);
         case 0xa1:
-            return slot09_41C920(0x9cac, buf, len);
+            return GetString_41C920(0x9cac, buf, len);
         case 0xa2:
-            return slot09_41C920(0x9cae, buf, len);
+            return GetString_41C920(0x9cae, buf, len);
         case 0xa3:
-            return slot09_41C920(0x9caf, buf, len);
+            return GetString_41C920(0x9caf, buf, len);
         case 0xa4:
-            return slot09_41C920(0x9cb0, buf, len);
+            return GetString_41C920(0x9cb0, buf, len);
         case 0xa6:
-            return slot09_41C920(0x1020, buf, len);
+            return GetString_41C920(0x1020, buf, len);
         case 0xa7:
-            return slot09_41C920(0x1022, buf, len);
+            return GetString_41C920(0x1022, buf, len);
         case 0x2f: case 0xa8:
-            return slot09_41C920(0x1031, buf, len);
+            return GetString_41C920(0x1031, buf, len);
         case 0xa9:
-            return slot09_41C920(0x1021, buf, len);
+            return GetString_41C920(0x1021, buf, len);
         case 0x12: case 0xaa:
-            return slot09_41C920(0x1016, buf, len);
+            return GetString_41C920(0x1016, buf, len);
         }
         break;
     case 1:
         switch (id) {
         case 0x64: case 0x65: case 0x66:
-            return slot09_41C920(0x961, buf, len);
+            return GetString_41C920(0x961, buf, len);
         case 0x67:
-            return slot09_41C920(0x962, buf, len);
+            return GetString_41C920(0x962, buf, len);
         case 0x68:
-            return slot09_41C920(0x963, buf, len);
+            return GetString_41C920(0x963, buf, len);
         case 0x69:
-            return slot09_41C920(0x964, buf, len);
+            return GetString_41C920(0x964, buf, len);
         case 0x6a:
-            return slot09_41C920(0x965, buf, len);
+            return GetString_41C920(0x965, buf, len);
         default:
-            return M_41C970(kind, id, a3, buf, len);
+            return GetMessageText_41C970(kind, id, a3, buf, len);
         }
     case 0x67:
         switch (id) {
         case 1:
             switch (a3) {
             case 0x4:
-                return slot09_41C920(0xbbd, buf, len);
+                return GetString_41C920(0xbbd, buf, len);
             case 0x0:
-                return slot09_41C920(0xbb9, buf, len);
+                return GetString_41C920(0xbb9, buf, len);
             case 0x1:
-                return slot09_41C920(0xbba, buf, len);
+                return GetString_41C920(0xbba, buf, len);
             case 0x2:
-                return slot09_41C920(0xbbb, buf, len);
+                return GetString_41C920(0xbbb, buf, len);
             case 0x3:
-                return slot09_41C920(0xbbc, buf, len);
+                return GetString_41C920(0xbbc, buf, len);
             case 0x38:
-                return slot09_41C920(0xc0b, buf, len);
+                return GetString_41C920(0xc0b, buf, len);
             case 0x20:
-                return slot09_41C920(0xbe6, buf, len);
+                return GetString_41C920(0xbe6, buf, len);
             }
             break;
         case 0x65:
-            return slot09_41C920(0xbbe, buf, len);
+            return GetString_41C920(0xbbe, buf, len);
         case 0x66:
-            return slot09_41C920(0xbbf, buf, len);
+            return GetString_41C920(0xbbf, buf, len);
         case 0x67:
-            return slot09_41C920(0xbc0, buf, len);
+            return GetString_41C920(0xbc0, buf, len);
         case 0x68:
-            return slot09_41C920(0xbc1, buf, len);
+            return GetString_41C920(0xbc1, buf, len);
         case 0x6a:
-            return slot09_41C920(0xbca, buf, len);
+            return GetString_41C920(0xbca, buf, len);
         case 0x69:
-            return slot09_41C920(0xbc3, buf, len);
+            return GetString_41C920(0xbc3, buf, len);
         case 0x6e:
-            return slot09_41C920(0xc16, buf, len);
+            return GetString_41C920(0xc16, buf, len);
         case 0x3e8:
-            return slot09_41C920(0xbc2, buf, len);
+            return GetString_41C920(0xbc2, buf, len);
         }
         break;
     case 0x68:
         switch (id) {
         case 0x2:
-            return slot09_41C920(0x10d1, buf, len);
+            return GetString_41C920(0x10d1, buf, len);
         case 0x3:
-            return slot09_41C920(0x10d2, buf, len);
+            return GetString_41C920(0x10d2, buf, len);
         case 0x4:
-            return slot09_41C920(0x10d3, buf, len);
+            return GetString_41C920(0x10d3, buf, len);
         case 0x1:
-            return slot09_41C920(0x10d4, buf, len);
+            return GetString_41C920(0x10d4, buf, len);
         case 0x5:
-            return slot09_41C920(0x10d5, buf, len);
+            return GetString_41C920(0x10d5, buf, len);
         case 0x6:
-            return slot09_41C920(0x10d6, buf, len);
+            return GetString_41C920(0x10d6, buf, len);
         case 0x7:
-            return slot09_41C920(0x10d7, buf, len);
+            return GetString_41C920(0x10d7, buf, len);
         case 0x8:
-            return slot09_41C920(0x10d8, buf, len);
+            return GetString_41C920(0x10d8, buf, len);
         case 0x9:
-            return slot09_41C920(0x10d9, buf, len);
+            return GetString_41C920(0x10d9, buf, len);
         case 0xa:
-            return slot09_41C920(0x10da, buf, len);
+            return GetString_41C920(0x10da, buf, len);
         case 0xb:
-            return slot09_41C920(0x10dc, buf, len);
+            return GetString_41C920(0x10dc, buf, len);
         }
         break;
     default:
-        return M_41C970(kind, id, a3, buf, len);
+        return GetMessageText_41C970(kind, id, a3, buf, len);
     }
     buf[len - 1] = 0;
     return buf;
@@ -685,13 +685,13 @@ char* C_vt62C1E0::Text_5B2F20(int kind, int id, int a3, char* buf, int len)
 MATCH_FUNC(0x5B4240)
 int C_vt62C1E0::Get_5B4240()
 {
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
         if (field_149c != 0)
             return ((T4DF8F0*)field_149c)->field_1064;
     }
     if (mode == 7) {
-        char* p = (char*)g_66EA48.M_49F630("Scenario Editor");
+        char* p = (char*)g_66EA48.FindPanel_49F630("Scenario Editor");
         if (p != 0)
             return *(int*)(p + 0x908);
     }
@@ -701,13 +701,13 @@ int C_vt62C1E0::Get_5B4240()
 MATCH_FUNC(0x5B4290)
 int C_vt62C1E0::Get_5B4290()
 {
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
         if (field_149c != 0)
             return ((T4DF8F0*)field_149c)->field_1068;
     }
     if (mode == 7) {
-        char* p = (char*)g_66EA48.M_49F630("Scenario Editor");
+        char* p = (char*)g_66EA48.FindPanel_49F630("Scenario Editor");
         if (p != 0)
             return *(int*)(p + 0x90c);
     }
@@ -769,14 +769,14 @@ public:
 MATCH_FUNC(0x5B4420)
 void C_vt62C1E0::M_5B4420(char* text, char* name, int a3, int a4)
 {
-    T5B4420Screen* s = (T5B4420Screen*)g_66EA48.M_49F630("Status Screen");
+    T5B4420Screen* s = (T5B4420Screen*)g_66EA48.FindPanel_49F630("Status Screen");
     if (s) {
         s->Set_51D400(text, a4);
         M_41F8A0();
     } else {
         new T5B4420Screen("Status Screen", text, "scr2", 0xc384, a4);
     }
-    g_66EA48.M_49F770("Status Screen", 0);
+    g_66EA48.SetCurrentPanel_49F770("Status Screen", 0);
 }
 
 // 0x5B44D0 — load string id into a 256-byte buffer (slot +0x24), pass on to 0x5B4420.
@@ -784,7 +784,7 @@ MATCH_FUNC(0x5B44D0)
 void C_vt62C1E0::M_5B44D0(int id, char* name, int a3, int a4)
 {
     char buf[0x100];
-    slot09_41C920(id, buf, 0x100);
+    GetString_41C920(id, buf, 0x100);
     M_5B4420(buf, name, a3, a4);
 }
 
@@ -793,7 +793,7 @@ void C_vt62C1E0::M_5B44D0(int id, char* name, int a3, int a4)
 MATCH_FUNC(0x5B4520)
 void __cdecl sub_5B4520()
 {
-    g_66EA48.M_49F7C0(1);
+    g_66EA48.ReturnFromPanel_49F7C0(1);
 }
 
 #include "sim/C_vt62C1E0.hpp"
@@ -828,23 +828,23 @@ extern "C" void __cdecl sub_5F90B0(void* p);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 MATCH_FUNC(0x5B5360)
-void C_vt62C1E0::M_5B5360()
+void C_vt62C1E0::GameOver_5B5360()
 {
     char buf[260];
     char** names;
     int cur;
     char won = 0;
     char last = 0;
-    M_5BC8A0();
-    field_1D8 = 0;
+    LeaveSession_5BC8A0();
+    gameMode_1D8 = 0;
     for (int i = 0; i < 8; i++)
-        M_5BB080(i, 0);
-    if (Get9A9_4217B0() == 1 && field_41c != 0 && field_41c->field_c4 > -1
-        && ((T5B5360Prof*)field_1C)->M_464D90(field_41c->field_c8)
-        && ((T5B5360Prof*)field_1C)->M_464DB0(field_41c->field_c4)) {
+        SetRecord_5BB080(i, 0);
+    if (Get9A9_4217B0() == 1 && world_41C != 0 && world_41C->field_c4 > -1
+        && ((T5B5360Prof*)playerProfile_1C)->M_464D90(world_41C->field_c8)
+        && ((T5B5360Prof*)playerProfile_1C)->M_464DB0(world_41C->field_c4)) {
         won = 1;
-        if (M_41F840() != 0 && M_41F840()->field_a2 == 1) {
-            int n = ((T5B5360Prof*)field_1C)->M_464F00(&names, &cur);
+        if (CurrentPlayer_41F840() != 0 && CurrentPlayer_41F840()->field_a2 == 1) {
+            int n = ((T5B5360Prof*)playerProfile_1C)->M_464F00(&names, &cur);
             for (int j = 0; j < n; j++)
                 sub_5F90B0(names[j]);
             sub_5F90B0(names);
@@ -852,24 +852,24 @@ void C_vt62C1E0::M_5B5360()
                 last = 1;
         }
     }
-    if (field_41c != 0)
-        field_41c->slot_0cc();
+    if (world_41C != 0)
+        world_41C->Shutdown_0cc();
     if (Get9A9_4217B0() == 1) {
         if (won) {
             if (Get_5B4540() != 0) {
                 if (last) {
-                    if (M_5B50D0(3) == 0) {
+                    if (OpenEditor_5B50D0(3) == 0) {
                         M_41F5F0();
                         return;
                     }
                 } else {
-                    if (M_5B50D0(4) == 0) {
+                    if (OpenEditor_5B50D0(4) == 0) {
                         M_41F5F0();
                         return;
                     }
                 }
             } else {
-                if (M_5B50D0(2) == 0) {
+                if (OpenEditor_5B50D0(2) == 0) {
                     M_41F5F0();
                     return;
                 }
@@ -877,40 +877,40 @@ void C_vt62C1E0::M_5B5360()
         } else {
             char* next = (char*)this + 0x1254;
             if (*next != 0) {
-                M_5B1560(0);
+                UnregisterPanels_5B1560(0);
                 field_149c = 0;
-                g_66EA48.M_49F960("Game Screen");
+                g_66EA48.DestroyPanel_49F960("Game Screen");
                 ((Fn5B5360Sprintf)sub_5FCE14)(buf, "%s.scn", next);
                 *next = 0;
                 if (M_5BA080(buf, 0)) {
                     *next = 0;
                     return;
                 }
-                if (M_5B50D0(1) == 0) {
+                if (OpenEditor_5B50D0(1) == 0) {
                     M_41F5F0();
                     return;
                 }
             } else {
-                if (M_5B50D0(1) == 0) {
+                if (OpenEditor_5B50D0(1) == 0) {
                     M_41F5F0();
                     return;
                 }
             }
         }
     } else {
-        if (((T5B5360Comm*)field_1B0)->M_42DBB0()) {
+        if (((T5B5360Comm*)comm_1B0)->M_42DBB0()) {
             M_41F5F0();
             return;
         }
-        if (M_5B50D0(1) == 0) {
+        if (OpenEditor_5B50D0(1) == 0) {
             M_41F5F0();
             return;
         }
     }
 cleanup:
-    M_5B1560(0);
+    UnregisterPanels_5B1560(0);
     field_149c = 0;
-    g_66EA48.M_49F960("Game Screen");
+    g_66EA48.DestroyPanel_49F960("Game Screen");
     *((char*)this + 0x1254) = 0;
 }
 #endif
@@ -923,20 +923,20 @@ cleanup:
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622060.hpp"
 MATCH_FUNC(0x5B55A0)
-void C_vt62C1E0::M_5B55A0()
+void C_vt62C1E0::Restart_5B55A0()
 {
     char path[260];
     int ok;
-    g_66EA48.M_49F770("Blank Screen", 0);
-    g_66EA48.M_49F960("Status Screen");
-    M_5B1560(0);
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Status Screen");
+    UnregisterPanels_5B1560(0);
     field_149c = 0;
-    g_66EA48.M_49F960("Game Screen");
-    g_66EA48.M_49F960("Combat Comparison Run Screen");
-    field_1D8 = 0;
-    field_41c->slot_0cc();
+    g_66EA48.DestroyPanel_49F960("Game Screen");
+    g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
+    gameMode_1D8 = 0;
+    world_41C->Shutdown_0cc();
     for (int i = 1; i < 9; i++)
-        ((T5B5360Comm*)field_1B0)->M_42D5B0(i, ((int*)((char*)this + 0x1abc))[i - 1]);
+        ((T5B5360Comm*)comm_1B0)->M_42D5B0(i, ((int*)((char*)this + 0x1abc))[i - 1]);
     if (Get9D8_421790()) {
         ((Fn5B5360Sprintf)sub_5FCE14)(path, "%s.gam", name_18B4);
         if (M_5B84F0(path, 0))
@@ -949,19 +949,19 @@ void C_vt62C1E0::M_5B55A0()
             saved = *(int*)((char*)this + 0x44);
             *(int*)((char*)this + 0x44) = *(int*)((char*)this + 0x4c);
         }
-        ok = M_5B7BC0(1);
+        ok = StartGame_5B7BC0(1);
         if (IsZero928_421770() && !Get9D4_421780())
             *(int*)((char*)this + 0x44) = saved;
     }
     if (ok)
         return;
-    if (!M_5B50D0(1)) {
+    if (!OpenEditor_5B50D0(1)) {
         M_41F5F0();
         return;
     }
-    C_vt622060* p = (C_vt622060*)g_66EA48.M_49F630("Main Menu");
+    C_vt622060* p = (C_vt622060*)g_66EA48.FindPanel_49F630("Main Menu");
     if (p)
-        p->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
+        p->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
 }
 #endif
 
@@ -970,22 +970,22 @@ void C_vt62C1E0::M_5B55A0()
 // delete it again; 1 when the load worked.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5740)
-int C_vt62C1E0::M_5B5740()
+int C_vt62C1E0::TestLoadWorld_5B5740()
 {
     Hook_421E60();
     M_5B44D0(0x44d, 0, -1, 0);
     int ok = 0;
-    if (field_41c) {
-        field_41c->Destroy_0b4(1);
-        field_41c = 0;
+    if (world_41C) {
+        world_41C->Destroy_0b4(1);
+        world_41C = 0;
     }
-    field_41c = slot50_NewWorld();
-    if (field_41c) {
-        if (field_41c->Load_0c0((char*)field_24 + 0x1f8, (char*)field_24 + 0xf3))
+    world_41C = slot50_NewWorld();
+    if (world_41C) {
+        if (world_41C->Load_0c0((char*)field_24 + 0x1f8, (char*)field_24 + 0xf3))
             ok = 1;
-        if (field_41c)
-            field_41c->Destroy_0b4(1);
-        field_41c = 0;
+        if (world_41C)
+            world_41C->Destroy_0b4(1);
+        world_41C = 0;
     }
     M_5B4520();
     Hook_421EC0();
@@ -996,16 +996,16 @@ int C_vt62C1E0::M_5B5740()
 // 0x5B57F0 — create the game world (vtable +0xC8) if there is none and load
 // it from the config dir (+0x24 +0x1F8); a failed load deletes it again.
 MATCH_FUNC(0x5B57F0)
-int C_vt62C1E0::M_5B57F0()
+int C_vt62C1E0::CreateWorld_5B57F0()
 {
-    if (field_41c == 0) {
-        field_41c = slot50_NewWorld();
-        if (field_41c == 0)
+    if (world_41C == 0) {
+        world_41C = slot50_NewWorld();
+        if (world_41C == 0)
             return 0;
-        if (!field_41c->Load_0c4((char*)field_24 + 0x1f8, field_80, field_1B0)) {
-            if (field_41c)
-                field_41c->Destroy_0b4(1);
-            field_41c = 0;
+        if (!world_41C->Load_0c4((char*)field_24 + 0x1f8, soundSystem_80, comm_1B0)) {
+            if (world_41C)
+                world_41C->Destroy_0b4(1);
+            world_41C = 0;
             return 0;
         }
     }
@@ -1022,14 +1022,14 @@ MATCH_FUNC(0x5B5860)
 int C_vt62C1E0::Save_5B5860(char* name, int a2)
 {
     char buf[260];
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     Hook_421E60();
     M_5B44D0(0x453, 0, -1, 0);
     int old = GetB44_421730();
     SetB44_421720(0);
-    int ok = (unsigned char)field_41c->Save_0f0(name, a2 != 0, 0);
+    int ok = (unsigned char)world_41C->Save_0f0(name, a2 != 0, 0);
     SetB44_421720(old);
     g_6539ac = 1;
     if (!ok) {
@@ -1049,9 +1049,9 @@ int C_vt62C1E0::Save_5B5860(char* name, int a2)
     SetName_5B2EA0(buf);
     if (Get9A9_4217B0() == 1 && field_B3C == 0)
         Hook_41F730(0, 0);
-    g_66EA48.M_49F770("Game Screen", 0);
-    g_66EA48.M_49F960("Save Game Screen");
-    g_66EA48.M_49F960("Status Screen");
+    g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Save Game Screen");
+    g_66EA48.DestroyPanel_49F960("Status Screen");
     Hook_421EC0();
     return 1;
 }
@@ -1063,22 +1063,22 @@ int C_vt62C1E0::Save_5B5860(char* name, int a2)
 MATCH_FUNC(0x5B59C0)
 int C_vt62C1E0::Save_5B59C0(char* name)
 {
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     Hook_421E60();
     M_5B44D0(0x450, 0, -1, 0);
-    for (int i = 1; i < field_41c->player_count_48; i++)
-        ((S4CE590*)field_41c->obj_6c)->Set_4CE590(i - 1, 1);
-    if (!field_41c->Save_0fc(name)) {
+    for (int i = 1; i < world_41C->player_count_48; i++)
+        ((S4CE590*)world_41C->obj_6c)->Set_4CE590(i - 1, 1);
+    if (!world_41C->Save_0fc(name)) {
         Hook_421EC0();
         return 0;
     }
     if (Get9A9_4217B0() == 1)
         Hook_41F730(0, 0);
-    g_66EA48.M_49F770("Game Screen", 0);
-    g_66EA48.M_49F960("Save Game Screen");
-    g_66EA48.M_49F960("Status Screen");
+    g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Save Game Screen");
+    g_66EA48.DestroyPanel_49F960("Status Screen");
     Hook_421EC0();
     return 1;
 }
@@ -1090,7 +1090,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 #define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
 MATCH_FUNC(0x5B5AB0)
-void C_vt62C1E0::M_5B5AB0()
+void C_vt62C1E0::TimingStats_5B5AB0()
 {
 #ifndef MATCHED_NATIVE
     static unsigned int s_t = timeGetTime();
@@ -1121,7 +1121,7 @@ MATCH_FUNC(0x5B5C50)
 void C_vt62C1E0::Wrap_5B5C50()
 {
     if (*(void**)((char*)this + 0x149c))
-        (*(T4DF8F0**)((char*)this + 0x149c))->M_4DF8F0(
+        (*(T4DF8F0**)((char*)this + 0x149c))->SetChatText_4DF8F0(
             (char*)this + 0x430, (char*)this + 0x19b8);
 }
 
@@ -1131,8 +1131,8 @@ void C_vt62C1E0::Wrap_5B5C50()
 MATCH_FUNC(0x5B5C70)
 char* C_vt62C1E0::Title_5B5C70(int i)
 {
-    if (field_41c != 0 && field_41c->obj_1f4 != 0)
-        return slot08_41C900(((C_cluster_58F260*)field_41c->obj_1f4)->M_58FF79((short)i));
+    if (world_41C != 0 && world_41C->obj_1f4 != 0)
+        return GetStringStatic_020(((C_cluster_58F260*)world_41C->obj_1f4)->M_58FF79((short)i));
     return 0;
 }
 
@@ -1150,10 +1150,10 @@ struct T5B5CB0Player {
 MATCH_FUNC(0x5B5CB0)
 char* C_vt62C1E0::Name_5B5CB0(int i)
 {
-    if (field_41c != 0 && field_41c->curr_player_94 != 0) {
-        T5B5CB0Player* p = (T5B5CB0Player*)field_41c->players_4c[field_41c->curr_player_94];
+    if (world_41C != 0 && world_41C->curr_player_94 != 0) {
+        T5B5CB0Player* p = (T5B5CB0Player*)world_41C->players_4c[world_41C->curr_player_94];
         if (i < p->count_70 && i > -1 && p->entries_74 != 0)
-            return slot08_41C900(p->entries_74[i]->name_c);
+            return GetStringStatic_020(p->entries_74[i]->name_c);
     }
     return 0;
 }
@@ -1252,7 +1252,7 @@ extern int g_75fe04[9];
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
 extern unsigned char g_65e3c7;
 extern unsigned char g_772224;
-#define PL_5B5D00(i) (((T5B5D00Player**)field_41c->players_4c)[i])
+#define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)field_149c)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_664520)
 #define LOG_5B5D00 ((T5B5D00Log*)g_664524)
@@ -1267,29 +1267,29 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     T5B5D00Map* m;
     int i;
 
-    if (player == field_41c->curr_player_94 && field_149c != 0)
+    if (player == world_41C->curr_player_94 && field_149c != 0)
         __asm nop
     switch (msg) {
     case 100:
         if ((a3 == 0x65 || a3 == 0x66 || a3 == 0x67) && field_149c != 0) {
-            if (player != field_41c->curr_player_94)
-                M_4222C0(2, 0, 0);
-            sub_5FCE14(buf, slot08_41C900(a3 + 0xb77), PL_5B5D00(player)->name_98);
+            if (player != world_41C->curr_player_94)
+                PlaySound_4222C0(2, 0, 0);
+            sub_5FCE14(buf, GetStringStatic_020(a3 + 0xb77), PL_5B5D00(player)->name_98);
             SCR_5B5D00->Sound_4DCB10(buf, 1);
         }
-        if (player != field_41c->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
         if (a3 == 0x65 || a3 == 0x66 || a3 == 0x67)
-            M_4222C0(5, 0, 0);
+            PlaySound_4222C0(5, 0, 0);
         else
-            M_4222C0(0x1b, 0, 0);
-        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 != 2) {
-            if (field_B48) {
-                sub_5FCE14(fmt, "%s", slot08_41C900(0x29125));
+            PlaySound_4222C0(0x1b, 0, 0);
+        if (PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2) {
+            if (helpMode_B48) {
+                sub_5FCE14(fmt, "%s", GetStringStatic_020(0x29125));
                 sub_5FCE14(buf, fmt, Title_5B5C70(a3));
                 LOG_5B5D00->M_422A80(0, buf, -1, 1);
             }
-            o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+            o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         }
@@ -1297,27 +1297,27 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 102:
     case 105:
-        if (player != field_41c->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
         if (o && o->master_08->class_16 != 0x32 && o->master_08->class_16 != 0x1b
-            && PL_5B5D00(field_41c->curr_player_94)->state_a2 != 2) {
+            && PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2) {
             if (msg == 0x69) {
-                if (field_B48) {
+                if (helpMode_B48) {
                     if (o->master_08->id_10 == 0x165) {
-                        sub_5FCE14(fmt, "%s", slot08_41C900(0x2912a));
+                        sub_5FCE14(fmt, "%s", GetStringStatic_020(0x2912a));
                         LOG_5B5D00->M_422A80(0, fmt, -1, 1);
                     } else if (o->master_08->id_10 == 0x116) {
-                        sub_5FCE14(fmt, "%s", slot08_41C900(0x2912b));
+                        sub_5FCE14(fmt, "%s", GetStringStatic_020(0x2912b));
                         LOG_5B5D00->M_422A80(0, fmt, -1, 1);
                     } else {
-                        sub_5FCE14(fmt, "%s", slot08_41C900(0x29126));
+                        sub_5FCE14(fmt, "%s", GetStringStatic_020(0x29126));
                         sub_5FCE14(buf, fmt, Name_5B5CB0(a3));
                         LOG_5B5D00->M_422A80(0, buf, -1, 1);
                     }
                 }
-            } else if (msg == 0x66 && field_B48) {
-                sub_5FCE14(fmt, "%s", slot08_41C900(0x29127));
+            } else if (msg == 0x66 && helpMode_B48) {
+                sub_5FCE14(fmt, "%s", GetStringStatic_020(0x29127));
                 sub_5FCE14(buf, fmt, Name_5B5CB0(a3));
                 LOG_5B5D00->M_422A80(0, buf, -1, 1);
             }
@@ -1329,15 +1329,15 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 138:
         if (field_149c == 0)
             break;
-        M_4222C0(0x2d, 0, 0);
-        LOG_5B5D00->M_422A80(0, slot08_41C900(0xc1a), -1, 1);
+        PlaySound_4222C0(0x2d, 0, 0);
+        LOG_5B5D00->M_422A80(0, GetStringStatic_020(0xc1a), -1, 1);
         SCR_5B5D00->M_4DF6B0();
         return;
     case 136:
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
-        if (player == field_41c->curr_player_94 && field_149c != 0) {
-            M_4222C0(3, 0, 0);
-            slot_010(0x67, 0x6e, a3, (int)buf, 0x100);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        if (player == world_41C->curr_player_94 && field_149c != 0) {
+            PlaySound_4222C0(3, 0, 0);
+            GetMessageText_028(0x67, 0x6e, a3, (int)buf, 0x100);
             SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
@@ -1345,10 +1345,10 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         PL_5B5D00(o->owner_0c->id_9c)->Notify_11C(o->owner_0c->id_9c, o->owner_0c->id_9c, msg, o->id_04, 0, 0);
         return;
     case 104:
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
-        if (player == field_41c->curr_player_94 && field_149c != 0) {
-            M_4222C0(3, 0, 0);
-            slot_010(0x67, 0x3e8, a3, (int)buf, 0x100);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        if (player == world_41C->curr_player_94 && field_149c != 0) {
+            PlaySound_4222C0(3, 0, 0);
+            GetMessageText_028(0x67, 0x3e8, a3, (int)buf, 0x100);
             SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
@@ -1368,28 +1368,28 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         slot_017(0xbc0, player);
         return;
     case 4:
-        if (Get_422210(player) == field_41c->curr_player_94 || field_149c == 0 || g_75fe04[player])
+        if (Get_422210(player) == world_41C->curr_player_94 || field_149c == 0 || g_75fe04[player])
             break;
         g_75fe04[player] = 1;
         if (Get_422210(player) <= 0 || g_75fdf8[player])
             break;
         g_75fdf8[player] = 1;
-        M_4222C0(7, 0, 0);
-        slot09_41C920(0xbc4, fmt, 0x100);
+        PlaySound_4222C0(7, 0, 0);
+        GetString_41C920(0xbc4, fmt, 0x100);
         sub_5FCE14(buf, fmt, PL_5B5D00(Get_422210(player))->name_98);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 5:
-        if (player == field_41c->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
+        if (player == world_41C->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
             break;
         if (field_149c == 0 || player <= 0 || g_75fdf8[player])
             break;
         g_75fdf8[player] = 1;
-        M_4222C0(6, 0, 0);
+        PlaySound_4222C0(6, 0, 0);
         if (a3)
-            slot09_41C920(0xbc4, fmt, 0x100);
+            GetString_41C920(0xbc4, fmt, 0x100);
         else
-            slot09_41C920(0xbc5, fmt, 0x100);
+            GetString_41C920(0xbc5, fmt, 0x100);
         buf[0] = 0;
         if (a4) {
             if (COMM_5B5D00->M_42DB70(a4))
@@ -1402,13 +1402,13 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 9:
-        if (player == field_41c->curr_player_94 && a4 == COMM_5B5D00->M_42D470())
+        if (player == world_41C->curr_player_94 && a4 == COMM_5B5D00->M_42D470())
             break;
         if (field_149c == 0 || a4 <= 0 || g_75fde0[a4])
             break;
         g_75fde0[a4] = 1;
-        M_4222C0(6, 0, 0);
-        slot09_41C920(0xbc5, fmt, 0x100);
+        PlaySound_4222C0(6, 0, 0);
+        GetString_41C920(0xbc5, fmt, 0x100);
         buf[0] = 0;
         if (!COMM_5B5D00->M_42DB70(a4))
             break;
@@ -1416,34 +1416,34 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 6:
-        if (player == field_41c->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
+        if (player == world_41C->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
             break;
         if (field_149c == 0)
             break;
-        M_4222C0(6, 0, 0);
+        PlaySound_4222C0(6, 0, 0);
         if (player <= 0 || g_75fdec[player])
             break;
         g_75fdec[player] = 1;
-        slot09_41C920(0xbc6, fmt, 0x100);
+        GetString_41C920(0xbc6, fmt, 0x100);
         sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 7:
-        if (a3 != field_41c->curr_player_94 || field_149c == 0)
+        if (a3 != world_41C->curr_player_94 || field_149c == 0)
             break;
-        M_4222C0(4, 0, 0);
+        PlaySound_4222C0(4, 0, 0);
         switch (a4) {
         case 0:
-            slot09_41C920(0xbc8, fmt, 0x100);
+            GetString_41C920(0xbc8, fmt, 0x100);
             break;
         case 1:
-            slot09_41C920(0xbc7, fmt, 0x100);
+            GetString_41C920(0xbc7, fmt, 0x100);
             break;
         case 3:
-            slot09_41C920(0xbc1, fmt, 0x100);
+            GetString_41C920(0xbc1, fmt, 0x100);
             break;
         default:
-            slot09_41C920(0xbc9, fmt, 0x100);
+            GetString_41C920(0xbc9, fmt, 0x100);
             break;
         }
         sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98, a5);
@@ -1452,17 +1452,17 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 8:
         if (field_149c != 0)
             SCR_5B5D00->M_4E0110();
-        if (a3 != field_41c->curr_player_94 || field_149c == 0)
+        if (a3 != world_41C->curr_player_94 || field_149c == 0)
             break;
         switch (a4) {
         case 0:
-            slot09_41C920(0xbd2, fmt, 0x100);
+            GetString_41C920(0xbd2, fmt, 0x100);
             break;
         case 1:
-            slot09_41C920(0xbd1, fmt, 0x100);
+            GetString_41C920(0xbd1, fmt, 0x100);
             break;
         case 3:
-            slot09_41C920(0xbd3, fmt, 0x100);
+            GetString_41C920(0xbd3, fmt, 0x100);
             break;
         }
         sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98);
@@ -1471,88 +1471,88 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 108:
         if (field_149c == 0)
             break;
-        M_4222C0(8, 0, 0);
-        if (player == field_41c->curr_player_94) {
-            slot09_41C920(0xbf2, buf, 0x100);
+        PlaySound_4222C0(8, 0, 0);
+        if (player == world_41C->curr_player_94) {
+            GetString_41C920(0xbf2, buf, 0x100);
             SCR_5B5D00->Sound_4DCB10(buf, 1);
         } else {
             p = PL_5B5D00(player);
-            slot09_41C920(0xbcb, fmt, 0x100);
+            GetString_41C920(0xbcb, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98);
             SCR_5B5D00->Sound_4DCB10(buf, 1);
         }
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
         if (!o)
             break;
-        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 != 2 && SCR_5B5D00->map_1068)
+        if (PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2 && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
-        if (field_41c->field_200)
+        if (world_41C->field_200)
             break;
-        for (i = 1; i < field_41c->player_count_48; i++)
+        for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(o->owner_0c->id_9c, i, 0x6c, o->id_04, 0, 0);
         return;
     case 109:
         if (field_149c == 0)
             break;
         p = PL_5B5D00(player);
-        cur = PL_5B5D00(field_41c->curr_player_94);
-        M_4222C0(9, 0, 0);
+        cur = PL_5B5D00(world_41C->curr_player_94);
+        PlaySound_4222C0(9, 0, 0);
         if (p == cur) {
-            if (!field_41c->field_200) {
-                slot09_41C920(0xbcc, fmt, 0x100);
+            if (!world_41C->field_200) {
+                GetString_41C920(0xbcc, fmt, 0x100);
                 sub_5FCE14(buf, fmt, a3 / 10);
             } else {
-                slot09_41C920(0xbee, buf, 0x100);
+                GetString_41C920(0xbee, buf, 0x100);
             }
         } else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c)) {
-            if (!field_41c->field_200) {
-                slot09_41C920(0xbcd, fmt, 0x100);
+            if (!world_41C->field_200) {
+                GetString_41C920(0xbcd, fmt, 0x100);
                 sub_5FCE14(buf, fmt, p->name_98, a3 / 10);
             } else {
-                slot09_41C920(0xbef, fmt, 0x100);
+                GetString_41C920(0xbef, fmt, 0x100);
                 sub_5FCE14(buf, fmt, p->name_98);
             }
-        } else if (!field_41c->field_200) {
-            slot09_41C920(0xbce, fmt, 0x100);
+        } else if (!world_41C->field_200) {
+            GetString_41C920(0xbce, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98, a3 / 10);
             SCR_5B5D00->Set_4E8290(p->id_9c, 1);
         } else {
-            slot09_41C920(0xbef, fmt, 0x100);
+            GetString_41C920(0xbef, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98);
         }
-        if (!field_41c->field_200)
-            for (i = 1; i < field_41c->player_count_48; i++)
+        if (!world_41C->field_200)
+            for (i = 1; i < world_41C->player_count_48; i++)
                 PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x6d, 0, 0, 0);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         SCR_5B5D00->M_4E0110();
-        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+        if (PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
     case 110:
-        if (field_149c == 0 || field_41c->field_200)
+        if (field_149c == 0 || world_41C->field_200)
             break;
-        M_4222C0(10, 0, 0);
+        PlaySound_4222C0(10, 0, 0);
         p = PL_5B5D00(player);
-        cur = PL_5B5D00(field_41c->curr_player_94);
+        cur = PL_5B5D00(world_41C->curr_player_94);
         if (p == cur) {
-            slot09_41C920(0xbcf, buf, 0x100);
+            GetString_41C920(0xbcf, buf, 0x100);
         } else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c)) {
-            slot09_41C920(0xbd0, fmt, 0x100);
+            GetString_41C920(0xbd0, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98);
         } else {
-            slot09_41C920(0xbd0, fmt, 0x100);
+            GetString_41C920(0xbd0, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98);
         }
-        for (i = 1; i < field_41c->player_count_48; i++)
+        for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x6e, 0, 0, 0);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         SCR_5B5D00->M_4E0110();
-        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+        if (PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
@@ -1561,69 +1561,69 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (field_149c == 0)
             break;
         p = PL_5B5D00(player);
-        cur = PL_5B5D00(field_41c->curr_player_94);
+        cur = PL_5B5D00(world_41C->curr_player_94);
         if (p == cur)
             break;
         if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
             break;
-        M_4222C0(0xb, 0, 0);
-        sub_5FCE14(buf, slot09_41C920(0xc20, fmt, 0x100), a3 / 10);
+        PlaySound_4222C0(0xb, 0, 0);
+        sub_5FCE14(buf, GetString_41C920(0xc20, fmt, 0x100), a3 / 10);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 143:
     case 144:
         if (field_149c == 0)
             break;
-        M_4222C0(0xb, 0, 0);
-        sub_5FCE14(buf, slot09_41C920(0xc24, fmt, 0x100), a3 / 10);
+        PlaySound_4222C0(0xb, 0, 0);
+        sub_5FCE14(buf, GetString_41C920(0xc24, fmt, 0x100), a3 / 10);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 114:
         if (field_149c == 0)
             break;
-        M_4222C0(0xb, 0, 0);
+        PlaySound_4222C0(0xb, 0, 0);
         p = PL_5B5D00(player);
-        cur = PL_5B5D00(field_41c->curr_player_94);
-        if (!field_41c->field_200) {
+        cur = PL_5B5D00(world_41C->curr_player_94);
+        if (!world_41C->field_200) {
             if (p == cur)
-                sub_5FCE14(buf, slot09_41C920(0xbd4, fmt, 0x100), a3 / 10);
+                sub_5FCE14(buf, GetString_41C920(0xbd4, fmt, 0x100), a3 / 10);
             else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
-                sub_5FCE14(buf, slot09_41C920(0xbd4, fmt, 0x100), a3 / 10);
+                sub_5FCE14(buf, GetString_41C920(0xbd4, fmt, 0x100), a3 / 10);
             else
-                sub_5FCE14(buf, slot09_41C920(0xbd5, fmt, 0x100), a3 / 10);
+                sub_5FCE14(buf, GetString_41C920(0xbd5, fmt, 0x100), a3 / 10);
         } else {
-            sub_5FCE14(buf, slot09_41C920(0xbf0, fmt, 0x100));
+            sub_5FCE14(buf, GetString_41C920(0xbf0, fmt, 0x100));
         }
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         SCR_5B5D00->M_4E0110();
-        for (i = 1; i < field_41c->player_count_48; i++)
+        for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x72, 0, 0, 0);
-        if (field_41c->field_200)
+        if (world_41C->field_200)
             break;
         {
-            for (int pl = 1; pl < field_41c->player_count_48; pl++) {
+            for (int pl = 1; pl < world_41C->player_count_48; pl++) {
                 T5B5D00List* l = PL_5B5D00(pl)->list_78;
                 T5B5D00Obj** items = l->items_4;
                 int n = l->count_8;
                 for (int k = 0; k < n; k++) {
                     if (items[k]->master_08->id_10 == 0x68 && items[k]->f1f0 > 0)
-                        for (int j = 1; j < field_41c->player_count_48; j++)
+                        for (int j = 1; j < world_41C->player_count_48; j++)
                             PL_5B5D00(j)->M_A4(0xc9, items[k]->x_38, items[k]->y_3c, items[k]->z_40, 0);
                 }
             }
         }
         return;
     case 115:
-        if (field_149c == 0 || field_41c->field_200)
+        if (field_149c == 0 || world_41C->field_200)
             break;
-        M_4222C0(0xc, 0, 0);
+        PlaySound_4222C0(0xc, 0, 0);
         p = PL_5B5D00(player);
-        slot09_41C920(0xbd6, buf, 0x100);
+        GetString_41C920(0xbd6, buf, 0x100);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         SCR_5B5D00->M_4E0110();
-        for (i = 1; i < field_41c->player_count_48; i++)
+        for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x73, 0, 0, 0);
-        for (i = 1; i < field_41c->player_count_48; i++) {
+        for (i = 1; i < world_41C->player_count_48; i++) {
             T5B5D00List* l = PL_5B5D00(i)->list_78;
             T5B5D00Obj** items = l->items_4;
             int n = l->count_8;
@@ -1641,29 +1641,29 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 116:
         if (field_149c == 0)
             break;
-        M_4222C0(0xb, 0, 0);
+        PlaySound_4222C0(0xb, 0, 0);
         p = PL_5B5D00(player);
-        cur = PL_5B5D00(field_41c->curr_player_94);
-        if (!field_41c->field_200) {
+        cur = PL_5B5D00(world_41C->curr_player_94);
+        if (!world_41C->field_200) {
             if (p == cur)
-                slot09_41C920(0xbd9, buf, 0x100);
+                GetString_41C920(0xbd9, buf, 0x100);
             else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
-                slot09_41C920(0xbd9, buf, 0x100);
+                GetString_41C920(0xbd9, buf, 0x100);
             else
-                slot09_41C920(0xbda, buf, 0x100);
+                GetString_41C920(0xbda, buf, 0x100);
         } else {
-            slot09_41C920(0xbf1, buf, 0x100);
+            GetString_41C920(0xbf1, buf, 0x100);
         }
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         SCR_5B5D00->M_4E0110();
-        for (i = 1; i < field_41c->player_count_48; i++)
+        for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x74, 0, 0, 0);
         return;
     case 117:
-        if (field_149c == 0 || field_41c->field_200)
+        if (field_149c == 0 || world_41C->field_200)
             break;
-        M_4222C0(0xc, 0, 0);
-        slot09_41C920(0xbdb, buf, 0x100);
+        PlaySound_4222C0(0xc, 0, 0);
+        GetString_41C920(0xbdb, buf, 0x100);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         SCR_5B5D00->M_4E0110();
         return;
@@ -1671,18 +1671,18 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         slot_017(0xbe7, player);
         return;
     case 119:
-        if (player != field_41c->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
-        M_4222C0(3, 0, 0);
+        PlaySound_4222C0(3, 0, 0);
         switch (a3) {
         default:
-            slot09_41C920(0xbe8, buf, 0x100);
+            GetString_41C920(0xbe8, buf, 0x100);
             break;
         case 2:
-            slot09_41C920(0xc0e, buf, 0x100);
+            GetString_41C920(0xc0e, buf, 0x100);
             break;
         case 1:
-            slot09_41C920(0xc0f, buf, 0x100);
+            GetString_41C920(0xc0f, buf, 0x100);
             break;
         }
         SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
@@ -1697,11 +1697,11 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         slot_017(0xbeb, player);
         return;
     case 123:
-        if (field_149c == 0 || player == field_41c->curr_player_94 || a3 != field_41c->curr_player_94)
+        if (field_149c == 0 || player == world_41C->curr_player_94 || a3 != world_41C->curr_player_94)
             break;
-        M_4222C0(0xe, 0, 0);
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
-        if (!o || PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+        PlaySound_4222C0(0xe, 0, 0);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        if (!o || PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
         m = (T5B5D00Map*)slot_012();
         if (!m)
@@ -1709,11 +1709,11 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         m->AddPing_5C3260(o, 1);
         return;
     case 137:
-        if (field_149c == 0 || a3 != field_41c->curr_player_94)
+        if (field_149c == 0 || a3 != world_41C->curr_player_94)
             break;
-        M_4222C0(0xd, 0, 0);
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a4);
-        if (!o || PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+        PlaySound_4222C0(0xd, 0, 0);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        if (!o || PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
         m = (T5B5D00Map*)slot_012();
         if (!m)
@@ -1723,31 +1723,31 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 139:
         if (field_149c == 0)
             break;
-        if (!PL_5B5D00(player)->M_18(field_41c->curr_player_94))
+        if (!PL_5B5D00(player)->M_18(world_41C->curr_player_94))
             break;
-        M_4222C0(0x30, 0, 0);
-        SCR_5B5D00->Sound_4DCB10(slot08_41C900(0xc1b), 1);
+        PlaySound_4222C0(0x30, 0, 0);
+        SCR_5B5D00->Sound_4DCB10(GetStringStatic_020(0xc1b), 1);
         return;
     case 145:
         if (field_149c == 0)
             break;
-        if (!PL_5B5D00(player)->M_18(field_41c->curr_player_94))
+        if (!PL_5B5D00(player)->M_18(world_41C->curr_player_94))
             break;
-        M_4222C0(0x30, 0, 0);
-        SCR_5B5D00->Sound_4DCB10(slot08_41C900(0x2912e), 1);
+        PlaySound_4222C0(0x30, 0, 0);
+        SCR_5B5D00->Sound_4DCB10(GetStringStatic_020(0x2912e), 1);
         return;
     case 130:
     case 131:
         if (field_149c == 0)
             break;
         p = PL_5B5D00(player);
-        cur = PL_5B5D00(field_41c->curr_player_94);
+        cur = PL_5B5D00(world_41C->curr_player_94);
         if (p == cur)
             break;
         if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
             break;
-        M_4222C0(0xb, 0, 0);
-        sub_5FCE14(buf, slot08_41C900(0xc21), p->name_98, a3 / 10);
+        PlaySound_4222C0(0xb, 0, 0);
+        sub_5FCE14(buf, GetStringStatic_020(0xc21), p->name_98, a3 / 10);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 133:
@@ -1764,7 +1764,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         int k;
         int id;
         unsigned char c;
-        if (player != field_41c->curr_player_94)
+        if (player != world_41C->curr_player_94)
             break;
         switch (a3) {
         case 4: k = 0; id = 0xc03; break;
@@ -1780,11 +1780,11 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             c = ((unsigned char*)this)[0x1c68 + k];
             if (!c) {
                 if (k == 0 || k == 1)
-                    M_4222C0(0x24, 0, 0);
+                    PlaySound_4222C0(0x24, 0, 0);
                 else
-                    M_4222C0(0x12, 0, 0);
+                    PlaySound_4222C0(0x12, 0, 0);
                 if (field_149c != 0) {
-                    slot09_41C920(id, buf, 0x100);
+                    GetString_41C920(id, buf, 0x100);
                     SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
                     if (g_75fc5c)
                         g_75fc5c->M_5A72E0(k, 1);
@@ -1805,31 +1805,31 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     }
     case 126:
-        if (player != field_41c->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
-        M_4222C0(3, 0, 0);
-        slot_010(0x67, 1, 1, (int)buf, 0x100);
+        PlaySound_4222C0(3, 0, 0);
+        GetMessageText_028(0x67, 1, 1, (int)buf, 0x100);
         SCR_5B5D00->M_4DF960(1, buf, g_65e3c7, g_772224);
         return;
     case 140:
-        if (player != field_41c->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
-        M_4222C0(0x2e, 0, 0);
-        if (field_B48)
-            LOG_5B5D00->M_422A80(0, slot08_41C900(0x2912c), -1, 1);
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a3);
+        PlaySound_4222C0(0x2e, 0, 0);
+        if (helpMode_B48)
+            LOG_5B5D00->M_422A80(0, GetStringStatic_020(0x2912c), -1, 1);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a3);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
     case 127:
-        if (player != field_41c->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
-        M_4222C0(0x19, 0, 0);
-        if (PL_5B5D00(field_41c->curr_player_94)->state_a2 == 2)
+        PlaySound_4222C0(0x19, 0, 0);
+        if (PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
-        if (field_B48)
-            LOG_5B5D00->M_422A80(0, slot08_41C900(0x290a4), -1, 1);
-        o = (T5B5D00Obj*)field_41c->GetObject_5EA420(a3);
+        if (helpMode_B48)
+            LOG_5B5D00->M_422A80(0, GetStringStatic_020(0x290a4), -1, 1);
+        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a3);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
@@ -1917,7 +1917,7 @@ void C_vt62C1E0::M_5BAB10(int a1)
 
 // 0x5BAC30 — read the game settings back into a 0x5BAB10 block via the getters.
 MATCH_FUNC(0x5BAC30)
-void C_vt62C1E0::M_5BAC30(int a1)
+void C_vt62C1E0::ReadSettings_5BAC30(int a1)
 {
     T5BAB10Settings* s = (T5BAB10Settings*)a1;
     s->f00 = Get_5BAD70();
@@ -2228,9 +2228,9 @@ unsigned char* C_vt62C1E0::Clear_5BB230()
 // 0x5BC2E0 — slot +0x118 override: while a video plays (mode 1) Esc ends it
 // and Enter/Space end it too (0x5B4B10 flag 0 / 1); else pass (1).
 MATCH_FUNC(0x5BC2E0)
-int C_vt62C1E0::M_5BC2E0(int key, int a2, int a3, int a4, int a5)
+int C_vt62C1E0::HandleKey_5BC2E0(int key, int a2, int a3, int a4, int a5)
 {
-    if (field_1D8 == 1) {
+    if (gameMode_1D8 == 1) {
         switch (key) {
         case 0x1b:
             Hook_5B4B10(0);
@@ -2250,9 +2250,9 @@ int C_vt62C1E0::M_5BC2E0(int key, int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x5BC320)
 int C_vt62C1E0::M_5BC320()
 {
-    if (field_1B0 != 0) {
-        M_5BC8A0();
-        field_1D8 = 0;
+    if (comm_1B0 != 0) {
+        LeaveSession_5BC8A0();
+        gameMode_1D8 = 0;
     }
     return 1;
 }
@@ -2268,11 +2268,11 @@ struct T5BC350Player {
 MATCH_FUNC(0x5BC350)
 char* C_vt62C1E0::Title_5BC350()
 {
-    if (((T5BC350Player*)field_41c->players_4c[field_41c->curr_player_94])->state_a2 == 1) {
-        slot09_41C920(0x47e, g_75fcc4, 0x100);
+    if (((T5BC350Player*)world_41C->players_4c[world_41C->curr_player_94])->state_a2 == 1) {
+        GetString_41C920(0x47e, g_75fcc4, 0x100);
         return g_75fcc4;
     }
-    slot09_41C920(0x47f, g_75fcc4, 0x100);
+    GetString_41C920(0x47f, g_75fcc4, 0x100);
     return g_75fcc4;
 }
 
@@ -2286,7 +2286,7 @@ MATCH_FUNC(0x5BC3A0)
 int C_vt62C1E0::M_5BC3A0(int civ)
 {
     char buf[10];
-    slot09_41C920((civ * 5 + 0x447) * 4, buf, 10);
+    GetString_41C920((civ * 5 + 0x447) * 4, buf, 10);
     int n = sub_5FD067(buf);
     if (n == 0)
         return -1;
@@ -2327,7 +2327,7 @@ void C_vt62C1E0::Clear_5BC460()
 extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
 extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, unsigned wp, long lp);
 MATCH_FUNC(0x5BC480)
-long C_vt62C1E0::M_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp)
+long C_vt62C1E0::VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp)
 {
     switch (msg) {
     case 0x200:
@@ -2338,7 +2338,7 @@ long C_vt62C1E0::M_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp)
         Hook_5B4B10(1);
         return 0;
     }
-    return CallWindowProcA(field_1468, hwnd, msg, wp, lp);
+    return CallWindowProcA(videoProc_1468, hwnd, msg, wp, lp);
 }
 #endif
 
@@ -2363,7 +2363,7 @@ extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 
 // 0x5BB080 — clear or copy the 0x1F-stride record at +0x10A8.
 MATCH_FUNC(0x5BB080)
-void C_vt62C1E0::M_5BB080(int a1, char* a2)
+void C_vt62C1E0::SetRecord_5BB080(int a1, char* a2)
 {
     if (a2 == 0) {
         *(char*)((char*)this + a1 * 0x1f + 0x10a8) = 0;
@@ -2396,71 +2396,71 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetClassLongA(void* hwn
 extern int g_669558;
 extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
-#define DRAW_5BC550 ((C_cluster_45DF20*)field_68)
+#define DRAW_5BC550 ((C_cluster_45DF20*)drawSystem_68)
 MATCH_FUNC(0x5BC550)
-int C_vt62C1E0::M_5BC550()
+int C_vt62C1E0::StartVideo_5BC550()
 {
-    if (field_1474)
+    if (videoPlaying_1474)
         return 1;
-    g_66EA48.M_49F770("Blank Screen", 0);
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
     M_41F920();
-    field_1478 = 1;
-    field_147c = 0;
+    videoDouble_1478 = 1;
+    modeSwitched_147c = 0;
     field_1480 = 0;
-    field_148c = DRAW_5BC550->field_08;
-    if (DRAW_5BC550->field_3d == 2) {
+    savedPalette_148c = DRAW_5BC550->gdi_pal_08;
+    if (DRAW_5BC550->screen_mode_3d == 2) {
         SetCursor(0);
-        SetClassLongA(field_28, -12, 0);
-        field_1E8->Detach_48A610();
-        field_1484 = DRAW_5BC550->field_2c;
-        field_1488 = DRAW_5BC550->field_30;
+        SetClassLongA(hwnd_28, -12, 0);
+        mousePtr_1E8->Detach_48A610();
+        savedWidth_1484 = DRAW_5BC550->width_2c;
+        savedHeight_1488 = DRAW_5BC550->height_30;
         if (!M_422180((int)"8BITVIDEO")) {
-            if (!field_147c) {
+            if (!modeSwitched_147c) {
                 if (DRAW_5BC550->HasMode_45E2C0(640, 480, 16)) {
-                    field_147c = DRAW_5BC550->SetMode_45E7E0(640, 480, 16);
-                    if (field_147c) {
-                        field_1478 = 1;
+                    modeSwitched_147c = DRAW_5BC550->SetMode_45E7E0(640, 480, 16);
+                    if (modeSwitched_147c) {
+                        videoDouble_1478 = 1;
                         field_1480 = 1;
                     }
                 }
             }
-            if (!field_147c) {
+            if (!modeSwitched_147c) {
                 if (DRAW_5BC550->HasMode_45E2C0(800, 600, 16)) {
-                    field_147c = DRAW_5BC550->SetMode_45E7E0(800, 600, 16);
-                    if (field_147c) {
-                        field_1478 = 1;
+                    modeSwitched_147c = DRAW_5BC550->SetMode_45E7E0(800, 600, 16);
+                    if (modeSwitched_147c) {
+                        videoDouble_1478 = 1;
                         field_1480 = 1;
                     }
                 }
             }
-            if (!field_147c) {
+            if (!modeSwitched_147c) {
                 if (DRAW_5BC550->HasMode_45E2C0(800, 600, 8)) {
-                    field_147c = DRAW_5BC550->SetMode_45E7E0(800, 600, 8);
-                    if (field_147c) {
-                        field_1478 = 1;
+                    modeSwitched_147c = DRAW_5BC550->SetMode_45E7E0(800, 600, 8);
+                    if (modeSwitched_147c) {
+                        videoDouble_1478 = 1;
                         field_1480 = 0;
                     }
                 }
             }
         } else {
             if (DRAW_5BC550->HasMode_45E2C0(640, 480, 8)) {
-                field_147c = DRAW_5BC550->SetMode_45E7E0(640, 480, 8);
-                if (field_147c)
-                    field_1478 = 1;
+                modeSwitched_147c = DRAW_5BC550->SetMode_45E7E0(640, 480, 8);
+                if (modeSwitched_147c)
+                    videoDouble_1478 = 1;
             }
-            if (!field_147c) {
+            if (!modeSwitched_147c) {
                 if (DRAW_5BC550->HasMode_45E2C0(800, 600, 8)) {
-                    field_147c = DRAW_5BC550->SetMode_45E7E0(800, 600, 8);
-                    if (field_147c)
-                        field_1478 = 1;
+                    modeSwitched_147c = DRAW_5BC550->SetMode_45E7E0(800, 600, 8);
+                    if (modeSwitched_147c)
+                        videoDouble_1478 = 1;
                 }
             }
         }
     }
-    ((Fn5BC550Log)sub_4378C0)(g_669558, "video_changed_res=%d, double_size=%d", field_147c, field_1478);
-    slot03_41BC00(1);
-    slot_046();
-    field_1474 = 1;
+    ((Fn5BC550Log)sub_4378C0)(g_669558, "video_changed_res=%d, double_size=%d", modeSwitched_147c, videoDouble_1478);
+    SetGameMode_00C(1);
+    Shutdown_0B8();
+    videoPlaying_1474 = 1;
     return 1;
 }
 #undef DRAW_5BC550
@@ -2475,29 +2475,29 @@ int C_vt62C1E0::M_5BC550()
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rc, int erase);
 extern int (__stdcall *g_61c308)(int a1, int a2);                         // LoadCursorA
 MATCH_FUNC(0x5BC7C0)
-void C_vt62C1E0::M_5BC7C0()
+void C_vt62C1E0::EndVideo_5BC7C0()
 {
-    if (field_1474 == 0)
+    if (videoPlaying_1474 == 0)
         return;
-    if (field_147c != 0) {
-        ((C_cluster_45DF20*)field_68)->SetMode_45E7E0(field_1484, field_1488, 8);
-        ((C_cluster_45DF20*)field_68)->Clear_45E8F0();
-        ((C_cluster_45F5C0*)field_68)->M_45F5C0(field_148c);
-        field_147c = 0;
-        ((C_cluster_45DF20*)field_68)->Restore_45E930();
-        ((C_cluster_45DF20*)field_68)->Clear_45EA60();
+    if (modeSwitched_147c != 0) {
+        ((C_cluster_45DF20*)drawSystem_68)->SetMode_45E7E0(savedWidth_1484, savedHeight_1488, 8);
+        ((C_cluster_45DF20*)drawSystem_68)->Clear_45E8F0();
+        ((C_cluster_45F5C0*)drawSystem_68)->SetPalette_45F5C0(savedPalette_148c);
+        modeSwitched_147c = 0;
+        ((C_cluster_45DF20*)drawSystem_68)->Restore_45E930();
+        ((C_cluster_45DF20*)drawSystem_68)->Clear_45EA60();
         M_41F470();
         *(int*)ADDR(0x6645ac) = 1;
     }
-    ((C_cluster_45DF20*)field_68)->Clear_45E8F0();
-    ((C_cluster_45F5C0*)field_68)->M_45F5C0(field_148c);
+    ((C_cluster_45DF20*)drawSystem_68)->Clear_45E8F0();
+    ((C_cluster_45F5C0*)drawSystem_68)->SetPalette_45F5C0(savedPalette_148c);
     Mark_422420();
-    InvalidateRect(field_28, 0, 1);
-    slot03_41BC00(2);
+    InvalidateRect(hwnd_28, 0, 1);
+    SetGameMode_00C(2);
     slot_047();
-    M_41FA40(g_61c308(0, 0x7f00));
+    SetCursor_41FA40(g_61c308(0, 0x7f00));
     M_41F8B0();
-    field_1474 = 0;
+    videoPlaying_1474 = 0;
 }
 #endif
 
@@ -2521,28 +2521,28 @@ public:
 // `while (cond)` loop gets rotated).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC8A0)
-void C_vt62C1E0::M_5BC8A0()
+void C_vt62C1E0::LeaveSession_5BC8A0()
 {
     g_75ff38 = 1;
     if (Get9AA_4217C0() != 0) {
-        int mode = field_1D8;
+        int mode = gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-            if (((T5BC8A0Comm*)field_1B0)->M_42DBB0() && field_41c)
-                field_41c->M_5CD6B0();
-            ((T5BC8A0Comm*)field_1B0)->M_42A9F0();
-            ((T5BC8A0Comm*)field_1B0)->M_4271C0();
+            if (((T5BC8A0Comm*)comm_1B0)->M_42DBB0() && world_41C)
+                world_41C->SendZoneScore_5CD6B0();
+            ((T5BC8A0Comm*)comm_1B0)->M_42A9F0();
+            ((T5BC8A0Comm*)comm_1B0)->M_4271C0();
             Hook_421E60();
             M_5B44D0(0x4c0, 0, -1, 0);
-            if (((T5BC8A0Comm*)field_1B0)->Count_42AF40() > 0) {
+            if (((T5BC8A0Comm*)comm_1B0)->Count_42AF40() > 0) {
                 unsigned int start = timeGetTime();
                 unsigned int last = start;
                 while (1) {
-                    if (!field_41c || field_41c->game_state_29 == 1)
+                    if (!world_41C || world_41C->game_state_29 == 1)
                         break;
-                    ((T5BC8A0Comm*)field_1B0)->M_4271C0();
+                    ((T5BC8A0Comm*)comm_1B0)->M_4271C0();
                     if (timeGetTime() - last < 500)
                         continue;
-                    if (!((T5BC8A0Comm*)field_1B0)->Count_42AF40())
+                    if (!((T5BC8A0Comm*)comm_1B0)->Count_42AF40())
                         break;
                     last = timeGetTime();
                     if (last - start < 15000)
@@ -2550,11 +2550,11 @@ void C_vt62C1E0::M_5BC8A0()
                     break;
                 }
             }
-            ((T5BC8A0Comm*)field_1B0)->M_425490();
-            ((T5BC8A0Comm*)field_1B0)->M_42D020(5);
+            ((T5BC8A0Comm*)comm_1B0)->M_425490();
+            ((T5BC8A0Comm*)comm_1B0)->M_42D020(5);
         }
     } else
-        ((T5BC8A0Comm*)field_1B0)->M_425490();
+        ((T5BC8A0Comm*)comm_1B0)->M_425490();
 }
 #endif
 
@@ -2647,7 +2647,7 @@ char C_vt62C1E0::Set_5BCA60(int a1, unsigned char a2, unsigned char a3)
     SetInt_5B4530(a1);
     SetByte_5B4550(a2);
     SetByte_5B4570(a3);
-    ((T5BCA60Prof*)field_1C)->M_464FB0(a2);
+    ((T5BCA60Prof*)playerProfile_1C)->M_464FB0(a2);
     return 1;
 }
 #endif
@@ -2917,11 +2917,11 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
             wsprintfA(shift_s, "%s-", tmp);
     }
     if (!ctrl_s[0])
-        slot09_41C920(0x4cf4, ctrl_s, 0x14);
+        GetString_41C920(0x4cf4, ctrl_s, 0x14);
     if (!alt_s[0])
-        slot09_41C920(0x4cf5, alt_s, 0x14);
+        GetString_41C920(0x4cf5, alt_s, 0x14);
     if (!shift_s[0])
-        slot09_41C920(0x4cf6, shift_s, 0x14);
+        GetString_41C920(0x4cf6, shift_s, 0x14);
     if (!g_65d3e4) {
         if (id >= 0 && !(key >= 0xfb && key <= 0xff) && !(key >= 0x70 && key <= 0x87)) {
             int ext = 0;
@@ -2942,18 +2942,18 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
                                shift ? shift_s : g_662be0, name);
                 else
                     sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                               shift ? shift_s : g_662be0, slot08_41C900(id));
+                               shift ? shift_s : g_662be0, GetStringStatic_020(id));
                 return g_75fc60;
             }
             if (key == 0x6f)
                 sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                           shift ? shift_s : g_662be0, slot08_41C900(id));
+                           shift ? shift_s : g_662be0, GetStringStatic_020(id));
             return g_75fc60;
         }
     }
     if (id >= 0)
         sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                   shift ? shift_s : g_662be0, slot08_41C900(id));
+                   shift ? shift_s : g_662be0, GetStringStatic_020(id));
     else if (key >= '0' && key <= '9')
         sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
                    shift ? shift_s : g_662be0, (char)key);
@@ -2972,23 +2972,23 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
 MATCH_FUNC(0x5BB8A0)
 int C_vt62C1E0::M_5BB8A0(int a1, int a2, int a3, int a4)
 {
-    M_420BE0(a1, a2, a3, a4);
-    if (field_1D8 != 1)
+    OnActivateApp_420BE0(a1, a2, a3, a4);
+    if (gameMode_1D8 != 1)
         return 1;
-    if (field_1460 == 0)
+    if (videoWnd_1460 == 0)
         return 1;
     if (a3 == 1)
     {
         if (field_146c == 0)
             return 1;
-        g_61C2F4(field_1460, 0x855, 0, 0);
+        g_61C2F4(videoWnd_1460, 0x855, 0, 0);
         field_146c = 0;
     }
     else
     {
         if (field_146c != 0)
             return 1;
-        g_61C2F4(field_1460, 0x809, 0, 0);
+        g_61C2F4(videoWnd_1460, 0x809, 0, 0);
         field_146c = 1;
     }
     return 1;
@@ -3006,7 +3006,7 @@ int __stdcall sub_5BB240(C_vt62C1E0* a1, int a2, unsigned int a3, int a4, int a5
     {
     case 0x201:
     case 0x204:
-        if (a1->field_1D8 == 1)
+        if (a1->gameMode_1D8 == 1)
         {
             a1->Hook_5B4B10(1);
             return 0;
@@ -3019,7 +3019,7 @@ int __stdcall sub_5BB240(C_vt62C1E0* a1, int a2, unsigned int a3, int a4, int a5
             a1->Hook_421EC0();
         break;
     case 0x200:
-        if (a1->field_1D8 == 1)
+        if (a1->gameMode_1D8 == 1)
             g_61C284(0);
         break;
     }
@@ -3107,7 +3107,7 @@ static void* vt62_slot00(void* obj, int flags)
 static int vt62_slot04(void* obj)
 {
     // 0x41CF70 is the window/menu message pump (slot +0x04); run its body.
-    return ((C_vt61DF78*)(void*)obj)->C_vt61DF78::slot01_41CF70();
+    return ((C_vt61DF78*)(void*)obj)->C_vt61DF78::Run_41CF70();
 }
 static int vt62_slot18(void* obj)
 {
@@ -3135,7 +3135,7 @@ static int vt62_slot50(void* obj, int a1, int a2, int a3, int a4, int a5)
 static int vt62_slot52(void* obj)
 {
     // 0x5BB2D0 is the menu/game idle tick (slot +0xD0).
-    return ((C_vt62C1E0*)obj)->M_5BB2D0();
+    return ((C_vt62C1E0*)obj)->Idle_5BB2D0();
 }
 extern "C" int Native_MenuIdleTicks(void* obj, int count)
 {
@@ -3144,7 +3144,7 @@ extern "C" int Native_MenuIdleTicks(void* obj, int count)
     {
         while (n < count)
         {
-            ((C_vt62C1E0*)obj)->M_5BB2D0();
+            ((C_vt62C1E0*)obj)->Idle_5BB2D0();
             ++n;
         }
     }
@@ -3410,7 +3410,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     // clobbered its upper half); native callers read it via cv_config_ptr.
     *(void**)((char*)this + 0x24) = parent;
 #endif
-    if (!((C_vt61DF78*)(void*)this)->C_vt61DF78::slot36_41DC10())
+    if (!((C_vt61DF78*)(void*)this)->C_vt61DF78::SetupRegistry_41DC10())
     {
         CV_I32(0x60) = 0xe;
         return this;
@@ -3425,7 +3425,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
         return this;
     }
     g_669558 = CV_I32(0x1c8);
-    if (flag != 0 && !((C_vt61DF78*)(void*)this)->C_vt61DF78::slot29_41BC80() && CV_I32(0x60) == 0)
+    if (flag != 0 && !((C_vt61DF78*)(void*)this)->C_vt61DF78::Setup_41BC80() && CV_I32(0x60) == 0)
         CV_I32(0x60) = 1;
     CV_I32(0xa08) = 0;
     CV_I32(0xa0c) = 0;
@@ -3473,9 +3473,9 @@ CvApp_5B1190::~CvApp_5B1190()
 {
     C_vt62C1E0* self = (C_vt62C1E0*)this;
     self->field_1C54 = 0;
-    ((S4BDF50*)self->field_1D4)->M_4BDF50(1, (int)"Advanced Buttons", self->field_1C8C ? 1 : 2);
-    ((S4BDF50*)self->field_1D4)->M_4BDF50(1, (int)"One Click Garrisoning", self->field_1C90 ? 1 : 2);
-    self->field_1D8 = 0;
+    ((S4BDF50*)self->registry_1D4)->WriteInt_4BDF50(1, (int)"Advanced Buttons", self->field_1C8C ? 1 : 2);
+    ((S4BDF50*)self->registry_1D4)->WriteInt_4BDF50(1, (int)"One Click Garrisoning", self->field_1C90 ? 1 : 2);
+    self->gameMode_1D8 = 0;
     if (self->field_204) {
         if (IsWindow((void*)self->field_204))
             DestroyWindow((void*)self->field_204);
@@ -3485,59 +3485,59 @@ CvApp_5B1190::~CvApp_5B1190()
         DestroyWindow((void*)g_75fdd0);
         g_75fdd0 = 0;
     }
-    self->M_5B1560(1);
-    g_66EA48.M_49F960("Video Screen");
-    g_66EA48.M_49F960("PlayerName Dialog");
-    g_66EA48.M_49F960("Address List Dialog");
-    g_66EA48.M_49F960("Restore Games Dialog");
-    g_66EA48.M_49F960("Combat Comparison Run Screen");
-    g_66EA48.M_49F960("Create Dialog");
-    g_66EA48.M_49F960("Credits Screen");
-    g_66EA48.M_49F960("Campaign Editor Screen");
-    g_66EA48.M_49F960("Game Setup Screen");
-    g_66EA48.M_49F960("Game Settings Screen");
-    g_66EA48.M_49F960("Select Scenario Screen");
-    g_66EA48.M_49F960("Campaign Selection Screen");
-    g_66EA48.M_49F960("Campaign Game Screen");
-    g_66EA48.M_49F960("Load Saved Game Screen");
-    g_66EA48.M_49F960("Load Multiplayer Saved Game Screen");
-    g_66EA48.M_49F960("Multiplayer Save Game Screen");
-    g_66EA48.M_49F960("MP Startup Screen");
-    g_66EA48.M_49F960("MP Setup Screen");
-    g_66EA48.M_49F960("Main Error Screen");
-    g_66EA48.M_49F960("Connecting Screen");
-    g_66EA48.M_49F960("Join Screen");
-    g_66EA48.M_49F960("Main Menu");
-    g_66EA48.M_49F960("Player Select");
-    g_66EA48.M_49F960("Options");
-    g_66EA48.M_49F960("Save Game Screen");
-    g_66EA48.M_49F960("End Screen");
-    g_66EA48.M_49F960("Scenario Editor Menu");
-    g_66EA48.M_49F960("Scenario Editor Open");
-    g_66EA48.M_49F960("Scenario Editor Screen");
-    g_66EA48.M_49F960("Single Player Menu");
-    g_66EA48.M_49F960("Combat Comparison Screen");
-    g_66EA48.M_49F960("Sprite Editor Screen");
-    g_66EA48.M_49F960("New Name Dialog");
-    g_66EA48.M_49F960("Name Selection Screen");
-    g_66EA48.M_49F960("Status Screen");
-    g_66EA48.M_49F960("Temp Screen");
-    g_66EA48.M_49F960("ScenarioEditorInfo");
-    g_66EA48.M_49F960("FeaturesInfo");
-    g_66EA48.M_49F960("QuotesInfo");
-    g_66EA48.M_49F960("Logo1Screen");
-    g_66EA48.M_49F960("Logo2Screen");
-    g_66EA48.M_49F960("Multimedia Screen");
-    g_66EA48.M_49F960("Custom Multimedia Screen");
-    g_66EA48.M_49F960("History Screen");
-    g_66EA48.M_49F960("Game Mission Dialog");
+    self->UnregisterPanels_5B1560(1);
+    g_66EA48.DestroyPanel_49F960("Video Screen");
+    g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
+    g_66EA48.DestroyPanel_49F960("Address List Dialog");
+    g_66EA48.DestroyPanel_49F960("Restore Games Dialog");
+    g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
+    g_66EA48.DestroyPanel_49F960("Create Dialog");
+    g_66EA48.DestroyPanel_49F960("Credits Screen");
+    g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
+    g_66EA48.DestroyPanel_49F960("Game Setup Screen");
+    g_66EA48.DestroyPanel_49F960("Game Settings Screen");
+    g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+    g_66EA48.DestroyPanel_49F960("Campaign Selection Screen");
+    g_66EA48.DestroyPanel_49F960("Campaign Game Screen");
+    g_66EA48.DestroyPanel_49F960("Load Saved Game Screen");
+    g_66EA48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
+    g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+    g_66EA48.DestroyPanel_49F960("MP Startup Screen");
+    g_66EA48.DestroyPanel_49F960("MP Setup Screen");
+    g_66EA48.DestroyPanel_49F960("Main Error Screen");
+    g_66EA48.DestroyPanel_49F960("Connecting Screen");
+    g_66EA48.DestroyPanel_49F960("Join Screen");
+    g_66EA48.DestroyPanel_49F960("Main Menu");
+    g_66EA48.DestroyPanel_49F960("Player Select");
+    g_66EA48.DestroyPanel_49F960("Options");
+    g_66EA48.DestroyPanel_49F960("Save Game Screen");
+    g_66EA48.DestroyPanel_49F960("End Screen");
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Menu");
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Open");
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
+    g_66EA48.DestroyPanel_49F960("Single Player Menu");
+    g_66EA48.DestroyPanel_49F960("Combat Comparison Screen");
+    g_66EA48.DestroyPanel_49F960("Sprite Editor Screen");
+    g_66EA48.DestroyPanel_49F960("New Name Dialog");
+    g_66EA48.DestroyPanel_49F960("Name Selection Screen");
+    g_66EA48.DestroyPanel_49F960("Status Screen");
+    g_66EA48.DestroyPanel_49F960("Temp Screen");
+    g_66EA48.DestroyPanel_49F960("ScenarioEditorInfo");
+    g_66EA48.DestroyPanel_49F960("FeaturesInfo");
+    g_66EA48.DestroyPanel_49F960("QuotesInfo");
+    g_66EA48.DestroyPanel_49F960("Logo1Screen");
+    g_66EA48.DestroyPanel_49F960("Logo2Screen");
+    g_66EA48.DestroyPanel_49F960("Multimedia Screen");
+    g_66EA48.DestroyPanel_49F960("Custom Multimedia Screen");
+    g_66EA48.DestroyPanel_49F960("History Screen");
+    g_66EA48.DestroyPanel_49F960("Game Mission Dialog");
     sub_4BE300("sounds.drs");
     sub_4BE300("graphics.drs");
     sub_4BE300("terrain.drs");
     sub_4BE300("interfac.drs");
     sub_4BE300("gamedata.drs");
-    if (self->field_10A4)
-        ((T5B1190Obj*)self->field_10A4)->Vt_00(1);
+    if (self->hotkeys_10A4)
+        ((T5B1190Obj*)self->hotkeys_10A4)->Vt_00(1);
 }
 #endif
 
@@ -3547,49 +3547,49 @@ CvApp_5B1190::~CvApp_5B1190()
 #ifndef MATCHED_NATIVE
 #define PANELS_5B1560 ((C_cluster_49F630*)ADDR(0x66ea48))
 MATCH_FUNC(0x5B1560)
-void C_vt62C1E0::M_5B1560(int a1)
+void C_vt62C1E0::UnregisterPanels_5B1560(int a1)
 {
-    PANELS_5B1560->M_49F960("OKDialog");
-    PANELS_5B1560->M_49F960("YesNoDialog");
-    PANELS_5B1560->M_49F960("RestartDialog");
-    PANELS_5B1560->M_49F960("QuitGameDialog");
-    PANELS_5B1560->M_49F960("CloseProgramDialog");
-    PANELS_5B1560->M_49F960("QuitAndLoadDialog");
-    PANELS_5B1560->M_49F960("ResignDialog");
-    PANELS_5B1560->M_49F960("Quit Dialog");
-    PANELS_5B1560->M_49F960("New Dialog");
-    PANELS_5B1560->M_49F960("Open Dialog");
-    PANELS_5B1560->M_49F960("Load Dialog");
-    PANELS_5B1560->M_49F960("NewSaveDialog");
-    PANELS_5B1560->M_49F960("OpenSaveDialog");
-    PANELS_5B1560->M_49F960("QuitSaveDialog");
-    PANELS_5B1560->M_49F960("RestartReplayDialog");
-    PANELS_5B1560->M_49F960("SessionCancelledOKDialog");
-    PANELS_5B1560->M_49F960("Cancel Dialog");
-    PANELS_5B1560->M_49F960("Help Dialog");
-    PANELS_5B1560->M_49F960("About Dialog");
-    PANELS_5B1560->M_49F960("Send Quick Message Dialog");
-    PANELS_5B1560->M_49F960("Mission Dialog");
-    PANELS_5B1560->M_49F960("Send Message Dialog");
-    PANELS_5B1560->M_49F960("Vote System Dialog");
-    PANELS_5B1560->M_49F960("Diplomacy Dialog");
-    PANELS_5B1560->M_49F960("Menu Dialog");
-    PANELS_5B1560->M_49F960("Objective Dialog");
-    PANELS_5B1560->M_49F960("Object List Dialog");
-    PANELS_5B1560->M_49F960("Save Game Screen");
-    PANELS_5B1560->M_49F960("Load Saved Game Screen");
-    PANELS_5B1560->M_49F960("Load Multiplayer Saved Game Screen");
-    PANELS_5B1560->M_49F960("End Screen");
-    PANELS_5B1560->M_49F960("Aftermath Screen");
-    PANELS_5B1560->M_49F960("Achievements Screen");
-    PANELS_5B1560->M_49F960("Multiplayer Wait Screen");
-    PANELS_5B1560->M_49F960("Multiplayer Disconnect Screen");
-    PANELS_5B1560->M_49F960("Multiplayer Save Game Screen");
-    PANELS_5B1560->M_49F960("One Button Tech Tree Screen");
+    PANELS_5B1560->DestroyPanel_49F960("OKDialog");
+    PANELS_5B1560->DestroyPanel_49F960("YesNoDialog");
+    PANELS_5B1560->DestroyPanel_49F960("RestartDialog");
+    PANELS_5B1560->DestroyPanel_49F960("QuitGameDialog");
+    PANELS_5B1560->DestroyPanel_49F960("CloseProgramDialog");
+    PANELS_5B1560->DestroyPanel_49F960("QuitAndLoadDialog");
+    PANELS_5B1560->DestroyPanel_49F960("ResignDialog");
+    PANELS_5B1560->DestroyPanel_49F960("Quit Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("New Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Open Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Load Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("NewSaveDialog");
+    PANELS_5B1560->DestroyPanel_49F960("OpenSaveDialog");
+    PANELS_5B1560->DestroyPanel_49F960("QuitSaveDialog");
+    PANELS_5B1560->DestroyPanel_49F960("RestartReplayDialog");
+    PANELS_5B1560->DestroyPanel_49F960("SessionCancelledOKDialog");
+    PANELS_5B1560->DestroyPanel_49F960("Cancel Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Help Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("About Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Send Quick Message Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Mission Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Send Message Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Vote System Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Diplomacy Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Menu Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Objective Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Object List Dialog");
+    PANELS_5B1560->DestroyPanel_49F960("Save Game Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Load Saved Game Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
+    PANELS_5B1560->DestroyPanel_49F960("End Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Aftermath Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Achievements Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Multiplayer Wait Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Multiplayer Disconnect Screen");
+    PANELS_5B1560->DestroyPanel_49F960("Multiplayer Save Game Screen");
+    PANELS_5B1560->DestroyPanel_49F960("One Button Tech Tree Screen");
     if (a1 != 0)
     {
-        PANELS_5B1560->M_49F960("Game Screen");
-        PANELS_5B1560->M_49F960("Combat Comparison Run Screen");
+        PANELS_5B1560->DestroyPanel_49F960("Game Screen");
+        PANELS_5B1560->DestroyPanel_49F960("Combat Comparison Run Screen");
         field_149c = 0;
     }
 }
@@ -3606,7 +3606,7 @@ void C_vt62C1E0::M_5B1560(int a1)
 // The catalog's 862 bytes stop mid-function; the whole 0x4F9-byte body matches.
 // The [+0x1B0]->+0x15F0 load needs the inline getter (raw casts pick ecx).
 MATCH_FUNC(0x5B17D0)
-int C_vt62C1E0::M_5B17D0()
+int C_vt62C1E0::SetupGame_5B17D0()
 {
     char info[0x238];                   // ICINFO filled by ICInfo('vidc','iv50')
     int i;
@@ -3618,7 +3618,7 @@ int C_vt62C1E0::M_5B17D0()
     // (0x62C220). Drop this when those slots are native.
     if (CV_I32(0x60) != 0)
         return 0;
-    return ((C_vt61DF78*)(void*)this)->C_vt61DF78::slot29_41BC80() ? 1 : 0;
+    return ((C_vt61DF78*)(void*)this)->C_vt61DF78::Setup_41BC80() ? 1 : 0;
 #endif
     if (CV_I32(0x60) != 0)
         return 0;
@@ -3627,7 +3627,7 @@ int C_vt62C1E0::M_5B17D0()
     sub_4BE0F0((char*)ADDR(0x65d420), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
     sub_4BE0F0((char*)ADDR(0x65d410), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
     sub_4BE0F0((char*)ADDR(0x65d400), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
-    if (!((C_vt61DF78*)(void*)this)->C_vt61DF78::slot29_41BC80())
+    if (!((C_vt61DF78*)(void*)this)->C_vt61DF78::Setup_41BC80())
         return 0;
     for (i = 0; i < 7; i++)
     {
@@ -3637,37 +3637,37 @@ int C_vt62C1E0::M_5B17D0()
     CV_I32(0x204) = g_61c398(0, (char*)ADDR(0x65d5bc), (char*)ADDR(0x65d5c4), 0x40000000,
                              0, 0, 1, 1, CV_I32(0x28), 0, *(int*)(CV_CFG() + 0x410), 0);
     g_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
-    if (CV_REGCTX()->M_4BE080(1, (int)(size_t)ADDR(0x65d570)) == 1)
+    if (CV_REGCTX()->ReadInt_4BE080(1, (int)(size_t)ADDR(0x65d570)) == 1)
         CV_I32(0x1c8c) = 1;
     else
         CV_I32(0x1c8c) = 0;
-    if (CV_REGCTX()->M_4BE080(1, (int)(size_t)ADDR(0x65d558)) == 1)
+    if (CV_REGCTX()->ReadInt_4BE080(1, (int)(size_t)ADDR(0x65d558)) == 1)
         CV_I32(0x1c90) = 1;
     else
         CV_I32(0x1c90) = 0;
-    char* s = slot08_41C900(0x63);
+    char* s = GetStringStatic_020(0x63);
     if (s != 0 && *s == '0')
         g_65d3e4 = 0;
     if (sub_5FCC80(CV_CFG() + 0x518, (char*)ADDR(0x65d5b4)) != 0
         || sub_5FCC80(CV_CFG() + 0x518, (char*)ADDR(0x65d5ac)) != 0)
     {
-        M_5B5740();
+        TestLoadWorld_5B5740();
         CV_I32(0x60) = 4;
         return 0;
     }
     if (M_422180((int)(size_t)ADDR(0x64d8e8)))
     {
         new T51D140((int)(size_t)ADDR(0x64d90c), 0x4bf, (int)(size_t)ADDR(0x6547ac), 0xc383, 0);
-        ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F770((const char*)ADDR(0x64d90c), 0);
+        ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d90c), 0);
         r = ((T42DBC0*)CV_PTR(0x1b0))->M_42DBC0();
         if (r == -1)
         {
             T4F2390* p = new T4F2390();
             if (p == 0 || p->field_dc != 0)
                 return 0;
-            ((S4FFE00*)p)->M_4FFE00(0x96a);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F770((const char*)ADDR(0x6547b4), 0);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
+            ((S4FFE00*)p)->SetTextId_4FFE00(0x96a);
+            ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
+            ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
         }
         else if (r != 1)
         {
@@ -3687,7 +3687,7 @@ int C_vt62C1E0::M_5B17D0()
                 if (g_664538 != 0)
                 {
                     if (scr != 0)
-                        scr->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
+                        scr->M_4A5D40(GetStringStatic_020(0x7df), 0, 400, 0xbe, 1);
                     g_664538 = 0;
                 }
             }
@@ -3700,7 +3700,7 @@ int C_vt62C1E0::M_5B17D0()
                 if (g_664538 != 0)
                 {
                     if (scr != 0)
-                        scr->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
+                        scr->M_4A5D40(GetStringStatic_020(0x7df), 0, 400, 0xbe, 1);
                     g_664538 = 0;
                 }
             }
@@ -3712,9 +3712,9 @@ int C_vt62C1E0::M_5B17D0()
         {
             if (!M_5B8260((char*)this + 0x14a0, 1))
             {
-                if (!M_5B50D0(0))
+                if (!OpenEditor_5B50D0(0))
                     return 0;
-                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((const char*)ADDR(0x652338));
+                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3723,9 +3723,9 @@ int C_vt62C1E0::M_5B17D0()
         {
             if (!M_5BA080((char*)this + 0x15a4, 0))
             {
-                if (!M_5B50D0(0))
+                if (!OpenEditor_5B50D0(0))
                     return 0;
-                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((const char*)ADDR(0x652338));
+                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3734,16 +3734,16 @@ int C_vt62C1E0::M_5B17D0()
         {
             if (!M_5B84F0((char*)this + 0x16a8, 0))
             {
-                if (!M_5B50D0(0))
+                if (!OpenEditor_5B50D0(0))
                     return 0;
-                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->M_49F630((const char*)ADDR(0x652338));
+                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
         else if (*(int*)(CV_CFG() + 0x890) == 0)
-            M_5B4590(0, (char*)ADDR(0x65d5a4));
-        else if (!M_5B50D0(0))
+            StartMovie_5B4590(0, (char*)ADDR(0x65d5a4));
+        else if (!OpenEditor_5B50D0(0))
             return 0;
     }
     slot86_4378C0();
@@ -3766,9 +3766,9 @@ public:
 MATCH_FUNC(0x5B1CD0)
 void C_vt62C1E0::M_5B1CD0()
 {
-    if (field_10A4 != 0)
-        ((T5B1CD0Field*)field_10A4)->Vt_00(1);
-    field_10A4 = new C_539A60(0, 0);
+    if (hotkeys_10A4 != 0)
+        ((T5B1CD0Field*)hotkeys_10A4)->Vt_00(1);
+    hotkeys_10A4 = new C_539A60(0, 0);
 }
 
 // 0x5B1D40 — vtable slot +0x78 override of 0x41D070: upper-cases the command
@@ -3783,10 +3783,10 @@ extern int __cdecl sub_6001EB(int c, void* f);                           // fput
 extern int __cdecl sub_5FCD00(void* f);                                  // fclose
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 MATCH_FUNC(0x5B1D40)
-int C_vt62C1E0::M_5B1D40()
+int C_vt62C1E0::CmdLine_5B1D40()
 {
 #ifdef MATCHED_NATIVE
-    return ((C_vt61DF78*)(void*)this)->C_vt61DF78::slot30_41D070();
+    return ((C_vt61DF78*)(void*)this)->C_vt61DF78::ParseCommandLine_41D070();
 #else
     char name[0x64];
     char buf[0x100];
@@ -3829,7 +3829,7 @@ int C_vt62C1E0::M_5B1D40()
             v = 200;
         SetByte_5BB200(v);
     }
-    return ((C_vt61DF78*)(void*)this)->C_vt61DF78::slot30_41D070();
+    return ((C_vt61DF78*)(void*)this)->C_vt61DF78::ParseCommandLine_41D070();
 #endif
 }
 
@@ -3850,7 +3850,7 @@ int C_vt62C1E0::M_5B1D40()
 // `i = 1` sits just before the +0x1C54 store: that's what keeps the constant
 // 1 in ebx for the whole function as VC6 did.
 MATCH_FUNC(0x5BB2D0)
-int C_vt62C1E0::M_5BB2D0()
+int C_vt62C1E0::Idle_5BB2D0()
 {
 #ifdef MATCHED_NATIVE
     ++g_cvt_idle_hits;
@@ -3874,13 +3874,13 @@ int C_vt62C1E0::M_5BB2D0()
             int cfg = g_664520 != 0 ? *(int*)(g_664520 + 1404 * 4) : 0;
             if (cfg != 0 && *(int*)(cfg + 380) == 0)
                 Hook_5F8F60(2032);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F770((const char*)*(int*)ADDR(0x6504e8), 0);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)*(int*)ADDR(0x64d90c));
+            ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)*(int*)ADDR(0x6504e8), 0);
+            ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)*(int*)ADDR(0x64d90c));
             if (*(int*)ADDR(0x664538) != 0)
             {
-                if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_49F620() != 0)
+                if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
                 {
-                    char* v3 = ((C_vt61DF78*)(void*)this)->C_vt61DF78::M_41C900((int)(size_t)this);
+                    char* v3 = ((C_vt61DF78*)(void*)this)->C_vt61DF78::GetStringStatic_41C900((int)(size_t)this);
                     Hook_4A5D40((int)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
                 }
                 *(int*)ADDR(0x664538) = 0;
@@ -3888,7 +3888,7 @@ int C_vt62C1E0::M_5BB2D0()
         }
     }
 
-    int result = ((C_vt61DF78*)(void*)this)->C_vt61DF78::M_420450();
+    int result = ((C_vt61DF78*)(void*)this)->C_vt61DF78::Idle_420450();
     int v15 = result;
     if (result != 0)
     {
@@ -3907,13 +3907,13 @@ int C_vt62C1E0::M_5BB2D0()
                 else if ((int)cv_61c3c8() - *(int*)ADDR(0x75ff50) >= 0x1f4)
                 {
                     char v17[2304];
-                    ((C_vt61DF78*)(void*)this)->C_vt61DF78::slot09_41C920(
+                    ((C_vt61DF78*)(void*)this)->C_vt61DF78::GetString_41C920(
                         1108, v17, 2304);
                     strcat(v17, (char*)ADDR(0x652d84));
                     do
                     {
                         void* sub = *(void**)(self + 0x1b0);
-                        if (v2 != ((C_cluster_42A9F0*)sub)->Get_42D470()
+                        if (v2 != ((C_cluster_42A9F0*)sub)->GetMe_42D470()
                             && Hook_42D610(sub, v2) != 0)
                         {
                             strcat(v17, (char*)ADDR(0x652d84));
@@ -3923,7 +3923,7 @@ int C_vt62C1E0::M_5BB2D0()
                     } while (v2 < 9);
                     void* v7 = Hook_49F630(*(int*)ADDR(0x655084));
                     if (v7 != 0)
-                        ((S4FFDE0*)v7)->M_4FFDE0((int)(size_t)v17);
+                        ((S4FFDE0*)v7)->SetText_4FFDE0((int)(size_t)v17);
                     *(int*)ADDR(0x75ff50) = (int)cv_61c3c8();
                 }
             }
@@ -3934,7 +3934,7 @@ int C_vt62C1E0::M_5BB2D0()
                 {
                     *(unsigned char*)ADDR(0x75ff35) = 0;
                     int base = g_664520;
-                    if (base != 0 && ((S42D490*)base)->M_42D490() != 0)
+                    if (base != 0 && ((S42D490*)base)->IsHost_42D490() != 0)
                     {
                         int v8 = *(int*)(self + 0x41c);
                         if (v8 != 0 && *(int*)(v8 + 504) == 0)
@@ -4016,7 +4016,7 @@ int C_vt62C1E0::M_5BB2D0()
         Hook_5B4B10(1);
     if (field_1C58 != 0)
     {
-        if (timeGetTime() - field_1C5C > 0x7530)
+        if (timeGetTime() - lobbyTick_1C5C > 0x7530)
         {
             field_1C58 = 0;
             if (((T1B0*)g_664520)->Get15F0()->field_17c == 0)
@@ -4024,20 +4024,20 @@ int C_vt62C1E0::M_5BB2D0()
                 T4F2390* p = new T4F2390();
                 if (p != 0 && p->field_dc == 0)
                 {
-                    ((S4FFE00*)p)->M_4FFE00(0x3338);
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F770((const char*)ADDR(0x6547b4), 0);
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
+                    ((S4FFE00*)p)->SetTextId_4FFE00(0x3338);
+                    ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
+                    ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
                 }
             }
             else
             {
-                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F770((const char*)ADDR(0x6504e8), 0);
-                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960((const char*)ADDR(0x64d90c));
+                ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6504e8), 0);
+                ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
                 if (g_664538 != 0)
                 {
-                    T4A5D40* scr = (T4A5D40*)PANELS_5BB->Get_49F620();
+                    T4A5D40* scr = (T4A5D40*)PANELS_5BB->GetCurrentPanel_49F620();
                     if (scr != 0)
-                        scr->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
+                        scr->M_4A5D40(GetStringStatic_020(0x7df), 0, 400, 0xbe, 1);
                     g_664538 = 0;
                 }
             }
@@ -4046,58 +4046,58 @@ int C_vt62C1E0::M_5BB2D0()
         {
             T15F0* cfg = ((T1B0*)g_664520)->Get15F0();
             if (cfg != 0)
-                ((T5BB_Cfg*)cfg)->M_433ED0();
+                ((T5BB_Cfg*)cfg)->Receive_433ED0();
         }
     }
-    int result = ((C_vt61DF78*)(void*)this)->C_vt61DF78::M_420450();
+    int result = ((C_vt61DF78*)(void*)this)->C_vt61DF78::Idle_420450();
     if (result == 0)
         return result;
     if (field_1C54 != 0)
         return 0;
     i = 1;
     field_1C54 = 1;
-    if (field_1D8 == 1 && field_1460 != 0)
+    if (gameMode_1D8 == 1 && videoWnd_1460 != 0)
     {
-        if (timeGetTime() - field_1470 >= 1000)
+        if (timeGetTime() - pollStamp_1470 >= 1000)
         {
             char reply[100];
-            SendMessageA(field_1460, 0x46a, 100, (int)reply);
+            SendMessageA(videoWnd_1460, 0x46a, 100, (int)reply);
             if (reply[0] == 0 || strcmp(reply, (char*)ADDR(0x65d8bc)) == 0)
                 Hook_5B4B10(1);
             else if (field_146c == 0 && strcmp(reply, (char*)ADDR(0x65dbc8)) == 0)
             {
-                SendMessageA(field_1460, 0x855, 0, 0);
-                field_1470 = timeGetTime();
+                SendMessageA(videoWnd_1460, 0x855, 0, 0);
+                pollStamp_1470 = timeGetTime();
                 goto done;
             }
-            field_1470 = timeGetTime();
+            pollStamp_1470 = timeGetTime();
         }
     }
-    else if (field_1D8 == 3)
+    else if (gameMode_1D8 == 3)
     {
         if (MENU_5BB->M_42F640() != 0)
             M_5B9DF0();
         else if (timeGetTime() - g_75ff50 >= 500)
         {
             char text[2304];
-            slot09_41C920(0x454, text, 0x900);
+            GetString_41C920(0x454, text, 0x900);
             strcat(text, (char*)ADDR(0x652d84));
             do
             {
-                if (i != MENU_5BB->Get_42D470() && MENU_5BB->M_42D610(i) != 0)
+                if (i != MENU_5BB->Get_42D470() && MENU_5BB->IsHumanPlayer_42D610(i) != 0)
                 {
                     strcat(text, (char*)ADDR(0x652d84));
-                    strcat(text, MENU_5BB->M_425530(i));
+                    strcat(text, MENU_5BB->PlayerLabel_425530(i));
                 }
                 i++;
             } while (i < 9);
-            T5BB_Text* t = (T5BB_Text*)PANELS_5BB->M_49F630((char*)ADDR(0x655084));
+            T5BB_Text* t = (T5BB_Text*)PANELS_5BB->FindPanel_49F630((char*)ADDR(0x655084));
             if (t != 0)
                 t->M_4FFDE0(text);
             g_75ff50 = timeGetTime();
         }
     }
-    else if ((field_1D8 == 4 || field_1D8 == 6 || field_1D8 == 5) && g_6645b4 == 0)
+    else if ((gameMode_1D8 == 4 || gameMode_1D8 == 6 || gameMode_1D8 == 5) && g_6645b4 == 0)
     {
         if (g_75ff35 != 0)
         {
@@ -4114,28 +4114,28 @@ int C_vt62C1E0::M_5BB2D0()
                         if (SCENE_5BB->field_1f8 == 0)
                         {
                             int k;
-                            for (k = 0; k < field_88; k++)
+                            for (k = 0; k < soundCount_88; k++)
                             {
-                                T5BB_Unit* u = ((T5BB_Unit**)field_8c)[k];
-                                if (u != 0 && u->M_520C40() != 0)
-                                    ((T5BB_Unit**)field_8c)[k]->M_520BA0();
+                                T5BB_Unit* u = ((T5BB_Unit**)sounds_8C)[k];
+                                if (u != 0 && u->IsPlaying_520C40() != 0)
+                                    ((T5BB_Unit**)sounds_8C)[k]->Stop_520BA0();
                             }
                             for (k = 0; k < SCENE_5BB->count_38; k++)
                             {
                                 if (SCENE_5BB->objs_3c[k] != 0)
-                                    SCENE_5BB->objs_3c[k]->M_5200A0();
+                                    SCENE_5BB->objs_3c[k]->Stop_5200A0();
                             }
-                            SCENE_5BB->M_5C9A50();
+                            SCENE_5BB->InitScripts_5C9A50();
                         }
                         pl->Update_10();
                     }
                 }
                 if (SCENE_5BB->field_1f8 != 0)
-                    SCENE_5BB->M_5C9DC0();
+                    SCENE_5BB->ResetScripts_5C9DC0();
             }
         }
         if (field_149c != 0)
-            ((T5BB_Ui*)field_149c)->M_4DB890();
+            ((T5BB_Ui*)field_149c)->Tick_4DB890();
     }
 done:
     field_1C54 = 0;
@@ -4148,14 +4148,14 @@ done:
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
 MATCH_FUNC(0x5BB840)
-int C_vt62C1E0::M_5BB840(int a1, int a2, int a3, int a4)
+int C_vt62C1E0::Repaint_5BB840(int a1, int a2, int a3, int a4)
 {
     int r = 1;
-    if (field_1D8 == 1) {
-        if (field_1460 != 0 && field_1480 == 0)
-            SendMessageA(field_1460, 0x476, 0, 0);
+    if (gameMode_1D8 == 1) {
+        if (videoWnd_1460 != 0 && field_1480 == 0)
+            SendMessageA(videoWnd_1460, 0x476, 0, 0);
     } else
-        r = M_420E40(a1, a2, a3, a4);
+        r = OnQueryNewPalette_420E40(a1, a2, a3, a4);
     return r;
 }
 #endif
@@ -4260,7 +4260,7 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
         self->SetInt_5BAFD0(i, i);
         self->Set_5BB000(i, 1);
         self->SetByte2_5BB040(i, 0);
-        self->M_5BB080(i, 0);
+        self->SetRecord_5BB080(i, 0);
         g_75fe04[i] = 0;
         g_75fdf8[i] = 0;
         g_75fdec[i] = 0;
@@ -4270,7 +4270,7 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
         CV_I32(0x1ab8 + i * 4) = 0;
     self->Set9B3_421B90(4);
     self->Clear_5BC460();
-    if (flag != 0 && !self->M_5B17D0() && CV_I32(0x60) == 0)
+    if (flag != 0 && !self->SetupGame_5B17D0() && CV_I32(0x60) == 0)
         CV_I32(0x60) = 1;
 #ifdef MATCHED_NATIVE
     // Host replica of the five vtable slots WinMain dispatches (see above).
@@ -4336,19 +4336,19 @@ int __cdecl sub_5B1EA0()
 
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(*(int*)((char*)this + 0x80), name, id); \
-      ((int*)(size_t)field_8c)[slot] = (int)(size_t)p; }
+      ((int*)(size_t)sounds_8C)[slot] = (int)(size_t)p; }
 
 MATCH_FUNC(0x5B1EB0)
 int C_vt62C1E0::LoadSounds_5B1EB0()
 {
-    field_88 = 0x31;
-    field_8c = (int)(size_t)sub_5F8FF0(0x31, 4);
-    if (field_8c == 0)
+    soundCount_88 = 0x31;
+    sounds_8C = (int)(size_t)sub_5F8FF0(0x31, 4);
+    if (sounds_8C == 0)
         return 0;
     {
         int i = 0;
-        for (; i < field_88; i++)
-            ((int*)(size_t)field_8c)[i] = 0;
+        for (; i < soundCount_88; i++)
+            ((int*)(size_t)sounds_8C)[i] = 0;
     }
     SND_5B1EB0(0, "button1.wav", 0xc47c);
     SND_5B1EB0(1, "button2.wav", 0xc47d);
@@ -4401,7 +4401,7 @@ int C_vt62C1E0::LoadSounds_5B1EB0()
     SND_5B1EB0(48, "spies.wav", 0xc4bf);
     for (int i = 0; i < 3; i++)
     {
-        C_cluster_5207B0** arr = (C_cluster_5207B0**)(size_t)field_8c;
+        C_cluster_5207B0** arr = (C_cluster_5207B0**)(size_t)sounds_8C;
         if (arr[i] != 0)
             arr[i]->M_5207B0(0, -1, 0);
     }
@@ -4467,22 +4467,22 @@ class T5B4590View { public: void M_45E8F0(); void M_45F5C0(int a1); };   // [thi
 #define VIEW_5B4590 (*(T5B4590View**)((char*)this + 0x68))
 
 MATCH_FUNC(0x5B4590)
-int C_vt62C1E0::M_5B4590(int id, char* name)
+int C_vt62C1E0::StartMovie_5B4590(int id, char* name)
 {
     T5B4590Rect rc;
     char path[260];
-    if (field_1460 != 0)
+    if (videoWnd_1460 != 0)
     {
         char buf[100];
-        SendMessageA(field_1460, 0x46a, 100, (int)buf);
+        SendMessageA(videoWnd_1460, 0x46a, 100, (int)buf);
         if (buf[0] != 0 && strcmp(buf, "stopped") != 0)
-            SendMessageA(field_1460, 0x808, 0, 0);
-        SendMessageA(field_1460, 0x10, 0, 0);
-        field_1460 = 0;
+            SendMessageA(videoWnd_1460, 0x808, 0, 0);
+        SendMessageA(videoWnd_1460, 0x10, 0, 0);
+        videoWnd_1460 = 0;
     }
     if (Get_5B4540() != 0)
     {
-        slot03_41BC00(2);
+        SetGameMode_00C(2);
         if (g_75ff3c == 0)
         {
             int a = Get_5B4560();
@@ -4498,7 +4498,7 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
                 else
                     g_75ff3c = (T5B4B10Obj*)new T5B4590Media(a, b, 1);
             }
-            else if (M_41F840()->field_a2 == 1)
+            else if (CurrentPlayer_41F840()->field_a2 == 1)
                 g_75ff3c = (T5B4B10Obj*)new T5B4590Media(a, b, 0);
             if (g_75ff3c != 0)
             {
@@ -4506,10 +4506,10 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
                     goto fail;
                 if (custom)
                 {
-                    PANELS_5B4590->M_49F770("Custom Multimedia Screen", 0);
+                    PANELS_5B4590->SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
                     return 1;
                 }
-                PANELS_5B4590->M_49F770("Multimedia Screen", 0);
+                PANELS_5B4590->SetCurrentPanel_49F770("Multimedia Screen", 0);
                 return 1;
             }
         }
@@ -4529,50 +4529,50 @@ int C_vt62C1E0::M_5B4590(int id, char* name)
     }
     if (g_75ff44 == 0)
         goto fail;
-    if (CV_I32(0x1474) == 0 && M_5BC550() == 0)
+    if (CV_I32(0x1474) == 0 && StartVideo_5BC550() == 0)
         goto fail;
-    field_1460 = MCIWndCreate_5ECE3E(field_28, *(int*)(CV_CFG() + 0x410), 0x50001f0a, path);
-    if (field_1460 == 0)
+    videoWnd_1460 = MCIWndCreate_5ECE3E(hwnd_28, *(int*)(CV_CFG() + 0x410), 0x50001f0a, path);
+    if (videoWnd_1460 == 0)
         goto fail;
-    CV_I32(0x1468) = GetWindowLongA(field_1460, -4);
-    SetWindowLongA(field_1460, -4, (long)WndProc_5B4AE0);
+    CV_I32(0x1468) = GetWindowLongA(videoWnd_1460, -4);
+    SetWindowLongA(videoWnd_1460, -4, (long)WndProc_5B4AE0);
     if (CV_I32(0x1480) == 0)
-        VIEW_5B4590->M_45F5C0(SendMessageA(field_1460, 0x47e, 0, 0));
+        VIEW_5B4590->M_45F5C0(SendMessageA(videoWnd_1460, 0x47e, 0, 0));
     if (*(int*)(CV_CFG() + 0x894) == 1)
     {
         T5B4590Desc desc;
         desc.dwSize = 0x6c;
-        ((T5B4590DD*)field_6c)->prim_00->surf_1c->GetSurfaceDesc(&desc);
-        GetClientRect(field_1460, &rc);
+        ((T5B4590DD*)drawArea_6C)->prim_00->surf_1c->GetSurfaceDesc(&desc);
+        GetClientRect(videoWnd_1460, &rc);
         if (CV_I32(0x1478) != 0)
         {
             rc.right *= 2;
             rc.bottom *= 2;
         }
-        MoveWindow(field_1460, (desc.dwWidth >> 1) - rc.right / 2,
+        MoveWindow(videoWnd_1460, (desc.dwWidth >> 1) - rc.right / 2,
                    (desc.dwHeight >> 1) - rc.bottom / 2, rc.right, rc.bottom, 0);
     }
     else
     {
-        GetClientRect(field_1460, &rc);
+        GetClientRect(videoWnd_1460, &rc);
         if (CV_I32(0x1478) != 0)
         {
             rc.right *= 2;
             rc.bottom *= 2;
         }
-        MoveWindow(field_1460, *(int*)(CV_CFG() + 0x8e4) / 2 - rc.right / 2,
+        MoveWindow(videoWnd_1460, *(int*)(CV_CFG() + 0x8e4) / 2 - rc.right / 2,
                    *(int*)(CV_CFG() + 0x8e8) / 2 - rc.bottom / 2, rc.right, rc.bottom, 0);
     }
     Mark_422420();
-    InvalidateRect(field_28, 0, 1);
-    SendMessageA(field_28, 0xf, 0, 0);
+    InvalidateRect(hwnd_28, 0, 1);
+    SendMessageA(hwnd_28, 0xf, 0, 0);
     VIEW_5B4590->M_45E8F0();
     field_146c = 0;
-    field_1470 = timeGetTime();
-    SendMessageA(field_1460, 0x806, 0, 0);
+    pollStamp_1470 = timeGetTime();
+    SendMessageA(videoWnd_1460, 0x806, 0, 0);
     Hook_421EC0();
     SetCursor(0);
-    SetClassLongA(field_28, -12, 0);
+    SetClassLongA(hwnd_28, -12, 0);
     return 1;
 fail:
     Hook_5B4B10(1);
@@ -4586,7 +4586,7 @@ fail:
 MATCH_FUNC(0x5B4AE0)
 extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, long lp)
 {
-    return g_6645c4->M_5BC480(hwnd, msg, wp, lp);
+    return g_6645c4->VideoWndProc_5BC480(hwnd, msg, wp, lp);
 }
 #endif // !MATCHED_NATIVE
 
@@ -4629,50 +4629,50 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     char buf[100];
     int prev = CV_I32(0x1464);
     CV_I32(0x1464) = -1;
-    if (field_1460 != 0)
+    if (videoWnd_1460 != 0)
     {
-        SendMessageA(field_1460, 0x46a, 100, (int)buf);
+        SendMessageA(videoWnd_1460, 0x46a, 100, (int)buf);
         if (buf[0] != 0 && strcmp(buf, "stopped") != 0)
-            SendMessageA(field_1460, 0x808, 0, 0);
-        SendMessageA(field_1460, 0x10, 0, 0);
-        field_1460 = 0;
+            SendMessageA(videoWnd_1460, 0x808, 0, 0);
+        SendMessageA(videoWnd_1460, 0x10, 0, 0);
+        videoWnd_1460 = 0;
         (*(T5B4B10View**)((char*)this + 0x68))->M_45E8F0();
         (*(T5B4B10View**)((char*)this + 0x68))->M_45F5C0(CV_I32(0x34));
         Mark_422420();
-        InvalidateRect(field_28, 0, 1);
-        SendMessageA(field_28, 0xf, 0, 0);
+        InvalidateRect(hwnd_28, 0, 1);
+        SendMessageA(hwnd_28, 0xf, 0, 0);
         (*(T5B4B10View**)((char*)this + 0x68))->M_45E8F0();
     }
     if (Get_5B4540() != 0)
     {
         if (g_75ff3c != 0)
         {
-            PANELS_5B4B10->M_49F770("Blank Screen", 0);
+            PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
             delete g_75ff3c;
             g_75ff3c = 0;
         }
         if (Get_5B4560() == 8 && Get_5B4580() == 1 && g_75ff40 == 0)
         {
             g_75ff40 = 1;
-            M_5B4590(3, (char*)ADDR(0x662be0));
+            StartMovie_5B4590(3, (char*)ADDR(0x662be0));
             return;
         }
         if (Get_5BCA00() == 4)
         {
-            if (field_41c != 0 && Get_5B4560() != 8)
+            if (world_41C != 0 && Get_5B4560() != 8)
             {
-                PANELS_5B4B10->M_49F770("Blank Screen", 0);
+                PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
                 M_421F40();
-                M_5B1560(0);
+                UnregisterPanels_5B1560(0);
                 if (new T4CFC10(M_5BC350(2)) == 0)
                 {
-                    M_5B5360();
+                    GameOver_5B5360();
                     return;
                 }
-                PANELS_5B4B10->M_49F770("Achievements Screen", 0);
+                PANELS_5B4B10->SetCurrentPanel_49F770("Achievements Screen", 0);
                 return;
             }
-            M_5B5360();
+            GameOver_5B5360();
             return;
         }
         M_5B9430();
@@ -4683,10 +4683,10 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 0:
         if ((char)a1)
         {
-            M_5B4590(1, "eslogo");
+            StartMovie_5B4590(1, "eslogo");
             return;
         }
-        if (M_5B50D0(0) == 0)
+        if (OpenEditor_5B50D0(0) == 0)
         {
             M_41F5F0();
             return;
@@ -4695,10 +4695,10 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 1:
         if ((char)a1)
         {
-            M_5B4590(10, "age2");
+            StartMovie_5B4590(10, "age2");
             return;
         }
-        if (M_5B50D0(0) == 0)
+        if (OpenEditor_5B50D0(0) == 0)
         {
             M_41F5F0();
             return;
@@ -4706,10 +4706,10 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
         break;
     case 10:
         if (CV_I32(0x1474) != 0)
-            M_5BC7C0();
+            EndVideo_5BC7C0();
     case 2:
     case 5:
-        if (M_5B50D0(0) == 0)
+        if (OpenEditor_5B50D0(0) == 0)
         {
             M_41F5F0();
             return;
@@ -4718,69 +4718,69 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
     case 3:
     {
         if (CV_I32(0x1474) != 0)
-            M_5BC7C0();
-        T5B4B10Scen* scen = ((T5B4B10World*)field_41c)->field_6c;
+            EndVideo_5BC7C0();
+        T5B4B10Scen* scen = ((T5B4B10World*)world_41C)->field_6c;
         char* name = scen->M_4CE690();
         if (name == 0 || *name == 0 || Get9AA_4217C0() != 0 || Get928_421760() == 0)
         {
             M_5B9430();
             break;
         }
-        new T51E060(name, 0, ((T5B4B10World*)field_41c)->field_6c->field_19f0);
-        PANELS_5B4B10->M_49F770("Mission Dialog", 0);
+        new T51E060(name, 0, ((T5B4B10World*)world_41C)->field_6c->field_19f0);
+        PANELS_5B4B10->SetCurrentPanel_49F770("Mission Dialog", 0);
         break;
     }
     case 4:
     {
         if (CV_I32(0x1474) != 0)
-            M_5BC7C0();
-        if (field_41c == 0)
+            EndVideo_5BC7C0();
+        if (world_41C == 0)
             break;
-        PANELS_5B4B10->M_49F770("Blank Screen", 0);
+        PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
         M_421F40();
-        M_5B1560(0);
+        UnregisterPanels_5B1560(0);
         T4CFC10* scr = new T4CFC10(M_5BC350(2));
         if (scr == 0)
         {
-            M_5B5360();
+            GameOver_5B5360();
             return;
         }
         if (Get_5B4540() == 0 && Get928_421760() != 0)
         {
             char* n;
-            if (M_41F840()->field_a2 == 1)
-                n = ((T5B4B10World*)field_41c)->field_6c->M_4CFA00(2);
+            if (CurrentPlayer_41F840()->field_a2 == 1)
+                n = ((T5B4B10World*)world_41C)->field_6c->M_4CFA00(2);
             else
-                n = ((T5B4B10World*)field_41c)->field_6c->M_4CFA00(3);
+                n = ((T5B4B10World*)world_41C)->field_6c->M_4CFA00(3);
             if (n != 0 && *n != 0 && new T4D3C60() != 0)
             {
-                PANELS_5B4B10->M_49F770("Aftermath Screen", 0);
+                PANELS_5B4B10->SetCurrentPanel_49F770("Aftermath Screen", 0);
                 scr->M_4D3970();
                 return;
             }
         }
-        PANELS_5B4B10->M_49F770("Achievements Screen", 0);
+        PANELS_5B4B10->SetCurrentPanel_49F770("Achievements Screen", 0);
         break;
     }
     case 6:
         if (CV_I32(0x1474) != 0)
-            M_5BC7C0();
-        if (field_41c != 0)
+            EndVideo_5BC7C0();
+        if (world_41C != 0)
         {
             new T4E91A0(0, 0, 0, 0);
-            PANELS_5B4B10->M_49F770("Game Mission Dialog", 0);
+            PANELS_5B4B10->SetCurrentPanel_49F770("Game Mission Dialog", 0);
         }
         else
         {
             new T4E91A0(0, 0, 0, 0);
-            PANELS_5B4B10->M_49F770("Game Mission Dialog", 0);
+            PANELS_5B4B10->SetCurrentPanel_49F770("Game Mission Dialog", 0);
         }
         break;
     case 8:
     case 9:
         if (CV_I32(0x1474) != 0)
-            M_5BC7C0();
-        PANELS_5B4B10->M_49F770("Campaign Game Screen", 0);
+            EndVideo_5BC7C0();
+        PANELS_5B4B10->SetCurrentPanel_49F770("Campaign Game Screen", 0);
         break;
     }
 }
@@ -4816,17 +4816,17 @@ class T5B50D0Save : public T5B50D0Screen { public: char pad_e0[0x838 - 0xe0]; T5
 #define PANELREM_5B50D0 ((C_cluster_49F630*)ADDR(0x66ea48))
 
 MATCH_FUNC(0x5B50D0)
-int C_vt62C1E0::M_5B50D0(int a1)
+int C_vt62C1E0::OpenEditor_5B50D0(int a1)
 {
     T5B50D0Screen* s;
     if (CV_I32(0x1474) != 0)
-        M_5BC7C0();
-    PANELS_5B50D0->M_49F770("Blank Screen", 0);
-    M_5B1560(1);
-    PANELREM_5B50D0->M_49F960("Scenario Editor Menu");
-    PANELREM_5B50D0->M_49F960("Scenario Editor Open");
-    PANELREM_5B50D0->M_49F960("Save Game Screen");
-    PANELREM_5B50D0->M_49F960("Scenario Editor Screen");
+        EndVideo_5BC7C0();
+    PANELS_5B50D0->SetCurrentPanel_49F770("Blank Screen", 0);
+    UnregisterPanels_5B1560(1);
+    PANELREM_5B50D0->DestroyPanel_49F960("Scenario Editor Menu");
+    PANELREM_5B50D0->DestroyPanel_49F960("Scenario Editor Open");
+    PANELREM_5B50D0->DestroyPanel_49F960("Save Game Screen");
+    PANELREM_5B50D0->DestroyPanel_49F960("Scenario Editor Screen");
     M_421F40();
     if (a1 == 1)
         s = new T5B50D0Menu();
@@ -4852,11 +4852,11 @@ int C_vt62C1E0::M_5B50D0(int a1)
         delete s;
         return 0;
     }
-    PANELS_5B50D0->M_49F770((const char*)s->M_4A2060(), 0);
-    slot03_41BC00(2);
+    PANELS_5B50D0->SetCurrentPanel_49F770((const char*)s->M_4A2060(), 0);
+    SetGameMode_00C(2);
     if (g_664538 != 0)
     {
-        s->M_4A5D40(slot08_41C900(0x7df), 0, 400, 0xbe, 1);
+        s->M_4A5D40(GetStringStatic_020(0x7df), 0, 400, 0xbe, 1);
         g_664538 = 0;
     }
     return 1;
@@ -4875,9 +4875,9 @@ class T5B7B60Scr { public: void M_4DF960(int a, char* text, unsigned char c, uns
 MATCH_FUNC(0x5B7B60)
 void C_vt62C1E0::M_5B7B60(int a1, int player)
 {
-    if (player == field_41c->curr_player_94 && field_149c != 0) {
-        M_4222C0(3, 0, 0);
-        ((T5B7B60Scr*)field_149c)->M_4DF960(1, slot08_41C900(a1), g_65e3c7, g_772224);
+    if (player == world_41C->curr_player_94 && field_149c != 0) {
+        PlaySound_4222C0(3, 0, 0);
+        ((T5B7B60Scr*)field_149c)->M_4DF960(1, GetStringStatic_020(a1), g_65e3c7, g_772224);
     }
 }
 #endif
@@ -4894,7 +4894,7 @@ extern int g_75ff38;
 extern char g_662be0[];
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B7BC0)
-int C_vt62C1E0::M_5B7BC0(int a1)
+int C_vt62C1E0::StartGame_5B7BC0(int a1)
 {
     char name[0x100];
     int id;
@@ -4906,22 +4906,22 @@ int C_vt62C1E0::M_5B7BC0(int a1)
         strcpy(name, "scr3");
         id = 0xc385;
     }
-    if (field_90 != 0)
-        field_90->M_520F10();
+    if (soundManager_90 != 0)
+        soundManager_90->StopAll_520F10();
     if (g_664544 == 0 || g_75ff34 != 0)
         Hook_421E60();
-    g_66EA48.M_49F770("Blank Screen", 0);
-    g_66EA48.M_49F960("Status Screen");
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Status Screen");
     M_5B4420(g_662be0, name, id, Get9AA_4217C0());
-    if (field_41c == 0) {
+    if (world_41C == 0) {
         if (g_664544 == 0 || g_75ff34 != 0)
             M_5B44D0(0x44d, name, id, Get9AA_4217C0());
-        if (!M_5B57F0())
+        if (!CreateWorld_5B57F0())
             goto fail;
     }
     if (g_664544 == 0 || g_75ff34 != 0)
         M_5B44D0(0x451, name, id, Get9AA_4217C0());
-    if (!M_5B88C0(0)) {
+    if (!LaunchGame_5B88C0(0)) {
 fail:
         M_5B4520();
         Hook_421EC0();
@@ -4931,7 +4931,7 @@ fail:
     SetName_5B2EE0(0);
     if (a1 != 0)
         return M_5B9430();
-    M_5B4590(3, (char*)(*(int*)((char*)field_41c + 0x6c) + 0x156c));
+    StartMovie_5B4590(3, (char*)(*(int*)((char*)world_41C + 0x6c) + 0x156c));
     return 1;
 }
 #pragma function(strcpy)
@@ -4982,7 +4982,7 @@ extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
 extern char g_662be0[];
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B7D90)
-int C_vt62C1E0::M_5B7D90(char* name)
+int C_vt62C1E0::LoadGame_5B7D90(char* name)
 {
     char saved[9];
     char buf[260];
@@ -4991,39 +4991,39 @@ int C_vt62C1E0::M_5B7D90(char* name)
     M_5B4420(g_662be0, 0, -1, 0);
     g_75ff38 = 0;
     field_1C54 = 0;
-    T5B7D90Panel* prev = (T5B7D90Panel*)g_66EA48.Get_49F620();
+    T5B7D90Panel* prev = (T5B7D90Panel*)g_66EA48.GetCurrentPanel_49F620();
     Hook_421E60();
     g_6645b0 = 0;
     g_6645b4 = 0;
     g_75ff35 = 0;
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
-        field_1D8 = 0;
-        field_41c->slot_0cc();
+        gameMode_1D8 = 0;
+        world_41C->Shutdown_0cc();
         field_149c = 0;
-        g_66EA48.M_49F960("Game Screen");
-        g_66EA48.M_49F960("Combat Comparison Run Screen");
+        g_66EA48.DestroyPanel_49F960("Game Screen");
+        g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
     }
-    g_66EA48.M_49F770("Blank Screen", 0);
-    g_66EA48.M_49F960("Status Screen");
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Status Screen");
     M_5B44D0(0x44d, 0, -1, 0);
-    if (!M_5B57F0())
+    if (!CreateWorld_5B57F0())
         goto fail;
     M_5B44D0(0x452, 0, -1, 0);
-    if (field_80)
-        ((T5B7D90Snd*)field_80)->busy_5 = 1;
+    if (soundSystem_80)
+        ((T5B7D90Snd*)soundSystem_80)->busy_5 = 1;
     Set9D8_421AC0(1);
-    for (i = 0; i < field_41c->player_count_48; i++)
+    for (i = 0; i < world_41C->player_count_48; i++)
         Clear_422240(i);
-    ok = field_41c->Load_0e4(name, 5);
+    ok = world_41C->Load_0e4(name, 5);
     g_6539ac = 1;
-    if (field_80)
-        ((T5B7D90Snd*)field_80)->busy_5 = 0;
+    if (soundSystem_80)
+        ((T5B7D90Snd*)soundSystem_80)->busy_5 = 0;
     if (!ok) {
 fail:
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
-            g_66EA48.M_49F770(prev->M_4A2060(), 0);
-            g_66EA48.M_49F960("Status Screen");
+            g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
+            g_66EA48.DestroyPanel_49F960("Status Screen");
             Hook_421EC0();
             return 0;
         }
@@ -5052,45 +5052,45 @@ fail:
         g_75fde0[i] = 0;
     }
     for (i = 1; i < 9; i++) {
-        if (((T5B7D90Comm*)field_1B0)->M_42D580(i) == 2 || ((T5B7D90Comm*)field_1B0)->M_42D580(i) == 4)
-            Set_422220(i, ((T5B7D90Comm*)field_1B0)->M_432070(i));
+        if (((T5B7D90Comm*)comm_1B0)->M_42D580(i) == 2 || ((T5B7D90Comm*)comm_1B0)->M_42D580(i) == 4)
+            Set_422220(i, ((T5B7D90Comm*)comm_1B0)->M_432070(i));
     }
-    for (int p = 1; p < ((T5B7D90World*)field_41c)->count_48; p++) {
+    for (int p = 1; p < ((T5B7D90World*)world_41C)->count_48; p++) {
         int j;
         for (j = 1; j < 9; j++) {
             if (Get_422210(j) == p)
                 goto next;
         }
-        if (((T5B7D90World*)field_41c)->players_4c[p] == 0)
+        if (((T5B7D90World*)world_41C)->players_4c[p] == 0)
             continue;
         for (j = 1; j < 9; j++) {
             if (Get_422210(j) <= 0) {
                 Set_422220(j, p);
-                ((T5B7D90Comm*)field_1B0)->M_42E360(j, ((T5B7D90World*)field_41c)->players_4c[p]->name_98);
-                if (!((T5B7D90World*)field_41c)->players_4c[p]->Get_48F970()) {
+                ((T5B7D90Comm*)comm_1B0)->M_42E360(j, ((T5B7D90World*)world_41C)->players_4c[p]->name_98);
+                if (!((T5B7D90World*)world_41C)->players_4c[p]->Get_48F970()) {
                     array_1095[j] = 1;
-                    ((T5B7D90Comm*)field_1B0)->M_42D5B0(j, 3);
-                } else if (((T5B7D90World*)field_41c)->players_4c[p]->flag_a2) {
-                    ((T5B7D90Comm*)field_1B0)->M_42D5B0(j, 3);
+                    ((T5B7D90Comm*)comm_1B0)->M_42D5B0(j, 3);
+                } else if (((T5B7D90World*)world_41C)->players_4c[p]->flag_a2) {
+                    ((T5B7D90Comm*)comm_1B0)->M_42D5B0(j, 3);
                     array_1095[j] = 1;
                 } else {
-                    ((T5B7D90Comm*)field_1B0)->M_42D5B0(j, 4);
+                    ((T5B7D90Comm*)comm_1B0)->M_42D5B0(j, 4);
                 }
                 break;
             }
         }
-        if (!((T5B7D90World*)field_41c)->players_4c[p]->Get_48F970())
-            ((T5B7D90World*)field_41c)->players_4c[p]->v08(1);
+        if (!((T5B7D90World*)world_41C)->players_4c[p]->Get_48F970())
+            ((T5B7D90World*)world_41C)->players_4c[p]->v08(1);
     next:;
     }
-    slot_005(((T5B7D90Comm*)field_1B0)->Get2C44_432060());
+    SelectPlayer_014(((T5B7D90Comm*)comm_1B0)->Get2C44_432060());
     ((T5B7D90Comm*)g_664520)->M_432430();
     g_75ff35 = 1;
     strcpy(buf, name);
     char* dot = sub_5FF4EC(buf, '.');
     if (dot)
         *dot = 0;
-    M_5B1560(0);
+    UnregisterPanels_5B1560(0);
     return M_5B9430();
 }
 #pragma function(strcpy)
@@ -5104,19 +5104,19 @@ fail:
 extern int g_65d3f8;
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B81B0)
-int C_vt62C1E0::M_5B81B0(char* name)
+int C_vt62C1E0::StartScenario_5B81B0(char* name)
 {
     char* buf = (char*)this + 0x1254;
     strcpy(buf, name);
-    g_66EA48.M_49F960("Scenario Editor Screen");
-    slot03_41BC00(0);
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
+    SetGameMode_00C(0);
     if (g_664544) {
         g_65d3f8 = g_64d4c0;
         g_64d4c0 = 0;
     }
     if (M_5B8260(buf, 1))
         return 1;
-    if (!M_5BA080(buf, 0) && !M_5B50D0(1))
+    if (!M_5BA080(buf, 0) && !OpenEditor_5B50D0(1))
         M_41F5F0();
     return 0;
 }
@@ -5174,7 +5174,7 @@ int C_vt62C1E0::M_5B8260(char* name, int a2)
     int n = 0;
     int found = -1;
     ((Fn5B8260Sprintf)sub_5FCE14)(path, "%s.scn", name);
-    T41CB00Saved* s = M_41CB00(path, 0);
+    T41CB00Saved* s = LoadGame_41CB00(path, 0);
     if (s == 0) {
         Hook_421EC0();
         return 0;
@@ -5187,7 +5187,7 @@ int C_vt62C1E0::M_5B8260(char* name, int a2)
             Set_5BB000(i, i + 1);
             Set_421C30(i, 1);
             SetByte2_5BB040(i, 0);
-            M_5BB080(i, 0);
+            SetRecord_5BB080(i, 0);
             n++;
             if (found == -1 && s->Get_4CED80(i) == 1)
                 found = i;
@@ -5208,12 +5208,12 @@ int C_vt62C1E0::M_5B8260(char* name, int a2)
         }
         SetInt_5BAFD0(0, found);
     }
-    ((T5B8260Comm*)field_1B0)->M_42D5B0(1, 2);
+    ((T5B8260Comm*)comm_1B0)->M_42D5B0(1, 2);
     for (i = 2; i <= n; i++)
-        ((T5B8260Comm*)field_1B0)->M_42D5B0(i, 4);
+        ((T5B8260Comm*)comm_1B0)->M_42D5B0(i, 4);
     for (i = n + 1; i <= 9; i++)
-        ((T5B8260Comm*)field_1B0)->M_42D5B0(i, 0);
-    return M_5B7BC0(a2);
+        ((T5B8260Comm*)comm_1B0)->M_42D5B0(i, 0);
+    return StartGame_5B7BC0(a2);
 }
 
 // 0x5B84F0 — load a saved game: end a running game, blank screen, progress
@@ -5238,26 +5238,26 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
 {
     char buf[260];
     field_1C54 = 0;
-    T5B84F0Panel* prev = (T5B84F0Panel*)g_66EA48.Get_49F620();
+    T5B84F0Panel* prev = (T5B84F0Panel*)g_66EA48.GetCurrentPanel_49F620();
     Hook_421E60();
     g_6645b0 = 0;
     g_6645b4 = 0;
     g_75ff35 = 0;
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
-        field_1D8 = 0;
-        field_41c->slot_0cc();
+        gameMode_1D8 = 0;
+        world_41C->Shutdown_0cc();
         field_149c = 0;
-        g_66EA48.M_49F960("Game Screen");
-        g_66EA48.M_49F960("Combat Comparison Run Screen");
+        g_66EA48.DestroyPanel_49F960("Game Screen");
+        g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
     }
-    g_66EA48.M_49F770("Blank Screen", 0);
-    g_66EA48.M_49F960("Status Screen");
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Status Screen");
     M_5B44D0(0x44d, 0, -1, 0);
-    if (!M_5B57F0()) {
+    if (!CreateWorld_5B57F0()) {
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
-            g_66EA48.M_49F770(prev->M_4A2060(), 0);
-            g_66EA48.M_49F960("Status Screen");
+            g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
+            g_66EA48.DestroyPanel_49F960("Status Screen");
             Hook_421EC0();
             return 0;
         }
@@ -5267,19 +5267,19 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
     }
     M_5B44D0(0x452, 0, -1, 0);
     ((T5B8260Cfg*)g_664520)->field_1610->M_423AC0();
-    if (field_80)
-        ((T5B84F0Snd*)field_80)->busy_5 = 1;
+    if (soundSystem_80)
+        ((T5B84F0Snd*)soundSystem_80)->busy_5 = 1;
     Set9D8_421AC0(1);
-    for (int i = 0; i < field_41c->player_count_48; i++)
+    for (int i = 0; i < world_41C->player_count_48; i++)
         Clear_422240(i);
-    unsigned char ok = field_41c->Load_0e4(name, a2 ? 3 : 6);
+    unsigned char ok = world_41C->Load_0e4(name, a2 ? 3 : 6);
     g_6539ac = 1;
-    if (field_80)
-        ((T5B84F0Snd*)field_80)->busy_5 = 0;
+    if (soundSystem_80)
+        ((T5B84F0Snd*)soundSystem_80)->busy_5 = 0;
     if (!ok) {
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
-            g_66EA48.M_49F770(prev->M_4A2060(), 0);
-            g_66EA48.M_49F960("Status Screen");
+            g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
+            g_66EA48.DestroyPanel_49F960("Status Screen");
             Hook_421EC0();
             return 0;
         }
@@ -5311,8 +5311,8 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
     SetName_5B2EE0(buf);
     if (a2 == 0 && M_5B9240() == 0) {
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
-            g_66EA48.M_49F770(prev->M_4A2060(), 0);
-            g_66EA48.M_49F960("Status Screen");
+            g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
+            g_66EA48.DestroyPanel_49F960("Status Screen");
             Hook_421EC0();
             return 0;
         }
@@ -5320,7 +5320,7 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
         Hook_421EC0();
         return 0;
     }
-    M_5B1560(0);
+    UnregisterPanels_5B1560(0);
     return M_5B9430();
 }
 #pragma function(memset)
@@ -5334,26 +5334,26 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
 class T5B8800Snd { public: void M_499660(); };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B8800)
-void C_vt62C1E0::M_5B8800()
+void C_vt62C1E0::QuitGame_5B8800()
 {
-    if (field_84)
-        ((T5B8800Snd*)field_84)->M_499660();
-    M_5BC8A0();
+    if (music_84)
+        ((T5B8800Snd*)music_84)->M_499660();
+    LeaveSession_5BC8A0();
     if (*((char*)this + 0x1254) != 0) {
-        M_5B5360();
+        GameOver_5B5360();
         return;
     }
-    int mode = field_1D8;
+    int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5 || mode == 3) {
-        field_1D8 = 0;
-        if (field_41c != 0) {
+        gameMode_1D8 = 0;
+        if (world_41C != 0) {
             M_421CB0();
-            g_66EA48.M_49F770("Blank Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
             M_421F40();
-            if (M_41F840()->field_a2 == 1)
-                M_5B4590(4, (char*)(*(int*)((char*)field_41c + 0x6c) + 0x164c));
+            if (CurrentPlayer_41F840()->field_a2 == 1)
+                StartMovie_5B4590(4, (char*)(*(int*)((char*)world_41C + 0x6c) + 0x164c));
             else
-                M_5B4590(4, (char*)(*(int*)((char*)field_41c + 0x6c) + 0x172c));
+                StartMovie_5B4590(4, (char*)(*(int*)((char*)world_41C + 0x6c) + 0x172c));
         }
     }
 }
@@ -5397,7 +5397,7 @@ public:
     char pad_04[0x48 - 0x04];
     short count_48;
     T5B88C0Player** players_4c;
-    void M_5EA9D0();
+    void UpdateAllies_5EA9D0();
 };
 class T5B88C0WorldVt {
 public:
@@ -5481,7 +5481,7 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 // cross-jumped into the cflag==0 strcpy.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5B88C0)
-int C_vt62C1E0::M_5B88C0(int a1)
+int C_vt62C1E0::LaunchGame_5B88C0(int a1)
 {
     T5B88C0Setup setup;
     char file[0x104];
@@ -5519,7 +5519,7 @@ int C_vt62C1E0::M_5B88C0(int a1)
         ClearC9_421D30();
         Set9AE_421B40(1);
     }
-    ((T5B88C0Cfg*)g_664520)->field_1610->M_423AC0();
+    ((T5B88C0Cfg*)g_664520)->field_1610->Reset_423AC0();
     for (i = 1; i < 9; i++)
     {
         CV_U8(0x1095 + i) = 0;
@@ -5567,7 +5567,7 @@ int C_vt62C1E0::M_5B88C0(int a1)
     }
     if (Get9D4_421780())
     {
-        if ((saved = M_41CB00(0, 1)) == 0)
+        if ((saved = LoadGame_41CB00(0, 1)) == 0)
         {
 fail:
             return 0;
@@ -5575,7 +5575,7 @@ fail:
     }
     else if (Get928_421760())
     {
-        if ((saved = M_41CB00(setup.file, 0)) == 0)
+        if ((saved = LoadGame_41CB00(setup.file, 0)) == 0)
             goto fail;
     }
     else
@@ -5711,18 +5711,18 @@ named:
                 if (setup.cflag[s] == 0)
                 {
                     if (!((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
-                        slot09_41C920(0x286d, setup.names[s], 0x41);
+                        GetString_41C920(0x286d, setup.names[s], 0x41);
                     else
                         strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
                 }
                 else if (Get9D4_421780())
-                    slot09_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
+                    GetString_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
                 else if (*M_5BB060(idx) != 0)
                     strcpy(setup.names[s], M_5BB060(idx));
                 else if (Get_5BB030(idx) == 0)
-                    slot09_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
+                    GetString_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
                 else
-                    slot09_41C920(Get_5BB030(idx) + 0x1130, setup.names[s], 0x41);
+                    GetString_41C920(Get_5BB030(idx) + 0x1130, setup.names[s], 0x41);
             }
             SLOTS_5B88C0->M_42E360(p, setup.names[s]);
         }
@@ -5750,7 +5750,7 @@ named:
     }
     if (CV_PTR(0x80) != 0)
         ((T5B88C0Flag*)CV_PTR(0x80))->field_5 = 0;
-    WORLD_5B88C0->M_5EA9D0();
+    WORLD_5B88C0->UpdateAllies_5EA9D0();
     M_421C70(0);
     M_421C90(Get9B1_421830());
     if (Get_5BAD50())
@@ -5847,7 +5847,7 @@ int C_vt62C1E0::QuickSave_5B9240()
         int old = g_664530;
         g_664530 = 1;
         g_64d4b8 = 100;
-        ((T5B9240World*)field_41c)->Flush_D0();
+        ((T5B9240World*)world_41C)->Flush_D0();
         g_664530 = old;
         time_5FD3A5(&t);
         localtime_5FD245(&t);
@@ -5855,13 +5855,13 @@ int C_vt62C1E0::QuickSave_5B9240()
         GetDateFormatA(0x400, 0, 0, "dd'-'MMM'-'yyyy", date, 0x100);
         GetTimeFormatA(0x400, 0, 0, "HH'`'mm'`'ss", clock, 0x100);
         ((FnSpr5B9240_4)sub_5FCE14)(stamp, "%s %s", date, clock);
-        ((FnSpr5B9240_5)sub_5FCE14)(name, "%s - %s %s.mgl", slot08_41C900(0x2646), who, stamp);
+        ((FnSpr5B9240_5)sub_5FCE14)(name, "%s - %s %s.mgl", GetStringStatic_020(0x2646), who, stamp);
         ((FnSpr5B9240_4)sub_5FCE14)(path, "%s%s", (char*)field_24 + 0xb3a, name);
-        if (!((T5B9240World*)field_41c)->Save_F0(name, Get9D0_421820() != 0, 0))
+        if (!((T5B9240World*)world_41C)->Save_F0(name, Get9D0_421820() != 0, 0))
             goto fail;
         int keep = Get9D8_421790();
         Set9D8_421AC0(1);
-        if (!((T5B9240World*)field_41c)->History_E4(name, Get9D0_421820() ? 4 : 6)) {
+        if (!((T5B9240World*)world_41C)->History_E4(name, Get9D0_421820() ? 4 : 6)) {
             Set9D8_421AC0(0);
             goto fail;
         }
@@ -5924,7 +5924,7 @@ public:
     T5B9430Scen* field_6c;
 };
 #define GAME_5B9430 ((T5B9430Game*)field_149c)
-#define WORLD_5B9430 ((T5B9430World*)field_41c)
+#define WORLD_5B9430 ((T5B9430World*)world_41C)
 MATCH_FUNC(0x5B9430)
 int C_vt62C1E0::M_5B9430()
 {
@@ -5947,13 +5947,13 @@ int C_vt62C1E0::M_5B9430()
         Hook_421EC0();
         return 0;
     }
-    if (((T5B9430Slots*)field_1B0)->M_42F640() == 0) {
+    if (((T5B9430Slots*)comm_1B0)->M_42F640() == 0) {
         T5B9430Wait* w = new T5B9430Wait;
         if (w != 0) {
             w->M_4FFE00(0x454);
-            g_66EA48.M_49F770("Multiplayer Wait Screen", 0);
-            g_66EA48.M_49F960("Status Screen");
-            slot03_41BC00(3);
+            g_66EA48.SetCurrentPanel_49F770("Multiplayer Wait Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Status Screen");
+            SetGameMode_00C(3);
         } else {
             if (field_149c != 0)
                 delete GAME_5B9430;
@@ -5964,24 +5964,24 @@ int C_vt62C1E0::M_5B9430()
             return 0;
         }
     }
-    g_66EA48.M_49F960("One Button Tech Tree Screen");
-    g_66EA48.M_49F960("Single Player Menu");
-    g_66EA48.M_49F960("Combat Comparison Screen");
-    g_66EA48.M_49F960("Game Setup Screen");
-    g_66EA48.M_49F960("Select Scenario Screen");
-    g_66EA48.M_49F960("Game Settings Screen");
-    g_66EA48.M_49F960("Load Saved Game Screen");
-    g_66EA48.M_49F960("Load Multiplayer Saved Game Screen");
-    g_66EA48.M_49F960("MP Setup Screen");
-    g_66EA48.M_49F960("Join Screen");
-    g_66EA48.M_49F960("MP Startup Screen");
-    g_66EA48.M_49F960("Main Menu");
-    g_66EA48.M_49F960("Player Select");
-    g_66EA48.M_49F960("Campaign Selection Screen");
-    if (field_1D8 != 3)
+    g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+    g_66EA48.DestroyPanel_49F960("Single Player Menu");
+    g_66EA48.DestroyPanel_49F960("Combat Comparison Screen");
+    g_66EA48.DestroyPanel_49F960("Game Setup Screen");
+    g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+    g_66EA48.DestroyPanel_49F960("Game Settings Screen");
+    g_66EA48.DestroyPanel_49F960("Load Saved Game Screen");
+    g_66EA48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
+    g_66EA48.DestroyPanel_49F960("MP Setup Screen");
+    g_66EA48.DestroyPanel_49F960("Join Screen");
+    g_66EA48.DestroyPanel_49F960("MP Startup Screen");
+    g_66EA48.DestroyPanel_49F960("Main Menu");
+    g_66EA48.DestroyPanel_49F960("Player Select");
+    g_66EA48.DestroyPanel_49F960("Campaign Selection Screen");
+    if (gameMode_1D8 != 3)
         M_5B9DF0();
     if (Get9AA_4217C0() == 0 && ((unsigned char*)this)[0x1254] == 0 && Get9D8_421790() == 0
-        && Get_5B4540() != 0 && field_41c != 0 && WORLD_5B9430->field_6c != 0) {
+        && Get_5B4540() != 0 && world_41C != 0 && WORLD_5B9430->field_6c != 0) {
         char* name = WORLD_5B9430->field_6c->M_4CE690();
         if (name != 0 && *name != 0) {
             Hook_41F730(1, 0);
@@ -6010,7 +6010,7 @@ int C_vt62C1E0::Cheat_5B9740(int player, char* text)
 {
     char buf[0x200];
     char line[0x100];
-    if (!text || player < 0 || player >= field_41c->player_count_48)
+    if (!text || player < 0 || player >= world_41C->player_count_48)
         return 0;
     strcpy(line, text);
     sub_60020F(line);
@@ -6018,97 +6018,97 @@ int C_vt62C1E0::Cheat_5B9740(int player, char* text)
     if (!Get9AE_421800())
         return 0;
     if (!strcmp(buf, "#L %% 43#LdWdWAm%%") && Get9A9_4217B0()) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x72);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x72);
         return 1;
     }
     if (Get9A9_4217B0()) {
         if (!strcmp(buf, "*_+!hx3CcW \?>Amhx ^@)")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x69);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x69);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^1")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6a);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x6a);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^2")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6b);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x6b);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^3")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6c);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x6c);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^4")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6d);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x6d);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^5")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6e);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x6e);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^6")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6f);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x6f);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^7")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x70);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x70);
             return 1;
         }
         if (!strcmp(buf, " ^%^%%w>Am\?>%^8")) {
-            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x71);
+            ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x71);
             return 1;
         }
     }
     if (!strcmp(buf, " ^%^ 1$%c#L ^@)Am%%AmAmdW1$")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x7c);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x7c);
         return 1;
     }
     if (!strcmp(buf, "@)%^43 \?>%^ ::%^_j  ^_j%%dW  ^@)#L1$ %^dW")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x7a);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x7a);
         return 1;
     }
     if (!strcmp(buf, "#L +!%^&TAm  ^@)Am %c%^dWcWAm:: @)Amhx\?>")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x7b);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x7b);
         return 1;
     }
     if (!strcmp(buf, "43#L%cw>::43#L%cw>::43#L%cw>::")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x73);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x73);
         return 1;
     }
     if (!strcmp(buf, "%%Am1$#L1ZdW")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x74);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x74);
         return 1;
     }
     if (!strcmp(buf, "dWhx ^_j%%hx+! 43%^dW\?>Am%%1$")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x64);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x64);
         return 1;
     }
     if (!strcmp(buf, "3C@)AmAm1$Am 1$ ^AmhxcW }{#L%c%c::'1$")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x66);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x66);
         return 1;
     }
     if (!strcmp(buf, "%%%^*_#LdW @)%^%^\?>")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x67);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x67);
         return 1;
     }
     if (!strcmp(buf, "+!_j%c*_Am%%}{hx3CcW")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x65);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x65);
         return 1;
     }
     if (!strcmp(buf, "%%%^3CcW %^dW")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x68);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x68);
         return 1;
     }
     if (!strcmp(buf, "hxAm1Z#L1$")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x77);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x77);
         return 1;
     }
     if (!strcmp(buf, "%chx%%3C%^")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x75);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x75);
         return 1;
     }
     if (!strcmp(buf, "w>%^+!%^")) {
-        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x76);
+        ((T5B9740World*)world_41C)->Cheat_5CD1A0(0x76);
         return 1;
     }
     return 0;
@@ -6173,21 +6173,21 @@ public:
 MATCH_FUNC(0x5B9DF0)
 void C_vt62C1E0::M_5B9DF0()
 {
-    g_66EA48.M_49F770("Blank Screen", 0);
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
     if (M_422180((int)"FORCE800")) {
-        field_5C = 1;
-        slot22_421FC0(800, 600);
+        fullScreen_5C = 1;
+        Resize_421FC0(800, 600);
     } else
         M_421F20();
-    InvalidateRect(field_28, 0, 1);
+    InvalidateRect(hwnd_28, 0, 1);
     M_41F8A0();
     if (g_664544) {
         if (g_75ff34)
-            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
         else
-            g_66EA48.M_49F770("Combat Comparison Run Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Combat Comparison Run Screen", 0);
     } else {
-        T5B9DF0Snd* s = (T5B9DF0Snd*)field_84;
+        T5B9DF0Snd* s = (T5B9DF0Snd*)music_84;
         if (s && !s->busy_128) {
             unsigned char st = s->state_104;
             if (st == 1)
@@ -6200,36 +6200,36 @@ void C_vt62C1E0::M_5B9DF0()
                 s->M_499020(1, s->track_248, 1, 0, 0);
             field_1494 = 0;
         }
-        g_66EA48.M_49F770("Game Screen", 0);
-        g_66EA48.M_49F960("Multiplayer");
+        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+        g_66EA48.DestroyPanel_49F960("Multiplayer");
     }
-    g_66EA48.M_49F960("Status Screen");
-    slot03_41BC00(4);
+    g_66EA48.DestroyPanel_49F960("Status Screen");
+    SetGameMode_00C(4);
     int i;
     if (Get9AA_4217C0() && CFG_5B9DF0->M_42D490()) {
         for (i = 1; i < 9; i++) {
             if (CFG_5B9DF0->M_42D580(i) == 3 || CFG_5B9DF0->M_42D580(i) == 0) {
                 int p = Get_422210(i);
-                if (p > 0 && p < field_41c->player_count_48)
-                    ((T5B9DF0Player*)field_41c->players_4c[p])->SetAI_D8(i, 1);
+                if (p > 0 && p < world_41C->player_count_48)
+                    ((T5B9DF0Player*)world_41C->players_4c[p])->SetAI_D8(i, 1);
             }
         }
     }
     Clear_41C7A0();
     if (Get9A9_4217B0() == 1)
         Hook_41F730(0, 0);
-    field_B38 = 0;
+    pausedByFocus_B38 = 0;
     if (!CFG_5B9DF0->Get1E31_432100() && CFG_5B9DF0->field_1610->count_4 <= 0) {
-        CHAT_5B9DF0->M_422D00();
+        CHAT_5B9DF0->ClearLines_422D00();
         for (i = 0; i < 9; i++) {
             int p = Get_422210(i);
-            if (p > 0 && p == field_41c->curr_player_94)
-                CHAT_5B9DF0->M_422D50(i, 1);
+            if (p > 0 && p == world_41C->curr_player_94)
+                CHAT_5B9DF0->SetChatTo_422D50(i, 1);
         }
     }
-    if (!g_664544 && CFG_5B9DF0->field_1610->count_4 <= 0 && field_1E8 && field_30
-        && !IsIconic(field_28))
-        field_1E8->Center_48B540();
+    if (!g_664544 && CFG_5B9DF0->field_1610->count_4 <= 0 && mousePtr_1E8 && appActive_30
+        && !IsIconic(hwnd_28))
+        mousePtr_1E8->Center_48B540();
     Get9AA_4217C0();
     Hook_421EC0();
 }
@@ -6254,29 +6254,29 @@ int C_vt62C1E0::M_5BA080(char* name, int a2)
 {
     Hook_421E60();
     g_75ff35 = 0;
-    g_66EA48.M_49F770("Blank Screen", 0);
+    g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
     M_421F20();
-    g_66EA48.M_49F960("Scenario Editor Screen");
-    g_66EA48.M_49F960("Main Menu");
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
+    g_66EA48.DestroyPanel_49F960("Main Menu");
     T5BA080Edit* ed = new T5BA080Edit(name, a2);
     if (ed == 0 || ed->field_dc != 0) {
-        g_66EA48.M_49F960("Scenario Editor Screen");
-        g_66EA48.M_49F960("Status Screen");
+        g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
+        g_66EA48.DestroyPanel_49F960("Status Screen");
         Hook_421EC0();
-        if (M_5B50D0(0) == 0)
+        if (OpenEditor_5B50D0(0) == 0)
             M_41F5F0();
         return 0;
     }
-    if (field_84) {
-        ((T5BA080Snd*)field_84)->M_499660();
+    if (music_84) {
+        ((T5BA080Snd*)music_84)->M_499660();
         field_1494 = 0;
     }
-    g_66EA48.M_49F770("Scenario Editor Screen", 0);
-    g_66EA48.M_49F960("Scenario Editor Open");
-    g_66EA48.M_49F960("Scenario Editor Menu");
-    g_66EA48.M_49F960("Status Screen");
-    if (field_1E8 && field_30 && !IsIconic(field_28))
-        field_1E8->Center_48B540();
+    g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Open");
+    g_66EA48.DestroyPanel_49F960("Scenario Editor Menu");
+    g_66EA48.DestroyPanel_49F960("Status Screen");
+    if (mousePtr_1E8 && appActive_30 && !IsIconic(hwnd_28))
+        mousePtr_1E8->Center_48B540();
     Hook_421EC0();
     return 1;
 }
@@ -6348,14 +6348,14 @@ struct T5BA220Pack {
     unsigned char name_off;          // +0x32
 };
 MATCH_FUNC(0x5BA220)
-void C_vt62C1E0::M_5BA220()
+void C_vt62C1E0::PackOptions_5BA220()
 {
     T5BA220Pack p;
     T5BA220Read r;
-    if (field_1B0 == 0)
+    if (comm_1B0 == 0)
         return;
-    M_4215B0((int)&r.o);
-    M_5BAC30((int)&r.s);
+    GetOptions_4215B0((int)&r.o);
+    ReadSettings_5BAC30((int)&r.s);
     p.b04 = r.o.b04;
     p.b8a = r.o.b8a;
     p.b9a = r.o.b9a;
@@ -6426,7 +6426,7 @@ void C_vt62C1E0::M_5BA220()
     memcpy(buf, &p, 0x34);
     if (p.name_len > 0)
         memcpy(buf + p.name_off, r.o.name_05, p.name_len + 1);
-    ((T5BA220Sink*)field_1B0)->M_42FAE0(buf, size);
+    ((T5BA220Sink*)comm_1B0)->M_42FAE0(buf, size);
     sub_5F90B0(buf);
 }
 #endif // !MATCHED_NATIVE
@@ -6436,14 +6436,14 @@ void C_vt62C1E0::M_5BA220()
 // setters; the map-size name comes from string 0x2A7B + (+0x11D4 - 9).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA5C0)
-void C_vt62C1E0::M_5BA5C0()
+void C_vt62C1E0::ApplyOptions_5BA5C0()
 {
     char name[260];
     unsigned int size;
-    if (field_1B0 == 0)
+    if (comm_1B0 == 0)
         return;
     size = 0;
-    T5BA220Pack* p = ((T5BA220Sink*)field_1B0)->Get_42FB70(&size);
+    T5BA220Pack* p = ((T5BA220Sink*)comm_1B0)->Get_42FB70(&size);
     if (p == 0 || size < 0x34)
         return;
     Set928_421A60(p->b04);
@@ -6481,7 +6481,7 @@ void C_vt62C1E0::M_5BA5C0()
     case 24: id = 0x2a8a; break;
     }
     if (id)
-        M_5BAEE0(slot08_41C900(id));
+        M_5BAEE0(GetStringStatic_020(id));
     else
         M_5BAEE0(g_662be0);
     SetInt_5BAD60(p->f08);
@@ -6622,7 +6622,7 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 // param, nested if, goto to the end, function-scope p, SP3 compiler: no change.
 #pragma intrinsic(memset, strcpy)
 WIP_FUNC(0x5BB930)
-void C_vt62C1E0::M_5BB930(char restore)
+void C_vt62C1E0::LobbyLaunch_5BB930(char restore)
 {
     T5BB930Settings s;
     R439840Hdr hdr;
@@ -6685,29 +6685,29 @@ void C_vt62C1E0::M_5BB930(char restore)
         int ok = ((C_cluster_438F10*)g_66450c)->Load_439C90(&hdr, s.name_12);
         if (!hdr.field_14 || !ok) {
             ((Log5BB930c)sub_4378C0)(COMM_5BB930->field_160c, 8, "Failed: hi.valid %d, hi.validSaveGame %d, retval %d",
-                hdr.field_14, hdr.field_18, ok);
+                hdr.field_14, hdr.valid_18, ok);
             M_41F5F0();
         }
-        if (!hdr.field_18)
+        if (!hdr.valid_18)
             COMM_5BB930->M_4328E0(1);
         else
             COMM_5BB930->M_4328E0(0);
-        char* name = hdr.players_5c4[hdr.field_590].name_10;
+        char* name = hdr.players_5c4[hdr.me_590].name_10;
         int idx = M_41CE50();
-        M_41CE90(idx, name);
+        SetProfileName_41CE90(idx, name);
         COMM_5BB930->M_42E2F0(name);
         COMM_5BB930->M_4320E0(1);
         Set9BF_421710(1);
         COMM_5BB930->M_432110(s.name_12);
         M_421AF0(1);
-        p = (T5BB930Setup*)g_66EA48.M_49F630("MP Setup Screen");
+        p = (T5BB930Setup*)g_66EA48.FindPanel_49F630("MP Setup Screen");
         if (p) {
             p->slot_160();
             p->M_4FB500();
         }
-        g_66EA48.M_49F770("MP Setup Screen", 0);
-        g_66EA48.M_49F960("Status Screen");
-        p = (T5BB930Setup*)g_66EA48.M_49F630("MP Setup Screen");
+        g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+        g_66EA48.DestroyPanel_49F960("Status Screen");
+        p = (T5BB930Setup*)g_66EA48.FindPanel_49F630("MP Setup Screen");
         if (p)
             p->Load_4F3560(s.name_12);
     } else {
@@ -6715,15 +6715,15 @@ void C_vt62C1E0::M_5BB930(char restore)
         ((Log5BB930a)sub_4378C0)(COMM_5BB930->field_160c, 8, "Got COMM_LOBBY_GAME");
         Set9BF_421710(0);
         M_421AF0(1);
-        p = (T5BB930Setup*)g_66EA48.M_49F630("MP Setup Screen");
+        p = (T5BB930Setup*)g_66EA48.FindPanel_49F630("MP Setup Screen");
         if (p) {
             p->slot_160();
             if (COMM_5BB930->M_42D490())
                 p->M_4FED00();
             p->M_4FB500();
         }
-        g_66EA48.M_49F770("MP Setup Screen", 0);
-        g_66EA48.M_49F960("Status Screen");
+        g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+        g_66EA48.DestroyPanel_49F960("Status Screen");
     }
     COMM_5BB930->M_42F0E0();
 }
@@ -6756,13 +6756,13 @@ class T5BBD40Vote { public: void M_45CE10(int a1); };
 // Matches only in this TU: compiled alone, VC6 duplicates the EH epilogue on
 // the mode-3 exits instead of jumping into the shared epilogue tail.
 MATCH_FUNC(0x5BBD40)
-int C_vt62C1E0::M_5BBD40(int id, int arg)
+int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
 {
     char text[0x100];
     char msg[0x100];
     char name[0x104];
     T4A5CE0* p;
-    if (field_1D8 == 3) {
+    if (gameMode_1D8 == 3) {
         switch (id) {
         case 0x17B1:
         case 0x17B2:
@@ -6770,57 +6770,57 @@ int C_vt62C1E0::M_5BBD40(int id, int arg)
         case 0x17B4:
         case 0x17BB:
         case 0x17BF:
-            M_5B5360();
-            g_66EA48.M_49F960("Multiplayer Wait Screen");
-            g_66EA48.M_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.Get_49F620();
+            GameOver_5B5360();
+            g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
+            g_66EA48.DestroyPanel_49F960("Status Screen");
+            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->M_4A5CE0(0x25c9, 0, 0x1c2, 100, 1);
             break;
         case 0x17C8:
-            M_5B5360();
-            g_66EA48.M_49F960("Multiplayer Wait Screen");
-            g_66EA48.M_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.Get_49F620();
+            GameOver_5B5360();
+            g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
+            g_66EA48.DestroyPanel_49F960("Status Screen");
+            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->M_4A5CE0(0x25f6, 0, 0x1c2, 100, 1);
             break;
         case 0x17B5:
         case 0x17C0:
-            slot_018();
+            RebuildScreens_048();
             M_421AD0(1);
-            M_5B5360();
-            g_66EA48.M_49F960("Multiplayer Wait Screen");
-            g_66EA48.M_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.Get_49F620();
+            GameOver_5B5360();
+            g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
+            g_66EA48.DestroyPanel_49F960("Status Screen");
+            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->M_4A5CE0(0x25c9, 0, 0x1c2, 100, 1);
             break;
         }
         return 1;
     }
-    if (field_1D8 == 4 || field_1D8 == 6 || field_1D8 == 5) {
+    if (gameMode_1D8 == 4 || gameMode_1D8 == 6 || gameMode_1D8 == 5) {
         switch (id) {
         case 0x17BB:
             if (field_149c == 0)
                 break;
             SCENE_5BB->players_4c[SCENE_5BB->field_94]->M_4ACBA0();
-            M_5B8800();
-            p = (T4A5CE0*)g_66EA48.Get_49F620();
+            QuitGame_5B8800();
+            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->M_4A5CE0(0x25c9, 0, 0x1c2, 100, 1);
             break;
         case 0x17CB:
             new T5BBD40Status("Status Screen", "Reloading Demo", "scr1", 0xc383, 0);
-            g_66EA48.M_49F770("Status Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Status Screen", 0);
             strcpy(name, ((T5BBD40Cfg*)g_664520)->field_1610 + 0x429);
             M_5B84F0(name, 3);
             break;
         case 0x17C8:
-            M_5B5360();
-            g_66EA48.M_49F960("Multiplayer Wait Screen");
-            g_66EA48.M_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.Get_49F620();
+            GameOver_5B5360();
+            g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
+            g_66EA48.DestroyPanel_49F960("Status Screen");
+            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->M_4A5CE0(0x25f6, 0, 0x1c2, 100, 1);
             break;
@@ -6831,11 +6831,11 @@ int C_vt62C1E0::M_5BBD40(int id, int arg)
             g_6645b4 = 1;
             if (field_149c != 0)
                 GAME_5BBD40->M_4DCB10("Out of sync detected by comm...", 0);
-            ((T5BBD40Slots*)field_1B0)->M_4321B0();
-            M_5B5360();
-            g_66EA48.M_49F960("Multiplayer Wait Screen");
-            g_66EA48.M_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.Get_49F620();
+            ((T5BBD40Slots*)comm_1B0)->M_4321B0();
+            GameOver_5B5360();
+            g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
+            g_66EA48.DestroyPanel_49F960("Status Screen");
+            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->M_4A5CE0(0x2648, 0, 0x1c2, 100, 1);
             break;
@@ -6849,16 +6849,16 @@ int C_vt62C1E0::M_5BBD40(int id, int arg)
             break;
         case 0x17D5:
         case 0x17D6: {
-            T5BBD40Msg* m = (T5BBD40Msg*)g_66EA48.M_49F630("Send Message Dialog");
+            T5BBD40Msg* m = (T5BBD40Msg*)g_66EA48.FindPanel_49F630("Send Message Dialog");
             if (m != 0)
                 m->M_44EC60(arg);
-            T5BBD40Vote* v = (T5BBD40Vote*)g_66EA48.M_49F630("Vote System Dialog");
+            T5BBD40Vote* v = (T5BBD40Vote*)g_66EA48.FindPanel_49F630("Vote System Dialog");
             if (v != 0)
                 v->M_45CE10(arg);
             if (field_149c == 0)
                 break;
             if (id != 0x17D6)
-                M_4222C0(2, 0, 0);
+                PlaySound_4222C0(2, 0, 0);
             GAME_5BBD40->M_4DC860(arg);
             break;
         }
@@ -6871,7 +6871,7 @@ int C_vt62C1E0::M_5BBD40(int id, int arg)
                 break;
             if (g_75fe04[arg] != 0)
                 break;
-            slot09_41C920(0x4c1, text, 0x100);
+            GetString_41C920(0x4c1, text, 0x100);
             ((Fn5BBD40Sprintf)sub_5FCE14)(msg, text, SCENE_5BB->players_4c[Get_422210(arg)]->field_98);
             GAME_5BBD40->M_4DCB10(msg, 0);
             ((Fn5BBD40Log)sub_4378C0)(g_669558, "$$$ PROBLEM COMMUNICATING WITH %s",
@@ -6968,7 +6968,7 @@ void __cdecl sub_5BD510()
 // cdecl 0x4BE650(name, id, tag) writer. VC6 batches the three-argument pops
 // across groups of six calls (0x48) and the final three (0x24).
 MATCH_FUNC(0x5C9B90)
-void T5BB_Scene::M_5C9B90()
+void T5BB_Scene::RegisterAnims_5C9B90()
 {
     sub_4BE650(0x62696e61, 0xea61, (char*)ADDR(0x65e1b4));
     sub_4BE650(0x62696e61, 0xea62, (char*)ADDR(0x65e190));
@@ -7000,13 +7000,13 @@ void T5BB_Scene::M_5C9B90()
 }
 
 // 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run
-// M_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
+// RegisterAnims_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
 // presence getter and, when it answers nonzero, M_5A19A0 (+0x1068 refresh).
 MATCH_FUNC(0x5C9DC0)
-void T5BB_Scene::M_5C9DC0()
+void T5BB_Scene::ResetScripts_5C9DC0()
 {
     sub_556D50(0, 0, 0);
-    M_5C9B90();
+    RegisterAnims_5C9B90();
     for (int i = 1; i < count_48; i++)
     {
         if (players_4c[i]->Get_48F970() != 0)

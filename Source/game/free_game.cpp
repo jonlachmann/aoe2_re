@@ -306,7 +306,7 @@ struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
 // MATCHED_NATIVE keeps the previous boot-proof body (7-int signature, cv_s47_*
 // bookkeeping) because the faithful one needs ctor symbols the boot lacks.
 #ifdef MATCHED_NATIVE
-int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
+int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
                           int b0, int b1, int b2, int b3)
 {
     char* self = (char*)this;
@@ -442,7 +442,7 @@ int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
     *(int*)(self + 0x128c) = 0;
     *(int*)(self + 0x1294) = 0;
 
-    ((C_global_66451C*)self)->M_42AE00();
+    ((C_global_66451C*)self)->ClearSerials_42AE00();
     // The original 0x42AE50 walks the two row arrays owned by pointers at
     // +0x1DDC/+0x1DD8; those allocations are lifted 0x5FCE66 bodies, so the
     // reconstructed constructor leaves them null and skips the walk rather than
@@ -454,10 +454,10 @@ int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
     for (i = 0; i < 9; i++)
         *(int*)(self + 0x13c0 + i * 4) = 0;
     *(int*)(self + 0x34f8) = 0;
-    ((C_global_66451C*)self)->Init_42FD60();
-    ((C_global_66451C*)self)->Init_42FD20();
+    ((C_global_66451C*)self)->ResetSend_42FD60();
+    ((C_global_66451C*)self)->ResetRecv_42FD20();
     *(int*)(self + 0x8) = 1;
-    ((C_global_66451C*)self)->M_42D1D0();
+    ((C_global_66451C*)self)->ResetPingTimes_42D1D0();
     *(int*)(self + 0x1dd4) = 0;
     *(int*)(self + 0x12a8) = 0;
     *(int*)(self + 0x1ba8) = 0;
@@ -469,7 +469,7 @@ int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
     if (*(int*)(self + 0x15ec) != 0)
         sub_437410();
     *(int*)(self + 0x3524) = 1;
-    ((C_global_66451C*)self)->Hook_4308C0();
+    ((C_global_66451C*)self)->ClearRecvWindow_4308C0();
     *(int*)(self + 0x12b0) = *(int*)(self + 0x12b8);
     *(int*)(self + 0x12bc) = *(int*)(self + 0x12c0);
     *(int*)(self + 0x12b8) = 0;
@@ -489,7 +489,7 @@ int S47C4Screen::M_425750(int hwnd, int cfg, int obj664524,
 #define U8(o) (*(unsigned char*)((char*)this + (o)))
 #define A32(o) ((int*)((char*)this + (o)))
 MATCH_FUNC(0x425750)
-S47C4Screen* S47C4Screen::M_425750(int hwnd, unsigned char nplayers, int obj664524, R16 rect)
+S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj664524, R16 rect)
 {
     char buf[0x20];
     int i;
@@ -552,7 +552,7 @@ S47C4Screen* S47C4Screen::M_425750(int hwnd, unsigned char nplayers, int obj6645
     *(C437100**)((char*)this + 0x15e8) = new C437100(0x7d0);
     *(C426070**)((char*)this + 0x1dd8) = new C426070[0x1f6];
     *(C4260C0**)((char*)this + 0x1ddc) = new C4260C0[0x1f6];
-    M_430A70();
+    ClearReceivingFile_430A70();
     *(C424BC0**)((char*)this + 0x1604) = new C424BC0(hwnd);
     *(C433550**)((char*)this + 0x15f0) = new C433550(hwnd, *(C43E740**)((char*)this + 0x160c));
     *(C438120**)((char*)this + 0x15f8) = new C438120(this);
@@ -624,20 +624,20 @@ S47C4Screen* S47C4Screen::M_425750(int hwnd, unsigned char nplayers, int obj6645
     I32(0x1294) = 0;
     sub_4378C0(g_669558, 0x64e240);
     for (int k = 1; k <= U16(0x12d8); k++)
-        M_42DEC0(k, 0, (char*)ADDR(0x64db20), (char*)ADDR(0x64db20));
+        InitPlayer_42DEC0(k, 0, (char*)ADDR(0x64db20), (char*)ADDR(0x64db20));
     U8(0x1e30) = 0;
     I32(0x1e34) = 0;
     for (i = 0; i < 8; i++)
         A32(0x46c0)[i] = 5;
-    M_42AE00();
+    ClearSerials_42AE00();
     M_42AE50();
     for (i = 0; i < 9; i++)
         A32(0x13c0)[i] = 0;
     I32(0x34f8) = 0;
-    Init_42FD60();
-    Init_42FD20();
+    ResetSend_42FD60();
+    ResetRecv_42FD20();
     I32(0x8) = 1;
-    M_42D1D0();
+    ResetPingTimes_42D1D0();
     I32(0x1dd4) = 0;
     I32(0x12a8) = 0;
     for (i = 0; i < 10; i++)
@@ -663,7 +663,7 @@ S47C4Screen* S47C4Screen::M_425750(int hwnd, unsigned char nplayers, int obj6645
         (*(C437100**)((char*)this + 0x15ec))->M_437410();
     I32(0x3524) = 1;
     g_61c404((char*)this + 0x1ff0);
-    Hook_4308C0();
+    ClearRecvWindow_4308C0();
     I32(0x12b0) = I32(0x12b8);
     I32(0x12bc) = (unsigned)I32(0x12b8) > (unsigned)I32(0x12bc) ? I32(0x12b8) : I32(0x12bc);
     I32(0x12b8) = 0;

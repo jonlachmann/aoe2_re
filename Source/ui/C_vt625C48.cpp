@@ -76,9 +76,9 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     if (!name) {
         owned = 1;
         name = (char*)sub_5F8F80(0x104);
-        g_664520->M_426F50(name, 0, 0);
+        g_664520->MakeSaveName_426F50(name, 0, 0);
     }
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -89,7 +89,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     SetF8_4A3410(0x280, 0x1e0);
     if (!M_4A4570(this, &field_7e4, 0x24c3, 0x14, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    int len = 0xf6 - strlen(g_6645c4->text_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->text_210);
+    int len = 0xf6 - strlen(g_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->installDir_210);
     if (!M_4A4CE0(this, &field_7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
         return;
     field_7e8->SetHelp_4A21B0(0x7670, -1);
@@ -106,17 +106,17 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
         return;
     field_7f4->SetHelp_4A21B0(0x7531, -1);
     field_7f8->SetHelp_4A21B0(0x7532, -1);
-    field_7f8->field_2a8 = 0x1b;
-    field_7f8->field_2ac = 0;
-    field_7f8->field_2b0 = 0;
-    field_7f8->field_2b4 = 0;
-    field_7fc->field_2ac = 0;
-    field_7fc->field_2b0 = 0;
-    field_7fc->field_2b4 = 0;
-    field_7fc->field_2a8 = 0x2e;
+    field_7f8->hotkey_2a8 = 0x1b;
+    field_7f8->hotkeyShift_2ac = 0;
+    field_7f8->hotkeyCtrl_2b0 = 0;
+    field_7f8->hotkeyAlt_2b4 = 0;
+    field_7fc->hotkeyShift_2ac = 0;
+    field_7fc->hotkeyCtrl_2b0 = 0;
+    field_7fc->hotkeyAlt_2b4 = 0;
+    field_7fc->hotkey_2a8 = 0x2e;
     Fill_5002D0();
-    if (!*(char*)field_7ec->M_4BCE80())
-        field_7fc->M_4AF980(1);
+    if (!*(char*)field_7ec->GetCurLineValueThunk_4BCE80())
+        field_7fc->SetDisabled_4AF980(1);
     M_4A1DD0(field_7e8);
     list[0] = field_7e8;
     list[1] = field_7ec;
@@ -165,7 +165,7 @@ public:
 MATCH_FUNC(0x500210)
 C_vt625C48_500210::~C_vt625C48_500210()
 {
-    g_66EA48.M_49F960("Cancel Dialog");
+    g_66EA48.DestroyPanel_49F960("Cancel Dialog");
     Destroy_4A2120(&field_7e4[0]);
     Destroy_4A2120(&field_7e4[1]);
     Destroy_4A2120(&field_7e4[2]);
@@ -202,8 +202,8 @@ void C_vt625C48::Fill_5002D0()
     char buf[260];
     T5002D0Find fd;
     R439840Hdr hdr;
-    field_7ec->M_4BD5E0();
-    field_7ec->field_174 = 1;
+    game_list_7ec->Clear_4BD5E0();
+    game_list_7ec->bulkAdd_174 = 1;
     if (g_6645c4->GetB44_421730())
         ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", "c:\\", "*.mgs");
     else
@@ -215,12 +215,12 @@ void C_vt625C48::Fill_5002D0()
         {
             g_66450c->Default_439410(&hdr);
             int ok = g_66450c->Load_439C90(&hdr, fd.name);
-            if (hdr.field_18 && ok)
+            if (hdr.valid_18 && ok)
             {
                 int len = strlen(fd.name) - 4;
                 sub_5FCB40(buf, fd.name, len);
                 buf[len] = 0;
-                field_7ec->Other_4BCF90((int)buf, 0, 0);
+                game_list_7ec->AddLine_4BCF90((int)buf, 0, 0);
             }
         } while (sub_5FEBDF(h, &fd) != -1);
     }

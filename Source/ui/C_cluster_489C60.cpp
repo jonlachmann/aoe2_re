@@ -17,7 +17,7 @@ WIP_FUNC(0x489C60)
 Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
 {
     Vector3 r;
-    float s = (float)(MultiplyAdd_489EE0(field_6c, field_78, dt, (int)p) * dt);
+    float s = (float)(MultiplyAdd_489EE0(speed_6c, accel_78, dt, (int)p) * dt);
     r = *p + s * *dir;
     return r;
 }
@@ -39,7 +39,7 @@ MATCH_FUNC(0x489D40)
 float C_cluster_489C60::Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clamp)
 {
     float ang = a2->Angle(*a1);
-    float lim = a3 * field_9c;
+    float lim = a3 * angleScale_9c;
     if (clamp == 1 && ang > lim)
         ang = lim;
     Vector3 c;

@@ -81,18 +81,18 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
 {
     for (int k = 0; k < 3; k++)
         buttons_808[k] = 0;
-    if (!Setup_4B0FA0(parent->M_460650(), parent, w, h, pic, pal, 1))
+    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, w, h, pic, pal, 1))
         return 0;
     int c1, c2;
-    ((C_vt622060*)field_40)->Get_4A3CF0(&c1, &c2);
+    ((C_vt622060*)parent_40)->Get_4A3CF0(&c1, &c2);
     Set_4A39C0(c1, c2);
-    SetInt_4A39E0(((S4AGetBulk*)field_40)->Get_4A3D10());
-    field_800 = mode;
-    if (!slot_74((int)this, (int)&field_804, text, 3, 3, field_14 - 3, field_18 - bh - 6, 0xb,
+    SetInt_4A39E0(((S4AGetBulk*)parent_40)->Get_4A3D10());
+    button_set_800 = mode;
+    if (!slot_74((int)this, (int)&text_804, text, 3, 3, width_14 - 3, height_18 - bh - 6, 0xb,
                  font, font, 1))
         return 0;
     int n;
-    switch (field_800) {
+    switch (button_set_800) {
     case 0:
         n = 1;
         break;
@@ -108,12 +108,12 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
         return 0;
     }
     int gap;
-    int rest = field_14 - n * bw;
+    int rest = width_14 - n * bw;
     if (rest <= 0)
         gap = 0;
     else
         gap = rest / (n + 1);
-    int y = field_18 - bh - 7;
+    int y = height_18 - bh - 7;
     int x = gap;
     for (int i = 0; i < n; i++) {
         if (!slot_66((int)this, (int)&buttons_808[i], (int)g_662be0, (int)g_662be0, x, y, bw, bh,
@@ -122,46 +122,46 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
         x += gap + bw;
     }
     C_pnl_btn* esc;
-    switch (field_800) {
+    switch (button_set_800) {
     case 0:
-        buttons_808[0]->M_4AF720(0, 0xfa1);
+        buttons_808[0]->SetTextId_4AF720(0, 0xfa1);
         break;
     case 1:
-        buttons_808[0]->M_4AF720(0, 0xfa1);
-        buttons_808[1]->M_4AF720(0, 0xfa2);
+        buttons_808[0]->SetTextId_4AF720(0, 0xfa1);
+        buttons_808[1]->SetTextId_4AF720(0, 0xfa2);
         esc = buttons_808[1];
-        esc->field_2a8 = 0x1b;
-        esc->field_2ac = 0;
-        esc->field_2b0 = 0;
-        esc->field_2b4 = 0;
+        esc->hotkey_2a8 = 0x1b;
+        esc->hotkeyShift_2ac = 0;
+        esc->hotkeyCtrl_2b0 = 0;
+        esc->hotkeyAlt_2b4 = 0;
         break;
     case 2:
-        buttons_808[0]->M_4AF720(0, 0xfa3);
-        buttons_808[1]->M_4AF720(0, 0xfa4);
+        buttons_808[0]->SetTextId_4AF720(0, 0xfa3);
+        buttons_808[1]->SetTextId_4AF720(0, 0xfa4);
         esc = buttons_808[1];
-        esc->field_2a8 = 0x1b;
-        esc->field_2ac = 0;
-        esc->field_2b0 = 0;
-        esc->field_2b4 = 0;
+        esc->hotkey_2a8 = 0x1b;
+        esc->hotkeyShift_2ac = 0;
+        esc->hotkeyCtrl_2b0 = 0;
+        esc->hotkeyAlt_2b4 = 0;
         break;
     case 4:
-        buttons_808[0]->M_4AF720(0, 0xfa3);
-        buttons_808[1]->M_4AF720(0, 0xfa4);
-        buttons_808[2]->M_4AF720(0, 0xfa2);
+        buttons_808[0]->SetTextId_4AF720(0, 0xfa3);
+        buttons_808[1]->SetTextId_4AF720(0, 0xfa4);
+        buttons_808[2]->SetTextId_4AF720(0, 0xfa2);
         esc = buttons_808[2];
-        esc->field_2a8 = 0x1b;
-        esc->field_2ac = 0;
-        esc->field_2b0 = 0;
-        esc->field_2b4 = 0;
+        esc->hotkey_2a8 = 0x1b;
+        esc->hotkeyShift_2ac = 0;
+        esc->hotkeyCtrl_2b0 = 0;
+        esc->hotkeyAlt_2b4 = 0;
         break;
     case 3:
-        buttons_808[0]->M_4AF720(0, 0xfa5);
-        buttons_808[1]->M_4AF720(0, 0xfa7);
+        buttons_808[0]->SetTextId_4AF720(0, 0xfa5);
+        buttons_808[1]->SetTextId_4AF720(0, 0xfa7);
         esc = buttons_808[1];
-        esc->field_2a8 = 0x1b;
-        esc->field_2ac = 0;
-        esc->field_2b0 = 0;
-        esc->field_2b4 = 0;
+        esc->hotkey_2a8 = 0x1b;
+        esc->hotkeyShift_2ac = 0;
+        esc->hotkeyCtrl_2b0 = 0;
+        esc->hotkeyAlt_2b4 = 0;
         break;
     }
     slot54_4A1FF0((C_vt621F6C**)buttons_808, n);
@@ -172,19 +172,19 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
 // 0x44CB40 — child notify: a button click (code 1) reports its index to
 // the parent; everything else goes to the panel_ez handler 0x4A6360.
 MATCH_FUNC(0x44CB40)
-int C_vt61F71C::M_44CB40(void* who, int code, int a3, int a4)
+int C_vt61F71C::Notify_44CB40(void* who, int code, int a3, int a4)
 {
-    if (field_40 && code == 1) {
+    if (parent_40 && code == 1) {
         if (who == buttons_808[0]) {
-            field_40->slot_49((C_vt621F6C*)this, 0, 0, 0);
+            parent_40->Notify_C4((C_vt621F6C*)this, 0, 0, 0);
             return 1;
         }
         if (who == buttons_808[1]) {
-            field_40->slot_49((C_vt621F6C*)this, 1, 0, 0);
+            parent_40->Notify_C4((C_vt621F6C*)this, 1, 0, 0);
             return 1;
         }
         if (who == buttons_808[2]) {
-            field_40->slot_49((C_vt621F6C*)this, 2, 0, 0);
+            parent_40->Notify_C4((C_vt621F6C*)this, 2, 0, 0);
             return 1;
         }
     }

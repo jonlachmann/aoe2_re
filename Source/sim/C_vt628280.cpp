@@ -74,11 +74,11 @@ public:
     void M_412BF0(int id);
 };
 MATCH_FUNC(0x53E8E0)
-void C_vt628280::M_53E8E0(char ok)
+void C_vt628280::Activate_53E8E0(char ok)
 {
     if (ok) {
         if (!target_10) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         if (((T5492Snd*)unit_08)->Get_52BDA0()) {
@@ -93,11 +93,11 @@ void C_vt628280::M_53E8E0(char ok)
         if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
             SetTarget2_58(o);
             SetTarget_54(0);
-            SetCode_5C(8);
+            SetState_5C(8);
             return;
         }
         M_53F200();
-        SetCode_5C(4);
+        SetState_5C(4);
     }
 }
 
@@ -148,14 +148,14 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
             z_28 = ((T53E9B0Obj*)target_10)->z_40;
             T53E9B0Move* a = new T53E9B0Move(unit_08, target_10, 0.2f, ((C_vt628280*)this)->M_53F020());
             if (a) {
-                actions_34->M_405F00(a);
+                actions_34->Prepend_405F00(a);
                 a->SetByte_409E10(1);
                 return;
             }
         }
         if (((T53E9B0Obj*)unit_08)->AI_52BDA0())
             ((T53E9B0Obj*)unit_08)->Notify_170(((T53E9B0Obj*)unit_08)->id_04, ((T53E9B0Obj*)unit_08)->id_04, 0x1f9, 0x277, 0, 0);
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
         break;
     case 6:
         ((T53E9B0Obj*)unit_08)->Task_40(((C_vt628280*)this)->M_53F020());
@@ -170,30 +170,30 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(unit_08, target2_14, 0.2f, ((C_vt628280*)this)->M_53F020());
                 if (a) {
-                    actions_34->M_405F00(a);
+                    actions_34->Prepend_405F00(a);
                     a->SetByte_409E10(1);
                     timer_2c = 0;
                     return;
                 }
             }
         }
-        SetCode_5C(2);
+        SetState_5C(2);
         break;
     case 11: {
         T53E9B0Move* a = new T53E9B0Move(unit_08, x_20, y_24, z_28, 0.2f, ((C_vt628280*)this)->M_53F020());
         if (a) {
-            actions_34->M_405F00(a);
+            actions_34->Prepend_405F00(a);
             a->SetByte_409E10(1);
             return;
         }
-        SetCode_5C(2);
+        SetState_5C(2);
         break;
     }
     case 2:
         if (((T53E9B0Obj*)unit_08)->res_4c == 0x39)
             ((T53E9B0Obj*)unit_08)->Task_40(((C_vt628280*)this)->M_53F040());
         else
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
         break;
     case 1:
     case 13:
@@ -467,11 +467,11 @@ public:
     void* AI_52BDA0();
 };
 MATCH_FUNC(0x53F070)
-int C_vt628280::M_53F070()
+int C_vt628280::Stop_53F070()
 {
     if (((U53F070*)unit_08)->AI_52BDA0())
         ((U53F070*)unit_08)->Notify_170(((U53F070*)unit_08)->field_04, ((U53F070*)unit_08)->field_04, 0x1f9, 0x277, 0, 0);
-    SetCode_5C(1);
+    SetState_5C(1);
     return 1;
 }
 
@@ -485,7 +485,7 @@ int C_vt628280::Get_53F060()
 // 0x53F0B0 — vtable +0x30 (new target while carrying): drop at o (code 8)
 // or move to the point (code 0xB).
 MATCH_FUNC(0x53F0B0)
-int C_vt628280::M_53F0B0(U628280* o, float x, float y, float z)
+int C_vt628280::MoveTo_53F0B0(U628280* o, float x, float y, float z)
 {
     U628280* p = o;
     if (o) {
@@ -495,7 +495,7 @@ int C_vt628280::M_53F0B0(U628280* o, float x, float y, float z)
         if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
             SetTarget_54(0);
             SetTarget2_58(o);
-            SetCode_5C(8);
+            SetState_5C(8);
             return 1;
         }
     }
@@ -503,14 +503,14 @@ int C_vt628280::M_53F0B0(U628280* o, float x, float y, float z)
     x_20 = x;
     y_24 = y;
     z_28 = z;
-    SetCode_5C(0xb);
+    SetState_5C(0xb);
     return 1;
 }
 
 // 0x53F150 — vtable +0x34: as 0x53F0B0 but keeps a current target and
 // reports failure (0) instead of moving.
 MATCH_FUNC(0x53F150)
-int C_vt628280::M_53F150(U628280* o, float x, float y, float z)
+int C_vt628280::Work_53F150(U628280* o, float x, float y, float z)
 {
     if (o) {
         if (o == (U628280*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -524,7 +524,7 @@ int C_vt628280::M_53F150(U628280* o, float x, float y, float z)
         if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
             SetTarget_54(0);
             SetTarget2_58(o);
-            SetCode_5C(8);
+            SetState_5C(8);
             return 1;
         }
     }

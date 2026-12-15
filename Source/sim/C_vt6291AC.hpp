@@ -24,10 +24,10 @@ public:
     float f50;                    // +0x50 last delivered amount (0x54B2B0)
     void Init_54B1F0();
     void Save_54B210(int file);   // 0x54B210 slot +0x14 save
-    void M_54B270(char a);        // 0x54B270 slot +0x1C
+    void Activate_54B270(char a);        // 0x54B270 slot +0x1C
     void SetState_54B2B0(unsigned char s);   // 0x54B2B0 slot +0x5C set state
-    int M_54BE20(U6291ACObj* o, float x, float y, float z);   // 0x54BE20 slot +0x30
-    int M_54BEB0(U6291ACObj* o, float x, float y, float z);   // 0x54BEB0 slot +0x34
+    int MoveTo_54BE20(U6291ACObj* o, float x, float y, float z);   // 0x54BE20 slot +0x30
+    int Work_54BEB0(U6291ACObj* o, float x, float y, float z);   // 0x54BEB0 slot +0x34
     C_vt6291AC* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
     C_vt6291AC* Init_54B1A0(int a1, int a2, float a3, float a4, float a5);
     int Get_54BDB0();

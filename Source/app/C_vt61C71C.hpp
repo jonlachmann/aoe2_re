@@ -39,14 +39,14 @@ public:
     virtual void Vt_18();
     virtual void Vt_19();
     virtual void Vt_20();
-    virtual void Hook_409AD0(int a1);       // slot +0x54 (0x409AD0)
-    virtual void M_409B50(U61C524* t);      // slot +0x58 (0x409B50)
+    virtual void SetTarget_409AD0(int a1);       // slot +0x54 (0x409AD0)
+    virtual void SetTarget2_409B50(U61C524* t);      // slot +0x58 (0x409B50)
     virtual void SetState_402F50(unsigned char st);   // slot +0x5C
 
     C_vt61C71C* D_402DF0(int flags);   // 0x402DF0 scalar deleting dtor (slot 0)
-    void M_402EB0();              // 0x402EB0 dtor body: vptr 0x61C71C, base dtor 0x409630
-    int M_403490();               // 0x403490 completion step
-    int M_403740(float* x, float* y);   // 0x403740 target point
+    void Dtor_402EB0();              // 0x402EB0 dtor body: vptr 0x61C71C, base dtor 0x409630
+    int Complete_403490();               // 0x403490 completion step
+    int TargetPoint_403740(float* x, float* y);   // 0x403740 target point
 
     short type_04;                // +0x04
     char pad_06[2];
@@ -56,13 +56,13 @@ public:
     U61C524* target_10;           // +0x10
     char pad_14[4];
     int target_id_18;             // +0x18 target id
-    int field_1c;                 // +0x1C second object id (slot +0x58 clears it)
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    float field_2c;               // +0x2C
+    int target2Id_1C;                 // +0x1C second object id (slot +0x58 clears it)
+    float targetX_20;               // +0x20
+    float targetY_24;               // +0x24
+    float targetZ_28;               // +0x28
+    float timer_2C;               // +0x2C
     D61C71C* field_30;            // +0x30
-    C_vt61CAB4* list_34;          // +0x34
+    C_vt61CAB4* subActions_34;          // +0x34
     char pad_38[4];
     unsigned char field_3c;       // +0x3C quiet flag (no 0x1F9/0x1FA notify)
     char pad_3d[3];

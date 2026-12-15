@@ -44,14 +44,14 @@ C_vt62388C* C_vt62388C::Init_4C3030(int a1, int a2, void* a3)
 // (9 args, thistle-ish) and 47E630 (5 args) passes, run 4C33C0, return 1.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C3090)
-char C_vt62388C::M_4C3090()
+char C_vt62388C::Generate_4C3090()
 {
     ((C_cluster_4BF6B0*)this)->ClearLinks_4BF840();
     int n = width_14 * height_18;
     memset(buf_28, 0xfefefefe, n);
     ((T4C3090World*)obj_0c)->M_481BA0(0, 0, 0, 0, width_14 - 1, height_18 - 1,
                                       f1458, 1, 0);
-    M_4C33C0();
+    GrowLands_4C33C0();
     ((T4C3090World*)obj_0c)->M_47E630(0, 0, width_14, height_18, f1458);
     return 1;
 }
@@ -149,9 +149,9 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
 // (+0x20..+0x2C), scaled by the zone's weight byte (+0x30), capped at 101.
 // The weight is re-read for the multiply (a cached k swaps ebx/ebp).
 MATCH_FUNC(0x4C32F0)
-unsigned char C_vt62388C::Score_4C32F0(int x, int y, int idx)
+unsigned char C_vt62388C::DistPenalty_4C32F0(int x, int y, int idx)
 {
-    unsigned char k = zones_38[idx].weight_30;
+    unsigned char k = zones_38[idx].fuzziness_30;
     if (k > 0) {
         int a = zones_38[idx].x0_20 - x;
         int b = x - zones_38[idx].x1_28;
@@ -175,7 +175,7 @@ unsigned char C_vt62388C::Score_4C32F0(int x, int y, int idx)
             dx = 0;
         if (dy < 0)
             dy = 0;
-        int s = (dy + dx) * zones_38[idx].weight_30;
+        int s = (dy + dx) * zones_38[idx].fuzziness_30;
         if (s >= 100)
             return 101;
         return s;
@@ -215,7 +215,7 @@ public:
 // at 0x2f); declaration order is ignored, reusing x/y as the seed loop
 // counters is far worse (331).
 WIP_FUNC(0x4C33C0)
-char C_vt62388C::M_4C33C0()
+char C_vt62388C::GrowLands_4C33C0()
 {
     RmZone_4C33C0* zones = ((RmLand_4C33C0*)this)->zones;
     int counts[99];
@@ -225,9 +225,9 @@ char C_vt62388C::M_4C33C0()
     C_cluster_4BF6B0* g = (C_cluster_4BF6B0*)this;
     int wm1 = g->width - 1;
     int hm1 = g->height - 1;
-    for (i = 0; i < f1454; i++)
+    for (i = 0; i < zone_count_1454; i++)
     {
-        g->Set_4BF6B0((int*)&heads[i]);
+        g->InitNode_4BF6B0((int*)&heads[i]);
         counts[i] = 0;
         int x0 = zones[i].x - zones[i].size;
         int y0 = zones[i].y - zones[i].size;
@@ -265,14 +265,14 @@ char C_vt62388C::M_4C33C0()
     do
     {
         done = 1;
-        for (i = 0; i < f1454; i++)
+        for (i = 0; i < zone_count_1454; i++)
         {
             if (counts[i] >= zones[i].target)
                 continue;
             if (!g->Pop_4BF790(&heads[i], &x, &y, &c))
                 continue;
             done = 0;
-            int pen = Score_4C32F0(x, y, i);
+            int pen = DistPenalty_4C32F0(x, y, i);
             if (pen <= sub_5FCA45() * 100 / 32767)
             {
                 MapTile4BF6B0* t = &g->tiles[y][x];
@@ -301,7 +301,7 @@ char C_vt62388C::M_4C33C0()
                 ((unsigned char**)g->pool_2c)[y][x] = 0xff;
         }
     } while (!done);
-    for (i = 0; i < f1454; i++)
+    for (i = 0; i < zone_count_1454; i++)
     {
         unsigned char terr = zones[i].terrain;
         unsigned char id = zones[i].id;
@@ -315,7 +315,7 @@ char C_vt62388C::M_4C33C0()
                 t->terrain = terr;
         }
     }
-    for (i = 0; i < f1454; i++)
-        g->M_4BF6E0(&heads[i]);
+    for (i = 0; i < zone_count_1454; i++)
+        g->Detach_4BF6E0(&heads[i]);
     return 1;
 }

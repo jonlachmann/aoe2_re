@@ -32,9 +32,9 @@ MATCH_FUNC(0x584580)
 C_vt629EF4_584580::C_vt629EF4_584580(C_vt61CE24* unit, int b) : C_cluster_411D20((int)unit, b)
 {
     f169 = 0;
-    *(float*)&f1a0 = unit->field_38;
-    home_x_1a4 = unit->field_3C;
-    home_z_1a8 = unit->field_40;
+    *(float*)&f1a0 = unit->world_x_38;
+    home_x_1a4 = unit->world_y_alias_3c;
+    home_z_1a8 = unit->world_z_40;
 }
 
 struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
@@ -61,7 +61,7 @@ int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
         AddUnique(n->caller_0);
         unit_04->SetByte_52BC90(1);
         int id = V_38(0);
-        T629EF4Obj* obj = ((T629EF4Owner*)unit_04->field_0C)->world_8c->Get_5EA420(id);
+        T629EF4Obj* obj = ((T629EF4Owner*)unit_04->owner_int_0c)->world_8c->Get_5EA420(id);
         if (!obj) return 3;
         short c = obj->type_08->class_16;
         if (c == 3 || c == 0x34 || c == 0xd || c == 0x36) return 3;
@@ -87,15 +87,15 @@ int C_vt629EF4::Update_584770(int a1)
     if (rand_5FCA45() % 7 == 0) {
         float hx = home_x_1a0;
         float hy = home_y_1a4;
-        float dx = unit_04->field_38 - hx;
-        float dy = unit_04->field_3C - hy;
+        float dx = unit_04->world_x_38 - hx;
+        float dy = unit_04->world_y_alias_3c - hy;
         if ((float)sqrt(dy * dy + dx * dx) > 2.0f) {
-            V_8C(hx, hy, unit_04->field_40, 0.5f, 1, 1);
+            V_8C(hx, hy, unit_04->world_z_40, 0.5f, 1, 1);
             return 6;
         }
         int rx = rand_5FCA45() % 6 - 3;
         int ry = rand_5FCA45() % 6 - 3;
-        V_8C(rx + unit_04->field_38, ry + unit_04->field_3C, unit_04->field_40, 0.5f, 1, 1);
+        V_8C(rx + unit_04->world_x_38, ry + unit_04->world_y_alias_3c, unit_04->world_z_40, 0.5f, 1, 1);
         return 6;
     }
     return 5;
@@ -391,7 +391,7 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
             int id = n->p1_c;
             if (id == -1 || n->type_8 != 0x1fe)
                 id = field_34;
-            if (((C_vt61D890*)this)->F_419B20(id, r, f) == 1)   // base unit-AI 0x419B20
+            if (((C_vt61D890*)this)->BackAway_419B20(id, r, f) == 1)   // base unit-AI 0x419B20
                 return 3;
         }
         return 2;
@@ -477,7 +477,7 @@ int C_vt62A544::Update_588090(int a1)
                             return 5;
                         }
                     }
-                } else if ((g_6645c4->Get9A9_4217B0() != 1 || g_664520->field_1610->field_524 == 1
+                } else if ((g_6645c4->Get9A9_4217B0() != 1 || g_664520->cmdLog_1610->field_524 == 1
                             || unit_04->owner_0c->f1028) && field_28 != 0x2bd) {
                     int tgt = V_3C(-1, 3, -1, -1, -1, 0);
                     if (tgt != -1) {

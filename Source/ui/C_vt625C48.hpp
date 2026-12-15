@@ -11,13 +11,13 @@ class C_pnl_btn;
 class C_vt625C48 : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* field_7e4;        // +0x7E4 title
-    C_vt621F6C* field_7e8;        // +0x7E8 name edit
-    C_pnl_lst* field_7ec;         // +0x7EC saved game list
-    C_vt621F6C* field_7f0;        // +0x7F0 scroll bar
-    C_pnl_btn* field_7f4;         // +0x7F4 save
-    C_pnl_btn* field_7f8;         // +0x7F8 cancel
-    C_pnl_btn* field_7fc;         // +0x7FC delete
+    C_vt621F6C* title_7e4;        // +0x7E4 title
+    C_vt621F6C* name_edit_7e8;        // +0x7E8 name edit
+    C_pnl_lst* game_list_7ec;         // +0x7EC saved game list
+    C_vt621F6C* scrollbar_7f0;        // +0x7F0 scroll bar
+    C_pnl_btn* save_btn_7f4;         // +0x7F4 save
+    C_pnl_btn* cancel_btn_7f8;         // +0x7F8 cancel
+    C_pnl_btn* delete_btn_7fc;         // +0x7FC delete
     C_vt625C48* D_5001F0(int flags);   // 0x5001F0 scalar deleting dtor (slot 0)
     void Fill_5002D0();
 };

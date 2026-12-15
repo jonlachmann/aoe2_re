@@ -212,7 +212,7 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
 #ifndef MATCHED_NATIVE
     if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {
         if (u->Type_48F970() == 0x2d) {
-            T551330Node* n = M_551330((int)u);
+            T551330Node* n = AddNode_551330((int)u);
             if (n)
                 return (T5502B0Node*)new T550C70Item(n);
             return 0;
@@ -316,7 +316,7 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
 // 0x551330 — create a node for `a` over the area (+0x2FC, +0x300) and append
 // it to the +0x178 list; +0x310 = 5 when the info object refused.
 MATCH_FUNC(0x551330)
-T551330Node* T6296A0List::M_551330(int a)
+T551330Node* T6296A0List::AddNode_551330(int a)
 {
 #ifndef MATCHED_NATIVE
     T551330Node* n = ((T5502B0Info*)ai_314->info_1658)->M_55F200(a, f2fc, f300, 1, 2);
@@ -338,7 +338,7 @@ T551330Node* T6296A0List::M_551330(int a)
 // 0x5513B0 — a unit was placed: notify the first node of its type at its
 // tile (0x40B660) and record the placement in the AI info (0x565100).
 MATCH_FUNC(0x5513B0)
-void T6296A0List::M_5513B0(T5502B0Unit* u, int a)
+void T6296A0List::UnitPlaced_5513B0(T5502B0Unit* u, int a)
 {
 #ifndef MATCHED_NATIVE
     for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4 && n; n = n->next_6c) {

@@ -32,7 +32,7 @@ char C_vt623A5C::Build_4C99D0()
     for (int g = 0; g < group_count; g++)
         for (int i = 0; i < recs[g].count; i++)
             for (int j = i + 1; j < recs[g].count; j++)
-                Link_4C9C30(g, i, j);
+                Connect_4C9C30(g, i, j);
     ((S47E630*)map)->M_47E630(0, 0, width, height, 1);
     MarkShore_4C9AA0();
 #endif
@@ -102,7 +102,7 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // W5-06: `int v = tbl[*p]; if (v > -1) *p = v;` (49) and an `int* tb` table
 // local (176) are worse; the -1 register still needs a source for its 2nd use.
 WIP_FUNC(0x4C9C30)
-void C_vt623A5C::Link_4C9C30(int g, int a, int b)
+void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
 {
     int ax = recs[g].pos[a].x;
     int ay = recs[g].pos[a].y;
@@ -112,8 +112,8 @@ void C_vt623A5C::Link_4C9C30(int g, int a, int b)
     int cy = by;
     char* gb = (char*)this + g * 0x59c;
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
-    M_4BF980(ax, ay, (int)&cx, (int)&cy, (int)(gb + 0x534));
+    InitNode_4BF6B0((int*)&node);
+    FindPathOnce_4BF980(ax, ay, (int)&cx, (int)&cy, (int)(gb + 0x534));
     if (cx != bx || cy != by)
         return;
     int y = cy;
@@ -138,8 +138,8 @@ void C_vt623A5C::Link_4C9C30(int g, int a, int b)
         if (x < 0 || x >= width || y < 0 || y >= height || done)
             break;
         unsigned int t = tiles[y][x].terrain;
-        int var = recs[g].f_a4[t];
-        int base = recs[g].f_04[t] - var;
+        int var = recs[g].size_var_a4[t];
+        int base = recs[g].size_04[t] - var;
         int twice = var * 2;
         int x0 = x - rand_5FCA45() * twice / 32767 - base;
         if (x0 < 0)
@@ -166,5 +166,5 @@ void C_vt623A5C::Link_4C9C30(int g, int a, int b)
         if (((int*)(gb + 0x494))[*p] > -1)
             *p = (unsigned char)((int*)(gb + 0x494))[*p];
     }
-    M_4BF6E0(&node);
+    Detach_4BF6E0(&node);
 }

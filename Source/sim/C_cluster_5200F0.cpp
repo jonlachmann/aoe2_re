@@ -36,14 +36,14 @@ int C_cluster_5200F0::Reset_520130()
     this->field_18 = 1;
     this->flag_04 = 0;
     this->field_08 = 0;
-    this->field_0C = 0;
-    this->field_10 = 0;
+    this->dsound_0c = 0;
+    this->primary_buf_10 = 0;
     this->field_14 = 0;
     this->flag_05 = 0;
     this->field_79C = 0;
     this->field_1C = 0;
     this->field_124 = 0;
-    this->field_128 = 0;
+    this->hmixer_128 = 0;
     this->flag_20 = 0;
     return result;
 }
@@ -102,23 +102,23 @@ int C_cluster_5200F0::Hook_520170(int a1, int a2)
     TWaveFmt wfx;
     TDSBufDesc desc;
     TDSCaps caps;
-    ((C_cluster_520170*)this)->M_5203C0((char*)(size_t)a2);
+    ((C_cluster_520170*)this)->SetName_5203C0((char*)(size_t)a2);
     field_08 = a1;
     flag_04 = 0;
-    field_14 = sub_5ECE56(0, &field_0C, 0);
+    field_14 = sub_5ECE56(0, &dsound_0c, 0);
     if (field_14 != 0)
         return 0;
     caps.dwSize = 0x60;
-    field_0C->lpVtbl->GetCaps(field_0C, &caps);
+    dsound_0c->lpVtbl->GetCaps(dsound_0c, &caps);
     int bits16 = 0;
     stereo = 0;
     if ((caps.dwFlags & 0xa) == 0)
-        field_14 = field_0C->lpVtbl->SetCooperativeLevel(field_0C, field_08, 1);
+        field_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 1);
     else
     {
-        field_14 = field_0C->lpVtbl->SetCooperativeLevel(field_0C, field_08, 2);
+        field_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 2);
         if (field_14 != 0)
-            field_14 = field_0C->lpVtbl->SetCooperativeLevel(field_0C, field_08, 1);
+            field_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 1);
         else
         {
             if (caps.dwFlags & 8)
@@ -129,18 +129,18 @@ int C_cluster_5200F0::Hook_520170(int a1, int a2)
     }
     if (field_14 != 0)
     {
-        field_0C->lpVtbl->Release(field_0C);
-        field_0C = 0;
+        dsound_0c->lpVtbl->Release(dsound_0c);
+        dsound_0c = 0;
         return 0;
     }
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = 0x14;
     desc.dwFlags = 1;
-    field_14 = field_0C->lpVtbl->CreateSoundBuffer(field_0C, &desc, &field_10, 0);
+    field_14 = dsound_0c->lpVtbl->CreateSoundBuffer(dsound_0c, &desc, &primary_buf_10, 0);
     if (field_14 != 0)
     {
-        field_0C->lpVtbl->Release(field_0C);
-        field_0C = 0;
+        dsound_0c->lpVtbl->Release(dsound_0c);
+        dsound_0c = 0;
         return 0;
     }
     if (bits16 || stereo)
@@ -154,13 +154,13 @@ int C_cluster_5200F0::Hook_520170(int a1, int a2)
         wfx.nBlockAlign = bits * ch / 8;
         wfx.nAvgBytesPerSec = wfx.nBlockAlign * 22050;
         wfx.wBitsPerSample = bits;
-        field_14 = field_10->lpVtbl->SetFormat(field_10, &wfx);
+        field_14 = primary_buf_10->lpVtbl->SetFormat(primary_buf_10, &wfx);
     }
-    field_14 = field_10->lpVtbl->Play(field_10, 0, 0, 1);
+    field_14 = primary_buf_10->lpVtbl->Play(primary_buf_10, 0, 0, 1);
     if (field_14 != 0)
     {
-        field_0C->lpVtbl->Release(field_0C);
-        field_0C = 0;
+        dsound_0c->lpVtbl->Release(dsound_0c);
+        dsound_0c = 0;
         return 0;
     }
     flag_04 = 1;
@@ -177,16 +177,16 @@ void C_cluster_5200F0::Shutdown_520370()
     MixerClose_5206D0();
     if (flag_04)
     {
-        if (field_10)
+        if (primary_buf_10)
         {
-            field_10->lpVtbl->Stop(field_10);
-            field_10->lpVtbl->Release(field_10);
-            field_10 = 0;
+            primary_buf_10->lpVtbl->Stop(primary_buf_10);
+            primary_buf_10->lpVtbl->Release(primary_buf_10);
+            primary_buf_10 = 0;
         }
-        if (field_0C)
+        if (dsound_0c)
         {
-            field_0C->lpVtbl->Release(field_0C);
-            field_0C = 0;
+            dsound_0c->lpVtbl->Release(dsound_0c);
+            dsound_0c = 0;
         }
         flag_04 = 0;
     }
@@ -194,7 +194,7 @@ void C_cluster_5200F0::Shutdown_520370()
 
 // 0x5203C0 — guarded string copy into +0x20 (C_cluster_520170 view).
 MATCH_FUNC(0x5203C0)
-void C_cluster_520170::M_5203C0(char* src)
+void C_cluster_520170::SetName_5203C0(char* src)
 {
     if (src)
         strcpy(&field_20, src);
@@ -233,7 +233,7 @@ void S520410::M_520410(int a1, int a2)
 // 0x520470 — queue a sound (and its byte arg) unless the queue is full or
 // sound is unavailable.
 MATCH_FUNC(0x520470)
-int C_cluster_5200F0::M_520470(C_cluster_520720* s, int a)
+int C_cluster_5200F0::QueueSound_520470(C_cluster_520720* s, int a)
 {
     if (field_79C != 0xff && !flag_05) {
         queue_29C[field_79C] = s;
@@ -274,12 +274,12 @@ int C_cluster_5200F0::M_520510()
         return 0;
     for (unsigned int i = 0; i < n; i++)
     {
-        if (mixerOpen(&field_128, i, 0, 0, 0) != 0)
+        if (mixerOpen(&hmixer_128, i, 0, 0, 0) != 0)
             continue;
         memset(&line_12C, 0, sizeof(line_12C));
         line_12C.cbStruct = sizeof(line_12C);
         line_12C.dwComponentType = 0x1008;      // MIXERLINE_COMPONENTTYPE_SRC_WAVEOUT
-        if (mixerGetLineInfoA(field_128, &line_12C, 3) == 0)
+        if (mixerGetLineInfoA(hmixer_128, &line_12C, 3) == 0)
         {
             memset(&lctl_1D4, 0, sizeof(lctl_1D4));
             memset(&ctrl_1EC, 0, sizeof(ctrl_1EC));
@@ -289,7 +289,7 @@ int C_cluster_5200F0::M_520510()
             lctl_1D4.cControls = 1;
             lctl_1D4.cbmxctrl = sizeof(ctrl_1EC);
             lctl_1D4.pamxctrl = &ctrl_1EC;
-            if (mixerGetLineControlsA(field_128, &lctl_1D4, 2) == 0)
+            if (mixerGetLineControlsA(hmixer_128, &lctl_1D4, 2) == 0)
             {
                 memset(&det_280, 0, sizeof(det_280));
                 unsigned long* pv = &value_298;
@@ -299,7 +299,7 @@ int C_cluster_5200F0::M_520510()
                 det_280.cChannels = 1;
                 det_280.cbDetails = 4;
                 det_280.paDetails = pv;
-                if (mixerGetControlDetailsA(field_128, &det_280, 0) == 0)
+                if (mixerGetControlDetailsA(hmixer_128, &det_280, 0) == 0)
                 {
                     field_124 = 1;
                     field_1C = field_18 = value_298 * 10000 / (ctrl_1EC.lMaximum - ctrl_1EC.lMinimum) - 10000;
@@ -307,8 +307,8 @@ int C_cluster_5200F0::M_520510()
                 }
             }
         }
-        mixerClose(field_128);
-        field_128 = 0;
+        mixerClose(hmixer_128);
+        hmixer_128 = 0;
     }
     return 0;
 #endif
@@ -327,10 +327,10 @@ void C_cluster_5200F0::MixerClose_5206D0()
             ((S520410*)this)->M_520410(field_18, 0);
             field_18 = 1;
         }
-        if (field_128)
+        if (hmixer_128)
         {
-            mixerClose(field_128);
-            field_128 = 0;
+            mixerClose(hmixer_128);
+            hmixer_128 = 0;
         }
         field_124 = 0;
     }

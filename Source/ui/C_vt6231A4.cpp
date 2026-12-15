@@ -22,7 +22,7 @@ C_vt6231A4* C_vt6231A4::D_4B9E40(int flags)
 // 0x4B9E60 — install the vtable at 0x6231A4 and forward to 0x4B9D70.
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
 MATCH_FUNC(0x4B9E60)
-void C_vt6231A4::M_4B9E60()
+void C_vt6231A4::Dtor_4B9E60()
 {
     *(void**)this = (void*)0x6231A4;
     ((T4B9D70*)this)->Other_4B9D70();
@@ -32,16 +32,16 @@ void C_vt6231A4::M_4B9E60()
 // +0x168..+0x180 x range and the +0x138..+0x140 block to the new left/width
 // and refresh through 0x4B8A80.
 MATCH_FUNC(0x4B9EF0)
-void C_vt6231A4::M_4B9EF0(int a1, int a2, int a3, int a4)
+void C_vt6231A4::SetPos_4B9EF0(int a1, int a2, int a3, int a4)
 {
-    Hook_4B8910(a1, a2, a3, a4);
-    field_168 = field_c;
-    field_170 = field_c;
-    int r = field_14 + field_c - 1;
+    Layout_4B8910(a1, a2, a3, a4);
+    field_168 = x_0c;
+    field_170 = x_0c;
+    int r = width_14 + x_0c - 1;
     field_178 = r;
     field_180 = r;
-    field_13c = field_c + 1;
-    field_140 = r - field_18 + 2;
-    field_138 = field_c + 1;
-    M_4B8A80();
+    field_13c = x_0c + 1;
+    field_140 = r - height_18 + 2;
+    field_138 = x_0c + 1;
+    FixPictureRects_4B8A80();
 }

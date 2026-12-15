@@ -12,13 +12,13 @@
 class Tr58A7E0;   // chat display object (sim/S58A780.hpp)
 class C_cluster_422A40 : public S422D50 {
 public:
-    int field_120;                // +0x120 ring wrapped
-    int field_124;                // +0x124 ring index
-    Tr58A7E0* field_128;          // +0x128 chat display
+    int wrapped_120;                // +0x120 ring wrapped
+    int lineIndex_124;                // +0x124 ring index
+    Tr58A7E0* display_128;          // +0x128 chat display
     C_cluster_422A40* Init_422980(int a1);
-    void M_422A40();
-    int Add_422A80(const char* from, const char* text, int player, int priv);
-    void M_422D00();
+    void Destroy_422A40();
+    int AddLine_422A80(const char* from, const char* text, int player, int priv);
+    void ClearLines_422D00();
     void M_422DD0();
     int M_422DE0(int a);
 };

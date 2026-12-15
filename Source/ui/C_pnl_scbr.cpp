@@ -12,50 +12,50 @@ MATCH_FUNC(0x4B8730)
 C_pnl_scbr* C_pnl_scbr::Init_4B8730()
 {
     this->Hook_4A0270();
-    field_f8 = 0;
-    field_fc = 0;
-    field_100 = 0;
-    field_104 = 0;
-    field_108 = 0;
-    field_10c = 0;
-    field_110 = 0;
+    target_f8 = 0;
+    range_fc = 0;
+    lineStep_100 = 0;
+    pageStep_104 = 0;
+    position_108 = 0;
+    shape_10c = 0;
+    bgFrame_110 = 0;
     field_114 = 0;
     field_118 = 0;
     field_11c = 0;
     field_120 = 0;
     field_124 = 0;
-    field_128 = 0;
-    field_12c = 0;
-    field_130 = 0;
-    field_134 = 0;
-    field_138 = 0;
-    field_13c = 0;
-    field_140 = 0;
-    field_144 = 0;
-    field_148 = 0;
-    field_14c = 0;
-    field_150 = 0;
-    field_154 = 0;
-    field_158 = 0;
-    field_15c = 0;
-    field_160 = 100;
-    field_164 = 250;
-    field_1b8 = 0;
-    field_1bc = 1;
-    field_1c0 = 0;
-    field_1c1 = 0;
-    field_1c2 = 0;
-    field_1c3 = 0;
-    field_1c4 = 0;
-    field_1c5 = 0;
+    thumbY_128 = 0;
+    thumbMinY_12c = 0;
+    thumbMaxY_130 = 0;
+    grabY_134 = 0;
+    thumbX_138 = 0;
+    thumbMinX_13c = 0;
+    thumbMaxX_140 = 0;
+    grabX_144 = 0;
+    pressedPart_148 = 0;
+    autoRepeat_14c = 0;
+    lastX_150 = 0;
+    lastY_154 = 0;
+    tickMode_158 = 0;
+    lastTick_15c = 0;
+    firstDelay_160 = 100;
+    repeatDelay_164 = 250;
+    orientation_1b8 = 0;
+    bevelStyle_1bc = 1;
+    bevelColor0_1c0 = 0;
+    bevelColor1_1c1 = 0;
+    bevelColor2_1c2 = 0;
+    bevelColor3_1c3 = 0;
+    bevelColor4_1c4 = 0;
+    bevelColor5_1c5 = 0;
     *(int*)this = 0x622E60;
-    field_f2 = 5;
-    field_c4 = 0;
-    SetRect(obj_168, 0, 0, 0, 0);
-    SetRect(obj_178, 0, 0, 0, 0);
-    SetRect(obj_188, 0, 0, 0, 0);
-    SetRect(obj_198, 0, 0, 0, 0);
-    SetRect(obj_1a8, 0, 0, 0, 0);
+    panel_type_f2 = 5;
+    move_tolerance_c4 = 0;
+    SetRect(upRect_168, 0, 0, 0, 0);
+    SetRect(downRect_178, 0, 0, 0, 0);
+    SetRect(thumbRect_188, 0, 0, 0, 0);
+    SetRect(pageUpRect_198, 0, 0, 0, 0);
+    SetRect(pageDownRect_1a8, 0, 0, 0, 0);
     return this;
 }
 
@@ -92,50 +92,50 @@ MATCH_FUNC(0x4B8E20)
 int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 {
     CaptureMouse_4A1C70();
-    if (M_4A1D50(x, y, obj_168))
+    if (M_4A1D50(x, y, upRect_168))
     {
-        field_148 = 1;
-        field_14c = 1;
-        M_4B93B0(0, 0);
+        pressedPart_148 = 1;
+        autoRepeat_14c = 1;
+        Scroll_4B93B0(0, 0);
     }
-    else if (M_4A1D50(x, y, obj_178))
+    else if (M_4A1D50(x, y, downRect_178))
     {
-        field_148 = 2;
-        field_14c = 1;
-        M_4B93B0(1, 0);
+        pressedPart_148 = 2;
+        autoRepeat_14c = 1;
+        Scroll_4B93B0(1, 0);
     }
-    else if (M_4A1D50(x, y, obj_188))
+    else if (M_4A1D50(x, y, thumbRect_188))
     {
-        field_148 = 3;
-        if (field_1b8 == 1)
-            field_144 = x - field_138;
+        pressedPart_148 = 3;
+        if (orientation_1b8 == 1)
+            grabX_144 = x - thumbX_138;
         else
-            field_134 = y - field_128;
+            grabY_134 = y - thumbY_128;
     }
-    else if (M_4A1D50(x, y, obj_198))
+    else if (M_4A1D50(x, y, pageUpRect_198))
     {
-        field_148 = 4;
-        field_14c = 1;
-        M_4B93B0(2, 0);
+        pressedPart_148 = 4;
+        autoRepeat_14c = 1;
+        Scroll_4B93B0(2, 0);
     }
-    else if (M_4A1D50(x, y, obj_1a8))
+    else if (M_4A1D50(x, y, pageDownRect_1a8))
     {
-        field_148 = 5;
-        field_14c = 1;
-        M_4B93B0(3, 0);
+        pressedPart_148 = 5;
+        autoRepeat_14c = 1;
+        Scroll_4B93B0(3, 0);
     }
     else
-        field_148 = 0;
-    if (field_148)
+        pressedPart_148 = 0;
+    if (pressedPart_148)
     {
-        C_vt621F6C* target = (C_vt621F6C*)field_f8;
-        if (target && target->field_74 && target->field_40)
-            target->field_40->SetCurrChild_4A1DD0(target);
-        field_150 = x;
-        field_154 = y;
-        field_158 = 1;
-        field_15c = g_61C3C8();
-        slot_08(1);
+        C_vt621F6C* target = (C_vt621F6C*)target_f8;
+        if (target && target->tab_stop_74 && target->parent_40)
+            target->parent_40->SetCurrChild_4A1DD0(target);
+        lastX_150 = x;
+        lastY_154 = y;
+        tickMode_158 = 1;
+        lastTick_15c = g_61C3C8();
+        SetRedraw_20(1);
     }
     return 0;
 }
@@ -156,157 +156,157 @@ int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 WIP_FUNC(0x4B8FA0)
 int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 {
-    switch (field_148)
+    switch (pressedPart_148)
     {
     case 1:
-        if (M_4A1D50(x, y, obj_168))
+        if (M_4A1D50(x, y, upRect_168))
         {
-            if (!field_14c)
+            if (!autoRepeat_14c)
             {
-                field_14c = 1;
-                field_158 = 2;
-                field_15c = g_61C3C8();
-                M_4B93B0(0, 0);
-                slot_08(1);
+                autoRepeat_14c = 1;
+                tickMode_158 = 2;
+                lastTick_15c = g_61C3C8();
+                Scroll_4B93B0(0, 0);
+                SetRedraw_20(1);
             }
         }
-        else if (field_14c)
+        else if (autoRepeat_14c)
         {
-            field_14c = 0;
-            field_158 = 0;
-            slot_08(1);
+            autoRepeat_14c = 0;
+            tickMode_158 = 0;
+            SetRedraw_20(1);
         }
         break;
     case 2:
-        if (M_4A1D50(x, y, obj_178))
+        if (M_4A1D50(x, y, downRect_178))
         {
-            if (!field_14c)
+            if (!autoRepeat_14c)
             {
-                field_14c = 1;
-                field_158 = 2;
-                field_15c = g_61C3C8();
-                M_4B93B0(1, 0);
-                slot_08(1);
+                autoRepeat_14c = 1;
+                tickMode_158 = 2;
+                lastTick_15c = g_61C3C8();
+                Scroll_4B93B0(1, 0);
+                SetRedraw_20(1);
             }
         }
-        else if (field_14c)
+        else if (autoRepeat_14c)
         {
-            field_14c = 0;
-            field_158 = 0;
-            slot_08(1);
+            autoRepeat_14c = 0;
+            tickMode_158 = 0;
+            SetRedraw_20(1);
         }
         break;
     case 4:
-        if (M_4A1D50(x, y, obj_198))
+        if (M_4A1D50(x, y, pageUpRect_198))
         {
-            if (!field_14c)
+            if (!autoRepeat_14c)
             {
-                field_14c = 1;
-                field_158 = 2;
-                field_15c = g_61C3C8();
-                M_4B93B0(2, 0);
-                slot_08(1);
+                autoRepeat_14c = 1;
+                tickMode_158 = 2;
+                lastTick_15c = g_61C3C8();
+                Scroll_4B93B0(2, 0);
+                SetRedraw_20(1);
             }
         }
-        else if (field_14c)
+        else if (autoRepeat_14c)
         {
-            field_14c = 0;
-            field_158 = 0;
-            slot_08(1);
+            autoRepeat_14c = 0;
+            tickMode_158 = 0;
+            SetRedraw_20(1);
         }
         break;
     case 5:
-        if (M_4A1D50(x, y, obj_1a8))
+        if (M_4A1D50(x, y, pageDownRect_1a8))
         {
-            if (!field_14c)
+            if (!autoRepeat_14c)
             {
-                field_14c = 1;
-                field_158 = 2;
-                field_15c = g_61C3C8();
-                M_4B93B0(3, 0);
-                slot_08(1);
+                autoRepeat_14c = 1;
+                tickMode_158 = 2;
+                lastTick_15c = g_61C3C8();
+                Scroll_4B93B0(3, 0);
+                SetRedraw_20(1);
             }
         }
-        else if (field_14c)
+        else if (autoRepeat_14c)
         {
-            field_14c = 0;
-            field_158 = 0;
-            slot_08(1);
+            autoRepeat_14c = 0;
+            tickMode_158 = 0;
+            SetRedraw_20(1);
         }
         break;
     case 3:
-        if (field_1b8 == 1)
+        if (orientation_1b8 == 1)
         {
-            int d = x - field_150;
+            int d = x - lastX_150;
             if (d > 0)
-                *(volatile int*)&field_13c;   // the original's dead load (see WIP note)
-            if (field_138 == field_13c && d > 0 && x < field_144 + field_138)
+                *(volatile int*)&thumbMinX_13c;   // the original's dead load (see WIP note)
+            if (thumbX_138 == thumbMinX_13c && d > 0 && x < grabX_144 + thumbX_138)
                 break;
-            if (field_138 == field_140 && d < 0 && x >= field_144 + field_138)
+            if (thumbX_138 == thumbMaxX_140 && d < 0 && x >= grabX_144 + thumbX_138)
                 break;
             if (d == 0)
                 break;
-            field_138 = d + field_138;
-            if (field_138 < field_13c)
-                field_138 = field_13c;
-            else if (field_138 > field_140)
-                field_138 = field_140;
-            ((C_pnl_pic*)this)->M_4B8A80();
-            slot_08(1);
+            thumbX_138 = d + thumbX_138;
+            if (thumbX_138 < thumbMinX_13c)
+                thumbX_138 = thumbMinX_13c;
+            else if (thumbX_138 > thumbMaxX_140)
+                thumbX_138 = thumbMaxX_140;
+            ((C_pnl_pic*)this)->UpdateGeometry_4B8A80();
+            SetRedraw_20(1);
             int v;
-            if (field_13c == field_140)
+            if (thumbMinX_13c == thumbMaxX_140)
                 v = 0;
             else
             {
-                v = (field_138 - field_13c) * field_fc / (field_140 - field_13c);
+                v = (thumbX_138 - thumbMinX_13c) * range_fc / (thumbMaxX_140 - thumbMinX_13c);
                 if (v < 0)
                     v = 0;
-                else if (v > field_fc - 1)
-                    v = field_fc - 1;
+                else if (v > range_fc - 1)
+                    v = range_fc - 1;
             }
-            int before = field_138;
-            M_4B93B0(4, v);
-            x += field_138 - before;
+            int before = thumbX_138;
+            Scroll_4B93B0(4, v);
+            x += thumbX_138 - before;
         }
         else
         {
-            int d = y - field_154;
+            int d = y - lastY_154;
             if (d > 0)
-                *(volatile int*)&field_12c;
-            if (field_128 == field_12c && d > 0 && y < field_134 + field_128)
+                *(volatile int*)&thumbMinY_12c;
+            if (thumbY_128 == thumbMinY_12c && d > 0 && y < grabY_134 + thumbY_128)
                 break;
-            if (field_128 == field_130 && d < 0 && y >= field_134 + field_128)
+            if (thumbY_128 == thumbMaxY_130 && d < 0 && y >= grabY_134 + thumbY_128)
                 break;
             if (d == 0)
                 break;
-            field_128 = d + field_128;
-            if (field_128 < field_12c)
-                field_128 = field_12c;
-            else if (field_128 > field_130)
-                field_128 = field_130;
-            ((C_pnl_pic*)this)->M_4B8A80();
-            slot_08(1);
+            thumbY_128 = d + thumbY_128;
+            if (thumbY_128 < thumbMinY_12c)
+                thumbY_128 = thumbMinY_12c;
+            else if (thumbY_128 > thumbMaxY_130)
+                thumbY_128 = thumbMaxY_130;
+            ((C_pnl_pic*)this)->UpdateGeometry_4B8A80();
+            SetRedraw_20(1);
             int v;
-            if (field_12c == field_130)
+            if (thumbMinY_12c == thumbMaxY_130)
                 v = 0;
             else
             {
-                v = (field_128 - field_12c) * field_fc / (field_130 - field_12c);
+                v = (thumbY_128 - thumbMinY_12c) * range_fc / (thumbMaxY_130 - thumbMinY_12c);
                 if (v < 0)
                     v = 0;
-                else if (v > field_fc - 1)
-                    v = field_fc - 1;
+                else if (v > range_fc - 1)
+                    v = range_fc - 1;
             }
-            int before = field_128;
-            M_4B93B0(4, v);
-            y += field_128 - before;
+            int before = thumbY_128;
+            Scroll_4B93B0(4, v);
+            y += thumbY_128 - before;
         }
         break;
     }
-    if (field_148)
+    if (pressedPart_148)
     {
-        field_150 = x;
-        field_154 = y;
+        lastX_150 = x;
+        lastY_154 = y;
     }
     return 0;
 }
@@ -322,47 +322,47 @@ int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 // mode-1 handler compares the delta since +0x15C against +0x164, sets mode 2
 // and +0x15C = tick - +0x160, then falls into the shared return.
 MATCH_FUNC(0x4B8CC0)
-int C_pnl_scbr::M_4B8CC0()
+int C_pnl_scbr::Tick_4B8CC0()
 {
-    int state = field_158;
+    int state = tickMode_158;
     switch (state)
     {
     case 2:
         {
             int z = 0;
-            if (field_14c == 0)
+            if (autoRepeat_14c == 0)
                 break;
             int t = g_61C3C8();
-            if ((unsigned int)(t - field_15c) < (unsigned int)field_160)
+            if ((unsigned int)(t - lastTick_15c) < (unsigned int)firstDelay_160)
                 break;
-            field_15c = t;
-            switch (field_148 - 1)
+            lastTick_15c = t;
+            switch (pressedPart_148 - 1)
             {
             case 0:
-                M_4B93B0(z, z);
+                Scroll_4B93B0(z, z);
                 return 0;
             case 1:
-                M_4B93B0(1, z);
+                Scroll_4B93B0(1, z);
                 return 0;
             case 3:
-                if (M_4A1D50(field_150, field_154, obj_198) == 0)
+                if (M_4A1D50(lastX_150, lastY_154, pageUpRect_198) == 0)
                 {
-                    field_14c = z;
-                    field_158 = (unsigned char)z;
-                    slot_08(1);
+                    autoRepeat_14c = z;
+                    tickMode_158 = (unsigned char)z;
+                    SetRedraw_20(1);
                 }
                 else
-                    M_4B93B0(2, z);
+                    Scroll_4B93B0(2, z);
                 return 0;
             case 4:
-                if (M_4A1D50(field_150, field_154, obj_1a8) == 0)
+                if (M_4A1D50(lastX_150, lastY_154, pageDownRect_1a8) == 0)
                 {
-                    field_14c = z;
-                    field_158 = (unsigned char)z;
-                    slot_08(1);
+                    autoRepeat_14c = z;
+                    tickMode_158 = (unsigned char)z;
+                    SetRedraw_20(1);
                 }
                 else
-                    M_4B93B0(3, z);
+                    Scroll_4B93B0(3, z);
                 return 0;
             }
         }
@@ -370,20 +370,20 @@ int C_pnl_scbr::M_4B8CC0()
     case 1:
         {
             int t = g_61C3C8();
-            if ((unsigned int)(t - field_15c) < (unsigned int)field_164)
+            if ((unsigned int)(t - lastTick_15c) < (unsigned int)repeatDelay_164)
                 break;
-            int span = field_160;
-            field_158 = 2;
-            field_15c = t - span;
+            int span = firstDelay_160;
+            tickMode_158 = 2;
+            lastTick_15c = t - span;
         }
         break;
     }
     return 0;
 }
 
-#define R168 ((int*)obj_168)
-#define R178 ((int*)obj_178)
-#define R188 ((int*)obj_188)
+#define R168 ((int*)upRect_168)
+#define R178 ((int*)downRect_178)
+#define R188 ((int*)thumbRect_188)
 // 0x4B9470 — draw the scrollbar: clear +0x38; when it has a draw area and is
 // visible and active, pre-draw (slot +0x28), lock the area, draw the
 // background frame (0x4B99C0) and the +0x90 bevel, then the two arrow
@@ -391,29 +391,29 @@ int C_pnl_scbr::M_4B8CC0()
 // set) and the thumb (+0x188) with their frames +0x114/+0x118/+0x11C and
 // bevels (0x4B9780); unlock and post-draw (slot +0x2C).
 MATCH_FUNC(0x4B9470)
-void C_pnl_scbr::M_4B9470()
+void C_pnl_scbr::Draw_4B9470()
 {
-    field_38 = 0;
-    if (field_20 && field_70 && field_6c)
+    need_redraw_38 = 0;
+    if (render_area_20 && visible_70 && active_6c)
     {
         slot_10(0);
-        if (field_20->Lock_45FD90(0x6537d0, 1))
+        if (render_area_20->Lock_45FD90(0x6537d0, 1))
         {
-            M_4B99C0();
-            M_4B9780(0, 1, &field_90);
+            DrawFrame_4B99C0();
+            BevelRect_4B9780(0, 1, &rect_l_90);
             if (R168[1] != R168[3] && R168[0] != R168[2])
             {
-                M_4B9A20(field_114, (field_148 == 1 && field_14c) ? 1 : 0, R168);
-                M_4B9780(1, (field_148 == 1 && field_14c) ? 1 : 0, R168);
+                DrawArrow_4B9A20(field_114, (pressedPart_148 == 1 && autoRepeat_14c) ? 1 : 0, R168);
+                BevelRect_4B9780(1, (pressedPart_148 == 1 && autoRepeat_14c) ? 1 : 0, R168);
             }
             if (R178[1] != R178[3] && R178[0] != R178[2])
             {
-                M_4B9A20(field_118, (field_148 == 2 && field_14c) ? 1 : 0, R178);
-                M_4B9780(1, (field_148 == 2 && field_14c) ? 1 : 0, R178);
+                DrawArrow_4B9A20(field_118, (pressedPart_148 == 2 && autoRepeat_14c) ? 1 : 0, R178);
+                BevelRect_4B9780(1, (pressedPart_148 == 2 && autoRepeat_14c) ? 1 : 0, R178);
             }
-            M_4B9A20(field_11c, 0, R188);
-            M_4B9780(1, 0, R188);
-            field_20->Unlock_45FE10(0x6537d0);
+            DrawArrow_4B9A20(field_11c, 0, R188);
+            BevelRect_4B9780(1, 0, R188);
+            render_area_20->Unlock_45FE10(0x6537d0);
         }
         slot_11();
     }
@@ -424,13 +424,13 @@ void C_pnl_scbr::M_4B9470()
 MATCH_FUNC(0x4B9360)
 int C_pnl_scbr::MouseUp_4B9360(int x, int y, int ctrl, int shift)
 {
-    if (field_40)
-        field_40->slot_49(this, 5, field_108, 0);
+    if (parent_40)
+        parent_40->Notify_C4(this, 5, position_108, 0);
     Hook_4A1CD0();
-    field_148 = 0;
-    field_158 = 0;
-    field_14c = 0;
-    slot_08(1);
+    pressedPart_148 = 0;
+    tickMode_158 = 0;
+    autoRepeat_14c = 0;
+    SetRedraw_20(1);
     return 0;
 }
 
@@ -439,27 +439,27 @@ int C_pnl_scbr::MouseUp_4B9360(int x, int y, int ctrl, int shift)
 // clamp it to 0..+0xFC-1 and on change move the thumb (0x4B8B20) and notify
 // the parent (code 4).
 MATCH_FUNC(0x4B93B0)
-void C_pnl_scbr::M_4B93B0(int a1, int a2)
+void C_pnl_scbr::Scroll_4B93B0(int a1, int a2)
 {
-    if (field_f8)
+    if (target_f8)
     {
-        ((C_vt621F6C*)field_f8)->slot_49(this, a1, a2, 0);
+        ((C_vt621F6C*)target_f8)->Notify_C4(this, a1, a2, 0);
         return;
     }
-    int v = field_108;
+    int v = position_108;
     switch (a1)
     {
     case 0:
-        v -= field_100;
+        v -= lineStep_100;
         break;
     case 1:
-        v += field_100;
+        v += lineStep_100;
         break;
     case 2:
-        v -= field_104;
+        v -= pageStep_104;
         break;
     case 3:
-        v += field_104;
+        v += pageStep_104;
         break;
     case 4:
         v = a2;
@@ -469,13 +469,13 @@ void C_pnl_scbr::M_4B93B0(int a1, int a2)
     }
     if (v < 0)
         v = 0;
-    else if (v > field_fc - 1)
-        v = field_fc - 1;
-    if (v != field_108)
+    else if (v > range_fc - 1)
+        v = range_fc - 1;
+    if (v != position_108)
     {
-        M_4B8B20(v);
-        if (field_40)
-            field_40->slot_49(this, 4, v, 0);
+        SetPos_4B8B20(v);
+        if (parent_40)
+            parent_40->Notify_C4(this, 4, v, 0);
     }
 }
 
@@ -484,89 +484,89 @@ void C_pnl_scbr::M_4B93B0(int a1, int a2)
 MATCH_FUNC(0x4B9600)
 void C_pnl_scbr::DrawAll_4B9600()
 {
-    if (field_40)
-        field_40->DrawBackground_3C(field_24);
+    if (parent_40)
+        parent_40->DrawBackground_3C(clip_rect_24);
     slot_10(0);
-    if (field_20->Lock_45FD90(0x6537d0, 1))
+    if (render_area_20->Lock_45FD90(0x6537d0, 1))
     {
-        M_4B99C0();
-        M_4B9780(0, 1, &field_90);
+        DrawFrame_4B99C0();
+        BevelRect_4B9780(0, 1, &rect_l_90);
         if (R168[1] != R168[3] && R168[0] != R168[2])
         {
-            M_4B9A20(field_114, (field_148 == 1 && field_14c) ? 1 : 0, R168);
-            M_4B9780(1, (field_148 == 1 && field_14c) ? 1 : 0, R168);
+            DrawArrow_4B9A20(field_114, (pressedPart_148 == 1 && autoRepeat_14c) ? 1 : 0, R168);
+            BevelRect_4B9780(1, (pressedPart_148 == 1 && autoRepeat_14c) ? 1 : 0, R168);
         }
         if (R178[1] != R178[3] && R178[0] != R178[2])
         {
-            M_4B9A20(field_118, (field_148 == 2 && field_14c) ? 1 : 0, R178);
-            M_4B9780(1, (field_148 == 2 && field_14c) ? 1 : 0, R178);
+            DrawArrow_4B9A20(field_118, (pressedPart_148 == 2 && autoRepeat_14c) ? 1 : 0, R178);
+            BevelRect_4B9780(1, (pressedPart_148 == 2 && autoRepeat_14c) ? 1 : 0, R178);
         }
-        M_4B9A20(field_11c, 0, R188);
-        M_4B9780(1, 0, R188);
-        field_20->Unlock_45FE10(0x6537d0);
+        DrawArrow_4B9A20(field_11c, 0, R188);
+        BevelRect_4B9780(1, 0, R188);
+        render_area_20->Unlock_45FE10(0x6537d0);
     }
     slot_11();
 }
 
 // 0x4B9780 — bevel a rect: 0x4B97B0 with its four corners.
 MATCH_FUNC(0x4B9780)
-void C_pnl_scbr::M_4B9780(int a, int b, int* rect)
+void C_pnl_scbr::BevelRect_4B9780(int a, int b, int* rect)
 {
-    M_4B97B0(a, b, rect[0], rect[1], rect[2], rect[3]);
+    Bevel_4B97B0(a, b, rect[0], rect[1], rect[2], rect[3]);
 }
 
 // 0x4B97B0 — bevel (x0,y0)-(x1,y1) in the +0x1BC style: 1 = plain frame
 // (inner/outer when a), 2..4 = two/three/six-colour bevels from the
 // +0x1C0..+0x1C5 colours, reversed when pressed.
 MATCH_FUNC(0x4B97B0)
-void C_pnl_scbr::M_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1)
+void C_pnl_scbr::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1)
 {
     if (x0 == x1 || y0 == y1)
         return;
     if (pressed)
     {
-        switch (field_1bc)
+        switch (bevelStyle_1bc)
         {
         case 1:
             if (a)
-                field_20->FrameRect_461130(x0 + 1, y0 + 1, x1, y1, 0xff);
+                render_area_20->FrameRect_461130(x0 + 1, y0 + 1, x1, y1, 0xff);
             else
-                field_20->FrameRect_461130(x0, y0, x1 - 1, y1, 0xff);
+                render_area_20->FrameRect_461130(x0, y0, x1 - 1, y1, 0xff);
             return;
         case 2:
-            field_20->Bevel2_461590(x0, y0, x1, y1, field_1c5, field_1c0);
+            render_area_20->Bevel2_461590(x0, y0, x1, y1, bevelColor5_1c5, bevelColor0_1c0);
             return;
         case 3:
-            field_20->Bevel3_461640(x0, y0, x1, y1, field_1c5, field_1c4, field_1c1, field_1c0);
+            render_area_20->Bevel3_461640(x0, y0, x1, y1, bevelColor5_1c5, bevelColor4_1c4, bevelColor1_1c1, bevelColor0_1c0);
             return;
         case 4:
-            field_20->Bevel6_461760(x0, y0, x1, y1, field_1c5, field_1c4, field_1c3,
-                                    field_1c2, field_1c1, field_1c0);
+            render_area_20->Bevel6_461760(x0, y0, x1, y1, bevelColor5_1c5, bevelColor4_1c4, bevelColor3_1c3,
+                                    bevelColor2_1c2, bevelColor1_1c1, bevelColor0_1c0);
             return;
         }
         return;
     }
-    switch (field_1bc)
+    switch (bevelStyle_1bc)
     {
     case 1:
         if (a)
         {
-            field_20->VLine_461400(x1, y0 + 1, y1 - y0, 0);
-            field_20->HLine_461370(x0 + 1, y0, x1 - x0, 0);
-            field_20->FrameRect_461130(x0, y0, x1 - 1, y0 - 1, 0xff);
+            render_area_20->VLine_461400(x1, y0 + 1, y1 - y0, 0);
+            render_area_20->HLine_461370(x0 + 1, y0, x1 - x0, 0);
+            render_area_20->FrameRect_461130(x0, y0, x1 - 1, y0 - 1, 0xff);
         }
         else
-            field_20->FrameRect_461130(x0, y0, x1 - 1, y1, 0);
+            render_area_20->FrameRect_461130(x0, y0, x1 - 1, y1, 0);
         return;
     case 2:
-        field_20->Bevel2_461590(x0, y0, x1, y1, field_1c0, field_1c5);
+        render_area_20->Bevel2_461590(x0, y0, x1, y1, bevelColor0_1c0, bevelColor5_1c5);
         return;
     case 3:
-        field_20->Bevel3_461640(x0, y0, x1, y1, field_1c0, field_1c1, field_1c4, field_1c5);
+        render_area_20->Bevel3_461640(x0, y0, x1, y1, bevelColor0_1c0, bevelColor1_1c1, bevelColor4_1c4, bevelColor5_1c5);
         return;
     case 4:
-        field_20->Bevel6_461760(x0, y0, x1, y1, field_1c0, field_1c1, field_1c2,
-                                field_1c3, field_1c4, field_1c5);
+        render_area_20->Bevel6_461760(x0, y0, x1, y1, bevelColor0_1c0, bevelColor1_1c1, bevelColor2_1c2,
+                                bevelColor3_1c3, bevelColor4_1c4, bevelColor5_1c5);
         return;
     }
 }
@@ -577,13 +577,13 @@ void C_pnl_scbr::M_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1)
 #undef R188
 
 MATCH_FUNC(0x4B99C0)
-void C_pnl_scbr::M_4B99C0()
+void C_pnl_scbr::DrawFrame_4B99C0()
 {
     int x0, y0, x1, y1;
-    if (field_10c && field_110 != -1)
+    if (shape_10c && bgFrame_110 != -1)
     {
-        field_10c->M_51EB90(&x0, &y0, &x1, &y1, field_110);
-        field_10c->Draw_51EFF0(field_20, field_0c, field_10, field_110, 0);
+        shape_10c->FrameRect_51EB90(&x0, &y0, &x1, &y1, bgFrame_110);
+        shape_10c->Draw_51EFF0(render_area_20, x_0c, y_10, bgFrame_110, 0);
     }
 }
 
@@ -591,16 +591,16 @@ void C_pnl_scbr::M_4B99C0()
 // of the +0x10C shape centred in rect; with no shape or id -1 let the parent
 // redraw the background of rect (slot +0x3C).
 MATCH_FUNC(0x4B9A20)
-void C_pnl_scbr::M_4B9A20(int id, int pressed, int* rect)
+void C_pnl_scbr::DrawArrow_4B9A20(int id, int pressed, int* rect)
 {
     int x0, y0, x1, y1;
-    if (field_10c == 0 || id == -1)
+    if (shape_10c == 0 || id == -1)
     {
-        field_40->DrawBackground_3C(rect);
+        parent_40->DrawBackground_3C(rect);
         return;
     }
-    field_20->Hook_460660((int)rect);
-    field_10c->M_51EB90(&x0, &y0, &x1, &y1, id);
+    render_area_20->Hook_460660((int)rect);
+    shape_10c->FrameRect_51EB90(&x0, &y0, &x1, &y1, id);
     int x = (rect[2] - rect[0] + 1) / 2 - (x1 - x0 + 1) / 2 - x0 + rect[0];
     int y = (rect[3] - rect[1] + 1) / 2 - (y1 - y0 + 1) / 2 - y0 + rect[1];
     if (pressed)
@@ -608,5 +608,5 @@ void C_pnl_scbr::M_4B9A20(int id, int pressed, int* rect)
         x++;
         y--;
     }
-    field_10c->Draw_51EFF0(field_20, x, y, id + (pressed != 0), 0);
+    shape_10c->Draw_51EFF0(render_area_20, x, y, id + (pressed != 0), 0);
 }

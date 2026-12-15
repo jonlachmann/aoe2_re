@@ -47,20 +47,20 @@ C_vt623B20* C_vt623B20::Init_4CAE20(int a1, int a2, void* src)
 MATCH_FUNC(0x4CAE60)
 char C_vt623B20::Build_4CAE60()
 {
-    M_4CB2A0();
+    GradeGrid_4CB2A0();
     float arr[99];
     for (int i = 0; i < 99; i++)
         arr[i] = (float)i;
     int r = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC4B0((int*)arr, 99);
     field_1774 = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC6E0(r);
-    for (int k = 0; k < count_113c; k++)
-        M_4CB4A0(((S4CB4A0Rec*)((char*)this + 0x38))[k]);
+    for (int k = 0; k < terrain_count_113c; k++)
+        PlaceTerrain_4CB4A0(((S4CB4A0Rec*)((char*)this + 0x38))[k]);
     for (int x = 0; x < width; x++)
         for (int y = 0; y < height; y++)
             if (tiles[y][x].terrain == 0x10)
                 tiles[y][x].terrain = 0;
     ((S47E630*)map)->M_47E630(0, 0, width, height, 1);
-    M_4CAF60();
+    MarkBeach_4CAF60();
     return 1;
 }
 
@@ -75,7 +75,7 @@ extern "C" double __cdecl sqrt(double);
 // pool_2c[y][x].
 // Plain loops over records_1140[i] (same shape as 0x4C2900) match.
 MATCH_FUNC(0x4CB2A0)
-void C_vt623B20::M_4CB2A0()
+void C_vt623B20::GradeGrid_4CB2A0()
 {
     memset(pool_28, 0, width * height);
     for (int y = 0; y < height; y++)
@@ -83,18 +83,18 @@ void C_vt623B20::M_4CB2A0()
         for (int x = 0; x < width; x++)
         {
             int total = 0;
-            for (int i = 0; i < count_1770; i++)
+            for (int i = 0; i < avoid_count_1770; i++)
             {
-                int dx = x - records_1140[i].x;
-                int dy = y - records_1140[i].y;
+                int dx = x - avoid_1140[i].x;
+                int dy = y - avoid_1140[i].y;
                 if (dx < 0)
                     dx = -dx;
                 if (dy < 0)
                     dy = -dy;
                 int d = (int)sqrt((double)(dx * dx + dy * dy));
-                int lim = records_1140[i].limit - d;
+                int lim = avoid_1140[i].limit - d;
                 if (lim > 0)
-                    total += records_1140[i].weight * lim;
+                    total += avoid_1140[i].weight * lim;
             }
             if (total > 100)
                 ((char**)pool_2c)[y][x] = 0x65;
@@ -113,7 +113,7 @@ void C_vt623B20::M_4CB2A0()
 // 4C9A70() reports as zero, mark it terrain 2 when a neighbour (above/below,
 // left and its diagonals, or right and its diagonals) is reported nonzero.
 MATCH_FUNC(0x4CAF60)
-void C_vt623B20::M_4CAF60()
+void C_vt623B20::MarkBeach_4CAF60()
 {
     int y = 0;
     int hm1 = height - 1;
@@ -124,24 +124,24 @@ void C_vt623B20::M_4CAF60()
     {
         for (int x = 0; x < width; x++)
         {
-            if (M_4C9A70(tiles[y][x].terrain) != 0)
+            if (IsWater_4C9A70(tiles[y][x].terrain) != 0)
                 continue;
             char bl = 0;
-            if ((y > 0 && M_4C9A70(tiles[y - 1][x].terrain) != 0)
-                || (y < hm1 && M_4C9A70(tiles[y + 1][x].terrain) != 0))
+            if ((y > 0 && IsWater_4C9A70(tiles[y - 1][x].terrain) != 0)
+                || (y < hm1 && IsWater_4C9A70(tiles[y + 1][x].terrain) != 0))
                 bl = 1;
             if (x > 0)
             {
-                if (M_4C9A70(tiles[y][x - 1].terrain) != 0
-                    || (y > 0 && M_4C9A70(tiles[y - 1][x - 1].terrain) != 0)
-                    || (y < hm1 && M_4C9A70(tiles[y + 1][x - 1].terrain) != 0))
+                if (IsWater_4C9A70(tiles[y][x - 1].terrain) != 0
+                    || (y > 0 && IsWater_4C9A70(tiles[y - 1][x - 1].terrain) != 0)
+                    || (y < hm1 && IsWater_4C9A70(tiles[y + 1][x - 1].terrain) != 0))
                     bl = 1;
             }
             if (x < wm1)
             {
-                if (M_4C9A70(tiles[y][x + 1].terrain) != 0
-                    || (y > 0 && M_4C9A70(tiles[y - 1][x + 1].terrain) != 0)
-                    || (y < hm1 && M_4C9A70(tiles[y + 1][x + 1].terrain) != 0))
+                if (IsWater_4C9A70(tiles[y][x + 1].terrain) != 0
+                    || (y > 0 && IsWater_4C9A70(tiles[y - 1][x + 1].terrain) != 0)
+                    || (y < hm1 && IsWater_4C9A70(tiles[y + 1][x + 1].terrain) != 0))
                     goto mark;
             }
             if (bl == 1)
@@ -228,7 +228,7 @@ float __stdcall Scale4_4CB3A0(int a1, int a2, int a3, int a4)
 // The walk pointer is defined before the last-node stores (that order sets
 // the scheduler's registers here and the rand loop's rotation below).
 MATCH_FUNC(0x4CB3C0)
-void C_vt623B20::M_4CB3C0(GridNode4BF6B0* head, int a2)
+void C_vt623B20::LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2)
 {
     int wm1 = width - 1;
     int hm1 = height - 1;
@@ -265,7 +265,7 @@ void C_vt623B20::M_4CB3C0(GridNode4BF6B0* head, int a2)
 #define CB_F1774 ((S5ECB623B20*)field_1774)
 #pragma intrinsic(sqrt)
 MATCH_FUNC(0x4CB4A0)
-char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
+char C_vt623B20::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
 {
     int x, y, c;
     int n2 = 0;
@@ -280,16 +280,16 @@ char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
     if (rec.data[3] > 999)
         rec.data[3] = 999;
     if (rec.data[7] == 2) {
-        for (i = 0; i < count_1770; i++) {
-            ids[i] = CB_F1774->M_5EC090(records_1140[i].x, records_1140[i].y);
+        for (i = 0; i < avoid_count_1770; i++) {
+            ids[i] = CB_F1774->M_5EC090(avoid_1140[i].x, avoid_1140[i].y);
             used[i] = 0;
         }
     }
     for (i = 0; i < rec.data[3]; i++)
-        Set_4BF6B0((int*)&heads[i]);
+        InitNode_4BF6B0((int*)&heads[i]);
     head.next = 0;
     head.prev = 0;
-    M_4CB3C0(&head, rec.data[5]);
+    LinkNodes_4CB3C0(&head, rec.data[5]);
     int spacing = (int)sqrt((double)rec.data[0] / rec.data[3]) * 2;
     if (spacing < 2)
         spacing = 2;
@@ -303,7 +303,7 @@ char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
             if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0_alias(x, y, rec) > 0) {
                 int mode = rec.data[7];
                 if (!mode || CB_POOL[y][x] == 0) {
-                    M_4C4100(x, y, spacing);
+                    UnlinkSquare2_4C4100(x, y, spacing);
                     tiles[y][x].terrain = rec.data[2];
                     if (x > 0)
                         Push_4BF700(h, x - 1, y, 0, 0);
@@ -318,7 +318,7 @@ char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
                     h++;
                     char id = CB_F1774->M_5EC090(x, y);
                     if (mode == 2) {
-                        for (i = 0; i < count_1770; i++) {
+                        for (i = 0; i < avoid_count_1770; i++) {
                             if (ids[i] == id && !used[i]) {
                                 used[i] = 1;
                                 placed++;
@@ -329,22 +329,22 @@ char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
             }
         }
     }
-    if (rec.data[7] == 2 && placed < count_1770) {
+    if (rec.data[7] == 2 && placed < avoid_count_1770) {
         h = &heads[nHeads];
-        while (placed < count_1770) {
+        while (placed < avoid_count_1770) {
             if (!Pop_4BF790(&head, &x, &y, &c))
                 break;
             if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0_alias(x, y, rec) > 0 &&
                 CB_POOL[y][x] < 0x1e) {
                 char id = CB_F1774->M_5EC090(x, y);
-                for (i = 0; i < count_1770; i++) {
+                for (i = 0; i < avoid_count_1770; i++) {
                     if (ids[i] == id && !used[i])
                         break;
                 }
-                if (i != count_1770) {
+                if (i != avoid_count_1770) {
                     placed++;
                     used[i] = 1;
-                    M_4C4100(x, y, spacing);
+                    UnlinkSquare2_4C4100(x, y, spacing);
                     tiles[y][x].terrain = rec.data[2];
                     if (x > 0)
                         Push_4BF700(h, x - 1, y, 0, 0);
@@ -399,7 +399,7 @@ char C_vt623B20::M_4CB4A0(S4CB4A0Rec rec)
         }
     }
     for (i = 0; i < rec.data[3]; i++)
-        M_4BF6E0(&heads[i]);
+        Detach_4BF6E0(&heads[i]);
     return 1;
 }
 #pragma function(sqrt)

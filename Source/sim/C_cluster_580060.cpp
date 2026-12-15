@@ -73,7 +73,7 @@ int __stdcall sub_580180(int a1)
 
 // 0x5801A0 — site count (+0x1658, 0x55F0E0) for the first id of list +0xC98.
 MATCH_FUNC(0x5801A0)
-int C_vt629C5C::M_5801A0()
+int C_vt629C5C::SiteCount_5801A0()
 {
     return player_f4->sites_1658.Count_55F0E0(-1, list_c98.AtG(0));
 }
@@ -176,7 +176,7 @@ void C_vt629C5C::M_580680(int id)
 // (tried r + xy[1], (int)m->y_3c + r, case orders 0,2,1,.. and 0..7);
 // stack slots differ (u at [esp+0x18] / bx,by at 0x1C/0x20 in the
 // original; ours 0x20 / 0x18,0x1C) with the 0x55EAD0 argument loads.
-// `c == u->M_52BDB0(..)` (left operand first) fixed the cmp operand order.
+// `c == u->Sound_52BDB0(..)` (left operand first) fixed the cmp operand order.
 // Also tried: bx/by declared before u, by before bx, case 5 moved after
 // case 1 (-2 lines, not kept). permute.py --types: only short bx/by (wrong).
 // W5: jump table 0x580900 = 0,1->mid of 2 (`sub eax,ebp; mov [esi+4],eax`),
@@ -190,7 +190,7 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
     if (!u)
         return 0;
-    char c = u->M_52BEA0();
+    char c = u->Sound_52BEA0();
     C_vt629C5C_Obj* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     int bx = -1;
     int by = -1;
@@ -233,7 +233,7 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
                 if (xy[0] >= 0 && xy[1] >= 0 && xy[0] < player_f4->sites_1658.Width_55F910()
                     && xy[1] < player_f4->sites_1658.Height_55F940()
                     && player_f4->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1
-                    && c == u->M_52BDB0(xy[0], xy[1])) {
+                    && c == u->Sound_52BDB0(xy[0], xy[1])) {
                     float dist = m->Dist_52B510((float)xy[0], (float)xy[1], m->z_40);
                     if (best == -1.0f || dist < best) {
                         best = dist;
@@ -360,7 +360,7 @@ struct T580BF0World {
 // (kind 2, a, b, c) to each active mutual ally when we lead, or when the
 // ally outranks us and is not the leader.
 MATCH_FUNC(0x580BF0)
-void C_vt629C5C::M_580BF0(int a, int b, int c)
+void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
 {
     if (f4b8 != 1)
         return;
@@ -460,12 +460,12 @@ void C_vt629C5C::Send_580E70(int unused, int max, int tid)
     for (int i = 0; i < recCount_a14 && n < max; i++) {
         if (!Near_582160(i, (C_vt61CE24*)t))
             continue;
-        C_vt62D238* w = g_6645c4->field_41c;
+        C_vt62D238* w = g_6645c4->world_41C;
         C_vt61CE24* o = w->GetObject_5EA420(recs_564[i].id);
         if (!o)
             continue;
-        ((T580E70Retask*)(T629C5CRetask*)player_f4->retask_5278)->Send_188(o->field_04, tid, 0, t->x_38, t->y_3c);
-        list_cc8.AddUnique(o->field_04);
+        ((T580E70Retask*)(T629C5CRetask*)player_f4->retask_5278)->Send_188(o->id_04, tid, 0, t->x_38, t->y_3c);
+        list_cc8.AddUnique(o->id_04);
         n++;
     }
 }
@@ -531,7 +531,7 @@ char C_vt629C5C::Usable_5812A0(C_vt61CE24* o)
 {
     if (!o)
         return 0;
-    if (((T5812A0Type*)o->field_08)->f1b1)
+    if (((T5812A0Type*)o->master_08)->f1b1)
         return 0;
     if ((float)o->Get_48E2D0() < 0.81f)
         return 0;
@@ -645,9 +645,9 @@ bool C_vt629C5C::M_581510(int id)
         if (u->Get_52BDA0()->Id_5BF820() != -1)
             return false;
     }
-    int target = u->field_78;
-    T629C5CWorldGroup* g = (T629C5CWorldGroup*)g_6645c4->field_41c->FindEffect_5EB0F0(target);
-    if (g && !g->M_46E810(0))
+    int target = u->group_id_78;
+    T629C5CWorldGroup* g = (T629C5CWorldGroup*)g_6645c4->world_41C->FindEffect_5EB0F0(target);
+    if (g && !g->IsIdle_46E810(0))
         return false;
     return true;
 }
@@ -656,25 +656,25 @@ bool C_vt629C5C::M_581510(int id)
 // defenders (candidate list +0x118, then list +0xF8), estimate the fight with
 // world +0x1E4 (0x440760) and either send everyone at the attacker or (mode 1)
 // counter-attack, sending ranged/class-4 units to the nearest type-0x6D site.
-static inline C_vt62D238* W5815E0() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W5815E0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5815E0)
 void C_vt629C5C::M_5815E0(int id, int target)
 {
 #ifndef MATCHED_NATIVE
     int ids[50];
     int foes[50];
-    T5E2CF0Obj1E4* est = g_6645c4->field_41c->obj_1e4;
+    T5E2CF0Obj1E4* est = g_6645c4->world_41C->obj_1e4;
     if (!est)
         return;
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
     if (!u || id == -1 || !u->Get_52BDA0())
         return;
     T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(target);
-    if (!t || target == -1 || ((T629C5CType*)t->field_08)->f10 == 0x30)
+    if (!t || target == -1 || ((T629C5CType*)t->master_08)->f10 == 0x30)
         return;
     int n = 1;
     foes[0] = target;
-    u->Get_52BDA0()->M_417040(((C_vt629C5C_World*)t->field_0C)->id_9c, foes, &n, 50);
+    u->Get_52BDA0()->Candidates_417040(((C_vt629C5C_World*)t->owner_int_0c)->id_9c, foes, &n, 50);
     int alive = 0;
     int ranged;
     if (t->F_474800() > 0.0f)
@@ -688,7 +688,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             alive++;
     }
     int cnt = 0;
-    if (!ranged || ((T629C5CType*)u->field_08)->id_16 != 4) {
+    if (!ranged || ((T629C5CType*)u->master_08)->id_16 != 4) {
         ids[0] = id;
         cnt = 1;
     }
@@ -696,7 +696,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
         T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_118.AtG(i));
         if (!o || !o->Get_52BDA0())
             continue;
-        T629C5CType* ty = (T629C5CType*)o->field_08;
+        T629C5CType* ty = (T629C5CType*)o->master_08;
         if (ty->id_16 == 0xd) {
             short c = ty->f10;
             if (c == 0x23 || c == 0x1a6 || c == 0x224)
@@ -704,27 +704,27 @@ void C_vt629C5C::M_5815E0(int id, int target)
             if (alive < n / 2 && (c == 0x118 || c == 0x226 || c == 0x24c))
                 continue;
         }
-        T629C5CGroup* g = FindGroup_5800B0(o->field_04);
+        T629C5CGroup* g = FindGroup_5800B0(o->id_04);
         if (g) {
             if (g->count_f0 > 1 || g->sub_f8 != 0x65)
                 continue;
             T629C5CUnit* m = (T629C5CUnit*)W5815E0()->GetObject_5EA420(g->NthUnit_570AA0(0));
             if (!m)
                 continue;
-            short mc = ((T629C5CType*)m->field_08)->f10;
+            short mc = ((T629C5CType*)m->master_08)->f10;
             if (mc != 0x1c0 && mc != 0x222)
                 continue;
         }
-        if (!M_581510(o->field_04))
+        if (!M_581510(o->id_04))
             continue;
         float d = u->Dist_52B460(o);
         float r = o->F_474800();
         if (r < 10.0f)
             r = 10.0f;
         if (d <= r) {
-            char z = o->M_52BDB0((int)t->field_38, (int)t->field_3C);
-            if (o->M_52BEA0() == z)
-                ids[cnt++] = o->field_04;
+            char z = o->Sound_52BDB0((int)t->world_x_38, (int)t->world_y_alias_3c);
+            if (o->Sound_52BEA0() == z)
+                ids[cnt++] = o->id_04;
         }
     }
     int total = cnt;
@@ -737,9 +737,9 @@ void C_vt629C5C::M_5815E0(int id, int target)
             continue;
         if (u->Dist_52B460(o) > 5.0f)
             continue;
-        char z = o->M_52BDB0((int)t->field_38, (int)t->field_3C);
-        if (o->M_52BEA0() == z) {
-            ids[total] = o->field_04;
+        char z = o->Sound_52BDB0((int)t->world_x_38, (int)t->world_y_alias_3c);
+        if (o->Sound_52BEA0() == z) {
+            ids[total] = o->id_04;
             if (!ranged) {
                 cnt++;
                 extra++;
@@ -747,7 +747,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             total++;
         }
     }
-    if (((T629C5CType*)t->field_08)->f10 == 0x7e) {
+    if (((T629C5CType*)t->master_08)->f10 == 0x7e) {
         int over = extra - 2;
         if (over > 0) {
             extra = 2;
@@ -767,12 +767,12 @@ void C_vt629C5C::M_5815E0(int id, int target)
     // Both arms are identical in the original too (kept apart, not merged).
     int mode;
     if (sd <= (float)f2d0) {
-        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->field_08)->f10 == 0x7e)
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->master_08)->f10 == 0x7e)
             mode = 0;
         else
             mode = 1;
     } else {
-        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->field_08)->f10 == 0x7e)
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->master_08)->f10 == 0x7e)
             mode = 0;
         else
             mode = 1;
@@ -780,7 +780,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
     switch (mode) {
     case 1: {
         int r = rand() % 3;
-        player_f4->sites_1658.M_5677B0(id, target);
+        player_f4->sites_1658.Hit_5677B0(id, target);
         for (i = 0; i < total; i++) {
             T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(ids[i]);
             if (!o || !o->Get_52BDA0())
@@ -790,17 +790,17 @@ void C_vt629C5C::M_5815E0(int id, int target)
             if (o->Get_52BDA0()->Id_5BF820() == 600
                 && (o->Get_52BDA0()->Id_412BD0() != 0x2bc || o->Get_52BDA0()->M_5BFA50() > 50))
                 continue;
-            if (((T629C5CType*)o->field_08)->id_16 == 4) {
+            if (((T629C5CType*)o->master_08)->id_16 == 4) {
                 if (o->Get_52BDA0()->Id_5BF820() == 0x262)
                     continue;
                 if (r > 0 && site)
-                    Order_57BED0(o->field_04, site->x_38, site->y_3c, 3.0f, 100);
+                    Order_57BED0(o->id_04, site->x_38, site->y_3c, 3.0f, 100);
                 else
-                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, o->field_04, 0x2c3, -1, -1,
+                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, o->id_04, 0x2c3, -1, -1,
                                                  -1.0f, -1.0f, -1.0f, -1.0f, 1, 0, 100);
             } else {
-                Order_57D850(o->field_04, t->field_38, t->field_3C, t->field_04,
-                             ((C_vt629C5C_World*)t->field_0C)->id_9c, 0, 0, -1, 0, 100);
+                Order_57D850(o->id_04, t->world_x_38, t->world_y_alias_3c, t->id_04,
+                             ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, 0, 0, -1, 0, 100);
             }
         }
         break;
@@ -812,10 +812,10 @@ void C_vt629C5C::M_5815E0(int id, int target)
                 continue;
             if (o->Get_52BDA0()->Id_5BF820() == 600)
                 continue;
-            if (o->Get_52BDA0()->Get_412C00() == t->field_04)
+            if (o->Get_52BDA0()->Get_412C00() == t->id_04)
                 continue;
-            Order_57D850(o->field_04, t->field_38, t->field_3C, t->field_04,
-                         ((C_vt629C5C_World*)t->field_0C)->id_9c, 0, 0, -1, 0, 100);
+            Order_57D850(o->id_04, t->world_x_38, t->world_y_alias_3c, t->id_04,
+                         ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, 0, 0, -1, 0, 100);
         }
         break;
     }
@@ -830,10 +830,10 @@ void C_vt629C5C::M_5815E0(int id, int target)
 // (`l = &list_118`, declared first) gives the original [offset+data] SIB order
 // (declared just before the loop it does not).
 MATCH_FUNC(0x581F10)
-void C_vt629C5C::M_581F10()
+void C_vt629C5C::Rally_581F10()
 {
     T629C5CList* l = &list_118;
-    unsigned int now = g_6645c4->field_41c->world_time_10;
+    unsigned int now = g_6645c4->world_41C->world_time_10;
     if (now - time_1090 < 60000)
         return;
     time_1090 = now;
@@ -843,20 +843,20 @@ void C_vt629C5C::M_581F10()
         return;
     for (int i = 0; i < l->count; i++) {
         l->AtG(i);
-        C_vt62D238* w = g_6645c4->field_41c;
+        C_vt62D238* w = g_6645c4->world_41C;
         T629C5CUnit* u = (T629C5CUnit*)w->GetObject_5EA420(l->data[i]);
         if (!u || !u->Get_52BDA0())
             continue;
-        if (FindGroup_5800B0(u->field_04))
+        if (FindGroup_5800B0(u->id_04))
             continue;
-        if (!M_581510(u->field_04))
+        if (!M_581510(u->id_04))
             continue;
         if (u->Dist_52B510(x_1078, y_1080, z_107c) < 7.0f)
             continue;
-        char a = u->M_52BDB0((int)x_1078, (int)y_1080);
-        if (u->M_52BEA0() != a)
+        char a = u->Sound_52BDB0((int)x_1078, (int)y_1080);
+        if (u->Sound_52BEA0() != a)
             continue;
-        Order_57BED0(u->field_04, x_1078, y_1080, 5.0f, 1);
+        Order_57BED0(u->id_04, x_1078, y_1080, 5.0f, 1);
     }
 }
 
@@ -895,11 +895,11 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
         return 0;
     if (!u->Get_52BDA0())
         return 0;
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     C_vt61CE24* o = w->GetObject_5EA420(u->Get_52BDA0()->Get_412C00());
-    if (o && ((T582160Type*)o->field_08)->class_10 == 0x30 && o->state_48 == 2)
+    if (o && ((T582160Type*)o->master_08)->class_10 == 0x30 && o->state_48 == 2)
         return 0;
-    int id = u->field_04;
+    int id = u->id_04;
     if (list_cc8.Contains(id))
         return 0;
     if (u->Dist_52B460(target) < 10.0f)
@@ -978,7 +978,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                                 if (t) {
                                     if (!player_f4->sites_1658.M_5605B0(t))
                                         goto next;
-                                    cur = Cost_582960(((T582250Type*)t->field_08)->class_10);
+                                    cur = Cost_582960(((T582250Type*)t->master_08)->class_10);
                                 }
                             }
                             C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(g->NthUnit_570AA0(0));
@@ -990,14 +990,14 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                             C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
                             if (!t)
                                 goto next;
-                            int c = Cost_582960(((T582250Type*)t->field_08)->class_10);
+                            int c = Cost_582960(((T582250Type*)t->master_08)->class_10);
                             if (c < cur || c <= Cost_582960(0x46))
                                 goto next;
                             if (!((T582250Unit*)u)->Attack_1BC(tid, ((T582250Unit*)u)->Range_128(), 0, -1, -1, 0))
                                 goto next;
                             g->f_fc = tid;
-                            g->f100 = ((T582250Type*)t->field_08)->class_10;
-                            SetTarget_582250(g, t->field_38, t->field_3C, t->field_40);
+                            g->f100 = ((T582250Type*)t->master_08)->class_10;
+                            SetTarget_582250(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                             g->sub_f8 = 2;
                             g->Task_570BF0(this, player_f4, 2, 0);
                         }
@@ -1018,7 +1018,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                 if (timeGetTime() - start > budget)
                     return 0;
                 C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(idx_1088));
-                if (u && u->state_48 <= 2 && ((T629C5CUnit*)u)->Get_52BDA0() && !FindGroup_5800B0(u->field_04)
+                if (u && u->state_48 <= 2 && ((T629C5CUnit*)u)->Get_52BDA0() && !FindGroup_5800B0(u->id_04)
                     && Retarget_582730((T582730Unit*)u))
                     retargeted_108c++;
             }
@@ -1167,7 +1167,7 @@ void C_vt629C5C::Dropsite_582B90(C_vt61CE24* o)
 {
 #ifndef MATCHED_NATIVE
     if (o) {
-        switch (((T582160Type*)o->field_08)->class_10) {
+        switch (((T582160Type*)o->master_08)->class_10) {
         case 0x6d:
             Reassign_582C10(2);
             Reassign_582C10(3);
@@ -1343,7 +1343,7 @@ int C_vt629C5C::CountTraders_583510(int* out)
             continue;
         int tid = u->Get_52BDA0()->Get_412C00();
         C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
-        if (t && ((T629C5CType*)t->field_08)->id_16 == 0x1b)
+        if (t && ((T629C5CType*)t->master_08)->id_16 == 0x1b)
             (*out)++;
         n++;
     }
@@ -1539,12 +1539,12 @@ void C_vt629C5C::Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range,
         if (!o || !o->Get_52BDA0() || o->state_48 > 2 || o->Get_52BDA0()->Id_5BF820() != -1)
             continue;
         if (src->Dist_52B460(o) <= range) {
-            float dx = o->field_38 - src->field_38;
-            float dy = o->field_3C - src->field_3C;
+            float dx = o->world_x_38 - src->world_x_38;
+            float dy = o->world_y_alias_3c - src->world_y_alias_3c;
             float d = dx * dx + dy * dy;
             if (d >= 1e-7f) {
                 float inv = (float)(1.0 / sqrt(d));
-                Order_57BED0(o->field_04, inv * dx * dist + o->field_38, inv * dy * dist + o->field_3C, 0.0f, 50);
+                Order_57BED0(o->id_04, inv * dx * dist + o->world_x_38, inv * dy * dist + o->world_y_alias_3c, 0.0f, 50);
             }
         }
     }
@@ -1559,7 +1559,7 @@ extern float g_629d80;    // 3.0f
 extern float g_629d84;    // 4.0f
 extern float g_629d88;    // 8.0f
 MATCH_FUNC(0x583DD0)
-void C_vt629C5C::M_583DD0(int id)
+void C_vt629C5C::Scatter_583DD0(int id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
     if (now - time_109c < 3000)
@@ -1568,8 +1568,8 @@ void C_vt629C5C::M_583DD0(int id)
     C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
-    T629C5CList* list = ((T582160Type*)o->field_08)->class_10 == 0x2d ? &list_148 : &list_118;
-    float d = ((T582160Type*)o->field_08)->class_10 == 0x2d ? g_629d88 : g_629d84;
+    T629C5CList* list = ((T582160Type*)o->master_08)->class_10 == 0x2d ? &list_148 : &list_118;
+    float d = ((T582160Type*)o->master_08)->class_10 == 0x2d ? g_629d88 : g_629d84;
     Scatter_583C40(o, list, g_629d80, d);
 }
 
@@ -1577,7 +1577,7 @@ void C_vt629C5C::M_583DD0(int id)
 // object id's tile, stop it there (commander +0x68) and scatter lists +0x118
 // and +0xF8 5 tiles away from it.
 MATCH_FUNC(0x583E60)
-void C_vt629C5C::M_583E60(int id)
+void C_vt629C5C::ScatterFrom_583E60(int id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
     if (now - time_1098 < 3000)
@@ -1586,9 +1586,9 @@ void C_vt629C5C::M_583E60(int id)
     C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
-    if (player_f4->info_f0->clock_8c->map_34->M_481740((int)o->field_38, (int)o->field_3C) != 2)
+    if (player_f4->info_f0->clock_8c->map_34->M_481740((int)o->world_x_38, (int)o->world_y_alias_3c) != 2)
         return;
-    player_f4->info_f0->clock_8c->cmd_68->Order_58E5E0(&o, 1, o->field_38, o->field_3C, 0, -1);
+    player_f4->info_f0->clock_8c->cmd_68->Order_58E5E0(&o, 1, o->world_x_38, o->world_y_alias_3c, 0, -1);
     Scatter_583C40(o, &list_118, 2.0f, 5.0f);
     Scatter_583C40(o, &list_f8, 2.0f, 5.0f);
 }

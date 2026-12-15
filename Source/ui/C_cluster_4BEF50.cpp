@@ -11,20 +11,20 @@ extern int (__cdecl *g_61C3C8)();
 #include "ui/S4BEF50.hpp"
 
 MATCH_FUNC(0x4BEF50)
-S4BEF50* S4BEF50::M_4BEF50()
+S4BEF50* S4BEF50::Init_4BEF50()
 {
-    field_100 = 0x1869f;
-    field_104 = 0;
-    field_2a0 = 0;
+    min_100 = 0x1869f;
+    max_104 = 0;
+    ring_pos_2a0 = 0;
     int v = g_61C3C8();
     field_2a8 = v;
     field_2ac = v;
-    field_2a4 = v;
+    baseline_2a4 = v;
     for (int i = 0; i < 0x65; i++)
         table_10c[i] = 0;
     field_2b4 = 0;
-    field_2b8 = 0;
-    field_2b0 = 0;
+    average_2b8 = 0;
+    log_file_2b0 = 0;
     return this;
 }
 
@@ -33,8 +33,8 @@ extern void __cdecl sub_5FCD00v(int a1);
 MATCH_FUNC(0x4BEFB0)
 void S4BEF50::Dtor_4BEFB0()
 {
-    if (this->field_2b0)
-        sub_5FCD00v(this->field_2b0);
+    if (this->log_file_2b0)
+        sub_5FCD00v(this->log_file_2b0);
 }
 
 // 0x4BEFD0 — the mean of the last n (1..100) frame times in the +0x10C ring
@@ -45,7 +45,7 @@ int S4BEF50::Avg_4BEFD0(int n)
     unsigned int sum = 0;
     if (n < 1 || n > 100)
         return 0;
-    int k = field_2a0;
+    int k = ring_pos_2a0;
     for (int i = 0; i < n; i++)
     {
         k--;
@@ -53,7 +53,7 @@ int S4BEF50::Avg_4BEFD0(int n)
             k = 100;
         sum += table_10c[k];
     }
-    return field_2b8 = sum / n;
+    return average_2b8 = sum / n;
 }
 
 // 0x4BF040 — frame tick: the ms since the last tick into +0x108 and the
@@ -74,22 +74,22 @@ public:
 };
 extern T4BF040Comm* g_664520;
 MATCH_FUNC(0x4BF040)
-int S4BEF50::M_4BF040()
+int S4BEF50::Tick_4BF040()
 {
     int now = g_61C3C8();
-    if (field_2a4 == now)
+    if (baseline_2a4 == now)
         return 0;
-    field_108 = now - field_2a4;
-    field_2a4 = now;
-    if (++field_2a0 > 100)
-        field_2a0 = 0;
-    table_10c[field_2a0] = field_108;
-    field_100 = (unsigned)field_108 < (unsigned)field_100 ? field_108 : field_100;
-    field_104 = (unsigned)field_108 > (unsigned)field_104 ? field_108 : field_104;
-    if (field_2b0)
-        ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)field_2b0, "%d\t%d\t%d\n", field_108,
-                                              field_2b8, g_664520->field_15f8->M_4382F0());
-    return field_108;
+    last_frame_108 = now - baseline_2a4;
+    baseline_2a4 = now;
+    if (++ring_pos_2a0 > 100)
+        ring_pos_2a0 = 0;
+    table_10c[ring_pos_2a0] = last_frame_108;
+    min_100 = (unsigned)last_frame_108 < (unsigned)min_100 ? last_frame_108 : min_100;
+    max_104 = (unsigned)last_frame_108 > (unsigned)max_104 ? last_frame_108 : max_104;
+    if (log_file_2b0)
+        ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)log_file_2b0, "%d\t%d\t%d\n", last_frame_108,
+                                              average_2b8, g_664520->field_15f8->M_4382F0());
+    return last_frame_108;
 }
 
 // 0x4BF130 — format "min avg max n" of the last n frame times into this
@@ -97,7 +97,7 @@ int S4BEF50::M_4BF040()
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 typedef int (__cdecl *Sprintf4_4BF130)(char* dst, const char* fmt, int a, int b, int c, int d);
 MATCH_FUNC(0x4BF130)
-int S4BEF50::M_4BF130(int n)
+int S4BEF50::Stats_4BF130(int n)
 {
     unsigned int lo = 0;
     unsigned int hi = 0;
@@ -108,7 +108,7 @@ int S4BEF50::M_4BF130(int n)
     mn = 999999;
     if (n >= 1 && n <= 100)
     {
-        int k = field_2a0;
+        int k = ring_pos_2a0;
         for (int i = 0; i < n; i++)
         {
             k--;
@@ -133,9 +133,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
 // 0x4BF020 — ms elapsed since the +0x2A4 baseline.
 MATCH_FUNC(0x4BF020)
-int S4BEF50::M_4BF020()
+int S4BEF50::Elapsed_4BF020()
 {
-    return timeGetTime() - field_2a4;
+    return timeGetTime() - baseline_2a4;
 }
 
 // sub_4BF110 (VA 0x4BF110, 0x15 bytes) - member: field_2a4 <- global function
@@ -143,7 +143,7 @@ int S4BEF50::M_4BF020()
 extern int (__cdecl *g_61C3C8)();
 
 MATCH_FUNC(0x4BF110)
-void S4BEF50::M_4BF110()
+void S4BEF50::Restamp_4BF110()
 {
-    field_2a4 = g_61C3C8();
+    baseline_2a4 = g_61C3C8();
 }

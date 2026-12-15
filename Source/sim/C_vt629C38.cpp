@@ -294,7 +294,7 @@ static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32)
 static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_629bb8[b]; }
 // The world getter must be an inline call: it fixes the load order of
 // g_6645c4 vs the id at every GetObject call.
-static inline C_vt62D238* W570150() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W570150() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x570150)
 void C_vt629C38::Update_570150(C_vt629C5C* ai)
 {
@@ -322,7 +322,7 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
                 flags_1a0.bits |= g_629bb8[2];
             if (!ai->M_581510(u->id_4)) {
                 flags_1a0.bits &= ~g_629bb8[0];
-                f1a4[i] = g_6645c4->field_41c->world_time_10;
+                f1a4[i] = g_6645c4->world_41C->world_time_10;
                 if (u->Act_52BDA0()->Target_412C00() != -1 && u->Act_52BDA0()->Kind_5BF820() == 600
                     && cnt < 5) {
                     for (j = 0; j < cnt; j++)
@@ -344,12 +344,12 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
     *(Vector3*)&f194 = sum / (float)n;
     unsigned int f = flags_1a0.bits;
     if (!((f & g_629bb8[0]) > 0u))
-        time_130 = g_6645c4->field_41c->world_time_10;
+        time_130 = g_6645c4->world_41C->world_time_10;
     if ((type_48 == 100 || type_48 == 0x66) && !((f & g_629bb8[1]) > 0u) && cnt > 0) {
         for (i = 0; i < count_f0; i++) {
             T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
             if (u && u->Act_52BDA0() && ai->M_581510(u->id_4)
-                && g_6645c4->field_41c->world_time_10 - f1a4[i] >= 3000 && cnt > 0) {
+                && g_6645c4->world_41C->world_time_10 - f1a4[i] >= 3000 && cnt > 0) {
                 for (j = 0; j < cnt; j++) {
                     T570150U* t = (T570150U*)W570150()->GetObject_5EA420(g_75fad8[j]);
                     if (t
@@ -406,7 +406,7 @@ int C_vt629C38::AddUnit_570790(int id)
         return 0;
     units_50[count_f0] = id;
     count_f0++;
-    time_190 = g_6645c4->field_41c->world_time_10;
+    time_190 = g_6645c4->world_41C->world_time_10;
     return 1;
 }
 
@@ -452,7 +452,7 @@ int C_vt629C38::Split_5708B0(C_vt629C5C* ai)
     C_vt61CE24* u;
     for (i = 0; i < count_f0; i++) {
         u = W570150()->GetObject_5EA420(units_50[i]);
-        if (u && !u->field_20)
+        if (u && !u->inside_obj_20)
             n++;
     }
     if (!n)
@@ -460,7 +460,7 @@ int C_vt629C38::Split_5708B0(C_vt629C5C* ai)
     if (n < 3) {
         for (i = 0; i < count_f0; i++) {
             u = W570150()->GetObject_5EA420(units_50[i]);
-            if (u && !u->field_20) {
+            if (u && !u->inside_obj_20) {
                 Remove_570850(i);
                 i--;
             }
@@ -470,11 +470,11 @@ int C_vt629C38::Split_5708B0(C_vt629C5C* ai)
     C_vt629C38* g = ai->NewGroup_57FC20(1);
     for (i = 0; i < count_f0; i++) {
         u = W570150()->GetObject_5EA420(units_50[i]);
-        if (u && !u->field_20) {
+        if (u && !u->inside_obj_20) {
             Remove_570850(i);
-            ai->Order_57BE80(u->field_04, 100);
+            ai->Order_57BE80(u->id_04, 100);
             if (g)
-                g->AddUnit_570790(u->field_04);
+                g->AddUnit_570790(u->id_04);
             i--;
         }
     }
@@ -559,8 +559,8 @@ const char* C_vt629C38::TaskName_570AF0()
 // constant out of t's last block (t 81 -> 73); n assigned in both arms adds a
 // block t is live through (73 -> 72); the tie then favours the sites temp.
 #ifndef MATCHED_NATIVE
-#define OWN570BF0(u) ((C_vt629C5C_World*)(u)->field_0C)
-static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->field_41c->sim_68; }
+#define OWN570BF0(u) ((C_vt629C5C_World*)(u)->owner_int_0c)
+static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->world_41C->sim_68; }
 #endif
 MATCH_FUNC(0x570BF0)
 int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force)
@@ -591,9 +591,9 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
             if (u) {
                 t = (T629C5CUnit*)player->Get_410F20(f_fc);
                 if (t) {
-                    T61CE24Action* a = u->field_130->Cur_406170();
+                    T61CE24Action* a = u->actions_130->Cur_406170();
                     if (!a || a->type_04 != 3)
-                        player->info_f0->Garrison_c0(u, t, t->field_38, t->field_3C);
+                        player->info_f0->Garrison_c0(u, t, t->world_x_38, t->world_y_alias_3c);
                 }
             }
         }
@@ -643,11 +643,11 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
             u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
             if (u) {
                 ai->Log_4378C0(id_40, "    Checking on Unit #%d:", units_50[i]);
-                if (!force && !ai->M_581510(u->field_04)) {
+                if (!force && !ai->M_581510(u->id_04)) {
                     ai->Log_4378C0(id_40, "      Unit %d is busy with action=%d, skipping.", units_50[i],
                                    u->Get_52BDA0()->Id_5BF820());
                 } else {
-                    ai->Log_4378C0(id_40, "      Tasking at %ld.", g_6645c4->field_41c->world_time_10);
+                    ai->Log_4378C0(id_40, "      Tasking at %ld.", g_6645c4->world_41C->world_time_10);
                     ai->Mark_57D2A0(units_50[i], 0);
                 }
             }
@@ -675,7 +675,7 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
             player->sites_1658.Clamp_564E20(pt2);
             player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
                                           OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
-            ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->field_04);
+            ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->id_04);
             if (f10 > 2) {
                 int n;
                 if (f10 < 0x100)
@@ -689,8 +689,8 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
                 Cmd570BF0()->Send1F_43DDF0(units_50, (short)count_f0, (short)n, xs, zs, player->info_f0->id_9c);
             }
             f10 = 0;
-            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
-                                      OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
+            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->id_04,
+                                      OWN570BF0(t)->id_9c, t->world_x_38, t->world_y_alias_3c);
         }
         return 1;
     }
@@ -701,7 +701,7 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
             u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
             if (u) {
                 ai->Log_4378C0(id_40, "    Checking on Unit #%d:", units_50[i]);
-                if (!force && !ai->M_581510(u->field_04)) {
+                if (!force && !ai->M_581510(u->id_04)) {
                     ai->Log_4378C0(id_40, "      Unit %d is busy with action=%d, skipping.", units_50[i],
                                    u->Get_52BDA0()->Id_5BF820());
                 } else {
@@ -716,9 +716,9 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
     case 9: {
         t = (T629C5CUnit*)player->Get_410F20(f_fc);
         if (t) {
-            ai->Log_4378C0(id_40, "  Sending my units to trade with Unit #%d.", t->field_04);
-            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
-                                      OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
+            ai->Log_4378C0(id_40, "  Sending my units to trade with Unit #%d.", t->id_04);
+            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->id_04,
+                                      OWN570BF0(t)->id_9c, t->world_x_38, t->world_y_alias_3c);
         }
         f44 = 1;
         return 1;
@@ -729,8 +729,8 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
         f44 = 1;
         t = (T629C5CUnit*)player->Get_410F20(f_fc);
         if (t)
-            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->field_04,
-                                      OWN570BF0(t)->id_9c, t->field_38, t->field_3C);
+            Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->id_04,
+                                      OWN570BF0(t)->id_9c, t->world_x_38, t->world_y_alias_3c);
         return 1;
     }
     }

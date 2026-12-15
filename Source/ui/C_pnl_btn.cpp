@@ -20,13 +20,13 @@ public:
 MATCH_FUNC(0x4AF250)
 C_pnl_btn* C_pnl_btn::D_4AF250(int flags)
 {
-    M_4AF270();
+    Destroy_4AF270();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4AF930)
-void C_pnl_btn::Set_4AF930(int a, unsigned char b, unsigned char c,
+void C_pnl_btn::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
@@ -40,18 +40,18 @@ void C_pnl_btn::Set_4AF930(int a, unsigned char b, unsigned char c,
 }
 
 MATCH_FUNC(0x4AF9F0)
-int C_pnl_btn::Get_4AF9F0()
+int C_pnl_btn::GetState_4AF9F0()
 {
     return *(short*)((char*)this + 0x202);
 }
 MATCH_FUNC(0x4AFA00)
-int C_pnl_btn::Get_4AFA00()
+int C_pnl_btn::GetNotifyId1_4AFA00()
 {
     int index = *(short*)((char*)this + 0x202);
     return *(int*)((char*)this + 0xf8 + index * 4);
 }
 MATCH_FUNC(0x4AFA10)
-int C_pnl_btn::Get_4AFA10()
+int C_pnl_btn::GetNotifyId2_4AFA10()
 {
     int index = *(short*)((char*)this + 0x202);
     return *(int*)((char*)this + 0x11c + index * 4);
@@ -69,26 +69,26 @@ C_pnl_btn* C_pnl_btn::D_4B2C20(int flags)
 // +0x1C8, then the +0x208 owned block, reinstalling the 0x6224E4 vtable and
 // forwarding to the 0x4A03B0 base destructor.
 MATCH_FUNC(0x4AF270)
-void C_pnl_btn::M_4AF270()
+void C_pnl_btn::Destroy_4AF270()
 {
     *(int*)this = 0x6224E4;
     for (int i = 0; i < 9; i++)
     {
-        if (field_1a4[i] != 0)
+        if (text1_1a4[i] != 0)
         {
-            sub_5F90B0(field_1a4[i]);
-            field_1a4[i] = 0;
+            sub_5F90B0(text1_1a4[i]);
+            text1_1a4[i] = 0;
         }
-        if (field_1c8[i] != 0)
+        if (text2_1c8[i] != 0)
         {
-            sub_5F90B0(field_1c8[i]);
-            field_1c8[i] = 0;
+            sub_5F90B0(text2_1c8[i]);
+            text2_1c8[i] = 0;
         }
     }
-    if (field_208 != 0)
+    if (radioGroup_208 != 0)
     {
-        sub_5F90B0(field_208);
-        field_208 = 0;
+        sub_5F90B0(radioGroup_208);
+        radioGroup_208 = 0;
     }
     ((T4A03B0*)this)->Other_4A03B0();
 }
@@ -96,7 +96,7 @@ void C_pnl_btn::M_4AF270()
 MATCH_FUNC(0x4A0750)
 void C_vt621F6C::slot02_4A0750(TPanelRect r)
 {
-    this->slot_03(r.left, r.top, r.right - r.left + 1, r.bottom - r.top + 1);
+    this->SetPosSize_0C(r.left, r.top, r.right - r.left + 1, r.bottom - r.top + 1);
 }
 
 // C_pnl_btn_4AF0E0 — the pnl_btn constructor at 0x4AF0E0. Derives from the
@@ -198,7 +198,7 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
     field_2cc = -1;
     field_2d0 = 0;
     field_00 = 0x6224e4;
-    field_f2 = 3;
+    panel_type_f2 = 3;
     for (int i = 0; i < 9; i++) {
         field_f8[i] = 0;
         field_11c[i] = 0;
@@ -243,30 +243,30 @@ public:
 };
 #include "ui/C_vt622838.hpp"
 MATCH_FUNC(0x4B2C50)
-int C_vt622838::M_4B2C50(int x, int y, int ctrl, int shift)
+int C_vt622838::MouseMove_4B2C50(int x, int y, int ctrl, int shift)
 {
-    if (field_68 != 0)
+    if (mouse_captured_68 != 0)
     {
-        if (field_2d4->field_100->slot_51(x, y))
+        if (owner_2d4->field_100->Contains_CC(x, y))
         {
-            slot_30(1, x, y, ctrl, shift);
-            return field_2d4->field_100->slot_28(1, x, y, ctrl, shift);
+            MouseUp_78(1, x, y, ctrl, shift);
+            return owner_2d4->field_100->MouseDown_70(1, x, y, ctrl, shift);
         }
-        if (field_2d4->field_104->slot_51(x, y))
+        if (owner_2d4->field_104->Contains_CC(x, y))
         {
-            slot_30(1, x, y, ctrl, shift);
-            x = field_2d4->field_100->M_5C07A0();
-            x = x + ((C_cluster_47DA00*)field_2d4->field_100)->Get_47DA00() - 1;
-            return field_2d4->field_100->slot_28(1, x, y, ctrl, shift);
+            MouseUp_78(1, x, y, ctrl, shift);
+            x = owner_2d4->field_100->GetWidth_5C07A0();
+            x = x + ((C_cluster_47DA00*)owner_2d4->field_100)->GetX_47DA00() - 1;
+            return owner_2d4->field_100->MouseDown_70(1, x, y, ctrl, shift);
         }
     }
     return MouseMove_4A1830(x, y, ctrl, shift);
 }
 
 MATCH_FUNC(0x4AF9D0)
-void C_pnl_btn::slot03_4AF9D0(int a, int b, int c, int d)
+void C_pnl_btn::SetPosition_4AF9D0(int a, int b, int c, int d)
 {
-    this->M_4A0630(a, b, c, d);
+    this->SetPosSize_4A0630(a, b, c, d);
 }
 
 // 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
@@ -275,84 +275,84 @@ void C_pnl_btn::slot03_4AF9D0(int a, int b, int c, int d)
 #include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
 MATCH_FUNC(0x4AF2E0)
-int S4AF2E0::M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+int S4AF2E0::Setup_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                       int a8, int a9, int a10)
 {
     M_4A0460(a1, a2, a3, a4, a5, a6, 0);
-    field_14c = a7;
+    drawMode_14c = a7;
     field_150 = a9;
-    M_4AF860(a8);
+    SetSound_4AF860(a8);
     for (int i = 0; i < 9; i++)
-        M_4AF4B0(i, a10, 0);
+        SetNotifyIds_4AF4B0(i, a10, 0);
     return 1;
 }
 
 MATCH_FUNC(0x4AF350)
-void C_pnl_btn::SetInt_4AF350(int v)
+void C_pnl_btn::SetBevelStyle_4AF350(int v)
 {
-    field_2b8 = v;
+    bevelStyle_2b8 = v;
 }
 
 // sub_4AF7D0 (VA 0x4AF7D0) - member: stores three args at +0x1f4/+0x1f44/+0x1f48 then calls
 // virtual slot 0x20 with 1.
 
 MATCH_FUNC(0x4AF7D0)
-void S4AF7D0::M_4AF7D0(int a, int b, int c)
+void S4AF7D0::SetFont_4AF7D0(int a, int b, int c)
 {
-    f0 = a;
+    font_1f4 = a;
     f1 = b;
-    f2 = c;
-    Vat_20(1);
+    textHeight_1fc = c;
+    SetRedraw_20(1);
 }
 
 // 0x4AF800/0x4AF830 — bounded two-table setters on the +0x20 refresh slot.
 MATCH_FUNC(0x4AF800)
-void C_pnl_btn::M_4AF800(int index, int a, int b)
+void C_pnl_btn::SetTextColors_4AF800(int index, int a, int b)
 {
     if (index < 0 || index > 8)
         return;
-    field_214[index] = a;
-    field_238[index] = b;
-    slot_08(1);
+    textColor_214[index] = a;
+    shadowColor_238[index] = b;
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4AF830)
-void C_pnl_btn::M_4AF830(int index, int a, int b)
+void C_pnl_btn::SetHiTextColors_4AF830(int index, int a, int b)
 {
     if (index < 0 || index > 8)
         return;
-    field_25c[index] = a;
-    field_280[index] = b;
-    slot_08(1);
+    hiTextColor_25c[index] = a;
+    hiShadowColor_280[index] = b;
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4AF860)
-void C_pnl_btn::SetInt_4AF860(int v)
+void C_pnl_btn::SetSound_4AF860(int v)
 {
-    field_154 = v;
+    sound_154 = v;
 }
 
 MATCH_FUNC(0x4AF8D0)
-void C_pnl_btn::M_4AF8D0(short v)
+void C_pnl_btn::SetState_4AF8D0(short v)
 {
-    field_202 = v;
-    slot_08(1);
+    curState_202 = v;
+    SetRedraw_20(1);
 }
 
 // 0x4AF8F0 — find the per-state notification id in the +0xF8 table (up to
 // the +0x200 state count), select its index into +0x202 and redraw; 0 when
 // no entry matches.
 MATCH_FUNC(0x4AF8F0)
-int C_pnl_btn::M_4AF8F0(int v)
+int C_pnl_btn::SelectById_4AF8F0(int v)
 {
     int i;
-    int count = field_200;
+    int count = stateCount_200;
     for (i = 0; i < count; i++)
     {
-        if (field_f8[i] == v)
+        if (notifyId1_f8[i] == v)
         {
-            field_202 = i;
-            return slot_08(1);
+            curState_202 = i;
+            return SetRedraw_20(1);
         }
     }
     return i;
@@ -364,9 +364,9 @@ MATCH_FUNC(0x4AFA60)
 void C_pnl_btn::GetColors_4AFA60(short index, int* color, int* shadow)
 {
     if (index == -1)
-        index = field_202;
-    *color = field_214[index];
-    *shadow = field_238[index];
+        index = curState_202;
+    *color = textColor_214[index];
+    *shadow = shadowColor_238[index];
 }
 
 // 0x4AFA20 — report the two per-state text lines and return whether line 1
@@ -375,9 +375,9 @@ MATCH_FUNC(0x4AFA20)
 int C_pnl_btn::GetText_4AFA20(short index, char** line1, char** line2)
 {
     if (index == -1)
-        index = field_202;
-    *line1 = field_1a4[index];
-    *line2 = field_1c8[index];
+        index = curState_202;
+    *line1 = text1_1a4[index];
+    *line2 = text2_1c8[index];
     return *line1 != 0;
 }
 
@@ -385,14 +385,14 @@ int C_pnl_btn::GetText_4AFA20(short index, char** line1, char** line2)
 // disabling cancels any press (0x4B0E30) and clears +0x80 (accepts input),
 // enabling sets +0x80 back to 1.
 MATCH_FUNC(0x4AF980)
-void C_pnl_btn::M_4AF980(int disabled)
+void C_pnl_btn::SetDisabled_4AF980(int disabled)
 {
-    if (field_2c8 == disabled)
+    if (disabled_2c8 == disabled)
         return;
-    field_2c8 = disabled;
-    slot_08(1);
-    if (field_2c8) {
-        M_4B0E30();
+    disabled_2c8 = disabled;
+    SetRedraw_20(1);
+    if (disabled_2c8) {
+        Cancel_4B0E30();
         *(int*)((char*)this + 0x80) = 0;
     } else {
         *(int*)((char*)this + 0x80) = 1;
@@ -421,23 +421,23 @@ extern void* __cdecl sub_5F8FF0(int a1, int a2);
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4AF620)
-void C_pnl_btn::M_4AF620(short index, char* a2, char* a3)
+void C_pnl_btn::SetText2_4AF620(short index, char* a2, char* a3)
 {
-    if (field_1a4[index] != 0)
+    if (text1_1a4[index] != 0)
     {
-        sub_5F90B0(field_1a4[index]);
-        field_1a4[index] = 0;
+        sub_5F90B0(text1_1a4[index]);
+        text1_1a4[index] = 0;
     }
-    if (field_1c8[index] != 0)
+    if (text2_1c8[index] != 0)
     {
-        sub_5F90B0(field_1c8[index]);
-        field_1c8[index] = 0;
+        sub_5F90B0(text2_1c8[index]);
+        text2_1c8[index] = 0;
     }
     if (a2 != 0 && *a2 != 0)
     {
         int len = strlen(a2) + 1;
         char* p = (char*)sub_5F8FF0(len, 1);
-        field_1a4[index] = p;
+        text1_1a4[index] = p;
         if (p != 0)
         {
             strcpy(p, a2);
@@ -445,13 +445,13 @@ void C_pnl_btn::M_4AF620(short index, char* a2, char* a3)
             {
                 int len2 = strlen(a3) + 1;
                 char* p2 = (char*)sub_5F8FF0(len2, 1);
-                field_1c8[index] = p2;
+                text2_1c8[index] = p2;
                 if (p2 != 0)
                     strcpy(p2, a3);
             }
         }
     }
-    slot_08(1);
+    SetRedraw_20(1);
 }
 #pragma function(strcpy)
 #pragma function(strlen)
@@ -463,26 +463,26 @@ public:
     void M_4A2140(int a1, char* a2, int a3);
 };
 MATCH_FUNC(0x4AF760)
-void C_pnl_btn::M_4AF760(int a1, int a2, int a3)
+void C_pnl_btn::SetTextIds_4AF760(int a1, int a2, int a3)
 {
     char bufA[0x100];
     char bufB[0x100];
     ((T4A2140Call*)this)->M_4A2140(a2, bufA, 0x100);
     ((T4A2140Call*)this)->M_4A2140(a3, bufB, 0x100);
-    M_4AF620((short)a1, bufA, bufB);
+    SetText2_4AF620((short)a1, bufA, bufB);
 }
 
 // 0x4AFAA0 — redraw with the parent temporarily cleared: save +0x40, clear it,
 // set the +0x38 redraw state to 1, call the vtable draw slot (+0x30), restore
 // +0x40.
 MATCH_FUNC(0x4AFAA0)
-void C_pnl_btn::M_4AFAA0()
+void C_pnl_btn::DrawSelf_4AFAA0()
 {
-    C_vt621F6C* saved = field_40;
-    field_40 = 0;
-    field_38 = 1;
-    slot_12();
-    field_40 = saved;
+    C_vt621F6C* saved = parent_40;
+    parent_40 = 0;
+    need_redraw_38 = 1;
+    Draw_30();
+    parent_40 = saved;
 }
 
 // 0x4AFAC0 — pnl_btn::draw (slot 12). Clear +0x38 and return when the +0x20
@@ -516,222 +516,222 @@ void C_pnl_btn::draw_4AFAC0()
     int len2;
     int size[2];
 
-    if (field_20 == 0 || field_70 == 0)
+    if (render_area_20 == 0 || visible_70 == 0)
     {
-        field_38 = 0;
+        need_redraw_38 = 0;
         return;
     }
-    if (field_6c == 0 || field_14c == 1)
+    if (active_6c == 0 || drawMode_14c == 1)
     {
-        field_38 = 0;
+        need_redraw_38 = 0;
         return;
     }
-    if (field_14c == 5)
-        field_20->Fill_460180(field_24, field_f3);
-    else if (field_14c != 7 && field_40 != 0)
+    if (drawMode_14c == 5)
+        render_area_20->Fill_460180(clip_rect_24, color_f3);
+    else if (drawMode_14c != 7 && parent_40 != 0)
     {
-        if (field_2b8 >= 2 && field_2b8 <= 4)
-            field_40->DrawBackground_3C(field_24);
-        else if (field_40->field_84 == 0)
-            field_40->DrawBackground_34(field_24);
+        if (bevelStyle_2b8 >= 2 && bevelStyle_2b8 <= 4)
+            parent_40->DrawBackground_3C(clip_rect_24);
+        else if (parent_40->just_drawn_84 == 0)
+            parent_40->DrawBackground_34(clip_rect_24);
     }
     slot_10(0);
 
-    if (field_14c == 2 || field_14c == 7 || field_14c == 4 || field_14c == 6 ||
-        field_14c == 9 || field_14c == 8 || field_14c == 10)
+    if (drawMode_14c == 2 || drawMode_14c == 7 || drawMode_14c == 4 || drawMode_14c == 6 ||
+        drawMode_14c == 9 || drawMode_14c == 8 || drawMode_14c == 10)
     {
-        if (field_20->Lock_45FD90(0x6536e8, 1))
+        if (render_area_20->Lock_45FD90(0x6536e8, 1))
         {
-            if (field_158[field_202] != 0)
+            if (shapes_158[curState_202] != 0)
             {
-                if (field_190 != 0)
+                if (centerShape_190 != 0)
                 {
-                    field_158[field_202]->M_51EB90(&x0, &y0, &x1, &y1, field_17c[field_202]);
-                    field_194 = (short)(field_14 / 2 - (x1 - x0 + 1) / 2 - x0);
-                    field_198 = (short)(field_18 / 2 - (y1 - y0 + 1) / 2 - y0);
+                    shapes_158[curState_202]->FrameRect_51EB90(&x0, &y0, &x1, &y1, shapeFrames_17c[curState_202]);
+                    shapeX_194 = (short)(width_14 / 2 - (x1 - x0 + 1) / 2 - x0);
+                    shapeY_198 = (short)(height_18 / 2 - (y1 - y0 + 1) / 2 - y0);
                 }
-                int x = field_194 + field_0c;
-                int y = field_198 + field_10;
-                if (field_14c != 7 &&
-                    ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0)))
+                int x = shapeX_194 + x_0c;
+                int y = shapeY_198 + y_10;
+                if (drawMode_14c != 7 &&
+                    ((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0)))
                 {
                     x++;
                     y--;
                 }
-                if (((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0)) &&
-                    field_14c != 8 && field_14c != 9 && field_14c != 10)
-                    field_158[field_202]->Draw_51EFF0(field_20, x, y, field_17c[field_202] + 1, 0);
+                if (((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0)) &&
+                    drawMode_14c != 8 && drawMode_14c != 9 && drawMode_14c != 10)
+                    shapes_158[curState_202]->Draw_51EFF0(render_area_20, x, y, shapeFrames_17c[curState_202] + 1, 0);
                 else
-                    field_158[field_202]->Draw_51EFF0(field_20, x, y, field_17c[field_202], 0);
+                    shapes_158[curState_202]->Draw_51EFF0(render_area_20, x, y, shapeFrames_17c[curState_202], 0);
             }
-            field_20->Unlock_45FE10(0x6536e8);
+            render_area_20->Unlock_45FE10(0x6536e8);
         }
     }
 
-    if (field_14c == 3 || field_14c == 4 || field_14c == 5 || field_14c == 10)
+    if (drawMode_14c == 3 || drawMode_14c == 4 || drawMode_14c == 5 || drawMode_14c == 10)
     {
-        int dc = field_20->GetDC_45FE50(0x6536e8);
+        int dc = render_area_20->GetDC_45FE50(0x6536e8);
         if (dc != 0)
         {
-            cv_61c06c(dc, field_8c);
-            oldFont = cv_61C038((void*)dc, field_1f4);
+            cv_61c06c(dc, clip_rgn_8c);
+            oldFont = cv_61C038((void*)dc, font_1f4);
             cv_61C074(dc, 1);
-            cx = field_1ec == -1 ? field_14 / 2 : field_1ec;
-            cy = field_1f0 == -1 ? field_18 / 2 : field_1f0;
-            text = field_1a4[field_202];
+            cx = textX_1ec == -1 ? width_14 / 2 : textX_1ec;
+            cy = textY_1f0 == -1 ? height_18 / 2 : textY_1f0;
+            text = text1_1a4[curState_202];
             if (text == 0)
-                text = field_1a4[0];
+                text = text1_1a4[0];
             if (text != 0)
             {
                 len = (short)strlen(text);
                 cv_61C080(dc, text, len, size);
-                int x = field_0c - size[0] / 2 + cx;
+                int x = x_0c - size[0] / 2 + cx;
                 int y;
-                if (field_1c8[field_202] != 0)
-                    y = field_10 - field_1fc + cy;
+                if (text2_1c8[curState_202] != 0)
+                    y = y_10 - textHeight_1fc + cy;
                 else
-                    y = field_10 - field_1fc / 2 + cy;
-                if ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0))
+                    y = y_10 - textHeight_1fc / 2 + cy;
+                if ((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0))
                 {
                     x++;
                     y--;
                 }
-                if (field_2c8 != 0)
+                if (disabled_2c8 != 0)
                 {
-                    cv_61C07C(dc, field_214[field_202]);
+                    cv_61C07C(dc, textColor_214[curState_202]);
                     cv_61C078(dc, x, y, text, len);
                 }
-                else if (field_78 != 0)
+                else if (have_focus_78 != 0)
                 {
-                    cv_61C07C(dc, field_280[field_202]);
+                    cv_61C07C(dc, hiShadowColor_280[curState_202]);
                     cv_61C078(dc, x - 1, y + 1, text, len);
-                    cv_61C07C(dc, field_25c[field_202]);
+                    cv_61C07C(dc, hiTextColor_25c[curState_202]);
                     cv_61C078(dc, x, y, text, len);
                 }
                 else
                 {
                     if (field_2a4 == 2)
                     {
-                        cv_61C07C(dc, field_238[field_202]);
+                        cv_61C07C(dc, shadowColor_238[curState_202]);
                         cv_61C078(dc, x - 1, y + 1, text, len);
                     }
-                    cv_61C07C(dc, field_214[field_202]);
+                    cv_61C07C(dc, textColor_214[curState_202]);
                     cv_61C078(dc, x, y, text, len);
                 }
 
-                text2 = field_1c8[field_202];
+                text2 = text2_1c8[curState_202];
                 if (text2 == 0)
-                    text2 = field_1c8[0];
+                    text2 = text2_1c8[0];
                 if (text2 != 0)
                 {
                     len2 = (short)strlen(text2);
                     cv_61C080(dc, text2, len2, size);
-                    x = field_0c - size[0] / 2 + cx;
-                    y = field_10 + cy;
-                    if ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0))
+                    x = x_0c - size[0] / 2 + cx;
+                    y = y_10 + cy;
+                    if ((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0))
                     {
                         x++;
                         y--;
                     }
-                    if (field_2c8 != 0)
+                    if (disabled_2c8 != 0)
                     {
-                        cv_61C07C(dc, field_214[field_202]);
+                        cv_61C07C(dc, textColor_214[curState_202]);
                         cv_61C078(dc, x, y, text2, len2);
                     }
-                    else if (field_78 != 0)
+                    else if (have_focus_78 != 0)
                     {
-                        cv_61C07C(dc, field_280[field_202]);
+                        cv_61C07C(dc, hiShadowColor_280[curState_202]);
                         cv_61C078(dc, x - 1, y + 1, text2, len2);
-                        cv_61C07C(dc, field_25c[field_202]);
+                        cv_61C07C(dc, hiTextColor_25c[curState_202]);
                         cv_61C078(dc, x, y, text2, len2);
                     }
                     else
                     {
                         if (field_2a4 == 2)
                         {
-                            cv_61C07C(dc, field_238[field_202]);
+                            cv_61C07C(dc, shadowColor_238[curState_202]);
                             cv_61C078(dc, x - 1, y + 1, text2, len2);
                         }
-                        cv_61C07C(dc, field_214[field_202]);
+                        cv_61C07C(dc, textColor_214[curState_202]);
                         cv_61C078(dc, x, y, text2, len2);
                     }
                 }
             }
             cv_61C038((void*)dc, oldFont);
             cv_61c06c(dc, 0);
-            field_20->ReleaseDC_45FEA0(0x6536e8);
+            render_area_20->ReleaseDC_45FEA0(0x6536e8);
         }
     }
 
-    if (field_14c == 3 || field_14c == 4 || field_14c == 5 || field_14c == 6 ||
-        field_14c == 9 || field_14c == 10)
+    if (drawMode_14c == 3 || drawMode_14c == 4 || drawMode_14c == 5 || drawMode_14c == 6 ||
+        drawMode_14c == 9 || drawMode_14c == 10)
     {
-        if (field_20->Lock_45FD90(0x6536d8, 1))
+        if (render_area_20->Lock_45FD90(0x6536d8, 1))
         {
-            if (field_2c8 != 0)
+            if (disabled_2c8 != 0)
             {
-                field_20->FrameRect_461130(field_0c, field_10,
-                    field_14 + field_0c - 1, field_18 + field_10 - 1, field_2bc[5]);
-                field_20->FrameRect_461130(field_0c + 1, field_10 + 1,
-                    field_14 + field_0c - 2, field_18 + field_10 - 2, field_2bc[0]);
+                render_area_20->FrameRect_461130(x_0c, y_10,
+                    width_14 + x_0c - 1, height_18 + y_10 - 1, bevelColors_2bc[5]);
+                render_area_20->FrameRect_461130(x_0c + 1, y_10 + 1,
+                    width_14 + x_0c - 2, height_18 + y_10 - 2, bevelColors_2bc[0]);
             }
-            else if ((field_1a0 == 0 && field_204 != 0) || (field_1a0 != 0 && field_204 == 0))
+            else if ((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0))
             {
-                switch (field_2b8)
+                switch (bevelStyle_2b8)
                 {
                 case 1:
-                    field_20->FrameRect_461130(field_0c + 1, field_10 + 1,
-                        field_14 + field_0c - 2, field_18 + field_10 - 2, 0xff);
+                    render_area_20->FrameRect_461130(x_0c + 1, y_10 + 1,
+                        width_14 + x_0c - 2, height_18 + y_10 - 2, 0xff);
                     break;
                 case 2:
-                    field_20->Bevel2_461590(field_0c, field_10,
-                        field_14 + field_0c - 1, field_18 + field_10 - 1,
-                        field_2bc[5], field_2bc[0]);
+                    render_area_20->Bevel2_461590(x_0c, y_10,
+                        width_14 + x_0c - 1, height_18 + y_10 - 1,
+                        bevelColors_2bc[5], bevelColors_2bc[0]);
                     break;
                 case 3:
-                    field_20->Bevel3_461900(field_0c, field_10,
-                        field_14 + field_0c - 1, field_18 + field_10 - 1,
-                        field_2bc[5], field_2bc[4], field_2bc[1], field_2bc[0]);
+                    render_area_20->Bevel3_461900(x_0c, y_10,
+                        width_14 + x_0c - 1, height_18 + y_10 - 1,
+                        bevelColors_2bc[5], bevelColors_2bc[4], bevelColors_2bc[1], bevelColors_2bc[0]);
                     break;
                 case 4:
-                    field_20->Bevel6_4619E0(field_0c, field_10,
-                        field_14 + field_0c - 1, field_18 + field_10 - 1,
-                        field_2bc[5], field_2bc[4], field_2bc[3], field_2bc[2],
-                        field_2bc[1], field_2bc[0]);
+                    render_area_20->Bevel6_4619E0(x_0c, y_10,
+                        width_14 + x_0c - 1, height_18 + y_10 - 1,
+                        bevelColors_2bc[5], bevelColors_2bc[4], bevelColors_2bc[3], bevelColors_2bc[2],
+                        bevelColors_2bc[1], bevelColors_2bc[0]);
                     break;
                 }
             }
             else
             {
-                switch (field_2b8)
+                switch (bevelStyle_2b8)
                 {
                 case 1:
-                    field_20->VLine_461400(field_0c + field_14 - 1, field_10 + 1,
-                        field_18 - 1, 0);
-                    field_20->HLine_461370(field_0c + 1, field_10 + field_18 - 1,
-                        field_14 - 1, 0);
-                    field_20->FrameRect_461130(field_0c, field_10,
-                        field_14 + field_0c - 2, field_18 + field_10 - 2, 0xff);
+                    render_area_20->VLine_461400(x_0c + width_14 - 1, y_10 + 1,
+                        height_18 - 1, 0);
+                    render_area_20->HLine_461370(x_0c + 1, y_10 + height_18 - 1,
+                        width_14 - 1, 0);
+                    render_area_20->FrameRect_461130(x_0c, y_10,
+                        width_14 + x_0c - 2, height_18 + y_10 - 2, 0xff);
                     break;
                 case 2:
-                    field_20->Bevel2_461590(field_0c, field_10,
-                        field_14 + field_0c - 1, field_18 + field_10 - 1,
-                        field_2bc[0], field_2bc[5]);
+                    render_area_20->Bevel2_461590(x_0c, y_10,
+                        width_14 + x_0c - 1, height_18 + y_10 - 1,
+                        bevelColors_2bc[0], bevelColors_2bc[5]);
                     break;
                 case 3:
-                    field_20->Bevel3_461640(field_0c, field_10,
-                        field_14 + field_0c - 1, field_18 + field_10 - 1,
-                        field_2bc[0], field_2bc[1], field_2bc[4], field_2bc[5]);
+                    render_area_20->Bevel3_461640(x_0c, y_10,
+                        width_14 + x_0c - 1, height_18 + y_10 - 1,
+                        bevelColors_2bc[0], bevelColors_2bc[1], bevelColors_2bc[4], bevelColors_2bc[5]);
                     break;
                 case 4:
-                    field_20->Bevel6_461760(field_0c, field_10,
-                        field_14 + field_0c - 1, field_18 + field_10 - 1,
-                        field_2bc[0], field_2bc[1], field_2bc[2], field_2bc[3],
-                        field_2bc[4], field_2bc[5]);
+                    render_area_20->Bevel6_461760(x_0c, y_10,
+                        width_14 + x_0c - 1, height_18 + y_10 - 1,
+                        bevelColors_2bc[0], bevelColors_2bc[1], bevelColors_2bc[2], bevelColors_2bc[3],
+                        bevelColors_2bc[4], bevelColors_2bc[5]);
                     break;
                 }
             }
-            field_20->Unlock_45FE10(0x6536d8);
+            render_area_20->Unlock_45FE10(0x6536d8);
         }
     }
     slot_11();
@@ -741,11 +741,11 @@ void C_pnl_btn::draw_4AFAC0()
 // disabled (+0x68 set) or when the hit test (slot +0xF8) misses; otherwise the
 // base-panel handler 0x4A16C0.
 MATCH_FUNC(0x4B0390)
-int C_pnl_btn::M_4B0390(int a1, int a2, int a3, int a4, int a5)
+int C_pnl_btn::MouseDown_4B0390(int a1, int a2, int a3, int a4, int a5)
 {
-    if (field_6c == 0)
+    if (active_6c == 0)
         return 0;
-    if (field_68 != 0)
+    if (mouse_captured_68 != 0)
         return 0;
     if (!HitTest_F8(a2, a3))
         return 0;
@@ -754,16 +754,16 @@ int C_pnl_btn::M_4B0390(int a1, int a2, int a3, int a4, int a5)
 
 // 0x4B03F0 — tell the parent (code 7) with the current state's notify ids.
 MATCH_FUNC(0x4B03F0)
-int C_pnl_btn::M_4B03F0(int a1, int a2, int a3, int a4)
+int C_pnl_btn::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
 {
-    if (field_40 != 0)
-        return field_40->slot_49(this, 7, field_f8[field_202], field_11c[field_202]);
+    if (parent_40 != 0)
+        return parent_40->Notify_C4(this, 7, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
     return 0;
 }
 
 struct S520A80 {
-    int M_520C40();
-    void M_520BA0();
+    int IsPlaying_520C40();
+    void Stop_520BA0();
     void M_520A80(int a1);
 };
 
@@ -772,44 +772,44 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // 0x4B0430 — press: unless +0x2C8, restart the +0x154 sound, capture (0x4A1C70),
 // mark pressed with the time, redraw, notify the parent with code 2.
 MATCH_FUNC(0x4B0430)
-int C_pnl_btn::M_4B0430(int a1, int a2, int a3, int a4)
+int C_pnl_btn::LeftDown_4B0430(int a1, int a2, int a3, int a4)
 {
-    if (field_2c8 != 0)
+    if (disabled_2c8 != 0)
         return 0;
-    if (field_154 != 0)
+    if (sound_154 != 0)
     {
-        if (((S520A80*)field_154)->M_520C40())
-            ((S520A80*)field_154)->M_520BA0();
-        ((S520A80*)field_154)->M_520A80(1);
+        if (((S520A80*)sound_154)->IsPlaying_520C40())
+            ((S520A80*)sound_154)->Stop_520BA0();
+        ((S520A80*)sound_154)->M_520A80(1);
     }
     CaptureMouse_4A1C70();
-    field_204 = 1;
-    field_210 = timeGetTime();
-    slot_08(1);
-    if (field_40 != 0)
-        field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+    isDown_204 = 1;
+    pressTime_210 = timeGetTime();
+    SetRedraw_20(1);
+    if (parent_40 != 0)
+        parent_40->Notify_C4(this, 2, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
     return 1;
 }
 
 // 0x4B04D0 — drag over a pressed button: track whether the point is inside
 // (slot +0xCC), redraw on change and notify the parent (2 in, 3 out).
 MATCH_FUNC(0x4B04D0)
-int C_pnl_btn::M_4B04D0(int x, int y, int a3, int a4)
+int C_pnl_btn::LeftMove_4B04D0(int x, int y, int a3, int a4)
 {
-    int in = slot_51(x, y) != 0;
-    if (field_204 != in)
+    int in = Contains_CC(x, y) != 0;
+    if (isDown_204 != in)
     {
-        field_204 = in;
+        isDown_204 = in;
         if (in)
-            field_210 = timeGetTime();
-        slot_08(1);
-        if (field_204 != 0)
+            pressTime_210 = timeGetTime();
+        SetRedraw_20(1);
+        if (isDown_204 != 0)
         {
-            if (field_40 != 0)
-                field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+            if (parent_40 != 0)
+                parent_40->Notify_C4(this, 2, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
         }
-        else if (field_40 != 0)
-            field_40->slot_49(this, 3, field_f8[field_202], field_11c[field_202]);
+        else if (parent_40 != 0)
+            parent_40->Notify_C4(this, 3, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
     }
     return 1;
 }
@@ -818,45 +818,45 @@ int C_pnl_btn::M_4B04D0(int x, int y, int a3, int a4)
 // state 2), redraw, poke the window and fire 0x4B0C30; a sticky button in
 // sub-state 1 re-presses.
 MATCH_FUNC(0x4B0590)
-int C_pnl_btn::M_4B0590(int a1, int a2, int a3, int a4)
+int C_pnl_btn::LeftUp_4B0590(int a1, int a2, int a3, int a4)
 {
     Hook_4A1CD0();
-    if (field_204 != 0)
+    if (isDown_204 != 0)
     {
-        if (field_148 != 2)
-            field_204 = 0;
-        slot_08(1);
-        int* sub = (int*)field_20;
+        if (buttonType_148 != 2)
+            isDown_204 = 0;
+        SetRedraw_20(1);
+        int* sub = (int*)render_area_20;
         g_61C2F4(sub[1], 0xF, 0, 0);
-        Hook_4B0C30(a4);
+        Fire_4B0C30(a4);
         return 1;
     }
-    if (field_148 == 2 && field_202 == 1)
+    if (buttonType_148 == 2 && curState_202 == 1)
     {
-        field_204 = 1;
-        slot_08(1);
+        isDown_204 = 1;
+        SetRedraw_20(1);
     }
     return 1;
 }
 
 // 0x4B0620 — right-press: like 0x4B0430 but gated on +0x2D0, notify code 5.
 MATCH_FUNC(0x4B0620)
-int C_pnl_btn::M_4B0620(int a1, int a2, int a3, int a4)
+int C_pnl_btn::RightDown_4B0620(int a1, int a2, int a3, int a4)
 {
-    if (field_2c8 == 0 && field_2d0 != 0)
+    if (disabled_2c8 == 0 && rightEnable_2d0 != 0)
     {
-        if (field_154 != 0)
+        if (sound_154 != 0)
         {
-            if (((S520A80*)field_154)->M_520C40())
-                ((S520A80*)field_154)->M_520BA0();
-            ((S520A80*)field_154)->M_520A80(1);
+            if (((S520A80*)sound_154)->IsPlaying_520C40())
+                ((S520A80*)sound_154)->Stop_520BA0();
+            ((S520A80*)sound_154)->M_520A80(1);
         }
         CaptureMouse_4A1C70();
-        field_204 = 1;
-        field_210 = timeGetTime();
-        slot_08(1);
-        if (field_40 != 0)
-            field_40->slot_49(this, 5, field_f8[field_202], field_11c[field_202]);
+        isDown_204 = 1;
+        pressTime_210 = timeGetTime();
+        SetRedraw_20(1);
+        if (parent_40 != 0)
+            parent_40->Notify_C4(this, 5, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
         return 1;
     }
     return 0;
@@ -864,45 +864,45 @@ int C_pnl_btn::M_4B0620(int a1, int a2, int a3, int a4)
 
 // 0x4B06D0 — right-drag: 0x4B04D0 with notify codes 5 (in) / 6 (out).
 MATCH_FUNC(0x4B06D0)
-int C_pnl_btn::M_4B06D0(int x, int y, int a3, int a4)
+int C_pnl_btn::RightMove_4B06D0(int x, int y, int a3, int a4)
 {
-    int in = slot_51(x, y) != 0;
-    if (field_204 != in)
+    int in = Contains_CC(x, y) != 0;
+    if (isDown_204 != in)
     {
-        field_204 = in;
+        isDown_204 = in;
         if (in)
-            field_210 = timeGetTime();
-        slot_08(1);
-        if (field_204 != 0)
+            pressTime_210 = timeGetTime();
+        SetRedraw_20(1);
+        if (isDown_204 != 0)
         {
-            if (field_40 != 0)
-                field_40->slot_49(this, 5, field_f8[field_202], field_11c[field_202]);
+            if (parent_40 != 0)
+                parent_40->Notify_C4(this, 5, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
         }
-        else if (field_40 != 0)
-            field_40->slot_49(this, 6, field_f8[field_202], field_11c[field_202]);
+        else if (parent_40 != 0)
+            parent_40->Notify_C4(this, 6, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
     }
     return 1;
 }
 
 // 0x4B0790 — right-release: 0x4B0590 firing 0x4B0D30.
 MATCH_FUNC(0x4B0790)
-int C_pnl_btn::M_4B0790(int a1, int a2, int a3, int a4)
+int C_pnl_btn::RightUp_4B0790(int a1, int a2, int a3, int a4)
 {
     Hook_4A1CD0();
-    if (field_204 != 0)
+    if (isDown_204 != 0)
     {
-        if (field_148 != 2)
-            field_204 = 0;
-        slot_08(1);
-        int* sub = (int*)field_20;
+        if (buttonType_148 != 2)
+            isDown_204 = 0;
+        SetRedraw_20(1);
+        int* sub = (int*)render_area_20;
         g_61C2F4(sub[1], 0xF, 0, 0);
-        Hook_4B0D30(a4);
+        RightFire_4B0D30(a4);
         return 1;
     }
-    if (field_148 == 2 && field_202 == 1)
+    if (buttonType_148 == 2 && curState_202 == 1)
     {
-        field_204 = 1;
-        slot_08(1);
+        isDown_204 = 1;
+        SetRedraw_20(1);
     }
     return 1;
 }
@@ -910,26 +910,26 @@ int C_pnl_btn::M_4B0790(int a1, int a2, int a3, int a4)
 // 0x4B0820 — hotkey: a key matching +0x2A8 with the +0x2B4/+0x2B0/+0x2AC
 // modifiers presses the button (focus to it, sound, notify 2); else 0x4A1500.
 MATCH_FUNC(0x4B0820)
-int C_pnl_btn::M_4B0820(int a1, int a2, int a3, int a4, int a5)
+int C_pnl_btn::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
 {
-    if (field_6c != 0 && field_2c8 == 0 && a3 == field_2b4 && a4 == field_2b0
-        && field_2a8 != 0 && a1 == field_2a8 && field_2c4 == 0
-        && (a5 == field_2ac || (a5 != 0 && (field_140 != 0 || field_144 != 0))))
+    if (active_6c != 0 && disabled_2c8 == 0 && a3 == hotkeyAlt_2b4 && a4 == hotkeyCtrl_2b0
+        && hotkey_2a8 != 0 && a1 == hotkey_2a8 && pressKey_2c4 == 0
+        && (a5 == hotkeyShift_2ac || (a5 != 0 && (overrideId1_140 != 0 || overrideId2_144 != 0))))
     {
-        if (field_74 != 0 && field_40 != 0 && field_78 == 0)
-            field_40->SetCurrChild_4A1DD0(this);
-        if (field_154 != 0)
+        if (tab_stop_74 != 0 && parent_40 != 0 && have_focus_78 == 0)
+            parent_40->SetCurrChild_4A1DD0(this);
+        if (sound_154 != 0)
         {
-            if (((S520A80*)field_154)->M_520C40())
-                ((S520A80*)field_154)->M_520BA0();
-            ((S520A80*)field_154)->M_520A80(1);
+            if (((S520A80*)sound_154)->IsPlaying_520C40())
+                ((S520A80*)sound_154)->Stop_520BA0();
+            ((S520A80*)sound_154)->M_520A80(1);
         }
-        field_2c4 = a1;
-        field_204 = 1;
-        field_210 = timeGetTime();
-        slot_08(1);
-        if (field_40 != 0)
-            field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+        pressKey_2c4 = a1;
+        isDown_204 = 1;
+        pressTime_210 = timeGetTime();
+        SetRedraw_20(1);
+        if (parent_40 != 0)
+            parent_40->Notify_C4(this, 2, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
         return 1;
     }
     return Key_4A1500(a1, a2, a3, a4, a5);
@@ -941,58 +941,58 @@ MATCH_FUNC(0x4B0970)
 int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
 {
     C_vt621F6C* next;
-    if (field_2c4 != 0)
+    if (pressKey_2c4 != 0)
         return 0;
     switch (key)
     {
     case 0x28:
-        if (alt == 0 && ctrl == 0 && field_74 != 0 && field_40 != 0)
+        if (alt == 0 && ctrl == 0 && tab_stop_74 != 0 && parent_40 != 0)
         {
-            next = (C_vt621F6C*)field_64;
+            next = (C_vt621F6C*)tab_next_64;
             if (next != 0)
-                field_40->SetCurrChild_4A1DD0(next);
+                parent_40->SetCurrChild_4A1DD0(next);
         }
         return 1;
     case 0x26:
-        if (alt == 0 && ctrl == 0 && field_74 != 0 && field_40 != 0)
+        if (alt == 0 && ctrl == 0 && tab_stop_74 != 0 && parent_40 != 0)
         {
-            next = (C_vt621F6C*)field_60;
+            next = (C_vt621F6C*)tab_prev_60;
             if (next != 0)
-                field_40->SetCurrChild_4A1DD0(next);
+                parent_40->SetCurrChild_4A1DD0(next);
         }
         return 1;
     case 0xD:
     case 0x20:
-        if (field_2c8 != 0)
+        if (disabled_2c8 != 0)
             return 0;
         if (alt != 0 || ctrl != 0)
             return 0;
-        if (field_154 != 0)
+        if (sound_154 != 0)
         {
-            if (((S520A80*)field_154)->M_520C40())
-                ((S520A80*)field_154)->M_520BA0();
-            ((S520A80*)field_154)->M_520A80(1);
+            if (((S520A80*)sound_154)->IsPlaying_520C40())
+                ((S520A80*)sound_154)->Stop_520BA0();
+            ((S520A80*)sound_154)->M_520A80(1);
         }
-        field_2c4 = key;
-        field_204 = 1;
-        field_210 = timeGetTime();
-        slot_08(1);
-        if (field_40 != 0)
-            field_40->slot_49(this, 2, field_f8[field_202], field_11c[field_202]);
+        pressKey_2c4 = key;
+        isDown_204 = 1;
+        pressTime_210 = timeGetTime();
+        SetRedraw_20(1);
+        if (parent_40 != 0)
+            parent_40->Notify_C4(this, 2, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
         return 1;
     }
     return 0;
 }
 
 MATCH_FUNC(0x4B0EE0)
-void C_pnl_btn::M_4B0EE0()
+void C_pnl_btn::ReleaseSound_4B0EE0()
 {
-    if (field_154 != 0)
-        field_154 = 0;
+    if (sound_154 != 0)
+        sound_154 = 0;
 }
 
 MATCH_FUNC(0x5C6880)
-int C_pnl_btn::M_5C6880(int a, int b, int c, int d)
+int C_pnl_btn::RightDblClick_5C6880(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return 0;
@@ -1005,25 +1005,25 @@ int C_pnl_btn::M_5C6880(int a, int b, int c, int d)
 // comparison and forward that to 0x4B0C30, returning 1. Otherwise forward all
 // four arguments to 0x4A0CD0 and return its result.
 MATCH_FUNC(0x4B0AE0)
-int C_pnl_btn::M_4B0AE0(int a1, int a2, int a3, int a4)
+int C_pnl_btn::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
 {
     if (a2 == 0x101 || a2 == 0x105)
     {
-        int cur = field_2c4;
+        int cur = pressKey_2c4;
         if (cur != 0 && a3 == cur)
         {
-            int other = field_2a8;
+            int other = hotkey_2a8;
             if (cur == other || other == 0 || cur == 0xD || cur == 0x20)
             {
-                int state = field_148;
-                field_2c4 = 0;
+                int state = buttonType_148;
+                pressKey_2c4 = 0;
                 if (state != 2)
-                    field_204 = 0;
-                slot_08(1);
-                int* sub = (int*)field_20;
+                    isDown_204 = 0;
+                SetRedraw_20(1);
+                int* sub = (int*)render_area_20;
                 g_61C2F4(sub[1], 0xF, 0, 0);
                 int less = g_61C2C0(0x10) < 0;
-                Hook_4B0C30(less);
+                Fire_4B0C30(less);
                 return 1;
             }
         }
@@ -1035,46 +1035,46 @@ int C_pnl_btn::M_4B0AE0(int a1, int a2, int a3, int a4)
 // notify ids (override pair, state-0 pair for toggles, else per-state), tell
 // the parent (code 3, plus code 1 when +0x150 is 1) or post WM_COMMAND.
 MATCH_FUNC(0x4B0C30)
-void C_pnl_btn::Hook_4B0C30(int a1)
+void C_pnl_btn::Fire_4B0C30(int a1)
 {
     int id1;
     int id2;
-    if (field_148 == 3)
+    if (buttonType_148 == 3)
     {
-        short s = field_202;
-        if (s == field_200 - 1)
+        short s = curState_202;
+        if (s == stateCount_200 - 1)
             SetState_F4(0);
         else
             SetState_F4(s + 1);
     }
-    else if (field_148 == 2)
-        M_4AF870();
-    if (a1 != 0 && (field_140 != 0 || field_144 != 0))
+    else if (buttonType_148 == 2)
+        SelectRadio_4AF870();
+    if (a1 != 0 && (overrideId1_140 != 0 || overrideId2_144 != 0))
     {
-        id1 = field_140;
-        id2 = field_144;
+        id1 = overrideId1_140;
+        id2 = overrideId2_144;
     }
-    else if (field_148 == 2)
+    else if (buttonType_148 == 2)
     {
-        id1 = field_f8[0];
-        id2 = field_11c[0];
+        id1 = notifyId1_f8[0];
+        id2 = notifyId2_11c[0];
     }
     else
     {
-        id1 = field_f8[field_202];
-        id2 = field_11c[field_202];
+        id1 = notifyId1_f8[curState_202];
+        id2 = notifyId2_11c[curState_202];
     }
-    if (field_40 != 0)
-        field_40->slot_49(this, 3, id1, id2);
+    if (parent_40 != 0)
+        parent_40->Notify_C4(this, 3, id1, id2);
     if (field_150 == 1)
     {
-        if (field_40 != 0)
-            field_40->slot_49(this, 1, id1, id2);
+        if (parent_40 != 0)
+            parent_40->Notify_C4(this, 1, id1, id2);
         return;
     }
     if (id1 != 0 || id2 != 0)
     {
-        int* sub = (int*)field_20;
+        int* sub = (int*)render_area_20;
         g_61C2F4(sub[1], 0x111, id1, id2);
     }
 }
@@ -1083,75 +1083,75 @@ void C_pnl_btn::Hook_4B0C30(int a1)
 // two-state one, notify the parent (6, plus 4 when +0x150 is 1) or post
 // WM_COMMAND when the current state has ids.
 MATCH_FUNC(0x4B0D30)
-void C_pnl_btn::Hook_4B0D30(int a1)
+void C_pnl_btn::RightFire_4B0D30(int a1)
 {
     int id1;
     int id2;
-    if (field_148 == 3)
+    if (buttonType_148 == 3)
     {
-        short s = field_202;
+        short s = curState_202;
         if (s <= 0)
-            SetState_F4(field_200 - 1);
+            SetState_F4(stateCount_200 - 1);
         else
             SetState_F4(s - 1);
     }
-    else if (field_148 == 2)
-        M_4AF870();
-    if (a1 != 0 && ((id1 = field_140) != 0 || field_144 != 0))
-        id2 = field_144;
+    else if (buttonType_148 == 2)
+        SelectRadio_4AF870();
+    if (a1 != 0 && ((id1 = overrideId1_140) != 0 || overrideId2_144 != 0))
+        id2 = overrideId2_144;
     else
     {
-        id1 = field_f8[field_202];
-        id2 = field_11c[field_202];
+        id1 = notifyId1_f8[curState_202];
+        id2 = notifyId2_11c[curState_202];
     }
-    if (field_40 != 0)
-        field_40->slot_49(this, 6, id1, id2);
+    if (parent_40 != 0)
+        parent_40->Notify_C4(this, 6, id1, id2);
     if (field_150 == 1)
     {
-        if (field_40 != 0)
-            field_40->slot_49(this, 4, id1, id2);
+        if (parent_40 != 0)
+            parent_40->Notify_C4(this, 4, id1, id2);
         return;
     }
-    if (field_f8[field_202] != 0 || field_11c[field_202] != 0)
+    if (notifyId1_f8[curState_202] != 0 || notifyId2_11c[curState_202] != 0)
     {
-        int* sub = (int*)field_20;
+        int* sub = (int*)render_area_20;
         g_61C2F4(sub[1], 0x111, id1, id2);
     }
 }
 
 // 0x4B0E30 — cancel: drop capture, clear +0x2C4, unpress and redraw.
 MATCH_FUNC(0x4B0E30)
-void C_pnl_btn::M_4B0E30()
+void C_pnl_btn::Cancel_4B0E30()
 {
     Hook_4A1CD0();
-    field_2c4 = 0;
-    if (field_204 != 0)
+    pressKey_2c4 = 0;
+    if (isDown_204 != 0)
     {
-        if (field_148 != 2)
-            field_204 = 0;
-        slot_08(1);
+        if (buttonType_148 != 2)
+            isDown_204 = 0;
+        SetRedraw_20(1);
     }
 }
 
 // 0x4B0E70 — force-cancel: like 0x4B0E30 but always unpresses (no +0x148
 // latched-state check) before the redraw.
 MATCH_FUNC(0x4B0E70)
-void C_pnl_btn::M_4B0E70()
+void C_pnl_btn::ForceCancel_4B0E70()
 {
     Hook_4A1CD0();
-    field_2c4 = 0;
-    if (field_204 != 0)
+    pressKey_2c4 = 0;
+    if (isDown_204 != 0)
     {
-        field_204 = 0;
-        slot_08(1);
+        isDown_204 = 0;
+        SetRedraw_20(1);
     }
 }
 
 // 0x4B0F00 — resolve the +0x2CC sound id into the +0x154 sound object.
 MATCH_FUNC(0x4B0F00)
-int C_pnl_btn::M_4B0F00()
+int C_pnl_btn::LoadSound_4B0F00()
 {
-    if (field_2cc != -1)
-        field_154 = g_6645c4->Hook_41F6E0(field_2cc);
+    if (soundId_2cc != -1)
+        sound_154 = g_6645c4->Sound_41F6E0(soundId_2cc);
     return 1;
 }

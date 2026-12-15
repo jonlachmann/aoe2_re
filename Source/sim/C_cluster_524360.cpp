@@ -125,7 +125,7 @@ T524Node* C_cluster_524360::Add_524420(C_cluster_525610* sprite, float x, float 
         float len = sprite->count_5e * SpritePeriod(sprite);
         if (++field_108 > 100)
             field_108 = 0;
-        int r = (int)g_6645c4->field_41c->random_seed_90 + field_108;
+        int r = (int)g_6645c4->world_41C->random_seed_90 + field_108;
         if (r > 0x7fff)
             r = 0x7fff;
         len = len * r * 3.0518509e-05f;
@@ -518,7 +518,7 @@ void C_cluster_524360::Play_524F30(T524Node* n)
         float vy = v->y_9c;
         float dy = n->y_20 - vy;
         int pan = (int)((dy + dx) * v->scale_a0);
-        int d = (int)(n->field_04 * g_626f8c / ((Cfg524F30*)g_6645c4->field_68)->tile_div_2c + (dy - dx) * v->scale_a0);
+        int d = (int)(n->field_04 * g_626f8c / ((Cfg524F30*)g_6645c4->drawSystem_68)->tile_div_2c + (dy - dx) * v->scale_a0);
         int c;
         if (d > 0)
             c = 1000 - d;

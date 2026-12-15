@@ -27,6 +27,7 @@ struct Ai629AB0 {
     Player629AB0* player_f0;      // +0xF0
 };
 
+// engine: TribeResourceAIModule
 class C_vt629AB0 : public C_vt61D608 {
 public:
     Ai629AB0* ai_f0;              // +0xF0 owning AI player

@@ -34,14 +34,14 @@ C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 // VC6 emits `call rand; mov ecx,eax` then derives (f3c - start) into eax; the
 // inlined `/32767` one-operand imul and sign fixup then land byte-exact.
 MATCH_FUNC(0x4C0330)
-char C_vt6236D0::M_4C0330()
+char C_vt6236D0::Generate_4C0330()
 {
-    M_4C0380();
-    int start = f38;
-    int d = (sub_5FCA45() * (f3c - start)) / 32767;
+    BuildGrid_4C0380();
+    int start = min_cliffs_38;
+    int d = (sub_5FCA45() * (max_cliffs_3c - start)) / 32767;
     int count = start + d;
     for (int i = count; i > 0; i--)
-        M_4C0630();
+        PlaceCliff_4C0630();
     return 1;
 }
 
@@ -63,12 +63,12 @@ char C_vt6236D0::M_4C0330()
 // (prio 112) takes edx first; a tile pointer local, bool/int ok and SIB-order
 // index spellings change nothing (or worse).
 WIP_FUNC(0x4C0380)
-void C_vt6236D0::M_4C0380()
+void C_vt6236D0::BuildGrid_4C0380()
 {
     int w3 = width / 3;
     int h3 = height / 3;
     ClearLinks_4BF840();
-    Set_4BF6B0((int*)&head_4fc);
+    InitNode_4BF6B0((int*)&head_4fc);
     memset(pool_28, 1, width * height);
     for (int y = 0; y < h3; y++)
     {
@@ -108,13 +108,13 @@ void C_vt6236D0::M_4C0380()
             else
             {
                 if (special)
-                    M_4C09F0(x, y, f4c);
+                    ClearArea_4C09F0(x, y, terrain_dist_4c);
                 ((char**)pool_2c)[y][x] = 0;
             }
         }
     }
-    for (int i = 0; i < count_4f8; i++)
-        M_4C09F0(src_54[i].a / 3, src_54[i].b / 3, src_54[i].c / 3 + 2);
+    for (int i = 0; i < avoid_count_4f8; i++)
+        ClearArea_4C09F0(avoid_54[i].a / 3, avoid_54[i].b / 3, avoid_54[i].c / 3 + 2);
     for (int y2 = 0; y2 < h3; y2++)
     {
         for (int x2 = 0; x2 < w3; x2++)
@@ -133,7 +133,7 @@ void C_vt6236D0::M_4C0380()
             Unlink_4BF810(&rows[y2][x2]);
         }
     }
-    M_4BF890(&head_4fc);
+    TestShuffle_4BF890(&head_4fc);
 }
 #pragma function(memset)
 
@@ -157,19 +157,19 @@ public:
     virtual void Line_20(int x0, int y0, int x1, int y1, int a5, int a6);
 };
 MATCH_FUNC(0x4C0630)
-void C_vt6236D0::M_4C0630()
+void C_vt6236D0::PlaceCliff_4C0630()
 {
-    int lo = f40;
+    int lo = min_length_40;
     int x = 0;
     int y = 0;
     int px = -1;
     int py = -1;
-    int len = sub_5FCA45() * (f44 - lo) / 32767 + lo;
+    int len = sub_5FCA45() * (max_length_44 - lo) / 32767 + lo;
     char first = 1;
     if (head_4fc.next == 0 || len < 3)
         return;
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
+    InitNode_4BF6B0((int*)&node);
     int c;
     GridNode4BF6B0* head = &head_4fc;
     while (1)
@@ -188,27 +188,27 @@ void C_vt6236D0::M_4C0630()
     {
         char stuck = 0;
         int r = sub_5FCA45() * 100 / 32767;
-        if (r < f48 >> 1)
+        if (r < curliness_48 >> 1)
         {
             if (dir <= 0)
                 dir = 3;
             else
                 dir--;
         }
-        else if (r < f48)
+        else if (r < curliness_48)
         {
             if (dir >= 3)
                 dir = 0;
             else
                 dir++;
         }
-        if (!M_4C0910(dir, &x, &y, terr))
-            if (!M_4C0910(dir + 1, &x, &y, terr))
-                if (!M_4C0910(dir - 1, &x, &y, terr))
+        if (!Step_4C0910(dir, &x, &y, terr))
+            if (!Step_4C0910(dir + 1, &x, &y, terr))
+                if (!Step_4C0910(dir - 1, &x, &y, terr))
                 {
                     if (first)
                     {
-                        if (!M_4C0910(dir - 2, &x, &y, terr))
+                        if (!Step_4C0910(dir - 2, &x, &y, terr))
                             stuck = 1;
                     }
                     else
@@ -232,7 +232,7 @@ void C_vt6236D0::M_4C0630()
         ((T4C0630Map*)map)->Line_20(px * 3 + 1, py * 3 + 1, x * 3 + 1, y * 3 + 1, 0, 0);
         px = x;
         py = y;
-        M_4C09F0(x, y, f50);
+        ClearArea_4C09F0(x, y, spacing_50);
     }
 }
 
@@ -241,7 +241,7 @@ void C_vt6236D0::M_4C0630()
 // Original bug kept: the y1 clamp tests x1 against height/3-1
 // (`cmp ebp,[esp+0x14]` with x1 in ebp), so y1 is only clamped when x1 is.
 MATCH_FUNC(0x4C09F0)
-void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
+void C_vt6236D0::ClearArea_4C09F0(int a1, int a2, int a3)
 {
     int w3 = width / 3 - 1;
     int h3 = height / 3 - 1;
@@ -276,7 +276,7 @@ void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
 // The wrap is two `while` loops: VC6 turns them into the closed-form
 // (d-1)/3 / (2-d)/3 steps with the original's `q*4 - q; neg; add`.
 MATCH_FUNC(0x4C0910)
-char C_vt6236D0::M_4C0910(int dir, int* px, int* py, int terr)
+char C_vt6236D0::Step_4C0910(int dir, int* px, int* py, int terr)
 {
     int x = *px;
     int y = *py;
@@ -353,19 +353,19 @@ C_vt6236D0* C_vt6236D0::D_4C25F0(int flags)
 // place each of the +0x38 records (0x4C2B50, by value) and settle the whole
 // map's heights (0x47E0D0 with step 8). Returns 1.
 MATCH_FUNC(0x4C2610)
-char C_vt623804::Gen_4C2610()
+char C_vt623804::Generate_4C2610()
 {
     ClearLinks_4BF840();
-    if (count_980 > 0)
+    if (hill_count_980 > 0)
     {
         for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++)
                 tiles[y][x].elevation = 0;
     }
-    M_4C2900();
-    for (int i = 0; i < count_980; i++)
+    GradeGrid_4C2900();
+    for (int i = 0; i < hill_count_980; i++)
     {
-        Place_4C2B50(rec_38[i]);
+        PlaceHill_4C2B50(hills_38[i]);
         ((S4C2610Map*)map)->Settle_47E0D0(0, 0, width - 1, height - 1, 8);
     }
     return 1;
@@ -377,7 +377,7 @@ char C_vt623804::Gen_4C2610()
 // a sum above 0x64 becomes 0x65, otherwise the low byte is stored.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C2900)
-void C_vt623804::M_4C2900()
+void C_vt623804::GradeGrid_4C2900()
 {
     memset(pool_28, 0, width * height);
     for (int y = 0; y < height; y++)
@@ -385,18 +385,18 @@ void C_vt623804::M_4C2900()
         for (int x = 0; x < width; x++)
         {
             int sum = 0;
-            for (int i = 0; i < count_fb4; i++)
+            for (int i = 0; i < avoid_count_fb4; i++)
             {
-                int dx = x - rec_984[i].x;
-                int dy = y - rec_984[i].y;
+                int dx = x - avoid_984[i].x;
+                int dy = y - avoid_984[i].y;
                 if (dx < 0)
                     dx = -dx;
                 if (dy < 0)
                     dy = -dy;
                 int d = (int)sqrt((double)(dx * dx + dy * dy));
-                int rem = rec_984[i].radius - d;
+                int rem = avoid_984[i].radius - d;
                 if (rem > 0)
-                    sum += rec_984[i].weight * rem;
+                    sum += avoid_984[i].weight * rem;
             }
             if (sum > 0x64)
                 ((unsigned char*)pool_2c[y])[x] = 0x65;
@@ -419,7 +419,7 @@ void C_vt623804::M_4C2900()
 // W5-06: declaration order of c/wm1/hm1 is ignored; a block-scoped `int c` in
 // both loops gives hm1 the orig slot (40 lines) but moves c/wm1 elsewhere.
 WIP_FUNC(0x4C2B50)
-char C_vt623804::Place_4C2B50(S4C2610Rec r)
+char C_vt623804::PlaceHill_4C2B50(S4C2610Rec r)
 {
     GridNode4BF6B0 nodes[1000];
     GridNode4BF6B0 head;
@@ -430,9 +430,9 @@ char C_vt623804::Place_4C2B50(S4C2610Rec r)
     if (r.v[2] > 999)
         r.v[2] = 999;
     for (int k = 0; k < r.v[2]; k++)
-        Set_4BF6B0((int*)&nodes[k]);
-    Set_4BF6B0((int*)&head);
-    M_4C2A20(&head, (unsigned char)r.v[5], (unsigned char)r.v[4]);
+        InitNode_4BF6B0((int*)&nodes[k]);
+    InitNode_4BF6B0((int*)&head);
+    CollectCells_4C2A20(&head, (unsigned char)r.v[5], (unsigned char)r.v[4]);
     int radius = (int)sqrt((float)r.v[0] / r.v[2]) / 2;
     if (radius < 2)
         radius = 2;
@@ -441,9 +441,9 @@ char C_vt623804::Place_4C2B50(S4C2610Rec r)
         if (!Pop_4BF790(&head, &x, &y, &c))
             break;
         if (((unsigned char**)pool_2c)[y][x] == 0
-            && M_4C26C0(x, y, (unsigned char)r.v[5], (unsigned char)r.v[4], r.v[3]))
+            && CheckBox_4C26C0(x, y, (unsigned char)r.v[5], (unsigned char)r.v[4], r.v[3]))
         {
-            M_4C2AD0(x, y, radius);
+            UnlinkSquare_4C2AD0(x, y, radius);
             tiles[y][x].elevation = (unsigned char)r.v[1];
             if (x > 0)
                 Push_4BF700(&nodes[i], x - 1, y, 0, 0);
@@ -478,7 +478,7 @@ char C_vt623804::Place_4C2B50(S4C2610Rec r)
                     r.v[3], (unsigned char)r.v[5], (unsigned char)r.v[4]);
                 if (t->elevation == r.v[4] && t2 > 0)
                 {
-                    float f = M_4C2A00(t2, x, y);
+                    float f = Score_4C2A00(t2, x, y);
                     t->elevation = (unsigned char)r.v[1];
                     int rr;
                     if (x > 0 && t[-1].elevation == r.v[4])
@@ -509,6 +509,6 @@ char C_vt623804::Place_4C2B50(S4C2610Rec r)
         }
     } while (!done);
     for (int m = 0; m < r.v[2]; m++)
-        M_4BF6E0(&nodes[m]);
+        Detach_4BF6E0(&nodes[m]);
     return 1;
 }

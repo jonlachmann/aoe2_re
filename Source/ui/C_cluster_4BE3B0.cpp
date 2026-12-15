@@ -67,7 +67,7 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
     {
         node->field_4 = -1;
         node->field_0 = (int)view;
-        node->field_8 = (T4BE3B0Record*)view;
+        node->header_8 = (T4BE3B0Record*)view;
     }
     else
     {
@@ -76,9 +76,9 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
         sub_5FDFB5(fd, 0, 1);
         if (sub_5FDADE(fd, &hdr, 0x40) != 0x40)
             return;
-        node->field_8 = (T4BE3B0Record*)sub_5F8F80(hdr.first_3c);
+        node->header_8 = (T4BE3B0Record*)sub_5F8F80(hdr.first_3c);
         sub_5FDFB5(fd, 0, 0);
-        if (sub_5FDADE(fd, node->field_8, hdr.first_3c) != hdr.first_3c)
+        if (sub_5FDADE(fd, node->header_8, hdr.first_3c) != hdr.first_3c)
             return;
     }
     if (g_73facc == 0)
@@ -90,8 +90,8 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
             p = p->next_c;
         p->next_c = node;
     }
-    if (strcmp(node->field_8->ftype_2c, ftype) == 0)
-        sub_5FF7F0(node->field_8->version_28, "1.00", 4);
+    if (strcmp(node->header_8->ftype_2c, ftype) == 0)
+        sub_5FF7F0(node->header_8->version_28, "1.00", 4);
 }
 
 
@@ -110,7 +110,7 @@ void __cdecl sub_4BE300(char* name)
         if (strcmp(name, n->name_10) == 0)
         {
             if (n->field_0 == 0)
-                sub_5F90B0(n->field_8);
+                sub_5F90B0(n->header_8);
             if (prev)
                 prev->next_c = n->next_c;
             else
@@ -140,21 +140,21 @@ int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6)
     *a6 = 0;
     for (; node != 0; node = node->next_c)
     {
-        T4BE3B0Record* rec = node->field_8;
-        for (int i = 0; i < rec->field_38; i++)
+        T4BE3B0Record* rec = node->header_8;
+        for (int i = 0; i < rec->tableCount_38; i++)
         {
-            if (rec->field_40[i].field_0 == a1)
+            if (rec->tables_40[i].type_0 == a1)
             {
                 T4BE3B0Sub* sub =
-                    (T4BE3B0Sub*)((char*)rec + rec->field_40[i].field_4);
-                for (int k = 0; k < rec->field_40[i].field_8; k++)
+                    (T4BE3B0Sub*)((char*)rec + rec->tables_40[i].offset_4);
+                for (int k = 0; k < rec->tables_40[i].count_8; k++)
                 {
-                    if (sub[k].field_0 == a2)
+                    if (sub[k].id_0 == a2)
                     {
                         *a3 = node->field_4;
-                        *a4 = sub[k].field_4;
+                        *a4 = sub[k].offset_4;
                         *a5 = node->field_0;
-                        *a6 = sub[k].field_8;
+                        *a6 = sub[k].size_8;
                         return 1;
                     }
                 }

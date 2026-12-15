@@ -58,7 +58,7 @@ void C_diam_map::SetRedraw_5C3210(int v)
 {
     SetRedraw_4441E0(v);
     if (v && visible_70 && active_6c) {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 5)
             parent_40->M_4DA590(v);
     }
@@ -163,9 +163,9 @@ void C_diam_map::JumpPing_5C3660()
         i = (unsigned char)f_1ac;
     }
     if (ping_on_1b0[i]) {
-        ((C_vt622368*)g_6645c4->M_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
+        ((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
         i = b_18e;
-        ((C_vt622368*)g_6645c4->M_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
+        ((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
     }
     b_18e--;
     if (b_18e > 0x7f) {
@@ -339,7 +339,7 @@ void C_diam_map::DrawObjects_5C3730()
         count = list->count_08;
         for (i = 0; i < count; i++) {
             DmObj* obj = items[i];
-            if (!obj || (obj->flags_36 & 1))
+            if (!obj || (obj->selected_36 & 1))
                 continue;
             short id = obj->master_08->id_10;
             if (id == 0x112 && player != player_fc)
@@ -372,22 +372,22 @@ void C_diam_map::DrawObjects_5C3730()
                 }
             } else if (mode_170 == 1) {
                 if (id == 0xfa || id == 0x215)
-                    M_5C47E0(obj, colorB, colB, colC);
+                    DrawGatherer_5C47E0(obj, colorB, colB, colC);
                 if (world_f8->players_4c[pidx]->team_9c == player_fc->team_9c) {
                     if (obj->master_08->id_10 == 0x7d)
-                        M_5C47E0(obj, colorB, colB, colC);
+                        DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     DmMaster* m = obj->master_08;
                     if (m->type_16 == 0x14)
-                        M_5C47E0(obj, colorB, colB, colC);
+                        DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     else if (m->kind_04 == 0x50 && (m->flags_200 & 1) && obj->sub_24
                              && obj->sub_24->count_04 > 0
                              && obj->sub_24->M_49AEB0(-1, -1, 2, -1, -1, -1, -1, 4, 0) > 0)
-                        M_5C47E0(obj, colorB, colB, colC);
+                        DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     if (obj->master_08->class_97 == 4)
-                        M_5C47E0(obj, colorB, colB, colC);
+                        DrawGatherer_5C47E0(obj, colorB, colB, colC);
                 } else if (r1c) {
                     if (obj->master_08->id_10 == 0x7d)
-                        M_5C47E0(obj, colorB, colB, colC);
+                        DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     if (obj->master_08->class_97 == 4) {
                         if (obj->V150() == 0xc)
                             DrawObj_5C4880(obj, colorB + 3, colorA + 3, 0);
@@ -415,7 +415,7 @@ void C_diam_map::DrawObjects_5C3730()
                 n++;
                 unsigned char c = obj->master_08->class_97;
                 if ((c == 10 || c == 2) && obj->target_1fc)
-                    M_5C41F0((int)obj->tx_200, (int)obj->ty_204, 0xff, 2);
+                    DrawX_5C41F0((int)obj->tx_200, (int)obj->ty_204, 0xff, 2);
             }
         }
     }
@@ -442,7 +442,7 @@ void C_diam_map::DrawObjects_5C3730()
                 c = g_65DD05;
             else
                 c = g_65DD06;
-            M_5C41F0((int)obj->x_38, (int)obj->y_3c, c, 4);
+            DrawX_5C41F0((int)obj->x_38, (int)obj->y_3c, c, 4);
         }
     }
 
@@ -457,10 +457,10 @@ MATCH_FUNC(0x5C40B0)
 void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj)
 {
 #ifndef MATCHED_NATIVE
-    if (obj->hidden_48 == 0 && obj->master_08->kind_04 == 0x50 && obj->f218 == 0.0f) {
-        if (!obj->owner_0c->V1C(((DmPlayer*)g_6645c4->M_41F840())->team_9c))
+    if (obj->object_state_48 == 0 && obj->master_08->kind_04 == 0x50 && obj->f218 == 0.0f) {
+        if (!obj->owner_0c->V1C(((DmPlayer*)g_6645c4->CurrentPlayer_41F840())->team_9c))
             return;
-        if (!((DmPlayer*)g_6645c4->M_41F840())->V1C(obj->owner_0c->team_9c))
+        if (!((DmPlayer*)g_6645c4->CurrentPlayer_41F840())->V1C(obj->owner_0c->team_9c))
             return;
     }
     if (pass_160 == 4) {
@@ -503,7 +503,7 @@ extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 // 0x5C41F0 — draw an X marker (two diagonals) at map tile (x, y).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C41F0)
-void C_diam_map::M_5C41F0(short sx16, short sy16, int color, short size)
+void C_diam_map::DrawX_5C41F0(short sx16, short sy16, int color, short size)
 {
     DmRow* l = &rows_130[width_134 - sx16 + sy16 - 1];
     short m = (sx16 < sy16) ? sx16 : sy16;
@@ -662,7 +662,7 @@ int S5CGetBulk::Get_5C47D0()
 // 0x5C47E0 — draw a gatherer-type object: blinking colour (c3) while it works
 // action 700, or when its group record is kind 9.
 MATCH_FUNC(0x5C47E0)
-void C_diam_map::M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3)
+void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, int c3)
 {
     DmAct* act = obj->Act_52BDA0();
     if (act) {
@@ -704,7 +704,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
 {
 #ifndef MATCHED_NATIVE
     int kind = 0;
-    if (!obj->sprite_1c)
+    if (!obj->tile_1c)
         return;
     short px = (short)(int)obj->x_38;
     DmPlayer* pl = player_fc;
@@ -788,7 +788,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
 MATCH_FUNC(0x5C4B20)
 int C_diam_map::LeftDown_5C4B20(int a1, int a2, int a3, int a4)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     int r = Click_5C4C00(1, a1, a2, a3, a4);
@@ -800,7 +800,7 @@ int C_diam_map::LeftDown_5C4B20(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x5C4B90)
 int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
     int r = Click_5C4C00(0, a1, a2, a3, a4);
@@ -831,18 +831,18 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
         if (!((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
             return 0;
         int r = 0;
-        if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&objs, &n, 3, 3, -1, -1, 0, 0)) {
+        if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 3, -1, -1, 0, 0)) {
             world_f8->fx_70->Show_5247E0(g_740680, 0);
-            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((C_vt62AAE0*)world_f8->cmd_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
-            g_6645c4->M_4222C0(0x1a, 0, 0);
+            g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
         }
-        if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&objs, &n, 3, 0x34, -1, -1, 0, 0)) {
+        if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 0x34, -1, -1, 0, 0)) {
             world_f8->fx_70->Show_5247E0(g_740680, 0);
-            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((C_vt62AAE0*)world_f8->cmd_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
-            g_6645c4->M_4222C0(0x1a, 0, 0);
+            g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
         }
         return r;
@@ -851,11 +851,11 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
         ((C_diam_map_rge*)this)->Hook_4A1CD0();
         if (!((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
             return 0;
-        if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&objs, &n, 3, -1, -1, -1, 0, 0)) {
+        if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
             world_f8->fx_70->Show_5247E0(g_740680, 0);
-            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((C_vt62AAE0*)world_f8->cmd_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
-            g_6645c4->M_4222C0(0x1a, 0, 0);
+            g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
         }
         g_6645c4->slot_004(0, 0);
         return 1;
@@ -867,14 +867,14 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
                 view_154->Flare_5C53E0((float)col + 0.5f, (float)row + 0.5f);
                 return 1;
             }
-            g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->PlaySound_4222C0(3, 0, 0);
             return 1;
         }
         if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile)) {
             view_154->Waypoint_5C5440((float)col + 0.5f, (float)row + 0.5f);
             return 1;
         }
-        g_6645c4->M_4222C0(3, 0, 0);
+        g_6645c4->PlaySound_4222C0(3, 0, 0);
         view_154->M_5C5500();
         return 1;
     }
@@ -884,17 +884,17 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
         if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile)) {
             void* sel;
             int cnt;
-            if (((C_vt622368_VT*)g_6645c4->M_41F840())->V42(&sel, &cnt, -1, -1, -1, -1, mode == 0x83, 0)) {
+            if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&sel, &cnt, -1, -1, -1, -1, mode == 0x83, 0)) {
                 if (mode == 0x83)
-                    ((C_vt62AAE0*)world_f8->cmd_68)->M_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                    ((C_vt62AAE0*)world_f8->cmd_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
                         (float)col + 0.5f, (float)row + 0.5f, 1, g_6645c4->field_1E0);
                 else
-                    ((C_vt62AAE0*)world_f8->cmd_68)->M_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                    ((C_vt62AAE0*)world_f8->cmd_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
                         (float)col + 0.5f, (float)row + 0.5f, 0, -1);
             } else
-                g_6645c4->M_4222C0(3, 0, 0);
+                g_6645c4->PlaySound_4222C0(3, 0, 0);
         } else
-            g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->PlaySound_4222C0(3, 0, 0);
         g_6645c4->slot_004(0, 0);
         return 1;
     }
@@ -911,20 +911,20 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             case 0x86: kind = 5; break;
             case 0x87: kind = 6; break;
             }
-            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
+            ((C_vt62AAE0*)world_f8->cmd_68)->Send111_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
                 (float)col + 0.5f, (float)row + 0.5f, kind, g_6645c4->field_1E0);
         } else
-            g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->PlaySound_4222C0(3, 0, 0);
         g_6645c4->slot_004(0, 0);
         return 1;
     }
     case 0x88: {
         ((C_diam_map_rge*)this)->Hook_4A1CD0();
         if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
-            ((C_vt62AAE0*)world_f8->cmd_68)->M_58E700_alias((short)player_fc->team_9c,
-                (unsigned char)g_664520->M_42D470(), -1, (float)col + 0.5f, (float)row + 0.5f);
+            ((C_vt62AAE0*)world_f8->cmd_68)->Send115_58E700_alias((short)player_fc->team_9c,
+                (unsigned char)g_664520->GetMe_42D470(), -1, (float)col + 0.5f, (float)row + 0.5f);
         else
-            g_6645c4->M_4222C0(3, 0, 0);
+            g_6645c4->PlaySound_4222C0(3, 0, 0);
         break;
     }
     default:

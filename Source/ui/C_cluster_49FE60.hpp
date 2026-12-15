@@ -7,5 +7,5 @@
 
 class C_cluster_49FE60 {
 public:
-    void M_5ED9D6();
+    void ImmAssociateContext_5ED9D6();
 };

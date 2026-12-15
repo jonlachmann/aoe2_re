@@ -11,7 +11,7 @@ public:
     int target_id_40;             // +0x40 worked object id
 
     C_vt6286E8* D_5412C0(int flags);   // 0x5412C0 scalar deleting dtor (slot 0)
-    void M_541440(char a);                       // slot +0x1C
+    void Activate_541440(char a);                       // slot +0x1C
     void SetState_5415A0(unsigned char s);       // slot +0x5C
     char Update_541A80();                        // slot +0x28
     int Task_542660();

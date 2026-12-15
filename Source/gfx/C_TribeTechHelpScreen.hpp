@@ -382,58 +382,58 @@ public:
     int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
     int Idle_451A60();            // 0x451A60
     int Scroll_451BA0();          // 0x451BA0 arrow-key scrolling
-    int M_459400();
+    int EdgeScroll_459400();
     void M_45A1D0();
     int Mouse_451860(int a1, int x, int y, int a4, int a5);   // 0x451860
     int Move_4518E0(int x, int y, int a3, int a4);            // 0x4518E0
     int Key_451970(int key, int a2, int alt, int ctrl, int shift);   // 0x451970
-    int M_4596A0(int x, int y);
+    int HitTest_4596A0(int x, int y);
     int M_4598F0(int x, int y);
-    int M_451DE0();
+    int SelectCiv_451DE0();
     int M_459E20(int a1);
     int M_451DC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    int M_4520E0();
-    int M_4521E0();
+    int Rebuild_4520E0();
+    int Reset_4521E0();
     int M_4522D0();
     int M_452CE0();
     int M_453FC0();
-    void M_455590();
-    void M_4556E0();
+    void MarkDoneRows_455590();
+    void SplitLabels_4556E0();
     void M_455930();
     void M_455D00();
-    int M_459C90(int id, int kind);
-    int M_456310(TTechReqList* list);
-    int M_456360(int id);
-    void M_4563C0(TTechNodeA* prev, TTechNodeA* node);
-    void M_456410(TTechNodeB* prev, TTechNodeB* node);
-    TTechNodeA* M_456470(int a1, int* a2, TTechNodeA* prev, S5953D0Rec* rec, int a5);
-    TTechNodeA* M_456540(int a1, int a2, S5953D0Rec* rec, int kind, int a5);
-    TTechNodeB* M_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4);
-    int M_456730(int v);
-    int M_456760(int v);
-    void M_456790(int v);
-    void M_4567C0(int v);
+    int FindItem_459C90(int id, int kind);
+    int SumBoxes_456310(TTechReqList* list);
+    int BoxCount_456360(int id);
+    void InsertNodeA_4563C0(TTechNodeA* prev, TTechNodeA* node);
+    void InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node);
+    TTechNodeA* BuildBoxes_456470(int a1, int* a2, TTechNodeA* prev, S5953D0Rec* rec, int a5);
+    TTechNodeA* NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, int a5);
+    TTechNodeB* NewNodeB_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4);
+    int InTable908_456730(int v);
+    int InTableB60_456760(int v);
+    void AddTableB60_456790(int v);
+    void AddTable908_4567C0(int v);
     int Add_4567F0(int v);
-    void M_456820(TTechNodeA* node, TTechNodeB* child);
+    void AddChild_456820(TTechNodeA* node, TTechNodeB* child);
     void M_456840();
-    short M_456980(int* a1, TTechRow* row);
-    int M_456A10(int d);
-    int M_456A70(int v);
-    int M_456AC0(int v);
-    int M_456B10(int* a1);
-    int M_457460(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
+    short RowHeight_456980(int* a1, TTechRow* row);
+    int ScrollX_456A10(int d);
+    int SetScrollX_456A70(int v);
+    int SetScrollY_456AC0(int v);
+    int ColumnOf_456B10(int* a1);
+    int CanPlaceUnit_457460(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
                  int* colRec, S595470Rec* rec);   // 0x457460
-    int M_4575E0(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
+    int CanPlaceTech_4575E0(int col, int row, int id, int nextRow, TTechNodeB* node, int* parent,
                  int* colRec, S595420* rec);      // 0x4575E0
     int M_456FD0(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595470Rec* a10);   // 0x456FD0 place a unit
-    int M_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
+    int PlaceTech_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);
     C_TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)
     void Draw_457760();           // 0x457760 slot +0x30 draw
-    void M_457EC0();
+    void DrawBackgroundArt_457EC0();
     void DrawLines_458120();      // 0x458120 TribeTechHelpScreen::draw_lines
-    void M_458960();
-    void M_459090(TTechCell cell);   // draw_node_pic
-    void M_459310(TTechCell cell);   // draw_node_text
+    void DrawHighlight_458960();
+    void DrawNodePic_459090(TTechCell cell);   // draw_node_pic
+    void DrawNodeText_459310(TTechCell cell);   // draw_node_text
 };

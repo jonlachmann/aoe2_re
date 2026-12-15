@@ -21,16 +21,17 @@ public:
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual TMasterActList* v64();
+    virtual void InitTurning_50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual TMasterActList* MakeActList_64();
 };
 
 // Type 20 (vtable 0x620D6C), size 0xC8: the type-10 record plus one float.
+// engine: RGE_Master_Animated_Object (type 20: one float, speed = attribute 5)
 class C_vt620D6C : public S4781E0 {
 public:
     union {
-        float fc4;          // +0xc4
-        float field_C4;
+        float speed;          // +0xc4
+        float speed_C4;
     };
 
     int Copy_4749B0(C_vt620D6C* src);
@@ -42,7 +43,7 @@ public:
     void Mul_474C80(float v, unsigned char attr);
     void Update_474C00(C_vt620D6C* src);
     void Set_474C20(float v, unsigned char attr);
-    void M_474AB0();
+    void Dtor_474AB0();
     C_vt620D6C* D_474820(int flags);
-    void* Vt_474AC0(struct S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void* Make_474AC0(struct S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
 };

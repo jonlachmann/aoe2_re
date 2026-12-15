@@ -36,17 +36,17 @@ public:
 MATCH_FUNC(0x422980)
 C_cluster_422A40* C_cluster_422A40::Init_422980(int a1)
 {
-    memset(arr_04, 0, sizeof(arr_04));
+    memset(chatTo_04, 0, sizeof(chatTo_04));
     memset(arr_2c, 0, sizeof(arr_2c));
     S422980Name* p = new S422980Name(((TG6645L*)g_6645c4)->Get_80());
     *(int*)((char*)this) = a1;
-    field_128 = (Tr58A7E0*)p;
-    field_120 = 0;
+    display_128 = (Tr58A7E0*)p;
+    wrapped_120 = 0;
     for (int i3 = 0; i3 < 51; i3++)
-        arr_54[i3] = 0;
-    field_124 = 0;
+        lines_54[i3] = 0;
+    lineIndex_124 = 0;
     for (int i4 = 0; i4 <= 9; i4++)
-        M_422D50(i4, 0);
+        SetChatTo_422D50(i4, 0);
     return this;
 }
 #pragma function(memset)
@@ -55,10 +55,10 @@ C_cluster_422A40* C_cluster_422A40::Init_422980(int a1)
 #include "sim/S58A780.hpp"   // Tr58A7E0
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x422A40)
-void C_cluster_422A40::M_422A40()
+void C_cluster_422A40::Destroy_422A40()
 {
-    M_422D00();
-    Tr58A7E0* p = this->field_128;
+    ClearLines_422D00();
+    Tr58A7E0* p = this->display_128;
     if (p) {
         p->Other_58A7E0();
         sub_5F90B0(p);
@@ -66,7 +66,7 @@ void C_cluster_422A40::M_422A40()
 }
 
 MATCH_FUNC(0x422A70)
-int T4ED280Global::M_422A70()
+int T4ED280Global::GetDisplay_422A70()
 {
     return *(int*)((char*)this + 0x128);
 }
@@ -87,14 +87,14 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern "C" void* sub_5F8FF0(int n, int size);
 
 MATCH_FUNC(0x422A80)
-int C_cluster_422A40::Add_422A80(const char* from, const char* text, int player, int priv)
+int C_cluster_422A40::AddLine_422A80(const char* from, const char* text, int player, int priv)
 {
 #ifndef MATCHED_NATIVE
     char prefix[0x400];
     char msg[0x800];
     if (*text == ';') {
         memcpy(msg, text + 1, strlen(text) - 1);
-        strcpy(prefix, g_6645c4->slot08_41C900(0x2f4c));
+        strcpy(prefix, g_6645c4->GetStringStatic_020(0x2f4c));
         msg[strlen(text) - 1] = 0;
     } else {
         strcpy(msg, text);
@@ -102,30 +102,30 @@ int C_cluster_422A40::Add_422A80(const char* from, const char* text, int player,
     }
     if (!msg)
         return 0;
-    if (++field_124 > 0x32) {
-        field_124 = 0;
-        field_120 = 1;
+    if (++lineIndex_124 > 0x32) {
+        lineIndex_124 = 0;
+        wrapped_120 = 1;
     }
-    if (arr_54[field_124])
-        sub_5F90B0((void*)arr_54[field_124]);
+    if (lines_54[lineIndex_124])
+        sub_5F90B0((void*)lines_54[lineIndex_124]);
     int len = strlen(msg) + 1;
     if (from)
         len += strlen(from) + 2;
     len += strlen(prefix);
-    arr_54[field_124] = (int)sub_5F8FF0(len, 1);
-    if (!arr_54[field_124])
+    lines_54[lineIndex_124] = (int)sub_5F8FF0(len, 1);
+    if (!lines_54[lineIndex_124])
         return 0;
     if (from)
-        ((Sprintf3_422A80)sub_5FCE14)((char*)arr_54[field_124], "%s%s: %s", prefix, from, msg);
+        ((Sprintf3_422A80)sub_5FCE14)((char*)lines_54[lineIndex_124], "%s%s: %s", prefix, from, msg);
     else
-        ((Sprintf2_422A80)sub_5FCE14)((char*)arr_54[field_124], "%s%s", prefix, msg);
+        ((Sprintf2_422A80)sub_5FCE14)((char*)lines_54[lineIndex_124], "%s%s", prefix, msg);
     if (priv)
-        g_61C32C(*(void**)pad_00, 0x400, 0x17d6, field_124);
+        g_61C32C(*(void**)pad_00, 0x400, 0x17d6, lineIndex_124);
     else
-        g_61C32C(*(void**)pad_00, 0x400, 0x17d5, field_124);
-    if (field_128) {
+        g_61C32C(*(void**)pad_00, 0x400, 0x17d5, lineIndex_124);
+    if (display_128) {
         if (player == -1 || !arr_2c[player])
-            ((Tr58A810*)field_128)->Show_58A810(msg, player == g_664520->M_42D470());
+            ((Tr58A810*)display_128)->Show_58A810(msg, player == g_664520->GetMe_42D470());
     }
     return 1;
 #else
@@ -134,22 +134,22 @@ int C_cluster_422A40::Add_422A80(const char* from, const char* text, int player,
 }
 
 MATCH_FUNC(0x422CE0)
-int S422D50::M_422CE0(int i)
+int S422D50::GetLine_422CE0(int i)
 {
     if (i >= 0 && i <= 0x32)
-        return arr_54[i];
+        return lines_54[i];
     return 0;
 }
 MATCH_FUNC(0x422D00)
-void C_cluster_422A40::M_422D00()
+void C_cluster_422A40::ClearLines_422D00()
 {
     for (int i = 0; i < 0x33; ++i) {
-        void* p = (void*)arr_54[i];
+        void* p = (void*)lines_54[i];
         if (p)
             sub_5F90B0(p);
-        arr_54[i] = 0;
+        lines_54[i] = 0;
     }
-    field_124 = 0;
+    lineIndex_124 = 0;
 }
 
 // 0x422D40 — set +0x00 (the window that receives the chat notifications).
@@ -160,17 +160,17 @@ void S422D50::M_422D40(int v)
 }
 
 MATCH_FUNC(0x422D50)
-void S422D50::M_422D50(int i, int v)
+void S422D50::SetChatTo_422D50(int i, int v)
 {
     if (i > 0 && i <= 9)
-        arr_04[i] = v;
+        chatTo_04[i] = v;
 }
 
 MATCH_FUNC(0x422D70)
-int S422D50::M_422D70(int i)
+int S422D50::GetChatTo_422D70(int i)
 {
     if (i >= 0 && i <= 9)
-        return arr_04[i];
+        return chatTo_04[i];
     return 0;
 }
 
@@ -198,7 +198,7 @@ public:
 MATCH_FUNC(0x422DD0)
 void C_cluster_422A40::M_422DD0()
 {
-    Tr58A7E0* a = field_128;
+    Tr58A7E0* a = display_128;
     if (a != 0)
         ((T58A9A0*)a)->Other_58A9A0();
 }
@@ -212,8 +212,8 @@ public:
 MATCH_FUNC(0x422DE0)
 int C_cluster_422A40::M_422DE0(int a)
 {
-    if (field_128)
-        return ((T58A9D0*)field_128)->Other_58A9D0(a);
+    if (display_128)
+        return ((T58A9D0*)display_128)->Other_58A9D0(a);
     return 1;
 }
 

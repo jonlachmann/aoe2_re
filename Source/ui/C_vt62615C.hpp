@@ -12,15 +12,15 @@
 class C_vt62615C : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* field_7e4;        // +0x7E4
-    C_vt621F6C* field_7e8;        // +0x7E8
+    C_vt621F6C* title_7e4;        // +0x7E4
+    C_vt621F6C* name_edit_7e8;        // +0x7E8
     C_pnl_lst* list_7ec;          // +0x7EC file list
     C_vt621F6C* field_7f0;        // +0x7F0
-    C_vt621F6C* field_7f4;        // +0x7F4
-    C_vt621F6C* field_7f8;        // +0x7F8
-    C_vt621F6C* field_7fc;        // +0x7FC
+    C_vt621F6C* ok_btn_7f4;        // +0x7F4
+    C_vt621F6C* cancel_btn_7f8;        // +0x7F8
+    C_vt621F6C* delete_btn_7fc;        // +0x7FC
     char name_800[0xa08 - 0x800]; // +0x800 chosen file name
-    int field_a08;                // +0xA08 0: saved games, else scenarios
+    int is_scenario_a08;                // +0xA08 0: saved games, else scenarios
     int field_a0c;                // +0xA0C
     int field_a10;                // +0xA10
     int field_a14;                // +0xA14 (+0xA10 == 2)

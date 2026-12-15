@@ -36,150 +36,150 @@ public:
     virtual int s91();                                     // +0x16C
 
     char pad_04[0x7e4 - 4];
-    int field_7e4;
-    int field_7e8;
-    int field_7ec;
-    int field_7f0;
-    int field_7f4;
+    int music_pending_7e4;
+    int notify_who_7e8;
+    int notify_code_7ec;
+    int notify_id1_7f0;
+    int notify_id2_7f4;
     int field_7f8;                      // +0x7F8 (fields to +0xDB0: reset by 0x4F5AB0)
     int field_7fc;
     int field_800;
     int field_804;
     int field_808;
     int field_80c;
-    int field_810;
+    int title_810;
     int field_814;
     int field_818;
     char pad_81c[0x840 - 0x81c];
-    int array_840[8];                   // +0x840
+    int name_label_840[8];                   // +0x840
     class T4F6850Text* latency_860[8];  // +0x860
-    class T4F6850Text* array_880[8];    // +0x880
+    class T4F6850Text* civ_label_880[8];    // +0x880
     int array_8a0[8];                   // +0x8A0
-    int array_8c0[8];                   // +0x8C0
+    int cd_label_8c0[8];                   // +0x8C0
     int array_8e0[8];                   // +0x8E0
-    class T4F6850Text* array_900[8];    // +0x900
-    class T4F6850Text* array_920[8];    // +0x920
-    int array_940[8];                   // +0x940
-    class C_pnl_btn* array_960[8];      // +0x960
-    class C_pnl_btn* array_980[8];      // +0x980
-    int array_9a0[8];                   // +0x9A0
-    class T6256Label* array_9c0[8];     // +0x9C0
+    class T4F6850Text* color_label_900[8];    // +0x900
+    class T4F6850Text* team_label_920[8];    // +0x920
+    int percent_940[8];                   // +0x940
+    class C_pnl_btn* color_btn_960[8];      // +0x960
+    class C_pnl_btn* team_btn_980[8];      // +0x980
+    int player_drop_9a0[8];                   // +0x9A0
+    class T6256Label* civ_drop_9c0[8];     // +0x9C0
     int array_9e0[8];                   // +0x9E0
-    int field_a00;                      // +0xA00
+    int chat_input_a00;                      // +0xA00
     int field_a04;
-    int field_a08;
+    int chat_a08;
     int field_a0c;
-    int field_a10;
-    int field_a14;
+    int settings_btn_a10;
+    int info_text_a14;
     int field_a18;
-    int array_a1c[20];                  // +0xA1C
+    int summary_a1c[20];                  // +0xA1C
     int array_a6c[20];                  // +0xA6C
-    int field_abc;                      // +0xABC
-    int field_ac0;
+    int other_players_lbl_abc;                      // +0xABC
+    int other_players_ac0;
     int field_ac4;
-    class T4F6850Btn* field_ac8;        // +0xAC8
+    class T4F6850Btn* start_btn_ac8;        // +0xAC8
     int field_acc;
     int field_ad0;
-    int field_ad4;
+    int cancel_btn_ad4;
     int field_ad8;
-    int field_adc;
-    int field_ae0;
+    int ready_btn_adc;
+    int close_btn_ae0;
     int field_ae4;
-    int field_ae8;
-    int field_aec;
-    int field_af0;
-    int field_af4;
-    int field_af8;
-    int field_afc;
-    int field_b00;                      // +0xB00
-    int field_b04;
-    int field_b08;
-    int field_b0c;
-    int field_b10;
-    int field_b14;
-    int field_b18;
-    int field_b1c;
-    int field_b20;
-    int field_b24;
-    int field_b28;
-    int field_b2c;
-    int field_b30;
-    int field_b34;
+    int game_type_lbl_ae8;
+    int game_type_aec;
+    int map_type_lbl_af0;
+    int map_type_af4;
+    int map_size_lbl_af8;
+    int map_size_afc;
+    int difficulty_lbl_b00;                      // +0xB00
+    int difficulty_b04;
+    int resources_lbl_b08;
+    int resources_b0c;
+    int start_age_lbl_b10;
+    int start_age_b14;
+    int population_lbl_b18;
+    int population_b1c;
+    int victory_lbl_b20;
+    int victory_b24;
+    int score_lbl_b28;
+    int score_b2c;
+    int time_lbl_b30;
+    int time_b34;
     int array_b38[5];                   // +0xB38
     int array_b4c[5];                   // +0xB4C
-    int field_b60;                      // +0xB60
-    int field_b64;
+    int game_speed_lbl_b60;                      // +0xB60
+    int game_speed_b64;
     char pad_b68[0xb70 - 0xb68];
-    int field_b70;                      // +0xB70
-    int field_b74;
-    int field_b78;
-    int field_b7c;
+    int lock_speed_lbl_b70;                      // +0xB70
+    int lock_speed_b74;
+    int lock_teams_lbl_b78;
+    int lock_teams_b7c;
     char pad_b80[0xb84 - 0xb80];
-    int field_b84;                      // +0xB84
+    int record_b84;                      // +0xB84
     char pad_b88[0xb90 - 0xb88];
     int field_b90;                      // +0xB90
-    int field_b94;
+    int map_type_index_b94;
     int field_b98;
-    int field_b9c;                      // +0xB9C
+    int sound_b9c;                      // +0xB9C
     int field_ba0;
-    int field_ba4;
-    int field_ba8;
-    int field_bac;                      // +0xBAC
+    int kick_player_ba4;
+    int player_count_ba8;
+    int my_civ_bac;                      // +0xBAC
     int field_bb0;
-    int field_bb4;                      // +0xBB4
-    int field_bb8;                      // +0xBB8
+    int my_color_bb4;                      // +0xBB4
+    int my_team_bb8;                      // +0xBB8
     int field_bbc;
-    unsigned char field_bc0;            // +0xBC0
+    unsigned char name_bc0;            // +0xBC0
     char pad_bc1[0xcc0 - 0xbc1];
-    int field_cc0;                      // +0xCC0
+    int no_scenario_cc0;                      // +0xCC0
     int field_cc4;
-    int array_cc8[20];                  // +0xCC8
-    int field_d18;                      // +0xD18
+    int reset_flags_cc8[20];                  // +0xCC8
+    int player_table_d18;                      // +0xD18
     int field_d1c;
-    int field_d20;
+    int selectable_count_d20;
     int field_d24;
-    int field_d28;
-    int field_d2c;
-    int field_d30;
-    int field_d34;
-    unsigned char array_d38[8];         // +0xD38
+    int ip_btn_d28;
+    int tech_tree_btn_d2c;
+    int reset_btn_d30;
+    int ready_d34;
+    unsigned char default_colors_d38[8];         // +0xD38
     int array_d40[8];                   // +0xD40
     unsigned long field_d60;            // +0xD60
     unsigned long field_d64;
     unsigned long latency_time_d68[8];  // +0xD68
-    int field_d88;                      // +0xD88
+    int settings_dirty_d88;                      // +0xD88
     char pad_d8c[0xda4 - 0xd8c];
-    int field_da4;                      // +0xDA4 saved game loaded
-    int field_da8;                      // +0xDA8
-    unsigned long field_dac;            // +0xDAC
-    unsigned int field_db0;
+    int saved_loaded_da4;                      // +0xDA4 saved game loaded
+    int ignore_commands_da8;                      // +0xDA8
+    unsigned long countdown_end_dac;            // +0xDAC
+    unsigned int countdown_secs_db0;
     int field_db4;                      // +0xDB4
     int field_db8;                      // +0xDB8
     void* pics_dbc[8];                  // +0xDBC hourglass pictures (0x4F3460)
     R439840Hdr hdr_ddc;                 // +0xDDC saved game header (0x4F3560)
 
     int M_4A1160();
-    void M_4F5AB0();
-    void M_4F6B70(int a);
-    void M_4F6BE0(int a);
-    void M_4F9520(int a);
-    int M_4F6850();
+    void ResetFields_4F5AB0();
+    void StopCountdown_4F6B70(int a);
+    void Countdown_4F6BE0(int a);
+    void ShowCountdown_4F9520(int a);
+    int Idle_4F6850();
     int M_4FA920(int a, int b);
-    void M_4FA930(int index, int flag);
-    void M_4FA9E0(int index, int flag);
-    void M_4FAA80(int index, int flag);
+    void SyncColor_4FA930(int index, int flag);
+    void SyncTeam_4FA9E0(int index, int flag);
+    void SyncCiv_4FAA80(int index, int flag);
     C_vt6256F8* D_4F3440(int flags);   // 0x4F3440 scalar deleting dtor
     void Load_4F3560(char* game);
-    void M_4F4300(int a1);              // slot +0x170 override
-    int M_4F4420(unsigned msg, int arg); // slot +0x64 override
-    int M_4F4500(int a1);
-    int M_4F47C0();                     // slot +0x16C override (launch)
-    void M_4F3830();
-    void M_4F3B70();                    // slot +0x15C override (fillPlayers)
-    int M_4F6610();                     // play the selected civ's music
+    void UpdateControls_4F4300(int a1);              // slot +0x170 override
+    int UserCommand_4F4420(unsigned msg, int arg); // slot +0x64 override
+    int LaunchCheck_4F4500(int a1);
+    int Launch_4F47C0();                     // slot +0x16C override (launch)
+    void ShowSavedSettings_4F3830();
+    void RefreshPlayers_4F3B70();                    // slot +0x15C override (fillPlayers)
+    int PlayCivMusic_4F6610();                     // play the selected civ's music
     // This class derives from the 0x6258F8 setup screen; its typed controls.
     C_vt6258F8* Base() { return (C_vt6258F8*)this; }
     void M_4A5CE0(int text, int a2, int a3, int a4, int a5);   // panel_ez message box by string id
-    void M_4FE3B0(int a1);              // base slot +0x170 (0x6258F8)
-    int M_4F9AE0(unsigned msg, int arg); // base slot +0x64 (0x6258F8)
+    void UpdateControls_4FE3B0(int a1);              // base slot +0x170 (0x6258F8)
+    int UserCommand_4F9AE0(unsigned msg, int arg); // base slot +0x64 (0x6258F8)
 };

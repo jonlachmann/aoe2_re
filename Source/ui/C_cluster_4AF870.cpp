@@ -78,13 +78,13 @@ public:
 #include "ui/C_cluster_4AF870.hpp"
 
 MATCH_FUNC(0x4AF870)
-int C_cluster_4AF870::M_4AF870()
+int C_cluster_4AF870::SelectRadio_4AF870()
 {
-    for (int i = 0; i < count_20c; i++)
+    for (int i = 0; i < radioCount_20c; i++)
     {
-        arr_208[i]->field_204 = 0;
-        arr_208[i]->Dispatch_f4(0);
+        radioGroup_208[i]->field_204 = 0;
+        radioGroup_208[i]->Dispatch_f4(0);
     }
-    field_204 = 1;
-    return Dispatch_f4(1);
+    isDown_204 = 1;
+    return SetState_F4(1);
 }

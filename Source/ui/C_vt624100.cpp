@@ -64,7 +64,7 @@ public:
 // into eax and share the +0x6C load and call (it also fixed the &field_7e4
 // vs &field_7ec register choice).
 struct W4D3C60W { char pad[0x6c]; T4D3C60Scn* obj_6c; };
-static inline W4D3C60W* W4D3C60() { return (W4D3C60W*)g_6645c4->field_41c; }
+static inline W4D3C60W* W4D3C60() { return (W4D3C60W*)g_6645c4->world_41C; }
 MATCH_FUNC(0x4D3C60)
 C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
 {
@@ -76,7 +76,7 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     field_7f0 = 0;
     field_7e8 = 0;
     field_7ec = 0;
-    dd = g_6645c4->field_6c;
+    dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1))
     {
         field_dc = 1;
@@ -86,7 +86,7 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     M_4A4570(this, &field_7e4, 0xc351, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
-    if (g_6645c4->M_41F840()->field_a2 == 1)
+    if (g_6645c4->CurrentPlayer_41F840()->field_a2 == 1)
         text = W4D3C60()->obj_6c->Text_4CFA00(2);
     else
         text = W4D3C60()->obj_6c->Text_4CFA00(3);
@@ -153,7 +153,7 @@ C_vt624100_4D3E70::~C_vt624100_4D3E70()
 // 0x4D3F00 — slot +0x4C (idle): make sure the app is active, then the
 // panel base tick 0x4A1160.
 MATCH_FUNC(0x4D3F00)
-int C_vt624100::M_4D3F00()
+int C_vt624100::Idle_4D3F00()
 {
     if (!g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
@@ -163,12 +163,12 @@ int C_vt624100::M_4D3F00()
 // 0x4D3F30 — slot +0xC4 (child notify): the continue button returns to the
 // achievements screen and drops this one.
 MATCH_FUNC(0x4D3F30)
-int C_vt624100::M_4D3F30(void* who, int code, int a3, int a4)
+int C_vt624100::Notify_4D3F30(void* who, int code, int a3, int a4)
 {
-    if (code == 1 && who == field_7f0)
+    if (code == 1 && who == continue_7f0)
     {
-        g_66EA48.M_49F770("Achievements Screen", 0);
-        g_66EA48.M_49F960("Aftermath Screen");
+        g_66EA48.SetCurrentPanel_49F770("Achievements Screen", 0);
+        g_66EA48.DestroyPanel_49F960("Aftermath Screen");
         return 1;
     }
     return M_4A6360(who, code, a3, a4);

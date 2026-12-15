@@ -7,7 +7,7 @@
 class C_cluster_47DA00 {
 public:
     char pad_00[0xC];
-    int field_C;                  // +0x0C
+    int x_0c;                  // +0x0C
 
-    int Get_47DA00();
+    int GetX_47DA00();
 };

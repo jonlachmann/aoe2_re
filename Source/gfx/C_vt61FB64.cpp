@@ -35,7 +35,7 @@ C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(C_vt621F6C* parent)
     *(int*)this = 0x61fb64;
     for (int i = 0; i < 7; i++)
         buttons_808[i] = 0;
-    if (!Setup_4B0FA0(parent->M_460650(), parent, 0x1cc, 0x190,
+    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x1cc, 0x190,
                       ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
         return;
     if (!Add_4A3D40(this, &buttons_808[0], 0x2443, 0, 0x1e, 0x14, 0x190, 0x28, 0, 0, 0))
@@ -53,10 +53,10 @@ C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(C_vt621F6C* parent)
     if (!Add_4A3D40(this, &buttons_808[6], 0x2444, 0, 0x1e, 0x154, 0x190, 0x28, 0, 0, 0))
         return;
     C_pnl_btn* esc = buttons_808[6];
-    esc->field_2a8 = 0x1b;
-    esc->field_2ac = 0;
-    esc->field_2b0 = 0;
-    esc->field_2b4 = 0;
+    esc->hotkey_2a8 = 0x1b;
+    esc->hotkeyShift_2ac = 0;
+    esc->hotkeyCtrl_2b0 = 0;
+    esc->hotkeyAlt_2b4 = 0;
 }
 #endif
 
@@ -97,8 +97,8 @@ public:
 MATCH_FUNC(0x44D3C0)
 C_vt61FB64_44D3C0::~C_vt61FB64_44D3C0()
 {
-    g_66EA48.M_49F960("Open Dialog");
-    g_66EA48.M_49F960("New Dialog");
+    g_66EA48.DestroyPanel_49F960("Open Dialog");
+    g_66EA48.DestroyPanel_49F960("New Dialog");
     Destroy_4A2120(&field_804);
     for (int i = 0; i < 7; i++)
         Destroy_4A2120(&items_808[i]);
@@ -123,49 +123,49 @@ int C_vt61FB64::Notify_44D460(C_vt621F6C* who, int code, int a3, int a4)
     C_scr_sed* ed = editor_800;
     if (code == 1) {
         if (who == buttons_808[0]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             ed->Quit_513E50();
             return 1;
         }
         if (who == buttons_808[1]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             ed->M_513EE0(1, 0);
             return 1;
         }
         if (who == buttons_808[2]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             ed->M_514140(0);
             return 1;
         }
         if (who == buttons_808[3]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             ed->Open_513DB0();
             return 1;
         }
         if (who == buttons_808[4]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             ed->New_50D6D0();
             return 1;
         }
         if (who == buttons_808[5]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
-            char* name = ed->M_5142F0();
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
+            char* name = ed->TestScenario_5142F0();
             if (name) {
-                g_6645c4->M_5B81B0(name);
+                g_6645c4->StartScenario_5B81B0(name);
                 return 1;
             }
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             return 1;
         }
         if (who == buttons_808[6]) {
-            g_66EA48.M_49F770("Scenario Editor Screen", 0);
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
             return 1;
         }
     }
@@ -173,35 +173,35 @@ int C_vt61FB64::Notify_44D460(C_vt621F6C* who, int code, int a3, int a4)
         return 0;
     if (((S4A2060*)who)->Get_4A2060()
         && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "New Dialog")) {
-        g_66EA48.M_49F770("Scenario Editor Screen", 0);
-        g_66EA48.M_49F960("New Dialog");
-        g_66EA48.M_49F960("Scenario Menu Dialog");
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+        g_66EA48.DestroyPanel_49F960("New Dialog");
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
         if (code == 0)
             ed->M_5142D0();
         else if (code != 1)
             goto new_done;
-        g_66EA48.M_49F960("Scenario Menu Dialog");
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
         g_6645c4->M_5BA080(0, 0);
     new_done:
         if (code == 2)
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
         return 1;
     }
     if (((S4A2060*)who)->Get_4A2060()
         && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Open Dialog")) {
-        g_66EA48.M_49F770("Scenario Editor Screen", 0);
-        g_66EA48.M_49F960("Open Dialog");
-        g_66EA48.M_49F960("Scenario Menu Dialog");
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+        g_66EA48.DestroyPanel_49F960("Open Dialog");
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
         if (code == 0)
             ed->M_5142D0();
         else if (code != 1)
             goto open_done;
         new T44D460Open;
-        g_66EA48.M_49F770("Scenario Editor Open", 0);
-        g_66EA48.M_49F960("Scenario Menu Dialog");
+        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
+        g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
     open_done:
         if (code == 2)
-            g_66EA48.M_49F960("Scenario Menu Dialog");
+            g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
         return 1;
     }
     return 0;

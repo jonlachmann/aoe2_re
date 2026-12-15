@@ -43,69 +43,69 @@ class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index
 MATCH_FUNC(0x5BEF80)
 Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
 {
-    field_0 = 1;
-    field_4 = 0;
-    field_5 = 0;
-    field_8 = 0;
-    field_c = 0;
-    field_14 = 0;
+    state_0 = 1;
+    loop_4 = 0;
+    active_5 = 0;
+    order_8 = 0;
+    text_c = 0;
+    name_14 = 0;
     array_18 = 0;
-    field_1c = 0;
+    condOrder_1c = 0;
     count_20 = 0;
     array_28 = 0;
-    field_2c = 0;
+    effOrder_2c = 0;
     count_30 = 0;
-    field_38 = 0;
-    field_10 = -1;
-    field_3c = (int)owner;
-    rge_read_4BE980(fd, &field_0, 4);
-    rge_read_4BE980(fd, &field_4, 1);
-    rge_read_4BE980(fd, &field_10, 4);
-    rge_read_4BE980(fd, &field_5, 1);
-    rge_read_4BE980(fd, &field_8, 4);
+    timer_38 = 0;
+    textId_10 = -1;
+    owner_3c = (int)owner;
+    rge_read_4BE980(fd, &state_0, 4);
+    rge_read_4BE980(fd, &loop_4, 1);
+    rge_read_4BE980(fd, &textId_10, 4);
+    rge_read_4BE980(fd, &active_5, 1);
+    rge_read_4BE980(fd, &order_8, 4);
     if (g_65dcf8 >= 1.6)
-        rge_read_4BE980(fd, &field_38, 4);
+        rge_read_4BE980(fd, &timer_38, 4);
     int len;
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_c = (int)sub_5F8FF0(1, len);
-        rge_read_4BE980(fd, (void*)field_c, len);
+        text_c = (int)sub_5F8FF0(1, len);
+        rge_read_4BE980(fd, (void*)text_c, len);
     }
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_14 = (int)sub_5F8FF0(1, len);
-        rge_read_4BE980(fd, (void*)field_14, len);
+        name_14 = (int)sub_5F8FF0(1, len);
+        rge_read_4BE980(fd, (void*)name_14, len);
     }
     int i;
     rge_read_4BE980(fd, &count_30, 4);
     if (count_30 > 0) {
         array_28 = (int*)operator new(count_30 * 4);
-        field_2c = (int)operator new(count_30 * 4);
+        effOrder_2c = (int)operator new(count_30 * 4);
     }
     field_34 = count_30;
     for (i = 0; i < count_30; i++)
-        array_28[i] = (int)new T5BDDF0Eff(fd, ((S5BFCC0*)field_3c)->Names0C_47DA00(), i);
+        array_28[i] = (int)new T5BDDF0Eff(fd, ((S5BFCC0*)owner_3c)->Names0C_47DA00(), i);
     if (g_65dcf8 >= 1.3) {
         for (i = 0; i < count_30; i++)
-            rge_read_4BE980(fd, &((int*)field_2c)[i], 4);
+            rge_read_4BE980(fd, &((int*)effOrder_2c)[i], 4);
     } else {
         for (i = 0; i < count_30; i++)
-            ((int*)field_2c)[i] = i;
+            ((int*)effOrder_2c)[i] = i;
     }
     rge_read_4BE980(fd, &count_20, 4);
     if (count_20 > 0) {
         array_18 = (int*)operator new(count_20 * 4);
-        field_1c = (int)operator new(count_20 * 4);
+        condOrder_1c = (int)operator new(count_20 * 4);
     }
     field_24 = count_20;
     for (i = 0; i < count_20; i++)
-        array_18[i] = (int)new T5BD550Cond(fd, ((S5BFCC0*)field_3c)->Names08_47D9F0(), i);
+        array_18[i] = (int)new T5BD550Cond(fd, ((S5BFCC0*)owner_3c)->Names08_47D9F0(), i);
     if (g_65dcf8 >= 1.3) {
         for (i = 0; i < count_20; i++)
-            rge_read_4BE980(fd, &((int*)field_1c)[i], 4);
+            rge_read_4BE980(fd, &((int*)condOrder_1c)[i], 4);
     } else {
         for (i = 0; i < count_20; i++)
-            ((int*)field_1c)[i] = i;
+            ((int*)condOrder_1c)[i] = i;
     }
 }
 #endif
@@ -130,7 +130,7 @@ public:
     void Save_5BDFB0(int fd);
 };
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
-#define OWNER_5BF470 ((S5BFCC0*)field_3c)
+#define OWNER_5BF470 ((S5BFCC0*)owner_3c)
 #define COND_5BF470(i) ((T5BF470Cond*)(int*)array_18[i])
 #define EFF_5BF470(i) ((T5BF470Eff*)(int*)array_28[i])
 
@@ -138,23 +138,23 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 // free the arrays.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BF270)
-void T5BF470::M_5BF270()
+void T5BF470::Free_5BF270()
 {
-    if (field_c)
-        sub_5F90B0((void*)field_c);
-    if (field_14)
-        sub_5F90B0((void*)field_14);
+    if (text_c)
+        sub_5F90B0((void*)text_c);
+    if (name_14)
+        sub_5F90B0((void*)name_14);
     while (count_30 > 0)
         Remove_5BF990(0);
     if (field_34 > 0) {
         sub_5F90B0((int*)array_28);
-        sub_5F90B0((void*)field_2c);
+        sub_5F90B0((void*)effOrder_2c);
     }
     while (count_20 > 0)
         Remove_5BF6D0(0);
     if (field_24 > 0) {
         sub_5F90B0((int*)array_18);
-        sub_5F90B0((void*)field_1c);
+        sub_5F90B0((void*)condOrder_1c);
     }
 }
 
@@ -163,38 +163,38 @@ void T5BF470::M_5BF270()
 MATCH_FUNC(0x5BF300)
 void T5BF470::Save_5BF300(int fd)
 {
-    sub_4BEBD0(fd, &field_0, 4);
-    sub_4BEBD0(fd, &field_4, 1);
-    sub_4BEBD0(fd, &field_10, 4);
-    sub_4BEBD0(fd, &field_5, 1);
-    sub_4BEBD0(fd, &field_8, 4);
-    sub_4BEBD0(fd, &field_38, 4);
+    sub_4BEBD0(fd, &state_0, 4);
+    sub_4BEBD0(fd, &loop_4, 1);
+    sub_4BEBD0(fd, &textId_10, 4);
+    sub_4BEBD0(fd, &active_5, 1);
+    sub_4BEBD0(fd, &order_8, 4);
+    sub_4BEBD0(fd, &timer_38, 4);
     int n;
-    if (field_c)
-        n = strlen((char*)field_c) + 1;
+    if (text_c)
+        n = strlen((char*)text_c) + 1;
     else
         n = 0;
     sub_4BEBD0(fd, &n, 4);
     if (n > 0)
-        sub_4BEBD0(fd, (void*)field_c, n);
-    if (field_14)
-        n = strlen((char*)field_14) + 1;
+        sub_4BEBD0(fd, (void*)text_c, n);
+    if (name_14)
+        n = strlen((char*)name_14) + 1;
     else
         n = 0;
     sub_4BEBD0(fd, &n, 4);
     if (n > 0)
-        sub_4BEBD0(fd, (void*)field_14, n);
+        sub_4BEBD0(fd, (void*)name_14, n);
     sub_4BEBD0(fd, &count_30, 4);
     int i;
     for (i = 0; i < count_30; i++)
         EFF_5BF470(i)->Save_5BDFB0(fd);
     for (i = 0; i < count_30; i++)
-        sub_4BEBD0(fd, &((int*)field_2c)[i], 4);
+        sub_4BEBD0(fd, &((int*)effOrder_2c)[i], 4);
     sub_4BEBD0(fd, &count_20, 4);
     for (i = 0; i < count_20; i++)
         COND_5BF470(i)->Save_5BD600(fd);
     for (i = 0; i < count_20; i++)
-        sub_4BEBD0(fd, &((int*)field_1c)[i], 4);
+        sub_4BEBD0(fd, &((int*)condOrder_1c)[i], 4);
 }
 
 // 0x5BF470 — tick an armed trigger (state 1) by n: every condition must hold
@@ -202,19 +202,19 @@ void T5BF470::Save_5BF300(int fd)
 // (0x5BE0A0); a non-looping trigger goes to state 2. Objective state changes
 // post notification 0x8A once per tick (owner +0x04).
 MATCH_FUNC(0x5BF470)
-void T5BF470::M_5BF470(int n)
+void T5BF470::Tick_5BF470(int n)
 {
-    if (field_0 != 1)
+    if (state_0 != 1)
         return;
-    field_38 += n;
+    timer_38 += n;
     int i;
     for (i = 0; i < count_20; i++) {
-        int r = COND_5BF470(i)->M_5BD640(field_38, OWNER_5BF470->owner_00);
+        int r = COND_5BF470(i)->M_5BD640(timer_38, OWNER_5BF470->owner_00);
         if (r == 0)
             break;
         if (r == 2) {
-            field_0 = 3;
-            if (field_5 && !OWNER_5BF470->flag_04) {
+            state_0 = 3;
+            if (active_5 && !OWNER_5BF470->flag_04) {
                 g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
                 OWNER_5BF470->flag_04 = 1;
             }
@@ -224,10 +224,10 @@ void T5BF470::M_5BF470(int n)
     if (i == count_20) {
         for (i = 0; i < count_30; i++)
             EFF_5BF470(i)->M_5BE0A0(OWNER_5BF470->owner_00);
-        field_38 = 0;
-        if (!field_4) {
-            field_0 = 2;
-            if (field_5 && !OWNER_5BF470->flag_04) {
+        timer_38 = 0;
+        if (!loop_4) {
+            state_0 = 2;
+            if (active_5 && !OWNER_5BF470->flag_04) {
                 g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
                 OWNER_5BF470->flag_04 = 1;
             }
@@ -253,16 +253,16 @@ void* T5BF470::AddCond_5BF570(int a1)
             int* no = (int*)operator new((field_24 + 10) * 4);
             if (field_24 > 0) {
                 memcpy(ni, (int*)array_18, field_24 * sizeof(int*));
-                memcpy(no, (int*)field_1c, field_24 * 4);
+                memcpy(no, (int*)condOrder_1c, field_24 * 4);
                 sub_5F90B0((int*)array_18);
-                sub_5F90B0((void*)field_1c);
+                sub_5F90B0((void*)condOrder_1c);
             }
-            field_1c = (int)no;
+            condOrder_1c = (int)no;
             array_18 = ni;
             field_24 += 10;
         }
         array_18[count_20] = (int)c;
-        ((int*)field_1c)[count_20] = count_20;
+        ((int*)condOrder_1c)[count_20] = count_20;
         count_20++;
     }
     return c;
@@ -295,17 +295,17 @@ bool T5BF470::Remove_5BF6D0(int index)
         array_18[i] = array_18[i + 1];
     int pos = count_20;
     for (i = 0; i < count_20; i++) {
-        if (((int*)field_1c)[i] == index) {
+        if (((int*)condOrder_1c)[i] == index) {
             pos = i;
             break;
         }
     }
     for (i = pos; i < count_20; i++)
-        ((int*)field_1c)[i] = ((int*)field_1c)[i + 1];
+        ((int*)condOrder_1c)[i] = ((int*)condOrder_1c)[i + 1];
     count_20--;
     for (i = 0; i < count_20; i++) {
-        if (((int*)field_1c)[i] >= index)
-            ((int*)field_1c)[i]--;
+        if (((int*)condOrder_1c)[i] >= index)
+            ((int*)condOrder_1c)[i]--;
     }
     return true;
 }
@@ -318,17 +318,17 @@ int T5BF470::Move_5BF790(int from, int to)
         return 0;
     int i;
     if (to < from) {
-        int v = ((int*)field_1c)[from];
+        int v = ((int*)condOrder_1c)[from];
         for (i = from; i > to; i--)
-            ((int*)field_1c)[i] = ((int*)field_1c)[i - 1];
-        ((int*)field_1c)[to] = v;
+            ((int*)condOrder_1c)[i] = ((int*)condOrder_1c)[i - 1];
+        ((int*)condOrder_1c)[to] = v;
         return 1;
     }
     if (to > from) {
-        int v = ((int*)field_1c)[from];
+        int v = ((int*)condOrder_1c)[from];
         for (i = from; i < to; i++)
-            ((int*)field_1c)[i] = ((int*)field_1c)[i + 1];
-        ((int*)field_1c)[to] = v;
+            ((int*)condOrder_1c)[i] = ((int*)condOrder_1c)[i + 1];
+        ((int*)condOrder_1c)[to] = v;
         return 1;
     }
     return 0;
@@ -352,16 +352,16 @@ void* T5BF470::AddEff_5BF830(int a1)
             int* no = (int*)operator new((field_34 + 10) * 4);
             if (field_34 > 0) {
                 memcpy(ni, (int*)array_28, field_34 * sizeof(int*));
-                memcpy(no, (int*)field_2c, field_34 * 4);
+                memcpy(no, (int*)effOrder_2c, field_34 * 4);
                 sub_5F90B0((int*)array_28);
-                sub_5F90B0((void*)field_2c);
+                sub_5F90B0((void*)effOrder_2c);
             }
-            field_2c = (int)no;
+            effOrder_2c = (int)no;
             array_28 = ni;
             field_34 += 10;
         }
         array_28[count_30] = (int)e;
-        ((int*)field_2c)[count_30] = count_30;
+        ((int*)effOrder_2c)[count_30] = count_30;
         count_30++;
     }
     return e;
@@ -392,17 +392,17 @@ bool T5BF470::Remove_5BF990(int index)
         array_28[i] = array_28[i + 1];
     int pos = count_30;
     for (i = 0; i < count_30; i++) {
-        if (((int*)field_2c)[i] == index) {
+        if (((int*)effOrder_2c)[i] == index) {
             pos = i;
             break;
         }
     }
     for (i = pos; i < count_30; i++)
-        ((int*)field_2c)[i] = ((int*)field_2c)[i + 1];
+        ((int*)effOrder_2c)[i] = ((int*)effOrder_2c)[i + 1];
     count_30--;
     for (i = 0; i < count_30; i++) {
-        if (((int*)field_2c)[i] >= index)
-            ((int*)field_2c)[i]--;
+        if (((int*)effOrder_2c)[i] >= index)
+            ((int*)effOrder_2c)[i]--;
     }
     return true;
 }
@@ -422,17 +422,17 @@ int T5BF470::Move_5BFA60(int from, int to)
         return 0;
     int i;
     if (to < from) {
-        int v = ((int*)field_2c)[from];
+        int v = ((int*)effOrder_2c)[from];
         for (i = from; i > to; i--)
-            ((int*)field_2c)[i] = ((int*)field_2c)[i - 1];
-        ((int*)field_2c)[to] = v;
+            ((int*)effOrder_2c)[i] = ((int*)effOrder_2c)[i - 1];
+        ((int*)effOrder_2c)[to] = v;
         return 1;
     }
     if (to > from) {
-        int v = ((int*)field_2c)[from];
+        int v = ((int*)effOrder_2c)[from];
         for (i = from; i < to; i++)
-            ((int*)field_2c)[i] = ((int*)field_2c)[i + 1];
-        ((int*)field_2c)[to] = v;
+            ((int*)effOrder_2c)[i] = ((int*)effOrder_2c)[i + 1];
+        ((int*)effOrder_2c)[to] = v;
         return 1;
     }
     return 0;
@@ -441,7 +441,7 @@ int T5BF470::Move_5BFA60(int from, int to)
 
 // 0x5BFAF0 — assign the +0x14 name string (0x499C40).
 MATCH_FUNC(0x5BFAF0)
-void T5BF470::M_5BFAF0(int a1)
+void T5BF470::SetName_5BFAF0(int a1)
 {
     sub_499C40((char*)this + 0x14, a1);
 }
@@ -463,7 +463,7 @@ MATCH_FUNC(0x5BFB30)
 void T5BF470::SetText_5BFB30(int text, int id)
 {
     sub_499C40((char*)this + 0xc, text);
-    field_10 = id;
+    textId_10 = id;
 }
 
 // 0x5BFB50 — set the state; an active objective trigger posts 0x8A once.
@@ -471,9 +471,9 @@ void T5BF470::SetText_5BFB30(int text, int id)
 MATCH_FUNC(0x5BFB50)
 void T5BF470::SetState_5BFB50(int state)
 {
-    if (field_0 != state) {
-        field_0 = state;
-        if (field_5 && !OWNER_5BF470->flag_04) {
+    if (state_0 != state) {
+        state_0 = state;
+        if (active_5 && !OWNER_5BF470->flag_04) {
             g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
             OWNER_5BF470->flag_04 = 1;
         }
@@ -522,7 +522,7 @@ char T5BF470::Get_5BFC00()
 // 0x5BFC10 — a trigger was removed: fix the effects' trigger indices.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFC10)
-void T5BF470::M_5BFC10(int removed)
+void T5BF470::FixIndex_5BFC10(int removed)
 {
     for (int i = 0; i < count_30; i++)
         EFF_5BF470(i)->Adjust_5BEC40(removed);

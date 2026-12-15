@@ -7,8 +7,8 @@
 class C_cluster_4B4550 {
 public:
     char pad_00[0x164];
-    void* handle_164;             // +0x164
+    void* himc_164;             // +0x164
 
-    int M_4B4550();
-    void M_5ED9E8();
+    int GetImeOpenStatus_4B4550();
+    void ImmGetOpenStatus_5ED9E8();
 };

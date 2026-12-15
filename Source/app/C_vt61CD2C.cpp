@@ -200,7 +200,7 @@ char C_vt61CD2C::Update_407650()
     {
     case 3:
         if (M_4079B0() == 1 && unit_08->Act_52BDA0() != 0 &&
-            unit_08->Act_52BDA0()->Get_412BD0() != 0x2c7)
+            unit_08->Act_52BDA0()->Order_412BD0() != 0x2c7)
         {
             SetState_4075D0(1);
             break;
@@ -215,14 +215,14 @@ char C_vt61CD2C::Update_407650()
             int a = 0;
             int b = -1;
             int c = 0;
-            if (unit_08->Act_52BDA0() != 0 && unit_08->Act_52BDA0()->Get_412BD0() == 0x2c7)
+            if (unit_08->Act_52BDA0() != 0 && unit_08->Act_52BDA0()->Order_412BD0() == 0x2c7)
             {
                 a = 1;
-                if (unit_08->Act_52BDA0()->F_419810() == 1)
+                if (unit_08->Act_52BDA0()->HasPath_419810() == 1)
                 {
                     b = unit_08->Act_52BDA0()->field_184;
-                    c = unit_08->Act_52BDA0()->F_419960();
-                    unit_08->Act_52BDA0()->F_419980();
+                    c = unit_08->Act_52BDA0()->PathHasFlags_419960();
+                    unit_08->Act_52BDA0()->FreePath_419980();
                 }
                 else
                 {

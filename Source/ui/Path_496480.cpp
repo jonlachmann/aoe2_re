@@ -61,8 +61,8 @@ void Path_496480_Sys::Step_494970(int a)
     }
     open[a].lnext = 0;
     for (int i = 0; i < closed[a].count; i++) {
-        closed[a].data[i]->f1c = -1;
-        closed[a].data[i]->f20 = -1;
+        closed[a].data[i]->obstacle_1c = -1;
+        closed[a].data[i]->vertex_20 = -1;
     }
 }
 
@@ -79,15 +79,15 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
         on = 0;
     if (n <= 0)
         on = 0;
-    f88 = on;
+    ignore_on_88 = on;
     mask ^= 0xff;
-    f8c = 0;
+    ignore_count_8c = 0;
     if (on) {
         for (int i = 0; i < n; i++)
             AddIgnore_494BF0(ids[i]);
         for (int j = 0; j < n; j++) {
             Unit_4954F0* u = g_app_6645c4->World()->Get_5EA420(ids[j]);
-            if (u && u->info && u->info->rx == 0.5f && u->info->ry == 0.5f) {
+            if (u && u->info && u->info->radius_x_34 == 0.5f && u->info->radius_y_38 == 0.5f) {
                 if ((float)fmod(u->x, 1.0) == g_61c588 && (float)fmod(u->y, 1.0) == g_61c588) {
                     int x = (int)floor(u->x);
                     int y = (int)floor(u->y);
@@ -105,17 +105,17 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
 MATCH_FUNC(0x494BF0)
 void Path_496480_Sys::AddIgnore_494BF0(int id)
 {
-    if (f8c == f90) {
-        f90 += 16;
-        int* nb = (int*)operator new(f90 * 4);
-        if (f94) {
-            memcpy(nb, f94, f8c * 4);
-            operator delete(f94);
+    if (ignore_count_8c == ignore_cap_90) {
+        ignore_cap_90 += 16;
+        int* nb = (int*)operator new(ignore_cap_90 * 4);
+        if (ignore_ids_94) {
+            memcpy(nb, ignore_ids_94, ignore_count_8c * 4);
+            operator delete(ignore_ids_94);
         }
-        f94 = nb;
+        ignore_ids_94 = nb;
     }
-    f94[f8c] = id;
-    f8c++;
+    ignore_ids_94[ignore_count_8c] = id;
+    ignore_count_8c++;
 }
 #pragma function(memcpy)
 
@@ -484,10 +484,10 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
     if (map->rows[y][x] & mask) {
         int key = ((x | 0xfffc0000) << 8) | y;
         int i;
-        for (i = 0; i < f8c; i++)
-            if (f94[i] == key)
+        for (i = 0; i < ignore_count_8c; i++)
+            if (ignore_ids_94[i] == key)
                 break;
-        if (i == f8c) {
+        if (i == ignore_count_8c) {
             Box_4954F0 b;
             b.x0 = x - r;
             b.y0 = y - r;
@@ -533,27 +533,27 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
         return;
     for (int n = 0; n < t->count; n++) {
         Unit_4954F0* u = t->units[n];
-        if (u->info->f3c > g_61c584) {
+        if (u->info->height_3c > g_61c584) {
             if (u->Vf2E0(a9) == 0) {
                 int i;
-                for (i = 0; i < f8c; i++)
-                    if (u->id == f94[i])
+                for (i = 0; i < ignore_count_8c; i++)
+                    if (u->id == ignore_ids_94[i])
                         break;
                 int j;
                 for (j = 0; j < cnt; j++)
                     if (u->id == list[j])
                         break;
-                if ((i >= f8c && u->Vf28C() == 0) || j < cnt) {
+                if ((i >= ignore_count_8c && u->Vf28C() == 0) || j < cnt) {
                     Box_4954F0 b;
                     b.id = u->id;
-                    float rx = u->info->rx;
-                    float ry = u->info->ry;
+                    float rx = u->info->radius_x_34;
+                    float ry = u->info->radius_y_38;
                     b.x0 = u->x - rx - r;
                     b.y0 = u->y - ry - r;
                     b.x1 = rx + u->x + r;
                     b.y1 = ry + u->y + r;
                     int k;
-                    if (idx != 0 && u->info->rx <= g_61c588 && u->info->ry <= g_61c588)
+                    if (idx != 0 && u->info->radius_x_34 <= g_61c588 && u->info->radius_y_38 <= g_61c588)
                         k = *idx;
                     else
                         k = FindObs_495880(&b.x0, &b.x1);
@@ -712,7 +712,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
     if (parent != 0) {
         float dx = parent->x - p->x;
         float dy = parent->y - p->y;
-        g = (float)sqrt(dx * dx + dy * dy) + parent->f18;
+        g = (float)sqrt(dx * dx + dy * dy) + parent->g_18;
     } else
         g = 0.0f;
     if (goal != 0) {
@@ -729,12 +729,12 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
             float f = h + g;
             for (n = open[a].lnext; n != 0; n = n->lnext) {
                 if (Abs_495AD0(p->x - n->x) < g_61d998 && Abs_495AD0(p->y - n->y) < g_61d998) {
-                    if (n->f18 <= g)
+                    if (n->g_18 <= g)
                         return 0;
                     Remove_495F80(a, n);
                     break;
                 }
-                if (after == 0 && n->f18 + n->f14 > f)
+                if (after == 0 && n->g_18 + n->h_14 > f)
                     after = n->lprev;
             }
             if (n == 0) {
@@ -743,7 +743,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
                     Node_496480** e = &closed[a].data[last];
                     for (Node_496480** it = closed[a].data; it != e; it++) {
                         Node_496480* m = *it;
-                        if (Abs_495AD0(p->x - m->x) < g_61d998 && Abs_495AD0(p->y - m->y) < g_61d998 && m->f18 <= g)
+                        if (Abs_495AD0(p->x - m->x) < g_61d998 && Abs_495AD0(p->y - m->y) < g_61d998 && m->g_18 <= g)
                             return 0;
                     }
                 }
@@ -752,19 +752,19 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
     } else if (b && obsI >= 0 && vert >= 0) {
         float f = h + g;
         for (n = open[a].lnext; n != 0; n = n->lnext) {
-            if (n->f1c == obsI && n->f20 == vert) {
-                if (n->f18 <= g)
+            if (n->obstacle_1c == obsI && n->vertex_20 == vert) {
+                if (n->g_18 <= g)
                     return 0;
                 Remove_495F80(a, n);
                 break;
             }
-            if (after == 0 && n->f18 + n->f14 > f)
+            if (after == 0 && n->g_18 + n->h_14 > f)
                 after = n->lprev;
         }
         if (n == 0) {
             for (int i = 0; i < closed[a].count; i++) {
                 Node_496480* m = closed[a].data[i];
-                if (m->f1c == obsI && m->f20 == vert && m->f18 <= g)
+                if (m->obstacle_1c == obsI && m->vertex_20 == vert && m->g_18 <= g)
                     return 0;
             }
         }
@@ -778,20 +778,20 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
         node = (Node_496480*)operator new(0x28);
     if (node == 0)
         return 0;
-    node->f14 = h;
-    node->f18 = g;
+    node->h_14 = h;
+    node->g_18 = g;
     node->next = parent;
     *(Pt2_496480*)node = *p;
-    node->f1c = obsI;
-    node->f20 = vert;
+    node->obstacle_1c = obsI;
+    node->vertex_20 = vert;
     node->f24 = c;
     node->lnext = 0;
     node->lprev = 0;
     if (b) {
         if (after == 0) {
-            float f = node->f18 + node->f14;
+            float f = node->g_18 + node->h_14;
             after = &open[a];
-            while (after->lnext != 0 && after->lnext->f18 + after->lnext->f14 < f)
+            while (after->lnext != 0 && after->lnext->g_18 + after->lnext->h_14 < f)
                 after = after->lnext;
         }
         node->lnext = after->lnext;
@@ -899,9 +899,9 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
             }
         }
         if (g != 0) {
-            if (node->f14 < bestDist) {
+            if (node->h_14 < bestDist) {
                 best = node;
-                bestDist = node->f14;
+                bestDist = node->h_14;
             }
             map->Line_49BF00(node->x, node->y, g->x, g->y, p7);
             if (!map->Clear_49C310(node->x, node->y, g->x, g->y, 0x40, p10, p11, p12)) {
@@ -915,14 +915,14 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
             if (node->f24 == 1 && i == 0) continue;
             if (node->f24 == 2 && i == 3) continue;
             if (node->f24 == 3 && i == 2) continue;
-            if (node->f20 == 0 && i == 0) continue;
-            if (node->f20 == 1 && i == 2) continue;
-            if (node->f20 == 2 && i == 1) continue;
-            if (node->f20 == 3 && i == 3) continue;
+            if (node->vertex_20 == 0 && i == 0) continue;
+            if (node->vertex_20 == 1 && i == 2) continue;
+            if (node->vertex_20 == 2 && i == 1) continue;
+            if (node->vertex_20 == 3 && i == 3) continue;
             Pt2_496480 out;
             int hit;
             int side;
-            if (!o->Ray_493860((Pt2_496480*)node, i, node->f1c, &out, &hit, &side)) {
+            if (!o->Ray_493860((Pt2_496480*)node, i, node->obstacle_1c, &out, &hit, &side)) {
                 *ok = 1;
                 if (!o->PolyRay_493C50((Pt2_496480*)node, i, &out, &side))
                     continue;
@@ -942,7 +942,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
                 for (j = 0; j < n; j++) {
                     Pt3_496480* last = &paths[j].pts[paths[j].count - 1];
                     if (Abs_495AD0(node->x - last->x) < 0.01f && Abs_495AD0(node->y - last->z) < 0.01f) {
-                        if (paths[j].cost < node->f18)
+                        if (paths[j].cost < node->g_18)
                             goto next;
                         break;
                     }
@@ -952,7 +952,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
                 else
                     paths[j].count = 0;
                 Build_497C80(&paths[j], node, p7, p10, p11, p12);
-                SetCost_497620(&paths[j], node->f18);
+                SetCost_497620(&paths[j], node->g_18);
                 if (arr != 0)
                     arr[j] = side;
             } else {
@@ -1042,7 +1042,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     Obj_496480* target;
     float distSq;
     if (targetId >= 0)
-        target = ((ObjTab_496480*)g_6645c4->field_41c)->Get_5EA420(targetId);
+        target = ((ObjTab_496480*)g_6645c4->world_41C)->Get_5EA420(targetId);
     else
         target = 0;
     if (target) {
@@ -1063,7 +1063,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     else
         map->Set_49C2F0(0, 0.0f);
     map->Reset_49BCC0();
-    map->Set_49C270(f88, f94, f8c);
+    map->Set_49C270(ignore_on_88, ignore_ids_94, ignore_count_8c);
 
     if (mode == 0 || mode == 1) {
         if (Direct_496100(&start, &goal, p7, targetId, radius, path, p10, p11, p12)) {
@@ -1286,14 +1286,14 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     goto finish;
                 }
             }
-            if (node->f14 < bestDist) {
+            if (node->h_14 < bestDist) {
                 best = node;
-                bestDist = node->f14;
+                bestDist = node->h_14;
             }
             int hitObs = -1;
             Pt2_496480 pt;
             int hitVert;
-            char hasSub = node->f20 >= 0;
+            char hasSub = node->vertex_20 >= 0;
             if (!Walk_496040(!hasSub, node, &goal, &pt, &hitObs, &hitVert)) {
                 map->Line_49BF00(node->x, node->y, goal.x, goal.y, p7);
                 if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12)) {
@@ -1301,8 +1301,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     found = 1;
                     goto finish;
                 }
-                if (goalObs >= 0 && goalObs == node->f1c && hasSub && obs[goalObs]->Find_4937A0(node->f20) >= 0) {
-                    goalIdx = obs[goalObs]->Find_4937A0(node->f20);
+                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(node->vertex_20) >= 0) {
+                    goalIdx = obs[goalObs]->Find_4937A0(node->vertex_20);
                     if (goalIdx < 0)
                         node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
                     found = 1;
@@ -1311,13 +1311,13 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             }
             if (hitObs < 0)
                 continue;
-            if (hitObs == node->f1c && node->f20 >= 0)
+            if (hitObs == node->obstacle_1c && node->vertex_20 >= 0)
                 continue;
             {
                 Node_496480* nd = Add_495AD0(0, 0, node, &pt, &goal, hitObs, -1, -1, 0);
-                if (nd->f14 < bestDist) {
+                if (nd->h_14 < bestDist) {
                     best = nd;
-                    bestDist = nd->f14;
+                    bestDist = nd->h_14;
                 }
                 int cnt = obs[hitObs]->count;
                 int half = cnt / 2;
@@ -1338,7 +1338,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                         b = 0;
                 }
                 if (cnt % 2 == 1) {
-                    if (na && (!nb || na->f18 < nb->f18))
+                    if (na && (!nb || na->g_18 < nb->g_18))
                         Add_495AD0(0, 1, na, &obs[hitObs]->pts[a], &goal, hitObs, a, -1, 0);
                     else if (nb)
                         Add_495AD0(0, 1, nb, &obs[hitObs]->pts[b], &goal, hitObs, b, -1, 0);

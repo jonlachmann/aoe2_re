@@ -50,17 +50,17 @@ struct T45DFCaps {
     int pad_10[0x5b];
 };
 struct T45DFObjVtbl {
-    void* slot_00;
-    void* slot_04;
+    void* QueryInterface;         // +0x00
+    void* AddRef;                 // +0x04
     int (__stdcall *Release)(T45DFObj* self);                      // +0x08
-    void* slot_0c;
+    void* Compact;                // +0x0C
     int (__stdcall *CreateClipper)(T45DFObj* self, int flags, T45DFClip** out, void* outer); // +0x10
     int (__stdcall *CreatePalette)(T45DFObj* self, int flags, T45DFPalEntry* pe, T45DFPal** out, void* outer); // +0x14
     int (__stdcall *CreateSurface)(T45DFObj* self, T45DFSurfDesc* sd, T45DFSurf** out, void* outer); // +0x18
-    void* slot_1c;
+    void* DuplicateSurface;       // +0x1C
     int (__stdcall *EnumDisplayModes)(T45DFObj* self, int a1, int a2, void* ctx, int cb); // +0x20
-    void* slot_24;
-    void* slot_28;
+    void* EnumSurfaces;           // +0x24
+    void* FlipToGDISurface;       // +0x28
     int (__stdcall *GetCaps)(T45DFObj* self, T45DFCaps* hw, T45DFCaps* hel); // +0x2C
     int (__stdcall *GetDisplayMode)(T45DFObj* self, T45DFSurfDesc* sd); // +0x30
     void* slot_34[6];
@@ -91,7 +91,7 @@ struct T45DFPalVtbl {
     void* slot_00[2];
     int (__stdcall *Release)(T45DFPal* self);                   // +0x08
     void* slot_0c[3];
-    int (__stdcall *GetEntries)(T45DFPal* self, int flags, int base, int n, T45DFPalEntry* pe); // +0x18
+    int (__stdcall *SetEntries)(T45DFPal* self, int flags, int base, int n, T45DFPalEntry* pe); // +0x18 (IDirectDrawPalette::SetEntries; +0x10 is GetEntries)
 };
 struct T45DFPal { T45DFPalVtbl* lpVtbl; };
 // IDirectDrawClipper-shaped.
@@ -108,9 +108,9 @@ struct T45DFClip { T45DFClipVtbl* lpVtbl; };
 class S_45FB60 {
 public:
     char pad_00[0x3c];
-    void* field_3c;               // +0x3C back-buffer surface
+    void* Surface_3C;               // +0x3C back-buffer surface
     char pad_40[0xf4 - 0x40];
-    int field_f4;                 // +0xF4 draw-area active flag (cleared by Clear_45EA60)
+    int Restored_F4;                 // +0xF4 draw-area active flag (cleared by Clear_45EA60)
     char pad_f8[0x208 - 0xf8];
     S_45FB60(char* name, int a2);
     char Restore_45FC30();
@@ -128,63 +128,63 @@ struct T45DFNode {
 
 class C_cluster_45DF20 {
 public:
-    void* field_00;               // +0x00 hinstance
-    void* field_04;               // +0x04 hwnd
-    void* field_08;               // +0x08 GDI palette (or 0)
-    S_45FB60* field_0c;           // +0x0C primary screen object
-    S_45FB60* field_10;           // +0x10 secondary screen object
-    T45DFNode* field_14;          // +0x14 draw-area list
-    T45DFObj* field_18;           // +0x18 IDirectDraw
-    T45DFSurf* field_1c;          // +0x1C primary surface
-    T45DFClip* field_20;          // +0x20 clipper
-    T45DFPal* field_24;           // +0x24 palette
-    int field_28;                 // +0x28
-    int field_2c;                 // +0x2C width
-    int field_30;                 // +0x30 height
-    int field_34;                 // +0x34 bpp
-    int field_38;                 // +0x38 error code
-    char field_3c;                // +0x3C fullscreen (1/2)
-    char field_3d;                // +0x3D mode (1/2)
+    void* hinst_00;               // +0x00 hinstance
+    void* hwnd_04;               // +0x04 hwnd
+    void* gdi_pal_08;               // +0x08 GDI palette (or 0)
+    S_45FB60* back_area_0c;       // +0x0C "Back Buffer" draw area (0x45EAE0)
+    S_45FB60* primary_area_10;    // +0x10 "Primary Surface" draw area (DirectDraw only)
+    T45DFNode* areas_14;          // +0x14 draw-area list
+    T45DFObj* ddraw_18;           // +0x18 IDirectDraw
+    T45DFSurf* primary_1c;          // +0x1C primary surface
+    T45DFClip* clipper_20;          // +0x20 clipper
+    T45DFPal* palette_24;           // +0x24 palette
+    int sysmem_28;                 // +0x28
+    int width_2c;                 // +0x2C width
+    int height_30;                 // +0x30 height
+    int bpp_34;                 // +0x34 bpp
+    int error_38;                 // +0x38 error code
+    char draw_type_3c;                // +0x3C fullscreen (1/2)
+    char screen_mode_3d;                // +0x3D mode (1/2)
     char pad_3e[2];
-    int field_40;                 // +0x40 display mode set
+    int mode_set_40;                 // +0x40 display mode set
     int field_44;                 // +0x44
     int field_48;                 // +0x48
     int field_4c;                 // +0x4C
     int field_50;                 // +0x50
-    int field_54;                 // +0x54 640x480x8 (also: GDI probe flag)
-    int field_58;                 // +0x58 800x600x8
-    int field_5c;                 // +0x5C 1024x768x8
-    int field_60;                 // +0x60 1280x1024x8
-    int field_64;                 // +0x64 1600x1200x8
-    int field_68;                 // +0x68 320x200x8
-    int field_6c;                 // +0x6C 320x240x8
-    int field_70;                 // +0x70 320x200x16
-    int field_74;                 // +0x74 320x240x16
-    int field_78;                 // +0x78 640x480x16
-    int field_7c;                 // +0x7C 800x600x16
-    int field_80;                 // +0x80 1024x768x16
+    int has_640x480x8_54;                 // +0x54 640x480x8 (also: GDI probe flag)
+    int has_800x600x8_58;                 // +0x58 800x600x8
+    int has_1024x768x8_5c;                 // +0x5C 1024x768x8
+    int has_1280x1024x8_60;                 // +0x60 1280x1024x8
+    int has_1600x1200x8_64;                 // +0x64 1600x1200x8
+    int has_320x200x8_68;                 // +0x68 320x200x8
+    int has_320x240x8_6c;                 // +0x6C 320x240x8
+    int has_320x200x16_70;                 // +0x70 320x200x16
+    int has_320x240x16_74;                 // +0x74 320x240x16
+    int has_640x480x16_78;                 // +0x78 640x480x16
+    int has_800x600x16_7c;                 // +0x7C 800x600x16
+    int has_1024x768x16_80;                 // +0x80 1024x768x16
     int field_84;                 // +0x84
-    int field_88;                 // +0x88 320x200x24
-    int field_8c;                 // +0x8C 320x240x24
-    int field_90;                 // +0x90 640x480x24
-    int field_94;                 // +0x94 800x600x24
-    int field_98;                 // +0x98 1024x768x24
+    int has_320x200x24_88;                 // +0x88 320x200x24
+    int has_320x240x24_8c;                 // +0x8C 320x240x24
+    int has_640x480x24_90;                 // +0x90 640x480x24
+    int has_800x600x24_94;                 // +0x94 800x600x24
+    int has_1024x768x24_98;                 // +0x98 1024x768x24
     int field_9c;                 // +0x9C
-    int field_a0;                 // +0xA0 320x200x32
-    int field_a4;                 // +0xA4 320x240x32
-    int field_a8;                 // +0xA8 640x480x32
-    int field_ac;                 // +0xAC 800x600x32
-    int field_b0;                 // +0xB0 1024x768x32
+    int has_320x200x32_a0;                 // +0xA0 320x200x32
+    int has_320x240x32_a4;                 // +0xA4 320x240x32
+    int has_640x480x32_a8;                 // +0xA8 640x480x32
+    int has_800x600x32_ac;                 // +0xAC 800x600x32
+    int has_1024x768x32_b0;                 // +0xB0 1024x768x32
     int field_b4;                 // +0xB4
-    T45DFPalEntry field_b8[256];  // +0xB8 palette entries (to 0x4B8)
+    T45DFPalEntry pal_entries_b8[256];  // +0xB8 palette entries (to 0x4B8)
 
     void M_5ECE5C();
-    void M_45DF20(int a1);
+    void EnumModes_45DF20(int a1);
     static int __stdcall EnumModesCb_45DFE0(T45DFSurfDesc* sd, C_cluster_45DF20* ctx);
     int HasMode_45E2C0(int w, int h, int bpp);
-    int M_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
+    int Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
                  int w, int h, int flag);
-    int M_45EAE0();
+    int CreateSurfaces_45EAE0();
     void Clear_45EA60();
     char Restore_45E930();
     void Present_45EF10(T45DFRect* r);
@@ -192,7 +192,7 @@ public:
     void Clear_45E8F0();
     void Release_45EA80();
     void Shutdown_45DE90();
-    void M_45EE50(void* a1, int a2, int a3, int a4);
+    void PaletteChanged_45EE50(void* a1, int a2, int a3, int a4);
     int Realize_45EE80(void* a1, int a2, int a3, int a4);
     int Lost_45F0A0(int hr);
     int Fail_45F0F0(int hr);
@@ -201,7 +201,7 @@ public:
     int Nearest_45F650(int r, int g, int b);
     void Hook_45F6F0(int start, int count, T45DFPalEntry* pal);
     C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
-    void M_45F8A0();                  // 0x45F8A0
+    void SetPaletteEntries_45F8A0();            // 0x45F8A0 push +0xB8 into the DirectDraw palette
 };
 
 // 0x45EDE0 view of the display device (same object as C_cluster_45DF20: +0x2C width, +0x30 height, +0x3C/+0x3D modes).
@@ -209,15 +209,15 @@ public:
 class S45EDE0 {
 public:
     char pad_00[4];
-    void* field_04;                 // +0x04 pair source
+    void* hwnd_04;                 // +0x04 pair source
     char pad_08[0x0c - 0x08];
-    T45EDE0Sub* field_0c;           // +0x0C receiver
-    T45EDE0Sub* field_10;           // +0x10 optional receiver
+    T45EDE0Sub* back_area_0c;           // +0x0C receiver
+    T45EDE0Sub* primary_area_10;           // +0x10 optional receiver
     char pad_14[0x2c - 0x14];
-    int field_2c;                   // +0x2C pair A
-    int field_30;                   // +0x30 pair B
+    int width_2c;                   // +0x2C pair A
+    int height_30;                   // +0x30 pair B
     char pad_34[0x3c - 0x34];       // +0x34..+0x3C
-    unsigned char field_3c;         // +0x3C mode
-    unsigned char field_3d;         // +0x3D mode
-    void M_45EDE0(int a1, int a2, int a3, int a4);
+    unsigned char draw_type_3c;         // +0x3C mode
+    unsigned char screen_mode_3d;         // +0x3D mode
+    void Resize_45EDE0(int a1, int a2, int a3, int a4);
 };

@@ -83,7 +83,7 @@ public:
     G7AB0Obj* FindNear_5C7AB0(int x, int y);   // 0x5C7AB0
     int Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level, int need_id);
     bool Key_5C84A0(int group, int idx, unsigned char* keys);
-    void M_5E2760(int code, float x, float y, int a, int b, int c);
+    void Mark_5E2760(int code, float x, float y, int a, int b, int c);
     void Flare_5C53E0(float x, float y);
     void Waypoint_5C5440(float x, float y);
     void M_5E2850();

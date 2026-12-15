@@ -23,7 +23,7 @@ class T629C5CCmd {
 public:
     void Order_58E4A0(C_vt61CE24** objs, int n, int kind, int a, C_vt61CE24* target, float x, float y, int b);
     void Order_58E5E0(C_vt61CE24** objs, int n, float x, float y, int kind, int target);
-    void M_58E080(C_vt61CE24* o);
+    void Send106_58E080(C_vt61CE24* o);
     // Base command object (game/C_vt61E8A0) senders, as 0x570BF0 calls them.
     void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float x, float y);
     void Send1F_43DDF0(int* ids, short n, short m, unsigned char* a, unsigned char* b, int flag);
@@ -127,10 +127,10 @@ public:
     int M_40D280(int p);
     int M_40D2D0(int p);
     int M_40CF70(int p);
-    int M_40CCC0(int p, int kind);
+    int Get_40CCC0(int p, int kind);
     void Nop_408050(int p, int v);   // COMDAT-folded empty `ret 8`
-    void M_40CFB0(int p, int v);
-    void M_40CD50(int p, int kind, int v);
+    void Set_40CFB0(int p, int v);
+    void Add_40CD50(int p, int kind, int v);
 };
 class T629C5CRetask {
 public:
@@ -166,7 +166,7 @@ public:
     int Radius_564E80(int kind);
     int Pick_56A0A0(void* u);     // best target id for unit u, < 0 none
     void Fail_565100(int type, int x, int y, int a);
-    void M_565B70(int v);
+    void SetInt_565B70(int v);
     void Check_567C90();
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
     int Mark_567020(int k, int id, char v);
@@ -178,7 +178,7 @@ public:
                        unsigned char kind, short fc, unsigned char fe, unsigned int time, int f14);
     void Set_567770(int index, unsigned char value);
     void Set_567790(int index, unsigned char value);
-    void M_5677B0(int a, int b);
+    void Hit_5677B0(int a, int b);
     int Add_5654B0(unsigned char b4, unsigned char x0, unsigned char y0, unsigned char x1,
                    unsigned char y1, unsigned char player, unsigned char kind, short fc,
                    unsigned char fe, unsigned int time, int f14);
@@ -304,7 +304,7 @@ public:
 };
 
 // A unit's +0x6C action (C_vt61D5A8 accessors).
-class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); void M_417040(int player, int* ids, int* n, int max); };
+class T629C5CAction { public: int Id_5BF820(); int Get_412C00(); int Id_412BD0(); int M_5BFA50(); int M_417220(int id); void Candidates_417040(int player, int* ids, int* n, int max); };
 // World +0x1E4 object (0x5E2CF0): 0x440760 estimates a fight between two id lists
 // (body in gfx/free_gfx.cpp as a stdcall; called as a member from 0x5815E0).
 class T5E2CF0Obj1E4 { public: void Estimate_440760(int* a, int na, int* b, int nb, float* oa, float* ob); };
@@ -313,12 +313,12 @@ class T629C5CUnit : public C_vt61CE24 {
 public:
     T629C5CAction* Get_52BDA0();
     float Dist_52B510(float x, float y, float z);
-    char M_52BDB0(int x, int y);
-    char M_52BEA0();
+    char Sound_52BDB0(int x, int y);
+    char Sound_52BEA0();
     float Dist_52B460(C_vt61CE24* o);
 };
 // The world unit group returned by 0x5EB0F0.
-class T629C5CWorldGroup { public: int M_46E810(int a); };
+class T629C5CWorldGroup { public: int IsIdle_46E810(int a); };
 // A tracked-unit record (50 at +0x564, count +0xA14; 0x580950/0x580A20).
 struct T629C5CRec {
     int id;                       // +0x00
@@ -336,6 +336,7 @@ struct T629C5CNodeF30 {
     GPTR(T629C5CNodeF30) next_11c; // +0x11C
     GPTR(T629C5CNodeF30) prev_120; // +0x120
 };
+// engine: TribeTacticalAIModule
 class C_vt629C5C {
 public:
     int vtbl_00;                  // +0x00 0x629C5C
@@ -503,7 +504,7 @@ public:
     T629C5CGroup* Find_57FDA0(int a, int type, int b, int c);
     T629C5CGroup* Near_57FE10(int type, int owner, int maxd, int* pt, int side);
     T629C5CGroup* Nearest_57FF60(int type, int maxd, int* pt);
-    int M_5801A0();
+    int SiteCount_5801A0();
     int Gather_580240(T629C5CGroup* g);
     void Paint_580290(class C_vt620BF8* map);
     void M_580680(int id);
@@ -522,13 +523,13 @@ public:
     int RemoveRec_580A20(int id);
     int M_580BA0();
     bool M_581510(int id);
-    int M_580AF0(int id);         // 0x580AF0 id among recs_564
+    int IsTracked_580AF0(int id);         // 0x580AF0 id among recs_564
     int Get_580E50(int kind);     // 0x580E50 fce8[kind] (0..3) or -1
     int Sum_5812E0();             // 0x5812E0 group +0xF0 total, type 100
     int Sum_581310();             // 0x581310 group +0xF0 total, type 102
     char Contains_583670(int v);  // 0x583670 type-108 group with +0xFC == v
     void Rebalance_581070();
-    void M_581F10();
+    void Rally_581F10();
     int Order_57BED0(int id, float x, float y, float range, int flag);
     int Order_57D850(int id, float x, float y, int target, int owner, int a, int b, int c, int d, int e);
     int CountTraders_583510(int* out);
@@ -541,7 +542,7 @@ public:
     char Usable_5812A0(C_vt61CE24* o);
     int Near_582160(int i, C_vt61CE24* target);
     char Retarget_582250(unsigned int start, unsigned int budget);
-    void M_580BF0(int a, int b, int c);
+    void AllyMessage_580BF0(int a, int b, int c);
     void Send_580E70(int unused, int max, int tid);
     char Retarget_582730(class T582730Unit* u);
     int Cost_582960(short type);
@@ -550,8 +551,8 @@ public:
     int CountOn_5833D0(int target);
     void Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat);
     void Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range, float dist);
-    void M_583DD0(int id);
-    void M_583E60(int id);
+    void Scatter_583DD0(int id);
+    void ScatterFrom_583E60(int id);
     C_vt629C5C* D_571B50(int flags);   // 0x571B50 scalar deleting dtor (slot 0)
     int Get_579580();
     int Get_579590();

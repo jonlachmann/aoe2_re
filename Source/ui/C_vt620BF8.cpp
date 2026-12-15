@@ -39,22 +39,22 @@ WIP_FUNC(0x473410)
 C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
 {
     int size;
-    field_4 = a1;
+    row_width_4 = a1;
     size = a1 * a2;
-    field_8 = a2;
-    field_c = 0;
-    field_10 = 0;
+    rows_8 = a2;
+    origin_x_c = 0;
+    origin_y_10 = 0;
     *(int*)this = 0x620BF8;
-    field_14 = (char*)Hook_5F8F60(size);
-    memset((void*)field_14, a3 & 0xff, size);
-    field_18 = (char**)Hook_5F8F60(field_8 * 4);
-    if (field_18 != 0)
+    buffer_14 = (char*)Hook_5F8F60(size);
+    memset((void*)buffer_14, a3 & 0xff, size);
+    row_ptrs_18 = (char**)Hook_5F8F60(rows_8 * 4);
+    if (row_ptrs_18 != 0)
     {
-        for (int i = 0, off = 0; i < field_8; i++, off += field_4)
+        for (int i = 0, off = 0; i < rows_8; i++, off += row_width_4)
         {
             int addr = off;
-            addr = addr + (int)field_14;
-            field_18[i] = (char*)addr;
+            addr = addr + (int)buffer_14;
+            row_ptrs_18[i] = (char*)addr;
         }
     }
     return this;
@@ -80,10 +80,10 @@ MATCH_FUNC(0x4734D0)
 void C_vt620BF8::Dtor_4734D0()
 {
     *(int*)this = 0x620bf8;
-    if (field_14)
-        sub_5F90B0(field_14);
-    if (field_18)
-        sub_5F90B0(field_18);
+    if (buffer_14)
+        sub_5F90B0(buffer_14);
+    if (row_ptrs_18)
+        sub_5F90B0(row_ptrs_18);
 }
 
 // 0x473500 — fill the whole width*count buffer with the low byte of value.
@@ -91,7 +91,7 @@ void C_vt620BF8::Dtor_4734D0()
 MATCH_FUNC(0x473500)
 int C_vt620BF8::Fill_473500(int value)
 {
-    memset(field_14, value & 0xff, field_8 * field_4);
+    memset(buffer_14, value & 0xff, rows_8 * row_width_4);
     return 1;
 }
 #pragma function(memset)
@@ -100,14 +100,14 @@ int C_vt620BF8::Fill_473500(int value)
 MATCH_FUNC(0x473540)
 void C_vt620BF8::Save_473540(int fd)
 {
-    sub_4BEBD0(fd, (char*)&field_4, 4);
-    sub_4BEBD0(fd, (char*)&field_8, 4);
-    sub_4BEBD0(fd, (char*)&field_c, 4);
-    sub_4BEBD0(fd, (char*)&field_10, 4);
-    sub_4BEBD0(fd, (char*)&field_24, 1);
-    for (int y = 0; y < field_8; y++)
-        for (int x = 0; x < field_4; x++)
-            sub_4BEBD0(fd, field_18[y] + x, 1);
+    sub_4BEBD0(fd, (char*)&row_width_4, 4);
+    sub_4BEBD0(fd, (char*)&rows_8, 4);
+    sub_4BEBD0(fd, (char*)&origin_x_c, 4);
+    sub_4BEBD0(fd, (char*)&origin_y_10, 4);
+    sub_4BEBD0(fd, (char*)&decay_max_24, 1);
+    for (int y = 0; y < rows_8; y++)
+        for (int x = 0; x < row_width_4; x++)
+            sub_4BEBD0(fd, row_ptrs_18[y] + x, 1);
 }
 
 // 0x4735E0 — load: the counterpart of 0x473540 (cells read one byte at a time).
@@ -115,15 +115,15 @@ MATCH_FUNC(0x4735E0)
 void C_vt620BF8::Load_4735E0(int fd)
 {
     char c;
-    sub_4BE980(fd, (char*)&field_4, 4);
-    sub_4BE980(fd, (char*)&field_8, 4);
-    sub_4BE980(fd, (char*)&field_c, 4);
-    sub_4BE980(fd, (char*)&field_10, 4);
-    sub_4BE980(fd, (char*)&field_24, 1);
-    for (int y = 0; y < field_8; y++)
-        for (int x = 0; x < field_4; x++) {
+    sub_4BE980(fd, (char*)&row_width_4, 4);
+    sub_4BE980(fd, (char*)&rows_8, 4);
+    sub_4BE980(fd, (char*)&origin_x_c, 4);
+    sub_4BE980(fd, (char*)&origin_y_10, 4);
+    sub_4BE980(fd, (char*)&decay_max_24, 1);
+    for (int y = 0; y < rows_8; y++)
+        for (int x = 0; x < row_width_4; x++) {
             sub_4BE980(fd, &c, 1);
-            field_18[y][x] = c;
+            row_ptrs_18[y][x] = c;
         }
 }
 
@@ -131,8 +131,8 @@ void C_vt620BF8::Load_4735E0(int fd)
 MATCH_FUNC(0x473690)
 int C_vt620BF8::Get_473690(int a1, int a2)
 {
-    int row = *(int*)((char*)this->field_18 + 4 * (a2 - this->field_10));
-    int base = row - this->field_c;
+    int row = *(int*)((char*)this->row_ptrs_18 + 4 * (a2 - this->origin_y_10));
+    int base = row - this->origin_x_c;
     return *(unsigned char*)((char*)base + a1);
 }
 
@@ -140,11 +140,11 @@ int C_vt620BF8::Get_473690(int a1, int a2)
 MATCH_FUNC(0x4736C0)
 int C_vt620BF8::Set_4736C0(int a1, int a2, char a3)
 {
-    int x = a1 - this->field_c;
-    int y = a2 - this->field_10;
-    if (x < 0 || y < 0 || x >= this->field_4 || y >= this->field_8)
+    int x = a1 - this->origin_x_c;
+    int y = a2 - this->origin_y_10;
+    if (x < 0 || y < 0 || x >= this->row_width_4 || y >= this->rows_8)
         return 0;
-    *(char*)(this->field_18[y] + x) = a3;
+    *(char*)(this->row_ptrs_18[y] + x) = a3;
     return 1;
 }
 
@@ -153,16 +153,16 @@ int C_vt620BF8::Set_4736C0(int a1, int a2, char a3)
 MATCH_FUNC(0x473710)
 int C_vt620BF8::FillRect_473710(int x1, int y1, int x2, int y2, char value)
 {
-    x1 -= field_c;
-    x2 -= field_c;
-    y1 -= field_10;
-    y2 -= field_10;
-    if (x1 < 0 || y1 < 0 || x1 >= field_4 || y1 >= field_8 ||
-        x2 < 0 || y2 < 0 || x2 >= field_4 || y2 >= field_8)
+    x1 -= origin_x_c;
+    x2 -= origin_x_c;
+    y1 -= origin_y_10;
+    y2 -= origin_y_10;
+    if (x1 < 0 || y1 < 0 || x1 >= row_width_4 || y1 >= rows_8 ||
+        x2 < 0 || y2 < 0 || x2 >= row_width_4 || y2 >= rows_8)
         return 0;
     for (int y = y1; y <= y2; y++)
         for (int x = x1; x <= x2; x++)
-            field_18[y][x] = value;
+            row_ptrs_18[y][x] = value;
     return 1;
 }
 
@@ -171,16 +171,16 @@ int C_vt620BF8::FillRect_473710(int x1, int y1, int x2, int y2, char value)
 MATCH_FUNC(0x4737A0)
 int C_vt620BF8::Raise_4737A0(int x, int y, unsigned char amount)
 {
-    x -= field_c;
-    y -= field_10;
-    if (x < 0 || y < 0 || x >= field_4 || y >= field_8)
+    x -= origin_x_c;
+    y -= origin_y_10;
+    if (x < 0 || y < 0 || x >= row_width_4 || y >= rows_8)
         return 0;
-    unsigned char* p = (unsigned char*)field_18[y] + x;
-    if (*p >= field_24)
+    unsigned char* p = (unsigned char*)row_ptrs_18[y] + x;
+    if (*p >= decay_max_24)
         return 1;
     int v = *p + amount;
-    if (v >= field_24) {
-        *p = field_24 - 1;
+    if (v >= decay_max_24) {
+        *p = decay_max_24 - 1;
         return 1;
     }
     *p = (unsigned char)v;
@@ -193,34 +193,34 @@ int C_vt620BF8::Raise_4737A0(int x, int y, unsigned char amount)
 MATCH_FUNC(0x473820)
 int C_vt620BF8::FillRectAt_473820(int x1, int y1, int x2, int y2, int value)
 {
-    x1 -= field_c;
-    x2 -= field_c;
-    y1 -= field_10;
-    y2 -= field_10;
+    x1 -= origin_x_c;
+    x2 -= origin_x_c;
+    y1 -= origin_y_10;
+    y2 -= origin_y_10;
     if (x1 < 0)
         x1 = 0;
-    else if (x1 >= field_4)
-        x1 = field_4 - 1;
+    else if (x1 >= row_width_4)
+        x1 = row_width_4 - 1;
     if (y1 < 0)
         y1 = 0;
-    else if (y1 >= field_4)
-        y1 = field_4 - 1;
+    else if (y1 >= row_width_4)
+        y1 = row_width_4 - 1;
     if (x2 < 0)
         x2 = 0;
-    else if (x2 >= field_4)
-        x2 = field_4 - 1;
+    else if (x2 >= row_width_4)
+        x2 = row_width_4 - 1;
     if (y2 < 0)
         y2 = 0;
-    else if (y2 >= field_4)
-        y2 = field_4 - 1;
+    else if (y2 >= row_width_4)
+        y2 = row_width_4 - 1;
     for (int y = y1; y <= y2; y++) {
         for (int x = x1; x <= x2; x++) {
-            if ((unsigned char)field_18[y][x] < field_24) {
-                int v = (unsigned char)field_18[y][x] + (unsigned char)value;
-                if (v >= field_24)
-                    field_18[y][x] = field_24 - 1;
+            if ((unsigned char)row_ptrs_18[y][x] < decay_max_24) {
+                int v = (unsigned char)row_ptrs_18[y][x] + (unsigned char)value;
+                if (v >= decay_max_24)
+                    row_ptrs_18[y][x] = decay_max_24 - 1;
                 else
-                    field_18[y][x] = (char)v;
+                    row_ptrs_18[y][x] = (char)v;
             }
         }
     }
@@ -232,12 +232,12 @@ int C_vt620BF8::FillRectAt_473820(int x1, int y1, int x2, int y2, int value)
 MATCH_FUNC(0x473930)
 int C_vt620BF8::Lower_473930(int x, int y, unsigned char amount)
 {
-    x -= field_c;
-    y -= field_10;
-    if (x < 0 || y < 0 || x >= field_4 || y >= field_8)
+    x -= origin_x_c;
+    y -= origin_y_10;
+    if (x < 0 || y < 0 || x >= row_width_4 || y >= rows_8)
         return 0;
-    unsigned char* p = (unsigned char*)field_18[y] + x;
-    if (*p >= field_24)
+    unsigned char* p = (unsigned char*)row_ptrs_18[y] + x;
+    if (*p >= decay_max_24)
         return 1;
     int d = *p - amount;
     *p = (unsigned char)(d < 0 ? 0 : d);
@@ -250,31 +250,31 @@ int C_vt620BF8::Lower_473930(int x, int y, unsigned char amount)
 MATCH_FUNC(0x4739A0)
 int C_vt620BF8::Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount)
 {
-    x1 -= field_c;
-    x2 -= field_c;
-    y1 -= field_10;
-    y2 -= field_10;
+    x1 -= origin_x_c;
+    x2 -= origin_x_c;
+    y1 -= origin_y_10;
+    y2 -= origin_y_10;
     if (x1 < 0)
         x1 = 0;
-    else if (x1 >= field_4)
-        x1 = field_4 - 1;
+    else if (x1 >= row_width_4)
+        x1 = row_width_4 - 1;
     if (y1 < 0)
         y1 = 0;
-    else if (y1 >= field_4)
-        y1 = field_4 - 1;
+    else if (y1 >= row_width_4)
+        y1 = row_width_4 - 1;
     if (x2 < 0)
         x2 = 0;
-    else if (x2 >= field_4)
-        x2 = field_4 - 1;
+    else if (x2 >= row_width_4)
+        x2 = row_width_4 - 1;
     if (y2 < 0)
         y2 = 0;
-    else if (y2 >= field_4)
-        y2 = field_4 - 1;
+    else if (y2 >= row_width_4)
+        y2 = row_width_4 - 1;
     for (int y = y1; y <= y2; y++) {
         for (int x = x1; x <= x2; x++) {
-            if ((unsigned char)field_18[y][x] < field_24) {
-                int d = (unsigned char)field_18[y][x] - amount;
-                field_18[y][x] = (char)(d < 0 ? 0 : d);
+            if ((unsigned char)row_ptrs_18[y][x] < decay_max_24) {
+                int d = (unsigned char)row_ptrs_18[y][x] - amount;
+                row_ptrs_18[y][x] = (char)(d < 0 ? 0 : d);
             }
         }
     }
@@ -286,17 +286,17 @@ MATCH_FUNC(0x473AA0)
 void C_vt620BF8::Set_473AA0(unsigned char value)
 {
     if (value > 0)
-        field_24 = value;
+        decay_max_24 = value;
 }
 
 // 0x473AB0 — largest cell value over the whole width*count buffer.
 MATCH_FUNC(0x473AB0)
 int C_vt620BF8::Max_473AB0()
 {
-    int n = field_8 * field_4;
-    int best = (unsigned char)field_14[0];
+    int n = rows_8 * row_width_4;
+    int best = (unsigned char)buffer_14[0];
     for (int i = 0; i < n; i++) {
-        int v = (unsigned char)field_14[i];
+        int v = (unsigned char)buffer_14[i];
         if (v > best)
             best = v;
     }

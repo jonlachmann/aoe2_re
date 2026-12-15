@@ -15,22 +15,23 @@ class T473CD0 : public TObj498060 { public: T473CD0(int, int, int, int); char p_
 class T474D90 : public TObj498060 { public: T474D90(int, int, int, int); char p_[0x16c - 4]; };
 class T476770 : public TObj498060 { public: T476770(int, int, int, int); char p_[0xc8 - 4]; };
 
+// engine: RGE_Master_Player (DAT civilization: load order 0x498630 = DAT civ struct)
 class C_vt621E20 {
 public:
     char pad_00[4];               // vtable pointer
-    char field_4[0x18 - 0x04];    // +0x04..+0x18
+    char name_04[0x18 - 0x04];    // +0x04..+0x18
     short count_18;               // +0x18 object count
     char pad_1a[0x1c - 0x1a];
     TObj498060** objs_1c;         // +0x1C
-    short field_20;               // +0x20 array count
+    short attr_count_20;               // +0x20 array count
     char pad_22[0x24 - 0x22];
-    int* field_24;                // +0x24 pointer array
-    char field_28;                // +0x28
-    char field_29;                // +0x29
-    short field_2a;               // +0x2A
-    short field_2c;               // +0x2C
+    float* attrs_24;              // +0x24 starting resources (attr_count_20 floats)
+    char icon_set_28;                // +0x28
+    char player_type_29;                // +0x29
+    short tech_tree_2a;               // +0x2A
+    short team_bonus_2c;               // +0x2C
     C_vt621E20* Read_497DA0(void* f);
-    C_vt621E20* M_497E90(int fd);
+    C_vt621E20* LoadCtor_497E90(int fd);
     void Clear_497F40();
     void Load_497FC0(int fd, int a2, int a3);
     void SetCount_498320(short n);

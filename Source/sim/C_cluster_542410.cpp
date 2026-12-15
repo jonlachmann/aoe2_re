@@ -37,7 +37,7 @@ public:
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
 };
-static inline T542410Rates* Rates542410() { return ((T542410World*)g_6645c4->field_41c)->rates_44; }
+static inline T542410Rates* Rates542410() { return ((T542410World*)g_6645c4->world_41C)->rates_44; }
 MATCH_FUNC(0x542410)
 int C_cluster_542410::Rate_542410()
 {

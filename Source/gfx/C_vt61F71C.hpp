@@ -10,16 +10,16 @@
 class C_vt61F71C : public C_vt622060 {
 public:
     char pad_484[0x800 - 0x484];
-    unsigned char field_800;      // +0x800 button set (0..4)
+    unsigned char button_set_800;      // +0x800 button set (0..4)
     char pad_801[3];
-    C_vt621F6C* field_804;        // +0x804 message text
+    C_vt621F6C* text_804;        // +0x804 message text
     C_pnl_btn* buttons_808[3];    // +0x808 buttons (parent code 0/1/2)
 
     int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
     int Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int h, char mode, int text,
                      int bw, int bh, int font);
 
-    int M_44CB40(void* who, int code, int a3, int a4);
+    int Notify_44CB40(void* who, int code, int a3, int a4);
     int M_4A6360(void* who, int code, int a3, int a4);
     C_vt61F71C* D_44C7D0(int flags);   // 0x44C7D0 scalar deleting dtor (slot 0)
 };

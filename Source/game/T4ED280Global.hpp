@@ -4,7 +4,7 @@
 // Global 0x664524 with its 0x422A70 entry.
 class T4ED280Global {
 public:
-    int M_422A70();
+    int GetDisplay_422A70();
     int Get_422E10();
     int Get_42FBC0();
 };

@@ -6,8 +6,8 @@
 struct RmTile_4C2790 {
     char pad0[4];
     unsigned char b4;   // +4
-    unsigned char b5;   // +5 terrain
-    unsigned char b6;   // +6 elevation
+    unsigned char terrain_5;   // +5 terrain
+    unsigned char elevation_6;   // +6 elevation
     char pad7[0x1c - 7];
 };
 class RmMap_4C2790 {

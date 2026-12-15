@@ -14,7 +14,7 @@ S58A130* S58A130::Init_58A130()
 
 // 0x58A150 — install the vtable at 0x62AA3C and forward to 0x58A2F0.
 MATCH_FUNC(0x58A150)
-void C_vt62AA3C::M_58A150()
+void C_vt62AA3C::Dtor_58A150()
 {
     *(void**)this = (void*)0x62AA3C;
     Free_58A2F0();
@@ -197,7 +197,7 @@ public:
 };
 
 MATCH_FUNC(0x58A350)
-void* C_vt62AA3C::Vt_58A350(short mode, int arg)
+void* C_vt62AA3C::MakeTask_58A350(short mode, int arg)
 {
     if (mode != 1)
         return 0;

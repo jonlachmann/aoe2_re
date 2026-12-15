@@ -63,8 +63,8 @@ public:
     int M_58FE93(short i);          // +0x3C dword
     int M_58FECC(short i);          // +0x40 dword
     int M_58FF05(short i);          // +0x2C short as int
-    char* M_58FF3F(short i);        // +0x00 name, default 0x75FBE4
+    char* GetName_58FF3F(short i);        // +0x00 name, default 0x75FBE4
     short M_58FF79(short i);        // +0x32 short
-    void M_58FFB4(short i, short* p0, short* p1, short* p2,
+    void GetCosts_58FFB4(short i, short* p0, short* p1, short* p2,
                   short* p3, short* p4, short* p5);
 };

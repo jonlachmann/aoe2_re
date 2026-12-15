@@ -25,49 +25,49 @@ C_cluster_437740* C_cluster_437740::Init_4373F0()
 // +0x8FC and track its maximum (+0x980/+0x984/+0x988); +0 = slot used.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x437520)
-int C_cluster_437740::M_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
+int C_cluster_437740::Add_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
-    int idx = field_8ec;
-    field_8ec = idx + 1;
+    int idx = next_8ec;
+    next_8ec = idx + 1;
     if (idx + 1 == count)
-        field_8ec = 0;
-    if (records[idx].field_14 != 0)
+        next_8ec = 0;
+    if (records[idx].size_14 != 0)
     {
         R437490Row* r = &records[idx];
-        r->field_0 = 0;
-        r->field_4 = 0;
-        r->field_8 = 0;
-        r->field_10 = 0;
-        r->field_14 = 0;
+        r->order_0 = 0;
+        r->turn_4 = 0;
+        r->seq_8 = 0;
+        r->player_10 = 0;
+        r->size_14 = 0;
         r->field_18 = 0;
-        r->field_1c = -1;
-        if ((void*)r->field_c != 0)
-            operator delete((void*)r->field_c);
-        r->field_c = 0;
+        r->state_1c = -1;
+        if ((void*)r->data_c != 0)
+            operator delete((void*)r->data_c);
+        r->data_c = 0;
     }
     R437490Row* r = &records[idx];
-    r->field_c = (int)operator new(a3 + 1);
-    if ((void*)r->field_c != 0)
-        memcpy((void*)r->field_c, (void*)a2, a3);
-    records[idx].field_14 = a3;
-    records[idx].field_8 = (unsigned char)a5;
-    records[idx].field_4 = a1;
-    records[idx].field_10 = a4;
-    records[idx].field_0 = a4 * 1000 + (unsigned char)a5;
+    r->data_c = (int)operator new(a3 + 1);
+    if ((void*)r->data_c != 0)
+        memcpy((void*)r->data_c, (void*)a2, a3);
+    records[idx].size_14 = a3;
+    records[idx].seq_8 = (unsigned char)a5;
+    records[idx].turn_4 = a1;
+    records[idx].player_10 = a4;
+    records[idx].order_0 = a4 * 1000 + (unsigned char)a5;
     records[idx].field_18 = a6;
-    records[idx].field_1c = -1;
+    records[idx].state_1c = -1;
     if (a7 > 0 && a7 < 9)
     {
         int k = a7 - 1;           // tally rows: table_8fc as [8][4]
-        ((int(*)[4])table_8fc)[k][field_97c]++;
-        if (((int(*)[4])table_8fc)[k][field_97c] > field_980)
+        ((int(*)[4])cmdTally_8fc)[k][tallyCol_97c]++;
+        if (((int(*)[4])cmdTally_8fc)[k][tallyCol_97c] > maxCmds_980)
         {
-            field_980 = ((int(*)[4])table_8fc)[k][field_97c];
-            field_984 = a7;
-            field_988 = a1;
+            maxCmds_980 = ((int(*)[4])cmdTally_8fc)[k][tallyCol_97c];
+            maxPlayer_984 = a7;
+            maxTurn_988 = a1;
         }
     }
-    field_0 = idx;
+    last_0 = idx;
     return 1;
 }
 #endif
@@ -78,12 +78,12 @@ int C_cluster_437740::Tally_4376D0(int row)
 {
     int sum = 0;
     for (int k = 0; k < 4; k++)
-        sum += ((int(*)[4])table_8fc)[row][k];
+        sum += ((int(*)[4])cmdTally_8fc)[row][k];
     return (int)(sum * 0.25);
 }
 
 MATCH_FUNC(0x437710)
-void C_cluster_437740::Get_437710(int* a, int* b, int* c)
+void C_cluster_437740::GetHighest_437710(int* a, int* b, int* c)
 {
     *a = *(int*)((char*)this + 0x980);
     *b = *(int*)((char*)this + 0x984);
@@ -106,14 +106,14 @@ int C_cluster_437740::MarkRecord_437740(unsigned index)
 // 0x437760 — take the first pending row (count nonzero, state -1): return its
 // buffer (also kept in 0x66536C), its count through a1, and mark it.
 MATCH_FUNC(0x437760)
-int C_cluster_437740::M_437760(int* a1)
+int C_cluster_437740::NextPending_437760(int* a1)
 {
     for (unsigned i = 0; i <= field_4; i++)
     {
-        if (records[i].field_14 > 0 && records[i].field_1c == -1)
+        if (records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            g_66536c = records[i].field_c;
-            *a1 = records[i].field_14;
+            g_66536c = records[i].data_c;
+            *a1 = records[i].size_14;
             MarkRecord_437740(i);
             return g_66536c;
         }
@@ -129,19 +129,19 @@ extern int g_665368;              // 0x665368 last taken message buffer (by turn
 // *a2 is nonzero), and mark it. Stale rows (older turn, t > 15) hit the
 // empty 0x4378C0 hook.
 MATCH_FUNC(0x4377C0)
-int C_cluster_437740::M_4377C0(unsigned int t, int* a2)
+int C_cluster_437740::NextForTurn_4377C0(unsigned int t, int* a2)
 {
     unsigned int best = 0xffffffff;
     int found = -1;
     for (unsigned i = 0; i <= field_4; i++)
     {
-        if (records[i].field_0 && records[i].field_14 && records[i].field_1c == -1)
+        if (records[i].order_0 && records[i].size_14 && records[i].state_1c == -1)
         {
-            if ((unsigned)records[i].field_4 < t && t > 0xf)
+            if ((unsigned)records[i].turn_4 < t && t > 0xf)
                 ((T4378C0Hook*)this)->Hook_4378C0();
-            if ((unsigned)records[i].field_0 < best && (unsigned)records[i].field_4 == t)
+            if ((unsigned)records[i].order_0 < best && (unsigned)records[i].turn_4 == t)
             {
-                best = records[i].field_0;
+                best = records[i].order_0;
                 found = i;
             }
         }
@@ -149,8 +149,8 @@ int C_cluster_437740::M_4377C0(unsigned int t, int* a2)
     if (found == -1)
         return 0;
     if (*a2)
-        *a2 = records[found].field_14;
-    g_665368 = records[found].field_c;
+        *a2 = records[found].size_14;
+    g_665368 = records[found].data_c;
     MarkRecord_437740(found);
     return g_665368;
 }
@@ -160,18 +160,18 @@ int C_cluster_437740::M_4377C0(unsigned int t, int* a2)
 // Store +0x110 before +0x10C and assign the result separately from its
 // declaration: then VC6 stores imm 1 and loads `mov al,1` (Scripts/permute.py).
 MATCH_FUNC(0x437880)
-unsigned char C_cluster_437740::M_437880(int a1)
+unsigned char C_cluster_437740::NextSeq_437880(int a1)
 {
-    if (a1 != field_10c)
+    if (a1 != seqTurn_10c)
     {
-        field_110 = 1;
-        field_10c = a1;
+        seq_110 = 1;
+        seqTurn_10c = a1;
         unsigned char r;
         r = 1;
         return r;
     }
-    if ((unsigned char)++field_110 < 0xff)
-        return field_110;
+    if ((unsigned char)++seq_110 < 0xff)
+        return seq_110;
     return 0;
 }
 
@@ -181,16 +181,16 @@ unsigned char C_cluster_437740::M_437880(int a1)
 // Indexed records[i] in every use (no row-pointer local) and one && test:
 // a local row pointer makes VC6 hoist the key into a register.
 MATCH_FUNC(0x437490)
-void C_cluster_437740::M_437490(int key)
+void C_cluster_437740::FlushPlayer_437490(int key)
 {
     Hook_4378C0_V(g_669558, 0x650EAC, key);
     for (unsigned int i = 0; i <= field_4; i++)
     {
-        if (records[i].field_10 == key && records[i].field_14 > 0 && records[i].field_1c == -1)
+        if (records[i].player_10 == key && records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            Hook_4378C0_V(g_669558, 0x650E64, i, records[i].field_8, records[i].field_4,
-                          records[i].field_10, records[i].field_14, records[i].field_18,
-                          records[i].field_0);
+            Hook_4378C0_V(g_669558, 0x650E64, i, records[i].seq_8, records[i].turn_4,
+                          records[i].player_10, records[i].size_14, records[i].field_18,
+                          records[i].order_0);
             this->MarkRecord_437740(i);
         }
     }
@@ -208,21 +208,21 @@ C_cluster_437740* C_cluster_437740::Init_437100(int a1)
     if (a1 < 0x14)
         a1 = 0x14;
     count = a1;
-    field_0 = 0;
+    last_0 = 0;
     field_4 = 0;
-    field_10c = 0;
-    field_8ec = 0;
+    seqTurn_10c = 0;
+    next_8ec = 0;
     field_8f0 = 0;
-    field_110 = 1;
+    seq_110 = 1;
     field_8e8 = 0;
     for (int i = 0; i < 0x1f4; i++)
         table_118[i] = -1;
     for (int j = 0; j < 0x20; j++)
-        table_8fc[j] = 0;
-    field_984 = -1;
-    field_980 = 0;
-    field_988 = -1;
-    field_97c = 0;
+        cmdTally_8fc[j] = 0;
+    maxPlayer_984 = -1;
+    maxCmds_980 = 0;
+    maxTurn_988 = -1;
+    tallyCol_97c = 0;
     field_98c = 0;
     records = 0;
     Resize_437210(count);

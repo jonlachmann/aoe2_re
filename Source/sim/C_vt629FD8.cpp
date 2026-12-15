@@ -134,15 +134,15 @@ int C_vt629FD8::Update_584B90(int a1)
     int id = V_3C(4, 2, 2, -1, -1, 0);
     switch (g_6645c4->Get9BE_4219E0()) {
     case 4:
-        range = ((T584B90Type*)unit_04->field_08)->f2c * 0.33333334f;
+        range = ((T584B90Type*)unit_04->master_08)->f2c * 0.33333334f;
         break;
     case 3:
-        range = ((T584B90Type*)unit_04->field_08)->f2c * 0.5f;
+        range = ((T584B90Type*)unit_04->master_08)->f2c * 0.5f;
         break;
     }
     if (id < 0) {
         id = V_3C(-1, 2, 2, -1, -1, 0);
-        range = ((T584B90Type*)unit_04->field_08)->f2c * 0.33333334f;
+        range = ((T584B90Type*)unit_04->master_08)->f2c * 0.33333334f;
     }
     void* obj = Lookup_419790(id);
     if (id != -1 && obj) {

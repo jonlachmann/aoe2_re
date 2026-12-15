@@ -7,7 +7,7 @@ public:
     char name_04[0x104 - 0x04];   // +0x04 inlined name buffer
     char* field_104;              // +0x104 same pointer
     char src_108[1];              // +0x108 embedded source name
-    S462B50* M_462B50();
+    S462B50* Init_462B50();
 };
 
 class C_cluster_462B50 {

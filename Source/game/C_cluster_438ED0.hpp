@@ -14,7 +14,7 @@ public:
 
 class C_cluster_438ED0 {
 public:
-    T438ED0Obj* field_0;          // +0x00
+    T438ED0Obj* owner_0;          // +0x00
     int field_4;                  // +0x04
     char pad_08[0x0c - 0x08];
     int field_0c;                 // +0x0C

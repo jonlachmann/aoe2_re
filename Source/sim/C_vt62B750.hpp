@@ -12,6 +12,7 @@ class C_vt62D238;
 struct S622368Ent;
 class T62B750List;
 
+// engine: TRIBE_Gaia (player type 2)
 class C_vt62B750 : public C_vt62B5A0 {
 public:
     float time_1C34;              // +0x1C34 accumulated world seconds (0x5A46A0)

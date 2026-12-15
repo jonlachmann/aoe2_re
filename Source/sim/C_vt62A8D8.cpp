@@ -98,7 +98,7 @@ int C_vt62A8D8::Notify_5897A0(S62ANote* n, unsigned long t)
         }
         T629C5CList* l = (T629C5CList*)&arr_9c;
         if (!l->Contains(n->caller_0) && !((S62AUnit*)unit_04)->owner_0c->F_48F970() && target_34 != n->caller_0)
-            F_417250(n->caller_0);
+            CallForHelp_417250(n->caller_0);
         l->AddUniqueR(n->caller_0);
         ((S62AUnit*)unit_04)->SetByte_108(1);
         return 2;

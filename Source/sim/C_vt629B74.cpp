@@ -328,7 +328,7 @@ int C_vt629B74::Update_56E5E0(int a1)
     if (this->rules_72c) {
         if (this->failed_73c) {
             this->failed_73c = 0;
-            C_vt622060* panel = (C_vt622060*)g_66EA48.Get_49F620();
+            C_vt622060* panel = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
             if (!panel)
                 return 1;
             switch (this->err_8c8) {
@@ -376,7 +376,7 @@ int C_vt629B74::Update_56E5E0(int a1)
                 strcat(msg, ": ");
                 strcat(msg, this->text_848);
             }
-            panel->M_4A5D40(msg, (int)(long)"OKDialog", 0x1c2, 0xb4, 0);
+            panel->MessageBox_4A5D40(msg, (int)(long)"OKDialog", 0x1c2, 0xb4, 0);
             return 1;
         }
         if (!this->ai_f0->player_5278->state_a2) {

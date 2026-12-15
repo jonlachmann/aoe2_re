@@ -13,17 +13,17 @@
 class C_vt61F3CC : public C_vt622060 {
 public:
     // panel_ez slots 78..80 (0x4A5230 list, 0x4A5480, 0x4A55F0 scroll bar)
-    virtual int slot_78(C_vt621F6C* parent, void* out, int x, int y, int w, int h, int font); // +0x138
+    virtual int MakeList_138(C_vt621F6C* parent, void* out, int x, int y, int w, int h, int font); // +0x138
     virtual void slot_79();
-    virtual int slot_80(void* out, C_vt621F6C* owner, int w);   // +0x140
+    virtual int MakeScrollBar_140(void* out, C_vt621F6C* owner, int w);   // +0x140
     char pad_484[0x800 - 0x484];
     C_vt621F6C* field_800;        // +0x800
-    C_pnl_lst* field_804;         // +0x804 list
+    C_pnl_lst* list_804;         // +0x804 list
     C_vt621F6C* field_808;        // +0x808
-    C_pnl_btn* field_80c;         // +0x80C ok button
-    C_pnl_btn* field_810;         // +0x810 cancel button
-    unsigned short field_814;     // +0x814 picked entry (0x4BCE60)
-    int field_818;                // +0x818 picked entry data (0x4BCE80)
+    C_pnl_btn* ok_80c;         // +0x80C ok button
+    C_pnl_btn* cancel_810;         // +0x810 cancel button
+    unsigned short picked_814;     // +0x814 picked entry (0x4BCE60)
+    int picked_data_818;                // +0x818 picked entry data (0x4BCE80)
 
     int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
     int Setup_44BAB0(C_vt621F6C* parent, char* pic, int pal, int w, int h, int tx, int ty, int tw,
@@ -31,7 +31,7 @@ public:
                      int okx, int cancelx, int by, int bw, int bh);
     unsigned short Get_44B9D0();
     int Get_44B9E0();
-    int M_44BC70(void* who, int code, int a3, int a4);
+    int Notify_44BC70(void* who, int code, int a3, int a4);
     int M_4A6360(void* who, int code, int a3, int a4);
     C_vt61F3CC* D_44B9F0(int flags);   // 0x44B9F0 scalar deleting dtor
 };

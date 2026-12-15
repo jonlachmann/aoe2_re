@@ -15,7 +15,7 @@ public:
     S4873F0World* world;        // +0x08
 
     void Clear_487300();
-    C_cluster_483790* Get_487370(S4873F0Unit* u);
+    C_cluster_483790* GetQuadtree_487370(S4873F0Unit* u);
     C_cluster_483790* Find_4873A0(int a, int b);
     void Add_4873F0(S4873F0Unit* u);
     void Add_487420(int a, int b);

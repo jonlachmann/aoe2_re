@@ -81,22 +81,22 @@ struct DDObj {
 WIP_FUNC(0x460EC0)
 void TDrawArea::SetMode_460EC0(int mode, unsigned char flag)
 {
-    field_EC = mode;
+    ColorKeyOn_EC = mode;
     if (mode) {
-        field_FC = flag;
-        if (field_3C != 0) {
-            if (field_0 != 0) {
-                if (field_0->type_3C == 2) {
+        ColorKey_FC = flag;
+        if (Surface_3C != 0) {
+            if (DrawSystem_0 != 0) {
+                if (DrawSystem_0->type_3C == 2) {
                     int entries[2];
                     entries[0] = flag;
                     entries[1] = flag;
-                    field_3C->lpVtbl->fn_74(field_3C, 8, entries);
+                    Surface_3C->lpVtbl->fn_74(Surface_3C, 8, entries);
                 }
             }
         }
         return;
     }
-    field_FC = 0xff;
+    ColorKey_FC = 0xff;
     return;
 }
 
@@ -125,44 +125,44 @@ struct DDBltFx {
 MATCH_FUNC(0x45F8E0)
 TDrawArea* TDrawArea::Init_45F8E0(char* name, int a2)
 {
-    field_0 = 0;
-    field_4 = 0;
-    field_3C = 0;
-    field_E8 = 0;
-    field_38 = 0;
-    field_C = 0;
-    field_10 = 0;
-    field_14 = 0;
+    DrawSystem_0 = 0;
+    Wnd_4 = 0;
+    Surface_3C = 0;
+    InVideoMem_E8 = 0;
+    DC_38 = 0;
+    BitmapInfo_C = 0;
+    Bitmap_10 = 0;
+    OldBitmap_14 = 0;
     Bits = 0;
     Width = 0;
     Height = 0;
     Pitch = 0;
-    field_EC = 0;
-    field_FC = 0xff;
-    field_AC = 0;
-    field_F4 = 0;
-    field_F0 = 0;
-    field_E4 = a2;
+    ColorKeyOn_EC = 0;
+    ColorKey_FC = 0xff;
+    ListNode_AC = 0;
+    Restored_F4 = 0;
+    UsePrimary_F0 = 0;
+    SysMem_E4 = a2;
     ClipLeft = 0;
     ClipTop = 0;
     ClipRight = 0;
     ClipBottom = 0;
-    field_B4 = 0;
-    field_BC = 0;
-    field_C0 = 0;
-    field_DC = 0;
-    field_F8 = 0;
-    field_C4 = 0;
-    field_D4 = 0;
-    field_D8 = 0;
-    field_E0 = 0;
-    field_100 = 0;
-    field_104[0] = 0;
-    memset(field_40, 0, 0x6c);
-    field_C = (int*)calloc(1, 0x428);
+    RowBase_B4 = 0;
+    RowPtrs_BC = 0;
+    CurRowPtrs_C0 = 0;
+    RowPtrsSize_DC = 0;
+    RotateRows_F8 = 0;
+    RotRowPtrs_C4 = 0;
+    LastDx_D4 = 0;
+    LastDy_D8 = 0;
+    RotRowPtrsSize_E0 = 0;
+    TransTables_100 = 0;
+    TransFile_104[0] = 0;
+    memset(SurfDesc_40, 0, 0x6c);
+    BitmapInfo_C = (int*)calloc(1, 0x428);
     Orientation = 1;
-    field_CC = 0;
-    field_D0 = 0;
+    ClipSpans_CC = 0;
+    CurClipSpans_D0 = 0;
     field_C8 = 0;
     int len = strlen(name);
     if (len > 0) {
@@ -189,40 +189,40 @@ extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
 MATCH_FUNC(0x45FA20)
 void TDrawArea::Destroy_45FA20()
 {
-    if (field_AC != 0) {
-        if (field_0 != 0 && (DANode*)field_AC == field_0->field_14)
-            field_0->field_14 = ((DANode*)field_AC)->next_8;
-        if (((DANode*)field_AC)->prev_4 != 0)
-            ((DANode*)field_AC)->prev_4->next_8 = ((DANode*)field_AC)->next_8;
-        if (((DANode*)field_AC)->next_8 != 0)
-            ((DANode*)field_AC)->next_8->prev_4 = ((DANode*)field_AC)->prev_4;
-        free(field_AC);
-        field_AC = 0;
+    if (ListNode_AC != 0) {
+        if (DrawSystem_0 != 0 && (DANode*)ListNode_AC == DrawSystem_0->field_14)
+            DrawSystem_0->field_14 = ((DANode*)ListNode_AC)->next_8;
+        if (((DANode*)ListNode_AC)->prev_4 != 0)
+            ((DANode*)ListNode_AC)->prev_4->next_8 = ((DANode*)ListNode_AC)->next_8;
+        if (((DANode*)ListNode_AC)->next_8 != 0)
+            ((DANode*)ListNode_AC)->next_8->prev_4 = ((DANode*)ListNode_AC)->prev_4;
+        free(ListNode_AC);
+        ListNode_AC = 0;
     }
-    if (field_0 != 0 && field_0->type_3C == 1) {
-        if (field_38 != 0) {
-            if (field_10 != 0) {
-                if (field_14 != 0)
-                    SelectObject((void*)field_38, (void*)field_14);
-                DeleteObject((void*)field_10);
+    if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) {
+        if (DC_38 != 0) {
+            if (Bitmap_10 != 0) {
+                if (OldBitmap_14 != 0)
+                    SelectObject((void*)DC_38, (void*)OldBitmap_14);
+                DeleteObject((void*)Bitmap_10);
             }
-            DeleteDC((void*)field_38);
+            DeleteDC((void*)DC_38);
         }
-    } else if (field_3C != 0 && field_F0 == 0) {
-        field_3C->lpVtbl->fn_08(field_3C);
-        field_3C = 0;
+    } else if (Surface_3C != 0 && UsePrimary_F0 == 0) {
+        Surface_3C->lpVtbl->fn_08(Surface_3C);
+        Surface_3C = 0;
     }
-    if (field_C != 0)
-        free(field_C);
-    if (field_BC != 0)
-        free(field_BC);
-    if (field_C4 != 0)
-        free(field_C4);
-    if (field_CC != 0)
-        delete field_CC;
+    if (BitmapInfo_C != 0)
+        free(BitmapInfo_C);
+    if (RowPtrs_BC != 0)
+        free(RowPtrs_BC);
+    if (RotRowPtrs_C4 != 0)
+        free(RotRowPtrs_C4);
+    if (ClipSpans_CC != 0)
+        delete ClipSpans_CC;
     if (Name != 0)
         free(Name);
-    if (field_100 != 0)
+    if (TransTables_100 != 0)
         FreeTables_4621F0();
 }
 
@@ -242,35 +242,35 @@ struct TDrawSysList {
     unsigned char field_3c;       // +0x3C mode byte
 };
 MATCH_FUNC(0x45FB60)
-int TDrawArea::M_45FB60(int a1, int a2, int a3, int a4, int a5)
+int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
-    field_0 = (DDObj*)a1;
-    field_F0 = a5;
-    if (field_0 != 0)
+    DrawSystem_0 = (DDObj*)a1;
+    UsePrimary_F0 = a5;
+    if (DrawSystem_0 != 0)
     {
-        field_4 = *(int*)((char*)field_0 + 4);
-        if (field_AC == 0)
+        Wnd_4 = *(int*)((char*)DrawSystem_0 + 4);
+        if (ListNode_AC == 0)
         {
             void* p = sub_5F8FF0(1, 0xc);
-            field_AC = p;
+            ListNode_AC = p;
             if (p == 0)
                 return 0;
             ((TDrawNode*)p)->field_0 = (int)this;
-            *(int*)((char*)field_AC + 4) = 0;
-            *(int*)((char*)field_AC + 8) = 0;
-            if (((TDrawSysList*)field_0)->field_14 == 0)
-                ((TDrawSysList*)field_0)->field_14 = (TDrawNode*)field_AC;
+            *(int*)((char*)ListNode_AC + 4) = 0;
+            *(int*)((char*)ListNode_AC + 8) = 0;
+            if (((TDrawSysList*)DrawSystem_0)->field_14 == 0)
+                ((TDrawSysList*)DrawSystem_0)->field_14 = (TDrawNode*)ListNode_AC;
             else
             {
-                TDrawNode* n = ((TDrawSysList*)field_0)->field_14;
+                TDrawNode* n = ((TDrawSysList*)DrawSystem_0)->field_14;
                 while (n->field_8 != 0)
                     n = n->field_8;
-                n->field_8 = (TDrawNode*)field_AC;
-                *(int*)((char*)field_AC + 4) = (int)n;
+                n->field_8 = (TDrawNode*)ListNode_AC;
+                *(int*)((char*)ListNode_AC + 4) = (int)n;
             }
         }
-        if (((TDrawSysList*)field_0)->field_3c == 1)
+        if (((TDrawSysList*)DrawSystem_0)->field_3c == 1)
             return 0;
     }
     SetSize_45FED0(a2, a3, a4);
@@ -285,38 +285,38 @@ char TDrawArea::Restore_45FC30()
 {
     DDSDesc sd;
     DDBltFx fx;
-    if (field_0 == 0 || field_0->type_3C != 2)
+    if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 2)
         return 0;
-    if (field_3C == 0)
+    if (Surface_3C == 0)
         return 3;
-    int r = field_3C->lpVtbl->fn_60(field_3C);
+    int r = Surface_3C->lpVtbl->fn_60(Surface_3C);
     if (r == 0)
         return 0;
-    field_0->Lost_45F0A0(r);
+    DrawSystem_0->Lost_45F0A0(r);
     memset(&sd, 0, 0x6c);
     sd.dwSize = 0x6c;
-    if (field_0->field_18->lpVtbl->fn_30(field_0->field_18, &sd) == 0) {
-        if (sd.dwWidth != field_0->field_2C || sd.dwHeight != field_0->field_30
+    if (DrawSystem_0->field_18->lpVtbl->fn_30(DrawSystem_0->field_18, &sd) == 0) {
+        if (sd.dwWidth != DrawSystem_0->field_2C || sd.dwHeight != DrawSystem_0->field_30
             || sd.dwRGBBitCount != 8)
             return 1;
     }
-    r = field_3C->lpVtbl->fn_6C(field_3C);
+    r = Surface_3C->lpVtbl->fn_6C(Surface_3C);
     if (r != 0) {
         if (r == 0x8876024b || r == 0x8007000e) {
-            field_3C->lpVtbl->fn_08(field_3C);
-            field_3C = 0;
+            Surface_3C->lpVtbl->fn_08(Surface_3C);
+            Surface_3C = 0;
             SetSize_45FED0(Width, Height, 0);
-            if (field_3C != 0)
+            if (Surface_3C != 0)
                 return 2;
             SetSize_45FED0(Width, Height, 0);
         }
-        field_0->Fail_45F0F0(r);
+        DrawSystem_0->Fail_45F0F0(r);
         return 3;
     }
     fx.dwSize = 0x64;
     fx.dwFillColor = 0;
-    field_3C->lpVtbl->fn_14(field_3C, 0, 0, 0, 0x1000400, &fx);
-    field_F4 = 1;
+    Surface_3C->lpVtbl->fn_14(Surface_3C, 0, 0, 0, 0x1000400, &fx);
+    Restored_F4 = 1;
     return 2;
 }
 
@@ -329,26 +329,26 @@ MATCH_FUNC(0x45FD90)
 int TDrawArea::Lock_45FD90(int unused, int flags)
 {
     (void)unused;
-    if (!(field_0 != 0 && field_0->type_3C == 1)) {
-        if (field_3C == 0)
+    if (!(DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1)) {
+        if (Surface_3C == 0)
             return 0;
         if (Bits != 0)
             return (int)Bits;
-        if (field_38 != 0)
+        if (DC_38 != 0)
             return 0;
         // Two call sites, not one call with `flags != 0`: VC6 cross-jumps the
         // identical tails, leaving only `push 1` / `push 0` in the arms. A single
         // call with a 0/1 argument becomes setne instead.
         int r;
         if (flags != 0)
-            r = field_3C->lpVtbl->fn_64(field_3C, 0, field_40, 1, 0);
+            r = Surface_3C->lpVtbl->fn_64(Surface_3C, 0, SurfDesc_40, 1, 0);
         else
-            r = field_3C->lpVtbl->fn_64(field_3C, 0, field_40, 0, 0);
+            r = Surface_3C->lpVtbl->fn_64(Surface_3C, 0, SurfDesc_40, 0, 0);
         if (r != 0)
             return 0;
-        Bits = field_64;
+        Bits = DescSurface_64;
         UpdatePitch_460620();
-        if (Bits != field_B4)
+        if (Bits != RowBase_B4)
             BuildRowPtrs_460490();
     }
     return (int)Bits;
@@ -361,9 +361,9 @@ MATCH_FUNC(0x45FE10)
 void TDrawArea::Unlock_45FE10(int unused)
 {
     (void)unused;
-    if (field_0 == 0 || field_0->type_3C != 1) {
-        if (field_3C != 0 && Bits != 0) {
-            field_3C->lpVtbl->fn_80(field_3C, Bits);
+    if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
+        if (Surface_3C != 0 && Bits != 0) {
+            Surface_3C->lpVtbl->fn_80(Surface_3C, Bits);
             Bits = 0;
         }
     }
@@ -375,10 +375,10 @@ MATCH_FUNC(0x45FEA0)
 void TDrawArea::ReleaseDC_45FEA0(int unused)
 {
     (void)unused;
-    if (field_0 == 0 || field_0->type_3C != 1) {
-        if (field_3C != 0 && field_38 != 0) {
-            field_3C->lpVtbl->fn_68(field_3C, field_38);
-            field_38 = 0;
+    if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
+        if (Surface_3C != 0 && DC_38 != 0) {
+            Surface_3C->lpVtbl->fn_68(Surface_3C, DC_38);
+            DC_38 = 0;
         }
     }
 }
@@ -391,17 +391,17 @@ MATCH_FUNC(0x45FE50)
 int TDrawArea::GetDC_45FE50(int unused)
 {
     (void)unused;
-    if (field_0 != 0 && field_0->type_3C == 1)
-        return field_38;
-    if (field_3C == 0)
+    if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1)
+        return DC_38;
+    if (Surface_3C == 0)
         return 0;
-    if (field_38 == 0) {
+    if (DC_38 == 0) {
         if (Bits != 0)
             return 0;
-        field_3C->lpVtbl->fn_44(field_3C, &field_38);
-        return field_38;
+        Surface_3C->lpVtbl->fn_44(Surface_3C, &DC_38);
+        return DC_38;
     }
-    return field_38;
+    return DC_38;
 }
 
 // Resizes the draw area: rebuilds the offscreen DirectDraw surface (or adopts
@@ -412,10 +412,10 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
 {
     // Not a GDI (type-1) area, and the draw system has an IDirectDraw. The
     // null test is repeated in the original.
-    if (!(field_0 != 0 && field_0->type_3C == 1) && field_0 != 0 && field_0->field_18 != 0) {
+    if (!(DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) && DrawSystem_0 != 0 && DrawSystem_0->field_18 != 0) {
         if (w == 0 || h == 0)
             goto clip;
-        if (w == Width && h == Height && field_3C != 0)
+        if (w == Width && h == Height && Surface_3C != 0)
             goto clip;
         if (w < 1)
             w = 1;
@@ -424,57 +424,57 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
         int hh = h + 10;
         if (extra == 0)
             hh = h;
-        field_F8 = extra;
-        field_C[1] = w;
+        RotateRows_F8 = extra;
+        BitmapInfo_C[1] = w;
         if (Orientation == 1)
-            field_C[2] = -hh;
+            BitmapInfo_C[2] = -hh;
         else
-            field_C[2] = hh;
+            BitmapInfo_C[2] = hh;
         Width = w;
         Height = h;
-        if (field_F0 == 0) {
-            if (field_3C != 0) {
-                field_3C->lpVtbl->fn_08(field_3C);
-                field_3C = 0;
-                memset(field_40, 0, 0x6c);
+        if (UsePrimary_F0 == 0) {
+            if (Surface_3C != 0) {
+                Surface_3C->lpVtbl->fn_08(Surface_3C);
+                Surface_3C = 0;
+                memset(SurfDesc_40, 0, 0x6c);
                 Pitch = 0;
-                field_E8 = 0;
+                InVideoMem_E8 = 0;
             }
             DDSDesc sd;
             memset(&sd, 0, 0x6c);
             sd.dwSize = 0x6c;
             sd.dwFlags = 7;
-            if ((field_0->field_28 & 1) || extra != 0 || field_E4 != 0)
+            if ((DrawSystem_0->field_28 & 1) || extra != 0 || SysMem_E4 != 0)
                 sd.dwCaps = 0x840;
             else
                 sd.dwCaps = 0x40;
             sd.dwHeight = hh;
             sd.dwWidth = Width;
-            if (field_0->field_18->lpVtbl->fn_18(field_0->field_18, &sd, &field_3C, 0) == 0) {
-                *(int*)field_40 = 0x6c;
-                int r = field_3C->lpVtbl->fn_58(field_3C, field_40);
+            if (DrawSystem_0->field_18->lpVtbl->fn_18(DrawSystem_0->field_18, &sd, &Surface_3C, 0) == 0) {
+                *(int*)SurfDesc_40 = 0x6c;
+                int r = Surface_3C->lpVtbl->fn_58(Surface_3C, SurfDesc_40);
                 if (r == 0) {
                     UpdatePitch_460620();
                     BuildRowPtrs_460490();
                     DDBltFx fx;
                     fx.dwSize = 0x64;
                     fx.dwFillColor = 0;
-                    field_3C->lpVtbl->fn_14(field_3C, 0, 0, 0, 0x1000400, &fx);
+                    Surface_3C->lpVtbl->fn_14(Surface_3C, 0, 0, 0, 0x1000400, &fx);
                 } else
-                    field_0->Error_45F3F0(r);
+                    DrawSystem_0->Error_45F3F0(r);
             }
         } else
-            field_3C = field_0->field_1C;
+            Surface_3C = DrawSystem_0->field_1C;
         SetClipRect_460660(0);
         Fill_460180(0, 0);
     }
 clip:
-    if (field_CC != 0)
-        delete field_CC;
-    field_CC = new TClipSpan(w, h);
+    if (ClipSpans_CC != 0)
+        delete ClipSpans_CC;
+    ClipSpans_CC = new TClipSpan(w, h);
     for (int y = 0; y < h; y++)
-        field_CC->ClipSpan_5230F0(0, w - 1, y);
-    field_D0 = field_CC;
+        ClipSpans_CC->ClipSpan_5230F0(0, w - 1, y);
+    CurClipSpans_D0 = ClipSpans_CC;
 }
 
 // MFILL switch (0x65299C): nonzero = fill here, 0 = defer to 0x460360.
@@ -495,7 +495,7 @@ void TDrawArea::Fill_460180(int* a1, int a2)
         Fill_460360(a1, a2);
         return;
     }
-    if (field_0 != 0 && field_0->type_3C == 1) {
+    if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) {
         if (Bits == 0)
             return;
         int* r = (int*)a1;
@@ -542,21 +542,21 @@ void TDrawArea::Fill_460180(int* a1, int a2)
         }
         return;
     }
-    if (field_3C == 0)
+    if (Surface_3C == 0)
         return;
     fx.dwSize = 0x64;
     fx.dwFillColor = a2;
     int hr;
     if (a1 == 0)
-        hr = field_3C->lpVtbl->fn_14(field_3C, 0, 0, 0, 0x1000400, &fx);
+        hr = Surface_3C->lpVtbl->fn_14(Surface_3C, 0, 0, 0, 0x1000400, &fx);
     else {
         DARect460180 dr = *(DARect460180*)a1;
         dr.r++;
         dr.b++;
-        hr = field_3C->lpVtbl->fn_14(field_3C, &dr, 0, 0, 0x1000400, &fx);
+        hr = Surface_3C->lpVtbl->fn_14(Surface_3C, &dr, 0, 0, 0x1000400, &fx);
     }
     if (hr != 0)
-        field_0->Error_45F1A0(hr);
+        DrawSystem_0->Error_45F1A0(hr);
 }
 
 // 0x460360 — fill rect (inclusive {l,t,r,b}; whole area when 0) with colour
@@ -591,11 +591,11 @@ void TDrawArea::Fill_460360(int* rect, int color)
         b = Height - 1;
     int h = b - t + 1;
     int w = r - l + 1;
-    if (field_0 && field_0->type_3C == 2) {
+    if (DrawSystem_0 && DrawSystem_0->type_3C == 2) {
         if (!Lock_45FD90((int)"PtrClear", 1))
             return;
     }
-    int* rows = field_C0;
+    int* rows = CurRowPtrs_C0;
 #ifndef MATCHED_NATIVE
     __asm {
         push esi
@@ -636,7 +636,7 @@ void TDrawArea::Fill_460360(int* rect, int color)
         pop esi
     }
 #endif
-    if (field_0 && field_0->type_3C == 2)
+    if (DrawSystem_0 && DrawSystem_0->type_3C == 2)
         Unlock_45FE10((int)"PtrClear");
 }
 
@@ -652,7 +652,7 @@ MATCH_FUNC(0x461C70)
 void TDrawArea::CopyPalette_461C70(int* dest)
 {
     for (int i = 0; i < 256; i++)
-        dest[i] = ((int*)((char*)field_0 + 0xb8))[i];
+        dest[i] = ((int*)((char*)DrawSystem_0 + 0xb8))[i];
 }
 
 // 0x461CA0 — force palette entries 0 (black) and 255 (white) in `pal` (256
@@ -668,7 +668,7 @@ void TDrawArea::SetPalette_461CA0(char* pal)
     pal[0x3fd] = 0xff;
     pal[0x3fe] = 0xff;
     pal[0x3ff] = 0;
-    ((C_cluster_45F5C0*)field_0)->Hook_45F6F0(0, 0x100, (T45F5C0Entry*)pal);
+    ((C_cluster_45F5C0*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (T45F5C0Entry*)pal);
 }
 
 // (Re)builds the row-pointer table field_BC from Bits: entry i is the start
@@ -677,34 +677,34 @@ MATCH_FUNC(0x460490)
 void TDrawArea::BuildRowPtrs_460490()
 {
     int size = Height * 4;
-    if (size != field_DC) {
-        if (field_BC)
-            free(field_BC);
-        field_BC = (int*)malloc(size);
-        field_DC = size;
-        field_C0 = field_BC;
+    if (size != RowPtrsSize_DC) {
+        if (RowPtrs_BC)
+            free(RowPtrs_BC);
+        RowPtrs_BC = (int*)malloc(size);
+        RowPtrsSize_DC = size;
+        CurRowPtrs_C0 = RowPtrs_BC;
     }
     unsigned char* row;
     int step;
-    if (Orientation == 1 || field_F8 != 0) {
-        if (field_F8 == 0)
+    if (Orientation == 1 || RotateRows_F8 != 0) {
+        if (RotateRows_F8 == 0)
             row = Bits;
         else
             row = Bits + Pitch * 5;
         step = Pitch;
-        if (field_F8 != 0)
+        if (RotateRows_F8 != 0)
             step = Width;
     } else {
         row = Bits + (Height - 1) * Pitch;
         step = -Pitch;
     }
     for (int i = 0; i < Height; i++) {
-        field_BC[i] = (int)row;
+        RowPtrs_BC[i] = (int)row;
         row += step;
     }
-    if (field_C4 != 0)
-        RotateRowPtrs_460570(field_D4, field_D8);
-    field_B4 = Bits;
+    if (RotRowPtrs_C4 != 0)
+        RotateRowPtrs_460570(LastDx_D4, LastDy_D8);
+    RowBase_B4 = Bits;
 }
 
 // Rebuilds the rotated row-pointer array (field_C4) from the cached row table
@@ -714,26 +714,26 @@ MATCH_FUNC(0x460570)
 void TDrawArea::RotateRowPtrs_460570(int dx, int dy)
 {
     int size = Height * 4;
-    if (size == 0 || !field_F8)
+    if (size == 0 || !RotateRows_F8)
         return;
     if (dx < 0 || dy < 0)
         return;
-    if (size != field_E0) {
-        if (field_C4)
-            free(field_C4);
-        field_C4 = (int*)malloc(size);
-        field_E0 = size;
+    if (size != RotRowPtrsSize_E0) {
+        if (RotRowPtrs_C4)
+            free(RotRowPtrs_C4);
+        RotRowPtrs_C4 = (int*)malloc(size);
+        RotRowPtrsSize_E0 = size;
     }
     int row = dy;
     for (int i = 0; i < Height; i++) {
-        field_C4[i] = field_BC[row] + dx;
+        RotRowPtrs_C4[i] = RowPtrs_BC[row] + dx;
         row++;
         if (row >= Height)
             row = 0;
     }
-    field_D4 = dx;
-    field_D8 = dy;
-    field_C0 = field_C4;
+    LastDx_D4 = dx;
+    LastDy_D8 = dy;
+    CurRowPtrs_C0 = RotRowPtrs_C4;
 }
 
 // Copies the pending pitch (field_50) into Pitch and the descriptor block,
@@ -741,13 +741,13 @@ void TDrawArea::RotateRowPtrs_460570(int dx, int dy)
 MATCH_FUNC(0x460620)
 void TDrawArea::UpdatePitch_460620()
 {
-    Pitch = field_50;
-    field_C[1] = Pitch;
-    if (field_A8 & 0x800) {
-        field_E8 = 0;
+    Pitch = DescPitch_50;
+    BitmapInfo_C[1] = Pitch;
+    if (DescCaps_A8 & 0x800) {
+        InVideoMem_E8 = 0;
         return;
     }
-    field_E8 = 1;
+    InVideoMem_E8 = 1;
 }
 
 MATCH_FUNC(0x460650)
@@ -836,17 +836,17 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
     ClipTop = top;
     ClipRight = right;
     ClipBottom = bottom;
-    if (field_CC != 0 && Height != field_CC->field_50) {
-        delete field_CC;
-        field_CC = 0;
+    if (ClipSpans_CC != 0 && Height != ClipSpans_CC->field_50) {
+        delete ClipSpans_CC;
+        ClipSpans_CC = 0;
     }
-    if (field_CC == 0)
-        field_CC = new TClipSpan(Width, Height);
-    field_CC->Begin_523060();
-    field_CC->SetRect_522FF0(ClipLeft, ClipTop, ClipRight, ClipBottom);
+    if (ClipSpans_CC == 0)
+        ClipSpans_CC = new TClipSpan(Width, Height);
+    ClipSpans_CC->Begin_523060();
+    ClipSpans_CC->SetRect_522FF0(ClipLeft, ClipTop, ClipRight, ClipBottom);
     for (int y = ClipTop; y <= ClipBottom; y++)
-        field_CC->ClipSpan_5230F0(ClipLeft, ClipRight, y);
-    field_D0 = field_CC;
+        ClipSpans_CC->ClipSpan_5230F0(ClipLeft, ClipRight, y);
+    CurClipSpans_D0 = ClipSpans_CC;
 
 }
 
@@ -880,7 +880,7 @@ extern int g_66c9b4;
 WIP_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 {
-    if (field_0 != 0 && field_0->type_3C == 1) {
+    if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) {
         if (Bits == 0 || dst == 0 || dst->Bits == 0)
             return;
         int l, t, w, h;
@@ -899,16 +899,16 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
             w = Width - l;
         if (t + h > Height)
             h = Height - t;
-        if (field_EC != 0 && trans != 0)
-            sub_445AC0(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
-                       field_C, Bits, 0, l, t, w, h, 1, 0, 0, field_FC);
+        if (ColorKeyOn_EC != 0 && trans != 0)
+            sub_445AC0(dst->BitmapInfo_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
+                       BitmapInfo_C, Bits, 0, l, t, w, h, 1, 0, 0, ColorKey_FC);
         else
-            sub_445850(dst->field_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
-                       field_C, Bits, l, t, w, h, 1, 0, 0);
+            sub_445850(dst->BitmapInfo_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
+                       BitmapInfo_C, Bits, l, t, w, h, 1, 0, 0);
         g_66c9b4 = 0;
         return;
     }
-    if (field_3C == 0 || dst == 0 || dst->field_3C == 0)
+    if (Surface_3C == 0 || dst == 0 || dst->Surface_3C == 0)
         return;
     DARect460880 s;
     DARect460880 d;
@@ -970,13 +970,13 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
         return;
     g_66c9b0 = 1;
     int hr;
-    if (field_EC != 0 && trans != 0)
-        hr = dst->field_3C->lpVtbl->fn_14(dst->field_3C, &d, field_3C, &s, 0x1008000, 0);
+    if (ColorKeyOn_EC != 0 && trans != 0)
+        hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1008000, 0);
     else
-        hr = dst->field_3C->lpVtbl->fn_14(dst->field_3C, &d, field_3C, &s, 0x1000000, 0);
+        hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1000000, 0);
     g_66c9b0 = hr;
     g_66c9b4 = 0;
-    if (hr == 0 || (g_66c9b4 = field_0->Error_45F1A0(hr)) == 0)
+    if (hr == 0 || (g_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) == 0)
         g_66c9b4 = 0;
 }
 
@@ -1005,7 +1005,7 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
         return;
     if (dy + h > dst->Height)
         h = dst->Height - dy;
-    if (field_0 && field_0->type_3C == 2) {
+    if (DrawSystem_0 && DrawSystem_0->type_3C == 2) {
         if (!dst->Lock_45FD90(0x6529c8, 1))
             return;
     }
@@ -1013,8 +1013,8 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
     int dstX = dx;
     int srcY = rect[1];
     int dstY = dy;
-    int* srcRows = field_C0;
-    int* dstRows = dst->field_C0;
+    int* srcRows = CurRowPtrs_C0;
+    int* dstRows = dst->CurRowPtrs_C0;
 #ifndef MATCHED_NATIVE
     __asm {
         push esi
@@ -1088,7 +1088,7 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
 {
     if (dx == 0 && dy == 0)
         return;
-    if (field_0 && field_0->type_3C == 2) {
+    if (DrawSystem_0 && DrawSystem_0->type_3C == 2) {
         if (!Lock_45FD90(0x6529d4, 1))
             return;
     }
@@ -1125,7 +1125,7 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
             dstX = dst[2] + xoff - 3;
         }
     }
-    int* rowtab = field_C0;
+    int* rowtab = CurRowPtrs_C0;
 #ifndef MATCHED_NATIVE
     if (!backward) {
         __asm {
@@ -1178,7 +1178,7 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
         }
     }
 #endif
-    if (field_0 && field_0->type_3C == 2)
+    if (DrawSystem_0 && DrawSystem_0->type_3C == 2)
         Unlock_45FE10(0x6529d4);
 }
 
@@ -1748,7 +1748,7 @@ void TDrawArea::Snapshot_461CE0(char* fmt, int* counter)
                 sub_5FE04F(fd, rgb, 0x400);
                 if (Lock_45FD90((int)"take_snapshot", 1)) {
                     for (int y = h - 1; y >= 0; y--) {
-                        unsigned char* src = (unsigned char*)field_C0[y];
+                        unsigned char* src = (unsigned char*)CurRowPtrs_C0[y];
                         for (int x = 0; x < Width; x++, src++)
                             buf[x] = *src;
                         sub_5FE04F(fd, buf, rowbytes);
@@ -1773,17 +1773,17 @@ void TDrawArea::BuildTables_461F00()
 {
     DAPalEntry pal[256];
     CopyPalette_461C70((int*)pal);
-    field_100 = (unsigned char***)sub_5F8F60(0x50);
+    TransTables_100 = (unsigned char***)sub_5F8F60(0x50);
     for (int i = 0; i < 20; i++) {
         int k = i * 5;
         int w = 100 - k;
-        field_100[i] = (unsigned char**)sub_5F8F60(0x400);
+        TransTables_100[i] = (unsigned char**)sub_5F8F60(0x400);
         for (int a = 0; a < 256; a++) {
-            field_100[i][a] = (unsigned char*)sub_5F8F60(0x100);
+            TransTables_100[i][a] = (unsigned char*)sub_5F8F60(0x100);
             for (int b = 0; b < 256; b++) {
                 DAPalEntry pa = pal[a];
                 DAPalEntry pb = pal[b];
-                field_100[i][a][b] = field_0->FindColor_45F650(
+                TransTables_100[i][a][b] = DrawSystem_0->FindColor_45F650(
                     (pb.peRed * w + pa.peRed * k) / 100,
                     (pb.peGreen * w + pa.peGreen * k) / 100,
                     (pb.peBlue * w + pa.peBlue * k) / 100);
@@ -1806,7 +1806,7 @@ void TDrawArea::SaveTables_462090(char* name)
     sub_4BEBD0(fd, &ver, 4);
     for (int i = 0; i < 20; i++)
         for (int j = 0; j < 256; j++)
-            sub_4BEBD0(fd, field_100[i][j], 0x100);
+            sub_4BEBD0(fd, TransTables_100[i][j], 0x100);
     sub_4BE860(fd);
 }
 
@@ -1817,20 +1817,20 @@ typedef int(__cdecl* Sprintf3s_462110)(char*, char*, char*);
 MATCH_FUNC(0x462110)
 char TDrawArea::LoadTables_462110(char* name)
 {
-    if (field_100)
+    if (TransTables_100)
         FreeTables_4621F0();
-    ((Sprintf3s_462110)sub_5FCE14)(field_104, "%s", name);
+    ((Sprintf3s_462110)sub_5FCE14)(TransFile_104, "%s", name);
     int fd = sub_4BE760(name, 0x8000);
     if (fd == -1)
         return 0;
     float ver;
     sub_4BE980(fd, &ver, 4);
-    field_100 = (unsigned char***)sub_5F8F60(0x50);
+    TransTables_100 = (unsigned char***)sub_5F8F60(0x50);
     for (int i = 0; i < 20; i++) {
-        field_100[i] = (unsigned char**)sub_5F8F60(0x400);
+        TransTables_100[i] = (unsigned char**)sub_5F8F60(0x400);
         for (int j = 0; j < 256; j++) {
-            field_100[i][j] = (unsigned char*)sub_5F8F60(0x100);
-            sub_4BE980(fd, field_100[i][j], 0x100);
+            TransTables_100[i][j] = (unsigned char*)sub_5F8F60(0x100);
+            sub_4BE980(fd, TransTables_100[i][j], 0x100);
         }
     }
     sub_4BE860(fd);
@@ -1843,11 +1843,11 @@ void TDrawArea::FreeTables_4621F0()
 {
     for (int i = 0; i < 20; i++) {
         for (int j = 0; j < 256; j++)
-            sub_5F90B0(field_100[i][j]);
-        sub_5F90B0(field_100[i]);
+            sub_5F90B0(TransTables_100[i][j]);
+        sub_5F90B0(TransTables_100[i]);
     }
-    sub_5F90B0(field_100);
-    field_100 = 0;
+    sub_5F90B0(TransTables_100);
+    TransTables_100 = 0;
 }
 
 // 0x462250 — translucent blit: blend src and src2 through table level/5
@@ -1864,12 +1864,12 @@ WIP_FUNC(0x462250)
 void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
                                 TDrawArea* src2, TDrawArea* tmp, int level)
 {
-    if (field_100 == 0) {
-        if (field_104[0] != 0) {
+    if (TransTables_100 == 0) {
+        if (TransFile_104[0] != 0) {
             BuildTables_461F00();
-            SaveTables_462090(field_104);
+            SaveTables_462090(TransFile_104);
         } else {
-            src->Blt_460880(this, x, y, rect, src->field_EC);
+            src->Blt_460880(this, x, y, rect, src->ColorKeyOn_EC);
             return;
         }
     }
@@ -1906,7 +1906,7 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     int idx = level / 5;
     if (idx >= 20)
         idx = 19;
-    unsigned char** table = field_100[idx];
+    unsigned char** table = TransTables_100[idx];
     src->Lock_45FD90(0, 1);
     src2->Lock_45FD90(0, 1);
     tmp->Lock_45FD90(0, 1);
@@ -1921,7 +1921,7 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
         src->Unlock_45FE10(0);
         src2->Unlock_45FE10(0);
         tmp->Unlock_45FE10(0);
-        tmp->Blt_460880(this, x, y, rect, tmp->field_EC);
+        tmp->Blt_460880(this, x, y, rect, tmp->ColorKeyOn_EC);
         return;
     }
     if (src->Bits)

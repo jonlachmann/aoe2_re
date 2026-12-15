@@ -9,55 +9,55 @@
 
 class C_pnl_edit : public C_vt621F6C {
 public:
-    void* field_f8;               // +0xF8
-    short field_fc;               // +0xFC
+    void* hwnd_f8;               // +0xF8
+    short maxLen_fc;               // +0xFC
     char pad_fe[0x100 - 0xfe];
-    int field_100;                // +0x100
-    int field_104;                // +0x104 text length
+    int text_100;                // +0x100
+    int textLen_104;                // +0x104 text length
     int field_108;                // +0x108
     int field_10C;                // +0x10C
     char pad_110[0x114 - 0x110];
     int field_114[6];             // +0x114..+0x12C
-    int field_12c;                // +0x12C edit style (7 = multi-line)
-    int field_130;                // +0x130 font (HFONT)
+    int editStyle_12c;                // +0x12C edit style (7 = multi-line)
+    int font_130;                // +0x130 font (HFONT)
     char pad_134[0x138 - 0x134];
     int field_138;                // +0x138
     int field_13c;                // +0x13C
     int field_140;                // +0x140
     int field_144;                // +0x144
-    int field_148;                // +0x148 text format flags
+    int formatFlags_148;                // +0x148 text format flags
     int field_14c;                // +0x14C
     int field_150;                // +0x150
     int field_154;                // +0x154
     unsigned char array_158[6];   // +0x158..+0x15E
     char pad_15e[0x160 - 0x15e];
-    int field_160;                // +0x160
+    int border_160;                // +0x160
     int field_164;                // +0x164
     int field_168;                // +0x168
     int field_16C;                // +0x16C
     int field_170;                // +0x170
 
-    void slot08_4B3690(int a1);   // slot 8 override
-    void slot28_4B4520(int a1, int a2, int a3, int a4, int a5); // slot 28 override
+    void Hide_4B3690(int a1);   // slot 8 override
+    void MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5); // slot 28 override
     static void M_4378C0();
-    void M_5ED9F4();
-    void M_5ED9FA();
-    void M_4B32F0(int a1);
+    void ImmNotifyIME_5ED9F4();
+    void ImmGetDefaultIMEWnd_5ED9FA();
+    void SetActive_4B32F0(int a1);
     void Focus_4B3330(int on);   // 0x4B3330 slot +0xD0 override (focus)
-    int M_4B3860(int a1, int a2, unsigned int a3, int a4);
-    int M_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam);   // edit subclass proc
+    int HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4);
+    int WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam);   // edit subclass proc
     int M_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
-    void M_4B3220();
+    void ReadWindowText_4B3220();
     char* GetText_4B32E0();       // 0x4B32E0 current text
-    int M_4B4550();               // 0x4B4550 (body named C_cluster_4B4550::M_4B4550)
+    int GetImeOpenStatus_4B4550();               // 0x4B4550 (body named C_cluster_4B4550::GetImeOpenStatus_4B4550)
     char* GetTrimmed_4B4400(char* out, int n);
     void SyncFocus_4B44F0();
-    int M_4B3DB0(int ch);
-    C_pnl_edit* M_4B2D50();
-    void M_4B3160(char* text);    // set text 0x4B3160
-    int M_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
+    int FilterChar_4B3DB0(int ch);
+    C_pnl_edit* Init_4B2D50();
+    void SetText_4B3160(char* text);    // set text 0x4B3160
+    int Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                  short maxlen, char* text, int style, int a11);
-    int M_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
+    int SetPosition_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
     C_pnl_edit* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
     void M_4B3740(int a1, int a2);   // +0x118/+0x11C, redraw
     void M_4B3830(int a, int b, int c);

@@ -23,13 +23,13 @@ int main()
 
     C_vt6234C8* a = (C_vt6234C8*)calloc(1, sizeof(C_vt6234C8));
 
-    a->field_81C = 1;
-    short hit = a->M_4BDE70();
-    if (hit != 0x1234) { printf("M_4BDE70 VA deref: %d != 0x1234\n", hit); failures++; }
+    a->mode_81c = 1;
+    short hit = a->CurrentId_4BDE70();
+    if (hit != 0x1234) { printf("CurrentId_4BDE70 VA deref: %d != 0x1234\n", hit); failures++; }
 
-    a->field_81C = 2;
-    short miss = a->M_4BDE70();
-    if (miss != -1) { printf("M_4BDE70 gate: %d != -1\n", miss); failures++; }
+    a->mode_81c = 2;
+    short miss = a->CurrentId_4BDE70();
+    if (miss != -1) { printf("CurrentId_4BDE70 gate: %d != -1\n", miss); failures++; }
 
     printf("va probe: %d failures (base=%p va=0x%x)\n", failures, (void*)img, VA);
     return failures != 0;

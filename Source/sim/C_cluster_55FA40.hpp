@@ -419,7 +419,7 @@ public:
     int Add_55F9B0(void* obj);
     int Add_55FA40(int id, short type, short cls, int x, int y, int z, char player, int hp,
                    int a9, int a10, float a11, float a12, float a13);
-    int M_55FF90(Obj55FA40* o, int flag);
+    int NoteObject_55FF90(Obj55FA40* o, int flag);
     int M_5603C0(int id);
     int IsType_5603F0(int type);
     int IsType_560430(int type);
@@ -447,14 +447,14 @@ public:
     void Remove_562D50(int id);
     int Note_562F20(Obj55FA40* o);
     Rec55FA40* Find_55F970(int id);
-    void M_566E60(int k);
+    void RefreshNearest_566E60(int k);
     void Nop_408650(int v);      // 0x408650: COMDAT-folded empty `ret 4`
     int Clamp_564E20(int* pt);
     int Near_564EA0(int* a, int* b, int mode);
     int Dir_564EF0(int* a, int* b);
     int Category_564F60(int cls);
     int M_562F20(Obj55FA40* o);
-    int M_566500(Obj55FA40* o);
+    int RecordBuilding_566500(Obj55FA40* o);
     void Set_565100(int id, char b5, char b6, char kind);
     void Update_5652C0(int id, char b5, char b6, char kind);
     Rec8_55FA40* Find_565350(int id);
@@ -489,7 +489,7 @@ public:
     void Check_567C90();
     void Track_569DD0(int id, int targetId);
     void Refresh_56A3B0();
-    void M_56A470(Obj55FA40* o);
+    void FilterCandidate_56A470(Obj55FA40* o);
     int Get_562EE0(int index);
     void Set_562F00(int index, int value);
     int Scale_564E80(int n);

@@ -32,7 +32,7 @@ public:
 
 // 0x4C9FA0 — constructor: base ctor 0x4C0AE0, then vtable 0x623AE4.
 MATCH_FUNC(0x4C9FA0)
-C_vt623AE4* C_vt623AE4::Init_4C9FA0(int a1, int a2, int a3, int a4)
+C_vt623AE4* C_vt623AE4::Ctor_4C9FA0(int a1, int a2, int a3, int a4)
 {
     Ctor_4C0AE0(a1, a2, a3, a4);
     *(void**)this = &g_vt_623AE4;
@@ -62,15 +62,15 @@ C_vt623AE4* C_vt623AE4::Init_4CA000(int a1)
 // 0x4CA020 — slot: run the base generator 0x4C14B0 with the 5th flag replaced
 // by "game object +0x1230 byte is clear".
 MATCH_FUNC(0x4CA020)
-char C_vt623AE4::M_4CA020(int a1, int a2, int a3, int a4, char a5)
+char C_vt623AE4::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
 {
     a5 = g_6645c4->Get_5BB0F0() == 0;
-    M_4C14B0(a1, a2, a3, a4, a5);
+    Generate_4C14B0(a1, a2, a3, a4, a5);
     return 1;
 }
 
 MATCH_FUNC(0x4CA060)
-char C_vt623AE4::M_4CA060()
+char C_vt623AE4::Reset_4CA060()
 {
     ((T4C1510*)this)->Other_4C1510();
     return 1;
@@ -83,50 +83,50 @@ extern int __cdecl rand_5FCA45();
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, ...);
 MATCH_FUNC(0x4CA070)
-void C_vt623AE4::M_4CA070(int a1)
+void C_vt623AE4::InitLands_4CA070(int a1)
 {
     int i;
-    M_4C1910(a1);
-    if (type_3c < 5) {
+    InitLands_4C1910(a1);
+    if (map_type_3c < 5) {
         if (rand_5FCA45() < 0x3fff) {
-            f_1468 = -1;
+            left_1468 = -1;
             for (i = 0; i < land_count_1460; i++)
-                land_44[i].f_20 = -1;
+                land_44[i].left_20 = -1;
         }
         if (rand_5FCA45() < 0x3fff) {
-            f_146c = -1;
+            top_146c = -1;
             for (i = 0; i < land_count_1460; i++)
-                land_44[i].f_24 = -1;
+                land_44[i].top_24 = -1;
         }
         if (rand_5FCA45() < 0x3fff) {
-            f_1470 = w_14;
+            right_1470 = w_14;
             for (i = 0; i < land_count_1460; i++)
-                land_44[i].f_28 = w_14;
+                land_44[i].right_28 = w_14;
         }
         if (rand_5FCA45() < 0x3fff) {
-            f_1474 = h_18;
+            bottom_1474 = h_18;
             for (i = 0; i < land_count_1460; i++)
-                land_44[i].f_2c = h_18;
+                land_44[i].bottom_2c = h_18;
         }
     }
-    if (type_3c == 8) {
+    if (map_type_3c == 8) {
         if (rand_5FCA45() < 0x3fff) {
-            f_1470 = w_14;
-            f_1468 = -1;
+            right_1470 = w_14;
+            left_1468 = -1;
             for (i = 0; i < land_count_1460; i++) {
-                land_44[i].f_20 = -1;
-                land_44[i].f_28 = w_14;
+                land_44[i].left_20 = -1;
+                land_44[i].right_28 = w_14;
             }
         } else {
-            f_1474 = h_18;
-            f_146c = -1;
+            bottom_1474 = h_18;
+            top_146c = -1;
             for (i = 0; i < land_count_1460; i++) {
-                land_44[i].f_24 = -1;
-                land_44[i].f_2c = h_18;
+                land_44[i].top_24 = -1;
+                land_44[i].bottom_2c = h_18;
             }
         }
     }
-    if ((type_3c >= 2 && type_3c <= 6) || type_3c == 8) {
+    if ((map_type_3c >= 2 && map_type_3c <= 6) || map_type_3c == 8) {
         if (rand_5FCA45() < 0x3fff) {
             if (rand_5FCA45() < 0x3fff) {
                 for (i = 0; i < land_count_1460; i += 2)
@@ -142,17 +142,17 @@ void C_vt623AE4::M_4CA070(int a1)
                 for (i = 1; i < land_count_1460; i += 2)
                     land_44[i].team_18 = (unsigned char)i;
             }
-            M_4CACC0();
-        } else if (type_3c == 4) {
+            InitShallows_4CACC0();
+        } else if (map_type_3c == 4) {
             for (i = 0; i < land_count_1460; i++)
                 land_44[i].team_18 = 0;
             b_1464 = 0;
-        } else if (type_3c >= 5) {
+        } else if (map_type_3c >= 5) {
             for (i = 0; i < land_count_1460; i++)
                 land_44[i].team_18 = 0;
         }
     }
-    if (type_3c == 5 || type_3c == 8) {
+    if (map_type_3c == 5 || map_type_3c == 8) {
         int total = (int)((float)((w_14 - 0x28) * (h_18 - 0x14)) * 0.7f);
         for (i = 0; i < land_count_1460; i++)
             land_44[i].size_00 = total / land_count_1460;
@@ -171,11 +171,11 @@ void C_vt623AE4::M_4CA070(int a1)
 // the f_00/f_0c loads, as in the original. permute x6: 19 -> 15. Tried in the
 // last loop: indexed/pointer forms, t before r, q pointer, r++ IV: all 15.
 WIP_FUNC(0x4CA390)
-void C_vt623AE4::M_4CA390()
+void C_vt623AE4::InitTerrain_4CA390()
 {
     int i;
-    int area = maps_571c[type_3c].terrain_pct_20 * h_18 * w_14 / 100;
-    M_4C2050();
+    int area = maps_571c[map_type_3c].terrain_pct_20 * h_18 * w_14 / 100;
+    InitTerrain_4C2050();
     float scale = (float)area * 0.00005f;
     for (i = 0; i < terr_count_2580; i++) {
         if (terr_147c[i].type_08 != 6 && scale > 1.0)
@@ -237,7 +237,7 @@ struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
 // `*(int*)((char*)&s+0x2c)`, map/width temps, `continue` instead of `break`,
 // an explicit default and a dead-store temp (all 85 lines).
 WIP_FUNC(0x4CA540)
-void C_vt623AE4::M_4CA540()
+void C_vt623AE4::InitObjects_4CA540()
 {
     int i;
     int k;
@@ -247,17 +247,17 @@ void C_vt623AE4::M_4CA540()
     int tries;
     char ok;
 
-    M_4C2210();
+    InitObjects_4C2210();
     rand_5FCA45();
     if (g_6645c4->Get_5BB120() == 1) {
-        for (i = 0; i < spot_count_4160; i++)
-            if (spots_2bb8[i].f_00 == 0x53)
-                spots_2bb8[i].f_14 = 1;
-        for (i = 0; i < spot_count_4160; i++)
-            if (spots_2bb8[i].f_00 == 0x6d)
-                spots_2bb8[i].f_14 = 0;
+        for (i = 0; i < object_count_4160; i++)
+            if (objects_2bb8[i].f_00 == 0x53)
+                objects_2bb8[i].f_14 = 1;
+        for (i = 0; i < object_count_4160; i++)
+            if (objects_2bb8[i].f_00 == 0x6d)
+                objects_2bb8[i].f_14 = 0;
     }
-    if (type_3c == 6) {
+    if (map_type_3c == 6) {
         for (i = land_count_1460; i > 0; i--)
             land_44[i] = land_44[i - 1];
         int third = w_14 / 6;
@@ -269,17 +269,17 @@ void C_vt623AE4::M_4CA540()
         land_44[0].f_1c = 10;
         land_44[0].x_08 = RMS_MAP()->w_08 / 2;
         land_44[0].y_0c = RMS_MAP()->h_0c / 2;
-        land_44[0].f_20 = third;
-        land_44[0].f_24 = third;
-        land_44[0].f_28 = w_14 - third;
-        land_44[0].f_2c = h_18 - third;
+        land_44[0].left_20 = third;
+        land_44[0].top_24 = third;
+        land_44[0].right_28 = w_14 - third;
+        land_44[0].bottom_2c = h_18 - third;
         land_44[0].b_30 = 10;
         land_count_1460++;
     }
-    if (type_3c < 2) {
+    if (map_type_3c < 2) {
         n = rand_5FCA45() * 4 / 0x7fff + 1;
-        if (f_40 + n > 10)
-            n = 10 - f_40;
+        if (player_count_40 + n > 10)
+            n = 10 - player_count_40;
         int d = (w_14 + h_18) * n / land_count_1460;
         for (i = 0; i < land_count_1460; i++)
             land_44[i].size_00 -= d;
@@ -291,10 +291,10 @@ void C_vt623AE4::M_4CA540()
             land_44[k + land_count_1460].size_00 = (int)((double)(w_14 + h_18) * 1.25);
             tries = 0;
             land_44[k + land_count_1460].f_1c = 10;
-            land_44[k].f_20 = f_1468;
-            land_44[k].f_24 = f_146c;
-            land_44[k].f_28 = f_1470;
-            land_44[k].f_2c = f_1474;
+            land_44[k].left_20 = left_1468;
+            land_44[k].top_24 = top_146c;
+            land_44[k].right_28 = right_1470;
+            land_44[k].bottom_2c = bottom_1474;
             land_44[k].b_30 = b_1478;
             do {
                 tries++;
@@ -314,23 +314,23 @@ void C_vt623AE4::M_4CA540()
                 n = k;
             land_44[k + land_count_1460].x_08 = x;
             land_44[k + land_count_1460].y_0c = y;
-            spots_2bb8[spot_count_4160].f_04 = -1;
-            spots_2bb8[spot_count_4160].b_08 = 2;
-            spots_2bb8[spot_count_4160].b_09 = 0;
-            spots_2bb8[spot_count_4160].f_0c = 8;
-            spots_2bb8[spot_count_4160].f_10 = 0;
-            spots_2bb8[spot_count_4160].f_14 = 1;
-            spots_2bb8[spot_count_4160].f_18 = 4;
-            spots_2bb8[spot_count_4160].f_1c = 0;
-            spots_2bb8[spot_count_4160].f_20 = k + land_count_1460;
-            spots_2bb8[spot_count_4160].f_24 = 0;
-            spots_2bb8[spot_count_4160].f_28 = 0x1a;
-            spots_2bb8[spot_count_4160].f_2c = 0;
+            objects_2bb8[object_count_4160].f_04 = -1;
+            objects_2bb8[object_count_4160].b_08 = 2;
+            objects_2bb8[object_count_4160].b_09 = 0;
+            objects_2bb8[object_count_4160].f_0c = 8;
+            objects_2bb8[object_count_4160].f_10 = 0;
+            objects_2bb8[object_count_4160].f_14 = 1;
+            objects_2bb8[object_count_4160].f_18 = 4;
+            objects_2bb8[object_count_4160].f_1c = 0;
+            objects_2bb8[object_count_4160].f_20 = k + land_count_1460;
+            objects_2bb8[object_count_4160].f_24 = 0;
+            objects_2bb8[object_count_4160].f_28 = 0x1a;
+            objects_2bb8[object_count_4160].f_2c = 0;
             if (rand_5FCA45() < 0x3fff)
-                spots_2bb8[spot_count_4160].f_00 = 0x66;
+                objects_2bb8[object_count_4160].f_00 = 0x66;
             else
-                spots_2bb8[spot_count_4160].f_00 = 0x42;
-            spot_count_4160++;
+                objects_2bb8[object_count_4160].f_00 = 0x42;
+            object_count_4160++;
             pts_4164[pts_count_4794].y_04 = y;
             pts_4164[pts_count_4794].x_00 = x;
             pts_4164[pts_count_4794].a_08 = k + land_count_1460;
@@ -339,27 +339,27 @@ void C_vt623AE4::M_4CA540()
         }
         land_count_1460 += n;
     }
-    for (i = 0; i < spot_count_4160; i++) {
-        if (spots_2bb8[i].f_20 >= 0) {
-            switch (spots_2bb8[i].f_00) {
+    for (i = 0; i < object_count_4160; i++) {
+        if (objects_2bb8[i].f_20 >= 0) {
+            switch (objects_2bb8[i].f_00) {
             case 0x3b:
             case 0x41:
             case 0x42:
             case 0x66:
-                spots_2bb8[i].f_2c = 12;
+                objects_2bb8[i].f_2c = 12;
                 break;
             }
-        } else if (spots_2bb8[i].f_20 == -2) {
-            switch (spots_2bb8[i].f_00) {
+        } else if (objects_2bb8[i].f_20 == -2) {
+            switch (objects_2bb8[i].f_00) {
             case 0x3b:
             case 0x42:
-                spots_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
+                objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
                 break;
             case 0x41:
-                spots_2bb8[i].f_2c = RMS_MAP()->w_08 / 8;
+                objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 8;
                 break;
             case 0x66:
-                spots_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
+                objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
                 break;
             }
         }
@@ -370,11 +370,11 @@ void C_vt623AE4::M_4CA540()
 // 0x4CAC30 — slot 0x14: base elevation setup 0x4C2360, then scale every
 // elevation amount by 70..130% (x5 on map type 7).
 MATCH_FUNC(0x4CAC30)
-void C_vt623AE4::M_4CAC30()
+void C_vt623AE4::InitElevation_4CAC30()
 {
-    M_4C2360();
+    InitElevation_4C2360();
     float scale = ((float)rand_5FCA45() * 0.001831110566854477f + 70.0f) * 0.01f;
-    if (type_3c == 7)
+    if (map_type_3c == 7)
         scale *= 5.0f;
     for (int i = 0; i < elev_count_50e0; i++)
         elev_4798[i].f_00 = (int)((float)elev_4798[i].f_00 * scale);
@@ -392,26 +392,26 @@ public:
     T4C9980_4C9980(int map, C_vt623AE4* owner, Init623A5C* src);
 };
 MATCH_FUNC(0x4CACC0)
-void C_vt623AE4::M_4CACC0()
+void C_vt623AE4::InitShallows_4CACC0()
 {
     Init623A5C s;
     int i;
     s.group_count = 1;
     for (i = 0; i < 40; i++) {
-        s.groups[0].f_04[i] = 1;
-        s.groups[0].f_a4[i] = 0;
-        s.groups[0].f_144[i] = -1;
-        s.groups[0].f_1e4[i] = 1.0f;
+        s.groups[0].size_04[i] = 1;
+        s.groups[0].size_var_a4[i] = 0;
+        s.groups[0].replace_144[i] = -1;
+        s.groups[0].cost_1e4[i] = 1.0f;
     }
-    s.groups[0].f_a4[1] = 1;
-    s.groups[0].f_04[1] = 2;
-    s.groups[0].f_04[22] = 2;
-    s.groups[0].f_a4[22] = 1;
-    s.groups[0].f_1e4[1] = 7.0f;
-    s.groups[0].f_1e4[22] = 14.0f;
-    s.groups[0].f_1e4[4] = 2.0f;
-    s.groups[0].f_144[1] = 4;
-    s.groups[0].f_144[22] = 4;
+    s.groups[0].size_var_a4[1] = 1;
+    s.groups[0].size_04[1] = 2;
+    s.groups[0].size_04[22] = 2;
+    s.groups[0].size_var_a4[22] = 1;
+    s.groups[0].cost_1e4[1] = 7.0f;
+    s.groups[0].cost_1e4[22] = 14.0f;
+    s.groups[0].cost_1e4[4] = 2.0f;
+    s.groups[0].replace_144[1] = 4;
+    s.groups[0].replace_144[22] = 4;
     s.groups[0].count = land_count_1460;
     for (i = 0; i < s.groups[0].count; i++) {
         s.pos_00[i].x = land_44[i].x_08;

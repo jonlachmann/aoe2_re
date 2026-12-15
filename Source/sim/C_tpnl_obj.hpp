@@ -78,44 +78,44 @@ public:
 };
 class O5AADObj {
 public:
-    virtual void v_000();
+    virtual void Del();
     virtual void v_004();
-    virtual void v_008();
-    virtual void v_00c();
-    virtual void v_010();
-    virtual void v_014();
-    virtual void v_018();
-    virtual void v_01c();
-    virtual void v_020();
-    virtual void v_024();
-    virtual void v_028();
+    virtual void Destroy_526CA0();
+    virtual void Draw_0C();
+    virtual void DrawShadow_10();
+    virtual void DrawObj_14();
+    virtual void DrawPost_18();
+    virtual void DrawPre_1C();
+    virtual void DrawBox_20();
+    virtual void Update_4088C0();
+    virtual void UpdateDamage_28();
     virtual void v_02c();
     virtual void v_030();
-    virtual void v_034();
-    virtual void v_038();
-    virtual void v_03c();
-    virtual void v_040();
-    virtual void v_044();
+    virtual void Unplace_34();
+    virtual void SetLocation_48CF00();
+    virtual void SetZ_52A340();
+    virtual void SetGraphic_52A380();
+    virtual void SpriteGraphic_44();
     virtual void v_048();
     virtual void v_04c();
-    virtual void v_050();
-    virtual void v_054();
-    virtual void v_058();
+    virtual void SetHp_50();
+    virtual void AddHp_54();
+    virtual void MulHp_58();
     virtual void v_05c();
     virtual void v_060();
-    virtual void v_064();
-    virtual void v_068();
-    virtual void v_06c();
+    virtual void SetState_52AC50();
+    virtual void NotifyVis_68();
+    virtual void TrackVis_6C();
     virtual void v_070();
-    virtual void v_074();
-    virtual void v_078();
-    virtual void v_07c();
-    virtual void v_080();
+    virtual void ZeroHp_74();
+    virtual void Damage_78();
+    virtual void Sum_7C();
+    virtual void Turn_48E940();
     virtual void v_084();
-    virtual void v_088();
-    virtual void v_08c();
+    virtual void Set_52B330();
+    virtual void SetAttr_52B350();
     virtual void v_090();
-    virtual void v_094();
+    virtual void Heal_94();
     virtual void v_098();
     virtual void v_09c();
     virtual void v_0a0();
@@ -124,51 +124,51 @@ public:
     virtual void v_0ac();
     virtual void v_0b0();
     virtual void v_0b4();
-    virtual void v_0b8();
-    virtual void v_0bc();
+    virtual void Wrap_408660();
+    virtual void Wrap_408670();
     virtual void v_0c0();
-    virtual void v_0c4();
+    virtual void Corpse_529AB0();
     virtual void v_0c8();
-    virtual void v_0cc();
-    virtual void v_0d0();
+    virtual void AddWorker_CC();
+    virtual void Dec_41A410();
     virtual void v_0d4();
     virtual void v_0d8();
-    virtual void v_0dc();
-    virtual void v_0e0();
+    virtual void CanAttach_DC();
+    virtual void Attach_E0();
     virtual void v_0e4();
-    virtual void v_0e8();
-    virtual void v_0ec();
-    virtual void v_0f0();
-    virtual void v_0f4();
-    virtual void v_0f8();
+    virtual void Attach_E8();
+    virtual void Detach_EC();
+    virtual void Explore_F0();
+    virtual void Unexplore_F4();
+    virtual void Spans_F8();
     virtual void v_0fc();
     virtual void v_100();
-    virtual void v_104();
-    virtual void v_108();
-    virtual void v_10c();
-    virtual void v_110();
-    virtual void v_114();
-    virtual void v_118();
-    virtual void v_11c();
-    virtual void v_120();
+    virtual void Get_52BC80();
+    virtual void SetByte_52BC90();
+    virtual void Get_407B90();
+    virtual void Get_407C70();
+    virtual void Get_407C80();
+    virtual void Get_48E2D0();
+    virtual void Get_474800();
+    virtual void Get_4747F0();
     virtual void v_124();
     virtual void v_128();
     virtual void v_12c();
-    virtual void v_130();
-    virtual void v_134();
+    virtual void CanStand_48D680();
+    virtual void CanStand_48D580();
     virtual void v_138();
-    virtual void v_13c();
+    virtual void Get_407BB0();
     virtual void v_140();
     virtual void v_144();
-    virtual void v_148();
+    virtual void SetByte_48E330();
     virtual void v_14c();
     virtual void v_150();
     virtual void v_154();
     virtual void v_158();
     virtual void v_15c();
-    virtual void v_160();
+    virtual void Get_408BC0();
     virtual unsigned char v_164();
-    virtual void v_168();
+    virtual void Log_168();
     virtual void v_16c();
     virtual void v_170();
     virtual void v_174();
@@ -189,91 +189,91 @@ public:
     virtual void v_1b0();
     virtual void v_1b4();
     virtual void v_1b8();
-    virtual void v_1bc();
-    virtual void v_1c0();
-    virtual void v_1c4();
-    virtual void v_1c8();
-    virtual void v_1cc();
-    virtual void v_1d0();
+    virtual void Path_48D820();
+    virtual void Path_48D790();
+    virtual void Path_48D8D0();
+    virtual void Path_48DA30();
+    virtual void Path_48DC00();
+    virtual void Line_48DCD0();
     virtual void v_1d4();
     virtual void v_1d8();
-    virtual void v_1dc();
+    virtual void Line_48E120();
     virtual void v_1e0();
     virtual void v_1e4();
-    virtual void v_1e8();
-    virtual void v_1ec();
-    virtual void v_1f0();
-    virtual void v_1f4();
-    virtual void v_1f8();
-    virtual void v_1fc();
-    virtual void v_200();
-    virtual void v_204();
-    virtual void v_208();
+    virtual void Get_48E340();
+    virtual void AddRec_48E370();
+    virtual void Set_407C90();
+    virtual void Clear_48E4C0();
+    virtual void Get_407CA0();
+    virtual void CopyPath_48E5C0();
+    virtual void PathDist_48E710();
+    virtual void PathDist_48E6A0();
+    virtual void PathTo_48E790();
     virtual void v_20c();
-    virtual void v_210();
+    virtual void PathTime_48E9F0();
     virtual void v_214();
-    virtual int v_218();
+    virtual int Get_52C6A0();
     virtual void v_21c();
     virtual void v_220();
     virtual void v_224();
-    virtual void v_228();
-    virtual void v_22c();
-    virtual void v_230();
-    virtual void v_234();
-    virtual void v_238();
-    virtual void v_23c();
-    virtual void v_240();
+    virtual void Get_41A0A0();
+    virtual void Load_407ED0();
+    virtual void Init_230();
+    virtual void Make_5274A0();
+    virtual void NewSprite_238();
+    virtual void CopyE4_407CB0();
+    virtual void Get_407CE0();
     virtual void v_244();
     virtual void v_248();
     virtual void v_24c();
-    virtual void v_250();
-    virtual void v_254();
-    virtual void v_258();
-    virtual void v_25c();
-    virtual void v_260();
-    virtual void v_264();
-    virtual void v_268();
-    virtual void v_26c();
+    virtual void SetPath_48EEB0();
+    virtual void SetPending_48EFC0();
+    virtual void Halt_48F170();
+    virtual void Face_48F190();
+    virtual void PathPos_48F230();
+    virtual void SetPathPos_48F2A0();
+    virtual void PathVel_48F350();
+    virtual void SetPathVel_48F3C0();
     virtual void v_270();
-    virtual void v_274();
+    virtual void SetPathZ_48F490();
     virtual void v_278();
-    virtual void v_27c();
-    virtual void v_280();
-    virtual void v_284();
-    virtual void v_288();
-    virtual void v_28c();
-    virtual void v_290();
-    virtual void v_294();
-    virtual void v_298();
+    virtual void SetSpeed_48F540();
+    virtual void Advance_48F5D0();
+    virtual void SetPos_48F660();
+    virtual void Rotate_48F6A0();
+    virtual void Moving_48F7F0();
+    virtual void Stop_48F830();
+    virtual void Range_48F860();
+    virtual void Get_407CF0();
     virtual void v_29c();
-    virtual void v_2a0();
+    virtual void Get_48F970();
     virtual void v_2a4();
-    virtual void v_2a8();
-    virtual void v_2ac();
-    virtual void v_2b0();
-    virtual void v_2b4();
-    virtual void v_2b8();
-    virtual void v_2bc();
-    virtual void v_2c0();
-    virtual void v_2c4();
-    virtual void v_2c8();
-    virtual void v_2cc();
-    virtual void v_2d0();
+    virtual void Get_4919A0();
+    virtual void Dir_4919E0();
+    virtual void TurnAngle_491AA0();
+    virtual void Classify_491B50();
+    virtual void Speed_491CA0();
+    virtual void UpdateSpeed_491CF0();
+    virtual void Project_492040();
+    virtual void PathFlag_492180();
+    virtual void CopyF0_407D00();
+    virtual void UseCC_4921B0();
+    virtual void UseC8_4921D0();
     virtual void v_2d4();
     virtual void v_2d8();
     virtual void v_2dc();
     virtual void v_2e0();
     virtual void v_2e4();
     virtual void v_2e8();
-    virtual void v_2ec();
-    virtual void v_2f0();
-    virtual void v_2f4();
-    virtual void v_2f8();
-    virtual void v_2fc();
-    virtual void v_300();
-    virtual void v_304();
-    virtual void v_308();
-    virtual void v_30c();
+    virtual void Set_48CBB0();
+    virtual void Turn_48CC70();
+    virtual void SyncFacing_48CE80();
+    virtual void Clear_48DFC0();
+    virtual void Line_48DE30();
+    virtual void Init_48C330();
+    virtual void SetPath_48EAE0();
+    virtual void Order_408370();
+    virtual void Attach_408770();
     virtual void v_310();
     virtual void v_314();
     virtual void v_318();
@@ -281,7 +281,7 @@ public:
     virtual void v_320();
     virtual void v_324();
     virtual void v_328();
-    virtual void v_32c();
+    virtual void Make_407F50();
     virtual void v_330();
     virtual void v_334();
     virtual void v_338();
@@ -298,24 +298,24 @@ public:
     virtual void v_364();
     virtual void v_368();
     virtual void v_36c(short* a, short* b, short* c, int d, int e);
-    int f4; // 0x4
-    O5AADType* f8; // 0x8
-    O5AADPlr* fc; // 0xc
+    int id_04; // 0x4
+    O5AADType* master_08; // 0x8
+    O5AADPlr* owner_0c; // 0xc
     char pad_10[0x20];
-    float f30; // 0x30
+    float hp_30; // 0x30
     char pad_34[0x1];
-    char b35; // 0x35
+    char facet_35; // 0x35
     char pad_36[0x1];
-    char b37; // 0x37
-    float f38; // 0x38
-    float f3c; // 0x3c
+    char sel_group_37; // 0x37
+    float world_x_38; // 0x38
+    float world_y_3c; // 0x3c
     char pad_40[0x4];
-    float f44; // 0x44
-    char b48; // 0x48
+    float attribute_amount_held_44; // 0x44
+    char object_state_48; // 0x48
     char pad_49[0x3];
-    short w4c; // 0x4c
+    short attribute_type_held_4c; // 0x4c
     char pad_4e[0x2a];
-    int f78; // 0x78
+    int group_id_78; // 0x78
     char pad_7c[0xb8 - 0x7c];
     float fb8; // 0xb8
     char pad_bc[0x130 - 0xbc];
@@ -434,32 +434,33 @@ public:
     unsigned char b28;       // +0x28
     char pad_29[0x3];        // to 0x2C
 };
+// engine: tpnl_obj ("tpnl_obj::draw*" asserts in 0x5A7950..0x5AA870)
 class C_tpnl_obj : public C_vt621F6C {
 public:
     // The panel base supplies the vptr, the 61 slots and fields through
     // +0xF7; derived bytes follow at +0xF8.
-    int field_f8;                 // +0xF8 text font
+    int font_f8;                 // +0xF8 text font
     int field_fc;                 // +0xFC
     int field_100;                // +0x100
-    class T51E7F0Entry* field_104; // +0x104 "health.shp"
-    class T51E7F0Entry* field_108; // +0x108 "itemicon.shp"
+    class T51E7F0Entry* health_shp_104; // +0x104 "health.shp"
+    class T51E7F0Entry* itemicon_shp_108; // +0x108 "itemicon.shp"
     int field_10c;                // +0x10C
     int field_110;                // +0x110
     int field_114;                // +0x114
-    class T51E7F0Entry* field_118; // +0x118 "sundial.shp"
-    class T51E7F0Entry* field_11c; // +0x11C "unithalo.shp"
+    class T51E7F0Entry* sundial_shp_118; // +0x118 "sundial.shp"
+    class T51E7F0Entry* unithalo_shp_11c; // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
-    int f82c; // 0x82c
-    int f830; // 0x830
-    int f834; // 0x834 row count
-    int f838[5]; // 0x838 rows
+    int pressed_82c; // 0x82c
+    int hover_found_830; // 0x830
+    int row_count_834; // 0x834 row count
+    int rows_838[5]; // 0x838 rows
     int f84c; // 0x84c
-    O5AADPlr* f850; // 0x850
-    O5AADObj* f854; // 0x854
+    O5AADPlr* player_850; // 0x850
+    O5AADObj* obj_854; // 0x854
     int f858; // 0x858
     unsigned long f85c; // 0x85c
     unsigned long f860; // 0x860
-    char b864; // 0x864
+    char mode_864; // 0x864
     char pad_865[0x3];
     O5AADType* f868; // 0x868
     char pad_86c[0x4];
@@ -509,24 +510,24 @@ public:
     virtual int slot_61(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
     virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
     void Draw_5A7950();           // slot +0x30
-    void M_5A9040();
+    void DrawScore_5A9040();
     void AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str); // body of slot +0xF8
-    void M_5AA4C0();
-    void M_5A9C40(int y);
-    void M_5A9780(int act, int x, int y);
-    int M_5AA870(int busy);
-    void M_5A9580(int row, char* label, float v);
+    void DrawGroup_5AA4C0();
+    void DrawResearch_5A9C40(int y);
+    void DrawProgress_5A9780(int act, int x, int y);
+    int DrawGarrison_5AA870(int busy);
+    void DrawStatRow_5A9580(int row, char* label, float v);
     void M_5A7870(O5AADPlr* p);
     int M_524300(int a1, int a2, int a3, int a4);  // 0x524300 call 4A1CD0, return 1
     void SetObj_5A78A0(O5AADObj* o);
-    void M_5A7920(int a);
+    void SetMode_5A7920(int a);
     void Refresh_5AB490();
     int HandleIdle_5AAD10();
-    int M_5AB7C0(int a1, int a2, int a3, int a4);
+    int MouseDown_5AB7C0(int a1, int a2, int a3, int a4);
     void M_5ABD60();
-    int M_5ABD90(int a1, int a2);
-    int M_5AB860(int a1, int a2, int a3, int a4);
-    int M_5AB8B0(int a1, int a2, int a3, int a4);    // slot +0x98 mouse up
+    int HitRecord_5ABD90(int a1, int a2);
+    int Hover_5AB860(int a1, int a2, int a3, int a4);
+    int MouseUp_5AB8B0(int a1, int a2, int a3, int a4);    // slot +0x98 mouse up
     void AddCell_5ABB40(int idx, int x, int y, int w, int h, class T51E7F0Entry* shape, int frame,
                         O5AADPlr* player, int v20, int v24, int v18, int v1c);
     int M_5ABE20(int a1, int a2, int* a3, int a4, int* a5, int* a6, int* a7, char* a8, int a9);
@@ -546,7 +547,7 @@ public:
     C_vt626E04* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
                             int a7, int a8);
     C_vt626E04* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
-    void M_523AC0();                   // 0x523AC0 dtor
+    void Dtor_523AC0();                   // 0x523AC0 dtor
     void Set_523AD0(int unit, int player);
     void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC
     int Lookup_524320();

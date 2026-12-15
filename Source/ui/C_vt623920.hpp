@@ -16,12 +16,12 @@ struct S4C3Row {
     unsigned char mode_08;       // +0x08 placement mode (0 single, 1, 2 clump)
     unsigned char state_09;      // +0x09
     char pad_0a[0x14 - 0x0a];
-    int field_14;                // +0x14 count
+    int count_14;                // +0x14 count
     char pad_18[0x1c - 0x18];
     int player_1c;               // +0x1C player index (<= -1 = 0)
-    int field_20;                // +0x20
-    int field_24;                // +0x24
-    int field_28;                // +0x28
+    int land_id_20;                // +0x20
+    int min_dist_24;                // +0x24
+    int max_dist_28;                // +0x28
     int clear_2c;                // +0x2C unlink radius / paint radius
     int clear_30;                // +0x30 second unlink radius
     int spread_34;               // +0x34 uniform-terrain radius
@@ -40,11 +40,11 @@ struct S4C3Entry {
 class S4C3Map {
 public:
     char pad_00[0x48];
-    short field_48;              // +0x48
+    short player_count_48;              // +0x48
     char pad_4a[0x4c - 0x4a];
-    void* field_4c;              // +0x4C player-pointer array
+    void* players_4c;              // +0x4C player-pointer array
     char pad_50[0x60 - 0x50];
-    void* field_60;              // +0x60 terrain->float-table array
+    void* terrain_tables_60;              // +0x60 terrain->float-table array
 };
 
 // The 12-byte object at +0x1C44 (ctor 0x4872D0 with the +0x38 map, dtor
@@ -81,22 +81,22 @@ class C_vt623920 : public C_cluster_4BF6B0 {
 public:
     S4C3Map* map_38;             // +0x38
     S4C3Row rows_3c[99];         // +0x3C..+0x15E4 (0x38-byte rows)
-    int count_15e4;              // +0x15E4 row count
+    int row_count_15e4;              // +0x15E4 row count
     S4C3Entry entries_15e8[99];  // +0x15E8..+0x1C18
-    int count_1c18;              // +0x1C18 entry count
+    int entry_count_1c18;              // +0x1C18 entry count
     int a_1c1c[8];               // +0x1C1C..+0x1C3C cleared by 4C3C20
-    unsigned char byte_1c3c;     // +0x1C3C paint switch
-    int field_1c40;              // +0x1C40 region result from 5EC5D0
+    unsigned char paint_1c3c;     // +0x1C3C paint switch
+    int region_1c40;              // +0x1C40 region result from 5EC5D0
     S4C3Owner* obj_1c44;         // +0x1C44 owner object (ctor 4872D0)
     S4C3OwnerArray* array_1c48;  // +0x1C48 owned entry array
 
-    char M_4C3C20();
-    void M_4C3CD0(S4C3Row* a2);
-    char M_4C3F70(S4C3Row* row, int x, int y);
-    void M_4C3FD0(int x, int y, int r, unsigned char colour, int pi);
-    void M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6);
-    void M_4C4460(S4C3Row* row);
-    void M_4C41A0(S4C3Row* row, int a3);
+    char Generate_4C3C20();
+    void PlaceRow_4C3CD0(S4C3Row* a2);
+    char InEntrySquare_4C3F70(S4C3Row* row, int x, int y);
+    void PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, int pi);
+    void PlaceAround_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6);
+    void PlaceRandom_4C4460(S4C3Row* row);
+    void PlaceScattered_4C41A0(S4C3Row* row, int a3);
     void M_4C52D0(S4C3Row* row, int r, int a5, int pi);
     C_vt623920* D_4C3B40(int flags);   // 0x4C3B40 scalar deleting dtor
 };

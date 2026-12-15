@@ -33,10 +33,10 @@ public:
     Node_496480* next;  // +0x08 (parent link, see Add_495AD0)
     Node_496480* lnext; // +0x0c open-list next
     Node_496480* lprev; // +0x10 open-list prev
-    float f14;          // +0x14 heuristic to goal
-    float f18;          // +0x18 cost from start
-    int f1c;            // +0x1c obstacle
-    int f20;            // +0x20 vertex
+    float h_14;          // +0x14 heuristic to goal
+    float g_18;          // +0x18 cost from start
+    int obstacle_1c;            // +0x1c obstacle
+    int vertex_20;            // +0x20 vertex
     int f24;            // +0x24
 };
 
@@ -107,9 +107,9 @@ public:
 class UnitInfo_4954F0 {
 public:
     char pad0[0x34];
-    float rx;           // +0x34
-    float ry;           // +0x38
-    float f3c;          // +0x3c
+    float radius_x_34;           // +0x34
+    float radius_y_38;           // +0x38
+    float height_3c;          // +0x3c
 };
 
 class Unit_4954F0 {
@@ -190,11 +190,11 @@ public:
     };
     NodeVec_4954F0 closed[2];   // +0x64
     NodeVec_4954F0 pool;        // +0x7c free nodes
-    char f88;               // +0x88
+    char ignore_on_88;               // +0x88
     char pad89[3];
-    int f8c;                // +0x8c ignore-list count
-    int f90;                // +0x90 ignore-list capacity
-    int* f94;               // +0x94 ids already blocked
+    int ignore_count_8c;                // +0x8c ignore-list count
+    int ignore_cap_90;                // +0x90 ignore-list capacity
+    int* ignore_ids_94;               // +0x94 ids already blocked
     char pad98[0xa4 - 0x98];
     int nHits;              // +0xa4
     int maxHits;            // +0xa8

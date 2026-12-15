@@ -46,21 +46,36 @@ public:                           // app/T4058C0Target.hpp is its unit-side view
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual unsigned char Status_10();                        // +0x10
     void Clear_4058C0();
-    void M_405F00(void* a);
+    void Prepend_405F00(void* a);
 };
 
+// engine: RGE_Action (base vtable 0x61D2C0)
 class TActView {
 public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06();
-    virtual void Slot_1C(int a);                              // +0x1C
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20();
+    // RGE action base slots (base vtable 0x61D2C0, bodies 0x4095E0..0x409E40).
+    virtual void Destroy_00();    // +0x00 scalar deleting dtor
+    virtual void Setup_04();      // +0x04 0x4097C0 default fields
+    virtual void Load_08();       // +0x08 0x409660 read from a save file
+    virtual void NewList_0C();    // +0x0C 0x409810 new sub-action list
+    virtual void Relink_10();     // +0x10 0x409880 ids -> object pointers after load
+    virtual void Save_14();       // +0x14 0x4098D0
+    virtual void Type_18();       // +0x18 0x409A00 action type (+0x04)
+    virtual void Activate_1C(int a);                          // +0x1C (re)enter as first in stack
+    virtual void Validate_20();   // +0x20 0x409A40 drop dead targets
+    virtual void Validate2_24();  // +0x24 0x409A40
+    virtual void Update_28();     // +0x28
+    virtual void Stop_2C();       // +0x2C
+    virtual void MoveTo_30();     // +0x30 new target object / point
+    virtual void Work_34();       // +0x34 work on target object / point
+    virtual void s14(); virtual void s15();
+    virtual void RemapTask_40();  // +0x40 0x409BD0 task record changed with the unit type
+    virtual void RemapTask2_44(); // +0x44
+    virtual void StateName_48();  // +0x48 0x409CC0 state name string
+    virtual void GetTarget_4C();  // +0x4C 0x409E20 target looked up by id
+    virtual void GetTarget2_50(); // +0x50 0x409E40
     virtual void SetTarget_54(TActUnit* t);                   // +0x54
     virtual void SetTarget2_58(TActUnit* t);                  // +0x58
-    virtual void SetCode_5C(int code);                        // +0x5C
+    virtual void SetState_5C(int code);                       // +0x5C
     short code_04;                // +0x04
     short pad_06;
     TActUnit* unit_08;            // +0x08

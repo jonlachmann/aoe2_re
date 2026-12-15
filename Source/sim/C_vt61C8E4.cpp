@@ -143,7 +143,7 @@ extern void __stdcall sub_4098D0(void* a1);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 0x403F50 — clear six sub-fields then the +0x51 byte.
 MATCH_FUNC(0x403F50)
-void C_vt61C8E4::M_403F50(void* a1)
+void C_vt61C8E4::Clear_403F50(void* a1)
 {
     sub_4098D0(a1);
     sub_4BEBD0((int)a1, &this->field_40, 4);
@@ -309,7 +309,7 @@ public:
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
 MATCH_FUNC(0x403FC0)
-void C_vt61C8E4::M_403FC0(char a1)
+void C_vt61C8E4::Restart_403FC0(char a1)
 {
     if (unit_08->field_4c != field_30->field_14)
         unit_08->V_88(field_30->field_14, 0);
@@ -912,7 +912,7 @@ int C_vt61C8E4::M_4053F0()
 // 0x405440 — new target: a drop site of the carried type takes the load
 // (state 8), anything else moves to the point (state 0xF).
 MATCH_FUNC(0x405440)
-int C_vt61C8E4::M_405440(U403FC0* t, float x, float y, float z)
+int C_vt61C8E4::SetTarget_405440(U403FC0* t, float x, float y, float z)
 {
     U403FC0* t2 = t;
     if (t) {
@@ -947,7 +947,7 @@ int C_vt61C8E4::M_405440(U403FC0* t, float x, float y, float z)
 // 0x405510 — new work target: keep a running gather, refuse an occupied
 // 0x31 source, take a drop site (state 8), else approach it (state 4).
 MATCH_FUNC(0x405510)
-int C_vt61C8E4::M_405510(U403FC0* t, float x, float y, float z)
+int C_vt61C8E4::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
 {
     if (t) {
         if (t == target_10) {

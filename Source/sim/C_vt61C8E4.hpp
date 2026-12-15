@@ -49,11 +49,11 @@ public:
     unsigned char field_51;       // +0x51
 
     int M_54BE10();
-    void M_403F50(void* a1);
+    void Clear_403F50(void* a1);
     C_vt61C8E4* Init_403EF0(int a1, D403FC0* a2, float x, float y, float z);
-    void M_403FC0(char a1);
-    int M_405440(U403FC0* t, float x, float y, float z);
-    int M_405510(U403FC0* t, float x, float y, float z);
+    void Restart_403FC0(char a1);
+    int SetTarget_405440(U403FC0* t, float x, float y, float z);
+    int SetWorkTarget_405510(U403FC0* t, float x, float y, float z);
     char Update_404850();
     void SetState_4040D0(unsigned char st);
     int M_4053A0();

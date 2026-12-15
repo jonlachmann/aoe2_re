@@ -12,12 +12,12 @@ struct TSpan;      // span list node (draw_area.cpp)
 
 class TDrawArea {
 public:
-    DDObj* field_0;           // 0x00  draw system / display object (type tag at [obj+0x3c])
-    int field_4;              // 0x04  copy of the draw system's +0x04
+    DDObj* DrawSystem_0;           // 0x00  draw system / display object (type tag at [obj+0x3c])
+    int Wnd_4;              // 0x04  copy of the draw system's +0x04
     unsigned char* Bits;      // 0x08
-    int* field_C;             // 0x0C  descriptor block ([blk+4] gets the pitch)
-    int field_10;             // 0x10
-    int field_14;             // 0x14
+    int* BitmapInfo_C;             // 0x0C  descriptor block ([blk+4] gets the pitch)
+    int Bitmap_10;             // 0x10
+    int OldBitmap_14;             // 0x14
     int Width;                // 0x18
     int Height;               // 0x1C
     int Pitch;                // 0x20
@@ -26,37 +26,37 @@ public:
     int ClipTop;              // 0x2C
     int ClipRight;            // 0x30
     int ClipBottom;           // 0x34
-    int field_38;             // 0x38  cached DC, for a GDI draw area (type 1)
-    DDObj* field_3C;          // 0x3C  DirectDraw surface (back buffer)
-    char field_40[0x50 - 0x40];  // 0x40  DDSURFACEDESC (0x6C bytes) filled by Lock
-    int field_50;             // 0x50  desc lpPitch
+    int DC_38;             // 0x38  cached DC, for a GDI draw area (type 1)
+    DDObj* Surface_3C;          // 0x3C  DirectDraw surface (back buffer)
+    char SurfDesc_40[0x50 - 0x40];  // 0x40  DDSURFACEDESC (0x6C bytes) filled by Lock
+    int DescPitch_50;             // 0x50  desc lpPitch
     char pad_54[0x64 - 0x54];
-    unsigned char* field_64;  // 0x64  desc lpSurface (the locked pixel pointer)
+    unsigned char* DescSurface_64;  // 0x64  desc lpSurface (the locked pixel pointer)
     char pad_68[0xA8 - 0x68];
-    unsigned long field_A8;   // 0xA8  status flags (bit 0x800 tested)
-    void* field_AC;           // 0xAC  draw-system list node (built by 0x45FB60)
+    unsigned long DescCaps_A8;   // 0xA8  status flags (bit 0x800 tested)
+    void* ListNode_AC;           // 0xAC  draw-system list node (built by 0x45FB60)
     char* Name;               // 0xB0  strdup'd name
-    unsigned char* field_B4;  // 0xB4  row-pointer base mirrored from Bits
+    unsigned char* RowBase_B4;  // 0xB4  row-pointer base mirrored from Bits
     char pad_B8[0xBC - 0xB8];
-    int* field_BC;            // 0xBC  cached row-pointer array (Height entries)
-    int* field_C0;            // 0xC0  copy of the active row-pointer array
-    int* field_C4;            // 0xC4  rotated row-pointer array
+    int* RowPtrs_BC;            // 0xBC  cached row-pointer array (Height entries)
+    int* CurRowPtrs_C0;            // 0xC0  copy of the active row-pointer array
+    int* RotRowPtrs_C4;            // 0xC4  rotated row-pointer array
     int field_C8;             // 0xC8  value from Set_461B40
-    TClipSpan* field_CC;      // 0xCC  clip-span builder (see SetClipBounds_460740)
-    TClipSpan* field_D0;      // 0xD0  copy of field_CC
-    int field_D4;             // 0xD4  last dx
-    int field_D8;             // 0xD8  last dy
-    int field_DC;             // 0xDC  byte size of field_BC
-    int field_E0;             // 0xE0  byte size of field_C4
-    int field_E4;             // 0xE4  ctor flag (forces system-memory surface)
-    int field_E8;             // 0xE8  0/1 flag set from field_A8 bit 0x800
-    int field_EC;             // 0xEC  display mode / palette id
-    int field_F0;             // 0xF0  1 = use the draw system's primary surface (0x45FB60 a5)
-    int field_F4;             // 0xF4  set after a surface restore
-    int field_F8;             // 0xF8  row-rotation enable
-    unsigned char field_FC;   // 0xFC  palette-bpp or flag byte
-    unsigned char*** field_100;  // 0x100  20 translucency tables [level][a][b] (0x461F00)
-    char field_104[0x208 - 0x104];  // 0x104  translucency table file name; sizeof == 0x208 (operator new in 0x48AB80 / 0x45EAE0)
+    TClipSpan* ClipSpans_CC;      // 0xCC  clip-span builder (see SetClipBounds_460740)
+    TClipSpan* CurClipSpans_D0;      // 0xD0  copy of ClipSpans_CC
+    int LastDx_D4;             // 0xD4  last dx
+    int LastDy_D8;             // 0xD8  last dy
+    int RowPtrsSize_DC;             // 0xDC  byte size of RowPtrs_BC
+    int RotRowPtrsSize_E0;             // 0xE0  byte size of RotRowPtrs_C4
+    int SysMem_E4;             // 0xE4  ctor flag (forces system-memory surface)
+    int InVideoMem_E8;             // 0xE8  0/1 flag set from DescCaps_A8 bit 0x800
+    int ColorKeyOn_EC;             // 0xEC  display mode / palette id
+    int UsePrimary_F0;             // 0xF0  1 = use the draw system's primary surface (0x45FB60 a5)
+    int Restored_F4;             // 0xF4  set after a surface restore
+    int RotateRows_F8;             // 0xF8  row-rotation enable
+    unsigned char ColorKey_FC;   // 0xFC  palette-bpp or flag byte
+    unsigned char*** TransTables_100;  // 0x100  20 translucency tables [level][a][b] (0x461F00)
+    char TransFile_104[0x208 - 0x104];  // 0x104  translucency table file name; sizeof == 0x208 (operator new in 0x48AB80 / 0x45EAE0)
 
     TDrawArea(char* name, int a2);  // 0x45F8E0 (body: Init_45F8E0)
     ~TDrawArea();                   // 0x45FA20
@@ -64,7 +64,7 @@ public:
     void Destroy_45FA20();          // body of ~TDrawArea
     void FreeTables_4621F0();
     char Restore_45FC30();
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
+    int Attach_45FB60(int a1, int a2, int a3, int a4, int a5);
     void SetSize_45FED0(int w, int h, int extra);
     void Fill_460180(int* rect, int color);
     void Fill_460360(int* rect, int color);

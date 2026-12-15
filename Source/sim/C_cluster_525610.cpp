@@ -524,7 +524,7 @@ int C_cluster_525610::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
             return 0;
         }
     }
-    return entry_1c->M_51EB90(x0, y0, x1, y1, frame);
+    return entry_1c->FrameRect_51EB90(x0, y0, x1, y1, frame);
 #else
     return 0;
 #endif
@@ -745,7 +745,7 @@ char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
     switch (field_2c) {
     case 2:
         if (entry_1c) {
-            entry_1c->M_51EB90(&x0, &y0, &x1, &y1, f);
+            entry_1c->FrameRect_51EB90(&x0, &y0, &x1, &y1, f);
             if (mir) {
                 if (x < -x1 || x > -x0)
                     break;

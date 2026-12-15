@@ -24,53 +24,53 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
                                 int font, int a6, int a7, int a8, char* a9, int a10)
 {
     char buf[100];
-    if (field_2fc && field_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
-        (!font || font == field_308))
+    if (hasText_2fc && state_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
+        (!font || font == font_308))
         return;
-    if (field_384 == -1 && (!field_390 || field_390->field_384 == -1) &&
-        (!field_394 || field_394->field_384 == -1))
+    if (soundId_384 == -1 && (!sibling1_390 || sibling1_390->soundId_384 == -1) &&
+        (!sibling2_394 || sibling2_394->soundId_384 == -1))
     {
         if (font)
         {
-            field_308 = font;
+            font_308 = font;
             field_30c = a6;
             field_310 = a7;
         }
-        field_f8 = state;
+        state_f8 = state;
         memset(text_fc, 0, sizeof(text_fc));
         Hook_5FCB40(text_fc, text, 0x1ff);
         ((C_vt621F6C*)this)->field_e4++;
-        field_2fc = 1;
-        field_300 = timeGetTime();
+        hasText_2fc = 1;
+        timerStart_300 = timeGetTime();
         if (a8 > 0)
-            field_304 = a8;
-        field_318 = 1;
+            timerPeriod_304 = a8;
+        playerColors_318 = 1;
         color_314 = color;
         shadow_315 = shadow;
-        if (field_334)
-            Draw_4B7850();
-        ((C_vt621F6C*)this)->slot_05(1);
-        ((C_vt621F6C*)this)->slot_08(1);
-        if (((C_vt621F6C*)this)->field_40)
-            ((C_vt621F6C*)this)->field_40->slot_08(1);
+        if (drawArea_334)
+            RenderToImageBuffer_4B7850();
+        ((C_vt621F6C*)this)->SetActive_14(1);
+        ((C_vt621F6C*)this)->SetRedraw_20(1);
+        if (((C_vt621F6C*)this)->parent_40)
+            ((C_vt621F6C*)this)->parent_40->SetRedraw_20(1);
         if (a10 > -1)
-            g_6645c4->M_4222C0(a10, 0, 0);
+            g_6645c4->PlaySound_4222C0(a10, 0, 0);
         if (!a9)
             return;
-        C_cluster_520CE0* snd = g_6645c4->field_90;
+        C_cluster_520CE0* snd = g_6645c4->soundManager_90;
         if (!snd)
             return;
         sub_5FCE14(buf, "scenario\\%s.mp3", a9);
-        field_384 = snd->M_521090((int)buf, 0, 0, 6);
-        if (field_384 == -1)
+        soundId_384 = snd->LoadEx_521090((int)buf, 0, 0, 6);
+        if (soundId_384 == -1)
         {
             sub_5FCE14(buf, "scenario\\%s.wav", a9);
-            field_384 = snd->M_521090((int)buf, 0, 0, 6);
+            soundId_384 = snd->LoadEx_521090((int)buf, 0, 0, 6);
         }
-        if (field_384 > -1)
+        if (soundId_384 > -1)
         {
-            snd->M_5215F0(field_384);
-            field_388 = timeGetTime();
+            snd->Play_5215F0(soundId_384);
+            lastPoll_388 = timeGetTime();
         }
         return;
     }
@@ -109,38 +109,38 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
 // and request a redraw of this panel and its parent (slot +0x20).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4B6F80)
-void C_cluster_4B7720::Set_4B6F80(int state, char* text, int color, int shadow, int font,
+void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int shadow, int font,
                                   int a6, int a7, int a8, int a9, int a10, int a11)
 {
-    if (field_2fc && field_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
-        (!font || font == field_308) && field_374 == a8 && field_378 == a10 &&
+    if (hasText_2fc && state_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
+        (!font || font == font_308) && field_374 == a8 && field_378 == a10 &&
         field_37c == a9 && field_380 == a11)
         return;
     if (font)
     {
-        field_308 = font;
+        font_308 = font;
         field_30c = a6;
         field_310 = a7;
     }
-    field_f8 = state;
+    state_f8 = state;
     field_374 = a8;
     field_37c = a9;
     field_380 = a11;
     field_378 = a10;
     memset(text_fc, 0, sizeof(text_fc));
     Hook_5FCB40(text_fc, text, 0x1ff);
-    field_2fc = 1;
+    hasText_2fc = 1;
     ((C_vt621F6C*)this)->field_e4++;
-    field_300 = timeGetTime();
-    field_318 = 0;
-    field_31c = color;
-    field_320 = shadow;
-    if (field_334)
-        Draw_4B7850();
-    ((C_vt621F6C*)this)->slot_05(1);
-    ((C_vt621F6C*)this)->slot_08(1);
-    if (((C_vt621F6C*)this)->field_40)
-        ((C_vt621F6C*)this)->field_40->slot_08(1);
+    timerStart_300 = timeGetTime();
+    playerColors_318 = 0;
+    textColor_31c = color;
+    shadowColor_320 = shadow;
+    if (drawArea_334)
+        RenderToImageBuffer_4B7850();
+    ((C_vt621F6C*)this)->SetActive_14(1);
+    ((C_vt621F6C*)this)->SetRedraw_20(1);
+    if (((C_vt621F6C*)this)->parent_40)
+        ((C_vt621F6C*)this)->parent_40->SetRedraw_20(1);
 }
 #pragma function(memset)
 
@@ -148,25 +148,25 @@ void C_cluster_4B7720::Set_4B6F80(int state, char* text, int color, int shadow, 
 // deactivate (slot +0x14) and redraw this panel and its parent (slot +0x20);
 // clear +0x370 and release a pending sound id through 0x521470 (then 0x4B7730).
 MATCH_FUNC(0x4B70F0)
-void C_cluster_4B7720::M_4B70F0()
+void C_cluster_4B7720::Hide_4B70F0()
 {
-    if (field_2fc)
+    if (hasText_2fc)
     {
-        field_2fc = 0;
-        field_300 = 0;
-        ((C_vt621F6C*)this)->slot_05(0);
-        ((C_vt621F6C*)this)->slot_08(1);
-        if (((C_vt621F6C*)this)->field_40)
-            ((C_vt621F6C*)this)->field_40->slot_08(1);
+        hasText_2fc = 0;
+        timerStart_300 = 0;
+        ((C_vt621F6C*)this)->SetActive_14(0);
+        ((C_vt621F6C*)this)->SetRedraw_20(1);
+        if (((C_vt621F6C*)this)->parent_40)
+            ((C_vt621F6C*)this)->parent_40->SetRedraw_20(1);
     }
     field_370 = 0;
-    if (field_384 != -1)
+    if (soundId_384 != -1)
     {
-        C_cluster_520CE0* o = g_6645c4->field_90;
+        C_cluster_520CE0* o = g_6645c4->soundManager_90;
         if (o != 0)
-            o->M_521470(field_384);
-        field_384 = -1;
-        M_4B7730();
+            o->Release_521470(soundId_384);
+        soundId_384 = -1;
+        ShowNextQueued_4B7730();
     }
 }
 
@@ -196,25 +196,25 @@ extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s
 MATCH_FUNC(0x4B7170)
 void C_cluster_4B7720::Draw_4B7170()
 {
-    if (!P4B7170->field_20 || !P4B7170->field_70 || !P4B7170->field_6c || !field_2fc)
+    if (!P4B7170->render_area_20 || !P4B7170->visible_70 || !P4B7170->active_6c || !hasText_2fc)
     {
-        P4B7170->field_38 = 0;
+        P4B7170->need_redraw_38 = 0;
         return;
     }
     P4B7170->slot_10(0);
-    if (field_370 && field_334)
+    if (field_370 && drawArea_334)
     {
-        if (P4B7170->field_f7)
+        if (P4B7170->need_restore_f7)
         {
-            Draw_4B7850();
-            P4B7170->field_f7 = 0;
+            RenderToImageBuffer_4B7850();
+            P4B7170->need_restore_f7 = 0;
         }
         else
         {
-            ((TDrawArea*)field_334)->SetMode_460EC0(1, 1);
-            ((TDrawArea*)field_334)->Blt_460880((TDrawArea*)P4B7170->field_20, field_358, field_35c,
-                                                 field_348, 1);
-            ((TDrawArea*)field_334)->SetMode_460EC0(0, 1);
+            ((TDrawArea*)drawArea_334)->SetMode_460EC0(1, 1);
+            ((TDrawArea*)drawArea_334)->Blt_460880((TDrawArea*)P4B7170->render_area_20, blitX_358, blitY_35c,
+                                                 savedRect_348, 1);
+            ((TDrawArea*)drawArea_334)->SetMode_460EC0(0, 1);
         }
     }
     else
@@ -223,72 +223,72 @@ void C_cluster_4B7720::Draw_4B7170()
         int size[2];
         int rc[4];
         char* text = text_fc;
-        if (*text && P4B7170->field_20->GetDC_45FE50("pnl_msg::draw"))
+        if (*text && P4B7170->render_area_20->GetDC_45FE50("pnl_msg::draw"))
         {
-            SelectClipRgn(P4B7170->field_20->field_38, P4B7170->field_8c);
-            int oldFont = SelectObject(P4B7170->field_20->field_38, field_308);
+            SelectClipRgn(P4B7170->render_area_20->dc_38, P4B7170->clip_rgn_8c);
+            int oldFont = SelectObject(P4B7170->render_area_20->dc_38, font_308);
             unsigned long color;
             unsigned long shadow;
-            if (field_318)
+            if (playerColors_318)
             {
-                GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), color_314, 1, pe);
+                GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), color_314, 1, pe);
                 color = RGB_4B7170(pe[0], pe[1], pe[2]);
-                GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), shadow_315, 1, pe);
+                GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
                 shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
             }
             else
             {
-                color = field_31c;
-                shadow = field_320;
+                color = textColor_31c;
+                shadow = shadowColor_320;
             }
-            if (field_f8 == 2)
+            if (state_f8 == 2)
             {
-                SetBkColor(P4B7170->field_20->field_38, 0);
-                SetBkMode(P4B7170->field_20->field_38, 2);
+                SetBkColor(P4B7170->render_area_20->dc_38, 0);
+                SetBkMode(P4B7170->render_area_20->dc_38, 2);
             }
             else
-                SetBkMode(P4B7170->field_20->field_38, 1);
-            int x = P4B7170->field_90 + 1;
-            int y = P4B7170->field_94 + 1;
-            int w = P4B7170->field_14 - 2;
-            int h = P4B7170->field_18 - 2;
-            GetTextExtentPoint32A(P4B7170->field_20->field_38, text, strlen(text), size);
+                SetBkMode(P4B7170->render_area_20->dc_38, 1);
+            int x = P4B7170->rect_l_90 + 1;
+            int y = P4B7170->rect_t_94 + 1;
+            int w = P4B7170->width_14 - 2;
+            int h = P4B7170->height_18 - 2;
+            GetTextExtentPoint32A(P4B7170->render_area_20->dc_38, text, strlen(text), size);
             unsigned int fmt;
-            if (field_f8 == 1)
+            if (state_f8 == 1)
                 fmt = 0x21;
-            else if (field_f8 == 5)
+            else if (state_f8 == 5)
                 fmt = 0x22;
             else
             {
-                GetTextExtentPoint32A(P4B7170->field_20->field_38, text, strlen(text), size);
-                if (field_32c && size[0] > w)
+                GetTextExtentPoint32A(P4B7170->render_area_20->dc_38, text, strlen(text), size);
+                if (wordBreak_32c && size[0] > w)
                     fmt = 0x10;
                 else
                     fmt = 0x20;
-                if (field_324 == 4)
+                if (hAlign_324 == 4)
                     fmt |= 1;
-                else if (field_324 == 3)
+                else if (hAlign_324 == 3)
                     fmt |= 2;
-                if (field_328 == 4)
+                if (vAlign_328 == 4)
                     fmt |= 4;
-                else if (field_328 == 1)
+                else if (vAlign_328 == 1)
                     fmt |= 8;
             }
-            SetTextColor(P4B7170->field_20->field_38, shadow);
+            SetTextColor(P4B7170->render_area_20->dc_38, shadow);
             SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
-            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
             SetRect(rc, x - 1, y + 1, (x + w) - 2, (y + h));
-            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
             SetRect(rc, x + 1, y - 1, (x + w), (y + h) - 2);
-            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
             SetRect(rc, x + 1, y + 1, (x + w), (y + h));
-            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
-            SetTextColor(P4B7170->field_20->field_38, color);
+            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
+            SetTextColor(P4B7170->render_area_20->dc_38, color);
             SetRect(rc, x, y, (x + w) - 1, (y + h) - 1);
-            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
-            SelectObject(P4B7170->field_20->field_38, oldFont);
-            SelectClipRgn(P4B7170->field_20->field_38, 0);
-            P4B7170->field_20->ReleaseDC_45FEA0("pnl_msg::draw");
+            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
+            SelectObject(P4B7170->render_area_20->dc_38, oldFont);
+            SelectClipRgn(P4B7170->render_area_20->dc_38, 0);
+            P4B7170->render_area_20->ReleaseDC_45FEA0("pnl_msg::draw");
         }
     }
     P4B7170->slot_11();
@@ -300,41 +300,41 @@ void C_cluster_4B7720::Draw_4B7170()
 // g_6645C4+0x90 object once per second: if 0x5217F0 rejects the id, release
 // it through 0x521470 and clear it; a cleared id runs 0x4B7730.
 MATCH_FUNC(0x4B7650)
-int C_cluster_4B7720::M_4B7650()
+int C_cluster_4B7720::Tick_4B7650()
 {
-    if (field_6c != 0 && field_2fc != 0 && field_384 == -1)
+    if (field_6c != 0 && hasText_2fc != 0 && soundId_384 == -1)
     {
-        int s = field_f8;
+        int s = state_f8;
         if (s == 1 || s == 3 || s == 4)
         {
-            if ((int)(timeGetTime() - field_300) >= field_304)
-                M_4B70F0();
+            if ((int)(timeGetTime() - timerStart_300) >= timerPeriod_304)
+                Hide_4B70F0();
         }
     }
-    if (field_384 != -1)
+    if (soundId_384 != -1)
     {
         unsigned long t = timeGetTime();
-        if (t - field_388 >= 1000)
+        if (t - lastPoll_388 >= 1000)
         {
-            field_388 = t;
-            C_cluster_520CE0* o = g_6645c4->field_90;
+            lastPoll_388 = t;
+            C_cluster_520CE0* o = g_6645c4->soundManager_90;
             if (o != 0)
             {
-                if (o->M_5217F0(field_384) != 0)
+                if (o->IsPlaying_5217F0(soundId_384) != 0)
                     goto check;
-                o->M_521470(field_384);
+                o->Release_521470(soundId_384);
             }
-            field_384 = -1;
+            soundId_384 = -1;
         check:
-            if (field_384 == -1)
-                M_4B7730();
+            if (soundId_384 == -1)
+                ShowNextQueued_4B7730();
         }
     }
     return 0;
 }
 
 MATCH_FUNC(0x4B7720)
-int C_cluster_4B7720::M_4B7720()
+int C_cluster_4B7720::GetQueueTime_4B7720()
 {
     char* p = *(char**)((char*)this + 0x38c);
     if (p != 0)
@@ -345,43 +345,43 @@ int C_cluster_4B7720::M_4B7720()
 // 0x4B7730 — of this panel and its two siblings (+0x390/+0x394), show the
 // queued message that is due first (smallest non-zero due time) via 0x4B77B0.
 MATCH_FUNC(0x4B7730)
-void C_cluster_4B7720::M_4B7730()
+void C_cluster_4B7720::ShowNextQueued_4B7730()
 {
     unsigned int best = 0;
     C_cluster_4B7720* who = 0;
     unsigned int t;
     if (queue_38c) {
-        t = M_4B7720();
+        t = GetQueueTime_4B7720();
         if (t > 0) {
             best = t;
             who = this;
         }
     }
-    if (field_390) {
-        t = field_390->M_4B7720();
+    if (sibling1_390) {
+        t = sibling1_390->GetQueueTime_4B7720();
         if (t > 0 && (best == 0 || t < best)) {
-            who = field_390;
+            who = sibling1_390;
             best = t;
         }
     }
-    if (field_394) {
-        t = field_394->M_4B7720();
+    if (sibling2_394) {
+        t = sibling2_394->GetQueueTime_4B7720();
         if (t > 0 && (best == 0 || t < best))
-            who = field_394;
+            who = sibling2_394;
     }
     if (who)
-        who->M_4B77B0();
+        who->ShowQueued_4B77B0();
 }
 
 // 0x4B77B0 — pop the first queued message: hide the current one (0x4B70F0),
 // show the queued one through 0x4B6C60, unlink and free it.
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4B77B0)
-void C_cluster_4B7720::M_4B77B0()
+void C_cluster_4B7720::ShowQueued_4B77B0()
 {
     if (!queue_38c)
         return;
-    M_4B70F0();
+    Hide_4B70F0();
     T4B77B0Msg* q = queue_38c;
     M_4B6C60(q->state_04, q->text_08, q->color_23c, q->shadow_23d, q->font_230,
              q->field_234, q->field_238, q->field_22c, q->text_208, q->field_228);
@@ -417,23 +417,23 @@ void S4BSetBulk::SetInt_4B7840(int v)
 // `test ecx,ecx; jge` (ours `jns`) and places the field_328 == 1 arm out of
 // line after the ret (0x657). Tried: text/clip locals, x/y/w/h order, switch.
 #include "ui/T51E7F0Entry.hpp"
-#define A4B7850 ((TDrawArea*)field_334)
-#define DC4B7850 ((void*)((TDrawArea*)field_334)->field_38)
+#define A4B7850 ((TDrawArea*)drawArea_334)
+#define DC4B7850 ((void*)((TDrawArea*)drawArea_334)->DC_38)
 // W5-06: the orig `lea edi,[esi+0xfc]` is the strlen text pointer hoisted to
 // the top; a `char* text = text_fc` local is split into low-prio pieces
 // (ralog) and changes nothing (231).
 WIP_FUNC(0x4B7850)
-int C_cluster_4B7720::Draw_4B7850()
+int C_cluster_4B7720::RenderToImageBuffer_4B7850()
 {
-    if (!field_334)
+    if (!drawArea_334)
         return 0;
-    int* clip = field_338;
+    int* clip = imageRect_338;
     A4B7850->Fill_460360(clip, 1);
 
     if (!text_fc[0])
     {
-        SetRect(field_348, 0, 0, 1, 1);
-        SetRect(&field_358, P4B7170->field_90, P4B7170->field_94, P4B7170->field_90 + 1, P4B7170->field_94 + 1);
+        SetRect(savedRect_348, 0, 0, 1, 1);
+        SetRect(&blitX_358, P4B7170->rect_l_90, P4B7170->rect_t_94, P4B7170->rect_l_90 + 1, P4B7170->rect_t_94 + 1);
         field_370 = 1;
         return 1;
     }
@@ -444,36 +444,36 @@ int C_cluster_4B7720::Draw_4B7850()
     int rc[4];
     A4B7850->SetClipRect_460660(clip);
     SelectClipRgn(DC4B7850, field_330);
-    int oldFont = SelectObject(DC4B7850, field_308);
+    int oldFont = SelectObject(DC4B7850, font_308);
     unsigned long color;
     unsigned long shadow;
-    if (field_318)
+    if (playerColors_318)
     {
-        GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), color_314, 1, pe);
+        GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), color_314, 1, pe);
         color = RGB_4B7170(pe[0], pe[1], pe[2]);
-        GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), shadow_315, 1, pe);
+        GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
         shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
     }
     else
     {
-        color = field_31c;
-        shadow = field_320;
+        color = textColor_31c;
+        shadow = shadowColor_320;
     }
-    if (field_f8 == 2)
+    if (state_f8 == 2)
     {
         SetBkColor(DC4B7850, 0);
         SetBkMode(DC4B7850, 2);
     }
     else
         SetBkMode(DC4B7850, 1);
-    int w = P4B7170->field_14 - 2;
-    int h = P4B7170->field_18 - 2;
+    int w = P4B7170->width_14 - 2;
+    int h = P4B7170->height_18 - 2;
     int x = clip[0] + 1;
-    int y = field_338[1] + 1;
+    int y = imageRect_338[1] + 1;
     if (!GetTextExtentPoint32A(DC4B7850, text_fc, strlen(text_fc), size))
     {
         SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
-        SetRect(field_348, 0, 0, 1, 1);
+        SetRect(savedRect_348, 0, 0, 1, 1);
         field_370 = 0;
     }
     else
@@ -484,24 +484,24 @@ int C_cluster_4B7720::Draw_4B7850()
         int oy = 0;
         int tw = cx + 2;
         unsigned int fmt;
-        if (field_f8 == 1)
+        if (state_f8 == 1)
         {
             fmt = 0x21;
-            ox = ((P4B7170->field_14 - tw) >> 1) - 1;
+            ox = ((P4B7170->width_14 - tw) >> 1) - 1;
         }
-        else if (field_f8 == 5)
+        else if (state_f8 == 5)
         {
             fmt = 0x22;
-            ox = P4B7170->field_14 - tw - 1;
+            ox = P4B7170->width_14 - tw - 1;
             oy = 0;
         }
         else
         {
             int fit;
-            if (field_32c && cx > w)
+            if (wordBreak_32c && cx > w)
             {
-                th = P4B7170->field_18;
-                tw = P4B7170->field_14;
+                th = P4B7170->height_18;
+                tw = P4B7170->width_14;
                 ox = 0;
                 oy = 0;
                 fmt = 0x10;
@@ -514,36 +514,36 @@ int C_cluster_4B7720::Draw_4B7850()
                 fmt = 0x20;
                 fit = 1;
             }
-            if (field_324 == 4)
+            if (hAlign_324 == 4)
             {
                 fmt |= 1;
                 if (fit)
-                    ox = ((P4B7170->field_14 - tw) >> 1) - 1;
+                    ox = ((P4B7170->width_14 - tw) >> 1) - 1;
             }
-            else if (field_324 == 3)
+            else if (hAlign_324 == 3)
             {
                 fmt |= 2;
                 if (fit)
-                    ox = P4B7170->field_14 - tw - 1;
+                    ox = P4B7170->width_14 - tw - 1;
             }
             else if (fit)
                 ox = 0;
-            if (field_328 == 4)
+            if (vAlign_328 == 4)
             {
                 fmt |= 4;
                 if (fit)
                 {
-                    oy = ((P4B7170->field_18 - th) >> 1) - 1;
+                    oy = ((P4B7170->height_18 - th) >> 1) - 1;
                     if (oy < 0)
                         oy = 0;
                 }
             }
-            else if (field_328 == 1)
+            else if (vAlign_328 == 1)
             {
                 fmt |= 8;
                 if (fit)
                 {
-                    oy = P4B7170->field_18 - th - 1;
+                    oy = P4B7170->height_18 - th - 1;
                     if (oy < 0)
                         oy = 0;
                 }
@@ -553,14 +553,14 @@ int C_cluster_4B7720::Draw_4B7850()
         }
         if (ox < 0)
             ox = 0;
-        field_348[0] = ox;
-        field_348[1] = oy;
-        field_348[2] = ox + tw;
-        field_348[3] = oy + th;
-        if (field_348[2] > field_338[2])
-            field_348[2] = field_338[2];
-        if (field_348[3] > field_338[3])
-            field_348[3] = field_338[3];
+        savedRect_348[0] = ox;
+        savedRect_348[1] = oy;
+        savedRect_348[2] = ox + tw;
+        savedRect_348[3] = oy + th;
+        if (savedRect_348[2] > imageRect_338[2])
+            savedRect_348[2] = imageRect_338[2];
+        if (savedRect_348[3] > imageRect_338[3])
+            savedRect_348[3] = imageRect_338[3];
         SetTextColor(DC4B7850, shadow);
         SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
         DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
@@ -577,26 +577,26 @@ int C_cluster_4B7720::Draw_4B7850()
         {
             T51E7F0Entry* s = (T51E7F0Entry*)field_374;
             TShapeRow* r = &s->rows_10[field_37c];
-            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + field_348[0] - 4,
-                           r->hotspot_y_1c + field_348[1] + 6, field_37c, 0);
-            field_348[0] += -4 - r->width_10;
+            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + savedRect_348[0] - 4,
+                           r->hotspot_y_1c + savedRect_348[1] + 6, field_37c, 0);
+            savedRect_348[0] += -4 - r->width_10;
         }
         if (field_378)
         {
             T51E7F0Entry* s = (T51E7F0Entry*)field_378;
             TShapeRow* r = &s->rows_10[field_380];
-            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + field_348[0] - 4,
-                           r->hotspot_y_1c + field_348[1] + 6, field_380, 0);
-            field_348[0] += -4 - r->width_10;
+            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + savedRect_348[0] - 4,
+                           r->hotspot_y_1c + savedRect_348[1] + 6, field_380, 0);
+            savedRect_348[0] += -4 - r->width_10;
         }
         field_370 = 1;
     }
     SelectObject(DC4B7850, oldFont);
     SelectClipRgn(DC4B7850, 0);
     A4B7850->ReleaseDC_45FEA0((int)"pnl_msg::render_to_image_buffer");
-    field_358 = P4B7170->field_90 + field_348[0];
-    field_35c = field_348[1] + P4B7170->field_94;
-    field_360 = field_348[2] + P4B7170->field_90;
-    field_364 = field_348[3] + P4B7170->field_94;
+    blitX_358 = P4B7170->rect_l_90 + savedRect_348[0];
+    blitY_35c = savedRect_348[1] + P4B7170->rect_t_94;
+    blitRight_360 = savedRect_348[2] + P4B7170->rect_l_90;
+    blitBottom_364 = savedRect_348[3] + P4B7170->rect_t_94;
     return field_370;
 }

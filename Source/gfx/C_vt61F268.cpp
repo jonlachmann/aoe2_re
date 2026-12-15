@@ -85,34 +85,34 @@ void C_vt61F268::Setup_44B500(C_vt621F6C* parent, char* back, int text, int topi
     C_vt621F6C* list[2];
     ok_90c = 0;
     help_910 = 0;
-    field_904 = 0;
+    child_904 = 0;
     text_908 = 0;
     strcpy(back_804, back);
     topic_800 = topic;
-    T44B500Font* font = (T44B500Font*)g_6645c4->Entry_41F6A0(11);
-    if (!slot_88(parent->M_460650(), parent, 0x154, 0x190,
+    T44B500Font* font = (T44B500Font*)g_6645c4->Font_41F6A0(11);
+    if (!SetupFrame_160(parent->GetRenderArea_460650(), parent, 0x154, 0x190,
                  ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
         return;
     slot_74((int)this, (int)&text_908, text, 10, 10, 0x14a, 0x186, 0xb, 0, 0, 1);
-    int lines = text_908->field_102 + 2;
+    int lines = text_908->bottomLine_102 + 2;
     int h = font->height_8 * lines + 0x37;
     int px;
-    if (parent->M_5C07A0() + parent->M_47DA00() >= x + 0x163)   // VC6 calls these in the other order (check_calls KNOWN)
-        px = abs(parent->M_47DA00() - 5 - x);
-    else if (parent->M_47DA00() + 10 <= x - 0x159)
-        px = abs(x - parent->M_47DA00() - 0x159);
+    if (parent->GetWidth_5C07A0() + parent->GetX_47DA00() >= x + 0x163)   // VC6 calls these in the other order (check_calls KNOWN)
+        px = abs(parent->GetX_47DA00() - 5 - x);
+    else if (parent->GetX_47DA00() + 10 <= x - 0x159)
+        px = abs(x - parent->GetX_47DA00() - 0x159);
     else
-        px = parent->M_5C07A0() / 2 - 0xaa;
+        px = parent->GetWidth_5C07A0() / 2 - 0xaa;
     if (px < 0)
         px = 0;
     int py;
     int top = y - h;
-    if (parent->M_49F620() <= top - 10)
-        py = abs(top - parent->M_49F620() - 10);
-    else if (h + y + 10 <= parent->M_5C05A0() + parent->M_49F620())
-        py = abs(y - parent->M_49F620() + 10);
+    if (parent->GetY_49F620() <= top - 10)
+        py = abs(top - parent->GetY_49F620() - 10);
+    else if (h + y + 10 <= parent->GetHeight_5C05A0() + parent->GetY_49F620())
+        py = abs(y - parent->GetY_49F620() + 10);
     else
-        py = parent->M_5C05A0() / 2 - h / 2;
+        py = parent->GetHeight_5C05A0() / 2 - h / 2;
     if (py < 0)
         py = 0;
     slot_07(px, py, 0x154, h);
@@ -128,10 +128,10 @@ void C_vt61F268::Setup_44B500(C_vt621F6C* parent, char* back, int text, int topi
     else
         slot_65(this, &ok_90c, 0xfa1, 0, 0xc3, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
     C_pnl_btn* ok = ok_90c;
-    ok->field_2a8 = 0x1b;
-    ok->field_2ac = 0;
-    ok->field_2b0 = 0;
-    ok->field_2b4 = 0;
+    ok->hotkey_2a8 = 0x1b;
+    ok->hotkeyShift_2ac = 0;
+    ok->hotkeyCtrl_2b0 = 0;
+    ok->hotkeyAlt_2b4 = 0;
     SetCurrChild_4A1DD0(ok_90c);
     list[0] = ok_90c;
     short n = 1;
@@ -150,19 +150,19 @@ extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* 
 // "Help Dialog"); the help button does the same and opens empires.hlp at
 // the +0x800 topic (HELP_KEY).
 MATCH_FUNC(0x44B860)
-int C_vt61F268::M_44B860(void* who, int code, int a3, int a4)
+int C_vt61F268::Notify_44B860(void* who, int code, int a3, int a4)
 {
     int topic = topic_800;
     if (code == 1) {
         if (who == ok_90c) {
-            g_66EA48.M_49F770(back_804, 0);
-            g_66EA48.M_49F960("Help Dialog");
+            g_66EA48.SetCurrentPanel_49F770(back_804, 0);
+            g_66EA48.DestroyPanel_49F960("Help Dialog");
             return 1;
         }
         if (who == help_910) {
-            g_66EA48.M_49F770(back_804, 0);
-            g_66EA48.M_49F960("Help Dialog");
-            void* hwnd = g_6645c4->field_28;
+            g_66EA48.SetCurrentPanel_49F770(back_804, 0);
+            g_66EA48.DestroyPanel_49F960("Help Dialog");
+            void* hwnd = g_6645c4->hwnd_28;
             WinHelpA(hwnd, "empires.hlp", 0x101, (unsigned long)GetString_4A2180(topic));
             return 1;
         }
@@ -174,10 +174,10 @@ int C_vt61F268::M_44B860(void* who, int code, int a3, int a4)
 // 0x44B920 — mouse handler: a press outside the dialog (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44B920)
-int C_vt61F268::M_44B920(int a1, int x, int y, int a4, int a5)
+int C_vt61F268::Mouse_44B920(int a1, int x, int y, int a4, int a5)
 {
-    if (!slot_51(x, y)) {
-        slot_49(ok_90c, 1, 0, 0);
+    if (!Contains_CC(x, y)) {
+        Notify_C4(ok_90c, 1, 0, 0);
         return 1;
     }
     return M_4A3370(a1, x, y, a4, a5);

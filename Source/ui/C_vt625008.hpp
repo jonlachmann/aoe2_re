@@ -13,13 +13,13 @@ class C_pnl_btn;
 class C_vt625008 : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* f_7e4;            // +0x7E4 title
-    C_vt621F6C* f_7e8;            // +0x7E8 caption
+    C_vt621F6C* title_7e4;            // +0x7E4 title
+    C_vt621F6C* caption_7e8;            // +0x7E8 caption
     C_pnl_lst* list_7ec;          // +0x7EC saved/recorded game list
-    C_vt621F6C* f_7f0;            // +0x7F0 scroll bar
-    C_pnl_btn* f_7f4;             // +0x7F4 load
-    C_pnl_btn* f_7f8;             // +0x7F8 cancel
-    C_pnl_btn* f_7fc;             // +0x7FC delete
+    C_vt621F6C* scroll_7f0;            // +0x7F0 scroll bar
+    C_pnl_btn* load_btn_7f4;             // +0x7F4 load
+    C_pnl_btn* cancel_btn_7f8;             // +0x7F8 cancel
+    C_pnl_btn* delete_btn_7fc;             // +0x7FC delete
     int Msg_4EB080(unsigned a4, int a5);   // slot +0x64 (WM_USER)
     int Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
     void Fill_4EAF20();

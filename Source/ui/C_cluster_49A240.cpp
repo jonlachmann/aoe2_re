@@ -34,17 +34,17 @@ int C_cluster_49A240::Collect_49AC80(int id, int type, int player, int x0, int y
         C_vt61CE24* u = (C_vt61CE24*)items_04[i];
         if (player >= 0 && u->state_48 != player)
             continue;
-        if (id >= 0 && ((TCollectMaster*)u->field_08)->id_10 != id)
+        if (id >= 0 && ((TCollectMaster*)u->master_08)->id_10 != id)
             continue;
-        if (id < 0 && type >= 0 && ((TCollectMaster*)u->field_08)->type_16 != type)
+        if (id < 0 && type >= 0 && ((TCollectMaster*)u->master_08)->type_16 != type)
             continue;
-        if (id < 0 && type < 0 && cls >= 0 && ((TCollectMaster*)u->field_08)->cls_94 != cls)
+        if (id < 0 && type < 0 && cls >= 0 && ((TCollectMaster*)u->master_08)->cls_94 != cls)
             continue;
         if (x0 >= 0) {
-            int x = (int)u->field_38;
+            int x = (int)u->world_x_38;
             if (x < x0)
                 continue;
-            int y = (int)u->field_3C;
+            int y = (int)u->world_y_alias_3c;
             if (y < y0 || x > x1 || y > y1)
                 continue;
         }

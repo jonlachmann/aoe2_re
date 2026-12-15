@@ -16,16 +16,16 @@ extern void __stdcall sub_5ECE50(void* a1, void* a2);
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4378D0)
-C_cluster_4378D0* C_cluster_4378D0::M_4378D0()
+C_cluster_4378D0* C_cluster_4378D0::EnumProviders_4378D0()
 {
-    field_2580 = 0;
+    count_2580 = 0;
     R437990Row* e = rows;
     int n = 100;
     do
     {
         strcpy(e->name_0, g_662be0);
         e->guid_50 = 0;
-        e->field_5c = 0;
+        e->usable_5c = 0;
         e->field_58 = 0;
         e->field_54 = 0;
         e++;
@@ -35,17 +35,17 @@ C_cluster_4378D0* C_cluster_4378D0::M_4378D0()
 }
 
 MATCH_FUNC(0x437950)
-int C_cluster_4378D0::Get_437950()
+int C_cluster_4378D0::GetCount_437950()
 {
-    return field_2580;
+    return count_2580;
 }
 
 MATCH_FUNC(0x437960)
 int C_cluster_4378D0::Inc_437960()
 {
-    int value = field_2580;
+    int value = count_2580;
     ++value;
-    field_2580 = value;
+    count_2580 = value;
     return value;
 }
 
@@ -53,7 +53,7 @@ int C_cluster_4378D0::Inc_437960()
 MATCH_FUNC(0x437970)
 int* C_cluster_4378D0::Get_437970(int a2)
 {
-    if (a2 < 0 || a2 > this->field_2580)
+    if (a2 < 0 || a2 > this->count_2580)
         return 0;
     else
         return (int*)((char*)this + 4 * 24 * a2);
@@ -63,7 +63,7 @@ int* C_cluster_4378D0::Get_437970(int a2)
 MATCH_FUNC(0x437990)
 int C_cluster_4378D0::SetName_437990(int i, char* name)
 {
-    if (i < 0 || i > field_2580)
+    if (i < 0 || i > count_2580)
         return 0;
     strcpy(rows[i].name_0, name);
     return 1;
@@ -73,7 +73,7 @@ int C_cluster_4378D0::SetName_437990(int i, char* name)
 MATCH_FUNC(0x4379E0)
 G4379E0 C_cluster_4378D0::GetGuid_4379E0(int i)
 {
-    if (i >= 0 && i <= field_2580)
+    if (i >= 0 && i <= count_2580)
         return *rows[i].guid_50;
     return *rows[0].guid_50;
 }
@@ -81,25 +81,25 @@ G4379E0 C_cluster_4378D0::GetGuid_4379E0(int i)
 // Family 0x437A40/0x437AA0: a table of 96-byte entries from +0x50 with two dword
 // fields (entry+0 -> +0x50, entry+0xC -> +0x5C). Bounded by field_2580.
 MATCH_FUNC(0x437A40)
-void C_cluster_4378D0::M_437A40(int i, int v)
+void C_cluster_4378D0::SetGuid_437A40(int i, int v)
 {
-    if (i >= 0 && i <= field_2580)
+    if (i >= 0 && i <= count_2580)
         rows[i].guid_50 = (G4379E0*)v;
 }
 
 MATCH_FUNC(0x437A70)
-int C_cluster_4378D0::Get5C_437A70(int i)
+int C_cluster_4378D0::GetUsable_437A70(int i)
 {
-    if (i >= 0 && i <= field_2580)
-        return rows[i].field_5c;
+    if (i >= 0 && i <= count_2580)
+        return rows[i].usable_5c;
     return 0;
 }
 
 MATCH_FUNC(0x437AA0)
-void C_cluster_4378D0::M_437AA0(int i, int v)
+void C_cluster_4378D0::SetUsable_437AA0(int i, int v)
 {
-    if (i >= 0 && i <= field_2580)
-        rows[i].field_5c = v;
+    if (i >= 0 && i <= count_2580)
+        rows[i].usable_5c = v;
 }
 
 // 0x437AD0 — DirectPlayEnumerateA (0x5ECE50) callback registered above:
@@ -119,17 +119,17 @@ MATCH_FUNC(0x437AD0)
 int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
 {
     IUnknown437AD0* dp;
-    int n = ((C_cluster_4378D0*)ctx)->Get_437950();
+    int n = ((C_cluster_4378D0*)ctx)->GetCount_437950();
     ((C_cluster_4378D0*)ctx)->SetName_437990(n, name);
-    ((C_cluster_4378D0*)ctx)->M_437A40(n, (int)guid);
+    ((C_cluster_4378D0*)ctx)->SetGuid_437A40(n, (int)guid);
     if (sub_5ECE4A(guid, &dp, 0) == 0)
     {
-        ((C_cluster_4378D0*)ctx)->M_437AA0(n, 1);
+        ((C_cluster_4378D0*)ctx)->SetUsable_437AA0(n, 1);
         dp->Release();
         ((C_cluster_4378D0*)ctx)->Inc_437960();
         return 1;
     }
-    ((C_cluster_4378D0*)ctx)->M_437AA0(n, 0);
+    ((C_cluster_4378D0*)ctx)->SetUsable_437AA0(n, 0);
     ((C_cluster_4378D0*)ctx)->Inc_437960();
     return 1;
 }

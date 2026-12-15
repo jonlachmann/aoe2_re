@@ -24,11 +24,11 @@ struct TSoundItem51F {
 
 class C_cluster_51FB60 {
 public:
-    short id_00;                  // +0x00
+    short playDelay_00;                  // +0x00
     short count_02;               // +0x02 items
     TSoundItem51F* items_04;      // +0x04
     unsigned long cache_08;       // +0x08 idle release time (ms)
-    short field_0c;               // +0x0C
+    short id_0c;               // +0x0C
 
     C_cluster_51FB60* InitText_51FA70(void* f, short id);
     C_cluster_51FB60* Init_51FB60(int fd, int a2);

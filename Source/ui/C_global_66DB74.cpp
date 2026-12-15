@@ -75,7 +75,7 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         g_66db74->Set_49C270(1, &g_66e1e4, 1);
     }
     g_66db74->Set_49C2F0(1, scale * obj->type->f34);
-    S48BMap* map = ((S48BWorld*)g_6645c4->field_41c)->map;
+    S48BMap* map = ((S48BWorld*)g_6645c4->world_41C)->map;
     float x0, y0, x1, y1;
     if (p0[0] < 0.0f)
         x0 = 0.0f;

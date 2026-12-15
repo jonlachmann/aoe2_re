@@ -125,9 +125,9 @@ public:
     void Set_52C120();            // 0x52C120
     void M_52C240(int* a, int* b);
     void M_538150(int a);
-    void M_538200();
+    void Resume_538200();
     void* Act_52BDA0();
-    int M_531D80(int* buf, int* count, int max, int* other);
+    int Scan_531D80(int* buf, int* count, int max, int* other);
     void M_52F5D0(float v);
     void M_537610();
     void M_537690();
@@ -161,7 +161,7 @@ struct TB5Scen {                  // world +0x6C scenario
     int x_61f0;                   // +0x61F0 camera start
     int y_61f4;                   // +0x61F4
 };
-class TB5Visible { public: char M_5DDB50(int x, int y); };
+class TB5Visible { public: char Get_5DDB50(int x, int y); };
 class C_objlists;                 // per-player visible-object lists (engine-late/C_objlists.hpp)
 struct TB5Player {
     char pad_00[0x78];
@@ -181,29 +181,29 @@ struct TB5Player {
 };
 class TB5World68 {
 public:
-    void M_58D8D0(int id, int a2, int a1, int a3);
-    void M_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
-    void M_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
-    void M_58DFD0(short id);
-    void M_43D9A0(int id, int p, float v);
-    void M_58D9D0(int id, int a2, int a1, int a3);
-    void M_58DE90(short id, short a1, short a2);
-    void M_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_58D950(TB5Obj* o, int a);
-    void M_58E080(TB5Obj* o);
-    void M_58E0E0(TB5Obj** objs, short n, int a, int b);
-    void M_58E230(TB5Obj** objs, short n, int a);
-    void M_58E2E0(int a, int player, int b);
-    void M_58E330(TB5Obj** objs, short n, TB5Obj* o);
-    void M_58E3E0(TB5Obj** objs, short n, TB5Obj* o, char c);
-    void M_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
-    void M_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
-    void M_58E4A0(TB5Obj** objs, short n, int a, int b, int c, float x, float y, int d);
-    void M_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
-    void M_58E910(char player, unsigned char a, int obj);
-    void M_58E950(char player, unsigned char a, int obj);
-    void M_58E9D0(TB5Obj* o, char c);
-    void M_58EA20(TB5Obj* o);
+    void Send100_58D8D0(int id, int a2, int a1, int a3);
+    void Send102_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+    void Cmd02_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+    void Send103Sub10_58DFD0(short id);
+    void SendAddAttribute_43D9A0(int id, int p, float v);
+    void Send101_58D9D0(int id, int a2, int a1, int a3);
+    void SendStance_58DE90(short id, short a1, short a2);
+    void Send105_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
+    void Send101_58D950(TB5Obj* o, int a);
+    void Send106_58E080(TB5Obj* o);
+    void Send107_58E0E0(TB5Obj** objs, short n, int a, int b);
+    void Send109_58E230(TB5Obj** objs, short n, int a);
+    void Send109_58E2E0(int a, int player, int b);
+    void Send110_58E330(TB5Obj** objs, short n, TB5Obj* o);
+    void Send116_58E3E0(TB5Obj** objs, short n, TB5Obj* o, char c);
+    void Send102_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
+    void Send105_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
+    void SendUnitOrder_58E4A0(TB5Obj** objs, short n, int a, int b, int c, float x, float y, int d);
+    void Send111_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
+    void Send122_58E910(char player, unsigned char a, int obj);
+    void Send123_58E950(char player, unsigned char a, int obj);
+    void Send127_58E9D0(TB5Obj* o, char c);
+    void Send128_58EA20(TB5Obj* o);
 };
 class TB5World {
 public:
@@ -233,9 +233,9 @@ public:
     C_cluster_58F260* techs_1f4;  // +0x1F4 tech source records (0x59E740)
     char pad_1f8[0x216 - 0x1f8];
     unsigned char b_216;          // +0x216 controlled computer player (0x5A0640)
-    void M_5EA1F0(int id);
-    void M_5C9E10(short player, int a1, int a2, int a3, int a4);
-    void M_5EA9D0();
+    void NextPlayer_5EA1F0(int id);
+    void ClearFootprint_5C9E10(short player, int a1, int a2, int a3, int a4);
+    void UpdateAllies_5EA9D0();
     TB5Obj* Get_5EA420(int id);
     class TB5FormGroup* Find_5EB0F0(int id);
     void GetRate_5CE1C0(unsigned char kind, float* out);
@@ -251,25 +251,25 @@ public:
     char pad_06[2];
     C_cluster_58F260* src_08;     // +0x08 source record table
     C_vt62B5A0* field_0c;         // +0x0C owning player object
-    void M_590381();
+    void Free_590381();
     short M_5903AB(short idx);
-    char M_5903E6(short idx);
-    char M_590445(short idx);
-    TB5Tech* Load_5900E6(int fd, C_cluster_58F260* src, void* player, int flag);
-    TB5Tech* Init_59030F(C_cluster_58F260* a1, void* a2, int a3);
+    char ClearStatus_5903E6(short idx);
+    char ClearStatusNoSweep_590445(short idx);
+    TB5Tech* Load_5900E6(int fd, C_cluster_58F260* src, C_vt62B5A0* player, int flag);
+    TB5Tech* Init_59030F(C_cluster_58F260* a1, C_vt62B5A0* player, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);
     char M_590793(short idx, float v);
     char Clear_59049C();
-    char M_5904DD(short idx);
-    char M_591290();
-    char* M_591761(short idx);
+    char Research_5904DD(short idx);
+    char Sweep_591290();
+    char* Name_591761(short idx);
     short M_59179E(short idx);
     short M_5917DC(short idx);
     char M_59181A(short idx);
     void M_591A3D(short a);
     void M_5919A5(short a);
-    char M_5918FC(short a);
+    char Complete_5918FC(short a);
     char Start_590E73(short id, int pay, short* miss, int civ);
     char Refund_5910EE(short id, int refund);
     void Save_591594(int fd);
@@ -291,12 +291,12 @@ public:
     char pad_000[0x104];
     int doctrine_104;             // +0x104 (0x5A0640)
     int Get_562EE0(int index);    // goal value (0x5A0640)
-    void M_55EB20(int a1, int a2);
+    void Clear_55EB20(int a1, int a2);
     void M_5603C0(int a1);
-    void M_569DD0(int a1, int a2);
+    void Track_569DD0(int a1, int a2);
     void M_408650(int a1);
     // 0x55E710 — append a cmd; the two trailing pointers are out/param refs.
-    int M_55E710(int a1, float a2, float a3, int* p4, int* p5);
+    int Spot_55E710(int a1, float a2, float a3, int* p4, int* p5);
 };
 // Result object from the view's +0x40E4 command sink (fields +0x40/+0x48).
 struct S5A1D30Res { char pad_00[0x40]; int f40; char pad_44[4]; int f48; };
@@ -315,25 +315,25 @@ public:
     V40(8) V40(9) V40(a) V40(b) V40(c) V40(d) V40(e) V40(f)
 #undef V40
     virtual void V_40(int a1, int a2, int a3, int a4, int a5, int a6); // +0x40
-    void* M_5800B0(int a1);
-    void M_57FCD0(int v);
-    void M_57D3D0(int a1, int a2, int a3);
-    void M_579600(int a1);
-    void M_583E60(int a1);
+    void* FindGroup_5800B0(int a1);
+    void Disband_57FCD0(int v);
+    void Mark_57D3D0(int a1, int a2, int a3);
+    void Detask_579600(int a1);
+    void ScatterFrom_583E60(int a1);
     int Get_579640(int index);
     int Get_579580();             // total civilians (0x5A0640)
-    int M_579590(); int M_5795A0(); int M_5795B0(); int M_5795C0(); int M_5795D0();   // counts (0x5A1FC0)
+    int Get_579590(); int Get_5795A0(); int Get_5795B0(); int Get_5795C0(); int Get_5795D0();   // counts (0x5A1FC0)
     const char* StepName_573680();
     int Get_580E50(int i);        // gatherer count i (0x5A0640)
     int M_580180(int a1);
-    void M_580B30(int a1, int a2, int a3);
+    void AddSN_580B30(int a1, int a2, int a3);
     char pad_04[0x564 - 4];
     TB5Rec40E4 rec_564[0x32];   // +0x564
-    TB5Rec40E4* M_580920(int id);
+    TB5Rec40E4* FindSN_580920(int id);
 };
-class TB5View1348 { public: void M_40CD50(int a1, int a2, int a3); };
-class TB5View1030 { public: char* M_40C520(); };   // +0x1030 city plan name
-class TB5View3818 { public: char* M_56F2D0(); };   // +0x3818 VC file name
+class TB5View1348 { public: void Add_40CD50(int a1, int a2, int a3); };
+class TB5View1030 { public: char* Get_40C520(); };   // +0x1030 city plan name
+class TB5View3818 { public: char* Get_56F2D0(); };   // +0x3818 VC file name
 class TB5View {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -360,8 +360,8 @@ public:
     int lastMs_5004;              // +0x5004 last update ms
     int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
-    int M_56BDF0(int a1, int a2, int a3);
-    int M_56BE30(int a1, int a2, int a3, int a4, int a5);
+    int Add_56BDF0(int a1, int a2, int a3);
+    int Notify_56BE30(int a1, int a2, int a3, int a4, int a5);
 };
 // Formation group returned by the world's 0x5EB0F0 (0x5A0640).
 class TB5FormGroup {
@@ -375,7 +375,7 @@ class TB5Obj84 {
 public:
     TB5Obj84(void* owner);        // 0x5C30C0
     TB5Obj84(void* owner, int a1, int a2, int a3);   // 0x5C3090
-    int M_5D1ED0(int i); int M_5D1F00(int i); int M_5D1F20(int i); int M_4A2060();   // scores (0x5A1FC0)
+    int Sum_5D1ED0(int i); int Last_5D1F00(int i); int Best_5D1F20(int i); int M_4A2060();   // scores (0x5A1FC0)
     char pad[0x28];
 };
 
@@ -415,7 +415,7 @@ public:
     virtual void Goal_154(int goal);   // +0x154 AI script goal (0x5BE0A0)
 };
 
-class TB5Obj88 { public: float M_5DDCF0(); };
+class TB5Obj88 { public: float Ratio_5DDCF0(); };
 // 0x1C-byte alert node list at player +0x105C (0x59D370).
 struct TB5Alert {
     int id_00;                    // +0x00 object id
@@ -445,6 +445,7 @@ struct TB5Slot {
     char pad_7d[3];
 };
 
+// engine: TRIBE_Player
 class C_vt62B5A0 {
 public:
     char pad_00[0x40];
@@ -529,8 +530,8 @@ public:
     int Has_5A4D40(unsigned char res, int sub40, int sub50);
     void M_5A3E00();
     char Tribute_5A4E90(int to, int res, float amount, int a4, float rate);
-    void M_5A3C10(int id);
-    void M_5A38C0(int id);
+    void AllClear_5A3C10(int id);
+    void TownBell_5A38C0(int id);
     int Cost_5A4A70(TB5Obj* o);
     void Reveal_5A3F60();
     int Claim_5A5400(TB5Obj* o);
@@ -539,12 +540,12 @@ public:
     char Sell_5A4B70(unsigned char res);
     char Buy_5A4C50(unsigned char res);
     int Base_4AC3E0(short attr, float* out);
-    void M_5A3E70(TB5Obj* o);
+    void Unload_5A3E70(TB5Obj* o);
     void M_5A3EE0();
     void M_5A5840(int a, TB5Obj* o);
     int M_5A4D90(int id, int* out, int a, int b);
     int Count_5A4E00(int id, unsigned char a);
-    void M_5A5340(TB5Obj* o);
+    void Upgrade_5A5340(TB5Obj* o);
     char Build_59EC80(TB5Obj* o, int a2, int a3);
     char Cmd_59ED30(short id, float x, float y, int a4);
     char Cmd_59EE50(short id, int a2, int a3, int a4, int a5);
@@ -577,7 +578,7 @@ public:
     int M_5A4A60(short idx, char b, char code, short a4, void* a5);   // stub: returns 1
     void Set_5A5490(int unused, int index);           // +0x1BAE[index] = 1
     double Sum_5A5AD0(int a2);    // negated type-4 costs of master a2
-    int M_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
+    int DiploMessage_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
                  unsigned char d, char e, short f, char* text);
     void Base_4AC440();
     int Get_48F970();             // +0x04 (generic folded getter)
@@ -597,9 +598,9 @@ public:
     TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();
-    int M_5A0EB0(int a);
+    int GetSN_5A0EB0(int a);
     int M_5A0F30(int a1, int a2, int a3, int a4, int a5);
-    int M_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
+    int AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
     void M_5A10B0(int a1, int a2);
     void M_5A10F0(int a1, int a2, int a3, int a4, int a5);
@@ -618,7 +619,7 @@ public:
     void M_5A12D0(int a1, int a2, int a3);
     void M_5A12F0();
     void New84_5A23B0();
-    void M_5A2310(int a1, int a2, int a3);
+    void AddSN_5A2310(int a1, int a2, int a3);
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
     int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
@@ -641,7 +642,7 @@ public:
     char* Status_5A0640(int line); // AI debug status line 1..6
     int M_5A5B90();
     void Base_4AACE0(char st);
-    int M_5A5890();
+    int Resign_5A5890();
     void List_59E740(struct T59E740Item** out, short* count, short kind);   // 0x59E740 tech list
     void List_59E910(struct T59E740Item** out, short* count, short kind);   // 0x59E910 unit list
     void Dump_5A1FC0(void* f, int detail);   // 0x5A1FC0 debug dump

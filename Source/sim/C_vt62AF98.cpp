@@ -43,7 +43,7 @@ void C_vt62AF98::M_595AD0()
 // 0x595AE0 — apply every type-0x66 effect (non -1 ftol value) of tech id
 // through the player's tech toggle, then run Apply_4629C0 for that tech.
 MATCH_FUNC(0x595AE0)
-void C_vt62AF98::M_595AE0(short id, C_vt62B5A0* p)
+void C_vt62AF98::ApplyTech_595AE0(short id, C_vt62B5A0* p)
 {
     if (id >= count_08 || id < 0)
         return;

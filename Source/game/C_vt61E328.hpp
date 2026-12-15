@@ -16,20 +16,20 @@ class C_vt61E328 {
 public:
     virtual void slot_000();
     virtual void slot_001();
-    virtual void slot_002();
+    virtual void Destroy_08();
     virtual void slot_003();
     virtual void slot_004();
     virtual void slot_005();
-    virtual void slot_006();
-    virtual void slot_007();
+    virtual void DrawPost_18();
+    virtual void DrawPre_1C();
     virtual void slot_008();
-    virtual void slot_009();
+    virtual void Update_24();
     virtual void slot_010();
     virtual void slot_011();
     virtual void slot_012();
     virtual void slot_013();
-    virtual void slot_014();
-    virtual void slot_015();
+    virtual void SetLocation_38();
+    virtual void SetZ_3C();
     virtual void Vat_40(int v);
     virtual void slot_017();
     virtual void slot_018();
@@ -39,17 +39,17 @@ public:
     virtual void slot_022();
     virtual void V_5C(int a);     // +0x5C
     virtual void slot_024();
-    virtual void slot_025();
+    virtual void SetState_64();
     virtual void slot_026();
     virtual void slot_027();
     virtual void slot_028();
     virtual void slot_029();
     virtual void V_78(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
     virtual void V_7C(int a1, int a2, float a3, void* a4, C_vt61E328* a5); // +0x7C
-    virtual void slot_032();
+    virtual void Turn_80();
     virtual void slot_033();
     virtual void slot_034();
-    virtual void slot_035();
+    virtual void SetAttr_8C();
     virtual void slot_036();
     virtual void slot_037();
     virtual void slot_038();
@@ -63,16 +63,16 @@ public:
     virtual void slot_046();
     virtual void slot_047();
     virtual void slot_048();
-    virtual void slot_049();
+    virtual void Corpse_C4();
     virtual void slot_050();
     virtual void slot_051();
     virtual void slot_052();
     virtual void slot_053();
     virtual void slot_054();
-    virtual void slot_055();
-    virtual void slot_056();
+    virtual void CanAttach_DC();
+    virtual void Attach_E0();
     virtual void slot_057();
-    virtual void slot_058();
+    virtual void Attach_E8();
     virtual void slot_059();
     virtual void slot_060();
     virtual void slot_061();
@@ -90,8 +90,8 @@ public:
     virtual void slot_073();
     virtual float Get_128();  // +0x128
     virtual float Get_12C();  // +0x12C
-    virtual void slot_076();
-    virtual void slot_077();
+    virtual void CanStand_130();
+    virtual void CanStand_134();
     virtual void slot_078();
     virtual void slot_079();
     virtual void slot_080();
@@ -125,15 +125,15 @@ public:
     virtual void slot_108();
     virtual void slot_109();
     virtual void slot_110();
-    virtual void slot_111();
-    virtual void slot_112();
-    virtual void slot_113();
-    virtual void slot_114();
-    virtual void slot_115();
-    virtual void slot_116();
+    virtual void Path_1BC();
+    virtual void Path_1C0();
+    virtual void Path_1C4();
+    virtual void Path_1C8();
+    virtual void Path_1CC();
+    virtual void Line_1D0();
     virtual void slot_117();
     virtual void slot_118();
-    virtual void slot_119();
+    virtual void Line_1DC();
     virtual void slot_120();
     virtual void slot_121();
     virtual void slot_122();
@@ -141,56 +141,56 @@ public:
     virtual void slot_124();
     virtual void slot_125();
     virtual void slot_126();
-    virtual void slot_127();
-    virtual void slot_128();
-    virtual void slot_129();
-    virtual void slot_130();
+    virtual void CopyPath_1FC();
+    virtual void PathDist_200();
+    virtual void PathDist_204();
+    virtual void PathTo_208();
     virtual void slot_131();
-    virtual void slot_132();
+    virtual void PathTime_210();
     virtual void slot_133();
     virtual void slot_134();
     virtual void slot_135();
     virtual void slot_136();
     virtual void slot_137();
     virtual void slot_138();
-    virtual void slot_139();
+    virtual void Load_22C();
     virtual void slot_140();
     virtual void slot_141();
-    virtual void slot_142();
+    virtual void NewSprite_238();
     virtual void slot_143();
     virtual void slot_144();
     virtual void slot_145();
     virtual void slot_146();
     virtual void slot_147();
-    virtual void slot_148();
-    virtual void slot_149();
-    virtual void slot_150();
-    virtual void slot_151();
-    virtual void slot_152();
-    virtual void slot_153();
-    virtual void slot_154();
-    virtual void slot_155();
+    virtual void SetPath_250();
+    virtual void SetPending_254();
+    virtual void Halt_258();
+    virtual void Face_25C();
+    virtual void PathPos_260();
+    virtual void SetPathPos_264();
+    virtual void PathVel_268();
+    virtual void SetPathVel_26C();
     virtual void slot_156();
-    virtual void slot_157();
+    virtual void SetPathZ_274();
     virtual void slot_158();
-    virtual void slot_159();
-    virtual void slot_160();
-    virtual void slot_161();
-    virtual void slot_162();
-    virtual void slot_163();
-    virtual void slot_164();
-    virtual void slot_165();
+    virtual void SetSpeed_27C();
+    virtual void Advance_280();
+    virtual void SetPos_284();
+    virtual void Rotate_288();
+    virtual void Moving_28C();
+    virtual void Stop_290();
+    virtual void Range_294();
     virtual void slot_166();
     virtual void slot_167();
     virtual void slot_168();
     virtual void slot_169();
     virtual void slot_170();
-    virtual void slot_171();
-    virtual void slot_172();
-    virtual void slot_173();
-    virtual void slot_174();
-    virtual void slot_175();
-    virtual void slot_176();
+    virtual void Dir_2AC();
+    virtual void TurnAngle_2B0();
+    virtual void Classify_2B4();
+    virtual void Speed_2B8();
+    virtual void UpdateSpeed_2BC();
+    virtual void Project_2C0();
     virtual void slot_177();
     virtual void slot_178();
     virtual void slot_179();
@@ -220,13 +220,13 @@ public:
     virtual void slot_203();
     virtual void V_330(int a1, int a2, int a3, int a4, int a5, C_vt61E328* a6); // +0x330
 
-    int field_04;                 // +0x04, object id
-    void* field_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
+    int id_04;                 // +0x04, object id
+    void* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
     struct T435AD0Owner* owner_0c; // +0x0C
-    int field_10;                 // +0x10
+    int sprite_10;                 // +0x10
     char pad_14[0x1c - 0x14];
-    int field_1c;                 // +0x1C
-    void* field_20;               // +0x20
+    int tile_1c;                 // +0x1C
+    void* inside_obj_20;               // +0x20
     char pad_24[0x30 - 0x24];
     float hp_30;                  // +0x30 hit points (0x4355E0)
     char pad_34[0x38 - 0x34];
@@ -234,7 +234,7 @@ public:
     float y_3c;                   // +0x3C
     int field_40;                 // +0x40
     char pad_44[0x48 - 0x44];
-    unsigned char field_48;       // +0x48
+    unsigned char state_48;       // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char field_4e;       // +0x4E
     char pad_4f[0x6c - 0x4f];
@@ -268,8 +268,8 @@ public:
     void Save_434B20(int fd);     // 0x434B20
     int Load_4349F0(int fd, int a2); // 0x4349F0
     int Load_407ED0(int fd, int a2);
-    int M_436240(int id, int a2, int a3); // 0x436240 attack
-    int M_4360A0(float x, float y, float z, int a4); // 0x4360A0 move
+    int Attack_436240(int id, int a2, int a3); // 0x436240 attack
+    int MoveTo_4360A0(float x, float y, float z, int a4); // 0x4360A0 move
     int M_4367C0(int id, int a2); // 0x4367C0
     int M_436500(int id, int a2); // 0x436500
     int M_435EB0(int id, int a2); // 0x435EB0
@@ -287,13 +287,13 @@ public:
     void M_435DF0(C_vt61E328* a1);
     void M_435A50(int a1, int a2);
     void M_436BA0(C_vt61E328* target);
-    int M_436C70();
+    int TargetId_436C70();
     float Get_436CF0();
     float Get_436D20();
     void M_41A410(C_vt61E328* o);
     void M_435A10(C_vt61E328* o);
     void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
-    int M_436370(float a1, float a2, float a3, int a4, int a5, int a6);
+    int AttackPoint_436370(float a1, float a2, float a3, int a4, int a5, int a6);
     int M_436690(int a1, int a2, int a3);
     int M_436900(float x, float y, int c, int d);
     int M_4369F0(int a1, float x, float y, int c);
@@ -304,7 +304,7 @@ public:
     float Get_436CC0();
     void SetLocation_48CF00(float a, float b, float c);
     void M_436D50(float a, float b, float c);
-    char M_436DD0(class T436DD0Player* p);
+    char GetVisibility_436DD0(class T436DD0Player* p);
     float Get_434BE0(int unused);
     unsigned char M_435810();
     void M_4359B0(int* a, int* b);

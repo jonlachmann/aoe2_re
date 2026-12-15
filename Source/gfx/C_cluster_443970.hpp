@@ -7,7 +7,7 @@
 
 class C_cluster_443970 {
 public:
-    int field_0;                  // +0x00 vtable pointer
+    int vtbl_0;                  // +0x00 vtable pointer
     char pad_04[0x80 - 0x04];     // +0x04..+0x80
     int field_80;                 // +0x80
     char pad_84[0xc4 - 0x84];     // +0x84..+0xC4
@@ -36,7 +36,7 @@ public:
     int field_974;                // +0x974
 
     void Hook_4B9F70();
-    C_cluster_443970* M_4B5950();
-    void M_5C53B0();
-    int M_4B9E20();
+    C_cluster_443970* Ctor_4B5950();
+    void Reset_5C53B0();
+    int Ctor_4B9E20();
 };

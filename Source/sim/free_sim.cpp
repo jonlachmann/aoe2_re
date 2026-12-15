@@ -100,7 +100,7 @@ int __stdcall sub_5955E0(char* a1)
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
 #include "sim/C_vt62C1E0.hpp"
 
-// 0x59A3B0 (opposite direction) is C_vt62B308::M_59A3B0 in sim/C_vt62B308.cpp.
+// 0x59A3B0 (opposite direction) is C_vt62B308::Opposite_59A3B0 in sim/C_vt62B308.cpp.
 
 
 

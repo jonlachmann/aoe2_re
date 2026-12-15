@@ -6,7 +6,7 @@ extern void __cdecl Free_5F90B0(void* p);
 
 // 0x522D20 — grow capacity when full, then record size, allocation and totals.
 MATCH_FUNC(0x522D20)
-void C_cluster_522D20::M_522D20(int a1)
+void C_cluster_522D20::Grow_522D20(int a1)
 {
     if (field_8 == field_c)
         this->Hook_5DC590(field_8 + 4);
@@ -62,7 +62,7 @@ TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, 
     list = (TDrawNode5DC**)sub_5F8FF0(100, 4);
     M_5DCC30();
     Hook_5DC590(8);
-    M_522D20(a1);
+    Grow_522D20(a1);
     rect = 0;
     return this;
 }
@@ -142,7 +142,7 @@ MATCH_FUNC(0x5DC620)
 TDrawNode5DC* TDrawList5DC::Alloc_5DC620()
 {
     if (field_20 == 0)
-        M_522D20(field_24);
+        Grow_522D20(field_24);
 
     if (field_10 != 0)
     {
@@ -415,10 +415,10 @@ void TDrawList5DC::Clear_5DCBB0()
 // The overrun check is a bare 0xCC (int3) with fall-through, which VC6 only
 // emits for `__asm int 3`; every C stand-in shifts the bucket path's registers.
 MATCH_FUNC(0x522D90)
-void* C_cluster_522D20::M_522D90()
+void* C_cluster_522D20::Pop_522D90()
 {
     if (field_20 == 0)
-        M_522D20(field_24);
+        Grow_522D20(field_24);
 
     if (field_10 != 0)
     {

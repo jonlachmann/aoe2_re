@@ -8,7 +8,7 @@
 
 // 0x24-byte record, 0x37 of them from +0x38 (cleared by 0x439CB0).
 struct R439CB0Rec {
-    int field_0;                  // +0x00
+    int player_0;                  // +0x00
     int field_4;                  // +0x04
     int field_8;                  // +0x08
     int field_c;                  // +0x0C
@@ -21,20 +21,20 @@ struct R439CB0Rec {
 
 class Sc439CB0 {
 public:
-    int field_0;                  // +0x00 owner (the comm handler)
+    int comm_0;                  // +0x00 owner (the comm handler)
     int field_4;                  // +0x04 = 1000
-    int field_8;                  // +0x08 = 10
+    int nextCheck_8;                  // +0x08 = 10
     int field_c;                  // +0x0C set by 0x43A090
     int field_10;                 // +0x10 set by 0x43A0A0
     int field_14;                 // +0x14 set by 0x43A0B0
     int field_18;                 // +0x18
     int field_1c;                 // +0x1C
-    int field_20;                 // +0x20
-    int field_24;                 // +0x24
+    int recIndex_20;                 // +0x20
+    int enabled_24;                 // +0x24
     int field_28;                 // +0x28 set by 0x43A070
     int field_2c;                 // +0x2C
     int field_30;                 // +0x30
-    int field_34;                 // +0x34 = 0x28
+    int interval_34;                 // +0x34 = 0x28
     R439CB0Rec recs_38[0x37];     // +0x38..+0x7F4
     // sizeof == 0x7F4 (operator new size at 0x425750)
 
@@ -45,7 +45,7 @@ public:
     void SetInt_43A090(int v);
     void SetInt_43A0A0(int v);
     void SetInt_43A0B0(int v);
-    int M_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+    int AddRecord_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
                  int a6, int a7, int a8, int a9);
     int Compare_439E50(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
                        int a6, int a7, int a8, int a9);

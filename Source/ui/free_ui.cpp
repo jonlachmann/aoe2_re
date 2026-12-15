@@ -152,9 +152,9 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 #include "ui/S4A9F20.hpp"
 
 MATCH_FUNC(0x4A9F20)
-int S4A9F20::Round_4A9F20()
+int S4A9F20::RoundWidth_4A9F20()
 {
-    return (this->field_14 + 3) & ~3;
+    return (this->width_14 + 3) & ~3;
 }
 
 #include "ui/S488310.hpp"
@@ -286,17 +286,17 @@ int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, in
         C_vt61CE24* u = (C_vt61CE24*)data_0[i];
         if (player >= 0 && u->state_48 != player)
             continue;
-        if (id >= 0 && ((TCollectMaster*)u->field_08)->id_10 != id)
+        if (id >= 0 && ((TCollectMaster*)u->master_08)->id_10 != id)
             continue;
-        if (id < 0 && type >= 0 && ((TCollectMaster*)u->field_08)->type_16 != type)
+        if (id < 0 && type >= 0 && ((TCollectMaster*)u->master_08)->type_16 != type)
             continue;
-        if (id < 0 && type < 0 && cls >= 0 && ((TCollectMaster*)u->field_08)->cls_94 != cls)
+        if (id < 0 && type < 0 && cls >= 0 && ((TCollectMaster*)u->master_08)->cls_94 != cls)
             continue;
         if (x0 >= 0) {
-            int x = (int)u->field_38;
+            int x = (int)u->world_x_38;
             if (x < x0)
                 continue;
-            int y = (int)u->field_3C;
+            int y = (int)u->world_y_alias_3c;
             if (y < y0 || x > x1 || y > y1)
                 continue;
         }

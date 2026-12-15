@@ -78,7 +78,7 @@ public:
     void Other_4BA100();
 };
 MATCH_FUNC(0x4D6A40)
-void C_scr_cred::M_4D6A40()
+void C_scr_cred::Dtor_4D6A40()
 {
     *(void**)this = &g_vt_624770;
     ((TD6A40*)this)->Other_4BA100();
@@ -89,19 +89,19 @@ void C_scr_cred::M_4D6A40()
 MATCH_FUNC(0x4D6A90)
 int C_scr_cred::Idle_4D6A90()
 {
-    if (!field_1b0)
-        field_1b0 = timeGetTime();
+    if (!tickInterval_1b0)
+        tickInterval_1b0 = timeGetTime();
     else
     {
         unsigned long now = timeGetTime();
-        if (now - field_1b0 < (unsigned long)field_1b4)
+        if (now - tickInterval_1b0 < (unsigned long)autoScrollUp_1b4)
             return 0;
-        field_1ac += field_1b8;
-        slot_08(1);
-        field_1b0 = now;
+        lastTick_1ac += autoScrollDown_1b8;
+        SetRedraw_20(1);
+        tickInterval_1b0 = now;
     }
-    if (field_1a8 && field_40)
-        field_40->slot_49(this, 1, 0, 0);
+    if (timerGate_1a8 && parent_40)
+        parent_40->Notify_C4(this, 1, 0, 0);
     return M_4A1160();
 }
 
@@ -114,22 +114,22 @@ void C_scr_cred::Draw_4D6B20()
     void* old;
     short i;
 
-    field_38 = 0;
-    if (field_20 && field_70 && field_6c)
+    need_redraw_38 = 0;
+    if (render_area_20 && visible_70 && active_6c)
     {
-        field_40->DrawBackground_34(field_24);
+        parent_40->DrawBackground_34(clip_rect_24);
         slot_10(0);
-        dc = (void*)field_20->GetDC_45FE50("scr_cred::draw");
+        dc = (void*)render_area_20->GetDC_45FE50("scr_cred::draw");
         if (dc)
         {
-            SelectClipRgn(dc, (void*)field_8c);
-            old = SelectObject(dc, (void*)field_108);
+            SelectClipRgn(dc, (void*)clip_rgn_8c);
+            old = SelectObject(dc, (void*)font_108);
             SetBkMode(dc, 1);
-            for (i = 0; i < field_fc; i++)
-                DrawLine_4D6C00((int)dc, i, i, field_138, field_13c);
+            for (i = 0; i < lineCount_fc; i++)
+                DrawLine_4D6C00((int)dc, i, i, textColor_138, shadowColor_13c);
             SelectObject(dc, old);
             SelectClipRgn(dc, 0);
-            field_20->ReleaseDC_45FEA0("scr_cred::draw");
+            render_area_20->ReleaseDC_45FEA0("scr_cred::draw");
         }
         slot_11();
     }
@@ -148,21 +148,21 @@ void C_scr_cred::DrawLine_4D6C00(int dc, short line, short row, int color, int s
     int r;
     char* text;
 
-    M_4BCBC0(dc, line, row, rect, 0, 0);
+    MeasureRow_4BCBC0(dc, line, row, rect, 0, 0);
     x = rect[0];
-    y = field_18 - field_1ac + rect[1];
-    if (field_1bc && timeGetTime() - field_1c0 > 12000)
-        field_1a8 = 1;
-    if (y + field_11c > field_18 + field_10 - 1 || y < field_10)
+    y = height_18 - lastTick_1ac + rect[1];
+    if (drawHighlight_1bc && timeGetTime() - field_1c0 > 12000)
+        timerGate_1a8 = 1;
+    if (y + lineHeight_11c > height_18 + y_10 - 1 || y < y_10)
         return;
     r = row;
-    text = (char*)slot_71(r);
+    text = (char*)GetLineText_11C(r);
     if (!text)
         return;
     len = strlen(text);
-    if (r == field_fc - 1 && field_1bc == 0)
+    if (r == lineCount_fc - 1 && drawHighlight_1bc == 0)
     {
-        field_1bc = 1;
+        drawHighlight_1bc = 1;
         field_1c0 = timeGetTime();
     }
     SetTextColor((void*)dc, shadow);

@@ -174,16 +174,16 @@ WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {
 #ifndef MATCHED_NATIVE
-    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+    if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
     {
-        field_38 = 0;
+        need_redraw_38 = 0;
         return;
     }
-    if (field_40 != 0)
-        field_40->DrawBackground_34(rect_24);
-    if (field_fc == 0)
+    if (parent_40 != 0)
+        parent_40->DrawBackground_34(rect_24);
+    if (player_fc == 0)
     {
-        field_38 = 0;
+        need_redraw_38 = 0;
         return;
     }
     v_028(0);
@@ -192,45 +192,45 @@ void C_tpnl_inv::Draw_5A6B60()
     int a;
     int oldFont;
     int oldAlign;
-    if (field_f8 != 0 && field_40->M_5C07A0() == 0x500)
+    if (field_f8 != 0 && parent_40->GetWidth_5C07A0() == 0x500)
     {
         idx = 6;
         xoff = -2;
     }
-    if (field_20->GetDC_45FE50("tpnl_inv::draw") != 0)
+    if (render_area_20->GetDC_45FE50("tpnl_inv::draw") != 0)
     {
-        g_61C074(field_20->field_38, field_8c);
-        oldFont = g_61C038(field_20->field_38, field_124);
-        oldAlign = g_61C090(field_20->field_38, 2);
-        g_61C074(field_20->field_38, 1);
-        M_5A6E80(1, xoff + 0x4b, idx + 4, 1,
-                 (int)field_fc->field_a8->field_04, 0);
-        M_5A6E80(0, xoff + 0x98, idx + 4, 1,
-                 (int)field_fc->field_a8->field_00, 0);
-        M_5A6E80(2, xoff + 0xe5, idx + 4, 1,
-                 (int)field_fc->field_a8->field_0c, 0);
-        M_5A6E80(3, xoff + 0x132, idx + 4, 1,
-                 (int)field_fc->field_a8->field_08, 0);
-        a = (int)(field_fc->field_a8->field_10 + field_fc->field_a8->field_2c);
-        if ((int)field_fc->field_a8->field_80 < a)
-            a = (int)field_fc->field_a8->field_80;
-        M_5A6E80(4, xoff + 0x17f, idx + 4, 2,
-                 (int)field_fc->field_a8->field_2c, a);
-        g_61C038(field_20->field_38, oldFont);
-        g_61C090(field_20->field_38, oldAlign);
-        g_61C074(field_20->field_38, 0);
-        field_20->ReleaseDC_45FEA0("tpnl_inv::draw");
+        g_61C074(render_area_20->dc_38, field_8c);
+        oldFont = g_61C038(render_area_20->dc_38, font_124);
+        oldAlign = g_61C090(render_area_20->dc_38, 2);
+        g_61C074(render_area_20->dc_38, 1);
+        DrawRow_5A6E80(1, xoff + 0x4b, idx + 4, 1,
+                 (int)player_fc->field_a8->field_04, 0);
+        DrawRow_5A6E80(0, xoff + 0x98, idx + 4, 1,
+                 (int)player_fc->field_a8->field_00, 0);
+        DrawRow_5A6E80(2, xoff + 0xe5, idx + 4, 1,
+                 (int)player_fc->field_a8->field_0c, 0);
+        DrawRow_5A6E80(3, xoff + 0x132, idx + 4, 1,
+                 (int)player_fc->field_a8->field_08, 0);
+        a = (int)(player_fc->field_a8->field_10 + player_fc->field_a8->field_2c);
+        if ((int)player_fc->field_a8->field_80 < a)
+            a = (int)player_fc->field_a8->field_80;
+        DrawRow_5A6E80(4, xoff + 0x17f, idx + 4, 2,
+                 (int)player_fc->field_a8->field_2c, a);
+        g_61C038(render_area_20->dc_38, oldFont);
+        g_61C090(render_area_20->dc_38, oldAlign);
+        g_61C074(render_area_20->dc_38, 0);
+        render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw");
     }
-    if (field_20->Lock_45FD90("tpnl_inv::draw2", 1) != 0)
+    if (render_area_20->Lock_45FD90("tpnl_inv::draw2", 1) != 0)
     {
-        if (field_13c != 0 && field_13d != 0)
+        if (blink_13c != 0 && blink_phase_13d != 0)
         {
             xoff += 0x98;
             for (int i = 0; i < 7; i++)
             {
                 if (row_on_130[i] != 0)
                 {
-                    T5A6B60Obj190* o = (T5A6B60Obj190*)field_190;
+                    T5A6B60Obj190* o = (T5A6B60Obj190*)row_draw_190;
                     if (o != 0)
                     {
                         xoff -= 0x43;
@@ -238,26 +238,26 @@ void C_tpnl_inv::Draw_5A6B60()
                         {
                         case 0:
                         case 1:
-                            o->M_51EFF0(field_20, xoff + 0xe7, idx + 4, 0, 0);
+                            o->M_51EFF0(render_area_20, xoff + 0xe7, idx + 4, 0, 0);
                             break;
                         case 2:
-                            o->M_51EFF0(field_20, xoff, idx + 4, 0, 0);
+                            o->M_51EFF0(render_area_20, xoff, idx + 4, 0, 0);
                             break;
                         case 3:
-                            o->M_51EFF0(field_20, xoff - 0x4d, idx + 4, 0, 0);
+                            o->M_51EFF0(render_area_20, xoff - 0x4d, idx + 4, 0, 0);
                             break;
                         case 4:
-                            o->M_51EFF0(field_20, xoff + 0x9a, idx + 4, 0, 0);
+                            o->M_51EFF0(render_area_20, xoff + 0x9a, idx + 4, 0, 0);
                             break;
                         case 5:
-                            o->M_51EFF0(field_20, xoff + 0x4d, idx + 4, 0, 0);
+                            o->M_51EFF0(render_area_20, xoff + 0x4d, idx + 4, 0, 0);
                             break;
                         }
                     }
                 }
             }
         }
-        field_20->Unlock_45FE10("tpnl_inv::draw2");
+        render_area_20->Unlock_45FE10("tpnl_inv::draw2");
     }
     v_02c();
 #endif
@@ -268,22 +268,22 @@ void C_tpnl_inv::Draw_5A6B60()
 // shadow text at +0x12C then the main text at +0x128, then SetRect the row's
 // 16-byte rect at +0x140 + a1*4.
 MATCH_FUNC(0x5A6E80)
-void C_tpnl_inv::M_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
+void C_tpnl_inv::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x14];
-    a2 += field_0c;
-    a3 += field_10;
+    a2 += x_0c;
+    a3 += y_10;
     if (a4 == 0)
         sub_5FCE14(buf, " ");
     else if (a4 == 1)
         sub_5FCE14(buf, "%ld", a5);
     else
         sub_5FCE14(buf, "%ld/%d", a5, a6);
-    g_61C07C(field_20->field_38, field_12c);
-    g_61C078(field_20->field_38, a2 - 1, a3 + 1, buf, strlen(buf));
-    g_61C07C(field_20->field_38, field_128);
-    g_61C078(field_20->field_38, a2, a3, buf, strlen(buf));
+    g_61C07C(render_area_20->dc_38, shadow_color_12c);
+    g_61C078(render_area_20->dc_38, a2 - 1, a3 + 1, buf, strlen(buf));
+    g_61C07C(render_area_20->dc_38, text_color_128);
+    g_61C078(render_area_20->dc_38, a2, a3, buf, strlen(buf));
     g_61C384((int*)((char*)this + 0x140) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
 #endif
 }
@@ -313,8 +313,8 @@ C_tpnl_inv* C_tpnl_inv::D_5A6A80(int flags)
 MATCH_FUNC(0x5A6AA0)
 void C_tpnl_inv::M_5A6AA0(int a1, int a2)
 {
-    this->field_128 = a1;
-    this->field_12c = a2;
+    this->text_color_128 = a1;
+    this->shadow_color_12c = a2;
     ((VT5A6AA0*)*(void**)this)->slot_20(1);
 }
 
@@ -329,39 +329,39 @@ int C_tpnl_inv::HandleIdle_5A6F90()
 #else
     Base_4A1160();
     int s = g_tpnl_inv_6645C4->field_1d8;
-    if ((s == 4 || s == 6 || s == 7 || s == 5) && field_fc)
+    if ((s == 4 || s == 6 || s == 7 || s == 5) && player_fc)
     {
         unsigned long now = timeGetTime();
-        if (field_13c)
+        if (blink_13c)
         {
-            if (field_13d)
+            if (blink_phase_13d)
             {
-                if (now - field_138 >= 750)
+                if (now - last_blink_138 >= 750)
                 {
-                    field_13d = 0;
-                    field_138 = now;
-                    v_020(1);
+                    blink_phase_13d = 0;
+                    last_blink_138 = now;
+                    SetRedraw_20(1);
                 }
             }
-            else if (now - field_138 >= 750)
+            else if (now - last_blink_138 >= 750)
             {
-                field_13d = 1;
-                field_138 = now;
-                v_020(1);
+                blink_phase_13d = 1;
+                last_blink_138 = now;
+                SetRedraw_20(1);
             }
         }
-        if (now - field_11c >= field_120)
+        if (now - last_poll_11c >= poll_interval_120)
         {
-            C_tpnl_inv_Res* r = field_fc->field_a8;
-            if (field_100 != r->field_00 || field_104 != r->field_04 ||
-                field_108 != r->field_08 || field_10c != r->field_0c ||
-                field_110 != r->field_e0 || field_114 != r->field_2c ||
-                field_118 != r->field_10)
+            C_tpnl_inv_Res* r = player_fc->field_a8;
+            if (res_cache_100 != r->field_00 || res_cache_104 != r->field_04 ||
+                res_cache_108 != r->field_08 || res_cache_10c != r->field_0c ||
+                res_cache_110 != r->field_e0 || res_cache_114 != r->field_2c ||
+                res_cache_118 != r->field_10)
             {
                 Refresh_5A7100();
-                v_020(1);
+                SetRedraw_20(1);
             }
-            field_11c = now;
+            last_poll_11c = now;
         }
     }
     return 0;
@@ -371,11 +371,11 @@ int C_tpnl_inv::HandleIdle_5A6F90()
 // 0x5A70E0 — set the tracked player at +0xFC, refresh the cached resource
 // values, then ask the base panel to redraw through v_020 (+0x20 vtable).
 MATCH_FUNC(0x5A70E0)
-void C_tpnl_inv::M_5A70E0(void* p)
+void C_tpnl_inv::SetPlayer_5A70E0(void* p)
 {
-    field_fc = (C_tpnl_inv_Player*)p;
+    player_fc = (C_tpnl_inv_Player*)p;
     Refresh_5A7100();
-    v_020(1);
+    SetRedraw_20(1);
 }
 
 // 0x5A7100 — refresh the cached resource values: re-read the player's +0xA8
@@ -384,15 +384,15 @@ void C_tpnl_inv::M_5A70E0(void* p)
 MATCH_FUNC(0x5A7100)
 void C_tpnl_inv::Refresh_5A7100()
 {
-    if (field_fc == 0)
+    if (player_fc == 0)
         return;
-    field_100 = field_fc->field_a8->field_00;
-    field_104 = field_fc->field_a8->field_04;
-    field_108 = field_fc->field_a8->field_08;
-    field_10c = field_fc->field_a8->field_0c;
-    field_110 = field_fc->field_a8->field_e0;
-    field_114 = field_fc->field_a8->field_2c;
-    field_118 = field_fc->field_a8->field_10;
+    res_cache_100 = player_fc->field_a8->field_00;
+    res_cache_104 = player_fc->field_a8->field_04;
+    res_cache_108 = player_fc->field_a8->field_08;
+    res_cache_10c = player_fc->field_a8->field_0c;
+    res_cache_110 = player_fc->field_a8->field_e0;
+    res_cache_114 = player_fc->field_a8->field_2c;
+    res_cache_118 = player_fc->field_a8->field_10;
 }
 
 // 0x5A7180 — vtable slot +0xDC help/tooltip formatter: bail when inactive
@@ -401,28 +401,28 @@ void C_tpnl_inv::Refresh_5A7100()
 // player's +0xA8 float record) into *text via the localized 0x1d4ee.. ids,
 // then sets *flag = -1 and returns 1.
 MATCH_FUNC(0x5A7180)
-char C_tpnl_inv::M_5A7180(char** text, int* flag, int x, int y)
+char C_tpnl_inv::HelpAt_5A7180(char** text, int* flag, int x, int y)
 {
-    if (field_6c == 0)
+    if (active_6c == 0)
         return 0;
-    if (!v_0cc(x, y))
+    if (!Contains_CC(x, y))
         return 0;
-    if (x < field_0c + 0x37) {
-        sub_5FCE14(*text, GetString_4A2180(0x1d4ee), (int)field_fc->field_a8->field_04);
+    if (x < x_0c + 0x37) {
+        sub_5FCE14(*text, GetString_4A2180(0x1d4ee), (int)player_fc->field_a8->field_04);
         *flag = -1;
         return 1;
     }
-    if (x < field_0c + 0x6e) {
-        sub_5FCE14(*text, GetString_4A2180(0x1d4ed), (int)field_fc->field_a8->field_00);
+    if (x < x_0c + 0x6e) {
+        sub_5FCE14(*text, GetString_4A2180(0x1d4ed), (int)player_fc->field_a8->field_00);
         *flag = -1;
         return 1;
     }
-    if (x < field_0c + 0xa5) {
-        sub_5FCE14(*text, GetString_4A2180(0x1d4ef), (int)field_fc->field_a8->field_0c);
+    if (x < x_0c + 0xa5) {
+        sub_5FCE14(*text, GetString_4A2180(0x1d4ef), (int)player_fc->field_a8->field_0c);
         *flag = -1;
         return 1;
     }
-    sub_5FCE14(*text, GetString_4A2180(0x1d4f0), (int)field_fc->field_a8->field_08);
+    sub_5FCE14(*text, GetString_4A2180(0x1d4f0), (int)player_fc->field_a8->field_08);
     *flag = -1;
     return 1;
 }
@@ -436,7 +436,7 @@ char C_tpnl_inv::M_5A7180(char** text, int* flag, int x, int y)
 // (ebx saved to the end) and loads a2 after the old byte and the lea of its
 // address; ours preloads a2 into dl and uses immediates (tried char red).
 WIP_FUNC(0x5A72E0)
-void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
+void C_tpnl_inv::SetRowFlag_5A72E0(unsigned int a1, char a2)
 {
     unsigned int i0 = a1 & 0xff;
     unsigned char v0 = row_on_130[i0];
@@ -446,18 +446,18 @@ void C_tpnl_inv::M_5A72E0(unsigned int a1, char a2)
     *p = (unsigned char)a2;
     int red = 1;
     if (a2 == 0) {
-        field_13c = a2;
+        blink_13c = a2;
         for (int i = 0; i < 7; i++) {
             v0 = row_on_130[i];
             if (v0 != 0)
                 goto on;
         }
-        v_020(red);
+        SetRedraw_20(red);
         return;
     }
 on:
-    field_13c = (char)red;
-    v_020(red);
+    blink_13c = (char)red;
+    SetRedraw_20(red);
 }
 
 // 0x5A7340 — help lookup at (x, y): when the panel is hit (slot +0xCC), the
@@ -469,11 +469,11 @@ int C_tpnl_inv::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int*
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    if (!v_0cc(x, y))
+    if (!Contains_CC(x, y))
         return 0;
     int mode = g_tpnl_inv_6645C4->field_b48;
     *page = mode;
-    int r = M_5A73C0(x, y, mode);
+    int r = RowAt_5A73C0(x, y, mode);
     *id = r;
     *help = r != -1 ? r : 0;
     *a4 = 0;
@@ -491,7 +491,7 @@ public:
     int M_4A1D50(int x, int y, int* rect);
 };
 MATCH_FUNC(0x5A73C0)
-int C_tpnl_inv::M_5A73C0(int x, int y, int a3)
+int C_tpnl_inv::RowAt_5A73C0(int x, int y, int a3)
 {
     int i = 0;
     int* rect = (int*)((char*)this + 0x140);

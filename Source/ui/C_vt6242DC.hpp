@@ -19,21 +19,21 @@ public:
 class C_vt6242DC : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
-    unsigned char field_7e4;      // +0x7E4 campaign modified
+    unsigned char modified_7e4;      // +0x7E4 campaign modified
     char pad_7e5[0x7f8 - 0x7e5];
-    C_pnl_lst* field_7f8;         // +0x7F8 available scenarios list
-    C_pnl_lst* field_7fc;         // +0x7FC campaign scenarios list
+    C_pnl_lst* scenario_list_7f8;         // +0x7F8 available scenarios list
+    C_pnl_lst* campaign_list_7fc;         // +0x7FC campaign scenarios list
     char pad_800[0x808 - 0x800];
-    T6242DCEdit* field_808;       // +0x808 campaign name edit box
-    C_vt621F6C* field_80c;        // +0x80C cancel button
-    C_vt621F6C* field_810;        // +0x810 exit button
-    C_vt621F6C* field_814;        // +0x814 save button
-    C_vt621F6C* field_818;        // +0x818 add button
-    C_vt621F6C* field_81c;        // +0x81C remove button
-    C_vt621F6C* field_820;        // +0x820 move-up button
-    C_vt621F6C* field_824;        // +0x824 move-down button
-    C_vt622744* field_828;        // +0x828 campaign drop-down
-    C_cluster_422460* field_82c;  // +0x82C open campaign
+    T6242DCEdit* name_edit_808;       // +0x808 campaign name edit box
+    C_vt621F6C* cancel_btn_80c;        // +0x80C cancel button
+    C_vt621F6C* exit_btn_810;        // +0x810 exit button
+    C_vt621F6C* save_btn_814;        // +0x814 save button
+    C_vt621F6C* add_btn_818;        // +0x818 add button
+    C_vt621F6C* remove_btn_81c;        // +0x81C remove button
+    C_vt621F6C* up_btn_820;        // +0x820 move-up button
+    C_vt621F6C* down_btn_824;        // +0x824 move-down button
+    C_vt622744* campaign_drop_828;        // +0x828 campaign drop-down
+    C_cluster_422460* campaign_82c;  // +0x82C open campaign
 
     void FillCampaigns_4D4600();
     void FillScenarios_4D4710();
@@ -46,7 +46,7 @@ public:
     void MoveUp_4D4D60();
     void MoveDown_4D4E00();
     int Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4); // slot +0xC4
-    int M_4A6090(char* text, char* name, int w, int h);          // yes/no dialog
+    int YesNoDialog_4A6090(char* text, char* name, int w, int h);          // yes/no dialog
     int M_4D5340();
     C_vt6242DC* D_4D4460(int flags);   // 0x4D4460 scalar deleting dtor
 };

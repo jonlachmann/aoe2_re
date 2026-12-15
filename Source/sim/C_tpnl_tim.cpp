@@ -92,7 +92,7 @@ MATCH_FUNC(0x5AC2E0)
 C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(int a1, int a2)
 {
     field_80 = 0;
-    field_f8 = *(int*)g_6645c4->Entry_41F6A0(0xb);
+    field_f8 = *(int*)g_6645c4->Font_41F6A0(0xb);
     field_fc = 0xffffff;
     field_100 = 0;
     field_104 = 0;
@@ -162,51 +162,51 @@ C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
 // area and create the 0x208 one, then copy the rect or clear the two sentinels
 // and notify slot +0x20. Same panel body shape as 0x4B6AA0 on C_pnl_msg.
 MATCH_FUNC(0x5AC4A0)
-void C_tpnl_tim::M_5AC4A0(int a1, int a2, int a3, int a4)
+void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
 {
-    M_4A0630(a1, a2, a3, a4);
+    SetPosSize_4A0630(a1, a2, a3, a4);
     int old;
     S5AC4Area208* p;
-    if (field_14 <= field_170 && field_18 <= field_174 &&
-        field_170 + a1 < ((S5AC4Area20*)field_20)->field_18)
+    if (width_14 <= edge_x_170 && height_18 <= edge_y_174 &&
+        edge_x_170 + a1 < ((S5AC4Area20*)render_area_20)->field_18)
         goto tail;
-    if (field_134 != 0) {
-        g_61C098((void*)field_134);
-        field_134 = 0;
+    if (old_draw_134 != 0) {
+        g_61C098((void*)old_draw_134);
+        old_draw_134 = 0;
     }
-    old = field_138;
+    old = draw_area_138;
     if (old != 0) {
         ((S5AC4Draw*)old)->Destroy_45FA20();
         sub_5F90B0((void*)old);
-        field_138 = 0;
+        draw_area_138 = 0;
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
-    field_138 = (int)p;
-    ((S5AC4Effect*)p)->M_45FB60(((S5AC4Area20*)field_20)->field_00, field_14, field_18, 0, 0);
-    field_170 = field_14;
-    field_174 = field_18;
-    field_13c = 0;
-    field_140 = 0;
-    field_144 = field_14 - 1;
-    field_148 = field_18 - 1;
-    field_134 = g_61C088(0, 0, field_144, field_148);
+    draw_area_138 = (int)p;
+    ((S5AC4Effect*)p)->M_45FB60(((S5AC4Area20*)render_area_20)->field_00, width_14, height_18, 0, 0);
+    edge_x_170 = width_14;
+    edge_y_174 = height_18;
+    rect_x_13c = 0;
+    rect_y_140 = 0;
+    rect_w_144 = width_14 - 1;
+    rect_h_148 = height_18 - 1;
+    old_draw_134 = g_61C088(0, 0, rect_w_144, rect_h_148);
 tail:
-    if (field_138 != 0) {
-        *(S5AC4Rect*)&rect_14c = *(S5AC4Rect*)&field_13c;
+    if (draw_area_138 != 0) {
+        *(S5AC4Rect*)&rect_14c = *(S5AC4Rect*)&rect_x_13c;
     } else {
-        field_170 = -1;
-        field_174 = -1;
+        edge_x_170 = -1;
+        edge_y_174 = -1;
     }
-    field_f7 = 1;
-    slot_08(1);
+    need_restore_f7 = 1;
+    SetRedraw_20(1);
 }
 
 // 0x5AC630 — refresh the player array pointer and the start timestamp.
 MATCH_FUNC(0x5AC630)
 void C_tpnl_tim::Refresh_5AC630()
 {
-    field_118 = (C_tpnl_tim_Clock*)(*(void**)((char*)g_tpnl_tim_6645C4 + 0x41c));
-    field_120 = g_61C3C8();
+    clock_118 = (C_tpnl_tim_Clock*)(*(void**)((char*)g_tpnl_tim_6645C4 + 0x41c));
+    start_time_120 = g_61C3C8();
 }
 
 // 0x5AC660 — select the display mode and player index: refresh +0x104/+0x11C,
@@ -215,30 +215,30 @@ MATCH_FUNC(0x5AC660)
 void C_tpnl_tim::SetPlayer_5AC660(int mode, int index)
 {
 #ifndef MATCHED_NATIVE
-    if (field_104 == mode && (field_11c == 0 || field_11c->field_9c == index))
+    if (display_mode_104 == mode && (player_11c == 0 || player_11c->field_9c == index))
         return;
-    field_104 = mode;
+    display_mode_104 = mode;
     if (index > 0)
-        field_11c = field_118->field_4c[index];
+        player_11c = clock_118->field_4c[index];
     else
-        field_11c = 0;
-    if (field_11c != 0)
-        sub_4D6FC0(field_11c->field_158->field_4, &field_fc, &field_100);
+        player_11c = 0;
+    if (player_11c != 0)
+        sub_4D6FC0(player_11c->field_158->field_4, &color_fc, &shade_100);
     else
     {
-        field_fc = 0xffffff;
-        field_100 = 0;
+        color_fc = 0xffffff;
+        shade_100 = 0;
     }
-    if (field_104 == 1 || field_104 == 2)
-        field_10c = 1;
+    if (display_mode_104 == 1 || display_mode_104 == 2)
+        icon_state_10c = 1;
     else
-        field_10c = 2;
-    if (field_104 == 0)
-        slot_05(0);
+        icon_state_10c = 2;
+    if (display_mode_104 == 0)
+        SetActive_14(0);
     else
-        slot_05(1);
-    slot_08(1);
-    field_40->slot_08(1);
+        SetActive_14(1);
+    SetRedraw_20(1);
+    parent_40->SetRedraw_20(1);
     slot_19();
 #endif
 }
@@ -254,10 +254,10 @@ int S5AGetBulk::Get_5AC760()
 MATCH_FUNC(0x5ACC00)
 void C_tpnl_tim::GetRect_5ACC00(C_tpnl_tim_Rect* out)
 {
-    if (field_138 && field_20 && field_70 && field_6c)
+    if (draw_area_138 && render_area_20 && visible_70 && active_6c)
         *out = rect_15c;
     else
-        *out = *(C_tpnl_tim_Rect*)&field_90;
+        *out = *(C_tpnl_tim_Rect*)&rect_l_90;
 }
 
 // 0x5ACC70 — tpnl_tim idle tick: base idle, compute the value for the mode
@@ -269,47 +269,47 @@ int C_tpnl_tim::HandleIdle_5ACC70()
     return 0;
 #else
     M_4A1160();
-    switch (field_104)
+    switch (display_mode_104)
     {
     case 0:
         return 0;
     case 1:
-        field_124 = (timeGetTime() - field_120) / 1000;
+        cur_value_124 = (timeGetTime() - start_time_120) / 1000;
         break;
     case 2:
-        field_124 = field_118->field_10 / 1000;
+        cur_value_124 = clock_118->field_10 / 1000;
         break;
     case 3:
-        field_124 = (int)field_118->field_210;
+        cur_value_124 = (int)clock_118->field_210;
         break;
     case 4:
-        if (field_11c)
+        if (player_11c)
         {
             int v;
-            g_tpnl_tim_6645C4->M_422290(field_11c->field_9c, &v);
-            field_124 = v;
+            g_tpnl_tim_6645C4->M_422290(player_11c->field_9c, &v);
+            cur_value_124 = v;
         }
         else
-            field_124 = 0;
+            cur_value_124 = 0;
         break;
     case 5:
-        if (field_11c && field_11c->field_1670 != -1.0f)
-            field_124 = (int)field_11c->field_1670;
+        if (player_11c && player_11c->field_1670 != -1.0f)
+            cur_value_124 = (int)player_11c->field_1670;
         else
-            field_124 = 0;
+            cur_value_124 = 0;
         break;
     case 6:
-        if (field_11c && field_11c->field_166c != -1.0f)
-            field_124 = (int)field_11c->field_166c;
+        if (player_11c && player_11c->field_166c != -1.0f)
+            cur_value_124 = (int)player_11c->field_166c;
         else
-            field_124 = 0;
+            cur_value_124 = 0;
         break;
     }
-    if (field_124 != field_128)
+    if (cur_value_124 != shown_value_128)
     {
-        slot_08(1);
-        field_40->slot_08(1);
-        field_128 = field_124;
+        SetRedraw_20(1);
+        parent_40->SetRedraw_20(1);
+        shown_value_128 = cur_value_124;
     }
     return 0;
 #endif

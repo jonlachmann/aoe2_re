@@ -293,7 +293,7 @@ not_bld:
 // 0x5C3070 — slot 2 task lookup: a task whose +6 type word is 0x68 asks for
 // the base target lookup (returns 1); otherwise delegate to 0x58A5C0.
 MATCH_FUNC(0x5C3070)
-int C_vt62B214::M_5C3070(TlTask62B214* t)
+int C_vt62B214::Check_5C3070(TlTask62B214* t)
 {
     if (t->action_type == 0x68)
         return 1;

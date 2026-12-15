@@ -84,7 +84,7 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
     byte_1c3c = paint;
     S4C3Owner* obj = new S4C3Owner(map_38);
     obj_1c44 = obj;
-    S4C3Player143* pl = *(S4C3Player143**)map_38->field_4c;
+    S4C3Player143* pl = *(S4C3Player143**)map_38->players_4c;
     int arg = *(int*)((char*)pl->tab_74 + 0x14c);
     obj->Init_4873F0(arg);
     array_1c48 = 0;
@@ -163,24 +163,24 @@ C_vt623920_4C3B60::~C_vt623920_4C3B60()
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C3C20)
-char C_vt623920::M_4C3C20()
+char C_vt623920::Generate_4C3C20()
 {
-    if (byte_1c3c != 0)
+    if (paint_1c3c != 0)
     {
         unsigned short x1 = width - 1;
         unsigned short y1 = height - 1;
         ((T4C3World*)map)->M_481BA0(
-            (int)*(void**)map_38->field_4c, (int)map_38, 0, 0,
+            (int)*(void**)map_38->players_4c, (int)map_38, 0, 0,
             x1, y1, 1, 0, 0);
     }
     memset(pool_28, 0x01010101, height * width);
     ClearLinks_4BF840();
     for (int k = 0; k < 8; k++)
         a_1c1c[k] = 0;
-    for (int i = 0; i < count_15e4; i++)
+    for (int i = 0; i < row_count_15e4; i++)
     {
         S4C3Row* p = &rows_3c[i];
-        M_4C3CD0(p);
+        PlaceRow_4C3CD0(p);
     }
     ((S5EC700*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
     return 1;
@@ -188,48 +188,48 @@ char C_vt623920::M_4C3C20()
 #pragma function(memset)
 
 MATCH_FUNC(0x4C3CD0)
-void C_vt623920::M_4C3CD0(S4C3Row* a2)
+void C_vt623920::PlaceRow_4C3CD0(S4C3Row* a2)
 {
     unsigned char st = a2->state_09;
     if (st == 1)
     {
-        int v = height * width * a2->field_14 / 10000;
-        a2->field_14 = v;
+        int v = height * width * a2->count_14 / 10000;
+        a2->count_14 = v;
         if (v < 1)
-            a2->field_14 = 1;
+            a2->count_14 = 1;
     }
     else if (st == 2)
     {
-        int v = ((int)map_38->field_48 - 1) * a2->field_14;
-        a2->field_14 = v;
+        int v = ((int)map_38->player_count_48 - 1) * a2->count_14;
+        a2->count_14 = v;
         if (v < 1)
-            a2->field_14 = 1;
+            a2->count_14 = 1;
     }
-    int id = a2->field_20;
+    int id = a2->land_id_20;
     if (id >= 0)
     {
         int i = 0;
-        if (count_1c18 > 0)
+        if (entry_count_1c18 > 0)
         {
             int* p = (int*)((char*)this + 0x15ec);
             do
             {
-                if (p[1] == a2->field_20)
-                    M_4C4700(a2, p[-1], p[0], a2->field_24, a2->field_28, i);
+                if (p[1] == a2->land_id_20)
+                    PlaceAround_4C4700(a2, p[-1], p[0], a2->min_dist_24, a2->max_dist_28, i);
                 i++;
                 p += 4;
-            } while (i < count_1c18);
+            } while (i < entry_count_1c18);
         }
     }
     else
     {
         if (id == -1)
         {
-            M_4C4460(a2);
+            PlaceRandom_4C4460(a2);
             return;
         }
         if (id == -2)
-            M_4C41A0(a2, a2->field_24);
+            PlaceScattered_4C41A0(a2, a2->min_dist_24);
     }
 }
 
@@ -239,12 +239,12 @@ void C_vt623920::M_4C3CD0(S4C3Row* a2)
 // The `0 < n` guard form reproduces the original's counter registers
 // (n in edi, i in esi) — `n > 0` swaps them.
 MATCH_FUNC(0x4C3F70)
-char C_vt623920::M_4C3F70(S4C3Row* a1, int x, int y)
+char C_vt623920::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
 {
-    int id = a1->field_24;
+    int id = a1->min_dist_24;
     if (id > -1)
     {
-        int i = 0, n = count_1c18;
+        int i = 0, n = entry_count_1c18;
         if (0 < n)
         {
             int* p = (int*)((char*)this + 0x15ec);
@@ -281,7 +281,7 @@ char C_vt623920::M_4C3F70(S4C3Row* a1, int x, int y)
 // W5-06: the found arm re-indexing `m->field_4c[i]` without the `if (n > 0)`
 // wrapper (79) and an all-indexed loop (134) are worse than this body (43).
 WIP_FUNC(0x4C3FD0)
-void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
+void C_vt623920::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
 {
     int y0 = y - r;
     S4C3Map* m = map_38;
@@ -289,10 +289,10 @@ void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
     int x0 = x - r;
     float* farr = 0;
     int x1 = r + x;
-    int n = m->field_48;
+    int n = m->player_count_48;
     if (n > 0)
     {
-        int* slots = (int*)m->field_4c;
+        int* slots = (int*)m->players_4c;
         for (int i = 0; i < n; i++, slots++)
         {
             int obj = *slots;
@@ -303,7 +303,7 @@ void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
                 int* q2 = *(int**)(obj2 + 0x74);
                 int ent = q2[pi];
                 short terr = *(short*)(ent + 0x6e);
-                farr = (float*)((int*)m->field_60)[terr];
+                farr = (float*)((int*)m->terrain_tables_60)[terr];
                 break;
             }
         }
@@ -422,20 +422,20 @@ public:
 // 0x4C41A0 — row id -2: scatter the row's objects over the whole map (like
 // 4C4460) but skip cells inside any +0x15E8 entry square (4C3F70).
 MATCH_FUNC(0x4C41A0)
-void C_vt623920::M_4C41A0(S4C3Row* row, int a3)
+void C_vt623920::PlaceScattered_4C41A0(S4C3Row* row, int a3)
 {
     int spread = row->spread_34;
     int inner = spread * 10 / 14;
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
-    M_4C3DB0(&node, -1, -1, -1, -1);
+    InitNode_4BF6B0((int*)&node);
+    CollectOccupied_4C3DB0(&node, -1, -1, -1, -1);
     int pi = row->player_1c > -1 ? row->player_1c : 0;
-    S4C4Player* pl = ((S4C4Player**)map_38->field_4c)[pi];
+    S4C4Player* pl = ((S4C4Player**)map_38->players_4c)[pi];
     S4C4Type* ty = pl->types_74[row->type_00];
     int idx;
-    field_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
-        ((float**)map_38->field_60)[ty->terrain_6e], 0x20, &idx);
-    int budget = row->field_14;
+    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
+        ((float**)map_38->terrain_tables_60)[ty->terrain_6e], 0x20, &idx);
+    int budget = row->count_14;
     int x, y, c;
     {
         while (Pop_4BF790(&node, &x, &y, &c))
@@ -445,7 +445,7 @@ void C_vt623920::M_4C41A0(S4C3Row* row, int a3)
             if (((C_cluster_4C5170*)this)->Uniform_4C5170(x, y, spread, inner))
             {
                 if ((row->terrain_04 < 0 || tiles[y][x].terrain == row->terrain_04)
-                    && !M_4C3F70(row, x, y))
+                    && !InEntrySquare_4C3F70(row, x, y))
                 {
                     float fx = (float)x;
                     float fy = (float)y;
@@ -463,12 +463,12 @@ void C_vt623920::M_4C41A0(S4C3Row* row, int a3)
                     }
                     if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
                     {
-                        M_4C4100(x, y, row->clear_2c);
-                        M_4C4100(x, y, row->clear_30);
+                        UnlinkSquare2_4C4100(x, y, row->clear_2c);
+                        UnlinkSquare2_4C4100(x, y, row->clear_30);
                         switch (row->mode_08)
                         {
                         case 2:
-                            M_4C4DD0((int)row, x, y, (int)pl);
+                            PlaceClump_4C4DD0((int)row, x, y, (int)pl);
                             break;
                         case 1:
                             M_4C4C00((int)row, x, y, (int)pl);
@@ -477,14 +477,14 @@ void C_vt623920::M_4C41A0(S4C3Row* row, int a3)
                             pl->VA4(row->type_00, fx, fy, 0, 1);
                             break;
                         }
-                        M_4C3FD0(x, y, row->clear_2c, 0, row->type_00);
+                        PaintSquare_4C3FD0(x, y, row->clear_2c, 0, row->type_00);
                         budget--;
                     }
                 }
             }
         }
     }
-    M_4BF6E0(&node);
+    Detach_4BF6E0(&node);
 }
 
 // 0x4C4460 — row id -1: random pass over all occupied cells; each cell with a
@@ -493,20 +493,20 @@ void C_vt623920::M_4C41A0(S4C3Row* row, int a3)
 // 2 = 4C4DD0 clump), unlinks two radii and paints the minimap square.
 // `while (Pop)` (rotated by VC6) gives the original two-Pop loop.
 MATCH_FUNC(0x4C4460)
-void C_vt623920::M_4C4460(S4C3Row* row)
+void C_vt623920::PlaceRandom_4C4460(S4C3Row* row)
 {
     int spread = row->spread_34;
     int inner = spread * 10 / 14;
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
-    M_4C3DB0(&node, -1, -1, -1, -1);
+    InitNode_4BF6B0((int*)&node);
+    CollectOccupied_4C3DB0(&node, -1, -1, -1, -1);
     int pi = row->player_1c > -1 ? row->player_1c : 0;
-    S4C4Player* pl = ((S4C4Player**)map_38->field_4c)[pi];
+    S4C4Player* pl = ((S4C4Player**)map_38->players_4c)[pi];
     S4C4Type* ty = pl->types_74[row->type_00];
     int idx;
-    field_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
-        ((float**)map_38->field_60)[ty->terrain_6e], 0x20, &idx);
-    int budget = row->field_14;
+    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
+        ((float**)map_38->terrain_tables_60)[ty->terrain_6e], 0x20, &idx);
+    int budget = row->count_14;
     int x, y, c;
     {
         while (Pop_4BF790(&node, &x, &y, &c))
@@ -533,12 +533,12 @@ void C_vt623920::M_4C4460(S4C3Row* row)
                     }
                     if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
                     {
-                        M_4C4100(x, y, row->clear_2c);
-                        M_4C4100(x, y, row->clear_30);
+                        UnlinkSquare2_4C4100(x, y, row->clear_2c);
+                        UnlinkSquare2_4C4100(x, y, row->clear_30);
                         switch (row->mode_08)
                         {
                         case 2:
-                            M_4C4DD0((int)row, x, y, (int)pl);
+                            PlaceClump_4C4DD0((int)row, x, y, (int)pl);
                             break;
                         case 1:
                             M_4C4C00((int)row, x, y, (int)pl);
@@ -547,14 +547,14 @@ void C_vt623920::M_4C4460(S4C3Row* row)
                             pl->VA4(row->type_00, fx, fy, 0, 1);
                             break;
                         }
-                        M_4C3FD0(x, y, row->clear_2c, 0, row->type_00);
+                        PaintSquare_4C3FD0(x, y, row->clear_2c, 0, row->type_00);
                         budget--;
                     }
                 }
             }
         }
     }
-    M_4BF6E0(&node);
+    Detach_4BF6E0(&node);
 }
 
 // 0x4C4700 — place the row's objects around entry (x,y) (radius a4): zone-map
@@ -562,7 +562,7 @@ void C_vt623920::M_4C4460(S4C3Row* row)
 // cells must share the start zone and lie on the box border; type kind 0x1B
 // delegates to 4C52D0. Struct copy of the 0x20-float table = rep movsd.
 MATCH_FUNC(0x4C4700)
-void C_vt623920::M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
+void C_vt623920::PlaceAround_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
 {
     int spread = row->spread_34;
     int inner = spread * 10 / 14;
@@ -579,30 +579,30 @@ void C_vt623920::M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
     if (y1 >= height)
         y1 = height - 1;
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
-    M_4C3DB0(&node, x, y, a4, a5);
+    InitNode_4BF6B0((int*)&node);
+    CollectOccupied_4C3DB0(&node, x, y, a4, a5);
     int pi = 0;
     if (row->player_1c > -1)
         pi = row->player_1c;
     else if (entries_15e8[a6].value > 0)
         pi = entries_15e8[a6].value;
-    S4C4Player* pl = ((S4C4Player**)map_38->field_4c)[pi];
+    S4C4Player* pl = ((S4C4Player**)map_38->players_4c)[pi];
     S4C4Type* ty = pl->types_74[row->type_00];
     if (ty == 0)
         return;
     if (ty->kind_16 == 0x1b)
     {
         M_4C52D0(row, a4, a5, pi);
-        field_1c40 = 0;
-        M_4BF6E0(&node);
+        region_1c40 = 0;
+        Detach_4BF6E0(&node);
         return;
     }
-    S4C4Costs costs = *((S4C4Costs**)map_38->field_60)[ty->terrain_6e];
+    S4C4Costs costs = *((S4C4Costs**)map_38->terrain_tables_60)[ty->terrain_6e];
     int idx;
     costs.v[tiles[y][x].terrain] = 1.0f;
-    field_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(costs.v, 0x20, &idx);
-    unsigned char zone = ((S5EC090*)field_1c40)->Get_5EC090(x, y);
-    int budget = row->field_14;
+    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(costs.v, 0x20, &idx);
+    unsigned char zone = ((S5EC090*)region_1c40)->Get_5EC090(x, y);
+    int budget = row->count_14;
     if (row->type_00 == 0x53 && budget == 1)
         budget = (int)pl->attrs_a8->f150;
     int px, py, c;
@@ -610,9 +610,9 @@ void C_vt623920::M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
     {
         if (budget <= 0)
             break;
-        if (M_4C3F70(row, px, py))
+        if (InEntrySquare_4C3F70(row, px, py))
             continue;
-        if (zone != ((S5EC090*)field_1c40)->Get_5EC090(px, py))
+        if (zone != ((S5EC090*)region_1c40)->Get_5EC090(px, py))
             continue;
         if (!((C_cluster_4C5170*)this)->Uniform_4C5170(px, py, spread, inner))
             continue;
@@ -636,12 +636,12 @@ void C_vt623920::M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
         }
         if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 1, 1, 0, 1))
         {
-            M_4C4100(px, py, row->clear_2c);
-            M_4C4100(px, py, row->clear_30);
+            UnlinkSquare2_4C4100(px, py, row->clear_2c);
+            UnlinkSquare2_4C4100(px, py, row->clear_30);
             switch (row->mode_08)
             {
             case 2:
-                M_4C4DD0((int)row, px, py, (int)pl);
+                PlaceClump_4C4DD0((int)row, px, py, (int)pl);
                 break;
             case 1:
                 M_4C4C00((int)row, px, py, (int)pl);
@@ -657,17 +657,17 @@ void C_vt623920::M_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
                 break;
             }
             }
-            M_4C3FD0(px, py, row->clear_2c, 0, row->type_00);
+            PaintSquare_4C3FD0(px, py, row->clear_2c, 0, row->type_00);
             budget--;
         }
         else
         {
-            M_4C4100(px, py, row->clear_2c);
+            UnlinkSquare2_4C4100(px, py, row->clear_2c);
             if (row->mode_08 == 0 && node.next == 0 && ty->class_10 != 0x32)
                 pl->VA4(row->type_00, fx, fy, 0, 1);
-            M_4C3FD0(px, py, row->clear_2c, 0, row->type_00);
+            PaintSquare_4C3FD0(px, py, row->clear_2c, 0, row->type_00);
         }
     }
-    field_1c40 = 0;
-    M_4BF6E0(&node);
+    region_1c40 = 0;
+    Detach_4BF6E0(&node);
 }

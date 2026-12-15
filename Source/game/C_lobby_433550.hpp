@@ -14,17 +14,17 @@ class C_lobby_433550 {
 public:
     int field_0;                  // +0x00
     int field_4;                  // +0x04
-    I433550Lobby* field_8;        // +0x08 IDirectPlayLobby
-    int field_c;                  // +0x0C log handle
+    I433550Lobby* lobby_8;        // +0x08 IDirectPlayLobby
+    int log_c;                  // +0x0C log handle
     int field_10;                 // +0x10
-    int* field_14;                // +0x14 connection settings
-    unsigned char field_18;       // +0x18 launched from a lobby
+    int* connSettings_14;                // +0x14 connection settings
+    unsigned char lobbyLaunched_18;       // +0x18 launched from a lobby
     char pad_19[3];
-    T433550Rep* field_1c;         // +0x1C error reporter
+    T433550Rep* errors_1c;         // +0x1C error reporter
     // +0x20..+0x178: Zone AgePresetData (0x158 bytes, copied by 0x433ED0).
     unsigned char civ_avail_20[15]; // +0x20 m_bCivAvail
     unsigned char lock_civ_2f;    // +0x2F m_bLockCivAvail
-    unsigned char field_30;       // +0x30 m_bGameType (4/5 = restore)
+    unsigned char gameType_30;       // +0x30 m_bGameType (4/5 = restore)
     unsigned char lock_type_31;   // +0x31 m_bLockGameType
     char game_file_32[0x136 - 0x32]; // +0x32 m_sGameFilename
     unsigned char map_avail_136[16]; // +0x136 m_bMapTypeAvail
@@ -46,21 +46,21 @@ public:
     char pad_177[0x178 - 0x177];
     int field_178;                // +0x178
     int field_17c;                // +0x17C
-    int field_180;                // +0x180 launched
-    int field_184;                // +0x184 presets retrieved
-    int field_188;                // +0x188 player id set
+    int launched_180;                // +0x180 launched
+    int presetsRetrieved_184;                // +0x184 presets retrieved
+    int playerIdSet_188;                // +0x188 player id set
     int field_18c;                // +0x18C
 
     int Status_4337C0();
     unsigned char Connect_433890(void* dp_out); // 0x433890 lobby-launch check / connect
-    unsigned char Flag_433E50();
+    unsigned char IsHost_433E50();
     char Get_433E70(int* a2, int* a3);
     int Presets_434530(int* out);
     char GetSettings_433EA0(void* out);
     int Receive_433ED0();
-    void Satisfy_434460(int what);
+    void SatisfyLaunchCriteria_434460(int what);
     long RequestPresets_434570();
     long Send_434640(void* data, unsigned int len, G433550 guid);
     void Release_433780();
-    void M_433750();
+    void Destroy_433750();
 };

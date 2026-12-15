@@ -144,7 +144,7 @@ public:
     virtual void v50();
     virtual void SetTarget_54(T628FE4Obj* o);        // +0x54
     virtual void SetTarget2_58(T628FE4Obj* o);       // +0x58
-    virtual void SetCode_5C(int code);               // +0x5C
+    virtual void SetState_5C(int code);               // +0x5C
     int pad_04;
     T628FE4Obj* unit_08;          // +0x08
     unsigned char state_0c;       // +0x0C
@@ -162,9 +162,9 @@ public:
     char Update_549B20();         // slot +0x28
     void Scan_54A7B0();           // claim nearby 0x252 objects
     void Take_54A8F0(T628FE4Obj* o);
-    void M_549480(char ok);
-    int M_54A470(T628FE4Obj* o, float x, float y, float z);
-    int M_54A5A0(T628FE4Obj* o, float x, float y, float z);
+    void Activate_549480(char ok);
+    int MoveTo_54A470(T628FE4Obj* o, float x, float y, float z);
+    int Work_54A5A0(T628FE4Obj* o, float x, float y, float z);
     void Stop_54A720(int force);
     C_vt628FE4* D_549330(int flags);   // 0x549330 scalar deleting dtor
 };

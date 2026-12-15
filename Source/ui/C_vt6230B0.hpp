@@ -7,21 +7,21 @@
 
 class C_vt6230B0 {
 public:
-    virtual void slot_00();
+    virtual void Delete_00();
     virtual void slot_01();
-    virtual void slot02_4A0750(int a1, int a2, int a3, int a4);
-    virtual void slot03_4B9E00(int a1, int a2, int a3, int a4);
+    virtual void SetRect_4A0750(int a1, int a2, int a3, int a4);
+    virtual void SetPos_4B9E00(int a1, int a2, int a3, int a4);
     virtual void slot_04();
-    virtual void slot_05();
+    virtual void SetActive_14();
 
     // Layout shared with the 0x622E60 scrollbar base and 0x4B8A80's picture
     // rectangle fixups: screen-options origin words at +0x0C..+0x18, then the
     // +0x128..+0x1B8 coordinate block and two 4-word rectangle blocks.
     char pad_04[0x0c - 0x04];
-    int field_c;                  // +0x0C
-    int field_10;                 // +0x10
-    int field_14;                 // +0x14
-    int field_18;                 // +0x18
+    int x_0c;                  // +0x0C
+    int y_10;                 // +0x10
+    int width_14;                 // +0x14
+    int height_18;                 // +0x18
     char pad_1c[0x128 - 0x1c];
     int field_128;                // +0x128
     int field_12c;                // +0x12C
@@ -57,8 +57,8 @@ public:
     int field_1cc;                // +0x1CC
 
     void Hook_4B8730();           // unresolved callee at 0x4B8730
-    void Hook_4B8910(int a1, int a2, int a3, int a4);  // 0x4B8910 rectangle layout
-    void M_4B8A80();              // 0x4B8A80 picture rectangle fixups
+    void Layout_4B8910(int a1, int a2, int a3, int a4);  // 0x4B8910 rectangle layout
+    void FixPictureRects_4B8A80();              // 0x4B8A80 picture rectangle fixups
     C_vt6230B0* Init_4B9D20();
     C_vt6230B0* D_4B9D50(int flags);   // 0x4B9D50 scalar deleting dtor
 };

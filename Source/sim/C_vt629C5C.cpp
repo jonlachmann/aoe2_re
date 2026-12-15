@@ -677,7 +677,7 @@ int C_vt629C5C::Update_573760(int unused)
                 continue;
             if (!player_f4->diplo_1348.M_40CF70(i))
                 continue;
-            if (player_f4->diplo_1348.M_40CCC0(i, 0) <= 0x4a)
+            if (player_f4->diplo_1348.Get_40CCC0(i, 0) <= 0x4a)
                 continue;
             player_f4->diplo_1348.Nop_408050(i, 3);
         } else if (i == ally) {
@@ -685,10 +685,10 @@ int C_vt629C5C::Update_573760(int unused)
                 continue;
             if (!player_f4->diplo_1348.M_40CF70(i))
                 continue;
-            if (player_f4->diplo_1348.M_40CCC0(i, 2) <= 0x4a)
+            if (player_f4->diplo_1348.Get_40CCC0(i, 2) <= 0x4a)
                 continue;
             player_f4->diplo_1348.Nop_408050(i, 0);
-        } else if (player_f4->diplo_1348.M_40CCC0(i, 2) > Sn(29) && player_f4->diplo_1348.M_40CF70(i)) {
+        } else if (player_f4->diplo_1348.Get_40CCC0(i, 2) > Sn(29) && player_f4->diplo_1348.M_40CF70(i)) {
             if (!player_f4->diplo_1348.M_40D2D0(i))
                 player_f4->diplo_1348.Nop_408050(i, 0);
         } else {
@@ -704,12 +704,12 @@ int C_vt629C5C::Update_573760(int unused)
 // 0x573CC0 — every 10 s: drop dead entries from +0x1054 and flag +0x1074
 // when one is near a 0x6D target; then update every group.
 // The world getter is an inline call (fixes the GetObject_5EA420 load order).
-static inline C_vt62D238* W573CC0() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W573CC0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x573CC0)
 void C_vt629C5C::Refresh_573CC0()
 {
 #ifndef MATCHED_NATIVE
-    unsigned int now = g_6645c4->field_41c->world_time_10;
+    unsigned int now = g_6645c4->world_41C->world_time_10;
     if (now - time_1094 > 10000) {
         time_1094 = now;
         C_vt629C5C_Obj* tgt = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
@@ -882,7 +882,7 @@ public:
     void M_57EDF0();
     int M_580BA0();
     void M_581070();
-    void M_581F10();
+    void Rally_581F10();
     bool M_582250(unsigned long start, unsigned long slice);
     void M_582D30();
     int M_583510(int* out);
@@ -1207,7 +1207,7 @@ int S574CA0::Update_574CA0()
             break;
         case 17:
             if (f548 == 1)
-                M_581F10();
+                Rally_581F10();
             break;
         case 18:
             player_f4->sub_1658.M_562790();
@@ -1269,7 +1269,7 @@ int C_vt629C5C::MoveBeside_5754B0(int id, float x0, float y0, float x1, float y1
         case 3: case 7: y = (y0 + y1) * 0.5f; break;
         }
         if (o->CanStand_48D580(x, y)) {
-            float d = o->Dist_52B510(x, y, o->field_40);
+            float d = o->Dist_52B510(x, y, o->world_z_40);
             if (best == -1.0f || d < best) {
                 best = d;
                 bx = x;
@@ -1293,35 +1293,35 @@ struct T575660Type { char pad_00[0x10]; short id_10; char pad_12[4]; short class
 MATCH_FUNC(0x575660)
 void C_vt629C5C::Add_575660(T629C5CUnit* u)
 {
-    if (((T575660Type*)u->field_08)->class_16 == 4) {
-        list_f8.AddUniqueR(u->field_04);
+    if (((T575660Type*)u->master_08)->class_16 == 4) {
+        list_f8.AddUniqueR(u->id_04);
         return;
     }
-    if (((T575660Type*)u->field_08)->class_16 == 0 || ((T575660Type*)u->field_08)->class_16 == 0x18 || ((T575660Type*)u->field_08)->class_16 == 6 || ((T575660Type*)u->field_08)->class_16 == 0x19 || ((T575660Type*)u->field_08)->class_16 == 0x1a || ((T575660Type*)u->field_08)->class_16 == 0xc || ((T575660Type*)u->field_08)->class_16 == 0x23
-        || ((T575660Type*)u->field_08)->class_16 == 0x17 || ((T575660Type*)u->field_08)->class_16 == 0x24 || ((T575660Type*)u->field_08)->class_16 == 0x1c || ((T575660Type*)u->field_08)->class_16 == 0x12 || ((T575660Type*)u->field_08)->class_16 == 0xd || ((T575660Type*)u->field_08)->class_16 == 0x2c
-        || ((T575660Type*)u->field_08)->class_16 == 0x2e || ((T575660Type*)u->field_08)->class_16 == 0x2d || ((T575660Type*)u->field_08)->class_16 == 0x2f || ((T575660Type*)u->field_08)->class_16 == 0x32 || ((T575660Type*)u->field_08)->class_16 == 0x33 || ((T575660Type*)u->field_08)->class_16 == 0x36
-        || ((T575660Type*)u->field_08)->class_16 == 0x37 || ((T575660Type*)u->field_08)->class_16 == 0x39 || ((T575660Type*)u->field_08)->class_16 == 0x38 || ((T575660Type*)u->field_08)->class_16 == 0x2b) {
-        list_118.AddUniqueR(u->field_04);
+    if (((T575660Type*)u->master_08)->class_16 == 0 || ((T575660Type*)u->master_08)->class_16 == 0x18 || ((T575660Type*)u->master_08)->class_16 == 6 || ((T575660Type*)u->master_08)->class_16 == 0x19 || ((T575660Type*)u->master_08)->class_16 == 0x1a || ((T575660Type*)u->master_08)->class_16 == 0xc || ((T575660Type*)u->master_08)->class_16 == 0x23
+        || ((T575660Type*)u->master_08)->class_16 == 0x17 || ((T575660Type*)u->master_08)->class_16 == 0x24 || ((T575660Type*)u->master_08)->class_16 == 0x1c || ((T575660Type*)u->master_08)->class_16 == 0x12 || ((T575660Type*)u->master_08)->class_16 == 0xd || ((T575660Type*)u->master_08)->class_16 == 0x2c
+        || ((T575660Type*)u->master_08)->class_16 == 0x2e || ((T575660Type*)u->master_08)->class_16 == 0x2d || ((T575660Type*)u->master_08)->class_16 == 0x2f || ((T575660Type*)u->master_08)->class_16 == 0x32 || ((T575660Type*)u->master_08)->class_16 == 0x33 || ((T575660Type*)u->master_08)->class_16 == 0x36
+        || ((T575660Type*)u->master_08)->class_16 == 0x37 || ((T575660Type*)u->master_08)->class_16 == 0x39 || ((T575660Type*)u->master_08)->class_16 == 0x38 || ((T575660Type*)u->master_08)->class_16 == 0x2b) {
+        list_118.AddUniqueR(u->id_04);
         return;
     }
-    if (((T575660Type*)u->field_08)->class_16 == 0x13) {
-        list_198.AddUniqueR(u->field_04);
+    if (((T575660Type*)u->master_08)->class_16 == 0x13) {
+        list_198.AddUniqueR(u->id_04);
         return;
     }
-    if (((T575660Type*)u->field_08)->class_16 == 2 || ((T575660Type*)u->field_08)->class_16 == 0x14 || ((T575660Type*)u->field_08)->class_16 == 0x16 || ((T575660Type*)u->field_08)->class_16 == 0x15 || ((T575660Type*)u->field_08)->class_16 == 0x35) {
-        list_138.AddUniqueR(u->field_04);
-        if (((T575660Type*)u->field_08)->class_16 == 2)
-            list_168.AddUniqueR(u->field_04);
-        if (((T575660Type*)u->field_08)->class_16 == 0x14)
-            list_178.AddUnique(u->field_04);
-        if (((T575660Type*)u->field_08)->class_16 == 0x16 || ((T575660Type*)u->field_08)->class_16 == 0x35)
-            list_148.AddUniqueR(u->field_04);
-        if (((T575660Type*)u->field_08)->class_16 == 0x15)
-            list_158.AddUnique(u->field_04);
+    if (((T575660Type*)u->master_08)->class_16 == 2 || ((T575660Type*)u->master_08)->class_16 == 0x14 || ((T575660Type*)u->master_08)->class_16 == 0x16 || ((T575660Type*)u->master_08)->class_16 == 0x15 || ((T575660Type*)u->master_08)->class_16 == 0x35) {
+        list_138.AddUniqueR(u->id_04);
+        if (((T575660Type*)u->master_08)->class_16 == 2)
+            list_168.AddUniqueR(u->id_04);
+        if (((T575660Type*)u->master_08)->class_16 == 0x14)
+            list_178.AddUnique(u->id_04);
+        if (((T575660Type*)u->master_08)->class_16 == 0x16 || ((T575660Type*)u->master_08)->class_16 == 0x35)
+            list_148.AddUniqueR(u->id_04);
+        if (((T575660Type*)u->master_08)->class_16 == 0x15)
+            list_158.AddUnique(u->id_04);
         return;
     }
-    if (((T575660Type*)u->field_08)->class_16 == 3) {
-        short t = ((T575660Type*)u->field_08)->id_10;
+    if (((T575660Type*)u->master_08)->class_16 == 3) {
+        short t = ((T575660Type*)u->master_08)->id_10;
         if (t == 0x6d) {
             C_vt629C5C_Obj* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (tc == (C_vt629C5C_Obj*)u || !tc)
@@ -1698,12 +1698,12 @@ void C_vt629C5C::Gatherers_5767F0()
             T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
             T629C5CUnit* tgt = (T629C5CUnit*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (u && tgt) {
-                if (u->M_52BEA0() != tgt->M_52BEA0())
+                if (u->Sound_52BEA0() != tgt->Sound_52BEA0())
                     continue;
             }
             int found = 1;
             int ok = 0;
-            C_vt62D238* w = g_6645c4->field_41c;
+            C_vt62D238* w = g_6645c4->world_41C;
             T629C5CSite* r = player_f4->sites_1658.Find_568DA0(list_c98.At(0), g, w->world_time_10,
                                                                &found, 1, 1, &ok);
             if (!r || found == 1 || !ok)
@@ -1773,8 +1773,8 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
             tgt = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (!u || !tgt)
                 goto check;
-            a = (unsigned char)u->M_52BEA0();
-            if (a == (unsigned char)u->M_52BDB0((int)tgt->x_38, (int)tgt->y_3c))
+            a = (unsigned char)u->Sound_52BEA0();
+            if (a == (unsigned char)u->Sound_52BDB0((int)tgt->x_38, (int)tgt->y_3c))
                 goto check;
             g->f_f4 = g->count_f0;
         } else if (!ok) {
@@ -1782,10 +1782,10 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
         }
         {
             for (int k = 0; k < g->count_f0; k++) {
-                C_vt62D238* w = g_6645c4->field_41c;
+                C_vt62D238* w = g_6645c4->world_41C;
                 C_vt61CE24* o = w->GetObject_5EA420(g->NthUnit_570AA0(k));
                 if (o)
-                    Order_57BE80(o->field_04, 100);
+                    Order_57BE80(o->id_04, 100);
             }
             t = g->type_48;
             if (t == 0x65 || t == 0x67) {
@@ -1793,7 +1793,7 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
             } else if (t == 0x6d) {
                 g->sub_f8 = 9;
             } else if (t == 0x64 || t == 0x66) {
-                if (M_5801A0() == 0 && g->type_48 == 0x66) {
+                if (SiteCount_5801A0() == 0 && g->type_48 == 0x66) {
                     g->type_48 = 0x67;
                     g->sub_f8 = 6;
                 } else {
@@ -1932,7 +1932,7 @@ void C_vt629C5C::Task_577020(T629C5CGroup* g)
     }
     if (h) {
         C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
-        if (t && t->field_24 && ((int*)t->field_24)[1] >= ((unsigned char*)t->field_08)[0x30]) {
+        if (t && t->objects_24 && ((int*)t->objects_24)[1] >= ((unsigned char*)t->master_08)[0x30]) {
             g->sub_f8 = 0xd;
             return;
         }
@@ -1940,10 +1940,10 @@ void C_vt629C5C::Task_577020(T629C5CGroup* g)
         if (t) {
             for (int i = 0; i < g->count_f0; i++) {
                 T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(i));
-                if (o && o->Get_52BDA0() && (void*)o->field_20 != t
+                if (o && o->Get_52BDA0() && (void*)o->inside_obj_20 != t
                     && o->Get_52BDA0()->Id_5BF820() == -1) {
                     sent = 1;
-                    Order_57DAC0(o->field_04, t->field_04);
+                    Order_57DAC0(o->id_04, t->id_04);
                 }
             }
             if (sent)
@@ -1991,8 +1991,8 @@ fail:
         g->sub_f8 = 1;
         g->f44 = 0;
     } else {
-        int load = t->field_24 ? ((int*)t->field_24)[1] : 0;
-        if (load >= ((unsigned char*)t->field_08)[0x30])
+        int load = t->objects_24 ? ((int*)t->objects_24)[1] : 0;
+        if (load >= ((unsigned char*)t->master_08)[0x30])
             g->Split_5708B0(this);
         char zone = -1;
         int ready = 1;
@@ -2003,17 +2003,17 @@ fail:
             if (i == 0) {
                 int x = (int)g->f104;
                 int y = (int)g->f108;
-                zone = o->M_52BDB0(x, y);
+                zone = o->Sound_52BDB0(x, y);
             }
-            if (o->field_20 && ((C_vt61CE24*)o->field_20)->field_04 == t->field_04
+            if (o->inside_obj_20 && ((C_vt61CE24*)o->inside_obj_20)->id_04 == t->id_04
                 && o->Get_52BDA0()->Id_5BF820() != -1)
-                Order_57BE80(o->field_04, 100);
-            else if (o->field_20 && ((C_vt61CE24*)o->field_20)->field_04 != t->field_04)
-                g->Remove_5707E0(o->field_04);
-            else if (!o->field_20) {
+                Order_57BE80(o->id_04, 100);
+            else if (o->inside_obj_20 && ((C_vt61CE24*)o->inside_obj_20)->id_04 != t->id_04)
+                g->Remove_5707E0(o->id_04);
+            else if (!o->inside_obj_20) {
                 ready = 0;
                 if (o->Get_52BDA0()->Id_412BD0() != 0x2bc && o->Get_52BDA0()->Id_412BD0() != 0x2cd)
-                    Order_57DAC0(o->field_04, t->field_04);
+                    Order_57DAC0(o->id_04, t->id_04);
             }
         }
         if (!ready)
@@ -2022,11 +2022,11 @@ fail:
         int x = (int)g->f104;
         int y = (int)g->f108;
         if (!player_f4->sites_1658.Land_565E30(x, y, pt, g->f_fc, 0x1e,
-                                               g->NthUnit_570AA0(0), t->field_04)) {
+                                               g->NthUnit_570AA0(0), t->id_04)) {
             pt[0] = (int)g->f104;
             pt[1] = (int)g->f108;
         }
-        Order_57DBE0(t->field_04, (float)pt[0] + 0.5f, (float)pt[1] + 0.5f);
+        Order_57DBE0(t->id_04, (float)pt[0] + 0.5f, (float)pt[1] + 0.5f);
         SetGroupTile(h, (float)pt[0], (float)pt[1], -1.0f);
         h->sub_f8 = 10;
         h->f100 = (unsigned char)zone;
@@ -2091,7 +2091,7 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
     }
     T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
     if (t && t->Get_52BDA0()
-        && ((C_vt629C5C_World*)t->field_0C)->id_9c == player_f4->info_f0->id_9c) {
+        && ((C_vt629C5C_World*)t->owner_int_0c)->id_9c == player_f4->info_f0->id_9c) {
         int id;
         int ashore = 1;
         int aboard = 1;
@@ -2099,7 +2099,7 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
             T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(i));
             if (!o || !o->Get_52BDA0())
                 continue;
-            if (o->field_20) {
+            if (o->inside_obj_20) {
                 ashore = 0;
                 continue;
             }
@@ -2109,15 +2109,15 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
                 if (o->Get_52BDA0() && !Targets_5774F0(o, g->f_fc)) {
                     id = g->f_fc;
                     if (((T57C830Path*)o)->Path_1BC(id, o->F_474800(), 0, -1, -1, 0) == 1)
-                        Order_57D850(o->field_04, g->f104, g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
+                        Order_57D850(o->id_04, g->f104, g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
                 }
             } else if (o->Get_52BDA0()->Id_412BD0() != 0x2c6)
-                Order_57BE80(o->field_04, 100);
+                Order_57BE80(o->id_04, 100);
         }
         if (aboard == 1 || (!aboard && !ashore)) {
-            if (t->field_130->State_4060A0() && t->field_130->Cur_406170()->byte_0c != 2)
+            if (t->actions_130->State_4060A0() && t->actions_130->Cur_406170()->byte_0c != 2)
                 return;
-            Order_57DBE0(t->field_04, h->f104 + 0.5f, h->f108 + 0.5f);
+            Order_57DBE0(t->id_04, h->f104 + 0.5f, h->f108 + 0.5f);
             h->sub_f8 = 10;
         } else if (ashore) {
             h->sub_f8 = 1;
@@ -2126,7 +2126,7 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
             h->f44 = 0;
             C_vt629C5C_Obj* d = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (d)
-                Order_57BED0(t->field_04, d->x_38, d->y_3c, 1.0f, 0x32);
+                Order_57BED0(t->id_04, d->x_38, d->y_3c, 1.0f, 0x32);
             g->f128 = -1;
             g->f10 = 0;
             if (g->type_48 == 100) {
@@ -2167,10 +2167,10 @@ public:
 // The diplomacy test as an inline call (direct: eax/ecx rotation for player/info differs).
 static inline int Ally577890(C_vt629C5C_Owner* p, C_vt61CE24* o)
 {
-    return p->info_f0->Rel_1c(((C_vt629C5C_World*)o->field_0C)->id_9c);
+    return p->info_f0->Rel_1c(((C_vt629C5C_World*)o->owner_int_0c)->id_9c);
 }
 static inline float Hp577890(C_vt61CE24* o) { return *(float*)((char*)o + 0x30); }
-static inline T577890Type* Type577890(C_vt61CE24* o) { return (T577890Type*)o->field_08; }
+static inline T577890Type* Type577890(C_vt61CE24* o) { return (T577890Type*)o->master_08; }
 #endif
 // 0x577890 — task 2 (attack): keep attacking the +0xFC target while it lives, is not an
 // ally and the leader can reach it (0x4A7CC0); otherwise reset and fall back to task 1.
@@ -2187,7 +2187,7 @@ void C_vt629C5C::Task_577890(T629C5CGroup* g)
             g->Reset_571620(1);
             return;
         }
-        char r = ((T577890Slot*)t)->Stance_FC(l->field_0C);
+        char r = ((T577890Slot*)t)->Stance_FC(l->owner_int_0c);
         if ((r == 0 || (r == (char)0x80 && !Type577890(t)->f6d)) && Type577890(t)->class_4 != 0x50) {
             g->Reset_571620(1);
             return;
@@ -2216,7 +2216,7 @@ void C_vt629C5C::Task_577890(T629C5CGroup* g)
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
 struct T577A90Type { char pad_00[0x16]; short class_16; };   // +0x16 unit class
 struct T577A90Obj { int vtbl_00; int id_4; T577A90Type* type_8; };
-static inline C_vt62D238* W577A90() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W577A90() { return g_6645c4->world_41C; }
 static inline C_vt61CE24* Obj577A90(int id) { return W577A90()->GetObject_5EA420(id); }
 
 // 0x577A90 — task 0x13: a member of class 0x2B moves the group to task
@@ -2240,7 +2240,7 @@ void C_vt629C5C::Task_577A90(T629C5CGroup* g)
             return;
         }
         C_vt61CE24* t = Obj577A90(g->f_fc);
-        if (!t || t->field_20)
+        if (!t || t->inside_obj_20)
             Disband_57FCD0(g->id_40);
     }
 #endif
@@ -2278,7 +2278,7 @@ void C_vt629C5C::Retask_577C00(T629C5CGroup* g)
         if ((player_f4->info_f0->clock_8c->time_10 - g->time_130) / 1000 > (unsigned)f2d8) {
             g->sub_f8 = 6;
             g->Task_570BF0(this, player_f4, 6, 1);
-            g->time_130 = g_6645c4->field_41c->world_time_10;
+            g->time_130 = g_6645c4->world_41C->world_time_10;
         }
     }
 }
@@ -2413,7 +2413,7 @@ void C_vt629C5C::Task_577F10(T629C5CGroup* g, int start)
         return;
     }
     if (!r) {
-        if ((unsigned)(g_6645c4->field_41c->world_time_10 - g->time_130) > 5000) {
+        if ((unsigned)(g_6645c4->world_41C->world_time_10 - g->time_130) > 5000) {
             if (g->flags_1a0.Test_578230(5))
                 *(T577F10Vec*)&g->f244 = *(T577F10Vec*)&g->f194;
             g->f250 = W577A90()->world_time_10;
@@ -2539,25 +2539,25 @@ idle:
     }
     if (!sub_4A7CC0(l, t, l->CopyE4_407CB0(), t->CopyE4_407CB0(), 0.0f, 0, -1, -1, 0, 0, 0)) {
         T57C830Pt pt;
-        pt.x = (int)t->field_38;
-        pt.y = (int)t->field_3C;
-        pt.z = (int)t->field_40;
+        pt.x = (int)t->world_x_38;
+        pt.y = (int)t->world_y_alias_3c;
+        pt.z = (int)t->world_z_40;
         T5782D0Pts pts(-1);
-        if (!((T5782D0Path*)l)->Path_1CC(pt, 0, t->field_04, 0, 1, 0x16, 0x17, -1, -1, &pts)) {
+        if (!((T5782D0Path*)l)->Path_1CC(pt, 0, t->id_04, 0, 1, 0x16, 0x17, -1, -1, &pts)) {
             Wait5782D0(g, player_f4->info_f0->clock_8c->time_10);
         } else {
             float x, y;
             if (((T5782D0Path*)l)->Line_1D0(2, &x, &y, &pts) == 1) {
                 g->Task_570BF0(this, player_f4, 0xc, 0);
                 g->sub_f8 = 0xb;
-                SetGroupTile(g, t->field_38, t->field_3C, t->field_40);
+                SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 g->f44 = 1;
             } else {
                 Wait5782D0(g, player_f4->info_f0->clock_8c->time_10);
             }
         }
     } else {
-        SetGroupTile(g, t->field_38, t->field_3C, t->field_40);
+        SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         g->sub_f8 = 0x13;
         g->Task_570BF0(this, player_f4, 0x13, 1);
     }
@@ -2581,7 +2581,7 @@ void C_vt629C5C::Task_578600(T629C5CGroup* g)
     C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
     if (!o)
         return;
-    T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->field_04);
+    T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->id_04);
     if (!s)
         return;
     C_vt61CE24* t = W577A90()->GetObject_5EA420(s->id_0);
@@ -2589,9 +2589,9 @@ void C_vt629C5C::Task_578600(T629C5CGroup* g)
         return;
     if (!sub_4A7CC0(o, t, o->CopyE4_407CB0(), t->CopyE4_407CB0(), 0.0f, 0, -1, -1, 0, 0, 0))
         return;
-    g->f_fc = t->field_04;
+    g->f_fc = t->id_04;
     g->f100 = (short)s->f4;
-    SetGroupTile(g, t->field_38, t->field_3C, t->field_40);
+    SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
     g->f44 = 1;
     g->Task_570BF0(this, player_f4, 9, 0);
 #endif
@@ -2698,7 +2698,7 @@ void C_vt629C5C::Groups_5787C0()
                 }
                 g->f_fc = best;
                 g->f100 = ((T577D20Obj*)t)->type_8->id_10;
-                SetGroupTile(g, t->field_38, t->field_3C, t->field_40);
+                SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 g->f44 = 1;
             } else if (type == 0x6a) {
                 C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
@@ -2779,7 +2779,7 @@ void C_vt629C5C::Groups_5787C0()
                 continue;
             }
             T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
-            if (o && o->Get_52BDA0() && M_581510(o->field_04) == 1) {
+            if (o && o->Get_52BDA0() && M_581510(o->id_04) == 1) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
                 g->f_fc = -1;
@@ -2806,7 +2806,7 @@ void C_vt629C5C::Groups_5787C0()
             T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
             if (!o || !o->Get_52BDA0())
                 continue;
-            if (M_581510(o->field_04) == 1) {
+            if (M_581510(o->id_04) == 1) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
                 g->f_fc = -1;
@@ -2820,7 +2820,7 @@ void C_vt629C5C::Groups_5787C0()
             }
             if (!o->M_4089C0())
                 continue;
-            T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->field_04);
+            T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->id_04);
             if (!s)
                 continue;
             if (s->id_0 == g->f_fc)
@@ -3100,7 +3100,7 @@ void C_vt629C5C::SetSn_579660(int i, int v)
         if (Sn(0x14) > 50)
             Sn(0x14) = 50;
     } else if (i == 0x69) {
-        player_f4->sites_1658.M_565B70(v);
+        player_f4->sites_1658.SetInt_565B70(v);
     } else {
         if ((i == 0x2b || i == 0x2c) && Sn(i) > 0)
             Sn(i) = 1;
@@ -3138,8 +3138,8 @@ public:
 #undef S579AF0
     virtual int M_C0(int id, int a);                                     // +0xC0
 };
-#define Own579AF0(o) ((C_vt629C5C_World*)(o)->field_0C)
-#define Type579AF0(o) ((T629C5CType*)(o)->field_08)
+#define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
+#define Type579AF0(o) ((T629C5CType*)(o)->master_08)
 #define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
 #endif
 MATCH_FUNC(0x579AF0)
@@ -3162,7 +3162,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
         player_f4->sites_1658.M_55FF90(W577A90()->GetObject_5EA420(other), 0);
         return;
     case 0x68:
-        M_583DD0(other);
+        Scatter_583DD0(other);
         return;
     case 0x72:
         player_f4->sites_1658.Set_567770(id, 1);
@@ -3172,7 +3172,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
         if (b && Own579AF0(b)->id_9c == player_f4->info_f0->id_9c && Act579AF0(b)) {
             C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(Act579AF0(b)->Get_412C00());
             if (t)
-                player_f4->info_f0->clock_8c->cmd_68->M_58E080(t);
+                player_f4->info_f0->clock_8c->cmd_68->Send106_58E080(t);
         }
         return;
     }
@@ -3187,12 +3187,12 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
             return;
         if (!victim)
             return;
-        int vid = victim->field_04;
+        int vid = victim->id_04;
         if (list_1064.Contains(vid))
             return;
         list_1064.AddUnique(vid);
-        list_1054.AddUnique(victim->field_04);
-        T629C5CGroup* g = FindGroup_5800B0(victim->field_04);
+        list_1054.AddUnique(victim->id_04);
+        T629C5CGroup* g = FindGroup_5800B0(victim->id_04);
         if (Sn(231) && g && (g->type_48 == 0x64 || g->type_48 == 0x66) && g->sub_f8 == 2)
             return;
         if (g && (g->type_48 == 0x65 || g->type_48 == 0x67))
@@ -3212,41 +3212,41 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
         if (!Own579AF0(att)->M_48F970() && Own579AF0(att)->id_9c) {
             if (player_f4->info_f0->Rel_1c(Own579AF0(att)->id_9c) == 1
                 && fefc[Own579AF0(att)->id_9c] >= Sn(221) && Sn(215) == 1) {
-                player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 1);
+                player_f4->diplo_1348.Set_40CFB0(Own579AF0(att)->id_9c, 1);
                 player_f4->diplo_1348.Set_40CE70(Own579AF0(att)->id_9c, 0, 0x64);
                 player_f4->diplo_1348.Nop_408050(Own579AF0(att)->id_9c, 3);
-                player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 0);
+                player_f4->diplo_1348.Set_40CFB0(Own579AF0(att)->id_9c, 0);
             } else {
-                player_f4->diplo_1348.M_40CD50(Own579AF0(att)->id_9c, 2, Sn(178));
-                player_f4->diplo_1348.M_40CD50(Own579AF0(att)->id_9c, 0, Sn(178));
+                player_f4->diplo_1348.Add_40CD50(Own579AF0(att)->id_9c, 2, Sn(178));
+                player_f4->diplo_1348.Add_40CD50(Own579AF0(att)->id_9c, 0, Sn(178));
             }
         } else if (player_f4->info_f0->Rel_1c(Own579AF0(att)->id_9c) == 1
                    && player_f4->info_f0->clock_8c->players_4c[Own579AF0(att)->id_9c]->Rel_18(
                           player_f4->info_f0->id_9c) == 1) {
-            player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 1);
+            player_f4->diplo_1348.Set_40CFB0(Own579AF0(att)->id_9c, 1);
             player_f4->diplo_1348.Set_40CE70(Own579AF0(att)->id_9c, 0, 0x64);
             player_f4->diplo_1348.Nop_408050(Own579AF0(att)->id_9c, 3);
-            player_f4->diplo_1348.M_40CFB0(Own579AF0(att)->id_9c, 0);
+            player_f4->diplo_1348.Set_40CFB0(Own579AF0(att)->id_9c, 0);
         }
         if (Own579AF0(att)->id_9c) {
             C_vt629C5C_Owner* pl = player_f4;
-            pl->sites_1658.AddTile_565470(0, (int)victim->field_38, (int)victim->field_3C,
+            pl->sites_1658.AddTile_565470(0, (int)victim->world_x_38, (int)victim->world_y_alias_3c,
                                           (unsigned char)Own579AF0(att)->id_9c,
                                           (unsigned char)pl->info_f0->id_9c, 0, 0,
                                           pl->info_f0->clock_8c->time_10, -1);
         }
         if (Type579AF0(victim)->id_16 == 4) {
-            M_5815E0(victim->field_04, att->field_04);
+            M_5815E0(victim->id_04, att->id_04);
             if (Type579AF0(att)->f10 == 0x30)
                 return;
         }
         if (Type579AF0(victim)->id_16 == 0x15) {
-            Order_57BE80(victim->field_04, 0x64);
-            player_f4->sites_1658.M_5677B0(victim->field_04, att->field_04);
+            Order_57BE80(victim->id_04, 0x64);
+            player_f4->sites_1658.Hit_5677B0(victim->id_04, att->id_04);
         }
         int pt[2];
-        pt[0] = (int)att->field_38;
-        pt[1] = (int)att->field_3C;
+        pt[0] = (int)att->world_x_38;
+        pt[1] = (int)att->world_y_alias_3c;
         T629C5CGroup* d;
         if (player_f4->sites_1658.IsType_560620(att) == 1) {
             d = Nearest_57FF60(0x66, Sn(20), pt);
@@ -3259,13 +3259,13 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
             C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(d->NthUnit_570AA0(0));
             if (u) {
                 T57C830Pt p;
-                p.x = (int)att->field_38;
-                p.y = (int)att->field_3C;
-                p.z = (int)att->field_40;
-                if (((T57C830Path*)u)->Path_1C0(p, u->F_474800(), att->field_04, 0, -1, -1, 0) == 1) {
+                p.x = (int)att->world_x_38;
+                p.y = (int)att->world_y_alias_3c;
+                p.z = (int)att->world_z_40;
+                if (((T57C830Path*)u)->Path_1C0(p, u->F_474800(), att->id_04, 0, -1, -1, 0) == 1) {
                     d->f_fc = other;
                     d->f100 = Type579AF0(att)->f10;
-                    SetGroupTile(d, att->field_38, att->field_3C, att->field_40);
+                    SetGroupTile(d, att->world_x_38, att->world_y_alias_3c, att->world_z_40);
                     d->sub_f8 = 2;
                     d->Task_570BF0(this, player_f4, 2, 0);
                     return;
@@ -3309,9 +3309,9 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
         }
         Garrison_5836B0(victim, att);
         if (tc)
-            M_580BF0(Own579AF0(att)->id_9c, (int)tc->x_38, (int)tc->y_3c);
+            AllyMessage_580BF0(Own579AF0(att)->id_9c, (int)tc->x_38, (int)tc->y_3c);
         else
-            M_580BF0(Own579AF0(att)->id_9c, (int)victim->field_38, (int)victim->field_3C);
+            AllyMessage_580BF0(Own579AF0(att)->id_9c, (int)victim->world_x_38, (int)victim->world_y_alias_3c);
     send:
         int sent = 0;
         for (int k = 0; k < list_cb8.count; k++) {
@@ -3335,11 +3335,11 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
             if ((int)victim->Dist_52B460(u) > Sn(20) && !close)
                 continue;
             if (Type579AF0(u)->id_16 == 0x12
-                && (!Act579AF0(u) || !((T579AF0Act*)Act579AF0(u))->M_C0(att->field_04, 0)))
+                && (!Act579AF0(u) || !((T579AF0Act*)Act579AF0(u))->M_C0(att->id_04, 0)))
                 continue;
             if (sub_4A7CC0(u, att, u->CopyE4_407CB0(), att->CopyE4_407CB0(), u->F_474800(), 0, -1,
                            -1, 0, 0, 0)) {
-                Order_57D850(u->field_04, att->field_38, att->field_3C, att->field_04,
+                Order_57D850(u->id_04, att->world_x_38, att->world_y_alias_3c, att->id_04,
                              Own579AF0(att)->id_9c, 0, 0, -1, 0, 0x64);
                 sent++;
             }
@@ -3378,7 +3378,7 @@ int C_vt629C5C::Collect_57A910(int v, int cmp, int reset, int chk)
             any = 1;
         else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
             C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
-            if (!q || ((T575660Type*)q->field_08)->class_16 == 0x1b)
+            if (!q || ((T575660Type*)q->master_08)->class_16 == 0x1b)
                 any = 1;
         }
         if (cmp < 0) {
@@ -3421,7 +3421,7 @@ int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
             any = 1;
         else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
             C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
-            if (!q || ((T575660Type*)q->field_08)->class_16 == 0x1b)
+            if (!q || ((T575660Type*)q->master_08)->class_16 == 0x1b)
                 any = 1;
         }
         if (cmp < 0) {
@@ -3448,7 +3448,7 @@ int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
             continue;
         if (ContainsRef(list_cc8, list_118.At(i)))
             continue;
-        short c = ((T575660Type*)o->field_08)->class_16;
+        short c = ((T575660Type*)o->master_08)->class_16;
         if (c != 0x12 && c != 0xd && c != 0x36)
             continue;
         char any = 0;
@@ -3456,7 +3456,7 @@ int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
             any = 1;
         else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
             C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Get_412C00());
-            if (!q || ((T575660Type*)q->field_08)->class_16 == 0x1b)
+            if (!q || ((T575660Type*)q->master_08)->class_16 == 0x1b)
                 any = 1;
         }
         if (cmp < 0) {
@@ -3492,12 +3492,12 @@ int C_vt629C5C::Pick_57B190(int mode)
         C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
         if (!o || !((T629C5CUnit*)o)->Get_52BDA0())
             continue;
-        if (M_580AF0(list_f8.At(i)))
+        if (IsTracked_580AF0(list_f8.At(i)))
             continue;
         if (ContainsRef(list_108, list_f8.At(i)))
             continue;
-        if (M_581510(o->field_04) == 1)
-            return o->field_04;
+        if (M_581510(o->id_04) == 1)
+            return o->id_04;
     }
     for (i = 0; i < list_f8.count; i++) {
         if (ContainsRef(list_cc8, list_f8.At(i)))
@@ -3506,13 +3506,13 @@ int C_vt629C5C::Pick_57B190(int mode)
         if (!o || !((T629C5CUnit*)o)->Get_52BDA0())
             continue;
         if (mode != 0) {
-            if (mode != 3 && M_580AF0(list_f8.At(i)))
+            if (mode != 3 && IsTracked_580AF0(list_f8.At(i)))
                 continue;
             if (mode != 1 && ContainsRef(list_108, list_f8.At(i)))
                 continue;
         }
-        if (M_581510(o->field_04) == 1)
-            return o->field_04;
+        if (M_581510(o->id_04) == 1)
+            return o->id_04;
     }
     return -1;
 }
@@ -3536,12 +3536,12 @@ int C_vt629C5C::PickNear_57B420(int mode, int* pt, int flag)
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
         if (!o || !o->Get_52BDA0())
             continue;
-        if (M_580AF0(list_f8.At(i)))
+        if (IsTracked_580AF0(list_f8.At(i)))
             continue;
         if (list_108.Contains(list_f8.At(i)))
             continue;
-        if (M_581510(o->field_04) == 1)
-            return o->field_04;
+        if (M_581510(o->id_04) == 1)
+            return o->id_04;
     }
     for (i = 0; i < list_f8.count; i++) {
         if (c->Contains(list_f8.At(i)))
@@ -3550,20 +3550,20 @@ int C_vt629C5C::PickNear_57B420(int mode, int* pt, int flag)
         if (!o || !o->Get_52BDA0())
             continue;
         if (mode != 0) {
-            if (mode != 3 && M_580AF0(list_f8.At(i)))
+            if (mode != 3 && IsTracked_580AF0(list_f8.At(i)))
                 continue;
             if (mode != 1 && list_108.Contains(list_f8.AtG(i)))
                 continue;
         }
-        if (M_581510(o->field_04) != 1)
+        if (M_581510(o->id_04) != 1)
             continue;
-        float d = o->Dist_52B510((float)pt[0], (float)pt[1], o->field_40);
+        float d = o->Dist_52B510((float)pt[0], (float)pt[1], o->world_z_40);
         if (best == -1) {
             bestD = d;
-            best = o->field_04;
+            best = o->id_04;
         } else if ((flag == 1 && bestD > d) || (flag == 0 && bestD < d)) {
             bestD = d;
-            best = o->field_04;
+            best = o->id_04;
         }
     }
     return best;
@@ -3819,7 +3819,7 @@ int C_vt629C5C::Hit_57BF70(int id, int flag)
         return 0;
     if (Busy_57BF70(o))
         return 1;
-    if (*(float*)&o->field_44 > 0.0f)
+    if (*(float*)&o->attribute_amount_held_44 > 0.0f)
         return 0;
     if (o->Get_52BDA0()->Id_412BD0() == 0x2c6 && o->Get_52BDA0()->M_5BFA50() == 100)
         return 0;
@@ -3987,7 +3987,7 @@ int C_vt629C5C::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned
         char flag = 1;
         if (n->Type_48F970() == 0x2d)
             flag = 0;
-        if (!sub_4A8010(o, o->field_38, o->field_3C, n->X_40A0E0(), n->Y_40A0F0(),
+        if (!sub_4A8010(o, o->world_x_38, o->world_y_alias_3c, n->X_40A0E0(), n->Y_40A0F0(),
                         (float)sub_5FF348(n->Range_40A110() * 0.5f), 0, -1, -1, flag)) {
             player_f4->sites_1658.Fail_565100(n->Type_48F970(), (int)n->X_40A0E0(), (int)n->Y_40A0F0(), 2);
             if (n)
@@ -4023,15 +4023,15 @@ int C_vt629C5C::Order_57C830(int id, T629C5CUnit* t)
     if (!o)
         return 0;
     T57C830Pt p;
-    p.x = (int)t->field_38;
-    p.y = (int)t->field_3C;
-    p.z = (int)t->field_40;
+    p.x = (int)t->world_x_38;
+    p.y = (int)t->world_y_alias_3c;
+    p.z = (int)t->world_z_40;
     if (!t) {
         if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, -1, 0, -1, -1, 0))
             return 0;
     } else if (!sub_4A7CC0(o, t, o->CopyE4_407CB0(), t->CopyE4_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0)) {
-        if (((T575660Type*)t->field_08)->id_10 != 0x114 && ((T575660Type*)t->field_08)->class_16 != 0x1b)
-            Retaskable_580B60(t->field_04);
+        if (((T575660Type*)t->master_08)->id_10 != 0x114 && ((T575660Type*)t->master_08)->class_16 != 0x1b)
+            Retaskable_580B60(t->id_04);
         return 0;
     }
     list_cc8.AddUnique(id);
@@ -4047,7 +4047,7 @@ int C_vt629C5C::Order_57C830(int id, T629C5CUnit* t)
         }
     }
     C_vt629C5C_World* w = player_f4->info_f0;
-    w->Order_30(w->id_9c, id, 0x2be, t->field_04, w->id_9c, t->field_38, t->field_3C, t->field_40,
+    w->Order_30(w->id_9c, id, 0x2be, t->id_04, w->id_9c, t->world_x_38, t->world_y_alias_3c, t->world_z_40,
                 1.0f, 1, 1, pct);
 #endif
     return 1;
@@ -4062,13 +4062,13 @@ int C_vt629C5C::Order_57CB10(int id, T629C5CUnit* t)
     T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
-    if (!o->Path_48D820(t->field_04, 0x3f800000 /* 1.0f */, 0, -1, -1, 0))
+    if (!o->Path_48D820(t->id_04, 0x3f800000 /* 1.0f */, 0, -1, -1, 0))
         return 0;
     list_cc8.AddUnique(id);
     float dd = t->Dist_52B460(o);
     int pct = Percent_57DE20(dd);
     C_vt629C5C_World* w = player_f4->info_f0;
-    w->Order_30(w->id_9c, id, 0x2ce, t->field_04, w->id_9c, t->field_38, t->field_3C, t->field_40,
+    w->Order_30(w->id_9c, id, 0x2ce, t->id_04, w->id_9c, t->world_x_38, t->world_y_alias_3c, t->world_z_40,
                 1.0f, 1, 0, pct);
 #endif
     return 1;
@@ -4322,8 +4322,8 @@ int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, in
                 if (o->Get_52BDA0())
                     act = o->Get_52BDA0()->Id_412BD0();
                 if ((!busy || !d) && act != 0x2db) {
-                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->field_04, ((C_vt629C5C_World*)t->field_0C)->id_9c, t->field_38,
-                                t->field_3C, 1.0f, o->F_474800(), 1, 0, e);
+                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->id_04, ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, t->world_x_38,
+                                t->world_y_alias_3c, 1.0f, o->F_474800(), 1, 0, e);
                 }
             } else {
                 float dd = o->Dist_52B510(x, y, 1.0f);

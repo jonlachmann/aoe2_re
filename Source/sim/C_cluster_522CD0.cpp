@@ -12,7 +12,7 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "sim/C_cluster_522EB0.hpp"
 // 0x522CD0 — free the +0x00 index array, its entries and the +0x04 block.
 MATCH_FUNC(0x522CD0)
-void C_cluster_522D20::M_522CD0()
+void C_cluster_522D20::Free_522CD0()
 {
     for (int i = 0; i < field_8; i++) {
         void* p = (void*)field_0[i];
@@ -27,7 +27,7 @@ void C_cluster_522D20::M_522CD0()
 
 // 0x522F90 — free the five +0x3C..+0x4C pointer arrays then run the base clear.
 MATCH_FUNC(0x522F90)
-void C_cluster_522EB0::M_522F90()
+void C_cluster_522EB0::Free_522F90()
 {
     if (field_3c)
         sub_5F90B0(field_3c);
@@ -39,5 +39,5 @@ void C_cluster_522EB0::M_522F90()
         sub_5F90B0(field_48);
     if (field_4c)
         sub_5F90B0(field_4c);
-    this->M_522CD0();
+    this->Free_522CD0();
 }

@@ -140,7 +140,7 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                     desc.dwBufferBytes = hdr.dataSize;
                     desc.dwReserved = 0;
                     desc.lpwfxFormat = wfx;
-                    if (g_7407E0->field_0C->lpVtbl->CreateSoundBuffer(g_7407E0->field_0C, &desc, &field_1C, 0) != 0)
+                    if (g_7407E0->dsound_0c->lpVtbl->CreateSoundBuffer(g_7407E0->dsound_0c, &desc, &field_1C, 0) != 0)
                     {
                         field_5 = 1;
                         field_1C = 0;
@@ -296,6 +296,6 @@ MATCH_FUNC(0x520C90)
 int C_cluster_520720::Play_520C90(int a)
 {
     if (g_7407E0 && !g_7407E0->flag_05)
-        return g_7407E0->M_520470(this, a);
+        return g_7407E0->QueueSound_520470(this, a);
     return 0;
 }

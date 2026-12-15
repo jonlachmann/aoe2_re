@@ -1,9 +1,9 @@
 #include "C_cluster_4B8B20.hpp"
 
 MATCH_FUNC(0x4B8C10)
-void C_cluster_4B8B20::M_4B8C10(int a1, int a2)
+void C_cluster_4B8B20::SetRange_4B8C10(int a1, int a2)
 {
-    field_fc = a1;
+    range_fc = a1;
     this->Hook_4B8B20(a2);
 }
 
@@ -15,43 +15,43 @@ void C_cluster_4B8B20::M_4B8C10(int a1, int a2)
 // +0x128 the same way with the +0x130/+0x12C span, and clamp it into
 // [+0x12C, +0x130]. Finally run 0x4B8A80 and dispatch slot 8 (+0x20) with 1.
 MATCH_FUNC(0x4B8B20)
-void C_cluster_4B8B20::M_4B8B20(int a1)
+void C_cluster_4B8B20::SetPos_4B8B20(int a1)
 {
-    field_108 = a1;
-    if (field_1b8 == 1)
+    position_108 = a1;
+    if (orientation_1b8 == 1)
     {
-        if (field_fc > 0)
+        if (range_fc > 0)
         {
-            field_138 = (field_124 / 2 + field_140 - field_13c) * a1 /
-                        field_fc + field_13c;
+            thumbX_138 = (thumbSize_124 / 2 + thumbMaxX_140 - thumbMinX_13c) * a1 /
+                        range_fc + thumbMinX_13c;
         }
-        if (field_138 < field_13c)
-            field_138 = field_13c;
-        else if (field_138 > field_140)
-            field_138 = field_140;
+        if (thumbX_138 < thumbMinX_13c)
+            thumbX_138 = thumbMinX_13c;
+        else if (thumbX_138 > thumbMaxX_140)
+            thumbX_138 = thumbMaxX_140;
     }
     else
     {
-        if (field_fc > 0)
+        if (range_fc > 0)
         {
-            if (a1 == field_fc - 1)
-                field_128 = field_130;
+            if (a1 == range_fc - 1)
+                thumbY_128 = thumbMaxY_130;
             else
-                field_128 = (field_124 / 2 + field_130 - field_12c) * a1 /
-                            field_fc + field_12c;
+                thumbY_128 = (thumbSize_124 / 2 + thumbMaxY_130 - thumbMinY_12c) * a1 /
+                            range_fc + thumbMinY_12c;
         }
-        if (field_128 < field_12c)
-            field_128 = field_12c;
-        else if (field_128 > field_130)
-            field_128 = field_130;
+        if (thumbY_128 < thumbMinY_12c)
+            thumbY_128 = thumbMinY_12c;
+        else if (thumbY_128 > thumbMaxY_130)
+            thumbY_128 = thumbMaxY_130;
     }
-    M_4B8A80();
-    slot_008(1);
+    UpdateGeometry_4B8A80();
+    SetRedraw_20(1);
 }
 
 // S4B8C30: ui/C_cluster_4B8B20.hpp
 MATCH_FUNC(0x4B8C30)
-void S4B8C30::Set_4B8C30(int a, int b, int c, int d, int e)
+void S4B8C30::SetFrames_4B8C30(int a, int b, int c, int d, int e)
 {
     *(int*)((char*)this + 0x10c) = a;
     *(int*)((char*)this + 0x110) = b;
@@ -61,7 +61,7 @@ void S4B8C30::Set_4B8C30(int a, int b, int c, int d, int e)
 }
 
 MATCH_FUNC(0x4B8C70)
-void C_cluster_4B8B20::Set_4B8C70(int a, unsigned char b, unsigned char c,
+void C_cluster_4B8B20::SetBevel_4B8C70(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {

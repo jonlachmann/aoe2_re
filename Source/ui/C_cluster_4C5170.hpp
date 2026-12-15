@@ -19,5 +19,5 @@ public:
     S5EC090* grid;             // +0x1C40
 
     unsigned char Uniform_4C5170(int x, int y, int r, int d);
-    unsigned char Get_4C5280(int x, int y);
+    unsigned char GetClamped_4C5280(int x, int y);
 };

@@ -12,7 +12,7 @@
 #include "sim/S58A780.hpp"   // S58A780 / S58SetBulk
 
 MATCH_FUNC(0x58A780)
-S58A780* S58A780::M_58A780(int a1)
+S58A780* S58A780::Init_58A780(int a1)
 {
     int base = *(int*)((char*)g_6645c4 + 0x24);
     strcpy(name_113, (char*)(base + 0x1776));
@@ -83,7 +83,7 @@ int S58A780::Play_58A8B0(int n)
             sub_5FCE14(buf, "%s%s", name_113, fd.name);
             C_cluster_520CE0* s = *(C_cluster_520CE0**)((char*)g_6645c4 + 0x90);
             if (s)
-                return s->M_5215F0(s->M_521090((int)buf, 1, 1, 2));
+                return s->Play_5215F0(s->LoadEx_521090((int)buf, 1, 1, 2));
         }
     }
     return 0;
@@ -207,7 +207,7 @@ public:
 // body-address order (100,101,102,105,104,103,4,106,107,108,vtable,109,110,
 // 116,117,118,119,111,114,115,120..128) then the default relay.
 MATCH_FUNC(0x58AAA0)
-void C_vt62AAE0::M_58AAA0(void* c)
+void C_vt62AAE0::Dispatch_58AAA0(void* c)
 {
     unsigned char kind = *(unsigned char*)c;
     T58AAA0Vt* t = (T58AAA0Vt*)this;
@@ -304,7 +304,7 @@ public:
     char state_48;                // +0x48
     char pad_49[0x220 - 0x49];
     int f220;                     // +0x220
-    void M_530AD0(short a, int b);
+    void AddCarried_530AD0(short a, int b);
     T58AD40Action* Get_52BDA0();
 };
 class T58AD40Player { public: void M_5A3830(short a, int b); };
@@ -312,7 +312,7 @@ MATCH_FUNC(0x58AD40)
 void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
-    M_43E480(c->id, -1, -1.0f, -1.0f);
+    Target_43E480(c->id, -1, -1.0f, -1.0f);
     ((T58AD40Player*)(T62AAE0Player*)world_4->players_4c[c->player])->M_5A3830(c->a, 0);
     T58AD40Unit* o = (T58AD40Unit*)world_4->Get_5EA420(c->id);
     if (o) {
@@ -323,7 +323,7 @@ void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
             short a1, a2, a3;
             o->Order_36C(&a1, &a2, &a3, 0, 0);
             if (a1 != 0x67 && a1 != 0x66 && a1 != 0x7b && a1 != 0x7c && a1 != 0x7d) {
-                o->M_530AD0(c->a, 1);
+                o->AddCarried_530AD0(c->a, 1);
                 if (o->Get_52BDA0()) {
                     o->Get_52BDA0()->M_412BF0(0x26c);
                     o->Get_52BDA0()->M_416DA0(c->b, -1, -1.0f, -1.0f, -1.0f);
@@ -379,7 +379,7 @@ MATCH_FUNC(0x58AEC0)
 void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
-    M_43E480(c->id, -1, -1.0f, -1.0f);
+    Target_43E480(c->id, -1, -1.0f, -1.0f);
     ((T58AD40Player*)(T62AAE0Player*)world_4->players_4c[c->player])->M_5A3830(c->a, 1);
     T58AEC0Unit* o = (T58AEC0Unit*)world_4->Get_5EA420(c->id);
     if (o) {
@@ -517,7 +517,7 @@ found:
     T58B050Obj* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
     if (b) {
         b->b21c = c->b14;
-        M_43E710(c->ids, count, b->id_4, -1.0f, -1.0f);
+        Target_43E710(c->ids, count, b->id_4, -1.0f, -1.0f);
     }
     for (int k = 0; k < count; k++) {
         int id = c->ids[k];
@@ -573,15 +573,15 @@ public:
     float f1bf4;                  // +0x1BF4
     float f1bf8;                  // +0x1BF8
     void M_59E910(void** buf, short* cnt, short type);
-    void M_5A4840(short a, char b, char c, char d, char e, char f, char g, short h, void* p);
+    void DiploMessage_5A4840(short a, char b, char c, char d, char e, char f, char g, short h, void* p);
     void M_5A4A60(short a, char b, char c, short d, void* p);
     void M_5A4B70(char a);
     void M_5A4C50(char a);
     void M_5A5840(int a, T62AAE0XObj* o);
     void M_5A3780(int a, int b);
-    void M_5A38C0(int id);
-    void M_5A3C10(int id);
-    void M_5A3E70(T62AAE0XObj* o);
+    void TownBell_5A38C0(int id);
+    void AllClear_5A3C10(int id);
+    void Unload_5A3E70(T62AAE0XObj* o);
 };
 class T62AAE0XObj {
 public:
@@ -653,9 +653,9 @@ public:
     char M_52B9C0(int a, float* x, float* y, T62AAE0XType* tt, T62AAE0XObj* t, float ox, float oy, float w, float h);
     void M_52B820(float x, float y, float z);
     int M_530460(T62AAE0XObj* u, float x, float y);
-    void M_530E00(int a);
-    void M_530AD0(short a, short b);
-    void M_530CA0(short a, short b);
+    void DropCarriedAt_530E00(int a);
+    void AddCarried_530AD0(short a, short b);
+    void DropCarried_530CA0(short a, short b);
     void M_536CE0(T62AAE0XObj* t);
     void M_536E80(T62AAE0XObj* t, char a);
     void M_537CD0(int a);
@@ -785,7 +785,7 @@ void C_vt62AAE0::Do105_58B360(T58B360Cmd* c)
 {
     int count = c->count;
     int* ids = c->ids;
-    M_43E710(ids, count, -1, (float)c->x0, (float)c->y0);
+    Target_43E710(ids, count, -1, (float)c->x0, (float)c->y0);
     T58B5F0Player* p = (T58B5F0Player*)(T62AAE0Player*)world_4->players_4c[c->player];
     if (!p)
         return;
@@ -951,7 +951,7 @@ public:
     void M_5CD1C0(short a, short b);
     void M_5CF810();
     void M_5E5160(int v);
-    void M_5EA9D0();
+    void UpdateAllies_5EA9D0();
     char pad_00[0x4c];
     C_vt622368** players_4c;      // +0x4C
     char pad_50[0x94 - 0x50];
@@ -968,7 +968,7 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
     case 5: {
         T58BA90World* w = (T58BA90World*)(T62AAE0World*)world_4;
         if (w->f198 == 0) {
-            w->players_4c[c->a]->M_4AD420((char)c->b);
+            w->players_4c[c->a]->ResetStance_4AD420((char)c->b);
             ((T58BA90World*)(T62AAE0World*)world_4)->M_5CF810();
         }
         break;
@@ -992,9 +992,9 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
             }
             C_vt622368* p = w->players_4c[c->a];
             if (p->stance_16c6[c->b] != st) {
-                p->M_5A47A0(c->b, st);
+                p->SetStance_5A47A0(c->b, st);
                 g_6645c4X->Notify_40(8, c->a, c->b, c->c, 0);
-                ((T58BA90World*)(T62AAE0World*)world_4)->M_5EA9D0();
+                ((T58BA90World*)(T62AAE0World*)world_4)->UpdateAllies_5EA9D0();
             }
             ((T58BA90World*)(T62AAE0World*)world_4)->M_5CF810();
         }
@@ -1010,14 +1010,14 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
     case 8: {
         g_6645b4 = 1;
         new T58BA90Screen("Temp Screen", g_662be0, 0, -1, 0);
-        g_66EA48.M_49F770("Temp Screen", 0);
-        g_6645c4->M_5B1560(1);
+        g_66EA48.SetCurrentPanel_49F770("Temp Screen", 0);
+        g_6645c4->UnregisterPanels_5B1560(1);
         char buf[260];
-        sub_5FCE14(buf, "syncerr%d.gam", g_664520->M_42D470());
+        sub_5FCE14(buf, "syncerr%d.gam", g_664520->GetMe_42D470());
         g_6645c4->M_5B5860(buf, 0);
         T58BA90World* w = (T58BA90World*)(T62AAE0World*)world_4;
         w->players_4c[w->player_94]->M_4ACBA0();
-        g_6645c4->M_5B8800();
+        g_6645c4->QuitGame_5B8800();
         break;
     }
     case 2:
@@ -1294,7 +1294,7 @@ go:
         g_6670ac.count = 0;
         g_665660.Build_43ECC0((int*)(c + 0x18), n, target, target->x_38, target->y_3c, 0);
         int i;
-        for (i = 0; i < g_665660.field_A8; i++) {
+        for (i = 0; i < g_665660.groupCount_A8; i++) {
             int* gids = g_665660.Ids_43EC20(i);
             int gcnt = g_665660.Count_43EC00(i);
             if (gids == 0 || gcnt <= 0)
@@ -1331,7 +1331,7 @@ go:
                 g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
         }
         g_669554++;
-        for (int j = 0; j < g_665660.field_04; j++) {
+        for (int j = 0; j < g_665660.unitCount_04; j++) {
             T62AAE0XObj* u = world_4x->Get_5EA420(g_665660.Unit_43EBB0(j));
             if (u == 0)
                 continue;
@@ -1403,7 +1403,7 @@ go:
             break;
         }
         case 4:
-            o->M_530E00(PB(9));
+            o->DropCarriedAt_530E00(PB(9));
             break;
         case 6: {
             if (o->M_52C040())
@@ -1446,7 +1446,7 @@ void C_vt62AAE0::Do118_58CB30(unsigned char* c)
     if (w->f198 == 0) {
         void* e = c + 0xe;
         if (PC(4) == 0)
-            w->players_4c[PB(1)]->M_5A4840(PB(2), PC(3), PC(5), PC(6), PC(7), PC(8), PC(9), PS(0xa), e);
+            w->players_4c[PB(1)]->DiploMessage_5A4840(PB(2), PC(3), PC(5), PC(6), PC(7), PC(8), PC(9), PS(0xa), e);
         else
             w->players_4c[PB(1)]->M_5A4A60(PB(2), PC(3), PC(4), PS(0xa), e);
     }
@@ -1462,9 +1462,9 @@ void C_vt62AAE0::Do119_58CBB0(unsigned char* c)
     T62AAE0XTech* t = o->owner_c->techs_74[PS(8)];
     if (o->state_48 == 2 && t && t->on_5a && t->w180 == o->type_8->id_10) {
         if (PS(0xa) > 0)
-            o->M_530AD0(PS(8), PS(0xa));
+            o->AddCarried_530AD0(PS(8), PS(0xa));
         else
-            o->M_530CA0(PS(8), -PS(0xa));
+            o->DropCarried_530CA0(PS(8), -PS(0xa));
     }
 }
 
@@ -1694,7 +1694,7 @@ void C_vt62AAE0::Do122_58D3C0(unsigned char* c)
 {
     T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
-        M_43E480(PI(4), -1, -1.0f, -1.0f);
+        Target_43E480(PI(4), -1, -1.0f, -1.0f);
         p->M_5A4B70(PC(2));
     }
 }
@@ -1705,7 +1705,7 @@ void C_vt62AAE0::Do123_58D400(unsigned char* c)
 {
     T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
-        M_43E480(PI(4), -1, -1.0f, -1.0f);
+        Target_43E480(PI(4), -1, -1.0f, -1.0f);
         p->M_5A4C50(PC(2));
     }
 }
@@ -1811,9 +1811,9 @@ void C_vt62AAE0::Do127_58D850(unsigned char* c)
     if (!o)
         return;
     if (PC(8))
-        o->owner_c->M_5A38C0(o->id_4);
+        o->owner_c->TownBell_5A38C0(o->id_4);
     else
-        o->owner_c->M_5A3C10(o->id_4);
+        o->owner_c->AllClear_5A3C10(o->id_4);
     if ((o->b36 & 1) && g_6645c4X->map_149c)
         g_6645c4X->map_149c->M_4DF6B0();
 }
@@ -1824,7 +1824,7 @@ void C_vt62AAE0::Do128_58D8B0(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (o)
-        o->owner_c->M_5A3E70(o);
+        o->owner_c->Unload_5A3E70(o);
 }
 
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
@@ -1832,7 +1832,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 // 0x58D8D0 — command 0x64 (player, object id, a, b); on submit charge the
 // player's costs and flag the object (+0x220).
 MATCH_FUNC(0x58D8D0)
-void C_vt62AAE0::M_58D8D0(int player, int id, int a, int b)
+void C_vt62AAE0::Send100_58D8D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1918,7 +1918,7 @@ struct T62AAE0XC74 {              // 0x74, 0x0C + 4*n bytes
 
 // 0x58D950 — command 0x65 for object o (its owner pays a, flag +0x220).
 MATCH_FUNC(0x58D950)
-void C_vt62AAE0::M_58D950(T62AAE0XObj* o, int a)
+void C_vt62AAE0::Send101_58D950(T62AAE0XObj* o, int a)
 {
     if (!o)
         return;
@@ -1938,7 +1938,7 @@ void C_vt62AAE0::M_58D950(T62AAE0XObj* o, int a)
 
 // 0x58D9D0 — command 0x65 (player, object id, a, b).
 MATCH_FUNC(0x58D9D0)
-void C_vt62AAE0::M_58D9D0(int player, int id, int a, int b)
+void C_vt62AAE0::Send101_58D9D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1960,7 +1960,7 @@ void C_vt62AAE0::M_58D9D0(int player, int id, int a, int b)
 
 // 0x58DA50 — command 0x66 for n objects.
 MATCH_FUNC(0x58DA50)
-void C_vt62AAE0::M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
+void C_vt62AAE0::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
 {
     if (!objs || n < 1)
         return;
@@ -1989,7 +1989,7 @@ void C_vt62AAE0::M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char
 
 // 0x58DB40 — command 0x66 carrying count object ids.
 MATCH_FUNC(0x58DB40)
-void C_vt62AAE0::M_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
+void C_vt62AAE0::Send102_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
 {
     if (!ids || count < 1)
         return;
@@ -2028,7 +2028,7 @@ struct T62AAE0XC69 {              // 0x69, 0x10 + 4*n bytes
 
 // 0x58DBF0 — command 0x69 for n objects; b..e clamped to 0..255.
 MATCH_FUNC(0x58DBF0)
-void C_vt62AAE0::M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
+void C_vt62AAE0::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
 {
     if (!objs || n < 1)
         return;
@@ -2073,7 +2073,7 @@ void C_vt62AAE0::M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, in
 
 // 0x58DD40 — command 0x69 from raw ids for player; b..e clamped to 0..255.
 MATCH_FUNC(0x58DD40)
-void C_vt62AAE0::M_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
+void C_vt62AAE0::Send105_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
 {
     if (!ids || n < 1)
         return;
@@ -2114,7 +2114,7 @@ void C_vt62AAE0::M_58DD40(int player, int* ids, int n, short a, int b, int c, in
 
 // 0x58DE30 — command 0x67 sub-kind 5 (skipped while world +0x198 is set).
 MATCH_FUNC(0x58DE30)
-void C_vt62AAE0::M_58DE30(short a, unsigned char b)
+void C_vt62AAE0::Send103Sub5_58DE30(short a, unsigned char b)
 {
     if (world_4x->f198)
         return;
@@ -2131,7 +2131,7 @@ void C_vt62AAE0::M_58DE30(short a, unsigned char b)
 
 // 0x58DE90 — command 0x67 sub-kind 0 (skipped while world +0x198 is set).
 MATCH_FUNC(0x58DE90)
-void C_vt62AAE0::M_58DE90(short a, short b, short c)
+void C_vt62AAE0::SendStance_58DE90(short a, short b, short c)
 {
     if (world_4x->f198)
         return;
@@ -2149,7 +2149,7 @@ void C_vt62AAE0::M_58DE90(short a, short b, short c)
 
 // 0x58DF00 — command 0x67 sub-kind 9.
 MATCH_FUNC(0x58DF00)
-void C_vt62AAE0::M_58DF00(short a, unsigned char b)
+void C_vt62AAE0::Send103Sub9_58DF00(short a, unsigned char b)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2165,7 +2165,7 @@ void C_vt62AAE0::M_58DF00(short a, unsigned char b)
 
 // 0x58DF50 — command 0x67 sub-kind 1.
 MATCH_FUNC(0x58DF50)
-void C_vt62AAE0::M_58DF50(int a)
+void C_vt62AAE0::SendSpeed_58DF50(int a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2178,7 +2178,7 @@ void C_vt62AAE0::M_58DF50(int a)
 
 // 0x58DF90 — command 0x67 sub-kind 4 for a.
 MATCH_FUNC(0x58DF90)
-void C_vt62AAE0::M_58DF90(short a)
+void C_vt62AAE0::Send103Sub4_58DF90(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2192,7 +2192,7 @@ void C_vt62AAE0::M_58DF90(short a)
 // 0x58DFD0 — command 0x67 sub-kind 0x0A for player a; once sent, the
 // player's 0x5A3760(3, 0x62AADC).
 MATCH_FUNC(0x58DFD0)
-void C_vt62AAE0::M_58DFD0(short a)
+void C_vt62AAE0::Send103Sub10_58DFD0(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2210,7 +2210,7 @@ void C_vt62AAE0::M_58DFD0(short a)
 
 // 0x58E030 — command 0x67 sub-kind 0x0B.
 MATCH_FUNC(0x58E030)
-void C_vt62AAE0::M_58E030(short a, unsigned char b, short c)
+void C_vt62AAE0::SendAISettings_58E030(short a, unsigned char b, short c)
 {
     T62AAE0Cmd67* p = (T62AAE0Cmd67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2225,7 +2225,7 @@ void C_vt62AAE0::M_58E030(short a, unsigned char b, short c)
 
 // 0x58E080 — command 0x6A for object o.
 MATCH_FUNC(0x58E080)
-void C_vt62AAE0::M_58E080(T62AAE0XObj* o)
+void C_vt62AAE0::Send106_58E080(T62AAE0XObj* o)
 {
     T62AAE0XC6A* p = (T62AAE0XC6A*)sub_5F8FF0(1, 0xc);
     if (!p)
@@ -2238,7 +2238,7 @@ void C_vt62AAE0::M_58E080(T62AAE0XObj* o)
 
 // 0x58E0E0 — command 0x6B for n objects.
 MATCH_FUNC(0x58E0E0)
-void C_vt62AAE0::M_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
+void C_vt62AAE0::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 {
     if (!objs || n < 1)
         return;
@@ -2262,7 +2262,7 @@ void C_vt62AAE0::M_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 
 // 0x58E1A0 — command 0x67 sub-kind 6.
 MATCH_FUNC(0x58E1A0)
-void C_vt62AAE0::M_58E1A0(short a, short b)
+void C_vt62AAE0::Send103Sub6_58E1A0(short a, short b)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2284,7 +2284,7 @@ struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
 };
 // 0x58E1E0 — command 0x6C for player a (no allocation check).
 MATCH_FUNC(0x58E1E0)
-void C_vt62AAE0::M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
+void C_vt62AAE0::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
 {
     T62AAE0XC6C* p = (T62AAE0XC6C*)sub_5F8FF0(1, 0xc);
     p->a = a;
@@ -2298,7 +2298,7 @@ void C_vt62AAE0::M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
 
 // 0x58E230 — command 0x6D for n objects.
 MATCH_FUNC(0x58E230)
-void C_vt62AAE0::M_58E230(T62AAE0XObj** objs, short n, int a)
+void C_vt62AAE0::Send109_58E230(T62AAE0XObj** objs, short n, int a)
 {
     if (!objs || n < 1)
         return;
@@ -2321,7 +2321,7 @@ void C_vt62AAE0::M_58E230(T62AAE0XObj** objs, short n, int a)
 
 // 0x58E2E0 — command 0x6D with one id.
 MATCH_FUNC(0x58E2E0)
-void C_vt62AAE0::M_58E2E0(int a, int player, int b)
+void C_vt62AAE0::Send109_58E2E0(int a, int player, int b)
 {
     T62AAE0XC6D* p = (T62AAE0XC6D*)sub_5F8FF0(1, 0xc);
     int* dst = p->ids;
@@ -2336,7 +2336,7 @@ void C_vt62AAE0::M_58E2E0(int a, int player, int b)
 
 // 0x58E330 — command 0x6E: n objects and target o.
 MATCH_FUNC(0x58E330)
-void C_vt62AAE0::M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
+void C_vt62AAE0::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 {
     int size = n * 4 + 8;
     if (!objs || n < 1)
@@ -2359,7 +2359,7 @@ void C_vt62AAE0::M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 
 // 0x58E3E0 — command 0x74: n objects, target o and a flag byte.
 MATCH_FUNC(0x58E3E0)
-void C_vt62AAE0::M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
+void C_vt62AAE0::Send116_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
 {
     int size = n * 4 + 0xc;
     if (!objs || n < 1)
@@ -2395,7 +2395,7 @@ struct T62AAE0XC75 {              // 0x75, 0x18 + 4*n bytes
 // 0x58E4A0 — command 0x75: n objects, two flag bytes, target o (or -1) and
 // three ints.
 MATCH_FUNC(0x58E4A0)
-void C_vt62AAE0::M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
+void C_vt62AAE0::SendUnitOrder_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
 {
     int size = n * 4 + 0x18;
     if (!objs || n < 1)
@@ -2452,7 +2452,7 @@ struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
 };
 // 0x58E5E0 — command 0x6F: n objects, two ints, a byte and an int.
 MATCH_FUNC(0x58E5E0)
-void C_vt62AAE0::M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
+void C_vt62AAE0::Send111_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
 {
     if (!objs || n < 1)
         return;
@@ -2482,7 +2482,7 @@ struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
 };
 // 0x58E6A0 — command 0x72 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E6A0)
-void C_vt62AAE0::M_58E6A0(int id)
+void C_vt62AAE0::Send114_58E6A0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2500,7 +2500,7 @@ void C_vt62AAE0::M_58E6A0(int id)
 // p->on + 1, Get(p->id), an id copy.
 #pragma intrinsic(memset)
 WIP_FUNC(0x58E700)
-void C_vt62AAE0::M_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
+void C_vt62AAE0::Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
 {
     T62AAE0XCmd73* p = (T62AAE0XCmd73*)sub_5F8FF0(1, 0x20);
     if (!p)
@@ -2533,7 +2533,7 @@ struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
 };
 // 0x58E7D0 — command 0x78: n objects and target id (with its type id).
 MATCH_FUNC(0x58E7D0)
-void C_vt62AAE0::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
+void C_vt62AAE0::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
 {
     int size = n * 4 + 0x14;
     if (!objs || n < 1)
@@ -2563,7 +2563,7 @@ void C_vt62AAE0::M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
 
 // 0x58E8B0 — command 0x79 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E8B0)
-void C_vt62AAE0::M_58E8B0(int id)
+void C_vt62AAE0::Send121_58E8B0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2583,7 +2583,7 @@ struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
 };
 // 0x58E910 — command 0x7A for player a.
 MATCH_FUNC(0x58E910)
-void C_vt62AAE0::M_58E910(unsigned char a, unsigned char b, int c)
+void C_vt62AAE0::Send122_58E910(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2597,7 +2597,7 @@ void C_vt62AAE0::M_58E910(unsigned char a, unsigned char b, int c)
 
 // 0x58E950 — command 0x7B for player a.
 MATCH_FUNC(0x58E950)
-void C_vt62AAE0::M_58E950(unsigned char a, unsigned char b, int c)
+void C_vt62AAE0::Send123_58E950(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2631,7 +2631,7 @@ struct T62AAE0XC7F {              // 0x7F, 0x0C bytes
 };
 // 0x58E9D0 — command 0x7F for object o with a byte.
 MATCH_FUNC(0x58E9D0)
-void C_vt62AAE0::M_58E9D0(T62AAE0XObj* o, char c)
+void C_vt62AAE0::Send127_58E9D0(T62AAE0XObj* o, char c)
 {
     if (!o)
         return;
@@ -2646,7 +2646,7 @@ void C_vt62AAE0::M_58E9D0(T62AAE0XObj* o, char c)
 
 // 0x58EA20 — command 0x80 for object o.
 MATCH_FUNC(0x58EA20)
-void C_vt62AAE0::M_58EA20(T62AAE0XObj* o)
+void C_vt62AAE0::Send128_58EA20(T62AAE0XObj* o)
 {
     if (!o)
         return;

@@ -7,26 +7,26 @@
 class S4BEF50 {
 public:
     char pad_00[0x100];           // 0x00..0x100
-    int field_100;                // +0x100 sentinel
-    int field_104;                // +0x104
-    int field_108;                // +0x108 last frame time (ms)
+    int min_100;                // +0x100 sentinel
+    int max_104;                // +0x104
+    int last_frame_108;                // +0x108 last frame time (ms)
     int table_10c[0x65];          // +0x10C..+0x2A0
-    int field_2a0;                // +0x2A0
-    int field_2a4;                // +0x2A4
+    int ring_pos_2a0;                // +0x2A0
+    int baseline_2a4;                // +0x2A4
     int field_2a8;                // +0x2A8
     int field_2ac;                // +0x2AC
-    int field_2b0;                // +0x2B0
+    int log_file_2b0;                // +0x2B0
     int field_2b4;                // +0x2B4
-    int field_2b8;                // +0x2B8
+    int average_2b8;                // +0x2B8
     // sizeof == 0x2BC
 
     S4BEF50();                    // 0x4BEF50 as a ctor (gives `new` its EH frame)
-    S4BEF50* M_4BEF50();          // 0x4BEF50 body, named
+    S4BEF50* Init_4BEF50();          // 0x4BEF50 body, named
     void Dtor_4BEFB0();           // 0x4BEFB0
-    int M_4BF020();
-    int M_4BF040();               // 0x4BF040 frame tick
-    void M_4BF110();
-    int M_4BF130(int a1);
+    int Elapsed_4BF020();
+    int Tick_4BF040();               // 0x4BF040 frame tick
+    void Restamp_4BF110();
+    int Stats_4BF130(int a1);
     int M_4BFD0(int a1);
     int Avg_4BEFD0(int n);        // 0x4BEFD0
 };

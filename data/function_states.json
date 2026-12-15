@@ -5023,7 +5023,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/obj_misc.cpp",
+   "Source/app/C_vt61D324.cpp",
    "Source/verified/countdown_field.cpp",
    "data/autopilot/auto_40a3e0.c"
   ],
@@ -11764,7 +11764,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp",
+   "Source/app/C_vt61DDB0.cpp",
    "data/autopilot/auto_41ac00.c"
   ],
   "ncalls_out": 0,
@@ -11974,7 +11974,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61DDB0.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -11987,7 +11987,7 @@
   "module": "app",
   "state": "matched",
   "files": [
-   "Source/app/free_app.cpp"
+   "Source/app/C_vt61DDB0.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -29079,10 +29079,10 @@
   "names": [],
   "size": 13,
   "is_thunk": false,
-  "module": "unclassified",
+  "module": "gfx",
   "state": "matched",
   "files": [
-   "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "Source/gfx/C_vt61F900.cpp",
    "data/autopilot/auto_44cfc0.c"
   ],
   "ncalls_out": 0,
@@ -31866,10 +31866,10 @@
   "names": [],
   "size": 51,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp",
+   "Source/ui/C_TribePopUpHelp.cpp",
    "data/autopilot/auto_45ab10.c"
   ],
   "ncalls_out": 0,
@@ -31952,10 +31952,10 @@
   "names": [],
   "size": 97,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/ui/C_TribePopUpHelp.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -31965,10 +31965,10 @@
   "names": [],
   "size": 36,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/ui/C_TribePopUpHelp.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -32325,10 +32325,10 @@
   "names": [],
   "size": 23,
   "is_thunk": false,
-  "module": "gfx",
+  "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/gfx/free_gfx.cpp"
+   "Source/ui/C_TribePopUpHelp.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -39778,8 +39778,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_473C10.cpp",
-   "Source/ui/T475980.hpp"
+   "Source/ui/C_cluster_473C10.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -146243,7 +146242,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_vt622368.cpp",
+   "Source/sim/C_vt62B5A0.cpp",
    "data/autopilot/auto_5a4800.c"
   ],
   "ncalls_out": 0,
@@ -146257,7 +146256,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_vt622368.cpp",
+   "Source/sim/C_vt62B5A0.cpp",
    "data/autopilot/auto_5a4820.c"
   ],
   "ncalls_out": 0,
@@ -146339,7 +146338,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_vt622368.cpp",
+   "Source/sim/C_vt62B5A0.cpp",
    "data/autopilot/auto_5a4a60.c"
   ],
   "ncalls_out": 0,
@@ -146757,7 +146756,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_vt622368.cpp",
+   "Source/sim/C_vt62B5A0.cpp",
    "data/autopilot/auto_5a5490.c"
   ],
   "ncalls_out": 0,
@@ -147208,7 +147207,7 @@
   "module": "unclassified",
   "state": "matched",
   "files": [
-   "Source/ui/C_vt622368.cpp",
+   "Source/sim/C_vt62B5A0.cpp",
    "data/autopilot/auto_5a5ad0.c"
   ],
   "ncalls_out": 0,

@@ -9,6 +9,7 @@ class T621518Master;   // ui/C_vt621518.cpp
 class T621518Queue;   // ui/C_vt621518.cpp
 struct T621518Owner;   // ui/C_vt621518.cpp
 
+// engine: RGE_Missile_Object (built by the type-60 master make slot 0x476F70)
 class C_vt621518 {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -51,14 +52,14 @@ public:
     float X() { return x_38; }
     float Y() { return y_3c; }
     float Z() { return z_40; }
-    void M_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4);
-    void M_487D10(C_vt621518* a1, float x, float y, float z, int a5, int a6, int a7);
-    int M_487DE0();
-    T621518List* M_487E90(float x, float y, float z);
+    void TargetObj_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4);
+    void TargetPoint_487D10(C_vt621518* a1, float x, float y, float z, int a5, int a6, int a7);
+    int Move_487DE0();
+    T621518List* LineHits_487E90(float x, float y, float z);
     float M_488000(int a);
     float Base_48D400(int a);
-    int M_488030(C_vt621518* src);
-    void M_488120();
+    int MakePrivateMaster_488030(C_vt621518* src);
+    void RestoreMaster_488120();
     C_vt621518* D_487950(int flags);   // 0x487950 scalar deleting dtor (slot 0)
     void M_487A30();
     int Init_434970(int a1, int a2, int a3, int a4, int a5);   // base init (C_vt61E328)

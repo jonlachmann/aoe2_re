@@ -11,11 +11,11 @@
 // is what gives its inline `ret 4` on the null path (a `return 0` adds a
 // xor and shares one ret).
 MATCH_FUNC(0x593D30)
-int C_cluster_593D30::M_593D30(S593D30Arg* a1)
+int C_cluster_593D30::ApplyCiv_593D30(S593D30Arg* a1)
 {
     if (!a1)
         return (int)a1;
-    return M_593D50(a1->b_155);
+    return ApplyCivTree_593D50(a1->b_155);
 }
 
 struct T593D50Entry {             // 0x0C-byte effect record
@@ -58,7 +58,7 @@ extern T593D50Game* g_6645c4_593D50;
 // check), effect pointer in ebp (original spills it to +0x20), and the inner
 // command-2 arms (original evaluates w4 == 1 then makes one call).
 WIP_FUNC(0x593D50)
-int C_cluster_593D30::M_593D50(int civ)
+int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
     C_cluster_5942E0* t = (C_cluster_5942E0*)this;
     T593D50World* w = g_6645c4_593D50->world_41c;

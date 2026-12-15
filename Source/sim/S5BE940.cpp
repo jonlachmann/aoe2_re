@@ -17,7 +17,7 @@ MATCH_FUNC(0x5BDDB0)
 S5BE940* S5BE940::Init_5BDDB0(int** table, int a2)
 {
     array_0 = (S5BEItem**)table;
-    field_4 = 0;
+    type_4 = 0;
     field_6c = 0;
     field_70 = 0;
     field_8 = a2;
@@ -35,12 +35,12 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
 {
     array_0 = (S5BEItem**)table;
     field_8 = a3;
-    field_4 = 0;
+    type_4 = 0;
     field_6c = 0;
     field_70 = 0;
     for (int i = 0; i < 0x17; i++)
         ((int*)this)[3 + i] = -1;
-    sub_4BE980(fd, &field_4, 4);
+    sub_4BE980(fd, &type_4, 4);
     if (g_65dcf8 <= 1.0) {
         sub_4BE980(fd, (int*)this + 3, 0x40);
     } else {
@@ -63,13 +63,13 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
         sub_4BE980(fd, (void*)field_70, len);
     }
     if (g_65dcf8 <= 1.1f) {
-        if (field_1c > -1) {
-            AddUnit_5BEA60(field_1c);
-            field_1c = 1;
+        if (numSelected_1c > -1) {
+            AddUnit_5BEA60(numSelected_1c);
+            numSelected_1c = 1;
         }
-    } else if (field_1c > 0) {
-        field_68 = (int)sub_5F8F60(field_1c * 4);
-        sub_4BE980(fd, (void*)field_68, field_1c * 4);
+    } else if (numSelected_1c > 0) {
+        field_68 = (int)sub_5F8F60(numSelected_1c * 4);
+        sub_4BE980(fd, (void*)field_68, numSelected_1c * 4);
     }
     return this;
 }
@@ -95,7 +95,7 @@ void S5BE940::Save_5BDFB0(int fd)
 {
     int n;
     int cnt;
-    sub_4BEBD0(fd, &field_4, 4);
+    sub_4BEBD0(fd, &type_4, 4);
     cnt = 0x17;
     sub_4BEBD0(fd, &cnt, 4);
     sub_4BEBD0(fd, (int*)this + 3, 0x5c);
@@ -114,7 +114,7 @@ void S5BE940::Save_5BDFB0(int fd)
     if (n > 0)
         sub_4BEBD0(fd, (void*)field_70, n);
     if (field_68)
-        sub_4BEBD0(fd, (void*)field_68, field_1c * 4);
+        sub_4BEBD0(fd, (void*)field_68, numSelected_1c * 4);
 }
 #endif
 
@@ -171,51 +171,51 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
     if (!Valid_5BEC70(world, (C_vt61CE24**)units, &count, (C_vt61CE24**)&obj,
                       (T5E5CF0Player**)&p1, (T5E5CF0Player**)&p2))
         return 1;
-    switch (field_4) {
+    switch (type_4) {
     case 1:
-        ((TB5PlayerVt*)p1)->Diplo_28(p2->id_9c, field_18);
+        ((TB5PlayerVt*)p1)->Diplo_28(p2->id_9c, diplomacy_18);
         return 1;
     case 2:
-        p1->tech_102c->M_5904DD((short)field_30);
+        p1->tech_102c->Research_5904DD((short)tech_30);
         return 1;
     case 3: {
-        if (p1 != (C_vt62B5A0*)g_6645c4->M_41F840())
+        if (p1 != (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())
             return 1;
-        if (field_34 >= 0)
-            g_664524->M_422A80(0, g_6645c4->slot08_41C900(field_34), -1, 0);
+        if (stringId_34 >= 0)
+            g_664524->AddLine_422A80(0, g_6645c4->GetStringStatic_020(stringId_34), -1, 0);
         else
-            g_664524->M_422A80(0, (char*)field_6c, -1, 0);
-        C_cluster_520CE0* snd = g_6645c4->field_90;
+            g_664524->AddLine_422A80(0, (char*)field_6c, -1, 0);
+        C_cluster_520CE0* snd = g_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
         ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", field_70);
-        int idx = snd->M_521090((int)buf, 1, 0, 6);
+        int idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         if (idx == -1) {
             ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", field_70);
-            idx = snd->M_521090((int)buf, 1, 0, 6);
+            idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         }
         if (idx > -1)
-            snd->M_5215F0(idx);
+            snd->Play_5215F0(idx);
         return 1;
     }
     case 4: {
-        if (p1 != (C_vt62B5A0*)g_6645c4->M_41F840())
+        if (p1 != (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())
             return 1;
-        C_cluster_520CE0* snd = g_6645c4->field_90;
+        C_cluster_520CE0* snd = g_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
         ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", field_70);
-        int idx = snd->M_521090((int)buf, 1, 0, 6);
+        int idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         if (idx == -1) {
             ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", field_70);
-            idx = snd->M_521090((int)buf, 1, 0, 6);
+            idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         }
         if (idx > -1)
-            snd->M_5215F0_alias(idx);
+            snd->Play_5215F0_alias(idx);
         return 1;
     }
     case 5:
-        p1->Tribute_5A4E90(p2->id_9c, field_14, (float)field_10, 0, 0);
+        p1->Tribute_5A4E90(p2->id_9c, resource_14, (float)amount_10, 0, 0);
         return 1;
     case 6:
         for (i = 0; i < count; i++)
@@ -226,32 +226,32 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
             units[i]->Lock_2DC(1);
         return 1;
     case 8:
-        ((S5BFCC0*)world->obj_298)->Get_5C06B0(field_40)->SetState_5BFB50(1);
+        ((S5BFCC0*)world->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(1);
         return 1;
     case 9:
-        ((S5BFCC0*)world->obj_298)->Get_5C06B0(field_40)->SetState_5BFB50(0);
+        ((S5BFCC0*)world->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(0);
         return 1;
     case 10:
-        ((TB5PlayerVt*)p1)->Goal_154(field_0c);
+        ((TB5PlayerVt*)p1)->Goal_154(aiGoal_0c);
         return 1;
     case 11: {
-        T5BE0A0Master* m = (T5BE0A0Master*)p1->masters_74[field_24];
+        T5BE0A0Master* m = (T5BE0A0Master*)p1->masters_74[unitConst_24];
         if (!m)
             return 1;
-        x = (float)field_44;
-        y = (float)field_48;
+        x = (float)locX_44;
+        y = (float)locY_48;
         if (m->size_34 != 1.0f && m->size_34 != 2.0f)
             x += 0.5f;
         if (m->size_38 != 1.0f && m->size_38 != 2.0f)
             y += 0.5f;
         if (!m->Make_24(p1, x, y, 0, 0, 1, 0, 0, 1, 1, 0, 0))
-            ((TB5PlayerVt*)p1)->Make_A4(field_24, x, y, 0, 1);
+            ((TB5PlayerVt*)p1)->Make_A4(unitConst_24, x, y, 0, 1);
         return 1;
     }
     case 12:
         for (i = 0; i < count; i++)
             if (units[i]->proto_08->type_04 != 0x3c)
-                units[i]->Task_A0(obj, (float)field_44, (float)field_48, 0.0f);
+                units[i]->Task_A0(obj, (float)locX_44, (float)locY_48, 0.0f);
         return 1;
     case 13:
         ((S4ACC60*)p1)->SetOne_4ACB80();
@@ -265,7 +265,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
             units[i]->Built_70();
         return 1;
     case 16:
-        ((C_vt622368*)p1)->ScrollTo_4AED80((float)field_44, (float)field_48);
+        ((C_vt622368*)p1)->ScrollTo_4AED80((float)locX_44, (float)locY_48);
         return 1;
     case 17:
         for (i = 0; i < count; i++) {
@@ -283,16 +283,16 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
                 u->Set_52C120();
                 C_vt62B5A0* o = u->owner_0c;
                 ((TB5PlayerVt*)o)->Order_34(o->id_9c, u->id_04, 0x2d1, u->id_04, o->id_9c,
-                    (float)field_44, (float)field_48, 0, 1.0f, 1, 0, 0x64);
+                    (float)locX_44, (float)locY_48, 0, 1.0f, 1, 0, 0x64);
             }
         }
         return 1;
     case 18:
         for (i = 0; i < count; i++) {
             units[i]->Give_4C(p2);
-            if (p2 == (C_vt62B5A0*)g_6645c4->M_41F840()) {
+            if (p2 == (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840()) {
                 if (units[i]->proto_08->type_04 != 0x50 || units[i]->f_1c4 == 0) {
-                    g_6645c4->M_4222C0(0x26, 0, 0);
+                    g_6645c4->PlaySound_4222C0(0x26, 0, 0);
                     C_vt62C7CC* v = (C_vt62C7CC*)g_6645c4->slot_011();
                     if (v)
                         v->Flash_5D3AA0(units[i]->id_04, 0x5dc, 2, 4);
@@ -301,9 +301,9 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         }
         return 1;
     case 19: {
-        fx = (float)field_44;
-        fy = (float)field_48;
-        ((C_vt61E8A0*)g_6645c4->field_41c->sim_68)->Send15_43E0C0((TCmdObj**)units, (short)field_1c, 1,
+        fx = (float)locX_44;
+        fy = (float)locY_48;
+        ((C_vt61E8A0*)g_6645c4->world_41C->sim_68)->SendPatrol_43E0C0((TCmdObj**)units, (short)numSelected_1c, 1,
             (int*)&fx, (int*)&fy);
         return 1;
     }
@@ -311,11 +311,11 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
         if (!scr)
             return 1;
-        char* text = field_34 >= 0 ? g_6645c4->slot08_41C900(field_34) : (char*)field_6c;
+        char* text = stringId_34 >= 0 ? g_6645c4->GetStringStatic_020(stringId_34) : (char*)field_6c;
         int line = 0;
-        if (field_64 >= 0 && field_64 <= 2)
-            line = field_64;
-        scr->SetMessage_4DCB30(text, field_70, field_3c, line);
+        if (panel_64 >= 0 && panel_64 <= 2)
+            line = panel_64;
+        scr->SetMessage_4DCB30(text, field_70, displayTime_3c, line);
         return 1;
     }
     case 21: {
@@ -323,8 +323,8 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         if (!scr)
             return 1;
         int line = 0;
-        if (field_64 >= 0 && field_64 <= 2)
-            line = field_64;
+        if (panel_64 >= 0 && panel_64 <= 2)
+            line = panel_64;
         scr->ClearMessage_4DCBD0(line);
         return 1;
     }
@@ -349,7 +349,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
 MATCH_FUNC(0x5BE880)
 void S5BE940::Reset_5BE880()
 {
-    field_4 = 0;
+    type_4 = 0;
     for (int i = 0; i < 0x17; i++)
         ((int*)this)[3 + i] = -1;
     if (field_6c) {
@@ -366,7 +366,7 @@ void S5BE940::Reset_5BE880()
 MATCH_FUNC(0x5BE8D0)
 void S5BE940::SetIndex_5BE8D0(int index)
 {
-    field_4 = index;
+    type_4 = index;
 }
 
 // 0x5BE8E0 — set int field index when the effect type uses it (the
@@ -374,7 +374,7 @@ void S5BE940::SetIndex_5BE8D0(int index)
 MATCH_FUNC(0x5BE8E0)
 bool S5BE940::SetField_5BE8E0(int index, int v)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (((unsigned char*)item)[index] == 0 || index == 4 || index == 0xe || index == 0xf
         || index == 0x10 || index == 0x11 || index == 0x12 || index == 0x13 || index == 0xb
         || index == 0xa)
@@ -386,24 +386,24 @@ bool S5BE940::SetField_5BE8E0(int index, int v)
 MATCH_FUNC(0x5BE940)
 bool S5BE940::Set_5BE940(int a, int b)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_e == 0)
         return false;
-    field_44 = a;
-    field_48 = b;
+    locX_44 = a;
+    locY_48 = b;
     return true;
 }
 
 MATCH_FUNC(0x5BE970)
 bool S5BE940::Set4_5BE970(int a, int b, int c, int d)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_10 == 0)
         return false;
-    field_4c = a;
-    field_50 = b;
-    field_54 = c;
-    field_58 = d;
+    areaX1_4c = a;
+    areaY1_50 = b;
+    areaX2_54 = c;
+    areaY2_58 = d;
     return true;
 }
 
@@ -412,18 +412,18 @@ bool S5BE940::Set4_5BE970(int a, int b, int c, int d)
 MATCH_FUNC(0x5BE9B0)
 bool S5BE940::SetText_5BE9B0(char* s, int v)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_a == 0)
         return false;
     sub_499C40((void**)&field_6c, s);
-    field_34 = v;
+    stringId_34 = v;
     return true;
 }
 
 MATCH_FUNC(0x5BE9F0)
 bool S5BE940::SetText2_5BE9F0(char* s, int v)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_b == 0)
         return false;
     sub_499C40((void**)&field_70, s);
@@ -438,33 +438,33 @@ void S5BE940::Clear_5BEA30()
     if (field_68)
         sub_5F90B0((void*)field_68);
     field_68 = 0;
-    field_1c = -1;
+    numSelected_1c = -1;
 }
 
 // 0x5BEA60 — append a unit id (must exist in the world) to the +0x68 list.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 class T5BEA60World { public: void* GetObject_5EA420(int id); };
-static inline T5BEA60World* W_5BEA60() { return (T5BEA60World*)g_6645c4->field_41c; }
+static inline T5BEA60World* W_5BEA60() { return (T5BEA60World*)g_6645c4->world_41C; }
 MATCH_FUNC(0x5BEA60)
 char S5BE940::AddUnit_5BEA60(int id)
 {
-    if (array_0[field_4]->flag_4 == 0)
+    if (array_0[type_4]->flag_4 == 0)
         return 0;
     if (!W_5BEA60()->GetObject_5EA420(id))
         return 0;
     int n;
-    if (field_1c < 1)
+    if (numSelected_1c < 1)
         n = 1;
     else
-        n = field_1c + 1;
+        n = numSelected_1c + 1;
     int* a = (int*)sub_5F8F60(n * 4);
     if (field_68) {
-        memcpy(a, (void*)field_68, field_1c * 4);
+        memcpy(a, (void*)field_68, numSelected_1c * 4);
         sub_5F90B0((void*)field_68);
     }
     a[n - 1] = id;
-    field_1c = n;
+    numSelected_1c = n;
     field_68 = (int)a;
     return 1;
 }
@@ -473,7 +473,7 @@ char S5BE940::AddUnit_5BEA60(int id)
 MATCH_FUNC(0x5BEB10)
 bool S5BE940::Read_5BEB10(int index, int* out)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (((unsigned char*)item)[index] == 0)
         return false;
     *out = ((int*)this)[(0xc / 4) + index];
@@ -483,42 +483,42 @@ bool S5BE940::Read_5BEB10(int index, int* out)
 MATCH_FUNC(0x5BEB40)
 bool S5BE940::GetBoth_5BEB40(int* a, int* b)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_e == 0)
         return false;
-    *a = field_44;
-    *b = field_48;
+    *a = locX_44;
+    *b = locY_48;
     return true;
 }
 
 MATCH_FUNC(0x5BEB70)
 bool S5BE940::Get4_5BEB70(int* a, int* b, int* c, int* d)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_10 == 0)
         return false;
-    *a = field_4c;
-    *b = field_50;
-    *c = field_54;
-    *d = field_58;
+    *a = areaX1_4c;
+    *b = areaY1_50;
+    *c = areaX2_54;
+    *d = areaY2_58;
     return true;
 }
 
 MATCH_FUNC(0x5BEBB0)
 bool S5BE940::GetFlags_5BEBB0(int* a, int* b)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_a == 0)
         return false;
     *a = field_6c;
-    *b = field_34;
+    *b = stringId_34;
     return true;
 }
 
 MATCH_FUNC(0x5BEBE0)
 bool S5BE940::Get2_5BEBE0(int* a, int* b)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_b == 0)
         return false;
     *a = field_70;
@@ -529,23 +529,23 @@ bool S5BE940::Get2_5BEBE0(int* a, int* b)
 MATCH_FUNC(0x5BEC10)
 bool S5BE940::GetFlag4_5BEC10(int* a, int* b)
 {
-    S5BEItem* item = array_0[field_4];
+    S5BEItem* item = array_0[type_4];
     if (item->flag_4 == 0)
         return false;
     *a = field_68;
-    *b = field_1c;
+    *b = numSelected_1c;
     return true;
 }
 
 MATCH_FUNC(0x5BEC40)
 void S5BE940::Adjust_5BEC40(int limit)
 {
-    if (field_4 == 8 || field_4 == 9) {
-        if (field_40 == limit)
-            field_40 = -1;
-        int value = field_40;
+    if (type_4 == 8 || type_4 == 9) {
+        if (triggerIndex_40 == limit)
+            triggerIndex_40 = -1;
+        int value = triggerIndex_40;
         if (value > limit)
-            field_40 = value - 1;
+            triggerIndex_40 = value - 1;
     }
 }
 
@@ -576,10 +576,10 @@ char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_
     char optional = 0;
     int set = 0;
     int n = 0;
-    if (field_4 == 0)
+    if (type_4 == 0)
         return 0;
     for (int i = 0; i < 0x17; i++) {
-        char used = ((char*)array_0[field_4])[i];
+        char used = ((char*)array_0[type_4])[i];
         if (used) {
             int v = F_5BEC70(i);
             if (v == -1) {
@@ -671,12 +671,12 @@ unset:
         *player1 = p1;
     if (player2)
         *player2 = p2;
-    if (array_0[field_4]->flag_4 && n == 0 && units && player1) {
+    if (array_0[type_4]->flag_4 && n == 0 && units && player1) {
         T5BEC70Player* pl = (T5BEC70Player*)*player1;
-        n = pl->list_78->Collect_49AC80(field_24, field_5c, 2, field_4c, field_50, field_54, field_58,
-                                        field_60, units);
-        n += pl->list_7c->Collect_49AC80(field_24, field_5c, 2, field_4c, field_50, field_54, field_58,
-                                         field_60, units + n);
+        n = pl->list_78->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
+                                        unitType_60, units);
+        n += pl->list_7c->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
+                                         unitType_60, units + n);
     }
     if (count)
         *count = n;

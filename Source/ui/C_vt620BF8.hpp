@@ -10,14 +10,14 @@ class C_vt620BF8 {
 public:
     virtual void slot_00();
 
-    int field_4;                  // +0x04 row width
-    int field_8;                  // +0x08 row count
-    int field_c;                  // +0x0C
-    int field_10;                 // +0x10
-    char* field_14;                 // +0x14 flat buffer
-    char** field_18;                 // +0x18 per-row pointer array
+    int row_width_4;                  // +0x04 row width
+    int rows_8;                  // +0x08 row count
+    int origin_x_c;                  // +0x0C
+    int origin_y_10;                 // +0x10
+    char* buffer_14;                 // +0x14 flat buffer
+    char** row_ptrs_18;                 // +0x18 per-row pointer array
     char pad_1C[0x24 - 0x1C];
-    unsigned char field_24;          // +0x24 decay ceiling (set by 0x473AA0)
+    unsigned char decay_max_24;          // +0x24 decay ceiling (set by 0x473AA0)
 
     C_vt620BF8* Init_473410(int a1, int a2, int a3);
     int Fill_473500(int value);

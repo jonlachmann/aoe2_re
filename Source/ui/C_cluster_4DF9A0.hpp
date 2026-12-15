@@ -7,5 +7,5 @@
 
 class C_cluster_4DF9A0 {
 public:
-    int M_4E6C10();
+    int ResetButtons_4E6C10();
 };

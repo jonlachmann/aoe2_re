@@ -8,7 +8,7 @@
 class T43A410 {
 public:
     char pad_00[0x25c0];
-    int field_25c0;               // +0x25C0
+    int comm_25c0;               // +0x25C0
 
-    void Other_43A410(int v);
+    void SetComm_43A410(int v);
 };

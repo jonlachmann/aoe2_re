@@ -15,7 +15,7 @@ extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned 
 // the +0x24C counter, and when it reaches 0 with +0x25C clear, clear +0x128 for
 // state 1 and run 0x4999B0. Everything else returns 0.
 MATCH_FUNC(0x4998B0)
-int C_cluster_498F00::M_4998B0(int a1, int a2, int a3, int a4)
+int C_cluster_498F00::HandleMessage_4998B0(int a1, int a2, int a3, int a4)
 {
     switch (a2)
     {
@@ -27,14 +27,14 @@ int C_cluster_498F00::M_4998B0(int a1, int a2, int a3, int a4)
                 break;
             if (field_260 == 0)
                 break;
-            M_4995B0();
+            Resume_4995B0();
             field_260 = 0;
             field_264 = 0;
             return 0;
         }
         if (field_264 != 0)
             break;
-        M_499510();
+        Pause_499510();
         field_260 = 1;
         field_264 = 1;
         break;
@@ -43,7 +43,7 @@ int C_cluster_498F00::M_4998B0(int a1, int a2, int a3, int a4)
     {
         if (field_270 == 0)
             break;
-        M_499760();
+        FadeTick_499760();
         return 0;
     }
     case 0x3b9:
@@ -51,15 +51,15 @@ int C_cluster_498F00::M_4998B0(int a1, int a2, int a3, int a4)
         unsigned char state = field_104;
         if (state != 1 && state != 2)
             break;
-        if (field_24c > 0)
-            field_24c--;
-        if (field_24c != 0)
+        if (playCount_24c > 0)
+            playCount_24c--;
+        if (playCount_24c != 0)
             break;
         if (field_25c != 0)
             break;
         if (state == 1)
             field_128 = 0;
-        M_4999B0();
+        TrackDone_4999B0();
         return 0;
     }
     }
@@ -76,34 +76,34 @@ struct S499A60Status {
     int track;
 };
 MATCH_FUNC(0x499A60)
-int S498DC0::M_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7)
+int S498DC0::GetState_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7)
 {
     S499A60Status st;
-    *mode = field_104;
+    *mode = mode_104;
     *a2 = 0;
     *a3 = 0;
     *a4 = 0;
     *name = 0;
     *a6 = 0;
     *a7 = 0;
-    if (field_114 == 0)
+    if (active_114 == 0)
         return 0;
-    if (field_128 != 0) {
-        *a2 = field_230;
-        *a3 = field_234;
+    if (playing_128 != 0) {
+        *a2 = first_230;
+        *a3 = last_234;
         *a4 = field_244;
-        strcpy(name, &field_129);
-        *a6 = field_240;
+        strcpy(name, &name_129);
+        *a6 = loop_240;
         *a7 = 0;
-        switch ((unsigned char)field_104) {
+        switch ((unsigned char)mode_104) {
         case 2:
             st.item = 2;
-            if (mciSendCommandA(field_118, 0x814, 0x102, (int)&st) == 0)
+            if (mciSendCommandA(device_118, 0x814, 0x102, (int)&st) == 0)
                 *a7 = st.ret;
             break;
         case 1:
             st.item = 2;
-            if (mciSendCommandA(field_118, 0x814, 0x102, (int)&st) == 0)
+            if (mciSendCommandA(device_118, 0x814, 0x102, (int)&st) == 0)
                 *a7 = st.ret;
             break;
         }

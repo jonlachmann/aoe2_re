@@ -111,7 +111,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
 {
     C_vt628B7C* self = (C_vt628B7C*)this;
     if (self->state_0c == 6 || self->state_0c == 10) {
-        C_vt62D238* w = g_6645c4->field_41c;
+        C_vt62D238* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
         self->unit_08->owner_0c->Count_4AEA70(self->type_40, -1);
         self->unit_08->owner_0c->AddAttr_78(0x51, -self->unit_08->owner_0c->Attr_5A5AD0(self->type_40, 0));
@@ -156,12 +156,12 @@ void C_vt628B7C::Done_546A30(unsigned char ok)
     if (paid_3c == 1 || unit_08->owner_0c->CanMake_59F980(id, 1.0f, 1)) {
         unit_08->owner_0c->Count_4AEA70(type_40, 1);
         unit_08->owner_0c->AddAttr_78(0x51, unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
-        Vat_5C(6);
+        SetState_5C(6);
         return;
     }
     unit_08->owner_0c->Refund_16C(0, type_40, unit_08->id_04, f48);
     unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x26b, 0, 0);
-    Vat_5C(1);
+    SetState_5C(1);
 }
 
 // 0x546B40 — slot 23 (set state): state 6 drops back to 1 when the unit is
@@ -178,7 +178,7 @@ void C_vt628B7C::SetState_546B40(unsigned char s)
         T628B7CUnit* u = unit_08;
         T628B7CType* t = u->owner_0c->types_74[type_40];
         if (t == 0 || u->state_48 != 2 || t->w180 != u->master_08->id_10)
-            Vat_5C(1);
+            SetState_5C(1);
         break;
     }
     }
@@ -313,13 +313,13 @@ char C_vt628B7C::Finish_546CC0()
 {
     T546CC0Obj* obj;
     if (!Make_546FF0((int*)&obj)) {
-        Vat_5C(10);
+        SetState_5C(10);
         g_6645c4->Notify_40(0x68, unit_08->owner_0c->id_9c, type_40, unit_08->id_04, 0);
         return 0;
     }
     unit_08->owner_0c->Count_4AEA70(type_40, -1);
     unit_08->owner_0c->AddAttr_78(0x51, -unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
-    Vat_5C(1);
+    SetState_5C(1);
     g_6645c4->Notify_40(0x66, unit_08->owner_0c->id_9c, type_40, unit_08->id_04, 0);
     ((T546CC0Player*)unit_08->owner_0c)->Made_170(type_40, unit_08->id_04, f48, obj->id_04);
     unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1fa, 0x26b, 0, 0);
@@ -415,7 +415,7 @@ int C_vt628B7C::Cancel_547080()
 {
     unit_08->owner_0c->Count_4AEA70(type_40, -1);
     unit_08->owner_0c->AddAttr_78(0x51, -unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
-    Vat_5C(1);
+    SetState_5C(1);
     if (!paid_3c)
         unit_08->owner_0c->Release_59FA00(type_40);
     g_6645c4->Notify_40(0x67, unit_08->owner_0c->id_9c, type_40, 0, 0);

@@ -10,18 +10,18 @@
 class S422D50 {
 public:
     char pad_00[4];
-    int arr_04[10];           // +0x04
+    int chatTo_04[10];           // +0x04
     int arr_2c[10];           // +0x2C
-    int arr_54[51];           // +0x54
+    int lines_54[51];           // +0x54
 
-    void M_422A80(char* from, char* text, int a3, int a4); // 0x422A80 add a log/chat line
-    void M_422D00();          // 0x422D00
+    void AddLine_422A80(char* from, char* text, int a3, int a4); // 0x422A80 add a log/chat line
+    void ClearLines_422D00();          // 0x422D00
     void M_422D40(int v);     // 0x422D40
-    void M_422D50(int i, int v);
+    void SetChatTo_422D50(int i, int v);
     void M_422D90(int i, int v);
-    int M_422D70(int i);
+    int GetChatTo_422D70(int i);
     int M_422DB0(int i);
-    int M_422CE0(int i);
+    int GetLine_422CE0(int i);
     int Get_422E10();         // 0x422E10 chat ring wrapped
     int Get_438680();         // 0x438680 chat line count
 };

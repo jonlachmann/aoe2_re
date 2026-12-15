@@ -158,7 +158,7 @@ extern unsigned int g_620958[32];
 MATCH_FUNC(0x46AAD0)
 int C_vt620A64::Check_46AAD0(int bit)
 {
-    if (bit >= 0 && bit < 32 && (field_AC & g_620958[bit]) > 0)
+    if (bit >= 0 && bit < 32 && (mask_AC & g_620958[bit]) > 0)
         return 1;
     return 0;
 }
@@ -171,10 +171,10 @@ void C_vt620A64::SetBit_46AB00(int bit, int on)
 {
     if (on == 1) {
         if (bit >= 0 && bit < 32)
-            field_AC |= g_620958[bit];
+            mask_AC |= g_620958[bit];
     } else {
         if (bit >= 0 && bit < 32)
-            field_AC &= ~g_620958[bit];
+            mask_AC &= ~g_620958[bit];
     }
 }
 
@@ -211,7 +211,7 @@ extern int __cdecl rand_5FCA45();
 #include "gfx/C_cluster_465B10.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-static inline C_vt62D238* World() { return g_6645c4->field_41c; }
+static inline C_vt62D238* World() { return g_6645c4->world_41C; }
 extern void* __cdecl sub_5F8F60(int n);
 
 struct TUGVec {
@@ -299,17 +299,17 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
         if (World()) {
             for (int i = 0; i < g->count_D0; i++) {
                 C_vt61CE24* u = World()->GetObject_5EA420(g->ids_D8[i]);
-                if (u && u->field_78 == g->id_C4) {
-                    u->field_78 = -1;
+                if (u && u->group_id_78 == g->id_C4) {
+                    u->group_id_78 = -1;
                     if (u->Moving_48F7F0() == 1 && g->CanJoin_46C4B0(g->ids_D8[i]) == 1) {
                         u->Stop_48F830();
                         u->M_4921F0();
                     }
-                    if (g->field_F4 == 1 && g->field_33C != -1) {
+                    if (g->pending_F4 == 1 && g->order_33C != -1) {
                         u->M_4088A0();
                         u->Stop_48F830();
                         if (t)
-                            u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+                            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                         else
                             u->M_408060(0, g->pos_354[0], g->pos_354[2], 0);
                     }
@@ -364,8 +364,8 @@ void C_vt620A64::SetId_46AE40(int v)
 MATCH_FUNC(0x46AE50)
 void C_vt620A64::SetStance_46AE50(int v)
 {
-    field_CC = v;
-    if (field_F4 == 1) {
+    stance_CC = v;
+    if (pending_F4 == 1) {
         for (int i = 0; i < count_D0; i++) {
             C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u && u->AI_52BDA0())
@@ -404,19 +404,19 @@ void C_vt620A64::M_46AED0(int a1, int stance)
         }
     }
     if (n0 >= n1 && n0 >= n2 && n0 >= n3)
-        field_CC = 0;
+        stance_CC = 0;
     else if (n1 >= n2 && n1 >= n3)
-        field_CC = 1;
+        stance_CC = 1;
     else if (n2 >= n3)
-        field_CC = 2;
+        stance_CC = 2;
     else
-        field_CC = 3;
+        stance_CC = 3;
     for (i = 0; i < count_D0; i++) {
         u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0()) {
             u->AI_52BDA0()->byte_190 = (unsigned char)stance;
             if (a1 == 1) {
-                switch (field_CC) {
+                switch (stance_CC) {
                 case 0:
                     u->AI_52BDA0()->SetStance_4174A0(0);
                     break;
@@ -458,10 +458,10 @@ void C_vt620A64::Vote_46B080()
             best = k;
     }
     if (best != -1 && best != 0 && best != 2 && best != 1) {
-        M_46C910(best);
+        AdoptStance_46C910(best);
         return;
     }
-    M_46C950();
+    ClearStance_46C950();
     for (i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0())
@@ -523,8 +523,8 @@ int C_vt620A64::Update_46B270()
 {
     if (!ids_D8 || count_D0 < 1)
         return 0;
-    if (count_D0 < 2 && field_F4 == 1)
-        field_F4 = 0;
+    if (count_D0 < 2 && pending_F4 == 1)
+        pending_F4 = 0;
     if ((g_620958[6] & flags_FC) > 0)
         return 0;
     Nearest_472840();
@@ -534,12 +534,12 @@ int C_vt620A64::Update_46B270()
         GoNearest_46D390();
     ranks_174.Prune_46A460();
     Vector3 dir = *(Vector3*)&dir_10;
-    if (field_F4 == 0 && (g_620958[8] & flags_FC) > 0)
+    if (pending_F4 == 0 && (g_620958[8] & flags_FC) > 0)
         Tick_488850(0, (int)this);
     else
         Tick_488850(1, (int)this);
     if ((g_620958[8] & flags_FC) > 0) {
-        if (field_F4 == 0) {
+        if (pending_F4 == 0) {
             if (g_66db5c) {
                 g_66db74->Zero_49F240(6);
                 Vector3 e;
@@ -562,7 +562,7 @@ int C_vt620A64::Update_46B270()
         } else {
             GoAhead_46D640(2.0f);
         }
-        M_488730();
+        PopOrders_488730();
         Tick_488850(1, (int)this);
         if (form_F0) {
             int z = 0;
@@ -572,13 +572,13 @@ int C_vt620A64::Update_46B270()
     }
     int oldCount = count_D0;
     M_46CE10(1);
-    ((C_cluster_46BF90*)this)->Save_472930();
+    ((C_cluster_46BF90*)this)->SaveValues_472930();
     if (form_F0)
         form_F0->MinRange_467EB0();
     int refill = 0;
     int relayout = 0;
     if (oldCount != count_D0) {
-        if (field_33C == 9 && form_F0 && form_F0->type_00 == 6)
+        if (order_33C == 9 && form_F0 && form_F0->type_00 == 6)
             refill = 1;
         else if (field_39C > 6.0f)
             relayout = 1;
@@ -590,16 +590,16 @@ int C_vt620A64::Update_46B270()
         flags_FC &= ~g_620958[7];
         flags_FC &= ~g_620958[1];
     }
-    if ((g_620958[1] & flags_FC) > 0 && field_39C > 6.0f && M_46E810(0) == 1) {
+    if ((g_620958[1] & flags_FC) > 0 && field_39C > 6.0f && IsIdle_46E810(0) == 1) {
         relayout = 1;
         flags_FC &= ~g_620958[1];
     }
-    if (field_33C != -1) {
-        if (field_33C == 1) {
-            if (M_470DA0(&relayout) == 1)
+    if (order_33C != -1) {
+        if (order_33C == 1) {
+            if (CheckDone_470DA0(&relayout) == 1)
                 return 0;
-        } else if (field_33C == 9) {
-            if (field_F4 == 1)
+        } else if (order_33C == 9) {
+            if (pending_F4 == 1)
                 M_4712D0(&relayout);
             else if (Step_470EA0(&relayout) == 1)
                 return 0;
@@ -628,7 +628,7 @@ int C_vt620A64::Update_46B270()
                     u->Stop_48F830();
                 continue;
             }
-            if (field_F4 == 1 && vals_3A0[i] < 5.0f)
+            if (pending_F4 == 1 && vals_3A0[i] < 5.0f)
                 continue;
             if (recs_DC[i].id_00 == 1) {
                 Scan_48BAF0(u, u->CopyE4_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
@@ -676,11 +676,11 @@ int C_vt620A64::Update_46B270()
         }
     }
     g_652bb8 = -1;
-    if (count_394 > 0)
-        M_46FB80();
-    if (M_46E810(0) != 1 || (field_36C += World()->world_time_delta_18) > 3000)
+    if (event_count_394 > 0)
+        FireEvents_46FB80();
+    if (IsIdle_46E810(0) != 1 || (timer_36C += World()->world_time_delta_18) > 3000)
         RandTimer_472820();
-    M_46BC20();
+    DebugDraw_46BC20();
     M_46BB90();
     return count_D0 > 0;
 }
@@ -690,7 +690,7 @@ int C_vt620A64::Update_46B270()
 MATCH_FUNC(0x46BB90)
 int C_vt620A64::M_46BB90()
 {
-    return ((T48F970*)g_6645c4->field_41c->players_4c[field_C8])->Other_48F970();
+    return ((T48F970*)g_6645c4->world_41C->players_4c[player_C8])->Other_48F970();
 }
 
 #ifndef MATCHED_NATIVE
@@ -698,7 +698,7 @@ int C_vt620A64::M_46BB90()
 // +0x94(0) holds, refresh (0x488900) and raise mask bit 1 of +0xFC once
 // slot +0x94(1) stops holding.
 MATCH_FUNC(0x46BBB0)
-void C_vt620A64::M_46BBB0()
+void C_vt620A64::PushPath_46BBB0()
 {
     if (Check_94(0) == 1)
         path_130.Push_469870((int)this, (Vector3*)&pos_34, (Vector3*)&vec_40,
@@ -720,7 +720,7 @@ void C_vt620A64::M_46BBB0()
 #ifndef MATCHED_NATIVE
 static inline void AddXZ46BC20(Vector3& p, const float* a) { p.x += a[0]; p.z += a[2]; }
 MATCH_FUNC(0x46BC20)
-void C_vt620A64::M_46BC20()
+void C_vt620A64::DebugDraw_46BC20()
 {
     if (g_64d4d8 != -1 && g_64d4d8 != id_C4)
         return;
@@ -763,12 +763,12 @@ int C_vt620A64::Add_46BCE0(int id, int a2)
         if (!Grow_472470(cap_D4 * 2))
             return 0;
     }
-    if (u->field_78 != -1) {
-        C_vt620A64* g = (C_vt620A64*)World()->FindEffect_5EB0F0(u->field_78);
-        if (g && g->Remove_46BE70(u->field_04) == 1)
-            u->field_78 = -1;
+    if (u->group_id_78 != -1) {
+        C_vt620A64* g = (C_vt620A64*)World()->FindEffect_5EB0F0(u->group_id_78);
+        if (g && g->Remove_46BE70(u->id_04) == 1)
+            u->group_id_78 = -1;
     }
-    u->field_78 = id_C4;
+    u->group_id_78 = id_C4;
     ids_D8[count_D0] = id;
     recs_DC[count_D0].Reset();
     count_D0++;
@@ -790,8 +790,8 @@ int C_vt620A64::Remove_46BE70(int id)
     if (i == -1)
         return 0;
     C_vt61CE24* u = World()->GetObject_5EA420(id);
-    if (u && u->field_78 == id_C4)
-        u->field_78 = -1;
+    if (u && u->group_id_78 == id_C4)
+        u->group_id_78 = -1;
     for (int j = i; j < count_D0 - 1; j++) {
         ids_D8[j] = ids_D8[j + 1];
         recs_DC[j] = recs_DC[j + 1];
@@ -809,12 +809,12 @@ extern unsigned int g_62096c;
 // rejoin (0x46C4B0), drop them from the rank groups, clear the id / record
 // arrays and raise mask bits 1 and 0x62096C of +0xFC.
 MATCH_FUNC(0x46BF90)
-void C_vt620A64::M_46BF90()
+void C_vt620A64::Disband_46BF90()
 {
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
-        if (u && u->field_78 == id_C4) {
-            u->field_78 = -1;
+        if (u && u->group_id_78 == id_C4) {
+            u->group_id_78 = -1;
             if (u->Moving_48F7F0() == 1 && CanJoin_46C4B0(ids_D8[i]) == 1) {
                 u->Stop_48F830();
                 u->M_4921F0();
@@ -846,7 +846,7 @@ int C_vt620A64::SlotIs3_46C0E0(int id)
         return 0;
     if (!form_F0->slots_0c)
         return 0;
-    return form_F0->slots_0c[i].field_2c == 3;
+    return form_F0->slots_0c[i].kind_2c == 3;
 }
 
 // 0x46C130 — 0 when a member's master type is not one of 4, 0x3A, 0x15, 2,
@@ -861,7 +861,7 @@ int C_vt620A64::AllMovable_46C130()
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
-            short t = ((TUGMasterType*)u->field_08)->type_16;
+            short t = ((TUGMasterType*)u->master_08)->type_16;
             if (t != 4 && t != 0x3a && t != 0x15 && t != 2 && t != 0x14 && t != 0x16 && t != 0x35)
                 return 0;
         }
@@ -888,7 +888,7 @@ int C_vt620A64::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
         int r = sub_465770(u, World()->GetObject_5EA420(target_34C));
         if (rank != -1 && r != rank)
             continue;
-        if (cls != -1 && ((TUGMasterCls*)u->field_08)->cls_10 != cls)
+        if (cls != -1 && ((TUGMasterCls*)u->master_08)->cls_10 != cls)
             continue;
         if (excl) {
             int j;
@@ -1051,26 +1051,26 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
     C_vt61CE24* u = World()->GetObject_5EA420(id);
     if (u) {
         C_vt61CE24* t = World()->GetObject_5EA420(targetId);
-        if ((t || targetId == -1) && M_46E810(1) && field_CC != 3) {
+        if ((t || targetId == -1) && IsIdle_46E810(1) && stance_CC != 3) {
             int k;
             if (form_F0 && (k = form_F0->Find_465BB0(id)) != -1) {
             TFormSlot* s = &form_F0->slots_0c[k];
             float d;
             if (t) {
                 d = t->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
-                if (field_CC == 2 && d - u->F_474800() > 2.5f)
+                if (stance_CC == 2 && d - u->F_474800() > 2.5f)
                     return 0;
-                if (field_CC == 1 && d - u->F_474800() > 5.0f)
+                if (stance_CC == 1 && d - u->F_474800() > 5.0f)
                     return 0;
-                if (field_CC == 0 && d - u->F_474800() > 15.0f)
+                if (stance_CC == 0 && d - u->F_474800() > 15.0f)
                     return 0;
             } else {
                 d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
-                if (field_CC == 2 && d > 2.5f)
+                if (stance_CC == 2 && d > 2.5f)
                     return 0;
-                if (field_CC == 1 && d > 5.0f)
+                if (stance_CC == 1 && d > 5.0f)
                     return 0;
-                if (field_CC == 0 && d > 15.0f)
+                if (stance_CC == 0 && d > 15.0f)
                     return 0;
             }
             }
@@ -1082,24 +1082,24 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
 
 // 0x46C910 — adopt a stance (1/2 reset via 0x46C950).
 MATCH_FUNC(0x46C910)
-void C_vt620A64::M_46C910(int stance)
+void C_vt620A64::AdoptStance_46C910(int stance)
 {
     if (stance == 2 || stance == 1) {
-        M_46C950();
+        ClearStance_46C950();
         return;
     }
-    field_F8 = stance;
+    active_stance_F8 = stance;
     M_46C980(stance);
     M_46AED0(1, stance);
 }
 
 MATCH_FUNC(0x46C950)
-void C_vt620A64::M_46C950()
+void C_vt620A64::ClearStance_46C950()
 {
-    field_F4 = 0;
-    field_F8 = 0;
+    pending_F4 = 0;
+    active_stance_F8 = 0;
     M_46C980(-1);
-    M_46AED0(1, field_F8);
+    M_46AED0(1, active_stance_F8);
 }
 
 // 0x46CDF0 — formation type of the current layout (+0xF0), -1 without one.
@@ -1142,7 +1142,7 @@ void C_vt620A64::GoNearest_46D390()
         path_130.Clear_469AB0();
         SetGoal_08(*(Vector3*)&goal_100);
     }
-    M_46D500();
+    FaceMembers_46D500();
     flags_FC |= g_620980;
 }
 
@@ -1152,7 +1152,7 @@ void C_vt620A64::GoNearest_46D390()
 // direction is added straight from the returned temporary (inline Add).
 static inline void Add46D500(TUGVec& s, const Vector3& v) { s.x += v.x; s.y += v.y; s.z += v.z; }
 MATCH_FUNC(0x46D500)
-void C_vt620A64::M_46D500()
+void C_vt620A64::FaceMembers_46D500()
 {
     TUGVec sum;
     int n = 0;
@@ -1249,7 +1249,7 @@ int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
         }
     }
     if (result == 1)
-        M_470D00();
+        HaltMembers_470D00();
     return result;
 }
 
@@ -1402,12 +1402,12 @@ int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
     target_34C = -1;
     ((TUGPoint*)pos_354)->Zero();
     range_360 = 0;
-    field_364 = 0;
+    target_radius_364 = 0;
     M_472970(-1);
     FillInf_472A70();
     if (AllMovable_46C130() == 1)
         return M_46FE80(1, t, x, z, r);
-    if (*(float*)&field_B0 < 1e-07f)
+    if (path_z_B0 < 1e-07f)
         return 0;
     TUGPath46DEF0* p = (TUGPath46DEF0*)World()->AddPath_5EACE0();
     if (!p)
@@ -1434,19 +1434,19 @@ int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
         }
     }
     p->M_4A70C0();
-    ((TUGA8_46DEF0*)field_A8)->M_4A6990();
+    ((TUGA8_46DEF0*)orders_A8)->M_4A6990();
     if (t)
-        ((TUGA8_46DEF0*)field_A8)->Add_4A6AC0(p, r, t->field_04);
+        ((TUGA8_46DEF0*)orders_A8)->Add_4A6AC0(p, r, t->id_04);
     else
-        ((TUGA8_46DEF0*)field_A8)->Add_4A6AC0(p, r, -1);
-    ((TUGA8_46DEF0*)field_A8)->kind_0c = 2;
-    M_470D00();
+        ((TUGA8_46DEF0*)orders_A8)->Add_4A6AC0(p, r, -1);
+    ((TUGA8_46DEF0*)orders_A8)->kind_0c = 2;
+    HaltMembers_470D00();
     pos_354[0] = x;
-    field_33C = 1;
+    order_33C = 1;
     pos_354[2] = z;
-    if (field_F4 == 0) {
+    if (pending_F4 == 0) {
         if (!Check_94(1)) {
-            if (!(Dist46DEF0(p) > ((TUGPlayer46DEF0*)World()->players_4c[field_C8])->count_2c))
+            if (!(Dist46DEF0(p) > ((TUGPlayer46DEF0*)World()->players_4c[player_C8])->count_2c))
                 M_46C980(2);
             else
                 M_46C980(1);
@@ -1455,7 +1455,7 @@ int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
         return 1;
     }
     if (!Check_94(1))
-        M_46C980(field_F8);
+        M_46C980(active_stance_F8);
     return 1;
 }
 
@@ -1475,7 +1475,7 @@ int C_vt620A64::AddWaypoint_46E1B0(float x, float z)
     target_34C = -1;
     ((TUGPoint*)pos_354)->Zero();
     range_360 = 0;
-    field_364 = 0;
+    target_radius_364 = 0;
     M_472970(-1);
     FillInf_472A70();
     if (count_334 >= cap_338 || cap_338 == 0) {
@@ -1497,9 +1497,9 @@ int C_vt620A64::Reset_46E290()
     Reset_471BE0();
     M_472970(-1);
     FillInf_472A70();
-    if (!field_F4) {
-        M_470D00();
-        M_46BF90();
+    if (!pending_F4) {
+        HaltMembers_470D00();
+        Disband_46BF90();
     }
     return 1;
 }
@@ -1527,37 +1527,37 @@ MATCH_FUNC(0x46E2D0)
 int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
 {
     if (t) {
-        C_vt61CE24* u = (C_vt61CE24*)C_cluster_46E2D0::M_472420((S472420*)t);
-        if (field_F4 != 1 || target_34C != u->field_04) {
-            if (field_F4 == 1)
+        C_vt61CE24* u = (C_vt61CE24*)C_cluster_46E2D0::Resolve_472420((S472420*)t);
+        if (pending_F4 != 1 || target_34C != u->id_04) {
+            if (pending_F4 == 1)
                 GoNearest_46D390();
             field_350 = -1;
             target_34C = -1;
             ((TUGPoint*)pos_354)->Zero();
             range_360 = 0;
-            field_364 = 0;
+            target_radius_364 = 0;
             if (u->byte_4e == 0x50)
-                M_472970(u->field_04);
+                M_472970(u->id_04);
             else
                 M_472970(-1);
             FillInf_472A70();
-            if (field_F4 == 0)
-                M_472380(u);
+            if (pending_F4 == 0)
+                HandOver_472380(u);
             float r;
-            if (field_F4 == 0)
-                r = field_11C;
+            if (pending_F4 == 0)
+                r = attack_range_11C;
             else
                 r = 0;
-            if (field_F4 == 0)
-                M_46F7B0(u);
+            if (pending_F4 == 0)
+                PickResponders_46F7B0(u);
             int res = M_46DEF0(u, x, z, r, 0);
             if (res == 1) {
-                target_34C = u->field_04;
+                target_34C = u->id_04;
                 field_350 = res;
                 ((TUGRec46E2D0*)&target_34C)->Set(u->CopyE4_407CB0(), r);
-                TUGFoot* m = (TUGFoot*)u->field_08;
-                field_364 = (float)sqrt(m->r_34 * m->r_34 + m->r_38 * m->r_38);
-                field_33C = 9;
+                TUGFoot* m = (TUGFoot*)u->master_08;
+                target_radius_364 = (float)sqrt(m->r_34 * m->r_34 + m->r_38 * m->r_38);
+                order_33C = 9;
                 { unsigned int* f = &flags_FC; *f &= ~g_620964; }
                 flags_FC |= g_620968;
                 return 1;
@@ -1574,16 +1574,16 @@ static inline Three46* ZeroP_46E470(Three46& p) { p.a = 0; p.b = 0; p.c = 0; ret
 MATCH_FUNC(0x46E470)
 int C_vt620A64::Regroup_46E470()
 {
-    if (!form_F0 || !field_F4)
+    if (!form_F0 || !pending_F4)
         return 0;
     field_350 = -1;
     target_34C = -1;
     ((TUGPoint*)pos_354)->Zero();
     range_360 = 0;
-    field_364 = 0;
+    target_radius_364 = 0;
     M_472970(-1);
     FillInf_472A70();
-    M_470D00();
+    HaltMembers_470D00();
     if (ranks_174.field_0 > 1) {
         Three46 p;
         AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10);
@@ -1603,18 +1603,18 @@ int C_vt620A64::Regroup_46E470()
 // state, clear the +0x130 path, run 0x48A010(a), raise mask bit 1 of +0xFC
 // and restamp the formation.
 MATCH_FUNC(0x46E620)
-int C_vt620A64::M_46E620(int a)
+int C_vt620A64::DropTarget_46E620(int a)
 {
-    if (!form_F0 || !field_F4)
+    if (!form_F0 || !pending_F4)
         return 0;
     field_350 = -1;
     target_34C = -1;
     ((TUGPoint*)pos_354)->Zero();
     range_360 = 0;
-    field_364 = 0;
+    target_radius_364 = 0;
     M_472970(-1);
     FillInf_472A70();
-    M_470D00();
+    HaltMembers_470D00();
     path_130.Clear_469AB0();
     M_48A010(a);
     { unsigned* p = &flags_FC; *p |= g_620958[1]; }
@@ -1655,7 +1655,7 @@ int C_vt620A64::Order_46E6D0(int order, C_vt61CE24* target, float x, float z, fl
     target_34C = -1;
     ((TUGPoint*)pos_354)->Zero();
     range_360 = 0;
-    field_364 = 0;
+    target_radius_364 = 0;
     M_472970(-1);
     FillInf_472A70();
     if (!M_46DEF0(target, x, z, range, 0))
@@ -1667,30 +1667,30 @@ int C_vt620A64::Order_46E6D0(int order, C_vt61CE24* target, float x, float z, fl
         range_360 = range;
     } else {
         TUGTarget* o = (TUGTarget*)&target_34C;
-        o->target_00 = target->field_04;
+        o->target_00 = target->id_04;
         o->field_04 = 1;
         o->pos_08 = target->CopyE4_407CB0();
         o->range_14 = range + 2.0f;
-        TUGMasterSize* m = (TUGMasterSize*)target->field_08;
+        TUGMasterSize* m = (TUGMasterSize*)target->master_08;
         float b = m->size_38;
         float a = m->size_34;
-        field_364 = (float)sqrt(a * a + b * b);
+        target_radius_364 = (float)sqrt(a * a + b * b);
     }
-    field_33C = order;
+    order_33C = order;
     return 1;
 }
 
 // 0x46E810 — the group counts as idle for `mode`.
 MATCH_FUNC(0x46E810)
-int C_vt620A64::M_46E810(int mode)
+int C_vt620A64::IsIdle_46E810(int mode)
 {
     if ((flags_FC & g_62096c) > 0)
         return 1;
-    if (field_33C == 1 && M_46E890() == 1)
+    if (order_33C == 1 && M_46E890() == 1)
         return 1;
     if (Done_488680() == 1 || M_4886C0() == 1)
         return 0;
-    int o = field_33C;
+    int o = order_33C;
     if (o != -1) {
         if (mode == 0)
             return 0;
@@ -1707,7 +1707,7 @@ struct TUG4887C0 {
 MATCH_FUNC(0x46E890)
 int C_vt620A64::M_46E890()
 {
-    TUG4887C0* p = M_4887C0();
+    TUG4887C0* p = CurPath_4887C0();
     if (p && (g_620958[0] & p->flags_20) > 0)
         return 1;
     return 0;
@@ -1758,11 +1758,11 @@ void C_vt620A64::Load_46ECF0(int fd)
         return;
     }
     sub_4BE980(fd, (char*)&id_C4, 4);
-    sub_4BE980(fd, (char*)&field_C8, 4);
+    sub_4BE980(fd, (char*)&player_C8, 4);
     if (g_6611fc >= 10.14f)
-        sub_4BE980(fd, (char*)&field_CC, 4);
+        sub_4BE980(fd, (char*)&stance_CC, 4);
     else
-        field_CC = -1;
+        stance_CC = -1;
     sub_4BE980(fd, (char*)&count_D0, 4);
     if (count_D0 > 0) {
         if (!Grow_472470(count_D0))
@@ -1818,13 +1818,13 @@ void C_vt620A64::Load_46ECF0(int fd)
         form_F0->Load_468110(fd);
     }
     if (g_6611fc >= 10.16f)
-        sub_4BE980(fd, (char*)&field_F4, 4);
+        sub_4BE980(fd, (char*)&pending_F4, 4);
     else
-        field_F4 = 0;
+        pending_F4 = 0;
     if (g_6611fc >= 10.17f)
-        sub_4BE980(fd, (char*)&field_F8, 4);
+        sub_4BE980(fd, (char*)&active_stance_F8, 4);
     else
-        field_F8 = 2;
+        active_stance_F8 = 2;
     if (g_6611fc >= 9.79f && g_6611fc <= 10.12f)
         sub_4BE980(fd, (char*)&flag, 4);
     int tmp;
@@ -1835,7 +1835,7 @@ void C_vt620A64::Load_46ECF0(int fd)
     sub_4BE980(fd, (char*)&field_110, 4);
     sub_4BE980(fd, (char*)&field_114, 4);
     sub_4BE980(fd, (char*)&field_118, 4);
-    sub_4BE980(fd, (char*)&field_11C, 4);
+    sub_4BE980(fd, (char*)&attack_range_11C, 4);
     if (g_6611fc >= 10.18f)
         sub_4BE980(fd, (char*)&field_120, 4);
     else
@@ -1856,7 +1856,7 @@ void C_vt620A64::Load_46ECF0(int fd)
         for (int j = 0; j < count_334; j++)
             sub_4BE980(fd, (char*)&arr_330[j], 12);
     }
-    sub_4BE980(fd, (char*)&field_33C, 4);
+    sub_4BE980(fd, (char*)&order_33C, 4);
     if (g_6611fc <= 9.93f)
         sub_4BE980(fd, (char*)&tmp, 4);
     else
@@ -1867,9 +1867,9 @@ void C_vt620A64::Load_46ECF0(int fd)
     else
         field_368 = 0;
     if (g_6611fc >= 10.12f) {
-        sub_4BE980(fd, (char*)&field_36C, 4);
-        sub_4BE980(fd, (char*)&count_394, 4);
-        for (int k = 0; k < count_394; k++) {
+        sub_4BE980(fd, (char*)&timer_36C, 4);
+        sub_4BE980(fd, (char*)&event_count_394, 4);
+        for (int k = 0; k < event_count_394; k++) {
             TUGNode* n = (TUGNode*)new TUGNodeNew_46FC10;
             if (n) {
                 sub_4BE980(fd, (char*)&n->type_00, 4);
@@ -1877,22 +1877,22 @@ void C_vt620A64::Load_46ECF0(int fd)
                 sub_4BE980(fd, (char*)&n->arg_08, 4);
                 sub_4BE980(fd, (char*)&n->pos_0c, 12);
                 sub_4BE980(fd, (char*)&n->time_18, 4);
-                n->next_1c = &list_370;
-                n->prev_20 = list_370.prev_20;
-                list_370.prev_20->next_1c = n;
-                list_370.prev_20 = n;
+                n->next_1c = &events_370;
+                n->prev_20 = events_370.prev_20;
+                events_370.prev_20->next_1c = n;
+                events_370.prev_20 = n;
             }
         }
     } else {
         RandTimer_472820();
-        count_394 = 0;
+        event_count_394 = 0;
     }
     if (g_6611fc >= 10.68f) {
-        sub_4BE980(fd, (char*)&field_E0, 4);
-        if (g_669554 < field_E0)
-            g_669554 = field_E0 + 1;
+        sub_4BE980(fd, (char*)&serial_E0, 4);
+        if (g_669554 < serial_E0)
+            g_669554 = serial_E0 + 1;
     } else
-        field_E0 = -1;
+        serial_E0 = -1;
     if (g_6611fc >= 10.74f)
         sub_4BE980(fd, (char*)&field_39C, 4);
     else
@@ -1913,11 +1913,11 @@ void C_vt620A64::Load_46ECF0(int fd)
     else
         field_12C = 0;
     if (g_6611fc >= 11.3f) {
-        sub_4BE980(fd, (char*)&count_3A4, 4);
-        if (count_3A4 > 0)
-            sub_4BE980(fd, (char*)ids_3A8, count_3A4 * 4);
+        sub_4BE980(fd, (char*)&responder_count_3A4, 4);
+        if (responder_count_3A4 > 0)
+            sub_4BE980(fd, (char*)responders_3A8, responder_count_3A4 * 4);
     } else
-        count_3A4 = 0;
+        responder_count_3A4 = 0;
 }
 
 // 0x46F530 — load a pre-9.73 group save: id, path flags (9.69+), two skipped
@@ -1934,9 +1934,9 @@ void C_vt620A64::Load_46F530(int fd)
     int i;
     sub_4BE980(fd, (char*)&id_C4, 4);
     if (g_6611fc >= 9.69f)
-        sub_4BE980(fd, (char*)&field_C8, 4);
+        sub_4BE980(fd, (char*)&player_C8, 4);
     else
-        field_C8 = -1;
+        player_C8 = -1;
     sub_4BE980(fd, (char*)&tmp, 4);
     sub_4BE980(fd, (char*)&n1, 4);
     sub_4BE980(fd, (char*)&n2, 4);
@@ -1966,7 +1966,7 @@ void C_vt620A64::Load_46F530(int fd)
     sub_4BE980(fd, (char*)&field_114, 4);
     sub_4BE980(fd, (char*)&field_118, 4);
     if (g_6611fc >= 9.68f) {
-        sub_4BE980(fd, (char*)&field_11C, 4);
+        sub_4BE980(fd, (char*)&attack_range_11C, 4);
         sub_4BE980(fd, (char*)&tmp, 4);
         sub_4BE980(fd, (char*)&tmp, 4);
     }
@@ -1974,10 +1974,10 @@ void C_vt620A64::Load_46F530(int fd)
 }
 
 MATCH_FUNC(0x46F770)
-int C_vt620A64::M_46F770(int id)
+int C_vt620A64::IsResponder_46F770(int id)
 {
-    for (int i = 0; i < count_3A4; i++) {
-        if (ids_3A8[i] == id)
+    for (int i = 0; i < responder_count_3A4; i++) {
+        if (responders_3A8[i] == id)
             return 1;
     }
     return 0;
@@ -1993,9 +1993,9 @@ struct TUGMasterIds {
     short type_16;                // +0x16
 };
 MATCH_FUNC(0x46F7B0)
-void C_vt620A64::M_46F7B0(C_vt61CE24* target)
+void C_vt620A64::PickResponders_46F7B0(C_vt61CE24* target)
 {
-    count_3A4 = 0;
+    responder_count_3A4 = 0;
     if (!target)
         return;
     int max = count_D0 / 4;
@@ -2012,51 +2012,51 @@ void C_vt620A64::M_46F7B0(C_vt61CE24* target)
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (na < 3 && ((TUGMasterIds*)u->field_08)->type_16 == 0x2e)
-            a[na++] = u->field_04;
+        if (na < 3 && ((TUGMasterIds*)u->master_08)->type_16 == 0x2e)
+            a[na++] = u->id_04;
         if (nb < 3) {
-            short c = ((TUGMasterIds*)u->field_08)->cls_10;
+            short c = ((TUGMasterIds*)u->master_08)->cls_10;
             if (c == 0x149 || c == 0x14a || c == 0x11a || c == 0x22c)
-                b[nb++] = u->field_04;
+                b[nb++] = u->id_04;
         }
     }
-    short t = ((TUGMasterIds*)target->field_08)->type_16;
+    short t = ((TUGMasterIds*)target->master_08)->type_16;
     if (t == 0x18 || t == 0x39 || t == 0xc || t == 0x23 || t == 0x2f) {
         for (i = 0; i < nb; i++) {
-            if (count_3A4 >= max)
+            if (responder_count_3A4 >= max)
                 break;
-            ids_3A8[count_3A4] = b[i];
-            count_3A4++;
+            responders_3A8[responder_count_3A4] = b[i];
+            responder_count_3A4++;
         }
         for (i = 0; i < na; i++) {
-            if (count_3A4 >= max)
+            if (responder_count_3A4 >= max)
                 break;
-            ids_3A8[count_3A4] = a[i];
-            count_3A4++;
+            responders_3A8[responder_count_3A4] = a[i];
+            responder_count_3A4++;
         }
         return;
     }
-    short c = ((TUGMasterIds*)target->field_08)->cls_10;
+    short c = ((TUGMasterIds*)target->master_08)->cls_10;
     if (c == 7 || c == 6) {
         for (i = 0; i < na; i++) {
-            if (count_3A4 >= max)
+            if (responder_count_3A4 >= max)
                 break;
-            ids_3A8[count_3A4] = a[i];
-            count_3A4++;
+            responders_3A8[responder_count_3A4] = a[i];
+            responder_count_3A4++;
         }
         return;
     }
     if (t == 4 || t == 0x12 || t == 0x2b || t == 0xd || t == 0x36 || t == 0x33 || t == 0x3b) {
         for (int r = 0; r < 4; r++) {
-            if (count_3A4 >= max)
+            if (responder_count_3A4 >= max)
                 return;
             C_cluster_469D80* g = ranks_174.Find_46A500(r);
             if (g && g->count_C > 0) {
                 for (int j = 0; j < g->count_C; j++) {
-                    if (count_3A4 >= max)
+                    if (responder_count_3A4 >= max)
                         break;
-                    ids_3A8[count_3A4] = g->arr_14[j];
-                    count_3A4++;
+                    responders_3A8[responder_count_3A4] = g->ids_14[j];
+                    responder_count_3A4++;
                 }
             }
         }
@@ -2086,7 +2086,7 @@ public:
 WIP_FUNC(0x46FA60)
 void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
-    if (!field_F4 || busy || !M_46E810(0))
+    if (!pending_F4 || busy || !IsIdle_46E810(0))
         return;
     C_vt61CE24* t = World()->GetObject_5EA420(targetId);
     if (!t)
@@ -2094,14 +2094,14 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
     for (int i = 0; i < count_D0; i++) {
         if (!CanJoin_46C4B0(ids_D8[i]))
             continue;
-        if (!InRange_46C770(ids_D8[i], t->field_04))
+        if (!InRange_46C770(ids_D8[i], t->id_04))
             continue;
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (((TUGPathVt*)u)->Path_1BC(t->field_04, u->F_474800(), 0, -1, -1, 0)) {
+        if (((TUGPathVt*)u)->Path_1BC(t->id_04, u->F_474800(), 0, -1, -1, 0)) {
             u->Stop_48F830();
-            u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }
     }
 }
@@ -2109,21 +2109,21 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 // 0x46FB80 — fire every +0x370 node whose time has come (0x2712 re-lays
 // the formation via 0x46E620) and free it.
 MATCH_FUNC(0x46FB80)
-void C_vt620A64::M_46FB80()
+void C_vt620A64::FireEvents_46FB80()
 {
-    if (count_394 <= 0)
+    if (event_count_394 <= 0)
         return;
     unsigned now = World()->world_time_10;
-    TUGNode* n = list_370.next_1c;
-    while (n != &list_370) {
+    TUGNode* n = events_370.next_1c;
+    while (n != &events_370) {
         if (n->time_18 > now) {
             n = n->next_1c;
             continue;
         }
         TUGNode* next = n->next_1c;
         if (n->type_00 == 0x2712)
-            M_46E620(n->arg_08);
-        count_394--;
+            DropTarget_46E620(n->arg_08);
+        event_count_394--;
         n->next_1c->prev_20 = n->prev_20;
         n->prev_20->next_1c = n->next_1c;
         sub_5F90B0(n);
@@ -2147,11 +2147,11 @@ int C_vt620A64::AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned
     n->arg_08 = a3;
     n->pos_0c = *pos;
     n->time_18 = time;
-    n->next_1c = &list_370;
-    n->prev_20 = list_370.prev_20;
-    list_370.prev_20->next_1c = n;
-    list_370.prev_20 = n;
-    count_394++;
+    n->next_1c = &events_370;
+    n->prev_20 = events_370.prev_20;
+    events_370.prev_20->next_1c = n;
+    events_370.prev_20 = n;
+    event_count_394++;
     return 1;
 }
 
@@ -2194,7 +2194,7 @@ void C_vt620A64::SortNear_46FCC0(int* ids, int n)
 // 0x470D00 — for every live member: unit slots +0xB0 and +0x258, then reset
 // its 0x30-byte record.
 MATCH_FUNC(0x470D00)
-void C_vt620A64::M_470D00()
+void C_vt620A64::HaltMembers_470D00()
 {
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
@@ -2461,19 +2461,19 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
         Ord46FE80(this)->range_14 = flag;
         Ord46FE80(this)->radius_18 = 0;
     } else {
-        target_34C = t->field_04;
+        target_34C = t->id_04;
         field_350 = 1;
         Assign46FE80(*(Vector3*)pos_354, t->CopyE4_407CB0());
         range_360 = flag + 2.0f;
-        TUGFoot* m = (TUGFoot*)t->field_08;
-        field_364 = Hyp46FE80(m->r_34, m->r_38);
+        TUGFoot* m = (TUGFoot*)t->master_08;
+        target_radius_364 = Hyp46FE80(m->r_34, m->r_38);
     }
     TPtList_4A6ED0 list(-1);
     C_vt62D238* w = World();
     C_cluster_483790* pf = ((TUGObj74_46FE80*)w->obj_74)->Find_487370(((TUGNear_46FE80*)nearest_B8)->type_08);
     if (pf)
         pf->FindPath_483F00((C_cluster_483790_Path*)&list, NB46FE80(this)->x_38, NB46FE80(this)->y_3c, x, z,
-                            NB46FE80(this)->type_08->r_34 + field_364, flag, NB46FE80(this)->owner_0c, 0, 0);
+                            NB46FE80(this)->type_08->r_34 + target_radius_364, flag, NB46FE80(this)->owner_0c, 0, 0);
     else {
         TUGNear_46FE80* nb = NB46FE80(this);
         g_66fa50.Find_4A83B0((int)nb->x_38, (int)nb->y_3c, (int)x, (int)z, (C_vt61CE24*)nb, flag,
@@ -2497,7 +2497,7 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
             World()->RemovePath_5EAD90(p);
         u->M_408060(t, x, z, 1.0f);
     }
-    field_33C = order;
+    order_33C = order;
     { unsigned int* f = &flags_FC; *f |= g_620970; }
     return 1;
 }
@@ -2549,7 +2549,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         off = s->pos_1c - u->CopyE4_407CB0();
         dist = (float)sqrt(off.x * off.x + off.z * off.z);
     }
-    if (dist <= 1e-7f && s->field_2c == 3) {
+    if (dist <= 1e-7f && s->kind_2c == 3) {
         Clear_46C730(i);
         float z = s->pos_1c.z;
         float x = s->pos_1c.x;
@@ -2559,15 +2559,15 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         return;
     }
     if (*(int*)&recs_DC[i].b_18.y > 10) {
-        Place_46C560(u->field_04, -1, 2, u->CopyE4_407CB0(), 1.0f, 0);
+        Place_46C560(u->id_04, -1, 2, u->CopyE4_407CB0(), 1.0f, 0);
         u->Stop_48F830();
         flags_FC |= g_620958[9];
         return;
     }
     int r = CanJoin_46C4B0(id);
     if (r == 1) {
-        if (s->field_2c == 3)
-            s->field_2c = 0;
+        if (s->kind_2c == 3)
+            s->kind_2c = 0;
     } else if (r == 0) {
         if (u->M_408C20(1) == 0 && u->M_408B90() != 4 && u->M_408B90() != 5
             && u->M_408B90() != 11 && u->Moving_48F7F0() == 1)
@@ -2575,21 +2575,21 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         Clear_46C730(i);
         return;
     }
-    if ((unsigned)s->field_28 < World()->world_time_10) {
-        if (s->field_2c == 1) {
-            s->field_2c = 2;
+    if ((unsigned)s->stamp_28 < World()->world_time_10) {
+        if (s->kind_2c == 1) {
+            s->kind_2c = 2;
             u->Stop_48F830();
         }
         int faced = 0;
-        if (s->field_2c == 2) {
+        if (s->kind_2c == 2) {
             if (Done_488680() == 0) {
                 u->SetLocation_48CF00(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
                 u->Face_48F190((Vector3*)&dir_10, (Vector3*)pad_1c);
                 faced = 1;
             }
-            s->field_2c = 3;
+            s->kind_2c = 3;
         }
-        if (s->field_2c == 3) {
+        if (s->kind_2c == 3) {
             u->M_4921F0();
             if (faced == 1)
                 u->Face_48F190((Vector3*)&dir_10, (Vector3*)pad_1c);
@@ -2599,7 +2599,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
     }
     Scan_48BAF0(u, u->CopyE4_407CB0(), s->pos_1c, g_66d654, g_66d650, 1, 1.0f);
     if (g_66e3f4 > 0) {
-        TUGList_4701F0* p = (TUGList_4701F0*)M_4887C0();
+        TUGList_4701F0* p = (TUGList_4701F0*)CurPath_4887C0();
         if (p) {
             int n = p->count_0c;
             p->GetAt_4A6EE0(n - 1) - s->pos_1c;
@@ -2610,10 +2610,10 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         if (path) {
             int res = 3;
             if (u->CanStand_48D680(s->pos_1c.x, s->pos_1c.z, ids_D8, count_D0) == 1) {
-                TUGMaster* m = (TUGMaster*)u->field_08;
+                TUGMaster* m = (TUGMaster*)u->master_08;
                 res = sub_4A7720(u->CopyE4_407CB0(), &s->pos_1c, m->field_34, 0, -1, ids_D8,
                                  count_D0, 0, 0, path,
-                                 (int)World()->tbl_60[m->field_6e], 0, field_C8);
+                                 (int)World()->tbl_60[m->field_6e], 0, player_C8);
             }
             Vector3 d;
             d = s->pos_1c;
@@ -2635,10 +2635,10 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                     d = u->CopyE4_407CB0() + dir * (float)k;
                     if (u->CanStand_48D680(d.x, d.z, ids_D8, count_D0)) {
                         ((TUGList_4701F0*)path)->count_0c = 0;
-                        TUGMaster* m = (TUGMaster*)u->field_08;
+                        TUGMaster* m = (TUGMaster*)u->master_08;
                         res = sub_4A7720(u->CopyE4_407CB0(), &d, m->field_34, 0, -1, ids_D8,
                                          count_D0, 0, 0, path,
-                                         (int)World()->tbl_60[m->field_6e], 0, field_C8);
+                                         (int)World()->tbl_60[m->field_6e], 0, player_C8);
                     }
                 }
                 if (res != 1) {
@@ -2646,10 +2646,10 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                         d = *(Vector3*)pos_04;
                         if (u->CanStand_48D680(d.x, d.z, ids_D8, count_D0) == 1) {
                             ((TUGList_4701F0*)path)->count_0c = 0;
-                            TUGMaster* m = (TUGMaster*)u->field_08;
+                            TUGMaster* m = (TUGMaster*)u->master_08;
                             res = sub_4A7720(u->CopyE4_407CB0(), &d, m->field_34, 0, -1, ids_D8,
                                              count_D0, 0, 0, path,
-                                             (int)World()->tbl_60[m->field_6e], 0, field_C8);
+                                             (int)World()->tbl_60[m->field_6e], 0, player_C8);
                         }
                     }
                     if (res != 1 && res != 2) {
@@ -2679,14 +2679,14 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                     }
                 }
                 if (u->SetPath_48EEB0(path, -1, 0, 0) == 1) {
-                    Place_46C560(u->field_04, ((TUGList_4701F0*)path)->field_08, 0, d, 3.0f, 3.0f);
+                    Place_46C560(u->id_04, ((TUGList_4701F0*)path)->field_08, 0, d, 3.0f, 3.0f);
                     goto done;
                 }
             }
         }
         World()->RemovePath_5EAD90(path);
     done:
-        s->field_2c = 0;
+        s->kind_2c = 0;
         u->Stop_48F830();
         Count_46C750(i);
         return;
@@ -2701,12 +2701,12 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
     u->Rotate_48F6A0(ang);
     Vector3 step;
     step = u->Project_492040(&to, World()->DeltaSec_5EB2F0());
-    s->field_2c = ((C_cluster_489C60*)this)->Side_489DD0(&s->pos_1c, &u->CopyE4_407CB0(), &step, (int)this);
-    if (s->field_2c == 2) {
+    s->kind_2c = ((C_cluster_489C60*)this)->Side_489DD0(&s->pos_1c, &u->CopyE4_407CB0(), &step, (int)this);
+    if (s->kind_2c == 2) {
         u->Stop_48F830();
         u->M_4921F0();
-    } else if (dist <= *(float*)&((TUGMaster*)u->field_08)->field_34) {
-        u->SetPathZ_48F490(*(float*)&field_B0);
+    } else if (dist <= *(float*)&((TUGMaster*)u->master_08)->field_34) {
+        u->SetPathZ_48F490(path_z_B0);
         u->UseC8_4921D0();
     } else {
         flags_FC |= g_620958[9];
@@ -2740,9 +2740,9 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
 // mode 1) when +0xF4 is clear, else reset the target block. The flag updates
 // go through a pointer, which keeps the original's reload/store order.
 MATCH_FUNC(0x470DA0)
-int C_vt620A64::M_470DA0(int* done)
+int C_vt620A64::CheckDone_470DA0(int* done)
 {
-    if (Check_94(1) == 1 && field_F4 == 0) {
+    if (Check_94(1) == 1 && pending_F4 == 0) {
         *done = 1;
         return 0;
     }
@@ -2751,13 +2751,13 @@ int C_vt620A64::M_470DA0(int* done)
         return 0;
     }
     if (field_B4 == 0 && M_4886C0() == 0) {
-        field_33C = -1;
+        order_33C = -1;
         unsigned* pf = &flags_FC;
         *pf &= ~g_620960;
-        if (field_F4 == 0) {
+        if (pending_F4 == 0) {
             unsigned* pg = &flags_FC;
             *pg |= g_62096c;
-            M_472170(form_F0, 1, -1, ids_D8, count_D0);
+            MoveToSlots_472170(form_F0, 1, -1, ids_D8, count_D0);
             return 1;
         }
         field_350 = -1;
@@ -2766,7 +2766,7 @@ int C_vt620A64::M_470DA0(int* done)
         pos_354[1] = 0.0f;
         pos_354[2] = 0.0f;
         range_360 = 0.0f;
-        field_364 = 0;
+        target_radius_364 = 0;
     }
     return 0;
 }
@@ -2864,7 +2864,7 @@ extern int g_66d4c0[];
 WIP_FUNC(0x470EA0)
 int C_vt620A64::Step_470EA0(int* done)
 {
-    if (field_F4 == 1)
+    if (pending_F4 == 1)
         return 0;
     C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
     if (lead == 0)
@@ -2890,19 +2890,19 @@ int C_vt620A64::Step_470EA0(int* done)
     TUGPlanner* planner = *(TUGPlanner**)((char*)World() + 0x1e4);
     for (int k = 0; k < 4; k++) {
         C_cluster_469D80* rk = ranks_174.Find_46A500(k);
-        if (rk == 0 || rk->count_C <= 0 || !((*(float*)&rk->field_1C) > 0.0f))
+        if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
             continue;
-        if (rk->InRange_469E10(t, (*(float*)&rk->field_1C), g_6209d8) == 0)
+        if (rk->InRange_469E10(t, rk->radius_1c, g_6209d8) == 0)
             continue;
         int n = rk->count_C;
-        memcpy(g_66d4c0, rk->arr_14, n * 4);
-        if ((*(float*)&rk->field_1C) >= 7.0f)
-            Order_471E30(g_66d4c0, n, t->field_04, 1);
+        memcpy(g_66d4c0, rk->ids_14, n * 4);
+        if (rk->radius_1c >= 7.0f)
+            Order_471E30(g_66d4c0, n, t->id_04, 1);
         else {
             TFormSaved* sv = (TFormSaved*)saved_340;
-            planner->M_43FAC0(this, g_66d4c0, n, t, sv, field_A8->field_10, (*(float*)&rk->field_1C));
+            planner->M_43FAC0(this, g_66d4c0, n, t, sv, orders_A8->field_10, rk->radius_1c);
             if (sv->count_00 <= 0)
-                Order_471E30(g_66d4c0, n, t->field_04, 1);
+                Order_471E30(g_66d4c0, n, t->id_04, 1);
             else
                 Order_471F60(sv, g_66d4c0, n);
         }
@@ -2910,8 +2910,8 @@ int C_vt620A64::Step_470EA0(int* done)
     if (field_350 == 1) {
         Vector3 d = t->CopyE4_407CB0() - *(Vector3*)pos_354;
         if ((float)sqrt(d.z * d.z + d.x * d.x) > 1.0f) {
-            char c = ((TUnitFC*)t)->M_fc(lead->field_0C);
-            if (c != 0xf && !(c == (char)0x80 && ((TUGMaster2*)t->field_08)->byte_6d != 0)) {
+            char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
+            if (c != 0xf && !(c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d != 0)) {
                 M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
                 return 0;
             }
@@ -2935,9 +2935,9 @@ int C_vt620A64::Step_470EA0(int* done)
     int n = count_D0;
     memcpy(g_66d4c0, ids_D8, n * 4);
     TFormSaved* sv = (TFormSaved*)saved_340;
-    planner->M_43FAC0(this, ids_D8, count_D0, t, sv, field_A8->field_10, range_360);
+    planner->M_43FAC0(this, ids_D8, count_D0, t, sv, orders_A8->field_10, range_360);
     if (sv->count_00 <= 0)
-        Order_471E30(g_66d4c0, n, t->field_04, 1);
+        Order_471E30(g_66d4c0, n, t->id_04, 1);
     else
         Order_471F60(sv, g_66d4c0, n);
     return 1;
@@ -2964,18 +2964,18 @@ int C_vt620A64::Attack_471A90(int* done)
             if (u != 0) {
                 u->M_4088A0();
                 u->Halt_48F170();
-                if (field_33C == 0x2713)
-                    u->Order_408370(t, t->field_38, t->field_3C, t->field_40, 0, 3);
+                if (order_33C == 0x2713)
+                    u->Order_408370(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40, 0, 3);
                 else
-                    u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+                    u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
             }
         }
     }
-    field_33C = -1;
+    order_33C = -1;
     Reset_471BE0();
     unsigned* pf = &flags_FC;
     *pf &= ~g_620960;
-    return field_F4 == 0;
+    return pending_F4 == 0;
 }
 
 // 0x471BE0 — slot +0x80, then clear the order/target block.
@@ -2983,20 +2983,20 @@ MATCH_FUNC(0x471BE0)
 void C_vt620A64::Reset_471BE0()
 {
     slot_32();
-    field_33C = -1;
+    order_33C = -1;
     field_350 = -1;
     target_34C = -1;
     pos_354[0] = 0;
     pos_354[1] = 0;
     pos_354[2] = 0;
     range_360 = 0;
-    field_364 = 0;
+    target_radius_364 = 0;
 }
 
 // 0x471C30 — stop every unit of the +0xEC layout that the +0xF0 layout
 // no longer holds (slots +0x290, +0x2D4).
 MATCH_FUNC(0x471C30)
-void C_vt620A64::M_471C30()
+void C_vt620A64::StopDropped_471C30()
 {
     if (form_EC != 0 && form_F0 != 0) {
         TFormSlot* s = form_EC->slots_0c;
@@ -3032,13 +3032,13 @@ void C_vt620A64::Path_471CB0()
                 if (path == 0)
                     continue;
                 Vector3* p = &s[i].pos_1c;
-                TUGMaster* m = (TUGMaster*)u->field_08;
+                TUGMaster* m = (TUGMaster*)u->master_08;
                 int res = sub_4A7720(u->CopyE4_407CB0(), p, m->field_34, 0, -1, ids_D8,
                                      count_D0, 0, 0, path,
-                                     (int)World()->tbl_60[m->field_6e], 0, field_C8);
+                                     (int)World()->tbl_60[m->field_6e], 0, player_C8);
                 if (res != 4 && res != 3 && res != 0 && ((TUGPath*)path)->count_0c >= 2) {
                     if (u->SetPath_48EEB0(path, -1, 0, 0) == 1)
-                        Place_46C560(u->field_04, ((TUGPath*)path)->field_08, 1, *p, 0, 0);
+                        Place_46C560(u->id_04, ((TUGPath*)path)->field_08, 1, *p, 0, 0);
                 } else
                     World()->RemovePath_5EAD90(path);
             }
@@ -3058,10 +3058,10 @@ void C_vt620A64::Order_471E30(int* ids, int n, int targetId, int remove)
             C_vt61CE24* u = World()->GetObject_5EA420(*ids);
             if (*ids != -1 && u != 0 && ((T52BDA0*)u)->Get_52BDA0() != 0) {
                 if (remove == 1)
-                    Remove_46BE70(u->field_04);
+                    Remove_46BE70(u->id_04);
                 u->Stop_48F830();
-                u->M_408060(t, t->field_38, t->field_3C, t->field_40);
-                if (M_46F770(u->field_04) == 1 && ((TUnitSpeed*)u)->Speed_118() > 1e-07f) {
+                u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+                if (IsResponder_46F770(u->id_04) == 1 && ((TUnitSpeed*)u)->Speed_118() > 1e-07f) {
                     float d = u->Dist_52B460(t);
                     int ms = (int)(d / ((TUnitSpeed*)u)->Speed_118()) * 1000;
                     ((T52BDA0*)u)->Get_52BDA0()->M_416E90(ms + ms);
@@ -3090,21 +3090,21 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
             u->Stop_48F830();
             TWorldPath* path = World()->AddPath_5EACE0();
             if (path != 0) {
-                g_66c9b8[0] = u->field_04;
-                g_66c9b8[1] = t->field_04;
-                TUGMaster* m = (TUGMaster*)u->field_08;
+                g_66c9b8[0] = u->id_04;
+                g_66c9b8[1] = t->id_04;
+                TUGMaster* m = (TUGMaster*)u->master_08;
                 int res = sub_4A7720(u->CopyE4_407CB0(), &r[i].pos_0c, m->field_34, 0,
-                                     t->field_04, g_66c9b8, 2, 0, 0, path,
-                                     (int)World()->tbl_60[m->field_6e], 0, field_C8);
+                                     t->id_04, g_66c9b8, 2, 0, 0, path,
+                                     (int)World()->tbl_60[m->field_6e], 0, player_C8);
                 if (res != 1 && res != 2) {
                     World()->RemovePath_5EAD90(path);
                     path = 0;
                 } else
                     u->SetPending_48EFC0(path, r[i].field_04, 0, 0);
             }
-            Remove_46BE70(u->field_04);
-            u->M_408060(t, t->field_38, t->field_3C, t->field_40);
-            if (M_46F770(u->field_04) == 1 && ((TUnitSpeed*)u)->Speed_118() > 1e-07f) {
+            Remove_46BE70(u->id_04);
+            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
+            if (IsResponder_46F770(u->id_04) == 1 && ((TUnitSpeed*)u)->Speed_118() > 1e-07f) {
                 float d = path != 0 ? (((TUGPath*)path)->M_4A70C0(), ((TUGPath*)path)->dist_18)
                                     : u->Dist_52B460(t);
                 int ms = (int)(d / ((TUnitSpeed*)u)->Speed_118()) * 1000;
@@ -3117,7 +3117,7 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
 // 0x472170 — move the units of layout f to their slots (mode 1) or at the
 // target (mode 9); slots of type 3 only take the mode-9 target order.
 MATCH_FUNC(0x472170)
-void C_vt620A64::M_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n)
+void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n)
 {
     if (f == 0)
         return;
@@ -3131,19 +3131,19 @@ void C_vt620A64::M_472170(C_cluster_465B10* f, int mode, int targetId, int* ids,
         C_vt61CE24* u = World()->GetObject_5EA420(s[i].id_00);
         if (u == 0)
             continue;
-        if (s[i].field_2c == 3) {
+        if (s[i].kind_2c == 3) {
             if (mode == 9 && t != 0)
-                u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+                u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
             continue;
         }
         TWorldPath* path = World()->AddPath_5EACE0();
         if (path == 0)
             continue;
         Vector3* p = &s[i].pos_1c;
-        TUGMaster* m = (TUGMaster*)u->field_08;
+        TUGMaster* m = (TUGMaster*)u->master_08;
         int res = sub_4A7720(u->CopyE4_407CB0(), p, m->field_34, 0, -1, ids_D8,
                              count_D0, 0, 0, path,
-                             (int)World()->tbl_60[m->field_6e], 0, field_C8);
+                             (int)World()->tbl_60[m->field_6e], 0, player_C8);
         if (res == 4 || res == 3 || res == 0 || ((TUGPath*)path)->count_0c < 2) {
             World()->RemovePath_5EAD90(path);
             path = 0;
@@ -3157,14 +3157,14 @@ void C_vt620A64::M_472170(C_cluster_465B10* f, int mode, int targetId, int* ids,
         if (mode == 1)
             u->M_408060(0, s[i].pos_1c.x, s[i].pos_1c.z, s[i].pos_1c.y);
         else if (mode == 9 && t != 0)
-            u->M_408060(t, t->field_38, t->field_3C, t->field_40);
+            u->M_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
     }
 }
 
 // 0x472380 — hand every unit in range of target over to it (0x46BE70 +
 // slot +0xA0). Note: a missing unit does not advance i (original behaviour).
 MATCH_FUNC(0x472380)
-void C_vt620A64::M_472380(C_vt61CE24* target)
+void C_vt620A64::HandOver_472380(C_vt61CE24* target)
 {
     if (target != 0) {
         int i = 0;
@@ -3174,7 +3174,7 @@ void C_vt620A64::M_472380(C_vt61CE24* target)
                 float d = u->Dist_52B460(target);
                 if (u->F_474800() >= d) {
                     Remove_46BE70(ids_D8[i]);
-                    u->M_408060(target, target->field_38, target->field_3C, target->field_40);
+                    u->M_408060(target, target->world_x_38, target->world_y_alias_3c, target->world_z_40);
                 } else
                     i++;
             }
@@ -3279,13 +3279,13 @@ int C_vt620A64::Grow_472700(int n)
 MATCH_FUNC(0x4727D0)
 void C_vt620A64::ClearList_4727D0()
 {
-    TUGNode* n = list_370.next_1c;
-    while (n != &list_370) {
+    TUGNode* n = events_370.next_1c;
+    while (n != &events_370) {
         TUGNode* next = n->next_1c;
         sub_5F90B0(n);
         n = next;
     }
-    count_394 = 0;
+    event_count_394 = 0;
 }
 
 // 0x472820 — reseed the +0x36C timer to rand() % 750 (callers reset it once
@@ -3293,7 +3293,7 @@ void C_vt620A64::ClearList_4727D0()
 MATCH_FUNC(0x472820)
 void C_vt620A64::RandTimer_472820()
 {
-    field_36C = (unsigned int)rand_5FCA45() % 750;
+    timer_36C = (unsigned int)rand_5FCA45() % 750;
 }
 
 // 0x472840 — +0xB8 = the live member closest to the group centre +0x04.
@@ -3377,12 +3377,12 @@ int C_vt620A64::SetRadii_4885E0(float a, float b)
 MATCH_FUNC(0x488640)
 void C_vt620A64::SetPeriod_488640(float v)
 {
-    field_A0 = v;
+    period_A0 = v;
     if (v == 0.0f) {
-        field_A4 = 3.402823466e+38F;
+        rate_A4 = 3.402823466e+38F;
         return;
     }
-    field_A4 = 6.2831855f / v;
+    rate_A4 = 6.2831855f / v;
 }
 
 // 0x488680 — slot +0x78: 1 while the +0x64 vector has a non-zero length.
@@ -3397,7 +3397,7 @@ int C_vt620A64::Done_488680()
 MATCH_FUNC(0x4886C0)
 int C_vt620A64::M_4886C0()
 {
-    char* p = (char*)field_A8;
+    char* p = (char*)orders_A8;
     if (!p)
         return 0;
     int v = *(int*)(p + 0x1c);
@@ -3415,11 +3415,11 @@ void C_vt620A64::M_4886F0()
 
 // 0x488710 — slot +0x7C, then reset the head of the +0xA8 order list.
 MATCH_FUNC(0x488710)
-void C_vt620A64::M_488710()
+void C_vt620A64::ResetOrder_488710()
 {
     slot_31();
-    if (field_A8)
-        ((TUGOrder*)field_A8)->M_4A6990();
+    if (orders_A8)
+        ((TUGOrder*)orders_A8)->Reset_4A6990();
 }
 
 // 0x488730 — drop finished orders off the front of the +0xA8 list up to the
@@ -3428,11 +3428,11 @@ void C_vt620A64::M_488710()
 // The early-out tests read the +0xA8 field, not the local: VC6 then keeps
 // the loop-entry null test and the 2 stays an immediate in the loop.
 MATCH_FUNC(0x488730)
-void C_vt620A64::M_488730()
+void C_vt620A64::PopOrders_488730()
 {
-    if (!field_A8 || !((TUGOrder*)field_A8)->next_04)
+    if (!orders_A8 || !((TUGOrder*)orders_A8)->next_04)
         return;
-    TUGOrder* p = (TUGOrder*)field_A8;
+    TUGOrder* p = (TUGOrder*)orders_A8;
     TUGOrder* n;
     for (; p; p = n) {
         if (p->kind_0c == 2 || !p->next_04)
@@ -3441,24 +3441,24 @@ void C_vt620A64::M_488730()
         p->next_04 = 0;
         delete p;
     }
-    field_A8 = (TUGA8*)p;
+    orders_A8 = (TUGA8*)p;
     if (!p)
         return;
     if (p->kind_0c == 2) {
-        ((TUGOrder*)field_A8)->field_18 = 1;
-        ((TUGOrder*)field_A8)->field_1c = 2;
-        ((TUGOrder*)field_A8)->field_2c = 10;
+        ((TUGOrder*)orders_A8)->field_18 = 1;
+        ((TUGOrder*)orders_A8)->field_1c = 2;
+        ((TUGOrder*)orders_A8)->field_2c = 10;
     } else {
-        p->M_4A6990();
+        p->Reset_4A6990();
     }
 }
 
 // 0x4887C0 — the current order's path: +0x10, else looked up by id +0x14.
 MATCH_FUNC(0x4887C0)
-TUG4887C0* C_vt620A64::M_4887C0()
+TUG4887C0* C_vt620A64::CurPath_4887C0()
 {
-    if (field_A8) {
-        TUGOrderEnt* e = ((TUGOrder*)field_A8)->Cur_4A6A30();
+    if (orders_A8) {
+        TUGOrderEnt* e = ((TUGOrder*)orders_A8)->Cur_4A6A30();
         if (e) {
             if (e->path_10)
                 return (TUG4887C0*)e->path_10;
@@ -3472,11 +3472,11 @@ TUG4887C0* C_vt620A64::M_4887C0()
 // 0x488800 — the current order's path is finished: its step reached the last
 // node (path from +0x10, else looked up by id +0x14 in the world).
 MATCH_FUNC(0x488800)
-int C_vt620A64::M_488800()
+int C_vt620A64::PathDone_488800()
 {
-    if (!field_A8)
+    if (!orders_A8)
         return 0;
-    TUGOrderEnt* e = ((TUGOrder*)field_A8)->Cur_4A6A30();
+    TUGOrderEnt* e = ((TUGOrder*)orders_A8)->Cur_4A6A30();
     if (!e)
         return 0;
     TWorldPath* path = e->path_10;

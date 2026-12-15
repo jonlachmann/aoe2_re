@@ -58,7 +58,7 @@ public:
     void Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
                      unsigned char a, unsigned char b, unsigned char c, unsigned char d);
     int Argc_4107E0();
-    void M_4106F0();              // 0x4106F0 kind 3: refresh value_08 through fn_10
+    void Refresh_4106F0();              // 0x4106F0 kind 3: refresh value_08 through fn_10
     void Reset_410700();          // 0x410700 kind 2: drop the memoized result
     int Call_410710(int a, int b, int c, int d);
 };
@@ -105,7 +105,7 @@ public:
 class C_cluster_40F0C0_Rule {
 public:
     int field_0;
-    int field_4;                  // +4
+    int active_4;                  // +4
     int pad_8;
     unsigned char lhs_end;        // +0xc
     unsigned char rhs_end;        // +0xd
@@ -123,14 +123,14 @@ public:
     char pad_1c[0x34 - 0x1c];
     C_cluster_40F0C0_SymTab syms; // +0x34
     char pad_35[0x3c - 0x35];
-    C_cluster_40F0C0_SymTab** symtabs; // +0x3c per-context name tables (index field_1D8)
+    C_cluster_40F0C0_SymTab** symtabs; // +0x3c per-context name tables (index ctx_1D8)
     int depth;                    // +0x40
     C_cluster_40F0C0_Rule rule;   // +0x44
     C_cluster_40F0C0_Node nodes[16]; // +0x54
     int field_1D4;                // +0x1d4
-    int field_1D8;                // +0x1d8
+    int ctx_1D8;                // +0x1d8
     int field_1DC;                // +0x1dc
-    int field_1E0;                // +0x1e0 strings allowed
+    int loadFlag_1E0;             // +0x1e0 #load-if load flag (strings allowed)
     int state;                    // +0x1e4 token kind (1 word, 2 '(', 3 ')', 4 string)
     char token[0x100];            // +0x1e8
     char* tokp;                   // +0x2e8
@@ -139,11 +139,11 @@ public:
     char* cur;                    // +0x3f0
     const char* name_3f4;         // +0x3f4 current file name
     int line_no;                  // +0x3f8
-    int field_3FC;                // +0x3fc
+    int errorOut_3FC;                // +0x3fc
     int inc_depth;                // +0x400
     C_cluster_40F0C0_Inc inc[10]; // +0x404
     int field_EA4;                // +0xEA4 #load-if nesting depth (max 0x32)
-    int cond_stack[0x32];         // +0xEA8 saved field_1E0 per #load-if level
+    int cond_stack[0x32];         // +0xEA8 saved loadFlag_1E0 per #load-if level
     void (*fn_F70)(char* out, char* name); // +0xF70 cdecl callback (load-random entries)
 
     short Intern_40F0C0(const char* name);

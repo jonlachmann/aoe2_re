@@ -59,7 +59,7 @@ public:
     TDrawArea* field_b80;         // +0xB80
 };
 #define CFG_500940 ((char*)g_6645c4->field_24 + 0xe49)
-#define CD_500940() ((char*)((S4BE010*)g_6645c4->field_1D4)->M_4BE010(0, (int)"CDPath"))
+#define CD_500940() ((char*)((S4BE010*)g_6645c4->registry_1D4)->ReadString_4BE010(0, (int)"CDPath"))
 typedef int (__cdecl *SpII_500940)(char*, const char*, int, int);
 typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);
 typedef int (__cdecl *SpSI_500940)(char*, const char*, char*, int);
@@ -127,7 +127,7 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         sub_5FDA2B(fd);
         ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d", CFG_500940, a);
     }
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, path, -1, 1))
         goto fail;
     M_4A3760(path, -1);
@@ -180,7 +180,7 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         field_b78 = new TDrawArea("scr_mm-bak", 1);
         if (!field_b78)
             return;
-        field_b78->M_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        field_b78->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
         if (field_208 && field_b78->Lock_45FD90(0, 1)) {
             field_208->Draw_51EFF0(field_b78, 0, 0, 0, 0);
             field_b78->Unlock_45FE10(0);
@@ -188,12 +188,12 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         field_b7c = new TDrawArea("scr_mm-pic", 1);
         if (!field_b7c)
             return;
-        field_b7c->M_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        field_b7c->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
         field_b78->Blt_460880(field_b7c, 0, 0, 0, 1);
         field_b80 = new TDrawArea("scr_mm-bln", 1);
         if (!field_b80)
             return;
-        field_b80->M_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        field_b80->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
     }
     field_b0c = 1;
     field_afc = 0;
@@ -227,7 +227,7 @@ int C_vt625DA4::Set_501980(int a2, int a3, int a4, int a5, int a6)
 {
     (void)a3; (void)a4; (void)a5; (void)a6;
     if (a2 == 27 || a2 == 32)
-        this->field_AFC = 1;
+        this->done_afc = 1;
     return 0;
 }
 
@@ -245,7 +245,7 @@ MATCH_FUNC(0x503310)
 int C_vt625DA4::Set_503310(int a, int b, int c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
-    field_AFC = 1;
+    done_afc = 1;
     return 1;
 }
 
@@ -256,7 +256,7 @@ public:
     int M_4A6360(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x501960)
-int C_vt625DA4::M_501960(int a1, int a2, int a3, int a4)
+int C_vt625DA4::Action_501960(int a1, int a2, int a3, int a4)
 {
     return ((S4A6360Fwd*)this)->M_4A6360(a1, a2, a3, a4);
 }
@@ -331,24 +331,24 @@ C_vt625DA4_501790::~C_vt625DA4_501790()
 MATCH_FUNC(0x5018A0)
 void C_vt625DA4::Reset_5018A0()
 {
-    field_b78 = 0;
-    field_b7c = 0;
-    field_b80 = 0;
-    field_b84 = 0;
-    field_b28 = 0;
+    back_area_b78 = 0;
+    pic_area_b7c = 0;
+    blend_area_b80 = 0;
+    custom_screen_b84 = 0;
+    shape_b28 = 0;
     field_b30 = 0;
-    field_af4 = 0;
-    field_af8 = 0;
-    field_b2c = 0;
-    field_AFC = 0;
-    field_b04 = 1;
-    field_b08 = 5000;
+    start_time_af4 = 0;
+    elapsed_af8 = 0;
+    seq_list_b2c = 0;
+    done_afc = 0;
+    end_on_sound_b04 = 1;
+    duration_b08 = 5000;
     field_b20 = 0;
-    field_b24 = 0;
-    field_b00 = 0;
-    field_b88 = 0;
+    sound_b24 = 0;
+    timer_running_b00 = 0;
+    custom_created_b88 = 0;
     field_b8c = 0;
-    field_b34 = 0;
+    shape_b34 = 0;
     for (int i = 0; i < 10; i++)
         field_b38[i] = 0;
     field_b60[0] = -1;
@@ -372,41 +372,41 @@ public:
 MATCH_FUNC(0x5019A0)
 int C_vt625DA4::Tick_5019A0()
 {
-    if (field_b0c)
+    if (first_tick_b0c)
     {
-        if (!sub_5FF7F0((char*)field_1c, "Custom", 6))
+        if (!sub_5FF7F0((char*)name_1c, "Custom", 6))
         {
-            field_b0c = 0;
+            first_tick_b0c = 0;
             M_501AF0();
-            field_b0c = 0;
+            first_tick_b0c = 0;
         }
-        else if (!sub_5FF7F0((char*)field_1c, "Multimedia", 10))
+        else if (!sub_5FF7F0((char*)name_1c, "Multimedia", 10))
         {
-            if (!field_b88)
-                M_501EB0();
-            if (field_b84)
+            if (!custom_created_b88)
+                BuildCustom_501EB0();
+            if (custom_screen_b84)
             {
-                field_b88 = 1;
+                custom_created_b88 = 1;
                 return 0;
             }
-            field_b0c = 0;
+            first_tick_b0c = 0;
             M_501AF0();
-            field_b0c = 0;
+            first_tick_b0c = 0;
         }
     }
     Timer_5032B0();
-    M_501B10();
+    Step_501B10();
     if (g_6645c4->field_200 == 0)
         g_6645c4->Hook_421EC0();
-    if (field_b04 == 1 && field_b24 && !field_b24->IsPlaying_520C40())
-        field_AFC = 1;
-    if (field_AFC == 1 && !sub_5FF7F0((char*)field_1c, "Custom", 6))
+    if (end_on_sound_b04 == 1 && sound_b24 && !sound_b24->IsPlaying_520C40())
+        done_afc = 1;
+    if (done_afc == 1 && !sub_5FF7F0((char*)name_1c, "Custom", 6))
     {
-        g_66EA48.M_49F770("Multimedia Screen", 0);
-        if (field_b84)
-            ((T5019A0Obj*)field_b84)->Delete_00(1);
+        g_66EA48.SetCurrentPanel_49F770("Multimedia Screen", 0);
+        if (custom_screen_b84)
+            ((T5019A0Obj*)custom_screen_b84)->Delete_00(1);
         field_b8c = 1;
-        field_b84 = 0;
+        custom_screen_b84 = 0;
         return 0;
     }
     return M_4A1160();
@@ -417,12 +417,12 @@ int C_vt625DA4::Tick_5019A0()
 MATCH_FUNC(0x501AC0)
 void C_vt625DA4::Draw_501AC0()
 {
-    int state = field_38;
+    int state = need_redraw_38;
     if (state == 2)
         Draw_4B9B90();
-    field_38 = state;
-    M_501F70();
-    field_38 = 0;
+    need_redraw_38 = state;
+    DrawSequence_501F70();
+    need_redraw_38 = 0;
 }
 
 // 0x501B10 — step the sequence at elapsed time +0xAF8: start the entries
@@ -455,43 +455,43 @@ struct T501B10Node {
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501B10)
-void C_vt625DA4::M_501B10()
+void C_vt625DA4::Step_501B10()
 {
     char line[0x400];
     char path[0x104];
     T501B10Node* n;
-    for (n = (T501B10Node*)field_b2c; n; n = n->next) {
+    for (n = (T501B10Node*)seq_list_b2c; n; n = n->next) {
         if (!n->d)
             continue;
-        if (n->d->start_1c <= field_af8 && n->d->state_08 == 0) {
+        if (n->d->start_1c <= elapsed_af8 && n->d->state_08 == 0) {
             switch (n->d->kind_04) {
             case 0:
                 n->d->state_08 = 1;
                 n->d->fade_34 = 0;
                 sub_5FCE14(line, "%d s-txt %d (%d) @%d,%d\n", n->d->id_00, n->d->start_1c,
-                           field_af8, n->d->x_0c, n->d->y_10);
+                           elapsed_af8, n->d->x_0c, n->d->y_10);
                 OutputDebugStringA(line);
-                slot_08(field_b70 > 1 ? 1 : 2);
+                SetRedraw_20(fade_mode_b70 > 1 ? 1 : 2);
                 break;
             case 1:
                 n->d->fade_34 = 0;
                 n->d->state_08 = 1;
                 sub_5FCE14(line, "%d s-pic %d (%d) @%d,%d f%d\n", n->d->id_00, n->d->start_1c,
-                           field_af8, n->d->x_0c, n->d->y_10, n->d->frame_24);
+                           elapsed_af8, n->d->x_0c, n->d->y_10, n->d->frame_24);
                 OutputDebugStringA(line);
-                slot_08(field_b70 > 1 ? 1 : 2);
+                SetRedraw_20(fade_mode_b70 > 1 ? 1 : 2);
                 break;
             case 2: {
-                sub_5FCE14(line, "%d s-snd %d (%d)\n", n->d->id_00, n->d->start_1c, field_af8);
+                sub_5FCE14(line, "%d s-snd %d (%d)\n", n->d->id_00, n->d->start_1c, elapsed_af8);
                 OutputDebugStringA(line);
-                C_cluster_520CE0* snd = g_6645c4->field_90;
+                C_cluster_520CE0* snd = g_6645c4->soundManager_90;
                 if (snd) {
                     sub_5FCE14(path, "campaign\\%s", n->d->name_28);
-                    int h = snd->M_521090((int)path, 0, 0, 6);
+                    int h = snd->LoadEx_521090((int)path, 0, 0, 6);
                     if (h != -1) {
                         n->d->state_08 = 2;
                         n->d->sound_30 = h;
-                        snd->M_5215F0(h);
+                        snd->Play_5215F0(h);
                         n->d->time_38 = timeGetTime();
                     } else
                         n->d->state_08 = 4;
@@ -507,35 +507,35 @@ void C_vt625DA4::M_501B10()
         if (n->d->kind_04 == 2 && n->d->state_08 == 2) {
             unsigned now = timeGetTime();
             if (now - n->d->time_38 >= 1000) {
-                C_cluster_520CE0* snd = g_6645c4->field_90;
+                C_cluster_520CE0* snd = g_6645c4->soundManager_90;
                 if (snd) {
                     int h = n->d->sound_30;
-                    if (h != -1 && !snd->M_5217F0(h)) {
+                    if (h != -1 && !snd->IsPlaying_5217F0(h)) {
                         n->d->state_08 = 4;
-                        snd->M_521470(h);
+                        snd->Release_521470(h);
                     }
                 }
                 n->d->time_38 = now;
             }
         }
         unsigned end = n->d->len_20 + n->d->start_1c;
-        if (end <= field_af8 && (n->d->state_08 == 2 || n->d->state_08 == 1)) {
+        if (end <= elapsed_af8 && (n->d->state_08 == 2 || n->d->state_08 == 1)) {
             switch (n->d->kind_04) {
             case 0:
                 n->d->state_08 = 3;
                 n->d->fade_34 = 100;
-                sub_5FCE14(line, "%d e-txt %d (%d) @%d,%d\n", n->d->id_00, end, field_af8,
+                sub_5FCE14(line, "%d e-txt %d (%d) @%d,%d\n", n->d->id_00, end, elapsed_af8,
                            n->d->x_0c, n->d->y_10);
                 OutputDebugStringA(line);
-                slot_08(field_b70 > 1 ? 1 : 2);
+                SetRedraw_20(fade_mode_b70 > 1 ? 1 : 2);
                 break;
             case 1:
                 n->d->state_08 = 3;
                 n->d->fade_34 = 100;
-                sub_5FCE14(line, "%d e-pic %d (%d) @%d,%d f%d\n", n->d->id_00, end, field_af8,
+                sub_5FCE14(line, "%d e-pic %d (%d) @%d,%d f%d\n", n->d->id_00, end, elapsed_af8,
                            n->d->x_0c, n->d->y_10, n->d->frame_24);
                 OutputDebugStringA(line);
-                slot_08(field_b70 > 1 ? 1 : 2);
+                SetRedraw_20(fade_mode_b70 > 1 ? 1 : 2);
                 break;
             case 2:
                 break;
@@ -546,21 +546,21 @@ void C_vt625DA4::M_501B10()
         }
         T501B10Data* d = n->d;
         if (d->state_08 == 1 && d->fade_34 > 0) {
-            int v = (int)(field_af8 - d->start_1c) * 10 / field_b70 * 10 + 1;
+            int v = (int)(elapsed_af8 - d->start_1c) * 10 / fade_mode_b70 * 10 + 1;
             if (v != d->fade_34) {
                 d->fade_34 = v;
-                slot_08(1);
+                SetRedraw_20(1);
             }
         }
         d = n->d;
         if (d->state_08 == 3 && d->fade_34 < 100) {
-            int dt = field_af8 - end;
-            int v = 99 - dt * 10 / field_b70 * 10;
-            if (dt >= field_b70)
+            int dt = elapsed_af8 - end;
+            int v = 99 - dt * 10 / fade_mode_b70 * 10;
+            if (dt >= fade_mode_b70)
                 v = 0;
             if (v != d->fade_34) {
                 d->fade_34 = v;
-                slot_08(1);
+                SetRedraw_20(1);
             }
         }
     }
@@ -576,23 +576,23 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501EB0)
-void C_vt625DA4::M_501EB0()
+void C_vt625DA4::BuildCustom_501EB0()
 {
     T501EB0Node* node;
-    if (field_b2c && !field_AFC)
+    if (seq_list_b2c && !done_afc)
     {
-        node = field_b2c;
+        node = seq_list_b2c;
         while (node)
         {
-            T501EB0Data* d = node->field_00;
-            if (d && d->field_04 == 4 && d->field_28)
+            T501EB0Data* d = node->data_00;
+            if (d && d->kind_04 == 4 && d->text_28)
             {
-                if (!field_b84)
-                    field_b84 = 0;
-                field_b84 = (C_vt621F6C*)new T501EB0Scr(node->field_00->field_28);
-                g_66EA48.M_49F770("Custom Multimedia Screen", 0);
+                if (!custom_screen_b84)
+                    custom_screen_b84 = 0;
+                custom_screen_b84 = (C_vt621F6C*)new T501EB0Scr(node->data_00->text_28);
+                g_66EA48.SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
             }
-            node = node->field_04;
+            node = node->next_04;
         }
     }
 }
@@ -618,24 +618,24 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, 
 extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned fmt);
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x501F70)
-void C_vt625DA4::M_501F70()
+void C_vt625DA4::DrawSequence_501F70()
 {
     T501EB0Node* node;
     T501EB0Data* d;
     int r[4];
     int any;
-    if (!field_b2c || field_AFC)
+    if (!seq_list_b2c || done_afc)
         return;
-    if (field_38 == 2 || field_b70 == 1) {
+    if (need_redraw_38 == 2 || fade_mode_b70 == 1) {
         OutputDebugStringA("RedrawFull\n");
-        for (node = field_b2c; node; node = node->field_04) {
-            d = node->field_00;
-            if (d && d->field_04 == 1) {
+        for (node = seq_list_b2c; node; node = node->next_04) {
+            d = node->data_00;
+            if (d && d->kind_04 == 1) {
                 if (d->field_08 == 2 || d->field_08 == 1) {
-                    if (field_b28 && field_b28->valid_14
-                        && field_20->Lock_45FD90("scr_multim::pe", 1)) {
-                        field_b28->Draw_51EFF0(field_20, d->x_0c, d->y_10, d->field_24, 0);
-                        field_20->Unlock_45FE10("scr_multim::pe");
+                    if (shape_b28 && shape_b28->valid_14
+                        && render_area_20->Lock_45FD90("scr_multim::pe", 1)) {
+                        shape_b28->Draw_51EFF0(render_area_20, d->x_0c, d->y_10, d->frame_24, 0);
+                        render_area_20->Unlock_45FE10("scr_multim::pe");
                     }
                     d->field_08 = 2;
                 } else if (d->field_08 == 3) {
@@ -643,15 +643,15 @@ void C_vt625DA4::M_501F70()
                 }
             }
         }
-        for (node = field_b2c; node; node = node->field_04) {
-            d = node->field_00;
-            if (d && d->field_04 == 0) {
+        for (node = seq_list_b2c; node; node = node->next_04) {
+            d = node->data_00;
+            if (d && d->kind_04 == 0) {
                 if (d->field_08 == 2 || d->field_08 == 1) {
-                    if (d->field_28 && field_20->GetDC_45FE50("scr_multim::pe")) {
-                        SetBkMode(field_20->field_38, 1);
-                        SetTextColor(field_20->field_38, d->field_2c);
+                    if (d->text_28 && render_area_20->GetDC_45FE50("scr_multim::pe")) {
+                        SetBkMode(render_area_20->dc_38, 1);
+                        SetTextColor(render_area_20->dc_38, d->color_2c);
                         int font;
-                        switch (d->field_24) {
+                        switch (d->frame_24) {
                         case 1: font = 0x10; break;
                         case 2: font = 0x14; break;
                         case 3: font = 0x15; break;
@@ -659,11 +659,11 @@ void C_vt625DA4::M_501F70()
                         case 0: font = 0xf; break;
                         default: font = 0xf; break;
                         }
-                        void* old = SelectObject(field_20->field_38, *(void**)g_6645c4->Entry_41F6A0(font));
+                        void* old = SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(font));
                         SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
-                        DrawTextA(field_20->field_38, (const char*)d->field_28, -1, r, 0x10);
-                        SelectObject(field_20->field_38, old);
-                        field_20->ReleaseDC_45FEA0("scr_multim::pe");
+                        DrawTextA(render_area_20->dc_38, (const char*)d->text_28, -1, r, 0x10);
+                        SelectObject(render_area_20->dc_38, old);
+                        render_area_20->ReleaseDC_45FEA0("scr_multim::pe");
                     }
                     d->field_08 = 2;
                 } else if (d->field_08 == 3) {
@@ -673,54 +673,54 @@ void C_vt625DA4::M_501F70()
         }
         return;
     }
-    if (field_b74 == 1) {
-        for (node = field_b2c; node; node = node->field_04) {
-            d = node->field_00;
+    if (draw_mode_b74 == 1) {
+        for (node = seq_list_b2c; node; node = node->next_04) {
+            d = node->data_00;
             if (d && d->field_08 == 3) {
-                if (d->field_34 == 100)
-                    d->field_34 = field_b70 > 1 ? 99 : 0;
+                if (d->fade_34 == 100)
+                    d->fade_34 = fade_mode_b70 > 1 ? 99 : 0;
                 SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
-                if (d->field_34 > 0) {
-                    ((TDrawArea*)field_20)->BlendBlt_462250(r[0], r[1], r, field_b7c, field_b78,
-                                                            field_b80, d->field_34);
+                if (d->fade_34 > 0) {
+                    ((TDrawArea*)render_area_20)->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
+                                                            blend_area_b80, d->fade_34);
                 } else {
-                    field_b78->Blt_460880((TDrawArea*)field_20, r[0], r[1], r, 0);
-                    field_b78->Blt_460880(field_b7c, r[0], r[1], r, 0);
+                    back_area_b78->Blt_460880((TDrawArea*)render_area_20, r[0], r[1], r, 0);
+                    back_area_b78->Blt_460880(pic_area_b7c, r[0], r[1], r, 0);
                     d->field_08 = 4;
                 }
             }
         }
     }
     any = 0;
-    for (node = field_b2c; node; node = node->field_04) {
-        d = node->field_00;
-        if (d && d->field_08 == 1 && d->field_04 == 1) {
+    for (node = seq_list_b2c; node; node = node->next_04) {
+        d = node->data_00;
+        if (d && d->field_08 == 1 && d->kind_04 == 1) {
             any = 1;
-            if (d->field_34 == 0) {
-                if (field_b74 == 2)
-                    field_b7c->Blt_460880(field_b78, 0, 0, 0, 1);
-                if (field_b28 && field_b28->valid_14
-                    && field_b7c->Lock_45FD90((int)"scr_multim::pe", 1)) {
-                    if (field_b74 == 2 && field_208)
-                        field_208->Draw_51EFF0(field_b7c, 0, 0, 0, 0);
-                    field_b28->Size_51EB40(d->field_24, &d->w_14, &d->h_18);
-                    field_b28->Draw_51EFF0(field_b7c, d->x_0c, d->y_10, d->field_24, 0);
-                    field_b7c->Unlock_45FE10((int)"scr_multim::pe");
+            if (d->fade_34 == 0) {
+                if (draw_mode_b74 == 2)
+                    pic_area_b7c->Blt_460880(back_area_b78, 0, 0, 0, 1);
+                if (shape_b28 && shape_b28->valid_14
+                    && pic_area_b7c->Lock_45FD90((int)"scr_multim::pe", 1)) {
+                    if (draw_mode_b74 == 2 && bg_pic_208)
+                        bg_pic_208->Draw_51EFF0(pic_area_b7c, 0, 0, 0, 0);
+                    shape_b28->Size_51EB40(d->frame_24, &d->w_14, &d->h_18);
+                    shape_b28->Draw_51EFF0(pic_area_b7c, d->x_0c, d->y_10, d->frame_24, 0);
+                    pic_area_b7c->Unlock_45FE10((int)"scr_multim::pe");
                 }
-                d->field_34 = field_b70 > 1 ? 1 : 100;
+                d->fade_34 = fade_mode_b70 > 1 ? 1 : 100;
             }
         }
     }
-    for (node = field_b2c; node; node = node->field_04) {
-        d = node->field_00;
-        if (d && d->field_08 == 1 && d->field_04 == 0) {
+    for (node = seq_list_b2c; node; node = node->next_04) {
+        d = node->data_00;
+        if (d && d->field_08 == 1 && d->kind_04 == 0) {
             any = 1;
-            if (d->field_34 == 0) {
-                if (d->field_28 && field_b7c->GetDC_45FE50((int)"scr_multim::pe")) {
-                    SetBkMode((void*)field_b7c->field_38, 1);
-                    SetTextColor((void*)field_b7c->field_38, d->field_2c);
+            if (d->fade_34 == 0) {
+                if (d->text_28 && pic_area_b7c->GetDC_45FE50((int)"scr_multim::pe")) {
+                    SetBkMode((void*)pic_area_b7c->DC_38, 1);
+                    SetTextColor((void*)pic_area_b7c->DC_38, d->color_2c);
                     int font;
-                    switch (d->field_24) {
+                    switch (d->frame_24) {
                     case 1: font = 0x10; break;
                     case 2: font = 0x14; break;
                     case 3: font = 0x15; break;
@@ -728,28 +728,28 @@ void C_vt625DA4::M_501F70()
                     case 0: font = 0xf; break;
                     default: font = 0xf; break;
                     }
-                    void* old = SelectObject((void*)field_b7c->field_38, *(void**)g_6645c4->Entry_41F6A0(font));
+                    void* old = SelectObject((void*)pic_area_b7c->DC_38, *(void**)g_6645c4->Font_41F6A0(font));
                     SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
-                    DrawTextA((void*)field_b7c->field_38, (const char*)d->field_28, -1, r, 0x10);
-                    SelectObject((void*)field_b7c->field_38, old);
-                    field_b7c->ReleaseDC_45FEA0((int)"scr_multim::pe");
+                    DrawTextA((void*)pic_area_b7c->DC_38, (const char*)d->text_28, -1, r, 0x10);
+                    SelectObject((void*)pic_area_b7c->DC_38, old);
+                    pic_area_b7c->ReleaseDC_45FEA0((int)"scr_multim::pe");
                 }
-                d->field_34 = field_b70 > 1 ? 1 : 100;
+                d->fade_34 = fade_mode_b70 > 1 ? 1 : 100;
             }
         }
     }
-    if (field_b74 == 1) {
+    if (draw_mode_b74 == 1) {
         if (!any)
             return;
-        for (node = field_b2c; node; node = node->field_04) {
-            d = node->field_00;
-            if (d && d->field_08 == 1 && d->field_34 > 1) {
+        for (node = seq_list_b2c; node; node = node->next_04) {
+            d = node->data_00;
+            if (d && d->field_08 == 1 && d->fade_34 > 1) {
                 SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
-                if (d->field_34 < 100) {
-                    ((TDrawArea*)field_20)->BlendBlt_462250(r[0], r[1], r, field_b7c, field_b78,
-                                                            field_b80, d->field_34);
+                if (d->fade_34 < 100) {
+                    ((TDrawArea*)render_area_20)->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
+                                                            blend_area_b80, d->fade_34);
                 } else {
-                    field_b7c->Blt_460880((TDrawArea*)field_20, r[0], r[1], r, 1);
+                    pic_area_b7c->Blt_460880((TDrawArea*)render_area_20, r[0], r[1], r, 1);
                     d->field_08 = 2;
                 }
             }
@@ -759,9 +759,9 @@ void C_vt625DA4::M_501F70()
     int level = -1;
     if (!any)
         return;
-    for (node = field_b2c; node; node = node->field_04) {
-        d = node->field_00;
-        if (d && d->field_08 == 1 && d->field_34 > 1) {
+    for (node = seq_list_b2c; node; node = node->next_04) {
+        d = node->data_00;
+        if (d && d->field_08 == 1 && d->fade_34 > 1) {
             int x0 = d->x_0c;
             int y0 = d->y_10;
             int x1 = d->x_0c + d->w_14 - 1;
@@ -774,20 +774,20 @@ void C_vt625DA4::M_501F70()
                 field_b60[2] = x1;
             if (field_b60[3] == -1 || y1 > field_b60[3])
                 field_b60[3] = y1;
-            if (d->field_34 >= 100)
+            if (d->fade_34 >= 100)
                 d->field_08 = 2;
-            level = d->field_34;
+            level = d->fade_34;
         }
     }
     if (level >= 100) {
         SetRect(r, field_b60[0], field_b60[1], field_b60[2], field_b60[3]);
-        field_b7c->Blt_460880((TDrawArea*)field_20, r[0], r[1], r, 1);
+        pic_area_b7c->Blt_460880((TDrawArea*)render_area_20, r[0], r[1], r, 1);
         return;
     }
     if (level != -1) {
         SetRect(r, field_b60[0], field_b60[1], field_b60[2], field_b60[3]);
-        ((TDrawArea*)field_20)->BlendBlt_462250(r[0], r[1], r, field_b7c, field_b78,
-                                                field_b80, level);
+        ((TDrawArea*)render_area_20)->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
+                                                blend_area_b80, level);
     }
 }
 #endif
@@ -809,7 +809,7 @@ class T5027B0 : public C_vt625DA4 {
 public:
     void Add_5027B0(T501B10Data* src);
 };
-#define HEAD5027B0 (*(T5027B0Node**)&field_b2c)
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
 #pragma intrinsic(memset)
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
@@ -866,8 +866,8 @@ void T5027B0::Add_5027B0(T501B10Data* src)
             return;
         }
         if (kind == 3) {
-            field_b04 = 0;
-            field_b08 = src->len_20;
+            end_on_sound_b04 = 0;
+            duration_b08 = src->len_20;
         }
         return;
     }
@@ -909,8 +909,8 @@ void T5027B0::Add_5027B0(T501B10Data* src)
                 }
             } else {
                 if (kind == 3) {
-                    field_b04 = 0;
-                    field_b08 = src->len_20;
+                    end_on_sound_b04 = 0;
+                    duration_b08 = src->len_20;
                 }
                 n->d->name_28 = 0;
             }
@@ -927,42 +927,42 @@ void T5027B0::Add_5027B0(T501B10Data* src)
 // 0x502BA0 — free the sequence list from the tail back to the head: stop
 // each sound entry's sound, free each entry's buffer, entry and node.
 MATCH_FUNC(0x502BA0)
-void C_vt625DA4::M_502BA0()
+void C_vt625DA4::FreeList_502BA0()
 {
-    if (!field_b2c)
+    if (!seq_list_b2c)
         return;
-    T501EB0Node* n = field_b2c;
-    for (T501EB0Node* p = n; p; p = p->field_04)
+    T501EB0Node* n = seq_list_b2c;
+    for (T501EB0Node* p = n; p; p = p->next_04)
         n = p;
     T501EB0Node* cur = n;
-    while (cur != field_b2c) {
-        n = cur->field_08;
+    while (cur != seq_list_b2c) {
+        n = cur->prev_08;
         if (cur) {
-            if (cur->field_00) {
+            if (cur->data_00) {
                 C_cluster_520CE0* snd;
-                if (cur->field_00->field_04 == 2 && cur->field_00->field_08 == 2
-                    && g_6645c4 && (snd = g_6645c4->field_90) != 0) {
-                    int id = cur->field_00->field_30;
+                if (cur->data_00->kind_04 == 2 && cur->data_00->field_08 == 2
+                    && g_6645c4 && (snd = g_6645c4->soundManager_90) != 0) {
+                    int id = cur->data_00->sound_30;
                     if (id != -1) {
-                        snd->M_521720(id);
-                        snd->M_521470(id);
+                        snd->Stop_521720(id);
+                        snd->Release_521470(id);
                     }
                 }
-                if (cur->field_00->field_28)
-                    sub_5F90B0((void*)cur->field_00->field_28);
-                sub_5F90B0(cur->field_00);
+                if (cur->data_00->text_28)
+                    sub_5F90B0((void*)cur->data_00->text_28);
+                sub_5F90B0(cur->data_00);
             }
             sub_5F90B0(cur);
         }
         cur = n;
     }
-    if (field_b2c) {
-        if (field_b2c->field_00) {
-            if (field_b2c->field_00->field_28)
-                sub_5F90B0((void*)field_b2c->field_00->field_28);
-            sub_5F90B0(field_b2c->field_00);
+    if (seq_list_b2c) {
+        if (seq_list_b2c->data_00) {
+            if (seq_list_b2c->data_00->text_28)
+                sub_5F90B0((void*)seq_list_b2c->data_00->text_28);
+            sub_5F90B0(seq_list_b2c->data_00);
         }
-        sub_5F90B0(field_b2c);
+        sub_5F90B0(seq_list_b2c);
     }
 }
 
@@ -987,7 +987,7 @@ int C_vt625DA4::Load_502CB0()
     tmp[0] = 0;
     void* f = sub_5FCE01(name_7e8, "r");
     if (!f) {
-        if (sub_4BE550(0x62696e61, field_b10, tmp, &h)) {
+        if (sub_4BE550(0x62696e61, seq_res_id_b10, tmp, &h)) {
             sub_5FCD00(h);
             f = sub_5FCE01(tmp, "r");
         }
@@ -1014,7 +1014,7 @@ int C_vt625DA4::Load_502CB0()
         sub_5FCD00(f);
     if (tmp[0])
         sub_5FCC68(tmp);
-    M_502E00(data, size);
+    Parse_502E00(data, size);
     if (data)
         sub_5F90B0(data);
     return 1;
@@ -1026,12 +1026,12 @@ int C_vt625DA4::Load_502CB0()
 MATCH_FUNC(0x5032B0)
 void C_vt625DA4::Timer_5032B0()
 {
-    if (field_b00)
-        field_af4 = g_61C3C8() - field_af8;
+    if (timer_running_b00)
+        start_time_af4 = g_61C3C8() - elapsed_af8;
     else
-        field_af8 = g_61C3C8() - field_af4;
-    if (!field_b04 && field_af8 > field_b08)
-        field_AFC = 1;
+        elapsed_af8 = g_61C3C8() - start_time_af4;
+    if (!end_on_sound_b04 && elapsed_af8 > duration_b08)
+        done_afc = 1;
 }
 
 // 0x503320 — slot +0xD0 (focus): base handler, then pause/resume the game
@@ -1039,8 +1039,8 @@ void C_vt625DA4::Timer_5032B0()
 MATCH_FUNC(0x503320)
 void C_vt625DA4::Focus_503320(int on)
 {
-    M_4B9BB0(on);
-    if (field_78)
+    Focus_4B9BB0(on);
+    if (have_focus_78)
         g_6645c4->M_41F920();
     else
         g_6645c4->M_41F8B0();

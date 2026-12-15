@@ -839,7 +839,7 @@ public:
 };
 class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, int a5, int a6); };
 class Pl56BE30 { public: int Get_48F970(); };
-class Dip2_56BE30 { public: void M_58DE30(short id, unsigned char b); };
+class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 struct World56BE30 { char pad_00[0x4c]; Pl56BE30** players_4c; char pad_50[0x68 - 0x50]; Dip2_56BE30* dip_68; };
 struct Player56BE30 { char pad_00[0x8c]; World56BE30* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 struct Type56BE30 { char pad_00[0xb8]; float range_b8; float Range() { return range_b8; } };
@@ -933,14 +933,14 @@ int C_vt6299CC::Notify_56BE30(int a1, int kind, int a3, int a4, int a5)
             if (g_6645c4->Get9BE_4219E0() == 4) {
                 if (self->player_f0->world_8c->players_4c[a3]->Get_48F970() == 0) {
                     Player56BE30* p = self->player_f0;
-                    p->world_8c->dip_68->M_58DE30((short)p->id_9c, 1);
+                    p->world_8c->dip_68->Send103Sub5_58DE30((short)p->id_9c, 1);
                 } else {
                     Player56BE30* p = self->player_f0;
-                    p->world_8c->dip_68->M_58DE30((short)p->id_9c, 0);
+                    p->world_8c->dip_68->Send103Sub5_58DE30((short)p->id_9c, 0);
                 }
             } else {
                 Player56BE30* p = self->player_f0;
-                p->world_8c->dip_68->M_58DE30((short)p->id_9c, 1);
+                p->world_8c->dip_68->Send103Sub5_58DE30((short)p->id_9c, 1);
             }
             break;
         }

@@ -17,6 +17,6 @@ public:
 
     void SetState_54CFB0(unsigned char st);   // 0x54CFB0 slot +0x5C
     char Update_54D120();                     // 0x54D120 update
-    void M_54CF90(unsigned char v);
+    void Activate_54CF90(unsigned char v);
     C_vt629458* D_54CD10(int flags);   // 0x54CD10 scalar deleting dtor
 };

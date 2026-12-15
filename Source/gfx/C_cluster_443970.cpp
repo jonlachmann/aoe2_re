@@ -7,7 +7,7 @@ public:
     void Other_4B9D20();
 };
 MATCH_FUNC(0x4B9E20)
-int C_cluster_443970::M_4B9E20()
+int C_cluster_443970::Ctor_4B9E20()
 {
     ((T4B9D20*)this)->Other_4B9D20();
     *(void**)this = (void*)0x6231A4;
@@ -31,12 +31,12 @@ MATCH_FUNC(0x5C5330)
 C_vt62C7CC_Ctor_5C5330::C_vt62C7CC_Ctor_5C5330()
 {
     *(int*)this = 0x62c7cc;
-    ((C_cluster_443970*)this)->M_5C53B0();
+    ((C_cluster_443970*)this)->Reset_5C53B0();
 }
 #endif
 
 MATCH_FUNC(0x5C53B0)
-void C_cluster_443970::M_5C53B0()
+void C_cluster_443970::Reset_5C53B0()
 {
     for (int i = 0; i < 10; i++) {
         arr_924[i] = 0;
@@ -51,11 +51,11 @@ void C_cluster_443970::M_5C53B0()
 // +0x1BC flags to 1, then return this. Matching needs the first 1-store ahead
 // of the zero stores (VC6 then keeps 1 in ecx while 0 stays in eax).
 MATCH_FUNC(0x4B5950)
-C_cluster_443970* C_cluster_443970::M_4B5950()
+C_cluster_443970* C_cluster_443970::Ctor_4B5950()
 {
     this->Hook_4B9F70();
     field_1bc = 1;
-    field_0 = 0x622B50;
+    vtbl_0 = 0x622B50;
     field_c4 = 0;
     field_1ac = 0;
     field_1b4 = 0;

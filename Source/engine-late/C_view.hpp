@@ -316,32 +316,32 @@ struct ViewMousePtr {
 
 // Virtual slots of the view (vtable 0x62CC3C) reached through a cast.
 struct ViewVt {
-    virtual void slot_00(); virtual void slot_04(); virtual void slot_08(); virtual void slot_0c();
-    virtual void slot_10(); virtual void slot_14(); virtual void slot_18(); virtual void slot_1c();
+    virtual void Destroy_00(); virtual void slot_04(); virtual void SetRect_08(); virtual void SetPos_0c();
+    virtual void slot_10(); virtual void SetActive_14(); virtual void slot_18(); virtual void slot_1c();
     virtual void SetRedraw_20(int a); virtual void slot_24();
     virtual void BeginDraw_28(int a);
     virtual void EndDraw_2c();
-    virtual void slot_30();
-    virtual void slot_34();
-    virtual void slot_38();
-    virtual void slot_3c();
+    virtual void Draw_30();
+    virtual void DrawBackground_34();
+    virtual void DrawOffset_38();
+    virtual void DrawBackground2_3c();
     virtual void slot_40();
     virtual void slot_44();
-    virtual void slot_48();
+    virtual void Input_48();
     virtual void slot_4c();
-    virtual void slot_50();
+    virtual void Resize_50();
     virtual void slot_54();
-    virtual void slot_58();
-    virtual void slot_5c();
-    virtual void slot_60();
-    virtual void slot_64();
-    virtual void slot_68();
+    virtual void Key_58();
+    virtual void Char_5c();
+    virtual void Command_60();
+    virtual void User_64();
+    virtual void Timer_68();
     virtual void slot_6c();
-    virtual void slot_70();
-    virtual void slot_74();
-    virtual void slot_78();
-    virtual void slot_7c();
-    virtual void slot_80();
+    virtual void MouseDown_70();
+    virtual void MouseMove_74();
+    virtual void MouseUp_78();
+    virtual void DoubleClick_7c();
+    virtual void Wheel_80();
     virtual void slot_84();
     virtual void slot_88();
     virtual void slot_8c();
@@ -350,23 +350,23 @@ struct ViewVt {
     virtual void slot_98();
     virtual void slot_9c();
     virtual void slot_a0();
-    virtual void slot_a4();
+    virtual void LeftDoubleClick_a4();
     virtual void slot_a8();
     virtual void slot_ac();
     virtual void slot_b0();
     virtual void slot_b4();
-    virtual void slot_b8();
-    virtual void slot_bc();
-    virtual void slot_c0();
-    virtual void slot_c4();
+    virtual void RightDoubleClick_b8();
+    virtual void OwnKey_bc();
+    virtual void OwnChar_c0();
+    virtual void Notify_c4();
     virtual void slot_c8();
     virtual int Contains_cc(int x, int y);
-    virtual void slot_d0();
-    virtual void slot_d4();
-    virtual void slot_d8();
-    virtual void slot_dc();
+    virtual void Focus_d0();
+    virtual void TabLinks_d4();
+    virtual void LinkTabRing_d8();
+    virtual void HelpText_dc();
     virtual void slot_e0();
-    virtual void slot_e4();
+    virtual void ChildrenOk_e4();
     virtual void slot_e8();
     virtual void slot_ec();
     virtual void slot_f0();
@@ -460,7 +460,7 @@ public:
     ViewDrawArea* render_area;    // +0x20
     ViewRect render_rect;         // +0x24
     char pad_34[0x70 - 0x34];
-    int f70;                      // +0x70 visible
+    int visible_70;                      // +0x70 visible
     char pad_74[4];
     int f78;                      // +0x78
     char pad_7c[0x90 - 0x7c];
@@ -478,7 +478,7 @@ public:
     int scroll_y;                 // +0xFC
     ViewDrawArea* area_100;       // +0x100 area of the running view function (0x5D5050)
     int f104;                     // +0x104
-    ViewObjTable* f108;           // +0x108
+    ViewObjTable* table_108;           // +0x108
     ViewWorld* world;             // +0x10C
     ViewMap* map;                 // +0x110
     short tile_w;                 // +0x114
@@ -504,24 +504,24 @@ public:
     float last_y;                 // +0x140
     unsigned char mode;          // +0x144
     unsigned char mode2;          // +0x145
-    unsigned char f146;           // +0x146 scroll-blit cache valid
+    unsigned char scroll_cache_ok_146;           // +0x146 scroll-blit cache valid
     char pad_147;
-    int f148;                     // +0x148 map rect (0x5D40F0)
-    int f14c;                     // +0x14C
-    int f150;                     // +0x150
-    int f154;                     // +0x154
+    int map_left_148;                     // +0x148 map rect (0x5D40F0)
+    int map_top_14c;                     // +0x14C
+    int map_right_150;                     // +0x150
+    int map_bottom_154;                     // +0x154
     char pad_158[4];
-    void* f15c;                   // +0x15C GetStockObject(6)
-    void* f160;                   // +0x160 CreatePen(0, 1, 0xFF)
-    void* f164;                   // +0x164 GetStockObject(5)
-    class T51E7F0Entry* f168;     // +0x168 "g_wtr.slp" shape
+    void* white_pen_15c;                   // +0x15C GetStockObject(6)
+    void* red_pen_160;                   // +0x160 CreatePen(0, 1, 0xFF)
+    void* null_brush_164;                   // +0x164 GetStockObject(5)
+    class T51E7F0Entry* water_168;     // +0x168 "g_wtr.slp" shape
     unsigned char drag_16c;       // +0x16C pending mouse action (1..9, 0x5DAE90)
     char pad_16d[3];
     int drag_x_170;               // +0x170 drag start
     int drag_y_174;               // +0x174
-    ViewObject* f178;             // +0x178 (0x5D5210)
+    ViewObject* preview_178;             // +0x178 (0x5D5210)
     char pad_17c[0x18c - 0x17c];
-    int f18c;                     // +0x18C TClipSpan* (0x5D3B30)
+    int clip_18c;                     // +0x18C TClipSpan* (0x5D3B30)
     int f190;                     // +0x190
     int f194;                     // +0x194
     ViewSpanSet** spans;          // +0x198 [shape][+0x1B4] tile row spans
@@ -548,13 +548,13 @@ public:
     ViewHit* hit_pool[5];         // +0x310 per-level hit pools (64 each, 1..4)
     int hit_used[5];              // +0x324
     ViewDrawArea* back;           // +0x338 cached back buffer
-    int f33c;                     // +0x33C bits the row table was built for (never stored)
+    int row_bits_33c;                     // +0x33C bits the row table was built for (never stored)
     unsigned char** rows_340;     // +0x340 clip-rect row pointers (0x5D8280)
     int num_rows_344;             // +0x344
-    ViewOverlay* f348;            // +0x348
-    ViewOverlay* f34c;            // +0x34C
-    int f350;                     // +0x350 highlight on
-    int f354;                     // +0x354 highlighted object id
+    ViewOverlay* overlay_348;            // +0x348
+    ViewOverlay* overlay_34c;            // +0x34C
+    int highlight_on_350;                     // +0x350 highlight on
+    int highlight_id_354;                     // +0x354 highlighted object id
     char pad_358[0x360 - 0x358];
     int f360;                     // +0x360
     char pad_364[0x368 - 0x364];
@@ -567,7 +567,7 @@ public:
     void* filter_3e0[17];         // +0x3E0 FilterMaps.dat
     void* loq_424[17];            // +0x424 LoqMaps.dat
     void* light_468[18];          // +0x468 LightMaps.dat
-    void* pattern_4b0[40];        // +0x4B0 PatternMasks.dat
+    unsigned char* pattern_4b0[40]; // +0x4B0 PatternMasks.dat
     struct ViewBlend {            // +0x550 blendomatic.dat, 4 modes of 0xA4 bytes
         int size;                 // +0x00 bytes per tile
         int* bits;                // +0x04 size dwords
@@ -628,18 +628,18 @@ public:
     void Outline_5D8650(struct ViewOutline* s, class TDrawArea* da);
     void FreeAnims_5DB200();
     char Visible_5DB240(int id, char any);
-    void Elev_5DB280(int* h, void** out, int* n);
-    void Elev_5DB400(int* h, void** out, int* n);
-    void Elev_5DB580(int* h, void** out, int* n);
-    void Elev_5DB680(int* h, void** out, int* n);
-    void Elev_5DB780(int* h, void** out, int* n);
-    void Elev_5DB920(int* h, void** out, int* n);
-    void Elev_5DBAD0(int* h, void** out, int* n);
-    void Elev_5DBC70(int* h, void** out, int* n);
-    void Elev_5DBDF0(int* h, void** out, int* n);
-    void Elev_5DBF90(int* h, void** out, int* n);
-    void Elev_5DC0F0(int* h, void** out, int* n);
-    void Elev_5DC270(int* h, void** out, int* n);
+    void Elev_5DB280(int* h, unsigned char** out, int* n);
+    void Elev_5DB400(int* h, unsigned char** out, int* n);
+    void Elev_5DB580(int* h, unsigned char** out, int* n);
+    void Elev_5DB680(int* h, unsigned char** out, int* n);
+    void Elev_5DB780(int* h, unsigned char** out, int* n);
+    void Elev_5DB920(int* h, unsigned char** out, int* n);
+    void Elev_5DBAD0(int* h, unsigned char** out, int* n);
+    void Elev_5DBC70(int* h, unsigned char** out, int* n);
+    void Elev_5DBDF0(int* h, unsigned char** out, int* n);
+    void Elev_5DBF90(int* h, unsigned char** out, int* n);
+    void Elev_5DC0F0(int* h, unsigned char** out, int* n);
+    void Elev_5DC270(int* h, unsigned char** out, int* n);
     void slot08_5D3FE0(int a);   // 0x5D3FE0 shared slot +0x20 body
 
     int Rect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);

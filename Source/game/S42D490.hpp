@@ -5,5 +5,5 @@
 // set, otherwise 1.
 class S42D490 {
 public:
-    int M_42D490();
+    int IsHost_42D490();
 };

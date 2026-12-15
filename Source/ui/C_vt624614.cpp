@@ -90,7 +90,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     field_c24 = -1;
     for (i = 0; i < 7; i++)
         (&field_c00[0])[i] = 0;
-    dd = g_6645c4->field_6c;
+    dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_cred", 0xc38b, 1))
     {
         field_dc = 1;
@@ -111,7 +111,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
         }
         sub_5FDA2B(fh);
     }
-    font = (T4D6120Font*)g_6645c4->Entry_41F6A0(0x1f);
+    font = (T4D6120Font*)g_6645c4->Font_41F6A0(0x1f);
     delay = 0x2f;
     step = 2;
     r = ((T4D6120Reg*)g_66451c)->M_4BE080(0, "Processor Speed");
@@ -138,8 +138,8 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
         sub_5FCE14(name, "credits%d.slp", i + 1);
         field_c00[i] = new T51E7F0Entry(name, i + 0xc3eb);
     }
-    if (g_6645c4->field_90)
-        field_c24 = g_6645c4->field_90->M_521090((int)"stream\\credits.mp3", 0, 0, 1);
+    if (g_6645c4->soundManager_90)
+        field_c24 = g_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
 }
 #endif
 
@@ -247,17 +247,17 @@ int C_vt624614::Idle_4D64B0()
     if (field_7f8 == 1) {
         if (field_7f0) {
             if (timeGetTime() - field_7f0 >= 10000) {
-                T4D6730Dd* dd = (T4D6730Dd*)field_20->field_00;
+                T4D6730Dd* dd = (T4D6730Dd*)render_area_20->field_00;
                 if (dd->field_3d == 2 || dd->field_3c == 1) {
                     field_7f8 = 2;
                     rgb_bfc[0] = 0;
                     rgb_bfc[1] = 0;
                     rgb_bfc[2] = 0;
-                    if (!field_210)
-                        ((TDrawArea*)field_20)->CopyPalette_461C70(pal_7fc);
+                    if (!palette_210)
+                        ((TDrawArea*)render_area_20)->CopyPalette_461C70(pal_7fc);
                     else
-                        GetPaletteEntries((void*)field_210, 0, 0x100, pal_7fc);
-                    FadeStart_4D6D40((S4D6D40Area*)field_20, *(int*)rgb_bfc, 0.5f, 1, 0, 0xff, -1);
+                        GetPaletteEntries((void*)palette_210, 0, 0x100, pal_7fc);
+                    FadeStart_4D6D40((S4D6D40Area*)render_area_20, *(int*)rgb_bfc, 0.5f, 1, 0, 0xff, -1);
                 } else {
                     field_7f8 = 4;
                 }
@@ -269,9 +269,9 @@ int C_vt624614::Idle_4D64B0()
         if (FadeStep_4D6E50()) {
             field_7f8 = 4;
             field_7f4 = 0;
-            slot_08(1);
+            SetRedraw_20(1);
             slot_21();
-            ((C_cluster_45DF20*)field_20->field_00)->Present_45EF10(0);
+            ((C_cluster_45DF20*)render_area_20->field_00)->Present_45EF10(0);
         }
     } else if (field_7f8 == 4) {
         if (!field_7f4) {
@@ -281,13 +281,13 @@ int C_vt624614::Idle_4D64B0()
             field_7f8 = 5;
             if (++field_7ec > 3)
                 field_7ec = 1;
-            field_208 = field_c00[field_7ec - 1];
-            slot_08(1);
+            bg_pic_208 = pics_c00[field_7ec - 1];
+            SetRedraw_20(1);
             slot_21();
-            ((C_cluster_45DF20*)field_20->field_00)->Present_45EF10(0);
-            T4D6730Dd* dd = (T4D6730Dd*)field_20->field_00;
+            ((C_cluster_45DF20*)render_area_20->field_00)->Present_45EF10(0);
+            T4D6730Dd* dd = (T4D6730Dd*)render_area_20->field_00;
             if (dd->field_3d == 2 || dd->field_3c == 1) {
-                FadeStart_4D6D40((S4D6D40Area*)field_20, *(int*)rgb_bfc, 0.5f, 2,
+                FadeStart_4D6D40((S4D6D40Area*)render_area_20, *(int*)rgb_bfc, 0.5f, 2,
                                  (PalEntry422FF0*)pal_7fc, 0xff, -1);
             } else {
                 field_7f8 = 1;
@@ -300,10 +300,10 @@ int C_vt624614::Idle_4D64B0()
             field_7f0 = timeGetTime();
         }
     }
-    C_cluster_520CE0* snd = g_6645c4->field_90;
-    if (snd && !snd->M_5217F0(field_c24))
-        snd->M_5215F0(field_c24);
-    if (!field_c20 && !((C_scr_cred*)field_7e4)->field_1a8)
+    C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+    if (snd && !snd->IsPlaying_5217F0(music_c24))
+        snd->Play_5215F0(music_c24);
+    if (!field_c20 && !((C_scr_cred*)credits_7e4)->timerGate_1a8)
         return M_4A1160();
     Exit_4D6810();
     return 1;
@@ -316,10 +316,10 @@ void C_vt624614::Draw_4D6730()
 {
     if (field_7f8 == 4)
     {
-        T4D6730Dd* dd = (T4D6730Dd*)field_20->field_00;
+        T4D6730Dd* dd = (T4D6730Dd*)render_area_20->field_00;
         if (dd->field_3d == 2 || dd->field_3c == 1)
         {
-            field_20->Fill_460180(field_24, 0);
+            render_area_20->Fill_460180(clip_rect_24, 0);
             return;
         }
     }
@@ -328,10 +328,10 @@ void C_vt624614::Draw_4D6730()
         int i;
         for (i = 0; i < 3; i++)
         {
-            field_208 = field_c00[i];
+            bg_pic_208 = pics_c00[i];
             M_4B9B90();
         }
-        field_208 = field_c00[0];
+        bg_pic_208 = pics_c00[0];
         field_c1c = 0;
     }
     M_4B9B90();
@@ -354,7 +354,7 @@ int C_vt624614::Key_4D67B0(int key, int a2, int alt, int ctrl, int shift)
 MATCH_FUNC(0x4D67D0)
 int C_vt624614::Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4)
 {
-    if (who && who == field_7e4 && code == 1)
+    if (who && who == credits_7e4 && code == 1)
     {
         field_c20 = code;
         return code;
@@ -374,24 +374,24 @@ public:
 MATCH_FUNC(0x4D6810)
 void C_vt624614::Exit_4D6810()
 {
-    if (g_6645c4 && g_6645c4->field_90)
-        g_6645c4->field_90->M_521470(field_c24);
-    if (g_66EA48.M_49F630("Game Screen"))
+    if (g_6645c4 && g_6645c4->soundManager_90)
+        g_6645c4->soundManager_90->Release_521470(music_c24);
+    if (g_66EA48.FindPanel_49F630("Game Screen"))
     {
         g_6645c4->Hook_421E60();
-        if (g_6645c4->field_84)
-            ((T4D6810Snd*)g_6645c4->field_84)->M_4995B0();
+        if (g_6645c4->music_84)
+            ((T4D6810Snd*)g_6645c4->music_84)->M_4995B0();
         if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.M_49F770("Blank Screen", 0);
+        g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
         g_6645c4->M_421F20();
-        g_66EA48.M_49F770("Game Screen", 0);
+        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
     }
     else
     {
         new T4D6810Menu;
-        g_66EA48.M_49F770("Main Menu", 0);
+        g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
     }
-    g_66EA48.M_49F960("Credits Screen");
+    g_66EA48.DestroyPanel_49F960("Credits Screen");
 }
 #endif

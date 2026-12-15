@@ -95,7 +95,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
             SetState_408F90(2);
             return;
         }
-        list_34->M_405F00((int)a);
+        list_34->Prepend_405F00((int)a);
         a->SetByte_409E10(1);
         return;
     }

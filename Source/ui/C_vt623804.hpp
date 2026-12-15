@@ -17,13 +17,13 @@ struct S4C2900Rec {
 
 class C_vt623804 : public C_cluster_4BF6B0 {
 public:
-    S4C2610Rec rec_38[99];        // +0x38..+0x980
-    int count_980;                // +0x980 record count
-    S4C2900Rec rec_984[99];       // +0x984..+0xFB4 (99 0x10-byte records)
-    int count_fb4;                // +0xFB4 record count (object ends at 0xFB8)
+    S4C2610Rec hills_38[99];        // +0x38..+0x980
+    int hill_count_980;                // +0x980 record count
+    S4C2900Rec avoid_984[99];       // +0x984..+0xFB4 (99 0x10-byte records)
+    int avoid_count_fb4;                // +0xFB4 record count (object ends at 0xFB8)
     C_vt623804* Init_4C25B0(int a1, int a2, int a3);   // 0x4C25B0 ctor body
-    void M_4C2900();
-    char Gen_4C2610();
-    char Place_4C2B50(S4C2610Rec r);
-    float M_4C2A00(int t, int x, int y);   // 0x4C2A00 (thiscall at this site)
+    void GradeGrid_4C2900();
+    char Generate_4C2610();
+    char PlaceHill_4C2B50(S4C2610Rec r);
+    float Score_4C2A00(int t, int x, int y);   // 0x4C2A00 (thiscall at this site)
 };

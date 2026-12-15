@@ -77,7 +77,7 @@ static inline int Human449290(int i)
     int any = 0;
     for (int j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
         if (g_6645c4->Get_422210(j) == i) {
-            int r = g_664520->M_42D580(j);
+            int r = g_664520->PlayerState_42D580(j);
             if (r == 2 || r == 4)
                 any = r;
         }
@@ -143,10 +143,10 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     s->time_9ac = 0;
     s->time_9b4 = 0;
     s->field_a50 = 0;
-    if (!((C_vt6225E0*)s)->Setup_4B0FA0((TField20Obj*)parent->M_460650(), parent, 0x31f, 0x211,
+    if (!((C_vt6225E0*)s)->Setup_4B0FA0((TField20Obj*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
                                          "dlg_dip", 0xc35e, 1))
         return;
-    s->M_4A0890(parent->M_5C07A0() / 2 - 0x17a, parent->M_5C05A0() / 2 - 0xed, 0x31f, 0x211);
+    s->M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);
     if (!(s->shape_9a4 = new T51E7F0Entry("tradicon.shp", 0xc62c)))
         return;
     if (!(s->shape_9a8 = (T44B330Shape*)new T51E7F0Entry("dlg_plbn.shp", 0xc63a)))
@@ -172,19 +172,19 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     if (!s->Text_4A4570(s, &s->text_800[6], 0x267f, 0x1d8, 0x6f, 0x46, 0x14, 0xb, 1, 1, 0))
         return;
     ((TSprintf449290s)sub_5FCE14)(buf, s->GetString_4A2180(0x2680),
-                                  (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46] * 100.0f));
+                                  (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46] * 100.0f));
     if (!s->Text_4A4830(s, &s->text_800[7], buf, 0x214, 0x88, 0xb4, 0x1e, 0xb, 0, 1, 0))
         return;
     if (!s->Text_4A4570(s, &s->text_800[8], 0x2681, 0x184, 0x182, 0x12c, 0x1e, 0xb, 0, 1, 0))
         return;
     s->selected_a4c = -1;
-    w = g_6645c4->field_41c;
+    w = g_6645c4->world_41C;
     row = 0;
     k = 0;
     y = 0x88;
     for (i = 1; i - 1 < w->player_count_48 - 1; i++) {
         if (i > 0) {
-            if (g_6645c4->field_1D8 == 5 || i == w->curr_player_94
+            if (g_6645c4->gameMode_1D8 == 5 || i == w->curr_player_94
                 || ((T449290Player*)w->players_4c[i])->type_a2 != 0)
                 flag = 1;
             else
@@ -198,7 +198,7 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
             any = 0;
             for (j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
                 if (g_6645c4->Get_422210(j) == i) {
-                    int r = g_664520->M_42D580(j);
+                    int r = g_664520->PlayerState_42D580(j);
                     if (r == 2 || r == 4)
                         any = r;
                 }
@@ -214,13 +214,13 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
             if (!s->Text_4A4830(s, &s->name_82c[i - 1], ((T449290Player*)w->players_4c[i])->name_98,
                                 0x25, y, 0x82, 0x1e, color, 0, 1, 0))
                 return;
-            g_6645c4->slot_010(0x69, ((T449290Player*)w->players_4c[i])->civ_155, 0, (int)buf, 100);
+            g_6645c4->GetMessageText_028(0x69, ((T449290Player*)w->players_4c[i])->civ_155, 0, (int)buf, 100);
             if (!s->Text_4A4830(s, &s->civ_86c[i - 1], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
             if (!s->Text_4A4570(s, &s->stance_88c[i - 1], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
-            if (((T449290Player*)g_6645c4->M_41F840())->id_9c != i) {
-                st = ((T449290Player*)g_6645c4->field_41c->players_4c[i])->M_4AD440(((T449290Player*)g_6645c4->M_41F840())->id_9c);
+            if (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c != i) {
+                st = ((T449290Player*)g_6645c4->world_41C->players_4c[i])->M_4AD440(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c);
                 if (i != w->curr_player_94 && st) {
                     if (st == 1)
                         s->stance_88c[i - 1]->SetTextId_F8(0x267e);
@@ -229,7 +229,7 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
                 } else
                     s->stance_88c[i - 1]->SetTextId_F8(0x267d);
             } else
-                s->stance_88c[i - 1]->slot_05(0);
+                s->stance_88c[i - 1]->SetActive_14(0);
             if (i != w->curr_player_94) {
                 if (!s->Button_4A4270(s, &s->stance_930[k], 0x160, y, 0x1e, 0x1e, 0, 0))
                     return;
@@ -241,23 +241,23 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
                     return;
                 s->stance_930[k + 2]->SetHelp_4A21B0(0x7690, -1);
                 if (g_6645c4->GetCA_421D60()) {
-                    s->stance_930[k]->M_4AF980(1);
-                    s->stance_930[k + 1]->M_4AF980(1);
-                    s->stance_930[k + 2]->M_4AF980(1);
+                    s->stance_930[k]->SetDisabled_4AF980(1);
+                    s->stance_930[k + 1]->SetDisabled_4AF980(1);
+                    s->stance_930[k + 2]->SetDisabled_4AF980(1);
                 }
                 for (j = k; j < k + 3; j++) {
-                    s->stance_930[j]->M_4AF400(&s->stance_930[k], 3);
-                    if (g_6645c4->field_1D8 == 5)
-                        s->stance_930[j]->M_4AF980(1);
+                    s->stance_930[j]->SetRadioGroup_4AF400(&s->stance_930[k], 3);
+                    if (g_6645c4->gameMode_1D8 == 5)
+                        s->stance_930[j]->SetDisabled_4AF980(1);
                 }
-                st = ((T449290Player*)g_6645c4->M_41F840())->M_4AD440(i);
+                st = ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD440(i);
                 if (i != w->curr_player_94 && st) {
                     if (st == 1)
-                        s->stance_930[k + 1]->M_4AF870();
+                        s->stance_930[k + 1]->SelectRadio_4AF870();
                     else
-                        s->stance_930[k + 2]->M_4AF870();
+                        s->stance_930[k + 2]->SelectRadio_4AF870();
                 } else
-                    s->stance_930[k]->M_4AF870();
+                    s->stance_930[k]->SelectRadio_4AF870();
             }
             if (!flag) {
                 if (!g_6645c4->GetCA_421D60()
@@ -270,10 +270,10 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
                         return;
                     if (!s->Button_4A3D40(s, &s->buttons_910[i - 1], -1, 0, 0x2af, y, 0x28, 0x1e, 0xb, 0, 0))
                         return;
-                    s->buttons_8d0[i - 1]->M_4AF4D0(0, s->shape_9a4, 0);
-                    s->buttons_8f0[i - 1]->M_4AF4D0(0, s->shape_9a4, 2);
-                    s->buttons_8b0[i - 1]->M_4AF4D0(0, s->shape_9a4, 3);
-                    s->buttons_910[i - 1]->M_4AF4D0(0, s->shape_9a4, 1);
+                    s->buttons_8d0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 0);
+                    s->buttons_8f0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 2);
+                    s->buttons_8b0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 3);
+                    s->buttons_910[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 1);
                     s->buttons_8d0[i - 1]->M_5AED50(10);
                     s->buttons_8f0[i - 1]->M_5AED50(10);
                     s->buttons_8b0[i - 1]->M_5AED50(10);
@@ -291,11 +291,11 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     }
     if (!s->Button_4A4010(s, &s->btn_990, 0x160, 0x17f, 0x1e, 0x1e, 0, 0))
         return;
-    s->btn_990->SetState_F4(((T449290Player*)g_6645c4->M_41F840())->M_4AD430());
+    s->btn_990->SetState_F4(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD430());
     s->btn_990->SetHelp_4A21B0(0x7696, -1);
-    if (g_6645c4->field_1D8 == 5)
-        s->btn_990->M_4AF980(1);
-    if (g_6645c4->field_1D8 != 5) {
+    if (g_6645c4->gameMode_1D8 == 5)
+        s->btn_990->SetDisabled_4AF980(1);
+    if (g_6645c4->gameMode_1D8 != 5) {
         if (!s->Button_4A3D40(s, &s->btn_994, 0xfa1, 0, 0x2a, 0x1a7, 0xd9, 0x1e, 0, 0, 0))
             return;
         s->btn_994->SetHelp_4A21B0(0x7531, -1);
@@ -307,47 +307,47 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
         return;
     s->btn_99c->SetHelp_4A21B0(0x7532, -1);
     b = s->btn_99c;
-    b->field_2a8 = 0x1b;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
     if (!s->Button_4A3D40(s, &s->btn_9a0, 0xfa9, 0, 0x2b4, 0x17f, 0x1e, 0x1e, 0, 0, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[1] - s->time_9b0));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[1] - s->time_9b0));
     if (!s->Text_4A4830(s, &s->text_9c4, buf, 0x218, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[0] - s->time_9ac));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[0] - s->time_9ac));
     if (!s->Text_4A4830(s, &s->text_9bc, buf, 0x249, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[3] - s->time_9b4));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[3] - s->time_9b4));
     if (!s->Text_4A4830(s, &s->text_9c0, buf, 0x27a, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->M_41F840())->attrs_a8[2] - s->time_9b8));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[2] - s->time_9b8));
     if (!s->Text_4A4830(s, &s->text_9c8, buf, 0x2ab, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    if (((T449290Player*)g_6645c4->M_41F840())->obj_78->M_49A920(0x54, -1.0f, -1.0f, 1, 2, 0)) {
+    if (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->obj_78->M_49A920(0x54, -1.0f, -1.0f, 1, 2, 0)) {
         s->field_a50 = 1;
-        s->text_8ac->slot_05(0);
-        s->text_800[7]->slot_05(1);
-        s->text_9c4->slot_05(1);
-        s->text_9bc->slot_05(1);
-        s->text_9c0->slot_05(1);
-        s->text_9c8->slot_05(1);
+        s->text_8ac->SetActive_14(0);
+        s->text_800[7]->SetActive_14(1);
+        s->text_9c4->SetActive_14(1);
+        s->text_9bc->SetActive_14(1);
+        s->text_9c0->SetActive_14(1);
+        s->text_9c8->SetActive_14(1);
     } else {
         s->field_a50 = 0;
-        s->text_8ac->slot_05(1);
-        s->text_800[7]->slot_05(0);
-        s->text_9c4->slot_05(0);
-        s->text_9bc->slot_05(0);
-        s->text_9c0->slot_05(0);
-        s->text_9c8->slot_05(0);
+        s->text_8ac->SetActive_14(1);
+        s->text_800[7]->SetActive_14(0);
+        s->text_9c4->SetActive_14(0);
+        s->text_9bc->SetActive_14(0);
+        s->text_9c0->SetActive_14(0);
+        s->text_9c8->SetActive_14(0);
     }
-    if (((T449290Player*)g_6645c4->M_41F840())->tree_102c->M_5903AB(0x1e) == 3)
-        s->text_800[7]->slot_05(0);
-    s->M_44B0F0();
-    s->M_44B180();
-    s->M_44B210();
-    s->M_44B2A0();
+    if (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->tree_102c->M_5903AB(0x1e) == 3)
+        s->text_800[7]->SetActive_14(0);
+    s->EnableAttr3_44B0F0();
+    s->EnableAttr1_44B180();
+    s->EnableAttr0_44B210();
+    s->EnableButtons_44B2A0();
     s->SetCurrChild_4A1DD0(s->btn_994);
     if (s->btn_994) {
         tab[0] = s->btn_994;
@@ -481,51 +481,51 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
 
     if (who && code == 1) {
         if (who == btn_994) {
-            sim = (C_vt62AAE0*)g_6645c4->field_41c->sim_68;
+            sim = (C_vt62AAE0*)g_6645c4->world_41C->sim_68;
             if (g_6542c0) {
-                unsigned char cheat = ((T449290Player*)g_6645c4->M_41F840())->M_4AD430();
-                if (btn_990->Get_4AF9F0() != cheat)
-                    sim->M_58DE30(((T449290Player*)g_6645c4->M_41F840())->id_9c,
-                                  btn_990->Get_4AF9F0());
+                unsigned char cheat = ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD430();
+                if (btn_990->GetState_4AF9F0() != cheat)
+                    sim->Send103Sub5_58DE30(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c,
+                                  btn_990->GetState_4AF9F0());
             }
             k = 0;
-            for (i = 1; i - 1 < g_6645c4->field_41c->player_count_48 - 1; i++) {
-                if (i != g_6645c4->field_41c->curr_player_94 && stance_930[k]) {
-                    if (stance_930[k]->Get_4AF9F0() == 1)
+            for (i = 1; i - 1 < g_6645c4->world_41C->player_count_48 - 1; i++) {
+                if (i != g_6645c4->world_41C->curr_player_94 && stance_930[k]) {
+                    if (stance_930[k]->GetState_4AF9F0() == 1)
                         st = 0;
                     else
-                        st = stance_930[k + 1]->Get_4AF9F0() == 1 ? 1 : 3;
+                        st = stance_930[k + 1]->GetState_4AF9F0() == 1 ? 1 : 3;
                     if (g_6542c0) {
-                        if (((T449290Player*)g_6645c4->M_41F840())->M_4AD440(i) != st)
-                            sim->M_58DE90(((T449290Player*)g_6645c4->M_41F840())->id_9c, i,
+                        if (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD440(i) != st)
+                            sim->SendStance_58DE90(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c, i,
                                           (unsigned char)st);
                         if (arr_9cc[i - 1] > 0.0f)
-                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],
-                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                            ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],
+                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
                         if (arr_a2c[i - 1] > 0.0f)
-                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 1, arr_a2c[i - 1],
-                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                            ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 1, arr_a2c[i - 1],
+                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
                         if (arr_9ec[i - 1] > 0.0f)
-                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 0, arr_9ec[i - 1],
-                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                            ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 0, arr_9ec[i - 1],
+                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
                         if (arr_a0c[i - 1] > 0.0f)
-                            ((T449290Player*)g_6645c4->M_41F840())->Tribute_14C(i, 2, arr_a0c[i - 1],
-                                ((T449290Player*)g_6645c4->M_41F840())->attrs_a8[46]);
+                            ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 2, arr_a0c[i - 1],
+                                ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]);
                     }
                 }
                 k += 3;
             }
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Game Screen", 0);
-            g_66EA48.M_49F960("Diplomacy Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Diplomacy Dialog");
             return 1;
         }
         if (who == btn_99c) {
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Game Screen", 0);
-            g_66EA48.M_49F960("Diplomacy Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Diplomacy Dialog");
             return 1;
         }
         if (who == btn_9a0) {
@@ -539,42 +539,42 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
             time_9b0 = 0;
             for (i = 0; i < 8; i++) {
                 if (buttons_8b0[i])
-                    buttons_8b0[i]->M_4AF510(0, g_662BE0);
+                    buttons_8b0[i]->SetText_4AF510(0, g_662BE0);
                 if (buttons_8f0[i])
-                    buttons_8f0[i]->M_4AF510(0, g_662BE0);
+                    buttons_8f0[i]->SetText_4AF510(0, g_662BE0);
                 if (buttons_8d0[i])
-                    buttons_8d0[i]->M_4AF510(0, g_662BE0);
+                    buttons_8d0[i]->SetText_4AF510(0, g_662BE0);
                 if (buttons_910[i])
-                    buttons_910[i]->M_4AF510(0, g_662BE0);
+                    buttons_910[i]->SetText_4AF510(0, g_662BE0);
                 arr_9cc[i] = 0;
                 arr_9ec[i] = 0;
                 arr_a0c[i] = 0;
                 arr_a2c[i] = 0;
             }
-            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[3]);
-            text_9c0->slot_63(buf, 0);
-            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[0]);
-            text_9bc->slot_63(buf, 0);
-            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[1]);
-            text_9c4->slot_63(buf, 0);
-            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->M_41F840()->attrs_a8[2]);
-            text_9c8->slot_63(buf, 0);
-            M_44B0F0();
-            M_44B180();
-            M_44B2A0();
-            M_44B210();
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->CurrentPlayer_41F840()->attrs_a8[3]);
+            text_9c0->SetTextLines_FC(buf, 0);
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->CurrentPlayer_41F840()->attrs_a8[0]);
+            text_9bc->SetTextLines_FC(buf, 0);
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->CurrentPlayer_41F840()->attrs_a8[1]);
+            text_9c4->SetTextLines_FC(buf, 0);
+            ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)g_6645c4->CurrentPlayer_41F840()->attrs_a8[2]);
+            text_9c8->SetTextLines_FC(buf, 0);
+            EnableAttr3_44B0F0();
+            EnableAttr1_44B180();
+            EnableButtons_44B2A0();
+            EnableAttr0_44B210();
             return 1;
         }
         fee = 0;
-        if (g_6645c4->M_41F840()->attrs_a8[46] > 0.0)
-            fee = g_6645c4->M_41F840()->attrs_a8[46];
-        for (i = 0, p = 1; i < g_6645c4->field_41c->player_count_48 - 1; i++, p++) {
+        if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[46] > 0.0)
+            fee = g_6645c4->CurrentPlayer_41F840()->attrs_a8[46];
+        for (i = 0, p = 1; i < g_6645c4->world_41C->player_count_48 - 1; i++, p++) {
             if (who == buttons_8b0[i]) {
-                if (!M_44B0F0()) {
+                if (!EnableAttr3_44B0F0()) {
                     rate = fee + 1.0f;
                     fee = rate * 100.0f;
-                    if (g_6645c4->M_41F840()->attrs_a8[3] - time_9b4 < fee) {
-                        q = (g_6645c4->M_41F840()->attrs_a8[3] - time_9b4) / rate;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4 < fee) {
+                        q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4) / rate;
                         arr_9cc[p - 1] += (float)q;
                         time_9b4 += rate * q;
                     } else {
@@ -582,27 +582,27 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                         time_9b4 += fee;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
-                        (long)(g_6645c4->M_41F840()->attrs_a8[3] - time_9b4));
-                    text_9c0->slot_63(buf, 0);
+                        (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4));
+                    text_9c0->SetTextLines_FC(buf, 0);
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_9cc[p - 1]);
-                    buttons_8b0[i]->M_4AF510(0, buf);
-                    M_44B0F0();
+                    buttons_8b0[i]->SetText_4AF510(0, buf);
+                    EnableAttr3_44B0F0();
                     return 1;
                 }
-                float left = g_6645c4->M_41F840()->attrs_a8[3] - time_9b4;
+                float left = g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4;
                 if (left < 0.0f)
                     left = 0.0f;
                 ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
-                text_9c0->slot_63(buf, 0);
-                M_44B0F0();
+                text_9c0->SetTextLines_FC(buf, 0);
+                EnableAttr3_44B0F0();
                 return 1;
             }
             if (who == buttons_8d0[i]) {
-                if (!M_44B180()) {
+                if (!EnableAttr1_44B180()) {
                     rate = fee + 1.0f;
                     fee = rate * 100.0f;
-                    if (g_6645c4->M_41F840()->attrs_a8[1] - time_9b0 < fee) {
-                        q = (g_6645c4->M_41F840()->attrs_a8[1] - time_9b0) / rate;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0 < fee) {
+                        q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0) / rate;
                         arr_a2c[p - 1] += (float)q;
                         time_9b0 += rate * q;
                     } else {
@@ -610,27 +610,27 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                         time_9b0 += fee;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
-                        (long)(g_6645c4->M_41F840()->attrs_a8[1] - time_9b0));
-                    text_9c4->slot_63(buf, 0);
+                        (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0));
+                    text_9c4->SetTextLines_FC(buf, 0);
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_a2c[p - 1]);
-                    buttons_8d0[i]->M_4AF510(0, buf);
-                    M_44B180();
+                    buttons_8d0[i]->SetText_4AF510(0, buf);
+                    EnableAttr1_44B180();
                     return 1;
                 }
-                float left = g_6645c4->M_41F840()->attrs_a8[1] - time_9b0;
+                float left = g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0;
                 if (left < 0.0f)
                     left = 0.0f;
                 ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
-                text_9c4->slot_63(buf, 0);
-                M_44B180();
+                text_9c4->SetTextLines_FC(buf, 0);
+                EnableAttr1_44B180();
                 return 1;
             }
             if (who == buttons_8f0[i]) {
-                if (!M_44B210()) {
+                if (!EnableAttr0_44B210()) {
                     rate = fee + 1.0f;
                     fee = rate * 100.0f;
-                    if (g_6645c4->M_41F840()->attrs_a8[0] - time_9ac < fee) {
-                        q = (g_6645c4->M_41F840()->attrs_a8[0] - time_9ac) / rate;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac < fee) {
+                        q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac) / rate;
                         arr_9ec[p - 1] += (float)q;
                         time_9ac += rate * q;
                     } else {
@@ -638,27 +638,27 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                         time_9ac += fee;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
-                        (long)(g_6645c4->M_41F840()->attrs_a8[0] - time_9ac));
-                    text_9bc->slot_63(buf, 0);
+                        (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac));
+                    text_9bc->SetTextLines_FC(buf, 0);
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_9ec[p - 1]);
-                    buttons_8f0[i]->M_4AF510(0, buf);
-                    M_44B210();
+                    buttons_8f0[i]->SetText_4AF510(0, buf);
+                    EnableAttr0_44B210();
                     return 1;
                 }
-                float left = g_6645c4->M_41F840()->attrs_a8[0] - time_9ac;
+                float left = g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac;
                 if (left < 0.0f)
                     left = 0.0f;
                 ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
-                text_9bc->slot_63(buf, 0);
-                M_44B210();
+                text_9bc->SetTextLines_FC(buf, 0);
+                EnableAttr0_44B210();
                 return 1;
             }
             if (who == buttons_910[i]) {
-                if (!M_44B2A0()) {
+                if (!EnableButtons_44B2A0()) {
                     rate = fee + 1.0f;
                     fee = rate * 100.0f;
-                    if (g_6645c4->M_41F840()->attrs_a8[2] - time_9b8 < fee) {
-                        q = (g_6645c4->M_41F840()->attrs_a8[2] - time_9b8) / rate;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8 < fee) {
+                        q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8) / rate;
                         arr_a0c[p - 1] += (float)q;
                         time_9b8 += rate * q;
                     } else {
@@ -666,19 +666,19 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                         time_9b8 += fee;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
-                        (long)(g_6645c4->M_41F840()->attrs_a8[2] - time_9b8));
-                    text_9c8->slot_63(buf, 0);
+                        (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8));
+                    text_9c8->SetTextLines_FC(buf, 0);
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)arr_a0c[p - 1]);
-                    buttons_910[i]->M_4AF510(0, buf);
-                    M_44B2A0();
+                    buttons_910[i]->SetText_4AF510(0, buf);
+                    EnableButtons_44B2A0();
                     return 1;
                 }
-                float left = g_6645c4->M_41F840()->attrs_a8[2] - time_9b8;
+                float left = g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8;
                 if (left < 0.0f)
                     left = 0.0f;
                 ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)left);
-                text_9c8->slot_63(buf, 0);
-                M_44B2A0();
+                text_9c8->SetTextLines_FC(buf, 0);
+                EnableButtons_44B2A0();
                 return 1;
             }
         }
@@ -690,69 +690,69 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
 // 0x44B0F0 / 0x44B180 / 0x44B210 — 0x44B2A0's twins for the other three
 // button rows (attributes 3, 1, 0 against +0x9B4, +0x9B0, +0x9AC).
 MATCH_FUNC(0x44B0F0)
-int C_vt61F084::M_44B0F0()
+int C_vt61F084::EnableAttr3_44B0F0()
 {
     int on;
-    if (g_6645c4->field_1D8 == 5 || !(g_6645c4->M_41F840()->attrs_a8[3] - time_9b4 > 0.0f))
+    if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4 > 0.0f))
         on = 1;
     else
         on = 0;
     for (int i = 0; i < 8; i++) {
         if (buttons_8b0[i]) {
             if (i == selected_a4c)
-                buttons_8b0[i]->M_4AF980(1);
+                buttons_8b0[i]->SetDisabled_4AF980(1);
             else
-                buttons_8b0[i]->M_4AF980(on);
+                buttons_8b0[i]->SetDisabled_4AF980(on);
             if (field_a50)
-                buttons_8b0[i]->slot_05(1);
+                buttons_8b0[i]->SetActive_14(1);
             else
-                buttons_8b0[i]->slot_05(0);
+                buttons_8b0[i]->SetActive_14(0);
         }
     }
     return on;
 }
 
 MATCH_FUNC(0x44B180)
-int C_vt61F084::M_44B180()
+int C_vt61F084::EnableAttr1_44B180()
 {
     int on;
-    if (g_6645c4->field_1D8 == 5 || !(g_6645c4->M_41F840()->attrs_a8[1] - time_9b0 > 0.0f))
+    if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0 > 0.0f))
         on = 1;
     else
         on = 0;
     for (int i = 0; i < 8; i++) {
         if (buttons_8d0[i]) {
             if (i == selected_a4c)
-                buttons_8d0[i]->M_4AF980(1);
+                buttons_8d0[i]->SetDisabled_4AF980(1);
             else
-                buttons_8d0[i]->M_4AF980(on);
+                buttons_8d0[i]->SetDisabled_4AF980(on);
             if (field_a50)
-                buttons_8d0[i]->slot_05(1);
+                buttons_8d0[i]->SetActive_14(1);
             else
-                buttons_8d0[i]->slot_05(0);
+                buttons_8d0[i]->SetActive_14(0);
         }
     }
     return on;
 }
 
 MATCH_FUNC(0x44B210)
-int C_vt61F084::M_44B210()
+int C_vt61F084::EnableAttr0_44B210()
 {
     int on;
-    if (g_6645c4->field_1D8 == 5 || !(g_6645c4->M_41F840()->attrs_a8[0] - time_9ac > 0.0f))
+    if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac > 0.0f))
         on = 1;
     else
         on = 0;
     for (int i = 0; i < 8; i++) {
         if (buttons_8f0[i]) {
             if (i == selected_a4c)
-                buttons_8f0[i]->M_4AF980(1);
+                buttons_8f0[i]->SetDisabled_4AF980(1);
             else
-                buttons_8f0[i]->M_4AF980(on);
+                buttons_8f0[i]->SetDisabled_4AF980(on);
             if (field_a50)
-                buttons_8f0[i]->slot_05(1);
+                buttons_8f0[i]->SetActive_14(1);
             else
-                buttons_8f0[i]->slot_05(0);
+                buttons_8f0[i]->SetActive_14(0);
         }
     }
     return on;
@@ -762,23 +762,23 @@ int C_vt61F084::M_44B210()
 // grown past +0x9B8, every button is enabled; otherwise only +0xA4C is.
 // +0xA50 picks the slot_05 argument.
 MATCH_FUNC(0x44B2A0)
-int C_vt61F084::M_44B2A0()
+int C_vt61F084::EnableButtons_44B2A0()
 {
     int on;
-    if (g_6645c4->field_1D8 == 5 || !(g_6645c4->M_41F840()->attrs_a8[2] - time_9b8 > 0.0f))
+    if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8 > 0.0f))
         on = 1;
     else
         on = 0;
     for (int i = 0; i < 8; i++) {
         if (buttons_910[i]) {
             if (i == selected_a4c)
-                buttons_910[i]->M_4AF980(1);
+                buttons_910[i]->SetDisabled_4AF980(1);
             else
-                buttons_910[i]->M_4AF980(on);
+                buttons_910[i]->SetDisabled_4AF980(on);
             if (field_a50)
-                buttons_910[i]->slot_05(1);
+                buttons_910[i]->SetActive_14(1);
             else
-                buttons_910[i]->slot_05(0);
+                buttons_910[i]->SetActive_14(0);
         }
     }
     return on;
@@ -792,12 +792,12 @@ void C_vt61F084::Draw_44B330()
     M_4A2F40();
     if (!shape_9a8)
         return;
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     slot_10(0);
     for (int i = 0; i < w->player_count_48 - 1; i++) {
         if (((T44B330Player*)w->players_4c[i + 1])->civ_158) {
             sub_619860(((T44B330Player*)w->players_4c[i + 1])->civ_158->field_0c);
-            shape_9a8->M_51EFF0(field_20, field_0c + 0x2a, field_10 + i * 0x1e + 0x88, 0, 0);
+            shape_9a8->M_51EFF0(render_area_20, x_0c + 0x2a, y_10 + i * 0x1e + 0x88, 0, 0);
         }
     }
     slot_11();

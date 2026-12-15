@@ -10,7 +10,7 @@ struct R438F10Data {
 
 // One saved-game listing record (0x20 bytes), filled by 0x439030.
 struct R438F10 {
-    char* field_0;                // +0x00 heap-copied file name
+    char* fileName_0;                // +0x00 heap-copied file name
     int field_4;                  // +0x04
     unsigned __int64 time_8;      // +0x08 FILETIME ftLastWriteTime (lo, hi)
     R438F10Data data_10;          // +0x10 first 16 bytes of the file
@@ -55,12 +55,12 @@ struct R439840Player {
 // 0xE48-byte saved-game file header (read 0x439840, written 0x439620).
 struct R439840Hdr {
     G4396F0 guid_0;               // +0x000 game GUID
-    int field_10;                 // +0x010 version (0x11)
+    int version_10;                 // +0x010 version (0x11)
     int field_14;                 // +0x014
-    int field_18;                 // +0x018 valid flag (0x439780)
+    int valid_18;                 // +0x018 valid flag (0x439780)
     char name_1c[0x58c - 0x1c];   // +0x01C file name
     int field_58c;                // +0x58C
-    int field_590;                // +0x590 own player number (index into players_5c4)
+    int me_590;                // +0x590 own player number (index into players_5c4)
     char pad_594[0x5c4 - 0x594];
     R439840Player players_5c4[9]; // +0x5C4
     char pad_b64[0xc04 - 0xb64];
@@ -90,8 +90,8 @@ struct R439840Hdr {
 class C_cluster_438F10 {
 public:
     char pad_00[0xE54];
-    R438F10* field_E54;           // +0xE54 0x20-stride record array
-    int field_E58;                // +0xE58 record count
+    R438F10* records_E54;           // +0xE54 0x20-stride record array
+    int count_E58;                // +0xE58 record count
 
     void M_438F10();
     void Copy_438FA0(R438F10Data* dst, R438F10Data* src);

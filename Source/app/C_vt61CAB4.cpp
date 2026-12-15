@@ -17,8 +17,8 @@ void C_vt61CAB4::Init_4057D0()
 {
     *(void**)this = &g_vt_61CAB4f;
     this->Clear_4058C0();
-    this->field_04 = 0;
-    this->field_08 = 0;
+    this->owner_04 = 0;
+    this->head_08 = 0;
 }
 
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
@@ -47,7 +47,7 @@ void C_vt61CAB4::Load_4057F0(int fd)
 {
     N4061C0* tail;
     short type;
-    if (this->field_08 != 0)
+    if (this->head_08 != 0)
         this->Clear_4058C0();
     tail = 0;
     while (1)
@@ -62,7 +62,7 @@ void C_vt61CAB4::Load_4057F0(int fd)
         if (tail != 0)
             tail->next_4 = node;
         else
-            this->field_08 = node;
+            this->head_08 = node;
         tail = node;
     }
 }
@@ -88,7 +88,7 @@ public:
 MATCH_FUNC(0x405860)
 void T4058C0Target::Clear_405860()
 {
-    N405860* n = (N405860*)field_08;
+    N405860* n = (N405860*)head_08;
     while (n != 0) {
         ((T405860*)n->obj_0)->Vat_10();
         n = n->next_4;
@@ -100,7 +100,7 @@ MATCH_FUNC(0x405880)
 void C_vt61CAB4::Save_405880(int fd)
 {
     short end;
-    for (N4061C0* node = this->field_08; node != 0; node = node->next_4)
+    for (N4061C0* node = this->head_08; node != 0; node = node->next_4)
         ((O405880*)node->obj_0)->Save_14(fd);
     end = 0;
     sub_4BEBD0(fd, &end, 2);
@@ -109,8 +109,8 @@ void C_vt61CAB4::Save_405880(int fd)
 MATCH_FUNC(0x4058C0)
 void C_vt61CAB4::Clear_4058C0()
 {
-    while (this->field_08 != 0)
-        this->Hook_405FD0();
+    while (this->head_08 != 0)
+        this->PopFront_405FD0();
 }
 
 #ifndef MATCHED_NATIVE
@@ -131,21 +131,21 @@ char* C_vt61CAB4::Make_4058E0(int fd, short type)
 {
     switch (type) {
     case 9:
-        return (char*)new L401000(fd, (*(int*)&field_04));
+        return (char*)new L401000(fd, (*(int*)&owner_04));
     case 10:
-        return (char*)new L402990(fd, (*(int*)&field_04));
+        return (char*)new L402990(fd, (*(int*)&owner_04));
     case 4:
-        return (char*)new L4039B0(fd, (*(int*)&field_04));
+        return (char*)new L4039B0(fd, (*(int*)&owner_04));
     case 5:
-        return (char*)new L403CF0(fd, (*(int*)&field_04));
+        return (char*)new L403CF0(fd, (*(int*)&owner_04));
     case 8:
-        return (char*)new L406460(fd, (*(int*)&field_04));
+        return (char*)new L406460(fd, (*(int*)&owner_04));
     case 1:
-        return (char*)new L407360(fd, (*(int*)&field_04));
+        return (char*)new L407360(fd, (*(int*)&owner_04));
     case 0x15:
-        return (char*)new L406230(fd, (*(int*)&field_04));
+        return (char*)new L406230(fd, (*(int*)&owner_04));
     case 13:
-        return (char*)new L405680(fd, (*(int*)&field_04));
+        return (char*)new L405680(fd, (*(int*)&owner_04));
     case 2:
         return 0;
     }
@@ -153,7 +153,7 @@ char* C_vt61CAB4::Make_4058E0(int fd, short type)
 }
 #endif
 
-#define G ((TGame405B70*)this->field_04)
+#define G ((TGame405B70*)this->owner_04)
 // Base object factory; 0x545850 Make_545850 falls back here.
 MATCH_FUNC(0x405B70)
 TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5)
@@ -205,9 +205,9 @@ TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int 
 #undef G
 
 MATCH_FUNC(0x4060F0)
-int C_vt61CAB4::Get_4060F0()
+int C_vt61CAB4::IsBusy_4060F0()
 {
-    N4061C0* n = this->field_08;
+    N4061C0* n = this->head_08;
     if (n != 0)
         return ((T4061C0*)n->obj_0)->Vt_11();
     return 0;
@@ -216,16 +216,16 @@ int C_vt61CAB4::Get_4060F0()
 MATCH_FUNC(0x406110)
 int C_vt61CAB4::M_406110(int a1, int a2, int a3, int a4)
 {
-    N4061C0* n = this->field_08;
+    N4061C0* n = this->head_08;
     if (n != 0)
         return ((T4061C0*)n->obj_0)->Vt_12(a1, a2, a3, a4);
     return 0;
 }
 
 MATCH_FUNC(0x406140)
-int C_vt61CAB4::M_406140(int a1, int a2, int a3, int a4)
+int C_vt61CAB4::Retarget_406140(int a1, int a2, int a3, int a4)
 {
-    N4061C0* n = this->field_08;
+    N4061C0* n = this->head_08;
     if (n != 0)
         return ((T4061C0*)n->obj_0)->Vt_13(a1, a2, a3, a4);
     return 0;
@@ -242,9 +242,9 @@ bool S4060A0::Check_4060A0()
 }
 
 MATCH_FUNC(0x4060B0)
-int C_vt61CAB4::Find_4060B0(int a1)
+int C_vt61CAB4::HasActionType_4060B0(int a1)
 {
-    N4061C0* n = this->field_08;
+    N4061C0* n = this->head_08;
     while (n != 0)
     {
         short id = ((T4061C0*)n->obj_0)->Vt_6();
@@ -256,9 +256,9 @@ int C_vt61CAB4::Find_4060B0(int a1)
 }
 
 MATCH_FUNC(0x406180)
-void* C_vt61CAB4::Get_406180(int a1)
+void* C_vt61CAB4::FindByType_406180(int a1)
 {
-    N4061C0* n = this->field_08;
+    N4061C0* n = this->head_08;
     while (n != 0)
     {
         short id = ((T4061C0*)n->obj_0)->Vt_6();
@@ -271,9 +271,9 @@ void* C_vt61CAB4::Get_406180(int a1)
 
 // 0x406170 — the head node's first dword (the current action), 0 if empty.
 MATCH_FUNC(0x406170)
-int C_vt61CAB4::Get_406170()
+int C_vt61CAB4::CurrentAction_406170()
 {
-    int* v1 = (int*)this->field_08;
+    int* v1 = (int*)this->head_08;
     if (v1)
         return *v1;
     else
@@ -282,7 +282,7 @@ int C_vt61CAB4::Get_406170()
 
 // 0x4061B0 — the current action's +0x30 dword, 0 if the list is empty.
 MATCH_FUNC(0x4061B0)
-int C_vt61CAB4::M_4061B0()
+int C_vt61CAB4::CurrentTask_4061B0()
 {
     char* obj = *(char**)((char*)this + 8);
     if (obj != 0)
@@ -296,26 +296,26 @@ extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x405E60)
 char C_vt61CAB4::M_405E60()
 {
-    N4061C0* node = this->field_08;
+    N4061C0* node = this->head_08;
     if (node == 0)
         return 1;
     char result = ((T4061C0*)node->obj_0)->Vt_8();
-    N4061C0* next = this->field_08->next_4;
+    N4061C0* next = this->head_08->next_4;
     while (next != 0)
     {
         ((T4061C0*)next->obj_0)->Vt_9();
         next = next->next_4;
     }
     if (result == 1)
-        this->Hook_405FD0();
+        this->PopFront_405FD0();
     return result;
 }
 
 MATCH_FUNC(0x405EB0)
-char C_vt61CAB4::M_405EB0()
+char C_vt61CAB4::Update_405EB0()
 {
     char result;
-    N4061C0* node = this->field_08;
+    N4061C0* node = this->head_08;
     if (node == 0)
     {
         result = 1;
@@ -323,7 +323,7 @@ char C_vt61CAB4::M_405EB0()
     else
     {
         result = ((T4061C0*)node->obj_0)->Vt_10();
-        node = this->field_08;
+        node = this->head_08;
         if (node != 0)
         {
             N4061C0* next = node->next_4;
@@ -333,16 +333,16 @@ char C_vt61CAB4::M_405EB0()
                 next = next->next_4;
             }
             if (result == 1)
-                this->Hook_405FD0();
+                this->PopFront_405FD0();
         }
     }
     return result;
 }
 
 MATCH_FUNC(0x4061F0)
-void C_vt61CAB4::M_4061F0(int a1, int a2, int a3)
+void C_vt61CAB4::RemapTasks_4061F0(int a1, int a2, int a3)
 {
-    N4061C0* node = this->field_08;
+    N4061C0* node = this->head_08;
     while (node != 0)
     {
         ((T4061C0*)node->obj_0)->Vat_44(a1, a2, a3);
@@ -351,9 +351,9 @@ void C_vt61CAB4::M_4061F0(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x405F00)
-void C_vt61CAB4::M_405F00(int a1)
+void C_vt61CAB4::Prepend_405F00(int a1)
 {
-    if (*(unsigned char*)((char*)this->field_04 + 0x48) > 2)
+    if (*(unsigned char*)((char*)this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
             ((T4061C0*)a1)->Vt_0(1);
@@ -362,8 +362,8 @@ void C_vt61CAB4::M_405F00(int a1)
     {
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
         node->obj_0 = (char*)a1;
-        node->next_4 = this->field_08;
-        this->field_08 = node;
+        node->next_4 = this->head_08;
+        this->head_08 = node;
         ((T4061C0*)a1)->Vt_7(1);
     }
 }
@@ -373,7 +373,7 @@ void C_vt61CAB4::M_405F00(int a1)
 MATCH_FUNC(0x405F50)
 void C_vt61CAB4::Append_405F50(int a1)
 {
-    if (*(unsigned char*)((char*)this->field_04 + 0x48) > 2)
+    if (*(unsigned char*)((char*)this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
             ((T4061C0*)a1)->Vt_0(1);
@@ -382,9 +382,9 @@ void C_vt61CAB4::Append_405F50(int a1)
     N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
     node->next_4 = 0;
     node->obj_0 = (char*)a1;
-    if (this->field_08 != 0)
+    if (this->head_08 != 0)
     {
-        for (N4061C0* p = this->field_08; p != 0; p = p->next_4)
+        for (N4061C0* p = this->head_08; p != 0; p = p->next_4)
         {
             if (p->next_4 == 0)
             {
@@ -394,22 +394,22 @@ void C_vt61CAB4::Append_405F50(int a1)
         }
     }
     else
-        this->field_08 = node;
+        this->head_08 = node;
     ((T4061C0*)a1)->Vt_7(1);
 }
 
 MATCH_FUNC(0x405FD0)
-void C_vt61CAB4::Hook_405FD0()
+void C_vt61CAB4::PopFront_405FD0()
 {
-    N4061C0* node = this->field_08;
+    N4061C0* node = this->head_08;
     if (node != 0)
     {
-        this->field_08 = node->next_4;
+        this->head_08 = node->next_4;
         if (node->obj_0 != 0)
             ((T4061C0*)node->obj_0)->Vt_0(1);
         sub_5F90B0(node);
-        N4061C0* next = this->field_08;
-        if (next != 0 && *(unsigned char*)((char*)this->field_04 + 0x48) < 3)
+        N4061C0* next = this->head_08;
+        if (next != 0 && *(unsigned char*)((char*)this->owner_04 + 0x48) < 3)
             ((T4061C0*)next->obj_0)->Vt_7(0);
     }
 }
@@ -417,7 +417,7 @@ void C_vt61CAB4::Hook_405FD0()
 MATCH_FUNC(0x406060)
 void C_vt61CAB4::M_406060(int a1)
 {
-    if (*(unsigned char*)((char*)this->field_04 + 0x48) > 2)
+    if (*(unsigned char*)((char*)this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
             ((T4061C0*)a1)->Vt_0(1);
@@ -426,23 +426,23 @@ void C_vt61CAB4::M_406060(int a1)
     {
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
         node->obj_0 = (char*)a1;
-        node->next_4 = this->field_08;
-        this->field_08 = node;
+        node->next_4 = this->head_08;
+        this->head_08 = node;
     }
 }
 
 MATCH_FUNC(0x406020)
 void* C_vt61CAB4::M_406020()
 {
-    N4061C0* node = this->field_08;
+    N4061C0* node = this->head_08;
     void* obj = 0;
     if (node != 0)
     {
-        this->field_08 = node->next_4;
+        this->head_08 = node->next_4;
         obj = node->obj_0;
         sub_5F90B0(node);
-        N4061C0* next = this->field_08;
-        if (next != 0 && *(unsigned char*)((char*)this->field_04 + 0x48) < 3)
+        N4061C0* next = this->head_08;
+        if (next != 0 && *(unsigned char*)((char*)this->owner_04 + 0x48) < 3)
             ((T4061C0*)next->obj_0)->Vt_7(0);
     }
     return obj;
@@ -451,7 +451,7 @@ void* C_vt61CAB4::M_406020()
 MATCH_FUNC(0x4061C0)
 void C_vt61CAB4::M_4061C0(int v)
 {
-    N4061C0* n = field_08;
+    N4061C0* n = head_08;
     while (n != 0) {
         ((T4061C0*)n->obj_0)->Vat_40(v);
         n = n->next_4;

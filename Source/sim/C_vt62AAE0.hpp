@@ -63,25 +63,26 @@ struct T62AAE0XIds;   // packet view in sim/C_vt62AAE0.cpp
 class T62AAE0XObj;   // view in sim/C_vt62AAE0.cpp
 struct T58B360Cmd;   // command 105 record, view in sim/C_vt62AAE0.cpp
 class T58B5F0Player;   // view in sim/C_vt62AAE0.cpp
+// engine: TRIBE_Command (packet kinds 100..128)
 class C_vt62AAE0 {
 public:
     int vtable_00;   // +0x0
     GPTR(T62AAE0World) world_4;   // +0x04
 
     void M_58AA90();
-    void M_58AAA0(void* c);
-    void M_43E480(int id, int a, float x, float y);
+    void Dispatch_58AAA0(void* c);
+    void Target_43E480(int id, int a, float x, float y);
     void Do04_58ACE0(struct T62AAE0Cmd04* c);
     void Do64_58AD40(T62AAE0Cmd64* c);
     void Do65_58AEC0(T62AAE0Cmd64* c);
     void Do66_58B050(T62AAE0Cmd66* c);
     void Do67_58BA90(T62AAE0Cmd67* c);
     class T58B050Obj* Find_43A700(int id);
-    void M_43E710(int* ids, int count, int id, float x, float y);
+    void Target_43E710(int* ids, int count, int id, float x, float y);
     int Submit_43D4A0(void* p, int size, int player);
-    void M_58D8D0(int player, int id, int a, int b);
-    void M_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7);
-    void M_58E030(short a, unsigned char b, short c);
+    void Send100_58D8D0(int player, int id, int a, int b);
+    void Send102_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7);
+    void SendAISettings_58E030(short a, unsigned char b, short c);
     C_vt62AAE0* D_58AA70(int flags);   // 0x58AA70 scalar deleting dtor
     // packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58EA20
     int Place_58B870(class T62AAE0XBPlayer* p, class T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out);
@@ -106,40 +107,40 @@ public:
     void Do117_58C420(unsigned char* c);
     void Do127_58D850(unsigned char* c);
     void Do128_58D8B0(unsigned char* c);
-    void M_58D950(T62AAE0XObj* o, int a);
-    void M_58D9D0(int player, int id, int a, int b);
-    void M_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d);
-    void M_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e);
-    void M_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f);
-    void M_58DE30(short a, unsigned char b);
-    void M_58DE90(short a, short b, short c);
-    void M_58DF00(short a, unsigned char b);
-    void M_58DF50(int a);
-    void M_58DF90(short a);
-    void M_58DFD0(short a);
-    void M_58E1E0(int a, unsigned char b, unsigned char c, int d, int e);
-    void M_58E080(T62AAE0XObj* o);
-    void M_58E0E0(T62AAE0XObj** objs, short n, int a, int b);
-    void M_58E1A0(short a, short b);
-    void M_58E230(T62AAE0XObj** objs, short n, int a);
-    void M_58E2E0(int a, int player, int b);
-    void M_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o);
-    void M_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c);
-    void M_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e);
+    void Send101_58D950(T62AAE0XObj* o, int a);
+    void Send101_58D9D0(int player, int id, int a, int b);
+    void Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d);
+    void Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e);
+    void Send105_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f);
+    void Send103Sub5_58DE30(short a, unsigned char b);
+    void SendStance_58DE90(short a, short b, short c);
+    void Send103Sub9_58DF00(short a, unsigned char b);
+    void SendSpeed_58DF50(int a);
+    void Send103Sub4_58DF90(short a);
+    void Send103Sub10_58DFD0(short a);
+    void SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e);
+    void Send106_58E080(T62AAE0XObj* o);
+    void Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b);
+    void Send103Sub6_58E1A0(short a, short b);
+    void Send109_58E230(T62AAE0XObj** objs, short n, int a);
+    void Send109_58E2E0(int a, int player, int b);
+    void Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o);
+    void Send116_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c);
+    void SendUnitOrder_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e);
     void M_58E590(T62AAE0XObj* o, short a, short b);
-    void M_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d);
-    void M_58E6A0(int id);
-    void M_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
-    void M_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);
-    void M_58E7D0_alias(T62AAE0XObj** objs, short n, int id, float x, float y);  // 0x58E7D0, floats passed
-    void M_58E5E0_alias(T62AAE0XObj** objs, short n, float x, float y, char c, int d);  // 0x58E5E0, floats passed
-    void M_58E700_alias(short player, unsigned char snd, int id, float x, float y);  // 0x58E700, player passed as a word
-    void M_58E8B0(int id);
-    void M_58E910(unsigned char a, unsigned char b, int c);
-    void M_58E950(unsigned char a, unsigned char b, int c);
+    void Send111_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d);
+    void Send114_58E6A0(int id);
+    void Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
+    void Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);
+    void Send120_58E7D0_alias(T62AAE0XObj** objs, short n, int id, float x, float y);  // 0x58E7D0, floats passed
+    void Send111_58E5E0_alias(T62AAE0XObj** objs, short n, float x, float y, char c, int d);  // 0x58E5E0, floats passed
+    void Send115_58E700_alias(short player, unsigned char snd, int id, float x, float y);  // 0x58E700, player passed as a word
+    void Send121_58E8B0(int id);
+    void Send122_58E910(unsigned char a, unsigned char b, int c);
+    void Send123_58E950(unsigned char a, unsigned char b, int c);
     void M_58E990(T62AAE0XObj* o);
-    void M_58E9D0(T62AAE0XObj* o, char c);
-    void M_58EA20(T62AAE0XObj* o);
+    void Send127_58E9D0(T62AAE0XObj* o, char c);
+    void Send128_58EA20(T62AAE0XObj* o);
     C_vt62AAE0* Init_58AA50(int a1, int a2);
     void Do105_58B360(T58B360Cmd* c);   // 0x58B360 command 105: build a line of walls
     void Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1,

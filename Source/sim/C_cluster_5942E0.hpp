@@ -116,7 +116,7 @@ public:
 
     S595380Rec* Find_595380(int a1);
     S5953D0Rec* Find_5953D0(int a1);
-    int M_594E10(S5953D0Rec* rec);  // used by TechHelp 0x456360
+    int Column_594E10(S5953D0Rec* rec);  // used by TechHelp 0x456360
     int M_595500(S5953D0Rec* rec);  // used by TechHelp 0x456540/0x456650
     int M_595580(S5953D0Rec* rec);  // used by TechHelp 0x456540
     int M_5954C0(S595420* rec);     // used by TechHelp 0x456B60

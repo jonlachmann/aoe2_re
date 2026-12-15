@@ -22,17 +22,17 @@ extern int g_652a64;   // "1.02"
 MATCH_FUNC(0x463320)
 T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
 {
-    field_110 = a3;
-    field_114 = a2;
+    campaign_count_110 = a3;
+    campaigns_114 = a2;
     field_104 = -1;
     sub_4BE980(fd, name_00, 0xff);
-    sub_4BE980(fd, &field_118, 4);
-    sub_4BE980(fd, &field_100, 4);
+    sub_4BE980(fd, &profile_id_118, 4);
+    sub_4BE980(fd, &selected_100, 4);
     sub_4BE980(fd, &count_108, 4);
     if (count_108 > 0) {
         items_10c = (T462C10**)sub_5F8FF0(count_108, 4);
         for (int i = 0; i < count_108; i++)
-            items_10c[i] = new T462C10(fd, field_114, field_110);
+            items_10c[i] = new T462C10(fd, campaigns_114, campaign_count_110);
     } else {
         items_10c = 0;
     }
@@ -169,13 +169,13 @@ MATCH_FUNC(0x463AC0)
 T463320* T463320::Init_463AC0(char* name, int a2, int a3, int a4)
 {
     strcpy(name_00, name);
-    field_100 = -1;
+    selected_100 = -1;
     field_104 = -1;
     count_108 = 0;
     items_10c = 0;
-    field_110 = a4;
-    field_114 = a3;
-    field_118 = a2;
+    campaign_count_110 = a4;
+    campaigns_114 = a3;
+    profile_id_118 = a2;
     slot_134 = (T463320Slot*)sub_5F8F60(0x84);
     slot_138 = (T463320Slot*)sub_5F8F60(0x84);
     slot_134->field_00 = 1;
@@ -264,8 +264,8 @@ void T463320::Save_463DF0(int fd)
 {
     ((Fn4378C0_3s)sub_4378C0)(g_669558, 0x652a6c, name_00);
     sub_4BEBD0(fd, name_00, 0xff);
-    sub_4BEBD0(fd, &field_118, 4);
-    sub_4BEBD0(fd, &field_100, 4);
+    sub_4BEBD0(fd, &profile_id_118, 4);
+    sub_4BEBD0(fd, &selected_100, 4);
     sub_4BEBD0(fd, &count_108, 4);
     for (int i = 0; i < count_108; i++)
         items_10c[i]->Save_462F30(fd);
@@ -329,25 +329,25 @@ void T463320::Save_463DF0(int fd)
 // 0x464240 — store the two forwarded args at +0x110/+0x114 and pass them to
 // every record in the items table.
 MATCH_FUNC(0x464240)
-void T463320::M_464240(int a1, int a2)
+void T463320::SetCampaigns_464240(int a1, int a2)
 {
-    field_110 = a2;
-    field_114 = a1;
+    campaign_count_110 = a2;
+    campaigns_114 = a1;
     for (int i = 0; i < count_108; i++)
-        items_10c[i]->M_462FD0(field_114, field_110);
+        items_10c[i]->Rebind_462FD0(campaigns_114, campaign_count_110);
 }
 
 MATCH_FUNC(0x464290)
 int T463320::Get_464290()
 {
-    return field_118;
+    return profile_id_118;
 }
 
 // 0x4642A0 — copy the caller's string into this record's 0xff-byte name at
 // +0x00 with VC6's inline strcpy (scan + rep movsd/movsb).
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4642A0)
-void T463320::M_4642A0(char* src)
+void T463320::SetName_4642A0(char* src)
 {
     strcpy(name_00, src);
 }
@@ -358,14 +358,14 @@ void T463320::M_4642A0(char* src)
 // when none carries its name.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4642D0)
-char T463320::M_4642D0(int idx)
+char T463320::SelectCampaign_4642D0(int idx)
 {
 #ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
-    if (idx < 0 || idx >= field_110 || ((C_cluster_422460**)field_114)[idx] == 0)
+    if (idx < 0 || idx >= campaign_count_110 || ((C_cluster_422460**)campaigns_114)[idx] == 0)
         return 0;
     for (int i = 0; i < count_108; i++) {
-        if (items_10c[i]->M_463180(((C_cluster_422460**)field_114)[idx]->Name_4228E0())) {
-            field_100 = i;
+        if (items_10c[i]->NameIs_463180(((C_cluster_422460**)campaigns_114)[idx]->Name_4228E0())) {
+            selected_100 = i;
             return 1;
         }
     }
@@ -374,8 +374,8 @@ char T463320::M_4642D0(int idx)
         memcpy(nb, items_10c, count_108 * 4);
     sub_5F90B0(items_10c);
     items_10c = nb;
-    items_10c[count_108] = new T462C10(((C_cluster_422460**)field_114)[idx]);
-    field_100 = count_108;
+    items_10c[count_108] = new T462C10(((C_cluster_422460**)campaigns_114)[idx]);
+    selected_100 = count_108;
     count_108++;
 #endif
     return 1;
@@ -385,12 +385,12 @@ char T463320::M_4642D0(int idx)
 // 0x464420 — index in the shared campaign table of the selected progress
 // record's campaign, -1 when nothing matches.
 MATCH_FUNC(0x464420)
-int T463320::M_464420()
+int T463320::CampaignIndex_464420()
 {
 #ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
-    if (field_100 >= 0 && field_100 < count_108) {
-        for (int i = 0; i < field_110; i++)
-            if (items_10c[field_100]->M_463180(((C_cluster_422460**)field_114)[i]->Name_4228E0()))
+    if (selected_100 >= 0 && selected_100 < count_108) {
+        for (int i = 0; i < campaign_count_110; i++)
+            if (items_10c[selected_100]->NameIs_463180(((C_cluster_422460**)campaigns_114)[i]->Name_4228E0()))
                 return i;
     }
 #endif
@@ -407,59 +407,59 @@ void T463320::SetInt_464480(int v)
 // items_10c[field_100]; 0x464490/0x4644C0 also require a non-zero
 // campaign-table slot (+0x114)[field_100].
 MATCH_FUNC(0x464490)
-int T463320::M_464490()
+int T463320::GetScenario_464490()
 {
-    int i = field_100;
+    int i = selected_100;
     if (i <= -1)
         return -1;
-    if (((int*)field_114)[i] == 0)
+    if (((int*)campaigns_114)[i] == 0)
         return -1;
     return items_10c[i]->Get_463260();
 }
 
 MATCH_FUNC(0x4644C0)
-char T463320::M_4644C0(int a1, int a2)
+char T463320::SelectScenario_4644C0(int a1, int a2)
 {
-    int i = field_100;
-    if (i > -1 && ((int*)field_114)[i] != 0)
-        return items_10c[i]->M_463130(a1, a2);
+    int i = selected_100;
+    if (i > -1 && ((int*)campaigns_114)[i] != 0)
+        return items_10c[i]->Select_463130(a1, a2);
     return 0;
 }
 
 MATCH_FUNC(0x464500)
-int T463320::M_464500(int a1, int a2)
+int T463320::ScenarioNames_464500(int a1, int a2)
 {
-    int i = field_100;
+    int i = selected_100;
     if (i > -1)
-        return items_10c[i]->M_4631D0(a1, a2);
+        return items_10c[i]->ScenarioNames_4631D0(a1, a2);
     return 0;
 }
 
 MATCH_FUNC(0x464530)
-void T463320::M_464530()
+void T463320::CompleteScenario_464530()
 {
-    int i = field_100;
+    int i = selected_100;
     if (i > -1)
-        items_10c[i]->M_463270();
+        items_10c[i]->Complete_463270();
 }
 
 MATCH_FUNC(0x464550)
-char T463320::M_464550(int a1)
+char T463320::IsScenarioDone_464550(int a1)
 {
-    int i = field_100;
+    int i = selected_100;
     if (i > -1)
-        return items_10c[i]->M_4632D0(a1);
+        return items_10c[i]->IsDone_4632D0(a1);
     return 0;
 }
 
 // 0x464580 — tail-forward the selected record's 0x463300 string-table access,
 // or -1 when no index is selected.
 MATCH_FUNC(0x464580)
-int T463320::M_464580()
+int T463320::OpenScenario_464580()
 {
-    int i = field_100;
+    int i = selected_100;
     if (i > -1)
-        return items_10c[i]->M_463300();
+        return items_10c[i]->OpenSelected_463300();
     return -1;
 }
 
@@ -476,7 +476,7 @@ int T463320::M_464580()
 MATCH_FUNC(0x4645A0)
 void T463320::Other_4645A0()
 {
-    g_6645c4->M_5BAC30((int)slot_134);
+    g_6645c4->ReadSettings_5BAC30((int)slot_134);
     field_11c = g_6645c4->Get9B3_4219F0();
     field_120 = g_6645c4->Get9BE_4219E0();
     for (int i = 0; i < 9; i++)
@@ -513,7 +513,7 @@ void T463320::Other_464610()
 MATCH_FUNC(0x4646D0)
 void T463320::Other_4646D0()
 {
-    g_6645c4->M_5BAC30((int)slot_138);
+    g_6645c4->ReadSettings_5BAC30((int)slot_138);
     field_124 = g_6645c4->Get9BE_4219E0();
     b_13d = g_6645c4->GetCA_421D60();
     b_13e = g_6645c4->GetC9_421D50();

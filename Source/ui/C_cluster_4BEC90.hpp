@@ -22,5 +22,5 @@ public:
     char Close_4BEE10();
     bool Seek_4BEE60(int off);
     char Read_4BEEB0(void* buf, int n);
-    void M_4BECB0();
+    void CloseIfOpen_4BECB0();
 };

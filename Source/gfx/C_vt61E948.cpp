@@ -26,7 +26,7 @@ public:
 // 0x440D40(0,1), 0x4378C0(this,"log",0) and 0x440C40(); those three are still
 // lifted and omitted here so the body can run natively without stubs.
 MATCH_FUNC(0x440A90)
-C_vt61E948* C_vt61E948::M_440A90()
+C_vt61E948* C_vt61E948::Init_440A90()
 {
     int zero = 0;
     int* f = (int*)this;
@@ -41,13 +41,13 @@ C_vt61E948* C_vt61E948::M_440A90()
     *(unsigned char*)((char*)this + 0xbe8) = 0;
     f[0xce8 / 4] = zero;
     f[0x2c / 4] = zero;
-    M_440D00(zero);
-    M_440BC0(zero);
-    M_440C00(zero);
-    M_440CC0(zero);
-    M_440D40((char*)zero, 1);
+    SetSequence_440D00(zero);
+    SetTimestamp_440BC0(zero);
+    SetDateTime_440C00(zero);
+    SetFlush_440CC0(zero);
+    Open_440D40((char*)zero, 1);
     Hook_4378C0_2Arg(this, (int)ADDR(0x65136c));
-    M_440C40();
+    LogTime_440C40();
     return this;
 }
 
@@ -65,7 +65,7 @@ MATCH_FUNC(0x440B30)
 void T440B30::Other_440B30()
 {
     *(void**)this = (void*)0x61E948;
-    ((C_vt61E948*)this)->M_440F00();
+    ((C_vt61E948*)this)->Close_440F00();
 }
 
 // 0x440B40..0x440CC0 — five toggle setters on the same object: when the +0x2C
@@ -73,58 +73,58 @@ void T440B30::Other_440B30()
 extern "C" int* __stdcall sub_440F70(int flag);
 
 MATCH_FUNC(0x440B40)
-void C_vt61E948::M_440B40(int a1)
+void C_vt61E948::SetToFile_440B40(int a1)
 {
-    if (field_2c == 0)
+    if (logger_2c == 0)
         Hook_4378C0(this, 0x65137c, sub_440F70(a1));
     if (a1)
-        field_0c = 1;
+        to_file_0c = 1;
     else
-        field_0c = 0;
+        to_file_0c = 0;
 }
 
 MATCH_FUNC(0x440B80)
-void C_vt61E948::M_440B80(int a1)
+void C_vt61E948::SetToOutput_440B80(int a1)
 {
-    if (field_2c == 0)
+    if (logger_2c == 0)
         Hook_4378C0(this, 0x651390, sub_440F70(a1));
     if (a1)
-        field_10 = 1;
+        to_output_10 = 1;
     else
-        field_10 = 0;
+        to_output_10 = 0;
 }
 
 MATCH_FUNC(0x440BC0)
-void C_vt61E948::M_440BC0(int a1)
+void C_vt61E948::SetTimestamp_440BC0(int a1)
 {
-    if (field_2c == 0)
+    if (logger_2c == 0)
         Hook_4378C0(this, 0x6513a8, sub_440F70(a1));
     if (a1)
-        field_04 = 1;
+        timestamp_04 = 1;
     else
-        field_04 = 0;
+        timestamp_04 = 0;
 }
 
 MATCH_FUNC(0x440C00)
-void C_vt61E948::M_440C00(int a1)
+void C_vt61E948::SetDateTime_440C00(int a1)
 {
-    if (field_2c == 0)
+    if (logger_2c == 0)
         Hook_4378C0(this, 0x6513c4, sub_440F70(a1));
     if (a1)
-        field_08 = 1;
+        date_time_08 = 1;
     else
-        field_08 = 0;
+        date_time_08 = 0;
 }
 
 MATCH_FUNC(0x440CC0)
-void C_vt61E948::M_440CC0(int a1)
+void C_vt61E948::SetFlush_440CC0(int a1)
 {
-    if (field_2c == 0)
+    if (logger_2c == 0)
         Hook_4378C0(this, 0x651404, sub_440F70(a1));
     if (a1)
-        field_18 = 1;
+        flush_18 = 1;
     else
-        field_18 = 0;
+        flush_18 = 0;
 }
 
 // 0x440C40 — report elapsed milliseconds through the +0x2C logger slot. Read
@@ -138,16 +138,16 @@ extern void* __cdecl sub_5FD245(int* a1);
 extern char* __cdecl sub_5FD16F(void* a1);
 extern void __cdecl Hook_4378C0_V(int a1, ...);
 MATCH_FUNC(0x440C40)
-void C_vt61E948::M_440C40()
+void C_vt61E948::LogTime_440C40()
 {
     int v5;
     unsigned int v2 = cv_61c3c8();
     sub_5FD3A5(&v5);
     void* v3 = sub_5FD245(&v5);
-    unsigned int delta = v2 - (unsigned int)field_24;
+    unsigned int delta = v2 - (unsigned int)start_ms_24;
     __int64 v6 = (__int64)delta;
     float elapsed = (float)v6 * 0.001f;
-    if (field_2c != 0)
+    if (logger_2c != 0)
         return;
     char* date;
     if (v3 == 0)
@@ -159,16 +159,16 @@ void C_vt61E948::M_440C40()
 }
 
 MATCH_FUNC(0x440D00)
-void C_vt61E948::M_440D00(int a1)
+void C_vt61E948::SetSequence_440D00(int a1)
 {
     if (a1 != 0)
     {
-        field_14 = 1;
-        field_28 = 0;
+        sequence_14 = 1;
+        seq_no_28 = 0;
     }
     else
-        field_14 = 0;
-    if (field_2c == 0)
+        sequence_14 = 0;
+    if (logger_2c == 0)
         Hook_4378C0(this, 0x651420, M_440F70(a1));
 }
 
@@ -189,7 +189,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // sets +0x20/+0x1C on exhaustion and returns. Exhaustion in either loop ends the
 // member; hit paths set +0x1C before the log and elapsed-time report.
 MATCH_FUNC(0x440D40)
-void C_vt61E948::M_440D40(char* a1, int a2)
+void C_vt61E948::Open_440D40(char* a1, int a2)
 {
     char* v4 = probe_name;
     if (a1 == 0)
@@ -199,9 +199,9 @@ void C_vt61E948::M_440D40(char* a1, int a2)
     }
     else
         strcpy(v4, a1);
-    if (field_0c != 0 && (field_1c == 0 || field_20 != 0))
+    if (to_file_0c != 0 && (opened_1c == 0 || fallback_20 != 0))
     {
-        field_24 = (int)cv_61c3c8();
+        start_ms_24 = (int)cv_61c3c8();
         for (int i = 1; i <= 25; i++)
         {
             if (a2 != 0)
@@ -225,13 +225,13 @@ void C_vt61E948::M_440D40(char* a1, int a2)
                                (char*)ADDR(0x66955c), i - 1);
             }
             void* p = sub_5FCE01(probe_path, (char*)ADDR(0x651488));
-            field_ce8 = p;
+            file_ce8 = p;
             if (p != 0)
             {
-                field_1c = 1;
+                opened_1c = 1;
                 sub_4378C0((int)this, (int)ADDR(0x651454),
                            (int)ADDR((char*)this + 0xbe8));
-                M_440C40();
+                LogTime_440C40();
                 return;
             }
         }
@@ -242,18 +242,18 @@ void C_vt61E948::M_440D40(char* a1, int a2)
             else
                 sub_5FCE14(probe_path, "c:\\%s%.2d.txt", v4, j - 1);
             void* p = sub_5FCE01(probe_path, (char*)ADDR(0x651488));
-            field_ce8 = p;
+            file_ce8 = p;
             if (p != 0)
             {
-                field_1c = 1;
+                opened_1c = 1;
                 sub_4378C0((int)this, (int)ADDR(0x651454),
                            (int)ADDR((char*)this + 0xbe8));
-                M_440C40();
+                LogTime_440C40();
                 return;
             }
         }
-        field_20 = 1;
-        field_1c = 0;
+        fallback_20 = 1;
+        opened_1c = 0;
     }
 }
 #pragma function(strcpy)
@@ -263,21 +263,21 @@ void C_vt61E948::M_440D40(char* a1, int a2)
 // clear the +0x1C found flag.
 extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 MATCH_FUNC(0x440F00)
-void C_vt61E948::M_440F00()
+void C_vt61E948::Close_440F00()
 {
-    if (field_0c)
+    if (to_file_0c)
     {
-        if (probe_path && !field_2c)
+        if (probe_path && !logger_2c)
             Hook_4378C0(this, (int)ADDR(0x6514c4), probe_path);
-        M_440C40();
-        if (!field_2c)
+        LogTime_440C40();
+        if (!logger_2c)
             Hook_4378C0_2Arg(this, (int)ADDR(0x6514b0));
-        if (field_ce8)
+        if (file_ce8)
         {
-            sub_5FCD00(field_ce8);
-            field_ce8 = 0;
+            sub_5FCD00(file_ce8);
+            file_ce8 = 0;
         }
-        field_1c = 0;
+        opened_1c = 0;
     }
 }
 

@@ -9,15 +9,15 @@
 class C_cluster_49F630;
 
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
-class T5BB_Cfg { public: void M_433ED0(); };
+class T5BB_Cfg { public: void Receive_433ED0(); };
 class T5BB_Game { public: int M_42D490(); };
 class T5BB_Text { public: void M_4FFDE0(char* text); };
 class T5BB_Menu {
 public:
     int M_42F640();
     int Get_42D470();
-    int M_42D610(int index);
-    char* M_425530(int index);
+    int IsHumanPlayer_42D610(int index);
+    char* PlayerLabel_425530(int index);
 };
 class T5BB_Player {
 public:
@@ -30,8 +30,8 @@ public:
     char* field_98;               // +0x98 (session player name)
 };
 extern "C" void sub_556D50(int a1, int a2, int a3);
-class T5BB_Unit { public: int M_520C40(); void M_520BA0(); };
-class T5BB_Obj { public: void M_5200A0(); };
+class T5BB_Unit { public: int IsPlaying_520C40(); void Stop_520BA0(); };
+class T5BB_Obj { public: void Stop_5200A0(); };
 class T5BB_Scene {
 public:
     char pad_00[0x38];
@@ -44,15 +44,15 @@ public:
     short field_94;               // +0x94 local player index
     char pad_96[0x1f8 - 0x96];
     int field_1f8;                // +0x1F8
-    void M_5C9A50();
-    void M_5C9B90();
-    void M_5C9DC0();
+    void InitScripts_5C9A50();
+    void RegisterAnims_5C9B90();
+    void ResetScripts_5C9DC0();
 };
-class T5BB_Ui { public: void M_4DB890(); };
+class T5BB_Ui { public: void Tick_4DB890(); };
 class T5B4B10Obj;
 extern T5B4B10Obj* g_75ff3c;
 extern unsigned int g_75ff50;
 #define GAME_5BB ((T5BB_Game*)g_664520)
 #define PANELS_5BB ((C_cluster_49F630*)ADDR(0x66ea48))
-#define MENU_5BB ((T5BB_Menu*)field_1B0)
-#define SCENE_5BB ((T5BB_Scene*)field_41c)
+#define MENU_5BB ((T5BB_Menu*)comm_1B0)
+#define SCENE_5BB ((T5BB_Scene*)world_41C)

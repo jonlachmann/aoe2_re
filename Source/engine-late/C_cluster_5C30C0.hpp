@@ -125,13 +125,13 @@ class C_cluster_5C30C0 {
 public:
     int vtbl_0;                   // +0x00
     struct ScoreNode5C30C0* head_4; // +0x04 node list (0x5D0760)
-    int field_8;                  // +0x08
+    int node_count_8;                  // +0x08
     ScorePlayer5C30C0* owner_C;   // +0x0C
-    unsigned char field_10;       // +0x10
+    unsigned char state_10;       // +0x10
     char pad_11[0x14 - 0x11];
-    int field_14;                 // +0x14
+    int items_14;                 // +0x14
     int field_18;                 // +0x18
-    int field_1C;                 // +0x1C
+    int total_1C;                 // +0x1C
     int field_20;                 // +0x20
     int field_24;                 // +0x24
 

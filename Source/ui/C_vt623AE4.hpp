@@ -8,14 +8,14 @@
 
 class C_vt623AE4 : public C_vt6237E0 {   // ctor 0x4C9FA0 runs base ctor 0x4C0AE0
 public:
-    C_vt623AE4* Init_4C9FA0(int a1, int a2, int a3, int a4);
+    C_vt623AE4* Ctor_4C9FA0(int a1, int a2, int a3, int a4);
     C_vt623AE4* D_4C9FD0(int flags);   // 0x4C9FD0 scalar deleting dtor (slot 0)
     C_vt623AE4* Init_4CA000(int a1);
-    char M_4CA020(int a1, int a2, int a3, int a4, char a5);
-    char M_4CA060();
-    void M_4CA070(int a1);             // slot 8
-    void M_4CA390();                   // slot 0xC
-    void M_4CA540();                   // slot 0x10
-    void M_4CAC30();                   // slot 0x14
-    void M_4CACC0();
+    char Generate_4CA020(int a1, int a2, int a3, int a4, char a5);
+    char Reset_4CA060();
+    void InitLands_4CA070(int a1);             // slot 8
+    void InitTerrain_4CA390();                   // slot 0xC
+    void InitObjects_4CA540();                   // slot 0x10
+    void InitElevation_4CAC30();                   // slot 0x14
+    void InitShallows_4CACC0();
 };

@@ -246,10 +246,10 @@ void C_vt62B0A8::Copy_596A70(C_vt62B0A8* src)
 // 0x596BD0 — slot +0x08 (set): id 17 sets the word at +0x1C2, others go to
 // the type-70 set 0x5984D0.
 MATCH_FUNC(0x596BD0)
-void C_vt62B0A8::Vt_596BD0(float v, int id)
+void C_vt62B0A8::Set_596BD0(float v, int id)
 {
     if ((char)id != 17)
-        Vt_5984D0(v, id);
+        Set_5984D0(v, id);
     else
         f1c2 = (short)v;
 }
@@ -257,10 +257,10 @@ void C_vt62B0A8::Vt_596BD0(float v, int id)
 // 0x596C00 — slot +0x0C (add): id 17 adds to the word at +0x1C2, others go
 // to the type-70 add 0x5985E0.
 MATCH_FUNC(0x596C00)
-void C_vt62B0A8::Vt_596C00(float v, int id)
+void C_vt62B0A8::Add_596C00(float v, int id)
 {
     if ((char)id != 17)
-        Vt_5985E0(v, id);
+        Add_5985E0(v, id);
     else
         f1c2 += (short)v;
 }
@@ -539,7 +539,7 @@ public:
     TNew596E50(void* owner, int a1, int a2, int a3, int a4, int a5, int flag);
 };
 MATCH_FUNC(0x596E50)
-void* C_vt62B0A8::Vt_596E50(int a1, int a2, int a3, int a4, int a5)
+void* C_vt62B0A8::Make_596E50(int a1, int a2, int a3, int a4, int a5)
 {
     return new TNew596E50(this, a1, a2, a3, a4, a5, 1);
 }
@@ -552,7 +552,7 @@ public:
     TNew596ED0(void* owner, int a1, int a2, int a3, int a4, int flag);
 };
 MATCH_FUNC(0x596ED0)
-void* C_vt62B0A8::Vt_596ED0(int a1, int a2, int a3, int a4)
+void* C_vt62B0A8::Make_596ED0(int a1, int a2, int a3, int a4)
 {
     return new TNew596ED0(this, a1, a2, a3, a4, 1);
 }

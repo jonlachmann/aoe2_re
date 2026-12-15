@@ -27,11 +27,11 @@ public:
     Vector3 axis_58;              // +0x58
     float field_64;               // +0x64
     float field_68;               // +0x68
-    float field_6c;               // +0x6C
+    float speed_6c;               // +0x6C
     char pad_70[0x78 - 0x70];
-    float field_78;               // +0x78
+    float accel_78;               // +0x78
     char pad_7c[0x9c - 0x7c];
-    float field_9c;               // +0x9C angle scale
+    float angleScale_9c;               // +0x9C angle scale
 
     Vector3 Advance_489C60(Vector3* p, Vector3* dir, float dt);
     int Dir_489CD0(Vector3* from, Vector3* to, Vector3* out);

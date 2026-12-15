@@ -3,5 +3,5 @@
 
 class S4BD5A0 {
 public:
-    int M_4BD5A0();
+    int GetSelectedValue_4BD5A0();
 };

@@ -15,20 +15,20 @@ struct R437990Row {               // 0x60 bytes
     G4379E0* guid_50;             // +0x50
     int field_54;                 // +0x54
     int field_58;                 // +0x58
-    int field_5c;                 // +0x5C usable (DirectPlayCreate worked)
+    int usable_5c;                 // +0x5C usable (DirectPlayCreate worked)
 };
 
 class C_cluster_4378D0 {
 public:
     R437990Row rows[100];         // +0x0000
-    int field_2580;               // +0x2580 row count (last row index)
-    C_cluster_4378D0* M_4378D0();
-    int Get_437950();
+    int count_2580;               // +0x2580 row count (last row index)
+    C_cluster_4378D0* EnumProviders_4378D0();
+    int GetCount_437950();
     int Inc_437960();
     int* Get_437970(int a2);
     int SetName_437990(int i, char* name);
     G4379E0 GetGuid_4379E0(int i);
-    void M_437A40(int i, int v);
-    int Get5C_437A70(int i);
-    void M_437AA0(int i, int v);
+    void SetGuid_437A40(int i, int v);
+    int GetUsable_437A70(int i);
+    void SetUsable_437AA0(int i, int v);
 };

@@ -13,7 +13,7 @@ C_vt621A28_Mover* C_vt621A28_Mover::Init_4A68A0()
     vel.z = 0;
     field_c = 0;
     field_10 = 0;
-    field_14 = 0;
+    speed_14 = 0;
     return this;
 }
 
@@ -44,7 +44,7 @@ int C_vt621A28_Mover::Step_4A68C0(C_vt621A28* unit, float dt)
     S4A68C0Owner* owner = (S4A68C0Owner*)unit;
     if (!owner)
         return 0;
-    vel.z = owner->Speed_294(vel.z, field_14, dt, owner->Pos_23C());
+    vel.z = owner->Speed_294(vel.z, speed_14, dt, owner->Pos_23C());
     owner->Move_280(vel.z * dt);
     return 1;
 }

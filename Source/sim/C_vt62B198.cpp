@@ -49,7 +49,7 @@ public:
     TNew598A20(void* owner, int a1, int a2, int a3, int a4, int flag);
 };
 MATCH_FUNC(0x598A20)
-void* C_vt62B198::Vt_598A20(int a1, int a2, int a3, int a4)
+void* C_vt62B198::Make_598A20(int a1, int a2, int a3, int a4)
 {
     return new TNew598A20(this, a1, a2, a3, a4, 1);
 }
@@ -178,19 +178,19 @@ int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
     f182 = (char)c182;
     f190 = (char)c190;
     f184 = -1;
-    if (f124) {
-        for (i = 0; i < f122; i++) {
-            if (f124[i].a == 3 && f124[i].b > f184)
-                f184 = f124[i].b;
+    if (armors_124) {
+        for (i = 0; i < armor_count_122; i++) {
+            if (armors_124[i].cls == 3 && armors_124[i].amount > f184)
+                f184 = armors_124[i].amount;
         }
     }
     if (f184 == -1)
-        f184 = f120;
-    f15c = 0;
-    if (f124) {
-        for (i = 0; i < f122; i++) {
-            if (f124[i].a == 4 && f124[i].b > f15c)
-                f15c = f124[i].b;
+        f184 = base_armor_120;
+    displayed_armor_15c = 0;
+    if (armors_124) {
+        for (i = 0; i < armor_count_122; i++) {
+            if (armors_124[i].cls == 4 && armors_124[i].amount > displayed_armor_15c)
+                displayed_armor_15c = armors_124[i].amount;
         }
     }
     return 1;
@@ -276,7 +276,7 @@ void C_vt62B198::Copy_5983B0(C_vt62B198* src)
 // 0x5984D0 — slot +0x08: set the combat entry/fields selected by the low byte
 // of the id (100..107), other ids forward to the base slot 0x475D00.
 MATCH_FUNC(0x5984D0)
-void C_vt62B198::Vt_5984D0(float v, int id)
+void C_vt62B198::Set_5984D0(float v, int id)
 {
     short sel = 0;
     switch (id & 0xff) {
@@ -335,7 +335,7 @@ void C_vt62B198::Vt_5984D0(float v, int id)
 // 100..107 case labels: VC6 then emits the `add eax,-0x64` base subtraction of
 // its own.
 MATCH_FUNC(0x5985E0)
-void C_vt62B198::Vt_5985E0(float v, int id)
+void C_vt62B198::Add_5985E0(float v, int id)
 {
     short sel = 0;
     switch (id & 0xff) {
@@ -393,7 +393,7 @@ void C_vt62B198::Vt_5985E0(float v, int id)
 // truncate through __ftol; other ids forward to base slot 0x476090.
 extern float g_61c588;   // 0.5f
 MATCH_FUNC(0x598700)
-void C_vt62B198::Vt_598700(float v, int id)
+void C_vt62B198::Mul_598700(float v, int id)
 {
     short sel = 0;
     switch (id & 0xff) {
@@ -455,7 +455,7 @@ void C_vt62B198::Vt_598700(float v, int id)
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x598850)
-void C_vt62B198::Vt_598850(int a1)
+void C_vt62B198::Write_598850(int a1)
 {
     Write_476350(a1);
     char* p = (char*)this + 0x16c;
@@ -533,8 +533,8 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
         if (y1 >= map->h_c)
             y1 = map->h_c - 1;
         if (id_10 == 0x3b)
-            height_3C = 1.0f;
-        if (a9 || height_3C > 0.0f) {
+            height_3c = 1.0f;
+        if (a9 || height_3c > 0.0f) {
             for (short ty = y0; ty <= y1; ty++) {
                 STile98* tile = &map->rows_8e8c[ty][x0];
                 for (short tx = x0; tx <= x1; tile++, tx++) {
@@ -562,7 +562,7 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
                         float orz = t->rz_3c;
                         if (t->id_10 == 0x3b || (orz == 0.0f && kind == 0x50 && t->id_10 != 0x32))
                             orz = 1.0f;
-                        if (orx > 0.0f && ory > 0.0f && orz > 0.0f && height_3C > 0.0f) {
+                        if (orx > 0.0f && ory > 0.0f && orz > 0.0f && height_3c > 0.0f) {
                             float dx = obj->x_38 - x;
                             float dy = obj->y_3c - y;
                             if (dy < 0.0f)
@@ -572,11 +572,11 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
                             if (dx < orx + w && ory + h > dy) {
                                 if (out)
                                     *out = obj->id_4;
-                                if (g_6645c4->field_1D8 == 7) {
-                                    SObjB98* o = ((SObjList98*)g_6645c4->field_41c)->Find_5EA420(obj->id_4);
+                                if (g_6645c4->gameMode_1D8 == 7) {
+                                    SObjB98* o = ((SObjList98*)g_6645c4->world_41C)->Find_5EA420(obj->id_4);
                                     int idx = g_6645c4->field_424;
                                     if (idx != -1 && o->type_8->kind_4 >= 0x46
-                                        && o->M_537330(g_6645c4->M_41F840(), idx, 0) == 1)
+                                        && o->CanUse_537330(g_6645c4->CurrentPlayer_41F840(), idx, 0) == 1)
                                         return 9;
                                 }
                                 return 6;

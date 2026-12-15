@@ -45,13 +45,13 @@ C_vt628448_540790::C_vt628448_540790(int unit, int target)
 #endif
 
 MATCH_FUNC(0x540800)
-void C_vt628448::M_540800(unsigned char unused)
+void C_vt628448::Activate_540800(unsigned char unused)
 {
     (void)unused;
     if (target_10 != 0)
-        SetCode_5C(4);
+        SetState_5C(4);
     else
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
 }
 
 // 0x540820 — vtable +0x5C: store the state; 4 / 100 queue a 0x44 move-to-
@@ -116,26 +116,26 @@ void C_vt628448::SetState_540820(unsigned char s)
     case 4: {
         T540820Move* a = new T540820Move(unit_08, target_10, 2.0f, Get_540BD0());
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         break;
     }
     case 6:
         ((T540820Obj*)unit_08)->Take_338((T540820Obj*)target_10, (T540820Obj*)unit_08);
-        SetCode_5C(1);
+        SetState_5C(1);
         ((T540820Obj*)unit_08)->Face_AC((T540820Obj*)target_10, ((T540820Obj*)target_10)->x_38, ((T540820Obj*)target_10)->y_3c, ((T540820Obj*)target_10)->z_40);
         break;
     case 100: {
         T540820Move* a = new T540820Move(unit_08, target_10, 0, Get_540BE0());
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         break;
     }
     }
@@ -166,9 +166,9 @@ char C_vt628448::Update_5409A0()
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 if (target_10)
-                    SetCode_5C(4);
+                    SetState_5C(4);
                 else
-                    SetCode_5C(0xd);
+                    SetState_5C(0xd);
             }
         } else {
             switch (actions_34->Status_10()) {
@@ -178,11 +178,11 @@ char C_vt628448::Update_5409A0()
                 break;
             case 5:
                 SetTarget_54(0);
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
                 break;
             case 1:
             case 2:
-                SetCode_5C(100);
+                SetState_5C(100);
                 break;
             }
         }
@@ -193,9 +193,9 @@ char C_vt628448::Update_5409A0()
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 if (target_10)
-                    SetCode_5C(100);
+                    SetState_5C(100);
                 else
-                    SetCode_5C(0xd);
+                    SetState_5C(0xd);
             }
         } else {
             switch (actions_34->Status_10()) {
@@ -205,11 +205,11 @@ char C_vt628448::Update_5409A0()
                 break;
             case 5:
                 SetTarget_54(0);
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
                 break;
             case 1:
             case 2:
-                SetCode_5C(6);
+                SetState_5C(6);
                 break;
             }
         }

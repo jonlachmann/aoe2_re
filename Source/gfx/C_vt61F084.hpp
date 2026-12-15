@@ -60,10 +60,10 @@ public:
                       int font, int id);                     // panel_ez 0x4A4270
     int Button_4A4010(C_vt621F6C* parent, C_pnl_btn** out, int x, int y, int w, int h,
                       int font, int id);                     // panel_ez 0x4A4010
-    int M_44B2A0();               // 0x44B2A0 refresh the 8 buttons' enable state
-    int M_44B0F0();               // 0x44B0F0 same for buttons_8b0 (attribute 3)
-    int M_44B180();               // 0x44B180 same for buttons_8d0 (attribute 1)
-    int M_44B210();               // 0x44B210 same for buttons_8f0 (attribute 0)
+    int EnableButtons_44B2A0();               // 0x44B2A0 refresh the 8 buttons' enable state
+    int EnableAttr3_44B0F0();               // 0x44B0F0 same for buttons_8b0 (attribute 3)
+    int EnableAttr1_44B180();               // 0x44B180 same for buttons_8d0 (attribute 1)
+    int EnableAttr0_44B210();               // 0x44B210 same for buttons_8f0 (attribute 0)
     int Notify_44A440(C_vt621F6C* who, int code, int id1, int id2);   // 0x44A440 slot +0xC4
     void Draw_44B330();
     C_vt61F084* D_44A240(int flags);   // 0x44A240 scalar deleting dtor (slot 0)

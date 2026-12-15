@@ -13,8 +13,8 @@ struct PalEntry422FF0;            // game/PalEntry422FF0.hpp
 
 class C_vt61E15C {
 public:
-    int field_00;                 // +0x00 vtable word
-    int field_04;                 // +0x04 type
+    int vptr_00;                 // +0x00 vtable word
+    int type_04;                 // +0x04 type
     unsigned char* map_08;        // +0x08 256-entry nearest-colour table
     int f_0C, f_10, f_14, f_18, f_1C, f_20, f_24, f_28, f_2C, f_30;   // +0x0C..+0x30
     unsigned char b34, b35, b36, b37;                                 // +0x34..+0x37

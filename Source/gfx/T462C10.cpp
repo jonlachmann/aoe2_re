@@ -23,35 +23,35 @@ T462C10* T462C10::Init_462C10(int fd, int a2, int a3)
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     C_cluster_422460** list = (C_cluster_422460**)a2;
     sub_4BE980(fd, name_00, 0xff);
-    sub_4BE980(fd, &field_100, 4);
-    sub_4BE980(fd, &field_104, 4);
-    sub_4BE980(fd, &field_10c, 4);
+    sub_4BE980(fd, &selected_100, 4);
+    sub_4BE980(fd, &scenario_count_104, 4);
+    sub_4BE980(fd, &unlocked_10c, 4);
     sub_4BE980(fd, &field_114, 4);
     sub_4BE980(fd, &field_118, 4);
-    if (field_104 > 0) {
-        flags_108 = (char*)sub_5F8FF0(field_104, 1);
-        sub_4BE980(fd, flags_108, field_104);
+    if (scenario_count_104 > 0) {
+        flags_108 = (char*)sub_5F8FF0(scenario_count_104, 1);
+        sub_4BE980(fd, flags_108, scenario_count_104);
     } else
         flags_108 = 0;
-    field_110 = 0;
+    campaign_110 = 0;
     for (int i = 0; i < a3; i++) {
         if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
-            field_110 = (int)list[i];
-            if (field_104 != ((C_cluster_422460*)field_110)->Count_5AC760()) {
-                if (field_104 > ((C_cluster_422460*)field_110)->Count_5AC760()) {
-                    char* nb = (char*)sub_5F8FF0(((C_cluster_422460*)field_110)->Count_5AC760(), 1);
-                    if (field_104 < ((C_cluster_422460*)field_110)->Count_5AC760())
-                        memcpy(nb, flags_108, field_104);
+            campaign_110 = (int)list[i];
+            if (scenario_count_104 != ((C_cluster_422460*)campaign_110)->Count_5AC760()) {
+                if (scenario_count_104 > ((C_cluster_422460*)campaign_110)->Count_5AC760()) {
+                    char* nb = (char*)sub_5F8FF0(((C_cluster_422460*)campaign_110)->Count_5AC760(), 1);
+                    if (scenario_count_104 < ((C_cluster_422460*)campaign_110)->Count_5AC760())
+                        memcpy(nb, flags_108, scenario_count_104);
                     else
-                        memcpy(nb, flags_108, ((C_cluster_422460*)field_110)->Count_5AC760());
+                        memcpy(nb, flags_108, ((C_cluster_422460*)campaign_110)->Count_5AC760());
                     sub_5F90B0(flags_108);
                     flags_108 = nb;
                 }
-                field_104 = ((C_cluster_422460*)field_110)->Count_5AC760();
-                if (field_10c >= field_104)
-                    field_10c = field_104 - 1;
-                if (field_100 > field_10c)
-                    field_100 = field_10c;
+                scenario_count_104 = ((C_cluster_422460*)campaign_110)->Count_5AC760();
+                if (unlocked_10c >= scenario_count_104)
+                    unlocked_10c = scenario_count_104 - 1;
+                if (selected_100 > unlocked_10c)
+                    selected_100 = unlocked_10c;
             }
         }
     }
@@ -73,28 +73,28 @@ T462C10* T462C10::Init_462E00(C_cluster_422460* t)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     if (t != 0) {
-        field_110 = (int)t;
+        campaign_110 = (int)t;
         strcpy(name_00, t->Name_4228E0());
-        field_104 = ((C_cluster_422460*)field_110)->Count_5AC760();
-        if (field_104 > 0) {
+        scenario_count_104 = ((C_cluster_422460*)campaign_110)->Count_5AC760();
+        if (scenario_count_104 > 0) {
             field_114 = 1;
-            field_100 = 0;
+            selected_100 = 0;
             field_118 = 0;
-            field_10c = 0;
-            flags_108 = (char*)sub_5F8FF0(field_104, 1);
+            unlocked_10c = 0;
+            flags_108 = (char*)sub_5F8FF0(scenario_count_104, 1);
             flags_108[0] = 2;
             return this;
         }
-        field_100 = -1;
-        field_10c = -1;
+        selected_100 = -1;
+        unlocked_10c = -1;
         flags_108 = 0;
         return this;
     }
-    field_110 = 0;
+    campaign_110 = 0;
     strcpy(name_00, g_662be0);
-    field_100 = 0;
-    field_10c = 0;
-    field_104 = 0;
+    selected_100 = 0;
+    unlocked_10c = 0;
+    scenario_count_104 = 0;
     flags_108 = 0;
 #endif
     return this;
@@ -120,43 +120,43 @@ MATCH_FUNC(0x462F30)
 void T462C10::Save_462F30(int fd)
 {
     ((Fn4378C0_4)sub_4378C0)(g_669558, (int)"  (PIF)Saving campaign - (%d) %s",
-                             field_10c, (int)name_00);
+                             unlocked_10c, (int)name_00);
     sub_4BEBD0(fd, name_00, 0xff);
-    sub_4BEBD0(fd, &field_100, 4);
-    sub_4BEBD0(fd, &field_104, 4);
-    sub_4BEBD0(fd, &field_10c, 4);
+    sub_4BEBD0(fd, &selected_100, 4);
+    sub_4BEBD0(fd, &scenario_count_104, 4);
+    sub_4BEBD0(fd, &unlocked_10c, 4);
     sub_4BEBD0(fd, &field_114, 4);
     sub_4BEBD0(fd, &field_118, 4);
-    if (field_104 > 0)
-        sub_4BEBD0(fd, flags_108, field_104);
+    if (scenario_count_104 > 0)
+        sub_4BEBD0(fd, flags_108, scenario_count_104);
 }
 
 // 0x462FD0 — rebind to the matching scenario table in list[0..n) and resize
 // the flag array to its scenario count, clamping cursor and selection.
 #pragma intrinsic(strcmp, memcpy)
 MATCH_FUNC(0x462FD0)
-void T462C10::M_462FD0(int a1, int a2)
+void T462C10::Rebind_462FD0(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     C_cluster_422460** list = (C_cluster_422460**)a1;
-    field_110 = 0;
+    campaign_110 = 0;
     for (int i = 0; i < a2; i++) {
         if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
-            field_110 = (int)list[i];
-            if (field_104 != ((C_cluster_422460*)field_110)->Count_5AC760()) {
-                char* nb = (char*)sub_5F8FF0(((C_cluster_422460*)field_110)->Count_5AC760(), 1);
-                if (field_104 < ((C_cluster_422460*)field_110)->Count_5AC760())
-                    memcpy(nb, flags_108, field_104);
+            campaign_110 = (int)list[i];
+            if (scenario_count_104 != ((C_cluster_422460*)campaign_110)->Count_5AC760()) {
+                char* nb = (char*)sub_5F8FF0(((C_cluster_422460*)campaign_110)->Count_5AC760(), 1);
+                if (scenario_count_104 < ((C_cluster_422460*)campaign_110)->Count_5AC760())
+                    memcpy(nb, flags_108, scenario_count_104);
                 else
-                    memcpy(nb, flags_108, ((C_cluster_422460*)field_110)->Count_5AC760());
+                    memcpy(nb, flags_108, ((C_cluster_422460*)campaign_110)->Count_5AC760());
                 sub_5F90B0(flags_108);
                 flags_108 = nb;
             }
-            field_104 = ((C_cluster_422460*)field_110)->Count_5AC760();
-            if (field_10c >= field_104)
-                field_10c = field_104 - 1;
-            if (field_100 > field_10c)
-                field_100 = field_10c;
+            scenario_count_104 = ((C_cluster_422460*)campaign_110)->Count_5AC760();
+            if (unlocked_10c >= scenario_count_104)
+                unlocked_10c = scenario_count_104 - 1;
+            if (selected_100 > unlocked_10c)
+                selected_100 = unlocked_10c;
         }
     }
 #endif
@@ -167,28 +167,28 @@ void T462C10::M_462FD0(int a1, int a2)
 // [field_104) and, for the flagged form (a2 == 0), the flag byte is 1; the
 // cursor field_10c caps the stored index.
 MATCH_FUNC(0x463130)
-char T462C10::M_463130(int a1, int a2)
+char T462C10::Select_463130(int a1, int a2)
 {
     if (a2 == 0)
     {
-        if (a1 >= field_104 || flags_108[a1] == 0)
+        if (a1 >= scenario_count_104 || flags_108[a1] == 0)
             return 0;
-        if (a1 > field_10c)
+        if (a1 > unlocked_10c)
         {
-            field_100 = field_10c;
+            selected_100 = unlocked_10c;
             return 1;
         }
     }
     else
     {
-        if (a1 < field_104)
+        if (a1 < scenario_count_104)
         {
-            field_100 = a1;
+            selected_100 = a1;
             return 1;
         }
         return 0;
     }
-    field_100 = a1;
+    selected_100 = a1;
     return 1;
 }
 
@@ -196,7 +196,7 @@ char T462C10::M_463130(int a1, int a2)
 // the if/return form gives the bare `sete al` tail).
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x463180)
-bool T462C10::M_463180(char* a1)
+bool T462C10::NameIs_463180(char* a1)
 {
     if (strcmp(name_00, a1) == 0)
         return true;
@@ -208,18 +208,18 @@ bool T462C10::M_463180(char* a1)
 // pointer, fill entries 0..field_10c from the +0x110 string table, then report
 // the selected index (+0x100) in the other out slot and return count+1.
 MATCH_FUNC(0x4631D0)
-int T462C10::M_4631D0(int a1, int a2)
+int T462C10::ScenarioNames_4631D0(int a1, int a2)
 {
-    if (field_110 != 0)
+    if (campaign_110 != 0)
     {
-        *(int*)a1 = (int)sub_5F8FF0(field_10c + 1, 4);
-        for (int i = 0; i <= field_10c; i++)
+        *(int*)a1 = (int)sub_5F8FF0(unlocked_10c + 1, 4);
+        for (int i = 0; i <= unlocked_10c; i++)
         {
-            char* p = ((C_cluster_422460*)field_110)->EntryName_422960(i);
+            char* p = ((C_cluster_422460*)campaign_110)->EntryName_422960(i);
             sub_499C40(&(*(int**)a1)[i], p);
         }
-        *(int*)a2 = field_100;
-        return field_10c + 1;
+        *(int*)a2 = selected_100;
+        return unlocked_10c + 1;
     }
     *(int*)a2 = -1;
     return -1;
@@ -227,7 +227,7 @@ int T462C10::M_4631D0(int a1, int a2)
 MATCH_FUNC(0x463260)
 int T462C10::Get_463260()
 {
-    return field_100;
+    return selected_100;
 }
 
 
@@ -235,31 +235,31 @@ int T462C10::Get_463260()
 // field_10c through 0x463130 and then either flag the cursor 2 or pull the
 // cursor back to field_104 - 1.
 MATCH_FUNC(0x463270)
-void T462C10::M_463270()
+void T462C10::Complete_463270()
 {
-    if (field_100 <= -1)
+    if (selected_100 <= -1)
         return;
-    flags_108[field_100] = 1;
-    int i = field_100;
-    if (field_10c <= i)
+    flags_108[selected_100] = 1;
+    int i = selected_100;
+    if (unlocked_10c <= i)
     {
         i++;
-        field_10c = i;
-        M_463130(i, 0);
+        unlocked_10c = i;
+        Select_463130(i, 0);
     }
     int c;
-    c = field_10c;
-    if (c >= field_104)
-        field_10c = field_104 - 1;
+    c = unlocked_10c;
+    if (c >= scenario_count_104)
+        unlocked_10c = scenario_count_104 - 1;
     else
         flags_108[c] = 2;
 }
 
 // 0x4632D0 — report whether index a1 is inside [field_104) and its flag is 1.
 MATCH_FUNC(0x4632D0)
-char T462C10::M_4632D0(int a1)
+char T462C10::IsDone_4632D0(int a1)
 {
-    if (a1 > -1 && a1 < field_104 && flags_108[a1] == 1)
+    if (a1 > -1 && a1 < scenario_count_104 && flags_108[a1] == 1)
         return 1;
     return 0;
 }
@@ -267,10 +267,10 @@ char T462C10::M_4632D0(int a1)
 // 0x463300 — forward the selected index to the +0x110 string table, -1 when
 // no index is selected.
 MATCH_FUNC(0x463300)
-int T462C10::M_463300()
+int T462C10::OpenSelected_463300()
 {
-    int i = field_100;
+    int i = selected_100;
     if (i > -1)
-        return ((C_cluster_422460*)field_110)->OpenEntry_422860(i);
+        return ((C_cluster_422460*)campaign_110)->OpenEntry_422860(i);
     return -1;
 }

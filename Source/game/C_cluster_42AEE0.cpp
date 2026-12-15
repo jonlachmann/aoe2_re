@@ -23,7 +23,7 @@ int C_global_66451C::Count_42AF40()
 }
 
 MATCH_FUNC(0x42AF60)
-void C_global_66451C::M_42AF60(int arg)
+void C_global_66451C::ClearGtdAcks_42AF60(int arg)
 {
     for (int k = 0; k < 0x1f6; k++)
         rows_1DD8[k].slot_10[arg] = 0;
@@ -66,11 +66,11 @@ void C_global_66451C::M_42AE50()
 // 0x42AEE0 — drop every stored +0x1DDC block whose key matches the player's
 // +0x1E44 entry: free the head pointer and clear the row.
 MATCH_FUNC(0x42AEE0)
-void C_global_66451C::M_42AEE0(int player)
+void C_global_66451C::FreeGtdFrom_42AEE0(int player)
 {
     for (unsigned int i = 0; i <= 501; i++)
     {
-        if (rows_1DDC[i].field_c == array_1e44[player])
+        if (rows_1DDC[i].field_c == dpId_1e44[player])
         {
             R42AE50Row18* e = rows_1DDC + i;
             if (e->field_0 != 0)
@@ -87,10 +87,10 @@ void C_global_66451C::M_42AEE0(int player)
 // 0x42AF90 — forget player `player`: clear its row slots (0x42AF60) and its
 // stored blocks (0x42AEE0).
 MATCH_FUNC(0x42AF90)
-void C_global_66451C::M_42AF90(int player)
+void C_global_66451C::ClearPlayerGtd_42AF90(int player)
 {
-    M_42AF60(player);
-    M_42AEE0(player);
+    ClearGtdAcks_42AF60(player);
+    FreeGtdFrom_42AEE0(player);
 }
 
 #ifndef MATCHED_NATIVE
@@ -111,7 +111,7 @@ typedef void (__cdecl *Log2Fn_42AFB0)(int h, const char* s);
 // W5-01: same SIB-order family as 0x414D30/0x416610/0x41C330 (see the
 // 0x414D30 note in app/C_vt61D890.cpp): context-dependent, not spelling.
 WIP_FUNC(0x42AFB0)
-int C_global_66451C::M_42AFB0(int id, void* data, unsigned int size, int key, int a5)
+int C_global_66451C::StoreGtd_42AFB0(int id, void* data, unsigned int size, int key, int a5)
 {
     unsigned int i;
     for (i = 0; i <= 0x1f5; i++) {
@@ -140,10 +140,10 @@ int C_global_66451C::M_42AFB0(int id, void* data, unsigned int size, int key, in
 // 0x42B0B0 — queue a guaranteed-delivery message in the first free +0x1DD8
 // row: copy of the data, the per-player flags (count+1 ints), the time.
 MATCH_FUNC(0x42B0B0)
-int C_global_66451C::M_42B0B0(int id, void* data, unsigned int size, int* flags)
+int C_global_66451C::QueueGtd_42B0B0(int id, void* data, unsigned int size, int* flags)
 {
-    if (field_10e4) {
-        if (!field_1dcc)
+    if (multiplayer_10e4) {
+        if (!gtdEnabled_1dcc)
             ((Log2Fn_42AFB0)sub_4378C0)(g_669558, "+++!RGEGTD Store");
         else {
             for (unsigned int i = 0; i < 0x1f5; i++) {
@@ -172,9 +172,9 @@ int C_global_66451C::M_42B0B0(int id, void* data, unsigned int size, int* flags)
 // 0x42B1C0 — send the guaranteed-delivery ACK 'A' {v} to `player`.
 #include "game/C_cluster_424BC0.hpp"
 MATCH_FUNC(0x42B1C0)
-int C_global_66451C::M_42B1C0(int v, int player)
+int C_global_66451C::SendGtdAck_42B1C0(int v, int player)
 {
-    if (!field_1dcc) {
+    if (!gtdEnabled_1dcc) {
         ((Log2Fn_42AFB0)sub_4378C0)(g_669558, "!RGEGTD Ack");
         return 0;
     }
@@ -182,13 +182,13 @@ int C_global_66451C::M_42B1C0(int v, int player)
     m[0] = 0x41;
     *(int*)(m + 4) = v;
     if (g_665348) {
-        long hr = M_427510(g_665348, array_1e44[player], 0, m, 8);
-        field_12c0 += 8;
-        field_4718 += 8;
+        long hr = Send_427510(g_665348, dpId_1e44[player], 0, m, 8);
+        bytesTx_12c0 += 8;
+        fastTxBytes_4718 += 8;
         Free_5F90B0(m);
         if (!hr)
             return 1;
-        field_1604->M_424C20(hr, "GTD ACK");
+        errors_1604->ReportError_424C20(hr, "GTD ACK");
     }
     return 0;
 }

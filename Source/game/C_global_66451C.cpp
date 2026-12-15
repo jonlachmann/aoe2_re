@@ -14,11 +14,11 @@
 MATCH_FUNC(0x425490)
 void C_global_66451C::M_425490()
 {
-    if (field_15e8)
-        field_15e8->M_437410();
+    if (cmdQueue_15e8)
+        cmdQueue_15e8->M_437410();
     if (field_15ec)
         field_15ec->M_437410();
-    field_10c8 = 0;
+    turn_10c8 = 0;
     M_4254F0();
 }
 
@@ -36,12 +36,12 @@ void C_global_66451C::M_4254F0()
 {
     if (field_1528) {
         field_1528 = 0;
-        if (field_1650) {
-            field_1650->M_45C880();
-            field_1650 = 0;
+        if (voteDlg_1650) {
+            voteDlg_1650->M_45C880();
+            voteDlg_1650 = 0;
         }
     }
-    M_430A70();
+    ClearReceivingFile_430A70();
 }
 
 // 0x425530 — "[%d] %s - %s" player label (0x42DB70 name, 0x425570 state)
@@ -49,36 +49,36 @@ void C_global_66451C::M_4254F0()
 typedef int (__cdecl *Sprintf3_425530)(char* buf, const char* fmt, int a, char* b, char* c);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);  // sprintf
 MATCH_FUNC(0x425530)
-char* C_global_66451C::M_425530(int player)
+char* C_global_66451C::PlayerLabel_425530(int player)
 {
     char* s = text_fc5;
-    ((Sprintf3_425530)sub_5FCE14)(s, "[%d] %s - %s", player, (char*)M_42DB70(player), M_425570(player));
+    ((Sprintf3_425530)sub_5FCE14)(s, "[%d] %s - %s", player, (char*)PlayerName_42DB70(player), PlayerStateText_425570(player));
     return s;
 }
 
 // 0x425570 — player state string (ids 0x4B0..0x4B4) into the 0x665320 buffer.
 extern char g_665320[0x20];
 MATCH_FUNC(0x425570)
-char* C_global_66451C::M_425570(int player)
+char* C_global_66451C::PlayerStateText_425570(int player)
 {
-    if (M_42D650(player)) {
-        g_6645c4->slot09_41C920(0x4b1, g_665320, 0x20);
+    if (IsComputerPlayer_42D650(player)) {
+        g_6645c4->GetString_41C920(0x4b1, g_665320, 0x20);
         return g_665320;
     }
-    if (!M_42D610(player)) {
-        g_6645c4->slot09_41C920(0x4b2, g_665320, 0x20);
+    if (!IsHumanPlayer_42D610(player)) {
+        g_6645c4->GetString_41C920(0x4b2, g_665320, 0x20);
         return g_665320;
     }
-    unsigned int v = array_203c[player];
+    unsigned int v = playerTurn_203c[player];
     if (v < 4) {
-        g_6645c4->slot09_41C920(0x4b3, g_665320, 0x20);
+        g_6645c4->GetString_41C920(0x4b3, g_665320, 0x20);
         return g_665320;
     }
-    if (v < field_10c8) {
-        g_6645c4->slot09_41C920(0x4b4, g_665320, 0x20);
+    if (v < turn_10c8) {
+        g_6645c4->GetString_41C920(0x4b4, g_665320, 0x20);
         return g_665320;
     }
-    g_6645c4->slot09_41C920(0x4b0, g_665320, 0x20);
+    g_6645c4->GetString_41C920(0x4b0, g_665320, 0x20);
     return g_665320;
 }
 
@@ -93,8 +93,8 @@ void C_global_66451C::M_425650(int a1)
     ((Sc439CB0*)cv_s47_15fc)->SetInt_43A0A0(a1);
     ((Sc439CB0*)cv_s47_15fc)->SetInt_43A090(a1);
 #else
-    this->field_15fc->SetInt_43A0A0(a1);
-    this->field_15fc->SetInt_43A090(a1);
+    this->syncCheck_15fc->SetInt_43A0A0(a1);
+    this->syncCheck_15fc->SetInt_43A090(a1);
 #endif
 }
 
@@ -107,7 +107,7 @@ void C_global_66451C::M_425680(int a1)
     ++cv_ui_425680;
     ((Sc439CB0*)cv_s47_15fc)->SetInt_43A0B0(a1);
 #else
-    field_15fc->SetInt_43A0B0(a1);
+    syncCheck_15fc->SetInt_43A0B0(a1);
 #endif
 }
 
@@ -120,18 +120,18 @@ void C_global_66451C::M_4256A0(int a1)
     ++cv_ui_4256a0;
     ((S438120*)cv_s47_15f8)->SetInt_438620(a1);
 #else
-    field_15f8->SetInt_438620(a1);
+    turnTiming_15f8->SetInt_438620(a1);
 #endif
 }
 
 // 0x4256C0 — first (+0x2006) and last (+0x2004) used player slots.
 MATCH_FUNC(0x4256C0)
-int C_global_66451C::M_4256C0()
+int C_global_66451C::UpdatePlayerRange_4256C0()
 {
     word_2004 = 0;
     word_2006 = count_12d8 + 1;
     for (int i = 1; i <= count_12d8; i++) {
-        if (M_42D610(i) || M_42D650(i)) {
+        if (IsHumanPlayer_42D610(i) || IsComputerPlayer_42D650(i)) {
             word_2004 = (word_2004 > i) ? word_2004 : i;
             word_2006 = (word_2006 < i) ? word_2006 : i;
         }
@@ -223,20 +223,20 @@ typedef void (__cdecl *Log13Fn_426110)(int h, const char* s, int i, int ser, int
 WIP_FUNC(0x426110)
 void C_global_66451C::M_426110()
 {
-    M_431680();
+    AbortTransfers_431680();
     M_42BF00();
-    M_42F820();
-    M_42F8E0();
-    M_42FB90();
-    delete (V426110*)(char*)field_206c;
-    M_430A70();
-    delete (V426110*)field_160c;
-    if (field_1610) {
-        C_cluster_423AC0* r = field_1610;
-        r->M_4240E0();
+    CloseSession_42F820();
+    ReleaseComm_42F8E0();
+    FreeHostOptions_42FB90();
+    delete (V426110*)(char*)closeDlg_206c;
+    ClearReceivingFile_430A70();
+    delete (V426110*)log_160c;
+    if (cmdLog_1610) {
+        C_cluster_423AC0* r = cmdLog_1610;
+        r->Close_4240E0();
         sub_5F90B0(r);
     }
-    sub_5F90B0(field_12c8);
+    sub_5F90B0(names_12c8);
     sub_5F90B0(field_12cc);
     for (unsigned int i = 0; i <= 501; i++) {
         
@@ -249,11 +249,11 @@ void C_global_66451C::M_426110()
     delete[] (R426110b*)rows_1DDC;
     if (field_2068)
         CoUninitialize();
-    delete (D4371A0*)field_15e8;
-    delete (D433750*)field_15f0;
-    delete (D4382B0*)field_15f8;
-    delete (D439D40*)field_15fc;
-    delete (D4378C0*)field_1604;
+    delete (D4371A0*)cmdQueue_15e8;
+    delete (D433750*)lobby_15f0;
+    delete (D4382B0*)turnTiming_15f8;
+    delete (D439D40*)syncCheck_15fc;
+    delete (D4378C0*)errors_1604;
     M_4254F0();
 }
 
@@ -283,24 +283,24 @@ struct Msg4262E0 {
     unsigned int turn;
 };
 MATCH_FUNC(0x4262E0)
-void C_global_66451C::M_4262E0()
+void C_global_66451C::KillAnyMissingPlayers_4262E0()
 {
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        if (M_42D610(i)) {
+        if (IsHumanPlayer_42D610(i)) {
             unsigned long size = 0;
-            DP_4262E0->GetPlayerName(array_1e44[i], 0, &size);
+            DP_4262E0->GetPlayerName(dpId_1e44[i], 0, &size);
             void* buf = sub_5F8F60(size);
-            long hr = DP_4262E0->GetPlayerName(array_1e44[i], buf, &size);
+            long hr = DP_4262E0->GetPlayerName(dpId_1e44[i], buf, &size);
             sub_5F90B0(buf);
             if (hr) {
                 Msg4262E0 msg;
                 msg.slot = i;
-                msg.id = array_1e44[i];
-                msg.turn = field_10c8;
-                M_42BAF0(0, 0x4b, (int)&msg, 0x10, 0);
-                if (!arr_13bc[i]) {
-                    M_429770(i, array_1e44[i]);
-                    ((Log3Fn_4262E0)sub_4378C0)(field_160c, 1, "DropDeadPlayer() called from KillAnyMissingPlayers()");
+                msg.id = dpId_1e44[i];
+                msg.turn = turn_10c8;
+                TxMessage_42BAF0(0, 0x4b, (int)&msg, 0x10, 0);
+                if (!stopTurn_13bc[i]) {
+                    DropPlayer_429770(i, dpId_1e44[i]);
+                    ((Log3Fn_4262E0)sub_4378C0)(log_160c, 1, "DropDeadPlayer() called from KillAnyMissingPlayers()");
                 }
             }
         }
@@ -310,9 +310,9 @@ void C_global_66451C::M_4262E0()
 
 // 0x4263E0 — forward to the +0x15E8 record table (0x437520).
 MATCH_FUNC(0x4263E0)
-int C_global_66451C::M_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
+int C_global_66451C::QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
-    return field_15e8->M_437520(a1, a2, a3, a4, a5, a6, a7);
+    return cmdQueue_15e8->Add_437520(a1, a2, a3, a4, a5, a6, a7);
 }
 
 // 0x426420 — check the +0x1610 player settings: with pending entries
@@ -323,51 +323,51 @@ int C_global_66451C::M_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, 
 // 0x4243A0 rejects resets the settings (0x4241B0) and shows string 0x2333.
 // Stores the world time at +0x1614 and returns the result.
 MATCH_FUNC(0x426420)
-int C_global_66451C::M_426420()
+int C_global_66451C::CheckSettings_426420()
 {
 #ifndef MATCHED_NATIVE
     int result = 0;
     int b = 1;
-    unsigned int t = g_6645c4->field_41c->world_time_10;
+    unsigned int t = g_6645c4->world_41C->world_time_10;
     char buf[260];
-    if (field_1610->field_4 > 0) {
+    if (cmdLog_1610->playing_4 > 0) {
         int d;
-        int r = field_1610->M_424430(&result, &b, &d);
+        int r = cmdLog_1610->ReadCommand_424430(&result, &b, &d);
         if (r != 1) {
-            C_cluster_423AC0* s = field_1610;
+            C_cluster_423AC0* s = cmdLog_1610;
             strcpy(buf, s->text_420);
             if (r == 2) {
-                C_vt622060* p = (C_vt622060*)g_66EA48.Get_49F620();
+                C_vt622060* p = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
                 if (p)
-                    p->M_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
-                field_1610->M_4242F0();
-                field_4700 = (int)g_6645c4->field_149c;
-                if (field_4700)
-                    *(int*)((char*)field_4700 + 0x17a8) = 1;
+                    p->MessageBoxId_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
+                cmdLog_1610->ClosePlayback_4242F0();
+                gameScreen_4700 = (int)g_6645c4->field_149c;
+                if (gameScreen_4700)
+                    *(int*)((char*)gameScreen_4700 + 0x17a8) = 1;
             } else if (r == 0) {
-                field_4700 = (int)g_6645c4->field_149c;
-                if (field_4700)
-                    *(int*)((char*)field_4700 + 0x17a8) = 1;
+                gameScreen_4700 = (int)g_6645c4->field_149c;
+                if (gameScreen_4700)
+                    *(int*)((char*)gameScreen_4700 + 0x17a8) = 1;
             } else if (r != 4) {
-                s->M_4242F0();
-                field_4700 = (int)g_6645c4->field_149c;
-                if (field_4700)
-                    *(int*)((char*)field_4700 + 0x17a8) = 1;
+                s->ClosePlayback_4242F0();
+                gameScreen_4700 = (int)g_6645c4->field_149c;
+                if (gameScreen_4700)
+                    *(int*)((char*)gameScreen_4700 + 0x17a8) = 1;
             }
         }
-    } else if (field_1e38 == 3) {
-        result = field_15e8->M_437760(&b);
-    } else if (field_10e4 == 0) {
-        result = field_15e8->M_437760(&b);
+    } else if (programState_1e38 == 3) {
+        result = cmdQueue_15e8->NextPending_437760(&b);
+    } else if (multiplayer_10e4 == 0) {
+        result = cmdQueue_15e8->NextPending_437760(&b);
     } else {
-        result = field_15e8->M_4377C0(field_10c8, &b);
+        result = cmdQueue_15e8->NextForTurn_4377C0(turn_10c8, &b);
     }
-    if (result && field_1610->field_0 > 0) {
-        if (!field_1610->M_4243A0(result, b, t)) {
-            field_1610->M_4241B0();
-            C_vt622060* p = (C_vt622060*)g_66EA48.Get_49F620();
+    if (result && cmdLog_1610->recording_0 > 0) {
+        if (!cmdLog_1610->WriteCommand_4243A0(result, b, t)) {
+            cmdLog_1610->CloseRecord_4241B0();
+            C_vt622060* p = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
             if (p)
-                p->M_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
+                p->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
         }
     }
     field_1614 = t;
@@ -397,9 +397,9 @@ struct IDP427120 {
 
 // 0x426600 — 0x426620 with a zero third argument.
 MATCH_FUNC(0x426600)
-int C_global_66451C::M_426600(int a1, int a2, int a3)
+int C_global_66451C::NewCommand_426600(int a1, int a2, int a3)
 {
-    return M_426620(a1, a2, 0, a3);
+    return NewCommand_426620(a1, a2, 0, a3);
 }
 
 // 0x426620 — queue a command: in a session (+0x10E4) send it as message 0x3E
@@ -407,22 +407,22 @@ int C_global_66451C::M_426600(int a1, int a2, int a3)
 // the +0x15E8 table for turn +0x10C8 + the +0x1E70 offset (0x4263E0). The
 // turn local keeps its sum ahead of the 0x437880 call, as in the original.
 MATCH_FUNC(0x426620)
-int C_global_66451C::M_426620(int a1, int a2, int a3, int a4)
+int C_global_66451C::NewCommand_426620(int a1, int a2, int a3, int a4)
 {
-    if (field_10e4) {
-        long hr = M_42BAF0(0, 0x3e, a1, a2, 0);
-        field_1604->M_424C20(hr, "NewCmnd");
+    if (multiplayer_10e4) {
+        long hr = TxMessage_42BAF0(0, 0x3e, a1, a2, 0);
+        errors_1604->ReportError_424C20(hr, "NewCmnd");
         return 1;
     }
-    int turn = field_1e70 + field_10c8;
-    M_4263E0(turn, a1, a2, field_10e0, field_15e8->M_437880(field_10c8), a3, a4);
+    int turn = cmdTurnOffset_1e70 + turn_10c8;
+    QueueCommand_4263E0(turn, a1, a2, me_10e0, cmdQueue_15e8->NextSeq_437880(turn_10c8), a3, a4);
     return 1;
 }
 
 MATCH_FUNC(0x4266B0)
 void C_global_66451C::M_4266B0(int a1)
 {
-    field_15fc->SetInt_43A070(a1);
+    syncCheck_15fc->SetInt_43A070(a1);
 }
 
 // 0x4266D0 — set the save checksum to 42 (logged), refresh the +0x26B0
@@ -436,14 +436,14 @@ public:
 extern int g_66450c;
 typedef void (__cdecl *Log4Fn_4266D0)(int h, int lvl, const char* fmt, int v);
 MATCH_FUNC(0x4266D0)
-void C_global_66451C::M_4266D0()
+void C_global_66451C::ResetSaveChecksum_4266D0()
 {
-    field_20f8 = 0x2a;
-    ((Log4Fn_4266D0)sub_4378C0)(field_160c, 6, "SaveGameChecksum set to %d", 0x2a);
+    saveChecksum_20f8 = 0x2a;
+    ((Log4Fn_4266D0)sub_4378C0)(log_160c, 6, "SaveGameChecksum set to %d", 0x2a);
     ((T4266D0*)g_66450c)->M_439410(block_26b0);
-    M_432470((S26B0SaveHdr*)block_26b0);
+    FillSaveHeader_432470((S26B0SaveHdr*)block_26b0);
     field_26c4 = 1;
-    field_26c8 = 0;
+    validSave_26c8 = 0;
     ((T4266D0*)g_66450c)->M_439BD0(block_26b0);
 }
 
@@ -470,13 +470,13 @@ class T426740Q {
 public:
     unsigned char M_438880();
     unsigned char M_438C00();
-    void M_438550(unsigned int id, unsigned char a, unsigned char b);
+    void SetPlayerSpeed_438550(unsigned int id, unsigned char a, unsigned char b);
     int M_438680();
     int M_438730(unsigned int t);
     void M_438690();
     void M_438820();
-    void M_438700();
-    void M_438C50(int* a, int* b, int c);
+    void StartTurn_438700();
+    void AdjustSpeed_438C50(int* a, int* b, int c);
     int M_438640();
 };
 class T426740Q2 { public: void M_439F40(unsigned int t); };
@@ -540,22 +540,22 @@ public:
     unsigned int field_47c0;
 
     int M_42D6C0(int k);
-    void M_427120();
+    void ReceivePump_427120();
     void M_433350();
-    void M_431CE0();
-    void M_42BAF0(int a, int b, void* p, int n, int c);
-    int M_42AAF0();
-    int M_42D610(unsigned int i);
-    void M_42F940(unsigned int i);
-    void M_427410(int a);
-    int M_42D470();
-    void M_4262E0();
+    void TimeoutNoRoute_431CE0();
+    void TxMessage_42BAF0(int a, int b, void* p, int n, int c);
+    int AllReachedTurn_42AAF0();
+    int IsHumanPlayer_42D610(unsigned int i);
+    void Kick_42F940(unsigned int i);
+    void PingIdlePlayers_427410(int a);
+    int GetMe_42D470();
+    void KillAnyMissingPlayers_4262E0();
     void M_431F50(char* buf, int n);
-    void M_426F50(char* buf, int a, int b);
-    void M_432A60(char* buf, int a);
+    void MakeSaveName_426F50(char* buf, int a, int b);
+    void IssueSave_432A60(char* buf, int a);
     void M_4256A0(int a);
-    void M_428AF0(unsigned int t);
-    int M_426740(unsigned int arg);
+    void CheckPlayerStopTurn_428AF0(unsigned int t);
+    int StartTurn_426740(unsigned int arg);
 };
 
 // 0x426740 — per-turn multiplayer sync tick (catalog size 704 is wrong: the body
@@ -565,7 +565,7 @@ public:
 // a [ecx+eax] vs [eax+ecx] operand order, and the new() temp slot.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x426740)
-int S426740::M_426740(unsigned int arg)
+int S426740::StartTurn_426740(unsigned int arg)
 {
 #ifndef MATCHED_NATIVE
     unsigned long now;
@@ -587,7 +587,7 @@ int S426740::M_426740(unsigned int arg)
         ((Log2Fn_426740)sub_4378C0)(g_669558, M_42D6C0(1));
         g_665354 = now;
     }
-    M_427120();
+    ReceivePump_427120();
     field_1344[field_10e0] = now;
     if (field_10c8 < 6) {
         field_2070 = 0;
@@ -599,7 +599,7 @@ int S426740::M_426740(unsigned int arg)
         ((Log4Fn_426740)sub_4378C0)(field_160c, 6, 0x64e368, ++field_20f8);
     }
     M_433350();
-    M_431CE0();
+    TimeoutNoRoute_431CE0();
     int v = field_1e70 + field_10c8;
     if (field_10e4 != 0 && field_1e38 != 3 && field_203c[field_10e0] != field_10c8) {
         field_203c[field_10e0] = field_10c8;
@@ -615,12 +615,12 @@ int S426740::M_426740(unsigned int arg)
             field_47c0 = (field_47c0 + 5) / 10;
             pkt.a += (unsigned char)field_47c0;
             if (field_20f4 == 0)
-                field_15f8->M_438550(field_10e0, pkt.b, pkt.a);
+                field_15f8->SetPlayerSpeed_438550(field_10e0, pkt.b, pkt.a);
         }
         g_772a80 = timeGetTime();
         pkt.type = 0x44;
         pkt.v = v;
-        M_42BAF0(0, 0x44, &pkt, 12, 0);
+        TxMessage_42BAF0(0, 0x44, &pkt, 12, 0);
     }
     field_15fc->M_439F40(field_10c8);
     if (field_10e8 == 1 && arg >= field_10ec)
@@ -630,13 +630,13 @@ int S426740::M_426740(unsigned int arg)
     if (field_47bc == 0)
         field_47bc = timeGetTime();
     unsigned long last = 0;
-    if (!M_42AAF0()) {
+    if (!AllReachedTurn_42AAF0()) {
         if (field_1e38 < 5)
             return 0;
         field_15f8->M_438690();
         unsigned long now2 = timeGetTime();
         for (unsigned int i = 1; i <= field_12d8; i++) {
-            if (M_42D610(i) && i != field_10e0) {
+            if (IsHumanPlayer_42D610(i) && i != field_10e0) {
                 if (last <= field_1344[i])
                     last = field_1344[i];
                 unsigned long d = now2 - field_1344[i];
@@ -645,28 +645,28 @@ int S426740::M_426740(unsigned int arg)
                 if (field_10c8 <= 7 && d > 120000) {
                     ((Log4Fn_426740)sub_4378C0)(g_669558, 0x64e3c8, field_10c8, d);
                     if (field_1c)
-                        M_42F940(i);
+                        Kick_42F940(i);
                 }
                 if (field_206c && field_206c->M_45BEE0(i) && field_206c->M_45C790())
-                    M_42F940(i);
+                    Kick_42F940(i);
             }
         }
         unsigned long t = field_12d0;
         if (last > t)
             t = last;
         if (now2 - t > 40000) {
-            M_427410(1);
+            PingIdlePlayers_427410(1);
             field_12d0 = timeGetTime();
         }
         field_15f8->M_438820();
         if (field_2070 && !field_206c && field_10c8 > 7
             && (now2 - field_2070 > 60000 || flag) && !g_75ff38) {
-            if (!g_6645c4->array_1095[M_42D470()] && g_6645c4->field_41c && !((T426740Opt*)g_6645c4->field_41c)->byte_29) {
+            if (!g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C && !((T426740Opt*)g_6645c4->world_41C)->byte_29) {
                 T426740Panel* w = (T426740Panel*)g_6645c4->field_149c;
                 if (w && !field_4764) {
                     field_4764 = 1;
-                    g_6645c4->M_5B1560(0);
-                    g_66EA48.M_49F770((const char*)0x64e3bc, 0);
+                    g_6645c4->UnregisterPanels_5B1560(0);
+                    g_66EA48.SetCurrentPanel_49F770((const char*)0x64e3bc, 0);
                     field_206c = new T426740Com(w, 1, 0, 0);
                     field_4764 = 0;
                 }
@@ -678,7 +678,7 @@ int S426740::M_426740(unsigned int arg)
     if (field_206c) {
         if (field_206c->M_45C4E0()) {
             field_206c->M_45C880();
-            M_4262E0();
+            KillAnyMissingPlayers_4262E0();
         } else {
             char buf[260];
             if (!field_206c->M_45C6E0(buf, &flag))
@@ -690,10 +690,10 @@ int S426740::M_426740(unsigned int arg)
     }
     if (field_1e38 != 5)
         return 0;
-    field_15f8->M_438700();
+    field_15f8->StartTurn_438700();
     int a = 0, b = 0;
     if (field_1c)
-        field_15f8->M_438C50(&a, &b, 1);
+        field_15f8->AdjustSpeed_438C50(&a, &b, 1);
     field_20bc = 0;
     field_10c8++;
     field_4768[field_47b8] = timeGetTime() - field_47bc;
@@ -702,13 +702,13 @@ int S426740::M_426740(unsigned int arg)
     field_47bc = 0;
     if ((field_20f0 == 0 || now >= field_20f0) && field_10c8 > 7) {
         if (field_20f0 && field_1c && !field_10e8 && g_6645c4->M_422180(0x64e3b0)
-            && !g_6645c4->M_41F840()->field_a2) {
+            && !g_6645c4->CurrentPlayer_41F840()->field_a2) {
             if (field_26c8) {
-                M_432A60(field_26cc, 0);
+                IssueSave_432A60(field_26cc, 0);
             } else {
                 char name[260];
-                M_426F50(name, 0, 1);
-                M_432A60(name, 0);
+                MakeSaveName_426F50(name, 0, 1);
+                IssueSave_432A60(name, 0);
             }
         }
         field_20f0 = now + 300000;
@@ -721,7 +721,7 @@ int S426740::M_426740(unsigned int arg)
             M_4256A0(1);
     }
     ((Log6Fn_426740)sub_4378C0)(g_669558, 0x64e384, field_10c8, arg, a, b);
-    M_428AF0(field_10c8);
+    CheckPlayerStopTurn_428AF0(field_10c8);
     return field_15f8->M_438640();
 #else
     (void)arg;
@@ -732,9 +732,9 @@ int S426740::M_426740(unsigned int arg)
 // 0x426F10 — count a vote (+0x46B8, logged) and mark slots 1..8 of the
 // +0x4738 dialog state.
 MATCH_FUNC(0x426F10)
-void C_global_66451C::M_426F10()
+void C_global_66451C::IncrementVoteCount_426F10()
 {
-    ((Log4Fn_4266D0)sub_4378C0)(field_160c, 1, "Incrementing vote count to %d", ++field_46b8);
+    ((Log4Fn_4266D0)sub_4378C0)(log_160c, 1, "Incrementing vote count to %d", ++voteCount_46b8);
     for (int i = 1; i <= 8; i++)
         array_4738[i] = 1;
 }
@@ -752,7 +752,7 @@ extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long lcid
 extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long lcid, unsigned long flags,
     const void* time, const char* fmt, char* out, int n);
 MATCH_FUNC(0x426F50)
-void C_global_66451C::M_426F50(char* buf, char* name, int a3)
+void C_global_66451C::MakeSaveName_426F50(char* buf, char* name, int a3)
 {
     int t;
     char ext[0x104];
@@ -767,7 +767,7 @@ void C_global_66451C::M_426F50(char* buf, char* name, int a3)
     if (name)
         ((Sprintf1_426F50)sub_5FCE14)(title, "%s", name);
     else
-        ((Sprintf1_426F50)sub_5FCE14)(title, "%s", g_6645c4->slot08_41C900(0x26e1));
+        ((Sprintf1_426F50)sub_5FCE14)(title, "%s", g_6645c4->GetStringStatic_020(0x26e1));
     if (a3)
         ((Sprintf0_426F50)sub_5FCE14)(ext, ".mgs");
     else
@@ -786,10 +786,10 @@ MATCH_FUNC(0x427080)
 void C_global_66451C::Trace_427080(int ser, int from, int exec_turn,
                                    unsigned char cmd, unsigned char seq)
 {
-    if (field_1dcc)
+    if (gtdEnabled_1dcc)
         ((Log9Fn_427080)sub_4378C0)(g_669558,
             "GTD: RX Ser#%d From P#%d T#%ld ToExecT#%d Cmd=%d '%c' Seq=%d",
-            ser, from, field_10c8, exec_turn, cmd, cmd, seq);
+            ser, from, turn_10c8, exec_turn, cmd, cmd, seq);
 }
 
 // 0x4270D0 — format the five timing/stat values into the static 0x664F20
@@ -809,12 +809,12 @@ char* C_global_66451C::Stats_4270D0()
 }
 #endif
 MATCH_FUNC(0x427120)
-void C_global_66451C::M_427120()
+void C_global_66451C::ReceivePump_427120()
 {
-    if (field_10e4 == 0)
+    if (multiplayer_10e4 == 0)
         return;
-    if (field_1dcc)
-        M_42AC10();
+    if (gtdEnabled_1dcc)
+        DeliverStoredGtd_42AC10();
     int go = 1;
     if (g_665348 != 0)
     {
@@ -822,7 +822,7 @@ void C_global_66451C::M_427120()
         long hr = ((IDP427120*)g_665340)->GetMessageCount(g_665348, &n);
         if (hr != 0)
         {
-            field_1604->M_424C20(hr, "MsgWait");
+            errors_1604->ReportError_424C20(hr, "MsgWait");
             go = 0;
         }
         else if (n == 0)
@@ -830,23 +830,23 @@ void C_global_66451C::M_427120()
     }
     if (go)
     {
-        M_427200();
-        if (field_1dcc)
-            M_42AC10();
+        ReceiveMessages_427200();
+        if (gtdEnabled_1dcc)
+            DeliverStoredGtd_42AC10();
     }
-    if (field_1dcc)
-        M_42B3F0();
-    M_427410(0);
+    if (gtdEnabled_1dcc)
+        ResendStored_42B3F0();
+    PingIdlePlayers_427410(0);
 }
 
 // 0x4271C0 — flag +0x12A8, run the world's 0x5CD6B0 after turn 7, then pump.
 MATCH_FUNC(0x4271C0)
 void C_global_66451C::M_4271C0()
 {
-    field_12a8 = 1;
-    if (g_6645c4->field_41c && field_10c8 > 7)
-        g_6645c4->field_41c->M_5CD6B0();
-    M_427120();
+    shuttingDown_12a8 = 1;
+    if (g_6645c4->world_41C && turn_10c8 > 7)
+        g_6645c4->world_41C->SendZoneScore_5CD6B0();
+    ReceivePump_427120();
 }
 
 // 0x427200 — drain DirectPlay: peek (Receive flag 8) for the size, receive
@@ -855,7 +855,7 @@ void C_global_66451C::M_4271C0()
 // logged. WIP: register roles only (orig this=ebp, buf ptr=ebx shared with the
 // peek hr, temps in edi; ours swaps edi/ebx) and the 0x427600 call re-derives
 // lea [ebp+0x24] instead of reusing the buffer register. Tried: p local placement,
-// separate t locals, shared hr, M_427600 arg spellings, permute.py (stuck at 31).
+// separate t locals, shared hr, HandleMessage_427600 arg spellings, permute.py (stuck at 31).
 struct IDP427200 {
     virtual void __stdcall V00(); virtual void __stdcall V04(); virtual void __stdcall V08();
     virtual void __stdcall V0C(); virtual void __stdcall V10(); virtual void __stdcall V14();
@@ -875,7 +875,7 @@ extern int g_669558;
 typedef void (__cdecl *Log3Fn_427200)(int h, const char* fmt, unsigned long v);
 typedef void (__cdecl *Log4Fn_427200)(int h, const char* fmt, unsigned long a, int b);
 WIP_FUNC(0x427200)
-void C_global_66451C::M_427200()
+void C_global_66451C::ReceiveMessages_427200()
 {
     int from = 0;
     int to = 0;
@@ -914,33 +914,33 @@ void C_global_66451C::M_427200()
         if (size == 0)
             return;
         if (hr2 != 0) {
-            field_1604->M_424C20(hr2, "Rcv MSG");
+            errors_1604->ReportError_424C20(hr2, "Rcv MSG");
             return;
         }
-        field_12b8 += size;
-        field_1334++;
+        bytesRx_12b8 += size;
+        msgsRx_1334++;
         p[size] = 0;
         if (from == 0) {
-            M_429A50(size, p, 0, to);
+            HandleSystemMessage_429A50(size, p, 0, to);
             return;
         }
-        if (field_470c)
+        if (dropRx_470c)
             continue;
-        M_427600(size, buf_24, from, to, 0);
+        HandleMessage_427600(size, buf_24, from, to, 0);
     }
 }
 
 // 0x427410 — in a session, ping (0x427490) every live remote slot not heard
 // from for 8 s, or all of them when a1 is set.
 MATCH_FUNC(0x427410)
-void C_global_66451C::M_427410(int a1)
+void C_global_66451C::PingIdlePlayers_427410(int a1)
 {
-    if (field_10e4) {
+    if (multiplayer_10e4) {
         unsigned long now = timeGetTime();
         for (unsigned int i = 1; i <= count_12d8; i++) {
-            if (M_42D610(i) && i != field_10e0) {
-                if (now - time_1394[i] > 8000 || a1)
-                    M_427490(i);
+            if (IsHumanPlayer_42D610(i) && i != me_10e0) {
+                if (now - pingTime_1394[i] > 8000 || a1)
+                    SendPing_427490(i);
             }
         }
     }
@@ -954,7 +954,7 @@ struct Msg664F18 {
 };
 extern Msg664F18 g_664f18;
 MATCH_FUNC(0x427490)
-int C_global_66451C::M_427490(int player)
+int C_global_66451C::SendPing_427490(int player)
 {
     unsigned long now = timeGetTime();
     g_664f18.type = '1';
@@ -962,13 +962,13 @@ int C_global_66451C::M_427490(int player)
     int to;
     if (player == 0) {
         for (unsigned int i = 1; i <= count_12d8; i++)
-            time_1394[i] = now;
+            pingTime_1394[i] = now;
         to = 0;
     } else {
-        time_1394[player] = now;
-        to = array_1e44[player];
+        pingTime_1394[player] = now;
+        to = dpId_1e44[player];
     }
-    return M_427550(to, (char*)&g_664f18, 8, 0, 0, 1) == 0;
+    return FastSend_427550(to, (char*)&g_664f18, 8, 0, 0, 1) == 0;
 }
 #include <string.h>
 #include "game/S422D50.hpp"
@@ -992,10 +992,10 @@ typedef void (__cdecl *Log3Fn_427550)(int h, int lvl, const char* s);
 
 // 0x427510 — raw DirectPlay Send unless +0x470C (drop) is set (then 0).
 MATCH_FUNC(0x427510)
-long C_global_66451C::M_427510(int from, int to, unsigned long flags, void* data, unsigned long size)
+long C_global_66451C::Send_427510(int from, int to, unsigned long flags, void* data, unsigned long size)
 {
     long hr = 0;
-    if (!field_470c)
+    if (!dropRx_470c)
         hr = DP_427510->Send(from, to, flags, data, size);
     return hr;
 }
@@ -1003,7 +1003,7 @@ long C_global_66451C::M_427510(int from, int to, unsigned long flags, void* data
 // 0x427550 — FastTX: Send `size` bytes from the local id to `to`, counting
 // +0x4718; refuses self-sends and a missing local id (E_FAIL).
 MATCH_FUNC(0x427550)
-int C_global_66451C::M_427550(int to, char* buf, int size, int a4, int a5, int a6)
+int C_global_66451C::FastSend_427550(int to, char* buf, int size, int a4, int a5, int a6)
 {
     if (to == g_665348) {
         ((Log2Fn_427550)sub_4378C0)(g_669558, "No send-to-self FastTX");
@@ -1011,10 +1011,10 @@ int C_global_66451C::M_427550(int to, char* buf, int size, int a4, int a5, int a
     }
     if (!g_665348)
         return 0x80004005;
-    field_4718 += size;
+    fastTxBytes_4718 += size;
     long hr = DP_427510->Send(g_665348, to, 0, buf, size);
     if (hr < 0)
-        ((Log3Fn_427550)sub_4378C0)(field_160c, 3, "FastSend FAILED!!!!!!!!!!!!!!!!!!!!!!!!");
+        ((Log3Fn_427550)sub_4378C0)(log_160c, 3, "FastSend FAILED!!!!!!!!!!!!!!!!!!!!!!!!");
     if (hr == 0x80070057) {
         ((Log2Fn_427550)sub_4378C0)(g_669558, "FastTX to invalidparams ignored");
         return hr;
@@ -1059,19 +1059,19 @@ extern int g_66535c;                   // current message length
 #define MI427600(o) (*(int*)(buf + (o)))
 #endif
 WIP_FUNC(0x427600)
-int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, int a5)
+int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
 #ifndef MATCHED_NATIVE
     int p;
-    if (M_42FDB0(size, buf, from, to))
+    if (FileXferMessage_42FDB0(size, buf, from, to))
         return 1;
-    if (M_432D70(&size, buf, &from, to))
+    if (HandleGameMessage_432D70(&size, buf, &from, to))
         return 1;
     p = FindPlayer_430F40(from);
     if (buf[0] == 'I') {
-        M_42D020(5);
-        M_428460(0x17ac);
-        M_428460(0x17b3);
+        UnlinkToLevel_42D020(5);
+        PostNotify_428460(0x17ac);
+        PostNotify_428460(0x17b3);
         return 1;
     }
     if (buf[0] == 'Z') {
@@ -1080,67 +1080,67 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
         char d[0x20c];
         h.size += 0x198;
         h.data = (char*)sub_5F8F60(h.size);
-        M_429280((D429280*)d, (P429280*)&s);
+        UnpackSettings_429280((D429280*)d, (P429280*)&s);
         memcpy(h.data, d, 0x20c);
         memcpy(h.data + 0x20c, buf + 0x80, s.w6c);
         ((S8_427600)sub_5FCE14)(text_fc5,
             " Player Data (with our new sendshareddata)> P1=%d P2=%d P3=%d P4=%d P5=%d P6=%d P7=%d P8=%d ",
-            array_1e44[1], array_1e44[2], array_1e44[3], array_1e44[4], array_1e44[5],
-            array_1e44[6], array_1e44[7], array_1e44[8]);
+            dpId_1e44[1], dpId_1e44[2], dpId_1e44[3], dpId_1e44[4], dpId_1e44[5],
+            dpId_1e44[6], dpId_1e44[7], dpId_1e44[8]);
         ((L2_427600)sub_4378C0)(g_669558, text_fc5);
-        if (!field_1c) {
+        if (!isHost_1c) {
             ((L2_427600)sub_4378C0)(g_669558, "Checking state for options rcvd from host.");
-            if (field_1e38 == 3) {
+            if (programState_1e38 == 3) {
                 ((L2_427600)sub_4378C0)(g_669558, "Group options rcvd from host.");
                 if (h.size >= 0x20c) {
-                    memcpy(&field_1e30, h.data, 0x20c);
-                    if (h.size >= field_2010 + 0x20c)
-                        M_42FAE0(h.data + 0x20c, field_2010);
-                    M_428460(0x17ae);
+                    memcpy(&sharedDirty_1e30, h.data, 0x20c);
+                    if (h.size >= hostOptionsSize_2010 + 0x20c)
+                        SetHostOptions_42FAE0(h.data + 0x20c, hostOptionsSize_2010);
+                    PostNotify_428460(0x17ae);
                 }
-                field_10c8 = field_1e3c;
+                turn_10c8 = field_1e3c;
                 field_10dc = field_1e6c;
-                M_429650();
+                SetSelfId_429650();
                 if (field_200c) {
                     int i;
                     M_4254D0();
                     ((L2_427600)sub_4378C0)(g_669558, "Host Launched game");
-                    M_4256C0();
-                    ((L3_427600)sub_4378C0)(g_669558, "OPTIONS SET - program state = %d", field_1e38);
-                    field_1e38 = 5;
-                    M_42D1D0();
+                    UpdatePlayerRange_4256C0();
+                    ((L3_427600)sub_4378C0)(g_669558, "OPTIONS SET - program state = %d", programState_1e38);
+                    programState_1e38 = 5;
+                    ResetPingTimes_42D1D0();
                     M_42AE50();
                     for (i = 1; i < 10; i++)
-                        arr_13bc[i] = 0;
+                        stopTurn_13bc[i] = 0;
                     for (i = 1; i <= count_12d8; i++) {
-                        if (array_1e44[i]) {
-                            a_1de0[i] = i * 2000;
+                        if (dpId_1e44[i]) {
+                            expectedSerial_1de0[i] = i * 2000;
                             ((L4_427600)sub_4378C0)(g_669558, "Set expected ser# for player %d to %d", i,
                                                     i * 2000 + 1);
                         }
                     }
-                    *(int*)((char*)this + 0x1d9c) = field_10e0 * 2000 + 1;
+                    *(int*)((char*)this + 0x1d9c) = me_10e0 * 2000 + 1;
                     ((L3_427600)sub_4378C0)(g_669558, "Set my serial number to %d",
                                             *(int*)((char*)this + 0x1d9c));
-                    M_428460(0x17ae);
-                    M_428460(0x17af);
+                    PostNotify_428460(0x17ae);
+                    PostNotify_428460(0x17af);
                 }
-                if (!field_200c && !*(int*)((char*)this + 0x1d9c) && field_10e0) {
-                    *(int*)((char*)this + 0x1d9c) = field_10e0 * 2000 + 1;
+                if (!field_200c && !*(int*)((char*)this + 0x1d9c) && me_10e0) {
+                    *(int*)((char*)this + 0x1d9c) = me_10e0 * 2000 + 1;
                     ((L3_427600)sub_4378C0)(g_669558, "Serial # was 0, setting my serial number to %d",
                                             *(int*)((char*)this + 0x1d9c));
                 }
-                M_42F0E0();
+                UpdateAllPlayers_42F0E0();
             }
         }
-        field_2008 = *(int*)(h.data + 0x1d8);
+        hostPlayer_2008 = *(int*)(h.data + 0x1d8);
         sub_5F90B0(h.data);
         return 1;
     }
     if (buf[0] == '@')
         return 1;
     if (buf[0] == '{') {
-        M_429A10(p, buf);
+        LogChat_429A10(p, buf);
         return 1;
     }
     if (!p) {
@@ -1149,76 +1149,76 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
         r.v = MI427600(8);
         if (!g_665348)
             return 0;
-        M_427510(g_665348, from, 0, &r, 8);
-        field_4718 += 8;
-        field_12c0 += 8;
+        Send_427510(g_665348, from, 0, &r, 8);
+        fastTxBytes_4718 += 8;
+        bytesTx_12c0 += 8;
         return 0;
     }
     time_1344[p] = timeGetTime();
-    if (buf[0] == 'K' && field_1e38 == 3) {
+    if (buf[0] == 'K' && programState_1e38 == 3) {
         ((L4_427600)sub_4378C0)(g_669558, "KILL Message recieved from %d to kill dcoID #%d ", from,
                                 MI427600(0x10));
-        if (MI427600(8) == a_1de0[p] + 1)
-            a_1de0[p] = MI427600(8);
-        M_42B1C0(MI427600(8), p);
-        a_1de0[MI427600(0xc)] = 0;
+        if (MI427600(8) == expectedSerial_1de0[p] + 1)
+            expectedSerial_1de0[p] = MI427600(8);
+        SendGtdAck_42B1C0(MI427600(8), p);
+        expectedSerial_1de0[MI427600(0xc)] = 0;
         if (MI427600(0x10) != g_665348)
             return 1;
-        M_428460(0x17b3);
+        PostNotify_428460(0x17b3);
         return 1;
     }
     if (buf[0] == 'C') {
-        char* q = field_1dcc ? buf + 0xc : buf + 8;
-        if (q[0x10] && field_1e38 != 3) {
+        char* q = gtdEnabled_1dcc ? buf + 0xc : buf + 8;
+        if (q[0x10] && programState_1e38 != 3) {
             ((L5s_427600)sub_4378C0)(g_669558, "DISCARD: ChtPregame=%d PgmState=%d  Msg=%s",
-                                     (unsigned char)q[0x10], field_1e38, q + 0x11);
+                                     (unsigned char)q[0x10], programState_1e38, q + 0x11);
             return 0;
         }
         ((L5s_427600)sub_4378C0)(g_669558, "CHAT: ChtPregame=%d PgmState=%d  Msg=%s",
-                                 (unsigned char)q[0x10], field_1e38, q + 0x11);
+                                 (unsigned char)q[0x10], programState_1e38, q + 0x11);
     }
     if (buf[0] == 'A') {
-        M_42B280(MI427600(4), p);
+        RxGtdAck_42B280(MI427600(4), p);
         M_42B300();
         return 1;
     }
     if (buf[0] == 'R') {
         ((L2_427600)sub_4378C0)(g_669558, "PLAYER READY MSG");
-        if (!field_1c)
+        if (!isHost_1c)
             return 1;
         if (field_200c)
             return 1;
-        array_1e74[p] = (unsigned char)buf[1];
+        ready_1e74[p] = (unsigned char)buf[1];
         ((L4_427600)sub_4378C0)(g_669558, "Rcvd Ready=%d from player %d", (unsigned char)buf[1], p);
-        flags_1fdc[field_10e0] = 0;
+        flags_1fdc[me_10e0] = 0;
         civ_1e9c[p] = (unsigned char)buf[2];
         slot_1ec4[p] = (unsigned char)buf[3];
-        ready_1eec[p] = (unsigned char)buf[4];
+        opt3_1eec[p] = (unsigned char)buf[4];
         color_1f14[p] = (unsigned char)buf[5];
         team_1f3c[p] = (unsigned char)buf[6];
         array_1f64[p] = MI427600(8);
         array_1f8c[p] = (unsigned char)buf[0xc];
         ((S7_427600)sub_5FCE14)(text_fc5, " Plr Rdy: P1=%d P2=%d P3=%d P4=%d P5=%d P6=%d P7=%d",
-                                civ_1e9c[p], slot_1ec4[p], ready_1eec[p], color_1f14[p],
+                                civ_1e9c[p], slot_1ec4[p], opt3_1eec[p], color_1f14[p],
                                 team_1f3c[p], array_1f64[p], array_1f8c[p]);
-        ((LL5_427600)sub_4378C0)(field_160c, 6, "Rcvd Ready=%d from player %d", (unsigned char)buf[1], p);
-        ((LL3_427600)sub_4378C0)(field_160c, 6, text_fc5);
-        if (!M_42D610(p))
-            M_42D5B0(p, 2);
-        field_1e30 = 1;
-        M_42F130(p, 0);
-        M_428460(0x17ac);
+        ((LL5_427600)sub_4378C0)(log_160c, 6, "Rcvd Ready=%d from player %d", (unsigned char)buf[1], p);
+        ((LL3_427600)sub_4378C0)(log_160c, 6, text_fc5);
+        if (!IsHumanPlayer_42D610(p))
+            SetPlayerState_42D5B0(p, 2);
+        sharedDirty_1e30 = 1;
+        UpdatePlayer_42F130(p, 0);
+        PostNotify_428460(0x17ac);
         return 1;
     }
     if (buf[0] == '1') {
         int t = MI427600(4);
-        int v = field_1e70 + field_10c8;
-        if (field_10e4 != 0 && field_1e38 != 3 && array_203c[field_10e0] != field_10c8) {
-            array_203c[field_10e0] = field_10c8;
+        int v = cmdTurnOffset_1e70 + turn_10c8;
+        if (multiplayer_10e4 != 0 && programState_1e38 != 3 && playerTurn_203c[me_10e0] != turn_10c8) {
+            playerTurn_203c[me_10e0] = turn_10c8;
             T426740Pkt pkt;
-            if (field_10c8 > 6) {
-                pkt.a = ((T426740Q*)(S438120*)field_15f8)->M_438880();
-                pkt.b = ((T426740Q*)(S438120*)field_15f8)->M_438C00();
+            if (turn_10c8 > 6) {
+                pkt.a = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438880();
+                pkt.b = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438C00();
                 field_47c0 = 0;
                 for (int i = 0; i < 20; i++)
                     field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
@@ -1227,18 +1227,18 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
                 if (field_20f4 == 0)
-                    ((T426740Q*)(S438120*)field_15f8)->M_438550(field_10e0, pkt.b, pkt.a);
+                    ((T426740Q*)(S438120*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_772a80 = timeGetTime();
             pkt.type = 0x44;
             pkt.v = v;
-            M_42BAF0(0, 0x44, (int)&pkt, 12, 0);
+            TxMessage_42BAF0(0, 0x44, (int)&pkt, 12, 0);
         }
         R427600 r;
         r.t = 0x32;
         r.v = t;
-        long hr = M_427550(array_1e44[p], (char*)&r, 8, 0, 0, 1);
-        field_1604->M_424C20(hr, "TX Ping");
+        long hr = FastSend_427550(dpId_1e44[p], (char*)&r, 8, 0, 0, 1);
+        errors_1604->ReportError_424C20(hr, "TX Ping");
         return 1;
     }
     if (buf[0] == '3') {
@@ -1246,44 +1246,44 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
         char line[0x100];
         r.t = 0x34;
         r.v = MI427600(4);
-        long hr = M_427550(array_1e44[p], (char*)&r, 8, 0, 0, 1);
-        field_1604->M_424C20(hr, "TX Debug Ping");
-        ((Ss2_427600)sub_5FCE14)(line, "Received debug ping from %s (#%d)", (char*)M_42DB70(p), p);
+        long hr = FastSend_427550(dpId_1e44[p], (char*)&r, 8, 0, 0, 1);
+        errors_1604->ReportError_424C20(hr, "TX Debug Ping");
+        ((Ss2_427600)sub_5FCE14)(line, "Received debug ping from %s (#%d)", (char*)PlayerName_42DB70(p), p);
         ((L2_427600)sub_4378C0)(g_669558, line);
-        field_18->M_422A80("DEBUG", line, -1, 0);
+        chatLog_18->AddLine_422A80("DEBUG", line, -1, 0);
         return 1;
     }
     if (buf[0] == '?') {
-        if (!field_1c)
+        if (!isHost_1c)
             return 1;
         int q = FindPlayer_430F40(MI427600(4));
-        if (field_1e38 == 3) {
+        if (programState_1e38 == 3) {
             ((S3_427600)sub_5FCE14)(text_fc5, " P#%d reported P#%d (dco=%d) was invalid ", p, q,
                                     MI427600(4));
             ((L2_427600)sub_4378C0)(g_669558, text_fc5);
             ((L5_427600)sub_4378C0)(g_669558,
                 "Rcvd Missing Player report for player #%d, ID=%d from player %d", q, MI427600(4), p);
-            array_1e74[q] = 0;
+            ready_1e74[q] = 0;
             flags_1fdc[q] = 1;
-            field_1e30 = 1;
+            sharedDirty_1e30 = 1;
             return 1;
         }
         ((L5_427600)sub_4378C0)(g_669558, "Rcvd MAX TX report for player #%d, ID=%d from player %d",
                                 q, MI427600(4), p);
-        ((LL4_427600)sub_4378C0)(field_160c, 1,
+        ((LL4_427600)sub_4378C0)(log_160c, 1,
                                  "Got MSGTYPE_MISSING_PLAYER. Kicking player #%d, and saving.", q);
-        M_42F940(q);
+        Kick_42F940(q);
         return 1;
     }
     if (buf[0] == '2') {
         int el = timeGetTime() - MI427600(4);
-        int v = field_1e70 + field_10c8;
-        if (field_10e4 != 0 && field_1e38 != 3 && array_203c[field_10e0] != field_10c8) {
-            array_203c[field_10e0] = field_10c8;
+        int v = cmdTurnOffset_1e70 + turn_10c8;
+        if (multiplayer_10e4 != 0 && programState_1e38 != 3 && playerTurn_203c[me_10e0] != turn_10c8) {
+            playerTurn_203c[me_10e0] = turn_10c8;
             T426740Pkt pkt;
-            if (field_10c8 > 6) {
-                pkt.a = ((T426740Q*)(S438120*)field_15f8)->M_438880();
-                pkt.b = ((T426740Q*)(S438120*)field_15f8)->M_438C00();
+            if (turn_10c8 > 6) {
+                pkt.a = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438880();
+                pkt.b = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438C00();
                 field_47c0 = 0;
                 for (int i = 0; i < 20; i++)
                     field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
@@ -1292,61 +1292,61 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
                 if (field_20f4 == 0)
-                    ((T426740Q*)(S438120*)field_15f8)->M_438550(field_10e0, pkt.b, pkt.a);
+                    ((T426740Q*)(S438120*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_772a80 = timeGetTime();
             pkt.type = 0x44;
             pkt.v = v;
-            M_42BAF0(0, 0x44, (int)&pkt, 12, 0);
+            TxMessage_42BAF0(0, 0x44, (int)&pkt, 12, 0);
         }
-        ((LL5_427600)sub_4378C0)(field_160c, 7, "RX PONG P#%d (Elapsed=%d msec)", p, el);
+        ((LL5_427600)sub_4378C0)(log_160c, 7, "RX PONG P#%d (Elapsed=%d msec)", p, el);
         if (field_20f4)
             return 1;
-        field_15f8->M_438590(p, el);
+        turnTiming_15f8->SetLatency_438590(p, el);
         return 1;
     }
     if (buf[0] == '4') {
         char line[0x100];
         int el = timeGetTime() - MI427600(4);
-        ((Ss3_427600)sub_5FCE14)(line, "%s #%d Debug ping - elapsed=%d", (char*)M_42DB70(p), p, el);
+        ((Ss3_427600)sub_5FCE14)(line, "%s #%d Debug ping - elapsed=%d", (char*)PlayerName_42DB70(p), p, el);
         ((L2_427600)sub_4378C0)(g_669558, line);
-        field_18->M_422A80("DEBUG", line, -1, 0);
+        chatLog_18->AddLine_422A80("DEBUG", line, -1, 0);
         return 1;
     }
     if (buf[0] == 'Y') {
-        if (field_1e38 != 3)
+        if (programState_1e38 != 3)
             return 1;
-        a_1de0[p] = MI427600(4);
-        M_42AEE0(p);
+        expectedSerial_1de0[p] = MI427600(4);
+        FreeGtdFrom_42AEE0(p);
         return 1;
     }
-    if (field_1e38 < 4 && (buf[0] != 'C' || !(field_1dcc ? buf + 0xc : buf + 8)[0x10]))
+    if (programState_1e38 < 4 && (buf[0] != 'C' || !(gtdEnabled_1dcc ? buf + 0xc : buf + 8)[0x10]))
         return 0;
-    if (field_1dcc) {
+    if (gtdEnabled_1dcc) {
         if (buf[0] == 'X') {
-            M_42B7B0(MI427600(4), p);
+            ResendSerial_42B7B0(MI427600(4), p);
             return 1;
         }
-        if (!a_1de0[p]) {
+        if (!expectedSerial_1de0[p]) {
             ((L4_427600)sub_4378C0)(g_669558, "+++First contact with P#%d Next Serial Init to %d", p,
                                     MI427600(8));
-            a_1de0[p] = MI427600(8) - 1;
+            expectedSerial_1de0[p] = MI427600(8) - 1;
         }
-        unsigned int nx = a_1de0[p] + 1;
+        unsigned int nx = expectedSerial_1de0[p] + 1;
         if ((unsigned int)MI427600(8) < nx) {
-            M_42B1C0(MI427600(8), p);
+            SendGtdAck_42B1C0(MI427600(8), p);
             return 1;
         }
         if ((unsigned int)MI427600(8) > nx) {
-            field_1330++;
-            M_42AFB0(MI427600(8), buf, size, from, to);
-            M_42B1C0(MI427600(8), p);
+            storedOutOfOrder_1330++;
+            StoreGtd_42AFB0(MI427600(8), buf, size, from, to);
+            SendGtdAck_42B1C0(MI427600(8), p);
             M_42B9C0(nx, p);
             return 1;
         }
         if (!a5)
-            M_42B1C0(MI427600(8), p);
-        a_1de0[p] = MI427600(8);
+            SendGtdAck_42B1C0(MI427600(8), p);
+        expectedSerial_1de0[p] = MI427600(8);
         g_665358 = buf + 0xc;
         g_66535c = size - 0xc;
     } else {
@@ -1354,13 +1354,13 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
         g_665358 = buf + 8;
         g_66535c = size - 8;
     }
-    if (field_12a8) {
-        ((LL3_427600)sub_4378C0)(field_160c, 7,
+    if (shuttingDown_12a8) {
+        ((LL3_427600)sub_4378C0)(log_160c, 7,
                                  "ShuttingDown == TRUE!! EvaluatePlayerMessage NOT getting called!");
-        if (field_12a8)
+        if (shuttingDown_12a8)
             return 1;
     }
-    M_4284B0(size, p, MI427600(4), buf[0], buf[1], g_665358, g_66535c, from, to);
+    EvaluatePlayerMessage_4284B0(size, p, MI427600(4), buf[0], buf[1], g_665358, g_66535c, from, to);
 #endif
     return 1;
 }
@@ -1369,11 +1369,11 @@ int C_global_66451C::M_427600(unsigned long size, char* buf, int from, int to, i
 // close-game dialog (state 4) first.
 class T428AA0Dlg { public: void M_45C2F0(int player, int state); };
 MATCH_FUNC(0x428AA0)
-void C_global_66451C::M_428AA0(int player, int turn)
+void C_global_66451C::SetStopTurn_428AA0(int player, int turn)
 {
-    if (field_206c)
-        ((T428AA0Dlg*)(char*)field_206c)->M_45C2F0(player, 4);
-    arr_13bc[player] = turn;
+    if (closeDlg_206c)
+        ((T428AA0Dlg*)(char*)closeDlg_206c)->M_45C2F0(player, 4);
+    stopTurn_13bc[player] = turn;
 }
 
 MATCH_FUNC(0x428AE0)
@@ -1386,31 +1386,31 @@ int C_global_66451C::Get_428AE0(int index)
 // turn 6 with no stop turns pending and no other live player, post 0x17C5.
 typedef void (__cdecl *Log4Fn_428AF0)(int h, const char* fmt, int a, int b);
 MATCH_FUNC(0x428AF0)
-void C_global_66451C::M_428AF0(int turn)
+void C_global_66451C::CheckPlayerStopTurn_428AF0(int turn)
 {
     int pending = 0;
     unsigned int i;
     for (i = 1; i <= count_12d8; i++) {
-        if (arr_13bc[i])
+        if (stopTurn_13bc[i])
             pending = 1;
-        if (arr_13bc[i] == turn) {
+        if (stopTurn_13bc[i] == turn) {
             ((Log4Fn_428AF0)sub_4378C0)(g_669558, "CheckPlayerStopTurn: Drop player %d on turn %d", i, turn);
-            M_42DEC0(i, 0, (int)"Resigned", (int)" ");
-            M_42D5B0(i, 3);
+            InitPlayer_42DEC0(i, 0, (int)"Resigned", (int)" ");
+            SetPlayerState_42D5B0(i, 3);
             M_433500(i, 2);
-            M_428470(0x17bd, i);
-            arr_13bc[i] = 0;
+            PostToWindow_428470(0x17bd, i);
+            stopTurn_13bc[i] = 0;
             Nop_408650(i);
         }
     }
-    if (field_10c8 > 6 && !pending) {
+    if (turn_10c8 > 6 && !pending) {
         int other = 0;
         for (i = 1; i <= count_12d8; i++) {
-            if ((M_42D610(i) || M_42D650(i)) && i != field_10e0)
+            if ((IsHumanPlayer_42D610(i) || IsComputerPlayer_42D650(i)) && i != me_10e0)
                 other = 1;
         }
         if (!other)
-            M_428460(0x17c5);
+            PostNotify_428460(0x17c5);
     }
 }
 
@@ -1438,7 +1438,7 @@ typedef void (__cdecl *Log7Fn_428C20)(int h, int lvl, const char* s, int a, int 
 // at most every 4 s unless forced; stamps every other live player's send
 // time and clears the per-player option flags. Returns the send result.
 MATCH_FUNC(0x428C20)
-long C_global_66451C::M_428C20(int force, unsigned char flag)
+long C_global_66451C::SendSharedData_428C20(int force, unsigned char flag)
 {
     char* msg;
     char* blk;
@@ -1448,24 +1448,24 @@ long C_global_66451C::M_428C20(int force, unsigned char flag)
     char buf[0x74];
     if (!g_665340)
         return 0;
-    if (!field_1c)
+    if (!isHost_1c)
         return 0;
     now = timeGetTime();
-    field_1e30 = flag;
+    sharedDirty_1e30 = flag;
     if (force)
-        field_1e30 = 1;
-    else if (now - time_1e34 < 4000)
+        sharedDirty_1e30 = 1;
+    else if (now - sharedSentTime_1e34 < 4000)
         return 0;
-    if (!field_1e30)
+    if (!sharedDirty_1e30)
         return 0;
     if (!g_665348)
         return 0x80004005;
-    time_1e34 = now;
-    M_428E80((P429280*)buf);
-    int total = field_2010 + 0x74;
+    sharedSentTime_1e34 = now;
+    PackSettings_428E80((P429280*)buf);
+    int total = hostOptionsSize_2010 + 0x74;
     blk = (char*)sub_5F8F60(total);
     memcpy(blk, buf, 0x74);
-    memcpy(blk + 0x74, field_4, field_2010);
+    memcpy(blk + 0x74, hostOptions_4, hostOptionsSize_2010);
     h.id = 0x5a;
     h.size = total;
     h.zero = 0;
@@ -1473,24 +1473,24 @@ long C_global_66451C::M_428C20(int force, unsigned char flag)
     msg = (char*)sub_5F8F60(msg_size);
     *(Hdr428C20*)msg = h;
     memcpy(msg + 0xc, blk, total);
-    ((Log4Fn_428C20)sub_4378C0)(field_160c, 6, "Sending Shared Data, LastSentTime = %ld", time_1e34);
-    ((Log7Fn_428C20)sub_4378C0)(field_160c, 6,
+    ((Log4Fn_428C20)sub_4378C0)(log_160c, 6, "Sending Shared Data, LastSentTime = %ld", sharedSentTime_1e34);
+    ((Log7Fn_428C20)sub_4378C0)(log_160c, 6,
         "sizeof(MSGFORMAT_SENDSHAREDDATA)=%ld, sizeof(MINICOMMPLAYEROPTIONS)=%ld, PlayerOptions.DataSizeToFollow=%ld, m.Size=%ld",
-        0xc, 0x74, field_2010, total);
-    long r = M_427550(0, msg, msg_size, 0, 0, 1);
+        0xc, 0x74, hostOptionsSize_2010, total);
+    long r = FastSend_427550(0, msg, msg_size, 0, 0, 1);
     for (int i = 1; i <= count_12d8; i++) {
-        if (M_42D610(i) && i != field_10e0) {
+        if (IsHumanPlayer_42D610(i) && i != me_10e0) {
             if (r)
-                field_1604->M_424C20(r, "SendSharedData - FastSend");
+                errors_1604->ReportError_424C20(r, "SendSharedData - FastSend");
             time_1484[i] = now;
         }
     }
     if (r)
-        field_1604->M_424C20(r, "Set Player Data");
+        errors_1604->ReportError_424C20(r, "Set Player Data");
     sub_5F90B0(msg);
     sub_5F90B0(blk);
-    field_1e30 = 0;
-    M_428460(0x17c4);
+    sharedDirty_1e30 = 0;
+    PostNotify_428460(0x17c4);
     for (int k = 1; k <= count_12d8; k++)
         flags_1fdc[k] = 0;
     return r;
@@ -1590,9 +1590,9 @@ struct P429280 {
 // 0x428E80 — pack the +0x1E30 settings block (D429280) into the 0x74-byte
 // message form (P429280).
 MATCH_FUNC(0x428E80)
-void C_global_66451C::M_428E80(P429280* p)
+void C_global_66451C::PackSettings_428E80(P429280* p)
 {
-    D429280* d = (D429280*)&field_1e30;
+    D429280* d = (D429280*)&sharedDirty_1e30;
     int i;
     for (i = 0; i < 8; i++)
         p->a4[i] = d->a18[i];
@@ -1657,9 +1657,9 @@ void C_global_66451C::M_428E80(P429280* p)
 }
 
 MATCH_FUNC(0x429280)
-void C_global_66451C::M_429280(D429280* d, P429280* s)
+void C_global_66451C::UnpackSettings_429280(D429280* d, P429280* s)
 {
-    if (field_1c == 0) {
+    if (isHost_1c == 0) {
         int i;
         for (i = 0; i < 8; i++)
             d->a18[i] = s->a4[i];
@@ -1756,19 +1756,19 @@ void C_global_66451C::M_429280(D429280* d, P429280* s)
 
 // 0x429650 — find our slot: the +0x1E44 id equal to the DirectPlay id
 // becomes +0x10E0 (post 0x17C1, lobby criterion 1).
-class T429650Lobby { public: void Satisfy_434460(int what); };
+class T429650Lobby { public: void SatisfyLaunchCriteria_434460(int what); };
 typedef void (__cdecl *Log4Fn_429650)(int h, const char* fmt, int a, int b);
 typedef void (__cdecl *Log3Fn_429650)(int h, const char* fmt, int a);
 MATCH_FUNC(0x429650)
-void C_global_66451C::M_429650()
+void C_global_66451C::SetSelfId_429650()
 {
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        ((Log4Fn_429650)sub_4378C0)(g_669558, "Check dcoID %d to Me %d ?", array_1e44[i], g_665348);
-        if (array_1e44[i] == g_665348) {
+        ((Log4Fn_429650)sub_4378C0)(g_669558, "Check dcoID %d to Me %d ?", dpId_1e44[i], g_665348);
+        if (dpId_1e44[i] == g_665348) {
             ((Log2Fn_427550)sub_4378C0)(g_669558, "Match! - ID set.");
-            field_10e0 = i;
-            M_428470(0x17c1, i);
-            ((T429650Lobby*)(S434530*)field_15f0)->Satisfy_434460(1);
+            me_10e0 = i;
+            PostToWindow_428470(0x17c1, i);
+            ((T429650Lobby*)(S434530*)lobby_15f0)->SatisfyLaunchCriteria_434460(1);
             return;
         }
     }
@@ -1777,13 +1777,13 @@ void C_global_66451C::M_429650()
 
 // 0x429700 — we dropped: post 0x17BB, flag every slot (+0x3630), 0x5B5360.
 MATCH_FUNC(0x429700)
-void C_global_66451C::M_429700()
+void C_global_66451C::SelfDropped_429700()
 {
     ((Log2Fn_427550)sub_4378C0)(g_669558, "I Dropped.");
-    M_428470(0x17bb, field_10e0);
+    PostToWindow_428470(0x17bb, me_10e0);
     for (unsigned int i = 1; i <= count_12d8; i++)
         array_3630[i] = 1;
-    g_6645c4->M_5B5360();
+    g_6645c4->GameOver_5B5360();
 }
 
 // 0x429770 — DropDeadPlayer: flag the slot (+0x3630, clear +0x1FDC), then
@@ -1792,46 +1792,46 @@ void C_global_66451C::M_429700()
 // before the start; post 0x17BC unless the slot has a stop turn pending.
 typedef int (__cdecl *Sprintf3_429770)(char* buf, const char* fmt, int a, char* b);
 MATCH_FUNC(0x429770)
-void C_global_66451C::M_429770(int slot, int id)
+void C_global_66451C::DropPlayer_429770(int slot, int id)
 {
     array_3630[slot] = 1;
     flags_1fdc[slot] = 0;
     if (slot == 0) {
         ((Log2Fn_427550)sub_4378C0)(g_669558, "Player number invalid.  Returning.");
-        M_42F0E0();
+        UpdateAllPlayers_42F0E0();
         return;
     }
-    if (slot == field_10e0) {
-        M_429700();
+    if (slot == me_10e0) {
+        SelfDropped_429700();
         return;
     }
-    if (!M_42D610(slot)) {
-        M_428470(0x17be, slot);
+    if (!IsHumanPlayer_42D610(slot)) {
+        PostToWindow_428470(0x17be, slot);
         ((Log2Fn_427550)sub_4378C0)(g_669558, "Player was defeated, was computer, or is invalid.");
-        M_42DEC0(slot, 0, (int)"Defeated", (int)"No Other Information");
-        M_42F0E0();
-        M_4256C0();
+        InitPlayer_42DEC0(slot, 0, (int)"Defeated", (int)"No Other Information");
+        UpdateAllPlayers_42F0E0();
+        UpdatePlayerRange_4256C0();
         return;
     }
-    if (field_1e38 >= 5 && field_10c8 >= 6) {
+    if (programState_1e38 >= 5 && turn_10c8 >= 6) {
         char fmt[0x32];
         ((Log2Fn_427550)sub_4378C0)(g_669558, "Player quit the game.");
-        g_6645c4->slot09_41C920(0x4bd, fmt, 0x32);
-        ((Sprintf3_429770)sub_5FCE14)(text_fc5, fmt, slot, field_12c8 + slot * 0x80);
+        g_6645c4->GetString_41C920(0x4bd, fmt, 0x32);
+        ((Sprintf3_429770)sub_5FCE14)(text_fc5, fmt, slot, names_12c8 + slot * 0x80);
         ((Log2Fn_427550)sub_4378C0)(g_669558, text_fc5);
-        M_42DEC0(slot, 0, (int)"Dropped", (int)" ");
-        M_42D5B0(slot, 0);
-        M_42F0E0();
-        M_4256C0();
-        if (!arr_13bc[slot])
-            M_428470(0x17bc, slot);
+        InitPlayer_42DEC0(slot, 0, (int)"Dropped", (int)" ");
+        SetPlayerState_42D5B0(slot, 0);
+        UpdateAllPlayers_42F0E0();
+        UpdatePlayerRange_4256C0();
+        if (!stopTurn_13bc[slot])
+            PostToWindow_428470(0x17bc, slot);
     } else {
         ((Log2Fn_427550)sub_4378C0)(g_669558, "Player dropped before game start");
-        M_42DEC0(slot, 0, (int)"Dropped", (int)"No Other Information");
-        M_42D5B0(slot, 0);
-        M_42F0E0();
-        M_4256C0();
-        M_428470(0x17bc, slot);
+        InitPlayer_42DEC0(slot, 0, (int)"Dropped", (int)"No Other Information");
+        SetPlayerState_42D5B0(slot, 0);
+        UpdateAllPlayers_42F0E0();
+        UpdatePlayerRange_4256C0();
+        PostToWindow_428470(0x17bc, slot);
     }
     Nop_408650(slot);
 }
@@ -1850,29 +1850,29 @@ struct Msg429930 {
 typedef void (__cdecl *Log4Fn_429930)(int h, const char* fmt, char* a, char* b);
 extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 MATCH_FUNC(0x429930)
-void C_global_66451C::M_429930(char* text)
+void C_global_66451C::SendChat_429930(char* text)
 {
     Msg429930 m;
-    if (field_1c) {
+    if (isHost_1c) {
         int log = APP_LOG_429930;
         if (log)
-            ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)M_42DB70(field_10e0), text);
+            ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)PlayerName_42DB70(me_10e0), text);
         return;
     }
     m.len = strlen(text) > 0xff ? 0xff : strlen(text);
     m.type = '{';
     sub_5FCB40(m.text, text, m.len + 1);
     m.text[0xff] = 0;
-    M_427550(array_1e44[Get_42FBC0()], (char*)&m, m.len + 0x16, 0, 0, 1);
+    FastSend_427550(dpId_1e44[GetHostPlayer_42FBC0()], (char*)&m, m.len + 0x16, 0, 0, 1);
 }
 
 // 0x429A10 — print a received chat message (text at +0x11) via the app log.
 MATCH_FUNC(0x429A10)
-void C_global_66451C::M_429A10(int player, char* msg)
+void C_global_66451C::LogChat_429A10(int player, char* msg)
 {
     int log = APP_LOG_429930;
-    if (log && field_1c)
-        ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)M_42DB70(player), msg + 0x11);
+    if (log && isHost_1c)
+        ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)PlayerName_42DB70(player), msg + 0x11);
 }
 
 // 0x45B600 — the 0xA50-byte close-game-screens dialog.
@@ -1912,11 +1912,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // host migration, session lost, and log lines for the rest.
 static inline unsigned char Lost_429A50(C_global_66451C* c)
 {
-    int me = c->M_42D470();
+    int me = c->GetMe_42D470();
     return g_6645c4->array_1095[me];
 }
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
-void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
+void C_global_66451C::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
     T429A50Msg* msg = (T429A50Msg*)buf;
     void* scr;
@@ -1926,7 +1926,7 @@ void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
     T429A50Drop m;
     char name[260];
 
-    if (!field_10e4) {
+    if (!multiplayer_10e4) {
         ((Log2Fn_429A50)sub_4378C0)(g_669558, "!MP in DPANALYSIS");
         return;
     }
@@ -1934,53 +1934,53 @@ void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
     switch (msg->type) {
     case 3:
         a3 = msg->id;
-        if (field_1e38 == 5 || field_10c8 > 6) {
+        if (programState_1e38 == 5 || turn_10c8 > 6) {
             text_fc5[0] = 'I';
-            M_427550(msg->id, text_fc5, 1, 0, 0, 1);
+            FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
             break;
         }
-        if (!field_1c)
+        if (!isHost_1c)
             break;
         tag = 0xe;
         if (field_1e31) {
             num[0] = msg->longName[0];
             num[1] = 0;
             if (sub_5FD067(num) == 1) {
-                if (M_42DBB0()) {
+                if (IsLobbyLaunched_42DBB0()) {
                     char host[2];
                     host[0] = field_1179;
                     host[1] = 0;
                     slot = sub_5FD067(host);
                 } else
-                    slot = field_2c40;
+                    slot = mySlot_2c40;
             } else
                 slot = sub_5FD067(num);
-            ((Log5SFn_429A50)sub_4378C0)(field_160c, 8, "CREATEPLAYERORGROUP: player name %s, NewPlayer %d",
+            ((Log5SFn_429A50)sub_4378C0)(log_160c, 8, "CREATEPLAYERORGROUP: player name %s, NewPlayer %d",
                                           msg->longName, slot);
-            if (!M_42DBB0()) {
+            if (!IsLobbyLaunched_42DBB0()) {
                 if (!recs_2c74[sub_5FD067(num)].field_0 || recs_2c74[sub_5FD067(num)].field_4 != 1) {
                     if (recs_2c74[sub_5FD067(num)].field_4 != 1)
-                        ((Log5Fn_429A50)sub_4378C0)(field_160c, 8,
+                        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8,
                             "Rejecting player - mHeaderInfo.playerSave[%d].type = %d", sub_5FD067(num),
                             recs_2c74[sub_5FD067(num)].field_4);
                     if (!recs_2c74[sub_5FD067(num)].field_0)
-                        ((Log3LFn_429A50)sub_4378C0)(field_160c, 8,
+                        ((Log3LFn_429A50)sub_4378C0)(log_160c, 8,
                             "Rejecting player because he is not valid in the header");
                 reject:
-                    M_428460(0x17d3);
+                    PostNotify_428460(0x17d3);
                     text_fc5[0] = 'I';
-                    M_427550(msg->id, text_fc5, 1, 0, 0, 1);
-                    M_42F0E0();
+                    FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
+                    UpdateAllPlayers_42F0E0();
                     break;
                 }
             }
-            if (array_1fb4[slot] == 1) {
-                ((Log3LFn_429A50)sub_4378C0)(field_160c, 8, "Rejecting player because his slot is closed");
+            if (playerState_1fb4[slot] == 1) {
+                ((Log3LFn_429A50)sub_4378C0)(log_160c, 8, "Rejecting player because his slot is closed");
                 goto reject;
             }
-            array_2014[field_10e0] = field_2c40;
-            ((Log5Fn_429A50)sub_4378C0)(field_160c, 8, "1: PlayerOptions.SavedPos[%d] = %d", field_10e0,
-                                         array_2014[field_10e0]);
+            savedPos_2014[me_10e0] = mySlot_2c40;
+            ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "1: PlayerOptions.SavedPos[%d] = %d", me_10e0,
+                                         savedPos_2014[me_10e0]);
             tag = sub_5FD067(num);
             if (msg->longName[1] == 'N')
                 array_267C[slot] = 0;
@@ -1988,32 +1988,32 @@ void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
                 array_267C[slot] = 1;
         } else {
             for (slot = 1; slot <= count_12d8; slot++)
-                if (array_1fb4[slot] == 0)
+                if (playerState_1fb4[slot] == 0)
                     goto found;
             goto reject;
         }
     found:
-        if (slot == 0 || field_1e38 != 3)
+        if (slot == 0 || programState_1e38 != 3)
             goto reject;
-        M_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
-        array_1e44[slot] = a3;
-        array_1fb4[slot] = 2;
-        field_1e30 = 1;
+        InitPlayer_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
+        dpId_1e44[slot] = a3;
+        playerState_1fb4[slot] = 2;
+        sharedDirty_1e30 = 1;
         flags_1fdc[slot] = 0;
-        array_2014[field_10e0] = field_2c40;
-        ((Log5Fn_429A50)sub_4378C0)(field_160c, 8, "2: PlayerOptions.SavedPos[%d] = %d", field_10e0,
-                                     array_2014[field_10e0]);
-        array_2014[slot] = tag;
-        ((Log5Fn_429A50)sub_4378C0)(field_160c, 8, "3: PlayerOptions.SavedPos[%d] = %d", slot, tag);
-        M_4256C0();
-        M_42F130(slot, 1);
-        field_1e30 = 1;
-        a_1de0[slot] = 0;
-        M_42AF90(slot);
-        M_428C20(0, 1);
-        if (!M_42DBB0() && array_267C[slot] && field_1e31) {
+        savedPos_2014[me_10e0] = mySlot_2c40;
+        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "2: PlayerOptions.SavedPos[%d] = %d", me_10e0,
+                                     savedPos_2014[me_10e0]);
+        savedPos_2014[slot] = tag;
+        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "3: PlayerOptions.SavedPos[%d] = %d", slot, tag);
+        UpdatePlayerRange_4256C0();
+        UpdatePlayer_42F130(slot, 1);
+        sharedDirty_1e30 = 1;
+        expectedSerial_1de0[slot] = 0;
+        ClearPlayerGtd_42AF90(slot);
+        SendSharedData_428C20(0, 1);
+        if (!IsLobbyLaunched_42DBB0() && array_267C[slot] && field_1e31) {
             strcpy(name, text_26cc);
-            M_4312B0(slot, name, 2);
+            SendFileAnnounce_4312B0(slot, name, 2);
         }
         time_34fc[slot] = timeGetTime();
         break;
@@ -2023,83 +2023,83 @@ void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
     case 5:
         a3 = msg->id;
         slot = FindPlayer_430F40(a3);
-        if (M_42D580(slot) == 2 && !arr_13bc[slot] && !field_206c && field_10c8 > 7 && !g_75ff38
-            && !Lost_429A50(this) && g_6645c4->field_41c
-            && !g_6645c4->field_41c->game_state_29 && (scr = g_6645c4->field_149c) != 0 && !field_4764) {
+        if (PlayerState_42D580(slot) == 2 && !stopTurn_13bc[slot] && !closeDlg_206c && turn_10c8 > 7 && !g_75ff38
+            && !Lost_429A50(this) && g_6645c4->world_41C
+            && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->field_149c) != 0 && !field_4764) {
             field_4764 = 1;
-            field_4734 = field_10c8;
-            g_6645c4->M_5B1560(0);
-            g_66EA48.M_49F770("Game Screen", 0);
-            field_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
+            field_4734 = turn_10c8;
+            g_6645c4->UnregisterPanels_5B1560(0);
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
             field_4764 = 0;
         }
-        if (field_206c)
-            ((T45B600Dlg*)field_206c)->M_45C2F0(slot, 4);
+        if (closeDlg_206c)
+            ((T45B600Dlg*)closeDlg_206c)->M_45C2F0(slot, 4);
         ((Log2Fn_429A50)sub_4378C0)(g_669558, "DPMSG_DESTRPYPLAYERORGROUP  (to debug dropping players)");
         ((Log3Fn_429A50)sub_4378C0)(g_669558, "FROM Player ID =\t\t%d ", msg->id);
         ((Log3Fn_429A50)sub_4378C0)(g_669558, "Equates to our player # %d ", slot);
-        ((Log3Fn_429A50)sub_4378C0)(g_669558, "Program state is        %d ", field_1e38);
-        if (M_42D610(slot) && !arr_13bc[slot]) {
+        ((Log3Fn_429A50)sub_4378C0)(g_669558, "Program state is        %d ", programState_1e38);
+        if (IsHumanPlayer_42D610(slot) && !stopTurn_13bc[slot]) {
             array_3630[slot] = 1;
-            if (slot == field_10e0) {
-                M_428460(0x17bb);
+            if (slot == me_10e0) {
+                PostNotify_428460(0x17bb);
                 for (unsigned int i = 1; i <= count_12d8; i++)
                     array_3630[i] = 1;
-                if (field_1e38 != 3 || field_10c8 > 7)
-                    g_6645c4->field_41c->M_5CD6B0();
+                if (programState_1e38 != 3 || turn_10c8 > 7)
+                    g_6645c4->world_41C->SendZoneScore_5CD6B0();
             } else
-                M_428470(0x17bc, slot);
+                PostToWindow_428470(0x17bc, slot);
         }
-        if (!field_1c)
+        if (!isHost_1c)
             break;
         m.slot = slot;
         m.id = msg->id;
-        m.turn = field_10c8;
+        m.turn = turn_10c8;
         ((Log4Fn_429A50)sub_4378C0)(g_669558, "HOST Send to all - drop player %d ID=%d ", slot, msg->id);
-        M_42BAF0(0, 0x4b, (int)&m, 0x10, 0);
-        if (slot > 0 && !arr_13bc[m.slot]) {
-            M_429770(slot, a3);
-            ((Log5Fn_429A50)sub_4378C0)(field_160c, 1,
+        TxMessage_42BAF0(0, 0x4b, (int)&m, 0x10, 0);
+        if (slot > 0 && !stopTurn_13bc[m.slot]) {
+            DropPlayer_429770(slot, a3);
+            ((Log5Fn_429A50)sub_4378C0)(log_160c, 1,
                 "DropDeadPlayer() called from DPSYS_DESTROYPLAYERORGROUP, player %d, on turn %d", m.slot,
-                field_10c8);
+                turn_10c8);
         }
         break;
     case 0x101:
-        if (field_1e38 != 3 && field_10c8 >= 6) {
+        if (programState_1e38 != 3 && turn_10c8 >= 6) {
             ((Log2Fn_429A50)sub_4378C0)(g_669558, "Assumed host");
-            if (M_42D580(field_2008) == 2 && !arr_13bc[field_2008] && !field_206c && field_10c8 > 7
-                && !g_75ff38 && !g_6645c4->array_1095[M_42D470()] && g_6645c4->field_41c
-                && !g_6645c4->field_41c->game_state_29 && (scr = g_6645c4->field_149c) != 0
+            if (PlayerState_42D580(hostPlayer_2008) == 2 && !stopTurn_13bc[hostPlayer_2008] && !closeDlg_206c && turn_10c8 > 7
+                && !g_75ff38 && !g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C
+                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->field_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
-                field_4734 = field_10c8;
-                g_6645c4->M_5B1560(0);
-                g_66EA48.M_49F770("Game Screen", 0);
-                field_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
+                field_4734 = turn_10c8;
+                g_6645c4->UnregisterPanels_5B1560(0);
+                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
                 field_4764 = 0;
             }
-            if (field_206c)
-                ((T45B600Dlg*)field_206c)->M_45C2F0(field_2008, 4);
-            field_1c = 1;
-            field_2008 = field_10e0;
-            M_427410(1);
-            M_42F0E0();
+            if (closeDlg_206c)
+                ((T45B600Dlg*)closeDlg_206c)->M_45C2F0(hostPlayer_2008, 4);
+            isHost_1c = 1;
+            hostPlayer_2008 = me_10e0;
+            PingIdlePlayers_427410(1);
+            UpdateAllPlayers_42F0E0();
             M_42FBD0(g_665340, 0);
-            M_4256C0();
-            M_428470(0x17ba, field_10e0);
-            M_4262E0();
-            M_428C20(0, 0);
+            UpdatePlayerRange_4256C0();
+            PostToWindow_428470(0x17ba, me_10e0);
+            KillAnyMissingPlayers_4262E0();
+            SendSharedData_428C20(0, 0);
         } else {
             ((Log2Fn_429A50)sub_4378C0)(g_669558, "Host (other) Exit before game start");
-            M_428460(0x17b2);
+            PostNotify_428460(0x17b2);
             M_42FBD0(g_665340, 1);
         }
         break;
     case 0x31:
         ((Log2Fn_429A50)sub_4378C0)(g_669558, "COMM:Host session lost.");
-        field_1e30 = 1;
-        M_42F0E0();
-        M_428460(0x17b2);
+        sharedDirty_1e30 = 1;
+        UpdateAllPlayers_42F0E0();
+        PostNotify_428460(0x17b2);
         break;
     case 7:
     case 0x105:
@@ -2109,9 +2109,9 @@ void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
         ((Log2Fn_429A50)sub_4378C0)(g_669558, "DP Chat Msg");
         break;
     case 0x103:
-        M_42F0E0();
+        UpdateAllPlayers_42F0E0();
         ((Log2Fn_429A50)sub_4378C0)(g_669558, "Set player or group name");
-        M_428460(0x17ae);
+        PostNotify_428460(0x17ae);
         break;
     case 0x107:
         ((Log2Fn_429A50)sub_4378C0)(g_669558, "Secure message dp");
@@ -2134,24 +2134,24 @@ void C_global_66451C::M_429A50(unsigned long size, char* buf, int a3, int to)
 // 0x42A630 — 'Y'/'N' per slot from the +0x18 table (0x422D70), to 0x42A6E0.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42A630)
-void C_global_66451C::M_42A630(int a1)
+void C_global_66451C::ChatToSelected_42A630(int a1)
 {
     char flags[10];
     memset(flags, 'N', 10);
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        if (field_18->M_422D70(i))
+        if (chatLog_18->GetChatTo_422D70(i))
             flags[i] = 'Y';
     }
-    M_42A6E0(field_10e0, flags, (char*)a1);
+    TXChat_42A6E0(me_10e0, flags, (char*)a1);
 }
 
 // 0x42A6A0 — send `text` to every player (all flags 'Y') via 0x42A6E0.
 MATCH_FUNC(0x42A6A0)
-void C_global_66451C::M_42A6A0(char* text)
+void C_global_66451C::ChatToAll_42A6A0(char* text)
 {
     char flags[10];
     memset(flags, 'Y', 10);
-    M_42A6E0(field_10e0, flags, text);
+    TXChat_42A6E0(me_10e0, flags, text);
 }
 #pragma function(memset)
 
@@ -2169,22 +2169,22 @@ struct Msg42A6E0 {
     char text[0x100];             // +0x11
 };
 struct P42A6E0 { char pad[0x9c]; int id_9c; };
-class T42A6E0Log { public: void M_422A80(char* from, char* text, int a3, int a4); };
+class T42A6E0Log { public: void AddLine_422A80(char* from, char* text, int a3, int a4); };
 extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
 typedef void (__cdecl *Log3Fn_42A6E0)(int a, int b, char* s);
 typedef void (__cdecl *Log3sFn_42A6E0)(int h, const char* s, char* t);
 WIP_FUNC(0x42A6E0)
-long C_global_66451C::M_42A6E0(unsigned int from, char* flags, char* text)
+long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
 {
     Msg42A6E0 msg;
     if (from > count_12d8)
         return 0x80004005;
     int taunt = sub_5FD067(text);
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        if ((M_42D610(i) || M_42D650(i)) && flags[i] == 'Y') {
+        if ((IsHumanPlayer_42D610(i) || IsComputerPlayer_42D650(i)) && flags[i] == 'Y') {
             msg.flags[i] = 'Y';
-            C_vt62D238* w = g_6645c4->field_41c;
+            C_vt62D238* w = g_6645c4->world_41C;
             if (w && w->script_1f8 && i) {
                 int f = from;
                 if (!f)
@@ -2197,27 +2197,27 @@ long C_global_66451C::M_42A6E0(unsigned int from, char* flags, char* text)
         } else
             msg.flags[i] = 'N';
     }
-    if (!field_10e4) {
-        if (g_6645c4->M_41F840()
-            && msg.flags[((P42A6E0*)g_6645c4->M_41F840())->id_9c] == 'Y') {
-            ((T42A6E0Log*)(S422D50*)field_18)->M_422A80(field_12c8 + from * 0x80, text, from, 0);
+    if (!multiplayer_10e4) {
+        if (g_6645c4->CurrentPlayer_41F840()
+            && msg.flags[((P42A6E0*)g_6645c4->CurrentPlayer_41F840())->id_9c] == 'Y') {
+            ((T42A6E0Log*)(S422D50*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;
         }
-        if (!field_10e4)
+        if (!multiplayer_10e4)
             return 0;
     }
-    if (msg.flags[field_10e0] == 'Y') {
-        ((T42A6E0Log*)(S422D50*)field_18)->M_422A80(field_12c8 + from * 0x80, text, from, 0);
+    if (msg.flags[me_10e0] == 'Y') {
+        ((T42A6E0Log*)(S422D50*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
         ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat add: %s", text);
     }
     msg.len = strlen(text) > 0xff ? 0xff : strlen(text);
     msg.from = (unsigned char)from;
     memcpy(msg.text, text, msg.len + 1);
-    msg.team = field_1e38 == 3;
+    msg.team = programState_1e38 == 3;
     msg.text[0xff] = 0;
-    long hr = M_42BAF0(0, 0x43, (int)&msg, msg.len + 0x16, 0);
-    field_1604->M_424C20(hr, "TXChat()");
+    long hr = TxMessage_42BAF0(0, 0x43, (int)&msg, msg.len + 0x16, 0);
+    errors_1604->ReportError_424C20(hr, "TXChat()");
     return hr;
 }
 
@@ -2230,28 +2230,28 @@ struct Msg42A930 {
 MATCH_FUNC(0x42A930)
 void C_global_66451C::M_42A930(short a, short b, int turn)
 {
-    if (field_1c && field_10e4) {
+    if (isHost_1c && multiplayer_10e4) {
         Msg42A930 m;
         m.a = a;
         m.b = b;
         if (!turn)
-            turn = field_1e70 + field_10c8;
+            turn = cmdTurnOffset_1e70 + turn_10c8;
         m.turn = turn;
-        M_42BAF0(0, 0x53, (int)&m, 6, 0);
+        TxMessage_42BAF0(0, 0x53, (int)&m, 6, 0);
     }
 }
 
 // 0x42A990 — broadcast message '5''8' three times.
 MATCH_FUNC(0x42A990)
-void C_global_66451C::M_42A990()
+void C_global_66451C::SendHostExit_42A990()
 {
-    if (field_1c) {
+    if (isHost_1c) {
         char m[0x10];
         m[0] = 0x35;
         m[1] = 0x38;
-        M_427550(0, m, 0x10, 0, 0, 1);
-        M_427550(0, m, 0x10, 0, 0, 1);
-        M_427550(0, m, 0x10, 0, 0, 1);
+        FastSend_427550(0, m, 0x10, 0, 0, 1);
+        FastSend_427550(0, m, 0x10, 0, 0, 1);
+        FastSend_427550(0, m, 0x10, 0, 0, 1);
     }
 }
 
@@ -2273,35 +2273,35 @@ void C_global_66451C::M_42A9F0()
 {
     unsigned int t;
     Msg42A9F0 m;
-    if (!field_10e4)
+    if (!multiplayer_10e4)
         return;
-    M_433500(M_42D470(), 2);
-    t = field_1e70 + field_10c8;
-    M_42BAF0(0, 0x51, (int)&t, 4, 0);
-    m.a = (char)field_15f8->M_438880();
-    m.b = (char)((S438C00*)(S438120*)field_15f8)->M_438C00();
-    m.turn = field_1e70 + field_10c8 + 1;
+    M_433500(GetMe_42D470(), 2);
+    t = cmdTurnOffset_1e70 + turn_10c8;
+    TxMessage_42BAF0(0, 0x51, (int)&t, 4, 0);
+    m.a = (char)turnTiming_15f8->M_438880();
+    m.b = (char)((S438C00*)(S438120*)turnTiming_15f8)->M_438C00();
+    m.turn = cmdTurnOffset_1e70 + turn_10c8 + 1;
     m.id = 0x44;
-    M_42BAF0(0, 0x44, (int)&m, 0xc, 0);
-    m.turn = field_1e70 + field_10c8 + 2;
-    M_42BAF0(0, 0x44, (int)&m, 0xc, 0);
-    m.turn = field_1e70 + field_10c8 + 3;
-    M_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    m.turn = cmdTurnOffset_1e70 + turn_10c8 + 2;
+    TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    m.turn = cmdTurnOffset_1e70 + turn_10c8 + 3;
+    TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
 }
 
 // 0x42AAF0 — 1 when every live player (0x42D610) has reached the current
 // turn (+0x203C), 0 when not networked, +0x12A8 is set or state 4.
 MATCH_FUNC(0x42AAF0)
-int C_global_66451C::M_42AAF0()
+int C_global_66451C::AllReachedTurn_42AAF0()
 {
-    if (!field_10e4)
+    if (!multiplayer_10e4)
         return 0;
-    if (field_12a8)
+    if (shuttingDown_12a8)
         return 0;
-    if (field_1e38 == 4)
+    if (programState_1e38 == 4)
         return 0;
     for (unsigned int i = word_2006; i <= word_2004; i++) {
-        if (M_42D610(i) && array_203c[i] < field_10c8)
+        if (IsHumanPlayer_42D610(i) && playerTurn_203c[i] < turn_10c8)
             return 0;
     }
     return 1;
@@ -2315,11 +2315,11 @@ struct Msg42AB80 {
     unsigned long time;
 };
 MATCH_FUNC(0x42AB80)
-long C_global_66451C::M_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+long C_global_66451C::SendChecksum_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     Msg42AB80 m;
     m.a1 = a1;
-    m.turn = field_10c8;
+    m.turn = turn_10c8;
     m.a3 = a3;
     m.a4 = a4;
     m.a5 = a5;
@@ -2327,8 +2327,8 @@ long C_global_66451C::M_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, i
     m.a7 = a7;
     m.a2 = a2;
     m.time = timeGetTime();
-    long hr = M_42BAF0(0, 0x4d, (int)&m, 0x24, 0);
-    field_1604->M_424C20(hr, "SendChecksum");
+    long hr = TxMessage_42BAF0(0, 0x4d, (int)&m, 0x24, 0);
+    errors_1604->ReportError_424C20(hr, "SendChecksum");
     return hr;
 }
 #endif
@@ -2353,29 +2353,29 @@ static inline void ClearRow_42AC10(R42AE50Row18* e)
 // older than the player's next expected serial (+0x1DE0 + 1) is dropped, the
 // row at exactly that serial is dispatched (0x427600) and dropped.
 MATCH_FUNC(0x42AC10)
-int C_global_66451C::M_42AC10()
+int C_global_66451C::DeliverStoredGtd_42AC10()
 {
-    if (!field_10e4)
+    if (!multiplayer_10e4)
         return 0;
     for (unsigned int r = 0; r <= 501; r++) {
         if (!rows_1DDC[r].field_8)
             continue;
         for (unsigned int i = 1; i <= count_12d8; i++) {
-            if (!M_42D610(i))
+            if (!IsHumanPlayer_42D610(i))
                 continue;
-            if (i == (unsigned int)field_10e0)
+            if (i == (unsigned int)me_10e0)
                 continue;
-            unsigned int next = a_1de0[i] + 1;
-            if ((unsigned int)rows_1DDC[r].field_4 < next && rows_1DDC[r].field_c == array_1e44[i]) {
+            unsigned int next = expectedSerial_1de0[i] + 1;
+            if ((unsigned int)rows_1DDC[r].field_4 < next && rows_1DDC[r].field_c == dpId_1e44[i]) {
                 ClearRow_42AC10(&rows_1DDC[r]);
-                ((Log4Fn_42AC10)sub_4378C0)(field_160c, 2, "Clearing out old message to player %d",
+                ((Log4Fn_42AC10)sub_4378C0)(log_160c, 2, "Clearing out old message to player %d",
                                             FindPlayer_430F40(rows_1DDC[r].field_10));
             }
-            if ((unsigned int)rows_1DDC[r].field_4 == next && rows_1DDC[r].field_c == array_1e44[i]) {
-                M_427600(rows_1DDC[r].field_8, (char*)rows_1DDC[r].field_0, rows_1DDC[r].field_c,
+            if ((unsigned int)rows_1DDC[r].field_4 == next && rows_1DDC[r].field_c == dpId_1e44[i]) {
+                HandleMessage_427600(rows_1DDC[r].field_8, (char*)rows_1DDC[r].field_0, rows_1DDC[r].field_c,
                          rows_1DDC[r].field_10, 1);
                 ClearRow_42AC10(&rows_1DDC[r]);
-                ((Log4Fn_42AC10)sub_4378C0)(field_160c, 2, "Clearing out old message to player %d",
+                ((Log4Fn_42AC10)sub_4378C0)(log_160c, 2, "Clearing out old message to player %d",
                                             FindPlayer_430F40(rows_1DDC[r].field_10));
             }
         }
@@ -2388,12 +2388,12 @@ int C_global_66451C::M_42AC10()
 // Real int-array fields indexed by an unsigned counter; the manual pointer walk
 // scheduled the `xor edi,edi` zero-extend too early.
 MATCH_FUNC(0x42AE00)
-void C_global_66451C::M_42AE00()
+void C_global_66451C::ClearSerials_42AE00()
 {
     sub_4378C0(g_669558, 0x64f114);
     for (unsigned int i = 0; i <= count_12d8; i++)
     {
-        a_1de0[i] = 0;
+        expectedSerial_1de0[i] = 0;
         a_13e4[i] = 0;
         a_140c[i] = 0;
         a_1434[i] = 0;
@@ -2406,9 +2406,9 @@ void C_global_66451C::M_42AE00()
 // (rows 0..500 at +0x1DD8); logs and fails while GTD is off (+0x1DCC).
 typedef void (__cdecl *Log2Fn_42B280)(int h, const char* s);
 MATCH_FUNC(0x42B280)
-int C_global_66451C::M_42B280(int id, int player)
+int C_global_66451C::RxGtdAck_42B280(int id, int player)
 {
-    if (!field_1dcc)
+    if (!gtdEnabled_1dcc)
     {
         ((Log2Fn_42B280)sub_4378C0)(g_669558, "!RGEGTD RxAck");
         return 0;
@@ -2433,7 +2433,7 @@ int C_global_66451C::M_42B300()
         owed = 0;
         if (rows_1DD8[i].field_4) {
             for (unsigned int j = 1; j <= count_12d8; j++) {
-                if (M_42D610(j) && (unsigned int)rows_1DD8[i].slot_10[j] > 0)
+                if (IsHumanPlayer_42D610(j) && (unsigned int)rows_1DD8[i].slot_10[j] > 0)
                     ++owed;
             }
             if (!owed) {
@@ -2474,11 +2474,11 @@ typedef void (__cdecl *Log4Fn_42B7B0)(int h, const char* s, unsigned int a, unsi
 // when none was found while in state 3 send 'Y' {last serial} and forget
 // the player's row slots. Then 0x42B300; 1 when handled.
 MATCH_FUNC(0x42B7B0)
-int C_global_66451C::M_42B7B0(unsigned int ser, int player)
+int C_global_66451C::ResendSerial_42B7B0(unsigned int ser, int player)
 {
-    if (!field_1dcc)
+    if (!gtdEnabled_1dcc)
         return 0;
-    if (!array_1e44[player]) {
+    if (!dpId_1e44[player]) {
         ((Log2Fn_42B7B0)sub_4378C0)(g_669558, "Invalid player req.");
         return 0;
     }
@@ -2500,25 +2500,25 @@ int C_global_66451C::M_42B7B0(unsigned int ser, int player)
         rows_1DD8[r].slot_10[player]--;
         if (!g_665348)
             return 0;
-        long hr = M_427510(g_665348, array_1e44[player], 0, (void*)rows_1DD8[r].field_8,
+        long hr = Send_427510(g_665348, dpId_1e44[player], 0, (void*)rows_1DD8[r].field_8,
                            rows_1DD8[r].field_c);
-        field_4718 += rows_1DD8[r].field_c;
+        fastTxBytes_4718 += rows_1DD8[r].field_c;
         if (!hr) {
             sent++;
-            field_12c0 += rows_1DD8[r].field_c;
+            bytesTx_12c0 += rows_1DD8[r].field_c;
         } else {
-            field_1604->M_424C20(hr, "Resend TX");
+            errors_1604->ReportError_424C20(hr, "Resend TX");
             failed++;
         }
         sub_5F90B0(buf);
     }
-    if (!sent && !failed && field_1e38 == 3) {
+    if (!sent && !failed && programState_1e38 == 3) {
         ((Log4Fn_42B7B0)sub_4378C0)(g_669558, "+++ Did not have requested Ser#%d for P#%d ", ser, player);
         Msg42B7B0 m;
         m.id = 0x59;
         m.ser = *(int*)((char*)this + 0x1d9c) - 1;
-        M_427550(array_1e44[player], (char*)&m, 8, 0, 0, 1);
-        M_42AF60(player);
+        FastSend_427550(dpId_1e44[player], (char*)&m, 8, 0, 0, 1);
+        ClearGtdAcks_42AF60(player);
     }
     M_42B300();
     return 1;
@@ -2529,7 +2529,7 @@ int C_global_66451C::M_42B7B0(unsigned int ser, int player)
 MATCH_FUNC(0x42B9C0)
 int C_global_66451C::M_42B9C0(int id, int p)
 {
-    if (field_1dcc) {
+    if (gtdEnabled_1dcc) {
         unsigned long now = timeGetTime();
         if (id != a_13e4[p] || now - a_140c[p] >= 500) {
             a_13e4[p] = id;
@@ -2538,11 +2538,11 @@ int C_global_66451C::M_42B9C0(int id, int p)
             msg[0] = 'X';
             *(int*)(msg + 4) = id;
             if (g_665348) {
-                long r = M_427510(g_665348, array_1e44[p], 0, msg, 8);
-                field_4718 += 8;
+                long r = Send_427510(g_665348, dpId_1e44[p], 0, msg, 8);
+                fastTxBytes_4718 += 8;
                 sub_5F90B0(msg);
                 if (!r) {
-                    field_12c0 += 8;
+                    bytesTx_12c0 += 8;
                     return 1;
                 }
             }
@@ -2561,7 +2561,7 @@ extern int g_665360;
 #define N42BA80 (*(unsigned char*)&g_665360)
 typedef void (__cdecl *Log3Fn_42BA80)(int h, const char* s, int v);
 WIP_FUNC(0x42BA80)
-unsigned char C_global_66451C::M_42BA80(int seq)
+unsigned char C_global_66451C::CommandsPerTurn_42BA80(int seq)
 {
     if (seq != g_665364)
     {
@@ -2576,7 +2576,7 @@ unsigned char C_global_66451C::M_42BA80(int seq)
             "+++Too many commands in one comm turn.  Seq#=%d", g_665360 & 0xff);
         return 0;
     }
-    if (field_1e38 == 4 && N42BA80 > 100)
+    if (programState_1e38 == 4 && N42BA80 > 100)
     {
         N42BA80 = 100;
         return 100;
@@ -2598,7 +2598,7 @@ typedef void (__cdecl *Log2Fn_42BF00)(int h, const char* s);
 MATCH_FUNC(0x42BF00)
 void C_global_66451C::M_42BF00()
 {
-    M_42FA40();
+    ReleasePlayer_42FA40();
     unsigned long now = timeGetTime();
     F42BF00(int, 0x34fc) = 0;
     F42BF00(int, 0x4704) = 0;
@@ -2633,7 +2633,7 @@ void C_global_66451C::M_42BF00()
     F42BF00(int, 0x1d9c) = 0;
     F42BF00(int, 0x10ec) = 0;
     F42BF00(int, 0x10e8) = 0;
-    ((C_vt61E948*)g_669558)->M_440C40();
+    ((C_vt61E948*)g_669558)->LogTime_440C40();
     F42BF00(int, 0x1298) = 0;
     F42BF00(int, 0x12a0) = 0;
     F42BF00(int, 0x1288) = 0;
@@ -2666,20 +2666,20 @@ void C_global_66451C::M_42BF00()
     F42BF00(int, 0x1294) = 0;
     ((Log2Fn_42BF00)sub_4378C0)(g_669558, "Initialize Player List");
     for (int p = 1; p <= count_12d8; p++)
-        M_42DEC0(p, 0, (int)" ", (int)" ");
+        InitPlayer_42DEC0(p, 0, (int)" ", (int)" ");
     F42BF00(char, 0x1e30) = 0;
     F42BF00(int, 0x1e34) = 0;
     int k;
     for (k = 0; k < 8; k++)
         F42BF00(int, 0x46c0 + k * 4) = 5;
-    M_42AE00();
+    ClearSerials_42AE00();
     M_42AE50();
     Clear_42C270();
     F42BF00(int, 0x34f8) = 0;
-    Init_42FD60();
-    Init_42FD20();
+    ResetSend_42FD60();
+    ResetRecv_42FD20();
     F42BF00(int, 0x8) = 1;
-    M_42D1D0();
+    ResetPingTimes_42D1D0();
     F42BF00(int, 0x1dd4) = 0;
     F42BF00(int, 0x12a8) = 0;
     for (k = 0; k < 10; k++) {
@@ -2698,13 +2698,13 @@ void C_global_66451C::M_42BF00()
     F42BF00(int, 0x1bac) = 0;
     F42BF00(int, 0x26a4) = 0;
     F42BF00(int, 0x1c68) = 0;
-    if (field_15e8)
-        field_15e8->M_437410();
+    if (cmdQueue_15e8)
+        cmdQueue_15e8->M_437410();
     if (field_15ec)
         field_15ec->M_437410();
     F42BF00(int, 0x3524) = 1;
     CoCreateGuid((char*)this + 0x1ff0);
-    Hook_4308C0();
+    ClearRecvWindow_4308C0();
 }
 #undef F42BF00
 #endif
@@ -2719,9 +2719,9 @@ void C_global_66451C::Clear_42C270()
 
 // 0x42C290 — cache the session status (0x42D0D0) at +0x12D4.
 MATCH_FUNC(0x42C290)
-int C_global_66451C::M_42C290()
+int C_global_66451C::UpdateSessionStatus_42C290()
 {
-    return *(int*)((char*)this + 0x12d4) = M_42D0D0();
+    return *(int*)((char*)this + 0x12d4) = SessionStatus_42D0D0();
 }
 
 // 0x42C2A0 — unlink one session level: log the status (+0x12D4), undo what
@@ -2745,25 +2745,25 @@ extern char g_64DB20;
 #define INIT_PLAYERS_42C2A0() \
     ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "Initialize Player List"); \
     for (i = 1; i <= count_12d8; i++) \
-        M_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20); \
-    field_1e30 = 0; \
-    time_1e34 = 0; \
+        InitPlayer_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20); \
+    sharedDirty_1e30 = 0; \
+    sharedSentTime_1e34 = 0; \
     for (i = 1; i < 9; i++) \
         array_46bc[i] = 5;
 WIP_FUNC(0x42C2A0)
-int C_global_66451C::M_42C2A0()
+int C_global_66451C::UnlinkLevel_42C2A0()
 {
     int i;
     unsigned long now;
-    ((Log3Fn_42C2A0)sub_4378C0)(g_669558, "Unlinking current level (%d)", field_12d4);
-    switch (field_12d4) {
+    ((Log3Fn_42C2A0)sub_4378C0)(g_669558, "Unlinking current level (%d)", sessionStatus_12d4);
+    switch (sessionStatus_12d4) {
     case 0:
     case 1:
         break;
     case 2:
-        field_10e4 = 0;
-        M_431680();
-        M_430A70();
+        multiplayer_10e4 = 0;
+        AbortTransfers_431680();
+        ClearReceivingFile_430A70();
         now = timeGetTime();
         time_34fc[0] = 0;
         field_4704 = 0;
@@ -2775,10 +2775,10 @@ int C_global_66451C::M_42C2A0()
         word_46fc = 0;
         field_26c4 = 0;
         field_2070 = 0;
-        field_206c = 0;
-        field_12b8 = 0;
+        closeDlg_206c = 0;
+        bytesRx_12b8 = 0;
         field_12bc = 0;
-        field_12c0 = 0;
+        bytesTx_12c0 = 0;
         field_12c4 = 0;
         field_10f0 = 0;
         field_10f4 = 0;
@@ -2786,24 +2786,24 @@ int C_global_66451C::M_42C2A0()
         field_15cc = 0;
         field_1618 = 0;
         field_2100 = 0;
-        field_10e0 = 0;
+        me_10e0 = 0;
         field_1340 = 0;
         field_1338 = 0;
-        field_1334 = 0;
-        field_1dcc = 0;
+        msgsRx_1334 = 0;
+        gtdEnabled_1dcc = 0;
         field_1328 = 0;
         field_132c = 0;
-        field_1330 = 0;
+        storedOutOfOrder_1330 = 0;
         field_1310 = 0;
-        field_1d9c = 0;
+        mySerial_1d9c = 0;
         field_10ec = 0;
         field_10e8 = 0;
-        ((C_vt61E948*)g_669558)->M_440C40();
+        ((C_vt61E948*)g_669558)->LogTime_440C40();
         field_1298 = 0;
         field_12a0 = 0;
         field_1288 = 0;
         field_1dd0 = 0;
-        time_1e34 = now;
+        sharedSentTime_1e34 = now;
         strcpy(text_11fa, " ");
         strcpy(text_10f8, " ");
         strcpy((char*)&field_1179, " ");
@@ -2813,37 +2813,37 @@ int C_global_66451C::M_42C2A0()
         word_2006 = 1;
         word_2004 = count_12d8;
         field_200c = 0;
-        field_1e38 = 3;
+        programState_1e38 = 3;
         field_1e31 = 0;
-        field_1c = 0;
+        isHost_1c = 0;
         field_20 = 0;
-        field_1e70 = 2;
-        field_10c8 = 4;
+        cmdTurnOffset_1e70 = 2;
+        turn_10c8 = 4;
         field_1e3c = 4;
-        field_1e30 = 0;
+        sharedDirty_1e30 = 0;
         field_14ac = 0;
-        field_10e0 = 0;
+        me_10e0 = 0;
         field_20bc = 0;
         field_20f4 = 0;
         field_10dc = 0x32;
-        field_10e4 = 0;
+        multiplayer_10e4 = 0;
         field_128c = 0;
         field_1294 = 0;
         INIT_PLAYERS_42C2A0();
-        M_42AE00();
+        ClearSerials_42AE00();
         M_42AE50();
         for (i = 1; i < 10; i++)
-            arr_13bc[i] = 0;
+            stopTurn_13bc[i] = 0;
         field_34f8 = 0;
-        Init_42FD60();
-        Init_42FD20();
+        ResetSend_42FD60();
+        ResetRecv_42FD20();
         field_8 = 1;
-        M_42D1D0();
+        ResetPingTimes_42D1D0();
         field_1dd4 = 0;
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         for (i = 0; i < 10; i++) {
             arr_1348[i + 9] = 0;
-            array_2014[i] = 0xe;
+            savedPos_2014[i] = 0xe;
             rows_2104[i].field_80 = -1;
             time_34fc[i] = 0;
             array_1bf0[i] = -1;
@@ -2857,21 +2857,21 @@ int C_global_66451C::M_42C2A0()
         field_1bac = 0;
         field_26a4 = 0;
         field_1c68 = 0;
-        if (field_15e8)
-            field_15e8->M_437410();
+        if (cmdQueue_15e8)
+            cmdQueue_15e8->M_437410();
         if (field_15ec)
             field_15ec->M_437410();
         field_3524 = 1;
         CoCreateGuid(block_1ff0);
-        Hook_4308C0();
-        field_10e0 = 1;
+        ClearRecvWindow_4308C0();
+        me_10e0 = 1;
         text_10f8[0] = 0;
         field_1179 = 0;
         break;
     case 3:
-        field_10e4 = 0;
-        M_431680();
-        M_430A70();
+        multiplayer_10e4 = 0;
+        AbortTransfers_431680();
+        ClearReceivingFile_430A70();
         field_4730 = 0;
         now = timeGetTime();
         time_34fc[0] = 0;
@@ -2884,10 +2884,10 @@ int C_global_66451C::M_42C2A0()
         word_46fc = 0;
         field_26c4 = 0;
         field_2070 = 0;
-        field_206c = 0;
-        field_12b8 = 0;
+        closeDlg_206c = 0;
+        bytesRx_12b8 = 0;
         field_12bc = 0;
-        field_12c0 = 0;
+        bytesTx_12c0 = 0;
         field_12c4 = 0;
         field_10f0 = 0;
         field_10f4 = 0;
@@ -2895,24 +2895,24 @@ int C_global_66451C::M_42C2A0()
         field_15cc = 0;
         field_1618 = 0;
         field_2100 = 0;
-        field_10e0 = 0;
+        me_10e0 = 0;
         field_1340 = 0;
         field_1338 = 0;
-        field_1334 = 0;
-        field_1dcc = 0;
+        msgsRx_1334 = 0;
+        gtdEnabled_1dcc = 0;
         field_1328 = 0;
         field_132c = 0;
-        field_1330 = 0;
+        storedOutOfOrder_1330 = 0;
         field_1310 = 0;
-        field_1d9c = 0;
+        mySerial_1d9c = 0;
         field_10ec = 0;
         field_10e8 = 0;
-        ((C_vt61E948*)g_669558)->M_440C40();
+        ((C_vt61E948*)g_669558)->LogTime_440C40();
         field_1298 = 0;
         field_12a0 = 0;
         field_1288 = 0;
         field_1dd0 = 0;
-        time_1e34 = now;
+        sharedSentTime_1e34 = now;
         strcpy(text_11fa, " ");
         strcpy(text_10f8, " ");
         strcpy((char*)&field_1179, " ");
@@ -2922,37 +2922,37 @@ int C_global_66451C::M_42C2A0()
         word_2006 = 1;
         word_2004 = count_12d8;
         field_200c = 0;
-        field_1e38 = 3;
+        programState_1e38 = 3;
         field_1e31 = 0;
-        field_1c = 0;
+        isHost_1c = 0;
         field_20 = 0;
-        field_1e70 = 2;
-        field_10c8 = 4;
+        cmdTurnOffset_1e70 = 2;
+        turn_10c8 = 4;
         field_1e3c = 4;
-        field_1e30 = 0;
+        sharedDirty_1e30 = 0;
         field_14ac = 0;
-        field_10e0 = 0;
+        me_10e0 = 0;
         field_20bc = 0;
         field_20f4 = 0;
         field_10dc = 0x32;
-        field_10e4 = 0;
+        multiplayer_10e4 = 0;
         field_128c = 0;
         field_1294 = 0;
-        M_42DE50();
-        M_42AE00();
+        InitPlayerList_42DE50();
+        ClearSerials_42AE00();
         M_42AE50();
         for (i = 1; i < 10; i++)
-            arr_13bc[i] = 0;
+            stopTurn_13bc[i] = 0;
         field_34f8 = 0;
-        Init_42FD60();
-        Init_42FD20();
+        ResetSend_42FD60();
+        ResetRecv_42FD20();
         field_8 = 1;
-        M_42D1D0();
+        ResetPingTimes_42D1D0();
         field_1dd4 = 0;
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         for (i = 0; i < 10; i++) {
             arr_1348[i + 9] = 0;
-            array_2014[i] = 0xe;
+            savedPos_2014[i] = 0xe;
             rows_2104[i].field_80 = -1;
             time_34fc[i] = 0;
             array_1bf0[i] = -1;
@@ -2966,137 +2966,137 @@ int C_global_66451C::M_42C2A0()
         field_1bac = 0;
         field_26a4 = 0;
         field_1c68 = 0;
-        if (field_15e8)
-            field_15e8->M_437410();
+        if (cmdQueue_15e8)
+            cmdQueue_15e8->M_437410();
         if (field_15ec)
             field_15ec->M_437410();
         field_3524 = 1;
         CoCreateGuid(block_1ff0);
-        Hook_4308C0();
-        field_10e0 = 1;
+        ClearRecvWindow_4308C0();
+        me_10e0 = 1;
         field_4734 = 0;
-        array_1fb4[1] = 2;
+        playerState_1fb4[1] = 2;
         break;
     case 4:
         field_1338 = 0;
-        field_1334 = 0;
-        field_1dcc = 1;
+        msgsRx_1334 = 0;
+        gtdEnabled_1dcc = 1;
         field_1328 = 0;
         field_132c = 0;
-        field_1330 = 0;
+        storedOutOfOrder_1330 = 0;
         field_1310 = 0;
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK ReleaseComm");
-        M_431680();
-        M_430A70();
-        M_42F8E0();
+        AbortTransfers_431680();
+        ClearReceivingFile_430A70();
+        ReleaseComm_42F8E0();
         break;
     case 5:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK ServiceAvailable");
-        M_42F8E0();
+        ReleaseComm_42F8E0();
         INIT_PLAYERS_42C2A0();
-        field_18->M_422D00();
+        chatLog_18->ClearLines_422D00();
         text_11fa[0] = 0;
-        field_10e0 = 0;
+        me_10e0 = 0;
         g_665348 = 0;
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         break;
     case 6:
         M_42AE50();
-        M_42D220();
+        KickAll_42D220();
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK SessionAvailable");
-        field_18->M_422D00();
-        M_42F820();
-        field_1d9c = 0;
+        chatLog_18->ClearLines_422D00();
+        CloseSession_42F820();
+        mySerial_1d9c = 0;
         INIT_PLAYERS_42C2A0();
         word_2004 = count_12d8;
-        field_1e38 = 3;
-        field_1e70 = 2;
-        field_10c8 = 4;
+        programState_1e38 = 3;
+        cmdTurnOffset_1e70 = 2;
+        turn_10c8 = 4;
         field_1e3c = 4;
-        field_10e0 = 0;
+        me_10e0 = 0;
         g_665348 = 0;
         field_20f4 = 0;
-        M_42AE00();
+        ClearSerials_42AE00();
         field_200c = 0;
-        field_12a8 = 0;
-        delete (D4382B0*)field_15f8;
-        delete (D439D40*)field_15fc;
+        shuttingDown_12a8 = 0;
+        delete (D4382B0*)turnTiming_15f8;
+        delete (D439D40*)syncCheck_15fc;
         for (i = 1; i < 9; i++)
             array_4738[i] = 1;
         field_475c = 0;
-        field_15f8 = (S438120*)new C438120_42C2A0(this);
-        field_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
+        turnTiming_15f8 = (S438120*)new C438120_42C2A0(this);
+        syncCheck_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
         *(TCommGuid*)guid_12fc = *(TCommGuid*)guid_1318;
         break;
     case 7:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK SerssionHosted");
-        field_1c = 0;
+        isHost_1c = 0;
         word_2004 = count_12d8;
-        field_1e38 = 3;
-        field_1e70 = 2;
-        field_10c8 = 4;
+        programState_1e38 = 3;
+        cmdTurnOffset_1e70 = 2;
+        turn_10c8 = 4;
         field_1e3c = 4;
-        field_2008 = 0;
+        hostPlayer_2008 = 0;
         field_20 = 0;
-        M_42F820();
+        CloseSession_42F820();
         INIT_PLAYERS_42C2A0();
-        field_18->M_422D00();
+        chatLog_18->ClearLines_422D00();
         g_665348 = 0;
-        field_10e0 = 0;
-        field_12a8 = 0;
-        field_10c8 = field_1e70 + 2;
+        me_10e0 = 0;
+        shuttingDown_12a8 = 0;
+        turn_10c8 = cmdTurnOffset_1e70 + 2;
         field_200c = 0;
-        delete (D4382B0*)field_15f8;
-        delete (D439D40*)field_15fc;
-        field_15f8 = (S438120*)new C438120_42C2A0(this);
-        field_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
+        delete (D4382B0*)turnTiming_15f8;
+        delete (D439D40*)syncCheck_15fc;
+        turnTiming_15f8 = (S438120*)new C438120_42C2A0(this);
+        syncCheck_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
         break;
     case 9:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK PlayerCreated");
-        M_42FA40();
-        field_10e0 = 0;
+        ReleasePlayer_42FA40();
+        me_10e0 = 0;
         g_665348 = 0;
-        field_15e8->M_437410();
-        field_12a8 = 0;
+        cmdQueue_15e8->M_437410();
+        shuttingDown_12a8 = 0;
         break;
     case 11:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK PlayerSet");
-        field_10e0 = 0;
+        me_10e0 = 0;
         g_665348 = 0;
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         break;
     case 12:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameOptionsExchanged");
-        M_42FB90();
-        field_1e30 = 0;
-        field_12a8 = 0;
+        FreeHostOptions_42FB90();
+        sharedDirty_1e30 = 0;
+        shuttingDown_12a8 = 0;
         break;
     case 10:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK CommSettingsExcahanged");
         Clear1E30_428C10();
-        M_42D1D0();
-        field_12a8 = 0;
+        ResetPingTimes_42D1D0();
+        shuttingDown_12a8 = 0;
         break;
     case 13:
-        field_1e38 = 3;
+        programState_1e38 = 3;
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameIsLoading");
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         break;
     case 14:
-        if (g_6645c4->field_41c && field_10c8 > 7)
-            g_6645c4->field_41c->M_5CD6B0();
+        if (g_6645c4->world_41C && turn_10c8 > 7)
+            g_6645c4->world_41C->SendZoneScore_5CD6B0();
         for (i = 0; i < 20; i++)
             field_4768[i] = 0;
         field_47b8 = 0;
         field_47bc = 0;
         field_47c0 = 0;
-        field_18->M_422D00();
+        chatLog_18->ClearLines_422D00();
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameIsRunning");
         field_12d0 = 0;
-        field_15e8->M_437410();
+        cmdQueue_15e8->M_437410();
         field_200c = 0;
-        field_12a8 = 0;
+        shuttingDown_12a8 = 0;
         break;
     case 15:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK GameIsPaused");
@@ -3106,8 +3106,8 @@ int C_global_66451C::M_42C2A0()
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK Unknown");
         break;
     }
-    ((Log3Fn_42C2A0)sub_4378C0)(g_669558, "Level is now...(%d)", field_12d4 - 1);
-    return M_42D0D0();
+    ((Log3Fn_42C2A0)sub_4378C0)(g_669558, "Level is now...(%d)", sessionStatus_12d4 - 1);
+    return SessionStatus_42D0D0();
 }
 #undef INIT_PLAYERS_42C2A0
 #endif
@@ -3121,27 +3121,27 @@ typedef void (__cdecl *Log2Fn_42D020)(int h, const char* s);
 typedef int (__cdecl *Sprintf1_42D020)(char* buf, const char* fmt, int a);
 extern int g_669558;
 MATCH_FUNC(0x42D020)
-void C_global_66451C::M_42D020(int level)
+void C_global_66451C::UnlinkToLevel_42D020(int level)
 {
 #ifndef MATCHED_NATIVE
-    field_12d4 = M_42D0D0();
-    ((Log4Fn_42D020)sub_4378C0)(g_669558, "Unlink to level %d desired, currently at level=%d", level, field_12d4);
+    sessionStatus_12d4 = SessionStatus_42D0D0();
+    ((Log4Fn_42D020)sub_4378C0)(g_669558, "Unlink to level %d desired, currently at level=%d", level, sessionStatus_12d4);
     if (level < 1)
         level = 1;
-    int n = field_12d4;
+    int n = sessionStatus_12d4;
     int cur = n;
     while (cur > level) {
-        cur = M_42C2A0();
-        field_12d4 = cur;
+        cur = UnlinkLevel_42C2A0();
+        sessionStatus_12d4 = cur;
         if (cur == n) {
             ((Sprintf1_42D020)sub_5FCE14)(text_fc5, "Unlink from level [ %d ] Failed.\n Stopping ", n);
             ((Log2Fn_42D020)sub_4378C0)(g_669558, text_fc5);
-            M_42D0D0();
+            SessionStatus_42D0D0();
             return;
         }
     }
-    ((Log4Fn_42D020)sub_4378C0)(g_669558, "AFTER UNLINKING...Status=%d   Reported=%d", M_42C290(), field_12d4);
-    M_42D0D0();
+    ((Log4Fn_42D020)sub_4378C0)(g_669558, "AFTER UNLINKING...Status=%d   Reported=%d", UpdateSessionStatus_42C290(), sessionStatus_12d4);
+    SessionStatus_42D0D0();
 #endif
 }
 
@@ -3152,19 +3152,19 @@ void C_global_66451C::M_42D020(int level)
 extern int g_665348;
 extern int g_665340;
 MATCH_FUNC(0x42D0D0)
-int C_global_66451C::M_42D0D0()
+int C_global_66451C::SessionStatus_42D0D0()
 {
-    if (M_42D210() && field_10c8 >= 6)
+    if (IsPaused_42D210() && turn_10c8 >= 6)
         return 15;
-    if (field_1e38 == 5 && field_10c8 >= 6)
+    if (programState_1e38 == 5 && turn_10c8 >= 6)
         return 14;
-    if (field_1e38 == 5 && field_10c8 < 6)
+    if (programState_1e38 == 5 && turn_10c8 < 6)
         return 13;
-    if (field_1e30)
+    if (sharedDirty_1e30)
         return 12;
     if (g_665348)
         return 9;
-    if (field_1c)
+    if (isHost_1c)
         return 7;
     if (memcmp(guid_12fc, guid_1318, 16))
         return 6;
@@ -3172,9 +3172,9 @@ int C_global_66451C::M_42D0D0()
         return 5;
     if (g_665340)
         return 4;
-    if (field_10e4)
+    if (multiplayer_10e4)
         return 3;
-    return field_10e0 == 1 ? 2 : 1;
+    return me_10e0 == 1 ? 2 : 1;
 }
 
 // 0x42D1D0 — broadcast one clock value into two 0x50-byte parallel arrays at
@@ -3182,19 +3182,19 @@ int C_global_66451C::M_42D0D0()
 extern int (__cdecl *g_61C3C8)();
 
 MATCH_FUNC(0x42D1D0)
-void C_global_66451C::M_42D1D0()
+void C_global_66451C::ResetPingTimes_42D1D0()
 {
     int v = g_61C3C8();
     for (int i = 1; i <= count_12d8; i++)
     {
         arr_1348[i - 1] = v;
-        time_1394[i] = v;
+        pingTime_1394[i] = v;
     }
 }
 
 // 0x42D210 — +0x1E38 == 4.
 MATCH_FUNC(0x42D210)
-int C_global_66451C::M_42D210()
+int C_global_66451C::IsPaused_42D210()
 {
     return *(int*)((char*)this + 0x1e38) == 4;
 }
@@ -3202,96 +3202,96 @@ int C_global_66451C::M_42D210()
 #ifndef MATCHED_NATIVE
 // 0x42D220 — host with turn <= 6: run 0x42F940 for every player slot.
 MATCH_FUNC(0x42D220)
-void C_global_66451C::M_42D220()
+void C_global_66451C::KickAll_42D220()
 {
-    if (field_1c && field_10c8 <= 6)
+    if (isHost_1c && turn_10c8 <= 6)
     {
         for (int i = 1; i <= count_12d8; i++)
-            M_42F940(i);
+            Kick_42F940(i);
     }
 }
 
 // 0x42D260 / 0x42D280 — enter state 5 / 4 and post 0x17A3 / 0x17A2.
 MATCH_FUNC(0x42D260)
-void C_global_66451C::M_42D260(int a1)
+void C_global_66451C::SetResumed_42D260(int a1)
 {
-    field_1e38 = 5;
-    M_428470(0x17a3, a1);
+    programState_1e38 = 5;
+    PostToWindow_428470(0x17a3, a1);
 }
 MATCH_FUNC(0x42D280)
-void C_global_66451C::M_42D280(int a1)
+void C_global_66451C::SetPaused_42D280(int a1)
 {
-    field_1e38 = 4;
-    M_428470(0x17a2, a1);
+    programState_1e38 = 4;
+    PostToWindow_428470(0x17a2, a1);
 }
 
 // 0x42D2A0 — networked host: send message 0x50 (a1) or 0x55.
 MATCH_FUNC(0x42D2A0)
-void C_global_66451C::M_42D2A0(int a1)
+void C_global_66451C::SendPause_42D2A0(int a1)
 {
-    if (field_10e4 && field_1c)
+    if (multiplayer_10e4 && isHost_1c)
     {
         if (a1)
-            M_42BAF0(0, 0x50, 0, 0, 0);
+            TxMessage_42BAF0(0, 0x50, 0, 0, 0);
         else
-            M_42BAF0(0, 0x55, 0, 0, 0);
+            TxMessage_42BAF0(0, 0x55, 0, 0, 0);
     }
 }
 
 // 0x42D2E0 — pause toggle: refused while +0x12A0 is set; state 4 resumes
 // (0x42D380), else pauses (0x42D320).
 MATCH_FUNC(0x42D2E0)
-int C_global_66451C::M_42D2E0()
+int C_global_66451C::TogglePause_42D2E0()
 {
     if (*(int*)((char*)this + 0x12a0))
         return 0;
-    if (M_42D210())
+    if (IsPaused_42D210())
     {
-        M_42D380(0);
+        RequestResume_42D380(0);
         return 1;
     }
-    M_42D320(0);
+    RequestPause_42D320(0);
     return 1;
 }
 
 // 0x42D320 — pause: offline goes straight to state 4; the host broadcasts
 // 0x50 first; a client asks the host (message 0x57).
 MATCH_FUNC(0x42D320)
-void C_global_66451C::M_42D320(int a1)
+void C_global_66451C::RequestPause_42D320(int a1)
 {
-    if (field_10e4 == 0)
+    if (multiplayer_10e4 == 0)
     {
-        M_42D280(field_10e0);
+        SetPaused_42D280(me_10e0);
         return;
     }
-    if (field_1c)
+    if (isHost_1c)
     {
-        M_42D2A0(1);
-        M_42D280(field_10e0);
+        SendPause_42D2A0(1);
+        SetPaused_42D280(me_10e0);
         return;
     }
-    M_42BAF0(0, 0x57, 0, 0, 0);
+    TxMessage_42BAF0(0, 0x57, 0, 0, 0);
 }
 
 // 0x42D380 — resume: offline logs and enters state 5; the host broadcasts
 // 0x55 first; a client asks the host (message 0x2B).
 typedef void (__cdecl *Log2Fn_42D380)(int h, const char* s);
 MATCH_FUNC(0x42D380)
-void C_global_66451C::M_42D380(int a1)
+void C_global_66451C::RequestResume_42D380(int a1)
 {
-    if (field_10e4 == 0)
+    if (multiplayer_10e4 == 0)
     {
         ((Log2Fn_42D380)sub_4378C0)(g_669558, "Resume requested");
-        M_42D260(field_10e0);
+        SetResumed_42D260(me_10e0);
         return;
     }
-    if (field_1c)
+    if (isHost_1c)
     {
-        M_42D2A0(0);
-        M_42D260(field_10e0);
+        SendPause_42D2A0(0);
+        SetResumed_42D260(me_10e0);
         return;
     }
-    M_42BAF0(0, 0x2b, 0, 0, 0);
+    TxMessage_42BAF0(0, 0x2b, 0, 0, 0);
 }
 
 // 0x42D3F0 / 0x42D440 — host random seed: -1 draws one (srand(time), rand);
@@ -3300,29 +3300,29 @@ void C_global_66451C::M_42D380(int a1)
 extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 extern "C" int __cdecl sub_5FCA45();                     // rand
 MATCH_FUNC(0x42D3F0)
-void C_global_66451C::M_42D3F0(int seed)
+void C_global_66451C::SetRandomSeed_42D3F0(int seed)
 {
-    if (field_1c)
+    if (isHost_1c)
     {
         if (seed == -1)
         {
             sub_5FCA3B(g_61C3C8());
             seed = sub_5FCA45();
         }
-        field_1fec = seed;
-        field_1e30 = 1;
-        M_428C20(0, 1);
+        randomSeed_1fec = seed;
+        sharedDirty_1e30 = 1;
+        SendSharedData_428C20(0, 1);
     }
 }
 MATCH_FUNC(0x42D440)
-int C_global_66451C::M_42D440()
+int C_global_66451C::GetRandomSeed_42D440()
 {
-    if (field_10e4 == 0)
+    if (multiplayer_10e4 == 0)
     {
         sub_5FCA3B(g_61C3C8());
-        field_1fec = sub_5FCA45();
+        randomSeed_1fec = sub_5FCA45();
     }
-    return field_1fec;
+    return randomSeed_1fec;
 }
 #endif
 
@@ -3330,7 +3330,7 @@ int C_global_66451C::M_42D440()
 // view, shared with sim/C_vt62C1E0.cpp).
 #include "game/S42D490.hpp"
 MATCH_FUNC(0x42D490)
-int S42D490::M_42D490()
+int S42D490::IsHost_42D490()
 {
     if (*(int*)((char*)this + 0x10e4) != 0)
         return *(int*)((char*)this + 0x1c);
@@ -3342,14 +3342,14 @@ int S42D490::M_42D490()
 // current, else a letter for its +0x1FB4 state.
 extern char g_664EE0[];
 MATCH_FUNC(0x42D4B0)
-char* C_global_66451C::M_42D4B0()
+char* C_global_66451C::ReadyString_42D4B0()
 {
     strcpy(g_664EE0, "Ready=                        ");
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        if (array_203c[i] >= field_10c8)
+        if (playerTurn_203c[i] >= turn_10c8)
             g_664EE0[i + 6] = 'A';
         else {
-            switch (array_1fb4[i]) {
+            switch (playerState_1fb4[i]) {
             case 2: g_664EE0[i + 6] = 'W'; break;
             case 4: g_664EE0[i + 6] = 'C'; break;
             case 0: g_664EE0[i + 6] = '-'; break;
@@ -3363,10 +3363,10 @@ char* C_global_66451C::M_42D4B0()
 }
 
 MATCH_FUNC(0x42D580)
-int C_global_66451C::M_42D580(unsigned int player)
+int C_global_66451C::PlayerState_42D580(unsigned int player)
 {
     if (player >= 1 && player <= count_12d8)
-        return array_1fb4[player];
+        return playerState_1fb4[player];
     return 0;
 }
 
@@ -3374,40 +3374,40 @@ int C_global_66451C::M_42D580(unsigned int player)
 // then reconfigure through 0x42F130(a1, 1), post 0x17AE through 0x428460, and,
 // when +0x1C is non-zero and +0x1E38 is 3, mark +0x1E30 and run 0x428C20(0, 1).
 MATCH_FUNC(0x42D5B0)
-void C_global_66451C::M_42D5B0(unsigned int a1, int a2)
+void C_global_66451C::SetPlayerState_42D5B0(unsigned int a1, int a2)
 {
     if (a1 < 1)
         return;
     if (a1 > count_12d8)
         return;
     *(int*)((char*)this + a1 * 4 + 0x1fb4) = a2;
-    M_42F130(a1, 1);
-    this->M_428460(0x17ae);
-    if (field_1c == 0)
+    UpdatePlayer_42F130(a1, 1);
+    this->PostNotify_428460(0x17ae);
+    if (isHost_1c == 0)
         return;
-    if (field_1e38 != 3)
+    if (programState_1e38 != 3)
         return;
-    field_1e30 = 1;
-    this->M_428C20(0, 1);
+    sharedDirty_1e30 = 1;
+    this->SendSharedData_428C20(0, 1);
 }
 
 // 0x42D610 / 0x42D650 — player slot i (1..+0x12D8) is in state 2 or 5 /
 // state 4.
 MATCH_FUNC(0x42D610)
-int C_global_66451C::M_42D610(unsigned int i)
+int C_global_66451C::IsHumanPlayer_42D610(unsigned int i)
 {
     if (i >= 1 && i <= count_12d8)
     {
-        if (array_1fb4[i] == 2 || array_1fb4[i] == 5)
+        if (playerState_1fb4[i] == 2 || playerState_1fb4[i] == 5)
             return 1;
     }
     return 0;
 }
 MATCH_FUNC(0x42D650)
-int C_global_66451C::M_42D650(unsigned int i)
+int C_global_66451C::IsComputerPlayer_42D650(unsigned int i)
 {
     if (i >= 1 && i <= count_12d8)
-        return array_1fb4[i] == 4;
+        return playerState_1fb4[i] == 4;
     return 0;
 }
 
@@ -3416,8 +3416,8 @@ int C_global_66451C::M_42D650(unsigned int i)
 MATCH_FUNC(0x42D690)
 int C_global_66451C::M_42D690(unsigned int i)
 {
-    if (M_42D610(i))
-        return field_15f8->M_4388F0(i);
+    if (IsHumanPlayer_42D610(i))
+        return turnTiming_15f8->GetLatency_4388F0(i);
     return 0;
 }
 #endif
@@ -3425,7 +3425,7 @@ int C_global_66451C::M_42D690(unsigned int i)
 // 0x42DB70 — record of player index (0x80-byte rows at +0x12C8; the +0x10E0
 // index maps to the +0x10F8 record); 0 past the +0x12D8 count.
 MATCH_FUNC(0x42DB70)
-int C_global_66451C::M_42DB70(int player)
+int C_global_66451C::PlayerName_42DB70(int player)
 {
     unsigned index = (unsigned)player;
     if (index > *(unsigned short*)((char*)this + 0x12d8))
@@ -3441,7 +3441,7 @@ public:
     int Other_4337C0();
 };
 MATCH_FUNC(0x42DBB0)
-int C_global_66451C::M_42DBB0()
+int C_global_66451C::IsLobbyLaunched_42DBB0()
 {
     return ((T4337C0*)*(char**)((char*)this + 0x15f0))->Other_4337C0();
 }
@@ -3461,7 +3461,7 @@ static inline void Release_42DBC0(C_global_66451C* self, IUnk42DBC0* p)
     if (p) {
         int n = p->Release();
         ((Log3Fn_42DBC0)sub_4378C0)(g_669558, "Release count = %d", n);
-        ((Log4Fn_42DBC0)sub_4378C0)(self->field_160c, 8, "Release count = %d", n);
+        ((Log4Fn_42DBC0)sub_4378C0)(self->log_160c, 8, "Release count = %d", n);
     }
 }
 
@@ -3470,7 +3470,7 @@ static inline void Release_42DBC0(C_global_66451C* self, IUnk42DBC0* p)
 // names from it and either host (player 1) or join. Returns the lobby check
 // result (0 not lobby-launched, -1 failed), kept in +0x1310.
 MATCH_FUNC(0x42DBC0)
-int C_global_66451C::M_42DBC0()
+int C_global_66451C::CheckLobbyLaunch_42DBC0()
 {
     IUnk42DBC0* dp;
     char* name;
@@ -3482,49 +3482,49 @@ int C_global_66451C::M_42DBC0()
     for (unsigned int i = 1; i <= count_12d8; i++)
         time_34fc[i] = timeGetTime();
     dp = 0;
-    int r = ((C_lobby_433550*)(S434530*)field_15f0)->Connect_433890(&dp);
-    ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby check returns %d", r);
+    int r = ((C_lobby_433550*)(S434530*)lobby_15f0)->Connect_433890(&dp);
+    ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby check returns %d", r);
     if (r == 0xff)
         return -1;
     if (r) {
         Release_42DBC0(this, (IUnk42DBC0*)g_665340);
         g_665340 = (int)dp;
         if (!dp) {
-            ((Log3LFn_42DBC0)sub_4378C0)(field_160c, 8, "!glpIDC");
+            ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "!glpIDC");
             return 0;
         }
-        r = (unsigned char)((C_lobby_433550*)(S434530*)field_15f0)->GetSettings_433EA0(desc);
+        r = (unsigned char)((C_lobby_433550*)(S434530*)lobby_15f0)->GetSettings_433EA0(desc);
         if (r)
-            ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Get_sess_info returns %d", r);
-        M_42F7A0();
-        field_10e4 = 1;
-        M_42F6E0();
-        ((C_lobby_433550*)(S434530*)field_15f0)->Get_433E70((int*)&name, (int*)&formal);
-        M_42E2F0(name);
+            ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Get_sess_info returns %d", r);
+        GetCaps_42F7A0();
+        multiplayer_10e4 = 1;
+        GetSessionDesc_42F6E0();
+        ((C_lobby_433550*)(S434530*)lobby_15f0)->Get_433E70((int*)&name, (int*)&formal);
+        SetMyName_42E2F0(name);
         M_42E2C0(formal);
-        ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby name passed is %s", (int)name);
-        ((Log4Fn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby formal name passed is %s", (int)formal);
-        field_1e38 = 3;
-        M_42EB70();
-        field_1c = ((C_lobby_433550*)(S434530*)field_15f0)->Flag_433E50();
-        if (field_1c) {
+        ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby name passed is %s", (int)name);
+        ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby formal name passed is %s", (int)formal);
+        programState_1e38 = 3;
+        AddSelfPlayer_42EB70();
+        isHost_1c = ((C_lobby_433550*)(S434530*)lobby_15f0)->IsHost_433E50();
+        if (isHost_1c) {
             for (int k = 0; k < 10; k++)
-                array_2014[k] = 0xe;
-            ((Log3LFn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby Launched Host.");
-            field_10e0 = 1;
-            field_2008 = 1;
-            array_1e44[field_10e0] = g_665348;
-            array_1fb4[field_10e0] = 2;
+                savedPos_2014[k] = 0xe;
+            ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby Launched Host.");
+            me_10e0 = 1;
+            hostPlayer_2008 = 1;
+            dpId_1e44[me_10e0] = g_665348;
+            playerState_1fb4[me_10e0] = 2;
             *(int*)((char*)this + 0x20) = 1;
-            field_1e38 = 3;
-            M_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
+            programState_1e38 = 3;
+            SetRandomSeed_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
             *(int*)((char*)this + 0x1d9c) = 0x7d1;
         } else
-            ((Log3LFn_42DBC0)sub_4378C0)(field_160c, 8, "Lobby Launched Join.");
-        M_42F0E0();
+            ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby Launched Join.");
+        UpdateAllPlayers_42F0E0();
     }
     *(int*)((char*)this + 0x1310) = r;
-    ((C_lobby_433550*)(S434530*)field_15f0)->RequestPresets_434570();
+    ((C_lobby_433550*)(S434530*)lobby_15f0)->RequestPresets_434570();
     return r;
 }
 #endif
@@ -3536,13 +3536,13 @@ int C_global_66451C::M_42DBC0()
 extern char g_64DB20;
 typedef void (__cdecl *Log2Fn_42DE50)(int h, const char* s);
 MATCH_FUNC(0x42DE50)
-void C_global_66451C::M_42DE50()
+void C_global_66451C::InitPlayerList_42DE50()
 {
     ((Log2Fn_42DE50)sub_4378C0)(g_669558, "Initialize Player List");
     for (int i = 1; i <= count_12d8; i++)
-        M_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20);
+        InitPlayer_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20);
     int* p = (int*)((char*)this + 0x46c0);
-    field_1e30 = 0;
+    sharedDirty_1e30 = 0;
     *(int*)((char*)this + 0x1e34) = 0;
     for (int j = 8; j; j--)
         *p++ = 5;
@@ -3552,10 +3552,10 @@ void C_global_66451C::M_42DE50()
 // 0x42DEC0 — four-argument player-slot reset: reject a1 outside [1, +0x12D8],
 // zero the per-player array slots at the 0x1DD0..0x203C block, seed +0x2014
 // with 0xE and +0x1E44 with a2, zero the +0x15D0..+0x15E4 counters, then run
-// the +0x15E8 object's matched M_437490(a1) and log through the empty 0x4378C0
+// the +0x15E8 object's matched FlushPlayer_437490(a1) and log through the empty 0x4378C0
 // variadic helper with the 0x64F860 format.
 MATCH_FUNC(0x42DEC0)
-void C_global_66451C::M_42DEC0(unsigned int a1, int a2, int a3, int a4)
+void C_global_66451C::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
 {
     if (a1 < 1)
         return;
@@ -3574,15 +3574,15 @@ void C_global_66451C::M_42DEC0(unsigned int a1, int a2, int a3, int a4)
     *(char*)((char*)this + a1 + 0x1fdc) = 0;
     *(int*)((char*)this + a1 * 4 + 0x203c) = 0;
     *(int*)((char*)this + a1 * 4 + 0x1fb4) = 0;
-    array_1e44[a1] = a2;
-    a_1de0[a1] = 0;
+    dpId_1e44[a1] = a2;
+    expectedSerial_1de0[a1] = 0;
     *(int*)((char*)this + 0x15d0) = 0;
     *(int*)((char*)this + 0x15d4) = 0;
     *(int*)((char*)this + 0x15d8) = 0;
     *(int*)((char*)this + 0x15dc) = 0;
     *(int*)((char*)this + 0x15e0) = 0;
     *(int*)((char*)this + 0x15e4) = 0;
-    field_15e8->M_437490((int)a1);
+    cmdQueue_15e8->FlushPlayer_437490((int)a1);
     sub_4378C0(g_669558, 0x64f860, (int)a1, a2, a3, a4);
 }
 
@@ -3651,7 +3651,7 @@ extern "C" void* __cdecl sub_5FD245(long* t);                // localtime
 extern "C" char* __cdecl sub_5FD16F(void* tm);               // asctime
 typedef int (__cdecl *Sprintf2_42E1E0)(char* buf, const char* fmt, char* a, char* b);
 WIP_FUNC(0x42E1E0)
-int C_global_66451C::M_42E1E0(char* name, char* given)
+int C_global_66451C::SetSessionName_42E1E0(char* name, char* given)
 {
 #ifndef MATCHED_NATIVE
     if (!given) {
@@ -3679,10 +3679,10 @@ void C_global_66451C::M_42E2C0(char* name)
 
 // 0x42E2F0 — set our own player name: +0x10F8 and our +0x12C8 row.
 MATCH_FUNC(0x42E2F0)
-void C_global_66451C::M_42E2F0(char* name)
+void C_global_66451C::SetMyName_42E2F0(char* name)
 {
     strcpy(text_10f8, name);
-    strcpy(field_12c8 + field_10e0 * 0x80, name);
+    strcpy(names_12c8 + me_10e0 * 0x80, name);
 }
 
 // 0x42E360 — set player id's name row (ours goes through 0x42E2F0; NULL ->
@@ -3690,17 +3690,17 @@ void C_global_66451C::M_42E2F0(char* name)
 MATCH_FUNC(0x42E360)
 void C_global_66451C::SetName_42E360(int id, char* name)
 {
-    if (id == field_10e0)
-        M_42E2F0(name);
+    if (id == me_10e0)
+        SetMyName_42E2F0(name);
     else if (name == 0)
-        strcpy(field_12c8 + id * 0x80, "NameIsNULL");
+        strcpy(names_12c8 + id * 0x80, "NameIsNULL");
     else
-        strcpy(field_12c8 + id * 0x80, name);
+        strcpy(names_12c8 + id * 0x80, name);
 }
 
 // 0x42E3D0 — set the +0x130C window handle.
 MATCH_FUNC(0x42E3D0)
-void C_global_66451C::M_42E3D0(int v)
+void C_global_66451C::SetWindow_42E3D0(int v)
 {
     *(int*)((char*)this + 0x130c) = v;
 }
@@ -3750,7 +3750,7 @@ static inline void Release_42E3E0(C_global_66451C* self, IUnk42E3E0* p)
     if (p) {
         int n = p->Release();
         ((Log3Fn_42E3E0)sub_4378C0)(g_669558, "Release count = %d", n);
-        ((Log4Fn_42E3E0)sub_4378C0)(self->field_160c, 8, "Release count = %d", n);
+        ((Log4Fn_42E3E0)sub_4378C0)(self->log_160c, 8, "Release count = %d", n);
     }
 }
 
@@ -3763,7 +3763,7 @@ static inline void Release_42E3E0(C_global_66451C* self, IUnk42E3E0* p)
 // frame). Tried inline release helper, (char*)&addr empty string; permute 6
 // rounds: 331 -> 326 lines.
 WIP_FUNC(0x42E3E0)
-long C_global_66451C::M_42E3E0(int addr)
+long C_global_66451C::LobbyConnect_42E3E0(int addr)
 {
     IUnk42E3E0* lobby;
     unsigned long size;
@@ -3775,7 +3775,7 @@ long C_global_66451C::M_42E3E0(int addr)
         return -1;
     size = 0x400;
     hr = sub_5ECE44(0, &lobby, 0, 0, 0);
-    field_1604->M_424C20(hr, "Lobby Create");
+    errors_1604->ReportError_424C20(hr, "Lobby Create");
     if (hr >= 0) {
         long r = lobby->QueryInterface(g_62E428, &lobby2);
         Release_42E3E0(this, lobby);
@@ -3805,7 +3805,7 @@ long C_global_66451C::M_42E3E0(int addr)
         *(IDP42E3E0**)&g_665340 = dp;
         if (hr >= 0) {
             hr = dp->InitializeConnection(buf, 0);
-            field_1604->M_424C20(hr, "InitializeConnection (Join IP Game)");
+            errors_1604->ReportError_424C20(hr, "InitializeConnection (Join IP Game)");
         }
     }
     free_5F90B0(buf);
@@ -3827,11 +3827,11 @@ extern char g_62E378[];
 typedef void (__cdecl *Log2Fn_42E650)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42E650)(int h, const char* s, long v);
 MATCH_FUNC(0x42E650)
-long C_global_66451C::M_42E650()
+long C_global_66451C::CreateDirectPlay_42E650()
 {
     IUnk42E650* obj;
     long hr = sub_5ECE4A(guid_12dc, &obj, 0);
-    field_1604->M_424C20(hr, "DPCreate");
+    errors_1604->ReportError_424C20(hr, "DPCreate");
     if (g_665340) {
         ((Log2Fn_42E650)sub_4378C0)(g_669558, "Already have conversation.");
         return 0x88770005;
@@ -3878,25 +3878,25 @@ public:
 };
 class T42E730Fmt { public: void M_438FA0(int* dst, int src); };
 MATCH_FUNC(0x42E730)
-long C_global_66451C::M_42E730(int a1, int a2, int a3)
+long C_global_66451C::HostSession_42E730(int a1, int a2, int a3)
 {
     *(int*)((char*)this + 0x3528) = 0;
     *(int*)((char*)this + 0x3524) = 1;
     ((T42E730Fmt*)g_66450c)->M_438FA0(block_1ff0, a1);
     *(int*)((char*)this + 0x2000) = a2;
     for (int i = 0; i < 10; i++)
-        array_2014[i] = 0xe;
-    field_10e4 = 1;
+        savedPos_2014[i] = 0xe;
+    multiplayer_10e4 = 1;
     *(int*)((char*)this + 0x20) = 0;
-    field_1e70 = 2;
-    field_10c8 = 4;
+    cmdTurnOffset_1e70 = 2;
+    turn_10c8 = 4;
     *(int*)((char*)this + 0x1e3c) = 4;
-    field_18->M_422D00();
-    long hr = M_42E650();
-    field_1604->M_424C20(hr, "DPCreateConv");
+    chatLog_18->ClearLines_422D00();
+    long hr = CreateDirectPlay_42E650();
+    errors_1604->ReportError_424C20(hr, "DPCreateConv");
     if (hr)
         return hr;
-    field_1c = 1;
+    isHost_1c = 1;
     Desc42E730 desc;
     for (int k = 0; k < 0x14; k++)
         ((unsigned long*)&desc)[k] = 0;
@@ -3909,27 +3909,27 @@ long C_global_66451C::M_42E730(int a1, int a2, int a3)
     desc.app = *(TCommGuid*)((char*)this + 0x12ec);
     desc.name = (char*)this + 0x11fa;
     hr = (*(IDP42E730**)&g_665340)->Open(&desc, 2);
-    field_1604->M_424C20(hr, "DP Open Create");
+    errors_1604->ReportError_424C20(hr, "DP Open Create");
     if (hr) {
         if (hr == 0x887700aa) {
-            M_428460(0x17b7);
+            PostNotify_428460(0x17b7);
             return hr;
         }
-        field_1e38 = 1;
+        programState_1e38 = 1;
         return hr;
     }
-    M_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
-    M_42EB70();
-    M_42F7A0();
-    M_42F6E0();
-    field_10e0 = 1;
-    field_2008 = 1;
-    array_1e44[field_10e0] = g_665348;
-    array_1fb4[field_10e0] = 2;
+    SetRandomSeed_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
+    AddSelfPlayer_42EB70();
+    GetCaps_42F7A0();
+    GetSessionDesc_42F6E0();
+    me_10e0 = 1;
+    hostPlayer_2008 = 1;
+    dpId_1e44[me_10e0] = g_665348;
+    playerState_1fb4[me_10e0] = 2;
     *(int*)((char*)this + 0x20) = 1;
-    field_1e38 = 3;
+    programState_1e38 = 3;
     *(int*)((char*)this + 0x1d9c) = 0x7d1;
-    M_42F0E0();
+    UpdateAllPlayers_42F0E0();
     return 0;
 }
 
@@ -3943,35 +3943,35 @@ MATCH_FUNC(0x42E920)
 void C_global_66451C::M_42E920()
 {
     for (int i = 1; i <= count_12d8; i++) {
-        if (!M_42D610(i) && !M_42D650(i)) {
+        if (!IsHumanPlayer_42D610(i) && !IsComputerPlayer_42D650(i)) {
             for (int j = i; j <= count_12d8; j++) {
-                if (M_42D610(j) || M_42D650(j)) {
-                    strcpy(field_12c8 + i * 0x80, field_12c8 + j * 0x80);
+                if (IsHumanPlayer_42D610(j) || IsComputerPlayer_42D650(j)) {
+                    strcpy(names_12c8 + i * 0x80, names_12c8 + j * 0x80);
                     strcpy(field_12cc + i * 0x80, field_12cc + j * 0x80);
-                    array_1e74[i] = array_1e74[j];
-                    array_1e44[i] = array_1e44[j];
+                    ready_1e74[i] = ready_1e74[j];
+                    dpId_1e44[i] = dpId_1e44[j];
                     civ_1e9c[i] = civ_1e9c[j];
                     slot_1ec4[i] = slot_1ec4[j];
-                    ready_1eec[i] = ready_1eec[j];
+                    opt3_1eec[i] = opt3_1eec[j];
                     color_1f14[i] = color_1f14[j];
                     team_1f3c[i] = team_1f3c[j];
                     array_1f64[i] = array_1f64[j];
                     array_1f8c[i] = array_1f8c[j];
-                    array_1fb4[i] = array_1fb4[j];
-                    array_2014[i] = array_2014[j];
+                    playerState_1fb4[i] = playerState_1fb4[j];
+                    savedPos_2014[i] = savedPos_2014[j];
                     ((int*)((char*)this + 0x1d70))[i] = ((int*)((char*)this + 0x1d70))[j];
-                    array_203c[i] = array_203c[j];
+                    playerTurn_203c[i] = playerTurn_203c[j];
                     time_1344[i] = time_1344[j];
                     ((Log4Fn_42E920)sub_4378C0)(g_669558, "Moved %d->%d", j, i);
-                    ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, M_42DB70(i));
-                    M_42DEC0(j, 0, (int)" ", (int)" ");
+                    ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
+                    InitPlayer_42DEC0(j, 0, (int)" ", (int)" ");
                     break;
                 }
             }
         } else
-            ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, M_42DB70(i));
+            ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
     }
-    M_429650();
+    SetSelfId_429650();
 }
 
 // 0x42EB70 — create our DirectPlay player (id into g_665348) named after
@@ -3987,7 +3987,7 @@ typedef void (__cdecl *Log4Fn_42EB70)(int h, int lvl, const char* s, char* a);
 typedef void (__cdecl *Log3Fn_42EB70)(int h, const char* s, int v);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42EB70)
-int C_global_66451C::M_42EB70()
+int C_global_66451C::AddSelfPlayer_42EB70()
 {
     Name42EB70 n;
     memset(&n, 0, sizeof(n));
@@ -3995,19 +3995,19 @@ int C_global_66451C::M_42EB70()
     n.shortname = text_10f8;
     n.longname = (char*)this + 0x1179;
     if (n.longname)
-        ((Log4Fn_42EB70)sub_4378C0)(field_160c, 8, "AddSelfPlayer: player name %s", n.longname);
+        ((Log4Fn_42EB70)sub_4378C0)(log_160c, 8, "AddSelfPlayer: player name %s", n.longname);
     if (!g_665340)
         return 0;
     long hr = (*(IDP42EB70**)&g_665340)->CreatePlayer(&g_665348, &n, 0, 0, 0, 0);
-    field_1604->M_424C20(hr, "Add SELF PLAYER");
+    errors_1604->ReportError_424C20(hr, "Add SELF PLAYER");
     if (hr) {
-        M_42F820();
-        M_42F8E0();
-        field_1e38 = 1;
+        CloseSession_42F820();
+        ReleaseComm_42F8E0();
+        programState_1e38 = 1;
         return 0;
     }
     ((Log3Fn_42EB70)sub_4378C0)(g_669558, "Rcvd DPID of %d", g_665348);
-    M_42EFD0();
+    GetPlayerCaps_42EFD0();
     return 1;
 }
 #pragma function(memset)
@@ -4020,23 +4020,23 @@ int C_global_66451C::M_42EB70()
 MATCH_FUNC(0x42EC50)
 void C_global_66451C::M_42EC50(int host, int a2)
 {
-    field_18->M_422D00();
-    field_10e4 = 1;
+    chatLog_18->ClearLines_422D00();
+    multiplayer_10e4 = 1;
     *(int*)((char*)this + 0x20) = 0;
-    field_1c = 0;
+    isHost_1c = 0;
     *(int*)((char*)this + 0x14ac) = 0;
     *(int*)((char*)this + 0x1d9c) = 0;
     if (a2)
     {
-        M_42E3E0(a2);
+        LobbyConnect_42E3E0(a2);
         return;
     }
     if (host)
     {
-        M_42E3E0(0);
+        LobbyConnect_42E3E0(0);
         return;
     }
-    M_42E650();
+    CreateDirectPlay_42E650();
 }
 #endif
 
@@ -4049,7 +4049,7 @@ typedef void (__cdecl *Log3Fn_42ECB0)(int h, const char* s, int v);
 // 0 ok; 1 no DirectPlay; 2 not available / bad params; 3 / 4 other Open
 // errors (4 sets state 1); 5 player creation failed.
 MATCH_FUNC(0x42ECB0)
-int C_global_66451C::M_42ECB0(TCommGuid* inst)
+int C_global_66451C::JoinSession_42ECB0(TCommGuid* inst)
 {
     if (!g_665340) {
         ((Log2Fn_42ECB0)sub_4378C0)(g_669558, "JMPG: Create w/no valid glpIDC");
@@ -4064,7 +4064,7 @@ int C_global_66451C::M_42ECB0(TCommGuid* inst)
         time_34fc[i] = timeGetTime();
     desc.size = 0x50;
     *(TCommGuid*)guid_12fc = *inst;
-    field_1c = 0;
+    isHost_1c = 0;
     *(int*)((char*)this + 0x14ac) = 0;
     desc.inst = *inst;
     desc.app = *(TCommGuid*)((char*)this + 0x12ec);
@@ -4076,17 +4076,17 @@ int C_global_66451C::M_42ECB0(TCommGuid* inst)
     if (hr == 0x88770005)
         return 2;
     if (hr == 0x8877014a) {
-        field_1604->M_424C20(hr, "Join MP Game");
+        errors_1604->ReportError_424C20(hr, "Join MP Game");
         return 3;
     }
     if (hr) {
-        field_1604->M_424C20(hr, "Join MP Game");
-        field_1e38 = 1;
+        errors_1604->ReportError_424C20(hr, "Join MP Game");
+        programState_1e38 = 1;
         return 4;
     }
-    if (!M_42EB70())
+    if (!AddSelfPlayer_42EB70())
         return 5;
-    field_1e38 = 3;
+    programState_1e38 = 3;
     return 0;
 }
 #endif
@@ -4100,34 +4100,34 @@ typedef void (__cdecl *Log2Fn_42EE70)(int h, const char* fmt);
 // serials (player i starts at i * 2000) and own serial, clear the other
 // players' acknowledgements, then the 0x17AE notification.
 MATCH_FUNC(0x42EE70)
-void C_global_66451C::M_42EE70()
+void C_global_66451C::StartGameSession_42EE70()
 {
     M_42FBD0(g_665340, 0);
-    field_1e38 = 5;
-    M_4256C0();
+    programState_1e38 = 5;
+    UpdatePlayerRange_4256C0();
     field_200c = 1;
     M_42AE50();
     if (!Get1E31_432100())
         M_42E920();
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        if (array_1e44[i]) {
-            a_1de0[i] = i * 2000;
+        if (dpId_1e44[i]) {
+            expectedSerial_1de0[i] = i * 2000;
             ((Log4Fn_42EE70)sub_4378C0)(g_669558, "Set expected ser# for player %d to %d", i, i * 2000 + 1);
         }
     }
-    *(int*)((char*)this + 0x1d9c) = field_10e0 * 2000 + 1;
-    ((Log3Fn_42EE70)sub_4378C0)(g_669558, "HOST Set own serial to =%d", field_10e0 * 2000 + 1);
-    M_428C20(1, 1);
+    *(int*)((char*)this + 0x1d9c) = me_10e0 * 2000 + 1;
+    ((Log3Fn_42EE70)sub_4378C0)(g_669558, "HOST Set own serial to =%d", me_10e0 * 2000 + 1);
+    SendSharedData_428C20(1, 1);
     M_4254D0();
-    field_10c8 = field_1e70 + 1;
-    if (field_10e4) {
+    turn_10c8 = cmdTurnOffset_1e70 + 1;
+    if (multiplayer_10e4) {
         ((Log2Fn_42EE70)sub_4378C0)(g_669558, "Clear player acknowledgements");
         for (unsigned int j = word_2006; j <= word_2004; j++)
-            if (j != (unsigned int)field_10e0)
-                array_203c[j] = 0;
+            if (j != (unsigned int)me_10e0)
+                playerTurn_203c[j] = 0;
     }
-    M_42D1D0();
-    M_428460(0x17ae);
+    ResetPingTimes_42D1D0();
+    PostNotify_428460(0x17ae);
 }
 
 // 0x42EFD0 — read our player's DirectPlay caps into +0x15D0..+0x15E4 and
@@ -4148,7 +4148,7 @@ struct Caps6_42EFD0 { unsigned long a[6]; };
 #define DP42EFD0 (*(IDP42EFD0**)&g_665340)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42EFD0)
-long C_global_66451C::M_42EFD0()
+long C_global_66451C::GetPlayerCaps_42EFD0()
 {
 #ifndef MATCHED_NATIVE
     if (!g_665340)
@@ -4159,14 +4159,14 @@ long C_global_66451C::M_42EFD0()
     if (!g_665348)
         return 0x80004005;
     long hr = DP42EFD0->GetPlayerCaps(g_665348, &caps, 1);
-    field_1604->M_424C20(hr, "Get Player Caps");
+    errors_1604->ReportError_424C20(hr, "Get Player Caps");
     if (hr)
         return hr;
     caps_15d0[0] = caps.a[0];
     if (caps.a[0] & 0x40)
-        field_1dcc = 1;
+        gtdEnabled_1dcc = 1;
     else
-        field_1dcc = 1;
+        gtdEnabled_1dcc = 1;
     caps_15d0[1] = caps.a[1];
     caps_15d0[2] = caps.a[2];
     caps_15d0[3] = caps.a[3];
@@ -4195,11 +4195,11 @@ void C_global_66451C::SetGuid_42F0B0(TCommGuid r)
 // 0x42F0E0 — refresh every player slot (first..last, 0x42F130(i, 0)) and post
 // 0x17AC.
 MATCH_FUNC(0x42F0E0)
-void C_global_66451C::M_42F0E0()
+void C_global_66451C::UpdateAllPlayers_42F0E0()
 {
     for (int i = word_2006; i <= word_2004; i++)
-        M_42F130(i, 0);
-    M_428460(0x17ac);
+        UpdatePlayer_42F130(i, 0);
+    PostNotify_428460(0x17ac);
 }
 
 // 0x42F130 — refresh player slot a1 from its DirectPlay id (+0x1E44) by the
@@ -4240,26 +4240,26 @@ struct Msg42F130 {
 };
 #endif
 MATCH_FUNC(0x42F130)
-void C_global_66451C::M_42F130(int a1, int a2)
+void C_global_66451C::UpdatePlayer_42F130(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
-    int state = array_1fb4[a1];
-    int id = array_1e44[a1];
+    int state = playerState_1fb4[a1];
+    int id = dpId_1e44[a1];
     switch (state) {
     case 0:
     case 3:
-        array_1e44[a1] = 0;
-        array_1e74[a1] = 0;
+        dpId_1e44[a1] = 0;
+        ready_1e74[a1] = 0;
         if (a2)
-            M_428460(0x17ac);
+            PostNotify_428460(0x17ac);
         return;
     case 1:
     case 4:
-        array_1e44[a1] = 0;
-        array_1e74[a1] = 1;
+        dpId_1e44[a1] = 0;
+        ready_1e74[a1] = 1;
         break;
     case 6:
-        array_1e74[a1] = 1;
+        ready_1e74[a1] = 1;
     case 2:
     case 5:
     {
@@ -4273,29 +4273,29 @@ void C_global_66451C::M_42F130(int a1, int a2)
         case (long)0x88770082:
         case (long)0x80070057:
         case (long)0x8877001e:
-            strcpy(field_12c8 + a1 * 0x80, "Error!");
-            array_1fb4[a1] = 0;
+            strcpy(names_12c8 + a1 * 0x80, "Error!");
+            playerState_1fb4[a1] = 0;
             break;
         default:
-            array_1fb4[a1] = 0;
-            array_1e44[a1] = 0;
+            playerState_1fb4[a1] = 0;
+            dpId_1e44[a1] = 0;
             break;
         case 0:
-            strcpy(field_12c8 + a1 * 0x80, name->shortName);
+            strcpy(names_12c8 + a1 * 0x80, name->shortName);
             strcpy(field_12cc + a1 * 0x80, name->longName);
-            ((Log4Fn_42F130)sub_4378C0)(field_160c, 8, "UpdatePlayer: player name %s", name->longName);
-            array_1fb4[a1] = 2;
+            ((Log4Fn_42F130)sub_4378C0)(log_160c, 8, "UpdatePlayer: player name %s", name->longName);
+            playerState_1fb4[a1] = 2;
             break;
         case (long)0x88770096:
-            if (field_1e38 == 3) {
-                array_1fb4[a1] = 2;
-                if (M_42D610(a1)) {
+            if (programState_1e38 == 3) {
+                playerState_1fb4[a1] = 2;
+                if (IsHumanPlayer_42D610(a1)) {
                     Msg42F130 msg;
                     ((Log2Fn_42F130)sub_4378C0)(g_669558, "INVALID PLAYER");
                     msg.player = id;
                     ((Log3Fn_42F130)sub_4378C0)(g_669558, "TX Missing Player report for player %d", id);
                     msg.type = '?';
-                    M_427550(0, (char*)&msg, 8, 0, 0, 1);
+                    FastSend_427550(0, (char*)&msg, 8, 0, 0, 1);
                 }
             }
             break;
@@ -4304,11 +4304,11 @@ void C_global_66451C::M_42F130(int a1, int a2)
         break;
     }
     default:
-        strcpy(field_12c8 + a1 * 0x80, "Error");
+        strcpy(names_12c8 + a1 * 0x80, "Error");
         return;
     }
     if (a2)
-        M_428460(0x17ac);
+        PostNotify_428460(0x17ac);
 #endif
 }
 
@@ -4327,18 +4327,18 @@ typedef void (__cdecl *Log12Fn_42F3E0)(int h, int lvl, const char* fmt, int p, i
 // 0x42F3E0 — store our eight readiness settings, log them and (as a client,
 // +0x1C clear) send them as message 0x52; a9/a10 are unused.
 MATCH_FUNC(0x42F3E0)
-int C_global_66451C::M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int C_global_66451C::SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                               int a9, int a10)
 {
     Msg42F3E0 m;
-    array_1e74[field_10e0] = a1;
-    civ_1e9c[field_10e0] = a2;
-    slot_1ec4[field_10e0] = a3;
-    ready_1eec[field_10e0] = a4;
-    color_1f14[field_10e0] = a5;
-    team_1f3c[field_10e0] = a6;
-    array_1f64[field_10e0] = a7;
-    array_1f8c[field_10e0] = a8;
+    ready_1e74[me_10e0] = a1;
+    civ_1e9c[me_10e0] = a2;
+    slot_1ec4[me_10e0] = a3;
+    opt3_1eec[me_10e0] = a4;
+    color_1f14[me_10e0] = a5;
+    team_1f3c[me_10e0] = a6;
+    array_1f64[me_10e0] = a7;
+    array_1f8c[me_10e0] = a8;
     m.a1 = (char)a1;
     m.a2 = (char)a2;
     m.a3 = (char)a3;
@@ -4348,21 +4348,21 @@ int C_global_66451C::M_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, in
     m.a7 = a7;
     m.a8 = (char)a8;
     m.id = 0x52;
-    ((Log12Fn_42F3E0)sub_4378C0)(field_160c, 6,
+    ((Log12Fn_42F3E0)sub_4378C0)(log_160c, 6,
         "SET-MY-READINESS: P#%d RDY=%d O1=%d O2=%d O3=%d O4=%d O5=%d O6=%d O7=%d ",
-        field_10e0, array_1e74[field_10e0], civ_1e9c[field_10e0], slot_1ec4[field_10e0],
-        ready_1eec[field_10e0], color_1f14[field_10e0], team_1f3c[field_10e0],
-        array_1f64[field_10e0], array_1f8c[field_10e0]);
-    if (!field_1c)
-        M_427550(0, (char*)&m, 0x10, 0, 0, 1);
-    M_428460(0x17ae);
+        me_10e0, ready_1e74[me_10e0], civ_1e9c[me_10e0], slot_1ec4[me_10e0],
+        opt3_1eec[me_10e0], color_1f14[me_10e0], team_1f3c[me_10e0],
+        array_1f64[me_10e0], array_1f8c[me_10e0]);
+    if (!isHost_1c)
+        FastSend_427550(0, (char*)&m, 0x10, 0, 0, 1);
+    PostNotify_428460(0x17ae);
     return 1;
 }
 
 // 0x42F540 — read player p's eight settings (+0x1E74.. parallel arrays).
 #define A42F540(o) (*(int*)((char*)this + (o) + player * 4))
 MATCH_FUNC(0x42F540)
-void C_global_66451C::M_42F540(int player, int* a2, int* civ, unsigned int* slot,
+void C_global_66451C::GetPlayerOptions_42F540(int player, int* a2, int* civ, unsigned int* slot,
                                int* ready, int* color, int* team, int* a8, int* a9)
 {
     *a2 = A42F540(0x1e74);
@@ -4378,10 +4378,10 @@ void C_global_66451C::M_42F540(int player, int* a2, int* civ, unsigned int* slot
 
 // 0x42F5C0 — player p's +0x1E74 value (0 outside 1..+0x12D8).
 MATCH_FUNC(0x42F5C0)
-int C_global_66451C::M_42F5C0(int player)
+int C_global_66451C::IsReady_42F5C0(int player)
 {
     if ((unsigned)player >= 1 && (unsigned)player <= count_12d8)
-        return array_1e74[player];
+        return ready_1e74[player];
     return 0;
 }
 
@@ -4389,16 +4389,16 @@ int C_global_66451C::M_42F5C0(int player)
 MATCH_FUNC(0x42F5F0)
 int C_global_66451C::M_42F5F0()
 {
-    if (field_10e4 == 0)
+    if (multiplayer_10e4 == 0)
         return 1;
-    return field_10c8 > 6;
+    return turn_10c8 > 6;
 }
 
 // 0x42F620 — past turn 6 (+0x10C8 > 6).
 MATCH_FUNC(0x42F620)
 int C_global_66451C::Cmp_42F620()
 {
-    return field_10c8 > 6;
+    return turn_10c8 > 6;
 }
 
 // 0x42F640 — like 0x42F5F0, but before turn 7 run 0x428C20(0, 1) and poll
@@ -4406,23 +4406,23 @@ int C_global_66451C::Cmp_42F620()
 MATCH_FUNC(0x42F640)
 int C_global_66451C::M_42F640()
 {
-    if (field_10e4 == 0)
+    if (multiplayer_10e4 == 0)
         return 1;
-    if (field_10c8 > 6)
+    if (turn_10c8 > 6)
         return 1;
-    this->M_428C20(0, 1);
-    this->M_426740(0);
+    this->SendSharedData_428C20(0, 1);
+    this->StartTurn_426740(0);
     return 0;
 }
 
 // 0x42F680 — 0 when an active player slot (0x42D610) still has a zero +0x1E74
 // value, else 1.
 MATCH_FUNC(0x42F680)
-int C_global_66451C::M_42F680()
+int C_global_66451C::AllReady_42F680()
 {
     for (int i = word_2006; i <= word_2004; i++)
     {
-        if (M_42D610(i) && array_1e74[i] == 0)
+        if (IsHumanPlayer_42D610(i) && ready_1e74[i] == 0)
             return 0;
     }
     return 1;
@@ -4464,7 +4464,7 @@ struct Caps42F7A0 { unsigned long size; unsigned long flags; char rest[0x28 - 8]
 struct Desc42F6E0 { unsigned long size; unsigned long flags; TCommGuid inst; char pad_18[0x2c - 0x18]; int players_2c; };
 typedef void (__cdecl *Log3Fn_42F6E0)(int h, const char* s, int v);
 MATCH_FUNC(0x42F6E0)
-long C_global_66451C::M_42F6E0()
+long C_global_66451C::GetSessionDesc_42F6E0()
 {
     unsigned long size;
     if (!g_665340)
@@ -4474,11 +4474,11 @@ long C_global_66451C::M_42F6E0()
     if (!d)
         return 0x8007000e;
     long hr = DP42F7A0->GetSessionDesc(d, &size);
-    field_1604->M_424C20(hr, "Get Session Desc");
+    errors_1604->ReportError_424C20(hr, "Get Session Desc");
     if (!hr) {
         *(TCommGuid*)guid_12fc = d->inst;
-        field_127c = d->players_2c;
-        ((Log3Fn_42F6E0)sub_4378C0)(g_669558, "RX Current Players=%d", field_127c);
+        curPlayers_127c = d->players_2c;
+        ((Log3Fn_42F6E0)sub_4378C0)(g_669558, "RX Current Players=%d", curPlayers_127c);
     }
     sub_5F90B0(d);
     return hr;
@@ -4487,20 +4487,20 @@ long C_global_66451C::M_42F6E0()
 // 0x42F7A0 — read the DirectPlay caps (plain, then guaranteed), report both
 // results and enable GTD (+0x1DCC); E_FAIL without DirectPlay.
 MATCH_FUNC(0x42F7A0)
-long C_global_66451C::M_42F7A0()
+long C_global_66451C::GetCaps_42F7A0()
 {
     if (!g_665340)
         return 0x80004005;
     Caps42F7A0 caps;
     caps.size = 0x28;
     long hr = DP42F7A0->GetCaps(&caps, 0);
-    field_1604->M_424C20(hr, "Get Caps");
+    errors_1604->ReportError_424C20(hr, "Get Caps");
     hr = DP42F7A0->GetCaps(&caps, 1);
-    field_1604->M_424C20(hr, "Get guaranteed Caps");
+    errors_1604->ReportError_424C20(hr, "Get guaranteed Caps");
     if (caps.flags & 0x40)
-        field_1dcc = 1;
+        gtdEnabled_1dcc = 1;
     else
-        field_1dcc = 1;
+        gtdEnabled_1dcc = 1;
     return hr;
 }
 
@@ -4508,19 +4508,19 @@ long C_global_66451C::M_42F7A0()
 // +0x1318, report it and clear every player's +0x203C state.
 typedef void (__cdecl *Log4Fn_42F820)(int h, int lvl, const char* s, unsigned long v);
 MATCH_FUNC(0x42F820)
-long C_global_66451C::M_42F820()
+long C_global_66451C::CloseSession_42F820()
 {
     long hr = 0;
     if (g_665340) {
         unsigned long t = timeGetTime();
         DP42F7A0->scc(0, 0);
         hr = DP42F7A0->Close();
-        ((Log4Fn_42F820)sub_4378C0)(field_160c, 7, "glpIDC->Close() time %ld", timeGetTime() - t);
+        ((Log4Fn_42F820)sub_4378C0)(log_160c, 7, "glpIDC->Close() time %ld", timeGetTime() - t);
     }
     *(TCommGuid*)guid_12fc = *(TCommGuid*)guid_1318;
-    field_1604->M_424C20(hr, "Close Session");
+    errors_1604->ReportError_424C20(hr, "Close Session");
     for (int i = 1; i <= count_12d8; i++)
-        array_203c[i] = 0;
+        playerTurn_203c[i] = 0;
     return hr;
 }
 
@@ -4528,7 +4528,7 @@ long C_global_66451C::M_42F820()
 // GUID from +0x1318 and clear the interface.
 typedef void (__cdecl *Log3Fn_42F8E0)(int h, const char* s, long v);
 MATCH_FUNC(0x42F8E0)
-int C_global_66451C::M_42F8E0()
+int C_global_66451C::ReleaseComm_42F8E0()
 {
     if (g_665340)
     {
@@ -4545,27 +4545,27 @@ int C_global_66451C::M_42F8E0()
 // the host's settings early in the game.
 typedef void (__cdecl *Log4Fn_42F940)(int h, const char* s, unsigned int a, int b);
 MATCH_FUNC(0x42F940)
-int C_global_66451C::M_42F940(unsigned int p)
+int C_global_66451C::Kick_42F940(unsigned int p)
 {
 #ifndef MATCHED_NATIVE
-    if (p < 1 || p > count_12d8 || !g_665340 || !M_42D610(p))
+    if (p < 1 || p > count_12d8 || !g_665340 || !IsHumanPlayer_42D610(p))
         return 0;
-    int id = array_1e44[p];
+    int id = dpId_1e44[p];
     if (id) {
         Msg4262E0 msg;
         msg.slot = p;
         msg.id = id;
-        msg.turn = field_10c8;
+        msg.turn = turn_10c8;
         ((Log4Fn_42F940)sub_4378C0)(g_669558, "Sent to all - drop player %d ID=%d ", p, id);
-        M_42BAF0(0, 0x4b, (int)&msg, 0x10, 0);
-        if (!arr_13bc[p]) {
-            M_429770(p, array_1e44[p]);
-            ((Log3Fn_4262E0)sub_4378C0)(field_160c, 1, "DropDeadPlayer() called from Kick()");
+        TxMessage_42BAF0(0, 0x4b, (int)&msg, 0x10, 0);
+        if (!stopTurn_13bc[p]) {
+            DropPlayer_429770(p, dpId_1e44[p]);
+            ((Log3Fn_4262E0)sub_4378C0)(log_160c, 1, "DropDeadPlayer() called from Kick()");
         }
     }
-    M_428460(0x17ac);
-    if (field_1c && field_10c8 <= 6)
-        M_428C20(1, 1);
+    PostNotify_428460(0x17ac);
+    if (isHost_1c && turn_10c8 <= 6)
+        SendSharedData_428C20(1, 1);
     return 1;
 #else
     return 0;
@@ -4576,7 +4576,7 @@ int C_global_66451C::M_42F940(unsigned int p)
 // player id on success.
 typedef void (__cdecl *Log4Fn_42FA40)(int h, int lvl, const char* s, unsigned long v);
 MATCH_FUNC(0x42FA40)
-long C_global_66451C::M_42FA40()
+long C_global_66451C::ReleasePlayer_42FA40()
 {
     if (!g_665340)
         return 0;
@@ -4585,13 +4585,13 @@ long C_global_66451C::M_42FA40()
     unsigned long t = timeGetTime();
     DP42F7A0->scc(0, 0);
     long hr = DP42F7A0->DestroyPlayer(g_665348);
-    ((Log4Fn_42FA40)sub_4378C0)(field_160c, 7, "glpIDC->DestroyPlayer() time %ld",
+    ((Log4Fn_42FA40)sub_4378C0)(log_160c, 7, "glpIDC->DestroyPlayer() time %ld",
         timeGetTime() - t);
-    field_1604->M_424C20(hr, "Release Player");
+    errors_1604->ReportError_424C20(hr, "Release Player");
     if (hr == 0)
     {
         g_665348 = 0;
-        field_10e0 = 0;
+        me_10e0 = 0;
     }
     return hr;
 }
@@ -4604,21 +4604,21 @@ long C_global_66451C::M_42FA40()
 typedef void (__cdecl *Log3Fn_42FAE0)(int h, const char* fmt, unsigned int v);
 #endif
 MATCH_FUNC(0x42FAE0)
-int C_global_66451C::M_42FAE0(char* buf, unsigned int len)
+int C_global_66451C::SetHostOptions_42FAE0(char* buf, unsigned int len)
 {
 #ifndef MATCHED_NATIVE
     if (len > 2000)
         return 0;
-    this->M_42FB90();
+    this->FreeHostOptions_42FB90();
     if (buf != 0 && len != 0) {
-        field_4 = (char*)operator new(len + 1);
-        if (field_4 == 0)
+        hostOptions_4 = (char*)operator new(len + 1);
+        if (hostOptions_4 == 0)
             return 0;
-        memcpy(field_4, buf, len);
-        field_2010 = len;
+        memcpy(hostOptions_4, buf, len);
+        hostOptionsSize_2010 = len;
     }
-    if (field_1c != 0)
-        field_1e30 = 1;
+    if (isHost_1c != 0)
+        sharedDirty_1e30 = 1;
     ((Log3Fn_42FAE0)sub_4378C0)(g_669558, "Host Set Options to size %d", len);
 #endif
     return 1;
@@ -4626,26 +4626,26 @@ int C_global_66451C::M_42FAE0(char* buf, unsigned int len)
 
 // 0x42FB70 — host options block (+0x04) and its size (+0x2010 to *out).
 MATCH_FUNC(0x42FB70)
-int C_global_66451C::Get_42FB70(int* out)
+int C_global_66451C::GetHostOptions_42FB70(int* out)
 {
-    *out = field_2010;
+    *out = hostOptionsSize_2010;
     return *(int*)((char*)this + 4);
 }
 
 MATCH_FUNC(0x42FD20)
-void C_global_66451C::Init_42FD20()
+void C_global_66451C::ResetRecv_42FD20()
 {
-    field_17e4 = -1;
+    recvFile_17e4 = -1;
     field_1b7c = 0;
-    this->Hook_4308C0();
-    field_17f8 = 0;
+    this->ClearRecvWindow_4308C0();
+    recvPos_17f8 = 0;
     field_1bb4 = 1;
 }
 
 MATCH_FUNC(0x42FD60)
-void C_global_66451C::Init_42FD60()
+void C_global_66451C::ResetSend_42FD60()
 {
-    field_1a50 = -1;
+    sendFile_1a50 = -1;
     for (int i = 0; i < 10; ++i) {
         array_1a64[i] = 0;
         array_1adc[i] = 0xc800;
@@ -4662,14 +4662,14 @@ void C_global_66451C::Init_42FD60()
 // sender is a known player, whose receive time is refreshed. 0 for any other
 // message, else 1.
 MATCH_FUNC(0x42FDB0)
-int C_global_66451C::M_42FDB0(int a1, char* msg, int from, int a4)
+int C_global_66451C::FileXferMessage_42FDB0(int a1, char* msg, int from, int a4)
 {
     int r = 0;
     switch (msg[0]) {
     case '#':
         if (FindPlayer_430F40(from)) {
             time_1344[FindPlayer_430F40(from)] = timeGetTime();
-            M_430B20(msg, from);
+            RecvFileAnnounce_430B20(msg, from);
             return 1;
         }
         r = 1;
@@ -4677,7 +4677,7 @@ int C_global_66451C::M_42FDB0(int a1, char* msg, int from, int a4)
     case '$':
         if (FindPlayer_430F40(from)) {
             time_1344[FindPlayer_430F40(from)] = timeGetTime();
-            M_430060(msg, from);
+            RecvFilePacket_430060(msg, from);
             return 1;
         }
         r = 1;
@@ -4692,7 +4692,7 @@ int C_global_66451C::M_42FDB0(int a1, char* msg, int from, int a4)
     case '^':
         if (FindPlayer_430F40(from)) {
             time_1344[FindPlayer_430F40(from)] = timeGetTime();
-            M_430F40(msg, from, a4);
+            HandleFileAck_430F40(msg, from, a4);
         }
         r = 1;
         break;
@@ -4704,21 +4704,21 @@ int C_global_66451C::M_42FDB0(int a1, char* msg, int from, int a4)
 // 0x42FB90 — free the host options block (+0x04) and clear its size.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FB90)
-void C_global_66451C::M_42FB90()
+void C_global_66451C::FreeHostOptions_42FB90()
 {
-    if (field_4 != 0)
+    if (hostOptions_4 != 0)
     {
-        field_2010 = 0;
-        sub_5F90B0(field_4);
-        field_4 = 0;
+        hostOptionsSize_2010 = 0;
+        sub_5F90B0(hostOptions_4);
+        hostOptions_4 = 0;
     }
 }
 #endif
 
 MATCH_FUNC(0x42FBC0)
-int C_global_66451C::Get_42FBC0()
+int C_global_66451C::GetHostPlayer_42FBC0()
 {
-    return field_2008;
+    return hostPlayer_2008;
 }
 
 #ifndef MATCHED_NATIVE
@@ -4747,21 +4747,21 @@ class T42FC30Lobby { public: long Send_434640(void* data, unsigned int len, TCom
 typedef void (__cdecl *Log2Fn_42FC30)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42FC30)(int h, int lvl, const char* s);
 MATCH_FUNC(0x42FC30)
-int C_global_66451C::M_42FC30(void* data, unsigned int len)
+int C_global_66451C::SendZoneMessage_42FC30(void* data, unsigned int len)
 {
 #ifndef MATCHED_NATIVE
-    if (!M_42DBB0()) {
+    if (!IsLobbyLaunched_42DBB0()) {
         ((Log2Fn_42FC30)sub_4378C0)(g_669558, "NOT LOBBY LAUNCHED.  EXITING");
         return 0;
     }
     ((Log2Fn_42FC30)sub_4378C0)(g_669558, "Sending zone message.");
-    ((Log3Fn_42FC30)sub_4378C0)(field_160c, 8, "Sending zone message.");
-    long hr = ((T42FC30Lobby*)(S434530*)field_15f0)->Send_434640(data, len,
+    ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Sending zone message.");
+    long hr = ((T42FC30Lobby*)(S434530*)lobby_15f0)->Send_434640(data, len,
         *(TCommGuid*)(g_6645c4->field_24 + 0x910));
     if (!hr)
         return 1;
-    ((Log3Fn_42FC30)sub_4378C0)(field_160c, 8, "Error sending zone message!!");
-    field_1604->M_424C20(hr, "SendGameOptions");
+    ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Error sending zone message!!");
+    errors_1604->ReportError_424C20(hr, "SendGameOptions");
     return 0;
 #else
     return 0;
@@ -4792,39 +4792,39 @@ typedef void (__cdecl *Log4Fn_430060)(int h, int lvl, const char* fmt, unsigned 
 // -1) resend the "^3" done-ack; an in-order packet is written (0x4302F0), the
 // window flushed and acked; an old one re-acks; a future one is queued.
 MATCH_FUNC(0x430060)
-void C_global_66451C::M_430060(void* msg, int from)
+void C_global_66451C::RecvFilePacket_430060(void* msg, int from)
 {
-    if (field_17e4 != -1)
+    if (recvFile_17e4 != -1)
     {
         time_17ec = timeGetTime();
         unsigned int pos = ((unsigned int*)msg)[2];
-        if (pos == (unsigned int)field_17f8)
+        if (pos == (unsigned int)recvPos_17f8)
         {
-            M_4302F0(msg);
-            M_4309C0();
-            M_430170(0);
+            WriteRecvBlock_4302F0(msg);
+            FlushRecvWindow_4309C0();
+            SendRecvAck_430170(0);
             return;
         }
-        if (pos < (unsigned int)field_17f8)
+        if (pos < (unsigned int)recvPos_17f8)
         {
-            M_430170(1);
-            ((Log3Fn_430060)sub_4378C0)(field_160c, 3, "Dupe packet received.");
+            SendRecvAck_430170(1);
+            ((Log3Fn_430060)sub_4378C0)(log_160c, 3, "Dupe packet received.");
             return;
         }
-        ((Log4Fn_430060)sub_4378C0)(field_160c, 3, "Adding packet to recv window with pos %ld.", pos);
-        if (!M_4308E0(msg))
+        ((Log4Fn_430060)sub_4378C0)(log_160c, 3, "Adding packet to recv window with pos %ld.", pos);
+        if (!QueueRecvBlock_4308E0(msg))
         {
             field_1bbc++;
-            ((Log3Fn_430060)sub_4378C0)(field_160c, 3, "Failed to add packet to recv window.");
+            ((Log3Fn_430060)sub_4378C0)(log_160c, 3, "Failed to add packet to recv window.");
         }
-        M_4309C0();
+        FlushRecvWindow_4309C0();
         return;
     }
     char buf[0xc];
     buf[0] = 0x5e;
     buf[1] = 0x33;
-    M_427550(from, buf, 0xc, 0, 0, 1);
-    ((Log3Fn_430060)sub_4378C0)(field_160c, 3, "ERROR: Finished file, server still sending. Resending Done Ack.");
+    FastSend_427550(from, buf, 0xc, 0, 0, 1);
+    ((Log3Fn_430060)sub_4378C0)(log_160c, 3, "ERROR: Finished file, server still sending. Resending Done Ack.");
 }
 
 typedef void (__cdecl *Log6Fn_430170)(int h, int lvl, const char* fmt, int a, int b, int c);
@@ -4836,7 +4836,7 @@ typedef void (__cdecl *Log6Fn_430170)(int h, int lvl, const char* fmt, int a, in
 // caches 0 in edi (original pushes immediates). Tried shared/separate row
 // pointers, indexed loops, a base local, compare forms; permuter plateau 27.
 WIP_FUNC(0x430170)
-void C_global_66451C::M_430170(int force)
+void C_global_66451C::SendRecvAck_430170(int force)
 {
     char buf[0xc];
     unsigned long t = timeGetTime();
@@ -4868,24 +4868,24 @@ void C_global_66451C::M_430170(int force)
                 return;
             buf[0] = 0x5e;
             buf[1] = 0x35;
-            *(int*)(buf + 4) = field_17f8;
+            *(int*)(buf + 4) = recvPos_17f8;
             field_1bb4 = 1;
-            M_427550(array_1e44[1], buf, 0xc, 0, 0, 1);
+            FastSend_427550(dpId_1e44[1], buf, 0xc, 0, 0, 1);
             time_17ec = timeGetTime();
             return;
         }
     }
-    if (field_17f8 - field_1820 <= 0x800 && !force)
+    if (recvPos_17f8 - field_1820 <= 0x800 && !force)
         return;
     buf[0] = 0x5e;
     buf[1] = 0x30;
-    *(int*)(buf + 4) = field_17f8;
+    *(int*)(buf + 4) = recvPos_17f8;
     field_1bb4 = 0;
-    M_427550(array_1e44[1], buf, 0xc, 0, 0, 1);
+    FastSend_427550(dpId_1e44[1], buf, 0xc, 0, 0, 1);
     field_1bbc = 0;
-    ((Log6Fn_430170)sub_4378C0)(field_160c, 3, "Sending ACK at Pos %ld - Recv Rate %ld - mAnyRecvFileErrors %d",
+    ((Log6Fn_430170)sub_4378C0)(log_160c, 3, "Sending ACK at Pos %ld - Recv Rate %ld - mAnyRecvFileErrors %d",
                                 *(int*)(buf + 4), *(int*)(buf + 8), field_1bb4);
-    field_1820 = field_17f8;
+    field_1820 = recvPos_17f8;
     time_17ec = timeGetTime();
 }
 #endif
@@ -4893,7 +4893,7 @@ void C_global_66451C::M_430170(int force)
 // 0x430890 — index of the first free 0x20C-byte record (empty name) at
 // +0x3860 (8 of them) into *out; 0 when all are used.
 MATCH_FUNC(0x430890)
-int C_global_66451C::M_430890(int* out)
+int C_global_66451C::FindFreeRecvSlot_430890(int* out)
 {
     int i = 0;
     char* p = (char*)this + 0x3860;
@@ -4909,7 +4909,7 @@ int C_global_66451C::M_430890(int* out)
 }
 
 MATCH_FUNC(0x4308C0)
-void C_global_66451C::Hook_4308C0()
+void C_global_66451C::ClearRecvWindow_4308C0()
 {
     for (int i = 0; i < 8; ++i)
         ((unsigned char*)this)[0x3860 + i * 0x20c] = 0;
@@ -4927,11 +4927,11 @@ struct Msg4309C0 {
 // 0x4308E0 — queue a received block into the first free window row; when the
 // window was empty, raise +0x1BB4 and send the ACK (0x430170) at once.
 MATCH_FUNC(0x4308E0)
-int C_global_66451C::M_4308E0(Msg4309C0* m)
+int C_global_66451C::QueueRecvBlock_4308E0(Msg4309C0* m)
 {
     int any = 0;
     int idx;
-    if (!M_430890(&idx))
+    if (!FindFreeRecvSlot_430890(&idx))
         return 0;
     for (int i = 0; i < 8; i++)
         if (rows_3658[i].used_208)
@@ -4942,7 +4942,7 @@ int C_global_66451C::M_4308E0(Msg4309C0* m)
     rows_3658[idx].size_204 = m->size_4;
     if (!any) {
         field_1bb4 = 1;
-        M_430170(1);
+        SendRecvAck_430170(1);
     }
     return 1;
 }
@@ -4950,16 +4950,16 @@ int C_global_66451C::M_4308E0(Msg4309C0* m)
 // 0x4309C0 — drop window rows behind the receive position and write the row
 // at the position (0x4302F0) until none matches.
 MATCH_FUNC(0x4309C0)
-void C_global_66451C::M_4309C0()
+void C_global_66451C::FlushRecvWindow_4309C0()
 {
     for (;;)
     {
         int i = 0;
         do
         {
-            if (rows_3658[i].used_208 && rows_3658[i].key_200 == (unsigned int)field_17f8)
+            if (rows_3658[i].used_208 && rows_3658[i].key_200 == (unsigned int)recvPos_17f8)
                 goto found;
-            if (rows_3658[i].key_200 < (unsigned int)field_17f8)
+            if (rows_3658[i].key_200 < (unsigned int)recvPos_17f8)
                 rows_3658[i].used_208 = 0;
             ++i;
         } while (i < 8);
@@ -4969,7 +4969,7 @@ found:
         memcpy(m.data_c, rows_3658[i].data_0, rows_3658[i].size_204);
         m.key_8 = rows_3658[i].key_200;
         m.size_4 = rows_3658[i].size_204;
-        M_4302F0(&m);
+        WriteRecvBlock_4302F0(&m);
         rows_3658[i].used_208 = 0;
     }
 }
@@ -4988,16 +4988,16 @@ void sub_430A70()
 {
     if (g_66451c != 0)
     {
-        void* p = ((S4BE010*)g_66451c)->M_4BE010(0, 0x64fd8c);
+        void* p = ((S4BE010*)g_66451c)->ReadString_4BE010(0, 0x64fd8c);
         if (p != 0)
         {
-            int rc = sub_5FCC80((char*)((S4BE010*)g_66451c)->M_4BE010(0, 0x64fd8c),
+            int rc = sub_5FCC80((char*)((S4BE010*)g_66451c)->ReadString_4BE010(0, 0x64fd8c),
                                 (int)0x64fd9c);
             if (rc == 0)
             {
-                void* r = ((S4BE010*)g_66451c)->M_4BE010(rc, 0x64fd8c);
+                void* r = ((S4BE010*)g_66451c)->ReadString_4BE010(rc, 0x64fd8c);
                 sub_5FCC68((int)r);
-                ((S4BE010*)g_66451c)->M_4BDFB0(0, 0x64fd8c, 0x64fd9c, 2);
+                ((S4BE010*)g_66451c)->WriteString_4BDFB0(0, 0x64fd8c, 0x64fd9c, 2);
             }
         }
     }
@@ -5007,10 +5007,10 @@ void sub_430A70()
 // 0x430AF0 — after the 0x430A70 setup, store `name` (with its NUL) as the
 // "ReceivingFile" registry value.
 MATCH_FUNC(0x430AF0)
-void C_global_66451C::M_430AF0(char* name)
+void C_global_66451C::SetReceivingFile_430AF0(char* name)
 {
     sub_430A70();
-    ((S4BE010*)g_66451c)->M_4BDFB0(0, (int)"ReceivingFile", (int)name, strlen(name) + 1);
+    ((S4BE010*)g_66451c)->WriteString_4BDFB0(0, (int)"ReceivingFile", (int)name, strlen(name) + 1);
 }
 #endif
 
@@ -5028,7 +5028,7 @@ typedef void (__cdecl *Log5sFn_430F40)(int h, int lvl, const char* fmt, int a, c
 // 0x430F40 — handle a FILEACK_* reply from the player owning DirectPlay id
 // `from` (slot via the inlined +0x1E44 search).
 MATCH_FUNC(0x430F40)
-int C_global_66451C::M_430F40(char* msg, int from, int a3)
+int C_global_66451C::HandleFileAck_430F40(char* msg, int from, int a3)
 {
     int p = FindPlayer_430F40(from);
     Ack430F40* ack = (Ack430F40*)msg;
@@ -5041,33 +5041,33 @@ int C_global_66451C::M_430F40(char* msg, int from, int a3)
             array_1a8c[p] = ack->pos_4;
             array_1ab4[p] = 1;
             array_1c40[p] = 0;
-            ((Log5Fn_430F40)sub_4378C0)(field_160c, 3, "Got FILEACK_POS from Player %d - LastAckPos: %ld", p, ack->pos_4);
+            ((Log5Fn_430F40)sub_4378C0)(log_160c, 3, "Got FILEACK_POS from Player %d - LastAckPos: %ld", p, ack->pos_4);
             return 1;
         }
-        ((Log4Fn_430F40)sub_4378C0)(field_160c, 3, "Position Ack is old from Player %d.", p);
+        ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "Position Ack is old from Player %d.", p);
         return 1;
     case 1:
-        ((Log4Fn_430F40)sub_4378C0)(field_160c, 3, "ERROR: Received FILEACK_ALREADY_RECEIVING from player %i", p);
+        ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_ALREADY_RECEIVING from player %i", p);
         break;
     case 2:
-        field_1be8 += field_1a54 - array_1a8c[p];
+        field_1be8 += sendSize_1a54 - array_1a8c[p];
         array_1ab4[p] = 4;
         if (field_1a60 == 2)
             array_267C[FindPlayer_430F40(from)] = 0;
         else if (field_1a60 == 1)
             array_267C[FindPlayer_430F40(from)] = 0;
-        ((Log5sFn_430F40)sub_4378C0)(field_160c, 3, "ERROR: Received FILEACK_EXISTS from player %i - %s", p, text_18c0);
+        ((Log5sFn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_EXISTS from player %i - %s", p, text_18c0);
         break;
     case 3:
-        field_1be8 += field_1a54 - array_1a8c[p];
+        field_1be8 += sendSize_1a54 - array_1a8c[p];
         if (array_1ab4[p] != 6)
-            ((Log4Fn_430F40)sub_4378C0)(field_160c, 3, "ERROR: Got FILEACK_DONE when not waiting for done from player %i", p);
+            ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Got FILEACK_DONE when not waiting for done from player %i", p);
         array_1ab4[p] = 4;
         if (field_1a60 == 2)
             array_267C[FindPlayer_430F40(from)] = 0;
         else if (field_1a60 == 1)
             array_267C[FindPlayer_430F40(from)] = 0;
-        ((Log4Fn_430F40)sub_4378C0)(field_160c, 3, "Received FILEACK_DONE from player %i", p);
+        ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "Received FILEACK_DONE from player %i", p);
         return 1;
     case 4:
         time_1c18[p] = 0;
@@ -5075,21 +5075,21 @@ int C_global_66451C::M_430F40(char* msg, int from, int a3)
         array_1a64[p] = 0;
         array_1a8c[p] = 0;
         array_1ab4[p] = 1;
-        ((Log4Fn_430F40)sub_4378C0)(field_160c, 3, "Received FILEACK_READY_TO_START from player %i", p);
+        ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "Received FILEACK_READY_TO_START from player %i", p);
         return 1;
     case 5:
     {
         int save = array_1a64[p];
         array_1a64[p] = ack->pos_4;
         array_1ab4[p] = 1;
-        M_4317A0(p, 1);
+        SendNextFilePacket_4317A0(p, 1);
         array_1ab4[p] = 2;
         array_1a64[p] = save;
-        ((Log5Fn_430F40)sub_4378C0)(field_160c, 3, "ERROR: Received FILEACK_RESTART_AT_POS from player %i at pos %i", p, ack->pos_4);
+        ((Log5Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_RESTART_AT_POS from player %i at pos %i", p, ack->pos_4);
         return 1;
     }
     case 6:
-        ((Log4Fn_430F40)sub_4378C0)(field_160c, 3, "ERROR: Received FILEACK_NEVER_STARTED from player %i.", p);
+        ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_NEVER_STARTED from player %i.", p);
         break;
     }
     return 1;
@@ -5124,20 +5124,20 @@ struct Pkt4312B0 {
 // merged with the early-out epilogue (original returns a fresh esi = 0).
 // Tried positive guard, success-first open check, store orders; permuter 36.
 WIP_FUNC(0x4312B0)
-int C_global_66451C::M_4312B0(int player, char* name, int kind)
+int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
     int fh;
     Pkt4312B0 pkt;
     char path[0x104];
     char path2[0x104];
-    if (!M_42D610(player) || player == field_10e0 || field_17e4 != -1 || array_1ab4[player] != 4)
+    if (!IsHumanPlayer_42D610(player) || player == me_10e0 || recvFile_17e4 != -1 || array_1ab4[player] != 4)
         return 0;
-    if (field_1a50 != -1)
+    if (sendFile_1a50 != -1)
     {
         pkt.type_0 = 0x23;
         pkt.sub_1 = 1;
         strcpy(pkt.name_2, text_18c0);
-        pkt.size_19c = field_1a54;
+        pkt.size_19c = sendSize_1a54;
         time_1c18[player] = 0;
         array_1c40[player] = 0;
         array_1ab4[player] = 5;
@@ -5150,10 +5150,10 @@ int C_global_66451C::M_4312B0(int player, char* name, int kind)
             pkt.checksum_198 = g_6645c4->M_4221E0(path);
         }
         if (pkt.kind_194 == 2)
-            pkt.checksum_198 = field_2c3c;
-        M_427550(array_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
+            pkt.checksum_198 = hdrChecksum_2c3c;
+        FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
         time_1a58 = timeGetTime();
-        ((Log5sFn_4312B0)sub_4378C0)(field_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
+        ((Log5sFn_4312B0)sub_4378C0)(log_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
         return 1;
     }
     else
@@ -5180,9 +5180,9 @@ int C_global_66451C::M_4312B0(int player, char* name, int kind)
             sub_5FDFB5(fh, 0, 2);
             pkt.size_19c = sub_5FDFA4(fh);
             sub_5FDFB5(fh, 0, 0);
-            field_1a50 = fh;
+            sendFile_1a50 = fh;
             strcpy(text_18c0, name);
-            field_1a54 = pkt.size_19c;
+            sendSize_1a54 = pkt.size_19c;
             time_1c18[player] = 0;
             array_1c40[player] = 0;
             if (pkt.kind_194 == 1)
@@ -5191,15 +5191,15 @@ int C_global_66451C::M_4312B0(int player, char* name, int kind)
                 pkt.checksum_198 = g_6645c4->M_4221E0(path2);
             }
             if (pkt.kind_194 == 2)
-                pkt.checksum_198 = field_2c3c;
+                pkt.checksum_198 = hdrChecksum_2c3c;
             array_1ab4[player] = 5;
             array_1a8c[player] = 0;
-            M_427550(array_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
+            FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
             time_1a58 = timeGetTime();
-            ((Log5sFn_4312B0)sub_4378C0)(field_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
+            ((Log5sFn_4312B0)sub_4378C0)(log_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
             return 1;
         }
-        ((Log2Fn_4312B0)sub_4378C0)(field_160c, "FILEXFER ERROR: Host tried to send file - Bad Filename or other error opening file");
+        ((Log2Fn_4312B0)sub_4378C0)(log_160c, "FILEXFER ERROR: Host tried to send file - Bad Filename or other error opening file");
         return 0;
     }
 }
@@ -5218,10 +5218,10 @@ extern int __cdecl sub_5FDA2B(int a1);                              // _close
 
 // 0x431680 — two chained helper calls.
 MATCH_FUNC(0x431680)
-void C_global_66451C::M_431680()
+void C_global_66451C::AbortTransfers_431680()
 {
-    this->Hook_4316A0();
-    this->Other_431710();
+    this->AbortReceive_4316A0();
+    this->AbortSend_431710();
 }
 
 // 0x4316A0 — close the +0x17E4 handle (unless -1), reset through 0x42FD20, then
@@ -5230,30 +5230,30 @@ void C_global_66451C::M_431680()
 // buffer, 0, 0, 1). Finally, if +0x10E0 is set, notify through 0x428470 with
 // message 0x17AA.
 MATCH_FUNC(0x4316A0)
-void C_global_66451C::Hook_4316A0()
+void C_global_66451C::AbortReceive_4316A0()
 {
-    if (field_17e4 != -1)
+    if (recvFile_17e4 != -1)
     {
-        sub_5FDA2B(field_17e4);
-        this->Init_42FD20();
+        sub_5FDA2B(recvFile_17e4);
+        this->ResetRecv_42FD20();
         char buf[0xc];
         buf[0] = 0x5e;
         buf[1] = 0x33;
-        this->M_427550(array_1e44[this->Get_42FBC0()], buf, 0xc, 0, 0, 1);
+        this->FastSend_427550(dpId_1e44[this->GetHostPlayer_42FBC0()], buf, 0xc, 0, 0, 1);
     }
-    if (field_10e0 != 0)
-        this->M_428470(0x17aa, field_10e0);
+    if (me_10e0 != 0)
+        this->PostToWindow_428470(0x17aa, me_10e0);
 }
 
 // 0x431710 — close the +0x1A50 handle (unless -1) and reset through 0x42FD60;
 // always clear +0x1BE8/+0x1BEC.
 MATCH_FUNC(0x431710)
-void C_global_66451C::Other_431710()
+void C_global_66451C::AbortSend_431710()
 {
-    if (field_1a50 != -1)
+    if (sendFile_1a50 != -1)
     {
-        sub_5FDA2B(field_1a50);
-        this->Init_42FD60();
+        sub_5FDA2B(sendFile_1a50);
+        this->ResetSend_42FD60();
     }
     field_1bec = 0;
     field_1be8 = 0;
@@ -5261,26 +5261,26 @@ void C_global_66451C::Other_431710()
 
 // 0x431740 / 0x431750 — receive / send file open (+0x17E4 / +0x1A50 != -1).
 MATCH_FUNC(0x431740)
-int C_global_66451C::M_431740()
+int C_global_66451C::IsReceiving_431740()
 {
-    return field_17e4 != -1;
+    return recvFile_17e4 != -1;
 }
 
 MATCH_FUNC(0x431750)
-int C_global_66451C::M_431750()
+int C_global_66451C::IsSending_431750()
 {
-    return field_1a50 != -1;
+    return sendFile_1a50 != -1;
 }
 
 #ifndef MATCHED_NATIVE
 #include "game/Sc439CB0.hpp"
 // 0x431760 — receive progress in percent (-1 when no file is open).
 MATCH_FUNC(0x431760)
-int C_global_66451C::M_431760()
+int C_global_66451C::RecvPercent_431760()
 {
-    if (field_17e4 == -1)
+    if (recvFile_17e4 == -1)
         return -1;
-    return (int)(field_17f8 / (float)field_17e8 * 100.0);
+    return (int)(recvPos_17f8 / (float)recvSize_17e8 * 100.0);
 }
 
 typedef void (__cdecl *Log4Fn_4317A0)(int h, int lvl, const char* fmt, int v);
@@ -5299,39 +5299,39 @@ struct Pkt4317A0 {
 // 0x4317A0 — send `player` the next (at most 0x200-byte) block of the open
 // send file, or mark it done (state 6) at the end.
 MATCH_FUNC(0x4317A0)
-void C_global_66451C::M_4317A0(int player, int a2)
+void C_global_66451C::SendNextFilePacket_4317A0(int player, int a2)
 {
     Pkt4317A0 pkt;
     unsigned int pos = array_1a64[player];
-    if (pos >= field_1a54)
+    if (pos >= sendSize_1a54)
     {
         array_1ab4[player] = 6;
         time_1c18[player] = timeGetTime();
-        ((Log4Fn_4317A0)sub_4378C0)(field_160c, 3, "Done sending to player %i", player);
+        ((Log4Fn_4317A0)sub_4378C0)(log_160c, 3, "Done sending to player %i", player);
         return;
     }
-    unsigned int left = field_1a54 - pos;
+    unsigned int left = sendSize_1a54 - pos;
     if (left <= 0x200)
     {
         pkt.len_4 = left;
         array_1b80[player] += left;
         pkt.type_0 = 0x24;
         pkt.pos_8 = pos;
-        sub_5FDFB5(field_1a50, pos, 0);
-        sub_5FDADE(field_1a50, pkt.data_c, pkt.len_4);
-        M_427550(array_1e44[player], (char*)&pkt, 0x20c, 0, 0, 1);
-        ((Log5Fn_4317A0)sub_4378C0)(field_160c, 3, "Sending Final Packet at Pos %ld - Rate", pkt.pos_8, array_1adc[player]);
-        array_1a64[player] = field_1a54;
+        sub_5FDFB5(sendFile_1a50, pos, 0);
+        sub_5FDADE(sendFile_1a50, pkt.data_c, pkt.len_4);
+        FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x20c, 0, 0, 1);
+        ((Log5Fn_4317A0)sub_4378C0)(log_160c, 3, "Sending Final Packet at Pos %ld - Rate", pkt.pos_8, array_1adc[player]);
+        array_1a64[player] = sendSize_1a54;
         return;
     }
     pkt.pos_8 = pos;
     array_1b80[player] += 0x200;
     pkt.type_0 = 0x24;
     pkt.len_4 = 0x200;
-    sub_5FDFB5(field_1a50, array_1a64[player], 0);
-    sub_5FDADE(field_1a50, pkt.data_c, 0x200);
-    M_427550(array_1e44[player], (char*)&pkt, 0x20c, 0, 0, 1);
-    ((Log5sFn_4317A0)sub_4378C0)(field_160c, 3, "Sending MAX_PACKET at Pos %ld - %s", pkt.pos_8, text_18c0);
+    sub_5FDFB5(sendFile_1a50, array_1a64[player], 0);
+    sub_5FDADE(sendFile_1a50, pkt.data_c, 0x200);
+    FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x20c, 0, 0, 1);
+    ((Log5sFn_4317A0)sub_4378C0)(log_160c, 3, "Sending MAX_PACKET at Pos %ld - %s", pkt.pos_8, text_18c0);
     array_1a64[player] += pkt.len_4;
 }
 
@@ -5341,7 +5341,7 @@ typedef void (__cdecl *Log5Fn_431960)(int h, int lvl, const char* fmt, int a, in
 typedef void (__cdecl *Log5sFn_431960)(int h, int lvl, const char* fmt, int a, char* b);
 class C66451C_431960 : public C_global_66451C {
 public:
-    int M_431960();
+    int FileTransferTick_431960();
 };
 // 0x431960 — file transfer tick: time out a stalled receive (120 s), then for
 // the open send file re-prime stalled players (state 2, 5 s, at most 10
@@ -5354,29 +5354,29 @@ public:
 // re-test is folded away (orig re-tests and recomputes pos - ack), 4 extra
 // frame bytes from the strcpy. Tried goto exit for the all-done scan, `> 0xfff`.
 WIP_FUNC(0x431960)
-int C66451C_431960::M_431960()
+int C66451C_431960::FileTransferTick_431960()
 {
     unsigned long now = timeGetTime();
-    if (field_17e4 != -1) {
+    if (recvFile_17e4 != -1) {
         if (now - time_17ec > 120000) {
-            Hook_4316A0();
-            ((Log3Fn_431960)sub_4378C0)(field_160c, 3, "ERROR: File receive timed out");
+            AbortReceive_4316A0();
+            ((Log3Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: File receive timed out");
         } else
-            M_430170(0);
+            SendRecvAck_430170(0);
     }
-    if (field_1a50 == -1)
+    if (sendFile_1a50 == -1)
         return 1;
     int announce = now - time_1a58 > 500;
     for (unsigned int p = 1; p <= count_12d8; p++) {
-        if (M_42D580(p) != 2)
+        if (PlayerState_42D580(p) != 2)
             array_1ab4[p] = 4;
         if (array_1ab4[p] == 2 && (int)(now - time_1c18[p]) > 5000 && array_1c40[p] <= 10) {
             time_1c18[p] = now;
             array_1c40[p]++;
-            ((Log4Fn_431960)sub_4378C0)(field_160c, 3, "ERROR: Player %d stalled - Priming", p);
+            ((Log4Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled - Priming", p);
             int save = array_1a64[p];
             array_1ab4[p] = 1;
-            M_4317A0(p, 0);
+            SendNextFilePacket_4317A0(p, 0);
             array_1ab4[p] = 2;
             array_1a64[p] = save;
         }
@@ -5389,16 +5389,16 @@ int C66451C_431960::M_431960()
             strcpy(pkt.name_2, text_18c0);
             array_1ab4[p] = 5;
             array_1a8c[p] = 0;
-            pkt.size_19c = field_1a54;
+            pkt.size_19c = sendSize_1a54;
             time_1a58 = now;
             if (pkt.kind_194 == 1) {
                 ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, pkt.name_2);
                 pkt.checksum_198 = g_6645c4->M_4221E0(path);
             }
             if (pkt.kind_194 == 2)
-                pkt.checksum_198 = field_2c3c;
-            M_427550(array_1e44[p], (char*)&pkt, 0x1a0, 0, 0, 1);
-            ((Log5sFn_431960)sub_4378C0)(field_160c, 3, "Resending Announcement to Player %d - %s.", p, text_18c0);
+                pkt.checksum_198 = hdrChecksum_2c3c;
+            FastSend_427550(dpId_1e44[p], (char*)&pkt, 0x1a0, 0, 0, 1);
+            ((Log5sFn_431960)sub_4378C0)(log_160c, 3, "Resending Announcement to Player %d - %s.", p, text_18c0);
         }
         int st = array_1ab4[p];
         if (st == 6 && (int)(now - time_1c18[p]) > 5000) {
@@ -5406,9 +5406,9 @@ int C66451C_431960::M_431960()
             array_1a64[p] = array_1a8c[p];
             array_1c40[p]++;
             array_1ab4[p] = 1;
-            ((Log5Fn_431960)sub_4378C0)(field_160c, 3, "ERROR: Player %d stalled while waiting for DONE - Restarting Player at LastAckPos - Total stalls: %d", p, array_1c40[p]);
+            ((Log5Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled while waiting for DONE - Restarting Player at LastAckPos - Total stalls: %d", p, array_1c40[p]);
         } else if (st == 1 && array_1a64[p] - array_1a8c[p] < 0x1000)
-            M_4317A0(p, 0);
+            SendNextFilePacket_4317A0(p, 0);
         else if (st == 1 && array_1a64[p] - array_1a8c[p] >= 0x1000) {
             array_1ab4[p] = 2;
             time_1c18[p] = now;
@@ -5419,9 +5419,9 @@ int C66451C_431960::M_431960()
             if (array_1ab4[j] != 4 && array_1c40[j] <= 10)
                 break;
         if (j > count_12d8) {
-            Other_431710();
-            ((Log3Fn_431960)sub_4378C0)(field_160c, 3, "All done sending file.");
-            M_428470(0x17aa, -1);
+            AbortSend_431710();
+            ((Log3Fn_431960)sub_4378C0)(log_160c, 3, "All done sending file.");
+            PostToWindow_428470(0x17aa, -1);
             return 1;
         }
     }
@@ -5429,7 +5429,7 @@ int C66451C_431960::M_431960()
 }
 
 MATCH_FUNC(0x431CD0)
-int C_global_66451C::M_431CD0(int player)
+int C_global_66451C::GetLoadPercent_431CD0(int player)
 {
     return *(int*)((char*)this + 0x1bf0 + player * 4);
 }
@@ -5439,7 +5439,7 @@ class T4378C0_431CE0 { public: void Nop_4378C0(); }; // empty folded body
 
 // 0x431CE0 — players whose route state is 0x42 for over 6 s become 0x45.
 MATCH_FUNC(0x431CE0)
-void C_global_66451C::M_431CE0()
+void C_global_66451C::TimeoutNoRoute_431CE0()
 {
     if (field_15cc != 0)
     {
@@ -5449,7 +5449,7 @@ void C_global_66451C::M_431CE0()
             {
                 if (timeGetTime() - time_152c[i] > 6000)
                     state_157c[i] = 0x45;
-                ((Log5Fn_431CE0)sub_4378C0)(field_160c, 2, "(Turn#%6d) No Route to Player %d.", field_10c8, i);
+                ((Log5Fn_431CE0)sub_4378C0)(log_160c, 2, "(Turn#%6d) No Route to Player %d.", turn_10c8, i);
             }
         }
     }
@@ -5461,8 +5461,8 @@ MATCH_FUNC(0x431D60)
 long C_global_66451C::M_431D60(char* msg)
 {
     msg[0] = 0x38;
-    *(int*)(msg + 4) = field_46b8;
-    return M_42BAF0(0, 0x38, (int)msg, 0x10, 0);
+    *(int*)(msg + 4) = voteCount_46b8;
+    return TxMessage_42BAF0(0, 0x38, (int)msg, 0x10, 0);
 }
 
 // 0x431D90 — forget the close-game dialog (+0x206C).
@@ -5479,18 +5479,18 @@ typedef void (__cdecl *Log3Fn_431DA0)(int h, int lvl, const char* fmt);
 // 0x431DA0 — open (once) the close-game dialog over the game screen and
 // report every player's state to it; with the dialog open just update `player`.
 MATCH_FUNC(0x431DA0)
-void C_global_66451C::M_431DA0(int a1, int a2, int player)
+void C_global_66451C::CloseGameScreens_431DA0(int a1, int a2, int player)
 {
-    if (field_206c == 0)
+    if (closeDlg_206c == 0)
     {
         if (g_75ff38 != 0)
             return;
-        int me = M_42D470();
+        int me = GetMe_42D470();
         if (g_6645c4->array_1095[me] != 0)
             return;
-        if (g_6645c4->field_41c == 0)
+        if (g_6645c4->world_41C == 0)
             return;
-        if (g_6645c4->field_41c->game_state_29 != 0)
+        if (g_6645c4->world_41C->game_state_29 != 0)
             return;
         void* scr = g_6645c4->field_149c;
         if (scr == 0)
@@ -5498,22 +5498,22 @@ void C_global_66451C::M_431DA0(int a1, int a2, int player)
         if (field_4764 != 0)
             return;
         field_4764 = 1;
-        g_6645c4->M_5B1560(0);
-        g_66EA48.M_49F770("Game Screen", 0);
-        field_206c = (char*)new T45B600Dlg(scr, 0, a1, a2);
-        ((Log3Fn_431DA0)sub_4378C0)(field_160c, 6, "Calling close_game_screens");
-        ((T45B600Dlg*)field_206c)->M_45C2F0(player, 3);
+        g_6645c4->UnregisterPanels_5B1560(0);
+        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+        closeDlg_206c = (char*)new T45B600Dlg(scr, 0, a1, a2);
+        ((Log3Fn_431DA0)sub_4378C0)(log_160c, 6, "Calling close_game_screens");
+        ((T45B600Dlg*)closeDlg_206c)->M_45C2F0(player, 3);
         for (int i = 1; i < 9; ++i)
         {
             if (array_4738[i] != 1)
-                ((T45B600Dlg*)field_206c)->M_45C2F0(i, array_4738[i]);
+                ((T45B600Dlg*)closeDlg_206c)->M_45C2F0(i, array_4738[i]);
         }
-        if (player == M_42D470())
-            M_42A6A0(g_6645c4->slot08_41C900(0x3340));
+        if (player == GetMe_42D470())
+            ChatToAll_42A6A0(g_6645c4->GetStringStatic_020(0x3340));
         field_4764 = 0;
     }
     else
-        ((T45B600Dlg*)field_206c)->M_45C2F0(player, 3);
+        ((T45B600Dlg*)closeDlg_206c)->M_45C2F0(player, 3);
 }
 
 #include "ui/C_scr_game.hpp"
@@ -5527,25 +5527,25 @@ void C_global_66451C::M_431F50(char* name, int checksum)
 {
     for (int i = 1; i < 9; i++)
         M_433500(i, 4);
-    if (field_206c)
-        ((C_dlg_45C880*)(char*)field_206c)->M_45C880();
-    if (M_42D490())
+    if (closeDlg_206c)
+        ((C_dlg_45C880*)(char*)closeDlg_206c)->M_45C880();
+    if (IsHost_42D490())
         M_4256A0(0);
-    M_4329F0(0, M_42DB70(field_10e0));
+    M_4329F0(0, PlayerName_42DB70(me_10e0));
     int ok = 0;
-    if (g_6645c4->field_41c)
-        ok = (unsigned char)g_6645c4->field_41c->Save_0f0(name, 2, 0);
-    M_4329C0(checksum);
+    if (g_6645c4->world_41C)
+        ok = (unsigned char)g_6645c4->world_41C->Save_0f0(name, 2, 0);
+    SetSaveChecksums_4329C0(checksum);
     if (ok) {
-        M_4322F0(name, 1);
-        M_428460(0x17c8);
+        SaveMultiplayerGameHeader_4322F0(name, 1);
+        PostNotify_428460(0x17c8);
         return;
     }
-    M_4322F0(0, 1);
+    SaveMultiplayerGameHeader_4322F0(0, 1);
     C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
     if (scr)
-        scr->Sound_4DCB10((int)g_6645c4->slot08_41C900(0x2331), 0);
-    M_428460(0x17c8);
+        scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
+    PostNotify_428460(0x17c8);
 }
 
 // 0x432040 — 0 when +0x10E8 is set, else +0x10E4.
@@ -5571,7 +5571,7 @@ int C_global_66451C::M_432070(int player)
         {
             if ((recs_2c74[i].field_4 == 3 || recs_2c74[i].field_4 == 4) && recs_2c74[i].field_8 == player)
                 return recs_2c74[i].field_c;
-            if (recs_2c74[i].field_8 == array_2014[player])
+            if (recs_2c74[i].field_8 == savedPos_2014[player])
                 return recs_2c74[i].field_c;
         }
     }
@@ -5606,20 +5606,20 @@ MATCH_FUNC(0x432110)
 void C_global_66451C::M_432110(char* name)
 {
     ((T66450C*)g_66450c)->M_439C90(block_26b0, name);
-    if (M_42DBB0() && field_1e31)
+    if (IsLobbyLaunched_42DBB0() && field_1e31)
     {
         char buf[0x104];
         strcpy(buf, text_26cc);
         for (int i = 1; i < 9; ++i)
         {
-            if (array_267C[i] && M_42D610(i))
-                M_4312B0(i, buf, 2);
+            if (array_267C[i] && IsHumanPlayer_42D610(i))
+                SendFileAnnounce_4312B0(i, buf, 2);
         }
     }
 }
 
 class T43A0C0 { public: int M_43A0C0(int player, int t); };
-class T422A80 { public: void M_422A80(char* from, char* text, int a3, int a4); };
+class T422A80 { public: void AddLine_422A80(char* from, char* text, int a3, int a4); };
 extern int g_664524;
 typedef void (__cdecl *Log8Fn_4321B0)(int h, int lvl, const char* fmt, int a, int b, int c, int d, unsigned int e);
 
@@ -5629,23 +5629,23 @@ MATCH_FUNC(0x4321B0)
 void C_global_66451C::M_4321B0()
 {
     char path[0x104];
-    M_4329F0(0, (int)g_6645c4->slot08_41C900(0x2649));
-    C_vt62D238* w = g_6645c4->field_41c;
-    int oos = field_15fc->field_30;
-    ((Log8Fn_4321B0)sub_4378C0)(field_160c, 7,
+    M_4329F0(0, (int)g_6645c4->GetStringStatic_020(0x2649));
+    C_vt62D238* w = g_6645c4->world_41C;
+    int oos = syncCheck_15fc->field_30;
+    ((Log8Fn_4321B0)sub_4378C0)(log_160c, 7,
         "SaveGameChecksum: %ld, Me: %ld, oosWorldTime: %d, IsPlayerOutOfSync: %d, world_time %ld",
-        field_20f8, field_10e0, oos, ((T43A0C0*)(Sc439CB0*)field_15fc)->M_43A0C0(field_10e0, oos), w->world_time_10);
-    oos = field_15fc->field_30;
-    w = g_6645c4->field_41c;
-    field_20f8 += ((T43A0C0*)(Sc439CB0*)field_15fc)->M_43A0C0(field_10e0, oos) + w->world_time_10;
-    M_426F50(path, g_6645c4->slot08_41C900(0x26e3), 1);
-    if (g_6645c4->field_41c->Save_0f0(path, 2, 0))
+        saveChecksum_20f8, me_10e0, oos, ((T43A0C0*)(Sc439CB0*)syncCheck_15fc)->M_43A0C0(me_10e0, oos), w->world_time_10);
+    oos = syncCheck_15fc->field_30;
+    w = g_6645c4->world_41C;
+    saveChecksum_20f8 += ((T43A0C0*)(Sc439CB0*)syncCheck_15fc)->M_43A0C0(me_10e0, oos) + w->world_time_10;
+    MakeSaveName_426F50(path, g_6645c4->GetStringStatic_020(0x26e3), 1);
+    if (g_6645c4->world_41C->Save_0f0(path, 2, 0))
     {
-        M_4322F0(path, 1);
+        SaveMultiplayerGameHeader_4322F0(path, 1);
         return;
     }
-    M_4322F0(0, 1);
-    ((T422A80*)g_664524)->M_422A80((char*)ADDR(0x662be0), g_6645c4->slot08_41C900(0x2331), -1, 0);
+    SaveMultiplayerGameHeader_4322F0(0, 1);
+    ((T422A80*)g_664524)->AddLine_422A80((char*)ADDR(0x662be0), g_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 
 typedef void (__cdecl *Log5Fn_4322F0)(int h, int lvl, const char* fmt, char* s, int v);
@@ -5653,27 +5653,27 @@ typedef void (__cdecl *Log4Fn_4322F0)(int h, int lvl, const char* fmt, int v);
 
 // 0x4322F0 — record the save header (+0x26B0) and hand it to the 0x66450C store.
 MATCH_FUNC(0x4322F0)
-void C_global_66451C::M_4322F0(char* name, int valid)
+void C_global_66451C::SaveMultiplayerGameHeader_4322F0(char* name, int valid)
 {
-    field_20f4 = field_10c8;
+    field_20f4 = turn_10c8;
     if (valid)
-        M_432470((S26B0SaveHdr*)block_26b0);
+        FillSaveHeader_432470((S26B0SaveHdr*)block_26b0);
     field_26c4 = 1;
     if (name)
     {
-        field_26c8 = 1;
-        field_2c3c = field_20f8;
+        validSave_26c8 = 1;
+        hdrChecksum_2c3c = saveChecksum_20f8;
         strcpy(text_26cc, name);
-        ((Log5Fn_4322F0)sub_4378C0)(field_160c, 4, "SaveMultiplayerGameHeader() valid save %s, checksum %ld", name, field_2c3c);
+        ((Log5Fn_4322F0)sub_4378C0)(log_160c, 4, "SaveMultiplayerGameHeader() valid save %s, checksum %ld", name, hdrChecksum_2c3c);
     }
     else
     {
-        field_26c8 = 0;
-        field_2c3c = 0;
-        ((Log4Fn_4322F0)sub_4378C0)(field_160c, 4, "SaveMultiplayerGameHeader() invalid save, checksum %ld", field_2c3c);
+        validSave_26c8 = 0;
+        hdrChecksum_2c3c = 0;
+        ((Log4Fn_4322F0)sub_4378C0)(log_160c, 4, "SaveMultiplayerGameHeader() invalid save, checksum %ld", hdrChecksum_2c3c);
     }
     ((T66450C*)g_66450c)->M_439BD0(block_26b0);
-    if (field_26c8)
+    if (validSave_26c8)
         ((T66450C*)g_66450c)->M_439AE0(block_26b0);
 }
 
@@ -5681,7 +5681,7 @@ void C_global_66451C::M_4322F0(char* name, int valid)
 MATCH_FUNC(0x4323F0)
 int C_global_66451C::M_4323F0(char* p, int n)
 {
-    int c = array_2014[1];
+    int c = savedPos_2014[1];
     if (c != 1)
     {
         if (n == 1)
@@ -5699,15 +5699,15 @@ extern int g_664524;
 MATCH_FUNC(0x432430)
 void C_global_66451C::M_432430()
 {
-    ((S422D50*)g_664524)->M_422D00();
+    ((S422D50*)g_664524)->ClearLines_422D00();
     for (int i = 0; i < 9; i++)
-        ((S422D50*)g_664524)->M_422D50(i,
+        ((S422D50*)g_664524)->SetChatTo_422D50(i,
             *(int*)((char*)this + 0x2c4c + M_4323F0((char*)block_26b0, i) * 4));
 }
 #endif
 
 class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
-class T422D70 { public: int M_422D70(int i); };
+class T422D70 { public: int GetChatTo_422D70(int i); };
 // Player object as seen through world->players_4c (0x48F970 is a folded getter).
 class T432470Player {
 public:
@@ -5720,7 +5720,7 @@ public:
 
 static inline T432470Player* Player_432470(int i)
 {
-    C_vt62D238* w = g_6645c4->field_41c;
+    C_vt62D238* w = g_6645c4->world_41C;
     return (T432470Player*)w->players_4c[g_6645c4->Get_422210(i)];
 }
 
@@ -5731,19 +5731,19 @@ static inline T432470Player* Player_432470(int i)
 // (original ecx, after the +0x59C pointer bump). Tried an int getter for the
 // byte and a walking +0x59C pointer; permuter plateau 17.
 WIP_FUNC(0x432470)
-int C_global_66451C::M_432470(S26B0SaveHdr* hdr)
+int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
 {
     strcpy(hdr->name_508, text_10f8);
-    hdr->checksum_58c = field_20f8;
-    hdr->me_590 = field_10e0;
-    hdr->field_594 = g_6645c4->Get_422210(field_10e0);
-    hdr->field_598 = field_1fec;
+    hdr->checksum_58c = saveChecksum_20f8;
+    hdr->me_590 = me_10e0;
+    hdr->field_594 = g_6645c4->Get_422210(me_10e0);
+    hdr->field_598 = randomSeed_1fec;
     ((T438FA0*)g_66450c)->M_438FA0(hdr, block_1ff0);
     for (unsigned int i = 0; i <= count_12d8; ++i)
     {
         R2C74Rec* rec = &hdr->recs_5c4[i];
         if (rec->field_0 != 1
-            && M_42D580(i) != 2 && M_42D580(i) != 4 && M_42D580(i) != 3
+            && PlayerState_42D580(i) != 2 && PlayerState_42D580(i) != 4 && PlayerState_42D580(i) != 3
             && g_6645c4->Get_422210(i) <= 0)
         {
             rec->field_0 = 0;
@@ -5752,8 +5752,8 @@ int C_global_66451C::M_432470(S26B0SaveHdr* hdr)
         else
         {
             rec->field_0 = 1;
-            if ((M_42D580(i) != 2 && M_42D580(i) != 4 || g_6645c4->array_1095[i])
-                && (M_42D580(i) == 2 || M_42D580(i) == 4 || Player_432470(i)->M_48F970()
+            if ((PlayerState_42D580(i) != 2 && PlayerState_42D580(i) != 4 || g_6645c4->array_1095[i])
+                && (PlayerState_42D580(i) == 2 || PlayerState_42D580(i) == 4 || Player_432470(i)->M_48F970()
                     || g_6645c4->array_1095[i]))
                 rec->field_4 = Player_432470(i)->M_48F970() ? 4 : 2;
             else
@@ -5763,12 +5763,12 @@ int C_global_66451C::M_432470(S26B0SaveHdr* hdr)
             if (rec->field_4 == 3)
                 strcpy(rec->name_10, Player_432470(i)->name_98);
             else
-                strcpy(rec->name_10, (char*)M_42DB70(i));
+                strcpy(rec->name_10, (char*)PlayerName_42DB70(i));
             rec->field_94 = g_6645c4->Get_5BAFF0(i - 1);
             rec->field_98 = Player_432470(i)->field_155;
             rec->field_9c = g_6645c4->GetIndexed9C0_421A00(i - 1);
         }
-        hdr->array_59c[i] = ((T422D70*)g_664524)->M_422D70(i);
+        hdr->array_59c[i] = ((T422D70*)g_664524)->GetChatTo_422D70(i);
     }
     hdr->field_c04 = g_6645c4->Get928_421760();
     if (hdr->field_c04)
@@ -5842,10 +5842,10 @@ typedef void (__cdecl *Log4Fn_4329C0)(int h, int lvl, const char* fmt, int v);
 
 // 0x4329C0 — SetSaveChecksums.
 MATCH_FUNC(0x4329C0)
-void C_global_66451C::M_4329C0(int v)
+void C_global_66451C::SetSaveChecksums_4329C0(int v)
 {
-    ((Log4Fn_4329C0)sub_4378C0)(field_160c, 4, "SetSaveChecksums() %ld", v);
-    field_20f8 = v;
+    ((Log4Fn_4329C0)sub_4378C0)(log_160c, 4, "SetSaveChecksums() %ld", v);
+    saveChecksum_20f8 = v;
 }
 
 class T4DB790Scr { public: void M_4DB790(int a1, int a2); };
@@ -5855,15 +5855,15 @@ class T4DB790Scr { public: void M_4DB790(int a1, int a2); };
 MATCH_FUNC(0x4329F0)
 void C_global_66451C::M_4329F0(int a1, int a2)
 {
-    if (g_6645c4->M_41F840()->field_a2)
+    if (g_6645c4->CurrentPlayer_41F840()->field_a2)
         return;
-    field_4700 = (int)g_6645c4->field_149c;
-    if (field_4700)
-        ((T4DB790Scr*)field_4700)->M_4DB790(1, a2);
+    gameScreen_4700 = (int)g_6645c4->field_149c;
+    if (gameScreen_4700)
+        ((T4DB790Scr*)gameScreen_4700)->M_4DB790(1, a2);
     if (a1)
     {
         char c = 0x30;
-        M_42BAF0(0, 0x7d, (int)&c, 1, 0);
+        TxMessage_42BAF0(0, 0x7d, (int)&c, 1, 0);
     }
     g_6645c4->M_41F8A0();
 }
@@ -5880,19 +5880,19 @@ struct Msg432A60 {
 // 0x432A60 — queue a save command for `name` (a1 0 = also show the
 // "saving" status first); bumps the +0x20F8 sequence.
 MATCH_FUNC(0x432A60)
-int C_global_66451C::M_432A60(char* name, int a1)
+int C_global_66451C::IssueSave_432A60(char* name, int a1)
 {
-    if (!g_6645c4->M_41F840()->field_a2)
+    if (!g_6645c4->CurrentPlayer_41F840()->field_a2)
     {
         if (a1 == 0)
-            M_4329F0(1, M_42DB70(field_10e0));
+            M_4329F0(1, PlayerName_42DB70(me_10e0));
         Msg432A60 msg;
         msg.type_0 = 0x1b;
-        msg.seq_108 = ++field_20f8;
+        msg.seq_108 = ++saveChecksum_20f8;
         msg.a1_1 = (char)a1;
-        msg.player_2 = (char)M_42D470();
+        msg.player_2 = (char)GetMe_42D470();
         strcpy(msg.name_3, name);
-        M_426620((int)&msg, 0x10c, 0, -1);
+        NewCommand_426620((int)&msg, 0x10c, 0, -1);
     }
     return 1;
 }
@@ -5902,11 +5902,11 @@ int C_global_66451C::M_432A60(char* name, int a1)
 MATCH_FUNC(0x432B70)
 void C_global_66451C::M_432B70(char kind, int player)
 {
-    if (kind == 0x30 && !g_6645c4->M_41F840()->field_a2)
+    if (kind == 0x30 && !g_6645c4->CurrentPlayer_41F840()->field_a2)
     {
-        field_4700 = (int)g_6645c4->field_149c;
-        if (field_4700)
-            ((T4DB790Scr*)field_4700)->M_4DB790(1, M_42DB70(player));
+        gameScreen_4700 = (int)g_6645c4->field_149c;
+        if (gameScreen_4700)
+            ((T4DB790Scr*)gameScreen_4700)->M_4DB790(1, PlayerName_42DB70(player));
     }
 }
 
@@ -5921,17 +5921,17 @@ struct Msg432BD0 {
 // 0x432BD0 — broadcast the receive percentage ("50"); with a name marker and
 // no +0x1E31/+0x475C, also send "52" to the 0x42FBC0 player.
 MATCH_FUNC(0x432BD0)
-void C_global_66451C::M_432BD0()
+void C_global_66451C::BroadcastRecvProgress_432BD0()
 {
     Msg432BD0 msg;
     msg.type_0 = 0x35;
     msg.sub_1 = 0x30;
-    msg.pct_c = M_431760();
-    M_427550(0, (char*)&msg, 0x10, 0, 0, 1);
+    msg.pct_c = RecvPercent_431760();
+    FastSend_427550(0, (char*)&msg, 0x10, 0, 0, 1);
     if (!Get1E31_432100() && field_352c && !field_475c)
     {
         msg.sub_1 = 0x32;
-        M_427550(array_1e44[Get_42FBC0()], (char*)&msg, 0x10, 0, 0, 1);
+        FastSend_427550(dpId_1e44[GetHostPlayer_42FBC0()], (char*)&msg, 0x10, 0, 0, 1);
     }
 }
 #endif
@@ -5946,7 +5946,7 @@ void C_global_66451C::M_432C50(int a1, char* a2)
 {
     if (a1 == 0)
     {
-        this->Hook_4316A0();
+        this->AbortReceive_4316A0();
         field_352c = 0;
         return;
     }
@@ -5965,7 +5965,7 @@ int C_global_66451C::Get352C_432CB0() { return field_352c; }
 MATCH_FUNC(0x432CC0)
 void C_global_66451C::M_432CC0(char* name)
 {
-    if (field_1c)
+    if (isHost_1c)
     {
         for (unsigned int i = 1; i <= count_12d8; i++)
             Set_432B30(i, 1);
@@ -5983,8 +5983,8 @@ void C_global_66451C::M_432D30()
 {
     for (unsigned int i = 1; i <= count_12d8; i++)
         Set_432B30(i, 0);
-    if (field_1c)
-        M_431680();
+    if (isHost_1c)
+        AbortTransfers_431680();
 }
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
@@ -6009,7 +6009,7 @@ typedef void (__cdecl *Log3Fn_432D70)(int h, int lvl, const char* s);
 // of cases 4/5/6 are identical in the original), then stamp its +0x34FC
 // message time. The nesting (no early returns for '5' / state 3) is needed.
 MATCH_FUNC(0x432D70)
-int C_global_66451C::M_432D70(void* a1, char* msg, int* from, unsigned long size)
+int C_global_66451C::HandleGameMessage_432D70(void* a1, char* msg, int* from, unsigned long size)
 {
     Msg432D70* m = (Msg432D70*)msg;
     if (m->type_0 == 0x35)
@@ -6017,21 +6017,21 @@ int C_global_66451C::M_432D70(void* a1, char* msg, int* from, unsigned long size
         if (FindPlayer_430F40(*from) == 0)
             return 1;
         time_1344[FindPlayer_430F40(*from)] = timeGetTime();
-        if (field_1e38 == 3)
+        if (programState_1e38 == 3)
         {
             switch (m->sub_1 - '0')
             {
             case 8:
 #ifndef MATCHED_NATIVE
-                ((Log3Fn_432D70)sub_4378C0)(field_160c, 1, (char*)ADDR(0x6504f8));
+                ((Log3Fn_432D70)sub_4378C0)(log_160c, 1, (char*)ADDR(0x6504f8));
 #endif
-                M_428460(0x17b2);
+                PostNotify_428460(0x17b2);
                 M_42FBD0(g_665340, 1);
                 break;
             case 4:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.M_49F630((char*)ADDR(0x6504e8));
-                if (((int*)(S434530*)field_15f0)[0x17c / 4] == 1)
+                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630((char*)ADDR(0x6504e8));
+                if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
                         p->M_4F9890(0x17d0, FindPlayer_430F40(*from), m->arg_8);
@@ -6045,8 +6045,8 @@ int C_global_66451C::M_432D70(void* a1, char* msg, int* from, unsigned long size
             }
             case 5:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.M_49F630((char*)ADDR(0x6504e8));
-                if (((int*)(S434530*)field_15f0)[0x17c / 4] == 1)
+                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630((char*)ADDR(0x6504e8));
+                if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
                         p->M_4F9890(0x17cf, FindPlayer_430F40(*from), m->arg_8);
@@ -6060,8 +6060,8 @@ int C_global_66451C::M_432D70(void* a1, char* msg, int* from, unsigned long size
             }
             case 6:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.M_49F630((char*)ADDR(0x6504e8));
-                if (((int*)(S434530*)field_15f0)[0x17c / 4] == 1)
+                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630((char*)ADDR(0x6504e8));
+                if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
                         p->M_4F9890(0x17d1, FindPlayer_430F40(*from), m->arg_8);
@@ -6075,26 +6075,26 @@ int C_global_66451C::M_432D70(void* a1, char* msg, int* from, unsigned long size
             }
             case 7:
 #ifndef MATCHED_NATIVE
-                ((Log3Fn_432D70)sub_4378C0)(field_160c, 1, (char*)ADDR(0x6504c4));
+                ((Log3Fn_432D70)sub_4378C0)(log_160c, 1, (char*)ADDR(0x6504c4));
 #endif
-                M_428470(0x17d2, m->arg_8);
+                PostToWindow_428470(0x17d2, m->arg_8);
                 break;
             case 0:
                 if (m->arg_c == -1)
                 {
                     if (array_1bf0[FindPlayer_430F40(*from)] == -1)
                         break;
-                    M_428470(0x17aa, FindPlayer_430F40(*from));
+                    PostToWindow_428470(0x17aa, FindPlayer_430F40(*from));
                     array_1bf0[FindPlayer_430F40(*from)] = -1;
                 }
                 else
                 {
-                    M_428470(0x17a8, FindPlayer_430F40(*from));
+                    PostToWindow_428470(0x17a8, FindPlayer_430F40(*from));
                     array_1bf0[FindPlayer_430F40(*from)] = m->arg_c;
                 }
                 break;
             case 2:
-                M_4312B0(FindPlayer_430F40(*from), text_1c6c, 1);
+                SendFileAnnounce_4312B0(FindPlayer_430F40(*from), text_1c6c, 1);
                 break;
             }
             time_34fc[FindPlayer_430F40(*from)] = timeGetTime();
@@ -6106,13 +6106,13 @@ int C_global_66451C::M_432D70(void* a1, char* msg, int* from, unsigned long size
 
 // 0x4332E0 — send a '5' game message to `to` (-1 = everyone).
 MATCH_FUNC(0x4332E0)
-int C_global_66451C::M_4332E0(void* msg, int to)
+int C_global_66451C::SendGameMessage_4332E0(void* msg, int to)
 {
     *(char*)msg = 0x35;
     if (to == -1)
-        M_427550(0, (char*)msg, 0x10, 0, 0, 1);
+        FastSend_427550(0, (char*)msg, 0x10, 0, 0, 1);
     else
-        M_427550(array_1e44[to], (char*)msg, 0x10, 0, 0, 1);
+        FastSend_427550(dpId_1e44[to], (char*)msg, 0x10, 0, 0, 1);
     return 0;
 }
 
@@ -6122,10 +6122,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 MATCH_FUNC(0x433320)
 void C_global_66451C::M_433320()
 {
-    if (field_10c8 >= 7)
+    if (turn_10c8 >= 7)
     {
-        M_427120();
-        time_1344[field_10e0] = timeGetTime();
+        ReceivePump_427120();
+        time_1344[me_10e0] = timeGetTime();
     }
 }
 
@@ -6137,28 +6137,28 @@ MATCH_FUNC(0x433350)
 int C_global_66451C::M_433350()
 {
     unsigned long now = timeGetTime();
-    M_427120();
-    time_1344[field_10e0] = now;
-    M_431960();
-    if (field_1e38 == 3) {
+    ReceivePump_427120();
+    time_1344[me_10e0] = now;
+    FileTransferTick_431960();
+    if (programState_1e38 == 3) {
     if ((int)(now - field_34f8) > 2000) {
-        M_432BD0();
+        BroadcastRecvProgress_432BD0();
         field_34f8 = now;
-        array_1bf0[field_10e0] = M_431760();
+        array_1bf0[me_10e0] = RecvPercent_431760();
     }
     for (unsigned int i = 1; i <= count_12d8; i++) {
-        if (M_431750() || M_431740()) {
-            if (field_1c && i != field_10e0 && M_42D610(i) && (int)(now - time_34fc[i]) > 420000)
-                M_42F940(i);
-            else if (!field_1c && i == field_2008 && i != field_10e0 && M_42D610(i)
+        if (IsSending_431750() || IsReceiving_431740()) {
+            if (isHost_1c && i != me_10e0 && IsHumanPlayer_42D610(i) && (int)(now - time_34fc[i]) > 420000)
+                Kick_42F940(i);
+            else if (!isHost_1c && i == hostPlayer_2008 && i != me_10e0 && IsHumanPlayer_42D610(i)
                      && (int)(now - time_34fc[i]) > 420000)
-                M_429700();
+                SelfDropped_429700();
         } else {
-            if (field_1c && i != field_10e0 && M_42D610(i) && (int)(now - time_34fc[i]) > 120000)
-                M_42F940(i);
-            else if (!field_1c && i == field_2008 && i != field_10e0 && M_42D610(i)
+            if (isHost_1c && i != me_10e0 && IsHumanPlayer_42D610(i) && (int)(now - time_34fc[i]) > 120000)
+                Kick_42F940(i);
+            else if (!isHost_1c && i == hostPlayer_2008 && i != me_10e0 && IsHumanPlayer_42D610(i)
                      && (int)(now - time_34fc[i]) > 120000)
-                M_429700();
+                SelfDropped_429700();
         }
     }
     }
@@ -6175,10 +6175,10 @@ typedef void (__cdecl *Log5Fn_433520)(int h, int lvl, const char* fmt, int a, in
 
 // 0x433520 — set PlayerOptions.SavedPos[i] (+0x2014) and log it.
 MATCH_FUNC(0x433520)
-void C_global_66451C::M_433520(int i, int v)
+void C_global_66451C::SetSavedPos_433520(int i, int v)
 {
-    array_2014[i] = v;
+    savedPos_2014[i] = v;
 #ifndef MATCHED_NATIVE
-    ((Log5Fn_433520)sub_4378C0)(field_160c, 8, "4: PlayerOptions.SavedPos[%d] = %d", i, v);
+    ((Log5Fn_433520)sub_4378C0)(log_160c, 8, "4: PlayerOptions.SavedPos[%d] = %d", i, v);
 #endif
 }

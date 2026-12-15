@@ -38,14 +38,14 @@ C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int
 MATCH_FUNC(0x5AC190)
 C_tpnl_per* C_tpnl_per::D_5AC190(int flags)
 {
-    M_5AC1B0();
+    Dtor_5AC1B0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
 
 MATCH_FUNC(0x5AC1B0)
-void C_tpnl_per::M_5AC1B0()
+void C_tpnl_per::Dtor_5AC1B0()
 {
     ((T4A03B0*)this)->Init_4A03B0();
 }
@@ -59,14 +59,14 @@ void C_tpnl_per::SetPct_5AC1C0(int pct)
         pct = 0;
     else if (pct > 100)
         pct = 100;
-    field_f8 = pct;
+    pct_f8 = pct;
     int w;
     if (pct == 0)
-        w = field_fc;
+        w = full_width_fc;
     else
-        w = (int)((float)field_fc * pct * 0.01);
-    slot_03(field_0c, field_10, w, field_18);
-    slot_08(2);
+        w = (int)((float)full_width_fc * pct * 0.01);
+    SetPosSize_0C(x_0c, y_10, w, height_18);
+    SetRedraw_20(2);
 }
 
 // 0x5AC230 — draw: with a draw area, visible and active, pre-draw; when the
@@ -75,15 +75,15 @@ void C_tpnl_per::SetPct_5AC1C0(int pct)
 MATCH_FUNC(0x5AC230)
 void C_tpnl_per::Draw_5AC230()
 {
-    if (!field_20 || !field_70 || !field_6c)
+    if (!render_area_20 || !visible_70 || !active_6c)
         return;
     slot_10(0);
-    if (field_f8 && field_20->Lock_45FD90(0x65d2a0, 1)) {
-        field_20->FillRect_461490(field_0c + 2, field_10 + 2, field_fc + field_0c - 1,
-                                  field_18 + field_10 - 1, 0);
-        field_20->FillRect_461490(field_0c, field_10, field_14 + field_0c - 3,
-                                  field_18 + field_10 - 3, field_f3);
-        field_20->Unlock_45FE10(0x65d2a0);
+    if (pct_f8 && render_area_20->Lock_45FD90(0x65d2a0, 1)) {
+        render_area_20->FillRect_461490(x_0c + 2, y_10 + 2, full_width_fc + x_0c - 1,
+                                  height_18 + y_10 - 1, 0);
+        render_area_20->FillRect_461490(x_0c, y_10, width_14 + x_0c - 3,
+                                  height_18 + y_10 - 3, color_f3);
+        render_area_20->Unlock_45FE10(0x65d2a0);
     }
     slot_11();
 }

@@ -8,7 +8,7 @@ class S4BD400 {
 public:
     char pad_00[0xf8];
     char* list_f8;
-    int M_4BD400(int v);
+    int FindValue_4BD400(int v);
 };
 class Tc4BD400 {
 public:

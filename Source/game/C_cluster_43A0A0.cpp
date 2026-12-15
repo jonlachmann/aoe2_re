@@ -28,14 +28,14 @@ int Sc439CB0::Tick_439F40(unsigned now)
 {
     unsigned u = 0;
     unsigned t = 0;
-    if (!field_24)
+    if (!enabled_24)
         return 0;
-    C_vt62D238* w = G439->field_41c;
+    C_vt62D238* w = G439->world_41C;
     if (w)
         t = w->world_time_10;
-    if (now < (unsigned)field_8)
+    if (now < (unsigned)nextCheck_8)
         return 0;
-    field_8 = field_8 + field_34;
+    nextCheck_8 = nextCheck_8 + interval_34;
     int c = 0;
     int b = 0;
     int a = 0;
@@ -44,11 +44,11 @@ int Sc439CB0::Tick_439F40(unsigned now)
     int n = SumPlayers_43A300();
     bits |= ((G439->Get9AE_421800() << 15) | n) << 16;
     bits |= G439->Get9B4_421850() << 30;
-    w = G439->field_41c;
+    w = G439->world_41C;
     if (w)
         u = w->field_8 + t;
-    M_439D70(((C_global_66451C*)field_0)->M_42D470(), t, now, field_28, u, c, b, a, bits);
-    ((C_global_66451C*)field_0)->M_42AB80(t, field_28, u, c, b, a, bits);
+    AddRecord_439D70(((C_global_66451C*)comm_0)->GetMe_42D470(), t, now, field_28, u, c, b, a, bits);
+    ((C_global_66451C*)comm_0)->SendChecksum_42AB80(t, field_28, u, c, b, a, bits);
     return 1;
 }
 
@@ -102,7 +102,7 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
     n[2] = 0;
     for (unsigned i = 1; i <= 0x36; i++)
     {
-        if (recs_38[i].field_0 == id && recs_38[i].field_8 == turn)
+        if (recs_38[i].player_0 == id && recs_38[i].field_8 == turn)
         {
             int v4 = recs_38[i].field_4;
             int vc = recs_38[i].field_c;
@@ -113,7 +113,7 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
             int v20 = recs_38[i].field_20;
             for (int j = 1; j < 0x37; j++)
             {
-                if (recs_38[j].field_0 != id && recs_38[j].field_8 == turn)
+                if (recs_38[j].player_0 != id && recs_38[j].field_8 == turn)
                 {
                     if (v4 == recs_38[j].field_4 && vc == recs_38[j].field_c
                         && v10 == recs_38[j].field_10 && v14 == recs_38[j].field_14
@@ -126,7 +126,7 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
             }
             for (int p = 1; p <= 9; p++)
             {
-                if (((C_global_66451C*)field_0)->M_42D580(p) == 2)
+                if (((C_global_66451C*)comm_0)->PlayerState_42D580(p) == 2)
                     n[2]++;
             }
             if (n[0] + n[1] < n[2] - 1)
@@ -154,15 +154,15 @@ int Sc439CB0::StateBits_43A1F0()
         {
             if (idx > 0)
             {
-                C_vt62D238* w = G439->field_41c;
+                C_vt62D238* w = G439->world_41C;
                 if (idx < w->player_count_48 && w->players_4c[idx]
                     && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
                     continue;
             }
             int v;
-            if (p == ((C_global_66451C*)field_0)->field_10e0)
+            if (p == ((C_global_66451C*)comm_0)->me_10e0)
             {
-                C_vt62D238* w = G439->field_41c;
+                C_vt62D238* w = G439->world_41C;
                 v = (unsigned char)((S5EA3F0*)w)->M_5EA3F0() | ((unsigned char)((S5EA3D0*)w)->M_5EA3D0() << 1);
             }
             else if (G439->array_1095[p])
@@ -194,14 +194,14 @@ int Sc439CB0::SumPlayers_43A300()
             continue;
         if (idx > 0)
         {
-            C_vt62D238* w = G439->field_41c;
+            C_vt62D238* w = G439->world_41C;
             if (idx < w->player_count_48 && w->players_4c[idx]
                 && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
                 continue;
         }
         int v;
-        if (p == ((C_global_66451C*)field_0)->field_10e0)
-            v = G439->field_41c->curr_player_94;
+        if (p == ((C_global_66451C*)comm_0)->me_10e0)
+            v = G439->world_41C->curr_player_94;
         else
             v = G439->Get_422210(p);
         sum += v;

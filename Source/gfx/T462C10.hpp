@@ -11,11 +11,11 @@
 class T462C10 {
 public:
     char name_00[0x100];        // +0x000
-    int field_100;              // +0x100
-    int field_104;              // +0x104
-    char* flags_108;            // +0x108 allocated at field_104 bytes
-    int field_10c;              // +0x10C cursor
-    int field_110;              // +0x110
+    int selected_100;              // +0x100
+    int scenario_count_104;              // +0x104
+    char* flags_108;            // +0x108 allocated at scenario_count_104 bytes
+    int unlocked_10c;              // +0x10C cursor
+    int campaign_110;              // +0x110
     int field_114;              // +0x114
     int field_118;              // +0x118
 
@@ -25,12 +25,12 @@ public:
     void Free_462F00();
     void Save_462F30(int fd);
     int Get_463260();
-    char M_463130(int a1, int a2);
-    bool M_463180(char* a1);
-    int M_4631D0(int a1, int a2);
-    void M_463270();
-    char M_4632D0(int a1);
-    int M_463300();
-    void M_462FD0(int a1, int a2);
+    char Select_463130(int a1, int a2);
+    bool NameIs_463180(char* a1);
+    int ScenarioNames_4631D0(int a1, int a2);
+    void Complete_463270();
+    char IsDone_4632D0(int a1);
+    int OpenSelected_463300();
+    void Rebind_462FD0(int a1, int a2);
     T462C10* Init_462C10(int fd, int a2, int a3);
 };

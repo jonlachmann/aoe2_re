@@ -37,8 +37,8 @@ public:
 
     C_cluster_522EB0(int w, int h);                     // 0x522EB0
     ~C_cluster_522EB0();                                // 0x522F90
-    void M_522F90();                                    // 0x522F90 same body, named
-    int M_522E30(T5230F0Span* first, T5230F0Span* last); // 0x522E30 free a chain to the pool
+    void Free_522F90();                                    // 0x522F90 same body, named
+    int FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last); // 0x522E30 free a chain to the pool
     void SetRect_522FF0(int l, int t, int r, int b);    // 0x522FF0
     void Begin_523060();                                // 0x523060
     void ClipSpan_5230F0(int x0, int x1, int y);        // 0x5230F0
@@ -46,7 +46,7 @@ public:
     void AddLine_5235A0(int x0, int y0, int x1, int y1); // 0x5235A0
     void AddRuns_523700(unsigned char* p, int dx, int dy);   // 0x523700
     void EraseRuns_523750(unsigned char* p, int dx, int dy); // 0x523750
-    void M_5237A0(int x0, int x1, int y);               // 0x5237A0
-    void M_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b); // 0x5239A0
+    void EraseRun_5237A0(int x0, int x1, int y);               // 0x5237A0
+    void Union_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b); // 0x5239A0
 };
 typedef C_cluster_522EB0 TClipSpan;

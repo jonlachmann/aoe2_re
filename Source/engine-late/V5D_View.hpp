@@ -29,7 +29,7 @@ public:
     virtual V5D_Hit* Hit_130(int x, int y, int* a3, int a4, int a5, int a6, int a7, int a8);  // +0x130
 
     char pad_04[0x1c];
-    V5D_DrawArea* f20;            // +0x20
+    V5D_DrawArea* render_area_20;            // +0x20
     char pad_24[0x34];
     V5D_ObjNode* f58;             // +0x58
     char pad_5c[0x1c];
@@ -40,15 +40,15 @@ public:
     int right;                    // +0x98
     int bottom;                   // +0x9c
     char pad_a0[0x28];
-    int fc8;                      // +0xc8
-    int fcc;                      // +0xcc
+    int mouse_x_c8;                      // +0xc8
+    int mouse_y_cc;                      // +0xcc
     char pad_d0[0x28];
     int origin_x;                 // +0xf8
     int origin_y;                 // +0xfc
-    V5D_DrawArea* f100;           // +0x100 area of the running view function
+    V5D_DrawArea* area_100;           // +0x100 area of the running view function
     int f104;                     // +0x104
-    V5D_Game* f108;               // +0x108
-    V5D_Player* f10c;             // +0x10c
+    V5D_Game* table_108;               // +0x108
+    V5D_Player* player_10c;             // +0x10c
     V5D_Map* map;                 // +0x110
     short tile_w;                 // +0x114
     short tile_h;                 // +0x116

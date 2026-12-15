@@ -28,36 +28,36 @@ C_vt621F6C* C_vt621F6C::D_4A0250(int flags)
 MATCH_FUNC(0x4A0270)
 C_vt621F6C_4A0270::C_vt621F6C_4A0270()
 {
-    field_04 = 0;
-    field_08 = 0;
-    field_0c = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_18 = 0;
-    field_1c = 0;
-    field_20 = 0;
-    field_34 = 0;
-    field_38 = 2;
-    field_3c = 0;
-    field_40 = 0;
-    field_44 = 0;
-    field_48 = 0;
-    field_4c = 0;
-    field_50 = 0;
-    field_54 = 0;
-    field_58 = 0;
-    field_5c = 0;
-    field_60 = 0;
-    field_64 = 0;
-    field_68 = 0;
-    field_6c = 1;
-    field_70 = 0;
-    field_74 = 0;
-    field_78 = 0;
-    field_7c = 1;
-    field_80 = 1;
+    prev_panel_04 = 0;
+    prev_modal_08 = 0;
+    x_0c = 0;
+    y_10 = 0;
+    width_14 = 0;
+    height_18 = 0;
+    name_1c = 0;
+    render_area_20 = 0;
+    position_mode_34 = 0;
+    need_redraw_38 = 2;
+    curr_child_3c = 0;
+    parent_40 = 0;
+    left_border_44 = 0;
+    top_border_48 = 0;
+    right_border_4c = 0;
+    bottom_border_50 = 0;
+    node_54 = 0;
+    first_child_58 = 0;
+    last_child_5c = 0;
+    tab_prev_60 = 0;
+    tab_next_64 = 0;
+    mouse_captured_68 = 0;
+    active_6c = 1;
+    visible_70 = 0;
+    tab_stop_74 = 0;
+    have_focus_78 = 0;
+    overlap_children_7c = 1;
+    handle_mouse_80 = 1;
     field_88 = 1;
-    field_8c = 0;
+    clip_rgn_8c = 0;
     field_a0 = 0;
     field_a4 = 0;
     field_a8 = 0;
@@ -66,30 +66,30 @@ C_vt621F6C_4A0270::C_vt621F6C_4A0270()
     field_b4 = 0;
     field_b8 = 0;
     field_bc = 0;
-    field_c4 = 0;
-    field_c8 = 0;
-    field_cc = 0;
-    field_d0 = 0;
-    field_d4 = 0;
-    field_d8 = 0;
-    field_dc = 0;
-    field_e0 = 0;
+    move_tolerance_c4 = 0;
+    down_x_c8 = 0;
+    down_y_cc = 0;
+    down_ctrl_d0 = 0;
+    down_shift_d4 = 0;
+    down_time_d8 = 0;
+    error_dc = 0;
+    z_order_e0 = 0;
     field_e4 = 0;
-    field_f0 = 0;
-    field_f1 = 0;
-    field_f2 = 0;
-    field_f3 = 0;
-    field_f4 = 0;
-    field_f5 = 0;
-    field_f6 = 0;
-    field_90 = 0;
-    field_94 = 0;
-    field_98 = 0;
-    field_9c = 0;
-    field_c0 = 0xfa;
+    mouse_action_f0 = 0;
+    down_button_f1 = 0;
+    panel_type_f2 = 0;
+    color_f3 = 0;
+    fill_bg_f4 = 0;
+    clip_to_parent_f5 = 0;
+    draw_rect2_f6 = 0;
+    rect_l_90 = 0;
+    rect_t_94 = 0;
+    rect_r_98 = 0;
+    rect_b_9c = 0;
+    hold_interval_c0 = 0xfa;
     field_00 = 0x621f6c;
-    field_e8 = -1;
-    field_ec = -1;
+    help_string_e8 = -1;
+    help_page_ec = -1;
 }
 
 // 0x4A03B0 — panel base destructor body. Reinstall the 0x621F6C vtable word,
@@ -111,26 +111,26 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
     C_vt621F6C* p = (C_vt621F6C*)this;
     field_00 = 0x621f6c;
     p->Hook_4A1CD0();
-    if (p->field_1c != 0 && g_66EA48.M_49F9C0((T49F650Key*)p) != 0)
-        g_66EA48.M_49F6E0((const char*)((T49F650Key*)p)->Get_4A2060());
-    g_66EA48.M_49F730((int)p);
-    if (p->field_54 != 0) {
-        if (p->field_40 != 0) {
-            p->field_40->Unlink_4A05D0(p->field_54);
-            p->field_40 = 0;
+    if (p->name_1c != 0 && g_66EA48.HasPanel_49F9C0((T49F650Key*)p) != 0)
+        g_66EA48.UnlinkPanel_49F6E0((const char*)((T49F650Key*)p)->Get_4A2060());
+    g_66EA48.ForgetPanel_49F730((int)p);
+    if (p->node_54 != 0) {
+        if (p->parent_40 != 0) {
+            p->parent_40->Unlink_4A05D0(p->node_54);
+            p->parent_40 = 0;
         }
-        sub_5F90B0(p->field_54);
-        p->field_54 = 0;
+        sub_5F90B0(p->node_54);
+        p->node_54 = 0;
     }
-    p->field_58 = 0;
-    if (p->field_8c != 0) {
-        DeleteObject((void*)p->field_8c);
-        p->field_8c = 0;
+    p->first_child_58 = 0;
+    if (p->clip_rgn_8c != 0) {
+        DeleteObject((void*)p->clip_rgn_8c);
+        p->clip_rgn_8c = 0;
     }
-    if (p->field_40 != 0)
-        p->field_40->slot_08(2);
-    if (p->field_1c != 0)
-        sub_5F90B0((void*)p->field_1c);
+    if (p->parent_40 != 0)
+        p->parent_40->SetRedraw_20(2);
+    if (p->name_1c != 0)
+        sub_5F90B0((void*)p->name_1c);
 }
 
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
@@ -151,14 +151,14 @@ void C_vt621F6C::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
 {
     if (a2 == 0)
     {
-        if ((*(T4A05D0Node **)&field_58) == 0)
+        if ((*(T4A05D0Node **)&first_child_58) == 0)
         {
             a1->prev_04 = 0;
             a1->next_08 = 0;
         }
         else
         {
-            T4A05D0Node* node = (*(T4A05D0Node **)&field_58);
+            T4A05D0Node* node = (*(T4A05D0Node **)&first_child_58);
             while (node->next_08)
                 node = node->next_08;
             node->next_08 = a1;
@@ -183,26 +183,26 @@ void C_vt621F6C::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
             a1->prev_04->next_08 = a1;
     }
     if (a1->prev_04 == 0)
-        (*(T4A05D0Node **)&field_58) = a1;
+        (*(T4A05D0Node **)&first_child_58) = a1;
     if (a1->next_08 == 0)
-        (*(T4A05D0Node **)&field_5c) = a1;
+        (*(T4A05D0Node **)&last_child_5c) = a1;
 }
 
 MATCH_FUNC(0x4A05D0)
 void C_vt621F6C::M_4A05D0(T4A05D0Node* node)
 {
-    if (node == (*(T4A05D0Node **)&field_58))
-        (*(T4A05D0Node **)&field_58) = node->next_08;
-    if (node == (*(T4A05D0Node **)&field_5c))
-        (*(T4A05D0Node **)&field_5c) = node->prev_04;
+    if (node == (*(T4A05D0Node **)&first_child_58))
+        (*(T4A05D0Node **)&first_child_58) = node->next_08;
+    if (node == (*(T4A05D0Node **)&last_child_5c))
+        (*(T4A05D0Node **)&last_child_5c) = node->prev_04;
     if (node->prev_04)
         node->prev_04->next_08 = node->next_08;
     if (node->next_08)
         node->next_08->prev_04 = node->prev_04;
     node->prev_04 = 0;
     node->next_08 = 0;
-    if (field_3c == node->owner_00)
-        field_3c = 0;
+    if (curr_child_3c == node->owner_00)
+        curr_child_3c = 0;
 }
 
 // 0x4A08C0 — mode store at +0x38 with guarded 0x61C30C/0x61C278 replays only
@@ -214,21 +214,21 @@ extern void (__stdcall *g_61c278)(int a1, int a2, int a3);
 MATCH_FUNC(0x4A08C0)
 void C_vt621F6C::Hook_4A08C0(int a1)
 {
-    if (a1 == 1 && field_38 == 2)
+    if (a1 == 1 && need_redraw_38 == 2)
         return;
-    field_38 = a1;
+    need_redraw_38 = a1;
     if (a1 == 0)
         return;
-    if (field_20 == 0)
+    if (render_area_20 == 0)
         return;
-    if (field_70 == 0)
+    if (visible_70 == 0)
         return;
-    if (field_6c == 0)
+    if (active_6c == 0)
         return;
-    int* p = (int*)field_20;
+    int* p = (int*)render_area_20;
     if (g_61c30c(*(int*)((char*)p + 4)) == 0)
         return;
-    g_61c278(*(int*)((char*)field_20 + 4), (int)((char*)this + 0x24), 0);
+    g_61c278(*(int*)((char*)render_area_20 + 4), (int)((char*)this + 0x24), 0);
 }
 
 // 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
@@ -238,17 +238,17 @@ void C_vt621F6C::Hook_4A08C0(int a1)
 MATCH_FUNC(0x4A0A50)
 void C_vt621F6C::Draw_4A0A50()
 {
-    field_38 = 0;
-    if (field_20 == 0 || field_70 == 0 || field_6c == 0)
+    need_redraw_38 = 0;
+    if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return;
-    if (field_f4 == 0 && field_40 != 0) {
-        if (field_f6 != 0)
-            field_40->DrawBackground_3C(field_24);
+    if (fill_bg_f4 == 0 && parent_40 != 0) {
+        if (draw_rect2_f6 != 0)
+            parent_40->DrawBackground_3C(clip_rect_24);
         else
-            field_40->DrawBackground_34(field_24);
+            parent_40->DrawBackground_34(clip_rect_24);
         return;
     }
-    field_20->Fill_460180(field_24, field_f3);
+    render_area_20->Fill_460180(clip_rect_24, color_f3);
 }
 
 // 0x4A1AF0 — slot +0x7C double click: active panels without capture test the
@@ -258,29 +258,29 @@ void C_vt621F6C::Draw_4A0A50()
 MATCH_FUNC(0x4A1AF0)
 int C_vt621F6C::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
 {
-    if (field_6c == 0)
+    if (active_6c == 0)
         return 0;
     if (field_88 == 0)
         return 0;
-    if (field_68 == 0) {
-        if (slot_51(x, y) == 0)
+    if (mouse_captured_68 == 0) {
+        if (Contains_CC(x, y) == 0)
             return 0;
-        for (T4A2280Node* n = field_5c; n != 0; n = n->field_4) {
-            int r = n->field_0->slot_31(button, x, y, ctrl, shift);
+        for (T4A2280Node* n = last_child_5c; n != 0; n = n->field_4) {
+            int r = n->field_0->DblClick_7C(button, x, y, ctrl, shift);
             if (r != 0)
                 return r;
         }
     }
-    if (field_80 == 0)
+    if (handle_mouse_80 == 0)
         return 0;
     int r = 0;
     if (button == 1)
-        r = slot_41(x, y, ctrl, shift);
+        r = LeftDblClick_A4(x, y, ctrl, shift);
     else if (button == 2)
-        r = slot_46(x, y, ctrl, shift);
+        r = RightDblClick_B8(x, y, ctrl, shift);
     if (r != 0)
         return r;
-    return slot_28(button, x, y, ctrl, shift);
+    return MouseDown_70(button, x, y, ctrl, shift);
 }
 
 // 0x4A1CD0 — if the +0x68 registration is set, detach it from the manager at
@@ -291,14 +291,14 @@ extern void (*g_pfn_61c320)();
 MATCH_FUNC(0x4A1CD0)
 void C_vt621F6C::Hook_4A1CD0()
 {
-    if (field_68 != 0)
+    if (mouse_captured_68 != 0)
     {
-        if (((C_cluster_49F630*)0x66ea48)->Get_48F970() == (int)this)
+        if (((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
         {
-            ((C_cluster_49F630*)0x66ea48)->Set_5BE8D0(0);
+            ((C_cluster_49F630*)0x66ea48)->SetCapturePanel_5BE8D0(0);
             g_pfn_61c320();
         }
-        field_68 = 0;
+        mouse_captured_68 = 0;
     }
 }
 
@@ -313,22 +313,22 @@ public:
 MATCH_FUNC(0x4A1E50)
 void S4A1E50::M_4A1E50(int a1, short a2)
 {
-    if (field_40)
+    if (parent_40)
     {
-        ((T4A1EA0*)field_40)->Other_4A1EA0(this, a1, a2);
+        ((T4A1EA0*)parent_40)->Other_4A1EA0(this, a1, a2);
         return;
     }
     int sel = a1 & 0xff;
     switch (sel)
     {
     case 0:
-        field_e0 = a2;
+        z_order_e0 = a2;
         break;
     case 1:
-        field_e0 = 0;
+        z_order_e0 = 0;
         break;
     case 2:
-        field_e0 = 0;
+        z_order_e0 = 0;
         break;
     }
 }
@@ -352,8 +352,8 @@ int S4AGetBulk::Get_4A21A0()
 MATCH_FUNC(0x4A21B0)
 void S4A2100::SetE8_4A21B0(int a, int b)
 {
-    field_e8 = a;
-    field_ec = b;
+    help_string_e8 = a;
+    help_page_ec = b;
 }
 
 // 0x4B9F70 — C_pnl_txt constructor. Call the base ctor at 0x4A0270 (installing
@@ -408,14 +408,14 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
     field_198 = 0;
     field_19c = 0;
     field_1a4 = 0;
-    field_80 = 0;
+    handle_mouse_80 = 0;
     field_108 = 0;
     field_10c = 0;
     field_110 = 0;
     field_114 = 0;
     field_168 = 0xff;
     field_00 = 0x623318;
-    field_f2 = 1;
+    panel_type_f2 = 1;
 }
 
 // Minimal owners of the callees reached at the end of the ctor. Both bodies are
@@ -432,37 +432,37 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 MATCH_FUNC(0x4A00E0)
 C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
 {
-    field_04 = 0;
-    field_08 = 0;
-    field_0c = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_18 = 0;
-    field_1c = 0;
-    field_20 = 0;
-    field_34 = 0;
-    field_38 = 2;
-    field_3c = 0;
-    field_40 = 0;
-    field_44 = 0;
-    field_48 = 0;
-    field_4c = 0;
-    field_50 = 0;
-    field_54 = 0;
-    field_58 = 0;
-    field_5c = 0;
-    field_60 = 0;
-    field_64 = 0;
-    field_68 = 0;
-    field_6c = 1;
-    field_70 = 0;
-    field_74 = 0;
-    field_78 = 0;
-    field_7c = 1;
-    field_80 = 1;
-    field_84 = 0;
+    prev_panel_04 = 0;
+    prev_modal_08 = 0;
+    x_0c = 0;
+    y_10 = 0;
+    width_14 = 0;
+    height_18 = 0;
+    name_1c = 0;
+    render_area_20 = 0;
+    position_mode_34 = 0;
+    need_redraw_38 = 2;
+    curr_child_3c = 0;
+    parent_40 = 0;
+    left_border_44 = 0;
+    top_border_48 = 0;
+    right_border_4c = 0;
+    bottom_border_50 = 0;
+    node_54 = 0;
+    first_child_58 = 0;
+    last_child_5c = 0;
+    tab_prev_60 = 0;
+    tab_next_64 = 0;
+    mouse_captured_68 = 0;
+    active_6c = 1;
+    visible_70 = 0;
+    tab_stop_74 = 0;
+    have_focus_78 = 0;
+    overlap_children_7c = 1;
+    handle_mouse_80 = 1;
+    just_drawn_84 = 0;
     field_88 = 1;
-    field_8c = 0;
+    clip_rgn_8c = 0;
     field_a0 = 0;
     field_a4 = 0;
     field_a8 = 0;
@@ -471,34 +471,34 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     field_b4 = 0;
     field_b8 = 0;
     field_bc = 0;
-    field_c0 = 0xfa;
-    field_c4 = 0;
-    field_c8 = 0;
-    field_cc = 0;
-    field_d0 = 0;
-    field_d4 = 0;
-    field_d8 = 0;
-    field_dc = 0;
-    field_e0 = 0;
+    hold_interval_c0 = 0xfa;
+    move_tolerance_c4 = 0;
+    down_x_c8 = 0;
+    down_y_cc = 0;
+    down_ctrl_d0 = 0;
+    down_shift_d4 = 0;
+    down_time_d8 = 0;
+    error_dc = 0;
+    z_order_e0 = 0;
     field_e4 = 0;
-    field_f0 = 0;
-    field_f1 = 0;
-    field_f2 = 0;
-    field_f3 = 0;
-    field_f4 = 0;
-    field_f5 = 0;
-    field_f6 = 0;
+    mouse_action_f0 = 0;
+    down_button_f1 = 0;
+    panel_type_f2 = 0;
+    color_f3 = 0;
+    fill_bg_f4 = 0;
+    clip_to_parent_f5 = 0;
+    draw_rect2_f6 = 0;
     field_00 = 0x621f6c;
-    field_90 = 0;
-    field_94 = 0;
-    field_98 = 0;
-    field_9c = 0;
-    ((C_vt621F6C*)this)->M_4A2070(a1);
-    field_e8 = -1;
-    field_ec = -1;
-    field_f7 = 0;
-    if (field_1c != 0 && *(char*)field_1c != 0)
-        ((C_cluster_49F630*)0x66ea48)->M_49F650((T49F650Key*)this, 0, 0);
+    rect_l_90 = 0;
+    rect_t_94 = 0;
+    rect_r_98 = 0;
+    rect_b_9c = 0;
+    ((C_vt621F6C*)this)->SetName_4A2070(a1);
+    help_string_e8 = -1;
+    help_page_ec = -1;
+    need_restore_f7 = 0;
+    if (name_1c != 0 && *(char*)name_1c != 0)
+        ((C_cluster_49F630*)0x66ea48)->AddPanel_49F650((T49F650Key*)this, 0, 0);
 }
 
 #include "ui/T45F5C0Entry.hpp"
@@ -518,7 +518,7 @@ C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
     : C_vt621F6C_4A00E0(a1)
 {
     *(int*)((char*)this + 0) = 0x622060;
-    ((C_vt622060*)this)->M_4A2AC0();
+    ((C_vt622060*)this)->Init_4A2AC0();
 }
 
 class Td4a2c00 {
@@ -547,7 +547,7 @@ public:
     virtual void vslot_00(int a1);
     ~B4A2C00();                    // 0x4A03B0
     char pad_04[0x58 - 4];
-    void* field_58;
+    void* first_child_58;       // +0x58 child chain head (TPanel)
 };
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
@@ -570,9 +570,9 @@ C_vt622060_4A2C00::~C_vt622060_4A2C00()
 #ifdef MATCHED_NATIVE
     *(int*)((char*)this + 0) = 0x622060;
 #endif
-    ((C_vt622060*)this)->M_4A2C70();
+    ((C_vt622060*)this)->Teardown_4A2C70();
     int* head;
-    while ((head = (int*)field_58) != 0)
+    while ((head = (int*)first_child_58) != 0)
     {
         T4A2C00Node* n = *(T4A2C00Node**)head;
         if (n)
@@ -587,36 +587,36 @@ C_vt622060_4A2C00::~C_vt622060_4A2C00()
 // pictures, release the cached palette (+0x210), destroy the shadow remap
 // object (+0x460, virtual deleting dtor) and the button shape (+0x45C).
 MATCH_FUNC(0x4A2C70)
-void C_vt622060::M_4A2C70()
+void C_vt622060::Teardown_4A2C70()
 {
-    if (field_480 != 0) {
-        delete (TDrawArea*)field_480;
-        field_480 = 0;
+    if (bg_shape_480 != 0) {
+        delete (TDrawArea*)bg_shape_480;
+        bg_shape_480 = 0;
     }
-    if (field_478 != 0) {
+    if (edit_color_478 != 0) {
         if (field_474 == 0)
-            DeleteObject((void*)field_478);
-        field_478 = 0;
+            DeleteObject((void*)edit_color_478);
+        edit_color_478 = 0;
     }
-    if (field_208 != 0) {
-        delete field_208;
-        field_208 = 0;
+    if (bg_pic_208 != 0) {
+        delete bg_pic_208;
+        bg_pic_208 = 0;
     }
-    if (field_20C != 0) {
-        delete field_20C;
-        field_20C = 0;
+    if (bg_pic_alt_20C != 0) {
+        delete bg_pic_alt_20C;
+        bg_pic_alt_20C = 0;
     }
-    if (field_210 != 0) {
-        g_66EA48.M_49FE00(field_210);
-        field_210 = 0;
+    if (palette_210 != 0) {
+        g_66EA48.ReleasePalette_49FE00(palette_210);
+        palette_210 = 0;
     }
-    if (field_460 != 0) {
-        ((T4A2C00Node*)field_460)->vslot_00(1);
-        field_460 = 0;
+    if (bg_remap_460 != 0) {
+        ((T4A2C00Node*)bg_remap_460)->vslot_00(1);
+        bg_remap_460 = 0;
     }
-    if (field_45C != 0) {
-        delete (T51E7F0Entry*)field_45C;
-        field_45C = 0;
+    if (btn_shape_45C != 0) {
+        delete (T51E7F0Entry*)btn_shape_45C;
+        btn_shape_45C = 0;
     }
 }
 
@@ -644,36 +644,36 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
 {
 #ifndef MATCHED_NATIVE
     char name[256];
-    if (field_480 != 0 && force == 0)
+    if (bg_shape_480 != 0 && force == 0)
         return;
-    if (field_208 == 0 || field_460 == 0)
+    if (bg_pic_208 == 0 || bg_remap_460 == 0)
         return;
-    int saved = *(volatile int*)&((T4A2D50Sys*)field_20->field_00)->flags_28;
-    if (field_480 == 0) {
-        ((T4A2D50Sys*)field_20->field_00)->flags_28 &= 1;
-        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", field_1c);
-        field_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
+    int saved = *(volatile int*)&((T4A2D50Sys*)render_area_20->field_00)->flags_28;
+    if (bg_shape_480 == 0) {
+        ((T4A2D50Sys*)render_area_20->field_00)->flags_28 &= 1;
+        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", name_1c);
+        bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
     }
-    if (field_480 != 0) {
+    if (bg_shape_480 != 0) {
         int x0, y0, x1, y1;
-        field_208->M_51EB90(&x0, &y0, &x1, &y1, 0);
+        bg_pic_208->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
         int w = x1 - x0 + 1;
         int h = y1 - y0 + 1;
-        if (w > field_14)
-            w = field_14;
-        if (h > field_18)
-            h = field_18;
-        if (((TDrawArea*)field_480)->M_45FB60(field_20->field_00, w, h, 0, 0) != 0) {
-            ((TDrawArea*)field_480)->Fill_460180(0, field_468);
-            if (((TDrawArea*)field_480)->Lock_45FD90((int)"panel_ez::setup_shadow_area", 1) != 0) {
-                field_208->Draw_51EFF0((TDrawArea*)field_480, 0, 0, 0, 0);
-                ((TDrawArea*)field_480)->Set_461B40(field_460);
-                ((TDrawArea*)field_480)->RemapRect_461B50(0, 0, w - 1, h - 1);
-                ((TDrawArea*)field_480)->Unlock_45FE10((int)"panel_ez::setup_shadow_area");
+        if (w > width_14)
+            w = width_14;
+        if (h > height_18)
+            h = height_18;
+        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(render_area_20->field_00, w, h, 0, 0) != 0) {
+            ((TDrawArea*)bg_shape_480)->Fill_460180(0, fill_color_468);
+            if (((TDrawArea*)bg_shape_480)->Lock_45FD90((int)"panel_ez::setup_shadow_area", 1) != 0) {
+                bg_pic_208->Draw_51EFF0((TDrawArea*)bg_shape_480, 0, 0, 0, 0);
+                ((TDrawArea*)bg_shape_480)->Set_461B40(bg_remap_460);
+                ((TDrawArea*)bg_shape_480)->RemapRect_461B50(0, 0, w - 1, h - 1);
+                ((TDrawArea*)bg_shape_480)->Unlock_45FE10((int)"panel_ez::setup_shadow_area");
             }
         }
     }
-    ((T4A2D50Sys*)field_20->field_00)->flags_28 = saved;
+    ((T4A2D50Sys*)render_area_20->field_00)->flags_28 = saved;
 #endif
 }
 
@@ -760,13 +760,13 @@ public:
 MATCH_FUNC(0x4A2F40)
 void C_vt622060::Draw_4A2F40()
 {
-    if (field_f7)
+    if (need_restore_f7)
     {
-        if (field_480)
+        if (bg_shape_480)
             SetupShadowArea_4A2D50(1);
-        field_f7 = 0;
+        need_restore_f7 = 0;
     }
-    if (field_f6)
+    if (draw_rect2_f6)
         ((S4A2F40*)this)->Dispatch_fc(1);
     else
         ((S4A2F40*)this)->Dispatch_fc(0);
@@ -819,7 +819,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
 
     *(int*)((char*)this + 0x484) = a10;
     mustFree = -1;
-    M_4A33C0(a3, a4);
+    SetBackground_4A33C0(a3, a4);
     if (a5 != 0)
     {
         a6 = 0;
@@ -842,12 +842,12 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         if (a7 == -1)
             a7 = parent->height / 2 - a9 / 2;
     }
-    if (M_4A0460(a1, a2, a6, a7, a8, a9,
+    if (Setup_4A0460(a1, a2, a6, a7, a8, a9,
                                                   0) == 0)
         return 0;
     slot_64(a8, a9);
     if (a5 != 0)
-        slot_06(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        SetPositioning_18(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
     buf = 0;
     if (*(int*)((char*)this + 0x204) == -1)
@@ -929,9 +929,9 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
             M_4A3430(bg1Pic, bg1PicId);
             M_4A35A0(bg1Pal, bg1PalId);
         }
-        ((C_cluster_4A3BB0*)this)->M_4A3BB0(shadeId);
+        ((C_cluster_4A3BB0*)this)->SetCount_4A3BB0(shadeId);
         M_4A3760(palName, palId);
-        M_4A38A0(cursorName, cursorId);
+        SetAltBackground_4A38A0(cursorName, cursorId);
         SetInt_4A3910(scalar1);
         M_4A3710(scalar2, scalar2);
         Set_4A3920(b1, b2, b3, b4, b5, b6);
@@ -945,7 +945,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
                                      RGB_4A23E0(c2r, c2g, c2b));
         SetInt_4A39E0(2);
         LoadButtonShape_4A3A50(strName, strId);
-        M_4A39F0(str2Name, str2Id);
+        SetButtonShape_4A39F0(str2Name, str2Id);
     }
     if (mustFree == 1)
         sub_5F90B0(buf);
@@ -958,7 +958,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
 // +0x328..+0x32D byte range, the +0x350 = 2 default and the late +0x464/+0x480/
 // +0x488/+0x490/+0x494/+0x7E0/+0x48C zeroing.
 MATCH_FUNC(0x4A2AC0)
-void C_vt622060::M_4A2AC0()
+void C_vt622060::Init_4A2AC0()
 {
     *(int*)((char*)this + 0xf8) = 0x280;
     *(int*)((char*)this + 0xfc) = 0x1e0;
@@ -1023,18 +1023,18 @@ int C_vt622060::M_4A3370(int a1, int a2, int a3, int a4, int a5)
 extern void __cdecl sub_5FCB40(void* dst, void* src, int n);
 
 MATCH_FUNC(0x4A33C0)
-void C_vt622060::M_4A33C0(char* a1, int a2)
+void C_vt622060::SetBackground_4A33C0(char* a1, int a2)
 {
     if (a1)
     {
         sub_5FCB40(name_100, a1, 0x103);
         field_203 = 0;
-        field_204 = a2;
+        bg_id_204 = a2;
     }
     else
     {
         name_100[0] = 0;
-        field_204 = a2;
+        bg_id_204 = a2;
     }
 }
 
@@ -1123,11 +1123,11 @@ MATCH_FUNC(0x4A3710)
 void C_vt622060::M_4A3710(int a1, int a2)
 {
     this->slot_04(a1);
-    field_468 = a1;
-    field_469 = a2;
-    field_478 = g_61C040(4);
+    fill_color_468 = a1;
+    fill_color_alt_469 = a2;
+    edit_color_478 = g_61C040(4);
     field_474 = 1;
-    field_47C = 0;
+    edit_color2_47C = 0;
 }
 
 // 0x4A3760 — rebuild the +0x210/+0x460 pair. Clear +0x210 through the
@@ -1143,7 +1143,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
     T45F5C0Entry pPalEntries[0x100];
     if (*(int*)((char*)this + 0x210) != 0)
     {
-        ((C_cluster_49F630*)0x66ea48)->M_49FE00(*(int*)((char*)this + 0x210));
+        ((C_cluster_49F630*)0x66ea48)->ReleasePalette_49FE00(*(int*)((char*)this + 0x210));
         *(int*)((char*)this + 0x210) = 0;
     }
     T460Obj* old = (T460Obj*)*(void**)((char*)this + 0x460);
@@ -1175,75 +1175,75 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
 
 // 0x4A38A0 — copy the name into +0x214, store the value at +0x318, return 1.
 MATCH_FUNC(0x4A38A0)
-int C_vt622060::M_4A38A0(char* a1, int a2)
+int C_vt622060::SetAltBackground_4A38A0(char* a1, int a2)
 {
     strcpy(name_214, a1);
-    field_318 = a2;
+    alt_bg_id_318 = a2;
     return 1;
 }
 
 MATCH_FUNC(0x4A38F0)
 void C_vt622060::SetInt_4A38F0(int v)
 {
-    field_320 = v;
+    draw_fill_320 = v;
 }
 
 MATCH_FUNC(0x4A3900)
 void C_vt622060::SetInt_4A3900(int v)
 {
-    field_324 = v;
+    draw_bevel_324 = v;
 }
 
 MATCH_FUNC(0x4A3910)
 void C_vt622060::SetInt_4A3910(int v)
 {
-    field_31C = v;
+    bg_mode_31C = v;
 }
 
 MATCH_FUNC(0x4A3920)
 void C_vt622060::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
                             unsigned char d, unsigned char e, unsigned char f)
 {
-    field_328[0] = a;
-    field_328[1] = b;
-    field_328[2] = c;
-    field_328[3] = d;
-    field_328[4] = e;
-    field_328[5] = f;
+    bevel_colors_328[0] = a;
+    bevel_colors_328[1] = b;
+    bevel_colors_328[2] = c;
+    bevel_colors_328[3] = d;
+    bevel_colors_328[4] = e;
+    bevel_colors_328[5] = f;
 }
 
 MATCH_FUNC(0x4A3960)
 void C_vt622060::Set_4A3960(int a, int b)
 {
-    field_330 = a;
-    field_334 = b;
+    btn_color0_330 = a;
+    btn_color0b_334 = b;
 }
 
 MATCH_FUNC(0x4A3980)
 void C_vt622060::Set_4A3980(int a, int b)
 {
-    field_338 = a;
-    field_33C = b;
+    btn_color1_338 = a;
+    btn_color1b_33C = b;
 }
 
 MATCH_FUNC(0x4A39A0)
 void C_vt622060::Set_4A39A0(int a, int b)
 {
-    field_340 = a;
-    field_344 = b;
+    btn_color2_340 = a;
+    btn_color2b_344 = b;
 }
 
 MATCH_FUNC(0x4A39C0)
 void C_vt622060::Set_4A39C0(int a, int b)
 {
-    field_348 = a;
-    field_34C = b;
+    text_color_348 = a;
+    text_color2_34C = b;
 }
 
 MATCH_FUNC(0x4A39E0)
 void C_vt622060::SetInt_4A39E0(int v)
 {
-    field_350 = v;
+    text_style_350 = v;
 }
 
 // 0x4A39F0 — set the +0x354 name from a1 (strcpy intrinsic) and the +0x458
@@ -1251,16 +1251,16 @@ void C_vt622060::SetInt_4A39E0(int v)
 #pragma intrinsic(strcpy)
 
 MATCH_FUNC(0x4A39F0)
-void C_vt622060::M_4A39F0(char* a1, int a2)
+void C_vt622060::SetButtonShape_4A39F0(char* a1, int a2)
 {
     if (a1)
     {
         strcpy(name_354, a1);
-        field_458 = a2;
+        btn_shape_id_458 = a2;
         return;
     }
     name_354[0] = 0;
-    field_458 = a2;
+    btn_shape_id_458 = a2;
 }
 #pragma function(strcpy)
 
@@ -1291,8 +1291,8 @@ int S4AGetBulk::Get_4A3CE0()
 MATCH_FUNC(0x4A3CF0)
 void C_vt622060::Get_4A3CF0(int* a, int* b)
 {
-    *a = field_348;
-    *b = field_34C;
+    *a = text_color_348;
+    *b = text_color2_34C;
 }
 
 MATCH_FUNC(0x4A3D10)
@@ -1454,7 +1454,7 @@ MATCH_FUNC(0x4A5C10)
 void* T4A5C10::Other_4A5C10(int a2)
 {
     char* self = (char*)this;
-    ((C_TribePopUpHelp*)this)->M_4A1E20(a2);
+    ((C_TribePopUpHelp*)this)->SetFocus_4A1E20(a2);
     if (*(int*)(self + 0x78) != 0)
     {
         if (*(unsigned char*)(self + 0x214) != 0
@@ -1474,7 +1474,7 @@ void* T4A5C10::Other_4A5C10(int a2)
             {
                 (*(T460180Call**)(self + 0x20))->M_460180(0, 0);
                 ((T45EF10Call*)**(int**)(self + 0x20))->M_45EF10(0);
-                ((C_cluster_45F5C0*)**(int**)(self + 0x20))->M_45F5C0(v5);
+                ((C_cluster_45F5C0*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
                 ((T4A5C10*)this)->Vt_08(2);
             }
         }
@@ -1531,7 +1531,7 @@ int C_vt622060::M_4A6290(char a1, int a2, int a3)
     p = buf;
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
-        (*(C_vt61DF78**)ADDR(0x6645c4))->M_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+        (*(C_vt61DF78**)ADDR(0x6645c4))->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
         (*(C_vt61DF78**)ADDR(0x6645c4))->M_41FAA0(0);
         (*(T4A62901E8**)((char*)*(void**)ADDR(0x6645c4) + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
@@ -1560,17 +1560,17 @@ int C_vt622060::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {
             if (a2 == 0 || a2 == 1)
-                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960("OKDialog");
+                ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960("OKDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoDialog")) {
             if (a2 == 0 || a2 == 1)
-                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960("YesNoDialog");
+                ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960("YesNoDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoCancelDialog")) {
             if (a2 == 0 || a2 == 1 || a2 == 2)
-                ((C_cluster_49F630*)ADDR(0x66ea48))->M_49F960("YesNoCancelDialog");
+                ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960("YesNoCancelDialog");
             return 1;
         }
     }
@@ -1714,13 +1714,13 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
 // 0x4A66A0 — apply the +0x348/+0x34C text colours and the +0x350 style to a
 // text panel.
 MATCH_FUNC(0x4A66A0)
-void C_vt622060::M_4A66A0(S4BBA00* a1)
+void C_vt622060::ApplyTextColors_4A66A0(S4BBA00* a1)
 {
     if (!a1)
         return;
-    a1->M_4BBA80(field_348, field_34C);
-    a1->M_4BBA40(field_350);
-    a1->M_4BBA60(field_350);
+    a1->SetTextColors_4BBA80(text_color_348, text_color2_34C);
+    a1->M_4BBA40(text_style_350);
+    a1->M_4BBA60(text_style_350);
 }
 
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
@@ -1729,7 +1729,7 @@ void C_vt622060::M_4A66F0(S4BBA00* a1)
 {
     if (!a1)
         return;
-    a1->M_4BBA80(field_330, field_334);
+    a1->SetTextColors_4BBA80(btn_color0_330, btn_color0b_334);
     a1->M_4BBA40(2);
     a1->M_4BBA60(2);
 }
@@ -1745,19 +1745,19 @@ int C_vt622060::M_4A6730(C_vt621F6C* parent, C_vt62C064** out, int a3, int a4,
                          int a11, int a12)
 {
     *out = new C_vt62C064;
-    if (*out == 0 || (*out)->field_dc != 0) {
-        field_dc = 1;
+    if (*out == 0 || (*out)->error_dc != 0) {
+        error_dc = 1;
         return 0;
     }
-    void* e7 = c7 >= 0 ? g_6645c4->Entry_41F6A0(c7) : g_6645c4->Entry_41F6A0(13);
-    void* e8 = c8 >= 0 ? g_6645c4->Entry_41F6A0(c8) : g_6645c4->Entry_41F6A0(13);
-    void* e9 = c9 >= 0 ? g_6645c4->Entry_41F6A0(c9) : g_6645c4->Entry_41F6A0(13);
-    void* e10 = c10 >= 0 ? g_6645c4->Entry_41F6A0(c10) : g_6645c4->Entry_41F6A0(13);
-    if (!(*out)->Setup_5AD5E0(parent->M_460650(), parent, a3, a4, a5, a6,
+    void* e7 = c7 >= 0 ? g_6645c4->Font_41F6A0(c7) : g_6645c4->Font_41F6A0(13);
+    void* e8 = c8 >= 0 ? g_6645c4->Font_41F6A0(c8) : g_6645c4->Font_41F6A0(13);
+    void* e9 = c9 >= 0 ? g_6645c4->Font_41F6A0(c9) : g_6645c4->Font_41F6A0(13);
+    void* e10 = c10 >= 0 ? g_6645c4->Font_41F6A0(c10) : g_6645c4->Font_41F6A0(13);
+    if (!(*out)->Setup_5AD5E0(parent->GetRenderArea_460650(), parent, a3, a4, a5, a6,
                               e7, e8, e9, e10, 0, 0, 0, 0, 0, 0, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return 0;
     }
-    (*out)->M_5B0530();
+    (*out)->Rebuild_5B0530();
     return 1;
 }

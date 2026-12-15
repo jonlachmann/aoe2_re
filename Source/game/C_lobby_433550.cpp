@@ -26,7 +26,7 @@ public:
 // 0x8-byte error reporter at +0x1C (0x424BC0 family).
 class T433550Rep {
 public:
-    void M_424C20(long hr, const char* what);
+    void ReportError_424C20(long hr, const char* what);
 };
 
 // Lobby message header (0x28 bytes, optionally followed by data).
@@ -41,7 +41,7 @@ struct M433550Msg {
 
 class T5BB930Game {
 public:
-    void M_5BB930(int restore);
+    void LobbyLaunch_5BB930(int restore);
 };
 
 
@@ -138,10 +138,10 @@ public:
     void Other_4378C0();
 };
 MATCH_FUNC(0x433750)
-void C_lobby_433550::M_433750()
+void C_lobby_433550::Destroy_433750()
 {
     ((Tr433780*)this)->Other_433780();
-    Tr4378C0* p = (*(Tr4378C0 **)&this->field_1c);
+    Tr4378C0* p = (*(Tr4378C0 **)&this->errors_1c);
     if (p) {
         p->Other_4378C0();
         sub_5F90B0(p);
@@ -160,18 +160,18 @@ public:
 MATCH_FUNC(0x433780)
 void C_lobby_433550::Release_433780()
 {
-    if (field_14)
+    if (connSettings_14)
     {
-        sub_5F90B0(field_14);
-        field_14 = 0;
+        sub_5F90B0(connSettings_14);
+        connSettings_14 = 0;
     }
-    if (field_8)
+    if (lobby_8)
     {
-        long hr = ((ILobby433780*)field_8)->Release();
-        field_1c->M_424C20(hr, "Release");
-        field_8 = 0;
+        long hr = ((ILobby433780*)lobby_8)->Release();
+        errors_1c->ReportError_424C20(hr, "Release");
+        lobby_8 = 0;
     }
-    field_18 = 0;
+    lobbyLaunched_18 = 0;
     field_10 = 0;
 }
 #endif
@@ -192,9 +192,9 @@ extern void __cdecl sub_5F90B0(void* p);   // operator delete
 MATCH_FUNC(0x4337C0)
 int C_lobby_433550::Status_4337C0()
 {
-    ((Log4Fn_433550)sub_4378C0)(field_c, 8, "LOBBY GAME LAUNCH STATUS = %d", field_18);
-    ((Log3iFn_433550)sub_4378C0)(g_669558, "LOBBY GAME LAUNCH STATUS = %d", field_18);
-    return field_18;
+    ((Log4Fn_433550)sub_4378C0)(log_c, 8, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
+    ((Log3iFn_433550)sub_4378C0)(g_669558, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
+    return lobbyLaunched_18;
 }
 
 // 0x433800 — DirectPlay EnumPlayers callback: trace the player id, name and
@@ -216,11 +216,11 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
 
 // 0x433E50 — when lobbied, bit 1 of the connection settings' +0x04 flags.
 MATCH_FUNC(0x433E50)
-unsigned char C_lobby_433550::Flag_433E50()
+unsigned char C_lobby_433550::IsHost_433E50()
 {
-    if (field_18 == 0)
+    if (lobbyLaunched_18 == 0)
         return 0;
-    int w = *(int*)((char*)field_14 + 4);
+    int w = *(int*)((char*)connSettings_14 + 4);
     unsigned char v = (unsigned char)w;
     v = v >> 1;
     v = v & 1;
@@ -232,10 +232,10 @@ unsigned char C_lobby_433550::Flag_433E50()
 MATCH_FUNC(0x433E70)
 char C_lobby_433550::Get_433E70(int* a2, int* a3)
 {
-    if (!this->field_18)
+    if (!this->lobbyLaunched_18)
         return 0;
-    *a2 = *(int*)((char*)*(int*)((char*)this->field_14 + 0xc) + 8);
-    *a3 = *(int*)((char*)*(int*)((char*)this->field_14 + 0xc) + 0xc);
+    *a2 = *(int*)((char*)*(int*)((char*)this->connSettings_14 + 0xc) + 8);
+    *a3 = *(int*)((char*)*(int*)((char*)this->connSettings_14 + 0xc) + 0xc);
     return 1;
 }
 
@@ -245,9 +245,9 @@ struct S433EA0Blk { int d[0x14]; };
 MATCH_FUNC(0x433EA0)
 char C_lobby_433550::GetSettings_433EA0(void* out)
 {
-    if (!field_18)
+    if (!lobbyLaunched_18)
         return 0;
-    *(S433EA0Blk*)out = *(S433EA0Blk*)field_14[2];
+    *(S433EA0Blk*)out = *(S433EA0Blk*)connSettings_14[2];
     return 1;
 }
 
@@ -278,24 +278,24 @@ int C_lobby_433550::Receive_433ED0()
     unsigned long flags;
     G433550 guid;
     char buf[0x800];
-    if (!field_18)
+    if (!lobbyLaunched_18)
         return 0;
-    if (!field_8)
+    if (!lobby_8)
         return 0;
     size = 0x800;
-    long hr = field_8->ReceiveLobbyMessage(0, 0, &flags, buf, &size);
-    field_1c->M_424C20(hr, "RX Lobby Messages");
+    long hr = lobby_8->ReceiveLobbyMessage(0, 0, &flags, buf, &size);
+    errors_1c->ReportError_424C20(hr, "RX Lobby Messages");
     if (hr == 0x887700be)
         return 0;
     if (size == 0)
         return 0;
     if (hr != 0)
     {
-        field_1c->M_424C20(hr, "RxLOBBY MSG");
-        ((Log3Fn_433550)sub_4378C0)(field_c, 8, "ERROR RX zone message.");
+        errors_1c->ReportError_424C20(hr, "RxLOBBY MSG");
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "ERROR RX zone message.");
         return 0;
     }
-    ((Log3Fn_433550)sub_4378C0)(field_c, 8, "RX zone message.");
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "RX zone message.");
     if (flags == 1)
     {
         ((Log2Fn_433550)sub_4378C0)(g_669558, "LOBBY: System Message");
@@ -303,19 +303,19 @@ int C_lobby_433550::Receive_433ED0()
         {
         case 4:
             ((Log2Fn_433550)sub_4378C0)(g_669558, "!!! Lobby: Application has been terminated.");
-            ((Log4Fn_433550)sub_4378C0)(field_c, 8, "!!! Lobby: Application has been terminated.", field_18);
+            ((Log4Fn_433550)sub_4378C0)(log_c, 8, "!!! Lobby: Application has been terminated.", lobbyLaunched_18);
             return 0;
         case 1:
             ((Log2Fn_433550)sub_4378C0)(g_669558, "Lobby connection settings read.");
-            ((Log4Fn_433550)sub_4378C0)(field_c, 8, "Lobby connection settings read.", field_18);
+            ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Lobby connection settings read.", lobbyLaunched_18);
             return 0;
         case 2:
             ((Log2Fn_433550)sub_4378C0)(g_669558, "!!! Lobby: Connection failed.");
-            ((Log4Fn_433550)sub_4378C0)(field_c, 8, "!!! Lobby: Connection failed.", field_18);
+            ((Log4Fn_433550)sub_4378C0)(log_c, 8, "!!! Lobby: Connection failed.", lobbyLaunched_18);
             return 0;
         case 3:
             ((Log2Fn_433550)sub_4378C0)(g_669558, "Lobby: Connection successful.");
-            ((Log4Fn_433550)sub_4378C0)(field_c, 8, "Lobby: Connection successful.", field_18);
+            ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Lobby: Connection successful.", lobbyLaunched_18);
             return 0;
         case 10:
             field_18c = 0;
@@ -325,89 +325,89 @@ int C_lobby_433550::Receive_433ED0()
             return 0;
         }
     }
-    ((Log4Fn_433550)sub_4378C0)(field_c, 8, "Got a propertyresponse message", field_18);
+    ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Got a propertyresponse message", lobbyLaunched_18);
     M433ED0Msg* m = (M433ED0Msg*)buf;
     guid = *(G433550*)(g_6645c4->field_24 + 0x920);
     if (!memcmp(&m->guid_18, &guid, 16))
     {
         if (m->hr_28 == 0)
         {
-            ((Log5Fn_433ED0)sub_4378C0)(field_c, 8, "Got preset data - size %ld (AgePresetData size %ld)", m->size_2c, 0x158);
+            ((Log5Fn_433ED0)sub_4378C0)(log_c, 8, "Got preset data - size %ld (AgePresetData size %ld)", m->size_2c, 0x158);
             if (m->size_2c == 0x158)
             {
                 memcpy(civ_avail_20, m->data_30, m->size_2c);
                 field_178 = 1;
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockCivAvail:%d", lock_civ_2f);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockCivAvail:%d", lock_civ_2f);
                 int i;
                 for (i = 0; i < 15; i++)
-                    ((Log5Fn_433ED0)sub_4378C0)(field_c, 8, "PRESET: m_bCivAvail[%d]:%d", i, civ_avail_20[i]);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockGameType:%d", lock_type_31);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bGameType:%d", field_30);
-                ((Log4sFn_433ED0)sub_4378C0)(field_c, 8, "PRESET: m_sGameFilename:%s", game_file_32);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockMapTypeAvail:%d", lock_map_146);
+                    ((Log5Fn_433ED0)sub_4378C0)(log_c, 8, "PRESET: m_bCivAvail[%d]:%d", i, civ_avail_20[i]);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockGameType:%d", lock_type_31);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bGameType:%d", gameType_30);
+                ((Log4sFn_433ED0)sub_4378C0)(log_c, 8, "PRESET: m_sGameFilename:%s", game_file_32);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockMapTypeAvail:%d", lock_map_146);
                 for (i = 0; i < 16; i++)
-                    ((Log5Fn_433ED0)sub_4378C0)(field_c, 8, "PRESET: m_bMapTypeAvail[%d]:%d", i, map_avail_136[i]);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockMapSize:%d", lock_size_148);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bMapSize:%d", map_size_147);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockDifficulty:%d", lock_diff_14a);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bDifficulty:%d", difficulty_149);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockResources:%d", lock_res_14c);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bResources:%d", resources_14b);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockPopulation:%d", lock_pop_154);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_dPopulation:%d", population_150);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockGamespeed:%d", lock_speed_156);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bGamespeed:%d", speed_155);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bLockTeamBonuses:%d", lock_bonus_176);
-                ((Log4Fn_433550)sub_4378C0)(field_c, 8, "PRESET: m_bTeamBonuses:%d", bonuses_175);
-                ((Log3Fn_433550)sub_4378C0)(field_c, 8, "PRESET: More to come later if need be...");
-                if (field_30 == 4 || field_30 == 5)
-                    ((Log4Fn_433550)sub_4378C0)(field_c, 8, "Attempting to launch lobby restore game", field_18);
+                    ((Log5Fn_433ED0)sub_4378C0)(log_c, 8, "PRESET: m_bMapTypeAvail[%d]:%d", i, map_avail_136[i]);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockMapSize:%d", lock_size_148);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bMapSize:%d", map_size_147);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockDifficulty:%d", lock_diff_14a);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bDifficulty:%d", difficulty_149);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockResources:%d", lock_res_14c);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bResources:%d", resources_14b);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockPopulation:%d", lock_pop_154);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_dPopulation:%d", population_150);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockGamespeed:%d", lock_speed_156);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bGamespeed:%d", speed_155);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bLockTeamBonuses:%d", lock_bonus_176);
+                ((Log4Fn_433550)sub_4378C0)(log_c, 8, "PRESET: m_bTeamBonuses:%d", bonuses_175);
+                ((Log3Fn_433550)sub_4378C0)(log_c, 8, "PRESET: More to come later if need be...");
+                if (gameType_30 == 4 || gameType_30 == 5)
+                    ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Attempting to launch lobby restore game", lobbyLaunched_18);
                 else
-                    ((Log4Fn_433550)sub_4378C0)(field_c, 8, "Attempting to launch lobby game", field_18);
-                Satisfy_434460(0);
+                    ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Attempting to launch lobby game", lobbyLaunched_18);
+                SatisfyLaunchCriteria_434460(0);
                 return 0;
             }
-            ((Log4Fn_433550)sub_4378C0)(field_c, 8, "    wrong size for data!!", field_18);
-            Satisfy_434460(0);
+            ((Log4Fn_433550)sub_4378C0)(log_c, 8, "    wrong size for data!!", lobbyLaunched_18);
+            SatisfyLaunchCriteria_434460(0);
             field_17c = 1;
             return 0;
         }
-        ((Log4Fn_433550)sub_4378C0)(field_c, 8, "    hr != OK - PresetData not supported", field_18);
-        Satisfy_434460(0);
+        ((Log4Fn_433550)sub_4378C0)(log_c, 8, "    hr != OK - PresetData not supported", lobbyLaunched_18);
+        SatisfyLaunchCriteria_434460(0);
         return 0;
     }
-    ((Log4Fn_433550)sub_4378C0)(field_c, 8, "Guid doesn't match AGE_PresetGuid", field_18);
+    ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Guid doesn't match AGE_PresetGuid", lobbyLaunched_18);
     return 0;
 }
 
 // 0x434460 — satisfyLobbyLaunchCriteria: record a player id (1) or the
 // retrieved presets (0); once both are in, launch (restore for types 4/5).
 MATCH_FUNC(0x434460)
-void C_lobby_433550::Satisfy_434460(int what)
+void C_lobby_433550::SatisfyLaunchCriteria_434460(int what)
 {
-    if (g_664520->M_42D490())
-        field_188 = 1;
+    if (g_664520->IsHost_42D490())
+        playerIdSet_188 = 1;
     if (what == 1)
     {
-        field_188 = 1;
-        ((Log3Fn_433550)sub_4378C0)(field_c, 8, "satisfyLobbyLaunchCriteria: PLAYER_ID_SET");
+        playerIdSet_188 = 1;
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: PLAYER_ID_SET");
     }
     else if (what == 0)
     {
-        field_184 = 1;
-        ((Log3Fn_433550)sub_4378C0)(field_c, 8, "satisfyLobbyLaunchCriteria: PRESETS_RETRIEVED");
+        presetsRetrieved_184 = 1;
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: PRESETS_RETRIEVED");
     }
-    if (field_188 && field_184 && !field_180)
+    if (playerIdSet_188 && presetsRetrieved_184 && !launched_180)
     {
-        field_180 = 1;
-        if (field_30 != 4 && field_30 != 5)
+        launched_180 = 1;
+        if (gameType_30 != 4 && gameType_30 != 5)
         {
-            ((Log3Fn_433550)sub_4378C0)(field_c, 8, "satisfyLobbyLaunchCriteria: Launching regular");
-            ((T5BB930Game*)g_6645c4)->M_5BB930(0);
+            ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: Launching regular");
+            ((T5BB930Game*)g_6645c4)->LobbyLaunch_5BB930(0);
             return;
         }
-        ((Log3Fn_433550)sub_4378C0)(field_c, 8, "satisfyLobbyLaunchCriteria: Launching restore");
-        ((T5BB930Game*)g_6645c4)->M_5BB930(1);
+        ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: Launching restore");
+        ((T5BB930Game*)g_6645c4)->LobbyLaunch_5BB930(1);
     }
 }
 
@@ -418,7 +418,7 @@ int C_lobby_433550::Presets_434530(int* out)
 {
     if (field_178 == 0)
         return 0;
-    sub_4378C0(field_c, 8, 0x650dc8);
+    sub_4378C0(log_c, 8, 0x650dc8);
     memcpy(out, civ_avail_20, 0x158);
     return 1;
 }
@@ -427,18 +427,18 @@ int C_lobby_433550::Presets_434530(int* out)
 MATCH_FUNC(0x434570)
 long C_lobby_433550::RequestPresets_434570()
 {
-    if (!field_18)
+    if (!lobbyLaunched_18)
         return 0;
     struct { int type_0; int field_4; G433550 app_8; G433550 guid_18; } msg;
     msg.type_0 = 7;
     msg.field_4 = 0;
     msg.app_8 = g_642f88;
     msg.guid_18 = *(G433550*)(g_6645c4->field_24 + 0x920);
-    long r = field_8->SendLobbyMessage(0, 0, &msg, 0x28);
+    long r = lobby_8->SendLobbyMessage(0, 0, &msg, 0x28);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");
-    field_1c->M_424C20(r, "Send Lobby Msg");
-    ((Log3Fn_433550)sub_4378C0)(field_c, 8, "Sent zone preset data request.");
+    errors_1c->ReportError_424C20(r, "Send Lobby Msg");
+    ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Sent zone preset data request.");
     return r;
 }
 
@@ -446,7 +446,7 @@ long C_lobby_433550::RequestPresets_434570()
 MATCH_FUNC(0x434640)
 long C_lobby_433550::Send_434640(void* data, unsigned int len, G433550 guid)
 {
-    if (!field_18)
+    if (!lobbyLaunched_18)
         return 0;
     ((Log4iFn_433550)sub_4378C0)(g_669558, "Sending %d bytes to the Zone (Total message size %d).", len, len + 0x30);
     M433550Msg* m = (M433550Msg*)sub_5F8F60(len + 0x30);
@@ -456,11 +456,11 @@ long C_lobby_433550::Send_434640(void* data, unsigned int len, G433550 guid)
     m->size_28 = len + 0x30;
     m->guid_18 = guid;
     memcpy(m->data_2c, data, len);
-    long r = field_8->SendLobbyMessage(0, 0, m, len + 0x30);
+    long r = lobby_8->SendLobbyMessage(0, 0, m, len + 0x30);
     sub_5F90B0(m);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");
-    field_1c->M_424C20(r, "Send Lobby Msg");
+    errors_1c->ReportError_424C20(r, "Send Lobby Msg");
     return r;
 }
 #endif

@@ -7,10 +7,10 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
 // 4-byte entries; then force entry 0 to black/flags 0 and entry 255 to white
 // with flags 0, and run 45F6F0(0, 0x100, entries).
 MATCH_FUNC(0x45F5C0)
-void C_cluster_45F5C0::M_45F5C0(void* a1)
+void C_cluster_45F5C0::SetPalette_45F5C0(void* a1)
 {
     T45F5C0Entry pal[0x100];
-    field_8 = a1;
+    gdi_pal_08 = a1;
     if (a1 != 0)
         GetPaletteEntries(a1, 0, 0x100, pal);
     else
@@ -61,7 +61,7 @@ void C_cluster_45F5C0::Hook_45F6F0(int start, int count, T45F5C0Entry* pal)
     int end = start + count;
     int i;
     for (i = start; i < end; i++)
-        field_b8[i] = ((int*)pal)[i - start];
+        pal_entries_b8[i] = ((int*)pal)[i - start];
     for (i = start; i < start + count; i++)
     {
         g_66c1b0[i].rg = (pal[i - start].r << 16) | pal[i - start].g;
@@ -75,10 +75,10 @@ void C_cluster_45F5C0::Hook_45F6F0(int start, int count, T45F5C0Entry* pal)
                     g_771604[j][i] = g_771600[j][g_66bdb0[i]];
         }
     }
-    if (field_3c != 1 && field_24 != 0)
+    if (draw_type_3c != 1 && palette_24 != 0)
     {
         if (count == 7)
             g_75ff20++;
-        (*(T45F6F0Slot18**)field_24)[6](field_24, 0, start, count, pal);
+        (*(T45F6F0Slot18**)palette_24)[6](palette_24, 0, start, count, pal);
     }
 }

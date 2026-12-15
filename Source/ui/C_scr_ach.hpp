@@ -12,63 +12,63 @@ class T51E7F0Entry;
 class C_scr_ach {
 public:
     char pad_00[0x78];
-    int field_78;                 // +0x78
+    int have_focus_78;                 // +0x78
     char pad_7c[0x7E4 - 0x7C];
-    int field_7e4;                // +0x7E4 scenario-end mode
-    int field_7e8;                // +0x7E8 current page (0x4D0D60)
-    int field_7ec;                // +0x7EC exit kind (0x4D2EF0 switch 1..5)
-    int field_7f0;                // +0x7F0 visible column count
-    int field_7f4;                // +0x7F4 page tab hover active
-    void* field_7f8;              // +0x7F8 hovered page tab
+    int end_mode_7e4;                // +0x7E4 scenario-end mode
+    int page_7e8;                // +0x7E8 current page (0x4D0D60)
+    int exit_kind_7ec;                // +0x7EC exit kind (0x4D2EF0 switch 1..5)
+    int columns_7f0;                // +0x7F0 visible column count
+    int tab_hover_7f4;                // +0x7F4 page tab hover active
+    void* hover_tab_7f8;              // +0x7F8 hovered page tab
     char pad_7fc[0x81C - 0x7FC];
-    int field_81c;                // +0x81C table cell width per char
-    int field_820;                // +0x820 table cell width in chars
+    int cell_char_w_81c;                // +0x81C table cell width per char
+    int cell_chars_820;                // +0x820 table cell width in chars
     char pad_824[0x828 - 0x824];
-    C_pnl_txt* field_828;         // +0x828 page title
+    C_pnl_txt* title_828;         // +0x828 page title
     C_vt621F6C* field_82c;        // +0x82C
     struct Cell { int hi; int f4; } cells_830[8][8];   // +0x830 best-value highlight per [player][column]
     struct Row { int team; int score; int leader; } rows_a30[8];   // +0xA30 per player
     int field_a90[8];             // +0xA90
-    C_pnl_txt* field_ab0[7];      // +0xAB0 page tab labels (0x4D30E0 highlights one; [6] = +0xAC8 ok button)
+    C_pnl_txt* tabs_ab0[7];      // +0xAB0 page tab labels (0x4D30E0 highlights one; [6] = +0xAC8 ok button)
     void* field_acc;              // +0xACC
-    C_pnl_txt* field_ad0[8][8];   // +0xAD0 table cells [player][column]
-    C_vt621F6C* field_bd0[8];     // +0xBD0 column headers
-    C_vt621F6C* field_bf0[8];     // +0xBF0 player names
+    C_pnl_txt* table_ad0[8][8];   // +0xAD0 table cells [player][column]
+    C_vt621F6C* col_headers_bd0[8];     // +0xBD0 column headers
+    C_vt621F6C* names_bf0[8];     // +0xBF0 player names
     C_vt621F6C* field_c10;        // +0xC10
-    C_pnl_txt* field_c14[8];      // +0xC14 team numbers
+    C_pnl_txt* teams_c14[8];      // +0xC14 team numbers
     C_vt621F6C* field_c34;        // +0xC34
-    C_pnl_txt* field_c38[8];      // +0xC38 column labels
+    C_pnl_txt* col_labels_c38[8];      // +0xC38 column labels
     C_vt621F6C* field_c58;        // +0xC58
     C_vt621F6C* field_c5c;        // +0xC5C
-    void* field_c60;              // +0xC60 back button
-    T51E7F0Entry* field_c64;      // +0xC64 marker shape (0x4D2900)
-    T51E7F0Entry* field_c68;      // +0xC68 player colour shape
+    void* back_btn_c60;              // +0xC60 back button
+    T51E7F0Entry* marker_shape_c64;      // +0xC64 marker shape (0x4D2900)
+    T51E7F0Entry* color_shape_c68;      // +0xC68 player colour shape
     T51E7F0Entry* field_c6c;      // +0xC6C
-    T51E7F0Entry* field_c70;      // +0xC70 page tab shape
-    T51E7F0Entry* field_c74;      // +0xC74 team shape
+    T51E7F0Entry* tab_shape_c70;      // +0xC70 page tab shape
+    T51E7F0Entry* team_shape_c74;      // +0xC74 team shape
     T51E7F0Entry* field_c78;      // +0xC78
-    int field_C7C;                // +0xC7C sound (0x520A80 class)
-    int field_c80;                // +0xC80 sound id (-1 none)
-    C_cluster_520CE0* field_c84;  // +0xC84 sound manager (0x4D3970)
+    int sound_C7C;                // +0xC7C sound (0x520A80 class)
+    int sound_id_c80;                // +0xC80 sound id (-1 none)
+    C_cluster_520CE0* sound_mgr_c84;  // +0xC84 sound manager (0x4D3970)
     char pad_c88[0xC90 - 0xC88];
     C_vt621F6C* field_c90;        // +0xC90
     C_vt621F6C* field_c94;        // +0xC94
-    int field_c98;                // +0xC98 end music started
+    int music_started_c98;                // +0xC98 end music started
 
     void Sub_4A2280();
     int Sub_4A1160();
     int Sub_4A22A0();
     int M_4A3370(char a1, int a2, int a3, int a4, int a5);
     int M_4A6360(void* a1, int a2, int a3, int a4);
-    void M_4D0D60(int page);
+    void ShowPage_4D0D60(int page);
 
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
     void Draw_4D2900();
     int M_4A6570(int a1, int a2, int a3, int a4);   // 0x4A6570 base mouse move
     int Mouse_4D3270(int x, int y, int a3, int a4);
-    int M_4D2DB0(char a1, int a2, int a3, int a4, int a5);
-    int M_4D2EF0(void* who, int code, int a3, int a4);
-    int M_4D3070();
+    int MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5);
+    int Notify_4D2EF0(void* who, int code, int a3, int a4);
+    int Idle_4D3070();
     int Key_4D3870(int key, int a2, int alt, int ctrl, int shift);
     void StopMusic_4D3A70();
     int M_4D3C30();

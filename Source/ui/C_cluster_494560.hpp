@@ -27,27 +27,27 @@ public:
     int count_0c;                 // +0x0C
     int cap_10;                   // +0x10
     TPt12* data_14;               // +0x14
-    float field_18;               // +0x18 length
+    float length_18;               // +0x18 length
     int field_1c;                 // +0x1C
     TFlags20 flags_20;            // +0x20
     int grow_24;                  // +0x24 initial capacity
     int field_28;                 // +0x28
-    int field_2c;                 // +0x2C secondary index count
-    int* field_30;                // +0x30 secondary index buffer
+    int indexCount_2c;                 // +0x2C secondary index count
+    int* index_30;                // +0x30 secondary index buffer
 
     TPtList_4A6E60(int a1);
     TPt12 GetAt_4A6EE0(int i);
     int PushFront_4A6F50(const TPt12& p);
     int Append_4A6FF0(const TPt12& p);
-    int M_4A7240(int a1);
+    int FindIndex_4A7240(int a1);
     int M_4A7140(int a1, int a2);
-    int M_4A7060(int a1);
-    int M_4A7270(int* src, int count);
-    void M_4A70C0();
-    void M_4A72F0(TPtList_4A6E60* other);
+    int RemoveAt_4A7060(int a1);
+    int SetIndex_4A7270(int* src, int count);
+    void ComputeLength_4A70C0();
+    void AppendTo_4A72F0(TPtList_4A6E60* other);
     int Reserve_4A7580(int n);
     void Clear_4A7690();
-    void M_4A6ED0();
+    void ClearThunk_4A6ED0();
     float Dist_4A71D0(Vector3 p);   // 0x4A71D0
     void Save_4A7370(int fd);       // 0x4A7370
     void Load_4A7440(int fd);       // 0x4A7440

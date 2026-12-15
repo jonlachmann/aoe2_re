@@ -137,7 +137,7 @@ public:
 // 0x4C1160 — dtor body: reinstall the 0x6237E0 vtable, free the four blocks
 // of every +0x571C map record and the record list, then the grid dtor 0x4BF2A0.
 MATCH_FUNC(0x4C1160)
-void C_vt6237E0::M_4C1160()
+void C_vt6237E0::Destroy_4C1160()
 {
     vtbl_00 = (void*)0x6237e0;
     if (map_count_5718 > 0 && maps_571c) {
@@ -214,7 +214,7 @@ void C_vt6237E0::Build_4C13A0()
 {
     new N4C13A0Terr(map_0c, this, terr_147c);
     new N4C13A0Land(map_0c, this, land_44);
-    new N4C13A0Gen3(map_0c, this, f_38, (char*)this + 0x2bb8, 1);
+    new N4C13A0Gen3(map_0c, this, world_38, (char*)this + 0x2bb8, 1);
     new N4C13A0Elev(map_0c, this, elev_4798);
     ((C_cluster_4BF6B0*)this)->Run_4BF310();
 }
@@ -223,11 +223,11 @@ void C_vt6237E0::Build_4C13A0()
 // 0x4C14B0 — generate: store the +0x38/+0x3C/+0x40 parameters, attach the
 // map and build the grid, then run slots +0x08 (a5), +0x0C, +0x10, +0x14.
 MATCH_FUNC(0x4C14B0)
-char C_vt6237E0::M_4C14B0(int a1, int a2, char a3, int a4, char a5)
+char C_vt6237E0::Generate_4C14B0(int a1, int a2, char a3, int a4, char a5)
 {
-    f_38 = a2;
-    type_3c = (unsigned char)a3;
-    f_40 = a4;
+    world_38 = a2;
+    map_type_3c = (unsigned char)a3;
+    player_count_40 = a4;
     ((C_cluster_4BF6B0*)this)->SetMap_4BF610((void*)a1);
     ((C_cluster_4BF6B0*)this)->InitGrid_4BF4B0();
     ((T6237E0VT*)this)->Slot_08(a5);
@@ -240,11 +240,11 @@ char C_vt6237E0::M_4C14B0(int a1, int a2, char a3, int a4, char a5)
 // 0x4C1510 — reset: clear the parameters, delete every child generator
 // (each unlinks itself), clear the grid and detach the map.
 MATCH_FUNC(0x4C1510)
-char C_vt6237E0::M_4C1510()
+char C_vt6237E0::Reset_4C1510()
 {
-    f_38 = 0;
-    type_3c = -1;
-    f_40 = 0;
+    world_38 = 0;
+    map_type_3c = -1;
+    player_count_40 = 0;
     C_cluster_4BF6B0* g = (C_cluster_4BF6B0*)this;
     while (g->children) {
         if (g->children->obj)
@@ -282,7 +282,7 @@ typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 #pragma intrinsic(sqrt)
 WIP_FUNC(0x4C1560)
-void C_vt6237E0::M_4C1560(int first, int border, int count, S6237E0MapLand* rec)
+void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 {
     ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", sub_5FCA45());
     float d = (w_14 - border * 2) / sqrt((double)count);
@@ -376,35 +376,35 @@ void C_vt6237E0::M_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/S4ACC60.hpp"
 WIP_FUNC(0x4C1910)
-void C_vt6237E0::M_4C1910(int a1)
+void C_vt6237E0::InitLands_4C1910(int a1)
 {
     int dist[8];
     int team[8];
     int order[8][8];
     int pos[8];
     int ypos[8];
-    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[type_3c] + 4);
+    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
     int area = h->pct_1c * w_14 * h_18 / 100;
     int a14 = h->f_14;
     int i, j, k, q, n;
     land_count_1460 = 0;
     for (i = 0; i < h->n_24; i++) {
         if (h->p_28[i].b_1d)
-            land_count_1460 += f_40;
+            land_count_1460 += player_count_40;
         else
             land_count_1460++;
     }
     b_1464 = h->b_18;
-    f_1468 = h->f_00;
-    f_146c = h->f_04;
-    f_1470 = w_14 - h->f_08;
-    f_1474 = h_18 - h->f_0c;
+    left_1468 = h->f_00;
+    top_146c = h->f_04;
+    right_1470 = w_14 - h->f_08;
+    bottom_1474 = h_18 - h->f_0c;
     b_1478 = h->b_10;
     n = 0;
     for (j = 0; j < h->n_24; j++) {
         if (h->p_28[j].b_1d) {
-            M_4C1560(n, a14, f_40, &h->p_28[j]);
-            for (k = 0; k < f_40; k++) {
+            CalcLands_4C1560(n, a14, player_count_40, &h->p_28[j]);
+            for (k = 0; k < player_count_40; k++) {
                 land_44[n].f_04 = h->p_28[j].b_04;
                 land_44[n].f_14 = h->p_28[j].f_08;
                 land_44[n].f_10 = h->p_28[j].f_0c;
@@ -412,12 +412,12 @@ void C_vt6237E0::M_4C1910(int a1)
                     land_44[n].team_18 = h->p_28[j].b_10;
                 else
                     land_44[n].team_18 = (unsigned char)k;
-                land_44[n].size_00 = h->p_28[j].b_1c * area / (f_40 * 100);
+                land_44[n].size_00 = h->p_28[j].b_1c * area / (player_count_40 * 100);
                 land_44[n].f_1c = h->p_28[j].f_28;
-                land_44[n].f_20 = f_1468;
-                land_44[n].f_24 = f_146c;
-                land_44[n].f_28 = f_1470;
-                land_44[n].f_2c = f_1474;
+                land_44[n].left_20 = left_1468;
+                land_44[n].top_24 = top_146c;
+                land_44[n].right_28 = right_1470;
+                land_44[n].bottom_2c = bottom_1474;
                 land_44[n].b_30 = b_1478;
                 n++;
             }
@@ -426,13 +426,13 @@ void C_vt6237E0::M_4C1910(int a1)
             land_44[n].f_14 = h->p_28[j].f_08;
             land_44[n].f_10 = h->p_28[j].f_0c;
             land_44[n].team_18 = h->p_28[j].b_10;
-            M_4C1560(n, a14, 1, &h->p_28[j]);
+            CalcLands_4C1560(n, a14, 1, &h->p_28[j]);
             land_44[n].size_00 = h->p_28[j].b_1c * area / 100;
             land_44[n].f_1c = h->p_28[j].f_28;
-            land_44[n].f_20 = f_1468;
-            land_44[n].f_24 = f_146c;
-            land_44[n].f_28 = f_1470;
-            land_44[n].f_2c = f_1474;
+            land_44[n].left_20 = left_1468;
+            land_44[n].top_24 = top_146c;
+            land_44[n].right_28 = right_1470;
+            land_44[n].bottom_2c = bottom_1474;
             land_44[n].b_30 = b_1478;
             n++;
         }
@@ -474,7 +474,7 @@ void C_vt6237E0::M_4C1910(int a1)
             pos[i] = nteams;
             dist[nteams] = 1;
             for (k = 0; k < land_count_1460; k++) {
-                if (!((S4ACC60*)((C_vt62D238*)f_38)->players_4c[i + 1])->M_4AD440(k + 1)) {
+                if (!((S4ACC60*)((C_vt62D238*)world_38)->players_4c[i + 1])->Stance_4AD440(k + 1)) {
                     pos[k] = nteams;
                     dist[nteams]++;
                 }
@@ -576,9 +576,9 @@ void C_vt6237E0::M_4C1910(int a1)
 // in the original vs ours [base+offset] (the destination side matches). Tried
 // p[i], i[p], (i + p)->, byte-offset casts both ways, a re-read pointer local.
 WIP_FUNC(0x4C2050)
-void C_vt6237E0::M_4C2050()
+void C_vt6237E0::InitTerrain_4C2050()
 {
-    S6237E0Map* m = &maps_571c[type_3c];
+    S6237E0Map* m = &maps_571c[map_type_3c];
     int area = m->terrain_pct_20 * h_18 * w_14 / 100;
     terr_count_2580 = m->n_30;
     int i;
@@ -596,7 +596,7 @@ void C_vt6237E0::M_4C2050()
     for (i = 0; i < m->n_28; i++) {
         if (m->p_2c[i].f_20 >= 0) {
             if (m->p_2c[i].b_1d) {
-                for (int k = 0; k < f_40; k++) {
+                for (int k = 0; k < player_count_40; k++) {
                     pts_2584[n].x_00 = land_44[n].x_08;
                     pts_2584[n].y_04 = land_44[n].y_0c;
                     pts_2584[n].a_08 = m->p_2c[i].f_20;
@@ -623,25 +623,25 @@ void C_vt6237E0::M_4C2050()
 // in the original vs ours [base+offset] (the destination side matches). Tried
 // p[i], i[p], (i + p)->, byte-offset casts both ways, a re-read pointer local.
 WIP_FUNC(0x4C2210)
-void C_vt6237E0::M_4C2210()
+void C_vt6237E0::InitObjects_4C2210()
 {
-    S6237E0Map* m = &maps_571c[type_3c];
-    spot_count_4160 = m->n_38;
+    S6237E0Map* m = &maps_571c[map_type_3c];
+    object_count_4160 = m->n_38;
     int i;
     for (i = 0; i < m->n_38; i++) {
-        spots_2bb8[i].f_00 = m->p_3c[i].f_00;
-        spots_2bb8[i].f_04 = m->p_3c[i].f_04;
-        spots_2bb8[i].b_08 = m->p_3c[i].b_08;
-        spots_2bb8[i].b_09 = m->p_3c[i].b_09;
-        spots_2bb8[i].f_0c = m->p_3c[i].f_0c;
-        spots_2bb8[i].f_10 = m->p_3c[i].f_10;
-        spots_2bb8[i].f_14 = m->p_3c[i].f_14;
-        spots_2bb8[i].f_1c = m->p_3c[i].f_1c;
-        spots_2bb8[i].f_20 = m->p_3c[i].f_20;
-        spots_2bb8[i].f_24 = m->p_3c[i].f_24;
-        spots_2bb8[i].f_28 = m->p_3c[i].f_28;
-        spots_2bb8[i].f_18 = m->p_3c[i].f_18;
-        spots_2bb8[i].f_2c = 1;
+        objects_2bb8[i].f_00 = m->p_3c[i].f_00;
+        objects_2bb8[i].f_04 = m->p_3c[i].f_04;
+        objects_2bb8[i].b_08 = m->p_3c[i].b_08;
+        objects_2bb8[i].b_09 = m->p_3c[i].b_09;
+        objects_2bb8[i].f_0c = m->p_3c[i].f_0c;
+        objects_2bb8[i].f_10 = m->p_3c[i].f_10;
+        objects_2bb8[i].f_14 = m->p_3c[i].f_14;
+        objects_2bb8[i].f_1c = m->p_3c[i].f_1c;
+        objects_2bb8[i].f_20 = m->p_3c[i].f_20;
+        objects_2bb8[i].f_24 = m->p_3c[i].f_24;
+        objects_2bb8[i].f_28 = m->p_3c[i].f_28;
+        objects_2bb8[i].f_18 = m->p_3c[i].f_18;
+        objects_2bb8[i].f_2c = 1;
     }
     pts_count_4794 = land_count_1460;
     int run = 0;
@@ -655,7 +655,7 @@ void C_vt6237E0::M_4C2210()
         pts_4164[i].b_0c = run;
         if (run > 0) {
             run++;
-            if (run > f_40)
+            if (run > player_count_40)
                 run = 0;
         }
         if (run == 0) {
@@ -670,9 +670,9 @@ void C_vt6237E0::M_4C2210()
 // selected map type's land area) and one placement point per land into
 // +0x50E4 (count +0x5714), as in 0x4C2050.
 WIP_FUNC(0x4C2360)
-void C_vt6237E0::M_4C2360()
+void C_vt6237E0::InitElevation_4C2360()
 {
-    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[type_3c] + 4);
+    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
     int area = h->pct_1c * h_18 * w_14 / 100;
     elev_count_50e0 = 4;
     elev_4798[0].f_00 = area * 10 / 100;
@@ -703,7 +703,7 @@ void C_vt6237E0::M_4C2360()
     for (int i = 0; i < h->n_24; i++) {
         if (h->p_28[i].f_20 >= 0) {
             if (h->p_28[i].b_1d) {
-                for (int k = 0; k < f_40; k++) {
+                for (int k = 0; k < player_count_40; k++) {
                     pts_50e4[n].x_00 = land_44[n].x_08;
                     pts_50e4[n].y_04 = land_44[n].y_0c;
                     pts_50e4[n].a_08 = h->p_28[i].f_20;

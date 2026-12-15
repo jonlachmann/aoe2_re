@@ -7,7 +7,7 @@
 extern "C" void __cdecl sub_5F90B0(void* p);                // free
 extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // _strnicmp
 
-#define PROF6244B8 ((T6244B8Prof*)g_6645c4->field_1C)
+#define PROF6244B8 ((T6244B8Prof*)g_6645c4->playerProfile_1C)
 
 // 0x4D53F0 — the campaign selection screen constructor ("Campaign Selection
 // Screen", vtable 0x6244B8). Written as the ctor of an address-suffixed view
@@ -106,7 +106,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     *(void**)this = &g_vt_6244B8;
     g_6645c4->M_421A50();
     M_4D58B0();
-    dd = g_6645c4->field_6c;
+    dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1))
     {
         field_dc = 1;
@@ -235,19 +235,19 @@ C_vt6244B8* C_vt6244B8::D_4D5890(int flags)
 MATCH_FUNC(0x4D58B0)
 void C_vt6244B8::Reset_4D58B0()
 {
-    field_7e4 = 0;
-    field_7f8 = 0;
-    field_7fc = 0;
-    field_800 = 0;
-    field_814 = 0;
-    field_818 = 0;
-    field_81c = 0;
-    field_820 = 0;
-    field_824 = 0;
-    field_828 = 0;
-    field_82c = 0;
-    field_830 = 0;
-    field_834 = 0;
+    title_7e4 = 0;
+    player_label_7f8 = 0;
+    player_list_7fc = 0;
+    player_scroll_800 = 0;
+    campaign_label_814 = 0;
+    campaign_list_818 = 0;
+    campaign_scroll_81c = 0;
+    difficulty_label_820 = 0;
+    difficulty_824 = 0;
+    ok_btn_828 = 0;
+    cancel_btn_82c = 0;
+    extra_btn_830 = 0;
+    built_834 = 0;
     g_6645c4->Set9BE_421C20(g_6645c4->Get_422320());
 }
 
@@ -275,14 +275,14 @@ C_vt6244B8_4D5920::~C_vt6244B8_4D5920()
 MATCH_FUNC(0x4D5A10)
 int C_vt6244B8::Idle_4D5A10()
 {
-    if (!field_834)
+    if (!built_834)
     {
         FillPlayers_4D5C20();
         FillCampaigns_4D5D40();
-        SetCurrChild_4A1DD0(field_7fc);
-        field_834 = 1;
+        SetCurrChild_4A1DD0(player_list_7fc);
+        built_834 = 1;
     }
-    if (field_834 && !g_6645c4->field_200)
+    if (built_834 && !g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
     return M_4A1160();
 }
@@ -299,36 +299,36 @@ public:
 MATCH_FUNC(0x4D5A70)
 int C_vt6244B8::Notify_4D5A70(C_vt621F6C* who, int code, int a3, int a4)
 {
-    if (who && field_834)
+    if (who && built_834)
     {
-        if (who == field_828 && code == 1)
+        if (who == ok_btn_828 && code == 1)
         {
             Start_4D5E00();
             return 1;
         }
-        if (who == field_82c && code == 1)
+        if (who == cancel_btn_82c && code == 1)
         {
             g_6645c4->Hook_421E60();
             new T4D5A70Menu;
-            g_66EA48.M_49F770("Main Menu", 0);
-            g_66EA48.M_49F960("Campaign Selection Screen");
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_66EA48.DestroyPanel_49F960("Campaign Selection Screen");
             return 1;
         }
-        if (who == field_830 && code == 1)
+        if (who == extra_btn_830 && code == 1)
         {
             g_6645c4->M_41F5F0();
             return 1;
         }
-        if (who == field_7fc && code == 1)
+        if (who == player_list_7fc && code == 1)
         {
             T6244B8Prof* prof = PROF6244B8;
-            prof->M_464DB0(field_7fc->M_4BD5A0());
+            prof->SelectPlayer_464DB0(player_list_7fc->GetSelectedValue_4BD5A0());
             FillCampaigns_4D5D40();
             return 1;
         }
-        if (who == field_818 && code == 3)
+        if (who == campaign_list_818 && code == 3)
         {
-            slot_49(field_828, 1, 0, 0);
+            Notify_C4(ok_btn_828, 1, 0, 0);
             return 1;
         }
     }
@@ -346,24 +346,24 @@ void C_vt6244B8::FillPlayers_4D5C20()
     int n;
     int i;
 
-    field_7fc->M_4BD5E0();
+    player_list_7fc->Clear_4BD5E0();
     n = PROF6244B8->GetPlayers(&names, &sel);
     if (n != 0)
     {
-        field_7fc->field_174 = 1;
+        player_list_7fc->bulkAdd_174 = 1;
         for (i = 0; i < n; i++)
         {
             if (sub_5FF7F0(names[i], "cam", 3) != 0 || strlen(names[i]) != 4)
-                field_7fc->Other_4BCF90((int)names[i], i, 0);
+                player_list_7fc->AddLine_4BCF90((int)names[i], i, 0);
         }
-        field_7fc->M_4BCEB0(field_7fc->M_4BD400(sel));
+        player_list_7fc->SetCurLine_4BCEB0(player_list_7fc->FindValue_4BD400(sel));
         for (i = 0; i < n; i++)
             sub_5F90B0(names[i]);
         sub_5F90B0(names);
-        if (field_7fc->M_4BD3E0() != -1)
+        if (player_list_7fc->GetSelection_4BD3E0() != -1)
         {
             T6244B8Prof* prof = PROF6244B8;
-            prof->M_464DB0(field_7fc->M_4BD5A0());
+            prof->SelectPlayer_464DB0(player_list_7fc->GetSelectedValue_4BD5A0());
         }
     }
 }
@@ -378,17 +378,17 @@ void C_vt6244B8::FillCampaigns_4D5D40()
     int n;
     int i;
 
-    field_818->M_4BD5E0();
+    campaign_list_818->Clear_4BD5E0();
     n = PROF6244B8->GetCampaigns(&names, &sel);
     if (n != 0)
     {
         for (i = 0; i < n; i++)
-            field_818->Other_4BCF90((int)names[i], i, 0);
-        field_818->M_4BCEB0(field_818->M_4BD400(sel));
+            campaign_list_818->AddLine_4BCF90((int)names[i], i, 0);
+        campaign_list_818->SetCurLine_4BCEB0(campaign_list_818->FindValue_4BD400(sel));
         for (i = 0; i < n; i++)
             sub_5F90B0(names[i]);
         sub_5F90B0(names);
-        field_818->Hook_4B60B0(7, 0, 1);
+        campaign_list_818->MoveSelection_4B60B0(7, 0, 1);
     }
 }
 
@@ -414,16 +414,16 @@ void C_vt6244B8::Start_4D5E00()
     int human;
     int humanCol;
 
-    if (field_818->M_4BD3E0() == -1)
+    if (campaign_list_818->GetSelection_4BD3E0() == -1)
         return;
     T6244B8Prof* prof = PROF6244B8;
-    prof->M_464DE0(field_818->M_4BD3E0(), 0);
+    prof->SelectCampaign_464DE0(campaign_list_818->GetSelection_4BD3E0(), 0);
     g_6645c4->Set928_421A60(1);
     g_6645c4->Set9D4_421AB0(1);
     g_6645c4->Set9D8_421AC0(0);
     g_6645c4->Set_5BAF70(0, 0);
-    g_6645c4->Set9BE_421C20(field_824->M_4B2A90());
-    g_6645c4->Set_422330(field_824->M_4B2A90());
+    g_6645c4->Set9BE_421C20(difficulty_824->M_4B2A90());
+    g_6645c4->Set_422330(difficulty_824->M_4B2A90());
     g_6645c4->SetByte_5BB1E0(0);
     g_6645c4->SetByte_5BB210(0);
     g_6645c4->SetInt_5BAF20(1);
@@ -441,10 +441,10 @@ void C_vt6244B8::Start_4D5E00()
     g_6645c4->SetByte_5BB200(0x4b);
     human = -1;
     humanCol = 0;
-    sc = (T4D5E00Saved*)g_6645c4->M_41CB00(0, 1);
+    sc = (T4D5E00Saved*)g_6645c4->LoadGame_41CB00(0, 1);
     if (!sc)
     {
-        M_4A5CE0(0x9ca, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x9ca, 0, 0x1c2, 0x64, 1);
         return;
     }
     count = 0;
@@ -481,11 +481,11 @@ void C_vt6244B8::Start_4D5E00()
         g_6645c4->SetInt_5BAFD0(0, human);
         g_6645c4->Set_5BB000(0, humanCol);
     }
-    g_664520->M_42D5B0(1, 2);
+    g_664520->SetPlayerState_42D5B0(1, 2);
     for (i = 1; i < count; i++)
-        g_664520->M_42D5B0(i + 1, 4);
+        g_664520->SetPlayerState_42D5B0(i + 1, 4);
     for (i = count; i < 9; i++)
-        g_664520->M_42D5B0(i + 1, 0);
-    if (!g_6645c4->M_5B7BC0(0))
-        M_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
+        g_664520->SetPlayerState_42D5B0(i + 1, 0);
+    if (!g_6645c4->StartGame_5B7BC0(0))
+        MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
 }

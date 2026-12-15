@@ -5,8 +5,8 @@ MATCH_FUNC(0x472AA0)
 C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
 {
     *(void**)this = (void*)0x620b74;
-    M_472B00();
-    this->Hook_472B20(a1, a2);
+    Clear_472B00();
+    this->LoadPlayer_472B20(a1, a2);
     return this;
 }
 
@@ -32,7 +32,7 @@ public:
 };
 
 MATCH_FUNC(0x472B20)
-char C_cluster_472AA0::Hook_472B20(int a1, int a2)
+char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
 {
     char Buffer[256];
     char FileName[256];
@@ -46,15 +46,15 @@ char C_cluster_472AA0::Hook_472B20(int a1, int a2)
     v5 = *(T464FD0**)((char*)g_6645c4 + 0x1c);
     if (v5 == 0)
         goto fail;
-    v6 = v5->M_464FF0();
+    v6 = v5->ProfileId_464FF0();
     if (v6 < 1)
         goto fail;
     if (v4 > 0)
         sub_5FCE14(Buffer, (char*)ADDR(0x652d78), v4, v6);
     else
         sub_5FCE14(Buffer, (char*)ADDR(0x652d6c), v6);
-    sub_499C40((void**)&field_14, Buffer);
-    v7 = field_14;
+    sub_499C40((void**)&playerName_14, Buffer);
+    v7 = playerName_14;
     if (v7 == 0)
         goto fail;
     v8 = (char*)a2;
@@ -73,14 +73,14 @@ fail:
 }
 
 MATCH_FUNC(0x472B00)
-void C_cluster_472AA0::M_472B00()
+void C_cluster_472AA0::Clear_472B00()
 {
-    field_8 = 0;
-    field_C = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_18 = 0;
-    field_4 = 0;
+    rowCount_8 = 0;
+    rows_c = 0;
+    rowCap_10 = 0;
+    playerName_14 = 0;
+    groupNames_18 = 0;
+    groupCount_4 = 0;
 }
 
 // 0x472C10 — read the hotkey table from an open rge file: a version dword
@@ -99,13 +99,13 @@ char C_cluster_472AA0::Load_472C10(int fd)
     if (fd >= 0) {
         sub_4BE980(fd, &version, 4);
         sub_4BE980(fd, &count, 4);
-        M_473200(count - 1, 0);
-        M_4732B0(count);
+        AddRow_473200(count - 1, 0);
+        InitGroups_4732B0(count);
         for (int i = 0; i < count; i++) {
             sub_4BE980(fd, &n, 4);
-            M_4732E0(i, n);
+            ReserveRow_4732E0(i, n);
             if (n > 0)
-                sub_4BE980(fd, field_C[i], n * 12);
+                sub_4BE980(fd, rows_c[i], n * 12);
         }
         return 1;
     }
@@ -118,7 +118,7 @@ MATCH_FUNC(0x472CC0)
 char C_cluster_472AA0::Save_472CC0(int unused, char* prefix)
 {
     char path[256];
-    char* name = field_14;
+    char* name = playerName_14;
     if (name == 0)
         return 0;
     if (prefix == 0)
@@ -137,15 +137,15 @@ char C_cluster_472AA0::Save_472CC0(int unused, char* prefix)
 MATCH_FUNC(0x472D40)
 char C_cluster_472AA0::Save_472D40(int fd)
 {
-    int count = field_8;
+    int count = rowCount_8;
     float version = 1.0f;
     if (fd >= 0) {
         sub_4BEBD0(fd, &version, 4);
         sub_4BEBD0(fd, &count, 4);
         for (int i = 0; i < count; i++) {
-            sub_4BEBD0(fd, &field_10[i], 4);
-            if (field_10[i] > 0)
-                sub_4BEBD0(fd, field_C[i], field_10[i] * 12);
+            sub_4BEBD0(fd, &rowCap_10[i], 4);
+            if (rowCap_10[i] > 0)
+                sub_4BEBD0(fd, rows_c[i], rowCap_10[i] * 12);
         }
         return 1;
     }
@@ -157,16 +157,16 @@ char C_cluster_472AA0::Save_472D40(int fd)
 MATCH_FUNC(0x472DE0)
 void C_cluster_472AA0::Free_472DE0()
 {
-    if (field_C) {
-        for (int i = 0; i < field_8; i++)
-            if (field_C[i])
-                sub_5F90B0(field_C[i]);
-        sub_5F90B0(field_C);
+    if (rows_c) {
+        for (int i = 0; i < rowCount_8; i++)
+            if (rows_c[i])
+                sub_5F90B0(rows_c[i]);
+        sub_5F90B0(rows_c);
     }
-    if (field_10)
-        sub_5F90B0(field_10);
-    if (field_14)
-        sub_5F90B0(field_14);
-    if (field_18)
-        sub_5F90B0(field_18);
+    if (rowCap_10)
+        sub_5F90B0(rowCap_10);
+    if (playerName_14)
+        sub_5F90B0(playerName_14);
+    if (groupNames_18)
+        sub_5F90B0(groupNames_18);
 }

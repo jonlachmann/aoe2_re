@@ -30,8 +30,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // +0x20 store the body overwrites.
 MATCH_FUNC(0x4A6E60)
 TPtList_4A6E60::TPtList_4A6E60(int a1)
-    : field_08(a1), count_0c(0), cap_10(0), data_14(0), field_18(0), field_1c(0),
-      grow_24(4), field_28(0), field_2c(0), field_30(0)
+    : field_08(a1), count_0c(0), cap_10(0), data_14(0), length_18(0), field_1c(0),
+      grow_24(4), field_28(0), indexCount_2c(0), index_30(0)
 {
     flags_20.v = 0;
     flags_20.Clr(g_6221bc);
@@ -44,7 +44,7 @@ TPtList_4A6E60::TPtList_4A6E60(int a1)
 // 0x4A6ED0 — tail-jump thunk to the list clear (callers at 0x4A7BA9/0x4A7C07
 // pass a stack TPtList in ecx, the same object they run 0x4A70C0 on).
 MATCH_FUNC(0x4A6ED0)
-void TPtList_4A6E60::M_4A6ED0()
+void TPtList_4A6E60::ClearThunk_4A6ED0()
 {
     Clear_4A7690();
 }
@@ -99,7 +99,7 @@ int TPtList_4A6E60::Append_4A6FF0(const TPt12& p)
 // 0x4A7060 — remove the point at index a1, shifting the rest left; 0 when the
 // index is out of range.
 MATCH_FUNC(0x4A7060)
-int TPtList_4A6E60::M_4A7060(int a1)
+int TPtList_4A6E60::RemoveAt_4A7060(int a1)
 {
     if (a1 < 0 || a1 >= count_0c)
         return 0;
@@ -116,16 +116,16 @@ int TPtList_4A6E60::M_4A7060(int a1)
 // (VC6 keeps them on the x87 stack: fld st(0)/fmul st(1), dead pops after
 // fsqrt) and the y/z squares summed into a named double before adding x*x.
 MATCH_FUNC(0x4A70C0)
-void TPtList_4A6E60::M_4A70C0()
+void TPtList_4A6E60::ComputeLength_4A70C0()
 {
-    field_18 = 0.0f;
+    length_18 = 0.0f;
     for (int i = 0; i < count_0c - 1; i++) {
         Vector3 d;
         d = ((Vector3*)data_14)[i + 1] - ((Vector3*)data_14)[i];
         double y = d.y;
         double z = d.z;
         double sq = z * z + y * y;
-        field_18 += (float)sqrt(sq + d.x * d.x);
+        length_18 += (float)sqrt(sq + d.x * d.x);
     }
 }
 
@@ -175,10 +175,10 @@ float TPtList_4A6E60::Dist_4A71D0(Vector3 p)
 
 // 0x4A7240 — linear search for a1 in the +0x30 index buffer of +0x2c dwords.
 MATCH_FUNC(0x4A7240)
-int TPtList_4A6E60::M_4A7240(int a1)
+int TPtList_4A6E60::FindIndex_4A7240(int a1)
 {
-    for (int i = 0; i < field_2c; i++)
-        if (a1 == field_30[i])
+    for (int i = 0; i < indexCount_2c; i++)
+        if (a1 == index_30[i])
             return 1;
     return 0;
 }
@@ -186,21 +186,21 @@ int TPtList_4A6E60::M_4A7240(int a1)
 // 0x4A7270 — replace the +0x30 index buffer: free the old one, allocate
 // count*4 bytes, copy from src, and store the count at +0x2c.
 MATCH_FUNC(0x4A7270)
-int TPtList_4A6E60::M_4A7270(int* src, int count)
+int TPtList_4A6E60::SetIndex_4A7270(int* src, int count)
 {
     if (src == 0 || count <= 0)
         return 0;
-    if (field_30) {
-        sub_5F90B0(field_30);
-        field_30 = 0;
+    if (index_30) {
+        sub_5F90B0(index_30);
+        index_30 = 0;
     }
     int n = count * 4;
-    field_2c = 0;
-    field_30 = (int*)sub_5F8F60(n);
-    if (!field_30)
+    indexCount_2c = 0;
+    index_30 = (int*)sub_5F8F60(n);
+    if (!index_30)
         return 0;
-    memcpy(field_30, (void*)src, n);
-    field_2c = count;
+    memcpy(index_30, (void*)src, n);
+    indexCount_2c = count;
     return 1;
 }
 
@@ -208,20 +208,20 @@ int TPtList_4A6E60::M_4A7270(int* src, int count)
 // (recomputing it on other when this length is not above g_61d998), the +0x1c
 // field and flags, and the secondary index buffer.
 MATCH_FUNC(0x4A72F0)
-void TPtList_4A6E60::M_4A72F0(TPtList_4A6E60* other)
+void TPtList_4A6E60::AppendTo_4A72F0(TPtList_4A6E60* other)
 {
     if (!other)
         return;
     for (int i = 0; i < count_0c; i++)
         other->Append_4A6FF0(data_14[i]);
-    if (field_18 > g_61d998)
-        other->field_18 = field_18;
+    if (length_18 > g_61d998)
+        other->length_18 = length_18;
     else
-        other->M_4A70C0();
+        other->ComputeLength_4A70C0();
     other->field_1c = field_1c;
     other->flags_20 = flags_20;
-    if (field_2c > 0 && field_30)
-        other->M_4A7270(field_30, field_2c);
+    if (indexCount_2c > 0 && index_30)
+        other->SetIndex_4A7270(index_30, indexCount_2c);
 }
 
 // 0x4A7370 — save: +0x08, the points (12 bytes each), +0x18/+0x1C, the
@@ -236,14 +236,14 @@ void TPtList_4A6E60::Save_4A7370(int fd)
     sub_4BEBD0(fd, &count_0c, 4);
     for (int i = 0; i < count_0c; i++)
         sub_4BEBD0(fd, &data_14[i], 12);
-    sub_4BEBD0(fd, &field_18, 4);
+    sub_4BEBD0(fd, &length_18, 4);
     sub_4BEBD0(fd, &field_1c, 4);
     TFlags20 f = flags_20;
     sub_4BEBD0(fd, &f, 4);
     sub_4BEBD0(fd, &field_28, 4);
-    sub_4BEBD0(fd, &field_2c, 4);
-    if (field_2c > 0)
-        sub_4BEBD0(fd, field_30, field_2c * 4);
+    sub_4BEBD0(fd, &indexCount_2c, 4);
+    if (indexCount_2c > 0)
+        sub_4BEBD0(fd, index_30, indexCount_2c * 4);
 }
 
 // 0x4A7440 — load counterpart of 0x4A7370: the points are appended one by
@@ -259,7 +259,7 @@ void TPtList_4A6E60::Load_4A7440(int fd)
         sub_4BE980(fd, &p, 12);
         Append_4A6FF0(p);
     }
-    sub_4BE980(fd, &field_18, 4);
+    sub_4BE980(fd, &length_18, 4);
     sub_4BE980(fd, &field_1c, 4);
     unsigned int f;
     sub_4BE980(fd, &f, 4);
@@ -272,10 +272,10 @@ void TPtList_4A6E60::Load_4A7440(int fd)
         int m;
         sub_4BE980(fd, &m, 4);
         if (m > 0) {
-            field_30 = (int*)sub_5F8F60(m * 4);
-            if (field_30) {
-                sub_4BE980(fd, field_30, m * 4);
-                field_2c = m;
+            index_30 = (int*)sub_5F8F60(m * 4);
+            if (index_30) {
+                sub_4BE980(fd, index_30, m * 4);
+                indexCount_2c = m;
             }
         }
     }
@@ -327,10 +327,10 @@ void TPtList_4A6E60::Clear_4A7690()
     }
     count_0c = 0;
     cap_10 = 0;
-    if (field_30) {
-        sub_5F90B0(field_30);
-        field_30 = 0;
+    if (index_30) {
+        sub_5F90B0(index_30);
+        index_30 = 0;
     }
-    field_2c = 0;
+    indexCount_2c = 0;
     field_28 = 0;
 }

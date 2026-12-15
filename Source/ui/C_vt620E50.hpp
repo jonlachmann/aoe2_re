@@ -11,41 +11,42 @@
 
 // One armour/attack table entry (+0x124 / +0x12C): class, amount.
 struct TMasterAttack {
-    short a;
-    short b;
+    short cls;              // +0x00 armour/attack class
+    short amount;           // +0x02
 };
 
+// engine: RGE_Master_Combat_Object (type 50; DAT order, text format 0x652db4, attributes 8-22)
 class C_vt620E50 : public C_vt620C7C {
 public:
-    GPTR(void) f11c;        // +0x11c projectile/unit type (saved as its +0x72 id)
-    unsigned char f120;     // +0x120 default armour
+    GPTR(S4779C8) attack_graphic_11c; // +0x11c attack graphic (graphics table; saved as its +0x72 id)
+    unsigned char base_armor_120;     // +0x120 default armour
     char pad121;
-    short f122;             // +0x122 armour entry count
-    GPTR(TMasterAttack) f124; // +0x124 armour entries
-    short f128;             // +0x128 attack entry count
+    short armor_count_122;             // +0x122 armour entry count
+    GPTR(TMasterAttack) armors_124; // +0x124 armour entries
+    short attack_count_128;             // +0x128 attack entry count
     short pad12a;
-    GPTR(TMasterAttack) f12c; // +0x12c attack entries
-    short f130;             // +0x130
+    GPTR(TMasterAttack) attacks_12c; // +0x12c attack entries
+    short terrain_defense_130;             // +0x130
     short pad132;
-    float f134;             // +0x134
-    float f138;             // +0x138
-    char f13c;              // +0x13c
+    float max_range_134;             // +0x134
+    float blast_width_138;             // +0x138
+    char blast_level_13c;              // +0x13c
     char pad13d[3];
-    float f140;             // +0x140
-    short f144;             // +0x144
-    short f146;             // +0x146
-    char f148;              // +0x148
+    float reload_time_140;             // +0x140
+    short projectile_144;             // +0x144
+    short accuracy_146;             // +0x146
+    char tower_mode_148;              // +0x148
     char pad149;
-    short f14a;             // +0x14a
-    int f14c;               // +0x14c
-    int f150;               // +0x150
-    int f154;               // +0x154
-    int f158;               // +0x158
-    short f15c;             // +0x15c
-    short f15e;             // +0x15e
-    float f160;             // +0x160
-    float f164;             // +0x164
-    float f168;             // +0x168
+    short frame_delay_14a;             // +0x14a
+    float weapon_offset_x_14c;               // +0x14c
+    float weapon_offset_y_150;               // +0x150
+    float weapon_offset_z_154;               // +0x154
+    float min_range_158;               // +0x158
+    short displayed_armor_15c;             // +0x15c
+    short displayed_attack_15e;             // +0x15e
+    float displayed_range_160;             // +0x160
+    float displayed_reload_164;             // +0x164
+    float accuracy_dispersion_168;             // +0x168
 
     C_vt620E50* D_474D70(int flags);
     int Copy_474F00(C_vt620E50* src);
@@ -58,7 +59,7 @@ public:
     void Set_475D00(float v, int id);       // slot +0x08
     void Add_475E70(float v, int id);       // slot +0x0C
     void Mul_476090(float v, int id);       // slot +0x10
-    void* Vt_4759D0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void* Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
     void Write_476350(int fd);
     void Save_476450(int fd);
     int Damage_476620(C_vt620E50* attacker);

@@ -7,10 +7,10 @@ void C_vt61D890::F_416D20()
 {
     if (target_34 == -1)
         return;
-    field_58 = target_34;
-    field_5c = field_38;
+    prevTarget_58 = target_34;
+    prevTargetType_5C = targetType_38;
     target_34 = -1;
-    field_38 = -1;
+    targetType_38 = -1;
     tx_3c = -1.0f;
     ty_40 = -1.0f;
     tz_44 = -1.0f;
@@ -21,15 +21,15 @@ void C_vt61D890::F_416D20()
 MATCH_FUNC(0x416D50)
 void C_vt61D890::F_416D50(int id, float x, float y, float z)
 {
-    field_58 = target_34;
-    field_5c = field_38;
+    prevTarget_58 = target_34;
+    prevTargetType_5C = targetType_38;
     target_34 = id;
     tx_3c = x;
     ty_40 = y;
     tz_44 = z;
     O416D50* o = ((U416D50*)unit_04)->owner_0c->world_8c->Get_5EA420(id);
     if (o != 0)
-        field_38 = o->master_08->field_16;
+        targetType_38 = o->master_08->field_16;
 }
 #include "../sim/C_cluster_411D20.hpp"
 #include "../sim/S62AExpert.hpp"
@@ -134,13 +134,13 @@ public:
 // +0x16C/+0x170 floats, then on stance 3 with either of the two town
 // coordinates call slot +0x54(1) and reset the snapshot.
 MATCH_FUNC(0x4174A0)
-void C_vt61D890::M_4174A0(char a1)
+void C_vt61D890::SetStance_4174A0(char a1)
 {
-    mode_169 = a1;
+    stance_169 = a1;
     VtU588830* u = (VtU588830*)unit_04;
     hx_16c = u->x_38;
     hy_170 = u->y_3c;
-    if (a1 == 3 && (order_28 == 0x2bc || field_30 == 0x258)) {
+    if (a1 == 3 && (order_28 == 0x2bc || action_30 == 0x258)) {
         V_54(1);
         F_416D20();
     }

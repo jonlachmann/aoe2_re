@@ -42,100 +42,106 @@ struct RmsLand6239A8 {
     int terrain_04;               // +0x04 terrain_type
     int x_08;                     // +0x08 land_position x
     int y_0c;                     // +0x0C land_position y
-    int f10;                      // +0x10 (0x16)
-    int f14;                      // +0x14 (0x1F)
-    unsigned char b18;            // +0x18 (0x1C/0x1D/0x1E)
+    int base_size_10;                      // +0x10 (0x16)
+    int zone_avoid_14;                      // +0x14 (0x1F)
+    unsigned char zone_18;            // +0x18 (0x1C/0x1D/0x1E)
     char pad_19[3];
-    int f1c;                      // +0x1C (0x49)
+    int clumping_1c;                      // +0x1C (0x49)
     int left_20;                  // +0x20 left_border
     int top_24;                   // +0x24 top_border
     int right_28;                 // +0x28 right_border
     int bottom_2c;                // +0x2C bottom_border
-    unsigned char b30;            // +0x30 (0x1B)
+    unsigned char fuzziness_30;            // +0x30 (0x1B)
     char pad_31[3];
 };
-// Per-land 16-byte entry at +0x2691C (M_4C8A60 sets +8/+0xC).
-// The other 99-entry tables M_4C5AF0 finalises (scaled by the map size or
+// Per-land 16-byte entry at +0x2691C (SetLand_4C8A60 sets +8/+0xC).
+// The other 99-entry tables PrepareLands_4C5AF0 finalises (scaled by the map size or
 // filled from the placed lands):
 struct RmsPt6239A8 { int x; int y; };
 struct RmsPt3_6239A8 { int x; int y; int c; };
 struct RmsQuad6239A8 { int x; int y; int c; int d; };
 struct RmsElev6239A8 {            // +0x15C, 0x18 bytes
-    int f00;                      // +0x00 (kind 1: scaled)
-    int f04;
-    int f08;                      // +0x08 (kind 2: scaled)
+    int tiles_00;                      // +0x00 (kind 1: scaled)
+    int height_04;
+    int clumps_08;                      // +0x08 (kind 2: scaled)
     int f0c;
     int f10;
-    int f14;
+    int base_terrain_14;
 };
 struct RmsArea6239A8 {            // +0x10DC, 0x59C bytes
     RmsPt6239A8 pts[99];          // +0x000
     int count_318;                // +0x318
     char pad_31c[0x59c - 0x31c];
 };
-struct RmsTerr6239A8 {            // +0x23C34, 0x2C bytes
-    int f00;                      // +0x00 (>0: per 10000 of the map, <0: per -100)
+struct RmsTerr6239A8 {            // +0x23C34, 0x2C bytes (create_terrain)
+    int amount_00;                // +0x00 land_percent / number_of_tiles (>0: per 10000 of the map, <0: per -100)
     int f04;
-    int f08;
-    int f0c;                      // +0x0C (kind 2: scaled)
-    char pad_10[0x2c - 0x10];
+    int terrain_08;               // +0x08 create_terrain argument
+    int clumps_0c;                // +0x0C number_of_clumps (kind 2: scaled)
+    int spacing_10;               // +0x10 spacing_to_other_terrain_types
+    int base_terrain_14;          // +0x14 base_terrain
+    int clumping_18;              // +0x18 clumping_factor
+    int avoid_players_1c;         // +0x1C set_avoid_player_start_areas
+    int min_height_20;            // +0x20 height_limits
+    int max_height_24;            // +0x24
+    int flat_only_28;             // +0x28 set_flat_terrain_only
 };
 struct RmsLandPos6239A8 {
     int x_00;                     // +0x00
     int y_04;                     // +0x04
-    int f08;                      // +0x08
-    int f0c;                      // +0x0C
+    int land_id_08;                      // +0x08
+    int player_0c;                      // +0x0C
 };
 
 class C_vt6239A8 : public C_cluster_4BF6B0 {
 public:
     char buf_38[0x104];          // +0x38..+0x13C string buffer
-    int field_13c;               // +0x13C
+    int script_id_13c;               // +0x13C
     RmsWorld6239A8* world_140;   // +0x140 game world
-    int field_144;               // +0x144
-    int field_148;               // +0x148
-    int field_14c;               // +0x14C
-    int field_150;               // +0x150
-    int field_154;               // +0x154
-    int field_158;               // +0x158
+    int elev_gen_144;               // +0x144
+    int connect_gen_148;               // +0x148
+    int terrain_gen_14c;               // +0x14C
+    int object_gen_150;               // +0x150
+    int cliff_gen_154;               // +0x154
+    int land_gen_158;               // +0x158
     // +0x15C..+0x2691B: the first parser block (0xF80 bytes) and the
     // +0x10DC/+0x23C34/+0x25370 memset regions of Init_4C5A50.
     RmsElev6239A8 elev_15c[99];       // +0x15C
     int elev_count_aa4;               // +0xAA4
     RmsQuad6239A8 quad_aa8[99];       // +0xAA8
     int quad_count_10d8;              // +0x10D8
-    RmsArea6239A8 area_10dc[99];      // +0x10DC
-    int area_count_23c30;             // +0x23C30
+    RmsArea6239A8 connect_10dc[99];      // +0x10DC
+    int connect_count_23c30;             // +0x23C30
     RmsTerr6239A8 terr_23c34[99];     // +0x23C34
     int terr_count_24d38;             // +0x24D38
     RmsQuad6239A8 quad_24d3c[99];     // +0x24D3C
     int quad_count_2536c;             // +0x2536C
     char pad_25370[0x2691c - 0x25370];
-    // +0x26924/+0x26928 (f08/f0c): per-index pair selected by M_4C8A60 (`this + a1*16`).
+    // +0x26924/+0x26928 (land_id_08/clumps_0c): per-index pair selected by SetLand_4C8A60 (`this + a1*16`).
     RmsLandPos6239A8 pos_2691c[99];   // +0x2691C
-    int field_26f4c;             // +0x26F4C
-    int field_26f50;             // +0x26F50
-    int field_26f54;             // +0x26F54
-    int field_26f58;             // +0x26F58
-    int field_26f5c;             // +0x26F5C
-    int field_26f60;             // +0x26F60
-    int field_26f64;             // +0x26F64
-    int field_26f68;             // +0x26F68
-    // +0x27414..+0x2884B: the 52-byte record array filled by M_4C8A60, reset
+    int pos_count_26f4c;             // +0x26F4C
+    int cliff_min_count_26f50;             // +0x26F50
+    int cliff_max_count_26f54;             // +0x26F54
+    int cliff_min_len_26f58;             // +0x26F58
+    int cliff_max_len_26f5c;             // +0x26F5C
+    int cliff_curliness_26f60;             // +0x26F60
+    int cliff_terrain_dist_26f64;             // +0x26F64
+    int cliff_spacing_26f68;             // +0x26F68
+    // +0x27414..+0x2884B: the 52-byte record array filled by SetLand_4C8A60, reset
     // by Init_4C5A50 (0x1438 bytes).
     RmsPt3_6239A8 pt_26f6c[99];  // +0x26F6C land positions (c = 0xF)
     int pt_count_27410;          // +0x27410
     RmsLand6239A8 land_27414[99];  // +0x27414
     int land_count_28830;        // +0x28830
-    unsigned char b_28834;       // +0x28834
+    unsigned char base_terrain_28834;       // +0x28834
     char pad_28835[0x2884c - 0x28835];
     // Sub-generator enables, set by the 0x4C81C0 frames of reference.
-    unsigned char flag_2884c;    // +0x2884C frame 0x4F (elevation)
-    unsigned char flag_2884d;    // +0x2884D frame 0x3E (areas)
-    unsigned char flag_2884e;    // +0x2884E frame 0x2A (terrain)
-    unsigned char flag_2884f;    // +0x2884F frame 0x2F (objects)
-    unsigned char flag_28850;    // +0x28850 frame 0x22 (cliffs)
-    unsigned char flag_28851;    // +0x28851 frame 0x11 (lands)
+    unsigned char use_elev_2884c;    // +0x2884C frame 0x4F (elevation)
+    unsigned char use_connect_2884d;    // +0x2884D frame 0x3E (areas)
+    unsigned char use_terrain_2884e;    // +0x2884E frame 0x2A (terrain)
+    unsigned char use_objects_2884f;    // +0x2884F frame 0x2F (objects)
+    unsigned char use_cliffs_28850;    // +0x28850 frame 0x22 (cliffs)
+    unsigned char use_lands_28851;    // +0x28851 frame 0x11 (lands)
     char pad_28852[2];
     RmsCmd_4C7900* cmds_28854;   // +0x28854 RMS command name tree root
     RmsCmd_4C7900* label_28858;  // +0x28858 last label hit by 0x4C7420/0x4C74C0
@@ -152,54 +158,54 @@ public:
     int random_state_2f124[(0x2f2b4 - 0x2f124) / 4]; // +0x2F124
     int land_first_2f2b4;        // +0x2F2B4 current land range (first, last)
     int land_last_2f2b8;         // +0x2F2B8
-    unsigned char b_2f2bc;       // +0x2F2BC create_player_lands
-    unsigned char b_2f2bd;       // +0x2F2BD create_land
+    unsigned char player_lands_2f2bc;       // +0x2F2BC create_player_lands
+    unsigned char single_land_2f2bd;       // +0x2F2BD create_land
     char pad_2f2be[2];
-    int arr_2f2c0[99];           // +0x2F2C0 per-land min distance (M_4C8A60 sets -1)
-    int field_2f44c;             // +0x2F44C
+    int min_dist_2f2c0[99];           // +0x2F2C0 per-land min distance (SetLand_4C8A60 sets -1)
+    int terrain_cur_2f44c;             // +0x2F44C
     unsigned char terr_kind_2f450[100];  // +0x2F450
-    int field_2f4b4;             // +0x2F4B4
-    int field_2f4b8;             // +0x2F4B8
+    int elev_first_2f4b4;             // +0x2F4B4
+    int elev_last_2f4b8;             // +0x2F4B8
     int elev_kind_2f4bc[99];     // +0x2F4BC
     int field_2f648;             // +0x2F648
-    int field_2f64c;             // +0x2F64C
-    int area_kind_2f650[99];     // +0x2F650 (0x3F..0x42)
+    int connect_cur_2f64c;             // +0x2F64C
+    int connect_kind_2f650[99];     // +0x2F650 (0x3F..0x42)
     // Parsed arguments of the current command (0x4C7900, by argument type).
-    int arg_int_2f7dc[4];        // +0x2F7DC int arguments (M_4C8E20 copies [0])
+    int arg_int_2f7dc[4];        // +0x2F7DC int arguments (CliffGeneration_4C8E20 copies [0])
     char arg_str_2f7ec[4][100];  // +0x2F7EC word arguments
     RmsCmd_4C7900* arg_cmd_2f97c[4];   // +0x2F97C command-reference arguments
 
     char Init_4C5540(char* s, int v);  // member-shaped, helper ctor below
-    char Gen_4C56B0();
+    char Generate_4C56B0();
     void Init_4C5A50();
-    void M_4C5AF0();
+    void PrepareLands_4C5AF0();
     // RMS script parser (0x4C65B0..0x4C81C0).
-    void sub_4C65B0();
-    void sub_4C6DE0(int a, char* s);
-    int sub_4C6E50(char* s, char a);
-    char sub_4C70C0(int tok, char* out);
-    char sub_4C70E0(char* tok, RmsCmd_4C7900** out);
-    char sub_4C7190(int tok, int* out);
-    char sub_4C7220(int tok, char* out);
-    char sub_4C7420(int tok, char* out);
-    char sub_4C74C0(int tok, RmsCmd_4C7900** out);
-    void sub_4C7540(char* s, int a, int b, int c, int d, int e, int f);
-    void sub_4C7620(int a, int b, int c, int d, int e, int f);
-    void sub_4C7660(char* s, int a, int b, int c, int d, int e, int f);
-    RmsCmd_4C7900* sub_4C7730(RmsCmd_4C7900* p, int n, char dir);
-    int sub_4C77F0(char* a, char* b);
-    RmsCmd_4C7900* sub_4C7870(char* s);
-    void sub_4C78B0(RmsCmd_4C7900** pp);
-    char Parse_4C7900(int tok, RmsCmd_4C7900* cmd);
-    void sub_4C81C0(int id);
-    char M_4C82B0(RmsCmd_4C7900* a1);
-    char Cmd14_4C82E0(RmsCmd_4C7900* c);    // slot +0x14
-    void M_4C8A60(int a1, int a2);
-    char M_4C8B20(RmsCmd_4C7900* a1);
-    char M_4C8E20(RmsCmd_4C7900* a1);
-    char M_4C94B0(RmsCmd_4C7900* a1);
-    char M_4C96D0(RmsCmd_4C7900* a1);
-    void sub_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class
+    void DefineCommands_4C65B0();
+    void LoadScript_4C6DE0(int a, char* s);
+    int ParseText_4C6E50(char* s, char a);
+    char ReadWord_4C70C0(int tok, char* out);
+    char ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out);
+    char ReadInt_4C7190(int tok, int* out);
+    char ReadString_4C7220(int tok, char* out);
+    char ReadName_4C7420(int tok, char* out);
+    char ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out);
+    void DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f);
+    void AddCommand_4C7620(int a, int b, int c, int d, int e, int f);
+    void InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f);
+    RmsCmd_4C7900* BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir);
+    int CompareNames_4C77F0(char* a, char* b);
+    RmsCmd_4C7900* FindCommand_4C7870(char* s);
+    void FreeTree_4C78B0(RmsCmd_4C7900** pp);
+    char ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd);
+    void SetFrame_4C81C0(int id);
+    char PlayerSetup_4C82B0(RmsCmd_4C7900* a1);
+    char LandGeneration_4C82E0(RmsCmd_4C7900* c);    // slot +0x14
+    void SetLand_4C8A60(int a1, int a2);
+    char TerrainGeneration_4C8B20(RmsCmd_4C7900* a1);
+    char CliffGeneration_4C8E20(RmsCmd_4C7900* a1);
+    char ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1);
+    char ElevationGeneration_4C96D0(RmsCmd_4C7900* a1);
+    void TerrainGeneration_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class
     C_vt6239A8* D_4C5620(int flags);   // 0x4C5620 scalar deleting dtor (slot 0)
     void Init_4C8204(int unused);
     void Init_4C8222(int unused);

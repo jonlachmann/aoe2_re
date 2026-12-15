@@ -73,9 +73,9 @@ MATCH_FUNC(0x544DB0)
 C_vt628998_544DB0::~C_vt628998_544DB0()
 {
     if (State() == 6) {
-        C_vt62D238* w = g_6645c4->field_41c;
+        C_vt62D238* w = g_6645c4->world_41C;
         if (!w->game_state_29)
-            ((C_vt628998*)this)->M_544FD0();
+            ((C_vt628998*)this)->Stop_544FD0();
     }
 }
 #endif
@@ -85,21 +85,21 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
 #include "sim/TActionView.hpp"
 extern float g_6289f8;
 MATCH_FUNC(0x544E20)
-void C_vt628998::M_544E20(char a)
+void C_vt628998::Activate_544E20(char a)
 {
     if (!a)
         return;
     TActRes* r = unit_08->player_0c->res_a8;
     if (r->f[1] < g_6289f8) {
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
         return;
     }
     r->f[1] = r->f[1] - g_6289f8;
-    SetCode_5C(6);
+    SetState_5C(6);
 }
 
 MATCH_FUNC(0x544E70)
-void C_vt628998::M_544E70(unsigned char v)
+void C_vt628998::SetState_544E70(unsigned char v)
 {
     state_0c = v;
     if (v == 6) {
@@ -192,7 +192,7 @@ char C_vt628998::Update_544EA0()
 {
     switch (state_0c) {
     case 13:
-        SetCode_5C(1);
+        SetState_5C(1);
         return 3;
     case 6: {
         float rate;
@@ -218,10 +218,10 @@ char C_vt628998::Update_544EA0()
             u->Load_88(4, v + 5.0f);
             ((U544EA0Unit*)unit_08)->Done_360();
             ((U544EA0Unit*)unit_08)->owner_0c->AddAttr_78(4, 5.0f, 0);
-            SetCode_5C(1);
+            SetState_5C(1);
             U544EA0Player* p = ((U544EA0Unit*)unit_08)->owner_0c;
             if (p->id_9c == p->world_8c->viewed_94)
-                g_6645c4->M_4222C0(0x13, 0, 0);
+                g_6645c4->PlaySound_4222C0(0x13, 0, 0);
             return 1;
         }
         break;
@@ -233,9 +233,9 @@ char C_vt628998::Update_544EA0()
 }
 
 MATCH_FUNC(0x544FD0)
-int C_vt628998::M_544FD0()
+int C_vt628998::Stop_544FD0()
 {
-    SetCode_5C(1);
+    SetState_5C(1);
     C544FD0* c = ((A544FD0*)unit_08)->field_c->field_a8;
     float t = c->field_4;
     t += g_6289F8;

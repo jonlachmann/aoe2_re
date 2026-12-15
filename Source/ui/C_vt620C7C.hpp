@@ -11,7 +11,7 @@
 // loader 0x58A160): count entries, each with its id at +6.
 struct TMasterActEntry {
     char pad0[4];
-    char f4;                // +0x04
+    char is_default_04;                // +0x04
     char pad5;
     short id;               // +0x06
 };
@@ -25,20 +25,21 @@ public:
     void Load_58A160(int fd, void** tbl2, void** tbl3);
 };
 
+// engine: RGE_Master_Action_Object (type 40; fields in DAT order, text format 0x652d88)
 class C_vt620C7C : public C_vt621110 {
 public:
-    GPTR(TMasterActList) field_F8; // +0xF8 action list (world table +0x18C by id)
-    short field_FC;               // +0xFC first action entry with +4 set
+    GPTR(TMasterActList) actions_F8; // +0xF8 action list (world table +0x18C by id)
+    short default_task_FC;               // +0xFC first action entry with +4 set
     char pad_FE[2];
-    float field_100;              // +0x100 ('%f' in the text dump)
-    float field_104;              // +0x104 ('%f')
-    short field_108;              // +0x108
-    short field_10A;              // +0x10A
-    char field_10C;               // +0x10C
+    float search_radius_100;              // +0x100 ('%f' in the text dump)
+    float work_rate_104;              // +0x104 ('%f')
+    short drop_site_108;              // +0x108
+    short drop_site2_10A;              // +0x10A
+    char task_swap_group_10C;               // +0x10C
     char pad_10D[3];
-    GPTR(C_cluster_51FB60) field_110; // +0x110 sound manager
-    GPTR(C_cluster_51FB60) field_114; // +0x114 sound manager
-    char field_118;               // +0x118
+    GPTR(C_cluster_51FB60) attack_sound_110; // +0x110 sound manager
+    GPTR(C_cluster_51FB60) move_sound_114; // +0x114 sound manager
+    char run_pattern_118;               // +0x118
     char pad_119[3];
 
     int Copy_473E40(C_vt620C7C* src);
@@ -48,15 +49,15 @@ public:
     C_vt620C7C* Clone_474390();
     TMasterActEntry* FindAct_474430(int id);
     void Save_4745D0(int fd);
-    void Vt_474480(C_vt620C7C* src);
-    void Vt_474510(float v, char id);
-    void Vt_474550(float v, int id);
-    void Vt_474590(float v, int id);
-    void Vt_4746F0(int a1);
-    void Vt_474740(int a1);
-    void* Vt_474260();
-    void* Vt_4742C0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
-    int M_474400(short id);
+    void Update_474480(C_vt620C7C* src);
+    void Set_474510(float v, char id);
+    void Add_474550(float v, int id);
+    void Mul_474590(float v, int id);
+    void PlayAttackSound_4746F0(int a1);
+    void PlayMoveSound_474740(int a1);
+    void* MakeActList_474260();
+    void* Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    int GetAct_474400(short id);
     C_vt620C7C* D_473CB0(int flags);   // 0x473CB0 scalar deleting dtor
     void Save_474610(int fd);
 };

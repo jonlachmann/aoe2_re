@@ -9,5 +9,5 @@ public:
     char pad_00[0x20];
     char field_20;                // +0x20 copy destination
 
-    void M_5203C0(char* src);
+    void SetName_5203C0(char* src);
 };

@@ -66,10 +66,10 @@ C_vt629E10_583FA0::C_vt629E10_583FA0(C_vt61CE24* unit, int b) : C_cluster_411D20
     }
     period_13c = 0xfa0;
     ResetTimer_416E60();
-    *(float*)&f1a0 = unit->field_38;
-    home_y_1a4 = unit->field_3C;
-    home_z_1a8 = unit->field_40;
-    if (((T583FA0Type*)unit->field_08)->class_16 == 0x3b)
+    *(float*)&f1a0 = unit->world_x_38;
+    home_y_1a4 = unit->world_y_alias_3c;
+    home_z_1a8 = unit->world_z_40;
+    if (((T583FA0Type*)unit->master_08)->class_16 == 0x3b)
         f169 = 0;
 }
 
@@ -131,17 +131,17 @@ extern "C" int __cdecl rand_5FCA45();
 MATCH_FUNC(0x584300)
 int C_vt629E10::Update_584300(int a1)
 {
-    if (((T584300Type*)unit_04->field_08)->class_16 == 0x3b) {
-        if (((T584300Type*)unit_04->field_08)->id_10 != 0x2c0 && !unit_04->field_20 && field_28 == -1
-            && ((T584300Owner*)unit_04->field_0C)->F_48F970()) {
-            T584300Owner* o = (T584300Owner*)unit_04->field_0C;
+    if (((T584300Type*)unit_04->master_08)->class_16 == 0x3b) {
+        if (((T584300Type*)unit_04->master_08)->id_10 != 0x2c0 && !unit_04->inside_obj_20 && field_28 == -1
+            && ((T584300Owner*)unit_04->owner_int_0c)->F_48F970()) {
+            T584300Owner* o = (T584300Owner*)unit_04->owner_int_0c;
             T584300Found* r;
             if (o->count_a18 > 0)
-                r = o->finder_78->Find_49A920(0x52, unit_04->field_38, unit_04->field_3C, 1, 2, 0);
+                r = o->finder_78->Find_49A920(0x52, unit_04->world_x_38, unit_04->world_y_alias_3c, 1, 2, 0);
             else if (o->count_a4e > 0)
-                r = o->finder_78->Find_49A920(0x6d, unit_04->field_38, unit_04->field_3C, 1, 2, 0);
+                r = o->finder_78->Find_49A920(0x6d, unit_04->world_x_38, unit_04->world_y_alias_3c, 1, 2, 0);
             else if (o->count_fb8 > 0)
-                r = o->finder_78->Find_49AAD0(0x34, unit_04->field_38, unit_04->field_3C, 1, 2, 0);
+                r = o->finder_78->Find_49AAD0(0x34, unit_04->world_x_38, unit_04->world_y_alias_3c, 1, 2, 0);
             else
                 return 5;
             if (r)
@@ -150,29 +150,29 @@ int C_vt629E10::Update_584300(int a1)
     } else {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            T584300Found* obj = ((T584300Owner*)unit_04->field_0C)->world_8c->Get_5EA420(id);
+            T584300Found* obj = ((T584300Owner*)unit_04->owner_int_0c)->world_8c->Get_5EA420(id);
             if (obj) {
                 float r = (float)unit_04->Get_48E2D0() * 3.0f;
-                float dx = obj->x_38 - unit_04->field_38;
-                float dy = obj->y_3c - unit_04->field_3C;
+                float dx = obj->x_38 - unit_04->world_x_38;
+                float dy = obj->y_3c - unit_04->world_y_alias_3c;
                 float len = (float)sqrt(dy * dy + dx * dx);
                 float sx = -(dx / len * r);   // a named step keeps fchs; fadd
                 float sy = -(dy / len * r);
-                V_98(sx + unit_04->field_38, sy + unit_04->field_3C, unit_04->field_40, 1);
+                V_98(sx + unit_04->world_x_38, sy + unit_04->world_y_alias_3c, unit_04->world_z_40, 1);
                 return 6;
             }
         } else if (rand_5FCA45() % 7 == 0) {
             float hx = home_x_1a0;
             float hy = home_y_1a4;
-            float dx = unit_04->field_38 - hx;
-            float dy = unit_04->field_3C - hy;
+            float dx = unit_04->world_x_38 - hx;
+            float dy = unit_04->world_y_alias_3c - hy;
             if ((float)sqrt(dy * dy + dx * dx) > 2.0f) {
-                V_8C(hx, hy, unit_04->field_40, 0.5f, 1, 1);
+                V_8C(hx, hy, unit_04->world_z_40, 0.5f, 1, 1);
                 return 6;
             }
             int rx = rand_5FCA45() % 6 - 3;
             int ry = rand_5FCA45() % 6 - 3;
-            V_8C(rx + unit_04->field_38, ry + unit_04->field_3C, unit_04->field_40, 0.5f, 1, 1);
+            V_8C(rx + unit_04->world_x_38, ry + unit_04->world_y_alias_3c, unit_04->world_z_40, 0.5f, 1, 1);
             return 6;
         }
     }

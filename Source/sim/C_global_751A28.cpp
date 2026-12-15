@@ -25,7 +25,7 @@ struct Type5685F0 { char pad_00[0x10]; short id_10; char pad_12[4]; short class_
 struct Owner5685F0 { char pad_00[0x9c]; int id_9c; };
 struct Obj5685F0 { char pad_00[8]; Type5685F0* type_08; Owner5685F0* owner_0c; };
 extern float g_61d990;   // 100.0f
-static inline C_vt62D238* W() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W() { return g_6645c4->world_41C; }
 WIP_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {

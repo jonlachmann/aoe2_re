@@ -469,35 +469,35 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x589AF0)
 S589AF0* S589AF0::Init_589AF0(short id)
 {
-    field_02 = id;
+    taskId_02 = id;
     kind_00 = 1;
-    field_04 = 0;
+    isDefault_04 = 0;
     id_06 = 0;
     class_08 = 0;
     type_0a = 0;
     terrain_0e = -1;
-    field_14 = -1;
-    field_16 = -1;
-    field_18 = -1;
-    field_1a = -1;
-    field_1c = 0;
-    field_20 = 0;
-    field_24 = 0;
-    field_28 = 0;
-    field_2c = 0;
+    resIn_14 = -1;
+    resMult_16 = -1;
+    resOut_18 = -1;
+    resUnused_1a = -1;
+    workValue1_1c = 0;
+    workValue2_20 = 0;
+    workRange_24 = 0;
+    autoSearch_28 = 0;
+    searchWait_2c = 0;
     weak_0c = 0;
-    field_0d = 0;
-    field_30 = 0;
-    field_32 = 0;
+    combatLevel_0d = 0;
+    gatherType_30 = 0;
+    workFlag2_32 = 0;
     kind_10 = 0;
     live_11 = 0;
-    field_12 = 0;
-    ref_34 = 0;
-    ref_38 = 0;
-    ref_3c = 0;
-    ref_40 = 0;
-    ref_44 = 0;
-    ref_48 = 0;
+    pickForBuild_12 = 0;
+    moveGfx_34 = 0;
+    procGfx_38 = 0;
+    workGfx_3c = 0;
+    carryGfx_40 = 0;
+    gatherSnd_44 = 0;
+    depositSnd_48 = 0;
     return this;
 }
 
@@ -509,40 +509,40 @@ MATCH_FUNC(0x589B70)
 void S589AF0::Load_589B70(int fd, void** tab_a, void** tab_b)
 {
     short id;
-    sub_4BE980(fd, (char*)&field_02, 2);
-    sub_4BE980(fd, (char*)&field_04, 1);
+    sub_4BE980(fd, (char*)&taskId_02, 2);
+    sub_4BE980(fd, (char*)&isDefault_04, 1);
     sub_4BE980(fd, (char*)&id_06, 2);
     sub_4BE980(fd, (char*)&class_08, 2);
     sub_4BE980(fd, (char*)&type_0a, 2);
     sub_4BE980(fd, (char*)&terrain_0e, 2);
-    sub_4BE980(fd, (char*)&field_14, 2);
-    sub_4BE980(fd, (char*)&field_16, 2);
-    sub_4BE980(fd, (char*)&field_18, 2);
-    sub_4BE980(fd, (char*)&field_1a, 2);
-    sub_4BE980(fd, (char*)&field_1c, 4);
-    sub_4BE980(fd, (char*)&field_20, 4);
-    sub_4BE980(fd, (char*)&field_24, 4);
-    sub_4BE980(fd, (char*)&field_28, 1);
-    sub_4BE980(fd, (char*)&field_2c, 4);
+    sub_4BE980(fd, (char*)&resIn_14, 2);
+    sub_4BE980(fd, (char*)&resMult_16, 2);
+    sub_4BE980(fd, (char*)&resOut_18, 2);
+    sub_4BE980(fd, (char*)&resUnused_1a, 2);
+    sub_4BE980(fd, (char*)&workValue1_1c, 4);
+    sub_4BE980(fd, (char*)&workValue2_20, 4);
+    sub_4BE980(fd, (char*)&workRange_24, 4);
+    sub_4BE980(fd, (char*)&autoSearch_28, 1);
+    sub_4BE980(fd, (char*)&searchWait_2c, 4);
     sub_4BE980(fd, (char*)&weak_0c, 1);
-    sub_4BE980(fd, (char*)&field_0d, 1);
-    sub_4BE980(fd, (char*)&field_30, 2);
-    sub_4BE980(fd, (char*)&field_32, 2);
+    sub_4BE980(fd, (char*)&combatLevel_0d, 1);
+    sub_4BE980(fd, (char*)&gatherType_30, 2);
+    sub_4BE980(fd, (char*)&workFlag2_32, 2);
     sub_4BE980(fd, (char*)&kind_10, 1);
     sub_4BE980(fd, (char*)&live_11, 1);
-    sub_4BE980(fd, (char*)&field_12, 1);
+    sub_4BE980(fd, (char*)&pickForBuild_12, 1);
     sub_4BE980(fd, (char*)&id, 2);
-    ref_34 = (id == -1) ? 0 : tab_a[id];
+    moveGfx_34 = (id == -1) ? 0 : tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    ref_38 = (id == -1) ? 0 : tab_a[id];
+    procGfx_38 = (id == -1) ? 0 : tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    ref_3c = (id == -1) ? 0 : tab_a[id];
+    workGfx_3c = (id == -1) ? 0 : tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    ref_40 = (id == -1) ? 0 : tab_a[id];
+    carryGfx_40 = (id == -1) ? 0 : tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    ref_44 = (id == -1) ? 0 : tab_b[id];
+    gatherSnd_44 = (id == -1) ? 0 : tab_b[id];
     sub_4BE980(fd, (char*)&id, 2);
-    ref_48 = (id == -1) ? 0 : tab_b[id];
+    depositSnd_48 = (id == -1) ? 0 : tab_b[id];
 }
 
 // 0x589D90 — text form of 0x589B70: one fscanf line ("%hd ... %f ...", 28
@@ -553,24 +553,24 @@ void S589AF0::LoadText_589D90(void* f, void** tab_a, void** tab_b)
     short b04, b0c, b0d, b28, b10, b11, b12;
     short i0, i1, i2, i3, i4, i5;
     fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %f %f %f %hd %f %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd",
-        &field_02, &b04, &id_06, &class_08,
-        &type_0a, &terrain_0e, &field_14, &field_16, &field_18, &field_1a,
-        &field_1c, &field_20, &field_24, &b28, &field_2c, &b0c, &b0d,
-        &field_30, &field_32, &b10, &b11, &b12,
+        &taskId_02, &b04, &id_06, &class_08,
+        &type_0a, &terrain_0e, &resIn_14, &resMult_16, &resOut_18, &resUnused_1a,
+        &workValue1_1c, &workValue2_20, &workRange_24, &b28, &searchWait_2c, &b0c, &b0d,
+        &gatherType_30, &workFlag2_32, &b10, &b11, &b12,
         &i0, &i1, &i2, &i3, &i4, &i5);
-    field_04 = (char)b04;
+    isDefault_04 = (char)b04;
     weak_0c = (char)b0c;
-    field_0d = (char)b0d;
-    field_28 = (char)b28;
+    combatLevel_0d = (char)b0d;
+    autoSearch_28 = (char)b28;
     kind_10 = (char)b10;
     live_11 = (char)b11;
-    field_12 = (char)b12;
-    ref_34 = (i0 == -1) ? 0 : tab_a[i0];
-    ref_38 = (i1 == -1) ? 0 : tab_a[i1];
-    ref_3c = (i2 == -1) ? 0 : tab_a[i2];
-    ref_40 = (i3 == -1) ? 0 : tab_a[i3];
-    ref_44 = (i4 == -1) ? 0 : tab_b[i4];
-    ref_48 = (i5 == -1) ? 0 : tab_b[i5];
+    pickForBuild_12 = (char)b12;
+    moveGfx_34 = (i0 == -1) ? 0 : tab_a[i0];
+    procGfx_38 = (i1 == -1) ? 0 : tab_a[i1];
+    workGfx_3c = (i2 == -1) ? 0 : tab_a[i2];
+    carryGfx_40 = (i3 == -1) ? 0 : tab_a[i3];
+    gatherSnd_44 = (i4 == -1) ? 0 : tab_b[i4];
+    depositSnd_48 = (i5 == -1) ? 0 : tab_b[i5];
 }
 
 // 0x589F20 — write the record (0x4BEBD0) field by field in load order, then
@@ -580,39 +580,39 @@ void S589AF0::Save_589F20(int fd)
 {
     short id;
     sub_4BEBD0(fd, &kind_00, 2);
-    sub_4BEBD0(fd, &field_02, 2);
-    sub_4BEBD0(fd, &field_04, 1);
+    sub_4BEBD0(fd, &taskId_02, 2);
+    sub_4BEBD0(fd, &isDefault_04, 1);
     sub_4BEBD0(fd, &id_06, 2);
     sub_4BEBD0(fd, &class_08, 2);
     sub_4BEBD0(fd, &type_0a, 2);
     sub_4BEBD0(fd, &terrain_0e, 2);
-    sub_4BEBD0(fd, &field_14, 2);
-    sub_4BEBD0(fd, &field_16, 2);
-    sub_4BEBD0(fd, &field_18, 2);
-    sub_4BEBD0(fd, &field_1a, 2);
-    sub_4BEBD0(fd, &field_1c, 4);
-    sub_4BEBD0(fd, &field_20, 4);
-    sub_4BEBD0(fd, &field_24, 4);
-    sub_4BEBD0(fd, &field_28, 1);
-    sub_4BEBD0(fd, &field_2c, 4);
+    sub_4BEBD0(fd, &resIn_14, 2);
+    sub_4BEBD0(fd, &resMult_16, 2);
+    sub_4BEBD0(fd, &resOut_18, 2);
+    sub_4BEBD0(fd, &resUnused_1a, 2);
+    sub_4BEBD0(fd, &workValue1_1c, 4);
+    sub_4BEBD0(fd, &workValue2_20, 4);
+    sub_4BEBD0(fd, &workRange_24, 4);
+    sub_4BEBD0(fd, &autoSearch_28, 1);
+    sub_4BEBD0(fd, &searchWait_2c, 4);
     sub_4BEBD0(fd, &weak_0c, 1);
-    sub_4BEBD0(fd, &field_0d, 1);
-    sub_4BEBD0(fd, &field_30, 2);
-    sub_4BEBD0(fd, &field_32, 2);
+    sub_4BEBD0(fd, &combatLevel_0d, 1);
+    sub_4BEBD0(fd, &gatherType_30, 2);
+    sub_4BEBD0(fd, &workFlag2_32, 2);
     sub_4BEBD0(fd, &kind_10, 1);
     sub_4BEBD0(fd, &live_11, 1);
-    sub_4BEBD0(fd, &field_12, 1);
-    id = (ref_34 == 0) ? -1 : *(short*)((char*)ref_34 + 0x72);
+    sub_4BEBD0(fd, &pickForBuild_12, 1);
+    id = (moveGfx_34 == 0) ? -1 : *(short*)((char*)moveGfx_34 + 0x72);
     sub_4BEBD0(fd, &id, 2);
-    id = (ref_38 == 0) ? -1 : *(short*)((char*)ref_38 + 0x72);
+    id = (procGfx_38 == 0) ? -1 : *(short*)((char*)procGfx_38 + 0x72);
     sub_4BEBD0(fd, &id, 2);
-    id = (ref_3c == 0) ? -1 : *(short*)((char*)ref_3c + 0x72);
+    id = (workGfx_3c == 0) ? -1 : *(short*)((char*)workGfx_3c + 0x72);
     sub_4BEBD0(fd, &id, 2);
-    id = (ref_40 == 0) ? -1 : *(short*)((char*)ref_40 + 0x72);
+    id = (carryGfx_40 == 0) ? -1 : *(short*)((char*)carryGfx_40 + 0x72);
     sub_4BEBD0(fd, &id, 2);
-    id = (ref_44 == 0) ? -1 : *(short*)((char*)ref_44 + 0xc);
+    id = (gatherSnd_44 == 0) ? -1 : *(short*)((char*)gatherSnd_44 + 0xc);
     sub_4BEBD0(fd, &id, 2);
-    id = (ref_48 == 0) ? -1 : *(short*)((char*)ref_48 + 0xc);
+    id = (depositSnd_48 == 0) ? -1 : *(short*)((char*)depositSnd_48 + 0xc);
     sub_4BEBD0(fd, &id, 2);
 }
 

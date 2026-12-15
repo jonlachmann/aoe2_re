@@ -1,5 +1,5 @@
 // T51E7F0Entry — the 0x1C-byte SLP shape object (RGE "TShape"): built by
-// 0x51E7F0 (here both as the ctor and as the matched M_51E7F0 body in
+// 0x51E7F0 (here both as the ctor and as the matched Init_51E7F0 body in
 // ui/T51E7F0Entry.cpp), released by 0x51EAE0; 0x51EB90 frame rect,
 // 0x51EC30 hit test and 0x51EFF0 draw (ui/T51E7F0Entry.cpp). One shared
 // declaration for the panel picture/background/button-state/list shapes, the
@@ -26,10 +26,10 @@ struct TShapeRow {
 
 class T51E7F0Entry {
 public:
-    int field_00;                 // +0x00 release mode (1 = malloc'd, 0 = resource)
-    int field_04;                 // +0x04 transfer argument (resource size)
-    void* field_08;               // +0x08 owned per-frame buffer
-    void* field_0c;               // +0x0C SLP data
+    int malloced_00;                 // +0x00 release mode (1 = malloc'd, 0 = resource)
+    int size_04;                 // +0x04 transfer argument (resource size)
+    void* frame_buf_08;               // +0x08 owned per-frame buffer
+    void* slp_0c;               // +0x0C SLP data
     TShapeRow* rows_10;           // +0x10 frame rows (+0x0C + 0x20)
     unsigned char valid_14;       // +0x14 loaded
     char pad_15[0x18 - 0x15];
@@ -38,11 +38,11 @@ public:
 
     T51E7F0Entry(char* name, int id);   // 0x51E7F0
     ~T51E7F0Entry();                    // 0x51EAE0
-    T51E7F0Entry* M_51E7F0(char* name, int id);
+    T51E7F0Entry* Init_51E7F0(char* name, int id);
     T51E7F0Entry* Build_51E9E0(TShapeSrc51E9E0* src);
-    void M_51EAE0();
+    void Dtor_51EAE0();
     bool Size_51EB40(int frame, int* w, int* h);
-    bool M_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
+    bool FrameRect_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
     char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
     char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
     char Draw_51EFF0(TField20Obj* area, int x, int y, int frame, int color); // panel view of the same area
@@ -55,5 +55,5 @@ public:
     void FlushSpan_51F8B0(int* pos, int n);
     void AddSpan_51F910(int start, int end);
     void TrimSpans_51F9B0();
-    char M_51FA10(int index);      // free frame index's cached buffers
+    char FreeCache_51FA10(int index);      // free frame index's cached buffers
 };

@@ -8,11 +8,11 @@ extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // str
 // 0x5502B0 — a unit was created: report it to the AI info/list objects and,
 // unless `flag`, bind it to the first free node of its type.
 MATCH_FUNC(0x5502B0)
-int T5502B0List::M_5502B0(T5502B0Unit* u, int flag)
+int T5502B0List::UnitCreated_5502B0(T5502B0Unit* u, int flag)
 {
 #ifndef MATCHED_NATIVE
     if (((T5502B0Info*)ai_5c0->info_1658)->M_5605B0(u))
-        ((T6296A0List*)ai_5c0->list_1030)->M_5513B0(u, 1);
+        ((T6296A0List*)ai_5c0->list_1030)->UnitPlaced_5513B0(u, 1);
     if (!flag) {
         for (T5502B0Node* n = sentinel_f0.next_6c; n != &sentinel_f0 && n; n = n->next_6c) {
             if (n->Type_48F970() == u->type_8->id_10 && !n->M_40A330()) {
@@ -34,7 +34,7 @@ int T5502B0List::M_5502B0(T5502B0Unit* u, int flag)
 // node of its type): mark it done, record its name/id, drop the per-type
 // count and tell the allied AI players (0x55FF90) and the stats (0x582B90).
 MATCH_FUNC(0x550380)
-int T5502B0List::M_550380(T5502B0Unit* u, int key)
+int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
 {
 #ifndef MATCHED_NATIVE
     int done = 0;
@@ -52,11 +52,11 @@ int T5502B0List::M_550380(T5502B0Unit* u, int key)
             count_f24--;
             counts_5c4[n->Type_48F970()]--;
             int r = ai_5c0->M_410F20(n->Key_47D9F0());
-            for (int i = 1; i < g_6645c4->field_41c->player_count_48; i++) {
+            for (int i = 1; i < g_6645c4->world_41C->player_count_48; i++) {
                 if (i != ai_5c0->diplo_f0->id_9c) {
-                    T5502B0Player* p = (T5502B0Player*)g_6645c4->field_41c->players_4c[i];
+                    T5502B0Player* p = (T5502B0Player*)g_6645c4->world_41C->players_4c[i];
                     if (p->Active_48F970() && ai_5c0->diplo_f0->Ally_1c(i) && p->Ally_1c(ai_5c0->diplo_f0->id_9c))
-                        ((T5502B0Info*)(p->ai_1068 + 0x1658))->M_55FF90(r, 1);
+                        ((T5502B0Info*)(p->ai_1068 + 0x1658))->NoteObject_55FF90(r, 1);
                 }
             }
             ((T5502B0Stats*)ai_5c0->stats_40e4)->M_582B90(r);
@@ -72,7 +72,7 @@ int T5502B0List::M_550380(T5502B0Unit* u, int key)
 // 0x550560 — remove the node with key `key` (resetting it first if it was
 // still pending).
 MATCH_FUNC(0x550560)
-int T5502B0List::M_550560(int key)
+int T5502B0List::RemoveNode_550560(int key)
 {
 #ifndef MATCHED_NATIVE
     int done = 0;

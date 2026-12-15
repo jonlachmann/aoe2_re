@@ -53,15 +53,15 @@ public:
     unsigned char flag_05;        // +5
     char pad_06[8 - 6];
     int field_08;                 // +8
-    TDSound* field_0C;            // +12 IDirectSound
-    TDSoundBuf* field_10;         // +16 primary IDirectSoundBuffer
+    TDSound* dsound_0c;            // +12 IDirectSound
+    TDSoundBuf* primary_buf_10;         // +16 primary IDirectSoundBuffer
     int field_14;                 // +20
     int field_18;                 // +24
     int field_1C;                 // +28
     unsigned char flag_20;        // +32
     char pad_21[292 - 33];
     int field_124;                // +292
-    int field_128;                // +296 HMIXER
+    int hmixer_128;                // +296 HMIXER
     TMixLine line_12C;            // +0x12C MIXERLINEA (wave-out source)
     TMixLineCtrls lctl_1D4;       // +0x1D4 MIXERLINECONTROLSA
     TMixCtrl ctrl_1EC;            // +0x1EC MIXERCONTROLA (volume)
@@ -73,7 +73,7 @@ public:
 
     int Hook_520170(int a1, int a2);    // DirectSound init at 0x520170
     int M_520510();                     // mixer volume probe at 0x520510
-    int M_520470(class C_cluster_520720* s, int a);
+    int QueueSound_520470(class C_cluster_520720* s, int a);
     int Reset_520130();
     int Get_520400();                   // +0x04 flag
     C_cluster_5200F0* M_5200F0(int a1, int a2);

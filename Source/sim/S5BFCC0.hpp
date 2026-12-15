@@ -36,7 +36,7 @@ public:
     T5BF470* Get_5C06B0(int index);
     void Remove_5C06D0(int index);
     int Move_5C07B0(int from, int to);
-    void M_5C0840();         // 0x5C0840 restart the 0x5C0850 iteration
+    void Restart_5C0840();         // 0x5C0840 restart the 0x5C0850 iteration
     char* Next_5C0850(char* is2);
     unsigned char** Names08_47D9F0();  // 0x47D9F0 folded +0x08 getter
     unsigned char** Names0C_47DA00();  // 0x47DA00 folded +0x0C getter

@@ -118,7 +118,7 @@ void S5BFCC0::Tick_5BFF90()
         int n = (int)t;
         accum_20 = t - n;
         for (int i = 0; i < count_18; i++)
-            items_10[i]->M_5BF470(n);
+            items_10[i]->Tick_5BF470(n);
     }
 }
 
@@ -339,7 +339,7 @@ void S5BFCC0::Remove_5C06D0(int index)
         return;
     T5BF470* it = items_10[index];
     if (it) {
-        it->M_5BF270();
+        it->Free_5BF270();
         operator delete(it);
     }
     int i;
@@ -360,7 +360,7 @@ void S5BFCC0::Remove_5C06D0(int index)
             order_14[i]--;
     }
     for (i = 0; i < count_18; i++)
-        items_10[i]->M_5BFC10(index);
+        items_10[i]->FixIndex_5BFC10(index);
 }
 
 MATCH_FUNC(0x5C07A0)
@@ -394,7 +394,7 @@ int S5BFCC0::Move_5C07B0(int from, int to)
 }
 
 MATCH_FUNC(0x5C0840)
-void S5BFCC0::M_5C0840()
+void S5BFCC0::Restart_5C0840()
 {
     int* f = (int*)this;
     f[0x2c / 4] = 999999;
@@ -417,7 +417,7 @@ char* S5BFCC0::Next_5C0850(char* is2)
                         char* text;
                         int id;
                         it->M_5BFBD0(&text, &id);
-                        char* s = g_6645c4->slot08_41C900(id);
+                        char* s = g_6645c4->GetStringStatic_020(id);
                         pos_28++;
                         if (s && *s)
                             return s;

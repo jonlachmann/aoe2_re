@@ -115,5 +115,5 @@ public:
                               int a4, int a5, int a6, short action, int a8);
     TlTask62B214* GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
                                  int a4, int a5, int a6, short action, int a8);
-    int M_5C3070(TlTask62B214* t);  // +0x08 slot 2: 1 for type 0x68, else base 58A5C0
+    int Check_5C3070(TlTask62B214* t);  // +0x08 slot 2: 1 for type 0x68, else base 58A5C0
 };

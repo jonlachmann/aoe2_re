@@ -87,12 +87,12 @@ C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd
         rge_read_4BE980(fd, &ver, 4);
     else
         ver = 0.0f;
-    rge_read_4BE980(fd, &field_8, 4);
-    rge_read_4BE980(fd, &field_10, 1);
+    rge_read_4BE980(fd, &node_count_8, 4);
+    rge_read_4BE980(fd, &state_10, 1);
     head_4 = 0;
     ScoreNode5C30C0** link = &head_4;
     owner_C = owner;
-    for (i = 0; i < field_8; i++) {
+    for (i = 0; i < node_count_8; i++) {
         ScoreNode5C30C0* n = (ScoreNode5C30C0*)sub_5F8FF0(1, 0x34);
         rge_read_4BE980(fd, &n->type, 1);
         rge_read_4BE980(fd, &n->obj_type, 4);
@@ -139,10 +139,10 @@ C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd
         if (o28 >= 0 && !n->obj_28)
             *kind = 3;
     }
-    field_14 = 0;
+    items_14 = 0;
     field_18 = 0;
     if (ver >= 1.0) {
-        rge_read_4BE980(fd, &field_1C, 4);
+        rge_read_4BE980(fd, &total_1C, 4);
         rge_read_4BE980(fd, &cnt, 4);
         if (ver >= 2.0) {
             rge_read_4BE980(fd, &field_20, 4);
@@ -159,7 +159,7 @@ C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd
             rge_read_4BE980(fd, &it->tag_2, 1);
             rge_read_4BE980(fd, &it->tag_4, 1);
             rge_read_4BE980(fd, &it->best, 4);
-            if (field_1C < 0)
+            if (total_1C < 0)
                 it->points = 0;
             if (ver >= 2.0) {
                 rge_read_4BE980(fd, &it->attr2, 4);
@@ -169,10 +169,10 @@ C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd
                 it->best2 = 0;
             }
         }
-        if (field_1C < 0)
-            field_1C = 0;
+        if (total_1C < 0)
+            total_1C = 0;
     } else
-        field_1C = 0;
+        total_1C = 0;
     return this;
 }
 
@@ -181,12 +181,12 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5D0370(ScorePlayer5C30C0* owner)
 {
     owner_C = owner;
     vtbl_0 = 0x62cbac;
-    field_8 = 0;
+    node_count_8 = 0;
     head_4 = 0;
-    field_14 = 0;
-    field_10 = 0;
+    items_14 = 0;
+    state_10 = 0;
     field_18 = 0;
-    field_1C = 0;
+    total_1C = 0;
     field_20 = 0;
     field_24 = -1;
     return this;
@@ -199,11 +199,11 @@ void C_cluster_5C30C0::Reset_5D03A0()
     vtbl_0 = 0x62cbac;
     while (head_4)
         Update_5D1540(head_4);
-    while (field_14)
-        RemoveItem_5D1840((ScoreItem5C30C0*)field_14);
-    field_8 = 0;
+    while (items_14)
+        RemoveItem_5D1840((ScoreItem5C30C0*)items_14);
+    node_count_8 = 0;
     field_18 = 0;
-    field_10 = 0;
+    state_10 = 0;
     owner_C = 0;
 }
 
@@ -218,8 +218,8 @@ void C_cluster_5C30C0::Save_5D03F0(int fd)
 {
     float ver = 2.0f;
     sub_4BEBD0(fd, &ver, 4);
-    sub_4BEBD0(fd, &field_8, 4);
-    sub_4BEBD0(fd, &field_10, 1);
+    sub_4BEBD0(fd, &node_count_8, 4);
+    sub_4BEBD0(fd, &state_10, 1);
     int pid;
     int o24;
     int o28;
@@ -252,11 +252,11 @@ void C_cluster_5C30C0::Save_5D03F0(int fd)
         sub_4BEBD0(fd, &n->allied_2d, 1);
         sub_4BEBD0(fd, &n->kind_2e, 1);
     }
-    sub_4BEBD0(fd, &field_1C, 4);
+    sub_4BEBD0(fd, &total_1C, 4);
     sub_4BEBD0(fd, &field_18, 4);
     sub_4BEBD0(fd, &field_20, 4);
     sub_4BEBD0(fd, &field_24, 4);
-    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)field_14; it; it = it->next_24) {
+    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)items_14; it; it = it->next_24) {
         sub_4BEBD0(fd, &it->type, 1);
         sub_4BEBD0(fd, &it->disabled, 1);
         sub_4BEBD0(fd, &it->attr, 4);
@@ -294,7 +294,7 @@ void C_cluster_5C30C0::Check_5D0620()
     int settled = 0;
     if (head_4 == 0)
         return;
-    field_10 = 0;
+    state_10 = 0;
     ScoreNode5C30C0* n = head_4;
     do {
         n->mark_2f = 0;
@@ -328,13 +328,13 @@ void C_cluster_5C30C0::Check_5D0620()
             continue;
         }
         if (k2 > 0 && cnt == k2 + k3) {
-            field_10 = 2;
+            state_10 = 2;
             break;
         }
     }
 done:
     if (groups == settled)
-        field_10 = 1;
+        state_10 = 1;
 }
 
 // 0x5D0700 — refresh every live item (+0x14 list, vslot 0) and node (+0x04
@@ -351,7 +351,7 @@ unsigned char C_cluster_5C30C0::Refresh_5D0700()
 {
 #ifndef MATCHED_NATIVE
     ScoreItem5C30C0* it;
-    for (it = (ScoreItem5C30C0*)field_14; it; it = it->next_24)
+    for (it = (ScoreItem5C30C0*)items_14; it; it = it->next_24)
         if (it->disabled != 3 && it->disabled != 1)
             ((V5D0700*)this)->Item(it);
     ScoreNode5C30C0* n;
@@ -360,7 +360,7 @@ unsigned char C_cluster_5C30C0::Refresh_5D0700()
             ((V5D0700*)this)->Node(n);
     Check_5D0620();
 #endif
-    return field_10;
+    return state_10;
 }
 
 // 0x5D0760 — run 0x5D1540 on every list node that references attribute attr.
@@ -743,7 +743,7 @@ void C_cluster_5C30C0::Score_5D1170(ScoreNode5C30C0* n)
 {
     if (owner_C == 0)
         return;
-    int total = field_1C;
+    int total = total_1C;
     int cnt = 1;
     if (n->allied_2d && owner_C->allied_victory) {
         ScorePlayer5C30C0** pl = owner_C->world->players;
@@ -775,7 +775,7 @@ ScoreNode5C30C0* C_cluster_5C30C0::NewNode_5D1230(unsigned char group, unsigned 
         n->amount_20 = 0;
         n->next_30 = head_4;
         head_4 = n;
-        field_8++;
+        node_count_8++;
     }
     return n;
 }
@@ -974,7 +974,7 @@ void C_cluster_5C30C0::Update_5D1540(ScoreNode5C30C0* n)
         if (p == n) {
             *link = p->next_30;
             Free_5F90B0(p);
-            field_8--;
+            node_count_8--;
             return;
         }
         link = &p->next_30;
@@ -1061,7 +1061,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // cal
 MATCH_FUNC(0x5D17D0)
 bool C_cluster_5C30C0::Check_5D17D0()
 {
-    if (this->field_10 == 2)
+    if (this->state_10 == 2)
         return true;
     return false;
 }
@@ -1084,10 +1084,10 @@ ScoreItem5C30C0* C_cluster_5C30C0::NewItem_5D17E0(unsigned char tag2, unsigned c
         it->value = 0;
         it->best = 0;
         it->best2 = 0;
-        it->next_24 = (ScoreItem5C30C0*)field_14;
+        it->next_24 = (ScoreItem5C30C0*)items_14;
         it->tag_2 = tag2;
         it->tag_4 = tag4;
-        field_14 = (int)it;
+        items_14 = (int)it;
         field_18++;
     }
     return it;
@@ -1099,9 +1099,9 @@ MATCH_FUNC(0x5D1840)
 void C_cluster_5C30C0::RemoveItem_5D1840(ScoreItem5C30C0* it)
 {
 #ifndef MATCHED_NATIVE
-    ScoreItem5C30C0** link = (ScoreItem5C30C0**)&field_14;
+    ScoreItem5C30C0** link = (ScoreItem5C30C0**)&items_14;
     ScoreItem5C30C0* p;
-    for (p = (ScoreItem5C30C0*)field_14; p; p = p->next_24) {
+    for (p = (ScoreItem5C30C0*)items_14; p; p = p->next_24) {
         if (p == it) {
             *link = p->next_24;
             Free_5F90B0(p);
@@ -1190,7 +1190,7 @@ void C_cluster_5C30C0::UpdateAttr_5D19D0(ScoreItem5C30C0* it)
             n = 0;
         int s = it->points * n;
         if (s != it->value) {
-            field_1C += s - it->value;
+            total_1C += s - it->value;
             it->value = s;
         }
     }
@@ -1209,7 +1209,7 @@ void C_cluster_5C30C0::UpdateDiff_5D1A30(ScoreItem5C30C0* it)
             n = 0;
         int s = it->points * n;
         if (s != it->value) {
-            field_1C += s - it->value;
+            total_1C += s - it->value;
             it->value = s;
         }
     }
@@ -1237,7 +1237,7 @@ void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
                 return;
             }
         }
-        field_1C += pts - it->value;
+        total_1C += pts - it->value;
         it->value = pts;
         it->disabled = 2;
     }
@@ -1281,7 +1281,7 @@ void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
             }
         }
         if (s != it->value) {
-            field_1C = s - it->value + field_1C;
+            total_1C = s - it->value + total_1C;
             it->value = s;
         }
     }
@@ -1314,7 +1314,7 @@ void C_cluster_5C30C0::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
             }
         }
         if (s != it->value) {
-            field_1C = s - it->value + field_1C;
+            total_1C = s - it->value + total_1C;
             it->value = s;
         }
     }
@@ -1354,7 +1354,7 @@ void C_cluster_5C30C0::UpdateMost_5D1D70(ScoreItem5C30C0* it)
         else
             s = 0;
         if (s != it->value) {
-            field_1C += s - it->value;
+            total_1C += s - it->value;
             it->value = s;
         }
     }
@@ -1369,7 +1369,7 @@ void C_cluster_5C30C0::UpdateRatio_5D1E60(ScoreItem5C30C0* it)
             it->best = f;
         int s = (int)(it->best / (float)it->divisor) * it->points;
         if (s != it->value) {
-            field_1C += s - it->value;
+            total_1C += s - it->value;
             it->value = s;
         }
     }
@@ -1380,7 +1380,7 @@ MATCH_FUNC(0x5D1ED0)
 int C_cluster_5C30C0::Sum_5D1ED0(unsigned char tag)
 {
     int sum = 0;
-    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)field_14; it; it = it->next_24)
+    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)items_14; it; it = it->next_24)
         if (it->tag_4 == tag || tag == 0xff)
             sum += it->value;
     return sum;
@@ -1390,7 +1390,7 @@ int C_cluster_5C30C0::Sum_5D1ED0(unsigned char tag)
 MATCH_FUNC(0x5D1F00)
 int C_cluster_5C30C0::Last_5D1F00(char a2)
 {
-    int* v2 = (int*)this->field_14;
+    int* v2 = (int*)this->items_14;
     int result;
     for (result = 0; v2; v2 = *(int**)((char*)v2 + 36)) {
         if (*(unsigned char*)((char*)v2 + 2) == (unsigned char)a2)
@@ -1404,7 +1404,7 @@ MATCH_FUNC(0x5D1F20)
 int C_cluster_5C30C0::Best_5D1F20(unsigned char tag)
 {
     int r = 0;
-    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)field_14; it; it = it->next_24)
+    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)items_14; it; it = it->next_24)
         if (it->tag_2 == tag)
             r = (int)it->best;
     return r;

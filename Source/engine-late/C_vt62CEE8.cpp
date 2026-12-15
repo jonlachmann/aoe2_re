@@ -65,13 +65,13 @@ MATCH_FUNC(0x5DE8A0)
 int C_vt62CEE8::Slot37_5DE8A0(int x, int y, int c, int d)
 {
     if (!g_6645c4->Hook_41F660(0)) {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
             int st = g_6645c4->field_1DC;
             if (st != 0x6f && st != 0x6d && st != 0x82 && st != 0x83 && st != 0x84
                 && st != 0x85 && st != 0x86 && st != 0x87 && st != 0x88
                 && Cfg62CEE8()->mode_8e0 == 2) {
-                M_4456A0(x, y);
+                Press_4456A0(x, y);
                 return 1;
             }
             if (mode == 4 || mode == 6 || mode == 7)
@@ -86,7 +86,7 @@ int C_vt62CEE8::Slot37_5DE8A0(int x, int y, int c, int d)
 MATCH_FUNC(0x5DE970)
 int C_vt62CEE8::Slot39_5DE970(int x, int y, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
         if (g_6645c4->Hook_41F660(0)) {
             if (f_158)
@@ -96,7 +96,7 @@ int C_vt62CEE8::Slot39_5DE970(int x, int y, int c, int d)
             return 0;
         }
         if (f_158) {
-            M_445750(x, y);
+            Drag_445750(x, y);
             return 1;
         }
     }
@@ -108,7 +108,7 @@ int C_vt62CEE8::Slot39_5DE970(int x, int y, int c, int d)
 MATCH_FUNC(0x5DE9E0)
 int C_vt62CEE8::Slot40_5DE9E0(int x, int y, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
         if (f_158) {
             Release_4457F0();
@@ -117,7 +117,7 @@ int C_vt62CEE8::Slot40_5DE9E0(int x, int y, int c, int d)
         Hook_4A1CD0();
         short col, row;
         V62CEE8_Tile* tile;
-        if (!g_6645c4->Hook_41F660(0) && g_6645c4->field_1D8 != 5
+        if (!g_6645c4->Hook_41F660(0) && g_6645c4->gameMode_1D8 != 5
             && Pick_445560(x, y, &col, &row, &tile)) {
             switch (g_6645c4->field_1DC) {
             case 5:
@@ -142,13 +142,13 @@ MATCH_FUNC(0x5DEB00)
 int C_vt62CEE8::Slot42_5DEB00(int x, int y, int c, int d)
 {
     if (!g_6645c4->Hook_41F660(0)) {
-        int mode = g_6645c4->field_1D8;
+        int mode = g_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
             if (Cfg62CEE8()->mode_8e0 == 2) {
                 if (mode == 4 || mode == 6 || mode == 7)
                     CaptureMouse_4A1C70();
             } else {
-                M_4456A0(x, y);
+                Press_4456A0(x, y);
             }
             return 1;
         }
@@ -162,7 +162,7 @@ int C_vt62CEE8::Slot42_5DEB00(int x, int y, int c, int d)
 MATCH_FUNC(0x5DEB80)
 int C_vt62CEE8::Slot45_5DEB80(int x, int y, int c, int d)
 {
-    int mode = g_6645c4->field_1D8;
+    int mode = g_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
         if (f_158) {
             Release_4457F0();
@@ -173,7 +173,7 @@ int C_vt62CEE8::Slot45_5DEB80(int x, int y, int c, int d)
             return 0;
         if (b_f0 == 1 || b_f0 == 2) {
             if (Cfg62CEE8()->mode_8e0 == 2) {
-                if (!g_6645c4->field_1DC && g_6645c4->field_1D8 != 5) {
+                if (!g_6645c4->field_1DC && g_6645c4->gameMode_1D8 != 5) {
                     if (!d) {
                         if (Slot67(x, y))
                             return 1;
@@ -185,7 +185,7 @@ int C_vt62CEE8::Slot45_5DEB80(int x, int y, int c, int d)
                         return 1;
                     }
                 }
-            } else if (g_6645c4->field_1D8 != 7) {
+            } else if (g_6645c4->gameMode_1D8 != 7) {
                 if (g_6645c4->field_1DC) {
                     g_6645c4->slot_004(0, 0);
                     return 0;

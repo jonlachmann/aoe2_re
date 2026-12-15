@@ -11,13 +11,13 @@ extern void (__stdcall *g_61C2B4)(void* a1, void* a2);
 MATCH_FUNC(0x41F540)
 void C_vt61DF78::M_41F540()
 {
-    if (field_28) {
-        void* got = g_61C2B0(field_28);
+    if (hwnd_28) {
+        void* got = g_61C2B0(hwnd_28);
         char buf[16];
-        g_61C2C4(field_28, buf);
+        g_61C2C4(hwnd_28, buf);
         int size = g_61C040(4);
         g_61C294(got, buf, size);
-        g_61C2B4(field_28, got);
+        g_61C2B4(hwnd_28, got);
     }
 }
 
@@ -39,33 +39,33 @@ int C_vt61DF78::M_41F470()
     if (field_2C == 0)
     {
         M_41F540();
-        g_61C298(field_28, 0);
+        g_61C298(hwnd_28, 0);
         return 0;
     }
-    if (g_61C2A0((int)field_28) != 0)
+    if (g_61C2A0((int)hwnd_28) != 0)
     {
-        g_61C298(field_28, 0);
+        g_61C298(hwnd_28, 0);
         return 0;
     }
-    if (field_30 == 0)
+    if (appActive_30 == 0)
     {
         int local[4];
-        if (g_61C29C(field_28, local, 0) != 0)
-            ((C_cluster_45DF20*)field_68)->Present_45EF10((T45DFRect*)local);
-        g_61C298(field_28, 0);
+        if (g_61C29C(hwnd_28, local, 0) != 0)
+            ((C_cluster_45DF20*)drawSystem_68)->Present_45EF10((T45DFRect*)local);
+        g_61C298(hwnd_28, 0);
         return 0;
     }
-    switch (((C_cluster_45DF20*)field_68)->Restore_45E930() & 0xff)
+    switch (((C_cluster_45DF20*)drawSystem_68)->Restore_45E930() & 0xff)
     {
     case 1:
         return 0;
     case 2:
-        ((C_cluster_45DF20*)field_68)->Clear_45EA60();
+        ((C_cluster_45DF20*)drawSystem_68)->Clear_45EA60();
         Mark_422420();
         break;
     case 3:
-        g_61C298(field_28, 0);
-        g_61C2EC(field_28);
+        g_61C298(hwnd_28, 0);
+        g_61C2EC(hwnd_28);
         return 0;
     }
     return 1;

@@ -59,9 +59,9 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
     f_7f4 = 0;
     f_7f8 = 0;
     f_7fc = 0;
-    if (g_6645c4->field_1D8 == 2)
+    if (g_6645c4->gameMode_1D8 == 2)
         g_6645c4->M_421A50();
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -88,23 +88,23 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
     f_7f4->SetHelp_4A21B0(0x7531, -1);
     f_7f8->SetHelp_4A21B0(0x7532, -1);
     C_pnl_btn* b = f_7f8;
-    b->field_2a8 = 0x1b;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
     b = f_7fc;
-    b->field_2a8 = 0x2e;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
+    b->hotkey_2a8 = 0x2e;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
     Fill_4EAF20();
-    if (*(char*)f_7ec->M_4BCE80() == 0) {
-        f_7f4->M_4AF980(1);
-        f_7fc->M_4AF980(1);
+    if (*(char*)f_7ec->GetCurLineValueThunk_4BCE80() == 0) {
+        f_7f4->SetDisabled_4AF980(1);
+        f_7fc->SetDisabled_4AF980(1);
     }
-    int i = f_7ec->M_4BD430(g_6645c4->Get_5B42E0());
+    int i = f_7ec->FindText_4BD430(g_6645c4->Get_5B42E0());
     if (i != -1)
-        f_7ec->Hook_4B60B0(1, i, 1);
+        f_7ec->MoveSelection_4B60B0(1, i, 1);
     SetCurrChild_4A1DD0(f_7ec);
     list[0] = f_7ec;
     list[1] = f_7f4;
@@ -188,8 +188,8 @@ void C_vt625008::Fill_4EAF20()
     T4EAF20Find fd;
     long h;
     int n;
-    list_7ec->M_4BD5E0();
-    list_7ec->field_174 = 1;
+    list_7ec->Clear_4BD5E0();
+    list_7ec->bulkAdd_174 = 1;
     ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", (char*)g_6645c4->field_24 + 0xb3a);
     h = sub_5FEB15(name, &fd);
     if (h != -1) {
@@ -197,7 +197,7 @@ void C_vt625008::Fill_4EAF20()
             n = strlen(fd.name) - 4;
             sub_5FCB40(name, fd.name, n);
             name[n] = 0;
-            list_7ec->Other_4BCF90((int)name, 0, 0);
+            list_7ec->AddLine_4BCF90((int)name, 0, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
     ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", (char*)g_6645c4->field_24 + 0xb3a);
@@ -207,7 +207,7 @@ void C_vt625008::Fill_4EAF20()
             n = strlen(fd.name) - 4;
             sub_5FCB40(name, fd.name, n);
             name[n] = 0;
-            list_7ec->Other_4BCF90((int)name, 1, 0);
+            list_7ec->AddLine_4BCF90((int)name, 1, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
 }
@@ -218,7 +218,7 @@ MATCH_FUNC(0x4EB080)
 int C_vt625008::Msg_4EB080(unsigned a4, int a5)
 {
     if (a4 == 0x17ca)
-        M_4A5CE0(0x2337, 0, 0x1c2, 0x64, 1);
+        MessageBoxId_4A5CE0(0x2337, 0, 0x1c2, 0x64, 1);
     return 1;
 }
 
@@ -250,51 +250,51 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
     if (((S4A2060*)who)->Get_4A2060()
         && strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Cancel Dialog") == 0)
     {
-        g_66EA48.M_49F960("Cancel Dialog");
+        g_66EA48.DestroyPanel_49F960("Cancel Dialog");
         if (code == 0)
         {
-            if (list_7ec->M_4BD5B0(list_7ec->M_4BCE60()) == 1)
+            if (list_7ec->GetLineValue_4BD5B0(list_7ec->GetCurLine_4BCE60()) == 1)
             {
                 char* dir = (char*)g_6645c4->field_24 + 0xb3a;
-                sub_5FCE14(path, "%s%s.mgl", dir, (char*)list_7ec->M_4BCE80());
+                sub_5FCE14(path, "%s%s.mgl", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
             else
             {
                 char* dir = (char*)g_6645c4->field_24 + 0xb3a;
-                sub_5FCE14(path, "%s%s.gam", dir, (char*)list_7ec->M_4BCE80());
+                sub_5FCE14(path, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
             sub_5FCC68(path);
-            list_7ec->M_4BD310(list_7ec->M_4BD3E0());
-            if (*(char*)list_7ec->M_4BCE80() == 0)
+            list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
+            if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0)
             {
-                f_7f4->M_4AF980(1);
-                f_7fc->M_4AF980(1);
+                load_btn_7f4->SetDisabled_4AF980(1);
+                delete_btn_7fc->SetDisabled_4AF980(1);
             }
         }
         return 1;
     }
-    if (who == (C_vt621F6C*)f_7fc && code == 1 && *(char*)list_7ec->M_4BCE80() != 0)
+    if (who == (C_vt621F6C*)delete_btn_7fc && code == 1 && *(char*)list_7ec->GetCurLineValueThunk_4BCE80() != 0)
     {
         Hook_4A2140(0x24ca, path, 0x100);
-        sub_5FCE14(msg, path, (char*)list_7ec->M_4BCE80());
-        M_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
+        sub_5FCE14(msg, path, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
+        YesNoBox_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
     }
     if (who == (C_vt621F6C*)list_7ec)
     {
         if (code == 3)
         {
-            slot_49((C_vt621F6C*)f_7f4, 1, 0, 0);
+            Notify_C4((C_vt621F6C*)load_btn_7f4, 1, 0, 0);
             return 1;
         }
     }
-    else if (who == (C_vt621F6C*)f_7f4)
+    else if (who == (C_vt621F6C*)load_btn_7f4)
     {
         if (code == 1)
         {
-            if (list_7ec->M_4BCE40() > 0)
+            if (list_7ec->GetLineCount_4BCE40() > 0)
             {
-                strcpy(name, (char*)list_7ec->M_4BCE80());
-                if (list_7ec->M_4BD5B0(list_7ec->M_4BCE60()) == 1)
+                strcpy(name, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
+                if (list_7ec->GetLineValue_4BD5B0(list_7ec->GetCurLine_4BCE60()) == 1)
                 {
                     sub_5FCE14(file, "%s.mgl", name);
                     g_6645c4->M_5B84F0(file, 3);
@@ -302,26 +302,26 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
                 }
                 sub_5FCE14(file, "%s.gam", name);
                 if (!g_6645c4->M_5B84F0(file, 0))
-                    M_4A5CE0(0x2501, 0, 0x1c2, 0x64, 1);
+                    MessageBoxId_4A5CE0(0x2501, 0, 0x1c2, 0x64, 1);
             }
             return 1;
         }
     }
-    else if (who == (C_vt621F6C*)f_7f8 && code == 1)
+    else if (who == (C_vt621F6C*)cancel_btn_7f8 && code == 1)
     {
-        if (g_66EA48.M_49F630("Game Screen"))
+        if (g_66EA48.FindPanel_49F630("Game Screen"))
         {
             if (g_6645c4->Get9A9_4217B0() == code && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
         }
         else
         {
             g_6645c4->Hook_421E60();
             new T4EB0B0Menu();
-            g_66EA48.M_49F770("Main Menu", 0);
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
         }
-        g_66EA48.M_49F960("Load Saved Game Screen");
+        g_66EA48.DestroyPanel_49F960("Load Saved Game Screen");
         return 1;
     }
 base:

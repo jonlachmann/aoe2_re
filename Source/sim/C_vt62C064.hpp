@@ -87,6 +87,7 @@ public:
 
 // Real inheritance: the 0x62C064 screen derives from the 0x621F6C panel base
 // (ctor 0x5AD270 calls 0x4A0270; sizeof 0x27C = base 0xF8 + own fields).
+// engine: tpnl_tml (timeline panel; scoped assert strings)
 class C_vt62C064 : public C_vt621F6C {
 public:
     char pad_f8[0x100 - 0xf8];
@@ -94,16 +95,16 @@ public:
     // (Setup 0x5AD5E0 passes each from a 3-dword record).
     void* font_100;                // +0x100
     int line_h_104;                // +0x104 legend line height (0x5B0220)
-    int field_108;                 // +0x108
+    int c_108;                 // +0x108
     void* font_10c;                // +0x10C HFONT for the legend (0x5B0220)
-    int field_110;                 // +0x110
-    int field_114;                 // +0x114
+    int h_110;                 // +0x110
+    int c_114;                 // +0x114
     void* font_118;                // +0x118
-    int field_11c;                 // +0x11C
-    int field_120;                 // +0x120
+    int h_11c;                 // +0x11C
+    int c_120;                 // +0x120
     void* font_124;                // +0x124
-    int field_128;                 // +0x128
-    int field_12c;                 // +0x12C
+    int h_128;                 // +0x128
+    int c_12c;                 // +0x12C
     char pad_130[0x134 - 0x130];
     int color_134;                 // +0x134..+0x13C text colours (0x5B0A90)
     int color_138;
@@ -121,19 +122,19 @@ public:
     unsigned short w_160;          // +0x160 marker shape width (0x5AE130)
     unsigned short h_162;          // +0x162 marker shape height (0x5AE130)
     char pad_164[0x16c - 0x164];
-    int field_16c;   // +0x16C
+    int fillColor_16c;   // +0x16C
     unsigned char field_170;   // +0x170
     char pad_171[0x174 - 0x171];
     int field_174;                 // +0x174 (setup 0x5AD5E0 stores an int)
-    unsigned char field_178;       // +0x178 (setup 0x5AD5E0 stores a byte)
+    unsigned char frameColor_178;       // +0x178 (setup 0x5AD5E0 stores a byte)
     char pad_179[0x180 - 0x179];
-    int field_180;                 // +0x180 draw mode (setup stores 1; 0x5AEAA0 tests 2..7)
-    unsigned char field_184;       // +0x184..+0x189 (0x5ADE20 stores six bytes)
-    unsigned char field_185;
-    unsigned char field_186;
-    unsigned char field_187;
-    unsigned char field_188;
-    unsigned char field_189;
+    int frameMode_180;                 // +0x180 draw mode (setup stores 1; 0x5AEAA0 tests 2..7)
+    unsigned char bevel_184;       // +0x184..+0x189 (0x5ADE20 stores six bytes)
+    unsigned char bevel_185;
+    unsigned char bevel_186;
+    unsigned char bevel_187;
+    unsigned char bevel_188;
+    unsigned char bevel_189;
     char pad_18a[0x18c - 0x18a];
     int left_18c;                  // +0x18C graph area (0x5B0530)
     int top_190;                   // +0x190
@@ -150,7 +151,7 @@ public:
     char pad_1bc[0x1c0 - 0x1bc];
     int enabled_1c0;               // +0x1C0
     int mode_1c4;                  // +0x1C4
-    int field_1c8;   // +0x1C8 last player index (0x5AED70)
+    int lastPlayer_1c8;   // +0x1C8 last player index (0x5AED70)
     int field_1cc;                 // +0x1CC
     int skip_1d0;                  // +0x1D0 history entries dropped
     float skip_1d4;                // +0x1D4
@@ -167,36 +168,36 @@ public:
     int Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
                      void* c7, void* c8, void* c9, void* c10, int z11, int z12,
                      int z13, int z14, int z15, int z16, int z17); // 0x5AD5E0
-    void M_5B0530();                   // 0x5B0530
+    void Rebuild_5B0530();                   // 0x5B0530
     C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
     void Set_5ADE20(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
     int SetShape_5ADE70(char* name);   // 0x5ADE70
-    int M_5ADF80(char* name, int a2);   // 0x5ADF80 background shape with name transform
-    int M_5AE130(char* name);          // 0x5AE130 marker shape
-    int M_5AE260(char* name, int a2);  // 0x5AE260 marker shape with name transform
-    int M_5AF760(S5B0870* m);          // 0x5AF760 marker labels (returns 0 for a null marker, else 1)
+    int SetBackgroundShape_5ADF80(char* name, int a2);   // 0x5ADF80 background shape with name transform
+    int SetMarkerShape_5AE130(char* name);          // 0x5AE130 marker shape
+    int SetMarkerShapeX_5AE260(char* name, int a2);  // 0x5AE260 marker shape with name transform
+    int MarkerLabels_5AF760(S5B0870* m);          // 0x5AF760 marker labels (returns 0 for a null marker, else 1)
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);
-    void M_5AE440(void* font, int h, int c);   // 0x5AE440 set +0x100 triple, redraw
-    void M_5AE470(void* font, int h, int c);   // 0x5AE470 set +0x10C triple
-    void M_5AE4A0(void* font, int h, int c);   // 0x5AE4A0 set +0x118 triple
-    void M_5AE4D0(void* font, int h, int c);   // 0x5AE4D0 set +0x124 triple
+    void SetFont1_5AE440(void* font, int h, int c);   // 0x5AE440 set +0x100 triple, redraw
+    void SetFont2_5AE470(void* font, int h, int c);   // 0x5AE470 set +0x10C triple
+    void SetFont3_5AE4A0(void* font, int h, int c);   // 0x5AE4A0 set +0x118 triple
+    void SetFont4_5AE4D0(void* font, int h, int c);   // 0x5AE4D0 set +0x124 triple
     void Set_5AE500(int a, unsigned char b);
-    void M_5AF080(int entry, int col, int first);   // 0x5AF080 fill one column record
-    int M_5AF320(int col, int x);                   // 0x5AF320 column bar rects
-    int M_5AF540();                                 // 0x5AF540 build the legend markers
+    void FillColumn_5AF080(int entry, int col, int first);   // 0x5AF080 fill one column record
+    int ColumnBars_5AF320(int col, int x);                   // 0x5AF320 column bar rects
+    int BuildLegend_5AF540();                                 // 0x5AF540 build the legend markers
     float Lerp_5AFDB0(int a, int b, int step, int total);
     void Draw_5AE710();                // slot +0x30
-    void M_5AE520();
-    void M_5AE770();
-    void M_5AEAA0();
+    void DrawBorder_5AE520();
+    void DrawAxis_5AE770();
+    void DrawBackground_5AEAA0();
     void M_5AEC30();
-    void M_5AEE00();                   // 0x5AEE00 fill the column records
+    void FillColumns_5AEE00();                   // 0x5AEE00 fill the column records
     unsigned int PalColor_5AED70(int player, int which, int a3);
-    void M_5AFE40();
-    void M_5B0220();
-    int M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+    void DrawTimeline_5AFE40();
+    void DrawSpecialEvent_5B0220();
+    int MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);   // slot +0xF4 create text
-    void M_5B0C30();
+    void PlaceNames_5B0C30();
     void Colors_5B0DB0(int index, int* fill, int* edge);   // thiscall (0x5AED70 passes this)
 };

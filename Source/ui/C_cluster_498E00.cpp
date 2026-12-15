@@ -19,45 +19,45 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 //   4   -> same call, written so VC6 reloads +0x258 late into eax.
 extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 MATCH_FUNC(0x498E00)
-void S498DC0::M_498E00(int a1, int a2)
+void S498DC0::SetVolume_498E00(int a1, int a2)
 {
     if (a1 < -10000)
         a1 = -10000;
     else if (a1 > 0)
         a1 = 0;
     if (a2 != 0)
-        field_254 = a1;
-    if (field_114 == 0)
+        volume_254 = a1;
+    if (active_114 == 0)
         return;
-    C_cluster_520CE0* obj = g_6645c4->field_90;
-    switch ((unsigned char)field_104)
+    C_cluster_520CE0* obj = g_6645c4->soundManager_90;
+    switch ((unsigned char)mode_104)
     {
     case 1:
     case 2:
     {
-        if (field_27c == 0)
+        if (mixer_open_27c == 0)
             return;
-        unsigned int scaled = (unsigned int)(field_3ac - field_3a8) *
+        unsigned int scaled = (unsigned int)(vol_max_3ac - vol_min_3a8) *
                               (unsigned int)(a1 + 0x2710) / 0x2710u;
-        field_3f0 = scaled;
-        g_61C3D4(field_280, (int*)((char*)this + 0x3d8), 0);
+        level_3f0 = scaled;
+        g_61C3D4(hmixer_280, (int*)((char*)this + 0x3d8), 0);
         return;
     }
     case 3:
     {
         if (obj == 0)
             return;
-        int key = field_258;
-        obj->M_521780(key, a1);
-        field_258 = -1;
+        int key = lookup_key_258;
+        obj->SetVolume_521780(key, a1);
+        lookup_key_258 = -1;
         return;
     }
     case 4:
     {
         if (obj == 0)
             return;
-        obj->M_521780(field_258, a1);
-        field_258 = -1;
+        obj->SetVolume_521780(lookup_key_258, a1);
+        lookup_key_258 = -1;
         return;
     }
     }
@@ -67,67 +67,67 @@ void S498DC0::M_498E00(int a1, int a2)
 // 0x498F00 — play CD track a1 alone: clear the name, set the range; fade in
 // through 0x499720 when fading is set up, else open/play through 0x4990E0.
 MATCH_FUNC(0x498F00)
-int S498DC0::M_498F00(int a1, int a2, int a3)
+int S498DC0::PlayTrack_498F00(int a1, int a2, int a3)
 {
-    field_129 = 0;
-    field_230 = a1;
-    field_234 = a1;
-    field_238 = 0;
-    field_23c = a3;
-    field_240 = a2;
-    if (field_128 != 0 && field_268 != 0 && (unsigned int)field_26c > 0) {
-        M_499720();
+    name_129 = 0;
+    first_230 = a1;
+    last_234 = a1;
+    current_238 = 0;
+    position_23c = a3;
+    loop_240 = a2;
+    if (playing_128 != 0 && fade_enabled_268 != 0 && (unsigned int)fade_len_26c > 0) {
+        StartFade_499720();
         return 1;
     }
-    return M_4990E0(a1, a1, 0, 0, a3);
+    return Play_4990E0(a1, a1, 0, 0, a3);
 }
 
 // 0x498F80 — play the named track: copy the name to +0x129, set the range
 // fields; fade in through 0x499720 when fading is set up, else open/play it
 // through 0x4990E0. Not in mode 1.
 MATCH_FUNC(0x498F80)
-int S498DC0::M_498F80(char* name, int a2, int a3)
+int S498DC0::PlayNamed_498F80(char* name, int a2, int a3)
 {
-    if (field_104 == 1)
+    if (mode_104 == 1)
         return 0;
-    strcpy(&field_129, name);
-    field_230 = 0;
-    field_234 = 0;
-    field_238 = 0;
-    field_23c = a3;
-    field_240 = a2;
-    if (field_128 != 0 && field_268 != 0 && (unsigned int)field_26c > 0) {
-        M_499720();
+    strcpy(&name_129, name);
+    first_230 = 0;
+    last_234 = 0;
+    current_238 = 0;
+    position_23c = a3;
+    loop_240 = a2;
+    if (playing_128 != 0 && fade_enabled_268 != 0 && (unsigned int)fade_len_26c > 0) {
+        StartFade_499720();
         return 1;
     }
-    return M_4990E0(0, 0, &field_129, 0, a3);
+    return Play_4990E0(0, 0, &name_129, 0, a3);
 }
 
 // 0x499020 — play track range [from, to] of the CD: clear the name, store the
 // range (clamped to the +0x248 track count), fade in through 0x499720 when
 // fading is set up, else open/play through 0x4990E0. 0 without tracks.
 MATCH_FUNC(0x499020)
-int S498DC0::M_499020(int from, int to, int a3, int a4, int a5)
+int S498DC0::PlayRange_499020(int from, int to, int a3, int a4, int a5)
 {
-    field_240 = a3;
-    field_129 = 0;
-    field_230 = from;
-    field_234 = to;
-    field_238 = a4;
-    field_23c = a5;
-    if (field_248 == 0)
+    loop_240 = a3;
+    name_129 = 0;
+    first_230 = from;
+    last_234 = to;
+    current_238 = a4;
+    position_23c = a5;
+    if (track_count_248 == 0)
         return 0;
-    if (from > field_248)
-        field_230 = field_248;
-    if (to < field_230)
-        field_234 = field_230;
-    else if (to > field_248)
-        field_234 = field_248;
-    if (field_128 != 0 && field_268 != 0 && (unsigned int)field_26c > 0) {
-        M_499720();
+    if (from > track_count_248)
+        first_230 = track_count_248;
+    if (to < first_230)
+        last_234 = first_230;
+    else if (to > track_count_248)
+        last_234 = track_count_248;
+    if (playing_128 != 0 && fade_enabled_268 != 0 && (unsigned int)fade_len_26c > 0) {
+        StartFade_499720();
         return 1;
     }
-    return M_4990E0(field_230, field_234, 0, a4, a5);
+    return Play_4990E0(first_230, last_234, 0, a4, a5);
 }
 
 // 0x4990E0 — open/play: stop the current track, then by the +0x104 mode play
@@ -142,19 +142,19 @@ extern int __cdecl sub_5FDA2B(int fd);                                // _close
 struct MciSeek_4990E0 { int callback; unsigned int to; };
 struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
 MATCH_FUNC(0x4990E0)
-int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
+int S498DC0::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
 {
     MciSeek_4990E0 seek;
     MciOpen_4990E0 open;
     char path[0x108];
-    if (field_114 == 0)
+    if (active_114 == 0)
         return 0;
-    if (field_128 != 0)
-        M_499690();
+    if (playing_128 != 0)
+        Stop_499690();
     if (name == 0 || *name == 0) {
-        if (field_248 == 0)
+        if (track_count_248 == 0)
             return 0;
-        if (a1 > field_248)
+        if (a1 > track_count_248)
             return 0;
         if (a1 == 0)
             return 0;
@@ -163,28 +163,28 @@ int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
         else
             field_244 = a1;
     }
-    C_cluster_520CE0* obj = g_6645c4->field_90;
-    switch ((unsigned char)field_104) {
+    C_cluster_520CE0* obj = g_6645c4->soundManager_90;
+    switch ((unsigned char)mode_104) {
     case 1:
     {
-        field_11c[0] = field_110;
+        play_parms_11c[0] = hwnd_110;
         int flags = 1;
         if ((unsigned int)a5 > 0) {
             seek.callback = 0;
             seek.to = a5;
-            mciSendCommandA(field_118, 0x807, 10, (int)&seek);
+            mciSendCommandA(device_118, 0x807, 10, (int)&seek);
         } else {
             flags = 5;
-            field_11c[1] = (unsigned char)field_244;
+            play_parms_11c[1] = (unsigned char)field_244;
         }
-        if (a1 < field_248 && a2 < field_248) {
+        if (a1 < track_count_248 && a2 < track_count_248) {
             flags |= 8;
-            field_11c[2] = (unsigned char)(a2 + 1);
+            play_parms_11c[2] = (unsigned char)(a2 + 1);
         }
-        int r = mciSendCommandA(field_118, 0x806, flags, (int)field_11c);
+        int r = mciSendCommandA(device_118, 0x806, flags, (int)play_parms_11c);
         if (r == 0) {
-            field_128 = 1;
-            field_24c++;
+            playing_128 = 1;
+            play_count_24c++;
             break;
         }
         char err[0x100];
@@ -214,16 +214,16 @@ int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
                 strcpy(err, "Unknow Error");
             break;
         }
-        field_118 = open.device;
+        device_118 = open.device;
         if ((unsigned int)a5 > 0) {
             seek.callback = 0;
             seek.to = a5;
-            mciSendCommandA(field_118, 0x807, 8, (int)&seek);
+            mciSendCommandA(device_118, 0x807, 8, (int)&seek);
         }
-        field_11c[0] = field_110;
-        if (mciSendCommandA(field_118, 0x806, 1, (int)field_11c) == 0) {
-            field_128 = 1;
-            field_24c++;
+        play_parms_11c[0] = hwnd_110;
+        if (mciSendCommandA(device_118, 0x806, 1, (int)play_parms_11c) == 0) {
+            playing_128 = 1;
+            play_count_24c++;
         }
         break;
     }
@@ -232,14 +232,14 @@ int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
         if (obj == 0)
             break;
         sub_5FCE14(path, "stream\\music%d.wav", field_244);
-        obj->M_521470(field_258);
-        int key = obj->M_521090((int)path, 1, 0, 6);
-        field_258 = key;
+        obj->Release_521470(lookup_key_258);
+        int key = obj->LoadEx_521090((int)path, 1, 0, 6);
+        lookup_key_258 = key;
         if (key != -1) {
-            obj->M_5215F0(key);
-            field_128 = 1;
+            obj->Play_5215F0(key);
+            playing_128 = 1;
         } else {
-            field_128 = 0;
+            playing_128 = 0;
         }
         break;
     }
@@ -248,22 +248,22 @@ int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
         if (obj == 0)
             break;
         sub_5FCE14(path, "stream\\music%d.mp3", field_244);
-        obj->M_521470(field_258);
-        int key = obj->M_521090((int)path, 1, 0, 6);
-        field_258 = key;
+        obj->Release_521470(lookup_key_258);
+        int key = obj->LoadEx_521090((int)path, 1, 0, 6);
+        lookup_key_258 = key;
         if (key != -1) {
-            obj->M_5215F0(key);
-            field_128 = 1;
+            obj->Play_5215F0(key);
+            playing_128 = 1;
         } else {
-            field_128 = 0;
+            playing_128 = 0;
         }
         break;
     }
     }
-    if (field_128 != 0) {
+    if (playing_128 != 0) {
         field_25c = 0;
-        field_260 = 0;
-        field_264 = 0;
+        paused_260 = 0;
+        deactivated_264 = 0;
         return 1;
     }
     return 0;
@@ -272,25 +272,25 @@ int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
 // 0x499510 — pause (MCI_PAUSE) the playing track; a pending fade only
 // latches +0x25C/+0x260.
 MATCH_FUNC(0x499510)
-int S498DC0::M_499510()
+int S498DC0::Pause_499510()
 {
-    if (field_114 == 0 || field_128 == 0)
+    if (active_114 == 0 || playing_128 == 0)
         return 0;
     if (field_25c != 0) {
-        field_260 = 0;
+        paused_260 = 0;
         return 1;
     }
     field_25c = 1;
-    if (field_260 != 0) {
-        field_260 = 0;
+    if (paused_260 != 0) {
+        paused_260 = 0;
         return 1;
     }
-    switch ((unsigned char)field_104) {
+    switch ((unsigned char)mode_104) {
     case 2:
-        mciSendCommandA(field_118, 0x809, 2, 0);
+        mciSendCommandA(device_118, 0x809, 2, 0);
         return 1;
     case 1:
-        mciSendCommandA(field_118, 0x809, 2, 0);
+        mciSendCommandA(device_118, 0x809, 2, 0);
         break;
     }
     return 1;
@@ -299,24 +299,24 @@ int S498DC0::M_499510()
 // 0x4995B0 — resume (MCI_PLAY from the +0x11C parms) a paused track, or
 // restart the fade through 0x499850; counts successful plays at +0x24C.
 MATCH_FUNC(0x4995B0)
-int S498DC0::M_4995B0()
+int S498DC0::Resume_4995B0()
 {
-    if (field_114 == 0 || field_128 == 0 || field_25c == 0)
+    if (active_114 == 0 || playing_128 == 0 || field_25c == 0)
         return 0;
     field_25c = 0;
-    field_260 = 0;
-    if (field_270 != 0) {
-        M_499850();
+    paused_260 = 0;
+    if (fading_270 != 0) {
+        EndFade_499850();
         return 1;
     }
-    switch ((unsigned char)field_104) {
+    switch ((unsigned char)mode_104) {
     case 2:
-        if (mciSendCommandA(field_118, 0x806, 0, (int)field_11c) == 0)
-            field_24c++;
+        if (mciSendCommandA(device_118, 0x806, 0, (int)play_parms_11c) == 0)
+            play_count_24c++;
         break;
     case 1:
-        if (mciSendCommandA(field_118, 0x806, 0, (int)field_11c) == 0)
-            field_24c++;
+        if (mciSendCommandA(device_118, 0x806, 0, (int)play_parms_11c) == 0)
+            play_count_24c++;
         break;
     }
     return 1;
@@ -324,49 +324,49 @@ int S498DC0::M_4995B0()
 
 // 0x499660 — forget the current track and the fade, then stop (0x499690).
 MATCH_FUNC(0x499660)
-void S498DC0::M_499660()
+void S498DC0::Forget_499660()
 {
-    field_240 = 0;
-    field_230 = 0;
-    field_234 = 0;
-    field_129 = 0;
-    field_270 = 0;
-    M_499690();
+    loop_240 = 0;
+    first_230 = 0;
+    last_234 = 0;
+    name_129 = 0;
+    fading_270 = 0;
+    Stop_499690();
 }
 
 // 0x499690 — stop (MCI_STOP) and, for CD audio, close (MCI_CLOSE) the playing
 // track; clears the playing/pause state.
 MATCH_FUNC(0x499690)
-int S498DC0::M_499690()
+int S498DC0::Stop_499690()
 {
-    if (field_128 != 0) {
-        switch ((unsigned char)field_104) {
+    if (playing_128 != 0) {
+        switch ((unsigned char)mode_104) {
         case 2:
-            mciSendCommandA(field_118, 0x808, 2, 0);
-            field_128 = 0;
-            mciSendCommandA(field_118, 0x804, 2, 0);
-            field_118 = 0;
+            mciSendCommandA(device_118, 0x808, 2, 0);
+            playing_128 = 0;
+            mciSendCommandA(device_118, 0x804, 2, 0);
+            device_118 = 0;
             break;
         case 1:
-            mciSendCommandA(field_118, 0x808, 2, 0);
-            field_128 = 0;
+            mciSendCommandA(device_118, 0x808, 2, 0);
+            playing_128 = 0;
             break;
         }
-        field_128 = 0;
+        playing_128 = 0;
         field_25c = 0;
-        field_260 = 0;
+        paused_260 = 0;
     }
     return 1;
 }
 
 // 0x499720 — start a fade: remember the current level and the start time.
 MATCH_FUNC(0x499720)
-void S498DC0::M_499720()
+void S498DC0::StartFade_499720()
 {
-    if (field_270 == 0) {
-        field_274 = field_254;
-        field_278 = timeGetTime();
-        field_270 = 1;
+    if (fading_270 == 0) {
+        fade_level_274 = volume_254;
+        fade_start_278 = timeGetTime();
+        fading_270 = 1;
     }
 }
 
@@ -374,35 +374,35 @@ void S498DC0::M_499720()
 // +0x26C fade length; past the floor, stop/restart the track (0x499690,
 // 0x499850), else apply the level through 0x498E00.
 MATCH_FUNC(0x499760)
-void S498DC0::M_499760()
+void S498DC0::FadeTick_499760()
 {
     if (field_25c != 0)
         return;
-    float elapsed = (float)(timeGetTime() - field_278);
-    if (field_274 <= -10000 && field_128 != 0)
-        M_499690();
-    float len = (float)(unsigned int)field_26c;
-    int level = field_274 += (int)(elapsed / len * -10000.0f);
+    float elapsed = (float)(timeGetTime() - fade_start_278);
+    if (fade_level_274 <= -10000 && playing_128 != 0)
+        Stop_499690();
+    float len = (float)(unsigned int)fade_len_26c;
+    int level = fade_level_274 += (int)(elapsed / len * -10000.0f);
     if (level <= -10000 - (int)(250.0f / len * 10000.0f)) {
-        if (field_128 != 0)
-            M_499690();
-        if (field_270 != 0)
-            M_499850();
+        if (playing_128 != 0)
+            Stop_499690();
+        if (fading_270 != 0)
+            EndFade_499850();
         return;
     }
-    M_498E00(level, 0);
-    field_278 = timeGetTime();
+    SetVolume_498E00(level, 0);
+    fade_start_278 = timeGetTime();
 }
 
 // 0x499850 — end the fade: restore the published level, then replay the
 // remembered track range / name through 0x4990E0.
 MATCH_FUNC(0x499850)
-void S498DC0::M_499850()
+void S498DC0::EndFade_499850()
 {
-    field_270 = 0;
-    M_498E00(field_254, 0);
-    if ((field_230 > 0 && field_234 > 0) || field_129 != 0)
-        M_4990E0(field_230, field_234, &field_129, field_238, field_23c);
+    fading_270 = 0;
+    SetVolume_498E00(volume_254, 0);
+    if ((first_230 > 0 && last_234 > 0) || name_129 != 0)
+        Play_4990E0(first_230, last_234, &name_129, current_238, position_23c);
 }
 
 // 0x4999B0 — track finished: CD audio (2/3) advances to the next track of
@@ -411,45 +411,45 @@ void S498DC0::M_499850()
 // Case 2 and case 3 are separate identical bodies (VC6 merges them): one shared
 // label gives a cmp/jbe tree instead of the original dec chain.
 MATCH_FUNC(0x4999B0)
-void S498DC0::M_4999B0()
+void S498DC0::TrackDone_4999B0()
 {
-    switch ((unsigned char)field_104) {
+    switch ((unsigned char)mode_104) {
     case 2:
-        if (field_270 != 0)
+        if (fading_270 != 0)
             return;
-        if (field_129 == 0 && field_244 < field_234) {
-            M_4990E0(field_244 + 1, field_244 + 1, 0, 0, 0);
-            return;
-        }
-        if (field_240 == 0)
-            return;
-        if (field_129 != 0) {
-            M_4990E0(0, 0, &field_129, 0, 0);
+        if (name_129 == 0 && field_244 < last_234) {
+            Play_4990E0(field_244 + 1, field_244 + 1, 0, 0, 0);
             return;
         }
-        M_4990E0(field_230, field_234, 0, 0, 0);
+        if (loop_240 == 0)
+            return;
+        if (name_129 != 0) {
+            Play_4990E0(0, 0, &name_129, 0, 0);
+            return;
+        }
+        Play_4990E0(first_230, last_234, 0, 0, 0);
         return;
     case 3:
-        if (field_270 != 0)
+        if (fading_270 != 0)
             return;
-        if (field_129 == 0 && field_244 < field_234) {
-            M_4990E0(field_244 + 1, field_244 + 1, 0, 0, 0);
-            return;
-        }
-        if (field_240 == 0)
-            return;
-        if (field_129 != 0) {
-            M_4990E0(0, 0, &field_129, 0, 0);
+        if (name_129 == 0 && field_244 < last_234) {
+            Play_4990E0(field_244 + 1, field_244 + 1, 0, 0, 0);
             return;
         }
-        M_4990E0(field_230, field_234, 0, 0, 0);
+        if (loop_240 == 0)
+            return;
+        if (name_129 != 0) {
+            Play_4990E0(0, 0, &name_129, 0, 0);
+            return;
+        }
+        Play_4990E0(first_230, last_234, 0, 0, 0);
         return;
     case 1:
-        if (field_270 != 0)
+        if (fading_270 != 0)
             return;
-        if (field_240 == 0)
+        if (loop_240 == 0)
             return;
-        M_4990E0(field_230, field_234, 0, 0, 0);
+        Play_4990E0(first_230, last_234, 0, 0, 0);
         return;
     }
 }

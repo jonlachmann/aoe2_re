@@ -13,29 +13,29 @@ extern void (__stdcall *g_61C2C4)(void* a1, int* a2);
 MATCH_FUNC(0x45EA60)
 void C_cluster_45DF20::Clear_45EA60()
 {
-    T45DFNode* n = field_14;
+    T45DFNode* n = areas_14;
     field_4c = 0;
     while (n != 0) {
-        n->area->field_f4 = 0;
+        n->area->Restored_F4 = 0;
         n = n->next;
     }
 }
 
 MATCH_FUNC(0x45EDE0)
-void S45EDE0::M_45EDE0(int a1, int a2, int a3, int a4)
+void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
 {
-    if (field_0c == 0)
+    if (back_area_0c == 0)
         return;
-    if (field_3c == 1 || field_3d == 1)
+    if (draw_type_3c == 1 || screen_mode_3d == 1)
     {
         int data[4];
-        g_61C2C4(field_04, data);
-        field_2c = data[2];
-        field_30 = data[3];
+        g_61C2C4(hwnd_04, data);
+        width_2c = data[2];
+        height_30 = data[3];
     }
-    if (field_10 != 0)
-        field_10->M_45FED0(field_2c, field_30, 0);
-    field_0c->M_45FED0(field_2c, field_30, 0);
+    if (primary_area_10 != 0)
+        primary_area_10->M_45FED0(width_2c, height_30, 0);
+    back_area_0c->M_45FED0(width_2c, height_30, 0);
 }
 
 MATCH_FUNC(0x5ECE5C)
@@ -50,28 +50,28 @@ void C_cluster_45DF20::M_5ECE5C()
 MATCH_FUNC(0x45DE90)
 void C_cluster_45DF20::Shutdown_45DE90()
 {
-    if (field_3d == 2 && field_1c != 0) {
+    if (screen_mode_3d == 2 && primary_1c != 0) {
         T45DFBltFx fx;
         fx.dwSize = 0x64;
         fx.dwFillColor = 0;
-        field_1c->lpVtbl->Blt(field_1c, 0, 0, 0, 0x1000400, &fx);
+        primary_1c->lpVtbl->Blt(primary_1c, 0, 0, 0, 0x1000400, &fx);
     }
     Release_45EA80();
-    if (field_18 != 0) {
-        if (field_24 != 0) {
-            field_24->lpVtbl->Release(field_24);
-            field_24 = 0;
+    if (ddraw_18 != 0) {
+        if (palette_24 != 0) {
+            palette_24->lpVtbl->Release(palette_24);
+            palette_24 = 0;
         }
-        if (field_20 != 0) {
-            field_20->lpVtbl->Release(field_20);
-            field_20 = 0;
+        if (clipper_20 != 0) {
+            clipper_20->lpVtbl->Release(clipper_20);
+            clipper_20 = 0;
         }
-        if (field_40 != 0) {
-            field_18->lpVtbl->RestoreDisplayMode(field_18);
-            field_40 = 0;
+        if (mode_set_40 != 0) {
+            ddraw_18->lpVtbl->RestoreDisplayMode(ddraw_18);
+            mode_set_40 = 0;
         }
-        field_18->lpVtbl->Release(field_18);
-        field_18 = 0;
+        ddraw_18->lpVtbl->Release(ddraw_18);
+        ddraw_18 = 0;
     }
 }
 
@@ -84,11 +84,11 @@ void C_cluster_45DF20::Shutdown_45DE90()
 // Matched once the GDI calls were dllimport (VC6 caches the IAT slot in ebx)
 // and the +0x18 object was a COM interface reloaded through the field.
 MATCH_FUNC(0x45DF20)
-void C_cluster_45DF20::M_45DF20(int a1)
+void C_cluster_45DF20::EnumModes_45DF20(int a1)
 {
     if (a1 == 0)
     {
-        field_54 = 1;
+        has_640x480x8_54 = 1;
         void* p = CreateICA((const char*)0x64DAA0, 0, 0, 0);
         if (p == 0)
             return;
@@ -96,30 +96,30 @@ void C_cluster_45DF20::M_45DF20(int a1)
         GetDeviceCaps(p, 0xA);
         DeleteDC(p);
         if (w >= 0x320)
-            field_58 = 1;
+            has_800x600x8_58 = 1;
         if (w >= 0x400)
-            field_5c = 1;
+            has_1024x768x8_5c = 1;
         if (w >= 0x500)
         {
-            field_60 = 1;
-            field_64 = 1;
+            has_1280x1024x8_60 = 1;
+            has_1600x1200x8_64 = 1;
         }
         return;
     }
     int existed;
-    if (field_18 == 0)
+    if (ddraw_18 == 0)
     {
-        if (Hook_5ECE5C(0, (int)&field_18, 0) != 0)
+        if (Hook_5ECE5C(0, (int)&ddraw_18, 0) != 0)
             return;
         existed = 0;
     }
     else
         existed = 1;
-    field_18->lpVtbl->EnumDisplayModes(field_18, 0, 0, this, 0x45DFE0);
+    ddraw_18->lpVtbl->EnumDisplayModes(ddraw_18, 0, 0, this, 0x45DFE0);
     if (existed == 0)
     {
-        field_18->lpVtbl->Release(field_18);
-        field_18 = 0;
+        ddraw_18->lpVtbl->Release(ddraw_18);
+        ddraw_18 = 0;
     }
 }
 
@@ -132,52 +132,52 @@ void __cdecl sub_619780(int a1, int a2, int a3, int a4);
 MATCH_FUNC(0x45DDB0)
 C_cluster_45DF20* C_cluster_45DF20::Init_45DDB0()
 {
-    field_00 = 0;
-    field_04 = 0;
-    field_08 = 0;
-    field_0c = 0;
-    field_10 = 0;
-    field_18 = 0;
-    field_1c = 0;
-    field_20 = 0;
-    field_24 = 0;
-    field_40 = 0;
-    field_3c = 0;
-    field_3d = 0;
-    field_2c = 0;
-    field_30 = 0;
-    field_34 = 8;
-    field_28 = 0;
+    hinst_00 = 0;
+    hwnd_04 = 0;
+    gdi_pal_08 = 0;
+    back_area_0c = 0;
+    primary_area_10 = 0;
+    ddraw_18 = 0;
+    primary_1c = 0;
+    clipper_20 = 0;
+    palette_24 = 0;
+    mode_set_40 = 0;
+    draw_type_3c = 0;
+    screen_mode_3d = 0;
+    width_2c = 0;
+    height_30 = 0;
+    bpp_34 = 8;
+    sysmem_28 = 0;
     field_44 = 0;
     field_48 = 0;
-    field_14 = 0;
+    areas_14 = 0;
     field_4c = 0;
-    field_54 = 0;
-    field_58 = 0;
-    field_5c = 0;
-    field_60 = 0;
-    field_64 = 0;
-    field_68 = 0;
-    field_6c = 0;
-    field_70 = 0;
-    field_74 = 0;
-    field_78 = 0;
-    field_7c = 0;
-    field_80 = 0;
+    has_640x480x8_54 = 0;
+    has_800x600x8_58 = 0;
+    has_1024x768x8_5c = 0;
+    has_1280x1024x8_60 = 0;
+    has_1600x1200x8_64 = 0;
+    has_320x200x8_68 = 0;
+    has_320x240x8_6c = 0;
+    has_320x200x16_70 = 0;
+    has_320x240x16_74 = 0;
+    has_640x480x16_78 = 0;
+    has_800x600x16_7c = 0;
+    has_1024x768x16_80 = 0;
     field_84 = 0;
-    field_88 = 0;
-    field_8c = 0;
-    field_90 = 0;
-    field_94 = 0;
-    field_98 = 0;
+    has_320x200x24_88 = 0;
+    has_320x240x24_8c = 0;
+    has_640x480x24_90 = 0;
+    has_800x600x24_94 = 0;
+    has_1024x768x24_98 = 0;
     field_9c = 0;
-    field_a0 = 0;
-    field_a4 = 0;
-    field_a8 = 0;
-    field_ac = 0;
-    field_b0 = 0;
+    has_320x200x32_a0 = 0;
+    has_320x240x32_a4 = 0;
+    has_640x480x32_a8 = 0;
+    has_800x600x32_ac = 0;
+    has_1024x768x32_b0 = 0;
     field_b4 = 0;
-    field_38 = 0;
+    error_38 = 0;
     field_50 = 0;
     sub_619780(0xFF00FF, 0, 0xFF00FF00, 0);
     return this;
@@ -192,58 +192,58 @@ int __stdcall C_cluster_45DF20::EnumModesCb_45DFE0(T45DFSurfDesc* sd, C_cluster_
     if (sd->ddpfPixelFormat.dwRGBBitCount == 8)
     {
         if (sd->dwWidth == 0x280 && sd->dwHeight == 0x1e0)
-            ctx->field_54 = 1;
+            ctx->has_640x480x8_54 = 1;
         else if (sd->dwWidth == 0x320 && sd->dwHeight == 0x258)
-            ctx->field_58 = 1;
+            ctx->has_800x600x8_58 = 1;
         else if (sd->dwWidth == 0x400 && sd->dwHeight == 0x300)
-            ctx->field_5c = 1;
+            ctx->has_1024x768x8_5c = 1;
         else if (sd->dwWidth == 0x500 && sd->dwHeight == 0x400)
-            ctx->field_60 = 1;
+            ctx->has_1280x1024x8_60 = 1;
         else if (sd->dwWidth == 0x640 && sd->dwHeight == 0x4b0)
-            ctx->field_64 = 1;
+            ctx->has_1600x1200x8_64 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xc8)
-            ctx->field_68 = 1;
+            ctx->has_320x200x8_68 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xf0)
-            ctx->field_6c = 1;
+            ctx->has_320x240x8_6c = 1;
     }
     else if (sd->ddpfPixelFormat.dwRGBBitCount == 0x10)
     {
         if (sd->dwWidth == 0x280 && sd->dwHeight == 0x1e0)
-            ctx->field_78 = 1;
+            ctx->has_640x480x16_78 = 1;
         else if (sd->dwWidth == 0x320 && sd->dwHeight == 0x258)
-            ctx->field_7c = 1;
+            ctx->has_800x600x16_7c = 1;
         else if (sd->dwWidth == 0x400 && sd->dwHeight == 0x300)
-            ctx->field_80 = 1;
+            ctx->has_1024x768x16_80 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xc8)
-            ctx->field_70 = 1;
+            ctx->has_320x200x16_70 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xf0)
-            ctx->field_74 = 1;
+            ctx->has_320x240x16_74 = 1;
     }
     else if (sd->ddpfPixelFormat.dwRGBBitCount == 0x18)
     {
         if (sd->dwWidth == 0x280 && sd->dwHeight == 0x1e0)
-            ctx->field_90 = 1;
+            ctx->has_640x480x24_90 = 1;
         else if (sd->dwWidth == 0x320 && sd->dwHeight == 0x258)
-            ctx->field_94 = 1;
+            ctx->has_800x600x24_94 = 1;
         else if (sd->dwWidth == 0x400 && sd->dwHeight == 0x300)
-            ctx->field_98 = 1;
+            ctx->has_1024x768x24_98 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xc8)
-            ctx->field_88 = 1;
+            ctx->has_320x200x24_88 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xf0)
-            ctx->field_8c = 1;
+            ctx->has_320x240x24_8c = 1;
     }
     else if (sd->ddpfPixelFormat.dwRGBBitCount == 0x20)
     {
         if (sd->dwWidth == 0x280 && sd->dwHeight == 0x1e0)
-            ctx->field_a8 = 1;
+            ctx->has_640x480x32_a8 = 1;
         else if (sd->dwWidth == 0x320 && sd->dwHeight == 0x258)
-            ctx->field_ac = 1;
+            ctx->has_800x600x32_ac = 1;
         else if (sd->dwWidth == 0x400 && sd->dwHeight == 0x300)
-            ctx->field_b0 = 1;
+            ctx->has_1024x768x32_b0 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xc8)
-            ctx->field_a0 = 1;
+            ctx->has_320x200x32_a0 = 1;
         else if (sd->dwWidth == 0x140 && sd->dwHeight == 0xf0)
-            ctx->field_a4 = 1;
+            ctx->has_320x240x32_a4 = 1;
     }
     return 1;
 }
@@ -257,14 +257,14 @@ int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
     {
         switch (w)
         {
-        case 0x280: return field_54;
-        case 0x320: return field_58;
-        case 0x400: return field_5c;
-        case 0x500: return field_60;
-        case 0x640: return field_64;
+        case 0x280: return has_640x480x8_54;
+        case 0x320: return has_800x600x8_58;
+        case 0x400: return has_1024x768x8_5c;
+        case 0x500: return has_1280x1024x8_60;
+        case 0x640: return has_1600x1200x8_64;
         case 0x140:
-            if (h == 0xc8) return field_68;
-            if (h == 0xf0) return field_6c;
+            if (h == 0xc8) return has_320x200x8_68;
+            if (h == 0xf0) return has_320x240x8_6c;
             break;
         }
     }
@@ -272,13 +272,13 @@ int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
     {
         switch (w)
         {
-        case 0x280: return field_78;
-        case 0x320: return field_7c;
-        case 0x400: return field_80;
+        case 0x280: return has_640x480x16_78;
+        case 0x320: return has_800x600x16_7c;
+        case 0x400: return has_1024x768x16_80;
         case 0x640: return field_84;
         case 0x140:
-            if (h == 0xc8) return field_70;
-            if (h == 0xf0) return field_74;
+            if (h == 0xc8) return has_320x200x16_70;
+            if (h == 0xf0) return has_320x240x16_74;
             break;
         }
     }
@@ -286,13 +286,13 @@ int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
     {
         switch (w)
         {
-        case 0x280: return field_90;
-        case 0x320: return field_94;
-        case 0x400: return field_98;
+        case 0x280: return has_640x480x24_90;
+        case 0x320: return has_800x600x24_94;
+        case 0x400: return has_1024x768x24_98;
         case 0x640: return field_9c;
         case 0x140:
-            if (h == 0xc8) return field_88;
-            if (h == 0xf0) return field_8c;
+            if (h == 0xc8) return has_320x200x24_88;
+            if (h == 0xf0) return has_320x240x24_8c;
             break;
         }
     }
@@ -300,13 +300,13 @@ int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
     {
         switch (w)
         {
-        case 0x280: return field_a8;
-        case 0x320: return field_ac;
-        case 0x400: return field_b0;
+        case 0x280: return has_640x480x32_a8;
+        case 0x320: return has_800x600x32_ac;
+        case 0x400: return has_1024x768x32_b0;
         case 0x640: return field_b4;
         case 0x140:
-            if (h == 0xc8) return field_a0;
-            if (h == 0xf0) return field_a4;
+            if (h == 0xc8) return has_320x200x32_a0;
+            if (h == 0xf0) return has_320x240x32_a4;
             break;
         }
     }
@@ -322,71 +322,71 @@ extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, int* p
 // modes (M_45DF20(1)), set the cooperative level (windowed: NORMAL and require
 // an 8-bpp desktop; else EXCLUSIVE|FULLSCREEN|ALLOWREBOOT + SetDisplayMode
 // w x h x 8), build a 256-entry palette (from the GDI palette or black) into
-// +0x24 and read it back to +0xB8, create/attach the clipper (+0x20), build the
+// +0x24, then zero +0xB8 and load it into the palette (SetEntries, +0x18), create/attach the clipper (+0x20), build the
 // surfaces (0x45EAE0), probe caps into +0x44/+0x48 and clear the primary in
 // mode 2. Failures store an error code in +0x38 and return 0.
 MATCH_FUNC(0x45E4C0)
-int C_cluster_45DF20::M_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
+int C_cluster_45DF20::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
                                int w, int h, int flag)
 {
     T45DFSurfDesc sd;
     T45DFBltFx fx;
     T45DFCaps caps;
     T45DFPalEntry pe[256];
-    field_00 = inst;
-    field_04 = hwnd;
-    field_08 = pal;
-    field_3c = fullscreen;
-    field_3d = mode;
-    field_2c = w;
-    field_30 = h;
-    field_28 = flag;
-    if (field_3c == 1)
+    hinst_00 = inst;
+    hwnd_04 = hwnd;
+    gdi_pal_08 = pal;
+    draw_type_3c = fullscreen;
+    screen_mode_3d = mode;
+    width_2c = w;
+    height_30 = h;
+    sysmem_28 = flag;
+    if (draw_type_3c == 1)
         return 0;
-    if (Hook_5ECE5C(0, (int)&field_18, 0) != 0)
+    if (Hook_5ECE5C(0, (int)&ddraw_18, 0) != 0)
     {
-        field_38 = 1;
+        error_38 = 1;
         return 0;
     }
-    M_45DF20(1);
-    if (field_3d == 1)
+    EnumModes_45DF20(1);
+    if (screen_mode_3d == 1)
     {
-        if (field_18->lpVtbl->SetCooperativeLevel(field_18, field_04, 8) != 0)
+        if (ddraw_18->lpVtbl->SetCooperativeLevel(ddraw_18, hwnd_04, 8) != 0)
         {
-            field_38 = 1;
+            error_38 = 1;
             return 0;
         }
         memset(&sd, 0, sizeof(sd));
         sd.dwSize = sizeof(sd);
-        if (field_18->lpVtbl->GetDisplayMode(field_18, &sd) != 0)
+        if (ddraw_18->lpVtbl->GetDisplayMode(ddraw_18, &sd) != 0)
         {
-            field_38 = 1;
+            error_38 = 1;
             return 0;
         }
         if (sd.ddpfPixelFormat.dwRGBBitCount != 8)
         {
-            field_38 = 2;
+            error_38 = 2;
             return 0;
         }
     }
     else
     {
-        if (field_18->lpVtbl->SetCooperativeLevel(field_18, field_04, 0x13) != 0)
+        if (ddraw_18->lpVtbl->SetCooperativeLevel(ddraw_18, hwnd_04, 0x13) != 0)
         {
-            field_38 = 1;
+            error_38 = 1;
             return 0;
         }
-        field_34 = 8;
-        if (field_18->lpVtbl->SetDisplayMode(field_18, field_2c, field_30, 8) != 0)
+        bpp_34 = 8;
+        if (ddraw_18->lpVtbl->SetDisplayMode(ddraw_18, width_2c, height_30, 8) != 0)
         {
-            field_38 = 1;
+            error_38 = 1;
             return 0;
         }
-        field_40 = 1;
+        mode_set_40 = 1;
     }
     int i;
-    if (field_08 != 0)
-        GetPaletteEntries(field_08, 0, 0x100, pe);
+    if (gdi_pal_08 != 0)
+        GetPaletteEntries(gdi_pal_08, 0, 0x100, pe);
     else
     {
         for (i = 0; i < 0x100; i++)
@@ -399,46 +399,46 @@ int C_cluster_45DF20::M_45E4C0(void* inst, void* hwnd, void* pal, char fullscree
     }
     for (i = 0; i < 0x100; i++)
     {
-        field_b8[i].peRed = 0;
-        field_b8[i].peBlue = 0;
-        field_b8[i].peGreen = 0;
-        field_b8[i].peFlags = 0;
+        pal_entries_b8[i].peRed = 0;
+        pal_entries_b8[i].peBlue = 0;
+        pal_entries_b8[i].peGreen = 0;
+        pal_entries_b8[i].peFlags = 0;
     }
-    if (field_18->lpVtbl->CreatePalette(field_18, 0x44, pe, &field_24, 0) != 0)
+    if (ddraw_18->lpVtbl->CreatePalette(ddraw_18, 0x44, pe, &palette_24, 0) != 0)
     {
-        field_38 = 1;
+        error_38 = 1;
         return 0;
     }
-    field_24->lpVtbl->GetEntries(field_24, 0, 0, 0x100, field_b8);
-    if (field_18->lpVtbl->CreateClipper(field_18, 0, &field_20, 0) != 0)
+    palette_24->lpVtbl->SetEntries(palette_24, 0, 0, 0x100, pal_entries_b8);
+    if (ddraw_18->lpVtbl->CreateClipper(ddraw_18, 0, &clipper_20, 0) != 0)
     {
-        field_38 = 1;
+        error_38 = 1;
         return 0;
     }
-    if (field_20->lpVtbl->SetHWnd(field_20, 0, field_04) != 0)
+    if (clipper_20->lpVtbl->SetHWnd(clipper_20, 0, hwnd_04) != 0)
     {
-        field_38 = 1;
+        error_38 = 1;
         return 0;
     }
-    if (M_45EAE0() == 0)
+    if (CreateSurfaces_45EAE0() == 0)
     {
-        field_38 = 1;
+        error_38 = 1;
         return 0;
     }
     field_44 = 0;
     caps.dwSize = sizeof(caps);
-    if (field_18->lpVtbl->GetCaps(field_18, &caps, 0) == 0)
+    if (ddraw_18->lpVtbl->GetCaps(ddraw_18, &caps, 0) == 0)
     {
         if (caps.dwCaps & 0x8000000)
             field_44 = 1;
         if ((caps.dwCaps & 0x400000) && (caps.dwCKeyCaps & 0x200))
             field_48 = 1;
     }
-    if (field_3d == 2)
+    if (screen_mode_3d == 2)
     {
         fx.dwSize = sizeof(fx);
         fx.dwFillColor = 0;
-        field_1c->lpVtbl->Blt(field_1c, 0, 0, 0, 0x1000400, &fx);
+        primary_1c->lpVtbl->Blt(primary_1c, 0, 0, 0, 0x1000400, &fx);
     }
     return 1;
 }
@@ -455,35 +455,35 @@ int C_cluster_45DF20::SetMode_45E7E0(int w, int h, int bpp)
     int oldW;
     int oldH;
     T45DFBltFx fx;
-    if (field_3c != 2 || field_3d != 2)
+    if (draw_type_3c != 2 || screen_mode_3d != 2)
         return 0;
     field_50 = 1;
     fx.dwSize = sizeof(fx);
     fx.dwFillColor = 0;
-    field_1c->lpVtbl->Blt(field_1c, 0, 0, 0, 0x1000400, &fx);
-    oldW = field_2c;
-    oldH = field_30;
-    field_2c = w;
-    field_30 = h;
-    int hr = field_18->lpVtbl->SetDisplayMode(field_18, w, h, bpp);
+    primary_1c->lpVtbl->Blt(primary_1c, 0, 0, 0, 0x1000400, &fx);
+    oldW = width_2c;
+    oldH = height_30;
+    width_2c = w;
+    height_30 = h;
+    int hr = ddraw_18->lpVtbl->SetDisplayMode(ddraw_18, w, h, bpp);
     field_50 = 0;
     if (hr != 0)
     {
-        field_2c = oldW;
-        field_30 = oldH;
+        width_2c = oldW;
+        height_30 = oldH;
         return 0;
     }
-    field_34 = bpp;
-    field_40 = 1;
-    if (field_1c != 0)
+    bpp_34 = bpp;
+    mode_set_40 = 1;
+    if (primary_1c != 0)
     {
-        field_1c->lpVtbl->Release(field_1c);
-        field_1c = 0;
+        primary_1c->lpVtbl->Release(primary_1c);
+        primary_1c = 0;
     }
-    M_45EAE0();
-    if (field_0c != 0)
-        field_0c->M_45FED0(field_2c, field_30, 0);
-    SendMessageA(field_04, 5, 0, (int)((unsigned short)w | ((unsigned int)(unsigned short)h << 16)));
+    CreateSurfaces_45EAE0();
+    if (back_area_0c != 0)
+        back_area_0c->M_45FED0(width_2c, height_30, 0);
+    SendMessageA(hwnd_04, 5, 0, (int)((unsigned short)w | ((unsigned int)(unsigned short)h << 16)));
     return 1;
 }
 
@@ -492,11 +492,11 @@ MATCH_FUNC(0x45E8F0)
 void C_cluster_45DF20::Clear_45E8F0()
 {
     T45DFBltFx fx;
-    if (field_3d == 2 && field_1c != 0)
+    if (screen_mode_3d == 2 && primary_1c != 0)
     {
         fx.dwSize = sizeof(fx);
         fx.dwFillColor = 0;
-        field_1c->lpVtbl->Blt(field_1c, 0, 0, 0, 0x1000400, &fx);
+        primary_1c->lpVtbl->Blt(primary_1c, 0, 0, 0, 0x1000400, &fx);
     }
 }
 
@@ -510,24 +510,24 @@ char C_cluster_45DF20::Restore_45E930()
 {
     T45DFSurfDesc sd;
     T45DFBltFx fx;
-    if (field_3c != 2)
+    if (draw_type_3c != 2)
         return 0;
-    if (field_1c == 0 || field_0c == 0 || field_0c->field_3c == 0)
+    if (primary_1c == 0 || back_area_0c == 0 || back_area_0c->Surface_3C == 0)
         return 3;
     char r = 0;
-    int hr = field_1c->lpVtbl->IsLost(field_1c);
+    int hr = primary_1c->lpVtbl->IsLost(primary_1c);
     if (hr != 0)
     {
         Lost_45F0A0(hr);
         memset(&sd, 0, sizeof(sd));
         sd.dwSize = sizeof(sd);
-        if (field_18->lpVtbl->GetDisplayMode(field_18, &sd) == 0)
+        if (ddraw_18->lpVtbl->GetDisplayMode(ddraw_18, &sd) == 0)
         {
-            if (sd.dwWidth != field_2c || sd.dwHeight != field_30 ||
+            if (sd.dwWidth != width_2c || sd.dwHeight != height_30 ||
                 sd.ddpfPixelFormat.dwRGBBitCount != 8)
                 return 1;
         }
-        hr = field_1c->lpVtbl->Restore(field_1c);
+        hr = primary_1c->lpVtbl->Restore(primary_1c);
         if (hr != 0)
         {
             Fail_45F0F0(hr);
@@ -537,11 +537,11 @@ char C_cluster_45DF20::Restore_45E930()
         fx.dwSize = sizeof(fx);
         fx.dwFillColor = 0;
         r = 2;
-        field_1c->lpVtbl->Blt(field_1c, 0, 0, 0, 0x1000400, &fx);
+        primary_1c->lpVtbl->Blt(primary_1c, 0, 0, 0, 0x1000400, &fx);
     }
-    for (T45DFNode* n = field_14; n != 0; n = n->next)
+    for (T45DFNode* n = areas_14; n != 0; n = n->next)
     {
-        if (n->area != field_10)
+        if (n->area != primary_area_10)
         {
             if (n->area->Restore_45FC30() == 3)
                 return 3;
@@ -555,18 +555,18 @@ char C_cluster_45DF20::Restore_45E930()
 MATCH_FUNC(0x45EA80)
 void C_cluster_45DF20::Release_45EA80()
 {
-    if (field_0c != 0)
+    if (back_area_0c != 0)
     {
-        delete field_0c;
-        field_0c = 0;
+        delete back_area_0c;
+        back_area_0c = 0;
     }
-    if (field_1c != 0)
+    if (primary_1c != 0)
     {
-        if (field_10 != 0)
-            delete field_10;
-        field_10 = 0;
-        field_1c->lpVtbl->Release(field_1c);
-        field_1c = 0;
+        if (primary_area_10 != 0)
+            delete primary_area_10;
+        primary_area_10 = 0;
+        primary_1c->lpVtbl->Release(primary_1c);
+        primary_1c = 0;
     }
 }
 
@@ -576,62 +576,62 @@ void C_cluster_45DF20::Release_45EA80()
 // +0x0C name 0x6529A0 with a final 0) sized to the client rect (mode 1) or
 // +0x2C/+0x30. Returns 0 on any failure, 1 otherwise.
 MATCH_FUNC(0x45EAE0)
-int C_cluster_45DF20::M_45EAE0()
+int C_cluster_45DF20::CreateSurfaces_45EAE0()
 {
     T45DFRect r;
     T45DFSurfDesc sd;
     T45DFBltFx fx;
-    if (field_3c == 2)
+    if (draw_type_3c == 2)
     {
-        if (field_1c == 0)
+        if (primary_1c == 0)
         {
             memset(&sd, 0, sizeof(sd));
             sd.dwSize = sizeof(sd);
             sd.dwFlags = 1;
             sd.ddsCaps = 0x200;
-            if (field_18->lpVtbl->CreateSurface(field_18, &sd, &field_1c, 0) != 0)
+            if (ddraw_18->lpVtbl->CreateSurface(ddraw_18, &sd, &primary_1c, 0) != 0)
                 return 0;
-            if (field_3d == 2)
+            if (screen_mode_3d == 2)
             {
                 fx.dwSize = sizeof(fx);
                 fx.dwFillColor = 0;
-                field_1c->lpVtbl->Blt(field_1c, 0, 0, 0, 0x1000400, &fx);
+                primary_1c->lpVtbl->Blt(primary_1c, 0, 0, 0, 0x1000400, &fx);
             }
-            if (field_34 == 8)
+            if (bpp_34 == 8)
             {
-                if (field_1c->lpVtbl->SetPalette(field_1c, field_24) != 0)
+                if (primary_1c->lpVtbl->SetPalette(primary_1c, palette_24) != 0)
                     return 0;
             }
-            if (field_1c->lpVtbl->SetClipper(field_1c, field_20) != 0)
+            if (primary_1c->lpVtbl->SetClipper(primary_1c, clipper_20) != 0)
                 return 0;
         }
-        if (field_10 == 0)
+        if (primary_area_10 == 0)
         {
-            field_10 = new S_45FB60((char*)0x6529ac, 0);
-            if (field_10 == 0)
+            primary_area_10 = new S_45FB60((char*)0x6529ac, 0);
+            if (primary_area_10 == 0)
                 return 0;
-            if (field_3d == 1)
+            if (screen_mode_3d == 1)
             {
-                GetClientRect(field_04, &r);
-                if (!field_10->M_45FB60((int)this, r.right, r.bottom, 0, 1))
+                GetClientRect(hwnd_04, &r);
+                if (!primary_area_10->M_45FB60((int)this, r.right, r.bottom, 0, 1))
                     return 0;
             }
-            else if (!field_10->M_45FB60((int)this, field_2c, field_30, 0, 1))
+            else if (!primary_area_10->M_45FB60((int)this, width_2c, height_30, 0, 1))
                 return 0;
         }
     }
-    if (field_0c == 0)
+    if (back_area_0c == 0)
     {
-        field_0c = new S_45FB60((char*)0x6529a0, 0);
-        if (field_0c == 0)
+        back_area_0c = new S_45FB60((char*)0x6529a0, 0);
+        if (back_area_0c == 0)
             return 0;
-        if (field_3d == 1)
+        if (screen_mode_3d == 1)
         {
-            GetClientRect(field_04, &r);
-            if (!field_0c->M_45FB60((int)this, r.right, r.bottom, 0, 0))
+            GetClientRect(hwnd_04, &r);
+            if (!back_area_0c->M_45FB60((int)this, r.right, r.bottom, 0, 0))
                 return 0;
         }
-        else if (!field_0c->M_45FB60((int)this, field_2c, field_30, 0, 0))
+        else if (!back_area_0c->M_45FB60((int)this, width_2c, height_30, 0, 0))
             return 0;
     }
     return 1;
@@ -645,9 +645,9 @@ extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const 
 
 // 0x45EE50 — WM_PALETTECHANGED: realize unless the change came from our window.
 MATCH_FUNC(0x45EE50)
-void C_cluster_45DF20::M_45EE50(void* a1, int a2, int a3, int a4)
+void C_cluster_45DF20::PaletteChanged_45EE50(void* a1, int a2, int a3, int a4)
 {
-    if (a1 != field_04)
+    if (a1 != hwnd_04)
         Realize_45EE80(a1, a2, a3, a4);
 }
 
@@ -657,20 +657,20 @@ void C_cluster_45DF20::M_45EE50(void* a1, int a2, int a3, int a4)
 MATCH_FUNC(0x45EE80)
 int C_cluster_45DF20::Realize_45EE80(void* a1, int a2, int a3, int a4)
 {
-    if (field_08 != 0 && (field_3c == 1 || field_3d == 1))
+    if (gdi_pal_08 != 0 && (draw_type_3c == 1 || screen_mode_3d == 1))
     {
-        void* dc = GetDC(field_04);
-        if (field_08 != 0)
-            SelectPalette(dc, field_08, 0);
+        void* dc = GetDC(hwnd_04);
+        if (gdi_pal_08 != 0)
+            SelectPalette(dc, gdi_pal_08, 0);
         char changed = (char)RealizePalette(dc);
-        ReleaseDC(field_04, dc);
+        ReleaseDC(hwnd_04, dc);
         if (changed)
         {
-            InvalidateRect(field_04, 0, 0);
+            InvalidateRect(hwnd_04, 0, 0);
             return 1;
         }
     }
-    Hook_45F6F0(0, 0x100, field_b8);
+    Hook_45F6F0(0, 0x100, pal_entries_b8);
     return 0;
 }
 
@@ -683,26 +683,26 @@ void C_cluster_45DF20::Present_45EF10(T45DFRect* rc)
 {
     T45DFRect src;
     T45DFRect dst;
-    if (field_3c == 1 || field_1c == 0 || field_0c == 0 || field_0c->field_3c == 0)
+    if (draw_type_3c == 1 || primary_1c == 0 || back_area_0c == 0 || back_area_0c->Surface_3C == 0)
         return;
-    if (field_3d == 1)
+    if (screen_mode_3d == 1)
     {
-        GetClientRect(field_04, &src);
+        GetClientRect(hwnd_04, &src);
         dst = src;
-        ClientToScreen(field_04, &dst.left);
-        ClientToScreen(field_04, &dst.right);
+        ClientToScreen(hwnd_04, &dst.left);
+        ClientToScreen(hwnd_04, &dst.right);
     }
     else
     {
         src.left = 0;
         src.top = 0;
-        src.right = field_2c;
-        src.bottom = field_30;
+        src.right = width_2c;
+        src.bottom = height_30;
         dst = src;
     }
     if (rc == 0)
     {
-        field_1c->lpVtbl->Blt(field_1c, &dst, (T45DFSurf*)field_0c->field_3c, &src, 0x1000000, 0);
+        primary_1c->lpVtbl->Blt(primary_1c, &dst, (T45DFSurf*)back_area_0c->Surface_3C, &src, 0x1000000, 0);
         return;
     }
     src = *rc;
@@ -710,10 +710,10 @@ void C_cluster_45DF20::Present_45EF10(T45DFRect* rc)
         src.left = 0;
     if (src.top < 0)
         src.top = 0;
-    if (src.right >= field_2c)
-        src.right = field_2c - 1;
-    if (src.bottom >= field_30)
-        src.bottom = field_30 - 1;
+    if (src.right >= width_2c)
+        src.right = width_2c - 1;
+    if (src.bottom >= height_30)
+        src.bottom = height_30 - 1;
     dst.left += src.left;
     dst.top += src.top;
     dst.right = dst.left - src.left + src.right;
@@ -722,7 +722,7 @@ void C_cluster_45DF20::Present_45EF10(T45DFRect* rc)
     src.bottom++;
     dst.right++;
     dst.bottom++;
-    field_1c->lpVtbl->Blt(field_1c, &dst, (T45DFSurf*)field_0c->field_3c, &src, 0x1000000, 0);
+    primary_1c->lpVtbl->Blt(primary_1c, &dst, (T45DFSurf*)back_area_0c->Surface_3C, &src, 0x1000000, 0);
 }
 
 // 0x45F0A0 — map a DirectDraw HRESULT from IsLost to a message id.
@@ -825,13 +825,13 @@ int C_cluster_45DF20::Nearest_45F650(int r, int g, int b)
     {
         if (i == 0 || i == 0xff || (i >= 10 && i <= 0xf6))
         {
-            int db = field_b8[i].peBlue - b;
+            int db = pal_entries_b8[i].peBlue - b;
             if (db < 0)
                 db = -db;
-            int dr = field_b8[i].peRed - r;
+            int dr = pal_entries_b8[i].peRed - r;
             if (dr < 0)
                 dr = -dr;
-            int dg = field_b8[i].peGreen - g;
+            int dg = pal_entries_b8[i].peGreen - g;
             if (dg < 0)
                 dg = -dg;
             int d = dr * dr + dg * dg + db * db;
@@ -846,11 +846,11 @@ int C_cluster_45DF20::Nearest_45F650(int r, int g, int b)
 }
 
 // 0x45F8A0 — when both +0x3C/+0x3D mode bytes are 2 and the +0x1C/+0x24
-// objects are present, fetch all 256 palette entries into +0xB8 through the
-// palette's GetEntries slot (+0x18).
+// objects are present, load all 256 entries of +0xB8 into the DirectDraw
+// palette through its SetEntries slot (+0x18; IDirectDrawPalette::GetEntries is +0x10).
 MATCH_FUNC(0x45F8A0)
-void C_cluster_45DF20::M_45F8A0()
+void C_cluster_45DF20::SetPaletteEntries_45F8A0()
 {
-    if (field_3c == 2 && field_3d == 2 && field_1c != 0 && field_24 != 0)
-        field_24->lpVtbl->GetEntries(field_24, 0, 0, 0x100, field_b8);
+    if (draw_type_3c == 2 && screen_mode_3d == 2 && primary_1c != 0 && palette_24 != 0)
+        palette_24->lpVtbl->SetEntries(palette_24, 0, 0, 0x100, pal_entries_b8);
 }

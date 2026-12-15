@@ -38,34 +38,35 @@ public:
 };
 extern C_tpnl_tim_App* g_tpnl_tim_6645C4;
 
+// engine: tpnl_tim ("tpnl_tim::draw" in 0x5AC770, "tpnl_tim::render_to_image_buffer" in 0x5ACDD0)
 class C_tpnl_tim : public C_vt621F6C {
 public:
     struct C_tpnl_tim_Rect { int x, y, w, h; };   // the base +0x90 rect / +0x15C copy
     char pad_f8[0xfc - 0xf8];
-    int field_fc;                  // +0xFC color
-    int field_100;                 // +0x100 shade
-    int field_104;                 // +0x104 display mode
+    int color_fc;                  // +0xFC color
+    int shade_100;                 // +0x100 shade
+    int display_mode_104;                 // +0x104 display mode
     char pad_108[0x10c - 0x108];
-    int field_10c;                 // +0x10C icon state (1/2)
+    int icon_state_10c;                 // +0x10C icon state (1/2)
     char pad_110[0x118 - 0x110];
-    C_tpnl_tim_Clock* field_118;   // +0x118
-    C_tpnl_tim_Player* field_11c;  // +0x11C
-    unsigned long field_120;       // +0x120 start time
-    int field_124;                 // +0x124 current value
-    int field_128;                 // +0x128 shown value
+    C_tpnl_tim_Clock* clock_118;   // +0x118
+    C_tpnl_tim_Player* player_11c;  // +0x11C
+    unsigned long start_time_120;       // +0x120 start time
+    int cur_value_124;                 // +0x124 current value
+    int shown_value_128;                 // +0x128 shown value
     char pad_12c[0x134 - 0x12c];
-    int field_134;                 // +0x134 old draw handle (released via 0x61C098)
-    int field_138;                 // +0x138 owned 0x208 draw area
-    int field_13c;                 // +0x13C rect x
-    int field_140;                 // +0x140 rect y
-    int field_144;                 // +0x144 rect w
-    int field_148;                 // +0x148 rect h
+    int old_draw_134;                 // +0x134 old draw handle (released via 0x61C098)
+    int draw_area_138;                 // +0x138 owned 0x208 draw area
+    int rect_x_13c;                 // +0x13C rect x
+    int rect_y_140;                 // +0x140 rect y
+    int rect_w_144;                 // +0x144 rect w
+    int rect_h_148;                 // +0x148 rect h
     int rect_14c[4];               // +0x14C copied rect
     C_tpnl_tim_Rect rect_15c;      // +0x15C (0x5ACC00)
     char pad_16c[0x170 - 0x16c];
-    int field_170;                 // +0x170 run edge x (default -1)
-    int field_174;                 // +0x174 run edge y (default -1)
-    void M_5AC4A0(int a1, int a2, int a3, int a4);
+    int edge_x_170;                 // +0x170 run edge x (default -1)
+    int edge_y_174;                 // +0x174 run edge y (default -1)
+    void SetPosSize_5AC4A0(int a1, int a2, int a3, int a4);
     int HandleIdle_5ACC70();
     void Refresh_5AC630();
     void SetPlayer_5AC660(int mode, int index);

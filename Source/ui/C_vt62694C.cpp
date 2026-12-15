@@ -60,7 +60,7 @@ C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int
     text_7e4 = 0;
     for (int i = 0; i < 20; i++)
         rows_7e8[i] = 0;
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_stms", 0xc3a5, 0)) {
         field_dc = 1;
         return;
@@ -109,9 +109,9 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
     text_7e4 = 0;
     for (int i = 0; i < 20; i++)
         rows_7e8[i] = 0;
-    S4AGetBulk* cur = (S4AGetBulk*)g_66EA48.Get_49F620();
+    S4AGetBulk* cur = (S4AGetBulk*)g_66EA48.GetCurrentPanel_49F620();
     if (pic == 0 && picId == -1) {
-        if (cur && (int)cur != g_66EA48.M_49F630("Achievements Screen")) {
+        if (cur && (int)cur != g_66EA48.FindPanel_49F630("Achievements Screen")) {
             strcpy(buf, cur->Get_4A3CB0());
             id = cur->Get_4A3CC0();
         } else {
@@ -130,7 +130,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
             id = 0xc384;
         }
     }
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, buf, id, 0)) {
         field_dc = 1;
         return;
@@ -166,22 +166,22 @@ extern char g_662be0[];
 MATCH_FUNC(0x51D400)
 void C_vt62694C::Show_51D400(char* text, char show)
 {
-    text_7e4->slot_63(text, 0);
+    text_7e4->SetTextLines_FC(text, 0);
     if (show) {
-        slot_86(text_7e4, 0x28, 0x28, 0x1cc, 0x190);
+        SetChildRect_158(text_7e4, 0x28, 0x28, 0x1cc, 0x190);
         if (rows_7e8[0] == 0) {
             for (int i = 0; i < 20; i++)
-                if (!slot_74(this, &rows_7e8[i], g_662be0, 0x1a4, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
+                if (!MakeText_128(this, &rows_7e8[i], g_662be0, 0x1a4, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
                     return;
         }
         for (int i = 0; i < 20; i++)
-            rows_7e8[i]->slot_05(1);
+            rows_7e8[i]->SetActive_14(1);
         Refresh_51D500();
     } else {
-        slot_86(text_7e4, 0x28, 0x28, 0x230, 0x190);
+        SetChildRect_158(text_7e4, 0x28, 0x28, 0x230, 0x190);
         for (int i = 0; i < 20; i++)
             if (rows_7e8[i])
-                rows_7e8[i]->slot_05(0);
+                rows_7e8[i]->SetActive_14(0);
     }
 }
 
@@ -193,8 +193,8 @@ void C_vt62694C::Show_51D400(char* text, char show)
 #include <stdio.h>
 #pragma intrinsic(strcpy)
 #define ROW51D500() \
-    ((C_pnl_txt*)rows_7e8[row])->slot_63(out, 0); \
-    rows_7e8[row]->slot_05(1); \
+    ((C_pnl_txt*)rows_7e8[row])->SetTextLines_FC(out, 0); \
+    rows_7e8[row]->SetActive_14(1); \
     row++
 MATCH_FUNC(0x51D500)
 void C_vt62694C::Refresh_51D500()
@@ -205,7 +205,7 @@ void C_vt62694C::Refresh_51D500()
     int row;
     C_vt621F6C* self = (C_vt621F6C*)this;
     for (int i = 0; i < 20; i++)
-        rows_7e8[i]->slot_05(0);
+        rows_7e8[i]->SetActive_14(0);
     if (g_6645c4->Get928_421760()) {
         sprintf(out, self->GetString_4A2180(0x25ed), g_6645c4->Ptr9A9_4217A0());
         row = 3;
@@ -231,22 +231,22 @@ void C_vt62694C::Refresh_51D500()
         sprintf(out, self->GetString_4A2180(0x25da), a);
         ROW51D500();
         switch (g_6645c4->Get_5BAEA0()) {
-        case 9: strcpy(a, g_6645c4->slot08_41C900(0x2a7b)); break;
-        case 10: strcpy(a, g_6645c4->slot08_41C900(0x2a7c)); break;
-        case 11: strcpy(a, g_6645c4->slot08_41C900(0x2a7d)); break;
-        case 12: strcpy(a, g_6645c4->slot08_41C900(0x2a7e)); break;
-        case 13: strcpy(a, g_6645c4->slot08_41C900(0x2a7f)); break;
-        case 14: strcpy(a, g_6645c4->slot08_41C900(0x2a80)); break;
-        case 15: strcpy(a, g_6645c4->slot08_41C900(0x2a81)); break;
-        case 16: strcpy(a, g_6645c4->slot08_41C900(0x2a82)); break;
-        case 17: strcpy(a, g_6645c4->slot08_41C900(0x2a83)); break;
-        case 18: strcpy(a, g_6645c4->slot08_41C900(0x2a84)); break;
-        case 19: strcpy(a, g_6645c4->slot08_41C900(0x2a85)); break;
-        case 20: strcpy(a, g_6645c4->slot08_41C900(0x2a86)); break;
-        case 21: strcpy(a, g_6645c4->slot08_41C900(0x2a87)); break;
-        case 22: strcpy(a, g_6645c4->slot08_41C900(0x2a88)); break;
-        case 23: strcpy(a, g_6645c4->slot08_41C900(0x2a89)); break;
-        case 24: strcpy(a, g_6645c4->slot08_41C900(0x2a8a)); break;
+        case 9: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7b)); break;
+        case 10: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7c)); break;
+        case 11: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7d)); break;
+        case 12: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7e)); break;
+        case 13: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7f)); break;
+        case 14: strcpy(a, g_6645c4->GetStringStatic_020(0x2a80)); break;
+        case 15: strcpy(a, g_6645c4->GetStringStatic_020(0x2a81)); break;
+        case 16: strcpy(a, g_6645c4->GetStringStatic_020(0x2a82)); break;
+        case 17: strcpy(a, g_6645c4->GetStringStatic_020(0x2a83)); break;
+        case 18: strcpy(a, g_6645c4->GetStringStatic_020(0x2a84)); break;
+        case 19: strcpy(a, g_6645c4->GetStringStatic_020(0x2a85)); break;
+        case 20: strcpy(a, g_6645c4->GetStringStatic_020(0x2a86)); break;
+        case 21: strcpy(a, g_6645c4->GetStringStatic_020(0x2a87)); break;
+        case 22: strcpy(a, g_6645c4->GetStringStatic_020(0x2a88)); break;
+        case 23: strcpy(a, g_6645c4->GetStringStatic_020(0x2a89)); break;
+        case 24: strcpy(a, g_6645c4->GetStringStatic_020(0x2a8a)); break;
         default: strcpy(a, g_6645c4->Get_5BAEB0()); break;
         }
         sprintf(out, self->GetString_4A2180(0x25b6), a);
@@ -360,19 +360,19 @@ void C_vt62694C::Refresh_51D500()
 MATCH_FUNC(0x51DFC0)
 int C_vt62694C::Msg_51DFC0(unsigned a4, int a5)
 {
-    C_vt621F6C* p = (C_vt621F6C*)g_66EA48.M_49F630("MP Setup Screen");
-    if (p && ((g_664520->M_42DBB0() && *(int*)((char*)g_664520->field_15f0 + 0x17c) == 1)
-              || g_664520->M_42DBB0()))
-        return p->slot_25(a4, a5);
-    p = (C_vt621F6C*)g_66EA48.M_49F630("Main Menu");
+    C_vt621F6C* p = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+    if (p && ((g_664520->IsLobbyLaunched_42DBB0() && *(int*)((char*)g_664520->lobby_15f0 + 0x17c) == 1)
+              || g_664520->IsLobbyLaunched_42DBB0()))
+        return p->User_64(a4, a5);
+    p = (C_vt621F6C*)g_66EA48.FindPanel_49F630("Main Menu");
     if (p)
-        return p->slot_25(a4, a5);
+        return p->User_64(a4, a5);
     return 0;
 }
 #endif
 
 MATCH_FUNC(0x51E050)
-void C_vt62694C::M_51E050()
+void C_vt62694C::Init_51E050()
 {
     ((T4A1160*)this)->Init_4A1160();
 }

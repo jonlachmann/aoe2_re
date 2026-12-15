@@ -74,7 +74,7 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 {
     C_vt6290C4* self = (C_vt6290C4*)this;
     if (self->state_0c != 1) {
-        C_vt62D238* w = g_6645c4->field_41c;
+        C_vt62D238* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
             self->unit_08->owner_0c->tech_102c->Cancel_5910EE(self->type_40, 1);
             g_6645c4->Notify_40(0x65, self->unit_08->owner_0c->id_9c, self->type_40, 0, 0);
@@ -89,7 +89,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
 MATCH_FUNC(0x54AD00)
-void C_vt6290C4::M_54AD00(int a1)
+void C_vt6290C4::Save_54AD00(int a1)
 {
     ((Ta4098D0*)this)->Other_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 2);

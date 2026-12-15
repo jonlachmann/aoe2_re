@@ -19,8 +19,8 @@ typedef int (__cdecl* TMasterScan8b)(void* f, char* fmt, float*, float*, short*,
 typedef int (__cdecl* TMasterScan2)(void* f, char* fmt, short*, short*);
 typedef int (__cdecl* TMasterScan18)(void* f, char* fmt, short*, short*, short*, short*, short*,
                                      float*, float*, float*, short*, short*, short*, short*,
-                                     int*, int*, int*, short*, int*, float*);
-typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, int*);
+                                     float*, float*, float*, short*, float*, float*);
+typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, float*);
 #include "matched_mem.h"
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern "C" void __cdecl sub_5F90B0(void* p);
@@ -223,16 +223,16 @@ int C_vt620C7C::Copy_473E40(C_vt620C7C* src)
 {
     Copy_4774C0(src);
     type = 40;
-    field_FC = src->field_FC;
-    field_100 = src->field_100;
-    field_104 = src->field_104;
-    field_108 = src->field_108;
-    field_10A = src->field_10A;
-    field_10C = src->field_10C;
-    field_110 = src->field_110;
-    field_114 = src->field_114;
-    field_118 = src->field_118;
-    field_F8 = src->field_F8;
+    default_task_FC = src->default_task_FC;
+    search_radius_100 = src->search_radius_100;
+    work_rate_104 = src->work_rate_104;
+    drop_site_108 = src->drop_site_108;
+    drop_site2_10A = src->drop_site2_10A;
+    task_swap_group_10C = src->task_swap_group_10C;
+    attack_sound_110 = src->attack_sound_110;
+    move_sound_114 = src->move_sound_114;
+    run_pattern_118 = src->run_pattern_118;
+    actions_F8 = src->actions_F8;
     return 1;
 }
 
@@ -245,30 +245,30 @@ int C_vt620C7C::Load_473EE0(int fd, void** tbl2, void** tbl3)
 
     Load_477570(fd, tbl2, tbl3);
     type = 40;
-    sub_4BE980(fd, (char*)&field_FC, 2);
-    sub_4BE980(fd, (char*)&field_100, 4);
-    sub_4BE980(fd, (char*)&field_104, 4);
-    sub_4BE980(fd, (char*)&field_108, 2);
-    sub_4BE980(fd, (char*)&field_10A, 2);
-    sub_4BE980(fd, (char*)&field_10C, 1);
+    sub_4BE980(fd, (char*)&default_task_FC, 2);
+    sub_4BE980(fd, (char*)&search_radius_100, 4);
+    sub_4BE980(fd, (char*)&work_rate_104, 4);
+    sub_4BE980(fd, (char*)&drop_site_108, 2);
+    sub_4BE980(fd, (char*)&drop_site2_10A, 2);
+    sub_4BE980(fd, (char*)&task_swap_group_10C, 1);
     sub_4BE980(fd, (char*)&a, 2);
     if (g_6611fc >= 6.92f)
         sub_4BE980(fd, (char*)&b, 2);
     else
         b = a;
-    sub_4BE980(fd, (char*)&field_118, 1);
-    field_110 = a >= 0 ? (C_cluster_51FB60*)tbl3[a] : 0;
-    field_114 = b >= 0 ? (C_cluster_51FB60*)tbl3[b] : 0;
+    sub_4BE980(fd, (char*)&run_pattern_118, 1);
+    attack_sound_110 = a >= 0 ? (C_cluster_51FB60*)tbl3[a] : 0;
+    move_sound_114 = b >= 0 ? (C_cluster_51FB60*)tbl3[b] : 0;
     if (g_6611fc < 11.24f) {
-        field_F8 = ((C_vt620D6C_VT*)this)->v64();
-        field_F8->Load_58A160(fd, tbl2, tbl3);
-        TMasterActList* p = field_F8;
+        actions_F8 = ((C_vt620D6C_VT*)this)->MakeActList_64();
+        actions_F8->Load_58A160(fd, tbl2, tbl3);
+        TMasterActList* p = actions_F8;
         if (p) {
             p->Dtor_58A150();
             sub_5F90B0(p);
         }
     }
-    field_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[f10];
+    actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
     return 1;
 #else
     return 1;
@@ -286,16 +286,16 @@ int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
 
     Read_4776E0(f, a2, a3, a4);
     type = 40;
-    ((TMasterScan8b)sub_5FE1FC)(f, (char*)ADDR(0x652d88), &field_100, &field_104, &field_108, &field_10A, &c10c, &a, &b, &c118);
-    field_10C = (char)c10c;
-    field_118 = (char)c118;
-    field_110 = a >= 0 ? (C_cluster_51FB60*)tbl3[a] : 0;
-    field_114 = b >= 0 ? (C_cluster_51FB60*)tbl3[b] : 0;
-    field_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[f10];
-    field_FC = -1;
-    for (int i = 0; i < field_F8->count; i++) {
-        if (field_F8->items[i]->f4) {
-            field_FC = i;
+    ((TMasterScan8b)sub_5FE1FC)(f, (char*)ADDR(0x652d88), &search_radius_100, &work_rate_104, &drop_site_108, &drop_site2_10A, &c10c, &a, &b, &c118);
+    task_swap_group_10C = (char)c10c;
+    run_pattern_118 = (char)c118;
+    attack_sound_110 = a >= 0 ? (C_cluster_51FB60*)tbl3[a] : 0;
+    move_sound_114 = b >= 0 ? (C_cluster_51FB60*)tbl3[b] : 0;
+    actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
+    default_task_FC = -1;
+    for (int i = 0; i < actions_F8->count; i++) {
+        if (actions_F8->items[i]->is_default_04) {
+            default_task_FC = i;
             break;
         }
     }
@@ -310,27 +310,27 @@ MATCH_FUNC(0x474160)
 int C_vt620C7C::Load_474160(int fd, void** tbl, int a3, int a4)
 {
     Load_4777D0(fd, tbl, a3, a4);
-    C_vt620C7C* src = (C_vt620C7C*)tbl[f12];
+    C_vt620C7C* src = (C_vt620C7C*)tbl[copy_id_12];
     type = 40;
     if (src) {
-        field_FC = src->field_FC;
-        field_100 = src->field_100;
-        field_104 = src->field_104;
-        field_108 = src->field_108;
-        field_10A = src->field_10A;
-        field_10C = src->field_10C;
-        field_110 = src->field_110;
-        field_114 = src->field_114;
-        field_118 = src->field_118;
+        default_task_FC = src->default_task_FC;
+        search_radius_100 = src->search_radius_100;
+        work_rate_104 = src->work_rate_104;
+        drop_site_108 = src->drop_site_108;
+        drop_site2_10A = src->drop_site2_10A;
+        task_swap_group_10C = src->task_swap_group_10C;
+        attack_sound_110 = src->attack_sound_110;
+        move_sound_114 = src->move_sound_114;
+        run_pattern_118 = src->run_pattern_118;
     }
 #ifdef MATCHED_NATIVE
     // world (app +0x41C) action-list table +0x18C, 4-byte guest pointers
-    field_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(*(unsigned int*)((char*)g_6645c4 + 0x41c)) + 0x18c)))[f10];
+    actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(*(unsigned int*)((char*)g_6645c4 + 0x41c)) + 0x18c)))[id_10];
 #else
-    field_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[f10];
+    actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
 #endif
-    sub_4BE980(fd, (char*)&field_100, 4);
-    sub_4BE980(fd, (char*)&field_104, 4);
+    sub_4BE980(fd, (char*)&search_radius_100, 4);
+    sub_4BE980(fd, (char*)&work_rate_104, 4);
     return 1;
 }
 
@@ -350,7 +350,7 @@ MATCH_FUNC(0x474430)
 TMasterActEntry* C_vt620C7C::FindAct_474430(int id)
 {
     if (id != -1) {
-        TMasterActList* l = field_F8;
+        TMasterActList* l = actions_F8;
         for (int i = 0; i < l->count; i++) {
             if (id == l->items[i]->id)
                 return l->items[i];
@@ -364,8 +364,8 @@ MATCH_FUNC(0x4745D0)
 void C_vt620C7C::Save_4745D0(int fd)
 {
     Save_477C60(fd);
-    sub_4BEBD0(fd, (char*)&field_100, 4);
-    sub_4BEBD0(fd, (char*)&field_104, 4);
+    sub_4BEBD0(fd, (char*)&search_radius_100, 4);
+    sub_4BEBD0(fd, (char*)&work_rate_104, 4);
 }
 
 #ifndef MATCHED_NATIVE
@@ -415,7 +415,7 @@ int C_vt620D6C::Copy_4749B0(C_vt620D6C* src)
 {
     Copy_477EA0(src);
     type = 20;
-    fc4 = src->fc4;
+    speed = src->speed;
     return 1;
 }
 
@@ -425,7 +425,7 @@ int C_vt620D6C::Load_4749E0(int fd, void** tbl2, void** tbl3)
 {
     Load_4781E0(fd, tbl2, tbl3);
     type = 20;
-    sub_4BE980(fd, (char*)&fc4, 4);
+    sub_4BE980(fd, (char*)&speed, 4);
     return 1;
 }
 
@@ -435,7 +435,7 @@ int C_vt620D6C::Read_474A20(void* f, int a2, int a3, int a4)
 {
     Read_4788C0(f, a2, a3, a4);
     type = 20;
-    ((TMasterScanF1)sub_5FE1FC)(f, (char*)ADDR(0x652da8), &fc4);
+    ((TMasterScanF1)sub_5FE1FC)(f, (char*)ADDR(0x652da8), &speed);
     return 1;
 }
 
@@ -445,7 +445,7 @@ int C_vt620D6C::Load_474A70(int fd, void** tbl, int a3, int a4)
 {
     Load_478DD0(fd, tbl, a3, a4);
     type = 20;
-    sub_4BE980(fd, (char*)&fc4, 4);
+    sub_4BE980(fd, (char*)&speed, 4);
     return 1;
 }
 
@@ -465,7 +465,7 @@ MATCH_FUNC(0x474C00)
 void C_vt620D6C::Update_474C00(C_vt620D6C* src)
 {
     Update_479350(src);
-    fc4 = src->fc4;
+    speed = src->speed;
 }
 
 // 0x474C20 — attribute set: 5 sets the float at +0xc4, else the base.
@@ -476,7 +476,7 @@ void C_vt620D6C::Set_474C20(float v, unsigned char attr)
         Set_479760(v, attr);
         return;
     }
-    fc4 = v;
+    speed = v;
 }
 
 // 0x474C50 — attribute add: 5 adds to the float at +0xc4, else the base.
@@ -487,7 +487,7 @@ void C_vt620D6C::Add_474C50(float v, unsigned char attr)
         Add_479830(v, attr);
         return;
     }
-    fc4 = v + fc4;
+    speed = v + speed;
 }
 
 // 0x474C80 — attribute multiply: 5 scales the float at +0xc4, else the base.
@@ -498,7 +498,7 @@ void C_vt620D6C::Mul_474C80(float v, unsigned char attr)
         Mul_479910(v, attr);
         return;
     }
-    fc4 = v * fc4;
+    speed = v * speed;
 }
 
 #ifndef MATCHED_NATIVE
@@ -550,40 +550,40 @@ int C_vt620E50::Copy_474F00(C_vt620E50* src)
 #ifndef MATCHED_NATIVE
     Copy_473E40(src);
     type_04 = 50;
-    f11c = src->f11c;
-    f120 = src->f120;
-    f128 = src->f128;
-    if (f128 > 0) {
-        f12c = (TMasterAttack*)sub_5F8FF0(f128, 4);
-        memcpy(f12c, src->f12c, f128 * 4);
+    attack_graphic_11c = src->attack_graphic_11c;
+    base_armor_120 = src->base_armor_120;
+    attack_count_128 = src->attack_count_128;
+    if (attack_count_128 > 0) {
+        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        memcpy(attacks_12c, src->attacks_12c, attack_count_128 * 4);
     } else {
-        f12c = 0;
+        attacks_12c = 0;
     }
-    f122 = src->f122;
-    if (f122 > 0) {
-        f124 = (TMasterAttack*)sub_5F8FF0(f122, 4);
-        memcpy(f124, src->f124, f122 * 4);
+    armor_count_122 = src->armor_count_122;
+    if (armor_count_122 > 0) {
+        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        memcpy(armors_124, src->armors_124, armor_count_122 * 4);
     } else {
-        f124 = 0;
+        armors_124 = 0;
     }
-    f130 = src->f130;
-    f134 = src->f134;
-    f138 = src->f138;
-    f140 = src->f140;
-    f144 = src->f144;
-    f146 = src->f146;
-    f148 = src->f148;
-    f14a = src->f14a;
-    f14c = src->f14c;
-    f150 = src->f150;
-    f154 = src->f154;
-    f13c = src->f13c;
-    f158 = src->f158;
-    f15c = src->f15c;
-    f15e = src->f15e;
-    f160 = src->f160;
-    f164 = src->f164;
-    f168 = src->f168;
+    terrain_defense_130 = src->terrain_defense_130;
+    max_range_134 = src->max_range_134;
+    blast_width_138 = src->blast_width_138;
+    reload_time_140 = src->reload_time_140;
+    projectile_144 = src->projectile_144;
+    accuracy_146 = src->accuracy_146;
+    tower_mode_148 = src->tower_mode_148;
+    frame_delay_14a = src->frame_delay_14a;
+    weapon_offset_x_14c = src->weapon_offset_x_14c;
+    weapon_offset_y_150 = src->weapon_offset_y_150;
+    weapon_offset_z_154 = src->weapon_offset_z_154;
+    blast_level_13c = src->blast_level_13c;
+    min_range_158 = src->min_range_158;
+    displayed_armor_15c = src->displayed_armor_15c;
+    displayed_attack_15e = src->displayed_attack_15e;
+    displayed_range_160 = src->displayed_range_160;
+    displayed_reload_164 = src->displayed_reload_164;
+    accuracy_dispersion_168 = src->accuracy_dispersion_168;
 #endif
     return 1;
 }
@@ -597,80 +597,80 @@ int C_vt620E50::Load_4750D0(int fd, void** tbl2, void** tbl3)
 
     Load_473EE0(fd, tbl2, tbl3);
     type_04 = 50;
-    sub_4BE980(fd, (char*)&f120, 1);
-    sub_4BE980(fd, (char*)&f128, 2);
-    if (f128 > 0) {
-        f12c = (TMasterAttack*)sub_5F8FF0(f128, 4);
-        sub_4BE980(fd, (char*)(void*)f12c, f128 * 4);
+    sub_4BE980(fd, (char*)&base_armor_120, 1);
+    sub_4BE980(fd, (char*)&attack_count_128, 2);
+    if (attack_count_128 > 0) {
+        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        sub_4BE980(fd, (char*)(void*)attacks_12c, attack_count_128 * 4);
     } else {
-        f12c = 0;
+        attacks_12c = 0;
     }
-    sub_4BE980(fd, (char*)&f122, 2);
-    if (f122 > 0) {
-        f124 = (TMasterAttack*)sub_5F8FF0(f122, 4);
-        sub_4BE980(fd, (char*)(void*)f124, f122 * 4);
+    sub_4BE980(fd, (char*)&armor_count_122, 2);
+    if (armor_count_122 > 0) {
+        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        sub_4BE980(fd, (char*)(void*)armors_124, armor_count_122 * 4);
     } else {
-        f124 = 0;
+        armors_124 = 0;
     }
-    sub_4BE980(fd, (char*)&f130, 2);
-    sub_4BE980(fd, (char*)&f134, 4);
-    sub_4BE980(fd, (char*)&f138, 4);
-    sub_4BE980(fd, (char*)&f140, 4);
-    sub_4BE980(fd, (char*)&f144, 2);
-    sub_4BE980(fd, (char*)&f146, 2);
-    sub_4BE980(fd, (char*)&f148, 1);
-    sub_4BE980(fd, (char*)&f14a, 2);
-    sub_4BE980(fd, (char*)&f14c, 4);
-    sub_4BE980(fd, (char*)&f150, 4);
-    sub_4BE980(fd, (char*)&f154, 4);
-    sub_4BE980(fd, (char*)&f13c, 1);
-    sub_4BE980(fd, (char*)&f158, 4);
+    sub_4BE980(fd, (char*)&terrain_defense_130, 2);
+    sub_4BE980(fd, (char*)&max_range_134, 4);
+    sub_4BE980(fd, (char*)&blast_width_138, 4);
+    sub_4BE980(fd, (char*)&reload_time_140, 4);
+    sub_4BE980(fd, (char*)&projectile_144, 2);
+    sub_4BE980(fd, (char*)&accuracy_146, 2);
+    sub_4BE980(fd, (char*)&tower_mode_148, 1);
+    sub_4BE980(fd, (char*)&frame_delay_14a, 2);
+    sub_4BE980(fd, (char*)&weapon_offset_x_14c, 4);
+    sub_4BE980(fd, (char*)&weapon_offset_y_150, 4);
+    sub_4BE980(fd, (char*)&weapon_offset_z_154, 4);
+    sub_4BE980(fd, (char*)&blast_level_13c, 1);
+    sub_4BE980(fd, (char*)&min_range_158, 4);
     if (g_6611fc >= 10.36f) {
-        sub_4BE980(fd, (char*)&f168, 4);
+        sub_4BE980(fd, (char*)&accuracy_dispersion_168, 4);
     } else {
-        f168 = f146;
-        f146 = 0;
+        accuracy_dispersion_168 = accuracy_146;
+        accuracy_146 = 0;
     }
     sub_4BE980(fd, (char*)&s, 2);
-    f11c = s >= 0 ? tbl2[s] : 0;
+    attack_graphic_11c = s >= 0 ? (S4779C8*)tbl2[s] : 0;
     if (g_6611fc >= 7.01f) {
-        sub_4BE980(fd, (char*)&f15c, 2);
-        sub_4BE980(fd, (char*)&f15e, 2);
-        sub_4BE980(fd, (char*)&f160, 4);
-        sub_4BE980(fd, (char*)&f164, 4);
+        sub_4BE980(fd, (char*)&displayed_armor_15c, 2);
+        sub_4BE980(fd, (char*)&displayed_attack_15e, 2);
+        sub_4BE980(fd, (char*)&displayed_range_160, 4);
+        sub_4BE980(fd, (char*)&displayed_reload_164, 4);
         return 1;
     }
-    f15c = -1;
-    if (f124) {
-        for (i = 0; i < f122; i++) {
-            if (f124[i].a == 4 && f124[i].b > f15c)
-                f15c = f124[i].b;
+    displayed_armor_15c = -1;
+    if (armors_124) {
+        for (i = 0; i < armor_count_122; i++) {
+            if (armors_124[i].cls == 4 && armors_124[i].amount > displayed_armor_15c)
+                displayed_armor_15c = armors_124[i].amount;
         }
     }
-    if (f15c == -1) {
-        f15c = f120;
-        if (f124) {
-            for (i = 0; i < f122; i++) {
-                if (f124[i].b > f15c)
-                    f15c = f124[i].b;
+    if (displayed_armor_15c == -1) {
+        displayed_armor_15c = base_armor_120;
+        if (armors_124) {
+            for (i = 0; i < armor_count_122; i++) {
+                if (armors_124[i].amount > displayed_armor_15c)
+                    displayed_armor_15c = armors_124[i].amount;
             }
         }
     }
-    f15e = 0;
-    if (f12c) {
-        for (i = 0; i < f128; i++) {
-            if ((f12c[i].a == 4 || f12c[i].a == 3) && f12c[i].b > f15e)
-                f15e = f12c[i].b;
+    displayed_attack_15e = 0;
+    if (attacks_12c) {
+        for (i = 0; i < attack_count_128; i++) {
+            if ((attacks_12c[i].cls == 4 || attacks_12c[i].cls == 3) && attacks_12c[i].amount > displayed_attack_15e)
+                displayed_attack_15e = attacks_12c[i].amount;
         }
     }
-    if (f15e == 0 && f12c) {
-        for (i = 0; i < f128; i++) {
-            if (f12c[i].b > f15e)
-                f15e = f12c[i].b;
+    if (displayed_attack_15e == 0 && attacks_12c) {
+        for (i = 0; i < attack_count_128; i++) {
+            if (attacks_12c[i].amount > displayed_attack_15e)
+                displayed_attack_15e = attacks_12c[i].amount;
         }
     }
-    f160 = f134;
-    f164 = f140;
+    displayed_range_160 = max_range_134;
+    displayed_reload_164 = reload_time_140;
     return 1;
 #else
     return 1;
@@ -691,57 +691,57 @@ int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
 
     Read_474050(f, a2, a3, a4);
     type_04 = 50;
-    ((TMasterScan18)sub_5FE1FC)(f, (char*)ADDR(0x652db4), &s, &c120, &f122, &f128, &f130, &f134,
-                                &f138, &f140, &f144, &f146, &c148, &c14a, &f14c, &f150, &f154,
-                                &c13c, &f158, &f168);
-    if (f122 > 0) {
-        f124 = (TMasterAttack*)sub_5F8FF0(f122, 4);
-        for (i = 0; i < f122; i++)
-            ((TMasterScan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &f124[i].a, &f124[i].b);
+    ((TMasterScan18)sub_5FE1FC)(f, (char*)ADDR(0x652db4), &s, &c120, &armor_count_122, &attack_count_128, &terrain_defense_130, &max_range_134,
+                                &blast_width_138, &reload_time_140, &projectile_144, &accuracy_146, &c148, &c14a, &weapon_offset_x_14c, &weapon_offset_y_150, &weapon_offset_z_154,
+                                &c13c, &min_range_158, &accuracy_dispersion_168);
+    if (armor_count_122 > 0) {
+        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        for (i = 0; i < armor_count_122; i++)
+            ((TMasterScan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &armors_124[i].cls, &armors_124[i].amount);
     } else {
-        f124 = 0;
+        armors_124 = 0;
     }
-    if (f128 > 0) {
-        f12c = (TMasterAttack*)sub_5F8FF0(f128, 4);
-        for (i = 0; i < f128; i++)
-            ((TMasterScan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &f12c[i].a, &f12c[i].b);
+    if (attack_count_128 > 0) {
+        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        for (i = 0; i < attack_count_128; i++)
+            ((TMasterScan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &attacks_12c[i].cls, &attacks_12c[i].amount);
     } else {
-        f12c = 0;
+        attacks_12c = 0;
     }
-    f11c = s >= 0 ? tbl2[s] : 0;
-    f13c = (char)c13c;
-    f120 = (unsigned char)c120;
-    f148 = (char)c148;
-    f14a = (unsigned char)c14a;
-    f15c = -1;
-    if (f124) {
-        for (j = 0; j < f122; j++) {
-            if (f124[j].a == 4 && f124[j].b > f15c)
-                f15c = f124[j].b;
+    attack_graphic_11c = s >= 0 ? (S4779C8*)tbl2[s] : 0;
+    blast_level_13c = (char)c13c;
+    base_armor_120 = (unsigned char)c120;
+    tower_mode_148 = (char)c148;
+    frame_delay_14a = (unsigned char)c14a;
+    displayed_armor_15c = -1;
+    if (armors_124) {
+        for (j = 0; j < armor_count_122; j++) {
+            if (armors_124[j].cls == 4 && armors_124[j].amount > displayed_armor_15c)
+                displayed_armor_15c = armors_124[j].amount;
         }
     }
-    if (f15c == -1) {
-        f15c = f120;
-        if (f124) {
-            for (j = 0; j < f122; j++) {
-                if (f124[j].b > f15c)
-                    f15c = f124[j].b;
+    if (displayed_armor_15c == -1) {
+        displayed_armor_15c = base_armor_120;
+        if (armors_124) {
+            for (j = 0; j < armor_count_122; j++) {
+                if (armors_124[j].amount > displayed_armor_15c)
+                    displayed_armor_15c = armors_124[j].amount;
             }
         }
     }
-    f15e = 0;
-    for (j = 0; j < f128; j++) {
-        if (f12c && (f12c[j].a == 4 || f12c[j].a == 3) && f12c[j].b > f15e)
-            f15e = f12c[j].b;
+    displayed_attack_15e = 0;
+    for (j = 0; j < attack_count_128; j++) {
+        if (attacks_12c && (attacks_12c[j].cls == 4 || attacks_12c[j].cls == 3) && attacks_12c[j].amount > displayed_attack_15e)
+            displayed_attack_15e = attacks_12c[j].amount;
     }
-    if (f15e == 0 && f12c) {
-        for (j = 0; j < f128; j++) {
-            if (f12c[j].b > f15e)
-                f15e = f12c[j].b;
+    if (displayed_attack_15e == 0 && attacks_12c) {
+        for (j = 0; j < attack_count_128; j++) {
+            if (attacks_12c[j].amount > displayed_attack_15e)
+                displayed_attack_15e = attacks_12c[j].amount;
         }
     }
-    f160 = f134;
-    f164 = f140;
+    displayed_range_160 = max_range_134;
+    displayed_reload_164 = reload_time_140;
 #endif
     return 1;
 }
@@ -754,53 +754,53 @@ int C_vt620E50::Load_475720(int fd, void** tbl, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     Load_474160(fd, tbl, a3, a4);
-    C_vt620E50* src = (C_vt620E50*)tbl[f12];
+    C_vt620E50* src = (C_vt620E50*)tbl[copy_id_12];
     type_04 = 50;
     if (src) {
-        f11c = src->f11c;
-        f120 = src->f120;
-        f130 = src->f130;
-        f134 = src->f134;
-        f138 = src->f138;
-        f140 = src->f140;
-        f144 = src->f144;
-        f146 = src->f146;
-        f148 = src->f148;
-        f14a = src->f14a;
-        f14c = src->f14c;
-        f150 = src->f150;
-        f154 = src->f154;
-        f13c = src->f13c;
-        f158 = src->f158;
-        f15c = src->f15c;
-        f15e = src->f15e;
-        f160 = src->f160;
-        f164 = src->f164;
-        f168 = src->f168;
+        attack_graphic_11c = src->attack_graphic_11c;
+        base_armor_120 = src->base_armor_120;
+        terrain_defense_130 = src->terrain_defense_130;
+        max_range_134 = src->max_range_134;
+        blast_width_138 = src->blast_width_138;
+        reload_time_140 = src->reload_time_140;
+        projectile_144 = src->projectile_144;
+        accuracy_146 = src->accuracy_146;
+        tower_mode_148 = src->tower_mode_148;
+        frame_delay_14a = src->frame_delay_14a;
+        weapon_offset_x_14c = src->weapon_offset_x_14c;
+        weapon_offset_y_150 = src->weapon_offset_y_150;
+        weapon_offset_z_154 = src->weapon_offset_z_154;
+        blast_level_13c = src->blast_level_13c;
+        min_range_158 = src->min_range_158;
+        displayed_armor_15c = src->displayed_armor_15c;
+        displayed_attack_15e = src->displayed_attack_15e;
+        displayed_range_160 = src->displayed_range_160;
+        displayed_reload_164 = src->displayed_reload_164;
+        accuracy_dispersion_168 = src->accuracy_dispersion_168;
     }
-    sub_4BE980(fd, (char*)&f120, 1);
-    sub_4BE980(fd, (char*)&f128, 2);
-    if (f128 > 0) {
-        f12c = (TMasterAttack*)sub_5F8FF0(f128, 4);
-        sub_4BE980(fd, (char*)(void*)f12c, f128 * 4);
+    sub_4BE980(fd, (char*)&base_armor_120, 1);
+    sub_4BE980(fd, (char*)&attack_count_128, 2);
+    if (attack_count_128 > 0) {
+        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        sub_4BE980(fd, (char*)(void*)attacks_12c, attack_count_128 * 4);
     } else {
-        f12c = 0;
+        attacks_12c = 0;
     }
-    sub_4BE980(fd, (char*)&f122, 2);
-    if (f122 > 0) {
-        f124 = (TMasterAttack*)sub_5F8FF0(f122, 4);
-        sub_4BE980(fd, (char*)(void*)f124, f122 * 4);
+    sub_4BE980(fd, (char*)&armor_count_122, 2);
+    if (armor_count_122 > 0) {
+        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        sub_4BE980(fd, (char*)(void*)armors_124, armor_count_122 * 4);
     } else {
-        f124 = 0;
+        armors_124 = 0;
     }
-    sub_4BE980(fd, (char*)&f140, 4);
-    sub_4BE980(fd, (char*)&f134, 4);
-    sub_4BE980(fd, (char*)&f146, 2);
-    sub_4BE980(fd, (char*)&f144, 2);
-    sub_4BE980(fd, (char*)&f130, 2);
-    sub_4BE980(fd, (char*)&f134, 4);
-    sub_4BE980(fd, (char*)&f138, 4);
-    sub_4BE980(fd, (char*)&f158, 4);
+    sub_4BE980(fd, (char*)&reload_time_140, 4);
+    sub_4BE980(fd, (char*)&max_range_134, 4);
+    sub_4BE980(fd, (char*)&accuracy_146, 2);
+    sub_4BE980(fd, (char*)&projectile_144, 2);
+    sub_4BE980(fd, (char*)&terrain_defense_130, 2);
+    sub_4BE980(fd, (char*)&max_range_134, 4);
+    sub_4BE980(fd, (char*)&blast_width_138, 4);
+    sub_4BE980(fd, (char*)&min_range_158, 4);
 #endif
     return 1;
 }
@@ -816,13 +816,13 @@ MATCH_FUNC(0x475980)
 void C_vt620E50::Dtor_475980()
 {
     *(int*)this = 0x620e50;
-    if (f12c) {
-        sub_5F90B0(f12c);
-        f12c = 0;
+    if (attacks_12c) {
+        sub_5F90B0(attacks_12c);
+        attacks_12c = 0;
     }
-    if (f124) {
-        sub_5F90B0(f124);
-        f124 = 0;
+    if (armors_124) {
+        sub_5F90B0(armors_124);
+        armors_124 = 0;
     }
     ((TMasterDtorCalls*)this)->Dtor40_474250();
 }
@@ -842,7 +842,7 @@ void* C_vt620E50::Clone_475AA0()
 // byte of id (6 +0xD0, 10 +0x140, 11 +0x146, 12 +0x134, 15 +0x120, 16 +0x144,
 // 18 sets +0x130, 20 +0x158, 22 +0x138); ids 8/9 add the low byte of (int)v to
 // the attack/armour entry whose class is the next byte. Other ids go to the
-// type-40 slot 0x474550 (C_vt620C7C::Vt_474550).
+// type-40 slot 0x474550 (C_vt620C7C::Add_474550).
 
 // 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the
 // type-50 fields, reallocating the attack (+0x12C) and armour (+0x124) tables.
@@ -850,45 +850,45 @@ MATCH_FUNC(0x475B10)
 void C_vt620E50::Update_475B10(C_vt620E50* src)
 {
 #ifndef MATCHED_NATIVE
-    Vt_474480(src);
-    f11c = src->f11c;
-    f120 = src->f120;
-    f128 = src->f128;
-    if (f12c)
-        sub_5F90B0(f12c);
-    if (f128 > 0) {
-        f12c = (TMasterAttack*)sub_5F8FF0(f128, 4);
-        memcpy(f12c, src->f12c, f128 * 4);
+    Update_474480(src);
+    attack_graphic_11c = src->attack_graphic_11c;
+    base_armor_120 = src->base_armor_120;
+    attack_count_128 = src->attack_count_128;
+    if (attacks_12c)
+        sub_5F90B0(attacks_12c);
+    if (attack_count_128 > 0) {
+        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        memcpy(attacks_12c, src->attacks_12c, attack_count_128 * 4);
     } else {
-        f12c = 0;
+        attacks_12c = 0;
     }
-    f122 = src->f122;
-    if (f124)
-        sub_5F90B0(f124);
-    if (f122 > 0) {
-        f124 = (TMasterAttack*)sub_5F8FF0(f122, 4);
-        memcpy(f124, src->f124, f122 * 4);
+    armor_count_122 = src->armor_count_122;
+    if (armors_124)
+        sub_5F90B0(armors_124);
+    if (armor_count_122 > 0) {
+        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        memcpy(armors_124, src->armors_124, armor_count_122 * 4);
     } else {
-        f124 = 0;
+        armors_124 = 0;
     }
-    f130 = src->f130;
-    f134 = src->f134;
-    f138 = src->f138;
-    f140 = src->f140;
-    f144 = src->f144;
-    f146 = src->f146;
-    f148 = src->f148;
-    f14a = src->f14a;
-    f14c = src->f14c;
-    f150 = src->f150;
-    f154 = src->f154;
-    f13c = src->f13c;
-    f158 = src->f158;
-    f15c = src->f15c;
-    f15e = src->f15e;
-    f160 = src->f160;
-    f164 = src->f164;
-    f168 = src->f168;
+    terrain_defense_130 = src->terrain_defense_130;
+    max_range_134 = src->max_range_134;
+    blast_width_138 = src->blast_width_138;
+    reload_time_140 = src->reload_time_140;
+    projectile_144 = src->projectile_144;
+    accuracy_146 = src->accuracy_146;
+    tower_mode_148 = src->tower_mode_148;
+    frame_delay_14a = src->frame_delay_14a;
+    weapon_offset_x_14c = src->weapon_offset_x_14c;
+    weapon_offset_y_150 = src->weapon_offset_y_150;
+    weapon_offset_z_154 = src->weapon_offset_z_154;
+    blast_level_13c = src->blast_level_13c;
+    min_range_158 = src->min_range_158;
+    displayed_armor_15c = src->displayed_armor_15c;
+    displayed_attack_15e = src->displayed_attack_15e;
+    displayed_range_160 = src->displayed_range_160;
+    displayed_reload_164 = src->displayed_reload_164;
+    accuracy_dispersion_168 = src->accuracy_dispersion_168;
 #endif
 }
 
@@ -902,43 +902,43 @@ void C_vt620E50::Set_475D00(float v, int id)
     case 8: {
         int iv = (int)v;
         unsigned short i = (unsigned short)((iv >> 8) & 0xff);
-        if (f124 && i < f122)
-            f124[i].b = (short)(iv & 0xff);
+        if (armors_124 && i < armor_count_122)
+            armors_124[i].amount = (short)(iv & 0xff);
         return;
     }
     case 9: {
         int iv = (int)v;
         unsigned short i = (unsigned short)((iv >> 8) & 0xff);
-        if (f12c && i < f128)
-            f12c[i].b = (short)(iv & 0xff);
+        if (attacks_12c && i < attack_count_128)
+            attacks_12c[i].amount = (short)(iv & 0xff);
         return;
     }
     case 10:
-        f140 = v;
+        reload_time_140 = v;
         return;
     case 11:
-        f146 = (short)(int)v;
+        accuracy_146 = (short)(int)v;
         return;
     case 12:
-        f134 = v;
+        max_range_134 = v;
         return;
     case 15:
-        f120 = (unsigned char)(int)v;
+        base_armor_120 = (unsigned char)(int)v;
         return;
     case 16:
-        f144 = (unsigned char)(int)v;
+        projectile_144 = (unsigned char)(int)v;
         return;
     case 18:
-        f130 = (short)(int)v;
+        terrain_defense_130 = (short)(int)v;
         return;
     case 20:
-        *(float*)&f158 = v;
+        min_range_158 = v;
         return;
     case 22:
-        f138 = v;
+        blast_width_138 = v;
         return;
     default:
-        Vt_474510(v, id);
+        Set_474510(v, id);
         return;
     }
 }
@@ -950,10 +950,10 @@ void C_vt620E50::Add_475E70(float v, int id)
     case 8: {
         int iv = (int)v;
         unsigned short cls = (iv >> 8) & 0xff;
-        if (f124) {
-            for (unsigned short i = 0; i < f122; i++) {
-                if (f124[i].a == cls) {
-                    f124[i].b += iv & 0xff;
+        if (armors_124) {
+            for (unsigned short i = 0; i < armor_count_122; i++) {
+                if (armors_124[i].cls == cls) {
+                    armors_124[i].amount += iv & 0xff;
                     return;
                 }
             }
@@ -963,10 +963,10 @@ void C_vt620E50::Add_475E70(float v, int id)
     case 9: {
         int iv = (int)v;
         unsigned short cls = (iv >> 8) & 0xff;
-        if (f12c) {
-            for (unsigned short i = 0; i < f128; i++) {
-                if (f12c[i].a == cls) {
-                    f12c[i].b += iv & 0xff;
+        if (attacks_12c) {
+            for (unsigned short i = 0; i < attack_count_128; i++) {
+                if (attacks_12c[i].cls == cls) {
+                    attacks_12c[i].amount += iv & 0xff;
                     return;
                 }
             }
@@ -974,34 +974,34 @@ void C_vt620E50::Add_475E70(float v, int id)
         return;
     }
     case 6:
-        field_D0 += v;
+        turn_speed_D0 += v;
         return;
     case 10:
-        f140 += v;
+        reload_time_140 += v;
         return;
     case 11:
-        f146 += (short)(int)v;
+        accuracy_146 += (short)(int)v;
         return;
     case 12:
-        f134 += v;
+        max_range_134 += v;
         return;
     case 15:
-        f120 += (unsigned char)(int)v;
+        base_armor_120 += (unsigned char)(int)v;
         return;
     case 16:
-        f144 += (short)(int)v;
+        projectile_144 += (short)(int)v;
         return;
     case 18:
-        f130 = (short)(int)v;
+        terrain_defense_130 = (short)(int)v;
         return;
     case 20:
-        *(float*)&f158 += v;
+        min_range_158 += v;
         return;
     case 22:
-        f138 += v;
+        blast_width_138 += v;
         return;
     default:
-        Vt_474550(v, id);
+        Add_474550(v, id);
         return;
     }
 }
@@ -1020,10 +1020,10 @@ void C_vt620E50::Mul_476090(float v, int id)
     case 8: {
         iv = (int)v;
         unsigned short cls = (iv >> 8) & 0xff;
-        if (f124) {
-            for (i = 0; i < f122; i++) {
-                if (f124[i].a == cls) {
-                    short* p = &f124[i].b;
+        if (armors_124) {
+            for (i = 0; i < armor_count_122; i++) {
+                if (armors_124[i].cls == cls) {
+                    short* p = &armors_124[i].amount;
                     float pct = (iv & 0xff) * 0.01f;
                     float fb = *p;
                     *p = (short)(pct * fb + 0.5f);
@@ -1036,10 +1036,10 @@ void C_vt620E50::Mul_476090(float v, int id)
     case 9: {
         iv = (int)v;
         unsigned short cls = (iv >> 8) & 0xff;
-        if (f12c) {
-            for (i = 0; i < f128; i++) {
-                if (f12c[i].a == cls) {
-                    short* p = &f12c[i].b;
+        if (attacks_12c) {
+            for (i = 0; i < attack_count_128; i++) {
+                if (attacks_12c[i].cls == cls) {
+                    short* p = &attacks_12c[i].amount;
                     float pct = (iv & 0xff) * 0.01f;
                     float fb = *p;
                     *p = (short)(pct * fb + 0.5f);
@@ -1050,34 +1050,34 @@ void C_vt620E50::Mul_476090(float v, int id)
         return;
     }
     case 6:
-        field_D0 *= v;
+        turn_speed_D0 *= v;
         return;
     case 10:
-        f140 *= v;
+        reload_time_140 *= v;
         return;
     case 11:
-        f146 = (short)(f146 * v + 0.5f);
+        accuracy_146 = (short)(accuracy_146 * v + 0.5f);
         return;
     case 12:
-        f134 *= v;
+        max_range_134 *= v;
         return;
     case 15:
-        f120 = (unsigned char)(f120 * v + 0.5f);
+        base_armor_120 = (unsigned char)(base_armor_120 * v + 0.5f);
         return;
     case 16:
-        f144 = (short)(f144 * v + 0.5f);
+        projectile_144 = (short)(projectile_144 * v + 0.5f);
         return;
     case 18:
-        f130 = (short)(f130 * v + 0.5f);
+        terrain_defense_130 = (short)(terrain_defense_130 * v + 0.5f);
         return;
     case 20:
-        *(float*)&f158 *= v;
+        min_range_158 *= v;
         return;
     case 22:
-        f138 *= v;
+        blast_width_138 *= v;
         return;
     default:
-        Vt_474590(v, id);
+        Mul_474590(v, id);
         return;
     }
 }
@@ -1090,21 +1090,21 @@ MATCH_FUNC(0x476350)
 void C_vt620E50::Write_476350(int fd)
 {
     Save_4745D0(fd);
-    sub_4BEBD0(fd, (char*)&f120, 1);
-    sub_4BEBD0(fd, (char*)&f128, 2);
-    if (f128 > 0)
-        sub_4BEBD0(fd, (char*)(void*)f12c, f128 * 4);
-    sub_4BEBD0(fd, (char*)&f122, 2);
-    if (f122 > 0)
-        sub_4BEBD0(fd, (char*)(void*)f124, f122 * 4);
-    sub_4BEBD0(fd, (char*)&f140, 4);
-    sub_4BEBD0(fd, (char*)&f134, 4);
-    sub_4BEBD0(fd, (char*)&f146, 2);
-    sub_4BEBD0(fd, (char*)&f144, 2);
-    sub_4BEBD0(fd, (char*)&f130, 2);
-    sub_4BEBD0(fd, (char*)&f134, 4);
-    sub_4BEBD0(fd, (char*)&f138, 4);
-    sub_4BEBD0(fd, (char*)&f158, 4);
+    sub_4BEBD0(fd, (char*)&base_armor_120, 1);
+    sub_4BEBD0(fd, (char*)&attack_count_128, 2);
+    if (attack_count_128 > 0)
+        sub_4BEBD0(fd, (char*)(void*)attacks_12c, attack_count_128 * 4);
+    sub_4BEBD0(fd, (char*)&armor_count_122, 2);
+    if (armor_count_122 > 0)
+        sub_4BEBD0(fd, (char*)(void*)armors_124, armor_count_122 * 4);
+    sub_4BEBD0(fd, (char*)&reload_time_140, 4);
+    sub_4BEBD0(fd, (char*)&max_range_134, 4);
+    sub_4BEBD0(fd, (char*)&accuracy_146, 2);
+    sub_4BEBD0(fd, (char*)&projectile_144, 2);
+    sub_4BEBD0(fd, (char*)&terrain_defense_130, 2);
+    sub_4BEBD0(fd, (char*)&max_range_134, 4);
+    sub_4BEBD0(fd, (char*)&blast_width_138, 4);
+    sub_4BEBD0(fd, (char*)&min_range_158, 4);
 }
 
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
@@ -1118,36 +1118,36 @@ void C_vt620E50::Save_476450(int fd)
 {
     short id;
     Save_474610(fd);
-    if (f11c)
-        id = ((TMasterId72*)(void*)f11c)->id_72;
+    if (attack_graphic_11c)
+        id = ((TMasterId72*)(void*)attack_graphic_11c)->id_72;
     else
         id = -1;
-    sub_4BEBD0(fd, (char*)&f120, 1);
-    sub_4BEBD0(fd, (char*)&f128, 2);
-    if (f12c)
-        sub_4BEBD0(fd, (char*)(void*)f12c, f128 * 4);
-    sub_4BEBD0(fd, (char*)&f122, 2);
-    if (f124)
-        sub_4BEBD0(fd, (char*)(void*)f124, f122 * 4);
-    sub_4BEBD0(fd, (char*)&f130, 2);
-    sub_4BEBD0(fd, (char*)&f134, 4);
-    sub_4BEBD0(fd, (char*)&f138, 4);
-    sub_4BEBD0(fd, (char*)&f140, 4);
-    sub_4BEBD0(fd, (char*)&f144, 2);
-    sub_4BEBD0(fd, (char*)&f146, 2);
-    sub_4BEBD0(fd, (char*)&f148, 1);
-    sub_4BEBD0(fd, (char*)&f14a, 2);
-    sub_4BEBD0(fd, (char*)&f14c, 4);
-    sub_4BEBD0(fd, (char*)&f150, 4);
-    sub_4BEBD0(fd, (char*)&f154, 4);
-    sub_4BEBD0(fd, (char*)&f13c, 1);
-    sub_4BEBD0(fd, (char*)&f158, 4);
-    sub_4BEBD0(fd, (char*)&f168, 4);
+    sub_4BEBD0(fd, (char*)&base_armor_120, 1);
+    sub_4BEBD0(fd, (char*)&attack_count_128, 2);
+    if (attacks_12c)
+        sub_4BEBD0(fd, (char*)(void*)attacks_12c, attack_count_128 * 4);
+    sub_4BEBD0(fd, (char*)&armor_count_122, 2);
+    if (armors_124)
+        sub_4BEBD0(fd, (char*)(void*)armors_124, armor_count_122 * 4);
+    sub_4BEBD0(fd, (char*)&terrain_defense_130, 2);
+    sub_4BEBD0(fd, (char*)&max_range_134, 4);
+    sub_4BEBD0(fd, (char*)&blast_width_138, 4);
+    sub_4BEBD0(fd, (char*)&reload_time_140, 4);
+    sub_4BEBD0(fd, (char*)&projectile_144, 2);
+    sub_4BEBD0(fd, (char*)&accuracy_146, 2);
+    sub_4BEBD0(fd, (char*)&tower_mode_148, 1);
+    sub_4BEBD0(fd, (char*)&frame_delay_14a, 2);
+    sub_4BEBD0(fd, (char*)&weapon_offset_x_14c, 4);
+    sub_4BEBD0(fd, (char*)&weapon_offset_y_150, 4);
+    sub_4BEBD0(fd, (char*)&weapon_offset_z_154, 4);
+    sub_4BEBD0(fd, (char*)&blast_level_13c, 1);
+    sub_4BEBD0(fd, (char*)&min_range_158, 4);
+    sub_4BEBD0(fd, (char*)&accuracy_dispersion_168, 4);
     sub_4BEBD0(fd, (char*)&id, 2);
-    sub_4BEBD0(fd, (char*)&f15c, 2);
-    sub_4BEBD0(fd, (char*)&f15e, 2);
-    sub_4BEBD0(fd, (char*)&f160, 4);
-    sub_4BEBD0(fd, (char*)&f164, 4);
+    sub_4BEBD0(fd, (char*)&displayed_armor_15c, 2);
+    sub_4BEBD0(fd, (char*)&displayed_attack_15e, 2);
+    sub_4BEBD0(fd, (char*)&displayed_range_160, 4);
+    sub_4BEBD0(fd, (char*)&displayed_reload_164, 4);
 }
 
 // 0x476620 — damage this type takes from an attacker type: for each attack
@@ -1157,19 +1157,19 @@ MATCH_FUNC(0x476620)
 int C_vt620E50::Damage_476620(C_vt620E50* att)
 {
     float total = 0.0f;
-    int n = att->f128;
-    TMasterAttack* atk = att->f12c;
+    int n = att->attack_count_128;
+    TMasterAttack* atk = att->attacks_12c;
     if (atk && 0 < n) {
         for (int i = 0; i < n; i++) {
-            int armour = f120;
+            int armour = base_armor_120;
             int m;
-            if (f124 && (m = f122) > 0) {
+            if (armors_124 && (m = armor_count_122) > 0) {
                 for (int j = 0; j < m; j++) {
-                    if (f124[j].a == atk[i].a)
-                        armour = f124[j].b;
+                    if (armors_124[j].cls == atk[i].cls)
+                        armour = armors_124[j].amount;
                 }
             }
-            float d = (float)atk[i].b - armour;
+            float d = (float)atk[i].amount - armour;
             if (d > 0.0)
                 total += d;
         }
@@ -1226,7 +1226,7 @@ int C_vt620F40::Copy_4768E0(C_vt620F40* src)
 {
     Copy_4749B0(src);
     type = 25;
-    f6d = 3;
+    fog_visibility_6d = 3;
     return 1;
 }
 
@@ -1245,7 +1245,7 @@ int C_vt620F40::Read_476930(void* f, int a2, int a3, int a4)
 {
     Read_474A20(f, a2, a3, a4);
     type = 25;
-    fb0 = 1;
+    recyclable_b0 = 1;
     return 1;
 }
 
@@ -1255,7 +1255,7 @@ int C_vt620F40::Load_476970(int fd, void** tbl, int a3, int a4)
 {
     Load_474A70(fd, tbl, a3, a4);
     type = 25;
-    f6d = 3;
+    fog_visibility_6d = 3;
     return 1;
 }
 
@@ -1474,7 +1474,7 @@ public:
 MATCH_FUNC(0x4769B0)
 void* C_vt620F40::Make_4769B0(void* world, float x, float y, int a5, void* t)
 {
-    if (fb0) {
+    if (recyclable_b0) {
         T4769B0Obj* o = ((T4769B0World*)world)->pool_8c->Find_5EA880(type);
         if (o) {
             o->M_2EC(this, world, x, y, a5, t);
@@ -1538,12 +1538,12 @@ int C_vt621028::Copy_476D20(C_vt621028* src)
 {
     Copy_474F00(src);
     type_04 = 60;
-    f16c = src->f16c;
-    f16d = src->f16d;
-    f16e = src->f16e;
-    f16f = src->f16f;
-    f170 = src->f170;
-    f174 = src->f174;
+    projectile_type_16c = src->projectile_type_16c;
+    smart_mode_16d = src->smart_mode_16d;
+    drop_anim_mode_16e = src->drop_anim_mode_16e;
+    penetration_mode_16f = src->penetration_mode_16f;
+    area_effect_170 = src->area_effect_170;
+    projectile_arc_174 = src->projectile_arc_174;
     return 1;
 }
 
@@ -1553,12 +1553,12 @@ int C_vt621028::Load_476D90(int fd, void** tbl2, void** tbl3)
 {
     Load_4750D0(fd, tbl2, tbl3);
     type_04 = 60;
-    sub_4BE980(fd, &f16c, 1);
-    sub_4BE980(fd, &f16d, 1);
-    sub_4BE980(fd, &f16e, 1);
-    sub_4BE980(fd, &f16f, 1);
-    sub_4BE980(fd, &f170, 1);
-    sub_4BE980(fd, (char*)&f174, 4);
+    sub_4BE980(fd, &projectile_type_16c, 1);
+    sub_4BE980(fd, &smart_mode_16d, 1);
+    sub_4BE980(fd, &drop_anim_mode_16e, 1);
+    sub_4BE980(fd, &penetration_mode_16f, 1);
+    sub_4BE980(fd, &area_effect_170, 1);
+    sub_4BE980(fd, (char*)&projectile_arc_174, 4);
     return 1;
 }
 
@@ -1568,14 +1568,14 @@ int C_vt621028::Read_476E20(void* f, int a2, int a3, int a4)
 {
     short c16c, c16d, c16e, c16f, c170;
     Read_475450(f, a2, a3, a4);
-    field_B0 = 1;
+    recyclable_b0 = 1;
     type_04 = 60;
-    ((TMasterScan6)sub_5FE1FC)(f, (char*)ADDR(0x652df4), &c16c, &c16d, &c16e, &c16f, &c170, &f174);
-    f16d = (char)c16d;
-    f16e = (char)c16e;
-    f16f = (char)c16f;
-    f170 = (char)c170;
-    f16c = (char)c16c;
+    ((TMasterScan6)sub_5FE1FC)(f, (char*)ADDR(0x652df4), &c16c, &c16d, &c16e, &c16f, &c170, &projectile_arc_174);
+    smart_mode_16d = (char)c16d;
+    drop_anim_mode_16e = (char)c16e;
+    penetration_mode_16f = (char)c16f;
+    area_effect_170 = (char)c170;
+    projectile_type_16c = (char)c16c;
     return 1;
 }
 
@@ -1585,17 +1585,17 @@ MATCH_FUNC(0x476EC0)
 int C_vt621028::Load_476EC0(int fd, void** tbl, int a3, int a4)
 {
     Load_475720(fd, tbl, a3, a4);
-    C_vt621028* src = (C_vt621028*)tbl[f12];
+    C_vt621028* src = (C_vt621028*)tbl[copy_id_12];
     type_04 = 60;
     if (src) {
-        f16c = src->f16c;
-        f16d = src->f16d;
-        f16e = src->f16e;
-        f16f = src->f16f;
-        f170 = src->f170;
-        f174 = src->f174;
+        projectile_type_16c = src->projectile_type_16c;
+        smart_mode_16d = src->smart_mode_16d;
+        drop_anim_mode_16e = src->drop_anim_mode_16e;
+        penetration_mode_16f = src->penetration_mode_16f;
+        area_effect_170 = src->area_effect_170;
+        projectile_arc_174 = src->projectile_arc_174;
     }
-    sub_4BE980(fd, &f16d, 1);
+    sub_4BE980(fd, &smart_mode_16d, 1);
     return 1;
 }
 
@@ -1615,12 +1615,12 @@ MATCH_FUNC(0x4770B0)
 void C_vt621028::Update_4770B0(C_vt621028* src)
 {
     Update_475B10(src);
-    f16c = src->f16c;
-    f16d = src->f16d;
-    f16e = src->f16e;
-    f16f = src->f16f;
-    f170 = src->f170;
-    f174 = src->f174;
+    projectile_type_16c = src->projectile_type_16c;
+    smart_mode_16d = src->smart_mode_16d;
+    drop_anim_mode_16e = src->drop_anim_mode_16e;
+    penetration_mode_16f = src->penetration_mode_16f;
+    area_effect_170 = src->area_effect_170;
+    projectile_arc_174 = src->projectile_arc_174;
 }
 
 // 0x477110 — type-60 slot +0x08 (set): id 19 also sets byte +0x16d.
@@ -1628,7 +1628,7 @@ MATCH_FUNC(0x477110)
 void C_vt621028::Set_477110(float v, int id)
 {
     if ((unsigned char)id == 19)
-        f16d = (char)v;
+        smart_mode_16d = (char)v;
     Set_475D00(v, id);
 }
 
@@ -1637,7 +1637,7 @@ MATCH_FUNC(0x477140)
 void C_vt621028::Add_477140(float v, int id)
 {
     if ((unsigned char)id == 19)
-        f16d = (char)v;
+        smart_mode_16d = (char)v;
     Add_475E70(v, id);
 }
 
@@ -1646,7 +1646,7 @@ MATCH_FUNC(0x477170)
 void C_vt621028::Mul_477170(float v, int id)
 {
     if ((unsigned char)id == 19)
-        f16d = (char)v;
+        smart_mode_16d = (char)v;
     Mul_476090(v, id);
 }
 
@@ -1655,12 +1655,12 @@ MATCH_FUNC(0x4771D0)
 void C_vt621028::Save_4771D0(int fd)
 {
     Save_476450(fd);
-    sub_4BEBD0(fd, &f16c, 1);
-    sub_4BEBD0(fd, &f16d, 1);
-    sub_4BEBD0(fd, &f16e, 1);
-    sub_4BEBD0(fd, &f16f, 1);
-    sub_4BEBD0(fd, &f170, 1);
-    sub_4BEBD0(fd, (char*)&f174, 4);
+    sub_4BEBD0(fd, &projectile_type_16c, 1);
+    sub_4BEBD0(fd, &smart_mode_16d, 1);
+    sub_4BEBD0(fd, &drop_anim_mode_16e, 1);
+    sub_4BEBD0(fd, &penetration_mode_16f, 1);
+    sub_4BEBD0(fd, &area_effect_170, 1);
+    sub_4BEBD0(fd, (char*)&projectile_arc_174, 4);
 }
 
 #ifndef MATCHED_NATIVE
@@ -1669,11 +1669,11 @@ MATCH_FUNC(0x477240)
 TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBase20(src)
 {
     C_vt621110* self = (C_vt621110*)this;
-    self->field_E8 = 3.402823466e+38F;
-    self->field_EC = 3.402823466e+38F;
-    self->field_F4 = 3.402823466e+38F;
-    self->field_E4 = 0;
-    self->field_F0 = 0;
+    self->turn_radius_speed_E8 = 3.402823466e+38F;
+    self->max_yaw_moving_EC = 3.402823466e+38F;
+    self->max_yaw_stationary_F4 = 3.402823466e+38F;
+    self->turn_radius_E4 = 0;
+    self->stationary_yaw_time_F0 = 0;
     *(int*)this = 0x621110;
     if (copy)
         self->Copy_4774C0((C_vt621110*)src);
@@ -1685,11 +1685,11 @@ TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, void** tbl2, void** tbl3, int
     : TMasterLoadBase20(fd, tbl2, tbl3)
 {
     C_vt621110* self = (C_vt621110*)this;
-    self->field_E8 = 3.402823466e+38F;
-    self->field_EC = 3.402823466e+38F;
-    self->field_F4 = 3.402823466e+38F;
-    self->field_E4 = 0;
-    self->field_F0 = 0;
+    self->turn_radius_speed_E8 = 3.402823466e+38F;
+    self->max_yaw_moving_EC = 3.402823466e+38F;
+    self->max_yaw_stationary_F4 = 3.402823466e+38F;
+    self->turn_radius_E4 = 0;
+    self->stationary_yaw_time_F0 = 0;
     *(int*)this = 0x621110;
     if (load)
         self->Load_477570(fd, tbl2, tbl3);
@@ -1701,11 +1701,11 @@ TMasterRead30_477380::TMasterRead30_477380(void* f, int a2, int a3, int a4, int 
     : TMasterReadBase20(f, a2, a3, a4)
 {
     C_vt621110* self = (C_vt621110*)this;
-    self->field_E8 = 3.402823466e+38F;
-    self->field_EC = 3.402823466e+38F;
-    self->field_F4 = 3.402823466e+38F;
-    self->field_E4 = 0;
-    self->field_F0 = 0;
+    self->turn_radius_speed_E8 = 3.402823466e+38F;
+    self->max_yaw_moving_EC = 3.402823466e+38F;
+    self->max_yaw_stationary_F4 = 3.402823466e+38F;
+    self->turn_radius_E4 = 0;
+    self->stationary_yaw_time_F0 = 0;
     *(int*)this = 0x621110;
     if (rd)
         self->Read_4776E0(f, a2, a3, a4);
@@ -1717,11 +1717,11 @@ TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, int a3, int a4, int
     : TMasterTblBase20(fd, tbl, a3, a4)
 {
     C_vt621110* self = (C_vt621110*)this;
-    self->field_E8 = 3.402823466e+38F;
-    self->field_EC = 3.402823466e+38F;
-    self->field_F4 = 3.402823466e+38F;
-    self->field_E4 = 0;
-    self->field_F0 = 0;
+    self->turn_radius_speed_E8 = 3.402823466e+38F;
+    self->max_yaw_moving_EC = 3.402823466e+38F;
+    self->max_yaw_stationary_F4 = 3.402823466e+38F;
+    self->turn_radius_E4 = 0;
+    self->stationary_yaw_time_F0 = 0;
     *(int*)this = 0x621110;
     if (ld)
         self->Load_4777D0(fd, tbl, a3, a4);
@@ -1735,20 +1735,20 @@ int C_vt621110::Copy_4774C0(C_vt621110* src)
 {
     Copy_4749B0(src);
     type = 30;
-    field_C8 = src->field_C8;
-    field_CC = src->field_CC;
-    field_D0 = src->field_D0;
-    field_D4 = src->field_D4;
-    field_D6 = src->field_D6;
-    field_D8 = src->field_D8;
-    field_DC = src->field_DC;
-    field_E0 = src->field_E0;
-    field_E4 = 0;
-    field_E8 = 3.402823466e+38F;
-    field_EC = 3.402823466e+38F;
-    field_F0 = 0;
-    field_F4 = 3.402823466e+38F;
-    ((C_vt620D6C_VT*)this)->v50();
+    walk_graphic_C8 = src->walk_graphic_C8;
+    run_graphic_CC = src->run_graphic_CC;
+    turn_speed_D0 = src->turn_speed_D0;
+    old_size_class_D4 = src->old_size_class_D4;
+    trail_unit_D6 = src->trail_unit_D6;
+    trail_options_D8 = src->trail_options_D8;
+    trail_spacing_DC = src->trail_spacing_DC;
+    old_move_algorithm_E0 = src->old_move_algorithm_E0;
+    turn_radius_E4 = 0;
+    turn_radius_speed_E8 = 3.402823466e+38F;
+    max_yaw_moving_EC = 3.402823466e+38F;
+    stationary_yaw_time_F0 = 0;
+    max_yaw_stationary_F4 = 3.402823466e+38F;
+    ((C_vt620D6C_VT*)this)->InitTurning_50();
     return 1;
 }
 
@@ -1763,28 +1763,28 @@ int C_vt621110::Load_477570(int fd, void** tbl2, void** tbl3)
     type = 30;
     sub_4BE980(fd, (char*)&a, 2);
     sub_4BE980(fd, (char*)&b, 2);
-    sub_4BE980(fd, (char*)&field_D0, 4);
-    sub_4BE980(fd, (char*)&field_D4, 1);
-    sub_4BE980(fd, (char*)&field_D6, 2);
-    sub_4BE980(fd, (char*)&field_D8, 1);
-    sub_4BE980(fd, (char*)&field_DC, 4);
-    sub_4BE980(fd, (char*)&field_E0, 1);
-    field_C8 = a >= 0 ? (S4779C8*)tbl2[a] : 0;
-    field_CC = b >= 0 ? (S4779C8*)tbl2[b] : 0;
+    sub_4BE980(fd, (char*)&turn_speed_D0, 4);
+    sub_4BE980(fd, (char*)&old_size_class_D4, 1);
+    sub_4BE980(fd, (char*)&trail_unit_D6, 2);
+    sub_4BE980(fd, (char*)&trail_options_D8, 1);
+    sub_4BE980(fd, (char*)&trail_spacing_DC, 4);
+    sub_4BE980(fd, (char*)&old_move_algorithm_E0, 1);
+    walk_graphic_C8 = a >= 0 ? (S4779C8*)tbl2[a] : 0;
+    run_graphic_CC = b >= 0 ? (S4779C8*)tbl2[b] : 0;
     if (g_6611fc >= 10.28f) {
-        sub_4BE980(fd, (char*)&field_E4, 4);
-        sub_4BE980(fd, (char*)&field_E8, 4);
-        sub_4BE980(fd, (char*)&field_EC, 4);
-        sub_4BE980(fd, (char*)&field_F0, 4);
-        sub_4BE980(fd, (char*)&field_F4, 4);
+        sub_4BE980(fd, (char*)&turn_radius_E4, 4);
+        sub_4BE980(fd, (char*)&turn_radius_speed_E8, 4);
+        sub_4BE980(fd, (char*)&max_yaw_moving_EC, 4);
+        sub_4BE980(fd, (char*)&stationary_yaw_time_F0, 4);
+        sub_4BE980(fd, (char*)&max_yaw_stationary_F4, 4);
         return 1;
     }
-    field_E4 = 0;
-    field_E8 = 3.402823466e+38F;
-    field_EC = 3.402823466e+38F;
-    field_F0 = 0;
-    field_F4 = 3.402823466e+38F;
-    ((C_vt620D6C_VT*)this)->v50();
+    turn_radius_E4 = 0;
+    turn_radius_speed_E8 = 3.402823466e+38F;
+    max_yaw_moving_EC = 3.402823466e+38F;
+    stationary_yaw_time_F0 = 0;
+    max_yaw_stationary_F4 = 3.402823466e+38F;
+    ((C_vt620D6C_VT*)this)->InitTurning_50();
     return 1;
 #else
     return 1;
@@ -1802,18 +1802,18 @@ int C_vt621110::Read_4776E0(void* f, int a2, int a3, int a4)
 
     Read_474A20(f, a2, a3, a4);
     type = 30;
-    ((TMasterScan8)sub_5FE1FC)(f, (char*)ADDR(0x652e0c), &a, &b, &field_D0, &c, &field_D6, &d, &field_DC, &e);
-    field_D4 = (char)c;
-    field_E0 = (char)e;
-    field_D8 = (char)d;
-    field_C8 = a >= 0 ? (S4779C8*)tbl[a] : 0;
-    field_CC = b >= 0 ? (S4779C8*)tbl[b] : 0;
-    field_E4 = 0;
-    field_E8 = 3.402823466e+38F;
-    field_EC = 3.402823466e+38F;
-    field_F0 = 0;
-    field_F4 = 3.402823466e+38F;
-    ((C_vt620D6C_VT*)this)->v50();
+    ((TMasterScan8)sub_5FE1FC)(f, (char*)ADDR(0x652e0c), &a, &b, &turn_speed_D0, &c, &trail_unit_D6, &d, &trail_spacing_DC, &e);
+    old_size_class_D4 = (char)c;
+    old_move_algorithm_E0 = (char)e;
+    trail_options_D8 = (char)d;
+    walk_graphic_C8 = a >= 0 ? (S4779C8*)tbl[a] : 0;
+    run_graphic_CC = b >= 0 ? (S4779C8*)tbl[b] : 0;
+    turn_radius_E4 = 0;
+    turn_radius_speed_E8 = 3.402823466e+38F;
+    max_yaw_moving_EC = 3.402823466e+38F;
+    stationary_yaw_time_F0 = 0;
+    max_yaw_stationary_F4 = 3.402823466e+38F;
+    ((C_vt620D6C_VT*)this)->InitTurning_50();
 #endif
     return 1;
 }
@@ -1825,25 +1825,25 @@ MATCH_FUNC(0x4777D0)
 int C_vt621110::Load_4777D0(int fd, void** tbl, int a3, int a4)
 {
     Load_474A70(fd, tbl, a3, a4);
-    C_vt621110* src = (C_vt621110*)tbl[f12];
+    C_vt621110* src = (C_vt621110*)tbl[copy_id_12];
     type = 30;
     if (src) {
-        field_C8 = src->field_C8;
-        field_CC = src->field_CC;
-        field_D0 = src->field_D0;
-        field_D4 = src->field_D4;
-        field_D6 = src->field_D6;
-        field_D8 = src->field_D8;
-        field_DC = src->field_DC;
-        field_E0 = src->field_E0;
+        walk_graphic_C8 = src->walk_graphic_C8;
+        run_graphic_CC = src->run_graphic_CC;
+        turn_speed_D0 = src->turn_speed_D0;
+        old_size_class_D4 = src->old_size_class_D4;
+        trail_unit_D6 = src->trail_unit_D6;
+        trail_options_D8 = src->trail_options_D8;
+        trail_spacing_DC = src->trail_spacing_DC;
+        old_move_algorithm_E0 = src->old_move_algorithm_E0;
     }
-    field_E4 = 0;
-    field_E8 = 3.402823466e+38F;
-    field_EC = 3.402823466e+38F;
-    field_F0 = 0;
-    field_F4 = 3.402823466e+38F;
-    ((C_vt620D6C_VT*)this)->v50();
-    sub_4BE980(fd, (char*)&field_D0, 4);
+    turn_radius_E4 = 0;
+    turn_radius_speed_E8 = 3.402823466e+38F;
+    max_yaw_moving_EC = 3.402823466e+38F;
+    stationary_yaw_time_F0 = 0;
+    max_yaw_stationary_F4 = 3.402823466e+38F;
+    ((C_vt620D6C_VT*)this)->InitTurning_50();
+    sub_4BE980(fd, (char*)&turn_speed_D0, 4);
     return 1;
 }
 #include "ui/S4781E0Entry.hpp"
@@ -1906,91 +1906,91 @@ int S4781E0::Copy_477EA0(S4781E0* src)
 #ifndef MATCHED_NATIVE
     short i;
     type = 10;
-    fb0 = src->fb0;
-    fc = src->fc;
-    fe = src->fe;
-    f12 = f10 = src->f10;
-    f14 = f10;
-    f16 = src->f16;
-    f18 = src->f18;
-    f1c = src->f1c;
-    f20 = src->f20;
-    f24 = src->f24;
-    f28 = src->f28;
-    f2a = src->f2a;
-    f2c = src->f2c;
-    f30 = src->f30;
-    f34 = src->f34;
-    f38 = src->f38;
-    f3c = src->f3c;
-    f44 = src->f44;
-    f4c = src->f4c;
-    f50 = src->f50;
-    f52 = src->f52;
-    f53 = src->f53;
-    f54 = src->f54;
-    f56 = src->f56;
-    f58 = src->f58;
-    f5a = src->f5a;
-    f5b = src->f5b;
-    f5c = src->f5c;
-    f5e = src->f5e;
-    f60 = src->f60;
-    f62 = src->f62;
-    f64 = src->f64;
-    f68 = src->f68;
-    f6c = src->f6c;
-    f6d = src->f6d;
-    f6e = src->f6e;
-    f70 = src->f70;
-    f84 = src->f84;
-    f88 = src->f88;
-    f93 = src->f93;
-    f94 = src->f94;
-    f95 = src->f95;
-    f96 = src->f96;
-    f97 = src->f97;
-    f8c = src->f8c;
-    f40 = src->f40;
-    f48 = src->f48;
-    f99 = src->f99;
-    f9a = src->f9a;
-    f98 = src->f98;
-    fa4 = src->fa4;
-    fa8 = src->fa8;
-    fac = src->fac;
-    fb1 = src->fb1;
-    fb2 = src->fb2;
-    fb3 = src->fb3;
-    fb4 = src->fb4;
-    fb5 = src->fb5;
-    fb8 = src->fb8;
-    fbc = src->fbc;
-    fc0 = src->fc0;
-    fa0 = src->fa0;
-    fa1 = src->fa1;
-    fa2 = src->fa2;
+    recyclable_b0 = src->recyclable_b0;
+    lang_name_0c = src->lang_name_0c;
+    lang_creation_0e = src->lang_creation_0e;
+    copy_id_12 = id_10 = src->id_10;
+    base_id_14 = id_10;
+    cls_16 = src->cls_16;
+    standing_graphic_18 = src->standing_graphic_18;
+    standing_graphic2_1c = src->standing_graphic2_1c;
+    dying_graphic_20 = src->dying_graphic_20;
+    undead_graphic_24 = src->undead_graphic_24;
+    death_mode_28 = src->death_mode_28;
+    hit_points_2a = src->hit_points_2a;
+    line_of_sight_2c = src->line_of_sight_2c;
+    garrison_capacity_30 = src->garrison_capacity_30;
+    radius_x_34 = src->radius_x_34;
+    radius_y_38 = src->radius_y_38;
+    height_3c = src->height_3c;
+    train_sound_44 = src->train_sound_44;
+    damage_sound_4c = src->damage_sound_4c;
+    dead_unit_id_50 = src->dead_unit_id_50;
+    sort_number_52 = src->sort_number_52;
+    can_be_built_on_53 = src->can_be_built_on_53;
+    icon_id_54 = src->icon_id_54;
+    hide_in_editor_56 = src->hide_in_editor_56;
+    portrait_58 = src->portrait_58;
+    enabled_5a = src->enabled_5a;
+    disabled_5b = src->disabled_5b;
+    border_terrain_a_5C = src->border_terrain_a_5C;
+    border_terrain_b_5E = src->border_terrain_b_5E;
+    foundation_a_60 = src->foundation_a_60;
+    foundation_b_62 = src->foundation_b_62;
+    alt_radius_x_64 = src->alt_radius_x_64;
+    alt_radius_y_68 = src->alt_radius_y_68;
+    terrain_mode_6C = src->terrain_mode_6C;
+    fog_visibility_6d = src->fog_visibility_6d;
+    terrain_table_6E = src->terrain_table_6E;
+    fly_mode_70 = src->fly_mode_70;
+    resource_capacity_84 = src->resource_capacity_84;
+    resource_decay_88 = src->resource_decay_88;
+    blast_level_93 = src->blast_level_93;
+    combat_level_94 = src->combat_level_94;
+    interaction_mode_95 = src->interaction_mode_95;
+    minimap_mode_96 = src->minimap_mode_96;
+    interface_kind_97 = src->interface_kind_97;
+    multiple_attribute_mode_8c = src->multiple_attribute_mode_8c;
+    selection_sound_40 = src->selection_sound_40;
+    dying_sound_48 = src->dying_sound_48;
+    attack_reaction_99 = src->attack_reaction_99;
+    convert_terrain_9a = src->convert_terrain_9a;
+    minimap_color_98 = src->minimap_color_98;
+    lang_help_a4 = src->lang_help_a4;
+    lang_hotkey_text_a8 = src->lang_hotkey_text_a8;
+    hotkey_ac = src->hotkey_ac;
+    auto_gather_b1 = src->auto_gather_b1;
+    doppelganger_b2 = src->doppelganger_b2;
+    gather_group_b3 = src->gather_group_b3;
+    selection_effect_b4 = src->selection_effect_b4;
+    editor_color_b5 = src->editor_color_b5;
+    outline_x_b8 = src->outline_x_b8;
+    outline_y_bc = src->outline_y_bc;
+    outline_z_c0 = src->outline_z_c0;
+    occlusion_mode_a0 = src->occlusion_mode_a0;
+    obstruction_type_a1 = src->obstruction_type_a1;
+    obstruction_class_a2 = src->obstruction_class_a2;
     for (i = 0; i < 3; i++)
     {
-        f72[i] = src->f72[i];
-        f78[i] = src->f78[i];
-        f90[i] = src->f90[i];
+        resource_type_72[i] = src->resource_type_72[i];
+        resource_amount_78[i] = src->resource_amount_78[i];
+        resource_mode_90[i] = src->resource_mode_90[i];
     }
-    f9b = src->f9b;
-    if (f9b > 0)
+    damage_graphic_count_9b = src->damage_graphic_count_9b;
+    if (damage_graphic_count_9b > 0)
     {
-        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
-        for (i = 0; i < f9b; i++)
+        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        for (i = 0; i < damage_graphic_count_9b; i++)
         {
-            f9c[i].ptr = src->f9c[i].ptr;
-            f9c[i].b4 = src->f9c[i].b4;
-            f9c[i].b5 = src->f9c[i].b5;
+            damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
+            damage_graphics_9c[i].damage_percent_04 = src->damage_graphics_9c[i].damage_percent_04;
+            damage_graphics_9c[i].apply_mode_05 = src->damage_graphics_9c[i].apply_mode_05;
         }
     }
     else
-        f9c = 0;
-    buf8 = 0;
-    sub_499C40(&buf8, (char*)src->buf8);
+        damage_graphics_9c = 0;
+    name_08 = 0;
+    sub_499C40(&name_08, (char*)src->name_08);
 #endif
     return 1;
 }
@@ -2017,131 +2017,131 @@ int S4781E0::Load_4781E0(int fd, void** tbl2, void** tbl3)
 
     type = 10;
     sub_4BE980(fd, (char*)&len8, 2);
-    sub_4BE980(fd, (char*)&f10, 2);
-    sub_4BE980(fd, (char*)&fc, 2);
+    sub_4BE980(fd, (char*)&id_10, 2);
+    sub_4BE980(fd, (char*)&lang_name_0c, 2);
     if (g_6611fc >= 10.34f)
-        sub_4BE980(fd, (char*)&fe, 2);
+        sub_4BE980(fd, (char*)&lang_creation_0e, 2);
     else
-        fe = -1;
-    sub_4BE980(fd, (char*)&f16, 2);
+        lang_creation_0e = -1;
+    sub_4BE980(fd, (char*)&cls_16, 2);
     sub_4BE980(fd, (char*)&s2_0, 2);
     sub_4BE980(fd, (char*)&s2_1, 2);
     sub_4BE980(fd, (char*)&s2_2, 2);
     sub_4BE980(fd, (char*)&s2_3, 2);
-    sub_4BE980(fd, (char*)&f28, 1);
-    sub_4BE980(fd, (char*)&f2a, 2);
-    sub_4BE980(fd, (char*)&f2c, 4);
-    sub_4BE980(fd, (char*)&f30, 1);
-    sub_4BE980(fd, (char*)&f34, 4);
-    sub_4BE980(fd, (char*)&f38, 4);
-    sub_4BE980(fd, (char*)&f3c, 4);
+    sub_4BE980(fd, (char*)&death_mode_28, 1);
+    sub_4BE980(fd, (char*)&hit_points_2a, 2);
+    sub_4BE980(fd, (char*)&line_of_sight_2c, 4);
+    sub_4BE980(fd, (char*)&garrison_capacity_30, 1);
+    sub_4BE980(fd, (char*)&radius_x_34, 4);
+    sub_4BE980(fd, (char*)&radius_y_38, 4);
+    sub_4BE980(fd, (char*)&height_3c, 4);
     sub_4BE980(fd, (char*)&s3_2, 2);
     sub_4BE980(fd, (char*)&s3_3, 2);
-    sub_4BE980(fd, (char*)&f50, 2);
-    sub_4BE980(fd, (char*)&f52, 1);
-    sub_4BE980(fd, (char*)&f53, 1);
-    sub_4BE980(fd, (char*)&f54, 2);
-    sub_4BE980(fd, (char*)&f56, 1);
-    sub_4BE980(fd, (char*)&f58, 2);
-    sub_4BE980(fd, (char*)&f5a, 1);
+    sub_4BE980(fd, (char*)&dead_unit_id_50, 2);
+    sub_4BE980(fd, (char*)&sort_number_52, 1);
+    sub_4BE980(fd, (char*)&can_be_built_on_53, 1);
+    sub_4BE980(fd, (char*)&icon_id_54, 2);
+    sub_4BE980(fd, (char*)&hide_in_editor_56, 1);
+    sub_4BE980(fd, (char*)&portrait_58, 2);
+    sub_4BE980(fd, (char*)&enabled_5a, 1);
     if (g_6611fc >= 11.48f)
-        sub_4BE980(fd, (char*)&f5b, 1);
+        sub_4BE980(fd, (char*)&disabled_5b, 1);
     else
-        f5b = 0;
-    sub_4BE980(fd, (char*)&f5c, 2);
-    sub_4BE980(fd, (char*)&f5e, 2);
-    sub_4BE980(fd, (char*)&f60, 2);
-    sub_4BE980(fd, (char*)&f62, 2);
-    sub_4BE980(fd, (char*)&f64, 4);
-    sub_4BE980(fd, (char*)&f68, 4);
-    sub_4BE980(fd, (char*)&f6c, 1);
-    sub_4BE980(fd, (char*)&f6d, 1);
-    sub_4BE980(fd, (char*)&f6e, 2);
-    sub_4BE980(fd, (char*)&f70, 1);
-    sub_4BE980(fd, (char*)&f84, 2);
-    sub_4BE980(fd, (char*)&f88, 4);
-    sub_4BE980(fd, (char*)&f93, 1);
-    sub_4BE980(fd, (char*)&f94, 1);
-    sub_4BE980(fd, (char*)&f95, 1);
-    sub_4BE980(fd, (char*)&f96, 1);
-    sub_4BE980(fd, (char*)&f97, 1);
-    sub_4BE980(fd, (char*)&f8c, 4);
-    sub_4BE980(fd, (char*)&f98, 1);
-    sub_4BE980(fd, (char*)&fa4, 4);
-    sub_4BE980(fd, (char*)&fa8, 4);
-    sub_4BE980(fd, (char*)&fac, 4);
-    sub_4BE980(fd, (char*)&fb0, 1);
-    sub_4BE980(fd, (char*)&fb1, 1);
-    sub_4BE980(fd, (char*)&fb2, 1);
-    sub_4BE980(fd, (char*)&fb3, 1);
+        disabled_5b = 0;
+    sub_4BE980(fd, (char*)&border_terrain_a_5C, 2);
+    sub_4BE980(fd, (char*)&border_terrain_b_5E, 2);
+    sub_4BE980(fd, (char*)&foundation_a_60, 2);
+    sub_4BE980(fd, (char*)&foundation_b_62, 2);
+    sub_4BE980(fd, (char*)&alt_radius_x_64, 4);
+    sub_4BE980(fd, (char*)&alt_radius_y_68, 4);
+    sub_4BE980(fd, (char*)&terrain_mode_6C, 1);
+    sub_4BE980(fd, (char*)&fog_visibility_6d, 1);
+    sub_4BE980(fd, (char*)&terrain_table_6E, 2);
+    sub_4BE980(fd, (char*)&fly_mode_70, 1);
+    sub_4BE980(fd, (char*)&resource_capacity_84, 2);
+    sub_4BE980(fd, (char*)&resource_decay_88, 4);
+    sub_4BE980(fd, (char*)&blast_level_93, 1);
+    sub_4BE980(fd, (char*)&combat_level_94, 1);
+    sub_4BE980(fd, (char*)&interaction_mode_95, 1);
+    sub_4BE980(fd, (char*)&minimap_mode_96, 1);
+    sub_4BE980(fd, (char*)&interface_kind_97, 1);
+    sub_4BE980(fd, (char*)&multiple_attribute_mode_8c, 4);
+    sub_4BE980(fd, (char*)&minimap_color_98, 1);
+    sub_4BE980(fd, (char*)&lang_help_a4, 4);
+    sub_4BE980(fd, (char*)&lang_hotkey_text_a8, 4);
+    sub_4BE980(fd, (char*)&hotkey_ac, 4);
+    sub_4BE980(fd, (char*)&recyclable_b0, 1);
+    sub_4BE980(fd, (char*)&auto_gather_b1, 1);
+    sub_4BE980(fd, (char*)&doppelganger_b2, 1);
+    sub_4BE980(fd, (char*)&gather_group_b3, 1);
     if (g_6611fc >= 9.15f)
-        sub_4BE980(fd, (char*)&fa0, 1);
+        sub_4BE980(fd, (char*)&occlusion_mode_a0, 1);
     else
-        fa0 = 0;
+        occlusion_mode_a0 = 0;
     if (g_6611fc >= 9.53f)
-        sub_4BE980(fd, (char*)&fa1, 1);
+        sub_4BE980(fd, (char*)&obstruction_type_a1, 1);
     else
-        fa1 = 0;
+        obstruction_type_a1 = 0;
     if (g_6611fc >= 9.56f)
-        sub_4BE980(fd, (char*)&fa2, 1);
+        sub_4BE980(fd, (char*)&obstruction_class_a2, 1);
     else
-        fa2 = 0;
+        obstruction_class_a2 = 0;
     if (g_6611fc >= 7.04f) {
-        sub_4BE980(fd, (char*)&fb4, 1);
-        sub_4BE980(fd, (char*)&fb5, 1);
-        sub_4BE980(fd, (char*)&fb8, 4);
-        sub_4BE980(fd, (char*)&fbc, 4);
-        sub_4BE980(fd, (char*)&fc0, 4);
+        sub_4BE980(fd, (char*)&selection_effect_b4, 1);
+        sub_4BE980(fd, (char*)&editor_color_b5, 1);
+        sub_4BE980(fd, (char*)&outline_x_b8, 4);
+        sub_4BE980(fd, (char*)&outline_y_bc, 4);
+        sub_4BE980(fd, (char*)&outline_z_c0, 4);
     } else {
-        fb4 = 0;
-        fb5 = 0;
-        fb8 = f34;
-        fbc = f38;
-        fc0 = f3c;
+        selection_effect_b4 = 0;
+        editor_color_b5 = 0;
+        outline_x_b8 = radius_x_34;
+        outline_y_bc = radius_y_38;
+        outline_z_c0 = height_3c;
     }
     for (i = 0; i < 3; i++) {
-        sub_4BE980(fd, (char*)&f72[i], 2);
-        sub_4BE980(fd, (char*)&f78[i], 4);
-        sub_4BE980(fd, (char*)&f90[i], 1);
+        sub_4BE980(fd, (char*)&resource_type_72[i], 2);
+        sub_4BE980(fd, (char*)&resource_amount_78[i], 4);
+        sub_4BE980(fd, (char*)&resource_mode_90[i], 1);
     }
-    sub_4BE980(fd, (char*)&f9b, 1);
-    if (f9b > 0) {
-        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
-        for (i = 0; i < f9b; i++) {
+    sub_4BE980(fd, (char*)&damage_graphic_count_9b, 1);
+    if (damage_graphic_count_9b > 0) {
+        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        for (i = 0; i < damage_graphic_count_9b; i++) {
             sub_4BE980(fd, (char*)&e, 2);
-            sub_4BE980(fd, (char*)&f9c[i].b4, 2);
-            sub_4BE980(fd, (char*)&f9c[i].b5, 1);
-            f9c[i].ptr = e >= 0 ? tbl2[e] : 0;
+            sub_4BE980(fd, (char*)&damage_graphics_9c[i].damage_percent_04, 2);
+            sub_4BE980(fd, (char*)&damage_graphics_9c[i].apply_mode_05, 1);
+            damage_graphics_9c[i].graphic_00 = e >= 0 ? tbl2[e] : 0;
         }
     } else {
-        f9c = 0;
+        damage_graphics_9c = 0;
     }
     sub_4BE980(fd, (char*)&s3_0, 2);
     sub_4BE980(fd, (char*)&s3_1, 2);
-    sub_4BE980(fd, (char*)&f99, 1);
-    sub_4BE980(fd, (char*)&f9a, 1);
+    sub_4BE980(fd, (char*)&attack_reaction_99, 1);
+    sub_4BE980(fd, (char*)&convert_terrain_9a, 1);
     if (len8 > 0) {
-        buf8 = sub_5F8FF0(len8, 1);
-        sub_4BE980(fd, (char*)buf8, len8);
+        name_08 = sub_5F8FF0(len8, 1);
+        sub_4BE980(fd, (char*)name_08, len8);
     } else {
-        buf8 = 0;
+        name_08 = 0;
     }
     if (g_6611fc >= 7.12f)
-        sub_4BE980(fd, (char*)&f12, 2);
+        sub_4BE980(fd, (char*)&copy_id_12, 2);
     else
-        f12 = f10;
+        copy_id_12 = id_10;
     if (g_6611fc >= 9.49f)
-        sub_4BE980(fd, (char*)&f14, 2);
+        sub_4BE980(fd, (char*)&base_id_14, 2);
     else
-        f14 = f10;
-    f40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
-    f48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
-    f44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
-    f4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
-    f18 = s2_0 >= 0 ? tbl2[s2_0] : 0;
-    f1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
-    f20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
-    f24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
+        base_id_14 = id_10;
+    selection_sound_40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
+    dying_sound_48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
+    train_sound_44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
+    damage_sound_4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
+    standing_graphic_18 = (S4779C8*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
+    standing_graphic2_1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
+    dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
+    undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
     return 1;
 #else
     return 0;
@@ -2178,79 +2178,79 @@ int S4781E0::Read_4788C0(void* f, int a2, int a3, int a4)
     void** tbl3 = (void**)a3;
 
     type = 10;
-    f10 = (short)a4;
-    ((TMasterScan53)sub_5FE1FC)(f, (char*)ADDR(0x652e68), name, &fc, &fe, &f16,
-        &s2_0, &s2_1, &s2_2, &s2_3, &b28, &f2a, &f2c, &b30, &f34, &f38, (float*)&f3c,
-        &f50, &b52, &b53, &f54, &b56, &f58, &b5a, &f5c, &f5e, &f60, &f62,
-        (float*)&f64, (float*)&f68, &b6c, &b6d, &b6e, &s3_2, &b70, &f84,
-        (float*)&f8c, (float*)&f88, &b93, &b94, &b95, &b96, &b97, &b98,
-        &fa4, &fa8, &fac, &bb1, &bb2, &bb3, &bb4, &bb5, &fb8, &fbc, (float*)&fc0);
+    id_10 = (short)a4;
+    ((TMasterScan53)sub_5FE1FC)(f, (char*)ADDR(0x652e68), name, &lang_name_0c, &lang_creation_0e, &cls_16,
+        &s2_0, &s2_1, &s2_2, &s2_3, &b28, &hit_points_2a, &line_of_sight_2c, &b30, &radius_x_34, &radius_y_38, (float*)&height_3c,
+        &dead_unit_id_50, &b52, &b53, &icon_id_54, &b56, &portrait_58, &b5a, &border_terrain_a_5C, &border_terrain_b_5E, &foundation_a_60, &foundation_b_62,
+        (float*)&alt_radius_x_64, (float*)&alt_radius_y_68, &b6c, &b6d, &b6e, &s3_2, &b70, &resource_capacity_84,
+        (float*)&multiple_attribute_mode_8c, (float*)&resource_decay_88, &b93, &b94, &b95, &b96, &b97, &b98,
+        &lang_help_a4, &lang_hotkey_text_a8, &hotkey_ac, &bb1, &bb2, &bb3, &bb4, &bb5, &outline_x_b8, &outline_y_bc, (float*)&outline_z_c0);
     for (i = 0; i < 3; i++) {
-        ((TMasterScan3m)sub_5FE1FC)(f, (char*)ADDR(0x652e5c), &f72[i], &f78[i], &t90);
-        f90[i] = (char)t90;
+        ((TMasterScan3m)sub_5FE1FC)(f, (char*)ADDR(0x652e5c), &resource_type_72[i], &resource_amount_78[i], &t90);
+        resource_mode_90[i] = (char)t90;
     }
     ((TMasterScan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &cnt);
-    f9b = (unsigned char)cnt;
-    if (f9b > 0) {
-        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
-        for (i = 0; i < f9b; i++) {
+    damage_graphic_count_9b = (unsigned char)cnt;
+    if (damage_graphic_count_9b > 0) {
+        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        for (i = 0; i < damage_graphic_count_9b; i++) {
             ((TMasterScan3)sub_5FE1FC)(f, (char*)ADDR(0x652e4c), &e, &e4, &e5);
-            f9c[i].ptr = e >= 0 ? tbl2[e] : 0;
-            f9c[i].b4 = (char)e4;
-            f9c[i].b5 = (char)e5;
+            damage_graphics_9c[i].graphic_00 = e >= 0 ? tbl2[e] : 0;
+            damage_graphics_9c[i].damage_percent_04 = (char)e4;
+            damage_graphics_9c[i].apply_mode_05 = (char)e5;
         }
     } else {
-        f9c = 0;
+        damage_graphics_9c = 0;
     }
     ((TMasterScan8s)sub_5FE1FC)(f, (char*)ADDR(0x652e2c), &s3_0, &s3_1, &b99, &b9a, &s3_3,
         &ba0, &ba1, &ba2);
-    f40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
-    f48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
-    f44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
-    f4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
-    fa0 = (char)ba0;
-    fa1 = (char)ba1;
-    fa2 = (char)ba2;
-    f18 = s2_0 >= 0 ? tbl2[s2_0] : 0;
-    f1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
-    f20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
-    f24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
-    f6c = (char)b6c;
-    f6d = (char)b6d;
-    f30 = (char)b30;
-    f52 = (char)b52;
-    f53 = (char)b53;
-    f5a = (char)b5a;
-    f70 = (char)b70;
-    f93 = (char)b93;
-    f94 = (char)b94;
-    f95 = (char)b95;
-    f96 = (char)b96;
-    f97 = (char)b97;
-    f6e = (unsigned char)b6e;
-    f28 = (char)b28;
-    f56 = (char)b56;
-    f99 = (char)b99;
-    f9a = (char)b9a;
-    f98 = (char)b98;
-    fb1 = (char)bb1;
-    fb2 = (char)bb2;
-    fb3 = (char)bb3;
-    fb4 = (char)bb4;
-    fb5 = (char)bb5;
-    if (fb8 == 0.0f)
-        fb8 = f34;
-    if (fbc == 0.0f)
-        fbc = f38;
-    if (*(float*)&fc0 == 0.0f)
-        fc0 = f3c;
-    f12 = f10;
-    f14 = f10;
-    fb0 = 0;
-    f5b = 0;
+    selection_sound_40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
+    dying_sound_48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
+    train_sound_44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
+    damage_sound_4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
+    occlusion_mode_a0 = (char)ba0;
+    obstruction_type_a1 = (char)ba1;
+    obstruction_class_a2 = (char)ba2;
+    standing_graphic_18 = (S4779C8*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
+    standing_graphic2_1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
+    dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
+    undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
+    terrain_mode_6C = (char)b6c;
+    fog_visibility_6d = (char)b6d;
+    garrison_capacity_30 = (char)b30;
+    sort_number_52 = (char)b52;
+    can_be_built_on_53 = (char)b53;
+    enabled_5a = (char)b5a;
+    fly_mode_70 = (char)b70;
+    blast_level_93 = (char)b93;
+    combat_level_94 = (char)b94;
+    interaction_mode_95 = (char)b95;
+    minimap_mode_96 = (char)b96;
+    interface_kind_97 = (char)b97;
+    terrain_table_6E = (unsigned char)b6e;
+    death_mode_28 = (char)b28;
+    hide_in_editor_56 = (char)b56;
+    attack_reaction_99 = (char)b99;
+    convert_terrain_9a = (char)b9a;
+    minimap_color_98 = (char)b98;
+    auto_gather_b1 = (char)bb1;
+    doppelganger_b2 = (char)bb2;
+    gather_group_b3 = (char)bb3;
+    selection_effect_b4 = (char)bb4;
+    editor_color_b5 = (char)bb5;
+    if (outline_x_b8 == 0.0f)
+        outline_x_b8 = radius_x_34;
+    if (outline_y_bc == 0.0f)
+        outline_y_bc = radius_y_38;
+    if (*(float*)&outline_z_c0 == 0.0f)
+        outline_z_c0 = height_3c;
+    copy_id_12 = id_10;
+    base_id_14 = id_10;
+    recyclable_b0 = 0;
+    disabled_5b = 0;
     if ((short)strlen(name) > 0) {
-        buf8 = 0;
-        sub_499C40(&buf8, name);
+        name_08 = 0;
+        sub_499C40(&name_08, name);
     }
 #endif
     return 1;
@@ -2264,103 +2264,103 @@ int S4781E0::Load_478DD0(int fd, void** tbl, int a3, int a4)
 #ifndef MATCHED_NATIVE
     short i;
     S4781E0* src;
-    sub_4BE980(fd, (char*)&f10, 2);
-    sub_4BE980(fd, (char*)&f12, 2);
-    sub_4BE980(fd, (char*)&f14, 2);
-    sub_4BE980(fd, (char*)&f16, 2);
-    src = (S4781E0*)tbl[f12];
+    sub_4BE980(fd, (char*)&id_10, 2);
+    sub_4BE980(fd, (char*)&copy_id_12, 2);
+    sub_4BE980(fd, (char*)&base_id_14, 2);
+    sub_4BE980(fd, (char*)&cls_16, 2);
+    src = (S4781E0*)tbl[copy_id_12];
     type = 10;
     if (src) {
-        fb0 = src->fb0;
-        fc = src->fc;
-        fe = src->fe;
-        f18 = src->f18;
-        f1c = src->f1c;
-        f20 = src->f20;
-        f24 = src->f24;
-        f28 = src->f28;
-        f3c = src->f3c;
-        f44 = src->f44;
-        f4c = src->f4c;
-        f50 = src->f50;
-        f52 = src->f52;
-        f53 = src->f53;
-        f54 = src->f54;
-        f58 = src->f58;
-        f5a = src->f5a;
-        f5b = src->f5b;
-        f5c = src->f5c;
-        f5e = src->f5e;
-        f60 = src->f60;
-        f62 = src->f62;
-        f64 = src->f64;
-        f68 = src->f68;
-        f6c = src->f6c;
-        f6d = src->f6d;
-        f6e = src->f6e;
-        f70 = src->f70;
-        f84 = src->f84;
-        f88 = src->f88;
-        f93 = src->f93;
-        f94 = src->f94;
-        f95 = src->f95;
-        f96 = src->f96;
-        f97 = src->f97;
-        f8c = src->f8c;
-        f40 = src->f40;
-        f48 = src->f48;
-        f99 = src->f99;
-        f9a = src->f9a;
-        f98 = src->f98;
-        fa4 = src->fa4;
-        fa8 = src->fa8;
-        fb1 = src->fb1;
-        fb2 = src->fb2;
-        fb3 = src->fb3;
-        fb4 = src->fb4;
-        fb5 = src->fb5;
-        fb8 = src->fb8;
-        fbc = src->fbc;
-        fc0 = src->fc0;
-        fa0 = src->fa0;
-        fa1 = src->fa1;
-        fa2 = src->fa2;
+        recyclable_b0 = src->recyclable_b0;
+        lang_name_0c = src->lang_name_0c;
+        lang_creation_0e = src->lang_creation_0e;
+        standing_graphic_18 = src->standing_graphic_18;
+        standing_graphic2_1c = src->standing_graphic2_1c;
+        dying_graphic_20 = src->dying_graphic_20;
+        undead_graphic_24 = src->undead_graphic_24;
+        death_mode_28 = src->death_mode_28;
+        height_3c = src->height_3c;
+        train_sound_44 = src->train_sound_44;
+        damage_sound_4c = src->damage_sound_4c;
+        dead_unit_id_50 = src->dead_unit_id_50;
+        sort_number_52 = src->sort_number_52;
+        can_be_built_on_53 = src->can_be_built_on_53;
+        icon_id_54 = src->icon_id_54;
+        portrait_58 = src->portrait_58;
+        enabled_5a = src->enabled_5a;
+        disabled_5b = src->disabled_5b;
+        border_terrain_a_5C = src->border_terrain_a_5C;
+        border_terrain_b_5E = src->border_terrain_b_5E;
+        foundation_a_60 = src->foundation_a_60;
+        foundation_b_62 = src->foundation_b_62;
+        alt_radius_x_64 = src->alt_radius_x_64;
+        alt_radius_y_68 = src->alt_radius_y_68;
+        terrain_mode_6C = src->terrain_mode_6C;
+        fog_visibility_6d = src->fog_visibility_6d;
+        terrain_table_6E = src->terrain_table_6E;
+        fly_mode_70 = src->fly_mode_70;
+        resource_capacity_84 = src->resource_capacity_84;
+        resource_decay_88 = src->resource_decay_88;
+        blast_level_93 = src->blast_level_93;
+        combat_level_94 = src->combat_level_94;
+        interaction_mode_95 = src->interaction_mode_95;
+        minimap_mode_96 = src->minimap_mode_96;
+        interface_kind_97 = src->interface_kind_97;
+        multiple_attribute_mode_8c = src->multiple_attribute_mode_8c;
+        selection_sound_40 = src->selection_sound_40;
+        dying_sound_48 = src->dying_sound_48;
+        attack_reaction_99 = src->attack_reaction_99;
+        convert_terrain_9a = src->convert_terrain_9a;
+        minimap_color_98 = src->minimap_color_98;
+        lang_help_a4 = src->lang_help_a4;
+        lang_hotkey_text_a8 = src->lang_hotkey_text_a8;
+        auto_gather_b1 = src->auto_gather_b1;
+        doppelganger_b2 = src->doppelganger_b2;
+        gather_group_b3 = src->gather_group_b3;
+        selection_effect_b4 = src->selection_effect_b4;
+        editor_color_b5 = src->editor_color_b5;
+        outline_x_b8 = src->outline_x_b8;
+        outline_y_bc = src->outline_y_bc;
+        outline_z_c0 = src->outline_z_c0;
+        occlusion_mode_a0 = src->occlusion_mode_a0;
+        obstruction_type_a1 = src->obstruction_type_a1;
+        obstruction_class_a2 = src->obstruction_class_a2;
         for (i = 0; i < 3; i++)
         {
-            f72[i] = src->f72[i];
-            f78[i] = src->f78[i];
-            f90[i] = src->f90[i];
+            resource_type_72[i] = src->resource_type_72[i];
+            resource_amount_78[i] = src->resource_amount_78[i];
+            resource_mode_90[i] = src->resource_mode_90[i];
         }
-        f9b = src->f9b;
-        if (f9b > 0)
+        damage_graphic_count_9b = src->damage_graphic_count_9b;
+        if (damage_graphic_count_9b > 0)
         {
-            f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
-            for (i = 0; i < f9b; i++)
+            damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+            for (i = 0; i < damage_graphic_count_9b; i++)
             {
-                f9c[i].ptr = src->f9c[i].ptr;
-                f9c[i].b4 = src->f9c[i].b4;
-                f9c[i].b5 = src->f9c[i].b5;
+                damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
+                damage_graphics_9c[i].damage_percent_04 = src->damage_graphics_9c[i].damage_percent_04;
+                damage_graphics_9c[i].apply_mode_05 = src->damage_graphics_9c[i].apply_mode_05;
             }
         }
         else
-            f9c = 0;
-        buf8 = 0;
-        sub_499C40(&buf8, (char*)src->buf8);
+            damage_graphics_9c = 0;
+        name_08 = 0;
+        sub_499C40(&name_08, (char*)src->name_08);
     }
-    sub_4BE980(fd, (char*)&fac, 4);
-    sub_4BE980(fd, (char*)&f5a, 1);
-    sub_4BE980(fd, (char*)&f56, 1);
-    sub_4BE980(fd, (char*)&f2a, 2);
-    sub_4BE980(fd, (char*)&f2c, 4);
-    sub_4BE980(fd, (char*)&f30, 1);
-    sub_4BE980(fd, (char*)&f34, 4);
-    sub_4BE980(fd, (char*)&f38, 4);
-    sub_4BE980(fd, (char*)&f84, 2);
-    sub_4BE980(fd, (char*)&f78[0], 4);
+    sub_4BE980(fd, (char*)&hotkey_ac, 4);
+    sub_4BE980(fd, (char*)&enabled_5a, 1);
+    sub_4BE980(fd, (char*)&hide_in_editor_56, 1);
+    sub_4BE980(fd, (char*)&hit_points_2a, 2);
+    sub_4BE980(fd, (char*)&line_of_sight_2c, 4);
+    sub_4BE980(fd, (char*)&garrison_capacity_30, 1);
+    sub_4BE980(fd, (char*)&radius_x_34, 4);
+    sub_4BE980(fd, (char*)&radius_y_38, 4);
+    sub_4BE980(fd, (char*)&resource_capacity_84, 2);
+    sub_4BE980(fd, (char*)&resource_amount_78[0], 4);
     if (g_6611fc >= 11.48f)
-        sub_4BE980(fd, (char*)&f5b, 1);
+        sub_4BE980(fd, (char*)&disabled_5b, 1);
     else
-        f5b = 0;
+        disabled_5b = 0;
 #endif
     return 1;
 }
@@ -2372,13 +2372,13 @@ void S4781E0::Dtor_4791D0()
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
 #endif
-    if (buf8) {
-        sub_5F90B0(buf8);
-        buf8 = 0;
+    if (name_08) {
+        sub_5F90B0(name_08);
+        name_08 = 0;
     }
-    if (f9c) {
-        sub_5F90B0(f9c);
-        f9c = 0;
+    if (damage_graphics_9c) {
+        sub_5F90B0(damage_graphics_9c);
+        damage_graphics_9c = 0;
     }
 }
 
@@ -2405,7 +2405,7 @@ public:
 MATCH_FUNC(0x479210)
 void* S4781E0::Make_479210(void* world, int a2, int a3, int a4)
 {
-    if (fb0) {
+    if (recyclable_b0) {
         T479210Obj* o = ((T479210World*)world)->pool_8c->Find_5EA880(type);
         if (o) {
             o->Reuse_04(this, world, a2, a3, a4);
@@ -2433,116 +2433,116 @@ MATCH_FUNC(0x479350)
 void S4781E0::Update_479350(S4781E0* src)
 {
 #ifndef MATCHED_NATIVE
-    short id10 = f10;
-    short id14 = f14;
-    short id16 = f16;
-    int ac = fac;
-    char c5a = f5a;
-    char c5b = f5b;
-    short s56 = (unsigned char)f56;
+    short id10 = id_10;
+    short id14 = base_id_14;
+    short id16 = cls_16;
+    int ac = hotkey_ac;
+    char c5a = enabled_5a;
+    char c5b = disabled_5b;
+    short s56 = (unsigned char)hide_in_editor_56;
     int i, j;
     unsigned int k;
-    if (buf8)
-        sub_5F90B0(buf8);
-    if (f9c) {
-        sub_5F90B0(f9c);
-        f9c = 0;
+    if (name_08)
+        sub_5F90B0(name_08);
+    if (damage_graphics_9c) {
+        sub_5F90B0(damage_graphics_9c);
+        damage_graphics_9c = 0;
     }
     type = src->type;
-    buf8 = src->buf8;
-    fc = src->fc;
-    fe = src->fe;
-    f10 = src->f10;
-    f12 = src->f12;
-    f14 = src->f14;
-    f16 = src->f16;
-    f18 = src->f18;
-    f1c = src->f1c;
-    f20 = src->f20;
-    f24 = src->f24;
-    f28 = src->f28;
-    f2a = src->f2a;
-    f2c = src->f2c;
-    f30 = src->f30;
-    f34 = src->f34;
-    f38 = src->f38;
-    f3c = src->f3c;
-    f40 = src->f40;
-    f44 = src->f44;
-    f48 = src->f48;
-    f4c = src->f4c;
-    f50 = src->f50;
-    f52 = src->f52;
-    f53 = src->f53;
-    f54 = src->f54;
-    f56 = src->f56;
-    f58 = src->f58;
-    f5a = src->f5a;
-    f5b = src->f5b;
-    f5c = src->f5c;
-    f5e = src->f5e;
-    f60 = src->f60;
-    f62 = src->f62;
-    f64 = src->f64;
-    f68 = src->f68;
-    f6c = src->f6c;
-    f6d = src->f6d;
-    f6e = src->f6e;
-    f70 = src->f70;
+    name_08 = src->name_08;
+    lang_name_0c = src->lang_name_0c;
+    lang_creation_0e = src->lang_creation_0e;
+    id_10 = src->id_10;
+    copy_id_12 = src->copy_id_12;
+    base_id_14 = src->base_id_14;
+    cls_16 = src->cls_16;
+    standing_graphic_18 = src->standing_graphic_18;
+    standing_graphic2_1c = src->standing_graphic2_1c;
+    dying_graphic_20 = src->dying_graphic_20;
+    undead_graphic_24 = src->undead_graphic_24;
+    death_mode_28 = src->death_mode_28;
+    hit_points_2a = src->hit_points_2a;
+    line_of_sight_2c = src->line_of_sight_2c;
+    garrison_capacity_30 = src->garrison_capacity_30;
+    radius_x_34 = src->radius_x_34;
+    radius_y_38 = src->radius_y_38;
+    height_3c = src->height_3c;
+    selection_sound_40 = src->selection_sound_40;
+    train_sound_44 = src->train_sound_44;
+    dying_sound_48 = src->dying_sound_48;
+    damage_sound_4c = src->damage_sound_4c;
+    dead_unit_id_50 = src->dead_unit_id_50;
+    sort_number_52 = src->sort_number_52;
+    can_be_built_on_53 = src->can_be_built_on_53;
+    icon_id_54 = src->icon_id_54;
+    hide_in_editor_56 = src->hide_in_editor_56;
+    portrait_58 = src->portrait_58;
+    enabled_5a = src->enabled_5a;
+    disabled_5b = src->disabled_5b;
+    border_terrain_a_5C = src->border_terrain_a_5C;
+    border_terrain_b_5E = src->border_terrain_b_5E;
+    foundation_a_60 = src->foundation_a_60;
+    foundation_b_62 = src->foundation_b_62;
+    alt_radius_x_64 = src->alt_radius_x_64;
+    alt_radius_y_68 = src->alt_radius_y_68;
+    terrain_mode_6C = src->terrain_mode_6C;
+    fog_visibility_6d = src->fog_visibility_6d;
+    terrain_table_6E = src->terrain_table_6E;
+    fly_mode_70 = src->fly_mode_70;
     for (j = 0; j < 3; j++)
-        f72[j] = src->f72[j];
+        resource_type_72[j] = src->resource_type_72[j];
     for (j = 0; j < 3; j++)
-        f78[j] = src->f78[j];
-    f84 = src->f84;
-    f88 = src->f88;
-    f8c = src->f8c;
+        resource_amount_78[j] = src->resource_amount_78[j];
+    resource_capacity_84 = src->resource_capacity_84;
+    resource_decay_88 = src->resource_decay_88;
+    multiple_attribute_mode_8c = src->multiple_attribute_mode_8c;
     for (k = 0; k < 3; k++)
-        f90[k] = src->f90[k];
-    f93 = src->f93;
-    f94 = src->f94;
-    f95 = src->f95;
-    f96 = src->f96;
-    f97 = src->f97;
-    f98 = src->f98;
-    f99 = src->f99;
-    f9a = src->f9a;
-    f9b = src->f9b;
-    f9c = src->f9c;
-    fa0 = src->fa0;
-    fa1 = src->fa1;
-    fa2 = src->fa2;
-    fa4 = src->fa4;
-    fa8 = src->fa8;
-    fac = src->fac;
-    fb0 = src->fb0;
-    fb1 = src->fb1;
-    fb2 = src->fb2;
-    fb3 = src->fb3;
-    fb4 = src->fb4;
-    fb5 = src->fb5;
-    fb8 = src->fb8;
-    fbc = src->fbc;
-    fc0 = src->fc0;
-    f56 = (char)s56;
-    src->f56 = 1;
-    if (f9b > 0) {
-        f9c = (S4781E0Entry*)sub_5F8FF0(f9b, 8);
-        for (i = 0; i < f9b; i++) {
-            f9c[i].ptr = src->f9c[i].ptr;
-            f9c[i].b4 = src->f9c[i].b4;
-            f9c[i].b5 = src->f9c[i].b5;
+        resource_mode_90[k] = src->resource_mode_90[k];
+    blast_level_93 = src->blast_level_93;
+    combat_level_94 = src->combat_level_94;
+    interaction_mode_95 = src->interaction_mode_95;
+    minimap_mode_96 = src->minimap_mode_96;
+    interface_kind_97 = src->interface_kind_97;
+    minimap_color_98 = src->minimap_color_98;
+    attack_reaction_99 = src->attack_reaction_99;
+    convert_terrain_9a = src->convert_terrain_9a;
+    damage_graphic_count_9b = src->damage_graphic_count_9b;
+    damage_graphics_9c = src->damage_graphics_9c;
+    occlusion_mode_a0 = src->occlusion_mode_a0;
+    obstruction_type_a1 = src->obstruction_type_a1;
+    obstruction_class_a2 = src->obstruction_class_a2;
+    lang_help_a4 = src->lang_help_a4;
+    lang_hotkey_text_a8 = src->lang_hotkey_text_a8;
+    hotkey_ac = src->hotkey_ac;
+    recyclable_b0 = src->recyclable_b0;
+    auto_gather_b1 = src->auto_gather_b1;
+    doppelganger_b2 = src->doppelganger_b2;
+    gather_group_b3 = src->gather_group_b3;
+    selection_effect_b4 = src->selection_effect_b4;
+    editor_color_b5 = src->editor_color_b5;
+    outline_x_b8 = src->outline_x_b8;
+    outline_y_bc = src->outline_y_bc;
+    outline_z_c0 = src->outline_z_c0;
+    hide_in_editor_56 = (char)s56;
+    src->hide_in_editor_56 = 1;
+    if (damage_graphic_count_9b > 0) {
+        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        for (i = 0; i < damage_graphic_count_9b; i++) {
+            damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
+            damage_graphics_9c[i].damage_percent_04 = src->damage_graphics_9c[i].damage_percent_04;
+            damage_graphics_9c[i].apply_mode_05 = src->damage_graphics_9c[i].apply_mode_05;
         }
     } else
-        f9c = 0;
-    buf8 = 0;
-    sub_499C40(&buf8, (char*)src->buf8);
-    f10 = id10;
-    f14 = id14;
-    f16 = id16;
-    f5a = c5a;
-    f5b = c5b;
-    fac = ac;
-    src->f14 = f10;
+        damage_graphics_9c = 0;
+    name_08 = 0;
+    sub_499C40(&name_08, (char*)src->name_08);
+    id_10 = id10;
+    base_id_14 = id14;
+    cls_16 = id16;
+    enabled_5a = c5a;
+    disabled_5b = c5b;
+    hotkey_ac = ac;
+    src->base_id_14 = id_10;
 #endif
 }
 
@@ -2551,13 +2551,13 @@ MATCH_FUNC(0x479760)
 void S4781E0::Set_479760(float v, unsigned char attr)
 {
     switch (attr) {
-    case 0: f2a = (short)v; break;
-    case 1: f2c = v; break;
-    case 2: f30 = (char)v; break;
-    case 3: f34 = v; break;
-    case 4: f38 = v; break;
-    case 14: f84 = (short)v; break;
-    case 21: f78[0] = (short)v; break;
+    case 0: hit_points_2a = (short)v; break;
+    case 1: line_of_sight_2c = v; break;
+    case 2: garrison_capacity_30 = (char)v; break;
+    case 3: radius_x_34 = v; break;
+    case 4: radius_y_38 = v; break;
+    case 14: resource_capacity_84 = (short)v; break;
+    case 21: resource_amount_78[0] = (short)v; break;
     }
 }
 
@@ -2568,13 +2568,13 @@ MATCH_FUNC(0x479830)
 void S4781E0::Add_479830(float v, unsigned char attr)
 {
     switch (attr) {
-    case 0: f2a += (short)v; break;
-    case 1: f2c += v; break;
-    case 2: f30 += (char)v; break;
-    case 3: f34 += v; break;
-    case 4: f38 += v; break;
-    case 14: f84 += (short)v; break;
-    case 21: f78[0] += (short)v; break;
+    case 0: hit_points_2a += (short)v; break;
+    case 1: line_of_sight_2c += v; break;
+    case 2: garrison_capacity_30 += (char)v; break;
+    case 3: radius_x_34 += v; break;
+    case 4: radius_y_38 += v; break;
+    case 14: resource_capacity_84 += (short)v; break;
+    case 21: resource_amount_78[0] += (short)v; break;
     }
 }
 
@@ -2582,13 +2582,13 @@ MATCH_FUNC(0x479910)
 void S4781E0::Mul_479910(float v, unsigned char attr)
 {
     switch (attr) {
-    case 0: f2a = (short)(f2a * v + g_61c588); break;
-    case 1: f2c *= v; break;
-    case 2: f30 = (unsigned char)((unsigned char)f30 * v + g_61c588); break;
-    case 3: f34 *= v; break;
-    case 4: f38 *= v; break;
-    case 14: f84 = (short)(f84 * v + g_61c588); break;
-    case 21: { float t = f78[0]; t *= v; f78[0] = (short)(t + g_61c588); } break;
+    case 0: hit_points_2a = (short)(hit_points_2a * v + g_61c588); break;
+    case 1: line_of_sight_2c *= v; break;
+    case 2: garrison_capacity_30 = (unsigned char)((unsigned char)garrison_capacity_30 * v + g_61c588); break;
+    case 3: radius_x_34 *= v; break;
+    case 4: radius_y_38 *= v; break;
+    case 14: resource_capacity_84 = (short)(resource_capacity_84 * v + g_61c588); break;
+    case 21: { float t = resource_amount_78[0]; t *= v; resource_amount_78[0] = (short)(t + g_61c588); } break;
     }
 }
 
@@ -2597,21 +2597,21 @@ MATCH_FUNC(0x479A30)
 void S4781E0::Save_479A30(int fd)
 {
     sub_4BEBD0(fd, &type, 1);
-    sub_4BEBD0(fd, (char*)&f10, 2);
-    sub_4BEBD0(fd, (char*)&f12, 2);
-    sub_4BEBD0(fd, (char*)&f14, 2);
-    sub_4BEBD0(fd, (char*)&f16, 2);
-    sub_4BEBD0(fd, (char*)&fac, 4);
-    sub_4BEBD0(fd, &f5a, 1);
-    sub_4BEBD0(fd, (char*)&f56, 1);
-    sub_4BEBD0(fd, (char*)&f2a, 2);
-    sub_4BEBD0(fd, (char*)&f2c, 4);
-    sub_4BEBD0(fd, &f30, 1);
-    sub_4BEBD0(fd, (char*)&f34, 4);
-    sub_4BEBD0(fd, (char*)&f38, 4);
-    sub_4BEBD0(fd, (char*)&f84, 2);
-    sub_4BEBD0(fd, (char*)&f78[0], 4);
-    sub_4BEBD0(fd, &f5b, 1);
+    sub_4BEBD0(fd, (char*)&id_10, 2);
+    sub_4BEBD0(fd, (char*)&copy_id_12, 2);
+    sub_4BEBD0(fd, (char*)&base_id_14, 2);
+    sub_4BEBD0(fd, (char*)&cls_16, 2);
+    sub_4BEBD0(fd, (char*)&hotkey_ac, 4);
+    sub_4BEBD0(fd, &enabled_5a, 1);
+    sub_4BEBD0(fd, (char*)&hide_in_editor_56, 1);
+    sub_4BEBD0(fd, (char*)&hit_points_2a, 2);
+    sub_4BEBD0(fd, (char*)&line_of_sight_2c, 4);
+    sub_4BEBD0(fd, &garrison_capacity_30, 1);
+    sub_4BEBD0(fd, (char*)&radius_x_34, 4);
+    sub_4BEBD0(fd, (char*)&radius_y_38, 4);
+    sub_4BEBD0(fd, (char*)&resource_capacity_84, 2);
+    sub_4BEBD0(fd, (char*)&resource_amount_78[0], 4);
+    sub_4BEBD0(fd, &disabled_5b, 1);
 }
 
 // 0x479B10 — save the full base (type-10) record: the field order of the
@@ -2628,103 +2628,103 @@ void S4781E0::SaveAll_479B10(int fd)
     short s2_0 = -1, s2_1 = -1, s2_2 = -1, s2_3 = -1;
     short s3_2 = -1, s3_1 = -1, s3_0 = -1, s3_3 = -1;
     short i;
-    if (f44) s3_2 = ((S479B10Snd*)(void*)f44)->id;
-    if (f40) s3_0 = ((S479B10Snd*)(void*)f40)->id;
-    if (f48) s3_1 = ((S479B10Snd*)(void*)f48)->id;
-    if (f4c) s3_3 = ((S479B10Snd*)(void*)f4c)->id;
-    if (f18) s2_0 = ((S479B10Gfx*)(void*)f18)->id;
-    if (f1c) s2_1 = ((S479B10Gfx*)(void*)f1c)->id;
-    if (f20) s2_2 = ((S479B10Gfx*)(void*)f20)->id;
-    if (f24) s2_3 = ((S479B10Gfx*)(void*)f24)->id;
-    len8 = (short)strlen((char*)(void*)buf8);
+    if (train_sound_44) s3_2 = ((S479B10Snd*)(void*)train_sound_44)->id;
+    if (selection_sound_40) s3_0 = ((S479B10Snd*)(void*)selection_sound_40)->id;
+    if (dying_sound_48) s3_1 = ((S479B10Snd*)(void*)dying_sound_48)->id;
+    if (damage_sound_4c) s3_3 = ((S479B10Snd*)(void*)damage_sound_4c)->id;
+    if (standing_graphic_18) s2_0 = ((S479B10Gfx*)(void*)standing_graphic_18)->id;
+    if (standing_graphic2_1c) s2_1 = ((S479B10Gfx*)(void*)standing_graphic2_1c)->id;
+    if (dying_graphic_20) s2_2 = ((S479B10Gfx*)(void*)dying_graphic_20)->id;
+    if (undead_graphic_24) s2_3 = ((S479B10Gfx*)(void*)undead_graphic_24)->id;
+    len8 = (short)strlen((char*)(void*)name_08);
     if (len8 > 0)
         len8++;
     sub_4BEBD0(fd, &type, 1);
     sub_4BEBD0(fd, (char*)&len8, 2);
-    sub_4BEBD0(fd, (char*)&f10, 2);
-    sub_4BEBD0(fd, (char*)&fc, 2);
-    sub_4BEBD0(fd, (char*)&fe, 2);
-    sub_4BEBD0(fd, (char*)&f16, 2);
+    sub_4BEBD0(fd, (char*)&id_10, 2);
+    sub_4BEBD0(fd, (char*)&lang_name_0c, 2);
+    sub_4BEBD0(fd, (char*)&lang_creation_0e, 2);
+    sub_4BEBD0(fd, (char*)&cls_16, 2);
     sub_4BEBD0(fd, (char*)&s2_0, 2);
     sub_4BEBD0(fd, (char*)&s2_1, 2);
     sub_4BEBD0(fd, (char*)&s2_2, 2);
     sub_4BEBD0(fd, (char*)&s2_3, 2);
-    sub_4BEBD0(fd, &f28, 1);
-    sub_4BEBD0(fd, (char*)&f2a, 2);
-    sub_4BEBD0(fd, (char*)&f2c, 4);
-    sub_4BEBD0(fd, &f30, 1);
-    sub_4BEBD0(fd, (char*)&f34, 4);
-    sub_4BEBD0(fd, (char*)&f38, 4);
-    sub_4BEBD0(fd, (char*)&f3c, 4);
+    sub_4BEBD0(fd, &death_mode_28, 1);
+    sub_4BEBD0(fd, (char*)&hit_points_2a, 2);
+    sub_4BEBD0(fd, (char*)&line_of_sight_2c, 4);
+    sub_4BEBD0(fd, &garrison_capacity_30, 1);
+    sub_4BEBD0(fd, (char*)&radius_x_34, 4);
+    sub_4BEBD0(fd, (char*)&radius_y_38, 4);
+    sub_4BEBD0(fd, (char*)&height_3c, 4);
     sub_4BEBD0(fd, (char*)&s3_2, 2);
     sub_4BEBD0(fd, (char*)&s3_3, 2);
-    sub_4BEBD0(fd, (char*)&f50, 2);
-    sub_4BEBD0(fd, &f52, 1);
-    sub_4BEBD0(fd, &f53, 1);
-    sub_4BEBD0(fd, (char*)&f54, 2);
-    sub_4BEBD0(fd, &f56, 1);
-    sub_4BEBD0(fd, (char*)&f58, 2);
-    sub_4BEBD0(fd, &f5a, 1);
-    sub_4BEBD0(fd, &f5b, 1);
-    sub_4BEBD0(fd, (char*)&f5c, 2);
-    sub_4BEBD0(fd, (char*)&f5e, 2);
-    sub_4BEBD0(fd, (char*)&f60, 2);
-    sub_4BEBD0(fd, (char*)&f62, 2);
-    sub_4BEBD0(fd, (char*)&f64, 4);
-    sub_4BEBD0(fd, (char*)&f68, 4);
-    sub_4BEBD0(fd, &f6c, 1);
-    sub_4BEBD0(fd, &f6d, 1);
-    sub_4BEBD0(fd, (char*)&f6e, 2);
-    sub_4BEBD0(fd, &f70, 1);
-    sub_4BEBD0(fd, (char*)&f84, 2);
-    sub_4BEBD0(fd, (char*)&f88, 4);
-    sub_4BEBD0(fd, &f93, 1);
-    sub_4BEBD0(fd, &f94, 1);
-    sub_4BEBD0(fd, &f95, 1);
-    sub_4BEBD0(fd, &f96, 1);
-    sub_4BEBD0(fd, &f97, 1);
-    sub_4BEBD0(fd, (char*)&f8c, 4);
-    sub_4BEBD0(fd, &f98, 1);
-    sub_4BEBD0(fd, (char*)&fa4, 4);
-    sub_4BEBD0(fd, (char*)&fa8, 4);
-    sub_4BEBD0(fd, (char*)&fac, 4);
-    sub_4BEBD0(fd, &fb0, 1);
-    sub_4BEBD0(fd, &fb1, 1);
-    sub_4BEBD0(fd, &fb2, 1);
-    sub_4BEBD0(fd, &fb3, 1);
-    sub_4BEBD0(fd, &fa0, 1);
-    sub_4BEBD0(fd, &fa1, 1);
-    sub_4BEBD0(fd, &fa2, 1);
-    sub_4BEBD0(fd, &fb4, 1);
-    sub_4BEBD0(fd, &fb5, 1);
-    sub_4BEBD0(fd, (char*)&fb8, 4);
-    sub_4BEBD0(fd, (char*)&fbc, 4);
-    sub_4BEBD0(fd, (char*)&fc0, 4);
+    sub_4BEBD0(fd, (char*)&dead_unit_id_50, 2);
+    sub_4BEBD0(fd, &sort_number_52, 1);
+    sub_4BEBD0(fd, (char*)&can_be_built_on_53, 1);
+    sub_4BEBD0(fd, (char*)&icon_id_54, 2);
+    sub_4BEBD0(fd, &hide_in_editor_56, 1);
+    sub_4BEBD0(fd, (char*)&portrait_58, 2);
+    sub_4BEBD0(fd, &enabled_5a, 1);
+    sub_4BEBD0(fd, &disabled_5b, 1);
+    sub_4BEBD0(fd, (char*)&border_terrain_a_5C, 2);
+    sub_4BEBD0(fd, (char*)&border_terrain_b_5E, 2);
+    sub_4BEBD0(fd, (char*)&foundation_a_60, 2);
+    sub_4BEBD0(fd, (char*)&foundation_b_62, 2);
+    sub_4BEBD0(fd, (char*)&alt_radius_x_64, 4);
+    sub_4BEBD0(fd, (char*)&alt_radius_y_68, 4);
+    sub_4BEBD0(fd, (char*)&terrain_mode_6C, 1);
+    sub_4BEBD0(fd, &fog_visibility_6d, 1);
+    sub_4BEBD0(fd, (char*)&terrain_table_6E, 2);
+    sub_4BEBD0(fd, &fly_mode_70, 1);
+    sub_4BEBD0(fd, (char*)&resource_capacity_84, 2);
+    sub_4BEBD0(fd, (char*)&resource_decay_88, 4);
+    sub_4BEBD0(fd, &blast_level_93, 1);
+    sub_4BEBD0(fd, &combat_level_94, 1);
+    sub_4BEBD0(fd, &interaction_mode_95, 1);
+    sub_4BEBD0(fd, &minimap_mode_96, 1);
+    sub_4BEBD0(fd, &interface_kind_97, 1);
+    sub_4BEBD0(fd, (char*)&multiple_attribute_mode_8c, 4);
+    sub_4BEBD0(fd, &minimap_color_98, 1);
+    sub_4BEBD0(fd, (char*)&lang_help_a4, 4);
+    sub_4BEBD0(fd, (char*)&lang_hotkey_text_a8, 4);
+    sub_4BEBD0(fd, (char*)&hotkey_ac, 4);
+    sub_4BEBD0(fd, &recyclable_b0, 1);
+    sub_4BEBD0(fd, &auto_gather_b1, 1);
+    sub_4BEBD0(fd, &doppelganger_b2, 1);
+    sub_4BEBD0(fd, &gather_group_b3, 1);
+    sub_4BEBD0(fd, &occlusion_mode_a0, 1);
+    sub_4BEBD0(fd, &obstruction_type_a1, 1);
+    sub_4BEBD0(fd, &obstruction_class_a2, 1);
+    sub_4BEBD0(fd, (char*)&selection_effect_b4, 1);
+    sub_4BEBD0(fd, &editor_color_b5, 1);
+    sub_4BEBD0(fd, (char*)&outline_x_b8, 4);
+    sub_4BEBD0(fd, (char*)&outline_y_bc, 4);
+    sub_4BEBD0(fd, (char*)&outline_z_c0, 4);
     for (i = 0; i < 3; i++) {
-        sub_4BEBD0(fd, (char*)&f72[i], 2);
-        sub_4BEBD0(fd, (char*)&f78[i], 4);
-        sub_4BEBD0(fd, &f90[i], 1);
+        sub_4BEBD0(fd, (char*)&resource_type_72[i], 2);
+        sub_4BEBD0(fd, (char*)&resource_amount_78[i], 4);
+        sub_4BEBD0(fd, &resource_mode_90[i], 1);
     }
-    sub_4BEBD0(fd, (char*)&f9b, 1);
-    if (f9b > 0) {
-        for (i = 0; i < f9b; i++) {
-            if (f9c[i].ptr)
-                sub_4BEBD0(fd, (char*)&((S479B10Gfx*)(void*)f9c[i].ptr)->id, 2);
+    sub_4BEBD0(fd, (char*)&damage_graphic_count_9b, 1);
+    if (damage_graphic_count_9b > 0) {
+        for (i = 0; i < damage_graphic_count_9b; i++) {
+            if (damage_graphics_9c[i].graphic_00)
+                sub_4BEBD0(fd, (char*)&((S479B10Gfx*)(void*)damage_graphics_9c[i].graphic_00)->id, 2);
             else {
                 short e = -1;
                 sub_4BEBD0(fd, (char*)&e, 2);
             }
-            sub_4BEBD0(fd, &f9c[i].b4, 2);
-            sub_4BEBD0(fd, &f9c[i].b5, 1);
+            sub_4BEBD0(fd, &damage_graphics_9c[i].damage_percent_04, 2);
+            sub_4BEBD0(fd, &damage_graphics_9c[i].apply_mode_05, 1);
         }
     }
     sub_4BEBD0(fd, (char*)&s3_0, 2);
     sub_4BEBD0(fd, (char*)&s3_1, 2);
-    sub_4BEBD0(fd, &f99, 1);
-    sub_4BEBD0(fd, &f9a, 1);
+    sub_4BEBD0(fd, &attack_reaction_99, 1);
+    sub_4BEBD0(fd, &convert_terrain_9a, 1);
     if (len8)
-        sub_4BEBD0(fd, (char*)(void*)buf8, len8);
-    sub_4BEBD0(fd, (char*)&f12, 2);
-    sub_4BEBD0(fd, (char*)&f14, 2);
+        sub_4BEBD0(fd, (char*)(void*)name_08, len8);
+    sub_4BEBD0(fd, (char*)&copy_id_12, 2);
+    sub_4BEBD0(fd, (char*)&base_id_14, 2);
 }
 #pragma function(strlen)

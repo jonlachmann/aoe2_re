@@ -20,14 +20,15 @@ public:
     int field_1064;               // +0x1064 (0x5B4240)
     int field_1068;               // +0x1068 (0x5B4290)
 
-    void M_4DF8F0(char* a, char* b);
+    void SetChatText_4DF8F0(char* a, char* b);
     void M_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change
 };
 
+// engine: TRIBE_Game (game/application object g_6645C4)
 class C_vt62C1E0 : public C_vt61DF78 {
 public:
     // +0x000..+0x10A4: C_vt61DF78 (basegame) subobject.
-    void* field_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
+    void* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
     char pad_10A8[0x11C0 - 0x10A8];  // +0x10A8..+0x11C0
     int field_11C0;               // +0x11C0
     int field_11C4;               // +0x11C4
@@ -43,21 +44,21 @@ public:
     unsigned char array_11EC[0xC]; // +0x11EC
     int array_11F8[0xB];          // +0x11F8
     char pad_1224[0x1460 - 0x1224]; // +0x1224..+0x1460
-    void* field_1460;             // +0x1460 MCI video window
+    void* videoWnd_1460;             // +0x1460 MCI video window
     char pad_1464[4];             // +0x1464
-    void* field_1468;             // +0x1468 video window's previous WndProc (0x5BC480)
+    void* videoProc_1468;             // +0x1468 video window's previous WndProc (0x5BC480)
     int field_146c;               // +0x146C
-    int field_1470;               // +0x1470 SendMessage poll stamp
-    int field_1474;               // +0x1474 video playing (0x5BC7C0)
-    int field_1478;               // +0x1478 video double-size flag (0x5BC550)
-    int field_147c;               // +0x147C display mode switched for the video
+    int pollStamp_1470;               // +0x1470 SendMessage poll stamp
+    int videoPlaying_1474;               // +0x1474 video playing (0x5BC7C0)
+    int videoDouble_1478;               // +0x1478 video double-size flag (0x5BC550)
+    int modeSwitched_147c;               // +0x147C display mode switched for the video
     int field_1480;               // +0x1480 (0x5BB840)
-    int field_1484;               // +0x1484 saved display width
-    int field_1488;               // +0x1488 saved display height
-    void* field_148c;             // +0x148C saved palette
+    int savedWidth_1484;               // +0x1484 saved display width
+    int savedHeight_1488;               // +0x1488 saved display height
+    void* savedPalette_148c;             // +0x148C saved palette
     char pad_1490[4];             // +0x1490
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
-    int field_1498;               // +0x1498 debug info display (0x5A7950)
+    int debugInfo_1498;               // +0x1498 debug info display (0x5A7950)
     void* field_149c;             // +0x149C
     char pad_14a0[0x17B0 - 0x14a0]; // +0x14A0..+0x17B0
     char name_17B0[0x104];        // +0x17B0 (0x5B2EA0)
@@ -69,13 +70,13 @@ public:
     char pad_1AE4[0x1C54 - 0x1AE4]; // +0x1AE4..+0x1C54
     int field_1C54;               // +0x1C54
     int field_1C58;               // +0x1C58
-    int field_1C5C;               // +0x1C5C lobby tick stamp
+    int lobbyTick_1C5C;               // +0x1C5C lobby tick stamp
     char pad_1C60[0x1C8C - 0x1C60]; // +0x1C60..+0x1C8C
     int field_1C8C;               // +0x1C8C
     int field_1C90;               // +0x1C90
 
     void M_5BAD80(int a1);
-    void M_5BA5C0();              // 0x5BA5C0 apply the host's packed options (0x5BA220 format)
+    void ApplyOptions_5BA5C0();              // 0x5BA5C0 apply the host's packed options (0x5BA220 format)
     void Hook_5B4B10(int a1);
     int M_5BB8A0(int a1, int a2, int a3, int a4);
     void M_5BCA10(int a1, int a2);
@@ -84,14 +85,14 @@ public:
     // WinMain's thiscall-member call site (free_boot.cpp) and constructs in place.
     C_vt62C1E0* NewApp(void* parent, int flag);
     C_vt62C1E0* M_5B0EC0(void* parent, int flag) { return NewApp(parent, flag); }
-    int M_5B17D0();              // game-session bring-up 0x5B17D0
-    int M_5B1D40();              // 0x5B1D40 slot30 override (command-line extras)
-    void M_5B5AB0();             // 0x5B5AB0 timing-stats strings into +0x19B8/+0x430
-    int M_5BB2D0();              // 0x5BB2D0 idle tick (vtable slot +0xD0)
+    int SetupGame_5B17D0();              // game-session bring-up 0x5B17D0
+    int CmdLine_5B1D40();              // 0x5B1D40 slot30 override (command-line extras)
+    void TimingStats_5B5AB0();             // 0x5B5AB0 timing-stats strings into +0x19B8/+0x430
+    int Idle_5BB2D0();              // 0x5BB2D0 idle tick (vtable slot +0xD0)
     void M_5BAEE0(char* src);     // inline strcpy into +0x1240
     void SetName_5B2EA0(char* s); // +0x17B0 (empty on null)
     void SetName_5B2EE0(char* s); // +0x18B4 (empty on null)
-    int M_5B57F0();               // create + load the game world (+0x41C)
+    int CreateWorld_5B57F0();               // create + load the game world (+0x41C)
     int Save_5B5860(char* name, int a2); // 0x5B5860 save the game as <name>
     int Save_5B59C0(char* name);  // 0x5B59C0 save the game (world slot +0xFC)
     void Wrap_5B5C50();
@@ -123,54 +124,54 @@ public:
     void SetInt_5BB220(int v);
     unsigned char* Clear_5BB230();
     void Set_5BC4D0(int a, int b, int c, int d);
-    void M_5BB080(int a1, char* a2);
+    void SetRecord_5BB080(int a1, char* a2);
     void M_5BC500();
     int LoadSounds_5B1EB0();     // 0x5B1EB0 vtable slot +0xA8 (overrides 0x41E5D0)
-    void M_5B1560(int a1);       // 0x5B1560 unregister the dialog/screen panels
-    int M_5B4590(int id, char* name); // 0x5B4590 start a multimedia screen / AVI
-    int M_5B50D0(int a1);        // 0x5B50D0 open the scenario-editor screen
-    int M_5B88C0(int a1);        // 0x5B88C0 game start (launch record)
-    int M_5B7D90(char* name);    // 0x5B7D90 load the saved game <name> (0x4F4420)
+    void UnregisterPanels_5B1560(int a1);       // 0x5B1560 unregister the dialog/screen panels
+    int StartMovie_5B4590(int id, char* name); // 0x5B4590 start a multimedia screen / AVI
+    int OpenEditor_5B50D0(int a1);        // 0x5B50D0 open the scenario-editor screen
+    int LaunchGame_5B88C0(int a1);        // 0x5B88C0 game start (launch record)
+    int LoadGame_5B7D90(char* name);    // 0x5B7D90 load the saved game <name> (0x4F4420)
     // 0x62C1E0 methods the matched bodies call that are still lifted only.
-    int M_5B81B0(char* name);     // 0x5B81B0 start scenario <name> (fallbacks)
+    int StartScenario_5B81B0(char* name);     // 0x5B81B0 start scenario <name> (fallbacks)
     int M_5B8260(char* name, int a2);
     int M_5BA080(char* name, int a2);
     int M_5B84F0(char* name, int a2);
-    int M_5B5740();              // 0x5B5740 test-load the game world (1 = ok)
+    int TestLoadWorld_5B5740();              // 0x5B5740 test-load the game world (1 = ok)
     void M_5B9DF0();
-    void M_5B8800();
+    void QuitGame_5B8800();
     int M_5B5860(char* name, int a2);   // save the game to name (0x58BA90 sync-error dump)
     int Get_5B4540();
     unsigned char Get_5B4560();
     unsigned char Get_5B4580();
     unsigned char Get_5BCA00();
-    int M_5BC550();
+    int StartVideo_5BC550();
     int M_5B9430();              // returns 1 on success (0x5B7BC0 returns it)
     void M_5B4520();             // 0x5B4520 g_66EA48.M_49F7C0(1)
     char* Name_5BCAD0(int id, int a, int b, int c); // hotkey name text
     void M_5BC9F0(int v);        // 0x5BC9F0
-    void M_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
-    void M_5BB930(char restore);   // 0x5BB930 lobby launch (COMM_LOBBY_GAME / _RESTORE_GAME)
-    int M_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
+    void PackOptions_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
+    void LobbyLaunch_5BB930(char restore);   // 0x5BB930 lobby launch (COMM_LOBBY_GAME / _RESTORE_GAME)
+    int CommNotify_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
     int M_5BC350(int a1);
     char* Title_5BC350();         // 0x5BC350 (takes no argument)
     char* Title_5B5C70(int i);    // 0x5B5C70
     char* Name_5B5CB0(int i);     // 0x5B5CB0
     void Notify_5B5D00(int msg, int player, int a3, int a4, int a5); // 0x5B5D00 slot +0x40
-    void M_5B5360();
-    void M_5B55A0();              // 0x5B55A0
-    void M_5BC7C0();
+    void GameOver_5B5360();
+    void Restart_5B55A0();              // 0x5B55A0
+    void EndVideo_5BC7C0();
     int GetId_5BAF90(int index);
     int Get_5BAFF0(int index);
     int Get_5BAFC0(int index);    // array_11F8[index]
-    int M_5B7BC0(int a1);        // 0x5B7BC0 start a game (0 on failure)
+    int StartGame_5B7BC0(int a1);        // 0x5B7BC0 start a game (0 on failure)
     int Get_5BB030(int index);
     char* M_5BB060(int index);
     int M_5BC3A0(int civ);
     int M_5B9240();
     int Cheat_5B9740(int player, char* text); // 0x5B9740 chat cheat codes
     void M_5BAB10(int a1);
-    void M_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
+    void ReadSettings_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
     C_vt62D238* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
     void Set_5B2CC0(int a, int b); // 0x5B2CC0 slot +0x10 override
     char* Text_5B2F20(int kind, int id, int a3, char* buf, int len); // slot +0x28 override
@@ -203,20 +204,20 @@ public:
     void* New_5B4350(int a1);     // slot +0x34: new 0x1C object (0x5C0950)
     void* New_5B43B0(int a1);     // slot +0x3C: new 0x61F8 object (0x5C0BB0)
     void M_5B7B60(int a1, int player); // slot +0x44
-    int M_420E40(int a1, int a2, int a3, int a4); // base slot +0x104 body
-    int M_5BB840(int a1, int a2, int a3, int a4); // slot +0x104
-    int M_5BC2E0(int key, int a2, int a3, int a4, int a5); // slot +0x118
+    int OnQueryNewPalette_420E40(int a1, int a2, int a3, int a4); // base slot +0x104 body
+    int Repaint_5BB840(int a1, int a2, int a3, int a4); // slot +0x104
+    int HandleKey_5BC2E0(int key, int a2, int a3, int a4, int a5); // slot +0x118
     int M_5BC320();               // slot +0x13C
-    long M_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp); // video WndProc
-    void M_5BC8A0();
+    long VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp); // video WndProc
+    void LeaveSession_5BC8A0();
     int M_5BC9C0(int a1);         // slot +0x68
     void SetInt_5B4530(int v);    // +0x1458 (sim/C_cluster_5B4530.cpp)
     void SetByte_5B4550(unsigned char v); // +0x145C
     void SetByte_5B4570(unsigned char v); // +0x145D
     char Set_5BCA60(int a1, unsigned char a2, unsigned char a3);
     void Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3);
-    void M_41F630(short player);  // base: set the current player
-    void M_5B2D00(short player);  // slot +0x14: switch the viewed player
+    void SelectPlayer_41F630(short player);  // base: set the current player
+    void SetViewPlayer_5B2D00(short player);  // slot +0x14: switch the viewed player
     C_vt62C1E0* D_5B1170(int flags);   // 0x5B1170 scalar deleting dtor
     C_vt62C1E0* Other_5BD400();
 };

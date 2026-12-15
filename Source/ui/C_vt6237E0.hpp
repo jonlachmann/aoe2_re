@@ -16,10 +16,10 @@ struct S6237E0Land {
     unsigned char team_18;
     char pad_19[0x1c - 0x19];
     int f_1c;                     // +0x1C (map land record +0x28)
-    int f_20;
-    int f_24;
-    int f_28;
-    int f_2c;
+    int left_20;
+    int top_24;
+    int right_28;
+    int bottom_2c;
     unsigned char b_30;           // +0x30
     char pad_31[0x34 - 0x31];
 };
@@ -149,25 +149,25 @@ public:
     int w_14;
     int h_18;
     char pad_1c[0x38 - 0x1c];
-    int f_38;
-    int type_3c;
-    int f_40;
+    int world_38;
+    int map_type_3c;
+    int player_count_40;
     S6237E0Land land_44[99];
     int land_count_1460;
     unsigned char b_1464;
     char pad_1465[3];
-    int f_1468;
-    int f_146c;
-    int f_1470;
-    int f_1474;
+    int left_1468;
+    int top_146c;
+    int right_1470;
+    int bottom_1474;
     unsigned char b_1478;
     char pad_1479[0x147c - 0x1479];
     S6237E0Terrain terr_147c[99];
     int terr_count_2580;
     S6237E0Pt pts_2584[99];       // +0x2584 land placement points (0x4C2050)
     int pts_count_2bb4;           // +0x2BB4
-    S6237E0Spot spots_2bb8[99];   // +0x2BB8 (0x4C2210)
-    int spot_count_4160;          // +0x4160
+    S6237E0Spot objects_2bb8[99];   // +0x2BB8 (0x4C2210)
+    int object_count_4160;          // +0x4160
     S6237E0Pt pts_4164[99];       // +0x4164 (0x4C2210)
     int pts_count_4794;           // +0x4794
     S6237E0Elev elev_4798[99];
@@ -178,15 +178,15 @@ public:
     S6237E0Map* maps_571c;
 
     C_vt6237E0* D_4C0F70(int flags);   // 0x4C0F70 scalar deleting dtor (slot 0)
-    void M_4C1910(int a1);             // slot 8
-    void M_4C1560(int n, int a2, int count, S6237E0MapLand* rec);
-    void M_4C2050();                   // slot 0xC
-    void M_4C2210();
-    void M_4C2360();                   // slot 0x14
+    void InitLands_4C1910(int a1);             // slot 8
+    void CalcLands_4C1560(int n, int a2, int count, S6237E0MapLand* rec);
+    void InitTerrain_4C2050();                   // slot 0xC
+    void InitObjects_4C2210();
+    void InitElevation_4C2360();                   // slot 0x14
     C_vt6237E0* Ctor_4C0AE0(int a1, int a2, int a3, int a4);   // 0x4C0AE0 ctor
-    void M_4C1160();                   // 0x4C1160 dtor body
+    void Destroy_4C1160();                   // 0x4C1160 dtor body
     char Save_4C1240(int fd);          // save counterpart of the 0x4C0F90 load ctor
     void Build_4C13A0();               // slot +0x04: create the four sub-generators, run
-    char M_4C14B0(int a1, int a2, char a3, int a4, char a5);
-    char M_4C1510();                   // reset (slot)
+    char Generate_4C14B0(int a1, int a2, char a3, int a4, char a5);
+    char Reset_4C1510();                   // reset (slot)
 };

@@ -19,14 +19,15 @@ class TPtList_4A6E60;         // ui/C_cluster_494560.hpp
 void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
 
+// engine: unit AI module (object at unit +0x6C)
 class C_vt61D890 {
 public:
 
     virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C();
     virtual int V_10(int id, int order, int target, int a4, float x, float y, float z, float r, int a9, int a10, int a11);   // +0x10 (0x413350)
     virtual void m_14();
-    virtual int V_18(int caller, int recip, int type, int p1, int p2, int p3);   // +0x18
-    virtual void V_1C(S413Note* n);   // +0x1C
+    virtual int Notify_18(int caller, int recip, int type, int p1, int p2, int p3);   // +0x18
+    virtual void ForwardNotify_1C(S413Note* n);   // +0x1C
     virtual void V_20(float x, float y, int f);   // +0x20
     virtual void m_24();
     virtual int V_28(int a);   // +0x28
@@ -34,11 +35,11 @@ public:
     virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
     virtual void m_40();
     virtual int V_44(int* x, int* y, int f);   // +0x44
-    virtual void __cdecl F_4197C0_4197C0(char* fmt, int val);   // +0x48
-    virtual int V_4C(S413Obj* o);   // +0x4C
+    virtual void __cdecl Log_4197C0(char* fmt, int val);   // +0x48
+    virtual int AcceptsTarget_4C(S413Obj* o);   // +0x4C
     virtual int V_50(int type);   // +0x50
     virtual void V_54(int f);   // +0x54
-    virtual int V_58(int id, int f);   // +0x58
+    virtual int Attack_58(int id, int f);   // +0x58
     virtual int V_5C(int id);   // +0x5C
     virtual int V_60(int id, int f);   // +0x60
     virtual int V_64(int id, int f);   // +0x64
@@ -55,8 +56,8 @@ public:
     virtual int V_90(int id, float range, int a);   // +0x90
     virtual void m_94();
     virtual int V_98(float x, float y, float z, int a);   // +0x98
-    virtual int V_9C(float x, float y, float z, int a4, int a5);   // +0x9C (0x416360)
-    virtual int V_A0(int a, int b);   // +0xA0
+    virtual int MoveNear_9C(float x, float y, float z, int a4, int a5);   // +0x9C (0x416360)
+    virtual int Flee_A0(int a, int b);   // +0xA0
     virtual int V_A4(int id, float r, int f);   // +0xA4
     virtual int V_A8(int id, float r, int f);   // +0xA8
     virtual int V_AC(float x, float y, float r, int f);   // +0xAC
@@ -70,27 +71,27 @@ public:
     virtual int V_E0();   // +0xE0
     virtual int V_E4(int a);   // +0xE4
 
-    C_vt61D890* F_411F60_411F60(int flags);
+    C_vt61D890* DeletingDtor_411F60(int flags);
     int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
     int F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6);
-    void F_413510_413510(S413Note* n);
-    int F_413540_413540(int caller, int recip, int type, int p1, int p2, int p3);
+    void ForwardNotify_413510(S413Note* n);
+    int Notify_413540(int caller, int recip, int type, int p1, int p2, int p3);
     void F_4135D0_4135D0(float x, float y, char f);
     int F_4137C0_4137C0(int a);
-    int F_413810(S413Pt pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
+    int PickTarget_413810(S413Pt pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
                  char keep);   // 0x413810 pick a target
 
     int F_413790_413790(int a);
     float F_414AD0_414AD0();
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
-    int F_415160(int kind, int id, int maxv, int* out);
-    int F_4153F0(int* outx, int* outy, int checkVisited);
+    int FindNearbyOfClass_415160(int kind, int id, int maxv, int* out);
+    int PickExploreTile_4153F0(int* outx, int* outy, int checkVisited);
     unsigned char F_416E20(int a, int x, int y);
     int F_418880_418880(int a);   // 0x418880
-    int F_4156B0_4156B0(int a1, int a2);
-    int F_415700_415700(int a1, int a2);
+    int AddVisited_4156B0(int a1, int a2);
+    int WasVisited_415700(int a1, int a2);
     int F_415760_415760(int a);
-    char* F_417560_417560(int a1);
+    char* Name_417560(int a1);
     int F_415D90_415D90(int a1, int a2, int a3);
     int F_415E00(int a1, int a2);
     int F_415E60(float a1, float a2, float a3, int a4);
@@ -112,8 +113,8 @@ public:
     int F_416BE0(float a1, float a2, float a3, int a4);
     int F_416C40(int a1, int a2, int a3, int a4);
     int F_416CB0(int a1, int a2, int a3);
-    void F_416DA0(int a1, int a2, float a3, float a4, float a5);
-    void M_4174A0(char a1);       // 0x4174A0 stance (body in app/C_vt62A628.cpp)
+    void SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5);
+    void SetStance_4174A0(char a1);       // 0x4174A0 stance (body in app/C_vt62A628.cpp)
     int F_416DE0(int v);
     int F_4175B0();
     void ResetTimer_416E60();
@@ -122,78 +123,78 @@ public:
     int F_4174F0_4174F0();
     int F_4175E0_4175E0(int id);
     int F_417690_417690(S413Ord* o, int idx);
-    int F_417220(int a1);
-    void F_413580(S413Note* n);
-    void F_417040(int player, int* ids, int* count, int max);
-    int F_419200(int a, int t);
-    int F_419820();
-    int F_419850();
-    int F_419960();
-    void F_419980();
+    int HasOrderType_417220(int a1);
+    void NotifyGroup_413580(S413Note* n);
+    void CollectTargets_417040(int player, int* ids, int* count, int max);
+    int AddEvent_419200(int a, int t);
+    int CurrentPath_419820();
+    int ReplayPath_419850();
+    int PathHasFlags_419960();
+    void FreePath_419980();
     int F_419120_419120();
     void F_419190_419190();
     void F_419700_419700(unsigned long t);
-    void M_412BF0(int v);   // 0x412BF0 save +0x30 into +0x54, set +0x30
+    void SetAction_412BF0(int v);   // 0x412BF0 save +0x30 into +0x54, set +0x30
     void F_416D20();
-    void F_417250(int id);
+    void CallForHelp_417250(int id);
     void F_416D50(int id, float x, float y, float z);
-    int F_416100(float x, float y, float z, int a4);
-    int F_416360(float x, float y, float z, int a4, int a5);   // slot +0x9C
-    int F_416610(int a, int id);   // slot +0xA0
+    int MoveTo_416100(float x, float y, float z, int a4);
+    int MoveNear_416360(float x, float y, float z, int a4, int a5);   // slot +0x9C
+    int Flee_416610(int a, int id);   // slot +0xA0
     int Target_4159D0(int a1, int order);
-    int F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
-    int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
+    int AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
+    int AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
     S413Obj* Lookup_419790(int id);
     int F_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
     int F_414CA0(float* out);     // 0x414CA0 slot +0x34
-    int F_414D30(float* out);
+    int NearestTracked_414D30(float* out);
     bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
     bool F_419E80_419E80(S4199Rec* r);
     S4199Rec* F_419EE0();
-    void F_419F20_419F20();
-    void F_419310(S413Ord* o, int a2);
-    int F_4195B0(S413Note* n);
+    void ClearRing_419F20();
+    void AddOrderRecord_419310(S413Ord* o, int a2);
+    int AddNoteRecord_4195B0(S413Note* n);
     bool F_419EB0(S4199Rec* r);
     int F_419F60();
     void Save_412080(int fd);   // slot +0x04
-    int F_419B20(int id, float r, int f);   // 0x419B20 back away from id
+    int BackAway_419B20(int id, float r, int f);   // 0x419B20 back away from id
 
     // 0x412BC0..0x412C20 accessors (were views S412BD0/S412BE0/S412C00/S412C10/S412C20)
     int Get_412BC0();             // unit +0x0C
-    int Get_412BD0();             // +0x28
-    void M_412BE0(int v);         // save +0x28 into +0x50, set +0x28
-    int Get_412C00();             // +0x34
-    int Get_412C10();             // +0x38
-    int Get_412C20();             // +0x5C
+    int Order_412BD0();             // +0x28
+    void SetOrder_412BE0(int v);         // save +0x28 into +0x50, set +0x28
+    int Target_412C00();             // +0x34
+    int TargetType_412C10();             // +0x38
+    int PrevTargetType_412C20();             // +0x5C
     int M_415750(int unused);
     int Notify_417A40(struct S417A40Notify* n, unsigned long time);   // processNotify; body uses S417A40AI (view of this)
     int Order_418930();          // slot +0xDC; body uses S418930AI (view of this)
-    bool Check_419810();          // +0x180 path list present
+    bool HasPath_419810();          // +0x180 path list present
     int M_5A4790(int unused);
 
 
     S413Obj* unit_04;                // +0x04
     int field_08;                    // +0x08
     char pad_0c[4];
-    int num_10;                      // +0x10
-    int cap_14;                      // +0x14
-    S413Ord* list_18;                // +0x18
-    int num_1c;                      // +0x1c
-    int cap_20;                      // +0x20
-    S413Note* list_24;               // +0x24
+    int norders_10;                      // +0x10
+    int orderCap_14;                      // +0x14
+    S413Ord* orders_18;                // +0x18
+    int nnotes_1C;                      // +0x1c
+    int noteCap_20;                      // +0x20
+    S413Note* notes_24;               // +0x24
     int order_28;                    // +0x28
     int field_2c;                    // +0x2c
-    int field_30;                    // +0x30
+    int action_30;                    // +0x30
     int target_34;                   // +0x34
-    int field_38;                    // +0x38
+    int targetType_38;                    // +0x38
     float tx_3c, ty_40, tz_44;       // +0x3c
     float range_48;                  // +0x48
     int field_4c;                    // +0x4c
-    int field_50;                    // +0x50
-    int field_54;                    // +0x54
-    int field_58;                    // +0x58 saved target
-    int field_5c;                    // +0x5c saved sub-target
+    int prevOrder_50;                    // +0x50
+    int prevAction_54;                    // +0x54
+    int prevTarget_58;                    // +0x58 saved target
+    int prevTargetType_5C;                    // +0x5c saved sub-target
     S4199Rec ring_60;                // +0x60 sentinel
     int nring_94;                    // +0x94
     int field_98;                    // +0x98
@@ -201,11 +202,11 @@ public:
     int num_a0;                      // +0xa0
     char pad_a4[4];
     int max_a8;                      // +0xa8
-    S413Pos pos_ac[8];               // +0xac 8-entry position ring
-    int ndist_12c;                   // +0x12c ring count
+    S413Pos visited_AC[8];               // +0xac 8-entry position ring
+    int nvisited_12C;                   // +0x12c ring count
     unsigned long t_130;             // +0x130
     int field_134;                   // +0x134
-    unsigned int field_138;          // +0x138 timer (0x416E60)
+    unsigned int timer_138;          // +0x138 timer (0x416E60)
     unsigned int period_13c;         // +0x13c
     int field_140;                   // +0x140
     int field_144;                   // +0x144
@@ -215,7 +216,7 @@ public:
     int* cols_160;                   // +0x160
     int ncols_164;                   // +0x164
     char mode_168;                   // +0x168
-    char mode_169;                   // +0x169
+    char stance_169;                   // +0x169
     char pad_16a[2];
     float hx_16c, hy_170;            // +0x16c
     float timer_174;                 // +0x174
@@ -228,9 +229,9 @@ public:
     int field_18c;                   // +0x18c
     char flag_190;                   // +0x190
     char pad_191[3];
-    int nent_194;                    // +0x194
-    int cap_198;                     // +0x198
-    S413Ent* ent_19c;                // +0x19c
+    int nevents_194;                    // +0x194
+    int eventCap_198;                     // +0x198
+    S413Ent* events_19C;                // +0x19c
 
     int Contains(int v) {
         for (int i = 0; i < num_a0; i++) {

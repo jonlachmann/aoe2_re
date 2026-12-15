@@ -34,7 +34,7 @@ public:
     S5D40F0View* view_fc;         // +0xFC
     C_vt621F6C* panel_100;        // +0x100
     C4AF870View* obj_104;         // +0x104
-    C4AF870View* obj_108;         // +0x108
+    C4AF870View* object_list_btn_108;         // +0x108
     C4AF870View* obj_10c;         // +0x10C
     C4AF870View* obj_110;         // +0x110
     C4AF870View* obj_114;         // +0x114
@@ -44,7 +44,7 @@ public:
 
     int Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift);   // slot +0xBC
     int Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
-    void M_4CD0F0(int a1, int a2);
+    void SelectTool_4CD0F0(int a1, int a2);
     void Draw_4CD220();           // slot +0x30
     C_vt623C5C* D_4CCAD0(int flags);   // 0x4CCAD0 scalar deleting dtor
 };

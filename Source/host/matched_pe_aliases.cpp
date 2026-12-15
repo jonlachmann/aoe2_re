@@ -155,8 +155,8 @@ public:
 int T5BFBF0::Other_5BFBF0()
 { return ((S5BFBF0*)this)->Get_5BFBF0(); }
 
-void S4AF3A0::M_4AF3E0(int a1, int a2)
-{ ((S4AF3E0*)this)->M_4AF3E0(a1, a2); }
+void S4AF3A0::SetTextPos_4AF3E0(int a1, int a2)
+{ ((S4AF3E0*)this)->SetTextPos_4AF3E0(a1, a2); }
 
 void T4B88A0::Other_4B88A0()
 { ((S4B88A0*)this)->M_4B88A0(); }
@@ -168,8 +168,8 @@ void T474CB0::Other_474CB0(int a1)
 void T4A1CD0_49F770::Other_4A1CD0()
 { ((C_TRIBE_Screen_Options*)this)->Hook_4A1CD0(); }
 
-void S4AF2E0::M_4AF4B0(short a1, int a2, int a3)
-{ ((S4AF4B0*)this)->Set_4AF4B0(a1, a2, a3); }
+void S4AF2E0::SetNotifyIds_4AF4B0(short a1, int a2, int a3)
+{ ((S4AF4B0*)this)->SetNotifyIds_4AF4B0(a1, a2, a3); }
 
 void T4A1CD0::Other_4A1CD0()
 { ((C_TRIBE_Screen_Options*)this)->Hook_4A1CD0(); }
@@ -177,16 +177,16 @@ void T4A1CD0::Other_4A1CD0()
 void T48B3C0::Other_48B3C0(int a1)
 { ((S48B3C0*)this)->M_48B3C0(a1); }
 
-void* T4BD6A0Registry::M_45FE50(int a1)
+void* T4BD6A0Registry::GetDC_45FE50(int a1)
 { return (void*)(size_t)(unsigned int)((TDrawArea*)this)->GetDC_45FE50(a1); }
 
 int T464290::Other_464290()
 { return ((T463320*)this)->Get_464290(); }
 
-void T4BD6A0Registry::M_45FEA0(int a1)
+void T4BD6A0Registry::ReleaseDC_45FEA0(int a1)
 { ((TDrawArea*)this)->ReleaseDC_45FEA0(a1); }
 
-bool S4ACC84::M_5D17D0()
+bool S4ACC84::Check_5D17D0()
 { return ((C_cluster_5C30C0*)this)->Check_5D17D0(); }
 
 void Ta474CB0::Other_474CB0(int a1)
@@ -210,14 +210,14 @@ int T463260::Other_463260()
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-int C_cluster_49F630::Get_48F970()
+int C_cluster_49F630::GetCapturePanel_48F970()
 { return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
 
 int C_cluster_49F630::Get_47D9F0()
 { return ((S47D9F0*)this)->Get_47D9F0(); }
 
-int C_cluster_49F630::Get_47DA00()
-{ return ((C_cluster_47DA00*)this)->Get_47DA00(); }
+int C_cluster_49F630::GetFocusPanel_47DA00()
+{ return ((C_cluster_47DA00*)this)->GetX_47DA00(); }
 
 int T4A5C10Panels::M_49FE60()
 { ((C_cluster_49F630*)this)->M_49FE60(); return 0; }
@@ -243,8 +243,8 @@ void Ta477C60::Other_477C60(int a1)
 int T579640::Get_579640(int a1)
 { return ((S579640*)this)->Get_579640(a1); }
 
-void S4AF3A0::M_4AF7D0(int a1, int a2, int a3)
-{ ((S4AF7D0*)this)->M_4AF7D0(a1, a2, a3); }
+void S4AF3A0::SetFont_4AF7D0(int a1, int a2, int a3)
+{ ((S4AF7D0*)this)->SetFont_4AF7D0(a1, a2, a3); }
 
 char* T43FAB0::Other_43FAB0()
 { return (char*)((S43FAB0*)this)->Self_43FAB0(); }
@@ -256,13 +256,13 @@ int T48F970::Other_48F970()
 { return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
 
 int T4364F0::Other_4364F0(int a1, int a2)
-{ return ((C_TRIBE_Screen_Options*)this)->M_4364F0(a1, a2); }
+{ return ((C_TRIBE_Screen_Options*)this)->Nop_4364F0(a1, a2); }
 
 int T567BD0::Get_567BD0(int a1)
 { return ((S567BD0*)this)->Get_567BD0(a1); }
 
-void S4AF2E0::M_4AF860(int a1)
-{ ((C_pnl_btn*)this)->SetInt_4AF860(a1); }
+void S4AF2E0::SetSound_4AF860(int a1)
+{ ((C_pnl_btn*)this)->SetSound_4AF860(a1); }
 
 int T567BC0::Get_567BC0(int a1)
 { return ((S567BC0*)this)->Get_567BC0(a1); }
@@ -270,8 +270,8 @@ int T567BC0::Get_567BC0(int a1)
 int T49F650Key::Get_4A2060()
 { return ((S4A2060*)this)->Get_4A2060(); }
 
-int TPnlInpParent49F620::Get_49F620()
-{ return ((C_cluster_49F630*)this)->Get_49F620(); }
+int TPnlInpParent49F620::GetY_49F620()
+{ return ((C_cluster_49F630*)this)->GetCurrentPanel_49F620(); }
 
 void T4A08C0::Other_4A08C0(int a1)
 { ((C_vt621F6C*)this)->Hook_4A08C0(a1); }
@@ -286,7 +286,7 @@ float C_vt627428::Sub_48E2D0()
 { return ((C_vt61CE24*)this)->C_vt61CE24::Get_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)
-{ return ((S4BD400*)this)->M_4BD400(a1); }
+{ return ((S4BD400*)this)->FindValue_4BD400(a1); }
 
 void T474CE0::Other_474CE0(int a1)
 { ((Sb474CE0*)this)->M_474CE0(a1); }

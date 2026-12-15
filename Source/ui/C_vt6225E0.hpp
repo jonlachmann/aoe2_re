@@ -11,8 +11,8 @@ class C_vt6225E0 : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
     int field_7e4;                // +0x7E4
-    C_vt621F6C* field_7e8;        // +0x7E8 panel focused before this screen
-    C_vt621F6C* field_7ec;        // +0x7EC owner panel the screen is centred on
+    C_vt621F6C* prev_focus_7e8;        // +0x7E8 panel focused before this screen
+    C_vt621F6C* owner_7ec;        // +0x7EC owner panel the screen is centred on
     int field_7f0;                // +0x7F0 (default 11)
     int field_7f4;                // +0x7F4 (default 11)
     int field_7f8;                // +0x7F8 (default 11)

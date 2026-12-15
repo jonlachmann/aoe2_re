@@ -10,32 +10,32 @@
 
 class C_pnl_lst : public C_vt621F6C {
 public:
-    virtual void slot_61(int a1, int a2);  // slot +0x0F4
+    virtual void SetTextArray_F4(int a1, int a2);  // slot +0x0F4
     virtual void slot_62();  // slot +0x0F8
-    virtual void slot_63(int a1, int a2);  // slot +0x0FC
+    virtual void SetTextLines_FC(int a1, int a2);  // slot +0x0FC
     virtual void slot_64();  // slot +0x100
     virtual void slot_65();  // slot +0x104
     virtual void slot_66();  // slot +0x108
-    virtual void slot_67(int mode, int c0, int c1, int c2, int c3, int c4, int c5);  // slot +0x10C colours
+    virtual void SetBevel_10C(int mode, int c0, int c1, int c2, int c3, int c4, int c5);  // slot +0x10C colours
     virtual void slot_68();  // slot +0x110
-    virtual void slot_69(int dc, int a2, short row, int flag);  // slot +0x114 draw row
-    virtual int slot_70(int index, int text, int a3, int a4, int a5);  // slot +0x118 insert line
-    virtual unsigned char* slot_71(int a1);  // slot +0x11C
-    virtual void slot_72();  // slot +0x120
+    virtual void DrawRow_114(int dc, int a2, short row, int flag);  // slot +0x114 draw row
+    virtual int InsertLine_118(int index, int text, int a3, int a4, int a5);  // slot +0x118 insert line
+    virtual unsigned char* GetLineText_11C(int a1);  // slot +0x11C
+    virtual void ClearLines_120();  // slot +0x120
 
-    int field_f8;                 // +0xF8 node chain head
-    short field_fc;               // +0xFC clamp bound
-    short field_fe;               // +0xFE
-    short field_100;              // +0x100
-    short field_102;              // +0x102
-    short field_104;              // +0x104
+    int lines_f8;                 // +0xF8 node chain head
+    short lineCount_fc;               // +0xFC clamp bound
+    short visibleLines_fe;               // +0xFE
+    short topLine_100;              // +0x100
+    short bottomLine_102;              // +0x102
+    short curLine_104;              // +0x104
     char pad_106[0x108 - 0x106];  // +0x106..+0x108
-    int field_108;                // +0x108 font (0x4D6B20)
+    int font_108;                // +0x108 font (0x4D6B20)
     char pad_10c[0x11c - 0x10c];  // +0x10C..+0x11C
-    int field_11c;                // +0x11C line height (0x4D6C00)
+    int lineHeight_11c;                // +0x11C line height (0x4D6C00)
     char pad_120[0x138 - 0x120];  // +0x120..+0x138
-    int field_138;                // +0x138 text colour (0x4D6B20)
-    int field_13c;                // +0x13C shadow colour
+    int textColor_138;                // +0x138 text colour (0x4D6B20)
+    int shadowColor_13c;                // +0x13C shadow colour
     char pad_140[0x150 - 0x140];  // +0x140..+0x150
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
@@ -47,99 +47,99 @@ public:
     unsigned char field_15c;      // +0x15C
     unsigned char field_15d;      // +0x15D
     char pad_15e[0x160 - 0x15e];  // +0x15E..+0x160
-    int field_160;                // +0x160 display mode
-    int field_164;                // +0x164
-    unsigned char field_168;      // +0x168
+    int displayMode_160;                // +0x160 display mode
+    int bgMode_164;                // +0x164
+    unsigned char fillColor_168;      // +0x168
     char pad_169[0x16c - 0x169];  // +0x169..+0x16C
     int field_16c;                // +0x16C
-    unsigned char field_170;      // +0x170
+    unsigned char frameColor_170;      // +0x170
     char pad_171[0x174 - 0x171];  // +0x171..+0x174
-    int field_174;                // +0x174 bulk-add (no redraw) flag
+    int bulkAdd_174;                // +0x174 bulk-add (no redraw) flag
     char pad_178[0x188 - 0x178];  // +0x178..+0x188
-    int field_188;                // +0x188
-    unsigned char field_18c;      // +0x18C
-    unsigned char field_18d;      // +0x18D
-    unsigned char field_18e;      // +0x18E
-    unsigned char field_18f;      // +0x18F
-    unsigned char field_190;      // +0x190
-    unsigned char field_191;      // +0x191
+    int bevelType_188;                // +0x188
+    unsigned char bevelColor0_18c;      // +0x18C
+    unsigned char bevelColor1_18d;      // +0x18D
+    unsigned char bevelColor2_18e;      // +0x18E
+    unsigned char bevelColor3_18f;      // +0x18F
+    unsigned char bevelColor4_190;      // +0x190
+    unsigned char bevelColor5_191;      // +0x191
     char pad_192[0x198 - 0x192];  // +0x192..+0x198
-    int field_198;                // +0x198 active flag
+    int borderWidth_198;                // +0x198 active flag
     int field_19c;                // +0x19C mode
     char pad_1a0[0x1a8 - 0x1a0];  // +0x1A0..+0x1A8
-    int field_1a8;                // +0x1A8 gate
-    int field_1ac;                // +0x1AC last tick
-    int field_1b0;                // +0x1B0 tick interval
-    int field_1b4;                // +0x1B4 one-shot mode
-    int field_1b8;                // +0x1B8 one-shot gate
-    int field_1bc;                // +0x1BC draw the selection highlight
+    int timerGate_1a8;                // +0x1A8 gate
+    int lastTick_1ac;                // +0x1AC last tick
+    int tickInterval_1b0;                // +0x1B0 tick interval
+    int autoScrollUp_1b4;                // +0x1B4 one-shot mode
+    int autoScrollDown_1b8;                // +0x1B8 one-shot gate
+    int drawHighlight_1bc;                // +0x1BC draw the selection highlight
     int field_1c0;                // +0x1C0
-    unsigned char field_1c4;      // +0x1C4 separator colour
+    unsigned char separatorColor_1c4;      // +0x1C4 separator colour
     char pad_1c5[0x1c8 - 0x1c5];
-    int field_1c8;                // +0x1C8 always highlight the selection
+    int alwaysHighlight_1c8;                // +0x1C8 always highlight the selection
     char pad_1cc[0x38];           // +0x1CC..
 
-    int Other_4BBD30(int v);
-    void M_4BBC20(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void Other_4BCF90(int a1, int a2, int a3);
+    int UpdateScroll_4BBD30(int v);
+    void SetBevel_4BBC20(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void AddLine_4BCF90(int a1, int a2, int a3);
 
-    int M_4B6840(int v);
-    int M_4BD3E0();
-    void M_4BCED0(int a1);
-    int M_4BD490();
-    void M_4BCEB0(short v);
-    int M_4BCE60();
-    int M_4BCE80();
-    int M_4BD000(int a, int b, int c, int d);
-    int M_4BD260(int a1, int a2, int a3, int a4);
-    void M_4BAE20(int* a1, short a2);
-    __int16 Hook_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
-    int Hook_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0
+    int HasValue_4B6840(int v);
+    int GetSelection_4BD3E0();
+    void SelectByText_4BCED0(int a1);
+    int GetCurLineValue_4BD490();
+    void SetCurLine_4BCEB0(short v);
+    int GetCurLine_4BCE60();
+    int GetCurLineValueThunk_4BCE80();
+    int InsertLineText_4BD000(int a, int b, int c, int d);
+    int InsertLineId_4BD260(int a1, int a2, int a3, int a4);
+    void SetTextArray_4BAE20(int* a1, short a2);
+    __int16 MoveSelection_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
+    int SetTextLines_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0
 
-    void M_4B5690();
-    void DrawHighlight_4B6560();
-    void M_4BCBC0(int dc, short line, short row, int* rect, int a5, int a6);
-    int M_4B6090(int a1, int a2, int a3, int a4);
-    int M_4BC0B0(int a1, int a2, int a3, int a4);
-    void M_4BBF20(int a1, short a2, int a3);
+    void ResyncLines_4B5690();
+    void DrawHighlightBar_4B6560();
+    void MeasureRow_4BCBC0(int dc, short line, short row, int* rect, int a5, int a6);
+    int Notify_4B6090(int a1, int a2, int a3, int a4);
+    int Notify_4BC0B0(int a1, int a2, int a3, int a4);
+    void Scroll_4BBF20(int a1, short a2, int a3);
     int Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
-    void M_4BB990(int* a1, int a2, int a3);
-    void M_4BB9E0(int a1, int a2);
-    void M_4BBAE0(int a1, int a2);
-    void M_4BBBD0(int a1, unsigned char a2);
-    int M_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
+    void SetFont_4BB990(int* a1, int a2, int a3);
+    void SetAlign_4BB9E0(int a1, int a2);
+    void SetBackgroundShape_4BBAE0(int a1, int a2);
+    void SetFrame_4BBBD0(int a1, unsigned char a2);
+    int Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
                  int a8, int a9, int a10, int a11, int a12, int a13, int a14,
                  int a15, int a16);
-    int Hook_4BA250(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
+    int Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      int a14, int a15, int a16, int a17);
-    void M_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13,
                   int a14, int a15, int a16);
-    void M_4BA390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13,
                   int a14, int a15, int a16, int a17);
-    int M_4B5AB0();
-    void M_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7);
+    int Tick_4B5AB0();
+    void SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7);
     int M_4B5BA0(int a2, int a3, int a4, int a5);
-    int M_4B5B60(int a1, int a2, int a3);
-    int M_4B5C10(int a2, int a3, int a4, int a5);
-    __int16 M_4B5DD0(int a2, int a3);
-    __int16 M_4B5E30(int a2, int a3);
-    int M_4D6A50(int a1);
-    int M_4BCF50(int a2);
-    void M_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
-    int M_4BCE40();               // line count
-    void M_4BA810(int text, int a2, int a3);   // 0x4BA810 append text
-    int M_4BCFB0(int text, int a2, int a3);   // append line
-    int M_4BD2B0(int index, int text, int a3, int a4);  // replace line
-    int M_4BD310(int index);      // remove line
-    int M_4BD5B0(int index);      // line value (0x4BD5B0)
-    void M_4BD710(int row, int a1, int a2, int a3, int a4);  // line colours
-    int M_4BD430(char* text);     // find line by text (-1 if absent)
-    int M_4BD400(int value);      // find line by value
-    int M_4BD5A0();               // selected line's value
+    int Wheel_4B5B60(int a1, int a2, int a3);
+    int LeftDown_4B5C10(int a2, int a3, int a4, int a5);
+    __int16 RowAt_4B5DD0(int a2, int a3);
+    __int16 SelectRowAt_4B5E30(int a2, int a3);
+    int SetTextResetTimer_4D6A50(int a1);
+    int FindValueIndex_4BCF50(int a2);
+    void Clear_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
+    int GetLineCount_4BCE40();               // line count
+    void WordWrapAppend_4BA810(int text, int a2, int a3);   // 0x4BA810 append text
+    int AppendLine_4BCFB0(int text, int a2, int a3);   // append line
+    int ReplaceLine_4BD2B0(int index, int text, int a3, int a4);  // replace line
+    int RemoveLine_4BD310(int index);      // remove line
+    int GetLineValue_4BD5B0(int index);      // line value (0x4BD5B0)
+    void SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4);  // line colours
+    int FindText_4BD430(char* text);     // find line by text (-1 if absent)
+    int FindValue_4BD400(int value);      // find line by value
+    int GetSelectedValue_4BD5A0();               // selected line's value
     int MouseMove_4B5C40(int x, int y, int ctrl, int shift); // slot +0x74
     int MouseUp_4B5D10(int x, int y, int ctrl, int shift);   // slot +0x78 tail
     int DblClick_4B5D60(int x, int y, int ctrl, int shift);
@@ -148,22 +148,22 @@ public:
     int Char_4B5F60(int ch, int count); // slot +0x5C
     void Draw_4B6330();           // slot +0x30
     C_pnl_lst* D_4B59D0(int flags);   // 0x4B59D0 scalar deleting dtor
-    void M_4B59F0();
-    void Set_4B6860(int a, unsigned char b);
+    void Destroy_4B59F0();
+    void SetSeparator_4B6860(int a, unsigned char b);
 };
 
 // 0x4BCE40 view (body in ui/C_pnl_lst.cpp).
 class S4BCE40 {
 public:
     char pad_00[0xfc];
-    int Get_4BCE40();
+    int GetLineCount_4BCE40();
 };
 
 // 0x4BCE50 view (body in ui/C_pnl_lst.cpp).
 class S4BCE50 {
 public:
     char pad_00[0xfe];
-    int Get_4BCE50();
+    int GetVisibleLines_4BCE50();
 };
 
 // 0x4BCE90 view (body in ui/C_pnl_lst.cpp).

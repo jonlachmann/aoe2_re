@@ -11,7 +11,7 @@ public:
     void Other_4B70F0();
 };
 MATCH_FUNC(0x4E8560)
-void C_cluster_4DF1A0::M_4E8560()
+void C_cluster_4DF1A0::HideMessage_4E8560()
 {
     field_1164->Other_4B70F0();
 }

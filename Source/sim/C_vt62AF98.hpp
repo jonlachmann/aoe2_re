@@ -35,7 +35,7 @@ public:
     int count_08;                // +0x08
     C_vt62AF98* Init_595A90(int a1);   // 0x595A90 ctor body (base 0x462500, vptr 0x62AF98)
     void M_595AD0();
-    void M_595AE0(short id, C_vt62B5A0* p);
+    void ApplyTech_595AE0(short id, C_vt62B5A0* p);
     void M_595B60(short id, C_vt62B5A0* p);
     C_vt62AF98* D_595AB0(int flags);   // 0x595AB0 scalar deleting dtor
 };

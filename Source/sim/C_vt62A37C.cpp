@@ -54,7 +54,7 @@ int C_vt62A37C::Notify_5870B0(S62ANote* n, unsigned long t)
     default:
         return Notify_417A40((struct S417A40Notify*)n, t);
     }
-    F_413580((S413Note*)n);
+    NotifyGroup_413580((S413Note*)n);
     if (n->p2_10 <= 0) {
         ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
         F_419700(t);
@@ -62,14 +62,14 @@ int C_vt62A37C::Notify_5870B0(S62ANote* n, unsigned long t)
     }
     ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
     if (!Contains(n->caller_0) && !((S62AUnit*)unit_04)->owner_0c->F_48F970() && target_34 != n->caller_0)
-        F_417250(n->caller_0);
+        CallForHelp_417250(n->caller_0);
     AddUnique(n->caller_0);
     ((S62AUnit*)unit_04)->SetByte_108(1);
     if (order_28 != -1)
         return 2;
     S62AUnit* u = (S62AUnit*)unit_04;
     if (!u->actions_130->State_4060A0() || u->actions_130->Cur_406170()->byte_0c == 2)
-        V_A0(1, -1);
+        Flee_A0(1, -1);
     return 3;
 }
 #endif

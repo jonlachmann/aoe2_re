@@ -36,20 +36,20 @@ public:
     unsigned char sel_37;         // +0x37
 };
 MATCH_FUNC(0x541080)
-void C_vt628608::M_541080(char a)
+void C_vt628608::Activate_541080(char a)
 {
-    SetCode_5C(100);
+    SetState_5C(100);
     U541080* u = ((U541080*)unit_08);
     if (u->sel_36 & 1)
     {
-        u->owner_0c->M_4AD860((S622368Item*)u);
+        u->owner_0c->SelectRemove_4AD860((S622368Item*)u);
         ((U541080*)unit_08)->sel_37 = 0;
     }
 }
 #endif
 
 MATCH_FUNC(0x5410B0)
-void C_vt628608::M_5410B0(unsigned char v)
+void C_vt628608::SetState_5410B0(unsigned char v)
 {
     state_0c = v;
     if (v == 0x64) {
@@ -94,7 +94,7 @@ char C_vt628608::Update_5410E0()
     case 101: {
         U5410E0* u = (U5410E0*)unit_08;
         if (!u->busy_4f) {
-            SetCode_5C(0x66);
+            SetState_5C(0x66);
             break;
         }
         u->Hold_8C(1000.0f, 0, 0);
@@ -102,7 +102,7 @@ char C_vt628608::Update_5410E0()
             timer_2c -= ((U5410E0*)unit_08)->owner_0c->world_8c->dt_a8;
             if (timer_2c <= 0.0f) {
                 ((U5410E0*)unit_08)->M_531470(8);
-                SetCode_5C(0x65);
+                SetState_5C(0x65);
             }
         }
         break;
@@ -111,18 +111,18 @@ char C_vt628608::Update_5410E0()
     case 103: {
         U5410E0* u = (U5410E0*)unit_08;
         if (u->busy_4f > 0) {
-            SetCode_5C(0x64);
+            SetState_5C(0x64);
             break;
         }
         timer_2c -= u->owner_0c->world_8c->dt_a8;
         if (timer_2c <= 0.0f) {
             if (state_0c == 0x66) {
                 u->M_531470(7);
-                SetCode_5C(0x67);
+                SetState_5C(0x67);
                 break;
             }
             u->Release_74();
-            SetCode_5C(1);
+            SetState_5C(1);
         }
         break;
     }

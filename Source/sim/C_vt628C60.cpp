@@ -101,7 +101,7 @@ C_vt628C60_5472F0::~C_vt628C60_5472F0()
 {
     if (unit_08->Get_52BDA0()) {
         C_vt61CE24* u = (C_vt61CE24*)unit_08;
-        u->M_407BF0(u->field_04, u->field_04, 0x1fa, 0x277, 0, 0);
+        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 #endif
@@ -125,14 +125,14 @@ void C_vt628C60::SetState_547380(unsigned char s)
         if (target_10 && target_10->master_08->class_16 == 0x2a) {
             T547380Move* a = new T547380Move(unit_08, target_10, 0, Get_5477D0());
             if (!a) {
-                SetCode_5C(0xd);
+                SetState_5C(0xd);
                 return;
             }
             a->SetByte_409E10(1);
-            actions_34->M_405F00(a);
+            actions_34->Prepend_405F00(a);
             return;
         }
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
     }
 }
 #endif
@@ -220,14 +220,14 @@ unsigned char C_vt628C60::Update_547470()
     case 4:
         if (!target_10 || ((T547470Unit*)target_10)->master_08->class_16 != 0x2a)
         {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return 0;
         }
         if (timer_2c < 0.0) {
             timer_2c += ((T547470Unit*)unit_08)->owner_0c->world_8c->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
-                SetCode_5C(4);
+                SetState_5C(4);
             }
             return 0;
         }
@@ -238,11 +238,11 @@ unsigned char C_vt628C60::Update_547470()
             return 0;
         case 5:
             SetTarget_54(0);
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return 0;
         case 1:
         case 2:
-            SetCode_5C(6);
+            SetState_5C(6);
             return 0;
         }
         break;
@@ -271,7 +271,7 @@ unsigned char C_vt628C60::Update_547470()
     }
     case 13:
         ((T547470Unit*)unit_08)->Sound_170(((T547470Unit*)unit_08)->id_04, ((T547470Unit*)unit_08)->id_04, 0x1f9, 0x267, 0, 0);
-        SetCode_5C(2);
+        SetState_5C(2);
         return 3;
     case 1:
         return 1;
@@ -290,15 +290,15 @@ int C_vt628C60::Get_5477D0()
 // kept when already the target), otherwise code 0xD.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x5477E0)
-int C_vt628C60::M_5477E0(TActUnit* t, float x, float y, float z)
+int C_vt628C60::Work_5477E0(TActUnit* t, float x, float y, float z)
 {
     if (t && t->master_08->class_16 == 0x2a) {
         if (t != target_10) {
             SetTarget_54(t);
-            SetCode_5C(4);
+            SetState_5C(4);
             return 1;
         }
     } else
-        SetCode_5C(0xd);
+        SetState_5C(0xd);
     return 1;
 }

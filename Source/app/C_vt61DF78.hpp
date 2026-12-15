@@ -2,8 +2,8 @@
 // 0x6645C4). Authoritative declaration: the TRIBE game object C_vt62C1E0
 // (sim/C_vt62C1E0.hpp) derives from it. All 87 vtable slots are listed in
 // order (+0x000..+0x158); placeholder names stay where no view gives a
-// signature. Several slots also have a non-virtual alias (SetInt_41BC00,
-// M_41C900, ...) so the matched bodies and the native host build can call
+// signature. Several slots also have a non-virtual alias (SetGameMode_41BC00,
+// GetStringStatic_41C900, ...) so the matched bodies and the native host build can call
 // them directly. Data: base size 0x10A4 (the 0x41B760 constructor's highest
 // store is +0x10A0; the derived constructor starts at +0x10A4).
 #pragma once
@@ -51,19 +51,20 @@ class T4CD260;   // TU-local view in app/C_vt61DF78.cpp
 class T4CD320;   // TU-local view in app/C_vt61DF78.cpp
 class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
 class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
+// engine: basegame / RGE_Base_Game (assert "basegame::setup_fonts" in slot +0xA4)
 class C_vt61DF78 {
 public:
-    virtual void slot_000();
-    virtual int slot01_41CF70();
-    virtual void slot_002();
-    virtual void slot03_41BC00(int v);      // +0x0C (alias SetInt_41BC00)
+    virtual void DeletingDtor_000();
+    virtual int Run_41CF70();
+    virtual void WndProc_008();
+    virtual void SetGameMode_00C(int v);      // +0x0C (alias SetGameMode_41BC00)
     virtual void slot_004(int a, int b);    // +0x10
-    virtual void slot_005(short id);        // +0x14 (0x5DFF50 passes a unit word)
-    virtual void slot_006();
-    virtual void slot07_41C950(int type, int id, char* buf, int len);  // +0x1C string by type/id
-    virtual char* slot08_41C900(int id);    // +0x20 string by id (alias M_41C900)
-    virtual char* slot09_41C920(int id, char* buf, int len);  // +0x24
-    virtual char* slot_010(int a, int b, int e, int c, int d);   // +0x28 string by type/id into buffer c
+    virtual void SelectPlayer_014(short id);        // +0x14 (0x5DFF50 passes a unit word)
+    virtual void GetError_018();
+    virtual void GetMessage_01C(int type, int id, char* buf, int len);  // +0x1C string by type/id
+    virtual char* GetStringStatic_020(int id);    // +0x20 string by id (alias GetStringStatic_41C900)
+    virtual char* GetString_41C920(int id, char* buf, int len);  // +0x24
+    virtual char* GetMessageText_028(int a, int b, int e, int c, int d);   // +0x28 string by type/id into buffer c
     virtual void* slot_011();               // +0x2C sound player object
     virtual void* slot_012();               // +0x30 (0x5EA9D0: object, slot +0x20 refresh)
     virtual void* slot_013(int a1);         // +0x34 object factory (0x41CCC0)
@@ -71,38 +72,38 @@ public:
     virtual void slot_015();
     virtual void Notify_40(int msg, int player, int a, int b, int c);  // +0x40
     virtual void slot_017(int id, int player);  // +0x44 message for a player (0x5B7B60 in the game object)
-    virtual void slot_018();
+    virtual void RebuildScreens_048();
     virtual void slot_019();
-    virtual void slot_020();
+    virtual void LoadOptions_050();
     virtual void slot_021();
-    virtual void slot22_421FC0(int w, int h);
+    virtual void Resize_421FC0(int w, int h);
     virtual int slot_023(int player, char* text);   // +0x5C chat command (0x44F032)
-    virtual int slot24_41E2D0();
-    virtual void slot_025();
+    virtual int SetupMusic_41E2D0();
+    virtual void ShutdownMusic_064();
     virtual void slot_026();
     virtual bool slot_027();                // +0x6C (base 0x407B30, folded bool)
     virtual bool slot_028();                // +0x70 (base 0x407BE0, folded bool)
-    virtual int slot29_41BC80();
-    virtual int slot30_41D070();
-    virtual int slot31_41D5D0();
-    virtual int slot32_41D6A0();
-    virtual int slot33_41D7F0();
-    virtual int slot34_41DA70();
-    virtual int slot35_41DAA0();
-    virtual int slot36_41DC10();
+    virtual int Setup_41BC80();
+    virtual int ParseCommandLine_41D070();
+    virtual int RegisterWindowClass_41D5D0();
+    virtual int CreateMainWindow_41D6A0();
+    virtual int SetupDrawSystem_41D7F0();
+    virtual int SetupPalette_41DA70();
+    virtual int SetupMouse_41DAA0();
+    virtual int SetupRegistry_41DC10();
     virtual int slot37_41DC80();
     virtual int slot38_41DBA0();
-    virtual int slot39_41DE50();
-    virtual int slot40_41E070();
-    virtual int slot41_41E760();
-    virtual int slot42_41E5D0();
-    virtual int slot43_41E4A0();
-    virtual int slot44_41EA60();
-    void M_41E000();              // 0x41E000 tear down 0x66450C / +0x1B0, rebuild via slot 39
-    void M_41EB60();              // 0x41EB60
+    virtual int SetupComm_41DE50();
+    virtual int SetupSound_41E070();
+    virtual int SetupFonts_41E760();
+    virtual int LoadSounds_41E5D0();
+    virtual int LoadShapes_41E4A0();
+    virtual int SetupBlankScreen_41EA60();
+    void RebuildScreens_41E000();              // 0x41E000 tear down 0x66450C / +0x1B0, rebuild via slot 39
+    void Shutdown_41EB60();              // 0x41EB60
     void ResetSounds()            // +0x08..+0x18 = -1 (inlined into 0x41EB60)
     {
-        int* p = &field_08;
+        int* p = &sound_08;
         p[0] = -1;
         p[1] = -1;
         p[2] = -1;
@@ -110,37 +111,37 @@ public:
         p[4] = -1;
     }
     int M_41F3A0();
-    int M_420450();
-    int M_41F200();
-    int M_41F0C0(int a1);
+    int Idle_420450();
+    int CheckExpiry_41F200();
+    int CheckCD_41F0C0(int a1);
     virtual void slot_045();
-    virtual void slot_046();
+    virtual void Shutdown_0B8();
     virtual void slot_047();
     virtual void slot_048();
     virtual void slot_049();
     virtual C_vt62D238* slot50_NewWorld();  // +0xC8 create the game world (0x5B57F0)
     virtual int slot_051(void* msg);
-    virtual int slot_052();
-    virtual int slot53_4205E0(int hwnd, int msg, int wParam, int lParam);
-    virtual void slot_054();
-    virtual void slot_055();
-    virtual void slot_056();
-    virtual void slot_057();
-    virtual void slot_058();
-    virtual void slot_059();
-    virtual void slot_060();
-    virtual void slot_061();
-    virtual void slot_062();
-    virtual int slot63_420D10(int a1, int a2, int a3, int a4);
-    virtual void slot_064();
-    virtual void slot_065(int a1, int a2, int a3, int a4);   // +0x104
-    virtual void slot_066();
-    virtual void slot_067();
+    virtual int Idle_0D0();
+    virtual int OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam);
+    virtual void OnMouseWheel_0D8();
+    virtual void OnKeyDown_0DC();
+    virtual void OnUserMessage_0E0();
+    virtual void OnCommand_0E4();
+    virtual void OnMciNotify_0E8();
+    virtual void OnPaint_0EC();
+    virtual void OnActivateApp_0F0();
+    virtual void OnInitMenu_0F4();
+    virtual void OnExitMenuLoop_0F8();
+    virtual int OnSize_420D10(int a1, int a2, int a3, int a4);
+    virtual void OnPaletteChanged_100();
+    virtual void OnQueryNewPalette_104(int a1, int a2, int a3, int a4);   // +0x104
+    virtual void OnClose_108();
+    virtual void OnDestroy_10C();
     virtual void slot_068();
-    virtual void slot_069(int x, int y, int left, int right, int ctrl, int shift);
-    virtual void slot_070();
-    virtual int slot_071(int id, int arg);  // +0x11C (0x4207F0 tests the result)
-    virtual int slot_072(int a, int b);
+    virtual void HandleMouse_114(int x, int y, int left, int right, int ctrl, int shift);
+    virtual void HandleKey_118();
+    virtual int HandleUserMessage_11C(int id, int arg);  // +0x11C (0x4207F0 tests the result)
+    virtual int HandleCommand_120(int a, int b);
     virtual int Vat_124();
     virtual void slot_074();
     virtual void slot_075();
@@ -149,61 +150,61 @@ public:
     virtual void slot_078();
     virtual int slot_079();                 // +0x13C
     virtual void slot_080();
-    virtual void slot_081();
+    virtual void FormatTimingStats_144();
     virtual void slot_082();
     virtual void slot_083();
     virtual void slot_084();
-    virtual int slot85_422340();
+    virtual int SetupMapSaveArea_422340();
     virtual void slot86_4378C0();           // +0x158 (derived: 0x5BC500)
 
     // +0x00 vtable pointer
     unsigned char field_04;       // +0x04 current menu mode
     char pad_05[0x08 - 0x05];
-    int field_08;                 // +0x08 sound id (0x4EDC70/0x4EE210)
-    int field_0C;                 // +0x0C sound id
-    int field_10;                 // +0x10 victory music stream (-1 = not loaded; 0x4D3970)
-    int field_14;                 // +0x14 defeat music stream (-1 = not loaded)
+    int sound_08;                 // +0x08 sound id (0x4EDC70/0x4EE210)
+    int sound_0C;                 // +0x0C sound id
+    int victoryMusic_10;                 // +0x10 victory music stream (-1 = not loaded; 0x4D3970)
+    int defeatMusic_14;                 // +0x14 defeat music stream (-1 = not loaded)
     char pad_18[0x1C - 0x18];
-    void* field_1C;               // +0x1C player-profile object (0x41CE50 family)
+    void* playerProfile_1C;               // +0x1C player-profile object (0x41CE50 family)
     char pad_20[0x24 - 0x20];
     int field_24;                 // +0x24 parent/config object (a char*; kept int so the
                                   //       host build's field offsets stay put)
-    void* field_28;               // +0x28 window handle (HWND)
+    void* hwnd_28;               // +0x28 window handle (HWND)
     int field_2C;                 // +0x2C window active
-    int field_30;                 // +0x30
-    int field_34;                 // +0x34, result of the 0x49FB60 build
+    int appActive_30;                 // +0x30
+    int palette_34;                 // +0x34, result of the 0x49FB60 build
     char pad_38[0x48 - 0x38];
     int seed_48;                  // +0x48 fixed random-map seed (-1 = pick one, 0x47FC30)
     char pad_4c[0x50 - 0x4C];
     int seed_50;                  // +0x50 random-map seed in use
     char pad_54[0x5C - 0x54];
-    int field_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
-    int field_60;                 // +0x60 bring-up error code
+    int fullScreen_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
+    int errorCode_60;                 // +0x60 bring-up error code
     char pad_64[0x68 - 0x64];
-    void* field_68;               // +0x68 map/view config (+0x2C tile divisor)
-    int field_6c;                 // +0x6C DirectDraw object
+    void* drawSystem_68;               // +0x68 map/view config (+0x2C tile divisor)
+    int drawArea_6C;                 // +0x6C DirectDraw object
     char field_70;                // +0x70 (0x627094 compares with 3)
     char pad_71[0x74 - 0x71];
-    int field_74;                 // +0x74
+    int customMouse_74;                 // +0x74
     char pad_78[0x7C - 0x78];
-    int* field_7C;                // +0x7C int table (0x41F6C0)
-    void* field_80;               // +0x80 music/screen object
-    void* field_84;               // +0x84 sound gate object
-    short field_88;               // +0x88 sound-table count
+    int* shapes_7C;                // +0x7C int table (0x41F6C0)
+    void* soundSystem_80;               // +0x80 music/screen object
+    void* music_84;               // +0x84 sound gate object
+    short soundCount_88;               // +0x88 sound-table count
     char pad_8a[0x8C - 0x8A];
-    int field_8c;                 // +0x8C sound table (int* of entries)
-    C_cluster_520CE0* field_90;   // +0x90 sound manager
+    int sounds_8C;                 // +0x8C sound table (int* of entries)
+    C_cluster_520CE0* soundManager_90;   // +0x90 sound manager
     char pad_94[0x1B0 - 0x94];
-    void* field_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
+    void* comm_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
     char pad_1B4[0x1CC - 0x1B4];
     void* field_1CC;              // +0x1CC debug log sink (0x4378C0 self)
     char pad_1D0[0x1D4 - 0x1D0];
-    void* field_1D4;              // +0x1D4 registry context (0x4BE010/0x4BE080)
-    int field_1D8;                // +0x1D8 game mode
+    void* registry_1D4;              // +0x1D4 registry context (0x4BE010/0x4BE080)
+    int gameMode_1D8;                // +0x1D8 game mode
     int field_1DC;                // +0x1DC game screen/state
     int field_1E0;                // +0x1E0
     char pad_1E4[0x1E8 - 0x1E4];
-    C_mouseptr* field_1E8;        // +0x1E8 mouse pointer (cursor set)
+    C_mouseptr* mousePtr_1E8;        // +0x1E8 mouse pointer (cursor set)
     char pad_1EC[0x1F4 - 0x1EC];
     int field_1f4;                // +0x1F4 cursor enable
     int field_1f8;                // +0x1F8
@@ -211,24 +212,24 @@ public:
     int field_200;                // +0x200 active flag
     int field_204;                // +0x204 early-exit flag
     char pad_208[0x20C - 0x208];
-    int field_20C;                // +0x20C 12-byte record table (0x41F6A0)
-    char text_210[4];             // +0x210 install directory (length unknown)
+    int fonts_20C;                // +0x20C 12-byte record table (0x41F6A0)
+    char installDir_210[4];             // +0x210 install directory (length unknown)
     char pad_214[0x41C - 0x214];
-    C_vt62D238* field_41c;        // +0x41C game world
-    int field_420;                // +0x420 redraw-pending flag (0x422420)
+    C_vt62D238* world_41C;        // +0x41C game world
+    int redrawPending_420;                // +0x420 redraw-pending flag (0x422420)
     short field_424;              // +0x424
     short field_426;              // +0x426 (0x4E2A50)
     unsigned char field_428;      // +0x428 (0x4E2A50)
     char pad_429;
-    short field_42A;              // +0x42A editor terrain selection
-    short field_42C;              // +0x42C editor elevation selection
-    short field_42E;              // +0x42E editor brush size (0x5D5AB0)
+    short editorTerrain_42A;              // +0x42A editor terrain selection
+    short editorElevation_42C;              // +0x42C editor elevation selection
+    short editorBrushSize_42E;              // +0x42E editor brush size (0x5D5AB0)
     char text_430[0x100];         // +0x430
-    int field_530;                // +0x530 (0x41C7A0 clears +0x530..+0x550)
+    int frameCount_530;                // +0x530 (0x41C7A0 clears +0x530..+0x550)
     int field_534;                // +0x534 counter (0x41C840)
     int field_538;                // +0x538 counter (0x41C850)
     int field_53C;                // +0x53C
-    unsigned field_540;           // +0x540 stats sample count (0x41C8E0)
+    unsigned statSamples_540;           // +0x540 stats sample count (0x41C8E0)
     int field_544;                // +0x544
     int field_548;                // +0x548
     int field_54C;                // +0x54C
@@ -266,16 +267,16 @@ public:
     int field_9D4;                // +0x9D4
     int field_9D8;                // +0x9D8
     int field_9DC;                // +0x9DC
-    int field_9E0;                // +0x9E0 profile ready
+    int profileReady_9E0;                // +0x9E0 profile ready
     int array_9E4[(0xA10 - 0x9E4) / 4]; // +0x9E4 (0x422210/0x422220)
     int array_A10[0x40];          // +0xA10 (0x422240 clears, 0x422290 reads index < 9)
     char pad_B10[0xB38 - 0xB10];
-    int field_B38;                // +0xB38 paused-by-focus flag (0x420BE0)
+    int pausedByFocus_B38;                // +0xB38 paused-by-focus flag (0x420BE0)
     int field_B3C;                // +0xB3C last 0x41F660 result (0x41F730)
     int field_B40;                // +0xB40 (0x41F730)
     int field_B44;                // +0xB44
-    int field_B48;                // +0xB48 help mode
-    int field_B4C;                // +0xB4C
+    int helpMode_B48;                // +0xB48 help mode
+    int autoSave_B4C;                // +0xB4C
     char pad_B50[0x108C - 0xB50];
     int field_108C;               // +0x108C (read back as float by 0x421D10)
     int field_1090;               // +0x1090
@@ -285,7 +286,7 @@ public:
 
     // Base methods matched in sim/C_vt62C1E0.cpp / game/free_game.cpp.
     C_vt61DF78* M_41B760(void* parent, int flag);  // base constructor body 0x41B760
-    void M_41FA40(int a1);        // 0x41FA40 set cursor
+    void SetCursor_41FA40(int a1);        // 0x41FA40 set cursor
     float Get924_421750();
     int Get928_421760();
     int Get9D4_421780();
@@ -371,13 +372,13 @@ public:
     int M_41CE50();
     int M_41CE60();
     void M_41CE70(int v);
-    char M_41CF10(int a1, int a2, int a3);
+    char SelectProfiles_41CF10(int a1, int a2, int a3);
     void M_41CF60();
-    int M_41EEE0(int a1, int a2, int a3);
-    int M_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6);
-    void* Entry_41F6A0(int index);  // 12-byte record at field_20C + 12*index
-    int M_41F6C0(int index);
-    int Hook_41F6E0(int i);
+    int CreateFont_41EEE0(int a1, int a2, int a3);
+    int CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6);
+    void* Font_41F6A0(int index);  // 12-byte record at fonts_20C + 12*index
+    int Shape_41F6C0(int index);
+    int Sound_41F6E0(int i);
     int Find_41F880(int value);
     int M_41F8A0();
     void M_41F8B0();
@@ -387,11 +388,11 @@ public:
     int M_41FAA0(int a1);
     // Base methods the matched bodies call that are still lifted only.
     void M_41F7F0(TMousePt41F780* pt);
-    bool M_4207F0(int a1, int a2, int a3, int a4);  // slot +0xE0
+    bool OnUserMessage_4207F0(int a1, int a2, int a3, int a4);  // slot +0xE0
     void Clear_41C7A0();
     void M_41F710();
-    T41CB00Saved* M_41CB00(char* name, int a2);
-    T41F840Player* M_41F840();
+    T41CB00Saved* LoadGame_41CB00(char* name, int a2);
+    T41F840Player* CurrentPlayer_41F840();
     void Destroy_4A2120(void* slot);  // panel helper 0x4A2120 (delete *slot, clear it) called on the game object
     int Get9B1_421830();
     int Get9AB_4217D0();
@@ -412,56 +413,56 @@ public:
     void SetBound_422260(int index, int v);
     void Mark_422420();           // 0x422420 (game/free_game.cpp)
 
-    bool M_4208B0(int a, int b, int c, int d);
-    char* M_41C900(int id);
-    void M_41C950(int a, int b, int c, int d);
-    void SetInt_41BC00(int v);
+    bool OnCommand_4208B0(int a, int b, int c, int d);
+    char* GetStringStatic_41C900(int id);
+    void GetMessage_41C950(int a, int b, int c, int d);
+    void SetGameMode_41BC00(int v);
     void M_41BC10(int a, int b, int c, int d, int e);
     int M_41BC20();
-    int M_41BC30(int a, int b, int c, int d, int e, int f);
-    int M_41BC40(int a, int b, int c, int d, int e);
+    int HandleMouse_41BC30(int a, int b, int c, int d, int e, int f);
+    int HandleKey_41BC40(int a, int b, int c, int d, int e);
     int M_41BC50(int a, int b);
-    int Get_41C8F0();
-    int M_420BE0(int a1, int a2, int a3, int a4);
+    int GetError_41C8F0();
+    int OnActivateApp_420BE0(int a1, int a2, int a3, int a4);
     int Hook_41F660(int a1);
     void Hook_41F730(int a1, int a2);
     void Init_41EB30();
     void Set_41F610(int a, int b);
-    bool M_4208D0(int a, int b, int c, int d);
-    int M_4208F0(int a1, int a2, int a3, int a4);
+    bool OnMciNotify_4208D0(int a, int b, int c, int d);
+    int OnPaint_4208F0(int a1, int a2, int a3, int a4);
     void M_420FA0();
-    bool M_420CD0(int a, int b, int c, int d);
-    bool M_420CF0(int a, int b, int c, int d);
+    bool OnInitMenu_420CD0(int a, int b, int c, int d);
+    bool OnExitMenuLoop_420CF0(int a, int b, int c, int d);
     void SetText_4213B0();
     void Wrap_4213D0();
-    void M_4215B0(int a1);        // 0x4215B0 read the +0x924 options back into a 0xB0 block
+    void GetOptions_4215B0(int a1);        // 0x4215B0 read the +0x924 options back into a 0xB0 block
     char* ClearGlobal_421A40();
     void M_5E2CC0(int a, int b);
-    void M_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
+    void UnpackMouse_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
                   int* ctrl, int* shift);
-    int M_4222C0(int id, int a2, int a3);
+    int PlaySound_4222C0(int id, int a2, int a3);
     C_vt61DF78* D_41BC60(int flags);   // 0x41BC60 scalar deleting dtor
-    void M_41CE90(int idx, char* name);
-    void M_41CED0(int* a, int* b, int* c);
+    void SetProfileName_41CE90(int idx, char* name);
+    void GetProfileIndices_41CED0(int* a, int* b, int* c);
     int M_41ECF0();
-    void M_41ED90();
-    int M_41EDE0();
-    void M_41EE80();
-    void M_4213F0();
-    void M_421430(int rec);
-    int M_420DB0(int a1, int a2, int a3, int a4);
-    int M_420E40(int hwnd, int a2, int a3, int a4);
-    int M_420F20(int a1, int a2, int a3, int a4);
-    int M_420F60(int a1, int a2, int a3, int a4);
-    int Wheel_420590(int hwnd, int msg, unsigned int wParam, int lParam);
-    char* M_41C970(int kind, int id, int a3, char* buf, int len);
+    void ReadMusicSettings_41ED90();
+    int ApplyMusicSettings_41EDE0();
+    void ShutdownMusic_41EE80();
+    void LoadOptions_4213F0();
+    void ApplyOptions_421430(int rec);
+    int OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4);
+    int OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4);
+    int OnClose_420F20(int a1, int a2, int a3, int a4);
+    int OnDestroy_420F60(int a1, int a2, int a3, int a4);
+    int OnMouseWheel_420590(int hwnd, int msg, unsigned int wParam, int lParam);
+    char* GetMessageText_41C970(int kind, int id, int a3, char* buf, int len);
     void* M_41CC10(char* name, int a2);
     void Save_41CCC0(int fd);
     T4CD320* Make_41CD20(int a1);
     T4CD260* Make_41CD80(int a1);
     T4CD5C0* Make_41CDE0(int a1);
     T5E28B0* Make_41F590();
-    void M_41F630(short p);
-    void M_421320();
-    int M_4206A0(int hwnd, int msg, int wParam, int lParam);
+    void SelectPlayer_41F630(short p);
+    void FormatTimingStats_421320();
+    int OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam);
 };

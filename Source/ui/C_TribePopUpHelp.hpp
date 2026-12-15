@@ -137,17 +137,17 @@ struct HelpIcons_45ABD0 {
 class C_TribePopUpHelp {
 public:
     // 0x407C20/0x407C40: shared return-0 bodies (merged from the old gfx/ view)
-    int M_407C20(int a, int b, int c);
-    int M_407C40(int a, int b, int c, int d, int e);
+    int Nop_407C20(int a, int b, int c);
+    int Nop_407C40(int a, int b, int c, int d, int e);
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
     virtual void slot_03();
     virtual void slot_04(unsigned char color);   // +0x10
-    virtual void slot_05(int active);   // +0x14 set active
+    virtual void SetActive_14(int active);   // +0x14 set active
     virtual void slot_06();
     virtual void slot_07();
-    virtual void slot_08(int v);  // +0x20
+    virtual void SetRedraw_20(int v);  // +0x20
     virtual void slot_09(int a1, int a2, int a3); // +0x24
     virtual void slot_10();       // +0x28
     virtual void slot_11();       // +0x2C
@@ -174,27 +174,27 @@ public:
     virtual void SetStyle_F4(int style, int c0, int c1, int c2, int c3, int c4, int c5); // +0xF4 (slot 61)
 
     char pad_04[0x0c - 4];
-    int field_0c;                 // +0x0C x
-    int field_10;                 // +0x10 y
-    int field_14;                 // +0x14 width
-    int field_18;                 // +0x18 height
+    int x_0c;                 // +0x0C x
+    int y_10;                 // +0x10 y
+    int width_14;                 // +0x14 width
+    int height_18;                 // +0x18 height
     char pad_1c[0x20 - 0x1c];
-    class TField20Obj* field_20;  // +0x20 draw area (0x4A1440 gates on its +0x04)
+    class TField20Obj* render_area_20;  // +0x20 draw area (0x4A1440 gates on its +0x04)
     char pad_24[0x38 - 0x24];
-    int field_38;                 // +0x38 active data
-    T4A1E20Sub* field_3c;         // +0x3C
-    int field_40;                 // +0x40 gate object
+    int need_redraw_38;                 // +0x38 active data
+    T4A1E20Sub* curr_child_3c;         // +0x3C
+    int parent_40;                 // +0x40 gate object
     char pad_44[0x58 - 0x44];
-    T4A1440Node* field_58;        // +0x58 node chain head
+    T4A1440Node* first_child_58;        // +0x58 node chain head
     char pad_5c[0x6c - 0x5c];
-    int field_6c;                 // +0x6C
-    int field_70;                 // +0x70
+    int active_6c;                 // +0x6C
+    int visible_70;                 // +0x70
     char pad_74[0x78 - 0x74];
-    int field_78;                 // +0x78
+    int have_focus_78;                 // +0x78
     char pad_7c[0x84 - 0x7c];
-    int field_84;                 // +0x84
+    int just_drawn_84;                 // +0x84
     char pad_88[0xf4 - 0x88];
-    unsigned char field_f4;       // +0xF4
+    unsigned char fill_bg_f4;       // +0xF4
     char pad_f5[0xf8 - 0xf5];
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC
@@ -215,7 +215,7 @@ public:
     char pad_197;
     int border_198;               // +0x198 border width (from the style)
 
-    void M_4A1E20(int v);
+    void SetFocus_4A1E20(int v);
     C_TribePopUpHelp* Init_45A510();   // 0x45A510 ctor body
     void SetRect_45AB50(int a1, int a2, int w, int h);   // slot +0x1C
     void SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons);
@@ -228,7 +228,7 @@ public:
                       int a9, int a10, int a11, int a12, int a13);   // 0x45A820 new popup into *out
     int* Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6);   // 0x45AB10 outer size
     void Set_45AE80(int a, int b, int c, int d, int e, int f);    // 0x45AE80 +0x150..+0x174
-    void M_45AEF0(int a, int b, int c);   // 0x45AEF0 text panel slot +0x108
+    void SetMarkupText_45AEF0(int a, int b, int c);   // 0x45AEF0 text panel slot +0x108
     void M_45B520(int a1);        // 0x45B520 text panel 0x4BD7A0
     int M_4A1440();
     int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,

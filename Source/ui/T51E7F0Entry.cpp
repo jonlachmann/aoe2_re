@@ -39,14 +39,14 @@ extern int __cdecl sub_5FDA2B(int fd);                    // _close
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 #pragma intrinsic(strcpy, strlen)
 MATCH_FUNC(0x51E7F0)
-T51E7F0Entry* T51E7F0Entry::M_51E7F0(char* name, int id)
+T51E7F0Entry* T51E7F0Entry::Init_51E7F0(char* name, int id)
 {
     char path[260];
-    field_0c = 0;
+    slp_0c = 0;
     rows_10 = 0;
     valid_14 = 0;
     count_18 = 0;
-    field_08 = 0;
+    frame_buf_08 = 0;
     if (id < 0)
     {
         if (*(char*)(*(int*)((char*)g_6645c4 + 0x68) + 0x3d) == 1)
@@ -65,20 +65,20 @@ T51E7F0Entry* T51E7F0Entry::M_51E7F0(char* name, int id)
         {
             sub_5FDFB5(fd, 0, 2);
             int len = sub_5FDFA4(fd);
-            field_0c = sub_5F8F80(len);
+            slp_0c = sub_5F8F80(len);
             sub_5FDFB5(fd, 0, 0);
-            sub_5FDADE(fd, field_0c, len);
+            sub_5FDADE(fd, slp_0c, len);
             sub_5FDA2B(fd);
-            field_00 = 1;
-            field_04 = len;
+            malloced_00 = 1;
+            size_04 = len;
         }
     }
-    if (field_0c == 0 && id >= 0)
-        field_0c = (void*)sub_4BE490(0x736c7020, id, &field_00, &field_04);
-    if (field_0c)
+    if (slp_0c == 0 && id >= 0)
+        slp_0c = (void*)sub_4BE490(0x736c7020, id, &malloced_00, &size_04);
+    if (slp_0c)
     {
-        rows_10 = (TShapeRow*)((char*)field_0c + 0x20);
-        count_18 = *(int*)((char*)field_0c + 4);
+        rows_10 = (TShapeRow*)((char*)slp_0c + 0x20);
+        count_18 = *(int*)((char*)slp_0c + 4);
         valid_14 = 1;
     }
     return this;
@@ -106,15 +106,15 @@ T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
     int hdr = src->height_04 * 8 + 0x40;
     char* buf = (char*)sub_5F8F80(src->data_size_10 + hdr);
     rows_10 = (TShapeRow*)(buf + 0x20);
-    field_0c = buf;
+    slp_0c = buf;
     valid_14 = 1;
     count_18 = 1;
-    field_08 = 0;
-    field_00 = 1;
-    field_04 = src->data_size_10 + hdr;
+    frame_buf_08 = 0;
+    malloced_00 = 1;
+    size_04 = src->data_size_10 + hdr;
     ((int*)buf)[1] = 1;
-    *(int*)field_0c = g_655ad0;
-    *(TShapeComment51E*)((char*)field_0c + 8) = g_655ad8;
+    *(int*)slp_0c = g_655ad0;
+    *(TShapeComment51E*)((char*)slp_0c + 8) = g_655ad8;
     rows_10->field_00 = src->height_04 * 4 + 0x40;
     rows_10->field_04 = 0x40;
     rows_10->field_08 = 0;
@@ -123,7 +123,7 @@ T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
     rows_10->height_14 = src->height_04;
     rows_10->hotspot_x_18 = src->hotspot_x_08;
     rows_10->hotspot_y_1c = src->hotspot_y_0c;
-    int* dst = (int*)((char*)field_0c + 0x40);
+    int* dst = (int*)((char*)slp_0c + 0x40);
     int* p = src->outline_14;
     for (int i = 0; i < src->height_04; i++)
         *dst++ = *p++;
@@ -134,20 +134,20 @@ T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
 }
 
 MATCH_FUNC(0x51EAE0)
-void T51E7F0Entry::M_51EAE0()
+void T51E7F0Entry::Dtor_51EAE0()
 {
-    if (field_0c)
+    if (slp_0c)
     {
-        if (field_00 == 1)
-            sub_5F90B0(field_0c);
-        if (field_00 == 0)
-            sub_4BE6D0((int)field_0c, field_04);
+        if (malloced_00 == 1)
+            sub_5F90B0(slp_0c);
+        if (malloced_00 == 0)
+            sub_4BE6D0((int)slp_0c, size_04);
     }
-    if (field_08)
+    if (frame_buf_08)
     {
         for (int i = 0; i < count_18; i++)
-            M_51FA10(i);
-        sub_5F90B0(field_08);
+            FreeCache_51FA10(i);
+        sub_5F90B0(frame_buf_08);
     }
 }
 
@@ -170,7 +170,7 @@ bool T51E7F0Entry::Size_51EB40(int frame, int* w, int* h)
 // four caller outputs from entry +0x10/+0x14/+0x18/+0x1C with the negated and
 // span-minus-one values; every miss zero-fills the outputs and returns false.
 MATCH_FUNC(0x51EB90)
-bool T51E7F0Entry::M_51EB90(int* a1, int* a2, int* a3, int* a4, int index)
+bool T51E7F0Entry::FrameRect_51EB90(int* a1, int* a2, int* a3, int* a4, int index)
 {
     if (valid_14 != 0 && index >= 0 && index <= count_18)
     {
@@ -215,7 +215,7 @@ char T51E7F0Entry::Hit_51EC30(int x, int y, int frame, char flip, char a5, char 
             dx = x;
         dy = y;
     }
-    return ShapeHit_51ECE0((unsigned char*)field_0c, ((TShpRow51E*)((char*)rows_10 + frame * 0x20)), dx, dy, flip, a5) == 3;
+    return ShapeHit_51ECE0((unsigned char*)slp_0c, ((TShpRow51E*)((char*)rows_10 + frame * 0x20)), dx, dy, flip, a5) == 3;
 }
 
 // 0x51ECE0 — classify pixel (px, y) of an SLP frame: 0 outside / run past,
@@ -382,10 +382,10 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     char restore = 0;
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
-    TShpRow51E* row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
+    TShpRow51E* row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
     if (g_7407AC)
     {
-        g_7407B0->M_5DC6D0(field_0c, row, g_7407A0, x - row->hx18, y - row->hy1c, g_74079C, color,
+        g_7407B0->M_5DC6D0(slp_0c, row, g_7407A0, x - row->hx18, y - row->hy1c, g_74079C, color,
                            sub_6198E0(), g_7407A4, g_7407A8, this, frame);
         return 1;
     }
@@ -406,8 +406,8 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
     if (color)
         sub_6199C0(color);
-    row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
-    sub_619BC0(field_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079C & 3);
+    row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
+    sub_619BC0(slp_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079C & 3);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
     return 1;
@@ -422,10 +422,10 @@ char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, in
     char restore = 0;
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
-    TShpRow51E* row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
+    TShpRow51E* row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
     if (g_7407AC)
     {
-        g_7407B0->M_5DC6D0(field_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
+        g_7407B0->M_5DC6D0(slp_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
                            color, sub_6198E0(), g_7407A4, g_7407A8, this, frame);
         return 1;
     }
@@ -446,8 +446,8 @@ char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, in
     sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
     if (color)
         sub_6199C0(color);
-    row = (TShpRow51E*)((char*)field_0c + (frame + 1) * 0x20);
-    sub_619BC0(field_0c, row->hx18 - row->w10 + x, y - row->hy1c, row->w10, row->h14, row->f00, row->f04,
+    row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
+    sub_619BC0(slp_0c, row->hx18 - row->w10 + x, y - row->hy1c, row->w10, row->h14, row->f00, row->f04,
                (g_74079C & 1) | 2);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
@@ -462,14 +462,14 @@ void* T51E7F0Entry::Cache_51F360(int index)
 {
     if (index < 0 || index >= count_18)
         return 0;
-    if (!field_08) {
-        field_08 = sub_5F8F60(count_18 * 4);
+    if (!frame_buf_08) {
+        frame_buf_08 = sub_5F8F60(count_18 * 4);
         for (int i = 0; i < count_18; i++)
-            ((void**)field_08)[i] = 0;
+            ((void**)frame_buf_08)[i] = 0;
     }
-    if (!((void**)field_08)[index])
+    if (!((void**)frame_buf_08)[index])
         BuildCache_51F3D0(index);
-    return ((void**)field_08)[index];
+    return ((void**)frame_buf_08)[index];
 }
 
 // 0x51F850..0x51F9B0 — the dirty-span recorder used while drawing shapes:
@@ -507,13 +507,13 @@ MATCH_FUNC(0x51F3D0)
 char T51E7F0Entry::BuildCache_51F3D0(int index)
 {
 #ifndef MATCHED_NATIVE   // the per-row table turns pair indices into 32-bit pointers in place
-    if (((void**)field_08)[index])
+    if (((void**)frame_buf_08)[index])
         return 1;
-    unsigned char* shp = (unsigned char*)field_0c;
+    unsigned char* shp = (unsigned char*)slp_0c;
     TCache51F* rec = (TCache51F*)sub_5F8F60(0x14);
     int width = rows_10[index].width_10;
     int rows = rows_10[index].height_14;
-    ((void**)field_08)[index] = rec;
+    ((void**)frame_buf_08)[index] = rec;
     rec->width_00 = width;
     rec->rows_04 = rows;
     rec->count_08 = 0;
@@ -716,14 +716,14 @@ struct TFrameCache51FA10 {
     void* buf_10;
 };
 MATCH_FUNC(0x51FA10)
-char T51E7F0Entry::M_51FA10(int index)
+char T51E7F0Entry::FreeCache_51FA10(int index)
 {
-    if (!((TFrameCache51FA10**)field_08)[index])
+    if (!((TFrameCache51FA10**)frame_buf_08)[index])
         return 0;
-    if (((TFrameCache51FA10**)field_08)[index]->buf_0c)
-        sub_5F90B0(((TFrameCache51FA10**)field_08)[index]->buf_0c);
-    if (((TFrameCache51FA10**)field_08)[index]->buf_10)
-        sub_5F90B0(((TFrameCache51FA10**)field_08)[index]->buf_10);
-    sub_5F90B0(((TFrameCache51FA10**)field_08)[index]);
+    if (((TFrameCache51FA10**)frame_buf_08)[index]->buf_0c)
+        sub_5F90B0(((TFrameCache51FA10**)frame_buf_08)[index]->buf_0c);
+    if (((TFrameCache51FA10**)frame_buf_08)[index]->buf_10)
+        sub_5F90B0(((TFrameCache51FA10**)frame_buf_08)[index]->buf_10);
+    sub_5F90B0(((TFrameCache51FA10**)frame_buf_08)[index]);
     return 1;
 }

@@ -20,12 +20,12 @@ public:
     C_vt628F04* D_548620(int flags);   // 0x548620 scalar deleting dtor
     C_vt628F04* Init_5486D0(int a1, int a2, float x, float y, float z);
     int Load_548790(int file, int unit);
-    void M_548810(int a1);
-    void M_548840(unsigned char v);
+    void Save_548810(int a1);
+    void Activate_548840(unsigned char v);
     void SetState_548870(unsigned char s);       // slot +0x5C
     char Update_548BC0();                        // slot +0x28
-    int M_548FF0(TActUnit* t, float x, float y, float z);
-    int M_549030(TActUnit* t, float x, float y, float z);
+    int MoveTo_548FF0(TActUnit* t, float x, float y, float z);
+    int Work_549030(TActUnit* t, float x, float y, float z);
     void Aim_5490C0();
     void SetTarget_549260(TActUnit* t);          // slot +0x54
     T628F04Res* Res_53E790();                    // 0x53E790 (C_vt62819C helper)

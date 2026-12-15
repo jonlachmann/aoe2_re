@@ -3,11 +3,11 @@
 MATCH_FUNC(0x4AF360)
 void C_cluster_4AF360::M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    field_194 = a3;
-    field_198 = a4;
+    shapeX_194 = a3;
+    shapeY_198 = a4;
     field_19c = a5;
-    field_190 = a6;
-    M_4AF4D0(0, a1, a2);
+    centerShape_190 = a6;
+    SetShape_4AF4D0(0, a1, a2);
 }
 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
@@ -36,59 +36,59 @@ extern void __cdecl Free_5F90B0(void* p);
 // +0x1F4/+0x1F44/+0x1F48 triple.
 
 MATCH_FUNC(0x4AF3A0)
-void S4AF3A0::M_4AF3A0(int a1, int a2, int a3, int a4, int a5, int a6)
+void S4AF3A0::Setup_4AF3A0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    M_4AF3E0(a5, a6);
-    M_4AF510(0, a1);
-    M_4AF7D0(a2, a3, a4);
+    SetTextPos_4AF3E0(a5, a6);
+    SetText_4AF510(0, a1);
+    SetFont_4AF7D0(a2, a3, a4);
 }
 MATCH_FUNC(0x4AF3E0)
-void S4AF3E0::M_4AF3E0(int a1, int a2)
+void S4AF3E0::SetTextPos_4AF3E0(int a1, int a2)
 {
-    this->field_1ec = a1;
-    this->field_1f0 = a2;
+    this->textX_1ec = a1;
+    this->textY_1f0 = a2;
     ((VT4AF3E0*)*(void**)this)->slot_20(1);
 }
 
 MATCH_FUNC(0x4AF490)
-void C_cluster_4AF360::M_4AF490(short v)
+void C_cluster_4AF360::SetMultiState_4AF490(short v)
 {
-    field_148 = 3;
-    field_200 = v;
+    buttonType_148 = 3;
+    stateCount_200 = v;
 }
 MATCH_FUNC(0x4AF4B0)
-void S4AF4B0::Set_4AF4B0(short index, int a, int b)
+void S4AF4B0::SetNotifyIds_4AF4B0(short index, int a, int b)
 {
     *(int*)((char*)this + 0xf8 + index * 4) = a;
     *(int*)((char*)this + 0x11c + index * 4) = b;
 }
 
 MATCH_FUNC(0x4AF400)
-void S4AF400::M_4AF400(int* a1, short a2)
+void S4AF400::SetRadioGroup_4AF400(int* a1, short a2)
 {
-    field_148 = 2;
-    field_204 = 0;
-    slot_061(0);
-    if (field_208)
+    buttonType_148 = 2;
+    isDown_204 = 0;
+    SetState_F4(0);
+    if (radioGroup_208)
     {
-        Free_5F90B0(field_208);
-        field_208 = 0;
+        Free_5F90B0(radioGroup_208);
+        radioGroup_208 = 0;
     }
     if (a2)
     {
-        field_20c = a2;
-        field_208 = (int*)sub_5F8FF0(a2, 4);
+        radioCount_20c = a2;
+        radioGroup_208 = (int*)sub_5F8FF0(a2, 4);
         for (short i = 0; i < a2; i++)
-            field_208[i] = a1[i];
+            radioGroup_208[i] = a1[i];
     }
 }
 
 MATCH_FUNC(0x4AF4D0)
-void C_cluster_4AF360::M_4AF4D0(short index, int value, short flag)
+void C_cluster_4AF360::SetShape_4AF4D0(short index, int value, short flag)
 {
-    if (array_158[index] != value || array_17c[index] != flag) {
-        array_158[index] = value;
-        array_17c[index] = flag;
-        Vt_20(1);
+    if (shapes_158[index] != value || shapeFrames_17c[index] != flag) {
+        shapes_158[index] = value;
+        shapeFrames_17c[index] = flag;
+        SetRedraw_20(1);
     }
 }

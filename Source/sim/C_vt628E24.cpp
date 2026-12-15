@@ -159,7 +159,7 @@ public:
     char pad_44[0x1c8 - 0x44];
     K5482B0* att_1c8[4];          // +0x1C8
 };
-static inline C_vt62D238* W5482B0() { return g_6645c4->field_41c; }
+static inline C_vt62D238* W5482B0() { return g_6645c4->world_41C; }
 class C_vt628E24_5482B0 : public T548120Action {
 public:
     ~C_vt628E24_5482B0();

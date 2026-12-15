@@ -44,7 +44,7 @@ extern int g_664528;
 extern void (__stdcall *g_61C2CC)(int a1);
 
 MATCH_FUNC(0x49F620)
-int C_cluster_49F630::Get_49F620()
+int C_cluster_49F630::GetCurrentPanel_49F620()
 {
     return current_10;
 }
@@ -52,11 +52,11 @@ int C_cluster_49F630::Get_49F620()
 // 0x49F630 — find the registered panel by name and return the node's key
 // pointer as an int, or 0 when the scan misses.
 MATCH_FUNC(0x49F630)
-int C_cluster_49F630::M_49F630(const char* name)
+int C_cluster_49F630::FindPanel_49F630(const char* name)
 {
-    S49FA50Node* n = M_49FA50(name);
+    S49FA50Node* n = FindNode_49FA50(name);
     if (n != 0)
-        return (int)n->field_0;
+        return (int)n->panel_0;
     return 0;
 }
 
@@ -66,40 +66,40 @@ int C_cluster_49F630::M_49F630(const char* name)
 // bumping the +0x18 count; then, when the second argument is set, hand the key
 // and third argument to 0x49FB00. Returns 0 only when the allocation fails.
 MATCH_FUNC(0x49F650)
-int C_cluster_49F630::M_49F650(T49F650Key* key, int a2, int a3)
+int C_cluster_49F630::AddPanel_49F650(T49F650Key* key, int a2, int a3)
 {
     const char* name = (const char*)key->Get_4A2060();
-    if (M_49FA50(name) == 0)
+    if (FindNode_49FA50(name) == 0)
     {
         S49FA50Node* n = (S49FA50Node*)sub_5F8FF0(1, 0xC);
         if (n == 0)
             return 0;
-        n->field_0 = key;
+        n->panel_0 = key;
         key->SetIndex_5BE8D0(0);
-        n->field_4 = head_14->field_4;
-        n->field_8 = head_14;
-        head_14->field_4 = n;
-        n->field_4->field_8 = n;
+        n->prev_4 = head_14->prev_4;
+        n->next_8 = head_14;
+        head_14->prev_4 = n;
+        n->prev_4->next_8 = n;
         count_18 = 1 + count_18;
     }
     if (a2 != 0)
-        M_49FB00((int)key, a3);
+        SwitchPanel_49FB00((int)key, a3);
     return 1;
 }
 
 // 0x49F6E0 — unlink the node registered under the given name and free it,
 // keeping the panel. 1 when a node was removed.
 MATCH_FUNC(0x49F6E0)
-int C_cluster_49F630::M_49F6E0(const char* name)
+int C_cluster_49F630::UnlinkPanel_49F6E0(const char* name)
 {
     if (name == 0)
         return 0;
-    S49FA50Node* node = M_49FA50(name);
+    S49FA50Node* node = FindNode_49FA50(name);
     if (node == 0)
         return 0;
     count_18--;
-    node->field_4->field_8 = node->field_8;
-    node->field_8->field_4 = node->field_4;
+    node->prev_4->next_8 = node->next_8;
+    node->next_8->prev_4 = node->prev_4;
     sub_5F90B0(node);
     return 1;
 }
@@ -107,16 +107,16 @@ int C_cluster_49F630::M_49F6E0(const char* name)
 // 0x49F730 — clear every slot word that still names the given panel:
 // +0x10 first, then +0x04/+0x08/+0x0C/+0x1C.
 MATCH_FUNC(0x49F730)
-void C_cluster_49F630::M_49F730(int panel)
+void C_cluster_49F630::ForgetPanel_49F730(int panel)
 {
     if (current_10 == panel)
         current_10 = 0;
-    if (field_04 == panel)
-        field_04 = 0;
+    if (capturePanel_04 == panel)
+        capturePanel_04 = 0;
     if (field_08 == panel)
         field_08 = 0;
-    if (field_0c == panel)
-        field_0c = 0;
+    if (focusPanel_0c == panel)
+        focusPanel_0c = 0;
     if (field_1c == panel)
         field_1c = 0;
 }
@@ -126,16 +126,16 @@ void C_cluster_49F630::M_49F730(int panel)
 #include "ui/T4A1CD0_49F770.hpp"
 
 MATCH_FUNC(0x49F770)
-int C_cluster_49F630::M_49F770(const char* name, int a2)
+int C_cluster_49F630::SetCurrentPanel_49F770(const char* name, int a2)
 {
-    S49FA50Node* p = M_49FA50(name);
+    S49FA50Node* p = FindNode_49FA50(name);
     if (p)
     {
-        if (field_04)
-            ((T4A1CD0_49F770*)field_04)->Other_4A1CD0();
-        field_0c = 0;
+        if (capturePanel_04)
+            ((T4A1CD0_49F770*)capturePanel_04)->Other_4A1CD0();
+        focusPanel_0c = 0;
         field_08 = 0;
-        M_49FB00((int)p->field_0, a2);
+        SwitchPanel_49FB00((int)p->panel_0, a2);
         return 1;
     }
     return 0;
@@ -145,7 +145,7 @@ int C_cluster_49F630::M_49F770(const char* name, int a2)
 // the current one). With a1 the current panel is unregistered and destroyed
 // (0x49F960), else it becomes the capture panel's own capture.
 MATCH_FUNC(0x49F7C0)
-int C_cluster_49F630::M_49F7C0(int a1)
+int C_cluster_49F630::ReturnFromPanel_49F7C0(int a1)
 {
     T49FPanel* cur = (T49FPanel*)current_10;
     if (cur) {
@@ -156,7 +156,7 @@ int C_cluster_49F630::M_49F7C0(int a1)
             } else {
                 if (p->Get_48F970() == cur)
                     p->Set_5BE8D0(0);
-                M_49F960(cur->Get_4A2060());
+                DestroyPanel_49F960(cur->Get_4A2060());
             }
             current_10 = (int)p;
             p->Vt_52(1);
@@ -172,12 +172,12 @@ int C_cluster_49F630::M_49F7C0(int a1)
 // (0x5BFB20), drop the old tooltip binding (+0x1C via its help owner's
 // 0x4A1DD0), then bind the new panel's help owner or activate it (+0xD0).
 MATCH_FUNC(0x49F850)
-void C_cluster_49F630::M_49F850(int panel)
+void C_cluster_49F630::SetFocusPanel_49F850(int panel)
 {
     T49FPanel* p = (T49FPanel*)panel;
-    if (field_0c && p)
-        p->SetInt_5BFB20((T49FPanel*)field_0c);
-    T49FPanel* old = (T49FPanel*)field_0c;
+    if (focusPanel_0c && p)
+        p->SetInt_5BFB20((T49FPanel*)focusPanel_0c);
+    T49FPanel* old = (T49FPanel*)focusPanel_0c;
     if (old == 0) {
         T49FPanel* t = (T49FPanel*)field_1c;
         if (t && t->help_40)
@@ -186,7 +186,7 @@ void C_cluster_49F630::M_49F850(int panel)
         old->help_40->M_4A1DD0((T49FPanel*)field_1c);
     }
     field_1c = 0;
-    field_0c = (int)p;
+    focusPanel_0c = (int)p;
     if (p && p != (T49FPanel*)current_10) {
         T49FHelp* h = p->help_40;
         if (h) {
@@ -207,45 +207,45 @@ public:
     void SetInt_5BFB20(int v);
 };
 MATCH_FUNC(0x49F8E0)
-void C_cluster_49F630::M_49F8E0()
+void C_cluster_49F630::RefreshFocus_49F8E0()
 {
-    if (field_0c != 0 && field_0c != current_10)
-        ((T49F8E0Obj*)current_10)->SetInt_5BFB20(field_0c);
-    field_0c = current_10;
+    if (focusPanel_0c != 0 && focusPanel_0c != current_10)
+        ((T49F8E0Obj*)current_10)->SetInt_5BFB20(focusPanel_0c);
+    focusPanel_0c = current_10;
 }
 
 // 0x49F910 — focus the +0x0C panel's child (+0x08): activate it (+0xD0)
 // and make it the capture (+0x04), +0x08 and +0x0C panel.
 MATCH_FUNC(0x49F910)
-int C_cluster_49F630::M_49F910()
+int C_cluster_49F630::FocusChild_49F910()
 {
-    if (field_0c == 0)
+    if (focusPanel_0c == 0)
         return 0;
-    T49FPanel* p = ((T49FPanel*)field_0c)->Get_47D9F0();
+    T49FPanel* p = ((T49FPanel*)focusPanel_0c)->Get_47D9F0();
     if (p == 0)
         return 0;
     p->Vt_52(1);
     ((T49FPanel*)this)->Set_5BE8D0(p);
     ((T49FPanel*)this)->SetInt_5BFB20(p);
-    field_0c = (int)p;
+    focusPanel_0c = (int)p;
     return 1;
 }
 
 // 0x49F960 — unlink the node registered under the given name, run the panel's
 // deleting destructor and free the node. 1 when a node was removed.
 MATCH_FUNC(0x49F960)
-int C_cluster_49F630::M_49F960(const char* name)
+int C_cluster_49F630::DestroyPanel_49F960(const char* name)
 {
     if (name == 0)
         return 0;
-    S49FA50Node* node = M_49FA50(name);
+    S49FA50Node* node = FindNode_49FA50(name);
     if (node == 0)
         return 0;
     count_18--;
-    node->field_4->field_8 = node->field_8;
-    node->field_8->field_4 = node->field_4;
-    if (node->field_0)
-        node->field_0->Vt_00(1);
+    node->prev_4->next_8 = node->next_8;
+    node->next_8->prev_4 = node->prev_4;
+    if (node->panel_0)
+        node->panel_0->Vt_00(1);
     sub_5F90B0(node);
     return 1;
 }
@@ -324,25 +324,25 @@ void T49FB00Obj::SetIndex_5BE8D0(int index)
 {
     ((S5BE940*)this)->SetIndex_5BE8D0(index);
 }
-void C_cluster_49F630::Set_5BE8D0(int index)
+void C_cluster_49F630::SetCapturePanel_5BE8D0(int index)
 {
     ((S5BE940*)this)->SetIndex_5BE8D0(index);
 }
 
 MATCH_FUNC(0x49FA50)
-S49FA50Node* C_cluster_49F630::M_49FA50(const char* name)
+S49FA50Node* C_cluster_49F630::FindNode_49FA50(const char* name)
 {
     if (name == 0)
         return 0;
-    S49FA50Node* n = head_14->field_8;
+    S49FA50Node* n = head_14->next_8;
     while (n != head_14)
     {
-        if (strcmp((char*)n->field_0->Get_4A2060(), name) == 0)
+        if (strcmp((char*)n->panel_0->Get_4A2060(), name) == 0)
             break;
-        n = n->field_8;
+        n = n->next_8;
     }
     if (n != head_14 &&
-        strcmp((char*)n->field_0->Get_4A2060(), name) == 0)
+        strcmp((char*)n->panel_0->Get_4A2060(), name) == 0)
         return n;
     return 0;
 }
@@ -350,12 +350,12 @@ S49FA50Node* C_cluster_49F630::M_49FA50(const char* name)
 // 0x49F9C0 — 1 when the key's +0x1C name is present in the +0x14 list, 0 for
 // a null key or a missed lookup.
 MATCH_FUNC(0x49F9C0)
-int C_cluster_49F630::M_49F9C0(T49F650Key* key)
+int C_cluster_49F630::HasPanel_49F9C0(T49F650Key* key)
 {
     if (key != 0)
     {
         const char* name = (const char*)key->Get_4A2060();
-        if (M_49FA50(name) != 0)
+        if (FindNode_49FA50(name) != 0)
             return 1;
     }
     return 0;
@@ -367,7 +367,7 @@ int C_cluster_49F630::M_49F9C0(T49F650Key* key)
 extern int g_664528;
 extern void (__stdcall *g_61C2CC)(int a1);
 MATCH_FUNC(0x49FB00)
-void C_cluster_49F630::M_49FB00(int panel, int a2)
+void C_cluster_49F630::SwitchPanel_49FB00(int panel, int a2)
 {
     T49FB00Obj* obj = (T49FB00Obj*)panel;
     obj->SetIndex_5BE8D0(current_10);
@@ -378,7 +378,7 @@ void C_cluster_49F630::M_49FB00(int panel, int a2)
     ((T49FB00Obj*)current_10)->Vt_08(2);
     g_61C2CC(g_664528);
     if (a2)
-        M_49F8E0();
+        RefreshFocus_49F8E0();
 }
 
 // 0x49FF20 — when the +0xACC handle is live, clear it, enumerate into the
@@ -433,9 +433,9 @@ void C_cluster_49F630::Clear_49FFC0()
 MATCH_FUNC(0x49FFD0)
 void C_cluster_49F630::Slot00_49FFD0()
 {
-    for (S49FA50Node* n = head_14->field_8; n != 0 && n != head_14; n = n->field_8) {
-        if (n->field_0)
-            ((T49FPanel*)n->field_0)->Vt_E0();
+    for (S49FA50Node* n = head_14->next_8; n != 0 && n != head_14; n = n->next_8) {
+        if (n->panel_0)
+            ((T49FPanel*)n->panel_0)->Vt_E0();
     }
 }
 
@@ -444,8 +444,8 @@ MATCH_FUNC(0x4A0000)
 int C_cluster_49F630::Slot01_4A0000()
 {
     int r = 1;
-    for (S49FA50Node* n = head_14->field_8; n != 0 && n != head_14; n = n->field_8) {
-        if (n->field_0 && !((T49FPanel*)n->field_0)->Vt_E4())
+    for (S49FA50Node* n = head_14->next_8; n != 0 && n != head_14; n = n->next_8) {
+        if (n->panel_0 && !((T49FPanel*)n->panel_0)->Vt_E4())
             r = 0;
     }
     return r;
@@ -480,11 +480,11 @@ public:
 MATCH_FUNC(0x4A00B0)
 void C_cluster_49F630::Mark_4A00B0()
 {
-    S49FA50Node* n = head_14->field_8;
+    S49FA50Node* n = head_14->next_8;
     while (n != head_14) {
-        S4A00B0Inner* q = (S4A00B0Inner*)n->field_0;
+        S4A00B0Inner* q = (S4A00B0Inner*)n->panel_0;
         if (q != 0)
             q->field_f7 = 1;
-        n = n->field_8;
+        n = n->next_8;
     }
 }

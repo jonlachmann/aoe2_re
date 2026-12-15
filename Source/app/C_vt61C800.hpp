@@ -79,12 +79,12 @@ public:
     T61C800Unit* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[0x20 - 0x0d];
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
+    float targetX_20;               // +0x20
+    float targetY_24;               // +0x24
+    float targetZ_28;               // +0x28
     char pad_2c[4];
     T61C800Target* target_30;     // +0x30
-    T61C800List* list_34;         // +0x34
+    T61C800List* subActions_34;         // +0x34
 
     C_vt61C800* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
     C_vt61C800* Init_4039E0(int a1, int a2, int a3, int a4, int a5);   // 0x4039E0 ctor body

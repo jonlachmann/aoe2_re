@@ -98,7 +98,7 @@ void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(in
 // nullary functions ("true" 0x5532F0, "false" 0x409A10, "cheats-enabled"
 // 0x5542B0), so fn_10 is called with no arguments.
 MATCH_FUNC(0x4106F0)
-void C_cluster_40F0C0_Op::M_4106F0()
+void C_cluster_40F0C0_Op::Refresh_4106F0()
 {
     if (kind_00 == 3)
         value_08 = ((int (*)())fn_10)();
@@ -373,11 +373,11 @@ int C_cluster_40F0C0::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* o
 {
 #ifndef MATCHED_NATIVE
     int i;
-    field_1D8 = ctx;
-    field_3FC = a4;
+    ctx_1D8 = ctx;
+    errorOut_3FC = a4;
     fn_F70 = fn;
     field_1DC = 0;
-    field_1E0 = 1;
+    loadFlag_1E0 = 1;
     inc_depth = 0;
     field_EA4 = 0;
     memset(inc, 0, sizeof(inc));
@@ -451,15 +451,15 @@ MATCH_FUNC(0x40F0C0)
 short C_cluster_40F0C0::Intern_40F0C0(const char* name)
 {
 #ifndef MATCHED_NATIVE
-    C_cluster_40F0C0_Sym* s = symtabs[field_1D8]->Find_52C8C0(name, 4);
+    C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, 4);
     if (s)
         return s->id;
-    int id = ((C_cluster_40E1C0*)this)->AddId_40E1C0(field_1D8);
+    int id = ((C_cluster_40E1C0*)this)->AddId_40E1C0(ctx_1D8);
     if (id != -1) {
         C_cluster_40F0C0_SymVal v;
         v.kind = 4;
         v.id = id;
-        symtabs[field_1D8]->Insert_52C7B0(name, &v);
+        symtabs[ctx_1D8]->Insert_52C7B0(name, &v);
     }
     return id;
 #else
@@ -472,7 +472,7 @@ MATCH_FUNC(0x40F130)
 C_cluster_40F0C0_Sym* C_cluster_40F0C0::Lookup_40F130(const char* name, int kind)
 {
 #ifndef MATCHED_NATIVE
-    C_cluster_40F0C0_Sym* s = symtabs[field_1D8]->Find_52C8C0(name, kind);
+    C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, kind);
     if (!s)
         s = syms.Find_52C8C0(name, kind);
     return s;
@@ -704,7 +704,7 @@ int C_cluster_40F0C0::Leaf_40F4F0()
         }
         int v;
         if (state == 4) {
-            if (field_1E0) {
+            if (loadFlag_1E0) {
                 v = String_40DFE0(token);
                 if (v == -1) {
                     Error_410570(0x15, 0);
@@ -884,10 +884,10 @@ int C_cluster_40F0C0::Form_40F8D0()
         if (!Rule_4101D0())
             return 0;
         field_1DC = 1;
-        if (!field_1E0)
+        if (!loadFlag_1E0)
             return 1;
-        rule.field_4 = 1;
-        if (AddRule_40E100(field_1D8, field_1D4, &rule) == -1) {
+        rule.active_4 = 1;
+        if (AddRule_40E100(ctx_1D8, field_1D4, &rule) == -1) {
             Error_410570(6, 0);
             return 0;
         }
@@ -928,9 +928,9 @@ int C_cluster_40F0C0::Form_40F8D0()
         }
         if (!Close_40F170())
             return 0;
-        if (!field_1E0)
+        if (!loadFlag_1E0)
             return 1;
-        r = AddConst_40EC20(field_1D8, buf, v);
+        r = AddConst_40EC20(ctx_1D8, buf, v);
         if (!r) {
             Error_410570(r, buf);
             return 0;
@@ -979,9 +979,9 @@ int C_cluster_40F0C0::Directive_40FCD0()
         if (Lookup_40F130(t, 5))
             def = 1;
         if (kind == 1)
-            field_1E0 = field_1E0 && def;
+            loadFlag_1E0 = loadFlag_1E0 && def;
         else
-            field_1E0 = field_1E0 && !def;
+            loadFlag_1E0 = loadFlag_1E0 && !def;
         break;
     }
     case 3:
@@ -989,7 +989,7 @@ int C_cluster_40F0C0::Directive_40FCD0()
             Error_410570(0x17, 0);
             return 0;
         }
-        field_1E0 = Top_40F4C0() && !field_1E0;
+        loadFlag_1E0 = Top_40F4C0() && !loadFlag_1E0;
         break;
     case 4:
         if (Empty_40F4A0()) {
@@ -1129,7 +1129,7 @@ int C_cluster_40F0C0::Rule_4101D0()
                     Error_410570(0xe, 0);
                     return 0;
                 }
-                if (field_1E0)
+                if (loadFlag_1E0)
                     field_1D4 = Intern_40F0C0(token);
             } else {
                 break;
@@ -1221,7 +1221,7 @@ void C_cluster_40F0C0::Push_410430()
 MATCH_FUNC(0x410500)
 void C_cluster_40F0C0::PushCond_410500()
 {
-    cond_stack[field_EA4] = field_1E0;
+    cond_stack[field_EA4] = loadFlag_1E0;
     field_EA4++;
 }
 
@@ -1253,31 +1253,31 @@ MATCH_FUNC(0x410570)
 void C_cluster_40F0C0::Error_410570(int code, const char* msg)
 {
 #ifndef MATCHED_NATIVE
-    if (field_3FC == 0)
+    if (errorOut_3FC == 0)
         return;
     if (name_3f4)
-        strcpy(((E410570*)field_3FC)->file, name_3f4);
+        strcpy(((E410570*)errorOut_3FC)->file, name_3f4);
     else
-        strcpy(((E410570*)field_3FC)->file, (char*)0x662be0);
+        strcpy(((E410570*)errorOut_3FC)->file, (char*)0x662be0);
     switch (code) {
     case 0: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
     case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
     case 19: case 20: case 21: case 23: case 24: case 26:
-        ((E410570*)field_3FC)->line_104 = line_no;
+        ((E410570*)errorOut_3FC)->line_104 = line_no;
         break;
     case 1: case 18:
-        ((E410570*)field_3FC)->line_104 = -1;
+        ((E410570*)errorOut_3FC)->line_104 = -1;
         break;
     default:
         code = 0x16;
-        ((E410570*)field_3FC)->line_104 = -1;
+        ((E410570*)errorOut_3FC)->line_104 = -1;
         break;
     }
     if (msg)
-        strcpy(((E410570*)field_3FC)->msg, msg);
+        strcpy(((E410570*)errorOut_3FC)->msg, msg);
     else
-        strcpy(((E410570*)field_3FC)->msg, (char*)0x662be0);
-    ((E410570*)field_3FC)->code_188 = code;
+        strcpy(((E410570*)errorOut_3FC)->msg, (char*)0x662be0);
+    ((E410570*)errorOut_3FC)->code_188 = code;
 #endif
 }
 
@@ -1319,7 +1319,7 @@ char* C_cluster_40F0C0_Rule::Reset_411940()
 {
     ((short*)&this->pad_8)[0] = -1;   // +0x08
     this->field_0 = 0;
-    this->field_4 = 0;
+    this->active_4 = 0;
     ((short*)&this->pad_8)[1] = -1;   // +0x0A
     this->lhs_end = 0;
     this->rhs_end = 0;

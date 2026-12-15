@@ -14,7 +14,7 @@ public:
     virtual void Vt_02();
     virtual void Vt_03();
     virtual void Vt_04();
-    virtual void Vt_05();
+    virtual void SetActive_14();
     virtual void Vt_06();
     virtual void Vt_07();
     virtual void Vt_08();
@@ -70,7 +70,7 @@ public:
     virtual void Vt_58();
     virtual void Vt_59();
     virtual void Vt_60();
-    virtual void Vt_61(int a1);  // +0xF4
+    virtual void SetState_F4(int a1);  // +0xF4
 };
 
 // Button controls at +0x8A4.. (slot +0x14, 0x4BBA80 colour setter).
@@ -81,8 +81,8 @@ public:
     virtual void Vt_02();
     virtual void Vt_03();
     virtual void Vt_04();
-    virtual void Vt_05(int a1);   // +0x14
-    void M_4BBA80(int color, int a2);
+    virtual void SetActive_14(int a1);   // +0x14
+    void SetTextColors_4BBA80(int color, int a2);
 };
 
 class T4ED280Self {
@@ -92,7 +92,7 @@ public:
     virtual void Vt_02();
     virtual void Vt_03();
     virtual void Vt_04();
-    virtual void Vt_05();
+    virtual void SetActive_14();
     virtual void Vt_06();
     virtual void Vt_07();
     virtual void Vt_08();
@@ -148,7 +148,7 @@ public:
     virtual void Vt_58();
     virtual void Vt_59();
     virtual void Vt_60();
-    virtual void Vt_61();
+    virtual void SetState_F4();
     virtual void Vt_62();
     virtual void Vt_63();
     virtual void Vt_64();
@@ -161,13 +161,13 @@ public:
     virtual void Vt_71();
     virtual int Vt_72(__int16** a1, __int16** a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);  // +0x120
     char pad_04[0x8a4 - 4];
-    T4ED280Ctl* field_8a4[11];    // +0x8A4 screen buttons
+    T4ED280Ctl* buttons_8a4[11];    // +0x8A4 screen buttons
     char pad_8d0[0x938 - 0x8d0];
-    int* field_938;               // +0x938 resolution panel title
-    int* field_93c[3];            // +0x93C resolution row labels
+    int* resTitle_938;               // +0x938 resolution panel title
+    int* resLabels_93c[3];            // +0x93C resolution row labels
     int* field_948;               // +0x948 panel title control
     int* field_94c[3];            // +0x94C row label controls
-    int* field_958[3];            // +0x958
+    int* resRadios_958[3];            // +0x958
     int* field_964[3];            // +0x964 row button controls (S4AF400)
     char pad_970[0x978 - 0x970];
     int field_978[1];             // +0x978 address passed as an argument
@@ -180,12 +180,12 @@ public:
     T4ED280Ctl* field_998;        // +0x998
     T4ED280Ctl* field_99c;        // +0x99C
 
-    void M_4ED280();
-    void M_4ED180();
-    void M_4ED000();
-    void M_4ED310(int a1);
-    void M_4ED630(int a1);
-    void M_4F22F0(int* ctl, int a2);
+    void BuildOptions_4ED280();
+    void BuildPanel948_4ED180();
+    void BuildResolutionPanel_4ED000();
+    void ActivateGroup_4ED310(int a1);
+    void ActivateButtons_4ED630(int a1);
+    void EnableRowButton_4F22F0(int* ctl, int a2);
 };
 #include "game/T4ED280Global.hpp"
 

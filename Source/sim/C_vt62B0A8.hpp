@@ -9,6 +9,7 @@
 // 0x59B8A0, 0x214 bytes). The type-70 base part (+0x000..+0x1B7) is
 // C_vt62B198 (its loader 0x597CE0 in sim/S7CE0.cpp).
 
+// engine: TRIBE_Master_Building_Object (type 80)
 class C_vt62B0A8 : public C_vt62B198 {
 public:
     GPTR(void) f1b8;        // +0x1b8
@@ -43,11 +44,11 @@ public:
     int Read_596720(void* f, int a2, int a3, int a4);
     int Load_5968C0(int fd, void** tbl, int a3, int a4);
     void Copy_596A70(C_vt62B0A8* src);
-    void Vt_596BD0(float v, int id);
-    void Vt_596C00(float v, int id);
+    void Set_596BD0(float v, int id);
+    void Add_596C00(float v, int id);
     void Save_596C80(int fd);
-    void* Vt_596E50(int a1, int a2, int a3, int a4, int a5);
-    void* Vt_596ED0(int a1, int a2, int a3, int a4);
+    void* Make_596E50(int a1, int a2, int a3, int a4, int a5);
+    void* Make_596ED0(int a1, int a2, int a3, int a4);
     C_vt62B0A8* Clone_596F50();
     void Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6, int outline,
                      unsigned char color);   // slot +0x38

@@ -48,44 +48,44 @@ struct DmGroup { char pad_00[0x33c]; int kind_33c; };
 
 class DmObj {
 public:
-    virtual void v000();
+    virtual void Del();
     virtual void v004();
-    virtual void v008();
-    virtual void v00c();
-    virtual void v010();
-    virtual void v014();
-    virtual void v018();
-    virtual void v01c();
-    virtual void v020();
-    virtual void v024();
-    virtual void v028();
+    virtual void Destroy_526CA0();
+    virtual void Draw_0C();
+    virtual void DrawShadow_10();
+    virtual void DrawObj_14();
+    virtual void DrawPost_18();
+    virtual void DrawPre_1C();
+    virtual void DrawBox_20();
+    virtual void Update_4088C0();
+    virtual void UpdateDamage_28();
     virtual void v02c();
     virtual void v030();
-    virtual void v034();
-    virtual void v038();
-    virtual void v03c();
-    virtual void v040();
-    virtual void v044();
+    virtual void Unplace_34();
+    virtual void SetLocation_48CF00();
+    virtual void SetZ_52A340();
+    virtual void SetGraphic_52A380();
+    virtual void SpriteGraphic_44();
     virtual void v048();
     virtual void v04c();
-    virtual void v050();
-    virtual void v054();
-    virtual void v058();
+    virtual void SetHp_50();
+    virtual void AddHp_54();
+    virtual void MulHp_58();
     virtual void v05c();
     virtual void v060();
-    virtual void v064();
-    virtual void v068();
-    virtual void v06c();
+    virtual void SetState_52AC50();
+    virtual void NotifyVis_68();
+    virtual void TrackVis_6C();
     virtual void v070();
-    virtual void v074();
-    virtual void v078();
-    virtual void v07c();
-    virtual void v080();
+    virtual void ZeroHp_74();
+    virtual void Damage_78();
+    virtual void Sum_7C();
+    virtual void Turn_48E940();
     virtual void v084();
-    virtual void v088();
-    virtual void v08c();
+    virtual void Set_52B330();
+    virtual void SetAttr_52B350();
     virtual void v090();
-    virtual void v094();
+    virtual void Heal_94();
     virtual void v098();
     virtual void v09c();
     virtual void v0a0();
@@ -94,65 +94,65 @@ public:
     virtual void v0ac();
     virtual void v0b0();
     virtual void v0b4();
-    virtual void v0b8();
-    virtual void v0bc();
+    virtual void Wrap_408660();
+    virtual void Wrap_408670();
     virtual void v0c0();
-    virtual void v0c4();
+    virtual void Corpse_529AB0();
     virtual void v0c8();
-    virtual void v0cc();
-    virtual void v0d0();
+    virtual void AddWorker_CC();
+    virtual void Dec_41A410();
     virtual void v0d4();
     virtual void v0d8();
-    virtual void v0dc();
-    virtual void v0e0();
+    virtual void CanAttach_DC();
+    virtual void Attach_E0();
     virtual void v0e4();
-    virtual void v0e8();
-    virtual void v0ec();
-    virtual void v0f0();
-    virtual void v0f4();
-    virtual void v0f8();
+    virtual void Attach_E8();
+    virtual void Detach_EC();
+    virtual void Explore_F0();
+    virtual void Unexplore_F4();
+    virtual void Spans_F8();
     virtual void v0fc();
     virtual void v100();
     virtual char V104();
-    virtual void v108();
-    virtual void v10c();
-    virtual void v110();
-    virtual void v114();
-    virtual void v118();
-    virtual void v11c();
-    virtual void v120();
+    virtual void SetByte_52BC90();
+    virtual void Get_407B90();
+    virtual void Get_407C70();
+    virtual void Get_407C80();
+    virtual void Get_48E2D0();
+    virtual void Get_474800();
+    virtual void Get_4747F0();
     virtual void v124();
     virtual void v128();
     virtual void v12c();
-    virtual void v130();
-    virtual void v134();
+    virtual void CanStand_48D680();
+    virtual void CanStand_48D580();
     virtual void v138();
-    virtual void v13c();
+    virtual void Get_407BB0();
     virtual void v140();
     virtual void v144();
-    virtual void v148();
+    virtual void SetByte_48E330();
     virtual void v14c();
     virtual char V150();
     virtual void v154();
     virtual void v158();
     virtual void v15c();
-    virtual void v160();
+    virtual void Get_408BC0();
     virtual char V164();
     int id_04;                    // +0x04
     DmMaster* master_08;          // +0x08
     DmPlayer* owner_0c;    // +0x0C
     char pad_10[0x1c - 0x10];
-    void* sprite_1c;              // +0x1C
+    void* tile_1c;              // +0x1C
     char pad_20[0x24 - 0x20];
     DmSub24* sub_24;              // +0x24
     char pad_28[0x36 - 0x28];
-    unsigned char flags_36;       // +0x36
+    unsigned char selected_36;       // +0x36
     char pad_37[0x38 - 0x37];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
     char pad_44[0x48 - 0x44];
-    unsigned char hidden_48;      // +0x48
+    unsigned char object_state_48;      // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
     char pad_4f[0x78 - 0x4f];
@@ -296,6 +296,7 @@ public:
     void M_4DA590(int v);
 };
 
+// engine: diam_map ("diam_map::draw*" asserts in 0x444370..0x444D30 and 0x5C3730)
 class C_diam_map {
 public:
     char pad_000[0x0c];
@@ -363,9 +364,9 @@ public:
     void M_5C3200();
     void AddPing_5C3260(DmObj* obj, int notify);
     void JumpPing_5C3660();
-    void M_5C41F0(short x, short y, int color, short size);
+    void DrawX_5C41F0(short x, short y, int color, short size);
     void DrawTile_5C42D0(short x, short y, int direct, unsigned char color);
-    void M_5C47E0(DmObj* obj, unsigned char color, int c2, int c3);
+    void DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, int c3);
     void DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag);
     void DrawObjects_5C3730();    // "diam_map::draw_objects"
     int Click_5C4C00(int left, int a1, int a2, int a3, int a4); // 0x5C4C00

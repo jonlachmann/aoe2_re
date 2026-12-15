@@ -26,51 +26,51 @@ public:
     char pad_000[0x6c];
     int field_6c;
     char pad_070[0xf8 - 0x70];
-    int field_f8;                  // +0xF8 message state (1..5)
+    int state_f8;                  // +0xF8 message state (1..5)
     char text_fc[0x200];           // +0xFC message text
-    int field_2fc;                 // +0x2FC shown
-    int field_300;                 // +0x300 timer start (timeGetTime)
-    int field_304;                 // +0x304 timer period
-    int field_308;                 // +0x308 font
+    int hasText_2fc;                 // +0x2FC shown
+    int timerStart_300;                 // +0x300 timer start (timeGetTime)
+    int timerPeriod_304;                 // +0x304 timer period
+    int font_308;                 // +0x308 font
     int field_30c;                 // +0x30C
     int field_310;                 // +0x310
     unsigned char color_314;       // +0x314 text colour (0x4B6C60)
     unsigned char shadow_315;      // +0x315 shadow colour
     char pad_316[0x318 - 0x316];
-    int field_318;                 // +0x318 colours from the player palette
-    int field_31c;                 // +0x31C text colour
-    int field_320;                 // +0x320 shadow colour
-    int field_324;                 // +0x324 horizontal align (3 = centre, 4 = right)
-    int field_328;                 // +0x328 vertical align (1 = bottom, 4 = centre)
-    int field_32c;                 // +0x32C word-break when the text is too wide
+    int playerColors_318;                 // +0x318 colours from the player palette
+    int textColor_31c;                 // +0x31C text colour
+    int shadowColor_320;                 // +0x320 shadow colour
+    int hAlign_324;                 // +0x324 horizontal align (3 = centre, 4 = right)
+    int vAlign_328;                 // +0x328 vertical align (1 = bottom, 4 = centre)
+    int wordBreak_32c;                 // +0x32C word-break when the text is too wide
     int field_330;                 // +0x330
-    int field_334;                 // +0x334 draw area (redraw through 0x4B7850)
-    int field_338[4];              // +0x338 image-buffer rect (0x4B7850 clip)
-    int field_348[4];              // +0x348 source rect for the cached blit
-    int field_358;                 // +0x358 blit x
-    int field_35c;                 // +0x35C blit y
-    int field_360;                 // +0x360 blit right
-    int field_364;                 // +0x364 blit bottom
+    int drawArea_334;                 // +0x334 draw area (redraw through 0x4B7850)
+    int imageRect_338[4];              // +0x338 image-buffer rect (0x4B7850 clip)
+    int savedRect_348[4];              // +0x348 source rect for the cached blit
+    int blitX_358;                 // +0x358 blit x
+    int blitY_35c;                 // +0x35C blit y
+    int blitRight_360;                 // +0x360 blit right
+    int blitBottom_364;                 // +0x364 blit bottom
     char pad_368[0x370 - 0x368];
     int field_370;                 // +0x370 (cleared by 0x4B70F0)
     int field_374;                 // +0x374
     int field_378;                 // +0x378
     int field_37c;                 // +0x37C
     int field_380;                 // +0x380
-    int field_384;                 // +0x384 pending id, -1 = none
-    unsigned long field_388;       // +0x388 last 1 s poll time
+    int soundId_384;                 // +0x384 pending id, -1 = none
+    unsigned long lastPoll_388;       // +0x388 last 1 s poll time
     T4B77B0Msg* queue_38c;         // +0x38C queued messages
-    C_cluster_4B7720* field_390;   // +0x390 sibling message panel
-    C_cluster_4B7720* field_394;   // +0x394 sibling message panel
-    void Set_4B6F80(int state, char* text, int color, int shadow, int font,
+    C_cluster_4B7720* sibling1_390;   // +0x390 sibling message panel
+    C_cluster_4B7720* sibling2_394;   // +0x394 sibling message panel
+    void ShowMessage_4B6F80(int state, char* text, int color, int shadow, int font,
                     int a6, int a7, int a8, int a9, int a10, int a11);
-    int Draw_4B7850();
+    int RenderToImageBuffer_4B7850();
     void Draw_4B7170();
-    int M_4B7650();
-    int M_4B7720();
-    void M_4B70F0();
-    void M_4B7730();
-    void M_4B77B0();
+    int Tick_4B7650();
+    int GetQueueTime_4B7720();
+    void Hide_4B70F0();
+    void ShowNextQueued_4B7730();
+    void ShowQueued_4B77B0();
     void M_4B6C60(int state, char* text, unsigned char color, unsigned char shadow,
                   int font, int a6, int a7, int a8, char* a9, int a10);
 };

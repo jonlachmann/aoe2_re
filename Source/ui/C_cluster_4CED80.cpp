@@ -98,7 +98,7 @@ int C_cluster_4CED80::Get_5C1A00(int a2)
 // 0x5C21A0 — any of the 16 slots (0x4CEDC0 active) has one of its 12
 // entries set (0x5C1A00 after selecting the slot with 0x5C1410).
 MATCH_FUNC(0x5C21A0)
-int C_cluster_4CED80::M_5C21A0()
+int C_cluster_4CED80::AnyActive_5C21A0()
 {
     for (int i = 0; i < 0x10; i++) {
         if (Get_4CEDC0(i)) {

@@ -368,7 +368,7 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     char path[260];
     int i;
 
-    ((C_vt621F6C*)this)->M_4A0460(a1, a2, a3, a4, a5, a6, a7);
+    ((C_vt621F6C*)this)->Setup_4A0460(a1, a2, a3, a4, a5, a6, a7);
     this->area_100 = 0;
     this->f104 = a8;
     this->start_x = 0;
@@ -378,11 +378,11 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     this->last_x = -9999.0f;
     this->last_y = -9999.0f;
     this->mode = 0;
-    this->f15c = GetStockObject(6);
-    this->f160 = CreatePen(0, 1, 0xff);
-    this->f164 = GetStockObject(5);
+    this->white_pen_15c = GetStockObject(6);
+    this->red_pen_160 = CreatePen(0, 1, 0xff);
+    this->null_brush_164 = GetStockObject(5);
     sprintf_5FCE14(path, "%s.shp", name);
-    this->f168 = new T51E7F0Entry("g_wtr.slp", 0x3a9a);
+    this->water_168 = new T51E7F0Entry("g_wtr.slp", 0x3a9a);
     this->Sub_5D25C0();
     for (i = 0; i < 5; i++) {
         this->hit_pool[i] = (ViewHit*)calloc_5F8FF0(0x40, 0x14);
@@ -605,7 +605,7 @@ void C_view::Sub_5D28D0()
         if (len == 0) {
             pattern_4b0[i4] = 0;
         } else {
-            pattern_4b0[i4] = operator new(len);
+            pattern_4b0[i4] = (unsigned char*)operator new(len);
             if (!f->Read_4BEEB0(pattern_4b0[i4], len))
                 goto done;
         }
@@ -815,18 +815,18 @@ char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
 {
     TShapeRow* fr = &dst->rows_10[df];
-    int* drow = (int*)((char*)dst->field_0c + fr->field_00);
-    int* arow = (int*)((char*)a->field_0c + a->rows_10[af].field_00);
-    int* brow = (int*)((char*)b->field_0c + b->rows_10[bf].field_00);
+    int* drow = (int*)((char*)dst->slp_0c + fr->field_00);
+    int* arow = (int*)((char*)a->slp_0c + a->rows_10[af].field_00);
+    int* brow = (int*)((char*)b->slp_0c + b->rows_10[bf].field_00);
     int* bits = blends_550[mode].bits;
     int mask = edge_mask_8a4[edge];
     if (shift > 0 && (mask & 0xffff))
         mask = ((mask & 0xffff) << shift) | (mask & 0xffff0000);
     int k = 0;
     for (int y = 0; y < dst->rows_10[df].height_14; y++) {
-        unsigned char* out = (unsigned char*)dst->field_0c + drow[y];
-        unsigned char* pa = (unsigned char*)a->field_0c + arow[y];
-        unsigned char* pb = (unsigned char*)b->field_0c + brow[y];
+        unsigned char* out = (unsigned char*)dst->slp_0c + drow[y];
+        unsigned char* pa = (unsigned char*)a->slp_0c + arow[y];
+        unsigned char* pb = (unsigned char*)b->slp_0c + brow[y];
         int w = row_w_7e0[y];
         if (w <= 0x3f) {
             *out++ = (unsigned char)(w << 2);
@@ -869,9 +869,9 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
 #ifndef MATCHED_NATIVE
     unsigned char** icm = icm_378;
     TShapeRow* fr = &dst->rows_10[df];
-    int* drow = (int*)((char*)dst->field_0c + fr->field_00);
-    int* arow = (int*)((char*)a->field_0c + a->rows_10[af].field_00);
-    int* brow = (int*)((char*)b->field_0c + b->rows_10[bf].field_00);
+    int* drow = (int*)((char*)dst->slp_0c + fr->field_00);
+    int* arow = (int*)((char*)a->slp_0c + a->rows_10[af].field_00);
+    int* brow = (int*)((char*)b->slp_0c + b->rows_10[bf].field_00);
     int ids[4];
     unsigned char* alpha[4];
     bf = 0;   // n lives in the dead bf home, as in the original
@@ -888,9 +888,9 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
     int& n = bf;
     int k = 0;
     for (int y = 0; y < dst->rows_10[df].height_14; y++) {
-        unsigned char* out = (unsigned char*)dst->field_0c + drow[y];
-        unsigned char* pa = (unsigned char*)a->field_0c + arow[y];
-        unsigned char* pb = (unsigned char*)b->field_0c + brow[y];
+        unsigned char* out = (unsigned char*)dst->slp_0c + drow[y];
+        unsigned char* pa = (unsigned char*)a->slp_0c + arow[y];
+        unsigned char* pb = (unsigned char*)b->slp_0c + brow[y];
         int w = row_w_7e0[y];
         if (w <= 0x3f) {
             *out++ = (unsigned char)(w << 2);
@@ -1001,7 +1001,7 @@ char C_view::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* p
     int idx = t->height;
     map->Update_483080(t);
     T51E7F0Entry* pic = t->pic;
-    char* data = (char*)pic->field_0c;
+    char* data = (char*)pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
     void* filt = filter_3e0[idx];
@@ -1157,7 +1157,7 @@ char C_view::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* p
     int idx = t->height;
     map->Update_483080(t);
     T51E7F0Entry* pic = t->pic;
-    char* data = (char*)pic->field_0c;
+    char* data = (char*)pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
     void* filt = filter_3e0[idx];
@@ -1279,7 +1279,7 @@ char C_view::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
     int idx = t->height;
     map->Update_483080(t);
     T51E7F0Entry* pic = t->pic;
-    char* data = (char*)pic->field_0c;
+    char* data = (char*)pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
     void* loq = loq_424[idx];
@@ -1363,7 +1363,7 @@ void C_view::FlashTick_5D3A00()
         if (f->used) {
             ViewObject* o = 0;
             if (f->id >= 0)
-                o = f108->objs[f->id];
+                o = table_108->objs[f->id];
             if (o == 0) {
                 f->used = 0;
                 num_flash_370--;
@@ -1414,15 +1414,15 @@ void C_view::Flash_5D3AA0(int id, int ms, int kind, int clear)
 MATCH_FUNC(0x5D3B30)
 void C_view::SetPos_5D3B30(int x, int y, int w, int h)
 {
-    ((C_vt621F6C*)this)->M_4A0630(x, y, w, h);
+    ((C_vt621F6C*)this)->SetPosSize_4A0630(x, y, w, h);
     this->Sub_5D3F00();
     this->Sub_5D3CF0();
     this->last_x = -9999.0f;
     this->last_y = -9999.0f;
-    delete (TClipSpan*)this->f18c;
+    delete (TClipSpan*)this->clip_18c;
     delete (TClipSpan*)this->f190;
     delete (TClipSpan*)this->f194;
-    this->f18c = (int)new TClipSpan(w, h);
+    this->clip_18c = (int)new TClipSpan(w, h);
     this->f190 = (int)new TClipSpan(w, h);
     this->f194 = (int)new TClipSpan(w, h);
     if (g_66db7c && w > 0 && h > 0) {
@@ -1452,7 +1452,7 @@ int C_view::Sub_5D3CF0()
     if (this->back == 0) {
         this->back = (ViewDrawArea*)new TDrawArea("Terrain Buffer", 0);
         if (this->back)
-            ((TDrawArea*)this->back)->M_45FB60((int)this->render_area->sys, this->pnl_wid,
+            ((TDrawArea*)this->back)->Attach_45FB60((int)this->render_area->sys, this->pnl_wid,
                                                this->pnl_hgt, 1, 0);
     }
     if (this->back && this->pnl_hgt > 0) {
@@ -1460,13 +1460,13 @@ int C_view::Sub_5D3CF0()
         this->buf_x = 0;
         this->buf_y = 0;
         this->back->SetOrigin_460570(0, 0);
-        delete this->f348;
-        delete this->f34c;
+        delete this->overlay_348;
+        delete this->overlay_34c;
         int h = this->pnl_hgt + 0x1c2;
-        this->f348 = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
-        this->f34c = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
-        this->f348->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
-        this->f34c->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
+        this->overlay_348 = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
+        this->overlay_34c = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
+        this->overlay_348->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
+        this->overlay_34c->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
     }
     return this->back != 0;
 }
@@ -1477,7 +1477,7 @@ int C_view::Sub_5D3CF0()
 MATCH_FUNC(0x5D3F00)
 void C_view::Sub_5D3F00()
 {
-    if (this->f70 == 0 || this->tile_w == 0 || this->tile_h == 0) {
+    if (this->visible_70 == 0 || this->tile_w == 0 || this->tile_h == 0) {
         this->rows = 0;
         this->cols = 0;
         this->org_x = 0;
@@ -1501,7 +1501,7 @@ void C_view::slot08_5D3FE0(int a)
 {
     ((C_pnl_edit*)this)->Hook_4A08C0(a);
     if (a == 2)
-        f146 = 0;
+        scroll_cache_ok_146 = 0;
 }
 
 // 0x5D4000 — attach the object table: take its map, register with it and copy
@@ -1509,7 +1509,7 @@ void C_view::slot08_5D3FE0(int a)
 MATCH_FUNC(0x5D4000)
 void C_view::SetTable_5D4000(ViewObjTable* t)
 {
-    this->f108 = t;
+    this->table_108 = t;
     if (t) {
         this->map = t->map;
         this->map->M_47C850();
@@ -1547,11 +1547,11 @@ MATCH_FUNC(0x5D40F0)
 void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 {
     if (this->map && g_6645c4->field_1DC != 0x15)
-        this->map->M_47C740(this->f148, this->f14c, this->f150, this->f154, 0);
-    this->f148 = x0;
-    this->f14c = y0;
-    this->f150 = x1;
-    this->f154 = y1;
+        this->map->M_47C740(this->map_left_148, this->map_top_14c, this->map_right_150, this->map_bottom_154, 0);
+    this->map_left_148 = x0;
+    this->map_top_14c = y0;
+    this->map_right_150 = x1;
+    this->map_bottom_154 = y1;
     if (this->map && g_6645c4->field_1DC != 0x15)
         this->map->M_47C740(x0, y0, x1, y1, 0x10);
     ((ViewVt*)this)->SetRedraw_20(1);
@@ -1562,10 +1562,10 @@ void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 MATCH_FUNC(0x5D4190)
 int C_view::GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort)
 {
-    *x0 = this->f148;
-    *y0 = this->f14c;
-    *x1 = this->f150;
-    *y1 = this->f154;
+    *x0 = this->map_left_148;
+    *y0 = this->map_top_14c;
+    *x1 = this->map_right_150;
+    *y1 = this->map_bottom_154;
     if (*x0 == -1 && *y0 == -1 && *x1 == -1 && *y1 == -1)
         return 0;
     if (*x0 < 0)
@@ -1768,7 +1768,7 @@ void C_view::Draw_5D46C0()
     ViewRect dst;
 
     g_77222c = 0;
-    if (this->f108 == 0) {
+    if (this->table_108 == 0) {
         ((ViewVt*)this)->BeginDraw_28(0);
         this->render_area->Fill_460180(&this->render_rect, this->bg_color);
         ((ViewVt*)this)->EndDraw_2c();
@@ -1779,7 +1779,7 @@ void C_view::Draw_5D46C0()
     short old_x = this->start_x;
     short old_y = this->start_y;
     short old_tx = this->start_tx;
-    ((ViewList*)this->f18c)->Sub_523060();
+    ((ViewList*)this->clip_18c)->Sub_523060();
     ((ViewList*)this->f190)->Sub_523060();
     ((ViewList*)this->f194)->Sub_523060();
     int old_sx = this->scroll_x;
@@ -1789,7 +1789,7 @@ void C_view::Draw_5D46C0()
     this->Sub_5D4DC0();
     ((ViewVt*)this)->BeginDraw_28(0);
 
-    if (this->f146 == 1 &&
+    if (this->scroll_cache_ok_146 == 1 &&
         (this->start_tx != old_tx || this->start_ty != old_ty ||
          this->start_x != old_x || this->start_y != old_y)) {
         short dx = this->scroll_x - old_sx;
@@ -1805,7 +1805,7 @@ void C_view::Draw_5D46C0()
             src.bottom = dst.bottom + dy;
             if (src.bottom < dst.top || src.right < dst.left ||
                 dst.bottom < src.top || dst.right < src.left) {
-                this->f146 = 0;
+                this->scroll_cache_ok_146 = 0;
             } else {
                 int adj;
                 int* psx = &this->scroll_x;
@@ -1866,7 +1866,7 @@ void C_view::Draw_5D46C0()
                                                      this->clip_left, this->clip_top);
                     this->f2ec = 0;
                 }
-                this->f348->Scroll_5DCA40(dx, dy);
+                this->overlay_348->Scroll_5DCA40(dx, dy);
 
                 this->buf_x += dx;
                 if (this->buf_x >= this->back->width) {
@@ -1989,14 +1989,14 @@ void C_view::Draw_5D46C0()
         this->Sub_5D5AB0();
         break;
     }
-    if (this->f146 == 0) {
+    if (this->scroll_cache_ok_146 == 0) {
         this->buf_x = 0;
         this->buf_y = 0;
         this->back->SetOrigin_460570(this->buf_x, this->buf_y);
         this->back->Fill_460360(&this->back->rect_28, 0);
     }
     this->DrawView_5D5050(10, this->back);
-    this->f146 = 1;
+    this->scroll_cache_ok_146 = 1;
     ((ViewVt*)this)->EndDraw_2c();
     g_772228++;
 }
@@ -2140,7 +2140,7 @@ void C_view::Preview_5D5210()
     short id = g_6645c4->field_424;
     if (id == -1)
         return;
-    C_vt621110* m = ((ViewWorld*)g_6645c4->M_41F840())->objs_74[id];
+    C_vt621110* m = ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->objs_74[id];
     if (!m)
         return;
     TMousePt41F780 pt;
@@ -2153,7 +2153,7 @@ void C_view::Preview_5D5210()
     short x, y, x0, y0, x1, y1, fg, fh;
     int k;
     int pass;
-    if (g_6645c4->field_1D8 != 7 && m->cls_16 == 0x27) {
+    if (g_6645c4->gameMode_1D8 != 7 && m->cls_16 == 0x27) {
         short cnt0 = 0;
         pass = 0;
         short fx = (short)pk.x;
@@ -2298,32 +2298,32 @@ void C_view::Preview_5D5210()
             g_6645c4->field_424 = gate;
             g_6645c4->field_428 = 0;
             g_6645c4->field_426 = 0;
-            m = ((ViewWorld*)g_6645c4->M_41F840())->objs_74[gate];
+            m = ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->objs_74[gate];
             if (!m)
                 return;
         }
     }
 place:
-    ((C_vt621110_VT*)m)->Snap_28(&pk.x, &pk.y, (S47A930Arg*)f108, 0);
+    ((C_vt621110_VT*)m)->Snap_28(&pk.x, &pk.y, (S47A930Arg*)table_108, 0);
     short sx, sy;
     if (!Screen_5D6000((short)pk.x, (short)pk.y, &sx, &sy, 1))
         return;
-    m->Footprint_47AAE0(f108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
+    m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
-        (S47A080Player*)g_6645c4->M_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
+        (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
         (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
         g_74079C = 5;
     } else {
-        unsigned f = (f108->f10 >> 7) & 7;
+        unsigned f = (table_108->f10 >> 7) & 7;
         if (f < 4)
             f += 0x22;
         else
             f = 0x2a - f;
         g_74079C = (f << 4) | 9;
-        if (res == 9 && g_6645c4->field_1D8 == 7 && g_6645c4->field_1DC == 8) {
-            unsigned f2 = (f108->f10 >> 8) & 3;
+        if (res == 9 && g_6645c4->gameMode_1D8 == 7 && g_6645c4->field_1DC == 8) {
+            unsigned f2 = (table_108->f10 >> 8) & 3;
             if (f2 < 4)
                 f2 += 0x33;
             else
@@ -2333,26 +2333,26 @@ place:
     }
     sx += (x - x1) / 2 + x1;
     sy += (y0 - fh) / 2 + fh;
-    if (m->field_18) {
+    if (m->standing_graphic_18) {
         g_7407A0 = sy;
-        int fl = m->field_B4 & 1;
+        int fl = m->selection_effect_b4 & 1;
         char col = g_65E3C5;
         if (res)
             col = g_65E3C7;
-        if (g_6645c4->field_1DC == 8 && g_6645c4->field_1E0 == 1 && f178) {
-            ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy, f178->owner_0c->f158, f178->f35,
+        if (g_6645c4->field_1DC == 8 && g_6645c4->field_1E0 == 1 && preview_178) {
+            ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy, preview_178->owner_0c->f158, preview_178->f35,
                                             0, fl, col);
         } else {
             int a6 = 0;
             int a5 = 0;
-            if (m->field_18 && (m->field_18->field_70 & 4)) {
-                if (m->field_18->field_60 == 1)
+            if (m->standing_graphic_18 && (m->standing_graphic_18->field_70 & 4)) {
+                if (m->standing_graphic_18->field_60 == 1)
                     a6 = g_6645c4->field_426;
                 else
                     a5 = g_6645c4->field_426;
             }
             ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy,
-                                            ((ViewWorld*)g_6645c4->M_41F840())->f158, a5, a6,
+                                            ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->f158, a5, a6,
                                             fl, col);
         }
     }
@@ -2379,7 +2379,7 @@ void C_view::Sub_5D5AB0()
             pk.y = (float)((int)(pk.y * 0.33333334f) * 3) + 1.0f;
             size = 3;
         } else
-            size = g_6645c4->field_42E;
+            size = g_6645c4->editorBrushSize_42E;
         int x = (int)pk.x;
         int y = (int)pk.y;
         int h = size >> 1;
@@ -2441,7 +2441,7 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
     for (i = 0; i < count; i++) {
         if (g_771f08[i].id == -1)
             continue;
-        obj = f108->objs[g_771f08[i].id];
+        obj = table_108->objs[g_771f08[i].id];
         if (obj == 0 || obj->f48 >= 7)
             continue;
         if (obj->f8->f4 == 0x50 && obj->f1c4 != 0)
@@ -2466,7 +2466,7 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
         for (i = 0; i < count; i++) {
             if (g_771f08[i].id < 0)
                 continue;
-            obj = f108->objs[g_771f08[i].id];
+            obj = table_108->objs[g_771f08[i].id];
             if (obj == 0 || obj->f48 >= 7 || obj->f8->f95 < 2)
                 continue;
             if (map->f8ecd == 0 && ((ViewVt*)this)->IsLocal_f4(obj) == 0 &&
@@ -2500,7 +2500,7 @@ int C_view::Cursor_5D5F30(ViewObject* obj, int mode)
 {
     unsigned char cls = obj->f8->f95;
     int sel;
-    if (f350 && f354 == obj->id_04)
+    if (highlight_on_350 && highlight_id_354 == obj->id_04)
         sel = 1;
     else
         sel = 0;
@@ -2721,14 +2721,14 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
                         if (this->mode == 0x1e) {
                             this->area_100->fd0 = this->f190;
                             g_74079c = 1;
-                            this->area_100->fd0 = this->f18c;
+                            this->area_100->fd0 = this->clip_18c;
                             g_74079c = 0;
                             this->area_100->fd0 = this->area_100->fcc;
                         }
                         if (this->mode == 0x1f) {
                             this->area_100->fd0 = this->f190;
                             g_74079c = 1;
-                            this->area_100->fd0 = this->f18c;
+                            this->area_100->fd0 = this->clip_18c;
                             g_74079c = 0;
                             this->area_100->fd0 = this->area_100->fcc;
                         }
@@ -2846,7 +2846,7 @@ MATCH_FUNC(0x5D8280)
 void C_view::Post_5D8280()
 {
 #ifndef MATCHED_NATIVE
-    if (this->f33c == this->render_area->bits_08
+    if (this->row_bits_33c == this->render_area->bits_08
         && this->num_rows_344 == this->clip_bottom - this->clip_top + 1)
         return;
     int n = this->clip_bottom - this->clip_top + 1;
@@ -3047,7 +3047,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
 {
 #ifndef MATCHED_NATIVE
     int list[10];
-    void* out[16];
+    unsigned char* out[16];
     int heights[8];
     int k;
     unsigned char flags = tile->ba;
@@ -3158,8 +3158,8 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             frame = Frame_5DA280(terrain, 0, c, r);
         } else
             frame = 0;
-        unsigned char* data = (unsigned char*)pic->field_0c
-            + *(int*)((char*)pic->field_0c + pic->rows_10[frame].field_00);
+        unsigned char* data = (unsigned char*)pic->slp_0c
+            + *(int*)((char*)pic->slp_0c + pic->rows_10[frame].field_00);
         int cnt = 0;
         if (g_65e3c0 >= 2) {
             if (tile->terrain) {
@@ -3209,13 +3209,13 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
         switch (g_65e3c0) {
         case 0: Elev_5D3930((ViewElevTile*)tile, data, 1); break;
         case 1: Elev_5D3930((ViewElevTile*)tile, data, 0); break;
-        case 2: Elev_5D37E0((ViewElevTile*)tile, data, (unsigned char*)this->pattern_4b0[kind], (unsigned char**)out, cnt); break;
-        case 3: Elev_5D3630((ViewElevTile*)tile, data, (unsigned char*)this->pattern_4b0[kind], (unsigned char**)out, cnt); break;
+        case 2: Elev_5D37E0((ViewElevTile*)tile, data, this->pattern_4b0[kind], out, cnt); break;
+        case 3: Elev_5D3630((ViewElevTile*)tile, data, this->pattern_4b0[kind], out, cnt); break;
         }
     } else if (shp)
         tile->pic = shp;
 
-    if (g_772208 > 0 && !(flags & 0xdf) && g_6645c4->field_1D8 == 7) {
+    if (g_772208 > 0 && !(flags & 0xdf) && g_6645c4->gameMode_1D8 == 7) {
         if (c % g_772208 == 0)
             flags |= 0x20;
         if (r % g_772208 == 0)
@@ -3283,7 +3283,7 @@ void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsi
             if (flags & 0xa0)
                 g_74079c = 1;
             if (fog) {
-                area_100->fd0 = f18c;
+                area_100->fd0 = clip_18c;
                 shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
             }
             area_100->fd0 = area_100->fcc;
@@ -3528,7 +3528,7 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
     x -= clip_left;
     for (int i = hi; i >= lo; i--)
     {
-        for (ViewHitObj* o = f348->layers[i]; o; o = o->next)
+        for (ViewHitObj* o = overlay_348->layers[i]; o; o = o->next)
         {
             if (o->hidden)
                 continue;
@@ -3703,7 +3703,7 @@ int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int p
     y0 -= clip_top;
     y1 -= clip_top;
     for (int i = hi; i >= lo; i--) {
-        for (ViewHitObj* o = f348->layers[i]; o; o = o->next) {
+        for (ViewHitObj* o = overlay_348->layers[i]; o; o = o->next) {
             if (o->hidden)
                 continue;
             int id = o->id;
@@ -3711,7 +3711,7 @@ int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int p
                 continue;
             if (x0 > o->r || x1 < o->l || y0 > o->b || y1 < o->t)
                 continue;
-            ViewObject* obj = f108->objs[id];
+            ViewObject* obj = table_108->objs[id];
             if (obj == 0)
                 continue;
             if ((player == -1 || obj->owner_0c->f9c == player) && obj->f48 == 2 &&
@@ -4130,7 +4130,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         m = drag_16c;
         if (m == 3) {
             if (Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33 && world)
-                SetRect_5D40F0(f148, f14c, (int)pick.x, (int)pick.y);
+                SetRect_5D40F0(map_left_148, map_top_14c, (int)pick.x, (int)pick.y);
         } else if (m == 4) {
             if (((ViewWorldScroll*)world)->sel_1a4 &&
                 Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
@@ -4228,15 +4228,15 @@ int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
     int tx = (int)pick.x;
     int ty = (int)pick.y;
     Pick_5D5BD0(0x28, 0, x0, y0, &pick, 0);
-    short brush = g_6645c4->field_42E;
+    short brush = g_6645c4->editorBrushSize_42E;
     switch (g_6645c4->field_1DC) {
     case 9:
-        if (down && g_6645c4->field_42A != -1)
-            ((ViewMapVt*)map)->Terrain_10(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->field_42A);
+        if (down && g_6645c4->editorTerrain_42A != -1)
+            ((ViewMapVt*)map)->Terrain_10(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->editorTerrain_42A);
         break;
     case 10:
-        if (down && g_6645c4->field_42C != -1)
-            ((ViewMapVt*)map)->Elev_18(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->field_42C);
+        if (down && g_6645c4->editorElevation_42C != -1)
+            ((ViewMapVt*)map)->Elev_18(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->editorElevation_42C);
         break;
     case 19:
         if (g_6645c4->field_1E0 == 1)
@@ -4263,7 +4263,7 @@ int C_view::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7
     if (!((ViewVt*)this)->Contains_cc(x, y))
         return 0;
     if (this->f360) {
-        *a3 = this->f354;
+        *a3 = this->highlight_id_354;
         *a4 = this->f360;
         *a6 = this->f360;
     } else {
@@ -4297,7 +4297,7 @@ void C_view::FreeAnims_5DB200()
 MATCH_FUNC(0x5DB240)
 char C_view::Visible_5DB240(int id, char any)
 {
-    ViewHitObj* o = f348->Find_5DC9D0(id, 6, 0x28, 0);
+    ViewHitObj* o = overlay_348->Find_5DC9D0(id, 6, 0x28, 0);
     if (!o)
         return 0;
     if (!any && (o->flags & 1))
@@ -4309,7 +4309,7 @@ char C_view::Visible_5DB240(int id, char any)
 // tile heights 1..16 (0x5D8B30): from the 8 neighbour heights `h` pick the
 // PatternMasks (+0x4B0 table) that shade the slope; `out`/`*n` get the masks.
 MATCH_FUNC(0x5DB280)
-void C_view::Elev_5DB280(int* h, void** out, int* n)
+void C_view::Elev_5DB280(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[1] == 0) + (h[5] == 0) + (h[4] == 0);
@@ -4362,7 +4362,7 @@ void C_view::Elev_5DB280(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DB400)
-void C_view::Elev_5DB400(int* h, void** out, int* n)
+void C_view::Elev_5DB400(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[3] == 0) + (h[7] == 0) + (h[6] == 0);
@@ -4415,7 +4415,7 @@ void C_view::Elev_5DB400(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DB580)
-void C_view::Elev_5DB580(int* h, void** out, int* n)
+void C_view::Elev_5DB580(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[2] == 0) + (h[6] == 0) + (h[5] == 0);
@@ -4444,7 +4444,7 @@ void C_view::Elev_5DB580(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DB680)
-void C_view::Elev_5DB680(int* h, void** out, int* n)
+void C_view::Elev_5DB680(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[0] == 0) + (h[7] == 0) + (h[4] == 0);
@@ -4473,7 +4473,7 @@ void C_view::Elev_5DB680(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DB780)
-void C_view::Elev_5DB780(int* h, void** out, int* n)
+void C_view::Elev_5DB780(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[7] == 0 || h[7] == 8 || h[7] == 14 || h[7] == 15) {
@@ -4533,7 +4533,7 @@ void C_view::Elev_5DB780(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DB920)
-void C_view::Elev_5DB920(int* h, void** out, int* n)
+void C_view::Elev_5DB920(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[4] == 0 || h[4] == 7 || h[4] == 13 || h[4] == 15) {
@@ -4597,7 +4597,7 @@ void C_view::Elev_5DB920(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DBAD0)
-void C_view::Elev_5DBAD0(int* h, void** out, int* n)
+void C_view::Elev_5DBAD0(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[4] == 0 || h[4] == 2 || h[4] == 10 || h[4] == 6 || h[4] == 3 || h[4] == 11) {
@@ -4657,7 +4657,7 @@ void C_view::Elev_5DBAD0(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DBC70)
-void C_view::Elev_5DBC70(int* h, void** out, int* n)
+void C_view::Elev_5DBC70(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[7] == 0 || h[7] == 1 || h[7] == 9 || h[7] == 5 || h[7] == 11 || h[7] == 3) {
@@ -4713,7 +4713,7 @@ void C_view::Elev_5DBC70(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DBDF0)
-void C_view::Elev_5DBDF0(int* h, void** out, int* n)
+void C_view::Elev_5DBDF0(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[3] == 0) + (h[7] == 0) + (h[6] == 0);
@@ -4776,7 +4776,7 @@ void C_view::Elev_5DBDF0(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DBF90)
-void C_view::Elev_5DBF90(int* h, void** out, int* n)
+void C_view::Elev_5DBF90(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[1] == 0) + (h[5] == 0) + (h[4] == 0);
@@ -4823,7 +4823,7 @@ void C_view::Elev_5DBF90(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DC0F0)
-void C_view::Elev_5DC0F0(int* h, void** out, int* n)
+void C_view::Elev_5DC0F0(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[2] == 0) + (h[6] == 0) + (h[5] == 0);
@@ -4880,7 +4880,7 @@ void C_view::Elev_5DC0F0(int* h, void** out, int* n)
 }
 
 MATCH_FUNC(0x5DC270)
-void C_view::Elev_5DC270(int* h, void** out, int* n)
+void C_view::Elev_5DC270(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[0] == 0) + (h[7] == 0) + (h[4] == 0);
@@ -4976,7 +4976,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
 
     for (i = 0; i < count; i++) {
         if (g_771f08[i].id >= 0) {
-            obj = this->f108->objs[g_771f08[i].id];
+            obj = this->table_108->objs[g_771f08[i].id];
             if (obj != 0 && obj->f8->f4 == 0x50 && obj->f1c4 != 0)
                 g_771f08[i].id = obj->f1c4->f4;
         }
@@ -4986,7 +4986,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
     k = count - 1;
     for (i = count - 1; i >= 0; i--) {
         if (g_771f08[i].id >= 0 &&
-            (obj = this->f108->objs[g_771f08[j].id]) != 0 &&
+            (obj = this->table_108->objs[g_771f08[j].id]) != 0 &&
             obj->f8->f16 == 0xf) {
             memcpy(&list[j], &g_771f08[i], sizeof(ViewPick));
             j++;
@@ -5004,7 +5004,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         bx = 0;
         for (i = 0; i < count; i++) {
             scores[i] = 0;
-            if (list[i].id >= 0 && (obj = this->f108->objs[list[i].id]) != 0 &&
+            if (list[i].id >= 0 && (obj = this->table_108->objs[list[i].id]) != 0 &&
                 obj->f48 < 7 && obj->f8->f95 >= level) {
                 if (any != 0 || this->map->f8ecd != 0 ||
                     ((ViewVt*)this)->IsLocal_f4(obj) != 0 ||
@@ -5032,7 +5032,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         int found = 0;
         best = 0;
         for (i = 0; i < count; i++) {
-            if (list[i].id >= 0 && (obj = this->f108->objs[list[i].id]) != 0 &&
+            if (list[i].id >= 0 && (obj = this->table_108->objs[list[i].id]) != 0 &&
                 obj->f48 < 7 && obj->f8->f95 >= level &&
                 ((ViewVt*)this)->Score_f8(obj, list[i].level) > 0) {
                 if (any != 0 || this->map->f8ecd != 0 ||

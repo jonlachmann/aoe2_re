@@ -30,7 +30,7 @@ public:
     virtual void slot_005();
     virtual void slot_006();
     virtual void slot_007();
-    virtual void slot_008(int a1);   // slot +0x20
+    virtual void SetRedraw_20(int a1);   // slot +0x20
 
     char pad_04[0x20 - 0x04];
     int field_20;                  // +0x20 ctor argument
@@ -39,8 +39,8 @@ public:
     char pad_7c[0x210 - 0x7c];
     void* field_210;               // +0x210 format/source object gate
     char pad_214[0x460 - 0x214];
-    void* field_460;               // +0x460 owned 0x38 object
-    int field_464;                 // +0x464 count/id
+    void* owned_460;               // +0x460 owned 0x38 object
+    int count_464;                 // +0x464 count/id
 
-    void M_4A3BB0(int a1);
+    void SetCount_4A3BB0(int a1);
 };

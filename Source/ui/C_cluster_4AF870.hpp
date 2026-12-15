@@ -66,11 +66,11 @@ public:
     virtual void Vt_58();
     virtual void Vt_59();
     virtual void Vt_60();
-    virtual int Dispatch_f4(int a1);
+    virtual int SetState_F4(int a1);
 
     char pad_04[0x204 - 0x04];    // +0x04..+0x204
-    int field_204;                // +0x204 owner flag
-    T4AF870Item** arr_208;        // +0x208 item array
-    short count_20c;              // +0x20C item count
-    int M_4AF870();
+    int isDown_204;                // +0x204 owner flag
+    T4AF870Item** radioGroup_208;        // +0x208 item array
+    short radioCount_20c;              // +0x20C item count
+    int SelectRadio_4AF870();
 };

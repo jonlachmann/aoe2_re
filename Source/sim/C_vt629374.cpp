@@ -89,7 +89,7 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
 {
     if (unit_08->Get_52BDA0()) {
         C_vt61CE24* u = (C_vt61CE24*)unit_08;
-        u->M_407BF0(u->field_04, u->field_04, 0x1fa, 0x277, 0, 0);
+        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 
@@ -137,10 +137,10 @@ void C_vt629374::SetState_54C850(unsigned char s)
     case 3:
         SetTarget_54((TActUnit*)((T54C850Unit*)unit_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)unit_08)->x_38, ((T54C850Unit*)unit_08)->y_3c, 1, 2, ((T54C850Unit*)unit_08)));
         if (target_10) {
-            SetCode_5C(4);
+            SetState_5C(4);
             return;
         }
-        SetCode_5C(2);
+        SetState_5C(2);
         return;
     case 2:
         ((T54C850Unit*)unit_08)->SetTask_40(((T54C850Unit*)unit_08)->master_08->task_18);
@@ -153,11 +153,11 @@ void C_vt629374::SetState_54C850(unsigned char s)
     case 11: {
         T54C850Move3* a = new T54C850Move3(((T54C850Unit*)unit_08), x_20, y_24, z_28, 0, 0);
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -168,10 +168,10 @@ void C_vt629374::SetState_54C850(unsigned char s)
         }
         T54C850Move* a = new T54C850Move(((T54C850Unit*)unit_08), (T54C850Unit*)target_10, 0, 0);
         if (!a) {
-            SetCode_5C(0xd);
+            SetState_5C(0xd);
             return;
         }
-        actions_34->M_405F00(a);
+        actions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }

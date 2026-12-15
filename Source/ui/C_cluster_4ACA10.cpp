@@ -21,19 +21,19 @@ void C_vt622368::Set_4ACA10(unsigned short a, unsigned short b)
 MATCH_FUNC(0x4ACA30)
 void C_vt622368::SetPos_4ACA30(float x, float y, int force)
 {
-    C_cluster_423AC0* s = g_664520->field_1610;
-    if (s->field_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->b_29 == 0)
+    C_cluster_423AC0* s = g_664520->cmdLog_1610;
+    if (s->playing_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->b_29 == 0)
         return;
-    field_168 = x;
-    field_16c = y;
+    view_x_168 = x;
+    view_y_16c = y;
     if (x < 0.0f)
-        field_168 = 0.0f;
+        view_x_168 = 0.0f;
     else if (x > (float)(world_8c->map_34->w_08 - 1))
-        field_168 = (float)(world_8c->map_34->w_08 - 1);
+        view_x_168 = (float)(world_8c->map_34->w_08 - 1);
     if (y < 0.0f)
-        field_16c = 0.0f;
+        view_y_16c = 0.0f;
     else if (y > (float)(world_8c->map_34->h_0c - 1))
-        field_16c = (float)(world_8c->map_34->h_0c - 1);
+        view_y_16c = (float)(world_8c->map_34->h_0c - 1);
 }
 
 // 0x4ACB40 — +0x158 = owner table +0x7C entry i.
@@ -47,7 +47,7 @@ void C_vt622368::SetTab_4ACB40(unsigned char i)
 MATCH_FUNC(0x4ACB60)
 int S4ACB60::Get_4ACB60()
 {
-    return field_158 != 0 ? field_158->field_4 : -1;
+    return owner_links_158 != 0 ? owner_links_158->owner_4 : -1;
 }
 
 // 0x4AED50 — clear one of the four +0x50 float slots by index (0..3); the
@@ -68,27 +68,27 @@ unsigned C_vt622368::Clear_4AED50(unsigned a2)
 MATCH_FUNC(0x4AEE80)
 void C_vt622368::Step_4AEE80()
 {
-    if (field_18c > 0.0f) {
+    if (scroll_time_18c > 0.0f) {
         float r;
-        if (field_18c * 0.5f < field_190)
-            r = field_18c - field_190;
+        if (scroll_time_18c * 0.5f < scroll_elapsed_190)
+            r = scroll_time_18c - scroll_elapsed_190;
         else
-            r = field_190;
+            r = scroll_elapsed_190;
         if (r < 0.0f) {
-            field_168 = field_17c;
-            field_16c = field_180;
-            Set_4ACA10((unsigned short)field_168, (unsigned short)field_16c);
-            field_18c = 0.0f;
+            view_x_168 = scroll_end_x_17c;
+            view_y_16c = scroll_end_y_180;
+            Set_4ACA10((unsigned short)view_x_168, (unsigned short)view_y_16c);
+            scroll_time_18c = 0.0f;
             return;
         }
-        float k = r / field_18c;
+        float k = r / scroll_time_18c;
         k = k * 3.0f + 0.5f;
-        field_190 += k * (world_8c->rate_a8 * field_18c);
-        float f = field_190 / field_18c;
-        float x = f * field_174 + field_184;
-        field_168 = x;
-        field_16c = f * field_178 + field_188;
-        Set_4ACA10((unsigned short)x, (unsigned short)field_16c);
+        scroll_elapsed_190 += k * (world_8c->rate_a8 * scroll_time_18c);
+        float f = scroll_elapsed_190 / scroll_time_18c;
+        float x = f * scroll_dx_174 + scroll_start_x_184;
+        view_x_168 = x;
+        view_y_16c = f * scroll_dy_178 + scroll_start_y_188;
+        Set_4ACA10((unsigned short)x, (unsigned short)view_y_16c);
     }
 }
 

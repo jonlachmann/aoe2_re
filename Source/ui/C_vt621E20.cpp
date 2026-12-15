@@ -16,23 +16,23 @@ MATCH_FUNC(0x497DA0)
 C_vt621E20* C_vt621E20::Read_497DA0(void* f)
 {
     *(int*)this = 0x621e20;
-    field_29 = 0;
-    sub_5FE1FC(f, "%s %hd %hd %hd", field_4, &field_2a, &field_2c, &field_20);
-    if (field_20 > 0)
-        field_24 = (int*)sub_5F8FF0(field_20, 4);
+    player_type_29 = 0;
+    sub_5FE1FC(f, "%s %hd %hd %hd", name_04, &tech_tree_2a, &team_bonus_2c, &attr_count_20);
+    if (attr_count_20 > 0)
+        attrs_24 = (float*)sub_5F8FF0(attr_count_20, 4);
     else
-        field_24 = 0;
+        attrs_24 = 0;
     short cnt;
     sub_5FE1FC(f, "%hd", &cnt);
     for (short i = 0; i < cnt; i++) {
         short idx;
         float v;
         sub_5FE1FC(f, "%hd %f", &idx, &v);
-        ((float*)field_24)[idx] = v;
+        attrs_24[idx] = v;
     }
     short b;
     sub_5FE1FC(f, "%hd", &b);
-    field_28 = (char)b;
+    icon_set_28 = (char)b;
     count_18 = 0;
     objs_1c = 0;
     return this;
@@ -59,24 +59,24 @@ C_vt621E20* C_vt621E20::D_497E70(int flags)
 // int array from +0x20 when positive and read it, then read the +0x28 byte.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497E90)
-C_vt621E20* C_vt621E20::M_497E90(int fd)
+C_vt621E20* C_vt621E20::LoadCtor_497E90(int fd)
 {
     *(int*)this = 0x621e20;
-    sub_4BE980(fd, field_4, 0x14);
-    sub_4BE980(fd, (char*)&field_20, 2);
-    sub_4BE980(fd, (char*)&field_2a, 2);
+    sub_4BE980(fd, name_04, 0x14);
+    sub_4BE980(fd, (char*)&attr_count_20, 2);
+    sub_4BE980(fd, (char*)&tech_tree_2a, 2);
     if (g_6611fc >= 10.38f)
-        sub_4BE980(fd, (char*)&field_2c, 2);
+        sub_4BE980(fd, (char*)&team_bonus_2c, 2);
     else
-        field_2c = -1;
-    if (field_20 > 0)
+        team_bonus_2c = -1;
+    if (attr_count_20 > 0)
     {
-        field_24 = (int*)sub_5F8FF0(field_20, 4);
-        sub_4BE980(fd, (char*)field_24, field_20 * 4);
+        attrs_24 = (float*)sub_5F8FF0(attr_count_20, 4);
+        sub_4BE980(fd, (char*)attrs_24, attr_count_20 * 4);
     }
     else
-        field_24 = 0;
-    sub_4BE980(fd, &field_28, 1);
+        attrs_24 = 0;
+    sub_4BE980(fd, &icon_set_28, 1);
     return this;
 }
 #endif
@@ -89,10 +89,10 @@ void C_vt621E20::Clear_497F40()
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621e20;
-    if (field_20 > 0 && field_24 != 0) {
-        sub_5F90B0(field_24);
-        field_24 = 0;
-        field_20 = 0;
+    if (attr_count_20 > 0 && attrs_24 != 0) {
+        sub_5F90B0(attrs_24);
+        attrs_24 = 0;
+        attr_count_20 = 0;
     }
     if (count_18 > 0 && objs_1c != 0) {
         for (short i = 0; i < count_18; i++) {
@@ -183,14 +183,14 @@ void C_vt621E20::SetCount_498320(short n)
 MATCH_FUNC(0x498630)
 void C_vt621E20::Load_498630(int fd)
 {
-    sub_4BEBD0(fd, (char*)&field_29, 1);
-    sub_4BEBD0(fd, field_4, 0x14);
-    sub_4BEBD0(fd, (char*)&field_20, 2);
-    sub_4BEBD0(fd, (char*)&field_2a, 2);
-    sub_4BEBD0(fd, (char*)&field_2c, 2);
-    if (field_20 > 0)
-        sub_4BEBD0(fd, (char*)field_24, (short)field_20 << 2);
-    sub_4BEBD0(fd, (char*)&field_28, 1);
+    sub_4BEBD0(fd, (char*)&player_type_29, 1);
+    sub_4BEBD0(fd, name_04, 0x14);
+    sub_4BEBD0(fd, (char*)&attr_count_20, 2);
+    sub_4BEBD0(fd, (char*)&tech_tree_2a, 2);
+    sub_4BEBD0(fd, (char*)&team_bonus_2c, 2);
+    if (attr_count_20 > 0)
+        sub_4BEBD0(fd, (char*)attrs_24, (short)attr_count_20 << 2);
+    sub_4BEBD0(fd, (char*)&icon_set_28, 1);
     sub_4BEBD0(fd, (char*)&count_18, 2);
     if (count_18 > 0) {
         sub_4BEBD0(fd, (char*)objs_1c, (short)count_18 << 2);

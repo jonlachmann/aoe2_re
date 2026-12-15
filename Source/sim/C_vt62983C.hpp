@@ -5,6 +5,7 @@
 
 #include "Function.hpp"
 
+// engine: TribeInformationAIModule
 class C_vt62983C {
 public:
     C_vt62983C* D_55B500(int flags);

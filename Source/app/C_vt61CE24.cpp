@@ -22,13 +22,13 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 MATCH_FUNC(0x4079B0)
 int C_vt61CE24::M_4079B0()
 {
-    if (this->field_10 != 0)
+    if (this->sprite_10 != 0)
     {
-        if (((T52B460Target*)this->field_08)->Method_52B460((int)this->field_10) <= this->field_40)
+        if (((T52B460Target*)this->master_08)->Method_52B460((int)this->sprite_10) <= this->world_z_40)
             return 1;
         return 0;
     }
-    if (((T52B460Target*)this->field_08)->Method_52B510((int)this->field_20, (int)this->field_24, this->field_28i) <= this->field_40)
+    if (((T52B460Target*)this->master_08)->Method_52B510((int)this->inside_obj_20, (int)this->objects_24, this->screen_offset_28i) <= this->world_z_40)
         return 1;
     return 0;
 }
@@ -36,8 +36,8 @@ int C_vt61CE24::M_4079B0()
 MATCH_FUNC(0x407B50)
 void C_vt61CE24::M_407B50(void* a1)
 {
-    int x = (int)this->field_3C;
-    int y = (int)this->field_38;
+    int x = (int)this->world_y_alias_3c;
+    int y = (int)this->world_x_38;
     ((T5DDB50Target*)*(void**)((char*)a1 + 0x88))->Hook_5DDB50(y, x);
 }
 #include "app/S40GetBulk.hpp"
@@ -160,11 +160,11 @@ int C_vt61CE24::Load_407ED0(int fd, int a2)
     byte_4e = 0x28;
     sub_4BE980(fd, &byte_12c, 1);
     if (g_6611fc >= 6.5f)
-        sub_4BE980(fd, &byte_134, 1);
+        sub_4BE980(fd, &orders_134, 1);
     else
-        byte_134 = 0;
-    field_130 = (T4058C0Target*)Make_407F50();
-    field_130->Load_4057F0(fd);
+        orders_134 = 0;
+    actions_130 = (T4058C0Target*)Make_407F50();
+    actions_130->Load_4057F0(fd);
     return 1;
 }
 
@@ -196,11 +196,11 @@ public:
 MATCH_FUNC(0x408770)
 void C_vt61CE24::Attach_408770(short id)
 {
-    T408770Type* t = ((T408770Types*)field_08)->Find_474400(id);
-    if (t && !((T408770List*)field_130)->Find_4060B0(t->field_06)) {
-        void* e = ((T408770List*)field_130)->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
+    T408770Type* t = ((T408770Types*)master_08)->Find_474400(id);
+    if (t && !((T408770List*)actions_130)->Find_4060B0(t->field_06)) {
+        void* e = ((T408770List*)actions_130)->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
         if (e)
-            M_408850(e);
+            SetAction_408850(e);
     }
 }
 
@@ -211,13 +211,13 @@ public:
     void* Find_474430(int id);
 };
 MATCH_FUNC(0x4087D0)
-void C_vt61CE24::M_4087D0(int a1)
+void C_vt61CE24::AttachById_4087D0(int a1)
 {
-    void* t = ((T4087D0Types*)field_08)->Find_474430(a1);
-    if (t && !field_130->Find_4060B0(a1)) {
-        T61CE24Action* e = field_130->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
+    void* t = ((T4087D0Types*)master_08)->Find_474430(a1);
+    if (t && !actions_130->Find_4060B0(a1)) {
+        T61CE24Action* e = actions_130->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
         if (e)
-            M_408850(e);
+            SetAction_408850(e);
     }
 }
 
@@ -225,29 +225,29 @@ MATCH_FUNC(0x408830)
 void C_vt61CE24::M_408830(int a1)
 {
     if (a1 != 0)
-        ((T405F00*)this->field_130)->Hook_405F00(a1);
+        ((T405F00*)this->actions_130)->Hook_405F00(a1);
 }
 // 0x408850 — vtable +0x318: clear the +0x130 list, then add a1 when non-null.
 MATCH_FUNC(0x408850)
-void C_vt61CE24::M_408850(void* a1)
+void C_vt61CE24::SetAction_408850(void* a1)
 {
-    field_130->Clear_4058C0();
+    actions_130->Clear_4058C0();
     if (a1)
-        ((T405F00*)field_130)->Hook_405F00((int)a1);
+        ((T405F00*)actions_130)->Hook_405F00((int)a1);
 }
 MATCH_FUNC(0x408880)
 void C_vt61CE24::M_408880(int a1)
 {
     if (a1 != 0)
-        ((T405F50*)this->field_130)->Hook_405F50(a1);
+        ((T405F50*)this->actions_130)->Hook_405F50(a1);
 }
 // 0x4088A0 — vtable +0xB0: clear the +0x130 action list unless 0x4060F0 says
 // it is busy.
 MATCH_FUNC(0x4088A0)
 void C_vt61CE24::M_4088A0()
 {
-    if (!field_130->Get_4060F0())
-        field_130->Clear_4058C0();
+    if (!actions_130->IsBusy_4060F0())
+        actions_130->Clear_4058C0();
 }
 
 // 0x408960 — vtable +0x4C: clear the actions, base 0x52A460, reset slot +0x318.
@@ -256,27 +256,27 @@ void C_vt61CE24::M_408960(int a1)
 {
     M_4088A0();
     Base_52A460(a1);
-    M_408850(0);
+    SetAction_408850(0);
 }
 
 // 0x408990 — vtable +0x60: update the action list (slot +0x18), then 0x48E8F0.
 MATCH_FUNC(0x408990)
 void C_vt61CE24::M_408990(int a1)
 {
-    field_130->Update_18(a1);
+    actions_130->Update_18(a1);
     M_48E8F0(a1);
 }
 MATCH_FUNC(0x4089C0)
 bool C_vt61CE24::M_4089C0()
 {
-    return ((T4060A0*)this->field_130)->Other_4060A0() ? true : false;
+    return ((T4060A0*)this->actions_130)->Other_4060A0() ? true : false;
 }
 
 // 0x4089E0 — vtable +0x1E4: the current action's type, -1 when none.
 MATCH_FUNC(0x4089E0)
 int C_vt61CE24::M_4089E0()
 {
-    T61CE24Action* e = field_130->Cur_406170();
+    T61CE24Action* e = actions_130->Cur_406170();
     if (!e)
         return -1;
     return e->type_04;
@@ -300,12 +300,12 @@ struct T408A00Owner {
 MATCH_FUNC(0x408A00)
 bool C_vt61CE24::M_408A00()
 {
-    if (field_78 != -1) {
-        T408A00Unit* u = ((T408A00Owner*)field_0C)->world_8c->Find_5EB0F0(field_78);
+    if (group_id_78 != -1) {
+        T408A00Unit* u = ((T408A00Owner*)owner_int_0c)->world_8c->Find_5EB0F0(group_id_78);
         if (u)
             return u->field_33c == -1 ? true : false;
     }
-    T61CE24Action* e = field_130->Cur_406170();
+    T61CE24Action* e = actions_130->Cur_406170();
     if (e) {
         int s = e->byte_0c;
         if (s == 0 || s == 1 || s == 2 || s == 13 || s == 3 || s == 14)
@@ -334,7 +334,7 @@ public:
 MATCH_FUNC(0x408A90)
 int C_vt61CE24::M_408A90()
 {
-    T408A90Entry* e = ((T408A90List*)field_130)->Get_406170();
+    T408A90Entry* e = ((T408A90List*)actions_130)->Get_406170();
     if (e)
         return e->V4C();
     return 0;
@@ -349,8 +349,8 @@ struct T408B90Entry {
 MATCH_FUNC(0x408B90)
 unsigned char C_vt61CE24::M_408B90()
 {
-    if (((T4060A0*)field_130)->Other_4060A0() == 1)
-        return ((T408B90Entry*)((T408A90List*)field_130)->Get_406170())->byte_0c;
+    if (((T4060A0*)actions_130)->Other_4060A0() == 1)
+        return ((T408B90Entry*)((T408A90List*)actions_130)->Get_406170())->byte_0c;
     return 0;
 }
 
@@ -359,8 +359,8 @@ MATCH_FUNC(0x408BD0)
 int C_vt61CE24::M_408BD0()
 {
     int r = 0;
-    if (field_130) {
-        T61CE24Action* e = field_130->Cur_406170();
+    if (actions_130) {
+        T61CE24Action* e = actions_130->Cur_406170();
         if (e)
             r = e->byte_0c + e->type_04;
     }
@@ -371,9 +371,9 @@ int C_vt61CE24::M_408BD0()
 MATCH_FUNC(0x408C00)
 int C_vt61CE24::M_408C00()
 {
-    if (!field_130)
+    if (!actions_130)
         return -1;
-    T61CE24Action* e = field_130->Cur_406170();
+    T61CE24Action* e = actions_130->Cur_406170();
     if (!e)
         return -1;
     return e->type_04;
@@ -382,17 +382,17 @@ int C_vt61CE24::M_408C00()
 MATCH_FUNC(0x408C20)
 int C_vt61CE24::M_408C20(int a1)
 {
-    if (this->field_130)
-        return ((Tc4060B0*)this->field_130)->Other_4060B0(a1);
+    if (this->actions_130)
+        return ((Tc4060B0*)this->actions_130)->Other_4060B0(a1);
     return 0;
 }
 
 // 0x408C40 — vtable +0x324: tell the unit AI (+0x6C) about an order of the
 // given kind (pair of AI codes per kind), toward a target unit or a point.
 MATCH_FUNC(0x408C40)
-void C_vt61CE24::M_408C40(int kind, C_vt61CE24* target, float x, float y, float z)
+void C_vt61CE24::NotifyAI_408C40(int kind, C_vt61CE24* target, float x, float y, float z)
 {
-    if (!field_6C)
+    if (!unit_ai_6c)
         return;
     int a = -1;
     int b = -1;
@@ -410,20 +410,20 @@ void C_vt61CE24::M_408C40(int kind, C_vt61CE24* target, float x, float y, float 
     case 105: b = 0x25b; a = 0x2bf; break;
     case 106: b = 0x26a; a = 0x2ce; break;
     }
-    field_6C->SetA_412BE0(a);
-    field_6C->SetB_412BF0(b);
+    unit_ai_6c->SetA_412BE0(a);
+    unit_ai_6c->SetB_412BF0(b);
     if (target) {
-        field_6C->Set_416DA0(target->field_04, *(short*)((char*)target->field_08 + 0x16), x, y, z);
-        field_6C->Notify_4199C0(a, b, CopyE4_407CB0(), target->field_04, target->CopyE4_407CB0());
+        unit_ai_6c->Set_416DA0(target->id_04, *(short*)((char*)target->master_08 + 0x16), x, y, z);
+        unit_ai_6c->Notify_4199C0(a, b, CopyE4_407CB0(), target->id_04, target->CopyE4_407CB0());
     } else {
-        field_6C->Set_416DA0(-1, -1, x, y, z);
+        unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
         Vector3 p;
         p.x = x;
         p.y = z;              // sic: the original passes (x, z, y)
         p.z = y;
-        field_6C->Notify_4199C0(a, b, CopyE4_407CB0(), -1, p);
+        unit_ai_6c->Notify_4199C0(a, b, CopyE4_407CB0(), -1, p);
     }
-    field_6C->Flush_416ED0();
+    unit_ai_6c->Flush_416ED0();
 }
 
 MATCH_FUNC(0x40C520)
@@ -514,15 +514,15 @@ void C_vt61CE24::M_407FD0(void* a1)
 {
     sub_48C860(a1);
     sub_4BEBD0(a1, &this->byte_12c, 1);
-    sub_4BEBD0(a1, &this->byte_134, 1);
-    ((T4058C0Target*)this->field_130)->Method_405880(a1);
+    sub_4BEBD0(a1, &this->orders_134, 1);
+    ((T4058C0Target*)this->actions_130)->Method_405880(a1);
 }
 
 MATCH_FUNC(0x407E30)
-void C_vt61CE24::M_407E30()
+void C_vt61CE24::Destroy_407E30()
 {
-    if (this->field_130 != 0)
-        this->field_130->Clear_4058C0();
+    if (this->actions_130 != 0)
+        this->actions_130->Clear_4058C0();
     this->Hook_526CA0();
 }
 
@@ -530,31 +530,31 @@ MATCH_FUNC(0x407FB0)
 void C_vt61CE24::M_407FB0()
 {
     this->Hook_529AF0();
-    this->field_130->Clear_405860();
+    this->actions_130->Clear_405860();
 }
 
 MATCH_FUNC(0x408010)
 void C_vt61CE24::M_408010(int a1)
 {
     sub_48CB50(a1);
-    this->field_130->Clear_4058C0();
+    this->actions_130->Clear_4058C0();
 }
 
 MATCH_FUNC(0x408030)
 void C_vt61CE24::M_408030()
 {
-    this->field_130->Clear_4058C0();
+    this->actions_130->Clear_4058C0();
     this->Hook_52A990();
 }
 
 MATCH_FUNC(0x407E80)
-int C_vt61CE24::M_407E80(int a1, int a2, int a3, int a4, int a5)
+int C_vt61CE24::Init_407E80(int a1, int a2, int a3, int a4, int a5)
 {
     C_vt61CE24::Init_48C330(a1, a2, a3, a4, a5);
     this->byte_4e = 0x28;
     this->byte_12c = 0;
-    this->field_130 = (T4058C0Target*)this->Make_407F50();
-    this->byte_134 = 0;
+    this->actions_130 = (T4058C0Target*)this->Make_407F50();
+    this->orders_134 = 0;
     return 1;
 }
 
@@ -564,7 +564,7 @@ void C_vt61CE24::M_408060(void* a1, float a2, float a3, float a4)
     if (a1 != (void*)this)
     {
         Order_408370(a1, a2, a3, a4, 0, -1);
-        this->byte_134++;
+        this->orders_134++;
     }
 }
 
@@ -591,24 +591,24 @@ char C_vt61CE24::M_408200(C_vt61CE24* target, float x, float y, float z)
 {
 #ifndef MATCHED_NATIVE
     if (target != this) {
-        if (field_130->Find_406110(target, x, y, z))
+        if (actions_130->Find_406110(target, x, y, z))
             return 1;
         void* a;
         if (target)
             a = new N61CE24MoveObj(this, target, 0, 0);
         else
             a = new N61CE24MovePt(this, x, y, z, 0, 0);
-        if (field_6C) {
-            field_6C->SetA_412BE0(0x2c6);
-            field_6C->SetB_412BF0(0x262);
+        if (unit_ai_6c) {
+            unit_ai_6c->SetA_412BE0(0x2c6);
+            unit_ai_6c->SetB_412BF0(0x262);
             if (target)
-                field_6C->Set_416DA0(target->field_04, *(short*)((char*)target->field_08 + 0x16), x, y, z);
+                unit_ai_6c->Set_416DA0(target->id_04, *(short*)((char*)target->master_08 + 0x16), x, y, z);
             else
-                field_6C->Set_416DA0(-1, -1, x, y, z);
+                unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
         }
         if (a)
-            M_408850(a);
-        byte_134++;
+            SetAction_408850(a);
+        orders_134++;
     }
 #endif
     return 0;
@@ -621,7 +621,7 @@ void C_vt61CE24::M_408330(void* a1, float a2, float a3, float a4)
     if (a1 != (void*)this)
     {
         Order_408370(a1, a2, a3, a4, 1, -1);
-        this->byte_134++;
+        this->orders_134++;
     }
 }
 
@@ -663,15 +663,15 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
     C_vt61CE24* target = (C_vt61CE24*)a1;
     if (target == this)
         return;
-    T408370Task* task = ((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, target, a2, a3, a4, a6, 0);
+    T408370Task* task = ((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
     if (!task || task->type_06 == 7) {
         T408370Task* first = task;
-        if (((T408370Master*)field_08)->b_10c) {
-            for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
-                T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
-                if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
-                    && o->b_10c == ((T408370Master*)field_08)->b_10c) {
-                    task = o->maker_f8->Make_04(this, (T408370Master*)field_08, target, a2, a3, a4, a6, 0);
+        if (((T408370Master*)master_08)->b_10c) {
+            for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
+                T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
+                if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                    && o->b_10c == ((T408370Master*)master_08)->b_10c) {
+                    task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
                     if (task && (!first || first->type_06 != task->type_06)) {
                         M_408010((int)o);
                         break;
@@ -684,33 +684,33 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
     }
     if (!task && (short)a6 != -1)
         return;
-    void* cur = field_130->Get_4061B0();
+    void* cur = actions_130->Get_4061B0();
     int done = 0;
     if (cur && task == cur) {
-        if (field_130->Can_406140(target, a2, a3, a4)) {
-            M_408C40(field_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
+        if (actions_130->Can_406140(target, a2, a3, a4)) {
+            NotifyAI_408C40(actions_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
             done = 1;
         }
     }
-    if (field_130->State_4060A0() == 1
-        && field_130->Cur_406170()->Target_4C() == target
-        && field_130->Cur_406170()->GetType_18() == 9
-        && field_130->Cur_406170()->Retarget_34(target, a2, a3, a4)) {
-        M_408C40(field_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
+    if (actions_130->State_4060A0() == 1
+        && actions_130->Cur_406170()->Target_4C() == target
+        && actions_130->Cur_406170()->GetType_18() == 9
+        && actions_130->Cur_406170()->Retarget_34(target, a2, a3, a4)) {
+        NotifyAI_408C40(actions_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
         return;
     }
     if (done)
         return;
     if (task) {
-        T61CE24Action* a = field_130->Add_08(task, target, a2, a3, a4);
+        T61CE24Action* a = actions_130->Add_08(task, target, a2, a3, a4);
         if (a) {
-            M_408C40(a->GetType_18(), target, a2, a3, a4);
-            M_408850(a);
+            NotifyAI_408C40(a->GetType_18(), target, a2, a3, a4);
+            SetAction_408850(a);
             return;
         }
     }
-    if (((T408370Master*)field_08)->range_c4 > g_61c584) {
-        M_408C40(1, target, a2, a3, a4);
+    if (((T408370Master*)master_08)->range_c4 > g_61c584) {
+        NotifyAI_408C40(1, target, a2, a3, a4);
         M_408200(target, a2, a3, a4);
     }
 }
@@ -736,13 +736,13 @@ int C_vt61CE24::M_4080A0(void* a1, float a2, float a3, float a4, float* a5)
 {
     *a5 = 0;
     if (a1 != (void*)this) {
-        T4080A0Task* task = (T4080A0Task*)((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0);
-        if (!task && ((T408370Master*)field_08)->b_10c) {
-            for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
-                T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
-                if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
-                    && o->b_10c == ((T408370Master*)field_08)->b_10c) {
-                    task = (T4080A0Task*)o->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0);
+        T4080A0Task* task = (T4080A0Task*)((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
+        if (!task && ((T408370Master*)master_08)->b_10c) {
+            for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
+                T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
+                if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                    && o->b_10c == ((T408370Master*)master_08)->b_10c) {
+                    task = (T4080A0Task*)o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                     if (task)
                         break;
                 }
@@ -750,8 +750,8 @@ int C_vt61CE24::M_4080A0(void* a1, float a2, float a3, float a4, float* a5)
         }
         if (task) {
             if (task->type_06 == 0x68) {
-                short c = ((T408370Master*)((C_vt61CE24*)a1)->field_08)->id_16;
-                if ((c == 3 || c == 0x34) && ((T4080A0Owner*)field_0C)->f_a8->f70 <= g_61c598) {
+                short c = ((T408370Master*)((C_vt61CE24*)a1)->master_08)->id_16;
+                if ((c == 3 || c == 0x34) && ((T4080A0Owner*)owner_int_0c)->f_a8->f70 <= g_61c598) {
                     *a5 = 1.0f;
                     return task->type_06;
                 }
@@ -770,35 +770,35 @@ int C_vt61CE24::M_4080A0(void* a1, float a2, float a3, float a4, float* a5)
 MATCH_FUNC(0x408680)
 void* C_vt61CE24::M_408680(void* a1, float a2, float a3, float a4)
 {
-    if (a1 != (void*)this && ((T408370Master*)field_08)->b_10c) {
-        if (((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0))
-            return field_08;
-        if (((T408370Master*)field_08)->b_10c) {
-            for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
-                T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
-                if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
-                    && o->b_10c == ((T408370Master*)field_08)->b_10c) {
-                    if (o->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0))
+    if (a1 != (void*)this && ((T408370Master*)master_08)->b_10c) {
+        if (((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
+            return master_08;
+        if (((T408370Master*)master_08)->b_10c) {
+            for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
+                T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
+                if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                    && o->b_10c == ((T408370Master*)master_08)->b_10c) {
+                    if (o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
                         return o;
                 }
             }
         }
     }
-    return field_08;
+    return master_08;
 }
 
 // 0x408AB0 — vtable +0x320: make a task for the target/point, switching to
 // another of the owner's unit types of the same class when this one has none.
 MATCH_FUNC(0x408AB0)
-void* C_vt61CE24::M_408AB0(void* a1, float a2, float a3, float a4, int a5)
+void* C_vt61CE24::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5)
 {
-    T408370Task* task = ((T408370Master*)field_08)->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, a5, 0);
-    if (!task && ((T408370Master*)field_08)->b_10c) {
-        for (int i = 0; i < ((T408370Owner*)field_0C)->count_70; i++) {
-            T408370Master* o = ((T408370Owner*)field_0C)->types_74[i];
-            if (o && o->id_16 == ((T408370Master*)field_08)->id_16 && o->b_04 == ((T408370Master*)field_08)->b_04
-                && o->b_10c == ((T408370Master*)field_08)->b_10c) {
-                task = o->maker_f8->Make_04(this, (T408370Master*)field_08, a1, a2, a3, a4, -1, 0);
+    T408370Task* task = ((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, a5, 0);
+    if (!task && ((T408370Master*)master_08)->b_10c) {
+        for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
+            T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
+            if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                && o->b_10c == ((T408370Master*)master_08)->b_10c) {
+                task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                 if (task) {
                     M_408010((int)o);
                     break;
@@ -932,43 +932,43 @@ float C_vt61CE24::Get_407C70()
 MATCH_FUNC(0x407C80)
 float C_vt61CE24::Get_407C80()
 {
-    return field_B8;
+    return angle_B8;
 }
 
 MATCH_FUNC(0x407C90)
 void C_vt61CE24::Set_407C90()
 {
-    count = 0;
+    waypointCount_DC = 0;
 }
 
 MATCH_FUNC(0x407CA0)
 int C_vt61CE24::Get_407CA0()
 {
-    return count;
+    return waypointCount_DC;
 }
 
 MATCH_FUNC(0x407CB0)
 S407CB0Vec3 C_vt61CE24::CopyE4_407CB0()
 {
-    return vec_E4;
+    return position_E4;
 }
 
 MATCH_FUNC(0x407CE0)
 int C_vt61CE24::Get_407CE0()
 {
-    return (int)field_108;
+    return (int)path_108;
 }
 
 MATCH_FUNC(0x407CF0)
 int C_vt61CE24::Get_407CF0()
 {
-    return field_114;
+    return moveTime_114;
 }
 
 MATCH_FUNC(0x407D00)
 S407CB0Vec3 C_vt61CE24::CopyF0_407D00()
 {
-    return vec_F0;
+    return forward_F0;
 }
 
 MATCH_FUNC(0x408650)
@@ -980,13 +980,13 @@ void C_vt61CE24::M_408650(int unused)
 MATCH_FUNC(0x408660)
 void C_vt61CE24::Wrap_408660()
 {
-    ((S408660Target*)field_08)->Vat_30(field_0C);
+    ((S408660Target*)master_08)->Vat_30(owner_int_0c);
 }
 
 MATCH_FUNC(0x408670)
 void C_vt61CE24::Wrap_408670()
 {
-    ((S408660Target*)field_08)->Vat_34(field_0C);
+    ((S408660Target*)master_08)->Vat_34(owner_int_0c);
 }
 
 // 0x4088C0 — update override: base update 0x48D490, then drive the attached
@@ -996,20 +996,20 @@ unsigned char C_vt61CE24::Update_4088C0()
 {
     unsigned char r = Base_48D490();
     if (state_48 > 2) {
-        if (field_130->field_08)
-            field_130->Clear_4058C0();
-    } else if (!field_130->field_08) {
+        if (actions_130->head_08)
+            actions_130->Clear_4058C0();
+    } else if (!actions_130->head_08) {
         if (state_48 == 2) {
-            short id = *(short*)((char*)field_08 + 0xfc);
+            short id = *(short*)((char*)master_08 + 0xfc);
             if (id != -1)
                 Attach_408770(id);
         }
-    } else if (field_20) {
-        field_130->Vt_0C();
+    } else if (inside_obj_20) {
+        actions_130->Vt_0C();
     } else {
-        unsigned char s = field_130->State_10();
+        unsigned char s = actions_130->State_10();
         if (s == 3 || s == 1)
-            field_130->Hook_405FD0();
+            actions_130->PopFront_405FD0();
     }
     Post_48D550();
     return r;
@@ -1018,7 +1018,7 @@ unsigned char C_vt61CE24::Update_4088C0()
 MATCH_FUNC(0x408BC0)
 float C_vt61CE24::Get_408BC0()
 {
-    return *(float*)((char*)field_08 + 0x100);
+    return *(float*)((char*)master_08 + 0x100);
 }
 
 MATCH_FUNC(0x41A0A0)
@@ -1032,10 +1032,10 @@ MATCH_FUNC(0x41A410)
 char C_vt61CE24::Dec_41A410(int unused)
 {
     (void)unused;
-    unsigned char result = this->field_4F;
+    unsigned char result = this->worker_num_4f;
     if (result > 0) {
         result = --result;
-        this->field_4F = result;
+        this->worker_num_4f = result;
     }
     return (char)result;
 }
@@ -1079,14 +1079,14 @@ int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     Reset_492210();
     Init_41A210(a1, a2, a3, a4, a5);
     byte_4e = 0x1e;
-    T48C330Gfx* g = (T48C330Gfx*)field_10;
+    T48C330Gfx* g = (T48C330Gfx*)sprite_10;
     if (g && (g->field_70 & 2) && g->field_60 > 1) {
-        int n = ((T48C330Gfx*)field_10)->field_60;
-        field_B8 = (float)((rand_5FCA45() * n / 0x7fff) * (g_621d30 / n));
-        if (field_B8 < g_61C584)
-            field_B8 += g_62117c;
-        else if (field_B8 > g_62117c)
-            field_B8 -= g_62117c;
+        int n = ((T48C330Gfx*)sprite_10)->field_60;
+        angle_B8 = (float)((rand_5FCA45() * n / 0x7fff) * (g_621d30 / n));
+        if (angle_B8 < g_61C584)
+            angle_B8 += g_62117c;
+        else if (angle_B8 > g_62117c)
+            angle_B8 -= g_62117c;
     }
     SyncFacing_48CE80();
     return 1;
@@ -1123,12 +1123,12 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
     Reset_492340(fd);
     Base_41A280(fd, a2);
     byte_4e = 0x1e;
-    sub_4BE980(fd, (char*)&field_A8, 4);
+    sub_4BE980(fd, (char*)&trailRemainder_A8, 4);
     sub_4BE980(fd, (char*)&field_AC, 4);
     sub_4BE980(fd, (char*)&field_B0, 4);
     sub_4BE980(fd, (char*)&field_B4, 4);
-    sub_4BE980(fd, (char*)&field_B8, 4);
-    sub_4BE980(fd, (char*)&field_BC, 4);
+    sub_4BE980(fd, (char*)&angle_B8, 4);
+    sub_4BE980(fd, (char*)&turnTime_BC, 4);
     sub_4BE980(fd, (char*)&field_C4, 4);
     sub_4BE980(fd, (char*)&field_C8, 4);
     sub_4BE980(fd, (char*)&field_CC, 4);
@@ -1136,7 +1136,7 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
     sub_4BE980(fd, (char*)&byte_D4, 1);
     sub_4BE980(fd, &byte_D5, 1);
     if (g_6611fc >= 9.58f)
-        sub_4BE980(fd, &field_C0, 1);
+        sub_4BE980(fd, &onGround_C0, 1);
     int n;
     T48C860Path* prev = 0;
     sub_4BE980(fd, (char*)&n, 4);
@@ -1148,44 +1148,44 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
         p->next_04 = prev;
         prev = p;
     }
-    field_108 = prev;
+    path_108 = prev;
     if (g_6611fc >= 10.1f) {
         int has;
         sub_4BE980(fd, (char*)&has, 4);
         if (has == 1) {
-            field_10C = new T48C860Path();
-            if (!field_10C)
+            pendingPath_10C = new T48C860Path();
+            if (!pendingPath_10C)
                 return 0;
-            ((T48C860Path*)field_10C)->Load_4A6C90(fd);
+            ((T48C860Path*)pendingPath_10C)->Load_4A6C90(fd);
         }
     }
     int has2;
     T48C860Vec v;
     sub_4BE980(fd, (char*)&has2, 4);
     if (has2 == 1) {
-        field_110 = new T48C860Mover();
-        if (!field_110)
+        mover_110 = new T48C860Mover();
+        if (!mover_110)
             return 0;
         sub_4BE980(fd, (char*)&v, 12);
-        ((T48C860Mover*)field_110)->vel = v;
+        ((T48C860Mover*)mover_110)->vel = v;
         sub_4BE980(fd, (char*)&v, 12);
-        ((T48C860Mover*)field_110)->acc = v;
+        ((T48C860Mover*)mover_110)->acc = v;
     }
-    sub_4BE980(fd, (char*)&vec_E4, 12);
-    sub_4BE980(fd, (char*)&vec_F0, 12);
-    sub_4BE980(fd, (char*)&vec_FC, 12);
-    sub_4BE980(fd, (char*)&field_114, 4);
+    sub_4BE980(fd, (char*)&position_E4, 12);
+    sub_4BE980(fd, (char*)&forward_F0, 12);
+    sub_4BE980(fd, (char*)&side_FC, 12);
+    sub_4BE980(fd, (char*)&moveTime_114, 4);
     int cnt;
     sub_4BE980(fd, (char*)&cnt, 4);
     if (cnt > 0) {
-        if (!Grow_48E4F0(cnt))
+        if (!GrowWaypoints_48E4F0(cnt))
             return 0;
         for (int j = 0; j < cnt; j++) {
             sub_4BE980(fd, (char*)&v, 12);
-            ((T48C860Vec*)records)[j] = v;
+            ((T48C860Vec*)waypoints_D8)[j] = v;
         }
     }
-    count = cnt;
+    waypointCount_DC = cnt;
     if (g_6611fc >= 10.05f) {
         sub_4BE980(fd, (char*)&field_118, 4);
         sub_4BE980(fd, field_11C, 12);
@@ -1213,49 +1213,49 @@ MATCH_FUNC(0x48C860)
 void C_vt61CE24::Save_48C860(void* fd)
 {
     Base_41A3B0(fd);
-    sub_4BEBD0(fd, &field_A8, 4);
+    sub_4BEBD0(fd, &trailRemainder_A8, 4);
     sub_4BEBD0(fd, &field_AC, 4);
     sub_4BEBD0(fd, &field_B0, 4);
     sub_4BEBD0(fd, &field_B4, 4);
-    sub_4BEBD0(fd, &field_B8, 4);
-    sub_4BEBD0(fd, &field_BC, 4);
+    sub_4BEBD0(fd, &angle_B8, 4);
+    sub_4BEBD0(fd, &turnTime_BC, 4);
     sub_4BEBD0(fd, &field_C4, 4);
     sub_4BEBD0(fd, &field_C8, 4);
     sub_4BEBD0(fd, &field_CC, 4);
     sub_4BEBD0(fd, &field_D0, 4);
     sub_4BEBD0(fd, (char*)&byte_D4, 1);
     sub_4BEBD0(fd, &byte_D5, 1);
-    sub_4BEBD0(fd, &field_C0, 1);
+    sub_4BEBD0(fd, &onGround_C0, 1);
     int n = 0;
-    T48C860Path* p = (T48C860Path*)field_108;
+    T48C860Path* p = (T48C860Path*)path_108;
     while (p) {
         p = p->next_04;
         n++;
     }
     sub_4BEBD0(fd, &n, 4);
     for (int i = 0; i < n; i++) {
-        T48C860Path* q = (T48C860Path*)field_108;
+        T48C860Path* q = (T48C860Path*)path_108;
         for (int k = n - i - 1; k > 0; k--)
             q = q->next_04;
         q->Save_4A6BF0(fd);
     }
-    int has = field_10C != 0;
+    int has = pendingPath_10C != 0;
     sub_4BEBD0(fd, &has, 4);
     if (has == 1)
-        ((T48C860Path*)field_10C)->Save_4A6BF0(fd);
-    int has2 = field_110 != 0;
+        ((T48C860Path*)pendingPath_10C)->Save_4A6BF0(fd);
+    int has2 = mover_110 != 0;
     sub_4BEBD0(fd, &has2, 4);
     if (has2 == 1) {
-        sub_4BEBD0(fd, field_110, 12);
-        sub_4BEBD0(fd, (char*)field_110 + 12, 12);
+        sub_4BEBD0(fd, mover_110, 12);
+        sub_4BEBD0(fd, (char*)mover_110 + 12, 12);
     }
-    sub_4BEBD0(fd, (char*)&vec_E4, 12);
-    sub_4BEBD0(fd, (char*)&vec_F0, 12);
-    sub_4BEBD0(fd, (char*)&vec_FC, 12);
-    sub_4BEBD0(fd, &field_114, 4);
-    sub_4BEBD0(fd, &count, 4);
-    for (int j = 0; j < count; j++)
-        sub_4BEBD0(fd, (char*)records + j * 12, 12);
+    sub_4BEBD0(fd, (char*)&position_E4, 12);
+    sub_4BEBD0(fd, (char*)&forward_F0, 12);
+    sub_4BEBD0(fd, (char*)&side_FC, 12);
+    sub_4BEBD0(fd, &moveTime_114, 4);
+    sub_4BEBD0(fd, &waypointCount_DC, 4);
+    for (int j = 0; j < waypointCount_DC; j++)
+        sub_4BEBD0(fd, (char*)waypoints_D8 + j * 12, 12);
     sub_4BEBD0(fd, &field_118, 4);
     sub_4BEBD0(fd, field_11C, 12);
     sub_4BEBD0(fd, &field_128, 4);
@@ -1271,9 +1271,9 @@ MATCH_FUNC(0x48CAE0)
 void C_vt61CE24::SetGraphic_48CAE0(void* p)
 {
     if (!p)
-        p = ((T48CAE0Unit*)field_08)->field_18;
-    if (field_10 != p) {
-        field_14 = (int)field_10;
+        p = ((T48CAE0Unit*)master_08)->field_18;
+    if (sprite_10 != p) {
+        old_sprite_14 = sprite_10;
         C_vt627094::SetGraphic_52A380((int)p);
         SyncFacing_48CE80();
     }
@@ -1286,11 +1286,11 @@ struct T48CB20Proto {
     unsigned char type_04;
 };
 MATCH_FUNC(0x48CB20)
-void* C_vt61CE24::M_48CB20()
+void* C_vt61CE24::Corpse_48CB20()
 {
     C_vt61CE24* u = Base_529AB0();
-    if (u && ((T48CB20Proto*)u->field_08)->type_04 >= 30)
-        u->M_48D470(*(void**)&field_B8);
+    if (u && ((T48CB20Proto*)u->master_08)->type_04 >= 30)
+        u->M_48D470(*(void**)&angle_B8);
     return u;
 }
 
@@ -1320,31 +1320,31 @@ float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
     int n;
     float dx, dy;
     float a;
-    if (field_10 != 0)
+    if (sprite_10 != 0)
     {
-        n = ((T48C330Gfx*)field_10)->field_60;
+        n = ((T48C330Gfx*)sprite_10)->field_60;
         if (n < 8)
             n = 8;
     }
     else
         n = 8;
-    if (field_10 == 0 || ((T48C330Gfx*)field_10)->field_60 <= 0)
+    if (sprite_10 == 0 || ((T48C330Gfx*)sprite_10)->field_60 <= 0)
         return 0.0f;
     if (t != 0)
     {
-        dx = t->field_38 - field_38;
-        dy = t->field_3C;
+        dx = t->world_x_38 - world_x_38;
+        dy = t->world_y_alias_3c;
     }
     else
     {
-        dx = x - field_38;
+        dx = x - world_x_38;
         dy = y;
     }
-    dy -= field_3C;
+    dy -= world_y_alias_3c;
     a = (float)atan2(dy, dx);
     if (a < g_61c584)
         a += g_62117c;
-    a -= field_B8;
+    a -= angle_B8;
     if (a > g_621404)
         a -= g_62117c;
     if (a < g_621d4c)
@@ -1378,40 +1378,40 @@ WIP_FUNC(0x48CC70)
 bool C_vt61CE24::Turn_48CC70(C_vt61CE24* t, float x, float y)
 {
     int n;
-    if (!field_10 || (n = ((T48CC70Gfx*)field_10)->field_60) < 8)
+    if (!sprite_10 || (n = ((T48CC70Gfx*)sprite_10)->field_60) < 8)
         n = 8;
     float d = Diff_48CBC0(t, x, y);
     if (d <= 0.5f && d >= -0.5f)
         return 1;
-    T48CC70Type* type = (T48CC70Type*)field_08;
+    T48CC70Type* type = (T48CC70Type*)master_08;
     if (type->rate_d0 == 0.0f) {
-        field_B8 += d * (6.2831853 / n);
-        if (field_B8 < 0.0f) {
-            field_B8 += 6.2831855f;
+        angle_B8 += d * (6.2831853 / n);
+        if (angle_B8 < 0.0f) {
+            angle_B8 += 6.2831855f;
             SyncFacing_48CE80();
             return 1;
         }
-        if (field_B8 > 6.2831855f) {
-            field_B8 -= 6.2831855f;
+        if (angle_B8 > 6.2831855f) {
+            angle_B8 -= 6.2831855f;
             SyncFacing_48CE80();
             return 1;
         }
         SyncFacing_48CE80();
         return 1;
     }
-    float now = (float)((T48CC70Owner*)field_0C)->world_8c->time_10 * 0.001f;
-    if (now - field_BC < type->rate_d0)
+    float now = (float)((T48CC70Owner*)owner_int_0c)->world_8c->time_10 * 0.001f;
+    if (now - turnTime_BC < type->rate_d0)
         return 0;
     if (d < 0.0f)
-        field_B8 -= 6.2831853 / n;
+        angle_B8 -= 6.2831853 / n;
     else
-        field_B8 += 6.2831853 / n;
-    if (field_B8 < 0.0f)
-        field_B8 += 6.2831855f;
-    else if (field_B8 > 6.2831855f)
-        field_B8 -= 6.2831855f;
+        angle_B8 += 6.2831853 / n;
+    if (angle_B8 < 0.0f)
+        angle_B8 += 6.2831855f;
+    else if (angle_B8 > 6.2831855f)
+        angle_B8 -= 6.2831855f;
     SyncFacing_48CE80();
-    field_BC = now;
+    turnTime_BC = now;
     d = Diff_48CBC0(t, x, y);
     if (d <= 0.5f && d >= -0.5f)
         return 1;
@@ -1430,7 +1430,7 @@ extern float g_61c588;
 MATCH_FUNC(0x48CE80)
 void C_vt61CE24::SyncFacing_48CE80()
 {
-    T48CE80Gfx* g = (T48CE80Gfx*)field_10;
+    T48CE80Gfx* g = (T48CE80Gfx*)sprite_10;
     int n;
     if (g != 0 && (n = g->field_60) >= 8)
         ;
@@ -1438,7 +1438,7 @@ void C_vt61CE24::SyncFacing_48CE80()
         n = 8;
     if (g != 0 && g->field_60 > 0) {
         float fn = (float)n;
-        float v = (field_B8 - g_620b10) * fn;
+        float v = (angle_B8 - g_620b10) * fn;
         v = v * g_621d48 + g_61c588;
         if (v < g_61C584)
             v += fn;
@@ -1448,8 +1448,8 @@ void C_vt61CE24::SyncFacing_48CE80()
     }
 }
 
-#define UNIT ((T48CF00Unit*)field_08)
-#define OWNER ((T48CF00Owner*)field_0C)
+#define UNIT ((T48CF00Unit*)master_08)
+#define OWNER ((T48CF00Owner*)owner_int_0c)
 
 // Move override: lay a trail of effects (mode 1: one at the old spot, mode 2:
 // one every field_dc along the path, carrying the remainder in field_A8),
@@ -1465,23 +1465,23 @@ void C_vt61CE24::SyncFacing_48CE80()
 WIP_FUNC(0x48CF00)
 float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
 {
-    if (UNIT->field_d8 != 0 && field_1C != 0 && UNIT->field_d6 != -1) {
-        T48CF00Graphic* g = OWNER->field_74[UNIT->field_d6];
+    if (UNIT->trailMode_D8 != 0 && unit_tile_1c != 0 && UNIT->trailGraphic_D6 != -1) {
+        T48CF00Graphic* g = OWNER->field_74[UNIT->trailGraphic_D6];
         if (g != 0) {
-                switch (UNIT->field_d8) {
+                switch (UNIT->trailMode_D8) {
                 case 1:
-                    OWNER->field_8c->field_70->Add_524420(g->field_18, field_38, field_3C, field_40, byte_35, 0, -1);
+                    OWNER->field_8c->field_70->Add_524420(g->field_18, world_x_38, world_y_alias_3c, world_z_40, byte_35, 0, -1);
                     break;
                 case 2: {
-                    float dx = x - field_38;
-                    float dy = y - field_3C;
-                    float dz = z - field_40;
-                    float dist = (float)sqrt(dx * dx + dy * dy + dz * dz) + field_A8;
-                    short n = (short)(dist / UNIT->field_dc);
+                    float dx = x - world_x_38;
+                    float dy = y - world_y_alias_3c;
+                    float dz = z - world_z_40;
+                    float dist = (float)sqrt(dx * dx + dy * dy + dz * dz) + trailRemainder_A8;
+                    short n = (short)(dist / UNIT->trailSpacing_DC);
                     if (n > 0) {
-                        float px = field_38;
-                        float py = field_3C;
-                        float pz = field_40;
+                        float px = world_x_38;
+                        float py = world_y_alias_3c;
+                        float pz = world_z_40;
                         int i = n;
                         float fn = (float)n;
                         dx = dx / fn;
@@ -1493,9 +1493,9 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
                             py += dy;
                             pz += dz;
                         } while (--i);
-                        field_A8 = dist - fn * UNIT->field_dc;
+                        trailRemainder_A8 = dist - fn * UNIT->trailSpacing_DC;
                     } else {
-                        field_A8 = dist + field_A8;
+                        trailRemainder_A8 = dist + trailRemainder_A8;
                     }
                     break;
                 }
@@ -1503,43 +1503,43 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
             }
     }
 
-    float ox = field_38;
-    float oy = field_3C;
-    float oz = field_40;
-    T48CF00Tile* oldTile = field_1C;
-    char oldC0 = field_C0;
+    float ox = world_x_38;
+    float oy = world_y_alias_3c;
+    float oz = world_z_40;
+    T48CF00Tile* oldTile = unit_tile_1c;
+    char oldC0 = onGround_C0;
     if (Get_48E2D0() > 0.0000001f) {
         float w;
-        float lox = UNIT->field_34 + 0.01f;
+        float lox = UNIT->radiusX_34 + 0.01f;
         if (x < lox) {
             x = lox;
         } else {
-            w = (float)OWNER->field_8c->field_34->field_08;
+            w = (float)OWNER->field_8c->field_34->width_08;
             if (x > w - lox)
-                x = w - UNIT->field_34 - 0.01f;
+                x = w - UNIT->radiusX_34 - 0.01f;
         }
-        float loy = UNIT->field_38 + 0.01f;
+        float loy = UNIT->radiusY_38 + 0.01f;
         if (y < loy) {
             y = loy;
         } else {
-            w = (float)OWNER->field_8c->field_34->field_08;
+            w = (float)OWNER->field_8c->field_34->width_08;
             if (y > w - loy)
-                y = w - UNIT->field_38 - 0.01f;
+                y = w - UNIT->radiusY_38 - 0.01f;
         }
     }
     float result = SetLocation_529E50(x, y, z);
 
-    short st = UNIT->field_6e;
-    if (st >= 0 && field_1C != 0) {
-        unsigned char newT = field_1C->field_05;
+    short st = UNIT->terrainSounds_6E;
+    if (st >= 0 && unit_tile_1c != 0) {
+        unsigned char newT = unit_tile_1c->terrain_05;
         T48CF00Sound* snd = OWNER->field_8c->field_64[st];
-        unsigned char oldT = oldTile ? oldTile->field_05 : 0xFF;
+        unsigned char oldT = oldTile ? oldTile->terrain_05 : 0xFF;
         if (oldC0 && oldTile) {
-            if (field_C0) {
+            if (onGround_C0) {
                 if (oldT != newT) {
                     int s = snd[newT].field_04;
                     if (s > 0)
-                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], field_38, field_3C, field_40, byte_35, 8, -1);
+                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 8, -1);
                     snd += oldT;
                     if (snd->field_00 > 0)
                         OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[snd->field_04], ox, oy, oz, byte_35, 8, -1);
@@ -1548,8 +1548,8 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
                     int s = e->field_08;
                     if (s > 0) {
                         float scale = (float)e->field_0c;
-                        if ((int)(field_38 * scale) != (int)(ox * scale) || (int)(field_3C * scale) != (int)(oy * scale))
-                            OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], field_38, field_3C, field_40, byte_35, 0, -1);
+                        if ((int)(world_x_38 * scale) != (int)(ox * scale) || (int)(world_y_alias_3c * scale) != (int)(oy * scale))
+                            OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 0, -1);
                     }
                 }
             } else {
@@ -1557,18 +1557,18 @@ float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
                 if (s > 0)
                     OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], ox, oy, oz, byte_35, 8, -1);
             }
-        } else if (field_C0 && oldTile) {
+        } else if (onGround_C0 && oldTile) {
             int s = snd[newT].field_04;
             if (s > 0)
-                OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], field_38, field_3C, field_40, byte_35, 8, -1);
+                OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 8, -1);
         }
     }
 
-    if (fabs(field_38 - vec_E4.x) > 0.0000001f || fabs(field_3C - vec_E4.z) > 0.0000001f || fabs(field_40 - vec_E4.y) > 0.0000001f) {
-        field_114 = OWNER->field_8c->field_10;
-        vec_E4.x = field_38;
-        vec_E4.y = field_40;
-        vec_E4.z = field_3C;
+    if (fabs(world_x_38 - position_E4.x) > 0.0000001f || fabs(world_y_alias_3c - position_E4.z) > 0.0000001f || fabs(world_z_40 - position_E4.y) > 0.0000001f) {
+        moveTime_114 = OWNER->field_8c->field_10;
+        position_E4.x = world_x_38;
+        position_E4.y = world_z_40;
+        position_E4.z = world_y_alias_3c;
     }
     return result;
 }
@@ -1582,12 +1582,12 @@ MATCH_FUNC(0x48D400)
 float C_vt61CE24::SetZ_48D400(float z)
 {
     if (C_vt627094::SetZ_52A340(z) == z)
-        field_C0 = 1;
+        onGround_C0 = 1;
     else
-        field_C0 = 0;
-    if (field_1C == 0)
-        field_C0 = 0;
-    return field_40;
+        onGround_C0 = 0;
+    if (unit_tile_1c == 0)
+        onGround_C0 = 0;
+    return world_z_40;
 }
 
 // 0x48D550 — after the update: mark this unit in the obstruction map
@@ -1653,12 +1653,12 @@ int C_vt61CE24::CanStand_48D580(float x, float y)
     int iy = (int)y;
     if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
         return 0;
-    T48D580Tab* pl = ((T48D580Owner*)field_0C)->f8c;
-    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)field_08)->color_6e]);
+    T48D580Tab* pl = ((T48D580Owner*)owner_int_0c)->f8c;
+    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)master_08)->color_6e]);
     if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
-    g_66db74->Set_49C2F0(1, ((T48D580Type*)field_08)->radius_34);
-    g_66dfd4 = field_04;
+    g_66db74->Set_49C2F0(1, ((T48D580Type*)master_08)->radius_34);
+    g_66dfd4 = id_04;
     g_66db74->Set_49C270(1, &g_66dfd4, 1);
     g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
     g_66db74->Set_49C2F0(0, 0);
@@ -1677,15 +1677,15 @@ int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
     int iy = (int)y;
     if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
         return 0;
-    T48D580Tab* pl = ((T48D580Owner*)field_0C)->f8c;
-    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)field_08)->color_6e]);
+    T48D580Tab* pl = ((T48D580Owner*)owner_int_0c)->f8c;
+    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)master_08)->color_6e]);
     if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
-    g_66db74->Set_49C2F0(1, ((T48D580Type*)field_08)->radius_34);
+    g_66db74->Set_49C2F0(1, ((T48D580Type*)master_08)->radius_34);
     if (ids && n > 0) {
         g_66db74->Set_49C270(1, ids, n);
     } else {
-        g_66dfcc = field_04;
+        g_66dfcc = id_04;
         g_66db74->Set_49C270(1, &g_66dfcc, 1);
     }
     g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
@@ -1705,7 +1705,7 @@ int C_vt61CE24::Path_48D790(int a1, int a2, int a3, int a4, int a5, int a6, int 
     to.x = (float)a1;
     to.y = 0;
     to.z = (float)a2;
-    return Path_4A7900(this, a5, vec_E4, to, a4, a6, a7, a8, 1, a9, 0);
+    return Path_4A7900(this, a5, position_E4, to, a4, a6, a7, a8, 1, a9, 0);
 }
 
 #ifndef MATCHED_NATIVE
@@ -1720,10 +1720,10 @@ int C_vt61CE24::Path_48D820(int id, int a2, int a3, int a4, int a5, int a6)
 {
     if (id == -1)
         return 0;
-    C_vt61CE24* u = ((T48D580Owner*)field_0C)->f8c->Find_5EA420(id);
+    C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(id);
     if (!u)
         return 0;
-    return Path_4A7900(this, id, vec_E4, u->CopyE4_407CB0(), a2, a3, a4, a5, 1, 0, a6);
+    return Path_4A7900(this, id, position_E4, u->CopyE4_407CB0(), a2, a3, a4, a5, 1, 0, a6);
 }
 
 // Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
@@ -1760,16 +1760,16 @@ static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 MATCH_FUNC(0x48D8D0)
 int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
 {
-    C_vt61CE24* u = ((T48D580Owner*)field_0C)->f8c->Find_5EA420(id);
+    C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(id);
     if (!u)
         return 0;
     T48D8D0Pts pts(-1);
     g_66dfc0 = id;
-    int c = g_66db74->Color_49C070(((T48D580Owner*)field_0C)->f8c->tab_60[((T48D580Type*)field_08)->color_6e]);
+    int c = g_66db74->Color_49C070(((T48D580Owner*)owner_int_0c)->f8c->tab_60[((T48D580Type*)master_08)->color_6e]);
     g_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
-    int r = g_66db74->obst_1b8->Find_496480(field_38, field_3C, ((T48D580Type*)field_08)->radius_34,
-                                             u->field_38, u->field_3C, id, a2, c, &pts, 0,
-                                             ((T48D8D0Owner*)field_0C)->f9c, 0, 0, 1);
+    int r = g_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, ((T48D580Type*)master_08)->radius_34,
+                                             u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
+                                             ((T48D8D0Owner*)owner_int_0c)->f9c, 0, 0, 1);
     if (r != 0 && r != 1)
         return 0;
     if (out) {
@@ -1818,30 +1818,30 @@ int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
 {
     int p0[2];
     int p1[2];
-    C_vt61CE24* u = ((T48DA30Owner*)field_0C)->world_8c->Find_5EA420(id);
+    C_vt61CE24* u = ((T48DA30Owner*)owner_int_0c)->world_8c->Find_5EA420(id);
     if (!u)
         return 0;
     int* zid = (int*)((char*)this + 0x70);
     if (*zid == -1) {
-        T48DA30World* w = ((T48DA30Owner*)field_0C)->world_8c;
-        void* t = w->tab_60[((T48D580Type*)field_08)->color_6e];
+        T48DA30World* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
+        void* t = w->tab_60[((T48D580Type*)master_08)->color_6e];
         w->map_34->zones_8eec->Make_5EC5D0(t, w->f5e, zid);
     }
-    T48DA30Zone* z = ((T48DA30Owner*)field_0C)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
+    T48DA30Zone* z = ((T48DA30Owner*)owner_int_0c)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
     if (!z)
         return 0;
-    int za = z->Get_5EC090((int)field_38, (int)field_3C);
-    if (z->Get_5EC090((int)u->field_38, (int)u->field_3C) != za) {
-        p0[0] = (int)field_38;
-        p0[1] = (int)field_3C;
-        p1[0] = (int)u->field_38;
-        p1[1] = (int)u->field_3C;
+    int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
+    if (z->Get_5EC090((int)u->world_x_38, (int)u->world_y_alias_3c) != za) {
+        p0[0] = (int)world_x_38;
+        p0[1] = (int)world_y_alias_3c;
+        p1[0] = (int)u->world_x_38;
+        p1[1] = (int)u->world_y_alias_3c;
         if (!z->Check_5EC0B0(p0[0], p0[1], p1[0], p1[1], a2, 0))
             return 0;
     }
     T48D8D0Pts pts(-1);
     ((T48DA30Out*)a6)->f4 = 0;
-    int r = g_66FA50.Find_4A83B0((int)field_38, (int)field_3C, (int)u->field_38, (int)u->field_3C,
+    int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, (int)u->world_x_38, (int)u->world_y_alias_3c,
                                  this, a2, id, a3, a4, a5, &pts, 0);
     if (a5 != -1)
         g_66FA50.M_4A9A00(a6);
@@ -1858,13 +1858,13 @@ int C_vt61CE24::Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int 
 {
     if (a1 < 0 || a2 < 0)
         return 0;
-    T48D4MapDims* m = ((T48DC00Owner*)field_0C)->world_8c->map_34;
+    T48D4MapDims* m = ((T48DC00Owner*)owner_int_0c)->world_8c->map_34;
     if (a1 >= m->w_08 || a2 >= m->h_0c || !a12)
         return 0;
     g_73e28c = a7;
     g_73e290 = a8;
     g_73e294 = a9;
-    int r = g_66FA50.Find_4A83B0((int)field_38, (int)field_3C, a1, a2, this, a4, a5, a6, a10, a11, a12, 0);
+    int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, a1, a2, this, a4, a5, a6, a10, a11, a12, 0);
     g_73e28c = -1;
     g_73e290 = -1;
     g_73e294 = -1;
@@ -2020,7 +2020,7 @@ int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6
     int ly = -999;
     float fx = (float)x0;
     float fy = (float)y0;
-    T48E120Map* map = ((T48E120Owner*)field_0C)->world_8c->map_34;
+    T48E120Map* map = ((T48E120Owner*)owner_int_0c)->world_8c->map_34;
     for (int i = 0; i < n; i++) {
         fx += sx;
         fy += sy;
@@ -2043,11 +2043,11 @@ int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6
 MATCH_FUNC(0x48E2D0)
 float C_vt61CE24::Get_48E2D0()
 {
-    int* v1 = (int*)this->field_10;
+    int* v1 = (int*)this->sprite_10;
     if (v1 && *(float*)((char*)v1 + 100) > 0.0)
-        return *(float*)((char*)this->field_08 + 196) * *(float*)((char*)v1 + 100);
+        return *(float*)((char*)this->master_08 + 196) * *(float*)((char*)v1 + 100);
     else
-        return *(float*)((char*)this->field_08 + 196);
+        return *(float*)((char*)this->master_08 + 196);
 }
 
 // 0x48E300 — vtable +0x14C: byte_D4 unless the slot +0x150 state is 6 or 7.
@@ -2069,10 +2069,10 @@ void C_vt61CE24::SetByte_48E330(unsigned char v)
 MATCH_FUNC(0x48E340)
 int C_vt61CE24::Get_48E340(int index)
 {
-    if (index < 0 || index >= this->count)
+    if (index < 0 || index >= this->waypointCount_DC)
         return 0;
     else
-        return (int)this->records + 12 * index;
+        return (int)this->waypoints_D8 + 12 * index;
 }
 
 // 0x48E370 — vtable +0x1EC: append a waypoint record (x, z, y order), growing
@@ -2080,22 +2080,22 @@ int C_vt61CE24::Get_48E340(int index)
 MATCH_FUNC(0x48E370)
 int C_vt61CE24::AddRec_48E370(float x, float y, float z)
 {
-    if (count >= field_E0) {
-        if (field_E0 == 0 && !Grow_48E4F0(5))
+    if (waypointCount_DC >= waypointCapacity_E0) {
+        if (waypointCapacity_E0 == 0 && !GrowWaypoints_48E4F0(5))
             return 0;
-        if (!Grow_48E4F0(field_E0 * 2))
+        if (!GrowWaypoints_48E4F0(waypointCapacity_E0 * 2))
             return 0;
     }
-    ((Vector3*)records)[count].x = x;
-    ((Vector3*)records)[count].y = z;
-    ((Vector3*)records)[count].z = y;
-    float fx = (float)floor(((Vector3*)records)[count].x);
-    float fz = (float)floor(((Vector3*)records)[count].z);
-    if (fabs(((Vector3*)records)[count].x - fx) < 1.0000000116860974e-07)
-        ((Vector3*)records)[count].x = fx + 0.5f;
-    if (fabs(((Vector3*)records)[count].z - fz) < 1.0000000116860974e-07)
-        ((Vector3*)records)[count].z = fz + 0.5f;
-    count++;
+    ((Vector3*)waypoints_D8)[waypointCount_DC].x = x;
+    ((Vector3*)waypoints_D8)[waypointCount_DC].y = z;
+    ((Vector3*)waypoints_D8)[waypointCount_DC].z = y;
+    float fx = (float)floor(((Vector3*)waypoints_D8)[waypointCount_DC].x);
+    float fz = (float)floor(((Vector3*)waypoints_D8)[waypointCount_DC].z);
+    if (fabs(((Vector3*)waypoints_D8)[waypointCount_DC].x - fx) < 1.0000000116860974e-07)
+        ((Vector3*)waypoints_D8)[waypointCount_DC].x = fx + 0.5f;
+    if (fabs(((Vector3*)waypoints_D8)[waypointCount_DC].z - fz) < 1.0000000116860974e-07)
+        ((Vector3*)waypoints_D8)[waypointCount_DC].z = fz + 0.5f;
+    waypointCount_DC++;
     return 1;
 }
 
@@ -2104,12 +2104,12 @@ extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x48E4C0)
 void C_vt61CE24::Clear_48E4C0()
 {
-    if (records) {
-        sub_5F90B0(records);
-        records = 0;
+    if (waypoints_D8) {
+        sub_5F90B0(waypoints_D8);
+        waypoints_D8 = 0;
     }
-    count = 0;
-    field_E0 = 0;
+    waypointCount_DC = 0;
+    waypointCapacity_E0 = 0;
 }
 
 // 0x48E4F0 — grow the +0xD8 12-byte record array to n entries: reject n <= 0
@@ -2117,9 +2117,9 @@ void C_vt61CE24::Clear_48E4C0()
 // live +0xDC entries, free the old array, then store the new pointer/capacity.
 extern void* __cdecl sub_5F8F60(int n);
 MATCH_FUNC(0x48E4F0)
-int C_vt61CE24::Grow_48E4F0(int n)
+int C_vt61CE24::GrowWaypoints_48E4F0(int n)
 {
-    if (n <= 0 || (field_E0 >= n && field_E0 > 0))
+    if (n <= 0 || (waypointCapacity_E0 >= n && waypointCapacity_E0 > 0))
         return 0;
     int* p = (int*)sub_5F8F60(n * 0xC);
     if (!p)
@@ -2133,13 +2133,13 @@ int C_vt61CE24::Grow_48E4F0(int n)
         q->c = 0;
         ++q;
     }
-    if (records) {
-        for (int i = 0; i < count; i++)
-            ((Vector3*)p)[i] = ((Vector3*)records)[i];
-        sub_5F90B0(records);
+    if (waypoints_D8) {
+        for (int i = 0; i < waypointCount_DC; i++)
+            ((Vector3*)p)[i] = ((Vector3*)waypoints_D8)[i];
+        sub_5F90B0(waypoints_D8);
     }
-    records = p;
-    field_E0 = n;
+    waypoints_D8 = p;
+    waypointCapacity_E0 = n;
     return 1;
 }
 
@@ -2177,12 +2177,12 @@ void* C_vt61CE24::CopyPath_48E5C0(int* out)
 {
 #ifndef MATCHED_NATIVE
     *out = 0;
-    if (!field_108)
+    if (!path_108)
         return 0;
-    T48E5C0Pts* p = (T48E5C0Pts*)((S4A69F0*)field_108)->M_4A6A10();
+    T48E5C0Pts* p = (T48E5C0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        T48E6A0World* w = (T48E6A0World*)g_6645c4->field_41c;
-        p = (T48E5C0Pts*)w->Find_5EACB0(((S4A69F0*)field_108)->M_4A69F0());
+        T48E6A0World* w = (T48E6A0World*)g_6645c4->world_41C;
+        p = (T48E5C0Pts*)w->Find_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
         if (!p)
             return 0;
     }
@@ -2190,7 +2190,7 @@ void* C_vt61CE24::CopyPath_48E5C0(int* out)
     if (!l)
         return 0;
     p->Copy_4A72F0(l);
-    T48E5C0Node* n = (T48E5C0Node*)field_108;
+    T48E5C0Node* n = (T48E5C0Node*)path_108;
     while (n->next_04)
         n = n->next_04;
     *out = n->f18;
@@ -2204,16 +2204,16 @@ MATCH_FUNC(0x48E6A0)
 float C_vt61CE24::PathDist_48E6A0()
 {
 #ifndef MATCHED_NATIVE
-    if (!field_108)
+    if (!path_108)
         return g_61C584;
-    T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)field_108)->M_4A6A10();
+    T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        T48E6A0World* w = (T48E6A0World*)g_6645c4->field_41c;
-        p = w->Find_5EACB0(((S4A69F0*)field_108)->M_4A69F0());
+        T48E6A0World* w = (T48E6A0World*)g_6645c4->world_41C;
+        p = w->Find_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
         if (!p)
             return g_61C584;
     }
-    return p->Dist_4A71D0(vec_E4);
+    return p->Dist_4A71D0(position_E4);
 #else
     return 0.0f;
 #endif
@@ -2223,12 +2223,12 @@ MATCH_FUNC(0x48E710)
 float C_vt61CE24::PathDist_48E710(float x, float y, float z)
 {
 #ifndef MATCHED_NATIVE
-    if (!field_108)
+    if (!path_108)
         return g_61C584;
-    T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)field_108)->M_4A6A10();
+    T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        T48E6A0World* w = (T48E6A0World*)g_6645c4->field_41c;
-        p = w->Find_5EACB0(((S4A69F0*)field_108)->M_4A69F0());
+        T48E6A0World* w = (T48E6A0World*)g_6645c4->world_41C;
+        p = w->Find_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
         if (!p)
             return g_61C584;
     }
@@ -2249,22 +2249,22 @@ void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
 #ifndef MATCHED_NATIVE
     int* zid = (int*)((char*)this + 0x70);
     if (*zid == -1) {
-        T48DA30World* w = ((T48DA30Owner*)field_0C)->world_8c;
-        void* t = w->tab_60[((T48D580Type*)field_08)->color_6e];
+        T48DA30World* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
+        void* t = w->tab_60[((T48D580Type*)master_08)->color_6e];
         w->map_34->zones_8eec->Make_5EC5D0(t, w->f5e, zid);
     }
-    T48DA30Zone* z = ((T48DA30Owner*)field_0C)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
-    int za = z->Get_5EC090((int)field_38, (int)field_3C);
+    T48DA30Zone* z = ((T48DA30Owner*)owner_int_0c)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
+    int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
     if (z->Get_5EC090(pt[0], pt[1]) != za) {
-        int x0 = (int)field_38;
-        int y0 = (int)field_3C;
+        int x0 = (int)world_x_38;
+        int y0 = (int)world_y_alias_3c;
         if (!z->Check_5EC0B0(x0, y0, pt[0], pt[1], a2, 0))
             return 0;
     }
     T48D8D0Pts* l = new T48D8D0Pts(-1);
     if (!l)
         return 0;
-    g_66FA50.Find_4A83B0((int)field_38, (int)field_3C, pt[0], pt[1], this, a2, a3, 0, -1, -1, l, 0);
+    g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pt[0], pt[1], this, a2, a3, 0, -1, -1, l, 0);
     return l;
 #else
     return 0;
@@ -2276,9 +2276,9 @@ MATCH_FUNC(0x48E940)
 void C_vt61CE24::Turn_48E940(int steps)
 {
     int n;
-    if (!field_10 || (n = ((T48F6A0Sub*)field_10)->f60) < 8)
+    if (!sprite_10 || (n = ((T48F6A0Sub*)sprite_10)->f60) < 8)
         n = 8;
-    float a = (float)(steps * 6.2831853 / n + field_B8);
+    float a = (float)(steps * 6.2831853 / n + angle_B8);
     if (a < 0.0f) {
         do
             a += 6.2831855f;
@@ -2312,13 +2312,13 @@ struct T48E9F0Owner { char pad_00[0x8c]; T48E9F0World* world_8c; };
 MATCH_FUNC(0x48E9F0)
 int C_vt61CE24::PathTime_48E9F0()
 {
-    if (!field_0C || !((T48E9F0Owner*)field_0C)->world_8c)
+    if (!owner_int_0c || !((T48E9F0Owner*)owner_int_0c)->world_8c)
         return 0;
     float sum = 0.0f;
-    for (T48E9F0Node* n = (T48E9F0Node*)field_108; n; n = n->next_04) {
+    for (T48E9F0Node* n = (T48E9F0Node*)path_108; n; n = n->next_04) {
         T48E9F0Pts* p = n->pts_10;
         if (!p) {
-            p = ((T48E9F0Owner*)field_0C)->world_8c->Find_5EACB0(n->id_14);
+            p = ((T48E9F0Owner*)owner_int_0c)->world_8c->Find_5EACB0(n->id_14);
             if (!p)
                 continue;
         }
@@ -2328,7 +2328,7 @@ int C_vt61CE24::PathTime_48E9F0()
             sum += p->GetAt_4A6EE0(i).z;
         }
     }
-    return (int)((unsigned int)field_114 + sum);
+    return (int)((unsigned int)moveTime_114 + sum);
 }
 
 // 0x48EAE0 — vtable +0x304: build the movement path. Create (or reset) the
@@ -2394,48 +2394,48 @@ MATCH_FUNC(0x48EAE0)
 int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8)
 {
 #ifndef MATCHED_NATIVE
-    if (!field_108) {
-        field_108 = new T48EAE0Path;
-        if (!field_108)
+    if (!path_108) {
+        path_108 = new T48EAE0Path;
+        if (!path_108)
             return 0;
     } else {
-        ((T48EAE0Path*)field_108)->Reset_4A6990();
+        ((T48EAE0Path*)path_108)->Reset_4A6990();
     }
-    T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->field_41c->AddPath_5EACE0();
+    T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->world_41C->AddPath_5EACE0();
     if (!p)
         return 0;
-    p->time_1c = g_6645c4->field_41c->world_time_10;
-    if (field_10C && ((T48EAE0Path*)field_10C)->pts_10 && ((T48EAE0Path*)field_10C)->state_1c == 2) {
+    p->time_1c = g_6645c4->world_41C->world_time_10;
+    if (pendingPath_10C && ((T48EAE0Path*)pendingPath_10C)->pts_10 && ((T48EAE0Path*)pendingPath_10C)->state_1c == 2) {
         Vector3 d;
-        d = vec_E4 - ((T48EAE0Path*)field_10C)->pts_10->GetAt_4A6EE0(0);
+        d = position_E4 - ((T48EAE0Path*)pendingPath_10C)->pts_10->GetAt_4A6EE0(0);
         double dz = d.z;
         if ((float)sqrt(d.x * d.x + dz * dz) > 1.0000000e-7f)
-            p->PushFront_4A6F50(vec_E4);
-        for (int i = 0; i < ((T48EAE0Path*)field_10C)->pts_10->count_0c; i++)
-            p->Append_4A6FF0(((T48EAE0Path*)field_10C)->pts_10->GetAt_4A6EE0(i));
-        ((T48EAE0Path*)field_108)->mode_0c = ((T48EAE0Path*)field_10C)->mode_0c;
-        if (((T48EAE0Path*)field_10C)->mode_0c == 2) {
-            ((T48EAE0Path*)field_108)->Set_4A6AC0(p, a5, a1);
+            p->PushFront_4A6F50(position_E4);
+        for (int i = 0; i < ((T48EAE0Path*)pendingPath_10C)->pts_10->count_0c; i++)
+            p->Append_4A6FF0(((T48EAE0Path*)pendingPath_10C)->pts_10->GetAt_4A6EE0(i));
+        ((T48EAE0Path*)path_108)->mode_0c = ((T48EAE0Path*)pendingPath_10C)->mode_0c;
+        if (((T48EAE0Path*)pendingPath_10C)->mode_0c == 2) {
+            ((T48EAE0Path*)path_108)->Set_4A6AC0(p, a5, a1);
         } else {
-            ((T48EAE0Path*)field_108)->Set_4A6B10(p);
-            ((T48EAE0Path*)field_108)->f20 = a5;
-            ((T48EAE0Path*)field_108)->f24 = a1;
+            ((T48EAE0Path*)path_108)->Set_4A6B10(p);
+            ((T48EAE0Path*)path_108)->f20 = a5;
+            ((T48EAE0Path*)path_108)->f24 = a1;
         }
-        p->M_4A7270(((T48EAE0Path*)field_10C)->pts_10->f30, ((T48EAE0Path*)field_10C)->pts_10->f2c);
-        if (((T48EAE0Path*)field_10C)->f04) {
-            ((T48EAE0Path*)field_108)->M_4A6B50(((T48EAE0Path*)field_10C)->f04, ((T48EAE0Path*)field_10C)->f08);
-            ((T48EAE0Path*)field_10C)->f04 = 0;
+        p->M_4A7270(((T48EAE0Path*)pendingPath_10C)->pts_10->f30, ((T48EAE0Path*)pendingPath_10C)->pts_10->f2c);
+        if (((T48EAE0Path*)pendingPath_10C)->f04) {
+            ((T48EAE0Path*)path_108)->M_4A6B50(((T48EAE0Path*)pendingPath_10C)->f04, ((T48EAE0Path*)pendingPath_10C)->f08);
+            ((T48EAE0Path*)pendingPath_10C)->f04 = 0;
         }
-        ((T48EAE0Path*)field_10C)->Reset_4A6990();
+        ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
         Set_407C90();
     } else {
         if (a8 == -1)
-            p->PushFront_4A6F50(vec_E4);
-        for (int i = 0; i < count; i++)
-            p->Append_4A6FF0(*(Vector3*)((char*)records + i * 12));
+            p->PushFront_4A6F50(position_E4);
+        for (int i = 0; i < waypointCount_DC; i++)
+            p->Append_4A6FF0(*(Vector3*)((char*)waypoints_D8 + i * 12));
         Set_407C90();
-        if (field_10C)
-            ((T48EAE0Path*)field_10C)->Reset_4A6990();
+        if (pendingPath_10C)
+            ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
         if (a8 == -1) {
             Vector3 goal;
             goal.x = x;
@@ -2447,10 +2447,10 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
             if ((float)sqrt(Z_48EAE0(d) * Z_48EAE0(d) + d.x * d.x) > 1.0000000e-7f)
                 p->Append_4A6FF0(goal);
         }
-        ((T48EAE0Path*)field_108)->Set_4A6AC0(p, a5, a1);
-        ((T48EAE0Path*)field_108)->mode_0c = 2;
+        ((T48EAE0Path*)path_108)->Set_4A6AC0(p, a5, a1);
+        ((T48EAE0Path*)path_108)->mode_0c = 2;
         if (a8 != -1)
-            ((T48EAE0Path*)field_108)->f18 = a8;
+            ((T48EAE0Path*)path_108)->f18 = a8;
     }
     if (a6 == 1)
         p->flags_20.Set(g_6219a8);
@@ -2472,22 +2472,22 @@ int C_vt61CE24::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 #ifndef MATCHED_NATIVE
     if (!pts)
         return 0;
-    if (field_10C)
-        ((T48EAE0Path*)field_10C)->Reset_4A6990();
-    if (!field_108) {
-        field_108 = new T48EAE0Path;
-        if (!field_108)
+    if (pendingPath_10C)
+        ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
+    if (!path_108) {
+        path_108 = new T48EAE0Path;
+        if (!path_108)
             return 0;
     } else {
-        ((T48EAE0Path*)field_108)->Reset_4A6990();
+        ((T48EAE0Path*)path_108)->Reset_4A6990();
     }
-    ((T48EAE0Path*)field_108)->mode_0c = mode;
+    ((T48EAE0Path*)path_108)->mode_0c = mode;
     if (mode == 0) {
-        ((T48EAE0Path*)field_108)->Set_4A6B10((T48EAE0Pts*)pts);
-        ((T48EAE0Path*)field_108)->f20 = a3;
-        ((T48EAE0Path*)field_108)->f24 = a2;
+        ((T48EAE0Path*)path_108)->Set_4A6B10((T48EAE0Pts*)pts);
+        ((T48EAE0Path*)path_108)->f20 = a3;
+        ((T48EAE0Path*)path_108)->f24 = a2;
     } else {
-        ((T48EAE0Path*)field_108)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
+        ((T48EAE0Path*)path_108)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
     }
 #endif
     return 1;
@@ -2505,19 +2505,19 @@ int C_vt61CE24::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
     T48EAE0Path* np = 0;
     if (!pts || ((T48EAE0Pts*)pts)->count_0c < 2)
         return 0;
-    if (!field_10C) {
-        field_10C = new T48EAE0Path;
-        if (!field_10C)
+    if (!pendingPath_10C) {
+        pendingPath_10C = new T48EAE0Path;
+        if (!pendingPath_10C)
             return 0;
     } else {
-        ((T48EAE0Path*)field_10C)->Reset_4A6990();
+        ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
     }
     if (mode != 2) {
-        T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->field_41c->AddPath_5EACE0();
+        T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->world_41C->AddPath_5EACE0();
         if (p) {
             p->PushFront_4A6F50(((T48EAE0Pts*)pts)->GetAt_4A6EE0(0));
             p->Append_4A6FF0(((T48EAE0Pts*)pts)->GetAt_4A6EE0(((T48EAE0Pts*)pts)->count_0c - 1));
-            p->time_1c = g_6645c4->field_41c->world_time_10;
+            p->time_1c = g_6645c4->world_41C->world_time_10;
             np = new T48EAE0Path;
             if (np) {
                 np->mode_0c = 2;
@@ -2525,14 +2525,14 @@ int C_vt61CE24::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
                 np->f20 = a3;
                 np->f24 = a2;
             } else {
-                g_6645c4->field_41c->RemovePath_5EAD90((class TWorldPath*)pts);
+                g_6645c4->world_41C->RemovePath_5EAD90((class TWorldPath*)pts);
             }
         }
     }
-    ((T48EAE0Path*)field_10C)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
-    ((T48EAE0Path*)field_10C)->mode_0c = mode;
+    ((T48EAE0Path*)pendingPath_10C)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
+    ((T48EAE0Path*)pendingPath_10C)->mode_0c = mode;
     if (np)
-        ((T48EAE0Path*)field_10C)->M_4A6B50((int)np, 1);
+        ((T48EAE0Path*)pendingPath_10C)->M_4A6B50((int)np, 1);
 #endif
     return 1;
 }
@@ -2543,8 +2543,8 @@ void C_vt61CE24::Halt_48F170()
 {
     Stop_48F830();
 #ifndef MATCHED_NATIVE
-    if (field_108)
-        ((T48EAE0Path*)field_108)->Reset_4A6990();
+    if (path_108)
+        ((T48EAE0Path*)path_108)->Reset_4A6990();
 #endif
 }
 
@@ -2554,9 +2554,9 @@ MATCH_FUNC(0x48F190)
 void C_vt61CE24::Face_48F190(Vector3* dir, Vector3* up)
 {
     Face_52C470(*dir, (int)up);
-    vec_F0 = *dir;
-    vec_FC = up->Cross(*dir);
-    vec_FC.Normalize();
+    forward_F0 = *dir;
+    side_FC = up->Cross(*dir);
+    side_FC.Normalize();
 }
 
 // 0x48F230..0x48F3C0 — vtable +0x260..+0x26C: get/set the position and
@@ -2569,8 +2569,8 @@ public:
 MATCH_FUNC(0x48F230)
 Vector3 C_vt61CE24::PathPos_48F230()
 {
-    if (field_110)
-        return ((TPath492040*)field_110)->pos;
+    if (mover_110)
+        return ((TPath492040*)mover_110)->pos;
     Vector3 v;
     v.x = 0.0f;
     v.y = 0.0f;
@@ -2581,21 +2581,21 @@ Vector3 C_vt61CE24::PathPos_48F230()
 MATCH_FUNC(0x48F2A0)
 void C_vt61CE24::SetPathPos_48F2A0(Vector3* v)
 {
-    if (!field_110) {
+    if (!mover_110) {
         if (v->Magnitude() == g_61C584)
             return;
-        field_110 = new T48F490Path;
-        if (!field_110)
+        mover_110 = new T48F490Path;
+        if (!mover_110)
             return;
     }
-    ((TPath492040*)field_110)->pos = *v;
+    ((TPath492040*)mover_110)->pos = *v;
 }
 
 MATCH_FUNC(0x48F350)
 Vector3 C_vt61CE24::PathVel_48F350()
 {
-    if (field_110)
-        return ((TPath492040*)field_110)->vel;
+    if (mover_110)
+        return ((TPath492040*)mover_110)->vel;
     Vector3 v;
     v.x = 0.0f;
     v.y = 0.0f;
@@ -2606,21 +2606,21 @@ Vector3 C_vt61CE24::PathVel_48F350()
 MATCH_FUNC(0x48F3C0)
 void C_vt61CE24::SetPathVel_48F3C0(Vector3* v)
 {
-    if (!field_110) {
+    if (!mover_110) {
         if (v->Magnitude() == g_61C584)
             return;
-        field_110 = new T48F490Path;
-        if (!field_110)
+        mover_110 = new T48F490Path;
+        if (!mover_110)
             return;
     }
-    ((TPath492040*)field_110)->vel = *v;
+    ((TPath492040*)mover_110)->vel = *v;
 }
 
 MATCH_FUNC(0x48F470)
 float C_vt61CE24::M_48F470()
 {
-    if (field_110 != 0)
-        return *(float*)((char*)field_110 + 8);
+    if (mover_110 != 0)
+        return *(float*)((char*)mover_110 + 8);
     return g_61C584;
 }
 
@@ -2629,35 +2629,35 @@ float C_vt61CE24::M_48F470()
 MATCH_FUNC(0x48F490)
 void C_vt61CE24::SetPathZ_48F490(float a)
 {
-    if (!field_110) {
+    if (!mover_110) {
         if (a == g_61C584)
             return;
-        field_110 = new T48F490Path;
-        if (!field_110)
+        mover_110 = new T48F490Path;
+        if (!mover_110)
             return;
     }
-    ((T48F490Path*)field_110)->f[2] = a;
+    ((T48F490Path*)mover_110)->f[2] = a;
 }
 
 MATCH_FUNC(0x48F520)
 float C_vt61CE24::M_48F520()
 {
-    if (field_110 != 0)
-        return *(float*)((char*)field_110 + 0x14);
+    if (mover_110 != 0)
+        return *(float*)((char*)mover_110 + 0x14);
     return g_61C584;
 }
 
 MATCH_FUNC(0x48F540)
 void C_vt61CE24::SetSpeed_48F540(float speed)
 {
-    if (!field_110) {
+    if (!mover_110) {
         if (speed == g_61C584)
             return;
-        field_110 = new T48F490Path;
-        if (!field_110)
+        mover_110 = new T48F490Path;
+        if (!mover_110)
             return;
     }
-    ((T48F490Path*)field_110)->f[5] = speed;
+    ((T48F490Path*)mover_110)->f[5] = speed;
 }
 
 // 0x48F5D0 — vtable +0x280: move t along the forward vector from the last
@@ -2666,8 +2666,8 @@ MATCH_FUNC(0x48F5D0)
 void C_vt61CE24::Advance_48F5D0(float t)
 {
     if (fabsf(t) >= g_61d998) {
-        Vector3 p = vec_E4;
-        p += t * vec_F0;
+        Vector3 p = position_E4;
+        p += t * forward_F0;
         SetLocation_48CF00(p.x, p.z, p.y);
     }
 }
@@ -2676,7 +2676,7 @@ void C_vt61CE24::Advance_48F5D0(float t)
 MATCH_FUNC(0x48F660)
 void C_vt61CE24::SetPos_48F660(Vector3* p)
 {
-    vec_E4 = *p;
+    position_E4 = *p;
     SetLocation_48CF00(p->x, p->z, p->y);
 }
 
@@ -2687,29 +2687,29 @@ void C_vt61CE24::Rotate_48F6A0(float angle)
 {
     Matrix3 rot;
     rot.Rotation_4875B0(angle, (Vector3*)&g_66e3e8);
-    vec_F0 = rot * vec_F0;
-    vec_FC = rot * vec_FC;
-    vec_F0.Normalize();
-    vec_FC.Normalize();
-    Face_48F190(&vec_F0, (Vector3*)&g_66e3e8);
+    forward_F0 = rot * forward_F0;
+    side_FC = rot * side_FC;
+    forward_F0.Normalize();
+    side_FC.Normalize();
+    Face_48F190(&forward_F0, (Vector3*)&g_66e3e8);
     int n;
-    T48F6A0Sub* sub = (T48F6A0Sub*)field_10;
+    T48F6A0Sub* sub = (T48F6A0Sub*)sprite_10;
     if (sub != 0 && sub->f60 > 8)
         n = sub->f60;
     else
         n = 8;
     if (byte_35 >= n) {
-        field_B8 = 0.0f;
+        angle_B8 = 0.0f;
         return;
     }
-    field_B8 = (byte_35 + 1) * (6.2831855f / n);
+    angle_B8 = (byte_35 + 1) * (6.2831855f / n);
 }
 
 // 0x48F7F0 — vtable +0x28C: the movement record's velocity is non-zero.
 MATCH_FUNC(0x48F7F0)
 int C_vt61CE24::Moving_48F7F0()
 {
-    if (field_110 != 0 && ((Vector3*)field_110)->Magnitude() > g_61c584)
+    if (mover_110 != 0 && ((Vector3*)mover_110)->Magnitude() > g_61c584)
         return 1;
     return 0;
 }
@@ -2733,25 +2733,25 @@ MATCH_FUNC(0x48F860)
 float C_vt61CE24::Range_48F860(float a1, float a2, float a3, int a4)
 {
     a2 = a2 * a3 + a1;
-    T48F860Target* t = ((T48F860Owner*)field_0C)->world_8c->Find_5EB0F0(field_78);
+    T48F860Target* t = ((T48F860Owner*)owner_int_0c)->world_8c->Find_5EB0F0(group_id_78);
     if (t)
     {
-        if (t->Kind_78() == 1 || !t->M_46C0E0(field_04))
+        if (t->Kind_78() == 1 || !t->M_46C0E0(id_04))
         {
-            if (t->M_46C690(field_04) == 2)
+            if (t->M_46C690(id_04) == 2)
                 return g_61c584;
-            if (t->M_46C690(field_04) != -1)
+            if (t->M_46C690(id_04) != -1)
                 return t->field_b0;
             if (a2 < 10.0f)
                 return a2;
         }
     }
     float range;
-    T48F860Sub* sub = (T48F860Sub*)field_10;
+    T48F860Sub* sub = (T48F860Sub*)sprite_10;
     if (sub && sub->scale_64 > 0.0)
-        range = ((T48F860Proto*)field_08)->range_c4 * sub->scale_64;
+        range = ((T48F860Proto*)master_08)->range_c4 * sub->scale_64;
     else
-        range = ((T48F860Proto*)field_08)->range_c4;
+        range = ((T48F860Proto*)master_08)->range_c4;
     if (a2 > range)
         return range;
     if (a2 < g_61c584)
@@ -2762,7 +2762,7 @@ float C_vt61CE24::Range_48F860(float a1, float a2, float a3, int a4)
 MATCH_FUNC(0x48F950)
 void C_vt61CE24::M_48F950(int v)
 {
-    char* p = (char*)field_108;
+    char* p = (char*)path_108;
     if (p != 0)
         *(int*)(p + 0x28) = v;
 }
@@ -2770,18 +2770,18 @@ void C_vt61CE24::M_48F950(int v)
 MATCH_FUNC(0x48F970)
 int C_vt61CE24::Get_48F970()
 {
-    return field_04;
+    return id_04;
 }
 
 MATCH_FUNC(0x4919A0)
 double C_vt61CE24::Get_4919A0(int unused)
 {
     (void)unused;
-    int* v2 = (int*)this->field_10;
+    int* v2 = (int*)this->sprite_10;
     if (v2 && *(float*)((char*)v2 + 100) > 0.0)
-        return *(float*)((char*)this->field_08 + 196) * *(float*)((char*)v2 + 100);
+        return *(float*)((char*)this->master_08 + 196) * *(float*)((char*)v2 + 100);
     else
-        return *(float*)((char*)this->field_08 + 196);
+        return *(float*)((char*)this->master_08 + 196);
 }
 
 // Unit direction from a to b in the ground plane (y dropped); the facing
@@ -2798,7 +2798,7 @@ WIP_FUNC(0x4919E0)
 int C_vt61CE24::Dir_4919E0(Vector3* a, Vector3* b, Vector3* out)
 {
     if (a->x == b->x && a->y == b->y && a->z == b->z) {
-        *out = vec_F0;
+        *out = forward_F0;
         return 1;
     }
     *out = *b - *a;
@@ -2826,7 +2826,7 @@ MATCH_FUNC(0x491AA0)
 float C_vt61CE24::TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped)
 {
     float ang = b->Angle(*a);
-    float r = ((T491AA0Unit*)field_08)->TurnRate() * scale;
+    float r = ((T491AA0Unit*)master_08)->TurnRate() * scale;
     if (ang > r) {
         if (ang < 0.0f)
             ang = -r;
@@ -2885,9 +2885,9 @@ public:
 MATCH_FUNC(0x491CA0)
 float C_vt61CE24::Speed_491CA0()
 {
-    if (field_110 == 0)
+    if (mover_110 == 0)
         return g_61c584;
-    return ((T491CA0Unit*)field_08)->V48() * ((float*)field_110)[2] / ((T491CA0Unit*)field_08)->V4C();
+    return ((T491CA0Unit*)master_08)->V48() * ((float*)mover_110)[2] / ((T491CA0Unit*)master_08)->V4C();
 }
 
 // Unit type at [this+0x08]: slots +0x40/+0x44 give the min/max speed on a
@@ -2910,34 +2910,34 @@ public:
 MATCH_FUNC(0x491CF0)
 int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
 {
-    float lo = ((T491CF0Unit*)field_08)->MinSpeed(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
-    float hi = ((T491CF0Unit*)field_08)->MaxSpeed(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
-    if (field_110 == 0) {
+    float lo = ((T491CF0Unit*)master_08)->MinSpeed(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    float hi = ((T491CF0Unit*)master_08)->MaxSpeed(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    if (mover_110 == 0) {
         SetSpeed_48F540(lo);
         return 1;
     }
-    float h = Get_4919A0(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    float h = Get_4919A0(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
     Vector3 d;
-    d = *target - vec_E4;
+    d = *target - position_E4;
     Vector3 dir = d;
     dir.Normalize();
-    float ang = vec_F0.Angle(dir);
+    float ang = forward_F0.Angle(dir);
     float speed = Speed_491CA0();
     if (mode == 1) {
         SetSpeed_48F540(hi);
         SetPathZ_48F490(0);
         return 1;
     }
-    if (((TPath492040*)field_110)->pos.z > g_61C584 && fabs(ang) > 0.0000001f) {
+    if (((TPath492040*)mover_110)->pos.z > g_61C584 && fabs(ang) > 0.0000001f) {
         Vector3 c;
-        c = dir.Cross(vec_F0);
-        Vector3 u = vec_FC;
+        c = dir.Cross(forward_F0);
+        Vector3 u = side_FC;
         if (c.y > g_61C584)
             u = -u;
         u.x *= speed;
         u.y *= speed;
         u.z *= speed;
-        const Vector3& e = vec_E4;
+        const Vector3& e = position_E4;
         u.x += e.x;
         u.y += e.y;
         u.z += e.z;
@@ -2948,7 +2948,7 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
             return 1;
         }
     }
-    if (((TPath492040*)field_110)->pos.z < h)
+    if (((TPath492040*)mover_110)->pos.z < h)
         SetSpeed_48F540(lo);
     return 1;
 }
@@ -2958,15 +2958,15 @@ int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, float t, int mode)
 MATCH_FUNC(0x492040)
 Vector3 C_vt61CE24::Project_492040(Vector3* dir, float t)
 {
-    if (field_110 == 0)
-        return vec_E4;
+    if (mover_110 == 0)
+        return position_E4;
     Vector3 p;
-    p = ((TPath492040*)field_110)->pos + t * ((TPath492040*)field_110)->vel;
-    float h = Get_4919A0(((TOwner492040*)field_0C)->world->map->rows[(int)vec_E4.z][(int)vec_E4.x].f5);
+    p = ((TPath492040*)mover_110)->pos + t * ((TPath492040*)mover_110)->vel;
+    float h = Get_4919A0(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
     if (p.z > h || p.z <= 0.0f)
         p.z = h;
     Vector3 r;
-    r = vec_E4 + (p.z * t) * *dir;
+    r = position_E4 + (p.z * t) * *dir;
     return r;
 }
 
@@ -2975,8 +2975,8 @@ MATCH_FUNC(0x492180)
 int C_vt61CE24::PathFlag_492180()
 {
 #ifndef MATCHED_NATIVE
-    if (field_108 && ((T48EAE0Path*)field_108)->pts_10)
-        return 0u < (((T48EAE0Path*)field_108)->pts_10->flags_20.v & g_6219a8);
+    if (path_108 && ((T48EAE0Path*)path_108)->pts_10)
+        return 0u < (((T48EAE0Path*)path_108)->pts_10->flags_20.v & g_6219a8);
 #endif
     return 0;
 }
@@ -2984,7 +2984,7 @@ int C_vt61CE24::PathFlag_492180()
 MATCH_FUNC(0x4921B0)
 int C_vt61CE24::UseCC_4921B0()
 {
-    int* p = ((S492100Sub*)field_08)->field_cc;
+    int* p = ((S492100Sub*)master_08)->field_cc;
     if (p != 0) {
         SetGraphic_52A380((int)p);
         return 1;
@@ -2995,7 +2995,7 @@ int C_vt61CE24::UseCC_4921B0()
 MATCH_FUNC(0x4921D0)
 int C_vt61CE24::UseC8_4921D0()
 {
-    int* p = ((S492100Sub*)field_08)->field_c8;
+    int* p = ((S492100Sub*)master_08)->field_c8;
     if (p != 0) {
         SetGraphic_52A380((int)p);
         return 1;
@@ -3006,7 +3006,7 @@ int C_vt61CE24::UseC8_4921D0()
 MATCH_FUNC(0x4921F0)
 int C_vt61CE24::M_4921F0()
 {
-    char* q = ((T4921F0*)field_08)->field_18;
+    char* q = ((T4921F0*)master_08)->field_18;
     if (q != 0) {
         SetGraphic_52A380((int)q);
         return 1;
@@ -3024,7 +3024,7 @@ void C_vt61CE24::Goto_492350(int x0, int y0, int x1, int y1)
     if (M_48CB90())
         return;
     if (Near_4923D0(x0, y0, x1, y1, &x, &y))
-        M_408200(0, (float)x + 0.5f, (float)y + 0.5f, field_40);
+        M_408200(0, (float)x + 0.5f, (float)y + 0.5f, world_z_40);
 }
 
 // Distance from the unit to a point (0x52B510) and the map size behind the
@@ -3057,8 +3057,8 @@ public:
 WIP_FUNC(0x4923D0)
 char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
 {
-    int ux = (int)field_38;
-    int uy = (int)field_3C;
+    int ux = (int)world_x_38;
+    int uy = (int)world_y_alias_3c;
     char found;
     float best;
     int count;
@@ -3178,26 +3178,26 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
 MATCH_FUNC(0x4926B0)
 char C_vt61CE24::CanReach_4926B0(int x, int y)
 {
-    if (x < 0 && x >= ((T4926B0Owner*)field_0C)->world_8c->map_34->w_08)
+    if (x < 0 && x >= ((T4926B0Owner*)owner_int_0c)->world_8c->map_34->w_08)
         return 0;
-    if (y < 0 && y >= ((T4926B0Owner*)field_0C)->world_8c->map_34->h_0c)
+    if (y < 0 && y >= ((T4926B0Owner*)owner_int_0c)->world_8c->map_34->h_0c)
         return 0;
     float fy = (float)y + 0.5f;
     float fx = (float)x + 0.5f;
-    if (((T4926B0Proto*)field_08)->Blocked_24(field_0C, fx, fy, 0, 0, 0, 0, 0, 0, 1, this, 1))
+    if (((T4926B0Proto*)master_08)->Blocked_24(owner_int_0c, fx, fy, 0, 0, 0, 0, 0, 0, 1, this, 1))
         return 0;
     Vector3 to;
     to.x = fx;
     to.y = 0;
     to.z = fy;
-    return (char)Path_4A7900(this, -1, vec_E4, to, 0, 0, -1, -1, 1, 0, 0);
+    return (char)Path_4A7900(this, -1, position_E4, to, 0, 0, -1, -1, 1, 0, 0);
 }
 
 MATCH_FUNC(0x52A440)
 void C_vt61CE24::M_52A440(int v)
 {
-    if (field_18 != 0)
-        ((T41A820*)field_18)->Other_41A820(v);
+    if (sprite_list_18 != 0)
+        ((T41A820*)sprite_list_18)->Other_41A820(v);
 }
 
 
@@ -3328,8 +3328,8 @@ public:
 MATCH_FUNC(0x52ADE0)
 void C_vt627094::Call_52ADE0(int v)
 {
-    if (field_10 != 0 && field_18 != 0)
-        field_18->Set_1C((int)field_10, v);
+    if (sprite_10 != 0 && sprite_list_18 != 0)
+        sprite_list_18->Set_1C((int)sprite_10, v);
 }
 
 
@@ -3339,8 +3339,8 @@ void C_vt627094::Call_52ADE0(int v)
 MATCH_FUNC(0x52AE00)
 short C_vt627094::M_52AE00()
 {
-    if (field_10 != 0 && field_18 != 0)
-        return field_18->Frame_04((int)field_10);
+    if (sprite_10 != 0 && sprite_list_18 != 0)
+        return sprite_list_18->Frame_04((int)sprite_10);
     return 0;
 }
 MATCH_FUNC(0x532DC0)
@@ -3355,57 +3355,57 @@ C_vt627844* C_vt627844::D_532DC0(int flags)
 MATCH_FUNC(0x5336C0)
 unsigned char C_vt627844::Update_5336C0()
 {
-    T5336C0Master* m = (T5336C0Master*)field_08;
-    if (m->field_16 == 0x12 && field_48 == 2) {
-        field_44 += ((T5336C0Player*)field_0c)->field_8c->field_a8 * ((T5336C0Player*)field_0c)->field_a8->field_8c;
-        if (!(field_44 < 100.0f))
-            field_44 = 100.0f;
-        field_4c = 0x22;
+    T5336C0Master* m = (T5336C0Master*)master_08;
+    if (m->field_16 == 0x12 && object_state_48 == 2) {
+        attribute_amount_held_44 += ((T5336C0Player*)owner_0c)->field_8c->field_a8 * ((T5336C0Player*)owner_0c)->field_a8->field_8c;
+        if (!(attribute_amount_held_44 < 100.0f))
+            attribute_amount_held_44 = 100.0f;
+        attribute_type_held_4c = 0x22;
     }
-    if (m->field_16 == 0x35 && field_48 == 2) {
-        field_44 += ((T5336C0Player*)field_0c)->field_a8->field_14c * ((T5336C0Player*)field_0c)->field_8c->field_a8;
-        if (!(field_44 < 100.0f))
-            field_44 = 100.0f;
-        field_4c = 0x22;
+    if (m->field_16 == 0x35 && object_state_48 == 2) {
+        attribute_amount_held_44 += ((T5336C0Player*)owner_0c)->field_a8->field_14c * ((T5336C0Player*)owner_0c)->field_8c->field_a8;
+        if (!(attribute_amount_held_44 < 100.0f))
+            attribute_amount_held_44 = 100.0f;
+        attribute_type_held_4c = 0x22;
     }
-    if (m->field_16 == 0x28 && field_44 > 0.0f) {
-        field_17C -= ((T5336C0Player*)field_0c)->field_8c->field_18;
-        if (field_17C <= 0) {
-            field_44 -= 1.0f;
+    if (m->field_16 == 0x28 && attribute_amount_held_44 > 0.0f) {
+        decayTimer_17C -= ((T5336C0Player*)owner_0c)->field_8c->field_18;
+        if (decayTimer_17C <= 0) {
+            attribute_amount_held_44 -= 1.0f;
             for (int i = 0; i < 6; i++)
-                field_170[i]--;
-            field_17C = (short)(((T5336C0Player*)field_0c)->field_a8->field_104 * 1000.0f);
+                carried_170[i]--;
+            decayTimer_17C = (short)(((T5336C0Player*)owner_0c)->field_a8->field_104 * 1000.0f);
         }
     }
-    if (((T5336C0Master*)field_08)->field_1b0 == 2 && ((T5336C0Master*)field_08)->field_1ac > -1) {
-        if (field_6c && ((T5336C0Check4175B0*)field_6c)->Check_4175B0() && !((T5336C0Check4060A0*)field_130)->Check_4060A0()) {
-            if (!field_19D) {
-                int id = ((T5336C0Player*)field_0c)->field_8c->field_44[((T5336C0Master*)field_08)->field_1ac];
-                ((T5336C0Sprites*)field_18)->M_41A760(id, 0x3c, 0, 0, field_35);
-                ((T5336C0Sprites*)field_18)->Set_41AC00(id, 2);
-                field_19D = 1;
+    if (((T5336C0Master*)master_08)->field_1b0 == 2 && ((T5336C0Master*)master_08)->field_1ac > -1) {
+        if (ai_6c && ((T5336C0Check4175B0*)ai_6c)->Check_4175B0() && !((T5336C0Check4060A0*)actions_130)->Check_4060A0()) {
+            if (!overlayShown_19D) {
+                int id = ((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac];
+                ((T5336C0Sprites*)sprite_list_18)->M_41A760(id, 0x3c, 0, 0, facet_35);
+                ((T5336C0Sprites*)sprite_list_18)->Set_41AC00(id, 2);
+                overlayShown_19D = 1;
             }
-        } else if (field_19D) {
-            ((T5336C0Sprites*)field_18)->Other_41A820(((T5336C0Player*)field_0c)->field_8c->field_44[((T5336C0Master*)field_08)->field_1ac]);
-            field_19D = 0;
+        } else if (overlayShown_19D) {
+            ((T5336C0Sprites*)sprite_list_18)->Other_41A820(((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac]);
+            overlayShown_19D = 0;
         }
     }
-    if (field_30 < 1.0f && field_48 == 2) {
-        short id = ((T5336C0Master*)field_08)->field_10;
+    if (hp_30 < 1.0f && object_state_48 == 2) {
+        short id = ((T5336C0Master*)master_08)->field_10;
         if (id == 0x20f || id == 0x210 || id == 0x2c2)
-            ((T5336C0Vt*)this)->V330(field_38, field_3c, field_40, this, 0, 0);
+            ((T5336C0Vt*)this)->V330(world_x_38, world_y_3c, world_z_40, this, 0, 0);
     }
     unsigned char r = M_435AD0();
-    T5336C0Master* u = (T5336C0Master*)field_08;
-    if ((u->field_10 == 0x2b4 || u->field_10 == 0x2b6) && field_30 >= 1.0f) {
-        T5336C0Player* p = (T5336C0Player*)field_0c;
-        if (p->field_a8->field_180 > 0.0f && u->field_2a > field_30) {
-            field_1A8 += p->field_8c->field_a8;
-            while (field_1A8 >= p->field_a8->field_180) {
-                field_1A8 -= p->field_a8->field_180;
-                field_30 += 1.0f;
-                if (field_30 >= u->field_2a) {
-                    field_30 = u->field_2a;
+    T5336C0Master* u = (T5336C0Master*)master_08;
+    if ((u->field_10 == 0x2b4 || u->field_10 == 0x2b6) && hp_30 >= 1.0f) {
+        T5336C0Player* p = (T5336C0Player*)owner_0c;
+        if (p->field_a8->field_180 > 0.0f && u->field_2a > hp_30) {
+            regenCarry_1A8 += p->field_8c->field_a8;
+            while (regenCarry_1A8 >= p->field_a8->field_180) {
+                regenCarry_1A8 -= p->field_a8->field_180;
+                hp_30 += 1.0f;
+                if (hp_30 >= u->field_2a) {
+                    hp_30 = u->field_2a;
                     break;
                 }
             }
@@ -3479,7 +3479,7 @@ void* C_vt61CE24::Make_5274A0()
 MATCH_FUNC(0x52AE20)
 bool C_vt61CE24::Less_52AE20()
 {
-    if (Value() < ((S52AE20B*)field_08)->field_30)
+    if (Value() < ((S52AE20B*)master_08)->field_30)
         return true;
     return false;
 }
@@ -3487,8 +3487,8 @@ bool C_vt61CE24::Less_52AE20()
 MATCH_FUNC(0x52B330)
 void C_vt61CE24::Set_52B330(unsigned short a, int b)
 {
-    field_4C = a;
-    field_44i = b;
+    attribute_type_u_4c = a;
+    attribute_amount_bits_44 = b;
 }
 
 MATCH_FUNC(0x52BC80)
@@ -3506,7 +3506,7 @@ void C_vt61CE24::SetByte_52BC90(unsigned char v)
 MATCH_FUNC(0x52C6A0)
 int C_vt61CE24::Get_52C6A0()
 {
-    int* result = (int*)this->field_24;
+    int* result = (int*)this->objects_24;
     if (!result)
         return (int)result;
     return *(int*)((char*)result + 4);
@@ -3515,7 +3515,7 @@ int C_vt61CE24::Get_52C6A0()
 MATCH_FUNC(0x52AF30)
 void C_vt61CE24::M_52AF30()
 {
-    T52AF30Sub* sub = (T52AF30Sub*)field_20;
+    T52AF30Sub* sub = (T52AF30Sub*)inside_obj_20;
     if (sub)
         sub->Vat_EC(this);
 }

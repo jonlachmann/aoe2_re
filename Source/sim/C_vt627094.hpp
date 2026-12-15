@@ -85,44 +85,45 @@ struct T627094DamageGfx {
     char pad_06[2];
 };
 
+// engine: RGE_Master_Static_Object (the +0x08 master; +0x10 id indexes the owner's +0x74 master table)
 class T627094Unit {
 public:
     char pad_00[4];
-    unsigned char field_04;       // +0x04 object type
+    unsigned char type_04;       // +0x04 object type
     char pad_05[0x10 - 5];
-    short field_10;               // +0x10 class
+    short id_10;               // +0x10 master id (saved by 0x529B90; owner +0x74 index)
     char pad_12[0x18 - 0x12];
     int field_18;                 // +0x18
     char pad_1c[0x20 - 0x1c];
-    int field_20;                 // +0x20
+    int dying_sprite_20;                 // +0x20
     int field_24;                 // +0x24
     char field_28;                // +0x28
     char pad_29;
-    short field_2a;               // +0x2a hit points
-    float field_2c;               // +0x2c line of sight
+    short hp_2a;               // +0x2a hit points
+    float los_2c;               // +0x2c line of sight
     char pad_30[0x34 - 0x30];
-    float field_34;               // +0x34
-    float field_38;               // +0x38
-    float field_3c;               // +0x3c
+    float collision_x_34;               // +0x34
+    float collision_y_38;               // +0x38
+    float collision_z_3c;               // +0x3c
     char pad_40[0x44 - 0x40];
-    T51FF10* field_44;            // +0x44
+    T51FF10* create_sound_44;            // +0x44
     T51FF10* field_48;            // +0x48
-    T51FF10* field_4c;            // +0x4c hit sound (0x52B220)
-    short field_50;               // +0x50 dead-unit id
+    T51FF10* damage_sound_4c;            // +0x4c hit sound (0x52B220)
+    short dead_unit_id_50;               // +0x50 dead-unit id
     char pad_52[0x6e - 0x52];
     short field_6e;               // +0x6e sound table index
     unsigned char field_70;       // +0x70 elevation mode
     char pad_71;
-    short field_72[3];            // +0x72 attribute ids (-1 none)
-    float field_78[3];            // +0x78 attribute amounts
-    short field_84;               // +0x84 attribute cap
+    short attr_type_72[3];            // +0x72 attribute ids (-1 none)
+    float attr_amount_78[3];            // +0x78 attribute amounts
+    short attr_cap_84;               // +0x84 attribute cap
     char pad_86[0x88 - 0x86];
-    float field_88;               // +0x88
+    float resource_decay_88;               // +0x88
     char pad_8c[0x90 - 0x8c];
-    unsigned char field_90[3];    // +0x90 attribute flags
+    unsigned char attr_flags_90[3];    // +0x90 attribute flags
     char pad_93[0x9b - 0x93];
-    unsigned char field_9b;       // +0x9b damage-graphic count
-    struct T627094DamageGfx* field_9c; // +0x9c
+    unsigned char damage_gfx_count_9b;       // +0x9b damage-graphic count
+    struct T627094DamageGfx* damage_gfx_9c; // +0x9c
     unsigned char field_a0;       // +0xa0 flags
     char pad_a1[0xb0 - 0xa1];
     char field_b0;                // +0xb0
@@ -132,9 +133,9 @@ public:
     unsigned char field_b4;       // +0xb4
     unsigned char field_b5;       // +0xb5 player-colour override (0x527B60)
     char pad_b6[0xb8 - 0xb6];
-    float field_b8;               // +0xb8 footprint half-width
-    float field_bc;               // +0xbc footprint half-depth
-    float field_c0;               // +0xc0 height (0x528BB0)
+    float outline_x_b8;               // +0xb8 footprint half-width
+    float outline_y_bc;               // +0xbc footprint half-depth
+    float outline_z_c0;               // +0xc0 height (0x528BB0)
 };
 
 class T627094Target {
@@ -225,46 +226,47 @@ public:
     T627094Color* field_158;      // +0x158
 };
 
+// engine: RGE_Static_Object ("stat_obj::draw_frame_3d_square_*" asserts in 0x5283B0/0x528570; save 0x529B90 field order)
 class C_vt627094 {
 public:
     virtual void Del(int flags);                                               // +0x000 0x526900 (unit 0x407D30)
     virtual void M_407E50(int a1, int a2, int a3, int a4, int a5);             // +0x004 0x526B00 (unit 0x407E50)
     virtual void Destroy_526CA0();                                             // +0x008 0x526CA0 (unit 0x407E30)
-    virtual void slot_003();                                                   // +0x00C 0x5276E0
-    virtual void slot_004();                                                   // +0x010 0x5278A0
-    virtual void slot_005();                                                   // +0x014 0x527940
+    virtual void Draw_0C();                                                   // +0x00C 0x5276E0
+    virtual void DrawShadow_10();                                                   // +0x010 0x5278A0
+    virtual void DrawObj_14();                                                   // +0x014 0x527940
     virtual void DrawPost_18(int a1, short x, short y);                        // +0x018 0x527A10
     virtual void DrawPre_1C(int a1, short x, short y);                         // +0x01C 0x527A90
-    virtual void slot_008();                                                   // +0x020 0x5294D0
+    virtual void DrawBox_20();                                                   // +0x020 0x5294D0
     virtual unsigned char Update_4088C0();                                     // +0x024 0x529640 (unit 0x4088C0)
-    virtual void V28();                                                        // +0x028 0x529870
+    virtual void UpdateDamage_28();                                                        // +0x028 0x529870
     virtual void M_407FB0();                                                   // +0x02C 0x529AF0 (unit 0x407FB0)
     virtual void M_407FD0(void* a1);                                           // +0x030 0x529B90 (unit 0x407FD0)
-    virtual void slot_013();                                                   // +0x034 0x529DB0
+    virtual void Unplace_34();                                                   // +0x034 0x529DB0
     virtual float SetLocation_48CF00(float x, float y, float z);               // +0x038 0x529E50 (unit 0x48CF00)
     virtual float SetZ_52A340(float z);                                        // +0x03C 0x52A340 (unit 0x48D400)
     virtual void SetGraphic_52A380(int g);                                     // +0x040 0x52A380 (unit 0x48CAE0)
-    virtual void slot_017();                                                   // +0x044 0x52A410
+    virtual void SpriteGraphic_44();                                                   // +0x044 0x52A410
     virtual void M_52A440(int v);                                              // +0x048 0x52A440
     virtual void M_408960(int a1);                                             // +0x04C 0x52A460 (unit 0x408960)
-    virtual void slot_020();                                                   // +0x050 0x52A5A0
-    virtual void slot_021();                                                   // +0x054 0x52A680
-    virtual void slot_022();                                                   // +0x058 0x52A710
+    virtual void SetHp_50();                                                   // +0x050 0x52A5A0
+    virtual void AddHp_54();                                                   // +0x054 0x52A680
+    virtual void MulHp_58();                                                   // +0x058 0x52A710
     virtual void M_408010(int a1);                                             // +0x05C 0x52A7A0 (unit 0x408010)
     virtual void M_408990(int a1);                                             // +0x060 0x52A8B0 (unit 0x408990)
     virtual void SetState_52AC50(unsigned char s);                             // +0x064 0x52AC50
-    virtual void V68();                                                        // +0x068 0x52AA10
-    virtual void V6C();                                                        // +0x06C 0x52AB60
+    virtual void NotifyVis_68();                                                        // +0x068 0x52AA10
+    virtual void TrackVis_6C();                                                        // +0x06C 0x52AB60
     virtual void M_408030();                                                   // +0x070 0x52A990 (unit 0x408030)
-    virtual void slot_029();                                                   // +0x074 0x52A9E0
-    virtual void slot_030();                                                   // +0x078 0x52B220
+    virtual void ZeroHp_74();                                                   // +0x074 0x52A9E0
+    virtual void Damage_78();                                                   // +0x078 0x52B220
     virtual float Sum_7C(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // +0x07C 0x52B2C0
     virtual void Turn_48E940(int steps);                                       // +0x080 0x52B300 (unit 0x48E940)
     virtual bool M_407B30();                                                   // +0x084 0x407B30
     virtual void Set_52B330(unsigned short a, int b);                          // +0x088 0x52B330
     virtual void SetAttr_52B350(float v, char add, char clamp);                // +0x08C 0x52B350
     virtual void slot_036();                                                   // +0x090 0x407C00
-    virtual void slot_037();                                                   // +0x094 0x52B3A0
+    virtual void Heal_94();                                                   // +0x094 0x52B3A0
     virtual int M_407B40();                                                    // +0x098 0x407B40
     virtual void slot_039();                                                   // +0x09C 0x408050
     virtual void M_408060(void* a1, float a2, float a3, float a4);             // +0x0A0 0x41A030 (unit 0x408060)
@@ -278,7 +280,7 @@ public:
     virtual void M_48D470(void* p);                                            // +0x0C0 0x408650 (unit 0x48D470)
     virtual int Corpse_529AB0();                                               // +0x0C4 0x529AB0 (unit 0x48CB20)
     virtual void* M_408680(void* a1, float a2, float a3, float a4);            // +0x0C8 0x41A060 (unit 0x408680)
-    virtual void slot_051();                                                   // +0x0CC 0x52B400 (unit 0x41A3F0)
+    virtual void AddWorker_CC();                                                   // +0x0CC 0x52B400 (unit 0x41A3F0)
     virtual char Dec_41A410(int unused);                                       // +0x0D0 0x52B420 (unit 0x41A410)
     virtual unsigned char M_48CB90();                                          // +0x0D4 0x547EE0 (unit 0x48CB90)
     virtual int M_408A90();                                                    // +0x0D8 0x407B40 (unit 0x408A90)
@@ -286,10 +288,10 @@ public:
     virtual void Attach_E0(C_vt627094* o, int a);                              // +0x0E0 0x52AE50
     virtual void M_52AF30();                                                   // +0x0E4 0x52AF30
     virtual void Attach_E8(C_vt627094* o);                                     // +0x0E8 0x52AF50
-    virtual void slot_059();                                                   // +0x0EC 0x52AF90
-    virtual void VF0(T627094Owner* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
-    virtual void VF4(T627094Owner* o, int a, int b, int c);                    // +0x0F4 0x52B110
-    virtual void slot_062();                                                   // +0x0F8 0x52AFB0
+    virtual void Detach_EC();                                                   // +0x0EC 0x52AF90
+    virtual void Explore_F0(T627094Owner* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
+    virtual void Unexplore_F4(T627094Owner* o, int a, int b, int c);                    // +0x0F4 0x52B110
+    virtual void Spans_F8();                                                   // +0x0F8 0x52AFB0
     virtual void M_407B50(void* a1);                                           // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                                          // +0x100 0x407B80
     virtual char Get_52BC80();                                                 // +0x104 0x52BC80
@@ -317,7 +319,7 @@ public:
     virtual bool M_407BE0();                                                   // +0x15C 0x407BE0
     virtual float Get_408BC0();                                                // +0x160 0x52C610 (unit 0x408BC0)
     virtual bool M_408A00();                                                   // +0x164 0x407B30 (unit 0x408A00)
-    virtual void slot_090();                                                   // +0x168 0x52BCA0
+    virtual void Log_168();                                                   // +0x168 0x52BCA0
     virtual void slot_091();                                                   // +0x16C 0x4378C0
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f);           // +0x170 0x407BF0
     virtual void slot_093();                                                   // +0x174 0x407C10
@@ -367,7 +369,7 @@ public:
     virtual void slot_137();                                                   // +0x224 0x407B40
     virtual float Get_41A0A0(int a, int b, int c, int d);                      // +0x228 0x41A0A0
     virtual int Load_407ED0(int fd, int a2);                                   // +0x22C 0x526FD0 (unit 0x407ED0)
-    virtual void slot_140();                                                   // +0x230 0x526E10
+    virtual void Init_230();                                                   // +0x230 0x526E10
     virtual void* Make_5274A0();                                               // +0x234 0x5274A0
     virtual T627094Sprite* NewSprite_238();                                    // +0x238 0x527500
     virtual Vector3 CopyE4_407CB0();                                           // +0x23C 0x52C430 (unit 0x407CB0)
@@ -414,107 +416,107 @@ public:
     virtual void slot_184();                                                   // +0x2E0 0x407B80
     virtual int M_407C60(int unused);                                          // +0x2E4 0x407C60
 
-    int field_04;                 // +0x04
-    T627094Unit* field_08;        // +0x08 master (unit type)
+    int id_04;                 // +0x04
+    T627094Unit* master_08;        // +0x08 master (unit type)
     union {
-        T627094Owner* field_0c;   // +0x0c owning player
-        int field_0C;             //       (C_vt61CE24 spelling)
+        T627094Owner* owner_0c;   // +0x0c owning player
+        int owner_int_0c;             //       (C_vt61CE24 spelling)
         class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
     };
-    T627094Target* field_10;      // +0x10 graphic
-    int field_14;                 // +0x14 previous graphic
-    T627094Sprite* field_18;      // +0x18
+    T627094Target* sprite_10;      // +0x10 graphic
+    T627094Target* old_sprite_14;      // +0x14 previous graphic
+    T627094Sprite* sprite_list_18;      // +0x18
     union {
-        T627094Tile* field_1c;    // +0x1c current map tile
-        struct T48CF00Tile* field_1C;
+        T627094Tile* tile_1c;    // +0x1c current map tile
+        struct T48CF00Tile* unit_tile_1c;
     };
-    C_vt627094* field_20;         // +0x20 container object
-    class T49AD80List* field_24;  // +0x24 attached objects (0x49AD80 list)
+    C_vt627094* inside_obj_20;         // +0x20 container object
+    class T49AD80List* objects_24;  // +0x24 attached objects (0x49AD80 list)
     union {
         struct {
-            short field_28;       // +0x28
-            short field_2a;       // +0x2a
+            short screen_x_offset_28;       // +0x28
+            short screen_y_offset_2a;       // +0x2a
         };
-        int field_28i;            // +0x28 as one int (0x4079B0)
+        int screen_offset_28i;            // +0x28 as one int (0x4079B0)
     };
-    short field_2c;               // +0x2c
-    short field_2e;               // +0x2e
-    float field_30;               // +0x30
-    unsigned char field_34;       // +0x34
+    short shadow_x_offset_2c;               // +0x2c
+    short shadow_y_offset_2e;               // +0x2e
+    float hp_30;               // +0x30
+    unsigned char curr_damage_percent_34;       // +0x34
     union {
-        unsigned char field_35;   // +0x35
+        unsigned char facet_35;   // +0x35
         unsigned char byte_35;
     };
-    unsigned char field_36;       // +0x36
-    unsigned char field_37;       // +0x37
-    float field_38;               // +0x38
+    unsigned char selected_36;       // +0x36
+    unsigned char sel_group_37;       // +0x37
+    float world_x_38;               // +0x38
     union {
-        float field_3c;           // +0x3c
-        float field_3C;
+        float world_y_3c;           // +0x3c
+        float world_y_alias_3c;
     };
-    float field_40;               // +0x40
+    float world_z_40;               // +0x40
     union {
-        float field_44;           // +0x44
-        int field_44i;            //       raw store by 0x52B330
+        float attribute_amount_held_44;           // +0x44
+        int attribute_amount_bits_44;            //       raw store by 0x52B330
     };
     union {
-        unsigned char field_48;   // +0x48
+        unsigned char object_state_48;   // +0x48
         unsigned char state_48;
     };
-    unsigned char field_49;       // +0x49
-    unsigned char field_4a;       // +0x4a
-    char field_4b;                // +0x4b
+    unsigned char sleep_flag_49;       // +0x49
+    unsigned char dopple_flag_4a;       // +0x4a
+    char goto_sleep_flag_4b;                // +0x4b
     union {
-        short field_4c;           // +0x4c
-        unsigned short field_4C;
+        short attribute_type_held_4c;           // +0x4c
+        unsigned short attribute_type_u_4c;
     };
     union {
-        unsigned char field_4e;   // +0x4e
+        unsigned char type_4e;   // +0x4e
         char byte_4e;
     };
-    unsigned char field_4F;       // +0x4F
-    struct T627094Shape* field_50; // +0x50 obstruction outline shape (0x527B60, 0x49EAE0)
+    unsigned char worker_num_4f;       // +0x4F
+    struct T627094Shape* outline_shape_50; // +0x50 obstruction outline shape (0x527B60, 0x49EAE0)
     int field_54;                 // +0x54
-    int field_58;                 // +0x58
-    void* field_5c;               // +0x5c owned buffer (operator delete)
-    int field_60;                 // +0x60
-    int field_64;                 // +0x64
+    int owner_node_58;                 // +0x58
+    int* id_list_5c;                // +0x5c owned buffer (operator delete)
+    int id_list_count_60;                 // +0x60
+    int id_list_cap_64;                 // +0x64
     unsigned char field_68;       // +0x68
     char pad_69[0x6c - 0x69];
     union {
-        class T627094Del* field_6c; // +0x6c
-        class T61CE24AI* field_6C;  //       unit AI (C_vt61CE24)
-        int field_6Ci;              //       raw store by the 0x627428 bodies (0x535EE0)
+        class T627094Del* ai_6c; // +0x6c
+        class T61CE24AI* unit_ai_6c;  //       unit AI (C_vt61CE24)
+        int ai_int_6c;              //       raw store by the 0x627428 bodies (0x535EE0)
     };
-    int field_70;                 // +0x70 sound id (-1 none)
+    int sound_id_70;                 // +0x70 sound id (-1 none)
     unsigned char field_74;       // +0x74
     unsigned char field_75;       // +0x75
     unsigned char field_76;       // +0x76
     char pad_77;
-    int field_78;                 // +0x78 linked object id (-1 none)
+    int group_id_78;                 // +0x78 linked object id (-1 none)
     unsigned char field_7c;       // +0x7c
     char pad_7d[0x80 - 0x7d];
     char field_80[0xa4 - 0x80];   // +0x80 (object size 0xA4)
 
     int Other_52C190(int v);
 
-    void M_52AA10();
-    void M_52AB60();
+    void NotifyVis_52AA10();
+    void TrackVis_52AB60();
     void Kill_52A990();                // 0x52A990 slot +0x70 body (dispatch name M_408030)
     void Log_52BCA0(char* fmt, ...);   // vtable +0x168 (variadic)
     char Sound_52BEA0();
     int HasGroup_52C040();
-    void M_527620();
-    void M_527680();
+    void GiveMode2Attrs_527620();
+    void TakeMode2Attrs_527680();
     void Set_52C130();
     T627094Sprite* NewSprite_527500();
     char Sound_52BDB0(int a, int b);
     int Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, float z);
     void Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y, float z); // vtable slot
-    void M_527560();
-    void M_5275B0();
+    void InitCarried_527560();
+    void GiveAttrs_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
-    void M_527AE0(int area, short x, short y);
+    void DrawOutline_527AE0(int area, short x, short y);
     void DrawSel_527B60(int area, short x, short y); // selection box, hp bar, id digits
     void DrawFrameBack_5283B0(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_back
     void DrawFrameFront_528570(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_front
@@ -528,7 +530,7 @@ public:
     void Detach_52AF90(C_vt627094* o);
     int Explore_52AFE0(T627094Owner* o, char area, int r, int d);
     void Unexplore_52B110(T627094Owner* o, char area, int r, int d);
-    void M_52B400(int a, int b, int c);
+    void AddWorker_52B400(int a, int b, int c);
     float Dist_52B460(C_vt627094* o);
     float Dist_52B480(C_vt627094* o, float x, float y);
     float Dist_52B510(float x, float y, float z);
@@ -541,11 +543,11 @@ public:
     int Box_52AD70(int* x0, int* y0, int* x1, int* y1);
     char Hit_52B590(int ox, int oy, short x, short y, short r);
     char HitRect_52B670(int ox, int oy, short l, short t, short r, short b);
-    void M_52B820(float x, float y, float z);
+    void SetPos_52B820(float x, float y, float z);
     char Scatter_52B840(int zone);
     char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class T52B9C0Obj* t,
                       float ox, float oy, float w, float h);
-    struct T52BDA0Pos* M_52BDA0();
+    struct T52BDA0Pos* GetAI_52BDA0();
     void Draw_5278A0(int a1, short x, short y, int a4);  // vtable +0x10
     void Draw_527940(int a1, short x, short y);  // vtable +0x14
     char Heal_52B3A0(float v);          // vtable +0x94 add hit points
@@ -557,11 +559,11 @@ public:
     void AddHp_52A680(float v, unsigned char mode);  // vtable +0x54
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
     void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, int a4, int a5, int a6); // vtable +0x78
-    char M_52C240(int* x, int* y);      // 0x52C240 hit-sound position
+    char SoundPos_52C240(int* x, int* y);      // 0x52C240 hit-sound position
     void Save_529B90(int fd);           // 0x529B90 save
-    void M_529AF0();                    // vtable +0x2c post-load relink
-    void M_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
-    void M_52A9E0();                    // vtable +0x74
+    void Relink_529AF0();                    // vtable +0x2c post-load relink
+    void SpriteGraphic_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
+    void ZeroHp_52A9E0();                    // vtable +0x74
     void Attach_52AF50(C_vt627094* o);  // vtable +0xe8
     void* Spans_52AFB0();               // vtable +0xf8
     float Sum_52B2C0(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // vtable +0x7c
@@ -573,7 +575,7 @@ public:
     void Push_52C080(int v);
     C_vt627094* D_526900(int flags);   // 0x526900 scalar deleting dtor
     int Get_529B60(__int16 a2);
-    int M_529B40(int v);           // 0x529B40 object id -> pointer (world +0x8C table)
+    int GetObject_529B40(int v);           // 0x529B40 object id -> pointer (world +0x8C table)
     void Call_52ADE0(int v);       // 0x52ADE0 sprite +0x1C with the +0x10 graphic
     short M_52AE00();              // 0x52AE00 sprite +0x04 frame of the +0x10 graphic
 };

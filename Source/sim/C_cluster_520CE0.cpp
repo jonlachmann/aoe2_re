@@ -36,8 +36,8 @@ C_cluster_520CE0* C_cluster_520CE0::Init_520CC0(int a1, int a2)
     ++cv_ui_520cc0;
 #endif
     field_c = a1;
-    field_4 = a2;
-    M_520D20();
+    hwnd_4 = a2;
+    Reset_520D20();
     return this;
 }
 
@@ -53,13 +53,13 @@ extern int __cdecl sub_5FCD00(void* f);                    // fclose
 MATCH_FUNC(0x520CE0)
 void C_cluster_520CE0::Teardown_520CE0()
 {
-    M_521870();
-    M_521970();
+    FreeSounds_521870();
+    ReleaseAll_521970();
     if (field_5b4)
         sub_5FCD00((void*)field_5b4);
-    if (field_5bc)
-        M_522C50();
-    if (field_59c)
+    if (list_wnd_5bc)
+        DestroyWnd_522C50();
+    if (next_id_59c)
         TRACE_NOP_520CE0
 }
 
@@ -116,15 +116,15 @@ void C_cluster_520CE0::CopyName_520ED0(char* a1)
 // 0x520F10 — stop everything: free the +0x7C list, release each +0x598 entry,
 // then clear the counters.
 MATCH_FUNC(0x520F10)
-void C_cluster_520CE0::M_520F10()
+void C_cluster_520CE0::StopAll_520F10()
 {
-    M_521870();
-    M_521970();
-    field_59c = 0;
+    FreeSounds_521870();
+    ReleaseAll_521970();
+    next_id_59c = 0;
     field_5b0 = 0;
-    field_5a4 = 0;
+    loaded_count_5a4 = 0;
     field_5a0 = 0;
-    field_598 = 0;
+    entry_count_598 = 0;
     field_5a8 = 0;
 }
 
@@ -137,19 +137,19 @@ void C_cluster_520CE0::SetInt_520F50(int v)
 #ifdef MATCHED_NATIVE
     ++cv_ui_520f50;
 #endif
-    field_70 = v;
+    dsound_70 = v;
 }
 
 MATCH_FUNC(0x520F60)
-int C_cluster_520CE0::M_520F60()
+int C_cluster_520CE0::NextId_520F60()
 {
-    return field_59c++;
+    return next_id_59c++;
 }
 
 // 0x520F70 — seek a loaded sound's open file to offset v (v > 0).
 extern int __cdecl sub_5FDFB5(int fd, int off, int origin);        // _lseek
 MATCH_FUNC(0x520F70)
-int C_cluster_520CE0::M_520F70(int id, int v)
+int C_cluster_520CE0::Seek_520F70(int id, int v)
 {
     T5210D0Rec* rec = (T5210D0Rec*)Find_5219E0(id);
     if (!rec)
@@ -171,15 +171,15 @@ int C_cluster_520CE0::M_520F70(int id, int v)
 // Tried: n local vs field_7c retest, decl placement, copies inside the loop,
 // for-loop form, compare spellings, permute.py --pragmas (no exact form).
 WIP_FUNC(0x520FB0)
-int C_cluster_520CE0::M_520FB0(int max, char* names, int* pos)
+int C_cluster_520CE0::ListPlaying_520FB0(int max, char* names, int* pos)
 {
-    if (!field_7c || max < 0)
+    if (!sounds_7c || max < 0)
         return 0;
     int count = 0;
     unsigned long status = 0;
     int* out = pos;
     char* dst = names;
-    T5210D0Node* n = field_7c;
+    T5210D0Node* n = sounds_7c;
     while (n) {
         T5210D0Node* next = n->next_4;
         if (n->rec_8 && n->rec_8->dsbuf_258
@@ -197,13 +197,13 @@ int C_cluster_520CE0::M_520FB0(int max, char* names, int* pos)
 }
 
 MATCH_FUNC(0x521090)
-int C_cluster_520CE0::M_521090(int a1, int a2, int a3, int a4)
+int C_cluster_520CE0::LoadEx_521090(int a1, int a2, int a3, int a4)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_521090;
 #endif
-    field_78 = a4;
-    int r = M_5210D0((char*)a1, a2, a3);
+    buf_seconds_78 = a4;
+    int r = Load_5210D0((char*)a1, a2, a3);
     if (r != -1 && (a2 & 1))
         field_5b0++;
     return r;
@@ -220,7 +220,7 @@ int C_cluster_520CE0::M_521090(int a1, int a2, int a3, int a4)
 // missing case. Each mp3/wav arm carries its own success and failure tails
 // (VC6 cross-jumps them into the original's single copies).
 MATCH_FUNC(0x5210D0)
-int C_cluster_520CE0::M_5210D0(char* name, int a2, int a3)
+int C_cluster_520CE0::Load_5210D0(char* name, int a2, int a3)
 {
     int missing;
     char buf[0x104];
@@ -237,61 +237,61 @@ int C_cluster_520CE0::M_5210D0(char* name, int a2, int a3)
     }
     missing = 0;
 have:
-    if (field_7c == 0)
+    if (sounds_7c == 0)
     {
-        field_7c = (T5210D0Node*)sub_5F8F60(0xc);
-        field_7c->prev_0 = 0;
-        field_7c->next_4 = 0;
-        field_7c->rec_8 = (T5210D0Rec*)sub_5F8F60(0x2e4);
-        memset(field_7c->rec_8, 0, 0x2e4);
-        ((Sprintf3)sub_5FCE14)(field_7c->rec_8->name_8, "%s", name);
+        sounds_7c = (T5210D0Node*)sub_5F8F60(0xc);
+        sounds_7c->prev_0 = 0;
+        sounds_7c->next_4 = 0;
+        sounds_7c->rec_8 = (T5210D0Rec*)sub_5F8F60(0x2e4);
+        memset(sounds_7c->rec_8, 0, 0x2e4);
+        ((Sprintf3)sub_5FCE14)(sounds_7c->rec_8->name_8, "%s", name);
         if (missing)
-            ((Sprintf5)sub_5FCE14)(field_7c->rec_8->path_10c, "%sgame\\%s%s",
+            ((Sprintf5)sub_5FCE14)(sounds_7c->rec_8->path_10c, "%sgame\\%s%s",
                        name_494, name_84, name);
         else if (a3 == 0)
-            ((Sprintf4)sub_5FCE14)(field_7c->rec_8->path_10c, "%s%s", name_84, name);
+            ((Sprintf4)sub_5FCE14)(sounds_7c->rec_8->path_10c, "%s%s", name_84, name);
         else
-            ((Sprintf3)sub_5FCE14)(field_7c->rec_8->path_10c, "%s", name);
-        field_7c->rec_8->field_4 = a2;
+            ((Sprintf3)sub_5FCE14)(sounds_7c->rec_8->path_10c, "%s", name);
+        sounds_7c->rec_8->field_4 = a2;
         if (sub_5FCC80(name, ".mp3"))
         {
-            field_7c->rec_8->mp3_298 = 1;
-            if (M_522920(field_7c->rec_8) != 0)
+            sounds_7c->rec_8->mp3_298 = 1;
+            if (OpenMp3_522920(sounds_7c->rec_8) != 0)
             {
-                field_7c->rec_8->id_0 = M_520F60();
-                field_5a4++;
-                field_598++;
-                return field_7c->rec_8->id_0;
+                sounds_7c->rec_8->id_0 = NextId_520F60();
+                loaded_count_5a4++;
+                entry_count_598++;
+                return sounds_7c->rec_8->id_0;
             }
             else
             {
-                Free_5F90B0(field_7c->rec_8);
-                Free_5F90B0(field_7c);
-                field_7c = 0;
+                Free_5F90B0(sounds_7c->rec_8);
+                Free_5F90B0(sounds_7c);
+                sounds_7c = 0;
                 return -1;
             }
         }
         else
         {
-            field_7c->rec_8->mp3_298 = 0;
-            if (M_5223E0(field_7c->rec_8) != 0)
+            sounds_7c->rec_8->mp3_298 = 0;
+            if (OpenWav_5223E0(sounds_7c->rec_8) != 0)
             {
-                field_7c->rec_8->id_0 = M_520F60();
-                field_5a4++;
-                field_598++;
-                return field_7c->rec_8->id_0;
+                sounds_7c->rec_8->id_0 = NextId_520F60();
+                loaded_count_5a4++;
+                entry_count_598++;
+                return sounds_7c->rec_8->id_0;
             }
             else
             {
-                Free_5F90B0(field_7c->rec_8);
-                Free_5F90B0(field_7c);
-                field_7c = 0;
+                Free_5F90B0(sounds_7c->rec_8);
+                Free_5F90B0(sounds_7c);
+                sounds_7c = 0;
                 return -1;
             }
         }
     }
 
-    T5210D0Node* n = field_7c;
+    T5210D0Node* n = sounds_7c;
     while (n->next_4)
         n = n->next_4;
     n->next_4 = (T5210D0Node*)sub_5F8F60(0xc);
@@ -311,11 +311,11 @@ have:
     if (sub_5FCC80(name, ".mp3"))
     {
         n->next_4->rec_8->mp3_298 = 1;
-        if (M_522920(n->next_4->rec_8) != 0)
+        if (OpenMp3_522920(n->next_4->rec_8) != 0)
         {
-            n->next_4->rec_8->id_0 = M_520F60();
-            field_5a4++;
-            field_598++;
+            n->next_4->rec_8->id_0 = NextId_520F60();
+            loaded_count_5a4++;
+            entry_count_598++;
             return n->next_4->rec_8->id_0;
         }
         else
@@ -329,11 +329,11 @@ have:
     else
     {
         n->next_4->rec_8->mp3_298 = 0;
-        if (M_5223E0(n->next_4->rec_8) != 0)
+        if (OpenWav_5223E0(n->next_4->rec_8) != 0)
         {
-            n->next_4->rec_8->id_0 = M_520F60();
-            field_5a4++;
-            field_598++;
+            n->next_4->rec_8->id_0 = NextId_520F60();
+            loaded_count_5a4++;
+            entry_count_598++;
             return n->next_4->rec_8->id_0;
         }
         else
@@ -349,10 +349,10 @@ have:
 MATCH_FUNC(0x5214E0)
 void C_cluster_520CE0::M_5214E0()
 {
-    if (field_0 == 0) {
+    if (disabled_0 == 0) {
         this->Hook_521580();
         this->Hook_521500();
-        this->M_522C30();
+        this->ResetList_522C30();
     }
 }
 
@@ -376,20 +376,20 @@ void C_cluster_520CE0::M_5214E0()
 // copy. if/else with one tail, a goto tail, 5A0-first inverted test, an ok
 // flag and while(r) give the same layout.
 WIP_FUNC(0x521470)
-int C_cluster_520CE0::M_521470(int a1)
+int C_cluster_520CE0::Release_521470(int a1)
 {
-    if (field_0 == 0)
+    if (disabled_0 == 0)
     {
         int t = Find_5219B0(a1);
         if (Find_5219E0(a1) != 0)
         {
-            if (M_521AC0(a1) == 0)
+            if (FreeSound_521AC0(a1) == 0)
                 return 0;
-            field_5a4--;
+            loaded_count_5a4--;
             field_5a8++;
             return 1;
         }
-        if (t != 0 && M_521A10(a1) != 0)
+        if (t != 0 && FreeBuffer_521A10(a1) != 0)
         {
             field_5a0--;
             field_5a8++;
@@ -406,12 +406,12 @@ extern void __stdcall sub_5F0190(int dec);
 // 0x521870 — free the +0x7C sound list: close each record's file, release its
 // DS buffer, tear down the mp3 decoder, then free record and node.
 MATCH_FUNC(0x521870)
-void C_cluster_520CE0::M_521870()
+void C_cluster_520CE0::FreeSounds_521870()
 {
     T5210D0Node* n;
     T5210D0Node* next;
-    if (field_7c) {
-        for (n = field_7c; n; n = next) {
+    if (sounds_7c) {
+        for (n = sounds_7c; n; n = next) {
             next = n->next_4;
             if (n->rec_8) {
                 if (n->rec_8->fh_214)
@@ -436,27 +436,27 @@ void C_cluster_520CE0::M_521870()
             }
             Free_5F90B0(n);
         }
-        field_7c = 0;
+        sounds_7c = 0;
     }
 }
 
 // 0x521970 — for each of the field_598 entries, look it up on the +0x80 chain
 // and hand its id to 0x521A10.
 MATCH_FUNC(0x521970)
-void C_cluster_520CE0::M_521970()
+void C_cluster_520CE0::ReleaseAll_521970()
 {
     int i;
-    for (i = 0; i < field_598; i++) {
+    for (i = 0; i < entry_count_598; i++) {
         int* e = (int*)Find_5219B0(i);
         if (e)
-            M_521A10(*e);
+            FreeBuffer_521A10(*e);
     }
 }
 
 MATCH_FUNC(0x5219B0)
 int C_cluster_520CE0::Find_5219B0(int a2)
 {
-    int* v2 = field_80;
+    int* v2 = buffers_80;
     while (v2) {
         if (*(int*)(*(int*)((char*)v2 + 8)) == a2)
             return *(int*)((char*)v2 + 8);
@@ -468,7 +468,7 @@ int C_cluster_520CE0::Find_5219B0(int a2)
 MATCH_FUNC(0x5219E0)
 int C_cluster_520CE0::Find_5219E0(int a2)
 {
-    int* v2 = (int*)field_7c;
+    int* v2 = (int*)sounds_7c;
     while (v2) {
         if (*(int*)(*(int*)((char*)v2 + 8)) == a2)
             return *(int*)((char*)v2 + 8);
@@ -492,10 +492,10 @@ struct T521A10Node {
 // 0x521A10 — unlink the +0x80 entry with this id: stop and release its
 // buffer, then free record and node. 0 when not found.
 MATCH_FUNC(0x521A10)
-int C_cluster_520CE0::M_521A10(int a1)
+int C_cluster_520CE0::FreeBuffer_521A10(int a1)
 {
-    T521A10Node* head = (T521A10Node*)field_80;
-    T521A10Node* n = (T521A10Node*)field_80;   // second read: keeps n a copy of head
+    T521A10Node* head = (T521A10Node*)buffers_80;
+    T521A10Node* n = (T521A10Node*)buffers_80;   // second read: keeps n a copy of head
     for (; n; n = n->next_4)
         if (n->rec_8->id_0 == a1)
             goto found;
@@ -504,7 +504,7 @@ found:
     T521A10Node* prev = n->prev_0;
     T521A10Node* next = n->next_4;
     if (n == head)
-        field_80 = (int*)next;
+        buffers_80 = (int*)next;
     if (prev)
     {
         if (next)
@@ -534,13 +534,13 @@ extern void __stdcall sub_5F0190(int dec);
 // 0x521AC0 — unlink the +0x7C sound with this id: close its file, release its
 // DS buffer, tear down the mp3 decoder, then free record and node.
 MATCH_FUNC(0x521AC0)
-int C_cluster_520CE0::M_521AC0(int a1)
+int C_cluster_520CE0::FreeSound_521AC0(int a1)
 {
-    T5210D0Node* head = field_7c;
+    T5210D0Node* head = sounds_7c;
     T5210D0Node* n;
     if (!head)
         return 0;
-    for (n = field_7c; n; n = n->next_4)
+    for (n = sounds_7c; n; n = n->next_4)
         if (n->rec_8->id_0 == a1)
             goto found;
     return 0;
@@ -548,7 +548,7 @@ found:
     T5210D0Node* prev = n->prev_0;
     T5210D0Node* next = n->next_4;
     if (n == head)
-        field_7c = next;
+        sounds_7c = next;
     if (prev)
     {
         if (next)
@@ -600,7 +600,7 @@ struct T521BE0Buf { T521BE0BufVtbl* vt; };
 // once the data end was reached in that half and passed, stop and rewind
 // (0x5220B0). Remembers the cursor in +0x23C. Always 0.
 MATCH_FUNC(0x521BE0)
-int C_cluster_520CE0::M_521BE0(int a1)
+int C_cluster_520CE0::StreamPoll_521BE0(int a1)
 {
     T5210D0Rec* rec = (T5210D0Rec*)a1;
     unsigned long play = 0;
@@ -615,11 +615,11 @@ int C_cluster_520CE0::M_521BE0(int a1)
             if (play >= (unsigned long)rec->endPos_240)
             {
                 ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
-                M_5220B0(rec);
+                Rewind_5220B0(rec);
             }
         }
         else
-            M_521DC0(rec);
+            Refill0_521DC0(rec);
         field_5b8++;
     }
     if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c > rec->half0End_284)
@@ -627,23 +627,23 @@ int C_cluster_520CE0::M_521BE0(int a1)
         if (rec->eof_22c && rec->eofHalf_230 == 2)
         {
             ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
-            M_5220B0(rec);
+            Rewind_5220B0(rec);
         }
         else
-            M_521F30(rec);
+            Refill1_521F30(rec);
         field_5b8++;
     }
     if (play > rec->half0End_284 && (unsigned long)rec->field_23c > rec->half0End_284
         && rec->eof_22c && rec->eofHalf_230 == 2 && play >= (unsigned long)rec->endPos_240)
     {
         ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
-        M_5220B0(rec);
+        Rewind_5220B0(rec);
     }
     if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c
         && rec->eof_22c && rec->eofHalf_230 == 1 && play >= (unsigned long)rec->endPos_240)
     {
         ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
-        M_5220B0(rec);
+        Rewind_5220B0(rec);
     }
     if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c)
     {
@@ -750,19 +750,19 @@ extern void __stdcall sub_5EE2F0(int dec);
 // if/else forms, `size > n`, single-`left` form (merges both B blocks but not
 // the layout), permute.py --pragmas (best "s" 145 vs 186).
 WIP_FUNC(0x521DC0)
-int C_cluster_520CE0::M_521DC0(T5210D0Rec* rec)
+int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
     if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half0Off_280, rec->half0Size_288, &p, &n, 0, 0, 0) != 0)
         return 0;
-    M_522190(rec, p, n);
+    Silence_522190(rec, p, n);
     if (n < (unsigned long)rec->half0Size_288 || rec->eof_22c) {
         ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
         return 0;
     }
     if (rec->mp3_298) {
-        M_5221D0(rec, p, n, 1);
+        DecodeMp3_5221D0(rec, p, n, 1);
     } else if (rec->read_228 == 0) {
         if (rec->dataSize_224 < rec->half0Size_288) {
             int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224);
@@ -799,19 +799,19 @@ int C_cluster_520CE0::M_521DC0(T5210D0Rec* rec)
 // 0x521F30 — the same refill for streaming half 1 (+0x28C/+0x294).
 // WIP: same two layout misses as 0x521DC0 (shared source shape).
 WIP_FUNC(0x521F30)
-int C_cluster_520CE0::M_521F30(T5210D0Rec* rec)
+int C_cluster_520CE0::Refill1_521F30(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
     if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half1Off_28c, rec->half1Size_294, &p, &n, 0, 0, 0) != 0)
         return 0;
-    M_522190(rec, p, n);
+    Silence_522190(rec, p, n);
     if (n < (unsigned long)rec->half1Size_294 || rec->eof_22c) {
         ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
         return 0;
     }
     if (rec->mp3_298) {
-        M_5221D0(rec, p, n, 2);
+        DecodeMp3_5221D0(rec, p, n, 2);
     } else if (rec->read_228 == 0) {
         if (rec->dataSize_224 < rec->half1Size_294) {
             int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224);
@@ -849,7 +849,7 @@ int C_cluster_520CE0::M_521F30(T5210D0Rec* rec)
 // data start (mp3: to 0, reset the decoder and clear its work buffers),
 // then clear the streamed count and end flag.
 MATCH_FUNC(0x5220B0)
-int C_cluster_520CE0::M_5220B0(T5210D0Rec* rec)
+int C_cluster_520CE0::Rewind_5220B0(T5210D0Rec* rec)
 {
     if (!rec)
         return 0;
@@ -877,7 +877,7 @@ int C_cluster_520CE0::M_5220B0(T5210D0Rec* rec)
 // 0x522190 — fill n bytes at p with silence for rec's format (0x80 for
 // 8-bit samples, else 0).
 MATCH_FUNC(0x522190)
-int C_cluster_520CE0::M_522190(T5210D0Rec* rec, void* p, unsigned long n)
+int C_cluster_520CE0::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
 {
     if (!rec)
         return 0;
@@ -895,7 +895,7 @@ int C_cluster_520CE0::M_522190(T5210D0Rec* rec, void* p, unsigned long n)
 // +0x22C/+0x230/+0x240 (half 1 or 2) and returns 0; a missing decoder
 // stream returns 0; otherwise 1.
 MATCH_FUNC(0x5221D0)
-int C_cluster_520CE0::M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half)
+int C_cluster_520CE0::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half)
 {
     if (!rec)
         return 0;
@@ -905,7 +905,7 @@ int C_cluster_520CE0::M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int ha
     int done = 0;
     int written = 0;
     while (done < rec->frames_2dc) {
-        int r = M_522370(rec);
+        int r = ReadChunk_522370(rec);
         if (r <= 0) {
             rec->eof_22c = 1;
             if (half == 1) {
@@ -923,7 +923,7 @@ int C_cluster_520CE0::M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int ha
         sub_5F0810(d->in_4->h_14, rec->buf_2cc, r);
         int rc = 0;
         while ((rc == 0 || rc == -600) && done < rec->frames_2dc) {
-            rc = M_5223C0(rec, rec->buf_2d0);
+            rc = DecodeFrame_5223C0(rec, rec->buf_2d0);
             if (rc == 0 || rc == -600) {
                 memcpy(dst, rec->buf_2d0, ((T522Mp3Dec*)rec->dec_29c)->info_14->frame_8);
                 written += ((T522Mp3Dec*)rec->dec_29c)->info_14->frame_8;
@@ -941,7 +941,7 @@ int C_cluster_520CE0::M_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int ha
 // 0x522370 — read the next 0x1000 bytes of rec's file into +0x2CC, adding
 // them to +0x21C; at end of file run 0x5FFF63 on the handle. Bytes read.
 MATCH_FUNC(0x522370)
-int C_cluster_520CE0::M_522370(T5210D0Rec* rec)
+int C_cluster_520CE0::ReadChunk_522370(T5210D0Rec* rec)
 {
     int r = sub_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
     if (r != -1) {
@@ -955,7 +955,7 @@ int C_cluster_520CE0::M_522370(T5210D0Rec* rec)
 
 // 0x5223C0 — decode the next frame of rec's mp3 into buf.
 MATCH_FUNC(0x5223C0)
-int C_cluster_520CE0::M_5223C0(T5210D0Rec* rec, void* buf)
+int C_cluster_520CE0::DecodeFrame_5223C0(T5210D0Rec* rec, void* buf)
 {
     return sub_5EF7A0(rec->dec_29c, buf);
 }
@@ -971,7 +971,7 @@ int C_cluster_520CE0::M_5223C0(T5210D0Rec* rec, void* buf)
 // shared fail tail): that copy's round-robin pick sets the "fact"-skip reads'
 // register rotation.
 MATCH_FUNC(0x5223E0)
-int C_cluster_520CE0::M_5223E0(T5210D0Rec* rec)
+int C_cluster_520CE0::OpenWav_5223E0(T5210D0Rec* rec)
 {
     T5223E0Hdr hdr;
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
@@ -999,12 +999,12 @@ int C_cluster_520CE0::M_5223E0(T5210D0Rec* rec)
     rec->cbSize_26c = 0;
     rec->flags_248 = 0x10108;
     rec->desc_244 = 0x14;
-    rec->bufBytes_24c = field_78 * hdr.avg_1c;
+    rec->bufBytes_24c = buf_seconds_78 * hdr.avg_1c;
     rec->wfx_254 = &rec->tag_25c;
     rec->reserved_250 = 0;
     while (rec->bufBytes_24c & 1)
         rec->bufBytes_24c++;
-    if (((T522920DS*)field_70)->vt->CreateSoundBuffer((T522920DS*)field_70, &rec->desc_244, &rec->dsbuf_258, 0) != 0)
+    if (((T522920DS*)dsound_70)->vt->CreateSoundBuffer((T522920DS*)dsound_70, &rec->desc_244, &rec->dsbuf_258, 0) != 0)
         return 0;
     rec->dataStart_220 = sub_5FDFA4(rec->fh_214);
     rec->dataSize_224 = hdr.dataSize_28;
@@ -1036,7 +1036,7 @@ fail:
 // the two streaming halves (frames per half at +0x2DC/+0x2E0), rewind the
 // file and reset/close the probe decoder. 0 on any decoder failure.
 MATCH_FUNC(0x522640)
-int C_cluster_520CE0::M_522640(T5210D0Rec* rec)
+int C_cluster_520CE0::PrimeMp3_522640(T5210D0Rec* rec)
 {
     if (!rec)
         return 0;
@@ -1074,7 +1074,7 @@ int C_cluster_520CE0::M_522640(T5210D0Rec* rec)
     rec->align_268 = (unsigned short)((int)(rec->bits_26a * rec->channels_25e) / 8);
     rec->desc_244 = 0x14;
     rec->flags_248 = 0x10108;
-    rec->bufBytes_24c = field_78 * rec->avg_264;
+    rec->bufBytes_24c = buf_seconds_78 * rec->avg_264;
     rec->reserved_250 = 0;
     rec->wfx_254 = &rec->tag_25c;
     int q = rec->bufBytes_24c / d->info_14->frame_8;
@@ -1136,7 +1136,7 @@ extern int __stdcall sub_5EE200(int a1, int a2, int a3);
 // `__asm nop` without braces runs to end of line, so `break` must be on the
 // next line.
 MATCH_FUNC(0x522920)
-int C_cluster_520CE0::M_522920(T5210D0Rec* rec)
+int C_cluster_520CE0::OpenMp3_522920(T5210D0Rec* rec)
 {
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
     if (rec->fh_214 == -1)
@@ -1149,7 +1149,7 @@ int C_cluster_520CE0::M_522920(T5210D0Rec* rec)
         return 0;
     memset(rec->buf_2cc, 0, 0x1000);
     memset(rec->buf_2d0, 0, 0x1200);
-    M_522640(rec);
+    PrimeMp3_522640(rec);
     if (sub_5EDA60(&rec->dec_29c) != 0)
     {
         if (rec->buf_2cc)
@@ -1169,7 +1169,7 @@ int C_cluster_520CE0::M_522920(T5210D0Rec* rec)
         return 0;
     }
     rec->flags_248 = 0x10188;
-    T522920DS* ds = (T522920DS*)field_70;
+    T522920DS* ds = (T522920DS*)dsound_70;
     long hr = ds->vt->CreateSoundBuffer(ds, &rec->desc_244, &rec->dsbuf_258, 0);
     if (hr >= 0)
         return 1;
@@ -1234,18 +1234,18 @@ extern void (__stdcall *g_pfn_61c2f4)(void* a, int b, int c, int d);
 extern void (__stdcall *g_pfn_61c2ec)(void* p);
 
 MATCH_FUNC(0x522C30)
-void C_cluster_520CE0::M_522C30()
+void C_cluster_520CE0::ResetList_522C30()
 {
-    void* p = field_5bc;
+    void* p = list_wnd_5bc;
     if (p)
         g_pfn_61c2f4(p, 0x184, 0, 0);
 }
 
 MATCH_FUNC(0x522C50)
-void C_cluster_520CE0::M_522C50()
+void C_cluster_520CE0::DestroyWnd_522C50()
 {
-    g_pfn_61c2ec(field_5bc);
-    field_5bc = 0;
+    g_pfn_61c2ec(list_wnd_5bc);
+    list_wnd_5bc = 0;
 }
 
 // 0x5204C0 — walk the +0x79C count, +0x29C pointer table and +0x69C byte
@@ -1267,22 +1267,22 @@ void C_cluster_520CE0::M_5204C0()
 MATCH_FUNC(0x521500)
 void C_cluster_520CE0::Hook_521500()
 {
-    if (field_7c == 0)
+    if (sounds_7c == 0)
         return;
-    for (int i = 0; i < field_598; i++)
+    for (int i = 0; i < entry_count_598; i++)
     {
         int e = Find_5219E0(i);
         if (e != 0)
         {
-            if (M_5217F0(*(int*)e) != 0)
+            if (IsPlaying_5217F0(*(int*)e) != 0)
             {
-                M_521BE0(e);
+                StreamPoll_521BE0(e);
             }
             else if ((*(unsigned char*)(e + 4) & 1) != 0 &&
                      *(unsigned char*)(e + 0x210) != 0)
             {
                 field_5b0--;
-                M_521470(*(int*)e);
+                Release_521470(*(int*)e);
             }
         }
     }
@@ -1294,18 +1294,18 @@ void C_cluster_520CE0::Hook_521500()
 MATCH_FUNC(0x521580)
 void C_cluster_520CE0::Hook_521580()
 {
-    if (field_80 == 0)
+    if (buffers_80 == 0)
         return;
-    for (int i = 0; i < field_598; i++)
+    for (int i = 0; i < entry_count_598; i++)
     {
         int e = Find_5219B0(i);
         if (e != 0 && *(unsigned char*)(e + 0x2c) != 0 &&
             (*(unsigned char*)(e + 8) & 1) != 0)
         {
-            if (M_5217F0(*(int*)e) == 0)
+            if (IsPlaying_5217F0(*(int*)e) == 0)
             {
                 field_5b0--;
-                M_521470(*(int*)e);
+                Release_521470(*(int*)e);
             }
         }
     }
@@ -1331,10 +1331,10 @@ public:
 };
 
 MATCH_FUNC(0x5217F0)
-int C_cluster_520CE0::M_5217F0(int a1)
+int C_cluster_520CE0::IsPlaying_5217F0(int a1)
 {
     unsigned int flags;
-    if (field_0 == 0)
+    if (disabled_0 == 0)
     {
         int t = Find_5219B0(a1);
         int obj = Find_5219E0(a1);
@@ -1358,9 +1358,9 @@ int C_cluster_520CE0::M_5217F0(int a1)
 // dispatch (after reading its +0x298 flag) or of the +0x4C subobject's +0x3C
 // dispatch; false on every miss.
 MATCH_FUNC(0x521780)
-int C_cluster_520CE0::M_521780(int a1, int a2)
+int C_cluster_520CE0::SetVolume_521780(int a1, int a2)
 {
-    if (field_0 == 0)
+    if (disabled_0 == 0)
     {
         int t = Find_5219B0(a1);
         int obj = Find_5219E0(a1);
@@ -1395,31 +1395,31 @@ int C_cluster_520CE0::M_521780(int a1, int a2)
 // 0x104-byte blocks, the +0x10 0x60-byte block and the +0x70..+0x80 scalars
 // (setting +0x78 to 6), then clear the +0x598..+0x5BC counters and the key.
 MATCH_FUNC(0x520D20)
-void C_cluster_520CE0::M_520D20()
+void C_cluster_520CE0::Reset_520D20()
 {
-    field_7c = 0;
-    field_80 = 0;
-    field_70 = 0;
+    sounds_7c = 0;
+    buffers_80 = 0;
+    dsound_70 = 0;
     field_74 = 0;
     field_8 = 0;
-    field_78 = 6;
+    buf_seconds_78 = 6;
     memset(name_84, 0, 0x104);
     memset(name_188, 0, 0x104);
     memset(name_28c, 0, 0x104);
     memset(name_390, 0, 0x104);
     memset(name_494, 0, 0x104);
     memset(field_10, 0, 0x60);
-    field_59c = 0;
-    field_598 = 0;
+    next_id_59c = 0;
+    entry_count_598 = 0;
     field_5a0 = 0;
-    field_5a4 = 0;
+    loaded_count_5a4 = 0;
     field_5a8 = 0;
     field_5b0 = 0;
-    field_5ac = 0;
+    volume_5ac = 0;
     field_5b4 = 0;
-    field_5bc = 0;
+    list_wnd_5bc = 0;
     field_5b8 = 0;
-    field_0 = 0;
+    disabled_0 = 0;
 }
 #pragma function(memset)
 
@@ -1434,9 +1434,9 @@ extern int __stdcall sub_5EE380(int a1);
 // +0x28C into +0x23C, then +0x30 and sets obj's +0x210 byte. Either success
 // path returns 1 (bit 0 set short-circuits straight to 1); every miss returns 0.
 MATCH_FUNC(0x5215F0)
-int C_cluster_520CE0::M_5215F0(int a1)
+int C_cluster_520CE0::Play_5215F0(int a1)
 {
-    if (field_0 != 0)
+    if (disabled_0 != 0)
         return 0;
     int t = Find_5219B0(a1);
     int obj = Find_5219E0(a1);
@@ -1450,7 +1450,7 @@ int C_cluster_520CE0::M_5215F0(int a1)
         if (flags & 1)
             goto success;
         (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_3c(
-            *(T5217F0Sub**)(t + 0x4c), field_5ac);
+            *(T5217F0Sub**)(t + 0x4c), volume_5ac);
         (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_34(
             *(T5217F0Sub**)(t + 0x4c), 0);
         (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_30(
@@ -1469,10 +1469,10 @@ int C_cluster_520CE0::M_5215F0(int a1)
         if (*(unsigned char*)(obj + 0x298) != 0)
             sub_5EE380(*(int*)(obj + 0x29c));
         (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_3c(
-            *(T5217F0Sub**)(obj + 0x258), field_5ac);
+            *(T5217F0Sub**)(obj + 0x258), volume_5ac);
         (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_34(
             *(T5217F0Sub**)(obj + 0x258), *(int*)(obj + 0x280));
-        M_521DC0((T5210D0Rec*)obj);
+        Refill0_521DC0((T5210D0Rec*)obj);
         *(int*)(obj + 0x23c) = *(int*)(obj + 0x28c);
         (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_30(
             *(T5217F0Sub**)(obj + 0x258), 0, 0, 1);
@@ -1487,9 +1487,9 @@ success:
 // 0x521720 — stop one key: gate on +0x00; a +0x7C hit stops its +0x258
 // buffer, otherwise a +0x80 hit stops its +0x4C buffer. 1 when stopped.
 MATCH_FUNC(0x521720)
-int C_cluster_520CE0::M_521720(int a1)
+int C_cluster_520CE0::Stop_521720(int a1)
 {
-    if (field_0 == 0)
+    if (disabled_0 == 0)
     {
         int t = Find_5219B0(a1);
         int obj = Find_5219E0(a1);

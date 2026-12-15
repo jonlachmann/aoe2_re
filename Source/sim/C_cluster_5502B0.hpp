@@ -48,7 +48,7 @@ public:
     T5502B0Node* next_6c;         // +0x6C
 };
 #define V5502B0(n) virtual void v5502b0_##n();
-class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void M_55FF90(int v, int a); void M_5652C0(int type, int x, int y, char c); class T551330Node* M_55F200(int a, float x, float y, int b, int c); };
+class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void NoteObject_55FF90(int v, int a); void M_5652C0(int type, int x, int y, char c); class T551330Node* M_55F200(int a, float x, float y, int b, int c); };
 class T5502B0Diplo {
 public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
@@ -100,8 +100,8 @@ public:
     T5502B0Ai* ai_314;            // +0x314
     int M_5509A0(T5502B0Node* u);
     void Line_550B60(class T550B60Obj* o, int x0, int y0, int x1, int y1, int* out);
-    void M_5513B0(T5502B0Unit* u, int a);
-    class T551330Node* M_551330(int a);
+    void UnitPlaced_5513B0(T5502B0Unit* u, int a);
+    class T551330Node* AddNode_551330(int a);
     T5502B0Node* M_40C8E0(float x, float y);
     T5502B0Node* M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5);
     T5502B0Node* Lower_551450(T5502B0Node* a, T5502B0Node* b);
@@ -123,9 +123,9 @@ public:
     T5502B0Ai* ai_5c0;            // +0x5C0
     int counts_5c4[(0xf24 - 0x5c4) / 4]; // +0x5C4 per-type counts
     int count_f24;                // +0xF24
-    int M_5502B0(T5502B0Unit* u, int flag);
-    int M_550380(T5502B0Unit* u, int key);
-    int M_550560(int key);
+    int UnitCreated_5502B0(T5502B0Unit* u, int flag);
+    int BindUnit_550380(T5502B0Unit* u, int key);
+    int RemoveNode_550560(int key);
     T5502B0Node* M_40B480(int id);
     int M_550600(int kind, int key, int a3, float x, float y, int id, int a7);
     int Add_550870(int type, int arg);

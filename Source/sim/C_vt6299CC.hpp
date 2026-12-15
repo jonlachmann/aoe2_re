@@ -21,6 +21,7 @@ public:
     int Get_567BD0(int index);
 };
 
+// engine: TribeMainDecisionAIModule (AI player)
 class C_vt6299CC {
 public:
     void Wrap_56ABB0(int arg);

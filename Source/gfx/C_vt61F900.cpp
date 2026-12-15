@@ -62,7 +62,7 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int
     mode_800 = mode;
     field_824 = a4;
     field_804 = -1;
-    if (!Setup_4B0FA0(parent_808->M_460650(), parent_808, 0x16f, 0xa4,
+    if (!Setup_4B0FA0(parent_808->GetRenderArea_460650(), parent_808, 0x16f, 0xa4,
                       ((S4AGetBulk*)parent_808)->Get_4A3D20(),
                       ((S4AGetBulk*)parent_808)->Get_4A3D30(), 1))
         return;
@@ -78,10 +78,10 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int
         if (!Add_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xbd, 0x78, 0x90, 0x1e, 0, 0, 0))
             return;
         C_pnl_btn* esc = cancel_81c;
-        esc->field_2a8 = 0x1b;
-        esc->field_2ac = 0;
-        esc->field_2b0 = 0;
-        esc->field_2b4 = 0;
+        esc->hotkey_2a8 = 0x1b;
+        esc->hotkeyShift_2ac = 0;
+        esc->hotkeyCtrl_2b0 = 0;
+        esc->hotkeyAlt_2b4 = 0;
         list[0] = ok_818;
         list[1] = cancel_81c;
         Link_4A1FF0(list, 2);
@@ -97,12 +97,12 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int
     if (!Add_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xbd, 0x78, 0x90, 0x1e, 0, 0, 0))
         return;
     C_pnl_btn* esc = cancel_81c;
-    esc->field_2a8 = 0x1b;
-    esc->field_2ac = 0;
-    esc->field_2b0 = 0;
-    esc->field_2b4 = 0;
+    esc->hotkey_2a8 = 0x1b;
+    esc->hotkeyShift_2ac = 0;
+    esc->hotkeyCtrl_2b0 = 0;
+    esc->hotkeyAlt_2b4 = 0;
     if (mode_800 == 2)
-        edit_820->M_4B3160((char*)g_6645c4->M_41CE60());
+        edit_820->SetText_4B3160((char*)g_6645c4->M_41CE60());
     list[0] = edit_820;
     list[1] = ok_818;
     list[2] = cancel_81c;
@@ -192,7 +192,7 @@ C_vt61F900_44CF00::~C_vt61F900_44CF00()
 MATCH_FUNC(0x44CFC0)
 void C_vt61F900::SetInt_44CFC0(int v)
 {
-    field_804 = v;
+    delete_index_804 = v;
 }
 
 MATCH_FUNC(0x44CFD0)
@@ -201,19 +201,19 @@ int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
     if ((who && code == 1) || code == 0 || code == 1) {
         if (mode_800 == 0) {
             if (who == ok_818) {
-                if (field_804 != -1) {
-                    ((T464FD0*)g_6645c4->field_1C)->Remove_465090(field_804);
+                if (delete_index_804 != -1) {
+                    ((T464FD0*)g_6645c4->playerProfile_1C)->Remove_465090(delete_index_804);
                     g_6645c4->M_5B1CD0();
                 }
-                parent_808->M_4EF0D0();
-                g_66EA48.M_49F770("Main Menu", 0);
-                g_66EA48.M_49F960("PlayerName Dialog");
+                parent_808->FillNameList_4EF0D0();
+                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+                g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
                 return 1;
             }
             if (who == cancel_81c) {
-                parent_808->M_4EF0D0();
-                g_66EA48.M_49F770("Main Menu", 0);
-                g_66EA48.M_49F960("PlayerName Dialog");
+                parent_808->FillNameList_4EF0D0();
+                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+                g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
                 return 1;
             }
         }
@@ -226,26 +226,26 @@ int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
             }
             switch (mode_800) {
             case 1:
-                ((T464FD0*)g_6645c4->field_1C)->Add_464CA0(name);
+                ((T464FD0*)g_6645c4->playerProfile_1C)->Add_464CA0(name);
                 g_6645c4->M_5B1CD0();
                 break;
             case 2:
-                ((T464FD0*)g_6645c4->field_1C)->M_464D70(name);
+                ((T464FD0*)g_6645c4->playerProfile_1C)->SetName_464D70(name);
                 break;
             }
-            parent_808->M_4EF0D0();
-            g_66EA48.M_49F770("Main Menu", 0);
-            C_vt6251E4* menu = (C_vt6251E4*)field_40;
+            parent_808->FillNameList_4EF0D0();
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            C_vt6251E4* menu = (C_vt6251E4*)parent_40;
             int mode = mode_800;
-            int back = field_824;
-            g_66EA48.M_49F960("PlayerName Dialog");
+            int back = return_mode_824;
+            g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
             if (mode == 1 && back != -1)
-                menu->M_4EFD70(back);
+                menu->SetMode_4EFD70(back);
             return 1;
         }
         if ((who == cancel_81c && code == 1) || (who == edit_820 && code == 1)) {
-            g_66EA48.M_49F770("Main Menu", 0);
-            g_66EA48.M_49F960("PlayerName Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
             return 1;
         }
     }

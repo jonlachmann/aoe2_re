@@ -17,11 +17,11 @@ MATCH_FUNC(0x41F920)
 void C_vt61DF78::M_41F920()
 {
     if (field_1f4 != 0) {
-        if (field_74 == 0 || field_1f8 != 0) {
+        if (customMouse_74 == 0 || field_1f8 != 0) {
             g_61C284(0);
-            g_61C288(field_28, -0xc, 0);
+            g_61C288(hwnd_28, -0xc, 0);
         } else {
-            ((T48B490*)field_1E8)->Hook_48B490();
+            ((T48B490*)mousePtr_1E8)->Hook_48B490();
         }
         field_1f4 = 0;
     }
@@ -35,25 +35,25 @@ void C_vt61DF78::M_41F920()
 MATCH_FUNC(0x41F980)
 void C_vt61DF78::M_41F980(int show)
 {
-    if (field_74 != 0)
+    if (customMouse_74 != 0)
         field_1f8 = show;
     else
         field_1f8 = 1;
-    if (field_74 != 0 && field_1f8 == 0) {
+    if (customMouse_74 != 0 && field_1f8 == 0) {
         g_61C284(0);
-        g_61C288(field_28, -0xc, 0);
+        g_61C288(hwnd_28, -0xc, 0);
         if (field_1f4 != 0)
-            ((T48B490*)field_1E8)->M_48B4F0();
+            ((T48B490*)mousePtr_1E8)->M_48B4F0();
         else
-            ((T48B490*)field_1E8)->Hook_48B490();
+            ((T48B490*)mousePtr_1E8)->Hook_48B490();
         return;
     }
-    ((T48B490*)field_1E8)->Hook_48B490();
+    ((T48B490*)mousePtr_1E8)->Hook_48B490();
     if (field_1f4 != 0) {
         g_61C284(field_1fc);
-        g_61C288(field_28, -0xc, field_1fc);
+        g_61C288(hwnd_28, -0xc, field_1fc);
     } else {
         g_61C284(0);
-        g_61C288(field_28, -0xc, 0);
+        g_61C288(hwnd_28, -0xc, 0);
     }
 }

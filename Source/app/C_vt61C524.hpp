@@ -330,9 +330,9 @@ struct E_409BD0;
 class C_vt61C524 {
 public:
     virtual void Vt_0();
-    virtual int M_4097C0(U61C524* a1);  // slot +0x04
+    virtual int Init_4097C0(U61C524* a1);  // slot +0x04
     virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
-    virtual C_vt61CAB4* M_409810(int a1);  // slot +0x0C
+    virtual C_vt61CAB4* MakeActionList_409810(int a1);  // slot +0x0C
     virtual void Vt_4();
     virtual void Vt_5();
     virtual void Vt_6();
@@ -348,30 +348,30 @@ public:
     virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)
     virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);  // slot +0x44
     virtual void Vt_18();
-    virtual U61C524* M_409E20();  // slot +0x4C
+    virtual U61C524* Target_409E20();  // slot +0x4C
     virtual void Vt_20();
-    virtual void M_402960(int a1);  // slot +0x54
-    virtual void M_409B50(U61C524* t);  // slot +0x58
+    virtual void SetTarget_402960(int a1);  // slot +0x54
+    virtual void SetTarget2_409B50(U61C524* t);  // slot +0x58
     virtual void SetState_4015F0(unsigned char st);   // slot +0x5C
 
     int M_409560();
     void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
 
-    unsigned short field_04;      // +0x04
+    unsigned short actionType_04;      // +0x04
     char pad_06[2];               // +0x06
-    U61C524* field_08;            // +0x08 actor unit
+    U61C524* actor_08;            // +0x08 actor unit
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    int field_10;                 // +0x10
-    U61C524* target_14;           // +0x14
-    int field_18;                 // +0x18
-    int target_id_1c;             // +0x1C
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    int field_2c;                 // +0x2C
-    int field_30;                 // +0x30
-    C_vt61CAB4* field_34;         // +0x34
+    int target_10;                 // +0x10
+    U61C524* target2_14;           // +0x14
+    int targetId_18;                 // +0x18
+    int target2Id_1C;             // +0x1C
+    float targetX_20;               // +0x20
+    float targetY_24;               // +0x24
+    float targetZ_28;               // +0x28
+    int timer_2C;                 // +0x2C
+    int task_30;                 // +0x30
+    C_vt61CAB4* subActions_34;         // +0x34
     int field_38;                 // +0x38
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D
@@ -392,12 +392,12 @@ public:
     float field_60;               // +0x60
     float field_64;               // +0x64
 
-    void Hook_409AD0(int a1);     // unresolved callee at 0x409AD0
+    void SetTarget_409AD0(int a1);     // unresolved callee at 0x409AD0
     void Relink_409880();         // slot +0x10
     bool Check_409A40();          // slots +0x20/+0x24
     bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
-    U61C524* M_409E40();          // slot +0x50
-    unsigned short Get_409A00();
+    U61C524* Target2_409E40();          // slot +0x50
+    unsigned short GetActionType_409A00();
     bool M_409A20(int unused);
     bool M_409A30(int a, int b);
     int M_4015E0();
@@ -405,10 +405,10 @@ public:
     int M_402230(int* out);
     void M_402850();
     C_vt61C524* D_401150(int flags);   // 0x401150 scalar deleting dtor
-    void M_4013E0();
-    float Get_409DE0();
-    float Get_409DF0();
-    float Get_409E00();
+    void Dtor_4013E0();
+    float TargetX_409DE0();
+    float TargetY_409DF0();
+    float TargetZ_409E00();
     void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
     void StateName_409CC0(char* buf);
     void Save_4013F0(int fd);

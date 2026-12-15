@@ -104,30 +104,30 @@ int C_vt61F3CC::Setup_44BAB0(C_vt621F6C* parent, char* pic, int pal, int w, int 
                              int tw, int th, char* title, int lx, int ly, int lw, int lh, int ca,
                              int cb, short sel, int okx, int cancelx, int by, int bw, int bh)
 {
-    if (!Setup_4B0FA0(parent->M_460650(), parent, w, h, pic, pal, 1))
+    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, w, h, pic, pal, 1))
         return 0;
     if (title && *title) {
         if (!slot_74((int)this, (int)&field_800, (int)title, tx, ty, tw, th, 4, 1, 1, 1))
             return 0;
     }
-    if (!slot_78(this, &field_804, lx, ly, lw, lh, 0xb))
+    if (!MakeList_138(this, &list_804, lx, ly, lw, lh, 0xb))
         return 0;
-    if (!slot_80(&field_808, field_804, 0x14))
+    if (!MakeScrollBar_140(&field_808, list_804, 0x14))
         return 0;
     if (ca)
-        field_804->slot_61(ca, cb);
-    field_814 = sel;
-    field_804->Hook_4B60B0(1, sel, 1);
-    if (!slot_65(this, &field_80c, 0xfa1, 0, okx, by, bw, bh, 0, 0, 0))
+        list_804->SetTextArray_F4(ca, cb);
+    picked_814 = sel;
+    list_804->MoveSelection_4B60B0(1, sel, 1);
+    if (!slot_65(this, &ok_80c, 0xfa1, 0, okx, by, bw, bh, 0, 0, 0))
         return 0;
-    if (!slot_65(this, &field_810, 0xfa2, 0, cancelx, by, bw, bh, 0, 0, 0))
+    if (!slot_65(this, &cancel_810, 0xfa2, 0, cancelx, by, bw, bh, 0, 0, 0))
         return 0;
-    C_pnl_btn* cancel = field_810;
-    cancel->field_2a8 = 0x1b;
-    cancel->field_2ac = 0;
-    cancel->field_2b0 = 0;
-    cancel->field_2b4 = 0;
-    SetCurrChild_4A1DD0(field_804);
+    C_pnl_btn* cancel = cancel_810;
+    cancel->hotkey_2a8 = 0x1b;
+    cancel->hotkeyShift_2ac = 0;
+    cancel->hotkeyCtrl_2b0 = 0;
+    cancel->hotkeyAlt_2b4 = 0;
+    SetCurrChild_4A1DD0(list_804);
     return 1;
 }
 
@@ -135,28 +135,28 @@ int C_vt61F3CC::Setup_44BAB0(C_vt621F6C* parent, char* pic, int pal, int w, int 
 // 3) stores the entry and reports 1 to the parent, cancel (+0x810, code 1)
 // reports 2; everything else goes to the panel_ez handler 0x4A6360.
 MATCH_FUNC(0x44BC70)
-int C_vt61F3CC::M_44BC70(void* who, int code, int a3, int a4)
+int C_vt61F3CC::Notify_44BC70(void* who, int code, int a3, int a4)
 {
     if (who) {
-        if (who == field_80c) {
+        if (who == ok_80c) {
             if (code == 1) {
-                field_814 = field_804->M_4BCE60();
-                field_818 = field_804->M_4BCE80();
-                if (field_40)
-                    field_40->slot_49((C_vt621F6C*)this, 1, 0, 0);
+                picked_814 = list_804->GetCurLine_4BCE60();
+                picked_data_818 = list_804->GetCurLineValueThunk_4BCE80();
+                if (parent_40)
+                    parent_40->Notify_C4((C_vt621F6C*)this, 1, 0, 0);
                 return 1;
             }
-        } else if (who == field_810) {
+        } else if (who == cancel_810) {
             if (code == 1) {
-                if (field_40)
-                    field_40->slot_49((C_vt621F6C*)this, 2, 0, 0);
+                if (parent_40)
+                    parent_40->Notify_C4((C_vt621F6C*)this, 2, 0, 0);
                 return 1;
             }
-        } else if (who == field_804 && code == 3) {
-            field_814 = field_804->M_4BCE60();
-            field_818 = field_804->M_4BCE80();
-            if (field_40)
-                field_40->slot_49((C_vt621F6C*)this, 1, 0, 0);
+        } else if (who == list_804 && code == 3) {
+            picked_814 = list_804->GetCurLine_4BCE60();
+            picked_data_818 = list_804->GetCurLineValueThunk_4BCE80();
+            if (parent_40)
+                parent_40->Notify_C4((C_vt621F6C*)this, 1, 0, 0);
             return 1;
         }
     }

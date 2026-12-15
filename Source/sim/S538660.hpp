@@ -34,13 +34,13 @@ public:
     int fc0, fc4;                 // +0xC0
     short wc8, wca;               // +0xC8
     S538660* Init_538660(Own538660* owner, int a2);
-    void M_538B50(int a2);
-    void M_538F90();              // 0x538F90 per-tick update
+    void Load_538B50(int a2);
+    void Update_538F90();              // 0x538F90 per-tick update
     void Free_5387B0();           // 0x5387B0 dtor body
     void Save_5387F0(int fd);     // 0x5387F0 save
     void Add_539720(char skip, float x, float y);
     int Get_5397A0(char raw, int i, float* x, float* y);
-    void M_5397F0(char mode, float a2, float a3, unsigned char a4);   // 0x5397F0 append site node
+    void AddSite_5397F0(char mode, float a2, float a3, unsigned char a4);   // 0x5397F0 append site node
     char Count_539910(int id, int* first, char* count);
     char Trim_539980(class S539870Node* n);
 };

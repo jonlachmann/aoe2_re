@@ -86,14 +86,14 @@ struct T4BB930Rec {
 #ifndef MATCHED_NATIVE   // g_6645c4 is declared guest-only in this TU
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x4BB930)
-void C_pnl_txt::M_4BB930(int index)
+void C_pnl_txt::SetFontId_4BB930(int index)
 {
     int v[4];
     T4BB930Rec* r;
     if (index >= 0)
-        r = (T4BB930Rec*)g_6645c4->Entry_41F6A0(index);
+        r = (T4BB930Rec*)g_6645c4->Font_41F6A0(index);
     else
-        r = (T4BB930Rec*)g_6645c4->Entry_41F6A0(10);
+        r = (T4BB930Rec*)g_6645c4->Font_41F6A0(10);
     int a = 0, b = 0, c = 0;
     if (r)
     {
@@ -105,22 +105,22 @@ void C_pnl_txt::M_4BB930(int index)
     v[1] = a;
     v[2] = a;
     v[3] = a;
-    M_4BB990(v, b, c);
+    SetFont_4BB990(v, b, c);
 }
 #endif
 
 // 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
 // then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
 MATCH_FUNC(0x4BB990)
-void C_pnl_txt::M_4BB990(int* a1, int a2, int a3)
+void C_pnl_txt::SetFont_4BB990(int* a1, int a2, int a3)
 {
     int i;
     for (i = 0; i < 4; i++)
-        (&field_108)[i] = a1[i];   // +0x108..+0x114
+        (&font_108)[i] = a1[i];   // +0x108..+0x114
     field_118 = a2;
-    field_11c = a3;
-    M_4BBD30(1);
-    slot_08(1);
+    lineHeight_11c = a3;
+    UpdateScroll_4BBD30(1);
+    SetRedraw_20(1);
 }
 
 // 0x4BB9E0 — store two arguments then vtable call with constant one.
@@ -130,7 +130,7 @@ struct VT4BB9E0 {
 };
 // S4BB9E0: ui/C_pnl_txt.hpp
 MATCH_FUNC(0x4BB9E0)
-void S4BB9E0::M_4BB9E0(int a1, int a2)
+void S4BB9E0::SetAlign_4BB9E0(int a1, int a2)
 {
     this->field_120 = a1;
     this->field_124 = a2;
@@ -175,10 +175,10 @@ struct VT4BBA80 {
     void (__stdcall *slot_20)(int a1);
 };
 MATCH_FUNC(0x4BBA80)
-void S4BBA00::M_4BBA80(int a1, int a2)
+void S4BBA00::SetTextColors_4BBA80(int a1, int a2)
 {
-    field_138 = a1;
-    field_13c = a2;
+    textColor_138 = a1;
+    shadowColor_13c = a2;
     ((VT4BBA80*)*(void**)this)->slot_20(1);
 }
 
@@ -196,44 +196,44 @@ void C_pnl_txt::M_4BBAA0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4BBAC0)
-void S4BBA00::M_4BBAC0(int a, unsigned char b)
+void S4BBA00::SetBackground_4BBAC0(int a, unsigned char b)
 {
-    field_164 = a;
-    field_168 = b;
+    bgMode_164 = a;
+    fillColor_168 = b;
 }
 
 // 0x4BC170 — the rows-only draw (called directly from 0x457760): like
 // 0x4BC260 without the +0x6C gate, background and 0x4BC560 passes; DC marker
 // 0x653860.
 MATCH_FUNC(0x4BC170)
-void C_pnl_txt::DrawRows_4BC170()
+void C_pnl_txt::ForceDraw_4BC170()
 {
     int i = 0;
-    field_38 = 0;
-    if (field_20 == 0)
+    need_redraw_38 = 0;
+    if (render_area_20 == 0)
         return;
-    if (field_70 == 0)
+    if (visible_70 == 0)
         return;
     slot_10(i);
-    int dc = field_20->GetDC_45FE50(0x653860);
+    int dc = render_area_20->GetDC_45FE50(0x653860);
     if (dc != 0)
     {
-        cv_61c06c(dc, field_8c);
-        int saved = cv_61C038((void*)dc, field_108);
+        cv_61c06c(dc, clip_rgn_8c);
+        int saved = cv_61C038((void*)dc, font_108);
         cv_61C074(dc, 1);
-        short bx = field_100;
-        while (bx <= field_102)
+        short bx = topLine_100;
+        while (bx <= bottomLine_102)
         {
-            if ((field_74 != 0 && field_78 != 0) || field_68 != 0)
-                slot_69(dc, i, bx, 1);
+            if ((tab_stop_74 != 0 && have_focus_78 != 0) || mouse_captured_68 != 0)
+                DrawRow_114(dc, i, bx, 1);
             else
-                slot_69(dc, i, bx, 0);
+                DrawRow_114(dc, i, bx, 0);
             bx++;
             i++;
         }
         cv_61C038((void*)dc, saved);
         cv_61c06c(dc, 0);
-        field_20->ReleaseDC_45FEA0(0x653860);
+        render_area_20->ReleaseDC_45FEA0(0x653860);
     }
     slot_11();
 }
@@ -249,36 +249,36 @@ MATCH_FUNC(0x4BC260)
 void C_pnl_txt::draw_4BC260()
 {
     int i = 0;
-    field_38 = 0;
-    if (field_20 == 0)
+    need_redraw_38 = 0;
+    if (render_area_20 == 0)
         return;
-    if (field_70 == 0)
+    if (visible_70 == 0)
         return;
-    if (field_6c == 0)
+    if (active_6c == 0)
         return;
     slot_10(i);
-    M_4BC360();
-    int dc = field_20->GetDC_45FE50(0x653874);
+    DrawBackground_4BC360();
+    int dc = render_area_20->GetDC_45FE50(0x653874);
     if (dc != 0)
     {
-        cv_61c06c(dc, field_8c);
-        int saved = cv_61C038((void*)dc, field_108);
+        cv_61c06c(dc, clip_rgn_8c);
+        int saved = cv_61C038((void*)dc, font_108);
         cv_61C074(dc, 1);
-        short bx = field_100;
-        while (bx <= field_102)
+        short bx = topLine_100;
+        while (bx <= bottomLine_102)
         {
-            if ((field_74 != 0 && field_78 != 0) || field_68 != 0)
-                slot_69(dc, i, bx, 1);
+            if ((tab_stop_74 != 0 && have_focus_78 != 0) || mouse_captured_68 != 0)
+                DrawRow_114(dc, i, bx, 1);
             else
-                slot_69(dc, i, bx, 0);
+                DrawRow_114(dc, i, bx, 0);
             bx++;
             i++;
         }
         cv_61C038((void*)dc, saved);
         cv_61c06c(dc, 0);
-        field_20->ReleaseDC_45FEA0(0x653874);
+        render_area_20->ReleaseDC_45FEA0(0x653874);
     }
-    M_4BC560();
+    DrawBorder_4BC560();
     slot_11();
 }
 
@@ -288,62 +288,62 @@ void C_pnl_txt::draw_4BC260()
 // draw nothing; otherwise the parent draws it (bevel types 2..7 via +0x3C, else
 // +0x34 when parent +0x84 is clear).
 MATCH_FUNC(0x4BC360)
-void C_pnl_txt::M_4BC360()
+void C_pnl_txt::DrawBackground_4BC360()
 {
-    if (field_15c != 0)
+    if (bgShape_15c != 0)
     {
-        int c0 = field_20->clip_28;
-        int c1 = field_20->clip_2c;
-        int c2 = field_20->clip_30;
-        int c3 = field_20->clip_34;
-        field_20->SetClipBounds_460740(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1);
-        if (field_20->Lock_45FD90(0x6538a0, 1))
+        int c0 = render_area_20->clip_28;
+        int c1 = render_area_20->clip_2c;
+        int c2 = render_area_20->clip_30;
+        int c3 = render_area_20->clip_34;
+        render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1);
+        if (render_area_20->Lock_45FD90(0x6538a0, 1))
         {
             short cols;
             short rows;
-            if (field_160 >= field_14)
+            if (bgTileW_160 >= width_14)
                 cols = 1;
             else
             {
-                cols = field_14 / field_160;
-                if (cols * field_160 < field_14)
+                cols = width_14 / bgTileW_160;
+                if (cols * bgTileW_160 < width_14)
                     cols++;
             }
-            if (field_162 >= field_18)
+            if (bgTileH_162 >= height_18)
                 rows = 1;
             else
             {
-                rows = field_18 / field_162;
-                if (rows * field_162 < field_18)
+                rows = height_18 / bgTileH_162;
+                if (rows * bgTileH_162 < height_18)
                     rows++;
             }
             for (short r = 0; r < rows; r++)
                 for (short c = 0; c < cols; c++)
-                    field_15c->Draw_51EFF0(field_20, field_0c + field_160 * c, field_10 + field_162 * r, 0, 0);
-            field_20->Unlock_45FE10(0x6538a0);
+                    bgShape_15c->Draw_51EFF0(render_area_20, x_0c + bgTileW_160 * c, y_10 + bgTileH_162 * r, 0, 0);
+            render_area_20->Unlock_45FE10(0x6538a0);
         }
-        field_20->clip_28 = c0;
-        field_20->clip_2c = c1;
-        field_20->clip_30 = c2;
-        field_20->clip_34 = c3;
+        render_area_20->clip_28 = c0;
+        render_area_20->clip_2c = c1;
+        render_area_20->clip_30 = c2;
+        render_area_20->clip_34 = c3;
     }
-    else if (field_164 == 1)
+    else if (bgMode_164 == 1)
     {
-        if (field_20->Lock_45FD90(0x653884, 1))
+        if (render_area_20->Lock_45FD90(0x653884, 1))
         {
-            field_20->FillRect_461490(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_168);
-            field_20->Unlock_45FE10(0x653884);
+            render_area_20->FillRect_461490(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, fillColor_168);
+            render_area_20->Unlock_45FE10(0x653884);
         }
     }
-    else if (field_164 != 2 && field_164 != 3)
+    else if (bgMode_164 != 2 && bgMode_164 != 3)
     {
-        C_vt621F6C* p = field_40;
+        C_vt621F6C* p = parent_40;
         if (p != 0)
         {
-            if (field_188 >= 2 && field_188 <= 7)
-                p->DrawBackground_3C(field_24);
-            else if (p->field_84 == 0)
-                p->DrawBackground_34(field_24);
+            if (bevelType_188 >= 2 && bevelType_188 <= 7)
+                p->DrawBackground_3C(clip_rect_24);
+            else if (p->just_drawn_84 == 0)
+                p->DrawBackground_34(clip_rect_24);
         }
     }
 }
@@ -353,41 +353,41 @@ void C_pnl_txt::M_4BC360()
 // 4/7 six-colour bevels from +0x18C..+0x191 (raised = reversed colour order).
 // Unlock runs even when Lock fails.
 MATCH_FUNC(0x4BC560)
-void C_pnl_txt::M_4BC560()
+void C_pnl_txt::DrawBorder_4BC560()
 {
-    if (field_188 == 0)
+    if (bevelType_188 == 0)
         return;
-    if (field_20->Lock_45FD90(0x6538bc, 1))
+    if (render_area_20->Lock_45FD90(0x6538bc, 1))
     {
-        switch (field_188)
+        switch (bevelType_188)
         {
         case 1:
-            field_20->FrameRect_461130(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_170);
-            field_20->Unlock_45FE10(0x6538bc);
+            render_area_20->FrameRect_461130(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, frameColor_170);
+            render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 2:
-            field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_191, field_18c);
-            field_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor0_18c);
+            render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 3:
-            field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_191, field_190, field_18d, field_18c);
-            field_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor4_190, bevelColor1_18d, bevelColor0_18c);
+            render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 4:
-            field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_191, field_190, field_18f, field_18e, field_18d, field_18c);
+            render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor4_190, bevelColor3_18f, bevelColor2_18e, bevelColor1_18d, bevelColor0_18c);
             break;
         case 5:
-            field_20->Bevel2_461590(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_18c, field_191);
-            field_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor5_191);
+            render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 6:
-            field_20->Bevel3_461640(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_18c, field_18d, field_190, field_191);
-            field_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor1_18d, bevelColor4_190, bevelColor5_191);
+            render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 7:
-            field_20->Bevel6_461760(field_0c, field_10, field_0c + field_14 - 1, field_10 + field_18 - 1, field_18c, field_18d, field_18e, field_18f, field_190, field_191);
+            render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor1_18d, bevelColor2_18e, bevelColor3_18f, bevelColor4_190, bevelColor5_191);
             break;
         }
     }
-    field_20->Unlock_45FE10(0x6538bc);
+    render_area_20->Unlock_45FE10(0x6538bc);
 }

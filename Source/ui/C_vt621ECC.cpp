@@ -189,7 +189,7 @@ void C_vt621ECC::M_49A670()
 #include "ui/C_mouseptr.hpp"
 extern C_mouseptr* g_66db7c;
 MATCH_FUNC(0x49A6A0)
-void C_vt621ECC::M_49A6A0()
+void C_vt621ECC::SweepDead_49A6A0()
 {
     int n = 0;
     for (int i = 0; i < count_8; i++) {
@@ -201,7 +201,7 @@ void C_vt621ECC::M_49A6A0()
         if (++n > 90) {
             n = 0;
             if (g_66db7c)
-                g_66db7c->DrawPrimary_48B5B0();
+                g_66db7c->Poll_48B5B0();
         }
     }
 }

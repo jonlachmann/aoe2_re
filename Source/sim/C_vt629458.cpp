@@ -99,10 +99,10 @@ C_vt629458_54CD30::C_vt629458_54CD30(int unit)
 #endif
 
 MATCH_FUNC(0x54CF90)
-void C_vt629458::M_54CF90(unsigned char v)
+void C_vt629458::Activate_54CF90(unsigned char v)
 {
     if (v != 0)
-        SetCode_5C(2);
+        SetState_5C(2);
 }
 
 // 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
@@ -150,23 +150,23 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
     state_0c = st;
     switch (st) {
     case 7: {
-        T5E5CF0Player** players = g_6645c4->field_41c->players_4c;
-        int n = g_6645c4->field_41c->player_count_48;
+        T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
+        int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
             if (i != ((U54CFB0*)unit_08)->owner_0c->f9c) {
                 ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
                 ((U54CFB0*)unit_08)->Vis_F0(players[i], 0, -1, 0);
             }
         }
-        if (!g_6645c4->field_41c->field_200)
+        if (!g_6645c4->world_41C->field_200)
             g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40);
         g_6645c4->Notify_40(0x6d, ((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40,
                             ((U54CFB0*)unit_08)->field_04, 0);
         break;
     }
     case 6: {
-        T5E5CF0Player** players = g_6645c4->field_41c->players_4c;
-        int n = g_6645c4->field_41c->player_count_48;
+        T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
+        int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
             if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
                 ((U54CFB0*)unit_08)->Vis_F0(players[i], 1, -1, 0);
@@ -195,12 +195,12 @@ char C_vt629458::Update_54D120()
             timer_2c = timer_2c - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
             if (timer_2c < 0.0f)
                 timer_2c = 0.0f;
-            if (g_6645c4->field_41c->field_200)
+            if (g_6645c4->world_41C->field_200)
                 break;
             g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)timer_2c);
             if (timer_2c == 0.0f) {
                 ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->M_4ACBC0();
-                g_6645c4->field_41c->game_over_2a = 100;
+                g_6645c4->world_41C->game_over_2a = 100;
                 return 0;
             }
             int t = (int)timer_2c;
@@ -218,11 +218,11 @@ char C_vt629458::Update_54D120()
         break;
     case 6:
         if (((U54CFB0*)unit_08)->state_48 == 2)
-            SetCode_5C(7);
+            SetState_5C(7);
         break;
     case 2:
         if (!((U54CFB0*)unit_08)->b21d)
-            SetCode_5C(6);
+            SetState_5C(6);
         break;
     }
     return 0;
@@ -254,9 +254,9 @@ public:
 WIP_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
-    if (!g_6645c4->field_41c->game_state_29) {
-        T5E5CF0Player** players = g_6645c4->field_41c->players_4c;
-        int n = g_6645c4->field_41c->player_count_48;
+    if (!g_6645c4->world_41C->game_state_29) {
+        T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
+        int n = g_6645c4->world_41C->player_count_48;
         int i;
         if (state_0c == 6) {
             for (i = 1; i < n; i++)
@@ -267,7 +267,7 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
             for (i = 1; i < n; i++)
                 if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
-            if (!g_6645c4->field_41c->field_200) {
+            if (!g_6645c4->world_41C->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
                 P54CDE0* pl = (P54CDE0*)((U54CFB0*)u)->owner_0c;
                 int found = 0;

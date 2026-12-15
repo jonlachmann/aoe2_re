@@ -17,12 +17,12 @@ class DiamMapObj;   // gfx/C_diam_map_rge.cpp
 
 class C_diam_map_rge : public C_vt621F6C {
 public:
-    virtual void slot_61(short x, short y, int direct, unsigned char color); // +0xF4 draw tile (0x4447D0)
-    virtual void slot_62();       // +0xF8 draw_selected_area (0x444C90)
-    virtual void slot_63();       // +0xFC draw_objects (0x444D30)
-    virtual void slot_64(DiamMapObj* obj, unsigned char c1, unsigned char c2); // +0x100 draw object (0x444F40)
-    virtual void slot_65(short x, short y, unsigned char color, short shape, void* obj); // +0x104 (0x4450E0)
-    virtual void slot_66();       // +0x108 (0x445270)
+    virtual void DrawTile_f4(short x, short y, int direct, unsigned char color); // +0xF4 draw tile (0x4447D0)
+    virtual void DrawSelectedArea_f8();       // +0xF8 draw_selected_area (0x444C90)
+    virtual void DrawObjects_fc();       // +0xFC draw_objects (0x444D30)
+    virtual void DrawObject_100(DiamMapObj* obj, unsigned char c1, unsigned char c2); // +0x100 draw object (0x444F40)
+    virtual void Mark_104(short x, short y, unsigned char color, short shape, void* obj); // +0x104 (0x4450E0)
+    virtual void DrawView_108();       // +0x108 (0x445270)
 
     DiamMapGameWorld* world_f8;   // +0xF8
     DiamMapPlayer* player_fc;     // +0xFC
@@ -69,12 +69,12 @@ public:
     void SetPlayer_4441C0(DiamMapPlayer* p);
     void SetRedraw_4441E0(int v);
     void ReleaseArea_444210();
-    int M_444260();
+    int CreateImage_444260();
     void Draw_444370();
-    void M_444540();
-    void M_444690();
-    void M_4446D0();
-    void M_444740();
+    void ClearImage_444540();
+    void BlitImage_444690();
+    void DrawAllTiles_4446D0();
+    void DrawExploredTiles_444740();
     void DrawSelectedArea_444C90();
     void DrawObjects_444D30();    // slot 63 draw_objects
     void DrawObject_444F40(class DiamMapObj* obj, unsigned char c1, unsigned char c2); // slot 64

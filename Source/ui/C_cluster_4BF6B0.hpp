@@ -50,32 +50,32 @@ public:
     GridNode4BF6B0** rows;       // +0x34
 
     C_cluster_4BF6B0* Init_4BF1C0(int a1, int a2, char a3);
-    void M_4BF670(void* a1, void* a2, void* a3, void* a4);
+    void GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF6B0*** a4);
     C_cluster_4BF6B0* D_4BF280(int flags);
     void D_4BF2A0();
     char Run_4BF310();
-    char AddChild_4BF410(void* obj);
-    char Remove_4BF450(void* obj);
+    char AddChild_4BF410(C_cluster_4BF6B0* obj);
+    char Remove_4BF450(C_cluster_4BF6B0* obj);
     void InitGrid_4BF4B0();
     void Clear_4BF590();
     void Propagate_4BF5F0();
     void SetMap_4BF610(void* m);
-    void Set_4BF6B0(int* out);
+    void InitNode_4BF6B0(int* out);
     void Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, float key);
     void Push_4BF700_alias(GridNode4BF6B0* head, int x, int y, float c, float key);  // 0x4BF700, c passed as float (g cost)
     GridNode4BF6B0* Pop_4BF790(GridNode4BF6B0* head, int* a, int* b, int* c);
     void Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n);
     void Unlink_4BF810(GridNode4BF6B0* n);
     void ClearLinks_4BF840();
-    void M_4BF6E0(GridNode4BF6B0* n);
-    char M_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5);
-    char M_4BF980(int a1, int a2, int a3, int a4, int a5);
-    char M_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius);
-    void M_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation);
-    void M_4C2AD0(int x, int y, int r);
-    void M_4C4100(int a1, int a2, int a3);
-    void M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5);
+    void Detach_4BF6E0(GridNode4BF6B0* n);
+    char FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5);
+    char FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a5);
+    char CheckBox_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius);
+    void CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation);
+    void UnlinkSquare_4C2AD0(int x, int y, int r);
+    void UnlinkSquare2_4C4100(int a1, int a2, int a3);
+    void CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5);
     void M_4C4C00(int a1, int a2, int a3, int a4);
-    void M_4C4DD0(int a1, int a2, int a3, int a4);
-    void M_4BF890(GridNode4BF6B0* a1);
+    void PlaceClump_4C4DD0(int a1, int a2, int a3, int a4);
+    void TestShuffle_4BF890(GridNode4BF6B0* a1);
 };

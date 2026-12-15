@@ -37,7 +37,7 @@ void __cdecl sub_5C0BA0()
 // The 0x62C47C object (ctor 0x5C0AA0 over base 0x4CD4D0): per-player tables
 // for 16 players, reset by the helpers below. Raw-offset view.
 // Player view for 0x5C2100 / 0x5C21F0 (TRIBE player C_vt62B5A0 fields).
-class T5C2100Tech { public: void M_591290(); };
+class T5C2100Tech { public: void Sweep_591290(); };
 struct T5C21F0Obj { char pad_00[0x5a]; char b_5a; char b_5b; };
 struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
 class T5C2100Player {
@@ -73,7 +73,7 @@ MATCH_FUNC(0x5C1080)
 void C_vt62C47C::Save_5C1080(int fd)
 {
     int marker = -99;
-    M_5C2100();
+    ApplyLists_5C2100();
     Save_4CEDF0(fd);
     int i;
     for (i = 0; i < 16; i++) {
@@ -550,10 +550,10 @@ void C_vt62C47C::Apply_5C1A50()
                 default:
                     continue;
                 }
-                ((C_vt622368*)world_08->players_4c[p])->M_5A47A0(j, s);
+                ((C_vt622368*)world_08->players_4c[p])->SetStance_5A47A0(j, s);
             }
         }
-        ((C_vt622368*)world_08->players_4c[p])->M_4AD420((char)f4c8c[p - 1]);
+        ((C_vt622368*)world_08->players_4c[p])->ResetStance_4AD420((char)f4c8c[p - 1]);
     }
 }
 
@@ -566,7 +566,7 @@ public:
     virtual void* GetObject_00(int id);
 };
 MATCH_FUNC(0x5C1C30)
-void C_vt62C47C::M_5C1C30(int apply)
+void C_vt62C47C::Refresh_5C1C30(int apply)
 {
     if (apply)
         Apply_5C1A50();
@@ -675,7 +675,7 @@ void* C_vt62C47C::GetObject_5C20E0(int id)
 
 // 0x5C2100 — apply the +0x5270 lists to every player (tech 0x59FAD0, off).
 MATCH_FUNC(0x5C2100)
-void C_vt62C47C::M_5C2100()
+void C_vt62C47C::ApplyLists_5C2100()
 {
     if (!world_08)
         return;
@@ -692,7 +692,7 @@ void C_vt62C47C::M_5C2100()
 // types enabled (+0x5B=1, +0x5A=0; type 0x6D sets attr +0xC0 = 1.0), the
 // tech refresh 0x591290 and the civ-style 0x59FB00 unless game mode 7.
 MATCH_FUNC(0x5C21F0)
-void C_vt62C47C::M_5C21F0(T5C2100Player* p)
+void C_vt62C47C::ApplyPlayerLists_5C21F0(T5C2100Player* p)
 {
     int flag = 0;
     if (!p)
@@ -719,8 +719,8 @@ void C_vt62C47C::M_5C21F0(T5C2100Player* p)
             p->objs_74[t]->b_5a = 0;
         }
     }
-    p->tech_102c->M_591290();
-    if (g_6645c4->field_1D8 != 7) {
+    p->tech_102c->Sweep_591290();
+    if (g_6645c4->gameMode_1D8 != 7) {
         switch (f51e4[idx]) {
         case 1: p->M_59FB00(0x19); break;
         case 2: p->M_59FB00(0x17); break;

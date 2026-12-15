@@ -5,12 +5,12 @@
 class S4ACB60Node {
 public:
     char pad_00[4];
-    int field_4;
+    int owner_4;
 };
 
 class S4ACB60 {
 public:
     char pad_00[0x158];
-    S4ACB60Node* field_158;
+    S4ACB60Node* owner_links_158;
     int Get_4ACB60();
 };

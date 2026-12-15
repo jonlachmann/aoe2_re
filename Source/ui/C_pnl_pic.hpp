@@ -9,7 +9,7 @@
 
 class C_pnl_pic : public C_vt621F6C {
 public:
-    int field_f8;                  // +0xF8
+    int fileName_f8;                  // +0xF8
     int field_fc;                  // +0xFC
     int field_100;                 // +0x100
     int field_104;                 // +0x104
@@ -42,19 +42,19 @@ public:
     int field_1c8;                 // +0x1C8 (indexed pointer table base)
     int field_1cc;                 // +0x1CC
     char pad_1d0[0x1fc - 0x1d0];   // +0x1D0..+0x1FC
-    int field_1fc;                 // +0x1FC
+    int resId_1fc;                 // +0x1FC
     int field_200;                 // +0x200
     int field_204;                 // +0x204
-    int field_208;                 // +0x208 teardown gate
+    int ownsPicture_208;                 // +0x208 teardown gate
     int field_20c;                 // +0x20C
-    void* field_210;               // +0x210 owned object A
-    T51E7F0Entry* field_214;       // +0x214 owned shape
-    int field_218;                // +0x218
-    int field_21c;                // +0x21C
+    class C_cluster_4A9AE0* picture_210;   // +0x210 owned bitmap (ui/C_cluster_4A9AE0.hpp)
+    T51E7F0Entry* shape_214;       // +0x214 owned shape
+    int frame_218;                // +0x218
+    int animate_21c;                // +0x21C
     int field_220;                // +0x220
-    int field_224;                // +0x224
-    int field_228;                // +0x228
-    int field_22c;                // +0x22C
+    int frameCount_224;                // +0x224
+    int frameDelay_228;                // +0x228
+    int lastTick_22c;                // +0x22C
     int field_230;                // +0x230
     int field_234;                // +0x234
     int field_238;                // +0x238
@@ -63,21 +63,21 @@ public:
     char pad_23e[0x240 - 0x23e];  // +0x23E..+0x240
     int field_240;                // +0x240
 
-    C_pnl_pic* M_4B7F20();
-    void M_4B8510();
-    int M_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    C_pnl_pic* Init_4B7F20();
+    void Tick_4B8510();
+    int Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
                  int a14);
-    int M_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
                  int a14, int a15);
-    void M_4B8A80();
-    int M_4B81C0();
-    void M_4B83D0();
+    void UpdateGeometry_4B8A80();
+    int LoadPicture_4B81C0();
+    void FreePicture_4B83D0();
     void Draw_4B8580();          // 0x4B8580 pnl_pic::draw (slot +0x30)
-    int M_4AF510(__int16 a2, char* Source);
-    int M_4AF720(__int16 a1, int stringId);
+    int SetText_4AF510_4AF510(__int16 a2, char* Source);
+    int SetTextId_4AF720_4AF720(__int16 a1, int stringId);
     C_pnl_pic* D_4B7FD0(int flags);   // 0x4B7FD0 scalar deleting dtor
-    void M_4B8440(int frame);    // 0x4B8440 show frame (resize to it)
+    void SetFrame_4B8440(int frame);    // 0x4B8440 show frame (resize to it)
     void M_4B84F0(int v);        // 0x4B84F0 set the +0x238 background shape, redraw
 };

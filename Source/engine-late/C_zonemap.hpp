@@ -98,8 +98,8 @@ public:
     int cost_count_514;                       // +0x514
     TZoneWorldMap* map_518;                   // +0x518
     int zone_count_51c;                       // +0x51C
-    unsigned char* field_520;                 // +0x520 n*n link table
-    unsigned char* field_524;                 // +0x524 n*n via table
+    unsigned char* links_520;                 // +0x520 n*n link table
+    unsigned char* via_524;                 // +0x524 n*n via table
     TZonePool* pool_528;                      // +0x528
 };
 

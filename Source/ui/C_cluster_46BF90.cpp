@@ -4,7 +4,7 @@
 extern int g_66d650;
 extern int g_66d654[];
 MATCH_FUNC(0x472930)
-void C_cluster_46BF90::Save_472930()
+void C_cluster_46BF90::SaveValues_472930()
 {
     if (*(int*)((char*)this + 0xd0) > 0) {
         memcpy(g_66d654, *(int**)((char*)this + 0xd8), *(int*)((char*)this + 0xd0) * 4);

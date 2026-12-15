@@ -3,5 +3,5 @@
 
 class S4BD5E0 {
 public:
-    void M_4BD5E0();
+    void Clear_4BD5E0();
 };

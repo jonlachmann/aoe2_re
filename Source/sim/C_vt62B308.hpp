@@ -25,6 +25,7 @@ public:
     void Init_47BC70();
 };
 
+// engine: TRIBE_Map
 class C_vt62B308 {
 public:
     void M_5995C0();
@@ -41,16 +42,16 @@ public:
     bool M_59B780(int x0, int y0, int x1, int y1, char kind);
     bool M_59A080(int a1, int a2, int a3, int a4);
     int M_59A0C0(int x, int y, S59A0Rect r);
-    void M_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, float a9, int a10);
-    S59A0Rect M_599FD0(S599FD0Item* item);
-    S599FD0Item* M_599E60(int a1, int a2);
-    void M_59A240(int x, int y, int dir);
-    int M_59A3B0(int dir);
-    void M_59A8C0(int x, int y);
+    S59A0Rect ItemRect_599FD0(S599FD0Item* item);
+    S599FD0Item* FindTileObj_599E60(int a1, int a2);
+    void Step_59A240(int x, int y, int dir);
+    int Opposite_59A3B0(int dir);
+    void RemoveItem_59A8C0(int x, int y);
     char M_59A9B0(int a1, int a2, int a3, int a4);
     int M_59A3D0(int a1, int a2, int a3, int a4, int a5);
-    bool M_59AB70(int a1, int a2, int a3, int a4, int a5, int a6);
+    bool Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6);
     void Generate_5995D0(int w, int h, char* name, int players);
     void Shore_59AC20(int x0, int y0, int x1, int y1, int terrain);
     C_vt62B308* D_599550(int flags);   // 0x599550 scalar deleting dtor

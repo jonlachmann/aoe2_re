@@ -7,7 +7,7 @@
 class S4AF4B0 {
 public:
     char pad_00[0xf8];
-    void Set_4AF4B0(short index, int a, int b);
+    void SetNotifyIds_4AF4B0(short index, int a, int b);
 };
 struct VT4AF3E0 {
     char pad_00[0x20];
@@ -16,26 +16,26 @@ struct VT4AF3E0 {
 class S4AF3E0 {
 public:
     char pad_00[0x1ec];
-    int field_1ec;                // +0x1ec
-    int field_1f0;                // +0x1f0
-    void M_4AF3E0(int a1, int a2);
+    int textX_1ec;                // +0x1ec
+    int textY_1f0;                // +0x1f0
+    void SetTextPos_4AF3E0(int a1, int a2);
 };
 class S4AF3A0 {
 public:
-    void M_4AF3E0(int a1, int a2);
-    void M_4AF510(int a1, int a2);
-    void M_4AF7D0(int a1, int a2, int a3);
-    void M_4AF3A0(int a1, int a2, int a3, int a4, int a5, int a6);
+    void SetTextPos_4AF3E0(int a1, int a2);
+    void SetText_4AF510(int a1, int a2);
+    void SetFont_4AF7D0(int a1, int a2, int a3);
+    void Setup_4AF3A0(int a1, int a2, int a3, int a4, int a5, int a6);
 };
 class S4AF2E0 {
 public:
     char pad_00[0x14c];
-    int field_14c;                  // +0x14C
+    int drawMode_14c;                  // +0x14C
     int field_150;                  // +0x150
     void M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4AF860(int a1);
-    void M_4AF4B0(short a1, int a2, int a3);
-    int M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void SetSound_4AF860(int a1);
+    void SetNotifyIds_4AF4B0(short a1, int a2, int a3);
+    int Setup_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10);
 };
 class S4AF7D0 {
@@ -48,10 +48,10 @@ public:
     virtual void Vt_5();
     virtual void Vt_6();
     virtual void Vt_7();
-    virtual void Vat_20(int v);
+    virtual void SetRedraw_20(int v);
     char pad_04[0x1f4 - 0x04];
-    int f0;
+    int font_1f4;
     int f1;
-    int f2;
-    void M_4AF7D0(int a, int b, int c);
+    int textHeight_1fc;
+    void SetFont_4AF7D0(int a, int b, int c);
 };

@@ -13,12 +13,12 @@ extern "C" int __stdcall sub_6087E0(int ver, void* data);
 MATCH_FUNC(0x423670)
 C_cluster_423670* C_cluster_423670::Ctor_423670(int owner)
 {
-    field_00 = owner;
+    owner_00 = owner;
     Reset_423A30();
     sub_6087E0(0x101, wsa_04);
     recs_220 = new R423670[8];
     wsa_214 = 1;
-    M_423810();
+    GetHostName_423810();
     char* buf = (char*)operator new(0xff);
     Resolve_423930(buf);
     Resolve_423830(buf);
@@ -51,7 +51,7 @@ void C_cluster_423670::Dtor_4237B0()
         sub_6087E6();
     if ((*(R4237B0 **)&recs_220))
         delete[] (*(R4237B0 **)&recs_220);
-    field_00 = 0;
+    owner_00 = 0;
 }
 #endif
 
@@ -59,7 +59,7 @@ void C_cluster_423670::Dtor_4237B0()
 // 0x6087EC) and return it; same object as 0x423830/0x423930.
 extern "C" void __stdcall sub_6087EC(char* buf, int len);
 MATCH_FUNC(0x423810)
-char* C_cluster_423670::M_423810()
+char* C_cluster_423670::GetHostName_423810()
 {
     char* p = host_194;
     sub_6087EC(p, 0x80);
@@ -137,7 +137,7 @@ extern char g_64DB20;
 // The original recomputes the entry address for the return (inline getter
 // called twice); a single local folds the null test into the add's flags.
 MATCH_FUNC(0x4238D0)
-char* C_cluster_423670::M_4238D0(unsigned int a2)
+char* C_cluster_423670::HostName_4238D0(unsigned int a2)
 {
     if (Entry(a2) == 0 || a2 > count_218)
         return &g_64DB20;
@@ -147,7 +147,7 @@ char* C_cluster_423670::M_4238D0(unsigned int a2)
 // 0x423900 — record a1 against the +0x21C count; out of range or null
 // returns the global 0x64DB20.
 MATCH_FUNC(0x423900)
-char* C_cluster_423670::M_423900(unsigned int a1)
+char* C_cluster_423670::Address_423900(unsigned int a1)
 {
     if (a1 > (unsigned int)count_21c)
         return &g_64DB20;

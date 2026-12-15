@@ -753,7 +753,7 @@ int C_cluster_5942E0::Count_594D20(S5953D0Rec* t)
 // 0x594E10 — column of a 0x88 record: 6 for id 0x52, 6/7 (civ 11) for id
 // 0x2D, else the largest of its five +0x82 bytes.
 MATCH_FUNC(0x594E10)
-int C_cluster_5942E0::M_594E10(S5953D0Rec* rec)
+int C_cluster_5942E0::Column_594E10(S5953D0Rec* rec)
 {
     int best = 0;
     if (rec == 0)

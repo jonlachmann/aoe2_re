@@ -34,7 +34,7 @@ S46A260_46A280::~S46A260_46A280()
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"
-static inline C_vt62D238* World() { return g_6645c4->field_41c; }
+static inline C_vt62D238* World() { return g_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern void* __cdecl sub_5F8F60(int n);                    // operator new
 
@@ -142,7 +142,7 @@ C_cluster_469D80* S46A260::Best_46A520(int all)
         if (p->field_18 == 1 && !all)
             continue;
         if (p->Radius() > best) {
-            best = *(float*)&p->field_1C;
+            best = p->radius_1c;
             res = p;
         }
     }

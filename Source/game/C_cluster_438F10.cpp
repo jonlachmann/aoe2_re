@@ -17,22 +17,22 @@ extern void __cdecl Free_5F90B0(void* p);
 MATCH_FUNC(0x438F10)
 void C_cluster_438F10::M_438F10()
 {
-    if (field_E54 != 0)
+    if (records_E54 != 0)
     {
-        for (int i = 0; i < field_E58; i++)
+        for (int i = 0; i < count_E58; i++)
         {
-            int p = (int)((R438F10*)field_E54)[i].field_0;
+            int p = (int)((R438F10*)records_E54)[i].fileName_0;
             if (p != 0)
                 Free_5F90B0((void*)p);
-            ((R438F10*)field_E54)[i].field_0 = 0;
+            ((R438F10*)records_E54)[i].fileName_0 = 0;
         }
-        Free_5F90B0((void*)field_E54);
-        field_E54 = 0;
-        field_E58 = 0;
+        Free_5F90B0((void*)records_E54);
+        records_E54 = 0;
+        count_E58 = 0;
     }
     else
     {
-        field_E58 = 0;
+        count_E58 = 0;
     }
 }
 
@@ -132,12 +132,12 @@ void C_cluster_438F10::Scan_439030()
         while (FindNextFileA(h, &fd));
     }
     FindClose(h);
-    field_E58 = count;
+    count_E58 = count;
     if (count == 0)
         return;
 
     R438F10* tmp = (R438F10*)sub_5F8FF0(count, 0x20);
-    field_E54 = (R438F10*)sub_5F8FF0(count, 0x20);
+    records_E54 = (R438F10*)sub_5F8FF0(count, 0x20);
     h = FindFirstFileA(path, &fd);
     if (h != (void*)-1)
     {
@@ -145,10 +145,10 @@ void C_cluster_438F10::Scan_439030()
         do
         {
             sub_5FCE14(path, "%s", fd.cFileName);
-            r->field_0 = 0;
-            r->field_0 = (char*)sub_5F8FF0(strlen(path) + 1, 1);
-            strcpy(r->field_0, path);
-            r->field_0[strlen(path)] = 0;
+            r->fileName_0 = 0;
+            r->fileName_0 = (char*)sub_5F8FF0(strlen(path) + 1, 1);
+            strcpy(r->fileName_0, path);
+            r->fileName_0[strlen(path)] = 0;
             ((unsigned long*)&r->time_8)[1] = fd.ftLastWriteTimeHi;
             ((unsigned long*)&r->time_8)[0] = fd.ftLastWriteTimeLo;
             if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
@@ -166,11 +166,11 @@ void C_cluster_438F10::Scan_439030()
     }
     FindClose(h);
 
-    int i = field_E58 - 1;
+    int i = count_E58 - 1;
     do
     {
         t = 0;
-        for (j = 0; j < field_E58; j++)
+        for (j = 0; j < count_E58; j++)
         {
             if (tmp[j].time_8 > t)
             {
@@ -178,18 +178,18 @@ void C_cluster_438F10::Scan_439030()
                 best = j;
             }
         }
-        field_E54[i].field_0 = 0;
-        field_E54[i].field_0 = (char*)sub_5F8FF0(strlen(tmp[best].field_0) + 1, 1);
-        strcpy(field_E54[i].field_0, tmp[best].field_0);
-        field_E54[i].field_0[strlen(tmp[best].field_0)] = 0;
-        field_E54[i].time_8 = tmp[best].time_8;
-        Copy_438FA0(&field_E54[i].data_10, &tmp[best].data_10);
+        records_E54[i].fileName_0 = 0;
+        records_E54[i].fileName_0 = (char*)sub_5F8FF0(strlen(tmp[best].fileName_0) + 1, 1);
+        strcpy(records_E54[i].fileName_0, tmp[best].fileName_0);
+        records_E54[i].fileName_0[strlen(tmp[best].fileName_0)] = 0;
+        records_E54[i].time_8 = tmp[best].time_8;
+        Copy_438FA0(&records_E54[i].data_10, &tmp[best].data_10);
         tmp[best].time_8 = 0;
         i--;
     } while (i >= 0);
 
-    for (j = 0; j < field_E58; j++)
-        Free_5F90B0(tmp[j].field_0);
+    for (j = 0; j < count_E58; j++)
+        Free_5F90B0(tmp[j].fileName_0);
     Free_5F90B0(tmp);
 }
 
@@ -200,8 +200,8 @@ MATCH_FUNC(0x4393A0)
 void C_cluster_438F10::GetName_4393A0(int i, char* out)
 {
     strcpy(out, g_662be0);
-    if (field_E54 != 0 && i < field_E58)
-        strcpy(out, field_E54[i].field_0);
+    if (records_E54 != 0 && i < count_E58)
+        strcpy(out, records_E54[i].fileName_0);
 }
 
 // 0x439410 — default header: version 0x11, clear +0x14/+0x18, the ten
@@ -244,10 +244,10 @@ MATCH_FUNC(0x439460)
 int C_cluster_438F10::FindGuid_439460(G4396F0* guid, int v, char* out)
 {
     int found = 0;
-    for (int i = 0; i < field_E58; i++)
+    for (int i = 0; i < count_E58; i++)
     {
         R439840Hdr h;
-        Load_439C90(&h, field_E54[i].field_0);
+        Load_439C90(&h, records_E54[i].fileName_0);
         if (GuidEq_4396F0(guid, &h.guid_0))
         {
             found = 1;
@@ -266,11 +266,11 @@ MATCH_FUNC(0x439530)
 int C_cluster_438F10::FindText_439530(char* text, int v, char* out)
 {
     int found = 0;
-    for (int i = 0; i < field_E58; i++)
+    for (int i = 0; i < count_E58; i++)
     {
         char buf[0x80];
         R439840Hdr h;
-        Load_439C90(&h, field_E54[i].field_0);
+        Load_439C90(&h, records_E54[i].fileName_0);
         M_438FD0(buf, (R438FD0Data*)&h);
         if (!sub_5FF460(buf, text))
         {
@@ -299,7 +299,7 @@ MATCH_FUNC(0x439620)
 int C_cluster_438F10::Save_439620(R439840Hdr* h, char* name)
 {
     char path[260];
-    h->field_10 = 0x11;
+    h->version_10 = 0x11;
     if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", name);
     else
@@ -332,16 +332,16 @@ int C_cluster_438F10::GuidEq_4396F0(G4396F0* a, G4396F0* b)
 MATCH_FUNC(0x439780)
 int C_cluster_438F10::FindValid_439780(G4396F0* guid, char* out)
 {
-    for (int i = 0; i < field_E58; i++)
+    for (int i = 0; i < count_E58; i++)
     {
-        if (GuidEq_4396F0(guid, (G4396F0*)&field_E54[i].data_10))
+        if (GuidEq_4396F0(guid, (G4396F0*)&records_E54[i].data_10))
         {
             R439840Hdr h;
             Default_439410(&h);
-            Load_439840(&h, field_E54[i].field_0);
-            if (!h.field_18)
+            Load_439840(&h, records_E54[i].fileName_0);
+            if (!h.valid_18)
             {
-                strcpy(out, field_E54[i].field_0);
+                strcpy(out, records_E54[i].fileName_0);
                 return 1;
             }
         }
@@ -357,7 +357,7 @@ MATCH_FUNC(0x439840)
 int C_cluster_438F10::Load_439840(R439840Hdr* h, char* name)
 {
     char path[260];
-    if (!field_E54)
+    if (!records_E54)
         return 0;
     Default_439410(h);
     if (!sub_5FCC80(name, "\\")) {
@@ -373,7 +373,7 @@ int C_cluster_438F10::Load_439840(R439840Hdr* h, char* name)
         return 0;
     sub_5FDFB5(f, 0, 0);
     sub_5FDADE(f, h, 0xe48);
-    if (h->field_10 != 0x11)
+    if (h->version_10 != 0x11)
         return 0;
     sub_5FDA2B(f);
     return 1;
@@ -457,16 +457,16 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 {
     char path[260];
     R439840Hdr h;
-    for (int i = 0; i < field_E58; i++)
+    for (int i = 0; i < count_E58; i++)
     {
-        if (GuidEq_4396F0((G4396F0*)&field_E54[i].data_10, guid))
+        if (GuidEq_4396F0((G4396F0*)&records_E54[i].data_10, guid))
         {
-            Load_439840(&h, field_E54[i].field_0);
+            Load_439840(&h, records_E54[i].fileName_0);
             if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
-                sub_5FCE14(path, "%s%s", "c:\\", field_E54[i].field_0);
+                sub_5FCE14(path, "%s%s", "c:\\", records_E54[i].fileName_0);
             else
-                sub_5FCE14(path, "%s%s", Dir_439610(), field_E54[i].field_0);
-            if (!h.field_18 && sub_5FCC80(path, "tempsave"))
+                sub_5FCE14(path, "%s%s", Dir_439610(), records_E54[i].fileName_0);
+            if (!h.valid_18 && sub_5FCC80(path, "tempsave"))
                 DeleteFileA(path);
         }
     }
@@ -495,7 +495,7 @@ WIP_FUNC(0x439BD0)
 int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
 {
     char path[260];
-    if (h->field_18)
+    if (h->valid_18)
     {
         strcpy(path, h->name_1c);
     }
@@ -504,7 +504,7 @@ int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
         if (!FindValid_439780(&h->guid_0, path))
             FreeSlot_439980(path);
         strcpy(h->name_1c, path);
-        h->field_18 = 0;
+        h->valid_18 = 0;
     }
     if (!Save_439620(h, path))
         return 0;

@@ -58,36 +58,36 @@ struct TMousePtrSys {
 
 class C_mouseptr {
 public:
-    int field_0;                  // +0x00
+    int initialised_0;                  // +0x00
     TMousePtrSys* sys_4;          // +0x04
     TDrawArea* surf_8;            // +0x08 primary surface (built by 0x48AB80)
-    TDrawArea* field_c;           // +0x0C primary draw area
+    TDrawArea* primaryArea_c;           // +0x0C primary draw area
     int count_10;                 // +0x10 cursor frame count
     int count_14;                 // +0x14 surface count
     TDrawArea* surf_18[19];       // +0x18 per-frame draw surfaces
     T51E7F0Entry* entry_64;       // +0x64 cursor shape
-    int field_68;                 // +0x68 skip pre-render
+    int skipPrerender_68;                 // +0x68 skip pre-render
     int width_6c;                 // +0x6C
     int height_70;                // +0x70
     int field_74, field_78, field_7c, field_80, field_84, field_88;  // +0x74..+0x88
-    int field_8c, field_90;       // +0x8C/+0x90 (-32767 at init)
-    int field_94;                 // +0x94 selected row
-    int field_98;                 // +0x98 selected row (alternate)
+    int lastX_8c, lastY_90;       // +0x8C/+0x90 (-32767 at init)
+    int row_94;                 // +0x94 selected row
+    int altRow_98;                 // +0x98 selected row (alternate)
     int field_9c, field_a0, field_a4, field_a8, field_ac, field_b0;  // +0x9C..+0xB0
-    int field_b4, field_b8, field_bc, field_c0, field_c4;  // +0xB4..+0xC4
+    int field_b4, field_b8, field_bc, field_c0, drawn_c4;  // +0xB4..+0xC4
     TMousePtrRect rect_c8;        // +0xC8 (zeroed, copied to the four below)
     TMousePtrRect rect_d8;        // +0xD8
     TMousePtrRect rect_e8;        // +0xE8
     TMousePtrRect rect_f8;        // +0xF8
     TMousePtrRect rect_108;       // +0x108
     TMousePtrRect rect_118;       // +0x118 alternate-row hot rect
-    TMPSurf* field_128;           // +0x128 surface the saved rects belong to
-    TMPSurf* field_12c;           // +0x12C owner surface (back buffer)
-    TMPSurf* field_130;           // +0x130 primary surface
-    int field_134;                // +0x134
-    int field_138, field_13c, field_140, field_144;  // +0x138..+0x144
-    int field_148, field_14c;     // +0x148/+0x14C
-    int field_150;                // +0x150 timeGetTime() - 36 at init
+    TMPSurf* savedSurf_128;           // +0x128 surface the saved rects belong to
+    TMPSurf* backBuffer_12c;           // +0x12C owner surface (back buffer)
+    TMPSurf* primary_130;           // +0x130 primary surface
+    int enabled_134;                // +0x134
+    int field_138, detached_13c, field_140, hotRectOn_144;  // +0x138..+0x144
+    int hotRectActive_148, field_14c;     // +0x148/+0x14C
+    int lastDraw_150;                // +0x150 timeGetTime() - 36 at init
     int field_154;                // +0x154
     char name_158[0x104];         // +0x158 shape file name
     int id_25c;                   // +0x25C shape resource id
@@ -102,25 +102,25 @@ public:
     int Reattach_48A670(TMousePtrSys* sys);
     int LoadCursors_48A8C0(char* name, int id, int keep);
     void FreeSurfaces_48AB10();
-    int M_48AB80();
+    int CreateSurfaces_48AB80();
     int Track_48ACF0();
     void Draw_48B000(int force);
     void Erase_48B300();
     void Disable_48B490();
     void Enable_48B4F0();
     void Center_48B540();
-    void DrawPrimary_48B5B0();
+    void Poll_48B5B0();
     int MapError_48B8D0(long hr);
-    int Get_48A860();
+    int GetHotRect_48A860();
     int Both_48A870();
-    void Set_48A890(int a, int b, int c, int d);
-    void Init_48B530();
+    void SetHotRect_48A890(int a, int b, int c, int d);
+    void Reset_48B530();
 };
 
 // 0x48A840/0x48A850/0x48E330 setter views (bodies in ui/C_mouseptr.cpp).
 class S48SetBulk {
 public:
-    void SetInt_48A840(int v);
-    void SetInt_48A850(int v);
+    void SetHotRectOn_48A840(int v);
+    void SetHotRectActive_48A850(int v);
     void SetByte_48E330(unsigned char v);
 };

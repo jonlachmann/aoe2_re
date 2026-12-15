@@ -373,7 +373,7 @@ void C_diam_map_rge::SetWorld_443D90(DiamMapGameWorld* world)
     }
     last_x_150 = -1;
     last_y_152 = -1;
-    slot_08(2);
+    SetRedraw_20(2);
 }
 
 // 0x4441C0 — set the viewing player (+0xFC) and request a full redraw.
@@ -381,7 +381,7 @@ MATCH_FUNC(0x4441C0)
 void C_diam_map_rge::SetPlayer_4441C0(DiamMapPlayer* p)
 {
     player_fc = p;
-    slot_08(2);
+    SetRedraw_20(2);
 }
 
 // 0x4441E0 — slot 8 (set redraw): a full redraw (2) also rebuilds the image.
@@ -406,20 +406,20 @@ void C_diam_map_rge::ReleaseArea_444210()
 
 // 0x444260 — create the offscreen image (or resize the existing one).
 MATCH_FUNC(0x444260)
-int C_diam_map_rge::M_444260()
+int C_diam_map_rge::CreateImage_444260()
 {
     if (area_16c == 0) {
         area_16c = (TField20Obj*)new TDrawArea((char*)"Diamond map (restored)", 0);
         if (area_16c == 0)
             return 0;
-        if (!((TDrawArea*)area_16c)->M_45FB60(field_20->field_00, field_14, field_18, 0, 0)) {
+        if (!((TDrawArea*)area_16c)->Attach_45FB60(render_area_20->field_00, width_14, height_18, 0, 0)) {
             delete (TDrawArea*)area_16c;
             area_16c = 0;
             return 0;
         }
         restored_168 = 1;
     } else if (restored_168)
-        ((TDrawArea*)area_16c)->SetSize_45FED0(field_14, field_18, 0);
+        ((TDrawArea*)area_16c)->SetSize_45FED0(width_14, height_18, 0);
     return 1;
 }
 
@@ -427,31 +427,31 @@ int C_diam_map_rge::M_444260()
 MATCH_FUNC(0x444370)
 void C_diam_map_rge::Draw_444370()
 {
-    if (field_20 == 0 || area_16c == 0 || field_70 == 0 || field_6c == 0) {
-        field_38 = 0;
+    if (render_area_20 == 0 || area_16c == 0 || visible_70 == 0 || active_6c == 0) {
+        need_redraw_38 = 0;
         return;
     }
     if (map_100 && player_fc && spans_12c && lines_130) {
         slot_10(0);
         mask_164 = 1 << world_f8->cur_player_94;
         if (full_108) {
-            if (field_40) {
-                field_40->DrawBackground_34(field_24);
-                field_20->Blt_460880(area_16c, 0, 0, &field_90, 0);
-                M_444540();
+            if (parent_40) {
+                parent_40->DrawBackground_34(clip_rect_24);
+                render_area_20->Blt_460880(area_16c, 0, 0, &rect_l_90, 0);
+                ClearImage_444540();
             } else
-                area_16c->Fill_460180(0, field_f3);
-            M_4446D0();
+                area_16c->Fill_460180(0, color_f3);
+            DrawAllTiles_4446D0();
             full_108 = 0;
         } else
-            M_444740();
-        M_444690();
+            DrawExploredTiles_444740();
+        BlitImage_444690();
         if (g_6645c4->field_1DC != 0x15)
-            slot_62();
-        slot_63();
-        if (field_20->Lock_45FD90("diam_map::draw", 1)) {
-            slot_66();
-            field_20->Unlock_45FE10("diam_map::draw");
+            DrawSelectedArea_f8();
+        DrawObjects_fc();
+        if (render_area_20->Lock_45FD90("diam_map::draw", 1)) {
+            DrawView_108();
+            render_area_20->Unlock_45FE10("diam_map::draw");
         }
         slot_11();
         player_fc->vis_c0.M_4AF020();
@@ -459,19 +459,19 @@ void C_diam_map_rge::Draw_444370()
     }
     slot_10(0);
     if (spans_12c) {
-        M_444540();
-        M_444690();
-    } else if (field_40)
-        field_40->DrawBackground_34(field_24);
+        ClearImage_444540();
+        BlitImage_444690();
+    } else if (parent_40)
+        parent_40->DrawBackground_34(clip_rect_24);
     else
-        field_20->Fill_460180(field_24, field_f3);
+        render_area_20->Fill_460180(clip_rect_24, color_f3);
     slot_11();
 }
 
 // 0x444540 — "diam_map::clear_image": fill the diamond's rows of the image
 // with the background colour, clipped to the panel rectangle.
 MATCH_FUNC(0x444540)
-void C_diam_map_rge::M_444540()
+void C_diam_map_rge::ClearImage_444540()
 {
     if (!area_16c->Lock_45FD90("diam_map::clear_image", 1))
         return;
@@ -486,22 +486,22 @@ void C_diam_map_rge::M_444540()
         row = a->Bits + (a->Height - y0 - 1) * a->Pitch;
         pitch = -(short)a->Pitch;
     }
-    short top = (short)field_10 + y0;
+    short top = (short)y_10 + y0;
     short bottom = h_13c + top;
     DiamMapSpan* r = spans_12c;
     for (short y = top; y < bottom; y++) {
-        if (y >= field_24[1] && y <= field_24[3]) {
+        if (y >= clip_rect_24[1] && y <= clip_rect_24[3]) {
             short x = r->x0;
-            short left = (short)field_0c + x;
+            short left = (short)x_0c + x;
             short right = r->width + left - 1;
-            if (left < field_24[0]) {
-                x += field_24[0] - left;
-                left = field_24[0];
+            if (left < clip_rect_24[0]) {
+                x += clip_rect_24[0] - left;
+                left = clip_rect_24[0];
             }
-            if (right > field_24[2])
-                right = field_24[2];
-            if (left >= field_24[0] && right <= field_24[2])
-                memset(row + x, field_f3, right - left + 1);
+            if (right > clip_rect_24[2])
+                right = clip_rect_24[2];
+            if (left >= clip_rect_24[0] && right <= clip_rect_24[2])
+                memset(row + x, color_f3, right - left + 1);
         }
         r++;
         row += pitch;
@@ -511,32 +511,32 @@ void C_diam_map_rge::M_444540()
 
 // 0x444690 — copy the offscreen image onto the panel's draw area.
 MATCH_FUNC(0x444690)
-void C_diam_map_rge::M_444690()
+void C_diam_map_rge::BlitImage_444690()
 {
     int r[4];
     r[0] = 0;
     r[1] = 0;
-    r[2] = field_14 - 1;
-    r[3] = field_18 - 1;
-    area_16c->Blt_460880(field_20, field_0c, field_10, r, 0);
+    r[2] = width_14 - 1;
+    r[3] = height_18 - 1;
+    area_16c->Blt_460880(render_area_20, x_0c, y_10, r, 0);
 }
 
 // 0x4446D0 — "diam_map::draw_all_tiles": draw every map tile into the image.
 MATCH_FUNC(0x4446D0)
-void C_diam_map_rge::M_4446D0()
+void C_diam_map_rge::DrawAllTiles_4446D0()
 {
     if (!area_16c->Lock_45FD90("diam_map::draw_all_tiles", 1))
         return;
     for (short y = 0; y < height_136; y++)
         for (short x = 0; x < width_134; x++)
-            slot_61(x, y, 0, 0);
+            DrawTile_f4(x, y, 0, 0);
     area_16c->Unlock_45FE10("diam_map::draw_all_tiles");
 }
 
 // 0x444740 — "diam_map::draw_explored_tiles": draw the tiles newly explored
 // by the current player.
 MATCH_FUNC(0x444740)
-void C_diam_map_rge::M_444740()
+void C_diam_map_rge::DrawExploredTiles_444740()
 {
     DiamMapCell* list;
     int count;
@@ -546,7 +546,7 @@ void C_diam_map_rge::M_444740()
     if (!area_16c->Lock_45FD90("diam_map::draw_explored_tiles", 1))
         return;
     for (int i = 0; i < count; i++, list++)
-        slot_61(list->x, list->y, 0, 0);
+        DrawTile_f4(list->x, list->y, 0, 0);
     area_16c->Unlock_45FE10("diam_map::draw_explored_tiles");
 }
 
@@ -560,12 +560,12 @@ void C_diam_map_rge::DrawSelectedArea_444C90()
         return;
     if (!sel_154->M_5D4190(&x0, &y0, &x1, &y1, 1))
         return;
-    if (!field_20->Lock_45FD90("diam_map::draw_selected_area", 1))
+    if (!render_area_20->Lock_45FD90("diam_map::draw_selected_area", 1))
         return;
     for (int y = y0; y <= y1; y++)
         for (int x = x0; x <= x1; x++)
-            slot_61(x, y, 1, 0);
-    field_20->Unlock_45FE10("diam_map::draw_selected_area");
+            DrawTile_f4(x, y, 1, 0);
+    render_area_20->Unlock_45FE10("diam_map::draw_selected_area");
 }
 
 // Minimap view of a world object (unit): owner player, master record,
@@ -678,7 +678,7 @@ void C_diam_map_rge::DrawObjects_444D30()
 {
     unsigned char c1;
     unsigned char c2;
-    if (!field_20->Lock_45FD90("diam_map::draw_objects", 1))
+    if (!render_area_20->Lock_45FD90("diam_map::draw_objects", 1))
         return;
     f_160 = 1;
     DiamMapList* l = world_f8->players_4c[0]->objects_78;
@@ -687,7 +687,7 @@ void C_diam_map_rge::DrawObjects_444D30()
     int k;
     for (k = 0; k < count; k++)
         if (items[k])
-            slot_64(items[k], 0xff, 0xff);
+            DrawObject_100(items[k], 0xff, 0xff);
     f_160 = 2;
     for (int i = 1; i < world_f8->player_count_48; i++) {
         DiamMapPlayer* pl = world_f8->players_4c[i];
@@ -698,7 +698,7 @@ void C_diam_map_rge::DrawObjects_444D30()
         count = l->count_08;
         for (k = 0; k < count; k++)
             if (items[k])
-                slot_64(items[k], c1, c2);
+                DrawObject_100(items[k], c1, c2);
         l = pl->objects_78;
         items = l->items_04;
         count = l->count_08;
@@ -706,7 +706,7 @@ void C_diam_map_rge::DrawObjects_444D30()
             DiamMapObj* o = items[k];
             if (o && !(o->flags_36 & 1)) {
                 if (o->owner_0c != (DiamMapOwner*)player_fc || !o->Selected_104())
-                    slot_64(o, c1, c2);
+                    DrawObject_100(o, c1, c2);
             }
         }
     }
@@ -717,7 +717,7 @@ void C_diam_map_rge::DrawObjects_444D30()
             if (k >= player_fc->selected_count_24c)
                 break;
             if (player_fc->selected_1a8[j]) {
-                slot_64(player_fc->selected_1a8[j], 0xff, 0xff);
+                DrawObject_100(player_fc->selected_1a8[j], 0xff, 0xff);
                 k++;
             }
         }
@@ -731,9 +731,9 @@ void C_diam_map_rge::DrawObjects_444D30()
     for (k = 0; k < count; k++) {
         DiamMapObj* o = items[k];
         if (o && o->Selected_104())
-            slot_64(o, c1, c2);
+            DrawObject_100(o, c1, c2);
     }
-    field_20->Unlock_45FE10("diam_map::draw_objects");
+    render_area_20->Unlock_45FE10("diam_map::draw_objects");
 }
 extern unsigned int* g_77227c[];  // per-row tile mask bits
 
@@ -802,13 +802,13 @@ void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsign
     }
     switch (mode) {
     case 1:
-        slot_65(x, y, (unsigned char)color2, 1, obj);
+        Mark_104(x, y, (unsigned char)color2, 1, obj);
         break;
     case 2:
-        slot_65(x, y, (unsigned char)color, 2, obj);
+        Mark_104(x, y, (unsigned char)color, 2, obj);
         break;
     case 3:
-        slot_65(x, y, (unsigned char)color, 2, obj);
+        Mark_104(x, y, (unsigned char)color, 2, obj);
         break;
     }
 }
@@ -827,19 +827,19 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
     else
         v = (short)(m * l->step_18);
     short span = l->span_00;
-    short sx = spans_12c[span].x0 + (short)field_0c + v;
-    short sy = y0_138 + (short)field_10 + span;
+    short sx = spans_12c[span].x0 + (short)x_0c + v;
+    short sy = y0_138 + (short)y_10 + span;
     if (shape == 1) {
-        field_20->FillRect_461490(sx - 1, sy - 1, sx + 1, sy + 1, color);
+        render_area_20->FillRect_461490(sx - 1, sy - 1, sx + 1, sy + 1, color);
     } else if (shape == 2) {
-        field_20->FillRect_461490(sx, sy - 1, sx, sy + 1, color);
-        field_20->FillRect_461490(sx - 1, sy, sx + 1, sy, color);
+        render_area_20->FillRect_461490(sx, sy - 1, sx, sy + 1, color);
+        render_area_20->FillRect_461490(sx - 1, sy, sx + 1, sy, color);
     } else if (shape == 3) {
-        field_20->FillRect_461490(sx - 3, sy, sx + 3, sy + 1, color);
-        field_20->FillRect_461490(sx - 2, sy - 1, sx + 2, sy + 2, color);
+        render_area_20->FillRect_461490(sx - 3, sy, sx + 3, sy + 1, color);
+        render_area_20->FillRect_461490(sx - 2, sy - 1, sx + 2, sy + 2, color);
     } else if (shape == 4) {
-        field_20->FillRect_461490(sx - 1, sy - 1, sx + 1, sy + 1, color);
-        field_20->FrameRect_461130(sx - 2, sy - 2, sx + 2, sy + 2, 0xff);
+        render_area_20->FillRect_461490(sx - 1, sy - 1, sx + 1, sy + 1, color);
+        render_area_20->FrameRect_461130(sx - 2, sy - 2, sx + 2, sy + 2, 0xff);
     }
 }
 
@@ -873,8 +873,8 @@ void C_diam_map_rge::DrawView_445270()
         else
             v = (short)(m * l->step_18);
         short span = l->span_00;
-        short sx = spans_12c[span].x0 + (short)field_0c + v;
-        short sy = y0_138 + (short)field_10 + span;
+        short sx = spans_12c[span].x0 + (short)x_0c + v;
+        short sy = y0_138 + (short)y_10 + span;
         short w, h;
         sel_154->M_5D6120(&w, &h);
         float fx = sx;
@@ -888,26 +888,26 @@ void C_diam_map_rge::DrawView_445270()
         last_y_152 = vy;
     }
     for (int y = view_y0_11c; y <= view_y1_124; y++) {
-        if (y < field_10 + y0_138 || y > field_10 + y0_138 + h_13c - 1)
+        if (y < y_10 + y0_138 || y > y_10 + y0_138 + h_13c - 1)
             continue;
-        DiamMapSpan* r = &spans_12c[y - field_10 - y0_138];
+        DiamMapSpan* r = &spans_12c[y - y_10 - y0_138];
         int x0 = view_x0_118;
         int x1 = view_x1_120;
         if (y == view_y0_11c || y == view_y1_124) {
-            int left = r->x0 + field_0c;
-            int right = r->x0 + field_0c + r->width;
+            int left = r->x0 + x_0c;
+            int right = r->x0 + x_0c + r->width;
             if (x0 < right && x1 >= left) {
                 if (x0 < left)
                     x0 = left;
                 if (x1 >= right)
                     x1 = right - 1;
-                field_20->HLine_461370(x0, y, x1 - x0 + 1, 0xff);
+                render_area_20->HLine_461370(x0, y, x1 - x0 + 1, 0xff);
             }
         } else {
-            if (x0 < r->x0 + field_0c + r->width && x0 >= r->x0 + field_0c)
-                field_20->SetPixel_460F20(x0, y, 0xff);
-            if (x1 < r->x0 + field_0c + r->width && x1 >= r->x0 + field_0c)
-                field_20->SetPixel_460F20(x1, y, 0xff);
+            if (x0 < r->x0 + x_0c + r->width && x0 >= r->x0 + x_0c)
+                render_area_20->SetPixel_460F20(x0, y, 0xff);
+            if (x1 < r->x0 + x_0c + r->width && x1 >= r->x0 + x_0c)
+                render_area_20->SetPixel_460F20(x1, y, 0xff);
         }
     }
 }
@@ -919,8 +919,8 @@ int C_diam_map_rge::Pick_445560(int x, int y, short* col, short* row, DiamMapTil
 {
     if (map_100 == 0 || spans_12c == 0)
         return 0;
-    x -= field_0c;
-    y -= field_10;
+    x -= x_0c;
+    y -= y_10;
     if (y < y0_138 || y > y0_138 + h_13c - 1)
         return 0;
     DiamMapSpan* r = &spans_12c[y - y0_138];
@@ -946,7 +946,7 @@ int C_diam_map_rge::Resize_445660(int w, int h)
     Resize_4A11F0(w, h);
     last_x_150 = -1;
     last_y_152 = -1;
-    M_444260();
+    CreateImage_444260();
     return 0;
 }
 
@@ -961,7 +961,7 @@ void C_diam_map_rge::Press_4456A0(int x, int y)
         CaptureMouse_4A1C70();
         f_158 = 1;
         player_fc->SetPos_4ACA30(col + 0.5f, row + 0.5f, 0);
-        slot_08(1);
+        SetRedraw_20(1);
         if (sel_154)
             sel_154->slot_08(1);
         press_x_10c = x;
@@ -977,7 +977,7 @@ void C_diam_map_rge::Drag_445750(int x, int y)
     DiamMapTile* tile;
     if (Pick_445560(x, y, &col, &row, &tile)) {
         player_fc->SetPos_4ACA30(col + 0.5f, row + 0.5f, 0);
-        slot_08(1);
+        SetRedraw_20(1);
         if (sel_154)
             sel_154->slot_08(1);
         press_x_10c = x;

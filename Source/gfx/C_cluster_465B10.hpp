@@ -14,8 +14,8 @@ struct TFormSlot {
     TFormVec dir_04;              // +0x04 offset / direction
     TFormVec pos_10;              // +0x10
     TFormVec pos_1c;              // +0x1C
-    int field_28;                 // +0x28 world +0x10 stamp
-    int field_2c;                 // +0x2C
+    int stamp_28;                 // +0x28 world +0x10 stamp
+    int kind_2c;                 // +0x2C
     int field_30;                 // +0x30
     int used_34;                  // +0x34
     int rank_38;                  // +0x38 0x465770 rank

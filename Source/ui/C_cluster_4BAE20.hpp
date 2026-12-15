@@ -77,14 +77,14 @@ public:
     virtual void Vt_67();
     virtual void Vt_68();
     virtual void Vt_69();
-    virtual void Vat_118(int a, int b, int zero, int c, int d);
+    virtual void InsertLine_118(int a, int b, int zero, int c, int d);
 
     char pad_04[0xfc - 4];
-    short field_fc;               // +0xFC
+    short lineCount_fc;               // +0xFC
 
-    void M_4BD000(int a, int b, int c, int d);
-    void M_4BCF90(int a1, int a2, int a3);
+    void InsertLineText_4BD000(int a, int b, int c, int d);
+    void AddLine_4BCF90(int a1, int a2, int a3);
     void Other_4A2140(int a1, char* a2, int a3);
-    int M_4BCFE0(int a1, int a2);
-    int M_4BD260(int a1, int a2, int a3, int a4);
+    int AppendLineId_4BCFE0(int a1, int a2);
+    int InsertLineId_4BD260(int a1, int a2, int a3, int a4);
 };

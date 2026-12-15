@@ -104,5 +104,5 @@ public:
     TArrItem* Find_49AA90(int id);
     TArrItem* NearestOfClass_49AAD0(int cls, float x, float y, char byOwner, unsigned char owner, TArrZoneRef* ref);
     void M_49A670();
-    void M_49A6A0();
+    void SweepDead_49A6A0();
 };

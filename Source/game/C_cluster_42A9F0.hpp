@@ -8,9 +8,9 @@
 class C_cluster_42A9F0 {
 public:
     char pad_00[0x10E0];
-    int field_10E0;               // +0x10E0
-    int field_10E4;               // +0x10E4
+    int me_10E0;               // +0x10E0
+    int multiplayer_10E4;               // +0x10E4
 
-    int Get_42D470();
+    int GetMe_42D470();
     int Set_433500(int index, int value);
 };

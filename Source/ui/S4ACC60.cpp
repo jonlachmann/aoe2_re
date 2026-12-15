@@ -35,15 +35,15 @@ MATCH_FUNC(0x4ACBC0)
 void S4ACC60::M_4ACBC0()
 {
     SetOne_4ACB80();
-    for (int i = 1; i < field_8C->player_count; i++) {
+    for (int i = 1; i < world_8c->player_count; i++) {
         if (i == player_id)
             continue;
-        if (field_154 != 0 && M_4AD440(i) == 0 &&
-            field_8C->players_4c[i]->M_4AD440(player_id) == 0 &&
-            field_8C->players_4c[i]->field_154 != 0)
-            field_8C->players_4c[i]->SetOne_4ACB80();
+        if (valid_154 != 0 && Stance_4AD440(i) == 0 &&
+            world_8c->players_4c[i]->Stance_4AD440(player_id) == 0 &&
+            world_8c->players_4c[i]->valid_154 != 0)
+            world_8c->players_4c[i]->SetOne_4ACB80();
         else
-            field_8C->players_4c[i]->SetTwo_4ACBA0();
+            world_8c->players_4c[i]->SetTwo_4ACBA0();
     }
 }
 
@@ -53,7 +53,7 @@ MATCH_FUNC(0x4ACC60)
 bool S4ACC60::Check_4ACC60()
 {
     if (field_a2 != 2)
-        return field_84->M_5D17D0();
+        return field_84->Check_5D17D0();
     return true;
 }
 
@@ -71,10 +71,10 @@ char S4ACC60::M_4ACC80(int* out)
     char ret = 1;
     if (field_a2 != 2) {
         *o = 0;
-        for (int i = 1; i < field_8C->player_count; i++) {
-            if (field_D4[i] == 0 &&
-                (((S4ACC60*)field_8C->players_4c[i])->M_4AD440(player_id) != 0 ||
-                 ((S4ACC60*)field_8C->players_4c[i])->field_154 == 0)) {
+        for (int i = 1; i < world_8c->player_count; i++) {
+            if (table_d4[i] == 0 &&
+                (((S4ACC60*)world_8c->players_4c[i])->Stance_4AD440(player_id) != 0 ||
+                 ((S4ACC60*)world_8c->players_4c[i])->valid_154 == 0)) {
                 ret = 0;
                 break;
             }
@@ -101,8 +101,8 @@ unsigned char S4AGetBulk::Get_4AD430()
 
 // 0x4AD440 — byte table at +0xD4 indexed by the index argument.
 MATCH_FUNC(0x4AD440)
-char S4ACC60::M_4AD440(int index)
+char S4ACC60::Stance_4AD440(int index)
 {
-    char* base = (char*)field_D4;
+    char* base = (char*)table_d4;
     return base[index];
 }

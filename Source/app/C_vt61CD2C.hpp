@@ -9,10 +9,10 @@ class T407650AI {
 public:
     char pad_00[0x184];
     int field_184;               // +0x184
-    int Get_412BD0();
-    int F_419810();
-    int F_419960();
-    void F_419980();
+    int Order_412BD0();
+    int HasPath_419810();
+    int PathHasFlags_419960();
+    void FreePath_419980();
 };
 class T407650Obj;
 class T407650World { public: T407650Obj* Get_5EA420(int id); };

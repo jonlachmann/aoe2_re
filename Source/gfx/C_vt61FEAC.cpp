@@ -114,14 +114,14 @@ static inline void Send44EF90(C_vt61FEAC* d)
     char buf[68];
     strcpy(buf, d->edit_800->GetText_4B32E0());
     if (!d->mode_808) {
-        if (!g_6645c4->slot_023(g_6645c4->field_41c->curr_player_94, buf)) {
+        if (!g_6645c4->slot_023(g_6645c4->world_41C->curr_player_94, buf)) {
             if (g_6645c4->Get9AA_4217C0())
                 d->Send_44ED50(buf);
             else
                 d->Send_44ED50(buf);
         }
     } else if (g_6645c4->Get9AA_4217C0()) {
-        g_664520->M_429930(buf);
+        g_664520->SendChat_429930(buf);
     } else {
         ((Fn44EF90Log)sub_4378C0)(g_6645c4->field_1CC, "%s", buf);
     }
@@ -133,19 +133,19 @@ int C_vt61FEAC::Notify_44EF90(C_vt621F6C* who, int code, int a3, int a4)
         if (code == 0) {
             if (edit_800->GetText_4B32E0() && *edit_800->GetText_4B32E0())
                 Send44EF90(this);
-            g_66BDAC = edit_800->M_4B4550();
+            g_66BDAC = edit_800->GetImeOpenStatus_4B4550();
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Game Screen", 0);
-            g_66EA48.M_49F960("Send Quick Message Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Send Quick Message Dialog");
             return 1;
         }
         if (code == 1) {
-            g_66BDAC = edit_800->M_4B4550();
+            g_66BDAC = edit_800->GetImeOpenStatus_4B4550();
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.M_49F770("Game Screen", 0);
-            g_66EA48.M_49F960("Send Quick Message Dialog");
+            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_66EA48.DestroyPanel_49F960("Send Quick Message Dialog");
             return 1;
         }
     }
@@ -155,10 +155,10 @@ int C_vt61FEAC::Notify_44EF90(C_vt621F6C* who, int code, int a3, int a4)
 // 0x44F170 — mouse handler: a press outside the dialog (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44F170)
-int C_vt61FEAC::M_44F170(int a1, int x, int y, int a4, int a5)
+int C_vt61FEAC::Mouse_44F170(int a1, int x, int y, int a4, int a5)
 {
-    if (!slot_51(x, y)) {
-        slot_49(edit_800, 1, 0, 0);
+    if (!Contains_CC(x, y)) {
+        Notify_C4(edit_800, 1, 0, 0);
         return 1;
     }
     return M_4A3370(a1, x, y, a4, a5);

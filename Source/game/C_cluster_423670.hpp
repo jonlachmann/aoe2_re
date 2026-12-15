@@ -16,7 +16,7 @@ struct R423670 {
 };
 class C_cluster_423670 {
 public:
-    int field_00;                 // +0x00
+    int owner_00;                 // +0x00
     char wsa_04[0x194 - 4];       // +0x04 WSADATA
     char host_194[0x214 - 0x194]; // +0x194 local host name
     int wsa_214;                  // +0x214 Winsock started
@@ -26,10 +26,10 @@ public:
     char* Entry(unsigned i) { return (char*)recs_220 + 160 * i; }
     C_cluster_423670* Ctor_423670(int owner);
     void Reset_423A30();
-    char* M_423810();
+    char* GetHostName_423810();
     int Resolve_423830(char* out);
     int Resolve_423930(char* out);
     void Dtor_4237B0();
-    char* M_4238D0(unsigned int i);   // address i: host name (or 0)
-    char* M_423900(unsigned int i);   // address i: dotted address (or 0)
+    char* HostName_4238D0(unsigned int i);   // address i: host name (or 0)
+    char* Address_423900(unsigned int i);   // address i: dotted address (or 0)
 };

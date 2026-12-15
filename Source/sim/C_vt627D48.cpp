@@ -26,7 +26,7 @@ C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
     *(int*)((char*)this) = 0x627d48;
     int v = *(int*)((char*)g_6645c4 + 0x41c);
     M_539B00(v);
-    ((C_cluster_472AA0*)this)->Hook_472B20(0, 0);
+    ((C_cluster_472AA0*)this)->LoadPlayer_472B20(0, 0);
 }
 
 // Scalar deleting destructor wrappers.
@@ -48,7 +48,7 @@ C_vt627D48* C_vt627D48::D_539AD0(int flags)
 // 0x539AF0 — destructor: reinstall vtable 0x627D48, then the 0x620B74 base dtor (0x472AF0).
 extern void sub_472AF0();
 MATCH_FUNC(0x539AF0)
-void C_vt627D48::M_539AF0()
+void C_vt627D48::Dtor_539AF0()
 {
     *(void**)this = (void*)0x627D48;
     sub_472AF0();

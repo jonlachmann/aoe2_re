@@ -8,14 +8,15 @@
 #include "Function.hpp"
 
 struct T411B40 { char pad_00[0x10]; unsigned int field_10; };   // world: +0x10 time
+// engine: AI script timer table ("enable-timer" / "disable-timer" / "timer-triggered")
 class S411A40 {
 public:
-    int field_0;                  // +0x00 world (T411B40*)
-    int array_4[0x50];            // +0x04..+0x143 timers
+    int world_0;                  // +0x00 world (T411B40*)
+    int timers_4[0x50];            // +0x04..+0x143 timers
     S411A40* Init_411A40(int v);
     S411A40* Load_411A60(int fd, int owner);
     int Save_411AB0(int fd);
-    void M_411AF0(int a, int b);          // disable timer
-    void M_411B10(int a, int b, int c);   // set timer to now + c seconds
-    int M_411B40(int a, int b);           // timer elapsed
+    void DisableTimer_411AF0(int a, int b);          // disable timer
+    void EnableTimer_411B10(int a, int b, int c);   // set timer to now + c seconds
+    int TimerTriggered_411B40(int a, int b);           // timer elapsed
 };

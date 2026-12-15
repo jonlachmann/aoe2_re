@@ -217,42 +217,42 @@ extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern void* __cdecl sub_5F8F60(int n);
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4B6AA0)
-void C_pnl_msg::M_4B6AA0(int a1, int a2, int a3, int a4)
+void C_pnl_msg::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
 {
-    M_4A0630(a1, a2, a3, a4);
+    SetPosSize_4A0630(a1, a2, a3, a4);
     int old;
     S4B6AAArea208* p;
-    if (field_14 <= field_368 && field_18 <= field_36c &&
-        field_368 + a1 < field_20->field_18)
+    if (width_14 <= areaWidth_368 && height_18 <= areaHeight_36c &&
+        areaWidth_368 + a1 < render_area_20->width_18)
         goto tail;
-    if (field_330 != 0) {
-        g_61C098((void*)field_330);
-        field_330 = 0;
+    if (gdiObject_330 != 0) {
+        g_61C098((void*)gdiObject_330);
+        gdiObject_330 = 0;
     }
-    old = field_334;
+    old = drawArea_334;
     if (old != 0) {
         ((S4B6AADraw*)old)->Destroy_45FA20();
         sub_5F90B0((void*)old);
-        field_334 = 0;
+        drawArea_334 = 0;
     }
     p = new S4B6AAArea208((char*)0x653750, 0);
-    field_334 = (int)p;
-    ((S4B6AAEffect*)p)->M_45FB60(field_20->field_00, field_14, field_18, 0, 0);
-    field_368 = field_14;
-    field_36c = field_18;
+    drawArea_334 = (int)p;
+    ((S4B6AAEffect*)p)->M_45FB60(render_area_20->field_00, width_14, height_18, 0, 0);
+    areaWidth_368 = width_14;
+    areaHeight_36c = height_18;
     field_338 = 0;
     field_33c = 0;
-    field_340 = field_14 - 1;
-    field_344 = field_18 - 1;
-    field_330 = g_61C088(0, 0, field_340, field_344);
+    field_340 = width_14 - 1;
+    field_344 = height_18 - 1;
+    gdiObject_330 = g_61C088(0, 0, field_340, field_344);
 tail:
-    if (field_334 != 0) {
-        *(S4B6AARect*)&field_348 = *(S4B6AARect*)&field_338;
+    if (drawArea_334 != 0) {
+        *(S4B6AARect*)&savedRect_348 = *(S4B6AARect*)&field_338;
     } else {
-        field_368 = -1;
-        field_36c = -1;
+        areaWidth_368 = -1;
+        areaHeight_36c = -1;
     }
-    field_f7 = 1;
+    need_restore_f7 = 1;
     ((S4B6AAVT*)this)->V20(1);
 }
 #endif
@@ -276,8 +276,8 @@ struct S4B75E0Rect {
 MATCH_FUNC(0x4B75E0)
 void C_pnl_msg::GetRect_4B75E0(int* out)
 {
-    if (field_334 && field_20 && *(int*)((char*)this + 0x70) && *(int*)((char*)this + 0x6c)
-        && field_2fc)
+    if (drawArea_334 && render_area_20 && *(int*)((char*)this + 0x70) && *(int*)((char*)this + 0x6c)
+        && hasText_2fc)
         *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x358);
     else
         *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x90);
@@ -288,12 +288,12 @@ void C_pnl_msg::GetRect_4B75E0(int* out)
 MATCH_FUNC(0x4B7EE0)
 void C_pnl_msg::SetText_4B7EE0(int a1, int a2, int a3)
 {
-    if (field_308 != a1)
+    if (msgId_308 != a1)
     {
-        field_308 = a1;
-        field_30c = a2;
-        field_310 = a3;
-        field_f7 = 1;
+        msgId_308 = a1;
+        msgParam1_30c = a2;
+        msgParam2_310 = a3;
+        need_restore_f7 = 1;
         ((S4B6AAVT*)this)->V20(1);
     }
 }

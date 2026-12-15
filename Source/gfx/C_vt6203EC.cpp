@@ -45,7 +45,7 @@ int C_vt6203EC::User_45BDC0(unsigned msg, int player)
     if ((msg == 0x17bc || msg == 0x17bd) && player > 0 && player < 9) {
         sub_4378C0(log_93c, 1, "VoteDialog handle_user_command() Player Resigned - Player %d", player);
         state_8e4[player] = 4;
-        M_45C2F0(player, 4);
+        SetVote_45C2F0(player, 4);
     }
     return M_4364F0(msg, player);
 }
@@ -56,7 +56,7 @@ int C_vt6203EC::CountHumans_45BE30()
 {
     int n = 0;
     for (int i = 0; i < 8; i++) {
-        if (g_664520->M_42D580(i) == 2)
+        if (g_664520->PlayerState_42D580(i) == 2)
             n++;
     }
     return n;
@@ -71,10 +71,10 @@ int C_vt6203EC::CountVoters_45BE60()
     for (int i = 0; i < 8; i++) {
         int idx = g_6645c4->Get_422210(i);
         if (idx > 0) {
-            if (g_664520->M_42D580(i) == 2) {
+            if (g_664520->PlayerState_42D580(i) == 2) {
                 n++;
             } else {
-                C_vt62D238* world = g_6645c4->field_41c;
+                C_vt62D238* world = g_6645c4->world_41C;
                 if (!((S48F970Get*)world->players_4c[idx])->Get_48F970()
                     && !g_6645c4->array_1095[i] && !g_664520->Get_428AE0(i)) {
                     n++;
@@ -93,7 +93,7 @@ int C_vt6203EC::DropRecommended_45BEE0(int player)
     int now = timeGetTime();
     if (now - created_8dc > 60000) {
         int last = g_664520->time_1344[player];
-        if (timeGetTime() - last > 60000 && g_664520->M_42D580(player) == 2) {
+        if (timeGetTime() - last > 60000 && g_664520->PlayerState_42D580(player) == 2) {
             sub_4378C0(log_93c, 1, "getDropRecommended() = TRUE - Player %d", player);
             sub_4378C0(log_93c, 1, "  mCreationTime %ld, timeGetTime() %ld", created_8dc, timeGetTime());
             return 1;
@@ -146,27 +146,27 @@ void C_vt6203EC::RefreshRows_45BFD0()
         char buf[20];
         if (arr_830[i] == 0)
             continue;
-        int lat = g_664520->field_15f8->Latency_438910(i + 1);
+        int lat = g_664520->turnTiming_15f8->Latency_438910(i + 1);
         if (state_8e4[i + 1] == 5) {
             ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], 0x6527b8);
-            ((C_pnl_txt*)arr_830[i])->slot_05(1);
-        } else if (lat >= 0 && i != g_664520->M_42D470() - 1) {
+            ((C_pnl_txt*)arr_830[i])->SetActive_14(1);
+        } else if (lat >= 0 && i != g_664520->GetMe_42D470() - 1) {
             ((Sprintf3_45BFD0)sub_5FCE14)(buf, 0x64daf4, lat);
-            ((C_pnl_txt*)arr_830[i])->slot_05(1);
+            ((C_pnl_txt*)arr_830[i])->SetActive_14(1);
         } else {
             buf[0] = 0;
-            ((C_pnl_txt*)arr_830[i])->slot_63(g_662be0, 0);
-            ((C_pnl_txt*)arr_830[i])->slot_05(0);
+            ((C_pnl_txt*)arr_830[i])->SetTextLines_FC(g_662be0, 0);
+            ((C_pnl_txt*)arr_830[i])->SetActive_14(0);
         }
         if (state_8e4[i + 1] == 5)
-            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xff, 0);
+            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xff, 0);
         else if ((unsigned int)lat <= 500)
-            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xff00, 0);
+            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xff00, 0);
         else if ((unsigned int)lat <= 1100)
-            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xffff, 0);
+            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xffff, 0);
         else
-            ((C_pnl_txt*)arr_830[i])->M_4BBA80(0xff, 0);
-        ((C_pnl_txt*)arr_830[i])->slot_63(buf, 0);
+            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xff, 0);
+        ((C_pnl_txt*)arr_830[i])->SetTextLines_FC(buf, 0);
     }
 }
 
@@ -201,20 +201,20 @@ void C_vt6203EC::Tick_45C100()
     RefreshRows_45BFD0();
     int i;
     for (i = 1; i < 9; i++) {
-        if (i == g_664520->M_42D470())
+        if (i == g_664520->GetMe_42D470())
             continue;
-        if (g_664520->M_42D580(i) != 2 || g_6645c4->array_1095[i] || g_664520->Get_428AE0(i))
+        if (g_664520->PlayerState_42D580(i) != 2 || g_6645c4->array_1095[i] || g_664520->Get_428AE0(i))
             ok = 0;
     }
     if (!ok && player_940 && CountHumans_45BE30() == humans_938
-        && g_664520->M_42AAF0()) {
+        && g_664520->AllReachedTurn_42AAF0()) {
         Close_45C880();
         return;
     }
     for (i = 1; i < 9; i++) {
         unsigned long last = g_664520->time_1344[i];
-        if (timeGetTime() - last > 20000 && g_664520->M_42D580(i) == 2
-            && i != g_664520->M_42D470() && state_8e4[i] != 4 && state_8e4[i] != 5) {
+        if (timeGetTime() - last > 20000 && g_664520->PlayerState_42D580(i) == 2
+            && i != g_664520->GetMe_42D470() && state_8e4[i] != 4 && state_8e4[i] != 5) {
             int k = Row_45C100(i);
             if (k == -1)
                 continue;
@@ -227,9 +227,9 @@ void C_vt6203EC::Tick_45C100()
             sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to PROBLEM", i);
         } else {
             unsigned long last2 = g_664520->time_1344[i];
-            if (timeGetTime() - last2 <= 20000 && g_664520->M_42D580(i) == 2
-                && i != g_664520->M_42D470() && state_8e4[i] == 5) {
-                M_45C2F0(i, saved_90c[i]);
+            if (timeGetTime() - last2 <= 20000 && g_664520->PlayerState_42D580(i) == 2
+                && i != g_664520->GetMe_42D470() && state_8e4[i] == 5) {
+                SetVote_45C2F0(i, saved_90c[i]);
                 sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to %d", i,
                            saved_90c[i]);
             }
@@ -274,23 +274,23 @@ int C_vt6203EC::CanContinue_45C4E0()
     }
     sub_4378C0(log_93c, 1, "UpdateStatus - getGameCanContinue returns TRUE");
     int bad = 0;
-    if (g_6645c4->field_41c) {
+    if (g_6645c4->world_41C) {
         for (i = 1; i < 9; i++) {
             if (state_8e4[i] != 2)
                 continue;
             int a = g_6645c4->Get_422210(i);
-            if (a <= 0 || a >= g_6645c4->field_41c->player_count_48)
+            if (a <= 0 || a >= g_6645c4->world_41C->player_count_48)
                 continue;
-            P45C4E0* pa = (P45C4E0*)g_6645c4->field_41c->players_4c[a];
+            P45C4E0* pa = (P45C4E0*)g_6645c4->world_41C->players_4c[a];
             if (!pa)
                 continue;
             for (int j = 1; j < 9; j++) {
                 if (state_8e4[j] != 2)
                     continue;
                 int b = g_6645c4->Get_422210(j);
-                if (b <= 0 || a == b || b >= g_6645c4->field_41c->player_count_48)
+                if (b <= 0 || a == b || b >= g_6645c4->world_41C->player_count_48)
                     continue;
-                P45C4E0* pb = (P45C4E0*)g_6645c4->field_41c->players_4c[b];
+                P45C4E0* pb = (P45C4E0*)g_6645c4->world_41C->players_4c[b];
                 if (!pb)
                     continue;
                 if (!pa->Ally_1C(b) || !pb->Ally_1C(a) || !pa->flag_154 || !pb->flag_154)
@@ -310,7 +310,7 @@ int C_vt6203EC::CanContinue_45C4E0()
 // buffer (from name_944, or the 0x26E2 status string), writes field_a48 to the
 // out slot and returns 1.
 MATCH_FUNC(0x45C6E0)
-int C_vt6203EC::M_45C6E0(char* buffer, int* out)
+int C_vt6203EC::CanSave_45C6E0(char* buffer, int* out)
 {
     for (int i = 1; i < 9; i++) {
         int v = state_8e4[i];
@@ -321,9 +321,9 @@ int C_vt6203EC::M_45C6E0(char* buffer, int* out)
     if (name_944[0] != 0) {
         strcpy(buffer, name_944);
     } else {
-        g_664520->M_426F50(buffer, g_6645c4->slot08_41C900(0x26e2), 1);
+        g_664520->MakeSaveName_426F50(buffer, g_6645c4->GetStringStatic_020(0x26e2), 1);
     }
-    *out = field_a48;
+    *out = status_a48;
     return 1;
 }
 
@@ -335,7 +335,7 @@ int C_vt6203EC::IsHostOrCandidate_45C790()
 {
     int rec = -1;
     int h = g_664520->M_42FBC0();
-    if (h == g_664520->M_42D470()) {
+    if (h == g_664520->GetMe_42D470()) {
         sub_4378C0(log_93c, 1, "UpdateStatus - IAmHostOrHostCanidate returns TRUE");
         return 1;
     }
@@ -343,21 +343,21 @@ int C_vt6203EC::IsHostOrCandidate_45C790()
         if (g_664520->M_42FBC0() == i) {
             int j = i;
             for (; j < 9; j++) {
-                if (g_664520->M_42D580(j) == 2 && !DropRecommended_45BEE0(j))
+                if (g_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))
                     rec = j;
             }
             if (j == 9) {
                 j = 0;
                 if (i > 0) {
                     for (; j < i; j++) {
-                        if (g_664520->M_42D580(j) == 2 && !DropRecommended_45BEE0(j))
+                        if (g_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))
                             rec = j;
                     }
                 }
             }
         }
     }
-    if (rec == g_664520->M_42D470()) {
+    if (rec == g_664520->GetMe_42D470()) {
         sub_4378C0(log_93c, 1, "UpdateStatus - IAmHostOrHostCanidate returns TRUE");
         return 1;
     }
@@ -419,9 +419,9 @@ MATCH_FUNC(0x45C8B0)
 C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
 {
     int found;
-    g_664520->M_426F10();
+    g_664520->IncrementVoteCount_426F10();
     found = 0;
-    C_vt62D238* world = g_6645c4->field_41c;
+    C_vt62D238* world = g_6645c4->world_41C;
     if (world) {
         for (int i = 1; i < 9; i++) {
             if (state_8e4[i] == 5 || state_8e4[i] == 1 || state_8e4[i] == 4)
@@ -429,7 +429,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             int idx = g_6645c4->Get_422210(i);
             if (idx <= 0)
                 continue;
-            C_vt62D238* world = g_6645c4->field_41c;
+            C_vt62D238* world = g_6645c4->world_41C;
             if (idx >= world->player_count_48)
                 continue;
             P45C8B0* rec = (P45C8B0*)world->players_4c[idx];
@@ -441,7 +441,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
                 int other = g_6645c4->Get_422210(j);
                 if (other <= 0 || idx == other)
                     continue;
-                C_vt62D238* w2 = g_6645c4->field_41c;
+                C_vt62D238* w2 = g_6645c4->world_41C;
                 if (other >= w2->player_count_48)
                     continue;
                 P45C8B0* rec2 = (P45C8B0*)w2->players_4c[other];
@@ -478,7 +478,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
     Destroy_4A2120(&btn_878);
     T51E7F0Entry* entry = entry_898;
     if (entry) {
-        entry->M_51EAE0();
+        entry->Dtor_51EAE0();
         sub_5F90B0(entry);
     }
 }
@@ -489,8 +489,8 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
 MATCH_FUNC(0x45C880)
 void C_vt6203EC::Close_45C880()
 {
-    g_66EA48.M_49F770("Game Screen", 0);
-    g_66EA48.M_49F960("Vote System Dialog");
+    g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+    g_66EA48.DestroyPanel_49F960("Vote System Dialog");
     if (g_664520)
         g_664520->Clear206C_431D90();
 }
@@ -502,7 +502,7 @@ inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
 {
     if (a2 != 0)
         return 1;
-    C_scr_game* parent = (C_scr_game*)field_40;
+    C_scr_game* parent = (C_scr_game*)parent_40;
     if ((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0() == 0)
         return 1;
     if (((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0())[0] == 0)
@@ -511,17 +511,17 @@ inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
     strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0());
     if (buf[0] == 0)
         return 1;
-    C_vt62D238* world = g_6645c4->field_41c;
+    C_vt62D238* world = g_6645c4->world_41C;
     if (g_6645c4->slot_023(world->curr_player_94, buf) != 0)
         goto done;
     if (g_6645c4->Get9AA_4217C0() != 0) {
-        if (g_6645c4->field_1D8 != 5)
-            g_664520->M_42A6A0(buf);
+        if (g_6645c4->gameMode_1D8 != 5)
+            g_664520->ChatToAll_42A6A0(buf);
     } else {
         parent->Sound_4DCB10((int)buf, 0);
     }
 done:
-    ((C_pnl_inp*)chatEdit_884)->M_4B3160(g_662be0);
+    ((C_pnl_inp*)chatEdit_884)->SetText_4B3160(g_662be0);
     return 1;
 }
 
@@ -536,28 +536,28 @@ inline int C_vt6203EC::VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2)
     if (who == (C_vt621F6C*)btnAbstain_870) {
         if (a2 == r) {
             SendVote_45BF80(0);
-            M_45C2F0(g_664520->M_42D470(), 0);
+            SetVote_45C2F0(g_664520->GetMe_42D470(), 0);
         }
         return r;
     }
     if (who == (C_vt621F6C*)btnDrop_87c) {
         if (a2 == r) {
-            g_664520->M_433500(g_664520->M_42D470(), 2);
-            g_6645c4->M_5B8800();
+            g_664520->M_433500(g_664520->GetMe_42D470(), 2);
+            g_6645c4->QuitGame_5B8800();
         }
         return r;
     }
     if (who == (C_vt621F6C*)btnYes_874) {
         if (a2 == r) {
             SendVote_45BF80(2);
-            M_45C2F0(g_664520->M_42D470(), 2);
+            SetVote_45C2F0(g_664520->GetMe_42D470(), 2);
         }
         return r;
     }
     if (who == (C_vt621F6C*)btnNo_878) {
         if (a2 == r) {
             SendVote_45BF80(3);
-            M_45C2F0(g_664520->M_42D470(), 3);
+            SetVote_45C2F0(g_664520->GetMe_42D470(), 3);
         }
         return r;
     }
@@ -565,7 +565,7 @@ inline int C_vt6203EC::VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2)
 }
 
 MATCH_FUNC(0x45CBA0)
-int C_vt6203EC::M_45CBA0(C_vt621F6C* who, int a2, int a3, int a4)
+int C_vt6203EC::Notify_45CBA0(C_vt621F6C* who, int a2, int a3, int a4)
 {
     if (who) {
         if (who == (C_vt621F6C*)chatEdit_884)
@@ -649,7 +649,7 @@ public:
 // The `case 4: goto vote4;` + `default: vote4:` split keeps the switch range at
 // 0..4 (cmp ebp,4 / 5-entry table) while one body serves both labels.
 MATCH_FUNC(0x45C2F0)
-void C_vt6203EC::M_45C2F0(int player, int state)
+void C_vt6203EC::SetVote_45C2F0(int player, int state)
 {
     int idx = 0;
     for (; idx < 8; idx++) {
@@ -663,7 +663,7 @@ void C_vt6203EC::M_45C2F0(int player, int state)
     if (player < 0)
         return;
 
-    if (g_664520->M_42D580(player) == 2
+    if (g_664520->PlayerState_42D580(player) == 2
         && !g_6645c4->array_1095[player]
         && g_664520->Get_428AE0(player) == 0) {
 
@@ -689,7 +689,7 @@ void C_vt6203EC::M_45C2F0(int player, int state)
             break;
         }
         state_8e4[player] = state;
-        if (player == g_664520->M_42D470()) {
+        if (player == g_664520->GetMe_42D470()) {
             C_pnl_btn* btn;
             switch (state) {
             case 0:
@@ -697,8 +697,8 @@ void C_vt6203EC::M_45C2F0(int player, int state)
                 break;
             case 2:
                 if (player_940 == 0) {
-                    char* s = g_6645c4->slot08_41C900(0x3342);
-                    g_664520->M_42A6A0(s);
+                    char* s = g_6645c4->GetStringStatic_020(0x3342);
+                    g_664520->ChatToAll_42A6A0(s);
                 }
                 btn = btnYes_874;
                 break;
@@ -709,7 +709,7 @@ void C_vt6203EC::M_45C2F0(int player, int state)
                 btn = btnAbstain_870;
                 break;
             }
-            ((C_cluster_4AF870*)btn)->M_4AF870();
+            ((C_cluster_4AF870*)btn)->SelectRadio_4AF870();
         }
         sub_4378C0(log_93c, 1, "UpdateStatus - player %d - status %d", player, state);
     } else {
@@ -724,12 +724,12 @@ void C_vt6203EC::M_45C2F0(int player, int state)
 // row with a player index set that player's palette colour and draw the entry
 // shape at (x+0x32, y+row*0x1e+0x43); post-draw the panel.
 MATCH_FUNC(0x45CD80)
-void C_vt6203EC::M_45CD80()
+void C_vt6203EC::DrawRows_45CD80()
 {
     Draw_4A2F40();
     if (entry_898 == 0)
         return;
-    C_vt62D238* world = g_6645c4->field_41c;
+    C_vt62D238* world = g_6645c4->world_41C;
     slot_10(0);
     int y = 0;
     int* p = voter_8bc;
@@ -742,7 +742,7 @@ void C_vt6203EC::M_45CD80()
         if (pal == 0)
             continue;
         sub_619860(pal->field_c);
-        entry_898->Draw_51EFF0(field_20, field_0c + 0x32, field_10 + y + 0x43, 0, 0);
+        entry_898->Draw_51EFF0(render_area_20, x_0c + 0x32, y_10 + y + 0x43, 0, 0);
     }
     slot_11();
 }
@@ -751,19 +751,19 @@ void C_vt6203EC::M_45CD80()
 // chat line to the history list; keep the list under 100 lines and, if the
 // last line is the current one, scroll the view to the end.
 MATCH_FUNC(0x45CE10)
-void C_vt6203EC::M_45CE10(int a1)
+void C_vt6203EC::AddChat_45CE10(int a1)
 {
     if (g_6645c4->Get9A9_4217B0() != 0)
         return;
-    int c = list_890->M_4BCE40();
+    int c = list_890->GetLineCount_4BCE40();
     int flag;
-    if (c > 0 && (int)list_890->field_102 == c - 1)
+    if (c > 0 && (int)list_890->bottomLine_102 == c - 1)
         flag = 1;
     else
         flag = 0;
     if (c >= 0x64)
-        list_890->M_4BD310(0);
-    list_890->M_4BA810(g_664524->M_422CE0(a1), 0, 0);
+        list_890->RemoveLine_4BD310(0);
+    list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(a1), 0, 0);
     if (flag)
-        list_890->M_4BBF20(7, 0, 1);
+        list_890->Scroll_4BBF20(7, 0, 1);
 }

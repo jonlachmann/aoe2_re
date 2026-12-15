@@ -30,9 +30,9 @@ public:
     C_cluster_522D20(int a1, int a2, int a3);           // 0x522C70
     C_cluster_522D20* M_522C70(int a1, int a2, int a3); // 0x522C70 same body, named
     ~C_cluster_522D20();                                // 0x522CD0
-    void M_522CD0();                                    // 0x522CD0 same body, named
-    void M_522D20(int a1);                              // 0x522D20
-    void* M_522D90();                                   // 0x522D90
+    void Free_522CD0();                                    // 0x522CD0 same body, named
+    void Grow_522D20(int a1);                              // 0x522D20
+    void* Pop_522D90();                                   // 0x522D90
     void M_522E90();                                    // 0x522E90 reset
     void Hook_5DC590(int a1);                           // 0x5DC590 grow
     void M_5DCC30();                                    // 0x5DCC30

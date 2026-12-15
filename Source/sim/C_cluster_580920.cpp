@@ -10,7 +10,7 @@
 // 0x580AF0 — 1 when a2 is one of the 50 tracked records' ids (+0x564,
 // stride 0x18).
 MATCH_FUNC(0x580AF0)
-int C_vt629C5C::M_580AF0(int a2)
+int C_vt629C5C::IsTracked_580AF0(int a2)
 {
     int result = 0;
     int* p = (int*)((char*)this + 0x564);

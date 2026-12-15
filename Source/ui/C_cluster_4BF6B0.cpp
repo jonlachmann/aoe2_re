@@ -27,7 +27,7 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
     {
         tiles = (MapTile4BF6B0**)((S47GetBulk*)map)->Get_47D9E0();
         width = ((S47D9F0*)map)->Get_47D9F0();
-        height = ((C_cluster_47DA00*)map)->Get_47DA00();
+        height = ((C_cluster_47DA00*)map)->GetX_47DA00();
         width_m1 = width - 1;
         height_m1 = height - 1;
     }
@@ -52,7 +52,7 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
     else
     {
         ((C_cluster_4BF6B0*)field_04)->AddChild_4BF410(this);
-        ((C_cluster_4BF6B0*)field_04)->M_4BF670(&pool_28, &pool_2c, &cells_30, &rows);
+        ((C_cluster_4BF6B0*)field_04)->GetPools_4BF670(&pool_28, &pool_2c, &cells_30, &rows);
     }
     return this;
 }
@@ -150,7 +150,7 @@ char C_cluster_4BF6B0::Run_4BF310()
     for (T4BF310Link* l = (T4BF310Link*)children; l; l = l->next)
     {
         if (g_664520)
-            g_664520->M_427120();
+            g_664520->ReceivePump_427120();
         if (!l->obj->slot_04())
             return 0;
         ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x6539f4, rand_5FCA45());
@@ -161,7 +161,7 @@ char C_cluster_4BF6B0::Run_4BF310()
 // 0x4BF410 — prepend a child object to the +0x08 GridLink list, returning
 // false for a null payload.
 MATCH_FUNC(0x4BF410)
-char C_cluster_4BF6B0::AddChild_4BF410(void* obj)
+char C_cluster_4BF6B0::AddChild_4BF410(C_cluster_4BF6B0* obj)
 {
     if (!obj)
         return 0;
@@ -175,7 +175,7 @@ char C_cluster_4BF6B0::AddChild_4BF410(void* obj)
 // 0x4BF450 — unlink the child GridLink whose +0 payload equals obj and free it.
 // `gone = children` (not `= n`) keeps the original's `mov eax,[edx+4]`.
 MATCH_FUNC(0x4BF450)
-char C_cluster_4BF6B0::Remove_4BF450(void* obj)
+char C_cluster_4BF6B0::Remove_4BF450(C_cluster_4BF6B0* obj)
 {
     GridLink4BF6B0* gone = 0;
     GridLink4BF6B0* n = children;
@@ -270,7 +270,7 @@ void C_cluster_4BF6B0::SetMap_4BF610(void* m)
     if (m) {
         tiles = (MapTile4BF6B0**)((S47GetBulk*)map)->Get_47D9E0();
         width = ((S47D9F0*)map)->Get_47D9F0();
-        height = ((C_cluster_47DA00*)map)->Get_47DA00();
+        height = ((C_cluster_47DA00*)map)->GetX_47DA00();
         width_m1 = width - 1;
         height_m1 = height - 1;
         Propagate_4BF5F0();
@@ -287,20 +287,20 @@ void C_cluster_4BF6B0::SetMap_4BF610(void* m)
 // 0x4BF670 — copy the four +0x28/+0x2C/+0x30/+0x34 pool pointers through the
 // four out pointers when each out argument is non-null.
 MATCH_FUNC(0x4BF670)
-void C_cluster_4BF6B0::M_4BF670(void* a1, void* a2, void* a3, void* a4)
+void C_cluster_4BF6B0::GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF6B0*** a4)
 {
     if (a1)
-        *(int**)a1 = pool_28;
+        *a1 = pool_28;
     if (a2)
-        *(int**)a2 = pool_2c;
+        *a2 = pool_2c;
     if (a3)
-        *(int**)a3 = cells_30;
+        *a3 = cells_30;
     if (a4)
-        *(GridNode4BF6B0***)a4 = rows;
+        *a4 = rows;
 }
 
 MATCH_FUNC(0x4BF6B0)
-void C_cluster_4BF6B0::Set_4BF6B0(int* out)
+void C_cluster_4BF6B0::InitNode_4BF6B0(int* out)
 {
     *(int*)out = -1;
     *(int*)((char*)out + 4) = -1;
@@ -381,7 +381,7 @@ void C_cluster_4BF6B0::ClearLinks_4BF840()
 // 0x4BF6E0 — detach the node from the list headed by its owner: clear the
 // successor's prev link and the node's next link.
 MATCH_FUNC(0x4BF6E0)
-void C_cluster_4BF6B0::M_4BF6E0(GridNode4BF6B0* n)
+void C_cluster_4BF6B0::Detach_4BF6E0(GridNode4BF6B0* n)
 {
     GridNode4BF6B0* q = n->next;
     if (q != 0)
@@ -394,12 +394,12 @@ void C_cluster_4BF6B0::M_4BF6E0(GridNode4BF6B0* n)
 // 0x4BF980 — compute one placement through 4BF9D0 on a freshly initialised
 // 0x18 node, detach the node from the caller's list, return the 4BF9D0 result.
 MATCH_FUNC(0x4BF980)
-char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
+char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a5)
 {
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
-    char r = M_4BF9D0(&node, a1, a2, a3, a4, a5);
-    M_4BF6E0(&node);
+    InitNode_4BF6B0((int*)&node);
+    char r = FindPath_4BF9D0(&node, a1, a2, a3, a4, a5);
+    Detach_4BF6E0(&node);
     return r;
 }
 
@@ -422,7 +422,7 @@ char C_cluster_4BF6B0::M_4BF980(int a1, int a2, int a3, int a4, int a5)
 #define BF_COST ((float*)a5)
 #pragma intrinsic(memset)
 WIP_FUNC(0x4BF9D0)
-char C_cluster_4BF6B0::M_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
+char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
 {
     float g = 0;
     int wm1 = width - 1;
@@ -688,7 +688,7 @@ char C_cluster_4BF6B0::M_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a
 // Row pointer in the outer for (init `p = &tiles[y0][x0], yy = y0`, step
 // `yy++, p = &tiles[yy][x0]`) as in 0x4C2790, three separate early returns.
 MATCH_FUNC(0x4C26C0)
-char C_cluster_4BF6B0::M_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius)
+char C_cluster_4BF6B0::CheckBox_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius)
 {
     MapTile4BF6B0* p;
     int xi;
@@ -751,7 +751,7 @@ unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int r
         if (y1 >= h) y1 = h - 1;
         for (p = &rows[y0][x0], j = y0; j <= y1; j++, p = &rows[j][x0]) {
             for (i = x0; i <= x1; i++, p++) {
-                if (need == 0xff || p->b5 != need || p->b6 < minElev)
+                if (need == 0xff || p->terrain_5 != need || p->elevation_6 < minElev)
                     return 0;
             }
         }
@@ -766,7 +766,7 @@ unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int r
     if (y1 >= h) y1 = h - 1;
     for (p = &rows[y0][x0], j = y0; j <= y1; j++, p = &rows[j][x0]) {
         for (i = x0; i <= x1; i++, p++) {
-            if (p->b6 == terr)
+            if (p->elevation_6 == terr)
                 count++;
         }
     }
@@ -787,7 +787,7 @@ float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
 // equal the two arguments while the occupancy byte is zero, appending each
 // cell node to head; then propagate the head list through 4BF890.
 MATCH_FUNC(0x4C2A20)
-void C_cluster_4BF6B0::M_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation)
+void C_cluster_4BF6B0::CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation)
 {
     for (int y = 0; y < height; y++)
     {
@@ -798,14 +798,14 @@ void C_cluster_4BF6B0::M_4C2A20(GridNode4BF6B0* head, unsigned char terrain, uns
                 Insert_4BF7D0(head, &rows[y][x]);
         }
     }
-    M_4BF890(head);
+    TestShuffle_4BF890(head);
 }
 
 // 0x4C2AD0 — unlink every node in the square around (x,y) with radius r:
 // clamp x0/y0 to 0, x1 to width-1, then walk y0..x1 rows and x0..x1 columns
 // (the original reuses x1 as the row bound) and call Unlink_4BF810.
 MATCH_FUNC(0x4C2AD0)
-void C_cluster_4BF6B0::M_4C2AD0(int x, int y, int r)
+void C_cluster_4BF6B0::UnlinkSquare_4C2AD0(int x, int y, int r)
 {
     int x0 = x - r;
     int y0 = y - r;
@@ -845,12 +845,12 @@ extern float g_61c588;   // 0.5f
 // esi + a 50-count instead of the orig's (k+1)*0x18 stack offset IV. In-loop
 // `nodes[k+1]`, k from 1, b = a + 1, a/b both inside: 36-54.
 WIP_FUNC(0x4BF890)
-void C_cluster_4BF6B0::M_4BF890(GridNode4BF6B0* a1)
+void C_cluster_4BF6B0::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {
     GridNode4BF6B0 nodes[100];
     int k;
     for (k = 0; k < 100; k++)
-        Set_4BF6B0((int*)&nodes[k]);
+        InitNode_4BF6B0((int*)&nodes[k]);
     for (int pass = 2; pass != 0; pass--)
     {
         while (a1->next != 0)
@@ -880,7 +880,7 @@ void C_cluster_4BF6B0::M_4BF890(GridNode4BF6B0* a1)
 // bounds to 0 and the upper bounds to width-1/height-1, then for each row walk
 // the cell nodes from x0..x1 through Unlink_4BF810, stepping a node 0x18.
 MATCH_FUNC(0x4C4100)
-void C_cluster_4BF6B0::M_4C4100(int a1, int a2, int a3)
+void C_cluster_4BF6B0::UnlinkSquare2_4C4100(int a1, int a2, int a3)
 {
     int x0 = a1 - a3;
     int y0 = a2 - a3;
@@ -911,7 +911,7 @@ void C_cluster_4BF6B0::M_4C4100(int a1, int a2, int a3)
 // Matched by: two separate link stores (+0x10 first), x0/y0/x1/y1 in that
 // order, and one `c = &rows[y][x]` local passed to Insert and kept as p.
 MATCH_FUNC(0x4C3DB0)
-void C_cluster_4BF6B0::M_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5)
+void C_cluster_4BF6B0::CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5)
 {
     head->next = 0;
     head->prev = 0;
@@ -1051,9 +1051,9 @@ void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
     GridNode4BF6B0 node;
-    Set_4BF6B0((int*)&node);
+    InitNode_4BF6B0((int*)&node);
 
-    M_4C3DB0(&node, a2, a3, 0, tgt->size_18);
+    CollectOccupied_4C3DB0(&node, a2, a3, 0, tgt->size_18);
 
     int budget = tgt->count_0c;
     int scale = tgt->scale_10;
@@ -1100,7 +1100,7 @@ void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
             }
         }
     }
-    M_4BF6E0(&node);
+    Detach_4BF6E0(&node);
 }
 
 
@@ -1110,7 +1110,7 @@ void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
 // +0x2C cell, then pushes each of the four neighbours inside the radius-
 // a1->size_18 box that the tile's slot 0x24 accepts, keyed by rand().
 MATCH_FUNC(0x4C4DD0)
-void C_cluster_4BF6B0::M_4C4DD0(int a1, int a2, int a3, int a4)
+void C_cluster_4BF6B0::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
     S4C4C00Obj* obj = (S4C4C00Obj*)a4;
@@ -1118,7 +1118,7 @@ void C_cluster_4BF6B0::M_4C4DD0(int a1, int a2, int a3, int a4)
     GridNode4BF6B0 node;
     node.next = 0;
     node.prev = 0;
-    Set_4BF6B0((int*)&node);
+    InitNode_4BF6B0((int*)&node);
     Insert_4BF7D0(&node, &rows[a3][a2]);
     int r = tgt->size_18;
     int x0 = a2 - r;
@@ -1171,5 +1171,5 @@ void C_cluster_4BF6B0::M_4C4DD0(int a1, int a2, int a3, int a4)
         if (y < y1 && !tile->V24(obj, fx, fy + 1.0f, 0, 0, 1, 1, 1, 0, 1, 0, 1))
             Push_4BF700_alias(&node, x, y + 1, 0, (float)rand_5FCA45());
     }
-    M_4BF6E0(&node);
+    Detach_4BF6E0(&node);
 }

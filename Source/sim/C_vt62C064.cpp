@@ -110,7 +110,7 @@ C_vt62C064_5AD270::C_vt62C064_5AD270()
     f1e4 = 0;
     f1e8 = 0;
     field_00 = 0x62c064;
-    field_80 = 0;
+    handle_mouse_80 = 0;
     f1a8 = 0xc;
     f1bc = 0;
     for (int i = 0; i < 10; i++) {
@@ -256,7 +256,7 @@ int C_vt62C064::SetShape_5ADE70(char* name)
         return 0;
     shape_154 = new T51E7F0Entry(name, -1);
     int y0, y1, x0, x1;
-    shape_154->M_51EB90(&x0, &y0, &x1, &y1, 0);
+    shape_154->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
     w_158 = (unsigned short)(x1 - x0 + 1);
     h_15a = (unsigned short)(y1 - y0 + 1);
     return 1;
@@ -275,7 +275,7 @@ extern void* __cdecl sub_5F8F60(int size);                          // operator 
 // new entry is dropped when valid_14 is 0; then it reads the frame corners
 // (0x51EB90) into +0x158/+0x15A. No marker draw loop here.
 MATCH_FUNC(0x5ADF80)
-int C_vt62C064::M_5ADF80(char* name, int a2)
+int C_vt62C064::SetBackgroundShape_5ADF80(char* name, int a2)
 {
     int y0, y1, x0, x1;
     T51E7F0Entry* old = shape_154;
@@ -301,7 +301,7 @@ int C_vt62C064::M_5ADF80(char* name, int a2)
         shape_154 = 0;
     }
     if (shape_154 != 0) {
-        shape_154->M_51EB90(&x0, &y0, &x1, &y1, 0);
+        shape_154->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
         w_158 = (unsigned short)(x1 - x0 + 1);
         h_15a = (unsigned short)(y1 - y0 + 1);
         return 1;
@@ -314,7 +314,7 @@ int C_vt62C064::M_5ADF80(char* name, int a2)
 // T51E7F0Entry(name, -1), read its frame corners through 0x51EB90 and store
 // the +1 sizes; then draw every legend marker (0x5AF760). Empty name returns 0.
 MATCH_FUNC(0x5AE130)
-int C_vt62C064::M_5AE130(char* name)
+int C_vt62C064::SetMarkerShape_5AE130(char* name)
 {
     T51E7F0Entry* old = shape_15c;
     if (old != 0) {
@@ -328,13 +328,13 @@ int C_vt62C064::M_5AE130(char* name)
         return 0;
     shape_15c = new T51E7F0Entry(name, -1);
     int y0, y1, x0, x1;
-    shape_15c->M_51EB90(&x0, &y0, &x1, &y1, 0);
+    shape_15c->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
     w_160 = (unsigned short)(x1 - x0 + 1);
     h_162 = (unsigned short)(y1 - y0 + 1);
     for (int i = 0; i < count_1e4; i++) {
         S5B0870* m = items_1e8[i];
         if (m != 0)
-            M_5AF760(m);
+            MarkerLabels_5AF760(m);
     }
     return 1;
 }
@@ -347,7 +347,7 @@ int C_vt62C064::M_5AE130(char* name)
 // is 0; then it reads the frame corners (0x51EB90) into +0x160/+0x162 and draws
 // every legend marker (0x5AF760).
 MATCH_FUNC(0x5AE260)
-int C_vt62C064::M_5AE260(char* name, int a2)
+int C_vt62C064::SetMarkerShapeX_5AE260(char* name, int a2)
 {
     int y0, y1, x0, x1;
     T51E7F0Entry* old = shape_15c;
@@ -373,13 +373,13 @@ int C_vt62C064::M_5AE260(char* name, int a2)
         shape_15c = 0;
     }
     if (shape_15c != 0) {
-        shape_15c->M_51EB90(&x0, &y0, &x1, &y1, 0);
+        shape_15c->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
         w_160 = (unsigned short)(x1 - x0 + 1);
         h_162 = (unsigned short)(y1 - y0 + 1);
         for (int i = 0; i < count_1e4; i++) {
             S5B0870* m = items_1e8[i];
             if (m != 0)
-                M_5AF760(m);
+                MarkerLabels_5AF760(m);
         }
         return 1;
     }
@@ -391,46 +391,46 @@ int C_vt62C064::M_5AE260(char* name, int a2)
 // with 1.
 
 MATCH_FUNC(0x5AE440)
-void C_vt62C064::M_5AE440(void* a, int b, int c)
+void C_vt62C064::SetFont1_5AE440(void* a, int b, int c)
 {
     font_100 = a;
     line_h_104 = b;
-    field_108 = c;
-    slot_08(1);
+    c_108 = c;
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x5AE470)
-void C_vt62C064::M_5AE470(void* a, int b, int c)
+void C_vt62C064::SetFont2_5AE470(void* a, int b, int c)
 {
     font_10c = a;
-    field_110 = b;
-    field_114 = c;
-    slot_08(1);
+    h_110 = b;
+    c_114 = c;
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x5AE4A0)
-void C_vt62C064::M_5AE4A0(void* a, int b, int c)
+void C_vt62C064::SetFont3_5AE4A0(void* a, int b, int c)
 {
     font_118 = a;
-    field_11c = b;
-    field_120 = c;
-    slot_08(1);
+    h_11c = b;
+    c_120 = c;
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x5AE4D0)
-void C_vt62C064::M_5AE4D0(void* a, int b, int c)
+void C_vt62C064::SetFont4_5AE4D0(void* a, int b, int c)
 {
     font_124 = a;
-    field_128 = b;
-    field_12c = c;
-    slot_08(1);
+    h_128 = b;
+    c_12c = c;
+    SetRedraw_20(1);
 }
 
 
 MATCH_FUNC(0x5AE500)
 void C_vt62C064::Set_5AE500(int a, unsigned char b)
 {
-    field_16c = a;
+    fillColor_16c = a;
     field_170 = b;
 }
 
@@ -440,46 +440,46 @@ void C_vt62C064::Set_5AE500(int a, unsigned char b)
 // (184..189); any other mode just unlocks. The whole rect is +0x0C/+0x10/
 // +0x14/+0x18. Mode 0 and a failed lock return directly.
 MATCH_FUNC(0x5AE520)
-void C_vt62C064::M_5AE520()
+void C_vt62C064::DrawBorder_5AE520()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
-    if (field_180 == 0)
+    if (frameMode_180 == 0)
         return;
-    if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_frame", 1))
+    if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_frame", 1))
         return;
-    switch (field_180) {
+    switch (frameMode_180) {
     case 1:
-        b->field_20->FrameRect_461130(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_178);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->FrameRect_461130(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, frameColor_178);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 2:
-        b->field_20->Bevel2_461590(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_189, field_184);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Bevel2_461590(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_184);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 3:
-        b->field_20->Bevel3_461640(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_189, field_188, field_185, field_184);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Bevel3_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_188, bevel_185, bevel_184);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 4:
-        b->field_20->Bevel6_461760(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_189, field_188, field_187,
-                                   field_186, field_185, field_184);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Bevel6_461760(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_188, bevel_187,
+                                   bevel_186, bevel_185, bevel_184);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 5:
-        b->field_20->Bevel2_461590(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_184, field_189);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Bevel2_461590(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_189);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 6:
-        b->field_20->Bevel3_461640(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_184, field_185, field_188, field_189);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Bevel3_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_185, bevel_188, bevel_189);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 7:
-        b->field_20->Bevel6_461760(b->field_0c, b->field_10, b->field_0c + b->field_14 - 1, b->field_10 + b->field_18 - 1, field_184, field_185, field_186,
-                                   field_187, field_188, field_189);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Bevel6_461760(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_185, bevel_186,
+                                   bevel_187, bevel_188, bevel_189);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     default:
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     }
 }
@@ -495,15 +495,15 @@ void C_vt62C064::Draw_5AE710()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
     b->Draw_4A0A50();
-    b->field_38 = 0;
-    if (!b->field_20 || !b->field_70 || !b->field_6c)
+    b->need_redraw_38 = 0;
+    if (!b->render_area_20 || !b->visible_70 || !b->active_6c)
         return;
     b->slot_10(0);
-    M_5AEAA0();
-    M_5AE520();
-    M_5AE770();
-    M_5AFE40();
-    M_5B0220();
+    DrawBackground_5AEAA0();
+    DrawBorder_5AE520();
+    DrawAxis_5AE770();
+    DrawTimeline_5AFE40();
+    DrawSpecialEvent_5B0220();
     M_5AEC30();
     b->slot_11();
 }
@@ -529,48 +529,48 @@ struct T5AE770Fields {
     unsigned char line_141;        // +0x141 second bar colour
 };
 MATCH_FUNC(0x5AE770)
-void C_vt62C064::M_5AE770()
+void C_vt62C064::DrawAxis_5AE770()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
     T5AE770View* v = (T5AE770View*)this;
     T5AE770Fields* f = (T5AE770Fields*)this;
     char buf[100];
-    if (b->field_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
-        b->field_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
+    if (b->render_area_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
+        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
                                      v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19, line_140);
-        b->field_20->FillRect_461490(v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19,
+        b->render_area_20->FillRect_461490(v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + 0x19,
                                      v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + field_1a0 + 0x19, line_140);
-        b->field_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + field_1a0 + 0x15,
+        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + field_1a0 + 0x15,
                                      v->Get_47DA00() + field_19c + 0x22, v->Get_49F620() + field_1a0 + 0x19, f->line_141);
-        b->field_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
+        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0x23, v->Get_49F620() + 0x19,
                                      v->Get_47DA00() + 0x27, v->Get_49F620() + field_1a0 + 0x19, f->line_141);
-        b->field_20->FillRect_461490(v->Get_47DA00() + 0xa, v->Get_49F620() + 0x19,
+        b->render_area_20->FillRect_461490(v->Get_47DA00() + 0xa, v->Get_49F620() + 0x19,
                                      v->Get_47DA00() + 0x23, v->Get_49F620() + 0x1a, f->line_141);
-        b->field_20->Unlock_45FE10("tpnl_tml::draw_axis");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_axis");
     }
-    if (b->field_20->GetDC_45FE50("tpnl_tml::draw_axis")) {
-        SetBkMode(b->field_20->field_38, 1);
-        void* old = SelectObject(b->field_20->field_38, f->font_100);
+    if (b->render_area_20->GetDC_45FE50("tpnl_tml::draw_axis")) {
+        SetBkMode(b->render_area_20->dc_38, 1);
+        void* old = SelectObject(b->render_area_20->dc_38, f->font_100);
         if (Hook_4A2140(0x2c57, buf, 100)) {
             int x = v->Get_47DA00() + 8;
             int y = v->Get_49F620() + field_1a0 + 0x1d;
-            SetTextColor(b->field_20->field_38, text_color_144);
-            TextOutA(b->field_20->field_38, x, y, buf, strlen(buf));
+            SetTextColor(b->render_area_20->dc_38, text_color_144);
+            TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c56, buf, 100)) {
             int x = v->Get_47DA00() + 8;
             int y = v->Get_49F620() + field_1a0 + 0x2c;
-            SetTextColor(b->field_20->field_38, text_color_144);
-            TextOutA(b->field_20->field_38, x, y, buf, strlen(buf));
+            SetTextColor(b->render_area_20->dc_38, text_color_144);
+            TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c64, buf, 100)) {
             int x = v->Get_47DA00() + 0xa;
             int y = v->Get_49F620() + 6;
-            SetTextColor(b->field_20->field_38, text_color_144);
-            TextOutA(b->field_20->field_38, x, y, buf, strlen(buf));
+            SetTextColor(b->render_area_20->dc_38, text_color_144);
+            TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
         }
-        SelectObject(b->field_20->field_38, old);
-        b->field_20->ReleaseDC_45FEA0("tpnl_tml::draw_axis");
+        SelectObject(b->render_area_20->dc_38, old);
+        b->render_area_20->ReleaseDC_45FEA0("tpnl_tml::draw_axis");
     }
 }
 #endif
@@ -580,24 +580,24 @@ void C_vt62C064::M_5AE770()
 // paints the whole rect; otherwise the parent panel (+0x40) draws its own
 // background rect. A failed draw-area lock returns immediately.
 WIP_FUNC(0x5AEAA0)   // 400 vs 393: the rows=1 else arm is relocated past the body by /O2 value-range (original keeps it inline at 0x7b before the guard test) and the two draw temporaries rotate (original y->ecx/x->edx, ours y->eax/x->ecx); cols/prepare blocks are byte-exact, do-while guard/dec tails match
-void C_vt62C064::M_5AEAA0()
+void C_vt62C064::DrawBackground_5AEAA0()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
     if (shape_154 != 0) {
-        if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_background_shape", 1))
+        if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_background_shape", 1))
             return;
         int cols;
-        if ((short)w_158 >= b->field_14)
+        if ((short)w_158 >= b->width_14)
             cols = 1;
         else {
-            cols = b->field_14 / (short)w_158;
-            if ((short)cols * (short)w_158 < b->field_14)
+            cols = b->width_14 / (short)w_158;
+            if ((short)cols * (short)w_158 < b->width_14)
                 cols++;
         }
         int rows;
-        if ((short)h_15a < b->field_18) {
-            rows = b->field_18 / (short)h_15a;
-            if ((short)rows * (short)h_15a < b->field_18)
+        if ((short)h_15a < b->height_18) {
+            rows = b->height_18 / (short)h_15a;
+            if ((short)rows * (short)h_15a < b->height_18)
                 rows++;
         } else
             rows = 1;
@@ -609,9 +609,9 @@ void C_vt62C064::M_5AEAA0()
                     int col = 0;
                     int n = (short)cols;
                     do {
-                        shape_154->Draw_51EFF0(b->field_20,
-                                               b->field_0c + col * (short)w_158,
-                                               b->field_10 + row * (short)h_15a, 0, 0);
+                        shape_154->Draw_51EFF0(b->render_area_20,
+                                               b->x_0c + col * (short)w_158,
+                                               b->y_10 + row * (short)h_15a, 0, 0);
                         col++;
                         n--;
                     } while (n);
@@ -620,23 +620,23 @@ void C_vt62C064::M_5AEAA0()
                 left--;
             } while (left);
         }
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_background_shape");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_background_shape");
         return;
     }
-    if (field_16c != 0) {
-        if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_background_fill", 1))
+    if (fillColor_16c != 0) {
+        if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_background_fill", 1))
             return;
-        b->field_20->FillRect_461490(b->field_0c, b->field_10,
-                                     b->field_0c + b->field_14 - 1,
-                                     b->field_10 + b->field_18 - 1, field_170);
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_background_fill");
+        b->render_area_20->FillRect_461490(b->x_0c, b->y_10,
+                                     b->x_0c + b->width_14 - 1,
+                                     b->y_10 + b->height_18 - 1, field_170);
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_background_fill");
         return;
     }
-    if (field_40 != 0) {
-        if (field_180 >= 2 && field_180 <= 7) {
-            field_40->DrawBackground_3C(&field_24[0]);
-        } else if (field_40->field_84 == 0) {
-            field_40->DrawBackground_34(&field_24[0]);
+    if (parent_40 != 0) {
+        if (frameMode_180 >= 2 && frameMode_180 <= 7) {
+            parent_40->DrawBackground_3C(&clip_rect_24[0]);
+        } else if (parent_40->just_drawn_84 == 0) {
+            parent_40->DrawBackground_34(&clip_rect_24[0]);
         }
     }
 }
@@ -661,13 +661,13 @@ void C_vt62C064::M_5AEC30()
     int x = v->Get_47DA00() + 17;
     int step = (v->Get_5C07A0() - 27) / 7;
     int y = v->Get_5C05A0() + v->Get_49F620() - 26;
-    shape_15c->Draw_51EFF0(b->field_20, x, y, 0, 0);
-    shape_15c->Draw_51EFF0(b->field_20, x + step, y, 1, 0);
-    shape_15c->Draw_51EFF0(b->field_20, x + step * 2, y, 2, 0);
-    shape_15c->Draw_51EFF0(b->field_20, x + step * 2 + step, y, 7, 0);
-    shape_15c->Draw_51EFF0(b->field_20, x + step * 4, y, 8, 0);
-    shape_15c->Draw_51EFF0(b->field_20, x + step * 4 + step, y, 3, 0);
-    shape_15c->Draw_51EFF0(b->field_20, x + step * 3 * 2, y, 9, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x, y, 0, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x + step, y, 1, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x + step * 2, y, 2, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x + step * 2 + step, y, 7, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x + step * 4, y, 8, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x + step * 4 + step, y, 3, 0);
+    shape_15c->Draw_51EFF0(b->render_area_20, x + step * 3 * 2, y, 9, 0);
 }
 
 MATCH_FUNC(0x5AED50)
@@ -699,9 +699,9 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
     C_vt621F6C* b = (C_vt621F6C*)this;
     int fill;
     int edge;
-    unsigned int r = GetNearestPaletteIndex(*(void**)(b->field_20->field_00 + 8), 0xffffff);
-    if (player >= 0 && player <= field_1c8) {
-        T5AED70Player* p = (T5AED70Player*)g_6645c4->field_41c->players_4c[player];
+    unsigned int r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), 0xffffff);
+    if (player >= 0 && player <= lastPlayer_1c8) {
+        T5AED70Player* p = (T5AED70Player*)g_6645c4->world_41C->players_4c[player];
         if (p) {
             Colors_5B0DB0(p->civ_158->color_4, &fill, &edge);
             int c;
@@ -716,7 +716,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
                 c = fill;
                 break;
             }
-            r = GetNearestPaletteIndex(*(void**)(b->field_20->field_00 + 8), c);
+            r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), c);
         }
     }
     return r;
@@ -733,10 +733,10 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 struct T5AEE00Player { char pad_00[0x1674]; S5398D0* res_1674; };
-static inline C_vt62D238* T5AEE00W() { return g_6645c4->field_41c; }
+static inline C_vt62D238* T5AEE00W() { return g_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
 WIP_FUNC(0x5AEE00)   // 624 vs 625: the 0x5398D0 call matches with the world getter; left: const 1 colours ecx (ralog: the Find result temp and i hold eax), original eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, first/sub order, permute 6x60)
-void C_vt62C064::M_5AEE00()
+void C_vt62C064::FillColumns_5AEE00()
 {
     int out;
     float skipf = 0.0f;
@@ -770,7 +770,7 @@ void C_vt62C064::M_5AEE00()
         if (col >= field_1cc)
             break;
         int any = 0;
-        for (int p = 1; p < field_1c8; p++) {
+        for (int p = 1; p < lastPlayer_1c8; p++) {
             if (((T5AEE00Player*)T5AEE00W()->players_4c[p])->res_1674->Find_5398D0(i, &out))
                 any = 1;
         }
@@ -786,8 +786,8 @@ void C_vt62C064::M_5AEE00()
             skipped++;
             cnt = 0;
         } else {
-            M_5AF080(i, col, first);
-            M_5AF320(col, x);
+            FillColumn_5AF080(i, col, first);
+            ColumnBars_5AF320(col, x);
             int w = sc;
             acc2 += frac2;
             if (acc2 >= 1.0) {
@@ -805,7 +805,7 @@ void C_vt62C064::M_5AEE00()
             col++;
         }
     }
-    M_5AF540();
+    BuildLegend_5AF540();
 }
 #endif
 
@@ -831,16 +831,16 @@ public:
     ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
 };
 struct T5AF080Player { char pad_00[0x1674]; S538660* res_1674; };
-static inline C_vt62D238* T5AF080W() { return g_6645c4->field_41c; }
+static inline C_vt62D238* T5AF080W() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5AF080)
-void C_vt62C064::M_5AF080(int entry, int col, int first)
+void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 {
     T5AF080Ev ev;
     float a;
     float b;
     int total = 0;
     int p;
-    for (p = 1; p < field_1c8; p++) {
+    for (p = 1; p < lastPlayer_1c8; p++) {
         ((T5AF080Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
         total += (int)(a + b);
     }
@@ -848,7 +848,7 @@ void C_vt62C064::M_5AF080(int entry, int col, int first)
         field_1b4 = total;
         field_1b8 = entry;
     }
-    for (p = 1; p < field_1c8; p++) {
+    for (p = 1; p < lastPlayer_1c8; p++) {
         int ix = (p - 1) * cols_1d8 + col;
         S5B0910* r = items_1e0[ix];
         ((T5AF080Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
@@ -905,14 +905,14 @@ void C_vt62C064::M_5AF080(int entry, int col, int first)
 // last row takes the remaining height when any row below it is non-empty. The
 // record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
 WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
-int C_vt62C064::M_5AF320(int col, int x)
+int C_vt62C064::ColumnBars_5AF320(int col, int x)
 {
     if (col < 0 || col >= cols_1d8)
         return 0;
     float acc = 0.0f;
     float gh = (float)bottom_198;
     int y = 0;
-    for (int p = 1; p < field_1c8; p++) {
+    for (int p = 1; p < lastPlayer_1c8; p++) {
         int cols = cols_1d8;
         S5B0910** items = items_1e0;
         S5B0910* r = items[(p - 1) * cols + col];
@@ -940,7 +940,7 @@ int C_vt62C064::M_5AF320(int col, int x)
                     hi = 0;
             }
         }
-        int k = field_1c8 - 1;
+        int k = lastPlayer_1c8 - 1;
         if (p == k) {
             for (; k >= 1; k--) {
                 int v = items[(k - 1) * cols + col]->field_14;
@@ -996,12 +996,12 @@ public:
 };
 struct T5AF540Player { char pad_00[0x155]; unsigned char color_155; };
 MATCH_FUNC(0x5AF540)
-int C_vt62C064::M_5AF540()
+int C_vt62C064::BuildLegend_5AF540()
 {
     int total = 0;
     int c;
     for (c = 0; c < cols_1d8; c++) {
-        for (int p = 1; p < field_1c8; p++) {
+        for (int p = 1; p < lastPlayer_1c8; p++) {
             S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
             for (int k = 0; k < r->count_28; k++) {
                 if (r->items_2c[k] != 0)
@@ -1015,7 +1015,7 @@ int C_vt62C064::M_5AF540()
         items_1e8[i] = 0;
     int idx = 0;
     for (c = 0; c < cols_1d8; c++) {
-        for (int p = 1; p < field_1c8; p++) {
+        for (int p = 1; p < lastPlayer_1c8; p++) {
             S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
             T5AF540Player* pl = (T5AF540Player*)T5AF080W()->players_4c[p];
             for (int k = 0; k < r->count_28; k++) {
@@ -1031,7 +1031,7 @@ int C_vt62C064::M_5AF540()
                     m->value_18 = r->field_08;
                     m->rec_00 = e;
                     r->items_2c[k] = 0;
-                    M_5AF760((S5B0870*)m);
+                    MarkerLabels_5AF760((S5B0870*)m);
                     items_1e8[idx] = (S5B0870*)m;
                     idx++;
                 }
@@ -1064,7 +1064,7 @@ public:
     int M_5AF950(S5B0870* m);
 };
 MATCH_FUNC(0x5AF760)
-int C_vt62C064::M_5AF760(S5B0870* mk)
+int C_vt62C064::MarkerLabels_5AF760(S5B0870* mk)
 {
     T5AF760Marker* m = (T5AF760Marker*)mk;
     char buf[0x32];
@@ -1120,7 +1120,7 @@ int C_vt62C064::M_5AF760(S5B0870* mk)
         sub_5FCE14(m->text_40, "%ld", m->value_18);
         m->len_3c = strlen(m->text_40);
         int h = 0;
-        int t = g_6645c4->field_41c->file_26c[0] * m->time_04;
+        int t = g_6645c4->world_41C->file_26c[0] * m->time_04;
         int mn = 0;
         if (t > 59) {
             mn = t / 60;
@@ -1373,12 +1373,12 @@ float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
 // wider than one step the band heights are interpolated (0x5AFDB0) and the
 // rounding error is carried down the stack.
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
-void C_vt62C064::M_5AFE40()
+void C_vt62C064::DrawTimeline_5AFE40()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
     if (!enabled_1c0)
         return;
-    if (!b->field_20->Lock_45FD90("tpnl_tml::new_draw_timeline", 1))
+    if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_timeline", 1))
         return;
     for (int c = 0; c < cols_1d8; c++) {
         int start;
@@ -1396,7 +1396,7 @@ void C_vt62C064::M_5AFE40()
         for (int k = 0; k < w; k++) {
             int y = top_190;
             float acc = 0.0f;
-            for (int p = 1; p < field_1c8; p++) {
+            for (int p = 1; p < lastPlayer_1c8; p++) {
                 S5B0910* ra;
                 S5B0910* rb;
                 if (c >= cols_1d8 - 1) {
@@ -1417,13 +1417,13 @@ void C_vt62C064::M_5AFE40()
                 }
                 if (scale_1a4 <= 1.0) {
                     if (mode_1c4 == 1) {
-                        b->field_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_4,
+                        b->render_area_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_4,
                                                   ra->rec_20->field_c, fill);
-                        b->field_20->VLine_461400(ra->rec_20->field_0,
+                        b->render_area_20->VLine_461400(ra->rec_20->field_0,
                                                   ra->rec_20->field_4 + ra->rec_20->field_c,
                                                   ra->rec_20->field_10, edge);
                     } else
-                        b->field_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_0,
+                        b->render_area_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_0,
                                                   ra->rec_20->field_8, fill);
                 } else if (mode_1c4 == 1) {
                     float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
@@ -1436,15 +1436,15 @@ void C_vt62C064::M_5AFE40()
                     int lim = bottom_198 + top_190;
                     if (y + hi > lim)
                         hi = lim - y;
-                    if (p >= field_1c8 - 1 && y + hi < lim)
+                    if (p >= lastPlayer_1c8 - 1 && y + hi < lim)
                         hi = lim - y;
                     int bc = rb->rec_20->field_c;
                     int e = (int)Lerp_5AFDB0(ra->rec_20->field_c, bc, w, k);
                     if (e < 1 && bc > 0)
                         e = 1;
                     int x = start + k;
-                    b->field_20->VLine_461400(x, y, e, fill);
-                    b->field_20->VLine_461400(x, e + y, hi - e, edge);
+                    b->render_area_20->VLine_461400(x, y, e, fill);
+                    b->render_area_20->VLine_461400(x, e + y, hi - e, edge);
                     y += hi;
                 } else {
                     float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
@@ -1457,15 +1457,15 @@ void C_vt62C064::M_5AFE40()
                     int lim = bottom_198 + top_190;
                     if (y + hi > lim)
                         hi = lim - y;
-                    if (p >= field_1c8 - 1 && y + hi < lim)
+                    if (p >= lastPlayer_1c8 - 1 && y + hi < lim)
                         hi = lim - y;
-                    b->field_20->VLine_461400(start + k, y, hi, fill);
+                    b->render_area_20->VLine_461400(start + k, y, hi, fill);
                     y += hi;
                 }
             }
         }
     }
-    b->field_20->Unlock_45FE10("tpnl_tml::new_draw_timeline");
+    b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_timeline");
 }
 
 // 0x5B0220 — draw the special-event markers: per event kind a marker line
@@ -1478,30 +1478,30 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 MATCH_FUNC(0x5B0220)
-void C_vt62C064::M_5B0220()
+void C_vt62C064::DrawSpecialEvent_5B0220()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
     if (!enabled_1c0)
         return;
-    if (b->field_20->Lock_45FD90("tpnl_tml::new_draw_special_event", 1)) {
+    if (b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_special_event", 1)) {
         for (int i = 0; i < count_1e4; i++) {
             S5B0870* m = items_1e8[i];
             if (m) {
                 short frame;
                 switch (m->rec_00->key_00) {
                 case 0:
-                    b->field_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
+                    b->render_area_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
                     frame = 0;
                     break;
                 case 1:
-                    b->field_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
+                    b->render_area_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
                     frame = 1;
                     break;
                 case 10:
                     frame = 1;
                     break;
                 case 2:
-                    b->field_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
+                    b->render_area_20->VLine_461400(m->x_08, m->y_0c, m->len_10, line_140);
                     frame = 2;
                     break;
                 case 4:
@@ -1536,30 +1536,30 @@ void C_vt62C064::M_5B0220()
                     break;
                 }
                 if (m->icon_ac == 1)
-                    shape_15c->Draw_51EFF0(b->field_20, m->icon_x_24, m->icon_y_28, frame, 0);
+                    shape_15c->Draw_51EFF0(b->render_area_20, m->icon_x_24, m->icon_y_28, frame, 0);
             }
         }
-        b->field_20->Unlock_45FE10("tpnl_tml::new_draw_special_event");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_special_event");
     }
-    if (b->field_20->GetDC_45FE50("tpnl_tml::new_draw_special_event")) {
-        SetBkMode(b->field_20->field_38, 1);
-        void* old = SelectObject(b->field_20->field_38, font_10c);
+    if (b->render_area_20->GetDC_45FE50("tpnl_tml::new_draw_special_event")) {
+        SetBkMode(b->render_area_20->dc_38, 1);
+        void* old = SelectObject(b->render_area_20->dc_38, font_10c);
         for (int j = 0; j < count_1e4; j++) {
             S5B0870* m = items_1e8[j];
             if (m && m->rec_00->key_00 == 3) {
                 int dy = m->rec_00->f08 ? -2 : 5;
-                SetTextColor(b->field_20->field_38, text_color_144);
+                SetTextColor(b->render_area_20->dc_38, text_color_144);
                 int x = m->x_08 - strlen(m->text_40) / 2 * line_h_104 + dy;
-                int y = b->M_49F620() + field_1a0 + 0x1d;
+                int y = b->GetY_49F620() + field_1a0 + 0x1d;
                 if (x > 0xb0) {
-                    TextOutA(b->field_20->field_38, x, y, m->text_40, strlen(m->text_40));
-                    int y2 = b->M_49F620() + field_1a0 + 0x2c;
-                    TextOutA(b->field_20->field_38, x, y2, m->text_78, strlen(m->text_78));
+                    TextOutA(b->render_area_20->dc_38, x, y, m->text_40, strlen(m->text_40));
+                    int y2 = b->GetY_49F620() + field_1a0 + 0x2c;
+                    TextOutA(b->render_area_20->dc_38, x, y2, m->text_78, strlen(m->text_78));
                 }
             }
         }
-        SelectObject(b->field_20->field_38, old);
-        b->field_20->ReleaseDC_45FEA0("tpnl_tml::new_draw_special_event");
+        SelectObject(b->render_area_20->dc_38, old);
+        b->render_area_20->ReleaseDC_45FEA0("tpnl_tml::new_draw_special_event");
     }
 }
 #endif
@@ -1574,7 +1574,7 @@ void C_vt62C064::M_5B0220()
 extern void* __cdecl sub_5F8F60(int size);        // operator new
 struct T5B0530Player { char pad_00[0x1674]; S538660* res_1674; };   // local view kept: TRIBE player +0x1674 only
 WIP_FUNC(0x5B0530)   // scratch-register rotation from the first free loop on (eax/edx), 1cc store scheduled before the 1dc store (tried: inline helpers, delete, new[], store orders, world getter)
-void C_vt62C064::M_5B0530()
+void C_vt62C064::Rebuild_5B0530()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
     if (items_1e0) {
@@ -1601,19 +1601,19 @@ void C_vt62C064::M_5B0530()
         sub_5F90B0(items_1e8);
         items_1e8 = 0;
     }
-    field_1c8 = g_6645c4->field_41c->player_count_48;
+    lastPlayer_1c8 = g_6645c4->world_41C->player_count_48;
     field_1b4 = 0;
     field_1b8 = 0;
-    int w = b->M_5C07A0() - 0x3d;
-    left_18c = b->M_47DA00() + 0x28;
-    top_190 = b->M_49F620() + 0x1a;
-    field_19c = b->M_5C07A0() - 0x37;
-    field_1a0 = b->M_5C05A0() - 0x62;
+    int w = b->GetWidth_5C07A0() - 0x3d;
+    left_18c = b->GetX_47DA00() + 0x28;
+    top_190 = b->GetY_49F620() + 0x1a;
+    field_19c = b->GetWidth_5C07A0() - 0x37;
+    field_1a0 = b->GetHeight_5C05A0() - 0x62;
     bottom_198 = field_1a0 - 5;
     right_194 = field_19c - 6;
     max_1b0 = 0;
-    for (int k = 1; k < field_1c8; k++) {
-        int n = ((C_vt621F6C*)((T5B0530Player*)g_6645c4->field_41c->players_4c[k])->res_1674)->M_49F620();
+    for (int k = 1; k < lastPlayer_1c8; k++) {
+        int n = ((C_vt621F6C*)((T5B0530Player*)g_6645c4->world_41C->players_4c[k])->res_1674)->GetY_49F620();
         if (max_1b0 < n)
             max_1b0 = n;
     }
@@ -1633,13 +1633,13 @@ void C_vt62C064::M_5B0530()
         skip_1d4 = 0;
     }
     cols_1d8 = steps_1ac;
-    count_1dc = (field_1c8 - 1) * steps_1ac;
+    count_1dc = (lastPlayer_1c8 - 1) * steps_1ac;
     field_1cc = cols_1d8;
     items_1e0 = (S5B0910**)sub_5F8F60(count_1dc * 4);
     for (int m = 0; m < count_1dc; m++)
         items_1e0[m] = new S5B0910;
-    M_5AEE00();
-    M_5B0C30();
+    FillColumns_5AEE00();
+    PlaceNames_5B0C30();
 }
 #endif
 
@@ -1810,7 +1810,7 @@ int S5B0910::Add_5B09E0(S5B0800* src)
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_vt622368.hpp"
 WIP_FUNC(0x5B0A90)   // regalloc: original keeps `this` in esi outside the font loop and shares the zero register with m8 (ebp); ours spills this and zero = esi (tried: decl orders, permute)
-int C_vt62C064::M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
                          int font, int a9, int a10, int a11)
 {
     int m4 = 0;
@@ -1818,7 +1818,7 @@ int C_vt62C064::M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, i
     int fonts[4];
     int ids[4];
     *out = (C_pnl_txt*)new C_pnl_txt_4B9F70;
-    if (*out != 0 && (*out)->field_dc == 0) {
+    if (*out != 0 && (*out)->error_dc == 0) {
         ids[0] = font;
         ids[1] = font;
         ids[2] = font;
@@ -1826,9 +1826,9 @@ int C_vt62C064::M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, i
         for (int i = 0; i < 4; i++) {
             int* f;
             if (ids[i] >= 0)
-                f = (int*)g_6645c4->Entry_41F6A0(ids[i]);
+                f = (int*)g_6645c4->Font_41F6A0(ids[i]);
             else
-                f = (int*)g_6645c4->Entry_41F6A0(10);
+                f = (int*)g_6645c4->Font_41F6A0(10);
             if (f) {
                 fonts[i] = f[0];
                 if (m4 <= f[1])
@@ -1838,25 +1838,25 @@ int C_vt62C064::M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, i
             } else
                 fonts[i] = 0;
         }
-        if ((*out)->M_4BA190(((C_vt621F6C*)this)->field_20, a1, x, y, w, h, fonts, m4, m8,
+        if ((*out)->Setup16_4BA190(((C_vt621F6C*)this)->render_area_20, a1, x, y, w, h, fonts, m4, m8,
                              0, 0, 0, 0, 0, 0, 0)) {
             if (a9) {
                 if (a10)
-                    (*out)->M_4BB9E0(0, 0);
+                    (*out)->SetAlign_4BB9E0(0, 0);
                 else
-                    (*out)->M_4BB9E0(3, 0);
+                    (*out)->SetAlign_4BB9E0(3, 0);
             } else if (a10)
-                (*out)->M_4BB9E0(0, 1);
+                (*out)->SetAlign_4BB9E0(0, 1);
             else
-                (*out)->M_4BB9E0(3, 1);
+                (*out)->SetAlign_4BB9E0(3, 1);
             (*out)->M_4BBA20(a11);
-            (*out)->M_4BBA80(color_134, color_138);
+            (*out)->SetTextColors_4BBA80(color_134, color_138);
             (*out)->M_4BBA40(0);
             (*out)->M_4BBAA0(color_13c, color_138);
             return 1;
         }
     }
-    field_dc = 1;
+    error_dc = 1;
     return 0;
 }
 
@@ -1864,27 +1864,27 @@ int C_vt62C064::M_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, i
 // player's first graph row (vertically centred on it), filled from the
 // civ string (id 0x69, player +0x155) and the player name.
 MATCH_FUNC(0x5B0C30)
-void C_vt62C064::M_5B0C30()
+void C_vt62C064::PlaceNames_5B0C30()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
-    int x = b->M_47DA00() + 6;
-    for (int i = 1; i < field_1c8; i++) {
+    int x = b->GetX_47DA00() + 6;
+    for (int i = 1; i < lastPlayer_1c8; i++) {
         char civ[128];
         char name[128];
         civ[0] = 0;
         name[0] = 0;
-        C_vt622368* p = (C_vt622368*)g_6645c4->field_41c->players_4c[i];
+        C_vt622368* p = (C_vt622368*)g_6645c4->world_41C->players_4c[i];
         if (p) {
-            g_6645c4->slot_010(0x69, p->b155, 0, (int)civ, 0x80);
+            g_6645c4->GetMessageText_028(0x69, p->b155, 0, (int)civ, 0x80);
             strcpy(name, p->str_98);
             S5B0910* r = items_1e0[cols_1d8 * (i - 1)];
             int h = r->rec_20->field_8;
-            int y = r->rec_20->field_4 - b->M_49F620();
+            int y = r->rec_20->field_4 - b->GetY_49F620();
             if (h > 0) {
-                name_25c[i - 1]->slot_63(name, 0);
-                name_25c[i - 1]->slot_05(1);
-                civ_23c[i - 1]->slot_63(civ, 0);
-                civ_23c[i - 1]->slot_05(1);
+                name_25c[i - 1]->SetTextLines_FC(name, 0);
+                name_25c[i - 1]->SetActive_14(1);
+                civ_23c[i - 1]->SetTextLines_FC(civ, 0);
+                civ_23c[i - 1]->SetActive_14(1);
                 y += (h - 0x20) / 2;
                 name_25c[i - 1]->slot_07(x, y, 0xaa, 0x10);
                 civ_23c[i - 1]->slot_07(x, y + 0x10, 0xaa, 0x10);
@@ -1913,5 +1913,5 @@ void C_vt62C064::Colors_5B0DB0(int index, int* fill, int* edge)
 
 #ifdef MATCHED_NATIVE
 // Native stub for the marker label body 0x5AF760 (guest-only: world/string helpers).
-int C_vt62C064::M_5AF760(S5B0870* m) { (void)m; return 0; }
+int C_vt62C064::MarkerLabels_5AF760(S5B0870* m) { (void)m; return 0; }
 #endif

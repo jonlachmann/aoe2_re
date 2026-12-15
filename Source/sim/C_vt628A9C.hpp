@@ -9,10 +9,10 @@
 
 class C_vt628A9C : public TActView {
 public:
-    void M_547370(int unused);
+    void Activate_547370(int unused);
     C_vt628A9C* D_546280(int flags);   // 0x546280 scalar deleting dtor
     void SetState_5463D0(unsigned char s);   // slot +0x5C
     char Update_5464C0();                    // slot +0x28
-    int M_546720(TActUnit* t, float x, float y, float z);  // slots +0x30/+0x34
+    int Work_546720(TActUnit* t, float x, float y, float z);  // slots +0x30/+0x34
     int Get_5477D0();
 };

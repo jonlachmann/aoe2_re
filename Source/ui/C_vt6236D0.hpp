@@ -21,22 +21,22 @@ struct Src4C0380 {
 
 class C_vt6236D0 : public C_cluster_4BF6B0 {
 public:
-    int f38;                      // +0x38 start
-    int f3c;                      // +0x3C range end
-    int f40;                      // +0x40 walk length min
-    int f44;                      // +0x44 walk length max
-    int f48;                      // +0x48 turn chance (percent)
-    int f4c;                      // +0x4C source-merge argument
-    int f50;                      // +0x50 walk clear radius
-    Src4C0380 src_54[99];         // +0x54 .. +0x4F8 (99 0xC-byte triples)
-    int count_4f8;                // +0x4F8 source-triple count
+    int min_cliffs_38;                      // +0x38 start
+    int max_cliffs_3c;                      // +0x3C range end
+    int min_length_40;                      // +0x40 walk length min
+    int max_length_44;                      // +0x44 walk length max
+    int curliness_48;                      // +0x48 turn chance (percent)
+    int terrain_dist_4c;                      // +0x4C source-merge argument
+    int spacing_50;                      // +0x50 walk clear radius
+    Src4C0380 avoid_54[99];         // +0x54 .. +0x4F8 (99 0xC-byte triples)
+    int avoid_count_4f8;                // +0x4F8 source-triple count
     GridNode4BF6B0 head_4fc;      // +0x4FC grid list head
 
     C_vt6236D0* Init_4C02F0(int a1, int a2, T4C02F0Data data);
-    void M_4C0380();
-    void M_4C09F0(int a1, int a2, int a3);
-    void M_4C0630();
-    char M_4C0910(int dir, int* px, int* py, int terr);
-    char M_4C0330();
+    void BuildGrid_4C0380();
+    void ClearArea_4C09F0(int a1, int a2, int a3);
+    void PlaceCliff_4C0630();
+    char Step_4C0910(int dir, int* px, int* py, int terr);
+    char Generate_4C0330();
     C_vt6236D0* D_4C25F0(int flags);   // 0x4C25F0 scalar deleting dtor
 };

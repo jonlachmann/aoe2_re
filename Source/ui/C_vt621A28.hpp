@@ -57,7 +57,7 @@ public:
     C_vt621A28_Vec3 vel;  // +0x00
     int field_c;          // +0x0C
     int field_10;         // +0x10
-    float field_14;       // +0x14 speed factor (slot +0x294 argument)
+    float speed_14;       // +0x14 speed factor (slot +0x294 argument)
     C_vt621A28_Mover* Init_4A68A0();
     int Step_4A68C0(C_vt621A28* owner, float dt);
 };

@@ -44,7 +44,7 @@ C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
     field_7e8 = 0;
     field_7e4 = 0;
     field_7ec = 0;
-    int dd = g_6645c4->field_6c;
+    int dd = g_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 0)) {
         field_dc = 1;
         return;
@@ -54,8 +54,8 @@ C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
     SetF8_4A3410(0x280, 0x1e0);
     M_4A4830(this, &field_7e4, g_662be0, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
     if (M_4A3D40(this, &field_7ec, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
-        field_7ec->slot_05(1);
-        field_7ec->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+        field_7ec->SetActive_14(1);
+        field_7ec->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     }
 }
 #endif
@@ -108,18 +108,18 @@ C_vt625A6C_4FFD70::~C_vt625A6C_4FFD70()
 #include "ui/S4FFDE0.hpp"   // T4FFDE0 / S4FFDE0 / T4FFE00 / S4FFE00
 
 MATCH_FUNC(0x4FFDE0)
-void S4FFDE0::M_4FFDE0(int v)
+void S4FFDE0::SetText_4FFDE0(int v)
 {
-    field_7e4->Vat_fc(v, 0);
+    text_7e4->SetTextLines_FC(v, 0);
 }
 
 // sub_4FFE00 (VA 0x4FFE00) - member: forwards the arg through virtual slot
 // 0xf8 of the object at +0x7e4.
 
 MATCH_FUNC(0x4FFE00)
-void S4FFE00::M_4FFE00(int v)
+void S4FFE00::SetTextId_4FFE00(int v)
 {
-    field_7e4->Vat_f8(v);
+    text_7e4->SetTextId_F8(v);
 }
 
 // 0x4FFE20 — slot +0xC4 (child notify): the +0x7EC button -> game 0x41F5F0;
@@ -127,7 +127,7 @@ void S4FFE00::M_4FFE00(int v)
 MATCH_FUNC(0x4FFE20)
 int C_vt625A6C::Notify_4FFE20(C_vt621F6C* who, int code, int a3, int a4)
 {
-    if (who && who == field_7ec && code == 1)
+    if (who && who == x_btn_7ec && code == 1)
     {
         g_6645c4->M_41F5F0();
         return 1;
