@@ -566,6 +566,14 @@ class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cl
 // WIP: structure matches; VC6 rotates the registers (ours ebx=0/ebp=n/edi=i, original
 // edi=0/ebx=n/ebp=i), so the frame slots shift, and it moves the i==11 test of
 // the v==-1 branch out of line. Tried ternary / nested-if / goto forms.
+// W11: logic fix: the area collect reads the p1 local, not *player1 (192 -> 125).
+// An `ok` flag local (this form, 104) gives the original n=ebx/i=ebp roles
+// (ralog: n splits into two webs, the n=0 web takes ebx) but materialises the
+// flag (setne) and pushes `used` to dl. The goto form with the unset block at
+// the end of the if(used) arm (`if (0) { unset: ... }`) gives the original's
+// block layout exactly (119) but n stays one web and i takes ebx. Tried also
+// `v != -1 || (i==10 && f6c) || ...` with an else arm, `goto have`, a const
+// ok flag (all fold to the 125 layout).
 WIP_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
                            T5E5CF0Player** player1, T5E5CF0Player** player2)
@@ -583,14 +591,14 @@ char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_
         if (used) {
             int v = F_5BEC70(i);
             if (v == -1) {
-                if (i == 10) {
-                    if (field_6c == 0)
-                        goto unset;
-                } else if (i == 11) {
-                    if (field_70 == 0)
-                        goto unset;
-                } else {
-unset:
+                int ok;
+                if (i == 10)
+                    ok = field_6c != 0;
+                else if (i == 11)
+                    ok = field_70 != 0;
+                else
+                    ok = 0;
+                if (!ok) {
                     if (used != 2)
                         return 0;
                     continue;
@@ -672,7 +680,7 @@ unset:
     if (player2)
         *player2 = p2;
     if (array_0[type_4]->flag_4 && n == 0 && units && player1) {
-        T5BEC70Player* pl = (T5BEC70Player*)*player1;
+        T5BEC70Player* pl = (T5BEC70Player*)p1;
         n = pl->list_78->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
                                         unitType_60, units);
         n += pl->list_7c->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,

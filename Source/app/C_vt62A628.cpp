@@ -203,6 +203,12 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // `return 2` that the 0x1FC/0x1F9/0x1FA/0x1FB no-reset exits also jump to; the
 // two reset copies differ only in the vptr registers (edx/eax vs eax/edx). A
 // break-to-shared-return rewrite still merges default into reset (280 lines).
+// W11: explicit reset copies in every case (168 -> 145): the 0x1FC copy now
+// gets the original's edx/eax vptr order, but the 0x1FA/0x1F9/0x1FB copies get
+// eax/edx and merge into default. ralog -l: the shared X block (f30 == p1)
+// picks edx where the original picks ecx, i.e. one rr pick short between the
+// f30+100 test and X. Tried: breaks to the shared return (150), swapped
+// disjuncts, p1 == f30 order: no change.
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
@@ -215,19 +221,29 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
             if (((S62AUnit*)field_04)->owner_0c->map_88->Get_5DDB50(x, y) == 0xf)
                 return 2;
         }
-        goto reset;
+        ((C_vt61D890*)this)->F_416D20();
+        vslot_54(1);
+        V_1C(n);
+        return 2;
     }
     case 0x1fa:
-        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c))
-            goto reset;
+        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
+            ((C_vt61D890*)this)->F_416D20();
+            vslot_54(1);
+            V_1C(n);
+            return 2;
+        }
         return 2;
     case 0x1f9:
-        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c))
-            goto reset;
+        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
+            ((C_vt61D890*)this)->F_416D20();
+            vslot_54(1);
+            V_1C(n);
+            return 2;
+        }
         return 2;
     case 0x1fb:
         if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
-reset:
             ((C_vt61D890*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);

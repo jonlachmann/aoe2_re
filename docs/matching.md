@@ -1252,3 +1252,9 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
 - Byte read through a named pointer vs by index changes which variables get callee-saved registers
   (0x4BF9D0, 692 -> 580); `f(*ids++)` vs `ids++` in the for header swaps esi/edi between the walk
   pointer and the call result (0x43CEC0, 48 -> 18).
+- Copy-through inline getter for an integer call argument (`{ int s = g->f; return s; }`): the
+  field loads into the base register before the `this` register is set for `new T(arg, ...)`
+  (0x4DB890; integer form of 0x43FAC0). `int c = color;` instead of re-reading a global byte shifted
+  the round-robin cursor by two picks and fixed a function-long rotation (0x527B60, 232 -> 134).
+- Logic: check call arguments that read through an out-pointer; 0x5BEC70 read `*player1` where the
+  original uses the `p1` local it just stored there (192 -> 125).

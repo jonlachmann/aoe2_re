@@ -699,6 +699,14 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
 // same size; left in that block: the original computes sy1 with `lea eax,
 // [edx-1]` / sy0 `lea edx,[eax-1]` (ours dec edx / add edx,-2) and reloads sx1
 // for sx2 (`sx2 = sx1` reproduces the reload but costs 313 elsewhere).
+// W11 (232 -> 134): `int c = color;` in both toggles fixes the rr phase (1)
+// from the x/y adds to the end (the toggles then reload color as a dword +
+// `and eax,0xff` where the original zero-extends the global byte in edx: the
+// only diff left up there; one toggle in that form, an `off` local for
+// g_65e3c7, a named byte local, or `c` first: worse). `sy0 = sy1 - 1` puts
+// bx/by in the original's slots; left in the hp block: sy1/sy0 as dec edx
+// (orig lea eax,[edx-1] / lea edx,[eax-1]), the early `cmp hp,max`, and the
+// sx1 reload in the hp==max arm (`sx2 = sx1` reloads it but re-rotates: 147).
 #include "engine-late/V5D_List.hpp"
 #include "ui/T51E7F0Entry.hpp"
 extern int g_655bc0;
@@ -752,7 +760,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     if (selected_36 & 2)
     {
         color = g_65e3c8;
-        int c = g_65e3c8;
+        int c = color;
         if (g_772218 == c)
             c = g_65e3c7;
         g_772218 = c;
@@ -760,7 +768,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     if (selected_36 & 4)
     {
         color = g_65e3c9;
-        int c = g_65e3c9;
+        int c = color;
         if (g_772218 == c)
             c = g_65e3c7;
         g_772218 = c;
@@ -813,7 +821,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
                 sx0 = bx - 12;
                 sx1 = sx0 + 23;
                 sy1 = by - 1;
-                sy0 = by - 2;
+                sy0 = sy1 - 1;
                 if (hp == max)
                 {
                     sx2 = sx0 + 23;

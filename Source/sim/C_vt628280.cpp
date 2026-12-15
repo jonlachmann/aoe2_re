@@ -218,6 +218,8 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
 // of the AI-test blocks, n=3); (2) the switch-exit `xor al,al; ret` sits after
 // case 7's SetState(8) ours vs after case 4's SetState(6) orig. Tried: case 6
 // inverted / if-else / break, case 7 SetState(8)+return, labels/goto fail.
+// W11: an inline Fail() member for the five fail copies, case 7 SetState(8)
+// + return 0: identical output (92).
 #ifndef MATCHED_NATIVE
 class T53ECA0Obj;
 class T53ECA0World { public: char pad_00[0xa8]; float dt_a8; T53ECA0Obj* Get_5EA420(int id); };

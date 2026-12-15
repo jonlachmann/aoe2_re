@@ -1776,7 +1776,15 @@ void C_scr_game::ShowPause_4DB790(int show, char* who)
 // Also tried (identical output): nested `if (won||st==4) { if (52c) }`,
 // unsigned char st, dropping the `now` block, an SGRpt* local for field_90.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x4DB890)
+// W11: a named `log` local for g_664520->cmdLog_1610 (globally coloured, one rr
+// pick fewer) fixes the +0x1B2 phase through +0x590 (189 -> 156); a
+// copy-through inline getter for the three `new SGSound(soundSystem_80, ...)`
+// args fixes the rest: byte-exact.
+#ifndef MATCHED_NATIVE
+// copy-through getter: the soundSystem arg then reuses the base register (W11)
+static inline int SndSys_4DB890() { int s = (int)g_6645c4->soundSystem_80; return s; }
+#endif
+MATCH_FUNC(0x4DB890)
 void C_scr_game::Tick_4DB890()
 {
 #ifndef MATCHED_NATIVE
@@ -1810,8 +1818,11 @@ void C_scr_game::Tick_4DB890()
                 g_6645c4->SetGameMode_00C(6);
             } else if (over_17a4 == 0) {
                 st = game_1200->V_D0();
-                if ((won_17a8 || st == 4) && g_664520->cmdLog_1610->field_52c)
-                    g_664520->PostNotify_428460(0x17cb);
+                if (won_17a8 || st == 4) {
+                    C_cluster_423AC0* log = g_664520->cmdLog_1610;
+                    if (log->field_52c)
+                        g_664520->PostNotify_428460(0x17cb);
+                }
                 if (won_17a8)
                     st = 4;
                 if (g_6645B4)
@@ -1893,11 +1904,11 @@ void C_scr_game::Tick_4DB890()
                                 if (sound_17ac)
                                     delete sound_17ac;
                                 if (g_6645c4->Get9AA_4217C0() && f1818 == 0)
-                                    sound_17ac = new SGSound((int)g_6645c4->soundSystem_80, "lost.wav", 0xc491);
+                                    sound_17ac = new SGSound(SndSys_4DB890(), "lost.wav", 0xc491);
                                 else if (((SGPlayer*)g_6645c4->CurrentPlayer_41F840())->type_a2 == 1)
-                                    sound_17ac = new SGSound((int)g_6645c4->soundSystem_80, "won.wav", 0xc490);
+                                    sound_17ac = new SGSound(SndSys_4DB890(), "won.wav", 0xc490);
                                 else
-                                    sound_17ac = new SGSound((int)g_6645c4->soundSystem_80, g_6543C4, 0xc491);
+                                    sound_17ac = new SGSound(SndSys_4DB890(), g_6543C4, 0xc491);
                                 if (sound_17ac) {
                                     sound_17ac->Play_5207B0(0, -1, 0);
                                     sound_17ac->Set_520A80(1);
@@ -2759,6 +2770,9 @@ int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
 // switch's case-24 `mov ecx,esi; call 0x4E34C0` + epilogue (at +0x37A); SP5
 // keeps that tail separate (+0x11 bytes), which shifts every later jump. Tried:
 // moving case 24 within the second switch, `!f214`, shared locals + goto.
+// W11 jumps.sh -v: the two case-24 blocks (L2824, L2991) are compared in pass 22
+// with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
+// this function do happen); the operand mismatch is not visible in the log.
 #ifndef MATCHED_NATIVE
 extern int g_6542C0;
 // local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
@@ -5018,6 +5032,10 @@ extern unsigned char g_6645D8;
 // (or two more) before it. Tried: draw4 arm first (IL follows layout), else
 // instead of return, slot_10 arg as local/ternary/flipped, shape local for
 // the test, field-wise clip restore (104): no change.
+// W11: copy-through inline getters (`{ T* a = f; return a; }`) for the draw3
+// area arg, the shape, both, the draw2 area arg, or the slot_10 arg, and the
+// clip restore through a TPanelRect* local: no change (4 lines; ralog -l still
+// shows draw3's area pick at cursor 1).
 WIP_FUNC(0x4E1AC0)
 void C_scr_game::Draw_4E1AC0()
 {
