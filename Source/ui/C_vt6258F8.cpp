@@ -271,6 +271,9 @@ public:
     int field_db8;                // +0xDB8
 };
 
+// W11-2: one round-robin pick ahead from 0x12B on; frame: orig has spec[] below
+// num[] and `this` 4 lower. Swapping the num/spec declarations: no change (slot
+// order follows ref counts, not declarations).
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
@@ -1256,6 +1259,8 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
 // helper for the civ loop, no shared few: label (layout unchanged).
 #include "ui/C_pnl_lst.hpp"
 typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
+// W11-2: team loop as `switch (state) { case 2/4 }` (either case order): 196, the
+// state-2 arm stays inline (orig puts it after the 2nd civ loop).
 WIP_FUNC(0x4F8000)
 int C_vt6258F8::LaunchCheck_4F8000(int a)
 {

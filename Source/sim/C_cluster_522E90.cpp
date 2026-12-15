@@ -334,32 +334,23 @@ void C_cluster_522EB0::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy,
 // 0x5235A0 — add the 4-aligned cells of the line (x0,y0)-(x1,y1): vertical
 // and horizontal lines directly, otherwise Bresenham, one run per row
 // (x-major) or one cell per row (y-major).
-// WIP (register allocation, ~104 diff lines): control flow and blocks match;
-// the original keeps y0/y1 in different registers per branch (vertical: esi/
-// ebp, general: ecx/esi) and `this` in edx for the horizontal call, ours
-// hoists y0/y1 into esi/edi for the whole body. Tried: per-branch top/bot
-// copies, swapping the params in place, permute.py --climb 8 (no gain).
-// W9-4 (134 -> 89): vertical branch on top/bot copies with hoisted l/r locals
-// and top as the loop var now matches except the swap (`t = top` gets
-// copy-propagated to y0's memory home). General branch: ours coalesces y with
-// y0 (esi), orig keeps y0 in ecx and y in edi; the y-major loop is rotated in
-// ours (head call duplicated), orig jmps back. Tried: helper inlines (144),
-// return/goto loop, `y = y0` after dy, y0 reused as dy (85, but y1 -> edi).
-WIP_FUNC(0x5235A0)
+// Matched (W11): the vertical branch swaps and walks the params themselves
+// (a top/bot copy gets copy-propagated into y0's home), and the y-major loop
+// is `while (1)` with `return` at the end test (a `for (;;) ... break` is
+// rotated with a duplicated head call, which raised y's priority over y0).
+MATCH_FUNC(0x5235A0)
 void C_cluster_522EB0::AddLine_5235A0(int x0, int y0, int x1, int y1)
 {
     if (x0 == x1) {
-        int top = y0;
-        int bot = y1;
-        if (top > bot) {
-            int t = top;
-            top = bot;
-            bot = t;
+        if (y0 > y1) {
+            int t = y0;
+            y0 = y1;
+            y1 = t;
         }
         int l = x0 & ~3;
         int r = x0 | 3;
-        for (; top <= bot; top++)
-            ClipSpan_5230F0(l, r, top);
+        for (; y0 <= y1; y0++)
+            ClipSpan_5230F0(l, r, y0);
         return;
     }
     if (y0 == y1) {
@@ -402,10 +393,10 @@ void C_cluster_522EB0::AddLine_5235A0(int x0, int y0, int x1, int y1)
     } else {
         int x = x0;
         int err = 0;
-        for (;;) {
+        while (1) {
             ClipSpan_5230F0(x & ~3, x | 3, y);
             if (y == y1)
-                break;
+                return;
             err += dx;
             if (err >= dy) {
                 x++;

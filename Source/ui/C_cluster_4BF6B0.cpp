@@ -416,6 +416,13 @@ char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a
 // each Push) and has a 0x24 frame; ours keeps the terrain in a register
 // (xor ebx,ebx; mov bl), x in ebp, frame 0x1c. Function-scope vs block-scope
 // terrain locals, char vs unsigned char and a scoped block all compile the same.
+// W11-2 (692 -> 585): reading the state byte by index (`s = BF_POOL[ny][a1]`, not
+// `*p`) gives x edx / y ecx / p ebp like the original. Left: a5 (cost base) is a
+// live range in ours (prio -240, takes the leftover ebx for the whole loop); the
+// original reloads it per use, keeps a3/a4 pieces in ebx and so has no free byte
+// register for the terrain (the [esp+18] spill/`and eax,ff` reload); frame slots
+// (dist/g/hm1/t0) also differ. One function-scope `t`, an inline CostOf(a5, t):
+// no change.
 #define BF_POOL ((unsigned char**)pool_2c)
 #define BF_PX ((int*)a3)
 #define BF_PY ((int*)a4)
@@ -447,7 +454,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     hs = dist + 1.0f;
                 int ny = a2 + 1;
                 unsigned char* p = &BF_POOL[ny][a1];
-                unsigned char s = *p;
+                unsigned char s = BF_POOL[ny][a1];
                 if (s == 0) {
                     unsigned char t = tiles[ny][a1].terrain;
                     float* c = &BF_COST[t];
@@ -477,7 +484,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     hn = dist + 1.0f;
                 int ny = a2 - 1;
                 unsigned char* p = &BF_POOL[ny][a1];
-                unsigned char s = *p;
+                unsigned char s = BF_POOL[ny][a1];
                 if (s == 0) {
                     unsigned char t = tiles[ny][a1].terrain;
                     float* c = &BF_COST[t];
@@ -506,7 +513,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     h = dist + 1.0f;
                 int nx = a1 - 1;
                 unsigned char* p = &BF_POOL[a2][nx];
-                unsigned char s = *p;
+                unsigned char s = BF_POOL[a2][nx];
                 if (s == 0) {
                     float* c = &BF_COST[tiles[a2][nx].terrain];
                     if (*c > 0.0f) {
@@ -528,7 +535,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                 if (a2 > 0) {
                     int ny = a2 - 1;
                     unsigned char* p = &BF_POOL[ny][nx];
-                    unsigned char s = *p;
+                    unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
                         unsigned char t = tiles[ny][nx].terrain;
                         float* c = &BF_COST[t];
@@ -555,7 +562,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                 if (a2 < hm1) {
                     int ny = a2 + 1;
                     unsigned char* p = &BF_POOL[ny][nx];
-                    unsigned char s = *p;
+                    unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
                         unsigned char t = tiles[ny][nx].terrain;
                         float* c = &BF_COST[t];
@@ -587,7 +594,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     h = dist + 1.0f;
                 int nx = a1 + 1;
                 unsigned char* p = &BF_POOL[a2][nx];
-                unsigned char s = *p;
+                unsigned char s = BF_POOL[a2][nx];
                 if (s == 0) {
                     unsigned char t = tiles[a2][nx].terrain;
                     float* c = &BF_COST[t];
@@ -610,7 +617,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                 if (a2 > 0) {
                     int ny = a2 - 1;
                     unsigned char* p = &BF_POOL[ny][nx];
-                    unsigned char s = *p;
+                    unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
                         unsigned char t = tiles[ny][nx].terrain;
                         float* c = &BF_COST[t];
@@ -637,7 +644,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                 if (a2 < hm1) {
                     int ny = a2 + 1;
                     unsigned char* p = &BF_POOL[ny][nx];
-                    unsigned char s = *p;
+                    unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
                         unsigned char t = tiles[ny][nx].terrain;
                         float* c = &BF_COST[t];

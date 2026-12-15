@@ -1645,5 +1645,50 @@
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4851C0": {
+  "file": "Source/ui/C_cluster_483790.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "py one web (ebx) in original, 3 webs in ours; 2 sweeps + permute",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4834F0": {
+  "file": "Source/ui/C_cluster_483790.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "w8 (165) beats j (148) for ebp; only fix changes code",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x44E450": {
+  "file": "Source/gfx/C_vt61FD48.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "single lea esi vs lea eax round-robin pick; 3 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x480C20": {
+  "file": "Source/ui/C_cluster_480C20.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "RemoveObj cross-jump + frame slots; 5 sessions",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4F4920": {
+  "file": "Source/ui/C_vt6258F8.cpp",
+  "parked": "2026-12-15",
+  "attempts": "wave 11 (see the WIP note)",
+  "remaining": "4.4 KB ctor: one round-robin pick off + array slot order",
+  "tried": "see the note above the WIP_FUNC",
+  "diff": null,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

@@ -402,6 +402,7 @@ void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
 // plus permute.py's fx/fy init order: 158 -> 140 diff lines; still the
 // RemoveObj cross-jump and the objs pointer kept in [esp+10].
 // W5-04: fx/fy both before TerrainAt (either order), int/uchar t: 115-122 lines.
+// W11-2: fx/fy both before TerrainAt: 137, fy first: 136 (134 as is).
 WIP_FUNC(0x480C20)
 void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)

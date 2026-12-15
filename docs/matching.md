@@ -1244,3 +1244,11 @@ global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a sch
   stores in a different order in one copy; the scheduler restores the order (0x5782D0).
 - Logic: re-derive param offsets after each push; 0x5ABE20's "register plateau" was a write through
   a5 instead of a4.
+- `for (;;) { call; if (c) break; ... }` is rotated with the head call duplicated; `while (1) { call;
+  if (c) return; ... }` keeps the unrotated jmp-back, and the rotated copy's extra uses had flipped
+  register roles for the whole branch (0x5235A0, 89 -> match). A min/max swap through `top`/`bot`
+  copies is copy-propagated into the parameter's home; swap the parameters themselves to get
+  `mov ecx,esi; mov esi,ebp; mov ebp,ecx` (0x5235A0).
+- Byte read through a named pointer vs by index changes which variables get callee-saved registers
+  (0x4BF9D0, 692 -> 580); `f(*ids++)` vs `ids++` in the for header swaps esi/edi between the walk
+  pointer and the call result (0x43CEC0, 48 -> 18).

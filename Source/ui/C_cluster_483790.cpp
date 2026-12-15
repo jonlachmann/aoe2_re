@@ -18,6 +18,7 @@ typedef C_cluster_483790_Cell Cell483790;
 // the w8 spill exactly (25 lines) but re-reads levelW; for-increment form,
 // w8 = levelW[i] >> 1: worse.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W11-2: ralog: w8 prio 165 (ebp) vs j 148; no new lever tried. Recommend park.
 WIP_FUNC(0x4834F0)
 C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_cluster_483790_World* w, float* costs, int n)
 {
@@ -527,6 +528,9 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
 // Sweep 2: permute.py (flipped level>0 arms, dy-first, d2 between x2/y2)
 // 263 -> 175 diff lines; remaining: the d1/d2 imul/fsqrt schedule and dir
 // in ebx vs cl.
+// W11-2: ralog: dir has two webs in ours (reloaded for the ternary); the original
+// keeps dir in ebx and reuses its dead arg slot for `flag` ([ebp+0x1f]). A local copy
+// of dir: coalesced, no change.
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                                             Node483790* src, unsigned char dir)
@@ -700,6 +704,8 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // w8: `int j = size + y0` / `level = size + y0` for the dead store: removed by
 // VC6, no change.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W11-2: `int j = size + y0; y1 = j - 1` and `level = size + y0`: store still removed
+// (62). The orig's dead store is a spill of a CSE temp into the level slot.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
@@ -945,6 +951,9 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // Sweep 2: permute.py (re-read n->parent in the level pick, flipped arms)
 // 372 -> 299; enumerating the dir/x0/x1/y0/y1 init order does not move the
 // zero register (orig eax for the four stores, ours ebp/ebx).
+// W11-2: logic re-checked against the asm (all four dir arms, both scans, clamps):
+// matches. ralog: the original keeps py in ebx for the whole body (one web); ours
+// splits py into 3 webs and x0 takes ebx. Recommend park.
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
@@ -1182,6 +1191,7 @@ C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag
 // pick match. Tried p = 1..8 with res[p], permute.py (114 -> 98 lines).
 // w8: ours folds bit = (b&1)<<p to `mov bl,1` (equality propagation), the
 // original shifts al; lo local / bit before the test: worse.
+// W11-2: an inline PushRun(res, p + 1, r) helper: no change (97).
 struct C_cluster_483790_Run {    // 0x1C bytes
     int count;                   // +0x00
     unsigned char occ;           // +0x04
@@ -1577,6 +1587,10 @@ static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned 
 // counter, a pointer local / reference / value copy in the helper (those
 // enregister and lose the lea), a macro/textual expansion, int bits,
 // permute --climb 4.
+// W11-2: ralog -l: in the !flag y-1 visit the inlined ny copy ($T, ecx) is live when
+// [11c] is loaded, so the round robin skips ecx (orig loads the row before y-1). A
+// (nx, y, dy) helper: no change; textual y-1 at that site: 46. Frame: slotlog lists
+// a,p,y1,? (orig order); ours puts the regalloc spill of &mark[..] lowest.
 #pragma intrinsic(memset)
 WIP_FUNC(0x4866B0)
 void C_cluster_483790::Pass_4866B0(char flag)

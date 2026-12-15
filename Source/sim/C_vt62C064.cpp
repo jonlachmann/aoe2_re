@@ -1057,6 +1057,10 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // last row takes the remaining height when any row below it is non-empty. The
 // record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
 WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
+// W11-2: 81: `hi = bottom - y; break;` inside the k loop gives the original's threaded exits (both
+// exits skip the after-loop test). Left: original keeps cols in edx through the k loop (reload at the
+// join, `mov eax,edx; imul ebp,edx`) so `this` is spilled and ebp carries field_14; ours uses cols from
+// memory. `0 < v`, n reuse: no change.
 // W9-5: the ebp value is a cross-block v (`int v = 0; ... if (v > 0) hi = ...` puts it in a register, 82) but VC6 then keeps the after-loop test on the normal exit, which the original threads; `while (v <= 0 && k >= 1)` 166; n reuse 87.
 int C_vt62C064::ColumnBars_5AF320(int col, int x)
 {
@@ -1097,11 +1101,11 @@ int C_vt62C064::ColumnBars_5AF320(int col, int x)
         if (p == k) {
             for (; k >= 1; k--) {
                 int v = items[(k - 1) * cols + col]->field_14;
-                if (v > 0)
+                if (0 < v) {
+                    hi = bottom_198 - y;
                     break;
+                }
             }
-            if (k >= 1)
-                hi = bottom_198 - y;
         }
         r->rec_20->field_0 = x;
         r->rec_20->field_4 = top_190 + y;

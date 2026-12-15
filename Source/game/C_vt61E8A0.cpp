@@ -2029,6 +2029,10 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // pointer walk vs index, function-scope object; permute.py: 34 lines left.
 // w8 ralog: o (prio 64) avoids esi because of an esi-only `this` piece
 // (prio 61); ids (prio 31) is coloured last.
+// W11-2 (48 -> 36): `Get_43A700(*ids++)` gives ids edi / o esi like the original;
+// left: the ++ sits before the call (orig at the loop bottom), and the entry loads
+// cmd straight into edi (`mov edi,cmd; mov al,[edi+1]; add edi,8`, ours `lea edi,
+// [eax+8]`). ids = cmd; ids += 2 (n read via either): same 36.
 WIP_FUNC(0x43CEC0)
 void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 {
@@ -2037,9 +2041,9 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
     if (ids == 0 || 0 >= n)
         return;
     int i;
-    for (i = 0; i < n; i++, ids++)
+    for (i = 0; i < n; i++)
     {
-        TCmdObj* o = (TCmdObj*)Get_43A700(*ids);
+        TCmdObj* o = (TCmdObj*)Get_43A700(*ids++);
         if (o && o->Act_52BDA0())
         {
             int ord = o->Act_52BDA0()->Order_412BD0();

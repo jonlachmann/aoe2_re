@@ -61,6 +61,8 @@ extern T593D50Game* g_6645c4_593D50;
 // ours `mov cx`): an `int eid` local gives the movsx but 153 overall. Tried ci set
 // inside the loop (coalesced, no change), an inline FindCiv returning -1 (170),
 // using i after the loop (no change).
+// W11-2 (140 now): orig keeps the !e `return 0` inline and points the civ-loop guard
+// at it (loop exit has its own return). Explicit guard + do/while civ search: 175.
 WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
