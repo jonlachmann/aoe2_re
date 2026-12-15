@@ -118,7 +118,8 @@ def recon_files():
     file whose name has none (e.g. geom_compare.cpp) states it in a header
     comment `sub_XXXXXXXX`."""
     found = {}
-    subs = [(m, "promoted") for m in ("app", "win", "gfx", "data", "game", "net", "sound", "crt")]
+    subs = [(m, "promoted") for m in ("app", "win", "gfx", "data", "game", "net", "sound", "crt",
+                                      "sim", "ui", "engine-late", "lib/xaudio")]
     subs += [("verified", "promoted"), ("autopilot", "autoported")]
     for sub, state in subs:
         top = "data" if sub == "autopilot" else "Source"   # autopilot ports are generated

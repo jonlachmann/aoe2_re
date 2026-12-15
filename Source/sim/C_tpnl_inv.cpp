@@ -40,8 +40,8 @@ public:
     void M_51EFF0(TField20Obj* draw, int y, int x, int a4, int a5);
 };
 
-#ifndef MATCHED_NATIVE
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+#ifndef MATCHED_NATIVE
 extern void (__stdcall *g_61C07C)(void* dc, int color);            // SetTextColor
 extern void (__stdcall *g_61C078)(void* dc, int x, int y, const char* text, int len); // TextOutA
 extern int (__stdcall *g_61C384)(int* rect, int left, int top, int right, int bottom); // SetRect
