@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2123 matched, 150 left to match (145 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2124 matched, 149 left to match (144 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (150)
+## Left to match (149)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -26,7 +26,6 @@
 | 762 | `sub_473410` | 2 | WIP | 1_boot_to_menu | C_vt620BF8::Init_473410 |
 | 767 | `sub_571760` | 2 | WIP | 5_start_game_to_match | T_571760::T_571760 |
 | 833 | `sub_4C56B0` | 1 | WIP | 5_start_game_to_match | C_vt6239A8::Generate_4C56B0 |
-| 854 | `sub_4C6E50` | 3 | WIP | 5_start_game_to_match | C_vt6239A8::ParseText_4C6E50 |
 | 858 | `sub_4C7900` | 1176 | WIP | 5_start_game_to_match | C_vt6239A8::ParseCommand_4C7900 |
 | 872 | `sub_4C96D0` | 6 | WIP | 5_start_game_to_match | C_vt6239A8::ElevationGeneration_4C96D0 |
 | 874 | `sub_4C94B0` | 22 | WIP | 5_start_game_to_match | C_vt6239A8::ConnectionGeneration_4C94B0 |
@@ -157,7 +156,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2123)
+## Matched (2124)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -839,6 +838,7 @@
 | 847 | `sub_4C7540` | 89 | MATCH | 5_start_game_to_match | C_vt6239A8::DefineLabel_4C7540 |
 | 848 | `sub_4C6DE0` | 3 | MATCH | 5_start_game_to_match | C_vt6239A8::LoadScript_4C6DE0 |
 | 849 | `sub_4BE550` | 4 | MATCH | 5_start_game_to_match | sub_4BE550 |
+| 854 | `sub_4C6E50` | 3 | MATCH | 5_start_game_to_match | C_vt6239A8::ParseText_4C6E50 |
 | 855 | `sub_4C70E0` | 1328 | MATCH | 5_start_game_to_match | C_vt6239A8::ReadLabel_4C70E0 |
 | 856 | `sub_4C70C0` | 2103 | MATCH | 5_start_game_to_match | C_vt6239A8::ReadWord_4C70C0 |
 | 857 | `sub_4C7870` | 2100 | MATCH | 5_start_game_to_match | C_vt6239A8::FindCommand_4C7870 |
