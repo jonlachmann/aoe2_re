@@ -209,20 +209,21 @@ void C_cluster_5C30C0::Reset_5D03A0()
 
 // 0x5D03F0 — save: version 2.0f, +0x08, +0x10, every victory node (player
 // and object refs as ids, -1 = none), the totals, then every score item.
-// Only diff: the original reloads n->obj_28 after storing its id (before
-// reading ->owner->id); ours reuses eax, shifting the scratch registers after.
+// The pid/o24/o28 locals are function-scope: their address, taken by the
+// writes of the previous iteration, then aliases n->obj_28, so VC6 reloads it
+// after the o28 store like the original (block-scope locals: no reload).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-WIP_FUNC(0x5D03F0)
+MATCH_FUNC(0x5D03F0)
 void C_cluster_5C30C0::Save_5D03F0(int fd)
 {
     float ver = 2.0f;
     sub_4BEBD0(fd, &ver, 4);
     sub_4BEBD0(fd, &field_8, 4);
     sub_4BEBD0(fd, &field_10, 1);
+    int pid;
+    int o24;
+    int o28;
     for (ScoreNode5C30C0* n = head_4; n; n = n->next_30) {
-        int pid;
-        int o24;
-        int o28;
         if (n->player)
             pid = n->player->id;
         else
@@ -1246,7 +1247,10 @@ void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 // least the threshold and no other player is above (below) it; a tie keeps
 // the current value.
 // Both WIP: only the total update `field_1C += s - value` swaps ecx/edx
-// (orig delta in ecx); tried operand orders, a delta local, an inline helper, permute.py.
+// (orig delta in edx, field in ecx); tried operand orders, a delta local, an inline helper, permute.py.
+// ralog -l: the delta is the last round-robin local pick (cursor 1 -> ecx); the
+// original needs one more (or two fewer) rr pick upstream. 7 spellings of the
+// update, an else-arm s = 0, a players[i] local, no n local: all 18 lines.
 WIP_FUNC(0x5D1B90)
 void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {

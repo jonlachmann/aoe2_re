@@ -270,17 +270,14 @@ extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 
 // 0x4B4400 — copy the window text (0x4B3220) into out (n bytes, cleared)
 // without leading and trailing (multi-byte) spaces; returns out.
-// WIP: all but the trailing-space loop matches: the original keeps the loop
-// top-tested ("*q = 0; if (q == out)" header, jne back to it), VC6 here
-// rotates it and duplicates the header after the call. for(;;)/break,
-// do-while, goto and while+duplicated-store shapes, a 5-round permute climb
-// and the pragma sweep all leave the same 18-line diff.
+// Matched with the trailing-space loop as `while (1) { ...; if (space)
+// continue; return out; }` (top-tested header kept, no rotation).
 extern "C" int __cdecl Ismbcspace_5FD716(unsigned int c);
 extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
 extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
 extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 #pragma intrinsic(memset, strcpy)
-WIP_FUNC(0x4B4400)
+MATCH_FUNC(0x4B4400)
 char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
 {
     char buf[256];
@@ -298,13 +295,15 @@ char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
         q = Mbsinc_5FF5E6(q);
         p = Mbsinc_5FF5E6(p);
     }
-    *q = 0;
-    while (q != out)
+    while (1)
     {
-        q = Mbsdec_5FF5FD(out, q);
-        if (!Ismbcspace_5FD716((unsigned char)*q))
-            break;
         *q = 0;
+        if (q == out)
+            break;
+        q = Mbsdec_5FF5FD(out, q);
+        if (Ismbcspace_5FD716((unsigned char)*q))
+            continue;
+        return out;
     }
     return out;
 }
@@ -369,6 +368,10 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 // style-7 arm (33 -> 23 diff lines): the 0x12C/0x90 loads and compare now
 // match; left: VC6 still loads +0x160 into edi inside the arm (orig: eax
 // before the branch, copied to edi at the call) and the non-7 arm schedule.
+// W4-04: both returns are eax leftovers (field_144 / field_160), so the slot
+// is really void. As void with `int b = field_160;` before the `== 7` test the
+// load order matches, but VC6 then keeps b in edi for the whole body (30 lines;
+// re-read in the arm, a GetSystemMetrics local and swapped arms: no better).
 WIP_FUNC(0x4B3580)
 int C_pnl_edit::M_4B3580(int a2, int a3, int a4, int a5)
 {

@@ -15,6 +15,7 @@ public:
     char M_4CA060();
     void M_4CA070(int a1);             // slot 8
     void M_4CA390();                   // slot 0xC
+    void M_4CA540();                   // slot 0x10
     void M_4CAC30();                   // slot 0x14
     void M_4CACC0();
 };

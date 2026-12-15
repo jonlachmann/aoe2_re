@@ -1447,11 +1447,9 @@ void S49D460::Edge_49CB40(float x0, float y0, float x1, float y1, int* n, S49D46
 
 // 0x49CEE0 — intersection of the line (x1,y1)-(x2,y2) with the line
 // (x3,y3)-(x4,y4), written to *ox/*oy (no parallel check).
-// WIP: only the tail: orig reloads dx12/dy12 (fld mem; fmul st(1)) keeping t
-// to a final fstp st(0); ours copies t (fld st(0); fmul mem). Reusing x4/y4
-// for dx12/dy12 fixes the tail but breaks the denominator; operand/addition
-// orders tried.
-WIP_FUNC(0x49CEE0)
+// t is a double: it stays on the x87 stack through both non-destructive uses
+// (fld mem; fmul st(1)) and is popped at the end.
+MATCH_FUNC(0x49CEE0)
 void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
                               float x3, float y3, float x4, float y4, float* ox, float* oy)
 {
@@ -1459,9 +1457,9 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
     float dy34 = y4 - y3;
     float dx12 = x2 - x1;
     float dy12 = y2 - y1;
-    float t = ((y1 - y3) * dx34 - (x1 - x3) * dy34) / (dx12 * dy34 - dy12 * dx34);
-    *ox = dx12 * t + x1;
-    *oy = dy12 * t + y1;
+    double t = ((y1 - y3) * dx34 - (x1 - x3) * dy34) / (dx12 * dy34 - dy12 * dx34);
+    *ox = (float)(dx12 * t + x1);
+    *oy = (float)(dy12 * t + y1);
 }
 
 // 0x49CF60 — grid pick: sets the global pick rect (0x66E820..0x66E83C) from
@@ -2048,6 +2046,7 @@ void C_cluster_49B030::AddLine_49F150(int x0, int y0, int x1, int y1, int color,
 extern C_cluster_49B030* g_66db74;
 // WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
 // tried param-home outputs, an inline map getter, a map local, permute.py.
+// W4-03: split/joined sx/sy declarations, int s[4], `false` a5: no change.
 WIP_FUNC(0x49F1C0)
 void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {

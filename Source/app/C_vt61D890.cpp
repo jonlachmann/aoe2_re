@@ -548,6 +548,86 @@ T_411F80::~T_411F80()
 }
 #endif
 
+// 0x412080 — slot +0x04: save the unit AI to fd (0x4BEBD0 writes): the
+// scalar state, the order (+0x18) and notify (+0x24) lists, the +0x9C ids,
+// the path list (0x4A7370) when present, the +0x60 memory ring and the +0x19C
+// event pairs.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
+MATCH_FUNC(0x412080)
+void C_vt61D890::Save_412080(int fd)
+{
+    sub_4BEBD0(fd, &field_08, 4);
+    sub_4BEBD0(fd, &order_28, 4);
+    sub_4BEBD0(fd, &field_2c, 4);
+    sub_4BEBD0(fd, &field_30, 4);
+    sub_4BEBD0(fd, &target_34, 4);
+    sub_4BEBD0(fd, &field_38, 4);
+    sub_4BEBD0(fd, &tx_3c, 4);
+    sub_4BEBD0(fd, &ty_40, 4);
+    sub_4BEBD0(fd, &tz_44, 4);
+    sub_4BEBD0(fd, &range_48, 4);
+    sub_4BEBD0(fd, &field_54, 4);
+    sub_4BEBD0(fd, &field_50, 4);
+    sub_4BEBD0(fd, &field_58, 4);
+    sub_4BEBD0(fd, &field_5c, 4);
+    sub_4BEBD0(fd, &t_130, 4);
+    sub_4BEBD0(fd, &field_134, 4);
+    sub_4BEBD0(fd, &period_13c, 4);
+    sub_4BEBD0(fd, &field_138, 4);
+    sub_4BEBD0(fd, &field_140, 4);
+    sub_4BEBD0(fd, &field_144, 4);
+    sub_4BEBD0(fd, &field_148, 4);
+    sub_4BEBD0(fd, &field_4c, 4);
+    sub_4BEBD0(fd, &field_15c, 4);
+    sub_4BEBD0(fd, blk_14c, 0x10);
+    int i;
+    sub_4BEBD0(fd, &num_10, 4);
+    for (i = 0; i < num_10; i++)
+        sub_4BEBD0(fd, &list_18[i], 0x24);
+    sub_4BEBD0(fd, &num_1c, 4);
+    for (i = 0; i < num_1c; i++)
+        sub_4BEBD0(fd, &list_24[i], 0x18);
+    int v = num_a0;
+    sub_4BEBD0(fd, &v, 4);
+    for (i = 0; i < num_a0; i++) {
+        v = At(i);
+        sub_4BEBD0(fd, &v, 4);
+    }
+    sub_4BEBD0(fd, &mode_168, 1);
+    sub_4BEBD0(fd, &mode_169, 1);
+    sub_4BEBD0(fd, &hx_16c, 4);
+    sub_4BEBD0(fd, &hy_170, 4);
+    sub_4BEBD0(fd, &timer_174, 4);
+    sub_4BEBD0(fd, &flag_178, 1);
+    sub_4BEBD0(fd, &field_17c, 4);
+    int has = 0;
+    if (path_180 != 0)
+        has = 1;
+    sub_4BEBD0(fd, &has, 4);
+    if (has == 1)
+        path_180->Save_4A7370(fd);
+    sub_4BEBD0(fd, &field_184, 4);
+    sub_4BEBD0(fd, &nring_94, 4);
+    for (S4199Rec* r = ring_60.prev_2c; r != &ring_60; r = r->prev_2c) {
+        sub_4BEBD0(fd, &r->f_0, 4);
+        sub_4BEBD0(fd, &r->f_4, 4);
+        sub_4BEBD0(fd, &r->time_8, 4);
+        sub_4BEBD0(fd, &r->pos_c, 0xc);
+        sub_4BEBD0(fd, &r->target_18, 4);
+        sub_4BEBD0(fd, &r->class_1c, 4);
+        sub_4BEBD0(fd, &r->pos_20, 0xc);
+    }
+    sub_4BEBD0(fd, &field_98, 4);
+    sub_4BEBD0(fd, &field_188, 4);
+    sub_4BEBD0(fd, &nent_194, 4);
+    for (i = 0; i < nent_194; i++) {
+        sub_4BEBD0(fd, &ent_19c[i].a, 4);
+        sub_4BEBD0(fd, &ent_19c[i].t, 4);
+    }
+    sub_4BEBD0(fd, &field_18c, 4);
+    sub_4BEBD0(fd, &flag_190, 1);
+}
+
 MATCH_FUNC(0x413350)
 int C_vt61D890::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11)
 {
@@ -624,7 +704,9 @@ void C_vt61D890::F_413580(S413Note* n)
 // original keeps it only in the frame slot (push ecx) and uses ebp just for the
 // unit_04 cache in the range path (push/pop ebp around it); ours puts seed in ebp
 // for the whole body. Tried volatile seed (3 small scheduling diffs left), seed[1],
-// an inline int& restore helper, a named unit local.
+// an inline int& restore helper, a named unit local. W4: the range path in a
+// static inline helper (unit local inside) gives the late push/pop ebp only
+// partly; seed still takes ebp (43 vs 47 diff lines).
 WIP_FUNC(0x4135D0)
 void C_vt61D890::F_4135D0_4135D0(float x, float y, char f)
 {
@@ -1901,6 +1983,162 @@ int C_vt61D890::F_416100(float x, float y, float z, int a4)
     return 0;
 }
 
+// 0x416360 — slot +0x9C: move next to (x, y): clamp to the map, try the tile
+// under the point, then walk the 8 tiles 2 apart around it (a closer one is
+// skipped with the next step unless a4) until unit slot +0x1C0 accepts one;
+// then order slot +0x17C there and remember it (0x262, 0x416D50).
+// WIP: RA only (same length -1 byte): orig this=ebp, pos.x=esi, pos.y=edi,
+// u/i=ebx; ours this=esi (prio 87 vs pos 85), pos.x=ebx, u/i=ebp. Tried: i/d
+// order, case-0 fallthrough (worse layout), for-loop, no u local, permute.
+WIP_FUNC(0x416360)
+int C_vt61D890::F_416360(float x, float y, float z, int a4, int a5)
+{
+    if (a5 == 0 && field_30 != -1)
+        return 0;
+    if (x < 0.0f)
+        x = 0.0f;
+    else if (x >= unit_04->owner_0c->world_8c->map_34->w_8)
+        x = unit_04->owner_0c->world_8c->map_34->w_8 - 1.0f;
+    if (y < 0.0f)
+        y = 0.0f;
+    else if (y >= unit_04->owner_0c->world_8c->map_34->h_c)
+        y = unit_04->owner_0c->world_8c->map_34->h_c - 1.0f;
+    S4153Vec pos;
+    pos.x = (int)x;
+    pos.y = (int)y;
+    S413Obj* u = unit_04;
+    pos.z = (int)u->z_40;
+    if (u->V_1C0(pos, 0.0f, -1, 0, -1, -1, 0) == 0) {
+        int i = -1;
+        float d = unit_04->Dist_52B510(x, y, unit_04->z_40);
+        while (1) {
+            i++;
+            switch (i) {
+            case 0: pos.x -= 2; pos.y -= 2; break;
+            case 1: case 2: pos.x += 2; break;
+            case 3: case 4: pos.y += 2; break;
+            case 5: case 6: pos.x -= 2; break;
+            case 7: pos.y -= 2; break;
+            default: return 0;
+            }
+            if (pos.x < 0)
+                pos.x = 0;
+            else if (pos.x >= unit_04->owner_0c->world_8c->map_34->w_8)
+                pos.x = unit_04->owner_0c->world_8c->map_34->w_8 - 1;
+            if (pos.y < 0)
+                pos.y = 0;
+            else if (pos.y >= unit_04->owner_0c->world_8c->map_34->h_c)
+                pos.y = unit_04->owner_0c->world_8c->map_34->h_c - 1;
+            if (a4 == 0 && unit_04->Dist_52B510(pos.x + 0.5f, pos.y + 0.5f, unit_04->z_40) < d) {
+                i++;
+                continue;
+            }
+            if (unit_04->V_1C0(pos, 0.0f, -1, 0, -1, -1, 0) == 1)
+                break;
+        }
+    }
+    if (unit_04->V_17C(pos.x + 0.5f, pos.y + 0.5f, z, 0, a5, 0) == 1) {
+        M_412BF0(0x262);
+        F_416D50(-1, x, y, z);
+        return 1;
+    }
+    return 0;
+}
+
+#include <math.h>
+// Inline world getter (0x416610/0x419B20: keeps the original eax/ecx/edx rotation).
+static inline S413World* W419B20(S413Obj* u) { return u->owner_0c->world_8c; }
+
+// 0x416610 — slot +0xA0: flee from the tracked +0x9C objects (or from id when
+// none): sum the offsets to them; a civilian with a tracked class-0x16 object
+// and no id first calls the nearby band-0 units to attack it (their AI slot
+// +0xA0); then move 2 * speed (10 for a class-0x14 human player unit) the
+// other way, random when the sum is ~0, or toward the +0x16C home when it's
+// more than 5 away in mode 1 (slot +0x98).
+extern int g_772250[5];
+struct T586330Row { int id; unsigned char n; char pad_5[3]; };
+extern T586330Row* g_772264[5];
+class T416610Act { public: int Get_5BF820(); };
+// WIP: one SIB operand order in the first loop's inlined At(): orig
+// [ecx+edx] (array+offset), ours [edx+ecx]; rest matches (tried split
+// id local, arr[i] / i*4+arr helper forms, direct world chain).
+WIP_FUNC(0x416610)
+int C_vt61D890::F_416610(int a, int id)
+{
+    if ((mode_169 == 2 || mode_169 == 3) && unit_04->owner_0c->id_9c != 0)
+        return 0;
+    if (a == 0 && field_30 != -1)
+        return 0;
+    char flag = 0;
+    int lead = -1;
+    float sx = 0.0f;
+    float sy = 0.0f;
+    for (int i = 0; i < num_a0; i++) {
+        S413Obj* o = W419B20(unit_04)->Get_5EA420(At(i));
+        if (o != 0) {
+            sx += o->x_38 - unit_04->x_38;
+            sy += o->y_3c - unit_04->y_3c;
+            if (o->master_08->type_16 == 0x16) {
+                flag = 1;
+                if (lead == -1)
+                    lead = o->id_04;
+            }
+        }
+    }
+    if (num_a0 == 0 && id != unit_04->id_04) {
+        S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(id);
+        if (o != 0) {
+            sx += o->x_38 - unit_04->x_38;
+            sy += o->y_3c - unit_04->y_3c;
+        }
+    }
+    int type = unit_04->master_08->type_16;
+    if (unit_04->owner_0c->F_48F970() == 1 && unit_04->V_118() > 0.0f && type != 0x15 && type != 2 &&
+        type != 0x14 && type != 0x16 && type != 0x35 && type != 3 && type != 0x34 && type != 0x1b &&
+        type != 0x27 && type != 0x36 && flag == 1 && id == -1) {
+        V_20(unit_04->x_38, unit_04->y_3c, 1);
+        for (int j = 0; j < g_772250[0]; j++) {
+            int oid = g_772264[0][j].id;
+            if (unit_04->id_04 != oid) {
+                S413Obj* p = Lookup_419790(oid);
+                if (p != 0) {
+                    int t = p->master_08->type_16;
+                    if (p->Act_52BDA0() != 0 && p->state_48 <= 2 && !(p->V_118() < 1e-7f) && t != 3 &&
+                        t != 0x34 && t != 0x1b && t != 0x27 && t != 0x36 &&
+                        ((T416610Act*)p->Act_52BDA0())->Get_5BF820() == -1 && !p->V_1E0())
+                        ((C_vt61D890*)p->Act_52BDA0())->V_A0(1, lead);
+                }
+            }
+        }
+    }
+    float r = unit_04->V_118() * 2.0f;
+    if (unit_04->owner_0c->F_48F970() == 1 && unit_04->master_08->type_16 == 0x14)
+        r = 10.0f;
+    float len = (float)sqrt(sx * sx + sy * sy);
+    if (len < 1e-7f) {
+        sx = rand_5FCA45() * 6.1037019e-05f - 1.0f;
+        sy = rand_5FCA45() * 6.1037019e-05f - 1.0f;
+        len = (float)sqrt(sx * sx + sy * sy);
+    }
+    float nx = sx / len;
+    float x = -(nx * r);
+    x += unit_04->x_38;
+    float ny = sy / len;
+    float y = -(ny * r);
+    y += unit_04->y_3c;
+    if (unit_04->owner_0c->id_9c != 0 && mode_169 == 1 && unit_04->group_78 == -1) {
+        float ddx = hx_16c - x;
+        float ddy = hy_170 - y;
+        if ((float)sqrt(ddx * ddx + ddy * ddy) > 5.0f) {
+            x = nx * -5.0f;
+            x += hx_16c;
+            y = ny * -5.0f;
+            y += hy_170;
+        }
+    }
+    return V_98(x, y, unit_04->z_40, 1);
+}
+
 // 0x416AC0 — gate on a3 and a live order; fail early when the world lookup for
 // a1 misses. Arm 0x264, target a1 at the object's +0x38/+0x3C/+0x40, store
 // a2 into +0x48 range, and when the unit distance to the object differs from
@@ -2973,7 +3211,7 @@ public:
     virtual int V_E0();   // +0xE0
     int F_418880_418880(int a);
     void F_416D20();
-    char F_416E20(int a, int x, int y);
+    unsigned char F_416E20(int a, int x, int y);
     void F_416E90(int ms);
     void F_4174F0();
     int F_413810(S418930Pt p);
@@ -3008,18 +3246,16 @@ public:
 
 // 0x416E20 — relation flags for (x, y) from the g_77227c[y][x] table; 0xF when
 // the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
-// WIP: 64 vs 60 bytes. Logic decode (g_77227c[y][x] mask test against player
-// +0x124 -> 0xF and +0x120 -> 0x80 via the neg/sbb/and trick). Only scheduling:
-// original loads owner into ecx BEFORE the row[x] value and keeps v in eax;
-// ours loads row[x] into edx before owner. Tried `(v=...)` inline, cached owner
-// pointer (swapped register roles), and direct reload.
-WIP_FUNC(0x416E20)
-char S418930AI::F_416E20(int a, int x, int y)
+// Returns unsigned char (the original masks with `and edx, 0x80`, not -0x80).
+MATCH_FUNC(0x416E20)
+unsigned char S418930AI::F_416E20(int a, int x, int y)
 {
     int v = g_77227c[y][x];
     if (unit_04->owner_0c->field_124 & v)
         return 0xf;
-    return (unit_04->owner_0c->field_120 & v) ? 0x80 : 0;
+    if (unit_04->owner_0c->field_120 & v)
+        return 0x80;
+    return 0;
 }
 
 MATCH_FUNC(0x418880)
@@ -3497,7 +3733,8 @@ int C_vt61D890::F_419820()
 // then move to the last one (V_17C) and set the order (0x2C7 / 0x263).
 // WIP: the original recomputes n - 1 for each of the three GetAt(n - 1)
 // calls (lea, lea, dec in place); VC6 here CSEs it into one register.
-// Tried int/unsigned n, n + -1, --n in the x arg (hoisted), count re-reads.
+// Tried int/unsigned n, n + -1, --n in the x arg (hoisted), count re-reads,
+// n = count - 1, an inline Last(list, n) helper (worse).
 WIP_FUNC(0x419850)
 int C_vt61D890::F_419850()
 {
@@ -3566,6 +3803,63 @@ bool C_vt61D890::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199
     r->pos_20 = pos2;
     F_419E80_419E80(r);
     return true;
+}
+
+// 0x419B20 — back away from object id: skip when the unit can't move or id
+// is the unit itself / unknown / (unless f) beyond 0.9 * r; queue a 0x2BC
+// order (slot +0x10), sum the offsets to id and every tracked +0x9C object
+// except the target, and move d = max(r - dist, 1.5) the other way (slot
+// +0x9C). If that fails and the order was queued, drop the first order.
+// The world getter must be an inline helper (eax/ecx/edx rotation in the loop).
+MATCH_FUNC(0x419B20)
+int C_vt61D890::F_419B20(int id, float r, int f)
+{
+    if (unit_04->V_118() == 0.0f)
+        return 0;
+    if (id == unit_04->id_04)
+        return 0;
+    S413Obj* o = unit_04->owner_0c->world_8c->Get_5EA420(id);
+    if (o == 0)
+        return 0;
+    if (f == 0 && unit_04->Dist_52B460(o) >= r * 0.9f)
+        return 0;
+    float d = r - unit_04->Dist_52B460(o);
+    if (d < 1.5f)
+        d = 1.5f;
+    float dy;
+    float dx = o->x_38 - unit_04->x_38;
+    dy = o->y_3c - unit_04->y_3c;
+    int res = V_10(unit_04->id_04, 0x2bc, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 1, field_2c);
+    for (int i = 0; i < num_a0; i++) {
+        if (At(i) != target_34) {
+            S413Obj* p = W419B20(unit_04)->Get_5EA420(At(i));
+            if (p != 0) {
+                dx += p->x_38 - unit_04->x_38;
+                dy += p->y_3c - unit_04->y_3c;
+            }
+        }
+    }
+    float len = (float)sqrt(dx * dx + dy * dy);
+    float nx = -(dx / len * d);
+    nx += unit_04->x_38;
+    float ny = -(dy / len * d);
+    ny += unit_04->y_3c;
+    if (V_9C(nx, ny, unit_04->z_40, 0, 1) == 1)
+        return 1;
+    if (res != 0 && num_10 > 0 && list_18 != 0) {
+        for (int j = 0; j < num_10 - 1; j++) {
+            list_18[j].f_0 = list_18[j + 1].f_0;
+            list_18[j].type_4 = list_18[j + 1].type_4;
+            list_18[j].f_8 = list_18[j + 1].f_8;
+            list_18[j].id_c = list_18[j + 1].id_c;
+            list_18[j].f_10 = list_18[j + 1].f_10;
+            list_18[j].x_14 = list_18[j + 1].x_14;
+            list_18[j].y_18 = list_18[j + 1].y_18;
+            list_18[j].z_1c = list_18[j + 1].z_1c;
+        }
+        num_10--;
+    }
+    return 0;
 }
 
 // Append a record at the ring's tail.

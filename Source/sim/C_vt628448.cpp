@@ -164,10 +164,9 @@ void C_vt628448_540820::SetState_540820(unsigned char s)
 // 0x5409A0 — vtable +0x28 update: drop a vanished / dead target; states
 // 4 / 100 wait out a negative +0x2C delay, else follow the queued move's
 // status (done -> 100 / 6, blocked -> retry in 0.5 s, failed -> 0xD).
-// WIP: block placement only — the original keeps the shared `return 0` right
-// after case 4's SetState(4) and merges the inner 3/4 and 5 blocks into case
-// 100's copies; ours shares the return after inner case 1/2 (tried break vs
-// return, if/else, inner case orders).
+// Matched with `break` everywhere (one shared exit) and the inner cases in
+// body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
+// copies as in the original.
 #ifndef MATCHED_NATIVE
 class T5409A0World { public: char pad_00[0xa8]; float dt_a8; void* Get_5EA420(int id); };
 class T5409A0Player { public: char pad_00[0x8c]; T5409A0World* world_8c; };
@@ -201,7 +200,7 @@ public:
     T5409A0List* actions_34;      // +0x34
     char Update_5409A0();
 };
-WIP_FUNC(0x5409A0)
+MATCH_FUNC(0x5409A0)
 char C_vt628448_5409A0::Update_5409A0()
 {
     if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(target_id_18))
@@ -221,18 +220,18 @@ char C_vt628448_5409A0::Update_5409A0()
             }
         } else {
             switch (actions_34->Status_10()) {
-            case 1:
-            case 2:
-                SetState_5C(100);
-                return 0;
             case 3:
             case 4:
                 timer_2c = -0.5f;
-                return 0;
+                break;
             case 5:
                 SetTarget_54(0);
                 SetState_5C(0xd);
-                return 0;
+                break;
+            case 1:
+            case 2:
+                SetState_5C(100);
+                break;
             }
         }
         break;
@@ -241,27 +240,25 @@ char C_vt628448_5409A0::Update_5409A0()
             timer_2c += unit_08->owner_0c->world_8c->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
-                if (target_10) {
+                if (target_10)
                     SetState_5C(100);
-                    return 0;
-                }
-                SetState_5C(0xd);
-                return 0;
+                else
+                    SetState_5C(0xd);
             }
         } else {
             switch (actions_34->Status_10()) {
-            case 1:
-            case 2:
-                SetState_5C(6);
-                return 0;
             case 3:
             case 4:
                 timer_2c = -0.5f;
-                return 0;
+                break;
             case 5:
                 SetTarget_54(0);
                 SetState_5C(0xd);
-                return 0;
+                break;
+            case 1:
+            case 2:
+                SetState_5C(6);
+                break;
             }
         }
         break;

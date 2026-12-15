@@ -200,6 +200,8 @@ C_vt621A28_Dtor_48C1F0::~C_vt621A28_Dtor_48C1F0()
 // WIP: ours loads facets (+0x60) into ax for the > 1 test and reuses it; the original
 // compares memory and reloads it through a copied pointer (mov edx,eax). Tried locals,
 // casts, inline helpers for the test and the angle.
+// W4-03: cached `s = sprite_10`, an inline member RandFacing() on a sprite
+// view, explicit n local, `1 < facets`/`>= 2`: no change (19 lines).
 #ifndef MATCHED_NATIVE
 extern int __cdecl rand_5FCA45();
 static inline float RandFacing_48C240(C_vt621A28_Sprite* s)

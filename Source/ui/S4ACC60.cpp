@@ -69,6 +69,11 @@ bool S4ACC60::Check_4ACC60()
 // laid out in the opposite order (compiler shortcuts the second return).
 // Permute --climb 6 plateau 62; tried o pointer local, inline/re-read array,
 // i=ret, count<=i, goto vs direct returns.
+// W4-04: `if (start >= 0 && *out != start) return 0; return ret;` reproduces
+// the original tail (test ebx; jl; cmp [ebp],ebx; je; xor al,al) -- not yet
+// applied here because the rest then drifts: ret still gets its own slot
+// (push ecx) and `count <= 1` loads the short (`mov cx,[..]; cmp cx,1`)
+// instead of the original's shared 1 in ecx (ret, compare, i = mov edi,ecx).
 WIP_FUNC(0x4ACC80)
 char S4ACC60::M_4ACC80(int* out)
 {

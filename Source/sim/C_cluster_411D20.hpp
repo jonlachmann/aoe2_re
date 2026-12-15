@@ -15,13 +15,21 @@ extern void __cdecl sub_5F90B0(void* p);
 
 // Embedded vector at +0x9C (ptr/count/pad/cap, 0x10 bytes) with the
 // 0x40B4C0 destructor; its declaration is what gives the ctor its EH frame.
-// No constructor: the ctor body spells the init stores at their original slot.
+// The inline ctor (cap 10, new int[10]) runs as a member init of 0x411D20, so
+// the EH state 0 store follows it as in the original.
 class S411List {
 public:
     int* p_0;
     int n_4;
     int pad_8;
     int cap_c;
+    S411List() {
+        p_0 = 0;
+        n_4 = 0;
+        pad_8 = 0;
+        cap_c = 10;
+        p_0 = new int[10];
+    }
     ~S411List() {
         if (p_0) {
             sub_5F90B0(p_0);
@@ -36,7 +44,8 @@ public:
 // vtable 0x61D890 base: the first 0x60 bytes the ctor fills from (a, b).
 // The vptr slot stays a raw pad so the literal store lands on the original slot
 // order; derived classes with real virtuals still put their vptr at +0.
-class C_cluster_411D20Base {
+// novtable: the original 0x411D20 stores only the final 0x61D890 vptr (no base store).
+class __declspec(novtable) C_cluster_411D20Base {
 public:
     virtual void vslot_00();
     int field_04;                 // +0x04 unit

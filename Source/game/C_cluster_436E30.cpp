@@ -32,27 +32,20 @@ int __cdecl sub_436E60()
 // arrays, then store the new capacity/pointers.
 extern void* __cdecl sub_5F8F60(int n);  // operator new
 extern void __cdecl sub_5F90B0(void* p);  // operator delete
-// WIP: logic/offsets/calls decode; 160 vs 155 bytes. Only frame-slot and late
-// `push edi` placement differ: original keeps the block pointer at [esp+0xc],
-// loads count into ecx at [ebx+8] before `add esp,8`, and pushes edi at 0x38
-// (inside the copy block); ours stores the block pointer at [esp+0x14]/loads
-// edi from [esp+0x10] and pushes edi at 0x3d. Tried unconditional memcpy (the
-// extra null guards were 21 bytes, now gone) and swapping the two local
-// declarations; VC6 keeps ours' slots/early-ish edi.
-WIP_FUNC(0x436E70)
+// count_8 is re-read for the second copy (the first memcpy may alias it).
+MATCH_FUNC(0x436E70)
 void C_cluster_436E30::Grow_436E70(int n)
 {
-    void* block = 0;
     void* ents = 0;
+    void* block = 0;
     if (n > 0)
     {
         ents = sub_5F8F60(n * 0x10);
         block = sub_5F8F60(n);
-        int cnt = count_8;
-        if (cnt > 0)
+        if (count_8 > 0)
         {
-            memcpy(ents, ents_c, cnt * 0x10);
-            memcpy(block, block_10, cnt);
+            memcpy(ents, ents_c, count_8 * 0x10);
+            memcpy(block, block_10, count_8);
         }
     }
     if (ents_c)

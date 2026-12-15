@@ -899,6 +899,9 @@ int Fact_553960(int index)
 
 // Register-only diff: original keeps index-1 in edi and the id copy in esi (ours
 // swap); tried index--, a separate id local, Map(t)/Has(t), switch, if-nesting.
+// Also tried (W4-11): all 32 combos of definition order x Has(t|id) x compare
+// t|id x Map(t|-399) x (t|id)==-399, id modified in place, permute.py 6 rounds
+// (stuck at 13). The original also loads both args before the pushes.
 WIP_FUNC(0x5539E0)
 int Fact_5539E0(int index, int id)
 {

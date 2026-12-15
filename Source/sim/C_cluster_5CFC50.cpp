@@ -123,9 +123,9 @@ float C_cluster_5CFC50::LineDist_5CFD50(const C_cluster_5CFC50& p, const C_clust
 
 // 0x5CFDF0 — distance from this point to the line a..b; *inside = 1 when
 // the foot of the perpendicular lies between a and b.
-// WIP: 320 vs 317: the d / t frame slots and the dot-product term order
-// differ (tried declaration order, init vs assign, 4 term orders).
-WIP_FUNC(0x5CFDF0)
+// The dot-product spelling (term and operand order) was found by brute force
+// over all 48 forms: VC6 evaluates it z, y, x.
+MATCH_FUNC(0x5CFDF0)
 float C_cluster_5CFC50::SegDist_5CFDF0(const C_cluster_5CFC50& a, const C_cluster_5CFC50& b, int* inside) const
 {
     C_cluster_5CFC50 d;
@@ -133,13 +133,13 @@ float C_cluster_5CFC50::SegDist_5CFDF0(const C_cluster_5CFC50& a, const C_cluste
     float r = LineDist_5CFD50(a, d);
     C_cluster_5CFC50 t;
     t = Sub_5CFC50(a);
-    if (d.z * t.z + d.y * t.y + t.x * d.x < 0.0f) {
+    if (d.x * t.x + t.y * d.y + t.z * d.z < 0.0f) {
         *inside = 0;
         return r;
     }
     t = Sub_5CFC50(b);
     d = d.Neg_5CFCA0();
-    if (d.z * t.z + d.y * t.y + t.x * d.x < 0.0f) {
+    if (d.x * t.x + t.y * d.y + t.z * d.z < 0.0f) {
         *inside = 0;
         return r;
     }

@@ -51,6 +51,88 @@ void sub_43E7D0()
 #include "sim/C_cluster_5CFC50.hpp"
 extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 
+// 0x43E7F0 — ring of points around the box a1..a2 (expanded by margin, one
+// point per `step`), walked bottom/right/top/left into g_667958 (count
+// g_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
+// points its +0x130 test rejects are removed.
+struct P43E7F0 { float x, y, z; };
+class R43E7F0 { public: P43E7F0 Mul_487670(const P43E7F0& v) const; };
+class O43E7F0 {
+public:
+#define V4(n) virtual int v##n##_0(); virtual int v##n##_1(); virtual int v##n##_2(); virtual int v##n##_3();
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10) V4(11) V4(12) V4(13)
+    V4(14) V4(15) V4(16) V4(17) V4(18)
+#undef V4
+    virtual int Test_130(float x, float z, int a, int b);   // +0x130
+};
+extern P43E7F0 g_667958_43E7F0[0x200];
+// WIP (164 diff lines, ours 688 vs 659 B): calls/loops/stores decode. Open:
+// (1) VC6 threads each edge loop's i>=0x200 exit straight to the end, the
+// original falls through every later `cmp i,0x200` guard (tried do/while,
+// while, for with i++ in the body/header); (2) register roles in the
+// prologue (orig lo=ebp, hi=esi); (3) the remove loop anchors on &pts[0].x,
+// the original on &pts[0].z, and duplicates the g_667150 reload into both
+// arms where the original reloads once at the join (`dec [g_667150]`).
+WIP_FUNC(0x43E7F0)
+void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E7F0* obj,
+                        int a6, int a7, R43E7F0* rot, float dx, float dy, float dz, int mode)
+{
+    P43E7F0* pts = g_667958_43E7F0;
+    float half = step * 0.5f;
+    g_667150 = 0;
+    if (margin < 0.0f)
+        margin = 0;
+    pts[0].x = lo->x - half - margin;
+    pts[0].z = lo->z - half - margin;
+    int i = 1;
+    do {
+        pts[i].x = step + pts[i - 1].x;
+        pts[i].z = lo->z - half - margin;
+        i++;
+    } while (half + pts[i - 1].x <= margin + hi->x && i < 0x200);
+    for (; i < 0x200; ) {
+        pts[i].x = half + hi->x + margin;
+        pts[i].z = step + pts[i - 1].z;
+        i++;
+        if (half + pts[i - 1].z + margin > margin + hi->z)
+            break;
+    }
+    for (; i < 0x200; ) {
+        pts[i].x = pts[i - 1].x - step;
+        pts[i].z = half + hi->z + margin;
+        i++;
+        if (pts[i - 1].x - half < lo->x - margin)
+            break;
+    }
+    for (; i < 0x200; i++) {
+        if (pts[i - 1].z - half - margin < lo->z - margin)
+            break;
+        pts[i].x = lo->x - half - margin;
+        pts[i].z = pts[i - 1].z - step;
+    }
+    g_667150 = i;
+    if (mode == 1) {
+        for (int j = 0; j < g_667150; j++) {
+            pts[j] = rot->Mul_487670(pts[j]);
+            pts[j].x = dx + pts[j].x;
+            pts[j].y = dy + pts[j].y;
+            pts[j].z = dz + pts[j].z;
+        }
+    }
+    if (obj) {
+        for (int k = 1; k - 1 < g_667150; ) {
+            if (!obj->Test_130(pts[k - 1].x, pts[k - 1].z, a6, a7)) {
+                int n = g_667150;
+                for (int m = k; m < n; m++)
+                    pts[m - 1] = pts[m];
+                g_667150--;
+            } else {
+                k++;
+            }
+        }
+    }
+}
+
 // 0x43EA90 — index of the g_667958 point nearest to *p (-1 when none).
 MATCH_FUNC(0x43EA90)
 int __cdecl sub_43EA90(C_cluster_5CFC50* p)

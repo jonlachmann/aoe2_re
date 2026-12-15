@@ -524,6 +524,8 @@ void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a
 // WIP (1 line): the original loads n (ebp) after the `atk` test and the
 // dmg = 0 fld; VC6 here hoists it above both. Tried nested ifs, 0 < n /
 // n >= 1 / atk != 0, dmg defined first, cnt local, permute.py --climb 6.
+// W4-01: `if (atk) for (i = 0; i < n; i++)` with atk[i] indexing compiles
+// identically; the hoist is VC6 commoning the n load of both successors.
 #ifndef MATCHED_NATIVE
 struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
 WIP_FUNC(0x4356F0)

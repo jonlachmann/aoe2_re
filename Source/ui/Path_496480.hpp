@@ -20,7 +20,8 @@ public:
     int count;          // +0x0c
     int pad10;          // +0x10
     Pt3_496480* pts;    // +0x14
-    char pad18[0x34 - 0x18];
+    float cost;         // +0x18 chain cost (0x497620)
+    char pad1c[0x34 - 0x1c];
     void Append_4A6FF0(Pt3_496480* p);
     void Append_4A6F50(Pt3_496480* p);
     void Truncate_4A7060(int n);

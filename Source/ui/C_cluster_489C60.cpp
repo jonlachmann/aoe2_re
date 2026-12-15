@@ -9,6 +9,8 @@ static inline void CopyV(Vector3* d, Vector3 s) { *d = s; }
 // WIP: only the fmul is scheduled early (orig loads dir and &tmp before the
 // fmul by dt; ours right after the 0x489EE0 call). Tried inline/assignment
 // expression forms, double temp (pushes via fstp [esp]), dt reuse.
+// W4-03: `dt *= MultiplyAdd(...)` then `dt * *dir` gives the orig arg passing
+// (fstp into dt's home, push) but the fmul still lands right after the call.
 WIP_FUNC(0x489C60)
 Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
 {

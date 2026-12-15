@@ -540,19 +540,13 @@ int S47GetBulk::Get_47ADA0()
 
 // 0x477C90 — vtable +0x14: serialize node ids (+0xC8/+0xCC at +0x72, or -1)
 // then the raw +0xD0..+0xF4 state block through cdecl 0x4BEBD0.
-// WIP: register phase only. `short` locals reproduce the original's raw `mov ax`/
-// `mov cx` field loads (int locals gave `movsx`), but ours keeps `this` in esi and
-// stream in edi while the original keeps `this` in edi and stream in esi; the body is
-// also one byte longer (missing shared jmp, 0x477cac). Try more forms before moving on.
-WIP_FUNC(0x477C90)
+// `short` locals give the raw `mov ax`/`mov cx` field loads; the ternaries share
+// the -1 register between the two ids.
+MATCH_FUNC(0x477C90)
 void C_vt621110::Vt_477C90(int stream)
 {
-    short c8 = -1;
-    if (field_C8)
-        c8 = field_C8->field_72;
-    short cc = -1;
-    if (field_CC)
-        cc = field_CC->field_72;
+    short c8 = field_C8 ? field_C8->field_72 : -1;
+    short cc = field_CC ? field_CC->field_72 : -1;
     ((T474CE0*)this)->M_474CE0(stream);
     sub_4BEBD0(stream, &c8, 2);
     sub_4BEBD0(stream, &cc, 2);
@@ -570,20 +564,17 @@ void C_vt621110::Vt_477C90(int stream)
 }
 
 // 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
-// float when zero).
-// WIP: store scheduling — original stores +0xF0 between fcomp and fnstsw;
-// ours stores before the compare. Tried: field store after the compare.
-// WIP: store scheduling — original stores +0xF0 between fcomp and fnstsw;
-// ours stores before the compare. Tried field store after the compare and
-// duplicating the store into both arms (80 bytes, two separate stores).
-WIP_FUNC(0x477AA0)
+// float when zero). The constants are literals: the rdata globals
+// (0x61C584 = 0.0f, 0x62117C = 2*pi) alias the +0xF0 store and keep the
+// compare below it.
+MATCH_FUNC(0x477AA0)
 void C_vt621110::Vt_477AA0(float v)
 {
     field_F0 = v;
-    if (v == g_61c584)
+    if (v == 0.0f)
         field_F4 = 3.40282347e38f;
     else
-        field_F4 = g_62117c / v;
+        field_F4 = 6.2831855f / v;
 }
 
 // sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).

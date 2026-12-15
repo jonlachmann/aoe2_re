@@ -482,6 +482,7 @@ public:
     void Prune_579070();
     void Forget_57DD40(int id);
     void Regroup_57DE40();
+    void Regroup_57E780();
     int Percent_57DE20(float d);
     int M_5795E0();               // SumGroupUnits_580140(0x65)
     void Step_57BAC0();

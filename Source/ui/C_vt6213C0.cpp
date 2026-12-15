@@ -74,6 +74,142 @@ C_vt6213C0* C_vt6213C0::D_47B820(int flags)
     return this;
 }
 
+#ifndef MATCHED_NATIVE
+// 0x47BC70 — destructor body (called by the scalar deleting dtor 0x47B820):
+// release the +0x8EEC object, the zone map, the shape cache (0x483010), the
+// tile objects and blocks, the terrain/border shapes, the +0x8EF0/+0x8EF4
+// objects, the extent tables, the obstruction map (+0x8EE0), the copied
+// block (+0x8EF8) and the object-list pools (0x482410).
+struct T8eec_47BC70 { void Dtor_5EC460(); };
+struct T8ef0_47BC70 { void Dtor_5DE730(); };
+struct T8ef4_47BC70 { void Dtor_5DCD10(); };
+struct T8ee0_47BC70 { void Dtor_49B030(); };
+class TZone_47BC70 { public: virtual void Delete(int flags); };
+extern int g_66db74;
+// WIP: 6 instructions in the tile loop: the original keeps y in ecx (ours eax,
+// ralog: y is coloured eax by tie order) and does not fold &rows[y][x] into the
+// +0x10 load (`add eax,ebx; mov edi,[eax+0x10]`). Tried delete-expression,
+// cached tile/row pointers, inline helpers, flipped loop compares, shared counters.
+WIP_FUNC(0x47BC70)
+void C_vt6213C0::Dtor_47BC70()
+{
+    T8eec_47BC70* s = (T8eec_47BC70*)sub_8eec;
+    *(int*)this = 0x6213c0;
+    if (s) {
+        s->Dtor_5EC460();
+        sub_5F90B0(s);
+    }
+    if (zone_8ee4)
+        ((TZone_47BC70*)zone_8ee4)->Delete(1);
+    FreeShapes_483010();
+    if (tiles_04) {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                M6213Tile* t = &rows[y][x];
+                T51E7F0Entry* o = (T51E7F0Entry*)t->f10;
+                if (o) {
+                    o->~T51E7F0Entry();
+                    sub_5F90B0(o);
+                }
+            }
+        }
+        sub_5F90B0(tiles_04);
+    }
+    if (*(void**)((char*)this + 0x8ec4))
+        sub_5F90B0(*(void**)((char*)this + 0x8ec4));
+    if (rows)
+        sub_5F90B0(rows);
+    if (*(void**)((char*)this + 0x8ec8))
+        sub_5F90B0(*(void**)((char*)this + 0x8ec8));
+    int i;
+    for (i = 31; i >= 0; i--) {
+        T51E7F0Entry* sh = trec[i].h.shape_20;
+        if (sh) {
+            sh->~T51E7F0Entry();
+            sub_5F90B0(sh);
+            trec[i].h.shape_20 = 0;
+        }
+    }
+    for (i = 15; i >= 0; i--) {
+        T51E7F0Entry* sh = brec[i].h.shape_20;
+        if (sh) {
+            sh->~T51E7F0Entry();
+            sub_5F90B0(sh);
+            brec[i].h.shape_20 = 0;
+        }
+    }
+    T8ef0_47BC70* s0 = (T8ef0_47BC70*)sub_8ef0;
+    if (s0) {
+        s0->Dtor_5DE730();
+        sub_5F90B0(s0);
+    }
+    T8ef4_47BC70* s4 = *(T8ef4_47BC70**)((char*)this + 0x8ef4);
+    if (s4) {
+        s4->Dtor_5DCD10();
+        sub_5F90B0(s4);
+    }
+    if (nExt_8ed0 > 0 && pairs_8edc) {
+        for (i = 0; i < nExt_8ed0; i++)
+            sub_5F90B0(pairs_8edc[i]);
+    }
+    if (pairs_8edc)
+        sub_5F90B0(pairs_8edc);
+    if (ext_8ed8)
+        sub_5F90B0(ext_8ed8);
+    T8ee0_47BC70* ob = *(T8ee0_47BC70**)((char*)this + 0x8ee0);
+    if (ob) {
+        ob->Dtor_49B030();
+        sub_5F90B0(ob);
+        g_66db74 = 0;
+    }
+    if ((M6213Copy*)field_9150) {
+        if (((M6213Copy*)field_9150)->objs)
+            sub_5F90B0(((M6213Copy*)field_9150)->objs);
+        if (((M6213Copy*)field_9150)->terrain)
+            sub_5F90B0(((M6213Copy*)field_9150)->terrain);
+        if (((M6213Copy*)field_9150)->elev)
+            sub_5F90B0(((M6213Copy*)field_9150)->elev);
+        sub_5F90B0((M6213Copy*)field_9150);
+    }
+    FreePools_482410();
+}
+
+#endif
+
+// 0x47BED0 — default tile geometry (+0x8EAE..+0x8EB6) and the 19 per-direction
+// offset triples (0x4813D0).
+#define S8(o) (*(short*)((char*)this + (o)))
+MATCH_FUNC(0x47BED0)
+void C_vt6213C0::InitOffsets_47BED0()
+{
+    S8(0x8eae) = 0x40;
+    S8(0x8eb0) = 0x20;
+    tileW_8eb4 = 0x20;
+    tileH_8eb2 = 0x10;
+    S8(0x8eb6) = 0x10;
+    SetOff_4813D0(0, S8(0x8eae), S8(0x8eb0), 0);
+    SetOff_4813D0(1, S8(0x8eae), S8(0x8eb6), -8);
+    SetOff_4813D0(2, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), 8);
+    SetOff_4813D0(3, S8(0x8eae), S8(0x8eb0), -8);
+    SetOff_4813D0(4, S8(0x8eae), S8(0x8eb0), -8);
+    SetOff_4813D0(5, S8(0x8eae), S8(0x8eb6), -8);
+    SetOff_4813D0(6, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), 8);
+    SetOff_4813D0(7, S8(0x8eae), S8(0x8eb6), -8);
+    SetOff_4813D0(8, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), 8);
+    SetOff_4813D0(9, S8(0x8eae), S8(0x8eb6), -8);
+    SetOff_4813D0(10, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), 8);
+    SetOff_4813D0(11, S8(0x8eae), S8(0x8eb0), -8);
+    SetOff_4813D0(12, S8(0x8eae), S8(0x8eb0), -8);
+    SetOff_4813D0(13, S8(0x8eae), S8(0x8eb6), -8);
+    SetOff_4813D0(14, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), 8);
+    SetOff_4813D0(15, S8(0x8eae), S8(0x8eb0), 8);
+    SetOff_4813D0(16, S8(0x8eae), S8(0x8eb0), 8);
+    SetOff_4813D0(17, tileW_8eb4, S8(0x8eb0), 0);
+    SetOff_4813D0(18, tileW_8eb4, S8(0x8eb0), 0);
+}
+#undef S8
+
+
 // 0x47C120 / 0x47C180 — build the 0x5720-byte zone map (+0x8EE4) by loading
 // it from fd (ctor 0x4C0F90) or from four arguments (ctor 0x4C0AE0).
 // local view kept: address-named ctor view (real C++ ctors give the EH frame).
@@ -952,6 +1088,137 @@ char C_vt6213C0::Get_47F770(int* a2, int* a3)
     return 0;
 }
 
+#ifndef MATCHED_NATIVE
+extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
+// 0x47F7A0 — rotate the copied block (+0x8EF8) by 90 degrees (cw or ccw):
+// object positions and angles, then the terrain/elevation bytes into fresh
+// buffers; w and h swap.
+#define COPY_8EF8 ((M6213Copy*)field_9150)
+MATCH_FUNC(0x47F7A0)
+char C_vt6213C0::Rotate_47F7A0(char cw)
+{
+    M6213Copy* c = COPY_8EF8;
+    if (!c)
+        return 0;
+    int w = c->w;
+    int h = c->h;
+    int h1 = h - 1;
+    int n = h * w;
+    int w1 = w - 1;
+    unsigned char* oldT = c->terrain;
+    unsigned char* oldE = c->elev;
+    COPY_8EF8->terrain = (unsigned char*)sub_5F8FF0(n, 1);
+    COPY_8EF8->elev = (unsigned char*)sub_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
+    int i;
+    for (i = 0; i < COPY_8EF8->nObj; i++) {
+        float x = COPY_8EF8->objs[i].x;
+        float y = COPY_8EF8->objs[i].y;
+        if (cw) {
+            COPY_8EF8->objs[i].y = (float)COPY_8EF8->w - x;
+            COPY_8EF8->objs[i].x = y;
+            COPY_8EF8->objs[i].angle -= 1.5707964f;
+            if (COPY_8EF8->objs[i].angle < 0.0f)
+                COPY_8EF8->objs[i].angle += 6.2831855f;
+        } else {
+            COPY_8EF8->objs[i].y = x;
+            COPY_8EF8->objs[i].x = (float)COPY_8EF8->h - y;
+            COPY_8EF8->objs[i].angle += 1.5707964f;
+            if (COPY_8EF8->objs[i].angle > 6.2831855f)
+                COPY_8EF8->objs[i].angle -= 6.2831855f;
+        }
+    }
+    int k = 0;
+    for (int r = 0; r <= h1; r++) {
+        for (int c = 0; c <= w1; c++) {
+            int idx;
+            if (cw)
+                idx = COPY_8EF8->h * (w1 - c) + r;
+            else
+                idx = COPY_8EF8->h * c - r + h1;
+            COPY_8EF8->terrain[idx] = oldT[k];
+            COPY_8EF8->elev[idx] = oldE[k];
+            k++;
+        }
+    }
+    int t = COPY_8EF8->w;
+    COPY_8EF8->w = COPY_8EF8->h;
+    COPY_8EF8->h = t;
+    sub_5F90B0(oldT);
+    sub_5F90B0(oldE);
+    return 1;
+}
+#undef COPY_8EF8
+
+// 0x47F9F0 — mirror the copied block (+0x8EF8) in place: horiz flips x
+// (object x and angle pi - a), else y (object y and angle -a); then swap the
+// terrain/elevation bytes column- or row-wise.
+#define COPY_8EF8 ((M6213Copy*)self->field_9150)
+static inline char Flip47F9F0(C_vt6213C0* self, M6213Copy* c, char horiz)
+{
+    int w1 = c->w - 1;
+    int h1 = c->h - 1;
+    int hw = c->w / 2;
+    int hh = c->h / 2;
+    int i;
+    for (i = 0; i < c->nObj; i++) {
+        if (horiz) {
+            COPY_8EF8->objs[i].x = (float)COPY_8EF8->w - COPY_8EF8->objs[i].x;
+            COPY_8EF8->objs[i].angle = 3.1415927f - COPY_8EF8->objs[i].angle;
+            if (COPY_8EF8->objs[i].angle < 0.0f)
+                COPY_8EF8->objs[i].angle += 6.2831855f;
+        } else {
+            COPY_8EF8->objs[i].y = (float)COPY_8EF8->h - COPY_8EF8->objs[i].y;
+            COPY_8EF8->objs[i].angle = -COPY_8EF8->objs[i].angle;
+            if (COPY_8EF8->objs[i].angle < 0.0f)
+                COPY_8EF8->objs[i].angle += 6.2831855f;
+        }
+        c = COPY_8EF8;
+    }
+    if (horiz) {
+        for (int r = 0; r <= h1; r++) {
+            int a = COPY_8EF8->w * r;
+            int b = a + w1;
+            for (int j = 0; j < hw; j++) {
+                unsigned char t = COPY_8EF8->terrain[a];
+                COPY_8EF8->terrain[a] = COPY_8EF8->terrain[b];
+                COPY_8EF8->terrain[b] = t;
+                t = COPY_8EF8->elev[a];
+                COPY_8EF8->elev[a] = COPY_8EF8->elev[b];
+                COPY_8EF8->elev[b] = t;
+                a++;
+                b--;
+            }
+        }
+        return 1;
+    }
+    for (int r = 0; r < hh; r++) {
+        int a = COPY_8EF8->w * r;
+        int b = COPY_8EF8->w * (h1 - r);
+        for (int j = 0; j <= w1; j++) {
+            unsigned char t = COPY_8EF8->terrain[a];
+            COPY_8EF8->terrain[a] = COPY_8EF8->terrain[b];
+            COPY_8EF8->terrain[b] = t;
+            t = COPY_8EF8->elev[a];
+            COPY_8EF8->elev[a] = COPY_8EF8->elev[b];
+            COPY_8EF8->elev[b] = t;
+            a++;
+            b++;
+        }
+    }
+    return 1;
+}
+MATCH_FUNC(0x47F9F0)
+char C_vt6213C0::Flip_47F9F0(char horiz)
+{
+    M6213Copy* c = (M6213Copy*)field_9150;
+    if (!c)
+        return 0;
+    return Flip47F9F0(this, c, horiz);
+}
+#undef COPY_8EF8
+
+#endif
+
 #include "ui/C_cluster_480C20.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "globals.hpp"
@@ -1040,6 +1307,97 @@ void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     ((C_vt62D238*)world_8ee8)->game_state_29 = old;
 }
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x47FE40 — load what 0x480180 saved: resize (0x47C270), rebuild the +0x8EEC
+// object from fd, the two flag bytes, then the tiles: per tile (data version
+// >= 7.0) the projected coordinates/shade (< 10.8), terrain and elevation,
+// two dropped bytes (< 10.65) and the border flag (10.69..10.8), else the raw
+// tile block; then the extents (>= 9.09, 0x47D2C0), the +0x8EF0 object, and
+// from 10.8 on re-derive the elevation shading and repaint the whole map.
+class T8eec_47FE40 {
+public:
+    T8eec_47FE40(int fd, C_vt6213C0* map);   // 0x5EC380
+    ~T8eec_47FE40();                         // 0x5EC460
+    char pad_00[0xc];
+};
+struct T8ef0_47FE40 { void Load_5DE690(int fd); };
+extern float g_6611fc;
+// WIP: one imul operand order: `height * width` loads width first here
+// (original: height). Byte-exact when this is the first function compiled in
+// the TU; any earlier function (even an empty one) flips it, and no spelling
+// of the product (casts, locals, operand order, sizeof) changes it.
+WIP_FUNC(0x47FE40)
+void C_vt6213C0::Load_47FE40(int fd)
+{
+    int y, x;
+    int h;
+    int w;
+    char b;
+    sub_4BE980(fd, (char*)&w, 4);
+    sub_4BE980(fd, (char*)&h, 4);
+    ((C_cluster_480C20*)this)->Resize_47C270(w, h);
+    delete (T8eec_47FE40*)sub_8eec;
+    sub_8eec = (M6213Sub8eec*)new T8eec_47FE40(fd, this);
+    sub_4BE980(fd, &f8ecd, 1);
+    sub_4BE980(fd, &f8ece, 1);
+    if (g_6611fc >= 7.0f) {
+        for (y = 0; y < height; y++) {
+            M6213Tile* t = rows[y];
+            for (x = 0; x < width; x++) {
+                if (g_6611fc < 10.8f) {
+                    sub_4BE980(fd, (char*)&t->f00, 2);
+                    sub_4BE980(fd, (char*)&t->f02, 2);
+                    sub_4BE980(fd, (char*)&t->f04, 1);
+                }
+                sub_4BE980(fd, &b, 1);
+                t->terrain = b;
+                sub_4BE980(fd, &b, 1);
+                t->elev = b;
+                t->f00 = (short)((y + x) * tileW_8eb4);
+                t->f02 = (short)((y - x) * tileH_8eb2 - t->elev * *(short*)((char*)this + 0x8eb6));
+                if (g_6611fc < 10.65f) {
+                    sub_4BE980(fd, &b, 1);
+                    sub_4BE980(fd, &b, 1);
+                }
+                if (g_6611fc >= 10.69f && g_6611fc < 10.8f) {
+                    sub_4BE980(fd, &b, 1);
+                    t->flags = b & 1;
+                } else {
+                    t->flags = 0;
+                }
+                t->f07 = 0;
+                t->f08 = 0xff;
+                t->f09 = 0;
+                t->f0a = 0;
+                t->link_0c = 0;
+                t->f0e = 0xff;
+                t->f0f = 0;
+                t->f10 = 0;
+                t->pad_0d = 0;
+                *(int*)t->pad_14 = 0;
+                t++;
+            }
+        }
+    } else {
+        sub_4BE980(fd, (char*)tiles_04, height * width * 0x1c);
+        for (y = 0; y < height; y++) {
+            for (x = 0; x < width; x++) {
+                rows[y][x].pad_0d = 0;
+                *(int*)rows[y][x].pad_14 = 0;
+            }
+        }
+    }
+    if (g_6611fc >= 9.09f)
+        Load_47D2C0(fd);
+    ((T8ef0_47FE40*)sub_8ef0)->Load_5DE690(fd);
+    if (g_6611fc >= 10.8f) {
+        ((C_cluster_480C20*)this)->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
+        ((C_cluster_480C20*)this)->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
+    }
+}
+
 #endif
 
 // 0x47EAC0 (slot +0x0C) — paint terrain v over the square of half width w
@@ -1217,6 +1575,77 @@ bool C_vt6213C0::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
 #endif
 
 #ifndef MATCHED_NATIVE
+// 0x47F030 (slot +0x24) — paste the copied block (+0x8EF8) centred on
+// (x, y): terrain and elevation bytes per tile, clear the object lists of
+// the covered tiles (the column test uses the height, as the original), then
+// recreate the block's objects through their owners (player slot +0x5C).
+// Grows the caller's rect to the pasted area.
+class M6213CopyPlayer {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16();
+    virtual void Make_5c(float x, float y, float z, short id, int state, float angle);   // +0x5C
+};
+struct M6213CopyWorld {
+    char pad_00[0x4c];
+    M6213CopyPlayer** players;  // +0x4C
+    void Make(int i, float x, float y, M6213CopyObj* o) { players[i]->Make_5c(x, y, 0.0f, o->id, 2, o->angle); }
+};
+extern float g_61c584;   // 0.0f
+#define COPY_8EF8 ((M6213Copy*)field_9150)
+MATCH_FUNC(0x47F030)
+char C_vt6213C0::Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy)
+{
+    if (!COPY_8EF8)
+        return 0;
+    int x0 = x - (COPY_8EF8->w >> 1);
+    int y0 = y - (COPY_8EF8->h >> 1);
+    int x1 = COPY_8EF8->w + x0 - 1;
+    int y1 = COPY_8EF8->h + y0 - 1;
+    if (x0 < *minx) *minx = x0;
+    if (y0 < *miny) *miny = y0;
+    if (x1 > *maxx) *maxx = x1;
+    if (y1 > *maxy) *maxy = y1;
+    int k = 0;
+    int row, col;
+    for (row = y0; row <= y1; row++) {
+        if (row >= 0 && row < height) {
+            for (col = x0; col <= x1; k++, col++) {
+                if (col >= 0 && col < width) {
+                    rows[row][col].terrain = COPY_8EF8->terrain[k];
+                    rows[row][col].elev = COPY_8EF8->elev[k];
+                }
+            }
+        } else {
+            k += COPY_8EF8->w;
+        }
+    }
+    for (row = y0; row <= y1; row++) {
+        if (row >= 0 && row < height) {
+            for (col = x0; col <= x1; col++) {
+                if (col >= 0 && col < height)
+                    Clear_4825F0((M6213List*)&rows[row][col]);
+            }
+        }
+    }
+    for (int i = 0; i < COPY_8EF8->nObj; i++) {
+        M6213CopyObj* o = &COPY_8EF8->objs[i];
+        float px = (float)x0 + o->x;
+        float py = (float)y0 + o->y;
+        if (px >= g_61c584 && width > px && py >= g_61c584 && height > py)
+            ((M6213CopyWorld*)world_8ee8)->Make(o->owner, px, py, o);
+    }
+    return 1;
+}
+#undef COPY_8EF8
+
+#endif
+
+#ifndef MATCHED_NATIVE
 // 0x47F260 (slot +0x28) — clip the end points to the map, step along the
 // line in unit increments and apply the slot +0x24 brush (0x47F030) at every
 // step and the exact end point while it grows the touched rect, then settle
@@ -1258,6 +1687,93 @@ bool C_vt6213C0::BrushLine_47F260(int x0, int y0, int x1, int y1)
     Settle_47E0D0(minx, miny, maxx, maxy, 4);
     return true;
 }
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x47F3F0 — copy the tile rect [x0..x1]x[y0..y1] (corners sorted and
+// clipped) into a fresh copied block (+0x8EF8): the objects of every tile
+// (type id, owner index, position relative to (x0, y0), angle for type class
+// > 30), then the terrain and elevation bytes row by row.
+#define COPY_8EF8 ((M6213Copy*)field_9150)
+#define TLIST(y, x) ((M6213List*)&rows[y][x])
+MATCH_FUNC(0x47F3F0)
+char C_vt6213C0::Copy_47F3F0(int x0, int y0, int x1, int y1)
+{
+    if (COPY_8EF8) {
+        if (COPY_8EF8->objs)
+            sub_5F90B0(COPY_8EF8->objs);
+        if (COPY_8EF8->terrain)
+            sub_5F90B0(COPY_8EF8->terrain);
+        if (COPY_8EF8->elev)
+            sub_5F90B0(COPY_8EF8->elev);
+        sub_5F90B0(COPY_8EF8);
+    }
+    if (x1 < x0) {
+        int t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y1 < y0) {
+        int t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x0 < 0)
+        x0 = 0;
+    if (x1 >= width)
+        x1 = width - 1;
+    if (y0 < 0)
+        y0 = 0;
+    if (y1 >= height)
+        y1 = height - 1;
+    int w = x1 - x0 + 1;
+    int h = y1 - y0 + 1;
+    if (w <= 0 || h <= 0)
+        return 0;
+    field_9150 = (int*)sub_5F8FF0(1, 0x18);
+    COPY_8EF8->w = w;
+    COPY_8EF8->h = h;
+    COPY_8EF8->nObj = 0;
+    int x, y;
+    for (x = x0; x <= x1; x++)
+        for (y = y0; y <= y1; y++)
+            COPY_8EF8->nObj += TLIST(y, x)->count;
+    if (COPY_8EF8->nObj > 0)
+        COPY_8EF8->objs = (M6213CopyObj*)sub_5F8FF0(COPY_8EF8->nObj, 0x14);
+    COPY_8EF8->terrain = (unsigned char*)sub_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
+    COPY_8EF8->elev = (unsigned char*)sub_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
+    int k = 0;
+    for (x = x0; x <= x1; x++) {
+        for (y = y0; y <= y1; y++) {
+            if (TLIST(y, x)->count > 0) {
+                for (int j = 0; j < TLIST(y, x)->count; j++) {
+                    M6213Unit* u = TLIST(y, x)->items[j];
+                    *(int*)&COPY_8EF8->objs[k].id = u->type->f10;
+                    COPY_8EF8->objs[k].owner = u->owner->f9c;
+                    COPY_8EF8->objs[k].x = u->x_38 - x0;
+                    COPY_8EF8->objs[k].y = u->y_3c - y0;
+                    if (u->type->cls > 0x1e)
+                        COPY_8EF8->objs[k].angle = *(float*)((char*)u + 0xb8);
+                    else
+                        COPY_8EF8->objs[k].angle = 0;
+                    k++;
+                }
+            }
+        }
+    }
+    k = 0;
+    for (y = y0; y <= y1; y++) {
+        for (x = x0; x <= x1; x++) {
+            COPY_8EF8->terrain[k] = rows[y][x].terrain;
+            COPY_8EF8->elev[k] = rows[y][x].elev;
+            k++;
+        }
+    }
+    return 1;
+}
+#undef TLIST
+#undef COPY_8EF8
+
 #endif
 
 // 0x480180 — save: width, height, the +0x8EEC object, the two flag bytes,

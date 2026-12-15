@@ -27,6 +27,123 @@ public:
 };
 extern T54D820Player* g_7409EC;
 extern T54D820World* g_7409F4;
+typedef void (__cdecl* T54D2C0Fn)(int player, int a);
+// 0x54D2C0 — two-argument twin of 0x54D820 below: fn(player, a) for the
+// first (-101..-111) or every (-201..-205) matching player.
+// WIP: same loop-layout diff as 0x54D820 (1376 vs 1199 bytes): two-test
+// first-match loops end `jge <exit>; jmp top` in the original.
+WIP_FUNC(0x54D2C0)
+void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
+{
+    int i;
+    switch (group) {
+    case -101:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -102:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409F4->players_4c[i]->Get_48F970()) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -103:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->id_9c != i && g_7409F4->players_4c[i]->Get_48F970()
+                && g_7409EC->Stance_4AD440(i) == 0) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -104:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -105:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -106:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->Stance_4AD440(i) == 3) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -107:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (!g_7409F4->players_4c[i]->Get_48F970()) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -108:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->id_9c != i && !g_7409F4->players_4c[i]->Get_48F970()
+                && g_7409EC->Stance_4AD440(i) == 0) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -109:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -110:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -111:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->Stance_4AD440(i) == 1) {
+                fn(i, a);
+                return;
+            }
+        break;
+    case -201:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0)
+                fn(i, a);
+        break;
+    case -202:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409F4->players_4c[i]->Get_48F970())
+                fn(i, a);
+        break;
+    case -203:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->Stance_4AD440(i) == 3)
+                fn(i, a);
+        break;
+    case -204:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (!g_7409F4->players_4c[i]->Get_48F970())
+                fn(i, a);
+        break;
+    case -205:
+        for (i = 1; i < g_7409F4->count_48; i++)
+            if (g_7409EC->Stance_4AD440(i) == 1)
+                fn(i, a);
+        break;
+    }
+}
+
 typedef void (__cdecl* T54D820Fn)(int player, int a, int b);
 // WIP: only loop layout differs (1472 vs 1295 bytes): the original's
 // first-match loops with two tests (-101, -103..-105, -108..-110) end

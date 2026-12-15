@@ -23,7 +23,7 @@ class C_vt61D890 {
 public:
 
     virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C();
-    virtual void V_10(int id, int order, int target, int a4, float x, float y, float z, float r, int a9, int a10, int a11);   // +0x10 (0x413350)
+    virtual int V_10(int id, int order, int target, int a4, float x, float y, float z, float r, int a9, int a10, int a11);   // +0x10 (0x413350)
     virtual void m_14();
     virtual int V_18(int caller, int recip, int type, int p1, int p2, int p3);   // +0x18
     virtual void V_1C(S413Note* n);   // +0x1C
@@ -55,7 +55,7 @@ public:
     virtual int V_90(int id, float range, int a);   // +0x90
     virtual void m_94();
     virtual int V_98(float x, float y, float z, int a);   // +0x98
-    virtual void m_9C();
+    virtual int V_9C(float x, float y, float z, int a4, int a5);   // +0x9C (0x416360)
     virtual int V_A0(int a, int b);   // +0xA0
     virtual int V_A4(int id, float r, int f);   // +0xA4
     virtual int V_A8(int id, float r, int f);   // +0xA8
@@ -85,7 +85,7 @@ public:
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
     int F_415160(int kind, int id, int maxv, int* out);
     int F_4153F0(int* outx, int* outy, int checkVisited);
-    char F_416E20(int a, int x, int y);
+    unsigned char F_416E20(int a, int x, int y);
     int F_4156B0_4156B0(int a1, int a2);
     int F_415700_415700(int a1, int a2);
     int F_415760_415760(int a);
@@ -136,6 +136,8 @@ public:
     void F_417250(int id);
     void F_416D50(int id, float x, float y, float z);
     int F_416100(float x, float y, float z, int a4);
+    int F_416360(float x, float y, float z, int a4, int a5);   // slot +0x9C
+    int F_416610(int a, int id);   // slot +0xA0
     int Target_4159D0(int a1, int order);
     int F_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
     int F_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
@@ -150,6 +152,8 @@ public:
     int F_4195B0(S413Note* n);
     bool F_419EB0(S4199Rec* r);
     int F_419F60();
+    void Save_412080(int fd);   // slot +0x04
+    int F_419B20(int id, float r, int f);   // 0x419B20 back away from id
 
     // 0x412BC0..0x412C20 accessors (were views S412BD0/S412BE0/S412C00/S412C10/S412C20)
     int Get_412BC0();             // unit +0x0C
@@ -166,7 +170,8 @@ public:
 
 
     S413Obj* unit_04;                // +0x04
-    char pad_08[8];
+    int field_08;                    // +0x08
+    char pad_0c[4];
     int num_10;                      // +0x10
     int cap_14;                      // +0x14
     S413Ord* list_18;                // +0x18
@@ -187,7 +192,7 @@ public:
     int field_5c;                    // +0x5c saved sub-target
     S4199Rec ring_60;                // +0x60 sentinel
     int nring_94;                    // +0x94
-    char pad_98[4];
+    int field_98;                    // +0x98
     int* arr_9c;                     // +0x9c
     int num_a0;                      // +0xa0
     char pad_a4[4];
@@ -195,13 +200,14 @@ public:
     S413Pos pos_ac[8];               // +0xac 8-entry position ring
     int ndist_12c;                   // +0x12c ring count
     unsigned long t_130;             // +0x130
-    char pad_134[4];
+    int field_134;                   // +0x134
     unsigned int field_138;          // +0x138 timer (0x416E60)
     unsigned int period_13c;         // +0x13c
     int field_140;                   // +0x140
     int field_144;                   // +0x144
     int field_148;                   // +0x148
-    char pad_14c[0x14];
+    char blk_14c[0x10];              // +0x14c
+    int field_15c;                   // +0x15c
     int* cols_160;                   // +0x160
     int ncols_164;                   // +0x164
     char mode_168;                   // +0x168
@@ -210,11 +216,14 @@ public:
     float hx_16c, hy_170;            // +0x16c
     float timer_174;                 // +0x174
     char flag_178;                   // +0x178
-    char pad_179[7];
+    char pad_179[3];
+    int field_17c;                   // +0x17c
     TPtList_4A6E60* path_180;        // +0x180
     int field_184;                   // +0x184
     unsigned int field_188;          // +0x188
-    char pad_18c[8];
+    int field_18c;                   // +0x18c
+    char flag_190;                   // +0x190
+    char pad_191[3];
     int nent_194;                    // +0x194
     int cap_198;                     // +0x198
     S413Ent* ent_19c;                // +0x19c

@@ -26,5 +26,6 @@ public:
     int field_a14;                // +0xA14 (+0xA10 == 2)
     void Fill_5053C0();
     void SaveScenario_505AE0();
+    int Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4);   // 0x5054C0 notify (slot +0xC4)
     C_vt62615C* D_5052A0(int flags);   // 0x5052A0 scalar deleting dtor (slot 0)
 };

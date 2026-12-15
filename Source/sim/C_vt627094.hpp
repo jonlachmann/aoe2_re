@@ -333,6 +333,8 @@ public:
     void M_527AE0(int area, short x, short y);
     void DrawSel_527B60(int area, short x, short y); // selection box, hp bar, id digits
     void DrawFrameBack_5283B0(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_back
+    void DrawFrameFront_528570(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_front
+    void DrawFrame3DBack_5287F0(class TField20Obj* area, short x, short y); // back corner ticks of the 3D box
     void DrawFrame3D_528BB0(class TField20Obj* area, short x, short y); // 3D footprint box outline
     void DrawBox_5294D0(int area, short x, short y); // selection frame + hp bar (vtable slot)
     char Update_529640();
@@ -372,6 +374,7 @@ public:
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
     void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, int a4, int a5, int a6); // vtable +0x78
     char M_52C240(int* x, int* y);      // 0x52C240 hit-sound position
+    void Save_529B90(int fd);           // 0x529B90 save
     void M_529AF0();                    // vtable +0x2c post-load relink
     void M_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
     void M_52A9E0();                    // vtable +0x74

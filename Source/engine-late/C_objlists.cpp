@@ -74,7 +74,7 @@ public:
     void Scan_5DD520(V5DD_PtSrc* src);
     void Add_5DD5F0(int id, int cls);
     int Remove_5DD6E0(int id, int cls);
-    V5DD_Ent* Nearest_5DD750(int x, int y, int cls, int dist, int* skip, int nskip);
+    V5DD_Ent* Nearest_5DD750(int x, int y, int zone, int cls, int* skip, int nskip);
 };
 
 // 0x5DD260 — n per-class entry lists of 32 entries each.
@@ -239,14 +239,15 @@ int V5DD_ObjLists::Remove_5DD6E0(int id, int cls)
 // 0x5DD750 — nearest entry of class cls to tile (x, y) (octile distance
 // max + 0.4*min, approximated as (int)(min*1.4+0.61) - min + max), skipping
 // ids in skip[nskip]; stores the distance (clamped to 255) in its +4 byte.
-// Only diff: VC6 keeps `found` in the dead cls parameter home (orig: a 3rd
-// frame slot, frame 0xC vs ours 8); everything else matches.
-WIP_FUNC(0x5DD750)
-V5DD_Ent* V5DD_ObjLists::Nearest_5DD750(int x, int y, int cls, int dist, int* skip, int nskip)
+// `zone` (3rd arg, caller 0x415160) is unused; the best distance lives in
+// the dead cls home.
+MATCH_FUNC(0x5DD750)
+V5DD_Ent* V5DD_ObjLists::Nearest_5DD750(int x, int y, int zone, int cls, int* skip, int nskip)
 {
     if (cls < 0 || !enabled_10 || cls >= enabled_10)
         return 0;
     int n = count_8[cls];
+    int dist;
     if (!n)
         return 0;
     dist = 9999;

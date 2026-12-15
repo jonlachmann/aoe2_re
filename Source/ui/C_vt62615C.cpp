@@ -224,6 +224,179 @@ void C_vt62615C::Fill_5053C0()
 }
 #endif
 
+// 0x5054C0 — notify handler (slot +0xC4): the delete confirmation ("Cancel
+// Dialog", code 0 deletes the selected file), delete button, list click,
+// save (button, edit-box enter, list double click: name.gam/.scn, refuse an
+// empty or existing name, save by +0xA08 kind), cancel (back to the game or
+// the editor), the OK/yes-no message boxes; else the panel_ez handler.
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_49F630.hpp"   // g_66EA48
+class T5054C0Who { public: char* Get_4A2060(); };
+class T5054C0Edit { public: void Get_4B4400(char* buf, int len); void Set_4B3160(char* t); };
+extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
+extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                                 // fclose
+typedef int (__cdecl *Sprintf2_5054C0)(char* dst, const char* fmt, char* a, char* b);
+typedef int (__cdecl *Sprintf1_5054C0)(char* dst, const char* fmt, char* a);
+#define WHO5054C0 ((T5054C0Who*)who)
+#define EDIT5054C0 ((T5054C0Edit*)field_7e8)
+// WIP (~250 diff lines, layout): the original keeps two full copies of the
+// save-kind dispatch (save button and "YesNoDialog" yes) and a separate
+// "OKDialog" epilogue; ours cross-jumps them into each other. It also loads
+// +0xA08 before g->+0x24 for the "%s%s" path (`add ecx,0xB3A/0xD44` arms), and
+// the "Cancel Dialog" return jumps to its own epilogue. Tried ?: vs if/else
+// for the two string choices (if/else matches the pushed-in-arms format).
+WIP_FUNC(0x5054C0)
+int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
+{
+    char buf[260];
+    char msg[556];
+    if (who)
+    {
+        if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "Cancel Dialog"))
+        {
+            g_66EA48.M_49F960("Cancel Dialog");
+            if (!code)
+            {
+                if (!field_a08)
+                {
+                    char* dir = (char*)g_6645c4->field_24 + 0xb3a;
+                    ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.gam", dir, (char*)list_7ec->M_4BCE80());
+                }
+                else
+                {
+                    char* dir = (char*)g_6645c4->field_24 + 0xd44;
+                    ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.scn", dir, (char*)list_7ec->M_4BCE80());
+                }
+                sub_5FCC68(buf);
+                list_7ec->M_4BD310(list_7ec->M_4BD3E0());
+                EDIT5054C0->Set_4B3160((char*)list_7ec->M_4BCE80());
+                if (*(char*)list_7ec->M_4BCE80() == 0)
+                    ((C_pnl_btn*)field_7fc)->M_4AF980(1);
+            }
+            return 1;
+        }
+        if (who == field_7fc && code == 1 && *(char*)list_7ec->M_4BCE80())
+        {
+            Hook_4A2140(0x24ca, buf, 0x100);
+            ((Sprintf1_5054C0)sub_5FCE14)(msg, buf, (char*)list_7ec->M_4BCE80());
+            M_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
+        }
+        if (who == list_7ec && code == 1)
+        {
+            EDIT5054C0->Set_4B3160((char*)list_7ec->M_4BCE80());
+            return code;
+        }
+        if ((who == field_7f4 && code == 1) || (who == field_7e8 && code == 0) ||
+            (who == list_7ec && code == 3))
+        {
+            char* nm = name_800 + 0x104;
+            EDIT5054C0->Get_4B4400(nm, 0x104);
+            if (strlen(nm) == 0)
+            {
+                if (!field_a08)
+                {
+                    M_4A5CE0(0x24c6, 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+                M_4A5CE0(0x24c7, 0, 0x1c2, 0x64, 1);
+                return 1;
+            }
+            if (!field_a08)
+                ((Sprintf1_5054C0)sub_5FCE14)(name_800, "%s.gam", nm);
+            else
+                ((Sprintf1_5054C0)sub_5FCE14)(name_800, "%s.scn", nm);
+            int base = g_6645c4->field_24;
+            ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s",
+                !field_a08 ? (char*)base + 0xb3a : (char*)base + 0xd44, name_800);
+            void* f = sub_5FCE01(buf, "rb");
+            if (!f)
+            {
+                if (!field_a08)
+                {
+                    if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
+                    {
+                        M_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
+                        return 1;
+                    }
+                }
+                else if (field_a08 == 1)
+                {
+                    if (!g_6645c4->Save_5B59C0(name_800))
+                    {
+                        M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+                        return 1;
+                    }
+                }
+                else if (field_a08 == 2)
+                {
+                    SaveScenario_505AE0();
+                    return 1;
+                }
+            }
+            else
+            {
+                sub_5FCD00(f);
+                M_4A5E50(0x24c8, 0, 0x1c2, 0x64);
+            }
+            return 1;
+        }
+        if ((who == field_7f8 && code == 1) || (who == field_7e8 && code == 1))
+        {
+            if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
+                g_6645c4->Hook_41F730(0, 0);
+            if (field_a08 == 2)
+                g_66EA48.M_49F770("Scenario Editor Screen", 0);
+            else
+                g_66EA48.M_49F770("Game Screen", 0);
+            g_66EA48.M_49F960("Save Game Screen");
+            return 1;
+        }
+        if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "OKDialog"))
+        {
+            g_66EA48.M_49F960("OKDialog");
+            SetCurrChild_4A1DD0(field_7e8);
+            return 1;
+        }
+        if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "YesNoDialog"))
+        {
+            if (code)
+            {
+                g_66EA48.M_49F960("YesNoDialog");
+                SetCurrChild_4A1DD0(field_7e8);
+                return 1;
+            }
+            g_66EA48.M_49F960("YesNoDialog");
+            if (!field_a08)
+            {
+                if (!g_6645c4->M_5B5860(name_800, field_a10 != 0))
+                {
+                    M_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+            }
+            else if (field_a08 == 1)
+            {
+                if (!g_6645c4->Save_5B59C0(name_800))
+                {
+                    M_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
+                    return 1;
+                }
+            }
+            else if (field_a08 == 2)
+            {
+                SaveScenario_505AE0();
+                return 1;
+            }
+            return 1;
+        }
+    }
+    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
+}
+#undef WHO5054C0
+#undef EDIT5054C0
+#endif
+
 // 0x505AE0 — save the scenario under +0x800 (message box when the world's
 // save slot +0xFC fails), then continue by +0xA0C: 1 reopen the editor,
 // 2 the "Scenario Editor Open" screen, 3 load the game, else back to the

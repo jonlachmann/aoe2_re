@@ -79,9 +79,8 @@ int C_vt629FD8_Slots::Keeps_584A60(int cls)
 // it is within the unit type's +0x2C range (3), else give up and pass the
 // message on; 0x1FA with +0xC 600: re-arm the 1 s timer and give up. Others
 // go to the base handler 0x417A40.
-// WIP: one register only — in the give-up tail the original loads a2 into eax
-// for the 0x417A40 call (ours ecx, pushed before `mov ecx, esi`). Tried V_1C
-// return types, a2/m/result locals, permute.py.
+// The give-up path `break`s to the shared base call: dupB copies that short
+// tail back in place, with the shared block's registers.
 #ifndef MATCHED_NATIVE
 struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
 struct Type584AC0 { char pad_00[0x2c]; float range_2c; };
@@ -116,7 +115,7 @@ public:
     int Base_417A40(Msg584AC0* m, int a2);
     int Notify_584AC0(Msg584AC0* m, int a2);
 };
-WIP_FUNC(0x584AC0)
+MATCH_FUNC(0x584AC0)
 int C_vt629FD8_584AC0::Notify_584AC0(Msg584AC0* m, int a2)
 {
     switch (m->kind_8) {
@@ -129,7 +128,7 @@ int C_vt629FD8_584AC0::Notify_584AC0(Msg584AC0* m, int a2)
         GiveUp_416D20();
         V_54(1);
         V_1C(m);
-        return Base_417A40(m, a2);
+        break;
     }
     case 0x1fa:
         if (m->fc == 0x258) {

@@ -110,6 +110,8 @@ extern void* __cdecl sub_5F8F60(unsigned size);   // operator new
 // them (sched.sh: the +0x6C store ends the store chain at prio 18, lea/xor 20).
 // Tried: every position of the +0x6C store and the g_772274 store, int/pointer
 // field types, memset (gets +0x6C right, swaps xor/lea), j/do/pointer loops.
+// W4-15 also tried: `*(int*)&obj_6c`, `unsigned* pt` / `*pt++` +0xD4 loops,
+// the +0x6C store inside/after the loop block: no change.
 WIP_FUNC(0x5E28B0)
 TWorld_5E28B0::TWorld_5E28B0()
     : ids_ac(0), field_b0(0), id_count_b4(10000), neg_ids_b8(0), field_bc(1), neg_id_count_c0(1000),
@@ -987,13 +989,9 @@ char C_vt62D238::Init_5E3C00(void* f)
     return 1;
 }
 
-// 0x5E3D90 — slot +0xC0: init from the text file `name` (slot +0x00), then
-// slot +0xF4 with the same name. `dir` is unused.
-// Remaining diff: the original reloads `name` from its stack slot before the
-// vptr load; a volatile read (`*(char* volatile*)&name`) reproduces the stack
-// reload and drops the ebx cache, but VC6 schedules it after the fclose `add
-// esp,4` and the vptr load (ours eax/add esp/ecx vs original ecx/eax/add esp).
-// A named `saved` local or base-cast moves it later still.
+// 0x5E3D90 — slot +0xC0: init from the text file `in_name` (slot +0x00),
+// then slot +0xF4 with `out_name` (the FIRST argument: the old "volatile
+// reload" diff was the original reading arg 1, not arg 2).
 class V5E3D90 {
 public:
     virtual char Init_000(void* f);                  // +0x00
@@ -1002,17 +1000,17 @@ public:
 #undef V4
     virtual void Save_0f4(char* name);               // +0xF4 (0x5E7250)
     virtual void Save_0f8(int fd);                   // +0xF8 (0x5E7060)
-    char Load_5E3D90(char* dir, char* name);
+    char Load_5E3D90(char* out_name, char* in_name);
     void Save_5E7250(char* name);
 };
-WIP_FUNC(0x5E3D90)
-char V5E3D90::Load_5E3D90(char* dir, char* name)
+MATCH_FUNC(0x5E3D90)
+char V5E3D90::Load_5E3D90(char* out_name, char* in_name)
 {
-    void* f = fopen_5FCE01(name, "r");
+    void* f = fopen_5FCE01(in_name, "r");
     if (f) {
         Init_000(f);
         fclose_5FCD00(f);
-        ((V5E3D90*)this)->Save_0f4(*(char* volatile*)&name);
+        Save_0f4(out_name);
         return 1;
     }
     return 0;
@@ -1539,10 +1537,14 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a, int b, int c, int d);
 extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* h, unsigned m, unsigned w, long l);
 #pragma intrinsic(memset, strcmp)
-WIP_FUNC(0x5E4E80)   // frame 4 bytes short (original has an unused 4-byte local at esp+0x10), fd==-1 does not share the strcmp-fail epilogue, eax/edx swap loading game_0c in mode 3
+// Two time words: `hdr` (the mode 3/4 header read) and `now` (time/localtime);
+// both failure exits goto one `fail:` return after the body; the comm object
+// is cached after M_423AC0 (eax/edx order in mode 3).
+MATCH_FUNC(0x5E4E80)
 unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
 {
-    int t;
+    int now;
+    int hdr;
     char ver[8];
     int tm[9];
     char next[100];
@@ -1561,44 +1563,46 @@ unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
     } else
         sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, name);
     int fd = open_4BE760(path, 0x8000);
-    if (fd != -1) {
-        t = 0;
-        if (mode == 3 || mode == 4)
-            read_5FDADE(fd, &t, 4);
-        if (mode == 5)
-            read_5FDADE(fd, head, 0xe48);
-        rge_read_4BE980(fd, ver, 8);
-        rge_read_4BE980(fd, &g_6611fc, 4);
-        if (strcmp(ver, "VER 9.3")) {
-            close_4BE860(fd);
-        } else {
-            LoadGame_0e0(fd, mode == 5);
-            close_4BE860(fd);
-            time_5FD3A5(&t);
-            memcpy(tm, localtime_5FD245(&t), sizeof(tm));
-            do {
-                autosave_n_184++;
-                sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
-                               autosave_n_184);
-                sprintf_5FCE14(next, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, autosave_120);
-            } while (findfirst_5FEB15(next, found) > -1);
-            timeout_188 = 0;
-            if (mode == 3) {
-                game_0c->comm_1610->M_423AC0();
-                int r = game_0c->comm_1610->M_424240(path);
-                if (r != 1) {
-                    if (r == 5) {
-                        PostMessageA(g_664528, 0x400, 0x17ca, 0);
-                        game_0c->comm_1610->M_4242F0();
-                        return 0;
-                    }
-                    game_0c->comm_1610->M_4242F0();
-                    return 0;
-                }
+    if (fd == -1)
+        goto fail;
+    hdr = 0;
+    if (mode == 3 || mode == 4)
+        read_5FDADE(fd, &hdr, 4);
+    if (mode == 5)
+        read_5FDADE(fd, head, 0xe48);
+    rge_read_4BE980(fd, ver, 8);
+    rge_read_4BE980(fd, &g_6611fc, 4);
+    if (strcmp(ver, "VER 9.3")) {
+        close_4BE860(fd);
+        goto fail;
+    }
+    LoadGame_0e0(fd, mode == 5);
+    close_4BE860(fd);
+    time_5FD3A5(&now);
+    memcpy(tm, localtime_5FD245(&now), sizeof(tm));
+    do {
+        autosave_n_184++;
+        sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
+                       autosave_n_184);
+        sprintf_5FCE14(next, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, autosave_120);
+    } while (findfirst_5FEB15(next, found) > -1);
+    timeout_188 = 0;
+    if (mode == 3) {
+        game_0c->comm_1610->M_423AC0();
+        T5E5CF0Comm* c = game_0c->comm_1610;
+        int r = c->M_424240(path);
+        if (r != 1) {
+            if (r == 5) {
+                PostMessageA(g_664528, 0x400, 0x17ca, 0);
+                game_0c->comm_1610->M_4242F0();
+                return 0;
             }
-            return 1;
+            game_0c->comm_1610->M_4242F0();
+            return 0;
         }
     }
+    return 1;
+fail:
     return 0;
 }
 #pragma function(memset, strcmp)
@@ -2711,6 +2715,7 @@ extern int g_661450;                                             // "1.18"
 // WIP: full size, frame and flow match; left: the two write loops load the
 // master type byte into cl where ours uses al (one byte each, 6 lines). Tried
 // t/m locals, char/int t, continue-style filters, permute (38 lines best).
+// W4-15: inline Keep() helper, m + uchar t, `!(t == 0x50 && placed)`: no gain.
 WIP_FUNC(0x5E7330)
 void C_vt62D238::Save_5E7330(int fd, char* name)
 {
@@ -2911,6 +2916,72 @@ char C_vt62D238::Load_5E7710(int a1, int a2)
             }
             sub_4BE860(fd);
         }
+    }
+    return 0;
+}
+
+// 0x5E7A00 — slot +0x7C: load the scenario from the file the game object
+// already opened (0x421CC0): assign the setup's colors (slot +0xBC), then the
+// same version dispatch as 0x5E7710 (without its trailing "1.10" case), and
+// hand the +0xC4/+0xC8/+0xCC view state to the game object (0x41CED0).
+class T5E7A00Game {
+public:
+    int M_421CC0();                               // 0x421CC0 the open scenario fd
+    void M_41CED0(int* a, int* b, int* c);        // 0x41CED0
+};
+MATCH_FUNC(0x5E7A00)
+char C_vt62D238::Load_5E7A00(int a1)
+{
+    int ver;
+    g_7726b8 = 0;
+    slot_0bc((void*)a1);
+    int fd = ((T5E7A00Game*)g_6645c4)->M_421CC0();
+    if (fd != -1) {
+        sub_4BE920(fd, &ver, 4);
+        if (ver == g_652acc)
+            Load_084(fd, a1);
+        else if (ver == g_652a64)
+            Load_088(fd, a1);
+        else if (ver == g_652a5c) {
+            int skip;
+            sub_4BE920(fd, &skip, 4);
+            if (skip > 0) {
+                void* buf = sub_5F8F80(skip);
+                if (buf == 0) {
+                    sub_4BE860(fd);
+                    return 0;
+                }
+                sub_4BE920(fd, buf, skip);
+                sub_5F90B0(buf);
+            }
+            Load_088(fd, a1);
+        } else if (ver == g_652a54)
+            Load_08c(fd, a1);
+        else if (ver == g_661498)
+            Load_090(fd, a1);
+        else if (ver == g_661490)
+            Load_094(fd, a1);
+        else if (ver == g_661488)
+            Load_098(fd, a1);
+        else if (ver == g_661480)
+            Load_09c(fd, a1);
+        else if (ver == g_661478)
+            Load_0a0(fd, a1);
+        else if (ver == g_661470)
+            Load_0a0(fd, a1);
+        else if (ver == g_661468)
+            Load_0a4(fd, a1);
+        else if (ver == g_661460)
+            Load_0a8(fd, a1);
+        else if (ver == g_65e2a8 || ver == g_65e2a0 || ver == g_65e298 || ver == g_65e290 ||
+                 ver == g_661450)
+            Load_0ac(fd, a1, ver);
+        else
+            goto fail;
+        ((T5E7A00Game*)g_6645c4)->M_41CED0(&field_c4, &field_c8, &field_cc);
+        return 1;
+    fail:
+        sub_4BE860(fd);
     }
     return 0;
 }
@@ -3708,9 +3779,11 @@ struct S599Obj {
     int id_4;
     S599Type* type_8;                         // +0x08
 };
-// WIP: 352 vs 359 — logic and 4-tile scan order correct; only register/frame-slot
-// allocation differs (orig row=edx/col=esi/rows-base=ecx/base0=ebp, row1->[esp+0x10],
-// col1->[esp+0x18]; ours row=eax/col=edx/base0 spilled [esp+0x18], col1->[esp+0x1c]).
+// WIP (25 diff lines, was 195): tiles indexed as c0[row] / rr[col1][row];
+// only the prologue registers differ: the original keeps col in esi and row1
+// in eax (spilled to [esp+0x10]), ours row1 in esi and col in eax, which also
+// moves the rr[col] load ahead of the row*28 multiply. Tried decl order,
+// no c0/rr locals (worse), permute.py (no gain).
 WIP_FUNC(0x599E60)
 TWorldTileObj* T5E5CF0Map::FindTileObj_599E60(int a1, int a2)
 {
@@ -3723,46 +3796,27 @@ TWorldTileObj* T5E5CF0Map::FindTileObj_599E60(int a1, int a2)
     if (col1 > height_c)
         return 0;
     TWorldTile** rr = rows_8e8c;
-    TWorldTile* base0 = rr[col];
-    int n = base0[row].count_d;
-    if (n > 0) {
-        S599Obj** list = (S599Obj**)base0[row].objs_14;
-        for (int i = 0; i < n; i++) {
-            S599Obj* o = list[i];
-            short id = o->type_8->id_10;
-            if (id >= 0x108 && id <= 0x111)
-                return (TWorldTileObj*)o;
-        }
+    TWorldTile* c0 = rr[col];
+    int i;
+    for (i = 0; i < c0[row].count_d; i++) {
+        short id = ((S599Obj**)c0[row].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return c0[row].objs_14[i];
     }
-    n = rr[col1][row].count_d;
-    if (n > 0) {
-        S599Obj** list = (S599Obj**)rr[col1][row].objs_14;
-        for (int i = 0; i < n; i++) {
-            S599Obj* o = list[i];
-            short id = o->type_8->id_10;
-            if (id >= 0x108 && id <= 0x111)
-                return (TWorldTileObj*)o;
-        }
+    for (i = 0; i < rr[col1][row].count_d; i++) {
+        short id = ((S599Obj**)rr[col1][row].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return rr[col1][row].objs_14[i];
     }
-    n = base0[row1].count_d;
-    if (n > 0) {
-        S599Obj** list = (S599Obj**)base0[row1].objs_14;
-        for (int i = 0; i < n; i++) {
-            S599Obj* o = list[i];
-            short id = o->type_8->id_10;
-            if (id >= 0x108 && id <= 0x111)
-                return (TWorldTileObj*)o;
-        }
+    for (i = 0; i < c0[row1].count_d; i++) {
+        short id = ((S599Obj**)c0[row1].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return c0[row1].objs_14[i];
     }
-    n = rr[col1][row1].count_d;
-    if (n > 0) {
-        S599Obj** list = (S599Obj**)rr[col1][row1].objs_14;
-        for (int i = 0; i < n; i++) {
-            S599Obj* o = list[i];
-            short id = o->type_8->id_10;
-            if (id >= 0x108 && id <= 0x111)
-                return (TWorldTileObj*)o;
-        }
+    for (i = 0; i < rr[col1][row1].count_d; i++) {
+        short id = ((S599Obj**)rr[col1][row1].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return rr[col1][row1].objs_14[i];
     }
     return 0;
 }

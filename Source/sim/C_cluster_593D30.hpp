@@ -14,6 +14,6 @@ public:
 
 class C_cluster_593D30 {
 public:
-    void M_593D30(S593D30Arg* a1);
-    void M_593D50(int a1);
+    int M_593D30(S593D30Arg* a1);
+    int M_593D50(int a1);             // returns 1
 };

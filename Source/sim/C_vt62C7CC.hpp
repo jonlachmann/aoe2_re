@@ -27,7 +27,9 @@ public:
     virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
     virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
+    virtual void v49(); virtual void v50();
+    virtual int Slot51(int x, int y);                            // +0xCC
+    virtual void v52();
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
     virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
     virtual void v61(); virtual void v62();
@@ -86,6 +88,8 @@ public:
                      void* sel, int any);
     void Snap_5E2690(G62C7CCPick* p);
     int Ghost_5C7220(int tx, int ty, class G68A0Type* t, int frame);
+    void Wall_5C6BF0();
+    int Rect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);   // C_view
     int Base_5DF7F0(int a, int b, int c, int d);
     int Base_5DFF50(int a, int b, int c, int d);
     int Base_5E0C90(int a, int b, int c, int d);

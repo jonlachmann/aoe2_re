@@ -18,32 +18,31 @@ public:
     int count_04;                 // +0x04
     int field_08;                 // +0x08
     int cap_0c;                   // +0x0C
+    int Contains(int v)
+    {
+        for (int k = 0; k < count_04 && k < cap_0c; k++)
+            if (data_00[k] == v) return 1;
+        return 0;
+    }
+    void Grow(int n)
+    {
+        int nc;
+        if (n < cap_0c)
+            nc = n;
+        else
+            nc = (cap_0c + 32 > n) ? cap_0c + 32 : n;
+        int* p = (int*)sub_5F8F60(nc * 4);
+        if (!p) return;
+        for (int j = 0; j < cap_0c && j < nc; j++) p[j] = data_00[j];
+        sub_5F90B0(data_00);
+        data_00 = p;
+        cap_0c = nc;
+    }
     // Append v unless present; grow to count+1 (at least cap+0x20) when full.
     void AddUnique(int v)
     {
-        int j;
-        for (j = 0; j < count_04 && j < cap_0c; j++)
-            if (data_00[j] == v)
-                return;
-        if (count_04 > cap_0c - 1) {
-            int n = count_04 + 1;
-            int nc;
-            if (n < cap_0c) {
-                nc = n;
-            } else {
-                nc = cap_0c + 0x20;
-                if (nc <= n)
-                    nc = n;
-            }
-            int* p = (int*)sub_5F8F60(nc * 4);
-            if (p) {
-                for (j = 0; j < cap_0c && j < nc; j++)
-                    p[j] = data_00[j];
-                sub_5F90B0(data_00);
-                data_00 = p;
-                cap_0c = nc;
-            }
-        }
+        if (Contains(v)) return;
+        if (count_04 > cap_0c - 1) Grow(count_04 + 1);
         data_00[count_04] = v;
         count_04++;
     }

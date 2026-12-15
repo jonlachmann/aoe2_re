@@ -269,6 +269,9 @@ void S438120::M_438700()
 // register allocation differs: original budget in edx / c result ecx / total
 // ebx+ebp; ours budget ecx / c eax / total edx+ebx. Tried budget/span locals in
 // several orders, direct expression, and permute.py (best 20 == current).
+// W4-01: five more local orders (mul/base/el named, store before/after the
+// total): identical output; the original's transient push/pop ebp around
+// `field_134 + field_228` suggests two enregistered named locals there.
 WIP_FUNC(0x438730)
 int S438120::M_438730(unsigned int a1)
 {

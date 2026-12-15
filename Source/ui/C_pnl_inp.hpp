@@ -113,7 +113,7 @@ public:
     char* field_1c8;              // +0x1C8 text buffer B
     short field_1cc;              // +0x1CC text length
     short field_1ce;              // +0x1CE maximum length
-    char pad_1d0[0x1d4 - 0x1d0];
+    int field_1d0;                // +0x1D0 insert mode (toggled by Insert)
     short field_1d4;              // +0x1D4 caret position
     char pad_1d6[0x202 - 0x1d6];  // +0x1D6..+0x202
     short field_202;              // +0x202 row index
@@ -169,6 +169,7 @@ public:
     int Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2); // slot +0xC4
     int Wheel_4BD760(unsigned msg, unsigned w, int l); // slot +0x80
     int Char_4B48B0(int ch, short count); // slot +0x5C
+    int Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0xBC
     void Draw_4B5040();           // slot +0x30
     char* M_4BD490();             // 0x4BD490 slot +0x11C on the caret line
     C_pnl_inp* D_4B4610(int flags);   // 0x4B4610 scalar deleting dtor

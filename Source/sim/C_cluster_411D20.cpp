@@ -22,45 +22,23 @@ struct T411Rec8 { int f_0, f_4; };
 
 #ifndef MATCHED_NATIVE
 
+// 0x411D20 ctor. The stores before the 0x61D890 vptr store are member inits
+// (mem-init list; list_9c via S411List's inline ctor).
+// WIP: one store left: the EH this-save `mov [esp+0x10], esi` is scheduled
+// after the ring_60 ctor stores in the original (0xA6), ours after its two
+// S4199Vec ctors (0x86). Window 1 is full (81 nodes, limit 80). Tried
+// S4199Rec ctor via an inline Init(), ring_60 in the base part (worse).
 WIP_FUNC(0x411D20)
 C_cluster_411D20::C_cluster_411D20(int a, int b)
-    : C_cluster_411D20Base(a, b)
+    : C_cluster_411D20Base(a, b),
+      field_98((unsigned int)sub_5FCA45() % 500u),
+      field_12c(0), field_130(0), field_134(0), period_13c(3000), field_140(0), field_144(0),
+      field_148(1000), field_15c(1.0f), types_160(0), count_164(0), f168(0), f169(3),
+      field_16c(((S411CtorUnit*)a)->x_38), field_170(((S411CtorUnit*)a)->y_3c), field_174(0), f178(0),
+      field_17c(-1), field_180(0), field_184(0), field_18c(-1), f190(0), field_194(0), field_198(0),
+      field_19c(0)
 {
     S411CtorUnit* u = (S411CtorUnit*)a;
-
-    field_98 = (unsigned int)sub_5FCA45() % 500u;
-
-    list_9c.p_0 = 0;
-    list_9c.n_4 = 0;
-    list_9c.pad_8 = 0;
-    list_9c.cap_c = 10;
-    list_9c.p_0 = new int[10];
-
-    field_12c = 0;
-    field_130 = 0;
-    field_134 = 0;
-    period_13c = 3000;
-    field_140 = 0;
-    field_144 = 0;
-    field_148 = 1000;
-    field_15c = 1.0f;
-    types_160 = 0;
-    count_164 = 0;
-    f168 = 0;
-    f169 = 3;
-    field_16c = u->x_38;
-    field_170 = u->y_3c;
-    field_174 = 0;
-    f178 = 0;
-    field_17c = -1;
-    field_180 = 0;
-    field_184 = 0;
-    field_18c = -1;
-    f190 = 0;
-    field_194 = 0;
-    field_198 = 0;
-    field_19c = 0;
-
     if (a != 0) {
         field_0c = u->master_08->class_16;
         field_15c = u->master_08->f_2c;

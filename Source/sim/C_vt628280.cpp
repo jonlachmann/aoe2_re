@@ -108,6 +108,345 @@ void C_vt628280_53E8E0::M_53E8E0(char ok)
     }
 }
 
+// 0x53E9B0 — vtable +0x5C: store the state; 4 queues a move-to-object
+// (ctor 0x407460, range 0.2) to the target, 8 finds the nearest own type-0x6D
+// drop site (0x49A6F0) when carrying resource 0x39 and moves there, 0xB moves
+// to the goal point (ctor 0x4073F0); 1/2/6/7/13/14 hand a task id to the unit
+// (slot +0x40); failures go to state 0xD (4, 2) or 2 (8, 0xB).
+#ifndef MATCHED_NATIVE
+#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+class T53E9B0List { public: void Clear_4058C0(); void M_405F00(void* a); };
+class T53E9B0Sites { public: void* M_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class T53E9B0Player { public: char pad_00[0x78]; T53E9B0Sites* sites_78; };
+class T53E9B0Obj {
+public:
+    V53E9B0_10(a)
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5();
+    virtual void Task_40(int id);                                         // +0x40
+    V53E9B0_10(d) V53E9B0_10(e) V53E9B0_10(f) V53E9B0_10(g) V53E9B0_10(h) V53E9B0_10(i) V53E9B0_10(j)
+    virtual void k0(); virtual void k1(); virtual void k2(); virtual void k3(); virtual void k4();
+    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
+    int id_04;                    // +0x04
+    void* master_08;              // +0x08
+    T53E9B0Player* player_0c;     // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
+    char pad_44[0x4c - 0x44];
+    short res_4c;                 // +0x4C
+    void* AI_52BDA0();
+};
+class T53E9B0Move {
+public:
+    T53E9B0Move(T53E9B0Obj* unit, T53E9B0Obj* target, float range, int a4);
+    T53E9B0Move(T53E9B0Obj* unit, float x, float y, float z, float range, int a6);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
+};
+class C_vt628280_53E9B0 {
+public:
+    V53E9B0_10(a) V53E9B0_10(b) virtual void c0();
+    virtual void SetTarget_54(T53E9B0Obj* t);                 // +0x54
+    virtual void SetTarget2_58(void* t);                      // +0x58
+    virtual void SetState_5C(unsigned char s);                // +0x5C
+    int pad_04;
+    T53E9B0Obj* unit_08;          // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T53E9B0Obj* target_10;        // +0x10
+    T53E9B0Obj* target2_14;       // +0x14
+    char pad_18[0x20 - 0x18];
+    float x_20, y_24, z_28;       // +0x20
+    float timer_2c;               // +0x2C
+    char pad_30[0x34 - 0x30];
+    T53E9B0List* actions_34;      // +0x34
+    void SetState_53E9B0(unsigned char s);
+};
+MATCH_FUNC(0x53E9B0)
+void C_vt628280_53E9B0::SetState_53E9B0(unsigned char s)
+{
+    actions_34->Clear_4058C0();
+    state_0c = s;
+    switch (s) {
+    case 4:
+        if (target_10) {
+            x_20 = target_10->x_38;
+            y_24 = target_10->y_3c;
+            z_28 = target_10->z_40;
+            T53E9B0Move* a = new T53E9B0Move(unit_08, target_10, 0.2f, ((C_vt628280*)this)->M_53F020());
+            if (a) {
+                actions_34->M_405F00(a);
+                a->SetByte_409E10(1);
+                return;
+            }
+        }
+        if (unit_08->AI_52BDA0())
+            unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+        SetState_5C(0xd);
+        break;
+    case 6:
+        unit_08->Task_40(((C_vt628280*)this)->M_53F020());
+        break;
+    case 7:
+        unit_08->Task_40(((C_vt628280*)this)->Get_53F060());
+        break;
+    case 8:
+        SetTarget_54(0);
+        if (unit_08->res_4c == 0x39) {
+            SetTarget2_58(unit_08->player_0c->sites_78->M_49A6F0(0x6d, -1, unit_08->x_38, unit_08->y_3c, 1, 2, 0));
+            if (target2_14) {
+                T53E9B0Move* a = new T53E9B0Move(unit_08, target2_14, 0.2f, ((C_vt628280*)this)->M_53F020());
+                if (a) {
+                    actions_34->M_405F00(a);
+                    a->SetByte_409E10(1);
+                    timer_2c = 0;
+                    return;
+                }
+            }
+        }
+        SetState_5C(2);
+        break;
+    case 11: {
+        T53E9B0Move* a = new T53E9B0Move(unit_08, x_20, y_24, z_28, 0.2f, ((C_vt628280*)this)->M_53F020());
+        if (a) {
+            actions_34->M_405F00(a);
+            a->SetByte_409E10(1);
+            return;
+        }
+        SetState_5C(2);
+        break;
+    }
+    case 2:
+        if (unit_08->res_4c == 0x39)
+            unit_08->Task_40(((C_vt628280*)this)->M_53F040());
+        else
+            SetState_5C(0xd);
+        break;
+    case 1:
+    case 13:
+    case 14:
+        unit_08->Task_40(((C_vt628280*)this)->M_53F040());
+        break;
+    }
+}
+#endif
+
+// 0x53ECA0 — vtable +0x28 update: drop vanished / dead / foreign-held
+// targets, then: 4 follows the move (done -> 6), 6 waits until the target is
+// reachable (slot +0x2F0, -> 7), 7 picks the target up (slot +0xE0; carried
+// -> resource 0x39, else 8), 8 waits out the +0x2C delay and follows the move
+// to the drop site (done -> unload, state 1; blocked -> retry in 3 s), 0xB
+// fails on any move status. Failures report 0x1F9/0x277 and go to 0xD.
+// WIP: block layout of the shared failure tail only. The original keeps case
+// 0xB's own `AI_52BDA0` test inline (cases 4/7/8 jump to it) and the
+// Notify+SetState(0xD) tail inside case 7's second copy; with the `fail:`
+// label VC6 moves the block to the end, and with full copies everywhere
+// cross-jumping keeps case 8's (last) copy instead (c2/jumps.sh). Tried:
+// label in case 0xB as if-then or as fall-through, copies in every case.
+#ifndef MATCHED_NATIVE
+class T53ECA0Obj;
+class T53ECA0World { public: char pad_00[0xa8]; float dt_a8; T53ECA0Obj* Get_5EA420(int id); };
+class T53ECA0Player { public: char pad_00[0x8c]; T53ECA0World* world_8c; };
+class T53ECA0Task { public: char pad_00[0x70]; unsigned char flags_70; };
+class T53ECA0Tasks {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c(); virtual void s10();
+    virtual void s14(); virtual void s18(); virtual void s1c(); virtual void s20(); virtual void s24();
+    virtual char Has_28(T53ECA0Task* t);                   // +0x28
+};
+struct T53ECA0Group { T53ECA0Obj** items_00; int count_04; };
+class T53ECA0Obj {
+public:
+    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
+    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
+    virtual void v048();
+    virtual void Own_4C(void* player);   // +0x4C
+    virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064();
+    virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c();
+    virtual void v080(); virtual void v084();
+    virtual void Res_88(int type, float amount);   // +0x88
+    virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0();
+    virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8();
+    virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0();
+    virtual void v0d4(); virtual void v0d8(); virtual void v0dc();
+    virtual void Attach_E0(T53ECA0Obj* by, int a2);   // +0xE0
+    virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8();
+    virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110();
+    virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128();
+    virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140();
+    virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158();
+    virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c();
+    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
+    virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188();
+    virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0();
+    virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
+    virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0();
+    virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8();
+    virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200();
+    virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218();
+    virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230();
+    virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248();
+    virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260();
+    virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual void v278();
+    virtual void v27c(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void v290();
+    virtual void v294(); virtual void v298(); virtual void v29c(); virtual void v2a0(); virtual void v2a4(); virtual void v2a8();
+    virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0();
+    virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
+    virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8();
+    virtual void Retry_2EC();   // +0x2EC
+    virtual unsigned char Reach_2F0(T53ECA0Obj* t, int a2, int a3);   // +0x2F0
+    int id_04;                    // +0x04
+    void* master_08;              // +0x08
+    T53ECA0Player* player_0c;     // +0x0C
+    T53ECA0Task* task_10;         // +0x10
+    int pad_14;
+    T53ECA0Tasks* tasks_18;       // +0x18
+    int pad_1c;
+    T53ECA0Obj* holder_20;        // +0x20
+    T53ECA0Group* group_24;       // +0x24
+    char pad_28[0x48 - 0x28];
+    unsigned char state_48;       // +0x48
+    void* AI_52BDA0();
+    unsigned char M_52B840(int a1);
+};
+class T53ECA0List {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual unsigned char Status_10();                     // +0x10
+};
+class C_vt628280_53ECA0 {
+public:
+    V53E9B0_10(a) V53E9B0_10(b) virtual void c0();
+    virtual void SetTarget_54(T53ECA0Obj* t);              // +0x54
+    virtual void SetTarget2_58(T53ECA0Obj* t);             // +0x58
+    virtual void SetState_5C(unsigned char s);             // +0x5C
+    int pad_04;
+    T53ECA0Obj* unit_08;          // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T53ECA0Obj* target_10;        // +0x10
+    T53ECA0Obj* target2_14;       // +0x14
+    int target_id_18;             // +0x18
+    int target2_id_1c;            // +0x1C
+    char pad_20[0x2c - 0x20];
+    float timer_2c;               // +0x2C
+    char pad_30[0x34 - 0x30];
+    T53ECA0List* actions_34;      // +0x34
+    char Update_53ECA0();
+};
+WIP_FUNC(0x53ECA0)
+char C_vt628280_53ECA0::Update_53ECA0()
+{
+    if (target_id_18 != -1 && !unit_08->player_0c->world_8c->Get_5EA420(target_id_18))
+        SetTarget_54(0);
+    if (target_10 && target_10->state_48 >= 7)
+        SetTarget_54(0);
+    if (target_10 && target_10->holder_20 && target_10->holder_20 != unit_08)
+        SetTarget_54(0);
+    if (target2_id_1c != -1 && !unit_08->player_0c->world_8c->Get_5EA420(target2_id_1c))
+        SetTarget2_58(0);
+    if (target2_14 && target2_14->state_48 >= 7)
+        SetTarget2_58(0);
+    unsigned char st;
+    switch (state_0c) {
+    case 11:
+        st = actions_34->Status_10();
+        if (st <= 0 || st > 5)
+            break;
+    fail:
+        if (unit_08->AI_52BDA0())
+            unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+        SetState_5C(0xd);
+        return 0;
+    case 4:
+        if (!target_10)
+            goto fail;
+        switch (actions_34->Status_10()) {
+        case 1:
+        case 2:
+            SetState_5C(6);
+            break;
+        case 3:
+        case 4:
+        case 5:
+            goto fail;
+        }
+        break;
+    case 6:
+        if (!target_10) {
+            if (unit_08->AI_52BDA0())
+                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+            SetState_5C(0xd);
+            return 0;
+        }
+        if (unit_08->Reach_2F0(target_10, 0, 0))
+            SetState_5C(7);
+        break;
+    case 7:
+        if (!target_10)
+            goto fail;
+        if (!target_10->holder_20) {
+            target_10->Attach_E0(unit_08, 0);
+            if (target_10->holder_20 != unit_08) {
+                if (unit_08->AI_52BDA0())
+                    unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+                SetState_5C(0xd);
+                return 0;
+            }
+            unit_08->Res_88(0x39, 1.0f);
+            return 0;
+        }
+        if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->flags_70 & 1))
+            SetState_5C(8);
+        break;
+    case 8:
+        if (!target2_14) {
+            if (unit_08->AI_52BDA0())
+                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+            SetState_5C(8);
+            return 0;
+        }
+        if (timer_2c > 0.0f) {
+            timer_2c -= unit_08->player_0c->world_8c->dt_a8;
+            if (!(timer_2c > 0.0f)) {
+                SetState_5C(8);
+                return 0;
+            }
+        }
+        switch (actions_34->Status_10()) {
+        case 3:
+        case 4:
+        case 5:
+            timer_2c = 3.0f;
+            unit_08->Retry_2EC();
+            return 0;
+        case 1:
+        case 2: {
+            T53ECA0Group* g = unit_08->group_24;
+            if (g && g->count_04 > 0 && (target_10 = *g->items_00) != 0) {
+                if (unit_08->M_52B840(-1) > 0)
+                    target_10->Own_4C(unit_08->player_0c);
+                SetTarget_54(0);
+                unit_08->Res_88(-1, 0);
+                if (unit_08->AI_52BDA0())
+                    unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1fa, 0x277, 0, 0);
+                SetState_5C(1);
+                return 0;
+            }
+            goto fail;
+        }
+        }
+        break;
+    case 1:
+        return 1;
+    case 13:
+        return 3;
+    }
+    return 0;
+}
+#endif
+
 // 0x53F020 — helper test then nested field at +0xc8.
 class Th409A10 {
 public:

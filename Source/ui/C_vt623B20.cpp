@@ -73,48 +73,33 @@ extern "C" double __cdecl sqrt(double);
 // entries (x,y,limit,weight), weight*(limit - (int)sqrt(dx*dx+dy*dy)) when
 // the limit is positive, and store the total (0x65 when it exceeds 100) into
 // pool_2c[y][x].
-// WIP: only register allocation differs (240 vs 244). Original keeps this in
-// ebp, y in ebx, x in edi, record pointer in esi and count on [esp+0x14];
-// ours chooses this in esi (spilled), y in edx, x in ebp, count in edi.
-// Tried: direct pool_2c[y][x] indexing (256), early y=0 (224), explicit
-// C_vt623B20* t = this (240). Pointer midpoint +0x1144 vs base also differs.
-WIP_FUNC(0x4CB2A0)
+// Plain loops over records_1140[i] (same shape as 0x4C2900) match.
+MATCH_FUNC(0x4CB2A0)
 void C_vt623B20::M_4CB2A0()
 {
     memset(pool_28, 0, width * height);
-    if (height <= 0)
-        return;
     for (int y = 0; y < height; y++)
     {
-        if (width <= 0)
-            continue;
         for (int x = 0; x < width; x++)
         {
             int total = 0;
-            int n = count_1770;
-            if (n > 0)
+            for (int i = 0; i < count_1770; i++)
             {
-                S4CB2A0Rec* r = records_1140;
-                do
-                {
-                    int dx = x - r->x;
-                    if (dx < 0)
-                        dx = -dx;
-                    int dy = y - r->y;
-                    if (dy < 0)
-                        dy = -dy;
-                    int sq = dy * dy + dx * dx;
-                    int lim = r->limit - (int)sqrt((float)sq);
-                    if (lim > 0)
-                        total += r->weight * lim;
-                    ++r;
-                } while (--n != 0);
+                int dx = x - records_1140[i].x;
+                int dy = y - records_1140[i].y;
+                if (dx < 0)
+                    dx = -dx;
+                if (dy < 0)
+                    dy = -dy;
+                int d = (int)sqrt((double)(dx * dx + dy * dy));
+                int lim = records_1140[i].limit - d;
+                if (lim > 0)
+                    total += records_1140[i].weight * lim;
             }
-            char* row = ((char**)pool_2c)[y];
             if (total > 100)
-                row[x] = 0x65;
+                ((char**)pool_2c)[y][x] = 0x65;
             else
-                row[x] = (char)total;
+                ((char**)pool_2c)[y][x] = (char)total;
         }
     }
 }
@@ -168,26 +153,39 @@ mark:
     }
 }
 
+// 0x4CB0E0 — RMS placement test (0x4C2790 family): elevation of (x,y) within
+// [lo,hi]; with radius > 0 every tile of the clamped box must be terr/terr2
+// (and unoccupied when noObj); returns 1 + the count of terr tiles in the 5x5.
+// WIP (448 vs 447): the 0x4C2790 row-pointer `for` gives the exact code
+// shape (135 -> 36 lines). Left: orig has an 0x18 frame with x1/y1/row
+// pointer in fresh locals; ours (0xC frame) puts them in the dead lo/hi/
+// radius arg homes. Tried block-scoped bounds, reordered decls, permute x4.
 WIP_FUNC(0x4CB0E0)
 unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
     int terr2, int a8, int a9, int lo, int hi, int noObj)
 {
     int count = 1;
+    MapTile4BF6B0* p;
+    int i;
+    int j;
+    int x0;
+    int y0;
+    int x1;
+    int y1;
     int e = tiles[y][x].elevation;
     if (e < lo || e > hi)
         return 0;
     if (radius > 0) {
-        int y0 = y - radius;
-        int x0 = x - radius;
-        int x1 = x + radius;
-        int y1 = y + radius;
+        x0 = x - radius;
+        y0 = y - radius;
+        x1 = x + radius;
+        y1 = y + radius;
         if (x0 < 0) x0 = 0;
         if (y0 < 0) y0 = 0;
         if (x1 >= width) x1 = width - 1;
         if (y1 >= height) y1 = height - 1;
-        for (int j = y0; j <= y1; j++) {
-            MapTile4BF6B0* p = &tiles[j][x0];
-            for (int i = x0; i <= x1; i++, p++) {
+        for (p = &tiles[y0][x0], j = y0; j <= y1; j++, p = &tiles[j][x0]) {
+            for (i = x0; i <= x1; i++, p++) {
                 if (p->terrain != terr2 && p->terrain != terr)
                     return 0;
                 if (noObj && p->occupied)
@@ -195,17 +193,16 @@ unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, i
             }
         }
     }
-    int y0 = y - 2;
-    int x1 = x + 2;
-    int y1 = y + 2;
-    int x0 = x - 2;
+    x0 = x - 2;
+    y0 = y - 2;
+    x1 = x + 2;
+    y1 = y + 2;
     if (x0 < 0) x0 = 0;
     if (y0 < 0) y0 = 0;
     if (x1 >= width) x1 = width - 1;
     if (y1 >= height) y1 = height - 1;
-    for (int j = y0; j <= y1; j++) {
-        MapTile4BF6B0* p = &tiles[j][x0];
-        for (int i = x0; i <= x1; i++, p++) {
+    for (p = &tiles[y0][x0], j = y0; j <= y1; j++, p = &tiles[j][x0]) {
+        for (i = x0; i <= x1; i++, p++) {
             if (p->terrain == terr)
                 count++;
         }
@@ -227,11 +224,9 @@ float __stdcall Scale4_4CB3A0(int a1, int a2, int a3, int a4)
 // cell array: first->prev = head, first->next = first+1, head->next = first,
 // last->prev = last-1, last->next = 0, interior nodes link neighbours; then
 // insert width*height/8 random nodes (x/y = rand()*(dim-1)/32767) after head.
-// WIP (224 vs 215): logic exact; original keeps rows in eax / sign-fix in ecx /
-// x*3 in ecx / node in eax, stores last->next/prev after the `< last` compare,
-// and hoists count*3 after wm1; ours rotates eax/ecx and schedules those first.
-// Tried: wm1-before-hm1, countdown for-loop, named node, x-before-y.
-WIP_FUNC(0x4CB3C0)
+// The walk pointer is defined before the last-node stores (that order sets
+// the scheduler's registers here and the rand loop's rotation below).
+MATCH_FUNC(0x4CB3C0)
 void C_vt623B20::M_4CB3C0(GridNode4BF6B0* head, int a2)
 {
     int wm1 = width - 1;
@@ -242,9 +237,10 @@ void C_vt623B20::M_4CB3C0(GridNode4BF6B0* head, int a2)
     first->prev = head;
     first->next = first + 1;
     head->next = first;
+    GridNode4BF6B0* p = first + 1;
     last->next = 0;
     last->prev = last - 1;
-    for (GridNode4BF6B0* p = first + 1; p < last; p++)
+    for (; p < last; p++)
     {
         p->next = p + 1;
         p->prev = p - 1;

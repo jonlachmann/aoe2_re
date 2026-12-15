@@ -168,6 +168,11 @@ void C_vt61DDB0::M_41A740(int a1)
 // Sweep 2: permuter --loose --types no gain; `for (n = *link; ...)` second
 // loop, break-in-body loops, `goto found` with the bump after the insert: no.
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W4-01: fixed the calloc argument order (original pushes 1 then 0xC =
+// calloc(0xC, 1), as in 0x41A480). Root cause of the layout: ours threads
+// the second loop's n==0 test into the first loop's entry test (p = n), the
+// original re-tests n after loading `group`. goto/found-label, if(p==0)
+// nesting, separate list_4 reads: no change.
 WIP_FUNC(0x41A760)
 void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
 {
@@ -188,7 +193,7 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
         link = &n->next_8;
         n = n->next_8;
     }
-    N41AAC0* node = (N41AAC0*)sub_5F8FF0(1, 0xc);
+    N41AAC0* node = (N41AAC0*)sub_5F8FF0(0xc, 1);
     node->obj_0 = g->Make_526710(field_8, a5);
     node->obj_0->Init_04(a3, a4);
     node->group_4 = group;

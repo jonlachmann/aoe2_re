@@ -40,10 +40,9 @@ public:
     virtual void Vt_4();
     virtual void Save_14(int fd);               // slot +0x14
 };
-// Loop shape: the original keeps the read at the loop top with two back-edge
-// jmps (this in edi, tail in ebx); VC6 rotates every for/while/goto form tried
-// into a bottom-tested loop (permute.py plateau 70).
-WIP_FUNC(0x4057F0)
+// Loop shape: `return` (not `break`) on the end marker keeps the read at the
+// loop top with two back-edge jmps, as in the original.
+MATCH_FUNC(0x4057F0)
 void C_vt61CAB4::Load_4057F0(int fd)
 {
     N4061C0* tail;
@@ -51,11 +50,11 @@ void C_vt61CAB4::Load_4057F0(int fd)
     if (this->field_08 != 0)
         this->Clear_4058C0();
     tail = 0;
-    for (;;)
+    while (1)
     {
         sub_4BE980(fd, (char*)&type, 2);
         if (type == 0)
-            break;
+            return;
         char* obj = ((V4057F0*)this)->Make_4(fd, type);
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
         node->obj_0 = obj;

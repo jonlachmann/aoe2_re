@@ -1652,7 +1652,10 @@ timeout:
 // send idle ones (in the leader's region) to a free site.
 // WIP: one scheduling diff: orig puts `xor edx,edx` (zero-extend for z_a)
 // after the f_fc store, ours before it. Tried store orders, a 5-arg dest
-// helper, explicit casts, an id local.
+// helper, explicit casts, an id local; also a helper storing f100 + tile,
+// int/double-param tile helpers, direct stores. sched.sh: in that window the
+// xor (prio 52) beats the f_fc store (prio 50, earlier in IL); the original
+// needs the store >= the xor's priority (a tie keeps IL order).
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5767F0)
 void C_vt629C5C::Gatherers_5767F0()
@@ -4365,13 +4368,12 @@ int C_vt629C5C::Percent_57DE20(float d)
 // ceil(candidates / sn[43]) (max sn[42]) and the 0x64 groups to
 // ceil(rest / sn[16]) (max sn[36]; size sn[16] + rand % (sn[98] + 1),
 // max sn[26]). A busy 0x64 group (flags & g_629d04) stops the shrink.
-// Remaining diff (register allocation / stack slots): the original keeps 0
-// in ebp from entry and reuses it as want64 (ours: ebx zero, want64 spilled
-// to [esp+0x10], ebp = constant 1 for NewGroup); it recomputes
-// count - want65*sn[43] for the test and the value (we CSE it); copies the
-// new 0x6D group's y/z through the FPU (fld/fstp; ours mov); id/n64 slots
-// 0x18/0x1C swapped. Tried: want64 declared at entry (worse), local float
-// x/y/z copies (worse), a named rest local.
+// Matched with the 0x57E780 shapes: Add copies its argument into a local
+// before the Contains call (scratch rotation), the target copy goes through
+// an inline float setter (fld/fstp for y/z), each ceil is an inline helper
+// whose int parameter gives the spilled fild temp (and the
+// count - want*sn subtraction the original recomputes), and the disbanded id
+// is read into a local.
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl rand_5FCA45();
 extern unsigned int g_629d04;
@@ -4380,18 +4382,32 @@ struct T57DE40List : T629C5CList {
     ~T57DE40List() { if (data) sub_5F90B0(data); }
     int Add(int v)
     {
-        if (Contains_567FC0(v) == 1)
+        int t = v;
+        if (Contains_567FC0(t) == 1)
             return 0;
         if (count > cap - 1)
             Resize_440A20(count + 1);
-        data[count] = v;
+        data[count] = t;
         count++;
         return 1;
     }
 };
 #endif
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x57DE40)
+static inline void SetGroupTarget_57E780(T629C5CGroup* g, float x, float y, float z)
+{
+    g->x_114 = x;
+    g->y_118 = y;
+    g->z_11c = z;
+}
+static inline int CeilDiv3_57E780(int a, int u, const int& b)
+{
+    return (int)ceil((double)(a - u) / b);
+}
+static inline int CeilDiv_57E780(int a, const int& b)
+{
+    return (int)ceil((double)a / b);
+}
+MATCH_FUNC(0x57DE40)
 void C_vt629C5C::Regroup_57DE40()
 {
 #ifndef MATCHED_NATIVE
@@ -4422,19 +4438,16 @@ void C_vt629C5C::Regroup_57DE40()
             g->type_48 = 0x6d;
             g->f_f4 = 1;
             g->AddUnit_570790(id);
-            g->x_114 = o->x_38;
-            g->y_118 = o->y_3c;
-            g->z_11c = o->z_40;
+            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
             list_cb8.RemoveValue(id);
         }
     }
-    int cnt = list_118.count;
-    int want65 = (int)ceil((double)cnt / Sn(43));
+    int want64 = 0;
+    int want65 = CeilDiv_57E780(list_118.count, Sn(43));
     if (want65 > Sn(42))
         want65 = Sn(42);
-    int want64 = 0;
     if (list_118.count - want65 * Sn(43) > 0) {
-        want64 = (int)ceil((double)(list_118.count - want65 * Sn(43)) / Sn(16));
+        want64 = CeilDiv3_57E780(list_118.count, want65 * Sn(43), Sn(16));
         if (want64 > Sn(36))
             want64 = Sn(36);
     }
@@ -4456,7 +4469,8 @@ void C_vt629C5C::Regroup_57DE40()
             if (!g)
                 break;
         }
-        Disband_57FCD0(g->id_40);
+        int gid = g->id_40;
+        Disband_57FCD0(gid);
         n65--;
     }
     for (; n64 < want64; n64++) {
@@ -4579,6 +4593,139 @@ int C_vt629C5C::Collect_57E4E0()
     return n;
 #else
     return 0;
+#endif
+}
+
+// 0x57E780 — rebuild the 0x66..0x6A groups: disband empty 0x66/0x67 groups,
+// make a 0x69 group per free +0x158 unit, a 0x6A group per free +0x168 unit
+// and a 0x68 group (size sn[66] + 1) per free +0x178 unit, then grow/shrink
+// the 0x66 groups to ceil(+0x148 count / sn[59]) (max sn[58]; a busy group
+// stops the shrink) and the 0x67 groups to ceil(rest / sn[62]) (max sn[61]).
+// The original reads +0xCB8 at the index the disband loop left behind (i),
+// not at 0. 1634 bytes: 0x57EB00 is an interior block (the 0x68 pass).
+// The per/per2/gid/n locals steer the scratch-register round robin.
+MATCH_FUNC(0x57E780)
+void C_vt629C5C::Regroup_57E780()
+{
+#ifndef MATCHED_NATIVE
+    T57DE40List empty;
+    T629C5CGroup* g;
+    for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+        if (!g)
+            break;
+        if ((g->type_48 == 0x66 || g->type_48 == 0x67) && g->count_f0 == 0)
+            empty.Add(g->id_40);
+    }
+    int i;
+    for (i = 0; i < empty.count; i++)
+        Disband_57FCD0(empty.At(i));
+    int n66 = CountGroups_5800F0(0x66, -1);
+    int n67 = CountGroups_5800F0(0x67, -1);
+    CountGroups_5800F0(0x69, -1);
+    CountGroups_5800F0(0x6a, -1);
+    CountGroups_5800F0(0x68, -1);
+    Collect_57F320();
+    while (list_cb8.count > 0) {
+        int id = list_cb8.At(i);
+        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        if (!o) {
+            list_cb8.RemoveValue(id);
+        } else {
+            g = NewGroup_57FC20(1);
+            if (!g)
+                break;
+            g->type_48 = 0x69;
+            g->f_f4 = 1;
+            g->AddUnit_570790(id);
+            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            list_cb8.RemoveValue(id);
+        }
+    }
+    Collect_57F560();
+    while (list_cb8.count > 0) {
+        int id = list_cb8.At(i);
+        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        if (!o) {
+            list_cb8.RemoveValue(id);
+        } else {
+            g = NewGroup_57FC20(1);
+            if (!g)
+                break;
+            g->type_48 = 0x6a;
+            g->f_f4 = 1;
+            g->AddUnit_570790(id);
+            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            list_cb8.RemoveValue(id);
+        }
+    }
+    Collect_57F9E0();
+    while (list_cb8.count > 0) {
+        int id = list_cb8.At(i);
+        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        if (!o) {
+            list_cb8.RemoveValue(id);
+        } else {
+            g = NewGroup_57FC20(1);
+            if (!g)
+                break;
+            g->type_48 = 0x68;
+            int n = Sn(66) + 1;
+            g->f_f4 = n;
+            g->AddUnit_570790(id);
+            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            list_cb8.RemoveValue(id);
+        }
+    }
+    int want67 = 0;
+    int want66 = CeilDiv_57E780(list_148.count, Sn(59));
+    if (want66 > Sn(58))
+        want66 = Sn(58);
+    if (list_148.count - want66 * Sn(59) > 0) {
+        want67 = CeilDiv3_57E780(list_148.count, want66 * Sn(59), Sn(62));
+        if (want67 > Sn(61))
+            want67 = Sn(61);
+    }
+    for (; n66 < want66; n66++) {
+        g = NewGroup_57FC20(1);
+        if (!g)
+            break;
+        g->type_48 = 0x66;
+        g->f_fc = -1;
+        g->f100 = -1;
+        g->sub_f8 = 1;
+        g->f44 = 0;
+        int per = Sn(59);
+        g->f_f4 = per;
+    }
+    while (n66 > want66) {
+        g = Find_57FDA0(-1, 0x66, 0, -1);
+        if (!g) {
+            g = Find_57FDA0(-1, 0x66, 1, -1);
+            if (!g)
+                break;
+        }
+        if ((g->flags_1a0.bits & g_629d04) > 0u)
+            break;
+        int gid = g->id_40;
+        Disband_57FCD0(gid);
+        n66--;
+    }
+    for (; n67 < want67; n67++) {
+        g = NewGroup_57FC20(1);
+        if (!g)
+            break;
+        g->type_48 = 0x67;
+        int per2 = Sn(62);
+        g->f_f4 = per2;
+    }
+    while (n67 > want67) {
+        g = Find_57FDA0(-1, 0x67, -1, -1);
+        if (!g)
+            break;
+        int gid = g->id_40;
+        Disband_57FCD0(gid);
+        n67--;
+    }
 #endif
 }
 

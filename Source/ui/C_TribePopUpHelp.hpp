@@ -125,6 +125,15 @@ struct T4A1440Field20 {
     int field_4;                  // +0x04
 };
 
+// 0x45ABD0 icon list: count byte, then three parallel 5-int arrays.
+struct HelpIcons_45ABD0 {
+    unsigned char count;          // +0x00
+    char pad_01[3];
+    int a[5];                     // +0x04
+    int b[5];                     // +0x18
+    int c[5];                     // +0x2C
+};
+
 class C_TribePopUpHelp {
 public:
     // 0x407C20/0x407C40: shared return-0 bodies (merged from the old gfx/ view)
@@ -204,6 +213,7 @@ public:
     void M_4A1E20(int v);
     C_TribePopUpHelp* Init_45A510();   // 0x45A510 ctor body
     void SetRect_45AB50(int a1, int a2, int w, int h);   // slot +0x1C
+    void SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons);
     void SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
                          unsigned char c3, unsigned char c4, unsigned char c5);
     int Lines_45AF20();

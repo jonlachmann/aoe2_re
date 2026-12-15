@@ -1579,7 +1579,8 @@ void C_vt629C5C::Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range,
 // cmp; mov edx,[8.0]; je; mov edx,[4.0]) and loads 3/4/8 from rdata globals;
 // VC6 tail-merges the float select into the list branch here (tried ternary /
 // if-assign / if-else / shared bool forms; extern const float globals get the
-// loads but still merge, 9 lines).
+// loads but still merge, 9 lines). Also merged: static inline selectors for
+// the list and/or the range (if/return), one-expression call, != arms.
 WIP_FUNC(0x583DD0)
 void C_vt629C5C::M_583DD0(int id)
 {

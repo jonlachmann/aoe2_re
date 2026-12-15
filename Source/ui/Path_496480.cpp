@@ -802,6 +802,173 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
     return node;
 }
 
+// 0x497620 — trace around obstacle o from p: a search on open/closed list 1
+// whose nodes step along the four axis directions (0x621DE8) to the next
+// box (Ray_493860) or polygon edge (PolyRay_493C50). With a goal g it stops
+// at the target / goal (or a clear line to g) and builds the best chain into
+// paths[0] (0 = reached, 1 = best effort, 2 = nothing); without one every
+// edge exit becomes its own path in paths[] (up to max, deduped by end point,
+// side per path in arr[]) and it returns 4/5 (5: p was inside a box). A
+// start inside a box seeds the 16 dirs of 0x653270 at 2r. 6 = bad args,
+// 3 = boxed in; *ok is set once any ray leaves the boxes. Note: after an
+// edge exit the remaining directions continue from the new chain node (the
+// original reuses `node`).
+static inline void SetCost_497620(Path_496480* q, float c)
+{
+    q->cost = c;
+}
+extern Pt2_496480 g_653270[16];
+extern Pt2_496480 g_621de8[4];
+MATCH_FUNC(0x497620)
+int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, int p11, int p12, char* ok)
+{
+    *cnt = 0;
+    *ok = 0;
+    if (o == 0 || p == 0 || paths == 0)
+        return 6;
+    int iter = 0;
+    Node_496480* found = 0;
+    Prep_494750(1);
+    Node_496480* best = 0;
+    float bestDist;
+    if (g != 0) {
+        float dx = p->x - g->x;
+        float dy = p->y - g->y;
+        bestDist = (float)sqrt(dx * dx + dy * dy);
+    } else
+        bestDist = 0.0f;
+    Node_496480* node = Add_495AD0(1, 1, 0, p, g, -1, -1, -1, 0);
+    if (node == 0)
+        return 6;
+    char inBox = o->InBox_4942C0(p);
+    if (inBox) {
+        Remove_495F80(1, node);
+        char any = 0;
+        for (int k = 0; k < 16; k++) {
+            Pt2_496480 q;
+            q.x = r * g_653270[k].x * 2.0f + p->x;
+            q.y = r * g_653270[k].y * 2.0f + p->y;
+            if (!o->InBox_4942C0(&q)) {
+                Add_495AD0(1, 1, node, &q, g, -1, -1, -1, 0);
+                any = 1;
+            }
+        }
+        if (!any)
+            return 3;
+    }
+    while (1) {
+        if (iter >= flags)
+            break;
+        if (*cnt >= max)
+            break;
+        iter++;
+        node = open[1].lnext;
+        if (node == 0)
+            break;
+        Remove_495F80(1, node);
+        if (node->x < r || map->w - r < node->x || node->y < r || map->h - r < node->y)
+            continue;
+        if (b0 + r > node->x)
+            break;
+        float nx = node->x;
+        if (nx > (b8 + 1) - r)
+            break;
+        if (b4 + r > node->y)
+            break;
+        float ny = node->y;
+        if (ny > (bc + 1) - r)
+            break;
+        if (t != 0) {
+            float dd = t->Dist_52B510(nx, ny, 0) - r;
+            if (dd <= g_621dd0 + range) {
+                found = node;
+                break;
+            }
+        } else if (g != 0) {
+            float dx = node->x - g->x;
+            float dy = node->y - g->y;
+            float rr = r + range;
+            if (dx * dx + dy * dy <= rr * rr + g_621dd0) {
+                found = node;
+                break;
+            }
+        }
+        if (g != 0) {
+            if (node->f14 < bestDist) {
+                best = node;
+                bestDist = node->f14;
+            }
+            map->Line_49BF00(node->x, node->y, g->x, g->y, p7);
+            if (!map->Clear_49C310(node->x, node->y, g->x, g->y, 0x40, p10, p11, p12)) {
+                found = Add_495AD0(1, 0, node, g, g, -1, -1, 1, 0);
+                break;
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            if (node->f24 == i) continue;
+            if (node->f24 == 0 && i == 1) continue;
+            if (node->f24 == 1 && i == 0) continue;
+            if (node->f24 == 2 && i == 3) continue;
+            if (node->f24 == 3 && i == 2) continue;
+            if (node->f20 == 0 && i == 0) continue;
+            if (node->f20 == 1 && i == 2) continue;
+            if (node->f20 == 2 && i == 1) continue;
+            if (node->f20 == 3 && i == 3) continue;
+            Pt2_496480 out;
+            int hit;
+            int side;
+            if (!o->Ray_493860((Pt2_496480*)node, i, node->f1c, &out, &hit, &side)) {
+                *ok = 1;
+                if (!o->PolyRay_493C50((Pt2_496480*)node, i, &out, &side))
+                    continue;
+                if (g != 0) {
+                    Add_495AD0(1, 1, node, &out, g, -1, side, i, 1);
+                    continue;
+                }
+                if (*cnt >= max)
+                    continue;
+                if ((char)a) {
+                    out.x += g_621de8[i].x * 0.001f;
+                    out.y += g_621de8[i].y * 0.001f;
+                }
+                node = Add_495AD0(1, 0, node, &out, 0, -1, -1, -1, 0);
+                int n = *cnt;
+                int j;
+                for (j = 0; j < n; j++) {
+                    Pt3_496480* last = &paths[j].pts[paths[j].count - 1];
+                    if (Abs_495AD0(node->x - last->x) < 0.01f && Abs_495AD0(node->y - last->z) < 0.01f) {
+                        if (paths[j].cost < node->f18)
+                            goto next;
+                        break;
+                    }
+                }
+                if (j == n)
+                    *cnt = n + 1;
+                else
+                    paths[j].count = 0;
+                Build_497C80(&paths[j], node, p7, p10, p11, p12);
+                SetCost_497620(&paths[j], node->f18);
+                if (arr != 0)
+                    arr[j] = side;
+            } else {
+                Add_495AD0(1, 1, node, &out, g, hit, side, i, 1);
+                continue;
+            }
+        next:;
+        }
+    }
+    if (g != 0) {
+        if (found != 0)
+            best = found;
+        if (best != 0) {
+            Build_497C80(paths, best, p7, p10, p11, p12);
+            return found == 0;
+        }
+    } else if (*cnt > 0)
+        return (inBox != 0) + 4;
+    return 2;
+}
+
 // 0x497D40 — clear the four path slots' +0x0C count word (stride 0x34).
 MATCH_FUNC(0x497D40)
 void Path_496480_Sys::Reset_497D40()

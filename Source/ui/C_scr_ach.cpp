@@ -1057,6 +1057,137 @@ void C_scr_ach::M_4D0D60(int page)
 }
 #pragma function(memset)
 
+// 0x4D2900 — draw: the base screen draw, then (under the area lock) the six
+// page tabs (+0xC70, the current page's frame lit), each player's colour
+// swatch (+0xC68) and team badge (+0xC74), and the best-value markers
+// (+0xC64) next to the team leader / winner names and the winning cells.
+struct TAchDrawColor { int f0; int index_4; };
+struct TAchDrawPl { char pad_00[0xa2]; char b_a2; char pad_a3[0x158 - 0xa3]; TAchDrawColor* color_158; };
+class TAchDrawTxt { public: char* M_4BD490(); };
+#define ACH_DPL(i) ((TAchDrawPl*)g_6645c4->field_41c->players_4c[i])
+#define ACH_AREA() (((C_vt621F6C*)this)->field_20)
+// The j == 6 marker indexes [j - 1]/[j]: VC6 folds j to 6 there, after
+// strength reduction gave strlen's [5] its own pointer (two IVs, as orig).
+MATCH_FUNC(0x4D2900)
+void C_scr_ach::Draw_4D2900()
+{
+    int x = 0;
+    int y = 0;
+    int i;
+    int j;
+    int n;
+    int frame;
+    int off;
+    int len;
+    int mark;
+    int lead;
+    TAchDrawPl* pl;
+
+    Draw_4B9B90();
+    ((C_vt621F6C*)this)->slot_10(0);
+    n = g_6645c4->field_41c->player_count_48;
+    if (ACH_AREA()->Lock_45FD90("scr_ach::draw", 1))
+    {
+        if (field_c70)
+        {
+            for (i = 0; i < 6; i++)
+            {
+                switch (i)
+                {
+                case 0: x = 0x52; y = 0x206; break;
+                case 1: x = 0xbe; y = 0x209; break;
+                case 2: x = 0x12a; y = 0x209; break;
+                case 3: x = 0x196; y = 0x209; break;
+                case 4: x = 0x203; y = 0x208; break;
+                case 5: x = 0x26e; y = 0x207; break;
+                }
+                frame = i;
+                switch (i)
+                {
+                case 0: if (field_7e8 != 1) frame = 1; break;
+                case 1: frame = (field_7e8 != 2) + 2; break;
+                case 2: frame = (field_7e8 != 3) + 4; break;
+                case 3: frame = (field_7e8 != 4) + 6; break;
+                case 4: frame = (field_7e8 != 5) + 8; break;
+                case 5: frame = (field_7e8 != 6) + 10; break;
+                }
+                field_c70->Draw_51EFF0(ACH_AREA(), x, y, frame, 0);
+            }
+        }
+        if (field_c68 && field_7e8 != 6)
+        {
+            for (i = 1; i < n; i++)
+            {
+                y = (i - 1) * 0x34 + 0x52;
+                pl = ACH_DPL(i);
+                if (pl && pl->color_158)
+                {
+                    field_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_158->index_4, 0);
+                    int team = ((C_vt62C9CC*)g_6645c4->field_41c)->Get_5CF980(i);
+                    if (team > 1 && team <= 5)
+                        field_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
+                    else
+                        field_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, 4, 0);
+                }
+            }
+        }
+        if (field_c64 && n > 1)
+        {
+            for (i = 1; i < n; i++)
+            {
+                pl = ACH_DPL(i);
+                mark = 0;
+                lead = 0;
+                if (pl && field_7e8 != 6)
+                {
+                    if (field_7e4 && pl->b_a2 == 1)
+                        mark = 1;
+                    if (rows_a30[i - 1].leader == 1)
+                        lead = 1;
+                    if (mark == 1)
+                    {
+                        if (lead == mark)
+                        {
+                            field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620(), 5, 0);
+                            field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620() + 0x11, 4, 0);
+                        }
+                        else
+                            field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620(), 5, 0);
+                    }
+                    else if (lead == 1)
+                        field_c64->Draw_51EFF0(ACH_AREA(), 8, field_bf0[i - 1]->M_49F620(), 4, 0);
+                }
+                for (j = 0; j < 8; j++)
+                {
+                    if (cells_830[i - 1][j].hi == 1)
+                    {
+                        if (field_7e8 == 3 && j == 6)
+                        {
+                            off = 0;
+                            len = (int)strlen(((TAchDrawTxt*)field_ad0[i - 1][5])->M_4BD490()) / 2;
+                            if (len > 0)
+                                off = field_81c * len + 0x34;
+                            field_c64->Draw_51EFF0(ACH_AREA(), field_ad0[i - 1][j - 1]->M_47DA00() + off + 0xf,
+                                                   field_ad0[i - 1][j]->M_49F620(), 6, 0);
+                        }
+                        else
+                        {
+                            off = 0;
+                            len = (field_820 - (int)strlen(((TAchDrawTxt*)field_ad0[i - 1][j])->M_4BD490())) / 2;
+                            if (len > 0)
+                                off = field_81c * len;
+                            field_c64->Draw_51EFF0(ACH_AREA(), field_ad0[i - 1][j]->M_47DA00() + off - 0xf,
+                                                   field_ad0[i - 1][j]->M_49F620(), 6, 0);
+                        }
+                    }
+                }
+            }
+        }
+        ACH_AREA()->Unlock_45FE10("scr_ach::draw");
+    }
+    ((C_vt621F6C*)this)->slot_11();
+}
+
 class T4D2DB0Snd {
 public:
     void M_520A80(int a1);
@@ -1066,11 +1197,9 @@ public:
 
 // 0x4D2DB0 — slot +0x48 input dispatcher: on a click, find the page tab under
 // the pointer, open that page (0x4D0D60) and play the click sound.
-// WIP (register allocation, ~120 diff lines): orig keeps y in ebx, the row
-// loop counter in ebp and loads x lazily (stack in the loop, edi after it);
-// ours gives x/y ebx/ebp and spills the counter. Tried: do-while, an inline
-// helper for the row loop, permute.py --climb 8 (no gain).
-WIP_FUNC(0x4D2DB0)
+// Plain else-if arms, each with its own sound block: VC6 rebuilds the
+// original's push N / shared-call cross-jumps and the late `push ebp`.
+MATCH_FUNC(0x4D2DB0)
 int C_scr_ach::M_4D2DB0(char a1, int a2, int a3, int a4, int a5)
 {
     if (a1 == 1)
@@ -1082,36 +1211,66 @@ int C_scr_ach::M_4D2DB0(char a1, int a2, int a3, int a4, int a5)
                 break;
         }
         if (field_ab0[0]->slot_51(a2, a3))
-            M_4D0D60(1);
-        else if (field_ab0[1]->slot_51(a2, a3))
-            M_4D0D60(2);
-        else if (field_ab0[2]->slot_51(a2, a3))
-            M_4D0D60(3);
-        else if (field_ab0[3]->slot_51(a2, a3))
-            M_4D0D60(4);
-        else if (field_ab0[4]->slot_51(a2, a3))
-            M_4D0D60(5);
-        else if (field_ab0[5]->slot_51(a2, a3))
         {
-            M_4D0D60(6);
-            if (field_C7C)
-            {
-                if (((T4D2DB0Snd*)field_C7C)->M_520C40())
-                    ((T4D2DB0Snd*)field_C7C)->M_520BA0();
-                ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
-            }
-            goto done;
-        }
-        else
-            goto done;
+            M_4D0D60(1);
         if (field_C7C)
         {
             if (((T4D2DB0Snd*)field_C7C)->M_520C40())
                 ((T4D2DB0Snd*)field_C7C)->M_520BA0();
             ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
         }
+        }
+        else if (field_ab0[1]->slot_51(a2, a3))
+        {
+            M_4D0D60(2);
+        if (field_C7C)
+        {
+            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
+                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
+            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+        }
+        }
+        else if (field_ab0[2]->slot_51(a2, a3))
+        {
+            M_4D0D60(3);
+        if (field_C7C)
+        {
+            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
+                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
+            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+        }
+        }
+        else if (field_ab0[3]->slot_51(a2, a3))
+        {
+            M_4D0D60(4);
+        if (field_C7C)
+        {
+            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
+                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
+            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+        }
+        }
+        else if (field_ab0[4]->slot_51(a2, a3))
+        {
+            M_4D0D60(5);
+        if (field_C7C)
+        {
+            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
+                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
+            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+        }
+        }
+        else if (field_ab0[5]->slot_51(a2, a3))
+        {
+            M_4D0D60(6);
+        if (field_C7C)
+        {
+            if (((T4D2DB0Snd*)field_C7C)->M_520C40())
+                ((T4D2DB0Snd*)field_C7C)->M_520BA0();
+            ((T4D2DB0Snd*)field_C7C)->M_520A80(1);
+        }
+        }
     }
-done:
     return M_4A3370(a1, a2, a3, a4, a5);
 }
 
@@ -1234,6 +1393,161 @@ void C_scr_ach::SelectPage_4D30E0(int page)
         break;
     }
     ((T4D30E0Vt*)this)->slot_08(1);
+}
+
+// 0x4D3270 — mouse move (slot +0xC0?): hovering a page tab lights it and
+// shows its help line in the status text (+0xC58); leaving the tabs clears
+// it. Column headers, the timeline/graph toggles and the OK/restart buttons
+// show their help string; 0x4A6570 does the base handling.
+class TAchHelp { public: int HelpId_4A21A0(); };
+#define ACH_HELP(p) (((TAchHelp*)(p))->HelpId_4A21A0())
+#define ACH_STATUS() ((C_pnl_txt*)field_c58)
+MATCH_FUNC(0x4D3270)
+int C_scr_ach::Mouse_4D3270(int x, int y, int a3, int a4)
+{
+    char buf[512];
+    char t1[256];
+    char t2[256];
+    int i;
+
+    if (field_ab0[0]->slot_51(x, y))
+    {
+        if (field_7f8 != field_ab0[0])
+        {
+            SelectPage_4D30E0(1);
+            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[0]), 0, 0);
+            field_7f4 = 1;
+            field_7f8 = field_ab0[0];
+        }
+    }
+    else if (field_ab0[1]->slot_51(x, y))
+    {
+        if (field_7f8 != field_ab0[1])
+        {
+            SelectPage_4D30E0(2);
+            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[1]), 0, 0);
+            field_7f8 = field_ab0[1];
+            field_7f4 = 1;
+        }
+    }
+    else if (field_ab0[2]->slot_51(x, y))
+    {
+        if (field_7f8 != field_ab0[2])
+        {
+            SelectPage_4D30E0(3);
+            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[2]), 0, 0);
+            field_7f4 = 1;
+            field_7f8 = field_ab0[2];
+        }
+    }
+    else if (field_ab0[3]->slot_51(x, y))
+    {
+        if (field_7f8 != field_ab0[3])
+        {
+            SelectPage_4D30E0(4);
+            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[3]), 0, 0);
+            field_7f8 = field_ab0[3];
+            field_7f4 = 1;
+        }
+    }
+    else if (field_ab0[4]->slot_51(x, y))
+    {
+        if (field_7f8 != field_ab0[4])
+        {
+            SelectPage_4D30E0(5);
+            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[4]), 0, 0);
+            field_7f4 = 1;
+            field_7f8 = field_ab0[4];
+        }
+    }
+    else if (field_ab0[5]->slot_51(x, y))
+    {
+        if (field_7f8 != field_ab0[5])
+        {
+            SelectPage_4D30E0(6);
+            ACH_STATUS()->SetText_104(ACH_HELP(field_ab0[5]), 0, 0);
+            field_7f8 = field_ab0[5];
+            field_7f4 = 1;
+        }
+    }
+    else
+    {
+        if (field_7f4 == 1)
+        {
+            SelectPage_4D30E0(0);
+            ACH_STATUS()->slot_66(" ", 0, 0);
+            field_7f8 = 0;
+            field_7f4 = 1;
+        }
+        ACH_STATUS()->slot_66(" ", 0, 0);
+        for (i = 0; i < 8; i++)
+        {
+            if (field_bd0[i]->slot_51(x, y))
+            {
+                buf[0] = 0;
+                switch (field_7e8)
+                {
+                case 1:
+                    if (i < 5)
+                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                    break;
+                case 2:
+                    if (i < 6)
+                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                    break;
+                case 3:
+                    if (i < 6)
+                    {
+                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                        if (i == 5)
+                        {
+                            t1[0] = 0;
+                            t2[0] = 0;
+                            g_6645c4->slot09_41C920(ACH_HELP(field_bd0[5]), t1, 0xff);
+                            g_6645c4->slot09_41C920(ACH_HELP(field_bd0[6]), t2, 0xff);
+                            sub_5FCE14(buf, "%s / %s", t1, t2);
+                        }
+                    }
+                    break;
+                case 4:
+                    if (i < 6)
+                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                    break;
+                case 5:
+                    if (i < 6)
+                        g_6645c4->slot09_41C920(ACH_HELP(field_bd0[i]), buf, 0xff);
+                    break;
+                }
+                ACH_STATUS()->slot_66(buf, 0, 0);
+                break;
+            }
+        }
+        if (field_c10->slot_51(x, y))
+        {
+            buf[0] = 0;
+            g_6645c4->slot09_41C920(ACH_HELP(field_c10), buf, 0xff);
+            ACH_STATUS()->slot_66(buf, 0, 0);
+        }
+        else if (field_c94->slot_51(x, y))
+        {
+            buf[0] = 0;
+            g_6645c4->slot09_41C920(ACH_HELP(field_c94), buf, 0xff);
+            ACH_STATUS()->slot_66(buf, 0, 0);
+        }
+        else if (field_ab0[6]->slot_51(x, y))
+        {
+            buf[0] = 0;
+            g_6645c4->slot09_41C920(ACH_HELP(field_ab0[6]), buf, 0xff);
+            ACH_STATUS()->slot_66(buf, 0, 0);
+        }
+        else if (field_acc && ((C_vt621F6C*)field_acc)->slot_51(x, y))
+        {
+            buf[0] = 0;
+            g_6645c4->slot09_41C920(ACH_HELP(field_acc), buf, 0xff);
+            ACH_STATUS()->slot_66(buf, 0, 0);
+        }
+    }
+    return M_4A6570(x, y, a3, a4);
 }
 
 class T4D3870Keys {

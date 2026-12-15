@@ -93,6 +93,121 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
     }
 }
 
+// 0x54C850 — vtable +0x5C: store the state; 3 picks a target near the unit
+// (player +0x78 map, 0x49A920 kind 0x6D) -> 4, else 2; 2 idles and clears the
+// targets and goal; 11 / 4 queue a 0x44 move to the goal point (0x4073F0) /
+// to the target (0x407460, goal = target position) on the +0x34 list (state
+// 0xD when it cannot be built); 1 and 13 set the master's task.
+class T54C850List { public: void Clear_4058C0(); void M_405F00(void* a); };
+class T54C850Map { public: struct T54C850Unit* M_49A920(int a1, float x, float y, int a4, int a5, struct T54C850Unit* u); };
+class T54C850Player { public: char pad_00[0x78]; T54C850Map* map_78; };
+class T54C850Master { public: char pad_00[0x18]; int task_18; };
+struct T54C850Unit {
+public:
+    virtual void a00(); virtual void a01(); virtual void a02(); virtual void a03();
+    virtual void a04(); virtual void a05(); virtual void a06(); virtual void a07();
+    virtual void a08(); virtual void a09(); virtual void a10(); virtual void a11();
+    virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
+    virtual void SetTask_40(int task);                        // +0x40
+    int id_04;
+    T54C850Master* master_08;     // +0x08
+    T54C850Player* owner_0c;      // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    float z_40;                   // +0x40
+};
+class T54C850Move {
+public:
+    T54C850Move(T54C850Unit* unit, T54C850Unit* target, float range, int a4);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
+};
+class T54C850Move3 {
+public:
+    T54C850Move3(T54C850Unit* unit, float x, float y, float z, float range, int a6);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
+};
+class C_vt629374_54C850 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20();
+    virtual void SetTarget_54(T54C850Unit* t);                // +0x54
+    virtual void SetTarget2_58(T54C850Unit* t);               // +0x58
+    virtual void SetState_5C(unsigned char s);                // +0x5C
+    short code_04;
+    short pad_06;
+    T54C850Unit* unit_08;         // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T54C850Unit* target_10;       // +0x10
+    char pad_14[0x20 - 0x14];
+    float x_20;                   // +0x20
+    float y_24;                   // +0x24
+    float z_28;                   // +0x28
+    char pad_2c[0x34 - 0x2c];
+    T54C850List* actions_34;      // +0x34
+    void SetState_54C850(unsigned char s);
+};
+MATCH_FUNC(0x54C850)
+void C_vt629374_54C850::SetState_54C850(unsigned char s)
+{
+    actions_34->Clear_4058C0();
+    state_0c = s;
+    switch (s) {
+    case 3:
+        SetTarget_54(unit_08->owner_0c->map_78->M_49A920(0x6d, unit_08->x_38, unit_08->y_3c, 1, 2, unit_08));
+        if (target_10) {
+            SetState_5C(4);
+            return;
+        }
+        SetState_5C(2);
+        return;
+    case 2:
+        unit_08->SetTask_40(unit_08->master_08->task_18);
+        SetTarget_54(0);
+        SetTarget2_58(0);
+        x_20 = -1.0f;
+        y_24 = -1.0f;
+        z_28 = -1.0f;
+        return;
+    case 11: {
+        T54C850Move3* a = new T54C850Move3(unit_08, x_20, y_24, z_28, 0, 0);
+        if (!a) {
+            SetState_5C(0xd);
+            return;
+        }
+        a->SetByte_409E10(1);
+        actions_34->M_405F00(a);
+        return;
+    }
+    case 4: {
+        if (target_10) {
+            x_20 = target_10->x_38;
+            y_24 = target_10->y_3c;
+            z_28 = target_10->z_40;
+        }
+        T54C850Move* a = new T54C850Move(unit_08, target_10, 0, 0);
+        if (!a) {
+            SetState_5C(0xd);
+            return;
+        }
+        actions_34->M_405F00(a);
+        a->SetByte_409E10(1);
+        return;
+    }
+    case 1:
+    case 13:
+        unit_08->SetTask_40(unit_08->master_08->task_18);
+        return;
+    }
+}
+
 // 0x54CAB0 (vtable 0x629374 slot +0x28) — action update twin of A403250::Update_403250:
 // drop vanished field_18/field_1c targets, then per state 1/4/6/11/13. State 4/11 poll the
 // +0x34 list's slot +0x10 and sub-switch; state 6 clears a null target, asks field_10's
@@ -159,6 +274,12 @@ public:
     int field_40;                         // +0x40
 };
 #undef V8
+// WIP: 2 instructions: case 4's r 1/2 SetState(6) loads the vptr into eax in
+// the original, edx in ours (scratch-register rotation). Inner switches use
+// `break` so the end block sits after the first SetState(3) like the
+// original (W4-11 fixed the case 11/4 inner case mapping: 11 = 4 -> 0xB,
+// 1/2/3/5 -> 3; 4 = 4/5 -> 0xB, 1/2 -> 6, 3 -> 3). Inner case reorders and
+// permute.py (6 rounds) did not move the rotation.
 WIP_FUNC(0x54CAB0)
 char C_vt629374::Update_54CAB0()
 {
@@ -180,17 +301,17 @@ char C_vt629374::Update_54CAB0()
         unsigned char r = self->list_34->Poll_10();
         switch (r) {
         case 4:
-        case 5:
             self->V_54(0);
             self->SetState_5C(0xb);
-            return 0;
+            break;
         case 1:
         case 2:
-            self->SetState_5C(6);
-            return 0;
+        case 5:
+            self->SetState_5C(3);
+            break;
         case 3:
             self->SetState_5C(3);
-            return 0;
+            break;
         }
         break;
     }
@@ -198,29 +319,27 @@ char C_vt629374::Update_54CAB0()
         unsigned char r = self->list_34->Poll_10();
         switch (r) {
         case 4:
+        case 5:
             self->V_54(0);
             self->SetState_5C(0xb);
-            return 0;
+            break;
         case 1:
         case 2:
-            self->SetState_5C(3);
-            return 0;
-        case 5:
-            self->SetState_5C(3);
-            return 0;
+            self->SetState_5C(6);
+            break;
         case 3:
             self->SetState_5C(3);
-            return 0;
+            break;
         }
         break;
     }
     case 6: {
         if (self->target_10 == 0) {
             self->SetState_5C(3);
-            return 0;
+            break;
         }
         if (!self->target_10->V_DC())
-            return 0;
+            break;
         self->unit_08->field_180 = 5;
         self->unit_08->M_52AE50(self->target_10, 0);
         self->SetState_5C(1);

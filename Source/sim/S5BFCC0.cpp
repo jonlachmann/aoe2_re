@@ -30,6 +30,8 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // Trig_5BEF80 (load ctor 0x5BEF80) is declared in sim/T5BF470.hpp.
 // WIP: 352 vs 342: VC6 registers the constant 0 in ebx for the whole body
 // (the original zeroes with eax and keeps &flag_04 in ebx); the rest follows.
+// W4-14 tried (all 62 lines): a `char* pf = &flag_04` local (copy-propagated),
+// block-scope counters per loop, the init + Init_5C0000 in a static inline.
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x5BFD10)
 S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)

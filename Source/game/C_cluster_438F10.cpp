@@ -484,6 +484,8 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 // store between, return inside each branch, if(r) return 1 / ternary /
 // int r flag forms. Remaining: store position + register rotation
 // (FindValid edx/FreeSlot eax vs ours ecx/edx) + return shape.
+// W4-01: `int r = Save(); if (!r) return r; return 1;` and `if (r) return 1;
+// return r;` still fold to setne; store-before-strcpy merges the copies.
 WIP_FUNC(0x439BD0)
 int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
 {

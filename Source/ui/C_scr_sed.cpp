@@ -90,6 +90,322 @@ public:
 };
 #include "sim/S5BFCC0.hpp"   // S5C05A0 / S5C06B0 / S5BFBB0 (trigger system views)
 
+// 0x505C60 — the scenario editor screen ctor ("Scenario Editor Screen",
+// vtable 0x626338; screen base ctor 0x4B9B30 / dtor 0x4B9B50 = EH state 0).
+// Written as the ctor of an address-suffixed view over a local screen base
+// (like 0x51E060): resets the editor state, loads scenario `name` (or a new
+// map), creates the map view (+0x908), minimap (+0x90C), help text (+0x910)
+// and the control panel (+0x914), builds the controls and selects the first
+// tab of every page. A failure sets +0xDC. The map/minimap cross links go
+// through inline setters (plain stores pick edx instead of ecx for the first).
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+class B505C60 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    virtual void vslot_00(int a1);
+    B505C60(char* name);          // 0x4B9B30
+    ~B505C60();                   // 0x4B9B50
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    void SetupShadowArea_4A2D50(int force);
+    void SetCurrChild_4A1DD0(void* child);
+    char pad_04[0x20 - 4];
+    void* field_20;               // +0x20 draw area
+    char pad_24[0xdc - 0x24];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7e4 - 0xe0];
+};
+class T505C60Map {                // map view (ctor 0x5C5330, 0x978 bytes)
+public:
+    T505C60Map();
+    int M_5D2410(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, char* border);
+    void M_4A1E50(int a, int b);
+    void M_4A21B0(int a, int b);
+    char pad_00[0xdc];
+    int field_dc;
+    char pad_e0[0x8b0 - 0xe0];
+    void* field_8b0;              // +0x8B0 minimap
+    char pad_8b4[0x978 - 0x8b4];
+    void SetMini(void* m) { field_8b0 = m; }
+};
+class T505C60Mini {               // minimap (ctor 0x5C3170, 0x228 bytes)
+public:
+    T505C60Mini();
+    int M_443B00(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, int pal);
+    void M_443B50(char* pic, int id);
+    char pad_00[0xdc];
+    int field_dc;
+    char pad_e0[0x154 - 0xe0];
+    T505C60Map* field_154;        // +0x154 map view
+    char pad_158[0x228 - 0x158];
+    void SetMap(T505C60Map* m) { field_154 = m; }
+};
+class T505C60Pnl {                // panel with Setup at slot +0x04
+public:
+    virtual void s00();
+    virtual int Setup_04(void* area, void* parent, int a3, int a4, int a5, int a6, int a7);
+    virtual void s08(); virtual void s0c(); virtual void s10();
+    virtual void Show_14(int on);
+};
+class T505C60Help : public T505C60Pnl {   // help text (ctor 0x4B6890, 0x398 bytes)
+public:
+    T505C60Help(int a, int b, int c);
+    void M_4B6C30(int a, int b, int c);
+    char pad_04[0xdc - 4];
+    int field_dc;
+    char pad_e0[0x398 - 0xe0];
+};
+class T505C60Panel : public T505C60Pnl {  // control panel (ctor 0x4A0270, 0xf8 bytes)
+public:
+    T505C60Panel();
+    char pad_04[0xdc - 4];
+    int field_dc;
+    char pad_e0[0xf8 - 0xe0];
+};
+struct T505C60Fonts { int a, b, c; };
+class T505C60Game {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08();
+    virtual void SetMode_0c(int v);                   // +0x0C
+    int M_409A10();
+    T505C60Fonts* M_41F6A0(int i);
+    char pad_04[0x6c - 4];
+    int field_6c;
+    char pad_70[0x10a0 - 0x70];
+    int field_10a0;
+};
+class T505C60Scn { public: void M_4CE380(char* name); int M_4CEDC0(int i); };
+class T505C60MapGen { public: void M_47C1F0(int a); void M_47C200(int a); };
+struct T505C60World { char pad_00[0x34]; T505C60MapGen* map_34; char pad_38[0x6c - 0x38]; T505C60Scn* scn_6c; };
+class C_scr_sed_505C60 : public B505C60 {
+public:
+    virtual void vslot_00(int a1);
+    C_scr_sed_505C60(char* name, int mode);
+    void Zero_50DCA0();
+    int Setup_513A90(char* name, int mode, int a3, int w, int h, int progress);
+    void Setup_50E2C0();
+    void M_513790();
+    void Layout_511830();
+    void M_506210();
+    void M_509060(int mode, int show);
+    void M_5091B0(int mode, int show);
+    void M_509320(int i);
+    void M_5093F0(int mode, int show);
+    void M_5099A0(short player, char save, char load);
+    void M_509F50(short player, int v);
+    void M_509F70(int v);
+    void M_50A190(int a1, int on);
+    void M_507F10(int tab);
+    void M_50A060(short sel);
+    int field_7e4;                // +0x7E4
+    char pad_7e8[0x7ec - 0x7e8];
+    void* field_7ec;              // +0x7EC
+    void* field_7f0;              // +0x7F0
+    char pad_7f4[0x804 - 0x7f4];
+    int field_804;                // +0x804
+    int field_808;                // +0x808
+    void* field_80c;              // +0x80C
+    int field_810;
+    void* field_814;              // +0x814
+    int field_818;
+    int field_81c, field_820, field_824, field_828; // +0x81C
+    int field_82c, field_830;     // +0x82C
+    int field_834;                // +0x834
+    int field_838[25];
+    void* field_89c;              // +0x89C
+    short field_8a0;
+    short pad_8a2;
+    int field_8a4, field_8a8, field_8ac, field_8b0;
+    int field_8b4, field_8b8, field_8bc, field_8c0;   // +0x8B4
+    int field_8c4, field_8c8, field_8cc, field_8d0;   // +0x8C4
+    int field_8d4;
+    int field_8d8;                // +0x8D8
+    int field_8dc;                // +0x8DC
+    int field_8e0;                // +0x8E0
+    int field_8e4;                // +0x8E4
+    int field_8e8;                // +0x8E8
+    int field_8ec;
+    int field_8f0;                // +0x8F0
+    int field_8f4;                // +0x8F4
+    short field_8f8;              // +0x8F8
+    short field_8fa;
+    int field_8fc;                // +0x8FC
+    unsigned char field_900;      // +0x900
+    unsigned char field_901;      // +0x901
+    char pad_902[0x908 - 0x902];
+    T505C60Map* field_908;        // +0x908
+    T505C60Mini* field_90c;       // +0x90C
+    T505C60Help* field_910;       // +0x910
+    T505C60Panel* field_914;      // +0x914
+    char pad_918[0xa2c - 0x918];
+    C_vt622744* field_a2c;        // +0xA2C
+    char pad_a30[0xad8 - 0xa30];
+    void* field_ad8;              // +0xAD8
+    char pad_adc[0xb24 - 0xadc];
+    void* field_b24;              // +0xB24
+    char pad_b28[0xeb4 - 0xb28];
+    T505C60World* field_eb4;      // +0xEB4
+    unsigned field_eb8;           // +0xEB8
+    unsigned field_ebc;           // +0xEBC
+    unsigned field_ec0;           // +0xEC0
+    unsigned field_ec4;           // +0xEC4
+    int field_ec8;                // +0xEC8
+    int field_ecc;                // +0xECC
+    int field_ed0;                // +0xED0
+};
+#define G505C60 ((T505C60Game*)g_6645c4)
+typedef int (__cdecl *Sprintf_505C60)(char* dst, const char* fmt, int v);
+MATCH_FUNC(0x505C60)
+C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Editor Screen")
+{
+    char buf[260];
+    field_7e4 = 0;
+    field_8d8 = 0;
+    field_8dc = 0;
+    field_8e0 = 2;
+    field_8e4 = 0;
+    field_ad8 = 0;
+    field_8f0 = 1;
+    field_89c = 0;
+    field_8f4 = 1;
+    field_8f8 = 1;
+    field_8e8 = 1;
+    field_8fc = 0;
+    field_7ec = 0;
+    field_7f0 = 0;
+    field_80c = 0;
+    field_814 = 0;
+    field_81c = -1;
+    field_820 = -1;
+    field_824 = -1;
+    field_828 = -1;
+    field_82c = -1;
+    field_830 = -1;
+    field_834 = 0;
+    field_8b4 = 0xff00;
+    field_8b8 = 0x2e8837;
+    field_8bc = 0xffff;
+    field_8c0 = 0xffff;
+    field_8c4 = 0xff;
+    field_8c8 = 0x17c7;
+    field_8cc = 0xffff;
+    field_8d0 = 0xffff;
+    field_808 = 0;
+    field_900 = 0;
+    field_901 = 0;
+    field_b24 = 0;
+    Zero_50DCA0();
+    field_eb8 = 200;
+    field_ebc = timeGetTime();
+    field_ec0 = 1000;
+    field_ec4 = timeGetTime();
+    field_ecc = 0;
+    field_ed0 = 0;
+    field_ec8 = 0;
+    field_804 = 0;
+    G505C60->SetMode_0c(7);
+    if (!Setup_513A90(name, mode, 0, 0x90, 0x90, 1))
+    {
+        field_dc = 1;
+        return;
+    }
+    ((Sprintf_505C60)sub_5FCE14)(buf, "default%d.scn", G505C60->M_409A10());
+    if (name && !strcmp(name, buf))
+        field_900 = 1;
+    int dd = G505C60->field_6c;
+    if (!M_4B9B60(dd, "scr5", 0xc387, 1))
+    {
+        field_dc = 1;
+        return;
+    }
+    SetupShadowArea_4A2D50(0);
+    field_908 = new T505C60Map();
+    if (!field_908 || field_908->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    if (!field_908->M_5D2410(field_20, this, 0, 0, 0, 0, 0xa1, 0, "bordline"))
+    {
+        field_dc = 1;
+        return;
+    }
+    field_908->M_4A1E50(1, 0);
+    field_90c = new T505C60Mini();
+    if (!field_90c || field_90c->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    int pal = G505C60->field_10a0;
+    if (!field_90c->M_443B00(field_20, this, 0, 0, 0, 0, 0xa1, 0, pal))
+    {
+        field_dc = 1;
+        return;
+    }
+    field_90c->M_443B50("map640.bmp", 0xc4e1);
+    field_90c->SetMap(field_908);
+    field_908->SetMini(field_90c);
+    field_908->M_4A21B0(-1, -1);
+    T505C60Fonts* f = G505C60->M_41F6A0(0xb);
+    field_910 = new T505C60Help(f->a, f->b, f->c);
+    if (!field_910 || field_910->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    if (!field_910->Setup_04(field_20, field_908, 0, 0, 0, 0, 0))
+    {
+        field_dc = 1;
+        return;
+    }
+    field_910->M_4B6C30(2, 1, 1);
+    field_910->Show_14(1);
+    field_914 = new T505C60Panel();
+    if (!field_914 || field_914->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    if (!field_914->Setup_04(field_20, this, 0, 0, 0, 0, 0))
+    {
+        field_dc = 1;
+        return;
+    }
+    Setup_50E2C0();
+    if (name && *name)
+    {
+        field_eb4->scn_6c->M_4CE380(name);
+        int i;
+        for (i = 0; i < 8; i++)
+            if (!field_eb4->scn_6c->M_4CEDC0(i))
+                break;
+        field_a2c->M_4B2810(i - 1);
+    }
+    else
+    {
+        M_509F50(0, 1);
+        M_509F50(1, 1);
+        field_a2c->M_4B2810(1);
+    }
+    M_513790();
+    SetCurrChild_4A1DD0(field_914);
+    Layout_511830();
+    M_506210();
+    M_509060(1, 0);
+    M_5091B0(1, 0);
+    M_509320(1);
+    M_5093F0(1, 0);
+    M_5099A0(1, 0, 0);
+    M_509F70(1);
+    M_50A190(1, 0);
+    M_507F10(1);
+    M_50A060(-1);
+    field_eb4->map_34->M_47C1F0(1);
+    field_eb4->map_34->M_47C200(0);
+}
+#undef G505C60
+#endif
+
 class Td507160 {
 public:
     void Other_507160();
@@ -1936,6 +2252,165 @@ void C_scr_sed::M_509320(int i)
     }
 }
 
+// 0x5093F0 — switch the terrain/map tab sub-mode (1..5): hide the old
+// mode's controls, show the new one's (when `show`), mark its button.
+MATCH_FUNC(0x5093F0)
+void C_scr_sed::M_5093F0(int mode, int show)
+{
+    for (int pass = 0; pass < 2; pass++)
+    {
+        int m;
+        int on;
+        int i;
+        if (pass == 0)
+        {
+            m = field_8e8;
+            on = 0;
+        }
+        else
+        {
+            if (!mode)
+                return;
+            if (!show)
+                break;
+            m = mode;
+            on = 1;
+        }
+        FillList_515F40(m);
+        field_994->slot_05(on);
+        for (i = 0; i < 5; i++)
+        {
+            field_998[i]->slot_05(on);
+            (&field_9ac)[i]->slot_05(on);
+        }
+        switch (m)
+        {
+        case 1:
+            field_9f0->slot_05(on);
+            field_9ec->slot_05(on);
+            if (on)
+            {
+                M_509930(SEDCTL(field_9f0)->M_4BD5A0());
+                g_6645c4->slot_004(9, 0);
+            }
+            else
+                g_6645c4->slot_004(0, 0);
+            break;
+        case 4:
+            field_9f0->slot_05(0);
+            field_9ec->slot_05(0);
+            field_994->slot_05(0);
+            for (i = 0; i < 5; i++)
+            {
+                field_998[i]->slot_05(0);
+                (&field_9ac)[i]->slot_05(0);
+            }
+            if (on)
+            {
+                field_9f8->slot_05(on);
+                field_a0c->slot_05(on);
+                field_9fc->slot_05(on);
+                field_a00->slot_05(on);
+                field_a04->slot_05(on);
+                field_a08->slot_05(on);
+                field_a10->slot_05(1);
+                SEDCTL(field_a10)->SetState_F4(0);
+                field_a14->slot_05(0);
+                field_a18->slot_05(0);
+                int w, h;
+                if (field_eb4->map_34->GetSize_47F770(&w, &h))
+                {
+                    field_9fc->M_4AF980(0);
+                    field_a00->M_4AF980(0);
+                    field_a04->M_4AF980(0);
+                    field_a08->M_4AF980(0);
+                    field_a10->M_4AF980(0);
+                    SEDGAME->field_42e = (short)(w > h ? w : h);
+                    SEDCTL(field_9f8)->M_4AF720(0, 0x29c3);
+                    SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
+                    g_6645c4->slot_004(0x16, 0);
+                }
+                else
+                {
+                    field_9fc->M_4AF980(1);
+                    field_a00->M_4AF980(1);
+                    field_a04->M_4AF980(1);
+                    field_a08->M_4AF980(1);
+                    field_a10->M_4AF980(1);
+                    SEDCTL(field_a10)->SetState_F4(0);
+                    field_a14->slot_05(0);
+                    field_a18->slot_05(0);
+                    SEDCTL(field_9f8)->M_4AF720(0, 0x29c2);
+                    SEDCTL(field_a0c)->SetTextId_F8(0x29c9);
+                    g_6645c4->slot_004(0x11, 0);
+                }
+            }
+            else
+            {
+                field_9f8->slot_05(0);
+                field_9fc->slot_05(0);
+                field_a00->slot_05(0);
+                field_a04->slot_05(0);
+                field_a08->slot_05(0);
+                field_a0c->slot_05(0);
+                field_a10->slot_05(0);
+                SEDCTL(field_a10)->SetState_F4(0);
+                field_a14->slot_05(0);
+                field_a18->slot_05(0);
+                M_509320(field_8e4);
+                g_6645c4->slot_004(0, 0);
+            }
+            break;
+        case 2:
+            field_9ec->slot_05(on);
+            field_9f0->slot_05(on);
+            if (on)
+            {
+                M_509970(SEDCTL(field_9f0)->M_4BCE60());
+                g_6645c4->slot_004(10, 0);
+            }
+            else
+                g_6645c4->slot_004(0, 0);
+            break;
+        case 3:
+            field_9f0->slot_05(0);
+            field_9ec->slot_05(0);
+            field_994->slot_05(0);
+            for (i = 0; i < 5; i++)
+            {
+                field_998[i]->slot_05(0);
+                (&field_9ac)[i]->slot_05(0);
+            }
+            if (on)
+                g_6645c4->slot_004(0x13, 0);
+            else
+                g_6645c4->slot_004(0, 0);
+            break;
+        case 5:
+            field_9f0->slot_05(on);
+            field_9ec->slot_05(on);
+            field_994->slot_05(on);
+            for (i = 0; i < 5; i++)
+            {
+                field_998[i]->slot_05(on);
+                (&field_9ac)[i]->slot_05(on);
+            }
+            M_509320(field_8e4);
+            if (on)
+            {
+                SEDCTL(field_9f0)->M_4BCEB0(0);
+                g_6645c4->slot_004(0x7c, SEDCTL(field_9f0)->M_4BD5A0());
+            }
+            else
+                g_6645c4->slot_004(0, 0);
+            break;
+        }
+    }
+    field_8e8 = mode;
+    field_9c4[mode - 1]->M_4AF870();
+    field_914->slot_08(1);
+}
+
 // 0x509930 — select terrain v: store it in the game (+0x42A) and select its
 // line in the +0x9F0 list.
 MATCH_FUNC(0x509930)
@@ -1953,6 +2428,154 @@ void C_scr_sed::M_509970(int v)
     g_6645c4->field_42C = v;
     field_9f0->Hook_4B60B0(1, v, 1);
 }
+
+// 0x5099A0 — switch the players tab to player `player` (1..8): with `save`,
+// store the old player's controls (resources, name, string id, civ, colour,
+// age, AI file) into the scenario first; with `load` == 1, show the new
+// player's values in the controls.
+class T5099A0Scn {
+public:
+    void SetRes0_5C1550(int p, int v);
+    void SetRes1_5C1530(int p, int v);
+    void SetRes2_5C1570(int p, int v);
+    void SetRes3_5C1510(int p, int v);
+    int Res0_5C1990(int p);
+    int Res1_5C1970(int p);
+    int Res2_5C19B0(int p);
+    int Res3_5C1950(int p);
+    void SetName_4CE5B0(int p, char* name);
+    void SetVal_4CE5F0(int p, int v);
+    void SetCiv_4CE550(int p, int v);
+    void SetColor_4CE570(int p, int v);
+    void SetAge_5C1830(int p, int age);
+    void SetAiMode_4CE4C0(int p, int mode);
+    void SetAi_4CE4E0(int p, char* name, int a);
+    char* Name_4CED60(int p);
+    int Val_4CED70(int p);
+    int Civ_4CED80(int p);
+    int Color_4CEDA0(int p);
+    int Age_5C1A40(int p);
+    char* Ai_4CEAF0(int p, int a);
+    char AiMode_4CEAE0(int p);
+};
+class T5099A0Pl { public: char pad_00[0xa8]; float* res_a8; };
+class T5099A0Tab { public: int M_4ACB60(); };
+typedef int (__cdecl *Sprintf1_5099A0)(char* dst, const char* fmt, int v);
+typedef int (__cdecl *Sprintf0_5099A0)(char* dst, const char* fmt);
+#define SCN5099A0 ((T5099A0Scn*)field_eb4->scn_6c)
+#define PL5099A0 ((T5099A0Pl*)field_eb4->players_4c[field_8f8])
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x5099A0)
+void C_scr_sed::M_5099A0(short player, char save, char load)
+{
+    int v;
+    char buf[32];
+    char name[1024];
+    int old = field_8f8;
+    if (!old)
+        old = 8;
+    else
+        old--;
+    SEDPL->M_4AD800();
+    if (save)
+    {
+        v = sub_5FD067(SEDCTL(field_a54[0])->Get_4B32E0());
+        SCN5099A0->SetRes0_5C1550(old, v);
+        PL5099A0->res_a8[0] = (float)v;
+        v = sub_5FD067(SEDCTL(field_a54[1])->Get_4B32E0());
+        SCN5099A0->SetRes1_5C1530(old, v);
+        PL5099A0->res_a8[1] = (float)v;
+        v = sub_5FD067(SEDCTL(field_a54[2])->Get_4B32E0());
+        SCN5099A0->SetRes2_5C1570(old, v);
+        PL5099A0->res_a8[2] = (float)v;
+        v = sub_5FD067(SEDCTL(field_a54[3])->Get_4B32E0());
+        SCN5099A0->SetRes3_5C1510(old, v);
+        PL5099A0->res_a8[3] = (float)v;
+        SCN5099A0->SetName_4CE5B0(old, SEDCTL(field_a74)->Get_4B32E0());
+        strcpy(buf, SEDCTL(field_a98)->Get_4B32E0());
+        int n;
+        if (!buf[0])
+            n = -1;
+        else
+            n = sub_5FD067(buf);
+        SCN5099A0->SetVal_4CE5F0(old, n);
+        SCN5099A0->SetCiv_4CE550(old, ((C_vt622744*)field_a84[0])->M_4B2710());
+        SCN5099A0->SetColor_4CE570(old, ((C_vt622744*)field_a84[1])->M_4B2710() + 1);
+        SCN5099A0->SetAge_5C1830(old, field_a30->M_4B2710());
+        int ai = ((C_vt622744*)field_a8c)->M_4B2A90();
+        if (ai == -2)
+        {
+            SCN5099A0->SetAiMode_4CE4C0(old, 1);
+            SCN5099A0->SetAi_4CE4E0(old, "RandomGame", 0);
+        }
+        else if (ai == -3)
+        {
+            SCN5099A0->SetAiMode_4CE4C0(old, 2);
+            SCN5099A0->SetAi_4CE4E0(old, g_662be0, 0);
+        }
+        else
+        {
+            SCN5099A0->SetAiMode_4CE4C0(old, 0);
+            SCN5099A0->SetAi_4CE4E0(old, (char*)((C_vt622744*)field_a8c)->M_4B27A0(), 0);
+        }
+        SEDPL->SetTab_4ACB40(field_a9c->M_4B2A90());
+    }
+    field_8f8 = player;
+    int np = player;
+    if (!np)
+        np = 8;
+    else
+        np--;
+    field_a28->M_4B2810(player);
+    g_6645c4->slot_005(player);
+    if (load == 1)
+    {
+        SetVisible_514450(1);
+        ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res0_5C1990(np));
+        SEDCTL(field_a54[0])->Set_4B3160(buf);
+        ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res1_5C1970(np));
+        SEDCTL(field_a54[1])->Set_4B3160(buf);
+        ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res2_5C19B0(np));
+        SEDCTL(field_a54[2])->Set_4B3160(buf);
+        ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res3_5C1950(np));
+        SEDCTL(field_a54[3])->Set_4B3160(buf);
+        SEDCTL(field_a74)->Set_4B3160(SCN5099A0->Name_4CED60(np));
+        int sid = SCN5099A0->Val_4CED70(np);
+        if (sid < 0)
+        {
+            ((Sprintf0_5099A0)sub_5FCE14)(buf, g_662be0);
+            SEDCTL(field_a98)->Set_4B3160(buf);
+        }
+        else
+        {
+            ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", sid);
+            SEDCTL(field_a98)->Set_4B3160(buf);
+            field_a98->slot_08(2);
+            name[0] = 0;
+            g_6645c4->slot09_41C920(sid, name, 0xff);
+            if (strcmp(name, g_662be0))
+                SEDCTL(field_a74)->Set_4B3160(name);
+        }
+        ((C_vt622744*)field_a84[0])->M_4B2730(SCN5099A0->Civ_4CED80(np));
+        ((C_vt622744*)field_a84[1])->M_4B2730(SCN5099A0->Color_4CEDA0(np) - 1);
+        field_a30->M_4B2730(SCN5099A0->Age_5C1A40(np));
+        int sel = SEDCTL(field_a8c)->M_4B2A30(SCN5099A0->Ai_4CEAF0(np, 0));
+        field_a9c->M_4B2740(((T5099A0Tab*)g_6645c4->M_41F840())->M_4ACB60());
+        if (SCN5099A0->AiMode_4CEAE0(np) == 1)
+            ((C_vt622744*)field_a8c)->M_4B2810(0);
+        else if (SCN5099A0->AiMode_4CEAE0(np) == 2)
+            ((C_vt622744*)field_a8c)->M_4B2810(1);
+        else if (sel < 0)
+            ((C_vt622744*)field_a8c)->M_4B2810(0);
+        else
+            ((C_vt622744*)field_a8c)->M_4B2810(sel);
+    }
+}
+#pragma function(strcpy)
+#endif
+#undef SCN5099A0
+#undef PL5099A0
 
 // 0x509F50 — forward (player, v) to the scenario's 0x4CE590 setter.
 class T509F50Scn {
@@ -3808,6 +4431,272 @@ void C_scr_sed::M_50DC00(int player)
         }
         SEDCTL(field_d2c[player])->SetState_F4(((T50DB40Scn*)field_eb4->scn_6c)->GetAllied_5C1A20(player));
     }
+}
+
+// 0x50DCA0 — zero the editor control pointers and state (+0x7E8..+0xEB4);
+// called by the ctor before the controls are created.
+MATCH_FUNC(0x50DCA0)
+void C_scr_sed::Zero_50DCA0()
+{
+    int i;
+    field_904 = 0;
+    field_908 = 0;
+    field_90c = 0;
+    field_910 = 0;
+    field_914 = 0;
+    field_7e8 = 0;
+    for (i = 0; i < 10; i++) field_918[i] = 0;
+    field_940 = 0;
+    field_944 = 0;
+    field_960 = 0;
+    for (i = 0; i < 3; i++)
+    {
+        field_948[i] = 0;
+        (&field_954)[i] = 0;
+    }
+    field_968 = 0;
+    field_964 = 0;
+    field_970 = 0;
+    field_96c = 0;
+    field_978 = 0;
+    field_974 = 0;
+    field_990 = 0;
+    field_97c = 0;
+    field_980 = 0;
+    field_984 = 0;
+    field_988 = 0;
+    field_98c = 0;
+    field_a1c = 0;
+    field_a20 = 0;
+    field_994 = 0;
+    field_9c0 = 0;
+    field_9ec = 0;
+    for (i = 0; i < 5; i++)
+    {
+        field_998[i] = 0;
+        (&field_9ac)[i] = 0;
+    }
+    for (i = 0; i < 5; i++)
+    {
+        field_9c4[i] = 0;
+        (&field_9d8)[i] = 0;
+    }
+    field_9f0 = 0;
+    field_9f4 = 0;
+    field_9f8 = 0;
+    field_a0c = 0;
+    field_9fc = 0;
+    field_a00 = 0;
+    field_a04 = 0;
+    field_a08 = 0;
+    field_a10 = 0;
+    field_a14 = 0;
+    field_a18 = 0;
+    field_a30 = 0;
+    field_a98 = 0;
+    field_a94 = 0;
+    field_a24 = 0;
+    field_a80 = 0;
+    field_a28 = 0;
+    field_a2c = 0;
+    for (i = 0; i < 4; i++)
+    {
+        field_a38[i] = 0;
+        field_a54[i] = 0;
+    }
+    field_a70 = 0;
+    field_a74 = 0;
+    for (i = 0; i < 2; i++)
+    {
+        field_a78[i] = 0;
+        field_a84[i] = 0;
+    }
+    field_a8c = 0;
+    field_a90 = 0;
+    field_a9c = 0;
+    field_aa0 = 0;
+    field_aa4 = 0;
+    for (i = 0; i < 5; i++)
+    {
+        field_aa8[i] = 0;
+        (&field_abc)[i] = 0;
+    }
+    field_ad0 = 0;
+    field_ad4 = 0;
+    field_ae0 = 0;
+    field_aec = 0;
+    field_adc = 0;
+    field_ae4 = 0;
+    field_ae8 = 0;
+    for (i = 0; i < 9; i++) field_af0[i] = 0;
+    for (i = 0; i < 4; i++) field_b14[i] = 0;
+    field_ad8 = 0;
+    field_b44 = 0;
+    field_89c = 0;
+    field_8a0 = 0;
+    field_b28 = 0;
+    for (i = 0; i < 5; i++) field_b2c[i] = 0;
+    field_b40 = 0;
+    for (i = 0; i < 3; i++) (&field_b48)[i] = 0;
+    for (i = 0; i < 2; i++)
+    {
+        field_b54[i] = 0;
+        (&field_b68)[i] = 0;
+    }
+    field_b60 = 0;
+    field_b64 = 0;
+    field_b5c = 0;
+    field_b70 = 0;
+    field_b74 = 0;
+    field_b78 = 0;
+    field_b7c = 0;
+    field_b80 = 0;
+    field_b84 = 0;
+    for (i = 0; i < 5; i++)
+    {
+        (&field_b88)[i] = 0;
+        field_b9c[i] = 0;
+    }
+    field_bb0 = 0;
+    field_bb4 = 0;
+    field_bb8 = 0;
+    field_bbc = 0;
+    for (i = 0; i < 5; i++)
+    {
+        field_bc4[i] = 0;
+        field_bd8[i] = 0;
+    }
+    field_bc0 = 0;
+    field_bf0 = 0;
+    field_bec = 0;
+    for (i = 0; i < 4; i++)
+    {
+        (&field_bf8[0])[i] = 0;    // +0xBF8..+0xC04 (field_bf8[3] + field_c04)
+        field_c08[i] = 0;
+    }
+    field_c18 = 0;
+    field_c1c = 0;
+    field_c20 = 0;
+    field_c44 = 0;
+    field_c24 = 0;
+    field_c28 = 0;
+    for (i = 0; i < 3; i++) field_c2c[i] = 0;
+    field_c48 = 0;
+    field_c4c = 0;
+    field_c50 = 0;
+    field_c54 = 0;
+    field_c58 = 0;
+    field_c5c = 0;
+    field_c60 = 0;
+    field_c64 = 0;
+    field_c68 = 0;
+    field_c6c = 0;
+    field_c70 = 0;
+    field_c74 = 0;
+    field_cb8 = 0;
+    for (i = 0; i < 8; i++)
+    {
+        field_c98[i] = 0;
+        field_ccc[i][0] = 0;
+        field_ccc[i][1] = 0;
+        field_ccc[i][2] = 0;
+        field_d2c[i] = 0;
+    }
+    field_cbc = 0;
+    field_cc0 = 0;
+    field_cc4 = 0;
+    field_cc8 = 0;
+    field_d4c = 0;
+    field_d50 = 0;
+    field_d54 = 0;
+    field_d58 = 0;
+    field_d5c = 0;
+    field_d60 = 0;
+    field_d64 = 0;
+    field_d68 = 0;
+    field_d6c = 0;
+    field_d70 = 0;
+    field_d74 = 0;
+    field_d78 = 0;
+    field_d7c = 0;
+    field_d80 = 0;
+    field_d84 = 0;
+    field_d88 = 0;
+    field_d8c = 0;
+    field_d90 = 0;
+    field_d94 = 0;
+    field_d98 = 0;
+    field_d9c = 0;
+    field_da0 = 0;
+    field_da4 = 0;
+    field_da8 = 0;
+    field_dac = 0;
+    field_db0[0] = 0;
+    field_db0[1] = 0;
+    field_db8 = 0;
+    field_dbc[0] = 0;
+    field_dbc[1] = 0;
+    field_dc4 = 0;
+    field_dc8 = 0;
+    field_dcc = 0;
+    field_dd0[0] = 0;
+    field_dd0[1] = 0;
+    field_dd8 = 0;
+    field_ddc = 0;
+    field_de0 = 0;
+    field_de4 = 0;
+    field_de8 = 0;
+    field_dec = 0;
+    field_df0 = 0;
+    field_df4 = 0;
+    field_df8 = 0;
+    field_dfc = 0;
+    field_e00 = 0;
+    field_e04 = 0;
+    field_e08 = 0;
+    field_e0c = 0;
+    field_e10 = 0;
+    field_e14 = 0;
+    field_e18 = 0;
+    field_e1c = 0;
+    field_e20 = 0;
+    field_e24 = 0;
+    field_e48 = 0;
+    field_e4c = 0;
+    field_e50 = 0;
+    field_e54 = 0;
+    field_e28 = 0;
+    field_e2c = 0;
+    field_e30 = 0;
+    field_e34 = 0;
+    field_e38 = 0;
+    field_e3c = 0;
+    field_e40 = 0;
+    field_e44 = 0;
+    field_e58 = 0;
+    field_e5c = 0;
+    field_e60 = 0;
+    field_e64 = 0;
+    field_e68 = 0;
+    field_e6c = 0;
+    field_e70 = 0;
+    field_e74 = 0;
+    field_e78 = 0;
+    field_e7c = 0;
+    field_e80 = 0;
+    field_e84 = 0;
+    field_e88 = 0;
+    field_e8c = 0;
+    field_e90 = 0;
+    field_e94 = 0;
+    field_e98 = 0;
+    field_e9c = 0;
+    field_ea0 = 0;
+    field_ea4 = 0;
+    field_ea8 = 0;
+    field_eac = 0;
+    field_eb0 = 0;
+    field_eb4 = 0;
 }
 
 // 0x50E2C0 — build every editor control (map, terrain, players, units,
@@ -5730,6 +6619,158 @@ int C_scr_sed::SetAge_514730(int player, int age)
     return 0;
 }
 
+// 0x514980 — fill the +0xC58 (available) and +0xC50 (disabled) lists of
+// the units tab for `kind` (1: buildings, 2: units, 3: techs) from the
+// player's +0x16C0 tables and the scenario's per-player disabled ids of
+// player `player`; 0 without the player's tables.
+struct T514980Rec1 { int id; char pad_04[0x88 - 4]; };
+struct T514980Rec2 { int id; char pad_04[0x7c - 4]; };
+struct T514980Rec3 { int id; char pad_04[0x84 - 4]; };
+struct T514980Lists {
+    char pad_00[8];
+    unsigned char count_8; char pad_09[3]; T514980Rec1* recs_c;
+    unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
+    unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;
+};
+class T514980Tech { public: short Name_59179E(int id); char* Text_591761(int id); };
+struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[0x155 - 0x78]; unsigned char civ_155;
+                   char pad_156[0x102c - 0x156]; T514980Tech* tech_102c; char pad_1030[0x16c0 - 0x1030];
+                   T514980Lists* lists_16c0; };
+struct T514980Master { char pad_00[8]; char* name_8; short str_c; };
+struct T514980Civ { char pad_00[0x1c]; T514980Master** masters_1c; };
+struct T514980World { char pad_00[0x54]; T514980Civ** civs_54; };
+class T514980Scn {
+public:
+    int Disabled3_5C1850(int player, int i);
+    int Disabled2_5C1890(int player, int i);
+    int Disabled1_5C18D0(int player, int i);
+    char pad_00[0x5230];
+    int count3_5230[(0x59f0 - 0x5230) / 4];
+    int count2_59f0[(0x61b0 - 0x59f0) / 4];
+    int count1_61b0[8];
+};
+#define PL514980 ((T514980Pl*)g_6645c4->M_41F840())
+#define SCN514980 ((T514980Scn*)field_eb4->scn_6c)
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
+// WIP: the original keeps 0 in esi from the top (`xor esi,esi; cmp lists,esi`,
+// then `mov [i],esi` / `mov [off],esi` at each case's first loop) and pushes
+// ebp/edi only after the early return; ours uses immediate zeros and pushes
+// all four up front. The rest of the body lines up. Tried `int i = 0` at the
+// top (with and without the per-case `i = 0`), sid locals, permute.py (6x40).
+WIP_FUNC(0x514980)
+int C_scr_sed::M_514980(int kind, int player)
+{
+    int i;
+    int id;
+    int sid;
+    T514980Civ* civ;
+    char buf[50];
+    if (!PL514980->lists_16c0)
+        return 0;
+    SEDCTL(field_c58)->Clear_4BD5E0();
+    SEDCTL(field_c50)->Clear_4BD5E0();
+    switch (kind)
+    {
+    case 3:
+        for (i = 0; i < PL514980->lists_16c0->count_18; i++)
+        {
+            id = PL514980->lists_16c0->recs_1c[i].id;
+            sid = PL514980->tech_102c->Name_59179E(id);
+            Hook_4A2140(sid, buf, 0x32);
+            if (!buf[0])
+                strcpy(buf, PL514980->tech_102c->Text_591761(id));
+            SEDCTL(field_c58)->Add_4BCF90(buf, id, 0);
+        }
+        for (i = 0; i < SCN514980->count3_5230[player]; i++)
+        {
+            id = SCN514980->Disabled3_5C1850(player, i);
+            if (id >= 0)
+            {
+                sid = PL514980->tech_102c->Name_59179E(id);
+            Hook_4A2140(sid, buf, 0x32);
+                if (!buf[0])
+                    strcpy(buf, PL514980->tech_102c->Text_591761(id));
+                SEDCTL(field_c50)->Add_4BCF90(buf, id, 0);
+            }
+        }
+        return 1;
+    case 2:
+        for (i = 0; i < PL514980->lists_16c0->count_10; i++)
+        {
+            id = PL514980->lists_16c0->recs_14[i].id;
+            if (id >= 0)
+            {
+                g_6645c4->M_41F840();
+                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                if (civ && civ->masters_1c[id])
+                {
+                    Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
+                    if (!buf[0])
+                        strcpy(buf, civ->masters_1c[id]->name_8);
+                    SEDCTL(field_c58)->Add_4BCF90(buf, id, 0);
+                }
+            }
+        }
+        for (i = 0; i < SCN514980->count2_59f0[player]; i++)
+        {
+            id = SCN514980->Disabled2_5C1890(player, i);
+            if (id >= 0)
+            {
+                g_6645c4->M_41F840();
+                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                if (civ && civ->masters_1c[id])
+                {
+                    Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
+                    if (!buf[0] && PL514980->units_74[id])
+                        strcpy(buf, civ->masters_1c[id]->name_8);
+                    SEDCTL(field_c50)->Add_4BCF90(buf, id, 0);
+                }
+            }
+        }
+        return 1;
+    case 1:
+        for (i = 0; i < PL514980->lists_16c0->count_8; i++)
+        {
+            id = PL514980->lists_16c0->recs_c[i].id;
+            if (id >= 0)
+            {
+                g_6645c4->M_41F840();
+                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                if (civ && civ->masters_1c[id])
+                {
+                    Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
+                    if (!buf[0])
+                        strcpy(buf, civ->masters_1c[id]->name_8);
+                    SEDCTL(field_c58)->Add_4BCF90(buf, id, 0);
+                }
+            }
+        }
+        for (i = 0; i < SCN514980->count1_61b0[player]; i++)
+        {
+            id = SCN514980->Disabled1_5C18D0(player, i);
+            if (id >= 0)
+            {
+                g_6645c4->M_41F840();
+                civ = ((T514980World*)g_6645c4->field_41c)->civs_54[PL514980->civ_155];
+                if (civ && civ->masters_1c[id])
+                {
+                    Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
+                    if (!buf[0] && PL514980->units_74[id])
+                        strcpy(buf, civ->masters_1c[id]->name_8);
+                    SEDCTL(field_c50)->Add_4BCF90(buf, id, 0);
+                }
+            }
+        }
+        break;
+    }
+    return 1;
+}
+#pragma function(strcpy)
+#endif
+#undef PL514980
+#undef SCN514980
+
 // 0x514FE0 — rebuild one of the scenario's three per-player id sets
 // (kind 1..3, at the +0xEB4 world's +0x6C object) from the +0xC50 list rows.
 MATCH_FUNC(0x514FE0)
@@ -5948,6 +6989,121 @@ int C_scr_sed::M_5154F0(T5E5CF0Player* p, int mode)
     }
     return count;
 }
+
+// 0x515780 — fill recs[1..n) with the player's master object types listed
+// by the record filter `mode` (the twin of the 0x5154F0 count): each record
+// gets the type index and its display name (string table id at +0xC, else
+// the +0x8 name); then sort all n records by name. Mode 2 tests the editor's
+// own +0xAD8 table for the empty name (as the original does).
+#include "ui/C_vt6234C8.hpp"
+struct T515780Master { char pad_00[8]; char* name_8; short str_c; };
+extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
+                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
+#define PL515780 ((T5E5CF0Player*)p)
+#define UNIT515780 ((T515780Master*)PL515780->units_74[i])
+#define FILL515780()                                                        \
+    r = &recs[n];                                                           \
+    r->id_64 = (short)i;                                                    \
+    r->name[0] = 0;                                                         \
+    if (UNIT515780->str_c > 0)                                              \
+        g_6645c4->slot07_41C950(2, UNIT515780->str_c, r->name, 100);        \
+    if (!r->name[0])                                                        \
+        strcpy(r->name, UNIT515780->name_8);                                \
+    n++;
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x515780)
+int C_scr_sed::M_515780(TSedRec* recs, int max, T41F840Player* p, int mode)
+{
+    int n;
+    int i;
+    TSedRec* r;
+    if (!recs)
+        return 0;
+    if (!p)
+        return 0;
+    n = 1;
+    for (i = 0; i < PL515780->count_70 && n < max; i++)
+    {
+        TSedMaster* m = PL515780->units_74[i];
+        if (m == 0 || m->field_56 == 1)
+            continue;
+        switch (mode)
+        {
+        case 1:
+            if ((m->type_4 == 0x46 && m->field_1b1 == 0 &&
+                 m->id_10 != 0x11d && m->id_10 != 0x11f && m->id_10 != 0x120 &&
+                 m->id_10 != 0x121 && m->id_10 != 0x122 && m->id_10 != 0x124 &&
+                 m->id_10 != 0x126 && m->id_10 != 0x127 && m->id_10 != 0x128 &&
+                 m->id_10 != 0x129 && m->id_10 != 0x12a && m->id_10 != 0x2b0))
+            {
+                FILL515780()
+            }
+            else if (m->type_4 == 0x50 && (m->id_10 == 0x2a || m->id_10 == 0x14b))
+            {
+                FILL515780()
+            }
+            break;
+        case 2:
+            if (m->type_4 == 0x50 &&
+                m->id_10 != 0x2a && m->id_10 != 0x14b && m->id_10 != 0x2aa &&
+                m->id_10 != 0x2da && m->id_10 != 0x2ab && m->id_10 != 0x2d9 &&
+                m->id_10 != 0x1bd && m->id_10 != 0x28f && m->id_10 != 0x2b8 &&
+                m->id_10 != 0x2b2 && m->id_10 != 0x2ac && m->id_10 != 0x2ad &&
+                m->id_10 != 0x270 && m->id_10 != 0x272 && m->id_10 != 0x271)
+            {
+                r = &recs[n];
+                r->id_64 = (short)i;
+                r->name[0] = 0;
+                if (UNIT515780->str_c > 0)
+                    g_6645c4->slot07_41C950(2, UNIT515780->str_c, r->name, 100);
+                if (!field_ad8[n].name[0])
+                    strcpy(r->name, UNIT515780->name_8);
+                n++;
+            }
+            break;
+        case 4:
+            if (m->type_4 == 0x46 && m->field_1b1 == 1)
+            {
+                FILL515780()
+            }
+            else if (m->type_4 == 0x50 &&
+                 (m->id_10 == 0x2aa || m->id_10 == 0x2da || m->id_10 == 0x2ab ||
+                  m->id_10 == 0x2d9))
+            {
+                FILL515780()
+            }
+            break;
+        case 3:
+            if (m->type_4 != 0x46 && m->type_4 != 0x50)
+            {
+                FILL515780()
+            }
+            else if (m->type_4 == 0x46 && (m->id_10 == 0x11d || m->id_10 == 0x2b0))
+            {
+                FILL515780()
+            }
+            else if ((m->type_4 == 0x50 &&
+                 (m->id_10 == 0x1bd || m->id_10 == 0x28f || m->id_10 == 0x2b8 ||
+                  m->id_10 == 0x2b2 || m->id_10 == 0x2ac || m->id_10 == 0x2ad ||
+                  m->id_10 == 0x270 || m->id_10 == 0x272 || m->id_10 == 0x271)))
+            {
+                FILL515780()
+            }
+            break;
+        default:
+            FILL515780()
+            break;
+        }
+    }
+    sub_5FF9BF(recs, max, 0x66, C_vt6234C8::Cmp_4BDDB0);
+    return 1;
+}
+#pragma function(strcpy)
+#endif
+#undef FILL515780
+#undef UNIT515780
+#undef PL515780
 
 // 0x515F00 — with a current player whose +0x1A4 is set, label button 0 "wk".
 MATCH_FUNC(0x515F00)
@@ -6409,6 +7565,173 @@ int C_scr_sed::M_516E20(int a, int b, int c)
     return 1;
 }
 
+// 0x516EA0 — show condition c in the condition editor controls: for each of
+// its 16 fields that the condition type uses (0x5BEB10), show the field's
+// label and control and load the value; a complete area is then marked on
+// the map (+0x908). Twin of 0x517440.
+#ifndef MATCHED_NATIVE
+static inline C_vt62D238* W516EA0() { return g_6645c4->field_41c; }
+MATCH_FUNC(0x516EA0)
+void C_scr_sed::M_516EA0(TSedTrig* c)
+{
+    int val;
+    int type;
+    int i;
+    int a0;
+    int a1;
+    int a2;
+    int a3;
+    char buf[128];
+    a0 = 0;
+    a1 = 0;
+    a2 = 0;
+    a3 = 0;
+    field_dd8->slot_05(1);
+    field_ddc->slot_05(1);
+    field_e00->M_4AF720(0, 0x29e6);
+    field_e04->M_4AF720(0, 0x29e7);
+    if (!c)
+        return;
+    type = c->Get_48F970();
+    for (i = 0; i < 16; i++) {
+        if (!c->Used_5BEB10(i, &val))
+            continue;
+        switch (i) {
+        case 0:
+            if (type == 0x13) {
+                field_eac->slot_05(1);
+                field_eb0->slot_05(1);
+                if (val >= 0)
+                    field_eb0->M_4B28B0(val);
+            } else {
+                field_e28->slot_05(1);
+                field_e2c->slot_05(1);
+                field_e2c->slot_52(1);
+                SEDCTL(field_e2c)->Set_4B3160(g_662be0);
+                if (val >= 0) {
+                    sub_6087FE(val, buf, 10);
+                    SEDCTL(field_e2c)->Set_4B3160(buf);
+                }
+            }
+            break;
+        case 1:
+            field_e4c->M_4B2810(0);
+            field_e48->slot_05(1);
+            field_e4c->slot_05(1);
+            field_e4c->M_4B28B0(val);
+            break;
+        case 2:
+            field_e00->slot_05(1);
+            field_e04->slot_05(1);
+            field_810 = val;
+            field_80c = (TSedObj*)W516EA0()->GetObject_5EA420(val);
+            if (field_80c)
+                SEDPL->M_4AD680(field_80c, 0);
+            break;
+        case 3:
+            field_e10->slot_05(1);
+            field_e14->slot_05(1);
+            field_818 = val;
+            field_814 = (TSedObj*)W516EA0()->GetObject_5EA420(val);
+            if (field_814)
+                SEDPL->M_4AD680(field_814, 0);
+            break;
+        case 4: {
+            field_e24->M_4B2810(0);
+            int m = Mode_5199A0(val);
+            field_e18->slot_05(1);
+            field_e1c->slot_05(1);
+            field_8f4 = m;
+            field_e1c->M_4B28B0(m);
+            M_519890();
+            field_e20->slot_05(1);
+            field_e24->slot_05(1);
+            field_e24->M_4B28B0(val);
+            break;
+        }
+        case 5:
+            M_5193A0(0);
+            field_d90->M_4B2810(0);
+            field_d8c->slot_05(1);
+            field_d90->slot_05(1);
+            field_d90->M_4B28B0(val);
+            break;
+        case 6:
+            field_e3c->M_4B2810(0);
+            field_e38->slot_05(1);
+            field_e3c->slot_05(1);
+            field_e3c->M_4B28B0(val);
+            break;
+        case 7:
+            field_de8->slot_05(1);
+            field_dec->slot_05(1);
+            field_dec->slot_52(1);
+            SEDCTL(field_dec)->Set_4B3160(g_662be0);
+            if (val >= 0) {
+                sub_6087FE(val, buf, 10);
+                SEDCTL(field_dec)->Set_4B3160(buf);
+            }
+            break;
+        case 8:
+            M_516540(-1);
+            field_e5c->M_4B2810(0);
+            field_e58->slot_05(1);
+            field_e5c->slot_05(1);
+            field_e5c->M_4B28B0(val);
+            break;
+        case 9:
+            field_df0->slot_05(1);
+            field_df4->slot_05(1);
+            field_81c = val;
+            if (val >= 0)
+                a0 = 1;
+            break;
+        case 10:
+            field_df0->slot_05(1);
+            field_df4->slot_05(1);
+            field_820 = val;
+            if (val >= 0)
+                a1 = 1;
+            break;
+        case 11:
+            field_df0->slot_05(1);
+            field_df4->slot_05(1);
+            field_824 = val;
+            if (val >= 0)
+                a2 = 1;
+            break;
+        case 12:
+            field_df0->slot_05(1);
+            field_df4->slot_05(1);
+            field_828 = val;
+            if (val >= 0)
+                a3 = 1;
+            break;
+        case 13:
+            field_ea0->M_4B2810(0);
+            field_ea0->slot_05(1);
+            field_e9c->slot_05(1);
+            field_ea0->M_4B28B0(val);
+            break;
+        case 14:
+            field_ea8->M_4B2810(0);
+            field_ea8->slot_05(1);
+            field_ea4->slot_05(1);
+            field_ea8->M_4B28B0(val);
+            break;
+        case 15:
+            field_e98->M_4B2810(0);
+            field_e94->slot_05(1);
+            field_e98->slot_05(1);
+            field_e98->M_4B28B0(val);
+            break;
+        }
+    }
+    if (a0 == 1 && a1 == 1 && a2 == 1 && a3 == 1)
+        SEDCTL(field_908)->M_5D40F0(field_81c, field_820, field_824, field_828);
+}
+#endif
+
 // 0x517440 — show effect e in the effect editor controls: for each of its 23
 // fields that the effect type uses (0x5BEB10), show the field's label and
 // control and load the value (drop-down selection, edit text, unit pick, map
@@ -6785,6 +8108,198 @@ int C_scr_sed::M_518110()
     t->SetName_5BFAF0(name);
     return n;
 }
+
+// 0x5181C0 — refill the +0xD6C list with trigger t's conditions (0x29F4)
+// and effects (0x29F5), coloured by whether each is complete; then select
+// the line of value v (kind 2: a condition, kind 1: an effect), keep it in
+// view and show it in the editor controls. 0 without the trigger.
+class T5181C0List : public C_vt621F6C {
+public:
+    char pad_f8[0x100 - 0xf8];
+    short bot_100;
+    short top_102;
+    void Clear_4BD5E0();
+    int M_4BCFE0(int text, int v);
+    void M_4BCEB0(short v);
+    void Add_4BCF90(char* t, int v, int a);
+    void SetColors_4BD710(int row, int a, int b, int c, int d);
+    int M_4BCE50();
+    int M_4BCE40();
+    int M_4BD400(int value);
+    int M_4BD5B0(int index);
+    void M_4BCEA0(unsigned short v);
+    void M_4BCE90(unsigned short v);
+    int M_4BD3E0();
+};
+class T5181C0Item {
+public:
+    char M_5BDC20(void* w, int a, int b, int c);
+    char M_5BEC70(void* w, int a, int b, int c, int d, int e);
+    int Get_48F970();
+};
+class T5181C0Trig {
+public:
+    int Count_460650();
+    int Count_5BF820();
+    int* Conds_4A2060();
+    int* Effs_5BFA50();
+    T5181C0Item* Cond_5BF6B0(int i);
+    T5181C0Item* Eff_5BF970(int i);
+};
+class T5181C0Trigs { public: T5181C0Trig* Get_5C06B0(int i); };
+#define L5181C0 ((T5181C0List*)field_d6c)
+// WIP: block layout only. The original places the kind==1 search (and its
+// `cmp kind,1`) after the in-view arm of the scroll code and keeps `first`
+// in a stack slot (ours: ebx, so the in-view arm reloads bot). Tried
+// if/else-if, nested ifs, `goto have`, do-while, an all-goto version and
+// permute.py (8x60, no gain).
+WIP_FUNC(0x5181C0)
+int C_scr_sed::M_5181C0(int t, int kind, int v)
+{
+    char num[16];
+    char fmt[128];
+    char name[256];
+    int added = 0;
+    int top = L5181C0->top_102;
+    int bot = L5181C0->bot_100;
+    L5181C0->Clear_4BD5E0();
+    if (!W518110()->trig_298)
+    {
+        L5181C0->M_4BCFE0(0x2775, -1);
+        L5181C0->M_4BCEB0(0);
+        M_516920();
+        return 0;
+    }
+    T5181C0Trig* tr = ((T5181C0Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+    if (!tr)
+    {
+        L5181C0->M_4BCFE0(0x2775, -1);
+        L5181C0->M_4BCEB0(0);
+        M_516920();
+        return 0;
+    }
+    int nc = tr->Count_460650();
+    int ne = tr->Count_5BF820();
+    if (nc + ne <= 0)
+    {
+        L5181C0->M_4BCFE0(0x2775, -1);
+        L5181C0->M_4BCEB0(0);
+        M_516920();
+        return 1;
+    }
+    int i;
+    int* ids = tr->Conds_4A2060();
+    if (ids && nc > 0)
+    {
+        for (i = 0; i < nc; i++)
+        {
+            int id = ids[i];
+            T5181C0Item* c = tr->Cond_5BF6B0(id);
+            if (c)
+            {
+                Hook_4A2140(0x29f4, fmt, 0x80);
+                sub_6087FE(id, num, 10);
+                ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
+                L5181C0->Add_4BCF90(name, id, 0);
+                if (c->M_5BDC20(W518110(), 0, 0, 0) == 1)
+                    L5181C0->SetColors_4BD710(added, field_8b4, field_8b8, field_8bc, field_8c0);
+                else
+                    L5181C0->SetColors_4BD710(added, field_8c4, field_8c8, field_8cc, field_8d0);
+                added++;
+            }
+        }
+    }
+    ids = tr->Effs_5BFA50();
+    if (ids && ne > 0)
+    {
+        for (i = 0; i < ne; i++)
+        {
+            int id = ids[i];
+            T5181C0Item* e = tr->Eff_5BF970(id);
+            if (e)
+            {
+                Hook_4A2140(0x29f5, fmt, 0x80);
+                sub_6087FE(id, num, 10);
+                ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
+                L5181C0->Add_4BCF90(name, id, 0);
+                if (e->M_5BEC70(W518110(), 0, 0, 0, 0, 0) == 1)
+                    L5181C0->SetColors_4BD710(added, field_8b4, field_8b8, field_8bc, field_8c0);
+                else
+                    L5181C0->SetColors_4BD710(added, field_8c4, field_8c8, field_8cc, field_8d0);
+                added++;
+            }
+        }
+    }
+    int first = L5181C0->M_4BCE50();
+    int cnt = L5181C0->M_4BCE40();
+    if (v < 0)
+        goto hide;
+    {
+        int sel;
+        if (kind == 2 && nc > 0)
+        {
+            sel = L5181C0->M_4BD400(v);
+            if (sel >= nc)
+                sel = 0;
+        }
+        else if (kind == 1 && ne > 0)
+        {
+            sel = nc;
+            for (i = nc; i < L5181C0->M_4BCE40(); i++)
+                if (L5181C0->M_4BD5B0(i) == v)
+                {
+                    sel = i;
+                    break;
+                }
+        }
+        else
+            sel = 0;
+        if (cnt > first)
+        {
+            if (bot > sel || sel > top)
+            {
+                L5181C0->M_4BCEA0(0);
+                L5181C0->M_4BCE90(first - 1);
+                L5181C0->M_4BCEB0(sel);
+                if (sel > first - 1)
+                {
+                    L5181C0->M_4BCEA0(sel - first + 1);
+                    L5181C0->M_4BCE90(sel);
+                }
+            }
+            else
+            {
+                L5181C0->M_4BCEB0(sel);
+                L5181C0->M_4BCEA0(bot);
+                L5181C0->M_4BCE90(top);
+            }
+            L5181C0->slot_08(2);
+        }
+        else
+            L5181C0->M_4BCEB0(sel);
+        int idx = L5181C0->M_4BD3E0();
+        int id = L5181C0->M_4BD5B0(idx);
+        if (idx < 0)
+            goto hide;
+        {
+            if (idx < nc && nc)
+            {
+                T5181C0Item* c = tr->Cond_5BF6B0(id);
+                if (c)
+                    M_516DB0(c->Get_48F970(), id, t);
+                return 1;
+            }
+            T5181C0Item* e = tr->Eff_5BF970(id);
+            if (e)
+                M_516E20(e->Get_48F970(), id, t);
+            return 1;
+        }
+    }
+hide:
+    M_516920();
+    return 1;
+}
+#undef L5181C0
 
 // 0x518850 — store the trigger controls into trigger t (name, description
 // edit boxes, state/loop/objective toggles); 0 without the trigger.
@@ -7393,6 +8908,175 @@ int C_scr_sed::Mode_5199A0(int id)
         return 0;
     return Mode5199A0(p, id, mode);
 }
+
+// 0x519B40 — debug dump: write "<scenario>.txt" (default "trigger_text.txt")
+// listing every trigger and, for its chat / instruction effects, whether the
+// effect is valid, the player culture, the string table id / message and the
+// sound id / file. 0 without triggers or when the file can't be opened.
+extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                                 // fclose
+extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
+extern "C" char* __cdecl sub_5FED10(char* d, const char* s, unsigned n);       // strncat
+extern "C" char* __cdecl sub_5FEE50(const char* s, int c);                     // strrchr
+class T519B40Eff {
+public:
+    int Get_48F970();
+    char M_5BEC70(void* w, int a, int b, int c, int d, int e);
+    char Used_5BEB10(int i, int* f);
+    char Text_5BEBB0(char** text, int* num);
+    char Sound_5BEBE0(char** name, int* id);
+};
+class T519B40Trig {
+public:
+    void Name_5BFBB0(char** out);
+    int Count_460650();
+    int Effs_5BF820();
+    void* Cond_5BF6B0(int i);
+    T519B40Eff* Eff_5BF970(int i);
+};
+class T519B40Trigs { public: int Count_5C05A0(); T519B40Trig* Get_5C06B0(int i); };
+typedef int (__cdecl *Sprintf0_519B40)(char* dst, const char* fmt);
+typedef int (__cdecl *Sprintf1_519B40)(char* dst, const char* fmt, int a);
+typedef int (__cdecl *SprintfS_519B40)(char* dst, const char* fmt, char* a);
+typedef int (__cdecl *SprintfIS_519B40)(char* dst, const char* fmt, int a, char* b);
+typedef int (__cdecl *SprintfSS_519B40)(char* dst, const char* fmt, char* a, char* b);
+typedef int (__cdecl *Fprintf_519B40)(void* f, const char* text);
+static inline T514World* W519B40() { return (T514World*)g_6645c4->field_41c; }
+#define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
+#ifndef MATCHED_NATIVE
+#pragma intrinsic(strcmp)
+MATCH_FUNC(0x519B40)
+int C_scr_sed::M_519B40()
+{
+    char* name = 0;
+    int num;
+    void* f;
+    T519B40Trig* t;
+    int j;
+    int i;
+    char text[256];
+    char buf2[256];
+    char buf3[256];
+    if (!W519B40()->trig_298)
+        return 0;
+    char* scn = field_eb4->scn_6c->Name_4CE680();
+    text[0] = 0;
+    ((Sprintf0_519B40)sub_5FCE14)(text, "trigger_text.txt");
+    if (*scn)
+    {
+        char* dot = sub_5FEE50(scn, '.');
+        if (dot)
+        {
+            text[0] = 0;
+            sub_5FED10(text, scn, dot - scn + 1);
+            sub_5FED10(text, "txt", 3);
+        }
+    }
+    f = sub_5FCE01(text, "w");
+    if (!f)
+        return 0;
+    ((Fprintf_519B40)sub_5FD58E)(f, text);
+    ((Fprintf_519B40)sub_5FD58E)(f, "\n");
+    for (i = 0; i < TRIGS519B40->Count_5C05A0(); i++)
+    {
+        t = TRIGS519B40->Get_5C06B0(i);
+        if (!t)
+            continue;
+        text[0] = 0;
+        name = 0;
+        t->Name_5BFBB0(&name);
+        if (name)
+        {
+            if (strcmp(name, g_662be0))
+                ((SprintfIS_519B40)sub_5FCE14)(text, "\n\ntrigger #%d  trigger name :%s\n", i, name);
+            else
+                ((Sprintf0_519B40)sub_5FCE14)(text, " unknown trigger \n");
+        }
+        else
+            ((Sprintf0_519B40)sub_5FCE14)(text, " unknown trigger \n");
+        ((Fprintf_519B40)sub_5FD58E)(f, text);
+        for (j = 0; j < t->Count_460650(); j++)
+            t->Cond_5BF6B0(j);
+        for (j = 0; j < t->Effs_5BF820(); j++)
+        {
+            T519B40Eff* e = t->Eff_5BF970(j);
+            if (!e)
+                continue;
+            if (e->Get_48F970() != 3 && e->Get_48F970() != 0x14)
+                continue;
+            text[0] = 0;
+            buf2[0] = 0;
+            if (e->Get_48F970() == 3)
+                ((Sprintf0_519B40)sub_5FCE14)(buf2, "is chat type");
+            else
+                ((Sprintf0_519B40)sub_5FCE14)(buf2, "is instructional type");
+            if (e->M_5BEC70(W519B40(), 0, 0, 0, 0, 0) == 1)
+                ((SprintfIS_519B40)sub_5FCE14)(text, "\n  effect #%d %s and is valid \n", j, buf2);
+            else
+                ((SprintfIS_519B40)sub_5FCE14)(text, "\n  effect #%d %s is not valid \n", j, buf2);
+            ((Fprintf_519B40)sub_5FD58E)(f, text);
+            if (e->Get_48F970() == 3 && e->Used_5BEB10(7, &num) == 1)
+            {
+                text[0] = 0;
+                if (num == 0)
+                    Hook_4A2140(0x2776, text, 0x100);
+                else if (num > 0)
+                    Hook_4A2140(num + 0x2864, text, 0x100);
+                buf2[0] = 0;
+                if (num >= 0)
+                    Hook_4A2140(W519B40()->players_4c[num]->civ_155 + 0x27f6, buf2, 0x100);
+                buf3[0] = 0;
+                ((SprintfSS_519B40)sub_5FCE14)(buf3, "    %s culture %s \n", text, buf2);
+                ((Fprintf_519B40)sub_5FD58E)(f, buf3);
+            }
+            name = 0;
+            if (e->Text_5BEBB0(&name, &num) == 1)
+            {
+                text[0] = 0;
+                if (num >= 0)
+                    ((Sprintf1_519B40)sub_5FCE14)(text, "    *string table id :%d \n", num);
+                else
+                    ((Sprintf0_519B40)sub_5FCE14)(text, "    *string table id : not used \n");
+                ((Fprintf_519B40)sub_5FD58E)(f, text);
+                if (name)
+                {
+                    if (strcmp(name, g_662be0))
+                        ((SprintfS_519B40)sub_5FCE14)(text, "    *message : %s \n", name);
+                    else
+                        ((Sprintf0_519B40)sub_5FCE14)(text, "    *message : is not there");
+                }
+                else
+                    ((Sprintf0_519B40)sub_5FCE14)(text, "    *message : is not there");
+                ((Fprintf_519B40)sub_5FD58E)(f, text);
+            }
+            name = 0;
+            if (e->Sound_5BEBE0(&name, &num) == 1)
+            {
+                text[0] = 0;
+                if (num >= 0)
+                    ((Sprintf1_519B40)sub_5FCE14)(text, "    *sound resource id :%d \n", num);
+                else
+                    ((Sprintf0_519B40)sub_5FCE14)(text, "    *sound resource id : not used \n");
+                ((Fprintf_519B40)sub_5FD58E)(f, text);
+                if (name)
+                {
+                    if (strcmp(name, g_662be0))
+                        ((SprintfS_519B40)sub_5FCE14)(text, "    *sound file : %s \n", name);
+                    else
+                        ((Sprintf0_519B40)sub_5FCE14)(text, "    *sound file : is not there\n");
+                }
+                else
+                    ((Sprintf0_519B40)sub_5FCE14)(text, "    *sound file : is not there\n");
+                ((Fprintf_519B40)sub_5FD58E)(f, text);
+            }
+        }
+    }
+    sub_5FCD00(f);
+    return 1;
+}
+#pragma function(strcmp)
+#endif
+#undef TRIGS519B40
 
 // 0x51A120 — debug dump: in the editor (0x421850 == 1) with triggers, write
 // "trigger_info.txt" with a "trigger #n  trigger name" line per trigger

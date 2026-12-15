@@ -1237,60 +1237,58 @@ done:
 // on a DC, then lock the draw area and frame the row (inset by +0x198
 // horizontally, grown by +0x19C vertically) in the +0x188 style with the
 // +0x18C..+0x191 colours, the pnl_txt border styles inverted (sunken).
-// WIP: every instruction matches except the callee-saved pushes: the original
-// pushes ebp/edi only after the three early-out tests (they return through
-// pop esi), ours saves them in the prologue. Early-return, combined-test and
-// nested-if shapes, rect scope/type and the pragma sweep did not move them.
-WIP_FUNC(0x4B6560)
+// Matched with the body inside `if (enabled && visible) { ... Unlock; }` and
+// every case `break`ing to the one Unlock: the per-case Unlock + pops in the
+// original are dupB copies of that 20-byte exit block, so ebp/edi are saved
+// only inside the if (late push).
+MATCH_FUNC(0x4B6560)
 void C_pnl_lst::DrawHighlight_4B6560()
 {
     int rect[4];
-    if (!field_1bc || field_104 < field_100 || field_104 > field_102)
-        return;
-    int dc = field_20->GetDC_45FE50(0x653734);
-    if (dc)
+    if (field_1bc && field_104 >= field_100 && field_104 <= field_102)
     {
-        M_4BCBC0(dc, field_104 - field_100, field_104, rect, 0, 0);
-        field_20->ReleaseDC_45FEA0(0x653734);
-        if (field_20->Lock_45FD90(0x653734, 1))
+        int dc = field_20->GetDC_45FE50(0x653734);
+        if (dc)
         {
-            int x0 = field_0c + field_198;
-            int x1 = field_14 - field_198 + field_0c - 1;
-            int y0 = rect[1] - field_19c;
-            int y1 = field_19c + rect[3];
-            switch (field_188)
+            M_4BCBC0(dc, field_104 - field_100, field_104, rect, 0, 0);
+            field_20->ReleaseDC_45FEA0(0x653734);
+            if (field_20->Lock_45FD90(0x653734, 1))
             {
-            case 0:
-            case 1:
-                field_20->FrameRect_461130(x0, y0, x1, y1, 0xff);
-                field_20->Unlock_45FE10(0x653734);
-                return;
-            case 5:
-                field_20->Bevel2_461590(x0, y0, x1, y1, field_191, field_18c);
-                field_20->Unlock_45FE10(0x653734);
-                return;
-            case 6:
-                field_20->Bevel3_461640(x0, y0, x1, y1, field_191, field_190, field_18d, field_18c);
-                field_20->Unlock_45FE10(0x653734);
-                return;
-            case 7:
-                field_20->Bevel6_461760(x0, y0, x1, y1, field_191, field_190, field_18f, field_18e, field_18d, field_18c);
-                break;
-            case 2:
-                field_20->Bevel2_461590(x0, y0, x1, y1, field_18c, field_191);
-                field_20->Unlock_45FE10(0x653734);
-                return;
-            case 3:
-                field_20->Bevel3_461640(x0, y0, x1, y1, field_18c, field_18d, field_190, field_191);
-                field_20->Unlock_45FE10(0x653734);
-                return;
-            case 4:
-                field_20->Bevel6_461760(x0, y0, x1, y1, field_18c, field_18d, field_18e, field_18f, field_190, field_191);
-                break;
+                int x0 = field_0c + field_198;
+                int x1 = field_14 - field_198 + field_0c - 1;
+                int y0 = rect[1] - field_19c;
+                int y1 = field_19c + rect[3];
+                switch (field_188)
+                {
+                case 0:
+                case 1:
+                    field_20->FrameRect_461130(x0, y0, x1, y1, 0xff);
+                    break;
+                case 5:
+                    field_20->Bevel2_461590(x0, y0, x1, y1, field_191, field_18c);
+                    break;
+                case 6:
+                    field_20->Bevel3_461640(x0, y0, x1, y1, field_191, field_190, field_18d, field_18c);
+                    break;
+                case 7:
+                    field_20->Bevel6_461760(x0, y0, x1, y1, field_191, field_190, field_18f, field_18e,
+                                            field_18d, field_18c);
+                    break;
+                case 2:
+                    field_20->Bevel2_461590(x0, y0, x1, y1, field_18c, field_191);
+                    break;
+                case 3:
+                    field_20->Bevel3_461640(x0, y0, x1, y1, field_18c, field_18d, field_190, field_191);
+                    break;
+                case 4:
+                    field_20->Bevel6_461760(x0, y0, x1, y1, field_18c, field_18d, field_18e, field_18f,
+                                            field_190, field_191);
+                    break;
+                }
             }
         }
+        field_20->Unlock_45FE10(0x653734);
     }
-    field_20->Unlock_45FE10(0x653734);
 }
 
 // S4BSetBulk: ui/C_pnl_lst.hpp

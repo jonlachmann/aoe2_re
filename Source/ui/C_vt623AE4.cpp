@@ -214,6 +214,149 @@ void C_vt623AE4::M_4CA390()
     sub_4378C0(g_669558, "Random Map terrain initilization, rand: %d", rand_5FCA45());
 }
 
+// 0x4CA540 — slot 0x10: base object setup 0x4C2210; in some game modes force
+// the 0x53 objects on and the 0x6D objects off; map type 6 inserts a central
+// land (record 0) ahead of the player lands; map types 0/1 add 1..4 extra
+// lands (each with a gold/stone spot) spaced at least 20 tiles apart; then
+// size the per-land objects' spread (+0x2C) by kind.
+struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
+#define RMS_MAP() ((T4CA540Map*)map_0c)
+// WIP (one block): the original keeps separate heads for the two `w / 6`
+// cases of the -2 switch (0x3B/0x42: map ptr in eax, 0x66: in edx, cross-
+// jumped into 0x66's tail); SP5 merges the identical case bodies into one
+// block. Tried: case orders (6), casts/(int*)(map_0c+8)/[0] spellings, a
+// block-local temp; an `unsigned` divide splits them (wrong code).
+WIP_FUNC(0x4CA540)
+void C_vt623AE4::M_4CA540()
+{
+    int i;
+    int k;
+    int n;
+    int x;
+    int y;
+    int tries;
+    char ok;
+
+    M_4C2210();
+    rand_5FCA45();
+    if (g_6645c4->Get_5BB120() == 1) {
+        for (i = 0; i < spot_count_4160; i++)
+            if (spots_2bb8[i].f_00 == 0x53)
+                spots_2bb8[i].f_14 = 1;
+        for (i = 0; i < spot_count_4160; i++)
+            if (spots_2bb8[i].f_00 == 0x6d)
+                spots_2bb8[i].f_14 = 0;
+    }
+    if (type_3c == 6) {
+        for (i = land_count_1460; i > 0; i--)
+            land_44[i] = land_44[i - 1];
+        int third = w_14 / 6;
+        land_44[0].team_18 = (unsigned char)land_count_1460;
+        land_44[0].f_04 = 1;
+        land_44[0].f_14 = 7;
+        land_44[0].f_10 = 2;
+        land_44[0].size_00 = (int)((float)((h_18 - third * 2) * (w_14 - third * 2)) * 0.7f);
+        land_44[0].f_1c = 10;
+        land_44[0].x_08 = RMS_MAP()->w_08 / 2;
+        land_44[0].y_0c = RMS_MAP()->h_0c / 2;
+        land_44[0].f_20 = third;
+        land_44[0].f_24 = third;
+        land_44[0].f_28 = w_14 - third;
+        land_44[0].f_2c = h_18 - third;
+        land_44[0].b_30 = 10;
+        land_count_1460++;
+    }
+    if (type_3c < 2) {
+        n = rand_5FCA45() * 4 / 0x7fff + 1;
+        if (f_40 + n > 10)
+            n = 10 - f_40;
+        int d = (w_14 + h_18) * n / land_count_1460;
+        for (i = 0; i < land_count_1460; i++)
+            land_44[i].size_00 -= d;
+        for (k = 0; k < n; k++) {
+            land_44[k + land_count_1460].f_04 = 0;
+            land_44[k + land_count_1460].f_14 = 7;
+            land_44[k + land_count_1460].f_10 = 2;
+            land_44[k + land_count_1460].team_18 = (unsigned char)k + (unsigned char)land_count_1460;
+            land_44[k + land_count_1460].size_00 = (int)((double)(w_14 + h_18) * 1.25);
+            tries = 0;
+            land_44[k + land_count_1460].f_1c = 10;
+            land_44[k].f_20 = f_1468;
+            land_44[k].f_24 = f_146c;
+            land_44[k].f_28 = f_1470;
+            land_44[k].f_2c = f_1474;
+            land_44[k].b_30 = b_1478;
+            do {
+                tries++;
+                ok = 1;
+                x = rand_5FCA45() * (w_14 - 16) / 0x7fff + 8;
+                y = rand_5FCA45() * (h_18 - 16) / 0x7fff + 8;
+                for (i = 0; i < land_count_1460; i++) {
+                    if (!ok)
+                        break;
+                    int dx = x - land_44[i].x_08;
+                    int dy = y - land_44[i].y_0c;
+                    if (dy * dy + dx * dx < 400)
+                        ok = 0;
+                }
+            } while (!ok && tries < 1000);
+            if (tries >= 1000)
+                n = k;
+            land_44[k + land_count_1460].x_08 = x;
+            land_44[k + land_count_1460].y_0c = y;
+            spots_2bb8[spot_count_4160].f_04 = -1;
+            spots_2bb8[spot_count_4160].b_08 = 2;
+            spots_2bb8[spot_count_4160].b_09 = 0;
+            spots_2bb8[spot_count_4160].f_0c = 8;
+            spots_2bb8[spot_count_4160].f_10 = 0;
+            spots_2bb8[spot_count_4160].f_14 = 1;
+            spots_2bb8[spot_count_4160].f_18 = 4;
+            spots_2bb8[spot_count_4160].f_1c = 0;
+            spots_2bb8[spot_count_4160].f_20 = k + land_count_1460;
+            spots_2bb8[spot_count_4160].f_24 = 0;
+            spots_2bb8[spot_count_4160].f_28 = 0x1a;
+            spots_2bb8[spot_count_4160].f_2c = 0;
+            if (rand_5FCA45() < 0x3fff)
+                spots_2bb8[spot_count_4160].f_00 = 0x66;
+            else
+                spots_2bb8[spot_count_4160].f_00 = 0x42;
+            spot_count_4160++;
+            pts_4164[pts_count_4794].y_04 = y;
+            pts_4164[pts_count_4794].x_00 = x;
+            pts_4164[pts_count_4794].a_08 = k + land_count_1460;
+            pts_4164[pts_count_4794].b_0c = 0;
+            pts_count_4794++;
+        }
+        land_count_1460 += n;
+    }
+    for (i = 0; i < spot_count_4160; i++) {
+        if (spots_2bb8[i].f_20 >= 0) {
+            switch (spots_2bb8[i].f_00) {
+            case 0x3b:
+            case 0x41:
+            case 0x42:
+            case 0x66:
+                spots_2bb8[i].f_2c = 12;
+                break;
+            }
+        } else if (spots_2bb8[i].f_20 == -2) {
+            switch (spots_2bb8[i].f_00) {
+            case 0x3b:
+            case 0x42:
+                spots_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
+                break;
+            case 0x41:
+                spots_2bb8[i].f_2c = RMS_MAP()->w_08 / 8;
+                break;
+            case 0x66:
+                spots_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
+                break;
+            }
+        }
+    }
+    sub_4378C0(g_669558, "Random Map object initilization, rand: %d", rand_5FCA45());
+}
+
 // 0x4CAC30 — slot 0x14: base elevation setup 0x4C2360, then scale every
 // elevation amount by 70..130% (x5 on map type 7).
 MATCH_FUNC(0x4CAC30)

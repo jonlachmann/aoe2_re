@@ -395,11 +395,8 @@ void T4B83D0Obj210::Save_4A9D00(int fd)
 // build from a1. Then copy +0x04/+0x08/+0x14/+0x18 and the sign word +0x1C
 // from the surface, optional 446840 shape call with a4/a3/a5, and allocate
 // the +0x0C 0x18 record registered through 446090 at the mode-3 buffer.
-// WIP: only the two 446090 data-arg registers differ — original keeps the mode-3
-// address in ecx (lea ecx,[ecx+esi+0xc]) and loads [esi+0x20] into edx before [esi]
-// into ecx; ours uses edx for the lea and swaps the else load pair. Cast/local/
-// ternary forms and a fresh pointer local were tried; same rotation.
-WIP_FUNC(0x4A9D80)
+// Matched with the 446090 data pointer chosen into a local first and one call.
+MATCH_FUNC(0x4A9D80)
 void T4B83D0Obj210::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
 {
     char buf[0x104];
@@ -445,10 +442,12 @@ void T4B83D0Obj210::M_4A9D80(int a1, int a2, int a3, int a4, int a5)
         if (field_0c != 0)
         {
             char* r = (char*)field_00;
+            char* data;
             if (*(int*)(r + 0x10) == 3)
-                sub_446090(r, (void*)field_0c, (char*)(*(int*)r + (int)r + 0xc));
+                data = (char*)(*(int*)r + (int)r + 0xc);
             else
-                sub_446090(r, (void*)field_0c, (char*)(*(int*)(r + 0x20) * 4 + *(int*)r + (int)r));
+                data = (char*)(*(int*)r + *(int*)(r + 0x20) * 4 + (int)r);
+            sub_446090(r, (void*)field_0c, data);
         }
         else
         {

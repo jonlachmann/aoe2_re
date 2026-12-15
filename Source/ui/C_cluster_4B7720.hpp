@@ -40,9 +40,18 @@ public:
     int field_318;                 // +0x318 colours from the player palette
     int field_31c;                 // +0x31C text colour
     int field_320;                 // +0x320 shadow colour
-    char pad_324[0x334 - 0x324];
+    int field_324;                 // +0x324 horizontal align (3 = centre, 4 = right)
+    int field_328;                 // +0x328 vertical align (1 = bottom, 4 = centre)
+    int field_32c;                 // +0x32C word-break when the text is too wide
+    int field_330;                 // +0x330
     int field_334;                 // +0x334 draw area (redraw through 0x4B7850)
-    char pad_338[0x370 - 0x338];
+    int field_338[4];              // +0x338 image-buffer rect (0x4B7850 clip)
+    int field_348[4];              // +0x348 source rect for the cached blit
+    int field_358;                 // +0x358 blit x
+    int field_35c;                 // +0x35C blit y
+    int field_360;                 // +0x360 blit right
+    int field_364;                 // +0x364 blit bottom
+    char pad_368[0x370 - 0x368];
     int field_370;                 // +0x370 (cleared by 0x4B70F0)
     int field_374;                 // +0x374
     int field_378;                 // +0x378
@@ -56,6 +65,7 @@ public:
     void Set_4B6F80(int state, char* text, int color, int shadow, int font,
                     int a6, int a7, int a8, int a9, int a10, int a11);
     int Draw_4B7850();
+    void Draw_4B7170();
     int M_4B7650();
     int M_4B7720();
     void M_4B70F0();

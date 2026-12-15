@@ -182,16 +182,18 @@ S4A6A30* S4A6A30::M_4A6A30()
 
 // 0x4A6A50 — at the tail of the +4 chain: 1 while the step index +0x18 is
 // before the last point of the entry (+0x10, else looked up by the +0x14 id).
-// WIP: only the loop shape differs: the original loads e/id from the INITIAL
-// this (not the tail), keeps a top-only test and jumps back to reload the
-// chain; while/for/goto/tail-recursion/comma forms all rotate under SP5.
-WIP_FUNC(0x4A6A50)
+// e/id are read from each node on the way (the tail's win). Matched with a
+// `while (1) { loads; if (!next) break; p = next; }` loop: VC6 keeps it
+// top-tested (for/while(cond)/do/goto/tail-recursion all rotate it).
+MATCH_FUNC(0x4A6A50)
 int S4A6990::M_4A6A50()
 {
     S4A6990* p = this;
-    S4A6Child* e = p->field_10;
-    int id = p->field_14;
-    for (;;) {
+    S4A6Child* e;
+    int id;
+    while (1) {
+        e = p->field_10;
+        id = p->field_14;
         if (!p->field_04)
             break;
         p = p->field_04;

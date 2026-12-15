@@ -170,6 +170,130 @@ void C_cluster_4B7720::M_4B70F0()
     }
 }
 
+// 0x4B7170 — pnl_msg::draw. Skip (clear the +0x38 redraw state) unless the
+// panel has a draw area and is visible, active and shown. With a cached image
+// (+0x370, +0x334 area): re-render it through 0x4B7850 when dirty (+0xF7),
+// else blit it into the panel area. Otherwise GDI-draw the text: the shadow
+// four times at +-1 and the colour once (DrawTextA, format from state +0xF8
+// and the +0x324/+0x328 alignment), colours from the palette (+0x318) or
+// +0x31C/+0x320. Matched with x+w / y+h written inline (no right/bottom
+// locals) and one shared exit through slot +0x2C (VC6 pushes ebp up front).
+#include "gfx/TDrawArea.hpp"
+#include <string.h>
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, int rgn);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
+                                                                          unsigned int n, unsigned char* out);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetBkColor(void* dc, unsigned long c);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) int __stdcall GetTextExtentPoint32A(void* dc, const char* s, int n, int* size);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
+extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned int fmt);
+#define P4B7170 ((C_vt621F6C*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
+MATCH_FUNC(0x4B7170)
+void C_cluster_4B7720::Draw_4B7170()
+{
+    if (!P4B7170->field_20 || !P4B7170->field_70 || !P4B7170->field_6c || !field_2fc)
+    {
+        P4B7170->field_38 = 0;
+        return;
+    }
+    P4B7170->slot_10(0);
+    if (field_370 && field_334)
+    {
+        if (P4B7170->field_f7)
+        {
+            Draw_4B7850();
+            P4B7170->field_f7 = 0;
+        }
+        else
+        {
+            ((TDrawArea*)field_334)->SetMode_460EC0(1, 1);
+            ((TDrawArea*)field_334)->Blt_460880((TDrawArea*)P4B7170->field_20, field_358, field_35c,
+                                                 field_348, 1);
+            ((TDrawArea*)field_334)->SetMode_460EC0(0, 1);
+        }
+    }
+    else
+    {
+        unsigned char pe[4];
+        int size[2];
+        int rc[4];
+        char* text = text_fc;
+        if (*text && P4B7170->field_20->GetDC_45FE50("pnl_msg::draw"))
+        {
+            SelectClipRgn(P4B7170->field_20->field_38, P4B7170->field_8c);
+            int oldFont = SelectObject(P4B7170->field_20->field_38, field_308);
+            unsigned long color;
+            unsigned long shadow;
+            if (field_318)
+            {
+                GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), color_314, 1, pe);
+                color = RGB_4B7170(pe[0], pe[1], pe[2]);
+                GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), shadow_315, 1, pe);
+                shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
+            }
+            else
+            {
+                color = field_31c;
+                shadow = field_320;
+            }
+            if (field_f8 == 2)
+            {
+                SetBkColor(P4B7170->field_20->field_38, 0);
+                SetBkMode(P4B7170->field_20->field_38, 2);
+            }
+            else
+                SetBkMode(P4B7170->field_20->field_38, 1);
+            int x = P4B7170->field_90 + 1;
+            int y = P4B7170->field_94 + 1;
+            int w = P4B7170->field_14 - 2;
+            int h = P4B7170->field_18 - 2;
+            GetTextExtentPoint32A(P4B7170->field_20->field_38, text, strlen(text), size);
+            unsigned int fmt;
+            if (field_f8 == 1)
+                fmt = 0x21;
+            else if (field_f8 == 5)
+                fmt = 0x22;
+            else
+            {
+                GetTextExtentPoint32A(P4B7170->field_20->field_38, text, strlen(text), size);
+                if (field_32c && size[0] > w)
+                    fmt = 0x10;
+                else
+                    fmt = 0x20;
+                if (field_324 == 4)
+                    fmt |= 1;
+                else if (field_324 == 3)
+                    fmt |= 2;
+                if (field_328 == 4)
+                    fmt |= 4;
+                else if (field_328 == 1)
+                    fmt |= 8;
+            }
+            SetTextColor(P4B7170->field_20->field_38, shadow);
+            SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
+            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            SetRect(rc, x - 1, y + 1, (x + w) - 2, (y + h));
+            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            SetRect(rc, x + 1, y - 1, (x + w), (y + h) - 2);
+            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            SetRect(rc, x + 1, y + 1, (x + w), (y + h));
+            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            SetTextColor(P4B7170->field_20->field_38, color);
+            SetRect(rc, x, y, (x + w) - 1, (y + h) - 1);
+            DrawTextA(P4B7170->field_20->field_38, text, -1, rc, fmt);
+            SelectObject(P4B7170->field_20->field_38, oldFont);
+            SelectClipRgn(P4B7170->field_20->field_38, 0);
+            P4B7170->field_20->ReleaseDC_45FEA0("pnl_msg::draw");
+        }
+    }
+    P4B7170->slot_11();
+}
+
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
 // once the +0x300/+0x304 timer expires. With a pending id at +0x384, poll the
@@ -282,4 +406,194 @@ void S4BSetBulk::SetInt_4B7840(int v)
     *(int*)((char*)this + 0x300) = v;
 }
 
+// 0x4B7850 — pnl_msg::render_to_image_buffer: clear the +0x334 area's +0x338
+// rect (0x460360 colour 1); with no text set a 1x1 source rect at the panel
+// origin; else GDI-draw the text into the area (shadow at +-1, then colour, as
+// 0x4B7170), lay the text rect out in +0x348 by state/alignment (clamped to
+// +0x338), draw the +0x374/+0x378 shapes (frames +0x37C/+0x380) to its left,
+// set the panel-space blit rect +0x358..+0x364 and return +0x370 (cached).
+// WIP: 1648 vs 1666 bytes here (1664 alone in a scratch TU). Original keeps &field_338 in ebx and the text
+// in edi (ours swaps them, so x/y land in ebx/ebp the other way), clamps with
+// `test ecx,ecx; jge` (ours `jns`) and places the field_328 == 1 arm out of
+// line after the ret (0x657). Tried: text/clip locals, x/y/w/h order, switch.
+#include "ui/T51E7F0Entry.hpp"
+#define A4B7850 ((TDrawArea*)field_334)
+#define DC4B7850 ((void*)((TDrawArea*)field_334)->field_38)
+WIP_FUNC(0x4B7850)
+int C_cluster_4B7720::Draw_4B7850()
+{
+    if (!field_334)
+        return 0;
+    int* clip = field_338;
+    A4B7850->Fill_460360(clip, 1);
 
+    if (!text_fc[0])
+    {
+        SetRect(field_348, 0, 0, 1, 1);
+        SetRect(&field_358, P4B7170->field_90, P4B7170->field_94, P4B7170->field_90 + 1, P4B7170->field_94 + 1);
+        field_370 = 1;
+        return 1;
+    }
+    if (!A4B7850->GetDC_45FE50((int)"pnl_msg::render_to_image_buffer"))
+        return 0;
+    unsigned char pe[4];
+    int size[2];
+    int rc[4];
+    A4B7850->SetClipRect_460660(clip);
+    SelectClipRgn(DC4B7850, field_330);
+    int oldFont = SelectObject(DC4B7850, field_308);
+    unsigned long color;
+    unsigned long shadow;
+    if (field_318)
+    {
+        GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), color_314, 1, pe);
+        color = RGB_4B7170(pe[0], pe[1], pe[2]);
+        GetPaletteEntries(*(void**)((char*)g_6645c4->field_68 + 8), shadow_315, 1, pe);
+        shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
+    }
+    else
+    {
+        color = field_31c;
+        shadow = field_320;
+    }
+    if (field_f8 == 2)
+    {
+        SetBkColor(DC4B7850, 0);
+        SetBkMode(DC4B7850, 2);
+    }
+    else
+        SetBkMode(DC4B7850, 1);
+    int w = P4B7170->field_14 - 2;
+    int h = P4B7170->field_18 - 2;
+    int x = clip[0] + 1;
+    int y = field_338[1] + 1;
+    if (!GetTextExtentPoint32A(DC4B7850, text_fc, strlen(text_fc), size))
+    {
+        SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
+        SetRect(field_348, 0, 0, 1, 1);
+        field_370 = 0;
+    }
+    else
+    {
+        int cx = size[0];
+        int th = size[1] + 2;
+        int ox = 0;
+        int oy = 0;
+        int tw = cx + 2;
+        unsigned int fmt;
+        if (field_f8 == 1)
+        {
+            fmt = 0x21;
+            ox = ((P4B7170->field_14 - tw) >> 1) - 1;
+        }
+        else if (field_f8 == 5)
+        {
+            fmt = 0x22;
+            ox = P4B7170->field_14 - tw - 1;
+            oy = 0;
+        }
+        else
+        {
+            int fit;
+            if (field_32c && cx > w)
+            {
+                th = P4B7170->field_18;
+                tw = P4B7170->field_14;
+                ox = 0;
+                oy = 0;
+                fmt = 0x10;
+                fit = 0;
+            }
+            else
+            {
+                tw = cx + 1;
+                th = size[1] + 1;
+                fmt = 0x20;
+                fit = 1;
+            }
+            if (field_324 == 4)
+            {
+                fmt |= 1;
+                if (fit)
+                    ox = ((P4B7170->field_14 - tw) >> 1) - 1;
+            }
+            else if (field_324 == 3)
+            {
+                fmt |= 2;
+                if (fit)
+                    ox = P4B7170->field_14 - tw - 1;
+            }
+            else if (fit)
+                ox = 0;
+            if (field_328 == 4)
+            {
+                fmt |= 4;
+                if (fit)
+                {
+                    oy = ((P4B7170->field_18 - th) >> 1) - 1;
+                    if (oy < 0)
+                        oy = 0;
+                }
+            }
+            else if (field_328 == 1)
+            {
+                fmt |= 8;
+                if (fit)
+                {
+                    oy = P4B7170->field_18 - th - 1;
+                    if (oy < 0)
+                        oy = 0;
+                }
+            }
+            else if (fit)
+                oy = 0;
+        }
+        if (ox < 0)
+            ox = 0;
+        field_348[0] = ox;
+        field_348[1] = oy;
+        field_348[2] = ox + tw;
+        field_348[3] = oy + th;
+        if (field_348[2] > field_338[2])
+            field_348[2] = field_338[2];
+        if (field_348[3] > field_338[3])
+            field_348[3] = field_338[3];
+        SetTextColor(DC4B7850, shadow);
+        SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
+        DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
+        SetRect(rc, x - 1, y + 1, (x + w) - 2, (y + h));
+        DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
+        SetRect(rc, x + 1, y - 1, (x + w), (y + h) - 2);
+        DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
+        SetRect(rc, x + 1, y + 1, (x + w), (y + h));
+        DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
+        SetTextColor(DC4B7850, color);
+        SetRect(rc, x, y, (x + w) - 1, (y + h) - 1);
+        DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
+        if (field_374)
+        {
+            T51E7F0Entry* s = (T51E7F0Entry*)field_374;
+            TShapeRow* r = &s->rows_10[field_37c];
+            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + field_348[0] - 4,
+                           r->hotspot_y_1c + field_348[1] + 6, field_37c, 0);
+            field_348[0] += -4 - r->width_10;
+        }
+        if (field_378)
+        {
+            T51E7F0Entry* s = (T51E7F0Entry*)field_378;
+            TShapeRow* r = &s->rows_10[field_380];
+            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + field_348[0] - 4,
+                           r->hotspot_y_1c + field_348[1] + 6, field_380, 0);
+            field_348[0] += -4 - r->width_10;
+        }
+        field_370 = 1;
+    }
+    SelectObject(DC4B7850, oldFont);
+    SelectClipRgn(DC4B7850, 0);
+    A4B7850->ReleaseDC_45FEA0((int)"pnl_msg::render_to_image_buffer");
+    field_358 = P4B7170->field_90 + field_348[0];
+    field_35c = field_348[1] + P4B7170->field_94;
+    field_360 = field_348[2] + P4B7170->field_90;
+    field_364 = field_348[3] + P4B7170->field_94;
+    return field_370;
+}

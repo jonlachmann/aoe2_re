@@ -185,6 +185,24 @@ struct M6213BordRec {
     short f59e;                 // +0x59E
 };
 
+// Copied map block at map+0x8EF8 (paste 0x47F030, rotate 0x47F7A0, flip 0x47F9F0).
+struct M6213CopyObj {           // 0x14 bytes
+    short id;                   // +0x00 object type
+    short pad_02;
+    int owner;                  // +0x04 player index
+    float angle;                // +0x08
+    float x;                    // +0x0C relative to the block
+    float y;                    // +0x10
+};
+struct M6213Copy {
+    int nObj;                   // +0x00
+    int w;                      // +0x04
+    int h;                      // +0x08
+    M6213CopyObj* objs;         // +0x0C
+    unsigned char* terrain;     // +0x10 w*h
+    unsigned char* elev;        // +0x14 w*h
+};
+
 class C_vt6213C0 {
 public:
     int vt_00;
@@ -251,6 +269,8 @@ public:
     void RandomMap_47FC30(int w, int h, int a3, int a4);
     void RandomMap_47FD50(void* world, int w, int h, int a4, int a5);
     bool ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v);  // slot +0x18
+    char Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy);  // slot +0x24
+    char Copy_47F3F0(int x0, int y0, int x1, int y1);
     bool BrushLine_47F260(int x0, int y0, int x1, int y1);  // slot +0x28
     void Project_47D410(float x, float y, int* sx, int* sy, int a5);
     void Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v);
@@ -304,7 +324,12 @@ public:
     void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);
     C_vt6213C0* D_47B820(int flags);   // 0x47B820 scalar deleting dtor
+    void Dtor_47BC70();                // 0x47BC70 destructor body
+    void InitOffsets_47BED0();
     void SetByte_47C1F0(unsigned char v);
     void SetByte_47C200(unsigned char v);
     char Get_47F770(int* a2, int* a3);
+    char Rotate_47F7A0(char cw);
+    char Flip_47F9F0(char horiz);
+    void Load_47FE40(int fd);
 };

@@ -81,6 +81,8 @@ void C_vt61C800::M_403A20(int unused)
 // Sweep 2: permuter (safe) no gain; case-1 group `return` + case-11 `break`,
 // `default: break;` after case 14, case 11 before case 2 (worse): no change.
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W4: case-1 group moved last (much worse), `default: return;` first, case-1
+// `return` + trailing return: all keep default -> final epilogue.
 WIP_FUNC(0x403A40)
 void C_vt61C800::SetState_403A40(unsigned char s)
 {

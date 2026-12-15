@@ -103,13 +103,14 @@ public:
 
 // 0x4108D0 — constructor: AI module base (name 0x64D3C4, id 0x3E8), world,
 // empty id list.
-// WIP: body/store order identical, but the original keeps an EH frame (fs:[0],
-// handler 0x6091A8) with no state stores at all; VC6 SP5 drops the frame
-// (no call after the base ctor). Tried world_f0 in the body, an out-of-line
-// member dtor, a virtual dtor. Likely the SP3/SP5 difference (batch 25 note).
-WIP_FUNC(0x4108D0)
+// The original keeps an EH frame (fs:[0], handler 0x6091A8) with no state
+// stores: a dead call inside an inline member-init helper reproduces it (the
+// front end opens the EH state, the optimizer drops the call and the stores).
+// Without it VC6 SP5 drops the frame (no call after the base ctor).
+static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) sub_5F90B0(0); return w; }
+MATCH_FUNC(0x4108D0)
 C_vt61D5A8_4108D0::C_vt61D5A8_4108D0(int a4, int player, C_vt61D5A8_World* w)
-    : B410970((char*)0x64d3c4, 0x3e8, player, a4), world_f0(w)
+    : B410970((char*)0x64d3c4, 0x3e8, player, a4), world_f0(Id_4108D0(w))
 {
 }
 

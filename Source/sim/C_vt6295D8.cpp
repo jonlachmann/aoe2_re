@@ -87,3 +87,148 @@ C_vt6295D8_54FDB0::C_vt6295D8_54FDB0(int a1, int file)
     sub_4BE980(file, &f28, 4);
 }
 #endif
+
+// 0x54FED0 — next build-list node to build (stage `want`, rule-engine sn
+// 0x73 caps how many pending nodes are looked at): skip done/blocked nodes,
+// resolve stage 5/6 markers, retry timers (+0x3E0) and hold counters
+// (sn 0x72); a node of stage `want` that the AI can afford (0x5A01F0 cost
+// into a 0x411840 list, 0x56C560) and place (list +0x1030 0x5509A0) is
+// copied into +0x3AA/+0x4AB/+0x5AC and handed to 0x40B370.
+// T5502B0List (sim/C_cluster_5502B0.hpp) is this class: the original
+// compiled it in this TU (shared EH epilogue only after 0x54FDB0).
+// WIP: 1 diff: the -1 constant register (ebx: AddCost arg + EH state) is
+// loaded at the `Type() != -1` compare in the original (`or ebx,-1; cmp
+// eax,ebx`, plus `or ebx,-1` on the skip path); ours compares an immediate
+// and loads ebx before AddCost. Tried a named/top-level -1 local, == / !=
+// spellings, folded conditions.
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_5502B0.hpp"
+extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
+class T54FED0Cost {
+public:
+    T54FED0Cost(int n);           // 0x411840
+    ~T54FED0Cost();               // 0x4118B0
+    char pad_00[0x70];
+};
+class T54FED0Node : public T5502B0Node {
+public:
+    int M_40A320();
+    int M_40A350();
+    int M_40A400();
+    int M_40A430();
+    int M_40A140();
+    int M_40A340();
+    char M_40A460();
+    void M_40A3E0();
+    void M_40A180(int v);
+    void M_40A3D0();
+};
+class T54FED0Stats {
+public:
+    int Get_579640(int i);
+    void SetSn_579660(int i, int v);
+    void M_580680(int v);
+};
+class T54FED0Ctx {
+public:
+    int Check_5A02C0(int type);
+    void AddCost_5A01F0(int type, int a2, T54FED0Cost* out, int a4);
+};
+class T54FED0Res { public: int CanAfford_56C560(T54FED0Cost* cost); };
+struct T54FED0Ai {
+    char pad_00[0x1030];
+    T6296A0List list_1030;        // +0x1030
+    char pad_1030[0x3720 - 0x1030 - sizeof(T6296A0List)];
+    T54FED0Res res_3720;          // +0x3720
+    char pad_3721[0x40e4 - 0x3721];
+    T54FED0Stats stats_40e4;      // +0x40E4
+    char pad_40e5[0x5278 - 0x40e5];
+    T54FED0Ctx* ctx_5278;         // +0x5278
+};
+class C_cluster_5502B0_54FED0 : public T5502B0List {
+public:
+    void M_40B370(T5502B0Node* n);
+    T5502B0Node* Next_54FED0(int want);
+};
+WIP_FUNC(0x54FED0)
+T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
+{
+    int n = 0;
+    T54FED0Node* node = (T54FED0Node*)sentinel_f0.next_6c;
+    while (n <= ((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x73) && node != &sentinel_f0 && node) {
+        if (node->M_40A330() || node->M_40A320()) {
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        if (node->M_40A310() == 5 && n == 0) {
+            ((T54FED0Ai*)ai_5c0)->stats_40e4.M_580680(1);
+            node->M_40A3A0(0);
+            node->M_40A3B0(1);
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        if (node->M_40A310() == 6) {
+            if (n < 1) {
+                ((T54FED0Ai*)ai_5c0)->stats_40e4.SetSn_579660(node->Type_48F970() + 0x9c, node->M_40A350());
+                node->M_40A3A0(0);
+                node->M_40A3B0(1);
+            }
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        if (node->M_40A430() != -1 && node->M_40A400() > node->M_40A430()) {
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        if ((node->M_40A140() == 1 && node->M_40A340() > 0) || node->M_40A460()) {
+            node->M_40A3E0();
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        if (node->M_40A140() == 1 && node->M_40A340() <= 0) {
+            node->M_40A180(0);
+            if (node->M_40A310() == 0
+                && (node->Type_48F970() == 0x232 || node->Type_48F970() == 0x248 || node->Type_48F970() == 0x44))
+                node->M_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) - 1);
+        }
+        n++;
+        if (want != node->M_40A310()) {
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        node->M_40A3D0();
+        int k = node->M_40A340();
+        if (k > ((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) && !node->M_40A140()
+            && !node->M_40A460()) {
+            if (node->Type_48F970() != -1 || node->M_40A310()) {
+                node->M_40A180(1);
+                if (node->M_40A310() == 0
+                    && (node->Type_48F970() == 0x232 || node->Type_48F970() == 0x248 || node->Type_48F970() == 0x44))
+                    node->M_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72) * 6);
+                else
+                    node->M_40A3C0(((T54FED0Ai*)ai_5c0)->stats_40e4.Get_579640(0x72));
+                node = (T54FED0Node*)node->next_6c;
+                continue;
+            }
+        }
+        if (!((T54FED0Ai*)ai_5c0)->ctx_5278->Check_5A02C0(node->Type_48F970())) {
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        T54FED0Cost cost(4);
+        ((T54FED0Ai*)ai_5c0)->ctx_5278->AddCost_5A01F0(node->Type_48F970(), -1, &cost, 1);
+        if (!((T54FED0Ai*)ai_5c0)->res_3720.CanAfford_56C560(&cost)
+            || !((T54FED0Ai*)ai_5c0)->list_1030.M_5509A0(node)) {
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        sub_5FCB40((char*)this + 0x3aa, node->Name_40A0D0(), 0x3f);
+        id_5ac = node->Id_47DA00();
+        sub_5FCB40((char*)this + 0x4ab, ((T54FED0Node*)node->next_6c)->Name_40A0D0(), 0x3f);
+        id_5ac = node->Id_47DA00();
+        M_40B370(node);
+        return node;
+    }
+    return 0;
+}
+#endif

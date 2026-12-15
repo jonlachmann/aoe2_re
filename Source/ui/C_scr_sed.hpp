@@ -17,7 +17,8 @@ struct TSedRec { char name[100]; short id_64; };
 class TSedTrig;
 class C_scr_sed : public C_vt622060 {
 public:
-    char pad_484[0x7ec - 0x484];
+    char pad_484[0x7e8 - 0x484];
+    void* field_7e8;              // +0x7E8 (zeroed by 0x50DCA0)
     struct TSedObj* field_7ec;    // +0x7EC first picked unit
     struct TSedObj* field_7f0;    // +0x7F0 second picked unit
     char pad_7f4[0x80c - 0x7f4];
@@ -52,7 +53,8 @@ public:
     int field_8fc;                // +0x8FC
     unsigned char field_900;      // +0x900 unsaved changes
     unsigned char field_901;      // +0x901 mark edits as unsaved
-    char pad_902[0x908 - 0x902];
+    char pad_902[0x904 - 0x902];
+    void* field_904;              // +0x904 (zeroed by 0x50DCA0)
     C_vt621F6C* field_908;        // +0x908
     C_vt621F6C* field_90c;        // +0x90C
     C_vt621F6C* field_910;        // +0x910 help text
@@ -311,7 +313,7 @@ public:
     int M_513700(int unused);
     void M_513790();
     int Setup_513A90(int load, int unused, int mode, int w, int h, int progress);
-    void M_5099A0(short a, int b, int c); // 0x5099A0 (not reconstructed)
+    void M_5099A0(short player, char save, char load); // 0x5099A0 switch the players tab
     void Open_513DB0();
     void Quit_513E50();
     void M_514140(int a1);        // 0x514140 (scenario menu button 3)
@@ -344,7 +346,7 @@ public:
     int Mouse_50A2A0(int x, int y, int a3, int a4);
     int Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
     int M_51A2E0();               // 0x51A2E0 export the scenario string table
-    void M_519B40();              // 0x519B40
+    int M_519B40();               // 0x519B40 debug dump of the trigger texts
     void Layout_511830();         // 0x511830 lay out the controls
     int Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
@@ -366,10 +368,11 @@ public:
     void Draw_50D4C0();                                              // scr_sed::draw (slot +0x30)
     void M_50DB40(int player);
     void M_50DC00(int sel);
+    void Zero_50DCA0();           // 0x50DCA0 zero the control pointers (ctor)
     void M_513EE0(int close, int mode);
     void SaveAs_514140(int mode);
     char* SaveDefault_5142F0();
-    void M_514980(int kind, int sel);
+    int M_514980(int kind, int player); // 0x514980 fill the units-tab lists
     int M_516DB0(int a, int b, int c);
     int M_516E20(int a, int b, int c);
     void M_516920();
@@ -382,7 +385,7 @@ public:
     int M_518110();
     int M_518730(int t, int sel);
     int M_518850(int t);
-    void M_5181C0(int t, int kind, int v);
+    int M_5181C0(int t, int kind, int v);
     int M_519230(int t, int sel);
     int M_518950(TSedTrig* c);      // 0x518950 condition controls -> condition
     int M_518C20(TSedTrig* e);      // 0x518C20 effect controls -> effect

@@ -794,6 +794,146 @@ void C_vt62C7CC::Draw_5C6BD0()
         Sub_5D5AB0();
 }
 
+// 0x5C6BF0 — C_vt62C7CC (main view): draw the wall-placement ghosts for the
+// type being placed (app +0x424) along the dragged line (C_view rect 0x5D4190,
+// else the single snapped tile under the mouse): diagonals tile by tile
+// (end frames 2, inner 3/4), otherwise an L of a long run and a short leg
+// (frames 2 at the line ends, 0 along x, 1 along y), clipped to +0x24.
+struct G6BF0Area {
+    void SetClip_460660(const int* r);
+};
+MATCH_FUNC(0x5C6BF0)
+void C_vt62C7CC::Wall_5C6BF0()
+{
+    short sel = g_6645c4->field_424;
+    if (sel == -1)
+        return;
+    G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
+    if (!t)
+        return;
+    ((G6BF0Area*)area_20)->SetClip_460660((int*)((char*)this + 0x24));
+    int x1, x0, y1, y0;
+    TMousePt41F780 pt;
+    if (!Rect_5D4190(&x0, &y0, &x1, &y1, 0)) {
+        g_6645c4->M_41F7F0(&pt);
+        if (!Slot51(pt.x, pt.y))
+            return;
+        G62C7CCPick pick;
+        if (Pick_5E1A50(0x28, 0, pt.x - left_90, pt.y - top_94, &pick, 0, 1) != 0x33)
+            return;
+        Snap_5E2690(&pick);
+        x0 = (int)pick.x;
+        y0 = (int)pick.y;
+        x1 = x0;
+        y1 = y0;
+    }
+    int vcol = -1;
+    int vlo = 0;
+    int vhi = 0;
+    int hrow = -1;
+    int hhi = 0;
+    int hlo = 0;
+    int i, j;
+    if (y0 == y1 && x0 == x1) {
+        Ghost_5C7220(x0, y0, t, 2);
+        ((G6BF0Area*)area_20)->SetClip_460660(0);
+        return;
+    }
+    int dx = abs(x1 - x0);
+    int dy = abs(y1 - y0);
+    if (dy == dx) {
+        if (x1 < x0) {
+            if (y1 < y0) {
+                Ghost_5C7220(x1, y1, t, 2);
+                for (i = x1 + 1, j = y1 + 1; i < x0; i++, j++)
+                    Ghost_5C7220(i, j, t, 3);
+                Ghost_5C7220(x0, y0, t, 2);
+            } else {
+                Ghost_5C7220(x0, y0, t, 2);
+                for (i = x0 - 1, j = y0 + 1; i > x1; i--, j++)
+                    Ghost_5C7220(i, j, t, 4);
+                Ghost_5C7220(x1, y1, t, 2);
+            }
+        } else {
+            if (y1 < y0) {
+                Ghost_5C7220(x1, y1, t, 2);
+                for (i = x1 - 1, j = y1 + 1; i > x0; i--, j++)
+                    Ghost_5C7220(i, j, t, 4);
+                Ghost_5C7220(x0, y0, t, 2);
+            } else {
+                Ghost_5C7220(x0, y0, t, 2);
+                for (i = x0 + 1, j = y0 + 1; i < x1; i++, j++)
+                    Ghost_5C7220(i, j, t, 3);
+                Ghost_5C7220(x1, y1, t, 2);
+            }
+        }
+        ((G6BF0Area*)area_20)->SetClip_460660(0);
+        return;
+    }
+    if (dy >= dx) {
+        vcol = x0;
+        if (y1 > y0) {
+            vlo = y0;
+            vhi = y1;
+        } else {
+            vlo = y1;
+            vhi = y0;
+        }
+        if (x0 < x1) {
+            hrow = y1;
+            hhi = x1;
+            hlo = x0 + 1;
+        } else if (x0 > x1) {
+            hhi = x0 - 1;
+            hrow = y1;
+            hlo = x1;
+        }
+        if (hrow != -1 && hhi >= x0) {
+            for (i = hhi; i >= hlo; i--)
+                Ghost_5C7220(i, hrow, t, (i == x0 || i == x1) ? 2 : 0);
+            for (j = vlo; j <= vhi; j++)
+                Ghost_5C7220(vcol, j, t, (j == y0 || j == y1) ? 2 : 1);
+        } else {
+            for (j = vlo; j <= vhi; j++)
+                Ghost_5C7220(vcol, j, t, (j == y0 || j == y1) ? 2 : 1);
+            if (hrow != -1)
+                for (i = hhi; i >= hlo; i--)
+                    Ghost_5C7220(i, hrow, t, (i == x0 || i == x1) ? 2 : 0);
+        }
+    } else {
+        hrow = y0;
+        if (x1 > x0) {
+            hhi = x1;
+            hlo = x0;
+        } else {
+            hhi = x0;
+            hlo = x1;
+        }
+        if (y0 < y1) {
+            vcol = x1;
+            vlo = y0 + 1;
+            vhi = y1;
+        } else if (y0 > y1) {
+            vcol = x1;
+            vlo = y1;
+            vhi = y0 - 1;
+        }
+        if (vcol != -1 && vlo <= y0) {
+            for (j = vlo; j <= vhi; j++)
+                Ghost_5C7220(vcol, j, t, (j == y0 || j == y1) ? 2 : 1);
+            for (i = hhi; i >= hlo; i--)
+                Ghost_5C7220(i, hrow, t, (i == x0 || i == x1) ? 2 : 0);
+        } else {
+            for (i = hhi; i >= hlo; i--)
+                Ghost_5C7220(i, hrow, t, (i == x0 || i == x1) ? 2 : 0);
+            if (vcol != -1)
+                for (j = vlo; j <= vhi; j++)
+                    Ghost_5C7220(vcol, j, t, (j == y0 || j == y1) ? 2 : 1);
+        }
+    }
+    ((G6BF0Area*)area_20)->SetClip_460660(0);
+}
+
 // 0x5C7220 — draw the placement ghost of type `t` on tile (tx, ty): cursor
 // 0x74079C = 5 (blocked) or the facing cursor, then the type's slot 14 draw
 // centred on its footprint with frame+1.
@@ -836,10 +976,8 @@ int C_vt62C7CC::Ghost_5C7220(int tx, int ty, G68A0Type* t, int frame)
 // for `force` or type 0x26D, places through the player (0x59ED30) and, outside
 // screen 0, rolls a random frame for multi-frame types. The app +0x424..+0x428
 // stores go through an inline setter (the +0x428 byte is read back first).
-// WIP: matches except register roles in two spots: the 0x59ED30 args (orig
-// pick.y->ecx, pick.x->edx, frame->ax; ours edx/eax/cx) and the screen test
-// (orig g->eax, field->ecx) / master pointer (orig ecx->edx copy, ours eax->ecx).
-// Scripts/permute.py --climb 10: no gain.
+// The 0x59ED30 arguments go through locals in the original's load order
+// (g, pick.y, pick.x, frame); that alone fixed every later register role.
 extern "C" int __cdecl rand(void);
 extern int g_6542c0;
 struct G73C0Master {
@@ -886,7 +1024,7 @@ static inline void SetPlaceSel_5C73C0(C_vt62C1E0* g, short id, unsigned char c, 
     g->field_428 = c;
     g->field_426 = frame;
 }
-WIP_FUNC(0x5C73C0)
+MATCH_FUNC(0x5C73C0)
 char C_vt62C7CC_73C0::Place_5C73C0(int x, int y, int force)
 {
     if (g_6542c0) {
@@ -903,7 +1041,11 @@ char C_vt62C7CC_73C0::Place_5C73C0(int x, int y, int force)
                     if (!o->Slot9(player_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, 0, 0)) {
                         if (force || id == 0x26d)
                             g_6645c4->slot_004(0, 0);
-                        if (player_10c->Place_59ED30(id, pick.x, pick.y, g_6645c4->field_426)) {
+                        C_vt62C1E0* g = g_6645c4;
+                        float py = pick.y;
+                        float px = pick.x;
+                        short fr = g->field_426;
+                        if (player_10c->Place_59ED30(id, px, py, fr)) {
                             if (g_6645c4->field_1DC) {
                                 short frame = 0;
                                 if (o->master_18->flags_70 & 4) {
@@ -1022,10 +1164,9 @@ void C_vt62C7CC_7570::Line_5C7740(G7570Player* p, void* type, int x0, int y0, in
 // 0x5C7840 — click with a building selected for placement: pick the tile,
 // and if the type can't be placed there post 0xB91 and order the selection
 // to the picked object (0x33, else 0x6D) via 0x58E4A0 mode 2.
-// Only diff: the original loads g_6645c4 into ecx before the +0x1A4 test and
-// its condition-fail exits reuse it (ours reload). Explicit fail arms hoist the
-// load but then VC6 merges them with the first g_6542c0 exit instead.
-WIP_FUNC(0x5C7840)
+// The +0x1A4 test has its own exit: both its arms then start with the
+// g_6645c4 load, which VC6 hoists above the test (as the original does).
+MATCH_FUNC(0x5C7840)
 int C_vt62C7CC::Click_5C7840(int x, int y)
 {
     M_5E2850();
@@ -1035,7 +1176,11 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
     }
     G73C0Type* o;
     int id;
-    if (world_10c->f1a4 && (id = g_6645c4->field_424) != -1 && (o = world_10c->types_74[id])) {
+    if (!world_10c->f1a4) {
+        g_6645c4->slot_004(0, 0);
+        return 0;
+    }
+    if ((id = g_6645c4->field_424) != -1 && (o = world_10c->types_74[id])) {
         G62C7CCPick pick;
         if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
             Snap_5E2690(&pick);

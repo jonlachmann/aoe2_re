@@ -74,22 +74,21 @@ char C_vt6236D0::M_4C0330()
 // terrain was seen) and clears the cell. The +0x54 99-entry source-triple table
 // is merged next, then isolated occupied cells are cleared/unlinked.
 //
-// WIP: frame/local layout + loop peeling. Original frame 0x24 with locals at
-// +0x3 special byte, +0x4 x, +0x8 y, +0xC w3, +0x10 xoff, +0x14 yoff,
-// +0x18 h3, +0x1C elevation byte temp, +0x20 rowcnt; elevation stays in ecx and
-// ok in dl. Drive: band ptr in edi, tile ptr in esi, cell-index x reloaded from
-// +0x4. Original peels the first x iteration (separate duplicated prefix at
-// 0x0091-0x00A4, backedge 0x052A jumps to 0x007B `xor edi,edi` then 0x007D),
-// while ours is 0x20 frame / 688 bytes and keeps band in esi/xoff at +0xC.
-// permute --pragmas best score 165; climb tried declarations/type swaps.
+// WIP (688 vs 687, same layout): rewritten with plain indexed loops; fixed
+// two logic bugs (a qualifying cell is set to elevation+1, not incremented;
+// the isolation pass indexes the byte grid by x, not 4*x). Left: register
+// roles only — orig this in ebx, h3/rx-counter in ebp, ok in dl, band ptr
+// edi, tile ptr esi; ours this ebp, h3/ok ebx, tile ptr edx. Tried bool ok,
+// def orders of elev/ok/special, a row pointer local, permute x5.
+#pragma intrinsic(memset)
 WIP_FUNC(0x4C0380)
 void C_vt6236D0::M_4C0380()
 {
     int w3 = width / 3;
     int h3 = height / 3;
     ClearLinks_4BF840();
-    Set_4BF6B0((int*)((char*)this + 0x4fc));
-    memset(pool_28, 0x01010101, width * height);
+    Set_4BF6B0((int*)&head_4fc);
+    memset(pool_28, 1, width * height);
     for (int y = 0; y < h3; y++)
     {
         for (int x = 0; x < w3; x++)
@@ -97,23 +96,19 @@ void C_vt6236D0::M_4C0380()
             int elev = -1;
             char ok = 1;
             char special = 0;
-            MapTile4BF6B0** band = tiles + y * 3;
             for (int ry = 0; ry < 3; ry++)
             {
-                MapTile4BF6B0* row = band[ry];
-                MapTile4BF6B0* t = row + x * 3;
-                for (int rx = 0; rx < 3; rx++, t++)
+                for (int rx = 0; rx < 3; rx++)
                 {
-                    int terrain = t->terrain;
-                    if (terrain == 1 || terrain == 0x16 || terrain == 0x17
-                        || terrain == 4)
+                    unsigned char tr = tiles[y * 3 + ry][x * 3 + rx].terrain;
+                    if (tr == 1 || tr == 0x16 || tr == 0x17 || tr == 4)
                     {
                         ok = 0;
                         special = 1;
                     }
                     else
                     {
-                        int e = t->elevation;
+                        unsigned char e = tiles[y * 3 + ry][x * 3 + rx].elevation;
                         if (elev < 0)
                             elev = e;
                         else if (elev != e)
@@ -121,52 +116,43 @@ void C_vt6236D0::M_4C0380()
                     }
                 }
             }
-            int* cells = (int*)((int*)pool_2c)[y];
             if (ok)
             {
-                char* c = (char*)cells + x;
-                if (*c != 0)
+                if (((char**)pool_2c)[y][x] != 0)
                 {
-                    *c = *c + 1;
-                    Push_4BF700((GridNode4BF6B0*)((char*)this + 0x4fc),
-                                x, y, 0, 0);
+                    ((char**)pool_2c)[y][x] = (char)(elev + 1);
+                    Push_4BF700(&head_4fc, x, y, 0, 0);
                 }
             }
             else
             {
                 if (special)
                     M_4C09F0(x, y, f4c);
-                *(char*)((char*)cells + x) = 0;
+                ((char**)pool_2c)[y][x] = 0;
             }
         }
     }
     for (int i = 0; i < count_4f8; i++)
-    {
-        int a = src_54[i].a / 3;
-        int b = src_54[i].b / 3;
-        int c = src_54[i].c / 3;
-        M_4C09F0(a, b, c + 2);
-    }
+        M_4C09F0(src_54[i].a / 3, src_54[i].b / 3, src_54[i].c / 3 + 2);
     for (int y2 = 0; y2 < h3; y2++)
     {
-        int* cells2 = (int*)((int*)pool_2c)[y2];
         for (int x2 = 0; x2 < w3; x2++)
         {
-            if (*(char*)((char*)cells2 + x2) == 0)
+            if (((char**)pool_2c)[y2][x2] == 0)
                 continue;
-            if (y2 > 0 && *(char*)((int*)((int*)pool_2c)[y2 - 1] + x2) != 0)
+            if (y2 > 0 && ((char**)pool_2c)[y2 - 1][x2] != 0)
                 continue;
-            if (x2 > 0 && *(char*)((char*)cells2 + x2 - 1) != 0)
+            if (x2 > 0 && ((char**)pool_2c)[y2][x2 - 1] != 0)
                 continue;
-            if (y2 < h3 - 1 && *(char*)((int*)((int*)pool_2c)[y2 + 1] + x2) != 0)
+            if (y2 < h3 - 1 && ((char**)pool_2c)[y2 + 1][x2] != 0)
                 continue;
-            if (x2 < w3 - 1 && *(char*)((char*)cells2 + x2 + 1) != 0)
+            if (x2 < w3 - 1 && ((char**)pool_2c)[y2][x2 + 1] != 0)
                 continue;
-            *(char*)((char*)cells2 + x2) = 0;
-            Unlink_4BF810(rows[y2] + x2);
+            ((char**)pool_2c)[y2][x2] = 0;
+            Unlink_4BF810(&rows[y2][x2]);
         }
     }
-    M_4BF890((GridNode4BF6B0*)((char*)this + 0x4fc));
+    M_4BF890(&head_4fc);
 }
 #pragma function(memset)
 
@@ -271,19 +257,17 @@ void C_vt6236D0::M_4C0630()
 
 // to 0, upper bounds to width/3-1 and height/3-1, then walk the bands row by
 // row (countdown) and clear/unlink each occupied cell inside.
-// WIP (240 vs 235): logic and call sequence exact; only allocation/slots differ.
-// Original reserves an 8-byte frame for the two width/height division temps
-// ([esp+0x10]/[esp+0x14]), loads the args after those divisions (a1->edi,
-// a2->edx, a3->eax), stores x1/count/yoff into the three dead arg slots
-// [esp+0x1c]/0x20/0x24, and keeps x0 in ebx/x1 in ebp. Ours computes the same
-// math but pushes `ecx` for the frame (no sub esp,8), loads args early and
-// reuses different slots. Tried: w3/h3 first vs coordinate locals first, y1
-// declared early, count-before-yoff; all stay 240 with the same rotation.
+// WIP (224 vs 235): plain nested for loops give the original's countdown /
+// row-offset loop exactly. Left: orig keeps both width/3-1 and height/3-1 in
+// an 8-byte frame ([esp+0x10]/[esp+0x14]) and loads the args after the two
+// divides (x1 in ebp + its arg slot); ours keeps h3 in ebp, pushes ecx for a
+// 4-byte frame and spills x1 differently. Tried def orders of w3/h3/x/y, a
+// late `--`, permute x6 (43 lines).
 WIP_FUNC(0x4C09F0)
 void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
 {
-    int w3 = width / 3 - 1;
     int h3 = height / 3 - 1;
+    int w3 = width / 3 - 1;
     int x0 = a1 - a3;
     int y0 = a2 - a3;
     int x1 = a1 + a3;
@@ -296,89 +280,62 @@ void C_vt6236D0::M_4C09F0(int a1, int a2, int a3)
         x1 = w3;
     if (y1 > h3)
         y1 = h3;
-    if (y0 > y1)
-        return;
-    int yoff = y0 * 4;
-    int count = y1 - y0 + 1;
-    while (count != 0)
+    for (int y = y0; y <= y1; y++)
     {
-        if (x0 > x1)
-        {
-            yoff += 4;
-            count--;
-            continue;
-        }
         for (int x = x0; x <= x1; x++)
         {
-            char* occ = (char*)*(int*)((char*)pool_2c + yoff);
-            if (occ[x] != 0)
+            if (((char**)pool_2c)[y][x] != 0)
             {
-                occ[x] = 0;
-                Unlink_4BF810((GridNode4BF6B0*)((char*)*(GridNode4BF6B0**)((char*)rows + yoff)
-                    + x * 0x18));
+                ((char**)pool_2c)[y][x] = 0;
+                Unlink_4BF810(&rows[y][x]);
             }
         }
-        yoff += 4;
-        count--;
     }
 }
 
 // 0x4C0910 — step one tile along direction dir%3 (0:-y, 1:+x, 2:+y, 3:-x)
 // inside the width/3 x height/3 band; return 1 when the stepped cell's byte at
 // pool_2c[y][x] equals terr, storing the new x/y, else 0.
-// WIP: modulo arm folds q*4 - q down to 3q (lea [q+q*2]; sub) where the
-// original keeps lea [q*4]; sub; neg; add; tried q*4 separate locals, d += q-q*4,
-// named -3q forms and unsigned -3u, all fold. Also the goto-fail epilogue lands
-// before the success tail (original keeps success first and fail after it).
-WIP_FUNC(0x4C0910)
+// The wrap is two `while` loops: VC6 turns them into the closed-form
+// (d-1)/3 / (2-d)/3 steps with the original's `q*4 - q; neg; add`.
+MATCH_FUNC(0x4C0910)
 char C_vt6236D0::M_4C0910(int dir, int* px, int* py, int terr)
 {
     int x = *px;
     int y = *py;
-    int d = dir;
-    char* row;
-    unsigned char cell;
-    if (d > 3)
-    {
-        unsigned q = (unsigned)(d - 1) / 3;
-        d += q - q * 4;
-    }
-    if (d < 0)
-    {
-        unsigned q = (unsigned)(2 - d) / 3;
-        d += q * 3;
-    }
-    switch (d)
+    while (dir > 3)
+        dir -= 3;
+    while (dir < 0)
+        dir += 3;
+    switch (dir)
     {
     case 0:
         if (y <= 0)
-            goto fail;
+            return 0;
         y--;
         break;
     case 1:
         if (x >= width / 3 - 1)
-            goto fail;
+            return 0;
         x++;
         break;
     case 2:
         if (y >= height / 3 - 1)
-            goto fail;
+            return 0;
         y++;
         break;
     case 3:
         if (x <= 0)
-            goto fail;
+            return 0;
         x--;
         break;
     }
-    row = *(char**)((char*)pool_2c + y * 4);
-    cell = row[x];
-    if (cell != terr)
-        goto fail;
-    *px = x;
-    *py = y;
-    return 1;
-fail:
+    if ((unsigned char)(*(char**)((char*)pool_2c + y * 4))[x] == terr)
+    {
+        *px = x;
+        *py = y;
+        return 1;
+    }
     return 0;
 }
 
@@ -442,11 +399,7 @@ char C_vt623804::Gen_4C2610()
 // records whose radius exceeds it add weight*(radius-distance) to the sum;
 // a sum above 0x64 becomes 0x65, otherwise the low byte is stored.
 #pragma intrinsic(memset)
-WIP_FUNC(0x4C2900)
-// WIP (256 vs 244): semantics match; original keeps count on [esp+0x14],
-// this in ebp, y in ebx (ours: count [esp+0x14], this in ebx, y in ebp).
-// Tried hoisting y/x definitions, x-before-y declaration, hoisted key/base
-// pointer, permute.py (best 33) — all keep the this/y rotation.
+MATCH_FUNC(0x4C2900)
 void C_vt623804::M_4C2900()
 {
     memset(pool_28, 0, width * height);
@@ -455,19 +408,18 @@ void C_vt623804::M_4C2900()
         for (int x = 0; x < width; x++)
         {
             int sum = 0;
-            int* p = (int*)((char*)this + 0x988);
-            for (int i = count_fb4; i > 0; i--, p += 4)
+            for (int i = 0; i < count_fb4; i++)
             {
-                int dx = x - p[-1];
-                int dy = y - p[0];
+                int dx = x - rec_984[i].x;
+                int dy = y - rec_984[i].y;
                 if (dx < 0)
                     dx = -dx;
                 if (dy < 0)
                     dy = -dy;
                 int d = (int)sqrt((double)(dx * dx + dy * dy));
-                int rem = p[1] - d;
+                int rem = rec_984[i].radius - d;
                 if (rem > 0)
-                    sum += p[2] * rem;
+                    sum += rec_984[i].weight * rem;
             }
             if (sum > 0x64)
                 ((unsigned char*)pool_2c[y])[x] = 0x65;

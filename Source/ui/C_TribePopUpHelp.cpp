@@ -116,7 +116,9 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 // 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
 // inside the border (x = border + 25, y = border + 10, or 0 when too small).
 // WIP: register roles only (orig border in eax, y base in ebx kept for the
-// final lea; ours edx/eax).
+// final lea; ours edx/eax). ralog: yb (prio 46) is coloured before y (prio 28)
+// and takes eax; the original needs y first (edx) so yb lands in ebx. Tried
+// 9 local/expression forms and permute.py --climb 10: no change.
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
@@ -136,6 +138,68 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
             y = 0;
         ((C_vt621F6C*)txt_188)->slot_07(x, y, tw, h - (yb + yb));
     }
+}
+#endif
+
+// 0x45ABD0 — lay out up to four help icons (rows of 64 px cells) above the
+// text, store them as hot spots, then place the text panel; no icons ->
+// plain slot +0x1C layout.
+#ifndef MATCHED_NATIVE
+// WIP: register roles. Original: this esi, w ebx, per ebp, cx edi, rows in
+// ecx/[esp+0x10] (not enregistered), top in the dead y slot; ours gives rows
+// ebp and cx ecx. Spot anchors (&spot.c / icons->c) and the frame match.
+// Tried n local, if(count>0) around the loop, store orders; permute.py
+// --climb 8: 178 -> 169 (cnt++/col moves only).
+WIP_FUNC(0x45ABD0)
+void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
+{
+    field_f8 = 0;
+    if (icons && icons->count > 0)
+    {
+        ((C_vt621F6C*)this)->slot_06(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
+        int cx = border_198 + 0x1e;
+        int per = (w - cx * 2) / 64;
+        int rows = icons->count / per;
+        if (rows <= 0)
+            rows = 1;
+        else if (icons->count % per > 0)
+            rows++;
+        int cnt = 0;
+        int i = 0;
+        int top = h - rows * 0x44 - border_198 + y;
+        int col = 1;
+        for (; i < icons->count; i++)
+        {
+            if (i >= 4)
+                break;
+            spot_100[i].a = icons->a[i];
+            spot_100[i].c = icons->c[i];
+            spot_100[i].b = icons->b[i];
+            spot_100[i].d = x + cx;
+            spot_100[i].e = top;
+            cnt++;
+            if (++col > per)
+            {
+                cx = border_198 + 0x1e;
+                top += 0x44;
+            }
+            else
+                cx += 0x5e;
+        }
+        field_fc = cnt;
+        field_f8 = 1;
+        int tx = border_198 + 0x19;
+        if (tx > w - border_198 - 0x19)
+            tx = 0;
+        int ty = border_198 + 10;
+        int th = h - rows * 40 - border_198;
+        if (th < ty)
+            th = h;
+        ((C_vt621F6C*)txt_188)->M_4A0890(tx, ty, width_184, th);
+        return;
+    }
+    field_fc = 0;
+    ((C_vt621F6C*)this)->slot_07(x, y, w, h);
 }
 #endif
 

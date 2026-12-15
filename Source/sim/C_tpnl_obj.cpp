@@ -75,6 +75,267 @@ void S523A40::Set_523AD0(int unit, int player)
         field_96c = *(unsigned char*)(player + 0xa1);
 }
 
+// 0x523B10 — unit-info panel (0x626E04) draw: mode 2 hands off to 0x5A9040;
+// without a unit only the +0x40 child redraws. Otherwise the unit's icon
+// (or its sprite record's frame 0), then the owner's name ("Gaia" for
+// "Unknown"), the unit name and "hp/hp" in white through GDI, and the stat
+// lines through slot +0xFC: the first carried resource for class 1, attack /
+// armor / range for classes 2 and 10, attack / armor / 0x524320 / range for
+// 3..7 and 9.
+#ifndef MATCHED_NATIVE
+#include <string.h>
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_cluster_525610.hpp"
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);          // sprintf
+typedef int (__cdecl *Sprintf523B10a)(char* dst, const char* fmt, char* s);
+typedef int (__cdecl *Sprintf523B10b)(char* dst, const char* fmt, int a, int b);
+extern "C" void __cdecl sub_619860(int pal);
+class T523B10Area {
+public:
+    void M_460180(void* rect, int a2);
+    int Lock_45FD90(int who, int flags);
+    void Unlock_45FE10(int who);
+    int GetDC_45FE50(int who);
+    void ReleaseDC_45FEA0(int who);
+    char pad_00[0x38];
+    void* dc_38;                  // +0x38
+};
+class T523B10Child {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c();
+    virtual void Invalidate_34(void* rect);                       // +0x34
+};
+struct T523B10Pal { char pad_00[0xc]; int color_0c; };
+struct T523B10Player { char pad_00[0x9c]; int id_9c; char pad_a0[0x158 - 0xa0]; T523B10Pal* pal_158; };
+struct T523B10Type {
+    char pad_00[8];
+    char* name_08;                // +0x08
+    short name_id_0c;             // +0x0C
+    char pad_0e[0x18 - 0x0e];
+    C_cluster_525610* sprite_18;  // +0x18
+    char pad_1c[0x2a - 0x1c];
+    short hp_2a;                  // +0x2A
+    char pad_2c[0x54 - 0x2c];
+    short icon_54;                // +0x54
+    char pad_56[0x72 - 0x56];
+    short res_72[3];              // +0x72 resource types
+    float amount_78[3];           // +0x78 resource amounts
+    char pad_84[0x97 - 0x84];
+    unsigned char class_97;       // +0x97
+    char pad_98[0x134 - 0x98];
+    float range_134;              // +0x134
+    char pad_138[0x15c - 0x138];
+    short armor_15c;              // +0x15C
+    short attack_15e;             // +0x15E
+    float range_160;              // +0x160
+    char pad_164[0x1c2 - 0x164];
+    short icon_add_1c2;           // +0x1C2
+};
+class T523B10 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09();
+    virtual void Begin_28(int a1);                                // +0x28
+    virtual void End_2c();                                        // +0x2C
+#define V523B10_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V523B10_4(3) V523B10_4(4) V523B10_4(5) V523B10_4(6) V523B10_4(7) V523B10_4(8)
+    V523B10_4(9) V523B10_4(10) V523B10_4(11) V523B10_4(12) V523B10_4(13) V523B10_4(14)
+#undef V523B10_4
+    virtual void s3c(); virtual void s3d(); virtual void s3e();
+    virtual void Line_FC(int row, int icon, int mode, int a, int b); // +0xFC
+    void Draw_523B10();
+    __forceinline void DrawBody_inl(int& full);
+    __forceinline void DrawStats_inl(int full);
+    void M_5A9040();
+    int Lookup_524320();
+    char pad_04[0x0c - 4];
+    int x_0c;                     // +0x0C
+    int y_10;                     // +0x10
+    char pad_14[0x20 - 0x14];
+    T523B10Area* area_20;         // +0x20
+    char rect_24[0x38 - 0x24];    // +0x24
+    int dirty_38;                 // +0x38
+    char pad_3c[0x40 - 0x3c];
+    T523B10Child* child_40;       // +0x40
+    char pad_44[0x6c - 0x44];
+    int field_6c;                 // +0x6C
+    int field_70;                 // +0x70
+    char pad_74[0x8c - 0x74];
+    void* clip_8c;                // +0x8C
+    char pad_90[0xf8 - 0x90];
+    void* font_f8;                // +0xF8
+    char pad_fc[0x10c - 0xfc];
+    T51E7F0Entry* icons_10c;      // +0x10C
+    T51E7F0Entry** civ_icons_110; // +0x110
+    char pad_114[0x850 - 0x114];
+    T523B10Player* player_850;    // +0x850
+    char pad_854[0x864 - 0x854];
+    char mode_864;                // +0x864
+    char pad_865[0x968 - 0x865];
+    T523B10Type* type_968;        // +0x968
+    int civ_96c;                  // +0x96C
+};
+__forceinline void T523B10::DrawBody_inl(int& full)
+{
+    char name[100];
+    char text[100];
+    int x0, y0, x1, y1;
+    Begin_28(0);
+    area_20->M_460180(rect_24, 0);
+    if (area_20->Lock_45FD90(0, 1)) {
+        full = 1;
+        short icon = type_968->icon_54;
+        if (icon != -1) {
+            T51E7F0Entry* shape;
+            if (type_968->class_97 == 2 || type_968->class_97 == 0xa) {
+                shape = civ_icons_110[civ_96c];
+                icon += type_968->icon_add_1c2;
+            } else {
+                shape = icons_10c;
+            }
+            if (player_850)
+                sub_619860(player_850->pal_158->color_0c);
+            shape->Draw_51EFF0((TDrawArea*)area_20, x_0c + 2, y_10 + 0x21, icon, 0);
+        } else if (type_968->sprite_18) {
+            full = 0;
+            if (type_968->sprite_18->Box_526060(&x0, &y0, &x1, &y1, 0))
+                type_968->sprite_18->Draw_525B00(0, 0, x_0c - x0 + 10, y_10 - y0 + 0x28,
+                                                 (T525Pal*)player_850->pal_158, (TDrawArea*)area_20, 0);
+        }
+        area_20->Unlock_45FE10(0);
+    }
+    if (area_20->GetDC_45FE50(0)) {
+        SetBkMode(area_20->dc_38, 1);
+        SetTextColor(area_20->dc_38, 0xffffff);
+        SelectClipRgn(area_20->dc_38, clip_8c);
+        void* old = SelectObject(area_20->dc_38, font_f8);
+        if (player_850) {
+            g_6645c4->slot_010(0x69, player_850->id_9c, 0, (int)name, 100);
+            if (strcmp(name, "Unknown") == 0)
+                strcpy(name, "Gaia");
+            TextOutA(area_20->dc_38, x_0c + 2, y_10, name, strlen(name));
+        }
+        if (type_968->name_id_0c > 0)
+            g_6645c4->slot09_41C920(type_968->name_id_0c, text, 100);
+        else
+            text[0] = 0;
+        if (!text[0])
+            strcpy(text, type_968->name_08);
+        ((Sprintf523B10a)sub_5FCE14)(name, "%s", text);
+        TextOutA(area_20->dc_38, x_0c + 2, y_10 + 0xf, name, strlen(name));
+        if (full) {
+            ((Sprintf523B10b)sub_5FCE14)(text, "%d/%d", type_968->hp_2a, type_968->hp_2a);
+            TextOutA(area_20->dc_38, x_0c + 5, y_10 + 0x55, text, strlen(text));
+            SelectObject(area_20->dc_38, old);
+            SelectClipRgn(area_20->dc_38, 0);
+        }
+        area_20->ReleaseDC_45FEA0(0);
+    }
+    DrawStats_inl(full);
+}
+__forceinline void T523B10::DrawStats_inl(int full)
+{
+    if (full) {
+        int row = 0;
+        unsigned char cls = type_968->class_97;
+        if (cls == 3 || cls == 9 || cls == 4 || cls == 5 || cls == 6 || cls == 7) {
+            if (cls == 3 || cls == 4) {
+                Line_FC(0, 7, 1, type_968->attack_15e, type_968->attack_15e);
+                row = 1;
+            }
+            short armor = type_968->armor_15c;
+            if (type_968->class_97 == 4 || type_968->class_97 == 6) {
+                Line_FC(row, 8, 1, armor, armor);
+                row++;
+            }
+            short v = Lookup_524320();
+            if (type_968->class_97 == 4 || type_968->class_97 == 6) {
+                Line_FC(row, 0xa, 1, v, v);
+                row++;
+            }
+            if (type_968->class_97 == 4 || type_968->class_97 == 6)
+                Line_FC(row, 6, 1, (short)(int)type_968->range_160, v);
+        } else if (cls == 1) {
+            short res = -1;
+            int i;
+            for (i = 0; i < 3; i++) {
+                if (type_968->amount_78[i] > 0.0f) {
+                    res = type_968->res_72[i];
+                    break;
+                }
+            }
+            int ic;
+            switch (res) {
+            case 0:
+            case 15:
+            case 16:
+            case 17:
+                ic = 2;
+                break;
+            case 1:
+                ic = 0;
+                break;
+            case 2:
+                ic = 1;
+                break;
+            case 3:
+                ic = 3;
+                break;
+            default:
+                goto done;
+            }
+            Line_FC(0, ic, 0, (int)type_968->amount_78[i], 0);
+            End_2c();
+            return;
+        } else if (cls == 2 || cls == 0xa) {
+            Line_FC(0, 7, 1, type_968->attack_15e, type_968->attack_15e);
+            Line_FC(1, 8, 1, type_968->armor_15c, type_968->armor_15c);
+            int r = (int)type_968->range_134;
+            Line_FC(2, 6, 1, r, r);
+            End_2c();
+            return;
+        }
+    }
+done:
+    End_2c();
+}
+// WIP (139 lines, same size +2): VC6 pushes ebx/esi at entry; the original
+// pushes them late (after the early returns, at the Begin_28 block), which
+// also flips the pop order of the class-1 return; and ours threads cls==4
+// straight to the attack line (original re-tests 3/4 at 0x524030). Tried:
+// the body in one/two __forceinline helpers (all inlined; no late push),
+// goto vs || class tests.
+WIP_FUNC(0x523B10)
+void T523B10::Draw_523B10()
+{
+    int full = 0;
+    if (!area_20 || !field_70 || !field_6c) {
+        dirty_38 = 0;
+        return;
+    }
+    if (mode_864 == 2) {
+        M_5A9040();
+        return;
+    }
+    if (!type_968) {
+        if (child_40)
+            child_40->Invalidate_34(rect_24);
+        dirty_38 = 0;
+        return;
+    }
+    DrawBody_inl(full);
+}
+#endif
+
 // 0x524130 — unit-info panel (0x626E04) slot +0xFC: draw stat line `row`:
 // the item icon (frame `icon`, -1 none), then "a", "a+(b-a)", "a/b" or "a%"
 // (mode 0..3) in white through GDI.
@@ -1190,6 +1451,97 @@ void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
 #endif
 }
 
+// 0x5A9780 — research/training progress page for action `act` (0x67 tech
+// x, 0x65 train / 0x7C / 0x7D build unit type x) at y percent: the item's
+// button (0x5ABB40, id -1), the progress bar frame (sundial +0x118, frame
+// count*y/100) and "<verb> - y%" plus the item name through GDI.
+#ifndef MATCHED_NATIVE
+class T5A9780Tech { public: int M_58FF05(int id); short M_58FF79(int id); char* M_58FF3F(int id); };
+class T5A9780Wld { public: char pad_0[0x1f4]; T5A9780Tech* f1f4; };
+class T5A9780Scr { public: int Get_4E8530(); int Get_4E8550(); };
+static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_6645c4->field_41c; }
+class T5A9780Plr { public: char pad_0[0x74]; O5AADType** f74; };
+typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
+#endif
+MATCH_FUNC(0x5A9780)
+void C_tpnl_obj::M_5A9780(int act, int x, int y)
+{
+#ifndef MATCHED_NATIVE
+    int frame;
+    int shape;
+    int yoff = 0;
+    char name[100];
+    char verb[256];
+    char text[256];
+    int str;
+    if (field_18 > 0x8c)
+        yoff = 0xc;
+    verb[0] = 0;
+    name[0] = 0;
+    if (act == 0x67) {
+        shape = ((T5A9780Scr*)field_40)->Get_4E8530();
+        frame = W_5A9780()->f1f4->M_58FF05(x);
+        Hook_4A2140(W_5A9780()->f1f4->M_58FF79(x), name, 100);
+        if (!name[0])
+            strcpy(name, W_5A9780()->f1f4->M_58FF3F(x));
+        Hook_4A2140(0x5078, verb, 0x100);
+        str = 0xa474;
+    } else if (act == 0x7c || act == 0x7d) {
+        int t = f854->f8->w10;
+        shape = ((T5A9780Scr*)field_40)->Get_4E8550();
+        frame = (act != 0x7c) + 0xc;
+        Hook_4A2140(((T5A9780Plr*)f850)->f74[t]->w0c, name, 100);
+        if (!name[0])
+            strcpy(name, ((T5A9780Plr*)f850)->f74[t]->name_8);
+        if (act == 0x7c) {
+            Hook_4A2140(0x5079, verb, 0x100);
+            str = 0xa475;
+        } else {
+            Hook_4A2140(0x507a, verb, 0x100);
+            str = 0xa476;
+        }
+    } else if (act == 0x65) {
+        int t = f854->f8->w10;
+        shape = ((T5A9780Scr*)field_40)->Get_4E8550();
+        frame = (f854->f8->b97 != 2) + 0x1e;
+        Hook_4A2140(((T5A9780Plr*)f850)->f74[t]->w0c, name, 100);
+        if (!name[0])
+            strcpy(name, ((T5A9780Plr*)f850)->f74[t]->name_8);
+        Hook_4A2140(0x507b, verb, 0x100);
+        str = 0xa477;
+    } else
+        return;
+    if (shape && frame != -1 && field_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
+        AddCell_5ABB40(0, 0x7a, yoff + 0x30, 0x28, 0x28, (T51E7F0Entry*)shape, frame, 0,
+                       act == 0x65 ? 0xa7 : 5, 0, str, -1);
+        field_20->Hook_460660((int)field_24);
+        field_20->Unlock_45FE10("tpnl_obj::draw_research");
+    }
+    if (field_118 && field_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
+        int n = field_118->count_18;
+        int fr = n * y / 100;
+        int w, h;
+        field_118->Size_51EB40(field_118->count_18 - 1, &w, &h);
+        DrawCell_5AC070(field_118, fr, field_0c + 0xa6, field_10 + yoff + 0x4c, w, h, 1);
+        field_20->Unlock_45FE10("tpnl_obj::draw_research");
+    }
+    if (field_20->GetDC_45FE50("tpnl_obj::draw_research")) {
+        void* font = (void*)field_f8;
+        if (field_14 < 0x136)
+            font = *(void**)g_6645c4->Entry_41F6A0(10);
+        SetBkMode(field_20->field_38, 1);
+        SetTextColor(field_20->field_38, 0);
+        void* old = SelectObject(field_20->field_38, font);
+        ((Sprintf5A9780)sub_5FCE14)(text, "%s - %d%%", verb, y);
+        TextOutA(field_20->field_38, field_0c + 0xa6, field_10 + yoff + 0x2e, text, strlen(text));
+        if (name[0])
+            TextOutA(field_20->field_38, field_0c + 0xa6, field_10 + yoff + 0x3c, name, strlen(name));
+        SelectObject(field_20->field_38, old);
+        field_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
+    }
+#endif
+}
+
 // 0x5AA4C0 — group page (several units selected): the selection (+0x1A8,
 // newest first, at most 40) as a grid of 40x40 buttons (0x5ABB40, id -2),
 // up to three rows of `per` cells 41 px apart (squeezed when more), each
@@ -1317,6 +1669,179 @@ void C_tpnl_obj::M_5AA4C0()
     }
     field_20->Hook_460660((int)field_24);
     field_20->Unlock_45FE10("tpnl_obj::draw_group");
+#endif
+}
+
+// 0x5AA870 — garrison page: the units inside the selected object (+0x854
+// list +0x24; only our own when the object is someone else's) as a grid of
+// 40x40 buttons (0x5ABB40, id -3), up to three rows of 4/6 cells (one row of
+// at most 19 when busy), hp bars as in 0x5AA4C0. Help string 0xA492..0xA497:
+// one unit / all of one type / mixed, the even ones for type 20 holders.
+// Returns 0 when there is nothing to show.
+#ifndef MATCHED_NATIVE
+class T5AA870Scr { public: int Get_4E8540(); };
+class T5AA870List { public: O5AADObj** items; int count; };
+class T5AA870Obj {
+public:
+    char pad_00[0x0c];
+    O5AADPlr* fc;                  // +0x0C owner
+    char pad_10[0x24 - 0x10];
+    T5AA870List* f24;              // +0x24 garrisoned units
+    char pad_28[0x180 - 0x28];
+    int f180;                      // +0x180
+};
+#endif
+// WIP (control flow, x87 and block layout match; 164 diff lines): the
+// original keeps the row y (row*42+4, -42 per wrapped row) in the dead busy
+// param home [esp+0x44] and the type t in ebx; ours gives y ebx, so t is
+// re-read through eax and the frame slots shift (orig rows/first/k 0x28,
+// cols/cnt/i 0x30, shape 0x34; ours 0x20/0x34/0x38). Tried: busy reused as
+// y, `row` + strength-reduced row*42+4, permute.py (decl order only).
+WIP_FUNC(0x5AA870)
+int C_tpnl_obj::M_5AA870(int busy)
+{
+#ifdef MATCHED_NATIVE
+    return 0;
+#else
+    int n = f854->v_218();
+    int cols = field_14 < 0x136 ? 4 : 6;
+    int cell = 0x28;
+    float step = 41.0f;
+    int skip = 0;
+    int rows = 3;
+    if (((T5AA870Obj*)f854)->fc != f850) {
+        n = 0;
+        T5AA870List* l = ((T5AA870Obj*)f854)->f24;
+        int c = !l ? 0 : l->count;
+        for (int i = 0; i < c; i++) {
+            if (((T5AA870Obj*)l->items[i])->fc == f850)
+                n++;
+        }
+    }
+    if (n < 1)
+        return 0;
+    if (busy) {
+        rows = 1;
+        cell = 0x13;
+    }
+    if (n > cell) {
+        skip = n - cell;
+        n = cell;
+    }
+    if (!field_20->Lock_45FD90("tpnl_obj::draw_garrison", 1))
+        return 1;
+    int per;
+    if (n <= rows * cols)
+        per = cols;
+    else {
+        per = (int)((float)n / rows + 0.5f);
+        if (per * 3 < n)
+            per++;
+        float a = (float)(cols - 1);
+        float b = (float)(per - 1);
+        step = a * 41.0f / b;
+    }
+    int shape = ((T5AA870Scr*)field_40)->Get_4E8540();
+    int row, col;
+    if (n <= per) {
+        row = 0;
+        col = n - 1;
+    } else {
+        row = (n - 1) / per;
+        if (row == 0)
+            col = per - 1;
+        else {
+            col = n - per - 1;
+            while (col >= per)
+                col -= per;
+        }
+    }
+    int big = f854->f8->w16 == 0x14;
+    int str;
+    if (n == 1)
+        str = big ? 0xa492 : 0xa493;
+    else {
+        O5AADObj* first = 0;
+        int same = 1;
+        T5AA870List* l = ((T5AA870Obj*)f854)->f24;
+        if (l) {
+            int cnt = l->count;
+            for (int i = 0; i < cnt; i++) {
+                O5AADObj* o = l->items[i];
+                O5AADType* t = o->f8;
+                if (t->b4 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
+                    continue;
+                if (!o)
+                    continue;
+                if (!first) {
+                    first = o;
+                    continue;
+                }
+                if (t->w10 != first->f8->w10 && (t->b97 != 3 || first->f8->b97 != 3)) {
+                    same = 0;
+                    break;
+                }
+            }
+        }
+        if (same)
+            str = big ? 0xa494 : 0xa495;
+        else
+            str = big ? 0xa496 : 0xa497;
+    }
+    int k = busy ? 0x14 : 0;
+    int last = k + cell - 1;
+    int total = !((T5AA870Obj*)f854)->f24 ? 0 : ((T5AA870Obj*)f854)->f24->count;
+    int i = 0;
+    if (i < total) {
+    int y = row * 42 + 4;
+    for (; i < total; i++) {
+        if (skip > 0) {
+            skip--;
+            continue;
+        }
+        O5AADObj* o = ((T5AA870Obj*)f854)->f24->items[i];
+        if (!o)
+            continue;
+        if (((T5AA870Obj*)f854)->fc != f850 && ((T5AA870Obj*)o)->fc != f850)
+            continue;
+        O5AADType* t = o->f8;
+        if (t->b4 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
+            continue;
+        int x = (int)(col * step + 122.0f);
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->w54, o->fc, -3, o->f4, str, t->w0c);
+        t = o->f8;
+        if (!(t->bb4 & 2)) {
+            int hp = (int)o->f30;
+            int maxhp = t->w2a;
+            if (hp > 0 && maxhp > 0) {
+                field_20->Hook_460660((int)field_24);
+                int w = (int)step - 2;
+                if (w >= 0x24)
+                    w = 0x24;
+                if (hp == maxhp)
+                    field_20->FillRect_461490(field_0c + x + 2, field_10 + y + 0x24, field_0c + w + x + 1,
+                                              field_10 + y + 0x25, 0xf1);
+                else {
+                    field_20->FillRect_461490(field_0c + x + 2, field_10 + y + 0x24, field_0c + w + x + 1,
+                                              field_10 + y + 0x25, 0x24);
+                    field_20->FillRect_461490(field_0c + x + 2, field_10 + y + 0x24,
+                                              w * hp / maxhp + field_0c + x + 1, field_10 + y + 0x25, 0xf1);
+                }
+            }
+        }
+        if (col == 0) {
+            y -= 42;
+            col = per - 1;
+        } else
+            col--;
+        k++;
+        if (k > last)
+            break;
+    }
+    }
+    field_20->Hook_460660((int)field_24);
+    field_20->Unlock_45FE10("tpnl_obj::draw_garrison");
+    return 1;
 #endif
 }
 
@@ -1628,27 +2153,21 @@ void C_tpnl_obj::M_5ABD60()
 
 // 0x5ABD90 — C_tpnl_obj: scan the 0x29 +0x120 records backwards for the
 // first flagged rect containing (a1,a2); return its index, else -1.
-// WIP: frame/rect order now identical; only the callee-saved assignment
-// rotates (orig ebx=a2 / ebp=i; ours ebp=a2 / ebx=i). Param-to-local copy,
-// reordered decls and full stack reloads all keep the rotation.
-WIP_FUNC(0x5ABD90)
+MATCH_FUNC(0x5ABD90)
 int C_tpnl_obj::M_5ABD90(int a1, int a2)
 {
-    int i = 0x28;
-    S5ABD60Rec* r = &rec[0x28];
-    for (; i >= 0; i--)
+    int rect[4];
+    for (int i = 0x28; i >= 0; i--)
     {
-        if (r->b28 == 1)
+        if (rec[i].b28 == 1)
         {
-            int rect[4];
-            rect[0] = field_0c + r->f0;
-            rect[1] = field_10 + r->f4;
-            rect[2] = r->f8 + rect[0] - 1;
-            rect[3] = r->fc + rect[1] - 1;
-            if (((C_vt621F6C*)this)->M_4A1D50(*(volatile int*)&a1, a2, rect))
+            rect[0] = field_0c + rec[i].f0;
+            rect[1] = field_10 + rec[i].f4;
+            rect[2] = rec[i].f8 + rect[0] - 1;
+            rect[3] = rec[i].fc + rect[1] - 1;
+            if (((C_vt621F6C*)this)->M_4A1D50(a1, a2, rect))
                 return i;
         }
-        r--;
     }
     return -1;
 }

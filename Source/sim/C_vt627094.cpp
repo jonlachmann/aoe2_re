@@ -953,6 +953,115 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
     area->Lock_45FD90("stat_obj::draw_frame_3d_square_back", 1);
 }
 
+// 0x528570 — stat_obj::draw_frame_3d_square_front: with the game's main view
+// panel, draw the two front edges of the unit's +0xB8/+0xBC footprint square
+// in white through GDI, then the hit-point bar (0x461490) above the front
+// corner at the unit's height.
+// WIP: all but the two bar FillRects match: the first needs `add ecx,-0xc`
+// (ours `sub ecx,0xc` for bx = sx0 - 12), the second loads sy0/sx0 before the
+// idiv (ours after). Tried direct expressions, an inline Bar() helper, `+ -12`,
+// short/int locals, reassigned locals.
+WIP_FUNC(0x528570)
+void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
+{
+    short sy0, sx0, sy1, sx1;
+    T627094Map* map = field_0c->field_8c->field_34;
+    float w = field_08->field_b8;
+    float h = field_08->field_bc;
+    float z = field_08->field_3c;
+    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    if (!view)
+        return;
+    area->Unlock_45FE10("stat_obj::draw_frame_3d_square_front");
+    x += field_28;
+    y += field_2a;
+    if (area->GetDC_45FE50("stat_obj::draw_frame_3d_square_front"))
+    {
+        SelectClipRgn(area->field_38, (void*)view->field_8c);
+        SelectObject(area->field_38, GetStockObject(6));
+        float nw = -w;
+        map->M_482270(&sx0, &sy0, nw, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        SelectClipRgn(area->field_38, 0);
+        area->ReleaseDC_45FEA0("stat_obj::draw_frame_3d_square_front");
+    }
+    area->Lock_45FD90("stat_obj::draw_frame_3d_square_front", 1);
+    int hp = (int)field_30;
+    if (hp > 0) {
+        map->M_482270(&sx0, &sy0, w, -h, z, x, y);
+        if (hp < 1)
+            hp = 0;
+        int max = field_08->field_2a;
+        if (max > 0) {
+            int by = sy0 - 1;
+            int bx = sx0 - 12;
+            area->FillRect_461490(bx, by - 1, bx + 24, by, g_65e3c7);
+            area->FillRect_461490(sx0 - 12, sy0 - 2, hp * 24 / max + sx0 - 12, sy0 - 1, g_65e3c8);
+        }
+    }
+}
+
+// 0x5287F0 — the back half of the 3D footprint box outline (0x528BB0 draws
+// the front): with the main view panel, short white ticks at the
+// back corners (at heights 0, 1/4, 3/4 and full) through GDI.
+MATCH_FUNC(0x5287F0)
+void C_vt627094::DrawFrame3DBack_5287F0(TField20Obj* area, short x, short y)
+{
+    short sx0, sy0, sx1, sy1;
+    T627094Map* map = field_0c->field_8c->field_34;
+    float w = field_08->field_b8;
+    float h = field_08->field_bc;
+    float z = field_08->field_c0;
+    float wk = field_08->field_b8 * 0.25f;
+    float hk = field_08->field_bc * 0.25f;
+    float zk = field_08->field_c0 * 0.25f;
+    float zk2 = field_08->field_c0 * 0.75f;
+    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    if (!view)
+        return;
+    area->Unlock_45FE10(0);
+    if (area->GetDC_45FE50(0))
+    {
+        SelectClipRgn(area->field_38, (void*)view->field_8c);
+        SelectObject(area->field_38, GetStockObject(6));
+        x += field_28;
+        y += field_2a;
+        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, w, -h, zk, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, -h, zk2, x, y);
+        map->M_482270(&sx1, &sy1, w, -h, z, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, wk, -h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, -wk, -h, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, w, -hk, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        map->M_482270(&sx0, &sy0, w, h, 0.0f, x, y);
+        map->M_482270(&sx1, &sy1, w, hk, 0.0f, x, y);
+        MoveToEx(area->field_38, sx0, sy0, 0);
+        LineTo(area->field_38, sx1, sy1);
+        SelectClipRgn(area->field_38, 0);
+        area->ReleaseDC_45FEA0(0);
+    }
+    area->Lock_45FD90(0, 1);
+}
+
 // 0x528BB0 — debug outline of the unit's 3D footprint box: with the main view
 // panel, draw 18 short white edge/corner ticks of the +0xB8/+0xBC/+0xC0
 // (half-width, half-depth, height) box through GDI, clipped to the view.
@@ -1308,6 +1417,65 @@ int C_vt627094::Get_529B60(__int16 a2)
             return *(int*)((char*)*(int*)((char*)v2 + 68) + 4 * a2);
     }
     return 0;
+}
+
+// 0x529B90 — save: owner/type/target/link ids, the position and state
+// fields, the +0x5C id list and the sprite record (0x41A630).
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+struct Owner529B90 { char pad_00[0x9c]; int id_9c; };
+struct Target529B90 { char pad_00[0x72]; short id_72; };
+struct Link529B90 { char pad_00[4]; int id_04; };
+class Sprite529B90 { public: void Save_41A630(int fd); };
+MATCH_FUNC(0x529B90)
+void C_vt627094::Save_529B90(int fd)
+{
+    sub_4BEBD0(fd, &field_4e, 1);
+    sub_4BEBD0(fd, &((Owner529B90*)field_0c)->id_9c, 1);
+    sub_4BEBD0(fd, &field_08->field_10, 2);
+    short target;
+    if (!field_10)
+        target = -1;
+    else
+        target = ((Target529B90*)field_10)->id_72;
+    sub_4BEBD0(fd, &target, 2);
+    int link;
+    if (!field_20)
+        link = -1;
+    else
+        link = ((Link529B90*)field_20)->id_04;
+    sub_4BEBD0(fd, &link, 4);
+    sub_4BEBD0(fd, &field_30, 4);
+    sub_4BEBD0(fd, &field_48, 1);
+    sub_4BEBD0(fd, &field_49, 1);
+    sub_4BEBD0(fd, &field_4a, 1);
+    sub_4BEBD0(fd, &field_4b, 1);
+    sub_4BEBD0(fd, &field_04, 4);
+    sub_4BEBD0(fd, &field_35, 1);
+    sub_4BEBD0(fd, &field_38, 4);
+    sub_4BEBD0(fd, &field_3c, 4);
+    sub_4BEBD0(fd, &field_40, 4);
+    sub_4BEBD0(fd, &field_28, 2);
+    sub_4BEBD0(fd, &field_2a, 2);
+    sub_4BEBD0(fd, &field_2c, 2);
+    sub_4BEBD0(fd, &field_2e, 2);
+    sub_4BEBD0(fd, &field_37, 1);
+    sub_4BEBD0(fd, &field_4c, 2);
+    sub_4BEBD0(fd, &field_44, 4);
+    sub_4BEBD0(fd, &field_4F, 1);
+    sub_4BEBD0(fd, &field_34, 1);
+    sub_4BEBD0(fd, &field_68, 1);
+    sub_4BEBD0(fd, &field_76, 1);
+    sub_4BEBD0(fd, &field_60, 4);
+    for (int i = 0; i < field_60; i++) {
+        int id = ((int*)field_5c)[i];
+        sub_4BEBD0(fd, &id, 4);
+    }
+    sub_4BEBD0(fd, &field_78, 4);
+    sub_4BEBD0(fd, &field_7c, 1);
+    char has = field_18 != 0;
+    sub_4BEBD0(fd, &has, 1);
+    if (field_18)
+        ((Sprite529B90*)field_18)->Save_41A630(fd);
 }
 
 // 0x529DB0 — vtable +0x34: take the object off the map: obstruction and
@@ -2601,6 +2769,78 @@ void C_vt627094::SetFacing_52C200(unsigned char facing)
         if (field_18)
             field_18->SetFacing(facing, (int)field_38, (int)field_3c);
     }
+}
+
+// 0x52C240 — screen position of the object for a positional sound: pan in *x
+// (from the view-relative tile offset), volume in *y (depth + off-screen
+// falloff); 0 when the tile is not visible to the viewing player.
+// WIP: everything matches except one block: the original keeps a second copy of
+// the "*x = 0; *y = -5000; return 0;" fail block (own epilogue, placed after the
+// visibility tests); ours folds the !vis path into the tx<0 copy at the end.
+// Tried: goto/|| forms (fail block lands after the 0x80 arm), nested ifs,
+// inline helper, if(vis) arms, permute.py (no gain).
+extern float g_626f8c;
+class Vis52C240 { public: unsigned char Get_5DDB50(int x, int y); };
+struct Player52C240 { char pad_00[0x88]; Vis52C240* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
+struct Map52C240 { char pad_00[8]; int w_08; int h_0c; char pad_10[0x8ecd - 0x10]; char explored_8ecd; char all_8ece; };
+struct World52C240 { char pad_00[0x34]; Map52C240* map_34; char pad_38[0xa0 - 0x38]; float scale_a0; };
+struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
+WIP_FUNC(0x52C240)
+char C_vt627094::M_52C240(int* x, int* y)
+{
+    int tx = (int)field_38;
+    int ty = (int)field_3c;
+    Player52C240* p = (Player52C240*)g_6645c4->M_41F840();
+    if (!p || !p->vis_88)
+        return 0;
+    if (tx < 0 || ty < 0) {
+        *x = 0;
+        *y = -5000;
+        return 0;
+    }
+    char vis = 0;
+    if (tx < ((World52C240*)field_0c->field_8c)->map_34->w_08 &&
+        ty < ((World52C240*)field_0c->field_8c)->map_34->h_0c) {
+        unsigned char c = p->vis_88->Get_5DDB50(tx, ty);
+        if (c == 0xf)
+            vis = 1;
+        else if (c == 0x80) {
+            if (!((World52C240*)field_0c->field_8c)->map_34->all_8ece)
+                vis = 1;
+        } else if (c == 0) {
+            Map52C240* m = ((World52C240*)field_0c->field_8c)->map_34;
+            if (m->explored_8ecd && !m->all_8ece)
+                vis = 1;
+        }
+    }
+    if (!vis) {
+        *x = 0;
+        *y = -5000;
+        return 0;
+    }
+    float px = p->x_168;
+    float dx = field_38 - px;
+    float py = p->y_16c;
+    float dy = field_3c - py;
+    *x = (int)((dy + dx) * ((World52C240*)field_0c->field_8c)->scale_a0);
+    int d = (int)(field_2a * g_626f8c / ((Cfg52C240*)g_6645c4->field_68)->tile_div_2c +
+                  (dy - dx) * ((World52C240*)field_0c->field_8c)->scale_a0);
+    if (d > 0)
+        *y = 1000 - d;
+    else
+        *y = d + 1000;
+    if (*y > 0)
+        *y = 0;
+    else
+        *y = *y * 3;
+    if (*x < -1000) {
+        *y += (*x + 1000) * 6;
+        *x = -1000;
+    } else if (*x > 1000) {
+        *y += (1000 - *x) * 6;
+        *x = 1000;
+    }
+    return *y > -5000;
 }
 
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),

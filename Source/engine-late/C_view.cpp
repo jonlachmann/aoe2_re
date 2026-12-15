@@ -70,10 +70,8 @@ public:
         f_170 = -1;
         f_174 = -1;
         f_178 = 0;
-        f_17c = 0.0f;
-        f_180 = 0.0f;
-        f_184 = 0.0f;
-        f_188 = 0.0f;
+        for (int z = 0; z < 4; z++)
+            f_17c[z] = 0;
     }
     char pad_4[0xf8 - 0x4];
     int f_f8;               // +0xF8
@@ -119,10 +117,7 @@ public:
     int f_170;              // +0x170
     int f_174;              // +0x174
     int f_178;              // +0x178
-    float f_17c;             // +0x17C
-    float f_180;             // +0x180
-    float f_184;             // +0x184
-    float f_188;             // +0x188
+    int f_17c[4];            // +0x17C..+0x188
     int f_18c;              // +0x18C
     int f_190;              // +0x190
     int f_194;              // +0x194
@@ -188,6 +183,12 @@ public:
 // `xor edx,edx` exactly where the original has it, but stores through
 // `lea ecx,[esi+0x17c]` instead of [esi+0x17c..]; 0.0 (double), chained
 // assignment, a float local and struct copies don't split the zero.
+// W4-14: a `for (z<4) f_17c[z] = 0;` loop at the end of the Mid ctor gives the
+// second zero (xor edx at the original spot, plain [esi+0x17c..] stores; 16 -> 9
+// diff lines). Left: the original schedules the +0x184/+0x188 stores among the
+// SetRect pushes (+0x188 after the EH state store), ours keeps all four before
+// them (sched.sh: they chain into the EH-state node). A loop in the derived
+// body (or split 2+2) puts the stores late but loses the early xor edx.
 WIP_FUNC(0x5D1F50)
 C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 {
@@ -512,6 +513,8 @@ void C_view::Sub_5D25C0()
 // fields int/char*, int[2], char* offsets, inline Fix(), permute --types.
 // (Separate per-loop counters + the v/tmp row loop fixed the f=edi/i=ebp roles
 // and the 25-step down-counter.)
+// W4-14: `int* p = &t->off_14; p[0..1]`, `*(int*)((char*)t + 0x18)`: same 25
+// lines; a `for (k < 2)` loop stays a loop (90).
 #include "ui/C_cluster_4BEC90.hpp"
 struct ViewTemplate {
     char pad_00[0x14];
@@ -835,6 +838,140 @@ char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
         }
         *out = 0x0f;
     }
+    return 1;
+}
+
+extern int g_66c1b0[];
+
+// 0x5D3320 — as 0x5D3170, but blends the two tiles through the blendomatic
+// alpha tiles of the edge shapes (+0x8A8[edge], up to 4, ids < 16 rotated by
+// shift): the smallest alpha weights tile a against tile b, mixed in RGB565
+// (0x66C1B0 factors) and mapped back through VIEW_ICM table 4.
+// WIP: code identical; only frame-slot sharing differs (orig: c/j [ebp+0xc],
+// i/x [+0x14], n [+0x1c], out [+0x20], pb [+0x24], pa [+0x28], k [-4], y [-8];
+// ours: n [+0xc], c [+0x1c], out [+0x14], pa/pb [+0x1c/+0x20], k [+0x24]).
+// Declaration order is ignored; slotlog lists n (6 refs) first. Inline e[]
+// (no list-pointer local) fixed the first loop's 0x20 temp; uchar i worse.
+WIP_FUNC(0x5D3320)
+char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
+                          T51E7F0Entry* b, int bf, int edge, int mode, int shift)
+{
+#ifndef MATCHED_NATIVE
+    unsigned char** icm = icm_378;
+    TShapeRow* fr = &dst->rows_10[df];
+    int* drow = (int*)((char*)dst->field_0c + fr->field_00);
+    int* arow = (int*)((char*)a->field_0c + a->rows_10[af].field_00);
+    int* brow = (int*)((char*)b->field_0c + b->rows_10[bf].field_00);
+    int ids[4];
+    unsigned char* alpha[4];
+    int n = 0;
+    for (int i = 0; i < 4; i++) {
+        unsigned char c = edge_list_8a8[edge * 4 + i];
+        if (c != 0xff) {
+            if (c < 0x10)
+                c += (unsigned char)shift;
+            ids[n] = c;
+            alpha[n] = (unsigned char*)blends_550[mode].tiles[c];
+            n++;
+        }
+    }
+    int k = 0;
+    for (int y = 0; y < dst->rows_10[df].height_14; y++) {
+        unsigned char* out = (unsigned char*)dst->field_0c + drow[y];
+        unsigned char* pa = (unsigned char*)a->field_0c + arow[y];
+        unsigned char* pb = (unsigned char*)b->field_0c + brow[y];
+        int w = row_w_7e0[y];
+        if (w <= 0x3f) {
+            *out++ = (unsigned char)(w << 2);
+            pa++;
+            pb++;
+        } else {
+            pa += 2;
+            *out++ = (unsigned char)(((w >> 4) & 0xf0) | 2);
+            *out++ = (unsigned char)w;
+            pb += 2;
+        }
+        int t = 4 - (y & 1);
+        int tx = (y & 1) ? 7 : 1;
+        for (int x = 0; x < row_w_7e0[y]; x++) {
+            unsigned char m = 0x80;
+            for (unsigned char j = 0; j < n; j++)
+                if (alpha[j][k] < m)
+                    m = alpha[j][k];
+            int wa = m * 2;
+            if (wa >= 0x100)
+                *out = *pa;
+            else if (wa <= 0)
+                *out = *pb;
+            else {
+                int wb = 0x100 - wa;
+                int r;
+                int g;
+                int bsum;
+                __asm {
+                    push esi
+                    push edi
+                    push ebx
+                    mov esi, pa
+                    xor edx, edx
+                    mov dl, [esi]
+                    mov eax, g_66c1b0[edx*8]
+                    mov ebx, wa
+                    mov ecx, g_66c1b0[edx*8 + 4]
+                    mul ebx
+                    mov ebx, eax
+                    shr eax, 0x10
+                    and ebx, 0xffff
+                    mov r, eax
+                    mov g, ebx
+                    mov eax, wa
+                    mul ecx
+                    mov bsum, eax
+                    mov esi, pb
+                    xor edx, edx
+                    mov dl, [esi]
+                    mov eax, g_66c1b0[edx*8]
+                    mov ebx, wb
+                    mov ecx, g_66c1b0[edx*8 + 4]
+                    mul ebx
+                    mov ebx, eax
+                    shr eax, 0x10
+                    and ebx, 0xffff
+                    add r, eax
+                    add g, ebx
+                    mov eax, wb
+                    mul ecx
+                    add bsum, eax
+                    mov eax, r
+                    mov ecx, g
+                    mov edx, bsum
+                    and eax, 0xf800
+                    and ecx, 0xf800
+                    and edx, 0xf800
+                    shr eax, 1
+                    shr ecx, 6
+                    shr edx, 0xb
+                    or eax, ecx
+                    or eax, edx
+                    mov ebx, icm
+                    mov edi, out
+                    mov ebx, [ebx + 0x10]
+                    mov cl, [ebx + eax]
+                    mov [edi], cl
+                    pop ebx
+                    pop edi
+                    pop esi
+                }
+            }
+            k++;
+            out++;
+            pa++;
+            pb++;
+            t ^= tx;
+        }
+        *out = 0x0f;
+    }
+#endif
     return 1;
 }
 
@@ -1196,11 +1333,8 @@ char C_view::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
 
 // 0x5D3A00 — advance the running flashes: a record whose object is gone or
 // whose period ran out ends (clearing its bit); otherwise its bit blinks
-// with bit 8 of the elapsed time.
-// WIP: layout matches; only register roles differ (original: object in edx,
-// elapsed in edi with `test edi,0x100` and `or byte [edx+0x36]`; ours swaps
-// them, giving `test dh,1` and byte load/op/store). permute.py (5x40) and
-// d/o definition-order variants found nothing.
+// with bit 8 of the elapsed time. The clear is written in both arms (VC6
+// merges them); one shared clear after the if/else swapped o/d registers.
 struct ViewFlash {                // 20 bytes, +0x36C table
     int used;                     // +0x00
     int id;                       // +0x04
@@ -1209,7 +1343,7 @@ struct ViewFlash {                // 20 bytes, +0x36C table
     int kind;                     // +0x10
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-WIP_FUNC(0x5D3A00)
+MATCH_FUNC(0x5D3A00)
 void C_view::FlashTick_5D3A00()
 {
     unsigned long now = timeGetTime();
@@ -1227,11 +1361,12 @@ void C_view::FlashTick_5D3A00()
                 if (d > (unsigned long)f->ms) {
                     f->used = 0;
                     num_flash_370--;
+                    o->flags_36 &= ~f->kind;
                 } else if ((d & 0x100) == 0) {
                     o->flags_36 |= f->kind;
-                    continue;
+                } else {
+                    o->flags_36 &= ~f->kind;
                 }
-                o->flags_36 &= ~f->kind;
             }
         }
     }
@@ -1552,7 +1687,10 @@ void C_view::Sub_5D42B0(ViewRect* area, ViewRect* old, int dx, int dy)
 // lines), but then &rc lands in ebx (original ebp) and +0x2F4 is loaded after
 // the store (original before it). Tried: C++ virtual vs C-style lpVtbl,
 // function-scope hr, struct copies of the record, cached surface, comparison
-// order; Scripts/permute.py: no change.
+// order; Scripts/permute.py: no change. W4-14 also tried (all 42 lines, the
+// store vanishes): `force = BltFast(..)`, hr via a pointer local, a POD
+// struct, a long[1], a class with ctor + operator=, hr assigned from
+// GetBltStatus too, rc at function scope.
 struct ViewSurface;
 struct ViewSurfaceVt {            // IDirectDrawSurface
     void* s00[7];
@@ -3099,48 +3237,51 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
 // 0x5D9410 — draw one shape frame at (x, y). Flag 0x10: hotspot-adjusted
 // draw under the 0x28 tint; else optional 0x20 / 0x80 tints, then the +0x190
 // (lit) and +0x18C (fog) span passes; the tint is reset afterwards.
-// WIP: body is exact except the prologue: the original pushes ebp/esi/edi
-// before the null-shape je (ebx, ebp, esi, edi), ours sinks ebp/edi past it
-// (and saves esi first). Tried early return vs if-block, row local, pragmas,
-// permute --climb 6.
+// Both arms end in their own tint reset + return (VC6 cross-jumps them back
+// into one tail); one shared tail after the if/else gives a single-exit
+// region and VC6 shrink-wraps the ebp/edi pushes past the null-shape test.
 extern "C" void __cdecl sub_619780(int a, int b, int c, int d);
-WIP_FUNC(0x5D9410)
+MATCH_FUNC(0x5D9410)
 void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsigned char vis,
                               unsigned char flags, int fog, int lit)
 {
 #ifndef MATCHED_NATIVE
     if (shape) {
-    int dx = x - shape->rows_10[frame].hotspot_x_18;
-    int dy = y - shape->rows_10[frame].hotspot_y_1c;
-    if ((flags & 0x10) == 0x10) {
-        g_74079c = 1;
-        sub_619780(0xff00ff, 0x28002800, 0xff00ff00, 0x280028);
-        shape->Draw_51EFF0((TDrawArea*)area_100, dx, dy, frame, 0);
-    } else {
-        if ((flags & 0x20) == 0x20)
-            sub_619780(0xff00ff, 0x56005600, 0xff00ff00, 0x560056);
-        if ((flags & 0x80) == 0x80) {
-            int t = ((flags & 0xf) * 0x10001 << 12) + 0x4000400;
-            sub_619780(0xff00ff, t, 0xff00ff00, t);
-        }
-        if (map->f8ece && vis == 0x80)
+        int dx = x - shape->rows_10[frame].hotspot_x_18;
+        int dy = y - shape->rows_10[frame].hotspot_y_1c;
+        if ((flags & 0x10) == 0x10) {
             g_74079c = 1;
-        if (lit) {
-            area_100->fd0 = f190;
-            g_74079c = 1;
-            shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+            sub_619780(0xff00ff, 0x28002800, 0xff00ff00, 0x280028);
+            shape->Draw_51EFF0((TDrawArea*)area_100, dx, dy, frame, 0);
+            sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             g_74079c = 0;
+            return;
+        } else {
+            if ((flags & 0x20) == 0x20)
+                sub_619780(0xff00ff, 0x56005600, 0xff00ff00, 0x560056);
+            if ((flags & 0x80) == 0x80) {
+                int t = ((flags & 0xf) * 0x10001 << 12) + 0x4000400;
+                sub_619780(0xff00ff, t, 0xff00ff00, t);
+            }
+            if (map->f8ece && vis == 0x80)
+                g_74079c = 1;
+            if (lit) {
+                area_100->fd0 = f190;
+                g_74079c = 1;
+                shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+                g_74079c = 0;
+            }
+            if (flags & 0xa0)
+                g_74079c = 1;
+            if (fog) {
+                area_100->fd0 = f18c;
+                shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+            }
+            area_100->fd0 = area_100->fcc;
+            sub_619780(0xff00ff, 0, 0xff00ff00, 0);
+            g_74079c = 0;
+            return;
         }
-        if (flags & 0xa0)
-            g_74079c = 1;
-        if (fog) {
-            area_100->fd0 = f18c;
-            shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
-        }
-        area_100->fd0 = area_100->fcc;
-    }
-    sub_619780(0xff00ff, 0, 0xff00ff00, 0);
-    g_74079c = 0;
     }
 #endif
 }
@@ -3717,6 +3858,7 @@ int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, i
 // x0/y0/x1/y1 in sx-arg/frame/sy-arg/pt-arg and the loop index at [esp+0x1c];
 // VC6 here assigns them in the reverse order (index at [esp+0x18]).
 // Declaration order, function-scope outs, do/while; Scripts/permute.py: no change.
+// W4-15: function-scope `int i` + outs, dy/dx zeroing order: no change.
 WIP_FUNC(0x5DA460)
 ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
                                 ViewPoint* pt, int a4, short* out_x, short* out_y,

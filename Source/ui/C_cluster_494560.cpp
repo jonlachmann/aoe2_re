@@ -112,56 +112,45 @@ int TPtList_4A6E60::M_4A7060(int a1)
 }
 
 // 0x4A70C0 — recompute the +0x18 length as the sum of the distances between
-// consecutive points (count-1 segments).
-// WIP: 125 vs 123 after the double form below. Semantics and call/loop shape
-// match; original `fld y; fld z; fld st(0); fmul st(1); fld st(2); fmul st(3);
-// faddp; fld x; fmul x; faddp; fsqrt; fstp st(2); fstp st(0); fadd` is the
-// double-local square idiom. Writing the y/z squares in `double` reproduces the
-// duplicate-fld group and the dead pops; remaining: the scheduler loads y/z one
-// slot out of order (z stored/fld before y), fsqrt lands after the pops rather
-// than before, and the `(float)sqrt` cast adds one `fadd st(0),st(0)` (frame +2).
-// Single-expression `double sq` forms, `sqrt` inline, and all-float spellings
-// fold back to the memory-square form (same open shape as the 5EAF70 WIP).
-WIP_FUNC(0x4A70C0)
+// consecutive points (count-1 segments). Matched with y/z as double locals
+// (VC6 keeps them on the x87 stack: fld st(0)/fmul st(1), dead pops after
+// fsqrt) and the y/z squares summed into a named double before adding x*x.
+MATCH_FUNC(0x4A70C0)
 void TPtList_4A6E60::M_4A70C0()
 {
     field_18 = 0.0f;
     for (int i = 0; i < count_0c - 1; i++) {
         Vector3 d;
         d = ((Vector3*)data_14)[i + 1] - ((Vector3*)data_14)[i];
-        double sq = (double)d.y * d.y + (double)d.z * d.z;
-        sq += d.x * d.x;
-        float r = (float)sqrt(sq);
-        field_18 += r;
-        field_18 += (float)sqrt(sq);
+        double y = d.y;
+        double z = d.z;
+        double sq = z * z + y * y;
+        field_18 += (float)sqrt(sq + d.x * d.x);
     }
 }
 
 // 0x4A7140 — advance an index a1 one step depending on the +0x20 flag group:
 // the g_6221bc verdict, then the c0/c4 categories steer the clamp and the flag
 // clear/set when a2 is 1; returns the new index (-1 when no bc bit).
-// WIP: 128 vs 132. Control flow and guarded returns match; the only diff is the
-// scratch register: original reuses esi for both count_0c and a2 and never pushes
-// it twice (only `push esi`), ours caches count/a2 in edi (`push esi; push edi`,
-// `lea eax,[edi-2]`), shifting arg slots by 4. n-locals and direct expressions
-// both keep the edi cache. Register-allocation plateau.
-WIP_FUNC(0x4A7140)
+// Matched with the unsigned flag tests spelled `> 0` / `<= 0` (test; ja/jbe)
+// and the TFlags20 Clr/Set helpers (the original reloads +0x20 and +0x0C).
+MATCH_FUNC(0x4A7140)
 int TPtList_4A6E60::M_4A7140(int a1, int a2)
 {
-    if (!(flags_20.v & g_6221bc))
+    if ((flags_20.v & g_6221bc) <= 0)
         return -1;
-    if (g_6221c0 & flags_20.v) {
-        if (g_6221c4 & flags_20.v) {
+    if ((g_6221c0 & flags_20.v) > 0) {
+        if ((g_6221c4 & flags_20.v) > 0) {
             if (a1 + 1 < count_0c)
                 return a1 + 1;
             if (a2 == 1)
-                flags_20.v &= ~g_6221c4;
+                flags_20.Clr(g_6221c4);
             return count_0c - 2;
         }
         if (a1 - 1 >= 0)
             return a1 - 1;
         if (a2 == 1)
-            flags_20.v |= g_6221c4;
+            flags_20.Set(g_6221c4);
         return 1;
     }
     if (a1 + 1 < count_0c)
@@ -295,34 +284,36 @@ void TPtList_4A6E60::Load_4A7440(int fd)
 // 0x4A7580 — grow the point buffer to exactly a1 elements. Only grows when a1
 // exceeds the current cap or the cap is zero (a positive cap >= a1 returns 0);
 // copies the old points, frees the old buffer, zero-fills the rest.
-// WIP: 336 vs 264. Guard/alloc/old-copy/free/tail all present, but the original
-// zero-all loop is a countdown (`ecx=a1-1; cmp 0; inc; stores; dec; jne`) with a
-// shared zero in esi, and it keeps a1 in ebp from entry; ours uses ebx for a1 and
-// materialises TPt12() temps (0x53..0x99 loop), adding ~70 bytes. Tried natural
-// loops and TPt12() assignment; the register roles and loop idiom stay divergent.
-WIP_FUNC(0x4A7580)
+// Matched with a function-scope index shared by the copy and tail loops (its
+// 0 is the esi zero), a countdown pointer loop for the first clear and one
+// guarded success block ending in `return 1` (a single `return 0` exit).
+MATCH_FUNC(0x4A7580)
 int TPtList_4A6E60::Reserve_4A7580(int a1)
 {
-    if (a1 <= 0)
-        return 0;
-    if (cap_10 >= a1 && cap_10 > 0)
-        return 0;
-    TPt12* p = (TPt12*)sub_5F8F60(a1 * 12);
-    if (!p)
-        return 0;
-    for (int i = 0; i < a1; i++)
-        p[i] = TPt12();
-    if (data_14) {
-        if (count_0c > 0)
-            for (int i = 0; i < count_0c; i++)
-                p[i] = data_14[i];
-        sub_5F90B0(data_14);
+    int i = 0;
+    if (a1 > 0 && (cap_10 < a1 || cap_10 <= 0)) {
+        TPt12* p = (TPt12*)sub_5F8F60(a1 * 12);
+        if (p) {
+            TPt12* q = p;
+            for (int k = a1 - 1; k >= 0; k--) {
+                q->x = 0.0f;
+                q->y = 0.0f;
+                q->z = 0.0f;
+                q++;
+            }
+            if (data_14) {
+                for (; i < count_0c; i++)
+                    p[i] = data_14[i];
+                sub_5F90B0(data_14);
+            }
+            for (; i < a1; i++)
+                p[i] = TPt12();
+            cap_10 = a1;
+            data_14 = p;
+            return 1;
+        }
     }
-    for (int j = count_0c; j < a1; j++)
-        p[j] = TPt12();
-    cap_10 = a1;
-    data_14 = p;
-    return 1;
+    return 0;
 }
 
 // 0x4A7690 — clear the list: free the point buffer and the secondary index,

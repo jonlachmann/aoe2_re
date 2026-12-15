@@ -2539,11 +2539,10 @@ public:
     void M_42D020(int a1);
     int M_42DBB0();
 };
-// WIP: only the pump loop differs: VC6 rotates our loop (duplicate world test
-// at the bottom); the original keeps one top test that every back edge jumps
-// to. Tried while / for(;;)+break / goto / do-while(1).
+// The pump loop is `while (1)` with a top test and `continue` back edges (a
+// `while (cond)` loop gets rotated).
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x5BC8A0)
+MATCH_FUNC(0x5BC8A0)
 void C_vt62C1E0::M_5BC8A0()
 {
     g_75ff38 = 1;
@@ -2559,15 +2558,18 @@ void C_vt62C1E0::M_5BC8A0()
             if (((T5BC8A0Comm*)field_1B0)->Count_42AF40() > 0) {
                 unsigned int start = timeGetTime();
                 unsigned int last = start;
-                while (field_41c && field_41c->game_state_29 != 1) {
+                while (1) {
+                    if (!field_41c || field_41c->game_state_29 == 1)
+                        break;
                     ((T5BC8A0Comm*)field_1B0)->M_4271C0();
-                    if (timeGetTime() - last >= 500) {
-                        if (!((T5BC8A0Comm*)field_1B0)->Count_42AF40())
-                            break;
-                        last = timeGetTime();
-                        if (last - start >= 15000)
-                            break;
-                    }
+                    if (timeGetTime() - last < 500)
+                        continue;
+                    if (!((T5BC8A0Comm*)field_1B0)->Count_42AF40())
+                        break;
+                    last = timeGetTime();
+                    if (last - start < 15000)
+                        continue;
+                    break;
                 }
             }
             ((T5BC8A0Comm*)field_1B0)->M_425490();
@@ -2681,6 +2683,308 @@ void C_vt62C1E0::Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3)
     *a3 = Get_5B4580();
 }
 #endif
+
+// 0x5BCAD0 — hotkey text for virtual key `key` with the modifier prefixes
+// ("Ctrl-" etc. from GetKeyNameText, else strings 0x4CF4..0x4CF6) into the
+// static 0x75FC60 buffer: the key's own name from GetKeyNameText (extended
+// bit for the cursor block / numpad divide), else string `id` from the key
+// table (always for F1..F24 and 0xFB..0xFF, or when 0x65D3E4 is set), else
+// the digit/letter itself. Returns the buffer ("" for unknown keys).
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall GetKeyNameTextA(long lparam, char* buf, int size);
+extern "C" __declspec(dllimport) unsigned int __stdcall MapVirtualKeyA(unsigned int code, unsigned int type);
+extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* buf, const char* fmt, ...);
+extern int g_65d3e4;
+extern char g_75fc60[];
+extern char g_662be0[];
+// WIP (first 0x412 bytes match): SP5 cross-jumps the "second GetKeyNameText
+// failed" slot08 arm into the id >= 0 arm's identical copy (jumps.sh: L2963 ->
+// kept L2974, n=10), the original keeps all three slot08 sprintf arms apart.
+// A one-chain if/else (no inner returns) also merges the two name arms the
+// wrong way; a second virtual view for slot +0x20 did not stop the merge.
+class Cv_5BCAD0 : public C_vt62C1E0 {   // TU-local view: keeps the shared header unchanged
+public:
+    char* KeyName_5BCAD0(int key, int ctrl, int alt, int shift);
+};
+WIP_FUNC(0x5BCAD0)
+char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
+{
+    char shift_s[24];
+    char alt_s[24];
+    char ctrl_s[24];
+    char tmp[20];
+    char name[128];
+    int id = -1;
+    g_75fc60[0] = 0;
+    switch (key) {
+    case 0x8:
+        id = 0x4c2c;
+        break;
+    case 0x9:
+        id = 0x4c2d;
+        break;
+    case 0xd:
+        id = 0x4c2f;
+        break;
+    case 0x20:
+        id = 0x4c36;
+        break;
+    case 0x21:
+        id = 0x4c37;
+        break;
+    case 0x22:
+        id = 0x4c38;
+        break;
+    case 0x23:
+        id = 0x4c39;
+        break;
+    case 0x24:
+        id = 0x4c3a;
+        break;
+    case 0x25:
+        id = 0x4c3b;
+        break;
+    case 0x26:
+        id = 0x4c3c;
+        break;
+    case 0x27:
+        id = 0x4c3d;
+        break;
+    case 0x28:
+        id = 0x4c3e;
+        break;
+    case 0x2d:
+        id = 0x4c43;
+        break;
+    case 0x2e:
+        id = 0x4c44;
+        break;
+    case 0x60:
+        id = 0x4c49;
+        break;
+    case 0x61:
+        id = 0x4c4a;
+        break;
+    case 0x62:
+        id = 0x4c4b;
+        break;
+    case 0x63:
+        id = 0x4c4c;
+        break;
+    case 0x64:
+        id = 0x4c4d;
+        break;
+    case 0x65:
+        id = 0x4c4e;
+        break;
+    case 0x66:
+        id = 0x4c4f;
+        break;
+    case 0x67:
+        id = 0x4c50;
+        break;
+    case 0x68:
+        id = 0x4c51;
+        break;
+    case 0x69:
+        id = 0x4c52;
+        break;
+    case 0x6a:
+        id = 0x4c53;
+        break;
+    case 0x6b:
+        id = 0x4c54;
+        break;
+    case 0x6c:
+        id = 0x4c55;
+        break;
+    case 0x6d:
+        id = 0x4c56;
+        break;
+    case 0xbe:
+        id = 0x4c92;
+        break;
+    case 0x6e:
+        id = 0x4c57;
+        break;
+    case 0x6f:
+        id = 0x4c58;
+        break;
+    case 0x70:
+        id = 0x4c59;
+        break;
+    case 0x71:
+        id = 0x4c5a;
+        break;
+    case 0x72:
+        id = 0x4c5b;
+        break;
+    case 0x73:
+        id = 0x4c5c;
+        break;
+    case 0x74:
+        id = 0x4c5d;
+        break;
+    case 0x75:
+        id = 0x4c5e;
+        break;
+    case 0x76:
+        id = 0x4c5f;
+        break;
+    case 0x77:
+        id = 0x4c60;
+        break;
+    case 0x78:
+        id = 0x4c61;
+        break;
+    case 0x7a:
+        id = 0x4c63;
+        break;
+    case 0x7b:
+        id = 0x4c64;
+        break;
+    case 0x7c:
+        id = 0x4c65;
+        break;
+    case 0x7d:
+        id = 0x4c66;
+        break;
+    case 0x7e:
+        id = 0x4c67;
+        break;
+    case 0x7f:
+        id = 0x4c68;
+        break;
+    case 0x80:
+        id = 0x4c69;
+        break;
+    case 0x81:
+        id = 0x4c6a;
+        break;
+    case 0x82:
+        id = 0x4c6b;
+        break;
+    case 0x83:
+        id = 0x4c6c;
+        break;
+    case 0x84:
+        id = 0x4c6d;
+        break;
+    case 0x85:
+        id = 0x4c6e;
+        break;
+    case 0x86:
+        id = 0x4c6f;
+        break;
+    case 0x87:
+        id = 0x4c70;
+        break;
+    case 0xbd:
+        id = 0x4c91;
+        break;
+    case 0xbb:
+        id = 0x4c90;
+        break;
+    case 0xc0:
+        id = 0x4d09;
+        break;
+    case 0xdb:
+        id = 0x4cf7;
+        break;
+    case 0xdd:
+        id = 0x4cf8;
+        break;
+    case 0xdc:
+        id = 0x4cf9;
+        break;
+    case 0xba:
+        id = 0x4cfa;
+        break;
+    case 0xde:
+        id = 0x4cfb;
+        break;
+    case 0xbc:
+        id = 0x4cfc;
+        break;
+    case 0xbf:
+        id = 0x4c93;
+        break;
+    case 0xff:
+        id = 0x4cfe;
+        break;
+    case 0xfe:
+        id = 0x4cff;
+        break;
+    case 0xfd:
+        id = 0x4d00;
+        break;
+    case 0xfc:
+        id = 0x4d07;
+        break;
+    case 0xfb:
+        id = 0x4d08;
+        break;
+    default:
+        break;
+    }
+    ctrl_s[0] = 0;
+    alt_s[0] = 0;
+    shift_s[0] = 0;
+    if (!g_65d3e4) {
+        if (GetKeyNameTextA(MapVirtualKeyA(0x11, 0) << 16, tmp, 20) && tmp[0])
+            wsprintfA(ctrl_s, "%s-", tmp);
+        if (GetKeyNameTextA(MapVirtualKeyA(0x12, 0) << 16, tmp, 20) && tmp[0])
+            wsprintfA(alt_s, "%s-", tmp);
+        if (GetKeyNameTextA(MapVirtualKeyA(0x10, 0) << 16, tmp, 20) && tmp[0])
+            wsprintfA(shift_s, "%s-", tmp);
+    }
+    if (!ctrl_s[0])
+        slot09_41C920(0x4cf4, ctrl_s, 0x14);
+    if (!alt_s[0])
+        slot09_41C920(0x4cf5, alt_s, 0x14);
+    if (!shift_s[0])
+        slot09_41C920(0x4cf6, shift_s, 0x14);
+    if (!g_65d3e4) {
+        if (id >= 0 && !(key >= 0xfb && key <= 0xff) && !(key >= 0x70 && key <= 0x87)) {
+            int ext = 0;
+            int scan = MapVirtualKeyA(key, 0);
+            if (scan) {
+                switch (key) {
+                case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27: case 0x28:
+                case 0x2d: case 0x2e: case 0x6f:
+                    ext = 0x1000000;
+                    break;
+                }
+                int code = scan << 16;
+                if (GetKeyNameTextA(code | ext, name, 0x80))
+                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                               shift ? shift_s : g_662be0, name);
+                else if (GetKeyNameTextA(code, name, 0x80))
+                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                               shift ? shift_s : g_662be0, name);
+                else
+                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                               shift ? shift_s : g_662be0, slot08_41C900(id));
+                return g_75fc60;
+            }
+            if (key == 0x6f)
+                sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                           shift ? shift_s : g_662be0, slot08_41C900(id));
+            return g_75fc60;
+        }
+    }
+    if (id >= 0)
+        sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                   shift ? shift_s : g_662be0, slot08_41C900(id));
+    else if (key >= '0' && key <= '9')
+        sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                   shift ? shift_s : g_662be0, (char)key);
+    else if (key >= 'A' && key <= 'Z')
+        sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+                   shift ? shift_s : g_662be0, (char)key);
+    return g_75fc60;
+}
+#endif // !MATCHED_NATIVE
 
 // 0x5BB8A0 — 4-argument reset handler: forward the arguments to the base
 // 0x420BE0 init, then when the +0x1D8 state is 1 and the +0x1460 handle is
@@ -4655,6 +4959,165 @@ fail:
 #pragma function(strcpy)
 #endif // !MATCHED_NATIVE
 
+// 0x5B7D90 — load the saved game <name> as a restored multiplayer game: like
+// 0x5B84F0 (status text, end a running game, create the world, world +0xE4
+// mode 5), then reset the 9 player-slot tables, refill the human/computer
+// slot owners from the comm object and give each world player without a slot
+// the first free one (named after the player; AI players flagged in +0x1095).
+// Starts through 0x5B9430. Failure goes back to the previous screen.
+#ifndef MATCHED_NATIVE
+class T5B7D90Player {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08(int a);
+    char pad_04[0x98 - 0x04];
+    char* name_98;                 // +0x98
+    char pad_9c[0xa2 - 0x9c];
+    unsigned char flag_a2;         // +0xA2
+    int Get_48F970();
+};
+class T5B7D90World {
+public:
+    char pad_00[0x48];
+    short count_48;
+    T5B7D90Player** players_4c;
+};
+class T5B7D90Comm {
+public:
+    int M_42D580(int slot);
+    void M_42D5B0(int slot, int type);
+    void M_42E360(int slot, char* name);
+    int Get2C44_432060();
+    int M_432070(int slot);
+    void M_432430();
+};
+class T5B7D90Panel { public: char* M_4A2060(); };
+class T5B7D90Snd { public: char pad_00[5]; unsigned char busy_5; };
+extern int g_75ff38;
+extern int g_6539ac;
+extern int g_64d4c8;
+extern int g_6645b0, g_6645b4;
+extern unsigned char g_75ff35;
+extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
+extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
+extern char g_662be0[];
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x5B7D90)
+int C_vt62C1E0::M_5B7D90(char* name)
+{
+    char saved[9];
+    char buf[260];
+    int i;
+    int ok;
+    M_5B4420(g_662be0, 0, -1, 0);
+    g_75ff38 = 0;
+    field_1C54 = 0;
+    T5B7D90Panel* prev = (T5B7D90Panel*)g_66EA48.Get_49F620();
+    Hook_421E60();
+    g_6645b0 = 0;
+    g_6645b4 = 0;
+    g_75ff35 = 0;
+    int mode = field_1D8;
+    if (mode == 4 || mode == 6 || mode == 5) {
+        field_1D8 = 0;
+        field_41c->slot_0cc();
+        field_149c = 0;
+        g_66EA48.M_49F960("Game Screen");
+        g_66EA48.M_49F960("Combat Comparison Run Screen");
+    }
+    g_66EA48.M_49F770("Blank Screen", 0);
+    g_66EA48.M_49F960("Status Screen");
+    M_5B44D0(0x44d, 0, -1, 0);
+    if (!M_5B57F0())
+        goto fail;
+    M_5B44D0(0x452, 0, -1, 0);
+    if (field_80)
+        ((T5B7D90Snd*)field_80)->busy_5 = 1;
+    Set9D8_421AC0(1);
+    for (i = 0; i < field_41c->player_count_48; i++)
+        Clear_422240(i);
+    ok = field_41c->Load_0e4(name, 5);
+    g_6539ac = 1;
+    if (field_80)
+        ((T5B7D90Snd*)field_80)->busy_5 = 0;
+    if (!ok) {
+fail:
+        if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
+            g_66EA48.M_49F770(prev->M_4A2060(), 0);
+            g_66EA48.M_49F960("Status Screen");
+            Hook_421EC0();
+            return 0;
+        }
+        M_5B4520();
+        Hook_421EC0();
+        return 0;
+    }
+    field_9DC = 0;
+    switch (Get9AF_421A30()) {
+    case 1:
+        g_64d4c8 = 5000;
+        break;
+    case 2:
+        g_64d4c8 = 7500;
+        break;
+    default:
+        g_64d4c8 = 2500;
+        break;
+    }
+    for (i = 0; i < 9; i++) {
+        Set_422220(i, 0);
+        saved[i] = array_1095[i];
+        array_1095[i] = 0;
+        g_75fdf8[i] = 0;
+        g_75fdec[i] = 0;
+        g_75fde0[i] = 0;
+    }
+    for (i = 1; i < 9; i++) {
+        if (((T5B7D90Comm*)field_1B0)->M_42D580(i) == 2 || ((T5B7D90Comm*)field_1B0)->M_42D580(i) == 4)
+            Set_422220(i, ((T5B7D90Comm*)field_1B0)->M_432070(i));
+    }
+    for (int p = 1; p < ((T5B7D90World*)field_41c)->count_48; p++) {
+        int j;
+        for (j = 1; j < 9; j++) {
+            if (Get_422210(j) == p)
+                goto next;
+        }
+        if (((T5B7D90World*)field_41c)->players_4c[p] == 0)
+            continue;
+        for (j = 1; j < 9; j++) {
+            if (Get_422210(j) <= 0) {
+                Set_422220(j, p);
+                ((T5B7D90Comm*)field_1B0)->M_42E360(j, ((T5B7D90World*)field_41c)->players_4c[p]->name_98);
+                if (!((T5B7D90World*)field_41c)->players_4c[p]->Get_48F970()) {
+                    array_1095[j] = 1;
+                    ((T5B7D90Comm*)field_1B0)->M_42D5B0(j, 3);
+                } else if (((T5B7D90World*)field_41c)->players_4c[p]->flag_a2) {
+                    ((T5B7D90Comm*)field_1B0)->M_42D5B0(j, 3);
+                    array_1095[j] = 1;
+                } else {
+                    ((T5B7D90Comm*)field_1B0)->M_42D5B0(j, 4);
+                }
+                break;
+            }
+        }
+        if (!((T5B7D90World*)field_41c)->players_4c[p]->Get_48F970())
+            ((T5B7D90World*)field_41c)->players_4c[p]->v08(1);
+    next:;
+    }
+    slot_005(((T5B7D90Comm*)field_1B0)->Get2C44_432060());
+    ((T5B7D90Comm*)g_664520)->M_432430();
+    g_75ff35 = 1;
+    strcpy(buf, name);
+    char* dot = sub_5FF4EC(buf, '.');
+    if (dot)
+        *dot = 0;
+    M_5B1560(0);
+    return M_5B9430();
+}
+#pragma function(strcpy)
+#endif // !MATCHED_NATIVE
+
 // 0x5B81B0 — start the scenario <name> (copied into +0x1254): drop the
 // "Scenario Editor Screen", set state 0; in campaign-test mode hand the
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
@@ -5552,6 +6015,131 @@ int C_vt62C1E0::M_5B9430()
 }
 #undef GAME_5B9430
 #undef WORLD_5B9430
+#endif // !MATCHED_NATIVE
+
+// 0x5B9740 — chat cheat codes: lower-case player `player`'s chat line, decode
+// it through 0x41B700 and compare it with the encoded cheat strings; a hit
+// hands its code (0x64..0x7C) to the world (0x5CD1A0, current player) and
+// returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
+// nothing works unless option +0x9AE (cheats) is set.
+#ifndef MATCHED_NATIVE
+class T5B9740World { public: int Cheat_5CD1A0(int code); };
+extern "C" char* __cdecl sub_60020F(char* s);       // _strlwr
+int __cdecl sub_41B700(char* a1, char* a2, int a3);
+#pragma intrinsic(strcpy)
+class Cv_5B9740 : public C_vt62C1E0 {   // TU-local view: keeps the shared header unchanged
+public:
+    int Cheat_5B9740(int player, char* text);
+};
+MATCH_FUNC(0x5B9740)
+int Cv_5B9740::Cheat_5B9740(int player, char* text)
+{
+    char buf[0x200];
+    char line[0x100];
+    if (!text || player < 0 || player >= field_41c->player_count_48)
+        return 0;
+    strcpy(line, text);
+    sub_60020F(line);
+    sub_41B700(line, buf, 0x200);
+    if (!Get9AE_421800())
+        return 0;
+    if (!strcmp(buf, "#L %% 43#LdWdWAm%%") && Get9A9_4217B0()) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x72);
+        return 1;
+    }
+    if (Get9A9_4217B0()) {
+        if (!strcmp(buf, "*_+!hx3CcW \?>Amhx ^@)")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x69);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^1")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6a);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^2")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6b);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^3")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6c);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^4")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6d);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^5")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6e);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^6")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x6f);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^7")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x70);
+            return 1;
+        }
+        if (!strcmp(buf, " ^%^%%w>Am\?>%^8")) {
+            ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x71);
+            return 1;
+        }
+    }
+    if (!strcmp(buf, " ^%^ 1$%c#L ^@)Am%%AmAmdW1$")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x7c);
+        return 1;
+    }
+    if (!strcmp(buf, "@)%^43 \?>%^ ::%^_j  ^_j%%dW  ^@)#L1$ %^dW")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x7a);
+        return 1;
+    }
+    if (!strcmp(buf, "#L +!%^&TAm  ^@)Am %c%^dWcWAm:: @)Amhx\?>")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x7b);
+        return 1;
+    }
+    if (!strcmp(buf, "43#L%cw>::43#L%cw>::43#L%cw>::")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x73);
+        return 1;
+    }
+    if (!strcmp(buf, "%%Am1$#L1ZdW")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x74);
+        return 1;
+    }
+    if (!strcmp(buf, "dWhx ^_j%%hx+! 43%^dW\?>Am%%1$")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x64);
+        return 1;
+    }
+    if (!strcmp(buf, "3C@)AmAm1$Am 1$ ^AmhxcW }{#L%c%c::'1$")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x66);
+        return 1;
+    }
+    if (!strcmp(buf, "%%%^*_#LdW @)%^%^\?>")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x67);
+        return 1;
+    }
+    if (!strcmp(buf, "+!_j%c*_Am%%}{hx3CcW")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x65);
+        return 1;
+    }
+    if (!strcmp(buf, "%%%^3CcW %^dW")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x68);
+        return 1;
+    }
+    if (!strcmp(buf, "hxAm1Z#L1$")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x77);
+        return 1;
+    }
+    if (!strcmp(buf, "%chx%%3C%^")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x75);
+        return 1;
+    }
+    if (!strcmp(buf, "w>%^+!%^")) {
+        ((T5B9740World*)field_41c)->Cheat_5CD1A0(0x76);
+        return 1;
+    }
+    return 0;
+}
+#pragma function(strcpy)
 #endif // !MATCHED_NATIVE
 
 // 0x5B9DF0 — leave a game for the menus: show the blank screen, restore the

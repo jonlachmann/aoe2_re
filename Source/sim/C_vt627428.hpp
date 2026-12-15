@@ -188,6 +188,10 @@ public:
     void M_530FA0();
     void M_531050();
     void Reset_52D170();
+    void SetState_52DD40(unsigned char st);
+    void Base_533B00(unsigned char st);
+    int Load_52D630(int fd, int a2);
+    int Init_52D2E0(struct Master52D2E0* m, class Owner531120* o, float x, float y, float z);
     void M_530770();
     void Cancel_52F320();
     float Cost_531F60(float x, float y, float a3, float a4);
@@ -197,7 +201,7 @@ public:
     char M_52F5D0(float amt);
     bool M_534940(S534940Target* target, int a2);
     bool sub_434FB0(S534940Target* target, int a2);
-    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, int zero, S534940Target* target);
+    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, S534940Target* target);
     void M_52F510();
     int Vt_52F700(short* a, short* b, short* c, char* d, int e);
     int M_531B50(int a1);
@@ -240,10 +244,11 @@ public:
     void M_530360(C_vt627428* a1);
     void M_5303E0(C_vt627428* a1);
     void M_5306A0();
+    int M_530460(class Unit530460* u, float x, float y);
     char M_52DBA0(float a1);
     void M_52F840();
     void M_52DB00();
-    bool Vt_52E420();
+    char Vt_52E420();
     void Vt_52EFF0(float v, char id);
     void Vt_52F850(int a1);
     void Vt_52F7F0(void* src);
@@ -288,10 +293,18 @@ public:
     void Work_536E80(C_vt627428* t, unsigned char mode);
     int Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0, float x1, float y1,
                     class Map531550* map, C_vt627428* last, float* angle, int* count);
+    int M_536450(C_vt627428* from);
+    void M_5350A0();
+    void MakeAI_535EE0();
+    char Splash_536730(float x, float y, float z, int a4, C_vt627428* skip, C_vt627428* target);
+    void SetState_533B00(unsigned char state);
+    void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class C_vt61E328* a5, int a6);  // C_vt627844 slot +0x78
     int M_538470(int a1, int a2);
     char Spawn_534770(float x, float y, float z, int a4);
     char Base_435170(float x, float y, float z, int a4);
     void SetOwner_534580(class Owner531120* p);
+    void SetOwner_52EDA0(class Owner531120* p);
+    void Save_52EAF0(int fd);
     void Base_408960(class Owner531120* p);
     void M_527680();
     void M_5275B0();

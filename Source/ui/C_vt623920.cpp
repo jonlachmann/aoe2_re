@@ -271,21 +271,22 @@ char C_vt623920::M_4C3F70(S4C3Row* a1, int x, int y)
 // map objects; each +0x74 table is indexed by pi, and the resulting entry's
 // +0x6E short terrain selects the +0x60 float-table array.
 //
-// WIP: 304 vs 290 bytes, logic/tile indexing correct. Original keeps y0 in
-// edx, x1 in [esp+0x20], y1 in [esp+0x10], x0 in [esp+0x14], the +0x4C array
-// cursor in [esp+0x1C] with i in eax and n in esi, farr in [esp+0x24], and a
-// running tile offset esi += 0x1C; ours rotates those locals/registers and
-// recomputes the tile address. Tried declaration order y1,x1,x0,y0 and
-// tiles[yy][xi]; no change to the allocation phase.
+// WIP (288 vs 290). Fixed a logic bug: the colour is written only when the
+// terrain entry is > the 0.0f constant (`test ah,0x41`), not when != it.
+// permute (132 -> 42 lines) found the definition order below. Left: the
+// player search keeps n in esi, i in eax and the cursor on the stack, and
+// the found arm re-indexes field_4c[i]; ours keeps i on the stack and the
+// cursor in edi (also farr/x1 swap arg-slot homes). Tried field_4c[i] in
+// the found arm, index-only loops, a separate i<n test after the loop.
 WIP_FUNC(0x4C3FD0)
 void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
 {
-    int y1 = y + r;
-    int x1 = x + r;
-    int x0 = x - r;
     int y0 = y - r;
     S4C3Map* m = map_38;
+    int y1 = y + r;
+    int x0 = x - r;
     float* farr = 0;
+    int x1 = r + x;
     int n = m->field_48;
     if (n > 0)
     {
@@ -320,9 +321,8 @@ void C_vt623920::M_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
             if (farr != 0)
             {
                 unsigned char terr = tiles[yy][xi].terrain;
-                if (farr[terr] == g_61c584)
-                    continue;
-                ((unsigned char**)(void*)pool_2c)[yy][xi] = colour;
+                if (farr[terr] > g_61c584)
+                    ((unsigned char**)(void*)pool_2c)[yy][xi] = colour;
             }
         }
     }

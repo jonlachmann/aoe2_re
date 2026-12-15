@@ -55,6 +55,9 @@ public:
     void M_539C80();
     void M_53A1C0(int unused);
     void M_53BD10(int a, int b);
+    int Hotkey_53A960(int id);          // 0x53A960 unit-command hotkey (row 3)
+    int Hotkey_53AE30(int id);          // 0x53AE30 train/build hotkey
+    int Hotkey_53B3D0(int id);          // 0x53B3D0 game-screen command hotkey
     int M_53B9E0(int* row, int key, int a3, int ctrl, int shift); // clear the hotkey already using key
     // 0x4645A0 / 0x464610 are T463320 methods (gfx/T463320.cpp).
 };

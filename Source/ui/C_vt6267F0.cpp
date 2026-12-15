@@ -24,6 +24,194 @@ extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strn
 extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // strncmp
 #endif
 
+// 0x51C320 — ctor ("Select Scenario Screen", vtable 0x6267F0): screen base
+// 0x4B9B30, child slots cleared (0x51C790), the "MP Setup Screen" looked up,
+// background "scr2"/0xC384; title, scenario list (+0x7F0..+0x7FC geometry;
+// shorter when the 0x4217B0 option is on) with its scroll bar and caption,
+// the difficulty drop-down (0x4217B0 only), OK/cancel/help buttons, fill and
+// select, then the tab ring; OK is disabled when nothing is selected.
+#ifndef MATCHED_NATIVE
+class T51C320List {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
+    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b();
+    virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
+    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
+    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
+    virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b();
+    virtual void s3c(); virtual void s3d();
+    virtual void SetText_F8(int id);                              // +0xF8
+    void M_4BD680(int lines);
+    int M_4BD3E0();
+};
+class T51C320Panel {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05();
+    virtual void SetBevel_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                             int a8, int a9, int a10, int a11, int a12, int a13); // +0x18
+    void SetHelp_4A21B0(int id, int a2);
+    void M_4AF980(int disabled);
+    char pad_04[0x2a8 - 4];
+    int field_2a8;                // +0x2A8 hotkey
+    int field_2ac;
+    int field_2b0;
+    int field_2b4;
+};
+class T51C320Drop {
+public:
+    void M_4B2AD0();
+    int M_4B2940(int text, int value);
+    int M_4B2A10(int v);
+    void M_4B2810(int v);
+};
+class B51C320 {                   // real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
+public:
+    virtual void vslot_00(int a1);
+    B51C320(char* name);          // 0x4B9B30
+    ~B51C320();                   // 0x4B9B50
+    int M_4A23E0(int dd, int a2, char* name, int id, int a5, int a6, int a7, int a8, int a9, int a10);
+    void Set_4A39C0(int a, int b);
+    void SetInt_4A39E0(int v);
+    void SetupShadowArea_4A2D50(int force);
+    void SetF8_4A3410(int a, int b);
+    int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
+    int M_4A55F0(void* out, T51C320List* list, int a3);
+    int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+                 int a9, int a10, int a11);
+    int M_4A4ED0(void* parent, void* out, int a3, int a4, int x, int y, int w, int h, int font);
+    void SetCurrChild_4A1DD0(void* child);
+    char pad_04[0x14 - 4];
+    int field_14;                 // +0x14
+    char pad_18[0xdc - 0x18];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0xf8 - 0xe0];
+    int field_f8;                 // +0xF8
+    char pad_fc[0x7e4 - 0xfc];
+};
+class C_vt6267F0_51C320 : public B51C320 {
+public:
+    virtual void vslot_00(int a1);
+    C_vt6267F0_51C320();
+    void Reset_51C790();
+    void Fill_51CD10();
+    void M_51CE40();
+    void Select_51CE60();
+    void Tabs_51CF50();
+    void* field_7e4;              // +0x7E4
+    void* field_7e8;              // +0x7E8
+    void* field_7ec;              // +0x7EC
+    int field_7f0;                // +0x7F0 list x
+    int field_7f4;                // +0x7F4 list y
+    int field_7f8;                // +0x7F8 list w
+    int field_7fc;                // +0x7FC list h
+    T51C320List* field_800;       // +0x800
+    void* field_804;              // +0x804
+    int field_808;
+    void* field_80c;
+    void* field_810;
+    int field_814;                // +0x814
+    char pad_818[0x834 - 0x818];
+    void* field_834;              // +0x834
+    T51C320Panel* field_838;      // +0x838
+    T51C320Panel* field_83c;      // +0x83C
+    T51C320Panel* field_840;      // +0x840
+    int field_844;
+    void* field_848;              // +0x848
+    T51C320Drop* field_84c;       // +0x84C
+    int field_850;                // +0x850
+};
+MATCH_FUNC(0x51C320)
+C_vt6267F0_51C320::C_vt6267F0_51C320()
+    : B51C320("Select Scenario Screen")
+{
+    Reset_51C790();
+    field_850 = 0;
+    field_834 = (void*)g_66EA48.M_49F630("MP Setup Screen");
+    int dd = g_6645c4->field_6c;
+    if (!M_4A23E0(dd, 0, "scr2", 0xc384, 1, 0, 0, 0, 0, 1)) {
+        field_dc = 1;
+        return;
+    }
+    Set_4A39C0(0, 0);
+    SetInt_4A39E0(0);
+    SetupShadowArea_4A2D50(0);
+    SetF8_4A3410(0x280, 0x1e0);
+    if (!M_4A4570(this, &field_7e4, 0x25fa, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
+        return;
+    field_7f8 = 0x1f4;
+    field_7f0 = 0x46;
+    field_7f4 = 0x46;
+    if (g_6645c4->Get9A9_4217B0())
+        field_7fc = 0x122;
+    else
+        field_7fc = 0x15c;
+    if (!M_4A5230(this, &field_800, field_7f0, field_7f4, field_7f8, field_7fc, 0xb))
+        return;
+    field_800->M_4BD680((field_7f8 - 0x3c) * field_14 / field_f8);
+    field_800->SetText_F8(0x25fd);
+    if (!M_4A55F0(&field_804, field_800, 0x14))
+        return;
+    ((T51C320Panel*)field_804)->SetHelp_4A21B0(-1, -1);
+    if (!M_4A4570(this, &field_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
+        return;
+    if (g_6645c4->Get9A9_4217B0()) {
+        if (!M_4A4570(this, &field_848, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
+            return;
+        if (!M_4A4ED0(this, &field_84c, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
+            return;
+        field_84c->M_4B2AD0();
+        field_84c->M_4B2940(0x2bd4, 4);
+        field_84c->M_4B2940(0x2bd3, 3);
+        field_84c->M_4B2940(0x2bd2, 2);
+        field_84c->M_4B2940(0x2bd1, 1);
+        field_84c->M_4B2940(0x2bd0, 0);
+        int level = g_6645c4->Get_422320();
+        if (level < 0 || level > 4) {
+            level = 3;
+            g_6645c4->Set_422330(level);
+        }
+        g_6645c4->Set9BE_421C20(level);
+        field_84c->M_4B2810(field_84c->M_4B2A10(level));
+    }
+    if (!M_4A3D40(this, &field_838, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+        return;
+    field_838->SetHelp_4A21B0(0x7531, -1);
+    if (!M_4A3D40(this, &field_83c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+        return;
+    field_83c->SetHelp_4A21B0(0x7532, -1);
+    T51C320Panel* b = field_83c;
+    b->field_2a8 = 0x1b;
+    b->field_2ac = 0;
+    b->field_2b0 = 0;
+    b->field_2b4 = 0;
+    if (!M_4A3D40(this, &field_840, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+        return;
+    field_840->SetBevel_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    Fill_51CD10();
+    field_814 = 1;
+    Select_51CE60();
+    M_51CE40();
+    Tabs_51CF50();
+    SetCurrChild_4A1DD0(field_800);
+    if (field_800->M_4BD3E0() == -1) {
+        field_838->M_4AF980(1);
+        SetCurrChild_4A1DD0(field_83c);
+    }
+}
+#endif
+
 class Td51c810 {
 public:
     void Other_51c810();

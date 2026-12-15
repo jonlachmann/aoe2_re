@@ -118,6 +118,280 @@ extern unsigned char g_6642f0;
 extern int g_664510;
 extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
+// 0x41C330 — base game destructor body: save the options to the registry,
+// close the profile log, delete the owned subsystems, restore the screen-saver
+// settings, close the help window and free the DLL / sound tables.
+#ifndef MATCHED_NATIVE
+class T41C330Reg { public: void M_4BDF50(int a, const char* s, int v); void D_4BDF10(); };
+class T41C330Cfg {
+public:
+    char pad_00[0x410];
+    int lib_410;                  // +0x410
+    char pad_414[0x8cc - 0x414];
+    int scroll_8cc;               // +0x8CC
+    char pad_8d0[0x8e0 - 0x8d0];
+    short mouse_8e0;              // +0x8E0
+    char pad_8e2[0x8f4 - 0x8e2];
+    int screen_8f4;               // +0x8F4
+    short detail_8f8;             // +0x8F8
+};
+class T41C330Del { public: virtual void Del(int flags); };
+class T41C330World { public:
+#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10)
+#undef V4
+    virtual void v44();
+    virtual void Del_B4(int flags);   // +0xB4
+};
+class T41C330Profile { public: void Save_464A30(char* name); void D_464980(); };
+class T41C330Log { public: void D_4CFB00(); };
+class T41C330Help { public: void D_45FA20(); };
+class T41C330Mouse { public: void D_48A5D0(); };
+class T41C330Comm { public: void D_426110(); };
+class T41C330Map { public: void D_45DE90(); };
+class T41C330Snd { public: void D_51EAE0(); };
+class T41C330G50c { public: void D_438F00(); };
+class T41C330G524 { public: void D_422A40(); };
+class T41C330Any { public: void D_4CFB00(); void D_464980(); void D_45FA20(); void D_48A5D0();
+    void D_438F00(); void D_426110(); void D_422A40(); void D_45DE90(); void D_4BDF10(); void D_51EAE0(); };
+struct T41C330Rec { int obj; int a; int b; };
+class V41C330 {
+public:
+    void* vtbl;
+    char pad_04[0x1c - 4];
+    T41C330Profile* profile_1c;   // +0x1C
+    T41C330Log* log_20;           // +0x20
+    T41C330Cfg* cfg_24;           // +0x24
+    void* hwnd_28;                // +0x28
+    char pad_2c[0x34 - 0x2c];
+    int pal_34;                   // +0x34
+    void* handle_38;              // +0x38
+    char pad_3c[0x54 - 0x3c];
+    int spi_54;                   // +0x54
+    int spi_58;                   // +0x58
+    char pad_5c[0x68 - 0x5c];
+    T41C330Map* map_68;           // +0x68
+    int dd_6c;                    // +0x6C
+    char pad_70[0x78 - 0x70];
+    short nsnd_78;                // +0x78
+    char pad_7a[0x7c - 0x7a];
+    T41C330Snd** snd_7c;          // +0x7C
+    char pad_80[0x1b0 - 0x80];
+    T41C330Comm* comm_1b0;        // +0x1B0
+    char pad_1b4[0x1c8 - 0x1b4];
+    T41C330Del* obj_1c8;          // +0x1C8
+    T41C330Del* obj_1cc;          // +0x1CC
+    char pad_1d0[0x1d4 - 0x1d0];
+    T41C330Reg* reg_1d4;          // +0x1D4
+    int mode_1d8;                 // +0x1D8
+    char pad_1dc[0x1e8 - 0x1dc];
+    T41C330Mouse* mouse_1e8;      // +0x1E8
+    char pad_1ec[0x208 - 0x1ec];
+    short nrec_208;               // +0x208
+    char pad_20a[0x20c - 0x20a];
+    int rec_20c;                  // +0x20C 12-byte records {obj, ?, ?}
+    char pad_210[0x41c - 0x210];
+    T41C330World* world_41c;      // +0x41C
+    char pad_420[0x9cc - 0x420];
+    float speed_9cc;              // +0x9CC
+    char pad_9d0[0xb48 - 0x9d0];
+    int help_b48;                 // +0xB48
+    char pad_b4c[0x108c - 0xb4c];
+    float speed_108c;             // +0x108C
+    int diff_1090;                // +0x1090
+    char pad_1094[0x10a0 - 0x1094];
+    T41C330Help* help_10a0;       // +0x10A0
+    int M_409A10();               // 0x409A10 (C_vt61C62C method)
+    char* Str_41C920(int id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
+    void Dtor_41C330();
+};
+extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
+extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* h);
+extern "C" __declspec(dllimport) void* __stdcall FindWindowA(const char* cls, const char* name);
+extern "C" __declspec(dllimport) long __stdcall SendMessageA(void* h, unsigned int msg, unsigned int w, long l);
+extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* h);
+extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned int a, unsigned int b, void* c, unsigned int d);
+extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
+typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
+extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
+extern int __cdecl sub_5FCA14_ftol();
+extern void* g_664580;
+extern T41C330G50c* g_66450c;
+extern T41C330G524* g_664524;
+extern void* g_664514_41C330;
+extern void* g_6645c4_41C330;
+// WIP: one SIB operand order left: the +0x20C record loop reads
+// [eax+esi] (table base + strength-reduced offset), ours [esi+eax]. Tried
+// rec[i].obj, int-typed table + 12*i (both orders), ((int*)t)[3*i], explicit
+// byte offset, while/for, cached h, inline accessors; all identical.
+WIP_FUNC(0x41C330)
+void V41C330::Dtor_41C330()
+{
+    V41C330* v = this;
+    char help[0x100];
+    char name[260];
+    v->vtbl = (void*)0x61df78;
+    if (v->map_68)
+        v->reg_1d4->M_4BDF50(1, "Screen Size", v->cfg_24->screen_8f4);
+    v->reg_1d4->M_4BDF50(1, "Graphics Detail Level", v->cfg_24->detail_8f8);
+    v->reg_1d4->M_4BDF50(1, "Rollover Text", v->help_b48 ? 1 : 2);
+    if (v->cfg_24->mouse_8e0 == 2)
+        v->reg_1d4->M_4BDF50(1, "Mouse Style", 2);
+    else
+        v->reg_1d4->M_4BDF50(1, "Mouse Style", 1);
+    v->reg_1d4->M_4BDF50(1, "Game Speed", (int)(v->speed_108c * 10.0f));
+    v->reg_1d4->M_4BDF50(1, "MP Game Speed", (int)(v->speed_9cc * 10.0f));
+    v->reg_1d4->M_4BDF50(1, "Difficulty", v->diff_1090 + 1);
+    v->reg_1d4->M_4BDF50(1, "Scroll Speed", v->cfg_24->scroll_8cc);
+    if (g_664580) {
+        sub_5FCD00(g_664580);
+        g_664580 = 0;
+    }
+    {
+        T41C330Any* p = (T41C330Any*)v->log_20;
+        if (p) {
+            ((T41C330Any*)p)->D_4CFB00();
+            sub_5F90B0(p);
+            v->log_20 = 0;
+        }
+    }
+    if (v->profile_1c) {
+        int n = M_409A10();
+        if (n > 0)
+            ((Sprintf3_41C330)sub_5FCE14_sprintf)(name, "player%d.nfo", n);
+        else
+            strcpy(name, "player.nfo");
+        v->profile_1c->Save_464A30(name);
+        T41C330Any* p = (T41C330Any*)v->profile_1c;
+        if (p) {
+            p->D_464980();
+            sub_5F90B0(p);
+        }
+        v->profile_1c = 0;
+    }
+    v->mode_1d8 = 0;
+    if (v->world_41c) {
+        v->world_41c->Del_B4(1);
+        v->world_41c = 0;
+    }
+    {
+        T41C330Any* p = (T41C330Any*)v->help_10a0;
+        if (p) {
+            ((T41C330Any*)p)->D_45FA20();
+            sub_5F90B0(p);
+            v->help_10a0 = 0;
+        }
+    }
+    {
+        T41C330Any* p = (T41C330Any*)v->mouse_1e8;
+        if (p) {
+            ((T41C330Any*)p)->D_48A5D0();
+            sub_5F90B0(p);
+            v->mouse_1e8 = 0;
+        }
+    }
+    if (g_664514_41C330) {
+        sub_5F90B0(g_664514_41C330);
+        g_664514_41C330 = 0;
+    }
+    {
+        T41C330Any* p = (T41C330Any*)g_66450c;
+        if (p) {
+            ((T41C330Any*)p)->D_438F00();
+            sub_5F90B0(p);
+            g_66450c = 0;
+        }
+    }
+    {
+        T41C330Any* p = (T41C330Any*)v->comm_1b0;
+        if (p) {
+            ((T41C330Any*)p)->D_426110();
+            sub_5F90B0(p);
+            v->comm_1b0 = 0;
+        }
+    }
+    {
+        T41C330Any* p = (T41C330Any*)g_664524;
+        if (p) {
+            ((T41C330Any*)p)->D_422A40();
+            sub_5F90B0(p);
+            g_664524 = 0;
+        }
+    }
+    if (v->rec_20c) {
+        for (int i = 0; i < v->nrec_208; i++) {
+            if (*(int*)(v->rec_20c + 12 * i))
+                DeleteObject(*(void**)(v->rec_20c + 12 * i));
+        }
+        sub_5F90B0((void*)v->rec_20c);
+        v->rec_20c = 0;
+    }
+    ((C_vt61DF78*)this)->M_41EB60();
+    g_66EA48.M_49F960("Blank Screen");
+    {
+        T41C330Any* p = (T41C330Any*)v->map_68;
+        if (p) {
+            ((T41C330Any*)p)->D_45DE90();
+            sub_5F90B0(p);
+            v->map_68 = 0;
+        v->dd_6c = 0;
+        }
+    }
+    if (v->spi_54)
+        SystemParametersInfoA(0x11, 1, 0, 2);
+    if (v->spi_58)
+        SystemParametersInfoA(0x55, 1, 0, 2);
+    if (v->pal_34) {
+        g_66EA48.M_49FE00(v->pal_34);
+        v->pal_34 = 0;
+    }
+    {
+        T41C330Any* p = (T41C330Any*)v->reg_1d4;
+        if (p) {
+            ((T41C330Any*)p)->D_4BDF10();
+            sub_5F90B0(p);
+            v->reg_1d4 = 0;
+        }
+    }
+    if (v->handle_38) {
+        CloseHandle(v->handle_38);
+        v->handle_38 = 0;
+    }
+    g_6645c4_41C330 = 0;
+    if (v->hwnd_28)
+        DestroyWindow(v->hwnd_28);
+    Str_41C920(0x3eb, help, 0x100);
+    if (help[0]) {
+        void* h = FindWindowA("MS_WINHELP", help);
+        if (h)
+            SendMessageA(h, 0x10, 0, 0);
+    }
+    if (g_664510 && g_664510 != v->cfg_24->lib_410) {
+        FreeLibrary((void*)g_664510);
+        g_664510 = 0;
+    }
+    if (v->obj_1c8) {
+        v->obj_1c8->Del(1);
+        v->obj_1c8 = 0;
+    }
+    if (v->obj_1cc) {
+        v->obj_1cc->Del(1);
+        v->obj_1cc = 0;
+    }
+    if (v->snd_7c) {
+        for (int i = 0; i < v->nsnd_78; i++) {
+            T41C330Any* p = (T41C330Any*)v->snd_7c[i];
+            if (p) {
+                p->D_51EAE0();
+                sub_5F90B0(p);
+            }
+        }
+        sub_5F90B0(v->snd_7c);
+    }
+}
+#endif
+
 MATCH_FUNC(0x41C920)
 char* C_vt61DF78::slot09_41C920(int id, char* buf, int len)
 {

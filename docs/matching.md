@@ -656,3 +656,91 @@ with notes in the source.
   to coalescing. Definition order of spilled sprintf-argument locals matters (brute-force the orders).
 - C2 tools, second trial: ralog pins the gap (a CSE temp coloured before `this`; a missing round-robin pick
   located) but its lack of variable names makes it hard to act on. sched.sh skips ctors (`??0` filter).
+
+## Lessons from the range agents (waves 2-4, 2026-12-15)
+
+Process
+- Adding ANY member declaration to a shared class header can flip a MATCH in another TU that includes it
+  (VC6 per-TU state): two non-virtual decls in `C_vt62C1E0.hpp` broke 0x556D50 in `C_cluster_456360.cpp`.
+  Put new methods on TU-local derived view classes, or run match.py on every includer.
+- TU position matters beyond EH states: 0x54FED0 gets its shared EH epilogue only after 0x54FD40..0x54FDB0;
+  0x548BC0's arms match only after 0x548870; 0x47FE40's `height * width` operand order is exact only as the
+  first function in its TU. Keep functions in their owning TU in address order.
+- Decode switch jump tables before blaming registers: 0x537F70 was missing `case 136`; 0x54CAB0's inner
+  switches were mapped to the wrong states.
+- check_calls does not check vtable slot offsets (a view had `Done_360` at +0x364 and passed everything).
+- Check `push` immediates for swapped arguments (a swapped `calloc(0xC,1)` hid in 0x41A760's layout diff),
+  and check `[esp+X]` against push depth: a "reload from the arg slot" diff was the wrong argument (0x5E3D90).
+- To iterate on a body whose catalog size is wrong, put a private `data/size_overrides.json` in the scratch dir.
+- Never use `volatile` to force codegen in a promoted body; it is only a WIP stand-in.
+
+Loops
+- VC6 rotates for/while(cond)/do/goto loops. `while (1) { ...; if (!c) break; ... }` (or `...; if (more)
+  continue; return x;`) keeps a single top test (0x4A6A50, 0x4B4400, 0x5BC8A0); an end-marker read loop
+  wants `return`, not `break` (0x4057F0).
+- `for` wrapped in `if (n > 0)` loads n into a register; a plain `for (i = 0; i < n; i++)` keeps the
+  in-memory compare (0x534FB0/0x535020).
+- Box loops with a speculative next-row load: `for (p = &rows[y0][x0], j = y0; j <= y1; j++,
+  p = &rows[j][x0]) for (i = x0; i <= x1; i++, p++)` (0x4C2790, 0x4C26C0, 0x4CB0E0).
+- Index small record arrays (`m->cost[k].flag`) to get the strength-reduced pointer at the tested field.
+- VC6 folds a loop variable to a constant inside `if (j == 6)`; writing `[j-1]`/`[j]` there reproduces an
+  extra pointer (0x4D2900). `while (d > 3) d -= 3;` gives closed-form `q*4 - q` (0x4C0910).
+- One plain zeroing loop over two arrays gives `rep stosd` with no stosb tail; memset adds the tail (0x5E1F30).
+  Single-array clears of <=5 elements unroll with a fresh zero register.
+
+Tails, cross-jumps, block layout
+- Short (<=20 byte) tails duplicated with different registers are dupB copies of one exit: write `break`
+  to the shared tail (0x584AC0, 0x4B6560).
+- Tails the original does NOT merge: give each its own block-scoped buffer (0x4990E0); two identical case
+  bodies on a dec-chain switch were two source bodies VC6 merged (0x4999B0).
+- An explicit `continue` after the call in the else arm moves a shared tail into the later block (0x497620).
+- A goto into an if arm reproduces a fall-off block shared by two branches (0x536730).
+- Entry pushes with a shared epilogue: duplicate the final tail + `return;` per arm, else VC6 shrink-wraps
+  the pushes (0x5D9410). An early `f(); return;` can force an early callee-saved save (0x4B4030).
+- In unit-action Update bodies the inner status-switch case order (body-address order, `break` in every
+  arm) is the main block-layout lever (0x5409A0, 0x542E00).
+- Hoist a shared global load above a test by giving the condition its own early-return exit (0x5C7840).
+
+Registers and locals
+- Reading a member directly instead of caching it in a local fixes many eax/ecx swaps (0x53DAC0, 0x5A9780,
+  0x4C9C30); the reverse also holds, so try both. After a memcpy through void* the original re-reads (0x436E70).
+- Call arguments put in locals in the original's load order fix register roles downstream (0x5C73C0,
+  0x51C320). One-use named locals (`int t = v; Contains(t);`) steer round-robin picks; count them with
+  `ralog.sh -l`.
+- Inline wrappers/getters fix rotations: owner method (`world->Make(...)`, 0x47F030), world getter
+  (0x419B20), field getter for fld/fstp vs mov (`static inline float LenP(P* p)`, 0x4A7CC0), float setters
+  (`Set(g, o->x, o->y, o->z)`), cross-link setters (0x505C60), null-checked count helper (0x52E420 family).
+- `short v = p ? p->f : -1;` shares the -1 register; `x = !(v & 1) ? 1 : a4;` gives `mov eax,1; je;
+  mov eax,a4` while if/assign hoists x into a callee-saved register.
+- Address-taken locals: at function scope VC6 reloads pointer fields after storing through them, at block
+  scope it doesn't (0x5D03F0); function-scope out-params stop dead-param-home reuse; a frame 4 bytes short
+  can be two locals the source shared (0x5E4E80). Reassigning a dead param (`fa = ...`) reproduces its reuse
+  as a local (0x534C10).
+- A callee-saved register left un-restored after an inner block: look for `outer = Add(...)` (0x497620).
+- A zero-initialising ctor on a local struct gives immediate `mov [esp+x],0` stores (0x52D630).
+
+Return types and signatures
+- Returning a null pointer param on an early path: `return (int)a1;` (0x593D30). A scratch-register miss at
+  the end of a "void" function can mean it returns the last call's result (0x5E2760). `and reg,0x80` means
+  an `unsigned char` return (0x416E20). `test; ja/jbe` on flag masks is an unsigned `> 0` compare (0x4A7140).
+- A float passed through a param declared `int` gives store-to-home-then-push (0x534E10).
+
+x87
+- A value kept on the x87 stack across non-destructive uses is a `double` local (0x49CEE0, 0x4A70C0).
+- Float literals instead of rdata float globals fix scheduling (0x477AA0); `x*c + c` with the same constant
+  folds to `(x+1)*c`, so use a literal for one and the global for the other.
+- Dot products: brute-force the 48 term/operand orders (0x5CFDF0). Footprint bounds: re-read `field_08` in
+  each expression and use int locals (0x52DD40). `(int)ceil((double)a/b)` through a static inline with an int
+  parameter gives the fild-from-spill shape. Keep `rand()*t*c1*c2 + t` unfactored via a named float.
+
+Ctors and EH
+- Ctor stores all before the vptr: mem-init list, inline member ctors for embedded vectors, and
+  `__declspec(novtable)` on a split base sharing the vtable (0x411D20). Inline-ctor sub-objects reschedule
+  stores (0x52CD90).
+- An EH frame with no state stores: a dead call (`if (0) f();`) in an inline helper used in the mem-init
+  list (0x4108D0).
+- `__forceinline` is refused above the inline budget (>=1000); nest forced helpers to get the nested budget.
+
+Pragmas
+- `#pragma function(strcmp)` affects every later function in the TU; pair intrinsic/function locally.
+  Per-function `#pragma optimize("s",on)` stops loop rotation but changes tails; don't use it.

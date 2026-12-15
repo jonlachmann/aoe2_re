@@ -324,6 +324,7 @@ public:
 };
 // Only diff: the original gives the read branch its own EH epilogue (no jmp to
 // a shared exit); if/else, early return, negated test and pragmas all merge it.
+// Also tried: goto/label exits, two independent ifs, VC6 SP3 (same 144 bytes).
 WIP_FUNC(0x402D50)
 T_402D50::T_402D50(int fd, int a2) : BAct(fd, a2, 1)
 {

@@ -185,6 +185,215 @@ void C_vt6291AC_54B210::M_54B270(char a)
         SetCode_5C(3);
 }
 
+// 0x54B9D0 — vtable update (gatherer-style action): drop vanished/dead
+// targets; a target now owned by the unit's own player ends the action
+// (state 1, sound 0x1FB unless +0x3C, returns 4); 11/4/8 wait on the +0x34
+// move with a 0.5 s retry timer (+0x2C), 6 works the target via unit slot
+// +0x2F0 (-> 0x64), 101 picks 4 or 2, 13 plays 0x1F9 and returns 3.
+// WIP: full size, only block layout differs: the end-of-switch `xor al,al;
+// pop esi; ret` lands after case 11's SetState(4) (ours) instead of after
+// case 8's SetState(8) at 0x54BC51 (dupB move-up target), shifting the case
+// 11 jumps. Tried break/return mixes, goto-shared SetState(2)/(8), if/else
+// timers, case reorder, an explicit default arm.
+#ifndef MATCHED_NATIVE
+class T54B9D0List {
+public:
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual unsigned char State_10();
+};
+class T54B9D0World {
+public:
+    char pad_00[0xa8];
+    float dt_a8;                  // +0xA8
+    struct T54B9D0Unit* GetObject_5EA420(int id);
+};
+class T54B9D0Player {
+public:
+    char pad_00[0x8c];
+    T54B9D0World* world_8c;       // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+};
+#define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
+    virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
+struct T54B9D0Unit {
+public:
+    V8(a, 0) V8(a, 1) V8(a, 2) V8(a, 3) V8(a, 4) V8(a, 5) V8(a, 6) V8(a, 7) V8(a, 8) V8(a, 9) V8(a, 10)
+    virtual void a11_0(); virtual void a11_1(); virtual void a11_2(); virtual void a11_3();
+    virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
+    V8(b, 0) V8(b, 1) V8(b, 2) V8(b, 3) V8(b, 4) V8(b, 5) V8(b, 6) V8(b, 7) V8(b, 8)
+    virtual void b9_0(); virtual void b9_1(); virtual void b9_2();
+    V8(c, 0) V8(c, 1) virtual void c2_0(); virtual void c2_1(); virtual void c2_2(); virtual void c2_3();
+    virtual char CanWork_2F0(T54B9D0Unit* t, int a2, int a3);   // +0x2F0
+    int id_04;                    // +0x04
+    char pad_08[4];
+    T54B9D0Player* owner_0c;      // +0x0C
+    char pad_10[0x48 - 0x10];
+    unsigned char state_48;       // +0x48
+};
+#undef V8
+class C_vt6291AC_54B9D0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20();
+    virtual void SetTarget_54(T54B9D0Unit* t);                // +0x54
+    virtual void SetTarget2_58(T54B9D0Unit* t);               // +0x58
+    virtual void SetState_5C(unsigned char s);                // +0x5C
+    short code_04;
+    short pad_06;
+    T54B9D0Unit* unit_08;         // +0x08
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    T54B9D0Unit* target_10;       // +0x10
+    T54B9D0Unit* target2_14;      // +0x14
+    int target_id_18;             // +0x18
+    int target2_id_1c;            // +0x1C
+    char pad_20[0x2c - 0x20];
+    float timer_2c;               // +0x2C
+    char pad_30[4];
+    T54B9D0List* actions_34;      // +0x34
+    char pad_38[4];
+    unsigned char quiet_3c;       // +0x3C
+    unsigned char Update_54B9D0();
+};
+WIP_FUNC(0x54B9D0)
+unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
+{
+    if (target_id_18 != -1) {
+        T54B9D0Unit* o = unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18);
+        if (!o)
+            SetTarget_54(o);
+    }
+    if (target2_id_1c != -1) {
+        T54B9D0Unit* o = unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c);
+        if (!o)
+            SetTarget2_58(o);
+    }
+    if (target_10 && target_10->state_48 >= 7)
+        SetTarget_54(0);
+    if (target2_14 && target2_14->state_48 >= 7)
+        SetTarget2_58(0);
+    T54B9D0Unit* t = target_10;
+    if (t && unit_08->owner_0c->id_9c == t->owner_0c->id_9c) {
+        SetTarget_54(0);
+        SetTarget2_58(0);
+        SetState_5C(1);
+        if (!quiet_3c)
+            unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1fb, 0x267, target_id_18, 0);
+        return 4;
+    }
+    switch (state_0c) {
+    case 11:
+        if (timer_2c < 0.0) {
+            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            if (timer_2c > 0.0) {
+                timer_2c = 0;
+                if (t) {
+                    SetState_5C(4);
+                    return 0;
+                }
+                SetState_5C(2);
+                return 0;
+            }
+            return 0;
+        }
+        switch (actions_34->State_10()) {
+        case 1:
+        case 2:
+        case 5:
+            SetState_5C(2);
+            return 0;
+        case 3:
+        case 4:
+            timer_2c = -0.5f;
+            return 0;
+        }
+        return 0;
+    case 4:
+        if (timer_2c < 0.0) {
+            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            if (timer_2c > 0.0) {
+                timer_2c = 0;
+                if (t) {
+                    SetState_5C(4);
+                    return 0;
+                }
+                SetState_5C(8);
+                return 0;
+            }
+            return 0;
+        }
+        switch (actions_34->State_10()) {
+        case 5:
+            SetTarget_54(0);
+            SetState_5C(8);
+            return 0;
+        case 1:
+        case 2:
+            SetState_5C(6);
+            return 0;
+        case 3:
+        case 4:
+            timer_2c = -0.5f;
+            return 0;
+        }
+        return 0;
+    case 6:
+        if (!t) {
+            SetState_5C(8);
+            return 0;
+        }
+        if (unit_08->CanWork_2F0(t, 0, 0))
+            SetState_5C(0x64);
+        return 0;
+    case 8:
+        if (timer_2c < 0.0) {
+            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            if (timer_2c > 0.0) {
+                timer_2c = 0;
+                SetState_5C(8);
+                return 0;
+            }
+            return 0;
+        }
+        switch (actions_34->State_10()) {
+        case 3:
+        case 4:
+        case 5:
+            timer_2c = -0.5f;
+            return 0;
+        case 1:
+        case 2:
+            if (target2_14) {
+                SetState_5C(0x65);
+                return 0;
+            }
+            SetState_5C(8);
+            return 0;
+        }
+        return 0;
+    case 101:
+        if (t) {
+            SetState_5C(4);
+            return 0;
+        }
+        SetState_5C(2);
+        return 0;
+    case 1:
+        return 1;
+    case 13:
+        unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x267, 0, 0);
+        SetState_5C(2);
+        return 3;
+    }
+    return 0;
+}
+#endif
+
 // 0x54BDB0 — speed value with a zero-guarded fallback.
 MATCH_FUNC(0x54BDB0)
 int C_vt6291AC::Get_54BDB0()

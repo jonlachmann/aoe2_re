@@ -640,11 +640,28 @@ struct E5E2Type {
     char pad_00[0x72];
     short id_72;                  // +0x72
 };
+struct E5E1Tasks;
 struct E5E2Kind {
     char pad_00[4];
     unsigned char kind_4;         // +0x04
-    char pad_05[0x95 - 5];
+    char pad_05[0x10 - 5];
+    short w10;                    // +0x10 (0x5E1470: 0x59E910 key)
+    char pad_12[0x16 - 0x12];
+    short id_16;                  // +0x16 (0x5E1F30: 0xF)
+    char pad_18[0x30 - 0x18];
+    unsigned char b30;            // +0x30 (0x5E1470)
+    char pad_31[0x95 - 0x31];
     unsigned char b95;            // +0x95 (0x5DFF50)
+    char pad_96[0xf8 - 0x96];
+    E5E1Tasks* tasks_f8;          // +0xF8 (0x5E1F30)
+    char pad_fc[0x10c - 0xfc];
+    unsigned char b10c;           // +0x10C (0x5E1F30)
+    char pad_10d[0x134 - 0x10d];
+    float f134;                   // +0x134 (0x5E1470: max range)
+    char pad_138[0x158 - 0x138];
+    float f158;                   // +0x158 (0x5E1470: min range)
+    char pad_15c[0x200 - 0x15c];
+    unsigned char b200;           // +0x200 (0x5E1470)
     int Name_40A430();            // 0x40A430
     int Value_47ADA0();           // 0x47ADA0
 };
@@ -685,6 +702,9 @@ struct E5E2Table {
     E5E2Player** players_4c;      // +0x4C
     char pad_50[0x70 - 0x50];
     E5E2Mgr* mgr_70;              // +0x70
+    char pad_74[0xac - 0x74];
+    E5E2Obj** objs_ac;            // +0xAC object table by id (0x5E1F30)
+    E5E2Obj* Get_5EA420(int id);  // 0x5EA420
 };
 struct E5E2Entry {                // 0x14 bytes
     int type_0;                   // +0x00
@@ -712,21 +732,29 @@ public:
     virtual void v44();
     virtual unsigned char Cmd_b4(E5E2Obj* o, float x, float y);  // +0xB4
     virtual unsigned char Cmd_b8(E5E2Obj* o, float x, float y);  // +0xB8
-    virtual void v47(); virtual void v48(); virtual void v49();
+    virtual unsigned char Cmd_bc(E5E2Obj* o, float x, float y);  // +0xBC
+    virtual void v48(); virtual void v49();
     virtual char Place_c8(int pl, float x, float y, int a4);     // +0xC8
     virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
     virtual void Goto_dc(float x, float y, float z);             // +0xDC
-    char pad_04[0x88 - 4];
+    char pad_04[0x70 - 4];
+    int nkinds_70;                // +0x70 (0x5E1F30)
+    E5E2Kind** kinds_74;          // +0x74
+    char pad_78[0x88 - 0x78];
     struct E5DFMap88* map_88;     // +0x88
-    char pad_8c[0x1a4 - 0x8c];
+    char pad_8c[0x9c - 0x8c];
+    int id_9c;                    // +0x9C (0x5E1470)
+    char pad_a0[0x1a4 - 0xa0];
     int sel_1a4;                  // +0x1A4 selection
-    char pad_1a8[0x24c - 0x1a8];
+    E5E2Obj* sels_1a8[(0x24c - 0x1a8) / 4];   // +0x1A8 (0x5E1470)
     int nsel_24c;                 // +0x24C
     void Unsel_4AD800();
     void Sel_4AD5A0(E5E2Obj* o, int a);
     void Add_4AD680(E5E2Obj* o, int a);
     void Toggle_4AD860(E5E2Obj* o);
     unsigned char Level_4ADD10();
+    void M_59E910(void** buf, short* n, short key);   // 0x59E910
+    unsigned char M_59F400(E5E2Obj* o);              // 0x59F400
 };
 struct E5DFMap88 { char Vis_5DDB50(int x, int y); };   // 0x5DDB50
 // The picked object's vtable slot +0x80 (0x5E0C90).
@@ -766,11 +794,16 @@ public:
     virtual void Redraw_20(int on);                                   // +0x20
     virtual void w9(); virtual void w10(); virtual void w11();
     E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6) E5E2V(7) E5E2V(8) E5E2V(9) E5E2V(10)
-    E5E2V(11) E5E2V(12) E5E2V(13) E5E2V(14) E5E2V(15)
+    E5E2V(11) E5E2V(12) E5E2V(13) E5E2V(14)
+    virtual void w15a(); virtual void w15b();
+    virtual int Score_f8(E5E2Obj* o, int level);                     // +0xF8
+    virtual void w15d();
     virtual void w16a();
     virtual void Cancel_104();                                        // +0x104
     virtual void w16c(); virtual void w16d();
-    virtual void w17a(); virtual void w17b(); virtual void w17c();
+    virtual void w17a();
+    virtual int Hits_114(int x, int y, int a3, int a4, int a5, int a6, int a7); // +0x114
+    virtual void w17c();
     virtual char Click_11c(int x, int y, int a3);                    // +0x11C
     virtual int Select_120(int x, int y, int a3, int a4, int alt);    // +0x120
     virtual void Click_124(int x, int y);                             // +0x124
@@ -813,12 +846,16 @@ public:
     int mark_next_920;            // +0x920
     void Clamp_5E2690(float* p);
     void Sub_5E2710(int v);
-    void Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear);
+    E5E2Obj* Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear);
     void ClearMarks_5E2850();
     void M_5C5500();
     char Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, E5E2Pick* out,
                      E5E2Obj* sel, int any);
     void Mark_5E2760(int id, float x, float y, char flags, int a5, int clear);
+    int Order_5E1470(int x, int y, int a3, int a4, int a5);
+    int M_5C56B0(int code, int a, int b, int c, int d);
+    E5E2Obj* Find_5E1F30(int x, int y, int* out, short act, int score_only, E5E2Kind* kind,
+                         E5E2Obj* actor, int a8);
     int Cmd_5E2370(int x, int y);
     int Cmd_5E2450(int x, int y, int a3);
     char Tip_5E25F0(char** text, int* value, int x, int y);
@@ -869,12 +906,10 @@ void E5E2_View::Sub_5E2710(int v)
 
 // 0x5E2760 — make a marker object (0x524690, flags 0x22, 0x23 for id 0xB92,
 // or-ed with `flags`) in the next of ten slots; with `clear` drop every
-// marker first, else drop the old one in the reused slot.
-// WIP: one diff: the final `+0x920++` reload/inc/store uses eax, the original
-// ecx (tried ++x, x += 1, x = x + 1, index post-inc, result local, an inline
-// drop helper, ?: for the flags, Scripts/permute.py --loose).
-WIP_FUNC(0x5E2760)
-void E5E2_View::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear)
+// marker first, else drop the old one in the reused slot. Returns the new
+// marker (eax stays live to the ret, which puts the final inc in ecx).
+MATCH_FUNC(0x5E2760)
+E5E2Obj* E5E2_View::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear)
 {
     if (clear)
         ClearMarks_5E2850();
@@ -894,9 +929,11 @@ void E5E2_View::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clea
         f = 0x23;
     if (flags)
         f |= flags;
-    marks_8d0[mark_next_920] = table_108->mgr_70->Make_524690(id, a2, a3, 0, 0, f, a5);
+    E5E2Obj* r = table_108->mgr_70->Make_524690(id, a2, a3, 0, 0, f, a5);
+    marks_8d0[mark_next_920] = r;
     mark_ids_8f8[mark_next_920] = id;
     mark_next_920++;
+    return r;
 }
 
 // 0x5E2850 — drop every live marker object and reset the slot index.
@@ -1710,6 +1747,296 @@ unsigned char E5E2_View::Click_5E1070(int x, int y, int notify)
     return 0;
 }
 #endif
+
+// 0x5E1470 — order at (x, y) (base of the main view thunk 0x5C7E30): with
+// 0x6542C0 and a selection, the object under the point (slot +0x130, or the
+// last clicked one 0x65E578 within 20 px / 300 ms) gets the order: through
+// the selection's range checks (min +0x158 -> message 0xBFB, a ranged unit's
+// target past +0x134 with zero slot +0x118 -> the 0x59E910 / 0x5C56B0 path,
+// else 0xBFC), then 0x59F400 (slot +0x130 confirm) or player slot +0xBC, and
+// the object (or its +0x1C4 owner) flashes. Without an object and `a3`: the
+// all-0x95==3 selection path, else a move order (+0xB4, marker 0xB91).
+// WIP (1520 vs 1498 B, flow and frame match): (1) the original keeps x/y in
+// ebx/edi from the first slot +0x130 call through the 0x65E578 retry (and
+// reloads them for the move pick); ours reads the arg slots (px/py copies are
+// propagated away); (2) block layout: the original puts the 0xBFB block before
+// the 0xBFC block, which owns the shared slot +0x44 call; ours the reverse
+// (tried goto labels in both orders, if/else, break; the kept copy follows
+// the layout). Then a few branch offsets.
+class E5E1Unit {
+public:
+#define E5E1V(n) virtual void z##n##a(); virtual void z##n##b(); virtual void z##n##c(); \
+    virtual void z##n##d();
+    E5E1V(0) E5E1V(1) E5E1V(2) E5E1V(3) E5E1V(4) E5E1V(5) E5E1V(6) E5E1V(7) E5E1V(8)
+    E5E1V(9) E5E1V(10) E5E1V(11) E5E1V(12)
+    virtual void z13a();
+    virtual char Ok_d4();                                       // +0xD4
+    virtual void z13c(); virtual void z13d();
+    E5E1V(14) E5E1V(15) E5E1V(16)
+    virtual void z17a(); virtual void z17b();
+    virtual float Range_118();                                  // +0x118
+#undef E5E1V
+    int M_52BDA0();                                             // 0x52BDA0
+    float Dist_52B460(E5E2Obj* t);                              // 0x52B460
+};
+#ifndef MATCHED_NATIVE
+extern "C" int __cdecl abs(int v);
+extern void __cdecl sub_5F90B0(void* p);   // free
+extern int g_6542c0;
+extern int g_65e578;              // last clicked object id
+extern int g_772240;              // last click x
+extern int g_772244;              // last click y
+extern unsigned long g_77223c;    // last click time
+WIP_FUNC(0x5E1470)
+int E5E2_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
+{
+    short count;
+    E5E2Obj** list;
+    int out;
+    E5E2Pick pick;
+    ClearMarks_5E2850();
+    if (!g_6542c0)
+        return 0;
+    list = 0;
+    if (!player_10c->Mouse_a8((short*)&list, &count, -1, -1, -1, -1, 0, 0))
+        return 0;
+    if (g_6645c4->field_1C90)
+        a5 = 1;
+    E5E2Obj* o = ((E5E2VT*)this)->Find_130(x, y, &out, a4, 0, 0, 0, a5);
+    if (o || (g_65e578 != -1 && abs(g_772240 - x) < 20 && abs(g_772244 - y) < 20 &&
+              timeGetTime() - g_77223c <= 300 &&
+              (o = table_108->Get_5EA420(g_65e578)) != 0 && ((E5E1Unit*)o)->Ok_d4())) {
+        if (out) {
+            for (int k = 0; k < player_10c->nsel_24c; k++) {
+                E5E1Unit* s = (E5E1Unit*)player_10c->sels_1a8[k];
+                if (s && ((E5E2Obj*)s)->kind_8->kind_4 >= 0x46 && s->M_52BDA0()) {
+                    E5E2Kind* sk = ((E5E2Obj*)s)->kind_8;
+                    float d = s->Dist_52B460(o);
+                    if (!(d < sk->f158)) {
+                    if (d > sk->f134 && s->Range_118() == 0.0f) {
+                        {
+                            if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2)
+                                goto bad;
+                            char any = 0;
+                            for (short q = 0; q < count; q++) {
+                                if (list[q]->kind_8->b95 != 3)
+                                    goto bad;
+                                if (list[q]->kind_8->f134 > 0.0f)
+                                    any = 1;
+                            }
+                            if (out && any)
+                                goto bad;
+                            if (!player_10c->Mouse_a8((short*)&list, &count, 3, -1, -1, -1, 0, 0))
+                                goto bad;
+                            int ok = 0;
+                            void* buf = 0;
+                            for (short r = 0; r < count; r++) {
+                                short n2;
+                                player_10c->M_59E910(&buf, &n2, list[r]->kind_8->w10);
+                                if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
+                                    ok = 1;
+                                    g_6645c4->slot_004(0x6f, 1);
+                                    M_5C56B0(0, x, y, 0, 0);
+                                    break;
+                                }
+                            }
+                            if (buf)
+                                sub_5F90B0(buf);
+                            if (ok)
+                                return 1;
+                        }
+                        goto bad;
+                    }
+                    } else {
+                        g_6645c4->slot_017(0xbfb, player_10c->id_9c);
+                        goto picked;
+                    }
+                }
+            }
+        }
+        goto picked;
+    bad:
+        g_6645c4->slot_017(0xbfc, player_10c->id_9c);
+    picked:
+        if (o) {
+            int r;
+            if (a5 && o == ((E5E2VT*)this)->Find_130(x, y, 0, 3, 0, 0, 0, a5)) {
+                if (o->kind_8->kind_4 == 0x50 && o->kind_8->id_16 != 0x27 && o->ref_1c4)
+                    o = o->ref_1c4;
+                r = player_10c->M_59F400(o);
+            } else {
+                if (o->kind_8->kind_4 == 0x50 && o->kind_8->id_16 != 0x27 && o->ref_1c4)
+                    o = o->ref_1c4;
+                r = player_10c->Cmd_bc(o, o->x_38, o->y_3c);
+            }
+            if (r) {
+                int id = o->id_4;
+                if (o->kind_8->kind_4 == 0x50 && o->ref_1c4)
+                    id = o->ref_1c4->id_4;
+                Flash_5D3AA0(id, 0x5dc, 2, 2);
+            }
+            return r;
+        }
+    }
+    if (!a3)
+        return 0;
+    {
+        for (short q = 0; q < count; q++)
+            if (list[q]->kind_8->b95 != 3)
+                goto move;
+    }
+    if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2)
+        return 0;
+    if (!player_10c->Mouse_a8((short*)&list, &count, 3, -1, -1, -1, 0, 0))
+        return 0;
+    {
+        void* buf = 0;
+        for (short r = 0; r < count; r++) {
+            short n2;
+            player_10c->M_59E910(&buf, &n2, list[r]->kind_8->w10);
+            if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
+                g_6645c4->slot_004(0x6f, 1);
+                M_5C56B0(0, x, y, 0, 0);
+                break;
+            }
+        }
+        if (buf)
+            sub_5F90B0(buf);
+    }
+    return 0;
+move:
+    if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33)
+        return 0;
+    Clamp_5E2690(&pick.x);
+    {
+        int r = player_10c->Cmd_b4(0, pick.x, pick.y);
+        if (r)
+            Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+        return r;
+    }
+}
+#endif
+
+// 0x5E1F30 — base of slot +0x130: the object under (x, y) that the actor (or
+// the selection's masters, or `kind`) can act on with action `act` (-1 = any).
+// Hits from slot +0x114 are copied with kind-0xF hits first; each live hit is
+// scored (slot +0xF8) by every master's +0xF8 task list (0x04 find, 0x08 ok),
+// falling back to the player's like masters; `score_only` skips the tasks.
+// Returns the best-scoring object; *out = its task's ok flag.
+// Shape notes: the hits are copied as 20-byte blocks (the original copies 5
+// dwords per 12-byte entry), score/flag clearing is one plain loop (VC6 makes
+// it two rep stosd), and the like-master scan is a while(1) on the shared `i`.
+struct E5E1Hit {                  // 0x771F08 hit list entry (0x5D9B00)
+    int id;
+    short level;
+    short prio;
+    short s8;
+    short sa;
+};
+extern E5E1Hit g_771f08[64];
+struct E5E1Hit20 { int d[5]; };
+struct E5E1Task { char pad_00[6]; short act_6; };
+struct E5E1Tasks {
+    virtual void v00();
+    virtual E5E1Task* Find_04(E5E2Obj* actor, E5E2Kind* kind, E5E2Obj* target, int a4, int a5,
+                              int a6, short act, int a8);                // +0x04
+    virtual int Ok_08(E5E1Task* t);                                     // +0x08
+};
+MATCH_FUNC(0x5E1F30)
+E5E2Obj* E5E2_View::Find_5E1F30(int x, int y, int* out, short act, int score_only,
+                                E5E2Kind* kind, E5E2Obj* actor, int a8)
+{
+    E5E2Obj** list = 0;
+    int count;
+    int scores[64];
+    int flags[64];
+    E5E1Hit recs[64];
+    if (out)
+        *out = 0;
+    int n = ((E5E2VT*)this)->Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
+    if (n == 0)
+        return 0;
+    int i;
+    int front = 0;
+    int back = n - 1;
+    for (i = n - 1; i >= 0; i--) {
+        E5E2Obj* o;
+        if (g_771f08[i].id >= 0 && (o = table_108->objs_ac[g_771f08[front].id]) != 0 &&
+            o->kind_8->id_16 == 0xf)
+            *(E5E1Hit20*)&recs[front++] = *(E5E1Hit20*)&g_771f08[i];
+        else
+            *(E5E1Hit20*)&recs[back--] = *(E5E1Hit20*)&g_771f08[i];
+    }
+    if (kind)
+        count = 1;
+    else if (!player_10c->Mouse_a8((short*)&list, (short*)&count, -1, -1, -1, -1, 0, 0))
+        return 0;
+    for (i = 0; i < n; i++) {
+        scores[i] = 0;
+        flags[i] = 0;
+    }
+    for (int j = 0; j < (short)count; j++) {
+        E5E2Kind* cur;
+        if (kind)
+            cur = kind;
+        else
+            cur = list[j]->kind_8;
+        for (int k = 0; k < n; k++) {
+            if (recs[k].id < 0)
+                continue;
+            E5E2Obj* o = table_108->objs_ac[recs[k].id];
+            if (!o || o->b48 >= 7)
+                continue;
+            if (score_only) {
+                scores[k] += ((E5E2VT*)this)->Score_f8(o, recs[k].level);
+                continue;
+            }
+            E5E1Task* t;
+            if (actor)
+                t = cur->tasks_f8->Find_04(actor, cur, o, 0, 0, 0, act, a8);
+            else
+                t = cur->tasks_f8->Find_04(list[j], cur, o, 0, 0, 0, act, a8);
+            if (t && (act == -1 || t->act_6 == act)) {
+                scores[k] += ((E5E2VT*)this)->Score_f8(o, recs[k].level);
+                if (cur->tasks_f8->Ok_08(t))
+                    flags[k] = 1;
+            } else if (cur->b10c) {
+                i = 0;
+                if (i < player_10c->nkinds_70) {
+                    while (1) {
+                        E5E2Kind* like = player_10c->kinds_74[i];
+                        if (like && like->id_16 == cur->id_16 && like->kind_4 == cur->kind_4 &&
+                            like->b10c == cur->b10c) {
+                            if (actor)
+                                t = like->tasks_f8->Find_04(actor, like, o, 0, 0, 0, act, 0);
+                            else
+                                t = like->tasks_f8->Find_04(list[j], like, o, 0, 0, 0, act, 0);
+                            if (t && (act == -1 || t->act_6 == act)) {
+                                scores[k] += ((E5E2VT*)this)->Score_f8(o, recs[k].level);
+                                if (like->tasks_f8->Ok_08(t))
+                                    flags[k] = 1;
+                                break;
+                            }
+                        }
+                        if (++i >= player_10c->nkinds_70)
+                            break;
+                    }
+                }
+            }
+        }
+    }
+    int best = 0;
+    E5E2Obj* found = 0;
+    for (i = 0; i < n; i++) {
+        if (scores[i] > best) {
+            found = table_108->objs_ac[recs[i].id];
+            if (out)
+                *out = flags[i];
+            best = scores[i];
+        }
+    }
+    return found;
+}
 
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
 // unless the pick hit the 0x32 class; a successful command drops marker

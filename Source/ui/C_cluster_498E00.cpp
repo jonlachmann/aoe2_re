@@ -130,6 +130,145 @@ int S498DC0::M_499020(int from, int to, int a3, int a4, int a5)
     return M_4990E0(field_230, field_234, 0, a4, a5);
 }
 
+// 0x4990E0 — open/play: stop the current track, then by the +0x104 mode play
+// CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play
+// a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
+// through the +0x90 sound object (3/4). a4 overrides the current track.
+extern "C" __declspec(dllimport) unsigned int __stdcall mciGetErrorStringA(int err, char* buf, unsigned int len);
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern char* __cdecl sub_5FEE50(char* a1, int a2);                    // strchr
+extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open
+extern int __cdecl sub_5FDA2B(int fd);                                // _close
+struct MciSeek_4990E0 { int callback; unsigned int to; };
+struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
+MATCH_FUNC(0x4990E0)
+int S498DC0::M_4990E0(int a1, int a2, char* name, int a4, int a5)
+{
+    MciSeek_4990E0 seek;
+    MciOpen_4990E0 open;
+    char path[0x108];
+    if (field_114 == 0)
+        return 0;
+    if (field_128 != 0)
+        M_499690();
+    if (name == 0 || *name == 0) {
+        if (field_248 == 0)
+            return 0;
+        if (a1 > field_248)
+            return 0;
+        if (a1 == 0)
+            return 0;
+        if (a4 != 0)
+            field_244 = a4;
+        else
+            field_244 = a1;
+    }
+    C_cluster_520CE0* obj = g_6645c4->field_90;
+    switch ((unsigned char)field_104) {
+    case 1:
+    {
+        field_11c[0] = field_110;
+        int flags = 1;
+        if ((unsigned int)a5 > 0) {
+            seek.callback = 0;
+            seek.to = a5;
+            mciSendCommandA(field_118, 0x807, 10, (int)&seek);
+        } else {
+            flags = 5;
+            field_11c[1] = (unsigned char)field_244;
+        }
+        if (a1 < field_248 && a2 < field_248) {
+            flags |= 8;
+            field_11c[2] = (unsigned char)(a2 + 1);
+        }
+        int r = mciSendCommandA(field_118, 0x806, flags, (int)field_11c);
+        if (r == 0) {
+            field_128 = 1;
+            field_24c++;
+            break;
+        }
+        char err[0x100];
+        if (mciGetErrorStringA(r, err, 0x100) == 0)
+            strcpy(err, "Unknow Error");
+        break;
+    }
+    case 2:
+    {
+        if (name != 0 && *name != 0) {
+            sub_5FCE14(path, "%s%s", (char*)this, name);
+            if (sub_5FEE50(path, '.') == 0)
+                strcat(path, ".mid");
+        } else {
+            sub_5FCE14(path, "%smusic%d.mid", (char*)this, field_244);
+        }
+        int fd = sub_5FDCD4(path, 0);
+        if (fd == -1)
+            break;
+        sub_5FDA2B(fd);
+        open.type = 0x20b;
+        open.element = path;
+        int r = mciSendCommandA(0, 0x803, 0x3200, (int)&open);
+        if (r != 0) {
+            char err[0x100];
+            if (mciGetErrorStringA(r, err, 0x100) == 0)
+                strcpy(err, "Unknow Error");
+            break;
+        }
+        field_118 = open.device;
+        if ((unsigned int)a5 > 0) {
+            seek.callback = 0;
+            seek.to = a5;
+            mciSendCommandA(field_118, 0x807, 8, (int)&seek);
+        }
+        field_11c[0] = field_110;
+        if (mciSendCommandA(field_118, 0x806, 1, (int)field_11c) == 0) {
+            field_128 = 1;
+            field_24c++;
+        }
+        break;
+    }
+    case 3:
+    {
+        if (obj == 0)
+            break;
+        sub_5FCE14(path, "stream\\music%d.wav", field_244);
+        obj->M_521470(field_258);
+        int key = obj->M_521090((int)path, 1, 0, 6);
+        field_258 = key;
+        if (key != -1) {
+            obj->M_5215F0(key);
+            field_128 = 1;
+        } else {
+            field_128 = 0;
+        }
+        break;
+    }
+    case 4:
+    {
+        if (obj == 0)
+            break;
+        sub_5FCE14(path, "stream\\music%d.mp3", field_244);
+        obj->M_521470(field_258);
+        int key = obj->M_521090((int)path, 1, 0, 6);
+        field_258 = key;
+        if (key != -1) {
+            obj->M_5215F0(key);
+            field_128 = 1;
+        } else {
+            field_128 = 0;
+        }
+        break;
+    }
+    }
+    if (field_128 != 0) {
+        field_25c = 0;
+        field_260 = 0;
+        field_264 = 0;
+        return 1;
+    }
+    return 0;
+}
+
 // 0x499510 — pause (MCI_PAUSE) the playing track; a pending fade only
 // latches +0x25C/+0x260.
 MATCH_FUNC(0x499510)
@@ -269,14 +408,27 @@ void S498DC0::M_499850()
 // 0x4999B0 — track finished: CD audio (2/3) advances to the next track of
 // the range or, when looping (+0x240), replays the name / range; MIDI (1)
 // replays the range when looping. Nothing while fading.
-// WIP: logic matches; orig dispatches with a dec chain (xor eax,eax; mov al;
-// dec/je x3) and pushes esi only around the +0x244 compare; ours emits a
-// cmp/jbe tree and pushes esi in the prologue. Tried case 3/2 order, int cast.
-WIP_FUNC(0x4999B0)
+// Case 2 and case 3 are separate identical bodies (VC6 merges them): one shared
+// label gives a cmp/jbe tree instead of the original dec chain.
+MATCH_FUNC(0x4999B0)
 void S498DC0::M_4999B0()
 {
     switch ((unsigned char)field_104) {
     case 2:
+        if (field_270 != 0)
+            return;
+        if (field_129 == 0 && field_244 < field_234) {
+            M_4990E0(field_244 + 1, field_244 + 1, 0, 0, 0);
+            return;
+        }
+        if (field_240 == 0)
+            return;
+        if (field_129 != 0) {
+            M_4990E0(0, 0, &field_129, 0, 0);
+            return;
+        }
+        M_4990E0(field_230, field_234, 0, 0, 0);
+        return;
     case 3:
         if (field_270 != 0)
             return;

@@ -381,6 +381,196 @@ int C_pnl_inp::Char_4B48B0(int ch, short count)
     return 1;
 }
 
+// 0x4B4B00 — key handler (slot +0xBC): caret movement over the text lines
+// (Left/Right/Up/Down, Home/End with Ctrl for the whole text, PgUp/PgDn by a
+// visible page, scrolling through 0x4BBF20 at the edge), Delete, Backspace,
+// Shift+Ins / Ctrl+V paste, Ins toggles the insert mode (+0x1D0), Enter inserts
+// a newline in mode 7 else notifies the parent (code 0), Esc notifies code 1.
+// Returns 0 only for unhandled keys. Matched with the End case's Ctrl arm
+// ending in its own redraw/return (one extra round-robin pick), PgUp/PgDn
+// keeping the first/last visible line in a local across the scroll call.
+MATCH_FUNC(0x4B4B00)
+int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
+{
+    switch (key)
+    {
+    case 0x25:
+        if (field_fc < 1)
+            return 1;
+        if (field_106s > 0)
+            field_106s--;
+        else
+        {
+            if (field_104s <= 0)
+                return 1;
+            field_104s--;
+            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        }
+        CaretFromLine_4B56F0();
+        slot_08(1);
+        return 1;
+    case 0x27:
+    {
+        if (field_fc < 1)
+            return 1;
+        short col = field_106s;
+        if (col < (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+        {
+            field_106s = col + 1;
+            CaretFromLine_4B56F0();
+            slot_08(1);
+        }
+        else if (field_104s < field_fc - 1)
+        {
+            field_104s++;
+            field_106s = 0;
+            CaretFromLine_4B56F0();
+            slot_08(1);
+        }
+        return 1;
+    }
+    case 0x26:
+        if (field_fc < 1)
+            return 1;
+        if (field_104s <= 0)
+            return 1;
+        field_104s--;
+        if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        CaretFromLine_4B56F0();
+        slot_08(1);
+        return 1;
+    case 0x28:
+        if (field_fc < 1)
+            return 1;
+        if (field_104s >= field_fc - 1)
+            return 1;
+        field_104s++;
+        if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        CaretFromLine_4B56F0();
+        slot_08(1);
+        return 1;
+    case 0x24:
+        if (field_fc < 1)
+            return 1;
+        if (ctrl)
+        {
+            if (field_106s == 0 && field_104s == 0)
+                return 1;
+            field_106s = 0;
+            field_104s = 0;
+            CaretFromLine_4B56F0();
+            slot_08(1);
+            return 1;
+        }
+        if (field_106s == 0)
+            return 1;
+        field_106s = 0;
+        slot_08(1);
+        CaretFromLine_4B56F0();
+        return 1;
+    case 0x23:
+        if (field_fc < 1)
+            return 1;
+        if (ctrl)
+        {
+            if (field_104s == field_fc - 1
+                && field_106s == (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+                return 1;
+            field_104s = field_fc - 1;
+            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+            slot_08(1);
+            CaretFromLine_4B56F0();
+            return 1;
+        }
+        if (field_106s == (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+            return 1;
+        field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        slot_08(1);
+        CaretFromLine_4B56F0();
+        return 1;
+    case 0x21:
+    {
+        if (field_fc < 1)
+            return 1;
+        short cur = field_104s;
+        if (cur <= 0)
+            return 1;
+        short top = field_100s;
+        if (cur < top || cur > field_102s)
+            field_104s = top;
+        if (field_104s == top)
+        {
+            M_4BBF20(5, 0, 1);
+            top = field_100s;
+        }
+        field_104s = top;
+        if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+            field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+        CaretFromLine_4B56F0();
+        slot_08(1);
+        return 1;
+    }
+    case 0x22:
+        if (field_fc < 1)
+            return 1;
+        if (field_104s < field_fc - 1)
+        {
+            if (field_104s < field_100s || field_104s > field_102s)
+                field_104s = field_102s;
+            short bot = field_102s;
+            if (field_104s == bot)
+            {
+                M_4BBF20(4, 0, 1);
+                bot = field_102s;
+            }
+            field_104s = bot;
+            if (field_106s > (short)Mbslen_5FF6C5(Vat_11c(field_104s)))
+                field_106s = Mbslen_5FF6C5(Vat_11c(field_104s));
+            CaretFromLine_4B56F0();
+            slot_08(1);
+        }
+        return 1;
+    case 0x2e:
+        DeleteChar_4B5320();
+        return 1;
+    case 0x2d:
+        if (shift)
+        {
+            Paste_4B54D0();
+            return 1;
+        }
+        if (!ctrl)
+            field_1d0 = field_1d0 == 0;
+        return 1;
+    case 8:
+        Backspace_4B54B0();
+        return 1;
+    case 0xd:
+        if (field_1bc == 7)
+        {
+            InsertChar_4B5210(10);
+            return 1;
+        }
+        if (field_40)
+            field_40->slot_49(this, 0, 0, 0);
+        return 1;
+    case 0x1b:
+        if (field_40)
+            field_40->slot_49(this, 1, 0, 0);
+        return 1;
+    case 0x56:
+        if (ctrl)
+        {
+            Paste_4B54D0();
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
 // 0x4B5190 — set text (slot +0x124): copy (or clear) into the current
 // buffer, reset length/caret/view, put the caret at the end unless mode 7,
 // refresh the line view.
@@ -501,6 +691,10 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 // (src) in ebx and the moving pointer (s) in ebp, ours swaps them (one byte
 // longer through [ebp] addressing); reusing src/s for prev, declaration order
 // and an 8-round permute.py climb did not move it.
+// W4-04 ralog: s (prio 59) is coloured before src (56) and takes ebx. A
+// `src = field_1c8;` default before the `== dst` test flips them (src ebx) but
+// then the selection is no longer the original's if/else (27 lines); a single
+// `char c = *s;` read (as the orig `mov al,[ebp]`) leaves both prios as is.
 WIP_FUNC(0x4B5320)
 int C_pnl_inp::DeleteChar_4B5320()
 {
@@ -1352,6 +1546,8 @@ void C_pnl_inp::M_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
 // last and takes ebx; the orig had a prio > -1 range live across the calls
 // that took ebx and was later deleted. `T** head = &field_f8` and a static
 // inline FreeNodes(this) helper give the same allocation.
+// W4-04: a separate `head` local, a `self` copy for the two calls and a
+// do/while with `while ((c = n->field_c) != 0)` all keep `this` in ebx.
 WIP_FUNC(0x4BD5F0)
 void C_pnl_inp::M_4BD5F0()
 {

@@ -492,7 +492,163 @@ public:
     void Span_51F850(char opaque, int* pos, int n);
     void FlushSpan_51F8B0(int* pos, int n);
     void AddSpan_51F910(int start, int end);
+    void TrimSpans_51F9B0();
 };
+
+// 0x51F3D0 — build frame index's span cache: decode each SLP row's commands
+// into opaque runs (0x51F850/0x51F8B0) between its outline edges, recording
+// each row's first pair; the record keeps the per-row pair pointers (+0x0C),
+// the pair list (+0x10) and its count (+0x08).
+struct TCache51F {
+    int width_00;
+    int rows_04;
+    int count_08;
+    int* rows_0c;
+    TSpan51F* spans_10;
+};
+struct TEdge51F {
+    unsigned short left;
+    unsigned short right;
+};
+MATCH_FUNC(0x51F3D0)
+char T51E7F0Entry::BuildCache_51F3D0(int index)
+{
+#ifndef MATCHED_NATIVE   // the per-row table turns pair indices into 32-bit pointers in place
+    if (((void**)field_08)[index])
+        return 1;
+    unsigned char* shp = (unsigned char*)field_0c;
+    TCache51F* rec = (TCache51F*)sub_5F8F60(0x14);
+    int width = rows_10[index].width_10;
+    int rows = rows_10[index].height_14;
+    ((void**)field_08)[index] = rec;
+    rec->width_00 = width;
+    rec->rows_04 = rows;
+    rec->count_08 = 0;
+    int n = rows + 1;
+    int* rowbuf = (int*)sub_5F8F60(n * 4);
+    rec->rows_0c = rowbuf;
+    g_7407c8 = (width / 100 + 1) * rows * 4;
+    g_7407c0 = (TSpan51F*)sub_5F8F60(g_7407c8 * 8);
+    g_7407c4 = 0;
+    g_7407b4 = 0;
+    g_7407b8 = 0;
+    g_7407bc = 0;
+    TEdge51F* edge = (TEdge51F*)(shp + rows_10[index].field_04);
+    int* cmds = (int*)(shp + rows_10[index].field_00);
+    int y;
+    int pos;
+    for (y = 0; y < rows; y++) {
+        int end = width - edge[y].right - 1;
+        pos = edge[y].left;
+        unsigned char* p = shp + cmds[y];
+        rowbuf[y] = g_7407c4;
+        ((TSpanRec51F*)this)->AddSpan_51F910(-1, -1);
+        char opaque = 1;
+        char cont = 1;
+        while (pos <= end && cont) {
+            unsigned char b = *p++;
+            int c;
+            switch (b & 0xf) {
+            case 0:
+            case 4:
+            case 8:
+            case 12:
+                c = b >> 2;
+                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                p += c;
+                break;
+            case 2:
+                c = (b & 0xf0) << 4 | *p;
+                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                p += c + 1;
+                break;
+            case 1:
+            case 5:
+            case 9:
+            case 13:
+                ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, b >> 2);
+                break;
+            case 3:
+                c = (b & 0xf0) << 4 | *p;
+                p++;
+                ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, c);
+                break;
+            case 6:
+                c = b >> 4;
+                if (!c)
+                    c = *p++;
+                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                p += c;
+                break;
+            case 7:
+            case 10:
+                c = b >> 4;
+                if (!c)
+                    c = *p++;
+                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                p++;
+                break;
+            case 11:
+                c = b >> 4;
+                if (!c)
+                    c = *p++;
+                ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c);
+                break;
+            case 14:
+                switch (b) {
+                case 0x0e:
+                case 0x2e:
+                case 0x3e:
+                    break;
+                case 0x1e:
+                    opaque = 0;
+                    continue;
+                case 0x4e:
+                case 0x6e:
+                    ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, 1);
+                    break;
+                case 0x5e:
+                case 0x7e:
+                    ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, *p++);
+                    break;
+                case 0x8e:
+                    c = *p;
+                    ((TSpanRec51F*)this)->Span_51F850(opaque, &pos, c * 2 - 1);
+                    p += c + 1;
+                    break;
+                default:
+                    cont = 0;
+                    break;
+                }
+                break;
+            case 15:
+                ((TSpanRec51F*)this)->FlushSpan_51F8B0(&pos, 0);
+            default:
+                cont = 0;
+                break;
+            }
+            opaque = 1;
+        }
+        if (g_7407b4) {
+            ((TSpanRec51F*)this)->AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
+            g_7407b4 = 0;
+            g_7407b8 = 0;
+            g_7407bc = 0;
+        }
+    }
+    rowbuf[rows] = g_7407c4;
+    ((TSpanRec51F*)this)->AddSpan_51F910(-1, -1);
+    ((TSpanRec51F*)this)->TrimSpans_51F9B0();
+    for (y = 0; y <= rows; y++)
+        rowbuf[y] = (int)&g_7407c0[rowbuf[y]];
+    rec->spans_10 = g_7407c0;
+    rec->count_08 = g_7407c4;
+    g_7407c0 = 0;
+    return 1;
+#else
+    return 0;
+#endif
+}
 
 // 0x51F850 — advance *pos by n; opaque pixels extend (or open) the run,
 // transparent ones close it (0x51F8B0).
@@ -547,7 +703,7 @@ void TSpanRec51F::AddSpan_51F910(int start, int end)
 
 // 0x51F9B0 — shrink the pair list to its count.
 MATCH_FUNC(0x51F9B0)
-void __cdecl TrimSpans_51F9B0()
+void TSpanRec51F::TrimSpans_51F9B0()
 {
     if (g_7407c4 < g_7407c8) {
         TSpan51F* p = (TSpan51F*)sub_5F8F60(g_7407c4 * 8);

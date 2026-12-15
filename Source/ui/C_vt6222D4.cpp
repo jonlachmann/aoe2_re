@@ -775,11 +775,9 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
 
 // 0x4A9A00 — copy the ids collected by 0x4A9710 into `set` (cleared first,
 // duplicates skipped). The original walks list[count]..list[0].
-// WIP: only ebx/edi are swapped for the new capacity and the new buffer in
-// the grow path (TIdSet_4A9A00::AddUnique). Tried: inline-expanded body,
-// ternary capacity, one pointer local shared with the search loop,
-// permute --climb 6 (stuck at 14 lines).
-WIP_FUNC(0x4A9A00)
+// Matched with AddUnique split into inline Contains/Grow(n) helpers shaped
+// like T629C5CList's (sim/C_vt629C5C.hpp): the Grow boundary fixes ebx/edi.
+MATCH_FUNC(0x4A9A00)
 void C_vt6222D4::CopyIds_4A9A00(TIdSet_4A9A00* set)
 {
     set->count_04 = 0;

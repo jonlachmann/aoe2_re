@@ -93,11 +93,12 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // per-terrain costs f_1e4); if the route reaches b, walk it back along the
 // direction bytes in pool_2c, queueing a random-radius box of tiles around
 // every step, then retag every queued tile's terrain through f_144.
-// WIP: 9 diff lines, all in the final retag loop: the original keeps -1 in edi
-// (`or edi,-1` before the loop) and v in ebx (`cmp ebx,edi; mov cl,bl`); ours
-// compares ecx with an immediate. Tried a named -1 local, re-reading the table
-// entry, a terrain-byte temp. gb = this + g*0x59C is the original's CSE base
-// (&recs[g] folds +0x38 into the pointer and moves everything).
+// WIP: only the final retag loop differs. Re-reading the table entry gives
+// the original's `mov cl,<v>` byte copy; left: the original keeps -1 in edi
+// (`or edi,-1` before the loop) and v in ebx (`cmp ebx,edi`); ours compares
+// with an immediate. Tried a named -1 local (folded), `-1 < v`, `v != -1 &&`,
+// function-scope v, terrain-byte temps. gb = this + g*0x59C is the original's
+// CSE base (&recs[g] folds +0x38 into the pointer and moves everything).
 WIP_FUNC(0x4C9C30)
 void C_vt623A5C::Link_4C9C30(int g, int a, int b)
 {
@@ -160,9 +161,8 @@ void C_vt623A5C::Link_4C9C30(int g, int a, int b)
     int c;
     while (Pop_4BF790(&node, &x, &y, &c)) {
         unsigned char* p = &tiles[y][x].terrain;
-        int v = ((int*)(gb + 0x494))[*p];
-        if (v > -1)
-            *p = (unsigned char)v;
+        if (((int*)(gb + 0x494))[*p] > -1)
+            *p = (unsigned char)((int*)(gb + 0x494))[*p];
     }
     M_4BF6E0(&node);
 }
