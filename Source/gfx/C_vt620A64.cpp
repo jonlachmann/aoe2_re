@@ -2646,48 +2646,8 @@ void C_vt620A64::M_472970(int a)
     }
 }
 
-// Views of the +0xA8 order list (S4A6990 in ui/C_cluster_4A6990.cpp).
-struct TUGPathEnt { char pad_00[0xc]; int count_0c; };
-struct TUGOrderEnt {
-    char pad_00[0x10];
-    TWorldPath* path_10;          // +0x10
-    int path_id_14;               // +0x14
-    int step_18;                  // +0x18
-};
-class TUGOrder {
-public:
-    char pad_00[4];
-    TUGOrder* next_04;            // +0x04
-    char pad_08[0x0c - 0x08];
-    int kind_0c;                  // +0x0C
-    char pad_10[0x18 - 0x10];
-    int field_18;                 // +0x18
-    int field_1c;                 // +0x1C
-    char pad_20[0x2c - 0x20];
-    int field_2c;                 // +0x2C
-    ~TUGOrder();                  // 0x4A6980
-    void M_4A6990();
-    TUGOrderEnt* Cur_4A6A30();
-};
-
-MATCH_FUNC(0x488330)
-C_vt6218FC* C_vt6218FC::D_488330(int flags)
-{
-    ((C_vt6218FC*)this)->Other_488350();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
-// 0x488350 — vtable-0x6218FC destructor body: delete the +0xA8 order list.
-MATCH_FUNC(0x488350)
-void C_vt6218FC::Other_488350()
-{
-    TUGOrder* p = a8;
-    *(int*)this = 0x6218fc;
-    if (p)
-        delete p;
-}
+// Views of the +0xA8 order list moved to the authoritative ui/TUGOrder.hpp.
+#include "ui/TUGOrder.hpp"
 
 // 0x4885E0 — set the two radii (+0x94/+0x98) and the derived +0x9C
 // (2pi / (2pi * a / b)); 0 when either is zero.
