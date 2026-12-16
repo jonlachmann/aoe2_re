@@ -1566,6 +1566,7 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 #ifndef MATCHED_NATIVE
 // WIP: 56 instructions differ (was 60; permute: field pointer fp1 = &unit_04->state_48, do-while->while(1)+break, ternary->if for phase, ++n; cleaned formatting/parens). Left: remaining register/scheduling differences.
+// logic-check 2026-12-16: imms 0x1b0 vs 0x1ac = codegen: frame size, ours one dword slot fewer
 WIP_FUNC(0x415160)
 int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
@@ -2936,6 +2937,7 @@ int C_vt61D890::F_4175B0()
 // orig puts `caller` (&caller) in n's dead param home and busy in its own slot,
 // ours the reverse.
 // WIP: 277 instructions differ (was 327; permute: return->break branch ending at switch return 2, decl reorder sx/sy, pads; rejected candidate 275 that moved caller=n->caller_0 past Pos_23C(&caller), restored caller before call; cleaned blank/pad2). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 85/84 = codegen: the original keeps a second inline `0x48F970(); test; jne` copy (+0x951), ours cross-jumps to the copy at +0x84B
 WIP_FUNC(0x417A40)
 int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
 {

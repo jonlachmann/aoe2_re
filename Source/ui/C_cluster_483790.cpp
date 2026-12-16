@@ -1210,6 +1210,7 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 #pragma intrinsic(memset)
 // WIP: 47 instructions differ (was 57; permute: swapped equality operands with comparison parens, moved bit declaration before occ). Left: remaining register/scheduling differences.
 // WIP: 44 instructions differ (was 47; permute: split reassigned loop i into i_s1, split reassigned b into b_s1, parens around moved, field ptr fp1; cleaned i_s1 dead init, fp1, parens). Left: register/scheduling differences.
+// logic-check 2026-12-16: imm 0x48 = codegen: the original walks the record offset 8..0x48 (`cmp edx,0x48`), ours counts j < 8 with a walking pointer
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {

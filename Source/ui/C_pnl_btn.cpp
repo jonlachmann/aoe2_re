@@ -500,6 +500,8 @@ void C_pnl_btn::DrawSelf_4AFAA0()
 // arms tail-merge. (3) The not-sunken case-1 VLine/HLine load f14/f18 before
 // f0c/f10 (operand order). Batch 12: `cx = f1ec; if (cx == -1) cx = f14/2`
 // instead of the ternaries is worse (292 vs 282 diff lines).
+// logic-check 2026-12-16: imm -1 = codegen, fixed: the original inlines strlen (`or ecx,-1; repne scasb`); the `#pragma function(strlen)` after 0x4AF620 made ours call _strlen. Local `#pragma intrinsic(strlen)`: 254 -> 103
+#pragma intrinsic(strlen)
 WIP_FUNC(0x4AFAC0)
 void C_pnl_btn::draw_4AFAC0()
 {
@@ -736,6 +738,7 @@ void C_pnl_btn::draw_4AFAC0()
     }
     slot_11();
 }
+#pragma function(strlen)
 
 // 0x4B0390 — mouse-down style handler: ignored when hidden (+0x6C clear) or
 // disabled (+0x68 set) or when the hit test (slot +0xF8) misses; otherwise the

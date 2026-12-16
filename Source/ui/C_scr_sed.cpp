@@ -3000,6 +3000,7 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 // size in ebx (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
 #pragma intrinsic(strcpy)
 // WIP: 464 instructions differ (was 491; permute: field ptr fp1=&SEDPL->sel_1a4 kept for gain, decl reorder c/n, swapped pick_area_820 and pick_x_82c stores). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 510/511 = codegen: per-callee counts differ only by cross-jumps (Set_4ACA10 3/4: the five SetPos+Set tails share one copy in the original, two in ours; 0x4BD3E0 18/17 and v+0x10 20/21: tail sharing of the d78/d7c/d80 arms) plus the EH operator delete after new T51BB40Dlg (original: no EH state)
 WIP_FUNC(0x50A8A0)
 int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -9143,6 +9144,7 @@ extern int __cdecl sub_5FCD00(void* f);                                 // fclos
 typedef int (__cdecl *Sprintf51A120)(char* dst, const char* fmt, int n, char* name);
 typedef int (__cdecl *Sprintf51A120b)(char* dst, const char* fmt);
 typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
+// logic-check 2026-12-16: imms 0x108 vs 0x104 = codegen: frame size (f spilled in the original); push-count flags = alignment noise, every call has the same args
 WIP_FUNC(0x51A120)
 int C_scr_sed::DumpTriggers_51A120()
 {

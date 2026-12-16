@@ -275,6 +275,7 @@ void C_vt6256F8::ShowSavedSettings_4F3830()
 // type-2/4 arm jump into the default arm's copy; the select (0x4B2A10 ->
 // 0x4B2810) follows the st==2 arm in the original. Tried: nested/switch/
 // goto shapes, per-arm select, callee alias for the type-3 call.
+// logic-check 2026-12-16: calls 67/66 = codegen: AddText_4B2910 3/2, the sunk AddText copy described above
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 typedef void (__cdecl *Log4_4F3B70)(int, int, char*, int);
 typedef void (__cdecl *Log5_4F3B70)(int, int, char*, int, int);
@@ -827,6 +828,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // `M() != ba0` and a goto-fresh form compile the same.
 // WIP: 80 instructions differ (was 82; permute: moved soundManager cache in same-civ arm, parenthesised p expression; cleaned pad/tmp1/parens).
 // WIP: 77 instructions differ (was 80; permute: if_negate_swap nested arms, temp tmp3 soundManager read, parens around field_ba0/snd; cleaned pad, redundant tmp1, parens and brace formatting; tmp3 kept because removing loses gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 5/0xe, calls 12/13 = codegen: 5/0xe are switch index-table bytes after ret; M_4B2A90 3/4: the original's changed arm jumps back into the -1 block's `ba0 = M()`, ours has its own copy
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {

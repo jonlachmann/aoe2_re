@@ -1159,6 +1159,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 // o+0x16E with a 3-count (food/wood in memory). permute --pragmas: best 794 ("a",on).
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 139 instructions differ (was 156; permute: swapped wood=0/food=0 init, split reassigned wood into wood_s1/wood_s2 in two loops, pre/post ++ i, field ptr fp1; cleaned/inlined fp1). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 67/65 = codegen: two `sprintf; 0x4BAF80` tails the original keeps inline are cross-jumped in ours (0x4BAF80 25/24, 0x5FCE14 8/7)
 WIP_FUNC(0x4BAFB0)
 int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {

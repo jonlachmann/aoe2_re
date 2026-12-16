@@ -2898,6 +2898,7 @@ static inline Vector3* Last48(T48EAE0Pts* p)
 struct V48F990 : Vector3 {
     V48F990() { x = 0.0f; y = 0.0f; z = 0.0f; }
 };
+// logic-check 2026-12-16: imms 0x344/0x350 vs 0x334/0x340 = codegen: frame size (sub/add esp and esp-relative leas); ours has one 16-byte slot fewer
 WIP_FUNC(0x48F990)
 int C_vt61CE24::FollowPath_48F990()
 {

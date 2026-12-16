@@ -436,6 +436,7 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // them away); the 0x42D580 dead-store loop (orig `mov [esp+0x10],eax`) is
 // dropped.
 // WIP: 188 instructions differ (was 200; permute: swapped name/pal decls, comm swap i+22, temp tmp1 Entry 0x13, field ptr fp1=&f_1068->f_154, swapped f_1750/f_1754 stores; cleaned tmp1 and brace formatting; kept fp1 for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 368/367 = codegen: the 0x1021 arm's GetString vcall +0x20 cross-jumps into the 0x1020 arm's call in ours (args pushed before the jmp)
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -3647,6 +3648,7 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // lag frame as `f = 0x14; if (lag <= 1100) f = 0x13;` gives the original's
 // branchy select and moves `this` to memory, but shifts the rest (worse score).
 // Also open: k = 1 is stored after the loop guard in the original.
+// logic-check 2026-12-16: imms 0x340 vs 0x344 = codegen: frame size, ours one dword slot more
 WIP_FUNC(0x4E03B0)
 void C_scr_game::ShowScores_4E03B0()
 {
@@ -6628,6 +6630,7 @@ class S4654F0Unit;
 int __cdecl sub_4654F0(S4654F0Unit** units, int n);
 #endif
 // WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0x478 vs 0x47c = codegen: frame size; calls 99/100 = codegen: the byte switch (ours: jump table) keeps a separate case-3 `[esi+0x108C]->vcall +0xF4(1)` copy, the original's compare chain loads ecx and jumps into the shared call
 WIP_FUNC(0x4E4CE0)
 void C_scr_game::M_4E4CE0()
 {

@@ -1067,6 +1067,7 @@ void C_vt6239A8::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // reloads cmd into eax (`ja` enters one instruction later). Tried: frame
 // switch in a static inline helper, address-taken `&cmd` pointer: no change.
 // WIP: 139 instructions differ (was 283; permute: if->ternary arg_cmd_2f97c condition, duplicated merged case body for 0x22/0x2a/0x2f/0x3e; formatted case lines). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 33/37 = codegen: the permuter's duplicated case bodies 0x22/0x2a/0x2f/0x3e give four SetFrame_4C81C0 calls; the original merges them into one
 WIP_FUNC(0x4C7900)
 char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
