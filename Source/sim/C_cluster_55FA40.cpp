@@ -1531,6 +1531,7 @@ public:
 // homes (orig: own slots at entry-8/-4, left in y's, dir%4 in x's); cx/cy or
 // flags declared first, block-scoped flags, pad scan: no change.
 // WIP: 117 instructions differ (was 125; permute: reordered best/bx/by declarations, swapped bx/by computations in best arm). Left: frame layout/register differences.
+// WIP: 115 instructions differ (was 117; permute: pre/post -- on cx, parens around o->type_8->f2c, comm swap bx multiplication, swapped best=v and by computation; cleaned pads; kept f2c parens because removing loses gain). Left: register/scheduling differences.
 WIP_FUNC(0x55E710)
 int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 {
@@ -1563,7 +1564,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                     cy--;
                     break;
                 case 3:
-                    cx--;
+                    --cx;
                     break;
                 }
                 if (cx < 0) {
@@ -1600,7 +1601,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                 p.x = cx;
                 p.y = cy;
                 p.z = (int)o->z_40;
-                if (!o->Place_1c0(p, o->type_8->f2c - 1.0f, o->type_8, -1, &kind, -1, -1, 0)) {
+                if (!o->Place_1c0(p, (o->type_8->f2c) - 1.0f, o->type_8, -1, &kind, -1, -1, 0)) {
                     grid_300.Set_4736C0(cx, cy, 1);
                     int bx, by;
                     int best = -1;
@@ -1608,9 +1609,9 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                         for (int j = 0; j < 4; j++) {
                             int v = cells_1084[i][j].f0 + sub_5FCA45() % 100 + cells_1084[i][j].own_4 * 25;
                             if (best == -1 || best > v) {
-                                best = v;
                                 by = height_2b0 * j / 4;
-                                bx = width_2ac * i / 4;
+                                best = v;
+                                bx = i * width_2ac / 4;
                             }
                         }
                     }
