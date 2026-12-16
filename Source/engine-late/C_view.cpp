@@ -3502,6 +3502,7 @@ int C_view::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int
 // Also tried (no change): chained `spare[k] = tail[k] = 0`, a `ViewHit* nil`
 // local for the pointer clears; a k-loop clear stays a loop (worse).
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 37 instructions differ (was 44; permute: split reassigned count in loop -> count_s1 kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5D9B00)
 int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -3676,17 +3677,19 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
     }
     for (k = 1; k <= 4; k++)
     {
+        int count_s1 = count;
         for (ViewHit* e = head[k]; e; e = e->next)
         {
-            g_771f08[count].id = e->id;
-            g_771f08[count].level = e->level;
-            g_771f08[count].prio = e->prio;
-            g_771f08[count].s8 = e->s8;
-            g_771f08[count].sa = e->sa;
-            count++;
-            if (count >= 64)
+            g_771f08[count_s1].id = e->id;
+            g_771f08[count_s1].level = e->level;
+            g_771f08[count_s1].prio = e->prio;
+            g_771f08[count_s1].s8 = e->s8;
+            g_771f08[count_s1].sa = e->sa;
+            count_s1++;
+            if (count_s1 >= 64)
                 return 64;
         }
+        count = count_s1;
     }
     return count;
 #else
