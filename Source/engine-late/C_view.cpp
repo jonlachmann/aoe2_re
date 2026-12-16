@@ -809,6 +809,7 @@ void C_view::Free_5D2FB0()
 // W5-14: an `int* rw = row_w_7e0` local frees `this` into edx as in the
 // original (lea ebp,[edx+0x7e0]) but rebases arow/brow on rw (117 lines);
 // `bits[k] & mask` order: no change.
+// WIP: 67 instructions differ (was 70; permute: paren remove mask&0xffff0000 (precedence equivalent), decl reorder pa/out/w/pb). Left: register/scheduling differences.
 WIP_FUNC(0x5D3170)
 char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
@@ -820,13 +821,13 @@ char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
     int* bits = blends_550[mode].bits;
     int mask = edge_mask_8a4[edge];
     if (shift > 0 && (mask & 0xffff))
-        mask = ((mask & 0xffff) << shift) | (mask & 0xffff0000);
+        mask = ((mask & 0xffff) << shift) | mask & 0xffff0000;
     int k = 0;
     for (int y = 0; y < dst->rows_10[df].height_14; y++) {
-        unsigned char* out = (unsigned char*)dst->slp_0c + drow[y];
         unsigned char* pa = (unsigned char*)a->slp_0c + arow[y];
-        unsigned char* pb = (unsigned char*)b->slp_0c + brow[y];
+        unsigned char* out = (unsigned char*)dst->slp_0c + drow[y];
         int w = row_w_7e0[y];
+        unsigned char* pb = (unsigned char*)b->slp_0c + brow[y];
         if (w <= 0x3f) {
             *out++ = (unsigned char)(w << 2);
             pa++;

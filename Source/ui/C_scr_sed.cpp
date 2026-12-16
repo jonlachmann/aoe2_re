@@ -9145,9 +9145,11 @@ typedef int (__cdecl *Sprintf51A120)(char* dst, const char* fmt, int n, char* na
 typedef int (__cdecl *Sprintf51A120b)(char* dst, const char* fmt);
 typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
 // logic-check 2026-12-16: imms 0x108 vs 0x104 = codegen: frame size (f spilled in the original); push-count flags = alignment noise, every call has the same args
+// WIP: 63 instructions differ (was 69; permute: field ptr fp1=&field_eb4->scn_6c kept for gain; cleaned pad1). Left: register/scheduling differences.
 WIP_FUNC(0x51A120)
 int C_scr_sed::DumpTriggers_51A120()
 {
+    T514Scn** fp1 = &field_eb4->scn_6c;
     void* f;
     char* name = 0;
     char text[256];
@@ -9155,7 +9157,7 @@ int C_scr_sed::DumpTriggers_51A120()
         return 0;
     if (!((T514World*)g_6645c4->world_41C)->trig_298)
         return 0;
-    if (*field_eb4->scn_6c->Name_4CE680() == 0)
+    if (*(*fp1)->Name_4CE680() == 0)
     {
         f = sub_5FCE01("trigger_info.txt", "w");
         if (!f)
