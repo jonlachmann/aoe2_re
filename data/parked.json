@@ -548,15 +548,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x48C330": {
-  "file": "Source/app/C_vt61CE24.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "missing eax->edx copy; many forms",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x492890": {
   "file": "Source/ui/C_cluster_493710.cpp",
   "parked": "2026-12-15",

@@ -1055,11 +1055,8 @@ float C_vt61CE24::Get_474800()
 
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
-// Remaining diff: the original copies the graphic pointer eax -> edx before
-// `movsx edi, [edx+0x60]` (2 bytes, shifts the tail). Tried: n via local g
-// (VC6 then CSEs the short into ax), via a re-read of field_10, an inline
-// getter (member / free taking this), a second local g2, both casts in the
-// condition, and reading field_60 twice inside the expression.
+// Matched with Scripts/permute (inlined temporary n; re-read
+// ((T48C330Gfx*)sprite_10)->field_60 twice).
 struct T48C330Gfx {
     char pad_00[0x60];
     short field_60;               // +0x60 facing count
@@ -1069,13 +1066,7 @@ struct T48C330Gfx {
 extern "C" int __cdecl rand_5FCA45();
 extern double g_621d30;
 extern float g_62117c;
-// Sweep 2: permuter --types claims a better score for `g_61C584 > field_B8`
-// but the real TU is worse (fld/fcomp); n = g->field_60 or an inline
-// MultiFacing(g) predicate do not produce the eax->edx copy.
-// W8: condition on sprite_10 + g inside, `(g = sprite_10) != 0`, inline
-// Facets(g)/Facets(sprite_10): either no copy or field_60 CSE'd into ax. Park.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x48C330)
+MATCH_FUNC(0x48C330)
 int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
 {
     Reset_492210();
@@ -1083,8 +1074,7 @@ int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     byte_4e = 0x1e;
     T48C330Gfx* g = (T48C330Gfx*)sprite_10;
     if (g && (g->field_70 & 2) && g->field_60 > 1) {
-        int n = ((T48C330Gfx*)sprite_10)->field_60;
-        angle_B8 = (float)((rand_5FCA45() * n / 0x7fff) * (g_621d30 / n));
+        angle_B8 = (float)((rand_5FCA45() * ((T48C330Gfx*)sprite_10)->field_60 / 0x7fff) * (g_621d30 / ((T48C330Gfx*)sprite_10)->field_60));
         if (angle_B8 < g_61C584)
             angle_B8 += g_62117c;
         else if (angle_B8 > g_62117c)
