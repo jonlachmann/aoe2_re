@@ -2900,6 +2900,7 @@ struct V48F990 : Vector3 {
 };
 // logic-check 2026-12-16: imms 0x344/0x350 vs 0x334/0x340 = codegen: frame size (sub/add esp and esp-relative leas); ours has one 16-byte slot fewer
 // WIP: 552 instructions differ (was 642; permute: swapped best2/d decls, decl reorders l0/l2 hitTarget/added, temps tmp1 world_time tmp2 lp.x tmp3 Project tmp4 e-diff tmp5 id tmp6 lp.x kept for gain, if->ternary planned, paren remove Dist cond, sqrt paren kept for gain, comm swaps, ++i/tries; cleaned neutral target/pt.z/ternary parens and restored fwd.z/=m). Left: register/scheduling differences.
+// WIP: 525 instructions differ (was 552; permute: temps tmp7/tmp8 (with order), tmp9, tmp5 decl-before-lp, smooth-swap kept for gain; cleaned pad1/tparen/comm res/mask/inc). Left: register/scheduling differences.
 WIP_FUNC(0x48F990)
 int C_vt61CE24::FollowPath_48F990()
 {
@@ -3123,8 +3124,8 @@ int C_vt61CE24::FollowPath_48F990()
                     if (res != 3 && res != 4 && res != 0) {
                         planned = 1;
                         linked = 1;
-                        smoothed = 1;
                         Smooth_48BD90(this, nl);
+                        smoothed = 1;
                         Vector3 e;
                         e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
                         if ((float)sqrt(e.z * e.z + e.x * e.x) > legDist) {
@@ -3283,7 +3284,9 @@ int C_vt61CE24::FollowPath_48F990()
             } else {
                 delete np;
                 W48()->RemovePath_5EAD90((TWorldPath*)nl);
-                Dist_52B510(pts->GetAt_4A6EE0(P48->step_18 - 1).x, pts->GetAt_4A6EE0(P48->step_18 - 1).z, 0);
+                float tmp8 = pts->GetAt_4A6EE0(P48->step_18 - 1).z;
+                float tmp7 = pts->GetAt_4A6EE0(P48->step_18 - 1).x;
+                Dist_52B510(tmp7, tmp8, 0);
                 if (target) {
                     Dist_52B460(target);
                     if ((P48->categoryMask_30 & g_6219b0) > 0)
@@ -3367,10 +3370,11 @@ int C_vt61CE24::FollowPath_48F990()
                         C_vt61CE24* o = (C_vt61CE24*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
                         if (!o)
                             continue;
-                        if (pts->FindIndex_4A7240(o->id_04) == 1)
+                        int tmp9 = o->id_04;
+                        if (pts->FindIndex_4A7240(tmp9) == 1)
                             continue;
-                        T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
                         int tmp5 = o->id_04;
+                        T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
                         if (lp && lp->FindIndex_4A7240(tmp5) == 1)
                             continue;
                         if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
