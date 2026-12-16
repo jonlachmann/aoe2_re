@@ -1066,6 +1066,7 @@ void C_vt6239A8::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // prio -135 w=24 beats the constant-2 web (-163, w=14). Orig default block
 // reloads cmd into eax (`ja` enters one instruction later). Tried: frame
 // switch in a static inline helper, address-taken `&cmd` pointer: no change.
+// WIP: 139 instructions differ (was 283; permute: if->ternary arg_cmd_2f97c condition, duplicated merged case body for 0x22/0x2a/0x2f/0x3e; formatted case lines). Left: register/scheduling differences.
 WIP_FUNC(0x4C7900)
 char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
@@ -1159,10 +1160,7 @@ char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             if_depth_289f8++;
             if (skipping)
                 if_state_28868[if_depth_289f8] = 3;
-            else if (arg_cmd_2f97c[0] != 0)
-                if_state_28868[if_depth_289f8] = 2;
-            else
-                if_state_28868[if_depth_289f8] = 1;
+            else if_state_28868[if_depth_289f8] = arg_cmd_2f97c[0] != 0 ? 2 : 1;
             break;
         case 4:
             if (if_depth_289f8 <= 0) {
@@ -1225,10 +1223,10 @@ char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         return 1;
     case 0x0b:
     case 0x11:
-    case 0x22:
-    case 0x2a:
-    case 0x2f:
-    case 0x3e:
+    case 0x22: SetFrame_4C81C0(cmd->id_68); return 1;
+    case 0x2a: SetFrame_4C81C0(cmd->id_68); return 1;
+    case 0x2f: SetFrame_4C81C0(cmd->id_68); return 1;
+    case 0x3e: SetFrame_4C81C0(cmd->id_68); return 1;
     case 0x4f:
         SetFrame_4C81C0(cmd->id_68);
         return 1;

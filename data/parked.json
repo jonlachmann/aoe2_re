@@ -1115,15 +1115,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4C7900": {
-  "file": "Source/ui/C_vt6239A8.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "constant-2 register competes with cmd (prio -135 vs -163)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x48EFC0": {
   "file": "Source/app/C_vt61CE24.cpp",
   "parked": "2026-12-15",

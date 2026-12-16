@@ -56,6 +56,7 @@ public:
     char pad_7f8[0x1d98 - 0x7f8];
 };
 extern char g_vt_620090;
+// WIP: 174 instructions differ (was 293; permute: if->ternary Size_51EB40 checks for fe74/fe78, ++i loops, if_negate_swap/comm parens around player; kept prior layout). Left: register/scheduling differences.
 WIP_FUNC(0x44F1D0)
 C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, TTechPlayer* player, int civ)
     : TScr44F1D0("One Button Tech Tree Screen")
@@ -269,7 +270,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         }
     for (i = 0; i < 4; i++)
         s->txt_1cd8[i] = 0;
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 2; ++i)
         s->txt_1ce8[i] = 0;
     s->color_1cf0[0] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xde9c84);
     s->color_1cf0[1] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xefceb5);
@@ -383,7 +384,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     s->M_4A2140(0x4e95, s->str_11e4[2], 0x78);
     s->M_4A2140(0x4e96, s->str_11e4[3], 0x78);
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 5; ++i)
         for (j = 0; j < 2; j++) {
             if (!s->Text_4A4570(s, &s->txt_1c80[i][j], 0, 2, 2, 0x96, 0x19, 0xb, 1, 0, 1)) {
                 s->error_dc = 1;
@@ -681,10 +682,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fe70 = 0;
         if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
             s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
-        else
-            s->fe74 = 0x1c2;
+        s->fe74 = s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1 ? w : 0x1c2;
         if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
             s->fe78 = w;
         else
@@ -793,10 +791,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
             s->fe74 = w;
         else
             s->fe74 = 0x1c2;
-        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
-            s->fe78 = w;
-        else
-            s->fe78 = 0x93;
+        s->fe78 = s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1 ? w : 0x93;
         s->ff08 = s->fe78 + s->fe74;
         s->ff0c = s->fe78;
         s->fe94 = 0x28;
@@ -1866,6 +1861,7 @@ struct T453FC0Civ {
     T453FC0Unit** units_1c;       // +0x1C
 };
 #define TT453_CIV(c) ((T453FC0Civ*)g_6645c4->world_41C->entries_54[c])
+// WIP: 197 instructions differ (was 305; permute: field ptr fp1=&cp->units_1c, temp tmp1 obj_1f4, swapped p1/p2 reads; cleaned tmp1, kept fp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x453FC0) // 5456 vs 5582 B, ~300 diff lines: column pass and the two link passes match up to stack slots; the orig frame has one more dword: in the cell pass it keeps a separate cell-offset IV ([esp+0x10], g*0xCD0+k*0x290; outer loop `cmp goff,0x4010`) beside ebx=row+cell offset and rebuilds rows+roff+celloff in the kind-3 block, ours folds it into ebx and counts g down (tried cell[0][g*5+k], store orders, permute.py)
 int C_TribeTechHelpScreen::M_453FC0()
 {
@@ -2021,8 +2017,8 @@ int C_TribeTechHelpScreen::M_453FC0()
                 if (b->te0[g][k] == 4) {
                     r470 = tech_80c->Find_595470(b->t18[g][k]);
                     if (r470) {
-                        p2 = tech_80c->M_595500((S5953D0Rec*)r470);
                         p1 = r470->f80;
+                        p2 = tech_80c->M_595500((S5953D0Rec*)r470);
                     }
                 } else if (b->te0[g][k] == 3) {
                     r420 = tech_80c->Find_595420(b->t18[g][k]);
@@ -2079,7 +2075,8 @@ int C_TribeTechHelpScreen::M_453FC0()
                     if (rows_804[r].cell[g][k].id_8 >= 0
                         && rows_804[r].cell[g][k].id_8 < (cp = TT453_CIV(civ))->count_18
                         && cp->units_1c[rows_804[r].cell[g][k].id_8]) {
-                        rows_804[r].cell[g][k].f10 = cp->units_1c[rows_804[r].cell[g][k].id_8]->s54;
+                        T453FC0Unit*** fp1 = &cp->units_1c;
+                        rows_804[r].cell[g][k].f10 = (*fp1)[rows_804[r].cell[g][k].id_8]->s54;
                         rows_804[r].cell[g][k].f270 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->s0c;
                         rows_804[r].cell[g][k].f274 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->s0e;
                         rows_804[r].cell[g][k].f278 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->ia4;
