@@ -127,6 +127,50 @@ VC5 lessons from the XAudio pass (batch 32):
   match.py never links. A future linked readable exe would link
   `refs/gta2_re_compile_tools/VC98/Lib/LIBC.LIB`.
 
+### CRT identification (`Scripts/crt_ident.py`)
+
+`./venv/bin/python Scripts/crt_ident.py` (3 s; `-v` lists the non-exact entries,
+`crt_ident.py 0xADDR` explains one) names every real start in `CRT_LO..CRT_HI` against
+the COFF objects of `refs/gta2_re_compile_tools/VC98/Lib` (LIBC.LIB, LIBCMT.LIB,
+OLDNAMES.LIB, LIBCP.LIB and the loose *.OBJ such as CHKSTK/FP10) and writes
+`data/crt_ident.json` (`{"0xADDR": {symbol, object, status, score, size, parent?, xref?}}`,
+names only, never bytes). Library relocation fields are masked on both sides (the exe has no
+.reloc). A piece is a primary symbol (external or function-typed) up to the next one; MASM's
+static code labels (memcpy's `LeadUp1`, `UnwindUpVec` tables) stay inside. A match may run on
+into the same section's next pieces (static helpers the catalog didn't split).
+
+Result 2026-12-16 (563 band starts):
+
+| status | count | meaning |
+|---|---:|---|
+| exact | 401 | masked bytes identical over the whole function (our later-SP LIBC.LIB body equals the exe's RTM one) |
+| near | 7 | instruction-diff ratio >= 0.80, or >= 0.55 when an identified caller's relocation or a neighbouring start names the same object (`__dosmaperr` 0.96, `__setmbcp` 0.99, `__NMSG_WRITE` 0.99, `__heap_init` 0.72, `___sbh_heap_init` 0.94, two 3/10-byte stubs) |
+| fragment | 26 | catalog starts inside an identified body (`__input` tails, 87disp entry points, `CallCatchBlock` pieces); 0x600006/0x60000D sit in `_acos`/`_asin` whose real start 0x600004 the catalog lost |
+| thunk | 5 | linker import thunks `jmp [IAT]` (WSAStartup, WSACleanup, gethostname, gethostbyname, RtlUnwind) |
+| unknown | 124 | see below |
+
+exact + near + fragment + thunk (439) count as **library** in `docs/module_progress.md`
+(Scripts/module_report.py) and as the `library` state in MATCHING.md (decomp_dashboard.py);
+markers win (the 56 CRT `MATCH_FUNC`s stay matched). This moved 390 unmarked functions
+from `left` to `library`. Unknown stays `left`.
+
+Cross-check: of the 205 identified bodies with a relocation that lands on another identified
+band function, 204 hit a function carrying that relocation's symbol; the one contradiction is
+`__heap_init` (near): our SP calls `___heap_select`, which RTM doesn't have. Identical bodies
+are common (`push [esp+4]; call X; pop ecx; ret` fits atoi/unlink/getc/...; memcpy=memmove,
+`_ValidateRead`=`_ValidateWrite`, input.c's `_inc`=fgetc), so every covering piece's names are
+kept as `alts` and the reported symbol is the one callers' relocations use, else the one whose
+own relocations agree.
+
+The unknowns are not MS CRT:
+- 101 at 0x5F8EE0-0x5FC5EF: the region right after XAudio. 0x5F8EE0 is the malloc backing
+  (flags at 0x661A00, handler at 0x6619A8) and the exe carries "SmartHeap Library" /
+  `MEM_BAD_MEM_POOL` strings: this is MicroQuill SmartHeap (plus 0x5FC550/0x5FC570),
+  a prebuilt lib we have no objects for. Best LIBC guesses there score < 0.45 (noise).
+- 20 in THIS_COD 0x610000+ (Inflate32 asm, a `jmp [0x774044]` THIS_DAT thunk at 0x61006E).
+- 3 tiny CRT stubs with no unique name: 0x5FC8EB (`ret`, between `__fpmath` and
+  `__cfltcvt_init`), 0x6004B7/0x6004BD (`mov eax,[x]; ret` getters); all three are MATCH_FUNC.
+
 ## The loop (one function at a time)
 
 ```bash

@@ -169,6 +169,16 @@ def active_overrides():
     return out
 
 
+def crt_library():
+    """Band functions identified against VC6's LIBC.LIB (data/crt_ident.json from
+    Scripts/crt_ident.py): exact/near bodies, their fragments and import thunks."""
+    p = os.path.join(DATA, "crt_ident.json")
+    if not os.path.exists(p):
+        return set()
+    return {int(a, 16) for a, e in json.load(open(p)).items()
+            if e["status"] in ("exact", "near", "fragment", "thunk")}
+
+
 def classify(va, name, ida, scoped, strings, recon):
     """Module for one function; first evidence wins (docs/matching_plan.md)."""
     if recon:
@@ -211,6 +221,7 @@ def build():
     recon = recon_files()
     overrides = active_overrides()
     verified = {int(a, 16) for a in json.load(open(os.path.join(DATA, "verified_functions.json")))}
+    crt_lib = crt_library()
 
     funcs = {}
     for va, f in cat.items():
@@ -228,6 +239,8 @@ def build():
             state = "promoted"
         if any(s == "matched" for _, s in files):
             state = "matched"                    # byte-exact under VC6 (Scripts/match.py)
+        if state == "lifted" and va in crt_lib:
+            state = "library"                    # VC6 CRT identified (Scripts/crt_ident.py)
         if va in overrides:
             state = "active"
         funcs[va] = {
@@ -249,7 +262,7 @@ def render_md(funcs, out_path):
     for va, f in sorted(funcs.items()):
         by_mod[f["module"]].append((va, f))
     # per-module counts by state
-    states = ["active", "matched", "promoted", "verified", "autoported", "lifted"]
+    states = ["active", "matched", "library", "promoted", "verified", "autoported", "lifted"]
     total = len(funcs)
     lines = []
     lines.append("# MATCHING — readable-track dashboard\n")
@@ -272,7 +285,9 @@ def render_md(funcs, out_path):
                  + " | ".join(f"**{gtot[s]}**" for s in states) + " |")
     lines.append("\n(`verified` = differentially tested vs original bytes; `promoted` = a "
                  "hand-written readable file exists in `Source/verified`; `matched` = "
-                 "byte-exact under VC6, `MATCH_FUNC` checked by `Scripts/match.py`; `active` = "
+                 "byte-exact under VC6, `MATCH_FUNC` checked by `Scripts/match.py`; `library` = "
+                 "unmarked CRT identified against VC6's LIBC.LIB (`Scripts/crt_ident.py`, "
+                 "data/crt_ident.json: exact/near/fragment/import thunk); `active` = "
                  "wired in as an override in `Source/host/overrides.c`.)\n")
 
     # Named functions, the visible structure so far

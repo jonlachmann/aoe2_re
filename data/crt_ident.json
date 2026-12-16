@@ -1,0 +1,6557 @@
+{
+ "0x5F8EE0": {
+  "symbol": "_getenv",
+  "object": "LIBC.LIB:getenv.obj",
+  "status": "unknown",
+  "score": 0.309,
+  "size": 121
+ },
+ "0x5F8F60": {
+  "symbol": "__getcwd",
+  "object": "LIBC.LIB:getcwd.obj",
+  "status": "unknown",
+  "score": 0.615,
+  "size": 18
+ },
+ "0x5F8F80": {
+  "symbol": "__heap_alloc",
+  "object": "LIBC.LIB:malloc.obj",
+  "status": "unknown",
+  "score": 0.264,
+  "size": 109
+ },
+ "0x5F8FF0": {
+  "symbol": "_copy_environ",
+  "object": "LIBC.LIB:setenv.obj",
+  "status": "unknown",
+  "score": 0.273,
+  "size": 96
+ },
+ "0x5F9050": {
+  "symbol": "_tmpnam",
+  "object": "LIBC.LIB:tmpfile.obj",
+  "status": "unknown",
+  "score": 0.289,
+  "size": 92
+ },
+ "0x5F90B0": {
+  "symbol": "__aligned_free",
+  "object": "LIBC.LIB:align.obj",
+  "status": "unknown",
+  "score": 0.571,
+  "size": 15
+ },
+ "0x5F90C0": {
+  "symbol": "__hextodec",
+  "object": "LIBC.LIB:cscanf.obj",
+  "status": "unknown",
+  "score": 0.3,
+  "size": 50
+ },
+ "0x5F9100": {
+  "symbol": "__errno",
+  "object": "LIBC.LIB:mterrno.obj",
+  "status": "unknown",
+  "score": 0.5,
+  "size": 6
+ },
+ "0x5F9110": {
+  "symbol": "__fpcvt",
+  "object": "LIBCMT.LIB:fcvt.obj",
+  "status": "unknown",
+  "score": 0.161,
+  "size": 144
+ },
+ "0x5F91A0": {
+  "symbol": "?uflow@?$basic_streambuf@GU?$char_traits@G@std@@@std@@MAEGXZ",
+  "object": "LIBCP.LIB:wiostrea.obj",
+  "status": "unknown",
+  "score": 0.2,
+  "size": 44
+ },
+ "0x5F91D0": {
+  "symbol": "__heapused",
+  "object": "LIBCMT.LIB:heapused.obj",
+  "status": "unknown",
+  "score": 0.545,
+  "size": 18
+ },
+ "0x5F91F0": {
+  "symbol": "__aligned_free",
+  "object": "LIBC.LIB:align.obj",
+  "status": "unknown",
+  "score": 0.462,
+  "size": 14
+ },
+ "0x5F9200": {
+  "symbol": "__get_sbh_threshold",
+  "object": "LIBC.LIB:sbheap.obj",
+  "status": "unknown",
+  "score": 0.333,
+  "size": 33
+ },
+ "0x5F9230": {
+  "symbol": "??1__non_rtti_object@@UAE@XZ",
+  "object": "LIBC.LIB:rtti.obj",
+  "status": "unknown",
+  "score": 1.0,
+  "size": 5
+ },
+ "0x5F9240": {
+  "symbol": "?_Tidy@ios_base@std@@AAEXXZ",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.262,
+  "size": 110
+ },
+ "0x5F92B0": {
+  "symbol": "__FF_MSGBANNER",
+  "object": "LIBC.LIB:crt0msg.obj",
+  "status": "unknown",
+  "score": 0.278,
+  "size": 48
+ },
+ "0x5F92E0": {
+  "symbol": "??4exception@@QAEAAV0@ABV0@@Z",
+  "object": "LIBC.LIB:stdexcpt.obj",
+  "status": "unknown",
+  "score": 0.19,
+  "size": 40
+ },
+ "0x5F9310": {
+  "symbol": "?getMemory@HeapManager@@QAEPAXIH@Z",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.161,
+  "size": 145
+ },
+ "0x5F93B0": {
+  "symbol": "___from_strstr_to_strchr",
+  "object": "LIBC.LIB:strchr.obj",
+  "status": "unknown",
+  "score": 0.121,
+  "size": 287
+ },
+ "0x5F94D0": {
+  "symbol": "__wcenvarg",
+  "object": "LIBCMT.LIB:wcenvarg.obj",
+  "status": "unknown",
+  "score": 0.097,
+  "size": 635
+ },
+ "0x5F9750": {
+  "symbol": "?uflow@?$basic_streambuf@GU?$char_traits@G@std@@@std@@MAEGXZ",
+  "object": "LIBCP.LIB:wiostrea.obj",
+  "status": "unknown",
+  "score": 0.387,
+  "size": 42
+ },
+ "0x5F9780": {
+  "symbol": "?set_terminate@@YAP6AXXZP6AXXZ@Z",
+  "object": "LIBC.LIB:user.obj",
+  "status": "unknown",
+  "score": 0.25,
+  "size": 10
+ },
+ "0x5F9790": {
+  "symbol": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "unknown",
+  "score": 0.097,
+  "size": 403
+ },
+ "0x5F9930": {
+  "symbol": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.175,
+  "size": 225
+ },
+ "0x5F9A20": {
+  "symbol": "__initptd",
+  "object": "LIBCMT.LIB:tidtable.obj",
+  "status": "unknown",
+  "score": 0.182,
+  "size": 30
+ },
+ "0x5F9A40": {
+  "symbol": "?_Tidy@ios_base@std@@AAEXXZ",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.294,
+  "size": 96
+ },
+ "0x5F9AA0": {
+  "symbol": "__adj_fdiv_r",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "unknown",
+  "score": 0.0,
+  "size": 13
+ },
+ "0x5F9AB0": {
+  "symbol": "__except_handler2",
+  "object": "LIBC.LIB:exsup2.obj",
+  "status": "unknown",
+  "score": 0.155,
+  "size": 232
+ },
+ "0x5F9BA0": {
+  "symbol": "??0__non_rtti_object@@QAE@PBD@Z",
+  "object": "LIBC.LIB:rtti.obj",
+  "status": "unknown",
+  "score": 0.286,
+  "size": 48
+ },
+ "0x5F9BD0": {
+  "symbol": "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.211,
+  "size": 89
+ },
+ "0x5F9C30": {
+  "symbol": "??1strstreambuf@std@@UAE@XZ",
+  "object": "LIBCP.LIB:strstrea.obj",
+  "status": "unknown",
+  "score": 0.294,
+  "size": 49
+ },
+ "0x5F9C70": {
+  "symbol": "__ShrMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "unknown",
+  "score": 0.094,
+  "size": 131
+ },
+ "0x5F9D00": {
+  "symbol": "_get_short_arg",
+  "object": "LIBC.LIB:cprintf.obj",
+  "status": "unknown",
+  "score": 0.167,
+  "size": 23
+ },
+ "0x5F9D20": {
+  "symbol": "?init@?$basic_ios@GU?$char_traits@G@std@@@std@@IAEXPAV?$basic_streambuf@GU?$char_traits@G@std@@@2@_N@Z",
+  "object": "LIBCP.LIB:wiostrea.obj",
+  "status": "unknown",
+  "score": 0.145,
+  "size": 93
+ },
+ "0x5F9D80": {
+  "symbol": "?overflow@strstreambuf@std@@MAEHH@Z",
+  "object": "LIBCP.LIB:strstrea.obj",
+  "status": "unknown",
+  "score": 0.081,
+  "size": 365
+ },
+ "0x5F9EF0": {
+  "symbol": "??0charNode@@QAE@D@Z",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.273,
+  "size": 32
+ },
+ "0x5F9F10": {
+  "symbol": "??4DName@@QAEAAV0@PAV0@@Z",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.111,
+  "size": 128
+ },
+ "0x5F9F90": {
+  "symbol": "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.095,
+  "size": 264
+ },
+ "0x5FA0A0": {
+  "symbol": "?seekoff@strstreambuf@std@@MAE?AV?$fpos@H@2@JW4seekdir@ios_base@2@H@Z",
+  "object": "LIBCP.LIB:strstrea.obj",
+  "status": "unknown",
+  "score": 0.062,
+  "size": 472
+ },
+ "0x5FA280": {
+  "symbol": "_fgetpos",
+  "object": "LIBC.LIB:fgetpos.obj",
+  "status": "unknown",
+  "score": 0.148,
+  "size": 53
+ },
+ "0x5FA2C0": {
+  "symbol": "?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z",
+  "object": "LIBCMT.LIB:trnsctrl.obj",
+  "status": "unknown",
+  "score": 0.123,
+  "size": 221
+ },
+ "0x5FA3A0": {
+  "symbol": "__except_handler2",
+  "object": "LIBC.LIB:exsup2.obj",
+  "status": "unknown",
+  "score": 0.129,
+  "size": 214
+ },
+ "0x5FA480": {
+  "symbol": "__ioinit",
+  "object": "LIBCMT.LIB:ioinit.obj",
+  "status": "unknown",
+  "score": 0.043,
+  "size": 695
+ },
+ "0x5FA750": {
+  "symbol": "__Dscale",
+  "object": "LIBCP.LIB:xdscale.obj",
+  "status": "unknown",
+  "score": 0.07,
+  "size": 487
+ },
+ "0x5FA940": {
+  "symbol": "??4DName@@QAEAAV0@PAV0@@Z",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.122,
+  "size": 147
+ },
+ "0x5FA9F0": {
+  "symbol": "__set_errno",
+  "object": "LIBCMT.LIB:fpexcept.obj",
+  "status": "unknown",
+  "score": 0.182,
+  "size": 38
+ },
+ "0x5FAA20": {
+  "symbol": "??4exception@@QAEAAV0@ABV0@@Z",
+  "object": "LIBC.LIB:stdexcpt.obj",
+  "status": "unknown",
+  "score": 0.167,
+  "size": 48
+ },
+ "0x5FAA50": {
+  "symbol": "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.145,
+  "size": 300
+ },
+ "0x5FAB90": {
+  "symbol": "__stbuf",
+  "object": "LIBC.LIB:_sftbuf.obj",
+  "status": "unknown",
+  "score": 0.127,
+  "size": 147
+ },
+ "0x5FAC30": {
+  "symbol": "__mktemp",
+  "object": "LIBC.LIB:mktemp.obj",
+  "status": "unknown",
+  "score": 0.118,
+  "size": 291
+ },
+ "0x5FAD60": {
+  "symbol": "?underflow@?$basic_filebuf@GU?$char_traits@G@std@@@std@@MAEGXZ",
+  "object": "LIBCP.LIB:wiostrea.obj",
+  "status": "unknown",
+  "score": 0.255,
+  "size": 70
+ },
+ "0x5FADB0": {
+  "symbol": "?FindVITargetTypeInstance@@YAPBU_s_RTTIBaseClassDescriptor@@PAXPBU_s_RTTICompleteObjectLocator@@PAUTypeDescriptor@@H2@Z",
+  "object": "LIBC.LIB:rtti.obj",
+  "status": "unknown",
+  "score": 0.098,
+  "size": 340
+ },
+ "0x5FAF10": {
+  "symbol": "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.103,
+  "size": 258
+ },
+ "0x5FB020": {
+  "symbol": "_strstr",
+  "object": "LIBC.LIB:strstr.obj",
+  "status": "unknown",
+  "score": 0.165,
+  "size": 122
+ },
+ "0x5FB0A0": {
+  "symbol": "??0pcharNode@@QAE@PBDH@Z",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.172,
+  "size": 133
+ },
+ "0x5FB130": {
+  "symbol": "_getenv",
+  "object": "LIBC.LIB:getenv.obj",
+  "status": "unknown",
+  "score": 0.227,
+  "size": 102
+ },
+ "0x5FB1A0": {
+  "symbol": "iostream.obj:.text$x",
+  "object": "LIBCP.LIB:iostream.obj",
+  "status": "unknown",
+  "score": 0.143,
+  "size": 64
+ },
+ "0x5FB1E0": {
+  "symbol": "__lfind",
+  "object": "LIBC.LIB:lfind.obj",
+  "status": "unknown",
+  "score": 0.3,
+  "size": 60
+ },
+ "0x5FB220": {
+  "symbol": "__mbspbrk",
+  "object": "LIBC.LIB:mbspbrk.obj",
+  "status": "unknown",
+  "score": 0.153,
+  "size": 133
+ },
+ "0x5FB2B0": {
+  "symbol": "?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ",
+  "object": "LIBCP.LIB:iostream.obj",
+  "status": "unknown",
+  "score": 0.465,
+  "size": 54
+ },
+ "0x5FB2F0": {
+  "symbol": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBCMT.LIB:frame.obj",
+  "status": "unknown",
+  "score": 0.14,
+  "size": 258
+ },
+ "0x5FB410": {
+  "symbol": "?getLastChar@DName@@QBEDXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.182,
+  "size": 56
+ },
+ "0x5FB450": {
+  "symbol": "__errno",
+  "object": "LIBC.LIB:mterrno.obj",
+  "status": "unknown",
+  "score": 0.5,
+  "size": 6
+ },
+ "0x5FB460": {
+  "symbol": null,
+  "object": null,
+  "status": "unknown",
+  "score": 0.0,
+  "size": 1
+ },
+ "0x5FB470": {
+  "symbol": "_mbrlen",
+  "object": "LIBCP.LIB:xmbtowc.obj",
+  "status": "unknown",
+  "score": 0.333,
+  "size": 32
+ },
+ "0x5FB490": {
+  "symbol": "??0Init@ios_base@std@@QAE@XZ",
+  "object": "LIBCP.LIB:iostream.obj",
+  "status": "unknown",
+  "score": 0.11,
+  "size": 458
+ },
+ "0x5FB660": {
+  "symbol": "__lseeki64",
+  "object": "LIBCMT.LIB:lseeki64.obj",
+  "status": "unknown",
+  "score": 0.164,
+  "size": 104
+ },
+ "0x5FB6D0": {
+  "symbol": "__mbbtombc",
+  "object": "LIBC.LIB:tombbmbc.obj",
+  "status": "unknown",
+  "score": 0.136,
+  "size": 69
+ },
+ "0x5FB720": {
+  "symbol": "__CRT_INIT@12",
+  "object": "LIBC.LIB:dllcrt0.obj",
+  "status": "unknown",
+  "score": 0.098,
+  "size": 128
+ },
+ "0x5FB7A0": {
+  "symbol": "?use_facet@std@@YAABV?$moneypunct@G$0A@@1@ABVlocale@1@PBV21@_N@Z",
+  "object": "LIBCP.LIB:wlocale.obj",
+  "status": "unknown",
+  "score": 0.126,
+  "size": 183
+ },
+ "0x5FB860": {
+  "symbol": "__wgetdcwd",
+  "object": "LIBC.LIB:wgetcwd.obj",
+  "status": "unknown",
+  "score": 0.133,
+  "size": 185
+ },
+ "0x5FB919": {
+  "symbol": "TrailUp1",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "unknown",
+  "score": 0.235,
+  "size": 20
+ },
+ "0x5FB930": {
+  "symbol": "?do_scan_is@?$ctype@G@std@@MBEPBGFPBG0@Z",
+  "object": "LIBCP.LIB:wlocale.obj",
+  "status": "unknown",
+  "score": 0.24,
+  "size": 71
+ },
+ "0x5FB980": {
+  "symbol": "?getLastChar@pcharNode@@UBEDXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.267,
+  "size": 28
+ },
+ "0x5FB9A0": {
+  "symbol": "??0DName@@QAE@W4DNameStatus@@@Z",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.194,
+  "size": 82
+ },
+ "0x5FBA00": {
+  "symbol": "__checkTOS_withFB",
+  "object": "LIBC.LIB:common.obj",
+  "status": "unknown",
+  "score": 0.286,
+  "size": 22
+ },
+ "0x5FBA20": {
+  "symbol": "__validdrive",
+  "object": "LIBC.LIB:getcwd.obj",
+  "status": "unknown",
+  "score": 0.318,
+  "size": 63
+ },
+ "0x5FBA60": {
+  "symbol": "__putws",
+  "object": "LIBCMT.LIB:putws.obj",
+  "status": "unknown",
+  "score": 0.257,
+  "size": 133
+ },
+ "0x5FBAF0": {
+  "symbol": "?_Getdays@_Locinfo@std@@QBEPBDXZ",
+  "object": "LIBCP.LIB:wlocale.obj",
+  "status": "unknown",
+  "score": 0.286,
+  "size": 82
+ },
+ "0x5FBB50": {
+  "symbol": "__except_handler2",
+  "object": "LIBC.LIB:exsup2.obj",
+  "status": "unknown",
+  "score": 0.165,
+  "size": 163
+ },
+ "0x5FBC00": {
+  "symbol": "__wfullpath",
+  "object": "LIBC.LIB:wfullpat.obj",
+  "status": "unknown",
+  "score": 0.16,
+  "size": 215
+ },
+ "0x5FBCE0": {
+  "symbol": "_IsThisWindowsNT",
+  "object": "LIBC.LIB:getqloc.obj",
+  "status": "unknown",
+  "score": 0.278,
+  "size": 50
+ },
+ "0x5FBD20": {
+  "symbol": "___old_sbh_decommit_pages",
+  "object": "LIBC.LIB:sbheap.obj",
+  "status": "unknown",
+  "score": 0.119,
+  "size": 199
+ },
+ "0x5FBDE7": {
+  "symbol": "__errno",
+  "object": "LIBC.LIB:mterrno.obj",
+  "status": "unknown",
+  "score": 0.5,
+  "size": 6
+ },
+ "0x5FBDED": {
+  "symbol": "??0__non_rtti_object@@QAE@PBD@Z",
+  "object": "LIBC.LIB:rtti.obj",
+  "status": "unknown",
+  "score": 0.231,
+  "size": 39
+ },
+ "0x5FBE20": {
+  "symbol": "?isEmpty@DName@@QBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.3,
+  "size": 26
+ },
+ "0x5FBE40": {
+  "symbol": "_bsearch",
+  "object": "LIBC.LIB:bsearch.obj",
+  "status": "unknown",
+  "score": 0.106,
+  "size": 233
+ },
+ "0x5FBF30": {
+  "symbol": "__access",
+  "object": "LIBC.LIB:access.obj",
+  "status": "unknown",
+  "score": 0.158,
+  "size": 54
+ },
+ "0x5FBF70": {
+  "symbol": "?FindMITargetTypeInstance@@YAPBU_s_RTTIBaseClassDescriptor@@PAXPBU_s_RTTICompleteObjectLocator@@PAUTypeDescriptor@@H2@Z",
+  "object": "LIBC.LIB:rtti.obj",
+  "status": "unknown",
+  "score": 0.099,
+  "size": 345
+ },
+ "0x5FC0D0": {
+  "symbol": "__except_handler2",
+  "object": "LIBC.LIB:exsup2.obj",
+  "status": "unknown",
+  "score": 0.182,
+  "size": 149
+ },
+ "0x5FC170": {
+  "symbol": "__except_handler2",
+  "object": "LIBC.LIB:exsup2.obj",
+  "status": "unknown",
+  "score": 0.168,
+  "size": 273
+ },
+ "0x5FC290": {
+  "symbol": "?_Init@ios_base@std@@IAEXXZ",
+  "object": "LIBCP.LIB:ios.obj",
+  "status": "unknown",
+  "score": 0.275,
+  "size": 65
+ },
+ "0x5FC2E0": {
+  "symbol": "?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ",
+  "object": "LIBCP.LIB:iostream.obj",
+  "status": "unknown",
+  "score": 0.41,
+  "size": 40
+ },
+ "0x5FC310": {
+  "symbol": "__heapwalk",
+  "object": "LIBCMT.LIB:heapwalk.obj",
+  "status": "unknown",
+  "score": 0.124,
+  "size": 240
+ },
+ "0x5FC400": {
+  "symbol": "_isnanf",
+  "object": "LIBC.LIB:xmmi_fp_emul.obj",
+  "status": "unknown",
+  "score": 0.121,
+  "size": 48
+ },
+ "0x5FC430": {
+  "symbol": "?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "unknown",
+  "score": 0.308,
+  "size": 19
+ },
+ "0x5FC450": {
+  "symbol": "?length@DName@@QBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "unknown",
+  "score": 0.341,
+  "size": 53
+ },
+ "0x5FC490": {
+  "symbol": "__endthread",
+  "object": "LIBCMT.LIB:thread.obj",
+  "status": "unknown",
+  "score": 0.333,
+  "size": 69
+ },
+ "0x5FC4E0": {
+  "symbol": "??0_Locimp@locale@std@@AAE@_N@Z",
+  "object": "LIBCP.LIB:locale0.obj",
+  "status": "unknown",
+  "score": 0.259,
+  "size": 108
+ },
+ "0x5FC550": {
+  "symbol": "?set_terminate@@YAP6AXXZP6AXXZ@Z",
+  "object": "LIBCMT.LIB:user.obj",
+  "status": "unknown",
+  "score": 0.421,
+  "size": 26
+ },
+ "0x5FC570": {
+  "symbol": "_ctrlevent_capture@4",
+  "object": "LIBCMT.LIB:winsig.obj",
+  "status": "unknown",
+  "score": 0.241,
+  "size": 108
+ },
+ "0x5FC5F0": {
+  "symbol": "?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 52
+ },
+ "0x5FC624": {
+  "symbol": "?_CallMemberFunction0@@YGXPAX0@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 7,
+  "alts": [
+   "?_CallMemberFunction0@@YGXPAX0@Z",
+   "?_CallMemberFunction1@@YGXPAX00@Z",
+   "?_CallMemberFunction2@@YGXPAX00H@Z"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 7
+ },
+ "0x5FC62B": {
+  "symbol": "?_CallMemberFunction2@@YGXPAX00H@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 7,
+  "alts": [
+   "?_CallMemberFunction0@@YGXPAX0@Z",
+   "?_CallMemberFunction1@@YGXPAX00@Z",
+   "?_CallMemberFunction2@@YGXPAX00H@Z"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 7
+ },
+ "0x5FC632": {
+  "symbol": "?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 79,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 79
+ },
+ "0x5FC681": {
+  "symbol": "___CxxFrameHandler",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 54,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 54
+ },
+ "0x5FC6B7": {
+  "symbol": "?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 84,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 84
+ },
+ "0x5FC70B": {
+  "symbol": "?CatchGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUCatchGuardRN@@PAX2@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 37,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 37
+ },
+ "0x5FC730": {
+  "symbol": "?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 180,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 180
+ },
+ "0x5FC7E4": {
+  "symbol": "?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 117,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 117
+ },
+ "0x5FC859": {
+  "symbol": "?_GetRangeOfTrysToCheck@@YAPBU_s_TryBlockMapEntry@@PBU_s_FuncInfo@@HHPAI1@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 123,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 123
+ },
+ "0x5FC8D4": {
+  "symbol": "__fpmath",
+  "object": "LIBC.LIB:fpinit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x5FC8EB": {
+  "symbol": "___setfflag",
+  "object": "LIBC.LIB:fpinit.obj",
+  "status": "unknown",
+  "score": 0.4,
+  "size": 1,
+  "neighbour": true
+ },
+ "0x5FC8EC": {
+  "symbol": "__cfltcvt_init",
+  "object": "LIBC.LIB:fpinit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 56,
+  "xref": [
+   5,
+   0
+  ],
+  "lib_size": 56
+ },
+ "0x5FC924": {
+  "symbol": "__global_unwind2",
+  "object": "LIBC.LIB:exsup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x5FC944": {
+  "symbol": "__unwind_handler",
+  "object": "LIBC.LIB:exsup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 34,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 34
+ },
+ "0x5FC966": {
+  "symbol": "__local_unwind2",
+  "object": "LIBC.LIB:exsup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 104,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 88
+ },
+ "0x5FC9CE": {
+  "symbol": "__abnormal_termination",
+  "object": "LIBC.LIB:exsup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 35,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 35
+ },
+ "0x5FC9F1": {
+  "symbol": "__NLG_Notify1",
+  "object": "LIBC.LIB:exsup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 9,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 9
+ },
+ "0x5FC9FA": {
+  "symbol": "__NLG_Notify",
+  "object": "LIBC.LIB:exsup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x5FCA14": {
+  "symbol": "__ftol",
+  "object": "LIBC.LIB:ftol.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 39,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 39
+ },
+ "0x5FCA3B": {
+  "symbol": "___set_app_type",
+  "object": "LIBC.LIB:errmode.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 10,
+  "alts": [
+   "set_app_type",
+   "srand"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 10
+ },
+ "0x5FCA45": {
+  "symbol": "_rand",
+  "object": "LIBC.LIB:rand.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 30,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 30
+ },
+ "0x5FCA63": {
+  "symbol": "_floor",
+  "object": "LIBC.LIB:floor.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 207,
+  "xref": [
+   7,
+   0
+  ],
+  "lib_size": 207
+ },
+ "0x5FCB40": {
+  "symbol": "_strncpy",
+  "object": "LIBC.LIB:strncpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 254,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 254
+ },
+ "0x5FCC3E": {
+  "symbol": "_remove",
+  "object": "LIBC.LIB:unlink.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 42,
+  "alts": [
+   "remove",
+   "rmdir",
+   "wremove",
+   "wrmdir"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 42
+ },
+ "0x5FCC68": {
+  "symbol": "__unlink",
+  "object": "LIBC.LIB:unlink.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 11,
+  "alts": [
+   "??3@YAXPAX@Z",
+   "LDtest",
+   "atoi",
+   "getc",
+   "getwc",
+   "inc",
+   "putchar",
+   "putwchar",
+   "unlink",
+   "wunlink"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 11
+ },
+ "0x5FCC80": {
+  "symbol": "_strstr",
+  "object": "LIBC.LIB:strstr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 128,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 128
+ },
+ "0x5FCD00": {
+  "symbol": "_fclose",
+  "object": "LIBC.LIB:fclose.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 86,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 86
+ },
+ "0x5FCD56": {
+  "symbol": "_sscanf",
+  "object": "LIBC.LIB:sscanf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 52,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 52
+ },
+ "0x5FCD8A": {
+  "symbol": "_fgets",
+  "object": "LIBC.LIB:fgets.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 87,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 87
+ },
+ "0x5FCDE1": {
+  "symbol": "__fsopen",
+  "object": "LIBC.LIB:fopen.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "alts": [
+   "fsopen",
+   "wfsopen"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x5FCE01": {
+  "symbol": "_fopen",
+  "object": "LIBC.LIB:fopen.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 19,
+  "alts": [
+   "fopen",
+   "wfopen"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x5FCE14": {
+  "symbol": "_sprintf",
+  "object": "LIBC.LIB:sprintf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 82,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 82
+ },
+ "0x5FCE66": {
+  "symbol": "??_L@YGXPAXIHP6EX0@Z1@Z",
+  "object": "LIBC.LIB:ehvecctr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 106,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 130
+ },
+ "0x5FCED0": {
+  "symbol": "??_L@YGXPAXIHP6EX0@Z1@Z",
+  "object": "LIBC.LIB:ehvecctr.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 24,
+  "parent": "0x5FCE66"
+ },
+ "0x5FCEE8": {
+  "symbol": "??_M@YGXPAXIHP6EX0@Z@Z",
+  "object": "LIBC.LIB:ehvecdtr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 104,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 128
+ },
+ "0x5FCF50": {
+  "symbol": "??_M@YGXPAXIHP6EX0@Z@Z",
+  "object": "LIBC.LIB:ehvecdtr.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 24,
+  "parent": "0x5FCEE8"
+ },
+ "0x5FCF68": {
+  "symbol": "?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z",
+  "object": "LIBC.LIB:ehvecdtr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 60,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 94
+ },
+ "0x5FCFA4": {
+  "symbol": "?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z",
+  "object": "LIBC.LIB:ehvecdtr.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 10,
+  "parent": "0x5FCF68"
+ },
+ "0x5FCFC6": {
+  "symbol": "?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "alts": [
+   "?ArrayUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z",
+   "?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x5FCFDC": {
+  "symbol": "_atol",
+  "object": "LIBC.LIB:atox.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 139,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 139
+ },
+ "0x5FD067": {
+  "symbol": "_atoi",
+  "object": "LIBC.LIB:atox.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 11,
+  "alts": [
+   "??3@YAXPAX@Z",
+   "LDtest",
+   "atoi",
+   "getc",
+   "getwc",
+   "inc",
+   "putchar",
+   "putwchar",
+   "unlink",
+   "wunlink"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 11
+ },
+ "0x5FD072": {
+  "symbol": "_isalpha",
+  "object": "LIBC.LIB:_ctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 46,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 46
+ },
+ "0x5FD0A0": {
+  "symbol": "_isdigit",
+  "object": "LIBC.LIB:_ctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 40,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 40
+ },
+ "0x5FD0C8": {
+  "symbol": "_isspace",
+  "object": "LIBC.LIB:_ctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 40,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 40
+ },
+ "0x5FD0F0": {
+  "symbol": "_isalnum",
+  "object": "LIBC.LIB:_ctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 46,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 46
+ },
+ "0x5FD11E": {
+  "symbol": "_vsprintf",
+  "object": "LIBC.LIB:vsprintf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 81,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 81
+ },
+ "0x5FD16F": {
+  "symbol": "_asctime",
+  "object": "LIBC.LIB:asctime.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 174,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 174
+ },
+ "0x5FD21D": {
+  "symbol": "_store_dt",
+  "object": "LIBC.LIB:asctime.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 40,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 40
+ },
+ "0x5FD245": {
+  "symbol": "_localtime",
+  "object": "LIBC.LIB:localtim.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 352,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 352
+ },
+ "0x5FD3A5": {
+  "symbol": "_time",
+  "object": "LIBC.LIB:time.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 220,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 220
+ },
+ "0x5FD481": {
+  "symbol": "_fflush",
+  "object": "LIBC.LIB:fflush.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 59,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 59
+ },
+ "0x5FD4BC": {
+  "symbol": "__flush",
+  "object": "LIBC.LIB:fflush.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 92,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 92
+ },
+ "0x5FD518": {
+  "symbol": "__flushall",
+  "object": "LIBC.LIB:fflush.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 9,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 9
+ },
+ "0x5FD521": {
+  "symbol": "_flsall",
+  "object": "LIBC.LIB:fflush.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 109,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 109
+ },
+ "0x5FD58E": {
+  "symbol": "_fprintf",
+  "object": "LIBC.LIB:fprintf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 50,
+  "alts": [
+   "fprintf",
+   "fwprintf"
+  ],
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 50
+ },
+ "0x5FD5C0": {
+  "symbol": "__onexit",
+  "object": "LIBC.LIB:onexit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 109,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 109
+ },
+ "0x5FD62D": {
+  "symbol": "_atexit",
+  "object": "LIBC.LIB:onexit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 18,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 18
+ },
+ "0x5FD63F": {
+  "symbol": "___onexitinit",
+  "object": "LIBC.LIB:onexit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 47,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 47
+ },
+ "0x5FD66E": {
+  "symbol": "__mbsncat",
+  "object": "LIBC.LIB:mbsncat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 168,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 168
+ },
+ "0x5FD716": {
+  "symbol": "__ismbcspace",
+  "object": "LIBC.LIB:ismbspc.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 143,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 143
+ },
+ "0x5FD7A5": {
+  "symbol": "__mbsninc",
+  "object": "LIBC.LIB:mbsninc.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 30,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 30
+ },
+ "0x5FD7C3": {
+  "symbol": "__mbsstr",
+  "object": "LIBC.LIB:mbsstr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 118,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 118
+ },
+ "0x5FD839": {
+  "symbol": "_mktime",
+  "object": "LIBC.LIB:mktime.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 14,
+  "alts": [
+   "??2@YAPAXI@Z",
+   "iswupper",
+   "mktime"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 14
+ },
+ "0x5FD847": {
+  "symbol": "__make_time_t",
+  "object": "LIBC.LIB:mktime.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 484,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 484
+ },
+ "0x5FDA2B": {
+  "symbol": "__close",
+  "object": "LIBC.LIB:close.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 179,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 179
+ },
+ "0x5FDADE": {
+  "symbol": "__read",
+  "object": "LIBC.LIB:read.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 502,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 502
+ },
+ "0x5FDCD4": {
+  "symbol": "__open",
+  "object": "LIBC.LIB:open.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "alts": [
+   "open",
+   "wopen"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x5FDCEB": {
+  "symbol": "__sopen",
+  "object": "LIBC.LIB:open.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 697,
+  "xref": [
+   8,
+   0
+  ],
+  "lib_size": 697
+ },
+ "0x5FDFA4": {
+  "symbol": "__tell",
+  "object": "LIBC.LIB:tell.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 17,
+  "alts": [
+   "ismbbkalnum",
+   "tell"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 17
+ },
+ "0x5FDFB5": {
+  "symbol": "__lseek",
+  "object": "LIBC.LIB:lseek.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 154,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 154
+ },
+ "0x5FE04F": {
+  "symbol": "__write",
+  "object": "LIBC.LIB:write.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 429,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 429
+ },
+ "0x5FE1FC": {
+  "symbol": "_fscanf",
+  "object": "LIBC.LIB:fscanf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "alts": [
+   "fscanf",
+   "fwscanf",
+   "spawnlp",
+   "wspawnlp"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x5FE212": {
+  "symbol": "__cinit",
+  "object": "LIBC.LIB:crt0dat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 45
+ },
+ "0x5FE23F": {
+  "symbol": "_exit",
+  "object": "LIBC.LIB:crt0dat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 17,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 17
+ },
+ "0x5FE250": {
+  "symbol": "__exit",
+  "object": "LIBC.LIB:crt0dat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 17,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 17
+ },
+ "0x5FE261": {
+  "symbol": "_doexit",
+  "object": "LIBC.LIB:crt0dat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 153,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 153
+ },
+ "0x5FE2FA": {
+  "symbol": "__initterm",
+  "object": "LIBC.LIB:crt0dat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x5FE314": {
+  "symbol": "__commit",
+  "object": "LIBC.LIB:commit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 87,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 87
+ },
+ "0x5FE370": {
+  "symbol": "__alloca_probe",
+  "object": "LIBC.LIB:chkstk.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 47,
+  "alts": [
+   "alloca_probe",
+   "chkstk"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 47
+ },
+ "0x5FE3A0": {
+  "symbol": "_memset",
+  "object": "LIBC.LIB:memset.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 88,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 88
+ },
+ "0x5FE400": {
+  "symbol": "_memcpy",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 660,
+  "alts": [
+   "memcpy",
+   "memmove"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 112
+ },
+ "0x5FE694": {
+  "symbol": "UnwindDown7",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FE69C": {
+  "symbol": "UnwindDown6",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FE6A4": {
+  "symbol": "UnwindDown5",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FE6AC": {
+  "symbol": "UnwindDown4",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FE6B4": {
+  "symbol": "UnwindDown3",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FE6BC": {
+  "symbol": "UnwindDown2",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FE6C4": {
+  "symbol": "UnwindDown1",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 113,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x5FE735": {
+  "symbol": "_strtok",
+  "object": "LIBC.LIB:strtok.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 156,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 156
+ },
+ "0x5FE7E0": {
+  "symbol": "_memmove",
+  "object": "LIBC.LIB:memmove.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 660,
+  "alts": [
+   "memcpy",
+   "memmove"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 112
+ },
+ "0x5FEA74": {
+  "symbol": "UnwindDown7",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FEA7C": {
+  "symbol": "UnwindDown6",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FEA84": {
+  "symbol": "UnwindDown5",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FEA8C": {
+  "symbol": "UnwindDown4",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FEA94": {
+  "symbol": "UnwindDown3",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FEA9C": {
+  "symbol": "UnwindDown2",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 8,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 8
+ },
+ "0x5FEAA4": {
+  "symbol": "UnwindDown1",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 113,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x5FEB15": {
+  "symbol": "__findfirst",
+  "object": "LIBC.LIB:findfile.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 202,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 202
+ },
+ "0x5FEBDF": {
+  "symbol": "__findnext",
+  "object": "LIBC.LIB:findfile.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 197,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 197
+ },
+ "0x5FECA4": {
+  "symbol": "___timet_from_ft",
+  "object": "LIBC.LIB:findfile.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 100,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 100
+ },
+ "0x5FED10": {
+  "symbol": "_strncat",
+  "object": "LIBC.LIB:strncat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 291,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 291
+ },
+ "0x5FEE50": {
+  "symbol": "_strchr",
+  "object": "LIBC.LIB:strchr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 188,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x5FEF0C": {
+  "symbol": "_toupper",
+  "object": "LIBC.LIB:toupper.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 204,
+  "alts": [
+   "toupper",
+   "toupper_lk"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 204
+ },
+ "0x5FEFD8": {
+  "symbol": "_tolower",
+  "object": "LIBC.LIB:tolower.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 203,
+  "alts": [
+   "tolower",
+   "tolower_lk"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 203
+ },
+ "0x5FF0A3": {
+  "symbol": "__getdrive",
+  "object": "LIBC.LIB:drive.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 67,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 67
+ },
+ "0x5FF0E6": {
+  "symbol": "__splitpath",
+  "object": "LIBC.LIB:splitpat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 327,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 327
+ },
+ "0x5FF22D": {
+  "symbol": "__getcwd",
+  "object": "LIBC.LIB:getcwd.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 19,
+  "alts": [
+   "getcwd",
+   "wgetcwd"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x5FF240": {
+  "symbol": "__getdcwd",
+  "object": "LIBC.LIB:getcwd.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 209,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 209
+ },
+ "0x5FF311": {
+  "symbol": "__validdrive",
+  "object": "LIBC.LIB:getcwd.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 55,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 55
+ },
+ "0x5FF348": {
+  "symbol": "_ceil",
+  "object": "LIBC.LIB:ceil.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 207,
+  "xref": [
+   7,
+   0
+  ],
+  "lib_size": 207
+ },
+ "0x5FF42A": {
+  "symbol": "__CIfmod",
+  "object": "LIBC.LIB:87fmod.obj",
+  "status": "near",
+  "score": 1.0,
+  "size": 10,
+  "neighbour": true,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 10
+ },
+ "0x5FF434": {
+  "symbol": "fFMOD",
+  "object": "LIBC.LIB:87fmod.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 30,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 30
+ },
+ "0x5FF460": {
+  "symbol": "__strcmpi",
+  "object": "LIBC.LIB:stricmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 140,
+  "alts": [
+   "strcmpi",
+   "stricmp"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 140
+ },
+ "0x5FF4EC": {
+  "symbol": "__mbschr",
+  "object": "LIBC.LIB:mbschr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 115,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 115
+ },
+ "0x5FF55F": {
+  "symbol": "__mbscmp",
+  "object": "LIBC.LIB:mbscmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 135,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 135
+ },
+ "0x5FF5E6": {
+  "symbol": "__mbsinc",
+  "object": "LIBC.LIB:mbsinc.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x5FF5FD": {
+  "symbol": "__mbsdec",
+  "object": "LIBC.LIB:mbsdec.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 72,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 72
+ },
+ "0x5FF645": {
+  "symbol": "__mbsncpy",
+  "object": "LIBC.LIB:mbsncpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 128,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 128
+ },
+ "0x5FF6C5": {
+  "symbol": "__mbslen",
+  "object": "LIBC.LIB:mbslen.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 54,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 54
+ },
+ "0x5FF700": {
+  "symbol": "__mbscpy",
+  "object": "LIBC.LIB:mbscat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 16,
+  "alts": [
+   "mbscpy",
+   "strcpy"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 16
+ },
+ "0x5FF710": {
+  "symbol": "__mbscat",
+  "object": "LIBC.LIB:mbscat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 224,
+  "alts": [
+   "mbscat",
+   "strcat"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 224
+ },
+ "0x5FF7F0": {
+  "symbol": "_strncmp",
+  "object": "LIBC.LIB:strncmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 56,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 56
+ },
+ "0x5FF828": {
+  "symbol": "__mbsicmp",
+  "object": "LIBC.LIB:mbsicmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 366,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 366
+ },
+ "0x5FF9A0": {
+  "symbol": "__allshl",
+  "object": "LIBC.LIB:llshl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 31,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 31
+ },
+ "0x5FF9BF": {
+  "symbol": "_qsort",
+  "object": "LIBC.LIB:qsort.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 340,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 340
+ },
+ "0x5FFB13": {
+  "symbol": "_shortsort",
+  "object": "LIBC.LIB:qsort.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 78,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 78
+ },
+ "0x5FFB61": {
+  "symbol": "_swap",
+  "object": "LIBC.LIB:qsort.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 44,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 44
+ },
+ "0x5FFB8D": {
+  "symbol": "_fseek",
+  "object": "LIBC.LIB:fseek.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 140,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 140
+ },
+ "0x5FFC19": {
+  "symbol": "_fwrite",
+  "object": "LIBC.LIB:fwrite.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 266,
+  "alts": [
+   "fwrite",
+   "fwrite_lk"
+  ],
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 266
+ },
+ "0x5FFD23": {
+  "symbol": "_fread",
+  "object": "LIBC.LIB:fread.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 232,
+  "alts": [
+   "fread",
+   "fread_lk"
+  ],
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 232
+ },
+ "0x5FFE0B": {
+  "symbol": "_ftell",
+  "object": "LIBC.LIB:ftell.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 344,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 344
+ },
+ "0x5FFF63": {
+  "symbol": "__eof",
+  "object": "LIBC.LIB:eof.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 129,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 129
+ },
+ "0x5FFFF0": {
+  "symbol": "__CIasin",
+  "object": "LIBC.LIB:asin.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 16,
+  "alts": [
+   "CIacos",
+   "CIasin",
+   "CIatan",
+   "CIcos",
+   "CIlog",
+   "CIlog10",
+   "CIsin",
+   "CIsqrt",
+   "CItan"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x600000": {
+  "symbol": "__CIasin",
+  "object": "LIBC.LIB:asin.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 4,
+  "parent": "0x5FFFF0"
+ },
+ "0x600006": {
+  "symbol": "_acos",
+  "object": "LIBC.LIB:acos.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 7,
+  "parent": "0x600004"
+ },
+ "0x60000D": {
+  "symbol": "_acos",
+  "object": "LIBC.LIB:acos.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 179,
+  "parent": "0x600004"
+ },
+ "0x6000C0": {
+  "symbol": "__strnicmp",
+  "object": "LIBC.LIB:strnicmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 173,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 173
+ },
+ "0x600170": {
+  "symbol": "_strlen",
+  "object": "LIBC.LIB:strlen.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 123,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 123
+ },
+ "0x6001EB": {
+  "symbol": "_fputc",
+  "object": "LIBC.LIB:fputc.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 36,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 36
+ },
+ "0x60020F": {
+  "symbol": "__mbsupr",
+  "object": "LIBC.LIB:mbsupr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 114,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 114
+ },
+ "0x600281": {
+  "symbol": "_WinMainCRTStartup",
+  "object": "LIBC.LIB:wincrt0.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 215,
+  "xref": [
+   12,
+   0
+  ],
+  "lib_size": 246
+ },
+ "0x600358": {
+  "symbol": "_WinMainCRTStartup",
+  "object": "LIBC.LIB:wincrt0.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 20,
+  "parent": "0x600281"
+ },
+ "0x600377": {
+  "symbol": "__amsg_exit",
+  "object": "LIBC.LIB:wincrt0.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 37,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 37
+ },
+ "0x60039C": {
+  "symbol": "_fast_error_exit",
+  "object": "LIBC.LIB:wincrt0.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 36,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 36
+ },
+ "0x6003C0": {
+  "symbol": "_longjmp",
+  "object": "LIBC.LIB:longjmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 120,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 121
+ },
+ "0x60043C": {
+  "symbol": "__setjmp3",
+  "object": "LIBC.LIB:setjmp3.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 123,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 123
+ },
+ "0x6004B7": {
+  "symbol": "__get_old_sbh_threshold",
+  "object": "LIBC.LIB:sbheap.obj",
+  "status": "unknown",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6004BD": {
+  "symbol": "__get_old_sbh_threshold",
+  "object": "LIBC.LIB:sbheap.obj",
+  "status": "unknown",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6004CC": {
+  "symbol": "__except_handler3",
+  "object": "LIBC.LIB:exsup3.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 189,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 189
+ },
+ "0x6005A4": {
+  "symbol": "_abort",
+  "object": "LIBC.LIB:abort.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x6005BB": {
+  "symbol": "___InternalCxxFrameHandler",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 155,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 155
+ },
+ "0x600656": {
+  "symbol": "?FindHandler@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@EH1@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 423,
+  "xref": [
+   10,
+   0
+  ],
+  "lib_size": 423
+ },
+ "0x6007FD": {
+  "symbol": "?FindHandlerForForeignException@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@HH1@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 168,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 168
+ },
+ "0x6008A5": {
+  "symbol": "?TypeMatch@@YAHPBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_ThrowInfo@@@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 93,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 93
+ },
+ "0x600902": {
+  "symbol": "___FrameUnwindToState",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 103,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 158
+ },
+ "0x600969": {
+  "symbol": "___FrameUnwindToState",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 10,
+  "parent": "0x600902"
+ },
+ "0x6009A0": {
+  "symbol": "?CatchIt@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@PBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_TryBlockMapEntry@@H1E@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 123,
+  "xref": [
+   5,
+   0
+  ],
+  "lib_size": 123
+ },
+ "0x600A1B": {
+  "symbol": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 156,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 268
+ },
+ "0x600AB7": {
+  "symbol": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 10,
+  "parent": "0x600A1B"
+ },
+ "0x600AD9": {
+  "symbol": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 8,
+  "parent": "0x600A1B"
+ },
+ "0x600AE1": {
+  "symbol": "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 70,
+  "parent": "0x600A1B"
+ },
+ "0x600B27": {
+  "symbol": "?ExFilterRethrow@@YAHPAU_EXCEPTION_POINTERS@@@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 42,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 42
+ },
+ "0x600B51": {
+  "symbol": "?BuildCatchObject@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PBU_s_HandlerType@@PBU_s_CatchableType@@@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 440,
+  "xref": [
+   20,
+   0
+  ],
+  "lib_size": 452
+ },
+ "0x600D09": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x600D15": {
+  "symbol": "?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 86,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 103
+ },
+ "0x600D6B": {
+  "symbol": "?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 9,
+  "parent": "0x600D15"
+ },
+ "0x600D7C": {
+  "symbol": "?AdjustPointer@@YAPAXPAXABUPMD@@@Z",
+  "object": "LIBC.LIB:frame.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 35,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 35
+ },
+ "0x600DA0": {
+  "symbol": "__CallSettingFrame@12",
+  "object": "LIBC.LIB:lowhelpr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 76,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 39
+ },
+ "0x600DEC": {
+  "symbol": "?terminate@@YAXXZ",
+  "object": "LIBC.LIB:hooks.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 61,
+  "alts": [
+   "?_inconsistency@@YAXXZ",
+   "?terminate@@YAXXZ"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 86
+ },
+ "0x600E29": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x600E3D": {
+  "symbol": "?terminate@@YAXXZ",
+  "object": "LIBC.LIB:hooks.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 5,
+  "parent": "0x600DEC"
+ },
+ "0x600E42": {
+  "symbol": "?_inconsistency@@YAXXZ",
+  "object": "LIBC.LIB:hooks.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 61,
+  "alts": [
+   "?_inconsistency@@YAXXZ",
+   "?terminate@@YAXXZ"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 86
+ },
+ "0x600E7F": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x600E93": {
+  "symbol": "?_inconsistency@@YAXXZ",
+  "object": "LIBC.LIB:hooks.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 5,
+  "parent": "0x600E42"
+ },
+ "0x600E98": {
+  "symbol": "__setdefaultprecision",
+  "object": "LIBC.LIB:fp8.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 18,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 18
+ },
+ "0x600EAA": {
+  "symbol": "__ms_p5_test_fdiv",
+  "object": "LIBC.LIB:testfdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 62,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 62
+ },
+ "0x600EE8": {
+  "symbol": "__ms_p5_mp_test_fdiv",
+  "object": "LIBC.LIB:testfdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 41,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 41
+ },
+ "0x600F11": {
+  "symbol": "__forcdecpt",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 90,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 90
+ },
+ "0x600F6B": {
+  "symbol": "__cropzeros",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 78,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 78
+ },
+ "0x600FB9": {
+  "symbol": "__positive",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x600FD1": {
+  "symbol": "__fassign",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 62,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 62
+ },
+ "0x60100F": {
+  "symbol": "__cftoe",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 260,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 260
+ },
+ "0x601113": {
+  "symbol": "__cftof",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 222,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 222
+ },
+ "0x6011F1": {
+  "symbol": "__cftog",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 155,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 155
+ },
+ "0x60128C": {
+  "symbol": "__cftoe_g",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 39,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 39
+ },
+ "0x6012B3": {
+  "symbol": "__cftof_g",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 35,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 35
+ },
+ "0x6012D6": {
+  "symbol": "__cfltcvt",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 81,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 81
+ },
+ "0x601327": {
+  "symbol": "__shift",
+  "object": "LIBC.LIB:cvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 37,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 37
+ },
+ "0x60134C": {
+  "symbol": "__handle_qnan1",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 83,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 83
+ },
+ "0x60139F": {
+  "symbol": "__except1",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 152,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 152
+ },
+ "0x601437": {
+  "symbol": "__raise_exc",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 691,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 691
+ },
+ "0x6016EA": {
+  "symbol": "__handle_exc",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 535,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 535
+ },
+ "0x601901": {
+  "symbol": "__umatherr",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 136,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 136
+ },
+ "0x601989": {
+  "symbol": "__set_errno",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 38,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 38
+ },
+ "0x6019AF": {
+  "symbol": "__get_fname",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 37,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 37
+ },
+ "0x6019D4": {
+  "symbol": "__errcode",
+  "object": "LIBC.LIB:fpexcept.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 45
+ },
+ "0x601A01": {
+  "symbol": "__frnd",
+  "object": "LIBC.LIB:frnd.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 18,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 18
+ },
+ "0x601A13": {
+  "symbol": "__set_exp",
+  "object": "LIBC.LIB:util.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 41,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 41
+ },
+ "0x601A3C": {
+  "symbol": "__sptype",
+  "object": "LIBC.LIB:util.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 90,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 90
+ },
+ "0x601A96": {
+  "symbol": "__decomp",
+  "object": "LIBC.LIB:util.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 193,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 193
+ },
+ "0x601B57": {
+  "symbol": "__statfp",
+  "object": "LIBC.LIB:fpctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 14,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 14
+ },
+ "0x601B65": {
+  "symbol": "__clrfp",
+  "object": "LIBC.LIB:fpctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 15,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 15
+ },
+ "0x601B74": {
+  "symbol": "__ctrlfp",
+  "object": "LIBC.LIB:fpctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 35,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 35
+ },
+ "0x601B97": {
+  "symbol": "__set_statfp",
+  "object": "LIBC.LIB:fpctrl.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 86,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 86
+ },
+ "0x601BED": {
+  "symbol": "__dosmaperr",
+  "object": "LIBC.LIB:dosmap.obj",
+  "status": "near",
+  "score": 0.962,
+  "size": 103,
+  "byref": true,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 103
+ },
+ "0x601C54": {
+  "symbol": "__freebuf",
+  "object": "LIBC.LIB:_freebuf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 43,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 43
+ },
+ "0x601C7F": {
+  "symbol": "__input",
+  "object": "LIBC.LIB:input.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 1884,
+  "xref": [
+   47,
+   0
+  ],
+  "lib_size": 2597
+ },
+ "0x6023DB": {
+  "symbol": "__input",
+  "object": "LIBC.LIB:input.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 271,
+  "parent": "0x601C7F"
+ },
+ "0x6024EA": {
+  "symbol": "__input",
+  "object": "LIBC.LIB:input.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 442,
+  "parent": "0x601C7F"
+ },
+ "0x6026A4": {
+  "symbol": "__hextodec",
+  "object": "LIBC.LIB:cscanf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 55,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 55
+ },
+ "0x6026DB": {
+  "symbol": "__inc",
+  "object": "LIBC.LIB:input.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "alts": [
+   "fgetc",
+   "inc"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x6026F5": {
+  "symbol": "__un_inc",
+  "object": "LIBC.LIB:input.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x60270C": {
+  "symbol": "__whiteout",
+  "object": "LIBC.LIB:input.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 36,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 36
+ },
+ "0x602730": {
+  "symbol": "__filbuf",
+  "object": "LIBC.LIB:_filbuf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 217,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 217
+ },
+ "0x602809": {
+  "symbol": "__openfile",
+  "object": "LIBC.LIB:_open.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 368,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 368
+ },
+ "0x602979": {
+  "symbol": "__getstream",
+  "object": "LIBC.LIB:stream.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 120,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 120
+ },
+ "0x6029F1": {
+  "symbol": "__flsbuf",
+  "object": "LIBC.LIB:_flsbuf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 277,
+  "xref": [
+   5,
+   0
+  ],
+  "lib_size": 277
+ },
+ "0x602B06": {
+  "symbol": "__output",
+  "object": "LIBC.LIB:output.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 1825,
+  "xref": [
+   25,
+   0
+  ],
+  "lib_size": 1857
+ },
+ "0x603247": {
+  "symbol": "_write_char",
+  "object": "LIBC.LIB:output.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 53,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 53
+ },
+ "0x60327C": {
+  "symbol": "_write_multi_char",
+  "object": "LIBC.LIB:output.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 49,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 49
+ },
+ "0x6032AD": {
+  "symbol": "_write_string",
+  "object": "LIBC.LIB:output.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 56,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 56
+ },
+ "0x6032E5": {
+  "symbol": "_get_int_arg",
+  "object": "LIBC.LIB:cprintf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 13,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 13
+ },
+ "0x6032F2": {
+  "symbol": "_get_int64_arg",
+  "object": "LIBC.LIB:cprintf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 16,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 16
+ },
+ "0x603302": {
+  "symbol": "_get_short_arg",
+  "object": "LIBC.LIB:cprintf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 14,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 14
+ },
+ "0x603310": {
+  "symbol": "__isctype",
+  "object": "LIBC.LIB:isctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 117,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 117
+ },
+ "0x603390": {
+  "symbol": "__allmul",
+  "object": "LIBC.LIB:llmul.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 52,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 52
+ },
+ "0x6033C4": {
+  "symbol": "___tzset",
+  "object": "LIBC.LIB:tzset.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 21,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 21
+ },
+ "0x6033D9": {
+  "symbol": "__tzset",
+  "object": "LIBC.LIB:tzset.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 606,
+  "xref": [
+   9,
+   0
+  ],
+  "lib_size": 606
+ },
+ "0x603637": {
+  "symbol": "__isindst",
+  "object": "LIBC.LIB:tzset.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 428,
+  "alts": [
+   "isindst",
+   "isindst_lk"
+  ],
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 428
+ },
+ "0x6037E3": {
+  "symbol": "_cvtdate",
+  "object": "LIBC.LIB:tzset.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 320,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 320
+ },
+ "0x603923": {
+  "symbol": "_gmtime",
+  "object": "LIBC.LIB:gmtime.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 249,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 249
+ },
+ "0x603A1C": {
+  "symbol": "___loctotime_t",
+  "object": "LIBC.LIB:dtoxtime.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 194,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 194
+ },
+ "0x603ADE": {
+  "symbol": "___initstdio",
+  "object": "LIBC.LIB:_file.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 165,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 165
+ },
+ "0x603B83": {
+  "symbol": "___endstdio",
+  "object": "LIBC.LIB:_file.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x603B97": {
+  "symbol": "__stbuf",
+  "object": "LIBC.LIB:_sftbuf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 141,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 141
+ },
+ "0x603C24": {
+  "symbol": "__ftbuf",
+  "object": "LIBC.LIB:_sftbuf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 61,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 61
+ },
+ "0x603C61": {
+  "symbol": "__ioinit",
+  "object": "LIBC.LIB:ioinit.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 427,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 427
+ },
+ "0x603E0C": {
+  "symbol": "__mbsbtype",
+  "object": "LIBC.LIB:mbsbtype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 56,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 56
+ },
+ "0x603E44": {
+  "symbol": "__setmbcp",
+  "object": "LIBC.LIB:mbctype.obj",
+  "status": "near",
+  "score": 0.993,
+  "size": 409,
+  "byref": true,
+  "neighbour": true,
+  "xref": [
+   5,
+   0
+  ],
+  "lib_size": 409
+ },
+ "0x603FDD": {
+  "symbol": "_getSystemCP",
+  "object": "LIBC.LIB:mbctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 74,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 74
+ },
+ "0x604027": {
+  "symbol": "_CPtoLCID",
+  "object": "LIBC.LIB:mbctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 51,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 51
+ },
+ "0x60405A": {
+  "symbol": "_setSBCS",
+  "object": "LIBC.LIB:mbctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 41,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 41
+ },
+ "0x604083": {
+  "symbol": "_setSBUpLow",
+  "object": "LIBC.LIB:mbctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 389,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 389
+ },
+ "0x604208": {
+  "symbol": "___initmbctable",
+  "object": "LIBC.LIB:mbctype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 28,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 28
+ },
+ "0x604224": {
+  "symbol": "__ismbslead",
+  "object": "LIBC.LIB:ismbsle.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 61,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 61
+ },
+ "0x604261": {
+  "symbol": "___crtGetStringTypeA",
+  "object": "LIBC.LIB:a_str.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 249,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 329
+ },
+ "0x60435A": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x6043AA": {
+  "symbol": "__mbsnbcnt",
+  "object": "LIBC.LIB:mbsnbcnt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 48,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 48
+ },
+ "0x6043DA": {
+  "symbol": "__alloc_osfhnd",
+  "object": "LIBC.LIB:osfinfo.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 149,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 149
+ },
+ "0x60446F": {
+  "symbol": "__set_osfhnd",
+  "object": "LIBC.LIB:osfinfo.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 119,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 119
+ },
+ "0x6044E6": {
+  "symbol": "__free_osfhnd",
+  "object": "LIBC.LIB:osfinfo.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 122,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 122
+ },
+ "0x604560": {
+  "symbol": "__get_osfhandle",
+  "object": "LIBC.LIB:osfinfo.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 61,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 61
+ },
+ "0x60459D": {
+  "symbol": "__chsize",
+  "object": "LIBC.LIB:chsize.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 326,
+  "xref": [
+   10,
+   0
+  ],
+  "lib_size": 326
+ },
+ "0x6046F0": {
+  "symbol": "_strcpy",
+  "object": "LIBC.LIB:strcat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 16,
+  "alts": [
+   "mbscpy",
+   "strcpy"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 16
+ },
+ "0x604700": {
+  "symbol": "_strcat",
+  "object": "LIBC.LIB:strcat.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 224,
+  "alts": [
+   "mbscat",
+   "strcat"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 224
+ },
+ "0x6047E0": {
+  "symbol": "___crtLCMapStringA",
+  "object": "LIBC.LIB:a_map.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 272,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 548
+ },
+ "0x6048F0": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x6049A4": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x604A04": {
+  "symbol": "__mbsnbcpy",
+  "object": "LIBC.LIB:mbsnbcpy.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 138,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 138
+ },
+ "0x604A90": {
+  "symbol": "__cintrindisp2",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 62,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 62
+ },
+ "0x604ACE": {
+  "symbol": "__cintrindisp1",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 54,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 54
+ },
+ "0x604B04": {
+  "symbol": "__ctrandisp2",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 58,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 369
+ },
+ "0x604B3E": {
+  "symbol": "__cintrindisp2",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 7,
+  "parent": "0x604A90"
+ },
+ "0x604B45": {
+  "symbol": "__cintrindisp2",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 304,
+  "parent": "0x604A90"
+ },
+ "0x604C75": {
+  "symbol": "__ctrandisp1",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 44,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 44
+ },
+ "0x604CA1": {
+  "symbol": "__fload",
+  "object": "LIBC.LIB:87cdisp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 60,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 60
+ },
+ "0x604CE0": {
+  "symbol": "__trandisp1",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 103,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 103
+ },
+ "0x604D47": {
+  "symbol": "__trandisp2",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 140,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 140
+ },
+ "0x604DE4": {
+  "symbol": "__trandisp1",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 7,
+  "parent": "0x604CE0"
+ },
+ "0x604E1D": {
+  "symbol": "__trandisp1",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 2,
+  "parent": "0x604CE0"
+ },
+ "0x604E1F": {
+  "symbol": "__tosnan2",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 40,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 40
+ },
+ "0x604E47": {
+  "symbol": "__nan2",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 63,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 63
+ },
+ "0x604E86": {
+  "symbol": "__trandisp1",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 19,
+  "parent": "0x604CE0"
+ },
+ "0x604E99": {
+  "symbol": "__rttosnpopde",
+  "object": "LIBC.LIB:87disp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 10,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 10
+ },
+ "0x604EB0": {
+  "symbol": "_fdiv_main_routine",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 279,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 279
+ },
+ "0x604FD4": {
+  "symbol": "label0",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 6,
+  "alts": [
+   "label0",
+   "label4"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x604FDA": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x604FDF": {
+  "symbol": "label2",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 6,
+  "alts": [
+   "label2",
+   "label6"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x604FE5": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x604FEA": {
+  "symbol": "label0",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 6,
+  "alts": [
+   "label0",
+   "label4"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x604FF0": {
+  "symbol": "label5",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 6,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x604FF6": {
+  "symbol": "label2",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 6,
+  "alts": [
+   "label2",
+   "label6"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x604FFC": {
+  "symbol": "label7",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 6,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 6
+ },
+ "0x605002": {
+  "symbol": "label8",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 28,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 28
+ },
+ "0x60501E": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x605023": {
+  "symbol": "label10",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x605039": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x60503E": {
+  "symbol": "label12",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 28,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 28
+ },
+ "0x60505A": {
+  "symbol": "label13",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 16,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 16
+ },
+ "0x60506A": {
+  "symbol": "label14",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x60507E": {
+  "symbol": "label15",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 16,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 16
+ },
+ "0x60508E": {
+  "symbol": "label16",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x6050AE": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x6050B3": {
+  "symbol": "label18",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x6050CD": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x6050D2": {
+  "symbol": "label20",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x6050F2": {
+  "symbol": "label21",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x605106": {
+  "symbol": "label22",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x60511E": {
+  "symbol": "label23",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x605132": {
+  "symbol": "label24",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x605152": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x605157": {
+  "symbol": "label26",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x605171": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x605176": {
+  "symbol": "label28",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x605196": {
+  "symbol": "label29",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x6051AA": {
+  "symbol": "label30",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x6051C2": {
+  "symbol": "label31",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x6051D6": {
+  "symbol": "label32",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x6051F6": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x6051FB": {
+  "symbol": "label34",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x605215": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x60521A": {
+  "symbol": "label36",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x60523A": {
+  "symbol": "label37",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x60524E": {
+  "symbol": "label38",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x605266": {
+  "symbol": "label39",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x60527A": {
+  "symbol": "label40",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x60529A": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x60529F": {
+  "symbol": "label42",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x6052B9": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x6052BE": {
+  "symbol": "label44",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x6052DE": {
+  "symbol": "label45",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x6052F2": {
+  "symbol": "label46",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x60530A": {
+  "symbol": "label47",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x60531E": {
+  "symbol": "label48",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x60533E": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x605343": {
+  "symbol": "label50",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x60535D": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x605362": {
+  "symbol": "label52",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x605382": {
+  "symbol": "label53",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x605396": {
+  "symbol": "label54",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x6053AE": {
+  "symbol": "label55",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x6053C2": {
+  "symbol": "label56",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x6053E2": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x6053E7": {
+  "symbol": "label58",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 26,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 26
+ },
+ "0x605401": {
+  "symbol": "label1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 5,
+  "alts": [
+   "label1",
+   "label11",
+   "label17",
+   "label19",
+   "label25",
+   "label27",
+   "label3",
+   "label33",
+   "label35",
+   "label41",
+   "label43",
+   "label49",
+   "label51",
+   "label57",
+   "label59",
+   "label9"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 5
+ },
+ "0x605406": {
+  "symbol": "label60",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 32,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 32
+ },
+ "0x605426": {
+  "symbol": "label61",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x60543A": {
+  "symbol": "label62",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x605452": {
+  "symbol": "label63",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 20,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 20
+ },
+ "0x605466": {
+  "symbol": "__fdivp_sti_st",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 19,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x605479": {
+  "symbol": "__fdivrp_sti_st",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 19,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 19
+ },
+ "0x6056B6": {
+  "symbol": "__fprem_common",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 518,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 518
+ },
+ "0x6058BC": {
+  "symbol": "__adj_fprem",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 178,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 178
+ },
+ "0x60596E": {
+  "symbol": "__fprem1_common",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 518,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 518
+ },
+ "0x605B74": {
+  "symbol": "__adj_fprem1",
+  "object": "LIBC.LIB:adj_fdiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 181,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 181
+ },
+ "0x605C40": {
+  "symbol": "_strcmp",
+  "object": "LIBC.LIB:strcmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 132,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 132
+ },
+ "0x605CD0": {
+  "symbol": "__startTwoArgErrorHandling",
+  "object": "LIBC.LIB:genexcep.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x605CE7": {
+  "symbol": "__startOneArgErrorHandling",
+  "object": "LIBC.LIB:genexcep.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 60,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 60
+ },
+ "0x605D45": {
+  "symbol": "__load_CW",
+  "object": "LIBC.LIB:common.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 23,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 23
+ },
+ "0x605D5C": {
+  "symbol": "__convertTOStoQNaN",
+  "object": "LIBC.LIB:common.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 25,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 25
+ },
+ "0x605D75": {
+  "symbol": "__fload_withFB",
+  "object": "LIBC.LIB:common.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 67,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 67
+ },
+ "0x605DB8": {
+  "symbol": "__checkTOS_withFB",
+  "object": "LIBC.LIB:common.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x605DDB": {
+  "symbol": "__math_exit",
+  "object": "LIBC.LIB:common.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 42,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 42
+ },
+ "0x605EBC": {
+  "symbol": "__XcptFilter",
+  "object": "LIBC.LIB:winxfltr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 318,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 321
+ },
+ "0x605FFA": {
+  "symbol": "__XcptFilter",
+  "object": "LIBC.LIB:winxfltr.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 3,
+  "parent": "0x605EBC"
+ },
+ "0x605FFD": {
+  "symbol": "_xcptlookup",
+  "object": "LIBC.LIB:winxfltr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 67,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 67
+ },
+ "0x606040": {
+  "symbol": "__wincmdln",
+  "object": "LIBC.LIB:wincmdln.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 88,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 88
+ },
+ "0x606098": {
+  "symbol": "__setenvp",
+  "object": "LIBC.LIB:stdenvp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 185,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 185
+ },
+ "0x606151": {
+  "symbol": "__setargv",
+  "object": "LIBC.LIB:stdargv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 153,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 153
+ },
+ "0x6061EA": {
+  "symbol": "_parse_cmdline",
+  "object": "LIBC.LIB:stdargv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 436,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 436
+ },
+ "0x60639E": {
+  "symbol": "___crtGetEnvironmentStringsA",
+  "object": "LIBC.LIB:a_env.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 221,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 306
+ },
+ "0x60647B": {
+  "symbol": "___crtGetEnvironmentStringsA",
+  "object": "LIBC.LIB:a_env.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 85,
+  "parent": "0x60639E"
+ },
+ "0x6064D0": {
+  "symbol": "__heap_init",
+  "object": "LIBC.LIB:heapinit.obj",
+  "status": "near",
+  "score": 0.72,
+  "size": 60,
+  "byref": true,
+  "xref": [
+   0,
+   1
+  ],
+  "lib_size": 93
+ },
+ "0x60650C": {
+  "symbol": "__FF_MSGBANNER",
+  "object": "LIBC.LIB:crt0msg.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 57,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 57
+ },
+ "0x606545": {
+  "symbol": "__NMSG_WRITE",
+  "object": "LIBC.LIB:crt0msg.obj",
+  "status": "near",
+  "score": 0.99,
+  "size": 339,
+  "byref": true,
+  "neighbour": true,
+  "xref": [
+   10,
+   0
+  ],
+  "lib_size": 339
+ },
+ "0x606698": {
+  "symbol": "__rt_probe_read4@4",
+  "object": "LIBC.LIB:sehsupp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 55,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 101
+ },
+ "0x6066CF": {
+  "symbol": "__rt_probe_read4@4",
+  "object": "LIBC.LIB:sehsupp.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 20,
+  "parent": "0x606698"
+ },
+ "0x6066FD": {
+  "symbol": "_raise",
+  "object": "LIBC.LIB:winsig.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 301,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 301
+ },
+ "0x60682A": {
+  "symbol": "_siglookup",
+  "object": "LIBC.LIB:winsig.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 69,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 69
+ },
+ "0x60686F": {
+  "symbol": "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z",
+  "object": "LIBC.LIB:unhandld.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 70,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 70
+ },
+ "0x6068C6": {
+  "symbol": "?__CxxRestoreUnhandledExceptionFilter@@YAXXZ",
+  "object": "LIBC.LIB:unhandld.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 13,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 13
+ },
+ "0x6068D3": {
+  "symbol": "?_ValidateRead@@YAHPBXI@Z",
+  "object": "LIBC.LIB:validate.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 28,
+  "alts": [
+   "?_ValidateRead@@YAHPBXI@Z",
+   "?_ValidateWrite@@YAHPAXI@Z"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 28
+ },
+ "0x6068EF": {
+  "symbol": "?_ValidateWrite@@YAHPAXI@Z",
+  "object": "LIBC.LIB:validate.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 28,
+  "alts": [
+   "?_ValidateRead@@YAHPBXI@Z",
+   "?_ValidateWrite@@YAHPAXI@Z"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 28
+ },
+ "0x60690B": {
+  "symbol": "?_ValidateExecute@@YAHP6GHXZ@Z",
+  "object": "LIBC.LIB:validate.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 24,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 24
+ },
+ "0x606923": {
+  "symbol": "__control87",
+  "object": "LIBC.LIB:ieee87.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 53,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 53
+ },
+ "0x606958": {
+  "symbol": "__controlfp",
+  "object": "LIBC.LIB:ieee87.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x60696E": {
+  "symbol": "__abstract_cw",
+  "object": "LIBC.LIB:ieee87.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 146,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 146
+ },
+ "0x606A00": {
+  "symbol": "__hw_cw",
+  "object": "LIBC.LIB:ieee87.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 137,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 137
+ },
+ "0x606A89": {
+  "symbol": "__ZeroTail",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 73,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 73
+ },
+ "0x606AD2": {
+  "symbol": "__IncMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 86,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 86
+ },
+ "0x606B28": {
+  "symbol": "__RoundMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 140,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 140
+ },
+ "0x606BB4": {
+  "symbol": "__CopyMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 27,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 27
+ },
+ "0x606BCF": {
+  "symbol": "__FillZeroMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 12,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 12
+ },
+ "0x606BDB": {
+  "symbol": "__IsZeroMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 27,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 27
+ },
+ "0x606BF6": {
+  "symbol": "__ShrMan",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 141,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 141
+ },
+ "0x606C83": {
+  "symbol": "__ld12cvt",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 364,
+  "xref": [
+   12,
+   0
+  ],
+  "lib_size": 364
+ },
+ "0x606DEF": {
+  "symbol": "__ld12tod",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "alts": [
+   "ld12tod",
+   "ld12tof"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x606E05": {
+  "symbol": "__ld12tof",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 22,
+  "alts": [
+   "ld12tod",
+   "ld12tof"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 22
+ },
+ "0x606E1B": {
+  "symbol": "__atodbl",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "alts": [
+   "atodbl",
+   "atoflt"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 45
+ },
+ "0x606E48": {
+  "symbol": "__atoflt",
+  "object": "LIBC.LIB:intrncvt.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "alts": [
+   "atodbl",
+   "atoflt"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 45
+ },
+ "0x606E75": {
+  "symbol": "__fptostr",
+  "object": "LIBC.LIB:_fptostr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 119,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 119
+ },
+ "0x606EEC": {
+  "symbol": "__fltout",
+  "object": "LIBC.LIB:cfout.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 100,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 100
+ },
+ "0x606F50": {
+  "symbol": "___dtold",
+  "object": "LIBC.LIB:cfout.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 182,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 182
+ },
+ "0x607006": {
+  "symbol": "__fptrap",
+  "object": "LIBC.LIB:crt0fp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 9,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 9
+ },
+ "0x60700F": {
+  "symbol": "__matherr",
+  "object": "LIBC.LIB:matherr.obj",
+  "status": "near",
+  "score": 1.0,
+  "size": 3,
+  "byref": true,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 3
+ },
+ "0x607012": {
+  "symbol": "_mbtowc",
+  "object": "LIBC.LIB:mbtowc.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 200,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 200
+ },
+ "0x6070DA": {
+  "symbol": "_ungetc",
+  "object": "LIBC.LIB:ungetc.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 110,
+  "alts": [
+   "ungetc",
+   "ungetc_lk"
+  ],
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 110
+ },
+ "0x607148": {
+  "symbol": "__getbuf",
+  "object": "LIBC.LIB:_getbuf.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 68,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 68
+ },
+ "0x60718C": {
+  "symbol": "__isatty",
+  "object": "LIBC.LIB:isatty.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 38,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 38
+ },
+ "0x6071B2": {
+  "symbol": "_wctomb",
+  "object": "LIBC.LIB:wctomb.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 104,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 104
+ },
+ "0x607220": {
+  "symbol": "__aulldiv",
+  "object": "LIBC.LIB:ulldiv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 104,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 104
+ },
+ "0x607290": {
+  "symbol": "__aullrem",
+  "object": "LIBC.LIB:ullrem.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 117,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 117
+ },
+ "0x607305": {
+  "symbol": "_getenv",
+  "object": "LIBC.LIB:getenv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 125,
+  "alts": [
+   "getenv",
+   "getenv_lk"
+  ],
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 125
+ },
+ "0x607382": {
+  "symbol": "__fcloseall",
+  "object": "LIBC.LIB:closeall.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 88,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 88
+ },
+ "0x6073DA": {
+  "symbol": "__mbbtype",
+  "object": "LIBC.LIB:mbbtype.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 68,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 68
+ },
+ "0x60741E": {
+  "symbol": "__setmode",
+  "object": "LIBC.LIB:setmode.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 118,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 118
+ },
+ "0x607494": {
+  "symbol": "___strgtold12",
+  "object": "LIBC.LIB:strgtold.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 225,
+  "xref": [
+   7,
+   0
+  ],
+  "lib_size": 1233
+ },
+ "0x607575": {
+  "symbol": "___strgtold12",
+  "object": "LIBC.LIB:strgtold.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 960,
+  "parent": "0x607494"
+ },
+ "0x607965": {
+  "symbol": "__87except",
+  "object": "LIBC.LIB:87except.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 208,
+  "xref": [
+   5,
+   0
+  ],
+  "lib_size": 208
+ },
+ "0x607A35": {
+  "symbol": "__ismbblead",
+  "object": "LIBC.LIB:ismbbyte.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 17,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 17
+ },
+ "0x607A46": {
+  "symbol": "_x_ismbbtype",
+  "object": "LIBC.LIB:ismbbyte.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 49,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 49
+ },
+ "0x607A77": {
+  "symbol": "___sbh_heap_init",
+  "object": "LIBC.LIB:sbheap.obj",
+  "status": "near",
+  "score": 0.938,
+  "size": 62,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 72
+ },
+ "0x607AB5": {
+  "symbol": "___crtMessageBoxA",
+  "object": "LIBC.LIB:crtmbox.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 137,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 137
+ },
+ "0x607B3E": {
+  "symbol": "___addl",
+  "object": "LIBC.LIB:mantold.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 33,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 33
+ },
+ "0x607B5F": {
+  "symbol": "___add_12",
+  "object": "LIBC.LIB:mantold.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 94,
+  "xref": [
+   4,
+   0
+  ],
+  "lib_size": 94
+ },
+ "0x607BBD": {
+  "symbol": "___shl_12",
+  "object": "LIBC.LIB:mantold.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 46,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 46
+ },
+ "0x607BEB": {
+  "symbol": "___shr_12",
+  "object": "LIBC.LIB:mantold.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 45
+ },
+ "0x607C18": {
+  "symbol": "___mtold12",
+  "object": "LIBC.LIB:mantold.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 199,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 199
+ },
+ "0x607CDF": {
+  "symbol": "_$I10_OUTPUT",
+  "object": "LIBC.LIB:x10fout.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 119,
+  "xref": [
+   10,
+   0
+  ],
+  "lib_size": 659
+ },
+ "0x607D56": {
+  "symbol": "_$I10_OUTPUT",
+  "object": "LIBC.LIB:x10fout.obj",
+  "status": "fragment",
+  "score": null,
+  "size": 540,
+  "parent": "0x607CDF"
+ },
+ "0x607F72": {
+  "symbol": "__mbsnbicoll",
+  "object": "LIBC.LIB:mbsnbico.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 63,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 63
+ },
+ "0x607FB1": {
+  "symbol": "___wtomb_environ",
+  "object": "LIBC.LIB:wtombenv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 110,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 110
+ },
+ "0x60801F": {
+  "symbol": "___ld12mul",
+  "object": "LIBC.LIB:tenpow.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 544,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 544
+ },
+ "0x60823F": {
+  "symbol": "___multtenpow12",
+  "object": "LIBC.LIB:tenpow.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 124,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 124
+ },
+ "0x6082BB": {
+  "symbol": "___crtCompareStringA",
+  "object": "LIBC.LIB:a_cmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 439,
+  "xref": [
+   5,
+   0
+  ],
+  "lib_size": 637
+ },
+ "0x608472": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x6084E1": {
+  "symbol": "?length@charNode@@UBEHXZ",
+  "object": "LIBC.LIB:undname.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 4,
+  "alts": [
+   "?do_encoding@codecvt_base@std@@MBEHXZ",
+   "?do_max_length@codecvt_base@std@@MBEHXZ",
+   "?length@charNode@@UBEHXZ"
+  ],
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 4
+ },
+ "0x608538": {
+  "symbol": "_strncnt",
+  "object": "LIBC.LIB:a_cmp.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 43,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 43
+ },
+ "0x608563": {
+  "symbol": "___crtsetenv",
+  "object": "LIBC.LIB:setenv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 391,
+  "xref": [
+   6,
+   0
+  ],
+  "lib_size": 391
+ },
+ "0x6086EA": {
+  "symbol": "_findenv",
+  "object": "LIBC.LIB:setenv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 88,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 88
+ },
+ "0x608742": {
+  "symbol": "_copy_environ",
+  "object": "LIBC.LIB:setenv.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 103,
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 103
+ },
+ "0x6087A9": {
+  "symbol": "__strdup",
+  "object": "LIBC.LIB:strdup.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 43,
+  "alts": [
+   "mbsdup",
+   "strdup"
+  ],
+  "xref": [
+   2,
+   0
+  ],
+  "lib_size": 43
+ },
+ "0x6087E0": {
+  "symbol": "WSAStartup",
+  "object": "import thunk",
+  "status": "thunk",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6087E6": {
+  "symbol": "WSACleanup",
+  "object": "import thunk",
+  "status": "thunk",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6087EC": {
+  "symbol": "gethostname",
+  "object": "import thunk",
+  "status": "thunk",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6087F2": {
+  "symbol": "gethostbyname",
+  "object": "import thunk",
+  "status": "thunk",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6087F8": {
+  "symbol": "RtlUnwind",
+  "object": "import thunk",
+  "status": "thunk",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x6087FE": {
+  "symbol": "__itoa",
+  "object": "LIBC.LIB:xtoa.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 45,
+  "xref": [
+   1,
+   0
+  ],
+  "lib_size": 45
+ },
+ "0x60882B": {
+  "symbol": "_xtoa",
+  "object": "LIBC.LIB:xtoa.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 92,
+  "xref": [
+   0,
+   0
+  ],
+  "lib_size": 92
+ },
+ "0x608887": {
+  "symbol": "__strupr",
+  "object": "LIBC.LIB:strupr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 158,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 158
+ },
+ "0x608925": {
+  "symbol": "__strlwr",
+  "object": "LIBC.LIB:strlwr.obj",
+  "status": "exact",
+  "score": 1.0,
+  "size": 158,
+  "xref": [
+   3,
+   0
+  ],
+  "lib_size": 158
+ },
+ "0x61006E": {
+  "symbol": "__getdrives",
+  "object": "LIBC.LIB:drivemap.obj",
+  "status": "unknown",
+  "score": 1.0,
+  "size": 6
+ },
+ "0x617461": {
+  "symbol": "__strlwr",
+  "object": "LIBC.LIB:strlwr.obj",
+  "status": "unknown",
+  "score": 0.0,
+  "size": 316,
+  "neighbour": true
+ },
+ "0x619780": {
+  "symbol": "?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "unknown",
+  "score": 0.238,
+  "size": 57
+ },
+ "0x6197C0": {
+  "symbol": "?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "unknown",
+  "score": 0.255,
+  "size": 81
+ },
+ "0x619820": {
+  "symbol": "?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "unknown",
+  "score": 0.227,
+  "size": 61
+ },
+ "0x619860": {
+  "symbol": "TrailDown3",
+  "object": "LIBC.LIB:memcpy.obj",
+  "status": "unknown",
+  "score": 0.167,
+  "size": 33
+ },
+ "0x6198A0": {
+  "symbol": "__cfltcvt_init",
+  "object": "LIBC.LIB:fpinit.obj",
+  "status": "unknown",
+  "score": 0.231,
+  "size": 41
+ },
+ "0x6198E0": {
+  "symbol": "??1facet@locale@std@@UAE@XZ",
+  "object": "LIBCP.LIB:locale.obj",
+  "status": "unknown",
+  "score": 0.4,
+  "size": 11
+ },
+ "0x619940": {
+  "symbol": "__cfltcvt_init",
+  "object": "LIBC.LIB:fpinit.obj",
+  "status": "unknown",
+  "score": 0.231,
+  "size": 41
+ },
+ "0x619980": {
+  "symbol": "?_Iscloc@locale@std@@QBE_NXZ",
+  "object": "LIBCP.LIB:locale0.obj",
+  "status": "unknown",
+  "score": 0.167,
+  "size": 33
+ },
+ "0x6199C0": {
+  "symbol": "_difftime",
+  "object": "LIBC.LIB:difftime.obj",
+  "status": "unknown",
+  "score": 0.714,
+  "size": 13
+ },
+ "0x619A00": {
+  "symbol": "_raise",
+  "object": "LIBCMT.LIB:winsig.obj",
+  "status": "unknown",
+  "score": 0.099,
+  "size": 447
+ },
+ "0x619BC0": {
+  "symbol": "__write",
+  "object": "LIBC.LIB:write.obj",
+  "status": "unknown",
+  "score": 0.065,
+  "size": 544
+ },
+ "0x619DE0": {
+  "symbol": null,
+  "object": null,
+  "status": "unknown",
+  "score": 0.0,
+  "size": 3424
+ },
+ "0x61AB40": {
+  "symbol": "?_Putmfld@?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@ABE?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@_NAAVios_base@2@G1V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@@Z",
+  "object": "LIBCP.LIB:wlocale.obj",
+  "status": "unknown",
+  "score": 0.031,
+  "size": 1465
+ },
+ "0x61B100": {
+  "symbol": "_wcstok",
+  "object": "LIBCMT.LIB:wcstok.obj",
+  "status": "unknown",
+  "score": 0.042,
+  "size": 160
+ },
+ "0x61B1A0": {
+  "symbol": "?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z",
+  "object": "LIBC.LIB:trnsctrl.obj",
+  "status": "unknown",
+  "score": 0.256,
+  "size": 49
+ },
+ "0x61B1E0": {
+  "symbol": "_cvtdate",
+  "object": "LIBC.LIB:tzset.obj",
+  "status": "unknown",
+  "score": 0.088,
+  "size": 512
+ },
+ "0x61B3E0": {
+  "symbol": "__expandtime",
+  "object": "LIBC.LIB:strftime.obj",
+  "status": "unknown",
+  "score": 0.051,
+  "size": 864
+ },
+ "0x61B740": {
+  "symbol": "__ftelli64_lk",
+  "object": "LIBCMT.LIB:ftelli64.obj",
+  "status": "unknown",
+  "score": 0.06,
+  "size": 569
+ }
+}

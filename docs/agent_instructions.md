@@ -33,6 +33,7 @@ rule below exists to save them.
 | Park a function | `./venv/bin/python Scripts/lookup.py --park 0xADDR "remaining diff" "what was tried" "N compiles"` |
 | Is a register diff pure colour order? | the what-if allocator, `Scripts/c2/whatif/` (section "Register diffs: what-if first" below) |
 | x87 expression trees, ours vs original | `./venv/bin/python Scripts/x87tree.py 0xADDR SIZE --sp` vs `... 0xADDR build/vc6/<dir>/<File>.obj --sp` |
+| Which CRT function is this? | `./venv/bin/python Scripts/crt_ident.py [0xADDR]` -> data/crt_ident.json (band vs VC6 LIBC.LIB/LIBCMT.LIB objects; exact/near/fragment/thunk count as library); `lookup.py` shows it |
 | Permute one WIP body (random mutations) | `./venv/bin/python Scripts/permute/permute.py 0xADDR [--time 2h] [--jobs N] [--seed S]`; `--parked --max-diff 20 --time-each 30m`; `--report` (docs/permuter.md) |
 
 Data file shapes are in the `Scripts/lookup.py` docstring. Don't guess them in throwaway

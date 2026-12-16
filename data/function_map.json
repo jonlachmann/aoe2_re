@@ -108220,8 +108220,8 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/lib/xaudio/xaudio_kernels.cpp"
  },
  {
   "address": "0x5F5A20",
@@ -108234,8 +108234,8 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/lib/xaudio/xaudio_kernels.cpp"
  },
  {
   "address": "0x5F5C60",
@@ -108388,8 +108388,8 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "lifted",
-  "file": null
+  "state": "matched",
+  "file": "Source/lib/xaudio/xaudio_kernels.cpp"
  },
  {
   "address": "0x5F7CE0",
@@ -108416,8 +108416,8 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "lifted",
-  "file": null
+  "state": "wip",
+  "file": "Source/lib/xaudio/xaudio_kernels.cpp"
  },
  {
   "address": "0x5F8710",
@@ -108472,7 +108472,7 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/lib/xaudio/xaudio.cpp"
  },
  {
@@ -108486,7 +108486,7 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/lib/xaudio/xaudio.cpp"
  },
  {

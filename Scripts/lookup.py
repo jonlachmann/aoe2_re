@@ -24,6 +24,8 @@ Data file shapes, for ad-hoc scripts (so nobody has to guess them):
   data/size_overrides.json    {"0xHEX": size}
   data/parked.json            {"0xHEX": {"file", "parked", "attempts", "remaining", "tried", "diff"}}
   data/reopened.json          {"0xHEX": "study target"} parked WIPs reopened by the colour-order study
+  data/crt_ident.json         {"0xHEX": {"symbol", "object", "status": exact|near|unknown|fragment|thunk|data,
+                              "score", "size", "parent"?, "xref"?: [ok, bad]}} (Scripts/crt_ident.py)
 """
 import datetime
 import json
@@ -37,6 +39,7 @@ D = lambda *p: os.path.join(ROOT, "data", *p)
 PARKED = D("parked.json")
 REOPENED = json.load(open(D("reopened.json"))) if os.path.exists(D("reopened.json")) else {}
 WIP_STATUS = os.path.join(ROOT, "build", "vc6", "wip_status.json")
+CRT_IDENT = json.load(open(D("crt_ident.json"))) if os.path.exists(D("crt_ident.json")) else {}
 MARK = re.compile(r"\b(MATCH|WIP|LIBRARY)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
 
 
@@ -90,6 +93,13 @@ def show_addr(va, cat, fmap, frags, ov, marks, ws, parked, owners):
     lo, hi, asm = bands()
     if lo <= va < hi:
         print("  CRT/library band: not matched by the game track")
+        c = CRT_IDENT.get(h)
+        if c:
+            extra = f" score {c['score']}" if c.get("score") is not None and c["status"] != "exact" else ""
+            extra += f" inside {c['parent']}" if c.get("parent") else ""
+            extra += f" xref ok/bad {c['xref'][0]}/{c['xref'][1]}" if c.get("xref") else ""
+            print(f"  CRT identity (Scripts/crt_ident.py): {c['status']} {c.get('symbol')}"
+                  f"  [{c.get('object')}]{extra}")
     if any(a <= va < b for a, b in asm):
         print("  hand-written asm band (match.py ASM_BANDS): not VC6 C source")
     r = fmap.get(va)
