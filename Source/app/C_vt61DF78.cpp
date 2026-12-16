@@ -2544,8 +2544,7 @@ extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
 extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(void* ms);
 extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned int a, unsigned int b, void* c, unsigned int d);
 extern "C" __declspec(dllimport) unsigned int __stdcall SetTimer(void* h, unsigned int id, unsigned int ms, void* proc);
-extern int __cdecl sub_5FCA14_rand();                              // 0x5FCA14
-extern void __cdecl sub_4BD830();                                  // 0x4BD830
+extern double __cdecl CpuSpeed_4BD830();                           // 0x4BD830, returns in ST0
 // CRT entry points are extern "C": under /GX VC6 assumes they cannot throw,
 // so 0x41BC80 keeps the EH state at 2 across fopen and stores the -1 resets
 // as immediates (a C++ declaration caches -1 in esi instead).
@@ -4064,8 +4063,7 @@ int C_vt61DF78::Setup_41BC80()
         int cpu = APPV->reg_1d4->M_4BE080(0, (const char*)ADDR(0x64d654));
         if (cpu == -1)
         {
-            sub_4BD830();
-            cpu = sub_5FCA14_rand();
+            cpu = (int)CpuSpeed_4BD830();
             APPV->reg_1d4->WriteInt_4BDF50(0, (const char*)ADDR(0x64d654), cpu);
         }
         if (cpu < 0xd2)
