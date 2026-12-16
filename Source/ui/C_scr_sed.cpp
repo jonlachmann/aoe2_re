@@ -6675,11 +6675,12 @@ public:
 #define SCN514980 ((T514980Scn*)field_eb4->scn_6c)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
-// WIP: the original keeps 0 in esi from the top (`xor esi,esi; cmp lists,esi`,
+// Left: the original keeps 0 in esi from the top (`xor esi,esi; cmp lists,esi`,
 // then `mov [i],esi` / `mov [off],esi` at each case's first loop) and pushes
 // ebp/edi only after the early return; ours uses immediate zeros and pushes
 // all four up front. The rest of the body lines up. Tried `int i = 0` at the
 // top (with and without the per-case `i = 0`), sid locals, permute.py (6x40).
+// WIP: 27 instructions differ (was 59; permute: field pointer fp1 = &PL514980->civ_155, named temps for civ/name, return->break in cases 2/3; cleaned pad/tmp1).
 WIP_FUNC(0x514980)
 int C_scr_sed::FillUnitLists_514980(int kind, int player)
 {
@@ -6716,7 +6717,7 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
                 SEDCTL(field_c50)->Add_4BCF90(buf, id, 0);
             }
         }
-        return 1;
+        break;
     case 2:
         for (i = 0; i < PL514980->lists_16c0->count_10; i++)
         {
@@ -6744,13 +6745,14 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
+                    char* tmp2 = civ->masters_1c[id]->name_8;
                     if (!buf[0] && PL514980->units_74[id])
-                        strcpy(buf, civ->masters_1c[id]->name_8);
+                        strcpy(buf, tmp2);
                     SEDCTL(field_c50)->Add_4BCF90(buf, id, 0);
                 }
             }
         }
-        return 1;
+        break;
     case 1:
         for (i = 0; i < PL514980->lists_16c0->count_8; i++)
         {
@@ -6773,8 +6775,10 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             id = SCN514980->Disabled1_5C18D0(player, i);
             if (id >= 0)
             {
+                unsigned char* fp1 = &PL514980->civ_155;
                 g_6645c4->CurrentPlayer_41F840();
-                civ = ((T514980World*)g_6645c4->world_41C)->civs_54[PL514980->civ_155];
+                T514980Civ* tmp3 = ((T514980World*)g_6645c4->world_41C)->civs_54[(*fp1)];
+                civ = tmp3;
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);

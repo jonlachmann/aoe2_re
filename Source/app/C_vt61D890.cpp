@@ -1565,6 +1565,7 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
 struct S415Rec { int id_0; unsigned char dist_4; };
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 #ifndef MATCHED_NATIVE
+// WIP: 56 instructions differ (was 60; permute: field pointer fp1 = &unit_04->state_48, do-while->while(1)+break, ternary->if for phase, ++n; cleaned formatting/parens). Left: remaining register/scheduling differences.
 WIP_FUNC(0x415160)
 int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
@@ -1589,8 +1590,7 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
     char again = 0;
     while (phase <= 3 && n < 100 && k < 30)
     {
-        do
-        {
+        while (1) {
             if (k >= 30)
                 break;
             S415Rec* r = (S415Rec*)((C_objlists*)unit_04->owner_0c->map_164)->Nearest_5DD750(
@@ -1601,15 +1601,16 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
             if (o == 0)
             {
                 ids[n] = r->id_0;
-                n++;
+                ++n;
             }
             else
             {
+                unsigned char* fp1 = &unit_04->state_48;
                 if (unit_04 == cur && r->dist_4 > unit_04->master_08->f_2c + 5.0f)
                     goto done;
                 if (t == cur && r->dist_4 > t->master_08->f_2c + 10.0f)
                     goto done;
-                if (unit_04->state_48 >= 2 &&
+                if ((*fp1) >= 2 &&
                     (maxv == -1 || (phase != 0 && phase != 2) || o->field_4f < maxv))
                 {
                     if (unit_04->V_1BC(r->id_0, 0, 0, -1, -1, again) == 1)
@@ -1624,15 +1625,15 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
                 n++;
                 k++;
             }
+            if (!(n < 100)) break;
         }
-        while (n < 100);
     done:
         if (phase == 0)
             phase = 1;
         else if (phase == 1)
         {
             cur = unit_04;
-            phase = (maxv == -1) ? 3 : 2;
+            if (maxv == -1) phase = 3; else phase = 2;
         }
         else if (phase == 2)
             phase = 3;
