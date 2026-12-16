@@ -288,6 +288,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 #include "sim/C_vt627094.hpp"
 // WIP: 145 instructions differ (was 160; permute: comm swap state_0c==11, return->break case 0xca (switch ends with return 0), parens around target_10->res_4c; cleaned parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/1 = codegen: +5 is our switch table data disassembled past the body end
+// WIP: 132 instructions differ (was 145; permute: replaced two return 0 in switch cases with break; switch falls through to return 0 so equivalent). Left: register/scheduling differences.
 WIP_FUNC(0x549B20)
 char C_vt628FE4::Update_549B20()
 {
@@ -398,7 +399,7 @@ char C_vt628FE4::Update_549B20()
                 break;
             }
             SetState_5C(3);
-            return 0;
+            break;
         }
         Scan_54A7B0();
         if (target_10->owner_0c == unit_08->owner_0c) {
@@ -411,7 +412,7 @@ char C_vt628FE4::Update_549B20()
         if (!t) {
             if (unit_08->f44 > 0.0f) {
                 SetState_5C(8);
-                return 0;
+                break;
             }
             SetState_5C(3);
             return 0;

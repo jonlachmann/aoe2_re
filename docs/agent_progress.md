@@ -91,3 +91,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-16 | (this commit) | 6689 | Permute pass4 live integration 3 (range >=41): 1 WIP closer: 0x55F200 78->75 (pre/post ++ toggle on loop i; paren around fx-x kept for gain) |
 | 2026-12-16 | (this commit) | 6689 | Permute pass4 live integration 4 (range >=41): 1 WIP closer: 0x51A2E0 101->99 (pads pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id) |
 | 2026-12-16 | (this commit) | 6689 | Permute pass4 live integration 5 (range >=41): 1 WIP closer: 0x445850 108->94 (moved dstride *= ddir before s block, dstride unused in s computation; cleaned neutral if->ternary/tmp1, pad1, compound expansion, decl reorder) |
+| 2026-12-16 | (this commit) | 6689 | Permute pass4 live integration 6 (range >=41): 1 WIP closer: 0x549B20 145->132 (replaced two return 0 in switch cases with break; switch falls through to return 0 so equivalent) |
