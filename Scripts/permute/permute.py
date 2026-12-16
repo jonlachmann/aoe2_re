@@ -1545,7 +1545,7 @@ class Search:
             json.dump({"diff": diff, "size_diff": size_diff, "mutations": chain,
                        "stripped": self.used_stripped}, fp, indent=1)
 
-    def run(self, duration, seed=None):
+    def run(self, duration, seed=None, stall_rounds=15):
         rng = random.Random(seed)
         names = [m[0] for m in MUTATIONS]
         weights = [m[1] for m in MUTATIONS]
@@ -1569,6 +1569,7 @@ class Search:
         total_compiles = self.baseline_compiles
         round_no = 0
         stagnant = 0
+        no_best_rounds = 0
         while time.time() - start < duration and best_score[0] > 0:
             round_no += 1
             cand_bodies, cand_chains, seen = [], [], set()
@@ -1615,12 +1616,18 @@ class Search:
             if cand_score < best_score:
                 best_score, best_body, best_chain = cand_score, cand_body, cand_chain
                 improved = True
+                no_best_rounds = 0
                 self.save_best(best_body, best_score, best_chain)
                 print(f"  NEW BEST diff {best_score[0]} size_diff {best_score[1]} "
                       f"chain: {cand_chain[-1]['detail'] if cand_chain else 'initial'}")
             if cand_score < current_score or (cand_score == current_score and rng.random() < 0.3):
                 current_body, current_score, current_chain = cand_body, cand_score, cand_chain
             stagnant = 0 if improved else stagnant + 1
+            if not improved:
+                no_best_rounds += 1
+            if stall_rounds and no_best_rounds >= stall_rounds:
+                print(f"stall stop after {no_best_rounds} rounds with no new best")
+                break
             if stagnant >= 6 or round_no % 20 == 0:
                 current_body, current_score, current_chain = best_body, best_score, list(best_chain)
                 stagnant = 0
@@ -1749,7 +1756,7 @@ def run_batch(args, catalog):
         seed = None if args.seed is None else args.seed + addr
         search = Search(addr, path, catalog, git_rev=None, jobs=args.jobs,
                         pop=args.pop, resume=resume)
-        res = search.run(args.time_each, seed=seed)
+        res = search.run(args.time_each, seed=seed, stall_rounds=args.stall_rounds)
         status = "matched_candidate" if res["best_diff"] == 0 else "done"
         state[key] = {
             "status": status, "file": os.path.relpath(path, ROOT),
@@ -1835,6 +1842,8 @@ def main():
     ap.add_argument("--min-diff", type=int, default=0)
     ap.add_argument("--max-diff", type=int, default=None)
     ap.add_argument("--time-each", type=parse_duration, default=parse_duration("30m"))
+    ap.add_argument("--stall-rounds", type=int, default=15,
+                    help="stop early after N rounds with no new best (0 disables)")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--git-rev", default=None,
                     help="rediscovery test: load TU text from this git revision")
@@ -1853,7 +1862,7 @@ def main():
         sys.exit(f"no TU with a marker for 0x{addr:X} in Source/")
     search = Search(addr, path, catalog, git_rev=args.git_rev, jobs=args.jobs,
                     pop=args.pop, resume=False)
-    res = search.run(args.time, seed=args.seed)
+    res = search.run(args.time, seed=args.seed, stall_rounds=args.stall_rounds)
     if res["best_diff"] == 0:
         print(f"0 diff found -> {res['best_file']}; clean and integrate into Source/.")
 

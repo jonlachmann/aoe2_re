@@ -28,7 +28,11 @@ searching; the tool only reports the best file for manual integration.
 ./venv/bin/python Scripts/permute/permute.py 0x470EA0 --git-rev 98d62546 --time 1m
 ```
 
-Extra options: `--pop K` variants per round (default 120), `--git-rev REV`.
+Extra options: `--pop K` variants per round (default 120), `--git-rev REV`,
+`--stall-rounds N` early-stop after N rounds without a new best (default 15,
+0 disables). For faster sweeps use shorter `--time-each` (e.g. 2m) together
+with the stall stop; plateaued functions stop in ~15 rounds instead of the
+full budget.
 Batch state is keyed by address and records a SHA-1 of the target body
 (`source_hash`): finished entries (`done`, `plateau`, `matched_candidate`) are
 skipped when the source is unchanged, and requeued fresh when the body changed
