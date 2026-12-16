@@ -1419,3 +1419,37 @@ VC6 C2 colours live ranges in priority order, `prio = sum over blocks of N_b * b
 - Other projects' policies worth knowing: ra2-decomp marks hand-MASM last resorts `RECONSTRUCTED` and
   lists "forcing" matches (dead locals, pads) in a REMATCH.md to replace once a natural form appears;
   reccmp has an "effective match" for register-bijection-only diffs.
+
+## Lessons from the three largest WIPs (2026-12-16)
+0x5CA7E0 1009 -> 926 (real ~39 -> 20), 0x4D70C0 1160 -> 686, 0x50A8A0 2688 -> 1911.
+- **match.py's count overstates big same-size WIPs.** Relocation masks are applied at our offsets, so one
+  4-byte shift early on turns every later relocated operand into a "difference" (0x5CA7E0: 926 reported,
+  ~20 real). Before judging a big body, align on a register/offset-normalized stream (difflib on mnemonic +
+  operand shape, call targets and image addresses folded) and count the real misses per region.
+- **Frame slots pack by liveness, list order first.** Slots are created walking the list (size asc, refs
+  desc, first reference); each local joins the LAST created slot it doesn't interfere with. To make a local
+  share another's slot, give the slot owner more refs or get the local processed before the slot that would
+  otherwise take it: three block-scoped `int log` locals (2 refs each) instead of one (6 refs) let `seen`
+  join `grp`'s slot; a direct `(float)call()` instead of `v = call(); (float)v` removed 2 refs from `v`;
+  reusing `me` as a later loop counter moved that loop's spill into me's slot (0x5CA7E0, 39 -> 20).
+- **`a || b || Setup()` with one fail block vs split checks.** One `||` made the fail block a join target
+  that cross-jumped into the previous Setup's identical inline block; splitting null/dc and Setup into two
+  `if`s keeps two inline copies like the original (both non-whole blocks, under the merge cost).
+- **Inline copies vs one `||` block for a fail tail.** Six whole-block `{ f_dc = 1; return; }` copies (Rule 1)
+  made the constant 1 an ebp range (`mov [esi+0xdc],ebp`); they cross-jump into the single `||` block of
+  the six Setup calls, which then lands at the end of the function like the original.
+- Two-pointer link stores `a->f390 = b; a->f394 = c;` with all loads before the stores: an inline helper
+  `Link(a, b, c)` (arguments evaluated first); plain stores reload through the possibly aliased member.
+- A byte test the original splits into `mov al,[r+14]; cmp al,bl` (no instruction to pair with) was only
+  reproduced by a volatile read (`!*(volatile unsigned char*)&p->valid_14`); recorded as forcing. Those two
+  missing eax picks had kept the scratch round-robin one step off for the next 3 KB.
+- Round-robin realignment, one site at a time: named argument locals (`hk = APP->f_6c; M(hk, ...)`,
+  `v = APP->f_10a0`, `{ int t = ...; f = t; }`, `{ T* vv = f_1064; m->f_154 = vv; }`) each moved the first
+  divergence further; check the first-diff offset after each change, not only the total.
+- **Logic bug behind a 2.7k diff:** 0x50A8A0 read app +0x1DC where the original reads +0x1E0 (both
+  fields exist); with strcpy made intrinsic the real diff fell from ~1355 to ~464.
+- Open: VC6 ignores source position for the return layout of 0x50A8A0 (exit after the first `return 1`,
+  every `return 1` jumping to its `mov eax,1`): goto-moved bodies, `if (who) {...} return 0;`, ret0
+  labels, a trailing `return 0`, the cjrev tree and the SP3 compiler all give byte-identical output. The
+  original keeps register re-tests VC6 threads away (0x4D70C0 `cmp edx,ebx; jne` x2), same open pattern
+  as 0x5C2370.

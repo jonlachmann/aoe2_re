@@ -423,15 +423,18 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // `mov eax,[g]; mov eax,[eax+off]` reuse only appears for a value with two uses;
 // VC6 drops the repeated store. The t/hk/v/vv locals and Link4D70 (loads
 // before both stores) fix round-robin picks and load order.
-// WIP: 801 instructions differ (was 1160; real ~212 after masking relocs,
-// was 267; 10752 vs 10799 bytes). Left: orig splits the ovl1/ovl2 valid test
-// into `mov al,[edi+0x14]; cmp al,bl` (two extra eax picks we can't
-// reproduce: !x, ==0, ternary, char locals, inline getters all fold to
-// `cmp byte [edi+0x14],bl`), which keeps the scratch round-robin one step
-// off through the button blocks (the t/hk/v/vv locals realign it up to
-// +0xA6C); orig keeps the f_116c->f_dc register re-tests (`cmp edx,ebx; jne`
-// x2, our VC6 threads them away); the 0x42D580 dead-store loop (orig
-// `mov [esp+0x10],eax`) is dropped.
+// The ovl1/ovl2 valid tests read the byte through a volatile pointer: a
+// FORCING spelling (record it): the original loads it with `mov al,[edi+0x14];
+// cmp al,bl` (two eax picks that keep the scratch round-robin in step) and
+// every plain spelling (!x, ==0, ternary, char locals, inline getters) folds
+// to `cmp byte [edi+0x14],bl`; replace it when a natural form turns up.
+// WIP: 686 instructions differ (was 1160; real ~208 after masking relocs,
+// was 267; 10752 vs 10799 bytes). Left: the scratch round-robin is one step
+// off again from the G4D70P68 creation (+0xA6C) through the button blocks
+// (the t/hk/v/vv locals realign it up to there); orig keeps the
+// f_116c->f_dc register re-tests (`cmp edx,ebx; jne` x2, our VC6 threads
+// them away); the 0x42D580 dead-store loop (orig `mov [esp+0x10],eax`) is
+// dropped.
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -645,13 +648,13 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     if (!f_104c || !f_104c->valid_14)
         goto fail;
     f_1050 = new T51E7F0Entry("ovl1.shp", 0xcf12);
-    if (f_1050 && !f_1050->valid_14)
+    if (f_1050 && !*(volatile unsigned char*)&f_1050->valid_14)
     {
         delete f_1050;
         f_1050 = 0;
     }
     f_1054 = new T51E7F0Entry("ovl2.shp", 0xcf13);
-    if (f_1054 && !f_1054->valid_14)
+    if (f_1054 && !*(volatile unsigned char*)&f_1054->valid_14)
     {
         delete f_1054;
         f_1054 = 0;
