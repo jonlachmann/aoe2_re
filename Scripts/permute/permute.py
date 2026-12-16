@@ -1625,7 +1625,8 @@ class Search:
                 improved = True
                 no_best_rounds = 0
                 self.save_best(best_body, best_score, best_chain)
-                print(f"  NEW BEST diff {best_score[0]} size_diff {best_score[1]} "
+                print(f"[0x{self.addr:X}] NEW BEST diff {best_score[0]} "
+                      f"size_diff {best_score[1]} "
                       f"chain: {cand_chain[-1]['detail'] if cand_chain else 'initial'}")
             if cand_score < current_score or (cand_score == current_score and rng.random() < 0.3):
                 current_body, current_score, current_chain = cand_body, cand_score, cand_chain
@@ -1633,14 +1634,14 @@ class Search:
             if not improved:
                 no_best_rounds += 1
             if stall_rounds and no_best_rounds >= stall_rounds:
-                print(f"stall stop after {no_best_rounds} rounds with no new best")
+                print(f"[0x{self.addr:X}] stall stop after {no_best_rounds} rounds with no new best")
                 break
             if stagnant >= 6 or round_no % 20 == 0:
                 current_body, current_score, current_chain = best_body, best_score, list(best_chain)
                 stagnant = 0
-            print(f"round {round_no}: {len(cand_bodies)} variants, best-this {pairs[idx][0]} "
-                  f"(size {pairs[idx][1]}), global best {best_score[0]} "
-                  f"(size {best_score[1]}), compiles/min {cpm:.1f} total "
+            print(f"[0x{self.addr:X}] round {round_no}: {len(cand_bodies)} variants, "
+                  f"best-this {pairs[idx][0]} (size {pairs[idx][1]}), global best "
+                  f"{best_score[0]} (size {best_score[1]}), compiles/min {cpm:.1f} total "
                   f"{cpm / self.jobs:.1f}/job, elapsed {elapsed:.1f}s")
             if best_score[0] == 0:
                 break
@@ -1867,6 +1868,12 @@ def report():
 
 
 def main():
+    # Keep redirected logs readable while a long run is in progress.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(line_buffering=True)
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("addr", nargs="?", help="target function address, e.g. 0x467310")

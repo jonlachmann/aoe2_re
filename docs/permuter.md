@@ -41,6 +41,11 @@ processes is `addr-jobs * jobs`; choose e.g. `addr-jobs 2 --jobs 2` (4 total)
 or `addr-jobs 4 --jobs 1` to avoid oversubscribing Wine/CPU. For faster sweeps use shorter `--time-each` (e.g. 2m) together
 with the stall stop; plateaued functions stop in ~15 rounds instead of the
 full budget.
+Logs are line-buffered even when stdout/stderr are redirected to a file, and
+per-function progress lines are prefixed with `[0xADDR]` so parallel batch logs
+stay readable while running. Batch lines also print the address when a function
+starts, and each round reports variants, best score, compiles/min, and elapsed
+time; a long-running log can be inspected live to report progress.
 Batch state is keyed by address and records a SHA-1 of the target body
 (`source_hash`): finished entries (`done`, `plateau`, `matched_candidate`) are
 skipped when the source is unchanged, and requeued fresh when the body changed
