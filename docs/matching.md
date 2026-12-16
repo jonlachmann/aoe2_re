@@ -1132,7 +1132,7 @@ Inline-assembler quirks the generator handles: string ops drop their implicit op
 spelling; absolute memory needs `ds:`, which adds a 3E prefix, so those instructions and
 branches into another function's interior are `_emit`ted verbatim. Regenerate, don't edit.
 
-## XAudio x87 kernels (feasibility study, 2026-12-15)
+## XAudio x87 kernels (feasibility study, 2026-12-15; outcome 2026-12-16)
 0x5F2C80 (synthesis window + clamp, mpg123 `synth_1to1` shape), 0x5F16A0 (dct12),
 0x5F0E20 (dct36) and 0x5F1F20 (DCT-32, dct64 family) are parked (data/parked.json).
 XAudio shares mpg123's algorithms (dct36 pre-adds are identical) but not its source: constants
@@ -1145,6 +1145,29 @@ the pattern. Moves the schedule: double operands, `a += b` vs `a = b + a`, term 
 grouping, TU position, `/G6` (turns fxch scheduling off). No effect: `/G3 /G4 /G5 /GB /Op /Ox
 /Ot /Ob* /Oi- /QIfdiv- /TC`, VC5 SP3's c2 (same output as RTM), `b*w` vs `w*b`, pointer vs
 global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a scheduler model.
+
+**Outcome of the unmarked-body pass (2026-12-16).** Every XAudio body now has a marker. The last
+nine unmarked starts got C in two new TUs (existing xaudio TUs untouched):
+- `Source/lib/xaudio/xaudio_kernels.cpp`: 0x5F50C0 (L3 scale factors, MPEG-1) and 0x5F74C0
+  (L2 scale factors) MATCH. WIPs: 0x5F5A20 (L3 LSF scale factors, 99 instr: tab/i/nr slot
+  allocation), 0x5F7CE0 (L2 samples, 38: SIB order of the grouped-table load, one fxch),
+  0x5F8460 (L1/L2 synthesis feed, 27: the single-output tail homes its synth in the dead `left`
+  slot), 0x5F5C60 (L3 Huffman + requantise, 1487: allocation and get1bit tail duplication).
+- `Source/lib/xaudio/xaudio_imdct.cpp`: 0x5F0E20 dct36 (1074), 0x5F16A0 dct12 (882), 0x5F1F20
+  DCT-32 (1635), WIP. They are **compiler output, not hand asm** (MSVC frames, dead argument slots
+  reused as float spills, `pop` scheduled between x87 ops), so they stay C (no naked `__asm`).
+  Their bodies were generated from the original by `Scripts/x87_to_c.py` (symbolic x87 stack +
+  linear integer model; one C statement per store, stack spills as SSA temps, in-place updates
+  snapshotted when still pending). Checked against the original under unicorn on random inputs:
+  same outputs to float rounding (max rel. diff ~3e-6). VC5 schedules them its own way, as above.
+- Lessons: chained assignment `a[0] = a[1] = a[2] = 0` gives the original's reversed store order
+  (sfs zeroing, L2 shared scale factors); `for (...; sb++, p++)` instead of `p++` at the end of the
+  body moves the pointer bump after the counter (0x5F74C0 matched on it); getbits results feeding
+  float math need an `(int)` cast (unsigned gives `fild qword`); per-TU state again decided a
+  register swap (0x5F50C0's last diff vanished when view structs were added above it).
+- match.py display quirk: an unresolved reloc with a zero displacement prints `[eax]` /
+  `[eax*4]` on our side against `[eax + <reloc>]` on the original's, and counts as a differing
+  instruction in the WIP distance, although the byte check (`same`) masks it correctly.
 
 ## Wave 8 lessons (2026-12-15)
 - **Commutative add order (generalises the SIB rule).** C2 orders `a + b` by key, larger first;
