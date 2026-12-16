@@ -827,15 +827,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x46C980": {
-  "file": "Source/gfx/C_vt620A64.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "VC6 CSEs the sqrt across the three tests; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x488930": {
   "file": "Source/gfx/C_vt620A64.cpp",
   "parked": "2026-12-15",

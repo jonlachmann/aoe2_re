@@ -637,6 +637,7 @@ public:
     unsigned char engaged_4c;     // +0x4C
     char Update_53FE60();
 };
+// WIP: 46 instructions differ (was 59; permute: duplicated merged switch case 1 body). Left: remaining register/scheduling differences.
 WIP_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {
@@ -693,6 +694,8 @@ char C_vt628368_53FE60::Update_53FE60()
                 break;
             }
         case 1:
+            SetState_5C(6);
+            break;
         case 2:
             SetState_5C(6);
             break;

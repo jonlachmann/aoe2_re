@@ -1139,16 +1139,18 @@ static inline float Z46C980(const Vector3& v) { return v.z; }
 struct TUGPlayer46C980 { char pad_00[0x2c]; int near_2c; int far_30; };
 extern Vector3 g_66f630;
 extern unsigned int g_620960;
-// WIP: VC6 hoists and CSEs the 2D distance sqrt(z*z + x*x) above the ft
+// Left: VC6 hoists and CSEs the 2D distance sqrt(z*z + x*x) above the ft
 // test; the original recomputes it in each of the three tests (ft read first,
 // `test cl,ah` reuses ft == 1). Also type is in edi (original ebx) and the
 // world pointer in ebx (original edi). Tried: Z() accessor (gives the fld
 // st(0) square), inline Len helpers (const&, by value, member), separate ifs
 // with goto, (float) casts. Block-scoped z fixes the frame (stance home).
 // W9: swapping the summands in one test (x*x + Z*Z) is canonicalised, still CSE'd.
+// WIP: 38 instructions differ (was 57; permute: moved type = 2 declaration above early guards).
 WIP_FUNC(0x46C980)
 void C_vt620A64::M_46C980(int stance)
 {
+    int type = 2;
     if (count_D0 <= 0)
         return;
     if (!form_F0) {
@@ -1157,7 +1159,6 @@ void C_vt620A64::M_46C980(int stance)
         if (!form_F0)
             return;
     }
-    int type = 2;
     if (stance != -1) {
         type = stance;
     } else if (active_stance_F8 != -1 && active_stance_F8 != 0) {

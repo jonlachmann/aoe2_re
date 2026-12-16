@@ -1203,6 +1203,7 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 };
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
+// WIP: 47 instructions differ (was 57; permute: swapped equality operands with comparison parens, moved bit declaration before occ). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {
@@ -1221,12 +1222,12 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                     int cx = x;
                     int cy = y;
                     unsigned char dirs = 0;
-                    unsigned char occ = levels[0][x][y].a != 0;
                     unsigned char bit = (b & 1) << p;
-                    if (x < maxX && block[x + 1][y] == bit && occ == (levels[0][x + 1][y].a != 0))
+                    unsigned char occ = levels[0][x][y].a != 0;
+                    if (x < maxX && block[x + 1][y] == bit && (levels[0][x + 1][y].a != 0) == occ)
                         dirs = 4;
                     else if (x < maxX && y < maxY && block[x + 1][y + 1] == bit &&
-                             occ == (levels[0][x + 1][y + 1].a != 0))
+                             (levels[0][x + 1][y + 1].a != 0) == occ)
                         dirs = 0xc;
                     else if (y < maxY && block[x][y + 1] == bit && occ == (levels[0][x][y + 1].a != 0))
                         dirs = 8;
