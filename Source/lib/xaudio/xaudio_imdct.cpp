@@ -289,6 +289,7 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
 // original's (p15+p11 shared by new_v[9]/[11]), so the body stays generated.
 // Generated: out0 = current buffer + bo, out1 = the other buffer + bo.
 // WIP: 1531 instructions differ (was 1683; permute: moved tm_* declarations before assignments (candidate 999 compile-fail had assignments before declarations), paren removes tm10/tm7c sums, paren adds out1[224]/out1[112] kept for gain, pad1 kept for gain, comm swap restored; cleaned tmp1 (removal 1532->1531)). Left: register/scheduling differences.
+// WIP: 1474 instructions differ (was 1531; permute: paren additions in[3]/in[22]/negative outputs/expressions kept for gain; cleaned neutral pad2, tmp1, comm swap out1[48]). Left: register/scheduling differences.
 WIP_FUNC(0x5F1F20)
 void __cdecl XaDct64_5F1F20(XiSynth* s)
 {
@@ -318,7 +319,7 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
         tm68_9, tm68_10;
     tm68_1 = (in[31] + in[0]);
     tm4c_1 = (in[2] + in[29]);
-    tm58_1 = (in[3] + in[28]);
+    tm58_1 = ((in[3]) + in[28]);
     tm54_1 = (in[4] + in[27]);
     tm6c_1 = (in[5] + in[26]);
     tm5c_1 = (in[6] + in[25]);
@@ -338,7 +339,7 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
     tm3c_1 = (tm70_1 + tm54_1);
     tm40_1 = (tm10_1 + tm6c_1);
     tm34_1 = (tm64_1 + tm5c_1);
-    tm38_1 = (tmc_1 + tm78_1);
+    tm38_1 = tmc_1 + tm78_1;
     tm1c_1 = ((tm68_1 - tm50_1) * 0.5024193f);
     tm20_1 = (((in[1] + in[30]) - tm60_1) * 0.5224986f);
     tm28_1 = ((tm4c_1 - tm7c_1) * 0.56694406f);
@@ -411,7 +412,7 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
     tm5c_3 = ((in[6] - in[25]) * 0.6225041f);
     tm78_4 = ((in[7] - in[24]) * 0.6748083f);
     tmc_2 = ((in[8] - in[23]) * 0.7445363f);
-    tm64_4 = ((in[9] - in[22]) * 0.8393496f);
+    tm64_4 = ((in[9] - (in[22])) * 0.8393496f);
     tm10_3 = ((in[10] - in[21]) * 0.9725682f);
     tm70_4 = ((in[11] - in[20]) * 1.1694399f);
     tm74_4 = ((in[12] - in[19]) * 1.4841646f);
@@ -485,18 +486,18 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
     out0[16] = (tm4_4 + tm24_4);
     out0[80] = (((tm68_5 + tm70_6) + tm78_6) + tm6c_6);
     tm4_5 = ((tm68_8 + tm78_6) + tm5c_5);
-    tm8_4 = ((tm68_8 + tm58_5) + tm4c_9);
+    tm8_4 = (tm68_8 + tm58_5) + tm4c_9;
     out1[16] = -((tm68_6 + tm60_5) + tm24_4);
     out0[48] = tm68_7;
     out1[48] = -((tm68_7 + tm60_5) + tm5c_5);
     out1[112] = (-(tm8_4 - tm74_6));
-    out1[176] = -((tm4_5 + tm54_5) - tm7c_6);
+    out1[176] = (-((tm4_5 + tm54_5) - tm7c_6));
     tm68_9 = (tm50_8 + tm70_6);
     out1[80] = -((tm4_5 + tm6c_6) - tm74_6);
     out1[144] = -(tm8_4 - tm7c_6);
     tm68_10 = (tm68_9 + tm58_5);
     out1[240] = -((tm18_4 + tm14_4) + (((tm50_8 + tm60_5) + (tm20_4 + tm1c_4)) + tm74_6));
-    out1[208] = -((((((tm50_8 + tm60_5) + (tm20_4 + tm1c_4)) + tm74_6) + tm78_6) + tm5c_5) + tm54_5);
+    out1[208] = (-((((((tm50_8 + tm60_5) + (tm20_4 + tm1c_4)) + tm74_6) + tm78_6) + tm5c_5) + tm54_5));
     out0[176] = (tm68_9 + tm78_6);
     out0[144] = tm68_10;
     out0[112] = (tm68_10 + tm7c_6);
