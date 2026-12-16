@@ -632,7 +632,8 @@ bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* 
 // return its 1-based index; a new extent also gets its edge-tile pair set
 // (+0x8EDC: the corners, then every second tile along the edges). 0 when
 // the rectangle misses the map or is a single tile.
-// WIP: only the grow loop differs: the original borrows edi (np, spilled
+// WIP: 8 instructions differ (was 10; permute: swapped ny = 2 before cnt = nx * 2).
+// Only the grow loop differs: the original borrows edi (np, spilled
 // to [esp+0x24]) as the copy temp, ours borrows ebx (x, reloaded from its
 // arg slot). Tried: struct vs int copies, if/else arm order, split np
 // declaration, a copy of x, store order after the loop, permute (no gain).
@@ -705,8 +706,8 @@ int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
         ny = 1;
         cnt = nx;
     } else if (h == 2) {
-        cnt = nx * 2;
         ny = 2;
+        cnt = nx * 2;
     } else if (h > 2) {
         ny = (h + 1) >> 1;
         cnt = (ny + nx) * 2 - 4;
