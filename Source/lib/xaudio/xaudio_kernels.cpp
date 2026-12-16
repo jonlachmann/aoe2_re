@@ -336,21 +336,28 @@ extern XkSfb g_636738[][40];      // short bands (13 x 3 windows + end) per samp
 extern int g_637818[];            // pretab
 extern int g_637870[];            // zeros (no preflag)
 
-#define XK_BIT(b) (--(b)->bits_1c ? (*(b)->rd_8 >> (b)->bits_1c) & 1 \
-                                  : ((b)->bits_1c = 32, *(b)->rd_8++ & 1))
+// get1bit as a statement: "if (next bit) T else F". The original tests the bit
+// in each of the two refill paths and runs its own copy of T/F there (the
+// sign stores appear four times per pair); `if (?:)` on a get1bit expression
+// gives one shared test instead.
+#define XK_IFBIT(b, T, F) \
+    if (--(b)->bits_1c) { if ((*(b)->rd_8 >> (b)->bits_1c) & 1) { T; } else { F; } } \
+    else { (b)->bits_1c = 32; if (*(b)->rd_8++ & 1) { T; } else { F; } }
 
 // 0x5F5C60 — Layer III Huffman decode + requantisation of one granule/channel
-// into xr (mpg123 III_dequantize_sample shape; get1bit inlined as XK_BIT).
+// into xr (mpg123 III_dequantize_sample shape; get1bit inlined as XK_IFBIT).
 // Short/mixed blocks walk the band table (xr slot per band, window gain per
 // band); long blocks run sequentially with pretab, then zero the tail and
 // record the count of all-zero subbands. Leftover part2_3 bits are skipped
 // (or pushed back with 0x5F3290).
-// WIP: 1487 instructions differ (ours 3888 bytes vs 4337), left: register and
-// frame-slot allocation throughout (the original keeps mc in ebp, cb/lwin/scf in
-// other slots, the table pointer in the dead b slot) and the original duplicates
-// each sign store into both get1bit paths more often than VC5 does here. Fixed so
-// far: region split as `if (bv > region1)`, count pointer kept, short Huffman
-// value. Reconstructed from the asm; not differentially tested.
+// WIP: 1005 instructions differ (ours 4304 bytes vs 4337). Fixed: get1bit as a
+// statement macro (1203 -> 1011), l[4] with l3 as l[3] (puts fg below l like the
+// original frame). Left: VC5 region register allocation throughout (the
+// original keeps 0 in ebp for mc/v/l[] and a second zero in edi, keeps the count
+// pointer in a slot, hoists the `*scf << shift` loads above the isshort test in
+// the count1 band switches but not in the big-values one), and the first
+// big-values Huffman walk has its refill path moved to the function end.
+// Reconstructed from the asm; not differentially tested.
 WIP_FUNC(0x5F5C60)
 void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
 {
@@ -360,8 +367,8 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
     int mc = 0;
     int shift = g->sfs_4c + 1;
     unsigned bv = g->bigv_8 * 2;
-    unsigned l[3];
-    int l3;
+    float* fg[3];
+    int l[4];
     float* xr = s->ch[ch].xr_0;
     float* xrpnt = xr;
     int* count;
@@ -379,12 +386,11 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
         l[0] = bv;
         l[1] = l[2] = 0;
     }
-    l3 = 576 - bv;
+    l[3] = 576 - bv;
     count = &s->ch[ch].count_1b00;
     *count = 0;
     if (g->type_18 == 2) {
         float* gain = g_639808 - g->gain_c;
-        float* fg[3];
         int lwin = 0;
         int cb = 0;
         int lim, step, isshort;
@@ -434,8 +440,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                 }
                 val = h->table_4;
                 while ((t = *val++) < 0) {
-                    if (XK_BIT(b))
-                        val -= t;
+                    XK_IFBIT(b, val -= t, ;)
                     part2remain--;
                 }
                 x = t >> 4;
@@ -445,10 +450,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         x += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    if (XK_BIT(b))
-                        *xrpnt = -(g_639810[x] * v);
-                    else
-                        *xrpnt = g_639810[x] * v;
+                    XK_IFBIT(b, *xrpnt = -(g_639810[x] * v), *xrpnt = g_639810[x] * v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
@@ -458,10 +460,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    if (XK_BIT(b))
-                        *xrpnt = -(g_639810[y] * v);
-                    else
-                        *xrpnt = g_639810[y] * v;
+                    XK_IFBIT(b, *xrpnt = -(g_639810[y] * v), *xrpnt = g_639810[y] * v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
@@ -470,12 +469,11 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
         }
         {
             XkHuff* h = &g_642f78[g->c1t_50];
-            for (i = l3 / 4; i != 0 && part2remain > 0; i--) {
+            for (i = l[3] / 4; i != 0 && part2remain > 0; i--) {
                 int a;
                 short* val = h->table_4;
                 while ((a = *val++) < 0) {
-                    if (XK_BIT(b))
-                        val -= a;
+                    XK_IFBIT(b, val -= a, ;)
                     part2remain--;
                 }
                 if (mc-- == 0) {
@@ -496,19 +494,13 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                     m++;
                 }
                 if (a & 8) {
-                    if (XK_BIT(b))
-                        *xrpnt = -v;
-                    else
-                        *xrpnt = v;
+                    XK_IFBIT(b, *xrpnt = -v, *xrpnt = v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
                 if (a & 4) {
-                    if (XK_BIT(b))
-                        *xrpnt = -v;
-                    else
-                        *xrpnt = v;
+                    XK_IFBIT(b, *xrpnt = -v, *xrpnt = v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
@@ -531,19 +523,13 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                     m++;
                 }
                 if (a & 2) {
-                    if (XK_BIT(b))
-                        *xrpnt = -v;
-                    else
-                        *xrpnt = v;
+                    XK_IFBIT(b, *xrpnt = -v, *xrpnt = v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
                 if (a & 1) {
-                    if (XK_BIT(b))
-                        *xrpnt = -v;
-                    else
-                        *xrpnt = v;
+                    XK_IFBIT(b, *xrpnt = -v, *xrpnt = v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
@@ -590,8 +576,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                 }
                 val = h->table_4;
                 while ((t = *val++) < 0) {
-                    if (XK_BIT(b))
-                        val -= t;
+                    XK_IFBIT(b, val -= t, ;)
                     part2remain--;
                 }
                 x = t >> 4;
@@ -601,10 +586,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         x += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    if (XK_BIT(b))
-                        *xrpnt++ = -(g_639810[x] * v);
-                    else
-                        *xrpnt++ = g_639810[x] * v;
+                    XK_IFBIT(b, *xrpnt++ = -(g_639810[x] * v), *xrpnt++ = g_639810[x] * v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
@@ -613,10 +595,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    if (XK_BIT(b))
-                        *xrpnt++ = -(g_639810[y] * v);
-                    else
-                        *xrpnt++ = g_639810[y] * v;
+                    XK_IFBIT(b, *xrpnt++ = -(g_639810[y] * v), *xrpnt++ = g_639810[y] * v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
@@ -624,12 +603,11 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
         }
         {
             XkHuff* h = &g_642f78[g->c1t_50];
-            for (i = l3 / 4; i != 0 && part2remain > 0; i--) {
+            for (i = l[3] / 4; i != 0 && part2remain > 0; i--) {
                 int a;
                 short* val = h->table_4;
                 while ((a = *val++) < 0) {
-                    if (XK_BIT(b))
-                        val -= a;
+                    XK_IFBIT(b, val -= a, ;)
                     part2remain--;
                 }
                 if (mc-- == 0) {
@@ -638,18 +616,12 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                     v = gain[(*scf++ + *pretab++) << shift];
                 }
                 if (a & 8) {
-                    if (XK_BIT(b))
-                        *xrpnt++ = -v;
-                    else
-                        *xrpnt++ = v;
+                    XK_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
                 if (a & 4) {
-                    if (XK_BIT(b))
-                        *xrpnt++ = -v;
-                    else
-                        *xrpnt++ = v;
+                    XK_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
@@ -659,18 +631,12 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                     v = gain[(*scf++ + *pretab++) << shift];
                 }
                 if (a & 2) {
-                    if (XK_BIT(b))
-                        *xrpnt++ = -v;
-                    else
-                        *xrpnt++ = v;
+                    XK_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
                 if (a & 1) {
-                    if (XK_BIT(b))
-                        *xrpnt++ = -v;
-                    else
-                        *xrpnt++ = v;
+                    XK_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
