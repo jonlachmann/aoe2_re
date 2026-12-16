@@ -302,7 +302,7 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 // text, store them as hot spots, then place the text panel; no icons ->
 // plain slot +0x1C layout.
 #ifndef MATCHED_NATIVE
-// WIP: register roles. Original: this esi, w ebx, per ebp, cx edi, rows in
+// Left: register roles. Original: this esi, w ebx, per ebp, cx edi, rows in
 // ecx/[esp+0x10] (not enregistered), top in the dead y slot; ours gives rows
 // ebp and cx ecx. Spot anchors (&spot.c / icons->c) and the frame match.
 // Tried n local, if(count>0) around the loop, store orders; permute.py
@@ -312,6 +312,7 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 // per edi / cx ebp swapped (cx prio 88 < per 96; cx-first gives cx ecx),
 // cnt=i=0 via a zero register (orig immediates), y add not sunk past the
 // count>0 guard.
+// WIP: 49 instructions differ (was 63; permute: swapped cx/col and y +=/col/i declaration order; cleaned pad).
 WIP_FUNC(0x45ABD0)
 void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
 {
@@ -320,15 +321,15 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
     {
         ((C_vt621F6C*)this)->SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
         int per = (w - (border_198 + 0x1e) * 2) / 64;
-        int cx = border_198 + 0x1e;
+        int col = 1;
         int rows = icons->count / per;
         if (rows <= 0)
             rows = 1;
         else if (icons->count % per > 0)
             rows++;
-        y += h - rows * 0x44 - border_198;
-        int col = 1;
         int i = 0;
+        int cx = border_198 + 0x1e;
+        y += h - rows * 0x44 - border_198;
         int cnt = 0;
         for (; i < icons->count; i++)
         {

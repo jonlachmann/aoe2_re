@@ -268,6 +268,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2Fn_433890)(char* buf, const char* fmt, int a, unsigned int b);
 int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned int flags, void* ctx);
+// WIP: 4 instructions differ (was 60; permute: while(1) -> for(;;) in the status-screen timeout loop). Left: 4 instructions remaining.
 WIP_FUNC(0x433890)
 unsigned char C_lobby_433550::Connect_433890(void* dp_out)
 {
@@ -355,7 +356,7 @@ unsigned char C_lobby_433550::Connect_433890(void* dp_out)
     panel = g_66EA48_433890.FindPanel_49F630("Status Screen");
     t0 = timeGetTime();
     if (hr == 0x8877015e) {
-        while (1) {
+        for (;;) {
             if (timeGetTime() - t0 > 30000)
                 break;
             if (panel) {

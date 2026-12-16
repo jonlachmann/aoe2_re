@@ -3902,16 +3902,17 @@ extern void __cdecl sub_5F1ED0(XaSynth* s);
 
 // 0x5F8DC0 — Layer I: run the 12 sample slots through the synthesis filters
 // (mixed to one channel when both outputs are the same filter).
-// WIP: logic checked against the asm (offsets, 0.5 mix, shift). Original keeps
+// Left: logic checked against the asm (offsets, 0.5 mix, shift). Original keeps
 // a byte-offset IV (esi = 0x40/0x10 + 4j, `lea eax,[ebp+esi+0x34]`, cmp 0x70);
 // VC5 gives us a down counter + pointer. Float-index loops j = 4..16 / 16..28
 // compile to the same down-counter code (W10).
+// WIP: 53 instructions differ (was 61; permute: reordered shift/j,k and n = 32 declarations, computing shift first).
 WIP_FUNC(0x5F8DC0)
 void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
 {
-    int n = 32;
     int shift = l ? l->f14 : r->f14;
     int j, k;
+    int n = 32;
     if (shift)
         n = 32 >> shift;
     if (l == r) {
