@@ -1755,6 +1755,7 @@ class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
 // k 0x20, str 0x24, step 0x28, shape 0x2C, shape1 0x34, shape2 0x38; ours
 // shift most of them by one. The a/b float locals give the fild/fdivp step,
 // the break + i < cnt test the 0xA48A/0xA489 block order.
+// WIP: 71 instructions differ (was 122; permute: comm swap a*41.0f, if->ternary shape, swapped shape/x computation, removed redundant t=o->master_08 re-read after AddCell; cleaned dead tail read). Left: register/frame-slot differences.
 WIP_FUNC(0x5AA4C0)
 void C_tpnl_obj::DrawGroup_5AA4C0()
 {
@@ -1773,7 +1774,7 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
             per++;
         float a = (float)(cols - 1);
         float b = (float)(per - 1);
-        step = a * 41.0f / b;
+        step = 41.0f * a / b;
     }
     int shape1 = ((T5AA4C0Scr*)parent_40)->Get_4E8540();
     int shape2 = ((T5AA4C0Scr*)parent_40)->M_4E8510();
@@ -1833,13 +1834,10 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
             continue;
         O5AADType* t = o->master_08;
         int shape;
-        if (t->b97 == 2 || t->b97 == 0xa)
-            shape = shape2;
-        else
-            shape = shape1;
         int x = (int)(col * step + 8.0f);
+        shape = t->b97 == 2 || t->b97 == 0xa ? shape2 : shape1;
         AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->w54, o->owner_0c, -2, o->id_04, str, t->w0c);
-        t = o->master_08;
+        k++;
         if (!(t->bb4 & 2)) {
             int hp = (int)o->hp_30;
             int maxhp = t->w2a;
@@ -1864,7 +1862,6 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
             col = per - 1;
         } else
             col--;
-        k++;
     }
     render_area_20->SetClipRect_460660((int)clip_rect_24);
     render_area_20->Unlock_45FE10("tpnl_obj::draw_group");

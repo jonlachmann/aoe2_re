@@ -2420,6 +2420,7 @@ extern int __cdecl sub_5FCA14(float v);
 // ours puts target in edi, this in esi, and saves ebp/ebx for late temporaries
 // (push ebx then mov ebp,[esp+0x20]); our frame also uses extra spill slots for
 // mb/tb/d. Tried master-no-cache and const target-local variants; both 736.
+// WIP: 111 instructions differ (was 131; permute: comm swaps, inlined f1a8/f198 reads, reordered r2/fa declarations, parens around f1a0/f3c; rejected candidate moving tb=field_19C after tb==0 check (uninitialized tb), used valid variant moving k=t before tb read; cleaned blank/outer condition parens). Left: register/scheduling differences.
 WIP_FUNC(0x534940)
 bool C_vt627428::M_534940(S534940Target* target, int a2)
 {
@@ -2430,8 +2431,8 @@ bool C_vt627428::M_534940(S534940Target* target, int a2)
     S534940Target* const tg = target;
     if (tg) {
         if (((Master627428*)master_08)->f10 == 0x20f
-            || ((Master627428*)master_08)->f10 == 0x210
-            || ((Master627428*)master_08)->f10 == 0x2c2) {
+            || 0x210 == ((Master627428*)master_08)->f10
+            || 0x2c2 == ((Master627428*)master_08)->f10) {
             if (object_state_48 == 2) {
                 ((Owner531120*)owner_0C)->Vt_A4(0x70, world_x_38, world_y_3c, world_z_40, 0);
                 ((Vt531120*)this)->V74();
@@ -2439,30 +2440,26 @@ bool C_vt627428::M_534940(S534940Target* target, int a2)
             }
         }
         if (((Master627428*)master_08)->f144 < 0) {
-            int v = ((Master627428*)master_08)->f1a8;
-            if (v < 0 || v >= ((Owner531120*)owner_0C)->f70)
+            
+            if (((Master627428*)master_08)->f1a8 < 0 || ((Master627428*)master_08)->f1a8 >= ((Owner531120*)owner_0C)->f70)
                 return sub_434FB0(tg, a2);
         }
-        unsigned char mb = ((Master627428*)master_08)->f198;
-        if (mb == 0) {
+                if (((Master627428*)master_08)->f198 == 0) {
             changed = 1;
             goto gate;
         }
         t = sub_5FCA14(*(float*)&field_198);
+        k = t;
         tb = field_19C;
         if (tb == 0)
             changed = 1;
-        k = t;
-        if (k > (int)mb)
-            k = (int)mb;
+        if (k > (int)((Master627428*)master_08)->f198)
+            k = (int)((Master627428*)master_08)->f198;
         d = k - (int)tb;
-        if (((Master627428*)master_08)->class_16 != 0xd) {
+        if (0xd != ((Master627428*)master_08)->class_16) {
             int r;
             if (((Master627428*)master_08)->f19c > g_61c584
-                || ((Master627428*)master_08)->f1a0 > g_61c584)
-                r = sub_5FCA45() * 2 / 32767 + 1;
-            else
-                r = 1;
+                || ((Master627428*)master_08)->f1a0 > g_61c584) {r = sub_5FCA45() * 2 / 32767 + 1;} else {r = 1;}
             k = r;
             if (k < d)
                 goto lower;
@@ -2493,13 +2490,13 @@ gate:
             if (n > 0) {
                 do {
                     int r1 = sub_5FCA45();
+                    int r2 = sub_5FCA45();
                     float fa = (float)((float)r1 * ((Master627428*)master_08)->f19c * g_61cca0
                                        - ((Master627428*)master_08)->f19c * g_61c588);
-                    int r2 = sub_5FCA45();
                     float fb = (float)((float)r2 * ((Master627428*)master_08)->f1a0 * g_61cca0
-                                       - ((Master627428*)master_08)->f1a0 * g_61c588);
+                                       - (((Master627428*)master_08)->f1a0) * g_61c588);
                     S534940Gfx* g = (S534940Gfx*)tg->field_08;
-                    float f3 = g->f3c * g_61c588 + tg->f_40;
+                    float f3 = (g->f3c) * g_61c588 + tg->f_40;
                     sub_534C10(tg->field_38, tg->field_3c, f3, a2, fa, fb, 0, tg);
                     k--;
                 } while (k != 0);

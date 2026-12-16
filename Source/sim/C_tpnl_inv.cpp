@@ -176,6 +176,7 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // the original keeps one ebp IV with lea per case; that costs i its register. ralog: the
 // f10/f2c/f80 pointer temp (prio 114) beats xoff (110) for ebp. Tried a named r pointer,
 // `xoff + (-0x4d)`, `continue` per case: no change (160).
+// WIP: 66 instructions differ (was 119; permute: split reassigned xoff into xoff_s1 in loop, comm swaps additions/!=, duplicated merged case 0 body; cleaned tmp1). Left: register/scheduling differences.
 WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {
@@ -209,7 +210,7 @@ void C_tpnl_inv::Draw_5A6B60()
         oldFont = g_61C038(render_area_20->dc_38, font_124);
         oldAlign = g_61C090(render_area_20->dc_38, 2);
         g_61C074(render_area_20->dc_38, 1);
-        DrawRow_5A6E80(1, xoff + 0x4b, idx + 4, 1,
+        DrawRow_5A6E80(1, 0x4b + xoff, idx + 4, 1,
                  (int)player_fc->field_a8->field_04, 0);
         DrawRow_5A6E80(0, xoff + 0x98, idx + 4, 1,
                  (int)player_fc->field_a8->field_00, 0);
@@ -229,9 +230,10 @@ void C_tpnl_inv::Draw_5A6B60()
     }
     if (render_area_20->Lock_45FD90("tpnl_inv::draw2", 1) != 0)
     {
-        if (blink_13c != 0 && blink_phase_13d != 0)
+        if (blink_13c != 0 && 0 != blink_phase_13d)
         {
             xoff += 0x98;
+            int xoff_s1 = xoff;
             for (int i = 0; i < 7; i++)
             {
                 if (row_on_130[i] != 0)
@@ -239,29 +241,32 @@ void C_tpnl_inv::Draw_5A6B60()
                     T5A6B60Obj190* o = (T5A6B60Obj190*)row_draw_190;
                     if (o != 0)
                     {
-                        xoff -= 0x43;
+                        xoff_s1 -= 0x43;
                         switch (i)
                         {
                         case 0:
+                            o->Draw_51EFF0(render_area_20, xoff_s1 + 0xe7, idx + 4, 0, 0);
+                            break;
                         case 1:
-                            o->Draw_51EFF0(render_area_20, xoff + 0xe7, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff_s1 + 0xe7, idx + 4, 0, 0);
                             break;
                         case 2:
-                            o->Draw_51EFF0(render_area_20, xoff, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff_s1, idx + 4, 0, 0);
                             break;
                         case 3:
-                            o->Draw_51EFF0(render_area_20, xoff - 0x4d, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff_s1 - 0x4d, idx + 4, 0, 0);
                             break;
                         case 4:
-                            o->Draw_51EFF0(render_area_20, xoff + 0x9a, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff_s1 + 0x9a, idx + 4, 0, 0);
                             break;
                         case 5:
-                            o->Draw_51EFF0(render_area_20, xoff + 0x4d, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, 0x4d + xoff_s1, idx + 4, 0, 0);
                             break;
                         }
                     }
                 }
             }
+            xoff = xoff_s1;
         }
         render_area_20->Unlock_45FE10("tpnl_inv::draw2");
     }
