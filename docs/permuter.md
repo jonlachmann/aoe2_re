@@ -21,6 +21,9 @@ searching; the tool only reports the best file for manual integration.
 # every WIP in build/vc6/wip_status.json, closest first, diff range selectable
 ./venv/bin/python Scripts/permute/permute.py --all --min-diff 0 --max-diff 40 --time-each 30m --jobs 4
 
+# parallel functions: process N addresses concurrently (total cl.exe = addr-jobs * jobs)
+./venv/bin/python Scripts/permute/permute.py --all --min-diff 41 --max-diff 150 --time-each 3m --addr-jobs 2 --jobs 2
+
 # progress table from build/permute/batch_state.json + saved bests
 ./venv/bin/python Scripts/permute/permute.py --report
 
@@ -30,7 +33,12 @@ searching; the tool only reports the best file for manual integration.
 
 Extra options: `--pop K` variants per round (default 120), `--git-rev REV`,
 `--stall-rounds N` early-stop after N rounds without a new best (default 15,
-0 disables). For faster sweeps use shorter `--time-each` (e.g. 2m) together
+0 disables), `--addr-jobs N` batch concurrency across functions (default 1).
+Parallel functions have independent `build/permute/<ADDR>/` scratch dirs and
+one parser per worker thread; batch state updates stay serialized in the parent,
+so interruption/resume behavior is unchanged. Total concurrent `cl.exe`
+processes is `addr-jobs * jobs`; choose e.g. `addr-jobs 2 --jobs 2` (4 total)
+or `addr-jobs 4 --jobs 1` to avoid oversubscribing Wine/CPU. For faster sweeps use shorter `--time-each` (e.g. 2m) together
 with the stall stop; plateaued functions stop in ~15 rounds instead of the
 full budget.
 Batch state is keyed by address and records a SHA-1 of the target body

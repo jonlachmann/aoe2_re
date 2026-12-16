@@ -9,7 +9,8 @@ while searching.
 
 CLI:
   permute.py 0xADDR [--time 2h] [--jobs N] [--seed S] [--pop K]
-  permute.py --parked --max-diff 20 --time-each 30m [--jobs N] [--seed S]
+  permute.py --parked --max-diff 20 --time-each 30m [--jobs N] [--addr-jobs N] [--seed S]
+  permute.py --all --min-diff A --max-diff B --time-each 3m --addr-jobs 2 --jobs 2
   permute.py --report
   permute.py 0xADDR --git-rev <rev>   (rediscovery test against an old source)
 
@@ -32,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -41,6 +43,7 @@ import tree_sitter_cpp  # noqa: E402
 from tree_sitter import Language, Parser  # noqa: E402
 
 PARSER = Parser(Language(tree_sitter_cpp.language()))
+_TL = threading.local()
 PREFIX = b"void __permute_target__() "
 OUT_ROOT = os.path.join(ROOT, "build", "permute")
 PARKED = os.path.join(ROOT, "data", "parked.json")
@@ -63,10 +66,14 @@ def parse_duration(s):
 
 
 def parse_text(text):
-    """Parse bytes/str into a tree-sitter tree."""
+    """Parse bytes/str into a tree-sitter tree (one parser per thread)."""
     if isinstance(text, str):
         text = text.encode("utf-8")
-    return PARSER.parse(text)
+    parser = getattr(_TL, "parser", None)
+    if parser is None:
+        parser = Parser(Language(tree_sitter_cpp.language()))
+        _TL.parser = parser
+    return parser.parse(text)
 
 
 def walk(node):
@@ -1716,7 +1723,10 @@ def run_batch(args, catalog):
             items.append((d, catalog.get(addr, {}).get("size", 0), addr, info.get("file", "")))
     items.sort(key=lambda x: (x[0], x[1]))
     mode = "all-WIP" if args.all else "parked"
-    print(f"# {mode} batch: {len(items)} addresses with {min_diff} <= diff <= {max_diff}, closest first")
+    addr_jobs = max(1, args.addr_jobs)
+    print(f"# {mode} batch: {len(items)} addresses with {min_diff} <= diff <= {max_diff}, "
+          f"closest first, addr-jobs {addr_jobs}")
+    tasks = []
     for i, (d0, size, addr, note_file) in enumerate(items):
         key = f"0x{addr:X}"
         path = find_tu_path(addr)
@@ -1752,25 +1762,53 @@ def run_batch(args, catalog):
                       "source_hash": fp,
                       "started": time.strftime("%Y-%m-%d %H:%M:%S")}
         save_state(state)
-        print(f"\n== 0x{addr:X} diff {d0} size {size} ({note_file}) ==")
         seed = None if args.seed is None else args.seed + addr
-        search = Search(addr, path, catalog, git_rev=None, jobs=args.jobs,
-                        pop=args.pop, resume=resume)
-        res = search.run(args.time_each, seed=seed, stall_rounds=args.stall_rounds)
+        tasks.append({"key": key, "addr": addr, "path": path, "d0": d0, "size": size,
+                      "note_file": note_file, "fp": fp, "resume": resume, "seed": seed})
+
+    def run_task(t):
+        print(f"\n== {t['key']} diff {t['d0']} size {t['size']} ({t['note_file']}) ==")
+        search = Search(t["addr"], t["path"], catalog, git_rev=None, jobs=args.jobs,
+                        pop=args.pop, resume=t["resume"])
+        res = search.run(args.time_each, seed=t["seed"], stall_rounds=args.stall_rounds)
+        return res
+
+    def finish_task(t, res):
+        key = t["key"]
         status = "matched_candidate" if res["best_diff"] == 0 else "done"
         state[key] = {
-            "status": status, "file": os.path.relpath(path, ROOT),
+            "status": status, "file": os.path.relpath(t["path"], ROOT),
             "initial_diff": res["initial_diff"], "best_diff": res["best_diff"],
-            "committed_diff": d0,
+            "committed_diff": t["d0"],
             "size_diff": res["size_diff"], "compiles": res["compiles"],
             "elapsed": round(res["elapsed"], 1), "cpm": round(res["cpm"], 1),
             "chain_len": res["chain_len"], "best_file": res["best_file"],
-            "source_hash": fp,
+            "source_hash": t["fp"],
             "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
         }
         save_state(state)
         if res["best_diff"] == 0:
-            print(f"** 0x{addr:X} reached 0 diff -> {res['best_file']} (integrate into Source/)")
+            print(f"** {key} reached 0 diff -> {res['best_file']} (integrate into Source/)")
+
+    if addr_jobs == 1:
+        for t in tasks:
+            try:
+                res = run_task(t)
+            except Exception as e:
+                print(f"error {t['key']}: {e}")
+                continue
+            finish_task(t, res)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=addr_jobs) as ex:
+            futures = {ex.submit(run_task, t): t for t in tasks}
+            for fut in concurrent.futures.as_completed(futures):
+                t = futures[fut]
+                try:
+                    res = fut.result()
+                except Exception as e:
+                    print(f"error {t['key']}: {e}")
+                    continue
+                finish_task(t, res)
     print("\n# batch finished")
 
 
@@ -1834,7 +1872,9 @@ def main():
     ap.add_argument("addr", nargs="?", help="target function address, e.g. 0x467310")
     ap.add_argument("--time", type=parse_duration, default=parse_duration("1h"),
                     help="single-run time budget (2h, 30m, 10s)")
-    ap.add_argument("--jobs", type=int, default=1, help="parallel cl.exe workers")
+    ap.add_argument("--jobs", type=int, default=1, help="parallel cl.exe workers per function")
+    ap.add_argument("--addr-jobs", type=int, default=1,
+                    help="batch: functions processed concurrently (total cl.exe workers = addr-jobs * jobs)")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--pop", type=int, default=120, help="variants per round")
     ap.add_argument("--parked", action="store_true", help="batch over parked near-misses")
