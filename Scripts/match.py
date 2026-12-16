@@ -202,6 +202,9 @@ def original(va, size):
     return pe.get_data(va - pe.OPTIONAL_HEADER.ImageBase, size)
 
 
+RELOC_NUM = re.compile(r"(?<![\w(*])(0x[0-9a-f]+|\d+)(?![\w)])")
+
+
 def asm_lines(code, base, masked=()):
     out = []
     for ins in md.disasm(code, base):
@@ -211,15 +214,36 @@ def asm_lines(code, base, masked=()):
         if reloc:                                # relocated operand: compare shape only
             # hex and decimal operands alike: an unresolved reloc in our obj encodes as 0
             # (`push 0`, `[0]`), which would otherwise count as a differing instruction
-            text = re.sub(r"(?<![\w(])(0x[0-9a-f]+|\d+)(?![\w)])", "<reloc>", text)
+            # (not a SIB scale: `[eax*4]` keeps its 4)
+            text = RELOC_NUM.sub("<reloc>", text)
         out.append((off, text))
     return out
 
 
+IMAGE_ADDR = re.compile(r"\b0x[4-7][0-9a-f]{5}\b")
+BRANCH = re.compile(r"^(j\w+|loop\w*|call) (0x[0-9a-f]+|\d+|<reloc>)$")
+
+
+def _distance_text(text):
+    """Address-free spelling for the distance: image addresses (globals, tables) and
+    direct branch/call targets become placeholders on both sides."""
+    if IMAGE_ADDR.search(text):                  # the original's relocated instruction: every
+        text = RELOC_NUM.sub("<reloc>", text)    # number, as asm_lines does for ours
+    text = BRANCH.sub(r"\1 L", text)
+    # a relocated displacement that is 0 in our obj disassembles without it
+    # (`[eax]` vs the original's `[eax + 0x6xxxxx]`)
+    # and the SEH chain `fs:[0]` is never relocated, but shares an instruction-level mask
+    return text.replace(" + <reloc>]", "]").replace("fs:[<reloc>]", "fs:[0]")
+
+
 def diff_count(orig, ours, masked):
-    """Instructions that differ (masked relocations compared by shape): the WIP distance."""
-    a = [t for _, t in asm_lines(orig, 0, masked)]
-    b = [t for _, t in asm_lines(ours, 0, masked)]
+    """Instructions that differ: the WIP distance. Each side is normalised on its own
+    (ours: masked relocations; original, which has no relocations: image addresses;
+    both: direct branch targets), so a size shift early in the body doesn't make
+    every later relocated operand or jump count as a difference (it once inflated
+    large WIPs ~40x; docs/matching.md "Lessons from the three largest WIPs")."""
+    a = [_distance_text(t) for _, t in asm_lines(orig, 0)]
+    b = [_distance_text(t) for _, t in asm_lines(ours, 0, masked)]
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
     return sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
 

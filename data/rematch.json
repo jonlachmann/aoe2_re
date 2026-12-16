@@ -3,5 +3,10 @@
   "file": "Source/engine-late/C_zonemap.cpp",
   "depends_on": "1945 dead locals (ZM_PAD*) so i's symbol id wraps to 0x800 and its 16-bit operand-order hash becomes 0 (SIB order)",
   "goal": "a readable body that puts the row load first in the SIB add without padding"
+ },
+ "0x4D70C0": {
+  "file": "Source/ui/C_scr_game.cpp",
+  "depends_on": "volatile pointer read for the ovl1/ovl2 valid-byte test (reproduces mov al,[edi+0x14]; cmp al,bl); still WIP",
+  "goal": "a natural spelling of the byte test once the function matches"
  }
 }

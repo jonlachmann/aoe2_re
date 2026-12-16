@@ -1426,6 +1426,12 @@ VC6 C2 colours live ranges in priority order, `prio = sum over blocks of N_b * b
   4-byte shift early on turns every later relocated operand into a "difference" (0x5CA7E0: 926 reported,
   ~20 real). Before judging a big body, align on a register/offset-normalized stream (difflib on mnemonic +
   operand shape, call targets and image addresses folded) and count the real misses per region.
+  **Fixed in match.py the same day:** `diff_count` now normalises each side on its own (ours by
+  its relocation mask, the original by image addresses 0x4xxxxx-0x7xxxxx; direct branch/call
+  targets folded on both; zero-displacement relocs and `fs:[0]` handled). Sum of all WIP
+  distances 55,887 -> 34,806; 0x5CA7E0 926 -> ~118, 0x50A8A0 1911 -> ~493. Six WIPs rose a little
+  (0x43E7F0 52 -> 80, 0x5F1F20 1635 -> 1685): the alignment now pairs different lines, and the
+  extra lines are real register differences. Permuter scores before this change aren't comparable.
 - **Frame slots pack by liveness, list order first.** Slots are created walking the list (size asc, refs
   desc, first reference); each local joins the LAST created slot it doesn't interfere with. To make a local
   share another's slot, give the slot owner more refs or get the local processed before the slot that would
