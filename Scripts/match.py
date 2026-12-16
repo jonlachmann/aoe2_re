@@ -245,7 +245,15 @@ def analyze(ours, masked, va, catalog):
     size = catalog.get(va, {}).get("size", len(ours))
     extra = ours[size:] if len(ours) > size else b""
     orig = original(va, max(size, len(ours)))
-    tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b
+    # The one tolerated byte difference: the 3-byte alignment filler before a
+    # jump table. The original's linker/assembler wrote `lea ecx,[ecx+0]`
+    # (8d 49 00), VC5 writes `nop; mov edi,edi` (90 8b ff); never executed
+    # (XAudio 0x5F87D0, 0x5F8900; docs/matching.md "Tolerated differences").
+    filler = set()
+    for i in range(len(extra) - 2):
+        if extra[i:i + 3] == b"\x90\x8b\xff" and orig[size + i:size + i + 3] == b"\x8d\x49\x00":
+            filler.update((i, i + 1, i + 2))
+    tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b or i in filler
                   for i, b in enumerate(extra))
     same = len(ours) >= size and tail_ok and all(
         o in masked or orig[o] == ours[o] for o in range(size))

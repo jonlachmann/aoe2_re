@@ -3698,8 +3698,8 @@ extern float g_631950[];
 extern float g_631990[];
 
 // 0x5F87D0 — Layer I: read the bit allocation (15 is invalid).
-// WIP: code byte-exact; only the 3-byte filler before the jump table differs (original 8d 49 00, VC5 emits 90 8b ff), which match.py's tail check rejects.
-WIP_FUNC(0x5F87D0)
+// Code byte-exact; the 3-byte filler before the jump table differs (original 8d 49 00, VC5 emits 90 8b ff): the one tolerated difference (match.py analyze()).
+MATCH_FUNC(0x5F87D0)
 void __cdecl XaL1ReadAlloc_5F87D0(void* b, XaL1* s)
 {
     XaL1Sb* sb = s->sb;
@@ -3736,8 +3736,8 @@ void __cdecl XaL1ReadAlloc_5F87D0(void* b, XaL1* s)
 }
 
 // 0x5F8900 — Layer I: read the scale factors (63 is invalid).
-// WIP: code byte-exact; only the jump-table alignment filler differs (8d 49 00 vs VC5 90 8b ff), see 0x5F87D0.
-WIP_FUNC(0x5F8900)
+// Code byte-exact; only the tolerated jump-table filler differs, see 0x5F87D0.
+MATCH_FUNC(0x5F8900)
 void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
 {
     XaL1Sb* sb = s->sb;

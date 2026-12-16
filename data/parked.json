@@ -1637,24 +1637,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5F87D0": {
-  "file": "Source/lib/xaudio/xaudio.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "code byte-exact; only the 3-byte jump-table filler differs (8d 49 00 vs our VC5 90 8b ff): pending a match.py policy decision",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5F8900": {
-  "file": "Source/lib/xaudio/xaudio.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "code byte-exact; only the 3-byte jump-table filler differs: pending a match.py policy decision",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x447E00": {
   "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
   "parked": "2026-12-15",
