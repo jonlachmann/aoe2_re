@@ -1082,14 +1082,18 @@ char C_TribeWorld::LoadGame_5CA230(int fd, int full)
 // (obj_6c 0x4CF700), the victory settings, the starting-unit hand-out per
 // civ, the starting resources, the starting age, the per-player score
 // categories, the AI scripts in data\load\*.per and the +0x298 object.
-// WIP: same size (8288 bytes) and block structure; left are allocation
-// choices: the any_team_mate loop keeps `me` in ebx and reloads it (orig:
-// compares against its spill slot [esp+0x1c], grp at [esp+0x18]; ours has
-// the two slots swapped), the constant 1 lands in ebx before the
-// Get_5BB140 bonus loop instead of the Get_5BB150 one, and the .per loop
-// keeps `any` on the stack with the name pointer in edi (orig: any in edi,
-// names in ebx). Tried: loop var / declaration orders, block-scoped loop
-// vars, found-flag and goto layouts, one shared pl/me/any local (best).
+// WIP: 926 instructions differ (was 1009; match.py's count is inflated by
+// relocation masks shifted 4 bytes at 0x2B6: only ~20 instructions really
+// differ, was 39). Same size and block structure. Frame slots now match:
+// the three log locals are block-scoped (2 refs each), the 0x5C1400 result
+// is converted directly, and `me` doubles as the vals loop counter, so seen
+// joins grp's slot (slot packing: size, refs desc, then liveness).
+// Left: the any_team_mate loop keeps `me` in ebx and reloads it at the loop
+// head (orig: me in esi, loop compares [esp+0x1c]); the constant 1 lands in
+// ebx before the Get_5BB140 bonus loop instead of the Get_5BB150 one; the
+// .per loop keeps `any` on the stack, name pointer in edi (orig: any loaded
+// into edi at the findnext exit, names in ebx). Tried: loop var /
+// declaration orders, a separate GetMe or any local (worse), me==i.
 #ifndef MATCHED_NATIVE
 #include "game/C_global_66451C.hpp"
 #include "game/S422D50.hpp"
@@ -1185,7 +1189,6 @@ char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
     int team;
     int grp;
     int st;
-    int log;
     int v;
     char ok;
 
@@ -1245,7 +1248,7 @@ char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
         if (i == me)
             continue;
         st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
-        log = g_664520->log_160c;
+        int log = g_664520->log_160c;
         ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
             g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
         if ((st == 2 || st == 4)
@@ -1265,12 +1268,12 @@ mates:
         if (st != 2 && st != 4)
             continue;
         if (g_6645c4->GetIndexed9C0_421A00(i - 1) != team && g_6645c4->Get_422210(i) != grp) {
-            log = g_664520->log_160c;
+            int log = g_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, FALSE) - %d, %d, %d, %d, %d", i,
                 g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
             g_664524->SetChatTo_422D50(i, 0);
         } else {
-            log = g_664520->log_160c;
+            int log = g_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, TRUE) - %d, %d, %d, %d, %d", i,
                 g_6645c4->GetIndexed9C0_421A00(i - 1), team, g_6645c4->Get_422210(i), grp);
             g_664524->SetChatTo_422D50(i, 1);
@@ -1470,8 +1473,7 @@ groups_done:
             case 3:
                 field_200 = 2;
                 field_20c = 1;
-                v = ((S5CGetBulk*)obj_6c)->Get_5C1400();
-                *(float*)&field_210 = (float)v;
+                *(float*)&field_210 = (float)((S5CGetBulk*)obj_6c)->Get_5C1400();
                 if (*(float*)&field_210 < 1000.0f)
                     field_295 = 1;
                 if (*(float*)&field_210 < 500.0f)
@@ -1713,10 +1715,10 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
         vals[7] = 0xec;
         vals[8] = 0x52;
         vals[9] = 0x21;
-        for (i = 0; i < player_count_48; i++)
+        for (me = 0; me < player_count_48; me++)
             for (j = 0; j < 10; j++)
-                if (P5CA(i)->masters_74[vals[j]])
-                    *((char*)P5CA(i)->masters_74[vals[j]] + 0x30) = 0;
+                if (P5CA(me)->masters_74[vals[j]])
+                    *((char*)P5CA(me)->masters_74[vals[j]] + 0x30) = 0;
     }
     return ok;
 }
