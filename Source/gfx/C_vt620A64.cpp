@@ -3456,6 +3456,7 @@ int C_vt620A64::Step_470EA0(int* done)
 // Walk arm first with its own full tail (`if (count <= 0) {...return 0;}`): no merge, 203.
 // W11 (108 -> 106): the 0x469E10 radius arg as a parenthesised member `(rk->radius_1c)`
 // instead of the `* 1.0` stand-in (same lever closed 0x470EA0's slips).
+// WIP: 70 instructions differ (was 74; permute: parenthesised dist subtraction expression; rejected inline_temp reading range_360 after Reset_471BE0 cleared it). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3491,7 +3492,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
     }
     float dist = 3.4028235e38f;
     if (t && field_350 == 1) {
-        dist = t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - spacing_118 * 0.5f;
+        dist = (t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - spacing_118 * 0.5f);
     } else if (e && field_350 == 2) {
         C_vt61CE24* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
         Vector3 d;

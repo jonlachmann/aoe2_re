@@ -58,6 +58,7 @@ public:
 // whole body (&7e4/&7ec/&7f0/&7fc pass through edi as each is used); ours
 // caches &7f8/&7fc and reloads the rest. permute.py --climb 5: no gain.
 #ifndef MATCHED_NATIVE
+// WIP: 68 instructions differ (was 77; permute: moved field_7f8 = 0 after name setup, inlined drawArea_6C read, swapped field_7f8/7fc stores; cleaned blank). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4FFE70)
 C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplayer Save Game Screen")
 {
@@ -70,7 +71,6 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     field_7ec = 0;
     field_7f0 = 0;
     field_7f4 = 0;
-    field_7f8 = 0;
     field_7fc = 0;
     owned = 0;
     if (!name) {
@@ -78,8 +78,8 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
         name = (char*)sub_5F8F80(0x104);
         g_664520->MakeSaveName_426F50(name, 0, 0);
     }
-    int dd = g_6645c4->drawArea_6C;
-    if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
+    field_7f8 = 0;
+    if (!M_4B9B60(g_6645c4->drawArea_6C, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
     }

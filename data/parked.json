@@ -404,15 +404,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4FFE70": {
-  "file": "Source/ui/C_vt625C48.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "address CSE in an EH ctor; permute nothing",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5A3E70": {
   "file": "Source/sim/C_vt62B5A0.cpp",
   "parked": "2026-12-15",
