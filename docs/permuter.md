@@ -18,6 +18,9 @@ searching; the tool only reports the best file for manual integration.
 # parked near-misses (<=20 instructions differing), closest first, resumable
 ./venv/bin/python Scripts/permute/permute.py --parked --max-diff 20 --time-each 30m --jobs 4
 
+# every WIP in build/vc6/wip_status.json, closest first, diff range selectable
+./venv/bin/python Scripts/permute/permute.py --all --min-diff 0 --max-diff 40 --time-each 30m --jobs 4
+
 # progress table from build/permute/batch_state.json + saved bests
 ./venv/bin/python Scripts/permute/permute.py --report
 
@@ -26,6 +29,11 @@ searching; the tool only reports the best file for manual integration.
 ```
 
 Extra options: `--pop K` variants per round (default 120), `--git-rev REV`.
+Batch state is keyed by address and records a SHA-1 of the target body
+(`source_hash`): finished entries (`done`, `plateau`, `matched_candidate`) are
+skipped when the source is unchanged, and requeued fresh when the body changed
+since the last run. `--report` shows initial/start, best, and committed (live
+`wip_status.json`) diff per address.
 Output on a 0-diff result is `build/permute/<ADDR>/best_0.cpp` plus
 `best_0.cpp.chain.json` (the mutation chain). Each improvement saves
 `best_<diff>.cpp` and its chain sidecar. Batch state is written atomically after

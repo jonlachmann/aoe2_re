@@ -1644,6 +1644,20 @@ class Search:
 # ---- batch mode / report / CLI ----------------------------------------------
 
 STATE_PATH = os.path.join(OUT_ROOT, "batch_state.json")
+FINISHED_STATES = {"done", "plateau", "matched_candidate"}
+
+
+def source_fingerprint(path, addr):
+    """SHA-1 of the target function body in Source, used to requeue changed sources."""
+    src = open(path, "rb").read()
+    tree = parse_text(src)
+    fn = find_target_node(tree, src, addr)
+    if fn is None:
+        return None
+    body = function_body_node(fn)
+    if body is None:
+        return None
+    return hashlib.sha1(node_bytes(src, body)).hexdigest()
 
 
 def load_state():
@@ -1667,23 +1681,37 @@ def run_batch(args, catalog):
     parked = json.load(open(PARKED))
     ws = json.load(open(WIP_STATUS)) if os.path.exists(WIP_STATUS) else {}
     state = load_state()
+    min_diff = args.min_diff or 0
+    max_diff = args.max_diff
+    if max_diff is None:
+        max_diff = 20 if args.parked else 999999
     items = []
-    for key, info in parked.items():
-        try:
-            addr = int(key, 16)
-        except ValueError:
-            continue
-        d = ws.get(key, {}).get("diff")
-        if d is None or d > args.max_diff:
-            continue
-        items.append((d, catalog.get(addr, {}).get("size", 0), addr, info.get("file", "")))
+    if args.all:
+        source = ws
+        for key, info in source.items():
+            try:
+                addr = int(key, 16)
+            except ValueError:
+                continue
+            d = info.get("diff")
+            if d is None or d < min_diff or d > max_diff:
+                continue
+            items.append((d, catalog.get(addr, {}).get("size", 0), addr, ""))
+    else:
+        for key, info in parked.items():
+            try:
+                addr = int(key, 16)
+            except ValueError:
+                continue
+            d = ws.get(key, {}).get("diff")
+            if d is None or d < min_diff or d > max_diff:
+                continue
+            items.append((d, catalog.get(addr, {}).get("size", 0), addr, info.get("file", "")))
     items.sort(key=lambda x: (x[0], x[1]))
-    print(f"# parked batch: {len(items)} addresses with diff <= {args.max_diff}, closest first")
+    mode = "all-WIP" if args.all else "parked"
+    print(f"# {mode} batch: {len(items)} addresses with {min_diff} <= diff <= {max_diff}, closest first")
     for i, (d0, size, addr, note_file) in enumerate(items):
         key = f"0x{addr:X}"
-        if state.get(key, {}).get("status") == "done":
-            print(f"skip 0x{addr:X} (done, best {state[key].get('best_diff')})")
-            continue
         path = find_tu_path(addr)
         if not path:
             print(f"skip 0x{addr:X}: no marker in Source")
@@ -1692,21 +1720,45 @@ def run_batch(args, catalog):
         if addr not in cur:
             print(f"skip 0x{addr:X}: marker not found in {path}")
             continue
+        fp = source_fingerprint(path, addr)
+        ent = state.get(key, {})
+        st = ent.get("status")
+        old_fp = ent.get("source_hash")
+        resume = False
+        if st in FINISHED_STATES:
+            if old_fp is None:
+                # legacy entry from before fingerprints: record current source and skip
+                ent["source_hash"] = fp
+                state[key] = ent
+                save_state(state)
+                print(f"skip 0x{addr:X} ({st}, best {ent.get('best_diff')})")
+                continue
+            if old_fp == fp:
+                print(f"skip 0x{addr:X} ({st}, best {ent.get('best_diff')})")
+                continue
+            print(f"requeue 0x{addr:X}: source changed since last run ({st})")
+            resume = False
+        elif st == "running":
+            resume = old_fp == fp
         state[key] = {"status": "running", "file": os.path.relpath(path, ROOT),
-                      "initial_diff": d0, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+                      "initial_diff": d0, "committed_diff": d0,
+                      "source_hash": fp,
+                      "started": time.strftime("%Y-%m-%d %H:%M:%S")}
         save_state(state)
         print(f"\n== 0x{addr:X} diff {d0} size {size} ({note_file}) ==")
         seed = None if args.seed is None else args.seed + addr
         search = Search(addr, path, catalog, git_rev=None, jobs=args.jobs,
-                        pop=args.pop, resume=True)
+                        pop=args.pop, resume=resume)
         res = search.run(args.time_each, seed=seed)
         status = "matched_candidate" if res["best_diff"] == 0 else "done"
         state[key] = {
             "status": status, "file": os.path.relpath(path, ROOT),
             "initial_diff": res["initial_diff"], "best_diff": res["best_diff"],
+            "committed_diff": d0,
             "size_diff": res["size_diff"], "compiles": res["compiles"],
             "elapsed": round(res["elapsed"], 1), "cpm": round(res["cpm"], 1),
             "chain_len": res["chain_len"], "best_file": res["best_file"],
+            "source_hash": fp,
             "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
         }
         save_state(state)
@@ -1717,6 +1769,8 @@ def run_batch(args, catalog):
 
 def report():
     state = load_state()
+    ws = json.load(open(WIP_STATUS)) if os.path.exists(WIP_STATUS) else {}
+    ws = {f"0x{int(k, 16):X}": v for k, v in ws.items()}
     rows = {}
     for key, v in state.items():
         rows[key] = dict(v)
@@ -1749,13 +1803,20 @@ def report():
                 rows[key]["size_diff"] = chain.get("size_diff", rows[key].get("size_diff"))
                 if not rows[key].get("chain_len"):
                     rows[key]["chain_len"] = len(chain.get("mutations", []))
-    print(f"{'addr':8} {'init':>5} {'best':>5} {'sizeD':>5} {'compiles':>9} "
+    print(f"{'addr':8} {'init':>5} {'best':>5} {'comm':>5} {'sizeD':>5} {'compiles':>9} "
           f"{'min':>6} {'cpm':>7} {'chain':>5} status")
     for key in sorted(rows, key=lambda k: (rows[k].get("best_diff", 999), k)):
         r = rows[key]
         elapsed = r.get("elapsed") or 0
+        if key in ws:
+            committed = ws[key].get("diff")
+        elif r.get("status") == "matched_candidate":
+            committed = 0
+        else:
+            committed = r.get("committed_diff", "-")
         print(f"{key:8} {str(r.get('initial_diff')):>5} {str(r.get('best_diff')):>5} "
-              f"{str(r.get('size_diff')):>5} {str(r.get('compiles')):>9} "
+              f"{str(committed):>5} {str(r.get('size_diff')):>5} "
+              f"{str(r.get('compiles')):>9} "
               f"{elapsed:6.1f} {str(r.get('cpm')):>7} {str(r.get('chain_len')):>5} "
               f"{r.get('status', '-')}")
 
@@ -1770,7 +1831,9 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--pop", type=int, default=120, help="variants per round")
     ap.add_argument("--parked", action="store_true", help="batch over parked near-misses")
-    ap.add_argument("--max-diff", type=int, default=20)
+    ap.add_argument("--all", action="store_true", help="batch over every WIP in wip_status.json")
+    ap.add_argument("--min-diff", type=int, default=0)
+    ap.add_argument("--max-diff", type=int, default=None)
     ap.add_argument("--time-each", type=parse_duration, default=parse_duration("30m"))
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--git-rev", default=None,
@@ -1780,10 +1843,10 @@ def main():
         return report()
     catalog = M.load_catalog()
     ensure_wineserver()
-    if args.parked:
+    if args.parked or args.all:
         return run_batch(args, catalog)
     if not args.addr:
-        sys.exit("usage: permute.py 0xADDR [--time 2h] [--jobs N] [--seed S] | --parked | --report")
+        sys.exit("usage: permute.py 0xADDR [--time 2h] [--jobs N] [--seed S] | --parked | --all | --report")
     addr = int(args.addr, 16)
     path = find_tu_path(addr)
     if not path:
