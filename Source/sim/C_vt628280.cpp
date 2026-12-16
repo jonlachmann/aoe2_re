@@ -312,6 +312,7 @@ public:
     T53ECA0List* actions_34;      // +0x34
     char Update_53ECA0();
 };
+// WIP: 47 instructions differ (was 52; permute: parenthesised Get_5EA420 negation and replaced return 0 with break in case 6 guard, equivalent to final return 0). Left: remaining register/scheduling differences.
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {
@@ -321,7 +322,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
         SetTarget_54(0);
     if (target_10 && target_10->holder_20 && target_10->holder_20 != unit_08)
         SetTarget_54(0);
-    if (target2_id_1c != -1 && !unit_08->player_0c->world_8c->Get_5EA420(target2_id_1c))
+    if (target2_id_1c != -1 && (!unit_08->player_0c->world_8c->Get_5EA420(target2_id_1c)))
         SetTarget2_58(0);
     if (target2_14 && target2_14->state_48 >= 7)
         SetTarget2_58(0);
@@ -361,7 +362,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
             if (unit_08->AI_52BDA0())
                 unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
             SetState_5C(0xd);
-            return 0;
+            break;
         }
         if (unit_08->Reach_2F0(target_10, 0, 0))
             SetState_5C(7);

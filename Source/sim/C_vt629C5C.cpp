@@ -2072,13 +2072,14 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 // keep the transport going (0x57DBE0, task 0x0A) while those ashore attack
 // the target (0x57D850) or regroup (0x57BE80). Once all are ashore the
 // transport is released to a 0x6D dock and the group resumes task 2 / 1.
-// WIP: scratch-register rotation from the owner compare (0x58A: orig eax/edx/ecx, ours
+// Remaining: scratch-register rotation from the owner compare (0x58A: orig eax/edx/ecx, ours
 // ecx/eax/edx) on; the id reload for +0x1BC lands in ecx (orig edx); the 3-float target copy
 // is interleaved (orig fld z,y,x then fstp). Targets_5774F0 inline fixed the f_fc reload.
 // W10: the 3-float copy wants all loads before the stores (C2 sees g->f104.. and
 // g->x_114.. as non-aliasing and interleaves); a float* tp = &g->x_114 store with
 // tx/ty/tz locals loads x,y first but turns z into an int copy (72). Same open
 // pattern as 0x577200's pt -> h tile store.
+// WIP: 37 instructions differ (was 50; permute: field pointer fp1 = &g->f10, parens cleanup, removed redundant && parens; rejected tmp1 = g->f128 before null guard).
 WIP_FUNC(0x5774F0)
 void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
 {
@@ -2114,26 +2115,27 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
                 if (o->Get_52BDA0() && !Targets_5774F0(o, g->f_fc)) {
                     id = g->f_fc;
                     if (((T57C830Path*)o)->Path_1BC(id, o->F_474800(), 0, -1, -1, 0) == 1)
-                        Order_57D850(o->id_04, g->f104, g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
+                        Order_57D850(o->id_04, (g->f104), g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
                 }
             } else if (o->Get_52BDA0()->Id_412BD0() != 0x2c6)
                 Order_57BE80(o->id_04, 100);
         }
-        if (aboard == 1 || (!aboard && !ashore)) {
+        if (aboard == 1 || !aboard && !ashore) {
             if (t->actions_130->State_4060A0() && t->actions_130->Cur_406170()->byte_0c != 2)
                 return;
             Order_57DBE0(t->id_04, h->f104 + 0.5f, h->f108 + 0.5f);
             h->sub_f8 = 10;
         } else if (ashore) {
+            int* fp1 = &g->f10;
             h->sub_f8 = 1;
-            h->f_fc = -1;
+            (h->f_fc) = -1;
             h->f100 = -1;
             h->f44 = 0;
             C_vt629C5C_Obj* d = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (d)
                 Order_57BED0(t->id_04, d->x_38, d->y_3c, 1.0f, 0x32);
             g->f128 = -1;
-            g->f10 = 0;
+            (*fp1) = 0;
             if (g->type_48 == 100) {
                 g->sub_f8 = 2;
                 g->Task_570BF0(this, player_f4, 2, 1);
