@@ -1261,6 +1261,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
 typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
 // W11-2: team loop as `switch (state) { case 2/4 }` (either case order): 196, the
 // state-2 arm stays inline (orig puts it after the 2nd civ loop).
+// WIP: 78 instructions differ (was 82; permute: split second loop i into i_s1, negated/swap state arms, swapped teams++/used store; cleaned parens). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4F8000)
 int C_vt6258F8::LaunchCheck_4F8000(int a)
 {
@@ -1340,23 +1341,25 @@ int C_vt6258F8::LaunchCheck_4F8000(int a)
         teams = 0;
         for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
             st = g_664520->PlayerState_42D580(i + 1);
-            if (st == 2) {
+            if (!(st == 2)) {if (st == 4)
+                teams++;} else {
                 if (!used[g_6645c4->Get_5BAFF0(i) - 1]) {
-                    teams++;
                     used[g_6645c4->Get_5BAFF0(i) - 1] = 1;
+                    teams++;
                 }
-            } else if (st == 4)
-                teams++;
+            }
         }
         if (g_6645c4->Get928_421760()) {
-            for (i = 0; i < 8; i++) {
-                if (i + 1 != g_664520->GetMe_42D470() && g_664520->PlayerState_42D580(i + 1) == 2
-                    && field_d40[i] != field_bbc) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_664520->PlayerName_42DB70(i + 1));
+            int i_s1 = i;
+            for (i_s1 = 0; i_s1 < 8; i_s1++) {
+                if (i_s1 + 1 != g_664520->GetMe_42D470() && g_664520->PlayerState_42D580(i_s1 + 1) == 2
+                    && field_d40[i_s1] != field_bbc) {
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_664520->PlayerName_42DB70(i_s1 + 1));
                     MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
             }
+            i = i_s1;
         }
         if (teams < 2)
             goto few;

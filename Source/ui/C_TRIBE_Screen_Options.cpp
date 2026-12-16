@@ -948,6 +948,7 @@ public:
     void Link_4A1FF0(C_pnl_btn** list, short n);
     void SetInt_4A38F0(int v);
 };
+// WIP: 36 instructions differ (was 83; permute: moved M_4A0890 call after y computation / n declaration swap). Left: remaining register/scheduling differences.
 WIP_FUNC(0x44BD30)
 C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
     : B44BD30_4B0F30("Menu Dialog")
@@ -971,7 +972,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
         f_800[i] = 0;
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x13c, 0x146, "dlg_men.sin", 0xc35f, 1))
         return;
-    M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x8c, parent->GetHeight_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
+    int n = 0;
     int y = 0x18;
     if (g_6645c4->Get9AA_4217C0()) {
         y = mp ? 0x29 : 0x3b;
@@ -982,7 +983,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
         y -= 0x11;
     if (save)
         y -= 0x11;
-    int n = 0;
+    M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x8c, parent->GetHeight_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
     if (!Add_4A3D40(this, &f_800[n++], 0x2439, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 4))
         return;
     y += 0x2d;

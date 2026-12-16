@@ -6102,10 +6102,11 @@ public:
 // DONE (state 6) at their last acked position, stream blocks to state-1
 // players within a 4 KB window, and close the file once every player is idle
 // (4) or gave up.
-// WIP: 126 lines. The loop's strength-reduced base is +0x1A64 (orig +0x1AB4),
+// Left: 126 lines. The loop's strength-reduced base is +0x1A64 (orig +0x1AB4),
 // the constant 1 sits in edi (orig eax, copied to edi), the second `st == 1`
 // re-test is folded away (orig re-tests and recomputes pos - ack), 4 extra
 // frame bytes from the strcpy. Tried goto exit for the all-done scan, `> 0xfff`.
+// WIP: 22 instructions differ (was 83; permute: inlined st = array_1ab4[p] reads; cleaned blank line).
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {
@@ -6153,16 +6154,15 @@ int C66451C_431960::FileTransferTick_431960()
             FastSend_427550(dpId_1e44[p], (char*)&pkt, 0x1a0, 0, 0, 1);
             ((Log5sFn_431960)sub_4378C0)(log_160c, 3, "Resending Announcement to Player %d - %s.", p, text_18c0);
         }
-        int st = array_1ab4[p];
-        if (st == 6 && (int)(now - time_1c18[p]) > 5000) {
+        if (array_1ab4[p] == 6 && (int)(now - time_1c18[p]) > 5000) {
             time_1c18[p] = now;
             array_1a64[p] = array_1a8c[p];
             array_1c40[p]++;
             array_1ab4[p] = 1;
             ((Log5Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled while waiting for DONE - Restarting Player at LastAckPos - Total stalls: %d", p, array_1c40[p]);
-        } else if (st == 1 && array_1a64[p] - array_1a8c[p] < 0x1000)
+        } else if (array_1ab4[p] == 1 && array_1a64[p] - array_1a8c[p] < 0x1000)
             SendNextFilePacket_4317A0(p, 0);
-        else if (st == 1 && array_1a64[p] - array_1a8c[p] >= 0x1000) {
+        else if (array_1ab4[p] == 1 && array_1a64[p] - array_1a8c[p] >= 0x1000) {
             array_1ab4[p] = 2;
             time_1c18[p] = now;
             array_1c40[p]++;
