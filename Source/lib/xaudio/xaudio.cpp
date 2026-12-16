@@ -3345,7 +3345,7 @@ extern void __cdecl sub_5F6D60(XaL3* s, int gr);
 extern void __cdecl sub_5F1ED0(XaSynth* s);
 
 // 0x5F4D70 — Layer III: decode the granules and run the synthesis.
-// WIP: register roles differ (original keeps the mono synth in the r arg slot and k in ebp; ours the reverse); first pass.
+// WIP: 72 instructions differ (was 84; permute: swapped p += 32 before sub_5F1ED0(l) call in granule loop). Left: register roles differ (original keeps the mono synth in the r arg slot and k in ebp; ours the reverse).
 WIP_FUNC(0x5F4D70)
 void __cdecl XaL3Body_5F4D70(XaBits* b, XaL3* s, XaSynth* l, XaSynth* r)
 {
@@ -3419,8 +3419,8 @@ void __cdecl XaL3Body_5F4D70(XaBits* b, XaL3* s, XaSynth* l, XaSynth* r)
             p = (float*)s->ch[0].h.b;
             for (k = 0; k < 18; k++) {
                 l->a_c = p;
-                sub_5F1ED0(l);
                 p += 32;
+                sub_5F1ED0(l);
             }
             continue;
         }
