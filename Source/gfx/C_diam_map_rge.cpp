@@ -1019,7 +1019,7 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 
 // 0x445270 — slot 66: outline the main view's rectangle on the minimap
 // (recomputed when the view tile moved), clipped to the diamond rows.
-// WIP: the original re-runs ftol on view_x/view_y for the line index; VC6 CSEs
+// WIP: 87 instructions differ (was 90; permute: comm swap last_y_152 != vy, reordered right/left declarations, field pointer fp1 = &r->x0, ++y). Left: the original re-runs ftol on view_x/view_y for the line index; VC6 CSEs
 // ours into the cached vx/vy (tried float locals, (int)/(short)(int) casts, int
 // locals; plain (int) stops the CSE but drops the movsx), so registers diverge.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
@@ -1036,7 +1036,7 @@ void C_diam_map_rge::DrawView_445270()
     DiamMapPlayer* p = player_fc;
     short vx = (short)p->view_x_168;
     short vy = (short)p->view_y_16c;
-    if (vx != last_x_150 || vy != last_y_152) {
+    if (vx != last_x_150 || last_y_152 != vy) {
         if (vx < 0 || vx >= map_100->width_08 || vy < 0 || vy >= map_100->height_0c)
             return;
         DiamMapLine* l = &lines_130[width_134 - (short)p->view_x_168 + (short)p->view_y_16c - 1];
@@ -1063,15 +1063,16 @@ void C_diam_map_rge::DrawView_445270()
         last_x_150 = vx;
         last_y_152 = vy;
     }
-    for (int y = view_y0_11c; y <= view_y1_124; y++) {
+    for (int y = view_y0_11c; y <= view_y1_124; ++y) {
         if (y < y_10 + y0_138 || y > y_10 + y0_138 + h_13c - 1)
             continue;
         DiamMapSpan* r = &spans_12c[y - y_10 - y0_138];
         int x0 = view_x0_118;
         int x1 = view_x1_120;
         if (y == view_y0_11c || y == view_y1_124) {
-            int left = r->x0 + x_0c;
-            int right = r->x0 + x_0c + r->width;
+            short* fp1 = &r->x0;
+            int right = (*fp1) + x_0c + r->width;
+            int left = (*fp1) + x_0c;
             if (x0 < right && x1 >= left) {
                 if (x0 < left)
                     x0 = left;

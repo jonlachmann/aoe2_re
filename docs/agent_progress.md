@@ -59,3 +59,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-16 | (this commit) | 6688 | Permute pass2 live integration 13: 3 WIPs closer (sum -112 instr): 0x4F8000 82->78 (split second loop i, negated/swap state arms, swapped teams++/used store; cleaned parens), 0x431960 83->22 (inlined st reads; cleaned blank), 0x44BD30 83->36 (moved M_4A0890 call after y computation) |
 | 2026-12-16 | (this commit) | 6688 | Permute pass2 live integration 14: 1 WIP closer: 0x5F4D70 84->72 (swapped p += 32 before sub_5F1ED0(l) call in granule loop) |
 | 2026-12-16 | (this commit) | 6688 | Permute pass2 live integration 15: 1 WIP closer: 0x5F3AB0 89->81 (valid variant moving XaSynth* R = r before switch; rejected candidate moving out->f14 = rate past shift branch) |
+| 2026-12-16 | (this commit) | 6688 | Permute pass2 live integration 16: 1 WIP closer: 0x445270 90->87 (comm swap, reordered right/left declarations, field pointer fp1, ++y); parked entry removed |

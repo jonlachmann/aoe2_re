@@ -872,15 +872,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x445270": {
-  "file": "Source/gfx/C_diam_map_rge.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "VC6 reuses earlier view_x/view_y conversion for the index; 4 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x501F70": {
   "file": "Source/ui/C_vt625DA4.cpp",
   "parked": "2026-12-15",
