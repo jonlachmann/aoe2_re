@@ -90,6 +90,7 @@ extern void* __cdecl sub_5F8F80(int size);                // malloc
 extern void __cdecl sub_5F90B0(void* p);                  // free
 #pragma intrinsic(memcpy)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 37 instructions differ (was 81; permute: reordered wfx/src declarations and hdr field reads, comm swap 1 == a1; cleaned temps/parens). Left: remaining register/scheduling differences.
 WIP_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {
@@ -120,18 +121,18 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                 if (wav)
                 {
                     hdr = *wav;
-                    char* src = (char*)(wav + 1);
                     TWavFmt520* wfx = (TWavFmt520*)sub_5F8F80(0x12);
                     if (!wfx)
                     {
                         field_5 = 1;
-                        if (a1 == 1)
+                        if (1 == a1)
                             sub_5F90B0(wav);
                         return 0;
                     }
                     wfx->wFormatTag = hdr.wFormatTag;
                     wfx->nChannels = hdr.nChannels;
                     wfx->nSamplesPerSec = hdr.nSamplesPerSec;
+                    char* src = (char*)(wav + 1);
                     wfx->nAvgBytesPerSec = hdr.nAvgBytesPerSec;
                     wfx->nBlockAlign = hdr.nBlockAlign;
                     wfx->wBitsPerSample = hdr.wBitsPerSample;

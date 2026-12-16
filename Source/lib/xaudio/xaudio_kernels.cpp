@@ -239,10 +239,11 @@ void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 }
 
 // 0x5F5A20 — Layer III scale factors, MPEG-2 LSF (mpg123 III_get_scale_factors_2).
-// WIP: 99 instructions differ, left: register/slot allocation. The original keeps tab
+// Left: register/slot allocation. The original keeps tab
 // in the dead ch slot and reloads it each outer iteration, the loop index in the dead s
 // slot and the nr pointer in a frame slot; VC5 here caches tab in edi. Chained zero
 // stores (a[0] = a[1] = a[2] = 0) are what give the reversed store order.
+// WIP: 78 instructions differ (was 81; permute: split reassigned loop counters i/k into i_s1/k_s1, comm swap slen*num).
 WIP_FUNC(0x5F5A20)
 void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 {
@@ -285,18 +286,22 @@ void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
         g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
     } else {
         int* nr = g_637ce8[is * 9 + tab[5]];
-        for (i = 0; i < 4; i++) {
-            int slen = tab[i];
-            int num = nr[i];
+        int i_s1 = i;
+        for (i_s1 = 0; i_s1 < 4; i_s1++) {
+            int slen = tab[i_s1];
+            int num = nr[i_s1];
             if (slen != 0) {
+                int k_s1 = k;
                 for (j = 0; j < num; j++)
-                    g->sfl_f0[k++] = sub_5F32C0(b, slen);
-                g->part2_4 += num * slen;
+                    g->sfl_f0[k_s1++] = sub_5F32C0(b, slen);
+                k = k_s1;
+                g->part2_4 += slen * num;
             } else {
                 for (j = 0; j < num; j++)
                     g->sfl_f0[k++] = 0;
             }
         }
+        i = i_s1;
         g->sfl_f0[21] = 0;
     }
 }

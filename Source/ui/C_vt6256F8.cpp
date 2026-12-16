@@ -815,7 +815,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
 
 // 0x4F6610 — when our civ selection changed (or nothing plays), stop the
 // +0xB9C stream and start the civ's music (stream\\<civ>.mp3).
-// WIP: switch and prologue exact; the restart tail's block layout differs. The
+// Left: switch and prologue exact; the restart tail's block layout differs. The
 // original keeps the ba0 == -1 block first (snd load via ecx) and the "civ
 // changed" arm jumps back into it; the "same civ" arm loads snd via eax. Tried
 // three PLAY copies, a goto, arm orders, an snd local per arm.
@@ -825,6 +825,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // original makes one more rr pick first: `mov ecx,[ba0]; cmp ecx,eax` where
 // ours compares memory. It also hoists the IsPlaying arg setup above the je.
 // `M() != ba0` and a goto-fresh form compile the same.
+// WIP: 80 instructions differ (was 82; permute: moved soundManager cache in same-civ arm, parenthesised p expression; cleaned pad/tmp1/parens).
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {
@@ -866,9 +867,10 @@ int C_vt6256F8::PlayCivMusic_4F6610()
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
         snd = g_6645c4->soundManager_90;
     } else {
+        C_cluster_520CE0* tmp2 = g_6645c4->soundManager_90;
         if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c))
             return 0;
-        snd = g_6645c4->soundManager_90;
+        snd = tmp2;
     }
     sound_b9c = snd->LoadEx_521090((int)buf, 1, 0, 6);
     g_6645c4->soundManager_90->Play_5215F0(sound_b9c);
