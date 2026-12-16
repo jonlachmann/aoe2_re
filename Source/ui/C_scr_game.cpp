@@ -405,6 +405,7 @@ public:
 #define APP4D70 ((A4D70*)g_6645c4)
 #define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
 
+static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = b; a->f_394 = c; }
 #pragma intrinsic(memset)
 // 0x4D70C0 — the game screen constructor ("Game Screen", vtable 0x624914, base
 // screen ctor 0x4B9B30 / dtor 0x4B9B50 = EH state 0). Written as the ctor of an
@@ -412,22 +413,25 @@ public:
 // the interface shapes, creates the main view (+0x1064), the diamond map
 // (+0x1068), the unit/command buttons (+0x1074[29], +0x10E8..+0x1104), the
 // message/score/timer panels and the unit info panel, then lays the screen out.
-// Failed creations set +0xDC and return (`goto fail` = the shared const block at
-// the end, `goto fail2` = the ebp=1 block; the two Setup failures stay inline).
+// Failed creations set +0xDC and return: `goto fail` is the shared const
+// block at the end; the f_1068 null/dc and Setup_443B00 checks are separate
+// inline copies (one `||` merged the second into the Setup_5D2410 one); the
+// six message-panel null/dc checks are inline copies (Rule 1: they make the
+// constant 1 an ebp range, orig `mov [esi+0xdc],ebp`) cross-jumped into the
+// `||` block of the six Setup_04 calls, which lands at the end.
 // The f_1200/f_1814 double stores are deliberate: the original's
 // `mov eax,[g]; mov eax,[eax+off]` reuse only appears for a value with two uses;
-// VC6 drops the repeated store.
-// WIP (10752 vs 10799 bytes, ~455 differing asm lines, all before +0x1800; the
-// tail from the 0x11F4 radio links on matches): scratch-register rotation
-// (eax/ecx/edx) is one step off from +0x470 (f_1814 load: orig eax/eax, ours
-// ecx/eax) through the button blocks (+0xC14.. orig eax,eax,edx per block, ours
-// edx,eax,ecx) and the message panels; the f_1068 Setup_443B00 failure block
-// (orig separate `mov [esi+0xdc],edi` at +0x9ED) is cross-jumped into the
-// Setup_5D2410 one; the 0x42D580 dead-store loop (orig `mov [esp+0x10],eax`
-// after `inc edi`) is dropped; orig loads the +0x1050/+0x1054 valid byte and the
-// app +0xB48 flag into a register before comparing. Not moved by: void/int
-// callee returns, if/else nesting of the two Setup checks, `true` vs 1, chained
-// vs separate timeGetTime/-1 stores, permute.py (all variants failed to build).
+// VC6 drops the repeated store. The t/hk/v/vv locals and Link4D70 (loads
+// before both stores) fix round-robin picks and load order.
+// WIP: 801 instructions differ (was 1160; real ~212 after masking relocs,
+// was 267; 10752 vs 10799 bytes). Left: orig splits the ovl1/ovl2 valid test
+// into `mov al,[edi+0x14]; cmp al,bl` (two extra eax picks we can't
+// reproduce: !x, ==0, ternary, char locals, inline getters all fold to
+// `cmp byte [edi+0x14],bl`), which keeps the scratch round-robin one step
+// off through the button blocks (the t/hk/v/vv locals realign it up to
+// +0xA6C); orig keeps the f_116c->f_dc register re-tests (`cmp edx,ebx; jne`
+// x2, our VC6 threads them away); the 0x42D580 dead-store loop (orig
+// `mov [esp+0x10],eax`) is dropped.
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -552,7 +556,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     world = APP4D70->f_41c;
     f_1200 = world;
     f_1200 = world;
-    f_1204 = *(int*)(APP4D70->f_24 + 0x888);
+    { int t = *(int*)(APP4D70->f_24 + 0x888); f_1204 = t; }
     f_1210 = f_1800 = f_1208 = timeGetTime();
     f_120c = 0x14d;
     f_122c = 0;
@@ -607,7 +611,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1814 = mode;
     f_1814 = mode;
     f_1818 = 1;
-    if (!M_4B9B60(APP4D70->f_6c, "game.sin", 0xc388, 1))
+    hk = (int)APP4D70->f_6c;
+    if (!M_4B9B60(hk, "game.sin", 0xc388, 1))
         goto fail;
 
     f_1024 = new T51E7F0Entry("btn_civ.shp", 0xc62a);
@@ -671,16 +676,20 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1064->SetTable_5D4000(f_1200);
     f_1064->SetWorld_5D40C0(APP4D70->CurrentPlayer_41F840());
     f_1068 = new G4D70Map();
-    if (!f_1068 || f_1068->f_dc
-        || !f_1068->Setup_443B00(f_20, this, 0, 0, 0, 0, 0, 0,
-                                 APP4D70->f_10a0))
+    if (!f_1068 || f_1068->f_dc)
+    {
+        f_dc = 1;
+        return;
+    }
+    v = APP4D70->f_10a0;
+    if (!f_1068->Setup_443B00(f_20, this, 0, 0, 0, 0, 0, 0, v))
     {
         f_dc = 1;
         return;
     }
     f_1068->SetWorld_443D90(f_1200);
     f_1068->SetPlayer_4441C0(APP4D70->CurrentPlayer_41F840());
-    f_1068->f_154 = f_1064;
+    { G4D70View* vv = f_1064; f_1068->f_154 = vv; }
     pal = (int*)APP4D70->Entry_41F6A0(0xb);
     f_106c = new G4D70P68(f_20, this, pal[0], APP4D70->CurrentPlayer_41F840());
     if (!f_106c || f_106c->f_dc)
@@ -887,12 +896,9 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
             goto fail;
         f_11f4[i]->M_4B6C30(2, 0, 1);
     }
-    f_11f4[0]->f_390 = f_11f4[1];
-    f_11f4[0]->f_394 = f_11f4[2];
-    f_11f4[1]->f_390 = f_11f4[0];
-    f_11f4[1]->f_394 = f_11f4[2];
-    f_11f4[2]->f_390 = f_11f4[0];
-    f_11f4[2]->f_394 = f_11f4[1];
+    Link4D70(f_11f4[0], f_11f4[1], f_11f4[2]);
+    Link4D70(f_11f4[1], f_11f4[0], f_11f4[2]);
+    Link4D70(f_11f4[2], f_11f4[0], f_11f4[1]);
 
     M_4A4830(f_1064, &f_1130, "", 0, 0, 0, 0, 0xb, 0, 0, 1);
     if (f_1130)
@@ -940,29 +946,45 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1174 = new G4D70Msg(pal[0], pal[1], pal[2]);
     f_1178 = new G4D70Msg(pal[0], pal[1], pal[2]);
     if (!f_1164 || f_1164->f_dc)
-        goto fail2;
+    {
+        f_dc = 1;
+        return;
+    }
     if (!f_1168 || f_1168->f_dc)
-        goto fail2;
+    {
+        f_dc = 1;
+        return;
+    }
     if (!f_116c || f_116c->f_dc)
-        goto fail2;
+    {
+        f_dc = 1;
+        return;
+    }
     if (!f_1170 || f_116c->f_dc)
-        goto fail2;
+    {
+        f_dc = 1;
+        return;
+    }
     if (!f_1174 || f_116c->f_dc)
-        goto fail2;
+    {
+        f_dc = 1;
+        return;
+    }
     if (!f_1178 || f_1170->f_dc)
-        goto fail2;
-    if (!f_1164->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
-        goto fail2;
-    if (!f_1168->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
-        goto fail2;
-    if (!f_116c->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
-        goto fail2;
-    if (!f_1170->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
-        goto fail2;
-    if (!f_1174->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
-        goto fail2;
-    if (!f_1178->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
-        goto fail2;
+    {
+        f_dc = 1;
+        return;
+    }
+    if (!f_1164->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0)
+        || !f_1168->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0)
+        || !f_116c->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0)
+        || !f_1170->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0)
+        || !f_1174->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0)
+        || !f_1178->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
+    {
+        f_dc = 1;
+        return;
+    }
     pal = (int*)APP4D70->Entry_41F6A0(0xb);
     for (i = 0; i < 8; i++)
     {
@@ -1159,9 +1181,6 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     APP4D70->Set9D0_421B60(0);
     g_740680 = f_1200->f_70->AddId_524690(0xb92, 0, 0, 0, 0, 0x13, 0);
     M_4E8570();
-    return;
-fail2:
-    f_dc = 1;
     return;
 fail:
     f_dc = 1;
