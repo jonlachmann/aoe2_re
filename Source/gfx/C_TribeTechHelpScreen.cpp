@@ -2821,6 +2821,7 @@ void C_TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // direct `scale + scale*g`, static inline getters, SVals struct, /Od and
 // #pragma optimize("g", off) (all 320+ or unchanged). This looks like a
 // source-shape boundary not yet found, not register allocation.
+// WIP: 28 instructions differ (was 43; permute: moved sum declaration before the count guard and y after it). Left: x87 fused step and rematerialised scale field read (no scale store).
 WIP_FUNC(0x456840)
 void C_TribeTechHelpScreen::M_456840()
 {
@@ -2828,12 +2829,12 @@ void C_TribeTechHelpScreen::M_456840()
     int idx = 0;
     float step = fdd8;
     step *= g_61e690;
-    double y = g_61c584;
+    float sum = step + scale;
     if (tech_80c->count_0 <= 0) {
         feec[0] = 0;
         return;
     }
-    float sum = step + scale;
+    double y = g_61c584;
     int o = 0;
     for (; idx < tech_80c->count_0; idx++, o += 0x90) {
         float base = sum + y;

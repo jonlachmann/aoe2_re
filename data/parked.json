@@ -32,7 +32,7 @@
   "attempts": "~95 turns (opencode) + wave agents",
   "remaining": "x87: fused step and rematerialised scale field read (no scale store)",
   "tried": "operand orders, const/double/volatile, getters, SVals struct, /Od, optimize(g,off)",
-  "diff": 43,
+  "diff": 28,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x49ADD0": {
@@ -500,7 +500,7 @@
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "x87 operand order fixed by C2's operand-ordering key",
   "tried": "see the w8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 40,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4FF020": {
