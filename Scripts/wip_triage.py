@@ -28,7 +28,14 @@ Independently it flags likely LOGIC differences, which should be checked first
 
     fields  struct displacements ([reg + 0x1e0]; not esp/ebp, not scaled-index) on one side only
     imms    immediate constants (other than 0/1/-1) present on one side only
-    calls   number of call instructions differs
+    callees a call target (function, import, vtable slot) called on one side only; a
+            callee called on both sides with another count is shown but not flagged
+            (tail merging, duplication, loop rotation)
+
+Filtered as codegen: lines touching esp (frame size, argument offsets, stack arrays),
+constant signs (add -2 / sub 2 / lea [x-2]), ebp and scaled-index displacements, and
+anything past the original's size (our switch tables). A `logic-check <date>:` line in
+the WIP comment records an earlier verdict; the doc shows it as "checked".
 """
 import argparse
 import collections
@@ -42,6 +49,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "Scripts"))
 import match  # noqa: E402
+import check_calls  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "wip_triage.md")
 REG = re.compile(r"\b(e?[abcd]x|[abcd][lh]|e?si|e?di|e?bp)\b")
@@ -63,40 +71,101 @@ def dist(a, b):
 
 
 def facts(lines):
-    """Logic fingerprints of one side: struct displacements and immediates (as ints), call count."""
-    fields, imms, scaled, calls = set(), set(), set(), 0
+    """Logic fingerprints of one side: struct displacements and immediates as absolute values
+    (`add r, -2` / `sub r, 2` / `lea r, [x - 2]` are one constant). Lines touching esp are
+    skipped: frame size, argument offsets and stack arrays move with the frame, not the logic."""
+    fields, imms, scaled = set(), set(), set()
     for t in lines:
-        if t.startswith("call"):
-            calls += 1
-        if "<reloc>" in t:
+        if "<reloc>" in t or "esp" in t:
             continue
+        lea = t.startswith("lea")
         for m in FIELD.finditer(t):
-            # ebp: usually the frame pointer (a slot); scaled index: VC6 may strength-reduce
-            # it to a walking pointer with other displacements
-            if re.search(r"\bebp\b|\*", m.group(0)):
-                scaled.add(int(m.group(1).replace(" ", ""), 0))
-                continue
-            fields.add(int(m.group(1).replace(" ", ""), 0))
+            v = abs(int(m.group(1).replace(" ", ""), 0))
+            # lea: arithmetic, not a field; ebp: usually the frame pointer; scaled index:
+            # VC6 may strength-reduce it to a walking pointer with other displacements
+            (imms if lea else scaled if re.search(r"\bebp\b|\*", m.group(0)) else fields).add(v)
         m = IMM.search(t)
         if m and not t.startswith(("j", "call", "ret", "loop")):
-            v = int(m.group(1), 0)
-            if v not in (0, 1, -1) and not (0x400000 <= v < 0x800000):
-                imms.add(v if v < 0x80000000 else v - 0x100000000)
-    return fields, imms, scaled, calls
+            v = int(m.group(1), 0) & 0xffffffff
+            v = abs(v - 0x100000000 if v >= 0x80000000 else v)
+            if v > 1 and not (0x400000 <= v < 0x800000):
+                imms.add(v)
+    return fields, imms, scaled
 
 
-def call_arities(lines):
-    """Calls counted by the pushes since the previous call/branch (an argument-count proxy)."""
-    c = collections.Counter()
-    for i, t in enumerate(lines):
-        if t.startswith("call"):
-            pushes = 0
-            for k in range(i - 1, -1, -1):
-                if lines[k].startswith(("j", "call", "ret")):
-                    break
-                pushes += lines[k].startswith("push")
-            c[pushes] += 1
-    return c
+def _crt_names():
+    try:
+        d = json.load(open(os.path.join(ROOT, "data", "crt_ident.json")))
+    except OSError:
+        return {}
+    return {r["symbol"]: int(a, 16) for a, r in d.items()
+            if r.get("status") in ("exact", "near") and r.get("symbol")}
+
+
+_PE = {}
+
+
+def _pe():
+    """(pefile, iat address -> import name, read(va, n)) for the original, loaded once."""
+    if not _PE:
+        import pefile
+        pe = pefile.PE(match.EXE, fast_load=True)
+        pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+        iat = {imp.address: (imp.name or b"").decode() or f"ord{imp.ordinal}"
+               for e in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []) for imp in e.imports}
+        base = pe.OPTIONAL_HEADER.ImageBase
+        _PE.update(pe=pe, iat=iat, read=lambda va, n: pe.get_data(va - base, n), crt=_crt_names())
+    return _PE
+
+
+def _final(va):
+    """Follow one `jmp rel32` thunk."""
+    try:
+        return check_calls.thunk_to(_pe()["read"], va) or va
+    except Exception:
+        return va
+
+
+def callees(code, va, limit, rels=None):
+    """Multiset of call targets: 0xADDR (thunks followed), imp:Name, v+0xNN (indirect through a
+    register), reg, or ?name (ours, unresolvable). rels: our obj's relocations
+    {offset: symbol}; None for the original."""
+    P = _pe()
+    out = collections.Counter()
+    for ins in match.md.disasm(code[:limit], 0):
+        if ins.mnemonic != "call":
+            continue
+        op = ins.op_str
+        if rels is None:                              # original
+            if ins.bytes[0] == 0xE8:
+                out[f"0x{_final((va + int(op, 16)) & 0xffffffff):X}"] += 1
+            elif m := re.fullmatch(r"dword ptr \[(0x[0-9a-f]+)\]", op):
+                g = int(m.group(1), 16)
+                out[f"imp:{P['iat'][g]}" if g in P["iat"] else f"g:0x{g:X}"] += 1
+            elif m := re.search(r"([+-] 0x[0-9a-f]+)\]$", op):
+                out[f"v{m.group(1).replace(' ', '')}"] += 1
+            else:
+                out["v+0x0" if "[" in op else "reg"] += 1
+            continue
+        name = next((rels[o] for o in range(ins.address, ins.address + ins.size) if o in rels), None)
+        if name is None:
+            m = re.search(r"([+-] 0x[0-9a-f]+)\]$", op)
+            out[f"v{m.group(1).replace(' ', '')}" if m else "v+0x0" if "[" in op else "reg"] += 1
+            continue
+        if name.startswith("__imp_"):
+            out["imp:" + re.sub(r"@\d+$", "", name[6:].lstrip("_"))] += 1
+            continue
+        addrs = check_calls.name_addrs(name)
+        if addrs:
+            key = f"0x{_final(addrs[0]):X}"
+        elif name in P["crt"]:
+            key = f"0x{_final(P['crt'][name]):X}"
+        else:
+            key = "?" + name
+        if ins.bytes[0] == 0xFF and addrs:               # call [global]: an IAT slot under a C name
+            key = f"imp:{P['iat'][addrs[0]]}" if addrs[0] in P["iat"] else f"g:0x{addrs[0]:X}"
+        out[key] += 1
+    return out
 
 
 def triage(va, cpp, catalog):
@@ -129,9 +198,12 @@ def triage(va, cpp, catalog):
     raw = match.asm_lines(orig, 0)
     tables = [int(m, 16) - va for _, t in raw for m in re.findall(r"\[\w+\*4 \+ (0x[0-9a-f]+)\]", t)]
     tables = [t for t in tables if 0 < t <= size]
-    code = [t for (off, _), t in zip(raw, a) if not tables or off < min(tables)]
-    fa, ia, sa, na = facts(code)
-    fb, ib, sb, nb = facts(b)
+    end = min(tables) if tables else size
+    code = [t for (off, _), t in zip(raw, a) if off < end]
+    # ours: only up to the original's size (our switch tables after a longer body decode as junk)
+    bcode = [t for (off, _), t in zip(match.asm_lines(body, 0, masked), b) if off < size]
+    fa, ia, sa = facts(code)
+    fb, ib, sb = facts(bcode)
     # a value that is a displacement on one side and an immediate on the other is codegen
     # (`[eax + 0x16e]` vs `add eax, 0x16e`), not a different field: compare against both
     # (and a field the other side reaches through a scaled index / ebp is not one-sided either)
@@ -139,15 +211,22 @@ def triage(va, cpp, catalog):
     h = lambda xs: [f"{x:+#x}" for x in sorted(xs)]
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
     first = next((i1 for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"), len(a))
-    xa, xb = call_arities(code), call_arities(b)
-    ua = [f"{n}x{k}" for k, n in sorted((xa - xb).items())]      # e.g. 2x6: two 6-push calls
-    ub = [f"{n}x{k}" for k, n in sorted((xb - xa).items())]
+    rels = {o + k: n for o, _, n in check_calls.coff(obj)[sym][1] for k in range(4)}
+    ka, kb = callees(orig, va, end), callees(body, va, min(len(body), size), rels)
+    unresolved = sum(n for k, n in kb.items() if k.startswith("?"))
+    # one-sided callees are the signal (strncpy vs memcpy, an extra _ftol); a callee on both
+    # sides with another count is usually tail merging / duplication / loop rotation
+    ua = [f"{k} x{n}" for k, n in sorted(ka.items()) if k not in kb and not unresolved]
+    ub = [f"{k} x{n}" for k, n in sorted(kb.items()) if k not in ka and not k.startswith("?")]
+    counts = [f"{k} {ka[k]}/{kb[k]}" for k in sorted(set(ka) & set(kb)) if ka[k] != kb[k]]
+    na, nb = sum(ka.values()), sum(kb.values())
     return dict(addr=f"0x{va:X}", file=os.path.relpath(cpp, ROOT), size=size, ours=len(body),
                 n=len(a), dist=nd, regs=d_regs, slots=d_slots, order=d_order, category=cat,
                 first=round(100 * first / max(len(a), 1)),
                 fields_orig=h(fa - vb_), fields_ours=h(fb - va_),
                 imms_orig=h(ia - vb_), imms_ours=h(ib - va_), calls=(na, nb),
-                calls_orig=ua, calls_ours=ub)
+                calls_orig=ua, calls_ours=ub, call_counts=counts,
+                unresolved=sorted(k[1:] for k in kb if k.startswith("?")))
 
 
 def logic_flags(r):
@@ -156,8 +235,8 @@ def logic_flags(r):
         f.append(f"fields {len(r['fields_orig'])}/{len(r['fields_ours'])}")
     if r["imms_orig"] or r["imms_ours"]:
         f.append(f"imms {len(r['imms_orig'])}/{len(r['imms_ours'])}")
-    if r["calls"][0] != r["calls"][1]:
-        f.append(f"calls {r['calls'][0]}/{r['calls'][1]}")
+    if r["calls_orig"] or r["calls_ours"]:
+        f.append(f"callees {len(r['calls_orig'])}/{len(r['calls_ours'])}")
     return f
 
 
@@ -173,10 +252,15 @@ def detail(r):
             print(f"  {what} only in the original: {' '.join(r[k + '_orig'])}")
         if r[k + "_ours"]:
             print(f"  {what} only in ours:         {' '.join(r[k + '_ours'])}")
-    if r["calls"][0] != r["calls"][1] or r["calls_orig"] or r["calls_ours"]:
-        print(f"  calls: original {r['calls'][0]}, ours {r['calls'][1]}; by pushes before the call "
-              f"(count x pushes) only in the original {' '.join(r['calls_orig']) or '-'}, only in ours "
-              f"{' '.join(r['calls_ours']) or '-'} (a missing/extra call, or calls tail-merged in one side)")
+    if r["calls_orig"]:
+        print(f"  callees only in the original: {' '.join(r['calls_orig'])}")
+    if r["calls_ours"]:
+        print(f"  callees only in ours:         {' '.join(r['calls_ours'])}")
+    if r["call_counts"]:
+        print(f"  same callee, other count (original/ours; usually tail merging, duplication or loop "
+              f"rotation): {' '.join(r['call_counts'])}")
+    if r["unresolved"]:
+        print(f"  our callees without an address (original side not compared): {' '.join(r['unresolved'])}")
 
 
 def main():
@@ -200,6 +284,9 @@ def main():
             r["module"] = fmap.get(r["addr"], {}).get("module", "?")
             r["parked"] = r["addr"] in parked
             r["flags"] = logic_flags(r)
+            text = open(cpp, errors="replace").read()
+            at = text.find(f"WIP_FUNC(0x{va:X})")
+            r["checked"] = "logic-check" in text[max(0, at - 3000):at].split("}\n")[-1]
             rows.append(r)
     if args.json:
         print(json.dumps(rows, indent=1))
@@ -221,9 +308,10 @@ def main():
          "what folding registers, then stack offsets, then ignoring instruction order removes, and "
          "what is left. The category is the largest part. \"Logic?\" counts one-sided struct "
          "displacements / immediates and call-count differences (original/ours); "
-         "`Scripts/wip_triage.py 0xADDR` prints the values. Check those before tuning codegen.", "",
+         "`Scripts/wip_triage.py 0xADDR` prints the values. Check those before tuning codegen; "
+         "\"(checked)\" = the WIP comment already has a `logic-check` verdict.", "",
          "## Summary", "",
-         "| category | WIPs | unparked | KB | <=20 differ | with logic flags | next step |",
+         "| category | WIPs | unparked | KB | <=20 differ | unchecked logic flags | next step |",
          "|---|---:|---:|---:|---:|---:|---|"]
     for c in CATEGORIES + ["matches"]:
         xs = by[c]
@@ -231,7 +319,7 @@ def main():
             continue
         L.append(f"| {c} | {len(xs)} | {sum(not r['parked'] for r in xs)} | "
                  f"{sum(r['size'] for r in xs) / 1024:.0f} | {sum(r['dist'] <= 20 for r in xs)} | "
-                 f"{sum(bool(r['flags']) for r in xs)} | {ADVICE.get(c, 'promote to MATCH_FUNC')} |")
+                 f"{sum(bool(r['flags']) and not r.get('checked') for r in xs)} | {ADVICE.get(c, 'promote to MATCH_FUNC')} |")
 
     def table(title, xs, note=""):
         L.extend(["", f"## {title}", ""] + ([note, ""] if note else []) +
@@ -241,12 +329,14 @@ def main():
         for r in xs:
             L.append(f"| {r['addr']} | {r['module']} | {r['size']} | {r['dist']} | {r['dist'] - r['regs']} | "
                      f"{r['regs'] - r['slots']} | {r['slots'] - r['order']} | {r['order']} | {r['first']}% | "
-                     f"{', '.join(r['flags'])} | {'yes' if r['parked'] else ''} |")
+                     f"{', '.join(r['flags'])}{' (checked)' if r.get('checked') and r['flags'] else ''} | "
+                     f"{'yes' if r['parked'] else ''} |")
 
-    table("Possible logic differences", sorted(flagged, key=lambda r: (r["category"] == "structure", r["dist"])),
+    table("Possible logic differences", sorted(flagged, key=lambda r: (bool(r.get("checked")),
+                                                                         r["category"] == "structure", r["dist"])),
           "One-sided field offsets or constants, or a different call count. Often real bugs "
           "(wrong field, missing call); sometimes codegen (a constant folded into an lea, an inlined "
-          "helper). Ordered: non-structural first, then by distance.")
+          "helper). Ordered: unchecked first, then non-structural, then by distance.")
     for c in CATEGORIES:
         table(f"{c.capitalize()} ({ADVICE[c]})", sorted(by[c], key=lambda r: r["dist"]))
     text = "\n".join(L) + "\n"

@@ -1500,3 +1500,24 @@ Distances (match.py, address-independent): 0x4BF9D0 599 -> 18, 0x4A83B0 914 -> 5
   the original's odd outputs group sums differently (p15+p11 shared by new_v[9] and new_v[11]).
 - get1bit-style branches that need duplicated paths: a statement macro `XK_IFBIT(b, T, F)` (if/else)
   instead of an expression gives the original's duplicated sign stores (0x5F5C60 3888 -> 4304 B of 4337).
+
+## Logic-check wave (2026-12-16)
+Three agents checked the 62 unparked WIPs `Scripts/wip_triage.py` flagged (one-sided field
+offsets, constants or calls). 6 real bugs, 56 codegen; each WIP comment now carries a
+`logic-check 2026-12-16:` verdict line.
+- **0x42A6E0** copied chat text with memcpy where the original calls strncpy (0x5FCB40); fixing it made
+  the function MATCH (the inlined memcpy was also the source of the register/frame diff).
+- **0x534940** called `__ftol` (0x5FCA14) as `int f(float)`: `__ftol` converts ST0, so the pushed float
+  was ignored and the result was garbage. Write `(int)x`. 0x41BC80 (MATCH) had the same reliance on ST0
+  left by `CpuSpeed_4BD830()`; now `(int)CpuSpeed_4BD830()`, same bytes. Never declare 0x5FCA14 as a
+  callable function.
+- **0x5D5210, 0x5DA7F0**: permuter temps `int tmp1 = pk.x;` truncated a float coordinate before a
+  float parameter (extra `_ftol` + `fild`). A permuter "temp" must keep the source expression's type.
+- **0x4522D0**: missing `rec->fc = 6` stores for nine chain-2 buildings and `b7c = 2` for 0xEC. Original
+  bug kept: its 0x75 block calls `Add_4567F0(0xEC)`, so 0x75 is never marked placed.
+- **0x4AFAC0** (regression, not logic): a `#pragma function(strlen)` after the previous function made
+  this one call `_strlen`; a local `#pragma intrinsic(strlen)` restored it (254 -> 103).
+- False-positive patterns, now filtered in wip_triage.py: frame size and `[esp+..]` offsets, our switch
+  tables past the original's end, constant sign (`add -2`/`sub 2`/`lea [x-2]`), and call counts that
+  move with tail merging/duplication/loop rotation (calls are now compared per callee; only a callee
+  missing on one side is flagged). Flagged WIPs fell from 95 to 36.
