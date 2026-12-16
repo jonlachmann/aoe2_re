@@ -29,13 +29,29 @@ struct XkGr {                     // granule/channel side info (0x148 bytes)
     int sfs_54[13][3];            // +0x54 short-block scale factors
     int sfl_f0[22];               // +0xF0 long-block scale factors
 };
+struct XkHdr {                    // frame header view (XaHeader in xaudio.cpp)
+    int id_0;                     // +0x00
+    int layer_4;                  // +0x04
+    int f8;                       // +0x08
+    int bitrate_c;                // +0x0C
+    int rate_10;                  // +0x10 sample-rate index
+    int f14[7];                   // +0x14
+};
+struct XkChan {                   // 0x1B04 bytes (XaChan in xaudio.cpp)
+    float xr_0[576];              // +0x0000 dequantised spectrum
+    float b_900[576];             // +0x0900
+    float c_1200[576];            // +0x1200
+    int count_1b00;               // +0x1B00
+};
 struct XkL3 {
-    char hdr[0x40];               // +0x000 header, main_data_begin
+    XkHdr hdr;                    // +0x000
+    char f30[0x10];               // +0x030 main_data_begin, private bits
     int scfsi_40[2][4];           // +0x040
     XkGr gr[2][2];                // +0x060
     int f580;                     // +0x580 granules
     int ms_584;                   // +0x584
     int is_588;                   // +0x588 intensity stereo
+    XkChan ch[2];                 // +0x58C
 };
 extern unsigned __cdecl sub_5F32C0(XkBits* b, int n);
 extern unsigned char g_637e08[][6];
@@ -46,10 +62,9 @@ extern int g_635d00[][2];
 
 // 0x5F50C0 — Layer III scale factors, MPEG-1 (scfsi reuse from granule 0).
 // Source shape is literal straight-line reads (VC5 never unrolls).
-// WIP: 6 instructions differ, left: in the mixed-block branch part2 = 17*slen1 + 18*slen2
-// gets ecx/edx swapped (original builds 17*slen1 in ecx). Tried operand orders, shifts,
-// statement placement, unsigned casts; the permuter found nothing.
-WIP_FUNC(0x5F50C0)
+// Its last diff (ecx/edx swapped in 17*slen1 + 18*slen2, mixed blocks) went away when
+// the XkHdr/XkChan view structs were added to this TU: per-TU state, not source shape.
+MATCH_FUNC(0x5F50C0)
 void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 {
     XkGr* g = &s->gr[gr][ch];
@@ -283,6 +298,400 @@ void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
             }
         }
         g->sfl_f0[21] = 0;
+    }
+}
+
+struct XkBitsIn {                 // bitstream core (XaBits in xaudio.cpp)
+    void* dec_0;                  // +0x00
+    unsigned* buf_4;              // +0x04
+    unsigned* rd_8;               // +0x08 current word
+    unsigned* buf_c;              // +0x0C
+    unsigned* f10;                // +0x10
+    unsigned* f14;                // +0x14
+    int f18;                      // +0x18
+    int bits_1c;                  // +0x1C bits left in the current word
+};
+struct XkHuff {                   // Huffman table (8 bytes)
+    int linbits_0;
+    short* table_4;
+};
+struct XkSfb {                    // scale-factor band (12 bytes)
+    int start_0;                  // < 0 terminates the short table
+    int width_4;
+    int xr_8;                     // first xr slot
+};
+extern void __cdecl sub_5F3290(XkBitsIn* b, int n);
+extern unsigned __cdecl sub_5F32C0(XkBitsIn* b, int n);
+extern float* g_639808;           // 2^(-x/4) table, indexed back from the global gain
+extern float g_639810[];          // x^(4/3)
+extern XkHuff g_642e78[];         // big-value tables
+extern XkHuff g_642f78[];         // count1 tables
+extern XkSfb g_635d80[][23];      // long bands per sample rate
+extern XkSfb g_636738[][40];      // short bands (13 x 3 windows + end) per sample rate
+extern int g_637818[];            // pretab
+extern int g_637870[];            // zeros (no preflag)
+
+#define XK_BIT(b) (--(b)->bits_1c ? (*(b)->rd_8 >> (b)->bits_1c) & 1 \
+                                  : ((b)->bits_1c = 32, *(b)->rd_8++ & 1))
+
+// 0x5F5C60 — Layer III Huffman decode + requantisation of one granule/channel
+// into xr (mpg123 III_dequantize_sample shape; get1bit inlined as XK_BIT).
+// Short/mixed blocks walk the band table (xr slot per band, window gain per
+// band); long blocks run sequentially with pretab, then zero the tail and
+// record the count of all-zero subbands. Leftover part2_3 bits are skipped
+// (or pushed back with 0x5F3290).
+// WIP: 1487 instructions differ (ours 3888 bytes vs 4337), left: register and
+// frame-slot allocation throughout (the original keeps mc in ebp, cb/lwin/scf in
+// other slots, the table pointer in the dead b slot) and the original duplicates
+// each sign store into both get1bit paths more often than VC5 does here. Fixed so
+// far: region split as `if (bv > region1)`, count pointer kept, short Huffman
+// value. Reconstructed from the asm; not differentially tested.
+WIP_FUNC(0x5F5C60)
+void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
+{
+    XkGr* g = &s->gr[gr][ch];
+    int part2remain = g->len_0 - g->part2_4;
+    float v = 0;
+    int mc = 0;
+    int shift = g->sfs_4c + 1;
+    unsigned bv = g->bigv_8 * 2;
+    unsigned l[3];
+    int l3;
+    float* xr = s->ch[ch].xr_0;
+    float* xrpnt = xr;
+    int* count;
+    int i;
+    if (bv > g->reg1_40) {
+        l[0] = g->reg1_40;
+        if (bv > g->reg2_44) {
+            l[1] = g->reg2_44 - l[0];
+            l[2] = bv - g->reg2_44;
+        } else {
+            l[2] = 0;
+            l[1] = bv - l[0];
+        }
+    } else {
+        l[0] = bv;
+        l[1] = l[2] = 0;
+    }
+    l3 = 576 - bv;
+    count = &s->ch[ch].count_1b00;
+    *count = 0;
+    if (g->type_18 == 2) {
+        float* gain = g_639808 - g->gain_c;
+        float* fg[3];
+        int lwin = 0;
+        int cb = 0;
+        int lim, step, isshort;
+        XkSfb* m;
+        int* scf;
+        if (g->mixed_1c != 0) {
+            lim = 8;
+            step = 1;
+            isshort = 0;
+            m = g_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
+            scf = g->sfl_f0;
+        } else {
+            lim = 0;
+            step = 3;
+            isshort = 1;
+            m = g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10];
+            scf = g->sfs_54[0];
+        }
+        if (s->ms_584 != 0)
+            gain += 2;
+        fg[0] = gain + (g->subgain_2c[0] << 3);
+        fg[1] = gain + (g->subgain_2c[1] << 3);
+        fg[2] = gain + (g->subgain_2c[2] << 3);
+        for (i = 0; i < 2; i++) {
+            XkHuff* h = &g_642e78[g->tsel_20[i]];
+            int lp;
+            for (lp = (int)l[i] / 2; lp != 0; lp--) {
+                int x, y;
+                short t;
+                short* val;
+                if (mc-- == 0) {
+                    if (!isshort && cb == lim) {
+                        isshort = 1;
+                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                        scf = g->sfs_54[3];
+                    }
+                    if (isshort) {
+                        v = fg[lwin][*scf++ << shift];
+                        if (++lwin == 3)
+                            lwin = 0;
+                    } else
+                        v = gain[*scf++ << shift];
+                    mc = m->width_4 / 2 - 1;
+                    cb++;
+                    xrpnt = xr + m->xr_8;
+                    m++;
+                }
+                val = h->table_4;
+                while ((t = *val++) < 0) {
+                    if (XK_BIT(b))
+                        val -= t;
+                    part2remain--;
+                }
+                x = t >> 4;
+                y = t & 0xf;
+                if (x != 0) {
+                    if (x == 15) {
+                        x += sub_5F32C0(b, h->linbits_0);
+                        part2remain -= h->linbits_0;
+                    }
+                    if (XK_BIT(b))
+                        *xrpnt = -(g_639810[x] * v);
+                    else
+                        *xrpnt = g_639810[x] * v;
+                    part2remain--;
+                } else
+                    *xrpnt = 0;
+                xrpnt += step;
+                if (y != 0) {
+                    if (y == 15) {
+                        y += sub_5F32C0(b, h->linbits_0);
+                        part2remain -= h->linbits_0;
+                    }
+                    if (XK_BIT(b))
+                        *xrpnt = -(g_639810[y] * v);
+                    else
+                        *xrpnt = g_639810[y] * v;
+                    part2remain--;
+                } else
+                    *xrpnt = 0;
+                xrpnt += step;
+            }
+        }
+        {
+            XkHuff* h = &g_642f78[g->c1t_50];
+            for (i = l3 / 4; i != 0 && part2remain > 0; i--) {
+                int a;
+                short* val = h->table_4;
+                while ((a = *val++) < 0) {
+                    if (XK_BIT(b))
+                        val -= a;
+                    part2remain--;
+                }
+                if (mc-- == 0) {
+                    if (!isshort && cb == lim) {
+                        isshort = 1;
+                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                        scf = g->sfs_54[3];
+                    }
+                    if (isshort) {
+                        v = fg[lwin][*scf++ << shift];
+                        if (++lwin == 3)
+                            lwin = 0;
+                    } else
+                        v = gain[*scf++ << shift];
+                    mc = m->width_4 / 2 - 1;
+                    cb++;
+                    xrpnt = xr + m->xr_8;
+                    m++;
+                }
+                if (a & 8) {
+                    if (XK_BIT(b))
+                        *xrpnt = -v;
+                    else
+                        *xrpnt = v;
+                    part2remain--;
+                } else
+                    *xrpnt = 0;
+                xrpnt += step;
+                if (a & 4) {
+                    if (XK_BIT(b))
+                        *xrpnt = -v;
+                    else
+                        *xrpnt = v;
+                    part2remain--;
+                } else
+                    *xrpnt = 0;
+                xrpnt += step;
+                if (mc-- == 0) {
+                    if (!isshort && cb == lim) {
+                        isshort = 1;
+                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                        scf = g->sfs_54[3];
+                    }
+                    if (isshort) {
+                        v = fg[lwin][*scf++ << shift];
+                        if (++lwin == 3)
+                            lwin = 0;
+                    } else
+                        v = gain[*scf++ << shift];
+                    mc = m->width_4 / 2 - 1;
+                    cb++;
+                    xrpnt = xr + m->xr_8;
+                    m++;
+                }
+                if (a & 2) {
+                    if (XK_BIT(b))
+                        *xrpnt = -v;
+                    else
+                        *xrpnt = v;
+                    part2remain--;
+                } else
+                    *xrpnt = 0;
+                xrpnt += step;
+                if (a & 1) {
+                    if (XK_BIT(b))
+                        *xrpnt = -v;
+                    else
+                        *xrpnt = v;
+                    part2remain--;
+                } else
+                    *xrpnt = 0;
+                xrpnt += step;
+            }
+        }
+        for (;;) {
+            if (mc-- == 0) {
+                if (!isshort && cb == lim) {
+                    isshort = 1;
+                    m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                }
+                if (m->start_0 < 0)
+                    break;
+                mc = m->width_4 / 2 - 1;
+                cb++;
+                xrpnt = xr + m->xr_8;
+                m++;
+            }
+            *xrpnt = 0;
+            xrpnt += step;
+            *xrpnt = 0;
+            xrpnt += step;
+        }
+    } else {
+        int* pretab = g->pre_48 != 0 ? g_637818 : g_637870;
+        int* scf = g->sfl_f0;
+        float* gain = g_639808 - g->gain_c;
+        XkSfb* m;
+        if (s->ms_584 != 0)
+            gain += 2;
+        m = g_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
+        for (i = 0; i < 3; i++) {
+            XkHuff* h = &g_642e78[g->tsel_20[i]];
+            int lp;
+            for (lp = (int)l[i] / 2; lp != 0; lp--) {
+                int x, y;
+                short t;
+                short* val;
+                if (mc-- == 0) {
+                    mc = m->width_4 / 2 - 1;
+                    m++;
+                    v = gain[(*scf++ + *pretab++) << shift];
+                }
+                val = h->table_4;
+                while ((t = *val++) < 0) {
+                    if (XK_BIT(b))
+                        val -= t;
+                    part2remain--;
+                }
+                x = t >> 4;
+                y = t & 0xf;
+                if (x != 0) {
+                    if (x == 15) {
+                        x += sub_5F32C0(b, h->linbits_0);
+                        part2remain -= h->linbits_0;
+                    }
+                    if (XK_BIT(b))
+                        *xrpnt++ = -(g_639810[x] * v);
+                    else
+                        *xrpnt++ = g_639810[x] * v;
+                    part2remain--;
+                } else
+                    *xrpnt++ = 0;
+                if (y != 0) {
+                    if (y == 15) {
+                        y += sub_5F32C0(b, h->linbits_0);
+                        part2remain -= h->linbits_0;
+                    }
+                    if (XK_BIT(b))
+                        *xrpnt++ = -(g_639810[y] * v);
+                    else
+                        *xrpnt++ = g_639810[y] * v;
+                    part2remain--;
+                } else
+                    *xrpnt++ = 0;
+            }
+        }
+        {
+            XkHuff* h = &g_642f78[g->c1t_50];
+            for (i = l3 / 4; i != 0 && part2remain > 0; i--) {
+                int a;
+                short* val = h->table_4;
+                while ((a = *val++) < 0) {
+                    if (XK_BIT(b))
+                        val -= a;
+                    part2remain--;
+                }
+                if (mc-- == 0) {
+                    mc = m->width_4 / 2 - 1;
+                    m++;
+                    v = gain[(*scf++ + *pretab++) << shift];
+                }
+                if (a & 8) {
+                    if (XK_BIT(b))
+                        *xrpnt++ = -v;
+                    else
+                        *xrpnt++ = v;
+                    part2remain--;
+                } else
+                    *xrpnt++ = 0;
+                if (a & 4) {
+                    if (XK_BIT(b))
+                        *xrpnt++ = -v;
+                    else
+                        *xrpnt++ = v;
+                    part2remain--;
+                } else
+                    *xrpnt++ = 0;
+                if (mc-- == 0) {
+                    mc = m->width_4 / 2 - 1;
+                    m++;
+                    v = gain[(*scf++ + *pretab++) << shift];
+                }
+                if (a & 2) {
+                    if (XK_BIT(b))
+                        *xrpnt++ = -v;
+                    else
+                        *xrpnt++ = v;
+                    part2remain--;
+                } else
+                    *xrpnt++ = 0;
+                if (a & 1) {
+                    if (XK_BIT(b))
+                        *xrpnt++ = -v;
+                    else
+                        *xrpnt++ = v;
+                    part2remain--;
+                } else
+                    *xrpnt++ = 0;
+            }
+        }
+        i = &s->ch[ch].xr_0[576] - xrpnt;
+        *count = i / 18;
+        for (i /= 2; i > 0; i--) {
+            *xrpnt++ = 0;
+            *xrpnt++ = 0;
+        }
+    }
+    if (part2remain > 0) {
+        while (part2remain >= 32) {
+            sub_5F32C0(b, 32);
+            part2remain -= 32;
+        }
+        if (part2remain != 0)
+            sub_5F32C0(b, part2remain);
+    } else if (part2remain < 0) {
+        while (part2remain <= -32) {
+            sub_5F3290(b, 32);
+            part2remain += 32;
+        }
+        if (part2remain != 0)
+            sub_5F3290(b, -part2remain);
     }
 }
 
