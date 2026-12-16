@@ -4026,6 +4026,7 @@ public:
 };
 // WIP: 144 instructions differ (was 150; permute: if_negate_swap drag branch, removed parens around y condition, reordered m/edge declarations, swapped drag_x/drag_y stores, temp tmp1=pick.x; cleaned pads). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 33/34 = bug fixed: the permuter's `int tmp1 = pick.x` truncated the float x passed to sel_1a4->Move_38 (extra _ftol + fild); pick.x goes straight in, call counts now equal (144 -> 149)
+// WIP: 144 instructions differ (was 149; permute: temp tmp1=pick.x kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
@@ -4150,7 +4151,8 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         } else if (m == 4) {
             if (((ViewWorldScroll*)world)->sel_1a4 &&
                 Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
-                ((ViewWorldScroll*)world)->sel_1a4->Move_38(pick.x, pick.y, 0);
+                int tmp1 = pick.x;
+                ((ViewWorldScroll*)world)->sel_1a4->Move_38(tmp1, pick.y, 0);
                 ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
                 unsigned char ok;
                 if (s->f18)
