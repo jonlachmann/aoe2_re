@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 751 matched, 64 left to match (61 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 753 matched, 62 left to match (59 of them WIP), 65 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (64)
+## Left to match (62)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -61,17 +61,15 @@
 | 726 | `sub_492F80` | 57 | WIP | 5_start_game_to_match | Obs_496480::AddPts_492F80 |
 | 733 | `sub_56E5E0` | 12 | WIP | 5_start_game_to_match | C_vt629B74::Update_56E5E0 |
 | 746 | `sub_560E10` | 1188 | WIP | 5_start_game_to_match | C_cluster_55FA40::Map_560E10 |
-| 792 | `sub_59F7F0` | 48 | WIP | 5_start_game_to_match | C_vt62B5A0::CanAfford_59F7F0 |
 | 827 | `sub_48D580` | 28 | WIP | 5_start_game_to_match | C_vt61CE24::CanStand_48D580 |
 | 829 | `sub_403A40` | 2 | WIP | 5_start_game_to_match | C_vt61C800::SetState_403A40 |
-| 831 | `sub_4153F0` | 1 | WIP | 5_start_game_to_match | C_vt61D890::PickExploreTile_4153F0 |
 | 834 | `sub_55E710` | 1 | WIP | 5_start_game_to_match | V55E710::Spot_55E710 |
 | 845 | `sub_484BE0` | 12 | WIP | 5_start_game_to_match | C_cluster_483790::InRange_484BE0 |
 | 849 | `sub_4851C0` | 2 | WIP | 5_start_game_to_match | C_cluster_483790::Corner_4851C0 |
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (751)
+## Matched (753)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -751,6 +749,7 @@
 | 789 | `sub_553C60` | 108 | MATCH | 5_start_game_to_match | Fact_553C60 |
 | 790 | `sub_5561C0` | 12 | MATCH | 5_start_game_to_match | Fact_5561C0 |
 | 791 | `sub_554110` | 48 | MATCH | 5_start_game_to_match | Fact_554110 |
+| 792 | `sub_59F7F0` | 48 | MATCH | 5_start_game_to_match | C_vt62B5A0::CanAfford_59F7F0 |
 | 793 | `sub_5553A0` | 24 | MATCH | 5_start_game_to_match | Fact_5553A0 |
 | 794 | `sub_556490` | 12 | MATCH | 5_start_game_to_match | Fact_556490 |
 | 795 | `sub_554D30` | 12 | MATCH | 5_start_game_to_match | Fact_554D30 |
@@ -783,6 +782,7 @@
 | 826 | `sub_416100` | 2 | MATCH | 5_start_game_to_match | C_vt61D890::MoveTo_416100 |
 | 828 | `sub_495260` | 3 | MATCH | 5_start_game_to_match | Path_496480_Sys::Grow_495260 |
 | 830 | `sub_587DC0` | 1 | MATCH | 5_start_game_to_match | C_vt62A544::Notify_587DC0 |
+| 831 | `sub_4153F0` | 1 | MATCH | 5_start_game_to_match | C_vt61D890::PickExploreTile_4153F0 |
 | 832 | `sub_413510` | 1 | MATCH | 5_start_game_to_match | C_vt61D890::ForwardNotify_413510 |
 | 833 | `sub_413540` | 1 | MATCH | 5_start_game_to_match | C_vt61D890::Notify_413540 |
 | 835 | `sub_5606A0` | 1 | MATCH | 5_start_game_to_match | sub_5606A0 |

@@ -880,7 +880,7 @@ void sub_59F490();  // size 112, calls 1, matched, module sim
 void sub_59F500();  // size 427, calls 1, matched, module sim
 void sub_59F6B0();  // size 85, calls 1, matched, module sim
 void sub_59F750();  // size 85, calls 1, matched, module sim
-void sub_59F7F0();  // size 396, calls 0, wip, module sim
+void sub_59F7F0();  // size 396, calls 0, matched, module sim
 void sub_59F980();  // size 117, calls 1, matched, module sim
 void sub_59FA00();  // size 85, calls 0, matched, module sim
 void sub_59FA60();  // size 34, calls 1, matched, module sim

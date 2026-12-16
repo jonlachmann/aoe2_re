@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2134 matched, 139 left to match (134 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2136 matched, 137 left to match (132 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (139)
+## Left to match (137)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -102,7 +102,6 @@
 | 1932 | `sub_5D1D70` | 1452 | WIP | 5_start_game_to_match | C_cluster_5C30C0::UpdateMost_5D1D70 |
 | 1936 | `sub_56E5E0` | 26 | WIP | 5_start_game_to_match | C_vt629B74::Update_56E5E0 |
 | 1965 | `sub_560E10` | 2540 | WIP | 5_start_game_to_match | C_cluster_55FA40::Map_560E10 |
-| 2020 | `sub_59F7F0` | 112 | WIP | 5_start_game_to_match | C_vt62B5A0::CanAfford_59F7F0 |
 | 2077 | `sub_575F30` | 484 | WIP | 5_start_game_to_match | C_vt629C5C::Plan_575F30 |
 | 2108 | `sub_54FED0` | 484 | WIP | 5_start_game_to_match | C_cluster_5502B0_54FED0::Next_54FED0 |
 | 2130 | `sub_550C70` | 2 | WIP | 5_start_game_to_match | T6296A0List::M_550C70 |
@@ -140,13 +139,12 @@
 | 2469 | `sub_401930` | 160 | WIP | 5_start_game_to_match | C_vt61C524::Update_401930 |
 | 2479 | `sub_585060` | 7 | WIP | 5_start_game_to_match | C_vt62A0C0::Notify_585060 |
 | 2490 | `sub_48CC70` | 22 | WIP | 5_start_game_to_match | C_vt61CE24::Turn_48CC70 |
-| 2494 | `sub_4153F0` | 4 | WIP | 5_start_game_to_match | C_vt61D890::PickExploreTile_4153F0 |
 | 2499 | `sub_55E710` | 4 | WIP | 5_start_game_to_match | V55E710::Spot_55E710 |
 | 2531 | `sub_534940` | 1 | WIP | 5_start_game_to_match | C_vt627428::M_534940 |
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2134)
+## Matched (2136)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1807,6 +1805,7 @@
 | 2017 | `sub_551480` | 26 | MATCH | 5_start_game_to_match | sub_551480 |
 | 2018 | `sub_553C60` | 234 | MATCH | 5_start_game_to_match | Fact_553C60 |
 | 2019 | `sub_5561C0` | 26 | MATCH | 5_start_game_to_match | Fact_5561C0 |
+| 2020 | `sub_59F7F0` | 112 | MATCH | 5_start_game_to_match | C_vt62B5A0::CanAfford_59F7F0 |
 | 2021 | `sub_55F170` | 6 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Find_55F170 |
 | 2022 | `sub_56C0A0` | 6 | MATCH | 5_start_game_to_match | C_vt6299CC::Pick_56C0A0 |
 | 2023 | `sub_556490` | 28 | MATCH | 5_start_game_to_match | Fact_556490 |
@@ -2234,6 +2233,7 @@
 | 2491 | `sub_48CBC0` | 22 | MATCH | 5_start_game_to_match | C_vt61CE24::Diff_48CBC0 |
 | 2492 | `sub_5845D0` | 3 | MATCH | 5_start_game_to_match | C_vt629EF4::Notify_5845D0 |
 | 2493 | `sub_587DC0` | 4 | MATCH | 5_start_game_to_match | C_vt62A544::Notify_587DC0 |
+| 2494 | `sub_4153F0` | 4 | MATCH | 5_start_game_to_match | C_vt61D890::PickExploreTile_4153F0 |
 | 2495 | `sub_403DC0` | 5 | MATCH | 5_start_game_to_match | C_vt61C62C::D_403DC0 |
 | 2496 | `sub_540780` | 5 | MATCH | 5_start_game_to_match | C_cluster_403DC0::M_540780 |
 | 2497 | `sub_413510` | 4 | MATCH | 5_start_game_to_match | C_vt61D890::ForwardNotify_413510 |

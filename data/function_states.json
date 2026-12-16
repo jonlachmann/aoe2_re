@@ -6226,7 +6226,7 @@
   "size": 694,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/C_vt61D890.cpp"
   ],
@@ -24038,7 +24038,7 @@
   "size": 978,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/C_cluster_465B10.cpp"
   ],
@@ -25839,7 +25839,7 @@
   "size": 916,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/C_vt620A64.cpp"
   ],
@@ -57881,7 +57881,7 @@
   "size": 302,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/C_vt627428.cpp"
   ],
@@ -75163,7 +75163,7 @@
   "size": 396,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/C_vt62B5A0.cpp"
   ],
