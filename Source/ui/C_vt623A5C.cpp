@@ -106,6 +106,7 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // [eax],al` lines are the jump table: the real miss is ~7 lines).
 // W9-5: ralog: with an `int v` local, v gets ecx (prio 56) and no #-1 constant
 // candidate exists at all; the original's edi=-1 needs >=3 weighted -1 uses. Park.
+// Parked 2026-12-16: 7 diff (jump-table noise ~16 lines), edi=-1 needs >=3 weighted -1 uses; named -1/local/table forms tried.
 WIP_FUNC(0x4C9C30)
 void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
 {

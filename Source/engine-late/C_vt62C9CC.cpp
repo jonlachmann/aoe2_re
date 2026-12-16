@@ -2891,6 +2891,7 @@ done:
 // W8-5 ralog: the loop-1 cursor o and the players_4c temp tie at prio 36, o
 // colours first (tie 270 vs 252) and takes ecx. No change from: count = 0
 // first, no pl local, a list local, a separate cursor for loop 1.
+// Parked 2026-12-16: 8 diff, pl needs +1 priority over o (odd delta, live-through odd N); what-if +1 only, source variants failed.
 extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
 extern char* __cdecl strtok_5FE735(char* s, const char* delim);
 #ifndef MATCHED_NATIVE

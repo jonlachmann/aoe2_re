@@ -2673,21 +2673,19 @@ char C_vt62B5A0::Cmd_59F750(unsigned char a)
 // WIP: 1-byte diff: original re-reads type_04 for the == 0x50 test (cmp byte
 // [eax+4] twice), ours caches it in dl. Tried split ifs, a local, a second
 // struct view, masters_74[id] re-index, permute.py (no gain).
-// W7-8: a TU-local view (char / unsigned char type_04) for either test does
-// not stop the CSE.
-// W8-5: an inline IsObj(m) helper for the first test and a one-case switch
-// for the 0x50 test: still CSE'd. Park candidate.
-WIP_FUNC(0x59F7F0)
+// W7-8: a TU-local view does not stop the CSE; declaring m after the first
+// guard and reading masters_74[id] directly in it prevents it (0x50 re-read).
+MATCH_FUNC(0x59F7F0)
 char C_vt62B5A0::CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6)
 {
     if (why)
         *why = -1;
-    TB5Proto* m = masters_74[id];
-    if (!m || m->type_04 < 0x46) {
+    if (!masters_74[id] || masters_74[id]->type_04 < 0x46) {
         if (why)
             *why = -1;
         return 0;
     }
+    TB5Proto* m = masters_74[id];
     if (m->type_04 == 0x50 && m->upgrade_1f8 != -1 && masters_74[m->upgrade_1f8])
         m = masters_74[m->upgrade_1f8];
     for (int i = 0; i < 3; i++) {

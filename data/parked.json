@@ -1762,5 +1762,95 @@
   "tried": "same as 0x48D580; not retried",
   "diff": 4,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x48CF00": {
+  "file": "Source/app/C_vt61CE24.cpp",
+  "parked": "2026-12-16",
+  "attempts": "16",
+  "remaining": "2 diff: int temp of (float)i spills to fn slot [1c] not pz slot [28]",
+  "tried": "(float)i fixed add coalescing 4->2; fn/i/px/py/pz declaration and assignment orders tried; fn before px fixes slot but rotates px/py/pz loads",
+  "diff": 5,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x45AB50": {
+  "file": "Source/ui/C_TribePopUpHelp.cpp",
+  "parked": "2026-12-16",
+  "attempts": "19 compiles",
+  "remaining": "19 diff: yb prio46 takes eax before y prio28, need y first (edx)",
+  "tried": "9 local/expr forms, th/lim locals, ternary args, inline helpers, permute climb 10",
+  "diff": 19,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5A6030": {
+  "file": "Source/sim/C_tpnl_btn.cpp",
+  "parked": "2026-12-16",
+  "attempts": "15 compiles",
+  "remaining": "12 diff: 2nd Draw [204] read lands in edi not edx (scheduling)",
+  "tried": "operand order, ternary, inline helper, else-first, compare flip, param types",
+  "diff": 12,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4C9C30": {
+  "file": "Source/ui/C_vt623A5C.cpp",
+  "parked": "2026-12-16",
+  "attempts": "18 compiles",
+  "remaining": "7 diff: edi=-1 register needs >=3 weighted -1 uses; v prio56 ecx",
+  "tried": "named -1 local, -1<v, v!= -1&&, function-scope v, terrain temps, int* table local, recs[g] replace_144",
+  "diff": 7,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5CF1F0": {
+  "file": "Source/engine-late/C_vt62C9CC.cpp",
+  "parked": "2026-12-16",
+  "attempts": "14 compiles",
+  "remaining": "8 diff: pl needs +1 priority over o (odd delta)",
+  "tried": "what-if confirms exact +1 only; count=0 first, no pl local, list local, separate loop-1 cursor",
+  "diff": 8,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x4B5320": {
+  "file": "Source/ui/C_pnl_inp.cpp",
+  "parked": "2026-12-16",
+  "attempts": "30",
+  "remaining": "pure colour order: src >= 60 or s <= 50",
+  "tried": "what-if: src=60 matches, s=50 breaks 0x4BAF80; src< s fixes cmp operand (20); srcfirst 5 (selection differs); Rule2 s split no change; natural src priority lever not found",
+  "diff": 21,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x528570": {
+  "file": "Source/sim/C_vt627094.cpp",
+  "parked": "2026-12-16",
+  "attempts": "30",
+  "remaining": "mostly colour order: forcing area 25 -> 11",
+  "tried": "what-if autowhatif: no single reorder matches (area->123 or bx->41 still 11); residual first bar sub vs add and second bar sy0/sx0 loads after idiv (by2/parens/+ -12 variants no change)",
+  "diff": 11,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x432470": {
+  "file": "Source/game/C_global_66451C.cpp",
+  "parked": "2026-12-16",
+  "attempts": "30",
+  "remaining": "11 diff: +0x155 byte widen/player reg swap and loop-end count reload reg",
+  "tried": "casts/direct inline/helper p variants unchanged 11; named player local no extra round-robin pick (W10); need extra rr pick at L6518",
+  "diff": 11,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x430170": {
+  "file": "Source/game/C_global_66451C.cpp",
+  "parked": "2026-12-16",
+  "attempts": "30",
+  "remaining": "24 diff: second scan row/key reg swap and ^0 arm zero cached in edi",
+  "tried": "autowhatif: no single reorder matches (found->18/23 still 24); W10 row temp prio 36 < key 40; shared/separate pointer, indexed loops, base local, compare forms, field_1bb4=found (67) tried",
+  "diff": 24,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x57D850": {
+  "file": "Source/sim/C_vt629C5C.cpp",
+  "parked": "2026-12-16",
+  "attempts": "23",
+  "remaining": "2 diff: lea [ecx+0x20] hoisted before cmp eax,ecx/jl in GrowT ternary",
+  "tried": "t2 cap32 pre-branch gives nc=ebx/p=edi and only scheduling diff; cap32 after branch variants t9-t15 give 16 diff (+16 bytes, add ecx/mov ebx or role swap); shared helper _nc$/_p$ forcing breaks ~10 TU neighbors; earlier helper/loop/inlining variants",
+  "diff": 10,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

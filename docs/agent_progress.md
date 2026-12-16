@@ -30,3 +30,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-15 | (waves 8-11) | 6646 | 4 Claude agent waves: +~70 MATCH, 13 logic bugs fixed in WIP bodies, 207 parked; lessons in docs/matching.md |
 | 2026-12-15 | (this commit) | 6653 | Colour-order study: Rules 1-2 (+7), what-if tools in Scripts/c2/whatif, 14 WIPs reopened (data/reopened.json) |
 | 2026-12-15 | (this commit) | 6656 | Matching: gfx/app +3 MATCH (0x467310, 0x470EA0, 0x4153F0); parked 0x447E00, 0x4C3110, 0x4B1E60, 0x577200, 0x52B110, 0x440A20, 0x48D580, 0x48D680; fact: inline tx/ty casts keep the tx spill across the ty ftol in 0x4153F0 |
+| 2026-12-16 | (this commit) | 6658 | Matching: sim +2 MATCH (0x530770, 0x59F7F0); parked 0x57D850 (GrowT ternary diff 2 scheduling) + prior parked WIPs; fact: direct world-field re-read for t fixes Make_1c CSE in 0x530770; split guard raw masters read before local fixes type re-read in 0x59F7F0 |

@@ -6575,19 +6575,16 @@ struct T530770Game { char pad_00[0x41c]; T530770World* world_41c; };
 extern T530770Pile* g_74098c;
 class T538140Call { public: void M_538140(); };
 static inline T530770Type* Type530770(T530770World* w, short id) { return w->list_4c[0]->types_74[id]; }
-// W7-6: function-scope r/i: no change; SymPad scan 0..63: no change.
 // W10: typed cost[i] with .type read twice (no r local) gives the original
-// loop shape (IV 0, bx for the type, no master+i CSE); left: the original
-// re-reads w->list_4c[0] for Make_1c's first arg where ours CSEs it with the
-// type lookup (helper or direct spelling alike), and the eax/ecx/edx rotation
-// in the loop that follows from it.
-WIP_FUNC(0x530770)
+// loop shape; computing t directly from g_6645c4 while keeping the local w for
+// Make_1c's first arg stops the list_4c[0] CSE and gives the original reload.
+MATCH_FUNC(0x530770)
 void C_vt627428::M_530770()
 {
     short id = *(short*)((char*)master_08 + 0x20c);
     if (id != -1 && !field_1A4) {
         T530770World* w = ((T530770Game*)g_6645c4)->world_41c;
-        T530770Type* t = Type530770(w, id);
+        T530770Type* t = ((T530770Game*)g_6645c4)->world_41c->list_4c[0]->types_74[id];
         if (t) {
             g_74098c = t->Make_1c(w->list_4c[0], world_x_38, world_y_3c, world_z_40);
             if (g_74098c) {

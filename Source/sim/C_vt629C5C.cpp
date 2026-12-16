@@ -4282,17 +4282,15 @@ int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
 
 // 0x57D850 — order the unit to (x, y) (0x57BED0) or to attack target
 // (order 0x2BC), marking the a/b waypoints (16-byte x/y records) first.
-// WIP: only the inlined +0xCC8 Grow differs. The local Grow_57D850 below
-// (`nc = cap + 32; if (nc <= n) nc = n;`) gives the original's "lea; cmp; jg;
-// mov" shape (the header's ternary gives "add ecx; mov ebx,ecx"); left: ebx/edi
-// swapped between nc and the new buffer (orig nc=ebx). Tried p-first decl,
-// split/merged helper, store order, cond flips, waypoint loop forms, manual
-// inlining (worse).
-// W10: the header list_cc8.AddUnique (ternary Grow, as in MATCH 0x57DAC0) gets the
-// nc=ebx/p=edi roles right (15 diff); left: the cap+32 temp takes ecx (`add ecx,0x20;
-// mov ebx,ecx`) because ralog gives it `own ecx-2 ebx-1` (in 0x57DAC0 only ebx-1).
-// The if-form gives nc prio 31 > p 23 (orig needs nc < p). Tried: NewCap helper,
-// Max helper (roles right, shape wrong), goto/|| single `nc = n` (45), inverted test.
+// WIP (parked): only the inlined +0xCC8 Grow differs. Target-local GrowT with
+// `int cap32 = l.cap + 32; nc = (cap32 > n) ? cap32 : n;` gets nc=ebx/p=edi and
+// only 2 diff: the lea [ecx+0x20] is hoisted before cmp eax,ecx/jl (orig computes
+// it after the branch). Moving cap32 into the else branch (block-scoped or
+// assigned after the branch) keeps the lea after the branch but swaps roles or
+// adds ecx/mov ebx (16 diff, +16 bytes). Tried earlier: p-first decl, split/merged
+// helper, store order, cond flips, waypoint loop forms, manual inline, NewCap/Max
+// helper, goto/||, inverted test. Shared helper priority forcing (_nc$/_p$) fixes
+// target but breaks ~10 TU neighbors.
 struct T57D850Pt { float x; float y; int f8; int fc; };
 #ifndef MATCHED_NATIVE
 static inline void Grow_57D850(T629C5CList& l, int n)

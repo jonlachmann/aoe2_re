@@ -268,6 +268,7 @@ int C_tpnl_btn::HoverHit_5A5EF0(int x, int y)
 // ebx/ebp also fixes the text block's out-of-line layout).
 // W8: ralog -l: the 2nd Draw's [204] read lands in edi because eax/ecx/edx are all taken by the
 // preloaded args (scheduling, not colouring); not retried. Park candidate.
+// Parked 2026-12-16: 12 diff, 2nd Draw [204] read lands in edi not edx; operand/ternary/helper/focus/param forms tried.
 WIP_FUNC(0x5A6030)
 void C_tpnl_btn::draw_5A6030()
 {

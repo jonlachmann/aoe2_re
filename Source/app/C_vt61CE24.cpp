@@ -1476,6 +1476,7 @@ void C_vt61CE24::SyncFacing_48CE80()
 // RA coalescing the result into dying snd, not operand order. snd's id moved
 // to 5 (early `snd = 0`), `snd += newT`: no change.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// Parked 2026-12-16: 2 diff, int temp of (float)i spills to fn slot [esp+1c] not pz slot [esp+28]; fn/i/px/py/pz decl/assign orders tried (fn before px fixes slot but rotates px/py/pz loads).
 WIP_FUNC(0x48CF00)
 float C_vt61CE24::SetLocation_48CF00(float x, float y, float z)
 {
