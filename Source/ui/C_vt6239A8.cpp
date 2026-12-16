@@ -1785,13 +1785,14 @@ char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
 // four tables with 1.0f/1/0/-1 and record the category at +0x2F650[row];
 // afterwards switch on (category - 0x52) to fill one table from the
 // +0x2F97C command pair or the +0x2F7E0/+0x2F7E4 value pair.
-// WIP: logic exact; 544 vs 524 bytes is register-allocation/scheduling — the
+// Left: logic exact; 544 vs 524 bytes is register-allocation/scheduling — the
 // original keeps i in eax and -1 in edi (or edi,-1), ours keeps i in edx and
 // folds -1/-1 immediates with 1 hoisted in eax; final row store reload order
 // also differs. permute.py 6 rounds/60 variants kept 71 diff lines.
 // W7: ralog: the constant 1 (own eax:-1 from the `mov al,1` exits) takes eax
 // and pushes i into edx; the original keeps 1 as an immediate and i in eax.
 // bool return, 1u/short store, literal -1, single-exit: no change.
+// WIP: 51 instructions differ (was 55; permute: swapped independent field stores at +0x2F64C/+0x23C30 and +0x15D8/+0x13F8).
 WIP_FUNC(0x4C94B0)
 char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {
@@ -1803,16 +1804,16 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
             return 1;
         }
         int row = *(int*)((char*)this + 0x23c30);
-        *(int*)((char*)this + 0x2f64c) = row;
         *(int*)((char*)this + 0x23c30) = row + 1;
+        *(int*)((char*)this + 0x2f64c) = row;
         int i;
         int neg = -1;
         for (i = 0; i < 0x28; i++)
         {
-            *(int*)((char*)this + 0x15d8 +
-                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0x3f800000;
             *(int*)((char*)this + 0x13f8 +
                 (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 1;
+            *(int*)((char*)this + 0x15d8 +
+                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0x3f800000;
             *(int*)((char*)this + 0x1498 +
                 (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0;
             *(int*)((char*)this + 0x1538 +

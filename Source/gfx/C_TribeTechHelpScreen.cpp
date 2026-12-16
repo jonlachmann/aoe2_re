@@ -2304,13 +2304,14 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
 // (width + 3) per column), row cell x (row slot * (width + 3) + sub slot *
 // cell width), then the y of every marked column / unit-tech cell from its
 // age band (0x456B10) and depth, and each row's first used cell.
-// WIP: ~79 diff lines; loops 1-3 and 5 exact apart from the frame. In the
+// Left: ~79 diff lines; loops 1-3 and 5 exact apart from the frame. In the
 // cell-y loop the original keeps r and r*0xCD0 (the loop test) in memory, the
 // k counter counting down in memory, and two cell induction variables (edi
 // for the reads, ebx + ebp for the f284 store); ours has one and keeps r/k in
 // registers (frame 0x10 vs 0x18). Index shapes (cell[0][r*5+k], cell pointer)
 // canonicalise to the same code. The `c < 0 ? 0.0 : (float)...` ternaries
 // reproduce the fld/fild join.
+// WIP: 51 instructions differ (was 53; permute: split reassigned loop counters i and k into i_s1/k_s1).
 WIP_FUNC(0x455930)
 void C_TribeTechHelpScreen::M_455930()
 {
@@ -2320,13 +2321,15 @@ void C_TribeTechHelpScreen::M_455930()
     M_456840();
     int last = cols_7fc[0].id_4;
     ff04 = 0x14;
-    for (i = 0; i < colCount_7f8; i++) {
-        if (last != cols_7fc[i].id_4) {
+    int i_s1 = i;
+    for (i_s1 = 0; i_s1 < colCount_7f8; i_s1++) {
+        if (last != cols_7fc[i_s1].id_4) {
             ff04 += 0x14;
-            last = cols_7fc[i].id_4;
+            last = cols_7fc[i_s1].id_4;
         }
-        cols_7fc[i].f290 = (fe4c + 3) * i + ff04 + ff08;
+        cols_7fc[i_s1].f290 = (fe4c + 3) * i_s1 + ff04 + ff08;
     }
+    i = i_s1;
     int lastB = rows_804[0].fc;
     ff04 = 0x14;
     for (i = 0; i < rowCount_800; i++) {
@@ -2353,13 +2356,15 @@ void C_TribeTechHelpScreen::M_455930()
                 off = rows_804[i].f14 * (fe48 + 8);
             else
                 off = 0;
-            for (k = 0; k < 5; k++) {
-                int kind = rows_804[i].cell[r][k].kind_204;
+            int k_s1 = k;
+            for (k_s1 = 0; k_s1 < 5; k_s1++) {
+                int kind = rows_804[i].cell[r][k_s1].kind_204;
                 if (kind == 4 || kind == 3 || kind == 5) {
-                    int c2 = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].cell[r][k].f1f8));
-                    rows_804[i].cell[r][k].f284 = (int)(((c2 < 0 ? g_61c584 : (float)((rows_804[i].cell[r][k].f1f4 - 1) * (fe50 + 8)) + off) + g_61e690) * fdd8 + feec[c2]);
+                    int c2 = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].cell[r][k_s1].f1f8));
+                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_61c584 : (float)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_61e690) * fdd8 + feec[c2]);
                 }
             }
+            k = k_s1;
         }
     }
     for (i = 0; i < rowCount_800; i++) {

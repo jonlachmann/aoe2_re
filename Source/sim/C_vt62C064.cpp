@@ -1056,6 +1056,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // (+0x198), >= 2, with the fractional rest carried; clipped to the graph; the
 // last row takes the remaining height when any row below it is non-empty. The
 // record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
+// WIP: 8 instructions differ (was 55; permute: inlined cols_1d8, reordered n/hi declarations, swapped hi++ before acc -= 1.0f). Left: frame spill/field_14 load scheduling and extra fxch.
 WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
 // W11-2: 81: `hi = bottom - y; break;` inside the k loop gives the original's threaded exits (both
 // exits skip the after-loop test). Left: original keeps cols in edx through the k loop (reload at the
@@ -1070,11 +1071,10 @@ int C_vt62C064::ColumnBars_5AF320(int col, int x)
     float gh = (float)bottom_198;
     int y = 0;
     for (int p = 1; p < lastPlayer_1c8; p++) {
-        int cols = cols_1d8;
         S5B0910** items = items_1e0;
-        S5B0910* r = items[(p - 1) * cols + col];
-        int hi;
+        S5B0910* r = items[(p - 1) * cols_1d8 + col];
         int n = r->field_14;
+        int hi;
         if (n <= 0)
             hi = 0;
         else {
@@ -1087,8 +1087,8 @@ int C_vt62C064::ColumnBars_5AF320(int col, int x)
             else {
                 acc += v - hi;
                 if (acc >= 1.0) {
-                    acc -= 1.0f;
                     hi++;
+                    acc -= 1.0f;
                 }
             }
             if (y + hi > bottom_198) {
@@ -1100,7 +1100,7 @@ int C_vt62C064::ColumnBars_5AF320(int col, int x)
         int k = lastPlayer_1c8 - 1;
         if (p == k) {
             for (; k >= 1; k--) {
-                int v = items[(k - 1) * cols + col]->field_14;
+                int v = items[(k - 1) * cols_1d8 + col]->field_14;
                 if (0 < v) {
                     hi = bottom_198 - y;
                     break;
