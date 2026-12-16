@@ -4901,6 +4901,7 @@ public:
 static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
 // WIP: 294 instructions differ (was 481; permute: temps tmp1/tmp2/tmp3 chained x2/y3 assignments, comm swaps tx==-1.0f, paren remove ty cond, paren px*2, paren e, compound expand s-=px, split reassigned s into s_s1/s_s2; cleaned pads, dead split init/restores, e paren; kept temps and px paren for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x54 vs ours 0x64)
+// WIP: 278 instructions differ (was 294; permute: parens around rx*2 and world_y_3c+ry, split reassigned s->s_s4 in loop, swapped y0/x1 end assignments kept for gain; cleaned neutral fp1/tmp4, pad1, s_s3 split, comm swaps py*2, i==2 paren, restored cond paren). Left: register/scheduling differences.
 WIP_FUNC(0x532030)
 char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
@@ -4997,7 +4998,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
                         return 1;
             }
             if (!f2) {
-                e = rx * 2 + px * 2 + x3;
+                e = (rx * 2) + px * 2 + x3;
                 float s_s1;
                 for (s_s1 = x3 + rx; s_s1 < e; s_s1 += px)
                     if (FindSpot_532B80(p, s_s1, y3, px, py, ox, oy))
@@ -5006,9 +5007,11 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
         }
         if (!f2 && f1 && f3 && i == 2) {
             e = x2 - rx;
-            for (s = x2; s > e; s = s - px)
-                if (FindSpot_532B80(p, s, y2, px, py, ox, oy))
+            float s_s4 = s;
+            for (s_s4 = x2; s_s4 > e; s_s4 = s_s4 - px)
+                if (FindSpot_532B80(p, s_s4, y2, px, py, ox, oy))
                     return 1;
+            s = s_s4;
             e = y2 + ry;
             float s_s2;
             for (s_s2 = y2; s_s2 < e; s_s2 += py)
@@ -5017,9 +5020,9 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
         }
     } while (tx != -1.0f && ++i <= 2);
     x0 = world_x_38 - (rx + 0.5f);
-    y0 = world_y_3c + ry + 0.5f;
     x1 = x2 = world_x_38 + rx + 0.5f;
-    y1 = world_y_3c + ry + 0.5f;
+    y0 = world_y_3c + ry + 0.5f;
+    y1 = (world_y_3c + ry) + 0.5f;
     float tmp3 = y3 = world_y_3c - (ry + 0.5f);
     y2 = tmp3;
     x3 = world_x_38 - (rx + 0.5f);
