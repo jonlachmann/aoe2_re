@@ -1139,8 +1139,18 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 // WIP: full body, same block structure; remaining diff is register allocation.
 // The parse loop walks its own cursor `p` (two defs, so not coalesced with src):
 // src's cold entry range then outranks style/this and takes ebp like the
-// original (style ebx, this spilled; 573 -> 159). Left: accumulator register
-// roles/homes in the cost paths and the tag-branch cross-jump pattern.
+// original (style ebx, this spilled; 573 -> 159). The tech paths are else-arms
+// (not `goto parse`), so the first one jumps to the second one's store block
+// like the original (-> 156). Left, root cause: VC6 threads `o == 0` (init and
+// the two range-fail `o = 0`) straight to the parse code; the original keeps
+// o in esi from the init (xor esi,esi) and tests it on every path, so o is a
+// long esi range there, which pushes the accumulators to food/wood memory +
+// stone/gold ebx/edi and orders the frame slots (obj,this,wood,food,head).
+// An opaque o test (out-of-line call) gave 107; no source form that keeps the
+// inline test unthreaded was found (ternary, goto-shared `o = 0`, inline
+// helper, nested ifs, bool flag, register, copy init, SP3 c2: all threaded).
+// The tag-branch cross-jumps (hp/piercearmor tails merge in ours) follow the
+// round-robin from there.
 // Batch 28: the catalog size (496) stopped at 0x4BB1A0, which is this body's
 // tail (now data/not_functions.json; real size 2343 in size_overrides.json), so
 // the whole body is compared now: 975 diff lines. Original homes differ from
@@ -1197,9 +1207,8 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     }
                 }
             }
-            goto parse;
         }
-        if (g_6645c4->world_41C != 0)
+        else if (g_6645c4->world_41C != 0)
         {
             T4BAFB0ObjList* l = *((T4BAFB0Master*)g_6645c4->world_41C)->lists_54;
             if (id >= 0 && id < l->count_18)
@@ -1227,9 +1236,8 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     }
                 }
             }
-            goto parse;
         }
-        if (id >= 0 && id < player->count_70)
+        else if (id >= 0 && id < player->count_70)
             o = player->objs_74[id];
         else
             o = 0;
@@ -1249,7 +1257,6 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         }
     }
 
-parse:
     for (i = 0; i < 0x80; i++)
         ((int*)tag)[i] = 0;
     out = dst;
