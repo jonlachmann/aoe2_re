@@ -358,6 +358,7 @@ extern int g_637870[];            // zeros (no preflag)
 // the count1 band switches but not in the big-values one), and the first
 // big-values Huffman walk has its refill path moved to the function end.
 // Reconstructed from the asm; not differentially tested.
+// WIP: 1001 instructions differ (was 1005; permute: swapped m/scf assignments in mixed/short branches, paren remove *scf++ + *pretab++ << shift, split i into i_s1; rejected candidate 589 dropping XK_IFBIT in a&4/a&1 ternaries and swapping m/i across loops that mutate m/xrpnt; restored blocks, m before loops and i pointer diff after block; removed mc split, cleaned dead i_s1 init/restore; kept i_s1 split for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5F5C60)
 void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
 {
@@ -406,8 +407,8 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
             lim = 0;
             step = 3;
             isshort = 1;
-            m = g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10];
             scf = g->sfs_54[0];
+            m = g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10];
         }
         if (s->ms_584 != 0)
             gain += 2;
@@ -479,8 +480,8 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                 if (mc-- == 0) {
                     if (!isshort && cb == lim) {
                         isshort = 1;
-                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
                         scf = g->sfs_54[3];
+                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
                     }
                     if (isshort) {
                         v = fg[lwin][*scf++ << shift];
@@ -603,7 +604,8 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
         }
         {
             XkHuff* h = &g_642f78[g->c1t_50];
-            for (i = l[3] / 4; i != 0 && part2remain > 0; i--) {
+            int i_s1;
+            for (i_s1 = l[3] / 4; i_s1 != 0 && part2remain > 0; i_s1--) {
                 int a;
                 short* val = h->table_4;
                 while ((a = *val++) < 0) {
@@ -628,7 +630,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                 if (mc-- == 0) {
                     mc = m->width_4 / 2 - 1;
                     m++;
-                    v = gain[(*scf++ + *pretab++) << shift];
+                    v = gain[*scf++ + *pretab++ << shift];
                 }
                 if (a & 2) {
                     XK_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)

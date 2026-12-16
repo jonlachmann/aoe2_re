@@ -283,9 +283,11 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
 // compile in 1 s), and its odd outputs associate differently from the
 // original's (p15+p11 shared by new_v[9]/[11]), so the body stays generated.
 // Generated: out0 = current buffer + bo, out1 = the other buffer + bo.
+// WIP: 1531 instructions differ (was 1683; permute: moved tm_* declarations before assignments (candidate 999 compile-fail had assignments before declarations), paren removes tm10/tm7c sums, paren adds out1[224]/out1[112] kept for gain, pad1 kept for gain, comm swap restored; cleaned tmp1 (removal 1532->1531)). Left: register/scheduling differences.
 WIP_FUNC(0x5F1F20)
 void __cdecl XaDct64_5F1F20(XiSynth* s)
 {
+    int pad1 = 0;
     float* out0 = (float*)s->f8 + s->bo_18;
     float* out1 = (float*)(s->f8 == s->f0 ? s->f4 : s->f0) + s->bo_18;
     float* in = s->in_c;
@@ -318,7 +320,7 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
     tm78_1 = (in[7] + in[24]);
     tmc_1 = (in[8] + in[23]);
     tm64_1 = (in[9] + in[22]);
-    tm10_1 = (in[10] + in[21]);
+    tm10_1 = in[10] + in[21];
     tm70_1 = (in[11] + in[20]);
     tm74_1 = (in[12] + in[19]);
     tm7c_1 = (in[13] + in[18]);
@@ -384,7 +386,7 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
     tm4c_5 = ((tm50_4 + ((tm74_2 - tm50_3) * 0.5411961f)) + ((((tm74_2 - tm50_3) * 0.5411961f) - tm50_4) * 0.70710677f));
     out0[96] = (tm4c_4 + tm7c_3);
     tm4c_6 = (((tm2c_2 + tm28_2) + tm4c_5) + tm70_3);
-    out1[224] = -(((tm20_2 + tm1c_2) + tm4c_5) + tm74_3);
+    out1[224] = (-(((tm20_2 + tm1c_2) + tm4c_5) + tm74_3));
     out1[32] = -((tm4c_5 + tm7c_3) + tm64_3);
     out1[96] = -(tm4c_6 + tm7c_3);
     out1[160] = -(tm4c_6 + tm74_3);
@@ -482,7 +484,7 @@ void __cdecl XaDct64_5F1F20(XiSynth* s)
     out1[16] = -((tm68_6 + tm60_5) + tm24_4);
     out0[48] = tm68_7;
     out1[48] = -((tm68_7 + tm60_5) + tm5c_5);
-    out1[112] = -(tm8_4 - tm74_6);
+    out1[112] = (-(tm8_4 - tm74_6));
     out1[176] = -((tm4_5 + tm54_5) - tm7c_6);
     tm68_9 = (tm50_8 + tm70_6);
     out1[80] = -((tm4_5 + tm6c_6) - tm74_6);
