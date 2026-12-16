@@ -30,6 +30,7 @@ extern float g_630fd0[];
 // random trees), (double) casts per product (3^8 mixes), pointer-increment,
 // float/double locals, int punning, volatile. Double operands make VC5 split
 // loads, but never in the original's pattern.
+// WIP: 343 instructions differ (was 404; permute: parens around w[7]*b0[7], b0[2], b0[14], 16, comm swap b0[10]*w[10], compound expands b0-=16/out+=stride, if->ternary x bounds, decl reorder x/j, split reassigned w into w_s1 and b0 into b0_s1; cleaned dead restores, 16 paren, comm swap; kept split inits and w7/b02/b014 parens for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5F2C80)
 void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
 {
@@ -37,12 +38,12 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
     float* w = &g_630fd0[16 - s->f18];
     short* out = s->out_1c;
     int mask = (1 << s->f14) - 1;
-    int j;
     int x;
+    int j;
     for (j = 0; j < 16; j++, w += 32, b0 += 16) {
         if ((mask & j) == 0) {
             x = (int)(w[0] * b0[0] + w[1] * b0[1] + w[2] * b0[2] + w[3] * b0[3]
-                + w[4] * b0[4] + w[5] * b0[5] + w[6] * b0[6] + w[7] * b0[7]
+                + w[4] * b0[4] + w[5] * b0[5] + w[6] * b0[6] + (w[7] * b0[7])
                 + w[8] * b0[8] + w[9] * b0[9] + w[10] * b0[10] + w[11] * b0[11]
                 + w[12] * b0[12] + w[13] * b0[13] + w[14] * b0[14] + w[15] * b0[15]);
             if (x < -32768)
@@ -64,26 +65,27 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
         else
             *out = x;
         out += s->stride_20;
-        b0 -= 16;
+        b0 = b0 - 16;
         w += s->f18 * 2 - 48;
-        for (j = 1; j < 16; j++, w -= 32, b0 -= 16) {
+        float* w_s1 = w;
+        for (j = 1; j < 16; j++, w_s1 -= 32, b0 -= 16) {
             if ((mask & j) == 0) {
-                x = (int)(w[15] * b0[0] - w[14] * b0[1] + w[13] * b0[2] - w[12] * b0[3]
-                    + w[11] * b0[4] - w[10] * b0[5] + w[9] * b0[6] - w[8] * b0[7]
-                    + w[7] * b0[8] - w[6] * b0[9] + w[5] * b0[10] - w[4] * b0[11]
-                    + w[3] * b0[12] - w[2] * b0[13] + w[1] * b0[14] - w[0] * b0[15]);
+                x = (int)(w_s1[15] * b0[0] - w_s1[14] * b0[1] + w_s1[13] * b0[2] - w_s1[12] * b0[3]
+                    + w_s1[11] * b0[4] - w_s1[10] * b0[5] + w_s1[9] * b0[6] - w_s1[8] * b0[7]
+                    + w_s1[7] * b0[8] - w_s1[6] * b0[9] + w_s1[5] * b0[10] - w_s1[4] * b0[11]
+                    + w_s1[3] * b0[12] - w_s1[2] * b0[13] + w_s1[1] * b0[14] - w_s1[0] * b0[15]);
                 if (x < -32768)
                     *out = -32768;
                 else if (x > 32767)
                     *out = 32767;
                 else
                     *out = x;
-                out += s->stride_20;
+                out = out + s->stride_20;
             }
         }
     } else {
-        x = (int)(w[0] * b0[0] + w[2] * b0[2] + w[4] * b0[4] + w[6] * b0[6]
-            + w[8] * b0[8] + w[10] * b0[10] + w[12] * b0[12] + w[14] * b0[14]);
+        x = (int)(w[0] * b0[0] + w[2] * (b0[2]) + w[4] * b0[4] + w[6] * b0[6]
+            + w[8] * b0[8] + w[10] * b0[10] + w[12] * b0[12] + w[14] * (b0[14]));
         if (x < -32768)
             *out = -32768;
         else if (x > 32767)
@@ -93,18 +95,14 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
         out += s->stride_20;
         b0 -= 16;
         w += s->f18 * 2 - 48;
-        for (j = 1; j < 16; j++, w -= 32, b0 -= 16) {
+        float* b0_s1 = b0;
+        for (j = 1; j < 16; j++, w -= 32, b0_s1 -= 16) {
             if ((mask & j) == 0) {
-                x = (int)(w[0] * b0[15] - w[1] * b0[14] + w[2] * b0[13] - w[3] * b0[12]
-                    + w[4] * b0[11] - w[5] * b0[10] + w[6] * b0[9] - w[7] * b0[8]
-                    + w[8] * b0[7] - w[9] * b0[6] + w[10] * b0[5] - w[11] * b0[4]
-                    + w[12] * b0[3] - w[13] * b0[2] + w[14] * b0[1] - w[15] * b0[0]);
-                if (x < -32768)
-                    *out = -32768;
-                else if (x > 32767)
-                    *out = 32767;
-                else
-                    *out = x;
+                x = (int)(w[0] * b0_s1[15] - w[1] * b0_s1[14] + w[2] * b0_s1[13] - w[3] * b0_s1[12]
+                    + w[4] * b0_s1[11] - w[5] * b0_s1[10] + w[6] * b0_s1[9] - w[7] * b0_s1[8]
+                    + w[8] * b0_s1[7] - w[9] * b0_s1[6] + w[10] * b0_s1[5] - w[11] * b0_s1[4]
+                    + w[12] * b0_s1[3] - w[13] * b0_s1[2] + w[14] * b0_s1[1] - w[15] * b0_s1[0]);
+                x < -32768 ? (*out = -32768) : (x > 32767 ? (*out = 32767) : (*out = x));
                 out += s->stride_20;
             }
         }

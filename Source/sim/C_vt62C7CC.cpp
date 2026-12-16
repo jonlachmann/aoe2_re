@@ -238,6 +238,7 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 extern int g_740680;
 #include "app/C_vt61CE24.hpp"
 #include "game/C_global_66451C.hpp"
+// WIP: 361 instructions differ (was 371; permute: temp tmp1=pick.x kept for gain (Cmd takes args by value), duplicated merged case 0xc body, paren remove obj->f36 & 1). Left: register/scheduling differences.
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -285,8 +286,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     }
                 }
             }
+            float tmp1 = pick.x;
             if (world_10c->Cmd_59F030(pick.x, pick.y))
-                Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                Mark_5E2760(0xb91, tmp1, pick.y, 0, -1, 1);
             else
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
@@ -518,7 +520,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 case 0x31: t = world_10c->types_74[0x23]; break;
                 case 0x52: t = world_10c->types_74[8]; break;
                 case 0x54: t = world_10c->types_74[0x80]; break;
-                case 0xc:
+                case 0xc: t = world_10c->types_74[0x4a]; break;
                 default: t = world_10c->types_74[0x4a]; break;
                 }
                 obj = Find_130(x, y, &hit, -1, 0, t, sel, 1);
@@ -570,7 +572,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 g_6645c4->slot_004(0, 0);
                 return 1;
             special:
-                if (g_6645c4->field_1E0 == 1 && (obj->f36 & 1)) {
+                if (g_6645c4->field_1E0 == 1 && obj->f36 & 1) {
                     map_108->cmd_68->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
                     if (g_740680)
                         map_108->marks_70->Show_5247E0(g_740680, 0);

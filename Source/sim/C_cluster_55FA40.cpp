@@ -3626,6 +3626,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "engine-late/C_vt62D238.hpp"
 extern C_cluster_49B030* g_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
+// WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
@@ -3634,10 +3635,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
     int w = width_2ac;
     int h = height_2b0;
     if (st[0] == 0) {
-        if (mode == 3 || mode == 12)
-            MAP_5633D0.Fill_473500(100);
-        else
-            MAP_5633D0.Fill_473500(60);
+        mode == 3 || mode == 12 ? MAP_5633D0.Fill_473500(100) : MAP_5633D0.Fill_473500(60);
         MAP_5633D0.Set_473AA0(0xff);
         if (mode == 3 || mode == 12 || mode == 4 || mode == 0) {
             for (int x = 0; x < w; x++)
@@ -3683,11 +3681,12 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Clamp_564E20(c);
                 MAP_5633D0.Set_4736C0(c[0], c[1], 0xff);
                 if (mode == 1) {
-                    switch (o->type_8->f16) {
+                    Type55FA40** fp1 = &o->type_8;
+                    switch ((*fp1)->f16) {
                     case 8:
                     case 0x20: {
                         unsigned char k = 1;
-                        if ((st[2] == 3 && o->type_8->f16 == 0x20) || (st[2] == 2 && o->type_8->f16 == 8))
+                        if ((st[2] == 3 && (*fp1)->f16 == 0x20) || (st[2] == 2 && (*fp1)->f16 == 8))
                             k = 2;
                         pt[0]--; pt[1]--;
                         Clamp_564E20(pt);
@@ -4133,11 +4132,14 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         int dy = (y >= e->y1_24) ? -1 : 1;
                         x -= dx;
                         y -= dy;
-                        do {
+                        int y_s1 = y;
+                        int y_s1_s1 = y_s1;
+                        while (1) {
                             x += dx;
-                            y += dy;
-                            MAP_5633D0.Set_4736C0(x, y, 0xff);
-                        } while (x != e->x1_20);
+                            y_s1_s1 += dy;
+                            MAP_5633D0.Set_4736C0(x, y_s1_s1, 0xff);
+                        if (!(x != e->x1_20)) break;
+                        }
                     } else {
                         MAP_5633D0.FillRect_473710(x, e->y0_1c, x1, e->y1_24, 0xff);
                     }
