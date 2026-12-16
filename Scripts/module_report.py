@@ -26,7 +26,7 @@ for f in (R / "Source").rglob("*.cpp"):
 crt = R / "data/crt_ident.json"
 if crt.exists():
     for a, e in json.load(open(crt)).items():
-        if e["status"] in ("exact", "near", "fragment", "thunk"):
+        if e["status"] in ("exact", "near", "fragment", "thunk", "region"):
             state.setdefault(int(a, 16), "LIBRARY")
 
 sizes = {int(a, 16): s for a, s in json.load(open(R / "data/size_overrides.json")).items()}
@@ -50,7 +50,7 @@ out = ["# Module progress: functions and KB matched", "",
        "`Scripts/class_map.py` (REGIONS); sizes from data/function_map.json with "
        "data/size_overrides.json applied; state from the markers in Source/. "
        "`left` = no marker yet; `library` = LIBRARY_FUNC or a CRT body identified against VC6's "
-       "LIBC.LIB by `Scripts/crt_ident.py` (exact/near/fragment/import thunk; unchecked, not counted as left).", "",
+       "LIBC.LIB by `Scripts/crt_ident.py` (exact/near/fragment/import thunk/SmartHeap region; unchecked, not counted as left).", "",
        "| module | funcs | KB | matched | % funcs | matched KB | % KB | WIP | WIP KB | library | left | left KB |",
        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
 tot = {"n": 0, "b": 0, "MATCH": [0, 0], "WIP": [0, 0], "LIBRARY": [0, 0]}

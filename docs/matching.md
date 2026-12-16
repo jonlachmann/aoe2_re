@@ -177,12 +177,16 @@ The unknowns were not MS CRT:
   single- and multi-thread libs, so they are a **different SmartHeap version** of the pool
   core (the exe is from 1999; 3.31 is ~1997). A 3.3x/4.x lib would probably close them;
   matching them as C isn't worth it. A few (0x5FB919 20 bytes, 0x5FB930) may be catalog
-  mis-splits.
+  mis-splits. **Decided 2026-12-16: they count as library** (status `region`: inside
+  SmartHeap's band, symbol = best 3.31 candidate). Game code only calls SmartHeap through
+  `operator new`, `free`, `calloc` and `malloc` (no `Mem*` API), so a portable build replaces
+  the whole band with the host allocator.
 - 20 in THIS_COD 0x610000+ (Inflate32 asm, a `jmp [0x774044]` THIS_DAT thunk at 0x61006E).
 - 1 tiny CRT stub with no unique name: 0x5FC8EB (`ret`, between `__fpmath` and
   `__cfltcvt_init`), MATCH_FUNC.
 
-With SmartHeap (2026-12-16): exact 439, near 42, fragment 28, thunk 5, unknown 49.
+With SmartHeap (2026-12-16): exact 439, near 42, region 28, fragment 28, thunk 5, unknown 21
+(20 THIS_COD + 0x5FC8EB). Library = exact/near/region/fragment/thunk.
 
 ## The loop (one function at a time)
 

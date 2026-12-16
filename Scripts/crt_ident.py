@@ -23,7 +23,9 @@ its bytes.
   fragment interior piece of an identified function (catalog split it): "parent"
   thunk    linker import thunk `jmp dword ptr [IAT]` (symbol = the import)
   data     bytes that don't decode as code (padding/tables)
-Library = exact/near/fragment/thunk (module_report.py, decomp_dashboard.py).
+  region   unidentified start inside SmartHeap's band (a different SmartHeap version than
+           the 3.31 lib): library by region evidence, symbol is the best 3.31 guess
+Library = exact/near/fragment/thunk/region (module_report.py, decomp_dashboard.py).
 
 Cross-check: for every exact/near function, each REL32/DIR32 relocation of the
 library piece that lands inside the band must hit a function identified as the
@@ -56,6 +58,10 @@ OUT = os.path.join(ROOT, "data", "crt_ident.json")
 NEAR_RATIO = 0.80   # instruction-diff ratio for a name-confident near match
 REF_RATIO = 0.55    # ... when an identified caller's relocation names the symbol
 LO, HI = match.CRT_LO, match.CRT_HI
+# MicroQuill SmartHeap's band ("SmartHeap Library", MEM_* strings). Starts here that 3.31
+# doesn't identify are a different SmartHeap version of the pool core: status "region"
+# (library by region evidence; symbol = best 3.31 candidate). Decided 2026-12-16.
+SMARTHEAP = (0x5F8EE0, 0x5FC5F0)
 
 RELOC_LEN = {0x06: 4, 0x07: 4, 0x14: 4, 0x0B: 4, 0x0A: 2, 0x0C: 4}  # i386 COFF types
 cs = Cs(CS_ARCH_X86, CS_MODE_32)
@@ -523,6 +529,9 @@ def main():
         e = {"symbol": pc["name"] if pc else r.get("symbol"),
              "object": f"{pc['lib']}:{pc['obj']}" if pc else r.get("obj"),
              "status": r["status"], "score": r.get("score"), "size": funcs[va]}
+        if e["status"] == "unknown" and SMARTHEAP[0] <= va < SMARTHEAP[1]:
+            e["status"] = "region"
+            e["note"] = "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
         if r.get("parent"):
             e["parent"] = f"0x{r['parent']:X}"
             pr = (res.get(r["parent"]) or hidden[r["parent"]])["piece"]

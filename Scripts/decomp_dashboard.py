@@ -171,12 +171,12 @@ def active_overrides():
 
 def crt_library():
     """Band functions identified against VC6's LIBC.LIB (data/crt_ident.json from
-    Scripts/crt_ident.py): exact/near bodies, their fragments and import thunks."""
+    Scripts/crt_ident.py): exact/near bodies, their fragments, import thunks and the SmartHeap region."""
     p = os.path.join(DATA, "crt_ident.json")
     if not os.path.exists(p):
         return set()
     return {int(a, 16) for a, e in json.load(open(p)).items()
-            if e["status"] in ("exact", "near", "fragment", "thunk")}
+            if e["status"] in ("exact", "near", "fragment", "thunk", "region")}
 
 
 def classify(va, name, ida, scoped, strings, recon):
@@ -287,7 +287,7 @@ def render_md(funcs, out_path):
                  "hand-written readable file exists in `Source/verified`; `matched` = "
                  "byte-exact under VC6, `MATCH_FUNC` checked by `Scripts/match.py`; `library` = "
                  "unmarked CRT identified against VC6's LIBC.LIB (`Scripts/crt_ident.py`, "
-                 "data/crt_ident.json: exact/near/fragment/import thunk); `active` = "
+                 "data/crt_ident.json: exact/near/fragment/import thunk/SmartHeap region); `active` = "
                  "wired in as an override in `Source/host/overrides.c`.)\n")
 
     # Named functions, the visible structure so far

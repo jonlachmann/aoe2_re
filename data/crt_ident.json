@@ -2,9 +2,10 @@
  "0x5F8EE0": {
   "symbol": "?shi_New@@YAPAXKIPAU_SHI_Pool@@@Z",
   "object": "SHLW32M.LIB:shnew.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.549,
   "size": 121,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },
@@ -202,9 +203,10 @@
  "0x5F92E0": {
   "symbol": "_MemPoolFree@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.762,
-  "size": 40
+  "size": 40,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5F9310": {
   "symbol": "@_shi_shrinkPool@4",
@@ -222,9 +224,10 @@
  "0x5F93B0": {
   "symbol": "_MemPoolPreAllocate@12",
   "object": "SHLW32M.LIB:heap.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.465,
   "size": 287,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5F94D0": {
@@ -408,9 +411,10 @@
  "0x5F9D20": {
   "symbol": "_MemPoolUnlock@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.316,
-  "size": 93
+  "size": 93,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5F9D80": {
   "symbol": "@shi_allocSmall@12",
@@ -442,34 +446,38 @@
  "0x5F9F10": {
   "symbol": "@_shi_allocVar@12",
   "object": "SHLW32M.LIB:heap.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.34,
   "size": 128,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },
  "0x5F9F90": {
   "symbol": "@_shi_allocVar@12",
   "object": "SHLW32M.LIB:heap.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.486,
   "size": 264,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FA0A0": {
   "symbol": "@_shi_allocBlock@12",
   "object": "SHLW32M.LIB:heap.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.414,
   "size": 472,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FA280": {
   "symbol": "_MemPoolFree@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.4,
-  "size": 53
+  "size": 53,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FA2C0": {
   "symbol": "@_shi_freeVar@4",
@@ -540,16 +548,18 @@
  "0x5FA9F0": {
   "symbol": "_MemPoolFree@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.476,
-  "size": 38
+  "size": 38,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FAA20": {
   "symbol": "_MemPoolFree@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.5,
-  "size": 48
+  "size": 48,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FAA50": {
   "symbol": "@_shi_walkPool@16",
@@ -645,9 +655,10 @@
  "0x5FB0A0": {
   "symbol": "_MemPoolCheck@4",
   "object": "SHLW32M.LIB:check.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.45,
   "size": 133,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },
@@ -667,9 +678,10 @@
  "0x5FB1A0": {
   "symbol": "@shi_validateFreeListPage@8",
   "object": "SHLW32M.LIB:check.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.45,
   "size": 64,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FB1E0": {
@@ -713,33 +725,37 @@
  "0x5FB2F0": {
   "symbol": "_MemCheckPtr@8",
   "object": "SHLW32M.LIB:check.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.419,
   "size": 258,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },
  "0x5FB410": {
   "symbol": "@shi_allocPageHeader@4",
   "object": "SHLW32M.LIB:heap.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.326,
-  "size": 56
+  "size": 56,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FB450": {
   "symbol": "__shi_enterCriticalSection@0",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.5,
   "size": 6,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true
  },
  "0x5FB460": {
   "symbol": "__shi_leaveCriticalSection@0",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.333,
   "size": 1,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true
  },
  "0x5FB470": {
@@ -757,18 +773,20 @@
  "0x5FB490": {
   "symbol": "@_shi_initPool@36",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.438,
   "size": 458,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },
  "0x5FB660": {
   "symbol": "_MemPoolLock@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.387,
   "size": 104,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FB6D0": {
@@ -786,46 +804,52 @@
  "0x5FB720": {
   "symbol": "_MemPoolFree@4",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.292,
   "size": 128,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FB7A0": {
   "symbol": "@_shi_poolFree@8",
   "object": "SHLW32M.LIB:pool.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.277,
   "size": 183,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FB860": {
   "symbol": "_shi_enterPoolMutexSafely",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.23,
-  "size": 185
+  "size": 185,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FB919": {
   "symbol": "TrailUp1",
   "object": "LIBC.LIB:memcpy.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.235,
-  "size": 20
+  "size": 20,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FB930": {
   "symbol": "?do_scan_is@?$ctype@G@std@@MBEPBGFPBG0@Z",
   "object": "LIBCP.LIB:wlocale.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.24,
-  "size": 71
+  "size": 71,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FB980": {
   "symbol": "@shi_delNextPool@4",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.308,
-  "size": 28
+  "size": 28,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FB9A0": {
   "symbol": "_MemDefaultErrorHandler@4",
@@ -968,9 +992,10 @@
  "0x5FBE40": {
   "symbol": "@_shi_sysReallocPool@16",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.288,
   "size": 233,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "neighbour": true
  },
  "0x5FBF30": {
@@ -1002,9 +1027,10 @@
  "0x5FC0D0": {
   "symbol": "@_shi_sysReallocPool@16",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.545,
   "size": 149,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },
@@ -1088,16 +1114,18 @@
  "0x5FC450": {
   "symbol": "@_shi_allocHandle@4",
   "object": "SHLW32M.LIB:heapmov.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.474,
-  "size": 53
+  "size": 53,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate"
  },
  "0x5FC490": {
   "symbol": "@_shi_unregisterShared@8",
   "object": "SHLW32M.LIB:syswin32.obj",
-  "status": "unknown",
+  "status": "region",
   "score": 0.378,
   "size": 69,
+  "note": "SmartHeap, not the 3.31 build we have; symbol = best 3.31 candidate",
   "byref": true,
   "neighbour": true
  },

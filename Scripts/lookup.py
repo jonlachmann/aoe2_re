@@ -24,7 +24,7 @@ Data file shapes, for ad-hoc scripts (so nobody has to guess them):
   data/size_overrides.json    {"0xHEX": size}
   data/parked.json            {"0xHEX": {"file", "parked", "attempts", "remaining", "tried", "diff"}}
   data/reopened.json          {"0xHEX": "study target"} parked WIPs reopened by the colour-order study
-  data/crt_ident.json         {"0xHEX": {"symbol", "object", "status": exact|near|unknown|fragment|thunk|data,
+  data/crt_ident.json         {"0xHEX": {"symbol", "object", "status": exact|near|unknown|fragment|thunk|data|region,
                               "score", "size", "parent"?, "xref"?: [ok, bad]}} (Scripts/crt_ident.py)
 """
 import datetime
