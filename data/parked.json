@@ -104,7 +104,7 @@
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "VC6 joins Base_418880's return into the shared `return 6` (jump threading); unreachable from source",
   "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 14,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5866B0": {
@@ -356,7 +356,7 @@
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "pointer copy (mov eax,edx) no source form produces; 4 sessions",
   "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 13,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x439BD0": {
@@ -482,7 +482,7 @@
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "comm-first evaluation in the 2nd +0x534 check; no source form",
   "tried": "see the w8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43C1A0": {
@@ -932,7 +932,7 @@
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "record base wins on compiler-temp id (key); 3 sessions",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 9,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5027B0": {

@@ -407,6 +407,7 @@ public:
 // return k`, reusing param a, a switch; all thread into the final block.
 // W8: jumps.sh: the Base_418880 `return` joins the shared return-6 label (VC6 propagates n == 6
 // even for `n = Base(); if (n == 6) return n;`); likely an SP3/SP5 threading difference. Park.
+// WIP: 14 instructions differ (was 16; permute: parenthesised dx * dx). Left: Base_418880 return joins the shared return-6 block (VC6 jump threading).
 WIP_FUNC(0x586820)
 int C_vt62A1AC::Update_586820(int a)
 {
@@ -447,7 +448,7 @@ int C_vt62A1AC::Update_586820(int a)
         goto fail;
     dx = o->x_38 - unit_04->x_38;
     dy = o->y_3c - unit_04->y_3c;
-    d = (float)sqrt(dy * dy + dx * dx);
+    d = (float)sqrt(dy * dy + (dx * dx));
     m = ((T586820Unit*)unit_04)->Range_128() - d;
     if (!(m > 0.0f)) {
     fail:

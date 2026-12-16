@@ -2550,6 +2550,7 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
 // compare/store while off is still 0 (f84c, a3==0, i=0, loop entry); ours
 // has no 0-constant candidate (ralog). `i = 0`, rr-first record block, and
 // compares spelled against `off` (constant-folded back): no change.
+// WIP: 23 instructions differ (was 42; permute: split reassigned off in loop into off_s1). Left: guard mov/test, rect pointer push timing, record-found register rotation.
 WIP_FUNC(0x5ABEA0)
 int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 {
@@ -2589,12 +2590,13 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
         return v + 0x3e8;
     }
     int i;
-    for (i = off; i < row_count_834; i++, off += 0x14)
+    int off_s1 = off;
+    for (i = off_s1; i < row_count_834; i++, off_s1 += 0x14)
     {
         int rect[4];
         rect[0] = x_0c + 0xf;
         rect[2] = rect[0] + 0x64;
-        rect[1] = y_10 + off + 0x48;
+        rect[1] = y_10 + off_s1 + 0x48;
         rect[3] = rect[1] + 0x12;
         int* pr = rect;
         if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, pr))
@@ -2604,6 +2606,7 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
             return rows_838[i];
         }
     }
+    off = off_s1;
     return 0;
 }
 

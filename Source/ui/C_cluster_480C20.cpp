@@ -234,6 +234,7 @@ public:
 // Left: the delete blocks above (caching both again: 56), and the shade alloc
 // loads height before width (swapping the operands changes nothing).
 extern float g_61c598;            // 1.0f
+// WIP: 38 instructions differ (was 40; permute: field pointer f10p = &t->f10 for the zero store). Left: delete-block cached pointers and shade alloc load order.
 WIP_FUNC(0x47C270)
 void C_cluster_480C20::Resize_47C270(int w, int h)
 {
@@ -257,9 +258,10 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
                     S480C20Tile* t = &m->rows[y][x];
                     T47C270Tobj* o = (T47C270Tobj*)t->f10;
                     if (o) {
+                        int* f10p = &t->f10;
                         o->Dtor_51EAE0();
                         sub_5F90B0(o);
-                        t->f10 = 0;
+                        (*f10p) = 0;
                     }
                 }
             }

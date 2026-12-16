@@ -226,6 +226,7 @@ void C_vt62B024::Save_595E70(int fd)
 // shape exactly (VC6 threads the flag; same lever matched 0x4C1560), but then
 // ebp is pushed late (after the pick guard) and the epilogue is duplicated:
 // 68. Goto-free nesting: 74. this/zero swap: ralog prio this -50 vs #0 -54.
+// WIP: 13 instructions differ (was 42; permute: split reassigned pick in loop into pick_s1). Left: re-emitted +0x596075 start-time check at loop back and this/zero swap.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {
@@ -236,16 +237,18 @@ void C_vt62B024::Update_595FC0()
         goto store;
     {
         unsigned char d = 8;
+        S595FC0Rec* pick_s1 = pick;
         do
         {
-            if (pick == 0 && r->start_0 > field_10)
-                pick = r;
+            if (pick_s1 == 0 && r->start_0 > field_10)
+                pick_s1 = r;
             if (r->u1c != 0 && ((S595FC0UnitState*)r->u1c)->b48 >= d)
                 r->u1c = 0;
             if (r->u24 != 0 && ((S595FC0UnitState*)r->u24)->b48 >= d)
                 r->u24 = 0;
             r = r->next_2c;
         } while (r != 0);
+        pick = pick_s1;
     }
     if (pick == 0)
         goto store;

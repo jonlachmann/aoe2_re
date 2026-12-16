@@ -1589,6 +1589,7 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // item line)) fixes the t tail (55 -> 52). An inline copy of 0x49CEE0 called
 // here gives the same 52; the open part is ix/iy/dx/gdx/gdy living in dead
 // arg homes (int-copied ix/iy) in the original. Parenthesised operands: no change.
+// WIP: 31 instructions differ (was 36; permute: re-read it->v_20 fields directly and reordered dy/gdx declarations). Left: ix/iy/dx/gdx/gdy memory homes (dead arg slots).
 WIP_FUNC(0x49D7E0)
 char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
@@ -1600,13 +1601,11 @@ char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNod
                                 S49D460Pt(x2, y2), S49D460Pt(x1, y1));
     if (hit) {
         if (this->flag_1E8) {
-            float iy = it->v_20[1];
-            float ix = it->v_20[0];
-            float dx = it->v_20[2] - ix;
-            float dy = it->v_20[3] - iy;
+            float dx = it->v_20[2] - it->v_20[0];
             float gdx = g_66E838 - g_66E830;
+            float dy = it->v_20[3] - it->v_20[1];
             float gdy = g_66E83C - g_66E834;
-            double t = ((g_66E834 - iy) * dx - (g_66E830 - ix) * dy) / (gdx * dy - gdy * dx);
+            double t = ((g_66E834 - it->v_20[1]) * dx - (g_66E830 - it->v_20[0]) * dy) / (gdx * dy - gdy * dx);
             p.x = (float)(gdx * t + g_66E830);
             p.y = (float)(gdy * t + g_66E834);
             this->AddHit_49D770(it, (TObPoint*)&p);

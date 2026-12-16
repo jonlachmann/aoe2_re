@@ -330,6 +330,7 @@ void C_vt6237E0::Destroy_4C1160()
 // 0xF6 (0x3D80); needs temp id 0 mod 4 (0xC4/0xC8). Reading the pointer as
 // `*(S6237E0Map**)(&map_count_5718 + 1)` is canonicalised to the same temp.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+// WIP: 9 instructions differ (was 14; permute: declared b3 before b2). Left: record-address register roles (base temp vs SR offset).
 WIP_FUNC(0x4C1240)
 char C_vt6237E0::Save_4C1240(int fd)
 {
@@ -342,8 +343,8 @@ char C_vt6237E0::Save_4C1240(int fd)
             S6237E0Map* r = &maps_571c[i];
             S4C0F90Hdr* h = (S4C0F90Hdr*)((char*)r + 4);
             S4C0F90Blk18* b1 = (S4C0F90Blk18*)&r->n_30;
-            S4C0F90Blk2c* b2 = (S4C0F90Blk2c*)&r->n_38;
             S4C0F90Blk18* b3 = (S4C0F90Blk18*)&r->n_40;
+            S4C0F90Blk2c* b2 = (S4C0F90Blk2c*)&r->n_38;
             sub_4BEBD0(fd, h, 0x2c);
             if (h->n_24 > 0)
                 sub_4BEBD0(fd, h->p_28, h->n_24 * 0x2c);

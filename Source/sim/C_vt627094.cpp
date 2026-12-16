@@ -1735,6 +1735,7 @@ static inline int PickGfx_52A460(int cur, T627094Unit* from, T627094Unit* to)
 // Wave 5: helpers reading s->field_08 themselves / other param orders, and
 // passing field_08 re-read: 13-17 lines, the `mov eax,edx` copy never appears.
 // W8-7: ternary-chain PickGfx: 17 (ralog: u ecx, from coalesced with u).
+// WIP: 13 instructions differ (was 17; permute: owner_node_58 = r before u = master_08). Left: ternary-chain PickGfx register roles (u ecx, from coalesced with u).
 WIP_FUNC(0x52A460)
 void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
 {
@@ -1748,8 +1749,8 @@ void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
         Unexplore_F4(owner_0c, 0, -1, 0);
     owner_0c->V114(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
     int r = o->V110(this, sleep_flag_49, dopple_flag_4a);
-    T627094Unit* u = master_08;
     owner_node_58 = r;
+    T627094Unit* u = master_08;
     T627094Unit* t = (T627094Unit*)o->field_74[u->id_10];
     int g = PickGfx_52A460((int)sprite_10, u, t);
     if (g)

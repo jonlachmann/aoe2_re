@@ -638,6 +638,7 @@ bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* 
 // declaration, a copy of x, store order after the loop, permute (no gain).
 // W5-04: ralog: the copy-loop temp coalesces into a split piece of x (L683); x/y offset
 // spellings in the pair loops, named copy locals, np = 0 after use: no change.
+// WIP: 24 instructions differ (was 42; permute: moved cnt = nx * 2 before ny = 2 in h == 2 arm). Left: grow-loop copy temp register (edi vs ebx).
 WIP_FUNC(0x47CDF0)
 int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {
@@ -704,8 +705,8 @@ int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
         ny = 1;
         cnt = nx;
     } else if (h == 2) {
-        ny = 2;
         cnt = nx * 2;
+        ny = 2;
     } else if (h > 2) {
         ny = (h + 1) >> 1;
         cnt = (ny + nx) * 2 - 4;

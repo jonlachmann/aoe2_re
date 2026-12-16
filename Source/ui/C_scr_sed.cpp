@@ -2663,6 +2663,7 @@ struct T50A060World {
     short cur_94;                 // +0x94
 };
 #ifndef MATCHED_NATIVE
+// WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 WIP_FUNC(0x50A060)
 void C_scr_sed::M_50A060(short sel)
 {
@@ -2688,9 +2689,10 @@ void C_scr_sed::M_50A060(short sel)
                 T50A060Unit* u = p->units_74[id];
                 if (u && u->master_18 && (u->master_18->flags_70 & 4))
                 {
+                    T50A060Master** masterp = &u->master_18;
                     short n;
-                    T50A060Master* m = u->master_18;
-                    if (u->master_18->frames_60 == 1)
+                    T50A060Master* m = (*masterp);
+                    if ((*masterp)->frames_60 == 1)
                     {
                         n = m->frames_5e;
                         v = sub_5FCA45() * n / 0x7fff;

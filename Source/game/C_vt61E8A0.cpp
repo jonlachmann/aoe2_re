@@ -2613,6 +2613,7 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 // w8: original evaluates comm->cmdLog first (rr edx) in the 2nd check but
 // world first in the 1st; int/short locals, inline LocalId, unary +: no change.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 5 instructions differ (was 14; permute: parenthesised o->x_38). Left: comm->cmdLog vs world load order in the second +0x534 check and bucket register scheduling.
 WIP_FUNC(0x43E480)
 void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
 {
@@ -2681,7 +2682,7 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
         if (id2 > -1 && world_04->Get_5EA420(id2) != 0)
             o = world_04->Get_5EA420(id2);
         y = o->y_3c;
-        x = o->x_38;
+        x = (o->x_38);
     }
     int dx = abs((int)(p->view_x_168 - x));
     int dy = abs((int)(p->view_y_16c - y));
