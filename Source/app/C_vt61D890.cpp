@@ -3888,6 +3888,7 @@ int C_vt61D890::CurrentPath_419820()
 // Tried int/unsigned n, n + -1, --n in the x arg (hoisted), count re-reads,
 // n = count - 1, an inline Last(list, n) helper (worse). W8-6: reusing the
 // loop counter `i = count` for the last point: same 37.
+// WIP: 21 instructions differ (was 37; permute: parenthesised GetAt(n - 1).z). Left: original recomputes n - 1 for each GetAt call; VC6 CSEs it into one register.
 WIP_FUNC(0x419850)
 int C_vt61D890::ReplayPath_419850()
 {
@@ -3898,7 +3899,7 @@ int C_vt61D890::ReplayPath_419850()
         unit_04->V_1EC(path_180->GetAt_4A6EE0(i).x, path_180->GetAt_4A6EE0(i).z,
                        path_180->GetAt_4A6EE0(i).y);
     int n = path_180->count_0c;
-    unit_04->V_17C(path_180->GetAt_4A6EE0(n - 1).x, path_180->GetAt_4A6EE0(n - 1).z,
+    unit_04->V_17C(path_180->GetAt_4A6EE0(n - 1).x, (path_180->GetAt_4A6EE0(n - 1).z),
                    path_180->GetAt_4A6EE0(n - 1).y, 0, 1, 0);
     order_28 = 0x2c7;
     action_30 = 0x263;

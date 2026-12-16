@@ -4458,7 +4458,8 @@ void C_scr_game::NextIdleMilitary_4E7930()
 // w8 ralog: this prio 15 vs idx prio 13 (both w=20); HistoryReset(idx) in the
 // wrap (copy-propagated to 0): no change.
 class SGGame_4E7A80 { public: void* GetObject_5EA420(int id); };
-WIP_FUNC(0x4E7A80)
+// Matched with Scripts/permute (Rule 2 split reassigned idx in loop into idx_s1).
+MATCH_FUNC(0x4E7A80)
 SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
 {
     int idx = 0;
@@ -4475,13 +4476,14 @@ SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
             }
         }
     }
+    int idx_s1 = idx;
     for (i = 0; i < n; i++) {
-        idx++;
-        if (idx == n) {
-            idx = 0;
+        idx_s1++;
+        if (idx_s1 == n) {
+            idx_s1 = 0;
             HistoryReset_4E7C60(0);
         }
-        SGUnit_4E7A80* o = objs[idx];
+        SGUnit_4E7A80* o = objs[idx_s1];
         int t = o->master_8->type_16;
         if ((t == 4 || t == 0x15 || t == 0x13 || t == 2) && o->V_164()) {
             if (o->owner_20) {
@@ -4496,6 +4498,7 @@ SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
             }
         }
     }
+    idx = idx_s1;
     HistoryReset_4E7C60(0);
     return 0;
 }

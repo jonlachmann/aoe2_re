@@ -1000,6 +1000,7 @@ public:
 // (orig before the lea, which then reuses eax); the extra pick rotates eax/ecx/edx for the rest.
 // Tried an int* store, `&(v = ...)`, n for the counts: no change.
 // W9: a block-scoped `int c` for the count: 65 (frame +4); pad scan: flat.
+// WIP: 16 instructions differ (was 39; permute: split list count/Ref stores through named temps cnt2e0/ref2e0/cnt2f0/ref2f0). Left: first divergence +0x2FA scheduling of the v = list_2e0.count store and extra pick.
 WIP_FUNC(0x55CD10)
 T_55CD10::~T_55CD10()
 {
@@ -1060,16 +1061,20 @@ T_55CD10::~T_55CD10()
                 if (caps_116c[i6])
                     sub_4BEBD0(fd, recs_114c[i6], caps_116c[i6] * 0x18);
             }
-            v = list_2e0.count;
+            int cnt2e0 = list_2e0.count;
+            v = cnt2e0;
             sub_4BEBD0(fd, &v, 4);
             for (int i7 = 0; i7 < list_2e0.count; i7++) {
-                v = list_2e0.Ref(i7);
+                int ref2e0 = list_2e0.Ref(i7);
+                v = ref2e0;
                 sub_4BEBD0(fd, &v, 4);
             }
-            v = list_2f0.count;
+            int cnt2f0 = list_2f0.count;
+            v = cnt2f0;
             sub_4BEBD0(fd, &v, 4);
             for (int i8 = 0; i8 < list_2f0.count; i8++) {
-                v = list_2f0.Ref(i8);
+                int ref2f0 = list_2f0.Ref(i8);
+                v = ref2f0;
                 sub_4BEBD0(fd, &v, 4);
             }
             sub_4BE860(fd);

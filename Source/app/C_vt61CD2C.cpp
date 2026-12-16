@@ -183,7 +183,8 @@ void C_vt61CD2C::SetState_4075D0(int s)
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W8 ralog: the inlined Notify `this` ($T, prio 32) scores ecx:-1 esi:-1 and
 // the tie goes to ecx; the original needs one more esi preference. Park.
-WIP_FUNC(0x407650)
+// Matched with Scripts/permute (temp field184 for field_184; b store after c call).
+MATCH_FUNC(0x407650)
 char C_vt61CD2C::Update_407650()
 {
     if ((target_10 != 0 && target_10->state_48 >= 7) ||
@@ -222,8 +223,9 @@ char C_vt61CD2C::Update_407650()
                 a = 1;
                 if (unit_08->Act_52BDA0()->HasPath_419810() == 1)
                 {
-                    b = unit_08->Act_52BDA0()->field_184;
+                    int field184 = unit_08->Act_52BDA0()->field_184;
                     c = unit_08->Act_52BDA0()->PathHasFlags_419960();
+                    b = field184;
                     unit_08->Act_52BDA0()->FreePath_419980();
                 }
                 else

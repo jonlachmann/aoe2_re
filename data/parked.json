@@ -122,7 +122,7 @@
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "type-byte temps colour eax with no preference terms; 4 sessions",
   "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 31,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4A2D50": {
@@ -167,7 +167,7 @@
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "frame slots only (inline -h/-w args give 0xC frame vs 0x10)",
   "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 20,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x419850": {
@@ -176,7 +176,7 @@
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "VC6 CSEs n-1, original doesn't",
   "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 21,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x546CC0": {
@@ -301,15 +301,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "round-robin off by one before Clear/SetBound; 3 sessions + SymPad",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x407650": {
-  "file": "Source/app/C_vt61CD2C.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "inlined Notify this: ecx/esi preference tie",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -851,7 +842,7 @@
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "t/i ebx/ebp swap; 3 sessions",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 32,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x585060": {
@@ -1013,7 +1004,7 @@
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "scheduler register choice; 3 sessions",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 16,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x566500": {
@@ -1364,7 +1355,7 @@
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "tot stays on x87 instead of spilling to dead ai slot + colour order; 3 sessions",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 29,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x58B050": {
@@ -1489,15 +1480,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "esi/edi role swap (as 0x5539E0)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4E7A80": {
-  "file": "Source/ui/C_scr_game.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "this coloured before idx (15 vs 13)",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -1779,15 +1761,6 @@
   "remaining": "11 diff: +0x155 byte widen/player reg swap and loop-end count reload reg",
   "tried": "casts/direct inline/helper p variants unchanged 11; named player local no extra round-robin pick (W10); need extra rr pick at L6518",
   "diff": 11,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x430170": {
-  "file": "Source/game/C_global_66451C.cpp",
-  "parked": "2026-12-16",
-  "attempts": "30",
-  "remaining": "24 diff: second scan row/key reg swap and ^0 arm zero cached in edi",
-  "tried": "autowhatif: no single reorder matches (found->18/23 still 24); W10 row temp prio 36 < key 40; shared/separate pointer, indexed loops, base local, compare forms, field_1bb4=found (67) tried",
-  "diff": 24,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x57D850": {

@@ -2690,6 +2690,7 @@ extern int g_661450;                                             // "1.18"
 // W7-9: ralog: the type byte is a temp with no preference, tie -> eax (orig
 // cl); m/t/int/char/switch/continue/operand-order forms: 44..158 lines.
 // W8: ralog again: both write-loop type temps colour eax with no terms; no new lever. Park.
+// WIP: 31 instructions differ (was 40; permute: moved num = l->count_8 before items = l->items_4). Left: write loops load master type byte into cl where ours uses al.
 WIP_FUNC(0x5E7330)
 void C_vt62D238::Save_5E7330(int fd, char* name)
 {
@@ -2720,8 +2721,8 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
                 cnt++;
         }
         l = ((T5E7330Player*)players_4c[p])->list_7c;
-        items = l->items_4;
         num = l->count_8;
+        items = l->items_4;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
             unsigned char t = o->master_8->type_4;

@@ -5313,33 +5313,38 @@ typedef void (__cdecl *Log6Fn_430170)(int h, int lvl, const char* fmt, int a, in
 // W10: ralog: the second scan's row-pointer temp has prio 36 < key temp 40
 // (first scan 42 > 40). `field_1bb4 = found` (0 there) gives immediates but
 // reshuffles everything (67).
-WIP_FUNC(0x430170)
+// Matched with Scripts/permute (Rule 2 split reassigned mn into mn_s2/mn_s1 in the two scans).
+MATCH_FUNC(0x430170)
 void C_global_66451C::SendRecvAck_430170(int force)
 {
     char buf[0xc];
-    unsigned long t = timeGetTime();
     unsigned int mn = 0;
+    unsigned long t = timeGetTime();
+    unsigned int mn_s2 = mn;
     int found = 0;
     int i;
     for (i = 0; i < 8; ++i)
     {
-        if (rows_3658[i].used_208 && rows_3658[i].key_200 > mn)
+        if (rows_3658[i].used_208 && rows_3658[i].key_200 > mn_s2)
         {
-            mn = rows_3658[i].key_200;
+            mn_s2 = rows_3658[i].key_200;
             found = 1;
         }
     }
+    mn = mn_s2;
     if (found)
     {
         found = 0;
+        unsigned int mn_s1 = mn;
         for (i = 0; i < 8; ++i)
         {
-            if (rows_3658[i].used_208 && rows_3658[i].key_200 <= mn)
+            if (rows_3658[i].used_208 && rows_3658[i].key_200 <= mn_s1)
             {
-                mn = rows_3658[i].key_200;
+                mn_s1 = rows_3658[i].key_200;
                 found = 1;
             }
         }
+        mn = mn_s1;
         if (found)
         {
             if (t - time_17ec <= 1000 && !force)

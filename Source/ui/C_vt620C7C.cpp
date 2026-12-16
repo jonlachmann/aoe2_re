@@ -889,6 +889,7 @@ extern int g_7407a8;
 // slot (29 lines). Tried declaration orders (8), field reads vs locals,
 // -h/-w locals at 5 positions, int sy local, map load order; permute.py: none.
 // W8-6: inline -h/-w args (CSE temps): instruction shape exact, frame 0xC (42).
+// WIP: 20 instructions differ (was 22; permute: moved nw = -w after the first ToScreen call). Left: frame-slot assignment (w/h/-h homes) and lazy nh/nw register/slot choices.
 WIP_FUNC(0x47AC40)
 void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
                                 int outline, unsigned char color)
@@ -903,8 +904,8 @@ void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int f
     float w = outline_x_b8;
     float h = outline_y_bc;
     float nh = -h;
-    float nw = -w;
     map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
+    float nw = -w;
     map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
     map->ToScreen_482270(&x2, &y2, nw, h, 0.0f, sx, sy);
     map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);

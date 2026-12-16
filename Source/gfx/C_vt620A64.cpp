@@ -2554,6 +2554,7 @@ public:
 // home); tried nested ifs, the param as index, permute. W8: ralog: t prio 54 < u-vptr
 // temp 60 / i 62; function-scope u, && form, a TUGPathVt local, a tid local, an inline
 // id getter (worse), a copy of t for OrderTask: no flip.
+// WIP: 32 instructions differ (was 34; permute: parenthesised u->F_474800()). Left: register swap (target ebx vs index ebp spilled to busy home).
 WIP_FUNC(0x46FA60)
 void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
@@ -2570,7 +2571,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (((TUGPathVt*)u)->Path_1BC(t->id_04, u->F_474800(), 0, -1, -1, 0)) {
+        if (((TUGPathVt*)u)->Path_1BC(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
             u->Stop_48F830();
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }
