@@ -1459,3 +1459,44 @@ VC6 C2 colours live ranges in priority order, `prio = sum over blocks of N_b * b
   labels, a trailing `return 0`, the cjrev tree and the SP3 compiler all give byte-identical output. The
   original keeps register re-tests VC6 threads away (0x4D70C0 `cmp edx,ebx; jne` x2), same open pattern
   as 0x5C2370.
+
+## Lessons from the top-10 WIP wave (2026-12-16)
+Distances (match.py, address-independent): 0x4BF9D0 599 -> 18, 0x4A83B0 914 -> 553, 0x4BAFB0 573 -> 156,
+0x561340 568 -> 552, 0x5F16A0 847 -> 496, 0x5F0E20 1031 -> 873, 0x5F5C60 1203 -> 1005; 0x48F990 (642),
+0x458960 (508) and 0x5F1F20 (1683) unchanged. No padding or volatile tricks.
+- **A local read twice is a real variable; one use is propagated.** `unsigned char t` read twice per step
+  (`if (BF_COST[t] > 0) ng = g + BF_COST[t]`) is spilled like the original (`mov [esp+18],dl; ... and
+  eax,ff`); a single use or a pointer local keeps it in a register (0x4BF9D0, 599 -> 311).
+- **Block-looking variables are often one function-scope variable.** One `ng` (24 refs) for all eight
+  pushes, one `h` for four steps, one `t` for the start check and the steps; slotlog ref counts give the
+  original's slot order. Splitting one byte flag in two (okW/okE) fixed the byte-slot order.
+- **Rule 1 applies to switch cases:** one case per value instead of grouped cases gives a variable its
+  register piece; VC6 merges the emitted cases back anyway.
+- `if (n > 0) do {...} while (n > 0)` places the exit block after later goto targets; `while (n > 0)`
+  lays it out right after the loop (0x4A83B0).
+- **Whether a constant stays in a register depends on its number of store sites.** 0x4A83B0's 0xFE
+  "blocked" stores: per-site stores on fall-through sites, shared `bad`/`bad2` labels on jump sites,
+  found by a greedy per-site climb over generated variants in a scratch copy.
+- A subtraction deferred past a later call (`cost[idx] - h(...)`) needs the memory operand read into its
+  own variable first (`int g = cost[idx]; g -= h(...)`).
+- **Separate loop cursor for a long-lived pointer parameter.** A parameter alive through a long cold
+  prologue and then walked in a hot loop loses its register to the loop's variables; `char* p = src;`
+  (reassigned in the loop) lets the cold entry range take ebp first (0x4BAFB0, 573 -> 159).
+- **VC6 jump-threads a known-null pointer** (`o = 0` from an initialiser or `else o = 0`) into a following
+  `if (o && ...)`. The original tests a zeroed register on every path; ternary, goto, inline helper,
+  nested ifs, bool flag, `register` and SP3 all get threaded. Open (0x4BAFB0, ~50 of its 156).
+- An `||` chain of early fails ending in `{ st->x = 0; return 0; }` moves the fail block to the end and
+  makes later `return 0`s share it; a goto chain into the last inline copy keeps it inline (0x561340).
+- **XAudio kernels are public decoder source.** dct36 and dct12 are mpg123 `layer3.c` (NEW_DCT9 dct36,
+  DCT12_PART1/2); the DCT-32 at 0x5F1F20 is maplay's `compute_new_v`. Check candidates against the
+  original's constant pool (0x62EC34 on): literals appear in first-use order, and compiler-invented
+  constants (a -0.5 the original lacks) rule a source shape out.
+- VC5 x87: take `in`/`out`/`ts` pointers from struct fields so the alias check keeps `in[0]` on the FPU
+  stack; parenthesise `a + (b * 0.5f)` or VC5 rewrites it to `a - b*(-0.5f)`; when two buffers alias
+  (dct36 out1 == out2) write the stores that read the old data first.
+- **VC5 codegen depends on earlier functions in the TU:** dct12 went 485 -> 566 when only dct36 above it
+  changed. Measure the whole TU after each edit.
+- A VC5 compile that hangs (>12 min on a maplay-shaped DCT-32 odd half) means the source shape is wrong;
+  the original's odd outputs group sums differently (p15+p11 shared by new_v[9] and new_v[11]).
+- get1bit-style branches that need duplicated paths: a statement macro `XK_IFBIT(b, T, F)` (if/else)
+  instead of an expression gives the original's duplicated sign stores (0x5F5C60 3888 -> 4304 B of 4337).
