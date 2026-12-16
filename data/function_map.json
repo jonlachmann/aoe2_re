@@ -23464,7 +23464,7 @@
   ],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/C_diam_map_rge.cpp"
  },
  {
@@ -37295,7 +37295,7 @@
   ],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/app/C_vt61CE24.cpp"
  },
  {
@@ -108038,7 +108038,7 @@
   "slot_classes": [],
   "module": "xaudio",
   "region": "xaudio",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/lib/xaudio/xaudio.cpp"
  },
  {

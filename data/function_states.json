@@ -19147,7 +19147,7 @@
   "size": 1135,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/C_diam_map_rge.cpp"
   ],
@@ -31422,7 +31422,7 @@
   "size": 252,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/C_vt61CE24.cpp"
   ],
@@ -90923,7 +90923,7 @@
   "size": 36,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/lib/xaudio/xaudio.cpp"
   ],

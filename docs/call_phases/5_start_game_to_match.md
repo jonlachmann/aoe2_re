@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2136 matched, 137 left to match (132 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2137 matched, 136 left to match (131 of them WIP), 276 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (137)
+## Left to match (136)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -47,7 +47,6 @@
 | 1023 | `sub_4BF9D0` | 3 | WIP | 5_start_game_to_match | C_cluster_4BF6B0::FindPath_4BF9D0 |
 | 1026 | `sub_480C20` | 20736 | WIP | 5_start_game_to_match | C_cluster_480C20::PlaceUnits_480C20 |
 | 1027 | `sub_47A080` | 5902 | WIP | 5_start_game_to_match | C_vt621110::CheckPlacement_47A080 |
-| 1033 | `sub_48C330` | 240 | WIP | 5_start_game_to_match | C_vt61CE24::Init_48C330 |
 | 1038 | `sub_48CF00` | 5822 | WIP | 5_start_game_to_match | C_vt61CE24::SetLocation_48CF00 |
 | 1047 | `sub_41AC60` | 360 | WIP | 5_start_game_to_match | C_vt61DE70::Ctor_41AC60 |
 | 1062 | `sub_52CB90` | 12 | WIP | 5_start_game_to_match | U_52CB90::U_52CB90 |
@@ -144,7 +143,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2136)
+## Matched (2137)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -983,6 +982,7 @@
 | 1030 | `sub_419FA0` | 242 | MATCH | 5_start_game_to_match | T_419FA0::T_419FA0 |
 | 1031 | `sub_492210` | 481 | MATCH | 5_start_game_to_match | C_vt621A28::Reset_492210 |
 | 1032 | `sub_48E4C0` | 481 | MATCH | 5_start_game_to_match | C_vt61CE24::ClearWaypoints_48E4C0 |
+| 1033 | `sub_48C330` | 240 | MATCH | 5_start_game_to_match | C_vt61CE24::Init_48C330 |
 | 1034 | `sub_41A210` | 242 | MATCH | 5_start_game_to_match | C_vt61DA40::Init_41A210 |
 | 1035 | `sub_48CAE0` | 720 | MATCH | 5_start_game_to_match | C_vt61CE24::SetGraphic_48CAE0 |
 | 1036 | `sub_48CE80` | 852 | MATCH | 5_start_game_to_match | C_vt61CE24::SyncFacing_48CE80 |

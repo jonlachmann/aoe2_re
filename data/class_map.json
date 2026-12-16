@@ -2670,7 +2670,7 @@
    {
     "address": "0x48C330",
     "name": "sub_48C330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -8129,7 +8129,7 @@
    {
     "address": "0x48C330",
     "name": "sub_48C330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -8747,7 +8747,7 @@
    {
     "address": "0x4447D0",
     "name": "sub_4447D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/C_diam_map_rge.cpp"
    },
    {
@@ -20978,7 +20978,7 @@
    {
     "address": "0x48C330",
     "name": "sub_48C330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -22548,7 +22548,7 @@
    {
     "address": "0x48C330",
     "name": "sub_48C330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -48646,7 +48646,7 @@
    {
     "address": "0x48C330",
     "name": "sub_48C330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -50044,7 +50044,7 @@
    {
     "address": "0x48C330",
     "name": "sub_48C330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/C_vt61CE24.cpp"
    },
    {
@@ -69375,7 +69375,7 @@
    {
     "address": "0x4447D0",
     "name": "sub_4447D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/C_diam_map_rge.cpp"
    },
    {

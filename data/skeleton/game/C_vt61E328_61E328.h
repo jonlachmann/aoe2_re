@@ -199,7 +199,7 @@ public:
     virtual void slot_189();  // slot +0x2F4: sub_48CE80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_190();  // slot +0x2F8: sub_48DFC0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_191();  // slot +0x2FC: sub_48DE30 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_192();  // slot +0x300: sub_48C330 [wip] — Source/app/C_vt61CE24.cpp
+    virtual void slot_192();  // slot +0x300: sub_48C330 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_193();  // slot +0x304: sub_48EAE0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_194();  // slot +0x308: sub_408370 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_195();  // slot +0x30C: sub_408770 [matched] — Source/app/C_vt61CE24.cpp

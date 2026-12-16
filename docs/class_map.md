@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6649 |
-| wip | 361 |
+| matched | 6652 |
+| wip | 358 |
 | verified | 0 |
 | lifted | 511 |
 
@@ -40,7 +40,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61CB58` | `C_vt61CB58` | 24 | 0 | — | 24 | 0 |
 | `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 25 | 0 |
 | `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 24 | 1 |
-| `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 197 | 8 |
+| `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 198 | 7 |
 | `0x61D1D8` | `C_vt61D1D8` | 25 | 0 | — | 25 | 0 |
 | `0x61D2C0` | `C_vt61D2C0` | 24 | 0 | — | 24 | 0 |
 | `0x61D320` | `C_vt61D320` | 1 | 1 | — | 2 | 0 |
@@ -68,11 +68,11 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61DEB8` | `C_vt61DEB8` | 16 | 1 | — | 17 | 0 |
 | `0x61DF78` | `C_vt61DF78` | 87 | 3 | basegame | 90 | 0 |
 | `0x61E15C` | `C_vt61E15C` | 1 | 1 | — | 2 | 0 |
-| `0x61E328` | `C_vt61E328` | 214 | 0 | — | 206 | 8 |
+| `0x61E328` | `C_vt61E328` | 214 | 0 | — | 207 | 7 |
 | `0x61E8A0` | `C_vt61E8A0` | 5 | 1 | — | 6 | 0 |
 | `0x61E8C0` | `C_vt61E8C0` | 1 | 1 | — | 2 | 0 |
 | `0x61E948` | `C_vt61E948` | 1 | 1 | — | 2 | 0 |
-| `0x61E9CC` | `C_diam_map` | 67 | 0 | diam_map | 63 | 4 |
+| `0x61E9CC` | `C_diam_map` | 67 | 0 | diam_map | 64 | 3 |
 | `0x61EAD8` | `C_vt61EAD8` | 89 | 0 | panel_ez | 87 | 2 |
 | `0x61ECBC` | `C_vt61ECBC` | 89 | 1 | panel_ez | 88 | 2 |
 | `0x61EEA0` | `C_vt61EEA0` | 89 | 0 | panel_ez | 87 | 2 |
@@ -101,9 +101,9 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x621110` | `C_vt621110` | 25 | 1 | — | 24 | 2 |
 | `0x621200` | `C_vt621200` | 25 | 1 | — | 24 | 2 |
 | `0x6213C0` | `C_vt6213C0` | 15 | 2 | — | 16 | 1 |
-| `0x621518` | `C_vt621518` | 214 | 0 | — | 206 | 8 |
+| `0x621518` | `C_vt621518` | 214 | 0 | — | 207 | 7 |
 | `0x6218FC` | `C_vt6218FC` | 42 | 1 | — | 43 | 0 |
-| `0x621A28` | `C_vt621A28` | 194 | 0 | — | 184 | 10 |
+| `0x621A28` | `C_vt621A28` | 194 | 0 | — | 185 | 9 |
 | `0x621E20` | `C_vt621E20` | 6 | 1 | — | 7 | 0 |
 | `0x621EC8` | `C_vt621EC8` | 1 | 0 | — | 1 | 0 |
 | `0x621ECC` | `C_vt621ECC` | 1 | 0 | — | 1 | 0 |
@@ -169,8 +169,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x626B28` | `C_scr_vc` | 87 | 1 | panel_ez, scr_vc | 86 | 2 |
 | `0x626E04` | `C_tpnl_obj` | 64 | 0 | tpnl_obj | 61 | 3 |
 | `0x627094` | `C_vt627094` | 186 | 0 | — | 183 | 3 |
-| `0x627428` | `C_vt627428` | 226 | 4 | — | 218 | 12 |
-| `0x627844` | `C_vt627844` | 223 | 0 | — | 212 | 11 |
+| `0x627428` | `C_vt627428` | 226 | 4 | — | 219 | 11 |
+| `0x627844` | `C_vt627844` | 223 | 0 | — | 213 | 10 |
 | `0x627D48` | `C_vt627D48` | 1 | 1 | — | 2 | 0 |
 | `0x627D4C` | `C_vt627D4C` | 186 | 0 | — | 183 | 3 |
 | `0x6280B4` | `C_vt6280B4` | 24 | 0 | — | 24 | 0 |
@@ -248,7 +248,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62C9CC` | `C_vt62C9CC` | 71 | 1 | — | 70 | 2 |
 | `0x62CBAC` | `C_vt62CBAC` | 4 | 0 | — | 4 | 0 |
 | `0x62CC3C` | `C_view` | 71 | 2 | view | 66 | 7 |
-| `0x62CEE8` | `C_diam_map` | 70 | 1 | diam_map | 67 | 4 |
+| `0x62CEE8` | `C_diam_map` | 70 | 1 | diam_map | 68 | 3 |
 | `0x62D080` | `C_vt62D080` | 78 | 0 | — | 70 | 8 |
 | `0x62D238` | `C_vt62D238` | 71 | 1 | — | 71 | 1 |
 
@@ -604,7 +604,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | runtime-data | 20 | 5 | 0 | 15 |
 | sim | 1211 | 1141 | 70 | 0 |
 | ui | 1160 | 1095 | 65 | 0 |
-| xaudio | 138 | 118 | 11 | 9 |
+| xaudio | 138 | 119 | 10 | 9 |
 
 ## Skeleton tree
 `data/skeleton/` holds declarations only, generated from this map and
