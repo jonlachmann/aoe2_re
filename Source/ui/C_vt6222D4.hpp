@@ -131,12 +131,14 @@ public:
         int k = n;
         if (n < 1)
             return;
+        int p = n / 2;
         unsigned char tx = heap_4f61c[n].x;
         unsigned char ty = heap_4f61c[n].y;
         int tc = heap_4f61c[n].cost;
-        while (tc <= heap_4f61c[k / 2].cost) {
-            heap_4f61c[k] = heap_4f61c[k / 2];
+        while (tc <= heap_4f61c[p].cost) {
+            heap_4f61c[k] = heap_4f61c[p];
             k = k / 2;
+            p = p / 2;
         }
         if (k != n) {
             heap_4f61c[k].x = tx;

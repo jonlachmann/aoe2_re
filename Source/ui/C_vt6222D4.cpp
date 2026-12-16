@@ -102,27 +102,29 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 // 0x4A9680 tile objects); gates of the unit's player count as free. On
 // success the path is traced back by 0x4A9710 and *len gets the cost; when the
 // open list runs out (or the iteration budget) the closest tile is traced.
-// WIP (full body, ours 4672 vs 4732 bytes, ~1460 diff lines, ~630 after
-// normalising registers and stack offsets): same frame (0x478, ids[255] at
-// +0x8C) and block structure. Remaining: register roles (orig keeps cx/cy in
-// stack slots +0x3C/+0x34 with nx in ebx through the neighbour loop; ours
-// puts cx in ebp/edi), most scalar slot numbers, xhi's fld order (orig
-// fld obj->x, fadd m->rx; ours always loads m->rx first), the shared
-// `blk = 0xfe` store sites (orig repeats `mov eax,0xfe; mov [blk],eax; jmp`
-// per site, one goto label merges them; per-site stores made other parts
-// worse), the cross-jumped mask2 corner tests, and dec-in-memory for ny in
-// the direction switch. Found: HeapDown/HeapPush as inline helpers with an
-// index parameter (constant heap[1] lets VC6 forward the copied cost; the
-// original reloads it), best = one TPathNode (cost at +0x48), the group id
-// walk through a cached pointer, (float)sqrt(..) < r for fcomp [r].
+// WIP (ours 4752 vs 4732 bytes, distance 622; was 914): logic checked
+// branch by branch (W9) and the block structure now follows the original:
+// - HeapPush's sift-up walks two indices (k and its parent p, both halved per
+//   step), not k/2 recomputed (fixed the loop shape).
+// - The original keeps 0xFE in eax for the `blk != 0xfe` tests, so every
+//   "bad" site is `mov eax,0xfe; mov [blk],eax; jmp checked`; VC6 only
+//   registers the constant with enough store sites, so the fall-through sites
+//   store per site and the jump sites share `bad`/`bad2` (mix found by a
+//   site-by-site climb; all-shared or all-per-site are worse).
+// - The gate search breaks out with `goto gateFound` (the loop exit falls
+//   into the per-site store, the entry test shares `bad`), and the map is
+//   re-read from +0x0C, not cached.
+// Remaining: the exhausted block (best push) lands right after the loop
+// (orig: after found, `jle exhausted; jmp top` at the loop bottom; source
+// position, goto loops and in-loop reached/found give the same layout); the
+// mask2 corner cases test the second neighbour as `mov edx,[..]; test ecx,edx`
+// cross-jumped into one tail before `bad` (ours: memory tests, `jne bad; jmp
+// ok`); ny is updated through eax in the direction switch (`mov eax,[ny];
+// dec eax; mov [ny],eax`, cases 1-6 laid out after the from-test) where ours
+// uses `dec [ny]`; frame 0x474 vs 0x478 (one dword slot fewer) and the
+// register/slot choices that follow (iter, cx/cy, the cost sum order).
 // local view kept: the unit/object slot and field views (the search is the
 // only body that uses slots +0x118/+0x14C/+0x28C on the unit).
-// W9: checked every branch, field, argument order and jump table against the
-// asm: no logic bug. Orig's [esp+0x2C] holds hc, then the recomputed
-// cost(cx,cy,gx,gy), then nidx (VC6 slot sharing). Our loop-exit block (best
-// push) lands before reached/found (orig: after, `jle exit; jmp top` at the
-// loop bottom); moving the exit code after `found:` behind a goto, or `hc =`
-// for the recomputed cost, gives byte-identical output.
 #define V83(n) virtual void v##n();
 class TPathMaster_4A83B0 {
 public:
@@ -465,74 +467,92 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                 if ((cell & 0x3f00) == 0x500) {
                     if (!u->owner_0c->V_1c(cell >> 16))
                         goto bad;
-                    TPathMap_4A83B0* map = (TPathMap_4A83B0*)field_0c;
-                    if (!(map->rows_8e8c[ny][nx].flags_0b & 0x60))
+                    if (!(((TPathMap_4A83B0*)field_0c)->rows_8e8c[ny][nx].flags_0b & 0x60))
                         goto bad;
                     int ox, oy;
-                    if (!map->Link_47CC40(nx, ny, &ox, &oy))
+                    if (!((TPathMap_4A83B0*)field_0c)->Link_47CC40(nx, ny, &ox, &oy))
                         goto bad;
-                    TPathTile_4A83B0* tile = &map->rows_8e8c[oy][ox];
+                    TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[oy][ox];
                     int cnt = tile->count_0d;
-                    if (cnt <= 0)
-                        goto bad;
                     int q;
                     TPathUnit_4A83B0* gate;
                     for (q = 0; q < cnt; q++) {
                         gate = tile->units_14[q];
                         if (gate->master_08->id_16 == 0x27)
-                            break;
+                            goto gateFound;
                     }
-                    if (q >= cnt)
-                        goto bad;
+                    { blk = 0xfe; goto checked; }
+                gateFound:
                     if (gate->V_2e0(u->owner_0c->field_9c) != 1)
-                        goto bad;
+                        { blk = 0xfe; goto checked; }
                 } else {
                     if (!atGoal)
                         goto bad;
                     if (atGoal == 1 && !tobj)
-                        goto bad;
+                        { blk = 0xfe; goto checked; }
                 }
             }
             switch (dir) {
             case 0:
-                if ((g_66db74->rows_1C[ny][nx + 1] & mask2) || (g_66db74->rows_1C[ny + 1][nx] & mask2))
+                if (g_66db74->rows_1C[ny][nx + 1] & mask2)
+                    { blk = 0xfe; goto checked; }
+                if (g_66db74->rows_1C[ny + 1][nx] & mask2)
                     goto bad;
                 break;
             case 2:
-                if ((g_66db74->rows_1C[ny + 1][nx] & mask2) || (g_66db74->rows_1C[ny][nx - 1] & mask2))
+                if (g_66db74->rows_1C[ny + 1][nx] & mask2)
+                    { blk = 0xfe; goto checked; }
+                if (g_66db74->rows_1C[ny][nx - 1] & mask2)
                     goto bad;
                 break;
             case 4:
-                if ((g_66db74->rows_1C[ny][nx - 1] & mask2) || (g_66db74->rows_1C[ny - 1][nx] & mask2))
+                if (g_66db74->rows_1C[ny][nx - 1] & mask2)
+                    goto bad;
+                if (g_66db74->rows_1C[ny - 1][nx] & mask2)
                     goto bad;
                 break;
             case 6:
-                if ((g_66db74->rows_1C[ny - 1][nx] & mask2) || (g_66db74->rows_1C[ny][nx + 1] & mask2))
+                if (g_66db74->rows_1C[ny - 1][nx] & mask2)
+                    goto bad;
+                if (g_66db74->rows_1C[ny][nx + 1] & mask2)
                     goto bad;
                 break;
             }
+            goto okD;
+        bad:
+            blk = 0xfe;
+            goto checked;
+        okD:
             if (Blocked_4A9680(nx, ny, ids, nids) == 1)
                 goto bad;
             switch (dir) {
             case 0:
-                if (Blocked_4A9680(nx + 1, ny, ids, nids) == 1 || Blocked_4A9680(nx, ny + 1, ids, nids) == 1)
-                    goto bad;
+                if (Blocked_4A9680(nx + 1, ny, ids, nids) == 1)
+                    goto bad2;
+                if (Blocked_4A9680(nx, ny + 1, ids, nids) == 1)
+                    { blk = 0xfe; goto checked; }
                 break;
             case 2:
-                if (Blocked_4A9680(nx, ny + 1, ids, nids) == 1 || Blocked_4A9680(nx - 1, ny, ids, nids) == 1)
-                    goto bad;
+                if (Blocked_4A9680(nx, ny + 1, ids, nids) == 1)
+                    goto bad2;
+                if (Blocked_4A9680(nx - 1, ny, ids, nids) == 1)
+                    { blk = 0xfe; goto checked; }
                 break;
             case 4:
-                if (Blocked_4A9680(nx - 1, ny, ids, nids) == 1 || Blocked_4A9680(nx, ny - 1, ids, nids) == 1)
-                    goto bad;
+                if (Blocked_4A9680(nx - 1, ny, ids, nids) == 1)
+                    goto bad2;
+                if (Blocked_4A9680(nx, ny - 1, ids, nids) == 1)
+                    { blk = 0xfe; goto checked; }
                 break;
             case 6:
-                if (Blocked_4A9680(nx, ny - 1, ids, nids) == 1 || Blocked_4A9680(nx + 1, ny, ids, nids) == 1)
-                    goto bad;
+                if (Blocked_4A9680(nx, ny - 1, ids, nids) == 1)
+                    goto bad2;
+                if (Blocked_4A9680(nx + 1, ny, ids, nids) == 1)
+                    goto bad2;
                 break;
             }
             goto checked;
-        bad:
+        bad2:
             blk = 0xfe;
         checked:
             if (field_ce83c != -1) {
