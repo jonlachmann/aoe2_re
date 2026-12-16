@@ -217,6 +217,7 @@ public:
 // W5-06: the diff is frame slots only (x,y,c at 0x10.. in the orig, done byte
 // at 0x2f); declaration order is ignored, reusing x/y as the seed loop
 // counters is far worse (331).
+// WIP: 110 instructions differ (was 112; permute: swapped independent t->terrain and pool assignment order). Left: frame slots/register allocation differences.
 WIP_FUNC(0x4C33C0)
 char C_vt62388C::GrowLands_4C33C0()
 {
@@ -283,8 +284,8 @@ char C_vt62388C::GrowLands_4C33C0()
                 int s = ((RmLand_4C3110*)this)->Check_4C3110(terr, i, x, y);
                 if (((unsigned char**)g->pool_2c)[y][x] == 0xfe && s > 0)
                 {
-                    t->terrain = terr;
                     ((unsigned char**)g->pool_2c)[y][x] = zones[i].id;
+                    t->terrain = terr;
                     if (x > 0 && ((unsigned char**)g->pool_2c)[y][x - 1] == 0xfe)
                         g->Push_4BF700(&heads[i], x - 1, y, 0,
                             (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));

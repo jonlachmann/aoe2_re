@@ -2423,6 +2423,7 @@ extern T5AB8B0Game* g_5AB8B0_6645C4;
 // neg/sbb select and put both loops before the !a4 arm. Left: o (split piece,
 // prio -6 in ralog) loses ebp to the second loop's counter temp; the original
 // keeps o in ebp, both counters in a3's dead slot and #3 in bl in both loops.
+// WIP: 72 instructions differ (was 116; permute: if->ternary for kind, parens around left comparison; cleaned redundant parens preserving outer OR parens). Left: register roles/scheduling differences.
 WIP_FUNC(0x5AB8B0)
 int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
@@ -2445,10 +2446,7 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
             kind = 6;
         else if (a3)
             kind = 5;
-        else if (a4)
-            kind = 4;
-        else
-            kind = 3;
+        else kind = a4 ? 4 : 3;
         g->world_41c->cmd_68->Order_58E5E0(&obj_854, 1, -1.0f, -1.0f, kind, rec[pressed_82c].f24);
         break;
     }

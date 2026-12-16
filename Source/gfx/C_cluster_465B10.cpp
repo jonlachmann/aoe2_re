@@ -305,6 +305,7 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
 // gave g in memory / rank in ebp (worse). Real size 760 (size_overrides).
 extern Vector3 g_66d7e8[0x28];
 static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+// WIP: 17 instructions differ (was 118; permute: ++k/--r pre/post toggle, parenthesised g->spacing_118 expressions). Left: register/scheduling differences.
 WIP_FUNC(0x466430)
 int C_cluster_465B10::Box_466430(TFormGroup* g)
 {
@@ -316,10 +317,10 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
     hi.y = 0.0f;
     lo.z = lo.x = g->spacing_118 * -0.5f;
     hi.z = hi.x = g->spacing_118 * 0.5f;
-    for (int k = 0; k < cap_08; k++)
+    for (int k = 0; k < cap_08; ++k)
         slots_0c[k].field_40 = 0;
     count_04 = 0;
-    for (int r = 3; r >= 0; r--) {
+    for (int r = 3; r >= 0; --r) {
         C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
         if (!rk || rk->count_C <= 0)
             continue;
@@ -337,14 +338,14 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
             } else {
                 lo.z = lo.x = g->spacing_118 * -0.5f;
                 hi.z = hi.x = g->spacing_118 * 0.5f;
-                Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, g->spacing_118);
+                Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, (g->spacing_118));
             }
         } else {
             lo.x -= g->spacing_118;
-            lo.z -= g->spacing_118;
-            hi.x += g->spacing_118;
-            hi.z += g->spacing_118;
-            Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, g->spacing_118);
+            lo.z -= (g->spacing_118);
+            hi.x += (g->spacing_118);
+            hi.z += (g->spacing_118);
+            Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, (g->spacing_118));
         }
         for (int j = 0; j < rk->count_C; j++) {
             int idx = count_04 + j;

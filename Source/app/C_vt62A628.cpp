@@ -209,6 +209,7 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // picks edx where the original picks ecx, i.e. one rr pick short between the
 // f30+100 test and X. Tried: breaks to the shared return (150), swapped
 // disjuncts, p1 == f30 order: no change.
+// WIP: 111 instructions differ (was 115; permute: break->return 2 in the reset case, equivalent since switch is followed by return 2). Left: register/scheduling differences.
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
@@ -264,7 +265,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         ((C_vt61D890*)this)->F_416D20();
         vslot_54(1);
         V_1C(n);
-        break;
+        return 2;
     }
     return 2;
 }

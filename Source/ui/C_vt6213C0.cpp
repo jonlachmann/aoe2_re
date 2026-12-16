@@ -1166,13 +1166,14 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 // register (ecx, spilled to [esp+0x24]; ebx/ebp/esi/edi pushed after the
 // first clamps) and holds nw/sw/wst in ebx/edi/ebp; ours keeps `this` in
 // edi. Logic and block layout follow the original.
+// WIP: 109 instructions differ (was 114; permute: reordered ur/up declarations, swapped n/ne/est init order; cleaned parens). Left: register roles/scheduling differences.
 WIP_FUNC(0x47E630)
 void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter)
 {
     short w = (short)width;
     short ul = -1 - w;
-    short up = -w;
     short ur = 1 - w;
+    short up = -w;
     char changed;
     if (x0 < 0)
         x0 = 0;
@@ -1200,9 +1201,9 @@ void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned cha
                         continue;
                     short n, s, wst, est, nw, ne, sw, se;
                     nw = 0;
-                    n = 0;
-                    ne = 0;
                     est = 0;
+                    ne = 0;
+                    n = 0;
                     se = 0;
                     s = 0;
                     sw = 0;

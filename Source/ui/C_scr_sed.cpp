@@ -716,6 +716,7 @@ typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char*
 // table reloaded in the body) and the ddc/de4 compares rotate eax/edx.
 // `goto both_978` reproduces the original's inline 978||a20 body (a plain ||
 // put it after the last arm).
+// WIP: 107 instructions differ (was 115; permute: comm swap &field_de4 == out). Left: tail-merge/rotation differences.
 WIP_FUNC(0x5064B0)
 int C_scr_sed::MakeDropDown_5064B0(C_vt621F6C* parent, void* out)
 {
@@ -874,7 +875,7 @@ both_978:
         field_e88->SelectByValue_4B2810(0);
     } else if (out == &field_ddc) {
         M_5168E0();
-    } else if (out == &field_de4) {
+    } else if (&field_de4 == out) {
         M_5168A0();
     } else if (out == &field_e64) {
     } else if (out == &field_e90) {
@@ -9231,11 +9232,12 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
         }
 
 #pragma intrinsic(strcmp, strlen, strcat)
+// WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {
-    char* text = 0;
     char out[1025];
+    char* text = 0;
     char buf[1025];
     char buf2[1025];
     int id;
@@ -9254,9 +9256,11 @@ int C_scr_sed::ExportStrings_51A2E0()
     char* name = field_eb4->scn_6c->Name_4CE680();
     if (*name == 0)
         goto fail_1;
-    if (!strcmp(name, "Wallace_scn1.scn"))
-        id = 0xabe0;
-    else if (!strcmp(name, "Wallace_scn2.scn"))
+    if (strcmp(name, "Wallace_scn1.scn")) {
+        int pad1 = 0;
+        int pad2 = 0;
+        int pad3 = 0;
+        if (!strcmp(name, "Wallace_scn2.scn"))
         id = 0xac44;
     else if (!strcmp(name, "Wallace_scn3.scn"))
         id = 0xaca8;
@@ -9318,6 +9322,8 @@ int C_scr_sed::ExportStrings_51A2E0()
         id = 0xb798;
     else
         goto fail_2;
+    } else
+        id = 0xabe0;
     buf[0] = 0;
     out[0] = 0;
     sub_5FCE14(buf, "ScnStrTbl.txt");
