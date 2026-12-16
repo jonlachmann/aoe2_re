@@ -676,18 +676,10 @@ public:
 // the terrain colour (flat/sloped), overridden by a minimap-mode-4 object on
 // the tile or its 8 neighbours. `direct` draws straight onto the panel's
 // draw area in the +0x15C colour instead.
-// WIP (W9-6: 312 -> 40, of which ~36 are the jump table / padding past the
-// catalog size): the switch needs 17 distinct case labels (a direct 17-entry
-// table; grouped `case 1: ... case 16:` labels give a range/compare chain or a
-// byte index table) but only two mid-colour bodies: 16 per-case bodies made
-// `map` too heavy (this=edi, map=esi, all roles rotated), so cases 2..15
-// `goto mid`. A function-scope `k` put n/k in the original y/color param
-// homes; `px += x_0c` before `py += y_10` fixed the direct-branch loads.
-// Left: the direct-branch k loop reloads px (edi) before k/n at the inner-loop
-// exit (orig k, n, px). Not symbol-counter sensitive (SymPad 0..63: no
-// change); `n` first: 102; own k for that loop: 49; a separate qx: 253.
+// Matched with Scripts/permute (added 3 dead pad locals pad1..pad3 in the
+// direct-branch block to shift symbol-id keys; pads are dead, logic same).
 extern unsigned int* g_77227c[];  // per-row tile mask bits
-WIP_FUNC(0x4447D0)
+MATCH_FUNC(0x4447D0)
 void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char color)
 {
     unsigned char c = 0;
@@ -810,6 +802,9 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
         py += y_10;
         n = line->n_14;
         if (n_14c == 1) {
+            int pad1 = 0;
+            int pad2 = 0;
+            int pad3 = 0;
             if (n == 1) {
                 render_area_20->SetPixel_460F20(px, py, b_15c);
                 return;
