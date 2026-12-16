@@ -2413,7 +2413,7 @@ struct XaChanCfg {                // private +0x4E88
 #define XA_AT(p, off, T) (*(T*)((char*)(p) + (off)))
 
 // 0x5F3AB0 — decode one frame into the output block.
-// WIP: l/r live in eax/ecx in the original (ours swapped), bits param kept in ebp instead of re-read, constant 1 not in ebp (tried local copies in both orders).
+// WIP: 81 instructions differ (was 89; permute: moved XaSynth* R = r before switch; rejected candidate that moved out->f14 = rate past shift branch). Left: l/r live in eax/ecx in the original (ours swapped), bits param kept in ebp instead of re-read, constant 1 not in ebp.
 WIP_FUNC(0x5F3AB0)
 int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
                             XaHeader* h, XaOut14* out, XaDecoder* d)
@@ -2423,6 +2423,7 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
     if (e != 0)
         return e;
     int rate = g_630fa0[h->id_0][h->rate_10];
+    XaSynth* R = r;
     out->f14 = rate;
     switch (cfg->down_4) {
     case 0:
@@ -2441,7 +2442,6 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
     if (shift)
         out->f14 = rate >> shift;
     XaSynth* L = l;
-    XaSynth* R = r;
     L->f14 = shift;
     R->f14 = shift;
     if (h->mode_1c == 3) {
