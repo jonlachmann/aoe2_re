@@ -2935,6 +2935,7 @@ int C_vt61D890::F_4175B0()
 // (510), on every return 2 in the switch (573): no. Busy/grp definition order: same;
 // orig puts `caller` (&caller) in n's dead param home and busy in its own slot,
 // ours the reverse.
+// WIP: 277 instructions differ (was 327; permute: return->break branch ending at switch return 2, decl reorder sx/sy, pads; rejected candidate 275 that moved caller=n->caller_0 past Pos_23C(&caller), restored caller before call; cleaned blank/pad2). Left: register/scheduling differences.
 WIP_FUNC(0x417A40)
 int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
@@ -3079,7 +3080,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
                    || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
             self->F_416D20();
             self->V_54(1);
-            return 2;
+            break;
         } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
             self->F_416D20();
             self->V_54(0);
@@ -3181,8 +3182,8 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
             int a, b;
             if (self->V_44(&a, &b, 1) == 1) {
                 self->F_4156B0(a, b);
-                float sy = self->ty_40;
                 float sx = self->tx_3c;
+                float sy = self->ty_40;
                 if (self->V_7C(a, b, 1) == 0) {
                     self->F_416D20();
                     self->V_54(1);
