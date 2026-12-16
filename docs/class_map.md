@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6652 |
-| wip | 358 |
+| matched | 6654 |
+| wip | 356 |
 | verified | 0 |
 | lifted | 511 |
 
@@ -116,7 +116,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6225E0` | `C_vt6225E0` | 89 | 0 | panel_ez | 87 | 2 |
 | `0x622744` | `C_vt622744` | 61 | 2 | — | 61 | 2 |
 | `0x622838` | `C_pnl_btn` | 63 | 0 | pnl_btn | 61 | 2 |
-| `0x622934` | `C_pnl_edit` | 61 | 5 | pnl_edit | 63 | 3 |
+| `0x622934` | `C_pnl_edit` | 61 | 5 | pnl_edit | 64 | 2 |
 | `0x622A28` | `C_pnl_inp` | 74 | 0 | pnl_inp | 71 | 3 |
 | `0x622B50` | `C_pnl_lst` | 73 | 14 | pnl_lst | 84 | 3 |
 | `0x622C74` | `C_pnl_msg` | 62 | 1 | pnl_msg | 61 | 2 |
@@ -602,7 +602,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | game | 424 | 405 | 19 | 0 |
 | gfx | 380 | 349 | 31 | 0 |
 | runtime-data | 20 | 5 | 0 | 15 |
-| sim | 1211 | 1141 | 70 | 0 |
+| sim | 1211 | 1142 | 69 | 0 |
 | ui | 1160 | 1095 | 65 | 0 |
 | xaudio | 138 | 119 | 10 | 9 |
 

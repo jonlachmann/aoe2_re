@@ -414,7 +414,7 @@ void sub_55A670();  // size 10, calls 1, matched, module sim
 void sub_55AE40();  // size 1728, calls 4, matched, module sim
 void sub_55D4E0();  // size 146, calls 2, matched, module sim
 void sub_55D910();  // size 13, calls 0, matched, module sim
-void sub_55D920();  // size 3359, calls 4, wip, module sim
+void sub_55D920();  // size 3359, calls 4, matched, module sim
 void sub_55E640();  // size 193, calls 4, matched, module sim
 void sub_55E710();  // size 940, calls 10, wip, module sim
 void sub_55EAD0();  // size 65, calls 1, matched, module sim
