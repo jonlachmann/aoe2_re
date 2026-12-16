@@ -395,15 +395,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4B3580": {
-  "file": "Source/ui/C_pnl_edit.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "needs a colour-pass split of the border value; 5+ sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4B3DB0": {
   "file": "Source/ui/C_pnl_edit.cpp",
   "parked": "2026-12-15",

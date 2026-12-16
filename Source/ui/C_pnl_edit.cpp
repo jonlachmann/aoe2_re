@@ -343,31 +343,10 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 // +0x138/+0x13C/+0x140/+0x144 text rectangle against +0x90/+0x94/+0x98/+0x9C
 // and the +0x160 border: style 7 adds the +0x15 metric and one-pixel lead,
 // otherwise it uses the 8-pixel lead. Returns +0x160 normally, or the
-// +0x9C-derived height in style 7. WIP: VC6 keeps the +0x160 border in eax
-// across the text-rect (copied to edi only around GetSystemMetrics, and left in
-// eax for the non-7 return) while it keeps the +0x90 origin in ecx; this
-// translation puts the border in edi for the whole function and the origin in
-// eax, so ours is 272 vs 267 bytes although every window move, store and
-// branch return is present. Batch 12: reading +0x12C/+0x90/+0x160 into
-// locals in that order fixes the load order, but VC6 still coalesces the
-// border with the call-surviving copy (also tried v12 = field_160 re-read,
-// direct-field bodies, early return in style 7).
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Sweep 2: direct field_160 reads + a `b` copy before the call + return in the
-// style-7 arm (33 -> 23 diff lines): the 0x12C/0x90 loads and compare now
-// match; left: VC6 still loads +0x160 into edi inside the arm (orig: eax
-// before the branch, copied to edi at the call) and the non-7 arm schedule.
-// W4-04: both returns are eax leftovers (field_144 / field_160), so the slot
-// is really void. As void with `int b = field_160;` before the `== 7` test the
-// load order matches, but VC6 then keeps b in edi for the whole body (30 lines;
-// re-read in the arm, a GetSystemMetrics local and swapped arms: no better).
-// W5-05: int return with `return b` (eax preference) in the non-7 arm: 30; per-arm
-// `b = field_160` in if/else (void view): 21, but VC6 no longer hoists the load.
-// W8: ralog: the original's border is one value split by the colour pass (eax
-// piece hoisted above the branch, edi piece across GetSystemMetrics); ours is
-// one unsplit edi range (b before the branch: 27). Needs register pressure we
-// can't see from the source: park.
-WIP_FUNC(0x4B3580)
+// +0x9C-derived height in style 7.
+// Matched with Scripts/permute (inlined temporaries b = border_160 and
+// v8 = rect_l_90; re-read border_160/rect_l_90 directly).
+MATCH_FUNC(0x4B3580)
 int C_pnl_edit::SetPosition_4B3580(int a2, int a3, int a4, int a5)
 {
     SetPosSize_4A0630(a2, a3, a4, a5);
@@ -381,17 +360,15 @@ int C_pnl_edit::SetPosition_4B3580(int a2, int a3, int a4, int a5)
         MoveWindow(hwnd_f8, x_0c + border_160, y_10 + border_160,
                    width_14 - border_160 * 2 - 1, height_18 - border_160 * 2 - 1, repaint);
     }
-    int v8 = rect_l_90;
     if (editStyle_12c == 7)
     {
-        field_138 = v8 + border_160 + 1;
+        field_138 = rect_l_90 + border_160 + 1;
         field_13c = border_160 + rect_t_94;
-        int b = border_160;
-        field_140 = rect_r_98 - b - GetSystemMetrics(21) - 1;
-        field_144 = rect_b_9c - b;
+        field_140 = rect_r_98 - border_160 - GetSystemMetrics(21) - 1;
+        field_144 = rect_b_9c - border_160;
         return field_144;
     }
-    field_138 = v8 + border_160 + 8;
+    field_138 = rect_l_90 + border_160 + 8;
     field_13c = border_160 + rect_t_94;
     field_140 = rect_r_98 - border_160;
     field_144 = rect_b_9c - border_160;

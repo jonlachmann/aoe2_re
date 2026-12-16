@@ -36,3 +36,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-16 | (this commit) | 6660 | Matching: batch permuter +1 MATCH 0x4447D0 (DrawTile, C_diam_map_rge; added 3 dead pad locals pad1..pad3 in direct-branch block); unparked 0x4447D0; batch diff<=4 run found 0 in 2.8s |
 | 2026-12-16 | (this commit) | 6661 | Matching: batch permuter +1 MATCH 0x48C330 (Init, C_vt61CE24; inlined temp n, re-read ((T48C330Gfx*)sprite_10)->field_60 twice); unparked 0x48C330; batch diff<=8 run found 0 in 5.7s |
 | 2026-12-16 | (this commit) | 6662 | Matching: batch permuter +1 MATCH 0x55D920 (Save, C_cluster_55FA40; Rule 2 split first list_2c0 loop counter into i2, i = i2 after); unparked 0x55D920; batch diff<=10 run found 0 in 12.7s |
+| 2026-12-16 | (this commit) | 6663 | Matching: batch permuter +1 MATCH 0x4B3580 (SetPosition, C_pnl_edit; inlined temps b=border_160 and v8=rect_l_90, re-read fields); unparked 0x4B3580; full parked <=20 batch run found 0 in 1.8s |

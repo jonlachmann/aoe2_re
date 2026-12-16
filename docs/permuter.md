@@ -102,3 +102,14 @@ Rediscovery (pre-match source loaded via `--git-rev`; 0 diff found):
 | 0x541440 | 2a19a15c^ | 72 | round 1, Rule 1 duplicate `case 2/3/56` body | 1.9 s | 3756 (939) |
 
 Rate: 4/4 (100%) rediscovered, total ~25 s of compile time with `--jobs 4`.
+
+## Batch results (parked list, <=20 diff)
+
+Batch runs with `--jobs 4 --pop 160 --time-each 20s/30s` over the parked list
+found 0 diff and were integrated/committed one per batch gate:
+0x5F4100 (inline temp + comm order, dead pad for TU symbol counter), 0x4447D0
+(3 dead pad locals), 0x48C330 (inline temp `n`, re-read field twice), 0x55D920
+(Rule 2 split loop counter), and 0x4B3580 (inline temps `b`/`v8`). The batch
+state (`build/permute/batch_state.json`) and saved bests make reruns resumable;
+`--report` lists progress. Several other parked WIPs improved but did not reach
+0 (e.g. 0x43E480 14 -> 5, 0x4C1240 14 -> 9, 0x52A460 17 -> 13).
