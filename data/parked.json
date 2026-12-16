@@ -575,15 +575,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x458120": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "register and stack-slot roles only",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4BA810": {
   "file": "Source/ui/C_pnl_inp.cpp",
   "parked": "2026-12-15",

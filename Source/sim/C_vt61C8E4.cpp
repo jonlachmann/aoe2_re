@@ -529,6 +529,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
 // return-0 block sits after case 3's first V_170 (original: after case 7's
 // final V_5C(8), which falls into it). Small extra: case 8 stores the resource
 // type to [esp+0x10] in both arms of the -1 fallback (original once after).
+// WIP: 190 instructions differ (was 238; permute: return->break in case 7 (switch ends with return 0), duplicated merged case 3/4/5 body for case 4; formatted case label line). Left: register/scheduling differences.
 WIP_FUNC(0x404850)
 char C_vt61C8E4::Update_404850()
 {
@@ -740,7 +741,7 @@ char C_vt61C8E4::Update_404850()
                 return 0;
         }
         V_5C(8);
-        return 0;
+        break;
     }
     case 8:
         if (field_2c < 0.0) {
@@ -752,7 +753,11 @@ char C_vt61C8E4::Update_404850()
             return 0;
         }
         switch (move_34->Status_10()) {
-        case 3: case 4: case 5:
+        case 3: case 4:
+            field_2c = -3.0f;
+            unit_08->V_2EC();
+            return 0;
+        case 5:
             field_2c = -3.0f;
             unit_08->V_2EC();
             return 0;

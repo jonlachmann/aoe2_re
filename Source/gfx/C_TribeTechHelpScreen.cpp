@@ -3476,6 +3476,7 @@ void C_TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 // post-increment y in ebp and spills the range-loop down-counter ([esp+0x38]);
 // ours enregisters the counter (edi) and spills y; stack slots are shifted by one
 // ([esp+0x28..0x34] vs ours [0x24..0x30]) in the row loop.
+// WIP: 226 instructions differ (was 234; permute: comm swap fee4 addition, swapped start/curId stores, reordered start/end/curId declarations). Left: register/scheduling differences.
 WIP_FUNC(0x458120)
 void C_TribeTechHelpScreen::DrawLines_458120()
 {
@@ -3498,9 +3499,9 @@ void C_TribeTechHelpScreen::DrawLines_458120()
             }
         }
     }
-    int start = 0;
     int end = 0;
     int curId = cols_7fc[0].id_4;
+    int start = 0;
     int y;
     for (i = 0; i < colCount_7f8; i++) {
         end = i;
@@ -3524,7 +3525,7 @@ void C_TribeTechHelpScreen::DrawLines_458120()
                 render_area_20->FillRect_461490(
                     rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2,
                     y,
-                    rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fee4 + fe54 / 2 + 1,
+                    fee4 + rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fe54 / 2 + 1,
                     y + 1, (unsigned char)color_1d64[11]);
                 y++;
                 for (int j = start; j <= end; j++) {
@@ -3536,8 +3537,8 @@ void C_TribeTechHelpScreen::DrawLines_458120()
             }
             if (a != b)
                 a = b;
-            start = i;
             curId = cols_7fc[i].id_4;
+            start = i;
             end = i;
         }
     }

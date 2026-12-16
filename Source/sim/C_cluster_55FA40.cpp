@@ -1690,6 +1690,7 @@ struct Obj55EB60 {
 // score esi; ours keeps this in ebp all along), the ty-branch Get(0xEC) call is
 // tail-merged into the switch's shared call in ours, and VC6 threads the
 // class-0x21 tests into the `> 5` check (the original re-tests).
+// WIP: 222 instructions differ (was 233; permute: temp tmp1=t->id_4, parens around t->type_8->f16, swapped best after *x/*y stores; cleaned parens; kept tmp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -1769,7 +1770,8 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
                 continue;
             if (t->b4f > 0)
                 continue;
-            if (((List55FA40*)((char*)this + 0xf0))->Contains(t->id_4))
+            int tmp1 = t->id_4;
+            if (((List55FA40*)((char*)this + 0xf0))->Contains(tmp1))
                 continue;
         }
         if (k == 1) {
@@ -1835,9 +1837,9 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
                 continue;
         }
         bestScore = score;
-        best = &recs_114c[k][i];
         *x = t->x_38;
         *y = t->y_3c;
+        best = &recs_114c[k][i];
         }
 next:;
     }
