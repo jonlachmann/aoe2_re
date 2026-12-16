@@ -520,6 +520,7 @@ void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* lis
                  char draw, float scale);
 static inline float Z46B270(const Vector3& v) { return v.z; }
 // WIP: 284 instructions differ (was 330; permute: comm swap dir*3.0f, temps tmp1/tmp2 e.x and tmp3 second line, swapped SaveValues/flags bit clear, parens around field_39C, split reassigned i into i_s1; cleaned dead i_s1 init/restore and Step/pending parens; kept temps and field_39C paren for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0x54/0x50 = codegen: frame size; calls 1x5/1x4 = codegen: the permuter's float temps tmp1/tmp2 push e.x via push ecx + fstp [esp] instead of a dword push (same 6 DrawLine args, value-preserving); the fabs/angle test is the same compare with swapped operands
 WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
 int C_vt620A64::Update_46B270()
 {
@@ -4238,6 +4239,7 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // loop (epilogue placement), World() local for the 4A7720 call pair (head merge), ids local in the
 // exclusion loop, double locals for d6, sqrt(x*x + z*z) operand order for h; permute.py (no gain).
 // WIP: 343 instructions differ (was 466; permute: field ptr fp1=&ORD->kind_0c, decl reorder self2/grp, temp tmp1 d6, compound expand h.z/=m, swapped orders_A8/path, comm swap 4==field_1c, swapped nx field/ORD next, ++blocked; cleaned pads; kept fp1 and tmp1 for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 133/131 = codegen: per-callee counts match except one Fail_4A6B70 + one Reset_4A6990 the original keeps in its separate Retry(1) fail copy (item 3 above: ours merges it into the shared tail); imms 0x1bc/0x1c8 vs 0x1a8/0x1b4 = codegen: frame size (item 1)
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {

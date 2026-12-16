@@ -1389,6 +1389,7 @@ public:
 // Note: the inlined FindPlayer_430F40 in 'K'
 // stops VC6 holding 0 in ebp for the whole function; the open-coded search
 // with `goto found` keeps the zero register.
+// logic-check 2026-12-16: imms 0xe/0xe07060e = codegen: the switch byte index table past the body (original has the same 0e.. table), disassembled as code because our body is 2 bytes longer
 extern int g_75ff38;
 extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
@@ -2318,9 +2319,8 @@ void C_global_66451C::ChatToAll_42A6A0(char* text)
 // 0x42A6E0 — chat: flag each live addressee, run taunts locally (a numeric
 // text plays taunt n), echo into the local chat log, then send message 0x43
 // {from, flags, len, team, text} and report the result.
-// WIP: register roles only: original i=esi, taunt=edi, text=ebx, this=ebp,
-// `from` stays on the stack (frame 0x114); ours enregisters from (ebx) and
-// spills taunt (frame 0x118). permute.py found nothing.
+// logic-check 2026-12-16: calls 14/13, fields 0x11/0x15, imms 0x114/0x118 = bug fixed: the text copy is
+// strncpy (0x5FCB40), not memcpy; the inlined memcpy had cost the register roles and frame (now MATCH).
 struct Msg42A6E0 {
     unsigned char from;           // +0x00
     char flags[11];               // +0x01 per player 'Y'/'N'
@@ -2334,7 +2334,7 @@ extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
 typedef void (__cdecl *Log3Fn_42A6E0)(int a, int b, char* s);
 typedef void (__cdecl *Log3sFn_42A6E0)(int h, const char* s, char* t);
-WIP_FUNC(0x42A6E0)
+MATCH_FUNC(0x42A6E0)
 long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
 {
     Msg42A6E0 msg;
@@ -2373,7 +2373,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     }
     msg.len = strlen(text) > 0xff ? 0xff : strlen(text);
     msg.from = (unsigned char)from;
-    memcpy(msg.text, text, msg.len + 1);
+    sub_5FCB40(msg.text, text, msg.len + 1);
     msg.team = programState_1e38 == 3;
     msg.text[0xff] = 0;
     long hr = TxMessage_42BAF0(0, 0x43, (int)&msg, msg.len + 0x16, 0);

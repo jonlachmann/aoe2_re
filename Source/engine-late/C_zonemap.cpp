@@ -193,6 +193,7 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
 // loop form (orig `lea ecx,[edx-1]; cmp ecx,w`) is written out; check 2's row
 // is emitted as (y+1)-2 in the original. Needs a source shape that yields
 // those IVs (try permute.py / helper inline).
+// logic-check 2026-12-16: imms -2/+4/+0x10 = codegen: add edx,-2 (ours lea [edx-2]), `add edi,4` is the y*4 row IV, 0x10 the frame size (ours 8); 9 link stores both sides
 #pragma intrinsic(memset)
 WIP_FUNC(0x5EB8F0)
 void TZoneMapData::Compute_5EB8F0()

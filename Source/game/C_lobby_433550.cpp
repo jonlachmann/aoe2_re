@@ -226,6 +226,7 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
 // temp (prio 121) is coloured before the Connect hr web (119). A do/while or
 // goto retry loop gives the original's registers but rotates the timeout test
 // to the bottom. Tried continue/break forms, permute.py, a 0..63 SymPad scan.
+// logic-check 2026-12-16: calls 62/63 = codegen: ours duplicates the 30 s timeGetTime test at the loop bottom (rotation), the original jumps back to it
 class IUnk433890 {
 public:
     virtual long __stdcall QueryInterface(void* iid, void* out);

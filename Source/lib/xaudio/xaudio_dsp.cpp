@@ -31,6 +31,7 @@ extern float g_630fd0[];
 // float/double locals, int punning, volatile. Double operands make VC5 split
 // loads, but never in the original's pattern.
 // WIP: 343 instructions differ (was 404; permute: parens around w[7]*b0[7], b0[2], b0[14], 16, comm swap b0[10]*w[10], compound expands b0-=16/out+=stride, if->ternary x bounds, decl reorder x/j, split reassigned w into w_s1 and b0 into b0_s1; cleaned dead restores, 16 paren, comm swap; kept split inits and w7/b02/b014 parens for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imm -0x40 = codegen: one 'sub esi,0x40' comes out as 'add esi,-0x40' in ours (same step)
 WIP_FUNC(0x5F2C80)
 void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
 {

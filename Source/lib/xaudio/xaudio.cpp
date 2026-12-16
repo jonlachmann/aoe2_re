@@ -2232,6 +2232,7 @@ extern unsigned __cdecl sub_5F32C0(XaBits* b, int n);
 
 // 0x5F3380 — read the next frame (header, side info, main data).
 // WIP: the original places the resync (find-header) block after the epilogue; VC5 keeps it inline (tried if/else both ways, goto to a tail label).
+// logic-check 2026-12-16: calls 7/8 = codegen: the resync loop (find header / check) is rotated in ours (test duplicated: 2x 5F3690 + 2x 5F3CE0 vs the original's 2 + 1 with a back jump), same logic
 WIP_FUNC(0x5F3380)
 int __cdecl XaNextFrame_5F3380(XaBits* b, XaHeader* h)
 {
@@ -3506,6 +3507,7 @@ extern float g_6378e8[8];
 
 // 0x5F6DB0 — Layer III alias reduction (8 butterflies per subband border).
 // WIP: the 8 butterflies are unrolled in the original; neither block-scope nor function-scope float temps nor a t-form reproduce its memory reloads and stray `fst [esp+0x10]`.
+// logic-check 2026-12-16: field -0x30 = codegen: the original schedules the next x += 18 (add eax,0x48) inside the 8th butterfly, so x[6] is stored as [eax-0x30]; loads/stores per butterfly are the same
 WIP_FUNC(0x5F6DB0)
 void __cdecl XaL3Antialias_5F6DB0(XaL3* s, int gr, int ch)
 {
@@ -3908,6 +3910,7 @@ extern void __cdecl sub_5F1ED0(XaSynth* s);
 // VC5 gives us a down counter + pointer. Float-index loops j = 4..16 / 16..28
 // compile to the same down-counter code (W10).
 // WIP: 53 instructions differ (was 61; permute: reordered shift/j,k and n = 32 declarations, computing shift first).
+// logic-check 2026-12-16: imms 0x10/0x40 vs 0x44/0x74, field +0x74 = codegen: the original indexes [s + k + 0x34] with k = 0x40..0x6c / 0x10..0x3c (cmp k, end), ours walks a pointer from s+0x74 / s+0x44 with a 12-count; same 12 slots per loop
 WIP_FUNC(0x5F8DC0)
 void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
 {

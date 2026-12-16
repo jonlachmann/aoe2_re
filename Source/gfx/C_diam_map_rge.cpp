@@ -1031,6 +1031,7 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // W9-6: inline TileX/TileY getters (first part, index, or both) and `* 1.0f` /
 // `* 1.0` in the index are folded and CSE'd as well: 121.
 // WIP: 70 instructions differ (was 87; permute: comm swap vy/last_y, moved m=vy before bounds check, if->ternary step, comm swap fy addition; cleaned pads; kept (h+4) parens because removing loses gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 13/11 = codegen: the original re-runs _ftol on view_x/view_y for the line index, VC6 CSEs ours into vx/vy (same values, see above)
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
 {

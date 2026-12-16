@@ -1331,6 +1331,7 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 // copied with an integer mov in side 2); the loop pointer is biased to
 // pts[i].z (orig pts[i-1].z). Tried pointer walk, Vector3 carry, default:
 // label, arm swaps, permute.py: no change.
+// logic-check 2026-12-16: fields -0x14/-0xc = codegen: our walking pointer edi sits 0xc further on ([edi-0xc]/[edi-0x14] vs the original's [edi]/[edi-8]), same fields
 WIP_FUNC(0x468CF0)
 int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, Vector3* lo,
                                     Vector3* hi, float spacing)

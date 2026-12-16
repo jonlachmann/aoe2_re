@@ -1003,6 +1003,7 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 #include <string.h>
 // W11: own-civ arm in place, the two other-civ arms after the final return
 // (goto other/noplayer, goto back to the SelectCiv label): 129, worse.
+// logic-check 2026-12-16: calls 35/34 = codegen: the original duplicates the +0xF10 = 0x451DE0() call into the other-civ arms' tail (jumps back), ours shares one copy (the layout described above)
 WIP_FUNC(0x451440)
 int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int a4)
 {
@@ -1528,6 +1529,17 @@ int C_TribeTechHelpScreen::Reset_4521E0()
             Add_4567F0(id); \
         } \
     }
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &st.count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #define TT4522_0(r, v, id) \
     r = tech_80c->Find_5953D0(id); \
     if (r) { \
@@ -1548,6 +1560,7 @@ int C_TribeTechHelpScreen::Reset_4521E0()
             Add_4567F0(id); \
         } \
     }
+// logic-check 2026-12-16: fields +0xc/+0x7c, imms 2/6 = bug fixed: chain-2 blocks 0x256..0x9b set rec->fc = 6 before BoxCount, 0xEC also rec->b7c = 2, and the 0x75 block marks 0xEC placed (original-game copy-paste bug, kept); ours had none of it (306 -> 315: the 6 sits in ebp, not ebx, same role swap as above)
 WIP_FUNC(0x4522D0) // 2560 vs 2570 B: layout/calls right; orig keeps rec (chain 1) in ebx and prev (=0, chain 2) in ebp, ours swaps them; orig also passes block 2's prev as `mov ecx,edi; push ecx` after storing the first node to [esp+0x14] (ours: push edi), which shifts the scratch rotation (mov ecx,[ebx] / mov eax,[ebx]) of every later block. Tried one rec/prev var, block-local recs, prev=0 later, first as plain/volatile local, struct {count, first}
 int C_TribeTechHelpScreen::M_4522D0()
 {
@@ -1584,15 +1597,15 @@ int C_TribeTechHelpScreen::M_4522D0()
     TT4522(rec2, prev, 0x114)
     TT4522(rec2, prev, 0x2d)
     TT4522(rec2, prev, 0xc7)
-    TT4522(rec2, prev, 0x256)
-    TT4522(rec2, prev, 0x4f)
-    TT4522(rec2, prev, 0xea)
-    TT4522(rec2, prev, 0xeb)
-    TT4522(rec2, prev, 0xec)
-    TT4522(rec2, prev, 0x48)
-    TT4522(rec2, prev, 0x1e7)
-    TT4522(rec2, prev, 0x75)
-    TT4522(rec2, prev, 0x9b)
+    TT4522P(rec2, prev, 0x256, 0x256, rec2->fc = 6;)
+    TT4522P(rec2, prev, 0x4f, 0x4f, rec2->fc = 6;)
+    TT4522P(rec2, prev, 0xea, 0xea, rec2->fc = 6;)
+    TT4522P(rec2, prev, 0xeb, 0xeb, rec2->fc = 6;)
+    TT4522P(rec2, prev, 0xec, 0xec, rec2->b7c = 2; rec2->fc = 6;)
+    TT4522P(rec2, prev, 0x48, 0x48, rec2->fc = 6;)
+    TT4522P(rec2, prev, 0x1e7, 0x1e7, rec2->fc = 6;)
+    TT4522P(rec2, prev, 0x75, 0xec, rec2->fc = 6;)  // original marks 0xEC placed here, not 0x75
+    TT4522P(rec2, prev, 0x9b, 0x9b, rec2->fc = 6;)
     TT4522(rec2, prev, 0x68)
     TT4522(rec2, prev, 0x52)
     TT4522_LAST(rec2, prev, 0x46)
@@ -2309,6 +2322,7 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
 // canonicalise to the same code. The `c < 0 ? 0.0 : (float)...` ternaries
 // reproduce the fld/fild join.
 // WIP: 51 instructions differ (was 53; permute: split reassigned loop counters i and k into i_s1/k_s1).
+// logic-check 2026-12-16: imm 0x18 = codegen: the frame size (sub esp,0x18 vs ours 0x10, r/k kept in memory as noted above)
 WIP_FUNC(0x455930)
 void C_TribeTechHelpScreen::M_455930()
 {
@@ -3745,6 +3759,7 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
 // re-reads the first-tested +0x284 (ours keeps it in ebp) and spills the icon
 // offsets/bottom differently (see 0x459310).
 // WIP: 57 instructions differ (was 107; permute: inlined iy = fe64 reads, reordered pic/ix/y declarations; cleaned blank line). Left: register/scheduling differences.
+// logic-check 2026-12-16: imm 0x10 = codegen: the frame size (ours sub/add esp,0x10, original 0x14)
 WIP_FUNC(0x459090)
 void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 {
