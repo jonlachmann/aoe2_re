@@ -4237,6 +4237,7 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // Tried: goto-shared exits (put the early returns at the end like the orig), turn tail after the
 // loop (epilogue placement), World() local for the 4A7720 call pair (head merge), ids local in the
 // exclusion loop, double locals for d6, sqrt(x*x + z*z) operand order for h; permute.py (no gain).
+// WIP: 343 instructions differ (was 466; permute: field ptr fp1=&ORD->kind_0c, decl reorder self2/grp, temp tmp1 d6, compound expand h.z/=m, swapped orders_A8/path, comm swap 4==field_1c, swapped nx field/ORD next, ++blocked; cleaned pads; kept fp1 and tmp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {
@@ -4314,7 +4315,7 @@ int C_vt620A64::M_488930(int a, int b)
                 ORD->field_1c = 2;
             }
         }
-        if (ORD->field_1c == 4 || ORD->field_1c == 5) {
+        if (4 == ORD->field_1c || ORD->field_1c == 5) {
             Reached_8C(&path->At_4A6EE0(path->count_0c - 1));
             TUGOrder* nx = ORD->next_04;
             if (!nx)
@@ -4345,6 +4346,7 @@ int C_vt620A64::M_488930(int a, int b)
             }
         }
         if (ORD->field_1c == 2) {
+            int* fp1 = &ORD->kind_0c;
             TUGPlayer_488930* player = (TUGPlayer_488930*)nearest_B8->owner_0c;
             if (a == 1 && !player->M_4AB200(field_B4)) {
                 slot_31();
@@ -4380,7 +4382,7 @@ int C_vt620A64::M_488930(int a, int b)
             Vector3 d2;
             d2 = path->At_4A6EE0(ORD->field_18) - POS;
             float dist2 = (float)sqrt(d2.x * d2.x + d2.z * d2.z);
-            if (ORD->kind_0c == 2 && g_64d4e0 == 1 && dist2 > 5.0f) {
+            if ((*fp1) == 2 && g_64d4e0 == 1 && dist2 > 5.0f) {
                 C_cluster_483790* pf = ((TUGObj74_46FE80*)World()->obj_74)->Find_487370(nearest_B8->master_08);
                 if (pf) {
                     float tr = 0;
@@ -4441,8 +4443,8 @@ int C_vt620A64::M_488930(int a, int b)
         have:
             if (!ok) {
                 if (dist2 < 1.0f || tdist < 1.0f) {
-                    int self2 = nearest_B8->id_04;
                     TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+                    int self2 = nearest_B8->id_04;
                     if (grp) {
                         int n = grp->count_d0;
                         int* ids = grp->ids_d8;
@@ -4509,14 +4511,14 @@ int C_vt620A64::M_488930(int a, int b)
                     ORD->timer_28 = 0.5f;
                     return 0;
                 }
-                if (ORD->kind_0c >= 2 || ORD->HasMoreSteps_4A6A50() != 1)
+                if ((*fp1) >= 2 || ORD->HasMoreSteps_4A6A50() != 1)
                     goto fail_ret0;
                 ORD->field_1c = 5;
                 continue;
             }
             ORD->field_1c = 0;
             ORD->field_2c = 10;
-            if (ORD->kind_0c == 2 && quad == 1) {
+            if ((*fp1) == 2 && quad == 1) {
                 no->SetPath_4A6AC0(np, ORD->range_20, ORD->target_24);
                 if (ok == 1)
                     no->Link_4A6B50(ORD, 1);
@@ -4538,8 +4540,8 @@ int C_vt620A64::M_488930(int a, int b)
                 no->kind_0c = 0;
                 no->range_20 = ORD->range_20;
                 no->target_24 = ORD->target_24;
-                orders_A8 = (TUGA8*)no;
                 path = np;
+                orders_A8 = (TUGA8*)no;
             }
         }
         Vector3 d5;
@@ -4584,7 +4586,7 @@ int C_vt620A64::M_488930(int a, int b)
                                 hitTarget = 1;
                             unsigned t = path->field_1c;
                             if (t < (unsigned)u->MoveTime_407CF0())
-                                blocked++;
+                                ++blocked;
                         }
                     }
                 }
@@ -4598,8 +4600,8 @@ int C_vt620A64::M_488930(int a, int b)
                 TUGOrder* nx = ORD->next_04;
                 if (!nx)
                     goto reset_ret1;
-                nx->field_1c = 2;
                 ORD->next_04 = 0;
+                nx->field_1c = 2;
                 delete ORD;
                 orders_A8 = (TUGA8*)nx;
                 continue;
@@ -4617,7 +4619,8 @@ int C_vt620A64::M_488930(int a, int b)
             TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
             if (lp) {
                 Vector3 d6;
-                d6 = POS - lp->At_4A6EE0(lp->count_0c - 1);
+                Vector3 tmp1 = POS - lp->At_4A6EE0(lp->count_0c - 1);
+                d6 = tmp1;
                 if (Mag488930(d6) - ORD->range_20 < 1e-7f) {
                     ORD->Reset_4A6990();
                     slot_31();
@@ -4634,7 +4637,7 @@ int C_vt620A64::M_488930(int a, int b)
         float m = (float)sqrt(h.x * h.x + h.z * h.z);
         h.x /= m;
         h.y /= m;
-        h.z /= m;
+        h.z = h.z / m;
 
         float turn = ((C_cluster_489C60*)this)->Turn_489D40(&h, &dir, World()->DeltaSec_5EB2F0(), 1);
         Rotate_48A010(*(int*)&turn);

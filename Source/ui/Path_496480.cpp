@@ -1016,6 +1016,7 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 // p12 there), which in turn shifts the stack-slot layout, plus the x87
 // operand order of the two squared-distance compares in the finish block.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 427 instructions differ (was 451; permute: decl reorders iter/expansions and flag/goalIdx, swapped Prep/bdx, comm swap radius+b0, temps tmp1/tmp2 h_14, paren remove nHits cond; cleaned tmp2; kept tmp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
@@ -1077,8 +1078,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             return 3;
     }
 
-    int expansions = 0;
     int iter = 0;
+    int expansions = 0;
     if (!keepBounds || b0 == -1) {
         if (start.x < goal.x) {
             b0 = (int)start.x;
@@ -1120,14 +1121,14 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         }
     }
 
-    Prep_494750(0);
     float bdx = start.x - goal.x;
+    Prep_494750(0);
     float bdy = start.y - goal.y;
     Node_496480* best = 0;
-    char found = 0;
-    int goalIdx = -1;
-    char flag19 = 0;
     char flag1a = 0;
+    int goalIdx = -1;
+    char found = 0;
+    char flag19 = 0;
     float bestDist = (float)sqrt(bdx * bdx + bdy * bdy);
 
     Node_496480* node;
@@ -1267,7 +1268,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             }
             if (n)
                 continue;
-            if (b0 + radius > node->x || (b8 + 1) - radius < node->x || b4 + radius > node->y || (bc + 1) - radius < node->y) {
+            if (radius + b0 > node->x || (b8 + 1) - radius < node->x || b4 + radius > node->y || (bc + 1) - radius < node->y) {
                 if (!Expand_495260(2, p7, radius, p10, p11, p12))
                     goto done;
                 expansions++;
@@ -1290,7 +1291,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             }
             if (node->h_14 < bestDist) {
                 best = node;
-                bestDist = node->h_14;
+                float tmp1 = node->h_14;
+                bestDist = tmp1;
             }
             int hitObs = -1;
             Pt2_496480 pt;
@@ -1319,7 +1321,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 Node_496480* nd = Add_495AD0(0, 0, node, &pt, &goal, hitObs, -1, -1, 0);
                 if (nd->h_14 < bestDist) {
                     best = nd;
-                    bestDist = nd->h_14;
+                    float tmp2 = nd->h_14;
+                    bestDist = tmp2;
                 }
                 int cnt = obs[hitObs]->count;
                 int half = cnt / 2;
@@ -1369,7 +1372,7 @@ finish:
                 map->Line_49BF00(path->pts[j].x, path->pts[j].z, path->pts[j - 1].x, path->pts[j - 1].z, p7);
                 map->Scan_49CF60(path->pts[j].x, path->pts[j].z, path->pts[j - 1].x, path->pts[j - 1].z, 0x40,
                                  &nHits, hits, maxHits, p10, p11, p12);
-                if (!(nHits > 1 || (nHits == 1 && hits[0]->id != targetId)))
+                if (!(nHits > 1 || nHits == 1 && hits[0]->id != targetId))
                     goto cleanup;
                 path->Truncate_4A7060(j);
             }
