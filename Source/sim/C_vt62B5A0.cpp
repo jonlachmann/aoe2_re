@@ -3953,6 +3953,7 @@ public:
 // (owner gets edi instead of a stack slot, this/base slots 0x14/0x18 swapped),
 // case 0's shared "*help=h; *cursor=3" tail is not cross-jumped, and the
 // class-0x14 hp check threads one jump further than the original.
+// WIP: 106 instructions differ (was 166; permute: swapped independent field assignments, pre/post ++i, inlined c/fl reads, comm swaps bit &, if->ternary civ, swapped cursor/help stores, paren remove pass cond; cleaned tmp1, ternary parens, blank lines). Left: register/scheduling differences.
 WIP_FUNC(0x5A2800)
 int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {
@@ -4035,18 +4036,18 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
         cls = m->class_16;
         id = m->id_10;
         maxHp = m->hp_2A;
-        extra = m->b_30;
         civ = at->b_48;
+        extra = m->b_30;
         amount = at->amount_30;
     } else {
-        owner = obj->player_0C->id_9C;
         T5A2800Master* m = obj->master_08;
+        owner = obj->player_0C->id_9C;
         maxHp = m->hp_2A;
         cls = m->class_16;
         id = m->id_10;
+        civ = obj->b_48;
         extra = m->b_30;
         amount = obj->amount_30;
-        civ = obj->b_48;
     }
     if (owner < 0 || owner >= self->world_8C->count_48)
         return 0;
@@ -4077,7 +4078,7 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
         if (cls >= 0 && cls < cnt && arr[cls].id_00 == cls)
             e = &arr[cls];
         if (e == 0) {
-            for (int i = 0; i < cnt; i++) {
+            for (int i = 0; i < cnt; ++i) {
                 if (arr[i].id_00 == cls) {
                     e = &arr[i];
                     break;
@@ -4101,18 +4102,17 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
             if (fl & 0x20) {
                 T5A2800Master* m = obj->master_08;
                 if ((float)m->hp_2A > obj->amount_30) {
-                    short c = m->class_16;
-                    if (c == 2) {
+                    if (m->class_16 == 2) {
                         *cursor = 3;
                         *help = base + 0xE95;
                         return 1;
                     }
-                    if (c == 0x14 && !(fl & 2)) {
+                    if (m->class_16 == 0x14 && !(fl & 2)) {
                         *cursor = 3;
                         *help = base + 0xE95;
                         return 1;
                     }
-                    if (c == 0x15 || c == 0x16 || c == 0xD || c == 0x33 || c == 0x36 || c == 0x37) {
+                    if (m->class_16 == 0x15 || m->class_16 == 0x16 || m->class_16 == 0xD || m->class_16 == 0x33 || 0x36 == m->class_16 || m->class_16 == 0x37) {
                         *cursor = 3;
                         *help = base + 0xE95;
                         return 1;
@@ -4197,13 +4197,13 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
             }
             break;
         case 5:
-            if (self->flags_248 & 0x20) {
+            if (0x20 & self->flags_248) {
                 if (civ == 0)
                     bonus = 50;
                 int n = (int)amount;
                 if (n > 0 && n < maxHp) {
-                    *cursor = 3;
                     *help = str + bonus;
+                    *cursor = 3;
                 }
             }
             break;
@@ -4227,10 +4227,7 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
                 } else {
                     if (id == 0xC7) {
                         *cursor = 3;
-                        if (civ == 0)
-                            *help = base + 0xE8C;
-                        else
-                            *help = base + 0xE90;
+                        civ == 0 ? *help = base + 0xE8C : *help = base + 0xE90;
                         break;
                     }
                     if (cls == 5 || cls == 0x1F || cls == 0x21) {
@@ -4269,18 +4266,17 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
         case 11: {
             f = g_app5A2800_6645C4->f_1C90;
             for (int pass = 1; pass < 3; pass++) {
-                if ((pass == 1 && f == 0) || (pass == 2 && f != 0)) {
+                if (pass == 1 && f == 0 || (pass == 2 && f != 0)) {
                     if (civ == 2) {
-                        int fl = self->flags_248;
-                        if (((fl & 0x800) && (id == 0x6D || id == 0x44)) ||
-                            ((fl & 0x1000) && (id == 0x6D || id == 0x232)) ||
-                            ((fl & 0x2000) && (id == 0x6D || id == 0x248)) ||
-                            ((fl & 0x4000) && id == 0x2D)) {
+                        if (((self->flags_248 & 0x800) && (id == 0x6D || id == 0x44)) ||
+                            ((self->flags_248 & 0x1000) && (id == 0x6D || id == 0x232)) ||
+                            ((self->flags_248 & 0x2000) && (id == 0x6D || id == 0x248)) ||
+                            ((self->flags_248 & 0x4000) && id == 0x2D)) {
                             *cursor = 3;
                             *help = base + 0xE8B;
                             return 1;
                         }
-                        if ((fl & 0x8000) && id == 0x68) {
+                        if ((0x8000 & self->flags_248) && id == 0x68) {
                             *cursor = 3;
                             *help = base + 0xE94;
                             return 1;

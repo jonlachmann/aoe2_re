@@ -278,6 +278,7 @@ static inline float Angle_492F80(float dy, float dx)
 // the loop), the start scan re-runs `fld r->y; fcomp start.y` for `>` (ours
 // reuses the flags), and the later loops' scheduling.
 #define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
+// WIP: 130 instructions differ (was 165; permute: swapped count++/bestD init, pre/post ++d, comm swaps sizeof/c and carry/a, swapped bestD/bestA, comm swap bestAng==a2, temp tmp1=360-bestA; kept tmp1 because inlining loses gain). Left: register/scheduling differences.
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
@@ -316,7 +317,7 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
         if (vals)
             operator delete(vals);
         int c = n + 16;
-        pts = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
+        pts = (Pt2_496480*)operator new(sizeof(Pt2_496480) * c);
         vals = (int*)operator new(c * 4);
         cap = c;
     }
@@ -341,18 +342,18 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
         lo.y = d->y > lo.y ? lo.y : d->y;
         hi.x = hi.x > d->x ? hi.x : d->x;
         hi.y = d->y < hi.y ? hi.y : d->y;
-        count++;
+        float bestD = -1.0f;
         int last = n - 1;
         if (cur < last)
             g_66e804[cur] = g_66e804[n - 1];
         if (last == 0)
             return;
+        count++;
         float bestAng = -1.0f;
-        float bestD = -1.0f;
         int best = -1;
         for (int k = 0; k < last; k++) {
             float a = Angle_492F80(g_66e804[k].y - d->y, g_66e804[k].x - d->x);
-            float a2 = a + carry;
+            float a2 = carry + a;
             if (a2 > 360.0f)
                 a2 -= 360.0f;
             if (a2 < bestAng)
@@ -370,8 +371,8 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
                 float dd = ey * ey + ex * ex;
                 if (dd > bestD) {
                     best = k;
-                    bestD = dd;
                     bestA = a;
+                    bestD = dd;
                 }
             }
         }
@@ -383,16 +384,17 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
                 a2 -= 360.0f;
             if (a2 > bestAng)
                 return;
-            if (bestAng == a2) {
+            if (a2 == bestAng) {
                 float ex = d->x - start.x;
                 float ey = d->y - start.y;
                 if (ey * ey + ex * ex > bestD)
                     return;
             }
         }
-        carry = 360.0f - bestA;
+        float tmp1 = 360.0f - bestA;
+        carry = tmp1;
         n = last;
-        d++;
+        ++d;
         cur = best;
     }
 }

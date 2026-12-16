@@ -647,15 +647,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x549B20": {
-  "file": "Source/sim/C_vt628FE4.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "shared-tail jump direction follows descending source line; flipping breaks layout",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4BF890": {
   "file": "Source/ui/C_cluster_4BF6B0.cpp",
   "parked": "2026-12-15",

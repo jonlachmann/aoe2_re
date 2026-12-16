@@ -286,6 +286,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 #include <math.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_vt627094.hpp"
+// WIP: 145 instructions differ (was 160; permute: comm swap state_0c==11, return->break case 0xca (switch ends with return 0), parens around target_10->res_4c; cleaned parens). Left: register/scheduling differences.
 WIP_FUNC(0x549B20)
 char C_vt628FE4::Update_549B20()
 {
@@ -332,7 +333,7 @@ char C_vt628FE4::Update_549B20()
         case 1:
         case 2:
         case 5:
-            if (state_0c == 11) {
+            if (11 == state_0c) {
                 SetState_5C(3);
                 return 0;
             }
@@ -393,7 +394,7 @@ char C_vt628FE4::Update_549B20()
         if (!target_10) {
             if (unit_08->f44 > 0.0f) {
                 SetState_5C(8);
-                return 0;
+                break;
             }
             SetState_5C(3);
             return 0;
