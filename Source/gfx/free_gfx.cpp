@@ -456,6 +456,7 @@ extern int g_66a9a4[];            // per-column source x of a scaled blit
 // WIP: register roles and frame homes only (orig edi=dbmp, esi=xs, ebp=dstride
 // cached; sdir cached in ecx after the flip; stride/dir locals in the a1/a3/
 // a14/a16 homes, ours permuted). permute --climb 8: no change.
+// WIP: 94 instructions differ (was 108; permute: moved dstride *= ddir before s block (dstride unused in s computation); cleaned neutral if->ternary/tmp1, pad1, compound expansion, and sdir/sheight decl reorder). Left: register/scheduling differences.
 WIP_FUNC(0x445850)
 void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x, int y, int w, int h,
                          int sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,
@@ -483,13 +484,13 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x
     d = d + (int)dbits + x;
     int i;
     if (xs == 256 && ys == xs && !flipx) {
+        dstride *= ddir;
         unsigned char* s;
         if (sdir == 1)
             s = (unsigned char*)(sstride * sy);
         else
             s = (unsigned char*)((sheight - sy - 1) * sstride);
         sstride *= sdir;
-        dstride *= ddir;
         s = s + (int)sbits + sx;
         for (i = 0; i < h; i++) {
             sub_5FE400(d, s, w);
