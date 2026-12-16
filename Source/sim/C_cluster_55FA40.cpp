@@ -2697,9 +2697,11 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 // slot choice): the original keeps `this` in ebx (home [esp+0x20], reloaded
 // into ebx after the footprint loop) and u in ebp, and has no zero register;
 // ours spills `this` to [esp+0x10] and VC6 hands ebx to the constant 0, which
-// shifts every register role and stack slot after it. Also: ours duplicates
-// `st->state_10c = 0` into each `new` arm (the original shares one tail at
-// 0x56248C; a goto-shared `done:` label didn't change it); the 4-int
+// shifts every register role and stack slot after it. Block layout now
+// matches: the first fail block sits inline after the GetObject test (goto
+// chain into the last copy, not one `||` block that VC6 moved to the end),
+// and the `Set_565100` arm sets res = 1 and joins the shared
+// `st->state_10c = 0; return res;` tail like the original. Also: the 4-int
 // distance compare d1-d2 schedules differently (an inline a*a+b*b helper was
 // worse). Tried: dropping the `self` copy, box/lo2/hi2 store order (x first
 // in source gives the original's y-first order), `best < sum`, `dist -= 10`.
@@ -2730,8 +2732,12 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
     Node40B540* res;
     C_vt61CE24* tgt;
     int v;
-    if (ai->list_f8.count <= 0 || (v = ai->list_f8.Ref(0)) < 0
-        || (tgt = g_6645c4->world_41C->GetObject_5EA420(v)) == 0) {
+    if (ai->list_f8.count <= 0)
+        goto fail0;
+    if ((v = ai->list_f8.Ref(0)) < 0)
+        goto fail0;
+    if ((tgt = g_6645c4->world_41C->GetObject_5EA420(v)) == 0) {
+fail0:
         st->state_10c = 0;
         return 0;
     }
@@ -3116,10 +3122,8 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
     }
     if (!u && st->state_10c != 1) {
         Set_565100(tp, bestX, bestY, 0);
-        st->state_10c = 0;
-        return (Node40B540*)1;
-    }
-    if (odd)
+        res = (Node40B540*)1;
+    } else if (odd)
         res = new Node40B540((float)bestX + 0.5f, (float)bestY + 0.5f, 1.0f, r, r, 1.0f, tp, nm);
     else
         res = new Node40B540((float)bestX, (float)bestY, 1.0f, r, r, 1.0f, tp, nm);
