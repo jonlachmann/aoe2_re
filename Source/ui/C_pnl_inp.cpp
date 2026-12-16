@@ -1136,8 +1136,11 @@ extern void __cdecl Append_4BAF80(char** out, char* s);
 typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
-// WIP: full body, same block structure; remaining diff is register allocation
-// (original keeps src in ebp, style in ebx, cur/head/this in memory; frame 0x1234 vs ours 0x1230).
+// WIP: full body, same block structure; remaining diff is register allocation.
+// The parse loop walks its own cursor `p` (two defs, so not coalesced with src):
+// src's cold entry range then outranks style/this and takes ebp like the
+// original (style ebx, this spilled; 573 -> 159). Left: accumulator register
+// roles/homes in the cost paths and the tag-branch cross-jump pattern.
 // Batch 28: the catalog size (496) stopped at 0x4BB1A0, which is this body's
 // tail (now data/not_functions.json; real size 2343 in size_overrides.json), so
 // the whole body is compared now: 975 diff lines. Original homes differ from
@@ -1260,15 +1263,16 @@ parse:
     head->pos = 0;
     head->style = 0;
     head->next = 0;
-    while (*src != 0)
+    char* p = src;
+    while (*p != 0)
     {
-        if (*src == '<')
+        if (*p == '<')
         {
             for (i = 0; i < 0x80; i++)
                 ((int*)tag)[i] = 0;
             inTag = 1;
         }
-        else if (*src == '>')
+        else if (*p == '>')
         {
             if (Mbscmp_5FF828(tag, "cost") == 0)
             {
@@ -1430,15 +1434,15 @@ parse:
         }
         else if (inTag == 0)
         {
-            Mbsncat_5FD66E(out, src, 1);
+            Mbsncat_5FD66E(out, p, 1);
             out = Mbsinc_5FF5E6(out);
         }
         else if (inTag == 1)
         {
             if (Mbslen_5FF6C5(tag) < 0xfe)
-                Mbsncat_5FD66E(tag, src, inTag);
+                Mbsncat_5FD66E(tag, p, inTag);
         }
-        src = Mbsinc_5FF5E6(src);
+        p = Mbsinc_5FF5E6(p);
     }
     if (head->next == 0)
     {
