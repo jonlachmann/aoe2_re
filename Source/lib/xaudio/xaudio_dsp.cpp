@@ -32,6 +32,7 @@ extern float g_630fd0[];
 // loads, but never in the original's pattern.
 // WIP: 343 instructions differ (was 404; permute: parens around w[7]*b0[7], b0[2], b0[14], 16, comm swap b0[10]*w[10], compound expands b0-=16/out+=stride, if->ternary x bounds, decl reorder x/j, split reassigned w into w_s1 and b0 into b0_s1; cleaned dead restores, 16 paren, comm swap; kept split inits and w7/b02/b014 parens for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm -0x40 = codegen: one 'sub esi,0x40' comes out as 'add esi,-0x40' in ours (same step)
+// WIP: 302 instructions differ (was 343; permute: paren additions w2/w12/w9/b05/w14, paren removals b014/w7, comm swaps of sum terms kept for gain; restored neutral ternaries to normal if/else/ternary). Left: register/scheduling differences.
 WIP_FUNC(0x5F2C80)
 void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
 {
@@ -43,10 +44,10 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
     int j;
     for (j = 0; j < 16; j++, w += 32, b0 += 16) {
         if ((mask & j) == 0) {
-            x = (int)(w[0] * b0[0] + w[1] * b0[1] + w[2] * b0[2] + w[3] * b0[3]
-                + w[4] * b0[4] + w[5] * b0[5] + w[6] * b0[6] + (w[7] * b0[7])
+            x = (int)(w[2] * b0[2] + w[0] * b0[0] + w[1] * b0[1] + w[3] * b0[3]
+                + w[4] * b0[4] + w[5] * b0[5] + w[6] * b0[6] + w[7] * b0[7]
                 + w[8] * b0[8] + w[9] * b0[9] + w[10] * b0[10] + w[11] * b0[11]
-                + w[12] * b0[12] + w[13] * b0[13] + w[14] * b0[14] + w[15] * b0[15]);
+                + (w[12] * b0[12]) + w[13] * b0[13] + w[14] * b0[14] + w[15] * b0[15]);
             if (x < -32768)
                 *out = -32768;
             else if (x > 32767)
@@ -57,8 +58,8 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
         }
     }
     if (s->f8 == s->f0) {
-        x = (int)(w[1] * b0[1] + w[3] * b0[3] + w[5] * b0[5] + w[7] * b0[7]
-            + w[9] * b0[9] + w[11] * b0[11] + w[13] * b0[13] + w[15] * b0[15]);
+        x = (int)(w[3] * b0[3] + w[1] * b0[1] + w[5] * (b0[5]) + w[7] * b0[7]
+            + (w[9] * b0[9]) + w[11] * b0[11] + w[13] * b0[13] + w[15] * b0[15]);
         if (x < -32768)
             *out = -32768;
         else if (x > 32767)
@@ -85,8 +86,8 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
             }
         }
     } else {
-        x = (int)(w[0] * b0[0] + w[2] * (b0[2]) + w[4] * b0[4] + w[6] * b0[6]
-            + w[8] * b0[8] + w[10] * b0[10] + w[12] * b0[12] + w[14] * (b0[14]));
+        x = (int)(w[0] * b0[0] + (w[2]) * (b0[2]) + w[4] * b0[4] + w[6] * b0[6]
+            + w[8] * b0[8] + w[10] * b0[10] + w[12] * b0[12] + (w[14]) * b0[14]);
         if (x < -32768)
             *out = -32768;
         else if (x > 32767)
