@@ -1,6 +1,6 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 607 matched, 8 left to match (8 of them WIP), 200 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 609 matched, 8 left to match (8 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
 ## Left to match (8)
 
@@ -15,7 +15,7 @@
 | 756 | `sub_4AFAC0` | 2 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
 | 766 | `sub_5A6030` | 18 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 
-## Matched (607)
+## Matched (609)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -240,6 +240,7 @@
 | 312 | `sub_461490` | 19 | MATCH | 1_boot_to_menu | TDrawArea::FillRect_461490 |
 | 313 | `sub_51EFF0` | 125 | MATCH | 1_boot_to_menu | T51E7F0Entry::Draw_51EFF0 |
 | 314 | `sub_619820` | 125 | MATCH | 1_boot_to_menu | sub_619820 |
+| 315 | `sub_619BC0` | 10949 | MATCH | 1_boot_to_menu | Asm_619BC0 |
 | 336 | `sub_45FE10` | 61 | MATCH | 1_boot_to_menu | TDrawArea::Unlock_45FE10 |
 | 387 | `sub_41F920` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::M_41F920 |
 | 388 | `sub_41E070` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::SetupSound_41E070 |
@@ -581,6 +582,7 @@
 | 755 | `sub_4BC560` | 20 | MATCH | 1_boot_to_menu | C_pnl_txt::DrawBorder_4BC560 |
 | 757 | `sub_4A0BB0` | 2 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A0BB0 |
 | 758 | `sub_4A0AB0` | 20 | MATCH | 1_boot_to_menu | C_vt621F6C::DrawRect_4A0AB0 |
+| 759 | `sub_619DE0` | 2088 | MATCH | 1_boot_to_menu | Asm_619DE0 |
 | 760 | `sub_461B40` | 2 | MATCH | 1_boot_to_menu | TDrawArea::Set_461B40 |
 | 761 | `sub_461B50` | 2 | MATCH | 1_boot_to_menu | TDrawArea::RemapRect_461B50 |
 | 762 | `sub_460650` | 2 | MATCH | 1_boot_to_menu | TDrawArea::GetPitch_460650 |
@@ -627,7 +629,7 @@
 | 813 | `sub_5A6680` | 19303488 | MATCH | 1_boot_to_menu | C_tpnl_btn::Tick_5A6680 |
 | 814 | `sub_4217C0` | 2144832 | MATCH | 1_boot_to_menu | C_vt61DF78::Get9AA_4217C0 |
 
-## CRT / library (200)
+## CRT / library (198)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -725,7 +727,6 @@
 | 290 | `sub_5FCFDC` | 3244 |  | 1_boot_to_menu |  |
 | 306 | `sub_607290` | 48 |  | 1_boot_to_menu |  |
 | 307 | `sub_607220` | 48 |  | 1_boot_to_menu |  |
-| 315 | `sub_619BC0` | 10949 |  | 1_boot_to_menu |  |
 | 316 | `sub_610006` | 165 |  | 1_boot_to_menu |  |
 | 317 | `sub_610036` | 93 |  | 1_boot_to_menu |  |
 | 318 | `sub_610064` | 36 |  | 1_boot_to_menu |  |
@@ -821,7 +822,6 @@
 | 642 | `sub_5FF5FD` | 52 |  | 1_boot_to_menu |  |
 | 643 | `sub_5FD716` | 52 |  | 1_boot_to_menu |  |
 | 646 | `sub_5FF4EC` | 24 |  | 1_boot_to_menu |  |
-| 759 | `sub_619DE0` | 2088 |  | 1_boot_to_menu |  |
 | 767 | `sub_610E8F` | 8 |  | 1_boot_to_menu |  |
 | 768 | `sub_610DA0` | 8 |  | 1_boot_to_menu |  |
 | 769 | `sub_610E43` | 4 |  | 1_boot_to_menu |  |

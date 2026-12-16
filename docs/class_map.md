@@ -22,10 +22,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6658 |
+| matched | 6673 |
 | wip | 361 |
 | verified | 0 |
-| lifted | 502 |
+| lifted | 487 |
 
 ## Vtable classes
 | Vtable | Class | Slots | Extra methods | Known names | Matched | Remaining |
@@ -601,7 +601,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | engine-late | 282 | 271 | 11 | 0 |
 | game | 424 | 405 | 19 | 0 |
 | gfx | 380 | 349 | 31 | 0 |
-| runtime-data | 20 | 5 | 0 | 15 |
+| runtime-data | 20 | 20 | 0 | 0 |
 | sim | 1211 | 1142 | 69 | 0 |
 | ui | 1160 | 1095 | 65 | 0 |
 | xaudio | 138 | 123 | 15 | 0 |

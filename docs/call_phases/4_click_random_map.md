@@ -1,6 +1,6 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 463 matched, 12 left to match (11 of them WIP), 130 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 465 matched, 12 left to match (11 of them WIP), 128 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
 ## Left to match (12)
 
@@ -19,7 +19,7 @@
 | 534 | `sub_4FF020` | 1 | WIP | 4_click_random_map | C_vt6258F8::ReadSettings_4FF020 |
 | 556 | `sub_460880` | 272 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
 
-## Matched (463)
+## Matched (465)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -113,11 +113,13 @@
 | 106 | `sub_51EB90` | 79 | MATCH | 1_boot_to_menu | T51E7F0Entry::FrameRect_51EB90 |
 | 107 | `sub_51EFF0` | 228 | MATCH | 1_boot_to_menu | T51E7F0Entry::Draw_51EFF0 |
 | 108 | `sub_619820` | 228 | MATCH | 1_boot_to_menu | sub_619820 |
+| 109 | `sub_619BC0` | 24100 | MATCH | 1_boot_to_menu | Asm_619BC0 |
 | 158 | `sub_45FE10` | 168 | MATCH | 1_boot_to_menu | TDrawArea::Unlock_45FE10 |
 | 159 | `sub_4A0C60` | 284 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A0C60 |
 | 160 | `sub_4A0920` | 194 | MATCH | 1_boot_to_menu | C_vt621F6C::RedrawOverlaps_4A0920 |
 | 162 | `sub_4A0BB0` | 120 | MATCH | 1_boot_to_menu | C_vt621F6C::M_4A0BB0 |
 | 163 | `sub_4A0AB0` | 153 | MATCH | 1_boot_to_menu | C_vt621F6C::DrawRect_4A0AB0 |
+| 164 | `sub_619DE0` | 2938 | MATCH | 1_boot_to_menu | Asm_619DE0 |
 | 165 | `sub_461B40` | 11 | MATCH | 1_boot_to_menu | TDrawArea::Set_461B40 |
 | 166 | `sub_461B50` | 11 | MATCH | 1_boot_to_menu | TDrawArea::RemapRect_461B50 |
 | 167 | `sub_460650` | 11 | MATCH | 1_boot_to_menu | TDrawArea::GetPitch_460650 |
@@ -487,7 +489,7 @@
 | 603 | `sub_421EC0` | 1 | MATCH | 1_boot_to_menu | C_vt61DF78::Hook_421EC0 |
 | 604 | `sub_49FFB0` | 1 | MATCH | 1_boot_to_menu | C_cluster_49F630::Set_49FFB0 |
 
-## CRT / library (130)
+## CRT / library (128)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -507,7 +509,6 @@
 | 45 | `sub_5FCB40` | 183 |  | 1_boot_to_menu |  |
 | 50 | `sub_5F8FF0` | 1623 |  | 1_boot_to_menu |  |
 | 52 | `sub_6043AA` | 1 |  | 1_boot_to_menu |  |
-| 109 | `sub_619BC0` | 24100 |  | 1_boot_to_menu |  |
 | 110 | `sub_610269` | 1195 |  | 1_boot_to_menu |  |
 | 111 | `sub_610FA3` | 954 |  | 1_boot_to_menu |  |
 | 112 | `sub_61037D` | 477 |  | 1_boot_to_menu |  |
@@ -556,7 +557,6 @@
 | 155 | `sub_610159` | 77 |  | 1_boot_to_menu |  |
 | 156 | `sub_61010A` | 20 |  | 1_boot_to_menu |  |
 | 157 | `sub_610074` | 38 |  | 1_boot_to_menu |  |
-| 164 | `sub_619DE0` | 2938 |  | 1_boot_to_menu |  |
 | 170 | `sub_5FE3A0` | 408 |  | 1_boot_to_menu |  |
 | 173 | `sub_610E8F` | 10 |  | 1_boot_to_menu |  |
 | 174 | `sub_610DA0` | 80 |  | 1_boot_to_menu |  |

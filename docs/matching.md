@@ -1132,6 +1132,16 @@ Inline-assembler quirks the generator handles: string ops drop their implicit op
 spelling; absolute memory needs `ds:`, which adds a 3E prefix, so those instructions and
 branches into another function's interior are `_emit`ted verbatim. Regenerate, don't edit.
 
+`asm_band.py --this-cod > Source/crt/this_cod_asm.cpp` does the same for the 15 unmarked
+MASM helpers of the THIS_COD section (0x610000-0x61C000: frame-pointer routines around the
+0x774000 globals, sharing branch tails across function boundaries). Extra quirks: `int3`
+is spelled `int 3`; `popal`, `ljmp`, `ins*`/`outs*`, `cmpsd` and similar are `_emit`ted;
+0x617461 is a jump table of in-band code addresses the catalog lists as a start
+(`DATA_STARTS`, all bytes raw); seven functions (`RAW_FUNCS`) use padding/branch encodings
+the inline assembler chooses differently (`8b c0` vs `89 c0` `mov eax,eax`, short vs near
+jumps), so they are raw bytes with each instruction's disassembly as a comment. With these,
+every real function start in the exe has a marker or a library identity (2026-12-16).
+
 ## XAudio x87 kernels (feasibility study, 2026-12-15; outcome 2026-12-16)
 0x5F2C80 (synthesis window + clamp, mpg123 `synth_1to1` shape), 0x5F16A0 (dct12),
 0x5F0E20 (dct36) and 0x5F1F20 (DCT-32, dct64 family) are parked (data/parked.json).
