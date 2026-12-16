@@ -1890,7 +1890,7 @@ public:
     int f180;                      // +0x180
 };
 #endif
-// WIP (control flow, x87 and block layout match; 164 diff lines): the
+// WIP: 56 instructions differ (was 98; permute: removed redundant t = o->master_08 re-read after AddCell; cleaned dead tail read). Left: control flow, x87 and block layout match; the
 // original keeps the row y (row*42+4, -42 per wrapped row) in the dead busy
 // param home [esp+0x44] and the type t in ebx; ours gives y ebx, so t is
 // re-read through eax and the frame slots shift (orig rows/first/k 0x28,
@@ -2008,7 +2008,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             continue;
         int x = (int)(col * step + 122.0f);
         AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->w54, o->owner_0c, -3, o->id_04, str, t->w0c);
-        t = o->master_08;
+        k++;
         if (!(t->bb4 & 2)) {
             int hp = (int)o->hp_30;
             int maxhp = t->w2a;
@@ -2033,7 +2033,6 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             col = per - 1;
         } else
             col--;
-        k++;
         if (k > last)
             break;
     }

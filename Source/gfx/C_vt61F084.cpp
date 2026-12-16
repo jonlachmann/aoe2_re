@@ -466,6 +466,7 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 #include "ui/C_cluster_49F630.hpp"
 extern int g_6542c0;
 extern char g_662BE0[];
+// WIP: 64 instructions differ (was 94; permute: split reassigned fee into fee_s1 in loop and expanded time += fee). Left: ebx/ebp roles swapped and remaining scheduling differences.
 WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
 int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -568,18 +569,19 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
         fee = 0;
         if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[46] > 0.0)
             fee = g_6645c4->CurrentPlayer_41F840()->attrs_a8[46];
+        float fee_s1 = fee;
         for (i = 0, p = 1; i < g_6645c4->world_41C->player_count_48 - 1; i++, p++) {
             if (who == buttons_8b0[i]) {
                 if (!EnableAttr3_44B0F0()) {
-                    rate = fee + 1.0f;
-                    fee = rate * 100.0f;
-                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4 < fee) {
+                    rate = fee_s1 + 1.0f;
+                    fee_s1 = rate * 100.0f;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4 < fee_s1) {
                         q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4) / rate;
                         arr_9cc[p - 1] += (float)q;
                         time_9b4 += rate * q;
                     } else {
                         arr_9cc[p - 1] += 100.0f;
-                        time_9b4 += fee;
+                        time_9b4 = time_9b4 + fee_s1;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
                         (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4));
@@ -599,15 +601,15 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
             }
             if (who == buttons_8d0[i]) {
                 if (!EnableAttr1_44B180()) {
-                    rate = fee + 1.0f;
-                    fee = rate * 100.0f;
-                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0 < fee) {
+                    rate = fee_s1 + 1.0f;
+                    fee_s1 = rate * 100.0f;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0 < fee_s1) {
                         q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0) / rate;
                         arr_a2c[p - 1] += (float)q;
                         time_9b0 += rate * q;
                     } else {
                         arr_a2c[p - 1] += 100.0f;
-                        time_9b0 += fee;
+                        time_9b0 += fee_s1;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
                         (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0));
@@ -627,15 +629,15 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
             }
             if (who == buttons_8f0[i]) {
                 if (!EnableAttr0_44B210()) {
-                    rate = fee + 1.0f;
-                    fee = rate * 100.0f;
-                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac < fee) {
+                    rate = fee_s1 + 1.0f;
+                    fee_s1 = rate * 100.0f;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac < fee_s1) {
                         q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac) / rate;
                         arr_9ec[p - 1] += (float)q;
                         time_9ac += rate * q;
                     } else {
                         arr_9ec[p - 1] += 100.0f;
-                        time_9ac += fee;
+                        time_9ac += fee_s1;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
                         (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac));
@@ -655,15 +657,15 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
             }
             if (who == buttons_910[i]) {
                 if (!EnableButtons_44B2A0()) {
-                    rate = fee + 1.0f;
-                    fee = rate * 100.0f;
-                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8 < fee) {
+                    rate = fee_s1 + 1.0f;
+                    fee_s1 = rate * 100.0f;
+                    if (g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8 < fee_s1) {
                         q = (g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8) / rate;
                         arr_a0c[p - 1] += (float)q;
                         time_9b8 += rate * q;
                     } else {
                         arr_a0c[p - 1] += 100.0f;
-                        time_9b8 += fee;
+                        time_9b8 += fee_s1;
                     }
                     ((TSprintf449290)sub_5FCE14)(buf, "%ld",
                         (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8));
@@ -682,6 +684,7 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                 return 1;
             }
         }
+        fee = fee_s1;
     }
     return Forward_4A1BE0(who, code, id1, id2);
 }

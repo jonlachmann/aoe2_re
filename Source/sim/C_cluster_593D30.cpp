@@ -52,7 +52,7 @@ extern T593D50Game* g_6645c4_593D50;
 // commands), then every other civ's unique techs (record +0x12 > 0) as
 // unavailable; refresh (0x5942E0); civ 3 also gets techs 0x75/0x1E7.
 // The second pass tests b, the w4 of the last command-2 seen (original).
-// WIP (768 vs 779): body logic and most layout match; the civ search keeps
+// Left: body logic and most layout match; the civ search keeps
 // i in a register only in the original (ours spills it / merges both early
 // return-0 epilogues and pushes ebp at entry instead of after the effect
 // check), effect pointer in ebp (original spills it to +0x20), and the inner
@@ -63,13 +63,14 @@ extern T593D50Game* g_6645c4_593D50;
 // using i after the loop (no change).
 // W11-2 (140 now): orig keeps the !e `return 0` inline and points the civ-loop guard
 // at it (loop exit has its own return). Explicit guard + do/while civ search: 175.
+// WIP: 89 instructions differ (was 96; permute: reordered i/k declarations, field pointers fp1/fp2, named temp for r->w4; cleaned tmp1).
 WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
     C_cluster_5942E0* t = (C_cluster_5942E0*)this;
     T593D50World* w = g_6645c4_593D50->world_41c;
-    int k;
     int i;
+    int k;
     short b = 0;
     for (i = 0; i < w->civCount_50; i++) {
         if (i == civ)
@@ -136,12 +137,14 @@ found:
         }
     }
     for (int m = 0; m < g_6645c4_593D50->world_41c->techs_1f4->count_4; m++) {
-        C_cluster_58F260_Rec tr = g_6645c4_593D50->world_41c->techs_1f4->recs_0[m];
+        T593D50World** fp1 = &g_6645c4_593D50->world_41c;
+        C_cluster_58F260_Rec tr = (*fp1)->techs_1f4->recs_0[m];
         if (tr.w12 > 0 && tr.w12 != ci) {
-            T593D50Effect* e2 = g_6645c4_593D50->world_41c->effects_58->M_462B20(tr.id_28);
+            T593D50Effect* e2 = (*fp1)->effects_58->M_462B20(tr.id_28);
             if (e2) {
                 for (int j = 0; j < e2->count_24; j++) {
-                    T593D50Entry* r2 = &e2->recs_28[j];
+                    T593D50Entry** fp2 = &e2->recs_28;
+                    T593D50Entry* r2 = &(*fp2)[j];
                     switch (r2->kind_0) {
                     case 2:
                         if (b == 1)
