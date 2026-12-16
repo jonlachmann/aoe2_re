@@ -65,10 +65,31 @@ def parse_duration(s):
     return n * {"": 1, "s": 1, "m": 60, "h": 3600}[u]
 
 
+BARE_MACRO_RE = re.compile(rb'(?<![A-Za-z0-9_])([A-Z][A-Z0-9_]{1,})\(([^()\n]*)\)(?![ \t]*;)')
+
+
+def mask_bare_macro_calls(data):
+    """Mask all-caps macro declaration lists not ending in ';' with spaces.
+
+    Macro-expanded member declarations like V8(a, 0) V8(a, 1) are valid C++
+    after preprocessing but tree-sitter cannot expand them and poisons the
+    parse for later function definitions. Masking preserves byte offsets.
+    """
+    out = []
+    for line in data.splitlines(keepends=True):
+        stripped = line.lstrip()
+        if stripped.startswith(b'#'):
+            out.append(line)
+            continue
+        out.append(BARE_MACRO_RE.sub(lambda m: b' ' * len(m.group(0)), line))
+    return b''.join(out)
+
+
 def parse_text(text):
     """Parse bytes/str into a tree-sitter tree (one parser per thread)."""
     if isinstance(text, str):
         text = text.encode("utf-8")
+    text = mask_bare_macro_calls(text)
     parser = getattr(_TL, "parser", None)
     if parser is None:
         parser = Parser(Language(tree_sitter_cpp.language()))
