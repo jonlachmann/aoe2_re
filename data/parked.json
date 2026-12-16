@@ -566,15 +566,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x446090": {
-  "file": "Source/gfx/free_gfx.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "register roles; permute flat in earlier sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x459310": {
   "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
   "parked": "2026-12-15",

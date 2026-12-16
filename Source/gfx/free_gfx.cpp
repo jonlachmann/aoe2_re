@@ -749,6 +749,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // W8 ralog: ours keeps `any` in registers and gives empty ebp at prio 0; the
 // original spills any ([esp+0x14]) and width (reloaded per row into ebx, then
 // ebx = solid), empty esi, first edi, ebp = row*16. Not retried. Park.
+// WIP: 34 instructions differ (was 49; permute: declaration reorder, field pointer fp1 = &out->rows, commutative operands, swapped first/last stores and empty/first assignment). Left: register roles only (orig esi=empty edi=first ebx=width reloaded per row and reused for solid, ebp=row*16; ours ebp=empty esi=first edi=width).
 WIP_FUNC(0x446090)
 int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
 {
@@ -756,28 +757,29 @@ int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
     int height;
     int dir;
     sub_446050(bmp, &stride, &height, &dir);
-    int width = *(int*)(bmp + 4);
-    out->rows = (Span446090*)sub_5F8F80(height * 16);
+    int any = 0;
+    out->rows = (Span446090*)sub_5F8F80(16 * height);
     if (!out->rows)
         return 1;
-    int any = 0;
+    int width = *(int*)(4 + bmp);
     for (int row = 0; row < height; row++) {
-        int empty = 1;
+        Span446090** fp1 = &out->rows;
         unsigned char* p = bits + (dir == 1 ? row : height - row - 1) * stride;
+        int empty = 1;
         int first = width;
         int x;
         for (x = 0; x < width; x++) {
             if (p[x]) {
                 if (empty) {
-                    empty = 0;
                     first = x;
+                    empty = 0;
                 }
             } else if (!any)
                 any = 1;
         }
         int last = first;
         if (!empty)
-            for (x = first + 1; x < width; x++)
+            for (x = 1 + first; x < width; x++)
                 if (p[x])
                     last = x;
         int solid = 1;
@@ -787,10 +789,10 @@ int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
                     solid = 0;
                     break;
                 }
-        out->rows[row].empty = empty;
-        out->rows[row].solid = solid;
-        out->rows[row].first = first;
-        out->rows[row].last = last;
+        (*fp1)[row].empty = empty;
+        (*fp1)[row].solid = solid;
+        (*fp1)[row].last = last;
+        (*fp1)[row].first = first;
     }
     out->any_clear = any;
     if (!any)
