@@ -435,13 +435,14 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // f_116c->f_dc register re-tests (`cmp edx,ebx; jne` x2, our VC6 threads
 // them away); the 0x42D580 dead-store loop (orig `mov [esp+0x10],eax`) is
 // dropped.
+// WIP: 188 instructions differ (was 200; permute: swapped name/pal decls, comm swap i+22, temp tmp1 Entry 0x13, field ptr fp1=&f_1068->f_154, swapped f_1750/f_1754 stores; cleaned tmp1 and brace formatting; kept fp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
-    char name[0x200];
+    int* pal;
     int col[4];
     G4D70Btn* grp[4];
-    int* pal;
+    char name[0x200];
     int hk;
     int i;
     int v;
@@ -524,8 +525,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1744 = 0;
     f_1748 = 0;
     f_174c = 0;
-    f_1750 = 0;
     f_1754 = 0;
+    f_1750 = 0;
     f_1758 = 0;
     f_173c = 1;
     HistoryReset_4E7C60(0);
@@ -692,7 +693,9 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     }
     f_1068->SetWorld_443D90(f_1200);
     f_1068->SetPlayer_4441C0(APP4D70->CurrentPlayer_41F840());
-    { G4D70View* vv = f_1064; f_1068->f_154 = vv; }
+    { G4D70View** fp1 = &f_1068->f_154;
+      G4D70View* vv = f_1064;
+      (*fp1) = vv; }
     pal = (int*)APP4D70->Entry_41F6A0(0xb);
     f_106c = new G4D70P68(f_20, this, pal[0], APP4D70->CurrentPlayer_41F840());
     if (!f_106c || f_106c->f_dc)
@@ -817,7 +820,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     SetButton_4DFDB0(f_1074[24], 0, 0x2a, 0, APP4D70->GetString_20(0x9c75), 0);
 
     for (i = 0; i < 3; i++)
-        f_1074[22 + i]->SetRadioGroup_4AF400((int*)&f_1074[22], 3);
+        f_1074[i + 22]->SetRadioGroup_4AF400((int*)&f_1074[22], 3);
     f_1074[22]->SelectRadio_4AF870();
     f_1074[21]->Show_14(0);
 

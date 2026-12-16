@@ -275,9 +275,11 @@ public:
 // num[] and `this` 4 lower. Swapping the num/spec declarations: no change (slot
 // order follows ref counts, not declarations).
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 195 instructions differ (was 197; permute: field ptr fp1=&field_20->field_00 hoisted, parens around 0x18; cleaned 0x18 parens; kept fp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
+    T4920Pal** fp1 = &field_20->field_00;
     int i;
     int k;
     char name[260];
@@ -460,7 +462,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_860[i]->slot_05(1);
     }
 
-    unsigned char color = (unsigned char)GetNearestPaletteIndex(field_20->field_00->pal_08, 0xff00);
+    unsigned char color = (unsigned char)GetNearestPaletteIndex((*fp1)->pal_08, 0xff00);
     for (i = 0; i < 8; i++) {
         int y = ((g_6645c4->Get9A9_4217B0() ? 0x32 : 0) + i * 0x18 + 0x69) * field_18 / field_FC;
         int x = field_14 * 0x36 / field_F8;
