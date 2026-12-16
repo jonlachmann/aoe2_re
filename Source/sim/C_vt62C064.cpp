@@ -1523,6 +1523,7 @@ float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
 // column, stack each player's band (fill + edge colour); when the column is
 // wider than one step the band heights are interpolated (0x5AFDB0) and the
 // rounding error is carried down the stack.
+// WIP: 89 instructions differ (was 103; permute: moved bc and x declarations earlier; rejected candidate that moved acc += h - hi after the rounding check and e computation, changing rounding timing). Left: register allocation/scheduling differences.
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
 // W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
 void C_vt62C064::DrawTimeline_5AFE40()
@@ -1580,6 +1581,7 @@ void C_vt62C064::DrawTimeline_5AFE40()
                 } else if (mode_1c4 == 1) {
                     float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
                     int hi = (int)h;
+                    int bc = rb->rec_20->field_c;
                     acc += h - hi;
                     if (acc >= 1.0) {
                         acc -= 1.0f;
@@ -1590,11 +1592,10 @@ void C_vt62C064::DrawTimeline_5AFE40()
                         hi = lim - y;
                     if (p >= lastPlayer_1c8 - 1 && y + hi < lim)
                         hi = lim - y;
-                    int bc = rb->rec_20->field_c;
+                    int x = start + k;
                     int e = (int)Lerp_5AFDB0(ra->rec_20->field_c, bc, w, k);
                     if (e < 1 && bc > 0)
                         e = 1;
-                    int x = start + k;
                     b->render_area_20->VLine_461400(x, y, e, fill);
                     b->render_area_20->VLine_461400(x, e + y, hi - e, edge);
                     y += hi;

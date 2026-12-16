@@ -217,20 +217,21 @@ extern float g_628114;
 // map in ebx; permute.py --climb 8 finds nothing further.
 // W11: orig `mov di,ax` keeps cx (short) in edi across the second ftol and
 // x0 in ebp; x1 before cy, `x1 = cx; x1 += 3`: no change.
+// WIP: 82 instructions differ (was 99; permute: reordered x0/cy/x1/y0/x1 declarations, comm swap 0x1b == c, swapped cnt += 100/special = 1, map/n reorder; cleaned pad). Left: register allocation/scheduling differences.
 WIP_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
     T6280B4Unit* u = unit_08;
     short cx = (short)u->x_38;
-    short x0 = cx - 3;
     short cy = (short)u->y_3c;
+    short x1 = cx + 3;
     short y0 = cy - 3;
     short y1 = cy + 3;
-    short x1 = cx + 3;
+    short x0 = cx - 3;
     int me = u->player_0c->field_9c;
     T6280B4World* w = u->player_0c->world_8c;
-    T6280B4Map* map = w->map_34;
     int n = w->players_48;
+    T6280B4Map* map = w->map_34;
     float dist[9];
     int cnt[9];
     int i;
@@ -258,7 +259,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                     continue;
                 short c = o->proto_08->class_16;
                 if (c == 1 || c == 0x2a || c == 0xb || c == 0xe || c == 0x1e || c == 0x3a
-                    || c == 3 || c == 0x34 || c == 0x1b || c == 0x27 || c == 0x31 || c == 0x25)
+                    || c == 3 || c == 0x34 || 0x1b == c || c == 0x27 || c == 0x31 || c == 0x25)
                     continue;
                 if (o->state_48 != 2)
                     continue;
@@ -273,8 +274,8 @@ int C_vt6280B4::PickEnemy_53D0E0()
                 }
                 cnt[id]++;
                 if (sp) {
-                    cnt[id] += 100;
                     special = 1;
+                    cnt[id] += 100;
                 }
                 float d = o->Dist_52B460(self);
                 if (d < dist[id])

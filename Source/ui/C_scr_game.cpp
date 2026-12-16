@@ -4450,18 +4450,17 @@ static inline int IsMilitary_4E7930(SGUnit_4E7A80* u)
 // W8 ralog: s (prio 3) carries an own eax-1 hint from `[eax+0x1A4]`, so the
 // class t (prio 50, coloured first) avoids eax; every later rr pick rotates.
 // Also tried an inline type accessor (short return): no change.
+// WIP: 42 instructions differ (was 108; permute: if->ternary for IsMilitary_4E7930(s), named temps for id and result; cleaned pad). Left: register/scheduling differences.
 WIP_FUNC(0x4E7930)
 void C_scr_game::NextIdleMilitary_4E7930()
 {
     SGUnit_4E7A80* o;
     SGUnit_4E7A80* s = ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
     if (s) {
-        if (IsMilitary_4E7930(s))
-            o = FindIdleMilitary_4E7CA0(s->id_4);
-        else
-            o = FindIdleMilitary_4E7CA0(last_idle_mil_17f0);
-    } else
-        o = FindIdleMilitary_4E7CA0(last_idle_mil_17f0);
+        int tmp1 = s->id_4;
+        SGUnit_4E7A80* tmp2 = IsMilitary_4E7930(s) ? FindIdleMilitary_4E7CA0(tmp1) : FindIdleMilitary_4E7CA0(last_idle_mil_17f0);
+        o = tmp2;
+    } else {o = FindIdleMilitary_4E7CA0(last_idle_mil_17f0);}
     if (o) {
         ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
         ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->SelectGroup_4AD5A0(o, 1);

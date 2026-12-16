@@ -2757,6 +2757,7 @@ void C_vt6213C0::FreeShapes_483010()
 // window; ours keeps o in ebx throughout and x0..y1 on the stack. Tried
 // break/goto exits, the view load order, permute.
 #ifndef MATCHED_NATIVE
+// WIP: 95 instructions differ (was 110; permute: swapped x0/x1/y0/y1 update order; cleaned parens). Left: register/scheduling differences.
 WIP_FUNC(0x483080)
 void C_vt6213C0::CacheShape_483080(M6213CObj* o)
 {
@@ -2820,10 +2821,10 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
                     goto evict;
             }
         }
-        x0 += 0x60;
         x1 -= 0x60;
         y0 += 0x30;
         y1 -= 0x30;
+        x0 += 0x60;
     }
 steal:
     o->shape = ((M6213CObj*)n->p)->shape;

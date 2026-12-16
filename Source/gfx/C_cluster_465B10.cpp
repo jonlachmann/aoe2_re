@@ -85,7 +85,8 @@ extern const float g_6209f4;   // 3.0
 static inline void VZero3(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 static inline void VSub(Vector3& a, const Vector3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; }
 #pragma intrinsic(memset)
-WIP_FUNC(0x465BE0)
+// Matched with Scripts/permute (split reassigned r into r_s2/r_s1 loops, ternary->if, removed comparison parens).
+MATCH_FUNC(0x465BE0)
 int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int a5, int a6)
 {
     int r = 0;
@@ -104,25 +105,28 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
     int bestRank = -1;
     int nranks = 0;
     S46A260* ranks = &g->ranks_174;
-    for (r = 0; r < 4; r++) {
-        C_cluster_469D80* rk = ranks->Find_46A500(r);
+    int r_s2 = r;
+    for (r_s2 = 0; r_s2 < 4; r_s2++) {
+        C_cluster_469D80* rk = ranks->Find_46A500(r_s2);
         if (rk && rk->count_C > 0) {
             nranks++;
             if (mode != -1)
-                sub_465630(rk->count_C, &cols[r], &rows[r]);
+                sub_465630(rk->count_C, &cols[r_s2], &rows[r_s2]);
             else
-                sub_4656D0(rk->count_C, &cols[r], &rows[r]);
-            if (bestRank == -1 || RankW(rk) * cols[r] > best) {
-                bestRank = r;
-                best = RankW(rk) * cols[r];
+                sub_4656D0(rk->count_C, &cols[r_s2], &rows[r_s2]);
+            if (bestRank == -1 || RankW(rk) * cols[r_s2] > best) {
+                bestRank = r_s2;
+                best = RankW(rk) * cols[r_s2];
             }
         }
     }
+    r = r_s2;
     if (bestRank != -1 && nranks > 1) {
-        for (r = 0; r < 4; r++) {
-            if (r == bestRank)
+        int r_s1 = r;
+        for (r_s1 = 0; r_s1 < 4; r_s1++) {
+            if (r_s1 == bestRank)
                 continue;
-            C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
+            C_cluster_469D80* rk = g->ranks_174.Find_46A500(r_s1);
             if (!rk)
                 continue;
             int n = rk->count_C;
@@ -130,19 +134,20 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
                 continue;
             float w = RankW(rk) * n;
             if (w <= best) {
-                cols[r] = n;
-                rows[r] = 1;
+                cols[r_s1] = n;
+                rows[r_s1] = 1;
                 continue;
             }
-            rows[r] = (int)ceil(w / best);
-            if (rows[r] <= 0)
-                rows[r] = 1;
-            cols[r] = rk->count_C / rows[r];
-            if (rk->count_C % rows[r] > 0)
-                cols[r]++;
-            while (cols[r] * rows[r] - rk->count_C > cols[r] && rows[r] > 1)
-                rows[r]--;
+            rows[r_s1] = (int)ceil(w / best);
+            if (rows[r_s1] <= 0)
+                rows[r_s1] = 1;
+            cols[r_s1] = rk->count_C / rows[r_s1];
+            if (rk->count_C % rows[r_s1] > 0)
+                cols[r_s1]++;
+            while (cols[r_s1] * rows[r_s1] - rk->count_C > cols[r_s1] && rows[r_s1] > 1)
+                rows[r_s1]--;
         }
+        r = r_s1;
     }
     int maxCols = 0;
     int total = 0;
@@ -164,7 +169,7 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
     else if (a6 == 1)
         type_00 = 8;
     else
-        type_00 = (a5 == 1) ? 7 : 2;
+        if ((a5 == 1)) type_00 = 7; else type_00 = 2;
     field_2c = 0;
     cols_14 = maxCols;
     rows_18 = total;
@@ -177,7 +182,7 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
         C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
         if (!rk || rk->type_count_24 <= 0)
             continue;
-        int cls = (rk->type_count_24 == 1) ? -1 : 0;
+        int cls = rk->type_count_24 == 1 ? -1 : 0;
         memset(g_66d3e4, 0, sizeof(g_66d3e4));
         Vector3 origin;
         origin.x = 0;

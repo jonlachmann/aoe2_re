@@ -3745,6 +3745,7 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
 // its jump table. Register allocation differs from the start: the original
 // re-reads the first-tested +0x284 (ours keeps it in ebp) and spills the icon
 // offsets/bottom differently (see 0x459310).
+// WIP: 57 instructions differ (was 107; permute: inlined iy = fe64 reads, reordered pic/ix/y declarations; cleaned blank line). Left: register/scheduling differences.
 WIP_FUNC(0x459090)
 void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 {
@@ -3762,17 +3763,16 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
         w = fe54;
         h = fe50;
     }
-    int ix = fe60;
-    int iy = fe64;
+    T51E7F0Entry* pic;
     int x0 = fee4 + fdc0;
     int x = x0 + cell.f280;
+    int ix = fe60;
     int y0 = fee8 + fdc4;
-    int y = cell.f284 + y0;
     int r = x0 + w + cell.f280;
     int b = y0 + h + cell.f284;
     if (r < 0 || x >= width_14)
         return;
-    T51E7F0Entry* pic;
+    int y = cell.f284 + y0;
     if (cell.kind_204 == 1) {
         if (cell.id_8 == 0x9b)
             pic = shp_1c4c;
@@ -3832,13 +3832,13 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
     if (shp_1c58) {
         shp_1c58->Draw_51EFF0(render_area_20, x, y, sel + step * 2, 0);
         if (pic && cell.f10 >= 0)
-            pic->Draw_51EFF0(render_area_20, ix + x, iy + y, cell.f10, 0);
+            pic->Draw_51EFF0(render_area_20, ix + x, fe64 + y, cell.f10, 0);
         if (cell.f1fc == 3)
             shp_1c58->Draw_51EFF0(render_area_20, x, y, 6, 0);
     } else {
         render_area_20->FillRect_461490(x, y, r, b, c);
         if (pic && cell.f10 >= 0)
-            pic->Draw_51EFF0(render_area_20, ix + x, iy + y, cell.f10, 0);
+            pic->Draw_51EFF0(render_area_20, ix + x, fe64 + y, cell.f10, 0);
     }
 }
 

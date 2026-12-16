@@ -405,15 +405,16 @@ void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
 // RemoveObj cross-jump and the objs pointer kept in [esp+10].
 // W5-04: fx/fy both before TerrainAt (either order), int/uchar t: 115-122 lines.
 // W11-2: fx/fy both before TerrainAt: 137, fy first: 136 (134 as is).
+// WIP: 96 instructions differ (was 99; permute: reordered fy/fx/unused declarations, comm swap pl == obj->owner, swapped fx/fy initialization). Left: remaining register/scheduling differences.
 WIP_FUNC(0x480C20)
 void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
-    float fx = 0.0f;
+    float fy = 0.0f;
     (void)unused;
+    float fx = 0.0f;
     short t = TerrainAt_481740(x, y);
     short cnt = terrains[t].unitCount;
-    float fy = 0.0f;
     if (cnt <= 0)
         return;
     S480C20Tile* tile = &rows[y][x];
@@ -422,7 +423,7 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
     if (n > 0) {
         for (int i = 0; i < n; i++) {
             S480C20Obj* obj = objs[i];
-            if (obj->owner == pl && (obj->master->id < keepMin || obj->master->id > keepMax)) {
+            if (pl == obj->owner && (obj->master->id < keepMin || obj->master->id > keepMax)) {
                 if (only < 0) {
                     if (remove) {
                         RemoveObj_482670(tile, i);
