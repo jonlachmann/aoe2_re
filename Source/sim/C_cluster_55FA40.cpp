@@ -1992,6 +1992,7 @@ public:
 // matched originals with `add r,-K` (0x5294D0, 0x4B7170) subtract from a sum.
 // Also: cnt spills to [esp+0x50] (orig keeps it in bl), the frame's extra slot.
 // logic-check 2026-12-16: fields 1/1, imms 3/3 = codegen: our frame is 4 bytes larger, shifting the 0x40-dword array ([esp+eax+0x54] vs +0x58) and the arg offsets (0x150 vs 0x154); -2/+2 is add -2 vs sub 2
+// WIP: 75 instructions differ (was 78; permute: pre/post ++ toggle on loop i; paren around fx-x kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -2012,7 +2013,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
         ((Player55F200*)player_100)->own_f0->world_8c->tbl_60[ft],
         ((Player55F200*)player_100)->own_f0->world_8c->n_5e, &tmp);
     int r = sub_5FCA45() % 50;
-    for (int i = 1; i < zmap->w_14 - 1 - 1; i++) {
+    for (int i = 1; i < zmap->w_14 - 1 - 1; ++i) {
         for (int j = 1; j < zmap->h_18 - 1 - 1; j++) {
             if (!zmap->Zone_5DDB50(i, j))
                 continue;
@@ -2031,7 +2032,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
             float fx = (float)i;
             if (((Player55F200*)player_100)->block_1030.Blocked_40C980(fx + 0.5f, fy + 0.5f))
                 continue;
-            float dx = fx - x;
+            float dx = (fx - x);
             float dy = fy - y;
             float d = dy * dy + dx * dx;
             unsigned char* c = &seen[body];
