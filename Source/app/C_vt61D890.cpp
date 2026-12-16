@@ -2137,7 +2137,8 @@ int C_vt61D890::MoveTo_416100(float x, float y, float z, int a4)
 // order, case-0 fallthrough (worse layout), for-loop, no u local, permute.
 // W9-3 ralog: this prio 87 is coloured before pos.x/pos.y (85) and u (80), so it
 // takes esi; the orig needs this last (ebp). Pure register rename (89 lines).
-WIP_FUNC(0x416360)
+// Matched with Scripts/permute (parenthesised width subtraction, duplicated merged switch case bodies, swapped 0.5f + pos.x).
+MATCH_FUNC(0x416360)
 int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
 {
     if (a5 == 0 && action_30 != -1)
@@ -2145,7 +2146,7 @@ int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
     if (x < 0.0f)
         x = 0.0f;
     else if (x >= unit_04->owner_0c->world_8c->map_34->w_8)
-        x = unit_04->owner_0c->world_8c->map_34->w_8 - 1.0f;
+        x = (unit_04->owner_0c->world_8c->map_34->w_8 - 1.0f);
     if (y < 0.0f)
         y = 0.0f;
     else if (y >= unit_04->owner_0c->world_8c->map_34->h_c)
@@ -2162,9 +2163,9 @@ int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
             i++;
             switch (i) {
             case 0: pos.x -= 2; pos.y -= 2; break;
-            case 1: case 2: pos.x += 2; break;
-            case 3: case 4: pos.y += 2; break;
-            case 5: case 6: pos.x -= 2; break;
+            case 1: pos.x += 2; break; case 2: pos.x += 2; break;
+            case 3: pos.y += 2; break; case 4: pos.y += 2; break;
+            case 5: pos.x -= 2; break; case 6: pos.x -= 2; break;
             case 7: pos.y -= 2; break;
             default: return 0;
             }
@@ -2176,7 +2177,7 @@ int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
                 pos.y = 0;
             else if (pos.y >= unit_04->owner_0c->world_8c->map_34->h_c)
                 pos.y = unit_04->owner_0c->world_8c->map_34->h_c - 1;
-            if (a4 == 0 && unit_04->Dist_52B510(pos.x + 0.5f, pos.y + 0.5f, unit_04->z_40) < d) {
+            if (a4 == 0 && unit_04->Dist_52B510(0.5f + pos.x, pos.y + 0.5f, unit_04->z_40) < d) {
                 i++;
                 continue;
             }

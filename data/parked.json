@@ -368,15 +368,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x439F40": {
-  "file": "Source/game/C_cluster_43A0A0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "parked twice before, same diagnosis",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5BFD10": {
   "file": "Source/sim/S5BFCC0.cpp",
   "parked": "2026-12-15",
@@ -1021,15 +1012,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "one lea vs in-place add ecx in the inlined Grow; 4+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x416360": {
-  "file": "Source/app/C_vt61D890.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "register rename: this (87) over pos (85) and u (80)",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"

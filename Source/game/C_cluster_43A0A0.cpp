@@ -23,10 +23,10 @@ class S5EA3F0 { public: bool Explored_5EA3F0(); };
 // register (ebx, later u) and frame now match. Tried: c/b/a order, u=0 at
 // the top, field_8 + field_34 order; permute.py --climb 6: no exact form.
 // W5-02: parked again (same diagnosis, no newer lesson applied).
-WIP_FUNC(0x439F40)
+// Matched with Scripts/permute (moved unsigned u = 0 after guard/nextCheck update; rejected candidate that moved nextCheck update above early returns).
+MATCH_FUNC(0x439F40)
 int Sc439CB0::Tick_439F40(unsigned now)
 {
-    unsigned u = 0;
     unsigned t = 0;
     if (!enabled_24)
         return 0;
@@ -36,6 +36,7 @@ int Sc439CB0::Tick_439F40(unsigned now)
     if (now < (unsigned)nextCheck_8)
         return 0;
     nextCheck_8 = nextCheck_8 + interval_34;
+    unsigned u = 0;
     int c = 0;
     int b = 0;
     int a = 0;
