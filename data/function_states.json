@@ -91099,7 +91099,7 @@
   "size": 2394,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/lib/xaudio/xaudio_kernels.cpp"
   ],
@@ -91125,8 +91125,10 @@
   "size": 4337,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "lifted",
-  "files": [],
+  "state": "promoted",
+  "files": [
+   "Source/lib/xaudio/xaudio_kernels.cpp"
+  ],
   "ncalls_out": 57,
   "imports": []
  },
