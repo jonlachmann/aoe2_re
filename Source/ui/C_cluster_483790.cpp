@@ -532,6 +532,7 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
 // keeps dir in ebx and reuses its dead arg slot for `flag` ([ebp+0x1f]). A local copy
 // of dir: coalesced, no change.
 // WIP: 155 instructions differ (was 172; permute: reordered y2/d2 declarations). Left: register/scheduling differences.
+// WIP: 95 instructions differ (was 155; permute: moved p=src->parent declaration early, swapped dy/rr/dx/flag assignment order, moved ex/ey declarations before d1 kept for gain; cleaned pad1 and restored comm swap c->mask&0x10). Left: register/scheduling differences.
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                                             Node483790* src, unsigned char dir)
@@ -547,6 +548,7 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
     if (dir & a) {
         if (c->mask & 0x20) {
             if (!(a & 0x20)) {
+                Node483790* p = src->parent;
                 int cx, cy;
                 if (!(level > 0)) {
                     cx = x;
@@ -558,24 +560,23 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                 }
 
                 unsigned char flag = 0;
-                Node483790* p = src->parent;
                 int dx, dy;
                 float rr;
                 if (p != 0 && src->flag == 0
                     && ((dir == 2 || dir == 4) ? (src->dir == 1 || src->dir == 8)
                                                : (src->dir == 2 || src->dir == 4))) {
                     dy = p->cy - cy;
-                    flag = 1;
-                    dx = p->cx - cx;
                     rr = p->travelled * 1.1f;
+                    dx = p->cx - cx;
+                    flag = 1;
                 } else {
                     dx = src->cx - cx;
                     rr = r;
                     dy = src->cy - cy;
                 }
-                int d1 = dy * dy + dx * dx;
-                int ex = goalX - cx;
                 int ey = goalY - cy;
+                int ex = goalX - cx;
+                int d1 = dy * dy + dx * dx;
                 int d2 = ey * ey + ex * ex;
                 Node483790* n = NewNode_484DE0(x, y, level, (float)sqrt((float)d1) + rr,
                                                (float)sqrt((float)d2), src, dir, cx, cy);

@@ -1214,15 +1214,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4F1440": {
-  "file": "Source/ui/C_vt6251E4.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "frame 4 bytes larger than original",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x580290": {
   "file": "Source/sim/C_cluster_580060.cpp",
   "parked": "2026-12-15",

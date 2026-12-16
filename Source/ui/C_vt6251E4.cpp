@@ -3076,6 +3076,7 @@ struct Alias_4F1440 {
 // has addrs[9] in esi and the text copy in edi, ours eax/esi; swapping the
 // arguments moves addrs[9] to esi but keeps the `cmp dl,[mem]` form), (3).
 #pragma intrinsic(strcpy, strcat, strlen, strcmp)
+// WIP: 116 instructions differ (was 166; permute: removed temp cur=NET480->field_12dc in both blocks, comm swap g_62e3b8==field kept in both for gain; removed neutral fp1 and formatted if/else normally; parked entry removed). Left: register/scheduling differences.
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::JoinSession_4F1440()
 {
@@ -3087,8 +3088,8 @@ int C_vt6251E4::JoinSession_4F1440()
     if (svc == -1)
         goto ret0;
     {
-        T6251Guid cur = NET480->field_12dc;
-        if (cur == g_62e3b8)
+        
+        if (g_62e3b8 == NET480->field_12dc)
             APP480->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
         else
             APP480->M_5B44D0(0x4c4, "scr3", 0xc385, 0);
@@ -3165,8 +3166,8 @@ join:
     }
     }
     {
-        T6251Guid cur = NET480->field_12dc;
-        if (cur == g_62e3b8 && svc != -2) {
+        
+        if (g_62e3b8 == NET480->field_12dc && svc != -2) {
             char flags[10];
             char* names[10];
             char* addrs[10];
