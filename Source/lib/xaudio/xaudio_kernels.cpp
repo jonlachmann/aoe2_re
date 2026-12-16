@@ -45,6 +45,10 @@ extern int g_637d18[][4];
 extern int g_635d00[][2];
 
 // 0x5F50C0 — Layer III scale factors, MPEG-1 (scfsi reuse from granule 0).
+// Source shape is literal straight-line reads (VC5 never unrolls).
+// WIP: 6 instructions differ, left: in the mixed-block branch part2 = 17*slen1 + 18*slen2
+// gets ecx/edx swapped (original builds 17*slen1 in ecx). Tried operand orders, shifts,
+// statement placement, unsigned casts; the permuter found nothing.
 WIP_FUNC(0x5F50C0)
 void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 {
@@ -220,6 +224,10 @@ void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 }
 
 // 0x5F5A20 — Layer III scale factors, MPEG-2 LSF (mpg123 III_get_scale_factors_2).
+// WIP: 99 instructions differ, left: register/slot allocation. The original keeps tab
+// in the dead ch slot and reloads it each outer iteration, the loop index in the dead s
+// slot and the nr pointer in a frame slot; VC5 here caches tab in edi. Chained zero
+// stores (a[0] = a[1] = a[2] = 0) are what give the reversed store order.
 WIP_FUNC(0x5F5A20)
 void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 {
@@ -279,7 +287,10 @@ void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 }
 
 struct XkQuant {                  // quantiser class (16 bytes)
-    int f0[4];
+    int nbits_0;                  // +0x00 code width
+    float (*group_4)[3];          // +0x04 grouped-code table (3 samples per code) or 0
+    float scale_8;                // +0x08
+    int offset_c;                 // +0x0C
 };
 struct XkAlloc {                  // allocation table row set
     int nbits_0;                  // +0x00
@@ -335,7 +346,8 @@ extern float g_631850[];
     }
 
 // 0x5F74C0 — Layer II scale factors (per channel, by scfsi), and the
-// quantiser class for each allocated subband.
+// quantiser class for each allocated subband. Matched: the macro per channel,
+// chained float stores for the shared scale factors, and `sb++, p++` in the for header.
 MATCH_FUNC(0x5F74C0)
 void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 {
@@ -386,8 +398,109 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
     }
 }
 
+#define XK_SMP(c) \
+    if (p->bits_4[c] != 0) { \
+        if (p->q_c[c].group_4 != 0) { \
+            code = sub_5F32C0(b, p->q_c[c].nbits_0); \
+            float s = p->sf_34[c][k]; \
+            p->smp_4c[c][gr][0] = p->q_c[c].group_4[code][0] * s; \
+            p->smp_4c[c][gr][1] = p->q_c[c].group_4[code][1] * s; \
+            p->smp_4c[c][gr][2] = p->q_c[c].group_4[code][2] * s; \
+        } else { \
+            float m = p->sf_34[c][k] * p->q_c[c].scale_8; \
+            p->smp_4c[c][gr][0] = ((int)sub_5F32C0(b, p->q_c[c].nbits_0) - p->q_c[c].offset_c) * m; \
+            p->smp_4c[c][gr][1] = ((int)sub_5F32C0(b, p->q_c[c].nbits_0) - p->q_c[c].offset_c) * m; \
+            p->smp_4c[c][gr][2] = ((int)sub_5F32C0(b, p->q_c[c].nbits_0) - p->q_c[c].offset_c) * m; \
+        } \
+    } else \
+        p->smp_4c[c][gr][0] = p->smp_4c[c][gr][1] = p->smp_4c[c][gr][2] = 0;
+
+// 0x5F7CE0 — Layer II samples: 12 granules of 3 samples per subband,
+// grouped codes or plain codes, scaled by the granule's scale factor
+// (joint-stereo subbands share one code for both channels).
+// WIP: 38 instructions differ, left: SIB operand order of the grouped-table load
+// ([eax+ecx] in every copy but the first; tried index[array], flat float table, shared
+// code local) and one fxch in the joint-stereo grouped branch (pure x87 schedule).
+WIP_FUNC(0x5F7CE0)
+void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
+{
+    int gr, sb;
+    int k = 0;
+    int code;
+    XkL2Sb* p;
+    switch (l->mode_1c) {
+    case 0:
+    case 2:
+        for (gr = 0; gr < 12; gr++) {
+            p = l->sb;
+            for (sb = 0; sb < l->sblimit_34; sb++, p++) {
+                XK_SMP(0)
+                XK_SMP(1)
+            }
+            if ((gr & 3) == 3)
+                k++;
+        }
+        break;
+    case 1:
+        for (gr = 0; gr < 12; gr++) {
+            p = l->sb;
+            for (sb = 0; sb < l->jsbound_30; sb++, p++) {
+                XK_SMP(0)
+                XK_SMP(1)
+            }
+            for (sb = l->jsbound_30; sb < l->sblimit_34; sb++, p++) {
+                if (p->bits_4[0] != 0) {
+                    if (p->q_c[0].group_4 != 0) {
+                        code = sub_5F32C0(b, p->q_c[0].nbits_0);
+                        float s0 = p->sf_34[0][k];
+                        float s1 = p->sf_34[1][k];
+                        p->smp_4c[0][gr][0] = p->q_c[0].group_4[code][0] * s0;
+                        p->smp_4c[1][gr][0] = p->q_c[0].group_4[code][0] * s1;
+                        p->smp_4c[0][gr][1] = p->q_c[0].group_4[code][1] * s0;
+                        p->smp_4c[1][gr][1] = p->q_c[0].group_4[code][1] * s1;
+                        p->smp_4c[0][gr][2] = p->q_c[0].group_4[code][2] * s0;
+                        p->smp_4c[1][gr][2] = p->q_c[0].group_4[code][2] * s1;
+                    } else {
+                        float m0 = p->sf_34[0][k] * p->q_c[0].scale_8;
+                        float m1 = p->sf_34[1][k] * p->q_c[0].scale_8;
+                        float x;
+                        x = (float)((int)sub_5F32C0(b, p->q_c[0].nbits_0) - p->q_c[0].offset_c);
+                        p->smp_4c[0][gr][0] = x * m0;
+                        p->smp_4c[1][gr][0] = x * m1;
+                        x = (float)((int)sub_5F32C0(b, p->q_c[0].nbits_0) - p->q_c[0].offset_c);
+                        p->smp_4c[0][gr][1] = x * m0;
+                        p->smp_4c[1][gr][1] = x * m1;
+                        x = (float)((int)sub_5F32C0(b, p->q_c[0].nbits_0) - p->q_c[0].offset_c);
+                        p->smp_4c[0][gr][2] = x * m0;
+                        p->smp_4c[1][gr][2] = x * m1;
+                    }
+                } else
+                    p->smp_4c[0][gr][0] = p->smp_4c[0][gr][1] = p->smp_4c[0][gr][2] =
+                        p->smp_4c[1][gr][0] = p->smp_4c[1][gr][1] = p->smp_4c[1][gr][2] = 0;
+            }
+            if ((gr & 3) == 3)
+                k++;
+        }
+        break;
+    case 3:
+        for (gr = 0; gr < 12; gr++) {
+            p = l->sb;
+            for (sb = 0; sb < l->sblimit_34; sb++, p++) {
+                XK_SMP(0)
+            }
+            if ((gr & 3) == 3)
+                k++;
+        }
+        break;
+    }
+}
+
 // 0x5F8460 — Layer I/II: feed 36 sample slots per subband through the
 // synthesis filter (mono mix when both outputs are the same synth).
+// WIP: 27 instructions differ, left: the single-output tail. The original copies the
+// chosen synth into the dead `left` slot in both arms and reloads it (a separate local
+// homed there); a separate local here reshuffles left/right registers (106), so this
+// keeps `left = right`. `sb++, p++` in the for header fixed the pointer bump order.
 WIP_FUNC(0x5F8460)
 void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
 {
