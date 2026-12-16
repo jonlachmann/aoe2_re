@@ -166,16 +166,18 @@ The unknowns were not MS CRT:
 - 101 at 0x5F8EE0-0x5FC5EF: MicroQuill **SmartHeap** (the exe carries "SmartHeap Library" and
   the `MEM_*` error names). The LEGO Island decomp (github.com/isledecomp/isle) links the vendor
   lib unchanged and marks its functions LIBRARY (`LEGO1/library_smartheap.h`); its
-  `3rdparty/smartheap/SHLW32MT.LIB` is SmartHeap 3.31 for Win32. Fetched into
-  `refs/smartheap/` (git-ignored; `crt_ident.py` `EXTRA_LIBS`), it identifies 71 of the
-  101 (38 exact, 33 near; heap/syswin32/shmalloc/info/check objects), plus the two getters
-  0x6004B7/0x6004BD.
-  The 28 still unknown (best SmartHeap candidates score 0.23-0.76: `shi_New`, `MemPoolFree`,
-  `shi_allocVar/Block`, pool init/lock/mutex code) are most likely the same functions in a
-  different build: isle's lib is the **multi-threaded** 3.31; the exe links single-threaded
-  LIBC, and the differing bodies are the pool/mutex/allocator core. A single-threaded
-  SmartHeap lib (SHLW32.LIB) or a later 3.x/4.x would probably close them; matching them as
-  C isn't worth it.
+  `3rdparty/smartheap/SmartHeap-3.31.img` is the SmartHeap 3.31 for Win32 distribution disk.
+  Extracted into `refs/smartheap/img/` (git-ignored; `7z x`), `crt_ident.py` `EXTRA_LIBS` reads
+  `MSVC/SHLW32M.LIB` (single-thread static, what an /ML exe links) then `SHLW32MT.LIB`. That
+  identifies 71 of the 101 (38 exact, 33 near; heap/syswin32/shmalloc/info/check objects),
+  plus the two getters 0x6004B7/0x6004BD. The disk also has SmartHeap's wrapper sources
+  (`SOURCE/SHMALLOC.C`, `SHNEW.CPP`, `DEF*.C`).
+  The 28 still unknown (best candidates score 0.23-0.76: `shi_New`, `MemPoolFree`,
+  `shi_allocVar/Block`, `shi_initPool`, pool lock/mutex code) score the same against the
+  single- and multi-thread libs, so they are a **different SmartHeap version** of the pool
+  core (the exe is from 1999; 3.31 is ~1997). A 3.3x/4.x lib would probably close them;
+  matching them as C isn't worth it. A few (0x5FB919 20 bytes, 0x5FB930) may be catalog
+  mis-splits.
 - 20 in THIS_COD 0x610000+ (Inflate32 asm, a `jmp [0x774044]` THIS_DAT thunk at 0x61006E).
 - 1 tiny CRT stub with no unique name: 0x5FC8EB (`ret`, between `__fpmath` and
   `__cfltcvt_init`), MATCH_FUNC.

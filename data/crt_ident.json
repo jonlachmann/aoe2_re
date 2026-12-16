@@ -1,7 +1,7 @@
 {
  "0x5F8EE0": {
   "symbol": "?shi_New@@YAPAXKIPAU_SHI_Pool@@@Z",
-  "object": "SHLW32MT.LIB:shnew.obj",
+  "object": "SHLW32M.LIB:shnew.obj",
   "status": "unknown",
   "score": 0.549,
   "size": 121,
@@ -10,7 +10,7 @@
  },
  "0x5F8F60": {
   "symbol": "??2@YAPAXI@Z",
-  "object": "SHLW32MT.LIB:shnew.obj",
+  "object": "SHLW32M.LIB:shnew.obj",
   "status": "exact",
   "score": 1.0,
   "size": 18,
@@ -22,7 +22,7 @@
  },
  "0x5F8F80": {
   "symbol": "_malloc",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "near",
   "score": 0.889,
   "size": 109,
@@ -35,7 +35,7 @@
  },
  "0x5F8FF0": {
   "symbol": "_calloc",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "near",
   "score": 0.909,
   "size": 96,
@@ -49,7 +49,7 @@
  },
  "0x5F9050": {
   "symbol": "_realloc",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "near",
   "score": 0.641,
   "size": 92,
@@ -63,7 +63,7 @@
  },
  "0x5F90B0": {
   "symbol": "_free",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 15,
@@ -80,7 +80,7 @@
  },
  "0x5F90C0": {
   "symbol": "__expand",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 50,
@@ -92,7 +92,7 @@
  },
  "0x5F9100": {
   "symbol": "__heapadd",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 6,
@@ -104,7 +104,7 @@
  },
  "0x5F9110": {
   "symbol": "__heapwalk",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 144,
@@ -116,7 +116,7 @@
  },
  "0x5F91A0": {
   "symbol": "__heapused",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 44,
@@ -128,7 +128,7 @@
  },
  "0x5F91D0": {
   "symbol": "__heapmin",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 18,
@@ -140,7 +140,7 @@
  },
  "0x5F91F0": {
   "symbol": "__msize",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 14,
@@ -152,7 +152,7 @@
  },
  "0x5F9200": {
   "symbol": "__heapchk",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "exact",
   "score": 1.0,
   "size": 33,
@@ -164,7 +164,7 @@
  },
  "0x5F9230": {
   "symbol": "__heapset",
-  "object": "SHLW32MT.LIB:shmalloc.obj",
+  "object": "SHLW32M.LIB:shmalloc.obj",
   "status": "near",
   "score": 1.0,
   "size": 5,
@@ -177,7 +177,7 @@
  },
  "0x5F9240": {
   "symbol": "_MemInitDefaultPool@0",
-  "object": "SHLW32MT.LIB:defpool.obj",
+  "object": "SHLW32M.LIB:defpool.obj",
   "status": "exact",
   "score": 1.0,
   "size": 110,
@@ -189,7 +189,7 @@
  },
  "0x5F92B0": {
   "symbol": "_shi_call_new_handler_msc",
-  "object": "SHLW32MT.LIB:shnewhnd.obj",
+  "object": "SHLW32M.LIB:shnewhnd.obj",
   "status": "exact",
   "score": 1.0,
   "size": 48,
@@ -201,14 +201,14 @@
  },
  "0x5F92E0": {
   "symbol": "_MemPoolFree@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.762,
   "size": 40
  },
  "0x5F9310": {
   "symbol": "@_shi_shrinkPool@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.727,
   "size": 145,
@@ -221,7 +221,7 @@
  },
  "0x5F93B0": {
   "symbol": "_MemPoolPreAllocate@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "unknown",
   "score": 0.465,
   "size": 287,
@@ -229,7 +229,7 @@
  },
  "0x5F94D0": {
   "symbol": "@_shi_initPageHeaders@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.749,
   "size": 635,
@@ -243,7 +243,7 @@
  },
  "0x5F9750": {
   "symbol": "@shi_allocPageHeader@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 42,
@@ -255,7 +255,7 @@
  },
  "0x5F9780": {
   "symbol": "@shi_freePageHeader@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 10,
@@ -267,7 +267,7 @@
  },
  "0x5F9790": {
   "symbol": "@_shi_newPage@16",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.906,
   "size": 403,
@@ -281,7 +281,7 @@
  },
  "0x5F9930": {
   "symbol": "@_shi_deletePage@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.77,
   "size": 225,
@@ -295,7 +295,7 @@
  },
  "0x5F9A20": {
   "symbol": "@_shi_initPageExternal@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 30,
@@ -307,7 +307,7 @@
  },
  "0x5F9A40": {
   "symbol": "@_shi_allocExternal@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 96,
@@ -319,7 +319,7 @@
  },
  "0x5F9AA0": {
   "symbol": "@_shi_freeExternal@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 13,
@@ -331,7 +331,7 @@
  },
  "0x5F9AB0": {
   "symbol": "@_shi_resizeExternal@16",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.835,
   "size": 232,
@@ -344,7 +344,7 @@
  },
  "0x5F9BA0": {
   "symbol": "@_shi_initPageFS@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 48,
@@ -356,7 +356,7 @@
  },
  "0x5F9BD0": {
   "symbol": "@_shi_initLinksFS@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.812,
   "size": 89,
@@ -370,7 +370,7 @@
  },
  "0x5F9C30": {
   "symbol": "@_shi_freeFS@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 49,
@@ -382,7 +382,7 @@
  },
  "0x5F9C70": {
   "symbol": "@_shi_initPageVariable@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.894,
   "size": 131,
@@ -395,7 +395,7 @@
  },
  "0x5F9D00": {
   "symbol": "@shi_initPageSmall@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "exact",
   "score": 1.0,
   "size": 23,
@@ -407,14 +407,14 @@
  },
  "0x5F9D20": {
   "symbol": "_MemPoolUnlock@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.316,
   "size": 93
  },
  "0x5F9D80": {
   "symbol": "@shi_allocSmall@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.884,
   "size": 365,
@@ -427,7 +427,7 @@
  },
  "0x5F9EF0": {
   "symbol": "@shi_freeSmall@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.692,
   "size": 32,
@@ -441,7 +441,7 @@
  },
  "0x5F9F10": {
   "symbol": "@_shi_allocVar@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "unknown",
   "score": 0.34,
   "size": 128,
@@ -450,7 +450,7 @@
  },
  "0x5F9F90": {
   "symbol": "@_shi_allocVar@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "unknown",
   "score": 0.486,
   "size": 264,
@@ -458,7 +458,7 @@
  },
  "0x5FA0A0": {
   "symbol": "@_shi_allocBlock@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "unknown",
   "score": 0.414,
   "size": 472,
@@ -466,14 +466,14 @@
  },
  "0x5FA280": {
   "symbol": "_MemPoolFree@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.4,
   "size": 53
  },
  "0x5FA2C0": {
   "symbol": "@_shi_freeVar@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.878,
   "size": 221,
@@ -485,7 +485,7 @@
  },
  "0x5FA3A0": {
   "symbol": "_MemReAllocPtr@12",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.631,
   "size": 214,
@@ -499,7 +499,7 @@
  },
  "0x5FA480": {
   "symbol": "@_shi_resizeAny@16",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.683,
   "size": 695,
@@ -512,7 +512,7 @@
  },
  "0x5FA750": {
   "symbol": "@_shi_resizeVar@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.625,
   "size": 487,
@@ -525,7 +525,7 @@
  },
  "0x5FA940": {
   "symbol": "_MemSizePtr@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "near",
   "score": 0.673,
   "size": 147,
@@ -539,21 +539,21 @@
  },
  "0x5FA9F0": {
   "symbol": "_MemPoolFree@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.476,
   "size": 38
  },
  "0x5FAA20": {
   "symbol": "_MemPoolFree@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.5,
   "size": 48
  },
  "0x5FAA50": {
   "symbol": "@_shi_walkPool@16",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.622,
   "size": 300,
@@ -566,7 +566,7 @@
  },
  "0x5FAB90": {
   "symbol": "@_shi_walkPoolExternal@8",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.702,
   "size": 147,
@@ -579,7 +579,7 @@
  },
  "0x5FAC30": {
   "symbol": "@shi_walkPoolSmall@12",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.819,
   "size": 291,
@@ -591,7 +591,7 @@
  },
  "0x5FAD60": {
   "symbol": "@shi_isBlockInUseSmall@8",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.742,
   "size": 70,
@@ -604,7 +604,7 @@
  },
  "0x5FADB0": {
   "symbol": "@_shi_walkPoolVar@8",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.765,
   "size": 340,
@@ -617,7 +617,7 @@
  },
  "0x5FAF10": {
   "symbol": "@_shi_walkPoolFS@12",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.79,
   "size": 258,
@@ -630,7 +630,7 @@
  },
  "0x5FB020": {
   "symbol": "@_shi_isBlockInUseFS@12",
-  "object": "SHLW32MT.LIB:info.obj",
+  "object": "SHLW32M.LIB:info.obj",
   "status": "near",
   "score": 0.807,
   "size": 122,
@@ -644,7 +644,7 @@
  },
  "0x5FB0A0": {
   "symbol": "_MemPoolCheck@4",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "unknown",
   "score": 0.45,
   "size": 133,
@@ -653,7 +653,7 @@
  },
  "0x5FB130": {
   "symbol": "@_shi_validateFreeLists@4",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "near",
   "score": 0.681,
   "size": 102,
@@ -666,7 +666,7 @@
  },
  "0x5FB1A0": {
   "symbol": "@shi_validateFreeListPage@8",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "unknown",
   "score": 0.45,
   "size": 64,
@@ -674,7 +674,7 @@
  },
  "0x5FB1E0": {
   "symbol": "@shi_validateFreeListsSmall@4",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "near",
   "score": 0.613,
   "size": 60,
@@ -687,7 +687,7 @@
  },
  "0x5FB220": {
   "symbol": "@_shi_validateFreeListVar@4",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "near",
   "score": 0.983,
   "size": 133,
@@ -700,7 +700,7 @@
  },
  "0x5FB2B0": {
   "symbol": "@_shi_validateFreeListFS@4",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "exact",
   "score": 1.0,
   "size": 54,
@@ -712,7 +712,7 @@
  },
  "0x5FB2F0": {
   "symbol": "_MemCheckPtr@8",
-  "object": "SHLW32MT.LIB:check.obj",
+  "object": "SHLW32M.LIB:check.obj",
   "status": "unknown",
   "score": 0.419,
   "size": 258,
@@ -721,14 +721,14 @@
  },
  "0x5FB410": {
   "symbol": "@shi_allocPageHeader@4",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "unknown",
   "score": 0.326,
   "size": 56
  },
  "0x5FB450": {
   "symbol": "__shi_enterCriticalSection@0",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
   "score": 0.5,
   "size": 6,
@@ -736,7 +736,7 @@
  },
  "0x5FB460": {
   "symbol": "__shi_leaveCriticalSection@0",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
   "score": 0.333,
   "size": 1,
@@ -744,7 +744,7 @@
  },
  "0x5FB470": {
   "symbol": "_MemPoolInit@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "exact",
   "score": 1.0,
   "size": 32,
@@ -756,7 +756,7 @@
  },
  "0x5FB490": {
   "symbol": "@_shi_initPool@36",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.438,
   "size": 458,
@@ -765,7 +765,7 @@
  },
  "0x5FB660": {
   "symbol": "_MemPoolLock@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.387,
   "size": 104,
@@ -773,7 +773,7 @@
  },
  "0x5FB6D0": {
   "symbol": "@_shi_normalizePageSize@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "exact",
   "score": 1.0,
   "size": 69,
@@ -785,7 +785,7 @@
  },
  "0x5FB720": {
   "symbol": "_MemPoolFree@4",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.292,
   "size": 128,
@@ -793,7 +793,7 @@
  },
  "0x5FB7A0": {
   "symbol": "@_shi_poolFree@8",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "object": "SHLW32M.LIB:pool.obj",
   "status": "unknown",
   "score": 0.277,
   "size": 183,
@@ -801,7 +801,7 @@
  },
  "0x5FB860": {
   "symbol": "_shi_enterPoolMutexSafely",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
   "score": 0.23,
   "size": 185
@@ -822,14 +822,14 @@
  },
  "0x5FB980": {
   "symbol": "@shi_delNextPool@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
   "score": 0.308,
   "size": 28
  },
  "0x5FB9A0": {
   "symbol": "_MemDefaultErrorHandler@4",
-  "object": "SHLW32MT.LIB:error.obj",
+  "object": "SHLW32M.LIB:error.obj",
   "status": "exact",
   "score": 1.0,
   "size": 82,
@@ -841,7 +841,7 @@
  },
  "0x5FBA00": {
   "symbol": "@_shi_getString@4",
-  "object": "SHLW32MT.LIB:error.obj",
+  "object": "SHLW32M.LIB:error.obj",
   "status": "exact",
   "score": 1.0,
   "size": 22,
@@ -853,7 +853,7 @@
  },
  "0x5FBA20": {
   "symbol": "@shi_findAllocAddress@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 63,
@@ -865,7 +865,7 @@
  },
  "0x5FBA60": {
   "symbol": "@_shi_sysAlloc@8",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 133,
@@ -877,7 +877,7 @@
  },
  "0x5FBAF0": {
   "symbol": "@_shi_sysFree@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 82,
@@ -889,7 +889,7 @@
  },
  "0x5FBB50": {
   "symbol": "@_shi_sysRealloc@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 163,
@@ -901,7 +901,7 @@
  },
  "0x5FBC00": {
   "symbol": "@_shi_sysResize@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "near",
   "score": 0.907,
   "size": 215,
@@ -915,7 +915,7 @@
  },
  "0x5FBCE0": {
   "symbol": "@_shi_sysSize@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 50,
@@ -927,7 +927,7 @@
  },
  "0x5FBD20": {
   "symbol": "@_shi_sysValidatePtr@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 199,
@@ -939,7 +939,7 @@
  },
  "0x5FBDE7": {
   "symbol": "@_shi_sysValidatePtr@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "fragment",
   "score": null,
   "size": 6,
@@ -947,7 +947,7 @@
  },
  "0x5FBDED": {
   "symbol": "@_shi_sysValidatePtr@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "fragment",
   "score": null,
   "size": 39,
@@ -955,7 +955,7 @@
  },
  "0x5FBE20": {
   "symbol": "@_shi_sysValidateFunction@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 26,
@@ -966,15 +966,16 @@
   "lib_size": 26
  },
  "0x5FBE40": {
-  "symbol": "_MemPoolSetPageSize@8",
-  "object": "SHLW32MT.LIB:pool.obj",
+  "symbol": "@_shi_sysReallocPool@16",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
-  "score": 0.308,
-  "size": 233
+  "score": 0.288,
+  "size": 233,
+  "neighbour": true
  },
  "0x5FBF30": {
   "symbol": "@_shi_sysAllocPool@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 54,
@@ -986,7 +987,7 @@
  },
  "0x5FBF70": {
   "symbol": "@_shi_sysAllocPool1@16",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "near",
   "score": 0.992,
   "size": 345,
@@ -1000,7 +1001,7 @@
  },
  "0x5FC0D0": {
   "symbol": "@_shi_sysReallocPool@16",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
   "score": 0.545,
   "size": 149,
@@ -1009,7 +1010,7 @@
  },
  "0x5FC170": {
   "symbol": "@_shi_sysResizePool@16",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "near",
   "score": 0.938,
   "size": 273,
@@ -1022,7 +1023,7 @@
  },
  "0x5FC290": {
   "symbol": "@_shi_sysFreePool@8",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 65,
@@ -1034,7 +1035,7 @@
  },
  "0x5FC2E0": {
   "symbol": "@_shi_sysFreePage@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 40,
@@ -1046,7 +1047,7 @@
  },
  "0x5FC310": {
   "symbol": "@_shi_sysFreePool1@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "near",
   "score": 0.86,
   "size": 240,
@@ -1060,7 +1061,7 @@
  },
  "0x5FC400": {
   "symbol": "@_shi_sysSizePage@4",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "near",
   "score": 0.865,
   "size": 48,
@@ -1074,7 +1075,7 @@
  },
  "0x5FC430": {
   "symbol": "@_shi_sysSizePool@8",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 19,
@@ -1086,14 +1087,14 @@
  },
  "0x5FC450": {
   "symbol": "@_shi_allocHandle@4",
-  "object": "SHLW32MT.LIB:heapmov.obj",
+  "object": "SHLW32M.LIB:heapmov.obj",
   "status": "unknown",
   "score": 0.474,
   "size": 53
  },
  "0x5FC490": {
   "symbol": "@_shi_unregisterShared@8",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "unknown",
   "score": 0.378,
   "size": 69,
@@ -1102,7 +1103,7 @@
  },
  "0x5FC4E0": {
   "symbol": "@shi_allocFreeRegion@12",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 108,
@@ -1114,7 +1115,7 @@
  },
  "0x5FC550": {
   "symbol": "@shi_freeFreeRegion@8",
-  "object": "SHLW32MT.LIB:syswin32.obj",
+  "object": "SHLW32M.LIB:syswin32.obj",
   "status": "exact",
   "score": 1.0,
   "size": 26,
@@ -1126,7 +1127,7 @@
  },
  "0x5FC570": {
   "symbol": "@_shi_sysReportError@16",
-  "object": "SHLW32MT.LIB:iowinapi.obj",
+  "object": "SHLW32M.LIB:iowinapi.obj",
   "status": "exact",
   "score": 1.0,
   "size": 108,
@@ -6963,7 +6964,7 @@
  },
  "0x61B100": {
   "symbol": "@_shi_deletePage@8",
-  "object": "SHLW32MT.LIB:heap.obj",
+  "object": "SHLW32M.LIB:heap.obj",
   "status": "unknown",
   "score": 0.043,
   "size": 160
@@ -6976,10 +6977,10 @@
   "size": 49
  },
  "0x61B1E0": {
-  "symbol": "_cvtdate",
-  "object": "LIBC.LIB:tzset.obj",
+  "symbol": "?seekoff@strstreambuf@std@@MAE?AV?$fpos@H@2@JW4seekdir@ios_base@2@H@Z",
+  "object": "LIBCP.LIB:strstrea.obj",
   "status": "unknown",
-  "score": 0.088,
+  "score": 0.062,
   "size": 512
  },
  "0x61B3E0": {
@@ -6990,10 +6991,10 @@
   "size": 864
  },
  "0x61B740": {
-  "symbol": "__ftelli64_lk",
-  "object": "LIBCMT.LIB:ftelli64.obj",
+  "symbol": "__ftelli64",
+  "object": "LIBC.LIB:ftelli64.obj",
   "status": "unknown",
-  "score": 0.06,
+  "score": 0.054,
   "size": 569
  }
 }

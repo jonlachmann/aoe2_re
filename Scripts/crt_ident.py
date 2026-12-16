@@ -47,9 +47,11 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32  # noqa: E402
 LIBDIR = os.path.join(ROOT, "refs", "gta2_re_compile_tools", "VC98", "Lib")
 # preference order when several libraries carry an identical piece
 LIBS = ["LIBC.LIB", "LIBCMT.LIB", "OLDNAMES.LIB", "LIBCP.LIB"]
-# third-party static libs linked into the exe: SmartHeap 3.31 (the copy the LEGO
-# Island decomp ships in 3rdparty/smartheap; fetch it into refs/smartheap, git-ignored)
-EXTRA_LIBS = {"SHLW32MT.LIB": os.path.join(ROOT, "refs", "smartheap", "SHLW32MT.LIB")}
+# third-party static libs linked into the exe: SmartHeap 3.31 from the distribution disk
+# image the LEGO Island decomp ships (3rdparty/smartheap/SmartHeap-3.31.img, extracted into
+# git-ignored refs/smartheap/img): single-thread SHLW32M first (the exe links /ML), then MT
+EXTRA_LIBS = {"SHLW32M.LIB": os.path.join(ROOT, "refs", "smartheap", "img", "MSVC", "SHLW32M.LIB"),
+              "SHLW32MT.LIB": os.path.join(ROOT, "refs", "smartheap", "img", "MSVC", "SHLW32MT.LIB")}
 OUT = os.path.join(ROOT, "data", "crt_ident.json")
 NEAR_RATIO = 0.80   # instruction-diff ratio for a name-confident near match
 REF_RATIO = 0.55    # ... when an identified caller's relocation names the symbol
