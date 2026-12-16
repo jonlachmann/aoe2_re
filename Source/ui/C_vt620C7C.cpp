@@ -618,6 +618,7 @@ struct S47A080Obj {
 // WIP: structure matches; register allocation differs (orig keeps this in ebx /
 // tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
 // height in section 4 is x87-resident in orig but spilled in ours.
+// WIP: 214 instructions differ (was 342; permute: decl reorders w/h/ty0/top/y1, inline temp ta, swapped xa/xb/ya/yb stores, comm swaps, paren removes/restores, split reassigned t into t_s1, swapped mry/mh decls; cleaned blank line, dead t_s1 restore, tx0 paren; kept t_s1 init and mh paren for gain). Left: register/scheduling differences.
 WIP_FUNC(0x47A080)
 char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                        char check_visible, char check_terrain, int unused6,
@@ -637,28 +638,27 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
     float x0 = x - sx;
     float y0 = y - sy;
     float x1 = sx + x - 0.001f;
-    float y1 = sy + y - 0.001f;
     int w, h;
+    float y1 = sy + y - 0.001f;
     if (x0 < 0.0f || (w = map->width_08) <= x1 || y0 < 0.0f || (h = map->height_0C) <= y1)
         return 7;
 
     short tx0 = (short)x0;
-    short tx1 = (short)x1;
     short ty0 = (short)y0;
+    short tx1 = (short)x1;
     short ty1 = (short)y1;
 
     short xa, xb, ya, yb;
-    short ta = foundation_a_60;
-    if (ta < 0 && foundation_b_62 < 0) {
+    if (foundation_a_60 < 0 && foundation_b_62 < 0) {
         xa = tx0;
-        xb = tx1;
-        ya = ty0;
         yb = ty1;
+        ya = ty0;
+        xb = tx1;
     } else {
         ya = (short)y;
         xa = (short)x;
         short t = map->rows_8E8C[ya][xa].terrain_05;
-        if (t != ta && t != foundation_b_62)
+        if (t != foundation_a_60 && t != foundation_b_62)
             return 1;
         yb = ya;
         xb = xa;
@@ -668,15 +668,15 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
     char found_b = 0;
     short ba = border_terrain_a_5C;
     if (ba >= 0 || border_terrain_b_5E >= 0) {
-        short left = xa - 1;
         short top = ya - 1;
+        short left = xa - 1;
         short i;
         if (top >= 0 && xa <= xb) {
             for (i = xa; i <= xb; i++) {
                 short t = map->rows_8E8C[top][i].terrain_05;
                 if (t == ba)
                     found_a = 1;
-                if (t == border_terrain_b_5E)
+                if (border_terrain_b_5E == t)
                     found_b = 1;
             }
         }
@@ -724,7 +724,7 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                 if (cx - tx0 != cy - ty0)
                     continue;
             } else if (id_10 == 0x2a1 || id_10 == 0x2a2) {
-                if (tx1 - cx != cy - ty0)
+                if (cy - ty0 != tx1 - cx)
                     continue;
             }
             if (tbl[map->rows_8E8C[cy][cx].terrain_05] <= 0.05f)
@@ -749,7 +749,7 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                         return 3;
                     break;
                 case 1:
-                    if (kind != 0 && kind != 5 && kind != 7 && kind != 6 && kind != 8)
+                    if (kind != 0 && kind != 5 && kind != 7 && 6 != kind && kind != 8)
                         return 3;
                     break;
                 }
@@ -779,21 +779,22 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
     if (check_objects && (ignore_height || height_3c > 0.0f)) {
         for (cy = ty0; cy <= ty1; cy++) {
             S47A080Tile* t = &map->rows_8E8C[cy][tx0];
-            for (cx = tx0; cx <= tx1; cx++, t++) {
-                if (t->obj_count_0D) {
-                    for (int i = 0; i < t->obj_count_0D; i++) {
-                        S47A080Obj* o = t->objs_14[i];
+            S47A080Tile* t_s1 = t;
+            for (cx = tx0; cx <= tx1; cx++, t_s1++) {
+                if (t_s1->obj_count_0D) {
+                    for (int i = 0; i < t_s1->obj_count_0D; i++) {
+                        S47A080Obj* o = t_s1->objs_14[i];
                         if (o == skip)
                             continue;
                         if (o->state_48 >= 7)
                             continue;
                         C_vt621110* m = o->master_08;
-                        if (m->can_be_built_on_53 == 1)
+                        if (1 == m->can_be_built_on_53)
                             continue;
                         float mrx = m->radius_x_34;
+                        float mh = (m->height_3c);
                         float mry = m->radius_y_38;
-                        float mh = m->height_3c;
-                        if (m->id_10 == 0x3b || (cls_16 == 0xf && m->cls_16 == 0x31) ||
+                        if (0x3b == m->id_10 || cls_16 == 0xf && m->cls_16 == 0x31 ||
                             (mh == 0.0f && m->type_04 == 0x50 && m->id_10 != 0x32))
                             mh = 1.0f;
                         if (mrx <= 0.0f || mry <= 0.0f)

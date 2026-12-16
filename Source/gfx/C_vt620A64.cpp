@@ -519,6 +519,7 @@ extern float g_620b10;
 void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 static inline float Z46B270(const Vector3& v) { return v.z; }
+// WIP: 284 instructions differ (was 330; permute: comm swap dir*3.0f, temps tmp1/tmp2 e.x and tmp3 second line, swapped SaveValues/flags bit clear, parens around field_39C, split reassigned i into i_s1; cleaned dead i_s1 init/restore and Step/pending parens; kept temps and field_39C paren for gain). Left: register/scheduling differences.
 WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
 int C_vt620A64::Update_46B270()
 {
@@ -544,10 +545,13 @@ int C_vt620A64::Update_46B270()
             if (g_66db5c) {
                 g_66db74->Zero_49F240(6);
                 Vector3 e;
-                e = 3.0f * dir + *(Vector3*)pos_04;
-                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c7, 6);
-                e = 5.0f * *(Vector3*)&dir_10 + *(Vector3*)pos_04;
-                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c8, 6);
+                e = dir * 3.0f + *(Vector3*)pos_04;
+                float tmp2 = e.x;
+                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp2, e.z, g_65e3c7, 6);
+                Vector3 tmp3 = 5.0f * *(Vector3*)&dir_10 + *(Vector3*)pos_04;
+                e = tmp3;
+                float tmp1 = e.x;
+                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp1, e.z, g_65e3c8, 6);
             }
             if (fabs(((Vector3*)&dir_10)->Angle(dir)) > g_620b10) {
                 path_130.Clear_469AB0();
@@ -573,7 +577,7 @@ int C_vt620A64::Update_46B270()
     }
     int oldCount = count_D0;
     Refresh_46CE10(1);
-    ((C_cluster_46BF90*)this)->SaveValues_472930();
+    flags_FC &= ~g_620958[9];
     if (form_F0)
         form_F0->MinRange_467EB0();
     int refill = 0;
@@ -586,7 +590,7 @@ int C_vt620A64::Update_46B270()
         else
             flags_FC |= g_620958[7];
     }
-    if ((g_620958[7] & flags_FC) > 0 && field_39C > 6.0f) {
+    if ((g_620958[7] & flags_FC) > 0 && (field_39C) > 6.0f) {
         relayout = 1;
         flags_FC &= ~g_620958[7];
         flags_FC &= ~g_620958[1];
@@ -612,42 +616,43 @@ int C_vt620A64::Update_46B270()
         form_F0->Refill_4677C0((TFormGroup*)this);
     else if (relayout == 1)
         M_46C980(-1);
-    flags_FC &= ~g_620958[9];
+    ((C_cluster_46BF90*)this)->SaveValues_472930();
     int i;
     C_vt61CE24* u;
     TFormSlot* slots;
     if (form_F0 && (slots = form_F0->slots_0c) != 0 && form_F0->count_04 > 0) {
-        for (i = 0; i < count_D0; i++) {
-            g_652bb8 = ids_D8[i];
-            u = World()->GetObject_5EA420(ids_D8[i]);
+        int i_s1;
+        for (i_s1 = 0; i_s1 < count_D0; i_s1++) {
+            g_652bb8 = ids_D8[i_s1];
+            u = World()->GetObject_5EA420(ids_D8[i_s1]);
             if (!u)
                 continue;
-            int k = form_F0->Find_465BB0(ids_D8[i]);
+            int k = form_F0->Find_465BB0(ids_D8[i_s1]);
             if (k == -1) {
                 if (u->HasActionType_408C20(1) == 0 && u->ActionState_408B90() != 4 && u->ActionState_408B90() != 5
                     && u->ActionState_408B90() != 11 && u->Moving_48F7F0() == 1)
                     u->Stop_48F830();
                 continue;
             }
-            if (pending_F4 == 1 && vals_3A0[i] < 5.0f)
+            if (pending_F4 == 1 && vals_3A0[i_s1] < 5.0f)
                 continue;
-            if (recs_DC[i].id_00 == 1) {
+            if (recs_DC[i_s1].id_00 == 1) {
                 Scan_48BAF0(u, u->Position_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
                 if (g_66e3f4 <= 0) {
                     u->Halt_48F170();
                 } else {
-                    recs_DC[i].b_18.x = recs_DC[i].b_18.x - World()->DeltaSec_5EB2F0();
-                    if (!(recs_DC[i].b_18.x > 0.0f)) {
+                    recs_DC[i_s1].b_18.x = recs_DC[i_s1].b_18.x - World()->DeltaSec_5EB2F0();
+                    if (!(recs_DC[i_s1].b_18.x > 0.0f)) {
                         u->Halt_48F170();
                     } else {
-                        if (recs_DC[i].b_18.z > 0.0f)
+                        if (recs_DC[i_s1].b_18.z > 0.0f)
                             continue;
                         u->Halt_48F170();
                     }
                 }
-                recs_DC[i].Reset();
+                recs_DC[i_s1].Reset();
             }
-            M_4701F0(ids_D8[i], i, &slots[k]);
+            M_4701F0(ids_D8[i_s1], i_s1, &slots[k]);
         }
     }
     g_652bb8 = -1;

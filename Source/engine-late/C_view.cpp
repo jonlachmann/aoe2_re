@@ -3050,6 +3050,7 @@ extern int g_772208;
 // forces the ebp frame; `if (!shp)` (not `!pic`) keeps tile out of ebx. The
 // four dead stores to one slot ([ebp-0x2c]) are only reproduced via a volatile.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 348 instructions differ (was 350; permute: paren remove c+r (same precedence), split reassigned j into j_s1, comm swap r+c addition; cleaned dead j_s1 init/restore and remaining paren). Left: register/scheduling differences.
 WIP_FUNC(0x5D8B30)
 int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                unsigned char vis, int a8, int a9)
@@ -3151,9 +3152,9 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
                     found = 1;
             }
             if (found)
-                Blend_5D3320(shp, 0, pa, fa, pbp, fb, bits, bl, (c + r) & 3);
+                Blend_5D3320(shp, 0, pa, fa, pbp, fb, bits, bl, c + r & 3);
             else
-                Blend_5D3170(shp, 0, pa, fa, pbp, fb, bits, bl, (c + r) & 3);
+                Blend_5D3170(shp, 0, pa, fa, pbp, fb, bits, bl, c + r & 3);
             *pb = 0x7fffffff;
         }
     }
@@ -3205,12 +3206,13 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             }
             int i, j;
             for (i = 0; i < cnt - 1; i++) {
-                for (j = i + 1; j < cnt; j++) {
-                    if (out[i] == out[j]) {
-                        if (j < cnt - 1)
-                            out[j] = out[cnt - 1];
+                int j_s1;
+                for (j_s1 = i + 1; j_s1 < cnt; j_s1++) {
+                    if (out[i] == out[j_s1]) {
+                        if (j_s1 < cnt - 1)
+                            out[j_s1] = out[cnt - 1];
                         cnt--;
-                        j--;
+                        j_s1--;
                     }
                 }
             }
@@ -3229,7 +3231,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             flags |= 0x20;
         if (r % g_772208 == 0)
             flags |= 0x20;
-        if (!(flags & 0xa0) && (char)((c + r) & 1) == 1)
+        if (!(flags & 0xa0) && (char)((r + c) & 1) == 1)
             flags |= 0x81;
     }
 

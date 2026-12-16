@@ -6627,6 +6627,7 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
 class S4654F0Unit;
 int __cdecl sub_4654F0(S4654F0Unit** units, int n);
 #endif
+// WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
 WIP_FUNC(0x4E4CE0)
 void C_scr_game::M_4E4CE0()
 {
@@ -6708,7 +6709,7 @@ void C_scr_game::M_4E4CE0()
         btn_1074[3]->hotkeyCtrl_2b0 = 0;
         btn_1074[3]->hotkeyAlt_2b4 = 0;
     }
-        for (; i < player->val_24c; i++) {
+        for (; i < player->val_24c; ++i) {
             if (player->grp_1a8[i]) {
                 switch (player->grp_1a8[i]->master_8->id_16) {
                 case 0: case 4: case 6: case 12: case 18: case 36: case 43: case 44: case 45:
@@ -6782,10 +6783,10 @@ built:
         }
     }
     if (player->M_4ADC10(4)) {
-        int has36 = 0;
         int has33 = 0;
-        int ok36 = 0;
+        int has36 = 0;
         int ok33 = 0;
+        int ok36 = 0;
         int special = 0;
         int allMil = 1;
         int king = ((SGSelObj*)player_1214)->master_8->id_10 == 0x1b2;
@@ -6861,7 +6862,9 @@ built:
                 btn_1074[6]->SetShape_4AF4D0(1, f101c, 0x36);
                 if (ok) {
                     switch (cur) {
-                    case 0: case 1: case 2: ((SGPnl*)btn_1074[5])->V_F4(1); break;
+                    case 0: ((SGPnl*)btn_1074[5])->V_F4(1); break;
+                    case 1: ((SGPnl*)btn_1074[5])->V_F4(1); break;
+                    case 2: ((SGPnl*)btn_1074[5])->V_F4(1); break;
                     case 3: ((SGPnl*)btn_1074[6])->V_F4(1); break;
                     }
                 }
