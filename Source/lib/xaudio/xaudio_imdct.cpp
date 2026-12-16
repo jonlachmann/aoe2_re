@@ -53,6 +53,7 @@ extern float* g_637cd8[4];        // the same with odd-sample signs flipped
     ts[32*(9+(v))] = out1[9+(v)] + (tmp##v - tmp##r) * w[9+(v)]; \
     out2[8-(v)] = (tmp##v + tmp##r) * w[26-(v)]; \
     out2[9+(v)] = (tmp##v + tmp##r) * w[27+(v)]; }
+// WIP: 724 instructions differ (was 873; permute: compound expand t2+= and t4-= kept for gain, parens in[13]/in[7]/in[3] kept for gain, temps tmp20/tmp19 kept, tmp18 cleaned, comm swap in[8]+in[16] restored, decl reorder out1/w restored for further reduction 731->724; stripped TU). Left: register/scheduling differences.
 WIP_FUNC(0x5F0E20)
 void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
 {
@@ -65,13 +66,13 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
         in[17] += in[16];
         in[16] += in[15];
         in[15] += in[14];
-        in[14] += in[13];
+        in[14] += (in[13]);
         in[13] += in[12];
         in[12] += in[11];
         in[11] += in[10];
         in[10] += in[9];
         in[9] += in[8];
-        in[8] += in[7];
+        in[8] += (in[7]);
         in[7] += in[6];
         in[6] += in[5];
         in[5] += in[4];
@@ -85,13 +86,15 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
         in[11] += in[9];
         in[9] += in[7];
         in[7] += in[5];
-        in[5] += in[3];
+        in[5] += (in[3]);
         in[3] += in[1];
         {
             float t0, t1, t2, t3, t4, t5, t6, t7;
-            t1 = COS6_2 * in[12];
+            float tmp20 = COS6_2 * in[12];
+            t1 = tmp20;
             t2 = COS6_2 * (in[8] + in[16] - in[4]);
-            t3 = in[0] + t1;
+            float tmp19 = in[0] + t1;
+            t3 = tmp19;
             t4 = in[0] - t1 - t1;
             t5 = t4 - t2;
             t0 = 0.9396926f * (in[4] + in[8]);
@@ -139,11 +142,11 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
             tmp17 = (t0 + t1) * 0.5019099f;
             tmp9 = (t0 - t1) * 5.7368565f;
             t1 = -0.64278764f * (in[3] + in[15]);
-            t2 += t1 - t7;
+            t2 = t2 + (t1 - t7);
             tmp14 = (t3 + t2) * 0.61038727f;
             t0 = COS6_1 * (in[11] + in[15] - in[3]);
             tmp12 = (t3 - t2) * 0.8717234f;
-            t4 -= t1 + t7;
+            t4 = t4 - (t1 + t7);
             tmp16 = (t5 - t0) * 0.5176381f;
             tmp10 = (t5 + t0) * 1.9318516f;
             tmp15 = (t6 + t4) * 0.55168897f;

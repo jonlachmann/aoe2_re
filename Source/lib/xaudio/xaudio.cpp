@@ -2414,16 +2414,17 @@ struct XaChanCfg {                // private +0x4E88
 
 // 0x5F3AB0 — decode one frame into the output block.
 // WIP: 81 instructions differ (was 89; permute: moved XaSynth* R = r before switch; rejected candidate that moved out->f14 = rate past shift branch). Left: l/r live in eax/ecx in the original (ours swapped), bits param kept in ebp instead of re-read, constant 1 not in ebp.
+// WIP: 46 instructions differ (was 81; permute: swapped R=r before sub_5F3340 and shift=0 declaration after rate; verified early return and declaration init harmless). Left: register/scheduling differences.
 WIP_FUNC(0x5F3AB0)
 int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
                             XaHeader* h, XaOut14* out, XaDecoder* d)
 {
-    int shift = 0;
+    XaSynth* R = r;
     int e = sub_5F3340(b, h);
     if (e != 0)
         return e;
     int rate = g_630fa0[h->id_0][h->rate_10];
-    XaSynth* R = r;
+    int shift = 0;
     out->f14 = rate;
     switch (cfg->down_4) {
     case 0:

@@ -2899,6 +2899,7 @@ struct V48F990 : Vector3 {
     V48F990() { x = 0.0f; y = 0.0f; z = 0.0f; }
 };
 // logic-check 2026-12-16: imms 0x344/0x350 vs 0x334/0x340 = codegen: frame size (sub/add esp and esp-relative leas); ours has one 16-byte slot fewer
+// WIP: 552 instructions differ (was 642; permute: swapped best2/d decls, decl reorders l0/l2 hitTarget/added, temps tmp1 world_time tmp2 lp.x tmp3 Project tmp4 e-diff tmp5 id tmp6 lp.x kept for gain, if->ternary planned, paren remove Dist cond, sqrt paren kept for gain, comm swaps, ++i/tries; cleaned neutral target/pt.z/ternary parens and restored fwd.z/=m). Left: register/scheduling differences.
 WIP_FUNC(0x48F990)
 int C_vt61CE24::FollowPath_48F990()
 {
@@ -2936,7 +2937,7 @@ int C_vt61CE24::FollowPath_48F990()
             if (target) {
                 best = Dist_52B460(target);
                 if (CLS48(target) == 0x27) {
-                    for (int i = 0; i < 2; i++) {
+                    for (int i = 0; i < 2; ++i) {
                         C_vt61CE24* t = W48()->GetObject_5EA420(target->M_407C60(i));
                         if (t) {
                             float d = Dist_52B460(t) - 0.1f;
@@ -2956,7 +2957,8 @@ int C_vt61CE24::FollowPath_48F990()
                 T48EAE0Pts* lp = (T48EAE0Pts*)last->entry_10;
                 if (lp || (lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(last->entryId_14)) != 0) {
                     int cnt = lp->count_0c;
-                    dist = Dist_52B510(lp->GetAt_4A6EE0(cnt - 1).x, lp->GetAt_4A6EE0(cnt - 1).z, 0);
+                    float tmp2 = lp->GetAt_4A6EE0(cnt - 1).x;
+                    dist = Dist_52B510(tmp2, lp->GetAt_4A6EE0(cnt - 1).z, 0);
                 }
             }
         }
@@ -3064,7 +3066,7 @@ int C_vt61CE24::FollowPath_48F990()
                 }
                 ((T48F990Player*)owner_0c)->Inc_4AB240();
                 byte_D5 = 0;
-                tries++;
+                ++tries;
             }
             T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
             if (!lp)
@@ -3094,7 +3096,7 @@ int C_vt61CE24::FollowPath_48F990()
             int smoothed = 0;
             int linked = 0;
             float legDist;
-            float best2;
+            Vector3 d;
             if (!IsMode_52C620(1)) {
                 nl->PushFront_4A6F50(position_E4);
                 nl->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
@@ -3102,14 +3104,14 @@ int C_vt61CE24::FollowPath_48F990()
                 planned = 1;
                 goto check;
             }
-            Vector3 d;
+            float best2;
             d = pts->GetAt_4A6EE0(P48->step_18) - position_E4;
-            legDist = (float)sqrt(d.z * d.z + d.x * d.x);
-            if (P48->field_0c == 2 && g_64d4e0 == 1 && legDist > g_653268) {
+            legDist = (float)sqrt((d.z * d.z + d.x * d.x));
+            if (P48->field_0c == 2 && 1 == g_64d4e0 && legDist > g_653268) {
                 T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(master_08);
                 if (quad) {
                     float tr = 0.0f;
-                    if (P48->field_24 != -1) {
+                    if (-1 != P48->field_24) {
                         C_vt61CE24* t = W48()->GetObject_5EA420(P48->field_24);
                         if (t)
                             tr = t->master_08->collision_x_34;
@@ -3189,7 +3191,7 @@ int C_vt61CE24::FollowPath_48F990()
             }
             if (!planned || nl->count_0c < 2 || nl->length_18 < 0.01f) {
                 if (!target ? legDist >= 1.0f
-                            : (Dist_52B460(target) >= 1.0f || target->master_08->id_10 == 0x2d)) {
+                            : Dist_52B460(target) >= 1.0f || target->master_08->id_10 == 0x2d) {
                     if (g_64d4e4 == 1) {
                         nl->count_0c = 0;
                         linked = 0;
@@ -3197,13 +3199,15 @@ int C_vt61CE24::FollowPath_48F990()
                                                        (int)pts->GetAt_4A6EE0(P48->step_18).x,
                                                        (int)pts->GetAt_4A6EE0(P48->step_18).z,
                                                        this, P48->range_20, P48->field_24, 0, -1, -1, nl, 0);
-                        nl->time_1c = OW48->world_time_10;
+                        unsigned int tmp1 = OW48->world_time_10;
+                        nl->time_1c = tmp1;
                         nl->ComputeLength_4A70C0();
                         if (nl->length_18 < 1.0000000e-7f) {
                             planned = 0;
                         } else {
                             Vector3 e;
-                            e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                            Vector3 tmp4 = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                            e = tmp4;
                             float l2 = (float)sqrt(e.z * e.z + e.x * e.x);
                             float l0 = (float)sqrt(d.z * d.z + d.x * d.x);
                             if (l2 > l0) {
@@ -3269,10 +3273,7 @@ int C_vt61CE24::FollowPath_48F990()
                         continue;
                 } else {
                     np->M_4A6B10((S4A6Child*)nl);
-                    if (planned == 1)
-                        np->M_4A6B50((int)P48, 1);
-                    else
-                        np->M_4A6B50((int)P48, 2);
+                    planned == 1 ? np->M_4A6B50((int)P48, 1) : np->M_4A6B50((int)P48, 2);
                     pts = nl;
                     np->field_0c = 0;
                     np->field_20 = P48->field_20;
@@ -3330,7 +3331,8 @@ int C_vt61CE24::FollowPath_48F990()
         Dir_4919E0(&position_E4, &pts->GetAt_4A6EE0(P48->step_18), &dir);
         Vector3 to;
         int cls;
-        to = Project_492040(&dir, dt);
+        Vector3 tmp3 = Project_492040(&dir, dt);
+        to = tmp3;
         cls = Classify_491B50(&pts->GetAt_4A6EE0(P48->step_18), &position_E4, &to);
         if (cls == 2) {
             P48->SetCategory_4A6B90(1, 1);
@@ -3356,8 +3358,8 @@ int C_vt61CE24::FollowPath_48F990()
                 AddExclude_48BD20(this);
                 Scan_48BAF0(this, position_E4, to, g_66dfe4, g_66e3fc, 0, 1.0f);
                 if (g_66e3f4 > 0) {
-                    int hitTarget = 0;
                     int added = 0;
+                    int hitTarget = 0;
                     for (int i = 0; i < g_66e3f4; i++) {
                         T48F990Obj* ho = ((T48F990Hit*)g_66e380[i])->obj_08;
                         if (!ho)
@@ -3368,7 +3370,8 @@ int C_vt61CE24::FollowPath_48F990()
                         if (pts->FindIndex_4A7240(o->id_04) == 1)
                             continue;
                         T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
-                        if (lp && lp->FindIndex_4A7240(o->id_04) == 1)
+                        int tmp5 = o->id_04;
+                        if (lp && lp->FindIndex_4A7240(tmp5) == 1)
                             continue;
                         if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
                             hitTarget = 1;
@@ -3439,7 +3442,8 @@ int C_vt61CE24::FollowPath_48F990()
             if (lp) {
                 int cnt = lp->count_0c;
                 C_cluster_4A6990* path = P48;
-                if (Dist_52B510(lp->GetAt_4A6EE0(cnt - 1).x, lp->GetAt_4A6EE0(cnt - 1).z, 0)
+                float tmp6 = lp->GetAt_4A6EE0(cnt - 1).x;
+                if (Dist_52B510(tmp6, lp->GetAt_4A6EE0(cnt - 1).z, 0)
                     - path->range_20 < 1.0000000e-7f) {
                     path->Reset_4A6990();
                     Stop_48F830();
