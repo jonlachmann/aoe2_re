@@ -1205,15 +1205,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x52B670": {
-  "file": "Source/sim/C_vt627094.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "commutative order of 2-leaf sum sx + ox; opdump tried",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4DE050": {
   "file": "Source/ui/C_scr_game.cpp",
   "parked": "2026-12-15",

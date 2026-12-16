@@ -2396,6 +2396,7 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
 // W8-7: opdump: VC6 builds x0 + (sx+ox); the 2-leaf sum outranks x0 in C2's
 // add reshaping, the original has x0 first. Dead-store X/Y ids, ox += sx,
 // operand swaps: 48..94.
+// WIP: 49 instructions differ (was 52; permute: swapped left/right declaration statements; cleaned neutral right paren). Left: register/scheduling differences.
 WIP_FUNC(0x52B670)
 char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {
@@ -2408,9 +2409,9 @@ char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short
         }
         int x0, y0, x1, y1;
         if (Box_52AD70(&x0, &y0, &x1, &y1)) {
-            short left = x0 + screen_x_offset_28 + ox;
-            short top = y0 + screen_y_offset_2a + oy;
             short right = x1 + screen_x_offset_28 + ox;
+            short top = y0 + screen_y_offset_2a + oy;
+            short left = x0 + screen_x_offset_28 + ox;
             short bottom = y1 + screen_y_offset_2a + oy;
             if (left >= l && left <= r && top >= t && top <= b)
                 return 1;
