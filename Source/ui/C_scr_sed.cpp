@@ -2999,6 +2999,7 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 // temps (original s18/s1c/s24/s28 shared by different temps); (4) case 1
 // size in ebx (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
 #pragma intrinsic(strcpy)
+// WIP: 464 instructions differ (was 491; permute: field ptr fp1=&SEDPL->sel_1a4 kept for gain, decl reorder c/n, swapped pick_area_820 and pick_x_82c stores). Left: register/scheduling differences.
 WIP_FUNC(0x50A8A0)
 int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -3109,8 +3110,9 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 pick_ids_838[i] = SEDPL->sels_1a8[i]->id_4;
             if (SEDPL->sel_1a4)
             {
-                trig_source_80c = SEDPL->sel_1a4;
-                trig_source_id_810 = SEDPL->sel_1a4->id_4;
+                TSedObj** fp1 = &SEDPL->sel_1a4;
+                trig_source_80c = (*fp1);
+                trig_source_id_810 = (*fp1)->id_4;
             }
             pick_count_834 = SEDPL->sel_count_24c;
             pick_mode_8d4 = 0;
@@ -3902,10 +3904,10 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 {
                     SEDCTL(field_908)->GetRect_5D4190(&x0, &y0, &x1, &y1, 1);
                     pick_area_81c = x0;
-                    pick_area_820 = y0;
+                    pick_x_82c = -1;
                     pick_area_824 = x1;
                     pick_area_828 = y1;
-                    pick_x_82c = -1;
+                    pick_area_820 = y0;
                     pick_y_830 = -1;
                     pick_mode_8d4 = 0;
                 }
@@ -4009,8 +4011,8 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             if (who == field_d4c)
             {
                 int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
-                int c = cond_sel_8a8;
                 int n;
+                int c = cond_sel_8a8;
                 v = SEDCTL(field_d6c)->M_4BD5B0(cond_sel_8a8);
                 if (!SEDCTL(field_d6c)->M_4BCE40() || !SEDCTL(field_d6c)->M_4B67E0())
                     c = -1;

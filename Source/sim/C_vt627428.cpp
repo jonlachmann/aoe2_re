@@ -4897,6 +4897,7 @@ public:
 // ebx = 0 then ox, ebp = 1 then oy; ours p=ebp, edi = 0.
 #include "engine-late/C_vt62D238.hpp"
 static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
+// WIP: 294 instructions differ (was 481; permute: temps tmp1/tmp2/tmp3 chained x2/y3 assignments, comm swaps tx==-1.0f, paren remove ty cond, paren px*2, paren e, compound expand s-=px, split reassigned s into s_s1/s_s2; cleaned pads, dead split init/restores, e paren; kept temps and px paren for gain). Left: register/scheduling differences.
 WIP_FUNC(0x532030)
 char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
@@ -4910,9 +4911,11 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
     float x0, y0, x1, y1, x2, y2, x3, y3;
     x0 = world_x_38 - (rx + px);
     y0 = world_y_3c + (ry + py);
-    x1 = x2 = world_x_38 + (rx + px);
+    float tmp1 = x2 = world_x_38 + (rx + px);
+    x1 = tmp1;
     y1 = world_y_3c + (ry + py);
-    y2 = y3 = world_y_3c - (ry + py);
+    float tmp2 = y3 = world_y_3c - (ry + py);
+    y2 = tmp2;
     x3 = world_x_38 - (rx + px);
 #define W_532030 ((C_vt62D238*)owner_0C->map_8c)
     if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x0, (int)(y0 - 1.0f), &cnt, 0) != -1
@@ -4940,7 +4943,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
     float dy = (float)fabs(world_y_3c - ty);
     do {
         if (!f0) {
-            if (ty == -1.0f || i == 2 || (ty > world_y_3c && dy >= dx && (tx == -1.0f || tx < world_x_38))) {
+            if (ty == -1.0f || i == 2 || ty > world_y_3c && dy >= dx && (tx == -1.0f || tx < world_x_38)) {
                 e = x0 + Ext_532030(rx);
                 for (s = x0; s < e; s += px)
                     if (FindSpot_532B80(p, s, y0, px, py, ox, oy))
@@ -4954,7 +4957,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
             }
             if (!f1) {
                 if (ty == -1.0f || i == 2 || (ty > world_y_3c && dy >= dx)) {
-                    e = rx * 2 + px * 2 + x0;
+                    e = rx * 2 + (px * 2) + x0;
                     for (s = x0 + Ext_532030(rx); s < e; s += px)
                         if (FindSpot_532B80(p, s, y0, px, py, ox, oy))
                             return 1;
@@ -4992,19 +4995,21 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
             }
             if (!f2) {
                 e = rx * 2 + px * 2 + x3;
-                for (s = x3 + rx; s < e; s += px)
-                    if (FindSpot_532B80(p, s, y3, px, py, ox, oy))
+                float s_s1;
+                for (s_s1 = x3 + rx; s_s1 < e; s_s1 += px)
+                    if (FindSpot_532B80(p, s_s1, y3, px, py, ox, oy))
                         return 1;
             }
         }
         if (!f2 && f1 && f3 && i == 2) {
             e = x2 - rx;
-            for (s = x2; s > e; s -= px)
+            for (s = x2; s > e; s = s - px)
                 if (FindSpot_532B80(p, s, y2, px, py, ox, oy))
                     return 1;
             e = y2 + ry;
-            for (s = y2; s < e; s += py)
-                if (FindSpot_532B80(p, x2, s, px, py, ox, oy))
+            float s_s2;
+            for (s_s2 = y2; s_s2 < e; s_s2 += py)
+                if (FindSpot_532B80(p, x2, s_s2, px, py, ox, oy))
                     return 1;
         }
     } while (tx != -1.0f && ++i <= 2);
@@ -5012,7 +5017,8 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
     y0 = world_y_3c + ry + 0.5f;
     x1 = x2 = world_x_38 + rx + 0.5f;
     y1 = world_y_3c + ry + 0.5f;
-    y2 = y3 = world_y_3c - (ry + 0.5f);
+    float tmp3 = y3 = world_y_3c - (ry + 0.5f);
+    y2 = tmp3;
     x3 = world_x_38 - (rx + 0.5f);
     for (s = x0 + 1.0f; s < x1; s += 1.0f)
         if (SpotFree_532C10(p, s, y0, ox, oy))
