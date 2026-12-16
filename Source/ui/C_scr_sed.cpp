@@ -9239,6 +9239,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 
 #pragma intrinsic(strcmp, strlen, strcat)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
+// WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {
@@ -9427,6 +9428,9 @@ int C_scr_sed::ExportStrings_51A2E0()
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   /////////////////////////////////////////////  \n");
     if (((T514World*)g_6645c4->world_41C)->trig_298)
     {
+        int pad4 = 0;
+        int pad5 = 0;
+        int pad6 = 0;
         for (t = 0; t < ((T514World*)g_6645c4->world_41C)->trig_298->Count_5C05A0(); t++)
         {
             trig = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(t);
