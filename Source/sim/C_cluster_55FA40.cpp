@@ -1185,18 +1185,19 @@ struct GWorld55D580 {
 #ifndef MATCHED_NATIVE
 static inline GWorld55D580* W55D580() { return (GWorld55D580*)g_6645c4->world_41C; }
 #endif
-void __cdecl sub_567C80();
 class V55D580 : public C_cluster_55FA40 {
 public:
     int Update_55D580(int a1);
 };
-// WIP (50 diff lines, was 121): W9 `int cx = x*4/width` local makes the cell
-// index evaluate x-first like the original (fixed y/y*4 roles and the idiv
-// order). Left: x and the x*0x1C row temp swap esi/edi (ralog: temp prio 266
-// beats x 260 in the loop-head block, one more x use there would flip it),
-// and the j loop's `mov eax,esi; add eax,edx; cmp byte [eax+0xd],1` (ours
-// `mov cl,[esi+edx+0xd]; lea eax; cmp cl,1`, same shape as 0x55D920's miss).
-// Earlier: y-first reads, an unsigned char terrain, tiles->x args.
+// WIP: 22 instructions differ (was 45; manual: made 0x567C80 a C_cluster_55FA40
+// method so the call passes this in ecx (was missing mov ecx,ebp), and wrote
+// the j-loop condition through recs_114c[0][j] directly so b_d loads before
+// the row address lea). Left: x and the x*0x1C row temp swap esi/edi (ralog:
+// temp prio 266 beats x 260 in the loop-head block, one more x use there would
+// flip it), and the loop-end tiles/i load order.
+// Earlier: W9 `int cx = x*4/width` local made the cell index evaluate x-first
+// (fixed y/y*4 roles and the idiv order), y-first reads, unsigned char terrain,
+// tiles->x args.
 WIP_FUNC(0x55D580)
 int V55D580::Update_55D580(int a1)
 {
@@ -1241,7 +1242,7 @@ int V55D580::Update_55D580(int a1)
     f1320 = 1;
     for (int j = 0; j < counts_115c[0]; j++) {
         Rec18_55FA40* r = &recs_114c[0][j];
-        if (r->b_d == 1 || r->b_c)
+        if (recs_114c[0][j].b_d == 1 || recs_114c[0][j].b_c)
             continue;
         if (r->f14 != -1 && W55D580()->time_10 - r->f14 < 60000)
             continue;

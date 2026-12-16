@@ -490,6 +490,7 @@ public:
     int Get_567B50(int a, int b);
     int Get_567B90(int a, int b);
     float Explored_567BF0();
+    void sub_567C80();
     void Check_567C90();
     void Track_569DD0(int id, int targetId);
     void Refresh_56A3B0();
