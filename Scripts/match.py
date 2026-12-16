@@ -34,6 +34,7 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 
 try:
     import pefile
@@ -97,30 +98,44 @@ def winpath(p):
     return "Z:" + os.path.abspath(p).replace("/", "\\")
 
 
-def compile_tus(cpps, listing=False):
+def compile_tus(cpps, listing=False, out_dir=None, tu_dir=None, quiet=False):
     """One cl.exe run per output directory (wine startup dominates). listing: also
-    write the /FAs asm listing next to the obj (build/vc6/<dir>/<tu>.asm)."""
+    write the /FAs asm listing next to the obj (build/vc6/<dir>/<tu>.asm).
+
+    out_dir (optional): compile every file in cpps into this one directory (one
+    cl.exe run), with the toolchain chosen from tu_dir if given. Used by
+    Scripts/permute/permute.py to keep its scratch objects out of build/vc6."""
     by_dir = {}
-    for c in cpps:
-        by_dir.setdefault(os.path.dirname(os.path.relpath(c, ROOT)), []).append(c)
+    if out_dir is not None:
+        by_dir[None] = list(cpps)
+    else:
+        for c in cpps:
+            by_dir.setdefault(os.path.dirname(os.path.relpath(c, ROOT)), []).append(c)
     ok = True
     for d, files in by_dir.items():
-        cl, path, inc = toolchain(d)
+        cl, path, inc = toolchain(d or tu_dir or os.path.dirname(os.path.relpath(files[0], ROOT)))
         env = dict(os.environ, WINEDEBUG="-all",
                    WINEPATH=";".join(winpath(p) for p in path), INCLUDE=winpath(inc))
-        od = os.path.join(OUT, d)
+        od = out_dir if d is None else os.path.join(OUT, d)
         os.makedirs(od, exist_ok=True)
         for f in files:                          # a failed compile must not leave a stale obj
             obj = os.path.join(od, os.path.splitext(os.path.basename(f))[0] + ".obj")
             if os.path.exists(obj):
                 os.remove(obj)
         extra = ["/FAs", "/Fa" + winpath(od) + "\\"] if listing else []
-        r = subprocess.run(["wine", cl, *CFLAGS, *extra,
-                            "/Fo" + winpath(od) + "\\", *[winpath(f) for f in files]],
-                           cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
-        for line in r.stdout.splitlines():
-            if re.search(r"error|warning", line):
-                print(line)
+        # Temp files instead of PIPE: a persistent wineserver inherits pipe fds
+        # and can keep communicate() waiting after cl.exe has exited.
+        with tempfile.TemporaryFile() as out:
+            r = subprocess.run(["wine", cl, *CFLAGS, *extra,
+                                "/Fo" + winpath(od) + "\\", *[winpath(f) for f in files]],
+                               cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                               stdout=out, stderr=subprocess.STDOUT)
+            out.seek(0)
+            text = out.read().decode("utf-8", "replace")
+        if not quiet:
+            for line in text.splitlines():
+                if re.search(r"error|warning", line):
+                    print(line)
         ok &= r.returncode == 0
     return ok
 
@@ -223,6 +238,39 @@ def show_diff(orig, ours, masked):
             print(f"  {mark} {ls:<44} {rs}")
 
 
+def analyze(ours, masked, va, catalog):
+    """Score one function's COFF section against the original: (same, nd, size,
+    len(ours), body). Trims trailing /Gy padding and appended jump tables exactly
+    as check() did; shared by check() and Scripts/permute/permute.py."""
+    size = catalog.get(va, {}).get("size", len(ours))
+    extra = ours[size:] if len(ours) > size else b""
+    orig = original(va, max(size, len(ours)))
+    tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b
+                  for i, b in enumerate(extra))
+    same = len(ours) >= size and tail_ok and all(
+        o in masked or orig[o] == ours[o] for o in range(size))
+    body = ours                              # drop our trailing /Gy alignment padding for the diff
+    while body and body[-1] in (0x90, 0xCC) and (len(body) > size or orig[len(body) - 1] != body[-1]):
+        body = body[:-1]
+    # and our appended jump tables (whole relocated dwords at the end): data, not code
+    while len(body) >= 4 and all(o in masked for o in range(len(body) - 4, len(body))):
+        body = body[:-4]
+        while body and body[-1] in (0x90, 0xCC) and len(body) > size:
+            body = body[:-1]
+    nd = 0 if same else diff_count(orig[:size], body, masked)
+    return same, nd, size, len(ours), body
+
+
+def score_obj(obj, va, catalog):
+    """(diff, size_diff) for va's symbol in an obj, or None if missing/ambiguous."""
+    funcs = read_coff(obj) if os.path.exists(obj) else {}
+    sym = find_symbol(funcs, va)
+    if not isinstance(sym, str):
+        return None
+    same, nd, size, n, _ = analyze(funcs[sym][0], funcs[sym][1], va, catalog)
+    return nd, abs(n - size), same
+
+
 def check(cpp, catalog, diff, only=None, status=None):
     """only: set of VAs to report/diff (others are still checked, silently).
     status: dict filled with {"0xVA": instructions differing} for WIPs."""
@@ -240,27 +288,14 @@ def check(cpp, catalog, diff, only=None, status=None):
             continue
         ours, masked = funcs[sym]
         size = catalog.get(va, {}).get("size", len(ours))
+        orig = original(va, max(size, len(ours)))
         # A /Gy COMDAT section can carry local jump tables after the function
         # body, which the catalog's size does not count. Accept that tail only
         # when every extra byte is a masked relocation, nop/cc padding, or equal
         # to the original byte there (byte switch-index tables, e.g. 0x5BAD80),
         # so appended real instructions still fail.
-        extra = ours[size:] if len(ours) > size else b""
-        orig = original(va, max(size, len(ours)))
-        tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b
-                      for i, b in enumerate(extra))
-        same = len(ours) >= size and tail_ok and all(
-            o in masked or orig[o] == ours[o] for o in range(size))
+        same, nd, _, _, body = analyze(ours, masked, va, catalog)
         st = "OK" if same else "FAIL!" if kind == "MATCH" else "differs"
-        body = ours                              # drop our trailing /Gy alignment padding for the diff
-        while body and body[-1] in (0x90, 0xCC) and (len(body) > size or orig[len(body) - 1] != body[-1]):
-            body = body[:-1]
-        # and our appended jump tables (whole relocated dwords at the end): data, not code
-        while len(body) >= 4 and all(o in masked for o in range(len(body) - 4, len(body))):
-            body = body[:-4]
-            while body and body[-1] in (0x90, 0xCC) and len(body) > size:
-                body = body[:-1]
-        nd = 0 if same else diff_count(orig[:size], body, masked)
         if status is not None and kind == "WIP":
             status[f"0x{va:X}"] = {"diff": nd, "ours": len(ours), "orig": size}
         if show or (kind == "MATCH" and not same):

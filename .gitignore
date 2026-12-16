@@ -1,4 +1,5 @@
 build/
+build/permute/
 venv/
 __pycache__/
 .DS_Store
