@@ -54,9 +54,14 @@ extern float* g_637cd8[4];        // the same with odd-sample signs flipped
     out2[8-(v)] = (tmp##v + tmp##r) * w[26-(v)]; \
     out2[9+(v)] = (tmp##v + tmp##r) * w[27+(v)]; }
 // WIP: 724 instructions differ (was 873; permute: compound expand t2+= and t4-= kept for gain, parens in[13]/in[7]/in[3] kept for gain, temps tmp20/tmp19 kept, tmp18 cleaned, comm swap in[8]+in[16] restored, decl reorder out1/w restored for further reduction 731->724; stripped TU). Left: register/scheduling differences.
+// WIP: 682 instructions differ (was 724; permute: top pads pad5/pad3/pad6/pad4, tmp1/t4 reorder, ts/out1/w/out2 decl reorder, parens in3/in5/tmp20/in10, w paren kept for gain; cleaned inner pads pad1/pad2, restored compound in9 and w paren). Left: register/scheduling differences.
 WIP_FUNC(0x5F0E20)
 void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
 {
+    int pad5 = 0;
+    int pad3 = 0;
+    int pad6 = 0;
+    int pad4 = 0;
     float tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8,
         tmp9, tmp10, tmp11, tmp12, tmp13, tmp14, tmp15, tmp16, tmp17;
     
@@ -77,7 +82,7 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
         in[6] += in[5];
         in[5] += in[4];
         in[4] += in[3];
-        in[3] += in[2];
+        in[3] += (in[2]);
         in[2] += in[1];
         in[1] += in[0];
         in[17] += in[15];
@@ -86,11 +91,11 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
         in[11] += in[9];
         in[9] += in[7];
         in[7] += in[5];
-        in[5] += (in[3]);
+        in[5] += in[3];
         in[3] += in[1];
         {
             float t0, t1, t2, t3, t4, t5, t6, t7;
-            float tmp20 = COS6_2 * in[12];
+            float tmp20 = COS6_2 * (in[12]);
             t1 = tmp20;
             t2 = COS6_2 * (in[8] + in[16] - in[4]);
             float tmp19 = in[0] + t1;
@@ -104,7 +109,7 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
             t6 = t3 - t0 - t2;
             t0 += t3 + t1;
             t3 += t2 - t1;
-            t2 = 0.9848077f * (in[2] + in[10]);
+            t2 = 0.9848077f * (in[2] + (in[10]));
             t4 = -0.34202015f * (in[10] - in[14]);
             t7 = COS6_1 * in[6];
             t1 = t2 + t4 + t7;
@@ -114,9 +119,9 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
             t2 += t1 - t7;
             tmp3 = t3 + t2;
             t0 = COS6_1 * (in[10] + in[14] - in[2]);
-            tmp5 = t3 - t2;
-            t4 -= t1 + t7;
             tmp1 = t5 - t0;
+            t4 -= t1 + t7;
+            tmp5 = t3 - t2;
             tmp7 = t5 + t0;
             tmp2 = t6 + t4;
             tmp6 = t6 - t4;
@@ -154,10 +159,10 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
         }
     }
     {
-        float* w = (sb & 1) ? g_637cd8[type] : g_637cc8[type];
-        float* out1 = h->c[sb];
-        float* out2 = h->c[sb];
         float* ts = &h->b[0][sb];
+        float* out1 = h->c[sb];
+        float* w = (sb & 1) ? g_637cd8[type] : g_637cc8[type];
+        float* out2 = h->c[sb];
         DCT36_OUT(0, 17)
         DCT36_OUT(1, 16)
         DCT36_OUT(2, 15)
