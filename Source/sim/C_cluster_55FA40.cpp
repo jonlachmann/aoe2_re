@@ -1282,20 +1282,9 @@ void S55SetBulk::SetInt_55D910(int v)
 
 // 0x55D920 — save: the counterpart of the 0x55B520 load ctor (same field
 // order, the newest-version branch of every field), written with 0x4BEBD0.
-// WIP, full size (3359 B), 12 diff lines: only the first write of the +0x114C
-// record loop, original `mov eax,[edi-0x20]; mov ecx,ebp; add ecx,eax; push 4`
-// vs ours `mov ecx,[edi-0x20]; push 4; add ecx,ebp` (the 2-byte shift moves the
-// later jcc targets). Tried &r[i] / &r[i].id_0 / i[r] / char* arithmetic /
-// r + i, i vs j vs a block-scope counter, permute.py (3x40): no change.
-// Batch 44 also tried i*0x18 + (char*)base, int-cast sums, void*/int* locals:
-// all compile identically.
-// The block-scope `w` and the shared `v` for the strlen give the 0xC frame.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-// W8: opdump5 at the reshaping boundary already has IV first (key 0x1AD00 > load 0x18007), as
-// the original needs; the miss is the load being folded into the add in lowering, not SIB order.
-// W9: an `int* p` for the first field: no change; pad scan 0..63: flat. The same
-// `mov eax,load; mov ecx,IV; add ecx,eax` shape is 0x55D580's open j-loop miss.
-WIP_FUNC(0x55D920)
+// Matched with Scripts/permute (Rule 2: split the first list_2c0 loop
+// counter into i2, then i = i2 after the loop).
+MATCH_FUNC(0x55D920)
 int C_cluster_55FA40::Save_55D920(int fd)
 {
     int i;
@@ -1361,10 +1350,12 @@ int C_cluster_55FA40::Save_55D920(int fd)
         sub_4BEBD0(fd, &recs_f7c[i], 0x18);
     v = list_2c0.count;
     sub_4BEBD0(fd, &v, 4);
-    for (i = 0; i < list_2c0.count; i++) {
-        v = list_2c0.Ref(i);
+    int i2 = i;
+    for (i2 = 0; i2 < list_2c0.count; i2++) {
+        v = list_2c0.Ref(i2);
         sub_4BEBD0(fd, &v, 4);
     }
+    i = i2;
     v = list_2d0.count;
     sub_4BEBD0(fd, &v, 4);
     for (i = 0; i < list_2d0.count; i++) {

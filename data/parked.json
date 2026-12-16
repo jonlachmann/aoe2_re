@@ -1007,15 +1007,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x55D920": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "load folded into the add; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x563200": {
   "file": "Source/sim/C_cluster_55FA40.cpp",
   "parked": "2026-12-15",
