@@ -162,14 +162,25 @@ are common (`push [esp+4]; call X; pop ecx; ret` fits atoi/unlink/getc/...; memc
 kept as `alts` and the reported symbol is the one callers' relocations use, else the one whose
 own relocations agree.
 
-The unknowns are not MS CRT:
-- 101 at 0x5F8EE0-0x5FC5EF: the region right after XAudio. 0x5F8EE0 is the malloc backing
-  (flags at 0x661A00, handler at 0x6619A8) and the exe carries "SmartHeap Library" /
-  `MEM_BAD_MEM_POOL` strings: this is MicroQuill SmartHeap (plus 0x5FC550/0x5FC570),
-  a prebuilt lib we have no objects for. Best LIBC guesses there score < 0.45 (noise).
+The unknowns were not MS CRT:
+- 101 at 0x5F8EE0-0x5FC5EF: MicroQuill **SmartHeap** (the exe carries "SmartHeap Library" and
+  the `MEM_*` error names). The LEGO Island decomp (github.com/isledecomp/isle) links the vendor
+  lib unchanged and marks its functions LIBRARY (`LEGO1/library_smartheap.h`); its
+  `3rdparty/smartheap/SHLW32MT.LIB` is SmartHeap 3.31 for Win32. Fetched into
+  `refs/smartheap/` (git-ignored; `crt_ident.py` `EXTRA_LIBS`), it identifies 71 of the
+  101 (38 exact, 33 near; heap/syswin32/shmalloc/info/check objects), plus the two getters
+  0x6004B7/0x6004BD.
+  The 28 still unknown (best SmartHeap candidates score 0.23-0.76: `shi_New`, `MemPoolFree`,
+  `shi_allocVar/Block`, pool init/lock/mutex code) are most likely the same functions in a
+  different build: isle's lib is the **multi-threaded** 3.31; the exe links single-threaded
+  LIBC, and the differing bodies are the pool/mutex/allocator core. A single-threaded
+  SmartHeap lib (SHLW32.LIB) or a later 3.x/4.x would probably close them; matching them as
+  C isn't worth it.
 - 20 in THIS_COD 0x610000+ (Inflate32 asm, a `jmp [0x774044]` THIS_DAT thunk at 0x61006E).
-- 3 tiny CRT stubs with no unique name: 0x5FC8EB (`ret`, between `__fpmath` and
-  `__cfltcvt_init`), 0x6004B7/0x6004BD (`mov eax,[x]; ret` getters); all three are MATCH_FUNC.
+- 1 tiny CRT stub with no unique name: 0x5FC8EB (`ret`, between `__fpmath` and
+  `__cfltcvt_init`), MATCH_FUNC.
+
+With SmartHeap (2026-12-16): exact 439, near 42, fragment 28, thunk 5, unknown 49.
 
 ## The loop (one function at a time)
 

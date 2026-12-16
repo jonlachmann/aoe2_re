@@ -47,6 +47,9 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32  # noqa: E402
 LIBDIR = os.path.join(ROOT, "refs", "gta2_re_compile_tools", "VC98", "Lib")
 # preference order when several libraries carry an identical piece
 LIBS = ["LIBC.LIB", "LIBCMT.LIB", "OLDNAMES.LIB", "LIBCP.LIB"]
+# third-party static libs linked into the exe: SmartHeap 3.31 (the copy the LEGO
+# Island decomp ships in 3rdparty/smartheap; fetch it into refs/smartheap, git-ignored)
+EXTRA_LIBS = {"SHLW32MT.LIB": os.path.join(ROOT, "refs", "smartheap", "SHLW32MT.LIB")}
 OUT = os.path.join(ROOT, "data", "crt_ident.json")
 NEAR_RATIO = 0.80   # instruction-diff ratio for a name-confident near match
 REF_RATIO = 0.55    # ... when an identified caller's relocation names the symbol
@@ -164,8 +167,8 @@ def coff_pieces(objname, data):
 
 def load_pieces():
     pieces = []
-    for lib in LIBS:
-        p = os.path.join(LIBDIR, lib)
+    for lib in LIBS + list(EXTRA_LIBS):
+        p = EXTRA_LIBS.get(lib) or os.path.join(LIBDIR, lib)
         if os.path.exists(p):
             for name, body in ar_members(p):
                 for pc in coff_pieces(os.path.basename(name.replace("\\", "/")), body):
@@ -285,7 +288,7 @@ def identify():
     starts = sorted(funcs)
     nxt = {va: (starts[i + 1] if i + 1 < len(starts) else HI) for i, va in enumerate(starts)}
     need = {va: max(1, min(funcs[va], nxt[va] - va)) for va in starts}
-    pref = {l: i for i, l in enumerate(LIBS)}
+    pref = {l: i for i, l in enumerate(LIBS + list(EXTRA_LIBS))}
     secs = {}
     for pc in pieces:
         secs.setdefault((pc["lib"], pc["obj"], pc["sec"]), []).append(pc)

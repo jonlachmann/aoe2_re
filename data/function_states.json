@@ -91260,8 +91260,10 @@
   "size": 1901,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "lifted",
-  "files": [],
+  "state": "promoted",
+  "files": [
+   "Source/lib/xaudio/xaudio_kernels.cpp"
+  ],
   "ncalls_out": 13,
   "imports": []
  },
@@ -91400,7 +91402,7 @@
   "size": 109,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91411,7 +91413,7 @@
   "size": 96,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91422,7 +91424,7 @@
   "size": 92,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91446,7 +91448,7 @@
   "size": 50,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91457,7 +91459,7 @@
   "size": 6,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91468,7 +91470,7 @@
   "size": 144,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91479,7 +91481,7 @@
   "size": 44,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91490,7 +91492,7 @@
   "size": 18,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91501,7 +91503,7 @@
   "size": 14,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91512,7 +91514,7 @@
   "size": 33,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91536,7 +91538,7 @@
   "size": 110,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91547,7 +91549,7 @@
   "size": 48,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91569,7 +91571,7 @@
   "size": 145,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91591,7 +91593,7 @@
   "size": 635,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 9,
   "imports": []
@@ -91602,7 +91604,7 @@
   "size": 42,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91627,7 +91629,7 @@
   "size": 403,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 6,
   "imports": []
@@ -91638,7 +91640,7 @@
   "size": 225,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91649,7 +91651,7 @@
   "size": 30,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91660,7 +91662,7 @@
   "size": 96,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91671,7 +91673,7 @@
   "size": 13,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91682,7 +91684,7 @@
   "size": 232,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91693,7 +91695,7 @@
   "size": 48,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91704,7 +91706,7 @@
   "size": 89,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91715,7 +91717,7 @@
   "size": 49,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91726,7 +91728,7 @@
   "size": 131,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91737,7 +91739,7 @@
   "size": 23,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91759,7 +91761,7 @@
   "size": 365,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91770,7 +91772,7 @@
   "size": 32,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91825,7 +91827,7 @@
   "size": 221,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91836,7 +91838,7 @@
   "size": 214,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91847,7 +91849,7 @@
   "size": 695,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91858,7 +91860,7 @@
   "size": 487,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91869,7 +91871,7 @@
   "size": 147,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91902,7 +91904,7 @@
   "size": 300,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 8,
   "imports": []
@@ -91913,7 +91915,7 @@
   "size": 147,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -91924,7 +91926,7 @@
   "size": 291,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91935,7 +91937,7 @@
   "size": 70,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91946,7 +91948,7 @@
   "size": 340,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -91957,7 +91959,7 @@
   "size": 258,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91968,7 +91970,7 @@
   "size": 122,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -91990,7 +91992,7 @@
   "size": 102,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92012,7 +92014,7 @@
   "size": 60,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92023,7 +92025,7 @@
   "size": 133,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92034,7 +92036,7 @@
   "size": 54,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -92093,7 +92095,7 @@
   "size": 32,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92126,7 +92128,7 @@
   "size": 69,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92203,7 +92205,7 @@
   "size": 82,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -92214,7 +92216,7 @@
   "size": 22,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92225,7 +92227,7 @@
   "size": 63,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92236,7 +92238,7 @@
   "size": 133,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -92247,7 +92249,7 @@
   "size": 82,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92258,7 +92260,7 @@
   "size": 163,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92269,7 +92271,7 @@
   "size": 215,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -92280,7 +92282,7 @@
   "size": 50,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92291,7 +92293,7 @@
   "size": 199,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 5,
   "imports": []
@@ -92315,7 +92317,7 @@
   "size": 39,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92326,7 +92328,7 @@
   "size": 26,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92348,7 +92350,7 @@
   "size": 54,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92359,7 +92361,7 @@
   "size": 345,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 5,
   "imports": []
@@ -92381,7 +92383,7 @@
   "size": 273,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
@@ -92392,7 +92394,7 @@
   "size": 65,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92403,7 +92405,7 @@
   "size": 40,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92414,7 +92416,7 @@
   "size": 240,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 6,
   "imports": []
@@ -92425,7 +92427,7 @@
   "size": 48,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 1,
   "imports": []
@@ -92471,7 +92473,7 @@
   "size": 108,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92482,7 +92484,7 @@
   "size": 26,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 0,
   "imports": []
@@ -92493,7 +92495,7 @@
   "size": 108,
   "is_thunk": false,
   "module": "crt",
-  "state": "lifted",
+  "state": "library",
   "files": [],
   "ncalls_out": 2,
   "imports": []
