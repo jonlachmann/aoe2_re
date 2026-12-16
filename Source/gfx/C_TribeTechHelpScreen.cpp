@@ -3610,6 +3610,7 @@ void C_TribeTechHelpScreen::DrawLines_458120()
 // don't cross-jump like the original. Tried: next vs old/item per section
 // (old/item in section 1 fixed the size), inline w / 2 vs a half local,
 // renamed section-2 locals, declaration orders, for vs while.
+// WIP: 496 instructions differ (was 508; permute: swapped w/h else init stores, decl reorder old/ny, swapped nx/ny and x/y assignments in while loops; cleaned pads). Left: register/scheduling differences.
 WIP_FUNC(0x458960)
 void C_TribeTechHelpScreen::DrawHighlight_458960()
 {
@@ -3624,15 +3625,15 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
         w = fe4c;
         h = fe48;
     } else {
-        w = fe54;
         h = fe50;
+        w = fe54;
     }
     int x;
     int y;
     int bottom;
     int nx;
-    int ny;
     TTechCell* old;
+    int ny;
     TTechCell* next;
     while (item) {
         x = item->f280 + fdc0 + fee4;
@@ -3660,8 +3661,8 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
         if (old && item) {
             if (!(item->kind_204 == 1 && item->fc == 0x256) && !(item->kind_204 == 1 && item->fc == 0xeb) &&
                 !(item->kind_204 == 1 && item->fc == 0x48) && !(item->kind_204 == 1 && item->fc == 0x1e7)) {
-                nx = item->f280 + fdc0 + fee4;
                 ny = item->f284 + fdc4 + fee8;
+                nx = item->f280 + fdc0 + fee4;
                 if (x == nx) {
                     if (y < ny)
                         render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2,
@@ -3691,8 +3692,8 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
     if ((item->kind_204 == 3 || item->kind_204 == 4) && item->f25c == 0) {
         item = (TTechCell*)FindItem_459C90(item->fc, 1);
         while (item) {
-            x = item->f280 + fdc0 + fee4;
             y = item->f284 + fdc4 + fee8;
+            x = item->f280 + fdc0 + fee4;
             bottom = y + h;
             render_area_20->FillRect_461490(x - 2, y - 2, x + w + 2, y - 1, (unsigned char)color_1d64[12]);
             render_area_20->FillRect_461490(x - 2, bottom + 1, x + w + 2, bottom + 2, (unsigned char)color_1d64[12]);

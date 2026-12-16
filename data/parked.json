@@ -62,15 +62,6 @@
   "diff": 6,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
- "0x5F16A0": {
-  "file": null,
-  "parked": "2026-12-15",
-  "attempts": "XAudio kernel study (one agent, ~4 h)",
-  "remaining": "unattempted: dct12 (3x12 IMDCT); same x87 blocker plus spill-vs-local reconstruction",
-  "tried": "Source shape is not the blocker: VC5 folds float multiply operands into fmul [mem] where the original loads both and hoists them; no flag (/G3-5,/GB,/Op,/Ox,/Ot,/Oi-), VC5 SP3 c2, float/double mix (3^8 on 0x5F2C80), operand order or tree shape reproduced it. Needs a different c2 build/switch (VC5 SP1/SP2, VC4.x) or a model of VC5's x87 scheduler.",
-  "diff": null,
-  "reopen_when": "a VC5-family compiler build or switch that splits float fmul loads is found (docs/matching.md: XAudio x87 kernels)"
- },
  "0x5F0E20": {
   "file": null,
   "parked": "2026-12-15",
@@ -553,15 +544,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "loop-counter / strength-reduction choices",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x458960": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "register and stack-slot roles only (same size)",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"

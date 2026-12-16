@@ -203,6 +203,7 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
     tmp2 = (in1 - in5) * 0.70710677f; \
     tmp0 = tmp1 + tmp2; \
     tmp1 -= tmp2;
+// WIP: 441 instructions differ (was 496; permute: swapped ts[7]/ts[13] and ts[12]/ts[14] stores, compound expand out1[4]+=, parens around in2*wi[6] and wi[8] kept for gain; restored comm 12*32). Left: register/scheduling differences.
 WIP_FUNC(0x5F16A0)
 void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
 {
@@ -218,13 +219,13 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
         DCT12_PART1(0)
         DCT12_TMP
         ts[16 * 32] = out1[16] + tmp0 * wi[10];
-        ts[13 * 32] = out1[13] + tmp0 * wi[7];
         ts[7 * 32] = out1[7] + tmp1 * wi[1];
+        ts[13 * 32] = out1[13] + tmp0 * wi[7];
         ts[10 * 32] = out1[10] + tmp1 * wi[4];
         DCT12_PART2
         ts[17 * 32] = out1[17] + in2 * wi[11];
         ts[12 * 32] = out1[12] + in2 * wi[6];
-        ts[14 * 32] = out1[14] + in3 * wi[8];
+        ts[14 * 32] = out1[14] + in3 * (wi[8]);
         ts[15 * 32] = out1[15] + in3 * wi[9];
         ts[6 * 32] = out1[6] + in0 * wi[0];
         ts[11 * 32] = out1[11] + in0 * wi[5];
@@ -244,9 +245,9 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
         out1[0] = in2 * wi[6];
         out1[2] = in3 * wi[8];
         out1[3] = in3 * wi[9];
-        ts[12 * 32] += in0 * wi[0];
-        ts[17 * 32] += in0 * wi[5];
         ts[14 * 32] += in4 * wi[2];
+        ts[17 * 32] += in0 * wi[5];
+        ts[12 * 32] += in0 * wi[0];
         ts[15 * 32] += in4 * wi[3];
     }
     {
@@ -257,10 +258,10 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
         out1[10] = tmp0 * wi[10];
         out1[7] = tmp0 * wi[7];
         out1[1] += tmp1 * wi[1];
-        out1[4] += tmp1 * wi[4];
+        out1[4] = out1[4] + (tmp1 * wi[4]);
         DCT12_PART2
         out1[11] = in2 * wi[11];
-        out1[6] = in2 * wi[6];
+        out1[6] = (in2 * wi[6]);
         out1[8] = in3 * wi[8];
         out1[9] = in3 * wi[9];
         out1[0] += in0 * wi[0];

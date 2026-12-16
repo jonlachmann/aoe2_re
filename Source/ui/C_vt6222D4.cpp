@@ -226,6 +226,7 @@ extern C_cluster_49B030* g_66db74;
 extern int g_64d4c8;              // search budget percentage (-1 = unlimited)
 extern unsigned int g_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
+// WIP: 541 instructions differ (was 553; permute: field ptr fp1=&u->master_08, decl reorders, comm swap field_0c+0x8e8c, swapped heap/dx/dy and cx/nx/cy/ny/ex/ey decl order, ++nx, compound bit<<1, comm swap ==; rejected candidate 450 that moved v=dir_14[idx] after use (used outer v=dir_14[nidx]) and cost write before check; restored add block). Left: register/scheduling differences.
 WIP_FUNC(0x4A83B0)
 unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_4A83B0* u, float r,
                                       int target, float* len, int a9, int a10,
@@ -242,15 +243,16 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         || gx < 0 || gy < 0 || gx > field_04 || gy > field_04)
         goto fail;
     {
+    TPathMaster_4A83B0** fp1 = &u->master_08;
     TPathUnit_4A83B0* tobj = 0;
     if (target != -1)
         tobj = ((TPathWorld_4A83B0*)field_10)->Get_5EA420(target);
     int goalX = gx;
-    int goalY = gy;
-    int xhi = gx;
     int xlo = gx;
-    int yhi = gy;
+    int xhi = gx;
+    int goalY = gy;
     int ylo = gy;
+    int yhi = gy;
     if (tobj) {
         if (u->Dist_52B460(tobj) <= r) {
             if (len)
@@ -268,8 +270,8 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         yhi = (int)(m->ry_38 + tobj->y_3c - 0.01f);
     }
     if (r > 1.0f && !tobj) {
-        int dy = gy - sy;
         int dx = gx - sx;
+        int dy = gy - sy;
         if ((float)sqrt((double)(dy * dy + dx * dx)) < r) {
             if (len)
                 *len = 0.0f;
@@ -278,15 +280,15 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             return 1;
         }
     }
-    if (u->V_118() == 0.0f && u->master_08->type_10 != 0x2a) {
+    if (u->V_118() == 0.0f && (*fp1)->type_10 != 0x2a) {
         if (len)
             *(int*)len = 0;
         if (path)
             path->count_0c = 0;
         return 0;
     }
-    int mask1 = g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[u->master_08->terrain_6e]) ^ 0xff;
-    int mask2 = (g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[u->master_08->terrain_6e]) ^ 0xff) | 0x4000;
+    int mask1 = g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[(*fp1)->terrain_6e]) ^ 0xff;
+    int mask2 = (g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[(*fp1)->terrain_6e]) ^ 0xff) | 0x4000;
     id_count_ce638 = 0;
     int ids[255];
     ids[0] = u->id_04;
@@ -333,12 +335,12 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
     cost_fe18[sx * 255 + sy] = h;
     heap_4f61c[1].cost = h;
     heap_4f61c[1].y = (unsigned char)sy;
-    heap_4f61c[1].x = (unsigned char)sx;
-    heap_4f61c[0].cost = -2000000000;
-    int dy = gy - sy;
     int dx = gx - sx;
-    int iter = 0;
+    heap_4f61c[1].x = (unsigned char)sx;
+    int dy = gy - sy;
+    heap_4f61c[0].cost = -2000000000;
     int d = (int)sqrt((double)(dy * dy + dx * dx));
+    int iter = 0;
     int budget = d * g_64d4c8 / 100;
     if (((S48F970Get*)u->owner_0c)->Get_48F970() == 1)
         budget = d * 2500 / 100;
@@ -349,12 +351,12 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         if (iter > 20000)
             break;
         cx = heap_4f61c[1].x;
-        cy = heap_4f61c[1].y;
         int nx = cx;
+        cy = heap_4f61c[1].y;
         int ny = cy;
-        int hc = sub_4A9630(cx, cy, gx, gy);
-        int ex = gx - cx;
         int ey = gy - cy;
+        int ex = gx - cx;
+        int hc = sub_4A9630(cx, cy, gx, gy);
         float dist = (float)sqrt((double)(ex * ex + ey * ey));
         if (!tobj) {
             if (a12) {
@@ -397,7 +399,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                 nx++;
                 break;
             case 2:
-                nx++;
+                ++nx;
                 break;
             case 3:
                 ny++;
@@ -433,11 +435,11 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             int step = sub_4A9630(cx, cy, nx, ny);
             int g = cost_fe18[idx];
             g -= sub_4A9630(cx, cy, gx, gy);
-            int nc = step + sub_4A9630(nx, ny, gx, gy) + g;
             int nidx = nx * 255 + ny;
+            int nc = step + sub_4A9630(nx, ny, gx, gy) + g;
             unsigned char nd;
             unsigned char v = dir_14[nidx];
-            if ((v & 0xf8) == (unsigned char)field_ce634)
+            if ((unsigned char)field_ce634 == (v & 0xf8))
                 nd = v & 7;
             else
                 nd = 0xff;
@@ -468,7 +470,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             blocked:
                 if (field_ce83c == -1 && field_ce840 == -1 && field_ce844 == -1)
                     goto next;
-                unsigned char tt = (*(TPathTile_4A83B0***)(field_0c + 0x8e8c))[ny][nx].terrain_05;
+                unsigned char tt = (*(TPathTile_4A83B0***)(0x8e8c + field_0c))[ny][nx].terrain_05;
                 if (tt != field_ce83c && tt != field_ce840 && tt != field_ce844)
                     goto next;
             }
@@ -487,8 +489,8 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                     if (!((TPathMap_4A83B0*)field_0c)->Link_47CC40(nx, ny, &ox, &oy))
                         goto bad;
                     TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[oy][ox];
-                    int cnt = tile->count_0d;
                     int q;
+                    int cnt = tile->count_0d;
                     TPathUnit_4A83B0* gate;
                     for (q = 0; q < cnt; q++) {
                         gate = tile->units_14[q];
@@ -621,7 +623,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             }
         next:
             dir++;
-            bit <<= 1;
+            bit = bit << 1;
         } while (dir < 8);
         iter++;
     } while (heap_count_ce62c > 0);
