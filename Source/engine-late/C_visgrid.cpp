@@ -463,11 +463,12 @@ void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6,
 // 0x5DE450 — explore the never-seen tiles (counter 0xFF) of a clamped tile
 // rectangle: counter -> 0, explored marks (player +0xAC, shared ally +0xC0),
 // optional fog byte 0x80, explored bit word. Returns the count.
-// WIP: register allocation from the prologue on: the original zeroes with
+// Left: register allocation from the prologue on: the original zeroes with
 // edi (ours ebx), keeps x1 in ebp / w in edx for the clamps (ours edx/edi)
 // and keeps x0 in ecx through the row loop. Tried: looping on y0, count
 // declared late, t as a byte pointer to +9, pointer bump order.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 60 instructions differ (was 68; permute: swapped pointer/address declarations order, comm != ally).
 WIP_FUNC(0x5DE450)
 int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
 {
@@ -476,7 +477,7 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
         return 0;
     int shared;
     short ally = player_04->ally_94;
-    if (ally != -1 && player_04->players_4c[ally]->shared_fc[player_08->id_9c] == 1)
+    if (-1 != ally && player_04->players_4c[ally]->shared_fc[player_08->id_9c] == 1)
         shared = 1;
     else
         shared = 0;
@@ -494,9 +495,9 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
     if (y1 >= h_18)
         y1 = h_18 - 1;
     for (int ty = y0; ty <= y1; ty++) {
-        unsigned char* p = rows_00[ty] + x0;
-        int* v = &g_77227c[ty][x0];
         VisTile* t = &map_0c->rows_8e8c[ty][x0];
+        int* v = &g_77227c[ty][x0];
+        unsigned char* p = rows_00[ty] + x0;
         for (int tx = x0; tx <= x1; tx++) {
             if (*p == 0xff) {
                 count++;

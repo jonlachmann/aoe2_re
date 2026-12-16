@@ -707,6 +707,7 @@ void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, in
 // re-read from map_100 instead of kept; py-first order caches map_100 again.
 // W11: `char allvis = (char)map_100->all_visible_8ecd` and plain repeated field
 // reads both re-read the field (143); pl after py: 214.
+// WIP: 55 instructions differ (was 63; permute: inlined allvis read, comm !=, if->ternary for color, duplicated merged switch case bodies; cleaned blank line). Left: remaining register/scheduling differences.
 WIP_FUNC(0x5C4880)
 void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag)
 {
@@ -721,8 +722,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
     if (!pl->fog_88) {
         vis = 0xf;
     } else {
-        int allvis = map_100->all_visible_8ecd;
-        if (allvis && !map_100->explored_8ece) {
+        if (map_100->all_visible_8ecd && !map_100->explored_8ece) {
             vis = 0xf;
         } else {
             int bits = g_77227C[py][px];
@@ -731,12 +731,12 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
                 vis = 0x80;
             if (pl->explored_mask_124 & bits)
                 vis = 0xf;
-            if (allvis && !vis)
+            if (map_100->all_visible_8ecd && !vis)
                 vis = 0x80;
             if (!map_100->explored_8ece && vis == 0x80)
                 vis = 0xf;
             else if (vis != 0xf) {
-                if (vis != 0x80)
+                if (0x80 != vis)
                     return;
                 if (!obj->master_08->show_fogged_6d)
                     return;
@@ -760,10 +760,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
         }
     } else {
         kind = obj->master_08->kind_96;
-        if (kind == 3 && !flag)
-            color = world_f8->players_4c[obj->owner_0c->team_9c]->color_158->color_1c_i;
-        else
-            color = c1;
+        color = kind == 3 && !flag ? world_f8->players_4c[obj->owner_0c->team_9c]->color_158->color_1c_i : c1;
     }
     switch (kind) {
     case 1:
@@ -772,7 +769,11 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
     case 0:
         if (mode_170 == 2) {
             switch (obj->master_08->id_10) {
-            case 0x30: case 0x32: case 0x3b: case 0x41: case 0x7e:
+            case 0x30: case 0x32: case 0x3b:
+                ((DmSelfVt*)this)->Plot_104(px, py, color, 2, obj);
+                break; case 0x41:
+                ((DmSelfVt*)this)->Plot_104(px, py, color, 2, obj);
+                break; case 0x7e:
                 ((DmSelfVt*)this)->Plot_104(px, py, color, 2, obj);
                 break;
             }

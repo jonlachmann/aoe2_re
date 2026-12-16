@@ -1176,6 +1176,7 @@ unsigned char* TDrawArea::GetPixelPtr_460F80(int x, int y)
 // y1<y0 flips, separate lo/hi locals in the vertical branch, break vs return
 // in the y-major loop; permute.py --climb 10 plateaus at 113.
 extern "C" void __cdecl sub_619A00(int x0, int x1, int y, int color);
+// WIP: 7 instructions differ (was 64; permute: for(;;) -> while(1) in the line-drawing loop). Left: 7 instructions remaining.
 WIP_FUNC(0x460FC0)
 void TDrawArea::Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color)
 {
@@ -1230,7 +1231,7 @@ void TDrawArea::Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color)
     }
     int err = 0;
     int x = x0;
-    for (;;) {
+    while (1) {
         sub_619A00(x, x, y, color);
         if (y == y1)
             break;
