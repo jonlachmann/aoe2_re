@@ -584,15 +584,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4BC750": {
-  "file": "Source/ui/C_pnl_inp.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "x/y register-role swap (x spilled into dc's param home); 3+ sessions, permute",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4BA810": {
   "file": "Source/ui/C_pnl_inp.cpp",
   "parked": "2026-12-15",
@@ -1228,15 +1219,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "entry ebp push with one shared return-1 block; every form pushes late or splits",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4851C0": {
-  "file": "Source/ui/C_cluster_483790.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "py one web (ebx) in original, 3 webs in ours; 2 sweeps + permute",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"

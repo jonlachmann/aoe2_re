@@ -2135,13 +2135,14 @@ struct R4BC750 { int l, t, r, b; };
 // W3-H ralog (277 diff lines): dc esi (452), p ebp (290), cnt edi, x ebx
 // (136), `this` split piece ebx (127), y ebp (76): ebx is the "only" choice
 // of a dozen low-prio neighbours (+26200), so x/this/y order decides it.
+// WIP: 208 instructions differ (was 210; permute: swapped len2/style decls, moved run=0 declaration earlier, pre/post --n, comm swap 0==str2, parens y+1; rejected candidate that moved x2=pt.l before MeasureRow_4BCBC0 (reads stale pt.l), restored order; cleaned y paren). Left: register/scheduling differences.
 WIP_FUNC(0x4BC750)
 void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {
     int c1;
     int c2;
-    int style;
     short len2 = 0;
+    int style;
     int size[2];
     if (flag)
     {
@@ -2175,9 +2176,9 @@ void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     if (str1 != 0)
     {
         char* p = str1;
+        T4BC750Run* run = 0;
         int x = x0;
         int off = 0;
-        T4BC750Run* run = 0;
         if (runs != 0)
         {
             cv_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
@@ -2235,7 +2236,7 @@ void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
             while (n != 0)
             {
                 p = Skip_5FF5E6(p);
-                n--;
+                --n;
             }
             cv_61C080(dc, start, p - start, size);
             x += size[0];
@@ -2253,7 +2254,7 @@ void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
         if (I32(0x128) != 0 && I32(0x128) != 6)
             x2 += 5;
     }
-    if (str2 == 0)
+    if (0 == str2)
         return;
     if (I32(0x194) != 0)
         cv_61c06c(dc, I32(0x8c));

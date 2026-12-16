@@ -955,6 +955,7 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // W11-2: logic re-checked against the asm (all four dir arms, both scans, clamps):
 // matches. ralog: the original keeps py in ebx for the whole body (one web); ours
 // splits py into 3 webs and x0 takes ebx. Recommend park.
+// WIP: 170 instructions differ (was 210; permute: negated/swapped level condition arms, decl reorder, comm swap x0+(1<<lvl), split reassigned best/i into best_s1/i_s1, paren remove lvl-1 shift, swaps dist/best and x/y assignments; cleaned cond/lvl parens, temps tmp1/tmp2/tmp3, dead i_s1 init/restore). Left: register/scheduling differences.
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
@@ -963,27 +964,27 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
         return 0;
     int x0 = 0;
     unsigned char dir;
-    dir = n->dir;
     int y0 = 0;
+    int x1 = 0;
     int y1 = 0;
     int lvl;
+    dir = n->dir;
     int x;
-    int x1 = 0;
     int y;
-    if (!(n->level <= n->parent->level)) {
-        y = n->parent->y;
-        lvl = n->parent->level;
-        x = n->parent->x;
-    } else {
-        x = n->x;
+    if (n->level <= n->parent->level) {
         y = n->y;
+        x = n->x;
         lvl = n->level;
+    } else {
+        x = n->parent->x;
+        lvl = n->parent->level;
+        y = n->parent->y;
     }
     if (dir == 1) {
         *px = x << lvl;
         if (lvl > 0) {
             x0 = *px;
-            x1 = x0 + (1 << lvl) - 1;
+            x1 = (1 << lvl) + x0 - 1;
             *px = (1 << (lvl - 1)) + x0;
         }
         *py = n->y << n->level;
@@ -992,7 +993,7 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
         if (lvl > 0) {
             x0 = *px;
             x1 = x0 + (1 << lvl) - 1;
-            *px = (1 << (lvl - 1)) + x0;
+            *px = (1 << lvl - 1) + x0;
         }
         *py = ((n->y + 1) << n->level) - 1;
     } else if (dir == 2) {
@@ -1019,8 +1020,8 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
             int i;
             for (i = *px; i <= x1; i++) {
                 if (levels[0][i][*py].a & dir) {
-                    best = i;
                     dist = i - *px;
+                    best = i;
                     break;
                 }
             }
@@ -1035,19 +1036,22 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
             int best = *py;
             int dist = 99999;
             int i;
-            for (i = *py; i <= y1; i++) {
+            for (i = *py; i <= y1; ++i) {
                 if (levels[0][*px][i].a & dir) {
-                    best = i;
                     dist = i - *py;
-                    break;
-                }
-            }
-            for (i = *py; i >= y0 && dist > 0; i--, dist--) {
-                if (levels[0][*py][i].a & dir) {
                     best = i;
                     break;
                 }
             }
+            int best_s1 = best;
+            int i_s1;
+            for (i_s1 = *py; i_s1 >= y0 && dist > 0; i_s1--, dist--) {
+                if (levels[0][*py][i_s1].a & dir) {
+                    best_s1 = i_s1;
+                    break;
+                }
+            }
+            best = best_s1;
             *py = best;
         }
     }
