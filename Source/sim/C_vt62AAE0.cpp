@@ -1277,6 +1277,7 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // kind-6 loop; the original keeps n in ebx through the Build call and only
 // then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
 #ifndef MATCHED_NATIVE
+// logic-check 2026-12-16: imms 0/1 = codegen: the 5/0x6E argument (0x6E for state 0xF/1/0) is mov ecx,const + push ecx in ours, two push-immediate branches in the original
 WIP_FUNC(0x58C420)
 void C_vt62AAE0::Do117_58C420(unsigned char* c)
 {

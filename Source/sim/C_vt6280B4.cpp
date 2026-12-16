@@ -219,6 +219,7 @@ extern float g_628114;
 // x0 in ebp; x1 before cy, `x1 = cx; x1 += 3`: no change.
 // WIP: 82 instructions differ (was 99; permute: reordered x0/cy/x1/y0/x1 declarations, comm swap 0x1b == c, swapped cnt += 100/special = 1, map/n reorder; cleaned pad). Left: register allocation/scheduling differences.
 // WIP: 34 instructions differ (was 82; permute: split reassigned found into found_s1, reordered decls, comm swap 0xb==c, swapped x1/y1/y0 init order; cleaned redundant found=found_s1 restore; found_s1 init read kept for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0/1 = codegen: x-3 is add edi,-3 in ours vs lea ebp,[edi-3] in the original
 WIP_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {

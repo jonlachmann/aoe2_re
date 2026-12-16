@@ -2217,6 +2217,7 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
 // Left: max is spilled ([esp+0x10]) instead of kept in bl, and a4 (prio 2)
 // takes the free ebx (ralog); the frame is 8 vs 0xC. A non-scalar `first`
 // (char[1]) changed nothing.
+// logic-check 2026-12-16: imms 0/1, call pushes = codegen: frame size (0xC vs ours 8); ours keeps arg4 in ebx so a push changes form; 0x534C10 (8 args) and 0x435170 (4 args) argument order checked equal
 WIP_FUNC(0x534770)
 char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
 {
@@ -2421,6 +2422,7 @@ extern int __cdecl sub_5FCA14(float v);
 // (push ebx then mov ebp,[esp+0x20]); our frame also uses extra spill slots for
 // mb/tb/d. Tried master-no-cache and const target-local variants; both 736.
 // WIP: 111 instructions differ (was 131; permute: comm swaps, inlined f1a8/f198 reads, reordered r2/fa declarations, parens around f1a0/f3c; rejected candidate moving tb=field_19C after tb==0 check (uninitialized tb), used valid variant moving k=t before tb read; cleaned blank/outer condition parens). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0/1, call pushes = bug fixed: field_198 went through sub_5FCA14(float) (= __ftol, which converts ST0) with the float pushed on the stack, so ST0 was garbage; now a plain (int) cast like the original's fld+ftol (111 -> 102)
 WIP_FUNC(0x534940)
 bool C_vt627428::M_534940(S534940Target* target, int a2)
 {
@@ -2448,7 +2450,7 @@ bool C_vt627428::M_534940(S534940Target* target, int a2)
             changed = 1;
             goto gate;
         }
-        t = sub_5FCA14(*(float*)&field_198);
+        t = (int)*(float*)&field_198;
         k = t;
         tb = field_19C;
         if (tb == 0)
@@ -4898,6 +4900,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"
 static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
 // WIP: 294 instructions differ (was 481; permute: temps tmp1/tmp2/tmp3 chained x2/y3 assignments, comm swaps tx==-1.0f, paren remove ty cond, paren px*2, paren e, compound expand s-=px, split reassigned s into s_s1/s_s2; cleaned pads, dead split init/restores, e paren; kept temps and px paren for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x54 vs ours 0x64)
 WIP_FUNC(0x532030)
 char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {

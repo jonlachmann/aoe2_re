@@ -3954,6 +3954,7 @@ public:
 // case 0's shared "*help=h; *cursor=3" tail is not cross-jumped, and the
 // class-0x14 hp check threads one jump further than the original.
 // WIP: 106 instructions differ (was 166; permute: swapped independent field assignments, pre/post ++i, inlined c/fl reads, comm swaps bit &, if->ternary civ, swapped cursor/help stores, paren remove pass cond; cleaned tmp1, ternary parens, blank lines). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0/1 = codegen: +0x7090609 is our switch table data disassembled past the body end
 WIP_FUNC(0x5A2800)
 int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {

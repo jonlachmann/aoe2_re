@@ -1339,6 +1339,7 @@ struct T5AF950Marker {
 };
 struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 // WIP: 119 instructions differ (was 142; permute: parens around tw/h/0, if->ternary for tx, temps tmp2/tmp3, field pointers fp1/fp2, comm swap iy addition, reordered frame/ok/ty declarations; cleaned parens and inlined tmp1). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 1/1 = codegen: -2 is folded as add ecx,-2 on the sum in the original vs sub eax,2 in ours (same `x+w-off-2 > limit` test); +4 is our switch table past the body end
 WIP_FUNC(0x5AF950)   // 1120 vs 1003: frame switch, inits and icon checks match; the label switch is a byte-indexed two-level table in the original (ours one level, also with explicit empty cases 3..8) and arms 0/2 are cross-jumped there, plus a zero register (ecx vs edi) in the size checks
 // W9-5: dropping the explicit empty `case 3..8` arms gives the original's two-level byte table (5 targets); still 175. Left: case 0/1/2 tx: VC6 CSEs `left + right` from the compare and reassociates tx to (l+r)-tw-3, the original keeps (l-tw)+r-3 and recomputes; x_08 load order; zero reg (fresh ecx) in the size checks. Swapping the compare sum to `right + left`, or `tx = l - tw; tx += r - 3;` (172, case 0 unchanged): no help.
 int T5AF950View::M_5AF950(S5B0870* mk)

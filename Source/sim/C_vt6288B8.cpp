@@ -203,6 +203,7 @@ void C_vt6288B8::Done_543480(unsigned char ok)
 // (VC6 does not thread on the reloaded value): 269 -> 260. Left: (a) and (c);
 // jumps.sh shows case 4's fail copy (L272) merging into case 6's first copy.
 // WIP: 123 instructions differ (was 156; permute: if->ternary Note_170 call, return->break in case 6/10, comm swap owner !=, parens around range/size/f48, temp tmp1 o->y_3c; cleaned ternary parens and f48 paren; kept range/size parens and tmp1 for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 66/70 = codegen: the original cross-jumps repeated `slot +0x5C(0xC/0xD)` fail returns and the `+0x3D = 1, 0x405F00, 0x409E10` tail into shared blocks; ours keeps copies; call targets otherwise in the same order
 WIP_FUNC(0x543560)
 void C_vt6288B8::SetState_543560(unsigned char s)
 {
@@ -611,6 +612,7 @@ public:
 // the orig keeps the late case 8 `SetState(1)/SetState(2)` chain copies and
 // sends case 11/15's into them (ours: L894 -> L659). Not yet attempted.
 // WIP: 101 instructions differ (was 140; permute: expanded timer_2c += to assignment, duplicated merged case body for case 4; cleaned pad). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 92/95 = codegen: the original cross-jumps repeated `slot +0x5C(n); return 0` exits into shared blocks; ours keeps copies (branch senses inverted, same values)
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {

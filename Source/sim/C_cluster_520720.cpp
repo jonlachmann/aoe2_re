@@ -91,6 +91,7 @@ extern void __cdecl sub_5F90B0(void* p);                  // free
 #pragma intrinsic(memcpy)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 37 instructions differ (was 81; permute: reordered wfx/src declarations and hdr field reads, comm swap 1 == a1; cleaned temps/parens). Left: remaining register/scheduling differences.
+// logic-check 2026-12-16: calls 13/15 = codegen: the original's fail path (vcall +8) jumps back into the shared cleanup (+0 store, two 0x5F90B0 frees); ours keeps its own copy of the two free calls
 WIP_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {

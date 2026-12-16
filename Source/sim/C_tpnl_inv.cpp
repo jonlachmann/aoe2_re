@@ -177,6 +177,7 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // f10/f2c/f80 pointer temp (prio 114) beats xoff (110) for ebp. Tried a named r pointer,
 // `xoff + (-0x4d)`, `continue` per case: no change (160).
 // WIP: 66 instructions differ (was 119; permute: split reassigned xoff into xoff_s1 in loop, comm swaps additions/!=, duplicated merged case 0 body; cleaned tmp1). Left: register/scheduling differences.
+// logic-check 2026-12-16: fields 0/2 = codegen: ours walks two pointers (base and base+0xE7, hence -0x134/-0x9A), the original one (ebp +0xE7/0/-0x4D/+0x9A/+0x4D); same five row offsets per case
 WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {

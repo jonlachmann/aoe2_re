@@ -553,6 +553,7 @@ T_55AE40::T_55AE40(int a, int player)
 // table base first; the 0x55AE40 recipe (named field pointers whose symbol ids
 // are 3..7 mod 8, docs/matching.md "SIB base/index order") applies. Not done:
 // this body also has a 4-byte frame and register-role diff in the recs loop.
+// logic-check 2026-12-16: imms 2/2 = codegen: frame size only (sub/add esp 0x12C/0x138 vs ours 0x130/0x13C)
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -1286,6 +1287,8 @@ void S55SetBulk::SetInt_55D910(int v)
     *(int*)((char*)this + 0x100) = v;
 }
 
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
+
 // 0x55D920 — save: the counterpart of the 0x55B520 load ctor (same field
 // order, the newest-version branch of every field), written with 0x4BEBD0.
 // Matched with Scripts/permute (Rule 2: split the first list_2c0 loop
@@ -1532,6 +1535,7 @@ public:
 // flags declared first, block-scoped flags, pad scan: no change.
 // WIP: 117 instructions differ (was 125; permute: reordered best/bx/by declarations, swapped bx/by computations in best arm). Left: frame layout/register differences.
 // WIP: 115 instructions differ (was 117; permute: pre/post -- on cx, parens around o->type_8->f2c, comm swap bx multiplication, swapped best=v and by computation; cleaned pads; kept f2c parens because removing loses gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: fields 0/1, imms 2/1 = codegen: the 4x4 rec walk uses ebp = base+0x1088 ([ebp-4]/[ebp]) in the original, ebx = base+0x1084 ([ebx]/[ebx+4]) in ours; 0x38/0x34 is frame size; the 6/7-push call is the same ftol with a store scheduled before it
 WIP_FUNC(0x55E710)
 int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 {
@@ -1691,6 +1695,7 @@ struct Obj55EB60 {
 // tail-merged into the switch's shared call in ours, and VC6 threads the
 // class-0x21 tests into the `> 5` check (the original re-tests).
 // WIP: 222 instructions differ (was 233; permute: temp tmp1=t->id_4, parens around t->type_8->f16, swapped best after *x/*y stores; cleaned parens; kept tmp1 for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x24 vs ours 0x20)
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -1986,6 +1991,7 @@ public:
 // unsigned, `i + 2 < w` (cmp 3), `i + 1 < w - 1`, an inline MaxX() - 1;
 // matched originals with `add r,-K` (0x5294D0, 0x4B7170) subtract from a sum.
 // Also: cnt spills to [esp+0x50] (orig keeps it in bl), the frame's extra slot.
+// logic-check 2026-12-16: fields 1/1, imms 3/3 = codegen: our frame is 4 bytes larger, shifting the 0x40-dword array ([esp+eax+0x54] vs +0x58) and the arg offsets (0x150 vs 0x154); -2/+2 is add -2 vs sub 2
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -2724,6 +2730,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncpy
 extern int __cdecl sub_5FCA45();                                       // rand
 #endif
+// logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -3627,6 +3634,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern C_cluster_49B030* g_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
 WIP_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
@@ -5767,6 +5775,7 @@ static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32)
 static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6298cc[b]) > 0; }
 #pragma intrinsic(memset)
 #endif
+// logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)

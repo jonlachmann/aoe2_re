@@ -41,6 +41,7 @@ C_vt62B214* Create_598360()
 // target == 0 edge jumps to it, ours threads it to the Find_58A3C0 tail).
 // Dead `&actor` / `&target` takes: dropped, no change.
 // WIP: 235 instructions differ (was 268; permute: duplicated merged case bodies for 15/16/18/45/46/50, comm swaps f1c4!=0, owner==actor->owner and f35==4, paren remove v1c condition and paren restore outer; cleaned pads and case label formatting; restored outer paren). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0/4 = codegen: all four are our switch table bytes disassembled past the original's body end
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)

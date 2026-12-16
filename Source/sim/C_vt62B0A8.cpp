@@ -612,6 +612,7 @@ extern int g_7407a0_596FC0;
 // frame param's home can't be reused; `f = frame - 1` arm, no s local in the
 // loop: unchanged (233). Original also spills this around the part loop.
 // WIP: 154 instructions differ (was 183; permute: if_negate_swap f branch, --f pre, inlined h=radius_y_38 reads, reordered nh/nw decls; cleaned blank line and formatting/parens). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x14 vs ours 0x24)
 WIP_FUNC(0x596FC0)
 void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)

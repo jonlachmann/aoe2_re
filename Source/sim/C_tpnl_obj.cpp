@@ -726,6 +726,7 @@ typedef void (__cdecl *Fn5A9690)(C_tpnl_obj* p, int row, const char* fmt, int v)
 typedef int (__cdecl *Sprintf5A7950a)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A7950b)(char* dst, const char* fmt, int a, char* b);
 typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
+// logic-check 2026-12-16: imms 0/1, call pushes = codegen: the 0x267E/0x267F string id is a branch with two pushes in the original, neg/sbb + add 0x267F in ours (same values, same call)
 WIP_FUNC(0x5A7950)
 void C_tpnl_obj::Draw_5A7950()
 {
@@ -1262,6 +1263,7 @@ class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0
 // spills ty = y + off to a frame slot (bottom = esi + ebp + 0xE, frame 0x90);
 // ours keeps ty in esi (frame 0x8C). y + off + 0xE for the bottom instead
 // gives y a register (120); off must stay declared after y (else ebp is lost).
+// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x90 vs ours 0x8C)
 WIP_FUNC(0x5A9040)
 void C_tpnl_obj::DrawScore_5A9040()
 {

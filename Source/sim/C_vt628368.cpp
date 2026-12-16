@@ -638,6 +638,7 @@ public:
     char Update_53FE60();
 };
 // WIP: 46 instructions differ (was 59; permute: duplicated merged switch case 1 body). Left: remaining register/scheduling differences.
+// logic-check 2026-12-16: calls 47/49 = codegen: the original cross-jumps the post-fcomp `slot +0x5C(0xD); return 0` into an earlier identical block; ours keeps copies (branch sense inverted, same values)
 WIP_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {

@@ -2646,6 +2646,7 @@ int T629C5CList::Remove_578760(int v)
 // reproduces it, so something in the original defeats store forwarding);
 // (4) frame 0x68 vs 0x70 (two dword slots missing).
 extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
+// logic-check 2026-12-16: imms 1/0 = codegen: frame size (0x70 vs ours 0x68)
 WIP_FUNC(0x5787C0)
 void C_vt629C5C::Groups_5787C0()
 {

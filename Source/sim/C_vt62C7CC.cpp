@@ -239,6 +239,7 @@ extern int g_740680;
 #include "app/C_vt61CE24.hpp"
 #include "game/C_global_66451C.hpp"
 // WIP: 361 instructions differ (was 371; permute: temp tmp1=pick.x kept for gain (Cmd takes args by value), duplicated merged case 0xc body, paren remove obj->f36 & 1). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 0/2, calls 116/118 = codegen: 0x28 is frame size (orig 0x20), 0xD is table data past the end; the `0x4222C0(3,..) + app slot +0x10; return 1` error tail is shared in the original (push ebp x2; jmp), inlined once more in ours
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {

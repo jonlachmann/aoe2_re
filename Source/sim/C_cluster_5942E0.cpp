@@ -310,6 +310,7 @@ public:
 // left alone (it returns 1, or 0 for a null player).
 // W10: ralog: p is a split param piece (prio -22) that still takes edi; loop-1 i
 // web 3/3 is split/spilled. `*(short*)&r->f14` is CSE'd back to cx (no change).
+// logic-check 2026-12-16: imms 0/1 = codegen: +8 is our sub esp,8 frame (original push ecx)
 WIP_FUNC(0x5940C0)
 int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
 {
