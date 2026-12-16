@@ -1812,13 +1812,14 @@ void TDrawArea::FreeTables_4621F0()
 // 0x462250 — translucent blit: blend src and src2 through table level/5
 // into tmp over rect, then blit tmp to this at (x, y). Without tables (and no
 // table file name) it is a plain src->Blt.
-// WIP: everything up to the pixel loop matches except the x<0 clip
+// Remaining: everything up to the pixel loop matches except the x<0 clip
 // (original `neg eax; add ecx,eax` for rect[0] += -x, ours `sub`; the same
 // named-negated-local trick fixed the rect[0]<0 / rect[1]<0 clips but not
 // this one). The row loop's allocation differs: original row->ebp (spilled
 // to the level slot), a->edi, b->ebx, tmp re-read from its arg slot, src/src2
 // reloaded into edi/ebx each row; ours keeps tmp in ebp. permute.py plateaus
 // at 85.
+// WIP: 47 instructions differ (was 51; permute: expanded y += v, swapped y = 0 before rect[1] += v, reordered o/b pointer declarations). Left: pixel-loop/x<0 clip register allocation.
 WIP_FUNC(0x462250)
 void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
                                 TDrawArea* src2, TDrawArea* tmp, int level)
@@ -1840,7 +1841,7 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     if (rect[1] < 0) {
         int v = -rect[1];
         rect[1] = 0;
-        y += v;
+        y = y + v;
     }
     if (rect[2] > Width - 1)
         rect[2] = Width - 1;
@@ -1853,8 +1854,8 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     }
     if (y < 0) {
         int v = -y;
-        rect[1] += v;
         y = 0;
+        rect[1] += v;
     }
     if (rect[2] - rect[0] + x > Width - 1)
         rect[2] = Width - x + rect[0] - 1;
@@ -1872,8 +1873,8 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     if (src->Bits && src2->Bits && tmp->Bits) {
         for (int row = rect[1]; row <= rect[3]; row++) {
             unsigned char* a = src->GetPixelPtr_460F80(rect[0], row);
-            unsigned char* b = src2->GetPixelPtr_460F80(rect[0], row);
             unsigned char* o = tmp->GetPixelPtr_460F80(rect[0], row);
+            unsigned char* b = src2->GetPixelPtr_460F80(rect[0], row);
             for (int col = rect[0]; col <= rect[2]; col++)
                 *o++ = table[*a++][*b++];
         }

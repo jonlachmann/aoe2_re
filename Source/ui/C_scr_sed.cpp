@@ -8510,6 +8510,7 @@ int C_scr_sed::ReadCondition_518950(TSedTrig* c)
 #pragma intrinsic(strcpy, strcmp)
 // W7-6: ours expands strcmp with buf in eax (cmp dl,[esi]); the original's
 // template has buf in esi and g in edi. Swapped args, !strcmp, &buf[0]: same.
+// WIP: 30 instructions differ (was 48; permute: duplicated merged case 16 body, parenthesised SEDCTL(field_e44)->M_4B29F0() call). Left: earlier register/template diff below.
 WIP_FUNC(0x518C20)
 int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
 {
@@ -8572,7 +8573,7 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
             e->SetE_5BE8E0(7, SEDCTL(field_d90)->M_4B2AB0(SEDCTL(field_d90)->M_4B29F0()));
             break;
         case 8:
-            e->SetE_5BE8E0(8, SEDCTL(field_e44)->M_4B2AB0(SEDCTL(field_e44)->M_4B29F0()));
+            e->SetE_5BE8E0(8, SEDCTL(field_e44)->M_4B2AB0((SEDCTL(field_e44)->M_4B29F0())));
             break;
         case 9:
             e->SetE_5BE8E0(9, SEDCTL(field_e3c)->M_4B2AB0(SEDCTL(field_e3c)->M_4B29F0()));
@@ -8622,6 +8623,8 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 16:
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+            break;
         case 19:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;

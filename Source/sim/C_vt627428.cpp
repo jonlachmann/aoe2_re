@@ -3594,7 +3594,8 @@ public:
     VS531120(30) VS531120(31) VS531120(32) VS531120(33) VS531120(34) VS531120(35) VS531120(36)
     virtual char V_DC();                                            // +0xDC
 };
-WIP_FUNC(0x537330)
+// Matched with Scripts/permute (parenthesised 2, duplicated merged switch case bodies for cases 6/44/45/46/50).
+MATCH_FUNC(0x537330)
 int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
 {
     if (!p)
@@ -3607,7 +3608,7 @@ int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
         if (!p->Vt_1c(owner_0C->id_9c))
             return 0;
     }
-    if (object_state_48 == 2 && ((Master627428*)master_08)->class_16 == 0x14 &&
+    if (object_state_48 == (2) && ((Master627428*)master_08)->class_16 == 0x14 &&
         p->types_74[type]->kind_4 == 0x46) {
         if (owner_0C->map_8c->HasEntry_5CE6E0(p->id_9c, type, 3, 0x14) != 1)
             return 0;
@@ -3629,7 +3630,22 @@ int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
         return 0;
     unsigned char mask = ((Master627428*)u->master_08)->f200;
     switch (p->types_74[type]->class_16) {
-    case 0: case 6: case 44: case 45: case 46: case 50: case 56:
+    case 0: case 6:
+        if (!(mask & 2))
+            goto FAIL;
+        break; case 44:
+        if (!(mask & 2))
+            goto FAIL;
+        break; case 45:
+        if (!(mask & 2))
+            goto FAIL;
+        break; case 46:
+        if (!(mask & 2))
+            goto FAIL;
+        break; case 50:
+        if (!(mask & 2))
+            goto FAIL;
+        break; case 56:
         if (!(mask & 2))
             goto FAIL;
         break;
