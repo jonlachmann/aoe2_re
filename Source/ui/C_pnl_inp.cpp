@@ -1158,6 +1158,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 // (stored to +0x28/+0x24/+0x38/+0x3C), obj-cost loop walks a pointer from
 // o+0x16E with a 3-count (food/wood in memory). permute --pragmas: best 794 ("a",on).
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 139 instructions differ (was 156; permute: swapped wood=0/food=0 init, split reassigned wood into wood_s1/wood_s2 in two loops, pre/post ++ i, field ptr fp1; cleaned/inlined fp1). Left: register/scheduling differences.
 WIP_FUNC(0x4BAFB0)
 int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
@@ -1181,8 +1182,8 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     if (src == 0 || dst == 0)
         return 0;
     obj = 0;
-    food = 0;
     wood = 0;
+    food = 0;
     stone = 0;
     gold = 0;
     T4BAFB0Obj* o = 0;
@@ -1196,16 +1197,18 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
             {
                 ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0],
                     &type[1], &amount[1], &type[2], &amount[2]);
+                short wood_s2 = wood;
                 for (i = 0; i < 3; i++)
                 {
                     switch (type[i])
                     {
                     case 0: food += amount[i]; break;
-                    case 1: wood += amount[i]; break;
+                    case 1: wood_s2 += amount[i]; break;
                     case 2: stone += amount[i]; break;
                     case 3: gold += amount[i]; break;
                     }
                 }
+                wood = wood_s2;
             }
         }
         else if (g_6645c4->world_41C != 0)
@@ -1225,16 +1228,18 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
             {
                 player->techs_102c->Costs_59088F(id, &type[0], &amount[0], &type[1], &amount[1],
                             &type[2], &amount[2]);
+                short wood_s1 = wood;
                 for (i = 0; i < 3; i++)
                 {
                     switch (type[i])
                     {
                     case 0: food += amount[i]; break;
-                    case 1: wood += amount[i]; break;
+                    case 1: wood_s1 += amount[i]; break;
                     case 2: stone += amount[i]; break;
                     case 3: gold += amount[i]; break;
                     }
                 }
+                wood = wood_s1;
             }
         }
         else if (id >= 0 && id < player->count_70)
@@ -1257,7 +1262,7 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         }
     }
 
-    for (i = 0; i < 0x80; i++)
+    for (i = 0; i < 0x80; ++i)
         ((int*)tag)[i] = 0;
     out = dst;
     inTag = 0;

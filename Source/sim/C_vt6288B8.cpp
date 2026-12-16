@@ -202,6 +202,7 @@ void C_vt6288B8::Done_543480(unsigned char ok)
 // W11: (b) fixed by re-reading `t = target_10;` before case 6's second test
 // (VC6 does not thread on the reloaded value): 269 -> 260. Left: (a) and (c);
 // jumps.sh shows case 4's fail copy (L272) merging into case 6's first copy.
+// WIP: 123 instructions differ (was 156; permute: if->ternary Note_170 call, return->break in case 6/10, comm swap owner !=, parens around range/size/f48, temp tmp1 o->y_3c; cleaned ternary parens and f48 paren; kept range/size parens and tmp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x543560)
 void C_vt6288B8::SetState_543560(unsigned char s)
 {
@@ -226,10 +227,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             T6288B8Unit* o = ((T6288B8Player*)unit_08->owner_0c)->arr_78->Find_49A6F0(
                 unit_08->master_08->work_id_108, unit_08->master_08->work_id_10a,
                 unit_08->x_38, unit_08->y_3c, 1, 2, unit_08);
-            if (o)
-                unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, o->id_04);
-            else
-                unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, 0);
+            o ? unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, o->id_04) : unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, 0);
         }
         unit_08->Gfx_40(Value_547F20());
         timer_2c = -10.0f;
@@ -268,9 +266,9 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         y_24 = t->y_3c;
         z_28 = t->z_40;
         float range;
-        range = type_30->range_24;
+        range = (type_30->range_24);
         if (t->state_48 <= 2) {
-            if (t->master_08->id_10 != 0x252 || t->owner_0c != unit_08->owner_0c) {
+            if (t->master_08->id_10 != 0x252 || unit_08->owner_0c != t->owner_0c) {
                 SetState_5C(0xc);
                 return;
             }
@@ -298,7 +296,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         if (t && t->master_08->id_10 == 0x252 && t->state_48 <= 2) {
             if (t->owner_0c != unit_08->owner_0c) {
                 SetState_5C(0xc);
-                return;
+                break;
             }
             T6288B8Unit* o;
             if (f48 != -1)
@@ -323,8 +321,9 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 SetState_5C(0xc);
                 return;
             }
+            float tmp1 = o->y_3c;
             if (!target_10->Busy_D8() && target_10->Value_13C() == -1.0f)
-                target_10->Notify_A8(o, o->x_38, o->y_3c, o->z_40);
+                target_10->Notify_A8(o, o->x_38, tmp1, o->z_40);
             else
                 f44 = 1;
             if (!f44) {
@@ -343,8 +342,8 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 dx = -dx;
             if (dy < 0.0f)
                 dy = -dy;
-            dx = dx - (t->master_08->size_34 + u->master_08->size_34);
-            dy = dy - (t->master_08->size_38 + u->master_08->size_38);
+            dx = dx - ((t->master_08->size_34) + u->master_08->size_34);
+            dy = dy - ((t->master_08->size_38) + u->master_08->size_38);
             if (dx < 0.0f)
                 dx = 0.0f;
             if (dy < 0.0f)
@@ -371,7 +370,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         else if (id == 0x24e)
             u->Gfx_40(((T6288B8Player*)u->owner_0c)->world_8c->gfx_44->f35b4);
         timer_2c = -1.0f;
-        return;
+        break;
     }
     case 7:
         timer_2c = 0;
