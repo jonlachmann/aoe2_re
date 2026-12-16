@@ -611,6 +611,7 @@ extern int g_7407a0_596FC0;
 // W9-4: ralog: this prio 43 (ebx) beats f 32, so f lives in memory and the
 // frame param's home can't be reused; `f = frame - 1` arm, no s local in the
 // loop: unchanged (233). Original also spills this around the part loop.
+// WIP: 154 instructions differ (was 183; permute: if_negate_swap f branch, --f pre, inlined h=radius_y_38 reads, reordered nh/nw decls; cleaned blank line and formatting/parens). Left: register/scheduling differences.
 WIP_FUNC(0x596FC0)
 void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
@@ -621,10 +622,11 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
     int f = f1c2;
     if (f1c0) {
         f = frame;
-        if (f)
-            f--;
-        else
+        if (!f) {
             f = 2;
+        } else {
+            --f;
+        }
     }
     spr->Draw_525D20(f, a6, sx, sy, sx, sy, pal, area, 10);
     if (f1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
@@ -652,12 +654,11 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
     short x0, y0, x1, y1, x2, y2, x3, y3;
     T596FC0Map* map = g_6645c4_596FC0->world_41c->map_34;
     float w = radius_x_34;
-    float h = radius_y_38;
-    float nh = -h;
     float nw = -w;
+    float nh = -radius_y_38;
     map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
-    map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
-    map->ToScreen_482270(&x2, &y2, nw, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x1, &y1, w, radius_y_38, 0.0f, sx, sy);
+    map->ToScreen_482270(&x2, &y2, nw, radius_y_38, 0.0f, sx, sy);
     map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
     g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8_596FC0);
 }

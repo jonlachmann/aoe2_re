@@ -531,6 +531,7 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
 // W11-2: ralog: dir has two webs in ours (reloaded for the ternary); the original
 // keeps dir in ebx and reuses its dead arg slot for `flag` ([ebp+0x1f]). A local copy
 // of dir: coalesced, no change.
+// WIP: 155 instructions differ (was 172; permute: reordered y2/d2 declarations). Left: register/scheduling differences.
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                                             Node483790* src, unsigned char dir)
@@ -588,8 +589,8 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
         } else if (c->mask & 0x40) {
             Node483790* n;
             int x2 = x << 1;
-            unsigned char d2 = dir & 2;
             int y2 = y << 1;
+            unsigned char d2 = dir & 2;
             if (d2 || (dir & 1)) {
                 n = Expand_4845F0(level - 1, x2, y2, r, src, dir);
                 if (n) return n;

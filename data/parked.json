@@ -674,15 +674,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x596FC0": {
-  "file": "Source/sim/C_vt62B0A8.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "region spill of this and frame layout (this outranks f)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5DF370": {
   "file": "Source/engine-late/C_vt62D080.cpp",
   "parked": "2026-12-15",

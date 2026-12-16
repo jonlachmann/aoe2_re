@@ -4188,6 +4188,7 @@ extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
 #endif
+// WIP: 140 instructions differ (was 175; permute: decl reorders, expanded id -= 0x14, temp tmp1, ++i, paren remove sel condition, comm swap 10==f17c4, swapped flag declaration/List call; cleaned pads, tmp1, paren around 0x14). Left: register/scheduling differences.
 WIP_FUNC(0x4E6C30)
 void C_scr_game::M_4E6C30()
 {
@@ -4214,13 +4215,13 @@ void C_scr_game::M_4E6C30()
                 queue = 1;
             count_122e = 0;
             player->List_59E910(&f1220, &count_122e, ((SGSelObj*)player_1214)->master_8->id_10);
-            for (i = 0; i < count_122e; i++) {
+            for (i = 0; i < count_122e; ++i) {
                 SEntry68A0* obj = ((SEntry68A0**)player->objs_74)[f1220[i].idx_4];
                 id = obj->id_182;
                 if (id > -1 && id < 0xe6 &&
                     ((f17c4 == 1 && id < 0x14) || (f17c4 == 10 && id > 0x14))) {
                     if (f17c4 == 10)
-                        id -= 0x14;
+                        id = id - 0x14;
                     g_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
                     M_4DFA70(row, &f1220[i], 0x12, obj->f_e);
                     short k = SlotIndex_4DFC90(id);
@@ -4237,14 +4238,14 @@ void C_scr_game::M_4E6C30()
             }
             if (sel->queue_n_1e2 <= 0) {
                 count_1230 = 0;
-                player->List_59E740(&f121c, &count_1230, ((SGSelObj*)player_1214)->master_8->id_10);
                 int flag = 0;
+                player->List_59E740(&f121c, &count_1230, ((SGSelObj*)player_1214)->master_8->id_10);
                 if (cmd == 0x67 || cmd == 0x66 || sel->queue_n_1e2 > 0)
                     flag = 1;
                 for (i = 0; i < count_1230; i++) {
                     id = (unsigned char)player->tech_102c->M_59181A(f121c[i].idx_4);
                     if (id > -1 && id < 0xe6 &&
-                        ((f17c4 == 1 && id < 0x14) || (f17c4 == 10 && id > 0x14))) {
+                        ((f17c4 == 1 && id < 0x14) || (10 == f17c4 && id > 0x14))) {
                         if (f17c4 == 10)
                             id -= 0x14;
                         g_6645c4->GetString_41C920(player->tech_102c->M_59179E(f121c[i].idx_4), buf,
@@ -4289,8 +4290,8 @@ void C_scr_game::M_4E6C30()
                             g_6645c4->GetString_41C920(player->tech_102c->M_59179E(f121c->idx_4), buf,
                                                     0x200);
                             M_4DFA70(row, f121c, 0x11, player->tech_102c->M_5917DC(f121c->idx_4));
-                            short k = SlotIndex_4DFC90(player->tech_102c->M_59181A(f121c->idx_4));
                             SRec1224* r = f121c;
+                            short k = SlotIndex_4DFC90(player->tech_102c->M_59181A(f121c->idx_4));
                             SetupButton_4DFF50(research_shape_1020, k, r->f6, 0x11, r->idx_4,
                                           player->tech_102c->M_5917DC(f121c->idx_4) + 0x4e20, 0,
                                           player->tech_102c->M_591B47(r->idx_4), 0, (int)buf, (int)row, 1);
@@ -4315,7 +4316,7 @@ void C_scr_game::M_4E6C30()
             if (count_122e == 0)
                 player->List_59E910(&f1220, &count_122e,
                                  ((SGSelObj*)player_1214)->master_8->id_10);
-            if (count_122e > 0 || (sel->master_8->b30 > 0 && sel->master_8->b200))
+            if (count_122e > 0 || sel->master_8->b30 > 0 && sel->master_8->b200)
                 SetupButton_4DFF50(f101c, 4, 0x2d, 0x33, 0, 0x1350, -1, 0, 0, 0, 0, 0);
             if (sel->V_218() > 0)
                 SetupButton_4DFF50(f101c, 9, 2, 0x4e, 0, 0xa036, -1, 0, 0, 0, 0, 0);
