@@ -611,6 +611,7 @@ public:
 // case 7's SetState(8) in ours but case 4's timer SetState(4) in the orig;
 // the orig keeps the late case 8 `SetState(1)/SetState(2)` chain copies and
 // sends case 11/15's into them (ours: L894 -> L659). Not yet attempted.
+// WIP: 101 instructions differ (was 140; permute: expanded timer_2c += to assignment, duplicated merged case body for case 4; cleaned pad). Left: register/scheduling differences.
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
@@ -752,7 +753,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             SetState_5C(0xc);
             break;
         }
-        timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+        timer_2c = timer_2c + unit_08->owner_0c->world_8c->dt_a8;
         if (timer_2c < 0.0f)
             break;
         t = target_10;
@@ -829,6 +830,9 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         switch (actions_34->State_10()) {
         case 3:
         case 4:
+            timer_2c = -3.0f;
+            unit_08->Idle_2EC();
+            break;
         case 5:
             timer_2c = -3.0f;
             unit_08->Idle_2EC();

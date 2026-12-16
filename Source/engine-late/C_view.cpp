@@ -4019,6 +4019,7 @@ public:
     void Clip_4A1D80(int* x, int* y);
     int MouseMove_5DA7F0(int x, int y);
 };
+// WIP: 144 instructions differ (was 150; permute: if_negate_swap drag branch, removed parens around y condition, reordered m/edge declarations, swapped drag_x/drag_y stores, temp tmp1=pick.x; cleaned pads). Left: register/scheduling differences.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
@@ -4055,12 +4056,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             ((ViewWorldScroll*)world)->s172 += s;
             ((ViewWorldScroll*)world)->s170 += s;
         }
-        if (abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8) {
-            drag_x_170 = x;
-            drag_y_174 = y;
-            ((ViewVt*)this)->SetRedraw_20(1);
-            return 1;
-        } else {
+        if (!(abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8)) {
             ViewPOINT pt;
             pt.y = mouse_y_cc;
             pt.x = mouse_x_c8;
@@ -4068,6 +4064,11 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             SetCursorPos(pt.x, pt.y);
             drag_x_170 = mouse_x_c8;
             drag_y_174 = mouse_y_cc;
+            ((ViewVt*)this)->SetRedraw_20(1);
+            return 1;
+        } else {
+            drag_x_170 = x;
+            drag_y_174 = y;
             ((ViewVt*)this)->SetRedraw_20(1);
             return 1;
         }
@@ -4096,12 +4097,12 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         }
         break;
     default: {
-        int edge;
         unsigned char m = drag_16c;
+        int edge;
         if (m == 3 || m == 4 || m == 9) {
             if ((x < render_rect.left + tile_w && x < drag_x_170) ||
                 (x > render_rect.right - tile_w && x > drag_x_170) ||
-                (y < render_rect.top + tile_h && y < drag_y_174) ||
+                y < render_rect.top + tile_h && y < drag_y_174 ||
                 (y > render_rect.bottom - tile_h && y > drag_y_174))
                 edge = 1;
             else
@@ -4129,8 +4130,8 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
                 pt.x = mouse_x_c8;
                 ClientToScreen(render_area->hwnd_04, &pt);
                 SetCursorPos(pt.x, pt.y);
-                drag_x_170 = mouse_x_c8;
                 drag_y_174 = mouse_y_cc;
+                drag_x_170 = mouse_x_c8;
             }
         } else {
             mouse_x_c8 = x;
@@ -4143,7 +4144,8 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         } else if (m == 4) {
             if (((ViewWorldScroll*)world)->sel_1a4 &&
                 Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
-                ((ViewWorldScroll*)world)->sel_1a4->Move_38(pick.x, pick.y, 0);
+                int tmp1 = pick.x;
+                ((ViewWorldScroll*)world)->sel_1a4->Move_38(tmp1, pick.y, 0);
                 ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
                 unsigned char ok;
                 if (s->f18)

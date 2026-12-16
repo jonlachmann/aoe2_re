@@ -426,6 +426,7 @@ void S4BSetBulk::SetInt_4B7840(int v)
 // a `char* t` used only for strlen is copy-propagated away (231). The orig
 // lea sits between the text load and its test: a hoisted address, source
 // shape unknown. Recommend park.
+// WIP: 131 instructions differ (was 140; permute: swapped y/x declarations, swapped h with y/x decl order; cleaned pads). Left: register/scheduling differences.
 WIP_FUNC(0x4B7850)
 int C_cluster_4B7720::RenderToImageBuffer_4B7850()
 {
@@ -470,9 +471,9 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     else
         SetBkMode(DC4B7850, 1);
     int w = P4B7170->width_14 - 2;
-    int h = P4B7170->height_18 - 2;
-    int x = clip[0] + 1;
     int y = imageRect_338[1] + 1;
+    int x = clip[0] + 1;
+    int h = P4B7170->height_18 - 2;
     if (!GetTextExtentPoint32A(DC4B7850, text_fc, strlen(text_fc), size))
     {
         SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);

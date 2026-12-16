@@ -454,11 +454,12 @@ int C_tpnl_tim::HandleIdle_5ACC70()
 // b-2 into stack temps across the SetRect calls (orig recomputes the leas),
 // fmt/r swap edi/ebp, and the frame slots (orig id 0x10, rc 0x14, oldFont
 // 0x24, speed 0x28; ours speed 0x14, rc 0x1c, oldFont 0x2c) differ.
+// WIP: 139 instructions differ (was 146; permute: reordered rc/id declarations, if->ternary for Get9A9_4217B0, swapped rect_14c[3] store with rect_15c x/y stores; cleaned ternary parens). Left: register/scheduling differences.
 WIP_FUNC(0x5ACDD0)
 int C_tpnl_tim::Render_5ACDD0()
 {
-    int id;
     int rc[4];
+    int id;
     void* oldFont;
     double speed;
     char speedText[52];
@@ -502,11 +503,8 @@ int C_tpnl_tim::Render_5ACDD0()
             Hook_4A2140(id, speedText, 0x32);
         else
             sub_5FCE14(speedText, "%3.1f", speed);
-        if (g_6645c4->Get9A9_4217B0())
-            sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s) (%s)", h, m, s, speedText,
-                       GetString_4A2180(g_6645c4->Get9BE_4219E0() + 0x2bd0));
-        else
-            sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s)", h, m, s, speedText);
+        g_6645c4->Get9A9_4217B0() ? sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s) (%s)", h, m, s, speedText,
+                       GetString_4A2180(g_6645c4->Get9BE_4219E0() + 0x2bd0)) : sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s)", h, m, s, speedText);
         fmt = 0x20;
     }
     else
@@ -551,9 +549,9 @@ int C_tpnl_tim::Render_5ACDD0()
     rect_14c[0] = 0;
     rect_14c[1] = 0;
     rect_14c[2] = width_14 - 1;
-    rect_14c[3] = height_18 - 1;
     rect_15c.x = rect_l_90;
     rect_15c.y = rect_t_94;
+    rect_14c[3] = height_18 - 1;
     rect_15c.w = rect_l_90 + width_14 - 1;
     rect_15c.h = rect_t_94 + height_18 - 1;
     shown_draw_130 = draw_value_12c;

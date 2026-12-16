@@ -548,15 +548,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4596A0": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "different register roles and counters in both loops",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4556E0": {
   "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
   "parked": "2026-12-15",
@@ -787,15 +778,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "large body: frame layout, register picks, cross-jumps (see note)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4B7850": {
-  "file": "Source/ui/C_cluster_4B7720.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "hoisted lea edi,[esi+0xfc] between text load and test; cascades",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"

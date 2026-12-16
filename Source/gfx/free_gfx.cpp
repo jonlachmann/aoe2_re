@@ -536,6 +536,7 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x
 // differ (orig d in edi, w in esi as table counter, masked loop sp=esi,
 // s=ecx, rows in its own slot and fy in mask's home; ours d=esi). The shared
 // byte `c` reproduces the store/reload/`and 0xff` compare. permute: 206->191.
+// WIP: 132 instructions differ (was 139; permute: swapped d += x and acc = sx, swapped d += dstride and fy += ys, field pointer fp1; cleaned/inlined fp1 to sp->first). Left: register/scheduling differences.
 WIP_FUNC(0x445AC0)
 extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, Rect445E70* clip, int x, int y,
                                    int w, int h, int sbmp, unsigned char* sbits, Mask446090* mask,
@@ -569,8 +570,8 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, Rect445E70* c
     else
         d = (unsigned char*)((dheight - y - 1) * dstride);
     d += (int)dbits;
-    d += x;
     int acc = sx;
+    d += x;
     int i;
     if (!flipx) {
         for (i = 0; i < w; i++) {
@@ -637,8 +638,8 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, Rect445E70* c
             if (c != transp)
                 d[i] = c;
         }
-        d += dstride;
         fy += ys;
+        d += dstride;
     }
 }
 #endif

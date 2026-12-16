@@ -3969,6 +3969,7 @@ done:
 // plain source; callers only compare the result.
 // WIP: register roles: orig column-x hit in edi, the shared hit flag in ebx,
 // the row-y hit in memory; ours differ (shared flag tried; block-scoped hx/hy).
+// WIP: 99 instructions differ (was 150; permute: split reassigned hit into hit_s1 in loop, reordered x0/hx and y1/x0 declarations; cleaned pad). Left: register/scheduling differences.
 WIP_FUNC(0x4596A0)
 int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {
@@ -3978,8 +3979,8 @@ int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
         if (cols_7fc[i].f2a0 == 1) {
             int y0 = cols_7fc[i].f294 + fee8 + fdc4;
             int y1 = fe48 + y0;
-            int x0 = cols_7fc[i].f290 + fee4 + fdc0;
             int hx = 0;
+            int x0 = cols_7fc[i].f290 + fee4 + fdc0;
             if (x0 <= x && x <= x0 + fe4c)
                 hx = 1;
             if (y0 <= y && y <= y1)
@@ -3991,21 +3992,23 @@ int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
     }
     for (i = 0; i < rowCount_800; i++) {
         for (int r = 0; r < 5; r++) {
+            int hit_s1 = hit;
             for (int k = 0; k < 5; k++) {
                 int hy = 0;
                 if (rows_804[i].cell[r][k].kind_204 != 0) {
                     int y0 = rows_804[i].cell[r][k].f284 + fee8 + fdc4;
-                    int y1 = y0 + fe50;
                     int x0 = rows_804[i].cell[r][k].f280 + fee4 + fdc0;
+                    int y1 = y0 + fe50;
                     if (x0 <= x && x <= x0 + fe54)
-                        hit = 1;
+                        hit_s1 = 1;
                     if (y0 <= y && y <= y1)
                         hy = 1;
-                    if (hit == 1 && hy == 1)
+                    if (hit_s1 == 1 && hy == 1)
                         return (int)&rows_804[i].cell[r][k];
-                    hit = 0;
+                    hit_s1 = 0;
                 }
             }
+            hit = hit_s1;
         }
     }
     return 0;
