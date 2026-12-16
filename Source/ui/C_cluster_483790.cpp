@@ -1204,12 +1204,15 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 // WIP: 47 instructions differ (was 57; permute: swapped equality operands with comparison parens, moved bit declaration before occ). Left: remaining register/scheduling differences.
+// WIP: 44 instructions differ (was 47; permute: split reassigned loop i into i_s1, split reassigned b into b_s1, parens around moved, field ptr fp1; cleaned i_s1 dead init, fp1, parens). Left: register/scheduling differences.
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {
     int i;
-    for (i = 0; i < width; i++)
-        memset(mark[i], 1, height);
+    int i_s1;
+    for (i_s1 = 0; i_s1 < width; i_s1++)
+        memset(mark[i_s1], 1, height);
+    i = i_s1;
     for (int x = 0; x < width; x++) {
         for (int y = 0; y < width; y++) {
             if (!mark[x][y])
@@ -1217,12 +1220,13 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
             unsigned char b = block[x][y];
             if (!b)
                 continue;
+            unsigned char b_s1 = b;
             for (int p = 0; p < 8; p++) {
-                if ((b & 1) == 1) {
+                if ((b_s1 & 1) == 1) {
                     int cx = x;
                     int cy = y;
                     unsigned char dirs = 0;
-                    unsigned char bit = (b & 1) << p;
+                    unsigned char bit = (b_s1 & 1) << p;
                     unsigned char occ = levels[0][x][y].a != 0;
                     if (x < maxX && block[x + 1][y] == bit && (levels[0][x + 1][y].a != 0) == occ)
                         dirs = 4;
@@ -1270,8 +1274,9 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                     res[p + 1].b = (int)r;
                     res[p + 1].a++;
                 }
-                b >>= 1;
+                b_s1 >>= 1;
             }
+            b = b_s1;
         }
     }
 }

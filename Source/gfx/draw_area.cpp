@@ -1821,6 +1821,7 @@ void TDrawArea::FreeTables_4621F0()
 // reloaded into edi/ebx each row; ours keeps tmp in ebp. permute.py plateaus
 // at 85.
 // WIP: 47 instructions differ (was 51; permute: expanded y += v, swapped y = 0 before rect[1] += v, reordered o/b pointer declarations). Left: pixel-loop/x<0 clip register allocation.
+// WIP: 41 instructions differ (was 47; permute: expanded y = y + v to y += v, swapped rect[0] += v and x = 0, pre/post toggle col; cleaned parens around 0). Left: register/scheduling differences.
 WIP_FUNC(0x462250)
 void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
                                 TDrawArea* src2, TDrawArea* tmp, int level)
@@ -1842,7 +1843,7 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     if (rect[1] < 0) {
         int v = -rect[1];
         rect[1] = 0;
-        y = y + v;
+        y += v;
     }
     if (rect[2] > Width - 1)
         rect[2] = Width - 1;
@@ -1850,8 +1851,8 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
         rect[3] = Height - 1;
     if (x < 0) {
         int v = -x;
-        rect[0] += v;
         x = 0;
+        rect[0] += v;
     }
     if (y < 0) {
         int v = -y;
@@ -1876,7 +1877,7 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
             unsigned char* a = src->GetPixelPtr_460F80(rect[0], row);
             unsigned char* o = tmp->GetPixelPtr_460F80(rect[0], row);
             unsigned char* b = src2->GetPixelPtr_460F80(rect[0], row);
-            for (int col = rect[0]; col <= rect[2]; col++)
+            for (int col = rect[0]; col <= rect[2]; ++col)
                 *o++ = table[*a++][*b++];
         }
         src->Unlock_45FE10(0);
