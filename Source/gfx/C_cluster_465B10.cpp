@@ -1247,6 +1247,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
 // original; the row-0 copy is a loop (VC6 makes it rep movsd without a
 // movsb tail); the last-row loop indexes rows[nrows - 1].
 #pragma intrinsic(memset)
+// WIP: 76 instructions differ (was 79; permute: inlined nrows = field_24 reads, parenthesised k expressions; cleaned blank line). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4688C0)
 void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 {
@@ -1294,15 +1295,14 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
     }
     for (; n < cnt[0]; n++)
         pts[n] = rows[0][n];
-    int nrows = field_24;
-    int last = nrows - 1;
+    int last = field_24 - 1;
     int k;
     for (k = 1; k < last; k++)
         pts[n++] = rows[k][cnt[k] - 1];
-    for (k = cnt[nrows - 1] - 1; k >= 0; k--)
-        pts[n++] = rows[nrows - 1][k];
+    for (k = cnt[field_24 - 1] - 1; k >= 0; k--)
+        pts[n++] = rows[field_24 - 1][k];
     for (k = last; k >= 1; k--)
-        pts[n++] = rows[k][0];
+        pts[n++] = rows[(k)][0];
     for (int i = 0; i < n; i++) {
         if (i < n - 1)
             g_66db74->DrawLine_49F1C0(pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z, 0xff, 3);
