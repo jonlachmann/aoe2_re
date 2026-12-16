@@ -2141,6 +2141,7 @@ extern int g_74079C;
 extern int g_7407A0;
 extern char g_65E3C5;
 extern char g_65E3C7;
+// WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5D5210)
 void C_view::Preview_5D5210()
 {
@@ -2176,7 +2177,7 @@ void C_view::Preview_5D5210()
                 x1 = map->width - 1;
             y = fy;
             if (pass == 1)
-                y--;
+                --y;
             else if (pass == 2)
                 y++;
             if (y >= 0 && y < map->height)
@@ -2247,7 +2248,7 @@ void C_view::Preview_5D5210()
                 int n = t->num_objs;
                 for (k = 0; k < n; k++) {
                     ViewObject* o = t->objs[k];
-                    if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 4)) || o->f8->f16 == 0x27) {
+                    if ((o->f8->f16 == 0x1b && (o->f35 == 2 || 4 == o->f35)) || o->f8->f16 == 0x27) {
                         cnt2++;
                         break;
                     }
@@ -2257,8 +2258,8 @@ void C_view::Preview_5D5210()
                 break;
         } while (++pass < 3);
         short cnt3 = 0;
-        fy += 2;
         pass = 0;
+        fy += 2;
         do {
             x0 = fx0;
             y0 = fy;
@@ -2266,12 +2267,12 @@ void C_view::Preview_5D5210()
                 x0--;
             else if (pass == 2)
                 y0++;
-            x1 = x0 + 5;
+            y1 = y0 - 5;
             if (x0 < 0)
                 x0 = 0;
             if (x1 >= map->width)
                 x1 = map->width - 1;
-            y1 = y0 - 5;
+            x1 = x0 + 5;
             if (y1 < 0)
                 y1 = 0;
             if (y0 >= map->height)
@@ -2287,7 +2288,7 @@ void C_view::Preview_5D5210()
                     }
                 }
             }
-            if (cnt3 != 0)
+            if (0 != cnt3)
                 break;
         } while (++pass < 3);
         if (cnt0 > 0 || cnt1 > 0 || cnt2 > 0 || cnt3 > 0) {
@@ -2315,7 +2316,8 @@ place:
     short sx, sy;
     if (!Screen_5D6000((short)pk.x, (short)pk.y, &sx, &sy, 1))
         return;
-    m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
+    int tmp1 = pk.x;
+    m->Footprint_47AAE0(table_108, tmp1, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
         (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
         (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);

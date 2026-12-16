@@ -1339,12 +1339,16 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
 // WIP: logic complete; register/stack-slot allocation differs (original has a
 // 0x10 frame with n/max/nids in edi/ebp/ebx, ours 0xc with iy0 enregistered).
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// WIP: 236 instructions differ (was 254; permute: ternary->if for flag_1E8, swapped lx/ly margin stores, paren remove x0>x1 ternary; cleaned pads and if formatting). Left: register/scheduling differences.
 WIP_FUNC(0x49CF60)
 char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out, int max, int filter, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     this->filter_1FC = filter;
-    this->flag_1E8 = ((flags & 0x10) && this->hits_1DC != 0 && this->hitMax_1E4 > 0) ? 1 : 0;
+    if ((flags & 0x10) && this->hits_1DC != 0 && this->hitMax_1E4 > 0)
+        this->flag_1E8 = 1;
+    else
+        this->flag_1E8 = 0;
     this->useIds_1E9 = (flags >> 6) & 1;
     *n = 0;
     unsigned char point = (flags >> 5) & 1;
@@ -1363,14 +1367,14 @@ char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsig
         g_66E838 = x1;
         g_66E83C = y1;
         g_66E824 = (x0 < x1) ? x0 : x1;
-        g_66E820 = (x0 > x1) ? x0 : x1;
+        g_66E820 = x0 > x1 ? x0 : x1;
         g_66E82C = (y0 < y1) ? y0 : y1;
         g_66E828 = (y0 > y1) ? y0 : y1;
     }
     float lx, ly, hx, hy;
     if (this->useMargin_1EA) {
-        lx = g_66E824 - this->margin_1EC;
         ly = g_66E82C - this->margin_1EC;
+        lx = g_66E824 - this->margin_1EC;
         hx = g_66E820 + this->margin_1EC;
         hy = g_66E828 + this->margin_1EC;
     } else {

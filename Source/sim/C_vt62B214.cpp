@@ -40,6 +40,7 @@ C_vt62B214* Create_598360()
 // != 0) and `target != 0` before the 0x252 block (orig 0xBC3; the 0xD block's
 // target == 0 edge jumps to it, ours threads it to the Find_58A3C0 tail).
 // Dead `&actor` / `&target` takes: dropped, no change.
+// WIP: 235 instructions differ (was 268; permute: duplicated merged case bodies for 15/16/18/45/46/50, comm swaps f1c4!=0, owner==actor->owner and f35==4, paren remove v1c condition and paren restore outer; cleaned pads and case label formatting; restored outer paren). Left: register/scheduling differences.
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
@@ -50,7 +51,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
 
     if ((a8 == 1 || action == 3) && target != 0
         && (target->owner == actor->owner
-            || (actor->owner->v1c(target->owner->id) && target->owner->v1c(actor->owner->id)))
+            || ((actor->owner->v1c(target->owner->id) && target->owner->v1c(actor->owner->id))))
         && target->owner->id != 0 && target->state == 2 && target->master->type == 0x50
         && master->type == 0x46) {
         TlUnit62B214* u = target;
@@ -62,7 +63,16 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
                 if (t->action_type == 3 && t->f08 == 3 && (action == -1 || action == 3)) {
                     unsigned char bits = um->f200;
                     switch (master->object_group) {
-                    case 0: case 6: case 44: case 45: case 46: case 50: case 56:
+                    case 0: case 6: case 44: case 45:
+                        if (!(bits & 2)) continue;
+                        break;
+                    case 46:
+                        if (!(bits & 2)) continue;
+                        break;
+                    case 50:
+                        if (!(bits & 2)) continue;
+                        break;
+                    case 56:
                         if (!(bits & 2)) continue;
                         break;
                     case 12: case 36: case 47: case 57:
@@ -71,7 +81,10 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
                     case 4: case 19: case 59:
                         if (!(bits & 1)) continue;
                         break;
-                    case 18: case 43:
+                    case 18:
+                        if (!(bits & 8)) continue;
+                        break;
+                    case 43:
                         if (!(bits & 8)) continue;
                         break;
                     default:
@@ -91,7 +104,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
     if (action == 3 && (target == 0 || target->master->object_group != 0x14)) return 0;
     if (a8 == 2) return 0;
 
-    if (target != 0 && target->master->type == 0x50 && target->f1c4 != 0) target = target->f1c4;
+    if (target != 0 && target->master->type == 0x50 && 0 != target->f1c4) target = target->f1c4;
 
     if (actor != 0) {
         if (actor->f4c == 0x39 && target != 0 && target->state == 2
@@ -142,7 +155,13 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
             case 1:
                 want = 0x6d; alt = 0x232;
                 break;
-            case 0: case 15: case 16: case 17:
+            case 0: case 15:
+                want = 0x6d; alt = 0x44;
+                break;
+                case 16:
+                want = 0x6d; alt = 0x44;
+                break;
+                case 17:
                 want = 0x6d; alt = 0x44;
                 break;
             default:
@@ -162,7 +181,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
     }
 skip:
     if (target != 0) {
-        if (actor != 0 && target->owner == actor->owner && target->master->type == 0x50 && target->state == 0) {
+        if (actor != 0 && actor->owner == target->owner && target->master->type == 0x50 && target->state == 0) {
             int r1;
             int r2;
             int r3;
