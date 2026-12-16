@@ -443,7 +443,6 @@ extern char g_741f94[0x1000];
 extern char g_7519A0[0x1000];
 extern char g_7519C8[0x1000];
 extern char g_7519F0[0x1000];
-extern char g_751a18[0x1000];
 extern char g_75FC50[0x1000];
 extern char g_75FC54[0x1000];
 extern char g_75FF58[0x1000];
@@ -1033,7 +1032,6 @@ extern "C" void SyncGuestGlobals()
     memcpy(g_7519A0, im + 0x3519A0, 0x1000);
     memcpy(g_7519C8, im + 0x3519C8, 0x1000);
     memcpy(g_7519F0, im + 0x3519F0, 0x1000);
-    memcpy(g_751a18, im + 0x351A18, 0x1000);
     memcpy(g_75FC50, im + 0x35FC50, 0x1000);
     memcpy(g_75FC54, im + 0x35FC54, 0x1000);
     memcpy(g_75FF58, im + 0x35FF58, 0x1000);
