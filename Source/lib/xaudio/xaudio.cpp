@@ -19,20 +19,18 @@ struct XaRing {
 
 // 0x5F4100 out of address order on purpose: VC5 register roles for this tiny
 // body depend on the TU state before it; place it first (like 0x5F3A80).
-// WIP (wave 10, 11 -> 2): rd/wr locals and one `n` return fix the register
-// roles; left: VC5 emits size + wr - rd, the original size - rd + wr. Every
-// spelling (parens, (rd - wr), n += wr, int casts, wr + size - rd) gives the
-// same order; wr declared first or ~2045 dead pads between rd and wr: worse.
-WIP_FUNC(0x5F4100)
+// Matched with Scripts/permute (removed wr local; ordered r->wr_8 + (r->end_4 - r->base_0) - rd).
+// Dead pad local pad0 keeps the TU symbol counter unchanged for later XAudio MATCH_FUNCs.
+MATCH_FUNC(0x5F4100)
 int __cdecl XaRingUsed_5F4100(XaRing* r)
 {
+    int pad0 = 0;
     unsigned rd = r->rd_c;
-    unsigned wr = r->wr_8;
     unsigned n;
-    if (rd <= wr)
-        n = wr - rd;
+    if (rd <= r->wr_8)
+        n = r->wr_8 - rd;
     else
-        n = (r->end_4 - r->base_0) - rd + wr;
+        n = r->wr_8 + (r->end_4 - r->base_0) - rd;
     return n;
 }
 

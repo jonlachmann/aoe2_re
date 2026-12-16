@@ -1619,15 +1619,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5F4100": {
-  "file": "Source/lib/xaudio/xaudio.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "VC5 always orders size + wr - rd; 2 lines left",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x59A0C0": {
   "file": "Source/sim/C_vt62B308.cpp",
   "parked": "2026-12-15",
