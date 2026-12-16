@@ -102,7 +102,7 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 // 0x4A9680 tile objects); gates of the unit's player count as free. On
 // success the path is traced back by 0x4A9710 and *len gets the cost; when the
 // open list runs out (or the iteration budget) the closest tile is traced.
-// WIP (ours 4752 vs 4732 bytes, distance 622; was 914): logic checked
+// WIP (ours 4752 vs 4732 bytes, distance 567; was 914): logic checked
 // branch by branch (W9) and the block structure now follows the original:
 // - HeapPush's sift-up walks two indices (k and its parent p, both halved per
 //   step), not k/2 recomputed (fixed the loop shape).
@@ -114,15 +114,17 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 // - The gate search breaks out with `goto gateFound` (the loop exit falls
 //   into the per-site store, the entry test shares `bad`), and the map is
 //   re-read from +0x0C, not cached.
-// Remaining: the exhausted block (best push) lands right after the loop
-// (orig: after found, `jle exhausted; jmp top` at the loop bottom; source
-// position, goto loops and in-loop reached/found give the same layout); the
-// mask2 corner cases test the second neighbour as `mov edx,[..]; test ecx,edx`
-// cross-jumped into one tail before `bad` (ours: memory tests, `jne bad; jmp
-// ok`); ny is updated through eax in the direction switch (`mov eax,[ny];
-// dec eax; mov [ny],eax`, cases 1-6 laid out after the from-test) where ours
-// uses `dec [ny]`; frame 0x474 vs 0x478 (one dword slot fewer) and the
-// register/slot choices that follow (iter, cx/cy, the cost sum order).
+// - `if (n > 0) do {...} while (n > 0)` puts the exhausted block after found
+//   like the original (`while (n > 0)` lays it out right after the loop).
+// - Direction cases written out one per value (Rule 1): VC6 merges them back
+//   but ny then gets its eax piece (`mov eax,[ny]; dec eax; mov [ny],eax`).
+// - The current cost is read into g before the heuristic call (`g -= ...`).
+// Remaining: the mask2 corner cases test the second neighbour as
+// `mov edx,[..]; test ecx,edx` cross-jumped into one tail before `bad` (ours:
+// memory tests, `jne bad; jmp ok`); frame 0x474 vs 0x478 (one dword slot
+// fewer) and the register/slot choices that follow: iter is ebx in ours
+// (orig memory), cx stays in ebp so HeapDown's count CSE gets no register
+// (orig: ebp), the nc sum keeps c2 in a slot shared with nidx in the original.
 // local view kept: the unit/object slot and field views (the search is the
 // only body that uses slots +0x118/+0x14C/+0x28C on the unit).
 #define V83(n) virtual void v##n();
@@ -338,7 +340,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
     if (((S48F970Get*)u->owner_0c)->Get_48F970() == 1)
         budget = d * 2500 / 100;
     int cx, cy;
-    while (heap_count_ce62c > 0) {
+    if (heap_count_ce62c > 0) do {
         if (g_64d4c8 != -1 && iter > budget)
             break;
         if (iter > 20000)
@@ -386,20 +388,28 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             switch (dir) {
             case 0:
                 nx--;
-            case 7:
                 ny--;
                 break;
             case 1:
+                nx++;
+                break;
             case 2:
                 nx++;
                 break;
             case 3:
+                ny++;
+                break;
             case 4:
                 ny++;
                 break;
             case 5:
+                nx--;
+                break;
             case 6:
                 nx--;
+                break;
+            case 7:
+                ny--;
                 break;
             }
             {
@@ -418,7 +428,8 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                 goto next;
             {
             int step = sub_4A9630(cx, cy, nx, ny);
-            int g = cost_fe18[idx] - sub_4A9630(cx, cy, gx, gy);
+            int g = cost_fe18[idx];
+            g -= sub_4A9630(cx, cy, gx, gy);
             int nc = step + sub_4A9630(nx, ny, gx, gy) + g;
             int nidx = nx * 255 + ny;
             unsigned char nd;
@@ -609,7 +620,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             bit <<= 1;
         } while (dir < 8);
         iter++;
-    }
+    } while (heap_count_ce62c > 0);
     HeapPush(best.x, best.y, 0);
     if (path && !Trace_4A9710(u, sx, sy, path, a9, a10)) {
         path->count_0c = 0;
@@ -618,7 +629,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
     if (len)
         *len = (float)best.cost;
     return 0;
-reached:
+found:
     if (path && !Trace_4A9710(u, sx, sy, path, a9, a10)) {
         path->count_0c = 0;
         return 0;
@@ -626,7 +637,7 @@ reached:
     if (len)
         *len = (float)cost_fe18[cx * 255 + cy];
     return 1;
-found:
+reached:
     if (path && !Trace_4A9710(u, sx, sy, path, a9, a10)) {
         path->count_0c = 0;
         return 0;
