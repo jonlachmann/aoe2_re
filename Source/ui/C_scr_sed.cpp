@@ -2982,16 +2982,22 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 // 0x50A8A0 — child notify of the editor screen (vtable +0xC4): map-view picks
 // (codes 0x10, 0x11, 0x19, 0x1A, 0), the tab buttons, then the controls of the
 // current tab (+0x8D8 switch), then the Quit/Open/New save dialogs.
-// WIP: all paths decoded; ~1050 filtered diff lines (ours 11472 vs 11296 bytes).
+// WIP: 1911 instructions differ (was 2688; ~464 after masking relocs, was
+// ~1355). Fixed: the code-0 map-pick test reads app +0x1E0, not +0x1DC
+// (logic bug), and strcpy is inline (local #pragma intrinsic).
 // Remaining: (1) return layout - the original puts the exit right after the
-// code-0x10 path, every `return 1` jumps to one shared `mov eax,1` and the
-// trailing `return 0`s jump up to the top `xor eax,eax`; VC6 here emits each
-// `return 1` separately with the exit at the end (tried goto ret0/ret1 labels,
-// if(who){...} wrapper, ending in `return 1` - gotos wreck register allocation);
-// (2) case 3: the a98/a54 edit-box loop and the `sel ? sel-1 : 8` arms are laid
-// out of line in the original; (3) stack slots of the block-local temps
-// (original s18/s1c/s24/s28 shared by different temps); (4) case 1 size in ebx
-// (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
+// code-0x10 path, every `return 1` jumps to that path's `mov eax,1` and the
+// trailing `return 0`s jump up to the top `xor eax,eax`; VC6 here keeps the
+// last return-0 copy falling into the exit at the end, so dupB copies
+// `mov eax,1; jmp exit` back into every site (tried goto ret0/ret1 labels,
+// if(who){...} wrapper, the 0x10 body moved to the end behind a goto, a
+// trailing `return 0` after the NewSaveDialog block, the cjrev C2 tree);
+// (2) case 3: the a98/a54 edit-box loop and the `sel ? sel-1 : 8` arms are
+// laid out of line in the original; pick-area (e0c/e14) tails the original
+// keeps apart are cross-jumped here; (3) stack slots of the block-local
+// temps (original s18/s1c/s24/s28 shared by different temps); (4) case 1
+// size in ebx (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
+#pragma intrinsic(strcpy)
 WIP_FUNC(0x50A8A0)
 int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -3096,7 +3102,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             g_6645c4->slot_004(0, 0);
             return 1;
         }
-        if (code == 0 && g_6645c4->field_1DC == 5)
+        if (code == 0 && g_6645c4->field_1E0 == 5)
         {
             for (i = 0; i < SEDPL->sel_count_24c; i++)
                 pick_ids_838[i] = SEDPL->sels_1a8[i]->id_4;
@@ -4184,6 +4190,7 @@ done:
     return 0;
 #endif
 }
+#pragma function(strcpy)
 
 // 0x50D4C0 — scr_sed::draw: panel_ez draw, then bevel the strips above and
 // below the +0x908 map view when it fills the screen's width.
