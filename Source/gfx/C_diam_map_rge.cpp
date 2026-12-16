@@ -1030,24 +1030,22 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // keeps vy (not vx) in ebp; split/reordered index sums: same (120 lines).
 // W9-6: inline TileX/TileY getters (first part, index, or both) and `* 1.0f` /
 // `* 1.0` in the index are folded and CSE'd as well: 121.
+// WIP: 70 instructions differ (was 87; permute: comm swap vy/last_y, moved m=vy before bounds check, if->ternary step, comm swap fy addition; cleaned pads; kept (h+4) parens because removing loses gain). Left: register/scheduling differences.
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
 {
     DiamMapPlayer* p = player_fc;
     short vx = (short)p->view_x_168;
     short vy = (short)p->view_y_16c;
-    if (vx != last_x_150 || last_y_152 != vy) {
+    if (vx != last_x_150 || vy != last_y_152) {
+        short m = vy;
         if (vx < 0 || vx >= map_100->width_08 || vy < 0 || vy >= map_100->height_0c)
             return;
         DiamMapLine* l = &lines_130[width_134 - (short)p->view_x_168 + (short)p->view_y_16c - 1];
-        short m = vy;
         if (vx < vy)
             m = vx;
         short v;
-        if (l->step_20 < 1.0f)
-            v = (short)(m * l->step_20);
-        else
-            v = (short)(m * l->step_18);
+        v = l->step_20 < 1.0f ? (short)(m * l->step_20) : (short)(m * l->step_18);
         short span = l->span_00;
         short sx = spans_12c[span].x0 + (short)x_0c + v;
         short sy = y0_138 + (short)y_10 + span;
@@ -1059,7 +1057,7 @@ void C_diam_map_rge::DrawView_445270()
         float fy = sy;
         view_y0_11c = (int)(fy - h * tile_h_148);
         view_x1_120 = (int)(fx + (hw + 2) * tile_w_144);
-        view_y1_124 = (int)(fy + (h + 4) * tile_h_148);
+        view_y1_124 = (int)((h + 4) * tile_h_148 + fy);
         last_x_150 = vx;
         last_y_152 = vy;
     }

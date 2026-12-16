@@ -218,22 +218,23 @@ extern float g_628114;
 // W11: orig `mov di,ax` keeps cx (short) in edi across the second ftol and
 // x0 in ebp; x1 before cy, `x1 = cx; x1 += 3`: no change.
 // WIP: 82 instructions differ (was 99; permute: reordered x0/cy/x1/y0/x1 declarations, comm swap 0x1b == c, swapped cnt += 100/special = 1, map/n reorder; cleaned pad). Left: register allocation/scheduling differences.
+// WIP: 34 instructions differ (was 82; permute: split reassigned found into found_s1, reordered decls, comm swap 0xb==c, swapped x1/y1/y0 init order; cleaned redundant found=found_s1 restore; found_s1 init read kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
     T6280B4Unit* u = unit_08;
     short cx = (short)u->x_38;
     short cy = (short)u->y_3c;
-    short x1 = cx + 3;
     short y0 = cy - 3;
     short y1 = cy + 3;
+    short x1 = cx + 3;
     short x0 = cx - 3;
-    int me = u->player_0c->field_9c;
     T6280B4World* w = u->player_0c->world_8c;
-    int n = w->players_48;
-    T6280B4Map* map = w->map_34;
     float dist[9];
     int cnt[9];
+    T6280B4Map* map = w->map_34;
+    int me = u->player_0c->field_9c;
+    int n = w->players_48;
     int i;
     for (i = 0; i < n; i++) {
         cnt[i] = 0;
@@ -258,7 +259,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                 if (id == 0)
                     continue;
                 short c = o->proto_08->class_16;
-                if (c == 1 || c == 0x2a || c == 0xb || c == 0xe || c == 0x1e || c == 0x3a
+                if (c == 1 || c == 0x2a || 0xb == c || c == 0xe || c == 0x1e || c == 0x3a
                     || c == 3 || c == 0x34 || 0x1b == c || c == 0x27 || c == 0x31 || c == 0x25)
                     continue;
                 if (o->state_48 != 2)
@@ -287,20 +288,21 @@ int C_vt6280B4::PickEnemy_53D0E0()
         return 0;
     int best = -1;
     short found = 0;
+    short found_s1 = found;
     for (i = 1; i < n; i++) {
         if (cnt[i] > 0) {
-            found++;
+            found_s1++;
             best = i;
         }
     }
-    if (found == 0)
+    if (found_s1 == 0)
         return 0;
-    if (found == 1) {
+    if (found_s1 == 1) {
         if (best > 0)
             return unit_08->player_0c->world_8c->field_4c[best];
         return 0;
     }
-    if (found > 1) {
+    if (found_s1 > 1) {
         if (!special) {
             float m = g_628114;
             best = -1;

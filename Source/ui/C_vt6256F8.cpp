@@ -826,6 +826,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // ours compares memory. It also hoists the IsPlaying arg setup above the je.
 // `M() != ba0` and a goto-fresh form compile the same.
 // WIP: 80 instructions differ (was 82; permute: moved soundManager cache in same-civ arm, parenthesised p expression; cleaned pad/tmp1/parens).
+// WIP: 77 instructions differ (was 80; permute: if_negate_swap nested arms, temp tmp3 soundManager read, parens around field_ba0/snd; cleaned pad, redundant tmp1, parens and brace formatting; tmp3 kept because removing loses gain). Left: register/scheduling differences.
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {
@@ -856,21 +857,24 @@ int C_vt6256F8::PlayCivMusic_4F6610()
     default: return 0;
     }
     C_cluster_520CE0* snd;
-    if (field_ba0 == -1) {
-        field_ba0 = civ_drop_9c0[p]->M_4B2A90();
-        snd = g_6645c4->soundManager_90;
-    } else if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
+    if (!(field_ba0 == -1)) {
+        if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
+        C_cluster_520CE0* tmp3 = g_6645c4->soundManager_90;
         if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
             g_6645c4->soundManager_90->Stop_521720(sound_b9c);
             g_6645c4->soundManager_90->Release_521470(sound_b9c);
         }
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
-        snd = g_6645c4->soundManager_90;
+        snd = tmp3;
     } else {
         C_cluster_520CE0* tmp2 = g_6645c4->soundManager_90;
         if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c))
             return 0;
         snd = tmp2;
+    }
+    } else {
+        field_ba0 = civ_drop_9c0[p]->M_4B2A90();
+        snd = g_6645c4->soundManager_90;
     }
     sound_b9c = snd->LoadEx_521090((int)buf, 1, 0, 6);
     g_6645c4->soundManager_90->Play_5215F0(sound_b9c);
