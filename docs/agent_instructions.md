@@ -34,6 +34,7 @@ rule below exists to save them.
 | Is a register diff pure colour order? | the what-if allocator, `Scripts/c2/whatif/` (section "Register diffs: what-if first" below) |
 | x87 expression trees, ours vs original | `./venv/bin/python Scripts/x87tree.py 0xADDR SIZE --sp` vs `... 0xADDR build/vc6/<dir>/<File>.obj --sp` |
 | Which CRT function is this? | `./venv/bin/python Scripts/crt_ident.py [0xADDR]` -> data/crt_ident.json (band vs VC6 LIBC.LIB/LIBCMT.LIB objects; exact/near/fragment/thunk count as library); `lookup.py` shows it |
+| How are the WIP diffs distributed? | `./venv/bin/python Scripts/wip_report.py` (after a full match.py run) -> docs/wip_distribution.md: buckets by distance and share, per module, largest, big-and-close, restructuring candidates |
 | Permute one WIP body (random mutations) | `./venv/bin/python Scripts/permute/permute.py 0xADDR [--time 2h] [--jobs N] [--seed S]`; `--parked --max-diff 20 --time-each 30m`; `--report` (docs/permuter.md) |
 
 Data file shapes are in the `Scripts/lookup.py` docstring. Don't guess them in throwaway
