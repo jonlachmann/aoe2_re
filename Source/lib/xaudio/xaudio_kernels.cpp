@@ -1,0 +1,480 @@
+// xaudio_kernels — the XAudio bodies left after the main pass (xaudio.cpp):
+// Layer III scale factors / Huffman decode / requantisation, Layer I/II
+// sample decode, and the x87 IMDCT / DCT-32 kernels.
+// Prebuilt third-party lib built with VC5 (see xaudio.cpp); match.py compiles
+// this directory with refs/vc5. Layouts are local views (same offsets as the
+// XaL3/XaGr views in xaudio.cpp).
+#include "Function.hpp"
+
+#ifndef MATCHED_NATIVE
+struct XkBits;
+struct XkGr {                     // granule/channel side info (0x148 bytes)
+    int len_0;                    // +0x00 part2_3_length
+    int part2_4;                  // +0x04 scale-factor bits read
+    int bigv_8;                   // +0x08 big_values
+    int gain_c;                   // +0x0C global_gain
+    unsigned sfc_10;              // +0x10 scalefac_compress
+    int win_14;                   // +0x14 window_switching_flag
+    int type_18;                  // +0x18 block type
+    int mixed_1c;                 // +0x1C mixed block
+    int tsel_20[3];               // +0x20 table_select
+    int subgain_2c[3];            // +0x2C subblock_gain
+    int r0_38;                    // +0x38 region0_count
+    int r1_3c;                    // +0x3C region1_count
+    int reg1_40;                  // +0x40 region1 start
+    int reg2_44;                  // +0x44 region2 start
+    int pre_48;                   // +0x48 preflag
+    int sfs_4c;                   // +0x4C scalefac_scale
+    int c1t_50;                   // +0x50 count1table_select
+    int sfs_54[13][3];            // +0x54 short-block scale factors
+    int sfl_f0[22];               // +0xF0 long-block scale factors
+};
+struct XkL3 {
+    char hdr[0x40];               // +0x000 header, main_data_begin
+    int scfsi_40[2][4];           // +0x040
+    XkGr gr[2][2];                // +0x060
+    int f580;                     // +0x580 granules
+    int ms_584;                   // +0x584
+    int is_588;                   // +0x588 intensity stereo
+};
+extern unsigned __cdecl sub_5F32C0(XkBits* b, int n);
+extern unsigned char g_637e08[][6];
+extern unsigned char g_638a08[][6];
+extern int g_637ce8[][4];
+extern int g_637d18[][4];
+extern int g_635d00[][2];
+
+// 0x5F50C0 — Layer III scale factors, MPEG-1 (scfsi reuse from granule 0).
+WIP_FUNC(0x5F50C0)
+void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
+{
+    XkGr* g = &s->gr[gr][ch];
+    int slen1 = g_635d00[g->sfc_10][0];
+    int slen2 = g_635d00[g->sfc_10][1];
+    if (g->win_14 != 0 && g->type_18 == 2) {
+        if (g->mixed_1c != 0) {
+            g->sfl_f0[0] = sub_5F32C0(b, slen1);
+            g->sfl_f0[1] = sub_5F32C0(b, slen1);
+            g->sfl_f0[2] = sub_5F32C0(b, slen1);
+            g->sfl_f0[3] = sub_5F32C0(b, slen1);
+            g->sfl_f0[4] = sub_5F32C0(b, slen1);
+            g->sfl_f0[5] = sub_5F32C0(b, slen1);
+            g->sfl_f0[6] = sub_5F32C0(b, slen1);
+            g->sfl_f0[7] = sub_5F32C0(b, slen1);
+            g->sfs_54[3][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[3][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[3][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[4][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[4][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[4][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[5][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[5][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[5][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[6][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[6][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[6][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[7][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[7][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[7][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[8][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[8][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[8][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[9][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[9][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[9][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[10][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[10][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[10][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[11][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[11][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[11][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
+            g->part2_4 = 17 * slen1 + 18 * slen2;
+        } else {
+            g->sfs_54[0][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[0][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[0][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[1][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[1][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[1][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[2][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[2][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[2][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[3][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[3][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[3][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[4][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[4][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[4][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[5][0] = sub_5F32C0(b, slen1);
+            g->sfs_54[5][1] = sub_5F32C0(b, slen1);
+            g->sfs_54[5][2] = sub_5F32C0(b, slen1);
+            g->sfs_54[6][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[6][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[6][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[7][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[7][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[7][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[8][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[8][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[8][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[9][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[9][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[9][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[10][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[10][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[10][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[11][0] = sub_5F32C0(b, slen2);
+            g->sfs_54[11][1] = sub_5F32C0(b, slen2);
+            g->sfs_54[11][2] = sub_5F32C0(b, slen2);
+            g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
+            g->part2_4 = 18 * (slen1 + slen2);
+        }
+    } else if (gr == 0) {
+        g->sfl_f0[0] = sub_5F32C0(b, slen1);
+        g->sfl_f0[1] = sub_5F32C0(b, slen1);
+        g->sfl_f0[2] = sub_5F32C0(b, slen1);
+        g->sfl_f0[3] = sub_5F32C0(b, slen1);
+        g->sfl_f0[4] = sub_5F32C0(b, slen1);
+        g->sfl_f0[5] = sub_5F32C0(b, slen1);
+        g->sfl_f0[6] = sub_5F32C0(b, slen1);
+        g->sfl_f0[7] = sub_5F32C0(b, slen1);
+        g->sfl_f0[8] = sub_5F32C0(b, slen1);
+        g->sfl_f0[9] = sub_5F32C0(b, slen1);
+        g->sfl_f0[10] = sub_5F32C0(b, slen1);
+        g->sfl_f0[11] = sub_5F32C0(b, slen2);
+        g->sfl_f0[12] = sub_5F32C0(b, slen2);
+        g->sfl_f0[13] = sub_5F32C0(b, slen2);
+        g->sfl_f0[14] = sub_5F32C0(b, slen2);
+        g->sfl_f0[15] = sub_5F32C0(b, slen2);
+        g->sfl_f0[16] = sub_5F32C0(b, slen2);
+        g->sfl_f0[17] = sub_5F32C0(b, slen2);
+        g->sfl_f0[18] = sub_5F32C0(b, slen2);
+        g->sfl_f0[19] = sub_5F32C0(b, slen2);
+        g->sfl_f0[20] = sub_5F32C0(b, slen2);
+        g->sfl_f0[21] = 0;
+        g->part2_4 = 11 * slen1 + 10 * slen2;
+    } else {
+        XkGr* g0 = &s->gr[0][ch];
+        if (s->scfsi_40[ch][0] != 0) {
+            g->sfl_f0[0] = g0->sfl_f0[0];
+            g->sfl_f0[1] = g0->sfl_f0[1];
+            g->sfl_f0[2] = g0->sfl_f0[2];
+            g->sfl_f0[3] = g0->sfl_f0[3];
+            g->sfl_f0[4] = g0->sfl_f0[4];
+            g->sfl_f0[5] = g0->sfl_f0[5];
+            g->part2_4 = 0;
+        } else {
+            g->sfl_f0[0] = sub_5F32C0(b, slen1);
+            g->sfl_f0[1] = sub_5F32C0(b, slen1);
+            g->sfl_f0[2] = sub_5F32C0(b, slen1);
+            g->sfl_f0[3] = sub_5F32C0(b, slen1);
+            g->sfl_f0[4] = sub_5F32C0(b, slen1);
+            g->sfl_f0[5] = sub_5F32C0(b, slen1);
+            g->part2_4 = 6 * slen1;
+        }
+        if (s->scfsi_40[ch][1] != 0) {
+            g->sfl_f0[6] = g0->sfl_f0[6];
+            g->sfl_f0[7] = g0->sfl_f0[7];
+            g->sfl_f0[8] = g0->sfl_f0[8];
+            g->sfl_f0[9] = g0->sfl_f0[9];
+            g->sfl_f0[10] = g0->sfl_f0[10];
+        } else {
+            g->sfl_f0[6] = sub_5F32C0(b, slen1);
+            g->sfl_f0[7] = sub_5F32C0(b, slen1);
+            g->sfl_f0[8] = sub_5F32C0(b, slen1);
+            g->sfl_f0[9] = sub_5F32C0(b, slen1);
+            g->sfl_f0[10] = sub_5F32C0(b, slen1);
+            g->part2_4 += 5 * slen1;
+        }
+        if (s->scfsi_40[ch][2] != 0) {
+            g->sfl_f0[11] = g0->sfl_f0[11];
+            g->sfl_f0[12] = g0->sfl_f0[12];
+            g->sfl_f0[13] = g0->sfl_f0[13];
+            g->sfl_f0[14] = g0->sfl_f0[14];
+            g->sfl_f0[15] = g0->sfl_f0[15];
+        } else {
+            g->sfl_f0[11] = sub_5F32C0(b, slen2);
+            g->sfl_f0[12] = sub_5F32C0(b, slen2);
+            g->sfl_f0[13] = sub_5F32C0(b, slen2);
+            g->sfl_f0[14] = sub_5F32C0(b, slen2);
+            g->sfl_f0[15] = sub_5F32C0(b, slen2);
+            g->part2_4 += 5 * slen2;
+        }
+        if (s->scfsi_40[ch][3] != 0) {
+            g->sfl_f0[16] = g0->sfl_f0[16];
+            g->sfl_f0[17] = g0->sfl_f0[17];
+            g->sfl_f0[18] = g0->sfl_f0[18];
+            g->sfl_f0[19] = g0->sfl_f0[19];
+            g->sfl_f0[20] = g0->sfl_f0[20];
+        } else {
+            g->sfl_f0[16] = sub_5F32C0(b, slen2);
+            g->sfl_f0[17] = sub_5F32C0(b, slen2);
+            g->sfl_f0[18] = sub_5F32C0(b, slen2);
+            g->sfl_f0[19] = sub_5F32C0(b, slen2);
+            g->sfl_f0[20] = sub_5F32C0(b, slen2);
+            g->part2_4 += 5 * slen2;
+        }
+        g->sfl_f0[21] = 0;
+    }
+}
+
+// 0x5F5A20 — Layer III scale factors, MPEG-2 LSF (mpg123 III_get_scale_factors_2).
+WIP_FUNC(0x5F5A20)
+void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
+{
+    int k = 0;
+    XkGr* g = &s->gr[0][ch];
+    int is;
+    unsigned char* tab;
+    int i, j;
+    if (ch == 1 && s->is_588 != 0) {
+        tab = g_638a08[g->sfc_10 >> 1];
+        is = 1;
+    } else {
+        is = 0;
+        tab = g_637e08[g->sfc_10];
+    }
+    g->part2_4 = 0;
+    g->pre_48 = tab[4];
+    if (g->type_18 == 2) {
+        if (g->mixed_1c != 0)
+            return;
+        int* nr = g_637d18[is * 9 + tab[5]];
+        for (i = 0; i < 4; i++) {
+            int slen = tab[i];
+            int num = nr[i];
+            if (slen != 0) {
+                for (j = 0; j < num; j += 3) {
+                    g->sfs_54[k][0] = sub_5F32C0(b, slen);
+                    g->sfs_54[k][1] = sub_5F32C0(b, slen);
+                    g->sfs_54[k][2] = sub_5F32C0(b, slen);
+                    k++;
+                }
+                g->part2_4 += num * slen;
+            } else {
+                for (j = 0; j < num; j += 3) {
+                    g->sfs_54[k][0] = g->sfs_54[k][1] = g->sfs_54[k][2] = 0;
+                    k++;
+                }
+            }
+        }
+        g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
+    } else {
+        int* nr = g_637ce8[is * 9 + tab[5]];
+        for (i = 0; i < 4; i++) {
+            int slen = tab[i];
+            int num = nr[i];
+            if (slen != 0) {
+                for (j = 0; j < num; j++)
+                    g->sfl_f0[k++] = sub_5F32C0(b, slen);
+                g->part2_4 += num * slen;
+            } else {
+                for (j = 0; j < num; j++)
+                    g->sfl_f0[k++] = 0;
+            }
+        }
+        g->sfl_f0[21] = 0;
+    }
+}
+
+struct XkQuant {                  // quantiser class (16 bytes)
+    int f0[4];
+};
+struct XkAlloc {                  // allocation table row set
+    int nbits_0;                  // +0x00
+    XkQuant q_4[16];              // +0x04 per allocation index
+};
+struct XkL2Sb {                   // per-subband (0x16C bytes)
+    XkAlloc* alloc_0;             // +0x000 allocation table
+    int bits_4[2];                // +0x004 allocation per channel
+    XkQuant q_c[2];               // +0x00C quantiser per channel
+    int scfsi_2c[2];              // +0x02C scale-factor select
+    float sf_34[2][3];            // +0x034 scale factors
+    float smp_4c[2][12][3];          // +0x04C dequantised samples
+};
+struct XkL2 {                     // Layer I/II state
+    char hdr[0x1c];               // +0x000 header
+    int mode_1c;                  // +0x01C
+    char hdr_20[0x10];            // +0x020
+    int jsbound_30;               // +0x030
+    int sblimit_34;               // +0x034
+    XkL2Sb sb[32];                // +0x038
+    float out_2db8[2][32];        // +0x2DB8 synthesis input per channel
+};
+struct XkSynth {                  // polyphase synthesis state (XaSynth in xaudio.cpp)
+    int f0;                       // +0x00
+    int f4;                       // +0x04
+    int f8;                       // +0x08
+    float* in_c;                  // +0x0C
+    float* b_10;                  // +0x10
+    int shift_14;                 // +0x14 down-sampling shift
+};
+extern void __cdecl sub_5F1ED0(XkSynth* s);
+
+extern float g_631850[];
+
+#define XK_SF(c) \
+    switch (p->scfsi_2c[c]) { \
+    case 0: \
+        p->sf_34[c][0] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][1] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        break; \
+    case 1: \
+        p->sf_34[c][0] = p->sf_34[c][1] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        break; \
+    case 2: \
+        p->sf_34[c][0] = p->sf_34[c][1] = p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        break; \
+    case 3: \
+        p->sf_34[c][0] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][1] = p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        break; \
+    }
+
+// 0x5F74C0 — Layer II scale factors (per channel, by scfsi), and the
+// quantiser class for each allocated subband.
+MATCH_FUNC(0x5F74C0)
+void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
+{
+    XkL2Sb* p = l->sb;
+    int sb;
+    switch (l->mode_1c) {
+    case 0:
+    case 2:
+        for (sb = 0; sb < l->sblimit_34; sb++, p++) {
+            if (p->bits_4[0] != 0) {
+                XK_SF(0)
+                p->q_c[0] = p->alloc_0->q_4[p->bits_4[0]];
+            }
+            if (p->bits_4[1] != 0) {
+                XK_SF(1)
+                p->q_c[1] = p->alloc_0->q_4[p->bits_4[1]];
+            }
+        }
+        break;
+    case 1:
+        for (sb = 0; sb < l->jsbound_30; sb++, p++) {
+            if (p->bits_4[0] != 0) {
+                XK_SF(0)
+                p->q_c[0] = p->alloc_0->q_4[p->bits_4[0]];
+            }
+            if (p->bits_4[1] != 0) {
+                XK_SF(1)
+                p->q_c[1] = p->alloc_0->q_4[p->bits_4[1]];
+            }
+        }
+        for (sb = l->jsbound_30; sb < l->sblimit_34; sb++, p++) {
+            if (p->bits_4[0] != 0) {
+                XK_SF(0)
+                p->q_c[0] = p->alloc_0->q_4[p->bits_4[0]];
+                XK_SF(1)
+                p->q_c[1] = p->alloc_0->q_4[p->bits_4[0]];
+            }
+        }
+        break;
+    case 3:
+        for (sb = 0; sb < l->sblimit_34; sb++, p++) {
+            if (p->bits_4[0] != 0) {
+                XK_SF(0)
+                p->q_c[0] = p->alloc_0->q_4[p->bits_4[0]];
+            }
+        }
+        break;
+    }
+}
+
+// 0x5F8460 — Layer I/II: feed 36 sample slots per subband through the
+// synthesis filter (mono mix when both outputs are the same synth).
+WIP_FUNC(0x5F8460)
+void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
+{
+    int shift;
+    int i, j, sb, ch;
+    if (left != 0)
+        shift = left->shift_14;
+    else
+        shift = right->shift_14;
+    if (shift != 0) {
+        int lim = 32 >> shift;
+        if (l->sblimit_34 > lim)
+            l->sblimit_34 = lim;
+    }
+    if (left != 0 && right != 0) {
+        left->in_c = l->out_2db8[0];
+        if (left == right) {
+            for (i = l->sblimit_34; i < 32; i++)
+                left->in_c[i] = 0;
+            for (i = 0; i < 12; i++) {
+                for (j = 0; j < 3; j++) {
+                    float* o = left->in_c;
+                    XkL2Sb* p = l->sb;
+                    for (sb = 0; sb < l->sblimit_34; sb++, p++) {
+                        float v;
+                        if (p->bits_4[0] != 0)
+                            v = p->smp_4c[0][i][j];
+                        else
+                            v = 0.0f;
+                        if (p->bits_4[1] != 0)
+                            v += p->smp_4c[1][i][j];
+                        *o++ = v * 0.5f;
+                    }
+                    sub_5F1ED0(left);
+                }
+            }
+            return;
+        }
+        right->in_c = l->out_2db8[1];
+        for (i = l->sblimit_34; i < 32; i++) {
+            right->in_c[i] = 0;
+            left->in_c[i] = 0;
+        }
+        for (i = 0; i < 12; i++) {
+            for (j = 0; j < 3; j++) {
+                float* o1 = right->in_c;
+                float* o0 = left->in_c;
+                XkL2Sb* p = l->sb;
+                for (sb = 0; sb < l->sblimit_34; sb++) {
+                    if (p->bits_4[0] != 0)
+                        *o0++ = p->smp_4c[0][i][j];
+                    else
+                        *o0++ = 0;
+                    if (p->bits_4[1] != 0)
+                        *o1++ = p->smp_4c[1][i][j];
+                    else
+                        *o1++ = 0;
+                    p++;
+                }
+                sub_5F1ED0(left);
+                sub_5F1ED0(right);
+            }
+        }
+        return;
+    }
+    if (left != 0) {
+        ch = 0;
+    } else {
+        left = right;
+        ch = 1;
+    }
+    left->in_c = l->out_2db8[0];
+    for (i = l->sblimit_34; i < 32; i++)
+        left->in_c[i] = 0;
+    for (i = 0; i < 12; i++) {
+        for (j = 0; j < 3; j++) {
+            XkL2Sb* p = l->sb;
+            float* o = left->in_c;
+            for (sb = 0; sb < l->sblimit_34; sb++) {
+                if (p->bits_4[ch] != 0)
+                    *o++ = p->smp_4c[ch][i][j];
+                else
+                    *o++ = 0;
+                p++;
+            }
+            sub_5F1ED0(left);
+        }
+    }
+}
+#endif
