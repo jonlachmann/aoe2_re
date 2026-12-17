@@ -3855,6 +3855,7 @@ public:
 // original keeps x0 in ebp through phase 1 (`lea edx,[ebp-1]`) and xs[0] in
 // esi, reloading ys[0] after CanReach; ours splits x0 (`dec ebp`) and caches
 // both cursors (xs[0] ebp, ys[0] esi).
+// WIP: 128 instructions differ (was 132; permute: moved s decl before side-if and ys[1]=ys[0] after side-if kept for gain; repaired invalid pre-switch tx/ty reads and restored count-- at loop top). Left: register/scheduling differences.
 WIP_FUNC(0x4923D0)
 char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
 {
@@ -3901,7 +3902,7 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
         found = 1;
     }
     xs[1] = xs[0];
-    ys[1] = ys[0];
+    int s = 0;
     if (side == 2 || side == 0) {
         dirs[0] = 0;
         dirs[1] = 1;
@@ -3909,7 +3910,7 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
         dirs[0] = 2;
         dirs[1] = 3;
     }
-    int s = 0;
+    ys[1] = ys[0];
     do {
         count--;
         switch (dirs[s]) {
