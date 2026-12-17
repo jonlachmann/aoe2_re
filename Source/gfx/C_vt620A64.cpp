@@ -3857,7 +3857,10 @@ int C_vt620A64::Index_472440(int id)
 }
 
 // 0x472470 — grow the unit arrays (+0xD8 ids, +0xDC records, +0x3A0 floats)
-// to n entries. WIP: logic and the new[] ctor loop match; the two Reset loops
+// to n entries. logic-check 2026-12-17: fields/imms flags are false positives;
+// original base +0x14 and ours +0x8 have matching shifted store displacements
+// (-0x44.. vs -0x38..), and the -1 immediates land at the same record fields.
+// WIP: logic and the new[] ctor loop match; the two Reset loops
 // differ: orig keeps -1 in edx for +4/+8 in the copy-tail loop and bases the
 // record pointer at +0x14 (ours +8, -1 immediates). Tried chained/param/local
 // -1, Reset(int) — no fix. Also the `vals == 0` fail block and the new[] fail
