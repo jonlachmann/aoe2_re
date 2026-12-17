@@ -4194,6 +4194,7 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
 #endif
 // WIP: 140 instructions differ (was 175; permute: decl reorders, expanded id -= 0x14, temp tmp1, ++i, paren remove sel condition, comm swap 10==f17c4, swapped flag declaration/List call; cleaned pads, tmp1, paren around 0x14). Left: register/scheduling differences.
+// WIP: 138 instructions differ (was 140; permute: moved int n decl before bt->overrideId2_144 and field pointer fp1 for f121c->f0 kept for gain; cleaned neutral tmp1). Left: register/scheduling differences.
 WIP_FUNC(0x4E6C30)
 void C_scr_game::M_4E6C30()
 {
@@ -4234,8 +4235,8 @@ void C_scr_game::M_4E6C30()
                                             obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
                     C_tpnl_btn* bt = btn_1074[k];
                     bt->overrideId1_140 = 0x71;
-                    bt->overrideId2_144 = f1220[i].idx_4;
                     int n = 0;
+                    bt->overrideId2_144 = f1220[i].idx_4;
                     for (int q = 0; q < sel->queue_n_1e2; q++)
                         if (sel->queue_1dc[q].type == obj->id_10)
                             n += sel->queue_1dc[q].count;
@@ -4278,11 +4279,12 @@ void C_scr_game::M_4E6C30()
                             sub_5F90B0(f121c);
                         f121c = (SRec1224*)sub_5F8FF0(1, 0x28);
                         if (f121c) {
+                            int* fp1 = &f121c->f0;
                             short k0, a0, k1, a1, k2, a2;
                             count_1230 = 1;
                             player->tech_102c->Costs_59088F(t, &k0, &a0, &k1, &a1, &k2, &a2);
                             f121c->idx_4 = t;
-                            f121c->f0 = game_1200->tech_1f4->recs[t].f0;
+                            (*fp1) = game_1200->tech_1f4->recs[t].f0;
                             f121c->f6 = game_1200->tech_1f4->recs[t].w2c;
                             f121c->f8 = k0;
                             f121c->fc = a0;
