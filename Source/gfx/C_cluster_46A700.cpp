@@ -226,6 +226,29 @@ extern unsigned g_621880;
 // 0x4A6930 — 0x34-byte order-list holder initialiser (body in
 // ui/C_cluster_4A6990.cpp).
 #include "ui/S4A6930.hpp"
+// +0x88 and +0x98 are sub-objects cleared by inline members: their stores go
+// through another base, so C2's scheduler chains them to the later `this`
+// stores and the FLT_MAX / `push 0x34` loads land where the original has them.
+struct Q488160_88 {
+    int a, b, c, d;
+    void Clear() { a = 0; b = 0; c = 0; d = 0; }
+};
+struct R488160_98 {
+    float radius_98, period_9c;   // +0x98/+0x9C
+    int f_a0;                     // +0xA0
+    float f_a4;                   // +0xA4
+    S4A6930* list_a8;             // +0xA8 order list
+    int flags_ac;                 // +0xAC
+    void Reset()
+    {
+        radius_98 = 3.402823466e+38F;
+        period_9c = 3.402823466e+38F;
+        f_a0 = 0;
+        f_a4 = 3.402823466e+38F;
+        list_a8 = 0;
+        flags_ac = 0;
+    }
+};
 class B46A700_488160 {
 public:
     B46A700_488160();
@@ -241,12 +264,8 @@ public:
     S488310 vec_58;               // +0x58
     int f_64, f_68, f_6c, f_70, f_74, f_78, f_7c;   // +0x64..+0x78
     int f_80, f_84;               // +0x80
-    int f_88, f_8c, f_90, f_94;   // +0x88..+0x94
-    float f_98, f_9c;             // +0x98/+0x9C
-    int f_a0;                     // +0xA0
-    float f_a4;                   // +0xA4
-    S4A6930* a8;                  // +0xA8 order list
-    int f_ac;                     // +0xAC
+    Q488160_88 q_88;              // +0x88..+0x94
+    R488160_98 r_98;              // +0x98..+0xAC
     int f_b0, f_b4, f_b8;         // +0xB0..+0xB8
     void* self_bc;                // +0xBC
     void* self_c0;                // +0xC0
@@ -344,7 +363,7 @@ C_vt620A64_46A700::C_vt620A64_46A700()
 // to FLT_MAX, allocate the +0xA8 order list (0x34 bytes), install vtable
 // 0x6218FC at the end, then run the 0x488380 setup with the two axis vectors
 // (1,0,0)/(0,1,0) and flag 1.
-WIP_FUNC(0x488160)
+MATCH_FUNC(0x488160)
 B46A700_488160::B46A700_488160()
 {
     pos_04a = 0; pos_04b = 0; pos_04c = 0;
@@ -357,23 +376,18 @@ B46A700_488160::B46A700_488160()
     vec_58.Init_488310(0, 0, 0);
     f_64 = 0; f_68 = 0; f_6c = 0; f_70 = 0; f_74 = 0; f_78 = 0; f_7c = 0;
     f_80 = 0; f_84 = 0;
-    f_88 = 0; f_8c = 0; f_90 = 0; f_94 = 0;
-    f_98 = 3.402823466e+38F;
-    f_9c = 3.402823466e+38F;
-    f_a0 = 0;
-    f_a4 = 3.402823466e+38F;
-    a8 = 0;
-    f_ac = 0;
+    q_88.Clear();
+    r_98.Reset();
     f_b0 = 0; f_b4 = 0; f_b8 = 0;
     *(int*)this = 0x6218fc;
     S4A6930* p = new S4A6930;
-    a8 = p;
+    r_98.list_a8 = p;
     Vector3 a;
     Vector3 b;
     a.x = 1.0f; a.y = 0.0f; a.z = 0.0f;
     b.x = 0.0f; b.y = 1.0f; b.z = 0.0f;
     M_488380(a, b, 1);
-    { unsigned int* p = (unsigned int*)&f_ac; *p |= g_621880; }
+    { unsigned int* p = (unsigned int*)&r_98.flags_ac; *p |= g_621880; }
 }
 S4A6930::S4A6930()
 {
