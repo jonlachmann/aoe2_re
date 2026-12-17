@@ -8530,6 +8530,8 @@ int C_scr_sed::ReadCondition_518950(TSedTrig* c)
 // W7-6: ours expands strcmp with buf in eax (cmp dl,[esi]); the original's
 // template has buf in esi and g in edi. Swapped args, !strcmp, &buf[0]: same.
 // WIP: 30 instructions differ (was 48; permute: duplicated merged case 16 body, parenthesised SEDCTL(field_e44)->M_4B29F0() call). Left: earlier register/template diff below.
+// 2026-12-17 prio hits: e (86) must rise over the four strcmp temps (108); a t = e copy per iteration or
+// before the loop coalesces (86); guided_search --prio: no move.
 WIP_FUNC(0x518C20)
 int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
 {

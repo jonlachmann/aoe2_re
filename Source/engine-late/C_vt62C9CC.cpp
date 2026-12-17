@@ -2898,6 +2898,9 @@ done:
 extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
 extern char* __cdecl strtok_5FE735(char* s, const char* delim);
 #ifndef MATCHED_NATIVE
+// 2026-12-17 prio hits: competitor o (loop-1 cursor, 36 t270) vs pl (36 t253); 8 tries (re-assign pl / players_4c
+// re-read: CSE temp, same tie; o++ in the test: both 38; index loops: code moves). Moving count = 0 after
+// the o init flips it (pl 50) but the store breaks the CSE (13). Log: build/study/prio_hits_log.txt.
 WIP_FUNC(0x5CF1F0)
 void C_TribeWorld::SaveExplore_5CF1F0(char* name)
 {

@@ -1509,6 +1509,8 @@ void C_vt621F6C::Present_4A0C90()
 // WIP: register roles only (orig: this in ebp, alt/ctrl in edi/ebx, a4 read
 // from the stack until after the child loop; ours keeps a4 in ebp and this
 // spilled). Same family as 0x4A15B0. Tried a post-loop a4 copy.
+// 2026-12-17 prio hits: this is split after pass 0 (piece 52 vs ctrl 50 in pass 1); 6 source forms (t both
+// arms, parent local, one r, inverted tab test, node local): no move.
 WIP_FUNC(0x4A1500)
 int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 {

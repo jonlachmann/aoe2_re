@@ -4604,6 +4604,8 @@ void C_scr_game::HistoryReset_4E7C60(int mode)
 // (prio -82, live through the 22-block type chain) colours after it; then
 // idx gets ebp, this ebx and #2 (w=1) loses ebx. Same idx-vs-this/id order
 // problem as 0x4E7A80. Tried `++idx == n`, id reused as the 2nd loop counter.
+// 2026-12-17 prio hits: id (6) must fall under idx and this (-82, live through the type chain);
+// guided_search --prio (56 compiles, competitor sites too): no move.
 WIP_FUNC(0x4E7CA0)
 SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
 {

@@ -73,6 +73,8 @@ public:
     C_pnl_btn* f_800;             // +0x800 back button
     C_vt621F6C* f_804;            // +0x804
 };
+// 2026-12-17 prio hits: the L135 temp (42, ebx) must rise over the L125 temp (48, ebp) that holds the
+// zero constant's role; guided_search --prio (72 compiles, competitor sites too): no move.
 WIP_FUNC(0x4EA260)
 C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
 {

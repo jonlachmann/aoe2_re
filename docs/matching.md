@@ -1895,3 +1895,22 @@ What this means for the remaining hits:
   the range), i.e. from where a return or a test sits, not from spelling.
 - A forced priority is a diagnosis, not a target value: in 0x4B5320 the search reached s = 55 (the forced value)
   and still had blk 12, because the same edit moved src too. Read the competitor's priority after each edit.
+
+### Prio hits, round 2 (2026-12-17): flip the order against the competitor
+The 11 single-range hits of docs/prio_scan.md were worked against their competitor (docs/c2_tools.md "usediff and
+the competitor order"; every try is in build/study/prio_hits_log.txt). Results: 0x52E380 MATCH, 0x43C410 3 -> 2,
+nine unchanged.
+- **Raise the competitor, don't lower the target.** Both wins raised `this` by naming a call argument or dropping
+  a use of a local in a block where `this` is referenced several times: 0x52E380 `int id = field_1c4 - 1;
+  GetObject(id)` (this 40 -> 46 over the loop pointer 44, MATCH); 0x43C410 `ys = ... + cmd[2]` instead of `+ m`
+  (this 7 -> 9 over u 8). A named argument raises every range referenced in that block by 2*bw per reference,
+  so it moves the range with the most references in the block (usually `this`) furthest.
+- Edits inside the loop or block both ranges live in move both by the same amount (0x43C410 `int id = Unit(u)`:
+  u and this +4 each; 0x5CF1F0 o++ in the test: pl and o both 38). Look for a block only one of the two touches.
+- A store between a load and its reuse breaks the CSE: 0x5CF1F0 flips (pl 50 > o 34) when `count = 0` moves after
+  the cursor init, but the store makes the second `pl[0]` a reload (13). A redundant `pl = players_4c` before
+  loop 2 is CSE'd away and only turns pl into a CSE temp with the same priority.
+- Copies coalesce: `TSedTrig* t = e` per iteration or before the loop (0x518C20) and `rr = r` both-arms forms
+  (0x52B110) leave every priority as it was.
+- Ties from argument pushes (0x4B8FA0 y/x: M_4A1D50(x, y) loads y first) and split pieces (0x4A1500 `this`)
+  did not move with any source form tried.

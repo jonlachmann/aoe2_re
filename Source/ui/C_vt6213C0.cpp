@@ -644,6 +644,8 @@ bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* 
 // 2..11 matches: x's colour-pass-0 range is -7 (live through the grow loop)
 // and must outrank np (1). Swapped dx0/dy0, e-field order, pair-loop x forms,
 // a named copy temp, copy/zero store orders: 8..52, no gain.
+// 2026-12-17 prio hits: np (1) has no competitor row in pass 0 (it must fall under the const #1 at -3, i.e.
+// out of pass 0); guided_search --prio (37 compiles): no move.
 WIP_FUNC(0x47CDF0)
 int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {

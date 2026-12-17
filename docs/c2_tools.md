@@ -626,3 +626,40 @@ mutation kinds run only with --prio: `select_arms` (`x = E; if (x OP F) x = G;` 
 x = E;`), `inline_one` (one use of a single-def local re-reads its operand) and `name_arg` (a call argument
 that is a call gets a named local). Own cache (results_prio.json); `--md` writes the "Applied" section of
 docs/prio_scan.md.
+
+## usediff and the competitor order (2026-12-17, prio-hit study)
+`./venv/bin/python Scripts/c2/usediff.py <file.cpp> 0xADDR <range> [<range> ...] [--oreg R] [-a]`: the use-site
+diff of a live range. Compiles the TU with the ranames C2 (/FAsc), takes the range's register from the colour log
+(`pl`, `o@L2958` for one web, `temp@L135`), finds the original's register for it from the aligned equal-shaped
+lines (or `--oreg`), and prints, per aligned block pair of match.py's blk alignment, the instructions that read or
+write that register on each side plus the memory operands whose count differs, with our block's source line.
+Run it for the target and the competitor. What it showed on the 11 hits: in every case the two ranges simply
+trade registers (counts swap between the two columns); no block had a use the original adds or drops, so the
+fix is never "the original re-reads here" but a change of N (ranges referenced) in a block one of the two
+references. It is a quick confirmation of "pure colour order", not a pointer to the edit; prioscan does not need it.
+
+**Competitor:** the row(s) the target crosses when its priority is forced from its own value to the needed one,
+by the colour-order key (prio, tie). The table of the study (current TUs):
+
+| WIP | target | competitor | gap |
+|---|---|---|---|
+| 0x5CF1F0 | pl 36 t253 | o web 3/4 (L2958, loop-1 cursor) 36 t270 | 0 (tie) |
+| 0x4B8FA0 | y -21 t333 | x -21 t332 | 0 (tie) |
+| 0x43C410 | u 8 t221 | this 7 t34 (and #0 8 t0) | -1 |
+| 0x52B110 | o 26 t4 | vis 24 t30, me 24 t24 | -2 |
+| 0x4A1500 | this 52 (split piece) | ctrl 50 t13 | -2 |
+| 0x47CDF0 | np 1 | none in pass 0 (const #1 at -3) | -4 |
+| 0x4B5320 | s 59 | src 56 | -3 |
+| 0x52E380 | loop pointer 44 | this 40 | -4 (MATCH: this 40 -> 46) |
+| 0x4EA260 | temp@L135 42 | temp@L125 48 (and L98, n, L137) | +6 |
+| 0x518C20 | e 86 | the four strcmp temps 108 | +22 |
+| 0x4E7CA0 | id 6 | idx -82, this -82 | -88 |
+
+`guided_search.py --prio` now scores by this order: the competitors are found in the base compile's colour log
+(`competitors()`), every candidate's target and competitor keys are read (`find_comp`: a named web by name and a
+shared defining line, a temp by kind and line), and `order_progress` counts the pairs in the forced order (1000
+each) minus the remaining gap. A candidate that flips more pairs ranks first even at a worse distance (the flip is
+the diagnosis; the next round cleans up), then blk, then the old priority progress. The competitors' use sites are
+search centres too (a named competitor's uses, a temp's defining line, every member-access line for `this`): the
+0x43C410 hit (`ys` from `cmd[2]`, this 7 -> 9 over u) came from a centre next to `this`, not next to u.
+Cache key suffix `-o3`; the default mode is unchanged.

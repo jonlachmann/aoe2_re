@@ -641,6 +641,8 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 // coalesced into the dead register either way.
 // W8-6: `src < s` (21, wrong cmp order), s/d defaults in an else arm (35),
 // src reused as prev (22: a new web, still ebx). SymPad scan not tried.
+// 2026-12-17 prio hits: s (59) vs src (56); s/d both arms 53/46, s only 49/41 (src falls more), the src
+// default form keeps 59/56 at blk 12; s != src, Mbsdec into s, s/d before text_1c0: no move.
 WIP_FUNC(0x4B5320)
 int C_pnl_inp::DeleteChar_4B5320()
 {

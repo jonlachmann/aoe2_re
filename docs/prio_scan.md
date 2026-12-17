@@ -206,32 +206,32 @@ Forced compiles whose log did not show the forced priority (dropped): 1076 of 53
 
 ## Applied: directed search (`guided_search.py --prio`)
 
-Generated 2026-12-17 17:44 from build/study/gsearch/results_prio.json (`./venv/bin/python Scripts/guided_search.py --prio --md`). The mutations of the guided search, applied only to the statements that touch the ranges named above (a match's ranges; a closer's best single or pair), compiled with the logging C2; among equal distances the candidate that moves the priorities toward the forced values wins.
+Generated 2026-12-17 22:03 from build/study/gsearch/results_prio.json (`./venv/bin/python Scripts/guided_search.py --prio --md`). The mutations of the guided search, applied only to the statements that touch the ranges named above (a match's ranges; a closer's best single or pair), compiled with the logging C2; among equal distances the candidate that moves the priorities toward the forced values wins.
 
-**42 WIPs:** closer 7, no 35.
+**42 WIPs:** closer 8, no 34.
 
 Priority effect of each mutation kind on the target ranges (singles, all WIPs: number of candidates, how many moved the priority, mean |change| of those):
 
 | kind | candidates | moved | mean abs change |
 |---|---:|---:|---:|
-| swap | 125 | 15 | 9.5 |
-| comm | 145 | 8 | 9.1 |
-| copy_add | 52 | 6 | 8.7 |
-| goto_join | 44 | 5 | 13.2 |
-| inline_one | 17 | 4 | 6.5 |
-| cmp | 127 | 3 | 8.7 |
+| swap | 133 | 17 | 14.4 |
+| comm | 180 | 9 | 8.3 |
+| inline_one | 24 | 6 | 5.0 |
+| copy_add | 53 | 5 | 10.0 |
+| goto_join | 47 | 4 | 16.0 |
+| cmp | 135 | 3 | 8.7 |
+| split_decl | 186 | 2 | 51.0 |
 | name_arg | 4 | 2 | 8.0 |
-| both_arms | 5 | 2 | 7.0 |
 | full_arms | 22 | 2 | 12.0 |
-| inline_local | 7 | 2 | 7.5 |
-| split_decl | 172 | 1 | 100.0 |
-| if_swap | 15 | 1 | 24.0 |
-| assign_cond | 12 | 1 | 2.0 |
+| if_swap | 16 | 1 | 24.0 |
+| assign_cond | 13 | 1 | 2.0 |
+| inline_local | 8 | 1 | 12.0 |
 | drop_temp | 1 | 1 | 2.0 |
-| ptr_local | 7 | 0 | 0.0 |
-| ret_goto | 38 | 0 | 0.0 |
+| ptr_local | 8 | 0 | 0.0 |
+| ret_goto | 41 | 0 | 0.0 |
 | narrow | 18 | 0 | 0.0 |
 | select_arms | 2 | 0 | 0.0 |
+| both_arms | 5 | 0 | 0.0 |
 
 | WIP | TU | status | blk before -> best (flat) | ranges: prio before -> after (needed) | mutations |
 |---|---|---|---|---|---|
@@ -239,12 +239,12 @@ Priority effect of each mutation kind on the target ranges (singles, all WIPs: n
 | 0x52B670 | sim/C_vt627094.cpp | closer | 58 -> 48 (49 -> 52) | left 104 -> 104 (77); right 78 -> 78 (88) | L2435: `right <= r` -> `r >= right` |
 | 0x4AFAC0 | ui/C_pnl_btn.cpp | closer | 101 -> 98 (103 -> 100) | x 123 -> 123 (118) | L627: `text2 = ...` into the condition of L628 |
 | 0x4BA810 | ui/C_pnl_inp.cpp | closer | 196 -> 194 (211 -> 209) | p 200 -> 200 (191) | L1942/L1943: swap |
+| 0x43C410 | game/C_vt61E8A0.cpp | closer | 3 -> 2 (3 -> 2) | u 8 -> 8 (6) | L1728: `g->Reset_94(1) == 1` -> `1 == g->Reset_94(1)`; L1713: `m` -> `cmd[2]` (decl L1711 kept) |
 | 0x484BE0 | ui/C_cluster_483790.cpp | closer | 34 -> 33 (34 -> 33) | size 100 -> 100 (69); i 20 -> 20 (42) | L723/L724: swap |
 | 0x445270 | gfx/C_diam_map_rge.cpp | closer | 69 -> 69 (70 -> 69) | r 150 -> 150 (131); right 144 -> 144 (10) | L1075: `x1 >= left` -> `left <= x1` |
 | 0x5AEE00 | sim/C_vt62C064.cpp | closer | 24 -> 24 (26 -> 24) | wait0 24 -> 24 (-4) | L937: `wait = wait0; if (wait < ..)` -> both arms assign |
 | 0x412530 | app/C_vt61D890.cpp | no | 225 -> 225 (232 -> 232) | $T8413 802 -> 802 (668) |  |
 | 0x414720 | app/C_vt61D890.cpp | no | 22 -> 22 (22 -> 22) | temp 88 -> 88 (93) |  |
-| 0x43C410 | game/C_vt61E8A0.cpp | no | 3 -> 3 (3 -> 3) | u 8 -> 8 (6) |  |
 | 0x43E7F0 | game/free_game.cpp | no | 76 -> 76 (80 -> 80) | hi 74 -> 74 (92) |  |
 | 0x456470 | gfx/C_TribeTechHelpScreen.cpp | no | 40 -> 40 (45 -> 45) | n 35 -> 35 (23) |  |
 | 0x4596A0 | gfx/C_TribeTechHelpScreen.cpp | no | 105 -> 105 (99 -> 99) | temp 59 -> 59 (190); temp 232 -> 232 (624) |  |
@@ -256,16 +256,15 @@ Priority effect of each mutation kind on the target ranges (singles, all WIPs: n
 | 0x4A1500 | ui/C_TRIBE_Screen_Options.cpp | no | 35 -> 35 (48 -> 48) | this 52 -> 52 (50) |  |
 | 0x4A15B0 | ui/C_TRIBE_Screen_Options.cpp | no | 6 -> 6 (6 -> 6) | a5 26 -> 26 (25) |  |
 | 0x4B5320 | ui/C_pnl_inp.cpp | no | 12 -> 12 (12 -> 12) | s 59 -> 59 (55) |  |
-| 0x4B8FA0 | ui/C_pnl_scbr.cpp | no | 35 -> 35 (35 -> 35) | y -21 -> -21 (-22) |  |
+| 0x4B8FA0 | ui/C_pnl_scbr.cpp | no | 35 -> 35 (35 -> 35) | y -21 -> -111 (-22) | L204/L205: swap; L204/L205: swap |
 | 0x4BC750 | ui/C_pnl_inp.cpp | no | 112 -> 112 (208 -> 208) | str1 24 -> 24 (453); start 56 -> 56 (21) |  |
 | 0x4C0380 | ui/C_vt6236D0.cpp | no | 60 -> 60 (60 -> 60) | this 90 -> 90 (113) |  |
 | 0x4E7CA0 | ui/C_scr_game.cpp | no | 35 -> 35 (35 -> 35) | id 6 -> 6 (-82) |  |
-| 0x4EA260 | ui/C_vt624E2C.cpp | no | 36 -> 36 (36 -> 36) | temp 42 -> 42 (48) |  |
+| 0x4EA260 | ui/C_vt624E2C.cpp | no | 36 -> 36 (36 -> 36) | temp 42 -> None (48) | L108: `f_7f8 = ...` into the condition of L109 |
 | 0x501F70 | ui/C_vt625DA4.cpp | no | 98 -> 98 (98 -> 98) | y1 6 -> 6 (12); x1 20 -> 20 (892) |  |
 | 0x511830 | ui/C_scr_sed.cpp | no | 30 -> 30 (30 -> 30) | p 462 -> 462 (327) |  |
 | 0x518C20 | ui/C_scr_sed.cpp | no | 33 -> 33 (30 -> 30) | e 86 -> 86 (109) |  |
 | 0x51A120 | ui/C_scr_sed.cpp | no | 65 -> 65 (63 -> 63) | i -4 -> -4 (-13); f -12 -> -12 (65) |  |
-| 0x52B110 | sim/C_vt627094.cpp | no | 8 -> 8 (8 -> 8) | o 26 -> 26 (24) |  |
 | 0x52E380 | sim/C_vt627428.cpp | no | 19 -> 19 (30 -> 30) | temp 44 -> 44 (39) |  |
 | 0x550C70 | sim/C_vt6296A0.cpp | no | 66 -> 66 (72 -> 72) | y1 58 -> 58 (56) |  |
 | 0x55D580 | sim/C_cluster_55FA40.cpp | no | 22 -> 22 (22 -> 22) | temp 266 -> 266 (260) |  |
@@ -274,9 +273,10 @@ Priority effect of each mutation kind on the target ranges (singles, all WIPs: n
 | 0x5940C0 | sim/C_cluster_5942E0.cpp | no | 54 -> 54 (54 -> 54) | civ 44 -> 44 (-52) |  |
 | 0x5AB8B0 | sim/C_tpnl_obj.cpp | no | 75 -> 75 (72 -> 72) | o -6 -> -6 (6); g 12 -> 18 (41) | L2459: `g` -> `g_5AB8B0_6645C4` (decl L2437 kept) |
 | 0x5BEC70 | sim/S5BE940.cpp | no | 34 -> 34 (34 -> 34) | found 84 -> 84 (15); ok 32 -> 32 (-116) |  |
-| 0x5CF1F0 | engine-late/C_vt62C9CC.cpp | no | 8 -> 8 (8 -> 8) | pl 36 -> 36 (37) |  |
 | 0x5D3170 | engine-late/C_view.cpp | no | 67 -> 67 (67 -> 67) | this 91 -> 91 (94) |  |
 | 0x5DE120 | engine-late/C_visgrid.cpp | no | 46 -> 46 (46 -> 46) | x0 58 -> 58 (63) |  |
+| 0x52B110 | sim/C_vt627094.cpp | no | 8 -> 12 (8 -> 11) | o 26 -> 26 (24) | L2220/L2221: swap |
+| 0x5CF1F0 | engine-late/C_vt62C9CC.cpp | no | 8 -> 13 (8 -> 13) | pl 36 -> 50 (37) | L2957/L2958: swap |
 
 ## Applied by hand (2026-12-17)
 

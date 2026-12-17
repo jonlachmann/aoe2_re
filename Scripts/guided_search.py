@@ -48,8 +48,9 @@ some XAudio mutants, 0x5F1F20).
 --prio (docs/c2_tools.md "prioscan"): directed by Scripts/c2/prioscan.py's results (the WIPs with a match/closer
 verdict, --all = all of them): the centres are the statements that touch the named live ranges, every candidate
 is compiled with a logging C2 (raforce, no override) and the ranges' priorities are read from its log; among
-equal distances the candidate that moves them toward the forced values wins, and such a step is kept as the next
-base even when the code does not change yet. Extra mutations: select_arms, inline_one, name_arg (their
+equal distances the candidate that flips the colour order of a target against its competitors (the rows its forced
+value crosses in the base log: order_progress) wins, then the one that moves the priority toward the forced value;
+such a step is kept as the next base even when the code does not change yet. Extra mutations: select_arms, inline_one, name_arg (their
 docstrings). Cache build/study/gsearch/results_prio.json, doc: the "Applied" section of docs/prio_scan.md.
 
 Output: build/study/gsearch/results.json (cache: address + TU hash + script version; --force redoes)
@@ -169,6 +170,53 @@ def split_log(out, files):
     open(log, "w").write(out.replace("\r", ""))
     for f in files:
         open(os.path.splitext(f)[0] + ".log", "w").write("\n".join([log, f] + files) + "\n")
+
+
+def competitors(rows, trow, needed):
+    """--prio: the colour rows the target crosses when its priority is forced from its own to `needed` (the
+    order key is (prio, tie): a forced value equal to a row's priority keeps the target's own tie). These are
+    the ranges whose order against the target must flip; the absolute forced value is only one way to get it."""
+    k0 = (int(trow["prio"]), int(trow["tie"]))
+    k1 = (needed, int(trow["tie"]))
+    lo, hi = min(k0, k1), max(k0, k1)
+    out = []
+    for r in rows:
+        if r is trow:
+            continue
+        if lo < (int(r["prio"]), int(r["tie"])) < hi:
+            out.append(dict(name=r["name"], k=int(r["k"], 16) & 0xFF, lines=list(r["lines"]),
+                            prio=int(r["prio"]), tie=int(r["tie"])))
+    return out
+
+
+def find_comp(rows, c):
+    """The row of competitor c in another candidate's colour log: a named range by its listing name (one web:
+    the one sharing a defining line), a temp/constant by its kind and a defining line."""
+    if c["name"] != "?":
+        cand = [r for r in rows if r["name"] == c["name"]]
+        if len(cand) > 1:
+            cand = [r for r in cand if set(r["lines"]) & set(c["lines"])] or cand
+    else:
+        cand = [r for r in rows if (int(r["k"], 16) & 0xFF) == c["k"] and set(r["lines"]) & set(c["lines"])]
+    return cand[0] if cand else None
+
+
+def order_progress(prio, targets):
+    """--prio score of one candidate: per target, per competitor, 1000 if the colour order of the pair is the
+    forced one, else minus the priority gap still to close (ties count by the tie key). Higher is better."""
+    p = 0
+    for t in targets:
+        tk = prio.get("~" + t["spec"])
+        if tk is None:
+            continue
+        up = t["needed"] > t["before"]
+        for k, _ in enumerate(t.get("comp", [])):
+            ck = prio.get(f"~{t['spec']}~{k}")
+            if ck is None:
+                continue
+            flipped = tk > ck if up else tk < ck
+            p += 1000 if flipped else -abs(tk[0] - ck[0]) - 1
+    return p
 
 
 def prio_match(row, t):
@@ -1361,10 +1409,19 @@ class Search:
         if len(groups) != n:
             return out
         fs = groups[n - 1 - i]           # cl runs C2 on its files in reverse order (checked on 3 files)
+        rows0 = fs[0]["rows"]
         for t in self.ptargets:
-            rows = [r for r in fs[0]["rows"] if prio_match(r, t)]
+            rows = [r for r in rows0 if prio_match(r, t)]
             if rows:
                 out[t["spec"]] = int(rows[0]["prio"])
+                # the colour-order key (prio, tie) of the target and of its competitors (see order_progress)
+                out["~" + t["spec"]] = (int(rows[0]["prio"]), int(rows[0]["tie"]))
+                if "comp" not in t:                  # the base compile: find the rows the forced value crosses
+                    t["comp"] = competitors(rows0, rows[0], t["needed"])
+                for k, c in enumerate(t["comp"]):
+                    r = find_comp(rows0, c)
+                    if r is not None:
+                        out[f"~{t['spec']}~{k}"] = (int(r["prio"]), int(r["tie"]))
         return out
 
     def probe_types(self, lines, probes):
@@ -1435,6 +1492,20 @@ class Search:
                 step = (len(ks) - 1) / (self.args.prio_sites - 1)
                 ks = sorted({ks[round(i * step)] for i in range(self.args.prio_sites)})
             out += ks
+            # the competitors' sites too: an edit next to the competitor's uses flips the order as well
+            # (0x52E380: naming a call argument in a block of `this` raised this over the loop pointer)
+            for c in t.get("comp", []):
+                nm = re.sub(r"^_|\$\d*$", "", c["name"])
+                if c["name"] == "?" or nm == "this":
+                    ks = [k for k in (getattr(self, "prio_base", 0) + r - 1 - self.body_line0 for r in c["lines"])
+                          if 0 <= k < len(lines)] if c["name"] == "?" else \
+                         [k for k, l in enumerate(lines) if re.search(r"\bthis\b|\w+_[0-9a-fA-F]{2,4}\b", code(l))]
+                else:
+                    ks = [k for k, l in enumerate(lines) if re.search(r"(?<![.>\w])%s\b" % re.escape(nm), code(l))]
+                if len(ks) > self.args.prio_sites:
+                    step = (len(ks) - 1) / (self.args.prio_sites - 1)
+                    ks = sorted({ks[round(i * step)] for i in range(self.args.prio_sites)})
+                out += ks
         res = []
         for k in sorted(set(out)):
             if all(abs(k - c) > self.args.window for c in res):
@@ -1503,7 +1574,8 @@ class Search:
         if self.args.prio:
             import c2
             self.logkey = c2.logkey(sym)
-            self.ptargets = prio_targets(self.va, c2.first_line(listing, sym, bf))
+            self.prio_base = c2.first_line(listing, sym, bf)
+            self.ptargets = prio_targets(self.va, self.prio_base)
             if not self.ptargets:
                 res.update(status="fail", why="no prio_scan match/closer entry")
                 return res
@@ -1529,7 +1601,13 @@ class Search:
         effects = []
 
         def progress(fn):
-            """--prio: how far fn moved the targets' priorities toward the forced values (from the base)."""
+            """--prio: the colour order of each target against its competitors (order_progress), then how far
+            fn moved the targets' priorities toward the forced values (from the base) as the tiebreak."""
+            if any(t.get("comp") for t in self.ptargets):
+                return order_progress(fn.prio, self.ptargets) * 1000 + progress_abs(fn)
+            return progress_abs(fn)
+
+        def progress_abs(fn):
             p = 0
             for t in self.ptargets:
                 a, b0 = fn.prio.get(t["spec"]), base.prio.get(t["spec"])
@@ -1539,8 +1617,14 @@ class Search:
                 p += (a - b0) * (1 if d > 0 else -1) if d else 0
             return p
 
+        def flips(fn):
+            """--prio: how many target/competitor pairs have the forced colour order (order_progress // 1000)."""
+            return order_progress(fn.prio, self.ptargets) // 1000 if fn.prio else 0
+
         def key(x):
-            return (x[0], -progress(x[2])) if self.args.prio else x[0]
+            # --prio: a candidate that flips more target/competitor orders wins even at a worse distance (the
+            # flip is the diagnosis; later rounds clean up the code), then the distance, then the progress
+            return (-flips(x[2]), x[0], -progress(x[2])) if self.args.prio else x[0]
         for rnd in range(self.args.rounds):
             centres = (self.prio_centres(cur_lines) if self.args.prio
                        else self.window(cur, listing, sym, len(cur_lines)))
@@ -1568,7 +1652,7 @@ class Search:
                 scored.append((fn.score, [m], fn, b, f))
             scored.sort(key=key)
             # pairs of the best singles (no worse than the current base)
-            top = [s for s in scored if s[0] <= cur.score][:self.args.pairs]
+            top = [s for s in scored if s[0] <= cur.score or self.args.prio and flips(s[2]) > flips(cur)][:self.args.pairs]
             pair_b, pair_m = [], []
             for i in range(len(top)):
                 for j in range(i + 1, len(top)):
@@ -1588,8 +1672,12 @@ class Search:
             scored.sort(key=lambda x: (key(x), len(x[1])))
             rounds.append(dict(windows=[[a + self.body_line0 + 1, b + self.body_line0 + 1] for a, b in wins],
                                muts=len(muts), best=list(scored[0][0]) if scored else None))
-            if not scored or (scored[0][0] > cur.score or scored[0][0] == cur.score and not (
-                    self.args.prio and progress(scored[0][2]) > progress(cur))):
+            if not scored:
+                break
+            if self.args.prio:
+                if key(scored[0]) >= key((cur.score, None, cur)):
+                    break
+            elif scored[0][0] >= cur.score:
                 break
             sc, ms, fn, b, f = scored[0]
             for m in ms:
@@ -1779,7 +1867,7 @@ def main():
     jobs = []
     for va, cpp in todo:
         key = f"0x{va:X}"
-        h = f"{tu_hash(cpp)}-v{VERSION}"
+        h = f"{tu_hash(cpp)}-v{VERSION}" + ("-o3" if args.prio else "")   # -o1: --prio order scoring
         if not args.force and not args.dry and cache.get(key, {}).get("hash") == h and cache[key].get("status") != "fail":
             continue
         jobs.append((va, cpp, h))

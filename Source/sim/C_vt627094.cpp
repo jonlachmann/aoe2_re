@@ -2207,6 +2207,8 @@ int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 // coloured first takes ebp; ours o prio 26 > vis 24. vis must outrank o.
 // W7-6: SymPad scan 0..63: no change.
 // W8-7: inline IsMe(o) helper (12), area arms swapped (95): no gain.
+// 2026-12-17 prio hits: o (26) must fall under vis/me (24); 14 spellings of me/area/r/o tests: no move.
+// o = 2*3*N(blk7=5) + live-through -10; only a block-7 range fewer (N 5 -> 4) or vis +2 would flip it.
 WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {
