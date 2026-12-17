@@ -2901,6 +2901,7 @@ struct V48F990 : Vector3 {
 // logic-check 2026-12-16: imms 0x344/0x350 vs 0x334/0x340 = codegen: frame size (sub/add esp and esp-relative leas); ours has one 16-byte slot fewer
 // WIP: 552 instructions differ (was 642; permute: swapped best2/d decls, decl reorders l0/l2 hitTarget/added, temps tmp1 world_time tmp2 lp.x tmp3 Project tmp4 e-diff tmp5 id tmp6 lp.x kept for gain, if->ternary planned, paren remove Dist cond, sqrt paren kept for gain, comm swaps, ++i/tries; cleaned neutral target/pt.z/ternary parens and restored fwd.z/=m). Left: register/scheduling differences.
 // WIP: 525 instructions differ (was 552; permute: temps tmp7/tmp8 (with order), tmp9, tmp5 decl-before-lp, smooth-swap kept for gain; cleaned pad1/tparen/comm res/mask/inc). Left: register/scheduling differences.
+// WIP: 513 instructions differ (was 525; permute: kept gain-driving tmp10 and tmp11 temps; restored neutral legDist/d decl order and ++i). Left: register/scheduling differences.
 WIP_FUNC(0x48F990)
 int C_vt61CE24::FollowPath_48F990()
 {
@@ -2959,7 +2960,8 @@ int C_vt61CE24::FollowPath_48F990()
                 if (lp || (lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(last->entryId_14)) != 0) {
                     int cnt = lp->count_0c;
                     float tmp2 = lp->GetAt_4A6EE0(cnt - 1).x;
-                    dist = Dist_52B510(tmp2, lp->GetAt_4A6EE0(cnt - 1).z, 0);
+                    float tmp10 = lp->GetAt_4A6EE0(cnt - 1).z;
+                    dist = Dist_52B510(tmp2, tmp10, 0);
                 }
             }
         }
@@ -2987,7 +2989,7 @@ int C_vt61CE24::FollowPath_48F990()
                 if (target) {
                     d14 = Dist_52B460(target) - P48->range_20 - 0.1f;
                     if (CLS48(target) == 0x27) {
-                        for (int i = 0; i < 2; i++) {
+                        for (int i = 0; i < 2; ++i) {
                             C_vt61CE24* t = W48()->GetObject_5EA420(target->M_407C60(i));
                             if (t) {
                                 float d = Dist_52B460(t) - P48->range_20 - 0.1f;
@@ -3127,7 +3129,8 @@ int C_vt61CE24::FollowPath_48F990()
                         Smooth_48BD90(this, nl);
                         smoothed = 1;
                         Vector3 e;
-                        e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                        Vector3 tmp11 = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
+                        e = tmp11;
                         if ((float)sqrt(e.z * e.z + e.x * e.x) > legDist) {
                             planned = 0;
                             nl->count_0c = 0;
