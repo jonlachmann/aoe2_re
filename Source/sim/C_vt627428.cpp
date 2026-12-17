@@ -4340,21 +4340,19 @@ void C_vt627428::SetState_52DD40(unsigned char st)
 // 0x52E380 — vtable +0x2C override: base 0x407FB0, then (game running) remap
 // the +0x1C4/+0x1C8[4] table ids via 0x529B40 and re-register the map cell
 // (non-class-0x27); finally clear the +0x1B8/+0x1BC/+0x1E8 action lists.
-// WIP: register roles only: original this=esi / table pointer=edi, ours swapped.
-// Tried: index loop, pointer do-while, count-down loop, inline remap helper, permute.
-// (w4_08) ralog: the strength-reduced table pointer gets prio 44 vs this 40, so
-// it takes esi. Cached element temp, `self` local, do-while, explicit this->,
-// an early `int** t = table`, permute --climb 8 --pop 60 (stays at 44): no change.
+// 2026-12-17 MATCH: the named `id` (field_1c4 - 1) adds a live range to the
+// first remap block, which raises this from 40 to 46 over the table pointer
+// (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
-// W7-6: SymPad scan 0..63: no change.
-WIP_FUNC(0x52E380)
+MATCH_FUNC(0x52E380)
 void C_vt627428::Vt_52E380()
 {
 #ifndef MATCHED_NATIVE
     C_vt61CE24::Relink_407FB0();
     if (g_6645c4->Get9D8_421790()) {
         if (field_1c4) {
-            field_1c4 = ((C_vt627094*)this)->GetObject_529B40(field_1c4 - 1);
+            int id = field_1c4 - 1;
+            field_1c4 = ((C_vt627094*)this)->GetObject_529B40(id);
             if (((Kind52F480*)master_08)->f16 != 0x27)
                 ((Own52F480*)owner_0C)->map_90->Remove_45DAB0(this);
         }

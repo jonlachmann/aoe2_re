@@ -836,15 +836,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x52E380": {
-  "file": "Source/sim/C_vt627428.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "loop temp (44) vs this (40); 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x531470": {
   "file": "Source/sim/C_vt627428.cpp",
   "parked": "2026-12-15",
