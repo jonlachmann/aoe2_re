@@ -2823,20 +2823,16 @@ void C_TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 }
 
 // 0x456840 — per tech-row box height -> cumulative y offsets in feec.
-// WIP 304 vs 305: everything from the outer loop head (0x456898) through the
-// tail is byte-aligned, incl. edi=rec, ebx=i, ebp=row-off, the feec pointer and
-// idx/o in memory. Remaining diff is the pre-branch prologue: the original
-// materialises BOTH `float scale = fdd8` (fld/fstp [esp+8]) and
-// `float step = fdd8 * g_61e690` (reload field, fmul global) and then
-// `sum = fld step; fadd scale``, plus a direct `cmp byte ptr [eax],0; jbe`.
-// We get a single fused step (fld g first, fmul fdd8) and remat the scale field
-// read, so no scale store and the zero register is edx not ecx. Tried:
-// step from scale (int-copy store), sum operand order, --, step-first order,
-// const scale, double intermediate, volatile field read, address-taking,
-// direct `scale + scale*g`, static inline getters, SVals struct, /Od and
-// #pragma optimize("g", off) (all 320+ or unchanged). This looks like a
-// source-shape boundary not yet found, not register allocation.
-// WIP: 28 instructions differ (was 43; permute: moved sum declaration before the count guard and y after it). Left: x87 fused step and rematerialised scale field read (no scale store).
+// logic-check 2026-12-17: +0xef0 immediate flag was a real logic bug; feec is
+// at +0xEEC, so the original loop stores feec[idx+1] (ours stored feec[idx]);
+// fixed.
+// WIP: 26 instructions differ (was 28; logic fix made 29, then moving y/o before
+// the count guard removed the repeated count test: 26; ours 288 vs original 305).
+// Left: x87 fused step and rematerialised scale field read (no scale store), sum
+// computed before the branch, zero register edx vs ecx. Tried: step from scale,
+// sum operand order, --, step-first order, const scale, double intermediate,
+// volatile field read, address-taking, direct `scale + scale*g`, static inline
+// getters, SVals struct, /Od and #pragma optimize("g", off) (all 320+ or unchanged).
 WIP_FUNC(0x456840)
 void C_TribeTechHelpScreen::M_456840()
 {
@@ -2845,12 +2841,12 @@ void C_TribeTechHelpScreen::M_456840()
     float step = fdd8;
     step *= g_61e690;
     float sum = step + scale;
+    double y = g_61c584;
+    int o = 0;
     if (tech_80c->count_0 <= 0) {
         feec[0] = 0;
         return;
     }
-    double y = g_61c584;
-    int o = 0;
     for (; idx < tech_80c->count_0; idx++, o += 0x90) {
         float base = sum + y;
         int* rec = (int*)((char*)tech_80c->arr_4 + o);
@@ -2861,7 +2857,7 @@ void C_TribeTechHelpScreen::M_456840()
                 max = h;
         }
         y = max * fdd8 + base;
-        feec[idx] = (int)y;
+        feec[idx + 1] = (int)y;
     }
     feec[0] = 0;
 }
