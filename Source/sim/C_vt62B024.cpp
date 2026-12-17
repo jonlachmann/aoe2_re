@@ -226,7 +226,12 @@ void C_vt62B024::Save_595E70(int fd)
 // shape exactly (VC6 threads the flag; same lever matched 0x4C1560), but then
 // ebp is pushed late (after the pick guard) and the epilogue is duplicated:
 // 68. Goto-free nesting: 74. this/zero swap: ralog prio this -50 vs #0 -54.
-// WIP: 13 instructions differ (was 42; permute: split reassigned pick in loop into pick_s1). Left: re-emitted +0x596075 start-time check at loop back and this/zero swap.
+// WIP: 13 instructions differ (was 42; permute: split reassigned pick in loop into pick_s1). Left (W12, 8): re-emitted +0x596075 start-time check at loop back and this/zero swap.
+// W12: `for (; pick != 0; pick = pick->next_2c) { if (pick->start_0 > t) break/goto store; ...}`
+// gives the original's unrotated jne-to-test loop, but then the field_10 = t store is emitted per
+// exit (3 copies, t loaded into ecx/edx/eax by the round robin so they never cross-jump; 48) and
+// this/zero swap back (this=edi). do/while + break and while forms re-emit the test or duplicate too.
+// The original's early `xor esi,esi` (pick = 0 before the r == 0 test) is also not reproduced.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {
