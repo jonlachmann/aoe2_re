@@ -1693,13 +1693,12 @@ set:
 // (slot +0x2F0 accepts the target point) and slot +0x84 reports ready.
 // A moving target is re-measured once it has moved more than 0.5 on an axis;
 // a type-0x27 target also counts its two linked objects (slot +0x2E4).
-// WIP: registers and frame match; two SetState(0xD) tails differ. The
-// no-target "too close" failure keeps its own copy (original: cross-jumped
-// into `fail`), and `fail2` is merged into the target branch's final copy
-// (original keeps both). 96 inline/goto combinations of the six 0xD exits
-// were scanned (scratch combo3); see docs/c2_tools.md cross-jumping rules.
+// Matched 2026-12-17 (Scripts/guided_search.py, blk 16 -> 0): the out-of-range
+// give-up `SetState(0xD)` jumps to the final `return 0` (label `ret0`) instead of
+// returning itself; that one shared return lets the six 0xD exits cross-jump like
+// the original (96 inline/goto combinations of the 0xD tails had not found it).
 class G402230 { public: char pad_00[0x41c]; W401930* world_41c; };
-WIP_FUNC(0x402230)
+MATCH_FUNC(0x402230)
 int C_vt61C524::M_402230(int* out)
 {
     float dist = 3.4028235e38f;
@@ -1833,7 +1832,7 @@ int C_vt61C524::M_402230(int* out)
                         return 0;
                     }
                     SetState_4015F0(0xd);
-                    return 0;
+                    goto ret0;
                 }
                 targetX_20 = TGT->x_38;
                 targetY_24 = TGT->y_3c;
@@ -1842,8 +1841,10 @@ int C_vt61C524::M_402230(int* out)
         }
     }
     *out = 1;
-    if (!ACT->V_2F0(TGT, targetX_20, targetY_24))
+    if (!ACT->V_2F0(TGT, targetX_20, targetY_24)) {
+    ret0:
         return 0;
+    }
     return ACT->V_84() != 0;
 }
 #endif
