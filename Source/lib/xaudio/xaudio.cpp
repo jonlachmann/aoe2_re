@@ -2346,7 +2346,9 @@ int __cdecl XaReadFrame_5F34E0(XaBits* b, XaHeader* h)
 
 // 0x5F3740 — gather a frame's main data (main_data_begin bytes back in the
 // reservoir ring + this frame's part) into the linear bit buffer.
-// WIP: buf_c cached in edi in the original (ours ecx) and the swap loop's inc/add order differs (tried a cached base local, split index temp).
+// WIP: buf_c cached in edi in the original (ours ecx; tried a cached base local,
+// split index temp, k/compare spellings). close-0: the swap loop stores dst[3..0]
+// then advances dst (19 -> 17; the inc/add order now matches).
 WIP_FUNC(0x5F3740)
 int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
 {
@@ -2373,11 +2375,11 @@ int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
             nbits += 32 - (nbits & 31);
         int n = nbits / 32;
         while (n--) {
+            dst[3] = ((char*)b->buf_c)[off++ & 0xfff];
+            dst[2] = ((char*)b->buf_c)[off++ & 0xfff];
+            dst[1] = ((char*)b->buf_c)[off++ & 0xfff];
+            dst[0] = ((char*)b->buf_c)[off++ & 0xfff];
             dst += 4;
-            dst[-1] = ((char*)b->buf_c)[off++ & 0xfff];
-            dst[-2] = ((char*)b->buf_c)[off++ & 0xfff];
-            dst[-3] = ((char*)b->buf_c)[off++ & 0xfff];
-            dst[-4] = ((char*)b->buf_c)[off++ & 0xfff];
         }
         return 1;
     }
