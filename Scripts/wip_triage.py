@@ -172,12 +172,15 @@ def triage(va, cpp, catalog):
     obj = os.path.join(match.OUT, os.path.splitext(os.path.relpath(cpp, ROOT))[0] + ".obj")
     if not os.path.exists(obj):
         return None
-    funcs = match.read_coff(obj)
+    full = match.read_coff_full(obj)
+    funcs = {k: (d, m) for k, (d, m, _) in full.items()}
     sym = match.find_symbol(funcs, va)
     if not isinstance(sym, str):
         return None
     ours, masked = funcs[sym]
     same, nd, size, n, body = match.analyze(ours, masked, va, catalog)
+    bk = None if same else match.blk_of(va, size, ours, masked, full[sym][2])
+    blk = 0 if same else bk["blk"] if bk else nd
     orig = match.original(va, size)
     a = [match._distance_text(t) for _, t in match.asm_lines(orig, 0)]
     b = [match._distance_text(t) for _, t in match.asm_lines(body, 0, masked)]
@@ -221,7 +224,7 @@ def triage(va, cpp, catalog):
     counts = [f"{k} {ka[k]}/{kb[k]}" for k in sorted(set(ka) & set(kb)) if ka[k] != kb[k]]
     na, nb = sum(ka.values()), sum(kb.values())
     return dict(addr=f"0x{va:X}", file=os.path.relpath(cpp, ROOT), size=size, ours=len(body),
-                n=len(a), dist=nd, regs=d_regs, slots=d_slots, order=d_order, category=cat,
+                n=len(a), dist=nd, blk=blk, regs=d_regs, slots=d_slots, order=d_order, category=cat,
                 first=round(100 * first / max(len(a), 1)),
                 fields_orig=h(fa - vb_), fields_ours=h(fb - va_),
                 imms_orig=h(ia - vb_), imms_ours=h(ib - va_), calls=(na, nb),
@@ -242,6 +245,7 @@ def logic_flags(r):
 
 def detail(r):
     print(f"{r['addr']}  {r['file']}  {r['size']} B (ours {r['ours']}), {r['n']} instructions")
+    print(f"  block distance (match.py blk) {r['blk']}")
     print(f"  mostly {r['category']}: distance {r['dist']} = registers {r['dist'] - r['regs']} + slots "
           f"{r['regs'] - r['slots']} + order {r['slots'] - r['order']} + structure {r['order']}; "
           f"first difference at {r['first']}% of the body")
@@ -308,37 +312,39 @@ def main():
          "what folding registers, then stack offsets, then ignoring instruction order removes, and "
          "what is left. The category is the largest part. \"Logic?\" counts one-sided struct "
          "displacements / immediates and call-count differences (original/ours); "
+         "\"blk\" is match.py's block distance (switch tables compared on their own, blocks aligned; "
+         "ranks the tables), \"differ\" the flat count the parts split. "
          "`Scripts/wip_triage.py 0xADDR` prints the values. Check those before tuning codegen; "
          "\"(checked)\" = the WIP comment already has a `logic-check` verdict.", "",
          "## Summary", "",
-         "| category | WIPs | unparked | KB | <=20 differ | unchecked logic flags | next step |",
+         "| category | WIPs | unparked | KB | blk <=20 | unchecked logic flags | next step |",
          "|---|---:|---:|---:|---:|---:|---|"]
     for c in CATEGORIES + ["matches"]:
         xs = by[c]
         if not xs:
             continue
         L.append(f"| {c} | {len(xs)} | {sum(not r['parked'] for r in xs)} | "
-                 f"{sum(r['size'] for r in xs) / 1024:.0f} | {sum(r['dist'] <= 20 for r in xs)} | "
+                 f"{sum(r['size'] for r in xs) / 1024:.0f} | {sum(r['blk'] <= 20 for r in xs)} | "
                  f"{sum(bool(r['flags']) and not r.get('checked') for r in xs)} | {ADVICE.get(c, 'promote to MATCH_FUNC')} |")
 
     def table(title, xs, note=""):
         L.extend(["", f"## {title}", ""] + ([note, ""] if note else []) +
-                 ["| address | module | size | differ | registers | slots | order | structure | first diff "
+                 ["| address | module | size | blk | differ | registers | slots | order | structure | first diff "
                   "| logic? | parked |",
-                  "|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|"])
+                  "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"])
         for r in xs:
-            L.append(f"| {r['addr']} | {r['module']} | {r['size']} | {r['dist']} | {r['dist'] - r['regs']} | "
+            L.append(f"| {r['addr']} | {r['module']} | {r['size']} | {r['blk']} | {r['dist']} | {r['dist'] - r['regs']} | "
                      f"{r['regs'] - r['slots']} | {r['slots'] - r['order']} | {r['order']} | {r['first']}% | "
                      f"{', '.join(r['flags'])}{' (checked)' if r.get('checked') and r['flags'] else ''} | "
                      f"{'yes' if r['parked'] else ''} |")
 
     table("Possible logic differences", sorted(flagged, key=lambda r: (bool(r.get("checked")),
-                                                                         r["category"] == "structure", r["dist"])),
+                                                                         r["category"] == "structure", r["blk"])),
           "One-sided field offsets or constants, or a different call count. Often real bugs "
           "(wrong field, missing call); sometimes codegen (a constant folded into an lea, an inlined "
-          "helper). Ordered: unchecked first, then non-structural, then by distance.")
+          "helper). Ordered: unchecked first, then non-structural, then by blk.")
     for c in CATEGORIES:
-        table(f"{c.capitalize()} ({ADVICE[c]})", sorted(by[c], key=lambda r: r["dist"]))
+        table(f"{c.capitalize()} ({ADVICE[c]})", sorted(by[c], key=lambda r: (r["blk"], r["dist"])))
     text = "\n".join(L) + "\n"
     open(OUT, "w").write(text)
     print("\n".join(L[:L.index("## Summary") + 4 + len([c for c in CATEGORIES + ['matches'] if by[c]])]))

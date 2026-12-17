@@ -19,8 +19,18 @@ other functions, globals, jump tables) are masked.
     match.py Source/gfx/x.cpp      # one TU, diff every non-matching function
     match.py x.cpp --func 0xADDR   # one TU, report/diff only that function (+ any broken MATCH)
     match.py x.cpp --asm           # also write VC6's listing to build/vc6/<dir>/x.asm
+    match.py x.cpp --func 0xADDR --blk  # block-aligned diff: differing blocks only, no switch tables
     match.py --target 0x461370     # original asm, call targets named from the catalog
     match.py --next 20             # open (unparked) WIPs closest first, then unmarked functions
+
+Distances (WIPs): "N instructions differ" is the flat count (diff_count: difflib over
+address-free lines). "blk M" is the block distance (blk_distance): switch tables taken out of
+the instruction stream on both sides and compared per case value by aligned target block,
+both sides split into basic blocks and aligned (identical blocks anchor, gaps aligned by DP,
+moved blocks paired out of order at +1), never more than the flat alignment of the table-free
+streams. blk is the honest number on big bodies with in-body tables or repeated blocks
+(0x4284B0: 105 vs 5); --next, wip_report.py and wip_triage.py rank by it. The MATCH test is
+the byte comparison only and does not use either distance.
 
 Toolchain: VC6_ROOT, else refs/gta2_re_compile_tools
 (git clone https://github.com/CriminalRETeam/gta2_re_compile_tools refs/gta2_re_compile_tools).
@@ -143,19 +153,39 @@ def compile_tus(cpps, listing=False, out_dir=None, tu_dir=None, quiet=False):
 def read_coff(path):
     """{symbol name: (code bytes, set of masked byte offsets)} for every
     function symbol that starts a /Gy COMDAT section."""
+    return {n: (d, m) for n, (d, m, _) in read_coff_full(path).items()}
+
+
+def read_coff_full(path):
+    """read_coff plus each section's relocations as [(offset, target)], target being the
+    offset inside the same section a relocation points to (switch tables and their
+    entries: VC6 relocates them against label symbols of the function's own section),
+    else None. Used by the block distance (blk_distance)."""
     b = open(path, "rb").read()
     _, nsec, _, symoff, nsym, opt, _ = struct.unpack_from("<HHIIIHH", b, 0)
     strtab = symoff + nsym * 18
+    syms = {}                                    # symbol index -> (section number, value)
+    i = 0
+    while i < nsym:
+        _, value, secnum, _, _, naux = struct.unpack_from("<8sIhHBB", b, symoff + i * 18)
+        syms[i] = (secnum, value)
+        i += 1 + naux
     secs = []
     for i in range(nsec):
         s = 20 + opt + i * 40
         size, raw, reloc, _, nreloc = struct.unpack_from("<IIIIH", b, s + 16)
         data = b[raw:raw + size]
         masked = set()
+        rels = []
         for r in range(nreloc):
-            rva, _, rtype = struct.unpack_from("<IIH", b, reloc + r * 10)
+            rva, si, rtype = struct.unpack_from("<IIH", b, reloc + r * 10)
             masked.update(range(rva, rva + 4))   # masks DIR32/REL32 targets; Scripts/check_calls.py checks them
-        secs.append((data, masked))
+            sec, val = syms.get(si, (0, 0))
+            tgt = None
+            if sec == i + 1 and rtype == 6 and rva + 4 <= len(data):   # DIR32 into this section
+                tgt = val + struct.unpack_from("<I", data, rva)[0]
+            rels.append((rva, tgt))
+        secs.append((data, masked, rels))
     funcs = {}
     i = 0
     while i < nsym:
@@ -248,6 +278,354 @@ def diff_count(orig, ours, masked):
     return sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
 
 
+# ---- block distance (blk): jump tables out, blocks aligned -------------------------------
+# diff_count misleads on big bodies: switch tables inside the body (the original's, when the
+# catalog size covers them; ours, appended past the code) disassemble as junk that a 2-byte
+# shift misaligns, and near-identical repeated blocks make difflib pair block 2 with block 3
+# (0x4284B0: 105 for one real difference; 0x44F1D0 118 -> 293 when the source got better).
+# blk_distance takes the tables out of the instruction stream (compared on their own, entry by
+# entry, by the aligned block each entry jumps to), splits both sides into blocks and aligns
+# the blocks; blk = sum of the per-block line distances + gaps + differing table entries.
+TABLE_JMP = re.compile(r"^jmp dword ptr \[e\w\w\*4(?: \+ 0x[0-9a-f]+)?\]$")      # ours: disp 0 prints as [eax*4]
+TABLE_BYTE = re.compile(r"^(?:mov|movzx) \w+, byte ptr \[e\w\w(?: \+ 0x[0-9a-f]+)?\]$")
+FILLERS = (b"\x8d\x49\x00", b"\x8b\xff", b"\x90\x8b\xff", b"\x8d\x40\x00", b"\x90", b"\x8d\x64\x24\x00")
+
+
+def _bound_before(prev):
+    """Entry count from the bounds check before a table jump: `cmp r, N; ja` -> N + 1."""
+    for t in reversed(prev[-6:]):
+        m = re.match(r"^cmp \w+, (0x[0-9a-f]+|\d+)$", t)
+        if m:
+            return int(m.group(1), 0) + 1
+    return None
+
+
+def code_layout(code, limit, ref, base=0, reloc_target=None):
+    """Instructions of a function with its switch tables taken out.
+
+    code: the bytes (may extend past limit so tables just after the body can be read);
+    limit: where code ends (the original: its catalog size; ours: the section);
+    ref(off, ins_size) -> table offset referenced by the instruction at off, or None (the
+    original: an absolute disp inside the function; ours: a relocation to our own section);
+    base: the function's VA (the original's table entries are absolute).
+    reloc_target: ours only, {offset: target} of the relocations (dword table entries).
+    Returns (ins, tables): ins = [(off, size, mnemonic, op_str)], tables = [dict(off, kind,
+    n, entries)] in order of first reference (dword entries are offsets in the function)."""
+    tables = {}                                  # table offset -> dict
+    order = []
+    ins_out = []
+    prev = []
+    pos = 0
+    pending_bytes = []                           # byte-table dicts whose dword-table count follows
+    while pos < limit:
+        t = next((tb for tb in tables.values() if tb["off"] <= pos < tb["end"]), None)
+        if t is not None:
+            pos = t["end"]
+            continue
+        nxt = min([tb["off"] for tb in tables.values() if tb["off"] > pos] + [limit])
+        # alignment filler right before a table
+        if nxt < limit and nxt in tables and code[pos:nxt] in FILLERS:
+            pos = nxt
+            continue
+        got = list(md.disasm(code[pos:min(nxt, pos + 15)], pos, count=1))
+        if not got:
+            pos += 1                             # undecodable byte (data we did not find): skip
+            continue
+        ins = got[0]
+        text = f"{ins.mnemonic} {ins.op_str}".strip()
+        ins_out.append((ins.address, ins.size, ins.mnemonic, ins.op_str))
+        for pat, kind in ((TABLE_JMP, "dword"), (TABLE_BYTE, "byte")):
+            if pat.match(text):
+                toff = ref(ins.address, ins.size)
+                if toff is not None and toff >= 0 and toff not in tables:
+                    n = _bound_before(prev)
+                    tb = dict(off=toff, kind=kind, n=n, end=toff + (4 if kind == "dword" else 1) * (n or 1),
+                              ref=ins.address)
+                    tables[toff] = tb
+                    order.append(tb)
+                    if kind == "byte":
+                        pending_bytes.append(tb)
+                    elif pending_bytes:            # dword table indexed by a byte table
+                        bt = pending_bytes.pop()
+                        tb["byte"] = bt
+                        bt["entries"] = list(code[bt["off"]:bt["off"] + (bt["n"] or 0)])
+                        if bt["entries"]:
+                            tb["n"] = max(bt["entries"]) + 1
+                            tb["end"] = toff + 4 * tb["n"]
+        prev.append(text)
+        pos += ins.size
+    for tb in order:
+        if tb["kind"] == "dword":
+            n = tb["n"]
+            ents = []
+            k = 0
+            while (n is None and k < 1024) or (n is not None and k < n):
+                o = tb["off"] + 4 * k
+                if o + 4 > len(code):
+                    break
+                if reloc_target is not None:
+                    v = reloc_target.get(o)
+                else:
+                    v = struct.unpack_from("<I", code, o)[0] - base
+                if v is None or not 0 <= v < limit or (n is None and k and o in tables):
+                    break
+                ents.append(v)
+                k += 1
+            tb["entries"] = ents
+            tb["end"] = tb["off"] + 4 * len(ents)
+        else:
+            tb.setdefault("entries", list(code[tb["off"]:tb["off"] + (tb["n"] or 0)]))
+    # drop instructions decoded inside a table found later (a table placed before its reference)
+    spans = [(tb["off"], tb["end"]) for tb in order]
+    ins_out = [i for i in ins_out if not any(a <= i[0] < b for a, b in spans)]
+    return ins_out, order
+
+
+_JCC = re.compile(r"^(j\w+|loop\w*)$")
+
+
+def _blocks(ins, tables, texts):
+    """Split into blocks: leaders = 0, jump/table targets, the instruction after a jump/ret.
+    Returns (list of (start offset, [texts]), offset -> block index)."""
+    if not ins:
+        return [], {}
+    leaders = {ins[0][0]}
+    for k, (off, size, mn, op) in enumerate(ins):
+        if _JCC.match(mn) or mn.startswith("ret"):
+            if mn != "ret" and re.fullmatch(r"0x[0-9a-f]+|\d+", op):
+                leaders.add(int(op, 0))
+            if k + 1 < len(ins):
+                leaders.add(ins[k + 1][0])
+    for tb in tables:
+        if tb["kind"] == "dword":
+            leaders.update(tb["entries"])
+    blocks, idx = [], {}
+    for (off, size, mn, op), t in zip(ins, texts):
+        if off in leaders or not blocks:
+            blocks.append((off, []))
+        blocks[-1][1].append(t)
+        idx[off] = len(blocks) - 1
+    return blocks, idx
+
+
+def _line_dist(a, b):
+    if a == b:
+        return 0
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    return sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal")
+
+
+def _align_gap(A, B, pairs, ia, ib):
+    """Optimal order-preserving alignment of block lists A, B (DP; gap = block length,
+    pair = line distance). Appends (i, j) pairs (offset by ia, ib) and returns the cost."""
+    n, m = len(A), len(B)
+    if n == 0 or m == 0:
+        return sum(len(x) for x in A) + sum(len(x) for x in B)
+    if n * m > 6000:                             # too big: pair by position, rest as gaps
+        cost = 0
+        for k in range(min(n, m)):
+            cost += _line_dist(A[k], B[k])
+            pairs.append((ia + k, ib + k))
+        return cost + sum(len(x) for x in A[m:]) + sum(len(x) for x in B[n:])
+    INF = float("inf")
+    D = [[INF] * (m + 1) for _ in range(n + 1)]
+    P = [[None] * (m + 1) for _ in range(n + 1)]
+    D[0][0] = 0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            d = D[i][j]
+            if d == INF:
+                continue
+            if i < n and d + len(A[i]) < D[i + 1][j]:
+                D[i + 1][j], P[i + 1][j] = d + len(A[i]), (i, j, False)
+            if j < m and d + len(B[j]) < D[i][j + 1]:
+                D[i][j + 1], P[i][j + 1] = d + len(B[j]), (i, j, False)
+            if i < n and j < m:
+                c = d + _line_dist(A[i], B[j])
+                if c < D[i + 1][j + 1]:
+                    D[i + 1][j + 1], P[i + 1][j + 1] = c, (i, j, True)
+    i, j, out = n, m, []
+    while (i, j) != (0, 0):
+        pi, pj, pair = P[i][j]
+        if pair:
+            out.append((ia + pi, ib + pj))
+        i, j = pi, pj
+    pairs.extend(reversed(out))
+    return D[n][m]
+
+
+def align_blocks(A, B):
+    """(cost, [(i, j) block pairs]): identical blocks anchor (difflib over whole blocks),
+    the stretches between anchors are aligned optimally."""
+    ka, kb = [tuple(x) for x in A], [tuple(x) for x in B]
+    sm = difflib.SequenceMatcher(a=ka, b=kb, autojunk=False)
+    cost, pairs = 0, []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            pairs.extend((i1 + k, j1 + k) for k in range(i2 - i1))
+        else:
+            cost += _align_gap(A[i1:i2], B[j1:j2], pairs, i1, j1)
+    # moved blocks: a block left unpaired on both sides (placed elsewhere) pairs out of order
+    # at its line distance + 1 when that is cheaper than two gaps
+    ua = sorted(set(range(len(A))) - {i for i, _ in pairs})
+    ub = sorted(set(range(len(B))) - {j for _, j in pairs})
+    if ua and ub and len(ua) * len(ub) <= 40000:
+        cand = []
+        for i in ua:
+            for j in ub:
+                la, lb = len(A[i]), len(B[j])
+                if abs(la - lb) + 1 >= la + lb:   # can't beat two gaps
+                    continue
+                d = _line_dist(A[i], B[j]) + 1
+                if d < la + lb:
+                    cand.append((d - la - lb, d, i, j))
+        cand.sort()
+        used_a, used_b = set(), set()
+        for _, d, i, j in cand:
+            if i in used_a or j in used_b:
+                continue
+            used_a.add(i)
+            used_b.add(j)
+            cost += d - len(A[i]) - len(B[j])
+            pairs.append((i, j))
+        pairs.sort()
+    return cost, pairs
+
+
+def _switches(tables, bidx):
+    """Per switch (a dword jump table, with its byte index table if any): (block of the
+    jump instruction, [target block per case value])."""
+    out = []
+    for tb in tables:
+        if tb["kind"] != "dword":
+            continue
+        dw = tb["entries"]
+        if "byte" in tb:
+            cases = [dw[b] if b < len(dw) else None for b in tb["byte"]["entries"]]
+        else:
+            cases = dw
+        out.append((bidx.get(tb["ref"]), [bidx.get(t) for t in cases]))
+    return out
+
+
+def _table_distance(tab_o, tab_b, io, ib, pmap):
+    """Switch tables compared on their own: switches pair through their jump's aligned block;
+    per pair, the case values whose target blocks are not aligned to each other (+ the length
+    difference). A switch's cost is capped at its number of distinct targets + 1 (a switch
+    with another case layout is that many dispatch differences, not one per table byte);
+    an unpaired switch costs its distinct targets."""
+    so, sb = _switches(tab_o, io), _switches(tab_b, ib)
+    used = set()
+    total = 0
+    for blk_o, co in so:
+        k = next((k for k, (blk_b, _) in enumerate(sb)
+                  if k not in used and blk_o is not None and pmap.get(blk_o) == blk_b), None)
+        if k is None:
+            total += len(set(co))
+            continue
+        used.add(k)
+        cb = sb[k][1]
+        d = sum(1 for x, y in zip(co, cb) if x is None or pmap.get(x) != y) + abs(len(co) - len(cb))
+        total += min(d, max(len(set(co)), len(set(cb))) + 1)
+    total += sum(len(set(cb)) for k, (_, cb) in enumerate(sb) if k not in used)
+    return total
+
+
+def blk_distance(orig_full, size, va, ours, masked, rels):
+    """Block-aligned distance with switch tables compared separately.
+
+    orig_full: the original's bytes from va (at least size; more lets tables just past the
+    body be read); ours/masked/rels: our COFF section (read_coff_full).
+    Returns dict(blk, lines, tables, nblocks_o, nblocks_b, first): blk = lines + tables;
+    first = (orig offset, our offset) of the first differing aligned block, or None."""
+    def ref_o(off, sz):
+        if sz < 6:
+            return None
+        v = struct.unpack_from("<I", orig_full, off + sz - 4)[0] - va
+        return v if 0 <= v < len(orig_full) else None
+    rt = {o: t for o, t in rels if t is not None}
+
+    def ref_b(off, sz):
+        if sz < 6:
+            return None
+        return rt.get(off + sz - 4)
+    ins_o, tab_o = code_layout(orig_full, size, ref_o, base=va)
+    lim_b = len(ours)
+    ins_b, tab_b = code_layout(ours, lim_b, ref_b, reloc_target=rt)
+    # trailing padding (ours: /Gy alignment; the original: inter-function nops the catalog
+    # size covers): nop/int3 runs after the last real instruction
+    for ins in (ins_o, ins_b):
+        while len(ins) > 1 and ins[-1][2] in ("nop", "int3"):
+            ins.pop()
+    # filler between the end of our code and the first table
+    if tab_b:
+        first_tab = min(tb["off"] for tb in tab_b)
+        while ins_b and ins_b[-1][0] >= first_tab - 3 and ours[ins_b[-1][0]:first_tab] in FILLERS:
+            ins_b.pop()
+    to = [_distance_text(f"{mn} {op}".strip()) for _, _, mn, op in ins_o]
+    tb_ = []
+    for off, sz, mn, op in ins_b:
+        t = f"{mn} {op}".strip()
+        if any(o in masked for o in range(off, off + sz)):
+            t = RELOC_NUM.sub("<reloc>", t)
+        tb_.append(_distance_text(t))
+    Bo, io = _blocks(ins_o, tab_o, to)
+    Bb, ib = _blocks(ins_b, tab_b, tb_)
+    cost, pairs = align_blocks([x[1] for x in Bo], [x[1] for x in Bb])
+    first = None
+    for i, j in pairs:
+        if Bo[i][1] != Bb[j][1]:
+            first = (Bo[i][0], Bb[j][0])
+            break
+    pmap = dict(pairs)
+    # first unpaired block counts too
+    paired_o = {i for i, _ in pairs}
+    for i, (off, lines) in enumerate(Bo):
+        if i not in paired_o and (first is None or off < first[0]):
+            first = (off, None)
+            break
+    tdiff = _table_distance(tab_o, tab_b, io, ib, pmap)
+    # block boundaries that moved (a cross-jumped call now heads the next block) make the
+    # block alignment count a moved line twice; the flat alignment of the same table-free
+    # streams is another valid alignment: take the cheaper explanation
+    cost = min(cost, _line_dist(to, tb_))
+    return dict(blk=cost + tdiff, lines=cost, tables=tdiff, nblocks_o=len(Bo), nblocks_b=len(Bb),
+                first=first, blocks=(Bo, Bb, pairs))
+
+
+def show_blk_diff(bk):
+    """The block-aligned diff: only the aligned block pairs that differ, and unpaired blocks."""
+    Bo, Bb, pairs = bk["blocks"]
+    po, pb = {i for i, _ in pairs}, {j for _, j in pairs}
+    rows = [(Bo[i][0], i, j) for i, j in pairs if Bo[i][1] != Bb[j][1]]
+    rows += [(Bo[i][0], i, None) for i in range(len(Bo)) if i not in po]
+    rows += [(Bb[j][0], None, j) for j in range(len(Bb)) if j not in pb]
+    for _, i, j in sorted(rows, key=lambda r: r[0]):
+        a = Bo[i][1] if i is not None else []
+        b = Bb[j][1] if j is not None else []
+        print(f"  -- block {'%04x' % Bo[i][0] if i is not None else '----'} / "
+              f"{'%04x' % Bb[j][0] if j is not None else '----'}")
+        sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            for k in range(max(i2 - i1, j2 - j1)):
+                l = a[i1 + k] if i1 + k < i2 else ""
+                r = b[j1 + k] if j1 + k < j2 else ""
+                print(f"  {' ' if tag == 'equal' else '!'} {l:<44} {r}")
+    print(f"  blk {bk['blk']} = lines {bk['lines']} + switch-table entries {bk['tables']}")
+
+
+BLK_DIFF = False
+
+
+def blk_of(va, size, ours, masked, rels):
+    """blk_distance for one compiled function, or None if it fails (never breaks a run)."""
+    try:
+        orig = original(va, max(size, len(ours)) + 2048)
+        return blk_distance(orig, size, va, ours, masked, rels)
+    except Exception:                            # noqa: BLE001 - the distance is advisory
+        return None
+
+
 def show_diff(orig, ours, masked):
     a = asm_lines(orig, 0, masked)
     b = asm_lines(ours, 0, masked)
@@ -307,7 +685,8 @@ def check(cpp, catalog, diff, only=None, status=None):
     """only: set of VAs to report/diff (others are still checked, silently).
     status: dict filled with {"0xVA": instructions differing} for WIPs."""
     obj = os.path.join(OUT, os.path.splitext(os.path.relpath(cpp, ROOT))[0] + ".obj")
-    funcs = read_coff(obj) if os.path.exists(obj) else {}
+    full = read_coff_full(obj) if os.path.exists(obj) else {}
+    funcs = {n: (d, m) for n, (d, m, _) in full.items()}
     results = []
     for kind, va in markers(cpp):
         show = only is None or va in only
@@ -327,14 +706,21 @@ def check(cpp, catalog, diff, only=None, status=None):
         # to the original byte there (byte switch-index tables, e.g. 0x5BAD80),
         # so appended real instructions still fail.
         same, nd, _, _, body = analyze(ours, masked, va, catalog)
+        bk = None if same else blk_of(va, size, ours, masked, full[sym][2])
         st = "OK" if same else "FAIL!" if kind == "MATCH" else "differs"
         if status is not None and kind == "WIP":
             status[f"0x{va:X}"] = {"diff": nd, "ours": len(ours), "orig": size}
+            if bk:
+                status[f"0x{va:X}"].update(blk=bk["blk"], blk_tables=bk["tables"])
         if show or (kind == "MATCH" and not same):
             print(f"{kind}_FUNC 0x{va:X} {sym}: {st}"
-                  + ("" if same else f"  (ours {len(ours)} bytes, original {size}, {nd} instructions differ)"))
+                  + ("" if same else f"  (ours {len(ours)} bytes, original {size}, {nd} instructions differ"
+                     + (f", blk {bk['blk']}" if bk else "") + ")"))
             if not same and diff and show:
-                show_diff(orig[:size], body, masked)
+                if BLK_DIFF and bk:
+                    show_blk_diff(bk)
+                else:
+                    show_diff(orig[:size], body, masked)
         results.append((kind, va, same))
     return results
 
@@ -387,14 +773,19 @@ def next_targets(n, catalog):
     ws = json.load(open(WIP_STATUS)) if os.path.exists(WIP_STATUS) else {}
     wip = {va for k, va in marks if k == "WIP"} - {va for k, va in marks if k == "MATCH"}
     open_ = [va for va in wip if f"0x{va:X}" not in parked]
-    # closest first: fewest differing instructions from the last full run, then size
-    key = lambda va: (ws.get(f"0x{va:X}", {}).get("diff", 10**6), catalog.get(va, {}).get("size", 0))
-    print(f"# {len(open_)} open WIPs ({len(wip) - len(open_)} parked in data/parked.json), closest first")
+    # closest first: the block distance (blk, honest on big bodies) from the last full run,
+    # else the flat count, then the flat count, then size
+    def key(va):
+        w = ws.get(f"0x{va:X}", {})
+        return (w.get("blk", w.get("diff", 10**6)), w.get("diff", 10**6), catalog.get(va, {}).get("size", 0))
+    print(f"# {len(open_)} open WIPs ({len(wip) - len(open_)} parked in data/parked.json), closest first (by blk)")
     shown = 0
     for va in sorted(open_, key=key)[:n]:
-        d = ws.get(f"0x{va:X}", {}).get("diff")
+        w = ws.get(f"0x{va:X}", {})
+        d = w.get("diff")
         print(f"0x{va:06X}  {catalog.get(va, {}).get('size', 0):5d} bytes  WIP"
-              + (f"  {d} instructions differ" if d is not None else "  (no diff yet: run match.py)"))
+              + (f"  {d} instructions differ" + (f", blk {w['blk']}" if "blk" in w else "")
+                 if d is not None else "  (no diff yet: run match.py)"))
         shown += 1
     if shown < n:
         real = real_starts()
@@ -419,7 +810,11 @@ def main():
                     help="with a TU: report/diff only this function (repeatable); MATCH breaks still print")
     ap.add_argument("--asm", action="store_true",
                     help="also write the VC6 /FAs listing to build/vc6/<dir>/<tu>.asm")
+    ap.add_argument("--blk", action="store_true",
+                    help="show the block-aligned diff (only differing blocks, switch tables left out)")
     args = ap.parse_args()
+    global BLK_DIFF
+    BLK_DIFF = args.blk
     catalog = load_catalog()
     if args.target:
         return target(int(args.target, 16), catalog)

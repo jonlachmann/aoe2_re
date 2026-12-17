@@ -38,7 +38,8 @@ def main():
         va = int(a, 16)
         size = w["orig"]
         n = sum(1 for _ in match.md.disasm(match.original(va, size), va)) or 1
-        rows.append(dict(addr=a, diff=w["diff"], size=size, n=n, share=100 * w["diff"] / n,
+        d = w.get("blk", w["diff"])            # rank by the block distance; the flat count stays visible
+        rows.append(dict(addr=a, diff=d, flat=w["diff"], size=size, n=n, share=100 * d / n,
                          module=fmap.get(a, {}).get("module", "?"), parked=a in parked))
     when = datetime.datetime.fromtimestamp(os.path.getmtime(WS)).strftime("%Y-%m-%d %H:%M")
     L = ["# WIP diff distribution", "",
@@ -46,7 +47,8 @@ def main():
          f"(build/vc6/wip_status.json). Regenerate after a full run; don't edit.", "",
          f"**{len(rows)} WIPs, {kb(sum(r['size'] for r in rows))} KB of original code, "
          f"{sum(r['parked'] for r in rows)} parked.** \"Differ\" = instructions that differ "
-         "(match.py's distance); \"share\" = differ / the original's instruction count.", "",
+         "(match.py's block distance `blk`: switch tables compared on their own, blocks aligned; the "
+         "flat count `diff` is the \"flat\" column); \"share\" = differ / the original's instruction count.", "",
          "## By instructions differing", "",
          "| differ | WIPs | KB | parked | median size (B) |", "|---|---:|---:|---:|---:|"]
     for lo, hi in BUCKETS:
@@ -71,10 +73,10 @@ def main():
                  f"{sum(r['diff'] <= 20 for r in xs)} | {sum(r['diff'] > 200 for r in xs)} |")
 
     def table(title, xs):
-        L.extend(["", f"## {title}", "", "| address | module | size (B) | differ | share | parked |",
-                  "|---|---|---:|---:|---:|---|"])
+        L.extend(["", f"## {title}", "", "| address | module | size (B) | differ | flat | share | parked |",
+                  "|---|---|---:|---:|---:|---:|---|"])
         for r in xs:
-            L.append(f"| {r['addr']} | {r['module']} | {r['size']} | {r['diff']} | {r['share']:.0f}% | "
+            L.append(f"| {r['addr']} | {r['module']} | {r['size']} | {r['diff']} | {r['flat']} | {r['share']:.0f}% | "
                      f"{'yes' if r['parked'] else ''} |")
 
     table("Largest 20", sorted(rows, key=lambda r: -r["size"])[:20])

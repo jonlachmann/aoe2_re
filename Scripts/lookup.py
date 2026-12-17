@@ -113,7 +113,8 @@ def show_addr(va, cat, fmap, frags, ov, marks, ws, parked, owners):
         print("  unmarked")
     if h in ws:
         w = ws[h]
-        print(f"  last full run: {w['diff']} instructions differ (ours {w['ours']} bytes, original {w['orig']})")
+        blk = f", blk {w['blk']}" if "blk" in w else ""
+        print(f"  last full run: {w['diff']} instructions differ{blk} (ours {w['ours']} bytes, original {w['orig']})")
     if h in REOPENED:
         print(f"  REOPENED (colour-order study target): {REOPENED[h]}  -> docs/agent_instructions.md what-if")
     if h in parked:
