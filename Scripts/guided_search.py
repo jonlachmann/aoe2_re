@@ -54,7 +54,8 @@ such a step is kept as the next base even when the code does not change yet. Ext
 docstrings). Cache build/study/gsearch/results_prio.json, doc: the "Applied" section of docs/prio_scan.md.
 
 Output: build/study/gsearch/results.json (cache: address + TU hash + script version; --force redoes)
-and docs/guided_search.md. Nothing in Source/ is modified; apply a hit by hand and run the gate.
+and docs/guided_search.md. Nothing in Source/ is modified; Scripts/apply_hits.py applies the hits (best_body)
+and runs the gate. comm / split_decl / cmp mutations are capped per window (they rarely hit).
 """
 import argparse
 import collections
@@ -83,7 +84,7 @@ ROOT = M.ROOT
 OUT = os.path.join(ROOT, "build", "study", "gsearch")
 CACHE = os.path.join(OUT, "results.json")
 DOC = os.path.join(ROOT, "docs", "guided_search.md")
-VERSION = 6
+VERSION = 7
 BATCH = 24
 COMPILE_TIMEOUT = 120         # seconds for one file (+10 s per extra file in a batch); --timeout
 LOCK = threading.Lock()
@@ -1556,7 +1557,15 @@ class Search:
         muts += m_drop_temp(lines, win, types)
         if self.args.prio:
             muts += m_name_arg(lines, win, types)
-        return muts
+        # low-yield kinds (results.json over 324 WIPs: comm 1253 generated / 1 hit, split_decl 1070 / 0,
+        # cmp 500 / 3) are capped per window so the compiles go to the tail-shape kinds
+        caps, n = {"comm": 4, "split_decl": 3, "cmp": 8}, collections.Counter()
+        out = []
+        for m in muts:
+            n[m.kind] += 1
+            if n[m.kind] <= caps.get(m.kind, 10 ** 9):
+                out.append(m)
+        return out
 
     def run(self):
         t0 = time.time()
@@ -1700,7 +1709,10 @@ class Search:
         res.update(status="match" if cur.same else "closer" if cur.score < base.score else "no",
                    best_blk=cur.blk, best_diff=cur.diff, muts=applied, hit_kinds=dict(hits),
                    generated=dict(kinds), compiled=tried, singles=singles_n, pairs=pairs_n, rejected=rejected,
-                   rounds=rounds, edit=diff, timeouts=self.timeouts, secs=round(time.time() - t0, 1))
+                   rounds=rounds, edit=diff, timeouts=self.timeouts, secs=round(time.time() - t0, 1),
+                   # for Scripts/apply_hits.py: the searched body (by hash) and the best body, verbatim
+                   base_body=hashlib.sha1("\n".join(self.lines).encode()).hexdigest(),
+                   best_body="\n".join(cur_lines) if cur.score < base.score else None)
         return res
 
 
