@@ -356,6 +356,7 @@ void C_vt6203EC::SendVote_45BF80(int status)
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 typedef int (__cdecl* Sprintf2_45BFD0)(char*, int);
 typedef int (__cdecl* Sprintf3_45BFD0)(char*, int, int);
+// pickwhatif 2026-12-17: only rr cursor -1 just before the sprintf lea buf (pick 3) matches: two hidden rr picks after the g_664520 load (pure count).
 WIP_FUNC(0x45BFD0)
 void C_vt6203EC::RefreshRows_45BFD0()
 {

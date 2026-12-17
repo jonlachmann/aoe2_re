@@ -1295,6 +1295,7 @@ void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 // local, an `old` value local, else-if tie test, braces, goto-done, three
 // operand orders of the total, the 0x5D1AC0-style owner local `o` (36..45 when
 // used for players/n/id): all 5.
+// pickwhatif 2026-12-17: only rr cursor +1 just before the total delta temp (pick 7) matches: one rr pick more after the loop (pure count).
 WIP_FUNC(0x5D1C80)
 void C_cluster_5C30C0::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
 {

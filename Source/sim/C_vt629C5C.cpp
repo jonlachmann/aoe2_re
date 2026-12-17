@@ -2515,6 +2515,7 @@ static inline void WaitB5782D0(T629C5CGroup* g, unsigned int t) { g->time_130 = 
 // Tried: goto-shared Disband (no pick), short*/field-pointer reads, sid/sf locals, inline setter
 // helpers, id = s->id_0 (9), f100 before f_fc; permute 15 rounds flat.
 // Earlier: Wait5782D0/WaitB5782D0 fixed the cross-jumped wait tails; goto idle the block layout.
+// pickwhatif 2026-12-17: no single shift; pair +1 at the f100 movsx, -1 at the next pick matches: that pick differs in kind (not rr), not count.
 WIP_FUNC(0x5782D0)
 void C_vt629C5C::Task_5782D0(T629C5CGroup* g, int start)
 {

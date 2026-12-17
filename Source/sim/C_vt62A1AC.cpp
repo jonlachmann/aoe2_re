@@ -345,6 +345,7 @@ int C_vt62A1AC::Best_586570(float* out)
 // close2: V_E8 needs rr cursor 0 (ours 1 after V_54(1)'s eax pick); the dup
 // V_1C tail in the then-arm (40), in the else-arm (17), nested `id != -1`, a
 // task local (14): no hit.
+// pickwhatif 2026-12-17: only rr cursor -1 just before the V_E8 vptr (pick 3) matches (pure count); V_54(flag) 33, goto join 14, switch 19.
 WIP_FUNC(0x5866B0)
 int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
 {

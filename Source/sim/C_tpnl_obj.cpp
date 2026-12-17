@@ -668,6 +668,7 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 // after the Contains_CC args; duplicated tails (f1d8 == 7 early exit,
 // if/else arms, o arms) don't add one.
 // W10: ternary f858 (worse, 13), parent local + named Contains_CC arg (no change).
+// pickwhatif 2026-12-17: only rr cursor -1 just before the SetRedraw_20 vptr (pick 5) matches: two hidden rr picks after the Contains_CC args (pure count).
 WIP_FUNC(0x5A78A0)
 void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 {
