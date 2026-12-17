@@ -730,7 +730,14 @@ void C_vt62C064::DrawAxis_5AE770()
 // ceil(width/w) x ceil(height/h) cells through 0x51EFF0; the +0x16C fill colour
 // paints the whole rect; otherwise the parent panel (+0x40) draws its own
 // background rect. A failed draw-area lock returns immediately.
-WIP_FUNC(0x5AEAA0)   // 400 vs 393: the rows=1 else arm is relocated past the body by /O2 value-range (original keeps it inline at 0x7b before the guard test) and the two draw temporaries rotate (original y->ecx/x->edx, ours y->eax/x->ecx); cols/prepare blocks are byte-exact, do-while guard/dec tails match
+// WIP (4 instructions): `left = (short)rows` gives the original's `movsx eax,ax`
+// before the row counter store, which also fixed the draw temporaries' scratch
+// rotation (20 -> 4). Left: VC6 threads the rows=1 else arm past the
+// `(short)rows > 0` guard (relocated after the body, `jmp` to the movsx); the
+// original keeps it inline at 0x7b falling into `test ax,ax`. A short `sr` local,
+// `--left`, cols-style rows if/else: still threaded. Natural `for (row < rows)`
+// loops stop the threading but lose the left/n countdowns (50).
+WIP_FUNC(0x5AEAA0)
 void C_vt62C064::DrawBackground_5AEAA0()
 {
     C_vt621F6C* b = (C_vt621F6C*)this;
@@ -754,7 +761,7 @@ void C_vt62C064::DrawBackground_5AEAA0()
             rows = 1;
         if ((short)rows > 0) {
             int row = 0;
-            int left = rows;
+            int left = (short)rows;
             do {
                 if ((short)cols > 0) {
                     int col = 0;

@@ -989,6 +989,12 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 // (ours after; named sx/len locals and sx0 + 12 forms did not move them).
 // W9-4: sx0 + 12 as the first bar's right edge (29), sx/c locals for the
 // second bar (25, loads still after the idiv).
+// close2 (7 -> 6): a named `half` width (`sx0 - half` twice, `+ 24`) gives the
+// first bar's `add ecx,-0xc` / `lea edx,[ecx+0x18]`; a literal folds to sub or
+// to `sx0 + 12`. Left: the second bar's sy0/sx0 loads land after the idiv
+// (sched: they hang off the call with height 44 vs the colour load's 148; the
+// original loads sy0 into eax and `lea ecx,[eax-1]`, ours `movsx ecx; dec`).
+// by2/block-scoped/function-scope by, half in bar 2, operand orders: no change.
 WIP_FUNC(0x528570)
 void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 {
@@ -1028,8 +1034,8 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
         int max = master_08->hp_2a;
         if (max > 0) {
             int by = sy0 - 1;
-            int bx = sx0 - 12;
-            area->FillRect_461490(bx, by - 1, bx + 24, by, g_65e3c7);
+            int half = 12;
+            area->FillRect_461490(sx0 - half, by - 1, sx0 - half + 24, by, g_65e3c7);
             by = sy0 - 1;
             area->FillRect_461490(sx0 - 12, by - 1, hp * 24 / max + sx0 - 12, by, g_65e3c8);
         }
