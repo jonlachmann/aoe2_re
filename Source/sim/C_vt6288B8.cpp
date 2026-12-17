@@ -613,6 +613,11 @@ public:
 // sends case 11/15's into them (ours: L894 -> L659). Not yet attempted.
 // WIP: 101 instructions differ (was 140; permute: expanded timer_2c += to assignment, duplicated merged case body for case 4; cleaned pad). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 92/95 = codegen: the original cross-jumps repeated `slot +0x5C(n); return 0` exits into shared blocks; ours keeps copies (branch senses inverted, same values)
+// big-WIP 2026-12-17: 101 -> 39. Case 6: the original loads `this`'s vptr once
+// before the work_44 test (both arms picked edx, then head-merged). That needs
+// the SetTarget arm first with its own SetState(3) copy, so the rr cursor puts
+// the SetState(7) vptr on edx too (pickdiff/pickwhatif). Left: case 11/15's
+// SetState(2) copies (0x210, 0x25C) the original sends into case 8's chain.
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
@@ -735,11 +740,13 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             break;
         }
         if (unit_08->Turn_2F0(t, 0, 0)) {
-            if (target_10->work_44 > 0.0f) {
-                SetState_5C(7);
+            if (!(target_10->work_44 > 0.0f)) {
+                SetTarget_54(0);
+                SetState_5C(3);
                 break;
             }
-            SetTarget_54(0);
+            SetState_5C(7);
+            break;
         }
         SetState_5C(3);
         break;
