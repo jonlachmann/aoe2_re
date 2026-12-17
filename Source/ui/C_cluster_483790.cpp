@@ -1215,6 +1215,7 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 // WIP: 44 instructions differ (was 47; permute: split reassigned loop i into i_s1, split reassigned b into b_s1, parens around moved, field ptr fp1; cleaned i_s1 dead init, fp1, parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 0x48 = codegen: the original walks the record offset 8..0x48 (`cmp edx,0x48`), ours counts j < 8 with a walking pointer
 // WIP: 42 instructions differ (was 44; permute: declaration reorder cy/dirs/cx kept for gain; restored neutral if-negate-swap formatting). Left: register/scheduling differences.
+// guided search 2026-12-17: blk 42 -> 32 via arm 1 of the if at L1235: copy 1 tail stmt(s) (L1287) + goto; L1236/L1237: swap
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {
@@ -1233,8 +1234,8 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
             unsigned char b_s1 = b;
             for (int p = 0; p < 8; p++) {
                 if ((b_s1 & 1) == 1) {
-                    int cy = y;
                     unsigned char dirs = 0;
+                    int cy = y;
                     int cx = x;
                     unsigned char bit = (b_s1 & 1) << p;
                     unsigned char occ = levels[0][x][y].a != 0;
@@ -1283,8 +1284,11 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                     r->next = (C_cluster_483790_Run*)res[p + 1].b;
                     res[p + 1].b = (int)r;
                     res[p + 1].a++;
+                    b_s1 >>= 1;
+                    goto gs_j1;
                 }
                 b_s1 >>= 1;
+                gs_j1: ;
             }
             b = b_s1;
         }
