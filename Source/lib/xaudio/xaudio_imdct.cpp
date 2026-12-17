@@ -54,6 +54,9 @@ extern float* g_637cd8[4];        // the same with odd-sample signs flipped
     out2[8-(v)] = (tmp##v + tmp##r) * w[26-(v)]; \
     out2[9+(v)] = (tmp##v + tmp##r) * w[27+(v)]; }
 // WIP: 724 instructions differ (was 873; permute: compound expand t2+= and t4-= kept for gain, parens in[13]/in[7]/in[3] kept for gain, temps tmp20/tmp19 kept, tmp18 cleaned, comm swap in[8]+in[16] restored, decl reorder out1/w restored for further reduction 731->724; stripped TU). Left: register/scheduling differences.
+// logic-check 2026-12-17: +0x8c field flag is false positive; original fld
+// [ecx+0x8c] at 0x867 and ours identical instruction at 0x879, just past the
+// original 2168-byte cutoff because the frame shifted 4 bytes.
 // WIP: 682 instructions differ (was 724; permute: top pads pad5/pad3/pad6/pad4, tmp1/t4 reorder, ts/out1/w/out2 decl reorder, parens in3/in5/tmp20/in10, w paren kept for gain; cleaned inner pads pad1/pad2, restored compound in9 and w paren). Left: register/scheduling differences.
 WIP_FUNC(0x5F0E20)
 void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
