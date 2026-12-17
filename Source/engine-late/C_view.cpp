@@ -673,11 +673,13 @@ done:
 // neighbours, bits 4..7 the corners (a corner clears its two sides). The
 // sides give shapes 0x13/0x12/0x10/0x11, the corner nibble one more shape;
 // +0x8A4[i] is the bit mask of the shapes, +0x8A8[i*4..] the list.
-// WIP: logic and frame match; register allocation differs: the original keeps
-// b0 in memory ([esp+0x13]) and uses ebx as a zero register for the corner
-// clears (cmp al,bl / mov [..],bl, list fill via bl=0xFF); ours enregisters b0
-// in bl. Tried: char/bool/int flags, ~100 declaration orders, ternary/chained/
-// ==1 clear forms, list declared first/last (scratch brute force).
+// WIP: 14 instructions differ (was 29; permute: move `list[3] = 0xff` after
+// `int n = 0` and swap b1/b0 in the b4 clear, both kept for gain; b7 parens
+// neutral). Logic and frame match; register allocation differs: the original
+// keeps b0 in memory ([esp+0x13]) and uses ebx as a zero register for the
+// corner clears (cmp al,bl / mov [..],bl, list fill via bl=0xFF); ours
+// enregisters b0 in bl. Tried: char/bool/int flags, ~100 declaration orders,
+// ternary/chained/==1 clear forms, list declared first/last (scratch brute force).
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 WIP_FUNC(0x5D2DA0)
 void C_view::BuildEdges_5D2DA0()
@@ -694,7 +696,7 @@ void C_view::BuildEdges_5D2DA0()
         unsigned char b5 = ((unsigned)i >> 5) & 1;
         unsigned char b6 = ((unsigned)i >> 6) & 1;
         unsigned char b7 = ((unsigned)i >> 7) & 1;
-        if (b4) { b0 = 0; b1 = 0; }
+        if (b4) { b1 = 0; b0 = 0; }
         if (b5) { b1 = 0; b2 = 0; }
         if (b6) { b2 = 0; b3 = 0; }
         if (b7) { b3 = 0; b0 = 0; }
@@ -702,8 +704,8 @@ void C_view::BuildEdges_5D2DA0()
         list[0] = 0xff;
         list[1] = 0xff;
         list[2] = 0xff;
-        list[3] = 0xff;
         int n = 0;
+        list[3] = 0xff;
         if (b0) list[n++] = 0x13;
         if (b1) list[n++] = 0x12;
         if (b2) list[n++] = 0x10;
