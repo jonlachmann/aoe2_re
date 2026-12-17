@@ -2137,6 +2137,10 @@ struct R4BC750 { int l, t, r, b; };
 // (136), `this` split piece ebx (127), y ebp (76): ebx is the "only" choice
 // of a dozen low-prio neighbours (+26200), so x/this/y order decides it.
 // WIP: 208 instructions differ (was 210; permute: swapped len2/style decls, moved run=0 declaration earlier, pre/post --n, comm swap 0==str2, parens y+1; rejected candidate that moved x2=pt.l before MeasureRow_4BCBC0 (reads stale pt.l), restored order; cleaned y paren). Left: register/scheduling differences.
+// big-WIP 2026-12-17 (no change, 208): the original has one x (x0 in the dc home,
+// [esp+0x5C]; `simple` in the flag home; y in ebx); single x gives the right slots
+// for x but x0 (prio 140) still beats y (131) for ebx: 298, permuter 280. Colour
+// pass, not rr (pickwhatif finds no single shift).
 WIP_FUNC(0x4BC750)
 void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {

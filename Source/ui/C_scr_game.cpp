@@ -6634,6 +6634,9 @@ class S4654F0Unit;
 int __cdecl sub_4654F0(S4654F0Unit** units, int n);
 #endif
 // WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
+// big-WIP 2026-12-17 (no change, 324): the original stores the four btn_1074[3]
+// hotkey fields through one eax load (a pointer local, like 0x4D70C0's buttons), but
+// `C_tpnl_btn* b = btn_1074[3];` makes VC6 move the zero register to ebx (346).
 // logic-check 2026-12-16: imms 0x478 vs 0x47c = codegen: frame size; calls 99/100 = codegen: the byte switch (ours: jump table) keeps a separate case-3 `[esi+0x108C]->vcall +0xF4(1)` copy, the original's compare chain loads ecx and jumps into the shared call
 WIP_FUNC(0x4E4CE0)
 void C_scr_game::M_4E4CE0()

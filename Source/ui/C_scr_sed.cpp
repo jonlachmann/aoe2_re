@@ -717,6 +717,11 @@ typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char*
 // `goto both_978` reproduces the original's inline 978||a20 body (a plain ||
 // put it after the last arm).
 // WIP: 107 instructions differ (was 115; permute: comm swap &field_de4 == out). Left: tail-merge/rotation differences.
+// big-WIP 2026-12-17 (no change, 107): pickwhatif: one rr pick fewer before the e3c
+// loop's world load (@52-1) gives 11, so the c08 tail merge and the e3c registers are
+// one phase problem: the original's c08[3] arm makes no *o pick of its own (it jumps
+// into the c08[0..2] block's `mov edx,[esi]`). A path temp, an `oo = *o` local and an
+// array-index path spelling all gave 107.
 WIP_FUNC(0x5064B0)
 int C_scr_sed::MakeDropDown_5064B0(C_vt621F6C* parent, void* out)
 {

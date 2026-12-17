@@ -3080,6 +3080,9 @@ struct Alias_4F1440 {
 // 16-byte field_12dc Guid to stack (0xc is its fourth dword), ours compares
 // the same 16 bytes directly via lea edi,[eax+0x12dc] and repe cmpsd.
 // WIP: 116 instructions differ (was 166; permute: removed temp cur=NET480->field_12dc in both blocks, comm swap g_62e3b8==field kept in both for gain; removed neutral fp1 and formatted if/else normally; parked entry removed). Left: register/scheduling differences.
+// big-WIP 2026-12-17 (no change, 116): the original does copy the Guid to the stack
+// (`T6251Guid cur = NET480->field_12dc; if (cur == g_62e3b8)` with the if/else call:
+// right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::JoinSession_4F1440()
 {

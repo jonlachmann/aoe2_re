@@ -1773,3 +1773,29 @@ Agent big_0 (24 WIPs): 0x4284B0 105 -> MATCH; closer: 0x5A2800 104 -> 85, 0x58C4
   score better than the original's shape only because a register question elsewhere is open; their WIP
   notes now say what the original looks like.
 - `unsigned char` field tested `<= 0` gives the original's `test bl,bl; ja` (0x534940).
+
+## Lessons from the big-WIP wave (2026-12-17)
+List 2 (19 WIPs over 100 instructions): 0x4F4920 195 -> 10, 0x4D70C0 188 -> 25, 0x543ED0 101 -> 39,
+0x5C56B0 361 -> 315; no MATCH, no logic bugs found, no forcing.
+- **Run `pickwhatif --scan --no-pairs --before 400 --after 400` on every big "registers" WIP first.** It
+  takes a minute and says whether one rr shift is worth anything: three of the four gains above came from
+  windows it pointed at; on 0x4E6C30, 0x4E03B0, 0x4BAFB0, 0x492F80, 0x543560, 0x404850 and 0x588560 no
+  single shift saved more than 16, so their misses are colour, slots or layout, not the rr count.
+- **A pointer local for field stores through an array element.** `f_1074[N]->f_2e4 = 100` reloads the
+  element into an rr register; the original's `mov eax,[esi+X]; mov [eax+2e4],..` on every site (always
+  eax, or the dying `&a[i]` register reused: `mov edi,[edi]`) is a block local, `{ T* b = a[N]; b->f = v; }`:
+  a local takes the first free register or merges with the dying source, no rr pick. Fixed 26 sites in
+  0x4D70C0 (188 -> 27) and 2 in 0x4F4920. When the original loads the element once for several stores,
+  the local holds all of them (0x4E4CE0's hotkey block; there it moves the zero register, still open).
+- **`int dd = g_6645c4->drawArea_6C;` before the screen-ctor setup call** (as in the matched siblings
+  0x4D3C60, C_vt625008): two rr picks the inline expression lacks (0x4F4920 197 -> 65).
+- **Head merging needs both arms on the same register.** 0x543ED0 case 6 loads `this`'s vptr once above
+  the `work_44 > 0` test: both arms' vptr loads picked edx and were hoisted. That needs the SetTarget arm
+  first with its own `SetState(3); break;` copy so the 7-arm's pick comes after it in codegen order
+  (101 -> 39); a goto label or a shared post-if SetState(3) keeps the arms on edx/eax.
+- **Address-taken locals take a param home only when their scope starts after the param's last use.**
+  0x5C56B0 case 0x6F: `void* objs; int n;` declared at the top of `if (sel)` (Find_130 still reads x/y)
+  got own slots; declared inside the `obj || Pick(...)` block (with the `special:` tail moved in) they
+  share x/y's homes like the original: frame 0x28 -> 0x20 (361 -> 315).
+- **Permuter leftovers cost picks.** 0x4F4920's `fp1 = &field_20->field_00` made the first rr pick of the
+  function; dropping it (+2 alone) was what let the later fixes line up. Check the first pick in pickdiff.
