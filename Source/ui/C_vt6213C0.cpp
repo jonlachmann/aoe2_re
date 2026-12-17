@@ -2759,6 +2759,7 @@ void C_vt6213C0::FreeShapes_483010()
 // break/goto exits, the view load order, permute.
 #ifndef MATCHED_NATIVE
 // WIP: 95 instructions differ (was 110; permute: swapped x0/x1/y0/y1 update order; cleaned parens). Left: register/scheduling differences.
+// WIP: 63 instructions differ (was 95; permute: moved y0 decl later and reordered loop updates for gain; removed neutral fp1/tmp1 temps, restored n_9044 increment, and cleaned extra parens). Left: register/scheduling differences.
 WIP_FUNC(0x483080)
 void C_vt6213C0::CacheShape_483080(M6213CObj* o)
 {
@@ -2796,10 +2797,10 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
         return;
     }
     int x0 = ((M6213View*)res_9034)->x_f8 - 0xc0;
-    int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
     M6213View* v = (M6213View*)res_9034;
     int x1 = v->W_5C07A0() + v->x_f8 + 0x60;
     int y1 = v->H_5C05A0() + ((M6213View*)res_9034)->y_fc + 0x30;
+    int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
     for (n = (M6213CNode*)tab_9048[k]; n; n = n->next) {
         M6213CObj* q = (M6213CObj*)n->p;
         if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
@@ -2823,9 +2824,9 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
             }
         }
         x1 -= 0x60;
-        y0 += 0x30;
         y1 -= 0x30;
         x0 += 0x60;
+        y0 += 0x30;
     }
 steal:
     o->shape = ((M6213CObj*)n->p)->shape;
