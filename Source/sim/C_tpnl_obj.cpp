@@ -2043,6 +2043,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 #endif
 }
 
+// WIP: 9 instructions differ (was 24; moved `u = obj_854` alias after the hp block, using obj_854 directly for object_state/hp). Left: obj_854/master_08 load registers (orig eax/ecx + edi copy; ours ecx/eax).
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {
@@ -2169,13 +2170,12 @@ int C_tpnl_obj::HandleIdle_5AAD10()
     }
     if (!a || !b) {
         if (obj_854->master_08->b4 == 0x50) {
-            O5AADObj* u = obj_854;
-            if (u->object_state_48 != b878) {
+            if (obj_854->object_state_48 != b878) {
                 b = 1;
                 goto tail;
             }
             if (!a || !b) {
-                short hp = u->Hp_52F7A0();
+                short hp = obj_854->Hp_52F7A0();
                 if (hp != f87c) {
                     a = 1;
                     if (hp > 99.0f) {
@@ -2184,6 +2184,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
                     }
                 }
             }
+            O5AADObj* u = obj_854;
             if (!a || !b) {
                 u->v_36c((short*)&act, &x, &y, 0, 0);
                 if ((short)act != 0x67 && (short)act != 0x66 && (short)act != 0x7b && (short)act != 0x7c && (short)act != 0x7d) {
