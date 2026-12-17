@@ -264,14 +264,11 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // 0x5AC770 — tpnl_tim::draw: re-render the text image when the value, mode
 // or icon state changed, then blit the cached image (+0x138) or draw the text
 // straight into the panel DC with a 4-way shadow.
-// WIP (1168 vs 1158): only the shadow-rect setup differs: the original computes
-// r = (width-2)+l and b = (height-2)+t as `sub reg,2; add reg,l` (width loaded
-// straight into eax), ours folds both into `lea r,[w+l-2]` (2 bytes shorter;
-// tried l/t/r/b spellings, named width locals, increments; same code), plus
-// one lea/push order in the 2nd DrawTextA. `goto done` on both early exits
-// fixed the Blt arg registers (round-robin). W8: `r = w - 2; r += l;`, b-first
-// order, `w + l - 2`: VC6 still folds to lea.
-WIP_FUNC(0x5AC770)
+// The shadow rects are written as l + w / t + h with w = width-2, h = height-2
+// read several times: w and h stay real variables, so the original's
+// `sub reg,2; add reg,l` survives (a single-use `width - 2 + l` folds to lea).
+// `goto done` on both early exits fixed the Blt arg registers (round-robin).
+MATCH_FUNC(0x5AC770)
 void C_tpnl_tim::Draw_5AC770()
 {
     if (!render_area_20 || !visible_70 || !active_6c)
@@ -354,18 +351,18 @@ void C_tpnl_tim::Draw_5AC770()
         int rc[4];
         int l = rect_l_90 + 1;
         int t = rect_t_94 + 1;
-        int r = width_14 - 2 + l;
-        int b = height_18 - 2 + t;
-        SetRect(rc, l - 1, t - 1, r - 2, b - 2);
+        int w = width_14 - 2;
+        int h = height_18 - 2;
+        SetRect(rc, l - 1, t - 1, l + w - 2, t + h - 2);
         DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
-        SetRect(rc, l - 1, t + 1, r - 2, b);
+        SetRect(rc, l - 1, t + 1, l + w - 2, t + h);
         DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
-        SetRect(rc, l + 1, t - 1, r, b - 2);
+        SetRect(rc, l + 1, t - 1, l + w, t + h - 2);
         DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
-        SetRect(rc, l + 1, t + 1, r, b);
+        SetRect(rc, l + 1, t + 1, l + w, t + h);
         DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
         SetTextColor(render_area_20->dc_38, color_fc);
-        SetRect(rc, l, t, r - 1, b - 1);
+        SetRect(rc, l, t, l + w - 1, t + h - 1);
         DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
         SelectObject(render_area_20->dc_38, oldFont);
         SelectClipRgn(render_area_20->dc_38, 0);
@@ -447,15 +444,13 @@ int C_tpnl_tim::HandleIdle_5ACC70()
 // the game speed name, or "%3.1f" above 2.0) into the owned image buffer
 // (+0x138) with a 4-way shadow, then record the blit rects and the state
 // that was rendered.
-// WIP (183): the game-speed chain now lays out like the original (W9-3: a
-// `num` flag set by the > 2.0 arm, then `if (!num) lookup; else sprintf;`;
-// VC6 jump-threads the flag away). Left: r = (width-2)+1 is `sub 2; inc` in the
-// original (ours folds to dec; `l + (w-2)`, `l + w - 2` same), ours CSEs r-2 /
-// b-2 into stack temps across the SetRect calls (orig recomputes the leas),
-// fmt/r swap edi/ebp, and the frame slots (orig id 0x10, rc 0x14, oldFont
-// 0x24, speed 0x28; ours speed 0x14, rc 0x1c, oldFont 0x2c) differ.
-// WIP: 139 instructions differ (was 146; permute: reordered rc/id declarations, if->ternary for Get9A9_4217B0, swapped rect_14c[3] store with rect_15c x/y stores; cleaned ternary parens). Left: register/scheduling differences.
-WIP_FUNC(0x5ACDD0)
+// The game-speed chain: a `num` flag set by the > 2.0 arm, then
+// `if (!num) lookup; else sprintf;` (VC6 jump-threads the flag away). speed is
+// assigned in its own statement (one ref fewer than an assignment inside the
+// condition, which flips the oldFont/speed frame-slot tie). The shadow rects
+// use l + w / t + h with w/h read several times (keeps `sub 2; inc`), and the
+// cached rect re-reads rect_14c[2]/[3] for its right/bottom (`dec; add`).
+MATCH_FUNC(0x5ACDD0)
 int C_tpnl_tim::Render_5ACDD0()
 {
     int rc[4];
@@ -497,8 +492,12 @@ int C_tpnl_tim::Render_5ACDD0()
             id = 0x332e;
         else if (g_6645c4->world_41C->game_speed_24 == 2.0)
             id = 0x332f;
-        else if ((speed = g_6645c4->world_41C->game_speed_24) > 2.0)
-            num = 1;
+        else
+        {
+            speed = g_6645c4->world_41C->game_speed_24;
+            if (speed > 2.0)
+                num = 1;
+        }
         if (!num)
             Hook_4A2140(id, speedText, 0x32);
         else
@@ -530,18 +529,18 @@ int C_tpnl_tim::Render_5ACDD0()
     SetTextColor((void*)((TDrawArea*)draw_area_138)->DC_38, shade_100);
     int l = 1;
     int t = 1;
-    int r = width_14 - 2 + l;
-    int b = height_18 - 2 + t;
-    SetRect(rc, l - 1, t - 1, r - 2, b - 2);
+    int w = width_14 - 2;
+    int h = height_18 - 2;
+    SetRect(rc, l - 1, t - 1, l + w - 2, t + h - 2);
     DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
-    SetRect(rc, l - 1, t + 1, r - 2, b);
+    SetRect(rc, l - 1, t + 1, l + w - 2, t + h);
     DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
-    SetRect(rc, l + 1, t - 1, r, b - 2);
+    SetRect(rc, l + 1, t - 1, l + w, t + h - 2);
     DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
-    SetRect(rc, l + 1, t + 1, r, b);
+    SetRect(rc, l + 1, t + 1, l + w, t + h);
     DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
     SetTextColor((void*)((TDrawArea*)draw_area_138)->DC_38, color_fc);
-    SetRect(rc, l, t, r - 1, b - 1);
+    SetRect(rc, l, t, l + w - 1, t + h - 1);
     DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
     SelectObject((void*)((TDrawArea*)draw_area_138)->DC_38, oldFont);
     SelectClipRgn((void*)((TDrawArea*)draw_area_138)->DC_38, 0);
@@ -549,11 +548,11 @@ int C_tpnl_tim::Render_5ACDD0()
     rect_14c[0] = 0;
     rect_14c[1] = 0;
     rect_14c[2] = width_14 - 1;
+    rect_14c[3] = height_18 - 1;
     rect_15c.x = rect_l_90;
     rect_15c.y = rect_t_94;
-    rect_14c[3] = height_18 - 1;
-    rect_15c.w = rect_l_90 + width_14 - 1;
-    rect_15c.h = rect_t_94 + height_18 - 1;
+    rect_15c.w = rect_l_90 + rect_14c[2];
+    rect_15c.h = rect_t_94 + rect_14c[3];
     shown_draw_130 = draw_value_12c;
     shown_mode_108 = display_mode_104;
     shown_icon_110 = icon_state_10c;
