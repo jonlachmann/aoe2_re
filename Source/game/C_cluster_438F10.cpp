@@ -95,6 +95,8 @@ void C_cluster_438F10::M_438FD0(char* dst, R438FD0Data* src)
 // each pass takes the newest remaining entry (zeroing its time) and stores
 // it from the top index down, so the last index is the newest and index 0
 // the oldest. Scratch names and array are freed afterwards.
+// logic-check 2026-12-17: +0x8 immediate flag is false positive; original
+// add eax,8 and ours lea edi,[ecx+8] both address tmp[j].time_8 (+0x8).
 //
 // WIP: everything matches except the max-search inner loop. The original
 // keeps the running unsigned __int64 max in edx:esi and loads each half of
