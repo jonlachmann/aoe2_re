@@ -18224,7 +18224,7 @@
   "size": 111,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/S440A20.hpp",
    "Source/gfx/free_gfx.cpp"
@@ -57543,7 +57543,7 @@
   "size": 146,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/C_vt627428.cpp"
   ],

@@ -22480,7 +22480,7 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/free_gfx.cpp"
  },
  {
@@ -70721,7 +70721,7 @@
   ],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/C_vt627428.cpp"
  },
  {

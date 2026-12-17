@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2148 matched, 130 left to match (125 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2149 matched, 129 left to match (124 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (130)
+## Left to match (129)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -53,7 +53,6 @@
 | 1086 | `sub_411D20` | 77 | WIP | 5_start_game_to_match | C_cluster_411D20::C_cluster_411D20 |
 | 1101 | `sub_52B110` | 802 | WIP | 5_start_game_to_match | C_vt627094::Unexplore_52B110 |
 | 1113 | `sub_531470` | 3 | WIP | 5_start_game_to_match | C_vt627428::M_531470 |
-| 1151 | `sub_440A20` | 9 | WIP | 5_start_game_to_match | S440A20::Grow_440A20 |
 | 1206 | `sub_412C30` | 4832 | WIP | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 1244 | `sub_56B130` | 490 | WIP | 5_start_game_to_match | C_vt6299CC::Update_56B130 |
 | 1245 | `sub_55D580` | 490 | WIP | 5_start_game_to_match | V55D580::Update_55D580 |
@@ -137,7 +136,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2148)
+## Matched (2149)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1090,6 +1089,7 @@
 | 1148 | `sub_41B020` | 336 | MATCH | 5_start_game_to_match | C_vt61DEB8::Ctor_41B020 |
 | 1149 | `sub_408050` | 5932 | MATCH | 1_boot_to_menu | C_pnl_inp::M_408050 |
 | 1150 | `sub_584C90` | 9 | MATCH | 5_start_game_to_match | C_vt62A0C0_584C90::C_vt62A0C0_584C90 |
+| 1151 | `sub_440A20` | 9 | MATCH | 5_start_game_to_match | S440A20::Grow_440A20 |
 | 1152 | `sub_5876D0` | 8 | MATCH | 5_start_game_to_match | C_vt62A544_5876D0::C_vt62A544_5876D0 |
 | 1153 | `sub_4C41A0` | 6 | MATCH | 5_start_game_to_match | C_vt623920::PlaceScattered_4C41A0 |
 | 1154 | `sub_499D90` | 46 | MATCH | 5_start_game_to_match | C_vt621EC8::AddHead_499D90 |

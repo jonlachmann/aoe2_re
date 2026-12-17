@@ -9,7 +9,7 @@ void sub_440730();  // size 7, calls 0, matched, module gfx
 void sub_440740();  // size 1, calls 0, matched, module gfx
 void sub_440750();  // size 1, calls 0, matched, module gfx
 void sub_440760();  // size 692, calls 2, matched, module gfx
-void sub_440A20();  // size 111, calls 2, wip, module gfx
+void sub_440A20();  // size 111, calls 2, matched, module gfx
 void sub_440A90();  // size 117, calls 7, matched, module gfx
 void sub_440B40();  // size 64, calls 2, matched, module gfx
 void sub_440B80();  // size 64, calls 2, matched, module gfx

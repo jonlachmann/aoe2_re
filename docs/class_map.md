@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6703 |
-| wip | 331 |
+| matched | 6705 |
+| wip | 329 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -169,7 +169,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x626B28` | `C_scr_vc` | 87 | 1 | panel_ez, scr_vc | 86 | 2 |
 | `0x626E04` | `C_tpnl_obj` | 64 | 0 | tpnl_obj | 61 | 3 |
 | `0x627094` | `C_vt627094` | 186 | 0 | — | 183 | 3 |
-| `0x627428` | `C_vt627428` | 226 | 4 | — | 219 | 11 |
+| `0x627428` | `C_vt627428` | 226 | 4 | — | 220 | 10 |
 | `0x627844` | `C_vt627844` | 223 | 0 | — | 213 | 10 |
 | `0x627D48` | `C_vt627D48` | 1 | 1 | — | 2 | 0 |
 | `0x627D4C` | `C_vt627D4C` | 186 | 0 | — | 183 | 3 |
@@ -600,7 +600,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 271 | 11 | 0 |
 | game | 424 | 410 | 14 | 0 |
-| gfx | 380 | 354 | 26 | 0 |
+| gfx | 380 | 355 | 25 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
 | sim | 1211 | 1147 | 64 | 0 |
 | ui | 1160 | 1099 | 61 | 0 |
