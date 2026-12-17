@@ -3568,6 +3568,9 @@ void C_cluster_55FA40::Set_562F00(int index, int value)
 // W9 (jumps.sh): the original cross-jumps the 0x6D/0x2D loop-exit grow checks
 // into 0x9F's copy (their loops `jmp`/`jge` to it); ours keeps all three; the
 // 4-pred join gets no @J comparison at all. Pad scan: flat.
+// guided search 2026-12-17: blk 14 -> 2 via L3583 break -> `return 0;` (the statement after the switch); L3589 break -> `return 0;` (the statement after the switch); L3617 `return 0;` -> goto the one at L3620
+// Left (2026-12-17): only the inner switch's case 0x20 test: original `sub ecx,0x18; jne default`
+// (falls into 0x20), ours `je`; case order, inner default break/goto/none: no change.
 WIP_FUNC(0x562F20)
 int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 {
@@ -3580,13 +3583,13 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
                 list_2f0.Add(o->id_4);
                 return 1;
             }
-            break;
+            return 0;
         case 0x6d:
             if (owner == player_100->f0f0->id_9c && player_100->attrs.Get_579640(0x38) > 0) {
                 list_2f0.Add(o->id_4);
                 return 1;
             }
-            break;
+            return 0;
         case 0x9f:
             if (player_100->attrs.Get_579640(0x37) > 0) {
                 list_2f0.Add(o->id_4);
@@ -3614,9 +3617,10 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
                 }
                 break;
             default:
-                return 0;
+                goto gs_j327;
             }
         }
+        gs_j327:
         return 0;
     }
     list_2f0.Add(o->id_4);
