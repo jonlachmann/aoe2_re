@@ -965,17 +965,11 @@ public:
 #pragma intrinsic(memset)
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
-// WIP: ~35 diff lines, all in the append branch: ours keeps the -1 of
-// `sound_30 = -1` in ecx (shared with the strlen `or ecx,-1`), the original
-// stores it as an immediate, which shifts eax/ecx in the field copies and the
-// kind-3/name-clear tail. The head branch matches. Tried goto-link and an
-// inline name-copy helper (worse). W8 ralog: #-1 is a const live range (w=1,
-// ecx, def at the sound_30 store) only in ours; an unsigned 0xffffffff store
-// gives the same code.
-// W9-6: an inline Fill(node, src) helper for the append copy: no change (40).
-// Ours has three -1 uses in the append region (store + strlen + strcpy
-// `or ecx,-1`); the head branch has a call between them, which is why it matches.
-WIP_FUNC(0x5027B0)
+// Matched 2026-12-17 (Scripts/guided_search.py, blk 28 -> 0): the append branch's
+// kind-3 arm clears name_28 itself (`if (kind == 3) {...; name = 0;} else {name = 0;}`).
+// VC6 cross-jumps the two stores back into one, but the extra copy's picks put the
+// `sound_30 = -1` store back on an immediate like the original (the -1 had stayed in ecx).
+MATCH_FUNC(0x5027B0)
 void T5027B0::Add_5027B0(T501B10Data* src)
 {
     if (!HEAD5027B0) {
@@ -1068,8 +1062,10 @@ void T5027B0::Add_5027B0(T501B10Data* src)
                 if (kind == 3) {
                     end_on_sound_b04 = 0;
                     duration_b08 = src->len_20;
+                    n->d->name_28 = 0;
+                } else {
+                    n->d->name_28 = 0;
                 }
-                n->d->name_28 = 0;
             }
         }
     }
