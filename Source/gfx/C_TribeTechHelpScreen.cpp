@@ -1014,6 +1014,9 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 // W11: own-civ arm in place, the two other-civ arms after the final return
 // (goto other/noplayer, goto back to the SelectCiv label): 129, worse.
 // logic-check 2026-12-16: calls 35/34 = codegen: the original duplicates the +0xF10 = 0x451DE0() call into the other-civ arms' tail (jumps back), ours shares one copy (the layout described above)
+// blk-near 2026-12-17: 3 tries + guided_search, best blk 8 (baseline), no drop.
+// Left: own-civ arm SelectCiv+panel-base forward before the other arms, second SelectCiv copy jumps back.
+// Tried per-arm SelectCiv calls (8, compiler still tail-merges), own arm early return (37, constant push 2), own arm call+goto forward (8).
 WIP_FUNC(0x451440)
 int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int a4)
 {

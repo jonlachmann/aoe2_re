@@ -2605,6 +2605,9 @@ void C_view::GetSize_5D6120(unsigned short* a, unsigned short* b)
 // `vis = 0` block); VC6 here places it before the `vis != 0` test, 0x17 bytes
 // longer. Everything else (registers, frame, switches) is identical.
 // Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// blk-near 2026-12-17: 4 tries + guided_search, best blk 4 (baseline), no drop.
+// Left: out-of-map block sits before vis!=0 test vs after visible-A call; tried arm inversion, bounds inversion,
+// inner vis arm swap, out-of-map mode inversion, combined vis==0 conditions; all same blk 4.
 WIP_FUNC(0x5D6140)
 int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
                         void** out_obj, float* out_x, float* out_y,

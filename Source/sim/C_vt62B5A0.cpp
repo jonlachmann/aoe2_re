@@ -3965,6 +3965,9 @@ public:
 // original; case 5 stores cursor before help. Left: the loop back edge reloads
 // cls (ebp) before this (edi), the original this first; `this` macro instead of
 // the self local and three loop-tail spellings: no change.
+// blk-near 2026-12-17: 18 tries, best blk 2 (baseline), no drop; guided_search no improvement.
+// Left: loop back edge reloads cls (ebp) before this (edi); orig this first. Tried loop tail/condition forms,
+// for/while/do/goto, declaration/assignment order, self alias; only swaps touching loop header/assignments worsened (4-402).
 WIP_FUNC(0x5A2800)
 int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {

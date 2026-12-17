@@ -1623,6 +1623,9 @@ typedef int (__cdecl *SedSprintf0)(char* dst, const char* fmt);
 typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
 #ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 14 -> 7: block-scoped `scn` pointer for the first SetName156c call.
+// blk-near 2026-12-17: 3 tries, best blk 7 (baseline after guided_search), no drop.
+// Left: tab reload at loop top (0027) vs latch (1058); case9 keeps &c08[0] in ebx vs counter.
+// Tried tail early-return, extending scoped scn to all 4 calls (13), ternary tab selection (7).
 WIP_FUNC(0x507F10)
 void C_scr_sed::M_507F10(int tab)
 {

@@ -1514,6 +1514,9 @@ char C_cluster_483790::Passable_4861C0(int x, int y)
 // the original loads mark[x] before `lea eax,[edi-1]` in the test and after it
 // in the update (ours the reverse, and [ecx+eax] vs add+[ecx]). Tried an
 // inline visit (88), a ym local, a (ny, nx) helper, 1..7 dead pads.
+// blk-near 2026-12-17: 2 tries + guided_search (no improvement), best blk 9 (baseline), no drop.
+// Left: flag y-1 visit loads mark[x] before lea y-1 in test vs after; row-pointer local in TryP (45),
+// inline y-1 visit with row local (37) both worsen.
 static inline void TryP486210(C_cluster_483790* self, int nx, int ny, unsigned char bit)
 {
     if (!(self->mark[nx][ny] & bit) && self->Passable_4861C0(nx, ny)) {
