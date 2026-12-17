@@ -57,6 +57,7 @@ public:
 };
 extern char g_vt_620090;
 // WIP: 174 instructions differ (was 293; permute: if->ternary Size_51EB40 checks for fe74/fe78, ++i loops, if_negate_swap/comm parens around player; kept prior layout). Left: register/scheduling differences.
+// WIP: 146 instructions differ (was 174; permute: fe74 ternary->if and fdd8 else-if->ternary kept for gain; restored neutral ++i, operand swap, and paren). Left: register/scheduling differences.
 WIP_FUNC(0x44F1D0)
 C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, TTechPlayer* player, int civ)
     : TScr44F1D0("One Button Tech Tree Screen")
@@ -384,7 +385,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     s->M_4A2140(0x4e95, s->str_11e4[2], 0x78);
     s->M_4A2140(0x4e96, s->str_11e4[3], 0x78);
 
-    for (i = 0; i < 5; ++i)
+    for (i = 0; i < 5; i++)
         for (j = 0; j < 2; j++) {
             if (!s->Text_4A4570(s, &s->txt_1c80[i][j], 0, 2, 2, 0x96, 0x19, 0xb, 1, 0, 1)) {
                 s->error_dc = 1;
@@ -682,7 +683,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fe70 = 0;
         if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
             s->fe6c = w;
-        s->fe74 = s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1 ? w : 0x1c2;
+        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1) s->fe74 = w; else s->fe74 = 0x1c2;
         if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
             s->fe78 = w;
         else
@@ -835,10 +836,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fdd8 = 1.28f;
     else if (parent->GetHeight_5C05A0() <= 0x400)
         s->fdd8 = 1.7066667f;
-    else if (parent->GetHeight_5C05A0() <= 0x640)
-        s->fdd8 = 2.0f;
-    else
-        s->fdd8 = 1.0f;
+    else s->fdd8 = parent->GetHeight_5C05A0() <= 0x640 ? 2.0f : 1.0f;
     SelectClipRgn(s->render_area_20->dc_38, (void*)s->clip_rgn_8c);
     s->fdf4 = 32.0f;
     s->fdf8 = 32.0f;
