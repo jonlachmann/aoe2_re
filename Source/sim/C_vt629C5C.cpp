@@ -4296,6 +4296,11 @@ int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
 // helper, store order, cond flips, waypoint loop forms, manual inline, NewCap/Max
 // helper, goto/||, inverted test. Shared helper priority forcing (_nc$/_p$) fixes
 // target but breaks ~10 TU neighbors.
+// prio scan 2026-12-17 (docs/prio_scan.md): nc must fall below the loop piece of p
+// (31 -> 23); comparing cap + 32 itself instead of re-reading nc does it (as in
+// the matched 0x440A20): 10 -> 3. Left: the original computes cap+32 in the dying
+// ecx and copies it (`add ecx,20; cmp; mov ebx,ecx`), ours `lea ebx`; c/ternary/
+// += spellings all coalesce the same way.
 struct T57D850Pt { float x; float y; int f8; int fc; };
 #ifndef MATCHED_NATIVE
 static inline void Grow_57D850(T629C5CList& l, int n)
@@ -4303,7 +4308,10 @@ static inline void Grow_57D850(T629C5CList& l, int n)
     int nc;
     if (n < l.cap)
         nc = n;
-    else { nc = l.cap + 32; if (nc <= n) nc = n; }
+    else if (l.cap + 32 > n)
+        nc = l.cap + 32;
+    else
+        nc = n;
     int* p = (int*)S576120_new_5F8F60(nc * 4);
     if (!p) return;
     for (int j = 0; j < l.cap && j < nc; j++) p[j] = l.data[j];
