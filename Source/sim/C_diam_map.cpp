@@ -507,6 +507,9 @@ extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 // (-1 < tx, !(tx <= -1), (int)/(short) casts, split ifs, continue) does not.
 // W8: with `tx > -1`, a SymPad scan (0..64 enumerators before the function)
 // gives 98 everywhere: not the C1 symbol counter. Park.
+// close-0: ralog `> -1` vs `>= 0`: the >= 0 form only raises priorities (ty 75 -> 80,
+// rows[ty] temp 96 -> 112, py 123 -> 126; more ranges referenced in the test block);
+// forcing ty to 78..130 with the what-if tree does not reproduce the layout.
 // 0x5C41F0 — draw an X marker (two diagonals) at map tile (x, y).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C41F0)

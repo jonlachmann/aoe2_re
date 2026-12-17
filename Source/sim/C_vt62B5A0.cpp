@@ -4775,6 +4775,8 @@ void C_vt62B5A0::M_5A3E00()
 // W8-5: ralog: the proto load is a global eax temp; the original adds a local
 // copy (rr pick ecx). No change from p used twice, p at function scope, an
 // int-typed reload, one && condition. Park candidate.
+// close-0: same copy pattern as 0x48C240 and 0x50A060; (pp = c->proto_08)->,
+// inline Cls(c)/Cls(proto), a reference, char* offset, ternary: all 6.
 WIP_FUNC(0x5A3E70)
 void C_vt62B5A0::Unload_5A3E70(TB5Obj* o)
 {

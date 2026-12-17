@@ -106,6 +106,8 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 // (and the tail's mov edx/eax pick); RandFacing(g), a second local h, symbol pads: no.
 // W5-04: sprite local inside the if, this-taking RandFacing/CanFace helpers, inline int
 // n/r/a: no change (the original reloads facets through a copied pointer).
+// close-0: same pattern as 0x5A3E70 / 0x50A060 (test through the CSE temp, then a
+// register copy that the later field reads go through).
 WIP_FUNC(0x48C240)
 void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 {

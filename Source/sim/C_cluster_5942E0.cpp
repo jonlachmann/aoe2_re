@@ -650,6 +650,10 @@ int C_cluster_5942E0::Root_594C00(S595420* r)
 // W10: one-return + CSE `depth + 1` merges the exit but pushes ebp late (19);
 // `++depth` param form: 50; d defined before the guards: 38. Needs entry ebp push
 // with one shared return-1 block.
+// close-0: the prologue pass runs before cross-jumping (0x5C3660), so the
+// original = two return-1 blocks (two exits keep ebp at entry) whose tails
+// merge after `pop edi`; ours never offers the outer one as a jump candidate
+// (it falls into the exit). goto-fail tail, wrapping if, result variable: no.
 WIP_FUNC(0x594C40)
 int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
 {

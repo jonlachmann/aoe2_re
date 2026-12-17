@@ -19,6 +19,8 @@ typedef C_cluster_483790_Cell Cell483790;
 // w8 = levelW[i] >> 1: worse.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W11-2: ralog: w8 prio 165 (ebp) vs j 148; no new lever tried. Recommend park.
+// close-0: what-if w8 forced to 21/23 (below j) gives 14, not 0: not pure colour
+// order. Per-iteration `cw = w8` copy, if+do j loop, a cell local: no change.
 WIP_FUNC(0x4834F0)
 C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_cluster_483790_World* w, float* costs, int n)
 {

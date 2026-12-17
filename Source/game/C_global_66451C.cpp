@@ -857,6 +857,9 @@ void C_global_66451C::M_4271C0()
 // lea [ebp+0x24] instead of reusing the buffer register. Tried: p local placement,
 // separate t locals, shared hr, HandleMessage_427600 arg spellings, permute.py (stuck at 31).
 // W10: `(char*)&buf_24` arg and `p = (char*)this + 0x24`: VC6 still CSEs the lea.
+// close-0: ralog: p is the CSE temp of this+0x24 (prio 82 -> edi) above t's 2nd
+// web (72); the original rematerialises the lea at 0x427600, so its p range is
+// shorter/cheaper. unsigned char*/register/const p, buf_24[size], &buf_24[0]: 18.
 struct IDP427200 {
     virtual void __stdcall V00(); virtual void __stdcall V04(); virtual void __stdcall V08();
     virtual void __stdcall V0C(); virtual void __stdcall V10(); virtual void __stdcall V14();
