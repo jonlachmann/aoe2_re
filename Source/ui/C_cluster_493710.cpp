@@ -279,6 +279,7 @@ static inline float Angle_492F80(float dy, float dx)
 // reuses the flags), and the later loops' scheduling.
 #define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
 // WIP: 130 instructions differ (was 165; permute: swapped count++/bestD init, pre/post ++d, comm swaps sizeof/c and carry/a, swapped bestD/bestA, comm swap bestAng==a2, temp tmp1=360-bestA; kept tmp1 because inlining loses gain). Left: register/scheduling differences.
+// WIP: 122 instructions differ (was 130; permute: split reassigned cur loop into cur_s1 for gain; removed neutral tmp2 temp and restored a2 compound op). Left: register/scheduling differences.
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
@@ -324,12 +325,14 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
     Pt2_496480 start = g_66e804[0];
     int cur = 0;
     int i = 0;
+    int cur_s1 = cur;
     for (Pt2_496480* r = g_66e804; r <= &g_66e804[n - 1]; r++, i++) {
         if (r->y >= start.y && (r->y > start.y || r->x > start.x)) {
             start = *r;
-            cur = i;
+            cur_s1 = i;
         }
     }
+    cur = cur_s1;
     float carry = 0.0f;
     lo.x = hi.x = g_66e804[cur].x;
     float bestA = 0.0f;
