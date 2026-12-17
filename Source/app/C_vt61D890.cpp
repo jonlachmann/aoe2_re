@@ -2938,6 +2938,7 @@ int C_vt61D890::F_4175B0()
 // ours the reverse.
 // WIP: 277 instructions differ (was 327; permute: return->break branch ending at switch return 2, decl reorder sx/sy, pads; rejected candidate 275 that moved caller=n->caller_0 past Pos_23C(&caller), restored caller before call; cleaned blank/pad2). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 85/84 = codegen: the original keeps a second inline `0x48F970(); test; jne` copy (+0x951), ours cross-jumps to the copy at +0x84B
+// WIP: 260 instructions differ (was 277; permute: temp tmp1 = n->caller_0 kept for gain; repaired invalid caller/tgt swap and restored neutral decl/paren/comm). Left: register/scheduling differences.
 WIP_FUNC(0x417A40)
 int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
@@ -2994,7 +2995,8 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
         }
         if (self->field_18c != n->caller_0)
             break;
-        int r = self->unit_04->V_1BC(n->caller_0, self->unit_04->V_128(), 0, -1, -1, 0);
+        int tmp1 = n->caller_0;
+        int r = self->unit_04->V_1BC(tmp1, self->unit_04->V_128(), 0, -1, -1, 0);
         if (tgt == 0) {
             if (r == 1) {
                 if (self->order_28 == 0x2C7)
