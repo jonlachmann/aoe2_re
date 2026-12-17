@@ -2504,24 +2504,21 @@ static inline void Wait5782D0(T629C5CGroup* g, unsigned int t) { g->sub_f8 = 1; 
 static inline void WaitB5782D0(T629C5CGroup* g, unsigned int t) { g->time_130 = t; g->sub_f8 = 1; }
 // 0x5782D0 — idle 0x6C (ship) groups: target the site from 0x5671F0; in reach
 // (0x4A7CC0) -> task 0x13, else path to it and wait for transport (0x0B) or idle.
-// WIP (816 bytes, full size): (1) the original keeps -1 as an immediate (f_fc == -1 compare,
-// idle store); ours colours the #-1 constant into ebp (prio -12, ebp free before l), which also
-// shifts the f100 movsx to edx (orig eax); (2) VC6 cross-jumps the first Wait5782D0 tail
-// (mov [+0x130],eax; jmp) into the second; the original keeps both blocks whole. Block layout
-// fixed by goto idle (cross-jumped idle block) and the !sub_4A7CC0 arm first; Wait5782D0 fixed
-// the time-load-before-store order. Tried: -1 == f_fc, Idle helper, separate if/return arms.
-// W10: (2) fixed (40 -> 32): the second wait stores time_130 before sub_f8 (WaitB5782D0),
-// so its tail differs from the first at cross-jump time; the scheduler restores the order.
-// (1) left: ralog shows #-1 split into an early web (the f_fc compare, prio -12, w=1)
-// that takes the free ebp; the later web (prio -30) loses to l. Idle block moved to the
-// end via goto (same layout): no change.
+// WIP (816 bytes, full size), 2 instructions differ. W12: `int id = g->f_fc; if (id == -1)`
+// keeps -1 an immediate (the compare no longer joins the idle store's #-1 web that took ebp; 5 -> 2).
+// Left: `g->f100 = (short)s->f4` is movsx edx (rr pick, cursor after the f_fc load's ecx); the
+// original's movsx eax is a non-rr pick (its next rr pick, the f_fc reload at +0x86, is eax again).
+// Tried: goto-shared Disband (no pick), short*/field-pointer reads, sid/sf locals, inline setter
+// helpers, id = s->id_0 (9), f100 before f_fc; permute 15 rounds flat.
+// Earlier: Wait5782D0/WaitB5782D0 fixed the cross-jumped wait tails; goto idle the block layout.
 WIP_FUNC(0x5782D0)
 void C_vt629C5C::Task_5782D0(T629C5CGroup* g, int start)
 {
 #ifndef MATCHED_NATIVE
     if (!g || g->type_48 != 0x6c)
         return;
-    if (g->f_fc == -1) {
+    int id = g->f_fc;
+    if (id == -1) {
         T629C5CSite* s = player_f4->sites_1658.Find_5671F0(g->NthUnit_570AA0(0));
         if (!s) {
             Disband_57FCD0(g->id_40);

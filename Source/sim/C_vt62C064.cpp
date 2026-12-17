@@ -1056,13 +1056,12 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // (+0x198), >= 2, with the fractional rest carried; clipped to the graph; the
 // last row takes the remaining height when any row below it is non-empty. The
 // record's +0x20 rect gets x, top + y, height and the +0x18 split (>= 1).
-// WIP: 8 instructions differ (was 55; permute: inlined cols_1d8, reordered n/hi declarations, swapped hi++ before acc -= 1.0f). Left: frame spill/field_14 load scheduling and extra fxch.
-WIP_FUNC(0x5AF320)   // 536 vs 512: original spills `this` (ebp) and reuses ebp for the k-loop field_14 load (test ebp,ebp; ours cmp [mem],0), so its frame has one more slot; also an extra fxch before faddp st(2) in the acc update (tried: n reuse, flag/k>=1 loop exits, acc spellings, permute 8x60)
-// W11-2: 81: `hi = bottom - y; break;` inside the k loop gives the original's threaded exits (both
-// exits skip the after-loop test). Left: original keeps cols in edx through the k loop (reload at the
-// join, `mov eax,edx; imul ebp,edx`) so `this` is spilled and ebp carries field_14; ours uses cols from
-// memory. `0 < v`, n reuse: no change.
-// W9-5: the ebp value is a cross-block v (`int v = 0; ... if (v > 0) hi = ...` puts it in a register, 82) but VC6 then keeps the after-loop test on the normal exit, which the original threads; `while (v <= 0 && k >= 1)` 166; n reuse 87.
+// WIP: 4 instructions differ. W12: `float v` (was double) removed the fxch before faddp st(2);
+// `if (p == lastPlayer_1c8 - 1)` + `for (int k = lastPlayer_1c8 - 1; ...)` gave the lea k-1 (8 -> 4).
+// Left: the clip `y + hi > bottom_198`: the original adds into y's load register (add edx,edi) and
+// reloads y for `bottom_198 - y`; ours CSEs y (lea ecx,[edi+edx]; mov ecx,edx). Tried: hi + y,
+// named b/yy/sum/end locals, bottom < y+hi, hi = bottom; hi -= y, comma form, acc as double.
+WIP_FUNC(0x5AF320)
 int C_vt62C064::ColumnBars_5AF320(int col, int x)
 {
     if (col < 0 || col >= cols_1d8)
@@ -1080,7 +1079,7 @@ int C_vt62C064::ColumnBars_5AF320(int col, int x)
         else {
             float fn = (float)n;
             float fd = (float)r->field_08;
-            double v = fn / fd * gh;
+            float v = fn / fd * gh;
             hi = (int)v;
             if (hi < 2)
                 hi = 2;
@@ -1097,9 +1096,8 @@ int C_vt62C064::ColumnBars_5AF320(int col, int x)
                     hi = 0;
             }
         }
-        int k = lastPlayer_1c8 - 1;
-        if (p == k) {
-            for (; k >= 1; k--) {
+        if (p == lastPlayer_1c8 - 1) {
+            for (int k = lastPlayer_1c8 - 1; k >= 1; k--) {
                 int v = items[(k - 1) * cols_1d8 + col]->field_14;
                 if (0 < v) {
                     hi = bottom_198 - y;
