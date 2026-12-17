@@ -2593,6 +2593,9 @@ void C_view::GetSize_5D6120(unsigned short* a, unsigned short* b)
 // 0x20), picks an object (0x29..0x2C via 0x5DA460), or hit-tests a tile
 // (0x28/0x2A via 0x5DA370, 0x3C by tile coords). Returns 0x32 nothing,
 // 0x33 tile, 0x34 object.
+// logic-check 2026-12-17: +0x33 immediate flag is a false positive; both sides
+// have mov eax,0x33 (ours at 0x0a0b past the original size cutoff 0xA07, orig
+// at 0x09fb) due to the 0x17-byte block-layout shift.
 // WIP: one block-layout miss — the out-of-map block (mode 0x28/0x2A) is placed
 // after the visible-A call in the original (and its 0x28 edge reuses the shared
 // `vis = 0` block); VC6 here places it before the `vis != 0` test, 0x17 bytes
