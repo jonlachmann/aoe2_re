@@ -1069,8 +1069,10 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // it by two, remove pinches (0x47DD60), raise/level tiles whose higher
 // diagonal neighbours are not joined along an edge, until neither that nor
 // a smoothing pass (0x47DA10) changes anything; then refresh the area.
-// WIP: the `changed = 0` store matches with a single store at the loop top
-// (a second one after the += 2 moved it behind the param spills). Left: the
+// WIP: 6 instructions differ (was 8; permute: dead pad-local groups at
+// function/row-loop/if(f) kept for gain; two neutral paren removals omitted).
+// Left: the `changed = 0` store matches with a single store at the loop top
+// (a second one after the += 2 moved it behind the param spills); the
 // `this` reload before the row loop (ours before edi, original after), and
 // the se test / sw store use inc/dec edx where the original builds the index
 // with lea eax,[edx+-1] (w stays in edx). Tried (short)(1 + w), permute.
@@ -1079,6 +1081,7 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
+    int pad4 = 0;
     short w = (short)width;
     short ul = -1 - w;
     short up = -w;
@@ -1108,6 +1111,9 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
             y1 = height - 1;
         Pinch_47DD60(x0, y0, x1, y1, h);
         for (int y = y0; y <= y1; y++) {
+            int pad5 = 0;
+            int pad6 = 0;
+            int pad7 = 0;
             M6213Tile* t = &rows[y][x0];
             for (int x = x0; x <= x1; t++, x++) {
                 short e = t->elev;
@@ -1142,6 +1148,9 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
                 if (sw && !f && ((nw && !wst) || (n && !nw) || (se && !s) || (est && !se) || (ne && !est && !n)))
                     f = 1;
                 if (f) {
+                    int pad1 = 0;
+                    int pad2 = 0;
+                    int pad3 = 0;
                     if (e >= h) {
                         if (nw) t[ul].elev = (unsigned char)e;
                         if (n) t[up].elev = (unsigned char)e;
