@@ -1359,6 +1359,7 @@ public:
 // close2: ralog -l: outer switch index is a pref pick, Poll_10's vptr rr eax
 // (cursor 1), so SetState(0xE) gets edx; orig needs cursor 0 there. Rule-1
 // split of the outer case 4/5/11 bodies: 303 (copies are not merged back).
+// pickwhatif 2026-12-17: only rr cursor -1 just before the SetState(0xE) vptr (pick 54) matches: one rr pick fewer after the Poll_10 vptr (pure count).
 WIP_FUNC(0x401930)
 char C_vt61C524::Update_401930()
 {

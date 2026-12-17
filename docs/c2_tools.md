@@ -548,4 +548,6 @@ equivalent anywhere between two rr scans). A pair `@N+1 @M-1` with M the next rr
 (the original's is not an rr pick: a dying-source merge or a copy hint), not in count. No hit at all: the problem is
 not the rr count (colour order -> raforce; busy/split set -> `pickdiff -s`; block order -> jumps/blocks).
 Validation: docs/matching.md "Round-robin picks", pickwhatif table.
+`Scripts/c2/pickscan.py --list <list>` runs the scan over many WIPs (worker per WIP with a timeout, pairs only
+when no single matches, cached by address + TU hash) and writes docs/pick_scan.md, hits grouped by statement shape.
 

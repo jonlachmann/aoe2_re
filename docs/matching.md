@@ -1716,3 +1716,16 @@ pickdiff: the window is proved (a shift just before pick N matches, one at the p
 busy set is ruled out, and "differs in kind" (a pair N+1 / next-1) is told apart from "differs in count". Open: the
 "two more" windows (0x5A78A0, 0x45BFD0, and the mod-3 reading of 0x5866B0 / 0x58EA60) need a construct that makes
 two rr picks (or one forced from cursor ecx) and leaves no trace in the original's bytes after allocation.
+
+**Scan of the close WIPs (2026-12-17, `Scripts/c2/pickscan.py`, docs/pick_scan.md).** 122 WIPs at <= 20 instructions
+(50 triage "registers" first, then 72 others; 96 parked): 9 single hits (8 parked), 1 pair (0x5782D0), 22 "closer"
+(a shift lowers the distance but does not match: an rr miss plus something else; nearest 0x5A3E70 6 -> 2, 0x58B050
+11 -> 2, 0x546CC0 5 -> 3, 0x486210 9 -> 3), 90 "no" (76 of them have no rr phase break at all in pickdiff). Of the 50
+"registers" WIPs only 7 are pick-count problems: most one-register WIPs are colour order, busy set or split loads,
+not the rr count. New singles beside the six above: 0x5D1B90 (`@7+1`, the same delta temp after the player loop as
+0x5D1C80), 0x401930 (`@54-1` at the SetState(0xE) vptr after Poll_10's vptr), 0x54CDE0 (`@10+1` at the Clear_422240
+id load: one pick is enough, against its W8 note) and 0x5AF320 (`@3-1` inside the clip `y + hi > bottom_198`). Hit
+shapes: vptr loads of a virtual call (4: 0x5A78A0, 0x58EA60, 0x5866B0, 0x401930, all "-1", i.e. one fewer or two
+hidden picks right after an earlier vcall/call), the delta temp after a loop (2, "+1"), one byte load after a loop
+(+1), one `lea` buffer after a call (-1), one lea in an add/compare (-1). The vptr "-1 after a call" shape is the
+common open construct.

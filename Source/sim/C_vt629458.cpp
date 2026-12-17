@@ -257,6 +257,7 @@ public:
 // no gain. SymPad scan 0..63: no change. W8: the Clear and SetBound picks are
 // both one round-robin step early, while the notify picks already match, so a
 // single extra pick is not enough (needs +1 before Clear and -1 after). Park.
+// pickwhatif 2026-12-17: rr cursor +1 just before the Clear_422240 id load (pick 10) alone matches: one extra rr pick is enough (pure count; contra W8).
 WIP_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
