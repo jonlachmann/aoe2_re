@@ -1282,6 +1282,11 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
 #ifndef MATCHED_NATIVE
 // logic-check 2026-12-16: imms 0/1 = codegen: the 5/0x6E argument (0x6E for state 0xF/1/0) is mov ecx,const + push ecx in ours, two push-immediate branches in the original
+// 2026-12-17 big-WIP wave: 135 -> 117. The two ternary arguments of the
+// default arm (self-or-0 for 0x49A6F0, 0x6E/5 for V308) are two full calls
+// each in source: VC6 cross-jumps their common tails, leaving the original's
+// `push esi / push 0` and `push 5 / push 0x6e` branch arms (that tail now
+// matches). Left: the register story at the top (note above).
 WIP_FUNC(0x58C420)
 void C_vt62AAE0::Do117_58C420(unsigned char* c)
 {
@@ -1437,9 +1442,17 @@ go:
                     a = 0x6d; b = 0x44; break;
                 }
             }
-            T62AAE0XObj* r = o->owner_c->obs_78->NearestReachable_49A6F0(a, b, o->x_38, o->y_3c, 1, 2, o->V15C() == 1 ? o : 0);
-            if (r)
-                o->V308(r, -1.0f, -1.0f, -1.0f, 0, (o->w4c == 0xf || o->w4c == 1 || o->w4c == 0) ? 0x6e : 5);
+            T62AAE0XObj* r;
+            if (o->V15C() == 1)
+                r = o->owner_c->obs_78->NearestReachable_49A6F0(a, b, o->x_38, o->y_3c, 1, 2, o);
+            else
+                r = o->owner_c->obs_78->NearestReachable_49A6F0(a, b, o->x_38, o->y_3c, 1, 2, 0);
+            if (r) {
+                if (o->w4c == 0xf || o->w4c == 1 || o->w4c == 0)
+                    o->V308(r, -1.0f, -1.0f, -1.0f, 0, 0x6e);
+                else
+                    o->V308(r, -1.0f, -1.0f, -1.0f, 0, 5);
+            }
             break;
         }
         }
