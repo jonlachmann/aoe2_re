@@ -800,9 +800,11 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 // 0x5F7CE0 — Layer II samples: 12 granules of 3 samples per subband,
 // grouped codes or plain codes, scaled by the granule's scale factor
 // (joint-stereo subbands share one code for both channels).
-// WIP: 38 instructions differ, left: SIB operand order of the grouped-table load
-// ([eax+ecx] in every copy but the first; tried index[array], flat float table, shared
-// code local) and one fxch in the joint-stereo grouped branch (pure x87 schedule).
+// WIP: 15 instructions differ (was 21; permute: named `tmp1` for the grouped code
+// read kept for gain; break->return and extra parens were neutral). Left: SIB operand
+// order of the grouped-table load ([eax+ecx] in every copy but the first; tried
+// index[array], flat float table, shared code local) and one fxch in the joint-stereo
+// grouped branch (pure x87 schedule).
 WIP_FUNC(0x5F7CE0)
 void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 {
@@ -833,7 +835,8 @@ void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
             for (sb = l->jsbound_30; sb < l->sblimit_34; sb++, p++) {
                 if (p->bits_4[0] != 0) {
                     if (p->q_c[0].group_4 != 0) {
-                        code = sub_5F32C0(b, p->q_c[0].nbits_0);
+                        int tmp1 = sub_5F32C0(b, p->q_c[0].nbits_0);
+                        code = tmp1;
                         float s0 = p->sf_34[0][k];
                         float s1 = p->sf_34[1][k];
                         p->smp_4c[0][gr][0] = p->q_c[0].group_4[code][0] * s0;
