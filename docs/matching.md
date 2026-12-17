@@ -1858,3 +1858,40 @@ parked), 0x5BB930 (an arm ending with its own copy of the shared tail call + ret
   Generated most (comm 1284, split_decl 1090) hit least: next time weight the tail-shape kinds.
 - The logic guard (calls and fields/immediates per candidate) rejected 326 of 12k candidates; check its
   reason before trusting a drop that changes call counts.
+
+## Priority levers: which source edits move a live range's priority (2026-12-17)
+Study set: the `match` hits of docs/prio_scan.md (the scan forced each range's priority and found 13 WIPs where
+one forced order gives distance 0). Each edit below was compiled in a scratch copy with the logging C2 and the
+range's priority read from the colour log (first pass, its highest web); the manual probes are on the named WIPs,
+the "search" rows are the first-round singles of `guided_search.py --prio` over the 42 match/closer WIPs (813
+candidates; 53 moved a target priority at all). Rule of thumb from the mechanics (docs/c2_tools.md "ralog"):
+prio = sum over blocks of N_b * 2^depth * (2 per reference), minus 1 per block the range is only live through.
+
+| edit | example | effect on the range |
+|---|---|---|
+| **compare the expression, don't read-modify the variable**: `x = a; if (x <= b) x = b;` -> `if (a > b) x = a; else x = b;` | 0x440A20 c, 0x57D850's inlined Grow nc | **-8** (31 -> 23): one def+read pair gone; MATCH / 10 -> 3 |
+| **default + conditional override -> assign in both arms**: `s = src; if (k) s = f();` -> `if (k) s = f(); else s = src;` | 0x4B5320 s (search: both_arms) | **-10** (59 -> 49); its source src -15 and dst -14 (their last use moves into one arm) |
+| the same for a second variable of the same if (`d = dst`) | 0x4B5320 | s -4 only (s 53, src 46) |
+| drop one top-level use (`ys = xs + m` instead of recomputing from n) | 0x43C410 n | -26 (104 -> 78; busy entry block, N=13) |
+| re-read a field instead of a single-def local, one use (`tw` -> `width_184`) / all uses (inline_local) | 0x45AB50 yb, 0x4E7CA0 id | -12 / -3 (the local's own range disappears; neighbours' N_b change) |
+| name a call argument (`Get(Unit(u))` -> `int id = Unit(u); Get(id)`) | 0x43C410 u, 0x4F3B70 | +4 / +12 (a new block-level value next to the use) |
+| cache a loop bound (`cnt = g.count; u < cnt`) | 0x43C410 u | +10 (and the loop changes shape: blk 3 -> 19) |
+| one more read inside a loop (`i < c && c > 0` bound) | 0x440A20 c | +8 (2^1 * 2 * N) |
+| operand order of a guard (`b > 0 && p` for `p && b > 0`), drop a redundant `b > 0` before `for (i < b)` | 0x57D850 p | +2 on the guard web (59 -> 61), b +2 |
+| commutation / compare operand order (`a + b` -> `b + a`, `x == 2` -> `2 == x`), swap of independent statements | search: comm 8/145, cmp 3/127, swap 15/125 | 0 for most; +2..+12 when the IL order changes N_b of a block (no code change in 15 of 26) |
+| cross-jump copies (goto_join, full_arms: a statement written once more on one path) | search: 7/66 | +2..+12 (Rule 1 of "Register-colour ties": deleted copies still count) |
+| `T x; x = e;` instead of `T x = e;` (split_decl) | search: 1/172 | 0 (one outlier -100: a temp that became a named web) |
+| **no effect** (0, same code): statement order of independent declarations; `!x` / `x == 0` / `x != 0`; `if (!o) return; {..}` vs `if (o) {..}`; nested `if` vs `&&`; `while` vs `for`; loop counter declared outside the loop; one variable for two loops (separate webs anyway); a single-def copy `T y = x;` (coalesced); a copy for one loop (`m2 = m`); a redundant extra test (`o && r > 0`); `v = table[i]` in a loop; `this` cast to a local; else after continue; ret_goto (0/38), ptr_local (0/7), narrow (0/18) | 0x52B110, 0x52E380, 0x4A1500, 0x43C410, 0x57D850 | 0 |
+
+What this means for the remaining hits:
+- Priority moves in steps of 2*N_b*2^depth, so a lever is a change in the **number of references** in a block or
+  in **how many blocks the range lives through**. Syntax that C1 normalises (spelling, order, scope) never moves it.
+- The two levers that matched or nearly matched (read-modify -> compare; default -> both arms) change the
+  def/use structure of the range itself. Try them first on a `match` row whose range has a default plus an
+  override, or a `x = a; if (x ..) x = b` clamp (the Grow/clamp idiom recurs: other TUs already use the
+  `(cap + 32 > n) ? cap + 32 : n` form).
+- Most hits need a priority step the edits above overshoot (0x4A1500 this -2, 0x4B8FA0 y -1, 0x5CF1F0 pl +1,
+  0x52B110 o -2): odd or small deltas come only from live-through blocks (one block more or less on the path of
+  the range), i.e. from where a return or a test sits, not from spelling.
+- A forced priority is a diagnosis, not a target value: in 0x4B5320 the search reached s = 55 (the forced value)
+  and still had blk 12, because the same edit moved src too. Read the competitor's priority after each edit.

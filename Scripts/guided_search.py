@@ -45,6 +45,13 @@ wine process group and any process whose command line names this WIP's scratch d
 batch is retried one file at a time, and a variant that hangs again counts as failed (VC5 loops forever on
 some XAudio mutants, 0x5F1F20).
 
+--prio (docs/c2_tools.md "prioscan"): directed by Scripts/c2/prioscan.py's results (the WIPs with a match/closer
+verdict, --all = all of them): the centres are the statements that touch the named live ranges, every candidate
+is compiled with a logging C2 (raforce, no override) and the ranges' priorities are read from its log; among
+equal distances the candidate that moves them toward the forced values wins, and such a step is kept as the next
+base even when the code does not change yet. Extra mutations: select_arms, inline_one, name_arg (their
+docstrings). Cache build/study/gsearch/results_prio.json, doc: the "Applied" section of docs/prio_scan.md.
+
 Output: build/study/gsearch/results.json (cache: address + TU hash + script version; --force redoes)
 and docs/guided_search.md. Nothing in Source/ is modified; apply a hit by hand and run the gate.
 """
@@ -83,9 +90,30 @@ LOCK = threading.Lock()
 
 # ---------------------------------------------------------------- compile + score
 
+PRIO_TREE = None             # --prio: a raforce tree (logging C2, no override); set by prio_tree()
+
+
+def prio_tree():
+    """build/study/gsearch/_prio_tree: Scripts/c2/whatif/raforce.py's C2 with an empty override table, i.e.
+    the stock code generator plus the ranames log (each candidate's colour rows come with its compile)."""
+    sys.path.insert(0, os.path.join(HERE, "c2", "whatif"))
+    sys.path.insert(0, os.path.join(HERE, "c2"))
+    import raforce
+    t = os.path.join(OUT, "_prio_tree")
+    dll = raforce.link_tree(t)
+    srcs = [raforce.__file__, os.path.join(HERE, "c2", "rapatch.py")]
+    if not os.path.exists(dll) or os.path.getmtime(dll) < max(os.path.getmtime(x) for x in srcs):
+        raforce.build(raforce.stock_c2(), dll + ".new")
+        os.replace(dll + ".new", dll)
+    return t
+
+
 def compile_batch(files, tu_rel_dir, listing=False):
     """Compile scratch copies of one TU (same Source dir) into their own directory; returns cl output."""
     cl, path, inc = M.toolchain(tu_rel_dir)
+    if PRIO_TREE and cl.startswith(M.VC6):
+        cl = os.path.join(PRIO_TREE, "VC98", "Bin", "CL.EXE")
+        path = [os.path.join(M.VC6, "Common", "MSDev98", "Bin"), os.path.join(PRIO_TREE, "VC98", "Bin")]
     env = dict(os.environ, WINEDEBUG="-all", WINEPATH=";".join(M.winpath(p) for p in path),
                INCLUDE=M.winpath(inc))
     od = os.path.dirname(files[0])
@@ -134,11 +162,30 @@ def kill_named(path):
                 pass
 
 
+def split_log(out, files):
+    """--prio: keep one cl run's output (the C2 colour log of all its files: cl runs the front end on every
+    file, then C2 on each, last file first) and note for each file its position in the run."""
+    log = os.path.splitext(files[0])[0] + ".run.log"
+    open(log, "w").write(out.replace("\r", ""))
+    for f in files:
+        open(os.path.splitext(f)[0] + ".log", "w").write("\n".join([log, f] + files) + "\n")
+
+
+def prio_match(row, t):
+    """Is ra_functions row `row` the --prio target t? Named: listing-name prefix; a temp/constant: its kind
+    and defining line (pointers change between candidates)."""
+    if t["spec"].startswith("_"):
+        return row["name"].startswith(t["spec"])
+    k = int(row["k"], 16) & 0xFF
+    return t.get("rel") is not None and k == t["k"] and t["rel"] in row["lines"]
+
+
 class Fn:
     """One compiled function: scores, guard fingerprint, first divergence."""
 
     def __init__(self, obj, va, catalog):
         self.ok = False
+        self.prio = {}
         if not os.path.exists(obj):
             return
         full = M.read_coff_full(obj)
@@ -959,6 +1006,212 @@ def m_inline_local(lines, win):
     return out
 
 
+def m_select_arms(lines, win):
+    """`x = E; if (x OP F) x = G;` -> `if (E OP F) x = G; else x = E;` (E and F without calls or side
+    effects, x in neither): x is no longer read back after its first definition (0x440A20, prio 31 -> 23)."""
+    out = []
+    lo, hi = win
+    SIDE = r"\w\s*\(|\+\+|--|(?<![=!<>])=(?!=)"
+    for k in range(max(lo, 0), min(hi, len(lines) - 1) + 1):
+        m = re.match(r"^(\w+)\s*=\s*([^=].*);$", code(lines[k]))
+        n = next_code(lines, k)
+        if not m or not is_simple(lines[k]) or n is None:
+            continue
+        x, e = m.group(1), m.group(2).strip()
+        if re.search(SIDE, e) or re.search(r"\b%s\b" % x, e):
+            continue
+        mm = re.match(r"^if\s*\(\s*%s\s*(<=|>=|<|>|==|!=)\s*(.+)\)\s*(\{?)$" % re.escape(x), code(lines[n]))
+        if not mm or re.search(SIDE, mm.group(2)) or re.search(r"\b%s\b" % x, mm.group(2)):
+            continue
+        g = next_code(lines, n)
+        end = g
+        if mm.group(3):
+            end = next_code(lines, g) if g is not None else None
+            if end is None or code(lines[end]) != "}":
+                continue
+        if g is None:
+            continue
+        mg = re.match(r"^%s\s*=\s*([^=].*);$" % re.escape(x), code(lines[g]))
+        if not mg or not is_simple(lines[g]):
+            continue
+        after = next_code(lines, end)
+        if after is not None and re.match(r"^(\}\s*)?else\b", code(lines[after])):
+            continue
+        ii = ind(lines[n])
+        body = ind(lines[g])
+        new = [ii + f"if ({e} {mm.group(1)} {mm.group(2).strip()})", body + code(lines[g]),
+               ii + "else", body + f"{x} = {e};"]
+        out.append(Mut("select_arms", f"L{k + 1}: `{x} = {e[:30]}; if ({x} {mm.group(1)} ..)` -> both arms assign",
+                       [(k, end + 1, new)]))
+    return out
+
+
+CALLARG = re.compile(r"[A-Za-z_][\w.\->]*\(")
+
+
+def call_args(c):
+    """(start, end) of every argument of c that is itself a call `f(..)` / `p->f(..)`, where the enclosing
+    call's other arguments make no call (moving it into a statement before keeps the evaluation order)."""
+    out = []
+    for m in CALLARG.finditer(c):
+        o = m.end() - 1
+        e = P.match_paren(c, o) if hasattr(P, "match_paren") else None
+        if e is None:
+            continue
+        inner = c[o + 1:e - 1]
+        parts, d, st = [], 0, 0
+        for i, ch in enumerate(inner):
+            if ch in "([":
+                d += 1
+            elif ch in ")]":
+                d -= 1
+            elif ch == "," and d == 0:
+                parts.append((st, i))
+                st = i + 1
+        parts.append((st, len(inner)))
+        calls = [(a, b) for a, b in parts if CALLARG.match(inner[a:b].strip())]
+        if len(calls) != 1:
+            continue
+        a, b = calls[0]
+        arg = inner[a:b]
+        lead = len(arg) - len(arg.lstrip())
+        sa, sb = o + 1 + a + lead, o + 1 + a + len(arg.rstrip())
+        ex = c[sa:sb]
+        if P.match_paren(ex, ex.index("(")) != len(ex):
+            continue                                 # `f(x) + 1`: not a plain call
+        out.append((sa, sb))
+    return out
+
+
+def arg_probes(lines, win):
+    out = []
+    lo, hi = win
+    for k in range(max(lo, 0), min(hi, len(lines) - 1) + 1):
+        if not is_simple(lines[k]) or re.match(r"^(return|if|for|while|switch|else)\b", code(lines[k])):
+            continue
+        c = P.code_part(lines[k])
+        for a, b in call_args(c):
+            out.append((k, c[a:b]))
+    return out
+
+
+def m_name_arg(lines, win, types):
+    """`f(g(x));` -> `T a = g(x); f(a);` for a call argument that is a call (T from the type probe): the
+    argument gets its own named value (a pick or a live range: 0x43C410's `Unit(u)` +4 on u)."""
+    out = []
+    for k, e in arg_probes(lines, win):
+        t = types.get(e)
+        if not t or "(" in t or t in ("void",):
+            continue
+        c = P.code_part(lines[k])
+        i = c.find(e)
+        name = "gs_a%d" % k
+        new = lines[k][:i] + name + lines[k][i + len(e):]
+        out.append(Mut("name_arg", f"L{k + 1}: `{e[:40]}` named ({t})",
+                       [(k, k + 1, [ind(lines[k]) + f"{t} {name} = {e};", new])], probe=e))
+    return out
+
+
+def m_both_arms(lines, win):
+    """`x = E; if (C) {.. x = F; ..}` -> `if (C) {.. x = F; ..} else x = E;` (also `T x = E;` -> `T x;`, and
+    into an existing else as its first statement): x keeps one definition per path instead of a default plus an
+    override (0x4B5320: s 59 -> 49, its source src 56 -> 41). E and C make no call and have no side effect;
+    x is not read in C and only assigned (once, at the arm's top level) in the if arm; the else arm does not
+    mention x."""
+    out = []
+    lo, hi = win
+    SIDE = r"\w\s*\(|\+\+|--|(?<![=!<>])=(?!=)"
+    for k in range(max(lo, 0), min(hi, len(lines) - 1) + 1):
+        c = code(lines[k])
+        m = re.match(r"^((?:const\s+)?(?:unsigned\s+|signed\s+)?[A-Za-z_]\w*(?:\s*\*+\s*|\s+)\**)?\s*(\w+)\s*=\s*([^=].*);$", c)
+        if not m or not is_simple(lines[k]) or (m.group(1) or "").strip() in ("return", "delete", "goto"):
+            continue
+        ty, x, e = (m.group(1) or "").strip(), m.group(2), m.group(3).strip()
+        if re.search(SIDE, e) or re.search(r"\b%s\b" % x, e):
+            continue
+        h, skip = next_code(lines, k), 0          # up to 3 simple statements between (not touching x or E)
+        evars = set(re.findall(r"[A-Za-z_]\w*", e))
+        while h is not None and skip < 3 and not code(lines[h]).startswith("if") and is_simple(lines[h]):
+            ch = P.code_part(lines[h])
+            if re.search(r"\b%s\b" % x, ch) or re.search(SIDE, re.sub(r"^[^=]*=", "", ch, 1)) or \
+                    any(re.search(r"(?<![=!<>])\b%s\b\s*([-+*/|&^]?=(?!=)|\+\+|--)" % v, ch) for v in evars):
+                h = None
+                break
+            h, skip = next_code(lines, h), skip + 1
+        if h is None:
+            continue
+        mh = re.match(r"^if\s*\((.*)\)\s*(\{?)$", code(lines[h]))
+        if not mh or re.search(SIDE, mh.group(1)) or re.search(r"\b%s\b" % x, mh.group(1)):
+            continue
+        o1 = h if mh.group(2) else next_code(lines, h)
+        if o1 is None or (o1 != h and code(lines[o1]) != "{"):
+            continue
+        c1 = brace_end(lines, o1)
+        if c1 is None:
+            continue
+        o2 = None
+        cc = code(lines[c1])
+        if re.match(r"^\}\s*else\s*\{$", cc):
+            o2 = c1
+        elif cc == "}":
+            nx = next_code(lines, c1)
+            cn = code(lines[nx]) if nx is not None else ""
+            if cn.startswith("else"):
+                if re.match(r"^else\s*\{$", cn):
+                    o2 = nx
+                elif cn == "else" and next_code(lines, nx) is not None and code(lines[next_code(lines, nx)]) == "{":
+                    o2 = next_code(lines, nx)
+                else:
+                    continue
+        else:
+            continue
+        uses = [j for j in range(o1 + 1, c1) if re.search(r"\b%s\b" % x, P.code_part(lines[j]))]
+        if len(uses) != 1 or not re.match(r"^%s\s*=[^=]" % re.escape(x), code(lines[uses[0]])):
+            continue
+        ii = ind(lines[k])
+        decl = [ii + f"{ty} {x};"] if ty else []
+        jj = ind(lines[h])
+        if o2 is not None:
+            c2 = brace_end_from_open(lines, o2) if o2 == c1 else brace_end(lines, o2)
+            if c2 is None or any(re.search(r"\b%s\b" % x, P.code_part(lines[j])) for j in range(o2 + 1, c2)):
+                continue
+            edits = [(k, k + 1, decl), (o2 + 1, o2 + 1, [jj + "    " + f"{x} = {e};"])]
+        elif mh.group(2):
+            edits = [(k, k + 1, decl), (c1, c1 + 1, [jj + "} else {", jj + "    " + f"{x} = {e};", jj + "}"])]
+        else:
+            edits = [(k, k + 1, decl), (c1 + 1, c1 + 1, [jj + "else", jj + "    " + f"{x} = {e};"])]
+        out.append(Mut("both_arms", f"L{k + 1}: `{x} = {e[:30]}` default -> the else arm of L{h + 1}", edits))
+    return out
+
+
+def m_inline_one(lines, win):
+    """inline_local at ONE use: `T x = <operand>;` kept, one statement re-reads the operand instead of x
+    (one use fewer for x: its priority falls by 2*N of that block)."""
+    out = []
+    lo, hi = win
+    WR = r"(?<![=!<>])\b%s\b\s*([-+*/|&^]?=(?!=)|\+\+|--)|(\+\+|--|&)\s*\b%s\b"
+    for k in range(len(lines)):
+        c = P.code_part(lines[k])
+        m = re.match(r"^[ \t]*" + P.TYPE_WORDS + r"\**\s*(\w+)\s*=\s*(" + P.OPERAND + r")\s*;$", c)
+        if not m or not P.DECL.match(c):
+            continue
+        name, expr = m.group(1), m.group(2)
+        if "(" in expr or re.search(r"\b%s\b" % name, expr):
+            continue
+        rest = "\n".join(lines[k + 1:])
+        if re.search(WR % (name, name), rest):
+            continue
+        if any(re.search(WR % (w, w), rest) for w in set(re.findall(r"[A-Za-z_]\w*", expr))):
+            continue
+        for j in range(max(lo, k + 1), min(hi, len(lines) - 1) + 1):
+            cj = P.code_part(lines[j])
+            if not re.search(r"(?<![.>\w])%s\b" % name, cj):
+                continue
+            new = re.sub(r"(?<![.>\w])%s\b" % name, expr, lines[j])
+            out.append(Mut("inline_one", f"L{j + 1}: `{name}` -> `{expr}` (decl L{k + 1} kept)", [(j, j + 1, [new])]))
+    return out
+
+
 def negate(cond):
     """Logical negation of a condition, spelled plainly where that is safe."""
     c = cond.strip()
@@ -1046,6 +1299,7 @@ class Search:
         self.compiles = 0
         self.timeouts = 0
         self.seen = {}
+        self.ptargets, self.logkey, self.runs = [], None, {}
 
     def tu(self, lines):
         return self.head + "\n".join(lines) + self.tail
@@ -1060,18 +1314,58 @@ class Search:
             files.append(f)
         for i in range(0, len(files), BATCH):
             chunk = files[i:i + BATCH]
-            if compile_batch(chunk, self.rel, listing=listing) == "timeout":
+            out = compile_batch(chunk, self.rel, listing=listing)
+            if out == "timeout":
                 self.timeouts += 1
                 if len(chunk) > 1:               # find the hanging variant: one file per run
                     for f in chunk:
-                        if compile_batch([f], self.rel, listing=listing) == "timeout":
+                        o1 = compile_batch([f], self.rel, listing=listing)
+                        if o1 == "timeout":
                             self.timeouts += 1
+                        elif PRIO_TREE:
+                            split_log(o1, [f])
+            elif PRIO_TREE:
+                split_log(out, chunk)
             self.compiles += len(chunk)
         res = []
         for f in files:
             fn = Fn(os.path.splitext(f)[0] + ".obj", self.va, self.catalog)
+            if fn.ok and PRIO_TREE:
+                fn.prio = self.prio_of(os.path.splitext(f)[0] + ".log")
             res.append((fn if fn.ok else None, f))
         return res
+
+    def prio_of(self, log):
+        """{target spec: priority of its first row} from a candidate's colour log (--prio)."""
+        out = {}
+        if not os.path.exists(log) or not self.ptargets:
+            return out
+        import c2
+        run, me, *files = [x for x in open(log).read().split("\n") if x]
+        ok = [f for f in files if os.path.exists(os.path.splitext(f)[0] + ".obj")]   # a C1 error: no C2 pass
+        if me not in ok:
+            return out
+        i, n = ok.index(me), len(ok)
+        if run not in self.runs:
+            allf = c2.ra_functions(run)
+            groups, last = [], None      # the target's colour passes, one group per file (cl order)
+            for j, f in enumerate(allf):
+                if self.logkey in f["name"]:
+                    if last is not None and last == j - 1:
+                        groups[-1].append(f)
+                    else:
+                        groups.append([f])
+                    last = j
+            self.runs = {run: groups}    # one run at a time: keep only the latest
+        groups = self.runs[run]
+        if len(groups) != n:
+            return out
+        fs = groups[n - 1 - i]           # cl runs C2 on its files in reverse order (checked on 3 files)
+        for t in self.ptargets:
+            rows = [r for r in fs[0]["rows"] if prio_match(r, t)]
+            if rows:
+                out[t["spec"]] = int(rows[0]["prio"])
+        return out
 
     def probe_types(self, lines, probes):
         """{expression: VC6 type text} from one compile with `{ GsProbe_ q = (E); }` before each line."""
@@ -1127,6 +1421,26 @@ class Search:
                 break
         return out
 
+    def prio_centres(self, lines):
+        """--prio: body lines that touch a target range (a named variable's uses; a temp's defining line)."""
+        out = []
+        for t in self.ptargets:
+            if t["spec"].startswith("_"):
+                nm = t["name"]
+                ks = [k for k, l in enumerate(lines) if re.search(r"(?<![.>\w])%s\b" % re.escape(nm), code(l))]
+            else:
+                k = (t.get("line") or 0) - 1 - self.body_line0
+                ks = [k] if 0 <= k < len(lines) else []
+            if len(ks) > self.args.prio_sites:          # spread: first, last and evenly between
+                step = (len(ks) - 1) / (self.args.prio_sites - 1)
+                ks = sorted({ks[round(i * step)] for i in range(self.args.prio_sites)})
+            out += ks
+        res = []
+        for k in sorted(set(out)):
+            if all(abs(k - c) > self.args.window for c in res):
+                res.append(k)
+        return res
+
     def gen(self, lines, centres):
         stm = [k for k, l in enumerate(lines) if code(l) and code(l) not in ("{", "}")]
         if not centres or not stm:
@@ -1136,7 +1450,8 @@ class Search:
         for center in centres:
             pos = min(range(len(stm)), key=lambda i: abs(stm[i] - center))
             wins.append((stm[max(0, pos - W)], stm[min(len(stm) - 1, pos + W)]))
-        probes = [p for win in wins for p in ptr_probes(lines, win) + temp_probes(lines, win)]
+        probes = [p for win in wins for p in ptr_probes(lines, win) + temp_probes(lines, win)
+                  + (arg_probes(lines, win) if self.args.prio else [])]
         types = self.probe_types(lines, sorted(set(probes)))
         ptypes = {e: t for e, t in types.items() if t.endswith("*")}
         muts = []
@@ -1160,13 +1475,16 @@ class Search:
     def gen_win(self, lines, win, types, ptypes):
         muts = []
         for f in (m_goto_join, m_ret_goto, m_copy_add, m_tern_split, m_tern_join, m_full_arms,
-                  m_narrow, m_assign_cond, m_swap, m_comm, m_cmp, m_split_decl, m_inline_local, m_if_swap):
+                  m_narrow, m_assign_cond, m_swap, m_comm, m_cmp, m_split_decl, m_inline_local, m_if_swap) + (
+                  (m_select_arms, m_inline_one, m_both_arms) if self.args.prio else ()):
             try:
                 muts += f(lines, win)
             except Exception:                    # noqa: BLE001 - a broken generator must not stop the run
                 self.log(f"0x{self.va:X}: generator {f.__name__} failed:\n{traceback.format_exc()}")
         muts += m_ptr_local(lines, win, ptypes)
         muts += m_drop_temp(lines, win, types)
+        if self.args.prio:
+            muts += m_name_arg(lines, win, types)
         return muts
 
     def run(self):
@@ -1182,6 +1500,15 @@ class Search:
             return res
         sym = M.find_symbol(M.read_coff(os.path.splitext(bf)[0] + ".obj"), self.va)
         listing = os.path.splitext(bf)[0] + ".cod"
+        if self.args.prio:
+            import c2
+            self.logkey = c2.logkey(sym)
+            self.ptargets = prio_targets(self.va, c2.first_line(listing, sym, bf))
+            if not self.ptargets:
+                res.update(status="fail", why="no prio_scan match/closer entry")
+                return res
+            base.prio = self.prio_of(os.path.splitext(bf)[0] + ".log")
+            res["prio_targets"] = [dict(t, base=base.prio.get(t["spec"])) for t in self.ptargets]
         if self.args.dry:
             centres = self.window(base, listing, sym, len(self.lines))
             g = self.gen(self.lines, centres)
@@ -1199,8 +1526,24 @@ class Search:
         kinds = collections.Counter()
         hits = collections.Counter()
         rounds = []
+        effects = []
+
+        def progress(fn):
+            """--prio: how far fn moved the targets' priorities toward the forced values (from the base)."""
+            p = 0
+            for t in self.ptargets:
+                a, b0 = fn.prio.get(t["spec"]), base.prio.get(t["spec"])
+                if a is None or b0 is None:
+                    continue
+                d = t["needed"] - t["before"]
+                p += (a - b0) * (1 if d > 0 else -1) if d else 0
+            return p
+
+        def key(x):
+            return (x[0], -progress(x[2])) if self.args.prio else x[0]
         for rnd in range(self.args.rounds):
-            centres = self.window(cur, listing, sym, len(cur_lines))
+            centres = (self.prio_centres(cur_lines) if self.args.prio
+                       else self.window(cur, listing, sym, len(cur_lines)))
             g = self.gen(cur_lines, centres)
             if not g:
                 break
@@ -1217,8 +1560,13 @@ class Search:
                 if why:
                     rejected += 1
                     continue
+                if self.args.prio and rnd == 0:          # effects on the unedited body only
+                    for t in self.ptargets:
+                        a, b0 = fn.prio.get(t["spec"]), cur.prio.get(t["spec"])
+                        if a is not None and b0 is not None:
+                            effects.append([m.kind, t["name"], a - b0, fn.blk - cur.blk, m.desc[:80]])
                 scored.append((fn.score, [m], fn, b, f))
-            scored.sort(key=lambda x: x[0])
+            scored.sort(key=key)
             # pairs of the best singles (no worse than the current base)
             top = [s for s in scored if s[0] <= cur.score][:self.args.pairs]
             pair_b, pair_m = [], []
@@ -1237,10 +1585,11 @@ class Search:
                     rejected += 1
                     continue
                 scored.append((fn.score, ms, fn, b, f))
-            scored.sort(key=lambda x: (x[0], len(x[1])))
+            scored.sort(key=lambda x: (key(x), len(x[1])))
             rounds.append(dict(windows=[[a + self.body_line0 + 1, b + self.body_line0 + 1] for a, b in wins],
                                muts=len(muts), best=list(scored[0][0]) if scored else None))
-            if not scored or scored[0][0] >= cur.score:
+            if not scored or (scored[0][0] > cur.score or scored[0][0] == cur.score and not (
+                    self.args.prio and progress(scored[0][2]) > progress(cur))):
                 break
             sc, ms, fn, b, f = scored[0]
             for m in ms:
@@ -1257,11 +1606,46 @@ class Search:
                 break
         diff = "".join(difflib.unified_diff([l + "\n" for l in self.lines], [l + "\n" for l in cur_lines],
                                             "current", "best", n=2,))
+        if self.args.prio:
+            res["prio_effects"] = effects
+            res["prio_best"] = cur.prio
         res.update(status="match" if cur.same else "closer" if cur.score < base.score else "no",
                    best_blk=cur.blk, best_diff=cur.diff, muts=applied, hit_kinds=dict(hits),
                    generated=dict(kinds), compiled=tried, singles=singles_n, pairs=pairs_n, rejected=rejected,
                    rounds=rounds, edit=diff, timeouts=self.timeouts, secs=round(time.time() - t0, 1))
         return res
+
+
+PRIOSCAN = os.path.join(ROOT, "build", "study", "prioscan", "results.json")
+
+
+def prio_targets(va, base_line):
+    """--prio: the ranges docs/prio_scan.md names for va (a match's specs; for a closer the best single and
+    the best pair's specs): [{spec, name, k, line, rel, before, needed}]."""
+    try:
+        r = json.load(open(PRIOSCAN)).get("0x%06X" % va)
+    except (OSError, ValueError):
+        return []
+    if not r or r.get("verdict") not in ("match", "closer"):
+        return []
+    if r["verdict"] == "match":
+        specs = r["hit"]["specs"]
+    else:
+        specs = [f"{r['singles'][0]['spec']}={r['singles'][0]['value']}"]
+        bp = r.get("best_pair")
+        if bp and bp["score"] < r["singles"][0]["score"]:
+            specs = bp["specs"]
+    out = []
+    for sp in specs:
+        name, v = sp.rsplit("=", 1)
+        t = next((x for x in r["targets"] if x["spec"] == name), None)
+        if not t:
+            continue
+        kind = {"temp": 3, "local": 4, "param": 5, "global": 7, "const": 0xD}.get(t["kind"], 0)
+        out.append(dict(spec=name, name=t["name"], k=kind, line=t.get("line"),
+                        rel=(t["line"] - base_line) if t.get("line") else None,
+                        before=t["prio"], needed=int(v)))
+    return out
 
 
 def tu_hash(cpp):
@@ -1337,6 +1721,11 @@ def main():
     ap.add_argument("--pairs", type=int, default=6, help="best singles combined pairwise")
     ap.add_argument("--rounds", type=int, default=2, help="greedy rounds (re-centre on the new first divergence)")
     ap.add_argument("--timeout", type=int, default=120, help="seconds per compiled file before the wine tree is killed")
+    ap.add_argument("--prio", action="store_true",
+                    help="directed by docs/prio_scan (build/study/prioscan/results.json): mutate the statements that "
+                         "touch the named live ranges, compile with the logging C2, prefer moves toward the forced "
+                         "priority; only WIPs with a match/closer verdict; own cache and doc")
+    ap.add_argument("--prio-sites", type=int, default=6, help="--prio: uses of a target range used as centres")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--keep", action="store_true", help="keep build/study/gsearch/<ADDR>/")
     ap.add_argument("--md", action="store_true")
@@ -1345,9 +1734,13 @@ def main():
     args = ap.parse_args()
     global COMPILE_TIMEOUT
     COMPILE_TIMEOUT = args.timeout
+    global CACHE, PRIO_TREE
+    if args.prio:
+        CACHE = os.path.join(OUT, "results_prio.json")
+        PRIO_TREE = prio_tree()
     cache = load_cache()
     if args.md:
-        return write_md(cache)
+        return write_prio_md(cache) if args.prio else write_md(cache)
     if args.show:
         for a in args.addrs:
             r = cache.get("0x%X" % int(a, 16))
@@ -1358,7 +1751,18 @@ def main():
     todo = []
     excl = {int(a, 16) for a in args.exclude}
     exf = {os.path.abspath(f) for f in args.exclude_file}
-    if args.all:
+    if args.all and args.prio:
+        try:
+            ps = json.load(open(PRIOSCAN))
+        except (OSError, ValueError):
+            ps = {}
+        for k, r in sorted(ps.items()):
+            va = int(k, 16)
+            if r.get("verdict") in ("match", "closer") and va not in excl:
+                cpp = find_tu(va)
+                if cpp and os.path.abspath(cpp) not in exf:
+                    todo.append((va, cpp))
+    elif args.all:
         for cpp in M.all_marked():
             if os.path.abspath(cpp) in exf:
                 continue
@@ -1396,9 +1800,52 @@ def main():
                 cache[r["addr"]] = r
                 save_cache(cache)
             print(f"[{done}/{len(jobs)} {time.time() - t0:.0f}s] {r['addr']} {r.get('status')}: "
+                  + (f"prio {r.get('prio_targets')} -> {r.get('prio_best')} " if args.prio else "") +
                   f"{r.get('base_blk')} -> {r.get('best_blk')} ({r.get('base_diff')} -> {r.get('best_diff')}) "
                   f"{'; '.join(r.get('muts', []))[:160]}", flush=True)
-    write_md(load_cache())
+    write_prio_md(load_cache()) if args.prio else write_md(load_cache())
+
+
+def write_prio_md(cache):
+    """--prio: the results as the "## Applied" section of docs/prio_scan.md (prioscan.py keeps it)."""
+    doc = os.path.join(ROOT, "docs", "prio_scan.md")
+    rows = sorted(cache.values(), key=lambda r: (
+        {"match": 0, "closer": 1, "no": 2, "matched": 3, "fail": 4}.get(r.get("status"), 5),
+        -((r.get("base_blk") or 0) - (r.get("best_blk") or 0))))
+    st = collections.Counter(r.get("status") for r in rows)
+    eff = collections.defaultdict(list)
+    for r in rows:
+        for kind, name, d, db, _ in r.get("prio_effects", []):
+            eff[kind].append(d)
+    L = ["## Applied: directed search (`guided_search.py --prio`)", "",
+         f"Generated {datetime.datetime.now():%Y-%m-%d %H:%M} from build/study/gsearch/results_prio.json "
+         "(`./venv/bin/python Scripts/guided_search.py --prio --md`). The mutations of the guided search, applied only "
+         "to the statements that touch the ranges named above (a match's ranges; a closer's best single or pair), "
+         "compiled with the logging C2; among equal distances the candidate that moves the priorities toward the "
+         "forced values wins.", "",
+         f"**{len(rows)} WIPs:** " + ", ".join(f"{k} {v}" for k, v in sorted(st.items())) + ".", "",
+         "Priority effect of each mutation kind on the target ranges (singles, all WIPs: number of candidates, "
+         "how many moved the priority, mean |change| of those):", "",
+         "| kind | candidates | moved | mean abs change |", "|---|---:|---:|---:|"]
+    for k, ds in sorted(eff.items(), key=lambda x: -len([d for d in x[1] if d])):
+        mv = [d for d in ds if d]
+        L.append(f"| {k} | {len(ds)} | {len(mv)} | {sum(abs(d) for d in mv) / len(mv) if mv else 0:.1f} |")
+    L += ["", "| WIP | TU | status | blk before -> best (flat) | ranges: prio before -> after (needed) | mutations |",
+          "|---|---|---|---|---|---|"]
+    for r in rows:
+        pt = "; ".join(f"{t['name']} {t.get('base')} -> {(r.get('prio_best') or {}).get(t['spec'])} ({t['needed']})"
+                       for t in r.get("prio_targets", []))
+        ms = "; ".join(r.get("muts", [])).replace("|", "/") or (r.get("why", "")[-60:].replace("\n", " ").replace("|", "/"))
+        L.append(f"| {r['addr']} | {r.get('file', '').replace('Source/', '')} | {r.get('status')} | "
+                 f"{r.get('base_blk', '?')} -> {r.get('best_blk', '?')} ({r.get('base_diff', '?')} -> {r.get('best_diff', '?')}) | "
+                 f"{pt} | {ms} |")
+    old = open(doc).read() if os.path.exists(doc) else ""
+    i = old.find("\n## Applied")
+    keep = old[:i] if i >= 0 else old
+    j = old.find("\n## Applied by hand")
+    tail = old[j:] if j >= 0 else ""
+    open(doc, "w").write(keep.rstrip("\n") + "\n\n" + "\n".join(L) + "\n" + tail)
+    print(f"-> {os.path.relpath(doc, ROOT)}", file=sys.stderr)
 
 
 if __name__ == "__main__":

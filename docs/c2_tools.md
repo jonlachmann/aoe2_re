@@ -587,3 +587,42 @@ process group and any process naming the WIP's scratch dir are killed, the batch
 time and hanging variants count as failed: VC5 loops forever on some XAudio 0x5F1F20 mutants). Results are
 cached in build/study/gsearch/results.json by TU hash + script version. A full run over 324 WIPs takes
 ~22 min at -j 6 (12k compiles).
+
+## prioscan: batch priority what-if (2026-12-17)
+`./venv/bin/python Scripts/c2/prioscan.py --registers [--rest] [-w 4 -j 3]` (or `0xADDR ...`; `--md` only
+rewrites docs/prio_scan.md; docstring: `--help`). The colour-order analogue of pickscan: per WIP (one worker
+process with its own process group, killed after `--timeout`; each cl.exe killed with its wine tree after
+`--ctimeout`), a scratch copy of the TU under build/study/prioscan/w/ is compiled with a raforce C2
+(`whatif/raforce.py`, now importable: `build()` returns the file offset of the override table, `link_tree()`,
+`cfg_bytes()`). Each compile slot has its own tree whose C2.DLL differs only in that table, rewritten in place
+before each compile, so no tree is rebuilt per spec.
+- **Targets:** every range in the top `-r 12` rows of the baseline colour order, then named ranges further down
+  (`--max-targets 16`). Named locals/params are forced by listing-name prefix (`_x$`: every web of x); compiler
+  temps and constants by their live-range pointer, `@<lr>` (new in raforce: a table record starting with byte 1
+  compares `[lr]` instead of the name). C2's heap addresses depend on the compile's argument strings, so the
+  pointers are read from compiles with exactly the forced compiles' arguments (same path lengths: slot trees
+  `t00..`, out dirs `o00..`), checked across two slots (if they differ, temps are not forced), and every forced
+  compile's log is checked: the forced range's @R rows must show the forced priority, else the result is
+  dropped as `unapplied` (0 of ~20k so far).
+- **Values:** every distinct order of the range against the other rows' distinct priorities (above, tied with,
+  below each level), the value nearest the current one for each, up to `--levels 8` rows each way plus the very
+  top and bottom. Ties are real positions: the tie counter then decides (0x52B110 `o` = vis's 24).
+- **Pairs** (only when no single matches): the best `--pair-targets 5` ranges, their best two values each.
+- **Score:** match.py's blk, flat as the tiebreak. Verdicts match / closer (<= 70% of the baseline blk) / no.
+- Cache build/study/prioscan/results.json (address + TU hash + version; `--force`, `--retry`). Validation:
+  it re-finds the four "proven pure colour order" WIPs of the parked study (0x52B110 o, 0x4B5320 s, 0x440A20
+  c, 0x5CF1F0 pl: needs `--max-targets` since pl is not in the top rows) and 0x4AFAC0 (101 -> 50).
+- **Reading a hit:** a named variable forced by prefix moves all its webs; 0x57D850's `_p$` hit was the
+  inlined Grow's `p`, not the function's own `p` (check the rows: `values` lists every forced value with the
+  best distance). A temp is named by its kind and defining line.
+- Gate (a forced compile is only a diagnosis): the source fix must keep the logic; no forcing in Source/.
+
+`guided_search.py --prio` (docs/matching.md "Priority levers") uses the scan's ranges to direct the mutation
+search: centres are the statements that touch the ranges, every candidate is compiled with the same logging
+C2 (`_prio_tree`; the C2 sections of one cl run are split per file by the target function's @F groups),
+the target's priority is read per candidate, and among equal distances the candidate that moves it toward the
+forced value wins (a priority step that does not change the code yet is kept as the next base). Three extra
+mutation kinds run only with --prio: `select_arms` (`x = E; if (x OP F) x = G;` -> `if (E OP F) x = G; else
+x = E;`), `inline_one` (one use of a single-def local re-reads its operand) and `name_arg` (a call argument
+that is a call gets a named local). Own cache (results_prio.json); `--md` writes the "Applied" section of
+docs/prio_scan.md.
