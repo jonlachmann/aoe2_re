@@ -58,6 +58,7 @@ public:
 extern char g_vt_620090;
 // WIP: 174 instructions differ (was 293; permute: if->ternary Size_51EB40 checks for fe74/fe78, ++i loops, if_negate_swap/comm parens around player; kept prior layout). Left: register/scheduling differences.
 // WIP: 146 instructions differ (was 174; permute: fe74 ternary->if and fdd8 else-if->ternary kept for gain; restored neutral ++i, operand swap, and paren). Left: register/scheduling differences.
+// WIP: 118 instructions differ (was 146; permute: fe74 ternary and fdd8 ternary-to-if kept for gain; restored neutral multiply order and formatted fdd8 if). Left: register/scheduling differences.
 WIP_FUNC(0x44F1D0)
 C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, TTechPlayer* player, int civ)
     : TScr44F1D0("One Button Tech Tree Screen")
@@ -647,10 +648,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fe70 = 2;
         if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
             s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
-        else
-            s->fe74 = 300;
+        s->fe74 = s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1 ? w : 300;
         if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
             s->fe78 = w;
         else
@@ -836,7 +834,10 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fdd8 = 1.28f;
     else if (parent->GetHeight_5C05A0() <= 0x400)
         s->fdd8 = 1.7066667f;
-    else s->fdd8 = parent->GetHeight_5C05A0() <= 0x640 ? 2.0f : 1.0f;
+    else if (parent->GetHeight_5C05A0() <= 0x640)
+        s->fdd8 = 2.0f;
+    else
+        s->fdd8 = 1.0f;
     SelectClipRgn(s->render_area_20->dc_38, (void*)s->clip_rgn_8c);
     s->fdf4 = 32.0f;
     s->fdf8 = 32.0f;
