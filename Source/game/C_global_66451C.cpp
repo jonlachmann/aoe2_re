@@ -2879,6 +2879,7 @@ typedef void (__cdecl *Log5Fn_42BAF0)(int h, const char* s, int a, int b, int c)
 typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
 #define Flags42BAF0 ((int*)((char*)this + 0x1da4))
 #define TxBytes42BAF0 (*(unsigned int*)((char*)this + 0x4710))
+// guided search 2026-12-17: blk 17 -> 12 via L2970: ternary `gtdEnabled_1dcc ? "GTD" : "!GTD"` -> if/else of two statements
 WIP_FUNC(0x42BAF0)
 long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
 {
@@ -2967,7 +2968,10 @@ long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int u
             return 0x80004005;
         hr = Send_427510(g_665348, to, 0, buf, total);
     }
-    strcpy(tag, gtdEnabled_1dcc ? "GTD" : "!GTD");
+    if (gtdEnabled_1dcc)
+        strcpy(tag, "GTD");
+    else
+        strcpy(tag, "!GTD");
     if (hr) {
         errors_1604->ReportError_424C20(hr, "TX");
         goto done;
