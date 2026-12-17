@@ -3048,6 +3048,9 @@ struct ViewHOff { int a, b; };
 extern ViewHOff g_65e3ec[];
 extern int g_772208;
 
+// logic-check 2026-12-17: +0x50 immediate flag is false positive; original
+// lea ebx,[ebp-0x54] and ours lea ebx,[ebp-0x50] are the same local stack
+// array shifted 4 bytes by spill-slot placement (both frames sub esp,0xc4).
 // WIP: logic/control flow follow the asm (2320 vs 2176 bytes); the rest is
 // register allocation. The original keeps `kind` in ebx across part 2 (spilled
 // to [ebp-0x1c] around the heights loop) and puts the heights-loop table pointer
