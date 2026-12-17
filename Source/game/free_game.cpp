@@ -287,6 +287,10 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 // W9-5: sched.sh window 8: the cmp depends on an operand-less IL `mov` (the
 // float!=0.5f -> int compare pseudo copy) that has memory edges from both fstp;
 // re-reading t->master_08 or a threaded `sizeX==.5||sizeY!=.5` arm: no help (33/123).
+// (close2) alias log (c2.py raw alog): the edges are C2's alias test saying the
+// pseudo mov's [eax+0x38] (points-to index 4, a loaded pointer) may alias the
+// address-taken lo/hi (passed to 0x43E7F0); the original has no such edge.
+// Wrapping lo..end in a block: worse (4).
 WIP_FUNC(0x43FAC0)
 void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t, S43F8C0* out,
                                  T43FAC0Path* path, float range)

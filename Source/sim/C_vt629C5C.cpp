@@ -187,6 +187,12 @@ C_vt629C5C* C_vt629C5C::D_571B50(int flags)
 // xor eax,eax`) after the node's +0x118 store (ours before its +0x00 store).
 // Tried: node ctor statement orders (15), SetName helper, structs with inline
 // ctors over +0xD08/+0xD30/+0xEA0/+0xEAC/+0xD30..+0xF2C (only +0xF20 helped).
+// (close2) alias log (c2.py raw alog): +0xD08..+0xD34 sit at the boundary of
+// this's 31 tracked locations (bit 31 = chained). Taking one later this-store
+// off the list (a pointer local for +0x1090) fixes +0xD30, two (+0x1090 and
+// +0x1094) fix +0xD0C but move `or ecx,-1` above +0xD08 (pos_1078 through an
+// inline Zero() takes three off). The original seems to want +0xD08 chained
+// and +0xD0C not, which no count gives here; the node strcpy setup is unchanged.
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_6611fc;
