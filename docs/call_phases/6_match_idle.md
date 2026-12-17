@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 757 matched, 62 left to match (59 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 758 matched, 61 left to match (58 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (62)
+## Left to match (61)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -17,7 +17,6 @@
 | 129 | `sub_5A2800` | 6007 | WIP | 5_start_game_to_match | C_vt62B5A0::GetHelp_5A2800 |
 | 151 | `sub_595FC0` | 120 | WIP | 5_start_game_to_match | C_vt62B024::Update_595FC0 |
 | 188 | `sub_48CF00` | 2304 | WIP | 5_start_game_to_match | C_vt61CE24::SetLocation_48CF00 |
-| 195 | `sub_407650` | 2326 | WIP | 5_start_game_to_match | C_vt61CD2C::Update_407650 |
 | 197 | `sub_48F990` | 2294 | WIP | 5_start_game_to_match | C_vt61CE24::FollowPath_48F990 |
 | 215 | `sub_49CF60` | 908 | WIP | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
 | 266 | `sub_41AC60` | 42 | WIP | 5_start_game_to_match | C_vt61DE70::Ctor_41AC60 |
@@ -69,7 +68,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (757)
+## Matched (758)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -256,6 +255,7 @@
 | 192 | `sub_49B660` | 866 | MATCH | 5_start_game_to_match | C_cluster_49B030::Add_49B660 |
 | 193 | `sub_48D400` | 2304 | MATCH | 5_start_game_to_match | C_vt61CE24::SetZ_48D400 |
 | 194 | `sub_52A340` | 2304 | MATCH | 5_start_game_to_match | C_vt627094::SetZ_52A340 |
+| 195 | `sub_407650` | 2326 | MATCH | 5_start_game_to_match | C_vt61CD2C::Update_407650 |
 | 196 | `sub_48F980` | 2294 | MATCH | 5_start_game_to_match | C_vt61CE24::Follow_48F980 |
 | 198 | `sub_52C620` | 9206 | MATCH | 5_start_game_to_match | C_vt627094::IsMode_52C620 |
 | 199 | `sub_4A6A30` | 2033 | MATCH | 5_start_game_to_match | C_cluster_4A6990::LastNode_4A6A30 |

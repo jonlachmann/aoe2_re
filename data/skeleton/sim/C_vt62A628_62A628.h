@@ -48,7 +48,7 @@ public:
     virtual void slot_036();  // slot +0x090: sub_416000 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_037();  // slot +0x094: sub_415F70 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_038();  // slot +0x098: sub_416100 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_039();  // slot +0x09C: sub_416360 [wip] — Source/app/C_vt61D890.cpp
+    virtual void slot_039();  // slot +0x09C: sub_416360 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_040();  // slot +0x0A0: sub_416610 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_041();  // slot +0x0A4: sub_416AC0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_042();  // slot +0x0A8: sub_416B60 [matched] — Source/app/C_vt61D890.cpp

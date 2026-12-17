@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2142 matched, 136 left to match (131 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2143 matched, 135 left to match (130 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (136)
+## Left to match (135)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -63,7 +63,6 @@
 | 1262 | `sub_566500` | 87 | WIP | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
 | 1276 | `sub_53D0E0` | 685 | WIP | 5_start_game_to_match | C_vt6280B4::PickEnemy_53D0E0 |
 | 1285 | `sub_534547` | 7 |  | 5_start_game_to_match |  |
-| 1314 | `sub_407650` | 5788 | WIP | 5_start_game_to_match | C_vt61CD2C::Update_407650 |
 | 1327 | `sub_48F990` | 5654 | WIP | 5_start_game_to_match | C_vt61CE24::FollowPath_48F990 |
 | 1338 | `sub_4A83B0` | 6 | WIP | 5_start_game_to_match | C_vt6222D4::Find_4A83B0 |
 | 1351 | `sub_49CF60` | 2929 | WIP | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
@@ -143,7 +142,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2142)
+## Matched (2143)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1206,7 +1205,7 @@
 | 1266 | `sub_52C6A0` | 13 | MATCH | 5_start_game_to_match | C_vt61CE24::Get_52C6A0 |
 | 1267 | `sub_560590` | 5 | MATCH | 5_start_game_to_match | C_cluster_55FF90::M_560590 |
 | 1268 | `sub_567A50` | 2 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Rebuild_567A50 |
-| 1269 | `sub_567C80` | 4 | MATCH | 5_start_game_to_match | sub_567C80 |
+| 1269 | `sub_567C80` | 4 | MATCH | 5_start_game_to_match | C_cluster_55FA40::sub_567C80 |
 | 1270 | `sub_567BF0` | 2 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Explored_567BF0 |
 | 1271 | `sub_473690` | 55800 | MATCH | 5_start_game_to_match | C_vt620BF8::Get_473690 |
 | 1272 | `sub_56A3B0` | 490 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Refresh_56A3B0 |
@@ -1249,6 +1248,7 @@
 | 1311 | `sub_41B170` | 117 | MATCH | 5_start_game_to_match | C_vt61DEB8::D_41B170 |
 | 1312 | `sub_41B240` | 117 | MATCH | 5_start_game_to_match | C_vt61DEB8::Init_41B240 |
 | 1313 | `sub_41ADA0` | 119 | MATCH | 5_start_game_to_match | C_vt61DE70::Init_41ADA0 |
+| 1314 | `sub_407650` | 5788 | MATCH | 5_start_game_to_match | C_vt61CD2C::Update_407650 |
 | 1315 | `sub_4079B0` | 81 | MATCH | 5_start_game_to_match | C_vt61CE24::M_4079B0 |
 | 1316 | `sub_48EAE0` | 77 | MATCH | 5_start_game_to_match | C_vt61CE24::SetPath_48EAE0 |
 | 1317 | `sub_5EACE0` | 209 | MATCH | 5_start_game_to_match | C_vt62D238::AddPath_5EACE0 |

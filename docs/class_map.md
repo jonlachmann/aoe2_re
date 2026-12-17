@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6673 |
-| wip | 361 |
+| matched | 6681 |
+| wip | 353 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -39,7 +39,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61CAB4` | `C_vt61CAB4` | 8 | 0 | — | 8 | 0 |
 | `0x61CB58` | `C_vt61CB58` | 24 | 0 | — | 24 | 0 |
 | `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 25 | 0 |
-| `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 24 | 1 |
+| `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 25 | 0 |
 | `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 198 | 7 |
 | `0x61D1D8` | `C_vt61D1D8` | 25 | 0 | — | 25 | 0 |
 | `0x61D2C0` | `C_vt61D2C0` | 24 | 0 | — | 24 | 0 |
@@ -61,7 +61,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61D6C8` | `C_vt61D6C8` | 15 | 1 | — | 16 | 0 |
 | `0x61D704` | `C_vt61D704` | 15 | 1 | — | 16 | 0 |
 | `0x61D7C0` | `C_vt61D7C0` | 16 | 1 | — | 17 | 0 |
-| `0x61D890` | `C_vt61D890` | 57 | 1 | — | 54 | 4 |
+| `0x61D890` | `C_vt61D890` | 57 | 1 | — | 55 | 3 |
 | `0x61DA40` | `C_vt61DA40` | 187 | 0 | — | 184 | 3 |
 | `0x61DDB0` | `C_vt61DDB0` | 13 | 3 | — | 16 | 0 |
 | `0x61DE70` | `C_vt61DE70` | 16 | 1 | — | 17 | 0 |
@@ -206,19 +206,19 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x629B74` | `C_vt629B74` | 16 | 1 | — | 16 | 1 |
 | `0x629C38` | `C_vt629C38` | 1 | 1 | — | 2 | 0 |
 | `0x629C5C` | `C_vt629C5C` | 17 | 3 | — | 20 | 0 |
-| `0x629E10` | `C_vt629E10` | 57 | 0 | — | 54 | 3 |
-| `0x629EF4` | `C_vt629EF4` | 57 | 0 | — | 54 | 3 |
-| `0x629FD8` | `C_vt629FD8` | 57 | 1 | — | 55 | 3 |
-| `0x62A0C0` | `C_vt62A0C0` | 59 | 0 | — | 55 | 4 |
-| `0x62A1AC` | `C_vt62A1AC` | 59 | 0 | — | 53 | 6 |
-| `0x62A298` | `C_vt62A298` | 57 | 0 | — | 54 | 3 |
-| `0x62A37C` | `C_vt62A37C` | 57 | 0 | — | 54 | 3 |
-| `0x62A460` | `C_vt62A460` | 57 | 0 | — | 54 | 3 |
-| `0x62A544` | `C_vt62A544` | 57 | 0 | — | 54 | 3 |
-| `0x62A628` | `C_vt62A628` | 57 | 2 | — | 55 | 4 |
-| `0x62A70C` | `C_vt62A70C` | 57 | 0 | — | 54 | 3 |
-| `0x62A7F0` | `C_vt62A7F0` | 58 | 0 | — | 55 | 3 |
-| `0x62A8D8` | `C_vt62A8D8` | 57 | 0 | — | 54 | 3 |
+| `0x629E10` | `C_vt629E10` | 57 | 0 | — | 55 | 2 |
+| `0x629EF4` | `C_vt629EF4` | 57 | 0 | — | 55 | 2 |
+| `0x629FD8` | `C_vt629FD8` | 57 | 1 | — | 56 | 2 |
+| `0x62A0C0` | `C_vt62A0C0` | 59 | 0 | — | 56 | 3 |
+| `0x62A1AC` | `C_vt62A1AC` | 59 | 0 | — | 54 | 5 |
+| `0x62A298` | `C_vt62A298` | 57 | 0 | — | 55 | 2 |
+| `0x62A37C` | `C_vt62A37C` | 57 | 0 | — | 55 | 2 |
+| `0x62A460` | `C_vt62A460` | 57 | 0 | — | 55 | 2 |
+| `0x62A544` | `C_vt62A544` | 57 | 0 | — | 55 | 2 |
+| `0x62A628` | `C_vt62A628` | 57 | 2 | — | 56 | 3 |
+| `0x62A70C` | `C_vt62A70C` | 57 | 0 | — | 55 | 2 |
+| `0x62A7F0` | `C_vt62A7F0` | 58 | 0 | — | 56 | 2 |
+| `0x62A8D8` | `C_vt62A8D8` | 57 | 0 | — | 55 | 2 |
 | `0x62AA3C` | `C_vt62AA3C` | 4 | 0 | — | 4 | 0 |
 | `0x62AAE0` | `C_vt62AAE0` | 7 | 1 | — | 8 | 0 |
 | `0x62AC80` | `C_vt62AC80` | 89 | 1 | panel_ez | 88 | 2 |
@@ -290,7 +290,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_423AC0` | this-edge component with no rooted object identity | 8 | 8 | 0 |
 | `C_cluster_426600` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_428C20` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_42A6A0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_42A6A0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_42A9F0` | this-edge component with no rooted object identity | 4 | 4 | 0 |
 | `C_cluster_42AEE0` | this-edge component with no rooted object identity | 3 | 3 | 0 |
 | `C_cluster_42E2F0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
@@ -599,11 +599,11 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | app | 299 | 294 | 5 | 0 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 271 | 11 | 0 |
-| game | 424 | 405 | 19 | 0 |
-| gfx | 380 | 349 | 31 | 0 |
+| game | 424 | 407 | 17 | 0 |
+| gfx | 380 | 350 | 30 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
-| sim | 1211 | 1142 | 69 | 0 |
-| ui | 1160 | 1095 | 65 | 0 |
+| sim | 1211 | 1143 | 68 | 0 |
+| ui | 1160 | 1096 | 64 | 0 |
 | xaudio | 138 | 123 | 15 | 0 |
 
 ## Skeleton tree

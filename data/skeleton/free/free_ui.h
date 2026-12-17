@@ -931,7 +931,7 @@ void sub_4E6680();  // size 542, calls 7, matched, module ui
 void sub_4E68A0();  // size 489, calls 7, matched, module ui
 void sub_4E7840();  // size 226, calls 8, matched, module ui
 void sub_4E7930();  // size 327, calls 8, wip, module ui
-void sub_4E7A80();  // size 270, calls 5, wip, module ui
+void sub_4E7A80();  // size 270, calls 5, matched, module ui
 void sub_4E7B90();  // size 114, calls 0, matched, module ui
 void sub_4E7C10();  // size 80, calls 0, matched, module ui
 void sub_4E7C60();  // size 64, calls 0, matched, module ui
