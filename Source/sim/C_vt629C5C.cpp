@@ -1959,12 +1959,7 @@ void C_vt629C5C::Task_577020(T629C5CGroup* g)
 // unit (0x57DAC0, splitting the group when it is full); once all are aboard
 // send the transport to a landing site near the target (0x565E30) and start
 // task 0x0F (group task 0x0E, transport task 0x0A).
-// WIP (W10: 84 -> 8): the esi/edi swap came from g->f_fc being read after the
-// NthUnit call; the original reads it into a local (`int fc = g->f_fc;`, spilled to
-// the dead `ready` slot) before the Land_565E30 args. Left: the original filds pt[1]
-// and pt[0] before the h->f104 store; ours filds pt[1] after it (sched: the store
-// may alias the address-taken pt). Tried: float locals, direct stores: no change.
-// Fixed earlier: fail-block placement (goto into the if), x/y locals (frame + ebp=0).
+// g->f_fc is read into a local (`int fc`) before the Land_565E30 args; fail block via goto.
 static inline void Abort_577200(T629C5CGroup* g)
 {
     g->f_fc = -1;
@@ -1973,12 +1968,13 @@ static inline void Abort_577200(T629C5CGroup* g)
     g->sub_f8 = 1;
     g->f44 = 0;
 }
-// Remaining: 6 instructions differ (pt[1]/pt[0] fild vs h stores); tried
-// parens, casts, float locals, store reorder; park.
-WIP_FUNC(0x577200)
+// pt is function-scope: as an address-taken array there, the h->f104 store may alias it, so
+// both filds stay ahead of the SetGroupTile stores (block-scoped: 6 diff).
+MATCH_FUNC(0x577200)
 void C_vt629C5C::Task_577200(T629C5CGroup* g)
 {
 #ifndef MATCHED_NATIVE
+    int pt[2];
     if (!g || g->sub_f8 != 0xd)
         return;
     T629C5CGroup* h = Find_57FDA0(g->f128, -1, -1, -1);
@@ -2021,7 +2017,6 @@ fail:
         }
         if (!ready)
             return;
-        int pt[2];
         int x = (int)g->f104;
         int y = (int)g->f108;
         int fc = g->f_fc;

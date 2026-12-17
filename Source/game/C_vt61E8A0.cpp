@@ -1619,14 +1619,11 @@ void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 // tile point (cmd[3], cmd[4]) centred +0.5 (0x46E1B0), cross-link the touched
 // groups, then hand every combat unit with a speed the point through its
 // owner's slot +0x48.
-// WIP: only the pt[2] = 0 store is scheduled after the pt push (original:
-// before the owner load), the same miss as 0x43C410. Tried: pt[2] first, a
-// struct (with and without ctor), pt at function scope / 4 bytes, store via a
-// pointer local, inline fill/send helpers, named id/obj locals: no change.
-// `int n = cmd[2];` before the count clear fixed the zero register (esi).
-// w8 sched: the pt[2]=0 store has p12 (no succs but the call); the original
-// issues it before the owner load (p32), so it had a mem/height term we lack.
-WIP_FUNC(0x43C1A0)
+// `int n = cmd[2];` before the count clear fixes the zero register (esi). pt is
+// declared at the top of the unit loop body: its address escapes to slot +0x48 in
+// an earlier iteration, so the pt stores may alias o->owner_0c and stay ahead of
+// that load (inside the if they sink below it); it still reuses cmd's home slot.
+MATCH_FUNC(0x43C1A0)
 void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 {
     int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
@@ -1677,6 +1674,7 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
     g_669554++;
     for (i = 0; i < g_665660.unitCount_04; i++)
     {
+        unsigned char pt[3];
         TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
         if (o == 0)
             continue;
@@ -1688,7 +1686,6 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
         }
         if (o->type_08->kind_04 >= 0x1e && o->type_08->speed_c4 > 0.0f)
         {
-            unsigned char pt[3];
             pt[0] = cmd[3];
             pt[1] = cmd[4];
             pt[2] = 0;
@@ -1702,10 +1699,11 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 // (x bytes then y bytes after the ids, centred +0.5) through 0x46E1B0,
 // cross-link the touched groups, then hand every combat unit with a speed
 // the points through its owner's slot +0x48.
-// WIP: all but the last inner loop match. There the original reloads m
-// (mov ebx,[esp+0x10]), forms xs-ys through eax and stores pt[2] = 0 before
-// the pushes; ours reuses eax for m, subtracts directly and sinks the zero
-// store. Tried: pt as struct, `&& m > 0` in the if; permute.py: no change.
+// WIP (3): pt declared at the top of the unit loop body keeps the pt[2] = 0 store
+// ahead of the pushes (as 0x43C1A0; 7 -> 3). Left: the original reloads m into ebx
+// for the down-counter (mov ebx,[esp+0x10]) and forms ys - xs through eax (mov eax,esi;
+// sub ebp,eax); ours reuses the guard's eax for m and subtracts esi directly. Tried:
+// k + xs, px/py cursors, an mm copy, xs[k + m], ys stored first: no change.
 WIP_FUNC(0x43C410)
 void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
 {
@@ -1753,6 +1751,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
     g_669554++;
     for (int u = 0; u < g_665660.unitCount_04; u++)
     {
+        unsigned char pt[3];
         TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
         if (o == 0)
             continue;
@@ -1766,7 +1765,6 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
         {
             for (int k = 0; k < m; k++)
             {
-                unsigned char pt[3];
                 pt[0] = xs[k];
                 pt[1] = ys[k];
                 pt[2] = 0;
