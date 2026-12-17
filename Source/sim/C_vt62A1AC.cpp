@@ -336,9 +336,9 @@ int C_vt62A1AC::Best_586570(float* out)
 // 0x5866B0 — slot 53: on 0x1F9/0x1FB/0x202 retry the 0x25C/0x25B task
 // (slots +0xE8/+0x68, +0xE4/+0x6C; 3 when it sticks) or drop it (2); on
 // 0x1FC give up when the target tile is unreachable (0x416E20 == 0xF).
-// WIP: one scratch register: the +0xE8 call loads the vptr into edx (orig eax). The
-// if/else with a shared V_1C tail reproduces the cross-jump; permute.py, a cached task local
-// and a switch on the task did not help.
+// Matched with Scripts/permute (duplicate V_1C tail with a goto join into the surviving tail:
+// its early vptr forced pick lands before V_E8, shifts the target vptr to eax, and cross-jumps
+// the two V_1C copies while keeping the original layout).
 // W8: ralog -l: the V_E8 vptr pick lands on rr cursor 1 (ecx busy -> edx); the original needs
 // one more/less rr pick between V_54(1) and V_E8. Tried a duplicated V_1C tail in arm 1 (layout
 // breaks), inverted if/else, a task local, self->V_E8, `task != 0x25c` nesting: no change. Park.
@@ -346,7 +346,7 @@ int C_vt62A1AC::Best_586570(float* out)
 // V_1C tail in the then-arm (40), in the else-arm (17), nested `id != -1`, a
 // task local (14): no hit.
 // pickwhatif 2026-12-17: only rr cursor -1 just before the V_E8 vptr (pick 3) matches (pure count); V_54(flag) 33, goto join 14, switch 19.
-WIP_FUNC(0x5866B0)
+MATCH_FUNC(0x5866B0)
 int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
 {
     switch (n->type_8) {
@@ -356,6 +356,8 @@ int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
         if (!unit_04->info_c->Active_48F970() && task_30 == 0x25c) {
             Reset_416D20();
             V_54(1);
+            V_1C(n);
+            goto done2;
         } else {
             if (task_30 == 0x25c) {
                 int id = V_E8(0);
@@ -370,6 +372,7 @@ int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
             V_54(0);
         }
         V_1C(n);
+done2:
         return 2;
     case 0x1fc: {
         S62A1ACObj* o = Lookup_419790(f34);

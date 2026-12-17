@@ -62,15 +62,6 @@
   "diff": 14,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5866B0": {
-  "file": "Source/sim/C_vt62A1AC.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "round-robin: V_E8 vptr pick lands on cursor 1 (edx); 3 sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5E7330": {
   "file": "Source/engine-late/C_vt62D238.cpp",
   "parked": "2026-12-15",
