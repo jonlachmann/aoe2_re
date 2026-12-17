@@ -15827,7 +15827,7 @@
   "slot_classes": [],
   "module": "game",
   "region": "game",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/game/C_global_66451C.cpp"
  },
  {
@@ -25022,7 +25022,7 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
  },
  {
@@ -85251,7 +85251,7 @@
   ],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/C_vt62A1AC.cpp"
  },
  {

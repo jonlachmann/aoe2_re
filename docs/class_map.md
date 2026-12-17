@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6694 |
-| wip | 340 |
+| matched | 6697 |
+| wip | 337 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -210,7 +210,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x629EF4` | `C_vt629EF4` | 57 | 0 | — | 55 | 2 |
 | `0x629FD8` | `C_vt629FD8` | 57 | 1 | — | 56 | 2 |
 | `0x62A0C0` | `C_vt62A0C0` | 59 | 0 | — | 56 | 3 |
-| `0x62A1AC` | `C_vt62A1AC` | 59 | 0 | — | 54 | 5 |
+| `0x62A1AC` | `C_vt62A1AC` | 59 | 0 | — | 55 | 4 |
 | `0x62A298` | `C_vt62A298` | 57 | 0 | — | 55 | 2 |
 | `0x62A37C` | `C_vt62A37C` | 57 | 0 | — | 55 | 2 |
 | `0x62A460` | `C_vt62A460` | 57 | 0 | — | 55 | 2 |
@@ -599,8 +599,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | app | 299 | 294 | 5 | 0 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 271 | 11 | 0 |
-| game | 424 | 408 | 16 | 0 |
-| gfx | 380 | 352 | 28 | 0 |
+| game | 424 | 409 | 15 | 0 |
+| gfx | 380 | 353 | 27 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
 | sim | 1211 | 1145 | 66 | 0 |
 | ui | 1160 | 1098 | 62 | 0 |

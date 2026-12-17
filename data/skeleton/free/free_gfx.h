@@ -103,7 +103,7 @@ void sub_44EB40();  // size 102, calls 3, matched, module gfx
 void sub_44EC60();  // size 139, calls 6, matched, module gfx
 void sub_44ED50();  // size 176, calls 5, matched, module gfx
 void sub_44EE00();  // size 253, calls 8, matched, module gfx
-void sub_44F1D0();  // size 3717, calls 49, wip, module gfx
+void sub_44F1D0();  // size 3717, calls 49, matched, module gfx
 void sub_451DC0();  // size 28, calls 1, matched, module gfx
 void sub_451DE0();  // size 701, calls 6, matched, module gfx
 void sub_4520E0();  // size 247, calls 8, matched, module gfx
