@@ -2791,6 +2791,10 @@ int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
 // arguments a, b). With g_6542C0 clear only the map, score, speed, chat and
 // menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
+// logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
+// the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
+// address in its name so triage leaves it unresolved); 0x4E34C0 4/5 is tail
+// merging of the else-switch case-24 into the first switch's call.
 // WIP (full size, 89 byte misses, all from one cross-jump): the original's
 // second-switch case 24 computes its two args and jumps into the first
 // switch's case-24 `mov ecx,esi; call 0x4E34C0` + epilogue (at +0x37A); SP5
