@@ -4270,6 +4270,9 @@ done:
 // 0x45A1D0 — lay out the child panels (slot +0x1C): the civ text, the civ
 // name, the civ selector, the per-age name pairs (centred between the age
 // bands) and the legend / button rows, then reload the civ text.
+// logic-check 2026-12-17: fields +0x24/+0x28 and imms +4/+8 flags are false
+// positives from strength reduction; ours pointer walks hit the same slots as
+// original scaled indices (ebx*8 + 0x1ca8/+0x1cac, ebx*4 + 0xeec/+0xef0).
 // WIP: ~100 diff lines, logic verified. The original indexes the age loop
 // with i*4 / i*8 (no strength reduction; `short i` reproduces that but adds
 // movsx: 59 lines) and loads every second field operand into a free
