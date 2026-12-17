@@ -173,6 +173,7 @@ struct Obj5685F0 { char pad_00[8]; Type5685F0* type_08; Owner5685F0* owner_0c; }
 extern float g_61d990;   // 100.0f
 static inline C_vt62D238* W() { return g_6645c4->world_41C; }
 // WIP: 29 instructions differ (was 31; permute: ternary for sflag_2c = f1c == 1 ? 25.0f : 0). Left: tot stays on x87 instead of spilling to dead ai slot + colour order.
+// guided search 2026-12-17: blk 26 -> 22 via L229: ternary `c->f1c == 1 ? 25.0f : 0` -> if/else of two statements
 WIP_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {
@@ -226,7 +227,10 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
             c->sz_28 = 25.0f;
         else
             c->sz_28 = 25.0f - (c->z_18 - minz_10) / dz * 25.0f;
-        c->sflag_2c = c->f1c == 1 ? 25.0f : 0;
+        if (c->f1c == 1)
+            c->sflag_2c = 25.0f;
+        else
+            c->sflag_2c = 0;
         tot = c->sz_28;
         tot += c->sx_20;
         tot += c->sflag_2c;
