@@ -2434,6 +2434,14 @@ extern int __cdecl sub_5FCA14(float v);
 // mb/tb/d. Tried master-no-cache and const target-local variants; both 736.
 // WIP: 111 instructions differ (was 131; permute: comm swaps, inlined f1a8/f198 reads, reordered r2/fa declarations, parens around f1a0/f3c; rejected candidate moving tb=field_19C after tb==0 check (uninitialized tb), used valid variant moving k=t before tb read; cleaned blank/outer condition parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/1, call pushes = bug fixed: field_198 went through sub_5FCA14(float) (= __ftol, which converts ST0) with the float pushed on the stack, so ST0 was garbage; now a plain (int) cast like the original's fld+ftol (111 -> 102)
+// 2026-12-17 big-WIP wave: 102 -> 95. The count/stance middle is plain
+// if/else now (no goto lower), the master's byte count is a local tested
+// `mb <= 0` (original `test bl,bl; ja`). Left: registers. The original keeps
+// target in ebp, the CSE'd master_08 in edi, mb in bl (ebx pushed late, only on
+// this path) and spills d into target's dead home; ours gives ebx to the
+// master, edi to target, ebp to d and spills mb/tb. The k < d "lower" arm is
+// still laid out inline (original: after the V170 block); else-first and
+// `||` spellings give the same layout.
 WIP_FUNC(0x534940)
 bool C_vt627428::M_534940(S534940Target* target, int a2)
 {
@@ -2457,35 +2465,34 @@ bool C_vt627428::M_534940(S534940Target* target, int a2)
             if (((Master627428*)master_08)->f1a8 < 0 || ((Master627428*)master_08)->f1a8 >= ((Owner531120*)owner_0C)->f70)
                 return sub_434FB0(tg, a2);
         }
-                if (((Master627428*)master_08)->f198 == 0) {
+        unsigned char mb = ((Master627428*)master_08)->f198;
+        if (mb <= 0) {
             changed = 1;
             goto gate;
         }
-        t = (int)*(float*)&field_198;
-        k = t;
+        k = (int)*(float*)&field_198;
         tb = field_19C;
         if (tb == 0)
             changed = 1;
-        if (k > (int)((Master627428*)master_08)->f198)
-            k = (int)((Master627428*)master_08)->f198;
-        d = k - (int)tb;
+        if (k > mb)
+            k = mb;
+        d = k - tb;
         if (0xd != ((Master627428*)master_08)->class_16) {
-            int r;
-            if (((Master627428*)master_08)->f19c > g_61c584
-                || ((Master627428*)master_08)->f1a0 > g_61c584) {r = sub_5FCA45() * 2 / 32767 + 1;} else {r = 1;}
-            k = r;
-            if (k < d)
-                goto lower;
+            if (((Master627428*)master_08)->f19c > g_61c584 || ((Master627428*)master_08)->f1a0 > g_61c584)
+                k = sub_5FCA45() * 2 / 32767 + 1;
+            else
+                k = 1;
+        } else
+            k = d;
+        if (k < d) {
+            field_168 = 0.05f;
+            field_19C = (char)(field_19C + (char)k);
+        } else {
+            k = d;
+            field_19C = 0;
+            if (((Master627428*)master_08)->f10 == 0x49 || ((Master627428*)master_08)->f10 == 0x22f)
+                ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, -1, 0);
         }
-        k = d;
-        field_19C = 0;
-        if (((Master627428*)master_08)->f10 == 0x49
-            || ((Master627428*)master_08)->f10 == 0x22f)
-            ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, -1, 0);
-        goto after_n;
-lower:
-        field_168 = 0.05f;
-        field_19C = (char)(field_19C + (char)k);
 after_n:
         n = k;
         if (changed) {
