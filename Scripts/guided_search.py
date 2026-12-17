@@ -45,6 +45,13 @@ wine process group and any process whose command line names this WIP's scratch d
 batch is retried one file at a time, and a variant that hangs again counts as failed (VC5 loops forever on
 some XAudio mutants, 0x5F1F20).
 
+  switch_ret    in a switch followed by `return X;`: a case's `return X;` <-> `break;` (0x5DFF50)
+  switch_join   a case's `break;` -> copies of the 1-2 statements after the switch + `goto L;` (goto_join)
+  select_arms, both_arms, name_arg (see --prio; name_arg only on statements with exactly two calls)
+
+Braceless guard: no mutation may add, drop or split statements right after a braceless if/else/for/while
+header (it would change what the header controls); a one-line-for-one-line replacement is allowed.
+
 --prio (docs/c2_tools.md "prioscan"): directed by Scripts/c2/prioscan.py's results (the WIPs with a match/closer
 verdict, --all = all of them): the centres are the statements that touch the named live ranges, every candidate
 is compiled with a logging C2 (raforce, no override) and the ranges' priorities are read from its log; among
@@ -84,7 +91,7 @@ ROOT = M.ROOT
 OUT = os.path.join(ROOT, "build", "study", "gsearch")
 CACHE = os.path.join(OUT, "results.json")
 DOC = os.path.join(ROOT, "docs", "guided_search.md")
-VERSION = 7
+VERSION = 8
 BATCH = 24
 COMPILE_TIMEOUT = 120         # seconds for one file (+10 s per extra file in a batch); --timeout
 LOCK = threading.Lock()
@@ -406,6 +413,31 @@ def prev_code(lines, k):
         if code(lines[j]):
             return j
     return None
+
+
+CTRL_HEAD = re.compile(r"^(\}\s*)?((else\s+)?if|for|while)\s*\(.*\)$|^(\}\s*)?else$|^do$")
+
+
+def braceless_head(l):
+    """A control-statement header whose body is the next statement (no `{`)."""
+    c = code(l)
+    return bool(c) and not c.endswith((";", "{", "}")) and bool(CTRL_HEAD.match(c))
+
+
+def breaks_braceless(lines, r):
+    """True when the edit lines -> r inserts, deletes or splits statements right after a braceless header
+    (`if (c) a = x; if (a) ...` -> `if (c) if ((a = x)) ...` changes what the header controls; 0x4AFAC0).
+    A one-line-for-one-line replacement keeps the single body statement and is allowed."""
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, lines, r, autojunk=False).get_opcodes():
+        if op == "equal" or op == "replace" and i2 - i1 == 1 and j2 - j1 == 1:
+            continue
+        p = prev_code(lines, i1)
+        if p is not None and braceless_head(lines[p]):
+            return True
+        q = last_code(lines, i1, i2)
+        if q is not None and braceless_head(lines[q]):
+            return True
+    return False
 
 
 class Mut:
@@ -1144,6 +1176,72 @@ def arg_probes(lines, win):
     return out
 
 
+def enclosing_switch(lines, k):
+    """(open line, close line) of the switch whose body directly holds line k, or None when a loop (or
+    nothing) encloses k first: `break` there would leave the loop, not the switch."""
+    depth = 0
+    for j in range(k - 1, -1, -1):
+        c = re.sub(r'"(\\.|[^"\\])*"|\'(\\.|[^\'\\])*\'', '""', P.code_part(lines[j]))
+        for ch in reversed(c):
+            if ch == "}":
+                depth += 1
+            elif ch == "{":
+                if depth:
+                    depth -= 1
+                    continue
+                head = code(lines[j])
+                if head == "{":
+                    p = prev_code(lines, j)
+                    head = code(lines[p]) if p is not None else ""
+                if re.match(r"^switch\s*\(", head):
+                    e = brace_end(lines, j)
+                    return (j, e) if e is not None else None
+                if re.match(r"^(\}\s*)?(for|while|do)\b", head) or re.match(r"^do\s*\{?$", head):
+                    return None
+    return None
+
+
+def m_switch_ret(lines, win):
+    """Inside a switch whose next statement is `return X;`: a case's `return X;` -> `break;` and back
+    (0x5DFF50: `return 1` -> `break` to the shared final return, blk 8 -> 2); and switch_join: a case's
+    `break;` -> copies of the 1-2 simple statements after the switch + `goto L;`, `L:` after them (the
+    goto_join of a switch case)."""
+    out = []
+    lo, hi = win
+    for k in range(max(lo, 0), min(hi, len(lines) - 1) + 1):
+        c = code(lines[k])
+        if not (c == "break;" or re.match(r"^return\b[^;]*;$", c)):
+            continue
+        sw = enclosing_switch(lines, k)
+        if not sw:
+            continue
+        s = next_code(lines, sw[1])
+        if s is None:
+            continue
+        cs = code(lines[s])
+        if c != "break;" and cs == c:
+            out.append(Mut("switch_ret", f"L{k + 1} `{c}` -> break (the switch is followed by it)",
+                           [(k, k + 1, [ind(lines[k]) + "break;"])]))
+        if c == "break;" and re.match(r"^return\b[^;]*;$", cs):
+            out.append(Mut("switch_ret", f"L{k + 1} break -> `{cs}` (the statement after the switch)",
+                           [(k, k + 1, [ind(lines[k]) + cs])]))
+        if c == "break;":
+            for nstat in (1, 2):
+                stmts, j = [], s
+                while j is not None and len(stmts) < nstat and is_simple(lines[j]) and not is_decl(lines[j]):
+                    stmts.append(j)
+                    j = next_code(lines, j)
+                if len(stmts) < nstat:
+                    break
+                L = label()
+                ii = ind(lines[k])
+                out.append(Mut("switch_join", f"L{k + 1} break -> copy {nstat} stmt(s) after the switch "
+                               f"(L{stmts[0] + 1}) + goto",
+                               [(k, k + 1, [ii + code(lines[x]) for x in stmts] + [ii + f"goto {L};"]),
+                                (stmts[-1] + 1, stmts[-1] + 1, [ind(lines[stmts[-1]]) + f"{L}: ;"])]))
+    return out
+
+
 def m_name_arg(lines, win, types):
     """`f(g(x));` -> `T a = g(x); f(a);` for a call argument that is a call (T from the type probe): the
     argument gets its own named value (a pick or a live range: 0x43C410's `Unit(u)` +4 on u)."""
@@ -1523,7 +1621,7 @@ class Search:
             pos = min(range(len(stm)), key=lambda i: abs(stm[i] - center))
             wins.append((stm[max(0, pos - W)], stm[min(len(stm) - 1, pos + W)]))
         probes = [p for win in wins for p in ptr_probes(lines, win) + temp_probes(lines, win)
-                  + (arg_probes(lines, win) if self.args.prio else [])]
+                  + arg_probes(lines, win)]
         types = self.probe_types(lines, sorted(set(probes)))
         ptypes = {e: t for e, t in types.items() if t.endswith("*")}
         muts = []
@@ -1538,7 +1636,7 @@ class Search:
             if r is None:
                 continue
             key = hashlib.sha1("\n".join(r).encode()).hexdigest()
-            if key in seen or r == lines:
+            if key in seen or r == lines or breaks_braceless(lines, r):
                 continue
             seen.add(key)
             uniq.append(m)
@@ -1547,16 +1645,18 @@ class Search:
     def gen_win(self, lines, win, types, ptypes):
         muts = []
         for f in (m_goto_join, m_ret_goto, m_copy_add, m_tern_split, m_tern_join, m_full_arms,
-                  m_narrow, m_assign_cond, m_swap, m_comm, m_cmp, m_split_decl, m_inline_local, m_if_swap) + (
-                  (m_select_arms, m_inline_one, m_both_arms) if self.args.prio else ()):
+                  m_narrow, m_assign_cond, m_swap, m_comm, m_cmp, m_split_decl, m_inline_local, m_if_swap,
+                  m_switch_ret, m_select_arms, m_both_arms) + ((m_inline_one,) if self.args.prio else ()):
             try:
                 muts += f(lines, win)
             except Exception:                    # noqa: BLE001 - a broken generator must not stop the run
                 self.log(f"0x{self.va:X}: generator {f.__name__} failed:\n{traceback.format_exc()}")
         muts += m_ptr_local(lines, win, ptypes)
         muts += m_drop_temp(lines, win, types)
-        if self.args.prio:
-            muts += m_name_arg(lines, win, types)
+        # name_arg in the default mode only on statements with exactly two calls (the outer one and the named
+        # argument), so hoisting the argument can't reorder it against another call
+        muts += [m for m in m_name_arg(lines, win, types)
+                 if self.args.prio or len(CALLARG.findall(P.code_part(lines[int(m.desc[1:].split(":")[0]) - 1]))) == 2]
         # low-yield kinds (results.json over 324 WIPs: comm 1253 generated / 1 hit, split_decl 1070 / 0,
         # cmp 500 / 3) are capped per window so the compiles go to the tail-shape kinds
         caps, n = {"comm": 4, "split_decl": 3, "cmp": 8}, collections.Counter()

@@ -1,8 +1,9 @@
 #!/bin/sh
-# Unattended matching round, no agents: full match -> guided search over every WIP -> apply the hits with
-# the gate and commit them -> regenerate and commit the progress docs.
+# Unattended matching round, no agents: full match -> guided search over every WIP -> apply the matches with
+# the gate and commit them (drops are only listed: a drop can hide a logic change, a byte match can't) ->
+# regenerate and commit the progress docs.
 #
-#   Scripts/search_pipeline.sh                 # defaults: --rounds 3 --pairs 8 -j 6, matches + big drops
+#   Scripts/search_pipeline.sh                 # defaults: --rounds 3 --pairs 8 -j 6
 #   ROUNDS=4 PAIRS=10 J=8 Scripts/search_pipeline.sh
 #
 # Log: build/study/gsearch/pipeline_<date>.log. TUs with uncommitted changes (another agent's) are searched
@@ -26,7 +27,9 @@ echo "== $(date) guided search"
 $PY Scripts/guided_search.py --all $ex --rounds "${ROUNDS:-3}" --pairs "${PAIRS:-8}" -j "${J:-6}" 2>&1 | grep -E '^\[|WIPs|->' | grep -vE ' no: '
 
 echo "== $(date) apply hits"
-$PY Scripts/apply_hits.py --drops
+$PY Scripts/apply_hits.py
+echo "-- drop candidates (not applied; review, then apply_hits.py --drops <addr...>):"
+$PY Scripts/apply_hits.py --drops --dry | grep 'would apply' | grep -v ' match '
 
 echo "== $(date) docs"
 N=$($PY Scripts/match.py 2>&1 | tail -1)
