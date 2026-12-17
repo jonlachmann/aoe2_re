@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2143 matched, 135 left to match (130 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2145 matched, 133 left to match (128 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (135)
+## Left to match (133)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -40,7 +40,6 @@
 | 938 | `sub_59B0E0` | 47 | WIP | 5_start_game_to_match | C_vt62B308::Paint_59B0E0 |
 | 945 | `sub_599E60` | 179 | WIP | 5_start_game_to_match | T5E5CF0Map::FindTileObj_599E60 |
 | 948 | `sub_59A0C0` | 82 | WIP | 5_start_game_to_match | C_vt62B308::M_59A0C0 |
-| 990 | `sub_482760` | 581 | WIP | 5_start_game_to_match | C_vt6213C0::Remove_482760 |
 | 1008 | `sub_5EB8F0` | 12 | WIP | 5_start_game_to_match | TZoneMapData::Compute_5EB8F0 |
 | 1014 | `sub_4CB0E0` | 17873 | WIP | 5_start_game_to_match | C_vt623B20::Check_4CB0E0 |
 | 1021 | `sub_4C9C30` | 3 | WIP | 5_start_game_to_match | C_vt623A5C::Connect_4C9C30 |
@@ -80,7 +79,6 @@
 | 1630 | `sub_4B1E60` | 5 | WIP | 4_click_random_map | C_vt622744::SetDropState_4B1E60 |
 | 1677 | `sub_4DF6B0` | 2 | WIP | 5_start_game_to_match | C_scr_game::TrackSelected_4DF6B0 |
 | 1681 | `sub_4E4CE0` | 2 | WIP | 5_start_game_to_match | C_scr_game::M_4E4CE0 |
-| 1735 | `sub_4E1AC0` | 18 | WIP | 5_start_game_to_match | C_scr_game::Draw_4E1AC0 |
 | 1742 | `sub_5D46C0` | 12003 | WIP | 5_start_game_to_match | C_view::Draw_5D46C0 |
 | 1743 | `sub_5D4DC0` | 12003 | WIP | 5_start_game_to_match | C_view::Sub_5D4DC0 |
 | 1750 | `sub_525D20` | 192747 | WIP | 5_start_game_to_match | C_cluster_525610::Draw_525D20 |
@@ -142,7 +140,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2143)
+## Matched (2145)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -947,6 +945,7 @@
 | 987 | `sub_4AE880` | 169 | MATCH | 5_start_game_to_match | C_vt622368::Removed_4AE880 |
 | 988 | `sub_49A310` | 169 | MATCH | 5_start_game_to_match | C_vt621ECC::Remove_49A310 |
 | 989 | `sub_5EA6E0` | 169 | MATCH | 5_start_game_to_match | C_vt62D238::ClearId_5EA6E0 |
+| 990 | `sub_482760` | 581 | MATCH | 5_start_game_to_match | C_vt6213C0::Remove_482760 |
 | 991 | `sub_4829B0` | 500 | MATCH | 5_start_game_to_match | sub_4829B0 |
 | 992 | `sub_49BBB0` | 48 | MATCH | 5_start_game_to_match | C_cluster_49B030::Remove_49BBB0 |
 | 993 | `sub_49C140` | 37 | MATCH | 5_start_game_to_match | C_cluster_49B030::Clear_49C140 |
@@ -1636,6 +1635,7 @@
 | 1732 | `sub_514410` | 1 | MATCH | 5_start_game_to_match | C_scr_game::SetActive_514410 |
 | 1733 | `sub_5D2590` | 1 | MATCH | 5_start_game_to_match | C_view::Focus_5D2590 |
 | 1734 | `sub_4DB5A0` | 12003 | MATCH | 5_start_game_to_match | C_scr_game::Draw_4DB5A0 |
+| 1735 | `sub_4E1AC0` | 18 | MATCH | 5_start_game_to_match | C_scr_game::Draw_4E1AC0 |
 | 1738 | `sub_4DA4B0` | 12175 | MATCH | 5_start_game_to_match | C_scr_game::Overlap_4DA4B0 |
 | 1739 | `sub_5C6BD0` | 12003 | MATCH | 5_start_game_to_match | C_vt62C7CC::Draw_5C6BD0 |
 | 1740 | `sub_5E0FC0` | 12003 | MATCH | 5_start_game_to_match | C_vt62D080::Draw_5E0FC0 |

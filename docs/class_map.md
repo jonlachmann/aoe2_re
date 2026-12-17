@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6681 |
-| wip | 353 |
+| matched | 6691 |
+| wip | 343 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -147,7 +147,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6244B8` | `C_vt6244B8` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624614` | `C_vt624614` | 87 | 2 | panel_ez | 87 | 2 |
 | `0x624770` | `C_scr_cred` | 73 | 1 | scr_cred | 71 | 3 |
-| `0x624914` | `C_scr_game` | 87 | 1 | panel_ez, scr_game | 84 | 4 |
+| `0x624914` | `C_scr_game` | 87 | 1 | panel_ez, scr_game | 85 | 3 |
 | `0x624AF4` | `C_vt624AF4` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624CD0` | `C_vt624CD0` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x624E2C` | `C_vt624E2C` | 87 | 0 | panel_ez | 85 | 2 |
@@ -237,7 +237,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62BAEC` | `C_tpnl_inv` | 61 | 1 | tpnl_inv | 59 | 3 |
 | `0x62BC64` | `C_tpnl_obj` | 63 | 3 | tpnl_obj | 60 | 6 |
 | `0x62BD70` | `C_tpnl_per` | 61 | 1 | tpnl_per | 60 | 2 |
-| `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 59 | 3 |
+| `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 60 | 2 |
 | `0x62C064` | `C_vt62C064` | 62 | 1 | — | 61 | 2 |
 | `0x62C1E0` | `C_vt62C1E0` | 87 | 73 | basegame | 159 | 1 |
 | `0x62C470` | `C_vt62C470` | 3 | 1 | — | 4 | 0 |
@@ -294,7 +294,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_42A9F0` | this-edge component with no rooted object identity | 4 | 4 | 0 |
 | `C_cluster_42AEE0` | this-edge component with no rooted object identity | 3 | 3 | 0 |
 | `C_cluster_42E2F0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_42E3E0` | this-edge component with no rooted object identity | 5 | 4 | 1 |
+| `C_cluster_42E3E0` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_cluster_42E650` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_430890` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_4328E0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
@@ -310,7 +310,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_439D70` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_43A0A0` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_cluster_43A580` | this-edge component with no rooted object identity | 4 | 4 | 0 |
-| `C_cluster_43A660` | this-edge component with no rooted object identity | 4 | 3 | 1 |
+| `C_cluster_43A660` | this-edge component with no rooted object identity | 4 | 4 | 0 |
 | `C_cluster_43D310` | this-edge component with no rooted object identity | 3 | 3 | 0 |
 | `C_cluster_43D450` | this-edge component with no rooted object identity | 5 | 5 | 0 |
 | `C_cluster_43EB30` | this-edge component with no rooted object identity | 2 | 2 | 0 |
@@ -497,7 +497,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_566E60` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_5754B0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_575C20` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_577200` | this-edge component with no rooted object identity | 3 | 1 | 2 |
+| `C_cluster_577200` | this-edge component with no rooted object identity | 3 | 2 | 1 |
 | `C_cluster_5795E0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_57CCA0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_57E250` | this-edge component with no rooted object identity | 6 | 6 | 0 |
@@ -600,10 +600,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 271 | 11 | 0 |
 | game | 424 | 407 | 17 | 0 |
-| gfx | 380 | 350 | 30 | 0 |
+| gfx | 380 | 351 | 29 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
-| sim | 1211 | 1143 | 68 | 0 |
-| ui | 1160 | 1096 | 64 | 0 |
+| sim | 1211 | 1145 | 66 | 0 |
+| ui | 1160 | 1098 | 62 | 0 |
 | xaudio | 138 | 123 | 15 | 0 |
 
 ## Skeleton tree

@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 758 matched, 61 left to match (58 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 759 matched, 60 left to match (57 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (61)
+## Left to match (60)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -42,7 +42,6 @@
 | 470 | `sub_576120` | 240 | WIP | 5_start_game_to_match | S576120::Update_576120 |
 | 488 | `sub_54FED0` | 240 | WIP | 5_start_game_to_match | C_cluster_5502B0_54FED0::Next_54FED0 |
 | 502 | `sub_47A080` | 669 | WIP | 5_start_game_to_match | C_vt621110::CheckPlacement_47A080 |
-| 506 | `sub_482760` | 239 | WIP | 5_start_game_to_match | C_vt6213C0::Remove_482760 |
 | 534 | `sub_5DE120` | 1 | WIP | 5_start_game_to_match | VisGrid::ExploreRect_5DE120 |
 | 549 | `sub_543560` | 6 | WIP | 5_start_game_to_match | C_vt6288B8::SetState_543560 |
 | 552 | `sub_54494D` | 4 |  | 5_start_game_to_match |  |
@@ -68,7 +67,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (758)
+## Matched (759)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -524,6 +523,7 @@
 | 503 | `sub_5EA290` | 240 | MATCH | 5_start_game_to_match | C_vt62D238::SubMs_5EA290 |
 | 504 | `sub_5EA1F0` | 240 | MATCH | 5_start_game_to_match | C_vt62D238::NextPlayer_5EA1F0 |
 | 505 | `sub_52B350` | 916 | MATCH | 5_start_game_to_match | C_vt627094::SetAttr_52B350 |
+| 506 | `sub_482760` | 239 | MATCH | 5_start_game_to_match | C_vt6213C0::Remove_482760 |
 | 507 | `sub_4829B0` | 213 | MATCH | 5_start_game_to_match | sub_4829B0 |
 | 508 | `sub_482860` | 239 | MATCH | 5_start_game_to_match | C_vt6213C0::Add_482860 |
 | 509 | `sub_482920` | 211 | MATCH | 5_start_game_to_match | C_vt6213C0::Alloc_482920 |

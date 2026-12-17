@@ -35126,7 +35126,7 @@
    {
     "address": "0x4E1AC0",
     "name": "scr_game::draw",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/C_scr_game.cpp"
    },
    {
@@ -65265,7 +65265,7 @@
    {
     "address": "0x5AC770",
     "name": "tpnl_tim::draw",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_tpnl_tim.cpp"
    },
    {
@@ -72835,7 +72835,7 @@
    {
     "address": "0x433890",
     "name": "sub_433890",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/game/C_lobby_433550.cpp"
    },
    {
@@ -73317,7 +73317,7 @@
    {
     "address": "0x43C1A0",
     "name": "sub_43C1A0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/game/C_vt61E8A0.cpp"
    }
   ],
@@ -79199,7 +79199,7 @@
    {
     "address": "0x577200",
     "name": "sub_577200",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/C_vt629C5C.cpp"
    },
    {

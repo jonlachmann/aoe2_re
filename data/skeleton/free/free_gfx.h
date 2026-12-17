@@ -210,7 +210,7 @@ void sub_460BF0();  // size 331, calls 1, matched, module gfx
 void sub_460EC0();  // size 95, calls 0, matched, module gfx
 void sub_460F20();  // size 91, calls 0, matched, module gfx
 void sub_460F80();  // size 64, calls 0, matched, module gfx
-void sub_460FC0();  // size 362, calls 1, wip, module gfx
+void sub_460FC0();  // size 362, calls 1, matched, module gfx
 void sub_461490();  // size 242, calls 1, matched, module gfx
 void sub_461590();  // size 167, calls 2, matched, module gfx
 void sub_461640();  // size 284, calls 2, matched, module gfx

@@ -949,7 +949,7 @@ void sub_5AC1C0();  // size 101, calls 1, matched, module sim
 void sub_5AC630();  // size 34, calls 0, matched, module sim
 void sub_5AC660();  // size 244, calls 1, matched, module sim
 void sub_5AC760();  // size 7, calls 0, matched, module sim
-void tpnl_tim::render_to_image_buffer();  // size 1181, calls 9, wip, module sim
+void tpnl_tim::render_to_image_buffer();  // size 1181, calls 9, matched, module sim
 void sub_5AD5E0();  // size 2106, calls 17, matched, module sim
 void sub_5ADE20();  // size 73, calls 0, matched, module sim
 void sub_5ADE70();  // size 258, calls 5, matched, module sim
@@ -1163,7 +1163,7 @@ void sub_5C3090();  // size 42, calls 1, matched, module sim
 void sub_5C3100();  // size 49, calls 1, matched, module sim
 void sub_5C3260();  // size 438, calls 1, matched, module sim
 void sub_5C3420();  // size 568, calls 2, matched, module sim
-void sub_5C3660();  // size 205, calls 4, wip, module sim
+void sub_5C3660();  // size 205, calls 4, matched, module sim
 void sub_5C41F0();  // size 216, calls 2, matched, module sim
 void sub_5C47C0();  // size 13, calls 0, matched, module sim
 void sub_5C47D0();  // size 7, calls 0, matched, module sim
