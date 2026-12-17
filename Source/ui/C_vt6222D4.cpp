@@ -228,6 +228,7 @@ extern unsigned int g_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
 // WIP: 541 instructions differ (was 553; permute: field ptr fp1=&u->master_08, decl reorders, comm swap field_0c+0x8e8c, swapped heap/dx/dy and cx/nx/cy/ny/ex/ey decl order, ++nx, compound bit<<1, comm swap ==; rejected candidate 450 that moved v=dir_14[idx] after use (used outer v=dir_14[nidx]) and cost write before check; restored add block). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0x478 vs 0x474 = codegen: frame size, ours one dword slot fewer
+// WIP: 510 instructions differ (was 541; permute: restored original nidx/nc and xlo/xhi order and repaired invalid add-block cost/v swap; kept valid idx-before-heap and g-before-step order; cleaned neutral y decl order, compound expands, parens, fp2/fp3 temps, and mask comm). Left: register/scheduling differences.
 WIP_FUNC(0x4A83B0)
 unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_4A83B0* u, float r,
                                       int target, float* len, int a9, int a10,
@@ -378,7 +379,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             best.y = heap_4f61c[1].y;
             best.cost = hc;
         }
-        field_ce630++;
+        int idx = cx * 255 + cy;
         {
             int n = heap_count_ce62c;
             heap_4f61c[1].x = heap_4f61c[n].x;
@@ -387,7 +388,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             heap_count_ce62c = n - 1;
             HeapDown(1);
         }
-        int idx = cx * 255 + cy;
+        field_ce630++;
         int dir = 0;
         int bit = 1;
         do {
@@ -421,7 +422,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             {
             unsigned char v = dir_14[idx];
             int from;
-            if ((v & 0xf8) == (unsigned char)field_ce634)
+            if ((unsigned char)field_ce634 == (v & 0xf8))
                 from = v & 7;
             else
                 from = 8;
@@ -433,8 +434,8 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             if (nx == sx && ny == sy)
                 goto next;
             {
-            int step = sub_4A9630(cx, cy, nx, ny);
             int g = cost_fe18[idx];
+            int step = sub_4A9630(cx, cy, nx, ny);
             g -= sub_4A9630(cx, cy, gx, gy);
             int nidx = nx * 255 + ny;
             int nc = step + sub_4A9630(nx, ny, gx, gy) + g;
