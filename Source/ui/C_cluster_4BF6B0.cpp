@@ -836,6 +836,9 @@ extern float g_61c588;   // 0.5f
 // 0x4BF890 — test helper: initialise 100 local nodes, twice insert nodes from
 // a1's +0x10 list at random local indices, then scan pairs of local nodes and
 // insert their +0x10 links after a1. Returns nothing (ret 4 proves one arg).
+// logic-check 2026-12-17: +0x978 immediate flag is false positive; original
+// byte-offset IV starts 0x18, steps 0x30, stops before 0x978 = 50 iterations
+// ((0x978-0x18)/0x30); ours down-counter 0x32 -> 0 is also 50 iterations.
 // WIP (224 vs 234): pair loop shape now exact (`while (a.next || b.next)`
 // re-tests, as orig). Left: orig keeps two pair IVs, ebp = &nodes[k].next and
 // a stack byte offset (k+1)*0x18 (frame 0x968, bound 0x978), this in ebx,
