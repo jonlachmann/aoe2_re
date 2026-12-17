@@ -28,7 +28,9 @@ and replays the cursor:
 
 Output: the pick table (cursor before, ours, original, drift), then the first divergence with the source
 lines and picks between the last in-phase pick and the first out-of-phase one, and the matching rows of
-the drift -> spelling table. `-a`: every divergence, not only the first. `-s`: the split (Riscify) rows too.
+the drift -> spelling table. `-a`: every divergence, not only the first. `-s`: the split (Riscify) rows too, each
+with the busy set its GetReg call was given (`@U`), and for a differing split whether the original's register was
+busy there in ours. Scripts/c2/pickwhatif.py tests a shift at a pick without touching the source.
 Picks whose instruction is not in our code (`gone`) were made by blocks that cross-jumping or dupB removed
 later: they still moved the cursor.
 
@@ -133,17 +135,28 @@ def listing(asm, sym):
 
 def picks_of(log, key):
     """The function's @L / @G / @S lines (C2 relative lines), in log order."""
-    out, on = [], False
+    out, on, busy = [], False, None
     for l in open(log, errors="replace"):
         if l.startswith("@F"):
             on = key in l
         elif on and l.startswith("@B"):
             out.append({"tag": "B"})
+        elif on and l.startswith("@U"):          # the busy set of the next @G (rapatch.py)
+            busy = int(l.split("=")[1], 16)
         elif on and l[:2] in ("@L", "@G", "@S"):
             d = dict(x.split("=", 1) for x in l.split()[1:])
             d["tag"] = l[1]
+            if l[1] == "G":
+                d["busy"], busy = busy, None
             out.append(d)
     return out
+
+
+def busy_regs(mask):
+    """C2's register bitset (bit n = register n) -> 'ecx,esi'; None (an older log without @U) -> '?'."""
+    if mask is None:
+        return "?"
+    return ",".join(REG[n] for n in range(1, 9) if mask >> n & 1) or "-"
 
 
 def align(orig, ours):
@@ -196,6 +209,9 @@ def candidates(cur, busy, reg):
 
 
 def run(cpp, va, show_all=False, splits=False, tree="ralog"):
+    """Print the pick table and the phase breaks; return {sym, key, nd, log, rows, divs, base, src, split_rows}
+    (rows: one dict per @L pick, in log order: line, reg, how, i, orig, cur/before/after for rr picks; divs: the
+    phase breaks, {row, from, need, sync})."""
     log, asm, obj = c2.compile_tu(tree, cpp, fa="/FAsc", outname="pickdiff")
     sym, key = c2.resolve(obj, va)
     funcs = match.read_coff(obj)
@@ -263,12 +279,13 @@ def run(cpp, va, show_all=False, splits=False, tree="ralog"):
             chain = []
         elif e["tag"] == "G":
             chain.append((int(e["line"]) + base, int(e["op"], 16), REG[int(e["reg"])] if int(e["reg"]) < 9 else "?",
-                          e["ins"]))
+                          e["ins"], e.get("busy")))
         elif e["tag"] == "S":
             ln, reg = int(e["line"]) + base, REG[int(e["reg"])]
             i = claim(ln, reg, True)
             k = max((n for n, c in enumerate(chain) if c[3] == e["ins"]), default=len(chain))
-            split_rows.append({"line": ln, "reg": reg, "i": i, "before": chain[:k]})
+            split_rows.append({"line": ln, "reg": reg, "i": i, "before": chain[:k],
+                               "busy": chain[k][4] if k < len(chain) else None})
     for e in ev:
         if e["tag"] != "L":
             continue
@@ -319,6 +336,8 @@ def run(cpp, va, show_all=False, splits=False, tree="ralog"):
         r["after"] = set(drift)
         cur = (RR.index(r["reg"]) + 1) % 3
 
+    info = {"sym": sym, "key": key, "nd": nd, "log": log, "rows": rows, "divs": divs, "base": base, "src": src,
+            "split_rows": split_rows}
     # print
     print(f"# {sym}  (diff {nd}; raw: {log})")
     print("# picks in IL order. cur = our rr cursor before; orig = the original's register for the same"
@@ -344,13 +363,20 @@ def run(cpp, va, show_all=False, splits=False, tree="ralog"):
             o = orig_reg(s["i"], s["reg"]) if s["i"] is not None else None
             off = f"{ours[s['i']][0]:5x}" if s["i"] is not None else " gone"
             print(f"      L{s['line']:<5} split {s['reg']:5} {o or '?':5} {off}  {text(s['line'])[:58]!r}"
-                  + (" *" if o and o != s["reg"] else ""))
+                  + (" *" if o and o != s["reg"] else "") + f"  busy={busy_regs(s['busy'])}")
             if o and o != s["reg"]:
                 prev = s["before"][-1] if s["before"] else None
                 print("        GetReg scans eax ecx edx esi edi ebx ebp from the entry after the previous call's register"
                       " (block start: eax), taking the first free one the function already uses (then any free);")
-                print(f"        previous calls in this block (walk order, i.e. instructions BELOW it): "
-                      + (", ".join(f"L{c[0]} op{c[1]:x}->{c[2]}" for c in s["before"][-6:]) or "none (first call)"))
+                print(f"        previous calls in this block (walk order, i.e. instructions BELOW it; busy set): "
+                      + (", ".join(f"L{c[0]} op{c[1]:x}->{c[2]} [{busy_regs(c[4])}]" for c in s["before"][-6:])
+                         or "none (first call)"))
+                if s["busy"] is not None:
+                    bz = busy_regs(s["busy"]).split(",")
+                    print(f"        busy at this call (ours): {','.join(bz)}; the original's {o} was "
+                          + ("BUSY here in ours: the original's live set differs (a value dies earlier/later)"
+                             if o in bz else "free here in ours: the scan start (previous call) or the used-register"
+                             " preference differs"))
                 L7 = ["eax", "ecx", "edx", "esi", "edi", "ebx", "ebp"]
                 if o in L7:
                     print(f"        the original's {o} needs the previous call to end on {L7[L7.index(o) - 1]} (or the"
@@ -362,7 +388,7 @@ def run(cpp, va, show_all=False, splits=False, tree="ralog"):
                                          " busy sets or colour-pass registers)" if mism else ""))
         if bad:
             print(f"# {len(bad)} split load(s) differ: see -s (per-block rule)")
-        return
+        return info
     for d in (divs if show_all else divs[:1]):
         n = d["row"]
         r = rows[n]
@@ -430,6 +456,7 @@ def run(cpp, va, show_all=False, splits=False, tree="ralog"):
         print(f"\n# {len(divs) - 1} later phase break(s); -a lists them (fix the first one first)")
     if bad:
         print(f"# {len(bad)} split load(s) differ too: see -s (per-block rule, not the rr phase)")
+    return info
 
 
 def main():

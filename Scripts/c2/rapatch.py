@@ -20,6 +20,8 @@ adds logging (stderr), and the generated code is unchanged. Raw lines:
                                      op, flag 0x400: add/sub/cmp/test/push/...): reg (0 = none), cur = its cursor
                                      after the call (= reg's index; set by every call); byte=1: the byte retry
   @S reg= ins= line=                 the memory operand of ins was split into a load of reg (`mov reg,[m]; op ..reg`)
+  @U busy=                           (just before each @G) the registers GetReg had to skip as busy/conflicting:
+                                     bit n = C2 register n (2 eax, 4 ecx, 8 edx, 0x10 ebx, 0x40 ebp, 0x80 esi, 0x100 edi)
 
 A live range's [lr] is its symbol record (0x1071EFAE sets it); the record's [0] is the front-end symbol whose
 listing name (`_this$`, `_t$2848`, `?g_664520@@..`) comes from C2's 0x10731B0E. Compiler temps have none
@@ -274,8 +276,21 @@ def hooks(s):
 
 def getreg(s, byte, ins):
     """@G line for a GetReg return: eax = register, ins = the instruction (ebp at the first call; the byte retry
-    has the register in ebp and the instruction in [esp+0x10])."""
+    has the register in ebp and the instruction in [esp+0x10]). First an @U line: the busy set GetReg was given
+    (ecx at the call: ebx at the first site, [esp+0x18] at the retry), a sparse bitset whose first chunk (base 0)
+    holds the register bits (1 << n, n = C2's register number)."""
     return f"""
+          mov ecx, {"dword ptr [esp+0x3c]" if byte else "dword ptr [esp+0x10]"}
+          xor edx, edx
+          mov ecx, dword ptr [ecx]
+          test ecx, ecx
+          je U1
+          cmp dword ptr [ecx], 0
+          jne U1
+          mov edx, dword ptr [ecx+8]
+        U1:
+          {pr(s['U'], ['edx'])}
+          mov eax, dword ptr [esp+0x1c]
           mov ebx, dword ptr [0x107ac354]
           mov esi, dword ptr [{CTX:#x}]
           test esi, esi
@@ -293,7 +308,7 @@ STRS = [("F", "@F %s\n"), ("D", "@D lr=%x line=%d cnt=%d sym=%x k=%x | %s\n"), (
         ("R", "@R lr=%x sym=%x k=%x prio=%d tie=%d w=%d cls=%d reg=%d s=%d %d %d %d %d %d %d %d c=%x | %s\n"),
         ("E", "@E lr=%x line=%d\n"), ("B", "#const"), ("Q", "?"),
         ("L", "@L reg=%d via=%08x cur=%d x=%08x line=%d\n"),
-        ("G", "@G reg=%d cur=%d op=%x line=%d ins=%x byte=%d\n"), ("S", "@S reg=%d ins=%x line=%d\n"),
+        ("G", "@G reg=%d cur=%d op=%x line=%d ins=%x byte=%d\n"), ("S", "@S reg=%d ins=%x line=%d\n"), ("U", "@U busy=%x\n"),
         ("K", "@B block\n")]
 
 

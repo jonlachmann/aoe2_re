@@ -22,6 +22,7 @@ Scripts/c2/inl.sh   Source/ui/Path_496480.cpp 0x496480 -a   # inliner budget (-a
 Scripts/c2/sched.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # scheduler windows (-r: ready lists)
 ./venv/bin/python Scripts/c2/blocks.py <file.cpp> 0x404850 0x9f6   # block layout, orig | ours (stock obj)
 ./venv/bin/python Scripts/c2/pickdiff.py <file.cpp> 0x5A78A0 [-s]   # round-robin phase vs the original (-s: split loads)
+./venv/bin/python Scripts/c2/pickwhatif.py <file.cpp> 0x5A78A0 --scan  # would a cursor shift at pick N match? (what-if rr)
 LIM=69 Scripts/c2/sched.sh <file.cpp> <addr>                 # what-if window limit (stock 80)
 ./venv/bin/python Scripts/c2/c2.py raw <variant> <file.cpp>  # any other built variant; prints the log path
 ```
@@ -491,7 +492,60 @@ Validated on 11 WIPs and one control (docs/matching.md "Round-robin picks"): it 
 | scan | eax, ecx, edx from the cursor; skip busy/conflicting; then first free of all seven | from the entry after the cursor over eax..ebp, first free register the function already uses (bit 0x10 of `0x107AC735[r*0x54]`, set by every pick), then any free |
 | shift propagates | to the end of the function, until a forced pick | within the block, upwards (to instructions above) |
 
-Raw lines: `@B block`, `@G reg= cur= op= line= ins= byte=` (GetReg `0x10729437` for instruction `ins`; byte=1 the
-byte retry), `@S reg= ins= line=` (the split itself). The hooks only add logging: 690 functions in 24 TUs gave
-identical bytes with the stock and the ranames C2 (`compile_tu` rebuilds ranames when `rapatch.py` gains hooks).
+Raw lines: `@B block`, `@U busy=<mask>` then `@G reg= cur= op= line= ins= byte=` (GetReg `0x10729437` for instruction
+`ins`; byte=1 the byte retry; `@U` is the busy set GetReg was given, bit n = C2 register n: 2 eax, 4 ecx, 8 edx, 0x10
+ebx, 0x40 ebp, 0x80 esi, 0x100 edi), `@S reg= ins= line=` (the split itself). The hooks only add logging: 690
+functions in 24 TUs gave identical bytes with the stock and the ranames C2 (`compile_tu` rebuilds ranames when
+`rapatch.py` gains hooks); with `@U`, 1102 function COMDATs in 30 TUs (`pickwhatif.py --identity`).
+
+**`-s` and the busy set (2026-12-17).** Each split row ends with `busy=` (our busy set at its GetReg call), and a
+differing split prints the busy set of the calls below it and whether the original's register was busy or free
+there in ours. Busy -> the original's live set differs (a value dies earlier there); free -> the scan start (the
+previous call's register) or the used-register preference differs; first call of a block with nothing busy and an
+original esi..ebp -> the original's value is not a split at all (coloured, or another block shape):
+- 0x4C0F90 / 0x4C1240: the `i + list.p` / `&maps[i]` split is edi in ours, eax in the original, and eax is busy at
+  that call in ours: something live in eax there in ours dies earlier (or lives elsewhere) in the original.
+- 0x4356F0: the `n > 0` split is the first call of its block, nothing busy, original ebp: no GetReg scan from eax
+  gives ebp there, so the original's reload is a piece of `n`'s live range coloured ebp (like its load at +0x77),
+  not a split temp: a colour-pass question (ralog/raforce), not a split one.
+
+## pickwhatif: the what-if round robin (2026-12-17)
+
+`./venv/bin/python Scripts/c2/pickwhatif.py <file.cpp> 0xADDR --scan` answers "would this function match if the rr
+cursor were shifted by k at pick i?" without touching the source; `--at N --shift K [--at N2 --shift K2] [--diff]`
+tries one spec. It is the round-robin analogue of the priority what-if (`whatif/raforce.py`).
+
+**Hook** (`Scripts/c2/rrshift.py`, tree `build/c2/rrwhatif` = the ranames C2 plus three hooks, rebuilt when
+`rrshift.py` or `rapatch.py` is newer):
+- `0x10723B6F` (the per-function reset of the rr cursor `0x1079D710` to eax): reads `RRSHIFT` once per compile
+  (msvcrt `getenv`/`strtol` through C2's own imports; wine passes the variable through), counts functions
+  (`@W fn=F`) and resets the pick counter;
+- `0x1072EE00` (rapatch's `@L` hook): counts every local pick (rr, pref, any) = pickdiff's row number;
+- `0x1072EB6A` (`mov esi,[cursor]`, the start of the eax/ecx/edx scan): for the function F, the first rr scan made
+  after at least N picks advances the cursor K entries (with C2's own wrap after edx) and logs `@W shift`.
+- `RRSHIFT="F N1 K1 [N2 K2 ...]"` (up to 8 pairs). K=1: one more rr pick just before pick N; K=2: one fewer (mod 3).
+  The driver also takes `-1`, `insert` (= 1) and `skip` (= 2 at the next rr pick). A cursor shift, not a forced
+  register: the rest of the rotation follows, until a forced pick re-synchronises it, exactly like a real extra or
+  missing pick. It does not change any busy set, so a hit means "the count differs", nothing else.
+- No control (or an `RRSHIFT` naming no function): byte-identical to the stock C2 on 1102 function COMDATs in 30 TUs
+  (`pickwhatif.py --identity <TUs>` compiles each TU with stock, rrwhatif without/with a dummy control and ranames).
+- The state lives in `.databe` past its virtual size (`0x107AEF40..`, after rapatch's `CTX`), the strings at
+  `END-0x380` (rapatch's are at `END-0x200`, raforce's table at `END-0x300`).
+
+**Scan.** pickdiff runs first on the same tree (pick table, first phase break, the function's ordinal F from the
+`@W fn=` line after its `@F`; a warning if the `@L` count after the reset differs from pickdiff's rows). Then every
+single shift (each rr pick x K in 1, 2) and every pair among the rr picks in a window around the first break
+(`--before 12 --after 4` rr picks; `--center N` when pickdiff finds no break) is compiled in parallel (`-j 12`,
+one scratch out dir per worker under `build/study/pickwhatif/`, removed afterwards) and scored with match.py's
+`analyze` (the WIP distance). Output: baseline, every MATCH with the statement of each shifted pick (pickdiff's
+pick -> source mapping), then the best singles and pairs; pairs containing a single MATCH are left out. Speed: one
+compile is one cl.exe run of the whole TU; a 2 KB function (0x412C30, 63 rr picks) scans 126 singles in 7 s, a
+small TU's 544 pairs take 40 s (14 workers).
+
+**Reading a hit.** `@N-1` matching alone: the original made one rr pick fewer (or two more, mod 3) between the
+last pick that does NOT match when shifted and pick N; the singles that match bound that window (a shift is
+equivalent anywhere between two rr scans). A pair `@N+1 @M-1` with M the next rr pick: pick N alone differs in kind
+(the original's is not an rr pick: a dying-source merge or a copy hint), not in count. No hit at all: the problem is
+not the rr count (colour order -> raforce; busy/split set -> `pickdiff -s`; block order -> jumps/blocks).
+Validation: docs/matching.md "Round-robin picks", pickwhatif table.
 

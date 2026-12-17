@@ -1694,3 +1694,25 @@ registers in both copies (a cross-jump only merges identical copies, so the extr
 registers); (2) a what-if C2 hook that adds/removes one rr pick at a chosen `@L` index (like `raforce.py` for
 priorities) would turn the verdict into a yes/no before any source search; (3) the split pass's busy set: log the
 live registers at each `@G` to explain 0x4356F0-style splits.
+
+**pickwhatif validation (2026-12-17).** `Scripts/c2/pickwhatif.py --scan` (docs/c2_tools.md "pickwhatif") compiles
+the TU with the rr cursor shifted at every rr pick (and every pair in a window round the break) and scores it. All
+six phase-break WIPs match under a shift, so all six are pure round-robin count (or pick-kind) problems: no colour,
+busy-set or split difference is left once the cursor is right. Open items (2) and (3) above are done (the hook;
+`@U` busy sets in `pickdiff -s`). Singles/pairs that match, in pickdiff's numbering:
+
+| WIP | dist | hit (the only one in the scan) | where | spellings tried (distance) | verdict |
+|---|---|---|---|---|---|
+| 0x5A78A0 | 2 | single `@5-1` | before the final `SetRedraw_20(1)` vptr; a shift at the Contains_CC arg picks (1-4) does not match | (earlier waves: per-arm tail copies, parent local, ternary) | the original makes two more rr picks (or one forced) after the Contains_CC args, where ours makes none: hidden picks |
+| 0x5866B0 | 14 | single `@3-1` | before the `V_E8(0)` vptr, after the then-arm `V_54(1)` vptr | shared `V_54(flag)` 33, then-arm `V_1C; return 2` 40, goto join 14, task local 14, switch on the task 19 | one fewer rr pick (or two more) between the then-arm vptr and V_E8 |
+| 0x58EA60 | 17 | single `@10-1` | before the first `p_810->Show_14(0)` vptr; the Font-colours break (pick 13) is its echo | (earlier: setcc flag forms, all folded) | one fewer / two more after the GetStr chain |
+| 0x45BFD0 | 2 | single `@3-1` | before the sprintf `lea buf`; pick 2 (the `g_664520` load, which pickdiff maps as `gone` but is in step) must stay | state local 43, `buf` vs `&buf[0]` 2, a text-panel local 2 | two more rr picks (or one forced) between the Latency call's global load and the lea: hidden picks |
+| 0x5D1C80 | 5 | single `@7+1` | before the delta temp of `total_1C = s - it->value + total_1C` | no `q` pointer 35, float local 44, `old` local 5, early return 5 (and close2's ten forms) | one more rr pick between the player loop and the delta |
+| 0x5782D0 | 2 | pair `@2+1 @3-1` (no single) | `g->f100 = (short)s->f4` alone | (earlier: sid/sf locals, short reads, setters, 15 permute rounds) | the original's movsx takes eax without moving the cursor (a dying-source merge, not an rr pick): pick kind, not count |
+| control 0x4E1AC0 `slot_10(f == 2)` | 4 | single `@15-1` (+6 redundant pairs) | the pick after the setcc statement | the matched if/else form | MATCH (known) |
+
+No source fix found in this round (nothing committed in Source but the verdict lines). What the hits add over
+pickdiff: the window is proved (a shift just before pick N matches, one at the previous rr pick does not), the
+busy set is ruled out, and "differs in kind" (a pair N+1 / next-1) is told apart from "differs in count". Open: the
+"two more" windows (0x5A78A0, 0x45BFD0, and the mod-3 reading of 0x5866B0 / 0x58EA60) need a construct that makes
+two rr picks (or one forced from cursor ecx) and leaves no trace in the original's bytes after allocation.

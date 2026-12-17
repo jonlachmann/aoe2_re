@@ -32,6 +32,7 @@ rule below exists to save them.
 | Register / block-order diffs | `Scripts/c2/{ralog,prio,jumps,inl,sched}.sh <file.cpp> 0xADDR`, docs/c2_tools.md |
 | Park a function | `./venv/bin/python Scripts/lookup.py --park 0xADDR "remaining diff" "what was tried" "N compiles"` |
 | Scratch register one step off (eax/ecx/edx rotation) | `./venv/bin/python Scripts/c2/pickdiff.py <file.cpp> 0xADDR [-s]`: first round-robin phase break, the statements around it and spellings (docs/matching.md "Round-robin picks") |
+| Would one more/fewer rr pick fix it? | `./venv/bin/python Scripts/c2/pickwhatif.py <file.cpp> 0xADDR --scan` (what-if cursor shift at every rr pick, pairs round pickdiff's break; MATCH + the statement; `--at N --shift K` for one; docs/c2_tools.md "pickwhatif") |
 | Is a register diff pure colour order? | the what-if allocator, `Scripts/c2/whatif/` (section "Register diffs: what-if first" below) |
 | x87 expression trees, ours vs original | `./venv/bin/python Scripts/x87tree.py 0xADDR SIZE --sp` vs `... 0xADDR build/vc6/<dir>/<File>.obj --sp` |
 | Which CRT function is this? | `./venv/bin/python Scripts/crt_ident.py [0xADDR]` -> data/crt_ident.json (band vs VC6 LIBC.LIB/LIBCMT.LIB objects; exact/near/fragment/thunk count as library); `lookup.py` shows it |
