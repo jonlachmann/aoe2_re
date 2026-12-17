@@ -4137,23 +4137,7 @@ int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 // 0x459C90 — find the item drawn for id: kind 4 (unit) / 3 (tech) search
 // the row cells (the last match wins), kind 1 the marked columns (cell
 // view at +0x10); 0 if none.
-// WIP: ~30 diff lines: the original splits ret (0 in ebp for the default and
-// empty-table exits, spilled to [esp+0x10] in the loops); ours never gives ret
-// a register (ralog: no live range). Tried int ret, per-case returns, an
-// `if (count <= 0) break;` guard (fixes the exit layout but makes 0 a
-// constant register). W8: case 1 as `ret = &cols[i].f10; break;` (60 -> 33):
-// the exits and registers now line up; left: ret has no live range at all in
-// ralog (memory only), the original keeps its 0 in ebp and tail-duplicates the
-// case-1 found return.
-// W9 (33 -> 25): case 1 returns &cols[i].f10 directly, cases 4/3 `break` to
-// the one final `return ret` (layout + all registers now match). Left: the
-// original keeps ret's 0 in ebp outside the loops (`mov [esp+0x10],ebp`,
-// `mov eax,ebp` at the default exit) and has three epilogues; ours stores an
-// immediate 0 and shares one exit. Own `return ret` per case makes the final
-// return a constant 0 (edi const reg, cmp edx,edi in the guards: 60).
-// W11: per-case `return (int)ret;` + final `return 0` (with or without the count
-// guards) makes 0 a constant register (edi, `cmp edx,edi` guards: 60). Recommend park.
-WIP_FUNC(0x459C90)
+MATCH_FUNC(0x459C90)
 int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
 {
     TTechCell* ret = 0;
@@ -4162,8 +4146,6 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
     int k;
     switch (kind) {
     case 4:
-        if (rowCount_800 <= 0)
-            break;
         for (i = 0; i < rowCount_800; i++)
             for (r = 0; r < 5; r++)
                 for (k = 0; k < 5; k++)
@@ -4173,8 +4155,6 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
                     }
         break;
     case 3:
-        if (rowCount_800 <= 0)
-            break;
         for (i = 0; i < rowCount_800; i++)
             for (r = 0; r < 5; r++)
                 for (k = 0; k < 5; k++)
@@ -4185,8 +4165,10 @@ int C_TribeTechHelpScreen::FindItem_459C90(int id, int kind)
         break;
     case 1:
         for (i = 0; i < colCount_7f8; i++)
-            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id)
-                return (int)&cols_7fc[i].f10;
+            if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f1c == id) {
+                ret = (TTechCell*)&cols_7fc[i].f10;
+                break;
+            }
         break;
     }
     return (int)ret;
