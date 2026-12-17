@@ -641,6 +641,9 @@ class T412530 : public C_vt61D890 {
 public:
     void Load_412530(int fd);
 };
+// logic-check 2026-12-17: +0x10/+0x14 field flags are false positives; ours
+// writes those offsets on the record pointer, original writes [ebx+4]/[ebx+8]
+// through ebx=rec+0xc, both reaching the same fields.
 // WIP (logic checked against the asm): the new'd S4199Rec* in the ring loop
 // outranks fd (ralog prio 802 vs 669), so fd gets edi and the loop vars esi
 // (original: fd esi, ring/loop vars edi); frame 0x20C vs 0x210 (3 slots short:
