@@ -56,10 +56,12 @@ public:
     char pad_7f8[0x1d98 - 0x7f8];
 };
 extern char g_vt_620090;
-// WIP: 174 instructions differ (was 293; permute: if->ternary Size_51EB40 checks for fe74/fe78, ++i loops, if_negate_swap/comm parens around player; kept prior layout). Left: register/scheduling differences.
-// WIP: 146 instructions differ (was 174; permute: fe74 ternary->if and fdd8 else-if->ternary kept for gain; restored neutral ++i, operand swap, and paren). Left: register/scheduling differences.
-// WIP: 118 instructions differ (was 146; permute: fe74 ternary and fdd8 ternary-to-if kept for gain; restored neutral multiply order and formatted fdd8 if). Left: register/scheduling differences.
-WIP_FUNC(0x44F1D0)
+// 0x44F1D0 — tech tree screen ctor. Matched 2026-12-17 (big-WIP wave, 118 -> 0): the five
+// resolution blocks are one uniform if/else shape (the permuter's ternaries were difflib
+// alignment gains), `ff08 = fe78; ff08 += fe74` gives the original's `mov ecx,eax; add ecx,edx`,
+// the popup fill_bg store through a block-scoped `p = *pp` drops one round-robin pick
+// (pickwhatif: one pick fewer at L518 -> 37), and Set_45AE80 takes the literal 0x24 sizes.
+MATCH_FUNC(0x44F1D0)
 C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, TTechPlayer* player, int civ)
     : TScr44F1D0("One Button Tech Tree Screen")
 {
@@ -513,7 +515,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     ((S4A1E50*)*pp)->M_4A1E50(1, 0);
     (*pp)->slot_04((unsigned char)s->color_1cf0[13]);
     (*pp)->SetColor_45AF40(0, 0xe7e7);
-    (*pp)->fill_bg_f4 = 1;
+    { C_TribePopUpHelp* p = *pp; p->fill_bg_f4 = 1; }
     (*pp)->SetStyle_F4(0, s->color_1cf0[17], s->color_1cf0[18], s->color_1cf0[19],
                        s->color_1cf0[20], s->color_1cf0[21], s->color_1cf0[22]);
     (*pp)->SetStyle_45AF70(7);
@@ -648,13 +650,16 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fe70 = 2;
         if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
             s->fe6c = w;
-        s->fe74 = s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1 ? w : 300;
+        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
+            s->fe74 = w;
+        else
+            s->fe74 = 300;
         if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
             s->fe78 = w;
         else
             s->fe78 = 0x85;
+        s->ff08 = s->fe78; s->ff08 += s->fe74;
         s->ff0c = s->fe78;
-        s->ff08 = s->fe78 + s->fe74;
         s->fe7c = 0xa7;
         s->fe80 = 0x1d6;
         s->fe84 = 0x16;
@@ -681,12 +686,15 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fe70 = 0;
         if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
             s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1) s->fe74 = w; else s->fe74 = 0x1c2;
+        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
+            s->fe74 = w;
+        else
+            s->fe74 = 0x1c2;
         if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
             s->fe78 = w;
         else
             s->fe78 = 0x93;
-        s->ff08 = s->fe78 + s->fe74;
+        s->ff08 = s->fe78; s->ff08 += s->fe74;
         s->ff0c = s->fe78;
         s->fe94 = 0x28;
         s->feac = 0x28;
@@ -722,7 +730,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
             s->fe78 = w;
         else
             s->fe78 = 0x88;
-        s->ff08 = s->fe78 + s->fe74;
+        s->ff08 = s->fe78; s->ff08 += s->fe74;
         s->ff0c = s->fe78;
         s->fe94 = 0x28;
         s->feac = 0x28;
@@ -758,7 +766,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
             s->fe78 = w;
         else
             s->fe78 = 0x88;
-        s->ff08 = s->fe78 + s->fe74;
+        s->ff08 = s->fe78; s->ff08 += s->fe74;
         s->ff0c = s->fe78;
         s->fe94 = 0x28;
         s->feac = 0x28;
@@ -790,8 +798,11 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
             s->fe74 = w;
         else
             s->fe74 = 0x1c2;
-        s->fe78 = s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1 ? w : 0x93;
-        s->ff08 = s->fe78 + s->fe74;
+        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
+            s->fe78 = w;
+        else
+            s->fe78 = 0x93;
+        s->ff08 = s->fe78; s->ff08 += s->fe74;
         s->ff0c = s->fe78;
         s->fe94 = 0x28;
         s->feac = 0x28;
@@ -823,7 +834,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     s->fe5c = 0x24;
     s->fe60 = 0xe;
     s->fe64 = 3;
-    (*pp)->Set_45AE80((int)s->shp_1c54, (int)s->shp_1c4c, (int)s->shp_1c50, (int)s->shp_1c58, s->fe58, s->fe5c);
+    (*pp)->Set_45AE80((int)s->shp_1c54, (int)s->shp_1c4c, (int)s->shp_1c50, (int)s->shp_1c58, 0x24, 0x24);
     s->fdb8 = pw;
     s->fdbc = ph;
     s->fdc0 = s->GetX_47DA00();
