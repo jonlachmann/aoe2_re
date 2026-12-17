@@ -421,6 +421,10 @@ char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a
 // hm1 sorts first; the original needs the temp slot first); the east-south
 // diagonal schedules `fadd [ng]` before the two loads; the final n->next
 // test loads n into ecx instead of edx.
+// 2026-12-17: slotlog lists the 3-ref slots as `?` spill pieces of the
+// register-allocated diagonal pointers, so one shared `p`/`pd` (W block or
+// function scope) or a named sqrt operand (int/double d2) leaves the list
+// unchanged (18).
 #define BF_POOL ((unsigned char**)pool_2c)
 #define BF_PX ((int*)a3)
 #define BF_PY ((int*)a4)

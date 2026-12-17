@@ -640,6 +640,10 @@ bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* 
 // W5-04: ralog: the copy-loop temp coalesces into a split piece of x (L683); x/y offset
 // spellings in the pair loops, named copy locals, np = 0 after use: no change.
 // WIP: 24 instructions differ (was 42; permute: moved cnt = nx * 2 before ny = 2 in h == 2 arm). Left: grow-loop copy temp register (edi vs ebx).
+// 2026-12-17 what-if: pure colour order. Forcing `_x$` to any priority in
+// 2..11 matches: x's colour-pass-0 range is -7 (live through the grow loop)
+// and must outrank np (1). Swapped dx0/dy0, e-field order, pair-loop x forms,
+// a named copy temp, copy/zero store orders: 8..52, no gain.
 WIP_FUNC(0x47CDF0)
 int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {

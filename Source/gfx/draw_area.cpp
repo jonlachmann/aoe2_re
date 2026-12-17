@@ -835,6 +835,9 @@ extern int g_66c9b4;
 // Bucket CONST (docs/wip_analysis.md): 3 dword uses of 0 in a region put it in a
 // register. Scripts/permute.py: no exact form. W10: an inline DDCheck helper
 // for the hr tail keeps the hoist.
+// 2026-12-17 ralog: #0 is split; the tail piece (def L932, prio 3) takes the
+// free edi, the head piece ebp. Six if/return spellings of the hr tail, an int
+// fx param, void* casts on trans/ColorKeyOn and `&&` without `!= 0`: no change.
 WIP_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 {
