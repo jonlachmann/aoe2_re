@@ -600,6 +600,7 @@ public:
 };
 // Remaining: 2 instructions differ (mov edi,0x73 order vs lea ebx); tried y
 // locals, constant locals, parens, reordered expressions; park.
+// W12: as the first function of the TU (the lever that matched 0x503350): still 2.
 WIP_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)
@@ -1538,6 +1539,8 @@ int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 // W7: ralog: a5 and a4 tie on prio (26); a5 is loaded first at loop entry so it
 // gets the higher tie and edi. int/unsigned param types, while loop, hoisted
 // node, a 1..20 symbol pad: no change.
+// W12: raforce `_a4$=27` gives the original registers (edi=a4, ebx=a5) but the loads stay a5-first
+// (IL order of the right-to-left pushes); the original references a4 first.
 WIP_FUNC(0x4A15B0)
 int C_vt621F6C::Char_4A15B0(unsigned a4, int a5)
 {
@@ -4193,6 +4196,8 @@ int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 #define Lst5049E0(p) ((C_pnl_lst*)(p))
+// W12: ralog: col's late split piece (prio 71) takes edi; the original reloads col into eax at the
+// SetHotkey call (no register piece). raforce on `_col$` (5/30/-50) leaves the diff unchanged.
 WIP_FUNC(0x5049E0)
 void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
                                          int shift)

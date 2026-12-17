@@ -70,6 +70,7 @@ void C_vt61C800::M_403A20(int unused)
 // the canonical (last, interleaved) exit; the original's default is the copy.
 // Brute force of break/return at all 4 exits x {none, default: break/return}
 // (72 forms, the fix that matched 0x403250): every form gives the same diff.
+// W12: as the first function of the TU (0x503350's lever): unchanged.
 WIP_FUNC(0x403A40)
 void C_vt61C800::SetState_403A40(unsigned char s)
 {

@@ -578,6 +578,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
 // for(;;)+if-goto, goto-again (both polarities), two returns, the hit block
 // after NEW in source (moved up): all identical or worse. W10: an explicit
 // `return found;` after the merge loop: worse (33).
+// W12: for(;;)/while(1) with `if (j == nObs) break/goto done` and do/while(1)+goto: byte-identical.
 WIP_FUNC(0x495880)
 int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
 {

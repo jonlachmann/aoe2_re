@@ -231,6 +231,10 @@ public:
     C_vt6237E0_4C0F90(int fd);
 };
 
+// W12: declaring b1, b2, b3 in that order gives the original's lea ebx/lea ebp/add eax,0x40 block, but
+// every later rr pick shifts by one (23): the original forms r as `offset + p` with two rr picks
+// (mov edx,p; mov eax,[off]; add eax,edx) where ours loads p into eax (r) and the offset into edi.
+// `list.p + i`, `&p[i]`, char-offset forms, `r = p; r += i;`, a p local: no change.
 WIP_FUNC(0x4C0F90)
 C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
 {
@@ -558,6 +562,7 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/S4ACC60.hpp"
+// W12: permute.py 15 rounds from the current form: flat (12).
 WIP_FUNC(0x4C1910)
 void C_vt6237E0::InitLands_4C1910(int a1)
 {

@@ -431,6 +431,8 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
 // W10: the loop path really returns i (eax = i at exit, like 0x525E50);
 // writing it (`int i` + `i = 1` + `return i`) costs 38-41, so the body
 // still falls off the end there.
+// W12: 0x525E50's shape (`int i` at top, `i = 1` in the else, `return i`) with/without `short n`:
+// 28-55; `0 < n`, `void* p = data_38`, `for (; n > i;)`: no change (13).
 WIP_FUNC(0x525D20)
 int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
 {

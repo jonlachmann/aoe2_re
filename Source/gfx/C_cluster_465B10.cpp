@@ -305,7 +305,11 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
 // gave g in memory / rank in ebp (worse). Real size 760 (size_overrides).
 extern Vector3 g_66d7e8[0x28];
 static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
-// WIP: 17 instructions differ (was 118; permute: ++k/--r pre/post toggle, parenthesised g->spacing_118 expressions). Left: register/scheduling differences.
+// WIP: 15 instructions differ (was 118; permute: ++k/--r pre/post toggle, parenthesised g->spacing_118 expressions). Left: register/scheduling differences.
+// W12: `lo.x -= (g->spacing_118)` (parens, like lo.z) gives fld spacing; fsubr lo.x (17 -> 15). Left:
+// the [ecx+edx+0x40] SIB order in the slot clear, the count_04 + count_C sum (original recomputes
+// it for Grow: lea edx,[ecx+eax] / add ecx,eax; ours CSEs it; operand orders and a `need` local don't
+// move it) and the Place_468CF0 push/register order. permute 15 rounds flat.
 WIP_FUNC(0x466430)
 int C_cluster_465B10::Box_466430(TFormGroup* g)
 {
@@ -341,7 +345,7 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
                 Place_468CF0(g, rk->count_C, g_66d7e8, 0x28, &lo, &hi, (g->spacing_118));
             }
         } else {
-            lo.x -= g->spacing_118;
+            lo.x -= (g->spacing_118);
             lo.z -= (g->spacing_118);
             hi.x += (g->spacing_118);
             hi.z += (g->spacing_118);

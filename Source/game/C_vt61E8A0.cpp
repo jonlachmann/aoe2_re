@@ -2031,6 +2031,8 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // temp ecx instead of eax) and the first-loop id load uses eax instead of ecx.
 // Tried: ids before n, pointer walk vs index, function-scope locals, struct
 // cast, pointer-declaration forms; no further gain.
+// W12: the original loads cmd straight into ids' register (pref pick) and adds 8 in place;
+// `ids = (int*)cmd; ids += 2`, a p cursor, char-offset forms: all copy-propagated to lea edi,[eax+8].
 WIP_FUNC(0x43CEC0)
 void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 {
@@ -2614,6 +2616,8 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 // world first in the 1st; int/short locals, inline LocalId, unary +: no change.
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 5 instructions differ (was 14; permute: parenthesised o->x_38). Left: comm->cmdLog vs world load order in the second +0x534 check and bucket register scheduling.
+// W12: `x = o->x_38; y = o->y_3c;` without parens gives the original's mov/mov copies but shifts
+// the push registers (14-15); `y = (o->y_3c); x = o->x_38;` 7. Kept the permuter form (5).
 WIP_FUNC(0x43E480)
 void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
 {

@@ -1371,6 +1371,9 @@ void C_vt629C5C::Drop_575C20(int id)
 // `f *= n`, n re-read as list_f8.count, inline mul/ceil helpers: no change.
 // Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W10: block-scoped re-read of count, copy local m, `n == 1` test: no change.
+// W12: no n at all (`(float)Sn(0) * list_f8.count`) still stores the fimul temp at the count load
+// before jl: the conversion temp sits at the value's def in our C2; (n), (float)n, n + 0, f *= n,
+// assignment-in-condition, block-scoped n, goto small: no change.
 WIP_FUNC(0x575F30)
 void C_vt629C5C::Plan_575F30()
 {

@@ -904,6 +904,10 @@ int Fact_553960(int index)
 // W8-5: ralog: i prio 18 > t prio 16 (i's def+test weigh +20 in blk0). Defining
 // t after the index check gives the right esi/edi roles (10 diff) but then id is
 // loaded after the test; inline `index - 1` (CSE temp) changed nothing.
+// W12: `int t = id;` first (before i) loads both args up front like the original (8 diff,
+// only esi/edi swapped): what-if says pure priority (t 16 needs >= 19, or i 18 <= 15).
+// `index--; ... Open(index)` gives the right roles but dec/js instead of lea/test/jl.
+// No t, id modified in place, Map(-399), noi CSE, split arms, permute: no change.
 WIP_FUNC(0x5539E0)
 int Fact_5539E0(int index, int id)
 {
