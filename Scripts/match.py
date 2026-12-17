@@ -386,7 +386,7 @@ _JCC = re.compile(r"^(j\w+|loop\w*)$")
 
 def _blocks(ins, tables, texts):
     """Split into blocks: leaders = 0, jump/table targets, the instruction after a jump/ret.
-    Returns (list of (start offset, [texts]), offset -> block index)."""
+    Returns (list of (start offset, [texts], [offsets]), offset -> block index)."""
     if not ins:
         return [], {}
     leaders = {ins[0][0]}
@@ -402,8 +402,9 @@ def _blocks(ins, tables, texts):
     blocks, idx = [], {}
     for (off, size, mn, op), t in zip(ins, texts):
         if off in leaders or not blocks:
-            blocks.append((off, []))
+            blocks.append((off, [], []))
         blocks[-1][1].append(t)
+        blocks[-1][2].append(off)
         idx[off] = len(blocks) - 1
     return blocks, idx
 
@@ -531,6 +532,36 @@ def _table_distance(tab_o, tab_b, io, ib, pmap):
     return total
 
 
+def _jump_targets(ins):
+    out = {}
+    for off, size, mn, op in ins:
+        if _JCC.match(mn) and re.fullmatch(r"0x[0-9a-f]+|\d+", op):
+            out[off] = int(op, 0)
+    return out
+
+
+def _jump_distance(ins_o, ins_b, Bo, Bb, io, ib, pairs, pmap, sites=None):
+    """Direct jumps on equal aligned lines whose targets are not aligned blocks.
+    sites: list to append (orig offset, our offset) of each such jump to."""
+    to, tb = _jump_targets(ins_o), _jump_targets(ins_b)
+    n = 0
+    for i, j in pairs:
+        a, b = Bo[i], Bb[j]
+        sm = difflib.SequenceMatcher(a=a[1], b=b[1], autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag != "equal":
+                continue
+            for k in range(i2 - i1):
+                oa, ob = a[2][i1 + k], b[2][j1 + k]
+                if oa in to and ob in tb:
+                    x, y = io.get(to[oa]), ib.get(tb[ob])
+                    if x is None or y is None or pmap.get(x) != y:
+                        n += 1
+                        if sites is not None:
+                            sites.append((oa, ob))
+    return n
+
+
 def blk_distance(orig_full, size, va, ours, masked, rels):
     """Block-aligned distance with switch tables compared separately.
 
@@ -580,7 +611,7 @@ def blk_distance(orig_full, size, va, ours, masked, rels):
     pmap = dict(pairs)
     # first unpaired block counts too
     paired_o = {i for i, _ in pairs}
-    for i, (off, lines) in enumerate(Bo):
+    for i, (off, lines, _) in enumerate(Bo):
         if i not in paired_o and (first is None or off < first[0]):
             first = (off, None)
             break
@@ -589,7 +620,34 @@ def blk_distance(orig_full, size, va, ours, masked, rels):
     # block alignment count a moved line twice; the flat alignment of the same table-free
     # streams is another valid alignment: take the cheaper explanation
     cost = min(cost, _line_dist(to, tb_))
-    return dict(blk=cost + tdiff, lines=cost, tables=tdiff, nblocks_o=len(Bo), nblocks_b=len(Bb),
+    # branch targets are folded to `L` in the line text: a jump that lands in another block
+    # (other tail merging / return block sharing) counts once per jump
+    sites = []
+    jdiff = _jump_distance(ins_o, ins_b, Bo, Bb, io, ib, pairs, pmap, sites)
+    cost += jdiff
+    # where the differences are, (orig offset, our offset), in the original's order: the first
+    # differing line of each differing pair, each mis-targeted jump, unpaired blocks
+    last_b = 0
+    paired_b = {j for _, j in pairs}
+    for i, j in sorted(pairs):
+        a, b = Bo[i], Bb[j]
+        if a[1] != b[1]:
+            k = next((k for k in range(min(len(a[1]), len(b[1]))) if a[1][k] != b[1][k]),
+                     min(len(a[1]), len(b[1])))
+            sites.append((a[2][min(k, len(a[2]) - 1)], b[2][min(k, len(b[2]) - 1)] if b[2] else b[0]))
+    pos_b = {i: j for i, j in pairs}
+    for i in range(len(Bo)):
+        if i in pos_b:
+            last_b = Bb[pos_b[i]][0]
+        elif i not in paired_o:
+            sites.append((Bo[i][0], last_b))
+    for j in range(len(Bb)):
+        if j not in paired_b:
+            prev_o = max((Bo[i][0] for i, jj in pairs if jj < j), default=0)
+            sites.append((prev_o, Bb[j][0]))
+    sites.sort()
+    blk = cost + tdiff
+    return dict(blk=blk, lines=cost, jumps=jdiff, sites=sites, tables=tdiff, nblocks_o=len(Bo), nblocks_b=len(Bb),
                 first=first, blocks=(Bo, Bb, pairs))
 
 
@@ -611,7 +669,8 @@ def show_blk_diff(bk):
                 l = a[i1 + k] if i1 + k < i2 else ""
                 r = b[j1 + k] if j1 + k < j2 else ""
                 print(f"  {' ' if tag == 'equal' else '!'} {l:<44} {r}")
-    print(f"  blk {bk['blk']} = lines {bk['lines']} + switch-table entries {bk['tables']}")
+    print(f"  blk {bk['blk']} = lines {bk['lines']} (of them {bk['jumps']} jumps to another block) "
+          f"+ switch-table entries {bk['tables']}")
 
 
 BLK_DIFF = False
@@ -621,7 +680,10 @@ def blk_of(va, size, ours, masked, rels):
     """blk_distance for one compiled function, or None if it fails (never breaks a run)."""
     try:
         orig = original(va, max(size, len(ours)) + 2048)
-        return blk_distance(orig, size, va, ours, masked, rels)
+        r = blk_distance(orig, size, va, ours, masked, rels)
+        if r["blk"] == 0:                        # bytes differ (the caller checked): never report 0
+            r["blk"] = 1
+        return r
     except Exception:                            # noqa: BLE001 - the distance is advisory
         return None
 
