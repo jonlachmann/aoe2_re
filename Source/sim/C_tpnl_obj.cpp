@@ -2410,6 +2410,8 @@ struct T5AB8B0Game {
 };
 extern T5AB8B0Game* g_5AB8B0_6645C4;
 #endif
+// logic-check 2026-12-17: +0x28 immediate flag is false positive; both loops
+// run 0x28 iterations (original stores 0x28 to stack counter, ours mov ebp,0x28).
 // WIP (145 diff lines, one cause): the original keeps o in ebp and both 0x28
 // record loops count down in a3's dead home; ours colours o last (ebx, then
 // clobbered by the `mov bl,3` constant and reloaded from a spill slot) and
