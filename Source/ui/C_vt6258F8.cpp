@@ -276,10 +276,16 @@ public:
 // order follows ref counts, not declarations).
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 195 instructions differ (was 197; permute: field ptr fp1=&field_20->field_00 hoisted, parens around 0x18; cleaned 0x18 parens; kept fp1 for gain). Left: register/scheduling differences.
+// big-WIP 2026-12-17: 195 -> 10 by round-robin picks (pickdiff/pickwhatif): the
+// permuter's fp1 removed (the original's first pick is g_669558); `int dd =
+// g_6645c4->drawArea_6C;` before M_4A23E0 like the sibling screen ctors (two rr
+// picks); the two `->field_2d0 = 1` stores through a block pointer local (the
+// original loads field_960[i] into the dying &field_960[i] register, no rr pick).
+// Left: frame slots (orig `this` at 0x18 and the new-T4920Per temp at 0x1C, ours
+// swapped; spec[] below num[]) and one rr pick before the T4920Per args.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
-    T4920Pal** fp1 = &field_20->field_00;
     int i;
     int k;
     char name[260];
@@ -297,7 +303,8 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     ((T4920Chat*)g_664524)->ClearLines_422D00();
     for (i = 1; i < 9; i++)
         g_664524->SetChatTo_422D50(i, 1);
-    if (!M_4A23E0(g_6645c4->drawArea_6C, 0, "scr3", 0xc385, 1, 0, 0, 0, 0, 1)) {
+    int dd = g_6645c4->drawArea_6C;
+    if (!M_4A23E0(dd, 0, "scr3", 0xc385, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
         return;
     }
@@ -416,7 +423,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A3DE0(this, &field_960[i], g_662be0, 0, 0x16f, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_960[i], 0x7604, -1);
-        field_960[i]->field_2d0 = 1;
+        { T4920Btn* p = field_960[i]; p->field_2d0 = 1; }
         if (!M_4A4830(this, &field_900[i], g_662be0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
         field_900[i]->SetAlign_4BB9E0(0, 0);
@@ -426,7 +433,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_980[i], 0x7603, -1);
         field_980[i]->SetMultiState_4AF490(5);
-        field_980[i]->field_2d0 = 1;
+        { T4920Btn* p = field_980[i]; p->field_2d0 = 1; }
         field_980[i]->SetTextColors_4AF800(1, field_330, field_334);
         field_980[i]->SetHiTextColors_4AF830(1, field_338, field_33C);
         for (k = 1; k < 5; k++) {
@@ -462,7 +469,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_860[i]->slot_05(1);
     }
 
-    unsigned char color = (unsigned char)GetNearestPaletteIndex((*fp1)->pal_08, 0xff00);
+    unsigned char color = (unsigned char)GetNearestPaletteIndex(field_20->field_00->pal_08, 0xff00);
     for (i = 0; i < 8; i++) {
         int y = ((g_6645c4->Get9A9_4217B0() ? 0x32 : 0) + i * 0x18 + 0x69) * field_18 / field_FC;
         int x = field_14 * 0x36 / field_F8;
