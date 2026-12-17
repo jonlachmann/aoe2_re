@@ -19,6 +19,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* h, tagRECT_* r);
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(tagPOINT_* p);
 extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int k);
+extern "C" __declspec(dllimport) short __stdcall GetKeyState(int k);
 #endif
 
 struct E5DF_Cfg {
@@ -997,6 +998,11 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 // with a duplicated Unsel+Sel else arm: not cross-jumped (172); (2) an inline
 // Vis(this, &pick) helper: no change; b95/visibility folded into one positive
 // `if`: 136.
+// logic-check 2026-12-17: callee flag was a real logic bug; original calls
+// GetKeyState (0x61c2c0) with push 0x12, ours called GetAsyncKeyState
+// (0x61c2b8); fixed declaration and both calls (also the matched 0x5E0C90 in
+// this TU, whose original also calls GetKeyState). Immediate flags +0xb and
+// +0xb080706 are junk decoded from the switch jump table after 0xbb8.
 #ifndef MATCHED_NATIVE
 extern int g_6542c0;
 WIP_FUNC(0x5DFF50)
@@ -1049,7 +1055,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
     Hook_4A1CD0();
     if (g_6645c4->Hook_41F660(0))
         return 0;
-    int alt = GetAsyncKeyState(0x12) < 0;
+    int alt = GetKeyState(0x12) < 0;
     if ((d || c) && screen != 7 && screen != 0x15) {
         if (Pick_5E1A50(0x29, 2, x, y, &pick, 0, 0) == 0x34) {
             if ((pick.obj->b36 & 1) && !(pick.obj->b36 & 8)) {
@@ -1343,7 +1349,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     }
     if (g_6645c4->Hook_41F660(0))
         return 0;
-    int alt = GetAsyncKeyState(0x12) < 0;
+    int alt = GetKeyState(0x12) < 0;
     if (mouse_f0 != 1 && mouse_f0 != 2)
         return 0;
     if (*(short*)(g_6645c4->field_24 + 0x8e0) == 2) {
