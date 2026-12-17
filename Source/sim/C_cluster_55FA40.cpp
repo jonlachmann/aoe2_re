@@ -2585,6 +2585,10 @@ int C_cluster_55FA40::Class_5606C0(int id)
 
 // Unit-id upgrade map (id -> successor id, -1 if none). Called on the global
 // instance at 0x741F60.
+// logic-check 2026-12-17: immediates flags are false positives; original
+// +0x7/+0x83/+0xbc/+0xf6/+0x1c0 and ours +0x5f/+0x69/+0x97/+0x1a4/+0x211/
+// +0x21b are switch compare-tree span bounds, not case results; case set and
+// returned ids match.
 // WIP: same cases/bodies/tables, but VC6 builds a different compare tree: the
 // original roots at 0x15 (left = [4..0xB] table, right = 0x1BA then 0xE8 over
 // tables [0x18..0x9B]/[0xEA..0x1A6]/[0x1C0..0x2B6]); ours roots at 0xE8 and
