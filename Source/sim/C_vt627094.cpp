@@ -1750,6 +1750,9 @@ static inline int PickGfx_52A460(int cur, T627094Unit* from, T627094Unit* to)
 // passing field_08 re-read: 13-17 lines, the `mov eax,edx` copy never appears.
 // W8-7: ternary-chain PickGfx: 17 (ralog: u ecx, from coalesced with u).
 // WIP: 13 instructions differ (was 17; permute: owner_node_58 = r before u = master_08). Left: ternary-chain PickGfx register roles (u ecx, from coalesced with u).
+// close2 (now 5): orig loads u (edx) before the +0x58 store and copies it
+// (`mov eax,edx`) as PickGfx's `from`; u before the store (9), a `from = u`
+// copy (9), inline if-chain (9), master_08 passed directly (5): no hit.
 WIP_FUNC(0x52A460)
 void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
 {

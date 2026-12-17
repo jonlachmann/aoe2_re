@@ -94,6 +94,9 @@ public:
 // w8: the original makes one more rr pick between GetStr and Show (both
 // Show and colour picks are one ahead); == 0 test, W() getter, direct p_80c
 // stores: no gain.
+// close2: ralog -l: GetStr's g_6645c4/world loads are rr picks edx, eax
+// (cursor 1 at the first Show; orig needs 0, i.e. one rr pick fewer there or
+// two more). world local (34), world + obj locals (57), `== 0` (17): no hit.
 WIP_FUNC(0x58EA60)
 C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     : B58EA60_4B0F30("Objective Dialog")

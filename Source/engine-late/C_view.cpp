@@ -3893,6 +3893,10 @@ int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, i
 // W4-15: function-scope `int i` + outs, dy/dx zeroing order: no change.
 // W7-9: all 24 declaration orders of dx/dy/w/h at block and function scope:
 // always 12 lines; SymPad scan (0..63): no change.
+// close2: 24 scope combos (dx/dy and w/h at function scope, loop top, tail,
+// a call-only block for w/h; for-scope or function-scope i), dx = dy = 0,
+// operand orders of the out sums: all 11. slotlog list: found, this, dx, dy,
+// i, tile, pt, sy, sx, ..., h, w (orig homes dx->sx, w->sy, h->pt).
 WIP_FUNC(0x5DA460)
 ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
                                 ViewPoint* pt, int a4, short* out_x, short* out_y,

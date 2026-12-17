@@ -342,6 +342,9 @@ int C_vt62A1AC::Best_586570(float* out)
 // W8: ralog -l: the V_E8 vptr pick lands on rr cursor 1 (ecx busy -> edx); the original needs
 // one more/less rr pick between V_54(1) and V_E8. Tried a duplicated V_1C tail in arm 1 (layout
 // breaks), inverted if/else, a task local, self->V_E8, `task != 0x25c` nesting: no change. Park.
+// close2: V_E8 needs rr cursor 0 (ours 1 after V_54(1)'s eax pick); the dup
+// V_1C tail in the then-arm (40), in the else-arm (17), nested `id != -1`, a
+// task local (14): no hit.
 WIP_FUNC(0x5866B0)
 int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
 {

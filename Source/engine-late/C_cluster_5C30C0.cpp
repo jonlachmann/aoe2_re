@@ -1291,6 +1291,10 @@ void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
     }
 }
 
+// 0x5D1C80: same delta-pick miss as 0x5D1B90 above. close2: `+=`, a delta
+// local, an `old` value local, else-if tie test, braces, goto-done, three
+// operand orders of the total, the 0x5D1AC0-style owner local `o` (36..45 when
+// used for players/n/id): all 5.
 WIP_FUNC(0x5D1C80)
 void C_cluster_5C30C0::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
 {

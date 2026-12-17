@@ -3867,6 +3867,9 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 // W9: ralog shows h's only def as `h -= 2` (the fe64 load is folded past the
 // clip test); the orig loads it into ebp before the test, which leaves no free
 // register for f284. Array/pointer spellings of f280/f284 compile identically.
+// close2: `h - 2` written in both calls (37), an `hh = h - 2` local (16),
+// `h = h - 2`, h declared before w / x0 / y / after the check (16..34): the
+// load still folds into the post-check sub whenever h has one use.
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 WIP_FUNC(0x459310)

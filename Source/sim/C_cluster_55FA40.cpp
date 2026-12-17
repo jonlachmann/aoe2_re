@@ -4820,6 +4820,10 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // locals, di + di, inline Upd/Best helpers.
 // W9: ralog: the i*24 temp (prio 78) takes edi before i (53, ebp) and di
 // spills; a `goto found` tail after the switch (54, frame -4); pad scan: flat.
+// close2: Rule 1 split of the found-path `||` best update (32: no cross-jump
+// back because of the return), split in the new path (12), di + di, one i for
+// the copy loops and the search loop: no hit. The found-path di is a split
+// piece (prio 28) vs the i*24 temp (78) and i (53).
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {

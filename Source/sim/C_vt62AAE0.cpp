@@ -457,6 +457,10 @@ public:
     void SubCosts_5A3830(short a, int b);
 };
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// close2: orig picks id_4 edx, count eax, b14 cl, then the ids lea eax (cl
+// still live, store after the lea); ours loads b14 first. An inline
+// `Tag(b, c)` helper returning c->ids with the store inside, comma stores in
+// the count / id_4 / ids arguments, f/id locals: byte-identical (11).
 WIP_FUNC(0x58B050)
 void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
 {

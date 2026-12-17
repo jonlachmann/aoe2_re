@@ -1604,6 +1604,11 @@ C_scr_sed_507160::~C_scr_sed_507160()
 // counter spilled to [esp+0x10], c08[0] read as [ebx]), ours uses ebx as the
 // counter and [ebp+0xc08]. Tried for/do/while, arm orders, a pointer local,
 // permute.py (5 rounds).
+// close2 (2026-12-17): ralog shows our &c08 CSE as a low-priority temp (prio
+// 40, two webs, the [0] reads not part of it); `*field_c08`, `(&c08[0])[i]`,
+// `C_vt622744** dd = field_c08` (dd propagated back, 22), `(*dd)` reads: no
+// hit. Latch: `pass <= 1` (20), `!= 2` (15), short/char pass, a `t = tab`
+// copy for the tail, show-before-cur: 14..41.
 class T507F10Self {              // local view kept: 0x509F70 is passed the short player index here (owner decl takes int)
 public:
     void M_509F70(short player);
