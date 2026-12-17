@@ -1065,11 +1065,11 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // it by two, remove pinches (0x47DD60), raise/level tiles whose higher
 // diagonal neighbours are not joined along an edge, until neither that nor
 // a smoothing pass (0x47DA10) changes anything; then refresh the area.
-// WIP: three scheduling diffs: the `changed = 0` store lands after the four
-// param stores (original: between them and the first test), the `this`
-// reload before the row loop, and the w+-1 indices use inc/dec edx where
-// the original builds them with lea eax,[edx+-1]. Tried four placements of
-// `changed = 0`, (short)(1 + w), permute.
+// WIP: the `changed = 0` store matches with a single store at the loop top
+// (a second one after the += 2 moved it behind the param spills). Left: the
+// `this` reload before the row loop (ours before edi, original after), and
+// the se test / sw store use inc/dec edx where the original builds the index
+// with lea eax,[edx+-1] (w stays in edx). Tried (short)(1 + w), permute.
 #ifndef MATCHED_NATIVE
 // W5-04: short dl/dr locals, (short)(w + -1), -ul/-ur: no change (lea vs inc stays).
 WIP_FUNC(0x47E0D0)
@@ -1094,7 +1094,6 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
         y0 -= 2;
         x1 += 2;
         y1 += 2;
-        changed = 0;
         if (x0 < 0)
             x0 = 0;
         if (y0 < 0)
