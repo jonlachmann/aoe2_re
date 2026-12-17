@@ -2023,16 +2023,14 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // releasing those units again for a fresh group, hand each group *(cmd+4)
 // (0x46C910), cross-link the touched groups and refresh the game screen for
 // the local player (cmd[2]).
-// WIP: esi/edi swapped for the first loop (original ids walk in edi, set as
-// `mov edi,cmd; ...; add edi,8`, object in esi with a late `push esi`; ours
-// ids in esi, object in edi). Rest matches modulo that. Tried: ids before n,
-// pointer walk vs index, function-scope object; permute.py: 34 lines left.
-// w8 ralog: o (prio 64) avoids esi because of an esi-only `this` piece
-// (prio 61); ids (prio 31) is coloured last.
-// W11-2 (48 -> 36): `Get_43A700(*ids++)` gives ids edi / o esi like the original;
-// left: the ++ sits before the call (orig at the loop bottom), and the entry loads
-// cmd straight into edi (`mov edi,cmd; mov al,[edi+1]; add edi,8`, ours `lea edi,
-// [eax+8]`). ids = cmd; ids += 2 (n read via either): same 36.
+// logic-check 2026-12-17: +0x8 immediate flag is codegen (original add edi,8
+// vs ours lea edi,[eax+8]); no logic difference.
+// WIP: 11 instructions differ (was 13; manual source shape: `int id = *ids;`
+// temp and `ids++` at the loop bottom keeps ids edi / o esi and the add in the
+// loop tail). Left: entry still loads cmd into eax (`lea edi,[eax+8]`, byte
+// temp ecx instead of eax) and the first-loop id load uses eax instead of ecx.
+// Tried: ids before n, pointer walk vs index, function-scope locals, struct
+// cast, pointer-declaration forms; no further gain.
 WIP_FUNC(0x43CEC0)
 void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 {
@@ -2043,7 +2041,8 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
     int i;
     for (i = 0; i < n; i++)
     {
-        TCmdObj* o = (TCmdObj*)Get_43A700(*ids++);
+        int id = *ids;
+        TCmdObj* o = (TCmdObj*)Get_43A700(id);
         if (o && o->Act_52BDA0())
         {
             int ord = o->Act_52BDA0()->Order_412BD0();
@@ -2054,6 +2053,7 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
                 o->Release_258();
             }
         }
+        ids++;
     }
     g_6670ac.count = 0;
     g_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
