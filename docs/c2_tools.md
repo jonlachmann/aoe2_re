@@ -551,3 +551,39 @@ Validation: docs/matching.md "Round-robin picks", pickwhatif table.
 `Scripts/c2/pickscan.py --list <list>` runs the scan over many WIPs (worker per WIP with a timeout, pairs only
 when no single matches, cached by address + TU hash) and writes docs/pick_scan.md, hits grouped by statement shape.
 
+
+## match.py blk: the block distance (2026-12-17)
+`match.py` prints `N instructions differ, blk M` for every differing function. N is the old flat count
+(difflib over address-free lines). M (`blk_distance` in match.py) is the one to rank and judge by:
+- switch tables are taken out of the instruction stream on both sides (the original: `jmp [r*4+T]` /
+  byte-index loads with T inside the function, entry count from the `cmp r,N; ja` bounds check; ours: the
+  relocations to the function's own section, `read_coff_full`) and compared per case value: a case counts
+  when its target block is not the aligned partner of the original's target block. A switch with another
+  case layout costs at most its number of distinct targets + 1;
+- both sides are split into basic blocks; identical blocks anchor, the stretches between them are aligned
+  by DP (gap = block length), blocks left over on both sides pair out of order at line distance + 1 (a moved
+  block), and the line cost is never above the flat alignment of the same table-free streams;
+- a direct jump on an equal aligned line whose target is not the aligned block counts 1 (targets are
+  folded to `L` in the text, so this is the only place another tail-merge choice shows up);
+- a byte miss never scores 0.
+`match.py <tu> --func 0xADDR --blk` prints only the differing aligned blocks. `wip_status.json` carries
+`blk` and `blk_tables` next to `diff`; `--next`, `lookup.py`, `wip_report.py` and `wip_triage.py` rank by blk
+and still show the flat count. Examples: 0x4284B0 (parent of its match) 105 -> 5, 0x549B20 132 -> 11,
+0x4FF020 255 -> 1 (one SIB order), 0x5CA7E0 118 -> 36.
+
+## guided_search.py: mutation search at the first divergence (2026-12-17)
+`./venv/bin/python Scripts/guided_search.py 0xADDR ... | --all [--exclude 0xADDR] [--exclude-file f.cpp]`
+(`-j 6 --rounds 3 --pairs 8 --window 5 --windows 3 --timeout 120`; `--dry` prints the mutations of one WIP,
+`--show 0xADDR` the cached best edit, `--md` rewrites docs/guided_search.md). Per WIP: compile a scratch copy
+of the TU (build/study/gsearch/<ADDR>/, never Source/) with a /FAsc listing, take the first `--windows`
+difference sites of blk (original's order), map each to its source line, and apply single mutations to the
+statements within `--window` statements: goto_join, ret_goto, ptr_local (type from a VC6 C2440 probe),
+copy_add, tern_split / tern_join, full_arms (incl. sink/hoist), narrow, drop_temp, assign_cond, swap, comm,
+cmp, split_decl, inline_local, if_swap (the docstring has each rule and its safety conditions). Scored by
+(blk, flat); the best `--pairs` singles are combined pairwise; the best candidate becomes the base of the next
+round. Guard: a candidate with another call multiset or set of field displacements / immediates than the base
+is rejected unless it matches. Each cl.exe batch has a timeout (120 s per file; on expiry the whole wine
+process group and any process naming the WIP's scratch dir are killed, the batch is retried one file at a
+time and hanging variants count as failed: VC5 loops forever on some XAudio 0x5F1F20 mutants). Results are
+cached in build/study/gsearch/results.json by TU hash + script version. A full run over 324 WIPs takes
+~22 min at -j 6 (12k compiles).

@@ -1828,3 +1828,33 @@ List 2 (19 WIPs over 100 instructions): 0x4F4920 195 -> 10, 0x4D70C0 188 -> 25, 
   share x/y's homes like the original: frame 0x28 -> 0x20 (361 -> 315).
 - **Permuter leftovers cost picks.** 0x4F4920's `fp1 = &field_20->field_00` made the first rr pick of the
   function; dropping it (+2 alone) was what let the later fixes line up. Check the first pick in pickdiff.
+
+## Guided search and the block distance (2026-12-17)
+**blk.** match.py now reports `blk` (docs/c2_tools.md "match.py blk") beside the flat count and ranks by it.
+The flat count overstated big bodies by switch-table junk and difflib misalignment: sum over WIPs 27136 ->
+22497 blk; 0x4FF020 (255) is one SIB order, 0x5A2800 (85) and 0x5C4880 (55) were 2 and 4. On 0x44F1D0's
+history the "293" uniform version is blk 129 against 115 for the older 118 version: the rr-shifted registers
+after one pick are real lines, not alignment. Judge a WIP by `--blk` output, not the flat diff.
+
+**Guided search** (Scripts/guided_search.py) over 324 WIPs (all but C_vt61CE24.cpp and the local agent's
+three): mutations of the statements around the first blk differences, singles then pairs, greedy rounds.
+6 MATCH: 0x5C4880 (a declaration moved: both ftols before the player_fc load), 0x457EC0 (copy-then-add,
+parked), 0x5BB930 (an arm ending with its own copy of the shared tail call + return, parked), 0x402230
+(an early `return 0` -> goto the final one), 0x42D6C0 (two ternary strcpy args -> if/else of whole calls),
+0x5027B0 (full arms: the shared `name = 0` store in both arms, parked). Big drops applied: 0x5E1470 54 -> 1,
+0x53F670 93 -> 47 (sink a per-arm Notify after the if/else), 0x5A0640 43 -> 15, 0x5BFD10 29 -> 6, 0x5DFF50
+8 -> 2, 0x53ECA0 9 -> 1, 0x588560 61 -> 40, 0x507F10 14 -> 7; the rest is in docs/guided_search.md.
+- **Tail shape is the strongest lever.** goto_join / ret_goto / full_arms (the same statement or return
+  written once more on one path, or one fewer time) made 4 of the 7 matches. VC6 cross-jumps the copies, so
+  the bytes don't show the source shape, but the picks, the shrink-wrapping (0x5BB930's `push esi`) and the
+  constant registers (0x5027B0's -1) do. When the original has a shared tail, try both "copy in the arm"
+  and "jump to the other copy" before anything else. The goto results usually have a plain spelling:
+  `break` out of a switch to the final return, `return` instead of goto-to-end, both arms written out.
+- **Ternary arguments are two calls** (0x42D6C0, again after 0x58C420): scan for `?:` in call arguments.
+- The search finds what is *near* the first difference; WIPs whose difference is colour order, slots
+  (0x4FF020 SIB ids) or x87 scheduling did not move (287 of 324 "no").
+- Hits by kind (run 2, best edits): swap 9, ret_goto 8, goto_join 7, tern_split 4, ptr_local 4, cmp 3,
+  copy_add 2, if_swap 2, assign_cond 2, one each of inline_local, comm, full_arms, drop_temp, narrow.
+  Generated most (comm 1284, split_decl 1090) hit least: next time weight the tail-shape kinds.
+- The logic guard (calls and fields/immediates per candidate) rejected 326 of 12k candidates; check its
+  reason before trusting a drop that changes call counts.
