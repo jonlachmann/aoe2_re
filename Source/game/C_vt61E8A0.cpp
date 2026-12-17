@@ -1704,13 +1704,17 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 // for the down-counter (mov ebx,[esp+0x10]) and forms ys - xs through eax (mov eax,esi;
 // sub ebp,eax); ours reuses the guard's eax for m and subtracts esi directly. Tried:
 // k + xs, px/py cursors, an mm copy, xs[k + m], ys stored first: no change.
+// 2026-12-17 (prio hits, 3 -> 2): ys from cmd[2] instead of m lifts this (7 -> 9) over
+// the unit counter u (8), which fixes the m reload into ebx. Left: one dead spill
+// `mov [esp+0x2c],edx` of n*4 + m before the Build pushes (stored, never read). The
+// l-loop `int id = ids[l]` flips the order too (this 11) but shifts the l-loop picks (13).
 WIP_FUNC(0x43C410)
 void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
 {
     int n = cmd[1];
     int m = cmd[2];
     unsigned char* xs = cmd + 3 + n * 4;
-    unsigned char* ys = cmd + 3 + n * 4 + m;
+    unsigned char* ys = cmd + 3 + n * 4 + cmd[2];
     g_6670ac.count = 0;
     g_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
     for (int i = 0; i < g_665660.groupCount_A8; i++)
