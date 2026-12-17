@@ -221,12 +221,6 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
 // status screen counts), take IDirectPlay (IID 0x62E378) into *dp and list
 // its players. 1 on success, 0 when not lobbied / settings failed, 0xFF when
 // the connect failed.
-// WIP: block layout exact; register roles swap (&field_4/&lobby_8 temps vs the
-// hr webs: ours ebx/edi/ebp where the original has edi/ebp/ebx): the &lobby_8
-// temp (prio 121) is coloured before the Connect hr web (119). A do/while or
-// goto retry loop gives the original's registers but rotates the timeout test
-// to the bottom. Tried continue/break forms, permute.py, a 0..63 SymPad scan.
-// logic-check 2026-12-16: calls 62/63 = codegen: ours duplicates the 30 s timeGetTime test at the loop bottom (rotation), the original jumps back to it
 class IUnk433890 {
 public:
     virtual long __stdcall QueryInterface(void* iid, void* out);
@@ -269,8 +263,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2Fn_433890)(char* buf, const char* fmt, int a, unsigned int b);
 int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned int flags, void* ctx);
-// WIP: 4 instructions differ (was 60; permute: while(1) -> for(;;) in the status-screen timeout loop). Left: 4 instructions remaining.
-WIP_FUNC(0x433890)
+// Retry loop: while (1) with the ReportError/return written in both exits
+// (they cross-jump into one tail); for (;;) rotates the timeout test.
+MATCH_FUNC(0x433890)
 unsigned char C_lobby_433550::Connect_433890(void* dp_out)
 {
     unsigned long size = 0x29;
@@ -357,19 +352,21 @@ unsigned char C_lobby_433550::Connect_433890(void* dp_out)
     panel = g_66EA48_433890.FindPanel_49F630("Status Screen");
     t0 = timeGetTime();
     if (hr == 0x8877015e) {
-        for (;;) {
-            if (timeGetTime() - t0 > 30000)
-                break;
+        while (1) {
+            if (timeGetTime() - t0 > 30000) {
+                errors_1c->ReportError_424C20(hr, "Connect");
+                return 0xff;
+            }
             if (panel) {
                 ((Sprintf2Fn_433890)sub_5FCE14)(text, "%s: (%d)", 0x4bf, (timeGetTime() - t0) / 1000);
                 ((T433890Status*)panel)->Show_51D400(text, 0);
             }
             hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
-            if (hr != 0x8877015e)
-                break;
+            if (hr != 0x8877015e) {
+                errors_1c->ReportError_424C20(hr, "Connect");
+                return 0xff;
+            }
         }
-        errors_1c->ReportError_424C20(hr, "Connect");
-        return 0xff;
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post Connect");
     ((Log2Fn_433550)sub_4378C0)(g_669558, "Post Connect");
