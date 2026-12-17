@@ -24,10 +24,15 @@ for f in (R / "Source").rglob("*.cpp"):
 # library too: exact/near bodies, fragments of them and linker import thunks.
 # Unknown band entries stay "left"; a marker always wins.
 crt = R / "data/crt_ident.json"
+# "exact" bodies are byte-verified against the library (relocations masked, every in-band relocation
+# confirmed by xref); so are import thunks and fragments of an exact body -> LIBV (verified library).
 if crt.exists():
-    for a, e in json.load(open(crt)).items():
+    ci = json.load(open(crt))
+    for a, e in ci.items():
         if e["status"] in ("exact", "near", "fragment", "thunk", "region"):
-            state.setdefault(int(a, 16), "LIBRARY")
+            ok = e["status"] in ("exact", "thunk") or e["status"] == "fragment" and \
+                ci.get(e.get("parent"), {}).get("status") == "exact"
+            state.setdefault(int(a, 16), "LIBV" if ok else "LIBRARY")
 
 sizes = {int(a, 16): s for a, s in json.load(open(R / "data/size_overrides.json")).items()}
 funcs = {int(f["address"], 16): (f["region"], f["size"]) for f in json.load(open(R / "data/function_map.json"))}
@@ -38,7 +43,7 @@ order = [n for _, _, n in REGIONS] + ["unclassified"]
 rows = {}
 for va, (reg, size) in funcs.items():
     size = sizes.get(va, size)
-    r = rows.setdefault(reg, {"n": 0, "b": 0, "MATCH": [0, 0], "WIP": [0, 0], "LIBRARY": [0, 0]})
+    r = rows.setdefault(reg, {"n": 0, "b": 0, "MATCH": [0, 0], "WIP": [0, 0], "LIBRARY": [0, 0], "LIBV": [0, 0]})
     r["n"] += 1; r["b"] += size
     if va in state:
         r[state[va]][0] += 1; r[state[va]][1] += size
@@ -50,23 +55,27 @@ out = ["# Module progress: functions and KB matched", "",
        "`Scripts/class_map.py` (REGIONS); sizes from data/function_map.json with "
        "data/size_overrides.json applied; state from the markers in Source/. "
        "`left` = no marker yet; `library` = LIBRARY_FUNC or a CRT body identified against VC6's "
-       "LIBC.LIB by `Scripts/crt_ident.py` (exact/near/fragment/import thunk/SmartHeap region; unchecked, not counted as left).", "",
-       "| module | funcs | KB | matched | % funcs | matched KB | % KB | WIP | WIP KB | library | left | left KB |",
-       "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-tot = {"n": 0, "b": 0, "MATCH": [0, 0], "WIP": [0, 0], "LIBRARY": [0, 0]}
+       "LIBC.LIB by `Scripts/crt_ident.py` (exact/near/fragment/import thunk/SmartHeap region; not counted as left); "
+       "`lib verified` = the part of it that is byte-identical to the library (`exact`, relocations masked and "
+       "cross-checked, plus import thunks and fragments of exact bodies); `verified` = matched + lib verified.", "",
+       "| module | funcs | KB | matched | % funcs | matched KB | % KB | WIP | WIP KB | library | lib verified | left | left KB | verified % funcs | verified % KB |",
+       "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+tot = {"n": 0, "b": 0, "MATCH": [0, 0], "WIP": [0, 0], "LIBRARY": [0, 0], "LIBV": [0, 0]}
 
 def line(name, r):
-    left = r["n"] - r["MATCH"][0] - r["WIP"][0] - r["LIBRARY"][0]
-    left_b = r["b"] - r["MATCH"][1] - r["WIP"][1] - r["LIBRARY"][1]
+    lib, lib_b = r["LIBRARY"][0] + r["LIBV"][0], r["LIBRARY"][1] + r["LIBV"][1]
+    left = r["n"] - r["MATCH"][0] - r["WIP"][0] - lib
+    left_b = r["b"] - r["MATCH"][1] - r["WIP"][1] - lib_b
     return (f"| {name} | {r['n']} | {kb(r['b'])} | {r['MATCH'][0]} | {pct(r['MATCH'][0], r['n'])} | "
             f"{kb(r['MATCH'][1])} | {pct(r['MATCH'][1], r['b'])} | {r['WIP'][0]} | {kb(r['WIP'][1])} | "
-            f"{r['LIBRARY'][0]} | {left} | {kb(left_b)} |")
+            f"{lib} | {r['LIBV'][0]} | {left} | {kb(left_b)} | {pct(r['MATCH'][0] + r['LIBV'][0], r['n'])} | "
+            f"{pct(r['MATCH'][1] + r['LIBV'][1], r['b'])} |")
 
 for name in sorted(rows, key=order.index):
     r = rows[name]
     out.append(line(name, r))
     tot["n"] += r["n"]; tot["b"] += r["b"]
-    for k in ("MATCH", "WIP", "LIBRARY"):
+    for k in ("MATCH", "WIP", "LIBRARY", "LIBV"):
         tot[k][0] += r[k][0]; tot[k][1] += r[k][1]
 out.append(line("**total**", tot))
 (R / "docs/module_progress.md").write_text("\n".join(out) + "\n")
