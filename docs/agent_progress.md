@@ -103,3 +103,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-16 | (this commit) | 6689 | Permute pass4 live integration 15 (range >=41): 1 WIP closer: 0x5F1F20 1531->1474 (paren additions in[3]/in[22]/negative outputs/expressions kept for gain; cleaned neutral pad2, tmp1, comm swap out1[48]) |
 | 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 1 (range >=41): 1 WIP closer: 0x4858E0 44->42 (declaration reorder cy/dirs/cx kept for gain; restored neutral if-negate-swap formatting) |
 | 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 2 (range >=41): 1 WIP closer: 0x5D9B00 44->37 (split reassigned count in loop -> count_s1 kept for gain) |
+| 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 3 (range >=41): 1 WIP closer: 0x5A2800 106->104 (moved owner=obj->owner_B4 after cls/id assignments kept for gain; restored neutral paren around flags & 0x100) |
