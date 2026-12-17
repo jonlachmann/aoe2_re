@@ -86,6 +86,10 @@ static inline int Human449290(int i)
         return 1;
     return 0;
 }
+// logic-check 2026-12-17: +0x934 field flag is false positive; original
+// [edx+esi+0x934] indexes stance_930[k+1] (0x938/0x930 are k+2/k), ours uses
+// cached pointers in ebp/ebx/edi for the same slots; 3->1 0x4AF870 call count
+// is tail merging of the three radio-select arms.
 // WIP: 284 instructions differ (was 308; permute: moved any=0 earlier and removed tmp1 temp kept for gain; repaired invalid row++/flag swaps and restored neutral decl/tmp2/compound/comm/parens/pad/flag-if). Left: register/scheduling differences.
 WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loop (prologue, labels and tail match): the orig keeps w spilled ([esp+0x20]) with ebp = &stance[k+2] and two spilled -esi constants (frame has 2 more dwords: tab[35] read off the frame), re-indexes stance[k+n] from a saved 12*(i-1) after 0x4AD440 (three separate 0x4AF870 calls); ours enregisters w in ebp and keeps &stance[k+n] live (one merged call). Tried 0-based loop, (i-1)*3 indices, block-scoped w, permute.py
 C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
