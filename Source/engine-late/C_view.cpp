@@ -2147,6 +2147,9 @@ extern char g_65E3C7;
 // WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 15/17 = bug fixed: the permuter's `int tmp1 = pk.x` truncated the float x passed to Footprint_47AAE0 (extra _ftol + fild); pk.x goes straight in (251 -> 253). Left calls 15/16 = codegen: the original tail-merges the two Outline_38 (+0x38) calls; imm -2 = codegen (add eax,-2 vs lea ebp,[eax-2])
 // WIP: 244 instructions differ (was 253; permute: temp tmp1=pk.y kept for gain). Left: register/scheduling differences.
+// 2026-12-17 big-WIP wave: logic bug fixed (244 -> 253): that permute temp was
+// `int tmp1 = pk.y`, truncating the float y for Footprint_47AAE0 (same bug the
+// logic check removed for pk.x).
 WIP_FUNC(0x5D5210)
 void C_view::Preview_5D5210()
 {
@@ -2321,8 +2324,7 @@ place:
     short sx, sy;
     if (!Screen_5D6000((short)pk.x, (short)pk.y, &sx, &sy, 1))
         return;
-    int tmp1 = pk.y;
-    m->Footprint_47AAE0(table_108, pk.x, tmp1, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
+    m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
         (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
         (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);
@@ -4044,6 +4046,8 @@ public:
 // WIP: 144 instructions differ (was 150; permute: if_negate_swap drag branch, removed parens around y condition, reordered m/edge declarations, swapped drag_x/drag_y stores, temp tmp1=pick.x; cleaned pads). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 33/34 = bug fixed: the permuter's `int tmp1 = pick.x` truncated the float x passed to sel_1a4->Move_38 (extra _ftol + fild); pick.x goes straight in, call counts now equal (144 -> 149)
 // WIP: 144 instructions differ (was 149; permute: temp tmp1=pick.x kept for gain). Left: register/scheduling differences.
+// 2026-12-17 big-WIP wave: logic bug fixed again (144 -> 149): a later permute
+// round had put `int tmp1 = pick.x` back, truncating the float x for Move_38.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
@@ -4168,8 +4172,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         } else if (m == 4) {
             if (((ViewWorldScroll*)world)->sel_1a4 &&
                 Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
-                int tmp1 = pick.x;
-                ((ViewWorldScroll*)world)->sel_1a4->Move_38(tmp1, pick.y, 0);
+                ((ViewWorldScroll*)world)->sel_1a4->Move_38(pick.x, pick.y, 0);
                 ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
                 unsigned char ok;
                 if (s->f18)
