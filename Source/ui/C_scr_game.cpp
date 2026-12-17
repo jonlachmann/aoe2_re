@@ -2590,6 +2590,7 @@ public:
     char pad[0x800];
 };
 #endif
+// guided search 2026-12-17: blk 34 -> 29 via L2669: `g_664520->cmdLog_1610` through a block-scoped C_cluster_423AC0*; L2674: `g_664520->cmdLog_1610` through a block-scoped C_cluster_423AC0*
 WIP_FUNC(0x4DD780)
 int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -2666,12 +2667,12 @@ int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
                 }
             }
             if (who == (SGPnl*)pnl_10fc) {
-                g_664520->cmdLog_1610->field_53c = 2;
+                { C_cluster_423AC0* gp = g_664520->cmdLog_1610; gp->field_53c = 2; }
                 if (g_664520->IsPaused_42D210())
                     TogglePause_4E3850();
             }
             if (who == (SGPnl*)pnl_1100) {
-                g_664520->cmdLog_1610->field_53c = 0;
+                { C_cluster_423AC0* gp = g_664520->cmdLog_1610; gp->field_53c = 0; }
                 if (g_664520->IsPaused_42D210())
                     TogglePause_4E3850();
             }
