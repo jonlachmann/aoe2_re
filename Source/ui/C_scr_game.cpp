@@ -5044,10 +5044,9 @@ void C_scr_game::RefreshResource_4E1850(int res)
 // draw the +0x1008 shape (+ the +0x1050 overlay, x 0x56, y 10 at 1280 wide
 // else 4) when it is loaded, else fill the interface frame (0x89 bars around
 // the view, 0x84 boxes behind two panels, five black slots on the top bar).
-// WIP: 844/844 bytes, one diff at +0x149: the draw3 shape_1008->Draw call
-// loads the area into eax and the shape into ecx before the pushes (original)
-// where we load the area into ecx and the shape after them. Tried: TDrawArea
-// overload via win_20, shape/area locals, ternary for the +0x1050 y (worse).
+// The slot_10 argument is a flag set in both arms of an if/else: the
+// `== 2` setcc form took one round-robin pick too many before the draw3
+// area load (ecx instead of the original's eax).
 extern unsigned char g_6645D8;
 #include "ui/C_cluster_47DA00.hpp"
 #include "sim/S5BFCC0.hpp"   // S5C05A0
@@ -5056,19 +5055,7 @@ extern unsigned char g_6645D8;
 #define PY_(p) ((C_cluster_49F630*)(p))->GetCurrentPanel_49F620()
 #define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
 #define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
-// w2: inline DrawAt(shape, area) helper, area/shape locals, casts, `== 0`
-// else-arm Lock test, merged && Lock condition: no change or worse.
-// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// w8: really a round-robin pick: ralog -l shows the draw3 area pick at
-// cursor 1 (ecx); the original needs cursor 0 (eax), i.e. one rr pick fewer
-// (or two more) before it. Tried: draw4 arm first (IL follows layout), else
-// instead of return, slot_10 arg as local/ternary/flipped, shape local for
-// the test, field-wise clip restore (104): no change.
-// W11: copy-through inline getters (`{ T* a = f; return a; }`) for the draw3
-// area arg, the shape, both, the draw2 area arg, or the slot_10 arg, and the
-// clip restore through a TPanelRect* local: no change (4 lines; ralog -l still
-// shows draw3's area pick at cursor 1).
-WIP_FUNC(0x4E1AC0)
+MATCH_FUNC(0x4E1AC0)
 void C_scr_game::Draw_4E1AC0()
 {
 #ifndef MATCHED_NATIVE
@@ -5093,7 +5080,12 @@ void C_scr_game::Draw_4E1AC0()
         self->render_area_20->SetClipRect_460660((int)self->clip_rect_24);
         return;
     }
-    self->slot_10(self->need_redraw_38 == 2);
+    int full;
+    if (self->need_redraw_38 == 2)
+        full = 1;
+    else
+        full = 0;
+    self->slot_10(full);
     if (shape_1008 && shape_1008->valid_14) {
         if (self->render_area_20->Lock_45FD90("scr_game::draw3", 1)) {
             shape_1008->Draw_51EFF0(self->render_area_20, 0, 0, 0, 0);
