@@ -1761,11 +1761,11 @@ extern ViewMousePtr* g_66db7c;
 // [esp+0x40] (ours 0x50). The scroll stores go through int* so pnl_wid/pnl_hgt are
 // re-read in the branches as in the original. Tail from the 460D40 call on matches.
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// guided search 2026-12-17: blk 129 -> 100 via `src` (L1768) declared at the top of the block at L1799
 WIP_FUNC(0x5D46C0)
 void C_view::Draw_5D46C0()
 {
     ViewRect r2;
-    ViewRect src;
     ViewRect r1;
     ViewRect dst;
 
@@ -1797,6 +1797,7 @@ void C_view::Draw_5D46C0()
         short dx = this->scroll_x - old_sx;
         short dy = this->scroll_y - old_sy;
         if (dx != 0 || dy != 0) {
+            ViewRect src;
             dst.left = 0;
             dst.right = this->pnl_wid - 1;
             dst.top = 0;
