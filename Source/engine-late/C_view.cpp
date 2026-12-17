@@ -3054,6 +3054,7 @@ extern int g_772208;
 // four dead stores to one slot ([ebp-0x2c]) are only reproduced via a volatile.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 348 instructions differ (was 350; permute: paren remove c+r (same precedence), split reassigned j into j_s1, comm swap r+c addition; cleaned dead j_s1 init/restore and remaining paren). Left: register/scheduling differences.
+// WIP: 261 instructions differ (was 348; permute: split m loop, heights ternary with ny-before-nx order, out equality swap, and split case 2/10 kept for gain; restored neutral found ternary, terrain parens, i increment, r paren, and m_s1 init). Left: register/scheduling differences.
 WIP_FUNC(0x5D8B30)
 int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                unsigned char vis, int a8, int a9)
@@ -3072,9 +3073,9 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
         if (alt != -1)
             t = alt;
         int prio = this->map->terrains[t].prio;
-        if (tile->terrain)
+        if (tile->terrain) {
             shp = this->tile_8ac;
-        else {
+        } else {
             this->map->Update_483080((ViewElevTile*)tile);
             shp = tile->pic;
         }
@@ -3148,12 +3149,14 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             int bl = g_65e474[this->map->terrains[t].btype][this->map->terrains[bt].btype];
             int found = 0;
             unsigned char* p = ((unsigned char (*)[4])this->edge_list_8a8)[bits];
-            for (m = 0; m < 4; m++) {
-                if (p[m] == 0xff)
+            int m_s1;
+            for (m_s1 = 0; m_s1 < 4; m_s1++) {
+                if (p[m_s1] == 0xff)
                     break;
-                if (this->blends_550[bl].used[p[m]])
+                if (this->blends_550[bl].used[p[m_s1]])
                     found = 1;
             }
+            m = m_s1;
             if (found)
                 Blend_5D3320(shp, 0, pa, fa, pbp, fb, bits, bl, c + r & 3);
             else
@@ -3183,12 +3186,9 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
                 v = c - g_65e3ec[tile->terrain].a;
             }
             for (k = 0; k < 8; k++) {
-                int nx = g_65e4d8[k].dx + c;
                 int ny = g_65e4d8[k].dy + r;
-                if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height)
-                    heights[k] = this->map->rows[ny][nx].terrain;
-                else
-                    heights[k] = -1;
+                int nx = g_65e4d8[k].dx + c;
+                heights[k] = ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height ? this->map->rows[ny][nx].terrain : -1;
             }
             switch (tile->terrain) {
             case 0:
@@ -3199,7 +3199,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             case 7: kind = 1; Elev_5DBAD0(heights, out, &cnt); break;
             case 8: kind = 1; Elev_5DBC70(heights, out, &cnt); break;
             case 1: case 9: kind = 2; Elev_5DB280(heights, out, &cnt); break;
-            case 2: case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
+            case 2: kind = 2; Elev_5DB400(heights, out, &cnt); break; case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
             case 3: case 11: kind = 0; Elev_5DB580(heights, out, &cnt); break;
             case 4: case 12: kind = 1; Elev_5DB680(heights, out, &cnt); break;
             case 13: kind = 3; Elev_5DBDF0(heights, out, &cnt); break;
@@ -3211,7 +3211,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             for (i = 0; i < cnt - 1; i++) {
                 int j_s1;
                 for (j_s1 = i + 1; j_s1 < cnt; j_s1++) {
-                    if (out[i] == out[j_s1]) {
+                    if (out[j_s1] == out[i]) {
                         if (j_s1 < cnt - 1)
                             out[j_s1] = out[cnt - 1];
                         cnt--;
