@@ -3831,10 +3831,10 @@ int C_global_66451C::M_42D690(unsigned int i)
 // (single player: turn and per-player command rates; session: comm summary,
 // turn timing, speed adjusts, DirectPlay queue and each remote player's time
 // since its last message) and return line `line` (1-based).
-// WIP: 40 lines. `now` (timeGetTime) takes esi where the original has edi, so
-// t2 swaps to edi and t1 coalesces with now instead of landing in eax; plus one
-// lea scheduled early. Tried if/else vs ternaries, t1 / all LastComm values
-// inline in the sprintf call (same code), permute.py, a 0..63 SymPad scan (flat).
+// Matched 2026-12-17 (Scripts/guided_search.py, blk 25 -> 2 -> 0): both tag
+// strcpys are two whole calls in an if/else (VC6 cross-jumps the inline copies and
+// hoists the `lea &tag` above the branch); the ternary argument had moved `now`
+// to esi and the lea after the test.
 extern char g_6646e0[7][0x100];
 extern char g_662be0[];
 typedef int (__cdecl *Sprintf1_42D6C0)(char* buf, const char* fmt, int a);
@@ -3846,7 +3846,7 @@ typedef int (__cdecl *Sprintf8_42D6C0)(char* buf, const char* fmt, int a, int b,
                                        double e, double f, int g, int h);
 typedef int (__cdecl *Sprintf8i_42D6C0)(char* buf, const char* fmt, int a, int b, int c, int d,
                                         int e, int f, int g, int h);
-WIP_FUNC(0x42D6C0)
+MATCH_FUNC(0x42D6C0)
 char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
 {
     int t1, t2, t3, t4, t5, t6, t7, t8;
@@ -3871,7 +3871,10 @@ char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
     for (int i = 0; i < 7; i++)
         strcpy(g_6646e0[i], " ");
     strcpy(tag, g_662be0);
-    strcpy(tag, isHost_1c ? "Host" : "Client");
+    if (isHost_1c)
+        strcpy(tag, "Host");
+    else
+        strcpy(tag, "Client");
     ((Sprintf8_42D6C0)sub_5FCE14)(g_6646e0[0], "P%d T#%6ld [%.7s] %s, TX: %0.1f, RX: %0.1f, RESTX: %ld, ResentToOther %d",
                                   me_10e0, turn_10c8, tag, ReadyString_42D4B0(),
                                   *(float*)&field_10f4, *(float*)&field_10f0,
@@ -3896,7 +3899,10 @@ char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
     ((Sprintf8i_42D6C0)sub_5FCE14)(g_6646e0[5],
         "LastComm: P1=%-5d  P2=%-5d  P3=%-5d  P4=%-5d P5=%-5d P6=%-5d P7=%-5d P8=%-5d",
         t1, t2, t3, t4, t5, t6, t7, t8);
-    strcpy(tag, gtdEnabled_1dcc ? "RGE-Gt'd" : "SRVC-Gt'd");
+    if (gtdEnabled_1dcc)
+        strcpy(tag, "RGE-Gt'd");
+    else
+        strcpy(tag, "SRVC-Gt'd");
     return g_6646e0[line];
 }
 #endif
