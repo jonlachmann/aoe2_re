@@ -505,6 +505,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
 extern int __cdecl rand_5FCA45();
 // W11: `SetState_5C(3); break;` for the state-11 1/2/5 copy: the retry copy still
 // merges into it (232). Recommend park.
+// WIP: 24 instructions differ (was 43; permute: kept parens around t->f44 for gain; removed neutral pads, restored timer expand, kind comm, and amt if formatting). Left: register/scheduling differences.
 WIP_FUNC(0x541A80)
 char C_vt6286E8::Update_541A80()
 {
@@ -707,7 +708,7 @@ char C_vt6286E8::Update_541A80()
                 cap -= q;
             }
             if (cap > t->f44)
-                cap = t->f44;
+                cap = (t->f44);
             if (cap <= 0.0f)
                 goto done;
             t->Add_8C(-cap, 1, 0);
