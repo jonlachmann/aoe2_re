@@ -707,6 +707,12 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
 // bx/by in the original's slots; left in the hp block: sy1/sy0 as dec edx
 // (orig lea eax,[edx-1] / lea edx,[eax-1]), the early `cmp hp,max`, and the
 // sx1 reload in the hp==max arm (`sx2 = sx1` reloads it but re-rotates: 147).
+// 2026-12-17 (20 -> 9): each toggle reads the global twice (`color = g;
+// int c = g;`: the byte is zero-extended from al like the original) and
+// stores g_772218 in both arms (if/else), which restores the rr phase for the
+// x/y adds. Left: the hp block only (sy1/sy0 via dec edx vs the original's
+// lea eax,[edx-1] / lea edx,[eax-1], and the early `cmp hp,max`); `sx2 = sx1`
+// now 21, sy0 = by - 2 18, sy1 before sx1 10.
 #include "engine-late/V5D_List.hpp"
 #include "ui/T51E7F0Entry.hpp"
 extern int g_655bc0;
@@ -760,18 +766,20 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     if (selected_36 & 2)
     {
         color = g_65e3c8;
-        int c = color;
+        int c = g_65e3c8;
         if (g_772218 == c)
-            c = g_65e3c7;
-        g_772218 = c;
+            g_772218 = g_65e3c7;
+        else
+            g_772218 = c;
     }
     if (selected_36 & 4)
     {
         color = g_65e3c9;
-        int c = color;
+        int c = g_65e3c9;
         if (g_772218 == c)
-            c = g_65e3c7;
-        g_772218 = c;
+            g_772218 = g_65e3c7;
+        else
+            g_772218 = c;
     }
     x += screen_x_offset_28;
     y += screen_y_offset_2a;
