@@ -4902,6 +4902,7 @@ static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
 // WIP: 294 instructions differ (was 481; permute: temps tmp1/tmp2/tmp3 chained x2/y3 assignments, comm swaps tx==-1.0f, paren remove ty cond, paren px*2, paren e, compound expand s-=px, split reassigned s into s_s1/s_s2; cleaned pads, dead split init/restores, e paren; kept temps and px paren for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x54 vs ours 0x64)
 // WIP: 278 instructions differ (was 294; permute: parens around rx*2 and world_y_3c+ry, split reassigned s->s_s4 in loop, swapped y0/x1 end assignments kept for gain; cleaned neutral fp1/tmp4, pad1, s_s3 split, comm swaps py*2, i==2 paren, restored cond paren). Left: register/scheduling differences.
+// WIP: 274 instructions differ (was 278; permute: parens around ry*2 kept for gain; cleaned neutral pads, tmp4, tx paren removal, comm swap). Left: register/scheduling differences.
 WIP_FUNC(0x532030)
 char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
@@ -4984,7 +4985,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
                         return 1;
             }
             if (!f2) {
-                e = y1 - (ry * 2 + py * 2);
+                e = y1 - ((ry * 2) + py * 2);
                 for (s = y1 - ry; s > e; s -= py)
                     if (FindSpot_532B80(p, x1, s, px, py, ox, oy))
                         return 1;
