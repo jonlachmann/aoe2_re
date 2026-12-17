@@ -3076,6 +3076,9 @@ struct Alias_4F1440 {
 // has addrs[9] in esi and the text copy in edi, ours eax/esi; swapping the
 // arguments moves addrs[9] to esi but keeps the `cmp dl,[mem]` form), (3).
 #pragma intrinsic(strcpy, strcat, strlen, strcmp)
+// logic-check 2026-12-17: +0xc field flag is false positive; original copies
+// 16-byte field_12dc Guid to stack (0xc is its fourth dword), ours compares
+// the same 16 bytes directly via lea edi,[eax+0x12dc] and repe cmpsd.
 // WIP: 116 instructions differ (was 166; permute: removed temp cur=NET480->field_12dc in both blocks, comm swap g_62e3b8==field kept in both for gain; removed neutral fp1 and formatted if/else normally; parked entry removed). Left: register/scheduling differences.
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::JoinSession_4F1440()
