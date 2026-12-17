@@ -1561,3 +1561,31 @@ forcing tricks, no logic bugs. Roughly 50 of the 128 were not reached.
   instructions in one loop (11 -> 6 when reverted); 0x5D5210/0x5DA7F0 had type-changing temps.
 - Open shared pattern (0x50A060, 0x48C240, 0x5A3E70): a field tested through the CSE temp, then a
   register copy made and later reads going through the copy; ~10 spellings and what-if found no hit.
+
+## Lessons from close-WIP round 2 (2026-12-17)
+Two agents on the 52 WIPs round 1 didn't reach (all but one parked): 3 MATCH (0x42C2A0, 0x488160,
+0x459C90), 4 closer (0x5AEAA0 20 -> 4, 0x528570 7 -> 6, 0x52C930/0x52CB90 4 -> 2), no forcing, no logic bugs.
+- **Store chaining: the scheduler's per-base alias location list** (gta2_re docs/matching_quirks.md,
+  "The scheduler tells field stores apart per base pointer"). C2 gives distinct location bits only to the
+  last 31 distinct `[base+disp]` locations of a base pointer (first-appearance order); earlier ones share
+  bit 31 and are chained. Stores through another base (a sub-object's inline member, a pointer local)
+  alias `this` stores via points-to intersection and chain too. Symptom: constants or `mov ecx,this`
+  scheduled differently around a run of field stores. Diagnose with the `alog` C2 variant
+  (built in build/c2/alog: `cd build/c2/_root && Scripts/x87_sched/alias_log.py`, then
+  `Scripts/c2/c2.py raw alog <tu>`; list each base's `@D` location bits).
+  - 0x42C2A0: +0x20BC was this's 32nd location; the case-6 GUID copy through `TCommGuid* g` took one
+    location off the list -> MATCH.
+  - 0x488160: +0x88..+0x94 and +0x98..+0xAC as sub-objects cleared by inline `Clear()`/`Reset()` members
+    chain like the original -> MATCH. Same mechanism as the B52CD90x inline-ctor trick; a
+    {+0x20C,+0x210} sub-object fixed `or eax,-1` in the 0x52C930 ctor trio.
+  - Not every pointer local or inline member is a new base: `T* l = &list_1054;` and an inherited inline
+    `Clear()` still counted as `this` locations (0x571B70); a member of a non-derived struct
+    (`pos_1078.Zero()`) and `int* p = &f1090` came off the list. Check in alog.
+- **Combine partial fixes back to the plainest source.** 0x459C90 had two separate partial fixes from
+  earlier waves (no count guards; case 1 sets ret and breaks); together they matched. A small script
+  pasting variant bodies into a scratch copy tested 16 combinations in a minute.
+- **A missing sign extension shifts later scratch registers.** `int left = (short)rows;` gave the
+  original's `movsx eax,ax` and fixed the inner loop's rotation 16 instructions on (0x5AEAA0 20 -> 4).
+- **A named constant keeps `add r,-c`.** `half = 12` used as `sx0 - half` twice gives `add ecx,-0xc` +
+  `lea [ecx+0x18]`; `bx = sx0 - 12` gives `sub`; literal `sx0 - 12 + 24` folds to `sx0 + 12` (0x528570).
+- Open, same as 0x4BAFB0: VC6 jump-threading a known value past a guard (0x5AEAA0's rows=1 arm).

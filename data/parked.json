@@ -8,15 +8,6 @@
   "diff": 113,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
- "0x488160": {
-  "file": "Source/gfx/C_cluster_46A700.cpp",
-  "parked": "2026-12-15",
-  "attempts": "~160 turns (opencode 14-15 Dec)",
-  "remaining": "base ctor of the 0x6218FC group object: member init/store order",
-  "tried": "see the comment above the WIP",
-  "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
- },
  "0x401930": {
   "file": "Source/app/C_vt61C524.cpp",
   "parked": "2026-12-15",
@@ -48,9 +39,9 @@
   "file": "Source/sim/C_vt62C064.cpp",
   "parked": "2026-12-15",
   "attempts": "~50 turns (opencode)",
-  "remaining": "rows=1 else-arm relocated past the body by /O2 value-range; draw temporaries rotate (y/x -> ecx/edx vs eax/ecx)",
+  "remaining": "close wave 2 2026-12-17: left = (short)rows 20 -> 4; left: VC6 jump-threads the rows=1 else arm past the (short)rows > 0 guard (as 0x4BAFB0). rows=1 else-arm relocated past the body by /O2 value-range; draw temporaries rotate (y/x -> ecx/edx vs eax/ecx)",
   "tried": "int/short rows, init-else, goto label, for/while, guard variants",
-  "diff": 43,
+  "diff": 4,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x45BFD0": {
@@ -840,18 +831,18 @@
   "file": "Source/sim/C_vt627428.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
-  "remaining": "same ctor scheduling plateau as 0x52CD90",
+  "remaining": "close wave 2 2026-12-17: same T52C930 sub-object 4 -> 2; left: same loop-xor tie as 0x52C930. same ctor scheduling plateau as 0x52CD90",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52C930": {
   "file": "Source/sim/C_vt627428.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
-  "remaining": "same ctor scheduling plateau as 0x52CD90",
+  "remaining": "close wave 2 2026-12-17: +0x20C/+0x210 as sub-object T52C930::Reset() 4 -> 2; left: f1c8 loop xor edx ties at prio 32 with the B52CD90x +0x23C store, loses on IL order. same ctor scheduling plateau as 0x52CD90",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4A15B0": {
@@ -976,15 +967,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "frame homes: locals in different dead-param slots",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x42C2A0": {
-  "file": "Source/game/C_global_66451C.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "mov ecx,ebp vs store tie at sched priority 48; SymPad flat",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -1277,15 +1259,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x459C90": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "ret's zero needs a split piece in ebp",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4575E0": {
   "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
   "parked": "2026-12-15",
@@ -1434,9 +1407,9 @@
   "file": "Source/sim/C_vt627094.cpp",
   "parked": "2026-12-16",
   "attempts": "30",
-  "remaining": "mostly colour order: forcing area 25 -> 11",
+  "remaining": "close wave 2 2026-12-17: named half = 12 7 -> 6; left: second bar loads sy0/sx0 after the idiv (sched prio 44 vs 148). mostly colour order: forcing area 25 -> 11",
   "tried": "what-if autowhatif: no single reorder matches (area->123 or bx->41 still 11); residual first bar sub vs add and second bar sy0/sx0 loads after idiv (by2/parens/+ -12 variants no change)",
-  "diff": 11,
+  "diff": 6,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x432470": {
