@@ -14,6 +14,12 @@ adds logging (stderr), and the generated code is unchanged. Raw lines:
   @R lr= sym= k= prio= tie= w= cls= reg= s=<8 scores> c= | name   the decision (end of select, 0x1072353B)
   @E lr= line=                       an instruction that defines lr now (walk of the function after @R)
   @L reg= via= cur= x= line=         a local pick of the code generator (0x1072EE00)
+  @B block                           the load-split pass (0x10723BFD, VC6's Riscify) starts a block; it walks each
+                                     block BACKWARDS, its cursor 0x107AC2DC reset here (next call starts at eax)
+  @G reg= cur= op= line= ins= byte=  that pass asked GetReg 0x10729437 for a register for instruction ins (opcode
+                                     op, flag 0x400: add/sub/cmp/test/push/...): reg (0 = none), cur = its cursor
+                                     after the call (= reg's index; set by every call); byte=1: the byte retry
+  @S reg= ins= line=                 the memory operand of ins was split into a load of reg (`mov reg,[m]; op ..reg`)
 
 A live range's [lr] is its symbol record (0x1071EFAE sets it); the record's [0] is the front-end symbol whose
 listing name (`_this$`, `_t$2848`, `?g_664520@@..`) comes from C2's 0x10731B0E. Compiler temps have none
@@ -248,14 +254,47 @@ def hooks(s):
         X7:
           {pr(s['L'], ['ecx', 'S+0', 'eax', 'edx', 'ebx'])}""",
          "push esi\nmov esi, ecx\nmov dword ptr [esi*4+0x1079d6ec], edx", 0x1072EE0A),
+        # per-block load split (VC6's Riscify, pass 0x10723BFD, a backward walk of each block): GetReg 0x10729437
+        # returned eax for the instruction ebp (opcode flag 0x400); its own cursor 0x107AC2DC, reset per block
+        (0x10723E8D, 10, getreg(s, 0, "ebp"), "mov esi, eax\ntest esi, esi\nje 0x10723d38", 0x10723E97),
+        (0x10723F63, 6, getreg(s, 1, "S+0x10"), "mov esi, eax\ntest esi, esi\njne 0x10723f0b", 0x10723F69),
+        # a block starts in that walk (its cursor is reset to the last entry, so the next call starts at eax)
+        (0x10723C7B, 6, pr(s['K'], []), "mov dword ptr [0x107ac2dc], edx", 0x10723C81),
+        # the split itself: a memory operand of instruction [esp+0x10] is loaded into esi (CopyOperand call)
+        (0x10723F0B, 6, f"""
+          mov ebx, dword ptr [0x107ac354]
+          mov eax, dword ptr [{CTX:#x}]
+          test eax, eax
+          je S1
+          sub ebx, dword ptr [eax+0x24]
+        S1:
+          {pr(s['S'], ['esi', 'S+0x10', 'ebx'])}""", "mov ecx, dword ptr [esp+0x10]\nxor edx, edx", 0x10723F11),
     ]
+
+
+def getreg(s, byte, ins):
+    """@G line for a GetReg return: eax = register, ins = the instruction (ebp at the first call; the byte retry
+    has the register in ebp and the instruction in [esp+0x10])."""
+    return f"""
+          mov ebx, dword ptr [0x107ac354]
+          mov esi, dword ptr [{CTX:#x}]
+          test esi, esi
+          je G1
+          sub ebx, dword ptr [esi+0x24]
+        G1:
+          mov ecx, {"dword ptr [esp+0x34]" if ins != "ebp" else "ebp"}
+          mov ecx, dword ptr [ecx+4]
+          mov edx, dword ptr [0x107ac2dc]
+          {pr(s['G'], ['eax', 'edx', 'ecx', 'ebx', ins, str(byte)])}"""
 
 
 STRS = [("F", "@F %s\n"), ("D", "@D lr=%x line=%d cnt=%d sym=%x k=%x | %s\n"), ("O", "@O lr=%x reg=%d wt=%d\n"),
         ("N", "@N lr=%x nb=%x reg=%d wt=%d prio=%d k=%x c=%x | %s\n"), ("X", "@X lr=%x nb=%x reg=%d w=%d prio=%d k=%x c=%x | %s\n"),
         ("R", "@R lr=%x sym=%x k=%x prio=%d tie=%d w=%d cls=%d reg=%d s=%d %d %d %d %d %d %d %d c=%x | %s\n"),
         ("E", "@E lr=%x line=%d\n"), ("B", "#const"), ("Q", "?"),
-        ("L", "@L reg=%d via=%08x cur=%d x=%08x line=%d\n")]
+        ("L", "@L reg=%d via=%08x cur=%d x=%08x line=%d\n"),
+        ("G", "@G reg=%d cur=%d op=%x line=%d ins=%x byte=%d\n"), ("S", "@S reg=%d ins=%x line=%d\n"),
+        ("K", "@B block\n")]
 
 
 def build(src, dst):

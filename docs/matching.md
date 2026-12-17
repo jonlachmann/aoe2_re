@@ -1589,3 +1589,108 @@ Two agents on the 52 WIPs round 1 didn't reach (all but one parked): 3 MATCH (0x
 - **A named constant keeps `add r,-c`.** `half = 12` used as `sx0 - half` twice gives `add ecx,-0xc` +
   `lea [ecx+0x18]`; `bx = sx0 - 12` gives `sub`; literal `sx0 - 12 + 24` folds to `sx0 + 12` (0x528570).
 - Open, same as 0x4BAFB0: VC6 jump-threading a known value past a guard (0x5AEAA0's rows=1 arm).
+
+## Round-robin picks (C2 study, 2026-12-17)
+Question: the original's scratch-register rotation is one step ahead/behind ours. Which constructs take a pick,
+and how to add or remove exactly one without changing the logic? Tool: `Scripts/c2/pickdiff.py` (docs/c2_tools.md
+"pickdiff"). Probes: `build/study/rr/t2..t5.cpp` (scratch, not committed), each construct between two
+`sink(p->a + p->b)` markers, read with the ranames log.
+
+**Prior art.** gta2_re (`refs/gta2_re/Scripts/regalloc/README.md` "The rule (local temps)", "Which values get colour
+live ranges"; `docs/matching_quirks.md` "Expression temps rotate", "Which values are round-robin temps";
+`Scripts/flowopt/README.md` "Code generation order") reversed the forward allocator on our exact C2 (12.00.8804):
+copy hint, else eax/ecx/edx from a per-function cursor, else first free; every IL temp is one pick; a local that
+reaches another block is coloured instead; merged-away blocks keep their picks. c2scope
+(https://github.com/NoahBPeterson/c2scope, `docs/c2/regalloc.md` §6, for cl 13.x-15.x, not 12.00) adds: the cursor
+is set past the register **taken** (a forced pick re-synchronises the phase), and a per-block backward
+"Riscify" pass with its own cursor. Both rules hold here (checked with new ranames hooks). swgb-recomp,
+aoe2-decomp, isledecomp/reccmp, decomp.me, decomp-permuter and th08 have nothing concrete on this.
+
+**Two allocators.**
+- **rr picks** (`ralog -l` `@L rr`): forward over the IL in codegen (block) order, one cursor per function, scan
+  eax, ecx, edx from the cursor skipping busy/conflicting registers, cursor := the entry after the register taken.
+  A pick from cursor ecx while ecx is reserved (the vcall `this`) takes edx and moves the cursor to eax: one forced
+  pick advances it by two and re-synchronises any earlier drift.
+- **split loads** (`@S`): after allocation, each block is walked bottom-up; the memory operand of an
+  add/cmp/test/push-class instruction is loaded into a register (`mov ecx,[esi]; add eax,ecx`, `mov eax,[f]; cmp
+  eax,2`). Its cursor is reset per block and set by every candidate instruction below (even `add esp,4` pops and
+  `push reg`), and it prefers registers the function already uses. A split register that differs is a per-block
+  question (what is below it in the block, what is live there), never the rr phase.
+
+**What takes an rr pick** (probes; L = line of the construct):
+
+| construct | picks | notes |
+|---|---|---|
+| `a + b` of two fields, result passed/stored | 1 | the second load is a split, not rr |
+| a field/param/global pushed or stored elsewhere (`sink(p->c)`, `g1 = g2`, `sink(f)`) | 1 each | `f2(g1, g2)` = 2 |
+| pointer chain `p->n->a` | 1 per level | `p->n->m(3)`: the `this` load into ecx is no pick |
+| byte/short load or extension (`p->by`, `(short)x`, `p->sc`) | 1 | movzx/movsx or `mov cl,[m]` |
+| array element `p->arr[n]` (load) | 1 | the store `p->arr[n] = 3` takes none |
+| `&local` argument | 1 | `lea r,[esp+x]; push r` |
+| virtual call | 1 (vptr) | conflicts with ecx: from cursor ecx it takes edx (forced) |
+| materialised setcc: `f(x == 2)`, `f(!n)`, `f(Is2(n))` | 1 | the f load is a split |
+| constant-arm ternary `n ? 3 : 5` | 1 | branchy `n ? p->c : 5` into a local: 0 |
+| shift `p->c << n`, `p->c >> 3` | 1 | |
+| single-block local `int t = p->c; sink(t);` | 1 | forward-substituted: same as `sink(p->c)` |
+| inline getter / copy-through inline | same as the expression | the inline boundary adds nothing |
+| duplicated tail copies (`if (n==1) { sink(x); return; } if (n==2) { sink(x); return; }`) | per copy | kept even when cross-jumped away |
+
+**What takes none:** a constant (stores, pushes, `mov r,imm`); a call result used directly (copy hint eax, `pref`);
+an if/else-assigned local (`pref`); a local reaching another block (coloured); a compiler temp (CSE address,
+`i*3` copy: coloured); a compare of memory with a constant (`if (g1 == 3)`, `p->c > 3 && p->d < 5`: split); a setcc
+that only feeds a branch (`int on = x != 0; if (!on)` folds back to a jump); a switch index (param/CSE temp:
+coloured; a byte selector is a `pref`); x87 values and `fnstsw ax`; `neg`/`inc` on a coloured variable; dead code
+(`if (0) sink(z)`: removed before allocation); dupB copies (made after allocation). A destination that merges with a
+dying source (`mov eax,[eax+4]`) is logged as a pick only when the scan happens to land there.
+
+**When:** IL order within a block, blocks in codegen order (RPO + loop sink, gta2_re), which can differ from source
+order: a goto target written last is generated where it is laid out. Deletion never gives a pick back after
+allocation (cross-jumping, dupB, tail merging); only deletion before it does (dead code, forward substitution,
+setcc folding).
+
+**Drift -> spelling** (drift = original cursor - ours; +1 = the original made one pick more before the break):
+
+| need | spelling (logic unchanged) | evidence |
+|---|---|---|
+| +1 | setcc argument `f(x == 2)` instead of if/else temp | probes; 0x4E1AC0 (reverse) |
+| +1 | explicit per-site copy of a shared tail/goto target (merged later, picks stay) | 0x5223E0, 0x5B9240, 0x5A5840, 0x488930 |
+| +1 | read the field/global again instead of a cross-block local (`int t = p->f; if (..) ..; g(t)`) | probes (Q_local1/2); 0x48CF00 |
+| +1 | pointer chain instead of a cached pointer variable; byte/short read or sign extension | probes; 0x5AEAA0 (`(short)rows`) |
+| +2 / forced | one more vcall vptr pick from cursor ecx moves the cursor by two | 0x5A78A0 variant (final pick fixed, copy not merged) |
+| -1 | if/else into a local (copy hint) instead of a materialised setcc argument | 0x4E1AC0 (matched), control below |
+| -1 | one shared store/call at a join instead of per-path copies | 0x482760, 0x527B60, 0x5162E0 |
+| -1 | a named local that reaches a second block instead of re-reading memory (coloured) | 0x48E790, 0x48DA30 |
+| -1 | call result directly into the use (`f(g())`: copy hint) | probes (P_callret) |
+| -1 | compare memory with a constant directly instead of loading it first (split, not rr) | probes (R_test) |
+| order | change the codegen order of the arm that holds the picks (fall-through vs goto arm) | gta2_re 545AF0; did not move here (0x5866B0) |
+
+Mod 3: -1 = +2. When the window between the last in-step pick and the break holds no pick of ours, "one fewer"
+must come from the in-step statement itself or the original made two hidden picks.
+
+**Validation** (pickdiff verdict; the fix tried; distance before -> after):
+
+| WIP | pickdiff verdict | tried | result |
+|---|---|---|---|
+| 0x5A78A0 | break at the final `SetRedraw_20` vptr, -1 (needs cursor eax), window after the Contains_CC args empty | per-arm `Refresh(); SetRedraw(1); return;` copy (+1 forced vptr pick) | final vptr eax like the original, but the copies differ in register so they no longer merge (2 -> 8); reverted |
+| 0x5866B0 | break at the `V_E8` vptr, -1, window empty after `V_54(1)` | inverted if (else-arm first in source) | codegen order unchanged (14 -> 14) |
+| 0x58EA60 | break at the first `Show_14` vptr after GetStr, -1 (window empty); a second at the Font colours (L159) | `int on = ... != 0; if (!on)`, if/else flag, `== 0` | setcc folded into the branch, no pick (17 -> 17 each) |
+| 0x45BFD0 | break at the sprintf `lea buf`, -1, window empty after the Latency call | none found in the table (no pick to remove) | open |
+| 0x5D1C80 | break at `total_1C = s - it->value + total_1C`, +1, window = the player loop (one pick gone: merged) | per-arm copy of the total update, players load moved, `d` local, `continue` arm | 5 -> 59 / 86 / 5 / 5 |
+| 0x5782D0 | break at `g->f100 = (short)s->f4`, +1 (the original's `movsx eax` = one pick more, or a merge with the dying `s`) | (prior waves: sid/sf locals, f100 first, 15 permute rounds) | open |
+| 0x52A460 | no rr break: `u` (coloured) is edx in the original, ours eax; picks follow | - | colour-pass, not rr (matches its park note) |
+| 0x44E450 | no rr break: one pick is esi in the original (all three scratch busy there) | - | busy set, not phase |
+| 0x4356F0 | no rr break: the `n > 0` test's split load is ebp in the original (first call of its block) | - | per-block split rule, not rr |
+| 0x4C0F90 / 0x4C1240 | no rr break; one split load differs | - | split/SIB (matches the parked SIB key note) |
+| control: 0x4E1AC0 with `slot_10(f == 2)` | break right after that statement, -1, the in-step setcc picks listed, first spelling "if/else into a local" | the matched if/else form | 4 -> MATCH (known) |
+
+Verdicts: pickdiff names the statement window and separates rr phase breaks (6 of 11) from colour, busy-set and
+split-load diffs (5 of 11), which earlier park notes had all filed as "one pick off". The table gave no new match:
+on the five real phase breaks the window either holds no pick of ours (0x5A78A0, 0x5866B0, 0x58EA60, 0x45BFD0: the
+original needs two hidden picks or a different busy set) or the obvious single-pick edits change more than one
+thing (0x5D1C80).
+
+Open / next: (1) the "two hidden picks" windows: list which merged-away shapes give exactly two picks with the same
+registers in both copies (a cross-jump only merges identical copies, so the extra copy must land on the same
+registers); (2) a what-if C2 hook that adds/removes one rr pick at a chosen `@L` index (like `raforce.py` for
+priorities) would turn the verdict into a yes/no before any source search; (3) the split pass's busy set: log the
+live registers at each `@G` to explain 0x4356F0-style splits.

@@ -21,6 +21,7 @@ Scripts/c2/jumps.sh Source/sim/C_vt61C8E4.cpp 0x404850      # cross-jumping (-v:
 Scripts/c2/inl.sh   Source/ui/Path_496480.cpp 0x496480 -a   # inliner budget (-a: also free sites)
 Scripts/c2/sched.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # scheduler windows (-r: ready lists)
 ./venv/bin/python Scripts/c2/blocks.py <file.cpp> 0x404850 0x9f6   # block layout, orig | ours (stock obj)
+./venv/bin/python Scripts/c2/pickdiff.py <file.cpp> 0x5A78A0 [-s]   # round-robin phase vs the original (-s: split loads)
 LIM=69 Scripts/c2/sched.sh <file.cpp> <addr>                 # what-if window limit (stock 80)
 ./venv/bin/python Scripts/c2/c2.py raw <variant> <file.cpp>  # any other built variant; prints the log path
 ```
@@ -117,7 +118,9 @@ One row per colour decision, in the order C2 makes them, then the score terms th
   registers in IL order: first a copy hint (`pref`), then a **round robin over eax, ecx, edx** (`rr`;
   `any` is the fallback when all three are busy). The cursor is reset once per function, not per block.
   A temp's register therefore depends on how many picks came before it. Blocks that cross-jumping later
-  deletes still made their picks.
+  deletes still made their picks. Not every eax/ecx/edx in the listing is an `@L` pick: the second operand of an
+  add/sub/cmp/test/push read from memory is loaded by a later per-block pass (`mov ecx,[esi]; add eax,ecx`), logged
+  as `@B`/`@G`/`@S` lines in the raw log (see "pickdiff" below).
 - **Lines:** C2 numbers a function's lines from its opening `{` (= 1). The tools add the `{`'s file line
   minus 1, found from the /FAs listing's first `; N :` line (real file lines, also after a mid-file
   `#include`) and a scan back to the brace. A line marked `?` has no code in the listing. (C2's own
@@ -458,3 +461,37 @@ From the parked-WIP study (docs/matching.md "Register-colour ties"). Work on cop
 - `cjwhatif.py`: stock vs a `build/c2/<variant>` tree (e.g. cjrev, merge lists reversed).
 - `splitcases.py in out`: the duplicate-case-body rewrite (Rule 1). `localprobe.py`: the ra2-decomp
   dead-local probe as a sweep (inert here). `wipsrc.py`, `ra_top.sh`: helpers.
+
+## pickdiff: the round-robin phase against the original (2026-12-17)
+
+`./venv/bin/python Scripts/c2/pickdiff.py <file.cpp> 0xADDR [-a] [-s]` (docstring: `--help`). It compiles the TU
+with the ranames tree (/FAsc listing, output in `build/c2/out/pickdiff/<TU>/`), maps each `@L` pick to the listing
+instruction that writes its register on its source line (neighbour lines as a fallback), aligns our instructions
+with the original's (registers masked, as match.py's distance does) and reads the original's register for the
+same instruction. It then replays the cursor with every possible drift (original cursor minus ours, mod 3): a
+skipped register is busy in both builds, ours is free, one our scan never reached may be either. The first rr
+pick whose original register no carried drift can produce is a **phase break**: the number of rr picks between
+the last in-step pick and it differs. It prints the pick table (`cur` = our cursor before, `orig`, `drift` after,
+`gone` = the instruction is not in our code: a block cross-jumping or dupB deleted, which still counted), then for
+the break the picks and lines in the window (including the in-step pick's own statement), a caution when
+non-pick registers in the window differ too (then a coloured value or a busy register differs, not the count),
+a note when the next pick breaks back (the one pick differs in kind, not in count), and the spellings to try.
+`-a` lists every break (fix the first first: later ones are often its echo), `-s` the split loads.
+
+Validated on 11 WIPs and one control (docs/matching.md "Round-robin picks"): it separates rr phase problems
+(6 of 11) from split-load and colour-pass ones and names the window; it does not find the spelling.
+
+**Two allocators, two cursors** (reversed with new ranames hooks, `rapatch.py`):
+
+| | rr pick (`@L`) | split load (`@G`/`@S`) |
+|---|---|---|
+| pass | local allocator `0x10723B05`, IL order (= block order at codegen) | `0x10723BFD` (VC6's Riscify), each block walked **backwards** |
+| which values | IL temps without a usable copy hint | the memory operand of an op with flag 0x400 in `0x107A0494` (seen: add, cmp/test, push of the call pops and args; c2scope's cl 13.10 list adds sub, and, or, xor, adc, sbb, inc, dec, neg, not, shifts, xchg; mov, lea, imul never) |
+| cursor | `0x1079D710`, reset to eax once per function, set past the register taken | `0x107AC2DC`, reset at every block (`@B`), set to the register of **every** call, split or not (`add esp,4` pops of calls, `push reg`, `cmp reg,reg` too) |
+| scan | eax, ecx, edx from the cursor; skip busy/conflicting; then first free of all seven | from the entry after the cursor over eax..ebp, first free register the function already uses (bit 0x10 of `0x107AC735[r*0x54]`, set by every pick), then any free |
+| shift propagates | to the end of the function, until a forced pick | within the block, upwards (to instructions above) |
+
+Raw lines: `@B block`, `@G reg= cur= op= line= ins= byte=` (GetReg `0x10729437` for instruction `ins`; byte=1 the
+byte retry), `@S reg= ins= line=` (the split itself). The hooks only add logging: 690 functions in 24 TUs gave
+identical bytes with the stock and the ranames C2 (`compile_tu` rebuilds ranames when `rapatch.py` gains hooks).
+

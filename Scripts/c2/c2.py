@@ -92,6 +92,10 @@ def setup(force=False):
                 shutil.copytree(os.path.join(C2, "stock"), os.path.join(C2, tree), symlinks=True)
                 os.remove(dll)
                 rapatch.build(os.path.join(STOCK, "VC98", "Bin", "C2.DLL"), dll)
+            elif not ranames_current(dll):     # rapatch.py gained hooks: swap the DLL in place
+                import rapatch
+                rapatch.build(os.path.join(STOCK, "VC98", "Bin", "C2.DLL"), dll + ".new")
+                os.replace(dll + ".new", dll)
         elif force or not os.path.exists(dll):
             r = subprocess.run([PY, os.path.join(SR, "Scripts", cmd[0]), *cmd[1:]], cwd=SR, env=ENV,
                                stdout=subprocess.DEVNULL)
@@ -102,10 +106,20 @@ def setup(force=False):
         link(os.path.join(STOCK, "Common"), os.path.join(t, "Common"))
 
 
-def compile_tu(tool, cpp):
-    """Compile cpp like match.py, with the tool's patched C2. Returns (log, asm, obj) paths."""
+def ranames_current(dll):
+    """Does the ranames C2.DLL have every log line of the current rapatch.py (the @G/@S Riscify lines came
+    later)?"""
+    import rapatch
+    data = open(dll, "rb").read()
+    return all(t.split("=")[0].encode() in data for k, t in rapatch.STRS if t.startswith("@"))
+
+
+def compile_tu(tool, cpp, fa="/FAs", outname=None):
+    """Compile cpp like match.py, with the tool's patched C2. Returns (log, asm, obj) paths.
+    fa: the listing flag (/FAsc adds offsets and code bytes); outname: the out/<name>/ dir (default: tool)."""
     tree = os.path.join(C2, TREES[tool][0] if tool in TREES else tool)
-    if not os.path.exists(os.path.join(tree, "VC98", "Bin", "C2.DLL")):
+    dll = os.path.join(tree, "VC98", "Bin", "C2.DLL")
+    if not os.path.exists(dll) or (tool == "ralog" and not ranames_current(dll)):
         if tool not in TREES:
             sys.exit(f"no build/c2/{tool}: build it with its gta2_re script in build/c2/_root (docs/c2_tools.md)")
         setup()
@@ -118,7 +132,7 @@ def compile_tu(tool, cpp):
     # one directory per tool and TU: parallel agents (who own different TUs) don't clobber
     # each other's logs; C2_OUT overrides it
     out = os.environ.get("C2_OUT") or os.path.join(
-        C2, "out", tool, os.path.splitext(os.path.basename(cpp))[0])
+        C2, "out", outname or tool, os.path.splitext(os.path.basename(cpp))[0])
     os.makedirs(out, exist_ok=True)
     log, asm, obj = (os.path.join(out, "last." + e) for e in ("log", "asm", "obj"))
     for f in (asm, obj):
@@ -129,7 +143,7 @@ def compile_tu(tool, cpp):
                WINEPATH=w(os.path.join(tree, "VC98", "Bin")) + ";" + w(os.path.join(STOCK, "Common", "MSDev98", "Bin")))
     with open(log, "wb") as fh:
         subprocess.run(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.CFLAGS,
-                        "/FAs", "/Fa" + w(asm), "/Fo" + w(obj), w(cpp)],
+                        fa, "/Fa" + w(asm), "/Fo" + w(obj), w(cpp)],
                        cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     data = open(log, "rb").read().replace(b"\r", b"")
     open(log, "wb").write(data)
