@@ -149,27 +149,28 @@ void C_diam_map::DrawPings_5C3420()
 }
 
 // 0x5C3660 — jump the view to the current ping and step back through the ring.
-// Only diff: the original saves edi in the prologue; ours shrink-wraps the
-// push/pop into the jump block (tried goto/if forms, reusing i, permute.py).
+// The jump block is written once per arm (VC6 cross-jumps the copies into one):
+// two edi-using blocks with no common single-exit region keep `push edi` in the
+// prologue, where one shared block got it shrink-wrapped.
 #ifndef MATCHED_NATIVE
-// W7-9: explicit `return` per arm, goto-done tail, a separate second index
-// local (function/block scope): edi push stays shrink-wrapped.
-// W8: wrapping `if (ping || f_1ac != -1)` and a duplicated dec tail per arm:
-// push edi still moves into the call block. Recommend park.
-WIP_FUNC(0x5C3660)
+MATCH_FUNC(0x5C3660)
 void C_diam_map::JumpPing_5C3660()
 {
     unsigned int i = b_18e;
-    if (!ping_on_1b0[i]) {
-        if (f_1ac == -1)
-            return;
-        b_18e = (unsigned char)f_1ac;
-        i = (unsigned char)f_1ac;
-    }
     if (ping_on_1b0[i]) {
         ((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
         i = b_18e;
         ((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
+    } else {
+        if (f_1ac == -1)
+            return;
+        b_18e = (unsigned char)f_1ac;
+        i = (unsigned char)f_1ac;
+        if (ping_on_1b0[i]) {
+            ((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
+            i = b_18e;
+            ((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
+        }
     }
     b_18e--;
     if (b_18e > 0x7f) {
