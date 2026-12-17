@@ -1521,3 +1521,43 @@ offsets, constants or calls). 6 real bugs, 56 codegen; each WIP comment now carr
   tables past the original's end, constant sign (`add -2`/`sub 2`/`lea [x-2]`), and call counts that
   move with tail merging/duplication/loop rotation (calls are now compared per callee; only a callee
   missing on one side is flagged). Flagged WIPs fell from 95 to 36.
+
+## Lessons from the close-WIP wave (2026-12-17)
+Three agents on the 128 WIPs at <= 20 instructions: 10 MATCH (6 of them parked: 0x577200, 0x43C1A0,
+0x5C3660, 0x5AC770, 0x482760, 0x4E1AC0; plus 0x433890, 0x460FC0, 0x503350, 0x5ACDD0), 9 closer, no
+forcing tricks, no logic bugs. Roughly 50 of the 128 were not reached.
+- **Count a path's round-robin picks, not only its bytes.** A store or value computed on one path takes
+  scratch picks even where the bytes look the same, shifting every later register:
+  - 0x482760: the `n == 0` path had its own `list->count = n; return;`; sharing the store
+    (`if (n == 0) Free(); else if (...) {...}`) removed one pick. A "dead" `lea r,[a+b]` next to loads
+    that use `[a+b]` directly means base and CSE'd sum got different registers: fix the phase, not
+    the spelling.
+  - 0x4E1AC0: a setcc argument `slot(f == 2)` takes one pick more than
+    `int x; if (f == 2) x = 1; else x = 0; slot(x);`.
+  - 0x527B60: storing a global in both arms instead of after the join restored the phase.
+  When `ralog -l` shows the pick cursor off by one, try join/split and setcc/if-else forms on the
+  statements before it.
+- **First function in a TU.** VC6 gives an early `return` its own inline epilogue only in the first
+  function compiled in a TU. The original options-screen TU starts with the ctor 0x503350; moving it
+  (and its view classes) to the top matched it with all 104 other MATCHes in the TU intact.
+- **Scope of an address-taken local controls store sinking.** An array whose address goes to a call
+  keeps its stores ahead of later pointer loads (alias edge) only when declared outside the block with
+  the stores. At function scope it also gets a new frame slot (0x577200); at the top of the enclosing
+  loop body it can reuse a dead param's slot (0x43C1A0, 0x43C410 7 -> 3).
+- **Shrink-wrapping runs before cross-jumping.** A block that uses a callee-saved register written once
+  per arm keeps the push at entry; VC6 merges the copies afterwards (0x5C3660, edi; same mechanism
+  open in 0x594C40 with two `return 1` blocks merging after `pop edi`).
+- **Named differences survive, single-use ones fold to lea.** `w = width - 2` read two or more times
+  keeps `sub 2; add l` (`sub 2; inc` for +1); single-use `width - 2 + l` becomes `lea`
+  (0x5AC770, 0x5ACDD0).
+- **An assignment inside a condition costs one slot ref**: `else if ((speed = x) > 2.0)` 4 refs,
+  `speed = x; if (speed > 2.0)` 3, enough to flip a slotlog tie (0x5ACDD0).
+- **Zero-extending a byte global from the register**: `color = g; int c = g;` gives the original's
+  `xor edx,edx; mov dl,al`; `int c = color` (memory local) reloads with `and 0xff` (0x527B60).
+- **Defining a copy first changes param load order**: `int t = id;` before the other locals moves the
+  param load to the top; then check with the what-if allocator whether only priority is left
+  (0x5539E0/0x553A80: pure priority, no natural lever yet).
+- **Re-check permuter edits against the original.** 0x5E7330's permuter swap of two loads cost 5
+  instructions in one loop (11 -> 6 when reverted); 0x5D5210/0x5DA7F0 had type-changing temps.
+- Open shared pattern (0x50A060, 0x48C240, 0x5A3E70): a field tested through the CSE temp, then a
+  register copy made and later reads going through the copy; ~10 spellings and what-if found no hit.
