@@ -3463,6 +3463,7 @@ int C_vt620A64::Step_470EA0(int* done)
 // W11 (108 -> 106): the 0x469E10 radius arg as a parenthesised member `(rk->radius_1c)`
 // instead of the `* 1.0` stand-in (same lever closed 0x470EA0's slips).
 // WIP: 70 instructions differ (was 74; permute: parenthesised dist subtraction expression; rejected inline_temp reading range_360 after Reset_471BE0 cleared it). Left: remaining register/scheduling differences.
+// WIP: 49 instructions differ (was 70; permute: inlined single-use temp r = range_360 for gain; restored neutral i increment and removed blank line). Left: register/scheduling differences.
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3490,10 +3491,9 @@ int C_vt620A64::AttackStep_4712D0(int* done)
             *done = 0;
             return 0;
         }
-        float r = range_360;
         Vector3 p = *(Vector3*)pos_354;
         Reset_471BE0();
-        M_46DEF0(0, p.x, p.z, r, 0);
+        M_46DEF0(0, p.x, p.z, range_360, 0);
         goto lost;
     }
     float dist = 3.4028235e38f;
