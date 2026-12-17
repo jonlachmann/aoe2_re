@@ -1172,6 +1172,7 @@ extern "C" int __cdecl sub_5FCC68(char* name);                          // remov
 #define S84(i) (P5CA(i)->score_84)
 #define O6C ((C_vt62C47C*)obj_6c)
 #pragma intrinsic(memset)
+// big-WIP wave 2026-12-17: the reported 118 is mostly the original's in-body switch tables (decoded as junk past 0x1F85; ours are stripped): only ~10 real instructions differ (the three spots above). pickwhatif --scan: no single rr shift helps (colour-pass, not phase).
 WIP_FUNC(0x5CA7E0)
 char C_TribeWorld::NewGame_5CA7E0(int a1, int a2)
 {

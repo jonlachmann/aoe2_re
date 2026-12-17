@@ -1571,6 +1571,7 @@ int C_TribeTechHelpScreen::Reset_4521E0()
         } \
     }
 // logic-check 2026-12-16: fields +0xc/+0x7c, imms 2/6 = bug fixed: chain-2 blocks 0x256..0x9b set rec->fc = 6 before BoxCount, 0xEC also rec->b7c = 2, and the 0x75 block marks 0xEC placed (original-game copy-paste bug, kept); ours had none of it (306 -> 315: the 6 sits in ebp, not ebx, same role swap as above)
+// big-WIP wave 2026-12-17: pickwhatif --at 4 --shift 1 (one more rr pick in the first TT4522 block) -> 111: the missing pick is the original's `mov ecx,edi; push ecx` copy of cur per block; no spelling found (`{ pv = v; f(pv) }`, `(T*)(int)v`: no change). The rest is the ebx/ebp role swap.
 WIP_FUNC(0x4522D0) // 2560 vs 2570 B: layout/calls right; orig keeps rec (chain 1) in ebx and prev (=0, chain 2) in ebp, ours swaps them; orig also passes block 2's prev as `mov ecx,edi; push ecx` after storing the first node to [esp+0x14] (ours: push edi), which shifts the scratch rotation (mov ecx,[ebx] / mov eax,[ebx]) of every later block. Tried one rec/prev var, block-local recs, prev=0 later, first as plain/volatile local, struct {count, first}
 int C_TribeTechHelpScreen::M_4522D0()
 {

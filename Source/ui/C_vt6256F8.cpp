@@ -284,6 +284,7 @@ typedef int (__cdecl *Sprintf2_4F3B70)(char*, char*);
 typedef int (__cdecl *Sprintf3_4F3B70)(char*, char*, int);
 typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
 #define REC hdr_ddc.players_5c4[slot]
+// big-WIP wave 2026-12-17: pickwhatif --scan best single shift @25-1 (type-3 sprintf, L369) -> 127; first phase break is already at L306, downstream of the p/slot colour swap above.
 WIP_FUNC(0x4F3B70)
 void C_vt6256F8::RefreshPlayers_4F3B70()
 {

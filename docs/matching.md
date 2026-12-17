@@ -1729,3 +1729,26 @@ shapes: vptr loads of a virtual call (4: 0x5A78A0, 0x58EA60, 0x5866B0, 0x401930,
 hidden picks right after an earlier vcall/call), the delta temp after a loop (2, "+1"), one byte load after a loop
 (+1), one `lea` buffer after a call (-1), one lea in an add/compare (-1). The vptr "-1 after a call" shape is the
 common open construct.
+
+## Lessons from the big-WIP wave (2026-12-17)
+Agent big_1 (21 WIPs > 100 instructions): 0x44F1D0 118 -> MATCH; no other list member moved (the rest are
+colour-pass, x87 scheduling or block-placement problems already described in their WIP notes).
+- **difflib inflates repeated blocks.** 0x44F1D0 has five near-identical resolution blocks; once one
+  instruction per block differs, SequenceMatcher pairs block 2 with block 3 and the distance jumps (the
+  uniform, correct source went 118 -> 293 while the multiset "structure" part fell 15 -> 5). The permuter's
+  earlier "gains" there (ternaries in two of the five blocks) only bought alignment. On repeated code,
+  compare block by block (same jump structure, same constants) before trusting the number.
+- **The original's in-body switch tables count as differences.** 0x5CA7E0's 118 is ~10 real instructions:
+  match.py strips our appended tables but decodes the original's (inside the catalog size) as junk.
+- **pickwhatif first, then the spelling.** On 0x44F1D0 `pickwhatif --at 182 --shift 2` gave 293 -> 37
+  before any source change; the window was one statement (`(*pp)->fill_bg_f4 = 1;`), and a block-scoped
+  `{ T* p = *pp; p->fill_bg_f4 = 1; }` removed exactly that pick (293 -> 21).
+- **`a = b; a += c;` gives the original's copy-then-add.** `ff08 = fe78 + fe74` with fe78 still live
+  compiled to `add edx,eax` (result merged into the dying fe74 register); the original's
+  `mov ecx,eax; add ecx,edx` came from `s->ff08 = s->fe78; s->ff08 += s->fe74;` (both operand orders match).
+- **A just-stored constant passed as an argument:** the original pushed the constant register for
+  `Set(..., 0x24, 0x24)` right after `fe58 = fe5c = 0x24` stores; passing the fields reloaded them. Use the
+  literal when the original's push is the constant's register.
+- autowhatif on 0x4AFAC0: forcing one named range's priority (text `x`, 123 -> 119) gives 103 -> 47; the
+  lever in source is still open. Slots shared by two lines' locals (text/text2 both at [esp+0x10]) are
+  liveness packing, not one variable: merging them made it worse (117).

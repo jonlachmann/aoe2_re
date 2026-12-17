@@ -502,6 +502,7 @@ void C_pnl_btn::DrawSelf_4AFAA0()
 // instead of the ternaries is worse (292 vs 282 diff lines).
 // logic-check 2026-12-16: imm -1 = codegen, fixed: the original inlines strlen (`or ecx,-1; repne scasb`); the `#pragma function(strlen)` after 0x4AF620 made ours call _strlen. Local `#pragma intrinsic(strlen)`: 254 -> 103
 #pragma intrinsic(strlen)
+// big-WIP wave 2026-12-17: autowhatif: forcing the text `x` range's priority 123 -> 119 gives 47 (pure colour order; no source lever found yet: block-scoped x/y for line 2, if/else cx/cy, reusing text/len for line 2 all 103-117).
 WIP_FUNC(0x4AFAC0)
 void C_pnl_btn::draw_4AFAC0()
 {
