@@ -39,6 +39,7 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // flag in that order (same 49 lines in that order); ralog: #0 prio 25 vs the
 // &flag_04 temp 24. `unsigned char* pf` / `int z` locals: 49.
 #ifndef MATCHED_NATIVE
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 29 -> 6: `cap_1c = count_18` written in both arms of the count > 0 test.
 WIP_FUNC(0x5BFD10)
 S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
 {
@@ -59,8 +60,10 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     if (count_18 > 0) {
         items_10 = (T5BF470**)operator new(count_18 * 4);
         order_14 = (int*)operator new(count_18 * 4);
+        cap_1c = count_18;
+    } else {
+        cap_1c = count_18;
     }
-    cap_1c = count_18;
     int i;
     for (i = 0; i < count_18; i++)
         items_10[i] = (T5BF470*)new Trig_5BEF80(fd, this);

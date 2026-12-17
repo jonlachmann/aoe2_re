@@ -1005,6 +1005,8 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 // +0xb080706 are junk decoded from the switch jump table after 0xbb8.
 #ifndef MATCHED_NATIVE
 extern int g_6542c0;
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 8 -> 2: Redraw_20(1) in both selection arms, the
+// `b95 < 2` exit breaks to the final return 1.
 WIP_FUNC(0x5DFF50)
 int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
 {
@@ -1211,11 +1213,12 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 if ((pick.obj->b36 & 1) && !(pick.obj->b36 & 8) && player_10c->nsel_24c > 1) {
                     player_10c->Unsel_4AD800();
                     player_10c->Add_4AD680(pick.obj, 1);
+                    Redraw_20(1);
                 } else {
                     player_10c->Unsel_4AD800();
                     player_10c->Sel_4AD5A0(pick.obj, 1);
+                    Redraw_20(1);
                 }
-                Redraw_20(1);
                 last_x_8bc = x;
                 last_y_8c0 = y;
             } else {
@@ -1268,7 +1271,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                         return 1;
                 }
                 if (pick.obj->kind_8->b95 < 2)
-                    return 1;
+                    break;
                 if (!map_110->b8ecd &&
                     player_10c->map_88->Vis_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
                     return 1;
@@ -1632,6 +1635,10 @@ extern int g_65e578;              // last clicked object id
 extern int g_772240;              // last click x
 extern int g_772244;              // last click y
 extern unsigned long g_77223c;    // last click time
+// WIP 2026-12-17 (Scripts/guided_search.py, blk 54 -> 1): `d < f158` arm first and the
+// `!a3` exit joined to the later `return 0` fixed every register; left: the original lays
+// the 0xBFB/picked arm after the big out-of-range block (ours right after the test: one
+// moved block, jump sizes shift by 6 bytes). The no-else spelling gives the same layout.
 WIP_FUNC(0x5E1470)
 int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
 {
@@ -1657,44 +1664,44 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
                 if (s && ((E5E2Obj*)s)->kind_8->kind_4 >= 0x46 && s->M_52BDA0()) {
                     E5E2Kind* sk = ((E5E2Obj*)s)->kind_8;
                     float d = s->Dist_52B460(o);
-                    if (!(d < sk->f158)) {
-                    if (d > sk->f134 && s->Range_118() == 0.0f) {
-                        {
-                            if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2)
-                                goto bad;
-                            char any = 0;
-                            for (short q = 0; q < count; q++) {
-                                if (list[q]->kind_8->b95 != 3)
-                                    goto bad;
-                                if (list[q]->kind_8->f134 > 0.0f)
-                                    any = 1;
-                            }
-                            if (out && any)
-                                goto bad;
-                            if (!player_10c->Mouse_a8((short*)&list, &count, 3, -1, -1, -1, 0, 0))
-                                goto bad;
-                            int ok = 0;
-                            void* buf = 0;
-                            for (short r = 0; r < count; r++) {
-                                short n2;
-                                player_10c->List_59E910(&buf, &n2, list[r]->kind_8->w10);
-                                if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
-                                    ok = 1;
-                                    g_6645c4->slot_004(0x6f, 1);
-                                    M_5C56B0(0, x, y, 0, 0);
-                                    break;
-                                }
-                            }
-                            if (buf)
-                                sub_5F90B0(buf);
-                            if (ok)
-                                return 1;
-                        }
-                        goto bad;
-                    }
-                    } else {
+                    if (d < sk->f158) {
                         g_6645c4->slot_017(0xbfb, player_10c->id_9c);
                         goto picked;
+                    } else {
+                        if (d > sk->f134 && s->Range_118() == 0.0f) {
+                            {
+                                if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2)
+                                    goto bad;
+                                char any = 0;
+                                for (short q = 0; q < count; q++) {
+                                    if (list[q]->kind_8->b95 != 3)
+                                        goto bad;
+                                    if (list[q]->kind_8->f134 > 0.0f)
+                                        any = 1;
+                                }
+                                if (out && any)
+                                    goto bad;
+                                if (!player_10c->Mouse_a8((short*)&list, &count, 3, -1, -1, -1, 0, 0))
+                                    goto bad;
+                                int ok = 0;
+                                void* buf = 0;
+                                for (short r = 0; r < count; r++) {
+                                    short n2;
+                                    player_10c->List_59E910(&buf, &n2, list[r]->kind_8->w10);
+                                    if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
+                                        ok = 1;
+                                        g_6645c4->slot_004(0x6f, 1);
+                                        M_5C56B0(0, x, y, 0, 0);
+                                        break;
+                                    }
+                                }
+                                if (buf)
+                                    sub_5F90B0(buf);
+                                if (ok)
+                                    return 1;
+                            }
+                            goto bad;
+                        }
                     }
                 }
             }
@@ -1724,14 +1731,16 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
         }
     }
     if (!a3)
-        return 0;
+        goto none;
     {
         for (short q = 0; q < count; q++)
             if (list[q]->kind_8->b95 != 3)
                 goto move;
     }
-    if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2)
+    if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2) {
+    none:
         return 0;
+    }
     if (!player_10c->Mouse_a8((short*)&list, &count, 3, -1, -1, -1, 0, 0))
         return 0;
     {

@@ -243,6 +243,7 @@ public:
     float range_44;               // +0x44
     void Start_53F670(char ok);
 };
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 93 -> 47: one Notify_40(0x77) after the IsHuman if/else instead of a copy per arm.
 WIP_FUNC(0x53F670)
 void C_vt628368_53F670::Start_53F670(char ok)
 {
@@ -287,13 +288,11 @@ void C_vt628368_53F670::Start_53F670(char ok)
         }
         T53F670Res* res = u->player_0c->res_a8;
         if (res->f10c <= 0.0f) {
-            if (u->player_0c->IsHuman_48F970() == 1) {
+            if (u->player_0c->IsHuman_48F970() == 1)
                 SetState_5C(0xb);
-                g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 1, 0, 0);
-            } else {
+            else
                 SetState_5C(0xd);
-                g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 1, 0, 0);
-            }
+            g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 1, 0, 0);
             return;
         }
         short tid = target_10->master_08->id_10;

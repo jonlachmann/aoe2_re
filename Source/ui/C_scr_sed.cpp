@@ -1622,6 +1622,7 @@ public:
 typedef int (__cdecl *SedSprintf0)(char* dst, const char* fmt);
 typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
 #ifndef MATCHED_NATIVE
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 14 -> 7: block-scoped `scn` pointer for the first SetName156c call.
 WIP_FUNC(0x507F10)
 void C_scr_sed::M_507F10(int tab)
 {
@@ -1906,7 +1907,7 @@ void C_scr_sed::M_507F10(int tab)
             }
             else
             {
-                field_eb4->scn_6c->SetName156c_4CE3C0(field_c08[0]->M_4B27A0());
+                { T514Scn* scn = field_eb4->scn_6c; scn->SetName156c_4CE3C0(field_c08[0]->M_4B27A0()); }
                 field_eb4->scn_6c->SetName164c_4CE400(field_c08[1]->M_4B27A0());
                 field_eb4->scn_6c->SetName172c_4CE440(field_c08[2]->M_4B27A0());
                 field_eb4->scn_6c->SetName180c_4CE480(field_c08[3]->M_4B27A0());

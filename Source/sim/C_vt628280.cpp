@@ -313,6 +313,7 @@ public:
     char Update_53ECA0();
 };
 // WIP: 47 instructions differ (was 52; permute: parenthesised Get_5EA420 negation and replaced return 0 with break in case 6 guard, equivalent to final return 0). Left: remaining register/scheduling differences.
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 9 -> 1: case 11 ends with `break` (shared final return 0); left: which SetState arm keeps the inline `xor al,al; ret` tail (6 vs 8).
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {
@@ -335,7 +336,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
         if (unit_08->AI_52BDA0())
             unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
         SetState_5C(0xd);
-        return 0;
+        break;
     case 4:
         if (!target_10) {
             if (unit_08->AI_52BDA0())

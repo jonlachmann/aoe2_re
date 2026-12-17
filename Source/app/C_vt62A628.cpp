@@ -211,6 +211,7 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // disjuncts, p1 == f30 order: no change.
 // WIP: 111 instructions differ (was 115; permute: break->return 2 in the reset case, equivalent since switch is followed by return 2). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/2 = codegen: +0x50505/+0x5050505 are our switch byte-index table disassembled past the body end (original catalog size excludes its tables); case mapping unchanged
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 61 -> 40: the y coordinate converted inline in the Get_5DDB50 call (no `y` local).
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
@@ -219,8 +220,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         S62AObj* o = ((S62AUnit*)field_04)->owner_0c->world_8c->Get_5EA420(field_34);
         if (o != 0) {
             int x = (int)o->x_38;
-            int y = (int)o->y_3c;
-            if (((S62AUnit*)field_04)->owner_0c->map_88->Get_5DDB50(x, y) == 0xf)
+            if (((S62AUnit*)field_04)->owner_0c->map_88->Get_5DDB50(x, (int)o->y_3c) == 0xf)
                 return 2;
         }
         ((C_vt61D890*)this)->F_416D20();

@@ -3115,6 +3115,7 @@ void Cv_5A02F0::MakeAi_5A02F0()
 // The volatile can't stay in a MATCH body anyway; park candidate.
 #include "sim/C_vt629C38.hpp"
 #include "sim/C_vt629AB0.hpp"
+// WIP 2026-12-17 (Scripts/guided_search.py) blk 43 -> 15: the AI-status sprintf jumps to the shared `return lines_106c[0]` (done:), `task` read before units/type.
 WIP_FUNC(0x5A0640)
 char* C_vt62B5A0::Status_5A0640(int line)
 {
@@ -3142,10 +3143,11 @@ char* C_vt62B5A0::Status_5A0640(int line)
             sprintf_5FCE14(lines_106c[0], "No selected AI group:  CurCP=%d, AveUAms=%3d, LastUAms=%3d, UA=%s.",
                            world_8c->player_11c, ave, last,
                            ((TB5View40E4*)((char*)ai + 0x40E4))->StepName_573680());
-            return lines_106c[0];
+            goto done;
         }
         if (view_1068->group_41d4 == 0) {
             strcpy(lines_106c[0], "No selected AI group, curCP=-1.");
+        done:
             return lines_106c[0];
         }
         char buf[0x100];
@@ -3157,9 +3159,9 @@ char* C_vt62B5A0::Status_5A0640(int line)
         if (view_1068->group_41d4->f_fc != -1)
             t = world_8c->Get_5EA420(view_1068->group_41d4->f_fc);
         int id = view_1068->group_41d4->id_40;
+        int task = view_1068->group_41d4->sub_f8;
         int units = view_1068->group_41d4->count_f0;
         int type = view_1068->group_41d4->type_48;
-        int task = view_1068->group_41d4->sub_f8;
         sprintf_5FCE14(lines_106c[0], "AIGroup ID=%d: Type=%d (%s), %d Units, Action=%d (%s), ",
                        id, type, view_1068->group_41d4->TypeName_570710(), units, task,
                        view_1068->group_41d4->TaskName_570AF0());
