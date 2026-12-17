@@ -2367,14 +2367,12 @@ void C_vt6213C0::RemoveAt_482670(M6213List* list, int i)
 
 // 0x482760 — remove u from a tile's object list; moves the list to the
 // next smaller size class when its length crosses a class boundary.
-// WIP: one byte short. The original loads the class-table bytes as
-// [t+n] / [t+n+1] with a dead `lea eax,[t+n]`; ours forms t+n once (`add`)
-// and loads [eax]/[eax+1]. Tried t[n]/t[n+1] via a local, &t[n] pointer,
-// unsigned char n, int temporaries, m = n-1 with t[m]/t[n], if/else join.
+// One `list->count = n` store shared by the n == 0 and class-change paths: a
+// separate store in the n == 0 return took one more round-robin pick, so the
+// class table base landed in eax (t+n as `add eax`) instead of edx (the
+// original's `lea eax,[edx+ebx]` with the loads folded to [edx+ebx]).
 #pragma intrinsic(memcpy)
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W5-04: (cls+1)[n], *(cls+n+1), inline Same/Diff(&cls[n]) helpers, casts, permute: no change.
-WIP_FUNC(0x482760)
+MATCH_FUNC(0x482760)
 void C_vt6213C0::Remove_482760(M6213List* list, M6213Unit* u)
 {
     int n = list->count;
@@ -2393,10 +2391,7 @@ found:
             items[i] = items[n];
         if (n == 0) {
             Free_4829B0(&pools[cls], (void**)items);
-            list->count = (unsigned char)n;
-            return;
-        }
-        if (cls_8f00[n] != cls_8f00[n + 1]) {
+        } else if (cls_8f00[n] != cls_8f00[n + 1]) {
             M6213Unit** nw = (M6213Unit**)Alloc_482920(cls - 1);
             memcpy(nw, items, n * 4);
             Free_4829B0(&pools[cls], (void**)items);
