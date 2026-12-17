@@ -1106,13 +1106,16 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
 // c = n;`, dead `p = 0`/`c = 0` initialisers, `p != 0` return, operator new.
 // W8 (ralog: c prio 31 w16 > p prio 23 w10): n reused as c, `c = n` init,
 // while loop, `return (int)p`: still c->edi. Recommend park.
-WIP_FUNC(0x440A20)
+// prio scan 2026-12-17: c prio 31 -> 23 (tie behind p) matched; lever: no
+// read-modify of c (compare cap+32 itself, c = n written in both arms).
+MATCH_FUNC(0x440A20)
 int S440A20::Grow_440A20(int n)
 {
     int c;
     if (n >= cap_0c) {
-        c = cap_0c + 32;
-        if (c <= n)
+        if (cap_0c + 32 > n)
+            c = cap_0c + 32;
+        else
             c = n;
     } else
         c = n;
