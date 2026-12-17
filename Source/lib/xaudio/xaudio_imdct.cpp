@@ -292,6 +292,10 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
 // original's (p15+p11 shared by new_v[9]/[11]), so the body stays generated.
 // Generated: out0 = current buffer + bo, out1 = the other buffer + bo.
 // WIP: 1531 instructions differ (was 1683; permute: moved tm_* declarations before assignments (candidate 999 compile-fail had assignments before declarations), paren removes tm10/tm7c sums, paren adds out1[224]/out1[112] kept for gain, pad1 kept for gain, comm swap restored; cleaned tmp1 (removal 1532->1531)). Left: register/scheduling differences.
+// logic-check 2026-12-17: +0xc0/+0x140/+0x1c0/+0x240/+0x2c0/+0x340/+0x3c0
+// field flags are false positives from the original-size cutoff: the same
+// stores appear in ours at 0xdad..0xe68, past the original 3423-byte cutoff
+// (0xd5f) because our body is longer.
 // WIP: 1474 instructions differ (was 1531; permute: paren additions in[3]/in[22]/negative outputs/expressions kept for gain; cleaned neutral pad2, tmp1, comm swap out1[48]). Left: register/scheduling differences.
 WIP_FUNC(0x5F1F20)
 void __cdecl XaDct64_5F1F20(XiSynth* s)
