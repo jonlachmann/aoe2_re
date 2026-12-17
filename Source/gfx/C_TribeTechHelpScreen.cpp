@@ -2277,7 +2277,12 @@ void C_TribeTechHelpScreen::MarkDoneRows_455590()
 
 // 0x4556E0 — split every "line1\nline2" label of the columns (+0x9C) and of
 // the row cells (+0x84) into its two line buffers.
-WIP_FUNC(0x4556E0) // ~109 diff lines: logic/layout right; orig keeps this in ebx and the cell offset in ebp with extra induction vars (permute.py: no gain)
+// logic-check 2026-12-17: callee flag was a real logic bug; original calls
+// strncat (0x5FED10) twice for the p != 0 line1 copies, ours called strncpy
+// (0x5FCB40); fixed to strncat (obj now relocates _strncat at both calls).
+// WIP: 85 instructions differ: logic/layout right; orig keeps this in ebx and
+// the cell offset in ebp with extra induction vars.
+WIP_FUNC(0x4556E0)
 void C_TribeTechHelpScreen::SplitLabels_4556E0()
 {
     int i;
@@ -2287,7 +2292,7 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
             if (p == 0) {
                 strcpy(cols_7fc[i].line1_114, cols_7fc[i].name_9c);
             } else {
-                strncpy(cols_7fc[i].line1_114, cols_7fc[i].name_9c, p - cols_7fc[i].name_9c);
+                strncat(cols_7fc[i].line1_114, cols_7fc[i].name_9c, p - cols_7fc[i].name_9c);
                 strcpy(cols_7fc[i].line2_18c, p + 1);
             }
         }
@@ -2300,7 +2305,7 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
                     if (p == 0) {
                         strcpy(rows_804[i].cell[g][k].line1_104, rows_804[i].cell[g][k].name_8c);
                     } else {
-                        strncpy(rows_804[i].cell[g][k].line1_104, rows_804[i].cell[g][k].name_8c, p - rows_804[i].cell[g][k].name_8c);
+                        strncat(rows_804[i].cell[g][k].line1_104, rows_804[i].cell[g][k].name_8c, p - rows_804[i].cell[g][k].name_8c);
                         strcpy(rows_804[i].cell[g][k].line2_17c, p + 1);
                     }
                 }
