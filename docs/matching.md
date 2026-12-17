@@ -1683,6 +1683,35 @@ must come from the in-step statement itself or the original made two hidden pick
 | 0x4C0F90 / 0x4C1240 | no rr break; one split load differs | - | split/SIB (matches the parked SIB key note) |
 | control: 0x4E1AC0 with `slot_10(f == 2)` | break right after that statement, -1, the in-step setcc picks listed, first spelling "if/else into a local" | the matched if/else form | 4 -> MATCH (known) |
 
+**The goto-join trick (0x5866B0, commit 30d7650d, 2026-12-17).** To supply hidden rr picks where the window
+between the last in-step pick and the break holds none of ours, duplicate the tail statement(s) the arm executes
+anyway at the end of that arm and jump to a label placed after the surviving copy:
+
+```c
+    if (cond) {
+        A();
+        V_54(1);
+        V_1C(n);          // duplicate of the tail the path executes anyway
+        goto done2;
+    } else {
+        ...
+    }
+    V_1C(n);              // surviving copy (shared tail)
+done2:
+    return 2;
+```
+
+VC6 cross-jumps the two identical copies away (no code-size change, layout preserved), but the vptr pick (or
+whatever rr pick) of the dead copy is allocated *before* cross-jumping and still advances the round-robin
+cursor. That is the hidden pick pickwhatif saw. The copies must allocate to the same registers to cross-jump:
+a single statement at the end of an arm whose operands don't depend on the arm's locals is ideal; a copy that
+picks a different register from the surviving copy breaks the merge (see 0x5A78A0's earlier per-arm
+`Refresh(); SetRedraw(1); return;` attempt, 2 -> 8). The label goes after the surviving copy so the join is
+plain C and the logic is unchanged. Template diff: `git show 30d7650d` (0x5866B0: then-arm `V_1C(n); goto
+done2;`, label `done2:` after the shared `V_1C(n);`, pick at `V_E8` drops -1, 14 -> MATCH). Variants worth
+trying: duplicate the target call or the call right before it in each branch/early-exit path; duplicate two
+statements; put the copy before a `return`; combine on two paths for two hidden picks.
+
 Verdicts: pickdiff names the statement window and separates rr phase breaks (6 of 11) from colour, busy-set and
 split-load diffs (5 of 11), which earlier park notes had all filed as "one pick off". The table gave no new match:
 on the five real phase breaks the window either holds no pick of ours (0x5A78A0, 0x5866B0, 0x58EA60, 0x45BFD0: the
