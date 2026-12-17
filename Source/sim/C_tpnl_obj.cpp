@@ -669,6 +669,7 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 // if/else arms, o arms) don't add one.
 // W10: ternary f858 (worse, 13), parent local + named Contains_CC arg (no change).
 // pickwhatif 2026-12-17: only rr cursor -1 just before the SetRedraw_20 vptr (pick 5) matches: two hidden rr picks after the Contains_CC args (pure count).
+// WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 2 (baseline), no drop. Early-exit tail copies merge when registers match (f1d8==7 goto join, 2) but surviving SetRedraw stays edx not eax; two early exits get eax but leave an extra edx copy (9); other arm/full-tail/if-else copies 8-17, combo 33.
 WIP_FUNC(0x5A78A0)
 void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 {

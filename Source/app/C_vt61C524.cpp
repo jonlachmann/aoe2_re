@@ -1360,6 +1360,7 @@ public:
 // (cursor 1), so SetState(0xE) gets edx; orig needs cursor 0 there. Rule-1
 // split of the outer case 4/5/11 bodies: 303 (copies are not merged back).
 // pickwhatif 2026-12-17: only rr cursor -1 just before the SetState(0xE) vptr (pick 54) matches: one rr pick fewer after the Poll_10 vptr (pure count).
+// WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 5 (baseline), no drop. Case-4 target SetState(0xE) copies fix the pick (orig eax) but leave a visible branch/call (9-13); V_170 tail copy merges away yet duplicate SetState stays visible (9); dead-path copy 10; locals 36.
 WIP_FUNC(0x401930)
 char C_vt61C524::Update_401930()
 {

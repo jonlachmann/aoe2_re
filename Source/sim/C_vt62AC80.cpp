@@ -98,6 +98,7 @@ public:
 // (cursor 1 at the first Show; orig needs 0, i.e. one rr pick fewer there or
 // two more). world local (34), world + obj locals (57), `== 0` (17): no hit.
 // pickwhatif 2026-12-17: rr cursor -1 just before the first Show_14 vptr (pick 10) alone matches, Font colours included (pure count).
+// WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 17 (baseline), no drop. Inverted/no-Show tail copies shift Show vptrs but copies do not merge and the extra block swaps colored p_810/p_804 registers (43-91); full-tail if/else variants 43-46.
 WIP_FUNC(0x58EA60)
 C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     : B58EA60_4B0F30("Objective Dialog")
