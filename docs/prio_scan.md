@@ -8,13 +8,13 @@ single matched. Distances are match.py's blk (flat in parentheses) of the TU as 
 `prio a -> b` = the range's priority before -> the forced value nearest to it that gives the best
 distance; `[lo..hi]` = the forced values that give it. A temp is named by kind and defining line.
 
-Scanned 127 WIPs (2026-12-17..2026-12-17); worker time 3.1 h, 42330 compiles.
+Scanned 166 WIPs (2026-12-17..2026-12-17); worker time 5.6 h, 53922 compiles.
 
 | verdict | meaning | registers | other | total |
 |---|---|---:|---:|---:|
-| match | one forced priority (or a pair) gives distance 0: a pure colour-order problem | 13 | 0 | 13 |
+| match | one forced priority (or a pair) gives distance 0: a pure colour-order problem | 12 | 0 | 12 |
 | closer | the best forced order cuts blk by 30% or more | 30 | 0 | 30 |
-| no | no single or pair re-ordering helps much: not (only) colour order | 82 | 2 | 84 |
+| no | no single or pair re-ordering helps much: not (only) colour order | 83 | 41 | 124 |
 
 ## match
 
@@ -25,7 +25,6 @@ Scanned 127 WIPs (2026-12-17..2026-12-17); worker time 3.1 h, 42330 compiles.
 | 0x52B110 | sim/C_vt627094.cpp | P | registers | o@L2213 | `if (o) {` | 26 -> 24 [12..24] | - | 8 (8) -> 0 |
 | 0x5CF1F0 | engine-late/C_vt62C9CC.cpp | P | registers | pl@L2956 | `T5C9E10Player** pl = (T5C9E10Player**)players_4c;` | 36 -> 37 [37..59] | - | 8 (8) -> 0 |
 | 0x440A20 | gfx/free_gfx.cpp |  | registers | c@L1114 | `c = cap_0c + 32;` | 31 -> 23 [17..23] | - | 10 (10) -> 0 |
-| 0x57D850 | sim/C_vt629C5C.cpp | P | registers | p@L4330 | `T57D850Pt* p = (T57D850Pt*)a;` | 59 -> 62 [31..63] | - | 10 (10) -> 0 |
 | 0x4B5320 | ui/C_pnl_inp.cpp | P | registers | s@L661 | `char* s = src;` | 59 -> 55 | - | 12 (12) -> 0 |
 | 0x52E380 | sim/C_vt627428.cpp | P | registers | temp@L4361 | `for (int i = 0; i < 4; i++) {` | 44 -> 39 [8..39] | - | 19 (30) -> 0 |
 | 0x518C20 | ui/C_scr_sed.cpp |  | registers | e@L8544 | `if (!e)` | 86 -> 109 [109..474] | - | 33 (30) -> 0 |
@@ -76,29 +75,68 @@ range's order, or not in colour order at all (slots, rr picks, layout).
 
 | WIP | TU | parked | triage | best range | prio before -> forced | blk before -> best | rows/passes |
 |---|---|---|---|---|---|---|---|
+| 0x4FF020 | ui/C_vt6258F8.cpp | P | structure | temp@L3902 | 30 -> 29 | 1 -> 1 | 41/1 |
+| 0x53ECA0 | sim/C_vt628280.cpp |  | structure | temp@L427 | 32 -> 31 | 1 -> 1 | 46/1 |
+| 0x5E1470 | engine-late/C_vt62D080.cpp |  | order | temp@L1750 | 96 -> 95 | 1 -> 1 | 48/1 |
+| 0x411D20 | sim/C_cluster_411D20.cpp | P | order | temp@L49 | 42 -> 41 | 2 -> 2 | 11/1 |
 | 0x412C30 | app/C_vt61D890.cpp | P | registers | o@L269 | 52 -> 51 | 2 -> 2 | 51/1 |
 | 0x4356F0 | game/C_vt61E328.cpp | P | registers | temp@L736 | 36 -> 35 | 2 -> 2 | 12/1 |
+| 0x43FAC0 | game/free_game.cpp | P | order | temp@L403 | 64 -> 63 | 2 -> 2 | 35/1 |
 | 0x442190 | gfx/C_cluster_4412B0.cpp | P | registers | temp@L628 | 52 -> 51 | 2 -> 2 | 12/1 |
+| 0x447E00 | ui/C_TRIBE_Screen_Options.cpp | P | order | temp@L765 | 220 -> 219 | 2 -> 2 | 73/1 |
 | 0x45BFD0 | gfx/C_vt6203EC.cpp | P | registers | temp@L380 | 60 -> 59 | 2 -> 2 | 11/1 |
+| 0x495AD0 | ui/Path_496480.cpp | P | slots | temp@L807 | 107 -> 106 | 2 -> 2 | 49/1 |
+| 0x49F1C0 | ui/C_cluster_49B030.cpp | P | order | no colour rows (no live ranges) | - | 2 -> 2 | ?/? |
+| 0x4B1E60 | ui/C_pnl_lst.cpp | P | order | temp@L775 | 72 -> 71 | 2 -> 2 | 95/1 |
 | 0x520170 | sim/C_cluster_5200F0.cpp | P | registers | this@L92 | 169 -> 168 | 2 -> 2 | 25/1 |
+| 0x52C930 | sim/C_vt627428.cpp | P | order | a5@L97 | 32 -> 33 | 2 -> 2 | 10/1 |
+| 0x52CB90 | sim/C_vt627428.cpp | P | order | a5@L382 | 32 -> 33 | 2 -> 2 | 9/1 |
+| 0x52CD90 | sim/C_vt627428.cpp | P | order | #-1@L462 | 21 -> 20 | 2 -> 2 | 9/1 |
+| 0x536450 | sim/C_vt627428.cpp | P | slots | tx@L3785 | 216 -> 217 | 2 -> 2 | 10/1 |
+| 0x575F30 | sim/C_vt629C5C.cpp | P | order | temp@L1430 | 36 -> 35 | 2 -> 2 | 17/1 |
 | 0x5782D0 | sim/C_vt629C5C.cpp |  | registers | u@L2540 | 28 -> 27 | 2 -> 2 | 10/1 |
+| 0x5A2800 | sim/C_vt62B5A0.cpp |  | structure | e@L4090 | 166 -> 165 | 2 -> 2 | 51/1 |
+| 0x5A4E90 | sim/C_vt62B5A0.cpp | P | structure | n@L5273 | 48 -> 47 | 2 -> 2 | 22/1 |
+| 0x5C42D0 | sim/C_diam_map.cpp |  | structure | temp@L580 | 128 -> 127 | 2 -> 2 | 60/1 |
+| 0x5DFF50 | engine-late/C_vt62D080.cpp | P | structure | y@L1061 | 103 -> 104 | 2 -> 2 | 69/1 |
 | 0x4C3110 | ui/C_vt62388C.cpp | P | registers | x@L98 | 176 -> 177 | 3 -> 3 | 19/1 |
 | 0x4DF6B0 | ui/C_scr_game.cpp | P | registers | changed@L3192 | 12 -> 9 | 3 -> 3 | 6/1 |
+| 0x5199A0 | ui/C_scr_sed.cpp | P | order | temp@L8970 | 36 -> 35 | 3 -> 3 | 14/1 |
+| 0x52F320 | sim/C_vt627428.cpp | P | order | temp@L1922 | 76 -> 72 | 3 -> 3 | 7/1 |
+| 0x56E5E0 | sim/C_vt629B74.cpp | P | structure | p@L324 | 46 -> 47 | 3 -> 3 | 48/1 |
+| 0x57D850 | sim/C_vt629C5C.cpp | P | structure | j@L4359 | 62 -> 61 | 3 -> 3 | 22/1 |
+| 0x5AEAA0 | sim/C_vt62C064.cpp | P | order | rows@L757 | 30 -> 29 | 3 -> 3 | 15/1 |
+| 0x5D1D70 | engine-late/C_cluster_5C30C0.cpp | P | order | temp@L1351 | 31 -> 32 | 3 -> 3 | 14/1 |
 | 0x44E450 | gfx/C_vt61FD48.cpp | P | registers | temp@L516 | 74 -> 73 | 4 -> 4 | 33/1 |
+| 0x47ED40 | ui/C_vt6213C0.cpp | P | slots | x0@L1652 | 19 -> 20 | 4 -> 4 | 12/1 |
+| 0x54B9D0 | sim/C_vt6291AC.cpp | P | structure | temp@L613 | 32 -> 31 | 4 -> 4 | 23/1 |
+| 0x58D4E0 | sim/C_vt62AAE0.cpp | P | structure | local@L1798 | 194 -> 195 | 4 -> 4 | 26/1 |
+| 0x5AF320 | sim/C_vt62C064.cpp |  | structure | temp@L1108 | 120 -> 119 | 4 -> 4 | 19/1 |
+| 0x5D1F50 | engine-late/C_view.cpp | P | order | temp@L224 | 40 -> 39 | 4 -> 4 | 12/1 |
+| 0x5D6140 | engine-late/C_view.cpp |  | order | temp@L2752 | 192 -> 191 | 4 -> 4 | 68/1 |
+| 0x43E480 | game/C_vt61E8A0.cpp | P | order | p@L2665 | 43 -> 42 | 5 -> 5 | 19/1 |
+| 0x4C9C30 | ui/C_vt623A5C.cpp | P | structure | temp@L159 | 352 -> 351 | 5 -> 5 | 41/1 |
 | 0x52A460 | sim/C_vt627094.cpp | P | registers | temp@L1767 | 36 -> 35 | 5 -> 5 | 9/1 |
 | 0x546CC0 | sim/C_vt628B7C.cpp | P | registers | temp@L323 | 72 -> 71 | 5 -> 5 | 27/1 |
+| 0x594C40 | sim/C_cluster_5942E0.cpp | P | structure | temp@L670 | 31 -> 32 | 5 -> 5 | 5/1 |
 | 0x5D1B90 | engine-late/C_cluster_5C30C0.cpp | P | registers | v@L1267 | 32 -> 31 | 5 -> 5 | 13/1 |
 | 0x5D1C80 | engine-late/C_cluster_5C30C0.cpp | P | registers | v@L1305 | 32 -> 31 | 5 -> 5 | 13/1 |
 | 0x427600 | game/C_global_66451C.cpp | P | registers | temp@L1093 | 60 -> 59 | 6 -> 6 | 78/1 |
 | 0x47E0D0 | ui/C_vt6213C0.cpp |  | registers | temp@L1161 | 192 -> 191 | 6 -> 6 | 45/1 |
+| 0x48C240 | ui/C_vt621A28.cpp | P | structure | n@L117 | 20 -> 18 | 6 -> 6 | 6/1 |
 | 0x49ADD0 | ui/free_ui.cpp | P | registers | - | - | 6 -> 6 | 1/1 |
+| 0x528570 | sim/C_vt627094.cpp | P | order | x@L1010 | 122 -> 123 | 6 -> 6 | 16/1 |
 | 0x5539E0 | sim/C_cluster_456360.cpp | P | order | id@L917 | 22 -> 20 | 6 -> 6 | 4/1 |
 | 0x553A80 | sim/C_cluster_456360.cpp | P | order | id@L940 | 22 -> 20 | 6 -> 6 | 4/1 |
 | 0x5A3E70 | sim/C_vt62B5A0.cpp | P | registers | i@L4798 | 17 -> 16 | 6 -> 6 | 6/1 |
+| 0x5BFD10 | sim/S5BFCC0.cpp | P | order | temp@L60 | 48 -> 46 | 6 -> 6 | 11/1 |
 | 0x5D45E0 | engine-late/C_view.cpp | P | registers | temp@L1731 | 72 -> 73 | 6 -> 6 | 10/1 |
 | 0x5E7330 | engine-late/C_vt62D238.cpp | P | registers | temp@L2791 | 104 -> 103 | 6 -> 6 | 47/1 |
 | 0x4BA6E0 | ui/C_pnl_inp.cpp | P | registers | nn@L1812 | 128 -> 124 | 7 -> 7 | 8/1 |
 | 0x52AB60 | sim/C_vt627094.cpp | P | registers | hi@L2018 | 48 -> 47 | 7 -> 7 | 8/1 |
+| 0x54FED0 | sim/C_vt6295D8.cpp | P | order | k@L201 | 40 -> 24 | 7 -> 7 | 7/1 |
+| 0x595FC0 | sim/C_vt62B024.cpp |  | structure | temp@L296 | 32 -> 31 | 7 -> 7 | 17/1 |
+| 0x403A40 | app/C_vt61C800.cpp | P | structure | temp@L89 | 32 -> 31 | 8 -> 8 | 13/1 |
 | 0x4C0F90 | ui/C_vt6237E0.cpp | P | registers | temp@L273 | 96 -> 95 | 9 -> 9 | 26/1 |
 | 0x4C1240 | ui/C_vt6237E0.cpp | P | registers | temp@L362 | 64 -> 63 | 9 -> 9 | 16/1 |
 | 0x5AAD10 | sim/C_tpnl_obj.cpp |  | registers | temp@L2101 | 42 -> 41 | 10 -> 10 | 39/1 |
@@ -152,6 +190,7 @@ range's order, or not in colour order at all (slots, rr picks, layout).
 | 0x47E630 | ui/C_vt6213C0.cpp |  | registers | temp@L1234 | 384 -> 383 | 101 -> 101 | 37/1 |
 | 0x51A2E0 | ui/C_scr_sed.cpp |  | registers | temp@L9459 | 116 -> 115 | 102 -> 102 | 217/1 |
 | 0x5D46C0 | engine-late/C_view.cpp |  | registers | temp@L1804 | 72 -> 103 | 129 -> 104 | 66/1 |
+| 0x445AC0 | gfx/free_gfx.cpp |  | registers | d@L570 | 51 -> 39 | 132 -> 113 | 39/1 |
 | 0x568DA0 | sim/C_cluster_55FA40.cpp |  | registers | y@L5894 | 256 -> 176 | 200 -> 168 | 97/1 |
 | 0x417A40 | app/C_vt61D890.cpp |  | registers | p@L3244 | 23 -> 22 | 223 -> 204 | 96/1 |
 | 0x47A080 | ui/C_vt620C7C.cpp |  | registers | el@L739 | 72 -> 71 | 228 -> 228 | 78/1 |
@@ -160,6 +199,10 @@ range's order, or not in colour order at all (slots, rr picks, layout).
 | 0x5D8B30 | engine-late/C_view.cpp |  | registers | bl@L3159 | 244 -> 243 | 254 -> 254 | 82/1 |
 | 0x46B270 | gfx/C_vt620A64.cpp |  | registers | temp@L659 | 152 -> 44 | 274 -> 252 | 42/1 |
 | 0x4522D0 | gfx/C_TribeTechHelpScreen.cpp |  | registers | prev@L1581 | 71 -> 67 | 315 -> 232 | 61/1 |
+
+Since the scan: 0x440A20 (MATCH).
+
+Forced compiles whose log did not show the forced priority (dropped): 1076 of 53922.
 
 ## Applied: directed search (`guided_search.py --prio`)
 
