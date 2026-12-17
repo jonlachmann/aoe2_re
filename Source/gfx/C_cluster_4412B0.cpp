@@ -171,6 +171,7 @@ int C_cluster_4412B0::Init_441300()
     } \
     { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_66A488 = ch_; } \
     g_66A488++;
+// guided search 2026-12-17: blk 48 -> 42 via arm 1 of the if at L186: copy 1 tail stmt(s) (L195) + goto
 WIP_FUNC(0x441330)
 extern "C" int F_441330(int code, int n)
 {
@@ -187,12 +188,15 @@ extern "C" int F_441330(int code, int n)
                 g_66A480 += 2;
                 PUTBYTE_441330(g_66A484);
                 PUTBYTE_441330((unsigned int)g_66A484 >> 8);
+                g_6696f0 -= 16;
+                goto gs_j156;
             } else {
                 unsigned short w = (unsigned short)g_66A484;
                 *(unsigned short*)g_66A488 = w;
                 g_66A488 += 2;
             }
             g_6696f0 -= 16;
+            gs_j156: ;
             g_66A484 = (unsigned int)g_66A484 >> 16;
             return 0;
         }
