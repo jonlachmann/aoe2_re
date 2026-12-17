@@ -12815,7 +12815,7 @@
   "size": 1376,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/C_global_66451C.cpp"
   ],
@@ -21130,7 +21130,7 @@
   "size": 399,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/C_TribeTechHelpScreen.cpp"
   ],
@@ -30573,7 +30573,7 @@
   "size": 429,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/C_cluster_46A700.cpp"
   ],

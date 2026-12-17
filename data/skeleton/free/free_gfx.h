@@ -137,7 +137,7 @@ void TribeTechHelpScreen::draw_lines();  // size 2110, calls 3, wip, module ui
 void TribeTechHelpScreen::draw_highlight();  // size 1388, calls 4, wip, module ui
 void sub_459090();  // size 597, calls 2, wip, module gfx
 void sub_459310();  // size 239, calls 0, wip, module gfx
-void sub_459C90();  // size 399, calls 0, wip, module gfx
+void sub_459C90();  // size 399, calls 0, matched, module gfx
 void sub_459E20();  // size 939, calls 3, wip, module gfx
 void sub_45A1D0();  // size 820, calls 0, wip, module gfx
 void sub_45A5E0();  // size 132, calls 2, matched, module gfx

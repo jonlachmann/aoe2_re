@@ -16415,7 +16415,7 @@
   "slot_classes": [],
   "module": "game",
   "region": "game",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/game/C_global_66451C.cpp"
  },
  {
@@ -25773,7 +25773,7 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
  },
  {
@@ -36353,7 +36353,7 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/C_cluster_46A700.cpp"
  },
  {

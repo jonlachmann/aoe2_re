@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6691 |
-| wip | 343 |
+| matched | 6694 |
+| wip | 340 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -335,7 +335,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_465940` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_468560` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_469D80` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_46A700` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_46A700` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_46AED0` | this-edge component with no rooted object identity | 4 | 3 | 1 |
 | `C_cluster_46BE70` | this-edge component with no rooted object identity | 7 | 7 | 0 |
 | `C_cluster_46BF90` | this-edge component with no rooted object identity | 14 | 14 | 0 |
@@ -599,8 +599,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | app | 299 | 294 | 5 | 0 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 271 | 11 | 0 |
-| game | 424 | 407 | 17 | 0 |
-| gfx | 380 | 351 | 29 | 0 |
+| game | 424 | 408 | 16 | 0 |
+| gfx | 380 | 352 | 28 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
 | sim | 1211 | 1145 | 66 | 0 |
 | ui | 1160 | 1098 | 62 | 0 |

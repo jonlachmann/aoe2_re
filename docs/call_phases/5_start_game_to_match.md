@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2145 matched, 133 left to match (128 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2146 matched, 132 left to match (127 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (133)
+## Left to match (132)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -15,7 +15,6 @@
 | 216 | `sub_4F6610` | 1 | WIP | 5_start_game_to_match | C_vt6256F8::PlayCivMusic_4F6610 |
 | 269 | `sub_4F8000` | 1 | WIP | 5_start_game_to_match | C_vt6258F8::LaunchCheck_4F8000 |
 | 315 | `sub_4F8710` | 1 | WIP | 5_start_game_to_match | C_vt6258F8::Launch_4F8710 |
-| 430 | `sub_488160` | 1 | WIP | 5_start_game_to_match | B46A700_488160::B46A700_488160 |
 | 498 | `sub_4C0F90` | 1 | WIP | 5_start_game_to_match | C_vt6237E0_4C0F90::C_vt6237E0_4C0F90 |
 | 553 | `sub_5B88C0` | 1 | WIP | 5_start_game_to_match | C_vt62C1E0::LaunchGame_5B88C0 |
 | 573 | `sub_5CA7E0` | 1 | WIP | 5_start_game_to_match | C_TribeWorld::NewGame_5CA7E0 |
@@ -140,7 +139,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2145)
+## Matched (2146)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -457,6 +456,7 @@
 | 427 | `sub_4A6E60` | 253 | MATCH | 5_start_game_to_match | TPtList_4A6E60::TPtList_4A6E60 |
 | 428 | `sub_4872D0` | 2 | MATCH | 5_start_game_to_match | C_cluster_4872D0::Init_4872D0 |
 | 429 | `sub_46A700` | 1 | MATCH | 5_start_game_to_match | C_vt620A64_46A700::C_vt620A64_46A700 |
+| 430 | `sub_488160` | 1 | MATCH | 5_start_game_to_match | B46A700_488160::B46A700_488160 |
 | 431 | `sub_488310` | 6 | MATCH | 5_start_game_to_match | S488310::Init_488310 |
 | 432 | `sub_4A6930` | 174 | MATCH | 5_start_game_to_match | S4A6930::Init_4A6930 |
 | 433 | `sub_488380` | 1 | MATCH | 5_start_game_to_match | C_vt6218FC::M_488380 |
