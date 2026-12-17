@@ -21,6 +21,10 @@
 // the cycle after ecx=1) and the loop `xor edx` (prio tie with +0x23C, lower node
 // number wins). Brute-forced every grouping of +0x1DC..+0x1EE into sub-objects
 // and B52CD90x orders/splits; f1c8 loop forms: no better.
+// (close2) T52C930 sub-object for +0x20C/+0x210 fixes `or eax,-1` (4 -> 2).
+// Left: loop `xor edx` (prio 32 tie with the B52CD90x +0x23C store, IL order).
+// Tried: f1c8 via pointer/sub-object ctor, +0x1FC group via pointer or a
+// sub-object, B52CD90x store orders, {f23c,f240}/{f240,f244}/One(f240) splits.
 #ifndef MATCHED_NATIVE
 extern int* g_77227c[];
 extern char g_vt_627428;
@@ -49,6 +53,15 @@ struct B52CD90x { int f23c, f240, f244; B52CD90x() { f240 = 1; f23c = 0; f244 = 
 #pragma pack(push, 2)
 struct C52CD90x { int f1dc; short f1e0, f1e2, f1e4; C52CD90x() { f1dc = 0; f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
 #pragma pack(pop)
+// +0x20C/+0x210 (id, index) pair reset by an inline member: the stores go
+// through the sub-object's base, which chains them behind the other field
+// stores in C2's scheduler like the original (the -1 then loads right after
+// ecx=1, before the +0x1E0 shorts).
+struct T52C930 {
+    int id_20c;
+    short index_210;
+    void Reset() { id_20c = -1; index_210 = -1; }
+};
 struct S52C930v { short f1e0, f1e2, f1e4; S52C930v() { f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
 class U_52C930 : public B52C930 {
 public:
@@ -61,8 +74,8 @@ public:
     unsigned char f1e6; char p1e7;
     int f1e8;
     unsigned char f1ec, f1ed; short f1ee;
-    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
-    short f210; char p212[2];
+    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
+    T52C930 t20c;
     int f214; int f218;
     unsigned char f21c, f21d; char p21e[2];
     int f220, f224, f228, f22c, f230, f234, f238;
@@ -84,8 +97,7 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
-    f20c = -1;
-    f210 = -1;
+    t20c.Reset();
     f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
     if (a7)
         Init_52D2E0(a1, a2, a3, a4, a5);
@@ -335,6 +347,7 @@ C_vt627428* C_vt627428::D_52CB70(int flags)
 // (w4_08) C52CD90x/B52CD90x sub-objects fix the +0x240 position (11 -> 9 diff
 // lines); left: ecx=1/eax=-1 load two stores early, loop `xor ecx` after +0x244.
 // (w5_09) same layout as 0x52C930 (4 lines): `or eax,-1` late, loop `xor ecx` late.
+// (close2) T52C930 fixes `or eax,-1` (4 -> 2); the loop `xor` is left, as in 0x52C930.
 #ifndef MATCHED_NATIVE
 class U_52CB90 : public B52C930 {
 public:
@@ -347,8 +360,8 @@ public:
     unsigned char f1e6; char p1e7;
     int f1e8;
     unsigned char f1ec, f1ed; short f1ee;
-    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
-    short f210; char p212[2];
+    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
+    T52C930 t20c;
     int f214; int f218;
     unsigned char f21c, f21d; char p21e[2];
     int f220, f224, f228, f22c, f230, f234, f238;
@@ -369,8 +382,7 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
-    f20c = -1;
-    f210 = -1;
+    t20c.Reset();
     f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
     if (a6)
         Init_52D2E0(a1, a2, a3, a4, a5);
@@ -410,8 +422,8 @@ public:
     unsigned char f1e6; char p1e7;
     int f1e8;
     unsigned char f1ec, f1ed; short f1ee;
-    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208, f20c;
-    short f210; char p212[2];
+    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
+    T52C930 t20c;
     int f214; int f218;
     unsigned char f21c, f21d; char p21e[2];
     int f220, f224, f228, f22c, f230, f234, f238;
@@ -450,8 +462,7 @@ U_52CD90::U_52CD90(int a1, int a2, int a3)
 {
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
-    f20c = -1;
-    f210 = -1;
+    t20c.Reset();
     f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
     if (a3)
         Load_52D630(a1, a2);
