@@ -3429,13 +3429,11 @@ void C_TribeTechHelpScreen::Draw_457760()
 // [23]; the last band runs to the view bottom), else tile techback frame
 // +0xE68 across the tree width; then the "techages.slp" header frames (the
 // player's age, 4 when none).
-// WIP: ~13 diff lines, band-loop scheduling only: the original loads +0xDC0,
-// +0xDB8, +0xDC4, feec[i], then feec[i+1] (right = db8 + dc0 in ebp); ours
-// loads feec[i+1] first. Explicit `case 0` keeps the 0-based jump table.
-// permute.py 22 -> 20 (bot before top, applied). W8: right = fdb8 + fdc0 and
-// fdc0 + fdb8 compile identically (canonicalised); all 6 orders of the three
-// locals: 22..87; right inlined into the call: 84.
-WIP_FUNC(0x457EC0)
+// Explicit `case 0` keeps the 0-based jump table. Matched 2026-12-17
+// (Scripts/guided_search.py, blk 8 -> 0): `right = fdc0; right += fdb8;` gives the
+// original's copy-then-add (+0xDC0, +0xDB8 loaded before feec[]); `fdc0 + fdb8`
+// in one expression was canonicalised and scheduled after feec[i+1].
+MATCH_FUNC(0x457EC0)
 void C_TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 {
     if (!render_area_20->Lock_45FD90("TribeTechHelpScreen::draw_background_art", 1))
@@ -3443,7 +3441,8 @@ void C_TribeTechHelpScreen::DrawBackgroundArt_457EC0()
     int i;
     if (shp_1c5c == 0) {
         for (i = 0; i < tech_80c->count_0; i++) {
-            int right = fdc0 + fdb8;
+            int right = fdc0;
+            right += fdb8;
             int bot = feec[i + 1] + fdc4 + fee8;
             int top = feec[i] + fdc4 + fee8;
             if (i == tech_80c->count_0 - 1)

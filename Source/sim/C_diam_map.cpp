@@ -702,17 +702,11 @@ void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, in
 // 0x5C4880 — draw one object on the minimap: fog test against the viewing
 // player's masks (+0x120 visible, +0x124 explored), colour by marker/owner, then
 // plot through the vtable slot +0x104 (size 1 or 2) depending on the kind.
-// Bucket RA-SPILL (docs/wip_analysis.md). permute.py --types found the start:
-// pl defined before py plus an int allvis put pl in ebx, drop the map_100
-// cache and restore the three Plot_104 cross-jumps (189 -> 68 diff lines).
-// Remaining: the original loads player_fc after the second ftol (ours
-// before it), keeps allvis as a byte in the obj arg slot [esp+0x1C] and py
-// at [esp+0x14] (ours int allvis at 0x14, py at 0x1C). A byte allvis gets
-// re-read from map_100 instead of kept; py-first order caches map_100 again.
-// W11: `char allvis = (char)map_100->all_visible_8ecd` and plain repeated field
-// reads both re-read the field (143); pl after py: 214.
-// WIP: 55 instructions differ (was 63; permute: inlined allvis read, comm !=, if->ternary for color, duplicated merged switch case bodies; cleaned blank line). Left: remaining register/scheduling differences.
-WIP_FUNC(0x5C4880)
+// History: permute.py --types put pl in ebx (int allvis, no map_100 cache, the
+// three Plot_104 cross-jumps); the last miss was the player_fc load order.
+// Matched 2026-12-17 (Scripts/guided_search.py, blk 4 -> 0): both coordinate
+// conversions before the player_fc load (`py` defined right after `px`).
+MATCH_FUNC(0x5C4880)
 void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag)
 {
 #ifndef MATCHED_NATIVE
@@ -720,8 +714,8 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
     if (!obj->tile_1c)
         return;
     short px = (short)(int)obj->x_38;
-    DmPlayer* pl = player_fc;
     short py = (short)(int)obj->y_3c;
+    DmPlayer* pl = player_fc;
     unsigned char vis;
     if (!pl->fog_88) {
         vis = 0xf;
