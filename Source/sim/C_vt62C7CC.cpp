@@ -239,6 +239,11 @@ extern int g_740680;
 #include "app/C_vt61CE24.hpp"
 #include "game/C_global_66451C.hpp"
 // WIP: 361 instructions differ (was 371; permute: temp tmp1=pick.x kept for gain (Cmd takes args by value), duplicated merged case 0xc body, paren remove obj->f36 & 1). Left: register/scheduling differences.
+// big-WIP 2026-12-17: 361 -> 315. Frame now 0x20 like the original: 0x6F's objs/n
+// declared inside the `obj || Pick` block (special: tail moved in with them) so they
+// take the x/y param homes. Left: 0x64's Pick-fail block is inline here; the original
+// pushes ebp,ebp and jumps into the shared sound-3 tail (0x5C64A6). Writing it as the
+// else-arm loses the ebp zero register (536). Removing the tmp1 temp costs 9.
 // logic-check 2026-12-16: imms 0/2, calls 116/118 = codegen: 0x28 is frame size (orig 0x20), 0xD is table data past the end; the `0x4222C0(3,..) + app slot +0x10; return 1` error tail is shared in the original (push ebp x2; jmp), inlined once more in ours
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
@@ -506,8 +511,6 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 void* alt1 = 0;
                 void* alt2 = 0;
                 int hit;
-                void* objs;
-                int n;
                 switch (sel->type_8->id_10) {
                 case 0x6d: t = world_10c->types_74[0x53]; break;
                 case 0x2d:
@@ -550,6 +553,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     }
                 }
                 if (obj || Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                    void* objs;
+                    int n;
                     Snap_5E2690(&pick);
                     if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
                         if (obj) {
@@ -569,24 +574,26 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         SetRedraw(1);
                     } else
                         g_6645c4->PlaySound_4222C0(3, 0, 0);
+                    g_6645c4->slot_004(0, 0);
+                    return 1;
+                special:
+                    if (g_6645c4->field_1E0 == 1 && obj->f36 & 1) {
+                        map_108->cmd_68->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
+                        if (g_740680)
+                            map_108->marks_70->Show_5247E0(g_740680, 0);
+                    } else {
+                        map_108->cmd_68->Send120_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
+                        Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
+                        if (g_740680) {
+                            map_108->marks_70->Move_5247B0(g_740680, obj->x_38, obj->y_3c,
+                                                           obj->z_40);
+                            map_108->marks_70->Show_5247E0(g_740680, 1);
+                        }
+                    }
+                    goto common;
                 }
                 g_6645c4->slot_004(0, 0);
                 return 1;
-            special:
-                if (g_6645c4->field_1E0 == 1 && obj->f36 & 1) {
-                    map_108->cmd_68->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
-                    if (g_740680)
-                        map_108->marks_70->Show_5247E0(g_740680, 0);
-                } else {
-                    map_108->cmd_68->Send120_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
-                    Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
-                    if (g_740680) {
-                        map_108->marks_70->Move_5247B0(g_740680, obj->x_38, obj->y_3c,
-                                                       obj->z_40);
-                        map_108->marks_70->Show_5247E0(g_740680, 1);
-                    }
-                }
-                goto common;
             }
         }
         return 1;
