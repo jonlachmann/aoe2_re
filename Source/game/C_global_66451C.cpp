@@ -1393,6 +1393,9 @@ public:
 // stops VC6 holding 0 in ebp for the whole function; the open-coded search
 // with `goto found` keeps the zero register.
 // logic-check 2026-12-16: imms 0xe/0xe07060e = codegen: the switch byte index table past the body (original has the same 0e.. table), disassembled as code because our body is 2 bytes longer
+// 2026-12-17 big-WIP wave: MATCH. 'D' written as max() (ternary) instead of
+// a local clamped by if: the reported 105 was the 2-byte shift misaligning the
+// byte index table; the only real diff was that load order.
 extern int g_75ff38;
 extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
@@ -1401,7 +1404,7 @@ typedef void (__cdecl *Log2Fn_4284B0)(int h, const char* s);
 typedef void (__cdecl *Log4Fn_4284B0)(int h, const char* s, int a, int b);
 typedef void (__cdecl *Log5Fn_4284B0)(int h, int lvl, const char* s, int a, int b);
 typedef void (__cdecl *Log3sFn_4284B0)(int a, int b, char* s);
-WIP_FUNC(0x4284B0)
+MATCH_FUNC(0x4284B0)
 int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type,
                                                   unsigned char sub, char* data, int len, int from, int to)
 {
@@ -1440,12 +1443,10 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
                                         turn_10c8, *(int*)(data + 4));
             return 0;
         }
-        {
-            unsigned int t = *(unsigned int*)(data + 4) - cmdTurnOffset_1e70;
-            if (t <= playerTurn_203c[player])
-                t = playerTurn_203c[player];
-            playerTurn_203c[player] = t;
-        }
+        // max(data turn - offset, current): the ternary keeps the original's
+        // load order ([data+4] first, the +0x1E70 byte straight into ecx).
+        playerTurn_203c[player] = *(unsigned int*)(data + 4) - cmdTurnOffset_1e70 > playerTurn_203c[player]
+            ? *(unsigned int*)(data + 4) - cmdTurnOffset_1e70 : playerTurn_203c[player];
         break;
     case 'Q':
         SetStopTurn_428AA0(player, *(int*)data);
@@ -2079,6 +2080,12 @@ static inline unsigned char Lost_429A50(C_global_66451C* c)
     int me = c->GetMe_42D470();
     return g_6645c4->array_1095[me];
 }
+// 2026-12-17 big-WIP wave (413, unchanged; the count is mostly the 2-byte
+// shift misaligning our switch tables): pickwhatif --scan gives MATCH at @4+1,
+// i.e. the original makes exactly one more rr pick just before `a3 = msg->id`
+// (its +0x1E38 load is an rr pick in eax, ours a split after the a3 store).
+// Tried without change: tag/to/function-scope `st` copies of +0x1E38 before
+// or after the a3 store, `5 == x`, `!(x != 5 && ...)`, `*&x`, `*(int*)(buf+8)`.
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
 void C_global_66451C::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {

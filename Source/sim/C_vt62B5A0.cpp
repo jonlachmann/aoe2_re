@@ -3956,6 +3956,13 @@ public:
 // WIP: 106 instructions differ (was 166; permute: swapped independent field assignments, pre/post ++i, inlined c/fl reads, comm swaps bit &, if->ternary civ, swapped cursor/help stores, paren remove pass cond; cleaned tmp1, ternary parens, blank lines). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/1 = codegen: +0x7090609 is our switch table data disassembled past the body end
 // WIP: 104 instructions differ (was 106; permute: moved owner=obj->owner_B4 after cls/id assignments kept for gain; restored neutral paren around flags & 0x100). Left: register/scheduling differences.
+// 2026-12-17 big-WIP wave: 104 -> 85 (the count is mostly our jump table
+// disassembled past the end; one real diff left). The 0xC7 civ branch is two
+// full arms `{ *cursor = 3; *help = base + K; }`: VC6 head-merges their common
+// first instructions (base load, cursor store) above the branch like the
+// original; case 5 stores cursor before help. Left: the loop back edge reloads
+// cls (ebp) before this (edi), the original this first; `this` macro instead of
+// the self local and three loop-tail spellings: no change.
 WIP_FUNC(0x5A2800)
 int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {
@@ -4204,8 +4211,8 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
                     bonus = 50;
                 int n = (int)amount;
                 if (n > 0 && n < maxHp) {
-                    *help = str + bonus;
                     *cursor = 3;
+                    *help = str + bonus;
                 }
             }
             break;
@@ -4228,8 +4235,13 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
                     *help = str + bonus;
                 } else {
                     if (id == 0xC7) {
-                        *cursor = 3;
-                        civ == 0 ? *help = base + 0xE8C : *help = base + 0xE90;
+                        if (civ == 0) {
+                            *cursor = 3;
+                            *help = base + 0xE8C;
+                        } else {
+                            *cursor = 3;
+                            *help = base + 0xE90;
+                        }
                         break;
                     }
                     if (cls == 5 || cls == 0x1F || cls == 0x21) {
