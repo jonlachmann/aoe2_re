@@ -1170,14 +1170,9 @@ unsigned char* TDrawArea::GetPixelPtr_460F80(int x, int y)
 
 // 0x460FC0 — Bresenham line from (x0,y0) to (x1,y1) in `color`, drawn as
 // horizontal runs through the span filler 0x619A00 (x_from, x_to, y, color).
-// WIP: logic and layout match; the register roles of x1/dx and y1 are swapped
-// (original x1/dx -> ebx and y1 -> ebp, so y0/y1 load lazily per branch; ours
-// gives y1 ebx and loads y0/y1 up front). Tried: swap orders, x1==x0 /
-// y1<y0 flips, separate lo/hi locals in the vertical branch, break vs return
-// in the y-major loop; permute.py --climb 10 plateaus at 113.
 extern "C" void __cdecl sub_619A00(int x0, int x1, int y, int color);
-// WIP: 7 instructions differ (was 64; permute: for(;;) -> while(1) in the line-drawing loop). Left: 7 instructions remaining.
-WIP_FUNC(0x460FC0)
+// The endpoint swap exchanges y before x (x1 stays live in ebx for dx).
+MATCH_FUNC(0x460FC0)
 void TDrawArea::Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color)
 {
     if (x0 == x1) {
@@ -1195,12 +1190,12 @@ void TDrawArea::Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color)
         return;
     }
     if (x1 < x0) {
-        int t = x0;
-        x0 = x1;
-        x1 = t;
-        t = y0;
+        int t = y0;
         y0 = y1;
         y1 = t;
+        t = x0;
+        x0 = x1;
+        x1 = t;
     }
     int dx = x1 - x0 + 1;
     int y = y0;
