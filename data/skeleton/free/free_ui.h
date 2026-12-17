@@ -1045,7 +1045,7 @@ void sub_501AF0();  // size 17, calls 0, matched, module ui
 void sub_501B10();  // size 925, calls 5, matched, module ui
 void sub_501EB0();  // size 179, calls 3, matched, module ui
 void scr_multim::pe();  // size 2069, calls 9, wip, module ui
-void sub_5027B0();  // size 998, calls 5, wip, module ui
+void sub_5027B0();  // size 998, calls 5, matched, module ui
 void sub_502BA0();  // size 257, calls 3, matched, module ui
 void sub_502CB0();  // size 323, calls 10, matched, module ui
 void sub_502E00();  // size 1060, calls 5, matched, module ui

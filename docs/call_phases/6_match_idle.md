@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 759 matched, 60 left to match (57 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 760 matched, 59 left to match (56 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (60)
+## Left to match (59)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -51,7 +51,6 @@
 | 645 | `sub_48CC70` | 2 | WIP | 5_start_game_to_match | C_vt61CE24::Turn_48CC70 |
 | 649 | `sub_566500` | 35 | WIP | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
 | 663 | `sub_460880` | 18 | WIP | 4_click_random_map | TDrawArea::Blt_460880 |
-| 667 | `sub_5C4880` | 6210 | WIP | 5_start_game_to_match | C_diam_map::DrawObj_5C4880 |
 | 674 | `sub_445270` | 18 | WIP | 5_start_game_to_match | C_diam_map_rge::DrawView_445270 |
 | 677 | `sub_5A6030` | 54 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 678 | `sub_4AFAC0` | 54 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
@@ -67,7 +66,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (759)
+## Matched (760)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -668,6 +667,7 @@
 | 664 | `sub_444C90` | 18 | MATCH | 5_start_game_to_match | C_diam_map_rge::DrawSelectedArea_444C90 |
 | 665 | `sub_5D4190` | 18 | MATCH | 5_start_game_to_match | C_view::GetRect_5D4190 |
 | 666 | `sub_5C3730` | 18 | MATCH | 5_start_game_to_match | C_diam_map::DrawObjects_5C3730 |
+| 667 | `sub_5C4880` | 6210 | MATCH | 5_start_game_to_match | C_diam_map::DrawObj_5C4880 |
 | 668 | `sub_5C3420` | 18 | MATCH | 5_start_game_to_match | C_diam_map::DrawPings_5C3420 |
 | 669 | `sub_4AAF30` | 54 | MATCH | 5_start_game_to_match | C_vt622368::IsAlly_4AAF30 |
 | 670 | `sub_5C40B0` | 144 | MATCH | 5_start_game_to_match | C_diam_map::Mark_5C40B0 |

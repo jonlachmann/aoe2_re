@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2146 matched, 132 left to match (127 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2148 matched, 130 left to match (125 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (132)
+## Left to match (130)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -85,7 +85,6 @@
 | 1764 | `sub_483080` | 51 | WIP | 5_start_game_to_match | C_vt6213C0::CacheShape_483080 |
 | 1765 | `sub_5D3320` | 55 | WIP | 5_start_game_to_match | C_view::Blend_5D3320 |
 | 1873 | `sub_5C42D0` | 41472 | WIP | 5_start_game_to_match | C_diam_map::DrawTile_5C42D0 |
-| 1879 | `sub_5C4880` | 13466 | WIP | 5_start_game_to_match | C_diam_map::DrawObj_5C4880 |
 | 1885 | `sub_445270` | 39 | WIP | 5_start_game_to_match | C_diam_map_rge::DrawView_445270 |
 | 1887 | `sub_5A6B60` | 2 | WIP | 5_start_game_to_match | C_tpnl_inv::Draw_5A6B60 |
 | 1889 | `sub_5A7950` | 2 | WIP | 5_start_game_to_match | C_tpnl_obj::Draw_5A7950 |
@@ -128,7 +127,6 @@
 | 2437 | `sub_55EB60` | 4 | WIP | 5_start_game_to_match | C_cluster_55FA40::Pick_55EB60 |
 | 2457 | `sub_543560` | 38 | WIP | 5_start_game_to_match | C_vt6288B8::SetState_543560 |
 | 2458 | `sub_54494D` | 19 |  | 5_start_game_to_match |  |
-| 2462 | `sub_402230` | 9 | WIP | 5_start_game_to_match | C_vt61C524::M_402230 |
 | 2467 | `sub_417A40` | 27 | WIP | 5_start_game_to_match | C_vt61D890::Notify_417A40 |
 | 2468 | `sub_543ED0` | 696 | WIP | 5_start_game_to_match | C_vt6288B8_543ED0::Update_543ED0 |
 | 2469 | `sub_401930` | 160 | WIP | 5_start_game_to_match | C_vt61C524::Update_401930 |
@@ -139,7 +137,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2146)
+## Matched (2148)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -1681,6 +1679,7 @@
 | 1876 | `sub_444C90` | 39 | MATCH | 5_start_game_to_match | C_diam_map_rge::DrawSelectedArea_444C90 |
 | 1877 | `sub_5D4190` | 39 | MATCH | 5_start_game_to_match | C_view::GetRect_5D4190 |
 | 1878 | `sub_5C3730` | 39 | MATCH | 5_start_game_to_match | C_diam_map::DrawObjects_5C3730 |
+| 1879 | `sub_5C4880` | 13466 | MATCH | 5_start_game_to_match | C_diam_map::DrawObj_5C4880 |
 | 1880 | `sub_5C3420` | 39 | MATCH | 5_start_game_to_match | C_diam_map::DrawPings_5C3420 |
 | 1881 | `sub_4AAF30` | 121 | MATCH | 5_start_game_to_match | C_vt622368::IsAlly_4AAF30 |
 | 1882 | `sub_5C40B0` | 312 | MATCH | 5_start_game_to_match | C_diam_map::Mark_5C40B0 |
@@ -2212,6 +2211,7 @@
 | 2459 | `sub_401170` | 6 | MATCH | 5_start_game_to_match | T_401170::T_401170 |
 | 2460 | `sub_402960` | 8 | MATCH | 5_start_game_to_match | C_vt61C524::SetTarget_402960 |
 | 2461 | `sub_401500` | 6 | MATCH | 5_start_game_to_match | C_vt61C524::M_401500 |
+| 2462 | `sub_402230` | 9 | MATCH | 5_start_game_to_match | C_vt61C524::M_402230 |
 | 2463 | `sub_4015F0` | 22 | MATCH | 5_start_game_to_match | C_vt61C524::SetState_4015F0 |
 | 2464 | `sub_435A10` | 32 | MATCH | 5_start_game_to_match | C_vt61E328::M_435A10 |
 | 2465 | `sub_41A410` | 32 | MATCH | 5_start_game_to_match | C_vt61CE24::Dec_41A410 |

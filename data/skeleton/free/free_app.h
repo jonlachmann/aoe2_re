@@ -6,7 +6,7 @@
 void sub_401000();  // size 329, calls 3, matched, module app
 void sub_401170();  // size 370, calls 2, matched, module app
 void sub_4012F0();  // size 231, calls 1, matched, module app
-void sub_402230();  // size 1557, calls 6, wip, module app
+void sub_402230();  // size 1557, calls 6, matched, module app
 void sub_402850();  // size 56, calls 0, matched, module app
 void sub_402990();  // size 40, calls 1, matched, module app
 void sub_4029C0();  // size 61, calls 1, matched, module app

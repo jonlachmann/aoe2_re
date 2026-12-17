@@ -132,7 +132,7 @@ void sub_456A70();  // size 73, calls 0, matched, module gfx
 void sub_456AC0();  // size 73, calls 0, matched, module gfx
 void sub_456B60();  // size 1136, calls 9, matched, module gfx
 void sub_456FD0();  // size 1160, calls 9, matched, module gfx
-void TribeTechHelpScreen::draw_background_art();  // size 587, calls 4, wip, module ui
+void TribeTechHelpScreen::draw_background_art();  // size 587, calls 4, matched, module ui
 void TribeTechHelpScreen::draw_lines();  // size 2110, calls 3, wip, module ui
 void TribeTechHelpScreen::draw_highlight();  // size 1388, calls 4, wip, module ui
 void sub_459090();  // size 597, calls 2, wip, module gfx
