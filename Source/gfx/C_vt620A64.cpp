@@ -521,6 +521,7 @@ void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* lis
 static inline float Z46B270(const Vector3& v) { return v.z; }
 // WIP: 284 instructions differ (was 330; permute: comm swap dir*3.0f, temps tmp1/tmp2 e.x and tmp3 second line, swapped SaveValues/flags bit clear, parens around field_39C, split reassigned i into i_s1; cleaned dead i_s1 init/restore and Step/pending parens; kept temps and field_39C paren for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0x54/0x50 = codegen: frame size; calls 1x5/1x4 = codegen: the permuter's float temps tmp1/tmp2 push e.x via push ecx + fstp [esp] instead of a dword push (same 6 DrawLine args, value-preserving); the fabs/angle test is the same compare with swapped operands
+// guided search 2026-12-17: blk 274 -> 208 via arm 1 of the if at L565: copy 1 tail stmt(s) (L654) + goto
 WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
 int C_vt620A64::Update_46B270()
 {
@@ -641,6 +642,8 @@ int C_vt620A64::Update_46B270()
                 Scan_48BAF0(u, u->Position_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
                 if (g_66e3f4 <= 0) {
                     u->Halt_48F170();
+                    recs_DC[i_s1].Reset();
+                    goto gs_j227;
                 } else {
                     recs_DC[i_s1].b_18.x = recs_DC[i_s1].b_18.x - World()->DeltaSec_5EB2F0();
                     if (!(recs_DC[i_s1].b_18.x > 0.0f)) {
@@ -652,6 +655,7 @@ int C_vt620A64::Update_46B270()
                     }
                 }
                 recs_DC[i_s1].Reset();
+                gs_j227: ;
             }
             M_4701F0(ids_D8[i_s1], i_s1, &slots[k]);
         }
