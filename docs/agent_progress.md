@@ -107,3 +107,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 4 (range >=41): 1 WIP closer: 0x4923D0 132->128 (moved s decl before side-if and ys[1]=ys[0] after side-if kept for gain; repaired invalid pre-switch tx/ty reads and restored count-- at loop top) |
 | 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 5 (range >=41): 1 WIP closer: 0x4E6C30 140->138 (moved int n decl before bt->overrideId2_144 and field pointer fp1 for f121c->f0 kept for gain; cleaned neutral tmp1) |
 | 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 6 (range >=41): 1 WIP closer: 0x44F1D0 174->146 (fe74 ternary->if and fdd8 else-if->ternary kept for gain; restored neutral ++i, operand swap, and paren) |
+| 2026-12-16 | (this commit) | 6689 | Permute pass5 live integration 7 (range >=41): 1 WIP closer: 0x55EB60 222->195 (parens around t->y_3c kept for gain) |
