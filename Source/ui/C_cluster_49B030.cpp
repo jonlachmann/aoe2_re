@@ -1340,6 +1340,11 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
 // 0x10 frame with n/max/nids in edi/ebp/ebx, ours 0xc with iy0 enregistered).
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 236 instructions differ (was 254; permute: ternary->if for flag_1E8, swapped lx/ly margin stores, paren remove x0>x1 ternary; cleaned pads and if formatting). Left: register/scheduling differences.
+// 2026-12-17 big-WIP wave (236, unchanged): the original sets flag_1E8 from
+// a materialised bool (`mov eax,1; jmp; xor eax,eax; mov [+1E8],al`), i.e.
+// `flag_1E8 = (flags & 0x10) && hits && max > 0;`, not the permuter's if/else
+// stores; that faithful form scores 253 while the frame stays 0xC (orig 0x10,
+// iy0 in memory, flags held in ecx from entry, n in edi).
 WIP_FUNC(0x49CF60)
 char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out, int max, int filter, int* ids, int nids)
 {

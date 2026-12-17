@@ -231,6 +231,11 @@ int __cdecl sub_55A680(short type, short cls)
 // (+0xF20): original keeps the &slot.pct_10 cursor in ebx and the slot in edi,
 // ours swaps them (pointer-increment loop was worse); (3) [base+idx] operand
 // order of the 0x1148/0x1144 clear loop and the +0xF7C read address.
+// 2026-12-17 big-WIP wave (152, unchanged): the original's slots show three
+// different `n` locals: the 0x1144 k-loop count at [esp+0x14], the six list
+// loops' count at [0x18] (value [0x1c], copy [0x20]) and the slot loop's at
+// [0x10]; k / the 8- and 40-step down-counters share [0x24]. Block-scoped
+// cnt/val in the k-loop alone: 155.
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_6611fc;
@@ -5786,6 +5791,9 @@ static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6
 #pragma intrinsic(memset)
 #endif
 // logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
+// 2026-12-17 big-WIP wave: `sub eax,900000` still not reproduced: 900000u,
+// (unsigned)((int)now - 900000), int now, -900000 + now, unsigned cast of the
+// literal all give add -900000.
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)

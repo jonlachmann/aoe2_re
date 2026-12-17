@@ -1752,3 +1752,24 @@ colour-pass, x87 scheduling or block-placement problems already described in the
 - autowhatif on 0x4AFAC0: forcing one named range's priority (text `x`, 123 -> 119) gives 103 -> 47; the
   lever in source is still open. Slots shared by two lines' locals (text/text2 both at [esp+0x10]) are
   liveness packing, not one variable: merging them made it worse (117).
+
+Agent big_0 (24 WIPs): 0x4284B0 105 -> MATCH; closer: 0x5A2800 104 -> 85, 0x58C420 135 -> 117, 0x534940
+102 -> 95; logic bugs re-fixed in 0x5D5210 and 0x5DA7F0 (244 -> 253, 144 -> 149); no forcing.
+- **Read the real diff, not the count.** Our switch byte-index tables disassemble as junk past the body, and
+  a 2-byte shift misaligns them: 0x4284B0's 105 was one load-order difference (fixed by writing the clamp as
+  `p = a - off > p ? a - off : p`), 0x5A2800's 104 three real lines, 0x429A50's 413 one rr pick.
+- **Head merging exists.** Two if/else arms that both start `{ *cursor = 3; *help = base + K; }` compile to
+  the original's shared prefix (base load and cursor store above the branch); a ternary or a local `h = base`
+  does not (0x5A2800).
+- **`push a; jmp; push b` in the original = two whole calls in source.** VC6 cross-jumps the identical call
+  tails, leaving only the differing pushes in the arms. A ternary argument gives setcc (`neg/sbb/and`) or a
+  register select instead (0x58C420: `V15C() == 1 ? o : 0` and `cond ? 0x6e : 5`, both now two calls).
+  Scan the original for that push/jmp/push shape before permuting.
+- **Permuter temps come back.** A later permute round re-added `int tmp1 = pick.x` in 0x5DA7F0 after the
+  logic check had removed it, and the same truncation existed for pk.y in 0x5D5210. Never accept a
+  `T tmp = expr` whose type differs from expr's; grep permuted bodies for `int tmp` next to float fields.
+- **Permuted shapes that win on count can be the wrong structure.** 0x4C7900 (five SetFrame copies for one
+  original call, `?:` for a branchy if/else) and 0x49CF60 (if/else stores for a materialised bool) both
+  score better than the original's shape only because a register question elsewhere is open; their WIP
+  notes now say what the original looks like.
+- `unsigned char` field tested `<= 0` gives the original's `test bl,bl; ja` (0x534940).
