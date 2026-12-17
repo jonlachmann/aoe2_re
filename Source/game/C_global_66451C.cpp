@@ -3124,12 +3124,10 @@ int C_global_66451C::UpdateSessionStatus_42C290()
 // with fresh 0x438120/0x439CB0 objects; 9..15: player, settings, game), log
 // the new level and return the re-read status (0x42D0D0). Cases 2, 5, 6 and 7
 // carry 0x42DE50's body written out (it is compiled after this function).
-// WIP: 8 bytes, case 3 only: the original schedules `mov ecx,ebp` (this for
-// the 0x42DE50 call) before the +0x20BC store, ours after it. sched.sh: both
-// nodes have priority 48 and IL order decides; our +0x20BC store has a memory
-// edge to the +0x10E4 store that the original apparently lacks. Store orders,
-// field types and permute.py (4x40) did not move it. W10: SymPad scan 0..63
-// flat (not counter-sensitive).
+// The case 6 GUID copy goes through a pointer local: written through `this`
+// it adds a location to this's alias list and pushes +0x20BC out of the
+// last 31 tracked locations (chained store, case 3 scheduled `mov ecx,ebp`
+// after it).
 #ifndef MATCHED_NATIVE
 #include "gfx/C_vt61E948.hpp"
 extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
@@ -3146,7 +3144,7 @@ extern char g_64DB20;
     sharedSentTime_1e34 = 0; \
     for (i = 1; i < 9; i++) \
         array_46bc[i] = 5;
-WIP_FUNC(0x42C2A0)
+MATCH_FUNC(0x42C2A0)
 int C_global_66451C::UnlinkLevel_42C2A0()
 {
     int i;
@@ -3423,7 +3421,10 @@ int C_global_66451C::UnlinkLevel_42C2A0()
         field_475c = 0;
         turnTiming_15f8 = (S438120*)new C438120_42C2A0(this);
         syncCheck_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
-        *(TCommGuid*)guid_12fc = *(TCommGuid*)guid_1318;
+        {
+            TCommGuid* g = (TCommGuid*)guid_12fc;
+            *g = *(TCommGuid*)guid_1318;
+        }
         break;
     case 7:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK SerssionHosted");
