@@ -34,6 +34,7 @@ extern float g_630fd0[];
 // logic-check 2026-12-16: imm -0x40 = codegen: one 'sub esi,0x40' comes out as 'add esi,-0x40' in ours (same step)
 // WIP: 302 instructions differ (was 343; permute: paren additions w2/w12/w9/b05/w14, paren removals b014/w7, comm swaps of sum terms kept for gain; restored neutral ternaries to normal if/else/ternary). Left: register/scheduling differences.
 // WIP: 296 instructions differ (was 302; permute: paren swap w[12]/w[13] kept for gain; repaired unsafe float sum reorder and restored neutral compound/tmp1). Left: register/scheduling differences.
+// WIP: 285 instructions differ (was 296; permute: kept gain-driving parens around w[13] term, grouped first sum, and removed b0[5] parens; removed neutral fp1 temp, restored out compound expand, and cleaned w[0]/x parens). Left: register/scheduling differences.
 WIP_FUNC(0x5F2C80)
 void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
 {
@@ -59,8 +60,8 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
         }
     }
     if (s->f8 == s->f0) {
-        x = (int)(w[3] * b0[3] + w[1] * b0[1] + w[5] * (b0[5]) + w[7] * b0[7]
-            + (w[9] * b0[9]) + w[11] * b0[11] + w[13] * b0[13] + w[15] * b0[15]);
+        x = (int)((w[3] * b0[3] + w[1] * b0[1] + w[5] * b0[5] + w[7] * b0[7]
+            + (w[9] * b0[9]) + w[11] * b0[11]) + w[13] * b0[13] + w[15] * b0[15]);
         if (x < -32768)
             *out = -32768;
         else if (x > 32767)
@@ -83,7 +84,7 @@ void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
                     *out = 32767;
                 else
                     *out = x;
-                out = out + s->stride_20;
+                out += s->stride_20;
             }
         }
     } else {
