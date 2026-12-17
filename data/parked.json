@@ -206,15 +206,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5BB930": {
-  "file": "Source/sim/C_vt62C1E0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "shrink-wrapped push esi; restore loaded into al",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4C56B0": {
   "file": "Source/ui/C_vt6239A8.cpp",
   "parked": "2026-12-15",

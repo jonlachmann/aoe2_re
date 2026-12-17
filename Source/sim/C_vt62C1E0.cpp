@@ -6622,14 +6622,13 @@ extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);
-// WIP (1040 vs 1034 B; everything after the restore test matches): ours sinks
-// `push esi` below the +0x1C58 early exit (partial prologue, `je` into mid-epilogue)
-// and loads `restore` into al (`mov al,[p]; cmp al,bl`); the orig pushes esi in the
-// entry block and tests `cmp byte [p],bl`. Tried: char/unsigned char/bool/int+(char)
-// param, nested if, goto to the end, function-scope p, SP3 compiler: no change.
-// W8: a wrapping `if (field_1C58 != 0) {...}` and `goto done`: no change.
+// Matched 2026-12-17 (Scripts/guided_search.py, blk 4 -> 0): the restore arm ends
+// with its own `UpdateAllPlayers(); return;`. VC6 cross-jumps it into the shared
+// tail, but the extra copy keeps `push esi` in the entry block and the restore
+// test on memory (`cmp byte [p],bl`); with one shared call the prologue was
+// shrink-wrapped below the +0x1C58 early exit.
 #pragma intrinsic(memset, strcpy)
-WIP_FUNC(0x5BB930)
+MATCH_FUNC(0x5BB930)
 void C_vt62C1E0::LobbyLaunch_5BB930(char restore)
 {
     T5BB930Settings s;
@@ -6718,6 +6717,8 @@ void C_vt62C1E0::LobbyLaunch_5BB930(char restore)
         p = (T5BB930Setup*)g_66EA48.FindPanel_49F630("MP Setup Screen");
         if (p)
             p->Load_4F3560(s.name_12);
+        COMM_5BB930->UpdateAllPlayers_42F0E0();
+        return;
     } else {
         field_1C58 = 0;
         ((Log5BB930a)sub_4378C0)(COMM_5BB930->field_160c, 8, "Got COMM_LOBBY_GAME");
