@@ -1204,6 +1204,8 @@ public:
 // Earlier: W9 `int cx = x*4/width` local made the cell index evaluate x-first
 // (fixed y/y*4 roles and the idiv order), y-first reads, unsigned char terrain,
 // tiles->x args.
+// blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 22 (baseline), no drop.
+// Tried moving Tile55D580* t = &map->rows_8e8c[y][x] before terrain and reading t->terrain_5 -> 124; guided_search 22 -> 22.
 WIP_FUNC(0x55D580)
 int V55D580::Update_55D580(int a1)
 {
