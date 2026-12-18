@@ -11,8 +11,8 @@ void C_cluster_522D20::M_5DCC30()
     int zero = 0;
     *(int*)((char*)this + 0x2c) = zero;
     *(int*)((char*)this + 0x30) = zero;
-    *(int*)((char*)this + 0x34) = zero;
-    *(int*)((char*)this + 0x38) = zero;
+    this->field_34 = zero;
+    this->field_38 = zero;
 }
 
 MATCH_FUNC(0x5EC8EE)
