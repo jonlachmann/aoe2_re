@@ -9,7 +9,10 @@
 class T4B70F0;   // TU-local view in ui/C_cluster_4DF1A0.cpp
 class C_cluster_4DF1A0 {
 public:
-    char pad_0[0x1164];
+    char pad_0_2[0x1064];
+    int f_1064;  // +0x1064 aka field_1064
+    int f_1068;  // +0x1068 aka field_1068
+    char pad_106C[0xF8];
     T4B70F0* field_1164;   // +0x1164
     void HideMessage_4E8560();
 };
