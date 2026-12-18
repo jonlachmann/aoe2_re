@@ -15,15 +15,15 @@ C_vt61C800* C_vt61C800::Init_4039B0(int a1, int a2)
 // 0x4039E0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C800f;
 MATCH_FUNC(0x4039E0)
-C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, int a3, int a4, int a5)
+C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->target_30 = (T61C800Target*)a2;
     *(void**)this = &g_vt_61C800f;
     this->type_04 = 4;
-    *(int*)&this->targetX_20 = a3;
-    *(int*)&this->targetY_24 = a4;
-    *(int*)&this->targetZ_28 = a5;
+    this->targetX_20 = a3;
+    this->targetY_24 = a4;
+    this->targetZ_28 = a5;
     return this;
 }
 

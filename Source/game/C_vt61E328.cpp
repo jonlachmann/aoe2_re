@@ -109,7 +109,7 @@ public:
 };
 class T4039E0Task {
 public:
-    T4039E0Task(C_vt61E328* o, int a, float x, float y, int c);
+    T4039E0Task(C_vt61E328* o, int a, float x, float y, float c);
     ~T4039E0Task();
     char body[0x40];
 };
@@ -1142,7 +1142,7 @@ int C_vt61E328::M_436690(int a1, int a2, int a3)
         field_130->M_406170()->Move_34(0, (float)a1, (float)a2, *(int*)&field_40);
         return 1;
     }
-    T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, *(int*)&field_40);
+    T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, field_40);
     if (!task)
         return 0;
     field_130->Clear_4058C0();
