@@ -6,17 +6,9 @@
 
 #include "Function.hpp"
 
-class T497F40 {
-public:
-    void Init_497F40();
-    void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
-};
+#include "ui/C_vt621E20.hpp"
 
-class T497E90 {
-public:
-    void Init_497E90(int a1);
-    void Init_497DA0(int a1);
-};
+#include "types/ui/C_cluster_497DA0.h"
 
 // Objects built by Make_59B8A0 (type 0x46 / 0x50 / 0x0F).
 class TObj59B8A0 { public: char pad_[4]; };

@@ -7,7 +7,7 @@
 MATCH_FUNC(0x59B830)
 C_vt62B450* C_vt62B450::Init_59B830(int a1)
 {
-    ((T497E90*)this)->Init_497DA0(a1);
+    ((C_cluster_497DA0*)this)->Init_497DA0(a1);
     *(int*)((char*)this) = 0x62b450;
     *(unsigned char*)((char*)this + 0x29) = 1;
     return this;
@@ -29,7 +29,7 @@ MATCH_FUNC(0x59B890)
 void C_vt62B450::Init_59B890()
 {
     *(int*)((char*)this) = 0x62b450;
-    ((T497F40*)this)->Init_497F40();
+    ((C_vt621E20*)this)->Clear_497F40();
 }
 
 // 0x59B870 — the 1-arg vtable-0x62B450 constructor: base init 497E90, literal
@@ -37,7 +37,7 @@ void C_vt62B450::Init_59B890()
 MATCH_FUNC(0x59B870)
 C_vt62B450* C_vt62B450::Init_59B870(int a1)
 {
-    ((T497E90*)this)->Init_497E90(a1);
+    ((C_cluster_497DA0*)this)->Init_497E90(a1);
     *(int*)((char*)this) = 0x62b450;
     *(unsigned char*)((char*)this + 0x29) = 1;
     return this;
@@ -61,7 +61,7 @@ void C_vt62B450::Make_59B8A0(int a1, unsigned char type, int a3, int a4, short i
         objs_1c[idx] = new T598FB0(a1, a3, a4, 1);
         break;
     default:
-        ((T497F40*)this)->Make_498060(a1, type, a3, a4, idx);
+        ((C_vt621E20*)this)->Make_498060(a1, type, a3, a4, idx);
         break;
     }
 #endif
