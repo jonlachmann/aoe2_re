@@ -42,6 +42,23 @@ ALLOC_MALLOC = 0x5F8F80  # _malloc
 ALLOC_CALLOC = 0x5F8FF0  # _calloc
 ALLOCS = {ALLOC_NEW, ALLOC_MALLOC, ALLOC_CALLOC}
 
+
+def no_ecx_callees():
+    """CRT functions with C linkage (data/crt_ident.json symbols not starting with '?'): they never take ecx,
+    so a field load still sitting in ecx at the call is stale, not a `this` argument. The case that matters:
+    `fld [this+k]; call __ftol` (and the __CI* / floor / ceil x87 helpers) right after an unrelated
+    `mov ecx,[this+0x48]` made range_48 a pointer."""
+    try:
+        d = json.load(open(os.path.join(ROOT, "data", "crt_ident.json")))
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for k, v in d.items():
+        s = (v or {}).get("symbol") or ""
+        if s and not s.startswith("?") and v.get("status") in ("exact", "near"):
+            out.add(int(k, 16))
+    return out
+
 R32 = {}
 for _r in ("eax", "ebx", "ecx", "edx", "esi", "edi", "ebp", "esp"):
     R32[_r] = _r
@@ -777,6 +794,8 @@ def build(funcs, ev, ctx, quiet=False):
             if x[2] == "vptr" and x[0] > 0:
                 emb_vt[a].append((x[0], vt2cls.get(x[4]), x[4]))
 
+    no_ecx = no_ecx_callees()
+
     def cls_of(g):
         if g in ctor_of and ctor_of[g][0]:
             return ctor_of[g][0]
@@ -1029,7 +1048,9 @@ def build(funcs, ev, ctx, quiet=False):
                 if tgt is None or len(argv) < 4:
                     continue
                 ge = ev.get(tgt) or {}
-                if ecx and ecx[0] == "fld" and 0 <= ecx[1] < top and ecx[1] <= 0x40000:
+                if tgt in no_ecx:
+                    pass                                # C-linkage CRT callee: ecx is stale
+                elif ecx and ecx[0] == "fld" and 0 <= ecx[1] < top and ecx[1] <= 0x40000:
                     D = cls_of(tgt)
                     fe = put(F, ecx[1], "thisarg", 4, a, w, ca)
                     if D:
