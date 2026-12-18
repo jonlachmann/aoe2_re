@@ -504,9 +504,9 @@ public:
     // field_6C, field_28i, field_44i) are union aliases there.
     float field_A4;               // +0xA4
     float trailRemainder_A8;               // +0xA8, trail distance carry
-    int field_AC;                 // +0xAC (saved by 0x48C860)
-    int field_B0;                 // +0xB0
-    int field_B4;                 // +0xB4
+    float field_AC;               // +0xAC (saved by 0x48C860; x87 in 0x487DE0: offset added to x/y/z)
+    float field_B0;               // +0xB0
+    float field_B4;               // +0xB4
     float angle_B8;               // +0xB8
     float turnTime_BC;               // +0xBC last turn time (0x48CC70)
     char onGround_C0;                // +0xC0, terrain sounds enabled
