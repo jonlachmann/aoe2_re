@@ -343,5 +343,5 @@ int C_vt628D40::Work_548060(U628D40Obj* o, float x, float y, float z)
 MATCH_FUNC(0x548110)
 void C_vt628D40::SetInt_548110(int v)
 {
-    *(int*)((char*)this + 0x40) = v;
+    this->f40 = v;
 }
