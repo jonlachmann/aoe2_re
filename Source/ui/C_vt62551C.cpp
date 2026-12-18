@@ -223,10 +223,7 @@ struct T4F2A70Hdr {               // R439840Hdr (0xE48 bytes)
     int field_e0c;                // +0xE0C map type
     char pad_e10[0xe48 - 0xe10];
 };
-class T4F2A70List {
-public:
-    int AppendLineId_4BCFE0(int a1, int a2);
-};
+#include "types/ui/C_cluster_4BCFE0.h"
 typedef int (__cdecl* Sprintf4F2A70a)(char* dst, const char* fmt);
 typedef int (__cdecl* Sprintf4F2A70b)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
@@ -328,7 +325,7 @@ void C_vt62551C::Show_4F2A70(int name)
         if (any)
             player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
     } else {
-        ((T4F2A70List*)player_list_7f4)->AppendLineId_4BCFE0(0x2655, 0);
+        ((C_cluster_4BCFE0*)player_list_7f4)->AppendLineId_4BCFE0(0x2655, 0);
     }
 }
 #pragma function(strcpy, strcat)
