@@ -4,9 +4,28 @@
 
 #include "Function.hpp"
 
+class C_cluster_4AC3E0;
+class TCmdObjType;
 class C_cluster_48F830 {
 public:
-    char pad_00[0x60];
+    char pad_0[0x4];
+    int id_04;  // +0x4 aka id_4
+    TCmdObjType *master_08;  // +0x8 aka proto_08, type_08, type_8
+    C_cluster_4AC3E0 *owner_0c;  // +0xC aka owner_c, player_0c
+    char pad_10[0x20];
+    float hp_30;  // +0x30
+    char pad_34[0x2];
+    unsigned char f_36;  // +0x36 aka b36
+    char pad_37[0x1];
+    float f_38;  // +0x38 aka x_38
+    float y_3c;  // +0x3C
+    float z_40;  // +0x40
+    float f_44;  // +0x44 aka f44
+    char state_48;  // +0x48 aka b_48
+    char pad_49[0x1];
+    short w4c_pad;  // +0x4A
+    short res_4c;  // +0x4C aka civ_4c, w4c
+    char pad_4E[0x12];
     int field_60;                 // +0x60
 
     void Set_52C120();
