@@ -89,19 +89,19 @@ char* C_vt61D320::Name_40A0D0()
 MATCH_FUNC(0x40A0E0)
 float C_vt61D320::Get_40A0E0()
 {
-    return *(float*)((char*)this + 0x50);
+    return this->field_50;
 }
 
 MATCH_FUNC(0x40A0F0)
 float C_vt61D320::Get_40A0F0()
 {
-    return *(float*)((char*)this + 0x54);
+    return this->field_54;
 }
 
 MATCH_FUNC(0x40A100)
 float C_vt61D320::Get_40A100()
 {
-    return *(float*)((char*)this + 0x58);
+    return this->field_58;
 }
 
 MATCH_FUNC(0x40A110)
@@ -125,7 +125,7 @@ float C_vt61D320::Get_40A130()
 MATCH_FUNC(0x40A140)
 int C_vt61D320::Get_40A140()
 {
-    return *(int*)((char*)this + 0x68);
+    return this->field_68;
 }
 
 MATCH_FUNC(0x40A150)
@@ -149,5 +149,5 @@ void C_vt61D320::SetInt_40A170(int v)
 MATCH_FUNC(0x40A180)
 void C_vt61D320::SetInt_40A180(int v)
 {
-    *(int*)((char*)this + 0x68) = v;
+    this->field_68 = v;
 }
