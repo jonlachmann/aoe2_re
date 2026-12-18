@@ -478,7 +478,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
             ((T53FB30Type*)field_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && ((T53FB30Obj*)target_10)->player_0c->id_9c > 0)
             ((T53FB30Obj*)target_10)->player_0c->Effect_A4(0x70, ((T53FB30Obj*)unit_08)->x_38, ((T53FB30Obj*)unit_08)->y_3c, ((T53FB30Obj*)unit_08)->z_40, 0);
-        f2c = *(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x140);
+        f2c = *(float*)(((T53FB30Obj*)unit_08)->master_08 + 0x140);
         if (field_48 < 0.0f)
             field_48 = 0;
         break;

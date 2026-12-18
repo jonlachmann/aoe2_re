@@ -64,7 +64,7 @@ public:
     T628368Obj* target_10;        // +0x10
     char pad_14[0x20 - 0x14];
     float x_20, y_24, z_28;       // +0x20
-    int f2c;                      // +0x2C work task timer (master +0x140)
+    float f2c;                    // +0x2C work task timer (master +0x140)
     int field_30;                 // +0x30 type record (T53FB30Type)
     TActList* actions_34;         // +0x34
     char pad_38[0x8];
