@@ -359,6 +359,7 @@ struct SGDrawNode { SGDrawPnl* obj; void* prev; SGDrawNode* next; };
 // Game screen (vtable 0x624914, ptr at app+0x149C). The vptr lives in pad_00.
 class SGOvPanel_4DA4B0;
 class SGUnit_4E7A80;
+class C_cluster_51F8B0;
 class C_scr_game {
 public:
     void SetCurrChild_4A1DD0(SGPnl* p);
@@ -528,9 +529,19 @@ public:
     int have_focus_78;                      // +0x78
     char pad_7c[0x84 - 0x7c];
     int drawing_84;               // +0x84
-    char pad_88[0x470 - 0x88];
+    char pad_88_2[0xCC];
+    C_scr_game *f_154;  // +0x154
+    char pad_158[0x238];
+    C_scr_game *f_390;  // +0x390
+    char pad_394[0xDC];
     unsigned char modal_470;           // +0x470 modal (0x4E2C00)
-    char pad_471[0x82c - 0x471];
+    char pad_471_2[0x373];
+    int f_7e4;  // +0x7E4
+    int f_7e8;  // +0x7E8
+    int f_7ec;  // +0x7EC
+    int f_7f0[5];  // +0x7F0
+    int f_804[5];  // +0x804
+    char pad_818[0x14];
     int mode_82c;                 // +0x82C map mode (0x4E34C0)
     int arr_830[250];             // +0x830 reset table (1000 bytes)
     int field_c18;                // +0xC18
@@ -567,7 +578,10 @@ public:
     C_tpnl_btn* pnl_10fc;
     C_tpnl_btn* pnl_1100;
     C_tpnl_btn* pnl_1104;
-    char pad_1108[0x1118 - 0x1108];
+    char pad_1108_2[0x4];
+    C_cluster_51F8B0 *shape_110c;  // +0x110C aka f_110c
+    int f_1110;  // +0x1110
+    char pad_1114[0x4];
     SGPnl* pnl_1118;          // +0x1118
     SGPnl* pnl_111c;          // +0x111C
     SGPnl* pnl_1120;          // +0x1120
@@ -611,7 +625,9 @@ public:
     short count_122c;             // +0x122C
     short count_122e;             // +0x122E (+0x1220 count)
     short count_1230;             // +0x1230 (+0x121C count)
-    char pad_1232[0x12c8 - 0x1232];
+    short f_1232;  // +0x1232
+    short f_1234;  // +0x1234
+    char pad_1236[0x92];
     unsigned interval_12c8;       // +0x12C8 terrain-music check interval
     unsigned last_12cc;           // +0x12CC
     int playing_12d0;             // +0x12D0
@@ -637,10 +653,19 @@ public:
     int chat_shown_171c;          // +0x171C chat lines in use (0x4DC860)
     unsigned interval_1720;       // +0x1720
     unsigned last_1724;           // +0x1724
-    char pad_1728[0x1730 - 0x1728];
+    int f_1728;  // +0x1728
+    unsigned long f_172c;  // +0x172C
     int f1730;                    // +0x1730
     int mapmode_1734;             // +0x1734 (0x4E34C0)
-    char pad_1738[0x175c - 0x1738];
+    int f_1738;  // +0x1738
+    int f_173c;  // +0x173C
+    int f_1740;  // +0x1740
+    int f_1744;  // +0x1744
+    int f_1748;  // +0x1748
+    int f_174c;  // +0x174C
+    int f_1750;  // +0x1750
+    int f_1754;  // +0x1754
+    int f_1758;  // +0x1758
     int cheat_len_175c;           // +0x175C typed cheat length (0x4DCBF0)
     char cheat_1760[0x34];        // +0x1760 typed cheat text
     int f1794;                    // +0x1794
@@ -661,18 +686,27 @@ public:
     int chat_reset_17cc;          // +0x17CC
     char pad_17d0[0x17d4 - 0x17d0];
     int chat_last_17d4;           // +0x17D4 newest chat line
-    char pad_17d8[0x17e0 - 0x17d8];
+    int f_17d8;  // +0x17D8
+    int f_17dc;  // +0x17DC
     int chat_pos_17e0;            // +0x17E0 first shown chat line
     unsigned char chat_jump_17e4; // +0x17E4
-    char pad_17e5[0x17ec - 0x17e5];
+    char pad_17E5[0x3];
+    int f_17e8;  // +0x17E8
     int last_idle_vill_17ec;                    // +0x17EC last idle villager id (0x4E7A80)
     int last_idle_mil_17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
-    char pad_17f4[0x5];
+    int f_17f4;  // +0x17F4
+    char f_17f8;  // +0x17F8
     unsigned char field_17f9;   // +0x17F9
     unsigned char field_17fa;   // +0x17FA
-    char pad_17fb[0x9];
+    char pad_17FB[0x1];
+    int f_17fc;  // +0x17FC
+    unsigned long f_1800;  // +0x1800
     int track_1804;               // +0x1804 terrain music track id
-    char pad_1808[0x1814 - 0x1808];
+    int f_1808;  // +0x1808
+    unsigned char f_180c;  // +0x180C
+    unsigned char f_180d;  // +0x180D
+    unsigned char f_180e;  // +0x180E
+    char pad_180F[0x5];
     int f1814;                    // +0x1814
     int f1818;                    // +0x1818
     C_scr_game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
