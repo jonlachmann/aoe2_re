@@ -830,7 +830,7 @@ void C_cluster_465B10::M_467760(float pad)
 // other slot that held it; picks are collected in 0x66CF30.
 extern int g_66cf30[];
 extern int g_66d250;
-static inline float UnitHp(C_vt61CE24* u) { return *(float*)((char*)u + 0x30); }
+static inline float UnitHp(C_vt61CE24* u) { return u->hp_30; }
 MATCH_FUNC(0x4677C0)
 void C_cluster_465B10::Refill_4677C0(TFormGroup* g)
 {
