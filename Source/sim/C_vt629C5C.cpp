@@ -1559,6 +1559,9 @@ public:
 };
 
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// blk-near 2026-12-18: 2 tries + guided_search, best blk 2 (was 24), kept improvement, no drop.
+// Tried hoisting int k to function scope (24); kept rewrite guarded do-while as while (i < a.count) with inner break (24 -> 2).
+// Left: block 016a push ecx before mov ecx,edi vs original push ebx after; guided_search on improved base 2 -> 2.
 WIP_FUNC(0x576120)
 int S576120::Update_576120(unsigned long t0, unsigned long limit)
 {
@@ -1635,7 +1638,7 @@ int S576120::Update_576120(unsigned long t0, unsigned long limit)
         if (cur == a[i])
             break;
     if (i < a.count) {
-    do {
+    while (i < a.count) {
         int k = i + 1;
         result++;
         if (!b.ContainsRef(a.At(k - 1))) {
@@ -1653,7 +1656,7 @@ int S576120::Update_576120(unsigned long t0, unsigned long limit)
         cur = a.At(i);
         if (timeGetTime() - t0 >= limit)
             goto timeout;
-    } while (i < a.count);
+    }
     }
     cur = -1;
     return result;
