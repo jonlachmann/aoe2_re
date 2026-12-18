@@ -96,10 +96,7 @@ void S438120::Destroy_4382B0()
     }
 }
 
-class T4270D0 {
-public:
-    int Stats_4270D0();
-};
+#include "types/game/C_global_665344.h"
 
 // 0x4382F0 — build the settings summary at +0x564: the per-player
 // +0x1BC, +0x144 and +0x1E4 values for accepted players 1..8, then +0x11C,
@@ -138,7 +135,7 @@ char* S438120::Summary_4382F0()
     strcat(text_564, tmp_d64);
     sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), gran_12c);
     strcat(text_564, tmp_d64);
-    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x64d2b8), ((T4270D0*)g_664520)->Stats_4270D0());
+    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x64d2b8), ((C_global_665344*)g_664520)->Stats_4270D0());
     strcat(text_564, tmp_d64);
     return text_564;
 }
