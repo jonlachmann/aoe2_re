@@ -17,9 +17,9 @@ public:
     float field_50;               // +0x50
     float field_54;               // +0x54
     float field_58;               // +0x58
-    int field_5c;                 // +0x5C
-    int field_60;                 // +0x60
-    int field_64;                 // +0x64
+    float field_5c;                // +0x5C
+    float field_60;                // +0x60
+    float field_64;                // +0x64
     int field_68;                 // +0x68
 
     void SetVt_40A0C0();

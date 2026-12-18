@@ -44,9 +44,9 @@ C_vt61D320* C_vt61D320::Init_409FD0(int a1, int a2, int a3, char* name, float x,
     this->field_50 = x;
     this->field_54 = y;
     this->field_58 = z;
-    this->field_5c = a8;
-    this->field_60 = a9;
-    this->field_64 = a10;
+    *(int*)&this->field_5c = a8;    // float bits passed as int
+    *(int*)&this->field_60 = a9;
+    *(int*)&this->field_64 = a10;
     this->field_68 = 0;
     this->vtbl_00 = (void*)0x61d320;
     sub_5FCB40(this->name_10, name, 0x3f);
@@ -107,19 +107,19 @@ float C_vt61D320::Get_40A100()
 MATCH_FUNC(0x40A110)
 float C_vt61D320::Get_40A110()
 {
-    return *(float*)((char*)this + 0x5c);
+    return this->field_5c;
 }
 
 MATCH_FUNC(0x40A120)
 float C_vt61D320::Get_40A120()
 {
-    return *(float*)((char*)this + 0x60);
+    return this->field_60;
 }
 
 MATCH_FUNC(0x40A130)
 float C_vt61D320::Get_40A130()
 {
-    return *(float*)((char*)this + 0x64);
+    return this->field_64;
 }
 
 MATCH_FUNC(0x40A140)
