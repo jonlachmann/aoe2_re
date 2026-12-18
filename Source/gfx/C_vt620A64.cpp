@@ -138,19 +138,19 @@ void C_vt620A64::SetInt_46AA90(int v)
 MATCH_FUNC(0x46AAA0)
 float C_vt620A64::Get_46AAA0()
 {
-    return *(float*)((char*)this + 0x94);
+    return this->field_94;
 }
 
 MATCH_FUNC(0x46AAB0)
 float C_vt620A64::Get_46AAB0()
 {
-    return *(float*)((char*)this + 0x98);
+    return this->field_98;
 }
 
 MATCH_FUNC(0x46AAC0)
 float C_vt620A64::Get_46AAC0()
 {
-    return *(float*)((char*)this + 0x9c);
+    return this->field_9C;
 }
 
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
@@ -181,7 +181,7 @@ void C_vt620A64::SetBit_46AB00(int bit, int on)
 MATCH_FUNC(0x46AB60)
 void C_vt620A64::SetInt_46AB60(int v)
 {
-    *(int*)((char*)this + 0xac) = v;
+    this->mask_AC = v;
 }
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -1624,7 +1624,7 @@ int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
     float flag = 0;
     for (int i = 0; i < count_D0 && order == -1; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
-        if (u && !(*(float*)((char*)u + 0x30) < 1.0f))
+        if (u && !(u->hp_30 < 1.0f))
             order = u->TaskType_4080A0(t, x, z, 0, &flag);
     }
     if (AllMovable_46C130() == 1) {
@@ -3378,7 +3378,7 @@ int C_vt620A64::Step_470EA0(int* done)
                 M_46DEF0(0, p.x, p.z, r, 0);
                 *done = 1;
             } else {
-                T5E2CF0Obj1E4* planner = *(T5E2CF0Obj1E4**)((char*)World() + 0x1e4);
+                T5E2CF0Obj1E4* planner = (World())->obj_1e4;
                 for (int k = 0; k < 4; k++) {
                     C_cluster_469D80* rk = ranks_174.Find_46A500(k);
                     if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
