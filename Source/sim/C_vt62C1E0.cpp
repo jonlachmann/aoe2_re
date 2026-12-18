@@ -5485,6 +5485,9 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 // [+0x20]->0x4CED60 call caching `saved` in edi, and the 0x5BB060 strcpy not
 // cross-jumped into the cflag==0 strcpy.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 57);
+// direct returns merged/shifted fail block (49/72 instr), keeping fail + direct count (60),
+// only second Load direct (60); fail block placement stays at end vs orig early.
 WIP_FUNC(0x5B88C0)
 int C_vt62C1E0::LaunchGame_5B88C0(int a1)
 {
