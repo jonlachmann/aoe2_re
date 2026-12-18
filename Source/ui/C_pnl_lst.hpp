@@ -77,7 +77,7 @@ public:
     unsigned char separatorColor_1c4;      // +0x1C4 separator colour
     char pad_1c5[0x1c8 - 0x1c5];
     int alwaysHighlight_1c8;                // +0x1C8 always highlight the selection
-    char pad_1cc[0x38];           // +0x1CC..
+    enum { kSizeof = 0x1CC };     // new(0x1CC) before the ctor 0x4B5950 in 0x4B1390 / 0x4A5230 (keeps the C1 name count of the dropped tail pad)
 
     int UpdateScroll_4BBD30(int v);
     void SetBevel_4BBC20(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
