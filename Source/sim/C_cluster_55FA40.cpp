@@ -1574,6 +1574,11 @@ public:
 // WIP: 117 instructions differ (was 125; permute: reordered best/bx/by declarations, swapped bx/by computations in best arm). Left: frame layout/register differences.
 // WIP: 115 instructions differ (was 117; permute: pre/post -- on cx, parens around o->type_8->f2c, comm swap bx multiplication, swapped best=v and by computation; cleaned pads; kept f2c parens because removing loses gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: fields 0/1, imms 2/1 = codegen: the 4x4 rec walk uses ebp = base+0x1088 ([ebp-4]/[ebp]) in the original, ebx = base+0x1084 ([ebx]/[ebx+4]) in ours; 0x38/0x34 is frame size; the 6/7-push call is the same ftol with a store scheduled before it
+// 2026-12-18 slot wave: frame fixed (0x38): cx/cy are one {x,y} struct (an aggregate gets its own slot
+// pair at the top, not a dead param home), Place_1c0 writes a separate `res` (the 0x3c slot), bx/by start
+// at 0, v built in three statements (f0 loaded before the rand call). blk 109 -> 21. Left: o and len
+// slots swapped (ours reloads o for the Place_1c0 `this` instead of keeping it in ebx, so o has one ref
+// more and the type_8/vtable loads are hoisted above the pushes).
 WIP_FUNC(0x55E710)
 int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 {
@@ -1587,8 +1592,9 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
     char zone = ((Obj55FA40*)o)->Zone_52BEA0();
     int dir = sub_5FCA45() % 4;
     int len = 0;
-    int cx = (int)x;
-    int cy = (int)y;
+    struct { int x, y; } c;
+    c.x = (int)x;
+    c.y = (int)y;
     int left = 0, right = 0, top = 0, bottom = 0;
     while (!left || !right || !top || !bottom) {
         len++;
@@ -1597,36 +1603,36 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
             for (int s = 0; s < len; s++) {
                 switch (dir) {
                 case 0:
-                    cy++;
+                    c.y++;
                     break;
                 case 1:
-                    cx++;
+                    c.x++;
                     break;
                 case 2:
-                    cy--;
+                    c.y--;
                     break;
                 case 3:
-                    --cx;
+                    --c.x;
                     break;
                 }
-                if (cx < 0) {
+                if (c.x < 0) {
                     left = 1;
                     continue;
                 }
-                if (cx >= width_2ac) {
+                if (c.x >= width_2ac) {
                     right = 1;
                     continue;
                 }
-                if (cy < 0) {
+                if (c.y < 0) {
                     top = 1;
                     continue;
                 }
-                if (cy >= height_2b0) {
+                if (c.y >= height_2b0) {
                     bottom = 1;
                     continue;
                 }
-                char g = (char)grid_300.Get_473690(cx, cy);
-                if (zones->Zone_5DDB50(cx, cy) == 0xf)
+                char g = (char)grid_300.Get_473690(c.x, c.y);
+                if (zones->Zone_5DDB50(c.x, c.y) == 0xf)
                     continue;
                 if (kind == 1) {
                     if (g != (char)0xff)
@@ -1635,25 +1641,28 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                     if (g != (char)0xff && g != 2)
                         continue;
                 }
-                if (!o->Ok_134((float)cx, (float)cy))
+                if (!o->Ok_134((float)c.x, (float)c.y))
                     continue;
-                if (((Obj55FA40*)o)->ZoneAt_52BDB0(cx, cy) != zone)
+                if (((Obj55FA40*)o)->ZoneAt_52BDB0(c.x, c.y) != zone)
                     continue;
+                int res;
                 Pos55E710 p;
-                p.x = cx;
-                p.y = cy;
+                p.x = c.x;
+                p.y = c.y;
                 p.z = (int)o->z_40;
-                if (!o->Place_1c0(p, (o->type_8->f2c) - 1.0f, o->type_8, -1, &kind, -1, -1, 0)) {
-                    grid_300.Set_4736C0(cx, cy, 1);
-                    int bx, by;
+                if (!o->Place_1c0(p, (o->type_8->f2c) - 1.0f, o->type_8, -1, &res, -1, -1, 0)) {
+                    grid_300.Set_4736C0(c.x, c.y, 1);
+                    int bx = 0, by = 0;
                     int best = -1;
                     for (int i = 0; i < 4; i++) {
                         for (int j = 0; j < 4; j++) {
-                            int v = cells_1084[i][j].f0 + sub_5FCA45() % 100 + cells_1084[i][j].own_4 * 25;
+                            int v = cells_1084[i][j].f0;
+                            v += sub_5FCA45() % 100;
+                            v += cells_1084[i][j].own_4 * 25;
                             if (best == -1 || best > v) {
-                                by = height_2b0 * j / 4;
                                 best = v;
                                 bx = i * width_2ac / 4;
+                                by = height_2b0 * j / 4;
                             }
                         }
                     }
@@ -1661,22 +1670,22 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                     int ey = height_2b0 / 4 + by - 1;
                     int r = sub_5FCA45() % 4;
                     if (r == 0) {
-                        cx = bx;
-                        cy = by;
+                        c.x = bx;
+                        c.y = by;
                     } else if (r == 1) {
-                        cx = bx;
-                        cy = ey;
+                        c.x = bx;
+                        c.y = ey;
                     } else if (r == 2) {
-                        cx = ex;
-                        cy = ey;
+                        c.x = ex;
+                        c.y = ey;
                     } else {
-                        cx = ex;
-                        cy = by;
+                        c.x = ex;
+                        c.y = by;
                     }
                 } else
-                    grid_300.Set_4736C0(cx, cy, 0);
-                *outX = (float)cx;
-                *outY = (float)cy;
+                    grid_300.Set_4736C0(c.x, c.y, 0);
+                *outX = (float)c.x;
+                *outY = (float)c.y;
                 return 1;
             }
         }
