@@ -5,14 +5,11 @@
 #include "sim/C_vt629C5C.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);
-class Td585ff0 {
-public:
-    void Other_585ff0();
-};
+#include "sim/C_cluster_585FF0.hpp"
 MATCH_FUNC(0x587A00)
 C_vt62A8D8* C_vt62A8D8::D_587A00(int flags)
 {
-    ((Td585ff0*)this)->Other_585ff0();
+    ((C_cluster_585FF0*)this)->M_585FF0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
