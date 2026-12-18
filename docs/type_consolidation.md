@@ -196,3 +196,44 @@ C_pnl_lst.hpp, whose real +0x158 is an int (0x4B5DD0, 0x4B6330), +0x15C a shape 
 Evidence tool: `./venv/bin/python Scripts/types/fieldaccess.py <0xOFF,..> <class-or-file,..> [--float]` lists every
 `[reg+disp]` access at those offsets in the class's functions (index of the whole catalog, cached in
 build/types/field_idx.pkl, ~12 s to build). Float = an x87 instruction on the field; a plain mov is no evidence.
+
+## infer.py: layouts from the binary (2026-12-18)
+
+    ./venv/bin/python Scripts/types/infer.py                      # ~5 s; caches build/types/infer_*.pkl
+    ./venv/bin/python Scripts/types/infer.py --class C_vt61C524 --off 0x4C,0x50   # one class (local only)
+
+Ground truth instead of the TU views: every real function of the catalog (`entry_kind` start) is decoded
+by recursive descent (jump tables followed, also when the table sits past the catalog's end), split into
+basic blocks, and run through a forward must-dataflow over registers and esp-relative stack slots
+(callee pops from the callee's `ret N`, or the pushes since the last call for indirect calls; prologue
+saves excluded). Tracked values: `this`+k (ecx at entry), a field loaded from `this`, the vtable word of
+a loaded field, stack addresses, immediates, incoming stack args, and objects fresh from operator new /
+malloc / calloc with their constant size (tail-merged allocation sites keep every size). Events per
+function: every `[this+k+disp]` access with a kind (x87 float / x87 int / movsx / movzx / lea / load /
+store of zero, a constant, a vtable, a global or code address, a this-like pointer or an argument / alu /
+compare with 0 / indexed / call-through), accesses through a loaded field (pointee shape), accesses
+through incoming args, calls (what ecx and the first 32 stack slots hold) and vtable stores.
+
+Per class (class_map classes plus source classes whose methods collect.py found): members = class_map
+methods + extra_methods (weight 1.0 for vtable slots, 0.6 for this-edge clusters), ctors/dtors (store the
+class's vtable at this+0), the source's own method placement (0.7, unambiguous claims or the class the
+body's TU is named after, never against a vtable-slot assignment), unassigned functions called on this+0
+(0.7), and static helpers called with this as a stack argument (0.6). sizeof = a constant
+`new`/`malloc`/`calloc` size whose result reaches a ctor of the class as ecx. Bases = a ctor calling
+another class's ctor on this+0 before its own vtable store; derived classes' accesses below the base's
+sizeof (or at offsets the base itself touches) are base fields, and every class sees its bases' fields.
+Field kind by majority of distinct instructions (x87 vs deref vs integer ops); copies and zero stores
+don't type a field (`u32?`). Pointer targets: a field loaded and used as `this` for a method of class D;
+its pointee accesses are pushed into D (below D's sizeof). printf/scanf format strings type the fields
+passed to them (`%f` into this+k = float). Names: collect.py's views mapped >= 0.8.
+
+Outputs: `data/types/inferred.json` (git-ignored), `docs/inferred_layouts.md` (summary + top classes),
+`docs/inferred_vs_source.md` (diff against the authoritative headers, flattened through bases, records
+and array elements, and against collect.py's merged views; ranked high/medium/low/info). Validation is
+built in: the 41 fields fixed by the conflict pass above (38 agree; M401930 is not a class_map class,
+C_vt62D238 +0x98/+0x9C are only read through a pointer whose target class is unknown) and the "header
+already right" fields (none flagged high). Re-run collect.py first when the headers changed.
+
+Blind spots: see the end of docs/inferred_layouts.md (this only through ecx, one-level pointer typing,
+array extents, copies don't type, membership errors propagate, no array-new / in-place sizes, no DAT
+names).

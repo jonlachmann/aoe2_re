@@ -24,3 +24,5 @@ data/*.drs
 
 # type consolidation: rebuilt by Scripts/types/collect.py in ~5 s (18 MB)
 data/types/layouts.json
+# binary layout inference: rebuilt by Scripts/types/infer.py in ~5 s (12 MB)
+data/types/inferred.json
