@@ -1085,9 +1085,9 @@ void C_vt61CB58::M_406330(char a1)
         // Both branches store field_2c directly; field_40 then copies it
         // (VC6 forwards the store through edx).
         if (this->field_30->field_14 == 0x10)
-            this->field_2c = *(int*)(*(char**)((char*)this->field_08->field_0c + 0xa8) + 0x90);
+            this->field_2c = *(float*)(*(char**)((char*)this->field_08->field_0c + 0xa8) + 0x90);
         else
-            this->field_2c = *(int*)(*(char**)((char*)this->field_08->field_0c + 0xa8) + 0x160);
+            this->field_2c = *(float*)(*(char**)((char*)this->field_08->field_0c + 0xa8) + 0x160);
         this->field_40 = this->field_2c;
     }
 }

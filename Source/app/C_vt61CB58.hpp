@@ -25,9 +25,9 @@ public:
     T406330Data* field_08;        // +0x08
     char field_0c;                // +0x0C
     char pad_d[0x1f];
-    int field_2c;                 // +0x2C
+    float field_2c;               // +0x2C timer (x87: 0x406380 fld/fsubr/fstp)
     T406330Node* field_30;        // +0x30
     char pad_34[0xc];
-    int field_40;                 // +0x40
+    float field_40;               // +0x40 (0x406380 fld; 120.0f in 0x4062D0)
     C_vt61CB58* Init_4062D0(int a1, int a2);   // 0x4062D0 ctor body (unit, target)
 };
