@@ -35,7 +35,7 @@ public:
     void* actions_1B8;              // +0x1B8 action list (0x52E380)
     class T406170* field_1BC;     // +0x1BC
     int field_1C0;                // +0x1C0
-    int field_1c4;                // +0x1C4 footprint blocked
+    C_vt627428* field_1c4;        // +0x1C4 host building of an annex (saved as id + 1, resolved after load); footprint blocked
     int* table[4];                // +0x1C8
     char pad_1D8[0x1DC - 0x1D8];
     short* id_1DC;                // +0x1DC

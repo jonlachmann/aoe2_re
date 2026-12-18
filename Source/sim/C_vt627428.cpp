@@ -878,7 +878,7 @@ int C_vt627428::Load_52D630(int fd, int a2)
     if (id == -1)
         field_1c4 = 0;
     else
-        field_1c4 = id + 1;
+        field_1c4 = (C_vt627428*)(id + 1);
     int i;
     for (i = 0; i < 4; i++) {
         sub_4BE980(fd, &id, 4);
@@ -3629,7 +3629,7 @@ int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
         return 0;
     if (((Master627428*)master_08)->kind_4 != 0x50)
         return 0;
-    C_vt627428* t = (C_vt627428*)field_1c4;
+    C_vt627428* t = field_1c4;
     C_vt627428* u = t ? t : this;
     if (!(u->hp_30 > ((Master627428*)u->master_08)->hp_2a * 0.2))
         return 0;
@@ -4343,8 +4343,8 @@ void C_vt627428::Vt_52E380()
     C_vt61CE24::Relink_407FB0();
     if (g_6645c4->Get9D8_421790()) {
         if (field_1c4) {
-            int id = field_1c4 - 1;
-            field_1c4 = ((C_vt627094*)this)->GetObject_529B40(id);
+            int id = (int)field_1c4 - 1;
+            field_1c4 = (C_vt627428*)((C_vt627094*)this)->GetObject_529B40(id);
             if (((Kind52F480*)master_08)->f16 != 0x27)
                 ((Own52F480*)owner_0C)->map_90->Remove_45DAB0(this);
         }
