@@ -206,7 +206,7 @@ public:
     char pad_86[0x20e - 0x86];
     unsigned char f20e[6];        // +0x20E
 };
-class T541A80World { public: char pad_00[0xa8]; float dt_a8; void* Find_5EA420(int id); };
+#include "types/engine-late/C_cluster_5EA420.h"
 class T541A80Player {
 public:
     virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c();
@@ -220,7 +220,7 @@ public:
     virtual void p06c(); virtual void p070(); virtual void p074();
     virtual void Add_78(short res, float v, int z);  // +0x78
     char pad_04[0x8c - 0x04];
-    T541A80World* world_8c;       // +0x8C
+    C_cluster_5EA420* world_8c;       // +0x8C
     char pad_90[0xa8 - 0x90];
     float* res_a8;                // +0xA8
     int M_48F970();
@@ -509,9 +509,9 @@ extern int __cdecl rand_5FCA45();
 WIP_FUNC(0x541A80)
 char C_vt6286E8::Update_541A80()
 {
-    if (target_id_18 != -1 && !((T5429A0Unit*)unit_08)->owner_0c->world_8c->Find_5EA420(target_id_18))
+    if (target_id_18 != -1 && !((T5429A0Unit*)unit_08)->owner_0c->world_8c->Get_5EA420(target_id_18))
         SetTarget_54(0);
-    if (target2_id_1c != -1 && !((T5429A0Unit*)unit_08)->owner_0c->world_8c->Find_5EA420(target2_id_1c))
+    if (target2_id_1c != -1 && !((T5429A0Unit*)unit_08)->owner_0c->world_8c->Get_5EA420(target2_id_1c))
         SetTarget2_58(0);
     if (target_10 && ((T5429A0Unit*)target_10)->state_48 >= 7)
         SetTarget_54(0);
