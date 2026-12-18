@@ -82,8 +82,8 @@ C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int 
 // 0x407460 — move-to-object constructor (type 1): base 0x409600(unit, 1),
 // target via 0x409AD0 and its position, then the range default from the
 // actor's master object (+0xC8, else +0x18). Real C++ ctor (EH state 0).
-struct M407460 { char pad_00[0x18]; int field_18; char pad_1c[0xc8 - 0x1c]; int field_c8; };
-struct U407460 { char pad_00[8]; M407460* master_08; char pad_0c[0x38 - 0xc]; int field_38, field_3c, field_40; };
+#include "types/game/M401930.h"
+struct U407460 { char pad_00[8]; M401930* master_08; char pad_0c[0x38 - 0xc]; int field_38, field_3c, field_40; };
 class B407460 {
 public:
     B407460(U407460* unit, int a2);   // 0x409600
@@ -123,10 +123,10 @@ T_407460::T_407460(U407460* unit, U407460* target, int a3, int a4)
     field_38 = a4;
     if (a4 == 0)
     {
-        M407460* m = unit_08->master_08;
-        int c = m->field_c8;
+        M401930* m = unit_08->master_08;
+        int c = m->f_c8;
         if (c == 0)
-            field_38 = m->field_18;
+            field_38 = m->task_18;
         else
             field_38 = c;
     }
