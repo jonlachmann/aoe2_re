@@ -729,6 +729,9 @@ typedef int (__cdecl *Sprintf5A7950a)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A7950b)(char* dst, const char* fmt, int a, char* b);
 typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // logic-check 2026-12-16: imms 0/1, call pushes = codegen: the 0x267E/0x267F string id is a branch with two pushes in the original, neg/sbb + add 0x267F in ours (same values, same call)
+// blk-near 2026-12-18: 8 tries + guided_search (no improvement), best blk 31 (baseline), no drop.
+// Tried y order y_10+off+0x17 (198), reorder shape/off (198), regroup y_10+0x17+off (198), short off (365),
+// local yPos (198), split off decl/init (198), hoist off before frame check (347), off+(y_10+0x17) (198); guided_search 31 -> 31.
 WIP_FUNC(0x5A7950)
 void C_tpnl_obj::Draw_5A7950()
 {
