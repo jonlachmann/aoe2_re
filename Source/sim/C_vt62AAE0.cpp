@@ -1287,6 +1287,7 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // each in source: VC6 cross-jumps their common tails, leaving the original's
 // `push esi / push 0` and `push 5 / push 0x6e` branch arms (that tail now
 // matches). Left: the register story at the top (note above).
+// W13: separate target decl/assign (71); guided baseline no gain.
 WIP_FUNC(0x58C420)
 void C_vt62AAE0::Do117_58C420(unsigned char* c)
 {
