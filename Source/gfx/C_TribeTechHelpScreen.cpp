@@ -2434,6 +2434,8 @@ void C_TribeTechHelpScreen::M_455930()
 // fall-through exit has its own -1 block. A goto shape (none:/found:/set:)
 // merges all -1 blocks (95; reordered stores 101). The entry test on an ebp
 // copy of k hints at a separate guard variable.
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 23 (baseline), no drop.
+// Tried moving int i declaration before h/group (23), split int h declaration/assignment (23); guided_search 23 -> 23 (20 -> 20).
 WIP_FUNC(0x455D00)
 void C_TribeTechHelpScreen::AlignColumns_455D00()
 {
