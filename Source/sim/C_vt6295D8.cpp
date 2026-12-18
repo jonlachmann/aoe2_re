@@ -7,13 +7,13 @@ MATCH_FUNC(0x54FD40)
 C_vt6295D8* C_vt6295D8::Ctor_54FD40(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
-    ((T40A480*)this)->Ctor_40A480(a1, a2);
+    ((T_40A480*)this)->Ctor_40A480(a1, a2);
     *(int*)((char*)this + 0x5c0) = 0;
     *(int*)this = 0x6295d8;
     for (int i = 0; i < 0x258; i++)
         ((int*)((char*)this + 0x5c4))[i] = 0;
-    *(int*)((char*)this + 0xf24) = 0;
-    *(int*)((char*)this + 0xf28) = 0;
+    this->f24 = 0;
+    this->f28 = 0;
 #endif
     return this;
 }

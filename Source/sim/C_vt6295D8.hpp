@@ -11,10 +11,7 @@ public:
     void Init_40AAA0();
 };
 
-class T40A480 {
-public:
-    void Ctor_40A480(int a1, int a2);
-};
+#include "types/app/T_40A480.h"
 
 class C_vt6295D8 {
 public:
