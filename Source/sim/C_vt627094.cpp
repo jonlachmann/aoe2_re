@@ -2833,8 +2833,8 @@ void C_vt627094::SetFacing_52C200(unsigned char facing)
 // Tried: goto/|| forms (fail block lands after the 0x80 arm), nested ifs,
 // inline helper, if(vis) arms, permute.py (no gain).
 extern float g_626f8c;
-class Vis52C240 { public: unsigned char Get_5DDB50(int x, int y); };
-struct Player52C240 { char pad_00[0x88]; Vis52C240* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
+#include "engine-late/C_visgrid.hpp"
+struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
 struct Map52C240 { char pad_00[8]; int w_08; int h_0c; char pad_10[0x8ecd - 0x10]; char explored_8ecd; char all_8ece; };
 struct World52C240 { char pad_00[0x34]; Map52C240* map_34; char pad_38[0xa0 - 0x38]; float scale_a0; };
 struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
