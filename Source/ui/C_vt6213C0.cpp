@@ -26,7 +26,7 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
     *(int*)this = 0x6213c0;
     *(int*)((char*)this + 0x8eec) = 0;
     sub_4BE980(fd, (char*)this, 0x9158);
-    *(void**)((char*)this + 0x8ee8) = g_6645c4->world_41C;
+    this->world_8ee8 = g_6645c4->world_41C;
     *(int*)((char*)this + 0x4) = 0;
     *(int*)((char*)this + 0x8ec4) = 0;
     rows = 0;
@@ -34,20 +34,20 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
     *(int*)((char*)this + 0x8ec8) = 0;
     *(int*)((char*)this + 0x8ee0) = 0;
     g_66db74 = 0;
-    *(int*)((char*)this + 0x8efc) = 0;
+    this->poolsInit_8efc = 0;
     cls_8f00 = 0;
     LoadTerrainShapes_480360(remap);
     LoadBorderShapes_480750(remap);
-    *(int*)((char*)this + 0x8ed0) = 0;
-    *(int*)((char*)this + 0x8ed4) = 0;
+    this->nExt_8ed0 = 0;
+    this->capExt_8ed4 = 0;
     *(int*)((char*)this + 0x8ed8) = 0;
     *(int*)((char*)this + 0x8edc) = 0;
     if (loadTiles)
         Load_47C120(fd);
     *(int*)((char*)this + 0x903c) = 0;
-    *(int*)((char*)this + 0x9040) = 0;
-    *(int*)((char*)this + 0x9044) = 0;
-    *(int*)((char*)this + 0x9038) = 0;
+    this->cap_9040 = 0;
+    this->n_9044 = 0;
+    this->preload_9038 = 0;
     int* t = (int*)((char*)this + 0x9048);
     for (int i = 0; i < 0x11; i++) {
         t[0x33] = 0;
@@ -61,14 +61,11 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
 }
 #endif
 
-class Td47bc70 {
-public:
-    void Other_47bc70();
-};
+#include "ui/C_vt6213C0.hpp"
 MATCH_FUNC(0x47B820)
 C_vt6213C0* C_vt6213C0::D_47B820(int flags)
 {
-    ((Td47bc70*)this)->Other_47bc70();
+    (this)->Dtor_47BC70();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -193,10 +190,10 @@ C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, 
 // tile objects and blocks, the terrain/border shapes, the +0x8EF0/+0x8EF4
 // objects, the extent tables, the obstruction map (+0x8EE0), the copied
 // block (+0x8EF8) and the object-list pools (0x482410).
-struct T8eec_47BC70 { void Dtor_5EC460(); };
-struct T8ef0_47BC70 { void Dtor_5DE730(); };
-struct T8ef4_47BC70 { void Dtor_5DCD10(); };
-struct T8ee0_47BC70 { void Dtor_49B030(); };
+#include "types/ui/TZoneMapData.h"
+#include "types/engine-late/C_cluster_5DE730.h"
+#include "engine-late/C_occgrid.hpp"
+#include "ui/C_cluster_49B030.hpp"
 class TZone_47BC70 { public: virtual void Delete(int flags); };
 extern int g_66db74;
 // The tile test reads t->f10 and only then loads it into o (`if (t->f10) { o =
@@ -204,7 +201,7 @@ extern int g_66db74;
 MATCH_FUNC(0x47BC70)
 void C_vt6213C0::Dtor_47BC70()
 {
-    T8eec_47BC70* s = (T8eec_47BC70*)sub_8eec;
+    TZoneMapData* s = (TZoneMapData*)sub_8eec;
     *(int*)this = 0x6213c0;
     if (s) {
         s->Dtor_5EC460();
@@ -249,14 +246,14 @@ void C_vt6213C0::Dtor_47BC70()
             brec[i].h.shape_20 = 0;
         }
     }
-    T8ef0_47BC70* s0 = (T8ef0_47BC70*)sub_8ef0;
+    C_cluster_5DE730* s0 = (C_cluster_5DE730*)sub_8ef0;
     if (s0) {
         s0->Dtor_5DE730();
         sub_5F90B0(s0);
     }
-    T8ef4_47BC70* s4 = *(T8ef4_47BC70**)((char*)this + 0x8ef4);
+    OccGrid* s4 = *(OccGrid**)((char*)this + 0x8ef4);
     if (s4) {
-        s4->Dtor_5DCD10();
+        s4->Free_5DCD10();
         sub_5F90B0(s4);
     }
     if (nExt_8ed0 > 0 && pairs_8edc) {
@@ -267,7 +264,7 @@ void C_vt6213C0::Dtor_47BC70()
         sub_5F90B0(pairs_8edc);
     if (ext_8ed8)
         sub_5F90B0(ext_8ed8);
-    T8ee0_47BC70* ob = *(T8ee0_47BC70**)((char*)this + 0x8ee0);
+    C_cluster_49B030* ob = *(C_cluster_49B030**)((char*)this + 0x8ee0);
     if (ob) {
         ob->Dtor_49B030();
         sub_5F90B0(ob);
