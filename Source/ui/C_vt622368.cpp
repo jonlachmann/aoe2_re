@@ -1526,9 +1526,9 @@ MATCH_FUNC(0x4AB020)
 void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, int a6,
                                 int a7, int a8, int a9, int a10, int a11, int a12)
 {
-    S622368Obj2* o = world_8c->Get_5EA420(a2);
-    if (o && o->Act_52BDA0() && o->owner_c->player_id == player_id)
-        o->Act_52BDA0()->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    C_vt627094* o = world_8c->Get_5EA420(a2);
+    if (o && o->GetAI_52BDA0() && ((S622368Owner*)o->owner_0c)->player_id == player_id)
+        ((S622368Act*)o->GetAI_52BDA0())->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
 // 0x4AB0B0 — rewrite the first argument into its stack home and relay
@@ -1553,12 +1553,12 @@ void C_vt622368::Cmd0C_4AB0E0(int a1, int a2, int a3)
 MATCH_FUNC(0x4AB110)
 void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
 {
-    S5EA420ObjVT* o = (S5EA420ObjVT*)world_8c->Get_5EA420(id);
+    C_vt627094* o = (C_vt627094*)world_8c->Get_5EA420(id);
     if (!o || n <= 0)
         return;
     unsigned char* q = p + 1;
     for (; n != 0; n--) {
-        o->V1EC((float)q[-1], (float)q[0], (float)q[1]);
+        o->AddWaypoint_48E370((float)q[-1], (float)q[0], (float)q[1]);
         q += 3;
     }
 }
