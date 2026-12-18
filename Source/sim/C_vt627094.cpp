@@ -1209,11 +1209,7 @@ void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
 // 0x5294D0 — draw the selection frame around the frame box at (x, y) and,
 // for live objects (state <= 2) whose type has hit points, a 26x5 hp bar
 // above it (frame g_65E3C4, background g_65E3C7, fill g_65E3C8).
-class T5294D0Area {
-public:
-    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
-    void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);
-};
+#include "types/gfx/C_cluster_461130.h"
 class T5294D0Box { public: int Box_52AD70(short* x0, short* y0, short* x1, short* y1); };
 class T5294D0Sprite {
 public:
@@ -1239,7 +1235,7 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
         return;
     int left = x0 + x + screen_x_offset_28 - 1;
     int top = y0 + y + screen_y_offset_2a - 1;
-    ((T5294D0Area*)area)->FrameRect_461130(left, top, x1 + x + screen_x_offset_28 + 1,
+    ((C_cluster_461130*)area)->FrameRect_461130(left, top, x1 + x + screen_x_offset_28 + 1,
         y1 + y + screen_y_offset_2a + 1, g_65e3c4);
     if (object_state_48 <= 2) {
         int hp = (int)hp_30;
@@ -1250,11 +1246,11 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
             top -= 6;
             int right = left + 0x1a;
             int bottom = top + 5;
-            ((T5294D0Area*)area)->FrameRect_461130(left, top, right, bottom, g_65e3c4);
+            ((C_cluster_461130*)area)->FrameRect_461130(left, top, right, bottom, g_65e3c4);
             int bx = left + 1;
             int by = top + 1;
-            ((T5294D0Area*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_65e3c7);
-            ((T5294D0Area*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_65e3c8);
+            ((C_cluster_461130*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_65e3c7);
+            ((C_cluster_461130*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_65e3c8);
         }
     }
 }
@@ -1466,7 +1462,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct Owner529B90 { char pad_00[0x9c]; int id_9c; };
 struct Target529B90 { char pad_00[0x72]; short id_72; };
 struct Link529B90 { char pad_00[4]; int id_04; };
-class Sprite529B90 { public: void Save_41A630(int fd); };
+#include "app/C_vt61DDB0.hpp"
 MATCH_FUNC(0x529B90)
 void C_vt627094::Save_529B90(int fd)
 {
@@ -1516,7 +1512,7 @@ void C_vt627094::Save_529B90(int fd)
     char has = sprite_list_18 != 0;
     sub_4BEBD0(fd, &has, 1);
     if (sprite_list_18)
-        ((Sprite529B90*)sprite_list_18)->Save_41A630(fd);
+        ((C_vt61DDB0*)sprite_list_18)->Save_41A630(fd);
 }
 
 // 0x529DB0 — vtable +0x34: take the object off the map: obstruction and
@@ -2076,7 +2072,7 @@ bool C_vt627094::M_52AD50()
 
 // 0x52AD70 — the current frame's box: through the sprite player when there
 // is one, else straight from the sprite record (0x526160).
-class T52AD70Rec { public: int Box_526160(int* x0, int* y0, int* x1, int* y1, int facing, int a6); };
+#include "types/ui/C_cluster_499BC0.h"
 MATCH_FUNC(0x52AD70)
 int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
 {
@@ -2087,7 +2083,7 @@ int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
         return 0;
     if (sprite_list_18)
         return ((T627094bSprite*)sprite_list_18)->Box_41AB80(x0, y0, x1, y1, (C_cluster_525610*)sprite_10, facet_35);
-    return ((T52AD70Rec*)sprite_10)->Box_526160(x0, y0, x1, y1, facet_35, 0);
+    return ((C_cluster_499BC0*)sprite_10)->Box_526160(x0, y0, x1, y1, facet_35, 0);
 #endif
 }
 
