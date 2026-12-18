@@ -235,7 +235,6 @@ T_40AAA0::~T_40AAA0()
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class N40AB40 : public C_vt61D324 {
 public:
-    int field_b0;                 // +0xB0
     int Get_48F970();
     int Get_47D9F0();
     int GetX_47DA00();

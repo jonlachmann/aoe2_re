@@ -28,8 +28,7 @@ public:
     int field_98;                 // +0x98
     int field_9C;                 // +0x9C
     char pad_a0[0xf0 - 0xa0];
-    C_vt61D324 list_f0;           // +0xF0 build-list sentinel (next +0x15C, prev +0x160)
-    int field_1a0;                // +0x1A0
+    C_vt61D324 list_f0;           // +0xF0..+0x1A4 build-list sentinel (next +0x15C, prev +0x160; its +0xB0 field_b0 was declared here as field_1a0; sizeof C_vt61D324 = 0xB4)
     int count_1a4;                // +0x1A4 next entry id
     char name_1a8[0x101];         // +0x1A8 plan name
     char name_2a9[0x101];         // +0x2A9

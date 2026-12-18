@@ -26,6 +26,7 @@ public:
     int field_a4;                 // +0xA4
     int field_a8;                 // +0xA8
     unsigned char field_ac;       // +0xAC
+    int field_b0;                 // +0xB0 (set by 0x40A5E0/0x40B1A0, saved by 0x40AB40); sizeof 0xB4: new(0xB4) before the ctor 0x40A220
 
     C_vt61D324* Init_40A190();   // 0x40A190 default ctor
     void Init_40A2F0();
