@@ -123,3 +123,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-17 | (this commit) | 6689 | Permute pass6 live integration 7 (range >=41): 1 WIP closer: 0x4A83B0 510->500 (kept iter/field increment swap, xlo/xhi decl order, and hc-before-ex order for gain; removed neutral tmp1 temp, restored ii increment and field postincrement) |
 | 2026-12-17 | (this commit) | 6689 | Permute pass6 live integration 8 (range >=41): 1 WIP closer: 0x48F990 525->513 (kept gain-driving tmp10/tmp11 temps; restored neutral legDist/d decl order and ++i) |
 | 2026-12-18 | (this commit) | 6714 | Matching: sim +1 MATCH (0x576120 Update_576120); blk-near guarded while loop form + reloading o->f4 into id fixed Add_580A20 push order |
+| 2026-12-18 | (this commit) | 6715 | Matching: ui +1 MATCH (0x514980 FillUnitLists_514980); blk-near world pointer local after CurrentPlayer call + inlined name_8 + fp1/tmp3 replacement fixed 27 -> 0 |
