@@ -53,6 +53,20 @@ public:
     char pad_2c[4];
     int task_30;                  // +0x30
     int f34;                      // +0x34
+    char pad_38[4];
+    float tx_3c, ty_40, tz_44;      // +0x3C target point (C_vt61D890 base; x87 in 0x4153F0)
+    float range_48;                 // +0x48 (2.0f in the base ctor 0x411D20)
+    char pad_4c[0x9c - 0x4c];
+    int* arr_9c;                    // +0x9C ids seen (C_vt61D890 base)
+    char pad_a0[0x160 - 0xa0];
+    int* cols_160;                  // +0x160
+    char pad_164[0x16c - 0x164];
+    float hx_16c, hy_170;           // +0x16C home point (C_vt61D890 base; x87)
+    float timer_174;                // +0x174
+    char pad_178[0x180 - 0x178];
+    void* path_180;                 // +0x180 (C_vt61D890 TPtList_4A6E60*)
+    char pad_184[0x19c - 0x184];
+    void* events_19C;               // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
     int Order_586000(int id, int a2);
     int Handles_586300(Obj62A1AC* o);

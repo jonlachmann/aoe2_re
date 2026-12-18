@@ -48,5 +48,14 @@ public:
     int field_5C;                 // +0x5C
     char pad_60[0x134 - 0x60];
     int field_134;                // +0x134
+    char pad_138[0x160 - 0x138];
+    int* cols_160;                  // +0x160 (C_vt61D890 base)
+    char pad_164[0x16c - 0x164];
+    float hx_16c, hy_170;           // +0x16C home point (C_vt61D890 base; x87)
+    float timer_174;                // +0x174
+    char pad_178[0x180 - 0x178];
+    void* path_180;                 // +0x180 (C_vt61D890 TPtList_4A6E60*)
+    char pad_184[0x19c - 0x184];
+    void* events_19C;               // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
 };

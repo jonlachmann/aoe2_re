@@ -70,6 +70,13 @@ public:
     char pad_ac[0x168 - 0xac];
     char f168;                    // +0x168
     char f169;                    // +0x169 (C_cluster_411D20 layout)
+    char pad_16a[2];
+    float hx_16c, hy_170;           // +0x16C home point (C_vt61D890 base; x87)
+    float timer_174;                // +0x174
+    char pad_178[0x180 - 0x178];
+    void* path_180;                 // +0x180 (C_vt61D890 TPtList_4A6E60*)
+    char pad_184[0x19c - 0x184];
+    void* events_19C;               // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
     static int __stdcall M_584F80(char* p);
     int M_589AE0(int unused);

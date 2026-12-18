@@ -52,6 +52,8 @@ public:
     char pad_179[3];
     int f17c;                        // +0x17C
     TPtList_4A6E60* path_180;        // +0x180
+    char pad_184[0x19c - 0x184];
+    void* events_19C;                // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
     int Notify_417A40(S62A544Notify* n, unsigned long t);   // base slot 53
     int TargetType_412C10();
