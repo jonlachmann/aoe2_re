@@ -574,6 +574,10 @@ class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cl
 // block layout exactly (119) but n stays one web and i takes ebx. Tried also
 // `v != -1 || (i==10 && f6c) || ...` with an else arm, `goto have`, a const
 // ok flag (all fold to the 125 layout).
+// blk-near 2026-12-18: 13 tries + cached guided_search (no improvement), best blk 34 (baseline), no drop.
+// Tried move n init after early return (39), nested duplicated tails no ok (61), hoist used (34), unsigned char used (34),
+// hoist ok (34), char ok (65), ok at top (34), inline ternary (34), raw field ok values (61), pointer-arith read (34),
+// void* ok (61), ok=0 at declaration (34), swapped comparison operands (34); guided_search 34 -> 34.
 WIP_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
                            T5E5CF0Player** player1, T5E5CF0Player** player2)
