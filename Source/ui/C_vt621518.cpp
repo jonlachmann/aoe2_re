@@ -88,16 +88,13 @@ C_vt621518_4879E0::~C_vt621518_4879E0()
 #endif // MATCHED_NATIVE
 
 // 0x487A30 — two chained helper calls.
-class T407E30 {
-public:
-    void Destroy_407E30();
-};
+#include "app/C_vt61CE24.hpp"
 extern void __cdecl sub_488120();
 MATCH_FUNC(0x487A30)
 void C_vt621518::M_487A30()
 {
     sub_488120();
-    ((T407E30*)this)->Destroy_407E30();
+    ((C_vt61CE24*)this)->Destroy_407E30();
 }
 
 #ifndef MATCHED_NATIVE
