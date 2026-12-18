@@ -2679,6 +2679,8 @@ struct T50A060World {
 };
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
+// blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
+// Tried using m->frames_60 in condition (23), reordering m declaration before short n (20).
 WIP_FUNC(0x50A060)
 void C_scr_sed::M_50A060(short sel)
 {
