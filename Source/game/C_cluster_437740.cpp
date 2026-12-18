@@ -85,9 +85,9 @@ int C_cluster_437740::Tally_4376D0(int row)
 MATCH_FUNC(0x437710)
 void C_cluster_437740::GetHighest_437710(int* a, int* b, int* c)
 {
-    *a = *(int*)((char*)this + 0x980);
-    *b = *(int*)((char*)this + 0x984);
-    *c = *(int*)((char*)this + 0x988);
+    *a = this->maxCmds_980;
+    *b = this->maxPlayer_984;
+    *c = this->maxTurn_988;
 }
 
 // 0x437740 — when the index is below count, mark dword +28 in the 36-byte
