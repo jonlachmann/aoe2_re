@@ -222,16 +222,16 @@ extern float g_628114;
 // blk-near 2026-12-18: 6 tries + guided_search improved base, best blk 1 (was 34; move x0 before cy); kept improvement, no drop.
 // Tried x0 before cy (34 -> 1), remove cx cast (1), split cx decl/assign (1), cast through int (1), implicit int->short (1), split x0 = cx; x0 -= 3 (1); guided_search improved 1 -> 1.
 // logic-check 2026-12-16: imms 0/1 = codegen: x-3 is add edi,-3 in ours vs lea ebp,[edi-3] in the original
-WIP_FUNC(0x53D0E0)
+// close-WIP 2026-12-18: no cx local; x0/x1 both from (short)u->x_38 (CSE'd short temp gives `mov di,ax`) -> MATCH.
+MATCH_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
     T6280B4Unit* u = unit_08;
-    short cx = (short)u->x_38;
-    short x0 = cx - 3;
+    short x0 = (short)u->x_38 - 3;
     short cy = (short)u->y_3c;
     short y0 = cy - 3;
     short y1 = cy + 3;
-    short x1 = cx + 3;
+    short x1 = (short)u->x_38 + 3;
     T6280B4World* w = u->player_0c->world_8c;
     float dist[9];
     int cnt[9];
