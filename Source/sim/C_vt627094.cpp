@@ -2093,13 +2093,7 @@ int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
 // (o's vtable +0xE8) and deselect.
 #define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-class T52AE50Self {
-public:
-    T52AE50_PAD10(a) T52AE50_PAD10(b) T52AE50_PAD10(c) T52AE50_PAD10(d) T52AE50_PAD10(e)
-    T52AE50_PAD10(f) T52AE50_PAD10(g) T52AE50_PAD10(h) T52AE50_PAD10(i) T52AE50_PAD10(j)
-    T52AE50_PAD10(k) T52AE50_PAD10(l) T52AE50_PAD10(m) T52AE50_PAD10(n) T52AE50_PAD10(o)
-    virtual void LeaveGroup_258();                            // +0x258
-};
+#include "sim/C_vt627094.hpp"   // folded: T52AE50Self
 MATCH_FUNC(0x52AE50)
 void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
 {
@@ -2119,7 +2113,7 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
         T627094Group* g = ((T627094GroupWorld*)owner_0c->field_8c)->M_5EB0F0(group_id_78);
         if (g)
             g->Remove_46BE70(id_04);
-        ((T52AE50Self*)this)->LeaveGroup_258();
+        ((C_vt627094*)this)->Halt_48F170();
     }
     o->Attach_E8(this);
     if (selected_36 & 1)
