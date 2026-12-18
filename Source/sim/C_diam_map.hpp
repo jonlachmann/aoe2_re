@@ -313,15 +313,31 @@ public:
     DmWorld* world_f8;            // +0xF8
     DmPlayer* player_fc;          // +0xFC (viewing player)
     DmMap* map_100;               // +0x100
-    char pad_104[0x12c - 0x104];
+    char pad_104_2[0x4];
+    int full_108;  // +0x108
+    int press_x_10c;  // +0x10C
+    int press_y_110;  // +0x110
+    int f_114;  // +0x114
+    int view_x0_118;  // +0x118
+    int view_y0_11c;  // +0x11C
+    int view_x1_120;  // +0x120
+    int view_y1_124;  // +0x124
+    int f_128;  // +0x128
     DmCol* cols_12c;              // +0x12C
     DmRow* rows_130;              // +0x130
     short width_134;              // +0x134
     short height_136;             // +0x136
     short top_138;                // +0x138
-    char pad_13a[0x14c - 0x13a];
+    short max_w_13a;  // +0x13A
+    short h_13c;  // +0x13C
+    short diag_13e;  // +0x13E
+    float step_140;  // +0x140
+    float tile_w_144;  // +0x144
+    float tile_h_148;  // +0x148
     short lines_14c;              // +0x14C
-    char pad_14e[0x154 - 0x14e];
+    short f_14e;  // +0x14E aka n_14e
+    short last_x_150;  // +0x150
+    short last_y_152;  // +0x152
     class C_vt62C7CC* view_154;   // +0x154 game view (flares, waypoints)
     char pad_158[0x15c - 0x158];
     unsigned char color_15c;      // +0x15C
