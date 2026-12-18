@@ -445,6 +445,7 @@ struct TB5Slot {
     char pad_7d[3];
 };
 
+class C_cluster_436E30;
 // engine: TRIBE_Player
 class C_vt62B5A0 {
 public:
@@ -453,7 +454,8 @@ public:
     char pad_8[0x38];
     float f_40, f_44, f_48, f_4c; // +0x40
     float f_50[4];                // +0x50
-    char pad_60[0x70 - 0x60];
+    float f_60;  // +0x60
+    char pad_64[0xC];
     int masterCount_70;           // +0x70
     TB5Proto** masters_74;        // +0x74
     TB5ObjList* list_78;          // +0x78
@@ -462,7 +464,8 @@ public:
     TB5Obj84* obj_84;             // +0x84
     TB5Obj88* obj_88;             // +0x88
     TB5World* world_8c;           // +0x8C
-    char pad_90_2[0x8];
+    void *f_90;  // +0x90
+    C_cluster_436E30 *f_94;  // +0x94
     char *name_98;  // +0x98
     int id_9c;                    // +0x9C
     unsigned char f_a0;  // +0xA0 aka b_a0
@@ -477,11 +480,24 @@ public:
     int f_150;                    // +0x150
     char pad_154;
     unsigned char civ_155;        // +0x155 civilization (0x5A1FC0)
-    char pad_156[0x15c - 0x156];
+    char pad_156_2[0x2];
+    void *f_158;  // +0x158
     int f_15c;                    // +0x15C civ bonus id (0x59D890)
     char pad_160[4];
     void* obj_164;                // +0x164
-    char pad_168[0x1a4 - 0x168];
+    float f_168;  // +0x168
+    float f_16c;  // +0x16C
+    short f_170;  // +0x170
+    short f_172;  // +0x172
+    float f_174;  // +0x174
+    float f_178;  // +0x178
+    float f_17c;  // +0x17C
+    float f_180;  // +0x180
+    float f_184;  // +0x184
+    float f_188;  // +0x188
+    float f_18c;  // +0x18C
+    float f_190;  // +0x190
+    char pad_194[0x10];
     TB5Obj* obj_1a4;              // +0x1A4 (0x59EF10)
     TB5Obj* units_1a8[40];        // +0x1A8 selected units (0x5A2640)
     int flags_248;                // +0x248 selection class flags (0x5A2640)
