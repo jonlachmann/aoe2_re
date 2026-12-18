@@ -21,14 +21,11 @@ C_vt6234C8* C_vt6234C8::Init_4BD970(int a1)
 
 // 0x4BD990 — deleting dtor (slot 0): dtor body 0x4BDB20, then free.
 extern void __cdecl sub_5F90B0(void* p);
-class Td4bdb20 {
-public:
-    void Other_4bdb20();
-};
+#include "ui/C_vt6234C8.hpp"
 MATCH_FUNC(0x4BD990)
 C_vt6234C8* C_vt6234C8::D_4BD990(int flags)
 {
-    ((Td4bdb20*)this)->Other_4bdb20();
+    (this)->Destroy_4BDB20();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
