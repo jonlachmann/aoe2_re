@@ -18,7 +18,7 @@ public:
     ~T8eec_47FE40();                         // 0x5EC460
     char pad_00[0xc];
 };
-struct T8ef0_47FE40 { void Load_5DE690(int fd); };
+#include "types/ui/VisBits.h"
 extern float g_6611fc;
 // The `height * width` operand order (imul) is exact only when this is the
 // first function compiled in its TU (any earlier function, even an empty one,
@@ -87,7 +87,7 @@ void C_vt6213C0::Load_47FE40(int fd)
     }
     if (g_6611fc >= 9.09f)
         Load_47D2C0(fd);
-    ((T8ef0_47FE40*)sub_8ef0)->Load_5DE690(fd);
+    ((VisBits*)sub_8ef0)->Load_5DE690(fd);
     if (g_6611fc >= 10.8f) {
         ((C_cluster_480C20*)this)->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
         ((C_cluster_480C20*)this)->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
