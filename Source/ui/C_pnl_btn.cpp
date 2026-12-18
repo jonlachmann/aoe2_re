@@ -13,10 +13,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 
 
-class Td4b2c40 {
-public:
-    void Other_4b2c40();
-};
+#include "types/ui/C_cluster_4B2C20.h"
 MATCH_FUNC(0x4AF250)
 C_pnl_btn* C_pnl_btn::D_4AF250(int flags)
 {
@@ -30,7 +27,7 @@ void C_pnl_btn::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
-    *(int*)((char*)this + 0x2b8) = a;
+    this->bevelStyle_2b8 = a;
     *(unsigned char*)((char*)this + 0x2bc) = b;
     *(unsigned char*)((char*)this + 0x2bd) = c;
     *(unsigned char*)((char*)this + 0x2be) = d;
@@ -42,24 +39,24 @@ void C_pnl_btn::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
 MATCH_FUNC(0x4AF9F0)
 int C_pnl_btn::GetState_4AF9F0()
 {
-    return *(short*)((char*)this + 0x202);
+    return this->curState_202;
 }
 MATCH_FUNC(0x4AFA00)
 int C_pnl_btn::GetNotifyId1_4AFA00()
 {
-    int index = *(short*)((char*)this + 0x202);
+    int index = this->curState_202;
     return *(int*)((char*)this + 0xf8 + index * 4);
 }
 MATCH_FUNC(0x4AFA10)
 int C_pnl_btn::GetNotifyId2_4AFA10()
 {
-    int index = *(short*)((char*)this + 0x202);
+    int index = this->curState_202;
     return *(int*)((char*)this + 0x11c + index * 4);
 }
 MATCH_FUNC(0x4B2C20)
 C_pnl_btn* C_pnl_btn::D_4B2C20(int flags)
 {
-    ((Td4b2c40*)this)->Other_4b2c40();
+    ((C_cluster_4B2C20*)this)->Other_4b2c40();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -393,9 +390,9 @@ void C_pnl_btn::SetDisabled_4AF980(int disabled)
     SetRedraw_20(1);
     if (disabled_2c8) {
         Cancel_4B0E30();
-        *(int*)((char*)this + 0x80) = 0;
+        this->handle_mouse_80 = 0;
     } else {
-        *(int*)((char*)this + 0x80) = 1;
+        this->handle_mouse_80 = 1;
     }
 }
 
@@ -458,17 +455,14 @@ void C_pnl_btn::SetText2_4AF620(short index, char* a2, char* a3)
 
 // 0x4AF760 — build two 0x100-byte strings through 0x4A2140 for a2/a3, then hand
 // them with a1 to 0x4AF620.
-class T4A2140Call {
-public:
-    void M_4A2140(int a1, char* a2, int a3);
-};
+#include "types/ui/C_cluster_4A2140.h"
 MATCH_FUNC(0x4AF760)
 void C_pnl_btn::SetTextIds_4AF760(int a1, int a2, int a3)
 {
     char bufA[0x100];
     char bufB[0x100];
-    ((T4A2140Call*)this)->M_4A2140(a2, bufA, 0x100);
-    ((T4A2140Call*)this)->M_4A2140(a3, bufB, 0x100);
+    ((C_cluster_4A2140*)this)->M_4A2140(a2, bufA, 0x100);
+    ((C_cluster_4A2140*)this)->M_4A2140(a3, bufB, 0x100);
     SetText2_4AF620((short)a1, bufA, bufB);
 }
 
