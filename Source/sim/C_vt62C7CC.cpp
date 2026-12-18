@@ -179,18 +179,14 @@ public:
 };
 // local view kept: C_cluster_524360 declares 0x5247B0's z as int and 0x5247E0
 // as a stdcall free function; the main view calls both as thiscall members.
-class G62C7CCMarks {               // world +0x70 map marker list
-public:
-    void Move_5247B0(int node, float x, float y, float z);
-    void Show_5247E0(int node, int on);
-};
+#include "types/sim/C_cluster_5247B0.h"
 struct G68A0Map {
     char pad0[0x10];
     unsigned int flags_10;        // +0x10
     char pad14[0x68 - 0x14];
     G7840Cmd* cmd_68;             // +0x68
     char pad6c[0x70 - 0x6c];
-    G62C7CCMarks* marks_70;       // +0x70
+    C_cluster_5247B0* marks_70;       // +0x70
     G62C7CCObj* Find_5EA420(int id);
 };
 struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
@@ -567,7 +563,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                         if (g_740680) {
                             map_108->marks_70->Move_5247B0(g_740680, pick.x, pick.y, -1.0f);
-                            map_108->marks_70->Show_5247E0(g_740680, 1);
+                            map_108->marks_70->M_5247E0(g_740680, 1);
                         }
                     common:
                         g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
@@ -580,14 +576,14 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     if (g_6645c4->field_1E0 == 1 && obj->f36 & 1) {
                         map_108->cmd_68->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
                         if (g_740680)
-                            map_108->marks_70->Show_5247E0(g_740680, 0);
+                            map_108->marks_70->M_5247E0(g_740680, 0);
                     } else {
                         map_108->cmd_68->Send120_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
                         Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
                         if (g_740680) {
                             map_108->marks_70->Move_5247B0(g_740680, obj->x_38, obj->y_3c,
                                                            obj->z_40);
-                            map_108->marks_70->Show_5247E0(g_740680, 1);
+                            map_108->marks_70->M_5247E0(g_740680, 1);
                         }
                     }
                     goto common;
@@ -790,9 +786,7 @@ void C_vt62C7CC::Draw_5C6BD0()
 // else the single snapped tile under the mouse): diagonals tile by tile
 // (end frames 2, inner 3/4), otherwise an L of a long run and a short leg
 // (frames 2 at the line ends, 0 along x, 1 along y), clipped to +0x24.
-struct G6BF0Area {
-    void SetClip_460660(const int* r);
-};
+#include "types/gfx/C_cluster_460660.h"
 MATCH_FUNC(0x5C6BF0)
 void C_vt62C7CC::Wall_5C6BF0()
 {
@@ -802,7 +796,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
     if (!t)
         return;
-    ((G6BF0Area*)area_20)->SetClip_460660((int*)((char*)this + 0x24));
+    ((C_cluster_460660*)area_20)->SetClipRect_460660((int*)((char*)this + 0x24));
     int x1, x0, y1, y0;
     TMousePt41F780 pt;
     if (!GetRect_5D4190(&x0, &y0, &x1, &y1, 0)) {
@@ -827,7 +821,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     int i, j;
     if (y0 == y1 && x0 == x1) {
         Ghost_5C7220(x0, y0, t, 2);
-        ((G6BF0Area*)area_20)->SetClip_460660(0);
+        ((C_cluster_460660*)area_20)->SetClipRect_460660(0);
         return;
     }
     int dx = abs(x1 - x0);
@@ -858,7 +852,7 @@ void C_vt62C7CC::Wall_5C6BF0()
                 Ghost_5C7220(x1, y1, t, 2);
             }
         }
-        ((G6BF0Area*)area_20)->SetClip_460660(0);
+        ((C_cluster_460660*)area_20)->SetClipRect_460660(0);
         return;
     }
     if (dy >= dx) {
@@ -922,7 +916,7 @@ void C_vt62C7CC::Wall_5C6BF0()
                     Ghost_5C7220(vcol, j, t, (j == y0 || j == y1) ? 2 : 1);
         }
     }
-    ((G6BF0Area*)area_20)->SetClip_460660(0);
+    ((C_cluster_460660*)area_20)->SetClipRect_460660(0);
 }
 
 // 0x5C7220 — draw the placement ghost of type `t` on tile (tx, ty): cursor
@@ -1569,15 +1563,12 @@ fail:
 // 0x5C84A0 — C_vt62C7CC (main view): is hotkey (group, idx) held? Looks the
 // key up in the hotkey grid (game +0x10A4, 0x472E50); edge scroll counts as
 // held. `if (..) return 1; return 0;` gives the seta (a bare `>` gives sbb/neg).
-class G84A0Grid {
-public:
-    int GetKey_472E50(int row, int col, unsigned char* f8, unsigned char* f9, unsigned char* fa);
-};
+#include "ui/C_cluster_472E50.hpp"
 MATCH_FUNC(0x5C84A0)
 bool C_vt62C7CC::Key_5C84A0(int group, int idx, unsigned char* keys)
 {
     unsigned char f8, f9, fa;
-    int key = ((G84A0Grid*)g_6645c4->hotkeys_10A4)->GetKey_472E50(group, idx, &f8, &f9, &fa);
+    int key = ((C_cluster_472E50*)g_6645c4->hotkeys_10A4)->GetKey_472E50(group, idx, &f8, &f9, &fa);
     if (g_G7E60_7715D8)
         return 1;
     if (keys[key] > 1)
