@@ -191,29 +191,23 @@ int S422D50::M_422DB0(int i)
 
 // sub_422DD0 (VA 0x422DD0, 0xB bytes) - member: tail-calls the object at +0x128
 // when present, otherwise returns void.
-class T58A9A0 {
-public:
-    void Free_58A9A0();
-};
+#include "sim/S58A780.hpp"
 MATCH_FUNC(0x422DD0)
 void C_cluster_422A40::M_422DD0()
 {
     Tr58A7E0* a = display_128;
     if (a != 0)
-        ((T58A9A0*)a)->Free_58A9A0();
+        ((S58A780*)a)->Free_58A9A0();
 }
 
 // 0x422DE0 — forward the arg to the chat object at +0x128 (0x58A9D0); 1 when absent.
-class T58A9D0 {
-public:
-    int Other_58A9D0(int a);
-};
+#include "sim/S58A780.hpp"
 
 MATCH_FUNC(0x422DE0)
 int C_cluster_422A40::M_422DE0(int a)
 {
     if (display_128)
-        return ((T58A9D0*)display_128)->Other_58A9D0(a);
+        return ((S58A780*)display_128)->M_58A9D0(a);
     return 1;
 }
 
