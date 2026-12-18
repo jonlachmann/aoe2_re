@@ -1336,27 +1336,19 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
 // (x0,y0)-(x1,y1) (flags 0x20 = point query), walks the containing cell up
 // the levels, then every overlapping cell of the finer levels, collecting
 // hits into out[*n] via Collect_49D460 / CollectPoint_49E8D0.
-// WIP: logic complete; register/stack-slot allocation differs (original has a
-// 0x10 frame with n/max/nids in edi/ebp/ebx, ours 0xc with iy0 enregistered).
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 236 instructions differ (was 254; permute: ternary->if for flag_1E8, swapped lx/ly margin stores, paren remove x0>x1 ternary; cleaned pads and if formatting). Left: register/scheduling differences.
-// 2026-12-17 big-WIP wave (236, unchanged): the original sets flag_1E8 from
-// a materialised bool (`mov eax,1; jmp; xor eax,eax; mov [+1E8],al`), i.e.
-// `flag_1E8 = (flags & 0x10) && hits && max > 0;`, not the permuter's if/else
-// stores; that faithful form scores 253 while the frame stays 0xC (orig 0x10,
-// iy0 in memory, flags held in ecx from entry, n in edi).
-WIP_FUNC(0x49CF60)
+// Collect/CollectPoint get `flags` as their second argument (the original
+// pushes the flags home, not iy0). One function-scope x/y pair serves as the
+// level-walk shift pair and the inner loop counters (shared frame slots,
+// ranked ahead of ix0/iy0); prologue order and ObMin follow Blocked_49C310.
+MATCH_FUNC(0x49CF60)
 char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out, int max, int filter, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     this->filter_1FC = filter;
-    if ((flags & 0x10) && this->hits_1DC != 0 && this->hitMax_1E4 > 0)
-        this->flag_1E8 = 1;
-    else
-        this->flag_1E8 = 0;
+    this->flag_1E8 = ((flags & 0x10) && this->hits_1DC != 0 && this->hitMax_1E4 > 0) ? 1 : 0;
+    unsigned char point = (flags >> 5) & 1;
     this->useIds_1E9 = (flags >> 6) & 1;
     *n = 0;
-    unsigned char point = (flags >> 5) & 1;
     if (this->flag_1E8)
         *this->hitCount_1E0 = 0;
     g_66E830 = x0;
@@ -1378,8 +1370,8 @@ char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsig
     }
     float lx, ly, hx, hy;
     if (this->useMargin_1EA) {
-        ly = g_66E82C - this->margin_1EC;
         lx = g_66E824 - this->margin_1EC;
+        ly = g_66E82C - this->margin_1EC;
         hx = g_66E820 + this->margin_1EC;
         hy = g_66E828 + this->margin_1EC;
     } else {
@@ -1407,43 +1399,36 @@ char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsig
         iy1 = this->height_C;
     int* ly_ = &this->levelOf_98[(iy1 ^ iy0) >> 3];
     int* lx_ = &this->levelOf_98[(ix1 ^ ix0) >> 3];
-    int lv;
-    if (*lx_ < *ly_)
-        lv = *lx_;
-    else
-        lv = *ly_;
-    int sx = ix0 >> this->levels_118[lv].shift_4;
-    int sy = iy0 >> this->levels_118[lv].shift_4;
+    int lv = ObMin(*lx_, *ly_);
+    int x = ix0 >> this->levels_118[lv].shift_4;
+    int y = iy0 >> this->levels_118[lv].shift_4;
     for (; lv >= 0; lv--) {
-        int cell = (sy << this->levels_118[lv].idx_0) + sx + this->levels_118[lv].base_C;
+        int cell = (y << this->levels_118[lv].idx_0) + x + this->levels_118[lv].base_C;
         if (this->cells_90[cell].count_4 != 0) {
             if (!point)
-                this->Collect_49D460(cell, iy0, n, out, max, ids, nids);
+                this->Collect_49D460(cell, flags, n, out, max, ids, nids);
             else
-                this->CollectPoint_49E8D0(cell, iy0, n, out, max, ids, nids);
+                this->CollectPoint_49E8D0(cell, flags, n, out, max, ids, nids);
             if (*n >= max)
                 return 1;
         }
-        sx >>= 1;
-        sy >>= 1;
+        x >>= 1;
+        y >>= 1;
     }
-    if (*lx_ < *ly_)
-        lv = *lx_;
-    else
-        lv = *ly_;
+    lv = ObMin(*lx_, *ly_);
     for (lv++; lv < this->levelCount_8C; lv++) {
         TObLevel* l = &this->levels_118[lv];
         int x0s = ix0 >> l->shift_4;
         int x1s = ix1 >> l->shift_4;
         int y1s = iy1 >> l->shift_4;
-        for (int y = iy0 >> l->shift_4; y <= y1s; y++) {
-            for (int x = x0s; x <= x1s; x++) {
-                int cell = (y << l->idx_0) + l->base_C + x;
+        for (y = iy0 >> l->shift_4; y <= y1s; y++) {
+            for (x = x0s; x <= x1s; x++) {
+                int cell = (y << this->levels_118[lv].idx_0) + x + this->levels_118[lv].base_C;
                 if (this->cells_90[cell].count_4 != 0) {
                     if (!point)
-                        this->Collect_49D460(cell, iy0, n, out, max, ids, nids);
+                        this->Collect_49D460(cell, flags, n, out, max, ids, nids);
                     else
-                        this->CollectPoint_49E8D0(cell, iy0, n, out, max, ids, nids);
+                        this->CollectPoint_49E8D0(cell, flags, n, out, max, ids, nids);
                     if (*n >= max)
                         return 1;
                 }
