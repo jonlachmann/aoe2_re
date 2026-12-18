@@ -1,4 +1,5 @@
 #include "C_vt61D5A8.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 
 // Scalar deleting destructor wrappers.
@@ -156,7 +157,7 @@ int C_vt61D5A8::M_410CC0(int obj)
 {
     if (!obj)
         return 0;
-    int id = ((C_vt61D5A8_Obj*)obj)->id_4;
+    int id = ((C_vt61CE24*)obj)->id_04;
     int found = 0;
     for (int i = 0; i < ids.count && i < ids.cap; i++) {
         if (ids.data[i] == id) {
@@ -213,8 +214,8 @@ int C_vt61D5A8::Count_410E10(int player)
 {
     int n = 0;
     for (int i = 0; i < ids.count; i++) {
-        C_vt61D5A8_Obj* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
-        if (o && o->Owner_52BDA0() && o->Owner_52BDA0()->Id_5BF820() == player)
+        C_vt61CE24* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
+        if (o && o->AI_52BDA0() && ((C_vt61D5A8_Player*)o->AI_52BDA0())->Id_5BF820() == player)
             n++;
     }
     return n;
@@ -222,30 +223,30 @@ int C_vt61D5A8::Count_410E10(int player)
 
 // 0x410F20 — resolve an object id through the world at +0xF0.
 MATCH_FUNC(0x410F20)
-C_vt61D5A8_Obj* C_vt61D5A8::Get_410F20(int id)
+C_vt61CE24* C_vt61D5A8::Get_410F20(int id)
 {
     return world_f0->objects_8c->Get_5EA420(id);
 }
 
 // First listed object matching every filter that isn't -1 (arg 8 unused).
 MATCH_FUNC(0x410F40)
-C_vt61D5A8_Obj* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+C_vt61CE24* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                         int g2, int unused, int b48, int f44)
 {
     for (int i = 0; i < ids.count; i++) {
-        C_vt61D5A8_Obj* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
-        if (!o || !o->Owner_52BDA0()) continue;
-        if (id != -1 && o->id_4 != id) continue;
-        if (t10 != -1 && o->type_8->f10 != t10) continue;
-        if (t16 != -1 && o->type_8->f16 != t16) continue;
-        if (player != -1 && o->Owner_52BDA0()->Id_5BF820() != player) continue;
+        C_vt61CE24* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
+        if (!o || !o->AI_52BDA0()) continue;
+        if (id != -1 && o->id_04 != id) continue;
+        if (t10 != -1 && ((C_vt61D5A8_Type*)o->master_08)->f10 != t10) continue;
+        if (t16 != -1 && ((C_vt61D5A8_Type*)o->master_08)->f16 != t16) continue;
+        if (player != -1 && ((C_vt61D5A8_Player*)o->AI_52BDA0())->Id_5BF820() != player) continue;
         // The block-scoped copy of v loads it before the inlined At(); a
         // direct `V50(ids.At(i), v)` swaps the SIB base/index of the load.
         if (v != -1) { int vv = v; if (!V50(ids.At(i), vv)) continue; }
-        if (g1 != -1 && o->Owner_52BDA0()->Target_412C00() != g1) continue;
-        if (g2 != -1 && o->Owner_52BDA0()->TargetType_412C10() != g2) continue;
-        if (b48 != -1 && o->f48 != b48) continue;
-        if (f44 != -1 && (float)f44 < o->f44) continue;
+        if (g1 != -1 && ((C_vt61D5A8_Player*)o->AI_52BDA0())->Target_412C00() != g1) continue;
+        if (g2 != -1 && ((C_vt61D5A8_Player*)o->AI_52BDA0())->TargetType_412C10() != g2) continue;
+        if (b48 != -1 && o->object_state_48 != b48) continue;
+        if (f44 != -1 && (float)f44 < o->attribute_amount_held_44) continue;
         return o;
     }
     return 0;
@@ -253,21 +254,21 @@ C_vt61D5A8_Obj* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, in
 
 // Most damaged (percent of max hp lost) listed object of type `t16`.
 MATCH_FUNC(0x4111E0)
-C_vt61D5A8_Obj* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
+C_vt61CE24* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
 {
-    C_vt61D5A8_Obj* best = 0;
+    C_vt61CE24* best = 0;
     int bestScore = 0;
     for (int i = 0; i < ids.count; i++) {
-        C_vt61D5A8_Obj* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
-        if (!o || !o->Owner_52BDA0() || !o->f48) continue;
-        if (o->kind_4e == 0x50 && o->f1c4) o = o->f1c4;
-        if (!all && o->V104()) continue;
-        if (o->type_8->f16 != t16) continue;
-        if (!((float)o->type_8->hp_2a > o->hp_30)) continue;
-        if (o->V98() != 1) continue;
-        if (t10 != -1 && t10 != o->type_8->f10) continue;
-        if (o->f68) continue;
-        int hp = o->type_8->hp_2a;
+        C_vt61CE24* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
+        if (!o || !o->AI_52BDA0() || !o->object_state_48) continue;
+        if (o->type_4e == 0x50 && ((C_vt627428*)o)->field_1c4) o = ((C_vt627428*)o)->field_1c4;
+        if (!all && o->Get_52BC80()) continue;
+        if (((C_vt61D5A8_Type*)o->master_08)->f16 != t16) continue;
+        if (!((float)((C_vt61D5A8_Type*)o->master_08)->hp_2a > o->hp_30)) continue;
+        if (o->M_407B40() != 1) continue;
+        if (t10 != -1 && t10 != ((C_vt61D5A8_Type*)o->master_08)->f10) continue;
+        if (o->field_68) continue;
+        int hp = ((C_vt61D5A8_Type*)o->master_08)->hp_2a;
         int score = (int)(hp - o->hp_30) * 100 / hp;
         if (score > bestScore) { best = o; bestScore = score; }
     }

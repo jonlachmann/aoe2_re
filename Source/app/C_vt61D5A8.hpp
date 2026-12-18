@@ -51,48 +51,11 @@ struct C_vt61D5A8_Type {
     short hp_2a;                  // +0x2a max hit points
 };
 
-class C_vt61D5A8_Obj {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
-    virtual void v90(); virtual void v94();
-    virtual int V98();            // +0x98
-    virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
-    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
-    virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc();
-    virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec();
-    virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc();
-    virtual void v100();
-    virtual bool V104();          // +0x104
-
-    int id_4;                     // +0x4
-    C_vt61D5A8_Type* type_8;      // +0x8
-    char pad_0c[0x30 - 0xc];
-    float hp_30;                  // +0x30
-    char pad_34[0x44 - 0x34];
-    float f44;                    // +0x44
-    unsigned char f48;            // +0x48
-    char pad_49[0x4e - 0x49];
-    unsigned char kind_4e;        // +0x4e
-    char pad_4f[0x68 - 0x4f];
-    unsigned char f68;            // +0x68
-    char pad_69[0x1c4 - 0x69];
-    C_vt61D5A8_Obj* f1c4;         // +0x1c4
-
-    C_vt61D5A8_Player* Owner_52BDA0();
-};
+#include "app/C_vt61CE24.hpp"   // folded: C_vt61D5A8_Obj
 
 class C_vt61D5A8_Table {
 public:
-    C_vt61D5A8_Obj* Get_5EA420(int id);
+    C_vt61CE24* Get_5EA420(int id);
 };
 
 struct C_vt61D5A8_World {
@@ -115,11 +78,11 @@ public:
 
     int Save_410BA0(int fd);      // 0x410BA0
     int Count_410E10(int player);
-    C_vt61D5A8_Obj* Get_410F20(int id);
+    C_vt61CE24* Get_410F20(int id);
     int M_410CC0(int a);          // 0x410CC0
     int M_410DA0(int a);          // 0x410DA0
-    C_vt61D5A8_Obj* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+    C_vt61CE24* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
-    C_vt61D5A8_Obj* Best_4111E0(int t16, int t10, int all);
+    C_vt61CE24* Best_4111E0(int t16, int t10, int all);
     C_vt61D5A8* D_410950(int flags);   // 0x410950 scalar deleting dtor
 };

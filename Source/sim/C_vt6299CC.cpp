@@ -683,7 +683,7 @@ int C_vt6299CC::Save_56B990(int fd)
 class T550560 {
 public:
     void RemoveNode_550560(int obj);
-    void UnitCreated_5502B0(C_vt61D5A8_Obj* obj, int a);
+    void UnitCreated_5502B0(C_vt61CE24* obj, int a);
 };
 class T40C530 {
 public:
@@ -751,8 +751,8 @@ MATCH_FUNC(0x56BC00)
 int C_vt6299CC::IsGroup_56BC00(int id, int a)
 {
 #ifndef MATCHED_NATIVE
-    C_vt61D5A8_Obj* o = ((C_vt61D5A8*)this)->Get_410F20(id);
-    if (o && o->type_8->f16 == ((V56BC00*)this)->V4C(a))
+    C_vt61CE24* o = ((C_vt61D5A8*)this)->Get_410F20(id);
+    if (o && ((C_vt61D5A8_Type*)o->master_08)->f16 == ((V56BC00*)this)->V4C(a))
         return 1;
 #endif
     return 0;
@@ -774,10 +774,10 @@ void C_vt6299CC::Wrap_56BC40(int arg)
 MATCH_FUNC(0x56BC60)
 int C_vt6299CC::IsMilitary_56BC60(int id)
 {
-    C_vt61D5A8_Obj* o = ((C_vt61D5A8*)this)->Get_410F20(id);
+    C_vt61CE24* o = ((C_vt61D5A8*)this)->Get_410F20(id);
     if (!o)
         return 0;
-    short c = o->type_8->f16;
+    short c = ((C_vt61D5A8_Type*)o->master_08)->f16;
     if (c == 3 || c == 0x1b || c == 0x1e || c == 0x1f || c == 5 || c == 0x21 || c == 7
         || c == 8 || c == 0x20 || c == 0x10 || c == 0xe || c == 0xf)
         return 0;
@@ -791,10 +791,10 @@ void C_vt6299CC::Refresh_56BCD0()
 {
     C_vt61D5A8* self = (C_vt61D5A8*)this;
     for (int i = 0; i < self->ids.count; i++) {
-        C_vt61D5A8_Obj* o = self->Get_410F20(self->ids.At(i));
+        C_vt61CE24* o = self->Get_410F20(self->ids.At(i));
         if (o) {
             ((T550560*)((char*)this + 0x104))->UnitCreated_5502B0(o, 0);
-            if (o->type_8->f10 == 0x6d) {
+            if (((C_vt61D5A8_Type*)o->master_08)->f10 == 0x6d) {
                 TMap6299* map = ((TWorld8C6299*)self->world_f0->objects_8c)->map_34;
                 ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width_8, map->height_C,
                     *(int*)((char*)o + 0x38), *(int*)((char*)o + 0x3c), *(int*)((char*)o + 0x40));
