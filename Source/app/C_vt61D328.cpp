@@ -534,11 +534,11 @@ void A40B4C0::Free_40B4C0()
 MATCH_FUNC(0x411590)
 int C_vt61D328::Get_411590()
 {
-    return *(int*)((char*)this + 0x98);
+    return this->field_98;
 }
 
 MATCH_FUNC(0x40A390)
 int C_vt61D328::Get_40A390()
 {
-    return *(int*)((char*)this + 0x9c);
+    return this->field_9C;
 }
