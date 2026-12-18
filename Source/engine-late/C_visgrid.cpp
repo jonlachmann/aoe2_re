@@ -365,6 +365,8 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
 // Mark calls in the inner loop) is coloured before x0 (58) and takes ecx; the
 // original colours x0 first (x0 ecx, ty edx). permute 8x60: nothing.
 // WIP: 46 instructions differ (was 48; permute: swapped c = 1 before *v |= or_2c). Left: register allocation (original x0 ecx, row edx; ours swapped).
+// blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 46 (baseline), no drop.
+// Tried prefix increments for ty/tx loops (46); guided_search 46 -> 46.
 WIP_FUNC(0x5DE120)
 int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
 {
