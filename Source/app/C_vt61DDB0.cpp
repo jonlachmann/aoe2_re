@@ -3,10 +3,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // cal
 
 
 // 0x41A740 — call the thiscall helper then store the argument at +4.
-class T41A690 {
-public:
-    void Clear_41A690();
-};
+#include "app/C_vt61DDB0.hpp"
 
 // 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
 MATCH_FUNC(0x41A420)
@@ -155,7 +152,7 @@ N41AAC0* C_vt61DDB0::Rebuild_41A6F0()
 MATCH_FUNC(0x41A740)
 void C_vt61DDB0::M_41A740(int a1)
 {
-    ((T41A690*)this)->Clear_41A690();
+    (this)->Clear_41A690();
     (*(int*)&this->list_4) = a1;
 }
 
