@@ -11,6 +11,7 @@
 class C_pnl_btn;
 class T6256Label;
 
+class C_cluster_4B2730;
 class C_vt6256F8 {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -109,7 +110,8 @@ public:
     int array_b4c[5];                   // +0xB4C
     int game_speed_lbl_b60;                      // +0xB60
     int game_speed_b64;
-    char pad_b68[0xb70 - 0xb68];
+    void *f_b68;  // +0xB68
+    C_cluster_4B2730 *f_b6c;  // +0xB6C
     int lock_speed_lbl_b70;                      // +0xB70
     int lock_speed_b74;
     int lock_teams_lbl_b78;
