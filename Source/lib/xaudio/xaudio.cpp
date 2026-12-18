@@ -3811,6 +3811,8 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
 
 // 0x5F8B00 — Layer I: read and dequantise the 12 samples per subband.
 // WIP: SIB operand order [edi+esi] vs ours [esi+edi] on the sample stores, and the alloc index loaded into ecx before the qword spill (ours eax after).
+// blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 44 (baseline), no drop.
+// Tried scoped int bits0 local for first sample in case 0/2 (78); guided_search 44 -> 44.
 WIP_FUNC(0x5F8B00)
 void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
 {
