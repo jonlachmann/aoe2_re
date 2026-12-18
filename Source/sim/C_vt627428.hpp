@@ -30,7 +30,8 @@ public:
     // +0x00..+0x1AB: C_vt627844 and its bases.
     char pad_1AC[0x1B4 - 0x1AC];
     char facing_1B4;               // +0x1B4 (0x52F300)
-    char pad_1B5[0x1B8 - 0x1B5];
+    unsigned char f_1b5;  // +0x1B5 aka f1b5
+    char f_1b6[2];  // +0x1B6 aka p1b6
     void* actions_1B8;              // +0x1B8 action list (0x52E380)
     class T406170* field_1BC;     // +0x1BC
     int field_1C0;                // +0x1C0
@@ -60,7 +61,8 @@ public:
     float field_218;              // +0x218
     char pad_21C;
     char field_21D;               // +0x21D
-    char pad_21E[0x224 - 0x21E];
+    char f_21e[2];  // +0x21E aka p21e
+    int f_220;  // +0x220 aka f220
     int field_224[6];             // +0x224..+0x238 (0x52D170 clear)
     int field_23C;                // +0x23C
     int field_240;                // +0x240
