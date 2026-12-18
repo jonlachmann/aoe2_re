@@ -3516,6 +3516,10 @@ int C_view::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int
 // Also tried (no change): chained `spare[k] = tail[k] = 0`, a `ViewHit* nil`
 // local for the pointer clears; a k-loop clear stays a loop (worse).
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// blk-near 2026-12-18: 13 tries + cached guided_search (no improvement), best blk 37 (baseline), no drop.
+// Tried clears grouped (41), interleaved per level (46), x before clears (66), x between clear groups (37), split count init (37),
+// swap count/found_level decl (39), scoped zero local (37), flatten direct count (44), hu pointer local (37), hoist count_s1 decl (37),
+// layers pointer local (37), hoist count_s1 init (37), return count_s1 directly (37); guided_search 37 -> 37.
 // WIP: 37 instructions differ (was 44; permute: split reassigned count in loop -> count_s1 kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5D9B00)
 int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
