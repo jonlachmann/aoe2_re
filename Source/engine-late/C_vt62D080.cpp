@@ -801,7 +801,7 @@ struct T5DF7Sel {
     unsigned char c_428;
     void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
 };
-class T5DF7Lv18 { public: unsigned char Min_41ABD0(); };
+#include "app/C_vt61DDB0.hpp"
 class T5DF7Lv10 { public: unsigned char MinType_526430(); };
 class T5DF7Unit {
 public:
@@ -820,7 +820,7 @@ extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* h, tagPOINT_
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)
-        return ((T5DF7Lv18*)u->attr_18)->Min_41ABD0();
+        return ((C_vt61DDB0*)u->attr_18)->Min_41ABD0();
     if (u->attr_10)
         return ((T5DF7Lv10*)u->attr_10)->MinType_526430();
     return 0x14;
@@ -940,8 +940,8 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
                     E5E2Obj* u = *src;
                     if (u) {
                         if (u->attr_18) {
-                            if (lv >= ((T5DF7Lv18*)u->attr_18)->Min_41ABD0())
-                                lv = ((T5DF7Lv18*)u->attr_18)->Min_41ABD0();
+                            if (lv >= ((C_vt61DDB0*)u->attr_18)->Min_41ABD0())
+                                lv = ((C_vt61DDB0*)u->attr_18)->Min_41ABD0();
                         } else if (u->attr_10) {
                             if (lv >= ((T5DF7Lv10*)u->attr_10)->MinType_526430())
                                 lv = ((T5DF7Lv10*)u->attr_10)->MinType_526430();
