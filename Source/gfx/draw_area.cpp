@@ -841,6 +841,9 @@ extern int g_66c9b4;
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
 // Tried merging dual Blt fn_14 calls with ternary flags (29), rewriting hr tail with !hr || !Error (10),
 // removing dead initial l = 0 to cut a zero use (11: add order regressed, hoist stayed).
+// W13: removing the unconditional dead g_66c9b4 = 0 store before hr tail -> blk 1 (only that store missing,
+// hoist gone); guided on 1 no gain. Reinserting the store as 0L/0x0/false/casts/char/short/double/hr&0/
+// local z/comma/inline helper, store before g_66c9b0, nested if, or hr!=0 return form all keep hoist (10-11).
 WIP_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 {
@@ -940,7 +943,6 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
     else
         hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1000000, 0);
     g_66c9b0 = hr;
-    g_66c9b4 = 0;
     if (hr == 0 || (g_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) == 0)
         g_66c9b4 = 0;
 }
