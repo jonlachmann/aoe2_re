@@ -61,7 +61,7 @@ void C_vt628280::Init_53E8D0()
 // player when the unit carries resource 0x39, else work / move.
 #include "sim/TActionView.hpp"
 class T628280Sound;
-class T5492Snd { public: T628280Sound* Get_52BDA0(); };
+#include "sim/C_vt627094.hpp"   // folded: T53E9B0Obj, T5492Snd, U53F070
 class U628280 : public TActUnit {
 public:
     short res_4c;                 // +0x4C
@@ -81,9 +81,9 @@ void C_vt628280::Activate_53E8E0(char ok)
             SetState_5C(0xd);
             return;
         }
-        if (((T5492Snd*)unit_08)->Get_52BDA0()) {
-            ((T5492Snd*)unit_08)->Get_52BDA0()->SetOrder_412BE0(0x2db);
-            ((T5492Snd*)unit_08)->Get_52BDA0()->SetAction_412BF0(0x277);
+        if (((C_vt627094*)unit_08)->GetAI_52BDA0()) {
+            ((T628280Sound*)((C_vt627094*)unit_08)->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
+            ((T628280Sound*)((C_vt627094*)unit_08)->GetAI_52BDA0())->SetAction_412BF0(0x277);
         }
         U628280* o = (U628280*)target_10;
         U628280* p = o;
@@ -111,23 +111,6 @@ void C_vt628280::Activate_53E8E0(char ok)
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T53E9B0Player { public: char pad_00[0x78]; T53E9B0Sites* sites_78; };
-class T53E9B0Obj {
-public:
-    V53E9B0_10(a)
-    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5();
-    virtual void Task_40(int id);                                         // +0x40
-    V53E9B0_10(d) V53E9B0_10(e) V53E9B0_10(f) V53E9B0_10(g) V53E9B0_10(h) V53E9B0_10(i) V53E9B0_10(j)
-    virtual void k0(); virtual void k1(); virtual void k2(); virtual void k3(); virtual void k4();
-    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
-    int id_04;                    // +0x04
-    void* master_08;              // +0x08
-    T53E9B0Player* player_0c;     // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c, z_40;       // +0x38
-    char pad_44[0x4c - 0x44];
-    short res_4c;                 // +0x4C
-    void* AI_52BDA0();
-};
 class T53E9B0Move {
 public:
     T53E9B0Move(TActUnit* unit, TActUnit* target, float range, int a4);
@@ -143,9 +126,9 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     switch (s) {
     case 4:
         if (target_10) {
-            x_20 = ((T53E9B0Obj*)target_10)->x_38;
-            y_24 = ((T53E9B0Obj*)target_10)->y_3c;
-            z_28 = ((T53E9B0Obj*)target_10)->z_40;
+            x_20 = ((C_vt627094*)target_10)->world_x_38;
+            y_24 = ((C_vt627094*)target_10)->world_y_3c;
+            z_28 = ((C_vt627094*)target_10)->world_z_40;
             T53E9B0Move* a = new T53E9B0Move(unit_08, target_10, 0.2f, ((C_vt628280*)this)->M_53F020());
             if (a) {
                 actions_34->Prepend_405F00(a);
@@ -153,20 +136,20 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
                 return;
             }
         }
-        if (((T53E9B0Obj*)unit_08)->AI_52BDA0())
-            ((T53E9B0Obj*)unit_08)->Notify_170(((T53E9B0Obj*)unit_08)->id_04, ((T53E9B0Obj*)unit_08)->id_04, 0x1f9, 0x277, 0, 0);
+        if (((C_vt627094*)unit_08)->GetAI_52BDA0())
+            ((C_vt627094*)unit_08)->M_407BF0(((C_vt627094*)unit_08)->id_04, ((C_vt627094*)unit_08)->id_04, 0x1f9, 0x277, 0, 0);
         SetState_5C(0xd);
         break;
     case 6:
-        ((T53E9B0Obj*)unit_08)->Task_40(((C_vt628280*)this)->M_53F020());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(((C_vt628280*)this)->M_53F020());
         break;
     case 7:
-        ((T53E9B0Obj*)unit_08)->Task_40(((C_vt628280*)this)->Get_53F060());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(((C_vt628280*)this)->Get_53F060());
         break;
     case 8:
         SetTarget_54(0);
-        if (((T53E9B0Obj*)unit_08)->res_4c == 0x39) {
-            SetTarget2_58((TActUnit*)((T53E9B0Obj*)unit_08)->player_0c->sites_78->NearestReachable_49A6F0(0x6d, -1, ((T53E9B0Obj*)unit_08)->x_38, ((T53E9B0Obj*)unit_08)->y_3c, 1, 2, 0));
+        if (((C_vt627094*)unit_08)->attribute_type_held_4c == 0x39) {
+            SetTarget2_58((TActUnit*)((T53E9B0Player*)((C_vt627094*)unit_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, ((C_vt627094*)unit_08)->world_x_38, ((C_vt627094*)unit_08)->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(unit_08, target2_14, 0.2f, ((C_vt628280*)this)->M_53F020());
                 if (a) {
@@ -190,15 +173,15 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
         break;
     }
     case 2:
-        if (((T53E9B0Obj*)unit_08)->res_4c == 0x39)
-            ((T53E9B0Obj*)unit_08)->Task_40(((C_vt628280*)this)->M_53F040());
+        if (((C_vt627094*)unit_08)->attribute_type_held_4c == 0x39)
+            ((C_vt627094*)unit_08)->SetGraphic_52A380(((C_vt628280*)this)->M_53F040());
         else
             SetState_5C(0xd);
         break;
     case 1:
     case 13:
     case 14:
-        ((T53E9B0Obj*)unit_08)->Task_40(((C_vt628280*)this)->M_53F040());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(((C_vt628280*)this)->M_53F040());
         break;
     }
 }
@@ -481,20 +464,11 @@ int C_vt628280::M_53F040()
 // (unit vtable +0x170), then code 1.
 #define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-class U53F070 {
-public:
-    V628280_10(a) V628280_10(b) V628280_10(c) V628280_10(d) V628280_10(e)
-    V628280_10(f) V628280_10(g) V628280_10(h) V628280_10(i)
-    virtual void j0(); virtual void j1();
-    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
-    int field_04;                 // +0x04
-    void* AI_52BDA0();
-};
 MATCH_FUNC(0x53F070)
 int C_vt628280::Stop_53F070()
 {
-    if (((U53F070*)unit_08)->AI_52BDA0())
-        ((U53F070*)unit_08)->Notify_170(((U53F070*)unit_08)->field_04, ((U53F070*)unit_08)->field_04, 0x1f9, 0x277, 0, 0);
+    if (((C_vt627094*)unit_08)->GetAI_52BDA0())
+        ((C_vt627094*)unit_08)->M_407BF0(((C_vt627094*)unit_08)->id_04, ((C_vt627094*)unit_08)->id_04, 0x1f9, 0x277, 0, 0);
     SetState_5C(1);
     return 1;
 }
