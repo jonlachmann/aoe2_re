@@ -53,21 +53,23 @@ public:
     char pad_800[0xa0c - 0x800];
     int field_a0c;                // +0xA0C
 };
-// WIP (~148 diff lines, +25 bytes): logic and call args exact; address CSEs
+// WIP (61 diff lines, +41 bytes): logic and call args exact; address CSEs
 // differ. The original keeps &field_7e8 in ebp and &field_7f8 in ebx for the
 // whole body (&7e4/&7ec/&7f0/&7fc pass through edi as each is used); ours
 // caches &7f8/&7fc and reloads the rest. permute.py --climb 5: no gain.
 #ifndef MATCHED_NATIVE
-// WIP: 68 instructions differ (was 77; permute: moved field_7f8 = 0 after name setup, inlined drawArea_6C read, swapped field_7f8/7fc stores; cleaned blank). Left: remaining register/scheduling differences.
+// WIP: blk 68 -> 61 via pointer locals p7e8/p7f8 and guided swap *p7e8=0 before field_7e4=0 (61 instr differ, was 68; guided on 61 no gain). Permute: moved field_7f8 = 0 after name setup, inlined drawArea_6C read, swapped field_7f8/7fc stores; cleaned blank. Left: remaining register/scheduling differences.
 WIP_FUNC(0x4FFE70)
 C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplayer Save Game Screen")
 {
     C_vt621F6C* list[5];
     int owned;
+    C_vt621F6C** p7e8 = &field_7e8;
+    C_pnl_btn** p7f8 = &field_7f8;
     field_a0c = a2;
     *(void**)this = &g_vt_625c48;
+    *p7e8 = 0;
     field_7e4 = 0;
-    field_7e8 = 0;
     field_7ec = 0;
     field_7f0 = 0;
     field_7f4 = 0;
@@ -78,7 +80,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
         name = (char*)sub_5F8F80(0x104);
         g_664520->MakeSaveName_426F50(name, 0, 0);
     }
-    field_7f8 = 0;
+    *p7f8 = 0;
     if (!M_4B9B60(g_6645c4->drawArea_6C, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -90,9 +92,9 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     if (!M_4A4570(this, &field_7e4, 0x24c3, 0x14, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
     int len = 0xf6 - strlen(g_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->installDir_210);
-    if (!M_4A4CE0(this, &field_7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
+    if (!M_4A4CE0(this, p7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
         return;
-    field_7e8->SetHelp_4A21B0(0x7670, -1);
+    (*p7e8)->SetHelp_4A21B0(0x7670, -1);
     if (!CreateList_4A5230(this, &field_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, field_7ec, 0x14))
@@ -102,14 +104,14 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
         return;
     if (!M_4A3D40(this, &field_7fc, 0x24c9, 0, 0xe6, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &field_7f8, 0xfa2, 0, 0x1ae, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, p7f8, 0xfa2, 0, 0x1ae, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
         return;
     field_7f4->SetHelp_4A21B0(0x7531, -1);
-    field_7f8->SetHelp_4A21B0(0x7532, -1);
-    field_7f8->hotkey_2a8 = 0x1b;
-    field_7f8->hotkeyShift_2ac = 0;
-    field_7f8->hotkeyCtrl_2b0 = 0;
-    field_7f8->hotkeyAlt_2b4 = 0;
+    (*p7f8)->SetHelp_4A21B0(0x7532, -1);
+    (*p7f8)->hotkey_2a8 = 0x1b;
+    (*p7f8)->hotkeyShift_2ac = 0;
+    (*p7f8)->hotkeyCtrl_2b0 = 0;
+    (*p7f8)->hotkeyAlt_2b4 = 0;
     field_7fc->hotkeyShift_2ac = 0;
     field_7fc->hotkeyCtrl_2b0 = 0;
     field_7fc->hotkeyAlt_2b4 = 0;
@@ -117,12 +119,12 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     Fill_5002D0();
     if (!*(char*)field_7ec->GetCurLineValueThunk_4BCE80())
         field_7fc->SetDisabled_4AF980(1);
-    SetCurrChild_4A1DD0(field_7e8);
-    list[0] = field_7e8;
+    SetCurrChild_4A1DD0(*p7e8);
+    list[0] = *p7e8;
     list[1] = field_7ec;
     list[2] = field_7f4;
     list[3] = field_7fc;
-    list[4] = field_7f8;
+    list[4] = *p7f8;
     M_4A1FF0(list, 5);
     if (owned)
         sub_5F90B0(name);
