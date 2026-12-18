@@ -218,18 +218,20 @@ extern float g_628114;
 // W11: orig `mov di,ax` keeps cx (short) in edi across the second ftol and
 // x0 in ebp; x1 before cy, `x1 = cx; x1 += 3`: no change.
 // WIP: 82 instructions differ (was 99; permute: reordered x0/cy/x1/y0/x1 declarations, comm swap 0x1b == c, swapped cnt += 100/special = 1, map/n reorder; cleaned pad). Left: register allocation/scheduling differences.
-// WIP: 34 instructions differ (was 82; permute: split reassigned found into found_s1, reordered decls, comm swap 0xb==c, swapped x1/y1/y0 init order; cleaned redundant found=found_s1 restore; found_s1 init read kept for gain). Left: register/scheduling differences.
+// WIP: 1 instructions differ (was 34; blk-near: moved x0 declaration before cy so x0 computes before second ftol; matches register allocation, only mov di,ax vs mov edi,eax left).
+// blk-near 2026-12-18: 6 tries + guided_search improved base, best blk 1 (was 34; move x0 before cy); kept improvement, no drop.
+// Tried x0 before cy (34 -> 1), remove cx cast (1), split cx decl/assign (1), cast through int (1), implicit int->short (1), split x0 = cx; x0 -= 3 (1); guided_search improved 1 -> 1.
 // logic-check 2026-12-16: imms 0/1 = codegen: x-3 is add edi,-3 in ours vs lea ebp,[edi-3] in the original
 WIP_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
     T6280B4Unit* u = unit_08;
     short cx = (short)u->x_38;
+    short x0 = cx - 3;
     short cy = (short)u->y_3c;
     short y0 = cy - 3;
     short y1 = cy + 3;
     short x1 = cx + 3;
-    short x0 = cx - 3;
     T6280B4World* w = u->player_0c->world_8c;
     float dist[9];
     int cnt[9];
