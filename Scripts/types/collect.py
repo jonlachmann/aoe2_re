@@ -404,7 +404,12 @@ def aggregate(root, results, host_deps):
         pre = [c for c in prefixes if v["name"].startswith(c + "_")]
         if pre:
             c0 = max(pre, key=len)
-            ev[k].append((c0, 0.8, f"name prefix {c0}"))
+            # C_vt621F6C_4A0270 (class + function address) is the class; C_cluster_40F0C0_Sym,
+            # C_x_Player, C_x_Base are records the class uses or its bases: weak
+            if re.match(r"^[0-9A-Fa-f]{6}(?:_|$)", v["name"][len(c0) + 1:]):
+                ev[k].append((c0, 0.8, f"name prefix {c0}"))
+            else:
+                ev[k].append((c0, 0.5, f"name prefix {c0} (word suffix)"))
         # member functions: a vtable slot of one class is strong; an inherited slot (several
         # slot classes) or a this-edge cluster label is weak (class_map clusters chain ctors
         # of a whole hierarchy together)
