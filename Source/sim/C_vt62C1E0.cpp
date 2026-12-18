@@ -800,13 +800,13 @@ void __cdecl sub_5B4520()
 MATCH_FUNC(0x5B4560)
 unsigned char C_vt62C1E0::Get_5B4560()
 {
-    return *(unsigned char*)((char*)this + 0x145c);
+    return this->f_145c;
 }
 
 MATCH_FUNC(0x5B4580)
 unsigned char C_vt62C1E0::Get_5B4580()
 {
-    return *(unsigned char*)((char*)this + 0x145d);
+    return this->f_145d;
 }
 
 // 0x5B5360 — game over: leave the session (0x5BC8A0), clear the eight
@@ -2088,121 +2088,121 @@ char* C_vt62C1E0::M_5BB060(int index)
 MATCH_FUNC(0x5BB0D0)
 int C_vt62C1E0::Get_5BB0D0()
 {
-    return *(unsigned char*)((char*)this + 0x122e);
+    return this->f_122e;
 }
 
 MATCH_FUNC(0x5BB0E0)
 int C_vt62C1E0::Get_5BB0E0()
 {
-    return *(unsigned char*)((char*)this + 0x122f);
+    return this->f_122f;
 }
 
 MATCH_FUNC(0x5BB0F0)
 int C_vt62C1E0::Get_5BB0F0()
 {
-    return *(unsigned char*)((char*)this + 0x1230);
+    return this->f_1230;
 }
 
 MATCH_FUNC(0x5BB100)
 int C_vt62C1E0::Get_5BB100()
 {
-    return *(unsigned char*)((char*)this + 0x1231);
+    return this->f_1231;
 }
 
 MATCH_FUNC(0x5BB110)
 int C_vt62C1E0::Get_5BB110()
 {
-    return *(int*)((char*)this + 0x1234);
+    return this->f_1234;
 }
 
 MATCH_FUNC(0x5BB120)
 int C_vt62C1E0::Get_5BB120()
 {
-    return *(int*)((char*)this + 0x1238);
+    return this->f_1238;
 }
 
 MATCH_FUNC(0x5BB130)
 int C_vt62C1E0::Get_5BB130()
 {
-    return *(unsigned char*)((char*)this + 0x123c);
+    return this->f_123c;
 }
 
 MATCH_FUNC(0x5BB140)
 unsigned char C_vt62C1E0::Get_5BB140()
 {
-    return *(unsigned char*)((char*)this + 0x123d);
+    return this->f_123d;
 }
 
 MATCH_FUNC(0x5BB150)
 unsigned char C_vt62C1E0::Get_5BB150()
 {
-    return *(unsigned char*)((char*)this + 0x123e);
+    return this->f_123e;
 }
 
 MATCH_FUNC(0x5BB160)
 unsigned char C_vt62C1E0::Get_5BB160()
 {
-    return *(unsigned char*)((char*)this + 0x123f);
+    return this->f_123f;
 }
 
 MATCH_FUNC(0x5BB170)
 void C_vt62C1E0::SetByte_5BB170(int v)
 {
-    *(unsigned char*)((char*)this + 0x122e) = v;
+    this->f_122e = v;
 }
 
 MATCH_FUNC(0x5BB180)
 void C_vt62C1E0::SetByte_5BB180(int v)
 {
-    *(unsigned char*)((char*)this + 0x122f) = v;
+    this->f_122f = v;
 }
 
 MATCH_FUNC(0x5BB190)
 void C_vt62C1E0::SetByte_5BB190(int v)
 {
-    *(unsigned char*)((char*)this + 0x1230) = v;
+    this->f_1230 = v;
 }
 
 MATCH_FUNC(0x5BB1A0)
 void C_vt62C1E0::SetByte_5BB1A0(int v)
 {
-    *(unsigned char*)((char*)this + 0x1231) = v;
+    this->f_1231 = v;
 }
 
 MATCH_FUNC(0x5BB1B0)
 void C_vt62C1E0::SetInt_5BB1B0(int v)
 {
-    *(int*)((char*)this + 0x1234) = v;
+    this->f_1234 = v;
 }
 
 MATCH_FUNC(0x5BB1C0)
 void C_vt62C1E0::SetInt_5BB1C0(int v)
 {
-    *(int*)((char*)this + 0x1238) = v;
+    this->f_1238 = v;
 }
 
 MATCH_FUNC(0x5BB1D0)
 void C_vt62C1E0::SetByte_5BB1D0(int v)
 {
-    *(unsigned char*)((char*)this + 0x123c) = v;
+    this->f_123c = v;
 }
 
 MATCH_FUNC(0x5BB1E0)
 void C_vt62C1E0::SetByte_5BB1E0(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x123d) = v;
+    this->f_123d = v;
 }
 
 MATCH_FUNC(0x5BB1F0)
 void C_vt62C1E0::SetByte_5BB1F0(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x123e) = v;
+    this->f_123e = v;
 }
 
 MATCH_FUNC(0x5BB200)
 void C_vt62C1E0::SetByte_5BB200(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x123f) = v;
+    this->f_123f = v;
 }
 
 MATCH_FUNC(0x5BB210)
@@ -2589,7 +2589,7 @@ void S5BSetBulk::SetByte_5BC9F0(unsigned char v)
 MATCH_FUNC(0x5BCA00)
 unsigned char C_vt62C1E0::Get_5BCA00()
 {
-    return *(unsigned char*)((char*)this + 0x1ae4);
+    return this->f_1ae4;
 }
 
 // A short vtable subobject reaching slot +0x50 (index 20) through [object].
