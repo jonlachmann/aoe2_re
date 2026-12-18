@@ -66,7 +66,7 @@ public:
     virtual int Test_130(float x, float z, int a, int b);   // +0x130
 };
 extern P43E7F0 g_667958_43E7F0[0x200];
-// WIP (164 diff lines, ours 688 vs 659 B): calls/loops/stores decode. Open:
+// WIP (81 diff lines, ours 672 vs 659 B): calls/loops/stores decode. Open:
 // (1) VC6 threads each edge loop's i>=0x200 exit straight to the end, the
 // original falls through every later `cmp i,0x200` guard (tried do/while,
 // while, for with i++ in the body/header); (2) register roles in the
@@ -81,8 +81,10 @@ extern P43E7F0 g_667958_43E7F0[0x200];
 // = esi swapped (ralog: hi prio 74 < pointer temp 91), edge 1 jle, remove loop
 // anchored on .x (original .z: [esi], [esi-8]), k++/esi+=0xc order.
 // W11 (65 -> 52): a `float* pz = &pts[k - 1].z` read (x as pz[-2]) anchors the remove
-// loop on .z like the original. Left: hi/&pts[i] esi/edi swap from the prologue on,
-// edge 1 jle, `mov edi,1` hoisted above the remove loop's guard, inc edi/add esi order.
+// loop on .z like the original.
+// W12 (76 -> 36): edge 1 bound `i < 0x200` (original's jl); guided on 36 no gain. Left:
+// hi/&pts[i] esi/edi swap from the prologue on, `mov edi,1` hoisted above the remove
+// loop's guard, inc edi/add esi order.
 WIP_FUNC(0x43E7F0)
 void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E7F0* obj,
                         int a6, int a7, R43E7F0* rot, P43E7F0 d, int mode)
@@ -99,7 +101,7 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
         pts[i].x = step + pts[i - 1].x;
         pts[i].z = lo->z - half - margin;
         i++;
-    } while (half + pts[i - 1].x <= margin + hi->x && i <= 0x1ff);
+    } while (half + pts[i - 1].x <= margin + hi->x && i < 0x200);
     for (; i < 0x200; ) {
         pts[i].x = half + hi->x + margin;
         pts[i].z = step + pts[i - 1].z;
