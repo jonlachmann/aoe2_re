@@ -21,7 +21,7 @@ void C_cluster_53D4A0::M_53D4A0(int a1)
 
 class T53Unit;
 class T53List;
-class T53Vis;
+#include "engine-late/C_visgrid.hpp"
 class T53World;
 class T53Type;
 
@@ -83,10 +83,6 @@ public:
                                      char byOwner, unsigned char owner, void* ref);
 };
 
-class T53Vis {
-public:
-    unsigned char Get_5DDB50(int x, int y);
-};
 
 struct T53Tile {
     char pad_00[0xd];
@@ -116,7 +112,7 @@ public:
     char pad_00[0x78];
     T53List* list_78;             // +0x78
     char pad_7c[0x88 - 0x7c];
-    T53Vis* vis_88;               // +0x88
+    VisGrid* vis_88;               // +0x88
     T53World* world_8c;           // +0x8C
     char pad_90[0x9c - 0x90];
     int pid_9c;                   // +0x9C
