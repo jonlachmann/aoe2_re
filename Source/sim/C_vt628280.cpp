@@ -451,33 +451,27 @@ char C_vt628280_53ECA0::Update_53ECA0()
 #endif
 
 // 0x53F020 — helper test then nested field at +0xc8.
-class Th409A10 {
-public:
-    int Other_409A10();
-};
+#include "app/C_vt61C62C.hpp"
 #include "sim/Aa53F020.hpp"
 #include "sim/Bb53F020.hpp"
 #include "sim/Cc53F020.hpp"
 MATCH_FUNC(0x53F020)
 int C_vt628280::M_53F020()
 {
-    int r = ((Th409A10*)this)->Other_409A10();
+    int r = ((C_vt61C62C*)this)->M_409A10();
     if (r)
         return r;
     return ((Cc53F020*)((Bb53F020*)this->unit_08)->field_08)->field_c8;
 }
 
 // 0x53F040 — helper test then nested field at +0x18.
-class Th409A10b {
-public:
-    int Other_409A10();
-};
+#include "app/C_vt61C62C.hpp"
 #include "sim/Bb53F040.hpp"
 #include "sim/Cb53F040.hpp"
 MATCH_FUNC(0x53F040)
 int C_vt628280::M_53F040()
 {
-    int r = ((Th409A10b*)this)->Other_409A10();
+    int r = ((C_vt61C62C*)this)->M_409A10();
     if (r)
         return r;
     return ((Cb53F040*)((Bb53F040*)this->unit_08)->field_08)->field_18;
