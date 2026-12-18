@@ -389,6 +389,9 @@ void C_vt624CD0::Init_4E9BD0()
 // w11: ralog: camp's split piece (prio 58) takes ebp, count only gets a
 // late ecx piece (prio 24); the original gives count ebp pieces, camp ebx.
 // f_808 = count / count <= 0: copy-propagated, no change.
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 42 (baseline), no drop.
+// Tried declare camp,n,count first then assign (42), move count=n init after f_808 store (42),
+// declare count before camp and assign count=n after Missions (42); guided_search 42 -> 42.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "gfx/T464FD0.hpp"
