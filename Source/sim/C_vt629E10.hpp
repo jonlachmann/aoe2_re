@@ -36,6 +36,7 @@ public:
     char pad_ac[0x1a0 - 0xac];
     float home_x_1a0;                // +0x1A0 home point
     float home_y_1a4;                // +0x1A4
+    char pad_1a8[0x1ac - 0x1a8];     // sizeof 0x1AC: new(0x1AC) before the ctor 0x583FA0 in 0x535EE0
 
     int Notify_417A40(S629E10Notify* n, unsigned long t);   // base slot 53
     void F_419700(unsigned long t);
