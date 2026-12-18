@@ -511,7 +511,9 @@ public:
     short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
     void M_4E8570();
 
-    char pad_00[0x14];
+    char pad_0[0xC];
+    int f_c;  // +0xC
+    char pad_10[0x4];
     int w_14;                     // +0x14
     int h_18;                     // +0x18
     char pad_1c[0x20 - 0x1c];
@@ -520,7 +522,11 @@ public:
     int redraw_38;                // +0x38
     int curr_child_3c;                      // +0x3C focused child panel
     SGDrawPnl* parent_40;         // +0x40
-    char pad_44[0x58 - 0x44];
+    void *f_44;  // +0x44
+    void *f_48;  // +0x48
+    void *f_4c;  // +0x4C
+    void *f_50;  // +0x50
+    void *f_54;  // +0x54
     SGDrawNode* children_58;      // +0x58
     char pad_5c[0x6c - 0x5c];
     int active_6c;                // +0x6C
@@ -531,11 +537,19 @@ public:
     int drawing_84;               // +0x84
     char pad_88_2[0xCC];
     C_scr_game *f_154;  // +0x154
-    char pad_158[0x238];
+    char pad_158_2[0xB0];
+    void *f_208;  // +0x208
+    void *f_20c;  // +0x20C
+    char pad_210[0x180];
     C_scr_game *f_390;  // +0x390
-    char pad_394[0xDC];
+    char pad_394_2[0xC8];
+    void *f_45c;  // +0x45C
+    void *f_460;  // +0x460
+    char pad_464[0xC];
     unsigned char modal_470;           // +0x470 modal (0x4E2C00)
-    char pad_471_2[0x373];
+    char pad_471[0x1F];
+    void *f_490;  // +0x490
+    char pad_494[0x350];
     int f_7e4;  // +0x7E4
     int f_7e8;  // +0x7E8
     int f_7ec;  // +0x7EC
