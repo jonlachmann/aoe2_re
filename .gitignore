@@ -21,3 +21,6 @@ data/*.drs
 
 # VC6 /FAs listings: match.py --asm writes them to build/vc6/
 /*.asm
+
+# type consolidation: rebuilt by Scripts/types/collect.py in ~5 s (18 MB)
+data/types/layouts.json
