@@ -56,14 +56,11 @@ C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(int a1)
 #pragma function(memset)
 #endif
 
-class Td4ce010 {
-public:
-    void Other_4ce010();
-};
+#include "ui/C_vt623E5C.hpp"
 MATCH_FUNC(0x4CD5A0)
 C_vt623E5C* C_vt623E5C::D_4CD5A0(int flags)
 {
-    ((Td4ce010*)this)->Other_4ce010();
+    (this)->Dtor_4CE010();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
