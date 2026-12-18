@@ -263,7 +263,9 @@ public:
     int total_18;                 // +0x18 cached x1000 position sum (0x4AC1B0)
     int total_1c;                 // +0x1C
     char b20;                     // +0x20 totals valid
-    char pad_21[0x2c - 0x21];
+    char pad_21_2[0x3];
+    int f_24;  // +0x24 aka field_24
+    int f_28;  // +0x28 aka field_28
     int field_2c;                 // +0x2C group range (0x43ECC0, vs master r_2C)
     char pad_30[0x34 - 0x30];
     int field_34;                 // +0x34 grouping by distance on (0x43ECC0)
@@ -284,7 +286,8 @@ public:
     char pad_94[0x98 - 0x94];
     GPTR(char) str_98;            // +0x98 name string read by 4AB560
     int player_id;                // +0x9C
-    char pad_a0[2];
+    char f_a0;  // +0xA0 aka b_a0
+    char f_a1;  // +0xA1 aka b_a1
     char b_a2;                    // +0xA2 (paused gate of 0x4AE350)
     char b_a3;                    // +0xA3 reset guard of 0x4AAE60
     int attr_count;               // +0xA4
@@ -302,7 +305,8 @@ public:
     unsigned char b155;           // +0x155 civ id (string 0x69 in 0x5B0C30)
     char pad_156[0x158 - 0x156];
     int field_158;                // +0x158 (owner table entry)
-    char pad_15c[0x164 - 0x15c];
+    int f_15c;  // +0x15C aka field_15c
+    int f_160;  // +0x160 aka field_160
     S622368Map* map_164;          // +0x164
     float view_x_168;              // +0x168, current x
     float view_y_16c;              // +0x16C, current y
