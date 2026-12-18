@@ -451,15 +451,26 @@ struct ViewObjVt {
 };
 
 
+class C_cluster_47DA00;
 class C_view {
 public:
-    char pad_00[0x14];
+    char pad_0[0xC];
+    int f_c;  // +0xC
+    char pad_10[0x4];
     int pnl_wid;                  // +0x14
     int pnl_hgt;                  // +0x18
     char pad_1c[4];
     ViewDrawArea* render_area;    // +0x20
     ViewRect render_rect;         // +0x24
-    char pad_34[0x70 - 0x34];
+    char pad_34_2[0xC];
+    C_cluster_47DA00 *f_40;  // +0x40
+    void *f_44;  // +0x44
+    void *f_48;  // +0x48
+    void *f_4c;  // +0x4C
+    void *f_50;  // +0x50
+    void *f_54;  // +0x54
+    void *f_58;  // +0x58
+    char pad_5C[0x14];
     int visible_70;                      // +0x70 visible
     char pad_74[4];
     int f78;                      // +0x78
