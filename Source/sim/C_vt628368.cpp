@@ -373,43 +373,7 @@ public:
     char pad_04[0x9c - 0x04];
     int id_9c;                    // +0x9C
 };
-class T53FB30Obj {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c();
-    virtual void Task_40(int id);   // +0x40
-    virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058();
-    virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070();
-    virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088();
-    virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0();
-    virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8();
-    virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0();
-    virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8();
-    virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100();
-    virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118();
-    virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130();
-    virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148();
-    virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160();
-    virtual void v164(); virtual void v168(); virtual void v16c();
-    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
-    virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188();
-    virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0();
-    virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
-    virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0();
-    virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8();
-    virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200();
-    virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218();
-    virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230();
-    virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248();
-    virtual void v24c(); virtual void v250(); virtual void v254();
-    virtual void Stop_258();   // +0x258
-    int id_04;                    // +0x04
-    char* master_08;              // +0x08
-    T53FB30Player* player_0c;     // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c, z_40;       // +0x38
-};
+#include "sim/C_vt627094.hpp"   // folded: T53FB30Obj
 class T53FB30Move {
 public:
     T53FB30Move(T628368Obj* unit, T628368Obj* target, float range, int a4);
@@ -427,12 +391,12 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     switch (s) {
     case 3:
         ((C_vt628368*)this)->Release_540730();
-        ((T53FB30Obj*)unit_08)->Notify_170(((T53FB30Obj*)unit_08)->id_04, ((T53FB30Obj*)unit_08)->id_04, 0x202, 0x25c, 0, 0);
-        ((T53FB30Obj*)unit_08)->Task_40(*(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x18));
+        ((C_vt627094*)unit_08)->M_407BF0(((C_vt627094*)unit_08)->id_04, ((C_vt627094*)unit_08)->id_04, 0x202, 0x25c, 0, 0);
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(*(int*)(((char*)((C_vt627094*)unit_08)->master_08) + 0x18));
         break;
     case 2:
         ((C_vt628368*)this)->Release_540730();
-        ((T53FB30Obj*)unit_08)->Task_40(*(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x18));
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(*(int*)(((char*)((C_vt627094*)unit_08)->master_08) + 0x18));
         break;
     case 11: {
         ((C_vt628368*)this)->Release_540730();
@@ -446,9 +410,9 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         break;
     }
     case 4: {
-        x_20 = ((T53FB30Obj*)target_10)->x_38;
-        y_24 = ((T53FB30Obj*)target_10)->y_3c;
-        z_28 = ((T53FB30Obj*)target_10)->z_40;
+        x_20 = ((C_vt627094*)target_10)->world_x_38;
+        y_24 = ((C_vt627094*)target_10)->world_y_3c;
+        z_28 = ((C_vt627094*)target_10)->world_z_40;
         T53FB30Move* a = new T53FB30Move(unit_08, target_10, range_44, ((T53FB30Type*)field_30)->task_34);
         if (!a) {
             SetState_5C(0xd);
@@ -460,17 +424,17 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         break;
     }
     case 6:
-        ((T53FB30Obj*)unit_08)->Task_40(((T53FB30Type*)field_30)->task_34);
-        if (*(short*)(((T53FB30Obj*)unit_08)->master_08 + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(((T53FB30Type*)field_30)->task_34);
+        if (*(short*)(((char*)((C_vt627094*)unit_08)->master_08) + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
             SetState_5C(0xd);
         break;
     case 7:
-        ((T53FB30Obj*)unit_08)->Task_40(((T53FB30Type*)field_30)->task_38);
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(((T53FB30Type*)field_30)->task_38);
         if (((T53FB30Type*)field_30)->snd_44)
             ((T53FB30Type*)field_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
-        if (target_10 && ((T53FB30Obj*)target_10)->player_0c->id_9c > 0)
-            ((T53FB30Obj*)target_10)->player_0c->Effect_A4(0x70, ((T53FB30Obj*)unit_08)->x_38, ((T53FB30Obj*)unit_08)->y_3c, ((T53FB30Obj*)unit_08)->z_40, 0);
-        f2c = *(float*)(((T53FB30Obj*)unit_08)->master_08 + 0x140);
+        if (target_10 && ((T53FB30Player*)((C_vt627094*)target_10)->owner_0c)->id_9c > 0)
+            ((T53FB30Player*)((C_vt627094*)target_10)->owner_0c)->Effect_A4(0x70, ((C_vt627094*)unit_08)->world_x_38, ((C_vt627094*)unit_08)->world_y_3c, ((C_vt627094*)unit_08)->world_z_40, 0);
+        f2c = *(float*)(((char*)((C_vt627094*)unit_08)->master_08) + 0x140);
         if (field_48 < 0.0f)
             field_48 = 0;
         break;
@@ -478,8 +442,8 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     case 13:
     case 14:
         ((C_vt628368*)this)->Release_540730();
-        ((T53FB30Obj*)unit_08)->Task_40(*(int*)(((T53FB30Obj*)unit_08)->master_08 + 0x18));
-        ((T53FB30Obj*)unit_08)->Stop_258();
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(*(int*)(((char*)((C_vt627094*)unit_08)->master_08) + 0x18));
+        ((C_vt627094*)unit_08)->Halt_48F170();
         break;
     }
 }
