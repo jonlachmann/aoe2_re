@@ -3355,8 +3355,9 @@ extern void __cdecl sub_5F6D60(XaL3* s, int gr);
 extern void __cdecl sub_5F1ED0(XaSynth* s);
 
 // 0x5F4D70 — Layer III: decode the granules and run the synthesis.
-// WIP: blk 73 -> 10 via local mono synth in mono branch and guided swap sub_5F1ED0(l) before p += 32 in l-only arm; guided on 10 no gain (9 instr differ, was 72; permute: swapped p += 32 before sub_5F1ED0(l) call in granule loop). Left: register roles differ (original keeps the mono synth in the r arg slot and k in ebp; ours the reverse).
-WIP_FUNC(0x5F4D70)
+// MATCH: blk-near local mono synth + guided swap (73 -> 10), then two sequential
+// `if (l && r)` / `if (l)` arms reproduce the original's repeated l test (10 -> 0).
+MATCH_FUNC(0x5F4D70)
 void __cdecl XaL3Body_5F4D70(XaBits* b, XaL3* s, XaSynth* l, XaSynth* r)
 {
     int gr, k, i;
@@ -3411,20 +3412,20 @@ void __cdecl XaL3Body_5F4D70(XaBits* b, XaL3* s, XaSynth* l, XaSynth* r)
             sub_5F6D60(s, gr);
         sub_5F6DB0(s, gr, 0);
         sub_5F6DB0(s, gr, 1);
-        if (l) {
-            if (r) {
-                sub_5F7010(s, gr, 0);
-                sub_5F7010(s, gr, 1);
-                p = (float*)s->ch[1].h.b;
-                for (k = 0; k < 18; k++) {
-                    l->a_c = p - 0x1b04 / 4;
-                    sub_5F1ED0(l);
-                    r->a_c = p;
-                    sub_5F1ED0(r);
-                    p += 32;
-                }
-                continue;
+        if (l && r) {
+            sub_5F7010(s, gr, 0);
+            sub_5F7010(s, gr, 1);
+            p = (float*)s->ch[1].h.b;
+            for (k = 0; k < 18; k++) {
+                l->a_c = p - 0x1b04 / 4;
+                sub_5F1ED0(l);
+                r->a_c = p;
+                sub_5F1ED0(r);
+                p += 32;
             }
+            continue;
+        }
+        if (l) {
             sub_5F7010(s, gr, 0);
             p = (float*)s->ch[0].h.b;
             for (k = 0; k < 18; k++) {

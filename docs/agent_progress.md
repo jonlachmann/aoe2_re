@@ -125,3 +125,4 @@ docs/agent_progress_archive.md (frozen; grep it, don't read it).
 | 2026-12-18 | (this commit) | 6714 | Matching: sim +1 MATCH (0x576120 Update_576120); blk-near guarded while loop form + reloading o->f4 into id fixed Add_580A20 push order |
 | 2026-12-18 | (this commit) | 6715 | Matching: ui +1 MATCH (0x514980 FillUnitLists_514980); blk-near world pointer local after CurrentPlayer call + inlined name_8 + fp1/tmp3 replacement fixed 27 -> 0 |
 | 2026-12-18 | (this commit) | 6716 | Matching: gfx +1 MATCH (0x452CE0 M_452CE0); blk-near named rid in final tech/unit req checks + mark outer loop do-while (52 -> 0) |
+| 2026-12-18 | (this commit) | 6723 | Matching: xaudio +1 MATCH (0x5F4D70 XaL3Body_5F4D70); blk-near split l/r arms into sequential if(l && r) then if(l) (10 -> 0) |
