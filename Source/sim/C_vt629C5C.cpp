@@ -1558,11 +1558,9 @@ public:
     int Update_576120(unsigned long t0, unsigned long limit);
 };
 
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// blk-near 2026-12-18: 2 tries + guided_search, best blk 2 (was 24), kept improvement, no drop.
-// Tried hoisting int k to function scope (24); kept rewrite guarded do-while as while (i < a.count) with inner break (24 -> 2).
-// Left: block 016a push ecx before mov ecx,edi vs original push ebx after; guided_search on improved base 2 -> 2.
-WIP_FUNC(0x576120)
+// MATCH 2026-12-18: blk-near (guarded while loop form, 24 -> 2; then reloading o->f4 into id
+// inside the Contains false block fixed the last Add_580A20 push order, 2 -> 0).
+MATCH_FUNC(0x576120)
 int S576120::Update_576120(unsigned long t0, unsigned long limit)
 {
 #ifdef MATCHED_NATIVE
@@ -1600,7 +1598,7 @@ int S576120::Update_576120(unsigned long t0, unsigned long limit)
                     if (o && o->f44 == 0.0f) {
                         int oid = o->f4;
                         if (!b.Contains(oid)) {
-                            id = oid;
+                            id = o->f4;
                             Add_580A20(id);
                         }
                     }
