@@ -82,37 +82,37 @@ void C_vt61D324::Init_40A2F0()
 MATCH_FUNC(0x40A310)
 int C_vt61D324::Get_40A310()
 {
-    return *(int*)((char*)this + 0x74);
+    return this->field_74;
 }
 
 MATCH_FUNC(0x40A320)
 int C_vt61D324::Get_40A320()
 {
-    return *(int*)((char*)this + 0x80);
+    return this->field_80;
 }
 
 MATCH_FUNC(0x40A330)
 int C_vt61D324::Get_40A330()
 {
-    return *(int*)((char*)this + 0x84);
+    return this->field_84;
 }
 
 MATCH_FUNC(0x40A340)
 int C_vt61D324::Get_40A340()
 {
-    return *(int*)((char*)this + 0x88);
+    return this->field_88;
 }
 
 MATCH_FUNC(0x40A350)
 int C_vt61D324::Get_40A350()
 {
-    return *(int*)((char*)this + 0x8c);
+    return this->field_8c;
 }
 
 MATCH_FUNC(0x40A360)
 int C_vt61D324::Get_40A360()
 {
-    return *(int*)((char*)this + 0x90);
+    return this->field_90;
 }
 
 MATCH_FUNC(0x40A370)
@@ -126,19 +126,19 @@ int C_vt61D324::Get_40A370(int a1)
 MATCH_FUNC(0x40A3A0)
 void C_vt61D324::SetInt_40A3A0(int v)
 {
-    *(int*)((char*)this + 0x80) = v;
+    this->field_80 = v;
 }
 
 MATCH_FUNC(0x40A3B0)
 void C_vt61D324::SetInt_40A3B0(int v)
 {
-    *(int*)((char*)this + 0x84) = v;
+    this->field_84 = v;
 }
 
 MATCH_FUNC(0x40A3C0)
 void C_vt61D324::SetInt_40A3C0(int v)
 {
-    *(int*)((char*)this + 0x88) = v;
+    this->field_88 = v;
 }
 
 MATCH_FUNC(0x40A3D0)
@@ -160,7 +160,7 @@ int C_vt61D324::Countdown_40A3E0()
 MATCH_FUNC(0x40A400)
 int C_vt61D324::Get_40A400()
 {
-    return *(int*)((char*)this + 0xa0);
+    return this->field_a0;
 }
 
 MATCH_FUNC(0x40A410)
@@ -172,35 +172,35 @@ void C_vt61D324::Inc_40A410()
 MATCH_FUNC(0x40A420)
 void C_vt61D324::SetInt_40A420(int v)
 {
-    *(int*)((char*)this + 0xa0) = v;
+    this->field_a0 = v;
 }
 
 MATCH_FUNC(0x40A430)
 int C_vt61D324::Get_40A430()
 {
-    return *(int*)((char*)this + 0xa4);
+    return this->field_a4;
 }
 
 MATCH_FUNC(0x40A440)
 void C_vt61D324::SetInt_40A440(int v)
 {
-    *(int*)((char*)this + 0xa4) = v;
+    this->field_a4 = v;
 }
 
 MATCH_FUNC(0x40A450)
 void C_vt61D324::SetInt_40A450(int v)
 {
-    *(int*)((char*)this + 0xa8) = v;
+    this->field_a8 = v;
 }
 
 MATCH_FUNC(0x40A460)
 unsigned char C_vt61D324::Get_40A460()
 {
-    return *(unsigned char*)((char*)this + 0xac);
+    return this->field_ac;
 }
 
 MATCH_FUNC(0x40A470)
 void C_vt61D324::SetByte_40A470(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0xac) = v;
+    this->field_ac = v;
 }
