@@ -482,7 +482,8 @@ public:
     short w8a0; // 0x8a0
     short w8a2; // 0x8a2
     short w8a4; // 0x8a4
-    char pad_8a6[0x64];
+    char f_8a6;  // +0x8A6 aka b8a6
+    char pad_8A7[0x63];
     char b90a; // 0x90a
     char pad_90b[0x1];
     float f90c; // 0x90c
