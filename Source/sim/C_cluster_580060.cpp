@@ -1089,7 +1089,7 @@ public:
     float Dist_52B460(void* o);
 };
 struct T582730Owner { char pad_00[0x9c]; int id_9c; };
-struct T582730Obj { char pad_00[0x08]; T582730Type* type_08; T582730Owner* owner_0c; char pad_10[0x38 - 0x10]; float x_38; float y_3c; };
+#include "sim/C_vt627094.hpp"   // folded: T582730Obj
 
 // 0x582730 — retarget unit u: skip units whose current action (+0x130) is
 // kind 0x7C/0x7D, busy villagers (type 4 tasks 0x2BC/0x2C6) and units in list
@@ -1110,7 +1110,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
-            cur = Cost_582960(((T582730Obj*)t)->type_08->class_10);
+            cur = Cost_582960(((T582730Type*)((C_vt627094*)t)->master_08)->class_10);
         }
     } else if (u->type_08->id_16 != 4 && u->Get_52BDA0()->Id_5BF820() != -1
                && u->Get_52BDA0()->Id_5BF820() != 0x262) {
@@ -1125,14 +1125,14 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
     int tid = player_f4->sites_1658.Pick_56A0A0(u);
     if (tid < 0)
         return 0;
-    T582730Obj* t = (T582730Obj*)player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
+    C_vt627094* t = (C_vt627094*)player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
     if (!t)
         return 0;
-    if (Cost_582960(t->type_08->class_10) <= cur)
+    if (Cost_582960(((T582730Type*)t->master_08)->class_10) <= cur)
         return 1;
     if (!u->Attack_1BC(tid, u->Range_128(), 0, -1, -1, 0))
         return 0;
-    char r = Order_57D850(u->id_04, t->x_38, t->y_3c, tid, t->owner_0c->id_9c, 0, 0, -1, 0, 50) != 0;
+    char r = Order_57D850(u->id_04, t->world_x_38, t->world_y_3c, tid, ((T582730Owner*)t->owner_0c)->id_9c, 0, 0, -1, 0, 50) != 0;
     return r;
 }
 
