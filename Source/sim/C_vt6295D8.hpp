@@ -15,7 +15,8 @@ public:
 
 class C_vt6295D8 {
 public:
-    char pad_0[0x5c4];
+    char pad_0_2[0x5C0];
+    int f_5c0;  // +0x5C0 aka f5c0
     int tbl_5c4[0x258];           // +0x5C4
     int f24;                      // +0xF24
     int f28;                      // +0xF28
