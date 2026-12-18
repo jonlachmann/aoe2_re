@@ -14,7 +14,7 @@
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::Init_58A780(int a1)
 {
-    int base = *(int*)((char*)g_6645c4 + 0x24);
+    int base = g_6645c4->field_24;
     strcpy(name_113, (char*)(base + 0x1776));
     M_58A9D0(a1);
     M_58A7F0(0);
@@ -81,7 +81,7 @@ int S58A780::Play_58A8B0(int n)
         sub_5FCE14(spec, "%s%.2d*.mp3", name_113, n);
         if (sub_5FEB15(spec, &fd) != -1) {
             sub_5FCE14(buf, "%s%s", name_113, fd.name);
-            C_cluster_520CE0* s = *(C_cluster_520CE0**)((char*)g_6645c4 + 0x90);
+            C_cluster_520CE0* s = g_6645c4->soundManager_90;
             if (s)
                 return s->Play_5215F0(s->LoadEx_521090((int)buf, 1, 1, 2));
         }
