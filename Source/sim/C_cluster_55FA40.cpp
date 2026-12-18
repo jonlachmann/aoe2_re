@@ -2001,7 +2001,7 @@ public:
 // matched originals with `add r,-K` (0x5294D0, 0x4B7170) subtract from a sum.
 // Also: cnt spills to [esp+0x50] (orig keeps it in bl), the frame's extra slot.
 // logic-check 2026-12-16: fields 1/1, imms 3/3 = codegen: our frame is 4 bytes larger, shifting the 0x40-dword array ([esp+eax+0x54] vs +0x58) and the arg offsets (0x150 vs 0x154); -2/+2 is add -2 vs sub 2
-// WIP: 75 instructions differ (was 78; permute: pre/post ++ toggle on loop i; paren around fx-x kept for gain). Left: register/scheduling differences.
+// WIP: blk 71 -> 55 via removing cnt local and reading *c directly; guided on 55 no gain (59 instr differ, was 75; permute: pre/post ++ toggle on loop i; paren around fx-x kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -2047,10 +2047,9 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
             unsigned char* c = &seen[body];
             if (*c == 0xff)
                 *c = (unsigned char)Count_55F5E0(body, (Grid55F5E0*)water);
-            unsigned char cnt = *c;
-            if (cnt > 0)
-                d += cnt * 1000;
-            if (n > maxN && !cnt)
+            if (*c > 0)
+                d += *c * 1000;
+            if (n > maxN && !*c)
                 maxN = n;
             int nd = Nearest_55F700(i, j);
             float s;
