@@ -2233,6 +2233,9 @@ extern unsigned __cdecl sub_5F32C0(XaBits* b, int n);
 // 0x5F3380 — read the next frame (header, side info, main data).
 // WIP: the original places the resync (find-header) block after the epilogue; VC5 keeps it inline (tried if/else both ways, goto to a tail label).
 // logic-check 2026-12-16: calls 7/8 = codegen: the resync loop (find header / check) is rotated in ours (test duplicated: 2x 5F3690 + 2x 5F3CE0 vs the original's 2 + 1 with a back jump), same logic
+// blk-near 2026-12-18: 1 try + guided_search, best blk 16 (was 17), kept improvement, no drop.
+// Kept: rewrite find resync as do { r = sub_5F3690; if (r) return r; } while (!sub_5F3CE0(h)); goto found (17 -> 16).
+// guided_search on improved base: 16 -> 16 (46 -> 46).
 WIP_FUNC(0x5F3380)
 int __cdecl XaNextFrame_5F3380(XaBits* b, XaHeader* h)
 {
@@ -2273,14 +2276,11 @@ found:
     }
     return 0;
 find:
-    r = sub_5F3690(b, h);
-    if (r != 0)
-        return r;
-    while (!sub_5F3CE0(h)) {
+    do {
         r = sub_5F3690(b, h);
         if (r != 0)
             return r;
-    }
+    } while (!sub_5F3CE0(h));
     goto found;
 }
 
