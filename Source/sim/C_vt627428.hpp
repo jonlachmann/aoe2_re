@@ -22,7 +22,7 @@ public:
 };
 
 class C_vt61CE24;
-class S534940Target;
+class C_vt627094;
 
 // engine: TRIBE_Building_Object (type 80; 0x52F480 logs "TribeBuildingObj")
 class C_vt627428 : public C_vt627844 {
@@ -127,9 +127,9 @@ public:
     void StatusCheck_531120();
     void M_532C60(unsigned char v);
     char M_52F5D0(float amt);
-    bool M_534940(S534940Target* target, int a2);
-    bool sub_434FB0(S534940Target* target, int a2);
-    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, S534940Target* target);
+    bool M_534940(C_vt627094* target, int a2);
+    bool sub_434FB0(C_vt627094* target, int a2);
+    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, C_vt627094* target);
     void Unfound_52F510();
     int Vt_52F700(short* a, short* b, short* c, char* d, int e);
     int IsVisiblePlayer_531B50(int a1);
