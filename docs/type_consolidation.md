@@ -27,7 +27,8 @@ Two scripts in `Scripts/types/` (shared clang front end: `clangast.py`):
   `name` 1.0 (view is named like the class), `methods` 0.9-0.95 (member functions whose
   address is a vtable slot of one class in `data/function_map.json`), `method group` 0.8-0.85
   (views sharing a method address that function_map leaves classless become one class,
-  named after the view that holds the bodies), `name prefix` 0.8 (`C_vt621F6C_4A0270`),
+  named after the view that holds the bodies), `name prefix` 0.8 (`C_vt621F6C_4A0270`; a word suffix like
+  `C_cluster_40F0C0_Sym`, `C_x_Player`, `C_x_Base` is a record the class uses: 0.5),
   `shares` 0.7, `methods (cluster/inherited only)` 0.6 (class_map this-edge clusters chain
   the ctors of a whole hierarchy, so weak), `pointee` 0.6 (pointer field at the same offset of
   the same class as a mapped pointee), `cast` 0.5 (a body reinterpret-casts between the two),
@@ -105,10 +106,10 @@ and build_matched.sh). Result: 122 TUs rewritten, 5 restored by the gate, 258 no
 
 ## Needs judgement (not done by the scripts)
 
-- Authoritative headers missing fields: views and casts onto classes with an existing header
-  (C_vt61CE24.hpp, C_vt6299CC.hpp, ...) are rejected when that header lacks the field
-  ("C has no field at +0x9C"). Add the proposal's fields (`build/types/include/.../*.proposed.h`)
-  to the real header first: a shared-header edit, gate it with a full match.py.
+- Authoritative headers missing fields: `fill_headers.py` (below) adds what fits without a layout
+  change. What is left: fields beyond the header's sizeof (the header class is shorter than the
+  views; extending it changes sizeof), fields inside existing named fields/arrays, offsets the
+  strongly mapped views disagree on, and the headers backed off for C1 symbol-number sensitive TUs.
 - Views with method bodies / in signatures: renaming them changes mangled names of MATCH
   functions and their cross-TU callers (Source/host/matched_pe_aliases.cpp names some views).
   Needs a coordinated rename (class + all declarers + aliases + matched_stubs regeneration).
@@ -118,3 +119,42 @@ and build_matched.sh). Result: 122 TUs rewritten, 5 restored by the gate, 258 no
   byte/short access to part of an int field and are fine.
 - Mappings at 0.5-0.6 (cast edges, synthetic groups, class_map clusters) can be wrong even when
   the gate passes (the gate proves codegen, not that `T41C330Comm` really is C_global_66451C).
+
+## fill_headers.py (pass 2, 2026-12-18)
+
+    ./venv/bin/python Scripts/types/fill_headers.py --root . --plan --json build/types/fill_plan.json
+    TYPES_ALLOW_REPO=1 ./venv/bin/python Scripts/types/fill_headers.py --root . --gate --json build/types/fill.json
+
+Fills the authoritative headers with merged fields where the header has room: alignment gaps,
+and pad arrays / `char f_xxx[N]` placeholders that no code uses (a probe renames every candidate
+pad and compiles every including TU, guest and native, `-fsyntax-only`; errors name the pads in
+use). Pads are split around the new fields; existing named fields are never touched. A field is
+taken from the views mapped with confidence >= 0.6 only (casts when no view has a field there)
+and skipped when those disagree (size, kind, pointee) or a layouts.json conflict with
+min_conf >= 0.6 sits there, when its type isn't visible in the header (canonical class pointers
+get a forward declaration with the tag every including TU uses), when it would raise the class
+alignment, or when its name clashes with a member of the chain or a global/macro/function name
+(fallback `f_<off>`). Verify: clang record layouts of the header's classes before/after (same
+offsets, same sizeof). Gate: native compile of every including TU (defined symbols unchanged),
+full match.py vs the baseline (no MATCH broken, no WIP worse), check_calls; a failing TU backs
+off one of its edited headers (fewest names first, else all of them) and the gate re-runs.
+
+Pitfall: 18 TUs have bodies that depend on the C1 symbol number (docs/matching.md, "0x556D50 and
+the C1 symbol counter"); every name added to a header they include shifts them. The gate backed
+off 9 headers for that alone (0x556D50 and 0x501120 MATCH, WIP 0x51A2E0 4 instructions worse):
+C_vt61DF78.hpp, C_vt62C1E0.hpp, C_vt622368.hpp, C_cluster_4CED80.hpp, C_pnl_btn.hpp,
+C_pnl_lst.hpp, C_scr_sed.hpp, C_vt622060.hpp, C_vt6258F8.hpp. Re-tuning the `SymPad_*` enums
+of those TUs by the number of added names would let them in (not done: TU edits).
+
+Result: 424 authoritative classes in 388 headers; plan 41 headers / 290 fields; 32 headers
+filled with 226 fields (one commit each). Not addable: 255 fields beyond the header's sizeof
+(C_vt61CE24 36, C_vt61C62C 35, C_global_6645C4 25, C_cluster_498F00 25, C_vt621F6C 17, ...),
+239 inside existing named fields/arrays, 113 supported only by weakly mapped views, a handful of
+strong-view conflicts and invisible types (fill_plan.json lists every one).
+
+Migrate pass 2 (collect re-run on the filled headers, `migrate.py --all --root . --commit`):
+21/385 TUs rewritten, 7 restored by the gate; 19 views replaced, 46 byte-offset casts rewritten
+(pass 1: 122 TUs, 188 views, 433 casts). [6723/6723] before and after, check_calls 0 MATCH
+mismatches, build_matched 389/389 TUs, function stubs 2699 -> 2696. Views still not replaced:
+2469 unmapped, 554 below confidence 0.6, 324 with a base, 176 polymorphic, 131 with ctor/dtor,
+78 in signatures, 49 with method bodies, 44 calling undeclared methods, 35 "no field".
