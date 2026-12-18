@@ -311,7 +311,7 @@ public:
     T54C3D0Master* master_08;     // +0x08
     T54C3D0Player* owner_0c;      // +0x0C
     char pad_10[0x30 - 0x10];
-    int f30;                      // +0x30
+    float f30;                    // +0x30 hit points (float)
     char pad_34[4];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
