@@ -129,7 +129,8 @@ public:
     C_vt621F6C* key_list_828;     // +0x828
     C_vt621F6C* key_bar_82c;      // +0x82C
     C_vt621F6C* note_830;         // +0x830
-    int field_834;                // +0x834
+    unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
+    char pad_835[3];
     int group_838;                // +0x838
     void* hotkeys_83c;            // +0x83C
     int caret_840;                // +0x840
@@ -3639,7 +3640,8 @@ public:
     C_vt621F6C* key_list_828;     // +0x828
     C_vt621F6C* key_bar_82c;      // +0x82C
     C_vt621F6C* note_830;         // +0x830
-    int field_834;                // +0x834
+    unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
+    char pad_835[3];
     int group_838;                // +0x838
     void* hotkeys_83c;            // +0x83C
     int caret_840;                // +0x840
