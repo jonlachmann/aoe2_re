@@ -149,8 +149,8 @@ void C_vt628448::SetState_540820(unsigned char s)
 // body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
 // copies as in the original.
 #ifndef MATCHED_NATIVE
-class T5409A0World { public: char pad_00[0xa8]; float dt_a8; void* Get_5EA420(int id); };
-class T5409A0Player { public: char pad_00[0x8c]; T5409A0World* world_8c; };
+#include "types/engine-late/C_cluster_5EA420.h"
+class T5409A0Player { public: char pad_00[0x8c]; C_cluster_5EA420* world_8c; };
 class T5409A0Obj { public: char pad_00[0x0c]; T5409A0Player* owner_0c; char pad_10[0x48 - 0x10]; unsigned char state_48; };
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()
