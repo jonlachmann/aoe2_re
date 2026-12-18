@@ -20,7 +20,8 @@ public:
 
 class C_vt61FD48 : public C_vt622060 {
 public:
-    char pad_484[0x804 - 0x484];
+    char pad_484_2[0x37C];
+    void *title_800;  // +0x800
     C_vt621F6C* col_804[8];       // +0x804 per-row name text
     C_vt621F6C* col_824[8];       // +0x824 per-row second column
     C_pnl_btn* checkA_844[8];     // +0x844
