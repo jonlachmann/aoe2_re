@@ -30,7 +30,7 @@ struct M61C524 {
     char pad_d0[0x11c - 0xd0];
     int field_11c;                // +0x11C
     char pad_120[0x134 - 0x120];
-    int field_134;                // +0x134
+    float field_134;              // +0x134 work range
     float field_138;              // +0x138
 };
 

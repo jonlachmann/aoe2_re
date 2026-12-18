@@ -18,7 +18,7 @@ public:
     short work_id_108;            // +0x108
     short work_id_10a;            // +0x10A
     char pad_10c[0x134 - 0x10c];
-    int f134;                     // +0x134 attack args (0x543560)
+    float f134;                   // +0x134 range (passed as bits to 0x543560)
     char pad_138[0x144 - 0x138];
     short w144;                   // +0x144
     char pad_146[0x14a - 0x146];

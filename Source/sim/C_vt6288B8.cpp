@@ -281,7 +281,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     case 12: {
         timer_2c = 0;
         T6288B8Attack* a = new T6288B8Attack(unit_08, target_10, M_544960(), type_30->f38, 0,
-            unit_08->master_08->f134, unit_08->master_08->f158,
+            *(int*)&unit_08->master_08->f134, unit_08->master_08->f158,
             unit_08->master_08->w144, unit_08->master_08->w14a);
         if (!a) {
             SetState_5C(0xd);

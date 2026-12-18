@@ -145,7 +145,7 @@ T_4012F0::T_4012F0(U61C524* unit, float x, float y, float z, int a5, int a6, int
     if (a8 == 0.0f)
     {
         M61C524* m = this->unit_08->master_08;
-        this->field_4c = *(float*)&m->field_134;
+        this->field_4c = m->field_134;
     }
 }
 #endif
@@ -256,7 +256,7 @@ T_401170::T_401170(U61C524* unit, U61C524* target, int a3, int a4, int a5, float
     if (a6 == 0.0f)
     {
         M61C524* m = this->unit_08->master_08;
-        this->field_4c = *(float*)&m->field_134;
+        this->field_4c = m->field_134;
     }
 }
 #endif

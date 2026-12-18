@@ -45,7 +45,7 @@ public:
     char pad_12a[0x2];
     int ndist_12c;  // +0x12C
     char pad_130[0x4];
-    int range_134;  // +0x134 aka f134, field_134
+    float range_134;  // +0x134 aka f134, field_134 (float: 0x5C56B0 fcomp, 0x401170 copies it into a float range)
     float f_138;  // +0x138 aka field_138
     char pad_13c[0x8];
     short f_144;  // +0x144 aka field_144, w144
