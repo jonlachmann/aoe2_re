@@ -3968,6 +3968,7 @@ public:
 // blk-near 2026-12-17: 18 tries, best blk 2 (baseline), no drop; guided_search no improvement.
 // Left: loop back edge reloads cls (ebp) before this (edi); orig this first. Tried loop tail/condition forms,
 // for/while/do/goto, declaration/assignment order, self alias; only swaps touching loop header/assignments worsened (4-402).
+// W13: move self decl after mode/base, swap loop-local arr/cnt decls, guided baseline --force all blk 2; drop.
 WIP_FUNC(0x5A2800)
 int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {
