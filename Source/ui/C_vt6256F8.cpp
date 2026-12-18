@@ -830,6 +830,9 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // WIP: 80 instructions differ (was 82; permute: moved soundManager cache in same-civ arm, parenthesised p expression; cleaned pad/tmp1/parens).
 // WIP: 77 instructions differ (was 80; permute: if_negate_swap nested arms, temp tmp3 soundManager read, parens around field_ba0/snd; cleaned pad, redundant tmp1, parens and brace formatting; tmp3 kept because removing loses gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 5/0xe, calls 12/13 = codegen: 5/0xe are switch index-table bytes after ret; M_4B2A90 3/4: the original's changed arm jumps back into the -1 block's `ba0 = M()`, ours has its own copy
+// blk-near 2026-12-18: 4 tries + cached guided_search (no improvement), best blk 25 (baseline), no drop.
+// Tried reorder -1 arm first flattened (32), invert outer condition preserving nested inner if (32),
+// combined condition shared tail (53), explicit set_music goto label (28); guided_search 25 -> 25.
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {
