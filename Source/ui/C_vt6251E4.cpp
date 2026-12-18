@@ -1199,15 +1199,8 @@ C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
 #include <string.h>
 
 #include "sim/C_cluster_520CE0.hpp"
-class T4EE340Music {
-public:
-    int M_4A2060();
-    void M_520410(int vol, int a2);
-};
-class T4EE340Snd {
-public:
-    void SetVolume_498E00(int vol, int a2);
-};
+#include "types/sim/C_cluster_520120.h"
+#include "types/ui/C_cluster_498E00.h"
 struct T4EE340Cfg {
     char pad_00[0x8a4];
     int field_8a4;                // +0x8A4 music off
@@ -1263,8 +1256,8 @@ public:
     char pad_20[0x24 - 0x20];
     T4EE340Cfg* field_24;         // +0x24
     char pad_28[0x80 - 0x28];
-    T4EE340Music* field_80;       // +0x80
-    T4EE340Snd* field_84;         // +0x84
+    C_cluster_520120* field_80;       // +0x80
+    C_cluster_498E00* field_84;         // +0x84
     char pad_88[0x90 - 0x88];
     C_cluster_520CE0* field_90;         // +0x90
     char pad_94[0x1c90 - 0x94];
@@ -1704,7 +1697,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         }
         if (from == field_904 && code == 4)
         {
-            T4EE340Music* music = APP340->field_80;
+            C_cluster_520120* music = APP340->field_80;
             if (music)
                 musicVol = music->M_4A2060();
             if (APP340->field_84)
