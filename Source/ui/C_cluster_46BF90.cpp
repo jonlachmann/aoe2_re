@@ -6,9 +6,9 @@ extern int g_66d654[];
 MATCH_FUNC(0x472930)
 void C_cluster_46BF90::SaveValues_472930()
 {
-    if (*(int*)((char*)this + 0xd0) > 0) {
-        memcpy(g_66d654, *(int**)((char*)this + 0xd8), *(int*)((char*)this + 0xd0) * 4);
-        g_66d650 = *(int*)((char*)this + 0xd0);
+    if (this->count > 0) {
+        memcpy(g_66d654, *(int**)((char*)this + 0xd8), this->count * 4);
+        g_66d650 = this->count;
     } else {
         g_66d650 = 0;
     }
