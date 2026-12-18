@@ -42,7 +42,8 @@ struct S52C470Spr {
 
 class C_vt61DA40 {
 public:
-    char pad_00[8];
+    float f_0;  // +0x0
+    float f_4;  // +0x4
     void* field_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
     void* field_0c;               // +0x0C owner player
     S52C470Spr* field_10;         // +0x10 current graphic (facing count at +0x60)
