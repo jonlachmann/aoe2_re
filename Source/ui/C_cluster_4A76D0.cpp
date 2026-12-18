@@ -27,14 +27,11 @@ void __cdecl sub_4A7700()
 
 // 0x4A7710 — forward through the global object at 0x66FA50.
 extern char g_66FA50;
-class T4A8310 {
-public:
-    void SetVt_4A8310();
-};
+#include "ui/C_vt6222D4.hpp"
 MATCH_FUNC(0x4A7710)
 void __cdecl sub_4A7710()
 {
-    ((T4A8310*)&g_66FA50)->SetVt_4A8310();
+    ((C_vt6222D4*)&g_66FA50)->SetVt_4A8310();
 }
 
 #ifndef MATCHED_NATIVE
