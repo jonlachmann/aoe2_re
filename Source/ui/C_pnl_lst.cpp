@@ -1012,7 +1012,7 @@ void C_vt622744::M_4B27F0(int v)
 MATCH_FUNC(0x4B2810)
 void C_vt622744::SelectByValue_4B2810(int v)
 {
-    *(short*)((char*)this + 0x10c) = (short)v;
+    this->row_base_10c = (short)v;
     if (list_100 != 0)
     {
         ((C_pnl_lst*)list_100)->SetCurLine_4BCEB0((short)v);
@@ -1022,15 +1022,12 @@ void C_vt622744::SelectByValue_4B2810(int v)
     }
 }
 
-class Tc4BD5B0 {
-public:
-    int GetLineValue_4BD5B0(int a1);
-};
+#include "ui/C_cluster_4BD5A0.hpp"
 MATCH_FUNC(0x4B2AB0)
 int C_vt622744::M_4B2AB0(int a1)
 {
     if (this->list_100)
-        return ((Tc4BD5B0*)this->list_100)->GetLineValue_4BD5B0(a1);
+        return ((C_cluster_4BD5A0*)this->list_100)->GetLineValue_4BD5B0(a1);
     return 0;
 }
 
@@ -1408,14 +1405,11 @@ void C_pnl_lst::SetTextArray_4BAE20(int* a1, short a2)
     }
 }
 
-class Td4b59f0 {
-public:
-    void Other_4b59f0();
-};
+#include "ui/C_pnl_lst.hpp"
 MATCH_FUNC(0x4B59D0)
 C_pnl_lst* C_pnl_lst::D_4B59D0(int flags)
 {
-    ((Td4b59f0*)this)->Other_4b59f0();
+    (this)->Destroy_4B59F0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -2009,14 +2003,14 @@ int C_pnl_lst::DblClick_4B5D60(int x, int y, int ctrl, int shift)
 MATCH_FUNC(0x4B5DD0)
 __int16 C_pnl_lst::RowAt_4B5DD0(int a2, int a3)
 {
-    int v3 = *(int*)((char*)this + 0x19c);
+    int v3 = this->field_19c;
     int v4;
     if (v3 == 0)
         v4 = *(int*)((char*)this + 0x158);
     else
         v4 = *(int*)((char*)this + 0x158) + 2 * v3 - 1;
-    int v5 = *(short*)((char*)this + 0x100)
-        + (a3 - *(int*)((char*)this + 0x198) - *(int*)((char*)this + 0x10) - v3) / v4;
+    int v5 = this->topLine_100
+        + (a3 - this->borderWidth_198 - this->y_10 - v3) / v4;
     if (*(unsigned char*)GetLineText_11C(v5) == 0)
         return -1;
     return (__int16)v5;
