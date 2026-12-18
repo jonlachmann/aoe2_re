@@ -1798,6 +1798,7 @@ char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
 // and pushes i into edx; the original keeps 1 as an immediate and i in eax.
 // bool return, 1u/short store, literal -1, single-exit: no change.
 // WIP: 51 instructions differ (was 55; permute: swapped independent field stores at +0x2F64C/+0x23C30 and +0x15D8/+0x13F8).
+// blk-near 2026-12-18: 9 tries + guided_search baseline no gain (blk 52); store/decl/loop-form/neg-type/float-store/row-order edits no change, dropped.
 WIP_FUNC(0x4C94B0)
 char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {
