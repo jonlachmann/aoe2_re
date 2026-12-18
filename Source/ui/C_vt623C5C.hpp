@@ -8,10 +8,7 @@
 #include "ui/C_vt621F6C.hpp"
 #include "ui/C_vt6234C8.hpp"
 
-class C4AF870View {
-public:
-    int SelectRadio_4AF870();
-};
+#include "ui/C_cluster_4AF870.hpp"
 
 class S5D40F0View {               // the +0xFC map view (C_view, a panel)
 public:
@@ -33,13 +30,13 @@ public:
     int field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
     C_vt621F6C* panel_100;        // +0x100
-    C4AF870View* obj_104;         // +0x104
-    C4AF870View* object_list_btn_108;         // +0x108
-    C4AF870View* obj_10c;         // +0x10C
-    C4AF870View* obj_110;         // +0x110
-    C4AF870View* obj_114;         // +0x114
-    C4AF870View* obj_118;         // +0x118
-    C4AF870View* obj_11c;         // +0x11C
+    C_cluster_4AF870* obj_104;         // +0x104
+    C_cluster_4AF870* object_list_btn_108;         // +0x108
+    C_cluster_4AF870* obj_10c;         // +0x10C
+    C_cluster_4AF870* obj_110;         // +0x110
+    C_cluster_4AF870* obj_114;         // +0x114
+    C_cluster_4AF870* obj_118;         // +0x118
+    C_cluster_4AF870* obj_11c;         // +0x11C
     C_vt6234C8* dialog_120;       // +0x120 object/terrain list dialog
 
     int Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift);   // slot +0xBC
