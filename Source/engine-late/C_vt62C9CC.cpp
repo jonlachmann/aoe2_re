@@ -381,8 +381,8 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern int g_64d4c0;
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
-class T42D490 { public: int M_42D490(); };
-struct TTribeSimView { char pad_00[0x25c0]; T42D490* obj_25c0; };  // sim_68 +0x25C0
+#include "game/C_global_66451C.hpp"
+struct TTribeSimView { char pad_00[0x25c0]; C_global_66451C* obj_25c0; };  // sim_68 +0x25C0
 
 // 0x5C8E00 — slot +0x4C: the map (0x599220) over the sound table.
 MATCH_FUNC(0x5C8E00)
@@ -730,7 +730,7 @@ void C_TribeWorld::InitPlayers_5C9900(TWorldPlayerSetup* setup)
                 players_4c[i] = (T5E5CF0Player*)new TTribePlayer(this, entries_54[setup->civs[i - 1]], i,
                     setup->names[i - 1], setup->civs[i - 1], 0, 1, 0, 0, 0);
             } else {
-                if (!scripts && ((TTribeSimView*)sim_68)->obj_25c0->M_42D490()) {
+                if (!scripts && ((TTribeSimView*)sim_68)->obj_25c0->IsHost_42D490()) {
                     scripts = 1;
                     InitScripts_5C9A50();
                 }
@@ -961,7 +961,7 @@ class T5CA230Obj298 { public: T5CA230Obj298(int fd, C_TribeWorld* w); char pad_0
 struct T5CA230Map { char pad_00[0x8ecd]; unsigned char b8ecd; unsigned char b8ece; };
 struct T5CA230Player { char pad_00[0x74]; int* masters_74; };
 class T5CA230App { public: void Set9B1_421B70(int v); };
-class T5CA230Obj74 { public: void Init_4873F0(int a); };
+#include "types/ui/C_cluster_4873F0.h"
 extern float g_6611fc;                    // save-game version
 extern "C" void sub_556D50(int a1, int a2, int a3);
 MATCH_FUNC(0x5CA230)
@@ -1069,8 +1069,8 @@ char C_TribeWorld::LoadGame_5CA230(int fd, int full)
         sub_4BE980(fd, (char*)&b, 4);
         g_6645c4->SetByte_5BB200(b);
     }
-    ((T5CA230Obj74*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[83]);
-    ((T5CA230Obj74*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[535]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[83]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[535]);
     return 1;
 #endif
 }
@@ -1155,7 +1155,7 @@ public:
 struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
 class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
 struct T5CA7E0Sim { char pad_00[0x25c0]; C_global_66451C* comm_25c0; };
-class T5CA7E0Obj74 { public: void Init_4873F0(int a); };
+#include "types/ui/C_cluster_4873F0.h"
 class T5CA7E0Obj298 { public: T5CA7E0Obj298(C_TribeWorld* w); char pad_00[0x30]; };   // 0x5BFCC0
 struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
 extern "C" void __cdecl sub_4378C0(int log, int lvl, const char* fmt, ...);
@@ -1702,8 +1702,8 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
     }
     if (!obj_298)
         obj_298 = (TWorld298*)new T5CA7E0Obj298(this);
-    ((T5CA7E0Obj74*)obj_74)->Init_4873F0(P5CA(0)->masters_74[0x53]);
-    ((T5CA7E0Obj74*)obj_74)->Init_4873F0(P5CA(0)->masters_74[0x217]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(P5CA(0)->masters_74[0x53]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(P5CA(0)->masters_74[0x217]);
     if (script_1f8)
         sub_55A010();
     if (g_6645c4->Get_5B4540() && g_6645c4->Get_5B4560() == 8
@@ -2063,7 +2063,7 @@ class T5CD1C0Obj { public: virtual void v0(); virtual void v1(); virtual void v2
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void Refresh_20(int a); };
 class T5CD1C0Sel { public: void SelectClear_4AD800(); };
 class T5CD1C0App { public: void M_421C90(int a1); };
-class T5CD1C0Sim { public: void Send103Sub4_58DF90(short a); };
+#include "types/game/C_cluster_43D450.h"
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 static inline void KillAll_5CD1C0(T5CD1C0List* l)
 {
@@ -2174,7 +2174,7 @@ void C_TribeWorld::Cheat_5CD1C0(short player, short code)
         P5CD(player)->Notify_78(2, 1000.0f, 0);
         break;
     case 119:
-        ((T5CD1C0Sim*)g_6645c4->world_41C->sim_68)->Send103Sub4_58DF90(g_6645c4->field_9DC == 0);
+        ((C_cluster_43D450*)g_6645c4->world_41C->sim_68)->Send103Sub4_58DF90(g_6645c4->field_9DC == 0);
         break;
     }
 }
@@ -3087,7 +3087,7 @@ int C_TribeWorld::TeamLeader_5CF750(short id)
 // allied unteamed partners the next team 2..5 (wrapping to 1).
 // local view kept: the player's 0x4AD440/0x4AD430 live on separate views
 // (ui/S4ACC60, S4AGetBulk), not on a player class header.
-class T5CF810Player { public: char Ally_4AD440(int id); unsigned char Valid_4AD430(); };
+#include "types/ui/C_cluster_4ACB80.h"
 MATCH_FUNC(0x5CF810)
 void C_TribeWorld::AutoTeams_5CF810()
 {
@@ -3099,7 +3099,7 @@ void C_TribeWorld::AutoTeams_5CF810()
         ((C_vt62C9CC*)this)->Set_5CF950(i, 1);
     int team = 2;
     for (int p = 1; p < n; p++) {
-        T5CF810Player* a = (T5CF810Player*)players_4c[p];
+        C_cluster_4ACB80* a = (C_cluster_4ACB80*)players_4c[p];
         if (!a)
             continue;
         if (((C_vt62C9CC*)this)->Get_5CF980(p) > 1)
@@ -3108,18 +3108,18 @@ void C_TribeWorld::AutoTeams_5CF810()
             continue;
         int cnt = 0;
         for (i = 1; i < n; i++) {
-            T5CF810Player* b = (T5CF810Player*)players_4c[i];
+            C_cluster_4ACB80* b = (C_cluster_4ACB80*)players_4c[i];
             if (!b || p == i)
                 continue;
             if (((C_vt62C9CC*)this)->Get_5CF980(i) > 1)
                 continue;
-            if (a->Ally_4AD440(i))
+            if (a->M_4AD440(i))
                 continue;
-            if (b->Ally_4AD440(p))
+            if (b->M_4AD440(p))
                 continue;
-            if (a->Valid_4AD430() != 1)
+            if (a->M_4AD430() != 1)
                 continue;
-            if (b->Valid_4AD430() != 1)
+            if (b->M_4AD430() != 1)
                 continue;
             cnt++;
             ((C_vt62C9CC*)this)->Set_5CF950(i, team);
@@ -3200,7 +3200,7 @@ void C_vt62D238::M_5E7CB0(int a1)
 MATCH_FUNC(0x5E68D0)
 char C_vt62C9CC::Get_5E68D0()
 {
-    return *(char*)((char*)this + 0x29);
+    return this->game_state_29;
 }
 
 MATCH_FUNC(0x5E4380)
