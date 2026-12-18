@@ -88,14 +88,11 @@ C_vt62094C* C_vt62094C::Init_462500(int fd)
     return this;
 }
 
-class Td462850 {
-public:
-    void Dtor_462850();
-};
+#include "gfx/C_vt62094C.hpp"
 MATCH_FUNC(0x462650)
 C_vt62094C* C_vt62094C::D_462650(int flags)
 {
-    ((Td462850*)this)->Dtor_462850();
+    (this)->Dtor_462850();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
