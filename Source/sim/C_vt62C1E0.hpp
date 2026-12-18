@@ -43,7 +43,27 @@ public:
     int field_11E8;               // +0x11E8
     unsigned char array_11EC[0xC]; // +0x11EC
     int array_11F8[0xB];          // +0x11F8
-    char pad_1224[0x1460 - 0x1224]; // +0x1224..+0x1460
+    char pad_1224_2[0xA];
+    unsigned char f_122e;  // +0x122E
+    unsigned char f_122f;  // +0x122F
+    unsigned char f_1230;  // +0x1230
+    unsigned char f_1231;  // +0x1231
+    char pad_1232[0x2];
+    int f_1234;  // +0x1234
+    int f_1238;  // +0x1238
+    unsigned char f_123c;  // +0x123C
+    unsigned char f_123d;  // +0x123D
+    unsigned char f_123e;  // +0x123E
+    unsigned char f_123f;  // +0x123F
+    char pad_1240[0x14];
+    unsigned char f_1254;  // +0x1254
+    char pad_1255[0x103];
+    unsigned char f_1358;  // +0x1358
+    char pad_1359[0xFF];
+    int f_1458;  // +0x1458
+    unsigned char f_145c;  // +0x145C
+    unsigned char f_145d;  // +0x145D
+    char pad_145E[0x2];
     void* videoWnd_1460;             // +0x1460 MCI video window
     char pad_1464[4];             // +0x1464
     void* videoProc_1468;             // +0x1468 video window's previous WndProc (0x5BC480)
@@ -60,14 +80,22 @@ public:
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
     int debugInfo_1498;               // +0x1498 debug info display (0x5A7950)
     void* field_149c;             // +0x149C
-    char pad_14a0[0x17B0 - 0x14a0]; // +0x14A0..+0x17B0
+    unsigned char f_14a0;  // +0x14A0
+    char pad_14A1[0x103];
+    unsigned char f_15a4;  // +0x15A4
+    char pad_15A5[0x103];
+    unsigned char f_16a8;  // +0x16A8
+    char pad_16A9[0x103];
+    int f_17ac;  // +0x17AC
     char name_17B0[0x104];        // +0x17B0 (0x5B2EA0)
     char name_18B4[0x104];        // +0x18B4 (0x5B2EE0)
-    char pad_19b8[0x1ADC - 0x19B8]; // +0x19B8..+0x1ADC
+    unsigned char f_19b8;  // +0x19B8
+    char pad_19B9[0x123];
     unsigned char field_1ADC;     // +0x1ADC
     char pad_1ADD[0x1AE0 - 0x1ADD];
     int field_1AE0;               // +0x1AE0
-    char pad_1AE4[0x1C54 - 0x1AE4]; // +0x1AE4..+0x1C54
+    unsigned char f_1ae4;  // +0x1AE4
+    char pad_1AE5[0x16F];
     int field_1C54;               // +0x1C54
     int field_1C58;               // +0x1C58
     int lobbyTick_1C5C;               // +0x1C5C lobby tick stamp
