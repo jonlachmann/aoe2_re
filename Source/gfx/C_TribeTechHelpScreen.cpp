@@ -1017,6 +1017,10 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 // blk-near 2026-12-17: 3 tries + guided_search, best blk 8 (baseline), no drop.
 // Left: own-civ arm SelectCiv+panel-base forward before the other arms, second SelectCiv copy jumps back.
 // Tried per-arm SelectCiv calls (8, compiler still tail-merges), own arm early return (37, constant push 2), own arm call+goto forward (8).
+// close-WIP 2026-12-18: the orig's shape is reproduced byte for byte except one cross-jump direction by
+// `ff10 = SelectCiv_451DE0(); goto fwd;` at the end of both other-civ `if (f810)` arms, `fwd:` on the final return
+// (1056 vs 1050 B, blk 26: ours keeps the pc!=civ copy and noplayer jumps back; orig keeps noplayer's). Swapping
+// two stores in one arm 28, return instead of goto 47, arm order swaps 25/28. Not applied (blk worse than 8).
 WIP_FUNC(0x451440)
 int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int a4)
 {

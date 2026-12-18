@@ -1626,6 +1626,9 @@ typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
 // blk-near 2026-12-17: 3 tries, best blk 7 (baseline after guided_search), no drop.
 // Left: tab reload at loop top (0027) vs latch (1058); case9 keeps &c08[0] in ebx vs counter.
 // Tried tail early-return, extending scoped scn to all 4 calls (13), ternary tab selection (7).
+// close-WIP 2026-12-18: the scoped scn only trades the case-9 miss (orig keeps &c08[0] CSE in ebx, counter on
+// the stack; without scn: 14). tab is a split param range (ralog: pieces L1641 x2 + L2079): orig reloads it in the
+// latch, ours at the loop head + exit. do-while / while loop forms (7), `pass != 0` arm first (11), show = pass (299).
 WIP_FUNC(0x507F10)
 void C_scr_sed::M_507F10(int tab)
 {

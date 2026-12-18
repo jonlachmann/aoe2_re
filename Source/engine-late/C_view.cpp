@@ -2611,6 +2611,10 @@ void C_view::GetSize_5D6120(unsigned short* a, unsigned short* b)
 // blk-near 2026-12-17: 4 tries + guided_search, best blk 4 (baseline), no drop.
 // Left: out-of-map block sits before vis!=0 test vs after visible-A call; tried arm inversion, bounds inversion,
 // inner vis arm swap, out-of-map mode inversion, combined vis==0 conditions; all same blk 4.
+// close-WIP 2026-12-18: the layout comes from the flow graph, not the source order: a goto form with the
+// inner else arm after the outer else (exact orig IL order) is still blk 4. In the orig the 0x28 edge `je`s to
+// the mode-0xb path's `vis = 0` block (0x2e6), only 0x2a falls into its own copy; split `if (0x28) vis = 0;
+// else if (0x2a) vis = 0; else continue;` gives 0x28 its own inline copy (blk 7), goto into the shared store 82.
 WIP_FUNC(0x5D6140)
 int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
                         void** out_obj, float* out_x, float* out_y,

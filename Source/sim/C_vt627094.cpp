@@ -716,6 +716,9 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
 // blk-near 2026-12-18: 2 tries, best blk 9 (baseline), no drop.
 // Left: hp block sy1/sy0 use dec edx vs orig lea eax,[edx-1]/lea edx,[eax-1], and early cmp hp,max.
 // Tried sy0 = sy1; sy0 -= 1 (9), invert hp==max and swap arms (90).
+// close-WIP 2026-12-18: ralog: the `sx0 + 23` CSE temp (prio 52) holds eax into the hp==max arm, so sy1 (prio 28)
+// can't take eax (orig sy1 = eax, sy0 = edx, sx2 reloaded from sx1's home). `sx2 = sx1` gives an sx1 web in edi
+// instead (21, hp/max colours swap). Store orders of the 4 statements 10-15, sx1 = bx + 11 64, arm reorder 33.
 #include "engine-late/V5D_List.hpp"
 #include "ui/T51E7F0Entry.hpp"
 extern int g_655bc0;

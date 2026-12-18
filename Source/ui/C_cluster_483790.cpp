@@ -1526,6 +1526,9 @@ char C_cluster_483790::Passable_4861C0(int x, int y)
 // blk-near 2026-12-17: 2 tries + guided_search (no improvement), best blk 9 (baseline), no drop.
 // Left: flag y-1 visit loads mark[x] before lea y-1 in test vs after; row-pointer local in TryP (45),
 // inline y-1 visit with row local (37) both worsen.
+// close-WIP 2026-12-18: opdump5 shows the add is already [row + ny] (row key 0x1034c36 > ny 0x101e0), so it is not
+// SIB order: the inlined `ny = y - 1` param copy is scheduled before the mark[x] load. y + -1 / -1 + y / ym block
+// local / 0 < y / x-before-y decls / `int y;` hoisted / mark row local in TryP: all 9; y >= 1 11; macro visit 35-49.
 static inline void TryP486210(C_cluster_483790* self, int nx, int ny, unsigned char bit)
 {
     if (!(self->mark[nx][ny] & bit) && self->Passable_4861C0(nx, ny)) {
