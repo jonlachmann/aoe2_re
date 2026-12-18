@@ -30,7 +30,8 @@ public:
     char b134;
     int f138;
     int f13c[20];
-    int f18c, time_190, f194, f198, f19c;
+    int f18c, time_190;
+    float f194, f198, f19c;       // +0x194 group centre (float: 0x571620 fld)
     TFl_56F9C0 flags_1a0;
     int f1a4[40];
     struct I3 { int a, b, c; I3() : a(0), b(0), c(0) {} } f244;   // +0x244
