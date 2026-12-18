@@ -1273,7 +1273,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
 typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
 // W11-2: team loop as `switch (state) { case 2/4 }` (either case order): 196, the
 // state-2 arm stays inline (orig puts it after the 2nd civ loop).
-// WIP: 78 instructions differ (was 82; permute: split second loop i into i_s1, negated/swap state arms, swapped teams++/used store; cleaned parens). Left: remaining register/scheduling differences.
+// WIP: blk 67 -> 66 via normalized team arm (st==2 first, else if st==4) and guided on 66 no gain (79 instr differ, was 78; permute: split second loop i into i_s1, negated/swap state arms, swapped teams++/used store; cleaned parens). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4F8000)
 int C_vt6258F8::LaunchCheck_4F8000(int a)
 {
@@ -1353,13 +1353,13 @@ int C_vt6258F8::LaunchCheck_4F8000(int a)
         teams = 0;
         for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
             st = g_664520->PlayerState_42D580(i + 1);
-            if (!(st == 2)) {if (st == 4)
-                teams++;} else {
+            if (st == 2) {
                 if (!used[g_6645c4->Get_5BAFF0(i) - 1]) {
                     used[g_6645c4->Get_5BAFF0(i) - 1] = 1;
                     teams++;
                 }
-            }
+            } else if (st == 4)
+                teams++;
         }
         if (g_6645c4->Get928_421760()) {
             int i_s1 = i;
