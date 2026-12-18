@@ -30,9 +30,13 @@ public:
     int field_134;                // +0x134
     char pad_138[0x13c - 0x138];
     unsigned char field_13c;      // +0x13C
-    char pad_13d[0x154 - 0x13d];
+    char f_13d;  // +0x13D aka b_13d
+    char f_13e;  // +0x13E aka b_13e
+    char pad_13F[0x15];
     int field_154;                // +0x154
-    char pad_158[0x2cc - 0x158];
+    char pad_158_2[0x1C];
+    int f_174;  // +0x174 aka field_174
+    char pad_178[0x154];
     int field_2cc;                // +0x2CC
 
     int Find_472FB0(int row, int value, unsigned char f8, unsigned char f9,
