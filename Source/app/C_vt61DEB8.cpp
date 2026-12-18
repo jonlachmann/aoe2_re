@@ -216,8 +216,8 @@ void C_vt61DEB8::M_41B580(short a1, int x, int y, int a4, int a5,
 MATCH_FUNC(0x41B600)
 void C_vt61DEB8::M_41B600(short v)
 {
-    *(short*)((char*)this + 0x14) = v;
-    *(short*)((char*)this + 0x20) = v;
+    this->field_14 = v;
+    this->field_20 = v;
 }
 
 MATCH_FUNC(0x41B610)
@@ -243,7 +243,7 @@ int C_vt61DEB8::M_41B630(short p)
 MATCH_FUNC(0x41B660)
 char C_vt61DEB8::Get_41B660()
 {
-    return *(char*)((char*)this + 0x23);
+    return this->field_23;
 }
 
 MATCH_FUNC(0x41B670)
