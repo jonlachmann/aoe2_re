@@ -2342,6 +2342,9 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
 // reproduce the fld/fild join.
 // WIP: 51 instructions differ (was 53; permute: split reassigned loop counters i and k into i_s1/k_s1).
 // logic-check 2026-12-16: imm 0x18 = codegen: the frame size (sub esp,0x18 vs ours 0x10, r/k kept in memory as noted above)
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 47 (baseline), no drop.
+// Tried hoist off/kind declarations to function scope (47), scoped TTechCell* cell local in inner cell-y loop (52);
+// guided_search 47 -> 47.
 WIP_FUNC(0x455930)
 void C_TribeTechHelpScreen::M_455930()
 {
