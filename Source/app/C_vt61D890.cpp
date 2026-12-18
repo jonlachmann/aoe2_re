@@ -11,7 +11,7 @@ int C_vt61D890::Get_412BC0()
 MATCH_FUNC(0x412BD0)
 int C_vt61D890::Order_412BD0()
 {
-    return *(int*)((char*)this + 0x28);
+    return this->order_28;
 }
 
 // Family at 0x412BE0: a pair of "active" fields at +0x28/+0x30 with a saved
@@ -35,19 +35,19 @@ void C_vt61D890::SetAction_412BF0(int v)
 MATCH_FUNC(0x412C00)
 int C_vt61D890::Target_412C00()
 {
-    return *(int*)((char*)this + 0x34);
+    return this->target_34;
 }
 
 MATCH_FUNC(0x412C10)
 int C_vt61D890::TargetType_412C10()
 {
-    return *(int*)((char*)this + 0x38);
+    return this->targetType_38;
 }
 
 MATCH_FUNC(0x412C20)
 int C_vt61D890::PrevTargetType_412C20()
 {
-    return *(int*)((char*)this + 0x5c);
+    return this->prevTargetType_5C;
 }
 
 // ---- 0x412C30: unit-AI update(time) (slot of C_vt61D890; S412C30AI is a view of
@@ -1138,7 +1138,7 @@ class T662AI;
 class T662Player { public: int F_48F970(); };
 class T662Obj;
 class T662World { public: T662Obj* Get_5EA420(int id); };
-struct T662Master { char pad_00[0x16]; short type_16; };
+#include "types/game/M401930.h"
 class T662Obj {
 public:
     virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
@@ -1159,7 +1159,7 @@ public:
     T662AI* AI_52BDA0();
     T662Player* Owner() { return owner_0c; }
     int id_04;                       // +0x04
-    T662Master* master_08;           // +0x08
+    M401930* master_08;           // +0x08
     T662Player* owner_0c;            // +0x0C
     char pad_10[0x30 - 0x10];
     float f_30;                      // +0x30
@@ -1339,7 +1339,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                 continue;
             T662Obj* o = ((T662World*)g_6645c4->world_41C)->Get_5EA420(recs_68[i].id_0);
-            if (o->master_08->type_16 == 0x31)
+            if (o->master_08->class_16 == 0x31)
                 continue;
             if (recs_68[i].total_24 > bv || best == -1) {
                 best = i;
@@ -1358,7 +1358,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                 continue;
             T662Obj* o = ((T662World*)g_6645c4->world_41C)->Get_5EA420(recs_68[i].id_0);
-            if (o->master_08->type_16 != 0x31)
+            if (o->master_08->class_16 != 0x31)
                 continue;
             if (recs_68[i].total_24 > bv || best == -1) {
                 best = i;
