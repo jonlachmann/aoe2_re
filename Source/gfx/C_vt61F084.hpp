@@ -15,7 +15,9 @@ public:
 
 class C_vt61F084 : public C_vt622060 {
 public:
-    char pad_484[0x800 - 0x484];
+    char pad_484_2[0xC];
+    void *f_490;  // +0x490
+    char pad_494[0x36C];
     C_pnl_txt* text_800[11];      // +0x800 title and column labels
     C_pnl_txt* name_82c[8];       // +0x82C per-player name (player i+1)
     C_pnl_txt* text_84c[8];       // +0x84C
