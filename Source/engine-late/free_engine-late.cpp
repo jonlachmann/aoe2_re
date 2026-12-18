@@ -9,8 +9,8 @@ MATCH_FUNC(0x5DCC30)
 void C_cluster_522D20::M_5DCC30()
 {
     int zero = 0;
-    *(int*)((char*)this + 0x2c) = zero;
-    *(int*)((char*)this + 0x30) = zero;
+    this->f_2c = zero;
+    this->f_30 = zero;
     this->field_34 = zero;
     this->field_38 = zero;
 }
