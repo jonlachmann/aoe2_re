@@ -2016,3 +2016,19 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
   compares from memory. `t->master_08->f_2c + 10.0f < r->dist_4` reproduces the eax reuse but flips the
   fild/fld order; a `master` pointer local, a float local, `cur == t`, `cur->master_08` and nesting all
   stay at 56.
+- **Two shared param homes = two reused variables (0x5D3320, MATCH).** The original put the edge-loop
+  counter and the pixel-loop counter in af's home and the edge-id byte and the alpha-list counter in df's
+  home, while ours (four separate locals) put out/pa/pb (5 refs) first. One function-scope `int i` for
+  both loops and one `unsigned char c` for both byte uses doubled their refs, moved them ahead of
+  out/pa/pb in the list and gave the original's homes for all six (53 -> 6); `out++; pa++; pb++; k++;`
+  order did the rest (brute force of the five increments).
+- **Permuter loop-variable splits are extra slots.** 0x532030's `s_s1/s_s2/s_s4` (permuter "split
+  reassigned s") were three of the four extra dwords (frame 0x64 vs 0x54); the original runs every loop
+  on one `s` in p's dead home. Undo permuter splits first when a frame is too big.
+- **C1 folds `a * 2 + b * 2` into a CSE with an earlier `a + b`** (`fld T; fadd st,st`), which keeps the
+  `a + b` temp alive across the function in its own slot. `(a * 2) + b * 2` keeps the two `fadd st,st`
+  and drops the slot (0x532030, the fourth extra dword; also `(rx * 2) + px * 2 + x0` fixed the add order).
+- A slot list (slotlog) vs the original's memory-ref counts per slot (an esp-depth tracker over the
+  target, then `grep | uniq -c`) shows which locals need more or fewer refs; for chained float corner
+  assignments (`t = x2 = E; x1 = t;`) the direction of the chain decides which of the pair gets the
+  propagated refs (0x532030, 168 -> 114 by flipping chains in setup and ring).
