@@ -3471,7 +3471,9 @@ int C_vt620A64::Step_470EA0(int* done)
 // W11 (108 -> 106): the 0x469E10 radius arg as a parenthesised member `(rk->radius_1c)`
 // instead of the `* 1.0` stand-in (same lever closed 0x470EA0's slips).
 // WIP: 70 instructions differ (was 74; permute: parenthesised dist subtraction expression; rejected inline_temp reading range_360 after Reset_471BE0 cleared it). Left: remaining register/scheduling differences.
-// WIP: 49 instructions differ (was 70; permute: inlined single-use temp r = range_360 for gain; restored neutral i increment and removed blank line). Left: register/scheduling differences.
+// WIP: 48 instructions differ, blk 46 (was 49 instr/blk 47; blk-near: swapped t/e declaration order). Left: register/scheduling differences.
+// blk-near 2026-12-18: 1 try + guided_search improved base (46 -> 46), kept improvement, no drop.
+// Tried swap t and e declaration order (47 -> 46 blk, 48 instr); guided_search improved base 46 -> 46.
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3480,10 +3482,10 @@ int C_vt620A64::AttackStep_4712D0(int* done)
     C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
     if (!lead)
         return 0;
+    C_vt620A64* e = 0;
     C_vt61CE24* t = 0;
     if (field_350 == 1)
         t = World()->GetObject_5EA420(target_34C);
-    C_vt620A64* e = 0;
     if (field_350 == 2)
         e = (C_vt620A64*)World()->FindEffect_5EB0F0(target_34C);
     if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
