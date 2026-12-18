@@ -473,26 +473,26 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
 // The break/return choice per exit sets the block layout: the out-of-range
 // arms `break` to the shared exit (placed after case 4's else), case 3 and
 // the in-range arms `return 0` (brute-forced over 32 break/return combos).
-class Wd403250 { public: char pad_00[0xa8]; float rate_a8; void* Get_5EA420(int id); };
+#include "types/engine-late/C_cluster_5EA420.h"
 class Ow403250 {
 public:
     virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3();
     virtual void o4(); virtual void o5(); virtual void o6();
     virtual int V_1C(int player);         // +0x1C
     char pad_04[0x8c - 4];
-    Wd403250* world_8c;           // +0x8C
+    C_cluster_5EA420* world_8c;           // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
 struct M403250 { char pad_00[0x30]; unsigned char field_30; };
-struct G403250 { int field_0; int count_4; };
+#include "types/game/T5836B0Units.h"
 class Tg403250 {
 public:
     char pad_00[8];
     M403250* master_08;           // +0x08
     Ow403250* owner_0c;           // +0x0C
     char pad_10[0x24 - 0x10];
-    G403250* field_24;            // +0x24
+    T5836B0Units* field_24;            // +0x24
     char pad_28[0x48 - 0x28];
     unsigned char field_48;       // +0x48
     char M_52AD50();
@@ -578,7 +578,7 @@ char C_vt61C71C::Update_403250()
         }
         break;
     case 2:
-        timer_2C -= ((Un403250*)unit_08)->owner_0c->world_8c->rate_a8;
+        timer_2C -= ((Un403250*)unit_08)->owner_0c->world_8c->dt_a8;
         if (timer_2C > 0.0f)
             break;
         SetState_402F50(4);
@@ -876,7 +876,7 @@ int C_vt61C71C::Complete_403490()
 // next to it (0x1DC search, or the actor's own tile centre on a type-2 map
 // cell) for a living gatherable target, or its +0x130 resource point.
 extern "C" double __cdecl floor(double);
-struct S403740Res { int pad_0; int field_04; };
+#include "types/game/T5836B0Units.h"
 class S409DE0P { public: float TargetX_409DE0(); float Get_409DF0(); };
 class S406170P { public: S409DE0P* CurrentAction_406170(); };
 class Map403740 { public: char M_481740(int x, int y); };
@@ -1009,7 +1009,7 @@ public:
     M403740* master_08;           // +0x08
     P403740* owner_0c;            // +0x0C
     char pad_10[0x24 - 0x10];
-    S403740Res* field_24;         // +0x24
+    T5836B0Units* field_24;         // +0x24
     char pad_28[0x38 - 0x28];
     float field_38;               // +0x38
     float field_3c;               // +0x3C
@@ -1025,7 +1025,7 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
     if (((U403740*)target_10) != 0)
     {
         if (((U403740*)target_10)->field_24 != 0 &&
-            ((U403740*)target_10)->master_08->byte_30 <= ((U403740*)target_10)->field_24->field_04)
+            ((U403740*)target_10)->master_08->byte_30 <= ((U403740*)target_10)->field_24->count_4)
         {
             *x = ((U403740*)target_10)->field_38;
             *y = ((U403740*)target_10)->field_3c;
@@ -1105,25 +1105,25 @@ C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
 MATCH_FUNC(0x409DE0)
 float C_vt61C524::TargetX_409DE0()
 {
-    return *(float*)((char*)this + 0x20);
+    return this->targetX_20;
 }
 
 MATCH_FUNC(0x409DF0)
 float C_vt61C524::TargetY_409DF0()
 {
-    return *(float*)((char*)this + 0x24);
+    return this->targetY_24;
 }
 
 MATCH_FUNC(0x409E00)
 float C_vt61C524::TargetZ_409E00()
 {
-    return *(float*)((char*)this + 0x28);
+    return this->targetZ_28;
 }
 
 MATCH_FUNC(0x409A00)
 unsigned short C_vt61C524::GetActionType_409A00()
 {
-    return *(unsigned short*)((char*)this + 0x4);
+    return this->actionType_04;
 }
 
 MATCH_FUNC(0x409A20)
