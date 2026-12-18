@@ -100,7 +100,7 @@ public:
     virtual void Invalidate_34(void* rect);                       // +0x34
 };
 struct T523B10Pal { char pad_00[0xc]; int color_0c; };
-struct T523B10Player { char pad_00[0x9c]; int id_9c; char pad_a0[0x158 - 0xa0]; T523B10Pal* pal_158; };
+#include "types/ui/C_cluster_4AD860.h"
 struct T523B10Type {
     char pad_00[8];
     char* name_08;                // +0x08
@@ -163,7 +163,7 @@ public:
     T51E7F0Entry* icons_10c;      // +0x10C
     T51E7F0Entry** civ_icons_110; // +0x110
     char pad_114[0x850 - 0x114];
-    T523B10Player* player_850;    // +0x850
+    C_cluster_4AD860* player_850;    // +0x850
     char pad_854[0x864 - 0x854];
     char mode_864;                // +0x864
     char pad_865[0x968 - 0x865];
@@ -1453,8 +1453,8 @@ void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
 // button (0x5ABB40, id -1), the progress bar frame (sundial +0x118, frame
 // count*y/100) and "<verb> - y%" plus the item name through GDI.
 #ifndef MATCHED_NATIVE
-class T5A9780Tech { public: int M_58FF05(int id); short M_58FF79(int id); char* GetName_58FF3F(int id); };
-class T5A9780Wld { public: char pad_0[0x1f4]; T5A9780Tech* f1f4; };
+#include "types/sim/T59C600Tech.h"
+class T5A9780Wld { public: char pad_0[0x1f4]; T59C600Tech* f1f4; };
 class T5A9780Scr { public: int Get_4E8530(); int Get_4E8550(); };
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_6645c4->world_41C; }
 class T5A9780Plr { public: char pad_0[0x74]; O5AADType** f74; };
