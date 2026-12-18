@@ -1722,8 +1722,8 @@ void C_pnl_inp::SetTextLines_4BA5C0(char* a1, char* a2)
         ((C_cluster_4BAE20*)this)->AddLine_4BCF90(0x662be0, 0, 0);
         return;
     }
-    if (*(int*)((char*)this + 0x12c) == 0 &&
-        *(int*)((char*)this + 0x124) != 6)
+    if (this->f_12c == 0 &&
+        this->f_124 != 6)
     {
         // while (1) + if (!nl) break keeps the top-tested loop with the
         // jmp back; for (;;)/while ((nl = ...)) rotate it into a guarded
