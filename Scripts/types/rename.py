@@ -29,6 +29,12 @@ comments/strings: type names have no locations in the AST dump).
         `*(OLD*)&x` becomes `x` when x has TYPE, a literal 0 stays, another OLD lvalue becomes
         `*(TYPE*)&x`; anything else (a TYPE value that was converted, other uses of the param in
         the body) changes semantics and stops the operation unless --force.
+  rename.py fold CLASS VIEW [VIEW...] [--down D1,D2]
+        replace views (polymorphic too) by CLASS: members by offset / vftable index / _ADDR suffix,
+        derived-class members through downcasts, other-view pointees through casts
+        (docs/type_consolidation.md, "Cleanup batch 2").
+  rename.py uncast CLASS [CLASS...]
+        drop `((CLASS*)x)` casts whose operand already is a CLASS* (no-op casts folds leave behind).
   rename.py base CLASS NEWBASE
         change CLASS's base class. CLASS's own fields below sizeof(NEWBASE) must exist in NEWBASE
         at the same offset and type (their uses are renamed to NEWBASE's names); fields of the
@@ -1152,6 +1158,8 @@ def type_compat(vt, ct, bases, role):
         return "same"
     if role in ("param", "ret") and vt in INT_SIZE and INT_SIZE.get(ct) == INT_SIZE[vt]:
         return "same"
+    if role == "param" and vt in INT_SIZE and ct in INT_SIZE and INT_SIZE[ct] < INT_SIZE[vt]:
+        return "same"                           # narrowing: the caller pushes the same register
     if role == "param":
         if ct == "void*" and vt.endswith("*"):
             return "same"
@@ -1177,7 +1185,7 @@ def type_compat(vt, ct, bases, role):
 
 
 def fold_probe(ws, cls, downs, hdrs):
-    probe = os.path.join("build", "types", "fold_probe.cpp")
+    probe = os.path.join("build", "types", "fold_probe_%d.cpp" % os.getpid())
     os.makedirs(os.path.join(ws.root, "build", "types"), exist_ok=True)
     txt = "".join('#include "%s"\n' % os.path.relpath(h, "Source") for h in hdrs)
     for i, x in enumerate([cls] + downs):
@@ -1298,14 +1306,20 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
             if rv is None or len(pv) != len(pc):
                 why = "slot %d (+0x%X): %s vs %s::%s %s" % (i, 4 * i, sig, cs["owner"], cs["name"], cs["sig"])
             else:
+                rcast = None
                 if not type_compat(norm_t(rv, subst), norm_t(rc, {}), bases, "ret"):
-                    why = "slot %d (+0x%X) returns %s, %s::%s returns %s" % (i, 4 * i, rv, cs["owner"], cs["name"], rc)
+                    if norm_t(rv, subst).endswith("*") and norm_t(rc, {}).endswith("*"):
+                        rcast = re.sub(r"\s+\*", "*", C.strip_tag(rv))
+                    else:
+                        why = "slot %d (+0x%X) returns %s, %s::%s returns %s" % (i, 4 * i, rv, cs["owner"],
+                                                                                 cs["name"], rc)
                 for j, (x, y) in enumerate(zip(pv, pc)):
                     if not why and not type_compat(norm_t(x, subst), norm_t(y, {}), bases, "param"):
                         why = "slot %d (+0x%X) param %d: %s vs %s::%s %s" % (i, 4 * i, j + 1, x, cs["owner"],
                                                                              cs["name"], y)
             ent[nm] = {"bad": why} if why else {"kind": "slot", "new": cs["name"],
-                                               "down": owner if owner != cls else None, "cast": None}
+                                               "down": owner if owner != cls else None, "cast": None,
+                                               "rcast": rcast}
         for m in v["methods"]:
             if m["virtual"] or m["name"] in ent:
                 continue
@@ -1321,8 +1335,14 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                 if rv is None or rc is None or len(pv) != len(pc):
                     why = "%s: %s vs %s::%s %s" % (m["name"], m["type"], x, n, ty)
                     continue
-                bad = not type_compat(norm_t(rv, subst), norm_t(rc, {}), bases, "ret") or any(
-                    not type_compat(norm_t(p, subst), norm_t(q, {}), bases, "param") for p, q in zip(pv, pc))
+                rcast = None
+                if not type_compat(norm_t(rv, subst), norm_t(rc, {}), bases, "ret"):
+                    if norm_t(rv, subst).endswith("*") and norm_t(rc, {}).endswith("*"):
+                        rcast = re.sub(r"\s+\*", "*", C.strip_tag(rv))
+                    else:
+                        why = "%s: %s vs %s::%s %s" % (m["name"], m["type"], x, n, ty)
+                        continue
+                bad = any(not type_compat(norm_t(p, subst), norm_t(q, {}), bases, "param") for p, q in zip(pv, pc))
                 if bad:
                     why = "%s: %s vs %s::%s %s" % (m["name"], m["type"], x, n, ty)
                     continue
@@ -1330,10 +1350,13 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                 break
             if pick:
                 ent[m["name"]] = {"kind": "method", "new": pick[1],
-                                  "down": pick[0] if pick[0] in downs else None, "cast": None}
+                                  "down": pick[0] if pick[0] in downs else None, "cast": None, "rcast": rcast}
             else:
                 ent[m["name"]] = {"bad": why}
-        plan[k] = ent
+        k2 = "%s:%s" % (v["file"], v["name"])
+        if k2 in plan:
+            raise Fail("%s is defined twice in %s" % (v["name"], v["file"]))
+        plan[k2] = ent
     return plan
 
 
@@ -1346,7 +1369,7 @@ def scan_fold(t, op, out):
     for v in views:
         for r in t.records.get(v, []):
             f = C.src_file(r.loc, t.root)
-            recs[r.addr] = ("%s:%d:%s" % (f, r.loc[1], v), v)
+            recs[r.addr] = ("%s:%s" % (f, v), v)    # by file, not line: earlier folds move lines
     if not recs:
         return
     mem = {}
@@ -1364,6 +1387,7 @@ def scan_fold(t, op, out):
             elif c.kind in ("VarDecl",):
                 out["fail"].append("%s: %s has static members" % (t.tu, v))
     plan = op["plan"]
+    ins = {}                                     # (file, offset) -> [(text, why)] outer first
     for n in t.top.walk():
         if n.kind == "CXXMethodDecl" and parent_ref(n, "parent") in recs and any(
                 x.kind == "CompoundStmt" for x in n.children):
@@ -1443,9 +1467,26 @@ def scan_fold(t, op, out):
             if ent.get("cast"):
                 out["fail"].append("%s: %s::%s needs both a downcast and a pointee cast" % (t.tu, v, nm))
                 continue
-            E(out, f, sp[1], sp[1], "((%s*)" % ent["down"], "fold downcast")
-            E(out, f, sp[2], sp[2], ")", "fold downcast")
+            ins.setdefault((f, sp[1]), []).append(("((%s*)" % ent["down"], "fold downcast"))
+            ins.setdefault((f, sp[2]), []).insert(0, (")", "fold downcast"))
             out["info"].setdefault("down_files", []).append((f, ent["down"]))
+        if ent.get("rcast"):
+            call = n.parent
+            if call is None or call.kind != "CXXMemberCallExpr":
+                out["fail"].append("%s: %s::%s (returns %s) is not called" % (t.tu, v, nm, ent["rcast"]))
+                continue
+            p2 = call.parent
+            while p2 is not None and (p2.kind == "ParenExpr" or (p2.kind == "ImplicitCastExpr" and
+                                                                  "<LValueToRValue>" in p2.rest)):
+                p2 = p2.parent
+            if not (p2 is not None and (p2.kind == "CStyleCastExpr" or (p2.kind == "ImplicitCastExpr" and (
+                    "<PointerToBoolean>" in p2.rest or ("<BitCast>" in p2.rest and "'void *'" in p2.rest))))):
+                sp = node_span(t, call)
+                if not sp or sp[0] != f:
+                    out["fail"].append("%s: call of %s::%s not in source" % (t.tu, v, nm))
+                    continue
+                ins.setdefault((f, sp[1]), []).append(("((%s)" % ent["rcast"], "fold pointee cast"))
+                ins.setdefault((f, sp[2]), []).insert(0, (")", "fold pointee cast"))
         if ent.get("cast") is not None:
             par, ch = n.parent, n
             while par is not None and par.kind in ("ParenExpr",) or (par is not None and par.kind ==
@@ -1476,8 +1517,10 @@ def scan_fold(t, op, out):
             if not sp or sp[0] != f:
                 out["fail"].append("%s: %s::%s use not in source" % (t.tu, v, nm))
                 continue
-            E(out, f, sp[1], sp[1], "((%s)" % ent["cast"], "fold pointee cast")
-            E(out, f, sp[2], sp[2], ")", "fold pointee cast")
+            ins.setdefault((f, sp[1]), []).append(("((%s)" % ent["cast"], "fold pointee cast"))
+            ins.setdefault((f, sp[2]), []).insert(0, (")", "fold pointee cast"))
+    for (f, o), lst in ins.items():
+        E(out, f, o, o, "".join(x for x, _ in lst), lst[0][1])
 
 
 SCAN["fold"] = scan_fold
@@ -1523,7 +1566,7 @@ def op_fold(ws, a):
     res = run_scans(ws, sorted(tus), {"op": "fold", "views": a.views, "plan": plan})
     edits, fails, notes = merge_edits(res)
     vals = sorted({x for r in res for x in r["info"].get("value", [])})
-    vsz = {v: [db["views"][k]["size"] for k in plan if k.endswith(":" + v)] for v in a.views}
+    vsz = {v: [x["size"] for x in db["views"].values() if x["name"] == v and x["scope"] == "top"] for v in a.views}
     if vals and any(s != lay[cls]["size"] for v in a.views for s in vsz[v]):
         fails.append("used by value / sizeof / arithmetic and sizeof differs from %s: %s" % (cls, "; ".join(vals[:4])))
     if fails:
@@ -1596,12 +1639,61 @@ def op_fold(ws, a):
             texts[f] = cur[:e1] + line + cur[e1:]
         else:
             texts[f] = line + cur
-    ncast = sum(1 for (f, a_, b_), (txt, why) in edits.items() if why == "fold pointee cast" and txt.startswith("(("))
-    ndown = sum(1 for (f, a_, b_), (txt, why) in edits.items() if why == "fold downcast" and txt.startswith("(("))
+    ncast = sum(txt.count("((") for (f, a_, b_), (txt, why) in edits.items() if why == "fold pointee cast")
+    ndown = sum(txt.count("((") for (f, a_, b_), (txt, why) in edits.items() if why == "fold downcast")
     notes.append("pointee casts added: %d, downcasts added: %d" % (ncast, ndown))
     notes.append("fold %s -> %s: %d member uses (%s)" % (", ".join(a.views), cls, sum(uses.values()), ", ".join(
         "%s x%d" % (k, n) for k, n in uses.most_common(12))))
     return texts, [], notes
+
+
+# ---- uncast: drop no-op casts left by folds ((C*)p where p already is a C*)
+
+def scan_uncast(t, op, out):
+    classes = set(op["classes"])
+    for n in t.top.walk():
+        if n.kind != "CStyleCastExpr" or "<NoOp>" not in n.rest or not n.children:
+            continue
+        to = ntype(decl_type(n)[0] or "")
+        if not to.endswith("*") or to[:-1] not in classes:
+            continue
+        sub = strip(n.children[0])
+        if ntype(decl_type(sub)[0] or "") != to:
+            continue
+        if sub.kind not in ("DeclRefExpr", "CXXThisExpr", "MemberExpr", "CXXMemberCallExpr", "CallExpr",
+                            "ArraySubscriptExpr", "ParenExpr"):
+            continue
+        par = n.parent
+        if par is None or par.kind != "ParenExpr":
+            continue
+        sp = node_span(t, par)
+        si = node_span(t, n.children[0])
+        if not sp or not si or sp[0] != si[0]:
+            continue
+        f = sp[0]
+        txt = _SRC[f].orig[sp[1]:sp[2]]
+        m = re.match(r"^\(\s*\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*\s*\)\s*", txt)
+        if not m or m.group(1) not in classes or _SRC[f].line_of(sp[1]) in _SRC[f].macro_lines():
+            continue
+        inner = _SRC[f].orig[si[1]:si[2]]
+        if sp[1] + m.end() != si[1] or _SRC[f].orig[si[2]:sp[2]].strip() != ")":
+            continue
+        E(out, f, sp[1], sp[2], inner, "uncast")
+
+
+SCAN["uncast"] = scan_uncast
+
+
+def op_uncast(ws, a):
+    tus = set()
+    for c in a.classes:
+        tus |= set(ws.mentioning(c)[0])
+    res = run_scans(ws, sorted(tus), {"op": "uncast", "classes": a.classes})
+    edits, fails, notes = merge_edits(res)
+    if fails:
+        raise Fail("\n".join(fails))
+    notes.append("uncast: %d no-op casts to %s dropped" % (len(edits), ", ".join(a.classes)))
+    return apply_to_texts(ws, edits), [], notes
 
 
 # ------------------------------------------------------------------ driver side
@@ -2349,6 +2441,8 @@ def main():
     p.add_argument("cls")
     p.add_argument("views", nargs="+")
     p.add_argument("--down", default=None, help="derived classes for downcasts (default: the unit chain below CLASS)")
+    p = sp.add_parser("uncast", help="drop no-op casts ((C*)p where p already is a C*), e.g. left by fold")
+    p.add_argument("classes", nargs="+")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not a.dry and is_main_checkout(root) and os.environ.get("TYPES_ALLOW_REPO") != "1":
@@ -2386,7 +2480,7 @@ def main():
         print("OK" if ok else "gate FAILED (tree left as is)")
         return 0 if ok else 1
     fn = {"class": op_class, "member": op_member, "move-method": op_move, "param": op_param, "base": op_base,
-          "fold": op_fold}[a.op]
+          "fold": op_fold, "uncast": op_uncast}[a.op]
     attempts = [True] if a.op != "move-method" or not a.tu else [True, False]
     base = None
     for use_tu in attempts:

@@ -7,9 +7,10 @@ Reads data/types/layouts.json (collect.py) and data/types/inferred.json (infer.p
 both first. Prints:
   views / unmapped views / byte-offset casts (collect.py summary), pointer casts and
   `*(int*)&` workarounds (token scan of Source/, not lifted/ or host/), inferred-vs-source
-  disagreements by severity (headers), and per WIP-touched class the share of the bytes the
-  binary accesses (infer.py fields) that the class's definition declares with a typed
-  (non-pad) field.
+  disagreements by severity (headers), the unit-hierarchy views left and the action classes
+  whose definition derives from C_vt61D2C0 (docs/unit_vtable.md), and per WIP-touched class the
+  share of the bytes the binary accesses (infer.py fields) that the class's definition declares
+  with a typed (non-pad) field.
 WIP-touched classes: function_map state wip, ranked by how many WIP bodies use the class (its
 own methods, plus bodies naming the class or a view mapped to it), then by member count.
 """
@@ -130,6 +131,38 @@ def scan_source():
     return casts, intamp
 
 
+UNIT_CHAIN = ("C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428")
+UNIT_SIDE = ("C_vt61DA40", "C_vt621A28", "C_vt61E328", "C_vt621518", "C_vt6205D0", "C_vt627D4C")
+
+
+def unit_metrics(L, I):
+    """Views left of the unit hierarchy (collect.py's unit-family evidence), and the action
+    classes (infer.py: base C_vt61D2C0) whose source definition derives from C_vt61D2C0."""
+    V, LC = L["views"], L["classes"]
+    left = collections.Counter()
+    poly = 0
+    for k, v in V.items():
+        if v.get("class") in UNIT_CHAIN + UNIT_SIDE and v["name"] not in UNIT_CHAIN + UNIT_SIDE \
+                and any("unit family" in e for e in v.get("evidence") or []) and v.get("scope") == "top":
+            left[v["class"]] += 1
+            poly += bool(v.get("vslots"))
+    acts = sorted(X for X, c in I["classes"].items() if c.get("base") == "C_vt61D2C0")
+    defs = {}
+    for k, v in V.items():
+        if v["name"] in LC and v["name"] == v["bare"] and v.get("scope") == "top":
+            defs.setdefault(v["name"], v)
+
+    def derives(X, depth=0):
+        v = defs.get(X)
+        if not v or depth > 8:
+            return False
+        return any(b["type"] == "C_vt61D2C0" or derives(b["type"], depth + 1) for b in v["bases"])
+    on = [X for X in acts if derives(X)]
+    return {"unit_views_left": sum(left.values()), "unit_views_left_polymorphic": poly,
+            "unit_views_left_by_class": dict(left), "action_classes": len(acts), "actions_on_base": len(on),
+            "actions_on_base_list": on}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json")
@@ -151,8 +184,14 @@ def main():
            "disagreements": dict(sev), "disagreement_kinds_hm": dict(kinds),
            "wip_rank": [(X, len(users[X]), I["classes"].get(X, {}).get("members", 0)) for X in rank[:a.top]],
            "coverage": cov}
+    um = unit_metrics(L, I)
+    res.update(um)
     print("views %d, unmapped %d, byte-offset casts %d, pointer casts %d, *(int*)& %d" %
           (s["views"], s["unmapped_views"], s["harvested"], casts, intamp))
+    print("unit views left %d (%d polymorphic; %s), action classes on C_vt61D2C0 %d/%d" % (
+        um["unit_views_left"], um["unit_views_left_polymorphic"],
+        ", ".join("%s %d" % kv for kv in sorted(um["unit_views_left_by_class"].items())),
+        um["actions_on_base"], um["action_classes"]))
     print("header disagreements: " + ", ".join("%s %d" % kv for kv in sorted(sev.items())))
     print("%-28s %5s %5s %9s %9s %7s" % ("class", "wips", "memb", "sizeof", "hdr", "typed"))
     for X in sel:

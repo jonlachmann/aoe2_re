@@ -180,6 +180,66 @@ def build(root, log):
             "slots": rows}
 
 
+def kinds(sig):
+    """'RET (P1, P2)' -> (ret kind, [param kinds]): v void, f float, d double, p pointer, i1/i2/i4 integers."""
+    sig = re.sub(r"\s*__attribute__\(\(\w+\)\)", "", sig or "").strip()
+    m = re.match(r"^(.*?)\s*\((.*)\)$", sig)
+    if not m:
+        return None
+
+    def k(t):
+        t = re.sub(r"\b(?:class|struct|const|enum)\s+", "", t).strip()
+        if t.endswith("*") or t.endswith("&"):
+            return "p"
+        if t in ("void", ""):
+            return "v"
+        if t == "float":
+            return "f"
+        if t == "double":
+            return "d"
+        if t in ("char", "signed char", "unsigned char", "bool"):
+            return "i1"
+        if t in ("short", "unsigned short"):
+            return "i2"
+        if re.match(r"^(?:unsigned\s+)?(?:int|long)$|^unsigned$", t):
+            return "i4"
+        return "r:" + t                      # a record by value (Vector3)
+    ps = [x.strip() for x in m.group(2).split(",") if x.strip() and x.strip() != "void"]
+    return k(m.group(1)), [k(x) for x in ps]
+
+
+def disagreements(db):
+    """Slots whose canonical declaration and the views' declarations disagree in kind (int vs float,
+    int vs pointer, arity, return): the decisions a fold needs."""
+    out = []
+    for r in db["slots"]:
+        h = r["header"]
+        if not h or not descriptive(h["name"]):
+            continue
+        ck = kinds(h["sig"])
+        if ck is None:
+            continue
+        var = collections.Counter()
+        for v in r["views"]:
+            if not descriptive(v["name"]):
+                continue
+            for sg, n in v["sigs"].items():
+                vk = kinds(sg)
+                if vk is None or (vk[0] == "v" and not vk[1]):
+                    continue                 # `void ()`: a padding declaration, never called with arguments
+                bad = len(vk[1]) != len(ck[1]) or (vk[0] != "v" and vk[0] != ck[0] and
+                                                   not (vk[0][0] == "i" and ck[0][0] == "i"))
+                for a, b in zip(vk[1], ck[1]):
+                    if a != b and not (a[0] == "i" and b[0] == "i"):
+                        bad = True
+                if bad:
+                    var[sg] += n
+        if var:
+            out.append({"slot": r["slot"], "off": r["off"], "decl": "%s::%s %s" % (h["class"], h["name"], h["sig"]),
+                        "views": var.most_common(4), "n": sum(var.values())})
+    return out
+
+
 def write_md(db, path):
     rows = db["slots"]
     w = []
@@ -211,7 +271,131 @@ def write_md(db, path):
                        for x in r["impls"])
         vn = ", ".join(f"{v['name']} ({v['views']})" for v in r["views"] if descriptive(v["name"]))[:160]
         w.append(f"| {r['slot']} | {r['off']} | {r['intro'][4:]} | {r['canonical']} | {r['why']} | {h} | {im} | {vn} |")
+    dis = disagreements(db)
+    w.append("")
+    w.append("## Signature disagreements (views vs the canonical declaration)\n")
+    w.append("A view's slot can only be folded onto the canonical slot when the call sites push the same "
+             "bytes: same arity, float vs int and int vs pointer must agree (integer widths may differ). "
+             "These %d slots need a decision from the binary (which side is right) before the views that "
+             "use them fold; `rename.py fold` reports the same per view.\n" % len(dis))
+    w.append("| slot | off | canonical declaration | view declarations that disagree (views) |")
+    w.append("|---|---|---|---|")
+    for d in sorted(dis, key=lambda d: -d["n"]):
+        w.append("| %d | %s | `%s` | %s |" % (d["slot"], d["off"], d["decl"], "; ".join(
+            "`%s` (%d)" % (sg, n) for sg, n in d["views"])))
     open(path, "w").write("\n".join(w) + "\n")
+
+
+HDR_CLASS = [(186, "C_vt627094"), (204, "C_vt61CE24"), (223, "C_vt627844"), (226, "C_vt627428")]
+CHAIN_VIS = {"C_vt627094": ["C_vt627094"], "C_vt61CE24": ["C_vt627094", "C_vt61CE24"],
+             "C_vt627844": ["C_vt627094", "C_vt61CE24", "C_vt627844"],
+             "C_vt627428": ["C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428"]}
+FAM_ANY = set(LEVELS + SIDE)
+
+
+def owner_class(i):
+    return next(c for lim, c in HDR_CLASS if i < lim)
+
+
+def apply_plan(root, db):
+    """Declarations for the slots no source class declares (204..225) and the `slot_NNN` placeholders:
+    [(class, header, slot, old name or None, new declaration line)]."""
+    L = json.load(open(os.path.join(root, "data", "types", "layouts.json")))
+    views, classes = L["views"], L["classes"]
+    sigs = {}
+    for n, c in classes.items():
+        a = c.get("authoritative")
+        if not a or n not in FAM_ANY:
+            continue
+        for m in views[a["key"]]["methods"]:
+            if m["addr"]:
+                sigs.setdefault(m["addr"], (n, m["type"]))
+    names = set()
+    hdr = {}
+    for n in SOURCE_CHAIN:
+        a = (classes.get(n) or {}).get("authoritative")
+        v = views[a["key"]]
+        hdr[n] = v["file"]
+        names |= {m["name"] for m in v["methods"]} | {f["name"] for f in v["fields"]}
+    htext = {n: open(os.path.join(root, hdr[n]), "rb").read().decode("latin-1") for n in SOURCE_CHAIN}
+    out = []
+    for r in db["slots"]:
+        i = r["slot"]
+        h = r["header"]
+        placeholder = h and re.match(r"^slot_\d+$", h["name"])
+        sigless = h and re.sub(r"\s+", "", h["sig"] or "") == "void()" and not placeholder
+        if r["status"] != "missing" and not placeholder and not sigless:
+            continue
+        cls = owner_class(i)
+        sig = None
+        for im in r["impls"]:
+            if im["stub"] or im["addr"] not in sigs:
+                continue
+            sig = sigs[im["addr"]][1]
+            break
+        if sig is None:
+            continue
+        sig = re.sub(r"\s*__attribute__\(\(\w+\)\)", "", sig).strip()
+        m = re.match(r"^(.*?)\s*\((.*)\)$", sig)
+        ret, params = m.group(1).strip(), [x.strip() for x in m.group(2).split(",") if x.strip()]
+
+        def vis(t):
+            t = re.sub(r"\b(?:class|struct)\s+", "", t).strip()
+            mm = re.match(r"^(\w+)\s*\*$", t)
+            if mm and mm.group(1) in FAM_ANY:
+                return (mm.group(1) if mm.group(1) in CHAIN_VIS[cls] else cls) + "*"
+            if mm and mm.group(1) not in ("void", "char", "short", "int", "float", "double", "unsigned"):
+                if any(re.search(r"\b(?:class|struct)\s+%s\b" % re.escape(mm.group(1)), htext[c])
+                       for c in CHAIN_VIS[cls]):
+                    return mm.group(1) + "*"     # declared in the class's header chain
+                return "void*"
+            return t
+        ret = vis(ret)
+        params = [vis(x) for x in params]
+        if sigless:
+            if ret == "void" and not params:
+                continue
+            nm = h["name"]                   # a descriptive dispatch name: keep it, give it the real signature
+        else:
+            nm = r["canonical"] if r["canonical"] not in names and not r["canonical"].startswith("Slot_") \
+                else "Slot_%03X" % (4 * i)
+        names.add(nm)
+        why = "" if nm == r["canonical"] or sigless else " (%s: name clashes with a non-virtual body)" % \
+            r["canonical"] if not r["canonical"].startswith("Slot_") else ""
+        line = "    virtual %s %s(%s);" % (ret, nm, ", ".join(params))
+        line = line.ljust(80) + " // +0x%03X %s%s" % (4 * i, " ".join(
+            "%s %s" % (x["level"][4:], x["addr"][2:]) for x in r["impls"] if not x["stub"])[:60], why)
+        out.append((cls, hdr[cls], i, h["name"] if h else None, line))
+    return out
+
+
+def apply_edits(root, plan):
+    by = collections.defaultdict(list)
+    for cls, f, i, old, line in plan:
+        by[(cls, f)].append((i, old, line))
+    changed = []
+    for (cls, f), items in by.items():
+        p = os.path.join(root, f)
+        txt = open(p, "rb").read().decode("latin-1")
+        new_lines = []
+        for i, old, line in sorted(items):
+            if old:
+                txt, n = re.subn(r"^[ \t]*virtual\s+[^;\n]*\b%s\s*\(\s*\)\s*;[^\n]*$" % re.escape(old), line,
+                                 txt, count=1, flags=re.M)
+                if not n:
+                    raise SystemExit("placeholder %s not found in %s" % (old, f))
+            else:
+                new_lines.append(line)
+        if new_lines:
+            m = re.search(r"^class\s+%s\b[^{]*\{\s*\n\s*public:\s*\n" % re.escape(cls), txt, re.M)
+            if not m:
+                raise SystemExit("class %s not found in %s" % (cls, f))
+            block = "    // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)\n" + \
+                "\n".join(new_lines) + "\n"
+            txt = txt[:m.end()] + block + txt[m.end():]
+        open(p, "wb").write(txt.encode("latin-1"))
+        changed.append(f)
+    return changed
 
 
 def main():
@@ -220,8 +404,19 @@ def main():
     ap.add_argument("--log", default=os.path.join(ROOT, "build", "match_base.log"), help="full match.py output")
     ap.add_argument("--md", default=os.path.join(ROOT, "docs", "unit_vtable.md"))
     ap.add_argument("--json", default=os.path.join(ROOT, "data", "types", "unit_vslots.json"))
+    ap.add_argument("--apply", action="store_true",
+                    help="declare the slots no source class declares and rename/retype the slot_NNN placeholders "
+                         "(signature of the introducing implementation; gate with rename.py check)")
+    ap.add_argument("--dry", action="store_true", help="with --apply: print the declarations only")
     a = ap.parse_args()
     db = build(a.root, a.log)
+    if a.apply:
+        plan = apply_plan(a.root, db)
+        for cls, f, i, old, line in plan:
+            print("%s %-12s %s" % (cls, old or "(new)", line.strip()))
+        if not a.dry:
+            print("changed:", ", ".join(apply_edits(a.root, plan)))
+        return
     json.dump(db, open(a.json, "w"), indent=1)
     write_md(db, a.md)
     st = collections.Counter(r["status"] for r in db["slots"])
