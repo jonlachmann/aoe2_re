@@ -6,14 +6,11 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4b9e60 {
-public:
-    void Other_4b9e60();
-};
+#include "ui/C_vt6231A4.hpp"
 MATCH_FUNC(0x4B9E40)
 C_vt6231A4* C_vt6231A4::D_4B9E40(int flags)
 {
-    ((Td4b9e60*)this)->Other_4b9e60();
+    (this)->Dtor_4B9E60();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
