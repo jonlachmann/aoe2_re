@@ -956,18 +956,11 @@ int C_vt6288B8::Stop_544990()
 // 0x5449D0 — vtable +0x30: a drop site of the unit's player accepting the
 // unit type's +0x108/+0x10A resources while carrying (code 8 via slot
 // +0x58); another object to work (code 4); else move to the point (0xF).
-class U5449D0Master {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x108 - 0x12];
-    short drop_108;               // +0x108
-    short drop_10a;               // +0x10A
-};
+#include "types/game/M401930.h"
 class U5449D0Obj {
 public:
     char pad_00[8];
-    U5449D0Master* master_08;     // +0x08
+    M401930* master_08;     // +0x08
     void* player_0c;              // +0x0C
     char pad_10[0x44 - 0x10];
     float carry_44;               // +0x44
@@ -978,7 +971,7 @@ int C_vt6288B8::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
     if (o) {
         U5449D0Obj* u = (U5449D0Obj*)unit_08;
         if (o->player_0c == u->player_0c
-            && (o->master_08->id_10 == u->master_08->drop_108 || o->master_08->id_10 == u->master_08->drop_10a)
+            && (o->master_08->id_10 == u->master_08->work_id_108 || o->master_08->id_10 == u->master_08->work_id_10a)
             && u->carry_44 > 0.0f) {
             SetTarget_54(0);
             x_20 = -1.0f;
@@ -1017,7 +1010,7 @@ void C_vt6288B8::SetTarget_544AB0(T6288B8Unit* t)
 // state 2, idle, slot +0x13C == -1) visible within 3 tiles, recursively,
 // telling each one about `origin` (slot +0xA8). Ids go to g_740994[g_7409D4].
 #ifndef MATCHED_NATIVE
-class T544AE0Master { public: char pad_00[0x10]; short id_10; };
+#include "types/game/M401930.h"
 class T544AE0Unit;
 struct T544AE0Tile {
     char pad_00[0x0d];
@@ -1057,7 +1050,7 @@ public:
     virtual void u0(); virtual void u1(); virtual void u2();
     virtual float Value_13C();                                     // +0x13C
     int id_04;                    // +0x04
-    T544AE0Master* master_08;     // +0x08
+    M401930* master_08;     // +0x08
     T544AE0Owner* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
