@@ -239,7 +239,11 @@ public:
     unsigned char field_4e;       // +0x4E
     char pad_4f[0x6c - 0x4f];
     class T435AD0Obj6c* field_6c; // +0x6C
-    char pad_70[0x130 - 0x70];
+    char pad_70_2[0x48];
+    float f_b8;  // +0xB8
+    char pad_BC[0x60];
+    int f_11c;  // +0x11C
+    char pad_120[0x10];
     class T4060A0Queue* field_130; // +0x130
     char pad_134[0x138 - 0x134];
     struct S436D50Spr* field_138[9]; // +0x138 attached sprites
