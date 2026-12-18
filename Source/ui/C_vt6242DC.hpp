@@ -20,10 +20,15 @@ class C_vt6242DC : public C_vt622060 {
 public:
     char pad_484[0x7e4 - 0x484];
     unsigned char modified_7e4;      // +0x7E4 campaign modified
-    char pad_7e5[0x7f8 - 0x7e5];
+    char pad_7E5[0x3];
+    C_vt621F6C *f_7e8;  // +0x7E8 aka field_7e8
+    C_vt621F6C *f_7ec;  // +0x7EC aka field_7ec
+    C_vt621F6C *f_7f0;  // +0x7F0 aka field_7f0
+    C_vt621F6C *f_7f4;  // +0x7F4 aka field_7f4
     C_pnl_lst* scenario_list_7f8;         // +0x7F8 available scenarios list
     C_pnl_lst* campaign_list_7fc;         // +0x7FC campaign scenarios list
-    char pad_800[0x808 - 0x800];
+    C_vt621F6C *f_800;  // +0x800 aka field_800
+    C_vt621F6C *f_804;  // +0x804 aka field_804
     T6242DCEdit* name_edit_808;       // +0x808 campaign name edit box
     C_vt621F6C* cancel_btn_80c;        // +0x80C cancel button
     C_vt621F6C* exit_btn_810;        // +0x810 exit button
