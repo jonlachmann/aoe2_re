@@ -1765,7 +1765,8 @@ class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
 // k 0x20, str 0x24, step 0x28, shape 0x2C, shape1 0x34, shape2 0x38; ours
 // shift most of them by one. The a/b float locals give the fild/fdivp step,
 // the break + i < cnt test the 0xA48A/0xA489 block order.
-// WIP: 71 instructions differ (was 122; permute: comm swap a*41.0f, if->ternary shape, swapped shape/x computation, removed redundant t=o->master_08 re-read after AddCell; cleaned dead tail read). Left: register/frame-slot differences.
+// WIP: blk 74 -> 73 via reversing the str condition to i >= cnt first (69 instr differ, was 71); guided on 73 no gain.
+// W13: shape before x (109), hoisting decls (73/109), removing t alias (122), post-call master direct/local (122), single post-call use (73). Left: original keeps o in ebp, t in ebx, y/row shared slot, shape spilled; ours o ebx, t ebp, shape in register, per/k/row slots shifted.
 WIP_FUNC(0x5AA4C0)
 void C_tpnl_obj::DrawGroup_5AA4C0()
 {
@@ -1825,10 +1826,10 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
                 break;
             }
         }
-        if (i < cnt)
-            str = 0xa48a;
-        else
+        if (i >= cnt)
             str = 0xa489;
+        else
+            str = 0xa48a;
     }
     int y = row * 42 + 4;
     int k = 0;
