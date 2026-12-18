@@ -42,7 +42,7 @@ public:
     int field_30;                    // +0x30
     int field_34;                    // +0x34
     char pad_38[4];
-    int field_3c, field_40, field_44, field_48;   // +0x3C
+    float field_3c, field_40, field_44, field_48; // +0x3C target x/y/z, range (C_vt61D890 tx_3c..range_48; x87 in 0x4153F0, -1.0f/2.0f in ctor 0x411D20)
     char pad_4c[0x169 - 0x4c];
     char f169;                       // +0x169
     char pad_16a[2];
