@@ -214,11 +214,12 @@ public:
     RmZone_4C33C0 zones[99];    // +0x38
     int count;                  // +0x1454
 };
-// W5-06: the diff is frame slots only (x,y,c at 0x10.. in the orig, done byte
-// at 0x2f); declaration order is ignored, reusing x/y as the seed loop
-// counters is far worse (331).
-// WIP: 110 instructions differ (was 112; permute: swapped independent t->terrain and pool assignment order). Left: frame slots/register allocation differences.
-WIP_FUNC(0x4C33C0)
+// Slot wave 2026-12-18 (110 -> MATCH): one function-scope `terr` for the grow
+// and repaint loops (joins the loop-1 heads-pointer slot instead of the done
+// byte's), terrain store before the pool store (as in the binary), and the
+// four border-strip loops on their own counter `k` (the fill loop's yy shares
+// the (float)i temp's slot).
+MATCH_FUNC(0x4C33C0)
 char C_vt62388C::GrowLands_4C33C0()
 {
     RmZone_4C33C0* zones = ((RmLand_4C33C0*)this)->zones;
@@ -226,6 +227,7 @@ char C_vt62388C::GrowLands_4C33C0()
     GridNode4BF6B0 heads[99];
     int x, y, c;
     int i;
+    unsigned char terr;
     C_cluster_4BF6B0* g = (C_cluster_4BF6B0*)this;
     int wm1 = g->width - 1;
     int hm1 = g->height - 1;
@@ -252,18 +254,19 @@ char C_vt62388C::GrowLands_4C33C0()
         for (yy = y0; yy <= y1; yy++)
             for (xx = x0; xx <= x1; xx++)
                 ((unsigned char**)g->pool_2c)[yy][xx] = id;
+        int k;
         if (x0 > 0)
-            for (yy = y0; yy <= y1; yy++)
-                g->Push_4BF700_alias(&heads[i], x0 - 1, yy, (float)i, 0);
+            for (k = y0; k <= y1; k++)
+                g->Push_4BF700_alias(&heads[i], x0 - 1, k, (float)i, 0);
         if (y0 > 0)
-            for (xx = x0; xx <= x1; xx++)
-                g->Push_4BF700_alias(&heads[i], xx, y0 - 1, (float)i, 0);
+            for (k = x0; k <= x1; k++)
+                g->Push_4BF700_alias(&heads[i], k, y0 - 1, (float)i, 0);
         if (x1 < g->width - 1)
-            for (yy = y0; yy <= y1; yy++)
-                g->Push_4BF700_alias(&heads[i], x1 + 1, yy, (float)i, 0);
+            for (k = y0; k <= y1; k++)
+                g->Push_4BF700_alias(&heads[i], x1 + 1, k, (float)i, 0);
         if (y1 < g->height - 1)
-            for (xx = x0; xx <= x1; xx++)
-                g->Push_4BF700_alias(&heads[i], xx, y1 + 1, (float)i, 0);
+            for (k = x0; k <= x1; k++)
+                g->Push_4BF700_alias(&heads[i], k, y1 + 1, (float)i, 0);
     }
     char done;
     do
@@ -280,12 +283,12 @@ char C_vt62388C::GrowLands_4C33C0()
             if (pen <= sub_5FCA45() * 100 / 32767)
             {
                 MapTile4BF6B0* t = &g->tiles[y][x];
-                unsigned char terr = zones[i].terrain;
+                terr = zones[i].terrain;
                 int s = ((RmLand_4C3110*)this)->Check_4C3110(terr, i, x, y);
                 if (((unsigned char**)g->pool_2c)[y][x] == 0xfe && s > 0)
                 {
-                    ((unsigned char**)g->pool_2c)[y][x] = zones[i].id;
                     t->terrain = terr;
+                    ((unsigned char**)g->pool_2c)[y][x] = zones[i].id;
                     if (x > 0 && ((unsigned char**)g->pool_2c)[y][x - 1] == 0xfe)
                         g->Push_4BF700(&heads[i], x - 1, y, 0,
                             (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
@@ -307,7 +310,7 @@ char C_vt62388C::GrowLands_4C33C0()
     } while (!done);
     for (i = 0; i < zone_count_1454; i++)
     {
-        unsigned char terr = zones[i].terrain;
+        terr = zones[i].terrain;
         unsigned char id = zones[i].id;
         while (g->Pop_4BF790(&heads[i], &x, &y, &c))
         {
