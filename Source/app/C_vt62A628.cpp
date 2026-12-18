@@ -209,7 +209,12 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // picks edx where the original picks ecx, i.e. one rr pick short between the
 // f30+100 test and X. Tried: breaks to the shared return (150), swapped
 // disjuncts, p1 == f30 order: no change.
-// WIP: 111 instructions differ (was 115; permute: break->return 2 in the reset case, equivalent since switch is followed by return 2). Left: register/scheduling differences.
+// WIP: 134 instructions differ, blk 29 (was 92 instr/blk 40; blk-near: ternary split of repeated match condition). Left: register/scheduling differences.
+// blk-near 2026-12-18: 6 tries + guided_search baseline 40 -> 40, kept own improvement to blk 29, no drop.
+// Tried default reset outside switch + ignored cases return2 (40), scoped self alias default reset (40),
+// explicit base cast V_1C err, default reset break into trailing return2 (42), ignored cases return2 + drop trailing return2 (40),
+// scoped nn alias default V_1C (40), ternary split of repeated match condition (40 -> 29 blk, 134 instr);
+// guided_search baseline 40 -> 40; guided_search improved base 29 -> 29.
 // logic-check 2026-12-16: imms 0/2 = codegen: +0x50505/+0x5050505 are our switch byte-index table disassembled past the body end (original catalog size excludes its tables); case mapping unchanged
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 61 -> 40: the y coordinate converted inline in the Get_5DDB50 call (no `y` local).
 WIP_FUNC(0x588560)
@@ -229,7 +234,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     }
     case 0x1fa:
-        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
+        if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
             ((C_vt61D890*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
@@ -237,7 +242,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         }
         return 2;
     case 0x1f9:
-        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
+        if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
             ((C_vt61D890*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
@@ -245,7 +250,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         }
         return 2;
     case 0x1fb:
-        if ((field_28 != -1 && field_30 + 100 == field_28) || (field_28 == -1 && field_30 == n->p1_c)) {
+        if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
             ((C_vt61D890*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
