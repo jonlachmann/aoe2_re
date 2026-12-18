@@ -14,7 +14,10 @@ public:
     C_vt621F6C* title_7e4;        // +0x7E4
     C_vt621F6C* select_label_7e8;        // +0x7E8
     C_vt621F6C* field_7ec;        // +0x7EC
-    char pad_7f0[0x800 - 0x7f0];
+    int f_7f0;  // +0x7F0 aka field_7f0
+    int f_7f4;  // +0x7F4 aka field_7f4
+    int f_7f8;  // +0x7F8 aka field_7f8
+    int f_7fc;  // +0x7FC aka field_7fc
     C_pnl_lst* scenario_list_800;         // +0x800 scenario list
     C_vt621F6C* scrollbar_804;        // +0x804
     int name_count_808;                // +0x808 count of +0x80C
