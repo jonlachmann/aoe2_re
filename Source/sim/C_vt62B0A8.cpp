@@ -613,6 +613,10 @@ extern int g_7407a0_596FC0;
 // loop: unchanged (233). Original also spills this around the part loop.
 // WIP: 154 instructions differ (was 183; permute: if_negate_swap f branch, --f pre, inlined h=radius_y_38 reads, reordered nh/nw decls; cleaned blank line and formatting/parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x14 vs ours 0x24)
+// slots 2026-12-18: frame fixed (0x14): the outline shorts x0..y3 in their own
+// block let n/save/i share their slots, frame home reused for the part offset
+// (153 -> 147). Left: f must outrank this (orig f ebx, this ebp split around the
+// part-loop call; ralog f 34 vs this 79); f-form variants, float w/h locals: no gain.
 WIP_FUNC(0x596FC0)
 void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
@@ -650,8 +654,7 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
             g_7407a0_596FC0 = save;
         }
     }
-    if (!outline)
-        return;
+    if (outline) {
     short x0, y0, x1, y1, x2, y2, x3, y3;
     T596FC0Map* map = g_6645c4_596FC0->world_41c->map_34;
     float w = radius_x_34;
@@ -662,6 +665,7 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
     map->ToScreen_482270(&x2, &y2, nw, radius_y_38, 0.0f, sx, sy);
     map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
     g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8_596FC0);
+    }
 }
 
 // 0x597680 — make room for a building of this type at (x, y): every object
