@@ -5903,6 +5903,8 @@ struct Pkt4312B0 {
 // W10: root of the tail miss is arm 1's window: sched.sh gives the dpId load
 // prio 62 (above the pushes), the original issues it after `lea edx`. An
 // inline accessor or id/pkt locals did not move it.
+// blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 18 (baseline), no drop.
+// Tried early-return open failure (fh == -1 log/return 0 then success block) -> 29; guided_search 18 -> 18.
 WIP_FUNC(0x4312B0)
 int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
