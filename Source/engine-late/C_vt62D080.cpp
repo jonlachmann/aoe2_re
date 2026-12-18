@@ -802,7 +802,7 @@ struct T5DF7Sel {
     void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
 };
 #include "app/C_vt61DDB0.hpp"
-class T5DF7Lv10 { public: unsigned char MinType_526430(); };
+#include "sim/C_cluster_525610.hpp"
 class T5DF7Unit {
 public:
     void Box_52AD70(short* x0, short* y0, short* x1, short* y1);
@@ -822,7 +822,7 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
     if (u->attr_18)
         return ((C_vt61DDB0*)u->attr_18)->Min_41ABD0();
     if (u->attr_10)
-        return ((T5DF7Lv10*)u->attr_10)->MinType_526430();
+        return ((C_cluster_525610*)u->attr_10)->MinType_526430();
     return 0x14;
 }
 #define CTLS_5DF7F0(p) (*(T5DF7Ctl***)((char*)(p) + 0x74))
@@ -943,8 +943,8 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
                             if (lv >= ((C_vt61DDB0*)u->attr_18)->Min_41ABD0())
                                 lv = ((C_vt61DDB0*)u->attr_18)->Min_41ABD0();
                         } else if (u->attr_10) {
-                            if (lv >= ((T5DF7Lv10*)u->attr_10)->MinType_526430())
-                                lv = ((T5DF7Lv10*)u->attr_10)->MinType_526430();
+                            if (lv >= ((C_cluster_525610*)u->attr_10)->MinType_526430())
+                                lv = ((C_cluster_525610*)u->attr_10)->MinType_526430();
                         } else if (lv >= 0x14)
                             lv = 0x14;
                         *out = u;
