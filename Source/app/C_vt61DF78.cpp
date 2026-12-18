@@ -1449,16 +1449,16 @@ void C_vt61DF78::M_421CC0()
 }
 
 MATCH_FUNC(0x421CD0)
-void C_vt61DF78::Set9CC_421CD0(int v) { field_9CC = v; }
+void C_vt61DF78::Set9CC_421CD0(int v) { *(int*)&field_9CC = v; }
 
 MATCH_FUNC(0x421CE0)
-void C_vt61DF78::Set108C_421CE0(int v) { field_108C = v; }
+void C_vt61DF78::Set108C_421CE0(int v) { *(int*)&field_108C = v; }
 
 MATCH_FUNC(0x421D10)
-float C_vt61DF78::Get108C_421D10() { return *(float*)&field_108C; }
+float C_vt61DF78::Get108C_421D10() { return field_108C; }
 
 MATCH_FUNC(0x421D20)
-float C_vt61DF78::Get9CC_421D20() { return *(float*)&field_9CC; }
+float C_vt61DF78::Get9CC_421D20() { return field_9CC; }
 
 MATCH_FUNC(0x421D50)
 unsigned char C_vt61DF78::GetC9_421D50() { return field_9C9; }

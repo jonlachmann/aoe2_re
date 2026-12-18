@@ -261,7 +261,7 @@ public:
     unsigned char field_9C9;      // +0x9C9
     unsigned char field_9CA;      // +0x9CA
     char pad_9CB[0x9CC - 0x9CB];
-    int field_9CC;                // +0x9CC (read back as float by 0x421D20)
+    float field_9CC;              // +0x9CC game speed (0x41BC80 fstp, 0x421D20 fld)
     unsigned char field_9D0;      // +0x9D0
     char pad_9D1[0x9D4 - 0x9D1];
     int field_9D4;                // +0x9D4
@@ -278,7 +278,7 @@ public:
     int helpMode_B48;                // +0xB48 help mode
     int autoSave_B4C;                // +0xB4C
     char pad_B50[0x108C - 0xB50];
-    int field_108C;               // +0x108C (read back as float by 0x421D10)
+    float field_108C;             // +0x108C user speed (0x41BC80 fstp, 0x421D10 fld)
     int field_1090;               // +0x1090
     unsigned char field_1094;     // +0x1094
     unsigned char array_1095[0x10A4 - 0x1095]; // +0x1095 per-player bytes
