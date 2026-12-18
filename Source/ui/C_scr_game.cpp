@@ -4520,14 +4520,14 @@ void C_scr_game::NextIdleMilitary_4E7930()
 // this edi, idx ebx). Tried: late idx init, permute (8 rounds, no gain).
 // w8 ralog: this prio 15 vs idx prio 13 (both w=20); HistoryReset(idx) in the
 // wrap (copy-propagated to 0): no change.
-class SGGame_4E7A80 { public: void* GetObject_5EA420(int id); };
+#include "types/engine-late/C_cluster_5EA420.h"
 // Matched with Scripts/permute (Rule 2 split reassigned idx in loop into idx_s1).
 MATCH_FUNC(0x4E7A80)
 SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
 {
     int idx = 0;
     SGPly_4E7840* p = (SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840();
-    void* hit = ((SGGame_4E7A80*)game_1200)->GetObject_5EA420(id);
+    void* hit = ((C_cluster_5EA420*)game_1200)->Get_5EA420(id);
     SGUnit_4E7A80** objs = p->list_78->objs_4;
     int n = p->list_78->count_8;
     int i;
@@ -4635,7 +4635,7 @@ SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
 {
     int idx = 0;
     SGPly_4E7840* p = (SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840();
-    void* hit = ((SGGame_4E7A80*)game_1200)->GetObject_5EA420(id);
+    void* hit = ((C_cluster_5EA420*)game_1200)->Get_5EA420(id);
     SGUnit_4E7A80** objs = p->list_78->objs_4;
     int n = p->list_78->count_8;
     int i;
@@ -4956,19 +4956,19 @@ int C_scr_game::M_4E8510()
 MATCH_FUNC(0x4E8530)
 int C_scr_game::Get_4E8530()
 {
-    return *(int*)((char*)this + 0x1020);
+    return this->research_shape_1020;
 }
 
 MATCH_FUNC(0x4E8540)
 int C_scr_game::Get_4E8540()
 {
-    return *(int*)((char*)this + 0x1024);
+    return this->train_shape_1024;
 }
 
 MATCH_FUNC(0x4E8550)
 int C_scr_game::Get_4E8550()
 {
-    return *(int*)((char*)this + 0x101c);
+    return this->f101c;
 }
 
 // 0x4E8570 — propagate the current interface-set value (g_6645c4+0x1C8C) into
@@ -7293,7 +7293,7 @@ void C_scr_game::M_4E65D0()
 MATCH_FUNC(0x4E8610)
 void C_scr_game::SetInt_4E8610(int v)
 {
-    *(int*)((char*)this + 0x1818) = v;
+    this->f1818 = v;
 }
 
 // 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
