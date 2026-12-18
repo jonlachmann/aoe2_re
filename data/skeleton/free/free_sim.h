@@ -562,7 +562,7 @@ void sub_573F50();  // size 13, calls 0, matched, module sim
 void sub_574CA0();  // size 1983, calls 36, matched, module sim
 void sub_575660();  // size 1460, calls 5, matched, module sim
 void sub_575F30();  // size 494, calls 8, wip, module sim
-void sub_576120();  // size 1579, calls 13, wip, module sim
+void sub_576120();  // size 1579, calls 13, matched, module sim
 void sub_5767F0();  // size 845, calls 13, matched, module sim
 void sub_576B40();  // size 615, calls 11, matched, module sim
 void sub_576DB0();  // size 488, calls 14, matched, module sim

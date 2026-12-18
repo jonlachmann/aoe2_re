@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2149 matched, 129 left to match (124 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2150 matched, 128 left to match (123 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (129)
+## Left to match (128)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -121,7 +121,6 @@
 | 2373 | `sub_492890` | 1090 | WIP | 5_start_game_to_match | SegIsect_492890 |
 | 2410 | `sub_4915B0` | 139 | WIP | 5_start_game_to_match | C_vt61CE24::Avoid_4915B0 |
 | 2424 | `sub_48D580` | 39 | WIP | 5_start_game_to_match | C_vt61CE24::CanStand_48D580 |
-| 2429 | `sub_576120` | 350 | WIP | 5_start_game_to_match | S576120::Update_576120 |
 | 2435 | `sub_57CCA0` | 4 | WIP | 5_start_game_to_match | C_vt629C5C::Assign_57CCA0 |
 | 2437 | `sub_55EB60` | 4 | WIP | 5_start_game_to_match | C_cluster_55FA40::Pick_55EB60 |
 | 2457 | `sub_543560` | 38 | WIP | 5_start_game_to_match | C_vt6288B8::SetState_543560 |
@@ -136,7 +135,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2149)
+## Matched (2150)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -2183,6 +2182,7 @@
 | 2426 | `sub_584B90` | 41 | MATCH | 5_start_game_to_match | C_vt629FD8::Update_584B90 |
 | 2427 | `sub_413450` | 31 | MATCH | 5_start_game_to_match | C_vt61D890::F_413450_413450 |
 | 2428 | `sub_4195E0` | 27 | MATCH | 5_start_game_to_match | C_vt61D890::AddNote_4195E0 |
+| 2429 | `sub_576120` | 350 | MATCH | 5_start_game_to_match | S576120::Update_576120 |
 | 2430 | `sub_57B420` | 6 | MATCH | 5_start_game_to_match | C_vt629C5C::PickNear_57B420 |
 | 2431 | `sub_580AF0` | 19 | MATCH | 5_start_game_to_match | C_vt629C5C::IsTracked_580AF0 |
 | 2432 | `sub_580950` | 10 | MATCH | 5_start_game_to_match | C_vt629C5C::AddRec_580950 |

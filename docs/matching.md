@@ -1914,3 +1914,18 @@ nine unchanged.
   (0x52B110) leave every priority as it was.
 - Ties from argument pushes (0x4B8FA0 y/x: M_4A1D50(x, y) loads y first) and split pieces (0x4A1500 `this`)
   did not move with any source form tried.
+
+## Lessons from the blk-near run (local agent, 2026-12-18)
+The local agent worked the open WIPs closest first by block distance, one edit per try (every try is in
+build/study/blk_near_log.txt, about 340 lines; the per-function summaries are in the WIP comments).
+Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 functions recorded as no drop.
+- Edits that moved a lot: loop form (0x576120 `while` with the guard in front, 24 -> 2, then MATCH); computing
+  a value in source order before its user (0x53D0E0 `x0` before `cy`, 34 -> 1); inlining the success tail
+  into the success arm (0x5207B0 Lock tail, 31 -> 4); a ternary split into two whole calls (0x588560 40 -> 29);
+  a pointer local for a repeated base, with loop counters scoped per loop (0x5F8DC0 `sb`, 54 -> 39).
+- **A WIP edit can break a MATCH elsewhere in the same TU.** 0x5F3380's do-while resync (blk 17 -> 16) changed
+  0x5F6D60 later in xaudio.cpp (VC5) from 78 to 80 bytes; it was committed after a TU-only check that was
+  misread, and reverted (b9228473). Always run the full `Scripts/match.py` and confirm `[N/N]` before a commit,
+  WIP drops included.
+- A drop with a growing flat count is acceptable for a WIP when blk falls (0x53FE60 switch_ret: 40 -> 28,
+  flat 46 -> 78): blk counts blocks, the flat diff counts every shifted instruction after the first change.

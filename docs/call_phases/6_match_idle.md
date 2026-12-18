@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 760 matched, 59 left to match (56 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 761 matched, 58 left to match (55 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (59)
+## Left to match (58)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -39,7 +39,6 @@
 | 433 | `sub_56B130` | 240 | WIP | 5_start_game_to_match | C_vt6299CC::Update_56B130 |
 | 434 | `sub_55D580` | 240 | WIP | 5_start_game_to_match | V55D580::Update_55D580 |
 | 460 | `sub_575F30` | 240 | WIP | 5_start_game_to_match | C_vt629C5C::Plan_575F30 |
-| 470 | `sub_576120` | 240 | WIP | 5_start_game_to_match | S576120::Update_576120 |
 | 488 | `sub_54FED0` | 240 | WIP | 5_start_game_to_match | C_cluster_5502B0_54FED0::Next_54FED0 |
 | 502 | `sub_47A080` | 669 | WIP | 5_start_game_to_match | C_vt621110::CheckPlacement_47A080 |
 | 534 | `sub_5DE120` | 1 | WIP | 5_start_game_to_match | VisGrid::ExploreRect_5DE120 |
@@ -66,7 +65,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (760)
+## Matched (761)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -489,6 +488,7 @@
 | 467 | `sub_5BF820` | 11882 | MATCH | 5_start_game_to_match | T5BF470::Get_5BF820 |
 | 468 | `sub_408A90` | 960 | MATCH | 5_start_game_to_match | C_vt61CE24::ActionTarget_408A90 |
 | 469 | `sub_409E20` | 960 | MATCH | 5_start_game_to_match | C_vt61C524::Target_409E20 |
+| 470 | `sub_576120` | 240 | MATCH | 5_start_game_to_match | S576120::Update_576120 |
 | 471 | `sub_57C0D0` | 720 | MATCH | 5_start_game_to_match | S57BAC0::Try_57C0D0 |
 | 472 | `sub_412BD0` | 1497 | MATCH | 5_start_game_to_match | C_vt61D890::Order_412BD0 |
 | 473 | `sub_57E250` | 240 | MATCH | 5_start_game_to_match | C_vt629C5C::Assign_57E250 |
