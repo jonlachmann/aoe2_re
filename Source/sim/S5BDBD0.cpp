@@ -96,7 +96,7 @@ public:
     virtual T5BD640Obj* Container_d8();       // +0xD8
 };
 class T5BD640Obst { public: int Collect_49AC80(int player, int type, int mode, int x0, int y0, int x1, int y1, int a8, int a9); };
-class T5BD640Tech { public: short M_5903AB(short id); };
+#include "types/sim/T59C600Tech.h"
 class T5BD640Player {
 public:
     char pad_00[0x78];
@@ -107,7 +107,7 @@ public:
     char pad_a3[0xa8 - 0xa3];
     float* attrs_a8;                          // +0xA8
     char pad_ac[0x102c - 0xac];
-    T5BD640Tech* tech_102c;                   // +0x102C
+    T59C600Tech* tech_102c;                   // +0x102C
 };
 class T5BD640Sel { public: int Has_4ADC60(T5BD640Obj* o); };
 class T5BD640View { public: char Visible_5DB240(int id, int a2); };
