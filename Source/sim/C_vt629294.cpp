@@ -30,13 +30,13 @@ C_vt629294* C_vt629294::D_54C040(int flags)
 #ifndef MATCHED_NATIVE
 int __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
-class T54C060Master { public: char pad_000[0x1fa]; short id_1fa; };
+#include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; int f134; };
 class T54C060Player { public: char pad_00[0x74]; T54C060Type** types_74; };
 class T54C060Unit {
 public:
     char pad_00[8];
-    T54C060Master* master_08;     // +0x08
+    M401930* master_08;     // +0x08
     T54C060Player* owner_0c;      // +0x0C
 };
 class T54BF70Action {
