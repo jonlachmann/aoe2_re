@@ -6136,6 +6136,9 @@ public:
 // re-test is folded away (orig re-tests and recomputes pos - ack), 4 extra
 // frame bytes from the strcpy. Tried goto exit for the all-done scan, `> 0xfff`.
 // WIP: 22 instructions differ (was 83; permute: inlined st = array_1ab4[p] reads; cleaned blank line).
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 25 (baseline), no drop.
+// Tried splitting p=1 declaration before for (25), moving p=1 before announce computation (27),
+// changing p unsigned int -> int (25); guided_search 25 -> 25 (22 -> 22).
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {
