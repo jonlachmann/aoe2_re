@@ -237,7 +237,9 @@ struct TTechPlayer {
 
 class C_TribeTechHelpScreen : public C_vt622060 {
 public:
-    char pad_484[0x7f8 - 0x484];
+    char pad_484_2[0xC];
+    void *f_490;  // +0x490
+    char pad_494[0x364];
     int colCount_7f8;             // +0x7F8
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800
