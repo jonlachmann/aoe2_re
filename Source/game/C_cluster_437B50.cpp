@@ -10,10 +10,7 @@ extern void __cdecl sub_4378C0_G(int, char*, G437B50);
 extern int Get_42F0A0();
 // 0x42F0A0 is called with ecx = comm (thiscall view; the shared definition is
 // a free function, so the native build forwards to it).
-class V437B50Comm {
-public:
-    int Get_42F0A0();
-};
+#include "types/game/V437B50Comm.h"
 #ifdef MATCHED_NATIVE
 int V437B50Comm::Get_42F0A0() { return ::Get_42F0A0(); }
 #endif
@@ -55,10 +52,7 @@ public:
 };
 
 // Comm-object call used to decode a lobby-encoded session name.
-class T42E120 {
-public:
-    void M_42E120(char* name, char* text, int* out, char* buf);
-};
+#include "game/C_global_66451C.hpp"
 
 struct S437B50Comm {
     char pad_00[0x12dc];
@@ -174,7 +168,7 @@ int C_cluster_437B50::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
         strcpy(rec[count_0].password_ff, password);
     if (rec[count_0].name_0[0] == 3 && rec[count_0].name_0[1] == 2)
     {
-        ((T42E120*)g_665378)->M_42E120(name, rec[count_0].text_228,
+        (g_665378)->M_42E120(name, rec[count_0].text_228,
                                        &rec[count_0].field_204, buf);
         rec[count_0].field_200 = 1;
         strcpy(rec[count_0].name_0, buf);
