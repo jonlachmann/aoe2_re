@@ -727,7 +727,7 @@ int C_vt6239A8::ParseText_4C6E50(char* s, char a)
             sub_5FCE14_3(line, (char*)0x64d2b8, s);
         else
             sub_5FCE14_4(line, (char*)0x64d6a4,
-                (char*)(*(int*)((char*)g_6645c4 + 0x24) + 0x187b), s);
+                (char*)(g_6645c4->field_24 + 0x187b), s);
         sub_5FCE14_3(temp, (char*)0x64d2b8, s);
         tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
         slot = slot_str_289fc[slot_depth_2ef8c];
@@ -1357,16 +1357,16 @@ char C_vt6239A8::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
 MATCH_FUNC(0x4C8204)
 void C_vt6239A8::Init_4C8204(int unused)
 {
-    *(int*)((char*)this + 0x2f44c) = -1;
-    *(unsigned char*)((char*)this + 0x2884e) = 1;
+    this->terrain_cur_2f44c = -1;
+    this->use_terrain_2884e = 1;
 }
 
 
 MATCH_FUNC(0x4C8222)
 void C_vt6239A8::Init_4C8222(int unused)
 {
-    *(int*)((char*)this + 0x2f64c) = -1;
-    *(unsigned char*)((char*)this + 0x2884d) = 1;
+    this->connect_cur_2f64c = -1;
+    this->use_connect_2884d = 1;
 }
 #pragma function(strcpy)
 
@@ -1381,13 +1381,13 @@ char C_vt6239A8::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
     int* b = (int*)((char*)this + 0x2f7dc);
     switch (v)
     {
-    case 0: *(int*)((char*)this + 0x26f50) = b[0]; return 1;
-    case 1: *(int*)((char*)this + 0x26f54) = b[0]; return 1;
-    case 2: *(int*)((char*)this + 0x26f58) = b[0]; return 1;
-    case 3: *(int*)((char*)this + 0x26f5c) = b[0]; return 1;
-    case 4: *(int*)((char*)this + 0x26f60) = b[0]; return 1;
-    case 5: *(int*)((char*)this + 0x26f68) = b[0]; return 1;
-    case 6: *(int*)((char*)this + 0x26f64) = b[0]; return 1;
+    case 0: this->cliff_min_count_26f50 = b[0]; return 1;
+    case 1: this->cliff_max_count_26f54 = b[0]; return 1;
+    case 2: this->cliff_min_len_26f58 = b[0]; return 1;
+    case 3: this->cliff_max_len_26f5c = b[0]; return 1;
+    case 4: this->cliff_curliness_26f60 = b[0]; return 1;
+    case 5: this->cliff_spacing_26f68 = b[0]; return 1;
+    case 6: this->cliff_terrain_dist_26f64 = b[0]; return 1;
     default:
         sub_4378C0_2(g_73fe44, (const char*)0x653d04);
         return 1;
@@ -1809,28 +1809,28 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
             return 1;
         }
-        int row = *(int*)((char*)this + 0x23c30);
-        *(int*)((char*)this + 0x23c30) = row + 1;
-        *(int*)((char*)this + 0x2f64c) = row;
+        int row = this->connect_count_23c30;
+        this->connect_count_23c30 = row + 1;
+        this->connect_cur_2f64c = row;
         int i;
         int neg = -1;
         for (i = 0; i < 0x28; i++)
         {
             *(int*)((char*)this + 0x13f8 +
-                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 1;
+                (this->connect_cur_2f64c * 359 + i) * 4) = 1;
             *(int*)((char*)this + 0x15d8 +
-                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0x3f800000;
+                (this->connect_cur_2f64c * 359 + i) * 4) = 0x3f800000;
             *(int*)((char*)this + 0x1498 +
-                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = 0;
+                (this->connect_cur_2f64c * 359 + i) * 4) = 0;
             *(int*)((char*)this + 0x1538 +
-                (*(int*)((char*)this + 0x2f64c) * 359 + i) * 4) = neg;
+                (this->connect_cur_2f64c * 359 + i) * 4) = neg;
         }
         *(int*)((char*)this + 0x2f650 +
-            *(int*)((char*)this + 0x2f64c) * 4) = a1->id_68;
+            this->connect_cur_2f64c * 4) = a1->id_68;
         return 1;
     }
 
-    int row = *(int*)((char*)this + 0x2f64c);
+    int row = this->connect_cur_2f64c;
     if (row < 0)
     {
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
@@ -1844,7 +1844,7 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
         for (j = 0; j < 0x28; j++)
         {
             *(int*)((char*)this + 0x1538 +
-                (*(int*)((char*)this + 0x2f64c) * 359 + j) * 4) =
+                (this->connect_cur_2f64c * 359 + j) * 4) =
                 ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
         }
         return 1;
@@ -1867,7 +1867,7 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
              ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
             *(int*)((char*)this + 0x2f7e0);
         *(int*)((char*)this + 0x1498 +
-            (*(int*)((char*)this + 0x2f64c) * 359 +
+            (this->connect_cur_2f64c * 359 +
              ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
             *(int*)((char*)this + 0x2f7e4);
         break;
@@ -1900,26 +1900,26 @@ char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
     {
         if (a1->id_68 != 0x50)
             return 1;
-        i = *(int*)((char*)this + 0xaa4);
+        i = this->elev_count_aa4;
         int end = *(int*)((char*)this + 0x2f7dc) + i;
-        *(int*)((char*)this + 0x2f4b4) = i;
-        *(int*)((char*)this + 0xaa4) = end;
-        *(int*)((char*)this + 0x2f4b8) = end;
-        for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+        this->elev_first_2f4b4 = i;
+        this->elev_count_aa4 = end;
+        this->elev_last_2f4b8 = end;
+        for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
         {
-            *(int*)((char*)this + i * 0x18 + 0x15c) = *(int*)((char*)this + 0x14);
-            *(int*)((char*)this + i * 0x18 + 0x160) = i - *(int*)((char*)this + 0x2f4b4) + 1;
+            *(int*)((char*)this + i * 0x18 + 0x15c) = this->width;
+            *(int*)((char*)this + i * 0x18 + 0x160) = i - this->elev_first_2f4b4 + 1;
             if (*(int*)((char*)this + i * 0x18 + 0x160) > 7)
                 *(int*)((char*)this + i * 0x18 + 0x160) = 7;
             *(int*)((char*)this + i * 0x18 + 0x164) = 1;
-            *(int*)((char*)this + i * 0x18 + 0x168) = (i == *(int*)((char*)this + 0x2f4b4)) + 1;
-            *(int*)((char*)this + i * 0x18 + 0x16c) = i - *(int*)((char*)this + 0x2f4b4);
+            *(int*)((char*)this + i * 0x18 + 0x168) = (i == this->elev_first_2f4b4) + 1;
+            *(int*)((char*)this + i * 0x18 + 0x16c) = i - this->elev_first_2f4b4;
             *(int*)((char*)this + i * 4 + 0x2f4bc) = 0;
         }
         return 1;
     }
 
-    if (*(int*)((char*)this + 0x2f4b4) >= 0 && *(int*)((char*)this + 0x2f4b8) >= 0)
+    if (this->elev_first_2f4b4 >= 0 && this->elev_last_2f4b8 >= 0)
     {
         switch (a1->id_68 - 0x13)
         {
@@ -1927,7 +1927,7 @@ char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         {
             if (*(int*)((char*)this + 0x2f7dc) > 0)
             {
-                    for (i = *(int*)((char*)this + 0x2f4b4) + 1; i < *(int*)((char*)this + 0x2f4b8); i++)
+                    for (i = this->elev_first_2f4b4 + 1; i < this->elev_last_2f4b8; i++)
                     *(int*)((char*)this + i * 0x18 + 0x168) =
                         *(int*)((char*)this + 0x2f7dc);
             }
@@ -1935,34 +1935,34 @@ char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         }
         case 0:
         {
-            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+            for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 0x18 + 0x170) =
                     ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
             return 1;
         }
         case 26:
         {
-            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+            for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 0x18 + 0x164) =
                     *(int*)((char*)this + 0x2f7dc);
             return 1;
         }
         case 55:
         {
-            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+            for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 0x18 + 0x15c) =
                     *(int*)((char*)this + 0x2f7dc);
             return 1;
         }
         case 56:
         {
-            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+            for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 4 + 0x2f4bc) = 1;
             return 1;
         }
         case 57:
         {
-            for (i = *(int*)((char*)this + 0x2f4b4); i < *(int*)((char*)this + 0x2f4b8); i++)
+            for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 4 + 0x2f4bc) = 2;
             return 1;
         }
