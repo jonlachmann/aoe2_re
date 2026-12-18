@@ -52,7 +52,7 @@ void C_vt6213C0::Load_47FE40(int fd)
                 sub_4BE980(fd, &b, 1);
                 t->elev = b;
                 t->f00 = (short)((y + x) * tileW_8eb4);
-                t->f02 = (short)((y - x) * tileH_8eb2 - t->elev * *(short*)((char*)this + 0x8eb6));
+                t->f02 = (short)((y - x) * tileH_8eb2 - t->elev * this->f_8eb6);
                 if (g_6611fc < 10.65f) {
                     sub_4BE980(fd, &b, 1);
                     sub_4BE980(fd, &b, 1);
