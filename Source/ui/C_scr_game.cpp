@@ -443,6 +443,10 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // stores go through `{ G4D70Btn* b = f_1074[N]; ... }`; f_1750/f_1754 back in
 // field order. Left: the fp1 store at 0x4D7AE1, the f_116c->f_dc re-tests, the
 // dropped 0x42D580 dead store and two late rr picks.
+// blk-near 2026-12-18: 7 tries + cached guided_search (no improvement), best blk 23 (baseline), no drop.
+// Tried replace fp1/vv with direct assignment (44), swap vv/fp1 decl order (25), keep vv remove fp1 direct store (39),
+// split vv decl/assign (25), split fp1 decl/assign (25), direct store with split vv (39), keep fp1 remove vv (43);
+// guided_search 23 -> 23.
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
