@@ -143,17 +143,7 @@ void C_vt61DA40::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
     virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); \
     virtual void p##7();
 struct C_vt61DA40_InitUnit { char pad_00[0x18]; int field_18; };
-class C_vt61DA40_Init {
-public:
-    V41A210_S8(a) V41A210_S8(b)                    // +0x00..+0x3C
-    virtual void SetGraphic_40(int g);             // +0x40
-    V41A210_S8(c) V41A210_S8(d) V41A210_S8(e) V41A210_S8(f) V41A210_S8(g)
-    V41A210_S8(h) V41A210_S8(i) V41A210_S8(j) V41A210_S8(k) V41A210_S8(l)
-    V41A210_S8(m) V41A210_S8(n) V41A210_S8(o) V41A210_S8(p) V41A210_S8(q)
-    virtual void r0(); virtual void r1(); virtual void r2(); virtual void r3();
-    virtual void r4();                             // +0x44..+0x234
-    virtual void* NewSprite_238();                 // +0x238
-};
+#include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
 MATCH_FUNC(0x41A210)
@@ -165,9 +155,9 @@ int C_vt61DA40::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     field_a4 = 0;
     SetSleep_52C190(0);
     if (!field_18) {
-        field_18 = ((C_vt61DA40_Init*)this)->NewSprite_238();
+        field_18 = ((C_vt627094*)this)->NewSprite_238();
         field_10 = 0;
-        ((C_vt61DA40_Init*)this)->SetGraphic_40(((C_vt61DA40_InitUnit*)field_08)->field_18);
+        ((C_vt627094*)this)->SetGraphic_52A380(((C_vt61DA40_InitUnit*)field_08)->field_18);
     }
 #endif
     return 1;
