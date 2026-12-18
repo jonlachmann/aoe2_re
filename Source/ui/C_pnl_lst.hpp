@@ -10,6 +10,7 @@
 
 class T51E7F0Entry;
 
+class C_cluster_4B8B20;
 class C_pnl_lst : public C_vt621F6C {
 public:
     virtual void SetTextArray_F4(int a1, int a2);  // slot +0x0F4
@@ -38,7 +39,9 @@ public:
     char pad_120[0x138 - 0x120];  // +0x120..+0x138
     int textColor_138;                // +0x138 text colour (0x4D6B20)
     int shadowColor_13c;                // +0x13C shadow colour
-    char pad_140[0x150 - 0x140];  // +0x140..+0x150
+    char pad_140_2[0x8];
+    C_cluster_4B8B20 *f_148;  // +0x148
+    int f_14c;  // +0x14C
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
     int field_154;                // +0x154
@@ -54,7 +57,10 @@ public:
     unsigned char frameColor_170;      // +0x170
     char pad_171[0x174 - 0x171];  // +0x171..+0x174
     int bulkAdd_174;                // +0x174 bulk-add (no redraw) flag
-    char pad_178[0x188 - 0x178];  // +0x178..+0x188
+    char pad_178_2[0x4];
+    int f_17c;  // +0x17C
+    int f_180;  // +0x180
+    int f_184;  // +0x184
     int bevelType_188;                // +0x188
     unsigned char bevelColor0_18c;      // +0x18C
     unsigned char bevelColor1_18d;      // +0x18D
