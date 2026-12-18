@@ -110,10 +110,7 @@ public:
     void Paint_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
                   unsigned short a6, char a7, int a8, int a9);
 };
-class S5EC700 {
-public:
-    void Clear_5EC700();
-};
+#include "types/ui/TZoneMapData.h"
 // ---- owned +0x1C44/+0x1C48 types live in ui/C_vt623920.hpp ----
 
 // The class destructor (0x4C3B60). Helper name carries the address suffix so
@@ -182,7 +179,7 @@ char C_vt623920::Generate_4C3C20()
         S4C3Row* p = &rows_3c[i];
         PlaceRow_4C3CD0(p);
     }
-    ((S5EC700*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
+    ((TZoneMapData*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
     return 1;
 }
 #pragma function(memset)
