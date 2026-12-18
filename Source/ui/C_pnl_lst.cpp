@@ -1177,7 +1177,7 @@ void C_pnl_lst::Draw_4B6330()
                     goto done;
                 locked = 1;
             }
-            int h = *(int*)&field_158;
+            int h = field_158;
             if (field_19c > 0)
                 h += field_19c * 2 - 1;
             int x = x_0c + 4;
@@ -1725,28 +1725,26 @@ extern void* __cdecl sub_5F8F60(unsigned int a1);
 // (A batched run once "matched" with separate ints in order c,d,b,a: VC6's cl
 // carries state across TUs in one invocation, so re-check single TUs.)
 struct R4BBAE0 { int l, t, r, b; };
-// NOTE: +0x15C is written here as a pointer while 0x4B3760 writes a byte at the
-// same offset; the two proofs conflict and +0x15C is accessed by raw offset.
 MATCH_FUNC(0x4BBAE0)
 void C_pnl_lst::SetBackgroundShape_4BBAE0(int a1, int a2)
 {
-    T51E7F0Entry* old = *(T51E7F0Entry**)((char*)this + 0x15c);
+    T51E7F0Entry* old = bgShape_15c;
     if (old != 0)
     {
         old->Dtor_51EAE0();
         sub_5F90B0(old);
-        *(void**)((char*)this + 0x15c) = 0;
-        *(short*)((char*)this + 0x160) = 0;
-        *(short*)((char*)this + 0x162) = 0;
+        bgShape_15c = 0;
+        bgTileW_160 = 0;
+        bgTileH_162 = 0;
     }
     if (a2 != -1 || (a1 != 0 && *(char*)a1 != 0))
     {
         R4BBAE0 rc;
         T51E7F0Entry* entry = new T51E7F0Entry((char*)a1, a2);
-        *(void**)((char*)this + 0x15c) = entry;
+        bgShape_15c = entry;
         entry->FrameRect_51EB90(&rc.t, &rc.b, &rc.l, &rc.r, 0);
-        *(short*)((char*)this + 0x160) = (short)(rc.l - rc.t + 1);
-        *(short*)((char*)this + 0x162) = (short)(rc.r - rc.b + 1);
+        bgTileW_160 = (short)(rc.l - rc.t + 1);
+        bgTileH_162 = (short)(rc.r - rc.b + 1);
     }
 }
 

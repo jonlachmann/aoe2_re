@@ -8,6 +8,8 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
+class T51E7F0Entry;
+
 class C_pnl_lst : public C_vt621F6C {
 public:
     virtual void SetTextArray_F4(int a1, int a2);  // slot +0x0F4
@@ -40,14 +42,11 @@ public:
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
     int field_154;                // +0x154
-    unsigned char field_158;      // +0x158
-    unsigned char field_159;      // +0x159
-    unsigned char field_15a;      // +0x15A
-    unsigned char field_15b;      // +0x15B
-    unsigned char field_15c;      // +0x15C
-    unsigned char field_15d;      // +0x15D
-    char pad_15e[0x160 - 0x15e];  // +0x15E..+0x160
-    int displayMode_160;                // +0x160 display mode
+    int field_158;                // +0x158 (int: 0x4B5DD0/0x4B6330 read it as the row height, 0x4BBD30 stores it)
+    T51E7F0Entry* bgShape_15c;    // +0x15C background shape (0x4BBAE0; pnl_txt's field)
+    short bgTileW_160;            // +0x160 shape tile width
+    short bgTileH_162;            // +0x162 shape tile height
+    enum { kNames_158_0, kNames_158_1 };   // keeps the C1 name count of the old +0x158..+0x160 byte views
     int bgMode_164;                // +0x164
     unsigned char fillColor_168;      // +0x168
     char pad_169[0x16c - 0x169];  // +0x169..+0x16C
