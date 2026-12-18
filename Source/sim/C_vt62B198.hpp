@@ -25,28 +25,12 @@ struct SObjType98 {
     char pad54[0xc4 - 0x54];
     float fc4;              // +0xc4
 };
-struct SObj98 {
-    char pad0[4];
-    int id_4;               // +0x04
-    SObjType98* type_8;     // +0x08
-    SPlayer98* owner_c;     // +0x0c
-    char pad10[0x30 - 0x10];
-    float f30;              // +0x30
-    char pad34[4];
-    float x_38;             // +0x38
-    float y_3c;             // +0x3c
-    char pad40[0x48 - 0x40];
-    unsigned char state_48; // +0x48
-    char pad49[0xa4 - 0x49];
-    float fa4;              // +0xa4
-    char pada8[0x21d - 0xa8];
-    char f21d;              // +0x21d
-};
+#include "app/C_vt61CE24.hpp"   // folded: SObj98
 struct STile98 {            // 28 bytes
     char pad0[0xd];
     unsigned char count_d;  // +0x0d
     char pade[0x14 - 0xe];
-    SObj98** objs_14;       // +0x14
+    C_vt61CE24** objs_14;       // +0x14
     char pad18[4];
 };
 struct SMap98 {
@@ -78,7 +62,7 @@ class SObjList98 { public: SObjB98* Find_5EA420(int id); };
 class T47A080 {
 public:
     char Check_47A080(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
-                      char a8, char a9, char a10, SObj98* skip, char mode);
+                      char a8, char a9, char a10, C_vt61CE24* skip, char mode);
 };
 
 // Type 70 (creatable, type byte 0x46) master object record (vtable 0x62B198),
@@ -128,6 +112,6 @@ public:
     void Mul_598700(float v, int id);
     void Write_598850(int a1);
     char Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
-                      char a8, char a9, char a10, SObj98* skip, char mode);
+                      char a8, char a9, char a10, C_vt61CE24* skip, char mode);
     C_vt62B198* D_597A20(int flags);   // 0x597A20 scalar deleting dtor
 };

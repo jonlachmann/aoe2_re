@@ -1,4 +1,5 @@
 #include "C_vt62B198.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 
 #ifndef MATCHED_NATIVE
@@ -502,7 +503,7 @@ void C_vt62B198::Save_5988C0(int fd)
 // no footprint, else the base result.
 MATCH_FUNC(0x598B10)
 char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
-                              char a8, char a9, char a10, SObj98* skip, char mode)
+                              char a8, char a9, char a10, C_vt61CE24* skip, char mode)
 {
     SMap98* map = player->world_8c->map_34;
     char res = ((T47A080*)this)->Check_47A080(player, x, y, out, a5, a6, a7, a8, a9, 0, skip, 0);
@@ -536,22 +537,22 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
                 STile98* tile = &map->rows_8e8c[ty][x0];
                 for (short tx = x0; tx <= x1; tile++, tx++) {
                     for (int i = 0; i < tile->count_d; i++) {
-                        SObj98* obj = tile->objs_14[i];
+                        C_vt61CE24* obj = tile->objs_14[i];
                         if (obj == skip)
                             continue;
-                        if (obj->state_48 >= 7)
+                        if (obj->object_state_48 >= 7)
                             continue;
-                        SObjType98* t = obj->type_8;
+                        SObjType98* t = ((SObjType98*)obj->master_08);
                         if (t->f53 == 1)
                             continue;
                         unsigned char kind = t->kind_4;
-                        if (kind == 0x50 && t->class_16 != 0x33 && t->class_16 != 0x36 && obj->f21d)
+                        if (kind == 0x50 && t->class_16 != 0x33 && t->class_16 != 0x36 && ((C_vt627428*)obj)->field_21D)
                             continue;
                         if (mode == 1) {
                             if (kind == 0x46)
                                 continue;
                         } else if (mode == 2) {
-                            if (kind == 0x46 && obj->fa4 > 0.0f)
+                            if (kind == 0x46 && obj->field_A4 > 0.0f)
                                 continue;
                         }
                         float orx = t->rx_34;
@@ -560,17 +561,17 @@ char C_vt62B198::Check_598B10(SPlayer98* player, float x, float y, int* out, int
                         if (t->id_10 == 0x3b || (orz == 0.0f && kind == 0x50 && t->id_10 != 0x32))
                             orz = 1.0f;
                         if (orx > 0.0f && ory > 0.0f && orz > 0.0f && height_3c > 0.0f) {
-                            float dx = obj->x_38 - x;
-                            float dy = obj->y_3c - y;
+                            float dx = obj->world_x_38 - x;
+                            float dy = obj->world_y_3c - y;
                             if (dy < 0.0f)
                                 dy = -dy;
                             if (dx < 0.0f)
                                 dx = -dx;
                             if (dx < orx + w && ory + h > dy) {
                                 if (out)
-                                    *out = obj->id_4;
+                                    *out = obj->id_04;
                                 if (g_6645c4->gameMode_1D8 == 7) {
-                                    SObjB98* o = ((SObjList98*)g_6645c4->world_41C)->Find_5EA420(obj->id_4);
+                                    SObjB98* o = ((SObjList98*)g_6645c4->world_41C)->Find_5EA420(obj->id_04);
                                     int idx = g_6645c4->field_424;
                                     if (idx != -1 && o->type_8->kind_4 >= 0x46
                                         && o->CanUse_537330(g_6645c4->CurrentPlayer_41F840(), idx, 0) == 1)

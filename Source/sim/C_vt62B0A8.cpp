@@ -1,4 +1,5 @@
 #include "C_vt62B0A8.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt62B198.hpp"
 
 void __cdecl sub_4BE980(int fd, char* buf, int n);
@@ -436,7 +437,7 @@ int C_vt62B0A8::M_597210(int a1, int a2, int a3, int a4)
 // 0x1B objects. Returns 6 (*out = blocking id), the base result, or 0.
 MATCH_FUNC(0x597230)
 char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
-                            char a8, char a9, char a10, SObj98* skip, char mode)
+                            char a8, char a9, char a10, C_vt61CE24* skip, char mode)
 {
     SMap98* map = player->world_8c->map_34;
     if (cls_16 == 0x36 || cls_16 == 0x33)
@@ -468,32 +469,32 @@ char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int
         STile98* tile = &map->rows_8e8c[ty][x0];
         for (short tx = x0; tx <= x1; tile++, tx++) {
             for (int i = 0; i < tile->count_d; i++) {
-                SObj98* obj = tile->objs_14[i];
+                C_vt61CE24* obj = tile->objs_14[i];
                 if (obj == skip)
                     continue;
-                if (obj->state_48 >= 7)
+                if (obj->object_state_48 >= 7)
                     continue;
-                if (id_10 == 0x32 && obj->type_8->kind_4 >= 0x1e && obj->type_8->fc4 > 0.0f)
+                if (id_10 == 0x32 && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
-                if (cls_16 == 0x27 && obj->type_8->class_16 == 0x1b && obj->owner_c == player)
+                if (cls_16 == 0x27 && ((SObjType98*)obj->master_08)->class_16 == 0x1b && ((SPlayer98*)obj->owner_0c) == player)
                     continue;
-                if (obj->type_8->kind_4 == 0x50 && obj->type_8->class_16 != 0x33
-                    && obj->type_8->class_16 != 0x36 && obj->f21d) {
-                    if (!player->V1C(obj->owner_c->id_9c))
+                if (((SObjType98*)obj->master_08)->kind_4 == 0x50 && ((SObjType98*)obj->master_08)->class_16 != 0x33
+                    && ((SObjType98*)obj->master_08)->class_16 != 0x36 && ((C_vt627428*)obj)->field_21D) {
+                    if (!player->V1C(((SPlayer98*)obj->owner_0c)->id_9c))
                         continue;
-                    if (!obj->owner_c->V1C(player->id_9c))
+                    if (!((SPlayer98*)obj->owner_0c)->V1C(player->id_9c))
                         continue;
                 }
-                if (obj->type_8->kind_4 >= 0x1e && obj->state_48 == 2 && obj->type_8->fc4 > 0.0f) {
-                    if (player->V1C(obj->owner_c->id_9c) && obj->owner_c->V1C(player->id_9c))
+                if (((SObjType98*)obj->master_08)->kind_4 >= 0x1e && obj->object_state_48 == 2 && ((SObjType98*)obj->master_08)->fc4 > 0.0f) {
+                    if (player->V1C(((SPlayer98*)obj->owner_0c)->id_9c) && ((SPlayer98*)obj->owner_0c)->V1C(player->id_9c))
                         continue;
-                    if (obj->owner_c->id_9c == 0)
+                    if (((SPlayer98*)obj->owner_0c)->id_9c == 0)
                         continue;
                 }
-                SObjType98* t = obj->type_8;
+                SObjType98* t = ((SObjType98*)obj->master_08);
                 if (t->f53 == 1)
                     continue;
-                if (t->class_16 == 0xf && obj->f30 <= 1.0f)
+                if (t->class_16 == 0xf && obj->hp_30 <= 1.0f)
                     continue;
                 float orz = t->rz_3c;
                 float orx = t->rx_34;
@@ -502,15 +503,15 @@ char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int
                     orz = 1.0f;
                 if (orx > 0.0f && ory > 0.0f) {
                     if (orz > 0.0f || t->id_10 == 0x32 || t->id_10 == 0x3b) {
-                        float dx = obj->x_38 - x;
-                        float dy = obj->y_3c - y;
+                        float dx = obj->world_x_38 - x;
+                        float dy = obj->world_y_3c - y;
                         if (dy < 0.0f)
                             dy = -dy;
                         if (dx < 0.0f)
                             dx = -dx;
                         if (dx < orx + w && ory + h > dy) {
                             if (out)
-                                *out = obj->id_4;
+                                *out = obj->id_04;
                             return 6;
                         }
                     }
@@ -675,11 +676,11 @@ public:
     V5976(28) V5976(29) V5976(2a) V5976(2b) V5976(2c) V5976(2d) V5976(2e) V5976(2f)
     V5976(30) V5976(31) V5976(32) V5976(33) V5976(34) V5976(35)
 #undef V5976
-    virtual SObj98* Target_D8();                  // +0xD8
+    virtual C_vt61CE24* Target_D8();                  // +0xD8
     void Move_492350(int x0, int y0, int x1, int y1);
 };
 MATCH_FUNC(0x597680)
-char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, SObj98* self, SObj98* skip)
+char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip)
 {
     SMap98* map = player->world_8c->map_34;
     char hit = 0;
@@ -701,35 +702,35 @@ char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, SObj98* self,
         STile98* tile = &map->rows_8e8c[ty][x0];
         for (short tx = x0; tx <= x1; tile++, tx++) {
             for (int i = 0; i < tile->count_d; i++) {
-                SObj98* obj = tile->objs_14[i];
+                C_vt61CE24* obj = tile->objs_14[i];
                 if (obj == self || obj == skip)
                     continue;
-                if (obj->state_48 >= 7)
+                if (obj->object_state_48 >= 7)
                     continue;
-                if (id_10 == 0x32 && obj->type_8->kind_4 >= 0x1e && obj->type_8->fc4 > 0.0f)
+                if (id_10 == 0x32 && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
-                if (obj->type_8->kind_4 == 0x50 && obj->f21d) {
-                    if (!player->V1C(obj->owner_c->id_9c))
+                if (((SObjType98*)obj->master_08)->kind_4 == 0x50 && ((C_vt627428*)obj)->field_21D) {
+                    if (!player->V1C(((SPlayer98*)obj->owner_0c)->id_9c))
                         continue;
-                    if (!obj->owner_c->V1C(player->id_9c))
+                    if (!((SPlayer98*)obj->owner_0c)->V1C(player->id_9c))
                         continue;
                 }
-                SObjType98* t = obj->type_8;
+                SObjType98* t = ((SObjType98*)obj->master_08);
                 if (t->f53 == 1)
                     continue;
                 if (!(t->rx_34 > 0.0f) || !(t->ry_38 > 0.0f))
                     continue;
                 if (!(t->rz_3c > 0.0f) && t->id_10 != 0x32 && t->id_10 != 0x3b)
                     continue;
-                float dx = obj->x_38 - x;
-                float dy = obj->y_3c - y;
+                float dx = obj->world_x_38 - x;
+                float dy = obj->world_y_3c - y;
                 if (dy < 0.0f)
                     dy = -dy;
                 if (dx < 0.0f)
                     dx = -dx;
                 if (dx < w && dy < h) {
-                    if (((T597680Obj*)obj)->Target_D8() != self && obj->type_8->kind_4 >= 0x1e
-                        && obj->state_48 == 2)
+                    if (((T597680Obj*)obj)->Target_D8() != self && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e
+                        && obj->object_state_48 == 2)
                         ((T597680Obj*)obj)->Move_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
                                                         (int)(w + x + 1.0f), (int)(h + y + 1.0f));
                     hit = 1;
