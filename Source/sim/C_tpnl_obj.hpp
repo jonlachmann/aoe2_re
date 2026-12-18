@@ -40,7 +40,7 @@ public:
     char pad_108[0xba];
     short w1c2;                   // +0x1C2 icon frame offset
 };
-class O5AADMap { public: unsigned char Terrain_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"
 class O5AADWld { public: char pad_0[0x8ece]; char b8ece; };
 class O5AADObj;
 class O5AADGm { public: char pad_0[0x34]; O5AADWld* f34; O5AADObj* Get_5EA420(int id); };
@@ -56,7 +56,7 @@ public:
     char pad_0[0x78];
     O5AADList* f78; // 0x78
     char pad_7c[0xc];
-    O5AADMap* f88; // 0x88
+    VisGrid* f88; // 0x88
     O5AADGm* f8c; // 0x8c
     char pad_90[8];
     char* f98; // 0x98 name

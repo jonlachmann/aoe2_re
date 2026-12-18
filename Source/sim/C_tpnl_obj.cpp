@@ -2094,7 +2094,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
     }
     if (player_850 && obj_854 && obj_854->owner_0c != player_850 && obj_854->master_08->w10 != 0x2d && obj_854->master_08->w10 != 0x54
         && player_850->f8c->f34->b8ece
-        && player_850->f88->Terrain_5DDB50((int)obj_854->world_x_38, (int)obj_854->world_y_3c) != 0xf) {
+        && player_850->f88->Get_5DDB50((int)obj_854->world_x_38, (int)obj_854->world_y_3c) != 0xf) {
         O5AADObj* o = obj_854;
         if (o->master_08->b4 < 0x32 || !o->b160 || !(g_O5AAD_772210 & o->f15c)) {
             player_850->Select_4AD860(o);
