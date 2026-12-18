@@ -230,6 +230,11 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // logic-check 2026-12-16: imms 0x478 vs 0x474 = codegen: frame size, ours one dword slot fewer
 // WIP: 510 instructions differ (was 541; permute: restored original nidx/nc and xlo/xhi order and repaired invalid add-block cost/v swap; kept valid idx-before-heap and g-before-step order; cleaned neutral y decl order, compound expands, parens, fp2/fp3 temps, and mask comm). Left: register/scheduling differences.
 // WIP: 500 instructions differ (was 510; permute: kept iter/field increment swap, xlo/xhi decl order, and hc-before-ex order for gain; removed neutral tmp1 temp, restored ii increment and field postincrement). Left: register/scheduling differences.
+// slots 2026-12-18 (orig frame 0x478, ours 0x474): the original increments
+// field_ce630 right before the heap pop and iter at the end of the outer loop
+// (the permuter's swap; restoring it: 446 -> 455) and stores iter = 0 as an
+// immediate before the sqrt (iter never in a register; ours gets an ebx piece at
+// prio -7, `int iter = 0` before d: 449). The missing dword not found yet.
 WIP_FUNC(0x4A83B0)
 unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_4A83B0* u, float r,
                                       int target, float* len, int a9, int a10,

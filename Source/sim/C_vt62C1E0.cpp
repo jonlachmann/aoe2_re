@@ -5488,6 +5488,12 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 57);
 // direct returns merged/shifted fail block (49/72 instr), keeping fail + direct count (60),
 // only second Load direct (60); fail block placement stays at end vs orig early.
+// slots 2026-12-18: frame size equal; orig slots (pre-push) 0 {count, names ptr},
+// 4 {dup +6, anyHuman +7}, 8 {map ptr, cflag ptr}, 0xC {nextId, p}, 0x10 saved,
+// 0x14 {idx, speed}, 0x18 team ptr, 0x1C k, 0x20 colour ptr, 0x24 ptype, 0x28 s+1.
+// Ours swaps count/nextId and the two bytes and has k/colour/ptype/idx/p at
+// 0x14..0x24. Separate names per loop (k, ptype, p) change nothing (separate webs);
+// dup loop on j: 236; nextId = 0 after count: 58; nextId++ split: 78. Still 57.
 WIP_FUNC(0x5B88C0)
 int C_vt62C1E0::LaunchGame_5B88C0(int a1)
 {

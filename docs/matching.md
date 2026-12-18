@@ -2040,3 +2040,22 @@ force over which variable each loop uses or the order of independent increments.
   target, then `grep | uniq -c`) shows which locals need more or fewer refs; for chained float corner
   assignments (`t = x2 = E; x1 = t;`) the direction of the chain decides which of the pair gets the
   propagated refs (0x532030, 168 -> 114 by flipping chains in setup and ring).
+- **Address-taken locals at function scope block slot sharing (0x596FC0, frame 0x24 -> 0x14).** The
+  ToScreen output shorts `x0..y3` were declared at function scope after the part loop (`if (!outline)
+  return; short x0, ...`); an address-taken local overlaps its whole scope, so the loop's n/save/i and
+  the part offset could not share their slots and the frame param's home was not reused. Moving the
+  outline into `if (outline) { short x0, ...; }` gave the original's 0x14 frame and the frame-home
+  reuse in one edit (153 -> 147). Check every address-taken local's scope before blaming registers.
+- **Renaming a loop variable does not move slots when the uses are separate webs (0x5B88C0).** Giving
+  the p-loop's k, the anyHuman loop's ptype or the s-loop's p their own names changed nothing (16
+  combinations, all blk 57): C2 already splits them into separate webs, and the slot list counts each
+  web's memory refs only. Variable reuse moves slots only where it merges webs (shared counters whose
+  live ranges touch, as in 0x5D3320/0x4C33C0).
+- **Permuter "increment swaps" can be unfaithful and still score better.** 0x4A83B0's permuter had
+  moved `field_ce630++` to the loop end and `iter++` after the heap pop; the original does the reverse
+  (`inc` of +0xCE630 right before the pop, `iter++` at the loop end). Restoring it cost 9 blk because
+  the real lever (iter in memory with no register piece, one dword more frame) is still missing; check
+  increments against the binary before trusting a permuter comment.
+- A quick slot map from match.py's side-by-side output (track push depth on both columns, pair the
+  `[esp+X]` operands of aligned lines) gives the orig -> ours slot table without a separate disassembler;
+  noisy where alignment is poor, but enough to see swapped pairs (count/nextId, the two bytes).
