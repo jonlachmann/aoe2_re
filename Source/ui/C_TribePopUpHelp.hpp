@@ -193,7 +193,10 @@ public:
     int have_focus_78;                 // +0x78
     char pad_7c[0x84 - 0x7c];
     int just_drawn_84;                 // +0x84
-    char pad_88[0xf4 - 0x88];
+    char pad_88_2[0x4];
+    int f_8c;  // +0x8C aka field_8c
+    char pad_90[0x63];
+    unsigned char f_f3;  // +0xF3 aka field_f3
     unsigned char fill_bg_f4;       // +0xF4
     char pad_f5[0xf8 - 0xf5];
     int field_f8;                 // +0xF8
