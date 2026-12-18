@@ -1333,7 +1333,7 @@ class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "types/engine-late/C_cluster_524360.h"
 class T5E48C0Player { public: void M_4AC140(int fd); };
 class T5E48C0Sim { public: void Load_43A4E0(int fd); };
-class T5E48C0Path { public: void Load_4A7440(int fd); };
+#include "types/gfx/PList_4A7900.h"
 #include "types/game/C_cluster_42E2F0.h"
 class T5E48C0Obstr { public: void Terrain_49B5E0(); };
 class C_global_66451C;
@@ -1474,7 +1474,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
     for (i = 0; i < n; i++) {
         TWorldPath* p = AddPath_5EACE0();
         if (p)
-            ((T5E48C0Path*)p)->Load_4A7440(fd);
+            ((PList_4A7900*)p)->Load_4A7440(fd);
     }
     int mx = -1;
     for (TWorldPath* q = path_head_19c; q != (TWorldPath*)&path_head_19c; q = q->next_00) {
