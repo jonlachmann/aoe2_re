@@ -79,15 +79,8 @@ class T422A80Chat {
 public:
     void Chat_422A80(int from, char* text, int a3, int a4);
 };
-class T40E270Str {
-public:
-    char* Str_40E270(int id);
-    int Get_40E2A0();
-};
-class T42A6E0Send {
-public:
-    void Send_42A6E0(int from, char* to, char* text);
-};
+#include "app/C_cluster_40E1C0.hpp"
+#include "types/game/C_cluster_42A6A0.h"
 class T7409F4World {
 public:
     char pad_00[0x48];
@@ -98,14 +91,11 @@ public:
 
 // 0x54DF30 — global-object no-argument forwarder.
 extern char* g_7409E0;
-class T581340 {
-public:
-    void Form_581340();
-};
+#include "types/sim/C_cluster_57E250.h"
 MATCH_FUNC(0x54DF30)
 void __cdecl sub_54DF30()
 {
-    (((T581340*)ADDR(g_7409E0)))->Form_581340();
+    (((C_cluster_57E250*)ADDR(g_7409E0)))->Form_581340();
 }
 
 // 0x54DF40 — AI rule action (once per tick): queue id in the build list
@@ -250,7 +240,7 @@ MATCH_FUNC(0x54E2B0)
 void __cdecl sub_54E2B0(int id)
 {
 #ifndef MATCHED_NATIVE
-    ((T422A80Chat*)g_664524)->Chat_422A80(*(int*)(g_7409EC + 0x98), ((T40E270Str*)g_7409F0)->Str_40E270(id), -1, 0);
+    ((T422A80Chat*)g_664524)->Chat_422A80(*(int*)(g_7409EC + 0x98), ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id), -1, 0);
 #endif
 }
 
@@ -307,7 +297,7 @@ void __cdecl sub_54E3C0(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, ((T40E270Str*)g_7409F0)->Str_40E270(id));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
 #endif
 }
 
@@ -321,7 +311,7 @@ void __cdecl sub_54E420(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 
@@ -347,7 +337,7 @@ void __cdecl sub_54E4B0(int id)
                 to[i] = 'Y';
         }
     }
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, ((T40E270Str*)g_7409F0)->Str_40E270(id));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
 #endif
 }
 
@@ -372,7 +362,7 @@ void __cdecl sub_54E580(int id)
                 to[i] = 'Y';
         }
     }
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 
@@ -397,7 +387,7 @@ void __cdecl sub_54E680(int id)
                 to[i] = 'Y';
         }
     }
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, ((T40E270Str*)g_7409F0)->Str_40E270(id));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
 #endif
 }
 
@@ -422,7 +412,7 @@ void __cdecl sub_54E750(int id)
                 to[i] = 'Y';
         }
     }
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 #pragma function(memset)
@@ -483,7 +473,7 @@ void __cdecl sub_54EBD0(int id, int kind)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((T40E270Str*)g_7409F0)->Get_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
             id = -1;
         else
             id = g_740B00[i].value;
@@ -536,7 +526,7 @@ void __cdecl sub_54DE00(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((T40E270Str*)g_7409F0)->Get_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
             return;
         id = g_740B00[i].value;
         if (id == -1)
@@ -574,7 +564,7 @@ void __cdecl sub_54E850(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((T40E270Str*)g_7409F0)->Get_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
             return;
         id = g_740B00[i].value;
         if (id == -1)
@@ -588,7 +578,7 @@ void __cdecl sub_54E850(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, ((T40E270Str*)g_7409F0)->Str_40E270(v));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(v));
 #endif
 }
 
@@ -616,7 +606,7 @@ void __cdecl sub_54E9D0(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((T40E270Str*)g_7409F0)->Get_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
             return;
         id = g_740B00[i].value;
         if (id == -1)
@@ -630,7 +620,7 @@ void __cdecl sub_54E9D0(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    ((T42A6E0Send*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(v, g_7409F8, 0x100));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_6645c4->GetString_41C920(v, g_7409F8, 0x100));
 #endif
 }
 #pragma function(memset)
@@ -816,7 +806,7 @@ MATCH_FUNC(0x54F000)
 void __cdecl sub_54F000(int id)
 {
 #ifndef MATCHED_NATIVE
-    sub_4108A0(g_7409DC, "%s", ((T40E270Str*)g_7409F0)->Str_40E270(id));
+    sub_4108A0(g_7409DC, "%s", ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
 #endif
 }
 
@@ -984,7 +974,7 @@ void __cdecl sub_54F200(int id, int v)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((T40E270Str*)g_7409F0)->Get_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
             id = -1;
         else
             id = g_740B00[i].value;
@@ -998,17 +988,14 @@ done:
 
 // 0x54F320 — AI rule action: kinds 0x8F/0xDA/0xDB go to 0x58E030 as 5/3/4,
 // everything else to the AI object at g_7409E0 (0x579660).
-class T579660 {
-public:
-    void SetSn_579660(int kind, int v);
-};
+#include "sim/C_vt629C5C.hpp"
 MATCH_FUNC(0x54F320)
 void __cdecl sub_54F320(int kind, int v)
 {
 #ifndef MATCHED_NATIVE
     switch (kind) {
     default:
-        ((T579660*)g_7409E0)->SetSn_579660(kind, v);
+        ((C_vt629C5C*)g_7409E0)->SetSn_579660(kind, v);
         break;
     case 0xdb:
         (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 4, v);
@@ -1123,7 +1110,7 @@ void __cdecl sub_54F4D0(int id, int kind, int amount)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((T40E270Str*)g_7409F0)->Get_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
             id = -1;
         else
             id = g_740B00[i].value;
