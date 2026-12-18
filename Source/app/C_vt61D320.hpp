@@ -25,7 +25,7 @@ public:
     void SetVt_40A0C0();
     C_vt61D320* Init_409F50();      // 0x409F50 default ctor
     C_vt61D320* Init_409FD0(int a1, int a2, int a3, char* name, float x, float y,
-                            float z, int a8, int a9, int a10);
+                            float z, float a8, float a9, float a10);
     C_vt61D320* Copy_40A040(C_vt61D320* src);   // 0x40A040 copy ctor
     char* Name_40A0D0();            // +0x10
     float Get_40A0E0();             // +0x50

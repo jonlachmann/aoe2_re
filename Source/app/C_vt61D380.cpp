@@ -28,7 +28,7 @@ C_vt61D380* C_vt61D380::D_40B520(int flags)
 }
 
 MATCH_FUNC(0x40B540)
-C_vt61D380* C_vt61D380::Init_40B540(float x, float y, float z, int a4, int a5, int a6, int a7, char* name)
+C_vt61D380* C_vt61D380::Init_40B540(float x, float y, float z, float a4, float a5, float a6, int a7, char* name)
 {
     this->Init_409FD0(a7, -1, -1, name, x, y, z, a4, a5, a6);
     this->vtbl_00 = (void*)0x61d380;

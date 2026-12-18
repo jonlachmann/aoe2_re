@@ -51,6 +51,6 @@ public:
     unsigned char Get_40A460();     // +0xAC
     void SetByte_40A470(unsigned char v); // +0xAC
     C_vt61D324* Init_40A220(int a1, int a2, int a3, int a4, int a5, int a6, char* name,
-                            int a8, int a9, int a10, int a11, int a12, int a13, int a14);
+                            float a8, float a9, float a10, int a11, int a12, int a13, int a14);
     C_vt61D324* D_40A200(int flags);   // 0x40A200 scalar deleting dtor
 };

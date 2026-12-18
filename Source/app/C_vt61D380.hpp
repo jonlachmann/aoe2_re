@@ -26,6 +26,6 @@ public:
     void SetInt_40B6A0(int v);      // +0x7C
     C_vt61D380* Init_40B4F0();      // 0x40B4F0 default ctor
     C_vt61D380* Copy_40B5A0(C_vt61D380* src);   // 0x40B5A0 copy ctor
-    C_vt61D380* Init_40B540(float x, float y, float z, int a4, int a5, int a6, int a7, char* name);
+    C_vt61D380* Init_40B540(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);
     C_vt61D380* D_40B520(int flags);   // 0x40B520 scalar deleting dtor
 };
