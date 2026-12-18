@@ -467,23 +467,23 @@ public:
     char pad_86c[4];
     short w870;                   // +0x870
     char pad_872[2];
-    int f874;                     // +0x874
+    float f874;                     // +0x874
     char b878;                    // +0x878
     char pad_879[3];
-    int f87c;                     // +0x87C
+    float f87c;                     // +0x87C
     char pad_880[0x88c - 0x880];
-    int f88c;                     // +0x88C
+    float f88c;                     // +0x88C
     short w890, w892, w894;       // +0x890
     char pad_896[2];
-    int f898;                     // +0x898
-    int f89c;                     // +0x89C
+    float f898;                     // +0x898
+    float f89c;                     // +0x89C
     short w8a0, w8a2, w8a4;       // +0x8A0
     char b8a6;                    // +0x8A6
     char pad_8a7[0x90a - 0x8a7];
     char b90a;                    // +0x90A
     char pad_90b;
-    int f90c;                     // +0x90C
-    int f910;                     // +0x910
+    float f90c;                     // +0x90C
+    float f910;                     // +0x910
     int f914;                     // +0x914
     int f918;                     // +0x918
     char b91c;                    // +0x91C
@@ -499,7 +499,7 @@ public:
     short w958;                   // +0x958
     char pad_95a[2];
     int f95c;                     // +0x95C
-    int f960;                     // +0x960
+    float f960;                     // +0x960
     short w964;                   // +0x964
 };
 MATCH_FUNC(0x5A7420)
