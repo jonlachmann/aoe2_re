@@ -2349,6 +2349,8 @@ int __cdecl XaReadFrame_5F34E0(XaBits* b, XaHeader* h)
 // WIP: buf_c cached in edi in the original (ours ecx; tried a cached base local,
 // split index temp, k/compare spellings). close-0: the swap loop stores dst[3..0]
 // then advances dst (19 -> 17; the inc/add order now matches).
+// blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 17 (baseline), no drop.
+// Tried using base local in swap loop and second memcpy (62), moving base declaration before nbits==0 check (18).
 WIP_FUNC(0x5F3740)
 int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
 {
