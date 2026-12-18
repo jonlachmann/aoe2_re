@@ -13,11 +13,11 @@ C_cluster_437740* C_cluster_437740::Init_4373F0()
     *(int*)((char*)this) = zero;
     *(int*)((char*)this + 4) = zero;
     *(unsigned char*)((char*)this + 8) = zero;
-    *(int*)((char*)this + 0x10) = zero;
-    *(int*)((char*)this + 0x14) = zero;
-    *(int*)((char*)this + 0x18) = zero;
-    *(int*)((char*)this + 0x1c) = -1;
-    *(int*)((char*)this + 0xc) = zero;
+    this->f_10 = zero;
+    this->f_14 = zero;
+    this->f_18 = zero;
+    this->f_1c = -1;
+    this->f_c = zero;
     return this;
 }
 // 0x437520 — store a message in the next ring slot (+0x8EC wraps at count):
