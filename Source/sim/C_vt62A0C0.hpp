@@ -95,7 +95,7 @@ public:
     int Notify_417A40(struct S585060Note* n, unsigned long t);   // base slot 53
     void F_413580(struct S585060Note* n);
     void F_419700(unsigned long t);
-    struct T585060Obj* Lookup_419790(int id);
+    class C_vt627094* Lookup_419790(int id);
     void F_417250(int id);
     void F_416D20();
     int F_4156B0(int a, int b);

@@ -158,17 +158,8 @@ int C_vt62A0C0::Group_584FE0(int cls)
 struct S585060Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct T585060Type { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
 class T585060Owner;
-struct T585060Obj {
-    char pad_00[4];
-    int id_4;                     // +0x04
-    T585060Type* type_8;          // +0x08
-    T585060Owner* owner_c;        // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c, z_40;       // +0x38
-    char pad_44[0x48 - 0x44];
-    unsigned char state_48;       // +0x48
-};
-class T585060World { public: T585060Obj* Find_5EA420(int id); };
+#include "sim/C_vt627094.hpp"   // folded: T585060Obj
+class T585060World { public: C_vt627094* Find_5EA420(int id); };
 class T585060Owner {
 public:
 #define S585060(n) virtual void s##n();
@@ -210,7 +201,7 @@ public:
     T585060Owner* owner_c;        // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
-    float Dist_52B460(T585060Obj* o);
+    float Dist_52B460(C_vt627094* o);
 };
 extern "C" int __cdecl rand_5FCA45();
 #define U_585060 ((T585060Unit*)unit_04)
@@ -226,22 +217,22 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             goto dflt;
         if (task_30 != 0x265)
             break;
-        T585060Obj* o = U_585060->owner_c->world_8c->Find_5EA420(target_34);
-        if (!o || o->state_48 > 2)
+        C_vt627094* o = U_585060->owner_c->world_8c->Find_5EA420(target_34);
+        if (!o || o->object_state_48 > 2)
             goto dflt;
         float r = U_585060->V_128();
         float gap = r - U_585060->Dist_52B460(o);
         if (gap < 1.0f)
             goto dflt;
-        float dx = o->x_38 - U_585060->x_38;
-        float dy = o->y_3c - U_585060->y_3c;
+        float dx = o->world_x_38 - U_585060->x_38;
+        float dy = o->world_y_3c - U_585060->y_3c;
         V_10(U_585060->id_4, 0x2c9, target_34, -1, f3c, f40, f44, f48, 0, 1, f2c);
         for (int i = 0; i < num_a0; i++) {
             if (At(i) != target_34) {
-                T585060Obj* q = U_585060->owner_c->world_8c->Find_5EA420(At(i));
+                C_vt627094* q = U_585060->owner_c->world_8c->Find_5EA420(At(i));
                 if (q) {
-                    dx += q->x_38 - U_585060->x_38;
-                    dy += q->y_3c - U_585060->y_3c;
+                    dx += q->world_x_38 - U_585060->x_38;
+                    dy += q->world_y_3c - U_585060->y_3c;
                 }
             }
         }
@@ -264,8 +255,8 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             F_419700(t);
             return 4;
         }
-        T585060Obj* a = Lookup_419790(n->caller_0);
-        T585060Obj* b = Lookup_419790(target_34);
+        C_vt627094* a = Lookup_419790(n->caller_0);
+        C_vt627094* b = Lookup_419790(target_34);
         if (!a)
             goto ret2;
         if (U_585060->owner_c->F_48F970())
@@ -283,15 +274,15 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             break;
         if (order_28 == 0x2bc)
             break;
-        if (order_28 == 0x2c9 && c == 0xc && b && b->type_8->class_16 == 0xa
-            && !a->owner_c->id_9c)
+        if (order_28 == 0x2c9 && c == 0xc && b && ((T585060Type*)b->master_08)->class_16 == 0xa
+            && !((T585060Owner*)a->owner_0c)->id_9c)
             break;
         if (order_28 == 0x2ce)
             break;
         if (order_28 == 0x2c9 && c == 0xf)
             break;
-        if (!a->owner_c->id_9c) {
-            if (order_28 != -1 && a->id_4 != target_34) {
+        if (!((T585060Owner*)a->owner_0c)->id_9c) {
+            if (order_28 != -1 && a->id_04 != target_34) {
                 V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, f48, 0, 0, f2c);
                 order_28 = 0x2bc;
                 f2c = 0x64;
@@ -420,7 +411,7 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
                 if (V_74(best, 1) == 1)
                     return 3;
             } else {
-                T585060Obj* o = Lookup_419790(target_34);
+                C_vt627094* o = Lookup_419790(target_34);
                 if (o && U_585060->Dist_52B460(o) > 4.0f)
                     V_8C(f3c, f40, f44, 1.0f, 1, 0);
             }
