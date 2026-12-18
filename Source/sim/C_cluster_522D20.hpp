@@ -22,7 +22,8 @@ public:
     int field_20;                 // +0x20 entry total
     int field_24;                 // +0x24 grow increment
     int field_28;                 // +0x28 record stride
-    char pad_2c[0x34 - 0x2c];
+    int f_2c;  // +0x2C
+    int f_30;  // +0x30
     int field_34;                 // +0x34 appended counter
     int field_38;                 // +0x38 reset counter (0x522E90)
     // sizeof == 0x3C (derived C_cluster_522EB0 starts at +0x3C)
