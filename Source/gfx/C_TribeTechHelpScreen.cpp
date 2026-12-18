@@ -3189,6 +3189,8 @@ tail:
 // whose parent is *parent (same column: next row; other column: row 0).
 // WIP: ~30 diff lines: the zero-trip loop exit picks a later return block and the
 // recursive call loads row late (ours early); goto/break/return shapes all compile alike.
+// blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 24 (baseline), no drop.
+// Tried splitting q && q->field_0 == *parent into nested if q / if field_0 (24); guided_search 24 -> 24.
 WIP_FUNC(0x457460)
 int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595470Rec* rec)
