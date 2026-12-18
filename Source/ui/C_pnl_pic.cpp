@@ -293,7 +293,7 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
 MATCH_FUNC(0x4A9CA0)
 void C_cluster_4A9AE0::Destroy_4A9CA0()
 {
-    if (*(int*)((char*)this + 0x10) == 0)
+    if (this->mode_10 == 0)
         return;
     if (*(void**)((char*)this + 0xc)) {
         char* d = (char*)*(void**)((char*)this + 0xc);
@@ -305,7 +305,7 @@ void C_cluster_4A9AE0::Destroy_4A9CA0()
     char* handle = *(char**)((char*)this + 0x00);
     if (handle == 0)
         return;
-    if (*(int*)((char*)this + 0x10) == 2)
+    if (this->mode_10 == 2)
         sub_5F90B0(handle);
     else
         FreeGlobal_446E70(handle);
