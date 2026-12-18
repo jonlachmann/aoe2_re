@@ -618,6 +618,9 @@ public:
 // the SetTarget arm first with its own SetState(3) copy, so the rr cursor puts
 // the SetState(7) vptr on edx too (pickdiff/pickwhatif). Left: case 11/15's
 // SetState(2) copies (0x210, 0x25C) the original sends into case 8's chain.
+// blk-near 2026-12-18: 2 tries + guided_search baseline --force no gain (blk 61);
+// moved case 11/15 after case 8 (82), swapped before case 4 (61), direct return 0
+// in case 11/15 SetState(2) arms (112).
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
