@@ -44,18 +44,6 @@ public:
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20(int v);      // +0x20
 };
-class T4AACE0ItemTail {
-public:
-#define V4A(n) virtual void a##n##_0(); virtual void a##n##_1(); virtual void a##n##_2(); virtual void a##n##_3();
-    V4A(0) V4A(1) V4A(2) V4A(3) V4A(4) V4A(5) V4A(6) V4A(7) V4A(8) V4A(9) V4A(10)
-    virtual void V_B0();          // +0xB0
-    V4A(11) V4A(12) V4A(13) V4A(14) V4A(15) V4A(16) V4A(17) V4A(18) V4A(19) V4A(20)
-    V4A(21) V4A(22) V4A(23) V4A(24) V4A(25) V4A(26) V4A(27) V4A(28) V4A(29) V4A(30)
-    V4A(31) V4A(32) V4A(33) V4A(34) V4A(35) V4A(36)
-#undef V4A
-    virtual void a_45();          // +0x24C filler before the next slot
-    virtual void V_258();         // +0x258
-};
 
 // 0x4AACE0 — status-change slot (+4): adopt the new byte when it differs from
 // b_a2, keep the store even on the reject path, then on status 2 and a clear
@@ -105,8 +93,8 @@ void C_vt622368::SetState_4AACE0(char a1)
                 grp->Remove_46BE70(o->id_4);
         }
         ((C_cluster_48F830*)o)->Set_52C120();
-        ((T4AACE0ItemTail*)o)->V_B0();
-        ((T4AACE0ItemTail*)o)->V_258();
+        ((C_vt627094*)o)->StopActions_4088A0();
+        ((C_vt627094*)o)->Halt_48F170();
     }
 done:
     ;
@@ -987,20 +975,6 @@ struct S622368QOwner {
     char pad_a2[0x155 - 0xa2];
     unsigned char b155;           // +0x155
 };
-class S622368QUnit {
-public:
-    char pad_00[8];
-    S622368QRec* rec_8;           // +0x08
-    S622368QOwner* owner_c;       // +0x0C
-    char pad_10[0x36 - 0x10];
-    unsigned char b36;            // +0x36 queued flags
-    unsigned char b37;            // +0x37 group
-    char pad_38[0x48 - 0x38];
-    unsigned char b48;            // +0x48 state
-    char pad_49[0x78 - 0x49];
-    int f78;                      // +0x78 formation key
-    int M_52C040();
-};
 extern int g_772248;
 extern int g_65e578;
 
@@ -1009,25 +983,25 @@ extern int g_65e578;
 MATCH_FUNC(0x4AD5A0)
 int C_vt622368::SelectGroup_4AD5A0(S622368Item* item, int restart)
 {
-    S622368QUnit* o = (S622368QUnit*)item;
+    C_vt627094* o = (C_vt627094*)item;
     if (!o)
         return 0;
-    if (o->b36 & 1)
+    if (o->selected_36 & 1)
         return 1;
     if (!SelectAdd_4AD680(item, restart))
         return 0;
-    if ((C_vt622368*)o->owner_c != this)
+    if ((C_vt622368*)o->owner_0c != this)
         return 1;
-    unsigned char grp = o->b37;
+    unsigned char grp = o->sel_group_37;
     int key = -1;
-    if (o->M_52C040())
-        key = o->f78;
+    if (o->HasGroup_52C040())
+        key = o->group_id_78;
     if (grp > 10 || key != -1) {
         for (int i = 0; i < list_78->count; i++) {
-            S622368QUnit* p = (S622368QUnit*)list_78->items[i];
-            if (p == o || (p->b36 & 1) || p->b48 > 2)
+            C_vt627094* p = (C_vt627094*)list_78->items[i];
+            if (p == o || (p->selected_36 & 1) || p->object_state_48 > 2)
                 continue;
-            if ((grp && p->b37 == grp) || (key != -1 && p->f78 == key)) {
+            if ((grp && p->sel_group_37 == grp) || (key != -1 && p->group_id_78 == key)) {
                 if (!SelectAdd_4AD680((S622368Item*)p, 0))
                     break;
             }
@@ -1043,17 +1017,17 @@ int C_vt622368::SelectGroup_4AD5A0(S622368Item* item, int restart)
 MATCH_FUNC(0x4AD680)
 int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
 {
-    S622368QUnit* o = (S622368QUnit*)item;
+    C_vt627094* o = (C_vt627094*)item;
     if (o) {
         g_65e578 = -1;
         g_772248 = 0;
-        if (o->b36 & 1) {
-            if (o->b36 & 8) {
-                o->b36 = 1;
-                if (restart && o->b48 <= 2 && o->rec_8->snd_40) {
-                    S622368QOwner* own = o->owner_c;
+        if (o->selected_36 & 1) {
+            if (o->selected_36 & 8) {
+                o->selected_36 = 1;
+                if (restart && o->object_state_48 <= 2 && ((S622368QRec*)o->master_08)->snd_40) {
+                    S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
                     if ((C_vt622368*)own == this || own->player_id == 0)
-                        o->rec_8->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                        ((S622368QRec*)o->master_08)->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
                 }
             }
             return 1;
@@ -1062,23 +1036,23 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
             sel_list_1a8[sel_count_24c] = (int)o;
             selected_1a4 = (int)o;
             sel_count_24c++;
-            o->b36 = 1;
-            if (restart && o->b48 <= 2 && o->rec_8->snd_40) {
-                S622368QOwner* own = o->owner_c;
+            o->selected_36 = 1;
+            if (restart && o->object_state_48 <= 2 && ((S622368QRec*)o->master_08)->snd_40) {
+                S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
                 if ((C_vt622368*)own == this || own->player_id == 0)
-                    o->rec_8->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                    ((S622368QRec*)o->master_08)->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
             }
-            if (o->M_52C040()) {
-                int key = o->f78;
+            if (o->HasGroup_52C040()) {
+                int key = o->group_id_78;
                 if (key != -1) {
                     for (int i = 0; i < list_78->count; i++) {
                         if (sel_count_24c >= 40)
                             break;
-                        S622368QUnit* p = (S622368QUnit*)list_78->items[i];
-                        if (p && p != o && !(p->b36 & 1) && p->M_52C040() && p->f78 == key) {
+                        C_vt627094* p = (C_vt627094*)list_78->items[i];
+                        if (p && p != o && !(p->selected_36 & 1) && p->HasGroup_52C040() && p->group_id_78 == key) {
                             sel_list_1a8[sel_count_24c] = (int)p;
                             sel_count_24c++;
-                            p->b36 = 1;
+                            p->selected_36 = 1;
                         }
                     }
                 }
@@ -1196,7 +1170,7 @@ int C_vt622368::Select_4AD970(int id)
             for (i = 1; i < 0x7f; i++)
                 field_250[i] = 0;
             for (int k = 0; k < list_78->count; k++) {
-                grp = ((S622368QUnit*)list_78->items[k])->b37;
+                grp = ((C_vt627094*)list_78->items[k])->sel_group_37;
                 if (grp && !field_250[grp])
                     field_250[grp] = 1;
             }
@@ -1213,9 +1187,9 @@ int C_vt622368::Select_4AD970(int id)
     } else {
         grp = (unsigned char)id;
         for (int k = 0; k < list_78->count; k++) {
-            S622368QUnit* u = (S622368QUnit*)list_78->items[k];
-            if (u->b37 == (unsigned char)id)
-                u->b37 = 0;
+            C_vt627094* u = (C_vt627094*)list_78->items[k];
+            if (u->sel_group_37 == (unsigned char)id)
+                u->sel_group_37 = 0;
         }
     }
     int j = 0;
@@ -1223,11 +1197,11 @@ int C_vt622368::Select_4AD970(int id)
     for (; j < 40; j++) {
         if (n >= sel_count_24c)
             break;
-        S622368QUnit* p = (S622368QUnit*)ADDR(sel_list_1a8[j]);
-        if (p && (C_vt622368*)p->owner_c == this && !(p->b36 & 8)) {
+        C_vt627094* p = (C_vt627094*)ADDR(sel_list_1a8[j]);
+        if (p && (C_vt622368*)p->owner_0c == this && !(p->selected_36 & 8)) {
             n++;
-            if (id != -1 || !p->b37 || p->b37 > 9)
-                p->b37 = grp;
+            if (id != -1 || !p->sel_group_37 || p->sel_group_37 > 9)
+                p->sel_group_37 = grp;
         }
     }
     return 1;
