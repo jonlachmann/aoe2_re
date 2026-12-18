@@ -4200,6 +4200,8 @@ int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
 #define Lst5049E0(p) ((C_pnl_lst*)(p))
 // W12: ralog: col's late split piece (prio 71) takes edi; the original reloads col into eax at the
 // SetHotkey call (no register piece). raforce on `_col$` (5/30/-50) leaves the diff unchanged.
+// blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 21 (baseline), no drop.
+// Tried sel local with col = sel & 0xff and row = sel >> 16 instead of masking/shifting row -> 22; guided_search 21 -> 21.
 WIP_FUNC(0x5049E0)
 void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
                                          int shift)
