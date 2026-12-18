@@ -4476,17 +4476,27 @@ static inline int IsMilitary_4E7930(SGUnit_4E7A80* u)
 // W8 ralog: s (prio 3) carries an own eax-1 hint from `[eax+0x1A4]`, so the
 // class t (prio 50, coloured first) avoids eax; every later rr pick rotates.
 // Also tried an inline type accessor (short return): no change.
-// WIP: 42 instructions differ (was 108; permute: if->ternary for IsMilitary_4E7930(s), named temps for id and result; cleaned pad). Left: register/scheduling differences.
+// WIP: blk 58 -> 41 via blk-near: split the inner ternary into if/else and
+// inline the class test (both register-swap only, selection ecx/class eax vs
+// ours eax/ecx; guided_search --force on blk 41 no gain).
+// WIP: 108 flat instructions differ (blk 41; was blk 58; permute: named temps for id and result; cleaned pad). Left: register/scheduling differences.
 WIP_FUNC(0x4E7930)
 void C_scr_game::NextIdleMilitary_4E7930()
 {
     SGUnit_4E7A80* o;
     SGUnit_4E7A80* s = ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
     if (s) {
-        int tmp1 = s->id_4;
-        SGUnit_4E7A80* tmp2 = IsMilitary_4E7930(s) ? FindIdleMilitary_4E7CA0(tmp1) : FindIdleMilitary_4E7CA0(last_idle_mil_17f0);
-        o = tmp2;
-    } else {o = FindIdleMilitary_4E7CA0(last_idle_mil_17f0);}
+        int t = s->master_8->type_16;
+        if (s->b48 == 2 && (t == 0 || t == 6 || t == 0xc || t == 0xd || t == 0x12 || t == 0x16
+                            || t == 0x17 || t == 0x18 || t == 0x1a || t == 0x1c || t == 0x23
+                            || t == 0x24 || t == 0x2c || t == 0x2d || t == 0x2e || t == 0x2f
+                            || t == 0x32 || t == 0x33 || t == 0x36 || t == 0x14 || t == 0x3b
+                            || t == 0x37))
+            o = FindIdleMilitary_4E7CA0(s->id_4);
+        else
+            o = FindIdleMilitary_4E7CA0(last_idle_mil_17f0);
+    } else
+        o = FindIdleMilitary_4E7CA0(last_idle_mil_17f0);
     if (o) {
         ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
         ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->SelectGroup_4AD5A0(o, 1);
