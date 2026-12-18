@@ -1148,6 +1148,9 @@ void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
 // pass; jne`), now written that way; the jcc targets still shift by the 2-byte
 // size gap, so the line count went 146 -> 154 with only the register picks
 // above left. Tried o_nw computed before wd: no change.
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 24 (baseline), no drop.
+// Tried split o_nw/o_n/o_ne declarations then assignments (24), offsets short -> int (28), split wd declaration/assignment (24);
+// guided_search 24 -> 24.
 class T481BA0 {
 public:
     void Paint_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
