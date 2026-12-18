@@ -33,10 +33,15 @@ public:
     int x_08;                      // +0x08 marker line
     int y_0c;                      // +0x0C
     int len_10;                    // +0x10
-    char pad_14[0x24 - 0x14];
+    char pad_14_2[0x8];
+    int f_1c;  // +0x1C
+    int f_20;  // +0x20
     int icon_x_24;                 // +0x24
     int icon_y_28;                 // +0x28
-    char pad_2c[0x40 - 0x2c];
+    char pad_2C[0x8];
+    int f_34;  // +0x34
+    int f_38;  // +0x38
+    char pad_3C[0x4];
     char text_40[0x34];            // +0x40 label line 1
     int f74;                       // +0x74
     char text_78[0x34];            // +0x78 label line 2
@@ -123,7 +128,9 @@ public:
     T51E7F0Entry* shape_15c;       // +0x15C marker icon shape (0x51EFF0)
     unsigned short w_160;          // +0x160 marker shape width (0x5AE130)
     unsigned short h_162;          // +0x162 marker shape height (0x5AE130)
-    char pad_164[0x16c - 0x164];
+    char pad_164_2[0x4];
+    short f_168;  // +0x168 aka f168
+    short f_16a;  // +0x16A aka f16a
     int fillColor_16c;   // +0x16C
     unsigned char field_170;   // +0x170
     char pad_171[0x174 - 0x171];
@@ -150,7 +157,8 @@ public:
     int max_1b0;                   // +0x1B0 longest history
     int field_1b4;                 // +0x1B4
     int field_1b8;                 // +0x1B8
-    char pad_1bc[0x1c0 - 0x1bc];
+    unsigned char f_1bc;  // +0x1BC aka f1bc
+    char pad_1BD[0x3];
     int enabled_1c0;               // +0x1C0
     int mode_1c4;                  // +0x1C4
     int lastPlayer_1c8;   // +0x1C8 last player index (0x5AED70)
