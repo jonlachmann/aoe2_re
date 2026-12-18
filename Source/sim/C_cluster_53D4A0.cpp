@@ -140,10 +140,7 @@ public:
     int NoteObject_55FF90(T53Obj* o, int flag);
 };
 
-class T53Chat {
-public:
-    int Add_422A80(const char* from, const char* text, int player, int priv);
-};
+#include "game/C_cluster_422A40.hpp"
 
 extern int g_664524;
 
@@ -166,8 +163,8 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
             void* view = g_6645c4->slot_012();
             if (view)
                 ((T53View5C*)view)->AddPing_5C3260(a1, 1);
-            if (*(int*)((char*)g_6645c4 + 0xb48) && g_664524)
-                ((T53Chat*)g_664524)->Add_422A80(
+            if (g_6645c4->helpMode_B48 && g_664524)
+                ((C_cluster_422A40*)g_664524)->AddLine_422A80(
                     0, g_6645c4->GetStringStatic_020(0x29129), -1, 1);
         }
     }
