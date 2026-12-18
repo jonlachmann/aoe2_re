@@ -65,6 +65,54 @@ def run(root, tu, what):
     return out, err, deps
 
 
+VFT_HEAD = re.compile(r"^VFTable for ((?:'[^']*'(?: in )?)+) \((\d+) entr(?:y|ies)\)\.$")
+VFT_ENTRY = re.compile(r"^\s+(\d+) \| (.*)$")
+VFT_SIG = re.compile(r"^(.*?)\s*((?:[\w~<>]+::)+)(~?\w+)\((.*)\)((?:\s*\[[^\]]*\])*)\s*$")
+
+
+def vtables(root, tu):
+    """Complete MS-ABI vftables of every polymorphic class the TU needs (clang
+    -fdump-vtable-layouts, emitted during codegen): {class: [{"slot", "owner", "name", "ret",
+    "params", "sig"}]} indexed from 0 (the RTTI entry dropped). Single-inheritance tables only
+    (the primary vftable of the most derived class); a class seen twice keeps the longer table.
+    The slot index is authoritative even for slots declared through macros."""
+    rel = os.path.relpath(tu, root)
+    cmd = [CLANG] + [x for x in guest_flags(root) if x != "-fsyntax-only"] + \
+        ["-Xclang", "-fdump-vtable-layouts", "-S", "-emit-llvm", "-o", os.devnull, rel]
+    r = subprocess.run(cmd, cwd=root, capture_output=True)
+    txt = r.stdout.decode("utf-8", "replace") + "\n" + r.stderr.decode("utf-8", "replace")
+    out = {}
+    cur = None
+    for line in txt.splitlines():
+        m = VFT_HEAD.match(line)
+        if m:
+            path = re.findall(r"'([^']*)'", m.group(1))
+            cur = []
+            cls = path[-1]
+            if len(out.get(cls, ())) < int(m.group(2)) - 1 or cls not in out:
+                out[cls] = cur
+            continue
+        if cur is None:
+            continue
+        e = VFT_ENTRY.match(line)
+        if not e:
+            if not line.strip() or not line.startswith(" "):
+                cur = None
+            continue
+        body = e.group(2)
+        if body.endswith(" RTTI"):
+            continue
+        s = VFT_SIG.match(body)
+        if not s:
+            continue
+        idx = int(e.group(1))
+        params = s.group(4).strip()
+        cur.append({"slot": len(cur), "owner": s.group(2)[:-2], "name": s.group(3),
+                    "ret": s.group(1).strip(), "params": "" if params == "void" else params,
+                    "flags": s.group(5).strip(), "sig": "%s (%s)" % (s.group(1).strip(), params)})
+    return out
+
+
 def errors(stderr):
     return [l for l in stderr.splitlines() if ": error:" in l or ": fatal error:" in l]
 

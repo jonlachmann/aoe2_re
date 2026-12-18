@@ -14,6 +14,10 @@ i386-pc-windows-msvc layout) dumps record layouts and the AST. From them:
               base      only a base-class link to X                                       0.4
               pointer   pointee of a field that the mapped views of Y agree on            0.6
               cast      reinterpret-cast from/to a mapped view in some body               0.5
+              unit      unit hierarchy (unit_family_evidence): a vftable longer than any
+                        non-unit class's, a C_vt627094/... helper method, or the object
+                        shape; level C_vt627094 / C_vt61CE24 / deeper by own methods      0.7-0.85
+            view vtables come from clang's -fdump-vtable-layouts (exact slot indices).
             the pointer step also groups unmapped pointee views at one (class, offset) into
             a synthetic class (named after its most common view name).
   harvest   *(T*)((char*)p + N) and (T*)((char*)p + N) where p's view is mapped
@@ -104,6 +108,10 @@ def tu_worker(args):
         rec_sizes.setdefault(L["name"], L["size"])
         rec_sizes.setdefault(L["name"].split("::")[-1], L["size"])
     rootn = C.parse_ast(ast_out)
+    try:
+        vtabs = C.vtables(root, os.path.join(root, tu))
+    except Exception:
+        vtabs = {}
     used_layout = collections.Counter()
     name2key = {}
     recnodes = {}
@@ -215,13 +223,18 @@ def tu_worker(args):
         own = [(m["name"], m["type"]) for m in rec["methods"] if m["virtual"]]
         if not rec["bases"]:
             rec["vslots"] = own if own else ([] if not rec["polymorphic"] else None)
+        # clang's own vftable (exact slot indices, also for slots declared through macros)
+        vt = vtabs.get(qn) if scope != "local" else None
+        if vt:
+            rec["vslots"] = [(e["name"], e["sig"]) for e in vt]
+            rec["vtable_dump"] = True
         res["records"].append(rec)
         rec["_node"] = n.addr
     # second pass: resolve vslots through same-TU bases; resolve field record refs
     by_key = {r["key"]: r for r in res["records"]}
     for _ in range(4):
         for r in res["records"]:
-            if r["vslots"] is not None or not r["bases"]:
+            if r["vslots"] is not None or not r["bases"] or r.get("vtable_dump"):
                 continue
             b = r["bases"][0]
             bk = name2key.get(b["type"])
@@ -368,6 +381,90 @@ def main():
           f"{s['harvested']} byte-offset casts harvested -> {out}")
 
 
+FAMILY_ROOT = "C_vt627094"     # RGE static object: root of the unit hierarchy (docs/unit_vtable.md)
+
+
+def family_chain(views, classes):
+    """The unit hierarchy as the source declares it: [(class, binary slot count, sizeof, view key)]
+    for the root and every class whose definition derives (transitively) from it, ordered by
+    slot count (C_vt627094 186 < C_vt61CE24 204 < C_vt627844 223 < C_vt627428 226)."""
+    defs = {}
+    for k, v in views.items():
+        if v["scope"] == "top" and v["name"] in classes and v.get("size") and v["name"] == v["bare"]:
+            if v["name"] not in defs or len(v["fields"]) > len(views[defs[v["name"]]]["fields"]):
+                defs[v["name"]] = k
+    def reaches(n, depth=0):
+        if n == FAMILY_ROOT:
+            return True
+        k = defs.get(n)
+        if not k or depth > 10:
+            return False
+        return any(reaches(b["type"], depth + 1) for b in views[k]["bases"])
+    out = [(n, classes[n].get("slots") or 0, views[k]["size"], k) for n, k in defs.items() if reaches(n)]
+    return sorted(out, key=lambda x: (x[1], x[2]))
+
+
+def unit_family_evidence(views, classes, ev):
+    """Evidence that a view is an object of the unit hierarchy, and which level of it.
+
+    Family membership (any of):
+      vtable   clang's vftable of the view has more slots than any vtable outside the family
+               (C_vt62B750/C_vt62B5A0, 101): only unit-family objects have 186+ slots        0.85
+      methods  the view declares a non-virtual method (_ADDR) that a family class declares
+               (C_vt627094::Dist_52B460, the 0x52xxxx static-object helpers)              0.8
+      fields   object shape: pointers at +0x08 (master) and +0x0C (owner), floats at two of
+               +0x38/+0x3C/+0x40 (x/y/z), nothing else at those offsets                    0.7
+    Level: the first class of family_chain() whose binary slot count covers the view's slots
+    and whose sizeof covers its fields (a view of the actor that reads a building's +0x1C4
+    lands on C_vt627428; the brief's base default is C_vt61CE24 only through the evidence)."""
+    chain = family_chain(views, classes)
+    if not chain:
+        return
+    fam = {c[0] for c in chain}
+    # the largest vtable outside the hierarchy (the side levels C_vt61DA40, C_vt621A28, C_vt61E328 ...
+    # have 186+ slots too, but they are unit classes)
+    nonfam_max = max([c.get("slots") or 0 for n, c in classes.items() if c.get("vtable") and n not in fam
+                      and (c.get("slots") or 0) < chain[0][1]] + [0])
+    order = {c[0]: i for i, c in enumerate(chain)}
+    fam_addrs = {}
+    for n, _, _, k in reversed(chain):
+        for m in views[k]["methods"]:
+            if m["addr"] and not m["virtual"]:
+                fam_addrs[m["addr"]] = n       # the shallowest class that declares it
+    for k, v in views.items():
+        if v["name"] in fam or v["scope"] == "local":
+            continue
+        why, conf = None, 0
+        nsl = len(v["vslots"] or []) if v.get("vtable_dump") or v.get("vslots") else 0
+        if v.get("vslots") and nsl > nonfam_max:
+            why, conf = f"vtable of {nsl} slots (> {nonfam_max}, unit hierarchy)", 0.85
+        hit = [m["addr"] for m in v["methods"] if m["addr"] in fam_addrs and not m["virtual"]]
+        floor = max([order[fam_addrs[a]] for a in hit] + [0])   # at least the class declaring the method
+        if not why and hit:
+            why, conf = f"declares {fam_addrs[hit[0]]} method(s) {', '.join(hit[:3])}", 0.8
+        fl = {f["off"]: f for f in v["fields"] if not PAD.match(f["name"]) and not f.get("bits")}
+        if not why:
+            ptr = lambda o: o in fl and fl[o].get("ptr")
+            flt = [o for o in (0x38, 0x3C, 0x40) if o in fl and fl[o]["ctype"] == "float"]
+            other = [o for o in (0x38, 0x3C, 0x40) if o in fl and fl[o]["ctype"] != "float"]
+            if ptr(0x08) and ptr(0x0C) and len(flt) >= 2 and not other:
+                why, conf = "object shape (+0x08/+0x0C pointers, x/y/z floats at +0x38..+0x40)", 0.7
+        if not why:
+            continue
+        need_size = max([o + (f["size"] or 1) for o, f in fl.items()] + [0])
+        # level: the static object when the view fits in it, else the unit class (every actor and
+        # most targets of an action are action objects); deeper only when the view declares a
+        # deeper class's own method. Slots/fields past the level are a derived class's, reached
+        # through a downcast on migration (the move-to actor view reads a building's +0x1C4).
+        base = 0 if nsl <= chain[0][1] and need_size <= (chain[0][2] or 0) else min(1, len(chain) - 1)
+        lvl = chain[max(floor, base)]
+        cover = next((c for c in chain if c[1] >= nsl and (c[2] or 0) >= need_size), None)
+        beyond = "" if cover is None or order[cover[0]] <= order[lvl[0]] else \
+            f"; slots/fields past it are {cover[0]}'s (downcast)"
+        ev[k].append((lvl[0], conf, f"unit family: {why}; level {lvl[0]} ({nsl} slots, 0x{need_size:X} bytes)"
+                                    + beyond))
+
+
 def aggregate(root, results, host_deps):
     cm = json.load(open(os.path.join(root, "data", "class_map.json")))
     fm = json.load(open(os.path.join(root, "data", "function_map.json")))
@@ -434,6 +531,7 @@ def aggregate(root, results, host_deps):
         for b in v["bases"]:
             if b["type"] in classes:
                 ev[k].append((b["type"], 0.4, f"derives from {b['type']}"))
+    unit_family_evidence(views, classes, ev)
     mapping = {}
     for k, es in ev.items():
         best = max(es, key=lambda e: e[1])

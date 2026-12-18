@@ -6,9 +6,9 @@ Kinds: `float-vs-int`/`float-vs-ptr` = x87 float ops (or a %f conversion) on a f
 
 ## Summary
 
-**Authoritative headers**: 2617 disagreements in 46 classes (high/medium). By kind: float-vs-int (high) 6, beyond-sizeof (medium) 117, size-wider (medium) 34, sizeof (medium) 4, ptr-vs-int (low) 681, int-vs-ptr (low) 81, vptr-vs-int (low) 23, size-wider (low) 17, size-narrower (low) 4, in-pad (info) 1349, undeclared (info) 301
+**Authoritative headers**: 2616 disagreements in 46 classes (high/medium). By kind: float-vs-int (high) 6, beyond-sizeof (medium) 117, size-wider (medium) 34, sizeof (medium) 4, ptr-vs-int (low) 680, int-vs-ptr (low) 81, vptr-vs-int (low) 23, size-wider (low) 17, size-narrower (low) 4, in-pad (info) 1349, undeclared (info) 301
 
-**Merged views (layouts.json)**: 5398 disagreements in 92 classes (high/medium). By kind: float-vs-int (high) 13, vptr-vs-float (high) 3, ptr-vs-float (high) 1, int-vs-float (high) 1, beyond-sizeof (medium) 328, size-wider (medium) 29, ptr-vs-int (low) 232, int-vs-ptr (low) 37, vptr-vs-int (low) 33, size-wider (low) 20, size-narrower (low) 14, undeclared (info) 4687
+**Merged views (layouts.json)**: 5397 disagreements in 92 classes (high/medium). By kind: float-vs-int (high) 13, vptr-vs-float (high) 3, ptr-vs-float (high) 1, int-vs-float (high) 1, beyond-sizeof (medium) 328, size-wider (medium) 29, ptr-vs-int (low) 231, int-vs-ptr (low) 37, vptr-vs-int (low) 33, size-wider (low) 20, size-narrower (low) 14, undeclared (info) 4687
 
 Header fields the binary never touches (scalars <= 16 bytes, not pads): 40022 in 132 headers, 157 of them pointers (fine; the gate is the matcher).
 
@@ -226,7 +226,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_pnl_inp | 0x15C | void* /4 (0.90) | array_158 `int[9]` | ld 4, st0 3, ecx 3, st 1 | 0x4B9F70 0x4BA022 |
 | low | C_pnl_lst | 0x1C | void* /4 (0.90) | name_1c `int` | ld 18, deref 5, st0 3, st 1 | 0x4A00E0 0x4A00FD |
 
-(746 more in data/types/inferred.json `disagreements_*`)
+(745 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Headers: typed accesses with no declared field (top 60 by confidence)
