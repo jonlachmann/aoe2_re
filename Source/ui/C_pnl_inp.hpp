@@ -81,7 +81,18 @@ public:
         };
     };
     int font_108;                // +0x108 font
-    char pad_10c[0x148 - 0x10c];  // +0x10C..+0x148
+    int f_10c;  // +0x10C
+    char pad_110[0x10];
+    int f_120;  // +0x120
+    int f_124;  // +0x124
+    int f_128;  // +0x128
+    int f_12c;  // +0x12C
+    int f_130;  // +0x130
+    int f_134;  // +0x134
+    int f_138;  // +0x138
+    int f_13c;  // +0x13C
+    int f_140;  // +0x140
+    int f_144;  // +0x144
     T4BBCE0Sub* scrollbar_148;        // +0x148 subobject dispatched by 0x4BBCE0
     int field_14c;                // +0x14C gate
     int field_150;                // +0x150 text flag
@@ -100,7 +111,8 @@ public:
     int field_194;                // +0x194
     int borderWidth_198;                // +0x198
     int field_19c;                // +0x19C
-    char pad_1a0[0x1a8 - 0x1a0];  // +0x1A0..+0x1A8
+    char pad_1A0[0x4];
+    int f_1a4;  // +0x1A4
     unsigned char field_1a8;      // +0x1A8 input setup flag (0x4B46C0 a15)
     char pad_1a9[0x1ac - 0x1a9];
     unsigned int blinkInterval_1ac;       // +0x1AC caret blink interval (ms)
