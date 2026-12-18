@@ -27,13 +27,13 @@ C_vt62388C* C_vt62388C::Init_4C3030(int a1, int a2, void* a3)
 {
     ((T4BF1C0_62388C*)this)->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x62388c;
-    *(float*)((char*)this + 0x24) = 1.0f;
+    this->f24 = 1.0f;
     if (a3 != 0)
         memcpy((char*)this + 0x38, a3, 0x1438);
     else
     {
-        *(int*)((char*)this + 0x1454) = 0;
-        *(unsigned char*)((char*)this + 0x1458) = 0;
+        this->zone_count_1454 = 0;
+        this->f1458 = 0;
     }
     return this;
 }
