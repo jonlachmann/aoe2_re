@@ -808,10 +808,7 @@ int C_vt620E50::Load_475720(int fd, void** tbl, int a3, int a4)
 #ifndef MATCHED_NATIVE
 // 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
 // then run the type-40 dtor body 0x474250.
-class TMasterDtorCalls {
-public:
-    void Dtor40_474250();
-};
+#include "types/ui/TMasterDtorCalls.h"
 MATCH_FUNC(0x475980)
 void C_vt620E50::Dtor_475980()
 {
