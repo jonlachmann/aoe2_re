@@ -13,6 +13,7 @@ class C_vt61F5B8 : public C_vt622060 {
 public:
     char pad_484[0x800 - 0x484];
     C_pnl_btn* buttons_800[11];   // +0x800
+    char pad_82c[0x830 - 0x82c];  // +0x82C: sizeof 0x830 (new(0x830) before the ctor 0x44BD30 in 0x4E36B0)
 
     C_vt61F5B8* D_44C150(int flags);
     int Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2);   // slot +0xC4
