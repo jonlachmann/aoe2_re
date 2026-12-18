@@ -280,3 +280,83 @@ missed ones. A tail pad dropped from a symbol-counter-sensitive header can be re
 (`enum { kSizeof = 0x1CC };`) to keep the C1 name count; adding a member can't be hidden that way (unnamed
 bit-fields still shift 0x51A2E0). Before growing a class embedded by value, check the embedder's next field:
 C_vt61D328's field_1a0 was the embedded C_vt61D324's last field.
+
+## Renames: rename.py (2026-12-18)
+
+    # in a worktree (the main checkout is refused unless TYPES_ALLOW_REPO=1)
+    git worktree add -b types-rename build/types_rename main
+    for d in refs reference venv game; do ln -sfn $PWD/$d build/types_rename/$d; done
+    cd build/types_rename
+    PY=../../venv/bin/python; R=Scripts/types/rename.py
+    $PY $R --dry member C_pnl_txt bgMode_164 bgMode2_164            # diff only
+    $PY $R --commit "msg" move-method C_pnl_inp::HitTest_4B0BA0_4B0BA0 C_pnl_btn \
+        --name HitTest_4B0BA0 --tu Source/ui/C_pnl_btn.cpp --add-fields
+    $PY $R param 0x421CD0 1 float                                    # int -> float setter
+    $PY $R param 0x409FD0 8,9,10 float --then 0x40A220:8,9,10        # and a caller that forwards them
+    $PY $R check [--save]                                            # gate a hand edit
+
+Operations (each atomic: every file or none; `--dry` prints the diff):
+
+| op | does |
+|---|---|
+| `class OLD NEW [--files]` | identifier-token rename in Source/ and the host alias TU (code and macro bodies, not comments/strings; type names have no locations in the AST dump). `--files` also git-mv's `OLD.hpp/.cpp/_views.hpp` and fixes the `#include`s |
+| `member CLASS OLD NEW` | field/method: in-class decl, out-of-line definition, redeclarations, overrides in subclasses (`Overrides:` edges), every MemberExpr/DeclRefExpr bound to it (any expression of CLASS or a subclass) |
+| `move-method CLASS::Name_ADDR NEWCLASS [--name N] [--tu FILE] [--add-fields] [--keep-count auto]` | drops CLASS's declaration, declares it in NEWCLASS (or reuses NEWCLASS's declaration with the same `_ADDR` suffix), requalifies the definition, rewrites the body's `this` members to NEWCLASS's members at the same offset and type (array members as `arr[i]`; `--add-fields` carves missing ones out of unused pads), and every caller (`(CLASS*)x` -> `(NEWCLASS*)x`, other objects wrapped). `--tu` moves the body (marker + comment block) into FILE after the highest marked address below it, updates `data/function_map.json` `file`; a gate failure there retries with the body in place. Virtual methods are refused (slot layout) |
+| `param 0xADDR\|CLASS::M IDX[,IDX] TYPE [--then T:IDX ...] [--force]` | every declaration of the function (name suffix `_ADDR`, or the body under its marker, for ctors; or a class method and its overrides) gets TYPE; in the body `*(OLD*)&f = p` -> `f = p` and `*(TYPE*)&p` -> `p`; at call sites `*(OLD*)&x` -> `x`, `(OLD*)&x` -> `&x` for pointer params, int literals holding float bits -> float literals (`0x3fc00000` -> `1.5f`), other OLD lvalues -> `*(TYPE*)&x`. A TYPE value that used to be converted, or another use of the param in the body, stops it (semantics change) unless `--force`. `--then` applies further targets on top (one gate) |
+| `base CLASS NEWBASE` | single inheritance only: CLASS's own fields below sizeof(NEWBASE) must exist in NEWBASE (same offset/type), old-base members used through CLASS or its subclasses must exist in NEWBASE or lie past its sizeof (then they become CLASS fields); uses are renamed to NEWBASE's names |
+| `check [--save]` | gate the uncommitted Source/ edits against the saved baseline (for hand edits) |
+
+References come from clang's AST (`Scripts/types/clangast.py`), parsed twice per TU (guest flags, and
+`-DMATCHED_NATIVE` with host flags, so both sides of `#ifdef MATCHED_NATIVE` are seen) plus the host
+alias TU (`Source/host/matched_pe_aliases.cpp`). TUs are pre-filtered by an include-closure index of
+files mentioning the name. Every edit is checked against the spelling at its location; a reference
+that is not at its spelling (token pasting, a macro argument) stops the op. `data/function_map.json`
+and `data/class_map.json` hold binary-derived labels (`C_vt...`, RTTI names), not source names, so a
+`class` rename leaves them alone (collect.py then maps the renamed class by its methods, not by name);
+only `move-method --tu` touches function_map (`file`).
+
+Gate (built in, `--no-gate` skips; `--no-build-matched` drops the last step): full match.py before
+and after, keyed by address (every MATCH still OK, no WIP's flat/blk distance worse, nothing lost: the
+renamed symbols are found by their `_ADDR` suffix), check_calls.py (MATCH mismatches not above the
+baseline), the native compile of every TU whose include closure has a changed file, and
+build_matched.sh (matched TUs, PE alias TU, all-objects link; it regenerates Scripts/matched_*.cpp,
+which are not committed). A failure restores every file (and git mv). The after-state is saved in
+build/types/rename_baseline.json keyed by a content hash of Source/ + function_map, so the next op on
+an unchanged tree skips the baseline run. Cost: ~3 min per op with a baseline, ~2 min without.
+
+Symbol-counter TUs: removing a declaration shifts every C1 number below it (docs/matching.md, 0x556D50).
+`--keep-count auto` replaces the dropped declaration with an anonymous enum of (names - 1) enumerators:
+names = the method + its named parameters, and the anonymous enum costs one number itself (measured:
+WIP 0x51A2E0 91 -> 95 instructions without it, 91 with `auto`, 95 with one enumerator more).
+
+Applied on branch `types-rename` (17 commits on top of main, each gated: [6723/6723], check_calls 0 MATCH
+mismatches, build_matched 389/389 TUs, PE alias TU and all-objects link OK, function stubs 2696 -> 2696,
+no WIP worse):
+
+- 0x4B0BA0 -> `C_pnl_btn::HitTest_4B0BA0` (move-method --tu --add-fields; +0x19C int carved from a pad),
+  then C_pnl_inp sizeof 0x204 -> 0x1D8 (its +0x202 field was pnl_btn's).
+- 0x4B3760 -> `C_pnl_edit::SetDisplay_4B3760` (move-method --tu --keep-count auto: the dropped
+  declaration made WIP 0x51A2E0 4 instructions worse), then C_pnl_lst +0x158 int, +0x15C
+  `T51E7F0Entry* bgShape_15c`, +0x160/+0x162 short (pnl_txt's names; 0x4BBAE0 uses them instead of raw
+  offsets; an enum keeps the name count).
+- int -> float parameters (param, `--then` for forwarding callers): Set9CC_421CD0, Set108C_421CE0
+  (bit-pattern ints became 1.0f/1.5f/2.0f), Init_409FD0 8..10 + Init_40A220 / Init_40B540, Init_4039E0,
+  Init_408F00 + the C_vt61E328 task views (T4039E0Task, T408F00Task, Move_34) + M_436900 / M_4369F0,
+  Init_4073F0 + N4073F0 / T4073F0Task + AttackPoint_436370, T_407460 + N407460, T_401170 a7 + the
+  T401170 view a6, T6288B8Attack (0x401170 view in WIP 0x543560), the AddRate/SubRate views (float*),
+  C_vt61DA40_UpdTgt::Set_08 (slot +0x08 is 0x41A890 `Update(float dt, float speed)`), U61C524::V_17C,
+  C_vt62A544::V_10. All MATCH bytes unchanged: VC6 passes a float lvalue with the same push.
+- C_scr_cred : C_pnl_txt (was C_pnl_lst); sizeof 0x1C4. Needed C_pnl_txt's GetLineText_11C and
+  MeasureRow_4BCBC0 declarations fixed to the real signatures first (`base` now refuses a method whose
+  signature differs between the old and the new base).
+- Left: M_424A60 stays int (its body writes the raw 4 bytes to the record file, no x87); the T401170
+  view's param 7 (the argument spells through a `#define G` macro, which the AST tool does not rewrite);
+  C_vt61C9D4's base (needs C_vt61C524 split into the 0x40-byte action base C_vt61D2C0, which has no
+  layout yet, and the move-to class: case-5 work); the merged headers C_vt61E328 / C_vt622368 /
+  C_vt62D238 (not attempted); `T4A4CE0Edit` (the 0x4A4CE0 view of C_pnl_edit, in a MATCH signature, still
+  binds SetDisplay_4B3760 to a stub). Source/app/C_vt61CE24.cpp was not touched (uncommitted edits in
+  the main checkout).
+
+infer.py fix (same day): a call to a C-linkage CRT function (crt_ident symbol without '?') no longer
+counts a field load still in ecx as `this` (`fld [f]; call __ftol` after `mov ecx,[this+0x48]`): the 10
+range_48 ptr-vs-float false positives are gone, ptr-vs-int 738 -> 678.

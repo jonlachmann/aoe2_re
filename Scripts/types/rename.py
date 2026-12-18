@@ -1,0 +1,1968 @@
+#!/usr/bin/env python3
+"""Coordinated renames across the reconstructed tree (docs/type_consolidation.md, "Renames").
+
+Every operation is atomic: all files or none. References are found with the clang AST
+(Scripts/types/clangast.py; guest ABI pass plus a -DMATCHED_NATIVE pass, so code under either
+side of `#ifdef MATCHED_NATIVE` is seen; Source/host/matched_pe_aliases.cpp too), never by regex,
+except `class`, which renames the identifier token everywhere (code and macro bodies, not
+comments/strings: type names have no locations in the AST dump).
+
+  rename.py class OLD NEW [--files]
+        rename a class/struct in Source/ (all TUs, headers, host files). --files also renames
+        <OLD>.hpp/.cpp/_views.hpp next to its definition (git mv) and the #include lines.
+  rename.py member CLASS OLD NEW
+        rename a field or method of CLASS: its declaration(s), out-of-line definition, overrides
+        in subclasses and every MemberExpr/DeclRefExpr that binds to it (through CLASS or any
+        subclass).
+  rename.py move-method CLASS::Name_ADDR NEWCLASS [--name NEW] [--tu FILE]
+        move a non-virtual method to the class it belongs to: drop its declaration from CLASS,
+        declare it in NEWCLASS (or reuse NEWCLASS's declaration with the same _ADDR suffix),
+        requalify the definition, rewrite the body's `this` member accesses to NEWCLASS's
+        members at the same offset/type (array members as `arr[i]`), and every caller's object
+        expression (`(CLASS*)x` casts -> `(NEWCLASS*)x`, other objects wrapped in a cast).
+        --tu also moves the body (with its marker and comment block) into FILE in address order;
+        if the gate fails there it is retried with the body left in place (VC6 per-TU state).
+  rename.py param 0xADDR INDEX TYPE [--force]
+        change parameter INDEX (1-based) of every declaration of the function with suffix _ADDR
+        (or the body under MATCH_FUNC/WIP_FUNC(0xADDR), for ctors) to TYPE. In the body
+        `*(OLD*)&field = param` becomes `field = param` when field has TYPE; at call sites
+        `*(OLD*)&x` becomes `x` when x has TYPE, a literal 0 stays, another OLD lvalue becomes
+        `*(TYPE*)&x`; anything else (a TYPE value that was converted, other uses of the param in
+        the body) changes semantics and stops the operation unless --force.
+  rename.py base CLASS NEWBASE
+        change CLASS's base class. CLASS's own fields below sizeof(NEWBASE) must exist in NEWBASE
+        at the same offset and type (their uses are renamed to NEWBASE's names); fields of the
+        old base that CLASS code uses and NEWBASE lacks must lie at/after sizeof(NEWBASE) and
+        become CLASS fields; pads are rebuilt so every remaining field keeps its offset.
+
+Common options: --root DIR (default: the tree this script lives in; the main checkout is
+refused unless TYPES_ALLOW_REPO=1), --dry (print the diff), --no-gate, --commit MSG (root must
+be a linked git worktree: commits exactly the touched paths), -j N.
+
+Gate (unless --no-gate): full match.py before and after (every MATCH still OK, no WIP's
+instruction/block distance worse, no function lost: functions are keyed by the `_ADDR` suffix,
+so renamed symbols are fine), check_calls.py (MATCH mismatches not above the baseline), the
+native clang compile of every TU whose include closure has a changed file, and build_matched.sh
+(every matched TU compiles, the PE alias TU compiles, the all-objects link succeeds; it
+regenerates Scripts/matched_*.cpp, which are not committed). On a failure every file is
+restored.
+"""
+import argparse
+import difflib
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import clangast as C
+import migrate as G
+
+HERE_ROOT = C.ROOT
+PY = os.path.join(HERE_ROOT, "venv", "bin", "python")
+SUFFIX = re.compile(r"_([0-9A-Fa-f]{6})$")
+MARKER = re.compile(r"\b(MATCH|WIP)_FUNC\(\s*0x([0-9A-Fa-f]+)\s*\)")
+INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
+
+
+class Fail(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ workspace
+
+class Ws:
+    def __init__(self, root, jobs):
+        self.root = os.path.abspath(root)
+        self.jobs = jobs
+        self._src = {}
+        self._incs = None
+
+    def src(self, rel):
+        s = self._src.get(rel)
+        if s is None:
+            s = self._src[rel] = G.Src(self.root, rel)
+        return s
+
+    def reset(self):
+        self._src = {}
+        self._incs = None
+
+    def tus(self):
+        out = []
+        for p in glob.glob(os.path.join(self.root, "Source", "**", "*.cpp"), recursive=True):
+            rel = os.path.relpath(p, self.root)
+            if rel.startswith(("Source/lifted/", "Source/host/", "Source/types/")):
+                continue
+            out.append(rel)
+        host = "Source/host/matched_pe_aliases.cpp"
+        if os.path.exists(os.path.join(self.root, host)):
+            out.append(host)
+        return sorted(out)
+
+    def files(self):
+        out = []
+        for ext in ("cpp", "hpp", "h"):
+            for p in glob.glob(os.path.join(self.root, "Source", "**", "*." + ext), recursive=True):
+                rel = os.path.relpath(p, self.root)
+                if not rel.startswith("Source/lifted/"):
+                    out.append(rel)
+        return sorted(set(out))
+
+    def resolve_inc(self, frm, name):
+        cands = [os.path.join(os.path.dirname(frm), name)] + [os.path.join(d, name) for d in C.INC_DIRS]
+        for c in cands:
+            c = os.path.normpath(c)
+            if os.path.exists(os.path.join(self.root, c)):
+                return c
+        return None
+
+    def includes(self):
+        """file -> set of files it includes directly (Source only)."""
+        if self._incs is None:
+            inc = {}
+            for f in self.files():
+                txt = open(os.path.join(self.root, f), "rb").read().decode("latin-1")
+                s = set()
+                for n in INCLUDE.findall(txt):
+                    r = self.resolve_inc(f, n)
+                    if r and not r.startswith("Source/lifted/"):
+                        s.add(r)
+                inc[f] = s
+            self._incs = inc
+        return self._incs
+
+    def closure(self, tu):
+        inc = self.includes()
+        seen, st = set(), [tu]
+        while st:
+            f = st.pop()
+            if f in seen:
+                continue
+            seen.add(f)
+            st.extend(inc.get(f, ()))
+        return seen
+
+    def users(self, files):
+        """TUs whose include closure contains any of files."""
+        files = set(files)
+        return [t for t in self.tus() if self.closure(t) & files]
+
+    def mentioning(self, ident):
+        """TUs whose closure has a file containing the identifier."""
+        pat = re.compile(r"\b%s\b" % re.escape(ident))
+        hit = [f for f in self.files() if pat.search(open(os.path.join(self.root, f), "rb").read().decode("latin-1"))]
+        return self.users(hit), hit
+
+
+# ------------------------------------------------------------------ AST (worker side)
+
+def ast_cmd(root, tu, mode):
+    if mode == "guest":
+        return [C.CLANG] + C.guest_flags(root) + ["-Xclang", "-ast-dump", tu]
+    cmd = [C.CLANG, "-x", "c++", "-std=c++98", "-w", "-fms-extensions", "-fsyntax-only",
+           "-Wno-cast-pointer-to-smaller-type", "-fno-color-diagnostics", "-ferror-limit=0"]
+    if mode == "native":
+        cmd.append("-DMATCHED_NATIVE")
+    for d in C.INC_DIRS:
+        cmd += ["-I", os.path.join(root, d)]
+    return cmd + ["-Xclang", "-ast-dump", tu]
+
+
+def load_ast(root, tu, mode):
+    r = subprocess.run(ast_cmd(root, tu, mode), cwd=root, capture_output=True)
+    return C.parse_ast(r.stdout.decode("utf-8", "replace")), C.errors(r.stderr.decode("utf-8", "replace"))
+
+
+ADDR_TAIL = re.compile(r"(?:->|\.)(~?\w+) (0x[0-9a-f]+)\s*$")
+DREF = re.compile(r"\b(?:Function|CXXMethod|Var|Field|CXXConstructor|ParmVar|EnumConstant) (0x[0-9a-f]+) '([^']*)'")
+
+
+def name_of(n):
+    """Declared name of a decl node."""
+    if n.kind in ("CXXRecordDecl", "RecordDecl"):
+        i = C.rec_info(n)
+        return i["name"] if i else None
+    if n.kind in ("FieldDecl", "VarDecl", "ParmVarDecl"):
+        i = C.field_info(n)
+        return i["name"] if i else None
+    if n.kind in ("CXXMethodDecl", "FunctionDecl", "CXXConstructorDecl", "CXXDestructorDecl"):
+        i = C.meth_info(n)
+        return i["name"] if i else None
+    return None
+
+
+def decl_type(n):
+    m = re.search(r"'([^']*)'(?::'([^']*)')?", n.rest)
+    return (m.group(1), m.group(2) or m.group(1)) if m else (None, None)
+
+
+def parent_ref(n, key):
+    m = re.search(r"\b%s (0x[0-9a-f]+)" % key, n.extra or "")
+    return m.group(1) if m else None
+
+
+class Tree:
+    """One parsed TU with indexes."""
+
+    def __init__(self, root, tu, mode):
+        self.root, self.tu, self.mode = root, tu, mode
+        self.top, self.errors = load_ast(root, tu, mode)
+        self.by_addr = {}
+        self.records = {}        # name -> [definition nodes]
+        for n in self.top.walk():
+            if n.addr:
+                self.by_addr[n.addr] = n
+            if n.kind in ("CXXRecordDecl", "RecordDecl"):
+                i = C.rec_info(n)
+                if i and i["definition"] and i["name"] and n.parent and n.parent.kind in ("TranslationUnitDecl",
+                                                                                           "NamespaceDecl",
+                                                                                           "LinkageSpecDecl"):
+                    self.records.setdefault(i["name"], []).append(n)
+
+    def loc(self, loc, name=None):
+        """(rel, off) of a location, verified against name when given; None if outside the tree."""
+        f = C.src_file(loc, self.root)
+        if not f or not f.startswith("Source/") or f.startswith("Source/lifted/"):
+            return None
+        try:
+            s = G.Src(self.root, f) if f not in _SRC else _SRC[f]
+        except OSError:
+            return None
+        _SRC[f] = s
+        off = s.off(loc[1], loc[2])
+        if name is not None and s.orig[off:off + len(name)] != name:
+            return ("?", f, off)
+        return (f, off)
+
+    def text(self, f, a, b):
+        return _SRC[f].orig[a:b]
+
+
+_SRC = {}
+
+
+def tok_end(f, off):
+    return _SRC[f].token_end(off)
+
+
+def node_span(t, n):
+    """(file, start, end) of an expression node's source text, None if not in the tree."""
+    if not n.b or not n.e:
+        return None
+    a = t.loc(n.b)
+    b = t.loc(n.e)
+    if not a or not b or a[0] == "?" or b[0] == "?" or a[0] != b[0] or a[1] > b[1]:
+        return None
+    s = _SRC[a[0]]
+    ml = s.macro_lines()
+    if (s.line_of(a[1]) in ml) != (s.line_of(b[1]) in ml):
+        return None                       # one end is a macro's spelling (e.g. `G->f` with #define G ...)
+    return a[0], a[1], tok_end(b[0], b[1])
+
+
+def strip(n):
+    while n.kind in ("ImplicitCastExpr", "ParenExpr") and n.children:
+        n = n.children[0]
+    return n
+
+
+def is_this(n):
+    n = strip(n)
+    return n.kind == "CXXThisExpr"
+
+
+def ast_job(args):
+    """Worker: run one op's scan on one TU/mode. Returns {"edits": [...], "notes": [...], "fail": [...]}"""
+    root, tu, mode, op = args
+    _SRC.clear()
+    t = Tree(root, tu, mode)
+    out = {"edits": [], "notes": [], "fail": [], "tu": tu, "mode": mode, "errors": t.errors[:3], "info": {}}
+    try:
+        SCAN[op["op"]](t, op, out)
+    except Fail as e:
+        out["fail"].append(str(e))
+    return out
+
+
+def E(out, f, a, b, text, why):
+    out["edits"].append((f, a, b, text, why))
+
+
+# ---- member
+
+def member_decls(t, cls, name, extra_names=()):
+    """addrs of CLASS::name (in-class decls, out-of-line defs, redecls, overrides in subclasses)."""
+    recs = {r.addr for r in t.records.get(cls, [])}
+    found = set()
+    for r in t.records.get(cls, []):
+        for c in r.children:
+            if name_of(c) == name and c.kind in ("FieldDecl", "VarDecl", "CXXMethodDecl", "FunctionDecl",
+                                                 "CXXConstructorDecl"):
+                found.add(c.addr)
+    for n in t.top.walk():
+        if n.kind in ("CXXMethodDecl", "VarDecl", "CXXConstructorDecl") and parent_ref(n, "parent") in recs \
+                and name_of(n) == name:
+            found.add(n.addr)
+    changed = True
+    while changed:
+        changed = False
+        for n in t.top.walk():
+            if n.addr in found:
+                continue
+            if n.kind in ("CXXMethodDecl", "VarDecl", "FunctionDecl") and parent_ref(n, "prev") in found:
+                found.add(n.addr)
+                changed = True
+            elif n.kind == "CXXMethodDecl":
+                for c in n.children:
+                    if c.kind == "Overrides" and any(a in found for a in re.findall(r"0x[0-9a-f]+", c.rest)):
+                        found.add(n.addr)
+                        changed = True
+                        break
+    return found
+
+
+def refs_to(t, addrs):
+    """MemberExpr / DeclRefExpr nodes binding to one of addrs: [(node, member name)]."""
+    out = []
+    for n in t.top.walk():
+        if n.kind == "MemberExpr":
+            m = ADDR_TAIL.search(n.rest)
+            if m and m.group(2) in addrs:
+                out.append((n, m.group(1)))
+        elif n.kind == "DeclRefExpr":
+            m = DREF.search(n.rest)
+            if m and m.group(1) in addrs:
+                out.append((n, m.group(2)))
+    return out
+
+
+def scan_member(t, op, out):
+    cls, old, new = op["cls"], op["old"], op["new"]
+    if not t.records.get(cls):
+        return
+    addrs = member_decls(t, cls, old)
+    if not addrs:
+        return
+    out["info"]["found"] = True
+    for a in addrs:
+        n = t.by_addr[a]
+        nm = name_of(n)
+        L = t.loc(n.loc, nm)
+        if L and L[0] == "?":
+            out["fail"].append("%s: declaration of %s at %s:%d not at its spelling" % (t.tu, nm, L[1], L[2]))
+        elif L:
+            E(out, L[0], L[1], L[1] + len(nm), new if nm == old else nm, "decl")
+    for c in t.top.walk():
+        if c.kind == "CXXCtorInitializer" and any(x in c.rest for x in addrs):
+            out["fail"].append("%s: mem-initializer of %s (no location in the dump; rename by hand)" % (t.tu, old))
+    for n, nm in refs_to(t, addrs):
+        L = t.loc(n.e or n.b, nm)
+        if not L:
+            continue
+        if L[0] == "?":
+            out["fail"].append("%s: reference to %s at %s:%d not at its spelling (macro?)" % (t.tu, nm, L[1], L[2]))
+            continue
+        E(out, L[0], L[1], L[1] + len(nm), new if nm == old else nm, "ref")
+
+
+# ---- move-method
+
+def flat_layout(lay, name, base=0, via=None, depth=0):
+    """[(abs off, field name, type, declaring record)] through bases."""
+    r = lay.get(name)
+    if r is None or depth > 12:
+        return []
+    out = []
+    for m in r["members"]:
+        if m["kind"] == "base":
+            out += flat_layout(lay, C.strip_tag(m["type"]), base + m["off"], name, depth + 1)
+        elif m["kind"] == "field" and m.get("name"):
+            out.append((base + m["off"], m["name"], m["type"], name))
+    return out
+
+
+def chain(lay, name, depth=0):
+    r = lay.get(name)
+    if r is None or depth > 12:
+        return [name]
+    out = [name]
+    for m in r["members"]:
+        if m["kind"] == "base":
+            out += chain(lay, C.strip_tag(m["type"]), depth + 1)
+    return out
+
+
+def layouts_of(root, tu):
+    txt, _, _ = C.run(root, tu, "layout")
+    lay = {}
+    for r in C.parse_layouts(txt):
+        lay.setdefault(C.strip_tag(r["name"]), r)
+    return lay
+
+
+def ntype(t):
+    return re.sub(r"\s+", " ", C.strip_tag(t or "")).replace(" *", "*").strip()
+
+
+def owner_rec(t, decl):
+    p = decl.parent
+    if p is not None and p.kind in ("CXXRecordDecl", "RecordDecl"):
+        return name_of(p)
+    pa = parent_ref(decl, "parent")
+    if pa and pa in t.by_addr:
+        return name_of(t.by_addr[pa])
+    return None
+
+
+def find_method(t, cls, name):
+    """(in-class decl node, definition node with body) for cls::name."""
+    decl = None
+    for r in t.records.get(cls, []):
+        for c in r.children:
+            if c.kind in ("CXXMethodDecl",) and name_of(c) == name:
+                decl = c
+    recs = {r.addr for r in t.records.get(cls, [])}
+    dfn = None
+    for n in t.top.walk():
+        if n.kind == "CXXMethodDecl" and name_of(n) == name and any(c.kind == "CompoundStmt" for c in n.children):
+            if parent_ref(n, "parent") in recs or (n.parent and n.parent.addr in recs):
+                dfn = n
+    return decl, dfn
+
+
+def suffix_method(t, cls_chain, addr_hex):
+    for cls in cls_chain:
+        for r in t.records.get(cls, []):
+            for c in r.children:
+                if c.kind == "CXXMethodDecl":
+                    nm = name_of(c) or ""
+                    m = SUFFIX.search(nm)
+                    if m and m.group(1).upper() == addr_hex:
+                        return cls, c
+    return None, None
+
+
+def scan_move_def(t, op, out):
+    """Definition TU: body member rewrites, qualifier, decls (run once, guest mode)."""
+    cls, name, newcls, newname = op["cls"], op["name"], op["newcls"], op["newname"]
+    lay = op["lay"]
+    decl, dfn = find_method(t, cls, name)
+    if dfn is None:
+        return
+    out["info"]["def"] = True
+    if decl is not None and "virtual" in (decl.rest + decl.extra):
+        raise Fail("%s::%s is virtual (vtable slot): not moved" % (cls, name))
+    if dfn.loc is None:
+        raise Fail("definition has no location")
+    L = t.loc(dfn.loc, name)
+    if not L or L[0] == "?":
+        raise Fail("definition name not at its spelling")
+    f, off = L
+    s = _SRC[f]
+    # qualifier `CLASS::` right before the name
+    q = s.orig.rfind(cls, 0, off)
+    if q < 0 or not re.fullmatch(r"\s*::\s*", s.orig[q + len(cls):off]):
+        raise Fail("no `%s::` qualifier before the definition" % cls)
+    E(out, f, q, q + len(cls), newcls, "qualifier")
+    if newname != name:
+        E(out, f, off, off + len(name), newname, "name")
+    # body: member accesses through this
+    old_flat = {(r, n): (o, ty) for o, n, ty, r in flat_layout(lay, cls)}
+    new_flat = flat_layout(lay, newcls)
+    new_chain = set(chain(lay, newcls))
+    unresolved = []
+    adds = {}
+    for n in dfn.walk():
+        if n.kind != "MemberExpr" or not n.children or not is_this(n.children[0]):
+            continue
+        m = ADDR_TAIL.search(n.rest)
+        if not m:
+            continue
+        mname, maddr = m.group(1), m.group(2)
+        md = t.by_addr.get(maddr)
+        if md is None:
+            unresolved.append(mname)
+            continue
+        orec = owner_rec(t, md)
+        if orec in new_chain:
+            continue                          # common base member
+        ML = t.loc(n.e or n.b, mname)
+        if not ML or ML[0] == "?":
+            unresolved.append(mname + " (location)")
+            continue
+        if md.kind == "FieldDecl":
+            key = (orec, mname)
+            if key not in old_flat:
+                unresolved.append(mname + " (no layout)")
+                continue
+            o, ty = old_flat[key]
+            rep = None
+            for o2, n2, t2, r2 in new_flat:
+                if o2 == o and ntype(t2) == ntype(ty):
+                    rep = n2
+                    break
+            if rep is None:
+                for o2, n2, t2, r2 in new_flat:
+                    am = re.match(r"^(.*?)\[(\d+)\]$", ntype(t2))
+                    if not am or not (o2 <= o):
+                        continue
+                    et = am.group(1)
+                    es = C.type_size(et, {k: v["size"] for k, v in lay.items()})
+                    if not es or ntype(et) != ntype(ty):
+                        continue
+                    k, rem = divmod(o - o2, es)
+                    if rem == 0 and k < int(am.group(2)):
+                        rep = "%s[%d]" % (n2, k)
+                        break
+            if rep is None and op.get("add_fields"):
+                rep = pad_field(t, lay, newcls, o, ty, mname, adds)
+            if rep is None:
+                unresolved.append("%s +0x%X %s" % (mname, o, ty))
+                continue
+            E(out, ML[0], ML[1], ML[1] + len(mname), rep, "body field")
+        elif md.kind == "CXXMethodDecl":
+            sm = SUFFIX.search(mname)
+            hit = None
+            if sm:
+                _, hit = suffix_method(t, chain(lay, newcls), sm.group(1).upper())
+            if hit is None:
+                unresolved.append(mname + "()")
+                continue
+            E(out, ML[0], ML[1], ML[1] + len(mname), name_of(hit), "body method")
+        else:
+            unresolved.append(mname)
+    if unresolved:
+        raise Fail("%s has no counterpart in %s for: %s" % (cls, newcls, ", ".join(sorted(set(unresolved)))))
+    split_pads(t, lay, newcls, adds, out)
+    # declarations: drop CLASS's, declare in NEWCLASS unless it has one with the suffix
+    if decl is not None and decl.b:
+        D = t.loc(decl.b)
+        De = t.loc(decl.e)
+        if D and De and D[0] != "?":
+            ds = _SRC[D[0]]
+            semi = ds.orig.find(";", tok_end(De[0], De[1]) - 1)
+            ls = ds.orig.rfind("\n", 0, D[1]) + 1
+            le = ds.orig.find("\n", semi)
+            le = len(ds.orig) if le < 0 else le + 1
+            line_rest = ds.orig[semi + 1:le].strip()
+            pre = ds.orig[ls:D[1]].strip()
+            dtext = ds.orig[D[1]:semi + 1]
+            kc = op.get("keep_count")
+            rep = ""
+            if kc is not None:
+                nnames = 1 + sum(1 for c in decl.children if c.kind == "ParmVarDecl" and name_of(c))
+                # an anonymous enum costs one number itself (measured on 0x51A2E0, 2026-12-18)
+                k = nnames - 1 + int(kc) if str(kc).startswith(("+", "-")) else int(kc) if kc != "auto" else nnames - 1
+                if k > 0:
+                    ind = re.match(r"^\s*", ds.orig[ls:D[1]]).group(0)
+                    rep = "enum { %s };   // keeps the C1 name count (rename.py: %s moved to %s)" % (
+                        ", ".join("kMoved_%s_%d" % (name, i) for i in range(k)), name, newcls)
+                    if not pre and (not line_rest or line_rest.startswith("//")):
+                        rep = ind + rep + "\n"
+            if not pre and (not line_rest or line_rest.startswith("//")):
+                E(out, D[0], ls, le, rep, "drop decl")
+            else:
+                E(out, D[0], D[1], semi + 1, rep.strip(), "drop decl")
+            out["info"]["decl_text"] = dtext
+    sm = SUFFIX.search(newname)
+    _, have = suffix_method(t, [newcls], sm.group(1).upper()) if sm else (None, None)
+    nrec = t.records.get(newcls)
+    if not nrec:
+        out["info"]["need_include"] = True
+        return
+    out["info"]["newcls_file"] = C.src_file(nrec[0].loc or nrec[0].b, t.root)
+    if have is not None:
+        hn = name_of(have)
+        if hn != newname:
+            raise Fail("%s already declares %s for this address: use --name %s" % (newcls, hn, hn))
+        out["info"]["reused_decl"] = hn
+    else:
+        dtext = out["info"].get("decl_text")
+        if not dtext:
+            raise Fail("no in-class declaration of %s::%s to copy" % (cls, name))
+        dtext = re.sub(r"\b%s\b" % re.escape(name), newname, dtext, count=1)
+        RE = t.loc(nrec[0].e)
+        if not RE or RE[0] == "?":
+            raise Fail("end of %s not found" % newcls)
+        rs = _SRC[RE[0]]
+        ls = rs.orig.rfind("\n", 0, RE[1]) + 1
+        E(out, RE[0], ls, ls, "    %s   // moved from %s (rename.py)\n" % (dtext.strip(), cls), "add decl")
+
+
+PAD_NAME = re.compile(r"^(pad|_pad|gap|unk|f)_?[0-9a-fA-F]*$|^pad")
+
+
+def pad_field(t, lay, cls, off, ty, name, adds):
+    """A field of type ty at off carved out of an unused pad of cls (direct member): returns its name."""
+    rs = {k: v["size"] for k, v in lay.items()}
+    sz = C.type_size(ty, rs)
+    if not sz:
+        return None
+    for m in lay[cls]["members"]:
+        if m["kind"] != "field" or not m.get("name"):
+            continue
+        am = re.match(r"^(?:unsigned )?char\[(\d+)\]$", ntype(m["type"]))
+        if not am or not PAD_NAME.match(m["name"]):
+            continue
+        if m["off"] <= off and off + sz <= m["off"] + int(am.group(1)):
+            if off % min(sz, 4):
+                return None
+            for o2, s2, _, n2 in adds.get(m["name"], []):
+                if o2 == off:
+                    return n2
+                if o2 < off + sz and off < o2 + s2:
+                    return None
+            adds.setdefault(m["name"], []).append((off, sz, ty, name))
+            return name
+    return None
+
+
+def split_pads(t, lay, cls, adds, out):
+    if not adds:
+        return
+    recs = t.records.get(cls) or []
+    for padname, fields in adds.items():
+        pm = [m for m in lay[cls]["members"] if m["kind"] == "field" and m.get("name") == padname][0]
+        p0 = pm["off"]
+        p1 = p0 + int(re.search(r"\[(\d+)\]", pm["type"]).group(1))
+        node = None
+        for r in recs:
+            for c in r.children:
+                if c.kind == "FieldDecl" and name_of(c) == padname:
+                    node = c
+        if node is None:
+            raise Fail("pad %s of %s not found" % (padname, cls))
+        L = t.loc(node.b)
+        if not L or L[0] == "?":
+            raise Fail("pad %s not in source" % padname)
+        s = _SRC[L[0]]
+        ls = s.orig.rfind("\n", 0, L[1]) + 1
+        le = s.orig.find("\n", L[1]) + 1
+        ind = re.match(r"^\s*", s.orig[ls:le]).group(0)
+        lines = []
+        pos = p0
+        for off, sz, ty, name in sorted(fields):
+            if off > pos:
+                lines.append("%schar pad_%x[0x%x - 0x%x];" % (ind, pos, off, pos))
+            lines.append("%s%s %s;   // +0x%X (rename.py move-method)" % (ind, ty, name, off))
+            pos = off + sz
+        if pos < p1:
+            lines.append("%schar pad_%x[0x%x - 0x%x];" % (ind, pos, p1, pos))
+        E(out, L[0], ls, le, "\n".join(lines) + "\n", "split pad")
+        out["info"].setdefault("added_fields", []).extend("%s +0x%X" % (n, o) for o, _, _, n in fields)
+
+
+def scan_move_callers(t, op, out):
+    cls, name, newcls, newname = op["cls"], op["name"], op["newcls"], op["newname"]
+    if not t.records.get(cls):
+        return
+    addrs = member_decls(t, cls, name)
+    if not addrs:
+        return
+    if t.records.get(newcls):
+        out["info"]["sees_new"] = True
+    for n, nm in refs_to(t, addrs):
+        if n.kind != "MemberExpr":
+            out["fail"].append("%s: non-call reference to %s (address taken?)" % (t.tu, nm))
+            continue
+        ML = t.loc(n.e or n.b, nm)
+        if not ML or ML[0] == "?":
+            out["fail"].append("%s: call of %s not at its spelling" % (t.tu, nm))
+            continue
+        f = ML[0]
+        # skip references inside the definition itself (handled by the def scan)
+        base = n.children[0] if n.children else None
+        if base is None:
+            continue
+        sb = strip(base)
+        if sb.kind == "CXXThisExpr" and "implicit" in sb.rest:
+            E(out, f, ML[1], ML[1] + len(nm), "((%s*)this)->%s" % (newcls, newname), "caller this")
+            out["info"]["calls"] = out["info"].get("calls", 0) + 1
+            continue
+        out["info"]["calls"] = out["info"].get("calls", 0) + 1
+        E(out, f, ML[1], ML[1] + len(nm), newname, "caller name") if newname != nm else None
+        cast = sb
+        if cast.kind == "CStyleCastExpr":
+            sp = node_span(t, cast)
+            if sp and sp[0] == f:
+                txt = _SRC[f].orig[sp[1]:sp[2]]
+                m = re.match(r"\(\s*(?:class\s+|struct\s+)?%s\s*\*\s*\)" % re.escape(cls), txt)
+                if m:
+                    k = txt.index(cls)
+                    E(out, f, sp[1] + k, sp[1] + k + len(cls), newcls, "caller cast")
+                    continue
+        sp = node_span(t, base)
+        if not sp or sp[0] != f:
+            out["fail"].append("%s: object expression of the %s call not in source" % (t.tu, nm))
+            continue
+        arrow = _SRC[f].orig[sp[2]:ML[1]]
+        if "->" in arrow:
+            E(out, f, sp[1], sp[1], "((%s*)(" % newcls, "caller wrap")
+            E(out, f, sp[2], sp[2], "))", "caller wrap")
+        elif "." in arrow:
+            E(out, f, sp[1], sp[1], "((%s*)&(" % newcls, "caller wrap")
+            E(out, f, sp[2], ML[1], "))->", "caller wrap")
+        else:
+            out["fail"].append("%s: cannot rewrite the object expression of a %s call" % (t.tu, nm))
+
+
+# ---- param
+
+def target_funcs(t, op):
+    """Decl nodes for the function at op['addr']: name suffix or the body under its marker."""
+    if op.get("cls"):
+        return member_decls(t, op["cls"], op["name"]) if t.records.get(op["cls"]) else set()
+    hx = op["hex"]
+    found = set()
+    kinds = ("FunctionDecl", "CXXMethodDecl", "CXXConstructorDecl", "CXXDestructorDecl")
+    marks = op.get("marks", {})
+    for n in t.top.walk():
+        if n.kind not in kinds:
+            continue
+        nm = name_of(n) or ""
+        m = SUFFIX.search(nm)
+        if m and m.group(1).upper() == hx:
+            found.add(n.addr)
+            continue
+        if n.loc and any(c.kind == "CompoundStmt" for c in n.children):
+            f = C.src_file(n.b, t.root)
+            if f in marks and n.b:
+                for ln in marks[f]:
+                    if 0 < n.b[1] - ln <= 3:
+                        found.add(n.addr)
+    changed = True
+    while changed:
+        changed = False
+        for n in t.top.walk():
+            if n.kind in kinds and n.addr not in found:
+                p = parent_ref(n, "prev")
+                if p in found or any(parent_ref(t.by_addr[a], "prev") == n.addr for a in found if a in t.by_addr):
+                    found.add(n.addr)
+                    changed = True
+    return found
+
+
+def deref_cast_of(n):
+    """`*(T*)&E` -> (T, E node) or None."""
+    n = strip(n)
+    if n.kind != "UnaryOperator" or "prefix '*'" not in n.rest:
+        return None
+    c = strip(n.children[0]) if n.children else None
+    if c is None or c.kind != "CStyleCastExpr":
+        return None
+    ct = decl_type(c)[0] or ""
+    a = strip(c.children[0]) if c.children else None
+    if a is None or a.kind != "UnaryOperator" or "prefix '&'" not in a.rest:
+        return None
+    return ntype(ct).rstrip("*").strip(), a.children[0]
+
+
+def float_lit(txt):
+    """An int literal holding float bits -> the shortest float literal with the same bits."""
+    import struct
+    try:
+        v = int(txt.rstrip("uUlL"), 0) & 0xFFFFFFFF
+    except ValueError:
+        return None
+    f = struct.unpack("<f", struct.pack("<I", v))[0]
+    if f != f or f in (float("inf"), float("-inf")):
+        return None
+    for p in range(1, 12):
+        r = "%.*g" % (p, f)
+        if struct.unpack("<I", struct.pack("<f", float(r)))[0] == v:
+            if "e" not in r and "." not in r:
+                r += ".0"
+            return r + "f"
+    return None
+
+
+def ptr_cast_of(n):
+    """`(T*)&E` -> (normalized 'T*', E node) or None."""
+    n = strip(n)
+    if n.kind != "CStyleCastExpr":
+        return None
+    ct = ntype(decl_type(n)[0] or "")
+    a = strip(n.children[0]) if n.children else None
+    if a is None or a.kind != "UnaryOperator" or "prefix '&'" not in a.rest:
+        return None
+    return ct, a.children[0]
+
+
+def scan_param(t, op, out):
+    tgt = target_funcs(t, op)
+    if not tgt:
+        return
+    out["info"]["found"] = True
+    for idx in op["indices"]:
+        scan_param_one(t, op, out, idx, tgt)
+
+
+def reinterp_of(n, newn):
+    """DeclRefExpr n inside `*(NEW*)&n`: the outer '*' node, else None."""
+    u = n.parent
+    while u is not None and u.kind == "ParenExpr":
+        u = u.parent
+    if u is None or u.kind != "UnaryOperator" or "prefix '&'" not in u.rest:
+        return None
+    c = u.parent
+    while c is not None and c.kind == "ParenExpr":
+        c = c.parent
+    if c is None or c.kind != "CStyleCastExpr" or ntype(decl_type(c)[0]).rstrip("*").strip() != newn:
+        return None
+    d = c.parent
+    while d is not None and d.kind == "ParenExpr":
+        d = d.parent
+    if d is None or d.kind != "UnaryOperator" or "prefix '*'" not in d.rest:
+        return None
+    return d
+
+
+def scan_param_one(t, op, out, idx, tgt):
+    newt = op["type"]
+    newn = ntype(newt)
+    parms = {}
+    for a in tgt:
+        n = t.by_addr[a]
+        if re.match(r"^(\w+ )*implicit\b", n.rest):
+            continue                              # implicit copy ctor / assignment
+        ps = [c for c in n.children if c.kind == "ParmVarDecl"]
+        if len(ps) < idx:
+            out["fail"].append("%s: %s has %d params" % (t.tu, name_of(n), len(ps)))
+            continue
+        p = ps[idx - 1]
+        oldt = decl_type(p)[0]
+        parms[p.addr] = (n, oldt)
+        if ntype(oldt) == newn:
+            continue
+        B = t.loc(p.b)
+        if not B or B[0] == "?":
+            continue
+        f = B[0]
+        pn = name_of(p)
+        if p.loc and pn:
+            NL = t.loc(p.loc, pn)
+            if NL and NL[0] == f:
+                E(out, f, B[1], NL[1], newt + " ", "param type")
+                continue
+        sp = node_span(t, p)
+        if sp:
+            E(out, f, sp[1], sp[2], newt, "param type")
+    # body uses of the param
+    for paddr, (fn, oldt) in parms.items():
+        if ntype(oldt) == newn:
+            continue
+        for n in fn.walk():
+            if n.kind != "DeclRefExpr" or paddr not in n.rest:
+                continue
+            # climb: ImplicitCast -> BinaryOperator '=' rhs
+            u = n.parent
+            while u is not None and u.kind in ("ImplicitCastExpr", "ParenExpr"):
+                u = u.parent
+            ok = False
+            ro = reinterp_of(n, newn)
+            if ro is not None:
+                sp = node_span(t, ro)
+                if sp:
+                    E(out, sp[0], sp[1], sp[2], name_of(t.by_addr[paddr]), "body reinterpret")
+                    continue
+            if u is not None and u.kind == "BinaryOperator" and "'='" in u.rest and len(u.children) == 2:
+                dc = deref_cast_of(u.children[0])
+                if dc and ntype(dc[0]) == ntype(oldt) and ntype(decl_type(strip(dc[1]))[0]) == newn:
+                    sp, ep = node_span(t, u.children[0]), node_span(t, dc[1])
+                    if sp and ep and sp[0] == ep[0]:
+                        E(out, sp[0], sp[1], sp[2], _SRC[ep[0]].orig[ep[1]:ep[2]], "body store")
+                        ok = True
+                elif ntype(decl_type(strip(u.children[0]))[0]) == newn:
+                    ok = True                     # plain store into a TYPE lvalue (was a conversion)
+                    out["notes"].append("%s: %s stored into a %s directly (it was converted)" % (t.tu, name_of(fn), newt))
+                    if not op.get("force"):
+                        out["fail"].append("%s: body converts the param on a store; --force to accept" % t.tu)
+            if not ok and not op.get("force"):
+                sp = node_span(t, n)
+                out["fail"].append("%s: other use of param %d in %s at %s" % (
+                    t.tu, idx, name_of(fn), "%s:%d" % (sp[0], _SRC[sp[0]].line_of(sp[1])) if sp else "?"))
+    # call sites
+    oldtypes = {ntype(o) for _, o in parms.values()}
+    ctor_sigs = set()
+    for a in tgt:
+        n = t.by_addr[a]
+        if n.kind == "CXXConstructorDecl":
+            ctor_sigs.add((owner_rec(t, n), decl_type(n)[0]))
+    for n in t.top.walk():
+        args = None
+        if n.kind in ("CallExpr", "CXXMemberCallExpr") and n.children:
+            callee = strip(n.children[0])
+            m = ADDR_TAIL.search(callee.rest) if callee.kind == "MemberExpr" else DREF.search(callee.rest)
+            a = m.group(2) if (m and callee.kind == "MemberExpr") else (m.group(1) if m else None)
+            if a in tgt:
+                args = n.children[1:]
+        elif n.kind == "CXXConstructExpr" and ctor_sigs:
+            ts = re.findall(r"'([^']*)'", n.rest)
+            if len(ts) >= 2 and (C.strip_tag(ts[0]), ts[1]) in {(C.strip_tag(x or ""), y) for x, y in ctor_sigs}:
+                args = n.children
+        if args is None:
+            continue
+        args = [x for x in args if x.kind != "CXXDefaultArgExpr"]
+        if len(args) < idx:
+            continue
+        arg = args[idx - 1]
+        sp = node_span(t, arg)
+        if not sp:
+            out["fail"].append("%s: call argument not in source" % t.tu)
+            continue
+        f = sp[0]
+        txt = _SRC[f].orig[sp[1]:sp[2]]
+        dc = deref_cast_of(arg)
+        inner = arg
+        while inner.kind in ("ImplicitCastExpr",) and inner.children:
+            inner = inner.children[0]
+        it = ntype(decl_type(inner)[0])
+        pc = ptr_cast_of(arg)
+        if dc and ntype(dc[0]) in oldtypes and ntype(decl_type(strip(dc[1]))[0]) == newn:
+            ep = node_span(t, dc[1])
+            E(out, f, sp[1], sp[2], _SRC[ep[0]].orig[ep[1]:ep[2]], "call unwrap")
+        elif pc and pc[0] in oldtypes and newn.endswith("*") and \
+                ntype(decl_type(strip(pc[1]))[0]) == newn[:-1].strip():
+            ep = node_span(t, pc[1])
+            E(out, f, sp[1], sp[2], "&" + _SRC[ep[0]].orig[ep[1]:ep[2]], "call unwrap ptr")
+        elif strip(arg).kind in ("IntegerLiteral",) and txt.strip() in ("0", "0x0"):
+            pass
+        elif strip(arg).kind == "IntegerLiteral" and newn == "float" and float_lit(txt.strip()):
+            E(out, f, sp[1], sp[2], float_lit(txt.strip()), "call float bits")
+        elif it == newn:
+            out["notes"].append("%s:%d passes a %s that was converted" % (f, _SRC[f].line_of(sp[1]), newt))
+            if not op.get("force"):
+                out["fail"].append("%s:%d: a %s argument was converted to the old type (semantics change)" % (
+                    f, _SRC[f].line_of(sp[1]), newt))
+        elif it in oldtypes and "lvalue" in inner.rest:
+            E(out, f, sp[1], sp[2], "*(%s*)&%s" % (newt, txt), "call reinterpret")
+        else:
+            out["fail"].append("%s:%d: argument `%s` (%s) can't be passed as %s unchanged" % (
+                f, _SRC[f].line_of(sp[1]), txt.strip()[:40], it, newt))
+
+
+# ---- base
+
+def scan_base(t, op, out):
+    cls, newbase = op["cls"], op["newbase"]
+    recs = t.records.get(cls)
+    if not recs:
+        return
+    lay = op["lay"]
+    if newbase not in lay:
+        raise Fail("%s not visible where %s is defined" % (newbase, cls))
+    r = recs[0]
+    out["info"]["found"] = True
+    rf = C.src_file(r.loc, t.root)
+    out["info"]["file"] = rf
+    old_bases = [C.strip_tag(m["type"]) for m in lay[cls]["members"] if m["kind"] == "base"]
+    if len(old_bases) != 1:
+        raise Fail("%s has %d bases (only single inheritance)" % (cls, len(old_bases)))
+    oldbase = old_bases[0]
+    nb_size = lay[newbase]["size"]
+    nb_flat = flat_layout(lay, newbase)
+    ob_flat = flat_layout(lay, oldbase)
+    nb_by = {(o, ntype(ty)): n for o, n, ty, _ in nb_flat}
+    nb_chain = set(chain(lay, newbase))
+    own = [m for m in lay[cls]["members"] if m["kind"] == "field"]
+    # which old-base members does code use through CLASS or subclasses? (all TUs: op["used"])
+    used = op.get("used", {})
+    mapping = {}                                  # (declaring rec, name) -> new name or None (keep own)
+    add_fields = []
+    for o, n, ty, rec in ob_flat:
+        if rec in nb_chain:
+            continue
+        if (rec, n) not in used:
+            continue
+        k = (o, ntype(ty))
+        if k in nb_by:
+            mapping[(rec, n)] = nb_by[k]
+        elif o >= nb_size:
+            add_fields.append((o, n, ty))
+        else:
+            raise Fail("%s::%s (+0x%X %s, used via %s) has no counterpart in %s below its sizeof 0x%X" % (
+                rec, n, o, ty, cls, newbase, nb_size))
+    # methods of the old base chain used through CLASS: same name or same _ADDR suffix in the new chain
+    fields_used = {(rec, n) for o, n, ty, rec in ob_flat}
+    ob_chain = set(chain(lay, oldbase))
+    missing = []
+    for rec, n in sorted(used):
+        if rec in nb_chain or rec not in ob_chain or (rec, n) in fields_used:
+            continue
+        hit = None
+        for X in chain(lay, newbase):
+            for rr in t.records.get(X, []):
+                for c in rr.children:
+                    if c.kind != "CXXMethodDecl":
+                        continue
+                    cn = name_of(c) or ""
+                    sa, sb = SUFFIX.search(cn), SUFFIX.search(n)
+                    if cn == n or (sa and sb and sa.group(1).upper() == sb.group(1).upper()):
+                        hit = hit or cn
+        if hit is not None:
+            ot = [decl_type(c)[0] for rr in t.records.get(rec, []) for c in rr.children
+                  if c.kind == "CXXMethodDecl" and name_of(c) == n]
+            nt = [decl_type(c)[0] for X in chain(lay, newbase) for rr in t.records.get(X, []) for c in rr.children
+                  if c.kind == "CXXMethodDecl" and name_of(c) == hit]
+            if ot and nt and ot[0] != nt[0]:
+                missing.append("%s::%s() as %s (%s vs %s)" % (rec, n, hit, ot[0], nt[0]))
+                continue
+        if hit is None:
+            missing.append("%s::%s()" % (rec, n))
+        elif hit != n:
+            mapping[(rec, n)] = hit
+    if missing:
+        raise Fail("methods used through %s have no counterpart in %s (or another signature: fix the "
+                   "declaration first): %s" % (cls, newbase, ", ".join(missing)))
+    drop_own = []
+    for m in own:
+        if m["off"] < nb_size:
+            k = (m["off"], ntype(m["type"]))
+            if k not in nb_by:
+                if (m["name"] or "").startswith(("pad", "_pad", "f_pad")) or re.match(r"^(pad|gap|unk)_", m["name"] or ""):
+                    drop_own.append(m)
+                    continue
+                raise Fail("%s::%s (+0x%X %s) lies inside %s (sizeof 0x%X) with no field there" % (
+                    cls, m["name"], m["off"], m["type"], newbase, nb_size))
+            mapping[(cls, m["name"])] = nb_by[k]
+            drop_own.append(m)
+    out["info"]["mapping"] = {"%s::%s" % k: v for k, v in mapping.items()}
+    out["info"]["add_fields"] = add_fields
+    out["info"]["drop_own"] = [m["name"] for m in drop_own]
+    out["info"]["oldbase"] = oldbase
+    out["info"]["nb_size"] = nb_size
+    out["info"]["own"] = [(m["off"], m["name"], m["type"]) for m in own]
+
+
+def scan_base_uses(t, op, out):
+    """Which inherited members are used through CLASS (or below); returns them in info['used']."""
+    cls = op["cls"]
+    if not t.records.get(cls):
+        return
+    sub = op["subclasses"]
+    used = set()
+    for n in t.top.walk():
+        if n.kind != "MemberExpr" or not n.children:
+            continue
+        m = ADDR_TAIL.search(n.rest)
+        if not m:
+            continue
+        bt = ntype(decl_type(strip(n.children[0]))[0] or "").rstrip("*").strip()
+        if bt not in sub:
+            continue
+        md = t.by_addr.get(m.group(2))
+        if md is None:
+            continue
+        used.add((owner_rec(t, md), m.group(1), m.group(2)))
+    out["info"]["used"] = sorted(used)
+
+
+def scan_base_rename(t, op, out):
+    """Rename uses of members whose declaring record changes (old base / own fields) to NEWBASE names."""
+    cls = op["cls"]
+    if not t.records.get(cls):
+        return
+    mp = op["mapping"]
+    sub = op["subclasses"]
+    for n in t.top.walk():
+        if n.kind != "MemberExpr" or not n.children:
+            continue
+        m = ADDR_TAIL.search(n.rest)
+        if not m:
+            continue
+        bt = ntype(decl_type(strip(n.children[0]))[0] or "").rstrip("*").strip()
+        if bt not in sub:
+            continue
+        md = t.by_addr.get(m.group(2))
+        if md is None:
+            continue
+        key = "%s::%s" % (owner_rec(t, md), m.group(1))
+        if key in mp and mp[key] != m.group(1):
+            L = t.loc(n.e or n.b, m.group(1))
+            if L and L[0] != "?":
+                E(out, L[0], L[1], L[1] + len(m.group(1)), mp[key], "base member")
+            else:
+                out["fail"].append("%s: use of %s not at its spelling" % (t.tu, key))
+
+
+SCAN = {"member": scan_member, "move_def": scan_move_def, "move_callers": scan_move_callers,
+        "param": scan_param, "base": scan_base, "base_uses": scan_base_uses, "base_rename": scan_base_rename}
+
+
+# ------------------------------------------------------------------ driver side
+
+def run_scans(ws, tus, op, modes=("guest", "native")):
+    jobs = []
+    for tu in tus:
+        for mode in modes:
+            m = "host" if tu.startswith("Source/host/") and mode != "guest" else mode
+            if tu.startswith("Source/host/") and mode == "guest":
+                continue
+            jobs.append((ws.root, tu, m, op))
+    res = []
+    with ProcessPoolExecutor(max_workers=ws.jobs) as ex:
+        for r in ex.map(ast_job, jobs):
+            res.append(r)
+    return res
+
+
+def merge_edits(results):
+    edits = {}
+    fails, notes = [], []
+    for r in results:
+        fails += r["fail"]
+        notes += r["notes"]
+        for f, a, b, text, why in r["edits"]:
+            k = (f, a, b)
+            if k in edits and edits[k][0] != text:
+                fails.append("conflicting edits at %s+%d: %r vs %r" % (f, a, edits[k][0], text))
+            edits[k] = (text, why)
+    return edits, sorted(set(fails)), sorted(set(notes))
+
+
+def apply_to_texts(ws, edits, texts=None):
+    """edits {(f,a,b): (text, why)} -> {file: new text} (on top of texts when given)."""
+    by = {}
+    for (f, a, b), (text, why) in edits.items():
+        by.setdefault(f, []).append((a, b, text))
+    texts = dict(texts or {})
+    for f, es in by.items():
+        orig = texts.get(f)
+        if orig is None:
+            orig = open(os.path.join(ws.root, f), "rb").read().decode("latin-1")
+        es.sort(key=lambda e: (e[0], e[1]))
+        out, pos = [], 0
+        for a, b, text in es:
+            if a < pos:
+                raise Fail("overlapping edits in %s at %d" % (f, a))
+            out.append(orig[pos:a])
+            out.append(text)
+            pos = b
+        out.append(orig[pos:])
+        texts[f] = "".join(out)
+    return texts
+
+
+def diff_texts(ws, texts, moves=()):
+    out = []
+    for f in sorted(texts):
+        p = os.path.join(ws.root, f)
+        old = open(p, "rb").read().decode("latin-1") if os.path.exists(p) else ""
+        if old == texts[f]:
+            continue
+        out += difflib.unified_diff(old.splitlines(True), texts[f].splitlines(True), "a/" + f, "b/" + f, n=2)
+    for a, b in moves:
+        out.append("rename %s -> %s\n" % (a, b))
+    return "".join(out)
+
+
+# ------------------------------------------------------------------ gate
+
+def full_match(root):
+    r = subprocess.run([PY, os.path.join(root, "Scripts", "match.py")], cwd=root, capture_output=True, text=True)
+    st = {}
+    for l in r.stdout.splitlines():
+        m = G.FUNC_LINE.match(l)
+        if m:
+            kind, va = m.group(1), int(m.group(2), 16)
+            if m.group(4):
+                st[va] = (kind, m.group(4) == "OK", int(m.group(5) or 0), int(m.group(6) or 0))
+            else:
+                st[va] = (kind, False, 10 ** 6, 10 ** 6)
+    tail = [l for l in r.stdout.splitlines() if l.startswith("[")]
+    return {"funcs": st, "errors": [], "summary": tail[-1] if tail else r.stdout[-300:]}
+
+
+def calls_all(root):
+    r = subprocess.run([PY, os.path.join(root, "Scripts", "check_calls.py")], cwd=root, capture_output=True, text=True)
+    m = re.search(r"(\d+) MATCH mismatches", r.stdout)
+    return int(m.group(1)) if m else 10 ** 6
+
+
+def build_matched(root):
+    r = subprocess.run(["sh", os.path.join(root, "Scripts", "build_matched.sh")], cwd=root, capture_output=True,
+                       text=True)
+    o = r.stdout + r.stderr
+    m = re.search(r"matched TUs compiled: (\d+) ok, (\d+) failed", o)
+    res = {"ok": int(m.group(1)) if m else 0, "failed": int(m.group(2)) if m else 10 ** 6,
+           "alias": "PE alias TU compiled" in o, "link": "probe_all: OK" in o,
+           "fails": re.findall(r"^FAIL (\S+)", o, re.M)}
+    m = re.search(r"(\d+) function stubs", o)
+    res["stubs"] = int(m.group(1)) if m else None
+    return res
+
+
+def tree_stamp(root):
+    """Identity of the tree the gate sees: paths + contents of Source/ (not lifted) and function_map (~0.2 s)."""
+    import hashlib
+    h = hashlib.sha1()
+    ps = [p for p in glob.glob(os.path.join(root, "Source", "**", "*"), recursive=True)
+          if "/Source/lifted/" not in p and os.path.isfile(p)]
+    for p in sorted(ps) + [os.path.join(root, "data", "function_map.json")]:
+        h.update(os.path.relpath(p, root).encode() + b"\0")
+        h.update(open(p, "rb").read())
+    return h.hexdigest()
+
+
+def base_file(root):
+    return os.path.join(root, "build", "types", "rename_baseline.json")
+
+
+def save_state(root, st):
+    os.makedirs(os.path.dirname(base_file(root)), exist_ok=True)
+    js = dict(st)
+    js["match"] = dict(st["match"], funcs={"%X" % k: v for k, v in st["match"]["funcs"].items()})
+    js["stamp"] = tree_stamp(root)
+    json.dump(js, open(base_file(root), "w"))
+
+
+def load_state(root, need_stamp=True):
+    try:
+        js = json.load(open(base_file(root)))
+    except (OSError, ValueError):
+        return None
+    if need_stamp and js.get("stamp") != tree_stamp(root):
+        return None
+    js["match"]["funcs"] = {int(k, 16): tuple(v) for k, v in js["match"]["funcs"].items()}
+    return js
+
+
+def baseline(ws, want_bm=True):
+    b = load_state(ws.root)
+    if b is not None and (not want_bm or "bm" in b):
+        print("  (baseline reused: %s)" % base_file(ws.root))
+        return b
+    b = {"match": full_match(ws.root), "calls": calls_all(ws.root)}
+    if want_bm:
+        b["bm"] = build_matched(ws.root)
+    save_state(ws.root, b)
+    return b
+
+
+def gate(ws, base, changed, quiet=False):
+    """Returns (ok, report lines)."""
+    rep = []
+    after = full_match(ws.root)
+    bad = G.compare(base["match"], after)
+    rep.append("match.py: %s -> %s" % (base["match"]["summary"], after["summary"]))
+    if bad:
+        for va, why in sorted(bad.items(), key=lambda x: (x[0] is None, x[0] or 0)):
+            rep.append("  %s: %s" % ("compile" if va is None else "0x%X" % va, why))
+        return False, rep
+    c = calls_all(ws.root)
+    rep.append("check_calls: %d MATCH mismatches (baseline %d)" % (c, base["calls"]))
+    if c > base["calls"]:
+        return False, rep
+    ws.reset()
+    tus = ws.users(changed)
+    nat_bad = []
+    for tu in tus:
+        ok, errs, _, _ = G.run_native(ws.root, tu)
+        if not ok:
+            nat_bad.append((tu, errs[:2]))
+    rep.append("native compile: %d TUs, %d failed" % (len(tus), len(nat_bad)))
+    for tu, e in nat_bad:
+        rep.append("  %s: %s" % (tu, " | ".join(e)))
+    if nat_bad:
+        return False, rep
+    st = {"match": after, "calls": c}
+    if "bm" in base:
+        bm = build_matched(ws.root)
+        st["bm"] = bm
+        b0 = base["bm"]
+        rep.append("build_matched: %d ok / %d failed (baseline %d/%d), alias %s, link %s, stubs %s -> %s" % (
+            bm["ok"], bm["failed"], b0["ok"], b0["failed"], bm["alias"], bm["link"], b0["stubs"], bm["stubs"]))
+        if bm["failed"] > b0["failed"] or (b0["alias"] and not bm["alias"]) or (b0["link"] and not bm["link"]):
+            rep += ["  FAIL " + f for f in bm["fails"]]
+            return False, rep
+    save_state(ws.root, st)
+    return True, rep
+
+
+# ------------------------------------------------------------------ transactions
+
+class Txn:
+    def __init__(self, ws):
+        self.ws = ws
+        self.saved = {}          # rel -> bytes or None (did not exist)
+        self.moves = []          # (src, dst) git mv done
+
+    def write(self, rel, text):
+        p = os.path.join(self.ws.root, rel)
+        if rel not in self.saved:
+            self.saved[rel] = open(p, "rb").read() if os.path.exists(p) else None
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "wb").write(text.encode("latin-1"))
+
+    def mv(self, a, b):
+        for rel in (a, b):
+            p = os.path.join(self.ws.root, rel)
+            if rel not in self.saved:
+                self.saved[rel] = open(p, "rb").read() if os.path.exists(p) else None
+        r = subprocess.run(["git", "mv", a, b], cwd=self.ws.root, capture_output=True, text=True)
+        if r.returncode:
+            os.rename(os.path.join(self.ws.root, a), os.path.join(self.ws.root, b))
+        self.moves.append((a, b))
+
+    def rollback(self):
+        for a, b in reversed(self.moves):
+            subprocess.run(["git", "mv", "-f", b, a], cwd=self.ws.root, capture_output=True)
+        for rel, data in self.saved.items():
+            p = os.path.join(self.ws.root, rel)
+            if data is None:
+                if os.path.exists(p):
+                    os.remove(p)
+            else:
+                open(p, "wb").write(data)
+        self.ws.reset()
+
+    def paths(self):
+        s = set(self.saved)
+        for a, b in self.moves:
+            s |= {a, b}
+        return sorted(s)
+
+
+# ------------------------------------------------------------------ ops
+
+def op_member(ws, a):
+    tus, _ = ws.mentioning(a.old)
+    tus = [t for t in tus if t in set(ws.mentioning(a.cls)[0])]
+    res = run_scans(ws, tus, {"op": "member", "cls": a.cls, "old": a.old, "new": a.new})
+    if not any(r["info"].get("found") for r in res):
+        raise Fail("%s::%s not found" % (a.cls, a.old))
+    edits, fails, notes = merge_edits(res)
+    if fails:
+        raise Fail("\n".join(fails))
+    _, hit = ws.mentioning(a.new)
+    return apply_to_texts(ws, edits), [], notes + (["note: %s already occurs in %s" % (a.new, ", ".join(hit[:5]))]
+                                                    if hit else [])
+
+
+def op_class(ws, a):
+    pat_new = re.compile(r"\b%s\b" % re.escape(a.new))
+    texts, moves, notes = {}, [], []
+    files = ws.files() + [f for f in ws.tus() if f.startswith("Source/host/")]
+    files = sorted(set(files))
+    for f in files:
+        s = ws.src(f)
+        if pat_new.search(s.orig) and any(tk == a.new for _, _, tk in s.tokens()):
+            raise Fail("%s already names something in %s" % (a.new, f))
+    defs = []
+    for f in files:
+        s = ws.src(f)
+        toks = [(x, y) for x, y, tk in s.tokens() if tk == a.old]
+        if not toks:
+            continue
+        if re.search(r"\b(class|struct)\s+%s\b[^;]*\{" % re.escape(a.old), s.orig):
+            defs.append(f)
+        out, pos = [], 0
+        for x, y in toks:
+            out += [s.orig[pos:x], a.new]
+            pos = y
+        out.append(s.orig[pos:])
+        texts[f] = "".join(out)
+    if not defs:
+        raise Fail("no definition of %s found" % a.old)
+    if len(defs) > 1:
+        notes.append("note: %s is defined in %d files (%s): all renamed" % (a.old, len(defs), ", ".join(defs)))
+    if a.files:
+        d = os.path.dirname(defs[0])
+        for ext in (".hpp", ".cpp", "_views.hpp", ".h"):
+            src = os.path.join(d, a.old + ext)
+            if os.path.exists(os.path.join(ws.root, src)):
+                moves.append((src, os.path.join(d, a.new + ext)))
+        mv = {os.path.relpath(x, "Source"): os.path.relpath(y, "Source") for x, y in moves}
+        mvb = {os.path.basename(x): os.path.basename(y) for x, y in moves}
+        for f in files:
+            t = texts.get(f) or ws.src(f).orig
+
+            def sub(m):
+                n = m.group(1)
+                r = ws.resolve_inc(f, n)
+                if r and os.path.relpath(r, "Source") in mv:
+                    nn = n[:-len(os.path.basename(n))] + mvb[os.path.basename(n)]
+                    return m.group(0).replace('"%s"' % n, '"%s"' % nn)
+                return m.group(0)
+            t2 = INCLUDE.sub(sub, t)
+            if t2 != (ws.src(f).orig if f not in texts else texts[f]):
+                texts[f] = t2
+    cpp_moves = {x: y for x, y in moves if x.endswith(".cpp")}
+    if cpp_moves:
+        fm_p = os.path.join(ws.root, "data", "function_map.json")
+        raw = open(fm_p).read()
+        fm = json.loads(raw)
+        n = 0
+        for r in fm:
+            if r.get("file") in cpp_moves:
+                r["file"] = cpp_moves[r["file"]]
+                n += 1
+        texts["data/function_map.json"] = (json.dumps(fm, indent=1) if raw.startswith("[\n {") else json.dumps(fm)) \
+            + ("\n" if raw.endswith("\n") else "")
+        notes.append("function_map: %d entries now in %s" % (n, ", ".join(cpp_moves.values())))
+    return texts, moves, notes
+
+
+def marker_lines(ws, hx):
+    out = {}
+    for f in ws.files():
+        s = ws.src(f)
+        for m in MARKER.finditer(s.orig):
+            if m.group(2).upper().lstrip("0") == hx.lstrip("0"):
+                out.setdefault(f, []).append(s.line_of(m.start()))
+    return out
+
+
+def body_block(s, def_line, def_end_off):
+    """(start, end) offsets of a definition with its marker and the comment block above it."""
+    lines = s.orig.split("\n")
+    i = def_line - 1                     # 0-based line of the definition head
+    j = i - 1
+    while j >= 0 and (MARKER.search(lines[j]) or lines[j].lstrip().startswith("//")):
+        j -= 1
+    start = s.starts[j + 1]
+    end = s.orig.find("\n", def_end_off)
+    end = len(s.orig) if end < 0 else end + 1
+    if s.orig[end:end + 1] == "\n":
+        end += 1
+    return start, end
+
+
+def match_brace(text, i):
+    """text[i] == '{': offset of the matching '}' (comments, strings and char literals skipped)."""
+    depth, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if text.startswith("//", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if ch in "\"'":
+            j = i + 1
+            while j < n and text[j] != ch:
+                j += 2 if text[j] == "\\" else 1
+            i = j + 1
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return n - 1
+
+
+def func_end(text, marker_off):
+    """Offset after the line (and one blank line) that closes the function below a marker."""
+    head_end = text.find("\n", marker_off) + 1
+    bo = text.find("{", head_end)
+    p = match_brace(text, bo)
+    end = text.find("\n", p)
+    end = len(text) if end < 0 else end + 1
+    if text[end:end + 1] == "\n":
+        end += 1
+    return end
+
+
+def insert_point(text, addr):
+    """Where a body for addr goes: after the marked function with the highest address below addr,
+    else before the comment block of the lowest marked function above it, else at the end."""
+    marks = [(int(m.group(2), 16), m.start()) for m in MARKER.finditer(text)]
+    below = [x for x in marks if x[0] < addr]
+    if below:
+        return func_end(text, max(below)[1])
+    above = [x for x in marks if x[0] > addr]
+    if above:
+        off = min(above)[1]
+        ls = text.rfind("\n", 0, off) + 1
+        while ls > 0:
+            pl = text.rfind("\n", 0, ls - 1) + 1
+            if text[pl:ls].lstrip().startswith("//"):
+                ls = pl
+            else:
+                break
+        return ls
+    return len(text)
+
+
+def add_include(text, inc):
+    if re.search(r'#\s*include\s*"%s"' % re.escape(inc), text):
+        return text
+    ms = list(INCLUDE.finditer(text))
+    if ms:
+        e = text.find("\n", ms[-1].end())
+        e = len(text) if e < 0 else e + 1
+        return text[:e] + '#include "%s"\n' % inc + text[e:]
+    return '#include "%s"\n' % inc + text
+
+
+def op_move(ws, a, use_tu=True):
+    cls, name = a.what.split("::")
+    sm = SUFFIX.search(name)
+    if not sm:
+        raise Fail("method name must end in _ADDR")
+    addr = int(sm.group(1), 16)
+    newname = a.name or name
+    marks = marker_lines(ws, "%X" % addr)
+    if not marks:
+        raise Fail("no MATCH_FUNC/WIP_FUNC(0x%X) marker" % addr)
+    def_tu = [f for f in marks if f.endswith(".cpp")][0]
+    lay = layouts_of(ws.root, def_tu)
+    if cls not in lay:
+        raise Fail("%s has no layout in %s" % (cls, def_tu))
+    newcls_lay = lay
+    probe = None
+    if a.newcls not in lay:
+        # the defining TU does not see NEWCLASS yet: find its header and lay it out with a probe
+        hdr = None
+        for f in ws.files():
+            if f.endswith((".hpp", ".h")) and re.search(r"\b(class|struct)\s+%s\b[^;]*\{" % re.escape(a.newcls),
+                                                        ws.src(f).orig):
+                hdr = f
+                break
+        if hdr is None:
+            raise Fail("no header defines %s" % a.newcls)
+        probe = os.path.join("build", "types", "rename_probe.cpp")
+        os.makedirs(os.path.join(ws.root, "build", "types"), exist_ok=True)
+        open(os.path.join(ws.root, probe), "w").write('#include "%s"\n#include "%s"\n' % (
+            os.path.relpath(hdr, "Source"), os.path.relpath(os.path.join(ws.root, def_tu),
+                                                            os.path.join(ws.root, "build", "types"))))
+        newcls_lay = layouts_of(ws.root, probe)
+        lay = dict(newcls_lay)
+    op = {"op": "move_def", "cls": cls, "name": name, "newcls": a.newcls, "newname": newname, "lay": lay,
+          "add_fields": a.add_fields, "keep_count": a.keep_count}
+    tus_c, _ = ws.mentioning(name)
+    scan_tu = probe or def_tu
+    defres = run_scans(ws, [scan_tu], op, modes=("guest",))
+    defres[0]["tu"] = def_tu
+    if not any(r["info"].get("def") for r in defres):
+        raise Fail("definition of %s::%s not found in %s" % (cls, name, def_tu))
+    info = defres[0]["info"]
+    op2 = dict(op, op="move_callers")
+    callres = run_scans(ws, [t for t in tus_c], op2)
+    # the definition TU's own scan covers its references only through member_decls (calls inside it too)
+    edits, fails, notes = merge_edits(defres + callres)
+    if fails:
+        raise Fail("\n".join(fails))
+    texts = apply_to_texts(ws, edits)
+    nhdr = info.get("newcls_file")
+    if nhdr is None:
+        for f in ws.files():
+            if f.endswith((".hpp", ".h")) and re.search(r"\b(class|struct)\s+%s\b[^;]*\{" % re.escape(a.newcls),
+                                                        ws.src(f).orig):
+                nhdr = f
+                break
+    inc = os.path.relpath(nhdr, "Source") if nhdr else None
+    # every TU that now names NEWCLASS must see it
+    for r in callres + defres:
+        if r["edits"] and not r["info"].get("sees_new") and r["tu"] != def_tu and inc:
+            texts[r["tu"]] = add_include(texts.get(r["tu"]) or ws.src(r["tu"]).orig, inc)
+    if (probe or info.get("need_include")) and inc and not (use_tu and a.tu):
+        texts[def_tu] = add_include(texts.get(def_tu) or ws.src(def_tu).orig, inc)
+    moved_to = None
+    if use_tu and a.tu and os.path.normpath(a.tu) != def_tu:
+        dst = os.path.normpath(a.tu)
+        s_txt = texts.get(def_tu) or ws.src(def_tu).orig
+        # find the block again on the edited text: the marker line of addr
+        lines = s_txt.split("\n")
+        mk = [k for k, l in enumerate(lines) if MARKER.search(l) and int(MARKER.search(l).group(2), 16) == addr]
+        if not mk:
+            raise Fail("marker lost")
+        k = mk[0]
+        starts = [0]
+        for l in lines:
+            starts.append(starts[-1] + len(l) + 1)
+        j = k - 1
+        while j >= 0 and lines[j].lstrip().startswith("//"):
+            j -= 1
+        start = starts[j + 1]
+        end = func_end(s_txt, starts[k])
+        block = s_txt[start:end]
+        texts[def_tu] = s_txt[:start] + s_txt[end:]
+        d_txt = texts.get(dst) or ws.src(dst).orig
+        ip = insert_point(d_txt, addr)
+        if not block.endswith("\n\n"):
+            block += "\n"
+        d_txt = d_txt[:ip] + block + d_txt[ip:]
+        if inc and dst != nhdr:
+            d_txt = add_include(d_txt, inc) if not re.search(r"\b%s\b" % re.escape(a.newcls), ws.src(dst).orig) \
+                else d_txt
+        texts[dst] = d_txt
+        moved_to = dst
+    if moved_to:
+        fm_p = os.path.join(ws.root, "data", "function_map.json")
+        fm = json.load(open(fm_p))
+        for r in fm:
+            if int(r["address"], 16) == addr:
+                r["file"] = moved_to
+        raw = open(fm_p).read()
+        texts["data/function_map.json"] = (json.dumps(fm, indent=1) if raw.startswith("[\n {") else json.dumps(fm)) \
+            + ("\n" if raw.endswith("\n") else "")
+        notes.append("body moved to %s" % moved_to)
+    if info.get("reused_decl"):
+        notes.append("reused %s::%s" % (a.newcls, info["reused_decl"]))
+    calls = sum(r["info"].get("calls", 0) for r in callres if r["mode"] == "guest")
+    notes.append("%d call sites rewritten" % calls)
+    return texts, [], notes
+
+
+def op_param(ws, a, addr=None, index=None):
+    e, n = param_edits(ws, addr or a.addr, a, index or a.index)
+    return apply_to_texts(ws, e), [], n
+
+
+def param_edits(ws, addr, a, index):
+    if "::" in addr:
+        cls, name = addr.split("::")
+        op = {"op": "param", "cls": cls, "name": name, "indices": [int(x) for x in index.split(",")],
+              "type": a.type, "force": a.force}
+        tus = sorted(set(ws.mentioning(name)[0]) & set(ws.mentioning(cls)[0]))
+        res = run_scans(ws, tus, op)
+        if not any(r["info"].get("found") for r in res):
+            raise Fail("%s::%s not found" % (cls, name))
+        edits, fails, notes = merge_edits(res)
+        if fails:
+            raise Fail("\n".join(fails))
+        return edits, notes
+    hx = "%06X" % int(addr, 16)
+    marks = marker_lines(ws, hx)
+    op = {"op": "param", "hex": hx, "indices": [int(x) for x in index.split(",")], "type": a.type,
+          "force": a.force, "marks": marks}
+    ids = set()
+    for f in ws.files():
+        for x, y, tk in ws.src(f).tokens():
+            m = SUFFIX.search(tk)
+            if m and m.group(1).upper() == hx:
+                ids.add(tk)
+    files = set(marks)
+    tus = set()
+    for i in ids:
+        tt, _ = ws.mentioning(i)
+        tus |= set(tt)
+    tus |= set(ws.users(files))
+    if not tus:
+        raise Fail("nothing named *_%s" % hx)
+    res = run_scans(ws, sorted(tus), op)
+    if not any(r["info"].get("found") for r in res):
+        raise Fail("no declaration of 0x%s found" % hx)
+    edits, fails, notes = merge_edits(res)
+    if fails:
+        raise Fail("\n".join(fails))
+    return edits, notes
+
+
+def op_base(ws, a):
+    # the class's header and a TU that includes it
+    hdr = None
+    for f in ws.files():
+        if f.endswith((".hpp", ".h")) and re.search(r"\b(class|struct)\s+%s\b\s*:[^;{]*\{" % re.escape(a.cls),
+                                                    ws.src(f).orig):
+            hdr = f
+            break
+    if hdr is None:
+        raise Fail("no header defines %s with a base" % a.cls)
+    nb_hdr = None
+    for f in ws.files():
+        if f.endswith((".hpp", ".h")) and re.search(r"\b(class|struct)\s+%s\b[^;]*\{" % re.escape(a.newbase),
+                                                    ws.src(f).orig):
+            nb_hdr = f
+            break
+    if nb_hdr is None:
+        raise Fail("no header defines %s" % a.newbase)
+    probe = os.path.join("build", "types", "rename_probe.cpp")
+    os.makedirs(os.path.join(ws.root, "build", "types"), exist_ok=True)
+    open(os.path.join(ws.root, probe), "w").write('#include "%s"\n#include "%s"\n' % (
+        os.path.relpath(nb_hdr, "Source"), os.path.relpath(hdr, "Source")))
+    lay = layouts_of(ws.root, probe)
+    if a.cls not in lay or a.newbase not in lay:
+        raise Fail("layout of %s / %s not found" % (a.cls, a.newbase))
+    # subclasses of CLASS (by layout chains in the users' TUs: approximate with every record whose chain has it)
+    users = ws.users([hdr])
+    subs = {a.cls}
+    for tu in users:
+        try:
+            l2 = layouts_of(ws.root, tu)
+        except Exception:
+            continue
+        for k in l2:
+            if a.cls in chain(l2, k):
+                subs.add(k)
+    op = {"op": "base_uses", "cls": a.cls, "lay": lay, "subclasses": sorted(subs)}
+    res = run_scans(ws, users, op)
+    used = set()
+    for r in res:
+        for rec, n, _ in r["info"].get("used", []):
+            used.add((rec, n))
+    op = {"op": "base", "cls": a.cls, "newbase": a.newbase, "lay": lay, "used": used}
+    _SRC.clear()
+    out = {"edits": [], "notes": [], "fail": [], "info": {}}
+    t = Tree(ws.root, probe, "guest")
+    scan_base(t, op, out)
+    if out["fail"]:
+        raise Fail("\n".join(out["fail"]))
+    info = out["info"]
+    # rewrite the class definition: base specifier and the field list
+    s = ws.src(hdr)
+    m = re.search(r"\b(class|struct)\s+%s\b\s*:([^{]*)\{" % re.escape(a.cls), s.orig)
+    spec = m.group(2)
+    nspec = re.sub(r"\b%s\b" % re.escape(info["oldbase"]), a.newbase, spec)
+    body_start = m.end()
+    # fields: drop own fields below sizeof(newbase); insert added fields; pads keep offsets
+    texts = {}
+    txt = s.orig[:m.start(2)] + nspec + s.orig[m.end(2):]
+    shift = len(nspec) - len(spec)
+    body_start += shift
+    drop = set(info["drop_own"])
+    own = info["own"]
+    nb = info["nb_size"]
+    lines = txt[body_start:].split("\n")
+    out_lines = []
+    for l in lines:
+        mm = re.match(r"^\s*[\w\s\*:<>]+?\b(\w+)\s*(\[[^\]]*\])?\s*;", l)
+        if mm and mm.group(1) in drop and "(" not in l:
+            continue
+        out_lines.append(l)
+    txt = txt[:body_start] + "\n".join(out_lines)
+    # pad from sizeof(newbase) to the first kept own field / added field
+    kept = sorted([(o, n, ty) for o, n, ty in own if n not in drop] + list(info["add_fields"]))
+    if info["add_fields"] or (kept and kept[0][0] > nb):
+        decl = []
+        pos = nb
+        for o, n, ty in kept:
+            if (o, n, ty) in [(x[0], x[1], x[2]) for x in info["add_fields"]]:
+                if o > pos:
+                    decl.append("    char pad_%x[0x%x - 0x%x];" % (pos, o, pos))
+                decl.append("    %s;   // +0x%X (was %s's; rename.py base)" % (
+                    re.sub(r"^(.*?)(\[\d+\])?$", lambda q: "%s %s%s" % (q.group(1), n, q.group(2) or ""), ty), o,
+                    info["oldbase"]))
+                pos = o + (C.type_size(ty, {k: v["size"] for k, v in lay.items()}) or 4)
+            else:
+                break
+        if kept and pos < kept[0][0] and not decl:
+            decl.append("    char pad_%x[0x%x - 0x%x];   // rename.py base: %s ends at 0x%X" % (
+                pos, kept[0][0], pos, a.newbase, nb))
+        elif decl:
+            nxt = [o for o, n, ty in kept if (o, n, ty) not in info["add_fields"]]
+            if nxt and pos < nxt[0]:
+                decl.append("    char pad_%x[0x%x - 0x%x];" % (pos, nxt[0], pos))
+        # insert after `public:` following the brace, else right after the brace
+        pm = re.compile(r"\bpublic\s*:\s*\n").search(txt, body_start)
+        ins = pm.end() if pm and pm.start() - body_start < 200 else body_start + 1
+        txt = txt[:ins] + "\n".join(decl) + "\n" + txt[ins:]
+    if not re.search(r'#\s*include\s*"%s"' % re.escape(os.path.relpath(nb_hdr, "Source")), txt):
+        txt = add_include(txt, os.path.relpath(nb_hdr, "Source"))
+    texts[hdr] = txt
+    # rename uses of members that now come from the new base
+    if info["mapping"]:
+        op = {"op": "base_rename", "cls": a.cls, "mapping": info["mapping"], "subclasses": sorted(subs)}
+        res = run_scans(ws, users, op)
+        edits, fails, notes = merge_edits(res)
+        if fails:
+            raise Fail("\n".join(fails))
+        texts = apply_to_texts(ws, {k: v for k, v in edits.items() if k[0] != hdr}, texts)
+        hd = {k: v for k, v in edits.items() if k[0] == hdr}
+        if hd:
+            raise Fail("member uses inside %s itself need renaming: do them first with `member`" % hdr)
+    notes = ["base %s -> %s; mapped %s; added %s; dropped %s" % (
+        info["oldbase"], a.newbase, info["mapping"], [x[1] for x in info["add_fields"]], info["drop_own"])]
+    return texts, [], notes
+
+
+# ------------------------------------------------------------------ main
+
+def is_main_checkout(root):
+    r = subprocess.run(["git", "rev-parse", "--git-dir", "--git-common-dir"], cwd=root, capture_output=True,
+                       text=True)
+    if r.returncode:
+        return False
+    gd, cd = [os.path.realpath(os.path.join(root, x)) for x in r.stdout.split()]
+    return gd == cd
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except AttributeError:
+        pass
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--root", default=HERE_ROOT)
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--no-gate", action="store_true")
+    ap.add_argument("--no-build-matched", action="store_true", help="gate without build_matched.sh")
+    ap.add_argument("--commit", metavar="MSG")
+    ap.add_argument("-j", type=int, default=max(2, (os.cpu_count() or 4) - 2))
+    sp = ap.add_subparsers(dest="op", required=True)
+    p = sp.add_parser("class")
+    p.add_argument("old")
+    p.add_argument("new")
+    p.add_argument("--files", action="store_true")
+    p = sp.add_parser("member")
+    p.add_argument("cls")
+    p.add_argument("old")
+    p.add_argument("new")
+    p = sp.add_parser("move-method")
+    p.add_argument("what", help="CLASS::Name_ADDR")
+    p.add_argument("newcls")
+    p.add_argument("--name")
+    p.add_argument("--tu")
+    p.add_argument("--keep-count", metavar="auto|N|+N|-N",
+                   help="replace the dropped declaration with an anonymous enum of N enumerators (auto = the declaration's "
+                        "names - 1: method + named params, the enum costs one; +N/-N adjust auto), for TUs tuned to the C1 "
+                        "symbol counter")
+    p.add_argument("--add-fields", action="store_true",
+                   help="carve fields the body needs out of unused pads of NEWCLASS")
+    p = sp.add_parser("param")
+    p.add_argument("addr", help="0xADDR, or CLASS::Method (a virtual slot: overrides follow)")
+    p.add_argument("index", help="1-based parameter index, or a comma list")
+    p.add_argument("type")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--then", action="append", default=[], metavar="TARGET:IDX[,IDX]",
+                   help="further targets (same TYPE), applied in order on top of the previous step "
+                        "(a caller that forwards the param: its `*(TYPE*)&p` becomes p); one gate at the end")
+    p = sp.add_parser("check", help="gate the working tree's uncommitted Source/ edits (a hand edit) against "
+                                     "the last saved baseline (build/types/rename_baseline.json)")
+    p.add_argument("--save", action="store_true", help="just compute and save the baseline of the current tree")
+    p = sp.add_parser("base")
+    p.add_argument("cls")
+    p.add_argument("newbase")
+    a = ap.parse_args()
+    root = os.path.abspath(a.root)
+    if not a.dry and is_main_checkout(root) and os.environ.get("TYPES_ALLOW_REPO") != "1":
+        print("refusing to rewrite the main checkout (use a worktree, or TYPES_ALLOW_REPO=1)", file=sys.stderr)
+        return 2
+    ws = Ws(root, a.j)
+    if a.op == "check":
+        if a.save:
+            b = {"match": full_match(root), "calls": calls_all(root)}
+            if not a.no_build_matched:
+                b["bm"] = build_matched(root)
+            save_state(root, b)
+            print("saved: %s, check_calls %d" % (b["match"]["summary"], b["calls"]))
+            return 0
+        base = load_state(root, need_stamp=False)
+        if base is None:
+            print("no saved baseline: run `check --save` on the clean tree first", file=sys.stderr)
+            return 2
+        if a.no_build_matched:
+            base.pop("bm", None)
+        r = subprocess.run(["git", "status", "--porcelain", "--", "Source", "data"], cwd=root, capture_output=True,
+                           text=True)
+        changed = [l[3:].strip() for l in r.stdout.splitlines() if l[3:].strip().startswith("Source/")]
+        print("changed: %s" % ", ".join(changed))
+        ok, rep = gate(ws, base, changed)
+        for l in rep:
+            print(l)
+        if ok and a.commit:
+            paths = [l[3:].strip() for l in r.stdout.splitlines()]
+            subprocess.run(["git", "add", "--"] + [p for p in paths if os.path.exists(os.path.join(root, p))],
+                           cwd=root)
+            rr = subprocess.run(["git", "commit", "-q", "-m", a.commit, "--"] + paths, cwd=root, capture_output=True,
+                                text=True)
+            print(rr.stdout + rr.stderr if rr.returncode else "committed")
+        print("OK" if ok else "gate FAILED (tree left as is)")
+        return 0 if ok else 1
+    fn = {"class": op_class, "member": op_member, "move-method": op_move, "param": op_param, "base": op_base}[a.op]
+    attempts = [True] if a.op != "move-method" or not a.tu else [True, False]
+    base = None
+    for use_tu in attempts:
+        ws.reset()
+        try:
+            if a.op == "move-method":
+                texts, moves, notes = op_move(ws, a, use_tu)
+            else:
+                texts, moves, notes = fn(ws, a)
+        except Fail as e:
+            print("FAILED: %s" % e, file=sys.stderr)
+            return 1
+        texts = {f: t for f, t in texts.items()
+                 if not os.path.exists(os.path.join(root, f)) or open(os.path.join(root, f), "rb").read().decode(
+                     "latin-1") != t}
+        for n in notes:
+            print(n)
+        then = getattr(a, "then", [])
+        if then:
+            # sequential steps: write each step, rescan on top of it (rolled back on --dry or failure)
+            pre = Txn(ws)
+            for f, t in texts.items():
+                pre.write(f, t)
+            try:
+                for st in then:
+                    tg, ix = st.rsplit(":", 1)
+                    ws.reset()
+                    t2, _, n2 = op_param(ws, a, tg, ix)
+                    for n in n2:
+                        print(n)
+                    for f, t in t2.items():
+                        pre.write(f, t)
+            except Fail as e:
+                pre.rollback()
+                print("FAILED (%s): %s" % (st, e), file=sys.stderr)
+                return 1
+            texts = {f: open(os.path.join(root, f), "rb").read().decode("latin-1") for f in pre.saved}
+            pre.rollback()
+            texts = {f: t for f, t in texts.items()
+                     if open(os.path.join(root, f), "rb").read().decode("latin-1") != t}
+        if a.dry:
+            sys.stdout.flush()
+            sys.stdout.buffer.write(diff_texts(ws, texts, moves).encode("latin-1"))
+            return 0
+        if not texts and not moves:
+            print("nothing to change")
+            return 0
+        if base is None and not a.no_gate:
+            print("baseline ...", flush=True)
+            base = baseline(ws, not a.no_build_matched)
+            print("  %s, check_calls %d%s" % (base["match"]["summary"], base["calls"],
+                                              ", build_matched %d/%d" % (base["bm"]["ok"], base["bm"]["failed"])
+                                              if "bm" in base else ""))
+        tx = Txn(ws)
+        for x, y in moves:
+            tx.mv(x, y)
+        for f, t in texts.items():
+            f2 = f
+            for x, y in moves:
+                if f == x:
+                    f2 = y
+            tx.write(f2, t)
+        changed = [f for f in tx.paths() if f.startswith("Source/")]
+        print("changed: %s" % ", ".join(tx.paths()))
+        if a.no_gate:
+            ok, rep = True, ["gate skipped"]
+        else:
+            ok, rep = gate(ws, base, changed)
+        for l in rep:
+            print(l)
+        if ok:
+            if a.commit:
+                r = subprocess.run(["git", "rev-parse", "--git-dir", "--git-common-dir"], cwd=root,
+                                   capture_output=True, text=True)
+                if is_main_checkout(root) and os.environ.get("TYPES_ALLOW_REPO") != "1":
+                    print("not committing in the main checkout", file=sys.stderr)
+                    return 0
+                paths = [p for p in tx.paths() if os.path.exists(os.path.join(root, p))
+                         or subprocess.run(["git", "ls-files", "--error-unmatch", p], cwd=root,
+                                           capture_output=True).returncode == 0]
+                subprocess.run(["git", "add", "--"] + [p for p in paths if os.path.exists(os.path.join(root, p))],
+                               cwd=root)
+                r = subprocess.run(["git", "commit", "-q", "-m", a.commit, "--"] + paths, cwd=root,
+                                   capture_output=True, text=True)
+                print(r.stdout + r.stderr if r.returncode else "committed")
+            print("OK")
+            return 0
+        tx.rollback()
+        print("gate FAILED: restored" + (" (retrying with the body left in place)" if use_tu and len(attempts) > 1
+                                          else ""))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
