@@ -244,6 +244,7 @@ void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 // slot and the nr pointer in a frame slot; VC5 here caches tab in edi. Chained zero
 // stores (a[0] = a[1] = a[2] = 0) are what give the reversed store order.
 // WIP: 78 instructions differ (was 81; permute: split reassigned loop counters i/k into i_s1/k_s1, comm swap slen*num).
+// W13: move k decl after i/j (73), swap is/tab decl (73); guided baseline no gain.
 WIP_FUNC(0x5F5A20)
 void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 {
