@@ -177,7 +177,8 @@ public:
     float timer_2c;               // +0x2C
     T6288B8Type* type_30;         // +0x30
     T6288B8List* actions_34;      // +0x34
-    char pad_38[0x40 - 0x38];
+    void *f_38;  // +0x38
+    char pad_3C[0x4];
     int f40;                      // +0x40 target class (10: none)
     int f44;                      // +0x44 group gathered (0x544AE0)
     int f48;                      // +0x48 drop-site id
