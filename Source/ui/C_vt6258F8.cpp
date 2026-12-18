@@ -123,8 +123,8 @@ public:
     void M_4A1E50(int a1, int a2);
     char pad_04[0x100 - 4];
 };
-class T4920Chat { public: void ClearLines_422D00(); };
-class T4920Comm { public: void M_430A70(); };
+#include "game/C_cluster_422A40.hpp"
+#include "game/C_global_66451C.hpp"
 struct T4920Pal { char pad_00[8]; void* pal_08; };
 struct T4920Area { T4920Pal* field_00; };
 
@@ -303,7 +303,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     field_db8 = 0;
     M_4F5AB0();
     g_664520->cmdLog_1610->Reset_423AC0();
-    ((T4920Chat*)g_664524)->ClearLines_422D00();
+    ((C_cluster_422A40*)g_664524)->ClearLines_422D00();
     for (i = 1; i < 9; i++)
         g_664524->SetChatTo_422D50(i, 1);
     int dd = g_6645c4->drawArea_6C;
@@ -560,7 +560,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         CopyPlayerSetup_4FC490();
         M_4FAB10();
     }
-    ((T4920Comm*)g_664520)->M_430A70();
+    (g_664520)->ClearReceivingFile_430A70();
     field_d94 = g_6645c4->soundSystem_80;
     g_664520->Set1C68_4329B0(1);
     field_da0 = g_664520->log_160c;
