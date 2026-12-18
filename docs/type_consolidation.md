@@ -192,3 +192,7 @@ V_17C, M_424A60), fixing the field type needs `*(int*)&field` at that call/store
 panel from 0x4A4CE0; matches C_pnl_edit array_158[6]/border_160): its byte fields leaked into
 C_pnl_lst.hpp, whose real +0x158 is an int (0x4B5DD0, 0x4B6330), +0x15C a shape pointer and
 +0x160/+0x162 shorts (0x4BBAE0, pnl_txt). Fixing it means moving the body to C_pnl_edit (a rename).
+
+Evidence tool: `./venv/bin/python Scripts/types/fieldaccess.py <0xOFF,..> <class-or-file,..> [--float]` lists every
+`[reg+disp]` access at those offsets in the class's functions (index of the whole catalog, cached in
+build/types/field_idx.pkl, ~12 s to build). Float = an x87 instruction on the field; a plain mov is no evidence.
