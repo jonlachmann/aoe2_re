@@ -710,6 +710,9 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W11-2: `int j = size + y0; y1 = j - 1` and `level = size + y0`: store still removed
 // (62). The orig's dead store is a spill of a CSE temp into the level slot.
+// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 34 (baseline), no drop.
+// Tried declare i/j before loops (34), reorder x0/y0 before size (40), reorder y0 before x0 after size (38),
+// split combined bounds check into four early-return ifs (34); guided_search 34 -> 34.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
