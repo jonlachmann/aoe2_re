@@ -636,8 +636,12 @@ public:
     unsigned char engaged_4c;     // +0x4C
     char Update_53FE60();
 };
-// WIP: 46 instructions differ (was 59; permute: duplicated merged switch case 1 body). Left: remaining register/scheduling differences.
+// WIP: 78 instructions differ, blk 28 (was 46 instr/blk 40; blk-near guided_search: case 4 outer break -> return 0). Left: remaining register/scheduling differences.
 // logic-check 2026-12-16: calls 47/49 = codegen: the original cross-jumps the post-fcomp `slot +0x5C(0xD); return 0` into an earlier identical block; ours keeps copies (branch sense inverted, same values)
+// blk-near 2026-12-18: 5 tries + guided_search baseline 40 -> 28 (78 instr), kept improvement, no drop.
+// Tried scoped T53FE60Obj* t6 local for target_10 guard (40), case11 status 1/2/5 return0 (40),
+// reorder case11 inner arms 1/2/5 first (45), case11 inner switch->if/else (55), swap outer case11/case4 (56);
+// guided_search best edit case4 outer break -> return0 (40 -> 28); guided_search improved base 28 -> 28.
 WIP_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {
@@ -700,7 +704,7 @@ char C_vt628368_53FE60::Update_53FE60()
             SetState_5C(6);
             break;
         }
-        break;
+        return 0;
     case 6:
         if (!target_10) {
             SetState_5C(3);
