@@ -126,14 +126,11 @@ C_pnl_msg* C_pnl_msg::D_4B69A0(int flags)
 // 0x4B69C0 — destructor body: release the +0x330 GDI object and the +0x334
 // draw area, stop the +0x384 sound on the game's sound manager, free the
 // +0x38C chain (next link at +0x240), then the panel-base destructor.
-class S4B69C0Sound {
-public:
-    int Release_521470(int a1);
-};
+#include "sim/C_cluster_520CE0.hpp"
 class S4B69C0Game {
 public:
     char pad_00[0x90];
-    S4B69C0Sound* field_90;       // +0x90 sound manager
+    C_cluster_520CE0* field_90;       // +0x90 sound manager
 };
 extern S4B69C0Game* g_6645c4;
 class S4B69C0Draw {
@@ -276,7 +273,7 @@ struct S4B75E0Rect {
 MATCH_FUNC(0x4B75E0)
 void C_pnl_msg::GetRect_4B75E0(int* out)
 {
-    if (drawArea_334 && render_area_20 && *(int*)((char*)this + 0x70) && *(int*)((char*)this + 0x6c)
+    if (drawArea_334 && render_area_20 && this->visible_70 && this->active_6c
         && hasText_2fc)
         *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x358);
     else
