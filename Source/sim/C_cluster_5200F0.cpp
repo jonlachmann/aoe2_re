@@ -209,7 +209,7 @@ void C_cluster_520170::SetName_5203C0(char* src)
 MATCH_FUNC(0x520400)
 int C_cluster_5200F0::Get_520400()
 {
-    return *(unsigned char*)((char*)this + 0x4);
+    return this->flag_04;
 }
 
 // 0x520410 — optional +0x1C replace, then when the +0x124 gate is set compute
@@ -249,7 +249,7 @@ int C_cluster_5200F0::QueueSound_520470(C_cluster_520720* s, int a)
 MATCH_FUNC(0x520500)
 void C_cluster_5200F0::Set_520500()
 {
-    *(int*)((char*)this + 0x79c) = 0x0;
+    this->field_79C = 0x0;
 }
 
 // 0x520510 — find a mixer whose wave-out source line has a volume control:
