@@ -43,8 +43,8 @@ MATCH_FUNC(0x4118B0)
 void C_vt61D6C4::Init_4118B0()
 {
     *(int*)((char*)this) = 0x61d6c4;
-    *(int*)((char*)this + 8) = 0;
-    *(int*)((char*)this + 4) = 0;
+    this->field_08 = 0;
+    this->field_04 = 0;
 }
 
 // 0x4118C0 — the +0x0C value at index (bounded by the +0x6C count), else -1.
