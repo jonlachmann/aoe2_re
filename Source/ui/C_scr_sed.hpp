@@ -17,11 +17,16 @@ struct TSedRec { char name[100]; short id_64; };
 class TSedTrig;
 class C_scr_sed : public C_vt622060 {
 public:
-    char pad_484[0x7e8 - 0x484];
+    char pad_484_2[0xC];
+    void *f_490;  // +0x490
+    char pad_494[0x350];
+    int f_7e4;  // +0x7E4 aka field_7e4
     void* field_7e8;              // +0x7E8 (zeroed by 0x50DCA0)
     struct TSedObj* pick_unit1_7ec;    // +0x7EC first picked unit
     struct TSedObj* pick_unit2_7f0;    // +0x7F0 second picked unit
-    char pad_7f4[0x80c - 0x7f4];
+    char pad_7F4[0x10];
+    int f_804;  // +0x804 aka field_804
+    int f_808;  // +0x808 aka field_808
     struct TSedObj* trig_source_80c;    // +0x80C trigger source unit
     int trig_source_id_810;                // +0x810 its id
     struct TSedObj* trig_target_814;    // +0x814 trigger target unit
