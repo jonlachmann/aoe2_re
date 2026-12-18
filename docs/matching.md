@@ -1970,3 +1970,26 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
 - `return 0` vs `break` to a final `return 0` (while no `default: return` exists), an inverted test with `break`, `!(a >= b)` / `b > a`, and labels
   placed anywhere are normalised away (same bytes) in 0x53ECA0 and 0x5E1470; only graph changes (an extra
   return block, a copy on one path) move blocks.
+
+## Lessons from the slot-layout wave (2026-12-18)
+
+- A frame 4 bytes short can be a logic bug: 0x49CF60 passed `iy0` where the original pushes the `flags`
+  home (Collect's second argument). Map every pushed `[esp+X]` back to a variable with the push depth
+  before blaming the allocator; the fix alone took 236 -> 150 and freed iy0's register.
+- Small frames (< 0x80): slots are first-fit over the parameter homes in parameter order, then new
+  locals, walking the list sorted by refs (ties by order of last use). When the original puts the
+  high-ref ints (ix0/iy0) in later homes than ours, look for a local that the original processes
+  earlier: one function-scope `x, y` pair serving both a shift walk and the later loop counters doubles
+  its refs and takes the early homes (0x49CF60, blk 150 -> 106).
+- Read the matched siblings first: Blocked_49C310 already had the right prologue order
+  (`filter_1FC` store first, ternary bool, `point` before `useIds`) and `ObMin(*lx_, *ly_)` for both
+  level computations; copying them took 0x49CF60 from 106 to 4 instantly.
+- Commutative `a + b + c` operand order is canonicalised by VC6 (source order is ignored); what moves it is
+  the operand's form: `this->levels_118[lv].base_C` vs `l->base_C` through a level pointer local flipped
+  the add order in the inner loop (the last 4 instructions of 0x49CF60).
+- A struct temp the original fills after a pending `push` (depth 4 at the stores) is computed inside the
+  call's argument list: an inline helper that fills the local and returns its address reproduces it
+  (0x488930 `h`).
+- An esp-depth tracker over the original (CFG walk, callee `ret N` from the binary) plus the /FAs listing
+  of ours, aligned with difflib, gives the original-offset -> our-variable table in one run; it found
+  the iy0/flags bug and the fp1 local that the original does not have (0x488930).

@@ -4253,6 +4253,15 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // exclusion loop, double locals for d6, sqrt(x*x + z*z) operand order for h; permute.py (no gain).
 // WIP: 343 instructions differ (was 466; permute: field ptr fp1=&ORD->kind_0c, decl reorder self2/grp, temp tmp1 d6, compound expand h.z/=m, swapped orders_A8/path, comm swap 4==field_1c, swapped nx field/ORD next, ++blocked; cleaned pads; kept fp1 and tmp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 133/131 = codegen: per-callee counts match except one Fail_4A6B70 + one Reset_4A6990 the original keeps in its separate Retry(1) fail copy (item 3 above: ours merges it into the shared tail); imms 0x1bc/0x1c8 vs 0x1a8/0x1b4 = codegen: frame size (item 1)
+// 2026-12-18 slot wave (333, unchanged): orig frame 0x1bc vs ours 0x1a8 (orig is 0x14 bigger). Orig slots,
+// listing offsets: r/ok -452, pf/res/blocked -448, dist/dist2 -444, last/k/xx -440, hitTarget -436, target
+// -432, ids/turn -428, player -424, quad -420, d2/d6 -416(12), h -404(12), tr -392, zz -388, iter -384,
+// tdist -380, d -376(12), d5 -364(12), d3 + d6's operator- temp -352(12), n -340, next -336(12), self -324,
+// self2 -316, dir -308(12). Ours shares d with h and d5 with tmp1, keeps hitTarget with pf/res. Findings:
+// fp1 is not in the orig (it reloads ORD->kind_0c) but removing it costs registers 98 -> 197; the orig builds
+// h after the Turn call's `push 1` (an inline `Vector3* Flat(Vector3& h, const Vector3& d)` argument
+// reproduces that, 333 -> 340); `float zz = d2.z;` (orig copies d2.z with mov into its own slot) makes VC6
+// CSE the whole sqrt with dist2; dist via a by-value MagV(POS - At()) inline gives the same frame ($T joins h).
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {

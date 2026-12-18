@@ -559,6 +559,12 @@ T_55AE40::T_55AE40(int a, int player)
 // are 3..7 mod 8, docs/matching.md "SIB base/index order") applies. Not done:
 // this body also has a 4-byte frame and register-role diff in the recs loop.
 // logic-check 2026-12-16: imms 2/2 = codegen: frame size only (sub/add esp 0x12C/0x138 vs ours 0x130/0x13C)
+// Slot wave 2026-12-18 (157 -> 117, frame 0x12C now right): the old-version
+// skip reads one `int d[2]` twice (orig has one 8-byte slot, not d2+d3); the
+// k-loop, slot loop and six list loops each own block-scoped count/value
+// locals (orig slots differ per loop). Left: slot order of the 8-counter/k
+// (orig 0x24, ours 0x28), list n/v/copy (0x18/0x1c/0x20 vs 0x20/?/0x18),
+// track-loop n (orig 0x14, shared with the k-loop count), slot-loop regs.
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -570,7 +576,6 @@ T_55B520::T_55B520(int player, int fd)
     int j;
     int k;
     int n;
-    int v;
     strcpy(name_120c, g_659370);
     sub_4BE980(fd, (char*)&f104, 4);
     sub_4BE980(fd, (char*)&f1a8, 4);
@@ -600,10 +605,12 @@ T_55B520::T_55B520(int player, int fd)
         ids_11cc[i] = -1;
     }
     for (k = 0; k < 4; k++) {
-        sub_4BE980(fd, (char*)&n, 4);
-        for (i = 0; i < n; i++) {
-            sub_4BE980(fd, (char*)&v, 4);
-            Append_566470(k, v);
+        int kn;
+        sub_4BE980(fd, (char*)&kn, 4);
+        for (i = 0; i < kn; i++) {
+            int kv;
+            sub_4BE980(fd, (char*)&kv, 4);
+            Append_566470(k, kv);
         }
     }
     sub_4BE980(fd, (char*)&f2ac, 4);
@@ -647,13 +654,14 @@ T_55B520::T_55B520(int player, int fd)
     if (g_6611fc >= 10.7f) {
         for (k = 0; k < 2; k++) {
             Slot55FA40* s = &slots_f20[k];
+            int cnt;
             if (g_6611fc >= 11.22f)
                 sub_4BE980(fd, (char*)&s->flag_0, 4);
             else
                 s->flag_0 = 1;
-            sub_4BE980(fd, (char*)&n, 4);
-            s->count_4 = n;
-            if (n < 1)
+            sub_4BE980(fd, (char*)&cnt, 4);
+            s->count_4 = cnt;
+            if (cnt < 1)
                 s->flag_0 = 0;
             if (g_6611fc >= 11.2f) {
                 sub_4BE980(fd, (char*)&s->value_8, 4);
@@ -678,11 +686,11 @@ T_55B520::T_55B520(int player, int fd)
                 s->cur_20 = 0;
                 s->f24 = 0;
             }
-            if (n < 1) {
+            if (cnt < 1) {
                 s->entries_28 = 0;
             } else {
-                s->entries_28 = new Entry55FA40[n];
-                for (j = 0; j < n; j++) {
+                s->entries_28 = new Entry55FA40[cnt];
+                for (j = 0; j < cnt; j++) {
                     Entry55FA40* e = &slots_f20[k].entries_28[j];
                     if (g_6611fc >= 10.78f)
                         sub_4BE980(fd, (char*)&e->flag_0, 4);
@@ -733,35 +741,59 @@ T_55B520::T_55B520(int player, int fd)
         return;
     for (i = 0; i < count_f78; i++)
         sub_4BE980(fd, (char*)&i[recs_f7c], 0x18);
-    sub_4BE980(fd, (char*)&n, 4);
-    for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
-        list_2c0.AddInline(v);
+    {
+        int ln;
+        sub_4BE980(fd, (char*)&ln, 4);
+        for (i = 0; i < ln; i++) {
+            int lv;
+            sub_4BE980(fd, (char*)&lv, 4);
+            list_2c0.AddInline(lv);
+        }
     }
-    sub_4BE980(fd, (char*)&n, 4);
-    for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
-        list_2d0.AddInline(v);
+    {
+        int ln;
+        sub_4BE980(fd, (char*)&ln, 4);
+        for (i = 0; i < ln; i++) {
+            int lv;
+            sub_4BE980(fd, (char*)&lv, 4);
+            list_2d0.AddInline(lv);
+        }
     }
-    sub_4BE980(fd, (char*)&n, 4);
-    for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
-        list_2e0.AddInline(v);
+    {
+        int ln;
+        sub_4BE980(fd, (char*)&ln, 4);
+        for (i = 0; i < ln; i++) {
+            int lv;
+            sub_4BE980(fd, (char*)&lv, 4);
+            list_2e0.AddInline(lv);
+        }
     }
-    sub_4BE980(fd, (char*)&n, 4);
-    for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
-        list_2f0.AddInline(v);
+    {
+        int ln;
+        sub_4BE980(fd, (char*)&ln, 4);
+        for (i = 0; i < ln; i++) {
+            int lv;
+            sub_4BE980(fd, (char*)&lv, 4);
+            list_2f0.AddInline(lv);
+        }
     }
-    sub_4BE980(fd, (char*)&n, 4);
-    for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
-        list_338.AddInline(v);
+    {
+        int ln;
+        sub_4BE980(fd, (char*)&ln, 4);
+        for (i = 0; i < ln; i++) {
+            int lv;
+            sub_4BE980(fd, (char*)&lv, 4);
+            list_338.AddInline(lv);
+        }
     }
-    sub_4BE980(fd, (char*)&n, 4);
-    for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
-        list_328.AddInline(v);
+    {
+        int ln;
+        sub_4BE980(fd, (char*)&ln, 4);
+        for (i = 0; i < ln; i++) {
+            int lv;
+            sub_4BE980(fd, (char*)&lv, 4);
+            list_328.AddInline(lv);
+        }
     }
     for (i = 0; i < 750; i++)
         sub_4BE980(fd, (char*)&counts_348[i], 4);
@@ -771,12 +803,11 @@ T_55B520::T_55B520(int player, int fd)
     sub_4BE980(fd, (char*)f0c, 8);
     if (g_6611fc < 10.78f) {
         int dummy;
-        int d2[2];
-        int d3[2];
+        int d[2];
         sub_4BE980(fd, (char*)&dummy, 4);
         for (i = 0; i < 4; i++) {
-            sub_4BE980(fd, (char*)d2, 8);
-            sub_4BE980(fd, (char*)d3, 8);
+            sub_4BE980(fd, (char*)d, 8);
+            sub_4BE980(fd, (char*)d, 8);
         }
     }
     sub_4BE980(fd, (char*)&f80, 4);
