@@ -1642,6 +1642,12 @@ extern unsigned long g_77223c;    // last click time
 // blk-near 2026-12-18: 2 tries + guided_search, best blk 1 (baseline), no drop.
 // Left: 0xBFB block after big out-of-range block vs right after test; inverted d >= f158 arms gave
 // big block first but swapped 0xBFB/0xBFC block order (11); independent ifs no-else stayed 1.
+// close-wave 2026-12-18: the orig's 0xBFB block shares only the call with 0xBFC (n=1 merge, not in
+// the jumps.sh FlowOpts log) and sits between the big block's `return 1` and 0xBFC. Labels don't move
+// it: `goto close` with close: before or after bad:, the big block moved out of the loop under its own
+// label, `break` instead of goto picked, `sk->f158 > d`, `!(d >= f158)`, nested if for f134: all 1.
+// Inverted arms (also with goto close) give big, 0xBFC, 0xBFB with the merge reversed (11); per-site
+// 0xBFC copies 75/44.
 WIP_FUNC(0x5E1470)
 int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
 {

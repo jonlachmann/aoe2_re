@@ -1083,6 +1083,10 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // blk-near 2026-12-18: 4 tries + cached guided_search (no improvement), best blk 6 (baseline), no drop.
 // Tried pointer form (t + (short)(w+1))->elev (6), outer row loop as while (6), inner tile loop as while (6),
 // nested if splitting x < width - 1 from elev test (6).
+// close-wave 2026-12-18: pickdiff -l: the w+1 temp of the se test and the w-1 temp of the sw store
+// take a copy hint (`pref edx`, the dying w load) in ours; the orig's lea eax means no hint there.
+// Spellings of the index all normalise (1 + w, w + (short)1, (int)/(unsigned) casts, w - -1, 1u: 6);
+// e < t[..].elev 8; (unsigned short)(w + 1) gives the lea eax (blk 5) but zero-extends: not taken.
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {

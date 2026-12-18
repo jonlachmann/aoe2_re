@@ -318,6 +318,13 @@ public:
 // Left: shared return tail sits after SetState(8) (case7) vs orig after SetState(6) (case4 inner 1/2).
 // Tried case4 explicit return (1), case8 break (1), case7 goto done label (9), case7 return 0 (28),
 // inner switch case order swap (18), case7 condition operand swap (13).
+// close-wave 2026-12-18: an explicit `default: return 0;` (anywhere in the switch, or case 4 falling
+// into it) puts the shared `xor al,al; ret` after case 4's SetState(6) like the orig and gives case 6
+// its own AI test and case 8 its own SetState(8) copies, but the epilog join's pred list turns
+// ascending (jumps.sh), so the fail tail is kept in case 11 (L343) instead of case 7's attach fail:
+// best blk 7 (case 11 return 0, case 4 inner fail break, case 6 fail return 0). About 850
+// return/break combinations over the fail copies and exits (scripted): nothing below 7. Inverted case 7 test, inner
+// default:, explicit if-return forms: all 1 (C1 normalises them).
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {

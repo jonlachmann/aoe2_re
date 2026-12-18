@@ -1960,3 +1960,13 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
 - An inlined helper's parameter (`ny = y - 1`) is a named symbol assigned before the body: its lea is scheduled
   before the body's loads (0x486210). opdump5 showed the SIB operand order was already right, so the remaining
   diff there is scheduling, not hash order.
+- **An explicit `default: return 0;` moves a switch's shared return block** (0x53ECA0): without it the
+  `xor al,al; ret` that all `break`s reach was laid out after case 7's last SetState; with it (anywhere in the
+  switch, or a case falling into it) it sat after case 4 like the original, and the later cases got their own
+  copies as in the original. The same edit turned the epilog join's pred list ascending (jumps.sh `@P`), so the
+  cross-jump kept the first full copy in source order instead of the last one: one fixed layout, other merges
+  broken (blk 1 -> 7, nothing below 7 over ~850 scripted return/break combinations). When a fix moves the
+  layout right but the kept copies wrong, compare the `@P` list order before and after.
+- `return 0` vs `break` to a final `return 0` (while no `default: return` exists), an inverted test with `break`, `!(a >= b)` / `b > a`, and labels
+  placed anywhere are normalised away (same bytes) in 0x53ECA0 and 0x5E1470; only graph changes (an extra
+  return block, a copy on one path) move blocks.

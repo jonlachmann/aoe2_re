@@ -513,6 +513,10 @@ extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 // close-0: ralog `> -1` vs `>= 0`: the >= 0 form only raises priorities (ty 75 -> 80,
 // rows[ty] temp 96 -> 112, py 123 -> 126; more ranges referenced in the test block);
 // forcing ty to 78..130 with the what-if tree does not reproduce the layout.
+// close-wave 2026-12-18: with tx > -1 the miss is reload placement only (ours reloads ty in the
+// inner latch before the back edge; orig splits the edge: reload at the loop top, entry jmps past it,
+// plus a second reload on the exit). No change (7) from: rows[ty] + tx, map_100->rows_8e8c[ty][tx]
+// (CSE'd), nested ifs, tx/ty declared outside the loops, n = obj_count local, `k = count` for break.
 // 0x5C41F0 — draw an X marker (two diagonals) at map tile (x, y).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C41F0)
