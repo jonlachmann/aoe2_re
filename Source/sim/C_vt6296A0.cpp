@@ -175,11 +175,7 @@ public:
     T550C70Item* prev_70;                // +0x70
     char pad_74[0x80 - 0x74];
 };
-class T550C70Zone {
-public:
-    char Zone_52BEA0();
-    char ZoneAt_52BDB0(int x, int y);
-};
+#include "sim/C_vt627094.hpp"   // folded: T550C70Zone
 #define V550C70(n) virtual void v550c70_##n();
 class T550C70Unit {
 public:
@@ -198,7 +194,7 @@ public:
 class T550C70Ai {
 public:
     T550C70Unit* Find_410F40(int, int, int, int, int, int, int, int, int, int);
-    T550C70Zone* Get_410F20(int key);
+    C_vt627094* Get_410F20(int key);
 };
 class T550C70Info {
 public:
@@ -225,10 +221,10 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
         T550C70Unit* obj = ((T550C70Ai*)ai_314)->Find_410F40(-1, -1, 4, -1, -1, -1, -1, -1, -1, -1);
         if (!obj)
             return 0;
-        T550C70Zone* zone = ((T550C70Ai*)ai_314)->Get_410F20(a2);
+        C_vt627094* zone = ((T550C70Ai*)ai_314)->Get_410F20(a2);
         char z = 0;
         if (zone)
-            z = zone->Zone_52BEA0();
+            z = zone->Sound_52BEA0();
         T550C70Item tmp;
         tmp.next_6c = &tmp;
         tmp.prev_70 = &tmp;
@@ -255,7 +251,7 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
                 continue;
             for (int x = x0; x < x1; x++) {
                 for (int y = y0; y < y1; y++) {
-                    if (zone && zone->ZoneAt_52BDB0(x, y) != z)
+                    if (zone && zone->Sound_52BDB0(x, y) != z)
                         goto next;
                     if (!obj->CanPlace_134((float)x + 0.5f, (float)y + 0.5f))
                         goto next;
