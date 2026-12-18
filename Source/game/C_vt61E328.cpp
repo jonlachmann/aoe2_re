@@ -980,7 +980,7 @@ int C_vt61E328::M_435EB0(int id, int a2)
     if (field_130->M_4060A0() == 1 &&
         (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 9) {
-        field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
+        field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, *(int*)&target->field_40);
         return 1;
     }
     if (((T435AD0Type*)master_08)->w_16 == 4) {
@@ -1117,7 +1117,7 @@ int C_vt61E328::M_436500(int id, int a2)
         field_130->M_406170()->Kind_18() == 5)
         return 1;
     if (field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 5) {
-        field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
+        field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, *(int*)&target->field_40);
         return 1;
     }
     int r = V_320(target, target->x_38, target->y_3c, *(float*)&target->field_40, -1);
@@ -1139,10 +1139,10 @@ int C_vt61E328::M_436690(int a1, int a2, int a3)
     if (!a3 && field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 4)
         return 1;
     if (field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 4) {
-        field_130->M_406170()->Move_34(0, (float)a1, (float)a2, field_40);
+        field_130->M_406170()->Move_34(0, (float)a1, (float)a2, *(int*)&field_40);
         return 1;
     }
-    T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, field_40);
+    T4039E0Task* task = new T4039E0Task(this, 0, (float)a1, (float)a2, *(int*)&field_40);
     if (!task)
         return 0;
     field_130->Clear_4058C0();
@@ -1218,11 +1218,11 @@ int C_vt61E328::M_4369F0(int a1, float x, float y, int c)
         T406170Task* t = field_130->M_406170();
         if (t->Kind_18() == 0xc) {
             t = field_130->M_406170();
-            t->Move_34((int)this, x_38, y_3c, field_40);
+            t->Move_34((int)this, x_38, y_3c, *(int*)&field_40);
             return 1;
         }
     }
-    T408F00Task* task = new T408F00Task(this, 0, x_38, y_3c, field_40);
+    T408F00Task* task = new T408F00Task(this, 0, x_38, y_3c, *(int*)&field_40);
     if (!task)
         return 0;
     field_130->Clear_4058C0();

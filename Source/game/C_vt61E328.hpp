@@ -232,7 +232,7 @@ public:
     char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    int field_40;                 // +0x40
+    float field_40;               // +0x40 z (x87 in 0x48D400/0x529DB0; unit world_z_40)
     char pad_44[0x48 - 0x44];
     unsigned char state_48;       // +0x48
     char pad_49[0x4e - 0x49];
