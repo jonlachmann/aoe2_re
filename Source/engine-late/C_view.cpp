@@ -4035,7 +4035,7 @@ struct ViewPOINT { int x; int y; };
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, ViewPOINT* pt);
 extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 extern "C" int __cdecl abs(int);
-struct ViewSelSub18 { unsigned char Done_41ABD0(); };
+#include "app/C_vt61DDB0.hpp"
 struct ViewSelSub10 { unsigned char Done_526430(); };
 struct ViewSelMove {
     virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
@@ -4046,7 +4046,7 @@ struct ViewSelMove {
     char pad_04[0x10 - 4];
     ViewSelSub10* f10;            // +0x10
     char pad_14[4];
-    ViewSelSub18* f18;            // +0x18
+    C_vt61DDB0* f18;            // +0x18
 };
 struct ViewWorldScroll {
     char pad_00[0x168];
@@ -4204,7 +4204,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
                 ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
                 unsigned char ok;
                 if (s->f18)
-                    ok = s->f18->Done_41ABD0();
+                    ok = s->f18->Min_41ABD0();
                 else if (s->f10)
                     ok = s->f10->Done_526430();
                 else
