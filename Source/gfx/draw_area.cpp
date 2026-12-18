@@ -1823,6 +1823,9 @@ void TDrawArea::FreeTables_4621F0()
 // at 85.
 // WIP: 47 instructions differ (was 51; permute: expanded y += v, swapped y = 0 before rect[1] += v, reordered o/b pointer declarations). Left: pixel-loop/x<0 clip register allocation.
 // WIP: 41 instructions differ (was 47; permute: expanded y = y + v to y += v, swapped rect[0] += v and x = 0, pre/post toggle col; cleaned parens around 0). Left: register/scheduling differences.
+// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 41 (baseline), no drop.
+// Tried reorder pointer declarations a,b,o matching src/src2/tmp call order (43), declare o,a,b then assign a,b,o (43),
+// hoist row declaration before for loop (41), rewrite row loop as while with row++ (41); guided_search 41 -> 41.
 WIP_FUNC(0x462250)
 void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
                                 TDrawArea* src2, TDrawArea* tmp, int level)
