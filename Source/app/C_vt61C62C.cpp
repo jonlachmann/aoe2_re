@@ -141,14 +141,11 @@ char C_vt61C62C::Update_402AF0()
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td540780 {
-public:
-    void Other_540780();
-};
+#include "sim/C_cluster_403DC0.hpp"
 MATCH_FUNC(0x403DC0)
 C_vt61C62C* C_vt61C62C::D_403DC0(int flags)
 {
-    ((Td540780*)this)->Other_540780();
+    ((C_cluster_403DC0*)this)->M_540780();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -173,7 +170,7 @@ void C_vt61C62C::M_409AD0(T402AF0Unit* t)
         if (t)
         {
             old_target_id_18 = *(int*)((char*)t + 4);
-            ((T409AD0Target*)t)->Tcc(unit_08, *(short*)((char*)this + 4), 0);
+            ((T409AD0Target*)t)->Tcc(unit_08, this->code_04, 0);
         }
         else
         {
