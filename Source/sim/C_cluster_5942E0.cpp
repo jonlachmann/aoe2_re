@@ -280,19 +280,14 @@ struct T5940C0Proto {
     char pad_00[0x5a];
     unsigned char b_5a;           // +0x5A
 };
-class T5940C0Tech {
-public:
-    void* table_00;
-    short count_04;               // +0x04
-    short M_5903AB(short idx);
-};
+#include "types/sim/T59C600Tech.h"
 struct T5940C0Player {
     char pad_00[0x74];
     T5940C0Proto** masters_74;    // +0x74
     char pad_78[0x155 - 0x78];
     unsigned char civ_155;        // +0x155
     char pad_156[0x102c - 0x156];
-    T5940C0Tech* tech_102c;       // +0x102C
+    T59C600Tech* tech_102c;       // +0x102C
 };
 class Cv_5940C0 : public C_cluster_5942E0 {
 public:
@@ -364,7 +359,7 @@ int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
             }
         }
     }
-    T5940C0Tech* t = p->tech_102c;
+    T59C600Tech* t = p->tech_102c;
     for (i = 0; i < count_18; i++) {
         S595470Rec* r = &arr_1c[i];
         int id = r->field_0;
