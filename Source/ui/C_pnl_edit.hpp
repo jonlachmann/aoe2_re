@@ -62,4 +62,5 @@ public:
     void M_4B3740(int a1, int a2);   // +0x118/+0x11C, redraw
     void M_4B3830(int a, int b, int c);
     void Draw_4B4030();          // 0x4B4030 pnl_edit::draw (slot +0x30)
+    void SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7);   // moved from C_pnl_lst (rename.py)
 };

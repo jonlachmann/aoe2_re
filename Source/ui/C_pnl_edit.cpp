@@ -103,6 +103,45 @@ void C_pnl_edit::M_4B3740(int a1, int a2)
     SetRedraw_20(1);
 }
 
+// 0x4B3760 — seven-argument display configuration: store +0x154 and the six
+// +0x158..+0x15D bytes, map the first argument to +0x160 (1/2/5 -> 1,
+// 3/6 -> 2, 4/7 -> 3, otherwise 0 — the 0x4B3808 table groups a1-1 values
+// 0/1/4 -> 1, 2/5 -> 2 and 3/6 -> 3), propagate the four +0x0C..+0x18 values
+// through slot +0x0C, then notify through slot +0x20 with 1.
+MATCH_FUNC(0x4B3760)
+void C_pnl_edit::SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4,
+                         unsigned char a5, unsigned char a6, unsigned char a7)
+{
+    field_154 = a1;
+    array_158[0] = a2;
+    array_158[1] = a3;
+    array_158[2] = a4;
+    array_158[3] = a5;
+    array_158[4] = a6;
+    array_158[5] = a7;
+    switch (a1 - 1)
+    {
+    case 0:
+    case 1:
+    case 4:
+        border_160 = 1;
+        break;
+    case 2:
+    case 5:
+        border_160 = 2;
+        break;
+    case 3:
+    case 6:
+        border_160 = 3;
+        break;
+    default:
+        border_160 = 0;
+        break;
+    }
+    SetPosSize_0C(x_0c, y_10, width_14, height_18);
+    SetRedraw_20(1);
+}
+
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
 extern void* (__stdcall *g_61C370)(int a1, int a2);
 class T4B3120Target {

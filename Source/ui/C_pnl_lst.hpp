@@ -121,7 +121,7 @@ public:
                   int a14, int a15, int a16, int a17);
     int Tick_4B5AB0();
     void SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7);
+    enum { kMoved_SetDisplay_4B3760_0, kMoved_SetDisplay_4B3760_1, kMoved_SetDisplay_4B3760_2, kMoved_SetDisplay_4B3760_3, kMoved_SetDisplay_4B3760_4, kMoved_SetDisplay_4B3760_5, kMoved_SetDisplay_4B3760_6 };   // keeps the C1 name count (rename.py: SetDisplay_4B3760 moved to C_pnl_edit)
     int M_4B5BA0(int a2, int a3, int a4, int a5);
     int Wheel_4B5B60(int a1, int a2, int a3);
     int LeftDown_4B5C10(int a2, int a3, int a4, int a5);
