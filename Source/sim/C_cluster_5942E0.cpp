@@ -311,6 +311,9 @@ public:
 // W10: ralog: p is a split param piece (prio -22) that still takes edi; loop-1 i
 // web 3/3 is split/spilled. `*(short*)&r->f14` is CSE'd back to cx (no change).
 // logic-check 2026-12-16: imms 0/1 = codegen: +8 is our sub esp,8 frame (original push ecx)
+// blk-near 2026-12-18: 18 tries + guided_search baseline --force no gain (blk 54);
+// scoped/unique counters, decl scope/order, pl alias, nested if, early continues,
+// while, pointer loops (69-75), hoisting t (76) all dropped.
 WIP_FUNC(0x5940C0)
 int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
 {
