@@ -32,7 +32,8 @@ class C_vt62C47C {
 public:
     char pad_0000[8];
     T5C2100World* world_08;       // +0x08
-    char pad_000c[0x18f0 - 0xc];
+    unsigned char f_c;  // +0xC
+    char pad_D[0x18E3];
     int kind_18f0[16];            // +0x18F0
     int flag_1930[16];            // +0x1930
     int id_1970[16];              // +0x1970
@@ -48,7 +49,8 @@ public:
     int f488c[16][16];            // +0x488C
     int f4c8c[16];                // +0x4C8C
     int f4ccc;                    // +0x4CCC 0/1 flag (0x5C1360 / 0x5C1390)
-    char pad_4cd0[0x4cd8 - 0x4cd0];
+    int f_4cd0;  // +0x4CD0 aka pad_4cd0
+    int f_4cd4;  // +0x4CD4 aka f4cd4
     int f4cd8[16][20];            // +0x4CD8
     int f51d8[3];                 // +0x51D8 (0x5C1810)
     int f51e4[16];                // +0x51E4
