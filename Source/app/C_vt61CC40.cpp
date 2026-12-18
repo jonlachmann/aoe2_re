@@ -387,12 +387,12 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
 // as TU-local views elsewhere (C_vt621518 declares 30 of the 208 slots used here).
 #include <math.h>
 class CC40Obj;
-class CC40Effects { public: void Add_524420(int id, float x, float y, float z, int player, int flags, int extra); };
+#include "types/sim/C_cluster_524420.h"
 class CC40World {
 public:
     CC40Obj* Get_5EA420(int id);
     char pad_00[0x70];
-    CC40Effects* effects_70;      // +0x70
+    C_cluster_524420* effects_70;      // +0x70
     char pad_74[0xa8 - 0x74];
     float time_a8;                // +0xA8
 };
