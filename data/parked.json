@@ -1375,5 +1375,122 @@
   "tried": "t2 cap32 pre-branch gives nc=ebx/p=edi and only scheduling diff; cap32 after branch variants t9-t15 give 16 diff (+16 bytes, add ecx/mov ebx or role swap); shared helper _nc$/_p$ forcing breaks ~10 TU neighbors; earlier helper/loop/inlining variants",
   "diff": 10,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5782D0": {
+  "file": "Source/sim/C_vt629C5C.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "reusing id gives movsx but next statement's scratch picks lag (blk 7); one extra register pick before the f_fc reload",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 2,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5207B0": {
+  "file": "Source/sim/C_cluster_520720.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "orig computes src (lea esi,[ebx+0x2c]) before the malloc; every early-src form gives blk 58 (this takes ebx)",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 4,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5AF320": {
+  "file": "Source/sim/C_vt62C064.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "ours keeps y in edx across the jle, orig reloads it per block; no clamp spelling moves it",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 4,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x595FC0": {
+  "file": "Source/sim/C_vt62B024.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "for/while+break gets the loop shape but the field_10 = t epilogue is copied to 3 exits (blk 48-50)",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 7,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5C42D0": {
+  "file": "Source/sim/C_diam_map.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "ty reload position: orig at the inner loop top (entered by jmp) + exit, ours once at the bottom",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 2,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5E1470": {
+  "file": "Source/engine-late/C_vt62D080.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "0xBFB block placement between the big block's return 1 and 0xBFC; labels/arm order don't move it",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 1,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x53ECA0": {
+  "file": "Source/sim/C_vt628280.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "default: return 0 fixes the layout but keeps the wrong tail-merge copy (blk 7); ~850 return/break combos scripted",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 1,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x47E0D0": {
+  "file": "Source/ui/C_vt6213C0.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "w+1 / w-1 temps take a copy hint to edx (orig lea eax); only an (unsigned short) cast, a logic change, gives it",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 6,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x5D6140": {
+  "file": "Source/engine-late/C_view.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "out-of-map block placement between the inner then/else arms; goto orders with the same graph give the same bytes",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 4,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x507F10": {
+  "file": "Source/ui/C_scr_sed.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "tab parameter split into pieces: orig reloads in the latch, ours at loop head and exit; case-9 &c08[0] CSE in ebx",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 7,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x486210": {
+  "file": "Source/ui/C_cluster_483790.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "scheduling: inlined ny = y - 1 computed before the mark[x] load; 9 spelling/order variants all blk 9",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 9,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x527B60": {
+  "file": "Source/sim/C_vt627094.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "sx0+23 CSE temp (prio 52) holds eax into the hp==max arm, so sy1 can't get it; orig reloads sx1 from its slot",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 9,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+ },
+ "0x451440": {
+  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "parked": "2026-12-18",
+  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
+  "remaining": "goto fwd from both f810 arms gives the exact layout except the tail-merge direction (keeps the wrong arm's copy, blk 26)",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "diff": 8,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }
