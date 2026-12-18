@@ -1510,7 +1510,7 @@ TB5Obj* C_vt62B5A0::Create_59CD30(float x, float y, float z, short id, unsigned 
 // slots, the counters and the tech-link object (0x593590), and, for a
 // computer player, whether an AI follows plus the AI itself (slot +0x3C).
 // Sections are separated by the marker byte at 0x65CA24.
-class T59CE70Base { public: void Save_4AC4E0(int fd); };
+#include "ui/C_vt622368.hpp"
 class T59CE70Links { public: void Save_593590(int fd); };
 class T59CE70Ai {
 public:
@@ -1526,7 +1526,7 @@ MATCH_FUNC(0x59CE70)
 void C_vt62B5A0::Save_59CE70(int fd)
 {
 #ifndef MATCHED_NATIVE
-    ((T59CE70Base*)this)->Save_4AC4E0(fd);
+    ((C_vt622368*)this)->Save_4AC4E0(fd);
     sub_4BEBD0(fd, &g_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0xa0), 1);
     sub_4BEBD0(fd, P59CE70(0x1034), 4);
@@ -1774,11 +1774,11 @@ public:
     ~T59D890Tech();                                            // 0x590381
     char pad_00[0x10];
 };
-class T59D890Civ { public: void M_595B60(short civ, C_vt62B5A0* p); };
+#include "sim/C_vt62AF98.hpp"
 class T59D890Scen { public: int M_5C1A30(int a); void ApplyPlayerLists_5C21F0(C_vt62B5A0* p); };
 struct T59D890World {
     char pad_00[0x58];
-    T59D890Civ* civ_58;           // +0x58
+    C_vt62AF98* civ_58;           // +0x58
     char pad_5c[0x6c - 0x5c];
     T59D890Scen* scen_6c;         // +0x6C
     char pad_70[0x1f4 - 0x70];
@@ -3440,7 +3440,7 @@ class T5A13A0Build { public: void M_55F910(); void M_55F940(); void Learn_565670
 class T5A13A0Rules { public: void SetNames_56F350(char* name, char* path, char* base); };
 class T5A13A0Dipl { public: void M_40CE70(int player, int kind, int value); void Set_40CFB0(int player, int enemy); };
 class T5A13A0Diff { public: void SetPersonality_40D690(int level); };
-class T5A13A0Ai { public: void Refresh_56BCD0(); };
+#include "sim/C_vt6299CC.hpp"
 class T5A13A0Game { public: int Get9BE_4219E0(); };
 class T5A13A0Self {
 public:
@@ -3512,7 +3512,7 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
             ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, "RandomGame");
         }
         ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", ((T5A13A0Game*)g_6645c4)->Get9BE_4219E0());
-        ((T5A13A0Ai*)view_1068)->Refresh_56BCD0();
+        ((C_vt6299CC*)view_1068)->Refresh_56BCD0();
         int i;
         for (i = 1; i < world_8c->count_48; i++) {
             if (i == id_9c) {
