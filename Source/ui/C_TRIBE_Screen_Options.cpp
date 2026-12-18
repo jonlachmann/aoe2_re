@@ -1132,6 +1132,8 @@ public:
     void SetInt_4A38F0(int v);
 };
 // WIP: 36 instructions differ (was 83; permute: moved M_4A0890 call after y computation / n declaration swap). Left: remaining register/scheduling differences.
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 36 (baseline), no drop.
+// Tried move M_4A0890 before y init/computation (69), declare y before call assign after (83), move call after y=0x18 before Get9AA (85); guided_search 36 -> 36.
 WIP_FUNC(0x44BD30)
 C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
     : B44BD30_4B0F30("Menu Dialog")
