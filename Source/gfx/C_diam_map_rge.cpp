@@ -1030,7 +1030,7 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // keeps vy (not vx) in ebp; split/reordered index sums: same (120 lines).
 // W9-6: inline TileX/TileY getters (first part, index, or both) and `* 1.0f` /
 // `* 1.0` in the index are folded and CSE'd as well: 121.
-// WIP: 70 instructions differ (was 87; permute: comm swap vy/last_y, moved m=vy before bounds check, if->ternary step, comm swap fy addition; cleaned pads; kept (h+4) parens because removing loses gain). Left: register/scheduling differences.
+// WIP: 69 instructions differ (blk 69 unchanged; guided_search L1075 comm swap `x1 >= left` -> `left <= x1`; was 70; permute: comm swap vy/last_y, moved m=vy before bounds check, if->ternary step, comm swap fy addition; cleaned pads; kept (h+4) parens because removing loses gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 13/11 = codegen: the original re-runs _ftol on view_x/view_y for the line index, VC6 CSEs ours into vx/vy (same values, see above)
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
@@ -1072,7 +1072,7 @@ void C_diam_map_rge::DrawView_445270()
             short* fp1 = &r->x0;
             int right = (*fp1) + x_0c + r->width;
             int left = (*fp1) + x_0c;
-            if (x0 < right && x1 >= left) {
+            if (x0 < right && left <= x1) {
                 if (x0 < left)
                     x0 = left;
                 if (x1 >= right)
