@@ -53,10 +53,7 @@ struct N41AAC0 {
 };
 
 // +0x08 owner: 0x52C130 refreshes the area a removed sprite covered.
-class T52C130 {
-public:
-    void M_52C130();
-};
+#include "sim/C_vt627094.hpp"   // folded: T52C130
 
 // Graphic the list adds sprites for: 0x5267D0 tests whether it covers an
 // area to refresh, 0x526710 makes the sprite object.

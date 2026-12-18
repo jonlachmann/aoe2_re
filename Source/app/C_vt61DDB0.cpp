@@ -125,7 +125,7 @@ void C_vt61DDB0::Clear_41A690()
     while (n) {
         N41AAC0* next = n->next_8;
         if (n->obj_0->M_41B010() && field_8)
-            ((T52C130*)field_8)->M_52C130();
+            ((C_vt627094*)field_8)->Set_52C130();
         if (n->obj_0)
             n->obj_0->Delete_0(1);
         sub_5F90B0(n);
@@ -165,7 +165,7 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
     if (g == 0)
         return;
     if (g->Small_5267D0() && field_8)
-        ((T52C130*)field_8)->M_52C130();
+        ((C_vt627094*)field_8)->Set_52C130();
     N41AAC0** link = &list_4;
     N41AAC0* p;
     for (p = list_4; p; p = p->next_8) {
@@ -204,7 +204,7 @@ void C_vt61DDB0::Remove_41A820(int id)
             }
             *link = n->next_8;
             if (n->obj_0->M_41B010() && field_8)
-                ((T52C130*)field_8)->M_52C130();
+                ((C_vt627094*)field_8)->Set_52C130();
             if (n->obj_0)
                 n->obj_0->Delete_0(1);
             sub_5F90B0(n);
@@ -226,7 +226,7 @@ void C_vt61DDB0::Update_41A890(float dt, float speed)
             if (n->obj_0->Done_30()) {
                 *link = n->next_8;
                 if (n->obj_0->M_41B010() && field_8)
-                    ((T52C130*)field_8)->M_52C130();
+                    ((C_vt627094*)field_8)->Set_52C130();
                 if (n->obj_0)
                     n->obj_0->Delete_0(1);
                 sub_5F90B0(n);
