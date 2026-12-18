@@ -2059,3 +2059,18 @@ force over which variable each loop uses or the order of independent increments.
 - A quick slot map from match.py's side-by-side output (track push depth on both columns, pair the
   `[esp+X]` operands of aligned lines) gives the orig -> ours slot table without a separate disassembler;
   noisy where alignment is poor, but enough to see swapped pairs (count/nextId, the two bytes).
+- **A dummy `push ecx` before a float argument is not an argument (0x55E710, MATCH).** VC6 reserves a
+  float argument's slot with `push ecx` and later fills it with `fstp [esp+N]`; ecx happened to hold
+  `o->type_8`, so the WIP declared the +0x1C0 virtual with an extra `Type*` parameter. Count the slots the
+  call really uses (pushes + `sub esp` for by-value structs, minus slots overwritten by `fstp`), and compare
+  with a sibling call of the same vtable slot (Test_1C0 at 0x565B80 had 7 args). That fix took 21 -> 0.
+- **An int pair at the top of the frame that skips the dead param homes is a struct (0x55E710).** The
+  original's cx/cy sat in their own slots at entry-8/-4 (with the next lower slot free), while ours put
+  them in the dead x/y homes. `struct { int x, y; } c;` (an aggregate gets its own slot pair, placed last)
+  gave that layout, freed the homes for left/dir like the original, and was still needed after the
+  argument fix (ints: blk 50). An unreferenced 4-byte slot next to such a pair was a separate out-local
+  (`int res`) passed as `&res` where the WIP passed `&kind`.
+- `int v = c.f0; v += rand() % 100; v += c.own_4 * 25;` keeps f0 loaded before the call (esi across it),
+  which one `f0 + rand() % 100 + own * 25` expression never does (0x55E710, 63 -> 21).
+- 0x561340 (open, 467): equal frame, but slots follow the register roles (`this` ebx over the head in the
+  original, split to memory in ours with the `#0` constant taking ebx); no source lever found yet.

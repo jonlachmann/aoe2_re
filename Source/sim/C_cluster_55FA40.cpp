@@ -2784,6 +2784,13 @@ extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncp
 extern int __cdecl sub_5FCA45();                                       // rand
 #endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
+// 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
+// register roles. Original: this in ebx from entry through Category_564F60 (home [esp+0x20]), u loaded into
+// ebp before the state==1 test (one piece over all three name paths), tp in edi. Ours (ralog): `this` is
+// split to an entry-only piece (ecx), #0 takes ebx over the head, tp ebx, u edi (piece only in the u path,
+// reloaded after the shared strncpy). Orig->ours slots: sum 0x10/0x14, this 0x20/0x10, tp 0x2c/0x48,
+// cat 0x30/0x34, size 0x34/0x38, r 0x40/0x3c. Arg counts of Blocked_24 and the other calls checked equal.
+// Tried: zone as ternary/if-else/`u != 0`, `!st->state_10c`: no gain.
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
