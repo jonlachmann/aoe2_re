@@ -2074,3 +2074,27 @@ force over which variable each loop uses or the order of independent increments.
   which one `f0 + rand() % 100 + own * 25` expression never does (0x55E710, 63 -> 21).
 - 0x561340 (open, 467): equal frame, but slots follow the register roles (`this` ebx over the head in the
   original, split to memory in ours with the `#0` constant taking ebx); no source lever found yet.
+- **A CSE address shared by a pointer local and a later loop is a slot (0x4E03B0, 199 -> 22).** `out =
+  &rows_11b0[first]` and the final `for (i = first; i < 15; i++) rows_11b0[i]` share one CSE of
+  `&rows_11b0[first]` that got its own dword; the original recomputes it. An index (`rows_11b0[row]`,
+  `row = first; ... row++`) dropped the slot. Alone it moved blk 199 -> 189; together with an unrelated
+  select shape (`f = 0x14; if (lag <= 1100) f = 0x13;`, alone 170) it gave 35: try fixes in combination
+  (a 2^n script over the candidate edits), single-edit scores can hide a big joint win.
+- **`F(cond ? 8 : 0xb)` vs if/else calls:** a ternary argument gives the original's block order for the
+  condition chain but `mov eax, imm; push eax`; two calls (if/else, gotos, nested ifs, every negation
+  tried) give `push imm` but put the else arm first. The ternary scored better (29 -> 22, 0x4E03B0).
+- **One address-taken struct per call site = three slots (0x5DA7F0).** Three block-scoped `POINT pt` for
+  three ClientToScreen warps each got a slot; the original keeps all three at one address. One
+  function-scope `pt` fixed the frame (0x28 -> 0x24).
+- **Duplicate tails: a second copy of the closing compare in the default arm (0x5DA7F0, 116 -> 94 with the
+  pt fix).** The original has the `if (vx == ... ) return 0; redraw; return 1;` tail twice (once after
+  case 6, once at the end of the default arm): the default arm ends with its own copy instead of
+  `break`. Note blk can rise when the layout gets closer (writing the tail into each case was 184 before
+  the pt fix): look at the diff, not only the number.
+- Open (0x5DA7F0): a load CSE (`world` read at entry for vx/vy) running into the default arm's first call
+  takes edx and forces the drag_x CSE to a spill slot; the original reloads world there. A World()
+  getter, a world local, vx/vy order and a named px local did not change it.
+- Open (0x4E4CE0): our `i` is spilled where the original keeps it in edi and uses it as the zero for the
+  pushes in the same region (ralog: our `#0` constant web takes edi). Moving `i = 0`, block-scoping,
+  reusing i for later loops (16 combos) and loop shapes left the frame unchanged; a pointer local for
+  the four btn_1074[3] stores, which the old note said hurt, helped once i = 0 moved (240 -> 175).
