@@ -925,7 +925,7 @@ public:
     int f_1058;                   // +0x1058
     void* alerts_105c;            // +0x105C
     int f_1060;                   // +0x1060
-    int f_1064;                   // +0x1064
+    float f_1064;                 // +0x1064 (float: 0x59D370 fadd/fst)
     T59BC60Ai* view_1068;         // +0x1068
     char pad_106c[0x166c - 0x106c];
     float f_166c;                 // +0x166C
@@ -1244,7 +1244,7 @@ public:
     int f_1058;                   // +0x1058
     void* alerts_105c;            // +0x105C
     int f_1060;                   // +0x1060
-    int f_1064;                   // +0x1064
+    float f_1064;                 // +0x1064 (float: 0x59D370 fadd/fst)
     T59C600Ai* view_1068;         // +0x1068
     char pad_106c[0x166c - 0x106c];
     float f_166c;                 // +0x166C
