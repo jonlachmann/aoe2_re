@@ -7013,20 +7013,7 @@ done:
 // a target (out object, out id), +0xF8 selects, +0x1A4 is the selection and
 // +0x1A8 the 0x24C-entry group table.
 struct SGGrp_4E5F60 { char pad[0x37]; unsigned char id_37; };
-class SGSel_4E5E40 {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
-    virtual void x2c(); virtual void x2d();
-    virtual void V_B8();
-    VS4(t0) VS4(t1) VS4(t2) VS4(t3) VS4(t4) VS4(t5) VS4(t6) VS4(t7) VS4(t8) VS4(t9) VS4(t10)
-    VS4(t11) VS4(t12) VS4(t13) VS4(t14) VS4(t15) VS4(t16) VS4(t17) VS4(t18) VS4(t19) VS4(t20)
-    virtual void u0(); virtual void u1(); virtual void u2();
-    virtual int V_218();
-    int f4;
-    SGSelMaster* master_8;
-    char pad_0c[0x78 - 0xc];
-    int f78;                      // +0x78
-};
+#include "sim/C_vt627094.hpp"   // folded: SGSel_4E5E40
 class SGPly_4E5E40 {
 public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
@@ -7036,7 +7023,7 @@ public:
     virtual void u0(); virtual void u1(); virtual void u2();
     virtual void V_F8(int id);
     char pad_04[0x1a4 - 4];
-    SGSel_4E5E40* sel_1a4;        // +0x1A4
+    C_vt627094* sel_1a4;        // +0x1A4
     SGGrp_4E5F60* grp_1a8[41];    // +0x1A8
     int ngrp_24c;                 // +0x24C
 };
@@ -7055,9 +7042,9 @@ void C_scr_game::M_4E5E40(int cmd, int arg)
     int id;
     if (g_6645c4->CurrentPlayer_41F840()->field_1a4 == 0)
         return;
-    if (((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->V_218() <= 0)
+    if (((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->Get_52C6A0() <= 0)
         return;
-    if (((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->master_8->type_4 != 0x50)
+    if (((SGSelMaster*)((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->master_08)->type_4 != 0x50)
         return;
     if (g_6645c4->Hook_41F660(0) != 0)
         return;
@@ -7083,10 +7070,10 @@ void C_scr_game::M_4E5F60(int a)
     if (g_6645c4->Hook_41F660(0) == 0) {
         int id;
         if (g_6645c4->CurrentPlayer_41F840()->field_1a4) {
-            ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->V_B8();
-            SGSel_4E5E40* s = ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
-            if (s->f78 != -1) {
-                int f = ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->f78;
+            ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->Wrap_408660();
+            C_vt627094* s = ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
+            if (s->group_id_78 != -1) {
+                int f = ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->sel_1a4->group_id_78;
                 ((SGPly_4E5E40*)g_6645c4->CurrentPlayer_41F840())->V_F8(f);
             }
         }
