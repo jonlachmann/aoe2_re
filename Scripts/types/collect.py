@@ -412,8 +412,8 @@ def unit_family_evidence(views, classes, ev):
                (C_vt62B750/C_vt62B5A0, 101): only unit-family objects have 186+ slots        0.85
       methods  the view declares a non-virtual method (_ADDR) that a family class declares
                (C_vt627094::Dist_52B460, the 0x52xxxx static-object helpers)              0.8
-      fields   object shape: pointers at +0x08 (master) and +0x0C (owner), floats at two of
-               +0x38/+0x3C/+0x40 (x/y/z), nothing else at those offsets                    0.7
+      fields   object shape: pointers at +0x08 (named master/type/proto/...) and +0x0C (owner/
+               player), floats at two of +0x38/+0x3C/+0x40 (x/y/z), nothing else there   0.7
     Level: the first class of family_chain() whose binary slot count covers the view's slots
     and whose sizeof covers its fields (a view of the actor that reads a building's +0x1C4
     lands on C_vt627428; the brief's base default is C_vt61CE24 only through the evidence)."""
@@ -447,7 +447,11 @@ def unit_family_evidence(views, classes, ev):
             ptr = lambda o: o in fl and fl[o].get("ptr")
             flt = [o for o in (0x38, 0x3C, 0x40) if o in fl and fl[o]["ctype"] == "float"]
             other = [o for o in (0x38, 0x3C, 0x40) if o in fl and fl[o]["ctype"] != "float"]
-            if ptr(0x08) and ptr(0x0C) and len(flt) >= 2 and not other:
+            nm8 = fl[0x08]["name"].lower() if 0x08 in fl else ""
+            nmc = fl[0x0C]["name"].lower() if 0x0C in fl else ""
+            if ptr(0x08) and ptr(0x0C) and len(flt) >= 2 and not other \
+                    and re.search(r"master|type|proto|kind|info|^m_?0?8$|^f(?:ield)?_?0?8$", nm8) \
+                    and re.search(r"own|player|plr|^f(?:ield)?_?0?c$", nmc):
                 why, conf = "object shape (+0x08/+0x0C pointers, x/y/z floats at +0x38..+0x40)", 0.7
         if not why:
             continue
@@ -478,6 +482,10 @@ def aggregate(root, results, host_deps):
             if v is None:
                 v = dict(rec, tus=[])
                 views[rec["key"]] = v
+            elif rec.get("vtable_dump") and len(rec.get("vslots") or []) > len(v.get("vslots") or []):
+                # a header view's slots can depend on the includer's macros (VS4 in C_scr_game.hpp):
+                # keep the longest clang vftable
+                v["vslots"], v["vtable_dump"] = rec["vslots"], True
             v["tus"].append(r["tu"])
     # header users
     users = collections.defaultdict(set)
@@ -532,6 +540,8 @@ def aggregate(root, results, host_deps):
             if b["type"] in classes:
                 ev[k].append((b["type"], 0.4, f"derives from {b['type']}"))
     unit_family_evidence(views, classes, ev)
+    unit_fam = {c[0] for c in family_chain(views, classes)} | {
+        "C_vt61DA40", "C_vt621A28", "C_vt61E328", "C_vt621518", "C_vt6205D0", "C_vt627D4C"}
     mapping = {}
     for k, es in ev.items():
         best = max(es, key=lambda e: e[1])
@@ -609,6 +619,8 @@ def aggregate(root, results, host_deps):
                 continue                         # disagreeing pointees: reported as a conflict
             if known:
                 tgt = next(iter(known))
+                if tgt in unit_fam and cls in unit_fam and off in (0x08, 0x0C):
+                    continue                     # a unit's master (+0x08) / owner (+0x0C) is no unit
                 why = f"pointee of {cls}+0x{off:X}"
                 conf = 0.6
             else:

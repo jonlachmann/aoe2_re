@@ -48,6 +48,7 @@ regenerates Scripts/matched_*.cpp, which are not committed). On a failure every 
 restored.
 """
 import argparse
+import collections
 import difflib
 import glob
 import json
@@ -1093,6 +1094,516 @@ SCAN = {"member": scan_member, "move_def": scan_move_def, "move_callers": scan_m
         "param": scan_param, "base": scan_base, "base_uses": scan_base_uses, "base_rename": scan_base_rename}
 
 
+# ---- fold: replace polymorphic views by their canonical class (unit hierarchy)
+
+INT4 = {"int", "unsigned int", "long", "unsigned long", "unsigned"}
+
+
+def norm_t(t, subst):
+    t = C.strip_tag(t or "")
+    t = re.sub(r"\b(?:class|struct|enum|union)\s+", "", t)
+    for a, b in subst.items():
+        t = re.sub(r"\b%s\b" % re.escape(a), b, t)
+    t = re.sub(r"\s+", " ", t).replace(" *", "*").replace("* ", "*").strip()
+    t = re.sub(r"\bconst\b\s*", "", t).strip()
+    return {"long": "int", "unsigned long": "unsigned int", "unsigned": "unsigned int"}.get(t, t)
+
+
+def split_params(p):
+    out, depth, cur = [], 0, ""
+    for ch in p:
+        if ch in "(<[":
+            depth += 1
+        elif ch in ")>]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return [x for x in out if x != "void"]
+
+
+def parse_sig(sig):
+    """'RET (P1, P2) __attribute__((thiscall))' -> (ret, [params])"""
+    sig = re.sub(r"\s*__attribute__\(\(\w+\)\)", "", sig or "").strip()
+    m = re.match(r"^(.*?)\s*\((.*)\)\s*$", sig)
+    if not m:
+        return None, None
+    return m.group(1).strip(), split_params(m.group(2))
+
+
+def ptr_pointee(t):
+    m = re.match(r"^(\w+)\*$", t)
+    return m.group(1) if m else None
+
+
+INT_SIZE = {"char": 1, "signed char": 1, "unsigned char": 1, "bool": 1, "short": 2, "unsigned short": 2,
+            "int": 4, "unsigned int": 4}
+
+
+def type_compat(vt, ct, bases, role):
+    """Is a view's type vt usable where the canonical class has ct (both normalized)?
+    role: 'field' (exact, a derived-class pointer read as the base -> 'up', other pointers -> 'cast'),
+    'param' (call argument: same-size integers pass the same bytes), 'ret' (call result)."""
+    if vt == ct:
+        return "same"
+    if role in ("param", "ret") and vt in INT_SIZE and INT_SIZE.get(ct) == INT_SIZE[vt]:
+        return "same"
+    if role == "param":
+        if ct == "void*" and vt.endswith("*"):
+            return "same"
+        pv, pc = ptr_pointee(vt), ptr_pointee(ct)
+        if pv and pc and pc in bases.get(pv, ()):
+            return "same"                       # derived -> base pointer, implicit
+        return None
+    if role == "ret":
+        if vt == "void":
+            return "same"
+        if vt == "void*" and ct.endswith("*"):
+            return "same"
+        pv, pc = ptr_pointee(vt), ptr_pointee(ct)
+        if pv and pc and pv in bases.get(pc, ()):
+            return "same"                       # canonical returns a derived pointer
+        return None
+    if vt.endswith("*") and ct.endswith("*"):
+        pv, pc = ptr_pointee(vt), ptr_pointee(ct)
+        if pv and pc and pv in bases.get(pc, ()):
+            return "up"                         # canonical points to a class derived from the view's pointee
+        return "cast"
+    return None
+
+
+def fold_probe(ws, cls, downs, hdrs):
+    probe = os.path.join("build", "types", "fold_probe.cpp")
+    os.makedirs(os.path.join(ws.root, "build", "types"), exist_ok=True)
+    txt = "".join('#include "%s"\n' % os.path.relpath(h, "Source") for h in hdrs)
+    for i, x in enumerate([cls] + downs):
+        txt += "struct FoldProbe_%d : %s { virtual void fold_probe_(); };\n" \
+               "void fold_probe_%d(FoldProbe_%d* p) { p->fold_probe_(); }\n" % (i, x, i, i)
+    open(os.path.join(ws.root, probe), "w").write(txt)
+    lay = layouts_of(ws.root, probe)
+    vts = C.vtables(ws.root, os.path.join(ws.root, probe))
+    vt = {}
+    for i, x in enumerate([cls] + downs):
+        v = vts.get("FoldProbe_%d" % i)
+        if not v:
+            raise Fail("no vftable for %s in the probe" % x)
+        vt[x] = v[:-1]
+    t = Tree(ws.root, probe, "guest")
+    if t.errors:
+        raise Fail("probe errors: %s" % t.errors[:2])
+    meths = {}                                   # addr suffix -> [(class, name, type, virtual)]
+    for x in [cls] + downs + [c for c in chain(lay, cls)[1:]]:
+        for r in t.records.get(x, []):
+            for c in r.children:
+                if c.kind != "CXXMethodDecl":
+                    continue
+                mi = C.meth_info(c)
+                if not mi:
+                    continue
+                sm = SUFFIX.search(mi["name"])
+                if sm:
+                    meths.setdefault(sm.group(1).upper(), []).append(
+                        (x, mi["name"], mi["type"], " virtual" in " " + mi["tail"]))
+    return lay, vt, meths
+
+
+def view_defs(ws, name):
+    """[(file, start, end)] of the top-level definitions of class/struct NAME (with the comment block above)."""
+    out = []
+    pat = re.compile(r"^[ \t]*(?:class|struct)\s+%s\b([^;{(]*)\{" % re.escape(name), re.M)
+    for f in ws.files():
+        s = ws.src(f)
+        if name not in s.orig:
+            continue
+        for m in pat.finditer(s.orig):
+            if ":" in m.group(1):
+                raise Fail("%s has a base class (%s:%d)" % (name, f, s.line_of(m.start())))
+            from_ = m.start()
+            j = match_brace(s.orig, m.end() - 1)
+            k = re.compile(r"\s*;[ \t]*\n?").match(s.orig, j + 1)
+            if not k:
+                raise Fail("cannot find the end of %s in %s" % (name, f))
+            # comment lines directly above
+            st = from_
+            while True:
+                p = s.orig.rfind("\n", 0, max(st - 1, 0))
+                line = s.orig[p + 1:st]
+                if st > 0 and re.match(r"^[ \t]*//", line) and name in line:
+                    st = p + 1
+                else:
+                    break
+            out.append((f, st, k.end(), s.line_of(m.start())))
+    return out
+
+
+def fold_plan(ws, a, db, lay, vt, meths, downs):
+    """Mapping of every view member to the canonical member: {key: {member: entry}}."""
+    cls = a.cls
+    views = db["views"]
+    subst = {v: cls for v in a.views}
+    bases = {}
+    for x in lay:
+        bases[x] = set(chain(lay, x)[1:])
+    flat = {x: flat_layout(lay, x) for x in [cls] + downs}
+    size = {x: lay[x]["size"] for x in [cls] + downs}
+    plan = {}
+    for k, v in views.items():
+        if v["name"] not in a.views or v["scope"] != "top":
+            continue
+        ent = {}
+        for f in v["fields"]:
+            if PAD_NAME.match(f["name"]):
+                continue
+            if f.get("bits"):
+                ent[f["name"]] = {"bad": "bitfield"}
+                continue
+            off = f["off"]
+            tv = norm_t(f["ctype"], subst)
+            owner = cls if off < size[cls] else next((d for d in downs if off < size[d]), None)
+            if owner is None:
+                ent[f["name"]] = {"bad": "+0x%X past %s" % (off, ([cls] + downs)[-1])}
+                continue
+            cands = [(n, ty) for o, n, ty, rec in flat[owner] if o == off]
+            best = None
+            for n, ty in cands:
+                c = type_compat(tv, norm_t(ty, {}), bases, "field")
+                if c == "same":
+                    best = (n, None)
+                    break
+                if c == "up" and (best is None or best[1]):
+                    best = (n, "")
+                if c == "cast" and best is None:
+                    best = (n, re.sub(r"\s+\*", "*", C.strip_tag(f["ctype"])))
+            if best is None:
+                ent[f["name"]] = {"bad": "+0x%X %s: %s has %s" % (off, tv, owner, ", ".join(
+                    "%s %s" % (ty, n) for n, ty in cands) or "no field there")}
+                continue
+            ent[f["name"]] = {"kind": "field", "new": best[0], "down": owner if owner != cls else None,
+                              "cast": best[1]}
+        for i, (nm, sig) in enumerate(v.get("vslots") or []):
+            if nm.startswith("~"):
+                continue
+            owner = cls if i < len(vt[cls]) else next((d for d in downs if i < len(vt[d])), None)
+            if owner is None:
+                ent[nm] = {"bad": "slot %d (+0x%X) past %s's vtable" % (i, 4 * i, ([cls] + downs)[-1])}
+                continue
+            cs = vt[owner][i]
+            rv, pv = parse_sig(sig)
+            rc, pc = cs["ret"], split_params(cs["params"])
+            why = None
+            if rv is None or len(pv) != len(pc):
+                why = "slot %d (+0x%X): %s vs %s::%s %s" % (i, 4 * i, sig, cs["owner"], cs["name"], cs["sig"])
+            else:
+                if not type_compat(norm_t(rv, subst), norm_t(rc, {}), bases, "ret"):
+                    why = "slot %d (+0x%X) returns %s, %s::%s returns %s" % (i, 4 * i, rv, cs["owner"], cs["name"], rc)
+                for j, (x, y) in enumerate(zip(pv, pc)):
+                    if not why and not type_compat(norm_t(x, subst), norm_t(y, {}), bases, "param"):
+                        why = "slot %d (+0x%X) param %d: %s vs %s::%s %s" % (i, 4 * i, j + 1, x, cs["owner"],
+                                                                             cs["name"], y)
+            ent[nm] = {"bad": why} if why else {"kind": "slot", "new": cs["name"],
+                                               "down": owner if owner != cls else None, "cast": None}
+        for m in v["methods"]:
+            if m["virtual"] or m["name"] in ent:
+                continue
+            sm = SUFFIX.search(m["name"])
+            if not sm:
+                ent[m["name"]] = {"bad": "method without an _ADDR suffix"}
+                continue
+            hits = [h for h in meths.get(sm.group(1).upper(), []) if not h[3]]
+            why, pick = "no %s method with suffix _%s" % (cls, sm.group(1).upper()), None
+            for x, n, ty, _ in hits:
+                rv, pv = parse_sig(m["type"])
+                rc, pc = parse_sig(ty)
+                if rv is None or rc is None or len(pv) != len(pc):
+                    why = "%s: %s vs %s::%s %s" % (m["name"], m["type"], x, n, ty)
+                    continue
+                bad = not type_compat(norm_t(rv, subst), norm_t(rc, {}), bases, "ret") or any(
+                    not type_compat(norm_t(p, subst), norm_t(q, {}), bases, "param") for p, q in zip(pv, pc))
+                if bad:
+                    why = "%s: %s vs %s::%s %s" % (m["name"], m["type"], x, n, ty)
+                    continue
+                pick = (x, n)
+                break
+            if pick:
+                ent[m["name"]] = {"kind": "method", "new": pick[1],
+                                  "down": pick[0] if pick[0] in downs else None, "cast": None}
+            else:
+                ent[m["name"]] = {"bad": why}
+        plan[k] = ent
+    return plan
+
+
+PAD_NAME = re.compile(r"^_*(?:pad|gap|unk|unused|reserved|filler|skip|spare|rsv|_)(?:_|\d|[A-Z]|$)", re.I)
+
+
+def scan_fold(t, op, out):
+    views = op["views"]
+    recs = {}
+    for v in views:
+        for r in t.records.get(v, []):
+            f = C.src_file(r.loc, t.root)
+            recs[r.addr] = ("%s:%d:%s" % (f, r.loc[1], v), v)
+    if not recs:
+        return
+    mem = {}
+    for ra, (key, v) in recs.items():
+        r = t.by_addr[ra]
+        for c in r.children:
+            if c.kind in ("FieldDecl", "CXXMethodDecl", "IndirectFieldDecl"):
+                nm = name_of(c) if c.kind != "IndirectFieldDecl" else (C.field_info(c) or {}).get("name")
+                if nm:
+                    mem[c.addr] = (key, v, nm)
+                if c.kind == "CXXMethodDecl" and any(x.kind == "CompoundStmt" for x in c.children):
+                    out["fail"].append("%s: %s::%s has an inline body" % (t.tu, v, nm))
+            elif c.kind in ("CXXConstructorDecl", "CXXDestructorDecl") and "implicit" not in c.rest:
+                out["fail"].append("%s: %s declares a ctor/dtor" % (t.tu, v))
+            elif c.kind in ("VarDecl",):
+                out["fail"].append("%s: %s has static members" % (t.tu, v))
+    plan = op["plan"]
+    for n in t.top.walk():
+        if n.kind == "CXXMethodDecl" and parent_ref(n, "parent") in recs and any(
+                x.kind == "CompoundStmt" for x in n.children):
+            out["fail"].append("%s: out-of-line body of a %s method" % (t.tu, recs[parent_ref(n, "parent")][1]))
+        if n.kind in ("CXXRecordDecl",) and n.children:
+            for c in n.children:
+                if c.kind in ("public", "private", "protected") and any(
+                        re.search(r"'(?:class |struct )?%s'" % re.escape(v), c.rest) for v in views):
+                    out["fail"].append("%s: a class derives from a folded view" % t.tu)
+        if n.kind == "UnaryExprOrTypeTraitExpr" or n.kind == "CXXNewExpr":
+            if any(re.search(r"\b%s\b(?!\s*\*)" % re.escape(v), n.rest) for v in views):
+                out["info"].setdefault("value", []).append("%s: sizeof/new" % t.tu)
+        if n.kind in ("VarDecl", "FieldDecl", "ParmVarDecl"):
+            fi = C.field_info(n)
+            if fi and any(re.search(r"\b%s\b(?!\s*\*)(?!\s*&)" % re.escape(v), C.strip_tag(fi["ctype"]))
+                          for v in views):
+                out["info"].setdefault("value", []).append("%s: by value (%s)" % (t.tu, fi["name"]))
+        if n.kind in ("ArraySubscriptExpr", "BinaryOperator", "UnaryOperator") and n.children:
+            if n.kind == "BinaryOperator" and not re.search(r"'(?:\+|-|\+=|-=)'", n.rest):
+                continue
+            if n.kind == "UnaryOperator" and not re.search(r"'(?:\+\+|--)'", n.rest):
+                continue
+            ty = strip(n.children[0]).type()[1] or ""
+            if any(re.search(r"\b%s\s*\*$" % re.escape(v), ty.strip()) for v in views):
+                out["info"].setdefault("value", []).append("%s: pointer arithmetic" % t.tu)
+        if n.kind not in ("MemberExpr", "DeclRefExpr"):
+            continue
+        if n.kind == "DeclRefExpr":
+            m = DREF.search(n.rest)
+            if m and m.group(1) in mem:
+                out["fail"].append("%s: non-member reference to %s::%s" % (t.tu, mem[m.group(1)][1], m.group(2)))
+            continue
+        m = ADDR_TAIL.search(n.rest)
+        if not m or m.group(2) not in mem:
+            continue
+        key, v, nm = mem[m.group(2)]
+        ent = (plan.get(key) or {}).get(nm)
+        if ent is None:
+            out["fail"].append("%s: %s::%s is not in layouts.json's view %s (re-run collect.py)" % (t.tu, v, nm, key))
+            continue
+        if "bad" in ent:
+            out["fail"].append("%s::%s used (%s): %s" % (v, nm, t.tu, ent["bad"]))
+            continue
+        L = t.loc(n.e or n.b, nm)
+        if not L:
+            continue
+        if L[0] == "?":
+            out["fail"].append("%s: use of %s::%s not at its spelling (macro?)" % (t.tu, v, nm))
+            continue
+        f = L[0]
+        out["info"].setdefault("uses", []).append("%s::%s" % (v, nm))
+        if ent["new"] != nm:
+            E(out, f, L[1], L[1] + len(nm), ent["new"], "fold member")
+        base = n.children[0] if n.children else None
+        sb = strip(base) if base is not None else None
+        if ent.get("down"):
+            if sb is None or (sb.kind == "CXXThisExpr"):
+                out["fail"].append("%s: %s::%s needs a downcast of an implicit object" % (t.tu, v, nm))
+                continue
+            if sb.kind == "CStyleCastExpr":
+                sp = node_span(t, sb)
+                if sp and sp[0] == f:
+                    txt = _SRC[f].orig[sp[1]:sp[2]]
+                    mm = re.match(r"\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*\s*\)", txt)
+                    if mm and mm.group(1) in views:
+                        E(out, f, sp[1] + mm.start(1), sp[1] + mm.end(1), ent["down"], "fold downcast")
+                        out["info"].setdefault("down_files", []).append((f, ent["down"]))
+                        continue
+            sp = node_span(t, base)
+            if not sp or sp[0] != f:
+                out["fail"].append("%s: object of %s::%s not in source" % (t.tu, v, nm))
+                continue
+            arrow = _SRC[f].orig[sp[2]:L[1]]
+            if "->" not in arrow:
+                out["fail"].append("%s: %s::%s through '.' needs a downcast" % (t.tu, v, nm))
+                continue
+            if ent.get("cast"):
+                out["fail"].append("%s: %s::%s needs both a downcast and a pointee cast" % (t.tu, v, nm))
+                continue
+            E(out, f, sp[1], sp[1], "((%s*)" % ent["down"], "fold downcast")
+            E(out, f, sp[2], sp[2], ")", "fold downcast")
+            out["info"].setdefault("down_files", []).append((f, ent["down"]))
+        if ent.get("cast") is not None:
+            par, ch = n.parent, n
+            while par is not None and par.kind in ("ParenExpr",) or (par is not None and par.kind ==
+                                                                     "ImplicitCastExpr" and "<NoOp>" in par.rest):
+                par, ch = par.parent, par
+            if par is not None and ((par.kind in ("BinaryOperator", "CompoundAssignOperator") and
+                                     re.search(r"'(?:=|\+=|-=|\|=|&=)'", par.rest) and par.children
+                                     and par.children[0] is ch) or
+                                    (par.kind == "UnaryOperator" and re.search(r"'(?:&|\+\+|--)'", par.rest))):
+                out["fail"].append("%s: %s::%s (pointee %s) is written/addressed; a cast would not be an lvalue"
+                                   % (t.tu, v, nm, ent["cast"]))
+                continue
+            if ent["cast"] == "":
+                continue                        # a derived-class pointer read as the view's pointee type
+            # the value goes straight into an explicit cast, a truth test or a void* conversion: the
+            # canonical pointer type serves as well
+            q = par
+            if ch is not None and ch.kind == "ImplicitCastExpr" and "<LValueToRValue>" in ch.rest:
+                q = par
+            p2 = n.parent
+            while p2 is not None and (p2.kind == "ParenExpr" or (p2.kind == "ImplicitCastExpr" and
+                                                                  "<LValueToRValue>" in p2.rest)):
+                p2 = p2.parent
+            if p2 is not None and (p2.kind == "CStyleCastExpr" or (p2.kind == "ImplicitCastExpr" and (
+                    "<PointerToBoolean>" in p2.rest or ("<BitCast>" in p2.rest and "'void *'" in p2.rest)))):
+                continue
+            sp = node_span(t, n)
+            if not sp or sp[0] != f:
+                out["fail"].append("%s: %s::%s use not in source" % (t.tu, v, nm))
+                continue
+            E(out, f, sp[1], sp[1], "((%s)" % ent["cast"], "fold pointee cast")
+            E(out, f, sp[2], sp[2], ")", "fold pointee cast")
+
+
+SCAN["fold"] = scan_fold
+
+
+def op_fold(ws, a):
+    cls = a.cls
+    db = json.load(open(os.path.join(ws.root, "data", "types", "layouts.json")))
+    classes = db["classes"]
+    c = classes.get(cls) or {}
+    auth = c.get("authoritative")
+    if not auth:
+        raise Fail("%s has no authoritative header" % cls)
+    chainc = ["C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428"]
+    downs = chainc[chainc.index(cls) + 1:] if cls in chainc else []
+    if a.down is not None:
+        downs = [x for x in a.down.split(",") if x]
+    hdrs = []
+    for x in [cls] + downs:
+        ax = (classes.get(x) or {}).get("authoritative")
+        if not ax:
+            raise Fail("%s has no authoritative header" % x)
+        hdrs.append(db["views"][ax["key"]]["file"])
+    lay, vt, meths = fold_probe(ws, cls, downs, hdrs)
+    plan = fold_plan(ws, a, db, lay, vt, meths, downs)
+    missing = [v for v in a.views if not any(k.endswith(":" + v) for k in plan)]
+    if missing:
+        raise Fail("not in layouts.json (re-run collect.py): %s" % ", ".join(missing))
+    defs = {v: view_defs(ws, v) for v in a.views}
+    for v, ds in defs.items():
+        if not ds:
+            raise Fail("no definition of %s" % v)
+    hdr = hdrs[0]
+    inc = os.path.relpath(hdr, "Source")
+    clo = ws.closure(hdr)
+    for v, ds in defs.items():
+        for f, s, e, ln in ds:
+            if f in clo:
+                raise Fail("%s is defined in %s, which %s includes" % (v, f, hdr))
+    tus = set()
+    for v in a.views:
+        tus |= set(ws.mentioning(v)[0])
+    res = run_scans(ws, sorted(tus), {"op": "fold", "views": a.views, "plan": plan})
+    edits, fails, notes = merge_edits(res)
+    vals = sorted({x for r in res for x in r["info"].get("value", [])})
+    vsz = {v: [db["views"][k]["size"] for k in plan if k.endswith(":" + v)] for v in a.views}
+    if vals and any(s != lay[cls]["size"] for v in a.views for s in vsz[v]):
+        fails.append("used by value / sizeof / arithmetic and sizeof differs from %s: %s" % (cls, "; ".join(vals[:4])))
+    if fails:
+        raise Fail("\n".join(fails))
+    uses = collections.Counter(x for r in res for x in r["info"].get("uses", []))
+    # definitions -> include of the canonical header; tokens -> the class
+    texts = apply_to_texts(ws, edits)
+    tag = "class"
+    files = sorted(set(ws.files() + [f for f in ws.tus() if f.startswith("Source/host/")]))
+    for f in files:
+        s = ws.src(f)
+        if not any(v in s.orig for v in a.views):
+            continue
+        cur = texts.get(f, s.orig)
+        tmp = G.Src.__new__(G.Src)
+        tmp.orig = cur
+        ev = [(x, y, "tok") for x, y, tk in tmp.tokens() if tk in a.views]
+        for v in a.views:
+            if not any(ff == f for (ff, st, en, ln) in defs[v]):
+                continue
+            for m in re.compile(r"^[ \t]*(?:class|struct)\s+%s\b[^;{(]*\{" % re.escape(v), re.M).finditer(cur):
+                j = match_brace(cur, m.end() - 1)
+                k = re.compile(r"\s*;[ \t]*\n?").match(cur, j + 1)
+                if not k:
+                    raise Fail("cannot find the end of %s in %s" % (v, f))
+                st2 = m.start()
+                while True:
+                    p = cur.rfind("\n", 0, max(st2 - 1, 0))
+                    line = cur[p + 1:st2]
+                    if st2 > 0 and re.match(r"^[ \t]*//", line) and v in line:
+                        st2 = p + 1
+                    else:
+                        break
+                ev.append((st2, k.end(), "drop"))
+        ev.sort(key=lambda e: (e[0], e[2] != "drop"))
+        has_inc = bool(re.search(r'#\s*include\s*"%s"' % re.escape(inc), cur)) or f == hdr
+        out, pos = [], 0
+        for x, y, kind in ev:
+            if x < pos:
+                continue                       # inside a dropped definition
+            pre = cur[pos:x]
+            if kind == "tok":
+                km = re.search(r"\b(?:class|struct)\s+$", pre)
+                if km:
+                    pre = pre[:km.start()] + tag + " "
+                out += [pre, cls]
+            else:
+                out.append(pre)
+                if not has_inc:
+                    out.append('#include "%s"   // folded: %s\n' % (inc, ", ".join(a.views)))
+                    has_inc = True
+            pos = y
+        out.append(cur[pos:])
+        new = "".join(out)
+        if new != s.orig:
+            texts[f] = new
+    hdr_of = dict(zip([cls] + downs, hdrs))
+    for f, d in sorted({tuple(x) for r in res for x in r["info"].get("down_files", [])}):
+        h = hdr_of[d]
+        if h in ws.closure(f) or f == h:
+            continue
+        if f in ws.closure(h):
+            raise Fail("downcast to %s in %s, which %s includes" % (d, f, h))
+        cur = texts.get(f, ws.src(f).orig)
+        m1 = INCLUDE.search(cur)
+        line = '#include "%s"   // downcasts of folded views\n' % os.path.relpath(h, "Source")
+        if m1:
+            e1 = cur.find("\n", m1.end())
+            e1 = len(cur) if e1 < 0 else e1 + 1
+            texts[f] = cur[:e1] + line + cur[e1:]
+        else:
+            texts[f] = line + cur
+    ncast = sum(1 for (f, a_, b_), (txt, why) in edits.items() if why == "fold pointee cast" and txt.startswith("(("))
+    ndown = sum(1 for (f, a_, b_), (txt, why) in edits.items() if why == "fold downcast" and txt.startswith("(("))
+    notes.append("pointee casts added: %d, downcasts added: %d" % (ncast, ndown))
+    notes.append("fold %s -> %s: %d member uses (%s)" % (", ".join(a.views), cls, sum(uses.values()), ", ".join(
+        "%s x%d" % (k, n) for k, n in uses.most_common(12))))
+    return texts, [], notes
+
+
 # ------------------------------------------------------------------ driver side
 
 def run_scans(ws, tus, op, modes=("guest", "native")):
@@ -1834,6 +2345,10 @@ def main():
     p = sp.add_parser("base")
     p.add_argument("cls")
     p.add_argument("newbase")
+    p = sp.add_parser("fold", help="replace polymorphic views by their canonical class (slots by vftable index)")
+    p.add_argument("cls")
+    p.add_argument("views", nargs="+")
+    p.add_argument("--down", default=None, help="derived classes for downcasts (default: the unit chain below CLASS)")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not a.dry and is_main_checkout(root) and os.environ.get("TYPES_ALLOW_REPO") != "1":
@@ -1870,7 +2385,8 @@ def main():
             print(rr.stdout + rr.stderr if rr.returncode else "committed")
         print("OK" if ok else "gate FAILED (tree left as is)")
         return 0 if ok else 1
-    fn = {"class": op_class, "member": op_member, "move-method": op_move, "param": op_param, "base": op_base}[a.op]
+    fn = {"class": op_class, "member": op_member, "move-method": op_move, "param": op_param, "base": op_base,
+          "fold": op_fold}[a.op]
     attempts = [True] if a.op != "move-method" or not a.tu else [True, False]
     base = None
     for use_tu in attempts:
