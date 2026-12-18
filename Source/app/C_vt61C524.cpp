@@ -209,9 +209,9 @@ T_401170::T_401170(U61C524* unit, U61C524* target, int a3, int a4, int a5, float
     M_402960(target);
     if (target != 0)
     {
-        this->field_5c = *(float*)&target->field_38;
-        this->field_60 = *(float*)&target->field_3c;
-        this->field_64 = *(float*)&target->field_40;
+        this->field_5c = target->field_38;
+        this->field_60 = target->field_3c;
+        this->field_64 = target->field_40;
     }
     else
     {
@@ -446,9 +446,9 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         if (!is50 && target_10 != 0)
         {
             if (r == 1)
-                target_10->V_17C(*(int*)&targetX_20, *(int*)&targetY_24, target_10->field_40, 0, 1, 0);
+                target_10->V_17C(*(int*)&targetX_20, *(int*)&targetY_24, *(int*)&target_10->field_40, 0, 1, 0);
             else if (r == 2)
-                target_10->V_17C(*(int*)&unit_08->field_38, *(int*)&unit_08->field_3c, target_10->field_40, 0, 1, 0);
+                target_10->V_17C(*(int*)&unit_08->field_38, *(int*)&unit_08->field_3c, *(int*)&target_10->field_40, 0, 1, 0);
         }
         return;
     }

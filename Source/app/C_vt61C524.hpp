@@ -307,9 +307,9 @@ public:
     char pad_10[0x20 - 0x10];
     int field_20;                 // +0x20
     char pad_24[0x38 - 0x24];
-    int field_38;                 // +0x38
-    int field_3c;                 // +0x3C
-    int field_40;                 // +0x40
+    float field_38;               // +0x38 x
+    float field_3c;               // +0x3C y
+    float field_40;               // +0x40 z
     char pad_44[0x48 - 0x44];
     unsigned char state_48;       // +0x48 (7+ = gone)
     char pad_49[0x164 - 0x49];
