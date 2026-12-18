@@ -37,7 +37,7 @@ void __cdecl sub_5C0BA0()
 // The 0x62C47C object (ctor 0x5C0AA0 over base 0x4CD4D0): per-player tables
 // for 16 players, reset by the helpers below. Raw-offset view.
 // Player view for 0x5C2100 / 0x5C21F0 (TRIBE player C_vt62B5A0 fields).
-class T5C2100Tech { public: void Sweep_591290(); };
+#include "types/sim/T59C600Tech.h"
 struct T5C21F0Obj { char pad_00[0x5a]; char b_5a; char b_5b; };
 struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
 class T5C2100Player {
@@ -52,7 +52,7 @@ public:
     char pad_a0[8];
     T5C21F0Attr* attr_a8;         // +0xA8
     char pad_ac[0x102c - 0xac];
-    T5C2100Tech* tech_102c;       // +0x102C
+    T59C600Tech* tech_102c;       // +0x102C
     void Tech_59FAD0(int a1, char flag);
     void Age_59FB00(int a);
 };
@@ -158,7 +158,7 @@ int C_vt62C47C::Set_5C1360(int value)
         result = 0;
     else if (result > 1)
         result = 1;
-    return *(int*)((char*)this + 0x4ccc) = result;
+    return this->f4ccc = result;
 }
 
 #include "sim/S5CGetBulk.hpp"
@@ -174,7 +174,7 @@ int S5CGetBulk::Get_5C1390()
 MATCH_FUNC(0x5C13A0)
 void C_vt62C47C::M_5C13A0(int v)
 {
-    *(int*)((char*)this + 0x5224) = v;
+    this->f5224 = v;
     if (v != 4)
         *(unsigned char*)((char*)this + 0xc) = 1;
 }
