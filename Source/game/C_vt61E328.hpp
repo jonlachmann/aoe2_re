@@ -299,8 +299,8 @@ public:
     void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
     int AttackPoint_436370(float a1, float a2, float a3, int a4, int a5, int a6);
     int M_436690(int a1, int a2, int a3);
-    int M_436900(float x, float y, int c, int d);
-    int M_4369F0(int a1, float x, float y, int c);
+    int M_436900(float x, float y, float c, int d);
+    int M_4369F0(int a1, float x, float y, float c);
     int M_436AF0();
     float Sum_436B50();
     float Dist_52B460(int a);

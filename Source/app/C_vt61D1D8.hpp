@@ -40,6 +40,6 @@ public:
     void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
     char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     C_vt61D1D8* Init_408ED0(int a1, int a2);
-    C_vt61D1D8* Init_408F00(int a1, int a2, int a3, int a4, int a5);
+    C_vt61D1D8* Init_408F00(int a1, int a2, float a3, float a4, float a5);
     int M_409560();
 };

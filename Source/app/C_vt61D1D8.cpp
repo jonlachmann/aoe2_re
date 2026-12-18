@@ -22,15 +22,15 @@ C_vt61D1D8* C_vt61D1D8::Init_408ED0(int a1, int a2)
 // 0x408F00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61D1D8f;
 MATCH_FUNC(0x408F00)
-C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, int a3, int a4, int a5)
+C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->obj_30 = (T4093F0*)a2;
     *(void**)this = &g_vt_61D1D8f;
     this->type_04 = 0xc;
-    *(int*)&this->x_20 = a3;
-    *(int*)&this->y_24 = a4;
-    *(int*)&this->z_28 = a5;
+    this->x_20 = a3;
+    this->y_24 = a4;
+    this->z_28 = a5;
     return this;
 }
 
