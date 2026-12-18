@@ -26,7 +26,9 @@ public:
     int field_1C54;
     int field_1C58;
     T62B750List* list_1C5C;       // +0x1C5C list of type-0x7E objects (0x5A46E0)
-    char pad_1C60[0x1C90 - 0x1C60];
+    char pad_1C60_2[0x2C];
+    unsigned char f_1c8c;  // +0x1C8C aka b_1C8C
+    char pad_1C8D[0x3];
     int field_1C90;               // +0x1C90
     int field_1C94;               // +0x1C94
     int field_1C98;               // +0x1C98
