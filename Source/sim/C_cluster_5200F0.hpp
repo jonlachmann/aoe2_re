@@ -70,6 +70,7 @@ public:
     class C_cluster_520720* queue_29C[0x100];   // +0x29C pending sounds (0x520470)
     unsigned char queueArg_69C[0x100];         // +0x69C per-entry arg
     int field_79C;                // +1948
+    char pad_7a0[0x7b0 - 0x7a0];  // +0x7A0: sizeof 0x7B0 (new(0x7B0) before the ctor 0x5200F0 in 0x41E070)
 
     int Hook_520170(int a1, int a2);    // DirectSound init at 0x520170
     int M_520510();                     // mixer volume probe at 0x520510
