@@ -158,7 +158,9 @@ public:
     int field_12a0;               // +0x12A0
     char pad_12a4[0x12a8 - 0x12a4];
     int shuttingDown_12a8;               // +0x12A8 (0x4271C0)
-    char pad_12ac[0x12b8 - 0x12ac];
+    char pad_12AC[0x4];
+    int f_12b0;  // +0x12B0
+    int f_12b4;  // +0x12B4
     unsigned long bytesRx_12b8;     // +0x12B8 bytes received (0x427200)
     unsigned long field_12bc;     // +0x12BC
     unsigned long bytesTx_12c0;     // +0x12C0 bytes sent (0x42B1C0)
@@ -219,7 +221,8 @@ public:
     int recvFile_17e4;               // +0x17E4 file handle (-1 = closed)
     unsigned int recvSize_17e8;      // +0x17E8 size of the file being received (0x431760)
     unsigned long time_17ec;      // +0x17EC last receive time (0x430060)
-    char pad_17f0[0x17f8 - 0x17f0];
+    int f_17f0;  // +0x17F0
+    int f_17f4;  // +0x17F4
     int recvPos_17f8;               // +0x17F8 receive position
     char pad_17fc[0x1820 - 0x17fc];
     int field_1820;               // +0x1820 last acknowledged position (0x430170)
@@ -301,7 +304,8 @@ public:
     int field_2070;               // +0x2070
     char pad_2074[0x20bc - 0x2074];
     int field_20bc;               // +0x20BC
-    char pad_20c0[0x20f0 - 0x20c0];
+    char pad_20C0[0x2C];
+    int f_20ec;  // +0x20EC
     int field_20f0;               // +0x20F0
     unsigned int field_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
     int saveChecksum_20f8;               // +0x20F8 save checksum (0x4329C0)
@@ -331,16 +335,21 @@ public:
     R3658Row rows_3658[8];        // +0x3658..+0x46B8 receive window (0x4309C0; 0x4308C0 clears used_208)
     int voteCount_46b8;               // +0x46B8 (0x431D60)
     int array_46bc[9];            // +0x46BC per player, [1..8] = 5 (0x42DE50)
-    char pad_46e0[0x46fc - 0x46e0];
+    char pad_46E0[0xC];
+    int f_46ec;  // +0x46EC
+    char pad_46F0[0xC];
     short word_46fc;              // +0x46FC
     char pad_46fe[0x4700 - 0x46fe];
     int gameScreen_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
     int field_4704;               // +0x4704
     int field_4708;               // +0x4708
     int dropRx_470c;               // +0x470C drop received game messages (0x427200)
-    char pad_4710[0x4718 - 0x4710];
+    unsigned int f_4710;  // +0x4710
+    char pad_4714[0x4];
     unsigned long fastTxBytes_4718;     // +0x4718 FastTX bytes sent (0x427550)
-    char pad_471c[0x4730 - 0x471c];
+    char pad_471C[0xC];
+    int f_4728;  // +0x4728
+    int f_472c;  // +0x472C
     int field_4730;               // +0x4730
     unsigned int field_4734;      // +0x4734 turn the close-game dialog opened (0x429A50)
     int array_4738[9];            // +0x4738 per-player dialog state, [1..8] (0x431DA0)
