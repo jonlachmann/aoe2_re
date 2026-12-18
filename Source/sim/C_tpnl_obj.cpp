@@ -2555,6 +2555,9 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
 // has no 0-constant candidate (ralog). `i = 0`, rr-first record block, and
 // compares spelled against `off` (constant-folded back): no change.
 // WIP: 23 instructions differ (was 42; permute: split reassigned off in loop into off_s1). Left: guard mov/test, rect pointer push timing, record-found register rotation.
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 18 (baseline), no drop.
+// Tried moving int off = 0 declaration before aa1/aa2 (18), using off in first rect[0] expression (18),
+// removing int* pr = rect alias and passing rect directly in loop (18); guided_search 18 -> 18.
 WIP_FUNC(0x5ABEA0)
 int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 {
