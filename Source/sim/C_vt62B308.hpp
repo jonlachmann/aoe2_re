@@ -15,15 +15,9 @@ struct S59A0Rect {
     int f3;
 };
 
-class T47BED0 {
-public:
-    void Init_47BED0();
-};
+#include "ui/C_vt6213C0.hpp"
 
-class T47BC70 {
-public:
-    void Init_47BC70();
-};
+#include "ui/C_vt6213C0.hpp"
 
 // engine: TRIBE_Map
 class C_vt62B308 {

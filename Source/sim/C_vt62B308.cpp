@@ -108,14 +108,14 @@ C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int
 MATCH_FUNC(0x5995C0)
 void C_vt62B308::M_5995C0()
 {
-    ((T47BED0*)this)->Init_47BED0();
+    ((C_vt6213C0*)this)->InitOffsets_47BED0();
 }
 
 MATCH_FUNC(0x5995B0)
 void C_vt62B308::Init_5995B0()
 {
     *(int*)((char*)this) = 0x62b308;
-    ((T47BC70*)this)->Init_47BC70();
+    ((C_vt6213C0*)this)->Dtor_47BC70();
 }
 
 #ifndef MATCHED_NATIVE
@@ -1000,10 +1000,7 @@ char __stdcall sub_59ABF0(char a1)
 // 0x59AC20 — shore pass over the clamped rect: a terrain-2 tile with no
 // water (0x59ABF0) among its 8 neighbours becomes `terrain`; a non-water
 // tile with water among them becomes terrain 2 (0x481AA0).
-class T59AC20Map {
-public:
-    char IsWater_59ABF0(char t);
-};
+#include "types/sim/T59AC20Map.h"
 #define T59AC20(yy, xx) (map->rows[yy][xx].terrain)
 MATCH_FUNC(0x59AC20)
 void C_vt62B308::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
