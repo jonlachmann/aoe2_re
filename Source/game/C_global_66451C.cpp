@@ -2883,6 +2883,9 @@ typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
 #define Flags42BAF0 ((int*)((char*)this + 0x1da4))
 #define TxBytes42BAF0 (*(unsigned int*)((char*)this + 0x4710))
 // guided search 2026-12-17: blk 17 -> 12 via L2970: ternary `gtdEnabled_1dcc ? "GTD" : "!GTD"` -> if/else of two statements
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
+// Tried goto fail placed after tag body with QueueGtd fallthrough (39), explicit goto tag from failure/non-GTD arms (12),
+// moving gtd failure out to separate if (hr && gtdEnabled) before tag strcpy (28).
 WIP_FUNC(0x42BAF0)
 long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
 {
