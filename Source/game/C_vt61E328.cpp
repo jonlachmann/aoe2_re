@@ -638,7 +638,7 @@ bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, fl
     if (((T435AD0Type*)master_08)->w_10 != 0x49 &&
         ((T435AD0Type*)master_08)->w_10 != 0x22f)
         V_170(id_04, id_04, 0x200, 0x258,
-              *(int*)((char*)target + 4), 0);
+              target->id_04, 0);
     int q = Rand_5FCA45() * 100 / 32767;
     if (q > ((T435AD0Type*)master_08)->w_146 &&
         ((T435AD0Type*)master_08)->w_144 < 0)
@@ -766,7 +766,7 @@ void C_vt61E328::M_435830()
 {
     float* src = *(float**)((char*)this + 8);
     float t = *(float*)((char*)src + 0x140);
-    *(float*)((char*)this + 0x168) = t;
+    this->field_168 = t;
 }
 
 // 0x435840 — best attack amount: the highest class-4 entry, else the highest
