@@ -174,6 +174,7 @@ public:
     virtual void Destroy_4(int flags);
 };
 
+class C_cluster_51F8B0;
 class C_vt6258F8 : public C_vt622060 {
 public:
     // panel_ez slots 78..86 (not named yet; 75..77 are declared in
@@ -188,15 +189,24 @@ public:
     virtual int Launch_4F8710();              // +0x16C launch (0x4F8000 returns its result)
     virtual void UpdateControls_4FE3B0(int a1);       // +0x170
 
-    char pad_484[0x7e4 - 0x484];
+    char pad_484_2[0xC];
+    void *f_490;  // +0x490
+    char pad_494[0x350];
     int music_pending_7e4;                // +0x7E4 music pending (0x4F6C50)
     C_vt621F6C* notify_who_7e8;        // +0x7E8 deferred notify: who
     int notify_code_7ec;                // +0x7EC deferred notify: code
     int notify_id1_7f0;                // +0x7F0 deferred notify: id1
     int notify_id2_7f4;                // +0x7F4 deferred notify: id2
-    char pad_7f8[0x810 - 0x7f8];
+    C_vt621F6C *title_7f8;  // +0x7F8 aka field_7f8
+    C_vt621F6C *f_7fc;  // +0x7FC aka field_7fc
+    C_vt621F6C *f_800;  // +0x800 aka field_800
+    C_vt621F6C *f_804;  // +0x804 aka field_804
+    C_vt621F6C *f_808;  // +0x808 aka field_808
+    C_vt621F6C *f_80c;  // +0x80C aka field_80c
     C_pnl_txt* title_810;         // +0x810 title
-    char pad_814[0x840 - 0x814];
+    C_vt621F6C *f_814;  // +0x814 aka field_814
+    C_vt621F6C *f_818;  // +0x818 aka field_818
+    char pad_81C[0x24];
     C_pnl_txt* name_label_840[8];      // +0x840 per-player name labels
     char pad_860[0x880 - 0x860];
     C_pnl_txt* civ_label_880[8];      // +0x880 per-player civ labels
@@ -224,7 +234,8 @@ public:
     C_vt622744* other_players_ac0;        // +0xAC0
     char pad_ac4[0xac8 - 0xac4];
     C_vt621F6C* start_btn_ac8;        // +0xAC8 (tab ring member)
-    char pad_acc[0xad4 - 0xacc];
+    C_vt621F6C *f_acc;  // +0xACC aka field_acc
+    C_vt621F6C *f_ad0;  // +0xAD0 aka field_ad0
     C_vt621F6C* cancel_btn_ad4;        // +0xAD4 (tab ring member)
     C_vt621F6C* field_ad8;        // +0xAD8 button (0x4F6C50: busy)
     C_vt621F6C* ready_btn_adc;        // +0xADC (tab ring member)
@@ -270,7 +281,8 @@ public:
     C_pnl_btn* lock_teams_b7c;
     C_pnl_txt* record_lbl_b80;
     C_pnl_btn* record_b84;
-    char pad_b88[0xb94 - 0xb88];
+    char pad_B88[0x8];
+    C_cluster_51F8B0 *shapes_b90;  // +0xB90 aka field_b90
     int map_type_index_b94;                // +0xB94 selected map-type index
     char pad_b98[0xb9c - 0xb98];
     int sound_b9c;                // +0xB9C sound id (0x4F9AE0 launch)
@@ -299,7 +311,9 @@ public:
     int field_d40[8];             // +0xD40
     char pad_d60[0xd88 - 0xd60];
     int settings_dirty_d88;                // +0xD88 settings dirty
-    char pad_d8c[0xd9c - 0xd8c];
+    char pad_D8C[0x8];
+    void *f_d94;  // +0xD94 aka field_d94
+    char pad_D98[0x4];
     int field_d9c;                // +0xD9C
     char pad_da0[0xda8 - 0xda0];
     int ignore_commands_da8;                // +0xDA8 ignore user commands
