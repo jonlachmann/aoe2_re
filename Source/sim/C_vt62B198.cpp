@@ -71,13 +71,10 @@ C_vt62B198* C_vt62B198::D_597A20(int flags)
 // 0x597A40 — type-70 load ctor (vtable 0x62B198): type-50 load ctor 0x474D90
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then the type-70
 // load 0x597CE0 when the flag is set.
-class T474D90Calls {
-public:
-    void Ctor50_474D90(int a1, int a2, int a3, int a4);
-};
+#include "types/sim/TMasterLoad50_474D90.h"
 class TMasterLoadBase50s {
 public:
-    TMasterLoadBase50s(int a1, int a2, int a3) { ((T474D90Calls*)this)->Ctor50_474D90(a1, a2, a3, 0); }
+    TMasterLoadBase50s(int a1, int a2, int a3) { ((TMasterLoad50_474D90*)this)->Ctor50_474D90(a1, a2, a3, 0); }
     ~TMasterLoadBase50s();
 };
 TMasterLoadBase50s::~TMasterLoadBase50s() {}
@@ -208,7 +205,7 @@ MATCH_FUNC(0x5981A0)
 int C_vt62B198::Load_5981A0(int fd, void** tbl, int a3, int a4)
 {
     Load_475720(fd, tbl, a3, a4);
-    C_vt62B198* src = (C_vt62B198*)tbl[*(short*)((char*)this + 0x12)];
+    C_vt62B198* src = (C_vt62B198*)tbl[this->copy_id_12];
     type_04 = 0x46;
     if (src) {
         for (int i = 0; i < 3; i++)
@@ -374,13 +371,13 @@ void C_vt62B198::Add_5985E0(float v, int id)
         }
         return;
     case 101:
-        *(short*)((char*)this + 0x17e) += (short)(int)v;
+        this->f17e += (short)(int)v;
         return;
     case 102:
-        *(float*)((char*)this + 0x194) += v;
+        this->f194 += v;
         return;
     case 107:
-        *(char*)((char*)this + 0x198) += (char)(int)v;
+        this->f198 += (char)(int)v;
         return;
     default:
         Add_475E70(v, id);
@@ -432,10 +429,10 @@ void C_vt62B198::Mul_598700(float v, int id)
         }
         return;
     case 101:
-        *(short*)((char*)this + 0x17e) = (short)(*(short*)((char*)this + 0x17e) * v + g_61c588);
+        this->f17e = (short)(this->f17e * v + g_61c588);
         return;
     case 102:
-        *(float*)((char*)this + 0x194) *= v;
+        this->f194 *= v;
         return;
     case 107:
         *(unsigned char*)((char*)this + 0x198) =
