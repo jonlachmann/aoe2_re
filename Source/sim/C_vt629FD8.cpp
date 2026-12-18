@@ -79,8 +79,8 @@ int C_vt629FD8::Keeps_584A60(int cls)
 #ifndef MATCHED_NATIVE
 struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
 struct Type584AC0 { char pad_00[0x2c]; float range_2c; };
-struct Tbl584AC0 { void* Find_5EA420(int id); };
-struct Info584AC0 { char pad_00[0x8c]; Tbl584AC0* table_8c; };
+#include "types/engine-late/C_cluster_5EA420.h"
+struct Info584AC0 { char pad_00[0x8c]; C_cluster_5EA420* table_8c; };
 struct Unit584AC0 {
     char pad_00[8];
     Type584AC0* type_8;           // +0x08
@@ -92,7 +92,7 @@ int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
 {
     switch (m->kind_8) {
     case 0x1fc: {
-        void* t = ((Unit584AC0*)unit_04)->info_c->table_8c->Find_5EA420(target_34);
+        void* t = ((Unit584AC0*)unit_04)->info_c->table_8c->Get_5EA420(target_34);
         if (t && ((Unit584AC0*)unit_04)->Dist_52B460(t) <= ((Unit584AC0*)unit_04)->type_8->range_2c) {
             V_58(target_34, 1);
             return 3;
