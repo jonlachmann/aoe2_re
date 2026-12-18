@@ -19,10 +19,7 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x596C50 — helper call then three-argument call on the subobject at +0x1c2.
-class Ta598850 {
-public:
-    void Write_598850(int a1);
-};
+#include "sim/C_vt62B198.hpp"
 #ifndef MATCHED_NATIVE
 // 0x596130 — type-80 copy ctor (vtable 0x62B0A8), written as a real C++ ctor
 // for the EH frame: type-70 copy ctor 0x5979C0 with 0 (state 0), the literal
@@ -53,13 +50,10 @@ TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBas
 // 0x5961B0 — type-80 load ctor (vtable 0x62B0A8): type-70 load ctor 0x597A40
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then Load_596480
 // when the fourth flag is set.
-class T597A40LoadCalls {
-public:
-    void Ctor70_597A40(int a1, void** tbl2, void** tbl3, int a4);
-};
+#include "types/sim/TMasterLoad70_597A40.h"
 class TMasterLoadBase70 {
 public:
-    TMasterLoadBase70(int a1, void** tbl2, void** tbl3) { ((T597A40LoadCalls*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
+    TMasterLoadBase70(int a1, void** tbl2, void** tbl3) { ((TMasterLoad70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
     ~TMasterLoadBase70();
 };
 TMasterLoadBase70::~TMasterLoadBase70() {}
@@ -180,7 +174,7 @@ MATCH_FUNC(0x5968C0)
 int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
 {
     Load_5981A0(fd, tbl, a3, a4);
-    C_vt62B0A8* src = (C_vt62B0A8*)tbl[*(short*)((char*)this + 0x12)];
+    C_vt62B0A8* src = (C_vt62B0A8*)tbl[this->copy_id_12];
     type_04 = 0x50;
     if (src) {
         f1bc = src->f1bc;
@@ -273,7 +267,7 @@ void C_vt62B0A8::M_596C30(int a1, int a2)
 MATCH_FUNC(0x596C50)
 void C_vt62B0A8::M_596C50(int a1)
 {
-    ((Ta598850*)this)->Write_598850(a1);
+    ((C_vt62B198*)this)->Write_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
 }
 
@@ -318,15 +312,12 @@ void C_vt62B0A8::Save_596C80(int fd)
 
 // 0x596320 — copy the type-80 (building) record from src after the type-70
 // copy 0x597BB0.
-class T597BB0Calls {
-public:
-    int Copy_597BB0(void* src);
-};
+#include "types/ui/C_cluster_473C10.h"
 MATCH_FUNC(0x596320)
 int C_vt62B0A8::Copy_596320(C_vt62B0A8* src)
 {
     int i;
-    ((T597BB0Calls*)this)->Copy_597BB0(src);
+    ((C_cluster_473C10*)this)->Copy_597BB0(src);
     type_04 = 80;
     f1bc = src->f1bc;
     f1c0 = src->f1c0;
