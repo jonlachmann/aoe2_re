@@ -193,11 +193,14 @@ C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
 // 0x5C8770 — scalar deleting destructor of the tribe world (vtable 0x62C9CC):
 // run 0x5C8790, free when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
-#include "types/sim/C_vt62C9CC.h"
+class Td5c8790 {
+public:
+    void Other_5c8790();
+};
 MATCH_FUNC(0x5C8770)
 C_TribeWorld* C_TribeWorld::D_5C8770(int flags)
 {
-    ((C_vt62C9CC*)this)->Other_5c8790();
+    ((Td5c8790*)this)->Other_5c8790();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
