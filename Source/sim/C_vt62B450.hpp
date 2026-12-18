@@ -20,6 +20,9 @@ class C_vt62B450 {
 public:
     char pad_00[0x1c];
     TObj59B8A0** objs_1c;         // +0x1C
+    char pad_20[4];
+    void* f_24;                   // +0x24 (deref)
+    char pad_28[0x30 - 0x28];     // sizeof 0x30: new(0x30) before the ctors 0x59B830/0x59B870 in 0x5C8A00/0x5C8D40
     void Init_59B890();
     C_vt62B450* Init_59B830(int a1);
     C_vt62B450* Init_59B870(int a1);
