@@ -812,6 +812,8 @@ void C_view::Free_5D2FB0()
 // original (lea ebp,[edx+0x7e0]) but rebases arow/brow on rw (117 lines);
 // `bits[k] & mask` order: no change.
 // WIP: 67 instructions differ (was 70; permute: paren remove mask&0xffff0000 (precedence equivalent), decl reorder pa/out/w/pb). Left: register/scheduling differences.
+// blk-near 2026-12-18: guided_search baseline --force no gain (blk 67); no further
+// structural edit (register roles/arg-slot reloads documented above).
 WIP_FUNC(0x5D3170)
 char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
