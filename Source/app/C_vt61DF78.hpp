@@ -337,7 +337,7 @@ public:
     void Set_421C30(int index, int v);  // 0x464610 zero-extends the byte
     void Set1094_421C50(unsigned char v);
     void Set_421C60(unsigned char v);
-    void Set9CC_421CD0(int v);
+    void Set9CC_421CD0(float v);
     float Get108C_421D10();
     float Get9CC_421D20();
     unsigned char GetC9_421D50();
@@ -405,7 +405,7 @@ public:
     unsigned char Get9AF_421A30();
     void M_421C70(int a1);
     void M_421C90(int a1);
-    void Set108C_421CE0(int v);
+    void Set108C_421CE0(float v);
     void M_421F40();
     int Get_422210(int index);
     void Set_422220(int index, int v);

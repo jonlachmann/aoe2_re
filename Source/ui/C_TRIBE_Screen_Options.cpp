@@ -974,7 +974,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                         }
                         ((C_vt62AAE0*)g_6645c4->world_41C->sim_68)->SendSpeed_58DF50(*(int*)&speed);
                         if (g_6645c4->Get9A9_4217B0())
-                            g_6645c4->Set108C_421CE0(*(int*)&speed);
+                            g_6645c4->Set108C_421CE0(speed);
                     }
                 }
                 if (mouse_834[0]->GetState_4AF9F0())

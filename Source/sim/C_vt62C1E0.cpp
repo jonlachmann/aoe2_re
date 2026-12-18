@@ -3267,8 +3267,8 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     Set9B0_421B50(1);
     Set9B1_421B70(1);
     Set9B2_421B80(1);
-    Set108C_421CE0(0x3fc00000);
-    Set9CC_421CD0(0x3fc00000);
+    Set108C_421CE0(1.5f);
+    Set9CC_421CD0(1.5f);
     ClearC9_421D30();
     ClearCA_421D40();
     Clear9B4_421BA0(0);
@@ -5546,7 +5546,7 @@ int C_vt62C1E0::LaunchGame_5B88C0(int a1)
     g_75ff4c = 0;
     if (Get_5B4540() && Get_5B4560() == 8)
     {
-        Set108C_421CE0(0x3fc00000);
+        Set108C_421CE0(1.5f);
         SetC9_421CF0();
     }
     memset(&setup, 0, sizeof(setup));
@@ -6538,11 +6538,11 @@ void C_vt62C1E0::ApplyOptions_5BA5C0()
     Set_421C30(6, p->b9c[6]);
     Set_421C30(7, p->b9c[7]);
     if (p->speed == 1)
-        Set9CC_421CD0(0x3f800000);
+        Set9CC_421CD0(1.0f);
     else if (p->speed == 3)
-        Set9CC_421CD0(0x40000000);
+        Set9CC_421CD0(2.0f);
     else
-        Set9CC_421CD0(0x3fc00000);
+        Set9CC_421CD0(1.5f);
     Set928_421A60(p->b04);
     if (p->b04) {
         if (p->name_len > 0) {

@@ -1007,9 +1007,9 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
     case 1:
         ((C_TribeWorld*)(T62AAE0World*)world_4)->SetSpeed_5E5160(c->i8);
         if (g_6645c4->Get9A9_4217B0())
-            g_6645c4->Set108C_421CE0(c->i8);
+            g_6645c4->Set108C_421CE0(*(float*)&c->i8);
         else
-            g_6645c4->Set9CC_421CD0(c->i8);
+            g_6645c4->Set9CC_421CD0(*(float*)&c->i8);
         break;
     case 8: {
         g_6645b4 = 1;

@@ -3629,25 +3629,25 @@ void C_vt6258F8::StoreSettings_4FED00()
         if (g_6645c4->Get9A9_4217B0()) {
             switch (game_speed_b64->M_4B2A90()) {
             case 0:
-                g_6645c4->Set108C_421CE0(0x3f800000);
+                g_6645c4->Set108C_421CE0(1.0f);
                 break;
             case 1:
-                g_6645c4->Set108C_421CE0(0x3fc00000);
+                g_6645c4->Set108C_421CE0(1.5f);
                 break;
             default:
-                g_6645c4->Set108C_421CE0(0x40000000);
+                g_6645c4->Set108C_421CE0(2.0f);
                 break;
             }
         } else {
             switch (game_speed_b64->M_4B2A90()) {
             case 0:
-                g_6645c4->Set9CC_421CD0(0x3f800000);
+                g_6645c4->Set9CC_421CD0(1.0f);
                 break;
             case 1:
-                g_6645c4->Set9CC_421CD0(0x3fc00000);
+                g_6645c4->Set9CC_421CD0(1.5f);
                 break;
             default:
-                g_6645c4->Set9CC_421CD0(0x40000000);
+                g_6645c4->Set9CC_421CD0(2.0f);
                 break;
             }
         }

@@ -1156,7 +1156,7 @@ void C_vt61DF78::ApplyOptions_421430(int a1)
     Set9BE_421C20(s->b9a);
     Set_421C60(s->b8b);
     Set9BF_421710(s->b9b);
-    Set9CC_421CD0(*(int*)&s->fa8);
+    Set9CC_421CD0(s->fa8);
     if (s->ba5) SetC9_421CF0(); else ClearC9_421D30();
     if (s->ba6) SetCA_421D00(); else ClearCA_421D40();
     for (int i = 0; i < 9; i++) {
@@ -1449,10 +1449,10 @@ void C_vt61DF78::M_421CC0()
 }
 
 MATCH_FUNC(0x421CD0)
-void C_vt61DF78::Set9CC_421CD0(int v) { *(int*)&field_9CC = v; }
+void C_vt61DF78::Set9CC_421CD0(float v) { field_9CC = v; }
 
 MATCH_FUNC(0x421CE0)
-void C_vt61DF78::Set108C_421CE0(int v) { *(int*)&field_108C = v; }
+void C_vt61DF78::Set108C_421CE0(float v) { field_108C = v; }
 
 MATCH_FUNC(0x421D10)
 float C_vt61DF78::Get108C_421D10() { return field_108C; }
