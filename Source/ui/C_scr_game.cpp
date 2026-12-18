@@ -3678,6 +3678,8 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // lagIcon/lagFrame in edi/ebx are swapped (ralog: lagFrame prio 62 > lagIcon
 // 50); the original loads `this` once before `slot == slowest` for both
 // shape_1054 reads.
+// blk-near 2026-12-18 W13: guided swap slowFrame=0 before lagFrame=0 -> blk 22 -> 19 (19 -> 16 instr differ);
+// guided on 19 no gain. Tried k=1 comma init (22), k decl initializer (23), while form (19), k order (20/19), k=1 in body rejected.
 WIP_FUNC(0x4E03B0)
 void C_scr_game::ShowScores_4E03B0()
 {
@@ -3810,8 +3812,8 @@ void C_scr_game::ShowScores_4E03B0()
                     || g_6645c4->array_1095[recs[i].slot_0])) ? 8 : 0xb);
         slowIcon = 0;
         lagIcon = 0;
-        lagFrame = 0;
         slowFrame = 0;
+        lagFrame = 0;
         if (g_6645c4->Get9AA_4217C0() && g_664520->PlayerState_42D580(recs[i].slot_0) == 2) {
             unsigned lag = g_664520->M_42D690(recs[i].slot_0);
             if (recs[i].slot_0 == slowest) {
