@@ -7,7 +7,8 @@ public:
     unsigned char field_104;      // +0x104 state byte
     char pad_105[0x128 - 0x105];
     unsigned char field_128;      // +0x128 one-shot byte
-    char pad_129[0x24c - 0x129];
+    char pad_129_2[0x11F];
+    int track_248;  // +0x248 aka track_count_248
     int playCount_24c;                // +0x24C counter
     char pad_250[0x25c - 0x250];
     int field_25c;                // +0x25C
