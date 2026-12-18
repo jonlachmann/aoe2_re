@@ -42,7 +42,7 @@ struct S52C470Spr {
 
 class C_vt61DA40 {
 public:
-    float f_0;  // +0x0
+    void* f_0;  // +0x0 vptr (0x61DA40 family vtable: 265 vcalls through it)
     float f_4;  // +0x4
     void* field_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
     void* field_0c;               // +0x0C owner player
@@ -66,7 +66,7 @@ public:
     char pad_49[0x4e - 0x49];
     unsigned char field_4e;       // +0x4E
     char pad_4f[0x55];
-    int field_a4;                 // +0xA4
+    float field_a4;               // +0xA4 (fld in 0x407C70; int-param Set_08 in 0x41A2C0)
     float Get_41A090(int a, int b, int c);
     int M_41A0B0();
     int M_41A0C0(int a, int b, int c);

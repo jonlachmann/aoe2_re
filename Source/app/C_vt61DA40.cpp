@@ -238,7 +238,7 @@ unsigned char C_vt61DA40::Update_41A2C0()
             ((C_vt61DA40_Upd*)this)->SetState_64(4);
         break;
     }
-    ((C_vt61DA40_UpdTgt*)field_18)->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, field_a4);
+    ((C_vt61DA40_UpdTgt*)field_18)->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, *(int*)&field_a4);
     if (((C_vt61DA40_UpdOwner*)field_08)->id_1c) {
         if ((int)field_10 == ((C_vt61DA40_UpdOwner*)field_08)->id_18) {
             if (((C_vt61DA40_UpdTgt*)field_18)->Test_28((int)field_10) && rand_5FCA45() > 0x3fff) {
