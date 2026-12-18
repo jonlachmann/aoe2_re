@@ -1,4 +1,5 @@
 #include "C_vt61CB58.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt61D2C0.hpp"
 #include "C_vt61C71C.hpp"
 #include "C_vt61C524.hpp"
@@ -883,195 +884,63 @@ class Map403740 { public: char M_481740(int x, int y); };
 struct W403740 { char pad_00[0x34]; Map403740* map_34; };
 struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
 struct M403740 { char pad_00[0x30]; unsigned char byte_30; };
-class U403740 {
-public:
-    virtual void w_0();
-    virtual void w_4();
-    virtual void w_8();
-    virtual void w_c();
-    virtual void w_10();
-    virtual void w_14();
-    virtual void w_18();
-    virtual void w_1c();
-    virtual void w_20();
-    virtual void w_24();
-    virtual void w_28();
-    virtual void w_2c();
-    virtual void w_30();
-    virtual void w_34();
-    virtual void w_38();
-    virtual void w_3c();
-    virtual void w_40();
-    virtual void w_44();
-    virtual void w_48();
-    virtual void w_4c();
-    virtual void w_50();
-    virtual void w_54();
-    virtual void w_58();
-    virtual void w_5c();
-    virtual void w_60();
-    virtual void w_64();
-    virtual void w_68();
-    virtual void w_6c();
-    virtual void w_70();
-    virtual void w_74();
-    virtual void w_78();
-    virtual void w_7c();
-    virtual void w_80();
-    virtual void w_84();
-    virtual void w_88();
-    virtual void w_8c();
-    virtual void w_90();
-    virtual void w_94();
-    virtual void w_98();
-    virtual void w_9c();
-    virtual void w_a0();
-    virtual void w_a4();
-    virtual void w_a8();
-    virtual void w_ac();
-    virtual void w_b0();
-    virtual void w_b4();
-    virtual void w_b8();
-    virtual void w_bc();
-    virtual void w_c0();
-    virtual void w_c4();
-    virtual void w_c8();
-    virtual void w_cc();
-    virtual void w_d0();
-    virtual void w_d4();
-    virtual void w_d8();
-    virtual char V_DC();
-    virtual void w_e0();
-    virtual void w_e4();
-    virtual void w_e8();
-    virtual void w_ec();
-    virtual void w_f0();
-    virtual void w_f4();
-    virtual void w_f8();
-    virtual void w_fc();
-    virtual void w_100();
-    virtual void w_104();
-    virtual void w_108();
-    virtual void w_10c();
-    virtual void w_110();
-    virtual void w_114();
-    virtual float V_118();
-    virtual void w_11c();
-    virtual void w_120();
-    virtual void w_124();
-    virtual void w_128();
-    virtual void w_12c();
-    virtual void w_130();
-    virtual void w_134();
-    virtual void w_138();
-    virtual void w_13c();
-    virtual void w_140();
-    virtual void w_144();
-    virtual void w_148();
-    virtual void w_14c();
-    virtual char V_150();
-    virtual void w_154();
-    virtual void w_158();
-    virtual void w_15c();
-    virtual void w_160();
-    virtual void w_164();
-    virtual void w_168();
-    virtual void w_16c();
-    virtual void w_170();
-    virtual void w_174();
-    virtual void w_178();
-    virtual void w_17c();
-    virtual void w_180();
-    virtual void w_184();
-    virtual void w_188();
-    virtual void w_18c();
-    virtual void w_190();
-    virtual void w_194();
-    virtual void w_198();
-    virtual void w_19c();
-    virtual void w_1a0();
-    virtual void w_1a4();
-    virtual void w_1a8();
-    virtual void w_1ac();
-    virtual void w_1b0();
-    virtual void w_1b4();
-    virtual void w_1b8();
-    virtual void w_1bc();
-    virtual void w_1c0();
-    virtual void w_1c4();
-    virtual void w_1c8();
-    virtual void w_1cc();
-    virtual void w_1d0();
-    virtual void w_1d4();
-    virtual void w_1d8();
-    virtual int V_1DC(int* from, int* to, int* out, int a4, int a5, int a6);
-    int id_04;                    // +0x04
-    M403740* master_08;           // +0x08
-    P403740* owner_0c;            // +0x0C
-    char pad_10[0x24 - 0x10];
-    T5836B0Units* field_24;         // +0x24
-    char pad_28[0x38 - 0x28];
-    float field_38;               // +0x38
-    float field_3c;               // +0x3C
-    char pad_40[0x130 - 0x40];
-    S406170P* field_130;          // +0x130
-};
+#include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
 MATCH_FUNC(0x403740)
 int C_vt61C71C::TargetPoint_403740(float* x, float* y)
 {
     int b[2];
     int a[2];
     int c[2];
-    if (((U403740*)target_10) != 0)
+    if (((C_vt61CE24*)target_10) != 0)
     {
-        if (((U403740*)target_10)->field_24 != 0 &&
-            ((U403740*)target_10)->master_08->byte_30 <= ((U403740*)target_10)->field_24->count_4)
+        if (((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24) != 0 &&
+            ((M403740*)((C_vt61CE24*)target_10)->master_08)->byte_30 <= ((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24)->count_4)
         {
-            *x = ((U403740*)target_10)->field_38;
-            *y = ((U403740*)target_10)->field_3c;
+            *x = ((C_vt61CE24*)target_10)->world_x_38;
+            *y = ((C_vt61CE24*)target_10)->world_y_3c;
             return 0;
         }
-        if (!(((U403740*)target_10)->V_118() > 0.0f))
+        if (!(((C_vt61CE24*)target_10)->Get_48E2D0() > 0.0f))
             goto tail;
-        if ((((U403740*)target_10)->V_150() == 2 || ((U403740*)target_10)->V_150() == 0) &&
-            ((U403740*)target_10)->V_DC() == 1)
+        if ((((C_vt61CE24*)target_10)->ActionState_408B90() == 2 || ((C_vt61CE24*)target_10)->ActionState_408B90() == 0) &&
+            ((C_vt61CE24*)target_10)->CanAttach_DC() == 1)
         {
-            U403740* u = ((U403740*)unit_08);
-            a[0] = (int)u->field_38;
-            a[1] = (int)u->field_3c;
-            U403740* t = ((U403740*)target_10);
-            b[0] = (int)t->field_38;
-            b[1] = (int)t->field_3c;
-            int r = u->V_1DC(a, b, c, 2, 2, 1);
+            C_vt61CE24* u = ((C_vt61CE24*)unit_08);
+            a[0] = (int)u->world_x_38;
+            a[1] = (int)u->world_y_3c;
+            C_vt61CE24* t = ((C_vt61CE24*)target_10);
+            b[0] = (int)t->world_x_38;
+            b[1] = (int)t->world_y_3c;
+            int r = u->Line_48E120(a, b, c, 2, 2, 1);
             if (r == 1)
             {
                 *x = c[0] + 0.5f;
                 *y = c[1] + 0.5f;
                 return r;
             }
-            u = ((U403740*)unit_08);
-            if (u->owner_0c->world_8c->map_34->M_481740((int)u->field_38, (int)u->field_3c) == 2 &&
-                ((U403740*)target_10)->V_150() != 0xb && ((U403740*)target_10)->V_150() != 4 &&
-                ((U403740*)target_10)->V_150() != 3)
+            u = ((C_vt61CE24*)unit_08);
+            if (((P403740*)u->owner_0c)->world_8c->map_34->M_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
+                ((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
+                ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
             {
-                *x = (float)floor(((U403740*)unit_08)->field_38) + 0.5f;
-                *y = (float)floor(((U403740*)unit_08)->field_3c) + 0.5f;
+                *x = (float)floor(((C_vt61CE24*)unit_08)->world_x_38) + 0.5f;
+                *y = (float)floor(((C_vt61CE24*)unit_08)->world_y_3c) + 0.5f;
                 return 1;
             }
-            *x = ((U403740*)target_10)->field_38;
-            *y = ((U403740*)target_10)->field_3c;
+            *x = ((C_vt61CE24*)target_10)->world_x_38;
+            *y = ((C_vt61CE24*)target_10)->world_y_3c;
             return 0;
         }
-        if (((U403740*)target_10)->V_150() != 0xb && ((U403740*)target_10)->V_150() != 4 &&
-            ((U403740*)target_10)->V_150() != 3)
+        if (((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
+            ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
         {
 tail:
-            *x = ((U403740*)target_10)->field_38;
-            *y = ((U403740*)target_10)->field_3c;
+            *x = ((C_vt61CE24*)target_10)->world_x_38;
+            *y = ((C_vt61CE24*)target_10)->world_y_3c;
             return 0;
         }
-        *x = ((U403740*)target_10)->field_130->CurrentAction_406170()->TargetX_409DE0();
-        *y = ((U403740*)target_10)->field_130->CurrentAction_406170()->Get_409DF0();
+        *x = ((S406170P*)((C_vt61CE24*)target_10)->actions_130)->CurrentAction_406170()->TargetX_409DE0();
+        *y = ((S406170P*)((C_vt61CE24*)target_10)->actions_130)->CurrentAction_406170()->Get_409DF0();
     }
     return 0;
 }
@@ -1617,58 +1486,24 @@ struct M_402110v {
     char pad_05[0x138 - 5];
     float field_138;              // +0x138
 };
-class U_402110 {
-public:
-    virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
-    virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
-    virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
-    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
-    virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19();
-    virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
-    virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
-    virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31();
-    virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35();
-    virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39();
-    virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43();
-    virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47();
-    virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51();
-    virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55();
-    virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59();
-    virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63();
-    virtual void u64(); virtual void u65(); virtual void u66(); virtual void u67();
-    virtual void u68(); virtual void u69();
-    virtual float V_118();        // +0x118
-    virtual void u71(); virtual void u72(); virtual void u73();
-    virtual float V_128();        // +0x128
-    int id_04;                    // +0x04
-    M_402110v* master_08;         // +0x08
-    char pad_0c[0x38 - 0xc];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad_44[0x1c4 - 0x44];
-    U_402110* field_1c4;          // +0x1C4
-    G61C524* Get_52BDA0();
-    float Dist_52B460(U_402110* t);
-};
 MATCH_FUNC(0x402110)
-int C_vt61C524::Retarget_402110(U_402110* t, int a2, int a3, int a4)
+int C_vt61C524::Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4)
 {
     if (t != 0)
     {
-        if (((U_402110*)actor_08)->master_08->field_138 > 0.0f && t->master_08->type_04 == 0x50 && t->field_1c4)
-            t = t->field_1c4;
-        if (t == (U_402110*)target_10)
+        if (((M_402110v*)((C_vt61CE24*)actor_08)->master_08)->field_138 > 0.0f && ((M_402110v*)t->master_08)->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
+            t = ((C_vt627428*)t)->field_1c4;
+        if (t == (C_vt61CE24*)target_10)
         {
             if (state_0c == 4 || state_0c == 5 || state_0c == 11 || state_0c == 6 || state_0c == 7)
                 return 1;
         }
-        if (((U_402110*)actor_08)->V_118() != 0.0f && ((U_402110*)actor_08)->Get_52BDA0()->V_C8(t->id_04))
+        if (((C_vt61CE24*)actor_08)->Get_48E2D0() != 0.0f && ((G61C524*)((C_vt61CE24*)actor_08)->AI_52BDA0())->V_C8(t->id_04))
             goto set;
         {
-        float d = ((U_402110*)actor_08)->Dist_52B460(t);
+        float d = ((C_vt61CE24*)actor_08)->Dist_52B460(t);
         float r = field_4c;
-        if (((U_402110*)actor_08)->V_128() <= 0.1f)
+        if (((C_vt61CE24*)actor_08)->F_474800() <= 0.1f)
             r += 0.5f;
         if (d <= r)
             goto set;
@@ -1678,9 +1513,9 @@ int C_vt61C524::Retarget_402110(U_402110* t, int a2, int a3, int a4)
 set:
     field_5a = 0;
     SetTarget_402960((int)t);
-    *(float*)&field_5c = t->x_38;
-    *(float*)&field_60 = t->y_3c;
-    *(float*)&field_64 = t->z_40;
+    *(float*)&field_5c = t->world_x_38;
+    *(float*)&field_60 = t->world_y_3c;
+    *(float*)&field_64 = t->world_z_40;
     SetState_4015F0(4);
     return 1;
 }

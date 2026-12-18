@@ -325,7 +325,7 @@ public:
 };
 
 struct E_402890;   // TU-local view in app/C_vt61C524.cpp
-class U_402110;   // TU-local view in app/C_vt61C524.cpp (target unit)
+class C_vt61CE24;   // TU-local view in app/C_vt61C524.cpp (target unit)
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
 struct E_409BD0;
 class C_vt61C524 : public C_vt61D2C0 {
@@ -358,7 +358,7 @@ public:
     void Dtor_4013E0();
     void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
     void Save_4013F0(int fd);
-    int Retarget_402110(U_402110* t, int a2, int a3, int a4);   // 0x402110
+    int Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4);   // 0x402110
 };
 
 // Actions the action classes queue on their +0x34 list (0x4073F0 move to a
