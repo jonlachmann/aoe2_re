@@ -310,16 +310,9 @@ public:
 
 
 // 0x52F020 — thiscall forwarder to 0x533A60.
-class T533A60 {
-public:
-    void Other_533A60(int a1);
-};
+#include "sim/C_vt627844.hpp"   // folded: T533A60, T534700Call, T536B20Call, T5370E0Call, T537710
 
 // 0x532CC0 — thiscall forwarder to 0x537710.
-class T537710 {
-public:
-    void Other_537710(int a1);
-};
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -946,12 +939,12 @@ int C_vt627428::Load_52D630(int fd, int a2)
 MATCH_FUNC(0x52F020)
 void C_vt627428::M_52F020(int a1)
 {
-    ((T533A60*)this)->Other_533A60(a1);
+    ((C_vt627428*)this)->M_533A60(a1);
 }
 MATCH_FUNC(0x532CC0)
 void C_vt627428::M_532CC0(int a1)
 {
-    ((T537710*)this)->Other_537710(a1);
+    ((C_vt627428*)this)->M_537710(a1);
 }
 
 // Per-tick resource/garrison status check: raise or clear the 0x7c/0x7d
@@ -2143,11 +2136,10 @@ extern double g_61deb0;  // 0.001
 
 // 0x531400 — travel factor: 534700(a1) then scale by this's +0x1F4/+0x1F0
 // and, when a1's master is kind 0x50, by a1's +0x1F4/+0x1F0.
-class T534700Call { public: float TravelFactor_534700(C_vt627428* a1); };
 MATCH_FUNC(0x531400)
 float C_vt627428::TravelFactor_531400(C_vt627428* a1)
 {
-    float t = ((T534700Call*)this)->TravelFactor_534700(a1);
+    float t = ((C_vt627428*)this)->TravelFactor_534700(a1);
     if (field_1F4 > 0)
         t *= g_623e70;
     else if (field_1F0 > 0)
@@ -3995,7 +3987,6 @@ public:
     char pad_10[0x20 - 0x10];
     int f20;                      // +0x20
 };
-class T5370E0Call { public: void LeaveBuilding_5370E0(int a1, int a2); };
 class T530460Call { public: void M_530460(AttachUnit627428* p, float a, float b); };
 class T41A3F0Call { public: void M_41A3F0(int a1, int a2, int a3); };
 class T408200Call { public: void MoveTo_408200(int a1, int a2, int a3, int a4); };
@@ -4794,7 +4785,7 @@ void C_vt627428::Turn_52F850(int a1)
 MATCH_FUNC(0x5306F0)
 void C_vt627428::M_5306F0(int a1, int a2)
 {
-    ((T5370E0Call*)this)->LeaveBuilding_5370E0(a1, a2);
+    ((C_vt627428*)this)->LeaveBuilding_5370E0(a1, a2);
     if ((unsigned char)a2) {
         for (int i = Cnt52EDA0((AttachList627428*)objects_24) - 1; i >= 0; i--) {
             AttachUnit627428* p = (AttachUnit627428*)((AttachList627428*)objects_24)->array_0[i];
@@ -5641,7 +5632,6 @@ class T59F980Owner {
 public:
     char M_59F980(short idx, float value, int zero);
 };
-class T536B20Call { public: char Repair_536B20(float amt); };
 
 MATCH_FUNC(0x52DBA0)
 char C_vt627428::M_52DBA0(float a1)
@@ -5653,7 +5643,7 @@ char C_vt627428::M_52DBA0(float a1)
     if (a1 + hp_30 > fhp)
         a1 = fhp - hp_30;
     if (((T59F980Owner*)owner_0C)->M_59F980(m->f10, a1 / (hp + hp), 0))
-        return ((T536B20Call*)this)->Repair_536B20(a1);
+        return ((C_vt627428*)this)->Repair_536B20(a1);
     return 2;
 }
 
