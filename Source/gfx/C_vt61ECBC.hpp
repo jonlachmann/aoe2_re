@@ -25,7 +25,8 @@ public:
     void* f_818;                  // +0x818 OK button
     void* f_81c;                  // +0x81C cancel button
     void* target_820;             // +0x820 receiver of the accepted text
-    char pad_824[0x830 - 0x824];
+    unsigned char have_824[10];  // +0x824
+    char pad_82E[0x2];
     char* buf_830[10];            // +0x830
     char* buf_858[10];            // +0x858 list entry texts
 };
