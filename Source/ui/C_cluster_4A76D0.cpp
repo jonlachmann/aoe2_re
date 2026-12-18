@@ -42,13 +42,13 @@ void __cdecl sub_4A7710()
 // mask of `weights` and returns Find_496480's verdict. Points use +0/+8 as
 // the planar pair. Matched once the world came through an inline accessor.
 extern float g_61c584;
-struct PUnit_4A7720 { float Dist_52B510(float x, float y, float z); };
+#include "sim/C_vt627094.hpp"   // folded: PUnit_4A7720
 struct PMap_4A7720 { char pad[8]; int w; int h; };
 struct PQuads_4A8010;
 struct PWorld_4A7720 {
     char pad[0x10]; int time_10; char pad14[0x34 - 0x14]; PMap_4A7720* map_34;
     char pad38[0x74 - 0x38]; PQuads_4A8010* quads_74;
-    PUnit_4A7720* GetObject_5EA420(int id);
+    C_vt627094* GetObject_5EA420(int id);
 };
 struct PGame_4A7720 { char pad[0x41c]; PWorld_4A7720* world_41c; };
 extern PGame_4A7720* g_6645c4;
@@ -65,7 +65,7 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
                        int* ids, int nids, int a7, int a8, PList_4A7720* path, float* weights,
                        char keepBounds, int a12)
 {
-    PUnit_4A7720* t;
+    C_vt627094* t;
     if (targetId != -1 && (t = World_4A7720()->GetObject_5EA420(targetId)) != 0
         && t->Dist_52B510(from->x, from->z, from->y) - radius <= range)
     {
