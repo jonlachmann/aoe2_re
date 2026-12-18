@@ -6661,6 +6661,18 @@ int __cdecl sub_4654F0(S4654F0Unit** units, int n);
 // big-WIP 2026-12-17 (no change, 324): the original stores the four btn_1074[3]
 // hotkey fields through one eax load (a pointer local, like 0x4D70C0's buttons), but
 // `C_tpnl_btn* b = btn_1074[3];` makes VC6 move the zero register to ebx (346).
+// 2026-12-18 slot wave 2 (blk 240 -> 175): `C_tpnl_btn* b = btn_1074[3]` for
+// the four hotkey stores now helps (with i = 0 moved after the 0x4E4510
+// button; either alone: 261 / 233), plus a guarded do/while for the first
+// group loop (the original's latch reloads val_24c each turn). Left: the
+// frame is still one dword larger: `i` is spilled ([esp+0x28]) where the
+// original keeps it in edi (and uses that edi as the zero for the pushes of
+// the 0x4E4510/0x52C040/0x134D buttons; ralog: our const #0 web takes edi,
+// i stays in memory). Tried: i = 0 at five positions, block-scoped i, i
+// reused by every later loop (16 combos), while/latch/goto loop shapes, a
+// grp_1a8[i] pointer local: frame unchanged. The 12 short locals of
+// 0x59E300/V_36C pack into other slots than the original's (v10/v12 at 0,
+// v1a at 0xA, v22 at 0x12, v2c/v2e at 0x1C).
 // logic-check 2026-12-16: imms 0x478 vs 0x47c = codegen: frame size; calls 99/100 = codegen: the byte switch (ours: jump table) keeps a separate case-3 `[esi+0x108C]->vcall +0xF4(1)` copy, the original's compare chain loads ecx and jumps into the shared call
 WIP_FUNC(0x4E4CE0)
 void C_scr_game::M_4E4CE0()
@@ -6731,29 +6743,32 @@ void C_scr_game::M_4E4CE0()
         break;
     }
     int i;
-    i = 0;
     if (M_4E4510())
         Button_4DFF50(f101c, 9, 3, 5, 0, 0x1329, -1, 0, 0, 0, 0, 0);
+    i = 0;
     if (((SGSelObj*)player_1214)->M_52C040())
         Button_4DFF50(f101c, 0xe, 0x27, 0x3b, 0, 0xa02e, -1, 0, 0, 0, 0, 0);
     if (f1814 && kind != 1) {
         Button_4DFF50(f101c, 3, 0x3b, 0x31, 0, 0x134d, -1, 0, 0, 0, 0, 0);
-        btn_1074[3]->hotkey_2a8 = 0;
-        btn_1074[3]->hotkeyShift_2ac = 0;
-        btn_1074[3]->hotkeyCtrl_2b0 = 0;
-        btn_1074[3]->hotkeyAlt_2b4 = 0;
+        C_tpnl_btn* b = btn_1074[3];
+        b->hotkey_2a8 = 0;
+        b->hotkeyShift_2ac = 0;
+        b->hotkeyCtrl_2b0 = 0;
+        b->hotkeyAlt_2b4 = 0;
     }
-        for (; i < player->val_24c; ++i) {
-            if (player->grp_1a8[i]) {
-                switch (player->grp_1a8[i]->master_8->id_16) {
-                case 0: case 4: case 6: case 12: case 18: case 36: case 43: case 44: case 45:
-                case 46: case 47: case 50: case 56: case 57: case 59:
-                    if (player->grp_1a8[i]->master_8->id_10 != 0x2bc) {
-                        Button_4DFF50(f104c, 4, 0xe, 0x7b, 0, 0xa06c, -1, 0, 0, 0, 0, 0);
-                        goto built;
+        if (i < player->val_24c) {
+            do {
+                if (player->grp_1a8[i]) {
+                    switch (player->grp_1a8[i]->master_8->id_16) {
+                    case 0: case 4: case 6: case 12: case 18: case 36: case 43: case 44: case 45:
+                    case 46: case 47: case 50: case 56: case 57: case 59:
+                        if (player->grp_1a8[i]->master_8->id_10 != 0x2bc) {
+                            Button_4DFF50(f104c, 4, 0xe, 0x7b, 0, 0xa06c, -1, 0, 0, 0, 0, 0);
+                            goto built;
+                        }
                     }
                 }
-            }
+            } while (++i < player->val_24c);
         }
 built:
     int f3;
