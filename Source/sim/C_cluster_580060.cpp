@@ -134,22 +134,22 @@ void C_vt629C5C::Paint_580290(C_vt620BF8* map)
         ((T580290Map*)map)->Decay_4739A0(q.hi[0], q.hi[1], q.lo[0], q.lo[1], 10);
     }
     for (int i = 0; i < list_128.count; i++) {
-        C_vt629C5C_Obj* o = player_f4->Get_410F20(list_128.AtG(i));
+        C_vt627094* o = player_f4->Get_410F20(list_128.AtG(i));
         if (!o)
             continue;
-        q.lo[0] = (int)o->x_38;
-        q.lo[1] = (int)o->y_3c;
+        q.lo[0] = (int)o->world_x_38;
+        q.lo[1] = (int)o->world_y_3c;
         player_f4->sites_1658.Clamp_564E20(q.lo);
-        q.hi[0] = (int)o->x_38;
-        q.hi[1] = (int)o->y_3c;
+        q.hi[0] = (int)o->world_x_38;
+        q.hi[1] = (int)o->world_y_3c;
         player_f4->sites_1658.Clamp_564E20(q.hi);
         ((T580290Map*)map)->FillRect_473710(q.lo[0], q.lo[1], q.hi[0], q.hi[1], 0xff);
         float h = (float)player_f4->sites_1658.Radius_564E80(1);
-        q.lo[0] = (int)(o->x_38 - h);
-        q.lo[1] = (int)(o->y_3c - h);
+        q.lo[0] = (int)(o->world_x_38 - h);
+        q.lo[1] = (int)(o->world_y_3c - h);
         player_f4->sites_1658.Clamp_564E20(q.lo);
-        q.hi[0] = (int)(h + o->x_38);
-        q.hi[1] = (int)(h + o->y_3c);
+        q.hi[0] = (int)(h + o->world_x_38);
+        q.hi[1] = (int)(h + o->world_y_3c);
         player_f4->sites_1658.Clamp_564E20(q.hi);
         ((T580290Map*)map)->Decay_4739A0(q.lo[0], q.lo[1], q.hi[0], q.hi[1], 10);
     }
@@ -204,15 +204,15 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
     if (!u)
         return 0;
     char c = u->Sound_52BEA0();
-    C_vt629C5C_Obj* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    C_vt627094* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     int bx = -1;
     int by = -1;
     float best = -1.0f;
     if (m) {
         for (int r = 10; r < 25; r += 5) {
             for (int d = 0; d < 8; d++) {
-                xy[0] = (int)m->x_38;
-                xy[1] = (int)m->y_3c;
+                xy[0] = (int)m->world_x_38;
+                xy[1] = (int)m->world_y_3c;
                 switch (d) {
                 case 0:
                     xy[0] -= r;
@@ -247,7 +247,7 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
                     && xy[1] < player_f4->sites_1658.Height_55F940()
                     && player_f4->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1
                     && c == u->Sound_52BDB0(xy[0], xy[1])) {
-                    float dist = m->Dist_52B510((float)xy[0], (float)xy[1], m->z_40);
+                    float dist = m->Dist_52B510((float)xy[0], (float)xy[1], m->world_z_40);
                     if (best == -1.0f || dist < best) {
                         best = dist;
                         bx = xy[0];
@@ -333,7 +333,7 @@ int C_vt629C5C::RemoveRec_580A20(int id)
 MATCH_FUNC(0x580B60)
 int C_vt629C5C::Retaskable_580B60(int id)
 {
-    C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+    C_vt627094* o = player_f4->Get_410F20(id);
     if (o && player_f4->retask_5278->Can_59EF50(o) == 1)
         return 1;
     return 0;
@@ -466,7 +466,7 @@ public:
 MATCH_FUNC(0x580E70)
 void C_vt629C5C::Send_580E70(int unused, int max, int tid)
 {
-    C_vt629C5C_Obj* t = player_f4->Get_410F20(tid);
+    C_vt627094* t = player_f4->Get_410F20(tid);
     if (!t)
         return;
     int n = 0;
@@ -477,7 +477,7 @@ void C_vt629C5C::Send_580E70(int unused, int max, int tid)
         C_vt61CE24* o = w->GetObject_5EA420(recs_564[i].id);
         if (!o)
             continue;
-        ((T580E70Retask*)(T629C5CRetask*)player_f4->retask_5278)->Send_188(o->id_04, tid, 0, t->x_38, t->y_3c);
+        ((T580E70Retask*)(T629C5CRetask*)player_f4->retask_5278)->Send_188(o->id_04, tid, 0, t->world_x_38, t->world_y_3c);
         list_cc8.AddUnique(o->id_04);
         n++;
     }
@@ -504,10 +504,10 @@ MATCH_FUNC(0x581070)
 void C_vt629C5C::Rebalance_581070()
 {
     for (int i = 0; i < list_168.count; i++) {
-        C_vt629C5C_Obj* u = player_f4->Get_410F20(list_168.AtG(i));
+        C_vt627094* u = player_f4->Get_410F20(list_168.AtG(i));
         if (!u)
             continue;
-        int res = u->res_4c;
+        int res = u->attribute_type_held_4c;
         if (player_f4->res_3720.Amount_56C520(res) >= f508)
             continue;
         for (int r = 2; r >= 0; r--) {
@@ -766,7 +766,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
         a = 3.4028235e38f;
     else
         est->Estimate_440760(ids, cnt, foes, n, &a, &b);
-    C_vt629C5C_Obj* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    C_vt627094* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     float sd = 3.4028235e38f;
     if (site)
         sd = u->Dist_52B460((C_vt61CE24*)site);
@@ -800,7 +800,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
                 if (o->Get_52BDA0()->Id_5BF820() == 0x262)
                     continue;
                 if (r > 0 && site)
-                    Order_57BED0(o->id_04, site->x_38, site->y_3c, 3.0f, 100);
+                    Order_57BED0(o->id_04, site->world_x_38, site->world_y_3c, 3.0f, 100);
                 else
                     player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, o->id_04, 0x2c3, -1, -1,
                                                  -1.0f, -1.0f, -1.0f, -1.0f, 1, 0, 100);
@@ -960,7 +960,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
     for (;;) {
         switch (phase_1084) {
         case 2: {
-            C_vt629C5C_Obj* town = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+            C_vt627094* town = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (!town)
                 return 1;
             T629C5CGroup* g = groups_a1c.next_38;
@@ -1224,7 +1224,7 @@ void C_vt629C5C::Reassign_582C10(int slot)
 MATCH_FUNC(0x582D30)
 void C_vt629C5C::Retarget_582D30()
 {
-    C_vt629C5C_Obj* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    C_vt627094* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!m)
         return;
     int i;

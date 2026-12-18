@@ -750,7 +750,7 @@ int C_vt629C38::Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player)
     if (type_48 == 0x68)
         return 1;
     for (int i = 0; i < count_f0; i++) {
-        C_vt629C5C_Obj* o = player->Get_410F20(units_50[i]);
+        C_vt627094* o = player->Get_410F20(units_50[i]);
         if (o) {
             float d = o->Dist_52B510(x_114, y_118, z_11c) - 1.0f;
             if (d < 0.0f)

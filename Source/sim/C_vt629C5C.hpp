@@ -57,7 +57,7 @@ struct T629C5CType {
     char pad_12[0x16 - 0x12];
     short id_16;                  // +0x16
 };
-class C_vt629C5C_Obj;
+class C_vt627094;
 // The player's world/info object (+0xF0).
 class C_vt629C5C_World {
 public:
@@ -70,7 +70,7 @@ public:
     virtual void Order_30(int id, int a, int kind, int target, int obj, float x, float y,
                           float z, float range, int b, int c, int d);
     virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void Notify_40(C_vt61CE24* o, C_vt629C5C_Obj* s, float x, float y);  // +0x40
+    virtual void Notify_40(C_vt61CE24* o, C_vt627094* s, float x, float y);  // +0x40
     virtual void Mark_44(int id, void* tile, int flag);  // +0x44 (0x580640)
     virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54();
     virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64();
@@ -89,17 +89,7 @@ public:
     int id_9c;                    // +0x9C
     int M_48F970();
 };
-class C_vt629C5C_Obj {
-public:
-    char pad_00[0x38];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    float Dist_52B510(float x, float y, float z);
-    float Dist_52B460(C_vt61CE24* o);
-    char pad_44[0x4c - 0x44];
-    short res_4c;                 // +0x4C carried resource type
-};
+#include "sim/C_vt627094.hpp"   // folded: C_vt629C5C_Obj
 // Owner +0x3720 resource-amount block; +0x5278 retasker.
 class T629C5CRes { public: int Amount_56C520(int res); };
 // A build-list node (0x40A0xx accessors; slot 0 = deleting dtor).
@@ -136,7 +126,7 @@ class T629C5CRetask {
 public:
     char pad_00[0x8c];
     GPTR(C_vt629C5C_Clock) objects_8c; // +0x8C
-    char Can_59EF50(C_vt629C5C_Obj* o);
+    char Can_59EF50(C_vt627094* o);
     char Retask_59F000(int id, int res);
 };
 // A site record returned by 0x568DA0 (id, tile x/y/z bytes at +8..+A).
@@ -158,7 +148,7 @@ public:
     int Width_55F910();
     int Height_55F940();
     int Place_565B80(int id, int* xy);
-    C_vt629C5C_Obj* Site_566C80(C_vt61CE24* o);
+    C_vt627094* Site_566C80(C_vt61CE24* o);
     int M_5605B0(C_vt61CE24* o);
     int Clamp_564E20(int* pt);
     int Radius_564E80(int kind);
@@ -296,8 +286,8 @@ public:
     T629C5CRes res_3720;          // +0x3720
     char pad_3721[0x5278 - 0x3721];
     GPTR(T629C5CRetask) retask_5278; // +0x5278
-    C_vt629C5C_Obj* Get_410F20(int id);
-    C_vt629C5C_Obj* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+    C_vt627094* Get_410F20(int id);
+    C_vt627094* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
 };
 

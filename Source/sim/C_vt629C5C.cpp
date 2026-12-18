@@ -718,7 +718,7 @@ void C_vt629C5C::Refresh_573CC0()
     unsigned int now = g_6645c4->world_41C->world_time_10;
     if (now - time_1094 > 10000) {
         time_1094 = now;
-        C_vt629C5C_Obj* tgt = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        C_vt627094* tgt = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
         T629C5CList* l = &list_1054;
         f1074 = 0;
         for (int i = 0; i < l->count; i++) {
@@ -1329,11 +1329,11 @@ void C_vt629C5C::Add_575660(T629C5CUnit* u)
     if (((T575660Type*)u->master_08)->class_16 == 3) {
         short t = ((T575660Type*)u->master_08)->id_10;
         if (t == 0x6d) {
-            C_vt629C5C_Obj* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-            if (tc == (C_vt629C5C_Obj*)u || !tc)
+            C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+            if (tc == (C_vt627094*)u || !tc)
                 *(Vector3*)&x_1078 = u->Position_407CB0();
         } else if (t == 0x57 || t == 0xc || t == 0x52 || t == 0x68 || t == 0x31 || t == 0x65) {
-            C_vt629C5C_Obj* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+            C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (tc && u->Dist_52B460((C_vt61CE24*)tc) < (float)f2d0)
                 *(Vector3*)&x_1078 = u->Position_407CB0();
         }
@@ -1772,7 +1772,7 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
         else
             ok = g->Check_571540(this, player_f4);
         T629C5CUnit* u;
-        C_vt629C5C_Obj* tgt;
+        C_vt627094* tgt;
         int a;
         if (g->f_f4 > g->count_f0) {
             u = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
@@ -1780,7 +1780,7 @@ void C_vt629C5C::Update_576B40(unsigned int start, unsigned int budget)
             if (!u || !tgt)
                 goto check;
             a = (unsigned char)u->Sound_52BEA0();
-            if (a == (unsigned char)u->Sound_52BDB0((int)tgt->x_38, (int)tgt->y_3c))
+            if (a == (unsigned char)u->Sound_52BDB0((int)tgt->world_x_38, (int)tgt->world_y_3c))
                 goto check;
             g->f_f4 = g->count_f0;
         } else if (!ok) {
@@ -1916,12 +1916,12 @@ void C_vt629C5C::Task_577020(T629C5CGroup* g)
         return;
     T629C5CGroup* h;
     if (g->f128 == -1) {
-        C_vt629C5C_Obj* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+        C_vt627094* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
         if (!o)
             return;
         int pt[2];
-        pt[0] = (int)o->x_38;
-        pt[1] = (int)o->y_3c;
+        pt[0] = (int)o->world_x_38;
+        pt[1] = (int)o->world_y_3c;
         h = Near_57FE10(0x68, 1, -1, pt, -1);
         if (!h)
             h = Near_57FE10(0x68, 0, -1, pt, -1);
@@ -2117,7 +2117,7 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
                 continue;
             }
             aboard = 0;
-            C_vt629C5C_Obj* tg = player_f4->Get_410F20(g->f_fc);
+            C_vt627094* tg = player_f4->Get_410F20(g->f_fc);
             if (g->type_48 == 100 && tg) {
                 if (o->Get_52BDA0() && !Targets_5774F0(o, g->f_fc)) {
                     id = g->f_fc;
@@ -2138,9 +2138,9 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
             (h->f_fc) = -1;
             h->f100 = -1;
             h->f44 = 0;
-            C_vt629C5C_Obj* d = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+            C_vt627094* d = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (d)
-                Order_57BED0(t->id_04, d->x_38, d->y_3c, 1.0f, 0x32);
+                Order_57BED0(t->id_04, d->world_x_38, d->world_y_3c, 1.0f, 0x32);
             g->f128 = -1;
             (*fp1) = 0;
             if (g->type_48 == 100) {
@@ -2271,9 +2271,9 @@ void C_vt629C5C::Task_577B30(T629C5CGroup* g)
             Disband_57FCD0(g->id_40);
             return;
         }
-        C_vt629C5C_Obj* l = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+        C_vt627094* l = player_f4->Get_410F20(g->NthUnit_570AA0(0));
         if (l) {
-            T577A90Obj* s = (T577A90Obj*)player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(l->x_38, l->y_3c));
+            T577A90Obj* s = (T577A90Obj*)player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(l->world_x_38, l->world_y_3c));
             if (s) {
                 g->f_fc = s->id_4;
                 g->Task_570BF0(this, player_f4, 0x10, 1);
@@ -2546,10 +2546,10 @@ void C_vt629C5C::Task_5782D0(T629C5CGroup* g, int start)
         Disband_57FCD0(g->id_40);
         return;
     }
-    C_vt629C5C_Obj* u = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+    C_vt627094* u = player_f4->Get_410F20(g->NthUnit_570AA0(0));
     if (!u)
         goto idle;
-    if (!player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(u->x_38, u->y_3c))) {
+    if (!player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(u->world_x_38, u->world_y_3c))) {
 idle:
         g->f_fc = -1;
         g->sub_f8 = 1;
@@ -2775,7 +2775,7 @@ void C_vt629C5C::Groups_5787C0()
                 }
             }
             if (found == 1) {
-                C_vt629C5C_Obj* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+                C_vt627094* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
                 if (!o)
                     continue;
                 g->f44 = 0;
@@ -2786,7 +2786,7 @@ void C_vt629C5C::Groups_5787C0()
                 g->f104 = -1.0f;
                 g->f108 = -1.0f;
                 g->f10c = -1.0f;
-                SetGroupTarget_5774F0(g, o->x_38, o->y_3c, o->z_40);
+                SetGroupTarget_5774F0(g, o->world_x_38, o->world_y_3c, o->world_z_40);
                 g->Task_570BF0(this, player_f4, g->sub_f8, 0);
                 continue;
             }
@@ -2912,10 +2912,10 @@ void C_vt629C5C::Prune_579070()
         if (ContainsRef(list_cc8, list_f8.At(i)))
             continue;
         if (o->Get_407C70() == 0.0 && ((T579070F*)o)->f44 > 0.0f && !o->M_48E300() && o->ActionState_408B90() <= 2) {
-            C_vt629C5C_Obj* s = player_f4->sites_1658.Site_566C80(o);
+            C_vt627094* s = player_f4->sites_1658.Site_566C80(o);
             if (s) {
                 C_vt629C5C_World* w = player_f4->info_f0;
-                w->Notify_40(o, s, s->x_38, s->y_3c);
+                w->Notify_40(o, s, s->world_x_38, s->world_y_3c);
                 list_cc8.AddUniqueC(list_f8.At(i));
                 continue;
             }
@@ -3297,7 +3297,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
                 }
             }
         }
-        C_vt629C5C_Obj* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
         float dist = 3.402823466e+38f;
         if (tc)
             dist = tc->Dist_52B460(victim);
@@ -3334,7 +3334,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
         }
         Garrison_5836B0(victim, att);
         if (tc)
-            AllyMessage_580BF0(Own579AF0(att)->id_9c, (int)tc->x_38, (int)tc->y_3c);
+            AllyMessage_580BF0(Own579AF0(att)->id_9c, (int)tc->world_x_38, (int)tc->world_y_3c);
         else
             AllyMessage_580BF0(Own579AF0(att)->id_9c, (int)victim->world_x_38, (int)victim->world_y_alias_3c);
     send:
@@ -4287,7 +4287,7 @@ int C_vt629C5C::Send_57D520(int id, float x, float y, int flag)
 MATCH_FUNC(0x57D730)
 int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
 {
-    C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+    C_vt627094* o = player_f4->Get_410F20(id);
     if (id == -1 || !o)
         return 0;
     list_cc8.AddUnique(id);
@@ -4392,7 +4392,7 @@ int C_vt629C5C::Order_57DAC0(int id, int target)
 MATCH_FUNC(0x57DBE0)
 int C_vt629C5C::Order_57DBE0(int id, float x, float y)
 {
-    C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+    C_vt627094* o = player_f4->Get_410F20(id);
     if (id == -1 || !o)
         return 0;
     float dd = o->Dist_52B510(x, y, 1.0f);
@@ -4494,7 +4494,7 @@ void C_vt629C5C::Regroup_57DE40()
     Collect_57F7A0();
     while (list_cb8.count > 0) {
         int id = list_cb8.At(0);
-        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        C_vt627094* o = player_f4->Get_410F20(id);
         if (!o) {
             list_cb8.RemoveValue(id);
         } else {
@@ -4504,7 +4504,7 @@ void C_vt629C5C::Regroup_57DE40()
             g->type_48 = 0x6d;
             g->f_f4 = 1;
             g->AddUnit_570790(id);
-            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
         }
     }
@@ -4688,7 +4688,7 @@ void C_vt629C5C::Regroup_57E780()
     Collect_57F320();
     while (list_cb8.count > 0) {
         int id = list_cb8.At(i);
-        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        C_vt627094* o = player_f4->Get_410F20(id);
         if (!o) {
             list_cb8.RemoveValue(id);
         } else {
@@ -4698,14 +4698,14 @@ void C_vt629C5C::Regroup_57E780()
             g->type_48 = 0x69;
             g->f_f4 = 1;
             g->AddUnit_570790(id);
-            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
         }
     }
     Collect_57F560();
     while (list_cb8.count > 0) {
         int id = list_cb8.At(i);
-        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        C_vt627094* o = player_f4->Get_410F20(id);
         if (!o) {
             list_cb8.RemoveValue(id);
         } else {
@@ -4715,14 +4715,14 @@ void C_vt629C5C::Regroup_57E780()
             g->type_48 = 0x6a;
             g->f_f4 = 1;
             g->AddUnit_570790(id);
-            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
         }
     }
     Collect_57F9E0();
     while (list_cb8.count > 0) {
         int id = list_cb8.At(i);
-        C_vt629C5C_Obj* o = player_f4->Get_410F20(id);
+        C_vt627094* o = player_f4->Get_410F20(id);
         if (!o) {
             list_cb8.RemoveValue(id);
         } else {
@@ -4733,7 +4733,7 @@ void C_vt629C5C::Regroup_57E780()
             int n = Sn(66) + 1;
             g->f_f4 = n;
             g->AddUnit_570790(id);
-            SetGroupTarget_57E780(g, o->x_38, o->y_3c, o->z_40);
+            SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
         }
     }
@@ -4820,7 +4820,7 @@ void C_vt629C5C::Fill_57EDF0()
                 int best = -1;
                 float bestd = 3.4028235e38f;
                 for (int i = 0; i < list_cb8.count; i++) {
-                    C_vt629C5C_Obj* o = player_f4->Get_410F20(list_cb8.At(i));
+                    C_vt627094* o = player_f4->Get_410F20(list_cb8.At(i));
                     if (!o)
                         continue;
                     float d = o->Dist_52B510(g->x_114, g->y_118, g->z_11c);
@@ -5091,10 +5091,10 @@ T629C5CGroup* C_vt629C5C::Nearest_57FF60(int type, int maxd, int* pt)
 MATCH_FUNC(0x580240)
 int C_vt629C5C::Gather_580240(T629C5CGroup* g)
 {
-    C_vt629C5C_Obj* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
+    C_vt627094* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
     if (!o)
         return 0;
-    SetGroupTarget(g, o->x_38, o->y_3c, o->z_40);
+    SetGroupTarget(g, o->world_x_38, o->world_y_3c, o->world_z_40);
     return 1;
 }
 
