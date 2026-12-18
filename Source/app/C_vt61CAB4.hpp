@@ -81,7 +81,7 @@ public:
 };
 
 class T4029C0 : public TObj405B70 { public: T4029C0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x40 - 4]; };
-class T401170 : public TObj405B70 { public: T401170(TGame405B70*, TSrc405B70*, int, int, int, int, int, short, short); char pad_[0x68 - 4]; };
+class T401170 : public TObj405B70 { public: T401170(TGame405B70*, TSrc405B70*, int, int, int, float, int, short, short); char pad_[0x68 - 4]; };
 class T4012F0 : public TObj405B70 { public: T4012F0(TGame405B70*, int, int, int, int, int, int, int, int, short, short); char pad_[0x68 - 4]; };
 class T4039E0 : public TObj405B70 { public: T4039E0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x40 - 4]; };
 class T403DE0 : public TObj405B70 { public: T403DE0(TGame405B70*, TKey405B70*, TSrc405B70*); char pad_[0x54 - 4]; };

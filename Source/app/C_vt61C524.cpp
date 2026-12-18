@@ -182,7 +182,7 @@ public:
     int field_44;                 // +0x44
     int field_48;                 // +0x48
     float field_4c;               // +0x4C
-    int field_50;                 // +0x50
+    float field_50;               // +0x50 (x87 in 0x402230)
     short field_54;               // +0x54
     short field_56;               // +0x56
     unsigned char field_58;       // +0x58
@@ -194,12 +194,12 @@ public:
     float field_64;               // +0x64
 
     T_401170(U61C524* unit, U61C524* target, int a3, int a4, int a5, float a6,
-             int a7, short a8, short a9);
+             float a7, short a8, short a9);
     void M_402960(U61C524* t);
 };
 MATCH_FUNC(0x401170)
 T_401170::T_401170(U61C524* unit, U61C524* target, int a3, int a4, int a5, float a6,
-                   int a7, short a8, short a9)
+                   float a7, short a8, short a9)
     : B401170(unit, 1)
 {
     this->type_04 = 9;

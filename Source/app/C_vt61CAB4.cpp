@@ -173,7 +173,7 @@ TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int 
                 G->Get_52BDA0()->M_416D50(-1, a3, a4, a5);
         }
         if (a2)
-            r = new T401170(G, a2, a1->field_34, a1->field_38, 0, a1->field_24,
+            r = new T401170(G, a2, a1->field_34, a1->field_38, 0, *(float*)&a1->field_24,
                             G->field_08->field_158, G->field_08->field_144, G->field_08->field_14A);
         else
             r = new T4012F0(G, a3, a4, a5, a1->field_34, a1->field_38, 0, a1->field_24,
