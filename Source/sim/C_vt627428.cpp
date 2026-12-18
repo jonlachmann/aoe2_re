@@ -5947,11 +5947,11 @@ struct Map531470 {
     unsigned char f8ece;       // +0x8ECE
 };
 struct World531470 { char pad_00[0x34]; Map531470* map_34; char pad_38[0x4c - 0x38]; class Player531470** players_4c; char pad_50[0x94 - 0x50]; short cur_94; };
-class Vis531470 { public: unsigned char Get_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"
 class Player531470 {
 public:
     char pad_00[0x88];
-    Vis531470* vis_88;         // +0x88
+    VisGrid* vis_88;         // +0x88
     World531470* world_8c;     // +0x8C
 };
 // W7-6: goto store/change labels with the store last, split e/v tests: 15.
