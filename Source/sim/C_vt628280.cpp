@@ -314,6 +314,10 @@ public:
 };
 // WIP: 47 instructions differ (was 52; permute: parenthesised Get_5EA420 negation and replaced return 0 with break in case 6 guard, equivalent to final return 0). Left: remaining register/scheduling differences.
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 9 -> 1: case 11 ends with `break` (shared final return 0); left: which SetState arm keeps the inline `xor al,al; ret` tail (6 vs 8).
+// blk-near 2026-12-18: 6 tries + guided_search, best blk 1 (baseline), no drop.
+// Left: shared return tail sits after SetState(8) (case7) vs orig after SetState(6) (case4 inner 1/2).
+// Tried case4 explicit return (1), case8 break (1), case7 goto done label (9), case7 return 0 (28),
+// inner switch case order swap (18), case7 condition operand swap (13).
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {

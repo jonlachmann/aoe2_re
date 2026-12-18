@@ -1080,6 +1080,9 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // with lea eax,[edx+-1] (w stays in edx). Tried (short)(1 + w), permute.
 #ifndef MATCHED_NATIVE
 // W5-04: short dl/dr locals, (short)(w + -1), -ul/-ur: no change (lea vs inc stays).
+// blk-near 2026-12-18: 4 tries + cached guided_search (no improvement), best blk 6 (baseline), no drop.
+// Tried pointer form (t + (short)(w+1))->elev (6), outer row loop as while (6), inner tile loop as while (6),
+// nested if splitting x < width - 1 from elev test (6).
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {

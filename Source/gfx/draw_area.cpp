@@ -838,6 +838,9 @@ extern int g_66c9b4;
 // 2026-12-17 ralog: #0 is split; the tail piece (def L932, prio 3) takes the
 // free edi, the head piece ebp. Six if/return spellings of the hr tail, an int
 // fx param, void* casts on trans/ColorKeyOn and `&&` without `!= 0`: no change.
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
+// Tried merging dual Blt fn_14 calls with ternary flags (29), rewriting hr tail with !hr || !Error (10),
+// removing dead initial l = 0 to cut a zero use (11: add order regressed, hoist stayed).
 WIP_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 {

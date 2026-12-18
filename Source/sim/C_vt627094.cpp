@@ -713,6 +713,9 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
 // x/y adds. Left: the hp block only (sy1/sy0 via dec edx vs the original's
 // lea eax,[edx-1] / lea edx,[eax-1], and the early `cmp hp,max`); `sx2 = sx1`
 // now 21, sy0 = by - 2 18, sy1 before sx1 10.
+// blk-near 2026-12-18: 2 tries, best blk 9 (baseline), no drop.
+// Left: hp block sy1/sy0 use dec edx vs orig lea eax,[edx-1]/lea edx,[eax-1], and early cmp hp,max.
+// Tried sy0 = sy1; sy0 -= 1 (9), invert hp==max and swap arms (90).
 #include "engine-late/V5D_List.hpp"
 #include "ui/T51E7F0Entry.hpp"
 extern int g_655bc0;

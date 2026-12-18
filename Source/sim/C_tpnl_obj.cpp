@@ -2045,6 +2045,9 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 }
 
 // WIP: 9 instructions differ (was 24; moved `u = obj_854` alias after the hp block, using obj_854 directly for object_state/hp). Left: obj_854/master_08 load registers (orig eax/ecx + edi copy; ours ecx/eax).
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
+// Tried alias u before b4==0x50 outer block (24), scoped master_08 pointer for b4 test (10),
+// alias u inside b4 block before object_state/hp (24).
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {

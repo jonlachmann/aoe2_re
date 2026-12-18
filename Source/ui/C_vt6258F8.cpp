@@ -283,6 +283,9 @@ public:
 // original loads field_960[i] into the dying &field_960[i] register, no rr pick).
 // Left: frame slots (orig `this` at 0x18 and the new-T4920Per temp at 0x1C, ours
 // swapped; spec[] below num[]) and one rr pick before the T4920Per args.
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
+// Tried scoped T4920Per* p around new expression (37), p only around following calls (37),
+// scoped loop counter ii for T4920Per loop (10, shifted diff from register roles to frame slots).
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {

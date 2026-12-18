@@ -1069,6 +1069,8 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // reloads y for `bottom_198 - y`; ours CSEs y (lea ecx,[edi+edx]; mov ecx,edx). Tried: hi + y,
 // named b/yy/sum/end locals, bottom < y+hi, hi = bottom; hi -= y, comma form, acc as double.
 // pickwhatif 2026-12-17: only rr cursor -1 at the clip `y + hi > bottom_198` (pick 3) matches: one rr pick fewer in that statement (pure count).
+// blk-near 2026-12-18: 1 try, best blk 4 (baseline), no drop.
+// Tried block-scoped int yv = y for bottom_198 - y clamp (4).
 WIP_FUNC(0x5AF320)
 int C_vt62C064::ColumnBars_5AF320(int col, int x)
 {

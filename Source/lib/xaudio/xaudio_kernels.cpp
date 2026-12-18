@@ -886,6 +886,9 @@ void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 // chosen synth into the dead `left` slot in both arms and reloads it (a separate local
 // homed there); a separate local here reshuffles left/right registers (106), so this
 // keeps `left = right`. `sb++, p++` in the for header fixed the pointer bump order.
+// blk-near 2026-12-18: 5 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
+// Tried tail inversion + arm swap (18), initialized scoped chosen local (58), default ch=0 then if left==0 (18),
+// swap else order ch then left (14), ternary ch split (19), self-assign left=left full arms (12).
 WIP_FUNC(0x5F8460)
 void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
 {
