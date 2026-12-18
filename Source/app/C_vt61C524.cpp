@@ -1763,12 +1763,7 @@ public:
     char pad_00[0xf8];
     W409600C* field_f8;           // +0xf8
 };
-class W409600 {
-public:
-    char pad_00[8];
-    W409600B* field_08;           // +0x08
-    int Get_529B60(short id);     // 0x529B60
-};
+#include "sim/C_vt627094.hpp"   // folded: W409600
 MATCH_FUNC(0x4095A0)
 C_vt61D2C0* C_vt61D2C0::Init_4095A0(int a1, int a2, int a3)
 {
@@ -1836,11 +1831,11 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
     if (idx == -1)
         this->task_30 = 0;
     else
-        this->task_30 = ((W409600*)this->actor_08)->field_08->field_f8->field_04[idx];
+        this->task_30 = ((W409600B*)((C_vt627094*)this->actor_08)->master_08)->field_f8->field_04[idx];
     sub_4BE980(fd, (char*)&this->field_3c, 1);
     this->subActions_34->Load_4057F0(fd);
     sub_4BE980(fd, (char*)&idx, 2);
-    this->field_38 = ((W409600*)this->actor_08)->Get_529B60(idx);
+    this->field_38 = ((C_vt627094*)this->actor_08)->Get_529B60(idx);
     return 1;
 }
 
