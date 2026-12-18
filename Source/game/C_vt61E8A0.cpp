@@ -495,14 +495,7 @@ void C_vt61E8A0::Poll_43A720()
 // (0x00..0x1F); kind 0x1B is chat: a cheat/message line goes to the world
 // (+0xF0); outside single player (or with the +0xA2 player type) a plain
 // chat line only reseeds rand.
-class TComm43A750 {
-public:
-    int IsHost_42D490();
-    void M_4256A0(int a1);
-    void CloseGameScreens_431DA0(int a1, int a2, int player);
-    void SaveMultiplayerGameHeader_4322F0(char* name, int valid);
-    void SetSaveChecksums_4329C0(int v);
-};
+#include "game/C_global_66451C.hpp"
 class TWorld43A750 {
 public:
     virtual void w00(); virtual void w04(); virtual void w08(); virtual void w0C(); virtual void w10(); virtual void w14();
@@ -535,22 +528,22 @@ void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
             break;
         }
         if (!cmd[1]) {
-            if (((TComm43A750*)comm_25c0)->IsHost_42D490() && !cmd[1])
-                ((TComm43A750*)comm_25c0)->M_4256A0(0);
+            if (((C_global_66451C*)comm_25c0)->IsHost_42D490() && !cmd[1])
+                ((C_global_66451C*)comm_25c0)->M_4256A0(0);
             char text[0x104];
             strcpy(text, (char*)cmd + 3);
             int ok = ((TWorld43A750*)world_04)->Chat_F0(text, 2, 0);
-            ((TComm43A750*)comm_25c0)->SetSaveChecksums_4329C0(*(int*)(cmd + 0x108));
+            ((C_global_66451C*)comm_25c0)->SetSaveChecksums_4329C0(*(int*)(cmd + 0x108));
             if (ok) {
-                ((TComm43A750*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(text, 1);
+                ((C_global_66451C*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(text, 1);
                 break;
             }
-            ((TComm43A750*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
+            ((C_global_66451C*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
             C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
             if (scr)
                 scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
         } else
-            ((TComm43A750*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
+            ((C_global_66451C*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;
     case 0:
         DoOrder_43AB50(cmd);
