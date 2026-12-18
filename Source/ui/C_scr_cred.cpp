@@ -58,14 +58,11 @@ C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, 
     }
 }
 
-class Td4d6a40 {
-public:
-    void Other_4d6a40();
-};
+#include "ui/C_scr_cred.hpp"
 MATCH_FUNC(0x4D6A20)
 C_scr_cred* C_scr_cred::D_4D6A20(int flags)
 {
-    ((Td4d6a40*)this)->Other_4d6a40();
+    (this)->Dtor_4D6A40();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
