@@ -34,7 +34,7 @@ C_vt623B20* C_vt623B20::Init_4CAE20(int a1, int a2, void* src)
     Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623b20;
     memcpy((char*)this + 0x38, src, 0x5cf * 4);
-    *(float*)((char*)this + 0x24) = 2.0f;
+    this->field_24 = 2.0f;
     return this;
 }
 #pragma function(memcpy)
