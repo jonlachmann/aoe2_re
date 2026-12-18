@@ -804,7 +804,7 @@ char* C_global_66451C::Stats_4270D0()
     g_664F20[0] = 0;
     ((Sprintf7Fn_4270D0)sub_5FCE14)(g_664F20, "%ld,%ld,%ld,%ld,%ld",
         (int)*(float*)((char*)this + 0x10f4), (int)*(float*)((char*)this + 0x10f0),
-        *(int*)((char*)this + 0x4728), g_665344, *(int*)((char*)this + 0x47c0));
+        this->f_4728, g_665344, *(int*)((char*)this + 0x47c0));
     return g_664F20;
 }
 #endif
@@ -3888,7 +3888,7 @@ char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
     ((Sprintf8_42D6C0)sub_5FCE14)(g_6646e0[0], "P%d T#%6ld [%.7s] %s, TX: %0.1f, RX: %0.1f, RESTX: %ld, ResentToOther %d",
                                   me_10e0, turn_10c8, tag, ReadyString_42D4B0(),
                                   *(float*)&field_10f4, *(float*)&field_10f0,
-                                  *(int*)((char*)this + 0x46ec), field_132c);
+                                  this->f_46ec, field_132c);
     ((Sprintf2s_42D6C0)sub_5FCE14)(g_6646e0[1], "%s - highMissed=%ld",
                                    (char*)turnTiming_15f8->LatencyText_438950(), field_47c0 * 10);
     ((Sprintf2d_42D6C0)sub_5FCE14)(g_6646e0[4], "Speed Adjusts=%d %s",
@@ -5463,7 +5463,7 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
     int r = sub_5FE04F(recvFile_17e4, b->data_c, b->len_4);
     recvPos_17f8 += b->len_4;
     if (r == -1) {
-        if (*(int*)((char*)this + 0x17f4) == 1)
+        if (this->f_17f4 == 1)
             ((Sprintf2Fn_4302F0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, (char*)this + 0x1654);
         else
             ((Sprintf0Fn_4302F0)sub_5FCE14)(path, (char*)this + 0x1654);
@@ -5485,16 +5485,16 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
     ack.type_0 = '^';
     ack.kind_1 = '3';
     FastSend_427550(dpId_1e44[1], (char*)&ack, 12, 0, 0, 1);
-    if (*(int*)((char*)this + 0x17f4) == 2)
+    if (this->f_17f4 == 2)
         field_26a4 = 0;
-    if (*(int*)((char*)this + 0x17f4) == 1) {
+    if (this->f_17f4 == 1) {
         field_352c = 0;
         PostNotify_428460(0x17c7);
     }
     PostToWindow_428470(0x17aa, me_10e0);
     ((Log3Fn_4302F0)sub_4378C0)(log_160c, 3, "Done receiving file.");
-    ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "Filetype == %d", *(int*)((char*)this + 0x17f4));
-    if (*(int*)((char*)this + 0x17f4) == 2) {
+    ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "Filetype == %d", this->f_17f4);
+    if (this->f_17f4 == 2) {
         strcpy(name, "multsave.tmp");
         strcpy(path, (char*)this + 0x1654);
         if (g_6645c4->GetB44_421730()) {
@@ -5535,7 +5535,7 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
         if (sub_5FF460(src, dst))
             ((T4302F0Store*)g_66450c)->Delete_439A70(text_26cc);
         if (n != -1) {
-            saveChecksum_20f8 = *(int*)((char*)this + 0x17f0);
+            saveChecksum_20f8 = this->f_17f0;
             SaveMultiplayerGameHeader_4322F0(path, 0);
             return;
         }
