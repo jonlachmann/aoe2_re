@@ -176,7 +176,7 @@ void C_vt62C47C::M_5C13A0(int v)
 {
     this->f5224 = v;
     if (v != 4)
-        *(unsigned char*)((char*)this + 0xc) = 1;
+        this->f_c = 1;
 }
 
 MATCH_FUNC(0x5C13C0)
