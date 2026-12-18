@@ -267,14 +267,11 @@ void C_vt61DA40::M_41A3F0(int a, int b, int c)
 
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 extern void __cdecl sub_5F90B0(void* p);
-class Td41a150 {
-public:
-    void Other_41a150();
-};
+#include "app/C_cluster_41A150.hpp"
 MATCH_FUNC(0x45D0F0)
 C_vt61DA40* C_vt61DA40::D_45D0F0(int flags)
 {
-    ((Td41a150*)this)->Other_41a150();
+    ((C_cluster_41A150*)this)->M_41A150();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
