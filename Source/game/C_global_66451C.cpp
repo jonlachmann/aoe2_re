@@ -26,8 +26,8 @@ void C_global_66451C::M_425490()
 MATCH_FUNC(0x4254D0)
 void C_global_66451C::M_4254D0()
 {
-    if (*(int*)((char*)this + 0x1528) == 0)
-        *(int*)((char*)this + 0x1528) = 1;
+    if (this->field_1528 == 0)
+        this->field_1528 = 1;
 }
 
 // 0x4254F0 — close the +0x1650 dialog when +0x1528 is set, then 0x430A70.
@@ -1126,16 +1126,16 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
                                                     i * 2000 + 1);
                         }
                     }
-                    *(int*)((char*)this + 0x1d9c) = me_10e0 * 2000 + 1;
+                    this->mySerial_1d9c = me_10e0 * 2000 + 1;
                     ((L3_427600)sub_4378C0)(g_669558, "Set my serial number to %d",
-                                            *(int*)((char*)this + 0x1d9c));
+                                            this->mySerial_1d9c);
                     PostNotify_428460(0x17ae);
                     PostNotify_428460(0x17af);
                 }
-                if (!field_200c && !*(int*)((char*)this + 0x1d9c) && me_10e0) {
-                    *(int*)((char*)this + 0x1d9c) = me_10e0 * 2000 + 1;
+                if (!field_200c && !this->mySerial_1d9c && me_10e0) {
+                    this->mySerial_1d9c = me_10e0 * 2000 + 1;
                     ((L3_427600)sub_4378C0)(g_669558, "Serial # was 0, setting my serial number to %d",
-                                            *(int*)((char*)this + 0x1d9c));
+                                            this->mySerial_1d9c);
                 }
                 UpdateAllPlayers_42F0E0();
             }
@@ -1542,12 +1542,12 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
 
 // 0x428AA0 — record player's stop turn (+0x13BC), telling the open
 // close-game dialog (state 4) first.
-class T428AA0Dlg { public: void SetVote_45C2F0(int player, int state); };
+#include "gfx/C_vt6203EC.hpp"
 MATCH_FUNC(0x428AA0)
 void C_global_66451C::SetStopTurn_428AA0(int player, int turn)
 {
     if (closeDlg_206c)
-        ((T428AA0Dlg*)(char*)closeDlg_206c)->SetVote_45C2F0(player, 4);
+        ((C_vt6203EC*)(char*)closeDlg_206c)->SetVote_45C2F0(player, 4);
     stopTurn_13bc[player] = turn;
 }
 
@@ -1593,7 +1593,7 @@ void C_global_66451C::CheckPlayerStopTurn_428AF0(int turn)
 MATCH_FUNC(0x428C10)
 void C_global_66451C::Clear1E30_428C10()
 {
-    *(unsigned char*)((char*)this + 0x1e30) = 0x0;
+    this->sharedDirty_1e30 = 0x0;
 }
 
 #ifndef MATCHED_NATIVE
@@ -2586,7 +2586,7 @@ int C_global_66451C::RxGtdAck_42B280(int id, int player)
         ((Log2Fn_42B280)sub_4378C0)(g_669558, "!RGEGTD RxAck");
         return 0;
     }
-    *(int*)((char*)this + 0x1dd4) = 0;
+    this->field_1dd4 = 0;
     for (unsigned int i = 0; i <= 501; i++)
     {
         if ((i + rows_1DD8)->field_4 == id && (i + rows_1DD8)->field_4 != 0)
@@ -2793,7 +2793,7 @@ int C_global_66451C::ResendSerial_42B7B0(unsigned int ser, int player)
         ((Log4Fn_42B7B0)sub_4378C0)(g_669558, "+++ Did not have requested Ser#%d for P#%d ", ser, player);
         Msg42B7B0 m;
         m.id = 0x59;
-        m.ser = *(int*)((char*)this + 0x1d9c) - 1;
+        m.ser = this->mySerial_1d9c - 1;
         FastSend_427550(dpId_1e44[player], (char*)&m, 8, 0, 0, 1);
         ClearGtdAcks_42AF60(player);
     }
@@ -3133,7 +3133,7 @@ void C_global_66451C::Clear_42C270()
 MATCH_FUNC(0x42C290)
 int C_global_66451C::UpdateSessionStatus_42C290()
 {
-    return *(int*)((char*)this + 0x12d4) = SessionStatus_42D0D0();
+    return this->sessionStatus_12d4 = SessionStatus_42D0D0();
 }
 
 // 0x42C2A0 — unlink one session level: log the status (+0x12D4), undo what
@@ -3610,7 +3610,7 @@ void C_global_66451C::ResetPingTimes_42D1D0()
 MATCH_FUNC(0x42D210)
 int C_global_66451C::IsPaused_42D210()
 {
-    return *(int*)((char*)this + 0x1e38) == 4;
+    return this->programState_1e38 == 4;
 }
 
 #ifndef MATCHED_NATIVE
@@ -3657,7 +3657,7 @@ void C_global_66451C::SendPause_42D2A0(int a1)
 MATCH_FUNC(0x42D2E0)
 int C_global_66451C::TogglePause_42D2E0()
 {
-    if (*(int*)((char*)this + 0x12a0))
+    if (this->field_12a0)
         return 0;
     if (IsPaused_42D210())
     {
@@ -3923,9 +3923,9 @@ MATCH_FUNC(0x42DB70)
 int C_global_66451C::PlayerName_42DB70(int player)
 {
     unsigned index = (unsigned)player;
-    if (index > *(unsigned short*)((char*)this + 0x12d8))
+    if (index > this->count_12d8)
         return 0;
-    if (index == *(int*)((char*)this + 0x10e0))
+    if (index == this->me_10e0)
         return (int)((char*)this + 0x10f8);
     return (int)(*(int*)((char*)this + 0x12c8) + (index << 7));
 }
@@ -3972,8 +3972,8 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
     char* formal;
     unsigned long desc[0x14];
     C_lobby_433550* lobby;
-    *(int*)((char*)this + 0x3528) = 0;
-    *(int*)((char*)this + 0x3524) = 1;
+    this->field_3528 = 0;
+    this->field_3524 = 1;
     for (unsigned int i = 1; i <= count_12d8; i++)
         time_34fc[i] = timeGetTime();
     dp = 0;
@@ -4010,15 +4010,15 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
             hostPlayer_2008 = 1;
             dpId_1e44[me_10e0] = g_665348;
             playerState_1fb4[me_10e0] = 2;
-            *(int*)((char*)this + 0x20) = 1;
+            this->field_20 = 1;
             programState_1e38 = 3;
             SetRandomSeed_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
-            *(int*)((char*)this + 0x1d9c) = 0x7d1;
+            this->mySerial_1d9c = 0x7d1;
         } else
             ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby Launched Join.");
         UpdateAllPlayers_42F0E0();
     }
-    *(int*)((char*)this + 0x1310) = r;
+    this->field_1310 = r;
     ((C_lobby_433550*)(S434530*)lobby_15f0)->RequestPresets_434570();
     return r;
 }
@@ -4199,7 +4199,7 @@ void C_global_66451C::SetName_42E360(int id, char* name)
 MATCH_FUNC(0x42E3D0)
 void C_global_66451C::SetWindow_42E3D0(int v)
 {
-    *(int*)((char*)this + 0x130c) = v;
+    this->hwnd_130c = v;
 }
 
 #ifndef MATCHED_NATIVE
@@ -4382,17 +4382,17 @@ class T42E730Fmt { public: void M_438FA0(int* dst, int src); };
 MATCH_FUNC(0x42E730)
 long C_global_66451C::HostSession_42E730(int a1, int a2, int a3)
 {
-    *(int*)((char*)this + 0x3528) = 0;
-    *(int*)((char*)this + 0x3524) = 1;
+    this->field_3528 = 0;
+    this->field_3524 = 1;
     ((T42E730Fmt*)g_66450c)->M_438FA0(block_1ff0, a1);
     *(int*)((char*)this + 0x2000) = a2;
     for (int i = 0; i < 10; i++)
         savedPos_2014[i] = 0xe;
     multiplayer_10e4 = 1;
-    *(int*)((char*)this + 0x20) = 0;
+    this->field_20 = 0;
     cmdTurnOffset_1e70 = 2;
     turn_10c8 = 4;
-    *(int*)((char*)this + 0x1e3c) = 4;
+    this->field_1e3c = 4;
     chatLog_18->ClearLines_422D00();
     long hr = CreateDirectPlay_42E650();
     errors_1604->ReportError_424C20(hr, "DPCreateConv");
@@ -4428,9 +4428,9 @@ long C_global_66451C::HostSession_42E730(int a1, int a2, int a3)
     hostPlayer_2008 = 1;
     dpId_1e44[me_10e0] = g_665348;
     playerState_1fb4[me_10e0] = 2;
-    *(int*)((char*)this + 0x20) = 1;
+    this->field_20 = 1;
     programState_1e38 = 3;
-    *(int*)((char*)this + 0x1d9c) = 0x7d1;
+    this->mySerial_1d9c = 0x7d1;
     UpdateAllPlayers_42F0E0();
     return 0;
 }
@@ -4524,10 +4524,10 @@ void C_global_66451C::M_42EC50(int host, int a2)
 {
     chatLog_18->ClearLines_422D00();
     multiplayer_10e4 = 1;
-    *(int*)((char*)this + 0x20) = 0;
+    this->field_20 = 0;
     isHost_1c = 0;
-    *(int*)((char*)this + 0x14ac) = 0;
-    *(int*)((char*)this + 0x1d9c) = 0;
+    this->field_14ac = 0;
+    this->mySerial_1d9c = 0;
     if (a2)
     {
         LobbyConnect_42E3E0(a2);
@@ -4557,17 +4557,17 @@ int C_global_66451C::JoinSession_42ECB0(TCommGuid* inst)
         ((Log2Fn_42ECB0)sub_4378C0)(g_669558, "JMPG: Create w/no valid glpIDC");
         return 1;
     }
-    *(int*)((char*)this + 0x3528) = 0;
+    this->field_3528 = 0;
     Desc42E730 desc;
     for (int k = 0; k < 0x14; k++)
         ((unsigned long*)&desc)[k] = 0;
-    *(int*)((char*)this + 0x3524) = 1;
+    this->field_3524 = 1;
     for (unsigned int i = 1; i <= count_12d8; i++)
         time_34fc[i] = timeGetTime();
     desc.size = 0x50;
     *(TCommGuid*)guid_12fc = *inst;
     isHost_1c = 0;
-    *(int*)((char*)this + 0x14ac) = 0;
+    this->field_14ac = 0;
     desc.inst = *inst;
     desc.app = *(TCommGuid*)((char*)this + 0x12ec);
     ((Log3Fn_42ECB0)sub_4378C0)(g_669558, "Open session for JOIN  (Session Data1=%ld) ",
@@ -4617,7 +4617,7 @@ void C_global_66451C::StartGameSession_42EE70()
             ((Log4Fn_42EE70)sub_4378C0)(g_669558, "Set expected ser# for player %d to %d", i, i * 2000 + 1);
         }
     }
-    *(int*)((char*)this + 0x1d9c) = me_10e0 * 2000 + 1;
+    this->mySerial_1d9c = me_10e0 * 2000 + 1;
     ((Log3Fn_42EE70)sub_4378C0)(g_669558, "HOST Set own serial to =%d", me_10e0 * 2000 + 1);
     SendSharedData_428C20(1, 1);
     M_4254D0();
@@ -5271,14 +5271,11 @@ int C_global_66451C::SendZoneMessage_42FC30(void* data, unsigned int len)
 }
 
 // 0x42FD00 — forward a1 to the +0x15F8 object (0x438EB0).
-class T438EB0 {
-public:
-    void Other_438EB0(int a1);
-};
+#include "types/game/C_global_669558.h"
 MATCH_FUNC(0x42FD00)
 void C_global_66451C::M_42FD00(int a1)
 {
-    (*(T438EB0**)((char*)this + 0x15f8))->Other_438EB0(a1);
+    (*(C_global_669558**)((char*)this + 0x15f8))->Other_438EB0(a1);
 }
 
 // ---- file transfer (receive side): window of 8 R3658Row blocks ----
@@ -6337,9 +6334,9 @@ void C_global_66451C::M_431F50(char* name, int checksum)
 MATCH_FUNC(0x432040)
 int C_global_66451C::M_432040()
 {
-    if (*(int*)((char*)this + 0x10e8) != 0)
+    if (this->field_10e8 != 0)
         return 0;
-    return *(int*)((char*)this + 0x10e4);
+    return this->multiplayer_10e4;
 }
 
 MATCH_FUNC(0x432060)
@@ -6599,9 +6596,9 @@ void C_global_66451C::M_4328E0(int flag)
         return;
     }
     if (flag)
-        ((Sprintf3Fn_4328E0)sub_5FCE14)(buf, "%iY", *(int*)((char*)this + 0x2c40));
+        ((Sprintf3Fn_4328E0)sub_5FCE14)(buf, "%iY", this->mySlot_2c40);
     else
-        ((Sprintf3Fn_4328E0)sub_5FCE14)(buf, "%iN", *(int*)((char*)this + 0x2c40));
+        ((Sprintf3Fn_4328E0)sub_5FCE14)(buf, "%iN", this->mySlot_2c40);
     M_42E2C0(buf);
     Set26A4_432B60(flag);
 }
@@ -6756,7 +6753,7 @@ void C_global_66451C::M_432CC0(char* name)
     {
         for (unsigned int i = 1; i <= count_12d8; i++)
             Set_432B30(i, 1);
-        *(int*)((char*)this + 0x3528) = 1;
+        this->field_3528 = 1;
         strcpy(text_1c6c, name);
     }
 }
