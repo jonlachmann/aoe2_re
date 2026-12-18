@@ -1965,9 +1965,9 @@ __int16 C_pnl_lst::RowAt_4B5DD0(int a2, int a3)
     int v3 = this->field_19c;
     int v4;
     if (v3 == 0)
-        v4 = *(int*)((char*)this + 0x158);
+        v4 = this->field_158;
     else
-        v4 = *(int*)((char*)this + 0x158) + 2 * v3 - 1;
+        v4 = this->field_158 + 2 * v3 - 1;
     int v5 = this->topLine_100
         + (a3 - this->borderWidth_198 - this->y_10 - v3) / v4;
     if (*(unsigned char*)GetLineText_11C(v5) == 0)
