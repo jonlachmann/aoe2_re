@@ -280,9 +280,9 @@ void C_cluster_525610::Set_525870(int unused)
 // the facing's three cue sounds (+0x44) whose frame lies in the range. Pan
 // and volume come from the unit (0x52C240) when there is one.
 #include "ui/C_cluster_51FB60.hpp"
-class T525880Unit { public: char Pan_52C240(int* pan, int* vol); };
+#include "sim/C_vt627094.hpp"   // folded: T525880Unit
 MATCH_FUNC(0x525880)
-void C_cluster_525610::Sound_525880(short from, short to, short facing, T525880Unit* u, int pan, int vol)
+void C_cluster_525610::Sound_525880(short from, short to, short facing, C_vt627094* u, int pan, int vol)
 {
     if (facing >= count_60)
         facing = 0;
@@ -290,7 +290,7 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, T525880U
         return;
     if (pal_3c && (from == 0 || (to < from && to != 0))) {
         if (u) {
-            if (u->Pan_52C240(&pan, &vol))
+            if (u->SoundPos_52C240(&pan, &vol))
                 ((C_cluster_51FB60*)pal_3c)->Play_51FF10(2, pan, vol, -1, -1);
         } else
             ((C_cluster_51FB60*)pal_3c)->Play_51FF10(2, pan, vol, -1, -1);
@@ -304,7 +304,7 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, T525880U
                 return;
             if (v >= from && v < to) {
                 if (u) {
-                    if (u->Pan_52C240(&pan, &vol))
+                    if (u->SoundPos_52C240(&pan, &vol))
                         ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
                 } else
                     ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, 0, 0, -1, -1);
@@ -317,7 +317,7 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, T525880U
                 return;
             if (v >= from || v < to) {
                 if (u) {
-                    if (u->Pan_52C240(&pan, &vol))
+                    if (u->SoundPos_52C240(&pan, &vol))
                         ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
                 } else
                     ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
