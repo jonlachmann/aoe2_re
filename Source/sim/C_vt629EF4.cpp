@@ -407,7 +407,7 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
         if (field_30 == -1)
             break;
         if (field_28 != -1)
-            V_10(unit_04->id_04, field_28, field_34, -1, *(int*)&field_3c, *(int*)&field_40, *(int*)&field_44, *(int*)&field_48, 0, 0, field_2c);
+            V_10(unit_04->id_04, field_28, field_34, -1, field_3c, field_40, field_44, field_48, 0, 0, field_2c);
         T62A544U* u = unit_04;
         float x = (float)(rand_5FCA45() % 8) + (u->x_38 - 4.0f);
         if (x == u->x_38) {

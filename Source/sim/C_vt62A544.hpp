@@ -12,7 +12,7 @@ struct S62A544Pt { int x, y, z; };
 class C_vt62A544 {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
-    virtual void V_10(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k);   // +0x10
+    virtual void V_10(int a, int b, int c, int d, float e, float f, float g, float h, int i, int j, int k);   // +0x10
     virtual void m_14(); virtual void m_18(); virtual void m_1C();
     virtual void V_20(float x, float y, int f);                   // +0x20
     virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
