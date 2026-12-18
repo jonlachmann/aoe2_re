@@ -1570,6 +1570,8 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 #ifndef MATCHED_NATIVE
 // WIP: 56 instructions differ (was 60; permute: field pointer fp1 = &unit_04->state_48, do-while->while(1)+break, ternary->if for phase, ++n; cleaned formatting/parens). Left: remaining register/scheduling differences.
 // logic-check 2026-12-16: imms 0x1b0 vs 0x1ac = codegen: frame size, ours one dword slot fewer
+// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
+// swapped cur/t decl order (69), function-scope o (56), removed fp1 local (56).
 WIP_FUNC(0x415160)
 int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
