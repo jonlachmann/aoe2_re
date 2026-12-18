@@ -96,7 +96,9 @@ public:
         f_124 = 0;
     }
     char pad_04[0xa8 - 4];
-    int f_a8, f_ac, f_b0, f_b4, f_b8, f_bc;   // +0xA8..+0xBC
+    int f_a8, f_ac, f_b0, f_b4;               // +0xA8..+0xB4
+    float f_b8;                               // +0xB8 facing angle (0x48C240 fst)
+    int f_bc;                                 // +0xBC
     char f_c0;                                // +0xC0
     char pad_c1[3];
     int f_c4, f_c8;                           // +0xC4/+0xC8
