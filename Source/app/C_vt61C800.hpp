@@ -16,18 +16,7 @@ public:
     int fc8;                      // +0xC8
 };
 class T61C800Sub;
-class T61C800Unit {
-public:
-    T61C800_PAD16(a)              // +0x00..+0x3C
-    virtual void M_40(int v);     // +0x40
-    T61C800_PAD16(b) T61C800_PAD16(c) T61C800_PAD16(d) T61C800_PAD16(e)
-    T61C800_PAD4(f) T61C800_PAD4(g)  // +0x44..+0x16C
-    virtual void h0(); virtual void h1(); virtual void h2();
-    virtual void M_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
-    int id_04;                    // +0x04
-    T61C800Master* master_08;     // +0x08
-    T61C800Sub* Get_52BDA0();
-};
+#include "sim/C_vt627094.hpp"   // folded: T61C800Unit
 class T61C800Sub {
 public:
     int Get_5BF820();
@@ -35,7 +24,7 @@ public:
 class T61C800Target { public: char pad_00[0x34]; int f34; };
 class T61C800Move {               // 0x44-byte move action, ctor 0x4073F0
 public:
-    T61C800Move(T61C800Unit* u, float x, float y, float z, int a5, int a6);
+    T61C800Move(C_vt627094* u, float x, float y, float z, int a5, int a6);
     void SetByte_409E10(int v);
     char pad_00[0x44];
 };
@@ -76,7 +65,7 @@ public:
 
     short type_04;                // +0x04 action type (4)
     char pad_06[2];
-    T61C800Unit* unit_08;         // +0x08
+    C_vt627094* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[0x20 - 0x0d];
     float targetX_20;               // +0x20

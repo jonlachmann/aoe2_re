@@ -79,14 +79,14 @@ void C_vt61C800::SetState_403A40(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x202, 0x25d, 0, 0);
+        unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x202, 0x25d, 0, 0);
     case 1:
     case 13:
     case 14:
-        unit_08->M_40(unit_08->master_08->f18);
+        unit_08->SetGraphic_52A380(((T61C800Master*)unit_08->master_08)->f18);
         break;
     case 2:
-        unit_08->M_40(unit_08->master_08->f18);
+        unit_08->SetGraphic_52A380(((T61C800Master*)unit_08->master_08)->f18);
         M_54(0);
         M_58(0);
         targetX_20 = -1.0f;
@@ -98,7 +98,7 @@ void C_vt61C800::SetState_403A40(unsigned char s)
         if (target_30 && target_30->f34)
             a = target_30->f34;
         else
-            a = unit_08->master_08->fc8;
+            a = ((T61C800Master*)unit_08->master_08)->fc8;
         T61C800Move* m = new T61C800Move(unit_08, targetX_20, targetY_24, targetZ_28, 0, a);
         if (m == 0) {
             Vat_5C(0xd);
@@ -120,7 +120,7 @@ char C_vt61C800::Update_403BD0()
 #ifndef MATCHED_NATIVE
     switch (state_0c) {
     case 13: {
-        unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1f9, unit_08->Get_52BDA0()->Get_5BF820(), 0, 0);
+        unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, ((T61C800Sub*)unit_08->GetAI_52BDA0())->Get_5BF820(), 0, 0);
         Vat_5C(2);
         return 3;
     }
