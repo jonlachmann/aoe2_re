@@ -29,10 +29,7 @@ C_pnl_txt* C_pnl_txt::D_4BA0E0(int flags)
 // As in 0x4A2C00, the vtable store must be compiler-emitted ahead of the EH
 // state store, so under VC6 a local vptr-carrying base (dtor = 0x4A03B0) is used.
 extern int (__stdcall *g_61C098)(void* a1);
-class T4BD5F0Owner {
-public:
-    void ClearLines_4BD5F0();
-};
+#include "ui/C_pnl_inp.hpp"
 #ifndef MATCHED_NATIVE
 class B4BA100 {
 public:
@@ -64,7 +61,7 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 #ifdef MATCHED_NATIVE
     *(int*)((char*)this + 0) = 0x623318;
 #endif
-    ((T4BD5F0Owner*)this)->ClearLines_4BD5F0();
+    ((C_pnl_inp*)this)->ClearLines_4BD5F0();
     if (field_15c != 0)
     {
         delete (T51E7F0Entry*)(long)field_15c;
