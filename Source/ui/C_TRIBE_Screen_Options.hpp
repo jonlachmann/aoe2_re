@@ -22,9 +22,18 @@ public:
     char pad_484[0x7e4 - 0x484];
     int mode_7e4;                // +0x7E4 mode (1: return to the 0x64E3BC screen)
     unsigned char waitingForKey_7e8;      // +0x7E8 caret blink enabled
-    char pad_7e9[0x81c - 0x7e9];
+    char pad_7E9[0x3];
+    C_vt621F6C *title_7ec;  // +0x7EC aka field_7ec
+    C_vt621F6C *info_7f0;  // +0x7F0 aka field_7f0
+    C_vt621F6C *f_7f4;  // +0x7F4 aka field_7f4
+    C_vt621F6C *f_7f8;  // +0x7F8 aka field_7f8
+    C_vt621F6C *btn_7fc[5];  // +0x7FC aka field_7fc
+    C_vt621F6C *f_810;  // +0x810 aka field_810
+    C_vt621F6C *f_814;  // +0x814 aka field_814
+    C_vt621F6C *group_lbl_818;  // +0x818 aka field_818
     C_pnl_lst* groupList_81c;         // +0x81C hotkey list
-    char pad_820[0x828 - 0x820];
+    C_vt621F6C *group_bar_820;  // +0x820 aka field_820
+    C_vt621F6C *key_lbl_824;  // +0x824 aka field_824
     T503FE0Txt* keyList_828;        // +0x828 text panel with the caret
     char pad_82c[0x830 - 0x82c];
     C_vt621F6C* reactivatePanel_830;        // +0x830 panel re-activated after a rebind
