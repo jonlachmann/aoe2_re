@@ -388,7 +388,7 @@ char C_vt61DDB0::M_41AC30(int id)
 // guest pointer in an int field, so the bodies are guest-only.
 #ifndef MATCHED_NATIVE
 class T526430 { public: char MinType_526430(); };
-class T5267D0 { public: int Small_5267D0(); };
+#include "sim/C_cluster_525610.hpp"
 MATCH_FUNC(0x41B000)
 unsigned char T41AAC0::M_41B000()
 {
@@ -401,7 +401,7 @@ MATCH_FUNC(0x41B010)
 int T41AAC0::M_41B010()
 {
     if (id_04)
-        return ((T5267D0*)id_04)->Small_5267D0();
+        return ((C_cluster_525610*)id_04)->Small_5267D0();
     return 0;
 }
 #endif
