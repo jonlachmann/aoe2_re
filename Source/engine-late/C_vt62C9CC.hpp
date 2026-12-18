@@ -16,41 +16,11 @@ public:
     virtual void Vt_2(int a, int b, int c, int d);
 };
 
-class C_vt62C9CC {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vat_34(int v);
-
-    char pad_04[0x29 - 0x04];
-    char game_state_29;                // +0x29
-    char pad_2A[0x34 - 0x2A];
-    T5E3BE0Sub* map_34;         // +0x34, subobject dispatched by 0x5E3BE0
-
-    char Get_5E68D0();
-    void M_5E4380(int arg);
-    void M_5E3BE0(int a, int b, int c, int d);
-    C_vt62C9CC* D_5C8770(int flags);   // 0x5C8770 scalar deleting dtor
-    int Set_5CF950(int x, int y);
-    int Get_5CF980(int index);
-};
 
 // The real 0x62C9CC class is the derived (tribe) game world: its vtable
 // overrides slots of the base world C_vt62D238 (0x62D238) with bodies in the
 // 0x5C8xxx..0x5CFxxx sim region (the 0x5E3xxx..0x5EAxxx slots it shares are
-// base-world methods). C_vt62C9CC above is an older standalone view of
-// base-world slots; the overrides live here, derived from the real base.
+// base-world methods, declared in C_vt62D238).
 #include "C_vt62D238.hpp"
 
 class C_TribeWorld : public C_vt62D238 {
@@ -133,6 +103,10 @@ public:
     void Load_5CEFB0(int fd, int a2, int ver);           // slot +0xAC
     void Save_5C92D0(int fd, int a2);                    // slot +0x70
     char Update_5CC990();                                // 0x5CC990 victory countdowns, then 0x5E68E0
+
+    C_TribeWorld* D_5C8770(int flags);                  // 0x5C8770 scalar deleting dtor
+    int Set_5CF950(int x, int y);                        // 0x5CF950 team byte of player x (+0x28A + x)
+    int Get_5CF980(int index);                           // 0x5CF980
 
     int zone_sent_2a4;                                   // +0x2A4 zone score sent (0x5CD6B0)
 };

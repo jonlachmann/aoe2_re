@@ -729,7 +729,7 @@ void C_scr_ach::ShowPage_4D0D60(int page)
     for (i = 1; i < n; i++)
     {
         rows_a30[i - 1].score = ACH_WORLD()->Score_5CF6E0(i);
-        p = ((C_vt62C9CC*)ACH_WORLD())->Get_5CF980(i);
+        p = ((C_TribeWorld*)ACH_WORLD())->Get_5CF980(i);
         rows_a30[i - 1].team = p;
         if (p > 1)
         {
@@ -1123,7 +1123,7 @@ void C_scr_ach::Draw_4D2900()
                 if (pl && pl->color_158)
                 {
                     color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_158->index_4, 0);
-                    int team = ((C_vt62C9CC*)g_6645c4->world_41C)->Get_5CF980(i);
+                    int team = ((C_TribeWorld*)g_6645c4->world_41C)->Get_5CF980(i);
                     if (team > 1 && team <= 5)
                         team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
                     else

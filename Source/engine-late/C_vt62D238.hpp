@@ -286,5 +286,8 @@ public:
     unsigned wait_ms_1ec;                     // +0x1EC
     unsigned stop_time_1f0;                   // +0x1F0
     C_vt62D238* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
+    char Get_5E68D0();                 // 0x5E68D0 game_state_29
+    void M_5E4380(int arg);            // 0x5E4380 slot +0x34 with arg
+    void M_5E3BE0(int a, int b, int c, int d);   // 0x5E3BE0 map_34 slot +0x08
     void M_5E7CB0(int a1);
 };

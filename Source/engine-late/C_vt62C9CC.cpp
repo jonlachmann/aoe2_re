@@ -198,7 +198,7 @@ public:
     void Other_5c8790();
 };
 MATCH_FUNC(0x5C8770)
-C_vt62C9CC* C_vt62C9CC::D_5C8770(int flags)
+C_TribeWorld* C_TribeWorld::D_5C8770(int flags)
 {
     ((Td5c8790*)this)->Other_5c8790();
     if (flags & 1)
@@ -3060,7 +3060,7 @@ int C_TribeWorld::TeamLeader_5CF750(short id)
     int unique = 1;
     if (id <= 0 || id >= player_count_48 || !players_4c[id])
         return 0;
-    short team = (short)((C_vt62C9CC*)this)->Get_5CF980(id);
+    short team = (short)Get_5CF980(id);
     if (team <= 1)
         return 0;
     int score = Score_5CF6E0(id);
@@ -3068,7 +3068,7 @@ int C_TribeWorld::TeamLeader_5CF750(short id)
     if (score <= 0)
         return 0;
     for (short i = 1; i < player_count_48; i++) {
-        if ((short)((C_vt62C9CC*)this)->Get_5CF980(i) == team) {
+        if ((short)Get_5CF980(i) == team) {
             int t = Score_5CF6E0(i);
             if (t >= best) {
                 best = t;
@@ -3096,13 +3096,13 @@ void C_TribeWorld::AutoTeams_5CF810()
     int n = player_count_48;
     int i;
     for (i = 1; i < n; i++)
-        ((C_vt62C9CC*)this)->Set_5CF950(i, 1);
+        Set_5CF950(i, 1);
     int team = 2;
     for (int p = 1; p < n; p++) {
         C_cluster_4ACB80* a = (C_cluster_4ACB80*)players_4c[p];
         if (!a)
             continue;
-        if (((C_vt62C9CC*)this)->Get_5CF980(p) > 1)
+        if (Get_5CF980(p) > 1)
             continue;
         if (team == 1)
             continue;
@@ -3111,7 +3111,7 @@ void C_TribeWorld::AutoTeams_5CF810()
             C_cluster_4ACB80* b = (C_cluster_4ACB80*)players_4c[i];
             if (!b || p == i)
                 continue;
-            if (((C_vt62C9CC*)this)->Get_5CF980(i) > 1)
+            if (Get_5CF980(i) > 1)
                 continue;
             if (a->M_4AD440(i))
                 continue;
@@ -3122,10 +3122,10 @@ void C_TribeWorld::AutoTeams_5CF810()
             if (b->M_4AD430() != 1)
                 continue;
             cnt++;
-            ((C_vt62C9CC*)this)->Set_5CF950(i, team);
+            Set_5CF950(i, team);
         }
         if (cnt > 0) {
-            ((C_vt62C9CC*)this)->Set_5CF950(p, team);
+            Set_5CF950(p, team);
             team++;
             if (team > 5)
                 team = 1;
@@ -3135,7 +3135,7 @@ void C_TribeWorld::AutoTeams_5CF810()
 
 // ---- 0x5CF950/0x5CF980: per-player byte table at +0x28A (formerly sim/free_sim.cpp).
 MATCH_FUNC(0x5CF950)
-int C_vt62C9CC::Set_5CF950(int x, int y)
+int C_TribeWorld::Set_5CF950(int x, int y)
 {
     if (x < 1 || x >= 9 || y < 1 || y > 5)
         return 0;
@@ -3144,7 +3144,7 @@ int C_vt62C9CC::Set_5CF950(int x, int y)
 }
 
 MATCH_FUNC(0x5CF980)
-int C_vt62C9CC::Get_5CF980(int index)
+int C_TribeWorld::Get_5CF980(int index)
 {
     if (index < 1 || index >= 9)
         return -1;
@@ -3198,19 +3198,19 @@ void C_vt62D238::M_5E7CB0(int a1)
 }
 
 MATCH_FUNC(0x5E68D0)
-char C_vt62C9CC::Get_5E68D0()
+char C_vt62D238::Get_5E68D0()
 {
     return this->game_state_29;
 }
 
 MATCH_FUNC(0x5E4380)
-void C_vt62C9CC::M_5E4380(int arg)
+void C_vt62D238::M_5E4380(int arg)
 {
-    Vat_34(arg);
+    LoadEntries_5E3E70(arg);
 }
 
 MATCH_FUNC(0x5E3BE0)
-void C_vt62C9CC::M_5E3BE0(int a, int b, int c, int d)
+void C_vt62D238::M_5E3BE0(int a, int b, int c, int d)
 {
-    map_34->Vt_2(a, b, c, d);
+    ((T5E3BE0Sub*)map_34)->Vt_2(a, b, c, d);
 }
