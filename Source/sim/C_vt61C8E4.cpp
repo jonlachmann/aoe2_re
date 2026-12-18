@@ -14,12 +14,7 @@ extern float g_6611fc;
 #include "app/C_vt61C524.hpp"
 #endif
 #ifndef MATCHED_NATIVE
-struct M403DE0 {
-    char pad_00[0x84];
-    short field_84;               // +0x84
-    char pad_86[0x104 - 0x86];
-    float field_104;              // +0x104
-};
+#include "types/game/M401930.h"
 struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
 struct O403DE0 {                  // target object
     char pad_00[8];
@@ -30,7 +25,7 @@ struct O403DE0 {                  // target object
     float field_40;               // +0x40
 };
 struct D403DE0 { char pad_00[0x16]; short field_16; char pad_18[4]; float field_1c; };
-struct U403DE0 { char pad_00[8]; M403DE0* master_08; P403DE0* owner_0c; };
+struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
 // 0x61C8E4 action (type 5) fields after the action base.
 #define T5_FIELDS \
     short type_04;                /* +0x04 */ \
@@ -109,8 +104,8 @@ T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
         this->field_45 = 0;
         if (this->field_30->field_16 != -1)
             f = this->unit_08->owner_0c->field_a8[this->field_30->field_16];
-        this->field_48 = (this->unit_08->master_08->field_84 * f) /
-                         (this->unit_08->master_08->field_104 * this->field_30->field_1c) * 0.25f;
+        this->field_48 = (this->unit_08->master_08->f_84 * f) /
+                         (this->unit_08->master_08->rate_104 * this->field_30->field_1c) * 0.25f;
         this->field_4c = 0;
     }
 }
