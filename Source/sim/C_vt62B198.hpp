@@ -98,7 +98,7 @@ public:
     short f184;             // +0x184
     char pad186[2];
     float f188;             // +0x188 ('%f' in the 0x597FC0 text read)
-    int f18c;               // +0x18c
+    float f18c;             // +0x18c ('%f' in the 0x597FC0 text read)
     char f190;              // +0x190
     char pad191[3];
     float f194;             // +0x194

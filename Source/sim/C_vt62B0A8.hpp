@@ -26,15 +26,15 @@ public:
     char f1ce;              // +0x1ce
     char pad1cf;
     short f1d0[4];          // +0x1d0
-    int f1d8[4];            // +0x1d8
-    int f1e8[4];            // +0x1e8
+    float f1d8[4];          // +0x1d8 ('%f' in the 0x596720 text read)
+    float f1e8[4];          // +0x1e8 ('%f')
     short f1f8;             // +0x1f8
     short f1fa;             // +0x1fa
     GPTR(void) f1fc;        // +0x1fc
     char f200;              // +0x200
     char pad201[3];
-    int f204;               // +0x204
-    int f208;               // +0x208
+    float f204;             // +0x204 ('%f' in the 0x596720 text read)
+    float f208;             // +0x208 ('%f')
     short f20c;             // +0x20c
     char f20e[6];           // +0x20e
 
