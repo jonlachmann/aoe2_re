@@ -173,9 +173,7 @@ void C_vt61DF78::ConditionCA_421D90(unsigned char v)
 }
 
 // 0x421DB0 — sum the three per-player totals (player 0x4AC180) over the world.
-struct S421DB0Player {
-    unsigned char Totals_4AC180(int* a1, int* a2, int* a3);
-};
+#include "types/ui/C_cluster_4AC180.h"
 
 MATCH_FUNC(0x421DB0)
 unsigned char C_vt61DF78::SumPlayers_421DB0(int* a1, int* a2, int* a3)
@@ -188,7 +186,7 @@ unsigned char C_vt61DF78::SumPlayers_421DB0(int* a1, int* a2, int* a3)
     *a3 = 0;
     if (world_41C) {
         for (int i = 0; i < world_41C->player_count_48; i++) {
-            ((S421DB0Player*)world_41C->players_4c[i])->Totals_4AC180(&x, &y, &z);
+            ((C_cluster_4AC180*)world_41C->players_4c[i])->Totals_4AC180(&x, &y, &z);
             *a1 += x;
             *a2 += y;
             *a3 += z;
@@ -1120,7 +1118,7 @@ void C_vt62C1E0::TimingStats_5B5AB0()
 MATCH_FUNC(0x5B5C50)
 void C_vt62C1E0::Wrap_5B5C50()
 {
-    if (*(void**)((char*)this + 0x149c))
+    if (this->field_149c)
         (*(T4DF8F0**)((char*)this + 0x149c))->SetChatText_4DF8F0(
             (char*)this + 0x430, (char*)this + 0x19b8);
 }
@@ -1949,25 +1947,25 @@ void C_vt62C1E0::ReadSettings_5BAC30(int a1)
 MATCH_FUNC(0x5BAD50)
 int C_vt62C1E0::Get_5BAD50()
 {
-    return *(int*)((char*)this + 0x11d8);
+    return this->field_11D8;
 }
 
 MATCH_FUNC(0x5BAD60)
 void C_vt62C1E0::SetInt_5BAD60(int v)
 {
-    *(int*)((char*)this + 0x11d8) = v;
+    this->field_11D8 = v;
 }
 
 MATCH_FUNC(0x5BAD70)
 int C_vt62C1E0::Get_5BAD70()
 {
-    return *(int*)((char*)this + 0x11d0);
+    return this->field_11D0;
 }
 
 MATCH_FUNC(0x5BAEA0)
 int C_vt62C1E0::Get_5BAEA0()
 {
-    return *(int*)((char*)this + 0x11d4);
+    return this->field_11D4;
 }
 
 MATCH_FUNC(0x5BAEB0)
@@ -1979,37 +1977,37 @@ char* C_vt62C1E0::Get_5BAEB0()
 MATCH_FUNC(0x5BAF10)
 int C_vt62C1E0::Get_5BAF10()
 {
-    return *(int*)((char*)this + 0x11dc);
+    return this->field_11DC;
 }
 
 MATCH_FUNC(0x5BAF20)
 void C_vt62C1E0::SetInt_5BAF20(int v)
 {
-    *(int*)((char*)this + 0x11dc) = v;
+    this->field_11DC = v;
 }
 
 MATCH_FUNC(0x5BAF30)
 int C_vt62C1E0::Get_5BAF30()
 {
-    return *(int*)((char*)this + 0x11e0);
+    return this->field_11E0;
 }
 
 MATCH_FUNC(0x5BAF40)
 void C_vt62C1E0::SetInt_5BAF40(int v)
 {
-    *(int*)((char*)this + 0x11e0) = v;
+    this->field_11E0 = v;
 }
 
 MATCH_FUNC(0x5BAF50)
 int C_vt62C1E0::Get_5BAF50()
 {
-    return *(int*)((char*)this + 0x11e4);
+    return this->field_11E4;
 }
 
 MATCH_FUNC(0x5BAF60)
 int C_vt62C1E0::Get_5BAF60()
 {
-    return *(int*)((char*)this + 0x11e8);
+    return this->field_11E8;
 }
 
 MATCH_FUNC(0x5BAF70)
@@ -2209,13 +2207,13 @@ void C_vt62C1E0::SetByte_5BB200(unsigned char v)
 MATCH_FUNC(0x5BB210)
 void C_vt62C1E0::SetByte_5BB210(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x1adc) = v;
+    this->field_1ADC = v;
 }
 
 MATCH_FUNC(0x5BB220)
 void C_vt62C1E0::SetInt_5BB220(int v)
 {
-    *(int*)((char*)this + 0x1ae0) = v;
+    this->field_1AE0 = v;
 }
 
 MATCH_FUNC(0x5BB230)
@@ -2345,10 +2343,10 @@ long C_vt62C1E0::VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long
 MATCH_FUNC(0x5BC4D0)
 void C_vt62C1E0::Set_5BC4D0(int a, int b, int c, int d)
 {
-    *(int*)((char*)this + 0x11c0) = a;
-    *(int*)((char*)this + 0x11c4) = b;
-    *(int*)((char*)this + 0x11c8) = c;
-    *(int*)((char*)this + 0x11cc) = d;
+    this->field_11C0 = a;
+    this->field_11C4 = b;
+    this->field_11C8 = c;
+    this->field_11CC = d;
 }
 
 extern int g_65C928;
@@ -2625,7 +2623,7 @@ public:
 MATCH_FUNC(0x5BCA10)
 void C_vt62C1E0::M_5BCA10(int a1, int a2)
 {
-    int e = *(int*)((char*)this + 0x6c);
+    int e = this->drawArea_6C;
     int b = *(int*)(e + 0x18);
     int c = *(int*)(e + 0x1c);
     Hook_421FC0(a1, a2);
@@ -3201,7 +3199,7 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 #include "ui/C_cluster_4BDE90.hpp"
 #include "game/S4320E0.hpp"
 // Unresolved callees (lifted only).
-class T4A5CE0 { public: void MessageBoxId_4A5CE0(int a1, int a2, int a3, int a4, int a5); };
+#include "types/ui/C_cluster_4A5CE0.h"
 class T42DBC0 { public: int CheckLobbyLaunch_42DBC0(); };                        // [this+0x1B0] screen manager
 class T51D140 { public: char pad_00[0x840]; T51D140(int a1, int a2, int a3, int a4, int a5); };
 class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe0]; T4F2390(); };
@@ -3351,11 +3349,11 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     strcpy((char*)this + 0x315, (char*)ADDR(0x64d58c));
     CV_I32(0x41c) = 0;
     CV_I32(0x420) = 1;
-    *(short*)((char*)this + 0x424) = -1;
+    this->field_424 = -1;
     CV_U16(0x426) = 0;
     CV_U8(0x428) = 0;
-    *(short*)((char*)this + 0x42a) = -1;
-    *(short*)((char*)this + 0x42c) = -1;
+    this->editorTerrain_42A = -1;
+    this->editorElevation_42C = -1;
     CV_U16(0x42e) = 1;
     CV_U8(0x430) = 0;
     CV_I32(0x530) = 0;
@@ -3714,7 +3712,7 @@ int C_vt62C1E0::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3725,7 +3723,7 @@ int C_vt62C1E0::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3736,7 +3734,7 @@ int C_vt62C1E0::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                T4A5CE0* w = (T4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -5138,8 +5136,8 @@ public:
     int Get_4CEDA0(int index);
     int Get_4CEDC0(int index);      // slot active
 };
-class T5B8260Set { public: void M_423AC0(); };
-class T5B8260Cfg { public: char pad_00[0x1610]; T5B8260Set* field_1610; };
+#include "game/C_cluster_423AC0.hpp"
+class T5B8260Cfg { public: char pad_00[0x1610]; C_cluster_423AC0* field_1610; };
 class T5B8260Comm { public: void SetPlayerState_42D5B0(int slot, int type); };
 typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 MATCH_FUNC(0x5B8260)
@@ -5170,7 +5168,7 @@ int C_vt62C1E0::M_5B8260(char* name, int a2)
     SetByte_5BB200(0x4b);
     Set9BE_421C20(Get_422320());
     SetByte_5BB210(0);
-    ((T5B8260Cfg*)g_664520)->field_1610->M_423AC0();
+    ((T5B8260Cfg*)g_664520)->field_1610->Reset_423AC0();
     int n = 0;
     int found = -1;
     ((Fn5B8260Sprintf)sub_5FCE14)(path, "%s.scn", name);
@@ -5271,7 +5269,7 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
         return 0;
     }
     M_5B44D0(0x452, 0, -1, 0);
-    ((T5B8260Cfg*)g_664520)->field_1610->M_423AC0();
+    ((T5B8260Cfg*)g_664520)->field_1610->Reset_423AC0();
     if (soundSystem_80)
         ((T5B84F0Snd*)soundSystem_80)->busy_5 = 1;
     Set9D8_421AC0(1);
@@ -5336,13 +5334,13 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
 // session (0x5BC8A0); with a +0x1254 next scenario chain into it (0x5B5360),
 // else from a game mode (3..6) restore the display and play the scenario's
 // closing video (+0x6C object +0x164C for a human player, else +0x172C).
-class T5B8800Snd { public: void Forget_499660(); };
+#include "types/ui/C_cluster_498AD0.h"
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B8800)
 void C_vt62C1E0::QuitGame_5B8800()
 {
     if (music_84)
-        ((T5B8800Snd*)music_84)->Forget_499660();
+        ((C_cluster_498AD0*)music_84)->Forget_499660();
     LeaveSession_5BC8A0();
     if (*((char*)this + 0x1254) != 0) {
         GameOver_5B5360();
@@ -5394,8 +5392,8 @@ public:
     void SetName_42E360(int slot, char* name);
     int Get_42D470();
 };
-class T5B88C0Unit { public: void ExploreAll_5DDC60(); };
-class T5B88C0Player { public: char pad_00[0x88]; T5B88C0Unit* field_88; int Get_48F970(); };
+#include "engine-late/C_visgrid.hpp"
+class T5B88C0Player { public: char pad_00[0x88]; VisGrid* field_88; int Get_48F970(); };
 class T5B88C0World {                // [this+0x41C]
 public:
     virtual void v00();
@@ -6264,7 +6262,7 @@ public:
     int field_dc;                      // +0xDC nonzero = construction failed
     char pad_e0[0xed4 - 0xe0];
 };
-class T5BA080Snd { public: void Forget_499660(); };
+#include "types/ui/C_cluster_498AD0.h"
 MATCH_FUNC(0x5BA080)
 int C_vt62C1E0::M_5BA080(char* name, int a2)
 {
@@ -6284,7 +6282,7 @@ int C_vt62C1E0::M_5BA080(char* name, int a2)
         return 0;
     }
     if (music_84) {
-        ((T5BA080Snd*)music_84)->Forget_499660();
+        ((C_cluster_498AD0*)music_84)->Forget_499660();
         field_1494 = 0;
     }
     g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
@@ -6757,20 +6755,14 @@ extern int g_669558;
 extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
-class T5BBD40Game {
-public:
-    void ShowChat_4DC7D0();
-    void HideChat_4DC820();
-    void AddChat_4DC860(int a1);
-    void Sound_4DCB10(char* text, int a2);
-};
+#include "types/game/C_global_664524.h"
 class T5BBD40Status { public: char pad_00[0x840]; T5BBD40Status(char* a1, char* a2, char* a3, int a4, int a5); };
 class T5BBD40Cfg { public: char pad_00[0x1610]; char* field_1610; };
 class T5BBD40Slots { public: void M_4321B0(); };
 class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
-class T5BBD40Vote { public: void AddChat_45CE10(int a1); };
+#include "gfx/C_vt6203EC.hpp"
 #pragma intrinsic(strcpy)
-#define GAME_5BBD40 ((T5BBD40Game*)field_149c)
+#define GAME_5BBD40 ((C_global_664524*)field_149c)
 // Matches only in this TU: compiled alone, VC6 duplicates the EH epilogue on
 // the mode-3 exits instead of jumping into the shared epilogue tail.
 MATCH_FUNC(0x5BBD40)
@@ -6779,7 +6771,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
     char text[0x100];
     char msg[0x100];
     char name[0x104];
-    T4A5CE0* p;
+    C_cluster_4A5CE0* p;
     if (gameMode_1D8 == 3) {
         switch (id) {
         case 0x17B1:
@@ -6791,7 +6783,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
             GameOver_5B5360();
             g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            p = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->MessageBoxId_4A5CE0(0x25c9, 0, 0x1c2, 100, 1);
             break;
@@ -6799,7 +6791,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
             GameOver_5B5360();
             g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            p = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->MessageBoxId_4A5CE0(0x25f6, 0, 0x1c2, 100, 1);
             break;
@@ -6810,7 +6802,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
             GameOver_5B5360();
             g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            p = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->MessageBoxId_4A5CE0(0x25c9, 0, 0x1c2, 100, 1);
             break;
@@ -6824,7 +6816,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
                 break;
             SCENE_5BB->players_4c[SCENE_5BB->field_94]->SetTwo_4ACBA0();
             QuitGame_5B8800();
-            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            p = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->MessageBoxId_4A5CE0(0x25c9, 0, 0x1c2, 100, 1);
             break;
@@ -6838,7 +6830,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
             GameOver_5B5360();
             g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            p = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->MessageBoxId_4A5CE0(0x25f6, 0, 0x1c2, 100, 1);
             break;
@@ -6853,7 +6845,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
             GameOver_5B5360();
             g_66EA48.DestroyPanel_49F960("Multiplayer Wait Screen");
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            p = (T4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            p = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (p != 0)
                 p->MessageBoxId_4A5CE0(0x2648, 0, 0x1c2, 100, 1);
             break;
@@ -6870,7 +6862,7 @@ int C_vt62C1E0::CommNotify_5BBD40(int id, int arg)
             T5BBD40Msg* m = (T5BBD40Msg*)g_66EA48.FindPanel_49F630("Send Message Dialog");
             if (m != 0)
                 m->AddChat_44EC60(arg);
-            T5BBD40Vote* v = (T5BBD40Vote*)g_66EA48.FindPanel_49F630("Vote System Dialog");
+            C_vt6203EC* v = (C_vt6203EC*)g_66EA48.FindPanel_49F630("Vote System Dialog");
             if (v != 0)
                 v->AddChat_45CE10(arg);
             if (field_149c == 0)
