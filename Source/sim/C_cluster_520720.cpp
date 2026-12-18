@@ -90,8 +90,11 @@ extern void* __cdecl sub_5F8F80(int size);                // malloc
 extern void __cdecl sub_5F90B0(void* p);                  // free
 #pragma intrinsic(memcpy)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 37 instructions differ (was 81; permute: reordered wfx/src declarations and hdr field reads, comm swap 1 == a1; cleaned temps/parens). Left: remaining register/scheduling differences.
+// WIP: 4 instructions differ (was 37; permute: reordered wfx/src declarations and hdr field reads, comm swap 1 == a1; cleaned temps/parens). Left: remaining register/scheduling differences.
 // logic-check 2026-12-16: calls 13/15 = codegen: the original's fail path (vcall +8) jumps back into the shared cleanup (+0 store, two 0x5F90B0 frees); ours keeps its own copy of the two free calls
+// blk-near 2026-12-18: 11 tries + guided_search on baseline and improved base, best blk 4 (was 31; success-inline Lock == 0 return 1 with duplicated cleanup tail); kept improvement, no drop.
+// Tried early src variants (81/143/81/81), src before hdr (143), src after failure check (37), split src pointer (81), success-inline Lock tail (31 -> 4);
+// on improved base early src (58), src after wfx call (75), src after failure check (4); guided_search baseline 31 -> 31, improved 4 -> 4.
 WIP_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {
@@ -152,25 +155,25 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                             sub_5F90B0(wav);
                         return 0;
                     }
-                    if (field_1C->lpVtbl->Lock(field_1C, 0, hdr.dataSize, &p1, &s1, &p2, &s2, 0) != 0)
+                    if (field_1C->lpVtbl->Lock(field_1C, 0, hdr.dataSize, &p1, &s1, &p2, &s2, 0) == 0)
                     {
-                        field_5 = 1;
-                        field_1C->lpVtbl->Release(field_1C);
-                        field_1C = 0;
+                        memcpy(p1, src, s1);
+                        if (s2)
+                            memcpy(p2, src + s1, s2);
+                        field_1C->lpVtbl->Unlock(field_1C, p1, s1, p2, s2);
                         sub_5F90B0(wfx);
                         if (a1 == 1)
                             sub_5F90B0(wav);
-                        return 0;
+                        field_4 = 1;
+                        return 1;
                     }
-                    memcpy(p1, src, s1);
-                    if (s2)
-                        memcpy(p2, src + s1, s2);
-                    field_1C->lpVtbl->Unlock(field_1C, p1, s1, p2, s2);
+                    field_5 = 1;
+                    field_1C->lpVtbl->Release(field_1C);
+                    field_1C = 0;
                     sub_5F90B0(wfx);
                     if (a1 == 1)
                         sub_5F90B0(wav);
-                    field_4 = 1;
-                    return 1;
+                    return 0;
                 }
             }
             field_5 = 1;
