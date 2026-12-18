@@ -28,10 +28,7 @@ extern char g_vt_621028;
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
-class Td476f60 {
-public:
-    void Other_476f60();
-};
+#include "ui/C_vt621028.hpp"
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
@@ -232,14 +229,11 @@ void Sc4745D0::M_4745D0(int a1)
     sub_4BEBD0(a1, (char*)this + 0x100, 4);
     sub_4BEBD0(a1, (char*)this + 0x104, 4);
 }
-class Td474ab0 {
-public:
-    void Other_474ab0();
-};
+#include "ui/C_vt620D6C.hpp"
 MATCH_FUNC(0x474820)
 C_vt620D6C* C_vt620D6C::D_474820(int flags)
 {
-    ((Td474ab0*)this)->Other_474ab0();
+    (this)->Dtor_474AB0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -277,27 +271,21 @@ void* C_vt620D6C::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
 }
 
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
-class Ta479A30 {
-public:
-    void Save_479A30(int a1);
-};
+#include "types/ui/C_vt621200.h"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x474CB0)
 void Sb474CB0::M_474CB0(int a1)
 {
-    ((Ta479A30*)this)->Save_479A30(a1);
+    ((C_vt621200*)this)->Save_479A30(a1);
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
 // 0x474CE0 — helper call then three-argument call on the subobject at +0xc4.
-class Ta479B10 {
-public:
-    void SaveAll_479B10(int a1);
-};
+#include "types/ui/C_vt621200.h"
 MATCH_FUNC(0x474CE0)
 void Sb474CE0::M_474CE0(int a1)
 {
-    ((Ta479B10*)this)->SaveAll_479B10(a1);
+    ((C_vt621200*)this)->SaveAll_479B10(a1);
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
@@ -331,14 +319,11 @@ void* C_vt620E50::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
     }
     return new SNew4759D0(this, arg, a2, a3, a4, 1);
 }
-class Td4769a0 {
-public:
-    void Other_4769a0();
-};
+#include "ui/C_vt620F40.hpp"
 MATCH_FUNC(0x476750)
 C_vt620F40* C_vt620F40::D_476750(int flags)
 {
-    ((Td4769a0*)this)->Other_4769a0();
+    (this)->Dtor_4769A0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -381,7 +366,7 @@ void C_vt620F40::SaveAll_476B20(int a1)
 MATCH_FUNC(0x476B90)
 C_vt621028* C_vt621028::D_476B90(int flags)
 {
-    ((Td476f60*)this)->Other_476f60();
+    (this)->Dtor_476F60();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -433,14 +418,11 @@ void Sb477C60::M_477C60(int a1)
     sub_4BEBD0(a1, (char*)this + 0xd0, 4);
 }
 
-class Td4791d0 {
-public:
-    void Other_4791d0();
-};
+#include "types/ui/C_vt621200.h"
 MATCH_FUNC(0x477DD0)
 S4781E0* S4781E0::D_477DD0(int flags)
 {
-    ((Td4791d0*)this)->Other_4791d0();
+    ((C_vt621200*)this)->Dtor_4791D0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
