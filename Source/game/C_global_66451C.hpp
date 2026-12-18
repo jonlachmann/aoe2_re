@@ -140,8 +140,8 @@ public:
     int multiplayer_10e4;               // +0x10E4 (0x42F5F0)
     int field_10e8;               // +0x10E8
     int field_10ec;               // +0x10EC
-    int field_10f0;               // +0x10F0
-    int field_10f4;               // +0x10F4
+    float field_10f0;              // +0x10F0
+    float field_10f4;              // +0x10F4
     char text_10f8[0x80];         // +0x10F8 own player name (0x432470)
     char pad_1178[1];
     unsigned char field_1179;     // +0x1179 host slot digit (0x429A50)

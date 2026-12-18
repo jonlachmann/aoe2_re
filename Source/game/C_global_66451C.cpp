@@ -803,7 +803,7 @@ char* C_global_66451C::Stats_4270D0()
 {
     g_664F20[0] = 0;
     ((Sprintf7Fn_4270D0)sub_5FCE14)(g_664F20, "%ld,%ld,%ld,%ld,%ld",
-        (int)*(float*)((char*)this + 0x10f4), (int)*(float*)((char*)this + 0x10f0),
+        (int)this->field_10f4, (int)this->field_10f0,
         this->f_4728, g_665344, *(int*)((char*)this + 0x47c0));
     return g_664F20;
 }
@@ -3027,8 +3027,8 @@ void C_global_66451C::M_42BF00()
     F42BF00(int, 0x12bc) = 0;
     F42BF00(int, 0x12c0) = 0;
     F42BF00(int, 0x12c4) = 0;
-    F42BF00(int, 0x10f0) = 0;
-    F42BF00(int, 0x10f4) = 0;
+    F42BF00(float, 0x10f0) = 0;
+    F42BF00(float, 0x10f4) = 0;
     F42BF00(int, 0x2064) = 0;
     F42BF00(int, 0x15cc) = 0;
     F42BF00(char, 0x1618) = 0;
@@ -3887,7 +3887,7 @@ char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
         strcpy(tag, "Client");
     ((Sprintf8_42D6C0)sub_5FCE14)(g_6646e0[0], "P%d T#%6ld [%.7s] %s, TX: %0.1f, RX: %0.1f, RESTX: %ld, ResentToOther %d",
                                   me_10e0, turn_10c8, tag, ReadyString_42D4B0(),
-                                  *(float*)&field_10f4, *(float*)&field_10f0,
+                                  field_10f4, field_10f0,
                                   this->f_46ec, field_132c);
     ((Sprintf2s_42D6C0)sub_5FCE14)(g_6646e0[1], "%s - highMissed=%ld",
                                    (char*)turnTiming_15f8->LatencyText_438950(), field_47c0 * 10);
