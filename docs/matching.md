@@ -1993,3 +1993,26 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
 - An esp-depth tracker over the original (CFG walk, callee `ret N` from the binary) plus the /FAs listing
   of ours, aligned with difflib, gives the original-offset -> our-variable table in one run; it found
   the iy0/flags bug and the fp1 local that the original does not have (0x488930).
+- **Two address-taken scratch buffers at one address = one buffer in the source.** 0x55B520's old-version
+  skip read `d2` and `d3` (8 bytes each) where the original's two reads both go to `[esp+0x2c]` after
+  push-depth correction: one `int d[2]` read twice fixed the 4-byte-larger frame (157 -> 134).
+- **Per-loop count/value locals.** When one function-scope `n`/`v` serves several read loops but the
+  original gives each loop a different slot, the source had block-scoped locals per loop (k-loop, slot
+  loop, each list loop `{ int ln; ... { int lv; ... } }`): 134 -> 117 on 0x55B520. Try the scopes in
+  combination; single changes went the wrong way (e.g. only the slot loop: frame grew to 0x130).
+- **A frame-slot split of one loop variable means two variables.** 0x4C33C0's fill loop and the four
+  border-strip loops shared `yy/xx`; the original keeps the fill loop's yy with the `(float)i` temp and the
+  strips' counter elsewhere. A brute force of which name each of the six loops uses (256 compiles, ~3 min)
+  found 45 matching assignments, all "strips get their own counter" -> MATCH. Cheap to script; do it before
+  reasoning about the quicksort.
+- **One function-scope byte local for two loops** (0x4C33C0 `terr`): two block-scoped `unsigned char terr`
+  sat in different slots (one joined the `done` byte's 1-byte slot); one function-scope `terr` joins a dword
+  slot like the original (110 -> 45). Byte locals widened to size 4 in slotlog behave like ints in the sort.
+- Check store order against the binary even when the old WIP comment says a permuter "swapped independent
+  stores": 0x4C33C0's permuter had put the pool store before the terrain store (the binary has the
+  reverse), which cost 11 lines once the slots were right.
+- 0x415160 (open): the original loads `t` into eax for `t == cur` and reuses it for `t->master_08` in the
+  next block (dist then takes edx, which forces the `o` spill that is the frame's missing dword). Ours
+  compares from memory. `t->master_08->f_2c + 10.0f < r->dist_4` reproduces the eax reuse but flips the
+  fild/fld order; a `master` pointer local, a float local, `cur == t`, `cur->master_08` and nesting all
+  stay at 56.

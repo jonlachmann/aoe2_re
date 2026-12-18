@@ -1572,6 +1572,11 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 // logic-check 2026-12-16: imms 0x1b0 vs 0x1ac = codegen: frame size, ours one dword slot fewer
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
 // swapped cur/t decl order (69), function-scope o (56), removed fp1 local (56).
+// slot wave 2026-12-18 (56, unchanged): the missing frame dword is o's spill;
+// orig keeps t in eax from `t == cur` into `t->master_08`, so dist takes edx and
+// o is spilled around that block. `master->f_2c + 10.0f < dist` gets the eax
+// reuse but fld-before-fild (58); master/float locals, cur==t, cur->master_08,
+// nesting, (float) cast all 56.
 WIP_FUNC(0x415160)
 int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
