@@ -559,6 +559,9 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
 // With tt the last loop matches except nl in ebp (orig: spilled at 0x20,
 // ebx in the tail); the rest is frame-slot renumbering (nl 0x20->0x2c, k/a14
 // 0x14<->0x18, area 0x20<->0x24): a slot-order problem (c2.py raw slotlog).
+// blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
+// Tried wrapping team j loop in if (dist[i] > 0) with win declared inside (114), and guarding win = dist[i]
+// with if (dist[i] > 0) before the loop (118); both reshuffled frame slots across the function.
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/S4ACC60.hpp"
