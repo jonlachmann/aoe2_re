@@ -314,40 +314,11 @@ void C_vt6286E8::Activate_541440(char a)
 // (0x542660), 7 releases the work target and starts the type's +0x38 task,
 // 8 heads for the nearest own drop site for the carried resource (no site ->
 // report 0x203/0x261, state 2; empty-handed -> state 3).
-class T5415A0Obj;
-class T5415A0Sites { public: T5415A0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class C_vt627094;
+class T5415A0Sites { public: C_vt627094* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T5415A0Player { public: char pad_00[0x78]; T5415A0Sites* sites_78; };
 class T5415A0Master { public: char pad_00[0x10]; short id_10; };
-class T5415A0Obj {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c();
-    virtual void Task_40(int task);   // +0x40
-    virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058();
-    virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070();
-    virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088();
-    virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0();
-    virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8();
-    virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0();
-    virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8();
-    virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100();
-    virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118();
-    virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130();
-    virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148();
-    virtual void v14c(); virtual void v150();
-    virtual char Has_154(int id);   // +0x154
-    virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c();
-    virtual void Note_170(int a, int b, int c, int d, int e, int f);   // +0x170
-    int id_04;                    // +0x04
-    T5415A0Master* master_08;     // +0x08
-    T5415A0Player* owner_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c, z_40;       // +0x38
-    float f44;                    // +0x44
-    char pad_48[0x4c - 0x48];
-    short res_4c;                 // +0x4C
-};
+#include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
 class T5415A0Type {
 public:
     char pad_00[0x24];
@@ -378,13 +349,13 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             SetState_5C(2);
             return;
         }
-        ((T5415A0Obj*)unit_08)->Note_170(((T5415A0Obj*)unit_08)->id_04, ((T5415A0Obj*)unit_08)->id_04, 0x202, 0x261, target_id_40, 0);
+        ((C_vt627094*)unit_08)->M_407BF0(((C_vt627094*)unit_08)->id_04, ((C_vt627094*)unit_08)->id_04, 0x202, 0x261, target_id_40, 0);
         timer_2c = -10.0f;
-        ((T5415A0Obj*)unit_08)->Task_40(Idle_542680());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(Idle_542680());
         break;
     case 2:
         timer_2c = 0;
-        ((T5415A0Obj*)unit_08)->Task_40(Idle_542680());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(Idle_542680());
         SetTarget_54(0);
         SetTarget2_58(0);
         x_20 = -1.0f;
@@ -409,9 +380,9 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             SetState_5C(0xd);
             return;
         }
-        x_20 = ((T5415A0Obj*)target_10)->x_38;
-        y_24 = ((T5415A0Obj*)target_10)->y_3c;
-        z_28 = ((T5415A0Obj*)target_10)->z_40;
+        x_20 = ((C_vt627094*)target_10)->world_x_38;
+        y_24 = ((C_vt627094*)target_10)->world_y_3c;
+        z_28 = ((C_vt627094*)target_10)->world_z_40;
         T5415A0Move* a = new T5415A0Move(unit_08, target_10, ((T5415A0Type*)type_30)->range_24, Task_542660());
         if (!a) {
             SetState_5C(0xd);
@@ -423,7 +394,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
     }
     case 6:
         timer_2c = 0;
-        ((T5415A0Obj*)unit_08)->Task_40(Task_542660());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(Task_542660());
         break;
     case 7:
         if (((T5415A0Type*)type_30)->kind_30 == 1)
@@ -432,15 +403,15 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             timer_2c = 0;
         ((C_vt6286E8*)this)->Release_5429A0(0);
         if (((T5415A0Type*)type_30)->kind_30 == 1)
-            ((T5415A0Obj*)unit_08)->Task_40(((T5415A0Type*)type_30)->task_38);
+            ((C_vt627094*)unit_08)->SetGraphic_52A380(((T5415A0Type*)type_30)->task_38);
         if (((T5415A0Type*)type_30)->snd_44)
             ((T5415A0Type*)type_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
         break;
     case 8: {
-        T5415A0Obj* u = (T5415A0Obj*)unit_08;
-        if (u->f44 > 0.0f) {
+        C_vt627094* u = (C_vt627094*)unit_08;
+        if (u->attribute_amount_held_44 > 0.0f) {
             int site = -1;
-            switch (u->res_4c) {
+            switch (u->attribute_type_held_4c) {
             case 2:
             case 3:
             case 0x38:
@@ -453,7 +424,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
                 site = 0x44;
                 break;
             }
-            SetTarget2_58((TActUnit*)u->owner_0c->sites_78->NearestReachable_49A6F0(0x6d, site, u->x_38, u->y_3c, 1, 2, 0));
+            SetTarget2_58((TActUnit*)((T5415A0Player*)u->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, site, u->world_x_38, u->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T5415A0Move* a = new T5415A0Move(unit_08, target2_14, ((T5415A0Type*)type_30)->range_24, Task_542660());
                 if (!a) {
@@ -464,11 +435,11 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
                 a->SetByte_409E10(1);
                 return;
             }
-            ((T5415A0Obj*)unit_08)->Note_170(((T5415A0Obj*)unit_08)->id_04, ((T5415A0Obj*)unit_08)->id_04, 0x203, 0x261, 0, 0);
+            ((C_vt627094*)unit_08)->M_407BF0(((C_vt627094*)unit_08)->id_04, ((C_vt627094*)unit_08)->id_04, 0x203, 0x261, 0, 0);
             SetState_5C(2);
             return;
         }
-        if (target_10 && ((T5415A0Obj*)target_10)->f44 <= 0.0f && !u->Has_154(((T5415A0Obj*)target_10)->master_08->id_10))
+        if (target_10 && ((C_vt627094*)target_10)->attribute_amount_held_44 <= 0.0f && !u->M_407BC0(((T5415A0Master*)((C_vt627094*)target_10)->master_08)->id_10))
             SetTarget_54(0);
         SetState_5C(3);
         break;
@@ -477,7 +448,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
     case 13:
     case 14:
         timer_2c = 0;
-        ((T5415A0Obj*)unit_08)->Task_40(Idle_542680());
+        ((C_vt627094*)unit_08)->SetGraphic_52A380(Idle_542680());
         break;
     }
 }
