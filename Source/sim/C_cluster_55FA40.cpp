@@ -1551,7 +1551,7 @@ public:
     virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194();
     virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac();
     virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc();
-    virtual int Place_1c0(Pos55E710 p, float r, Type55FA40* t, int a4, int* out, int a6, int a7, int a8); // +0x1C0
+    virtual int Place_1c0(Pos55E710 p, float r, int a4, int* out, int a6, int a7, int a8); // +0x1C0
     int id_4;                   // +4
     Type55FA40* type_8;         // +8
     char pad_0c[0x40 - 0xc];
@@ -1576,10 +1576,10 @@ public:
 // logic-check 2026-12-16: fields 0/1, imms 2/1 = codegen: the 4x4 rec walk uses ebp = base+0x1088 ([ebp-4]/[ebp]) in the original, ebx = base+0x1084 ([ebx]/[ebx+4]) in ours; 0x38/0x34 is frame size; the 6/7-push call is the same ftol with a store scheduled before it
 // 2026-12-18 slot wave: frame fixed (0x38): cx/cy are one {x,y} struct (an aggregate gets its own slot
 // pair at the top, not a dead param home), Place_1c0 writes a separate `res` (the 0x3c slot), bx/by start
-// at 0, v built in three statements (f0 loaded before the rand call). blk 109 -> 21. Left: o and len
-// slots swapped (ours reloads o for the Place_1c0 `this` instead of keeping it in ebx, so o has one ref
-// more and the type_8/vtable loads are hoisted above the pushes).
-WIP_FUNC(0x55E710)
+// at 0, v built in three statements (f0 loaded before the rand call). blk 109 -> 21. MATCH: Place_1c0
+// (slot +0x1C0) takes 7 arguments, not 8 (same as Test_1C0 at 0x565B80): the `push ecx` after `push -1`
+// is the float slot (fstp [esp+0xc]), not a type_8 argument.
+MATCH_FUNC(0x55E710)
 int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 {
 #ifndef MATCHED_NATIVE
@@ -1650,7 +1650,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                 p.x = c.x;
                 p.y = c.y;
                 p.z = (int)o->z_40;
-                if (!o->Place_1c0(p, (o->type_8->f2c) - 1.0f, o->type_8, -1, &res, -1, -1, 0)) {
+                if (!o->Place_1c0(p, o->type_8->f2c - 1.0f, -1, &res, -1, -1, 0)) {
                     grid_300.Set_4736C0(c.x, c.y, 1);
                     int bx = 0, by = 0;
                     int best = -1;
