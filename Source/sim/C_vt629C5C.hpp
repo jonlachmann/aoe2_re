@@ -348,7 +348,8 @@ public:
     T629C5CList list_178;         // +0x178
     T629C5CList list_188;         // +0x188
     T629C5CList list_198;         // +0x198 unit ids
-    char pad_1a8[0x230 - 0x1a8];
+    int f_1a8;  // +0x1A8
+    char pad_1AC[0x84];
     int f230;                     // +0x230 sn[34]
     char pad_234[0x2d0 - 0x234];
     int f2d0;                     // +0x2D0 sn[74] retarget radius
