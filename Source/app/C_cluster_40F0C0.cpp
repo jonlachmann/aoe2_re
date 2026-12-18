@@ -650,7 +650,7 @@ int C_cluster_40F0C0::Check_40F4B0()
 MATCH_FUNC(0x40F4C0)
 int C_cluster_40F0C0::Top_40F4C0()
 {
-    int index = *(int*)((char*)this + 0xea4);
+    int index = this->field_EA4;
     return *(int*)((char*)this + 0xea4 + index * 4);
 }
 
@@ -1200,7 +1200,7 @@ void C_cluster_40F0C0::PopCond_410410()
 {
     int i = field_EA4 - 1;
     field_EA4 = i;
-    *(int*)((char*)this + 0x1e0) = cond_stack[i];
+    this->loadFlag_1E0 = cond_stack[i];
 }
 
 // Enter an #include level: save the current file's reader state.
