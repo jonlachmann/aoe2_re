@@ -77,16 +77,13 @@ int C_cluster_542410::Rate_542410()
 }
 
 // 0x542660 — helper test then nested field at +0xc8.
-class Th542410 {
-public:
-    int Rate_542410();
-};
+#include "sim/C_cluster_542410.hpp"
 
 // 0x542680 — helper test then nested field at +0x18.
 MATCH_FUNC(0x542660)
 int C_cluster_542410::M_542660()
 {
-    int r = ((Th542410*)this)->Rate_542410();
+    int r = (this)->Rate_542410();
     if (r)
         return r;
     return ((Cc53F020*)((Bb53F020*)(*(Aa53F020 **)&this->unit_08))->field_08)->field_c8;
@@ -94,7 +91,7 @@ int C_cluster_542410::M_542660()
 MATCH_FUNC(0x542680)
 int C_cluster_542410::M_542680()
 {
-    int r = ((Th542410*)this)->Rate_542410();
+    int r = (this)->Rate_542410();
     if (r)
         return r;
     return ((Cb53F040*)((Bb53F040*)(*(Aa53F020 **)&this->unit_08))->field_08)->field_18;
