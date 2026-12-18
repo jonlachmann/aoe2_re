@@ -4131,6 +4131,7 @@ public:
 // fail_N label trick made it worse). Also the frame slots differ (orig a@0x18, b@0x14 stored
 // as immediates, c@0x20, n / order pointer @0x10, k / rec @0x1C). The sn reads are raw array
 // indexing: Sn() calls count as inliner sites and push T629C5CList::Grow out of line.
+// W13: swap a/b decl (64), flip !u to u==0 (64); guided baseline no gain.
 WIP_FUNC(0x57CCA0)
 int C_vt629C5C::Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried)
 {
