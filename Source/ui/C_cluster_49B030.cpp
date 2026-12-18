@@ -1599,6 +1599,8 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // here gives the same 52; the open part is ix/iy/dx/gdx/gdy living in dead
 // arg homes (int-copied ix/iy) in the original. Parenthesised operands: no change.
 // WIP: 31 instructions differ (was 36; permute: re-read it->v_20 fields directly and reordered dy/gdx declarations). Left: ix/iy/dx/gdx/gdy memory homes (dead arg slots).
+// blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 22 (baseline), no drop.
+// Tried splitting dx/gdx/dy/gdy declarations without initializers then separate assignments (22); guided_search 22 -> 22.
 WIP_FUNC(0x49D7E0)
 char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
