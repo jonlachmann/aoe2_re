@@ -73,9 +73,9 @@ public:
     C_vt621A28_Sprite* sprite_10;   // +0x10
     char pad_14[0xa4 - 0x14];
     float speed_a4;                 // +0xA4
-    int f_a8, f_ac, f_b0, f_b4;     // +0xA8..+0xB4
+    float f_a8, f_ac, f_b0, f_b4;     // +0xA8..+0xB4
     float f_b8;                     // +0xB8 facing angle (radians)
-    int f_bc;                       // +0xBC
+    float f_bc;                       // +0xBC
     char f_c0;                      // +0xC0
     char pad_c1[3];
     int f_c4, f_c8;                 // +0xC4/+0xC8
@@ -84,7 +84,7 @@ public:
     char pad_d6[2];
     int f_d8;                       // +0xD8
     char pad_dc[8];
-    int f_e4, f_e8, f_ec;           // +0xE4..+0xEC
+    float f_e4, f_e8, f_ec;           // +0xE4..+0xEC
     C_vt621A28_Dir dir_f0;          // +0xF0 (reset to 1,0,0)
     C_vt621A28_Dir dir_fc;          // +0xFC (reset to 0,0,-1)
     C_vt621A28_Path* path_108;      // +0x108
