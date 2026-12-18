@@ -604,7 +604,7 @@ void C_vt61E328::M_435DF0(C_vt61E328* a1)
 {
 #ifndef MATCHED_NATIVE
     if (sprite_10 == ((T435AD0Type*)master_08)->field_11c) {
-        int v = *(int*)((char*)a1 + 0x11c);
+        int v = a1->f_11c;
         if (v)
             Vat_40(v);
     }
