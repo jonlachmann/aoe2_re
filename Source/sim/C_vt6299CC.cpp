@@ -400,10 +400,7 @@ public:
     virtual void SetCC(int slot, float v);
 };
 
-class TDip6299 {
-public:
-    int Get_40CCC0(int player, int kind);
-};
+#include "app/C_vt61D460.hpp"
 
 class TVt30_6299 {
 public:
@@ -491,7 +488,7 @@ int C_vt6299CC::Update_56B130(int arg)
         FIELD(int, 0x527c) = 0;
         ((Log0Fn)sub_411630)(this, "Initial Diplomacy Settings:");
         for (int i = 1; i < player_f0->world_8c->numPlayers_48; i++) {
-            TDip6299* dip = (TDip6299*)((char*)this + 0x1348);
+            C_vt61D460* dip = (C_vt61D460*)((char*)this + 0x1348);
             ((Log4Fn)sub_411630)(this, "  Player #%d: Dislike=%d, Like=%d, Ambivalence=%d.",
                 i, dip->Get_40CCC0(i, 0), dip->Get_40CCC0(i, 2), dip->Get_40CCC0(i, 1));
         }
@@ -681,16 +678,8 @@ int C_vt6299CC::Save_56B990(int fd)
 // world at +0xF0, 0x410CC0/0x410DA0/0x410F20).
 #include "app/C_vt61D5A8.hpp"
 
-class T575660 {
-public:
-    void Add_575660(int obj);
-    void Drop_575C20(int obj);
-};
-class T562AD0 {
-public:
-    void Add_562AD0(int obj);
-    void Remove_562D50(int obj);
-};
+#include "types/sim/C_cluster_575C20.h"
+#include "types/sim/C_cluster_55F970.h"
 class T550560 {
 public:
     void RemoveNode_550560(int obj);
@@ -717,8 +706,8 @@ int C_vt6299CC::Add_56BB10(int obj)
 {
     if (obj == 0)
         return 0;
-    ((T575660*)((char*)this + 0x40e4))->Add_575660(obj);
-    ((T562AD0*)((char*)this + 0x1658))->Add_562AD0(obj);
+    ((C_cluster_575C20*)((char*)this + 0x40e4))->Add_575660(obj);
+    ((C_cluster_55F970*)((char*)this + 0x1658))->Add_562AD0(obj);
     return ((C_vt61D5A8*)this)->M_410CC0(obj);
 }
 
@@ -727,9 +716,9 @@ int C_vt6299CC::Add_56BB10(int obj)
 MATCH_FUNC(0x56BB50)
 int C_vt6299CC::Remove_56BB50(int obj)
 {
-    ((T575660*)((char*)this + 0x40e4))->Drop_575C20(obj);
+    ((C_cluster_575C20*)((char*)this + 0x40e4))->Drop_575C20(obj);
     ((T550560*)((char*)this + 0x104))->RemoveNode_550560(obj);
-    ((T562AD0*)((char*)this + 0x1658))->Remove_562D50(obj);
+    ((C_cluster_55F970*)((char*)this + 0x1658))->Remove_562D50(obj);
     return ((C_vt61D5A8*)this)->M_410DA0(obj);
 }
 
