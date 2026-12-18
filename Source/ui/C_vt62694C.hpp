@@ -32,6 +32,7 @@ public:
     char pad_04[0x7e4 - 4];
     C_pnl_txt* text_7e4;          // +0x7E4
     C_vt621F6C* rows_7e8[20];     // +0x7E8
+    char pad_838[0x840 - 0x838];  // +0x838: sizeof 0x840 (new(0x840) before the ctors 0x51CFE0/0x51D140 in 0x58BA90, 0x5B17D0, 0x5B4420)
     void Show_51D400(char* text, char show);
     void Refresh_51D500();
     int Msg_51DFC0(unsigned a4, int a5);   // slot +0x64
