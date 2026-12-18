@@ -33,6 +33,20 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - Don't edit CLAUDE.md, config, refs/ or the stock compiler. Don't run build_matched.sh / boot scripts
   (the coordinator does). Before reporting: one full `./venv/bin/python Scripts/match.py`, confirm [N/N].
 
+## Types: use the shared class headers (2026-12-18)
+- When the class you need has a shared header (`Source/<module>/<Class>.hpp`, or a generated
+  `Source/types/<module>/<Class>.h`), include it and use it. Don't declare a new TU-local view of that class,
+  don't cast to a private view, and don't read fields as `*(T*)((char*)p + N)`.
+- Field missing from the header? Add it there, into existing padding or a pad array, so offsets and sizeof
+  stay the same (the type of any field you add must come from the binary: x87 access = float, movsx/movzx =
+  short/byte, dereferenced = pointer; a plain mov copy is no evidence, `Scripts/types/fieldaccess.py`). A
+  shared-header edit needs the full `match.py` [N/N]: some TUs are tuned to the C1 symbol count
+  (docs/matching.md, 0x556D50) and shift when a header they include gains names.
+- Field typed wrong in the header (an int the binary does float math on)? Fix the type in place, same gate.
+- A TU-local view is still fine for a class with no shared header yet, or for a record nobody has named;
+  name it after the class if you know it (`C_vt62C064`), not after your function.
+- Background: docs/type_consolidation.md (tooling, conflicts, how the passes run).
+
 ## Proven VC6 fixes (try these before giving up)
 - Callee declared __stdcall but really thiscall (check ecx) / wrong return type / missing hidden struct-return pointer.
 - Win32 calls via real `extern "C" __declspec(dllimport)` prototypes (VC6 caches IAT slot in a register).
