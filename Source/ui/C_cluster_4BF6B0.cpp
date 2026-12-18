@@ -425,6 +425,9 @@ char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a
 // register-allocated diagonal pointers, so one shared `p`/`pd` (W block or
 // function scope) or a named sqrt operand (int/double d2) leaves the list
 // unchanged (18).
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 18 (baseline), no drop.
+// Tried split float dist declaration/assignment (18), swap hm1/wm1 declaration order (23), swap sqrt sum dx*dx+dy*dy (18);
+// guided_search 18 -> 18.
 #define BF_POOL ((unsigned char**)pool_2c)
 #define BF_PX ((int*)a3)
 #define BF_PY ((int*)a4)
