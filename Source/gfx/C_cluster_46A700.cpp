@@ -334,10 +334,12 @@ public:
     int f_330, f_334, f_338, f_33c;
     M46A700_340 m_340;            // +0x340
     R46A700_34C r_34c;            // +0x34C
-    int f_360, f_364;
+    float f_360, f_364;           // order range, target radius (C_vt620A64.hpp)
     G46A700_368 g_368;            // +0x368
     N46A700_370 n_370;            // +0x370
-    int f_394, f_398, f_39c, f_3a0, f_3a4;
+    int f_394, f_398;
+    float f_39c;                  // +0x39C (float in C_vt620A64.hpp)
+    int f_3a0, f_3a4;
     char pad_3a8[0x480 - 0x3a8];
     int f_480;                    // +0x480
 };
