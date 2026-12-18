@@ -32,14 +32,11 @@ C_vt61E8C0* C_vt61E8C0::M_43E740()
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td43e7b0 {
-public:
-    void Other_43e7b0();
-};
+#include "game/C_vt61E8C0.hpp"
 MATCH_FUNC(0x43E790)
 C_vt61E8C0* C_vt61E8C0::D_43E790(int flags)
 {
-    ((Td43e7b0*)this)->Other_43e7b0();
+    (this)->M_43E7B0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
