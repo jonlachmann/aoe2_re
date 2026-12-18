@@ -10,10 +10,7 @@
 extern int g_66db7c;
 
 // 0x433320 — game-clock tick on the 0x664520 world object.
-class S433320 {
-public:
-    void M_433320();
-};
+#include "game/C_global_66451C.hpp"
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
@@ -648,7 +645,7 @@ void C_mouseptr::Poll_48B5B0()
     unsigned long now = timeGetTime();
     if (field_264 != 0 && now - field_260 > 0x32) {
         field_260 = now;
-        (*(S433320**)ADDR(0x664520))->M_433320();
+        (*(C_global_66451C**)ADDR(0x664520))->M_433320();
     }
     if (enabled_134 == 0 || initialised_0 == 0 || hotRectOn_144 == 0 || hotRectActive_148 == 0
         || now - lastDraw_150 < 0x22)
