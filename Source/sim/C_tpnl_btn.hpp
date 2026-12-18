@@ -17,6 +17,7 @@ class C_tpnl_btn_shape;
 #define TPNL_BTN_PTR(T) T*
 #endif
 
+class C_cluster_5207B0;
 // engine: tpnl_btn ("tpnl_btn::draw*" asserts in 0x5A6030), a pnl_btn derivative (same layout to +0x2D4)
 class C_tpnl_btn {
 public:
@@ -87,7 +88,9 @@ public:
     char pad_04[0x0c - 0x04];      // +0x04..+0x0C
     int x_0c;                   // +0x0C screen x
     int y_10;                  // +0x10 screen y
-    char pad_14[0x20 - 0x14];      // +0x14..+0x20
+    void *f_14;  // +0x14
+    char pad_18[0x4];
+    void *f_1c;  // +0x1C
     TPNL_BTN_PTR(TDrawArea) render_area_20;           // +0x20 render area
     int rect_left_24;                  // +0x24 rect left
     int rect_top_28;                  // +0x28 rect top
@@ -97,7 +100,13 @@ public:
     int need_redraw_38;                  // +0x38 draw result
     char pad_3c[0x40 - 0x3c];      // +0x3C
     TPNL_BTN_PTR(C_tpnl_btn_parent) parent_40;   // +0x40 parent panel
-    char pad_44[0x6c - 0x44];      // +0x44..+0x6C
+    void *f_44;  // +0x44
+    void *f_48;  // +0x48
+    void *f_4c;  // +0x4C
+    void *f_50;  // +0x50
+    void *f_54;  // +0x54
+    void *f_58;  // +0x58
+    char pad_5C[0x10];
     int active_6c;                  // +0x6C
     int visible_70;                  // +0x70
     char pad_74[4];                // +0x74
@@ -109,7 +118,8 @@ public:
     int overrideId2_144;                      // +0x144 (0x4E68A0 stores the entry word)
     char pad_148[0x14c - 0x148];
     int drawMode_14c;                 // +0x14C
-    char pad_150[0x158 - 0x150];   // +0x150..+0x158
+    char pad_150_2[0x4];
+    C_cluster_5207B0 *f_154;  // +0x154
     TPNL_BTN_PTR(C_tpnl_btn_shape) shapes_158;   // +0x158 picture shape
     char pad_15c[0x17c - 0x15c];   // +0x15C..+0x17C
     short shapeFrames_17c[9];            // +0x17C per-state picture frame
