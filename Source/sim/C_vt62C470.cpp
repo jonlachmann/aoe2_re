@@ -11,10 +11,7 @@
 extern void sub_4CD3E0();
 
 // 0x5C0A60 — return the helper's value plus eight.
-class T4CD410 {
-public:
-    int Size_4CD410();
-};
+#include "ui/C_vt623E50.hpp"
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -95,7 +92,7 @@ C_vt62C470_5C09E0::C_vt62C470_5C09E0(int fd) : T4CD320Base(fd)
 MATCH_FUNC(0x5C0A60)
 int C_vt62C470::M_5C0A60()
 {
-    return ((T4CD410*)this)->Size_4CD410() + 8;
+    return ((C_vt623E50*)this)->Size_4CD410() + 8;
 }
 
 // 0x5C0A70 — save: base 0x4CD430(fd), then +0x14 / +0x18 (0x4BE950).
