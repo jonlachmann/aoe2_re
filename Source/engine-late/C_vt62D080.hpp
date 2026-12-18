@@ -61,7 +61,15 @@ public:
     E5E0_Rect rect_24;            // +0x24
     char pad_34[0x40 - 0x34];
     E5DFOwner40* owner_40;        // +0x40
-    char pad_44[0xc4 - 0x44];
+    void *f_44;  // +0x44
+    void *f_48;  // +0x48
+    void *f_4c;  // +0x4C
+    void *f_50;  // +0x50
+    void *f_54;  // +0x54
+    void *f_58;  // +0x58
+    char pad_5C[0x1C];
+    int f_78;  // +0x78 aka f78
+    char pad_7C[0x48];
     int field_c4;                 // +0xC4
     int mouse_x_c8;                      // +0xC8 last mouse x
     int mouse_y_cc;                      // +0xCC last mouse y
@@ -73,14 +81,29 @@ public:
     E5E2Table* table_108;         // +0x108
     E5E2Player* player_10c;       // +0x10C
     E5E2Map* map_110;             // +0x110
-    char pad_114[0x148 - 0x114];
+    char pad_114_2[0x28];
+    float f_13c;  // +0x13C
+    float f_140;  // +0x140
+    char pad_144[0x4];
     int box_148[4];               // +0x148..+0x154
-    char pad_158[0x16c - 0x158];
+    char pad_158_2[0x10];
+    void *f_168;  // +0x168
     unsigned char drag_16c;           // +0x16C
     char pad_16d[0x178 - 0x16d];
     E5E2Obj* preview_178;                // +0x178
     E5E2Obj* f17c[4];             // +0x17C
-    char pad_18c[0x36c - 0x18c];
+    void *f_18c;  // +0x18C
+    void *f_190;  // +0x190
+    void *f_194;  // +0x194
+    void *f_198;  // +0x198
+    char pad_19C[0x154];
+    void *f_2f0;  // +0x2F0
+    char pad_2F4[0x4C];
+    void *f_340;  // +0x340
+    char pad_344[0x4];
+    void *f_348;  // +0x348
+    void *f_34c;  // +0x34C
+    char pad_350[0x1C];
     E5E2Entry* table_36c;         // +0x36C
     char pad_370[0x4];
     int table_n_374;              // +0x374
