@@ -7,11 +7,7 @@ extern void (__stdcall *g_61C284)(int a1);
 extern void (__stdcall *g_61C288)(void* a1, int a2, int a3);
 
 // +0x1E8 mouse pointer (C_mouseptr) method the body calls (lifted only).
-class T48B490 {
-public:
-    void Disable_48B490();
-    void Enable_48B4F0();
-};
+#include "types/ui/C_cluster_48B300.h"
 
 MATCH_FUNC(0x41F920)
 void C_vt61DF78::M_41F920()
@@ -21,7 +17,7 @@ void C_vt61DF78::M_41F920()
             g_61C284(0);
             g_61C288(hwnd_28, -0xc, 0);
         } else {
-            ((T48B490*)mousePtr_1E8)->Disable_48B490();
+            ((C_cluster_48B300*)mousePtr_1E8)->Disable_48B490();
         }
         field_1f4 = 0;
     }
@@ -43,12 +39,12 @@ void C_vt61DF78::M_41F980(int show)
         g_61C284(0);
         g_61C288(hwnd_28, -0xc, 0);
         if (field_1f4 != 0)
-            ((T48B490*)mousePtr_1E8)->Enable_48B4F0();
+            ((C_cluster_48B300*)mousePtr_1E8)->Enable_48B4F0();
         else
-            ((T48B490*)mousePtr_1E8)->Disable_48B490();
+            ((C_cluster_48B300*)mousePtr_1E8)->Disable_48B490();
         return;
     }
-    ((T48B490*)mousePtr_1E8)->Disable_48B490();
+    ((C_cluster_48B300*)mousePtr_1E8)->Disable_48B490();
     if (field_1f4 != 0) {
         g_61C284(field_1fc);
         g_61C288(hwnd_28, -0xc, field_1fc);
