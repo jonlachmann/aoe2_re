@@ -5667,6 +5667,9 @@ void C_scr_sed::Setup_50E2C0()
 // early `p = field_a54`, x assigned before p, and two pointers (a38/a54) don't
 // reorder them; `field_a38[i]/field_a54[i]` with a running i gets the roles
 // but adds the per-row base pointer.
+// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 30 (baseline), no drop.
+// Tried scoped d54 local for below/call (30), move below assignment after field_d54 call (67),
+// swap half/below decl order (30), move below assignment before GetHeight computation (68); guided_search 30 -> 30.
 WIP_FUNC(0x511830)
 void C_scr_sed::Layout_511830()
 {
