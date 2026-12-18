@@ -20,7 +20,14 @@ public:
     int columns_7f0;                // +0x7F0 visible column count
     int tab_hover_7f4;                // +0x7F4 page tab hover active
     void* hover_tab_7f8;              // +0x7F8 hovered page tab
-    char pad_7fc[0x81C - 0x7FC];
+    int f_7fc;  // +0x7FC aka w_7fc
+    int h_800;  // +0x800
+    int f_804;  // +0x804 aka w_804
+    int h_808;  // +0x808
+    int f_80c;  // +0x80C aka w_80c
+    int h_810;  // +0x810
+    int f_814;  // +0x814 aka w_814
+    int h_818;  // +0x818
     int cell_char_w_81c;                // +0x81C table cell width per char
     int cell_chars_820;                // +0x820 table cell width in chars
     char pad_824[0x828 - 0x824];
@@ -50,7 +57,8 @@ public:
     int sound_C7C;                // +0xC7C sound (0x520A80 class)
     int sound_id_c80;                // +0xC80 sound id (-1 none)
     C_cluster_520CE0* sound_mgr_c84;  // +0xC84 sound manager (0x4D3970)
-    char pad_c88[0xC90 - 0xC88];
+    int f_c88;  // +0xC88 aka field_c88
+    int f_c8c;  // +0xC8C aka field_c8c
     C_vt621F6C* field_c90;        // +0xC90
     C_vt621F6C* field_c94;        // +0xC94
     int music_started_c98;                // +0xC98 end music started
