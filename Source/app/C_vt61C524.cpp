@@ -1103,38 +1103,38 @@ C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
 // 0x409DE0 (formerly app/free_app.cpp).
 
 MATCH_FUNC(0x409DE0)
-float C_vt61C524::TargetX_409DE0()
+float C_vt61D2C0::TargetX_409DE0()
 {
     return this->targetX_20;
 }
 
 MATCH_FUNC(0x409DF0)
-float C_vt61C524::TargetY_409DF0()
+float C_vt61D2C0::TargetY_409DF0()
 {
     return this->targetY_24;
 }
 
 MATCH_FUNC(0x409E00)
-float C_vt61C524::TargetZ_409E00()
+float C_vt61D2C0::TargetZ_409E00()
 {
     return this->targetZ_28;
 }
 
 MATCH_FUNC(0x409A00)
-unsigned short C_vt61C524::GetActionType_409A00()
+unsigned short C_vt61D2C0::GetActionType_409A00()
 {
     return this->actionType_04;
 }
 
 MATCH_FUNC(0x409A20)
-bool C_vt61C524::M_409A20(int unused)
+bool C_vt61D2C0::M_409A20(int unused)
 {
     (void)unused;
     return false;
 }
 
 MATCH_FUNC(0x409A30)
-bool C_vt61C524::M_409A30(int a, int b)
+bool C_vt61D2C0::M_409A30(int a, int b)
 {
     (void)a; (void)b;
     return false;
@@ -1903,7 +1903,7 @@ void C_vt61C524::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
 class D61C524 { public: virtual void Delete(int flags); };
 
 MATCH_FUNC(0x409560)
-int C_vt61C524::M_409560()
+int C_vt61D2C0::M_409560()
 {
     if (targetX_20 != -1.0f)
         return actor_08->Zone_52BDB0((int)targetX_20, (int)targetY_24) & 0xff;
@@ -1935,33 +1935,33 @@ public:
     int Get_529B60(short id);     // 0x529B60
 };
 MATCH_FUNC(0x4095A0)
-C_vt61C524* C_vt61C524::Init_4095A0(int a1, int a2, int a3)
+C_vt61D2C0* C_vt61D2C0::Init_4095A0(int a1, int a2, int a3)
 {
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
     this->field_3d = 0;
     *(void**)this = &g_vt_61D2C0f;
     if (a3 != 0)
-        this->C_vt61C524::Load_409660(a1, a2);
+        this->C_vt61D2C0::Load_409660(a1, a2);
     return this;
 }
 MATCH_FUNC(0x409600)
-C_vt61C524* C_vt61C524::Init_409600(int a1, int a2)
+C_vt61D2C0* C_vt61D2C0::Init_409600(int a1, int a2)
 {
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
     this->field_3d = 0;
     *(void**)this = &g_vt_61D2C0f;
     if (a2 != 0)
-        this->C_vt61C524::Init_4097C0((U61C524*)a1);
+        this->C_vt61D2C0::Init_4097C0((U61C524*)a1);
     return this;
 }
 MATCH_FUNC(0x409630)
-void C_vt61C524::Dtor_409630()
+void C_vt61D2C0::Dtor_409630()
 {
     *(void**)this = (void*)0x61D2C0;
     this->SetTarget_409AD0(0);
-    this->C_vt61C524::SetTarget2_409B50(0);
+    this->C_vt61D2C0::SetTarget2_409B50(0);
     if (this->subActions_34 != 0)
     {
         ((D61C524*)this->subActions_34)->Delete(1);
@@ -1970,7 +1970,7 @@ void C_vt61C524::Dtor_409630()
 }
 
 MATCH_FUNC(0x409660)
-int C_vt61C524::Load_409660(int fd, int a2)
+int C_vt61D2C0::Load_409660(int fd, int a2)
 {
     short idx;
     this->actionType_04 = 0;
@@ -2010,7 +2010,7 @@ int C_vt61C524::Load_409660(int fd, int a2)
 }
 
 MATCH_FUNC(0x4097C0)
-int C_vt61C524::Init_4097C0(U61C524* a1)
+int C_vt61D2C0::Init_4097C0(U61C524* a1)
 {
     this->actionType_04 = 0;
     this->actor_08 = a1;
@@ -2038,7 +2038,7 @@ public:
 #endif
 
 MATCH_FUNC(0x409810)
-C_vt61CAB4* C_vt61C524::MakeActionList_409810(int a1)
+C_vt61CAB4* C_vt61D2C0::MakeActionList_409810(int a1)
 {
 #ifndef MATCHED_NATIVE
     return (C_vt61CAB4*)new N409810(this->actor_08);
@@ -2054,7 +2054,7 @@ C_vt61CAB4* C_vt61C524::MakeActionList_409810(int a1)
 class R409880 { public: U61C524* Relink_529B40(int id); };
 class L409880 { public: void Relink_405860(); };
 MATCH_FUNC(0x409880)
-void C_vt61C524::Relink_409880()
+void C_vt61D2C0::Relink_409880()
 {
     if (target_10) {
         target_10 = (int)((R409880*)actor_08)->Relink_529B40(target_10);
@@ -2076,7 +2076,7 @@ void C_vt61C524::Relink_409880()
 struct Id02_4098D0 { char pad[2]; short id_02; };
 struct Id72_4098D0 { char pad[0x72]; short id_72; };
 MATCH_FUNC(0x4098D0)
-void C_vt61C524::Save_4098D0(int fd)
+void C_vt61D2C0::Save_4098D0(int fd)
 {
     int id;
     short sid;
@@ -2104,7 +2104,7 @@ void C_vt61C524::Save_4098D0(int fd)
 // 0x409A40 — slots +0x20/+0x24: drop the +0x10 / +0x14 objects once gone
 // (state >= 7) through slots +0x54 / +0x58.
 MATCH_FUNC(0x409A40)
-bool C_vt61C524::Check_409A40()
+bool C_vt61D2C0::Check_409A40()
 {
     if (target_10 && ((U61C524*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -2123,7 +2123,7 @@ public:
     int count_08;                 // +0x08
 };
 MATCH_FUNC(0x409A80)
-bool C_vt61C524::Check_409A80()
+bool C_vt61D2C0::Check_409A80()
 {
     if (target_10 && ((U61C524*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -2136,7 +2136,7 @@ bool C_vt61C524::Check_409A80()
 #endif
 
 MATCH_FUNC(0x409B50)
-void C_vt61C524::SetTarget2_409B50(U61C524* t)
+void C_vt61D2C0::SetTarget2_409B50(U61C524* t)
 {
     if (this->target2_14 != 0 && this->target2_14 != t)
     {
@@ -2202,7 +2202,7 @@ public:
     virtual void V_1C(O_409BD0* o, E_409BD0* from, E_409BD0* to);
 };
 MATCH_FUNC(0x409BD0)
-void C_vt61C524::M_409BD0(O_409BD0* o)
+void C_vt61D2C0::M_409BD0(O_409BD0* o)
 {
     if (task_30 != 0 && o->list_f8 != 0)
     {
@@ -2233,7 +2233,7 @@ void C_vt61C524::M_409BD0(O_409BD0* o)
 // 0x409CC0 — action state name (state +0x0C) into buf.
 #include <string.h>
 MATCH_FUNC(0x409CC0)
-void C_vt61C524::StateName_409CC0(char* buf)
+void C_vt61D2C0::StateName_409CC0(char* buf)
 {
     switch (state_0c)
     {
@@ -2266,7 +2266,7 @@ void S40SetBulk::SetByte_409E10(unsigned char v)
 }
 
 MATCH_FUNC(0x409E20)
-U61C524* C_vt61C524::Target_409E20()
+U61C524* C_vt61D2C0::Target_409E20()
 {
     if (this->targetId_18 >= 0)
         return this->actor_08->owner_0c->world_8c->Get_5EA420(this->targetId_18);
@@ -2275,7 +2275,7 @@ U61C524* C_vt61C524::Target_409E20()
 
 // 0x409E40 — slot +0x50: the +0x14 target looked up again by its id.
 MATCH_FUNC(0x409E40)
-U61C524* C_vt61C524::Target2_409E40()
+U61C524* C_vt61D2C0::Target2_409E40()
 {
     if (this->target2Id_1C >= 0)
         return this->actor_08->owner_0c->world_8c->Get_5EA420(this->target2Id_1C);

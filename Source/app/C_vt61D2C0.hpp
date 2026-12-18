@@ -1,11 +1,82 @@
-// C_vt61D2C0 — vtable class 0x61D2C0. Owner header created by the S6 structure pass:
-// methods are declared here as their bodies are folded out of TU-local views;
-// the field layout and base class are not modelled yet.
+// C_vt61D2C0 — the RGE unit-action base class, vtable 0x61D2C0 (ctor bodies 0x4095A0 load /
+// 0x409600 new, dtor 0x409630, slot bodies 0x409560..0x409E40). Every action class derives from
+// it: the 0x40-byte layout below is what infer.py finds for the base and for the 33 action
+// classes whose ctors call 0x4095A0/0x409600 (data/types/inferred.json); C_vt61C524 (move-to,
+// 0x68 bytes) and C_vt61C9D4 (0x40) derive from it here. The virtual slots are named after the
+// bodies the source has (several after the move-to override that defines them).
 #pragma once
 
 #include "Function.hpp"
 
+class U61C524;
+class C_vt61CAB4;
+struct M61C524;
+struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
+struct E_409BD0;
+
 class C_vt61D2C0 {
 public:
+    virtual void Vt_0();
+    virtual int Init_4097C0(U61C524* a1);  // slot +0x04
+    virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
+    virtual C_vt61CAB4* MakeActionList_409810(int a1);  // slot +0x0C
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void M_401500(char a1);  // slot +0x1C
+    virtual void Vt_8();
+    virtual void Vt_9();
+    virtual char Update_401930();   // slot +0x28 (0x401930)
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15();
+    virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)
+    virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);  // slot +0x44
+    virtual void Vt_18();
+    virtual U61C524* Target_409E20();  // slot +0x4C
+    virtual void Vt_20();
+    virtual void SetTarget_402960(int a1);  // slot +0x54
+    virtual void SetTarget2_409B50(U61C524* t);  // slot +0x58
+    virtual void SetState_4015F0(unsigned char st);   // slot +0x5C
+
+    unsigned short actionType_04;      // +0x04
+    char pad_06[2];               // +0x06
+    U61C524* actor_08;            // +0x08 actor unit
+    unsigned char state_0c;       // +0x0C
+    char pad_0d[3];
+    int target_10;                 // +0x10
+    U61C524* target2_14;           // +0x14
+    int targetId_18;                 // +0x18
+    int target2Id_1C;             // +0x1C
+    float targetX_20;               // +0x20
+    float targetY_24;               // +0x24
+    float targetZ_28;               // +0x28
+    float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
+    int task_30;                 // +0x30
+    C_vt61CAB4* subActions_34;         // +0x34
+    int field_38;                 // +0x38
+    unsigned char field_3c;       // +0x3C
+    unsigned char field_3d;       // +0x3D
+    char pad_3e[2];
+
+    int M_409560();
+    void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
+    void SetTarget_409AD0(int a1);     // unresolved callee at 0x409AD0
+    void Relink_409880();         // slot +0x10
+    bool Check_409A40();          // slots +0x20/+0x24
+    bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
+    U61C524* Target2_409E40();          // slot +0x50
+    unsigned short GetActionType_409A00();
+    bool M_409A20(int unused);
+    bool M_409A30(int a, int b);
+    void Dtor_409630();
+    float TargetX_409DE0();
+    float TargetY_409DF0();
+    float TargetZ_409E00();
+    void StateName_409CC0(char* buf);
+    C_vt61D2C0* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
+    C_vt61D2C0* Init_409600(int a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
     C_vt61D2C0* D_4095E0(int flags);   // 0x4095E0 scalar deleting dtor (slot 0)
 };

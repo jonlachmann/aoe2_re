@@ -8,7 +8,7 @@
 #include "Function.hpp"
 #include "app/C_vt61C524.hpp"
 
-class C_vt61C9D4 : public C_vt61C524 {
+class C_vt61C9D4 : public C_vt61D2C0 {
 public:
     void SetByte_54ADD0(unsigned char v);   // 0x54ADD0 state byte +0x0C
     C_vt61C9D4* Init_405680(int a1, int a2);   // 0x405680 load ctor wrapper

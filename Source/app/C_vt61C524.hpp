@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "app/C_vt61D2C0.hpp"
 
 class U61C524;
 class C_vt61CAB4;
@@ -327,56 +328,14 @@ struct E_402890;   // TU-local view in app/C_vt61C524.cpp
 class U_402110;   // TU-local view in app/C_vt61C524.cpp (target unit)
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
 struct E_409BD0;
-class C_vt61C524 {
+class C_vt61C524 : public C_vt61D2C0 {
 public:
-    virtual void Vt_0();
-    virtual int Init_4097C0(U61C524* a1);  // slot +0x04
-    virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
-    virtual C_vt61CAB4* MakeActionList_409810(int a1);  // slot +0x0C
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void M_401500(char a1);  // slot +0x1C
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual char Update_401930();   // slot +0x28 (0x401930)
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)
-    virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);  // slot +0x44
-    virtual void Vt_18();
-    virtual U61C524* Target_409E20();  // slot +0x4C
-    virtual void Vt_20();
-    virtual void SetTarget_402960(int a1);  // slot +0x54
-    virtual void SetTarget2_409B50(U61C524* t);  // slot +0x58
-    virtual void SetState_4015F0(unsigned char st);   // slot +0x5C
+    // Overrides of base-action slots (declared virtual in C_vt61D2C0).
+    virtual void M_401500(char a1);   // override (slot +0x1C)
+    virtual char Update_401930();   // override (slot +0x28)
+    virtual void SetTarget_402960(int a1);   // override (slot +0x54)
+    virtual void SetState_4015F0(unsigned char st);   // override (slot +0x5C)
 
-    int M_409560();
-    void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
-
-    unsigned short actionType_04;      // +0x04
-    char pad_06[2];               // +0x06
-    U61C524* actor_08;            // +0x08 actor unit
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    int target_10;                 // +0x10
-    U61C524* target2_14;           // +0x14
-    int targetId_18;                 // +0x18
-    int target2Id_1C;             // +0x1C
-    float targetX_20;               // +0x20
-    float targetY_24;               // +0x24
-    float targetZ_28;               // +0x28
-    float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
-    int task_30;                 // +0x30
-    C_vt61CAB4* subActions_34;         // +0x34
-    int field_38;                 // +0x38
-    unsigned char field_3c;       // +0x3C
-    unsigned char field_3d;       // +0x3D
-    char pad_3e[2];
-    // --- 0x61C524 (move-to action) ---
     int field_40;                 // +0x40
     int field_44;                 // +0x44
     int field_48;                 // +0x48
@@ -392,28 +351,13 @@ public:
     float field_60;               // +0x60
     float field_64;               // +0x64
 
-    void SetTarget_409AD0(int a1);     // unresolved callee at 0x409AD0
-    void Relink_409880();         // slot +0x10
-    bool Check_409A40();          // slots +0x20/+0x24
-    bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
-    U61C524* Target2_409E40();          // slot +0x50
-    unsigned short GetActionType_409A00();
-    bool M_409A20(int unused);
-    bool M_409A30(int a, int b);
     int M_4015E0();
-    void Dtor_409630();
     int M_402230(int* out);
     void M_402850();
     C_vt61C524* D_401150(int flags);   // 0x401150 scalar deleting dtor
     void Dtor_4013E0();
-    float TargetX_409DE0();
-    float TargetY_409DF0();
-    float TargetZ_409E00();
     void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
-    void StateName_409CC0(char* buf);
     void Save_4013F0(int fd);
-    C_vt61C524* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
-    C_vt61C524* Init_409600(int a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
     int Retarget_402110(U_402110* t, int a2, int a3, int a4);   // 0x402110
 };
 
