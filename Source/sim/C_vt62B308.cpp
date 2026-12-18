@@ -206,10 +206,7 @@ void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
 
 // 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
 // a2 as the tile id, the unlit path uses a4.
-class T59ABF0 {
-public:
-    bool M_59ABF0(int a4);
-};
+#include "types/sim/T59ABF0.h"
 class T59AF30 {
 public:
     bool Free_59AF30(int x, int y);
