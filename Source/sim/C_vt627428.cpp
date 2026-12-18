@@ -638,47 +638,6 @@ void C_vt627428::Reset_52D170()
 // three fresh action lists (slot +0x32C), the type-0x114 group entry, the
 // +0x224.. defaults, and for AI-visible game modes the 0x532C60 mark on
 // types 0x75/0x9B/0x46. Returns 1.
-class V52D2E0 {
-public:
-    virtual void vi_00(); virtual void vi_01(); virtual void vi_02(); virtual void vi_03(); virtual void vi_04(); virtual void vi_05();
-    virtual void vi_06(); virtual void vi_07(); virtual void vi_08(); virtual void vi_09(); virtual void vi_0a(); virtual void vi_0b();
-    virtual void vi_0c(); virtual void vi_0d(); virtual void vi_0e(); virtual void vi_0f();
-    virtual void Vt_40(int a1);  // +0x40
-    virtual void vi_11(); virtual void vi_12(); virtual void vi_13(); virtual void vi_14(); virtual void vi_15(); virtual void vi_16();
-    virtual void vi_17(); virtual void vi_18();
-    virtual void Vt_64(int a1);  // +0x64
-    virtual void vi_1a(); virtual void vi_1b(); virtual void vi_1c(); virtual void vi_1d(); virtual void vi_1e(); virtual void vi_1f();
-    virtual void vi_20(); virtual void vi_21(); virtual void vi_22(); virtual void vi_23(); virtual void vi_24(); virtual void vi_25();
-    virtual void vi_26(); virtual void vi_27(); virtual void vi_28(); virtual void vi_29(); virtual void vi_2a(); virtual void vi_2b();
-    virtual void vi_2c(); virtual void vi_2d(); virtual void vi_2e(); virtual void vi_2f(); virtual void vi_30(); virtual void vi_31();
-    virtual void vi_32(); virtual void vi_33(); virtual void vi_34(); virtual void vi_35(); virtual void vi_36(); virtual void vi_37();
-    virtual void vi_38(); virtual void vi_39(); virtual void vi_3a(); virtual void vi_3b(); virtual void vi_3c(); virtual void vi_3d();
-    virtual void vi_3e(); virtual void vi_3f(); virtual void vi_40(); virtual void vi_41(); virtual void vi_42(); virtual void vi_43();
-    virtual void vi_44(); virtual void vi_45(); virtual void vi_46(); virtual void vi_47(); virtual void vi_48(); virtual void vi_49();
-    virtual void vi_4a(); virtual void vi_4b(); virtual void vi_4c(); virtual void vi_4d(); virtual void vi_4e(); virtual void vi_4f();
-    virtual void vi_50(); virtual void vi_51(); virtual void vi_52(); virtual void vi_53(); virtual void vi_54(); virtual void vi_55();
-    virtual void vi_56(); virtual void vi_57(); virtual void vi_58(); virtual void vi_59(); virtual void vi_5a(); virtual void vi_5b();
-    virtual void vi_5c(); virtual void vi_5d(); virtual void vi_5e(); virtual void vi_5f(); virtual void vi_60(); virtual void vi_61();
-    virtual void vi_62(); virtual void vi_63(); virtual void vi_64(); virtual void vi_65(); virtual void vi_66(); virtual void vi_67();
-    virtual void vi_68(); virtual void vi_69(); virtual void vi_6a(); virtual void vi_6b(); virtual void vi_6c(); virtual void vi_6d();
-    virtual void vi_6e(); virtual void vi_6f(); virtual void vi_70(); virtual void vi_71(); virtual void vi_72(); virtual void vi_73();
-    virtual void vi_74(); virtual void vi_75(); virtual void vi_76(); virtual void vi_77(); virtual void vi_78(); virtual void vi_79();
-    virtual void vi_7a(); virtual void vi_7b(); virtual void vi_7c(); virtual void vi_7d(); virtual void vi_7e(); virtual void vi_7f();
-    virtual void vi_80(); virtual void vi_81(); virtual void vi_82(); virtual void vi_83(); virtual void vi_84(); virtual void vi_85();
-    virtual void vi_86(); virtual void vi_87(); virtual void vi_88(); virtual void vi_89(); virtual void vi_8a(); virtual void vi_8b();
-    virtual void vi_8c(); virtual void vi_8d(); virtual void vi_8e(); virtual void vi_8f(); virtual void vi_90(); virtual void vi_91();
-    virtual void vi_92(); virtual void vi_93(); virtual void vi_94(); virtual void vi_95(); virtual void vi_96(); virtual void vi_97();
-    virtual void vi_98(); virtual void vi_99(); virtual void vi_9a(); virtual void vi_9b(); virtual void vi_9c(); virtual void vi_9d();
-    virtual void vi_9e(); virtual void vi_9f(); virtual void vi_a0(); virtual void vi_a1(); virtual void vi_a2(); virtual void vi_a3();
-    virtual void vi_a4(); virtual void vi_a5(); virtual void vi_a6(); virtual void vi_a7(); virtual void vi_a8(); virtual void vi_a9();
-    virtual void vi_aa(); virtual void vi_ab(); virtual void vi_ac(); virtual void vi_ad(); virtual void vi_ae(); virtual void vi_af();
-    virtual void vi_b0(); virtual void vi_b1(); virtual void vi_b2(); virtual void vi_b3(); virtual void vi_b4(); virtual void vi_b5();
-    virtual void vi_b6(); virtual void vi_b7(); virtual void vi_b8(); virtual void vi_b9(); virtual void vi_ba(); virtual void vi_bb();
-    virtual void vi_bc(); virtual void vi_bd(); virtual void vi_be(); virtual void vi_bf(); virtual void vi_c0(); virtual void vi_c1();
-    virtual void vi_c2(); virtual void vi_c3(); virtual void vi_c4(); virtual void vi_c5(); virtual void vi_c6(); virtual void vi_c7();
-    virtual void vi_c8(); virtual void vi_c9(); virtual void vi_ca();
-    virtual void* Vt_32C();  // +0x32C
-};
 struct Ext52D2E0 {
     char pad_00[0x1ac];
     char f1ac; char p1ad[3];    // +0x1AC
@@ -741,12 +700,12 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
     ((Base52D2E0*)this)->Setup_532FB0(m, o, x, y, z);
     byte_4e = 0x50;
     object_state_48 = 0;
-    ((V52D2E0*)this)->Vt_64(0);
+    ((C_vt61CE24*)this)->SetState_52AC50(0);
     ((Own52D2E0*)owner_0C)->Count_4AEB80(((Master52D2E0*)master_08)->f10, -1);
     if (((Master52D2E0*)master_08)->class_16 != 0x33 && ((Master52D2E0*)master_08)->f10 != 0x165
         && ((Master52D2E0*)master_08)->f1f8 == -1) {
         if (((Master52D2E0*)master_08)->build_17e > 0) {
-            ((V52D2E0*)this)->Vt_40(((Master52D2E0*)master_08)->f1bc);
+            ((C_vt61CE24*)this)->SetGraphic_52A380(((Master52D2E0*)master_08)->f1bc);
             if (((Master52D2E0*)master_08)->b1c0)
                 Connect_52F210(1);
             if (((Master52D2E0*)master_08)->f10 == 0x32)
@@ -787,9 +746,9 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
             }
         }
     }
-    actions_1B8 = ((V52D2E0*)this)->Vt_32C();
-    field_1BC = (T406170*)((V52D2E0*)this)->Vt_32C();
-    acts_1E8 = (Acts531120*)((V52D2E0*)this)->Vt_32C();
+    actions_1B8 = ((C_vt61CE24*)this)->Make_407F50();
+    field_1BC = (T406170*)((C_vt61CE24*)this)->Make_407F50();
+    acts_1E8 = (Acts531120*)((C_vt61CE24*)this)->Make_407F50();
     if (((Master52D2E0*)master_08)->f10 == 0x114) {
         Group52D2E0* g = ((Own52D2E0*)owner_0C)->world_8c->group_2a0;
         if (g)
@@ -880,9 +839,9 @@ int C_vt627428::Load_52D630(int fd, int a2)
         else
             table[i] = (int*)(id + 1);
     }
-    actions_1B8 = ((V52D2E0*)this)->Vt_32C();
-    field_1BC = (T406170*)((V52D2E0*)this)->Vt_32C();
-    acts_1E8 = (Acts531120*)((V52D2E0*)this)->Vt_32C();
+    actions_1B8 = ((C_vt61CE24*)this)->Make_407F50();
+    field_1BC = (T406170*)((C_vt61CE24*)this)->Make_407F50();
+    acts_1E8 = (Acts531120*)((C_vt61CE24*)this)->Make_407F50();
     sub_4BE980(fd, &s->f1b5, 1);
     ((List52D630*)actions_1B8)->Load_4057F0(fd);
     ((List52D630*)field_1BC)->Load_4057F0(fd);
@@ -1815,16 +1774,6 @@ int C_vt627428::Neighbours_52F030(C_vt627428** out)
 // 0x52F210 — wall/gate facing from the connected neighbours (N+S -> 1,
 // W+E -> 0, NW+SE -> 3, NE+SW -> 4, else 2); with `recurse`, refresh the
 // neighbours too.
-class Vt52F210 {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
-    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i) VS10_627428(j)
-    VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n) VS10_627428(o)
-    VS10_627428(p) VS10_627428(q) VS10_627428(r)
-    VS627428(s0) VS627428(s1) VS627428(s2) VS627428(s3) VS627428(s4) VS627428(s5)
-    VS627428(s6) VS627428(s7) VS627428(s8)
-    virtual void Sync_2F4();                                        // +0x2F4
-};
 MATCH_FUNC(0x52F210)
 void C_vt627428::Connect_52F210(int recurse)
 {
@@ -1833,7 +1782,7 @@ void C_vt627428::Connect_52F210(int recurse)
         return;
     Neighbours_52F030(n);
     if (((Master627428*)master_08)->class_16 != 0x27) {
-        ((Vt52F210*)this)->Sync_2F4();
+        ((C_vt61CE24*)this)->SyncFacing_48CE80();
         if (n[0] && n[1] && !n[2] && !n[3])
             ((C_vt627094*)this)->SetFacing_52C200(1);
         else if (n[2] && n[3] && !n[0] && !n[1])
