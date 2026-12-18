@@ -1261,7 +1261,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
 // original; the row-0 copy is a loop (VC6 makes it rep movsd without a
 // movsb tail); the last-row loop indexes rows[nrows - 1].
 #pragma intrinsic(memset)
-// WIP: 76 instructions differ (was 79; permute: inlined nrows = field_24 reads, parenthesised k expressions; cleaned blank line). Left: remaining register/scheduling differences.
+// WIP: blk 69 -> 67 via guided copy_add cnt[r] = c; cnt[r] += 1 in j==0 arm, guided on 67 no gain (74 instr differ, was 76; permute: inlined nrows = field_24 reads, parenthesised k expressions; cleaned blank line). Left: remaining register/scheduling differences.
 WIP_FUNC(0x4688C0)
 void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 {
@@ -1291,7 +1291,7 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
             if (j == 0) {
                 int c = cnt[r];
                 rows[r][c] = u->Position_407CB0();
-                cnt[r] = c + 1;
+                cnt[r] = c; cnt[r] += 1;
             } else if (fabs(prev - cur) > 1e-7f) {
                 int c = cnt[r];
                 rows[r][c] = u->Position_407CB0();
