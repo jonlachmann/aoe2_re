@@ -313,6 +313,8 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 // cnt=i=0 via a zero register (orig immediates), y add not sunk past the
 // count>0 guard.
 // WIP: 49 instructions differ (was 63; permute: swapped cx/col and y +=/col/i declaration order; cleaned pad).
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 49 (baseline), no drop.
+// Tried swap i/cx declaration order (49), move y += before i/cx declarations (54); guided_search 49 -> 49.
 WIP_FUNC(0x45ABD0)
 void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
 {
