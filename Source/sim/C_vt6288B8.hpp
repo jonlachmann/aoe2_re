@@ -148,7 +148,7 @@ public:
 };
 class T6288B8Attack {
 public:
-    T6288B8Attack(T6288B8Unit* unit, T6288B8Unit* target, int a3, int a4, int a5, int a6, int a7, short a8, short a9);
+    T6288B8Attack(T6288B8Unit* unit, T6288B8Unit* target, int a3, int a4, int a5, float a6, float a7, short a8, short a9);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
