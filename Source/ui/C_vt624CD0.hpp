@@ -6,6 +6,7 @@
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
 
+class C_pnl_txt;
 // "Game Mission Dialog" (panel_ez, 87 slots): scenario buttons 0x65..0x6C.
 class C_vt624CD0 : public C_vt622060 {
 public:
@@ -15,7 +16,8 @@ public:
     int f_808;                    // +0x808
     int f_80c;                    // +0x80C
     C_vt621F6C* f_810;            // +0x810
-    char pad_814[0x820 - 0x814];
+    C_pnl_txt *f_814;  // +0x814
+    char pad_818[0x8];
     C_vt621F6C* start_btn_820;            // +0x820 start button
     C_vt621F6C* cancel_btn_824;            // +0x824 cancel button
     C_vt621F6C* f_828[8];         // +0x828
