@@ -31,7 +31,7 @@ C_vt629294* C_vt629294::D_54C040(int flags)
 int __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 #include "types/game/M401930.h"
-class T54C060Type { public: char pad_000[0x134]; int f134; };
+class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
 class T54C060Player { public: char pad_00[0x74]; T54C060Type** types_74; };
 class T54C060Unit {
 public:
@@ -62,7 +62,7 @@ public:
     int f40;                      // +0x40
     unsigned char b44;            // +0x44
     char pad_45[3];
-    int f48;                      // +0x48
+    float f48;                    // +0x48 range (float: 0x54C3D0 fcomp)
 };
 class C_vt629294_54C060 : public T54BF70Action {
 public:
@@ -70,7 +70,7 @@ public:
     int f40;                      // +0x40
     unsigned char b44;            // +0x44
     char pad_45[3];
-    int f48;                      // +0x48
+    float f48;                    // +0x48 range (float: 0x54C3D0 fcomp)
 };
 MATCH_FUNC(0x54BF70)
 C_vt629294_54BF70::C_vt629294_54BF70(int file, int unit)
