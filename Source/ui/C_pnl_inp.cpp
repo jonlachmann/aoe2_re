@@ -985,7 +985,7 @@ void C_pnl_inp::M_408050(int a, int b)
 MATCH_FUNC(0x4B4600)
 void C_pnl_inp::SetInt_4B4600(int v)
 {
-    *(int*)((char*)this + 0x188) = v;
+    this->bevelType_188 = v;
 }
 
 MATCH_FUNC(0x4BAF60)
@@ -1099,12 +1099,7 @@ struct T4BAFB0Obj {
     char pad_17e[0x184 - 0x17e];
     short piercearmor_184;
 };
-struct T4BAFB0Techs {
-    char pad_00[4];
-    short count_04;
-    void GetCosts_58FFB4(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
-    void Costs_59088F(int id, short* t0, short* a0, short* t1, short* a1, short* t2, short* a2);
-};
+#include "types/sim/T59C600Tech.h"
 struct T4BAFB0ObjList {
     char pad_00[0x18];
     short count_18;
@@ -1115,14 +1110,14 @@ struct T4BAFB0Master {
     char pad_00[0x54];
     T4BAFB0ObjList** lists_54;
     char pad_58[0x1f4 - 0x58];
-    T4BAFB0Techs* techs_1f4;
+    T59C600Tech* techs_1f4;
 };
 struct T4BAFB0Player {
     char pad_00[0x70];
     int count_70;
     T4BAFB0Obj** objs_74;
     char pad_78[0x102c - 0x78];
-    T4BAFB0Techs* techs_102c;
+    T59C600Tech* techs_102c;
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern "C" int __cdecl Mbscmp_5FF828(const char* a, const char* b);
@@ -1652,44 +1647,44 @@ MATCH_FUNC(0x4BA410)
 void C_pnl_inp::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
-    *(int*)((char*)this + 0x17c) = *(int*)((char*)this + 0x14);
+    *(int*)((char*)this + 0x17c) = this->width_14;
     if (field_14c != 0 && scrollbar_148 != 0)
     {
         scrollbar_148->Vat_14(0);
-        *(int*)((char*)this + 0x184) = 0;
+        this->field_184 = 0;
         int d0c;
         int d10;
         if (parent_40 != 0)
         {
-            d0c = *(int*)((char*)this + 0xc) -
+            d0c = this->x_0c -
                   ((C_cluster_47DA00*)parent_40)->GetX_47DA00();
-            d10 = *(int*)((char*)this + 0x10) -
+            d10 = this->y_10 -
                   ((TPnlInpParent49F620*)parent_40)->GetY_49F620();
         }
         else
         {
-            d0c = *(int*)((char*)this + 0xc);
-            d10 = *(int*)((char*)this + 0x10);
+            d0c = this->x_0c;
+            d10 = this->y_10;
         }
         int base = *(int*)((char*)this + 0x180);
         scrollbar_148->Vat_1c(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
-                          *(int*)((char*)this + 0x18));
+                          this->height_18);
     }
     UpdateScroll_4BBD30(1);
     if (*(int*)((char*)this + 0x178) != 0)
     {
-        if (*(int*)((char*)this + 0x194) != 0)
+        if (this->field_194 != 0)
         {
-            g_61C098((void*)*(int*)((char*)this + 0x194));
-            *(int*)((char*)this + 0x194) = 0;
+            g_61C098((void*)this->field_194);
+            this->field_194 = 0;
         }
-        if (*(int*)((char*)this + 0x70) != 0)
+        if (this->visible_70 != 0)
         {
             R4BA410 r = *(R4BA410*)((char*)this + 0x24);
-            r.r = *(int*)((char*)this + 0x90) + *(int*)((char*)this + 0x178) - 0xa;
+            r.r = this->rect_l_90 + *(int*)((char*)this + 0x178) - 0xa;
             if (r.r > *(int*)((char*)this + 0x2c))
                 r.r = *(int*)((char*)this + 0x2c);
-            *(int*)((char*)this + 0x194) = g_61C088(r.l, r.t, r.r, r.b);
+            this->field_194 = g_61C088(r.l, r.t, r.r, r.b);
         }
     }
 }
@@ -1711,7 +1706,7 @@ MATCH_FUNC(0x4BA5C0)
 void C_pnl_inp::SetTextLines_4BA5C0(char* a1, char* a2)
 {
     char buf[0x100];
-    *(int*)((char*)this + 0xe4) = *(int*)((char*)this + 0xe4) + 1;
+    this->field_e4 = this->field_e4 + 1;
     if (parent_40 != 0)
         parent_40->SetRedraw_20(1);
     ClearLines_120();
