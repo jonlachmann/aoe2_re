@@ -13,14 +13,11 @@ extern void sub_472DE0();
 
 // Scalar deleting destructor wrappers.
 
-class Td472af0 {
-public:
-    void Other_472af0();
-};
+#include "ui/C_vt620B74.hpp"
 MATCH_FUNC(0x472AD0)
 C_vt620B74* C_vt620B74::D_472AD0(int flags)
 {
-    ((Td472af0*)this)->Other_472af0();
+    (this)->M_472AF0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
