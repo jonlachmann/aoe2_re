@@ -4065,6 +4065,9 @@ int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // W11: (left = original) the original pushes ebx after the popup test. An early
 // `if (!cell) { fe1c = 0; return 0; }` gives the popup return its own epilogue but
 // ebx stays an entry push and the exit layout moves (101).
+// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 38 (baseline), no drop.
+// Tried explicit else arm for cell null (38), positive outer popup if with trailing return0 (38),
+// full if/else popup arms (38), declare/init cell at HitTest after popup check (38); guided_search 38 -> 38.
 WIP_FUNC(0x4598F0)
 int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 {
