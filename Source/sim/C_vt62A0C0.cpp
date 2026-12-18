@@ -729,8 +729,8 @@ int C_vt62A0C0::Board_585C50(int a)
 MATCH_FUNC(0x585DC0)
 int C_vt62A0C0::M_585DC0()
 {
-    if (*(int*)((char*)this + 0x28) == 0x2bc &&
-        *(int*)((char*)this + 0x34) == -1)
+    if (this->order_28 == 0x2bc &&
+        this->target_34 == -1)
         slot_21(0);
     return 9;
 }
