@@ -3785,6 +3785,8 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
 // offsets/bottom differently (see 0x459310).
 // WIP: 57 instructions differ (was 107; permute: inlined iy = fe64 reads, reordered pic/ix/y declarations; cleaned blank line). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 0x10 = codegen: the frame size (ours sub/add esp,0x10, original 0x14)
+// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 57);
+// added iy local (66), moved ix decl earlier (63), moved y/b before clip test (108).
 WIP_FUNC(0x459090)
 void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 {
