@@ -246,8 +246,8 @@ public:
     unsigned random_seed_90;                  // +0x90
     short curr_player_94;                     // +0x94
     short pad_096;
-    int view_x_98;                            // +0x98
-    int view_y_9c;                            // +0x9C
+    float view_x_98;                          // +0x98 (float: 0x524F30 fld)
+    float view_y_9c;                          // +0x9C
     float tile_scale_a0;                      // +0xA0
     int field_a4;                             // +0xA4
     float delta_sec_a8;                       // +0xA8

@@ -64,8 +64,8 @@ public:
     unsigned char fixed_8c;
     unsigned random_seed_90;
     short curr_player_94;
-    int view_x_98;
-    int view_y_9c;
+    float view_x_98;
+    float view_y_9c;
     float tile_scale_a0;
     int field_a4;
     float delta_sec_a8;
@@ -564,8 +564,8 @@ public:
     char pad_0ad[0x154 - 0xad];
     unsigned char field_154;     // +0x154 (0x5E68E0)
     char pad_155[0x168 - 0x155];
-    int view_x_168;              // +0x168
-    int view_y_16c;              // +0x16C
+    float view_x_168;            // +0x168
+    float view_y_16c;            // +0x16C
 };
 
 class T5E5CF0Effect {
@@ -2017,7 +2017,7 @@ char C_vt62D238::Update_5E5CF0()
         }
         T5E5CF0Comm* comm = game_0c->comm_1610;
         i = curr_player_94;
-        if (comm->M_424A60(players_4c[i]->view_x_168, players_4c[i]->view_y_16c, i) != 1)
+        if (comm->M_424A60(*(int*)&players_4c[i]->view_x_168, *(int*)&players_4c[i]->view_y_16c, i) != 1)
         {
             C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (chat)
