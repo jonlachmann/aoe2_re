@@ -3816,10 +3816,6 @@ void C_vt61CE24::Goto_492350(int x0, int y0, int x1, int y1)
 
 // Distance from the unit to a point (0x52B510) and the map size behind the
 // owner (+0x0C -> +0x8C world -> +0x34 map).
-class T4923D0Unit {
-public:
-    float Dist_52B510(float x, float y, float z);
-};
 struct T4926B0Map { char pad_00[8]; int w_08; int h_0c; };
 struct T4926B0World { char pad_00[0x34]; T4926B0Map* map_34; };
 struct T4926B0Owner { char pad_00[0x8c]; T4926B0World* world_8c; };
@@ -3889,7 +3885,7 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
     if (CanReach_4926B0(xs[0], ys[0])) {
         *outX = xs[0];
         *outY = ys[0];
-        best = ((T4923D0Unit*)this)->Dist_52B510((float)*outX + 0.5f, (float)ys[0] + 0.5f, 0);
+        best = ((C_vt627094*)this)->Dist_52B510((float)*outX + 0.5f, (float)ys[0] + 0.5f, 0);
         found = 1;
     }
     xs[1] = xs[0];
@@ -3953,7 +3949,7 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
         ty = ys[s];
         tx = xs[s];
         if (CanReach_4926B0(tx, ty)) {
-            float d = ((T4923D0Unit*)this)->Dist_52B510((float)tx + 0.5f, (float)ty + 0.5f, 0);
+            float d = ((C_vt627094*)this)->Dist_52B510((float)tx + 0.5f, (float)ty + 0.5f, 0);
             if (d < best) {
                 best = d;
                 *outX = tx;
