@@ -1214,8 +1214,11 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 // WIP: 47 instructions differ (was 57; permute: swapped equality operands with comparison parens, moved bit declaration before occ). Left: remaining register/scheduling differences.
 // WIP: 44 instructions differ (was 47; permute: split reassigned loop i into i_s1, split reassigned b into b_s1, parens around moved, field ptr fp1; cleaned i_s1 dead init, fp1, parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 0x48 = codegen: the original walks the record offset 8..0x48 (`cmp edx,0x48`), ours counts j < 8 with a walking pointer
-// WIP: 42 instructions differ (was 44; permute: declaration reorder cy/dirs/cx kept for gain; restored neutral if-negate-swap formatting). Left: register/scheduling differences.
+// WIP: 30 instructions differ (was 42; permute: declaration reorder cy/dirs/cx kept for gain; restored neutral if-negate-swap formatting). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 42 -> 32 via arm 1 of the if at L1235: copy 1 tail stmt(s) (L1287) + goto; L1236/L1237: swap
+// blk-near 2026-12-18: 4 tries + guided_search baseline/improved, best blk 31 (was 32; explicit byte offset off=8 incremented 8 with int* slot accesses); kept improvement, no drop.
+// Tried explicit off p<8 slot accesses (32 -> 31), merge b_s1 into b (56), off as loop induction off<0x48 (55), hoist moved decl (32);
+// guided_search baseline 32 -> 32, improved 31 -> 31.
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {
@@ -1232,6 +1235,7 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
             if (!b)
                 continue;
             unsigned char b_s1 = b;
+            int off = 8;
             for (int p = 0; p < 8; p++) {
                 if ((b_s1 & 1) == 1) {
                     unsigned char dirs = 0;
@@ -1281,14 +1285,16 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                         if (!moved)
                             break;
                     }
-                    r->next = (C_cluster_483790_Run*)res[p + 1].b;
-                    res[p + 1].b = (int)r;
-                    res[p + 1].a++;
+                    int* slot = (int*)((char*)res + off);
+                    r->next = (C_cluster_483790_Run*)slot[1];
+                    slot[1] = (int)r;
+                    slot[0]++;
                     b_s1 >>= 1;
                     goto gs_j1;
                 }
                 b_s1 >>= 1;
-                gs_j1: ;
+                gs_j1:
+                off += 8;
             }
             b = b_s1;
         }
