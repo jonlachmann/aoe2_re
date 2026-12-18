@@ -6,101 +6,31 @@
 #include <stdarg.h>
 
 
-class S407B80 {
-public:
-    int M_407B80(int);
-};
-class S407BC0 {
-public:
-    bool M_407BC0(int);
-};
-class S407C00 {
-public:
-    int M_407C00(int, int);
-};
-class S407C10 {
-public:
-    int M_407C10(int, int, int, int);
-};
-class S407C20 {
-public:
-    int M_407C20(int, int, int);
-};
-class S407C30 {
-public:
-    int M_407C30(int, int, int, int, int, int);
-};
-class S407C40 {
-public:
-    int M_407C40(int, int, int, int, int);
-};
-class S407C60 {
-public:
-    int M_407C60(int);
-};
-class S409A20 {
-public:
-    bool M_409A20(int);
-};
-class S409A30 {
-public:
-    bool M_409A30(int, int);
-};
-class S41A050 {
-public:
-    bool M_41A050(int, int, int, int);
-};
-class S41A070 {
-public:
-    int M_41A070(int, int, int, int, int, int, int, int, int);
-};
-class S41A080 {
-public:
-    int M_41A080(int, int, int, int, int, int, int, int, int, int, int, int);
-};
-class S41A0C0 {
-public:
-    int M_41A0C0(int, int, int);
-};
-class S4364F0 {
-public:
-    int M_4364F0(int, int);
-};
-class S47EED0 {
-public:
-    bool M_47EED0(int, int, int, int);
-};
-class S5A4790 {
-public:
-    int M_5A4790(int);
-};
-class S5C6880 {
-public:
-    int M_5C6880(int, int, int, int);
-};
-class S5C6890 {
-public:
-    int M_5C6890(int, int, int, int, int);
-};
-class S5EA410 {
-public:
-    int M_5EA410(int);
-};
+#include "app/C_vt61CE24.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "ui/C_TribePopUpHelp.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "ui/C_TribePopUpHelp.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "app/C_vt61C524.hpp"
+#include "app/C_vt61C524.hpp"
+#include "app/C_vt61DA40.hpp"
+#include "app/C_vt61DA40.hpp"
+#include "app/C_vt61DA40.hpp"
+#include "app/C_vt61DA40.hpp"
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "ui/C_vt6213C0.hpp"
+#include "app/C_vt61D890.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "engine-late/C_view.hpp"
 #include "crt/Three46.hpp"
 
-class S46A980 {
-public:
-    char pad_00[0x64];
-    Three46 field_64;
-    void Copy_46A980(Three46* src);
-};
+#include "gfx/C_vt620A64.hpp"
 
-class S46AA20 {
-public:
-    char pad_00[0x70];
-    Three46 field_70;
-    void Copy_46AA20(Three46* src);
-};
+#include "gfx/C_vt620A64.hpp"
 
 
 // 0x5F9100 — returns -1 (_HEAPEMPTY; sits next to the HeapWalk-based
@@ -115,10 +45,7 @@ int M_5F9100()
     return -1;
 }
 
-class S407BD0 {
-public:
-    bool M_407BD0(int unused);
-};
+#include "app/C_vt61CE24.hpp"
 
 MATCH_FUNC(0x5FB450)
 int M_5FB450()
