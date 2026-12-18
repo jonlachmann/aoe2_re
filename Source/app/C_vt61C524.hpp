@@ -429,7 +429,7 @@ public:
 };
 class N407460 {
 public:
-    N407460(U61C524* unit, int target, int a3, int a4);
+    N407460(U61C524* unit, int target, float a3, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char field_3d;       // +0x3D

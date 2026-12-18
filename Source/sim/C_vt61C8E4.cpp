@@ -411,7 +411,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         field_28 = t->z_40;
         N4073F0* a;
         if (field_44 == 1 || g_6645c4->field_9DC) {
-            a = (N4073F0*)new N407460((U61C524*)unit_08, (int)target_10, field_30->field_24, M_4053A0());
+            a = (N4073F0*)new N407460((U61C524*)unit_08, (int)target_10, *(float*)&field_30->field_24, M_4053A0());
         } else {
             M403FC0* m = t->master_08;
             int x0 = (int)(field_20 - m->field_34);
@@ -479,7 +479,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     V_58(0);
             }
             if (field_14) {
-                N4073F0* a = (N4073F0*)new N407460((U61C524*)unit_08, (int)field_14, field_30->field_24, M_4053A0());
+                N4073F0* a = (N4073F0*)new N407460((U61C524*)unit_08, (int)field_14, *(float*)&field_30->field_24, M_4053A0());
                 if (!a) {
                     V_5C(0xd);
                     return;

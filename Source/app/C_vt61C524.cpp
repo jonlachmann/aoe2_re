@@ -429,7 +429,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         int r = 0;
         N4073F0* a;
         if (is50)
-            a = (N4073F0*)new N407460(unit_08, (int)target_10, *(int*)&field_30->range_24, field_30->field_34);
+            a = (N4073F0*)new N407460(unit_08, (int)target_10, field_30->range_24, field_30->field_34);
         else
         {
             r = TargetPoint_403740(&targetX_20, &targetY_24);
@@ -2313,7 +2313,7 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
         else if (st == 11)
             a = new N4073F0(actor_08, field_5c, field_60, field_64, 0, field_40);
         else if (target_10 != 0)
-            a = (N4073F0*)new N407460(actor_08, target_10, *(int*)&field_4c, field_40);
+            a = (N4073F0*)new N407460(actor_08, target_10, field_4c, field_40);
         else if (targetX_20 != -1.0f)
             a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, field_4c, field_40);
         else if (field_5c != -1.0f)

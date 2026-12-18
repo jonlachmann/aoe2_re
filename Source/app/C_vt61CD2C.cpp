@@ -99,15 +99,15 @@ public:
     char pad_2c[0x38 - 0x2c];
     int field_38;                 // +0x38
     int pad_3c;
-    int field_40;                 // +0x40
+    float field_40;               // +0x40 range (C_vt61CD2C range_40)
     void Hook_409AD0(U407460* t);
 };
 class T_407460 : public B407460 {
 public:
-    T_407460(U407460* unit, U407460* target, int a3, int a4);
+    T_407460(U407460* unit, U407460* target, float a3, int a4);
 };
 MATCH_FUNC(0x407460)
-T_407460::T_407460(U407460* unit, U407460* target, int a3, int a4)
+T_407460::T_407460(U407460* unit, U407460* target, float a3, int a4)
     : B407460(unit, 1)
 {
     vtbl_00 = (void*)0x61cd2c;
