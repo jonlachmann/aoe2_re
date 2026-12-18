@@ -1269,6 +1269,9 @@ class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0
 // ours keeps ty in esi (frame 0x8C). y + off + 0xE for the bottom instead
 // gives y a register (120); off must stay declared after y (else ebp is lost).
 // logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x90 vs ours 0x8C)
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 48 (baseline), no drop.
+// Tried declare ty at function scope and assign inside (48), declare ty=0 at function scope then assign inside (48);
+// guided_search 48 -> 48.
 WIP_FUNC(0x5A9040)
 void C_tpnl_obj::DrawScore_5A9040()
 {
