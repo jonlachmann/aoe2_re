@@ -2228,8 +2228,8 @@ void C_vt629C5C::Task_577890(T629C5CGroup* g)
 }
 
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
-struct T577A90Type { char pad_00[0x16]; short class_16; };   // +0x16 unit class
-struct T577A90Obj { int vtbl_00; int id_4; T577A90Type* type_8; };
+#include "types/game/M401930.h"
+struct T577A90Obj { int vtbl_00; int id_4; M401930* type_8; };
 static inline C_vt62D238* W577A90() { return g_6645c4->world_41C; }
 static inline C_vt61CE24* Obj577A90(int id) { return W577A90()->GetObject_5EA420(id); }
 
