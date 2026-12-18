@@ -158,14 +158,11 @@ C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
     return this;
 }
 
-class Td4c1160 {
-public:
-    void Other_4c1160();
-};
+#include "ui/C_vt6237E0.hpp"
 MATCH_FUNC(0x4C0F70)
 C_vt6237E0* C_vt6237E0::D_4C0F70(int flags)
 {
-    ((Td4c1160*)this)->Other_4c1160();
+    (this)->Destroy_4C1160();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
