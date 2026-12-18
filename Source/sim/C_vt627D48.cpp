@@ -32,14 +32,11 @@ C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td539af0 {
-public:
-    void Other_539af0();
-};
+#include "sim/C_vt627D48.hpp"
 MATCH_FUNC(0x539AD0)
 C_vt627D48* C_vt627D48::D_539AD0(int flags)
 {
-    ((Td539af0*)this)->Other_539af0();
+    (this)->Dtor_539AF0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
