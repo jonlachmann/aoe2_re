@@ -85,6 +85,8 @@ public:
     char pad_2c[4];
     T61C800Target* target_30;     // +0x30
     T61C800List* subActions_34;         // +0x34
+    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
+    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
 
     C_vt61C800* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
     C_vt61C800* Init_4039E0(int a1, int a2, int a3, int a4, int a5);   // 0x4039E0 ctor body

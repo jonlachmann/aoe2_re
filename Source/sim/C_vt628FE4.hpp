@@ -178,6 +178,8 @@ public:
     float f2c;                    // +0x2C timer
     T628FE4Task* task_30;         // +0x30
     T628FE4Sub* sub_34;           // +0x34
+    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
+    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     char Update_549B20();         // slot +0x28
     void Scan_54A7B0();           // claim nearby 0x252 objects
     void Take_54A8F0(T628FE4Obj* o);

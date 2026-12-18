@@ -190,6 +190,8 @@ public:
     float speed_2c;               // +0x2C
     T6280B4Owner* owner_30;       // +0x30
     T6280B4ActionList* actions_34; // +0x34
+    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
+    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     C_vt6280B4* Init_53CC60(int a1, int a2);
     C_vt6280B4* Init_53CD00(int a1, T6280B4Owner* a2, float x, float y, float z);
 };

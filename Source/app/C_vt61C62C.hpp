@@ -103,6 +103,8 @@ public:
     float timer_2c;               // +0x2c
     T402AF0Target* target_30;     // +0x30
     T402AF0List* list_34;         // +0x34
+    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
+    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     C_vt61C62C* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
     C_vt61C62C* Init_402990(int a1, int a2);
     C_vt61C62C* Init_4029C0(int a1, int a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)
