@@ -3667,6 +3667,17 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // branchy select and moves `this` to memory, but shifts the rest (worse score).
 // Also open: k = 1 is stored after the loop guard in the original.
 // logic-check 2026-12-16: imms 0x340 vs 0x344 = codegen: frame size, ours one dword slot more
+// 2026-12-18 slot wave 2 (blk 199 -> 22): the extra dword was a CSE of
+// &rows_11b0[first] shared by `out` and the last hide loop; an index
+// (`rows_11b0[row]`, row = first) drops it (frame 0x340). Together with the
+// branchy `lagFrame = 0x14; if (lag <= 1100) lagFrame = 0x13;` the rest of
+// the frame and registers fall into place (alone each barely moves); `team = 0`
+// after `count = 0`; the font size as a ternary argument. Left: k = 1 is stored
+// after the loop guard in the original; the font pick is `push 8 / push 0xb`
+// (ours: mov eax, imm; push eax; if/else and goto shapes put push 0xb first);
+// lagIcon/lagFrame in edi/ebx are swapped (ralog: lagFrame prio 62 > lagIcon
+// 50); the original loads `this` once before `slot == slowest` for both
+// shape_1054 reads.
 WIP_FUNC(0x4E03B0)
 void C_scr_game::ShowScores_4E03B0()
 {
@@ -3693,8 +3704,7 @@ void C_scr_game::ShowScores_4E03B0()
     int lagFrame;
     int slowIcon;
     int slowFrame;
-    SGPnl** out;
-    team = 0;
+    int row;
     for (i = 0; i < 9; i++) {
         recs[i].slot_0 = 0;
         recs[i].player_4 = 0;
@@ -3703,6 +3713,7 @@ void C_scr_game::ShowScores_4E03B0()
         recs[i].team_score_10 = 0;
     }
     count = 0;
+    team = 0;
     k = 1;
     for (i = 1; i <= g_6645c4->Get9B3_4219F0(); i++) {
         id = g_6645c4->Get_422210(k);
@@ -3764,7 +3775,7 @@ void C_scr_game::ShowScores_4E03B0()
         }
     }
     first = 15 - count;
-    out = &rows_11b0[first];
+    row = first;
     for (i = 0; i < count; i++) {
         if (!rows_11b0[i])
             break;
@@ -3791,20 +3802,14 @@ void C_scr_game::ShowScores_4E03B0()
         else
             sub_5FCE14(text, "%s: %d/%d", name, recs[i].score_c, recs[i].team_score_10);
         sub_4D6FC0(game_1200->objs_4c[recs[i].player_4]->color_158->id_4, &color, &shade);
-        if (game_1200->objs_4c[recs[i].player_4]->state_a2 != 2) {
-            if (!g_6645c4->Get9AA_4217C0())
-                goto normal;
-            int st = g_664520->PlayerState_42D580(recs[i].slot_0);
-            if ((st == 2 || st == 4) && !g_6645c4->array_1095[recs[i].slot_0])
-                goto normal;
-        }
-        font = (int*)g_6645c4->Font_41F6A0(8);
-        goto draw;
-    normal:
-        font = (int*)g_6645c4->Font_41F6A0(0xb);
-    draw:
-        lagIcon = 0;
+        int st;
+        font = (int*)g_6645c4->Font_41F6A0(
+            game_1200->objs_4c[recs[i].player_4]->state_a2 == 2
+            || (g_6645c4->Get9AA_4217C0()
+                && (((st = g_664520->PlayerState_42D580(recs[i].slot_0)) != 2 && st != 4)
+                    || g_6645c4->array_1095[recs[i].slot_0])) ? 8 : 0xb);
         slowIcon = 0;
+        lagIcon = 0;
         lagFrame = 0;
         slowFrame = 0;
         if (g_6645c4->Get9AA_4217C0() && g_664520->PlayerState_42D580(recs[i].slot_0) == 2) {
@@ -3815,15 +3820,14 @@ void C_scr_game::ShowScores_4E03B0()
             }
             if (lag > 500) {
                 lagIcon = (int)shape_1054;
-                if (lag > 1100)
-                    lagFrame = 0x14;
-                else
+                lagFrame = 0x14;
+                if (lag <= 1100)
                     lagFrame = 0x13;
             }
         }
-        (*out)->ShowMessage_4B6F80(5, text, color, shade, font[0], font[1], font[2], lagIcon, lagFrame,
+        rows_11b0[row]->ShowMessage_4B6F80(5, text, color, shade, font[0], font[1], font[2], lagIcon, lagFrame,
                          slowIcon, slowFrame);
-        out++;
+        row++;
     }
     for (i = 0; i < first; i++)
         if (rows_11b0[i])
