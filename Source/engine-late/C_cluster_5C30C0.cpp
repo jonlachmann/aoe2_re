@@ -229,12 +229,12 @@ void C_cluster_5C30C0::Save_5D03F0(int fd)
         else
             pid = -1;
         if (n->obj_24)
-            o24 = n->obj_24->id_4;
+            o24 = n->obj_24->id_04;
         else
             o24 = -1;
         if (n->obj_28) {
-            o28 = n->obj_28->id_4;
-            pid = n->obj_28->owner->id;
+            o28 = n->obj_28->id_04;
+            pid = ((ScorePlayer5C30C0*)n->obj_28->owner_0c)->id;
         } else
             o28 = -1;
         sub_4BEBD0(fd, &n->type, 1);
@@ -421,25 +421,25 @@ void C_cluster_5C30C0::Check_5D0820(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D08E0)
 void C_cluster_5C30C0::Destroy_5D08E0(ScoreNode5C30C0* n)
 {
-    ScoreObj5C30C0* o = n->obj_28;
+    C_vt627094* o = n->obj_28;
     if (o == 0)
         return;
-    if (o->state > 2) {
+    if (o->object_state_48 > 2) {
         n->obj_28 = 0;
         if (n->kind_2e == 0)
             n->kind_2e = 1;
         return;
     }
     if (n->kind_2e == 0) {
-        if (o->owner == owner_C
+        if (((ScorePlayer5C30C0*)o->owner_0c) == owner_C
             || (n->allied_2d && owner_C->allied_victory
-                && owner_C->diplomacy[o->owner->id] == 0
-                && o->owner->diplomacy[owner_C->id] == 0
-                && o->owner->allied_victory))
+                && owner_C->diplomacy[((ScorePlayer5C30C0*)o->owner_0c)->id] == 0
+                && ((ScorePlayer5C30C0*)o->owner_0c)->diplomacy[owner_C->id] == 0
+                && ((ScorePlayer5C30C0*)o->owner_0c)->allied_victory))
             n->kind_2e = 2;
     } else if (n->kind_2e == 2) {
-        if (o->owner != owner_C
-            && (!n->allied_2d || owner_C->diplomacy[o->owner->id] != 0))
+        if (((ScorePlayer5C30C0*)o->owner_0c) != owner_C
+            && (!n->allied_2d || owner_C->diplomacy[((ScorePlayer5C30C0*)o->owner_0c)->id] != 0))
             n->kind_2e = 0;
     }
 }
@@ -452,12 +452,12 @@ void C_cluster_5C30C0::Count_5D09A0(ScoreNode5C30C0* n)
     ScorePlayer5C30C0* me = owner_C;
     int cnt = 0;
     ScoreObjList5C30C0* l = me->objects;
-    ScoreObj5C30C0** objs = l->objs;
+    C_vt627094** objs = l->objs;
     int count = l->count;
     int j;
     for (j = 0; j < count; j++) {
-        ScoreObj5C30C0* o = objs[j];
-        if (o->master->id == n->obj_type && o->state == 2)
+        C_vt627094* o = objs[j];
+        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2)
             cnt++;
     }
     if (n->allied_2d && me->allied_victory) {
@@ -472,8 +472,8 @@ void C_cluster_5C30C0::Count_5D09A0(ScoreNode5C30C0* n)
                     objs = l->objs;
                     count = l->count;
                     for (j = 0; j < count; j++) {
-                        ScoreObj5C30C0* o = objs[j];
-                        if (o->master->id == n->obj_type && o->state == 2)
+                        C_vt627094* o = objs[j];
+                        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2)
                             cnt++;
                     }
                 }
@@ -493,13 +493,13 @@ void C_cluster_5C30C0::CountArea_5D0AC0(ScoreNode5C30C0* n)
     int cnt = 0;
     ScorePlayer5C30C0* me = owner_C;
     ScoreObjList5C30C0* l = me->objects;
-    ScoreObj5C30C0** objs = l->objs;
+    C_vt627094** objs = l->objs;
     int count = l->count;
     int j;
     for (j = 0; j < count; j++) {
-        ScoreObj5C30C0* o = objs[j];
-        if (o->master->id == n->obj_type && o->state == 2
-            && o->x >= n->x0 && o->x <= n->x1 && o->y >= n->y0 && o->y <= n->y1)
+        C_vt627094* o = objs[j];
+        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2
+            && o->world_x_38 >= n->x0 && o->world_x_38 <= n->x1 && o->world_y_3c >= n->y0 && o->world_y_3c <= n->y1)
             cnt++;
     }
     if (n->allied_2d && me->allied_victory) {
@@ -514,9 +514,9 @@ void C_cluster_5C30C0::CountArea_5D0AC0(ScoreNode5C30C0* n)
                     objs = l->objs;
                     count = l->count;
                     for (j = 0; j < count; j++) {
-                        ScoreObj5C30C0* o = objs[j];
-                        if (o->master->id == n->obj_type && o->state == 2
-                            && o->x >= n->x0 && o->x <= n->x1 && o->y >= n->y0 && o->y <= n->y1)
+                        C_vt627094* o = objs[j];
+                        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2
+                            && o->world_x_38 >= n->x0 && o->world_x_38 <= n->x1 && o->world_y_3c >= n->y0 && o->world_y_3c <= n->y1)
                             cnt++;
                     }
                 }
@@ -552,7 +552,7 @@ void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
     if (n->kind_2e)
         return;
     ScoreObjList5C30C0* l;
-    ScoreObj5C30C0** objs;
+    C_vt627094** objs;
     int count;
     int j;
     if (n->player) {
@@ -560,8 +560,8 @@ void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
         objs = l->objs;
         count = l->count;
         for (j = 0; j < count; j++) {
-            ScoreObj5C30C0* o = objs[j];
-            if (o->master->id == n->obj_type && o->state == 7)
+            C_vt627094* o = objs[j];
+            if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 7)
                 n->amount_20++;
         }
     } else {
@@ -572,8 +572,8 @@ void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
                 objs = l->objs;
                 count = l->count;
                 for (j = 0; j < count; j++) {
-                    ScoreObj5C30C0* o = objs[j];
-                    if (o->master->id == n->obj_type && o->state == 7)
+                    C_vt627094* o = objs[j];
+                    if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 7)
                         n->amount_20++;
                 }
             }
@@ -588,7 +588,7 @@ MATCH_FUNC(0x5D0D60)
 void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
 {
     ScoreObjList5C30C0* l;
-    ScoreObj5C30C0** objs;
+    C_vt627094** objs;
     int count;
     int j;
     if (n->player) {
@@ -596,7 +596,7 @@ void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
         objs = l->objs;
         count = l->count;
         for (j = 0; j < count; j++) {
-            if (objs[j]->master->id == n->obj_type) {
+            if (((ScoreMaster5C30C0*)objs[j]->master_08)->id == n->obj_type) {
                 n->kind_2e = 0;
                 return;
             }
@@ -614,7 +614,7 @@ void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
             objs = l->objs;
             count = l->count;
             for (j = 0; j < count; j++) {
-                if (objs[j]->master->id == n->obj_type) {
+                if (((ScoreMaster5C30C0*)objs[j]->master_08)->id == n->obj_type) {
                     n->kind_2e = 0;
                     return;
                 }
@@ -641,15 +641,15 @@ void C_cluster_5C30C0::Defeated_5D0E60(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D0E90)
 void C_cluster_5C30C0::InArea_5D0E90(ScoreNode5C30C0* n)
 {
-    ScoreObj5C30C0* o = n->obj_24;
+    C_vt627094* o = n->obj_24;
     if (o != 0) {
-        if (o->state >= 3) {
+        if (o->object_state_48 >= 3) {
             if (n->kind_2e == 0)
                 n->kind_2e = 1;
             n->obj_24 = 0;
             return;
         }
-        if (o->x >= n->x0 && o->x <= n->x1 && o->y >= n->y0 && o->y <= n->y1)
+        if (o->world_x_38 >= n->x0 && o->world_x_38 <= n->x1 && o->world_y_3c >= n->y0 && o->world_y_3c <= n->y1)
             n->kind_2e = 2;
         else
             n->kind_2e = 0;
@@ -662,27 +662,27 @@ void C_cluster_5C30C0::InArea_5D0E90(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D0F00)
 void C_cluster_5C30C0::Near_5D0F00(ScoreNode5C30C0* n)
 {
-    ScoreObj5C30C0* a = n->obj_24;
-    ScoreObj5C30C0* b;
+    C_vt627094* a = n->obj_24;
+    C_vt627094* b;
     if (a == 0 || (b = n->obj_28) == 0) {
         n->kind_2e = 3;
         return;
     }
-    if (a->state >= 3 || b->state >= 3) {
+    if (a->object_state_48 >= 3 || b->object_state_48 >= 3) {
         n->obj_24 = 0;
         n->obj_28 = 0;
         if (n->kind_2e == 0)
             n->kind_2e = 1;
         return;
     }
-    float dx = a->x - b->x;
-    float dy = a->y - b->y;
+    float dx = a->world_x_38 - b->world_x_38;
+    float dy = a->world_y_3c - b->world_y_3c;
     if (dx < 0.0f)
         dx = -dx;
     if (dy < 0.0f)
         dy = -dy;
-    if (dx <= a->master->radius_x + b->master->radius_x + 1.0f
-        && dy <= a->master->radius_y + b->master->radius_y + 1.0f)
+    if (dx <= ((ScoreMaster5C30C0*)a->master_08)->radius_x + ((ScoreMaster5C30C0*)b->master_08)->radius_x + 1.0f
+        && dy <= ((ScoreMaster5C30C0*)a->master_08)->radius_y + ((ScoreMaster5C30C0*)b->master_08)->radius_y + 1.0f)
         n->kind_2e = 2;
     else
         n->kind_2e = 0;
@@ -782,13 +782,13 @@ ScoreNode5C30C0* C_cluster_5C30C0::NewNode_5D1230(unsigned char group, unsigned 
 
 // 0x5D1270 — condition 0: destroy object `obj`.
 MATCH_FUNC(0x5D1270)
-bool C_cluster_5C30C0::AddDestroy_5D1270(unsigned char group, ScoreObj5C30C0* obj, unsigned char allied)
+bool C_cluster_5C30C0::AddDestroy_5D1270(unsigned char group, C_vt627094* obj, unsigned char allied)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
     if (n) {
         n->type = 0;
         n->obj_28 = obj;
-        n->player = obj->owner;
+        n->player = ((ScorePlayer5C30C0*)obj->owner_0c);
         return true;
     }
     return false;
@@ -829,13 +829,13 @@ bool C_cluster_5C30C0::AddCountArea_5D12D0(unsigned char group, int obj_type, in
 
 // 0x5D1320 — condition 2: keep object `obj` alive.
 MATCH_FUNC(0x5D1320)
-bool C_cluster_5C30C0::AddKeep_5D1320(unsigned char group, ScoreObj5C30C0* obj)
+bool C_cluster_5C30C0::AddKeep_5D1320(unsigned char group, C_vt627094* obj)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
     if (n) {
         n->type = 2;
         n->obj_28 = obj;
-        n->player = obj->owner;
+        n->player = ((ScorePlayer5C30C0*)obj->owner_0c);
         return true;
     }
     return false;
@@ -885,14 +885,14 @@ bool C_cluster_5C30C0::AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0
 
 // 0x5D13F0 — condition 5: object `a` near object `b`.
 MATCH_FUNC(0x5D13F0)
-bool C_cluster_5C30C0::AddNear_5D13F0(unsigned char group, ScoreObj5C30C0* a, ScoreObj5C30C0* b)
+bool C_cluster_5C30C0::AddNear_5D13F0(unsigned char group, C_vt627094* a, C_vt627094* b)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
     if (n) {
         n->type = 5;
         n->obj_24 = a;
         n->obj_28 = b;
-        n->player = b->owner;
+        n->player = ((ScorePlayer5C30C0*)b->owner_0c);
         return true;
     }
     return false;
@@ -900,7 +900,7 @@ bool C_cluster_5C30C0::AddNear_5D13F0(unsigned char group, ScoreObj5C30C0* a, Sc
 
 // 0x5D1430 — condition 4: object `obj` inside an area.
 MATCH_FUNC(0x5D1430)
-bool C_cluster_5C30C0::AddInArea_5D1430(unsigned char group, ScoreObj5C30C0* obj,
+bool C_cluster_5C30C0::AddInArea_5D1430(unsigned char group, C_vt627094* obj,
     float x0, float y0, float x1, float y1)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
@@ -1000,7 +1000,7 @@ char* C_cluster_5C30C0::Describe_5D15A0(ScoreNode5C30C0* n)
     char buf[200];
     switch (n->type) {
     case 0:
-        sprintf(buf, "Capture %s", n->obj_24->master->name_8);
+        sprintf(buf, "Capture %s", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8);
         break;
     case 1:
         sprintf(buf, "Create %d %s", n->amount_1c, n->player->masters_74[n->obj_type]->name_8);
@@ -1011,7 +1011,7 @@ char* C_cluster_5C30C0::Describe_5D15A0(ScoreNode5C30C0* n)
                 (double)n->x1, (double)n->y1);
         break;
     case 2:
-        sprintf(buf, "Destroy %s", n->obj_24->master->name_8);
+        sprintf(buf, "Destroy %s", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8);
         break;
     case 3:
         sprintf(buf, "Destroy %d %s of player %d", n->amount_1c,
@@ -1022,11 +1022,11 @@ char* C_cluster_5C30C0::Describe_5D15A0(ScoreNode5C30C0* n)
                 n->player->id);
         break;
     case 4:
-        sprintf(buf, "Bring %s to area (%f, %f) - (%f, %f)", n->obj_24->master->name_8,
+        sprintf(buf, "Bring %s to area (%f, %f) - (%f, %f)", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8,
                 (double)n->x0, (double)n->y0, (double)n->x1, (double)n->y1);
         break;
     case 5:
-        sprintf(buf, "Bring %s to %s", n->obj_24->master->name_8, n->obj_28->master->name_8);
+        sprintf(buf, "Bring %s to %s", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8, ((ScoreMaster5C30C0*)n->obj_28->master_08)->name_8);
         break;
     case 6:
         sprintf(buf, "aqquire %d of attribute %d", n->amount_20, n->amount_1c);

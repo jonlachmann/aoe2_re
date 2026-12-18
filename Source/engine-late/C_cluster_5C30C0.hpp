@@ -39,25 +39,14 @@ struct ScoreMaster5C30C0 {
 };
 
 // Game object fields the victory checks read.
-struct ScoreObj5C30C0 {
-    char pad_00[4];
-    int id_4;                     // +0x04
-
-    ScoreMaster5C30C0* master;    // +0x08
-    ScorePlayer5C30C0* owner;     // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x;                      // +0x38
-    float y;                      // +0x3C
-    char pad_40[0x48 - 0x40];
-    unsigned char state;          // +0x48 2 = alive, 3+ = dying/dead, 7 = gone
-};
+#include "sim/C_vt627094.hpp"   // folded: ScoreObj5C30C0
 
 // Player object list (+0x78).
 struct ScoreObjList5C30C0 {
     char pad_00[4];
-    ScoreObj5C30C0** objs;        // +0x04
+    C_vt627094** objs;        // +0x04
     int count;                    // +0x08
-    ScoreObj5C30C0* Find_49AA90(int id);   // 0x49AA90 object by id
+    C_vt627094* Find_49AA90(int id);   // 0x49AA90 object by id
 };
 
 // +0x88 exploration counter (0x5DDCF0: explored / total).
@@ -79,11 +68,11 @@ struct ScoreNode5C30C0 {
     int amount_20;                // +0x20 count / threshold
     union {
         int attr_24;              // +0x24
-        ScoreObj5C30C0* obj_24;
+        C_vt627094* obj_24;
     };
     union {
         int attr_28;              // +0x28
-        ScoreObj5C30C0* obj_28;
+        C_vt627094* obj_28;
     };
     unsigned char group_2c;       // +0x2C group id (0x5D0620)
     unsigned char allied_2d;      // +0x2D allies count towards it
@@ -142,15 +131,15 @@ public:
     unsigned char Refresh_5D0700();
     void Notify_5D0760(int attr);
     ScoreNode5C30C0* NewNode_5D1230(unsigned char group, unsigned char allied);
-    bool AddDestroy_5D1270(unsigned char group, ScoreObj5C30C0* obj, unsigned char allied);
+    bool AddDestroy_5D1270(unsigned char group, C_vt627094* obj, unsigned char allied);
     bool AddCount_5D12A0(unsigned char group, int obj_type, int count, unsigned char allied);
     bool AddCountArea_5D12D0(unsigned char group, int obj_type, int count, float x0, float y0, float x1, float y1, unsigned char allied);
-    bool AddKeep_5D1320(unsigned char group, ScoreObj5C30C0* obj);
+    bool AddKeep_5D1320(unsigned char group, C_vt627094* obj);
     bool AddLost_5D1350(unsigned char group, int obj_type, int count, ScorePlayer5C30C0* player);
     bool AddNoneLeft_5D1390(unsigned char group, int obj_type, ScorePlayer5C30C0* player);
     bool AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0* player);
-    bool AddNear_5D13F0(unsigned char group, ScoreObj5C30C0* a, ScoreObj5C30C0* b);
-    bool AddInArea_5D1430(unsigned char group, ScoreObj5C30C0* obj, float x0, float y0, float x1, float y1);
+    bool AddNear_5D13F0(unsigned char group, C_vt627094* a, C_vt627094* b);
+    bool AddInArea_5D1430(unsigned char group, C_vt627094* obj, float x0, float y0, float x1, float y1);
     bool AddAttr_5D1470(unsigned char group, int attr, int amount, unsigned char allied);
     bool AddExplored_5D14C0(unsigned char group, int pct, unsigned char allied);
     bool AddScore_5D1510(unsigned char group, int amount, unsigned char allied);

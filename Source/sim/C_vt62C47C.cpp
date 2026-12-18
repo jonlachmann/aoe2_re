@@ -629,13 +629,13 @@ void C_vt62C47C::Refresh_5C1C30(int apply)
             } else if (conds_1b8c[q][k].type_20 == 6)
                 v->AddAttr_5D1470(1, conds_1b8c[q][k].sub_28, conds_1b8c[q][k].amount_24, 0);
             else if (conds_1b8c[q][k].type_20 == 5)
-                v->AddDestroy_5D1270(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c), 1);
+                v->AddDestroy_5D1270(1, (C_vt627094*)self->GetObject_00(conds_1b8c[q][k].obj_2c), 1);
             else if (conds_1b8c[q][k].type_20 == 3) {
                 if (self->GetObject_00(conds_1b8c[q][k].obj_30))
-                    v->AddNear_5D13F0(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c),
-                                      (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_30));
+                    v->AddNear_5D13F0(1, (C_vt627094*)self->GetObject_00(conds_1b8c[q][k].obj_2c),
+                                      (C_vt627094*)self->GetObject_00(conds_1b8c[q][k].obj_30));
                 else
-                    v->AddInArea_5D1430(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c),
+                    v->AddInArea_5D1430(1, (C_vt627094*)self->GetObject_00(conds_1b8c[q][k].obj_2c),
                                         conds_1b8c[q][k].x0_10, conds_1b8c[q][k].y0_14, conds_1b8c[q][k].x1_18, conds_1b8c[q][k].y1_1c);
             } else if (conds_1b8c[q][k].type_20 == 2) {
                 float x1 = conds_1b8c[q][k].x1_18;
@@ -655,7 +655,7 @@ void C_vt62C47C::Refresh_5C1C30(int apply)
                 else if (conds_1b8c[q][k].player_08)
                     v->AddDefeated_5D13C0(1, (ScorePlayer5C30C0*)world_08->players_4c[conds_1b8c[q][k].player_08]);
                 else if (self->GetObject_00(conds_1b8c[q][k].obj_2c))
-                    v->AddKeep_5D1320(1, (ScoreObj5C30C0*)self->GetObject_00(conds_1b8c[q][k].obj_2c));
+                    v->AddKeep_5D1320(1, (C_vt627094*)self->GetObject_00(conds_1b8c[q][k].obj_2c));
             }
         }
     }
