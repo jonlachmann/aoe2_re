@@ -102,6 +102,6 @@ public:
     char pad_3e[2];
     float range_40;              // +0x40
     C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
-    C_vt61CD2C* Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    C_vt61CD2C* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);
     void Remap_407A00(M407A00* m, E407A00* from, E407A00* to);
 };

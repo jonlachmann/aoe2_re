@@ -2309,15 +2309,15 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
             field_5a--;
         N4073F0* a;
         if (st == 5)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, *(int*)&field_4c, field_40);
+            a = new N4073F0(actor_08, field_5c, field_60, field_64, field_4c, field_40);
         else if (st == 11)
             a = new N4073F0(actor_08, field_5c, field_60, field_64, 0, field_40);
         else if (target_10 != 0)
             a = (N4073F0*)new N407460(actor_08, target_10, *(int*)&field_4c, field_40);
         else if (targetX_20 != -1.0f)
-            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, *(int*)&field_4c, field_40);
+            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, field_4c, field_40);
         else if (field_5c != -1.0f)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, *(int*)&field_4c, field_40);
+            a = new N4073F0(actor_08, field_5c, field_60, field_64, field_4c, field_40);
         else
             a = 0;
         if (a == 0)

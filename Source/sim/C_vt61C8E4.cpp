@@ -390,7 +390,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 0xb: case 0xf: case 0xf2: {
         field_2c = 0;
         N4073F0* a = new N4073F0((U61C524*)unit_08, field_20, field_24, field_28,
-                                 field_30->field_24, M_4053A0());
+                                 *(float*)&field_30->field_24, M_4053A0());
         if (!a) {
             V_5C(0xd);
             return;
@@ -429,7 +429,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             field_50 = (unsigned char)x;
             field_51 = (unsigned char)y;
             a = new N4073F0((U61C524*)unit_08, (float)x, (float)y, field_28,
-                            field_30->field_24, M_4053A0());
+                            *(float*)&field_30->field_24, M_4053A0());
         }
         if (!a) {
             V_5C(0xd);

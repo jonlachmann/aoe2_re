@@ -103,7 +103,7 @@ public:
 };
 class T4073F0Task {
 public:
-    T4073F0Task(C_vt61E328* o, float x, float y, float z, int a, int t);
+    T4073F0Task(C_vt61E328* o, float x, float y, float z, float a, int t);
     ~T4073F0Task();
     char body[0x44];
 };
@@ -1068,7 +1068,7 @@ int C_vt61E328::Attack_436240(int id, int a2, int a3)
 }
 
 MATCH_FUNC(0x436370)
-int C_vt61E328::AttackPoint_436370(float a1, float a2, float a3, int a4, int a5, int a6)
+int C_vt61E328::AttackPoint_436370(float a1, float a2, float a3, float a4, int a5, int a6)
 {
 #ifndef MATCHED_NATIVE
     if (!a5 && field_130->M_4060A0() == 1 &&

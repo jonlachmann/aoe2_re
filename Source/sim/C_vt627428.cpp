@@ -6816,5 +6816,5 @@ int C_vt627428::M_538560(float a1, float a2, float a3, int a4, int a5, int a6)
             return 0;
         }
     }
-    return ((C_vt61E328*)this)->AttackPoint_436370(a1, a2, a3, a4, a5, a6);
+    return ((C_vt61E328*)this)->AttackPoint_436370(a1, a2, a3, *(float*)&a4, a5, a6);
 }

@@ -421,7 +421,7 @@ public:
 // point, 0x407460 move to an object); both are 0x44 bytes.
 class N4073F0 {
 public:
-    N4073F0(U61C524* unit, float x, float y, float z, int a5, int a6);
+    N4073F0(U61C524* unit, float x, float y, float z, float a5, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char field_3d;       // +0x3D

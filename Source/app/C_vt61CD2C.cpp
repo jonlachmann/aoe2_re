@@ -56,15 +56,15 @@ C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
     return this;
 }
 MATCH_FUNC(0x4073F0)
-C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, int a2, int a3, int a4, int a5, int a6)
+C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    (*(int*)&this->x_20) = a2;
+    this->x_20 = a2;
     *(void**)this = &g_vt_61CD2Cf;
     this->type_04 = 1;
-    (*(int*)&this->y_24) = a3;
-    (*(int*)&this->z_28) = a4;
-    (*(int*)&this->range_40) = a5;
+    this->y_24 = a3;
+    this->z_28 = a4;
+    this->range_40 = a5;
     this->field_38 = a6;
     if (a6 == 0)
     {
