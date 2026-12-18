@@ -530,11 +530,11 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
 // deleting dtor), the +0x88/+0x90/+0x94/+0x164 owned objects, the name and
 // the attribute array, then the two +0xAC/+0xC0 member vectors.
 class T622368L_49A240 { public: void D_49A240(); };
-class T622368S_5D03A0 { public: void D_5D03A0(); };
+#include "types/engine-late/C_cluster_5D03A0.h"
 class T622368O_5DDA80 { public: void D_5DDA80(); };
-class T622368O_45D9B0 { public: void D_45D9B0(); };
+#include "gfx/C_cluster_45DAB0.hpp"
 class T622368O_436E60 { public: void D_436E60(); };
-class T622368M_5DD430 { public: void D_5DD430(); };
+#include "engine-late/C_objlists.hpp"
 class T622368Rec_4AAB20 { public: virtual void Del(int flags); };
 class V622368Vec_4AF0A0 {
 public:
@@ -550,10 +550,10 @@ public:
     T622368L_49A240* list_78;     // +0x78
     T622368L_49A240* list_7c;     // +0x7C
     T622368L_49A240* list_80;     // +0x80
-    T622368S_5D03A0* field_84;    // +0x84
+    C_cluster_5D03A0* field_84;    // +0x84
     T622368O_5DDA80* field_88;    // +0x88
     char pad_8c[4];
-    T622368O_45D9B0* field_90;    // +0x90
+    C_cluster_45DAB0* field_90;    // +0x90
     T622368O_436E60* field_94;    // +0x94
     char* str_98;                 // +0x98
     char pad_9c[0xa4 - 0x9c];
@@ -563,7 +563,7 @@ public:
     V622368Vec_4AF0A0 member_c0;  // +0xC0
     char* diplomacy;              // +0xD4
     char pad_d8[0x164 - 0xd8];
-    T622368M_5DD430* map_164;     // +0x164
+    C_objlists* map_164;     // +0x164
     ~C_vt622368_4AAB20();
 };
 MATCH_FUNC(0x4AAB20)
@@ -585,7 +585,7 @@ C_vt622368_4AAB20::~C_vt622368_4AAB20()
         l->D_49A240();
         sub_5F90B0(l);
     }
-    T622368S_5D03A0* s = field_84;
+    C_cluster_5D03A0* s = field_84;
     if (s) {
         s->D_5D03A0();
         sub_5F90B0(s);
@@ -606,9 +606,9 @@ C_vt622368_4AAB20::~C_vt622368_4AAB20()
         o88->D_5DDA80();
         sub_5F90B0(o88);
     }
-    T622368O_45D9B0* o90 = field_90;
+    C_cluster_45DAB0* o90 = field_90;
     if (o90) {
-        o90->D_45D9B0();
+        o90->Free_45D9B0();
         sub_5F90B0(o90);
     }
     T622368O_436E60* o94 = field_94;
@@ -616,9 +616,9 @@ C_vt622368_4AAB20::~C_vt622368_4AAB20()
         o94->D_436E60();
         sub_5F90B0(o94);
     }
-    T622368M_5DD430* m = map_164;
+    C_objlists* m = map_164;
     if (m) {
-        m->D_5DD430();
+        m->Free_5DD430();
         sub_5F90B0(m);
     }
     if (str_98) {
@@ -974,13 +974,10 @@ void C_vt622368::ResetSelection_4AD530()
 
 // Queue-side view of a unit (0x4AD5A0/0x4AD680): +0x36 queued flags, +0x37
 // group byte, +0x48 state, +0x78 formation key, 0x52C040 "can group".
-class T51FF10Snd {
-public:
-    void Play_51FF10(int mode, int pan, int volume, short civ, short player);
-};
+#include "ui/C_cluster_51FB60.hpp"
 struct S622368QRec {
     char pad_00[0x40];
-    T51FF10Snd* snd_40;           // +0x40 selection sound
+    C_cluster_51FB60* snd_40;           // +0x40 selection sound
 };
 struct S622368QOwner {
     char pad_00[0x9c];
@@ -1623,10 +1620,7 @@ S622368ObjVT2* C_vt622368::M_4AB250(int a1, int a2, int a3, short a4,
 }
 
 // Local thiscall view for the +0x84 score subobject's 0x5D03A0 clear.
-class S5D03A0 {
-public:
-    void D_5D03A0();
-};
+#include "types/engine-late/C_cluster_5D03A0.h"
 
 // 0x4AB2C0 — stream-load the full player record behind the a3 gates: the
 // +0x98 name (two-byte count then a count-byte buffer allocated with
@@ -1719,7 +1713,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
         sub_4BE980(fd, (char*)stance_d8, 0x24);
     void* sc = score_84;
     if (sc) {
-        ((S5D03A0*)sc)->D_5D03A0();
+        ((C_cluster_5D03A0*)sc)->D_5D03A0();
         sub_5F90B0(sc);
     }
     ((C_vt622368_VT*)this)->slot_075(fd, (int)pl, 0);
@@ -1875,7 +1869,7 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
             SetTab_4ACB40((unsigned char)v);
     }
     if (score_84) {
-        S5D03A0* sc = (S5D03A0*)score_84;
+        C_cluster_5D03A0* sc = (C_cluster_5D03A0*)score_84;
         sc->D_5D03A0();
         sub_5F90B0(sc);
     }
