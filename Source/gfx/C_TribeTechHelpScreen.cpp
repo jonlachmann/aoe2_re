@@ -1647,12 +1647,11 @@ int C_TribeTechHelpScreen::M_4522D0()
     if (CanPlaceTech_4575E0(0, 0, -1, 0, q, (int*)bld, (int*)cr, r420) == 1) \
         PlaceTech_456B60(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r420);
 #pragma intrinsic(memset)
-// W11 (173 -> 150): `for (cur = headB_824; ...)` (CSE copy) fixes the cur/first test; a named
-// `int rid` for the unit loop's req id fixes its eax/edx pick (the same in the final tech loop: 239).
-// Left: the final pass's n entry piece (orig: `mov edi,ebx`, n->fc from edi; ours: piece in eax,
-// reload from [esp+0x1c]; a separate p local: no change), its tech loop's req-id rotation and push
-// order, the mark loop's outer exit (`jge next; jmp top` in the orig).
-WIP_FUNC(0x452CE0) // 4832 vs 4821 B, the switch and both generic passes match
+// MATCH 2026-12-18: W11 named rid in first pass; blk-near added named int rid
+// in the final unit loop and final tech loop req checks (52 -> 17 -> 2), then
+// rewrote the mark loop's outer k loop as k=0; do {...} while (++k < 5) to
+// match the original's jge-next/jmp-top exit (last 1 instruction).
+MATCH_FUNC(0x452CE0)
 int C_TribeTechHelpScreen::M_452CE0()
 {
     int count;
@@ -1813,7 +1812,8 @@ int C_TribeTechHelpScreen::M_452CE0()
                     if (r420 && InTable908_456730(id) != 1 && cr->field_0 == tech_80c->M_5954C0(r420)) {
                         for (t = 0; t < r420->nReq_20; t++) {
                             if (r420->reqKind_4c[t] == 2) {
-                                r2 = tech_80c->Find_595420(r420->reqId_24[t]);
+                                int rid = r420->reqId_24[t];
+                                r2 = tech_80c->Find_595420(rid);
                                 if (r2 && tech_80c->Count_595540(r2) == tech_80c->Count_595540(r420))
                                     goto next_t2;
                             }
@@ -1830,7 +1830,8 @@ int C_TribeTechHelpScreen::M_452CE0()
                         && cr->field_0 == tech_80c->M_595500((S5953D0Rec*)r470)) {
                         for (t = 0; t < r470->nReq_28; t++) {
                             if (r470->reqKind_54[t] == 3) {
-                                r3 = tech_80c->Find_595470(r470->reqId_2c[t]);
+                                int rid = r470->reqId_2c[t];
+                                r3 = tech_80c->Find_595470(rid);
                                 if (r3 && tech_80c->Count_595560(r3) == tech_80c->Count_595560(r470))
                                     goto next_u2;
                             }
@@ -1844,10 +1845,12 @@ int C_TribeTechHelpScreen::M_452CE0()
         }
     }
     for (n = headB_824; n; n = n->next) {
-        for (k = 0; k < 5; k++)
+        k = 0;
+        do {
             for (m = 0; m < 5; m++)
                 if (n->t18[k][m] >= 0)
                     goto found;
+        } while (++k < 5);
         continue;
     found:
         n->t400[k][m] = 1;
