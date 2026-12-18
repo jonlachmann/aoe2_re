@@ -88,14 +88,7 @@ extern EJ_Match552 g_ej_740b00[11];
 typedef int (*EJ_Cb2)(int, int);
 
 // The +0x40E4 attribute block of the current AI player (0x741F5C).
-class EJ_Attr556 {
-public:
-    int Get_5795D0();
-    int Get_5795F0();
-    int Get_579640(int i);
-    int Sum_5812E0();
-    int Sum_581310();
-};
+#include "sim/C_vt629C5C.hpp"
 extern int g_ej_741f5c;
 
 // 0x551480 — the same wildcard expansion with a one-argument callback.
@@ -742,14 +735,14 @@ int Fact_554040(int player, int op, int x);
 MATCH_FUNC(0x553300)
 int Fact_553300(int op, int x)
 {
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Sum_5812E0();
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Sum_5812E0();
     EJ_CMP(v, op, x)
 }
 
 MATCH_FUNC(0x553380)
 int Fact_553380(int op, int x)
 {
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Sum_581310();
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Sum_581310();
     EJ_CMP(v, op, x)
 }
 
@@ -1219,16 +1212,16 @@ int Get_5546C0()
 MATCH_FUNC(0x5546D0)
 int Fact_5546D0(int op, int x)
 {
-    int a = ((EJ_Attr556*)g_ej_741f5c)->Sum_5812E0();
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Get_5795D0() - a;
+    int a = ((C_vt629C5C*)g_ej_741f5c)->Sum_5812E0();
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795D0() - a;
     EJ_CMP(v, op, x)
 }
 
 MATCH_FUNC(0x554770)
 int Fact_554770(int op, int x)
 {
-    int a = ((EJ_Attr556*)g_ej_741f5c)->Sum_581310();
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Get_5795F0() - a;
+    int a = ((C_vt629C5C*)g_ej_741f5c)->Sum_581310();
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795F0() - a;
     EJ_CMP(v, op, x)
 }
 
@@ -1767,7 +1760,7 @@ int Get_5562D0()
 MATCH_FUNC(0x5562E0)
 int Fact_5562E0(int op, int x)
 {
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Get_5795D0();
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795D0();
     EJ_CMP(v, op, x)
 }
 
@@ -1811,7 +1804,7 @@ int Fact_556530(int op, int x)
 MATCH_FUNC(0x5565C0)
 int Fact_5565C0(int attr, int op, int x)
 {
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Get_579640(attr);
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_579640(attr);
     EJ_CMP(v, op, x)
 }
 
@@ -1935,7 +1928,7 @@ int Fact_556BB0(int index, int op, int x)
 MATCH_FUNC(0x556C40)
 int Fact_556C40(int op, int x)
 {
-    int v = ((EJ_Attr556*)g_ej_741f5c)->Get_5795F0();
+    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795F0();
     EJ_CMP(v, op, x)
 }
 
