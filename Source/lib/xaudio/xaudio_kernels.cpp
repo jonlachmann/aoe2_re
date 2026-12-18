@@ -805,6 +805,9 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 // order of the grouped-table load ([eax+ecx] in every copy but the first; tried
 // index[array], flat float table, shared code local) and one fxch in the joint-stereo
 // grouped branch (pure x87 schedule).
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 14 (baseline), no drop.
+// Tried scoped float* row = group_4[code] and row[0..2] stores (31), scoped float (*g)[3] table local (33);
+// guided_search 14 -> 14 (15 -> 15).
 WIP_FUNC(0x5F7CE0)
 void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 {
