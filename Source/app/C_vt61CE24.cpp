@@ -68,20 +68,11 @@ extern void __cdecl sub_5F90B0(void* p);
 
 
 
-class Td4114f0 {
-public:
-    void Other_4114f0();
-};
+#include "app/C_vt61D604.hpp"
 
-class Td4119d0 {
-public:
-    void Other_4119d0();
-};
+#include "app/C_vt61D6C8.hpp"
 
-class Td411a30 {
-public:
-    void Other_411a30();
-};
+#include "app/C_vt61D704.hpp"
 
 // 0x408C20 — one-argument call on the field at +0x130, zero when null.
 class Tc4060B0 {
@@ -461,7 +452,7 @@ void S410840::M_410840()
 MATCH_FUNC(0x411430)
 C_vt61D608* C_vt61D608::D_411430(int flags)
 {
-    ((Td4114f0*)this)->Other_4114f0();
+    (this)->Dtor_4114F0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -476,7 +467,7 @@ C_vt61D6C8* C_vt61D6C8::Init_411980(int a4, int player)
 MATCH_FUNC(0x4119B0)
 C_vt61D6C8* C_vt61D6C8::D_4119B0(int flags)
 {
-    ((Td4119d0*)this)->Other_4119d0();
+    (this)->M_4119D0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -497,7 +488,7 @@ C_vt61D704* C_vt61D704::Init_4119E0(int a4, int player)
 MATCH_FUNC(0x411A10)
 C_vt61D704* C_vt61D704::D_411A10(int flags)
 {
-    ((Td411a30*)this)->Other_411a30();
+    (this)->M_411A30();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -2857,10 +2848,7 @@ public:
     int M_4AB200(int v);
     void Inc_4AB240();
 };
-class T48F990Group {
-public:
-    int M_46C690(int player);
-};
+#include "types/gfx/C_cluster_46BE70.h"
 class T48F990Finder {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt61CE24* u, float r, int target,
@@ -3358,7 +3346,7 @@ int C_vt61CE24::FollowPath_48F990()
                 nxt = pts->GetAt_4A6EE0(P48->step_18 + 1);
         }
         {
-            T48F990Group* grp = (T48F990Group*)OW48->FindEffect_5EB0F0(group_id_78);
+            C_cluster_46BE70* grp = (C_cluster_46BE70*)OW48->FindEffect_5EB0F0(group_id_78);
             if (IsMode_52C620(1)) {
                 Clear_48BD10();
                 AddExclude_48BD20(this);
