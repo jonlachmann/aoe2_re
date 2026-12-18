@@ -860,6 +860,9 @@ void C_global_66451C::M_4271C0()
 // close-0: ralog: p is the CSE temp of this+0x24 (prio 82 -> edi) above t's 2nd
 // web (72); the original rematerialises the lea at 0x427600, so its p range is
 // shorter/cheaper. unsigned char*/register/const p, buf_24[size], &buf_24[0]: 18.
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 18 (baseline), no drop.
+// Tried swapping t=timeGetTime() / char* p=buf_24 order (22), removing p alias and using buf_24 directly (35),
+// hoisting unsigned long t before loop (18).
 struct IDP427200 {
     virtual void __stdcall V00(); virtual void __stdcall V04(); virtual void __stdcall V08();
     virtual void __stdcall V0C(); virtual void __stdcall V10(); virtual void __stdcall V14();
