@@ -232,6 +232,8 @@ void C_vt62B024::Save_595E70(int fd)
 // exit (3 copies, t loaded into ecx/edx/eax by the round robin so they never cross-jump; 48) and
 // this/zero swap back (this=edi). do/while + break and while forms re-emit the test or duplicate too.
 // The original's early `xor esi,esi` (pick = 0 before the r == 0 test) is also not reproduced.
+// close-WIP 2026-12-18: for/while + break loops (50; 3 epilogue copies with t in ecx/edx/eax), `if (r) do..while`
+// without the r == 0 goto, pick direct or via pick_s1, with for/while/goto scan (49/49/50/48/7): no drop.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

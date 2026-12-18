@@ -1071,6 +1071,9 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // pickwhatif 2026-12-17: only rr cursor -1 at the clip `y + hi > bottom_198` (pick 3) matches: one rr pick fewer in that statement (pure count).
 // blk-near 2026-12-18: 1 try, best blk 4 (baseline), no drop.
 // Tried block-scoped int yv = y for bottom_198 - y clamp (4).
+// close-WIP 2026-12-18: our listing keeps the y reload in edx across the jle (`lea ecx,[edi+edx]`, then
+// `mov ecx,edx; sub eax,ecx`); the original reloads per block (`add edx,edi`, `sub eax,[y]`). Clamp after the
+// n>0 if/else (44), `-y + bottom` / `!(<=)` / `0 > hi` (4), unnested hi<0 test (6); guided_search 4 -> 4.
 WIP_FUNC(0x5AF320)
 int C_vt62C064::ColumnBars_5AF320(int col, int x)
 {
@@ -1346,7 +1349,7 @@ struct T5AF950Marker {
     char text_40[0x34];
 };
 struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
-// WIP: 119 instructions differ (was 142; permute: parens around tw/h/0, if->ternary for tx, temps tmp2/tmp3, field pointers fp1/fp2, comm swap iy addition, reordered frame/ok/ty declarations; cleaned parens and inlined tmp1). Left: register/scheduling differences.
+// WIP: blk 62 -> 61 via moving ok=1 init after the frame switch (118 instr differ, was 119; guided on 61 no gain). Permute: parens around tw/h/0, if->ternary for tx, temps tmp2/tmp3, field pointers fp1/fp2, comm swap iy addition, reordered frame/ok/ty declarations; cleaned parens and inlined tmp1. Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 1/1 = codegen: -2 is folded as add ecx,-2 on the sum in the original vs sub eax,2 in ours (same `x+w-off-2 > limit` test); +4 is our switch table past the body end
 WIP_FUNC(0x5AF950)   // 1120 vs 1003: frame switch, inits and icon checks match; the label switch is a byte-indexed two-level table in the original (ours one level, also with explicit empty cases 3..8) and arms 0/2 are cross-jumped there, plus a zero register (ecx vs edi) in the size checks
 // W9-5: dropping the explicit empty `case 3..8` arms gives the original's two-level byte table (5 targets); still 175. Left: case 0/1/2 tx: VC6 CSEs `left + right` from the compare and reassociates tx to (l+r)-tw-3, the original keeps (l-tw)+r-3 and recomputes; x_08 load order; zero reg (fresh ecx) in the size checks. Swapping the compare sum to `right + left`, or `tx = l - tw; tx += r - 3;` (172, case 0 unchanged): no help.
@@ -1363,7 +1366,6 @@ int T5AF950View::M_5AF950(S5B0870* mk)
     short frame;
     if (m == 0)
         return 0;
-    int ok = 1;
     switch (m->rec_00->key_00) {
     case 1:
     case 10:
@@ -1406,6 +1408,7 @@ int T5AF950View::M_5AF950(S5B0870* mk)
         frame = 0;
         break;
     }
+    int ok = 1;
     int ty = 0;
     if (t->shape_15c == 0) {
         ok = 0;

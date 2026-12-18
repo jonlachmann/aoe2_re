@@ -95,6 +95,9 @@ extern void __cdecl sub_5F90B0(void* p);                  // free
 // blk-near 2026-12-18: 11 tries + guided_search on baseline and improved base, best blk 4 (was 31; success-inline Lock == 0 return 1 with duplicated cleanup tail); kept improvement, no drop.
 // Tried early src variants (81/143/81/81), src before hdr (143), src after failure check (37), split src pointer (81), success-inline Lock tail (31 -> 4);
 // on improved base early src (58), src after wfx call (75), src after failure check (4); guided_search baseline 31 -> 31, improved 4 -> 4.
+// close-WIP 2026-12-18: left = the original's `lea esi,[ebx+0x2c]` (src) right after the hdr rep movsd, before
+// the wfx malloc. Every early-src form (src decl, `hdr = *in++`, void* src, wav via a2 or a `data` local for the
+// later frees, first free on wav) gives 58: this takes ebx and wav loses its callee-saved reg; no src temp 103.
 WIP_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {

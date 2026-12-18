@@ -1929,3 +1929,14 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
   WIP drops included.
 - A drop with a growing flat count is acceptable for a WIP when blk falls (0x53FE60 switch_ret: 40 -> 28,
   flat 46 -> 78): blk counts blocks, the flat diff counts every shifted instruction after the first change.
+
+## Lessons from the close-WIP wave (2026-12-18)
+- **`mov r16, ax` after `__ftol` = a short CSE temp, not a named short.** 0x53D0E0 had `short cx = (short)u->x_38;
+  x0 = cx - 3; x1 = cx + 3` and got `mov edi,eax`; the original's `mov di,ax` came from no `cx` local at all:
+  `x0 = (short)u->x_38 - 3; ... x1 = (short)u->x_38 + 3` (C2 CSEs the conversion as a short-typed temp and copies
+  it 16 bits wide) -> MATCH. A named narrow local is coalesced with the int ftol result; a 16-bit register move
+  in the original means the value was only ever an expression.
+- A movsx into the dying base register (0x5782D0 `movsx eax,[eax+4]`) can come from a coloured variable rather
+  than an rr pick: reusing an existing local (`id = (short)s->f4; g->f100 = id;`) reproduced it, but then the
+  rr cursor lags by one for the next statement. pickdiff's "+1 pick" can mean "non-rr pick here AND one more rr
+  pick elsewhere"; check the pick after the fixed one before keeping such a form.
