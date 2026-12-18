@@ -6657,8 +6657,8 @@ void C_scr_game::Layout_4E45C0(int show, int width, int height)
 // at the loop, block-scoping it, or a cached btn_1074[3] pointer makes VC6
 // pick a whole-function zero register (ebp/ebx) instead.
 #ifndef MATCHED_NATIVE
-class S4654F0Unit;
-int __cdecl sub_4654F0(S4654F0Unit** units, int n);
+class C_vt627094;
+int __cdecl sub_4654F0(C_vt627094** units, int n);
 #endif
 // WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
 // big-WIP 2026-12-17 (no change, 324): the original stores the four btn_1074[3]
@@ -6985,7 +6985,7 @@ built:
         btn_1074[12]->SetShape_4AF4D0(1, f101c, 0x44);
         btn_1074[13]->SetShape_4AF4D0(0, f101c, 0x3e);
         btn_1074[13]->SetShape_4AF4D0(1, f101c, 0x43);
-        int form = sub_4654F0((S4654F0Unit**)player->grp_1a8, player->val_24c);
+        int form = sub_4654F0((C_vt627094**)player->grp_1a8, player->val_24c);
         if (form == 4) {
             ((SGPnl*)btn_1074[11])->V_F4(1);
             ShowButtons_4DFA20();

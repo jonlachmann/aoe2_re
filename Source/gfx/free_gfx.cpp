@@ -64,22 +64,19 @@ struct S4654F0Rec {
     char pad_000[0x190];
     unsigned char cat_190;        // +0x190
 };
-class S4654F0Unit {
-public:
-    S4654F0Rec* Get_52BDA0();
-};
+#include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4654F0)
-int __cdecl sub_4654F0(S4654F0Unit** units, int n)
+int __cdecl sub_4654F0(C_vt627094** units, int n)
 {
     int counts[9];
     if (!units || n < 1)
         return 2;
     memset(counts, 0, sizeof(counts));
     for (int i = 0; i < n; i++) {
-        S4654F0Unit* u = units[i];
-        if (u && u->Get_52BDA0()) {
-            unsigned char c = u->Get_52BDA0()->cat_190;
+        C_vt627094* u = units[i];
+        if (u && u->GetAI_52BDA0()) {
+            unsigned char c = ((S4654F0Rec*)u->GetAI_52BDA0())->cat_190;
             if (c < 9)
                 counts[c]++;
         }
