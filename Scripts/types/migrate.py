@@ -445,6 +445,14 @@ def plan(t):
             why = "static members / nested types"
         elif not same and r["bare"] in t.sig:
             why = "appears in a function signature or global's type (mangling)"
+        if not why and not classes[cls]["authoritative"]:
+            # the class has a shared-header definition under another name (C_TribeWorld is the
+            # 0x62C9CC class): a generated <cls>.h would be a second definition of it
+            other = [k for k in classes[cls]["views"] if k in views and views[k]["name"] != cls
+                     and views[k].get("confidence", 0) >= 0.9 and views[k].get("scope") == "top"
+                     and not views[k]["file"].endswith(".cpp")]
+            if other:
+                why = "class defined under another name in " + views[other[0]]["file"]
         if why:
             rep[name] = why + f" -> {cls}"
             continue
