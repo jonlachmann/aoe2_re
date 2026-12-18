@@ -66,7 +66,7 @@ public:
     int field_224[6];             // +0x224..+0x238 (0x52D170 clear)
     int field_23C;                // +0x23C
     int field_240;                // +0x240
-    int field_244;                // +0x244
+    float field_244;              // +0x244 timer (0x531BF0 fld/fst, 0.5f store)
     char field_248;               // +0x248
     unsigned char field_249;      // +0x249
     char pad_24A[0x24C - 0x24A];

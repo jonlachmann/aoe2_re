@@ -3048,7 +3048,7 @@ int C_vt627428::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     field_180 = 0;
     ((Vt531120*)this)->Vt_374();
     field_195 = 0;
-    field_198 = *(int*)((char*)master_08 + 0x194);
+    field_198 = *(float*)((char*)master_08 + 0x194);
     field_19C = 0;
     overlayShown_19D = 0;
     sub_532F10(this, 1.0f);
@@ -3104,7 +3104,7 @@ int C_vt627428::Load_533170(int fd, int a2)
     field_1A4 = 0;
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
-    field_198 = *(int*)((char*)master_08 + 0x194);
+    field_198 = *(float*)((char*)master_08 + 0x194);
     if (g_6611fc >= 9.07f)
         sub_4BE980(fd, &field_19C, 1);
     else
@@ -3953,7 +3953,7 @@ MATCH_FUNC(0x5339E0)
 void C_vt627428::M_5339E0(int a1, char a2)
 {
     if (a2 == 0x66)
-        field_198 = *(volatile int*)&a1;
+        *(int*)&field_198 = *(volatile int*)&a1;
     ((T5339Call*)this)->SetHp_52A5A0(a1, a2);
 }
 
@@ -6169,7 +6169,7 @@ void C_vt627428::M_537610()
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
                 Item537610* it = ((List537610*)objects_24)->arr[i];
                 if (it->master_08->kind_4 == 0x46)
-                    it->SubRate_5372E0(&field_198, v);
+                    it->SubRate_5372E0((int*)&field_198, v);
             }
         }
     }
@@ -6184,7 +6184,7 @@ void C_vt627428::M_537690()
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
                 Item537610* it = ((List537610*)objects_24)->arr[i];
                 if (it->master_08->kind_4 == 0x46)
-                    it->AddRate_537290(&field_198, v);
+                    it->AddRate_537290((int*)&field_198, v);
             }
         }
     }
@@ -6512,7 +6512,7 @@ void C_vt627428::Attach_537510(Item537510* o)
 {
     if (o->master_08->kind_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->AddRate_537290(&field_198, v);
+        o->AddRate_537290((int*)&field_198, v);
     }
     ((B52AF50*)this)->Attach_52AF50(o);
     int snd = ((M533A80*)master_08)->sound_1b4;
@@ -6527,14 +6527,14 @@ void C_vt627428::Detach_537590(Item537510* o)
 {
     if (o->master_08->kind_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->SubRate_5372E0(&field_198, v);
+        o->SubRate_5372E0((int*)&field_198, v);
     }
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && ((List533A80*)objects_24)->count == 1)
         ((Spr533A80*)sprite_list_18)->Stop_41A820(snd);
     ((B52AF50*)this)->Detach_52AF90(o);
     if (!objects_24 || !((List533A80*)objects_24)->count)
-        field_198 = ((M533A80*)master_08)->rate_194;
+        *(int*)&field_198 = ((M533A80*)master_08)->rate_194;
 }
 
 // 0x5370E0 — vtable +0x9C (0x627844): base 0x408050, then leave the
