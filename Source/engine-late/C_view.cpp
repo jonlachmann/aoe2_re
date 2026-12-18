@@ -866,7 +866,10 @@ extern int g_66c1b0[];
 // W5-14: n kept in the dead bf param (`int& n = bf`) puts it at [ebp+0x1c] as in
 // the original (86 -> 67 diff lines); i stays at +0xc vs c. Refs for i/x (af)
 // and pa/pb/out (shift/mode/edge via casts) don't bind: VC6 repacks (77).
-WIP_FUNC(0x5D3320)
+// 2026-12-18 MATCH: the original reuses one `int i` for the edge loop and the pixel loop and one
+// `unsigned char c` for the edge id and the alpha-list counter; the merged ref counts put c (df's
+// home) and i (af's home) ahead of out/pa/pb in the slot list. Then `out++; pa++; pb++; k++;`.
+MATCH_FUNC(0x5D3320)
 char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
 {
@@ -878,9 +881,11 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
     int* brow = (int*)((char*)b->slp_0c + b->rows_10[bf].field_00);
     int ids[4];
     unsigned char* alpha[4];
+    int i;
+    unsigned char c;
     bf = 0;   // n lives in the dead bf home, as in the original
-    for (int i = 0; i < 4; i++) {
-        unsigned char c = edge_list_8a8[edge * 4 + i];
+    for (i = 0; i < 4; i++) {
+        c = edge_list_8a8[edge * 4 + i];
         if (c != 0xff) {
             if (c < 0x10)
                 c += (unsigned char)shift;
@@ -908,11 +913,11 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
         }
         int t = 4 - (y & 1);
         int tx = (y & 1) ? 7 : 1;
-        for (int x = 0; x < row_w_7e0[y]; x++) {
+        for (i = 0; i < row_w_7e0[y]; i++) {
             unsigned char m = 0x80;
-            for (unsigned char j = 0; j < n; j++)
-                if (alpha[j][k] < m)
-                    m = alpha[j][k];
+            for (c = 0; c < n; c++)
+                if (alpha[c][k] < m)
+                    m = alpha[c][k];
             int wa = m * 2;
             if (wa >= 0x100)
                 *out = *pa;
@@ -978,10 +983,10 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                     pop esi
                 }
             }
-            k++;
             out++;
             pa++;
             pb++;
+            k++;
             t ^= tx;
         }
         *out = 0x0f;
