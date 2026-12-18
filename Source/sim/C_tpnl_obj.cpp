@@ -1549,11 +1549,7 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
 #ifndef MATCHED_NATIVE
 class T5A9C40Scr { public: int Get_4E8540(); };
 class T5A9C40Plr { public: char pad_0[0x74]; O5AADType** f74; };
-class T5A9C40Obj {
-public:
-    char pad_0[0xc]; T5A9C40Plr* fc; char pad_10[0x1e4 - 0x10]; short w1e4; char pad_1e6[8]; short w1ee;
-    short Slot_530F40(int i);
-};
+#include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
 typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
 typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A9C40c)(char* dst, const char* fmt, char* a, int b);
@@ -1571,7 +1567,7 @@ void C_tpnl_obj::DrawResearch_5A9C40(int y)
 {
 #ifndef MATCHED_NATIVE
     char wrap;
-    T5A9C40Obj* obj;
+    C_vt627428* obj;
     int rect[4];
     float step;
     int max;
@@ -1587,10 +1583,10 @@ void C_tpnl_obj::DrawResearch_5A9C40(int y)
     max = 0x28;
     if (obj_854->owner_0c == player_850 && obj_854->Get_52C6A0() > 0)
         max = 0x13;
-    obj = (T5A9C40Obj*)obj_854;
-    if (obj->w1e4 >= per + 1) {
+    obj = (C_vt627428*)obj_854;
+    if (obj->carriedTotal_1E4 >= per + 1) {
         wrap = 1;
-        float d = (float)(obj->w1e4 - 2);
+        float d = (float)(obj->carriedTotal_1E4 - 2);
         step = (float)(per - 1) * 41.0f / d;
         if (step < 16.4f)
             goto have;
@@ -1604,15 +1600,15 @@ have:
         yoff = 0xc;
     if (render_area_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
         int shape = ((T5A9C40Scr*)parent_40)->Get_4E8540();
-        int last = obj->w1e4 - 1;
+        int last = obj->carriedTotal_1E4 - 1;
         i = max - 1;
         if (i >= last)
             i = last;
         for (; i >= 0; i--) {
-            short t = obj->Slot_530F40(i);
+            short t = obj->CarriedType_530F40(i);
             if (t == -1)
                 continue;
-            O5AADType* type = obj->fc->f74[t];
+            O5AADType* type = ((T5A9C40Plr*)obj->owner_0c)->f74[t];
             int str;
             if (!type)
                 continue;
@@ -1646,7 +1642,7 @@ have:
                 ((Sprintf5A9C40a)sub_5FCE14)(buf, text);
             off = i < 2 ? 0.0f : (float)(i - 1) * step;
             AddCell_5ABB40(i, (int)(off + 122.0f), (i ? 0x2a : 0) + yoff + 0x30, 0x28, 0x28,
-                           (T51E7F0Entry*)shape, type->w54, (O5AADPlr*)obj->fc, 0x97, i, str, -1);
+                           (T51E7F0Entry*)shape, type->w54, (O5AADPlr*)obj->owner_0c, 0x97, i, str, -1);
             if (!wrap)
                 continue;
             render_area_20->Unlock_45FE10("tpnl_obj::draw_research2");
@@ -1675,7 +1671,7 @@ have:
         render_area_20->Unlock_45FE10("tpnl_obj::draw_research");
     }
     busy = 0;
-    if (obj->w1ee == 4 || obj->w1ee == 0x20)
+    if (obj->field_1EE == 4 || obj->field_1EE == 0x20)
         busy = 1;
     {
         if (!busy && sundial_shp_118 && render_area_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
@@ -1700,9 +1696,9 @@ have:
         void* old = SelectObject(render_area_20->dc_38, (void*)font_f8);
         if (busy) {
             text[0] = 0;
-            if (obj->w1ee == 4)
+            if (obj->field_1EE == 4)
                 Hook_4A2140(0x507f, text, 0x100);
-            else if (obj->w1ee == 0x20)
+            else if (obj->field_1EE == 0x20)
                 Hook_4A2140(0x5080, text, 0x100);
             rect[0] = *px + 0xa5;
             rect[1] = *py + yoff + 0x36;
@@ -1717,7 +1713,7 @@ have:
             DrawTextA(render_area_20->dc_38, text, -1, rect, 0x10);
             SetTextColor(render_area_20->dc_38, 0);
         } else {
-            if (obj->w1ee != -1)
+            if (obj->field_1EE != -1)
                 ((Sprintf5A9C40b)sub_5FCE14)(text, "%s - 0%%", buf);
             else
                 ((Sprintf5A9C40c)sub_5FCE14)(text, "%s - %d%%", buf, y);
@@ -1728,7 +1724,7 @@ have:
         if (!wrap) {
             SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(6));
             SetTextColor(render_area_20->dc_38, 0xffffff);
-            int last = obj->w1e4 - 1;
+            int last = obj->carriedTotal_1E4 - 1;
             i = max - 1;
             if (i >= last)
                 i = last;
