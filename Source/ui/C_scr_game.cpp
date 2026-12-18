@@ -2595,6 +2595,9 @@ public:
 };
 #endif
 // guided search 2026-12-17: blk 34 -> 29 via L2669: `g_664520->cmdLog_1610` through a block-scoped C_cluster_423AC0*; L2674: `g_664520->cmdLog_1610` through a block-scoped C_cluster_423AC0*
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
+// Tried scoped SGGame* g local in pnl_10f0 block (109), swap lock/team decl order (29), swap old_lock/old_team decl order (35);
+// guided_search 29 -> 29 (37 -> 37).
 WIP_FUNC(0x4DD780)
 int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
