@@ -22,7 +22,7 @@ C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
     ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x6236d0;
     memcpy((char*)this + 0x38, &data, 0x4c4);
-    *(float*)((char*)this + 0x24) = 1.75f;
+    this->field_24 = 1.75f;
     return this;
 }
 #pragma function(memcpy)
@@ -327,7 +327,7 @@ C_vt623804* C_vt623804::Init_4C25B0(int a1, int a2, int a3)
     ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623804;
     memcpy((char*)this + 0x38, (void*)a3, 0x3e0 * 4);
-    *(float*)((char*)this + 0x24) = 1.5f;
+    this->field_24 = 1.5f;
     return this;
 }
 #pragma function(memcpy)
@@ -335,14 +335,11 @@ C_vt623804* C_vt623804::Init_4C25B0(int a1, int a2, int a3)
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4c99c0 {
-public:
-    void Other_4c99c0();
-};
+#include "types/ui/C_cluster_4C25F0.h"
 MATCH_FUNC(0x4C25F0)
 C_vt6236D0* C_vt6236D0::D_4C25F0(int flags)
 {
-    ((Td4c99c0*)this)->Other_4c99c0();
+    ((C_cluster_4C25F0*)this)->Other_4c99c0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
