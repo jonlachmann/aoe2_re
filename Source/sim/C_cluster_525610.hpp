@@ -55,7 +55,7 @@ public:
     short count_5e;               // +0x5E
     short count_60;               // +0x60
     char pad_62[2];
-    int field_64, field_68, field_6c;  // +0x64..+0x6C
+    float field_64, field_68, field_6c;  // +0x64..+0x6C (read with %f by 0x525300)
     unsigned char field_70;       // +0x70
     char pad_71;
     short field_72;               // +0x72
