@@ -4592,7 +4592,7 @@ public:
 MATCH_FUNC(0x565B70)
 void C_cluster_55FA40::SetInt_565B70(int v)
 {
-    *(int*)((char*)this + 0xf80) = v;
+    this->f80 = v;
 }
 
 MATCH_FUNC(0x565B80)
@@ -5240,10 +5240,7 @@ struct Player5671F0 {
     Map5671F0* map_88;
     World5671F0* world_8c;
 };
-class Attr5671F0 {
-public:
-    char Has_583670(int id);
-};
+#include "sim/C_vt629C5C.hpp"
 #endif
 MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
@@ -5279,7 +5276,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
         char zone = t->Zone_52BEA0();
         if (zone != t->ZoneAt_52BDB0((int)o->x_38, (int)o->y_3c))
             continue;
-        if (((Attr5671F0*)&player_100->attrs)->Has_583670(o->id_4))
+        if (((C_vt629C5C*)&player_100->attrs)->Contains_583670(o->id_4))
             continue;
         best = &recs_2bc[i];
         bestd = d;
@@ -6383,7 +6380,7 @@ public:
     char pad_34[0x48 - 0x34];
     unsigned char state_48;     // +48
 };
-struct Attr56A0A0 { int Cost_582960(short type); };
+#include "sim/C_vt629C5C.hpp"
 // The out-of-line-growing form of List55FA40::Ref (0x440A20).
 static inline int& RefR56A0A0(List55FA40* l, int i)
 {
@@ -6439,7 +6436,7 @@ int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
             if (Crowded_56A720(o->id_4))
                 continue;
         }
-        float cost = (float)((Attr56A0A0*)&player_100->attrs)->Cost_582960(o->type_8->f10);
+        float cost = (float)((C_vt629C5C*)&player_100->attrs)->Cost_582960(o->type_8->f10);
         float s = cost - ((Unit55FA40*)self)->Dist_52B460((Obj55FA40*)o) * 10.0f - o->hp_30 * 0.2f;
         if (s > bestS) {
             bestS = s;
