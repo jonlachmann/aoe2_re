@@ -6,11 +6,11 @@ Kinds: `float-vs-int`/`float-vs-ptr` = x87 float ops (or a %f conversion) on a f
 
 ## Summary
 
-**Authoritative headers**: 2980 disagreements in 76 classes (high/medium). By kind: float-vs-int (high) 38, ptr-vs-float (high) 8, vptr-vs-float (high) 1, beyond-sizeof (medium) 252, size-wider (medium) 36, sizeof (medium) 29, ptr-vs-int (low) 739, int-vs-ptr (low) 81, vptr-vs-int (low) 23, size-wider (low) 19, size-narrower (low) 4, in-pad (info) 1426, undeclared (info) 324
+**Authoritative headers**: 2897 disagreements in 58 classes (high/medium). By kind: ptr-vs-float (high) 10, float-vs-int (high) 6, beyond-sizeof (medium) 178, size-wider (medium) 36, sizeof (medium) 9, ptr-vs-int (low) 738, int-vs-ptr (low) 81, vptr-vs-int (low) 23, size-wider (low) 19, size-narrower (low) 4, in-pad (info) 1469, undeclared (info) 324
 
-**Merged views (layouts.json)**: 5609 disagreements in 110 classes (high/medium). By kind: float-vs-int (high) 45, vptr-vs-float (high) 4, ptr-vs-float (high) 4, int-vs-float (high) 1, beyond-sizeof (medium) 373, size-wider (medium) 31, ptr-vs-int (low) 268, int-vs-ptr (low) 37, vptr-vs-int (low) 33, size-wider (low) 21, size-narrower (low) 14, undeclared (info) 4778
+**Merged views (layouts.json)**: 5559 disagreements in 100 classes (high/medium). By kind: float-vs-int (high) 22, ptr-vs-float (high) 6, vptr-vs-float (high) 3, int-vs-float (high) 1, beyond-sizeof (medium) 352, size-wider (medium) 31, ptr-vs-int (low) 266, int-vs-ptr (low) 37, vptr-vs-int (low) 33, size-wider (low) 21, size-narrower (low) 14, undeclared (info) 4773
 
-Header fields the binary never touches (scalars <= 16 bytes, not pads): 40055 in 132 headers, 161 of them pointers (fine; the gate is the matcher).
+Header fields the binary never touches (scalars <= 16 bytes, not pads): 40056 in 133 headers, 161 of them pointers (fine; the gate is the matcher).
 
 ## Validation: the 41 fields fixed by the 2026-12-18 conflict pass
 
@@ -78,53 +78,22 @@ Fields judged "header already right" by the same pass (must not come out high):
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| high | C_vt61C524 | 0x2C | float /4 (0.95) | timer_2C `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt61C9D4 | 0x2C | float /4 (0.95) | timer_2C `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt61CB58 | 0x2C | float /4 (0.95) | field_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt61CB58 | 0x40 | float /4 (0.95) | field_40 `int` | st 2, fconst 2, x87 1, lea 1 | 0x406380 0x4063AB |
 | high | C_vt61CE24 | 0x44 | float /4 (0.95) | attribute_amount_bits_44 `int` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
-| high | C_vt61CE24 | 0xAC | float /4 (0.95) | field_AC `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C882 |
-| high | C_vt61CE24 | 0xB0 | float /4 (0.95) | field_B0 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C891 |
-| high | C_vt61CE24 | 0xB4 | float /4 (0.95) | field_B4 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C8A0 |
-| high | C_vt61DA40 | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 280, vtcall 265, vtbl 27, deref 1, st0 1 | 0x526CA0 0x526DF8 |
-| high | C_vt61DA40 | 0xA4 | float /4 (0.95) | field_a4 `int` | st0 5, x87 3, ld 1 | 0x41A1D0 0x41A1F7 |
-| high | C_vt61E328 | 0x40 | float /4 (0.95) | field_40 `int` | ld 40, x87 19, st-arg 7, st0 2, lea 2, fconst 1 | 0x529DB0 0x529E33 |
-| high | C_vt621A28 | 0xAC | float /4 (0.95) | f_ac `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C882 |
-| high | C_vt621A28 | 0xB0 | float /4 (0.95) | f_b0 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C891 |
-| high | C_vt621A28 | 0xB4 | float /4 (0.95) | f_b4 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C8A0 |
-| high | C_vt621A28 | 0xBC | float /4 (0.95) | f_bc `int` | st0 4, lea 2, x87 1, st-arg 1 | 0x48C860 0x48C8BE |
-| high | C_vt621A28 | 0xE4 | float /4 (0.95) | f_e4 `int` | lea 19, ld 12, x87 9, st0 3, st 2 | 0x48C860 0x48CA1D |
-| high | C_vt621A28 | 0xE8 | float /4 (0.95) | f_e8 `int` | ld 10, x87 3, st0 3, st 2 | 0x48CF00 0x48D3AB |
 | high | C_vt627094 | 0x44 | float /4 (0.95) | attribute_amount_bits_44 `int` | x87 21, fconst 3, st0 2, lea 2, st-arg 2, st 1, ld 1 | 0x529640 0x52977C |
 | high | C_vt627428 | 0x44 | float /4 (0.95) | attribute_amount_bits_44 `int` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, ld 1, st 1 | 0x52EDA0 0x52EE14 |
-| high | C_vt627428 | 0xAC | float /4 (0.95) | field_AC `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C882 |
-| high | C_vt627428 | 0xB0 | float /4 (0.95) | field_B0 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C891 |
-| high | C_vt627428 | 0xB4 | float /4 (0.95) | field_B4 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C8A0 |
-| high | C_vt627428 | 0x198 | float /4 (0.95) | field_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x533A00 0x533A0C |
 | high | C_vt627428 | 0x1A8 | float /4 (0.95) | regenCarryI_1A8 `int` | x87 5, st0 1, lea 1 | 0x532FB0 0x532FE1 |
-| high | C_vt627428 | 0x244 | float /4 (0.95) | field_244 `int` | st0 8, x87 3, lea 2, fconst 1 | 0x52D170 0x52D2C5 |
 | high | C_vt627844 | 0x44 | float /4 (0.95) | attribute_amount_bits_44 `int` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x5336C0 0x533700 |
-| high | C_vt627844 | 0xAC | float /4 (0.95) | field_AC `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C882 |
-| high | C_vt627844 | 0xB0 | float /4 (0.95) | field_B0 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C891 |
-| high | C_vt627844 | 0xB4 | float /4 (0.95) | field_B4 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C8A0 |
-| high | C_vt627844 | 0x198 | float /4 (0.95) | field_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x5339E0 0x5339EC |
 | high | C_vt627844 | 0x1A8 | float /4 (0.95) | regenCarryI_1A8 `int` | x87 5, lea 1, st0 1 | 0x5336C0 0x53394A |
-| high | C_vt62A544 | 0x3C | float /4 (0.95) | field_3c `int` | ld 12, x87 3, st 3, fconst 3, lea 2, st-arg 2 | 0x412080 0x4120D8 |
-| high | C_vt62B0A8 | 0x204 | float /4 (0.95) | f204 `int` | st 3, lea 3, fmt%f 1 | 0x596A70 0x596B81 |
-| high | C_vt62B0A8 | 0x208 | float /4 (0.95) | f208 `int` | st 3, lea 3, fmt%f 1 | 0x596A70 0x596B8D |
-| high | C_vt62B198 | 0x18C | float /4 (0.95) | f18c `int` | lea 3, st 2, fmt%f 1 | 0x5983B0 0x598439 |
 | high | C_vt61D890 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A0C0 | 0x48 | void* /4 (0.90) | f48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
+| high | C_vt62A1AC | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A298 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A37C | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A460 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
+| high | C_vt62A544 | 0x48 | void* /4 (0.90) | field_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A70C | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A7F0 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A8D8 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
-| high | C_vt621A28 | 0xEC | float /4 (0.88) | f_ec `int` | ld 12, x87 9, st0 3, st 2, ecx 2 | 0x48CF00 0x48D393 |
-| high | C_vt621A28 | 0xA8 | float /4 (0.87) | f_a8 `int` | x87 4, st0 3, lea 2, ld 1, deref 1 | 0x5276E0 0x527776 |
-| high | C_vt62A544 | 0x40 | float /4 (0.85) | field_40 `int` | ld 10, x87 3, st 3, lea 2, fconst 2, st-arg 2, alu 1 | 0x412080 0x4120E4 |
-| high | C_vt62B0A8 | 0x18C | float /4 (0.85) | f18c `int` | lea 3, st 2, fmt%f 1 | 0x5983B0 0x598439 |
 | medium | C_scr_cred | 0x15C | void* /4 (0.90) | field_15c `unsigned char` | ld 4, st0 3, ecx 3, st 2 | 0x4B9F70 0x4BA022 |
 | medium | C_tpnl_btn | 0x2D4 | void* /4 (0.90) | field_2d4 `unsigned char` | ld 7, deref 6, st 1, st-imm 1, st0 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
 | medium | C_diam_map | 0x134 | int /4 (0.85) | width_134 `short` | movsx 4, alu 3, ld 2, st-arg 1 | 0x4447D0 0x4447DD |
@@ -166,33 +135,13 @@ Fields judged "header already right" by the same pass (must not come out high):
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| medium | C_cluster_5200F0 | - | sizeof 0x7B0 (0.90) | sizeof 0x7A0 | {"1968": 1} | 0x41E070 0x41E0C7 |
 | medium | C_cluster_5CFC50 | - | sizeof 0x38 (0.90) | sizeof 0xC | {"56": 1} | 0x469870 0x469948 |
 | medium | C_pnl_inp | - | sizeof 0x1D8 (0.90) | sizeof 0x204 | {"472": 1} | 0x4A4B20 0x4A4BA1 |
-| medium | C_pnl_lst | - | sizeof 0x1CC (0.90) | sizeof 0x204 | {"460": 2} | 0x4B1390 0x4B1581 |
-| medium | C_scr_cred | - | sizeof 0x1C4 (0.90) | sizeof 0x204 | {"452": 1} | 0x4D6120 0x4D630A |
+| medium | C_scr_cred | - | sizeof 0x1C4 (0.90) | sizeof 0x1CC | {"452": 1} | 0x4D6120 0x4D630A |
 | medium | C_scr_sed | - | sizeof 0xED4 (0.90) | sizeof 0xEC8 | {"3796": 1} | 0x5BA080 0x5BA104 |
-| medium | C_vt61C62C | - | sizeof 0x40 (0.90) | sizeof 0x38 | {"64": 2} | 0x4058E0 0x40597F |
-| medium | C_vt61C800 | - | sizeof 0x40 (0.90) | sizeof 0x38 | {"64": 3} | 0x4058E0 0x4059BF |
 | medium | C_vt61C9D4 | - | sizeof 0x40 (0.90) | sizeof 0x68 | {"64": 2} | 0x4058E0 0x405AF7 |
-| medium | C_vt61D1D8 | - | sizeof 0x40 (0.90) | sizeof 0x38 | {"64": 3} | 0x545850 0x545EE0 |
-| medium | C_vt61D324 | - | sizeof 0xB4 (0.90) | sizeof 0xB0 | {"180": 2} | 0x40A5E0 0x40A99B |
 | medium | C_vt61E328 | - | sizeof 0x170 (0.90) | sizeof 0x1C8 | {"368": 3} | 0x4759D0 0x475A6D |
-| medium | C_vt61F5B8 | - | sizeof 0x830 (0.90) | sizeof 0x82C | {"2096": 1} | 0x4E36B0 0x4E3722 |
 | medium | C_vt622368 | - | sizeof 0x102C (0.90) | sizeof 0x1C00 | {"4140": 4} | 0x5E7C20 0x5E7C7F |
-| medium | C_vt622F54 | - | sizeof 0x7E4 (0.90) | sizeof 0x214 | {"2020": 1} | 0x41EA60 0x41EA9D |
-| medium | C_vt623B20 | - | sizeof 0x1778 (0.90) | sizeof 0x177C | {"6008": 2} | 0x4C56B0 0x4C58A0 |
-| medium | C_vt62694C | - | sizeof 0x840 (0.90) | sizeof 0x838 | {"2112": 3} | 0x58BA90 0x58BC14 |
-| medium | C_vt6280B4 | - | sizeof 0x40 (0.90) | sizeof 0x38 | {"64": 2} | 0x545850 0x545ABC |
-| medium | C_vt628FE4 | - | sizeof 0x40 (0.90) | sizeof 0x38 | {"64": 2} | 0x545850 0x545C9A |
-| medium | C_vt629E10 | - | sizeof 0x1AC (0.90) | sizeof 0x1A8 | {"428": 1} | 0x535EE0 0x53605A |
-| medium | C_vt629EF4 | - | sizeof 0x1AC (0.90) | sizeof 0x1A8 | {"428": 1} | 0x535EE0 0x536090 |
-| medium | C_vt62A0C0 | - | sizeof 0x1A0 (0.90) | sizeof 0x16C | {"416": 1} | 0x535EE0 0x535FFA |
-| medium | C_vt62A1AC | - | sizeof 0x1A0 (0.90) | sizeof 0x38 | {"416": 1} | 0x535EE0 0x53602A |
-| medium | C_vt62A544 | - | sizeof 0x1A0 (0.90) | sizeof 0x184 | {"416": 1} | 0x535EE0 0x5361E2 |
-| medium | C_vt62A628 | - | sizeof 0x1A0 (0.90) | sizeof 0x138 | {"416": 1} | 0x535EE0 0x535FCA |
-| medium | C_vt62AAE0 | - | sizeof 0x25C4 (0.90) | sizeof 0x8 | {"9668": 1} | 0x5C8E70 0x5C8EAE |
-| medium | C_vt62B450 | - | sizeof 0x30 (0.90) | sizeof 0x20 | {"48": 2} | 0x5C8A00 0x5C8A67 |
 | medium | C_vt62C9CC | - | sizeof 0x2A8 (0.90) | sizeof 0x38 | {"680": 1} | 0x5B2C60 0x5B2C95 |
 | medium | C_vt62D238 | - | sizeof 0x1F4 (0.90) | sizeof 0x2A4 | {"500": 1} | 0x41F590 0x41F5C5 |
 
@@ -201,31 +150,19 @@ Fields judged "header already right" by the same pass (must not come out high):
 | class | header sizeof | inferred sizeof | typed fields past it |
 |---|---|---|---|
 | C_vt62C9CC | 0x38 | 0x2A8 | 60 |
-| C_vt62A1AC | 0x38 | 0x1A0 | 25 |
 | C_cluster_47DA00 | 0x10 | - | 21 |
 | C_global_6645C4 | 0x2D0 | - | 16 |
-| C_vt62A628 | 0x138 | 0x1A0 | 14 |
 | C_cluster_522D20 | 0x3C | - | 14 |
 | C_cluster_4DF1A0 | 0x1168 | - | 8 |
 | C_cluster_4AD860 | 0x250 | - | 8 |
-| C_vt62A0C0 | 0x16C | 0x1A0 | 7 |
 | C_cluster_42A9F0 | 0x10E8 | - | 7 |
-| C_vt62AAE0 | 0x8 | 0x25C4 | 6 |
 | C_cluster_4BD5A0 | 0xFC | - | 6 |
-| C_vt622F54 | 0x214 | 0x7E4 | 5 |
 | C_cluster_480C20 | 0x8EEC | - | 5 |
-| C_vt62B450 | 0x20 | 0x30 | 4 |
 | C_cluster_4BAE20 | 0x100 | - | 4 |
-| C_vt62A544 | 0x184 | 0x1A0 | 3 |
 | C_global_669558 | 0x8 | - | 3 |
 | C_cluster_4AF360 | 0x204 | - | 3 |
 | C_vt6218FC | 0xAC | - | 2 |
-| C_vt61C62C | 0x38 | 0x40 | 2 |
-| C_vt61C800 | 0x38 | 0x40 | 2 |
-| C_vt61D1D8 | 0x38 | 0x40 | 2 |
 | C_vt622060 | 0x484 | - | 2 |
-| C_vt6280B4 | 0x38 | 0x40 | 2 |
-| C_vt628FE4 | 0x38 | 0x40 | 2 |
 | C_vt61DA40 | 0xA8 | 0xA8 | 2 |
 | C_vt627094 | 0xA4 | 0xA4 | 2 |
 | C_cluster_4AF870 | 0x210 | - | 2 |
@@ -240,6 +177,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | C_cluster_40E1C0 | 0x34 | - | 1 |
 | C_cluster_498F00 | 0x274 | - | 1 |
 | C_cluster_5CFC50 | 0xC | 0x38 | 1 |
+| C_cluster_42E2F0 | 0x12EC | - | 1 |
 
 ## Headers: low (ptr-vs-int, int-vs-ptr, size-narrower), top 60
 
@@ -250,12 +188,12 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_vt6213C0 | 0x0 | vptr /4 (0.95) | vt_00 `int` | ld 17, vtcall 17, vtbl 6, lea 3, x87 2, other 1, st 1 | 0x47EB50 0x47EBE0 |
 | low | C_vt6222D4 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2 | 0x4A8310 0x4A8310 |
 | low | C_vt622368 | 0x0 | vptr /4 (0.95) | vt_00 `int` | ld 62, vtcall 60, vtbl 9 | 0x4AAE60 0x4AAE66 |
-| low | C_vt6236D0 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C02F0 0x4C0314 |
-| low | C_vt623804 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C25B0 0x4C25D4 |
-| low | C_vt623920 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C3B60 0x4C3B7E |
+| low | C_vt6236D0 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C02F0 0x4C0314 |
+| low | C_vt623804 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C25B0 0x4C25D4 |
+| low | C_vt623920 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C3B60 0x4C3B7E |
 | low | C_vt6239A8 | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C56B0 0x4C5796 |
-| low | C_vt623A5C | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C9980 0x4C99A4 |
-| low | C_vt623B20 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4CAE20 0x4CAE44 |
+| low | C_vt623A5C | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C9980 0x4C99A4 |
+| low | C_vt623B20 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4CAE20 0x4CAE44 |
 | low | C_vt623BA8 | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C56B0 0x4C5796 |
 | low | C_vt6289FC | 0x0 | vptr /4 (0.95) | vt_0 `int` | vtbl 3, ld 1, vtcall 1 | 0x545050 0x54505D |
 | low | C_vt629C38 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2, ld 2, st 1 | 0x56FAF0 0x56FAF0 |
@@ -306,25 +244,25 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_pnl_inp | 0x15C | void* /4 (0.90) | array_158 `int[9]` | ld 4, st0 3, ecx 3, st 2 | 0x4B9F70 0x4BA022 |
 | low | C_pnl_lst | 0x1C | void* /4 (0.90) | name_1c `int` | ld 18, deref 5, st0 3, st 1, ecx 1 | 0x4A00E0 0x4A00FD |
 
-(806 more in data/types/inferred.json `disagreements_*`)
+(805 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Headers: typed accesses with no declared field (top 60 by confidence)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| info | C_diam_map | 0x0 | vptr /4 (0.95) | pad_000 `char[12]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| info | C_scr_ach | 0x0 | vptr /4 (0.95) | pad_00 `char[120]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| info | C_scr_game | 0x0 | vptr /4 (0.95) | pad_00 `char[20]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| info | C_view | 0x0 | vptr /4 (0.95) | pad_00 `char[20]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 0x4A0460 0x4A04BB |
+| info | C_diam_map | 0x0 | vptr /4 (0.95) | pad_000 `char[12]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 0x4A0460 0x4A04BB |
+| info | C_scr_ach | 0x0 | vptr /4 (0.95) | pad_00 `char[120]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 0x4A0460 0x4A04BB |
+| info | C_scr_game | 0x0 | vptr /4 (0.95) | pad_00 `char[20]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 0x4A0460 0x4A04BB |
+| info | C_view | 0x0 | vptr /4 (0.95) | pad_00 `char[20]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 0x4A0460 0x4A04BB |
 | info | C_vt61C800 | 0x2C | float /4 (0.95) | pad_2c `char[4]` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
 | info | C_vt61CAB4 | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | vtbl 3, ld 1, vtcall 1 | 0x4057D0 0x4057D3 |
-| info | C_vt61CB58 | 0x20 | float /4 (0.95) | pad_d `char[31]` | st 38, st-arg 38, ld 35, fconst 30, x87 24, lea 5, st0 1 | 0x4097C0 0x4097DD |
+| info | C_vt61CB58 | 0x20 | float /4 (0.95) | pad_d `char[31]` | st-arg 38, st 38, ld 35, fconst 30, x87 24, lea 5, st0 1 | 0x4097C0 0x4097DD |
 | info | C_vt61CB58 | 0x28 | float /4 (0.95) | pad_d `char[31]` | st-arg 37, st 34, fconst 27, ld 25, x87 3, lea 2, st0 1 | 0x4097C0 0x4097E3 |
 | info | C_vt61CD2C | 0x2C | float /4 (0.95) | pad_2c `char[12]` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
 | info | C_vt61D1D8 | 0x2C | float /4 (0.95) | pad_2c `char[4]` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
 | info | C_vt61D2C0 | 0x0 | vptr /4 (0.95) | - | vtcall 651, ld 650, vtbl 100 | 0x4097C0 0x4097CB |
-| info | C_vt61D2C0 | 0x20 | float /4 (0.95) | - | st 38, st-arg 38, ld 35, fconst 30, x87 24, lea 5, st0 1 | 0x4097C0 0x4097DD |
+| info | C_vt61D2C0 | 0x20 | float /4 (0.95) | - | st-arg 38, st 38, ld 35, fconst 30, x87 24, lea 5, st0 1 | 0x4097C0 0x4097DD |
 | info | C_vt61D2C0 | 0x28 | float /4 (0.95) | - | st-arg 37, st 34, fconst 27, ld 25, x87 3, lea 2, st0 1 | 0x4097C0 0x4097E3 |
 | info | C_vt61D2C0 | 0x2C | float /4 (0.95) | - | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
 | info | C_vt61D328 | 0x0 | vptr /4 (0.95) | pad_00 `char[152]` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x40AAA0 0x40AABE |
@@ -351,7 +289,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | C_vt61E328 | 0x100 | float /4 (0.95) | pad_BC `char[96]` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
 | info | C_vt61E328 | 0x104 | float /4 (0.95) | pad_BC `char[96]` | x87 9, fconst 3, st 2, ld 1 | 0x48F190 0x48F1E2 |
 | info | C_vt61E8C0 | 0x0 | vptr /4 (0.95) | pad_0 `char[4308]` | vtbl 6 | 0x43E7B0 0x43E7B0 |
-| info | C_vt61ECBC | 0x0 | vptr /4 (0.95) | pad_000 `char[2048]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 0x4A0460 0x4A04BB |
+| info | C_vt61ECBC | 0x0 | vptr /4 (0.95) | pad_000 `char[2048]` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 0x4A0460 0x4A04BB |
 | info | C_vt6205D0 | 0x30 | float /4 (0.95) | pad_1c `char[25]` | x87 64, st0 6, ld 3, fconst 2, lea 2 | 0x5294D0 0x5295A1 |
 | info | C_vt6205D0 | 0x40 | float /4 (0.95) | pad_40 `char[8]` | ld 40, x87 19, st-arg 7, st0 2, lea 2, fconst 1 | 0x529DB0 0x529E33 |
 | info | C_vt6205D0 | 0x44 | float /4 (0.95) | pad_40 `char[8]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
@@ -374,54 +312,32 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | C_vt6218FC | 0x0 | vptr /4 (0.95) | pad_00 `char[16]` | ld 71, vtcall 58, vtbl 4 | 0x488380 0x48854E |
 | info | C_vt6218FC | 0x4 | float /4 (0.95) | pad_00 `char[16]` | lea 16, ld 13, x87 6, st-arg 1, other 1, st0 1 | 0x46A900 0x46A900 |
 
-(1690 more in data/types/inferred.json `disagreements_*`)
+(1733 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Merged views: high/medium (top 120)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| high | C_tpnl_inv | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 0x4A0460 0x4A04BB |
+| high | C_tpnl_inv | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 0x4A0460 0x4A04BB |
 | high | C_tpnl_inv | 0x100 | float /4 (0.95) | f_100 `int[7]` | x87 1, st0 1, st 1 | 0x5A6F90 0x5A7046 |
-| high | C_vt61C524 | 0x2C | float /4 (0.95) | timer_2C `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt61CB58 | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt61CB58 | 0x40 | float /4 (0.95) | f_40 `int` | st 2, fconst 2, x87 1, lea 1 | 0x406380 0x4063AB |
-| high | C_vt61CE24 | 0xAC | float /4 (0.95) | f_ac `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C882 |
-| high | C_vt61CE24 | 0xB0 | float /4 (0.95) | f_b0 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C891 |
-| high | C_vt61CE24 | 0xB4 | float /4 (0.95) | f_b4 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C8A0 |
 | high | C_vt61CE24 | 0x104 | float /4 (0.95) | doctrine_104 `int` | x87 9, fconst 3, st 2, ld 1 | 0x48F190 0x48F1E2 |
-| high | C_vt61DA40 | 0x0 | vptr /4 (0.95) | x `float` | ld 280, vtcall 265, vtbl 27, deref 1, st0 1 | 0x526CA0 0x526DF8 |
-| high | C_vt61DA40 | 0xA4 | float /4 (0.95) | f_a4 `int` | st0 5, x87 3, ld 1 | 0x41A1D0 0x41A1F7 |
-| high | C_vt61E328 | 0x40 | float /4 (0.95) | f_40 `int` | ld 40, x87 19, st-arg 7, st0 2, lea 2, fconst 1 | 0x529DB0 0x529E33 |
 | high | C_vt620A64 | 0x100 | float /4 (0.95) | f_100 `int` | lea 5, x87 4, st0 2, ld 1 | 0x46E8B0 0x46EAB3 |
 | high | C_vt620A64 | 0x104 | float /4 (0.95) | f_104 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A789 |
 | high | C_vt620A64 | 0x108 | float /4 (0.95) | f_108 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A78F |
 | high | C_vt621A28 | 0x0 | vptr /4 (0.95) | x `float` | ld 280, vtcall 265, vtbl 27, st0 1, deref 1 | 0x48C240 0x48C2DE |
-| high | C_vt621A28 | 0xAC | float /4 (0.95) | f_ac `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C882 |
-| high | C_vt621A28 | 0xB0 | float /4 (0.95) | f_b0 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C891 |
-| high | C_vt621A28 | 0xB4 | float /4 (0.95) | f_b4 `int` | st0 4, lea 2, x87 1 | 0x48C860 0x48C8A0 |
-| high | C_vt621A28 | 0xBC | float /4 (0.95) | f_bc `int` | st0 4, lea 2, x87 1, st-arg 1 | 0x48C860 0x48C8BE |
-| high | C_vt621A28 | 0xE4 | float /4 (0.95) | f_e4 `int` | lea 19, ld 12, x87 9, st0 3, st 2 | 0x48C860 0x48CA1D |
-| high | C_vt621A28 | 0xE8 | float /4 (0.95) | f_e8 `int` | ld 10, x87 3, st0 3, st 2 | 0x48CF00 0x48D3AB |
 | high | C_vt621A28 | 0xF4 | float /4 (0.95) | f_f4 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
 | high | C_vt621A28 | 0xF8 | float /4 (0.95) | f_f8 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
 | high | C_vt621A28 | 0x100 | float /4 (0.95) | f_100 `int` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
 | high | C_vt627428 | 0x198 | float /4 (0.95) | f_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x533A00 0x533A0C |
-| high | C_vt627428 | 0x244 | float /4 (0.95) | f_244 `int` | st0 8, x87 3, lea 2, fconst 1 | 0x52D170 0x52D2C5 |
-| high | C_vt627844 | 0x198 | float /4 (0.95) | f_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x5339E0 0x5339EC |
 | high | C_vt6286E8 | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt62A544 | 0x3C | float /4 (0.95) | f_3c `int` | ld 12, x87 3, st 3, fconst 3, lea 2, st-arg 2 | 0x412080 0x4120D8 |
-| high | C_vt62B0A8 | 0x204 | float /4 (0.95) | f_204 `int` | st 3, lea 3, fmt%f 1 | 0x596A70 0x596B81 |
-| high | C_vt62B0A8 | 0x208 | float /4 (0.95) | f_208 `int` | st 3, lea 3, fmt%f 1 | 0x596A70 0x596B8D |
-| high | C_vt62B198 | 0x18C | float /4 (0.95) | f_18c `int` | lea 3, st 2, fmt%f 1 | 0x5983B0 0x598439 |
 | high | C_vt62B5A0 | 0x168 | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB59C |
 | high | C_vt62B5A0 | 0x16C | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB5AB |
 | high | C_vt61D890 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A0C0 | 0x48 | void* /4 (0.90) | f_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
+| high | C_vt62A1AC | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
+| high | C_vt62A544 | 0x48 | void* /4 (0.90) | f_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
 | high | C_vt62A628 | 0x48 | void* /4 (0.90) | range_48 `float` | ld 10, st-arg 3, lea 2, ecx 1, fconst 1 | 0x412080 0x4120FC |
-| high | C_vt621A28 | 0xEC | float /4 (0.88) | f_ec `int` | ld 12, x87 9, st0 3, st 2, ecx 2 | 0x48CF00 0x48D393 |
-| high | C_vt621A28 | 0xA8 | float /4 (0.87) | f_a8 `int` | x87 4, st0 3, lea 2, ld 1, deref 1 | 0x5276E0 0x527776 |
-| high | C_vt62A544 | 0x40 | float /4 (0.85) | f_40 `int` | ld 10, x87 3, st 3, lea 2, fconst 2, st-arg 2, alu 1 | 0x412080 0x4120E4 |
 | high | C_vt62B5A0 | 0x174 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7BF |
 | high | C_vt62B5A0 | 0x178 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7CE |
 | high | C_vt62B5A0 | 0x17C | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7E0 |

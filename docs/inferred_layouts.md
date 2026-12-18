@@ -132,10 +132,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) | pnl_wid | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) | pnl_hgt | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -532,10 +532,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -746,10 +746,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -1013,10 +1013,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -1156,10 +1156,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) | org_x_0c | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) | org_x_0c | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int | org_y_10 | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -1320,10 +1320,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int | y_10 | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) | width_14 | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) | height_18 | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -2018,10 +2018,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) | h_18 | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -2422,7 +2422,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x0 | 4 | vptr |  | 0.95 | ld 280, vtcall 265, vtbl 27, st0 1, deref 1 | 165: 0x407AA0 0x407D50 0x407DC0 |
 | 0x4 | 4 | u32? (address taken) | id_04 | 0.30 | ld 59, st 2, st0 2, lea 2 | 48: 0x434860 0x434BF0 0x434FB0 |
 | 0x8 | 4 | C_global_6619B0* (x87 1 too) -> {+0x10 short, +0x18 int, +0x20 int, +0x24 int, +0x28 char, +0x2A short, ...} | master_08 | 0.90 | deref 711, ld 476, ecx 16, vcall 16, st 12, st-arg 5, st0 2, x87 1 | 216: 0x4079B0 0x4080A0 0x408370 |
-| 0xC | 4 | C_cluster_4AD860* (int-ops 1 too; indexed x4; address taken) -> {+0x74 void*, +0x9C int, +0x2D0 short, +0x8AC short, +0x974 short, +0xF50 short, ...} | outer_0c | 0.90 | ld 480, deref 434, vcall 96, ecx 43, st-arg 5, st0 3, st 1, lea 1, other 1, alu 1 | 184: 0x401170 0x4080A0 0x408370 |
+| 0xC | 4 | C_cluster_4AD860* (int-ops 1 too; indexed x4; address taken) -> {+0x74 void*, +0x9C int, +0x2D0 short, +0x8AC short, +0x974 short, +0xF50 short, ...} | outer_0c | 0.90 | ld 480, deref 434, vcall 96, ecx 43, st-arg 5, st0 3, st 1, alu 1, lea 1, other 1 | 184: 0x401170 0x4080A0 0x408370 |
 | 0x10 | 4 | C_cluster_499BC0* (int-ops 1 too) -> {+0x29 char, +0x30 short, +0x32 short, +0x34 short, +0x36 short, +0x38 void*, ...} | sprite_10 | 0.89 | ld 49, deref 42, ecx 10, st0 6, st 6, alu 1 | 47: 0x4079B0 0x41A210 0x41A2C0 |
 | 0x14 | 4 | u32? |  | 0.30 | st0 7, st 2, ld 2 | 10: 0x48CAE0 0x4A68A0 0x4A68C0 |
 | 0x18 | 4 | C_vt61DDB0* |  | 0.90 | ld 53, ecx 27, deref 21, vcall 21, st0 3, st 2, test0 1 | 33: 0x41A210 0x41A2C0 0x45CEA0 |
@@ -2511,10 +2511,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -2906,10 +2906,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -3039,10 +3039,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
@@ -3172,10 +3172,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, deref 1, st-arg 1 | 435: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 570, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1, deref 1 | 435: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? (address taken) |  | 0.30 | ld 5, st0 2, lea 1 | 5: 0x4A00E0 0x4A0270 0x5BD600 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, fild 1, lea 1, ecx 1 | 63: 0x444540 0x444690 0x4447D0 |
+| 0xC | 4 | int (deref 1 too; address taken) |  | 0.85 | ld 158, alu 7, st 2, st0 2, st-arg 1, ecx 1, fild 1, lea 1 | 63: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 62: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
 | 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |

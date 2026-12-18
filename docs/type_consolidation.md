@@ -237,3 +237,46 @@ already right" fields (none flagged high). Re-run collect.py first when the head
 Blind spots: see the end of docs/inferred_layouts.md (this only through ecx, one-level pointer typing,
 array extents, copies don't type, membership errors propagate, no array-new / in-place sizes, no DAT
 names).
+
+## Inference-driven fixes (2026-12-18)
+
+Worked docs/inferred_vs_source.md: the 47 high-severity header type disagreements, then the 29 sizeof
+mismatches. Every commit kept [6723/6723], check_calls 0 MATCH mismatches, build_matched OK, no WIP worse.
+
+- Types fixed (int -> float unless noted): C_vt61C524 +0x2C (timer, also C_vt61C9D4), C_vt61CB58 +0x2C/+0x40,
+  C_vt61CE24 +0xAC..+0xB4 (also C_vt627428/C_vt627844), C_vt621A28 +0xA8..+0xB4/+0xBC/+0xE4..+0xEC,
+  C_vt61DA40 +0xA4 (and +0x0 float -> vptr), C_vt61E328 +0x40, C_vt627844 +0x198, C_vt627428 +0x244,
+  C_vt62A544 +0x3C..+0x48, C_vt62B198 +0x18C, C_vt62B0A8 +0x204/+0x208 (plus +0x1D8/+0x1E8, the same
+  fscanf's other '%f' targets).
+- Header already right (no change): unit +0x44 (C_vt627094 union attribute_amount_held_44 / _bits_44) and
+  C_vt627844 +0x1A8 (union regenCarry_1A8 / regenCarryI_1A8): infer.py compares against the int member of
+  the union. C_vt61D890-family +0x48 (range_48, 9 classes + C_vt62A1AC now): false positive. The base ctor
+  0x411D20 stores 2.0f there and nothing dereferences it; the "thisarg" hit at 0x418C11 is the `__ftol`
+  call (ecx still holds a stale +0x48 load).
+- sizeof grown (trailing pad, strong tail fields named after the base that declares them): C_vt61C62C,
+  C_vt61C800, C_vt61D1D8, C_vt6280B4, C_vt628FE4 0x38 -> 0x40 (+0x38 base-action pointer); C_vt62A0C0,
+  C_vt62A1AC, C_vt62A544, C_vt62A628 -> 0x1A0 and C_vt629E10/C_vt629EF4 -> 0x1AC (the 0x535EE0 factory
+  allocates a distinct size per class; 0x1A0 = the C_vt61D890 base); C_vt622F54 0x214 -> 0x7E4,
+  C_vt62694C -> 0x840, C_vt61F5B8 -> 0x830, C_cluster_5200F0 -> 0x7B0, C_vt62AAE0 0x8 -> 0x25C4,
+  C_vt62B450 0x20 -> 0x30. C_vt61D324 0xB0 -> 0xB4: its +0xB0 field_b0 lived in three derived TU views
+  and, for the sentinel embedded at C_vt61D328+0xF0, as C_vt61D328's field_1a0 (moved into the class).
+- sizeof shrunk (unused tail pads): C_pnl_lst 0x204 -> 0x1CC, C_vt623B20 0x177C -> 0x1778.
+- Left, with reasons: C_scr_sed 0xEC8 (real 0xED4): any member added to C_scr_sed.hpp (named pad or
+  unnamed bit-fields) makes WIP 0x51A2E0 4 instructions worse (C1 symbol counter), backed off.
+  C_pnl_inp 0x204 (real 0x1D8): mixed view, MATCH 0x4B0BA0 (really pnl_btn's) reads +0x202. C_scr_cred
+  (real 0x1C4): its ctor 0x4D6930 calls the pnl_txt ctor, so its C_pnl_lst base is wrong. C_vt61C9D4
+  (real 0x40): derives from C_vt61C524, which merges the action base (0x40) with the move-to fields.
+  C_vt61E328 (0x170), C_vt622368 (0x102C), C_vt62D238 (0x1F4): merged views, MATCH code reads
+  derived-class fields through them (field_178/field_1c4, list_102c/stance_16c4/f1bfc, +0x1F4..+0x2A0).
+  C_vt62C9CC 0x38: old standalone partial view; the real class C_TribeWorld is already 0x2A8.
+  C_cluster_5CFC50 (0xC vector): false positive, 0x469870 calls Sub_5CFC50 on a 0x38-byte node whose
+  first member is the vector.
+- Counts after (headers): high 47 -> 16 (6 union, 10 range_48 false positives), sizeof 29 -> 9,
+  beyond-sizeof 252 -> 178.
+
+Lessons. Int-taking callees still need `*(int*)&field` after a float fix (Move_34, V_10, T4039E0Task,
+T408F00Task, Set_08, the int* AddRate/SubRate views); VC6 warning C4244 in the match.py output points at
+missed ones. A tail pad dropped from a symbol-counter-sensitive header can be replaced by an enumerator
+(`enum { kSizeof = 0x1CC };`) to keep the C1 name count; adding a member can't be hidden that way (unnamed
+bit-fields still shift 0x51A2E0). Before growing a class embedded by value, check the embedder's next field:
+C_vt61D328's field_1a0 was the embedded C_vt61D324's last field.
