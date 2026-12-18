@@ -1497,7 +1497,7 @@ char C_vt61C524::Update_401930()
                 unsigned char r = TGT->V_FC(ACT->owner_0c);
                 if (r == 0 || (r == 0x80 && !TGT->master_08->field_6d))
                 {
-                    if (state_0c == 5 && ACT->owner_0c->id_9c && *(float*)&field_4c >= 1.0f &&
+                    if (state_0c == 5 && ACT->owner_0c->id_9c && field_4c >= 1.0f &&
                         !ACT->owner_0c->Get_48F970())
                     {
                         SetState_4015F0(0xb);
@@ -1516,8 +1516,8 @@ char C_vt61C524::Update_401930()
                 ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
             return 3;
         case 0:
-            if (target_10 && fabs(*(float*)&field_4c) > 1e-7f &&
-                ACT->Dist_52B460(TGT) <= *(float*)&field_4c)
+            if (target_10 && fabs(field_4c) > 1e-7f &&
+                ACT->Dist_52B460(TGT) <= field_4c)
             {
                 SetState_4015F0(6);
                 return 0;
@@ -1667,7 +1667,7 @@ int C_vt61C524::Retarget_402110(U_402110* t, int a2, int a3, int a4)
             goto set;
         {
         float d = ((U_402110*)actor_08)->Dist_52B460(t);
-        float r = *(float*)&field_4c;
+        float r = field_4c;
         if (((U_402110*)actor_08)->V_128() <= 0.1f)
             r += 0.5f;
         if (d <= r)
@@ -1712,7 +1712,7 @@ int C_vt61C524::M_402230(int* out)
     O401930* obj = ACT->owner_0c->world_8c->Find_5EB0F0(id);
     if (obj && obj->field_f4 == 1 && target_10 && !obj->M_46C770(ACT->id_04, TGT->id_04))
     {
-        if (dist > *(float*)&field_4c || (dist < *(float*)&field_50 && *(float*)&field_50 > 0.1f))
+        if (dist > field_4c || (dist < field_50 && field_50 > 0.1f))
             return 2;
     }
     if (!target_10)
@@ -1727,7 +1727,7 @@ int C_vt61C524::M_402230(int* out)
                 goto fail;
             dist = ACT->Dist_52B510(x2, field_60, field_64);
         }
-        if (dist < *(float*)&field_50)
+        if (dist < field_50)
         {
             *out = 0;
             if (!field_3c)
@@ -1739,7 +1739,7 @@ int C_vt61C524::M_402230(int* out)
             }
             return 0;
         }
-        range = *(float*)&field_4c;
+        range = field_4c;
         if (ACT->V_128() <= 0.1f)
             range += 0.5f;
         if (dist > range)
@@ -1781,7 +1781,7 @@ int C_vt61C524::M_402230(int* out)
             if (dx > 0.5f || dx < -0.5f || dy > 0.5f || dy < -0.5f || dz > 0.5f || dz < -0.5f)
             {
                 dist = ACT->Dist_52B460(TGT);
-                if (dist < *(float*)&field_50)
+                if (dist < field_50)
                 {
                     *out = 0;
                     if (!field_3c)
@@ -1793,7 +1793,7 @@ int C_vt61C524::M_402230(int* out)
                     }
                     return 0;
                 }
-                range = *(float*)&field_4c;
+                range = field_4c;
                 if (ACT->V_128() <= 0.1f)
                     range += 0.5f;
                 if (TGT->master_08->type_16 == 0x27)
@@ -2309,15 +2309,15 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
             field_5a--;
         N4073F0* a;
         if (st == 5)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, field_4c, field_40);
+            a = new N4073F0(actor_08, field_5c, field_60, field_64, *(int*)&field_4c, field_40);
         else if (st == 11)
             a = new N4073F0(actor_08, field_5c, field_60, field_64, 0, field_40);
         else if (target_10 != 0)
-            a = (N4073F0*)new N407460(actor_08, target_10, field_4c, field_40);
+            a = (N4073F0*)new N407460(actor_08, target_10, *(int*)&field_4c, field_40);
         else if (targetX_20 != -1.0f)
-            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, field_4c, field_40);
+            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, *(int*)&field_4c, field_40);
         else if (field_5c != -1.0f)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, field_4c, field_40);
+            a = new N4073F0(actor_08, field_5c, field_60, field_64, *(int*)&field_4c, field_40);
         else
             a = 0;
         if (a == 0)

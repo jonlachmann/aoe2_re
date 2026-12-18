@@ -380,8 +380,8 @@ public:
     int field_40;                 // +0x40
     int field_44;                 // +0x44
     int field_48;                 // +0x48
-    int field_4c;                 // +0x4C
-    int field_50;                 // +0x50
+    float field_4c;                // +0x4C
+    float field_50;                // +0x50
     short field_54;               // +0x54
     short field_56;               // +0x56
     unsigned char field_58;       // +0x58
