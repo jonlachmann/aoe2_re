@@ -376,8 +376,8 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: T53FB30Obj
 class T53FB30Move {
 public:
-    T53FB30Move(T628368Obj* unit, T628368Obj* target, float range, int a4);
-    T53FB30Move(T628368Obj* unit, float x, float y, float z, float range, int a6);
+    T53FB30Move(C_vt627094* unit, C_vt627094* target, float range, int a4);
+    T53FB30Move(C_vt627094* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char mode_3d;        // +0x3D
@@ -763,15 +763,15 @@ char C_vt628368_53FE60::Update_53FE60()
 // 0x540510 — vtable +0x30: chase object o (code via slot +0x1C), keeping
 // its position as the goal and last seen spot.
 MATCH_FUNC(0x540510)
-int C_vt628368::Target_540510(T628368Obj* o, float x, float y, float z)
+int C_vt628368::Target_540510(C_vt627094* o, float x, float y, float z)
 {
     if (o) {
         if (o == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
         SetTarget_54(o);
-        x_20 = o->x_38;
-        y_24 = o->y_3c;
-        z_28 = o->z_40;
+        x_20 = o->world_x_38;
+        y_24 = o->world_y_3c;
+        z_28 = o->world_z_40;
         seen_x_54 = x_20;
         seen_y_58 = y_24;
         target_id_5c = -1;
@@ -788,32 +788,32 @@ MATCH_FUNC(0x540580)
 int C_vt628368::Update_540580()
 {
     if (state_0c != 6 && state_0c != 7 && !target_10) {
-        T628368Obj* o = unit_08->owner_0c->world_8c->Get_5EA420(target_id_5c);
-        if (o && unit_08->Dist_52B460(o) < unit_08->master_08->range_2c) {
-            Work_34(o, o->x_38, o->y_3c, o->z_40);
+        C_vt627094* o = ((T628368Owner*)unit_08->owner_0c)->world_8c->Get_5EA420(target_id_5c);
+        if (o && unit_08->Dist_52B460(o) < ((T628368Master*)unit_08->master_08)->range_2c) {
+            Work_34(o, o->world_x_38, o->world_y_3c, o->world_z_40);
             return 1;
         }
     }
     if (!target_10)
         return 0;
     char vis = 0;
-    if (unit_08->Get_52BDA0()) {
-        T628368Obj* t = target_10;
-        T628368Obj* u = unit_08;
-        vis = u->Get_52BDA0()->M_416E20(u->owner_0c->f88, (int)t->x_38, (int)t->y_3c);
+    if (unit_08->GetAI_52BDA0()) {
+        C_vt627094* t = target_10;
+        C_vt627094* u = unit_08;
+        vis = ((T628368Vis*)u->GetAI_52BDA0())->M_416E20(((T628368Owner*)u->owner_0c)->f88, (int)t->world_x_38, (int)t->world_y_3c);
         if (vis == 0xf) {
-            seen_x_54 = target_10->x_38;
-            seen_y_58 = target_10->y_3c;
+            seen_x_54 = target_10->world_x_38;
+            seen_y_58 = target_10->world_y_3c;
         }
     }
     if (unit_08->Dist_52B460(target_10) <= range_44)
         return 1;
     float d = 0.0f;
     if (vis != 0xf) {
-        float dx = seen_x_54 - target_10->x_38;
-        float dy = seen_y_58 - target_10->y_3c;
+        float dx = seen_x_54 - target_10->world_x_38;
+        float dy = seen_y_58 - target_10->world_y_3c;
         d = (float)sqrt(dy * dy + dx * dx);
-        if (d > unit_08->master_08->range_2c) {
+        if (d > ((T628368Master*)unit_08->master_08)->range_2c) {
             x_20 = seen_x_54;
             y_24 = seen_y_58;
             target_id_5c = target_10->id_04;
@@ -822,7 +822,7 @@ int C_vt628368::Update_540580()
             return 3;
         }
     }
-    if (d > unit_08->master_08->range_2c) {
+    if (d > ((T628368Master*)unit_08->master_08)->range_2c) {
         SetState_5C(4);
         return 4;
     }
@@ -838,7 +838,7 @@ int C_vt628368::Engage_540700()
         return 1;
     if (!target_10)
         return 0;
-    target_10->Engage_21C();
+    target_10->slot_135();
     engaged_4c = 1;
     return 1;
 }
@@ -850,6 +850,6 @@ void C_vt628368::Release_540730()
     if (engaged_4c) {
         engaged_4c = 0;
         if (target_10)
-            target_10->Release_220();
+            target_10->slot_136();
     }
 }
