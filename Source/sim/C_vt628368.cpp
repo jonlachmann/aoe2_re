@@ -210,20 +210,12 @@ public:
     T53F670Res* res_a8;           // +0xA8
     int IsHuman_48F970();
 };
-class T53F670Master {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x134 - 0x18];
-    float range_134;              // +0x134
-};
+#include "types/game/M401930.h"
 class T53F670Obj {
 public:
     int vtable_00;
     int id_04;                    // +0x04
-    T53F670Master* master_08;     // +0x08
+    M401930* master_08;     // +0x08
     T53F670Player* player_0c;     // +0x0C
     char pad_10[0x44 - 0x10];
     float f44;                    // +0x44
