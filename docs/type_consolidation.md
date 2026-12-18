@@ -158,3 +158,37 @@ Migrate pass 2 (collect re-run on the filled headers, `migrate.py --all --root .
 mismatches, build_matched 389/389 TUs, function stubs 2699 -> 2696. Views still not replaced:
 2469 unmapped, 554 below confidence 0.6, 324 with a base, 176 polymorphic, 131 with ctor/dtor,
 78 in signatures, 49 with method bodies, 44 calling undeclared methods, 35 "no field".
+
+## Field-type conflicts resolved (2026-12-18)
+
+Worked the high-severity list in docs/type_layouts.md (strong-view section first). Method: an
+index of every `[reg+disp]` operand in the 19,138 catalog functions, filtered by the class's
+functions in data/function_map.json; a field is float when some function does fld/fst/fadd/fcomp
+on it (a plain `mov` copy proves nothing). Every fix kept [6723/6723], check_calls 0, build_matched.
+
+- Real bugs fixed (18 commits, 41 fields): C_tpnl_obj +0x874..+0x960 (8), C_vt61C524 +0x4C/+0x50,
+  C_global_66451C +0x10F0/+0x10F4, C_TRIBE_Screen_Options +0x834 (byte), C_vt61D320 +0x5C..+0x64,
+  C_vt628368 +0x2C, C_vt629C38 +0x194..+0x19C, C_vt62B5A0 +0x1064, C_vt629294 +0x48,
+  C_vt620A64 +0x360/+0x364/+0x39C, master type (M401930) +0x134, C_vt61DF78 +0x9CC/+0x108C,
+  C_cluster_525610 +0x64..+0x6C, C_vt62D238 +0x98/+0x9C, unit +0x30 (hp) and +0x38..+0x40 (U61C524),
+  Three46 (float vector), C_vt621A28 +0xB8. High conflicts 157 -> 131.
+- Mapping errors (no code change): C_tpnl_inv +0xC/+0x10 (C_tpnl_inv_Res is the player's resource
+  array), C_cluster_40E1C0 (_Set/_Result records), B_571760 (unrelated embedded records),
+  C_vt61C62C +0x20..+0x58 (subclass fields merged into the action base), C_global_6645C4 +0xC,
+  C_pnl_inp +0x150/+0x1A8 and C_pnl_lst +0x158..+0x162 (see below).
+- Bit idioms / partial reads / unions, header already right: C_vt61C800 +0x20 (0x403A20 compares the
+  bits with 0xBF800000), C_cluster_469570 +0x3C/+0x40 and C_vt6213C0 +0x8E98 (zero stores through a
+  shared int register), C_vt61DF78 +0x924 and C_vt620A64 +0xB0 (int-param setters), C_vt6288B8 /
+  C_vt628E24 +0x2C (int zero stores), C_vt61FD48 +0x89C (byte read of an int), C_vt620A64 +0x10C..+0x12C,
+  C_vt627094 +0x44, C_vt627844 +0x1A8, C_cluster_4A6990 +0x20/+0x28 (declared unions); pointer fields
+  zeroed as int in ctor views (C_vt62C064 +0x100..+0x1E8, C_scr_game +0x1108..+0x1228).
+- Left: C_cluster_437740 +0x8 (byte stores in 0x4371D0/0x4373F0, dword in 0x437100/0x437210: maybe
+  two classes), C_vt627428 +0x200/+0x204 (zeroed in WIP ctors only), C_vt61CE24 +0xB8 (TU busy).
+
+Lessons. When a setter or callee takes the value as `int` (Init_409FD0, Set9CC_421CD0, N4073F0,
+V_17C, M_424A60), fixing the field type needs `*(int*)&field` at that call/store, or VC6 converts
+(fild/_ftol); changing the signature would rename a MATCH symbol. Float-to-float copies stay `mov`.
+0x4B3760 (`C_pnl_lst::SetDisplay_4B3760`) is really C_pnl_edit's (called on the 0x174-byte edit
+panel from 0x4A4CE0; matches C_pnl_edit array_158[6]/border_160): its byte fields leaked into
+C_pnl_lst.hpp, whose real +0x158 is an int (0x4B5DD0, 0x4B6330), +0x15C a shape pointer and
++0x160/+0x162 shorts (0x4BBAE0, pnl_txt). Fixing it means moving the body to C_pnl_edit (a rename).
