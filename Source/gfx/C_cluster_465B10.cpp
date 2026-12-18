@@ -310,6 +310,9 @@ static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 // the [ecx+edx+0x40] SIB order in the slot clear, the count_04 + count_C sum (original recomputes
 // it for Grow: lea edx,[ecx+eax] / add ecx,eax; ours CSEs it; operand orders and a `need` local don't
 // move it) and the Place_468CF0 push/register order. permute 15 rounds flat.
+// blk-near 2026-12-18: 3 tries + guided_search, best blk 13 (was 15), kept improvement, no drop.
+// Kept: split cols_14 = rows_18 = (int)(hi.x - lo.x) into cols_14 = ...; rows_18 = cols_14 (15 -> 13).
+// No further: pointer-local slot clear (13), nested if for count_04 + count_C guard (13); guided_search 13 -> 13.
 WIP_FUNC(0x466430)
 int C_cluster_465B10::Box_466430(TFormGroup* g)
 {
@@ -367,7 +370,8 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
         }
         count_04 += rk->count_C;
     }
-    cols_14 = rows_18 = (int)(hi.x - lo.x);
+    cols_14 = (int)(hi.x - lo.x);
+    rows_18 = cols_14;
     field_24 = 0;
     type_00 = 4;
     field_2c = 1;
