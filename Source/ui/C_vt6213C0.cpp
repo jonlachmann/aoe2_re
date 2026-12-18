@@ -2773,6 +2773,7 @@ void C_vt6213C0::FreeShapes_483010()
 // WIP: 95 instructions differ (was 110; permute: swapped x0/x1/y0/y1 update order; cleaned parens). Left: register/scheduling differences.
 // WIP: 63 instructions differ (was 95; permute: moved y0 decl later and reordered loop updates for gain; removed neutral fp1/tmp1 temps, restored n_9044 increment, and cleaned extra parens). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 62 -> 56 via L2862: `((M6213CObj*)n->p)` through a block-scoped M6213CObj*
+// blk-near 2026-12-18: guided_search baseline --force no gain (blk 56); no structural edit (register/arg-slot RA documented above).
 WIP_FUNC(0x483080)
 void C_vt6213C0::CacheShape_483080(M6213CObj* o)
 {
