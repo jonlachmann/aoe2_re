@@ -6155,8 +6155,8 @@ void __cdecl sub_532F10(C_vt627428* u, float f)
 struct Item537610 {
     char pad_00[8];
     Master627428* master_08;   // +0x08
-    void SubRate_5372E0(int* acc, float v);
-    void AddRate_537290(int* acc, float v);
+    void SubRate_5372E0(float* acc, float v);
+    void AddRate_537290(float* acc, float v);
 };
 struct List537610 { Item537610** arr; int count; };
 struct Master537610 { char pad_00[0x140]; float f140; };
@@ -6169,7 +6169,7 @@ void C_vt627428::M_537610()
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
                 Item537610* it = ((List537610*)objects_24)->arr[i];
                 if (it->master_08->kind_4 == 0x46)
-                    it->SubRate_5372E0((int*)&field_198, v);
+                    it->SubRate_5372E0(&field_198, v);
             }
         }
     }
@@ -6184,7 +6184,7 @@ void C_vt627428::M_537690()
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
                 Item537610* it = ((List537610*)objects_24)->arr[i];
                 if (it->master_08->kind_4 == 0x46)
-                    it->AddRate_537290((int*)&field_198, v);
+                    it->AddRate_537290(&field_198, v);
             }
         }
     }
@@ -6217,8 +6217,8 @@ class Item537510 {
 public:
     char pad_00[8];
     Item537510Master* master_08;  // +0x08
-    void AddRate_537290(int* acc, float v);
-    void SubRate_5372E0(int* acc, float v);
+    void AddRate_537290(float* acc, float v);
+    void SubRate_5372E0(float* acc, float v);
 };
 class B52AF50 { public: void Attach_52AF50(Item537510* o); void Detach_52AF90(Item537510* o); };
 MATCH_FUNC(0x533A80)
@@ -6512,7 +6512,7 @@ void C_vt627428::Attach_537510(Item537510* o)
 {
     if (o->master_08->kind_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->AddRate_537290((int*)&field_198, v);
+        o->AddRate_537290(&field_198, v);
     }
     ((B52AF50*)this)->Attach_52AF50(o);
     int snd = ((M533A80*)master_08)->sound_1b4;
@@ -6527,7 +6527,7 @@ void C_vt627428::Detach_537590(Item537510* o)
 {
     if (o->master_08->kind_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->SubRate_5372E0((int*)&field_198, v);
+        o->SubRate_5372E0(&field_198, v);
     }
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && ((List533A80*)objects_24)->count == 1)
