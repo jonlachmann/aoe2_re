@@ -192,7 +192,7 @@ int C_vt61DA40::Load_41A280(int fd, int a2)
 class C_vt61DA40_UpdTgt {
 public:
     virtual void V_00(); virtual void V_04();
-    virtual void Set_08(int a, int b);
+    virtual void Set_08(float a, float b);
     virtual void V_0C(); virtual void V_10(); virtual void V_14();
     virtual unsigned char Test_18(int id);
     virtual void V_1C(); virtual void V_20(); virtual void V_24();
@@ -204,7 +204,7 @@ struct C_vt61DA40_UpdOwner {
     int id_1c;
     int field_20;
 };
-struct C_vt61DA40_UpdInner { char pad_00[0xa8]; int field_a8; };
+struct C_vt61DA40_UpdInner { char pad_00[0xa8]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
 struct C_vt61DA40_UpdOuter { char pad_00[0x8c]; C_vt61DA40_UpdInner* field_8c; };
 
 class C_vt61DA40_Upd {
@@ -238,7 +238,7 @@ unsigned char C_vt61DA40::Update_41A2C0()
             ((C_vt61DA40_Upd*)this)->SetState_64(4);
         break;
     }
-    ((C_vt61DA40_UpdTgt*)field_18)->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, *(int*)&field_a4);
+    ((C_vt61DA40_UpdTgt*)field_18)->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, field_a4);
     if (((C_vt61DA40_UpdOwner*)field_08)->id_1c) {
         if ((int)field_10 == ((C_vt61DA40_UpdOwner*)field_08)->id_18) {
             if (((C_vt61DA40_UpdTgt*)field_18)->Test_28((int)field_10) && rand_5FCA45() > 0x3fff) {
