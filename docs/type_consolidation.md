@@ -360,3 +360,90 @@ no WIP worse):
 infer.py fix (same day): a call to a C-linkage CRT function (crt_ident symbol without '?') no longer
 counts a field load still in ecx as `this` (`fld [f]; call __ftol` after `mov ecx,[this+0x48]`): the 10
 range_48 ptr-vs-float false positives are gone, ptr-vs-int 738 -> 678.
+
+## Cleanup batches (2026-12-18, branch types-clean1)
+
+    ./venv/bin/python Scripts/types/measure.py [--top 30] [--json F]        # metrics below
+    ./venv/bin/python Scripts/types/gen_headers.py --rank --top 40          # WIP ranking
+    TYPES_ALLOW_REPO=1 ./venv/bin/python Scripts/types/gen_headers.py --top 30 --gate --json build/types/gen.json
+
+`measure.py`: views / unmapped views / byte-offset casts (collect.py), pointer casts and `*(int*)&`
+(token scan of Source/ minus lifted/ and host/), header disagreements by severity (infer.py), and per
+WIP-touched class the bytes the binary accesses (infer.py fields, any confidence) that the class's
+definition declares with a non-pad field. WIP-touched = function_map state wip; a class counts a WIP
+when the WIP is its method or the WIP body names the class or a view mapped to it (>= 0.6).
+
+`gen_headers.py`: turns every infer.py field with confidence >= 0.8 and a C type (float/double;
+char/short/int, unsigned when movzx; a pointer to the inferred target class when that class has an
+authoritative header, else `void*`; vptr / code addresses / untyped copies left out) into a candidate
+"view" with confidence 1.0 in a copy of layouts.json, then runs fill_headers.py on the ranked classes'
+headers with it (pads nothing uses, alignment gaps; clang layout verify; native + full match.py +
+check_calls gate with per-header back-off). Names: the views' name at that offset when one has the
+same kind, else `f_<off>`. It does not grow headers, retype existing fields or generate new headers.
+
+Hierarchy work (hand edits gated with `rename.py check`, which adds build_matched):
+
+- C_vt61C524 split: the action base C_vt61D2C0 (vtable 0x61D2C0, 0x40 bytes) now holds the slot
+  declarations, +0x04..+0x3D and the 0x409560..0x409E40 bodies; C_vt61C524 (move-to, 0x68) derives from
+  it and redeclares the four slots it overrides (+0x1C/+0x28/+0x54/+0x5C); C_vt61C9D4 : C_vt61D2C0.
+  Virtual slots of the base keep the names of the bodies the source has (Update_401930 is the +0x28
+  slot name). Native stubs 2696 -> 2713: the new polymorphic base's unnamed slots in its native vtable.
+- C_vt62D238 (base world) ends at +0x1F4 (allocation 0x41F590); its +0x1F4..+0x2A0 fields moved to
+  C_TribeWorld. g_6645c4->world_41C stays typed as the RGE base world; the 25 reads of tribe fields
+  through it (9 TUs) cast to C_TribeWorld*.
+- The old standalone 0x38-byte `C_vt62C9CC` view is gone: its base-world bodies (0x5E68D0, 0x5E4380,
+  0x5E3BE0) are C_vt62D238 methods, 0x5C8770/0x5CF950/0x5CF980 C_TribeWorld methods. collect.py then
+  maps 0x62C9CC to no authoritative header (the definition is named C_TribeWorld) and migrate.py
+  generated a duplicate `types/sim/C_vt62C9CC.h`; reverted, and migrate.py now refuses a generated
+  header for a class with a >= 0.9 shared-header definition under another name. measure.py reports
+  C_vt62C9CC as 0 declared for the same reason (C_TribeWorld declares 479/479 accessed bytes).
+- C_scr_sed.cpp: the C1 symbol counter of WIP 0x51A2E0 (91 instructions) moved with both world edits;
+  an anonymous enum right above it restores it (`kSymPad51A2E0_0..5`; 6 enumerators after the second
+  edit, 1 after the first; other counts give 95).
+
+Batches (fill + migrate --all, each gated; [6723/6723], check_calls 0, build_matched 389/389):
+
+| batch | classes (WIP rank) | headers filled / fields | migrate | backed off |
+|---|---|---|---|---|
+| 1 | top 30 with a header | 8 / 64: C_vt62C1E0 21, C_vt62B5A0 16, C_scr_game 11, C_view 8, C_scr_sed 4, C_pnl_btn 2, C_TribeTechHelpScreen 1, C_vt629C5C 1 | 3 TUs, 25 byte-offset casts (23 in C_vt62C1E0.cpp) | - |
+| 2 | top 80 with a header | 9 / 60: C_vt62D080 18, C_vt6258F8 13, C_tpnl_btn 9, C_vt622368 6, C_TribePopUpHelp 5, C_pnl_lst 5, C_vt6256F8 2, C_vt61F084 1, C_vt6288B8 1 | 1 view (reverted, above) | C_vt622060.hpp (MATCH 0x501120 breaks: symbol counter), C_TRIBE_Screen_Options.hpp (WIP 0x4F1440 116 -> 120) |
+
+Stopped after batch 2: the planner's remaining candidates are mostly "bytes taken by an existing field"
+(164 in batch 1: an existing field the binary uses with another size/kind, or an array), "beyond sizeof"
+(derived-class fields merged into a base by infer.py membership, e.g. C_vt61CE24 36, C_vt621F6C 17) and
+offsets only weak views support; migrate found 1 view and 0 casts in batch 2.
+
+Numbers (before -> after the branch):
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5680 / 3009 | 5678 / 3016 |
+| byte-offset casts (collect.py) | 1592 | 1567 |
+| pointer casts (token scan) | 17297 | 17268 |
+| `*(int*)&` | 114 | 114 |
+| header disagreements high / medium / low / info | 6 / 215 / 803 / 1765 | 6 / 155 / 806 / 1650 |
+| of these: beyond-sizeof / sizeof | 175 / 7 | 117 / 4 |
+| typed bytes of the top-30 WIP classes (declared / accessed) | 10443 / 12951 | 10629 / 12951 |
+
+Per class (declared / accessed bytes): C_vt62B5A0 377 -> 437 / 606, C_scr_game 760 -> 804 / 1162,
+C_vt62C1E0 569 -> 602 / 801, C_view 503 -> 535 / 735, C_scr_sed 1795 -> 1811 / 1864, C_vt62D238 305/305
+with the header now 0x1F4 (was 0x2A4).
+
+Needs a decision / left:
+
+- The unit class: collect.py maps 67 unit views (U61C524, T402AF0Unit, Unit55FA40, ... in every action
+  TU) to the class_map cluster C_cluster_436BE0 (0.5-0.6, cluster/cast evidence), not to C_vt61CE24.
+  They are polymorphic views with their own slot lists; folding them into C_vt61CE24 needs the unit's
+  canonical vtable (slot names merged over 290 members) and is the biggest remaining readability lever.
+- The 31 other action classes (C_vt61C62C, C_vt6288B8, ...) still declare the base-action slots and
+  fields themselves (with their own unit-pointer view types) instead of deriving from C_vt61D2C0:
+  rebasing them needs one slot naming and the unit type above.
+- C_vt61E328 (real 0x170): its +0x178 / +0x1C4 are read in 0x4355E0 / 0x435AD0 for objects of master
+  type 60 (projectile, C_vt621518 `target_178`) and 80 (building, C_vt627428 +0x1C4). C_vt627428 declares
+  +0x1C4 as `int field_1c4` but the binary dereferences it (infer.py polymorphic*, 0x435AD0 reads x/y
+  through it): retype it, then cast in the two bodies. Also C_vt621518 / C_vt627844 don't derive from
+  C_vt61E328 in the source.
+- C_vt622368 (player, real 0x102C, header 0x1C00): MATCH code reads list_102c / stance_16c4 / f1bfc
+  through it; needs the tribe player class (not attempted).
+- C_scr_sed 0xEC8 (real 0xED4), C_vt622060.hpp and C_TRIBE_Screen_Options.hpp fills: symbol-counter TUs
+  (0x51A2E0, 0x501120, 0x4F1440); an enum pad per affected body would let them in.
