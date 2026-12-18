@@ -18,6 +18,7 @@ public:
     int active_78;                 // +0x78 active
     char pad_7c[0x210 - 0x7c];
     void* palette_210;              // +0x210 palette (HPALETTE)
+    char pad_214[0x7e4 - 0x214];   // +0x214..+0x7E4: sizeof 0x7E4 (new(0x7E4) before the ctor 0x4B9B30 in 0x41EA60); +0x45C..+0x484 are C_vt622060 base fields
     void Other_4A5C10(int a1);
     void SetActive_4B9BB0(int a1);
     C_vt622F54* D_4B9B10(int flags);   // 0x4B9B10 scalar deleting dtor (slot 0)
