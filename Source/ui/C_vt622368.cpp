@@ -1770,6 +1770,9 @@ void C_vt622368::LoadState_4AB560(int stream)
 // keeps score_84 in edi (one load) and players in ebx for the stance loop and
 // slot call (ours edi, ebx saved only around the middle). sc local / `delete`
 // through a dtor view both give 70 (players takes ebx in the item loop again).
+// blk-near 2026-12-18: 5 tries + guided_search on improved base, best blk 23 (was 26), kept scoped sc improvement, no drop.
+// Tried function-scope short* pl = players (26), int* pl = (int*)players cast view (26), scoped S5D03A0* sc inside score_84 block (26 -> 23),
+// split flag decl/assign (23), move flag declaration before view loads (24); guided_search on improved base 23 -> 23 (22 -> 22).
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {
@@ -1872,8 +1875,9 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
             SetTab_4ACB40((unsigned char)v);
     }
     if (score_84) {
-        ((S5D03A0*)score_84)->D_5D03A0();
-        sub_5F90B0(score_84);
+        S5D03A0* sc = (S5D03A0*)score_84;
+        sc->D_5D03A0();
+        sub_5F90B0(sc);
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_6224c8)
