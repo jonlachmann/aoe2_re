@@ -184,7 +184,11 @@ public:
     int need_redraw_38;                 // +0x38 active data
     T4A1E20Sub* curr_child_3c;         // +0x3C
     int parent_40;                 // +0x40 gate object
-    char pad_44[0x58 - 0x44];
+    void *f_44;  // +0x44
+    void *f_48;  // +0x48
+    void *f_4c;  // +0x4C
+    void *f_50;  // +0x50
+    void *f_54;  // +0x54
     T4A1440Node* first_child_58;        // +0x58 node chain head
     char pad_5c[0x6c - 0x5c];
     int active_6c;                 // +0x6C
