@@ -188,7 +188,7 @@ public:
     virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);  // +0x170
     virtual void u_93();
     virtual void u_94();
-    virtual void V_17C(int x, int y, int a3, int a4, int a5, int a6);  // +0x17C
+    virtual void V_17C(float x, float y, float a3, int a4, int a5, int a6);  // +0x17C
     virtual void u_96();
     virtual void u_97();
     virtual void u_98();

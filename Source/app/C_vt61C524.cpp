@@ -446,9 +446,9 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         if (!is50 && target_10 != 0)
         {
             if (r == 1)
-                target_10->V_17C(*(int*)&targetX_20, *(int*)&targetY_24, *(int*)&target_10->field_40, 0, 1, 0);
+                target_10->V_17C(targetX_20, targetY_24, target_10->field_40, 0, 1, 0);
             else if (r == 2)
-                target_10->V_17C(*(int*)&unit_08->field_38, *(int*)&unit_08->field_3c, *(int*)&target_10->field_40, 0, 1, 0);
+                target_10->V_17C(unit_08->field_38, unit_08->field_3c, target_10->field_40, 0, 1, 0);
         }
         return;
     }
