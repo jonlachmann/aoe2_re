@@ -2183,7 +2183,7 @@ static inline int Ally577890(C_vt629C5C_Owner* p, C_vt61CE24* o)
 {
     return p->info_f0->Rel_1c(((C_vt629C5C_World*)o->owner_int_0c)->id_9c);
 }
-static inline float Hp577890(C_vt61CE24* o) { return *(float*)((char*)o + 0x30); }
+static inline float Hp577890(C_vt61CE24* o) { return o->hp_30; }
 static inline T577890Type* Type577890(C_vt61CE24* o) { return (T577890Type*)o->master_08; }
 #endif
 // 0x577890 — task 2 (attack): keep attacking the +0xFC target while it lives, is not an
@@ -2899,8 +2899,8 @@ static inline int ContainsRef(T629C5CList& l, const int& v)
 // when their partner group is gone, else promote the partner from 0xE to
 // 0xD once its leader holds units.
 struct T579070F { char pad_00[0x30]; float hp_30; char pad_34[0x44 - 0x34]; float f44; };
-struct T579070Held { char pad_00[4]; int count_4; };
-struct T579070U { char pad_00[0x24]; T579070Held* held_24; };
+#include "ui/T49AD80List.hpp"
+struct T579070U { char pad_00[0x24]; T49AD80List* held_24; };
 MATCH_FUNC(0x579070)
 void C_vt629C5C::Prune_579070()
 {
@@ -2986,7 +2986,7 @@ int C_vt629C5C::Get_579590()
 MATCH_FUNC(0x5795A0)
 int C_vt629C5C::Get_5795A0()
 {
-    return *(int*)((char*)this + 0xa14);
+    return this->recCount_a14;
 }
 
 MATCH_FUNC(0x5795B0)
@@ -2998,7 +2998,7 @@ int C_vt629C5C::Get_5795B0()
 MATCH_FUNC(0x5795C0)
 int C_vt629C5C::Get_5795C0()
 {
-    return *(int*)((char*)this + 0xa18);
+    return this->fa18;
 }
 
 MATCH_FUNC(0x5795D0)
