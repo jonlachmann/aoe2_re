@@ -863,6 +863,10 @@ static inline int Back_595060(C_cluster_5942E0* c, S595470Rec* r, S595380Rec* ro
 // with a shared k fixed the loop exit threading and slots; permute.py: nothing.
 // W10: ralog -l: the element load is an rr pick (ecx after the eax base); orig reuses eax.
 // `int id = t->list_xx[i];` locals in all four loops: 123 (roles flip).
+// blk-near 2026-12-18: 3 tries + guided_search improved base (30 -> 30), kept improvement, no drop.
+// Tried pointer-arith first element read (39), scoped int* list local for first loop (81),
+// local int id = t->list_1c[i] only in first counting loop (39 -> 30 blk, 30 instr).
+// WIP: 30 instructions differ, blk 30 (was 39 instr/blk 39; blk-near: local id only in first counting loop fixed eax reuse).
 WIP_FUNC(0x595060)
 int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
 {
@@ -879,7 +883,8 @@ int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
         a = 0;
         b = 0;
         for (i = 0; i < t->count_18; i++) {
-            S595420* r = Find_595420(t->list_1c[i]);
+            int id = t->list_1c[i];
+            S595420* r = Find_595420(id);
             if (!r || M_5954C0(r) != row->field_0)
                 continue;
             if (!Back_595060(this, r, row, t, k))
