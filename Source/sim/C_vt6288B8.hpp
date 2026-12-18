@@ -171,7 +171,8 @@ public:
     char pad_0d[3];
     T6288B8Unit* target_10;       // +0x10
     T6288B8Unit* target2_14;      // +0x14 (slot +0x58)
-    char pad_18[0x20 - 0x18];
+    int target_id_18;  // +0x18
+    int target2_id_1c;  // +0x1C
     float x_20, y_24, z_28;       // +0x20 goal
     float timer_2c;               // +0x2C
     T6288B8Type* type_30;         // +0x30
