@@ -78,7 +78,7 @@ MATCH_FUNC(0x41ADA0)
 void C_vt61DE70::Init_41ADA0()
 {
     *(int*)((char*)this) = 0x61de70;
-    *(int*)((char*)this + 4) = 0;
+    this->field_04 = 0;
 }
 
 MATCH_FUNC(0x41ADB0)
@@ -141,7 +141,7 @@ void C_vt61DE70::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
 MATCH_FUNC(0x41AF50)
 void C_vt61DE70::Set_41AF50(unsigned short v)
 {
-    *(unsigned short*)((char*)this + 0x14) = v;
+    this->field_14 = v;
 }
 
 MATCH_FUNC(0x41AF60)
@@ -179,5 +179,5 @@ char C_vt61DE70::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x41B5F0)
 unsigned short C_vt61DE70::Get_41B5F0()
 {
-    return *(unsigned short*)((char*)this + 0x14);
+    return this->field_14;
 }
