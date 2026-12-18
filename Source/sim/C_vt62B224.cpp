@@ -66,7 +66,7 @@ C_vt62B224* C_vt62B224::D_598F80(int flags)
 MATCH_FUNC(0x598FA0)
 void C_vt62B224::M_598FA0()
 {
-    ((T4791D0*)this)->Init_4791D0();
+    ((C_vt621200*)this)->Dtor_4791D0();
 }
 
 #ifndef MATCHED_NATIVE

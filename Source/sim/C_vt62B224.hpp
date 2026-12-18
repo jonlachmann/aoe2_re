@@ -6,10 +6,7 @@
 
 #include "Function.hpp"
 
-class T4791D0 {
-public:
-    void Init_4791D0();
-};
+#include "types/ui/C_vt621200.h"
 
 class C_vt62B224 {
 public:
