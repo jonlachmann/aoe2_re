@@ -1,6 +1,7 @@
 // S538660 — AI resource-site tracker (methods 0x538660..0x539980), moved out
 // of free_sim.cpp. Layout and notes: sim/S538660.hpp.
 #include "Function.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "sim/S538660.hpp"
 
 extern int __cdecl sub_5F8FF0(int a1, int a2);
@@ -270,7 +271,7 @@ void S538660::Update_538F90()
 {
     int on = 0;
     f18++;
-    int n = g_6645c4->world_41C->file_26c[0];
+    int n = ((C_TribeWorld*)g_6645c4->world_41C)->file_26c[0];
     if (f18 < n)
         return;
     f18 -= n;

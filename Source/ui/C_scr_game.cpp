@@ -1,4 +1,5 @@
 #include "C_scr_game.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "C_pnl_lst.hpp"
 #include "sim/C_vt62AAE0.hpp"
 
@@ -7239,7 +7240,7 @@ void C_scr_game::Flash_4E6480()
 {
 #ifndef MATCHED_NATIVE
     C_cluster_4AF360* b;
-    if (g_6645c4->world_41C->obj_298->flag_4) {
+    if (((C_TribeWorld*)g_6645c4->world_41C)->obj_298->flag_4) {
         unsigned now = timeGetTime();
         if (now - flash_17c0 >= 1000) {
             flash_17c0 = now;

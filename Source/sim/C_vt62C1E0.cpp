@@ -1,4 +1,5 @@
 #include "C_vt62C1E0.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "app/C_vt61DF78.hpp"
 #include <new>
 #include <string.h>
@@ -1129,8 +1130,8 @@ void C_vt62C1E0::Wrap_5B5C50()
 MATCH_FUNC(0x5B5C70)
 char* C_vt62C1E0::Title_5B5C70(int i)
 {
-    if (world_41C != 0 && world_41C->obj_1f4 != 0)
-        return GetStringStatic_020(((C_cluster_58F260*)world_41C->obj_1f4)->M_58FF79((short)i));
+    if (world_41C != 0 && ((C_TribeWorld*)world_41C)->obj_1f4 != 0)
+        return GetStringStatic_020(((C_cluster_58F260*)((C_TribeWorld*)world_41C)->obj_1f4)->M_58FF79((short)i));
     return 0;
 }
 
@@ -1484,7 +1485,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             break;
         if (PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2 && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
-        if (world_41C->field_200)
+        if (((C_TribeWorld*)world_41C)->field_200)
             break;
         for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(o->owner_0c->id_9c, i, 0x6c, o->id_04, 0, 0);
@@ -1496,21 +1497,21 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         cur = PL_5B5D00(world_41C->curr_player_94);
         PlaySound_4222C0(9, 0, 0);
         if (p == cur) {
-            if (!world_41C->field_200) {
+            if (!((C_TribeWorld*)world_41C)->field_200) {
                 GetString_41C920(0xbcc, fmt, 0x100);
                 sub_5FCE14(buf, fmt, a3 / 10);
             } else {
                 GetString_41C920(0xbee, buf, 0x100);
             }
         } else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c)) {
-            if (!world_41C->field_200) {
+            if (!((C_TribeWorld*)world_41C)->field_200) {
                 GetString_41C920(0xbcd, fmt, 0x100);
                 sub_5FCE14(buf, fmt, p->name_98, a3 / 10);
             } else {
                 GetString_41C920(0xbef, fmt, 0x100);
                 sub_5FCE14(buf, fmt, p->name_98);
             }
-        } else if (!world_41C->field_200) {
+        } else if (!((C_TribeWorld*)world_41C)->field_200) {
             GetString_41C920(0xbce, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98, a3 / 10);
             SCR_5B5D00->Set_4E8290(p->id_9c, 1);
@@ -1518,7 +1519,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             GetString_41C920(0xbef, fmt, 0x100);
             sub_5FCE14(buf, fmt, p->name_98);
         }
-        if (!world_41C->field_200)
+        if (!((C_TribeWorld*)world_41C)->field_200)
             for (i = 1; i < world_41C->player_count_48; i++)
                 PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x6d, 0, 0, 0);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
@@ -1530,7 +1531,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
     case 110:
-        if (field_149c == 0 || world_41C->field_200)
+        if (field_149c == 0 || ((C_TribeWorld*)world_41C)->field_200)
             break;
         PlaySound_4222C0(10, 0, 0);
         p = PL_5B5D00(player);
@@ -1582,7 +1583,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         PlaySound_4222C0(0xb, 0, 0);
         p = PL_5B5D00(player);
         cur = PL_5B5D00(world_41C->curr_player_94);
-        if (!world_41C->field_200) {
+        if (!((C_TribeWorld*)world_41C)->field_200) {
             if (p == cur)
                 sub_5FCE14(buf, GetString_41C920(0xbd4, fmt, 0x100), a3 / 10);
             else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
@@ -1596,7 +1597,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->FillScores_4E0110();
         for (i = 1; i < world_41C->player_count_48; i++)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x72, 0, 0, 0);
-        if (world_41C->field_200)
+        if (((C_TribeWorld*)world_41C)->field_200)
             break;
         {
             for (int pl = 1; pl < world_41C->player_count_48; pl++) {
@@ -1612,7 +1613,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         }
         return;
     case 115:
-        if (field_149c == 0 || world_41C->field_200)
+        if (field_149c == 0 || ((C_TribeWorld*)world_41C)->field_200)
             break;
         PlaySound_4222C0(0xc, 0, 0);
         p = PL_5B5D00(player);
@@ -1642,7 +1643,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         PlaySound_4222C0(0xb, 0, 0);
         p = PL_5B5D00(player);
         cur = PL_5B5D00(world_41C->curr_player_94);
-        if (!world_41C->field_200) {
+        if (!((C_TribeWorld*)world_41C)->field_200) {
             if (p == cur)
                 GetString_41C920(0xbd9, buf, 0x100);
             else if (p->b154 && !p->M_4AD440(cur->id_9c) && cur->b154 && !cur->M_4AD440(p->id_9c))
@@ -1658,7 +1659,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x74, 0, 0, 0);
         return;
     case 117:
-        if (field_149c == 0 || world_41C->field_200)
+        if (field_149c == 0 || ((C_TribeWorld*)world_41C)->field_200)
             break;
         PlaySound_4222C0(0xc, 0, 0);
         GetString_41C920(0xbdb, buf, 0x100);

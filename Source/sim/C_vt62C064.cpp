@@ -2,6 +2,7 @@
 // the record helpers 0x5B0800..0x5B08F0, moved out of free_sim.cpp. Layout and
 // notes: sim/C_vt62C064.hpp.
 #include "Function.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "C_vt62C064.hpp"
 #include "sim/C_vt62C064.hpp"
 #include "ui/T51E7F0Entry.hpp"
@@ -1288,7 +1289,7 @@ int C_vt62C064::MarkerLabels_5AF760(S5B0870* mk)
         sub_5FCE14(m->text_40, "%ld", m->value_18);
         m->len_3c = strlen(m->text_40);
         int h = 0;
-        int t = g_6645c4->world_41C->file_26c[0] * m->time_04;
+        int t = ((C_TribeWorld*)g_6645c4->world_41C)->file_26c[0] * m->time_04;
         int mn = 0;
         if (t > 59) {
             mn = t / 60;

@@ -1,4 +1,5 @@
 #include "C_global_66451C.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "game/C_cluster_437740.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -1472,7 +1473,7 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
         int taunt = sub_5FD067(data + 0x11);
         for (unsigned int i = 1; i <= count_12d8; i++) {
             if ((IsComputerPlayer_42D650(i) || IsHumanPlayer_42D610(i)) && data[i + 1] == 'Y') {
-                C_vt62D238* w = g_6645c4->world_41C;
+                C_TribeWorld* w = (C_TribeWorld*)g_6645c4->world_41C;
                 if (w && w->script_1f8 && i) {
                     if (taunt)
                         sub_55A0E0(player, i, taunt);
@@ -2357,7 +2358,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     for (unsigned int i = 1; i <= count_12d8; i++) {
         if ((IsHumanPlayer_42D610(i) || IsComputerPlayer_42D650(i)) && flags[i] == 'Y') {
             msg.flags[i] = 'Y';
-            C_vt62D238* w = g_6645c4->world_41C;
+            C_TribeWorld* w = (C_TribeWorld*)g_6645c4->world_41C;
             if (w && w->script_1f8 && i) {
                 int f = from;
                 if (!f)

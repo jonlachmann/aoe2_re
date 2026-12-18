@@ -1,4 +1,5 @@
 #include "C_scr_sed.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -706,7 +707,7 @@ int C_scr_sed::M_506450(C_vt621F6C* parent, void* out, const char* text,
 #include "sim/C_cluster_58F260.hpp"
 extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix); // _itoa
 typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char* b);
-#define SEDTECH ((C_cluster_58F260*)g_6645c4->world_41C->obj_1f4)
+#define SEDTECH ((C_cluster_58F260*)((C_TribeWorld*)g_6645c4->world_41C)->obj_1f4)
 // WIP: same size (3140 of 3143 B); 2 diffs, both tail-merge/rotation: (1) the
 // original cross-jumps the two c08 FillFiles calls (c08[3] arm = 5 pushes +
 // jmp into the c08[0..2] block's `mov edx,[esi]; mov ecx,edi; push edx; call`);
@@ -7353,7 +7354,7 @@ void C_scr_sed::M_516540(int sel)
 {
 #ifndef MATCHED_NATIVE
     field_e5c->Clear_4B2AD0();
-    C_vt62D238* w = g_6645c4->world_41C;
+    C_TribeWorld* w = (C_TribeWorld*)g_6645c4->world_41C;
     if (w->obj_298)
     {
         int n = ((S5C05A0*)w->obj_298)->Get_5C05A0();
@@ -7364,7 +7365,7 @@ void C_scr_sed::M_516540(int sel)
             int i;
             for (i = 0; i < n; i++)
             {
-                C_vt62D238* w2 = g_6645c4->world_41C;
+                C_TribeWorld* w2 = (C_TribeWorld*)g_6645c4->world_41C;
                 S5BFBB0* e = (S5BFBB0*)((S5C06B0*)w2->obj_298)->Get_5C06B0(i);
                 if (e)
                 {
@@ -9265,6 +9266,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
+enum { kSymPad51A2E0_0 };   // keeps 0x51A2E0 at its best C1 symbol numbering after the C_vt62C9CC.hpp include (docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

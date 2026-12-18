@@ -2,6 +2,9 @@
 #include "sim/C_cluster_456360.hpp"
 #include <stdlib.h>
 #include "ui/C_vt621F6C.hpp"
+#ifdef MATCHED_NATIVE
+#include "engine-late/C_vt62C9CC.hpp"   // C_TribeWorld (0x453FC0 reads its +0x1F4); the guest build includes it below
+#endif
 #ifdef _MSC_VER
 #pragma intrinsic(abs)
 #endif
@@ -2127,7 +2130,7 @@ int C_TribeTechHelpScreen::M_453FC0()
                                    TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->name_8);
                     }
                 } else if (rows_804[r].cell[g][k].kind_204 == 4) {
-                    tbl = (C_cluster_58F260*)g_6645c4->world_41C->obj_1f4;
+                    tbl = (C_cluster_58F260*)((C_TribeWorld*)g_6645c4->world_41C)->obj_1f4;
                     recs = tbl->recs_0;
                     buf[0] = 0;
                     if (rows_804[r].cell[g][k].id_8 >= 0 && rows_804[r].cell[g][k].id_8 < tbl->count_4) {

@@ -1,6 +1,7 @@
 // S5BE940 — scenario trigger effect (methods 0x5BE8D0..0x5BEC40), moved out
 // of free_sim.cpp. Layout and notes: sim/S5BE940.hpp.
 #include "Function.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
 #include "sim/S5BE940.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);                 // free
@@ -226,10 +227,10 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
             units[i]->Lock_2DC(1);
         return 1;
     case 8:
-        ((S5BFCC0*)world->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(1);
+        ((S5BFCC0*)((C_TribeWorld*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(1);
         return 1;
     case 9:
-        ((S5BFCC0*)world->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(0);
+        ((S5BFCC0*)((C_TribeWorld*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(0);
         return 1;
     case 10:
         ((TB5PlayerVt*)p1)->Goal_154(aiGoal_0c);

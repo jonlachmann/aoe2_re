@@ -285,33 +285,6 @@ public:
     unsigned wait_start_1e8;                  // +0x1E8
     unsigned wait_ms_1ec;                     // +0x1EC
     unsigned stop_time_1f0;                   // +0x1F0
-    class T5C8FF0Obj* obj_1f4;                // +0x1F4 (0x5C8FF0: 0xC-byte object, 0x58F260)
-    class T40E8D0* script_1f8;                // +0x1F8 (0x5C9A50)
-    class T55A110* script_1fc;                // +0x1FC (0x5C9A50)
-    int field_200;                            // +0x200 (0x5C8FF0 init block 0x200..0x295)
-    int field_204;                            // +0x204
-    int field_208;                            // +0x208
-    char field_20c;                           // +0x20C
-    char pad_20d[3];
-    int field_210;                            // +0x210
-    char field_214;                           // +0x214
-    char field_215;                           // +0x215
-    char field_216;                           // +0x216 (0x5CA7E0: 0xFF)
-    char pad_217;
-    float rate_218[8];                        // +0x218..+0x234 (rdata 0x62C984.. constants)
-    int field_238[9];                         // +0x238..+0x258
-    int field_25c[4];                         // +0x25C..+0x268 (2000)
-    int file_26c[7];                          // +0x26C..+0x284 (read from the file, 0x5C8FF0)
-    char field_288;                           // +0x288
-    char field_289;                           // +0x289
-    char field_28a;                           // +0x28A
-    char flags_28b[9];                        // +0x28B (memset 1)
-    char field_294;                           // +0x294
-    char field_295;                           // +0x295
-    char pad_296[2];
-    struct TWorld298 { char pad_00[4]; char flag_4; ~TWorld298(); void Tick_5BFF90(); }* obj_298; // +0x298 (0x4E6480 reads +4; 0x5CE600 calls 0x5BFF90; dtor 0x5BFE70)
-    class T5C8FF0Obj29C* obj_29c;             // +0x29C (0x5C8FF0: 0x2C-byte object, 0x591BC0)
-    class T5CA7E0Obj2A0* obj_2a0;             // +0x2A0 (0x5CA7E0: 0x10-byte object, 0x499CA0)
     C_vt62D238* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
     void M_5E7CB0(int a1);
 };
