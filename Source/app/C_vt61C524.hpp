@@ -369,7 +369,7 @@ public:
     float targetX_20;               // +0x20
     float targetY_24;               // +0x24
     float targetZ_28;               // +0x28
-    int timer_2C;                 // +0x2C
+    float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
     int task_30;                 // +0x30
     C_vt61CAB4* subActions_34;         // +0x34
     int field_38;                 // +0x38
