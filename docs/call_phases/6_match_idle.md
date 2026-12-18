@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 761 matched, 58 left to match (55 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 763 matched, 56 left to match (53 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (58)
+## Left to match (56)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -18,7 +18,6 @@
 | 151 | `sub_595FC0` | 120 | WIP | 5_start_game_to_match | C_vt62B024::Update_595FC0 |
 | 188 | `sub_48CF00` | 2304 | WIP | 5_start_game_to_match | C_vt61CE24::SetLocation_48CF00 |
 | 197 | `sub_48F990` | 2294 | WIP | 5_start_game_to_match | C_vt61CE24::FollowPath_48F990 |
-| 215 | `sub_49CF60` | 908 | WIP | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
 | 266 | `sub_41AC60` | 42 | WIP | 5_start_game_to_match | C_vt61DE70::Ctor_41AC60 |
 | 271 | `sub_49D7E0` | 855 | WIP | 5_start_game_to_match | C_cluster_49B030::Hit_49D7E0 |
 | 277 | `sub_4915B0` | 94 | WIP | 5_start_game_to_match | C_vt61CE24::Avoid_4915B0 |
@@ -53,7 +52,6 @@
 | 674 | `sub_445270` | 18 | WIP | 5_start_game_to_match | C_diam_map_rge::DrawView_445270 |
 | 677 | `sub_5A6030` | 54 | WIP | 1_boot_to_menu | C_tpnl_btn::draw_5A6030 |
 | 678 | `sub_4AFAC0` | 54 | WIP | 1_boot_to_menu | C_pnl_btn::draw_4AFAC0 |
-| 706 | `sub_53D0E0` | 302 | WIP | 5_start_game_to_match | C_vt6280B4::PickEnemy_53D0E0 |
 | 726 | `sub_492F80` | 57 | WIP | 5_start_game_to_match | Obs_496480::AddPts_492F80 |
 | 733 | `sub_56E5E0` | 12 | WIP | 5_start_game_to_match | C_vt629B74::Update_56E5E0 |
 | 746 | `sub_560E10` | 1188 | WIP | 5_start_game_to_match | C_cluster_55FA40::Map_560E10 |
@@ -65,7 +63,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | C_vt629C5C::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (761)
+## Matched (763)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -271,6 +269,7 @@
 | 212 | `sub_49C270` | 880 | MATCH | 5_start_game_to_match | C_cluster_49B030::SetSkip_49C270 |
 | 213 | `sub_49C2F0` | 1760 | MATCH | 5_start_game_to_match | C_cluster_49B030::SetMargin_49C2F0 |
 | 214 | `sub_49C070` | 904 | MATCH | 5_start_game_to_match | C_cluster_49B030::Mask_49C070 |
+| 215 | `sub_49CF60` | 908 | MATCH | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
 | 216 | `sub_49D460` | 2561 | MATCH | 5_start_game_to_match | C_cluster_49B030::Collect_49D460 |
 | 217 | `sub_4A6A10` | 2695 | MATCH | 5_start_game_to_match | S4A69F0::M_4A6A10 |
 | 218 | `sub_491AA0` | 2272 | MATCH | 5_start_game_to_match | C_vt61CE24::TurnAngle_491AA0 |
@@ -676,6 +675,7 @@
 | 675 | `sub_461370` | 36 | MATCH | 1_boot_to_menu | TDrawArea::HLine_461370 |
 | 676 | `sub_460F20` | 288 | MATCH | 5_start_game_to_match | TDrawArea::SetPixel_460F20 |
 | 679 | `sub_51EB90` | 54 | MATCH | 1_boot_to_menu | T51E7F0Entry::FrameRect_51EB90 |
+| 706 | `sub_53D0E0` | 302 | MATCH | 5_start_game_to_match | C_vt6280B4::PickEnemy_53D0E0 |
 | 707 | `sub_5EC5D0` | 27 | MATCH | 5_start_game_to_match | TZoneMapList::Get_5EC5D0 |
 | 708 | `sub_5EC030` | 94 | MATCH | 5_start_game_to_match | TZoneMapData::Match_5EC030 |
 | 709 | `sub_4E1800` | 6 | MATCH | 5_start_game_to_match | C_scr_game::RedrawMapOverlay_4E1800 |

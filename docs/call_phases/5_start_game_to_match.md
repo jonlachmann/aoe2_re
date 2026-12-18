@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2150 matched, 128 left to match (123 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2154 matched, 124 left to match (119 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (128)
+## Left to match (124)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -28,7 +28,6 @@
 | 874 | `sub_4C94B0` | 22 | WIP | 5_start_game_to_match | C_vt6239A8::ConnectionGeneration_4C94B0 |
 | 877 | `sub_4CBFC0` | 1 | WIP | 5_start_game_to_match | C_vt623BA8::PlaceLands_4CBFC0 |
 | 887 | `sub_4834F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Ctor_4834F0 |
-| 901 | `sub_4C33C0` | 1 | WIP | 5_start_game_to_match | C_vt62388C::GrowLands_4C33C0 |
 | 908 | `sub_4C3110` | 12441 | WIP | 5_start_game_to_match | RmLand_4C3110::Check_4C3110 |
 | 910 | `sub_47E630` | 3 | WIP | 5_start_game_to_match | C_vt6213C0::GrowTerrain_47E630 |
 | 917 | `sub_4C2B50` | 7 | WIP | 5_start_game_to_match | C_vt623804::PlaceHill_4C2B50 |
@@ -58,11 +57,9 @@
 | 1245 | `sub_55D580` | 490 | WIP | 5_start_game_to_match | V55D580::Update_55D580 |
 | 1252 | `sub_562F20` | 117 | WIP | 5_start_game_to_match | C_cluster_55FA40::Note_562F20 |
 | 1262 | `sub_566500` | 87 | WIP | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
-| 1276 | `sub_53D0E0` | 685 | WIP | 5_start_game_to_match | C_vt6280B4::PickEnemy_53D0E0 |
 | 1285 | `sub_534547` | 7 |  | 5_start_game_to_match |  |
 | 1327 | `sub_48F990` | 5654 | WIP | 5_start_game_to_match | C_vt61CE24::FollowPath_48F990 |
 | 1338 | `sub_4A83B0` | 6 | WIP | 5_start_game_to_match | C_vt6222D4::Find_4A83B0 |
-| 1351 | `sub_49CF60` | 2929 | WIP | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
 | 1407 | `sub_5DE450` | 6 | WIP | 5_start_game_to_match | VisGrid::ExploreNew_5DE450 |
 | 1490 | `sub_486210` | 2 | WIP | 5_start_game_to_match | C_cluster_483790::Pass_486210 |
 | 1492 | `sub_4866B0` | 2 | WIP | 5_start_game_to_match | C_cluster_483790::Pass_4866B0 |
@@ -82,7 +79,6 @@
 | 1750 | `sub_525D20` | 192747 | WIP | 5_start_game_to_match | C_cluster_525610::Draw_525D20 |
 | 1760 | `sub_5D8B30` | 356 | WIP | 5_start_game_to_match | C_view::DrawTerrain_5D8B30 |
 | 1764 | `sub_483080` | 51 | WIP | 5_start_game_to_match | C_vt6213C0::CacheShape_483080 |
-| 1765 | `sub_5D3320` | 55 | WIP | 5_start_game_to_match | C_view::Blend_5D3320 |
 | 1873 | `sub_5C42D0` | 41472 | WIP | 5_start_game_to_match | C_diam_map::DrawTile_5C42D0 |
 | 1885 | `sub_445270` | 39 | WIP | 5_start_game_to_match | C_diam_map_rge::DrawView_445270 |
 | 1887 | `sub_5A6B60` | 2 | WIP | 5_start_game_to_match | C_tpnl_inv::Draw_5A6B60 |
@@ -135,7 +131,7 @@
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | C_vt627428::LineOfSight_536450 |
 | 2539 | `sub_4356F0` | 1 | WIP | 5_start_game_to_match | C_vt61E328::Armor_4356F0 |
 
-## Matched (2150)
+## Matched (2154)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -863,6 +859,7 @@
 | 898 | `sub_427120` | 6 | MATCH | 5_start_game_to_match | C_global_66451C::ReceivePump_427120 |
 | 899 | `sub_4C3090` | 1 | MATCH | 5_start_game_to_match | C_vt62388C::Generate_4C3090 |
 | 900 | `sub_4BF840` | 8 | MATCH | 5_start_game_to_match | C_cluster_4BF6B0::ClearLinks_4BF840 |
+| 901 | `sub_4C33C0` | 1 | MATCH | 5_start_game_to_match | C_vt62388C::GrowLands_4C33C0 |
 | 902 | `sub_4BF6B0` | 1386 | MATCH | 5_start_game_to_match | C_cluster_4BF6B0::InitNode_4BF6B0 |
 | 903 | `sub_4BF700` | 81051 | MATCH | 5_start_game_to_match | C_cluster_4BF6B0::Push_4BF700 |
 | 904 | `sub_4BF810` | 698233 | MATCH | 5_start_game_to_match | C_cluster_4BF6B0::Unlink_4BF810 |
@@ -1208,6 +1205,7 @@
 | 1273 | `sub_573CC0` | 490 | MATCH | 5_start_game_to_match | C_vt629C5C::Refresh_573CC0 |
 | 1274 | `sub_405EB0` | 16758 | MATCH | 5_start_game_to_match | C_vt61CAB4::Update_405EB0 |
 | 1275 | `sub_53CF70` | 5819 | MATCH | 5_start_game_to_match | C_vt6280B4::Update_53CF70 |
+| 1276 | `sub_53D0E0` | 685 | MATCH | 5_start_game_to_match | C_vt6280B4::PickEnemy_53D0E0 |
 | 1277 | `sub_52B460` | 3621 | MATCH | 5_start_game_to_match | C_vt627094::Dist_52B460 |
 | 1278 | `sub_52B480` | 3621 | MATCH | 5_start_game_to_match | C_vt627094::Dist_52B480 |
 | 1279 | `sub_53D4A0` | 3 | MATCH | 5_start_game_to_match | C_cluster_53D4A0::M_53D4A0 |
@@ -1279,6 +1277,7 @@
 | 1348 | `sub_48BD10` | 2809 | MATCH | 5_start_game_to_match | Clear_48BD10 |
 | 1349 | `sub_48BD20` | 2873 | MATCH | 5_start_game_to_match | AddExclude_48BD20 |
 | 1350 | `sub_48BAF0` | 2707 | MATCH | 5_start_game_to_match | Scan_48BAF0 |
+| 1351 | `sub_49CF60` | 2929 | MATCH | 5_start_game_to_match | C_cluster_49B030::Scan_49CF60 |
 | 1352 | `sub_49D460` | 8006 | MATCH | 5_start_game_to_match | C_cluster_49B030::Collect_49D460 |
 | 1353 | `sub_491AA0` | 5563 | MATCH | 5_start_game_to_match | C_vt61CE24::TurnAngle_491AA0 |
 | 1354 | `sub_5CFF30` | 11085 | MATCH | 5_start_game_to_match | C_cluster_5CFC50::Angle_5CFF30 |
@@ -1655,6 +1654,7 @@
 | 1761 | `sub_5DA280` | 12361 | MATCH | 5_start_game_to_match | C_view::Frame_5DA280 |
 | 1762 | `sub_5D9410` | 356 | MATCH | 5_start_game_to_match | C_view::DrawShape_5D9410 |
 | 1763 | `sub_619780` | 356 | MATCH | 1_boot_to_menu | sub_619780 |
+| 1765 | `sub_5D3320` | 55 | MATCH | 5_start_game_to_match | C_view::Blend_5D3320 |
 | 1766 | `sub_523750` | 64 | MATCH | 5_start_game_to_match | C_cluster_522EB0::EraseRuns_523750 |
 | 1767 | `sub_5237A0` | 1408 | MATCH | 5_start_game_to_match | C_cluster_522EB0::EraseRun_5237A0 |
 | 1768 | `sub_522E10` | 6680 | MATCH | 5_start_game_to_match | S522E10::Add_522E10 |

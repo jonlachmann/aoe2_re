@@ -27,7 +27,7 @@ void sub_5D25C0();  // size 783, calls 6, matched, module engine-late
 void sub_5D28D0();  // size 1223, calls 10, matched, module engine-late
 void sub_5D2FB0();  // size 440, calls 3, matched, module engine-late
 void sub_5D3170();  // size 424, calls 0, wip, module engine-late
-void sub_5D3320();  // size 774, calls 0, wip, module engine-late
+void sub_5D3320();  // size 774, calls 0, matched, module engine-late
 void sub_5D3630();  // size 427, calls 1, matched, module engine-late
 void sub_5D37E0();  // size 333, calls 1, matched, module engine-late
 void sub_5D3930();  // size 200, calls 1, matched, module engine-late

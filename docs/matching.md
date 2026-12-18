@@ -1931,6 +1931,9 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
   flat 46 -> 78): blk counts blocks, the flat diff counts every shifted instruction after the first change.
 
 ## Lessons from the close-WIP wave (2026-12-18)
+Result: 1 MATCH of 14 (0x53D0E0); the other 13 (blk 1-9) are parked with their blocker in data/parked.json.
+Near misses at this distance are mostly one internal C2 decision (which tail-merge copy survives, one block's
+placement, one register pick); syntax that keeps the flow graph compiles to the same bytes.
 - **`mov r16, ax` after `__ftol` = a short CSE temp, not a named short.** 0x53D0E0 had `short cx = (short)u->x_38;
   x0 = cx - 3; x1 = cx + 3` and got `mov edi,eax`; the original's `mov di,ax` came from no `cx` local at all:
   `x0 = (short)u->x_38 - 3; ... x1 = (short)u->x_38 + 3` (C2 CSEs the conversion as a short-typed temp and copies
@@ -1972,6 +1975,11 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
   return block, a copy on one path) move blocks.
 
 ## Lessons from the slot-layout wave (2026-12-18)
+Result: 3 MATCH of 7 far WIPs whose triage distance was mostly slots (0x4C33C0 110 -> 0, 0x49CF60 209 -> 0,
+0x5D3320 53 -> 0), two frames fixed (0x532030 279 -> 114, 0x55B520 157 -> 117), two unchanged (0x415160,
+0x488930); 1197 -> 620 blk in about 30 minutes. A slot-dominated distance is the best lever per agent-hour so far:
+first make `sub esp,N` equal, then the slot order (reused variables, per-loop scopes), then a small scripted brute
+force over which variable each loop uses or the order of independent increments.
 
 - A frame 4 bytes short can be a logic bug: 0x49CF60 passed `iy0` where the original pushes the `flags`
   home (Collect's second argument). Map every pushed `[esp+X]` back to a variable with the push depth
