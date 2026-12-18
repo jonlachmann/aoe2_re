@@ -7,10 +7,7 @@
 
 class C_vt62B5A0;
 
-class T462850 {
-public:
-    void Init_462850();
-};
+#include "gfx/C_vt62094C.hpp"
 
 struct T595AE0Effect {           // 0xC bytes
     unsigned char type_00;       // +0x00
