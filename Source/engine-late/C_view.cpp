@@ -4067,6 +4067,17 @@ public:
 // WIP: 144 instructions differ (was 149; permute: temp tmp1=pick.x kept for gain). Left: register/scheduling differences.
 // 2026-12-17 big-WIP wave: logic bug fixed again (144 -> 149): a later permute
 // round had put `int tmp1 = pick.x` back, truncating the float x for Move_38.
+// 2026-12-18 slot wave 2 (blk 149 -> 94): one function-scope `pt` for the
+// three cursor warps (the original keeps all three at [esp+0x18]; frame now
+// 0x24 like the original) and the default arm ends with its own copy of the
+// view-centre compare + return (the original's second copy at the end).
+// Left: drag_x (+0x170, read at entry) is spilled to [esp+0x10] because the
+// world pointer loaded for vx/vy is CSE'd into the default arm's first
+// SetPos and takes edx (the original reloads world there; World() getter,
+// a world local, vx/vy order, a px local did not change it); case 6 does not
+// fall into the shared compare (case 8's `drag = x, y` arm is not
+// cross-jumped into case 6's); scheduling of the default arm's warp and the
+// m == 4 block order.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
@@ -4076,6 +4087,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
     float vy = world->view_y;
     int d;
     ViewPick pick;
+    ViewPOINT pt;
     switch (drag_16c) {
     case 2:
         drag_x_170 = x;
@@ -4104,7 +4116,6 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             ((ViewWorldScroll*)world)->s170 += s;
         }
         if (!(abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8)) {
-            ViewPOINT pt;
             pt.y = mouse_y_cc;
             pt.x = mouse_x_c8;
             ClientToScreen(render_area->hwnd_04, &pt);
@@ -4134,7 +4145,6 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             drag_x_170 = x;
             drag_y_174 = y;
         } else {
-            ViewPOINT pt;
             pt.y = mouse_y_cc;
             pt.x = mouse_x_c8;
             ClientToScreen(render_area->hwnd_04, &pt);
@@ -4172,7 +4182,6 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         drag_y_174 = y;
         if (edge) {
             if (abs(y - mouse_y_cc) > 8 || abs(x - mouse_x_c8) > 8) {
-                ViewPOINT pt;
                 pt.y = mouse_y_cc;
                 pt.x = mouse_x_c8;
                 ClientToScreen(render_area->hwnd_04, &pt);
@@ -4209,7 +4218,10 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             ((ViewVt*)this)->Click_108(ox, oy, x, y, 2);
             ((ViewVt*)this)->SetRedraw_20(1);
         }
-        break;
+        if (vx == world->view_x && vy == world->view_y)
+            return 0;
+        ((ViewVt*)this)->SetRedraw_20(1);
+        return 1;
     }
     }
     if (vx == world->view_x && vy == world->view_y)
