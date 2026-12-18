@@ -215,12 +215,7 @@ struct S47C270Map {
     T5DE630* s8ef0;             // +0x8EF0
     T5DCC40* s8ef4;             // +0x8EF4
 };
-class S47C270MapFn {
-public:
-    void FreeShapes_483010();
-    void FreePools_482410();
-    void InitPools_4822E0();
-};
+#include "types/ui/C_cluster_482F10.h"
 #ifndef MATCHED_NATIVE
 // WIP: 60 diff lines, all in the last two delete blocks + EH tail: the original
 // caches +0x8EF4/+0x8EE0 in edi (like the first two); caching them here (or all
@@ -252,7 +247,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
                     }
                 }
             }
-            ((S47C270MapFn*)this)->FreeShapes_483010();
+            ((C_cluster_482F10*)this)->FreeShapes_483010();
             for (y = 0; y < m->height; y++) {
                 for (x = 0; x < m->width; x++) {
                     S480C20Tile* t = &m->rows[y][x];
@@ -266,7 +261,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
                 }
             }
             sub_5F90B0(m->tiles);
-            ((S47C270MapFn*)this)->FreePools_482410();
+            ((C_cluster_482F10*)this)->FreePools_482410();
         }
         if (m->shade)
             sub_5F90B0(m->shade);
@@ -333,7 +328,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
         m->obst = new T49AFB0();
         g_66db74 = (int)m->obst;
         m->obst->Init_49B1D0(m->world);
-        ((S47C270MapFn*)this)->InitPools_4822E0();
+        ((C_cluster_482F10*)this)->InitPools_4822E0();
     }
 }
 #endif
