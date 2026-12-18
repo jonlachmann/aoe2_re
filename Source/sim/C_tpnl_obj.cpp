@@ -1903,6 +1903,8 @@ public:
 // re-read through eax and the frame slots shift (orig rows/first/k 0x28,
 // cols/cnt/i 0x30, shape 0x34; ours 0x20/0x34/0x38). Tried: busy reused as
 // y, `row` + strength-reduced row*42+4, permute.py (decl order only).
+// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
+// hoisted y decl (56), moved y assignment outside if (64), hoisted t to function scope (56).
 WIP_FUNC(0x5AA870)
 int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 {
