@@ -22,7 +22,7 @@ public:
     virtual void slot_68(int v);                 // +0x110 (0x4B4600)
     virtual void DrawRow_114(int dc, int a2, short row, int flag);   // +0x114 draw row (0x4BC750)
     virtual void InsertLine_118();
-    virtual void GetLineText_11C();
+    virtual unsigned char* GetLineText_11C(int);   // slot +0x11C (line text; C_pnl_lst/C_pnl_inp spell it so)
     virtual void ClearLines_120();
 
     int lines_f8;                 // +0xF8
@@ -106,7 +106,7 @@ public:
     void M_4BBA20(int v);         // 0x4BBA20 (body in ui/C_pnl_txt.cpp, S4BBA00)
     // bodies in ui/C_pnl_inp.cpp:
     void SetScrollbar_4BA530(class S5C07A0* src, int a2);   // 0x4BA530 bind the +0x148 value source
-    void MeasureRow_4BCBC0(void* dc, int a2, int a3, int a4, int a5, int a6);   // 0x4BCBC0 (body on C_pnl_inp)
+    void MeasureRow_4BCBC0(int dc, short a2, short a3, void* a4, int a5, int a6);   // 0x4BCBC0 (body on C_pnl_inp, same signature)
     void M_4BD680(int v);         // 0x4BD680 set +0x178, redraw
     int GetTextRect_4BD6A0(int a1);         // 0x4BD6A0 draw through the +0x20 area's DC
 };
