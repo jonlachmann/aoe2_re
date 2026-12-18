@@ -447,9 +447,9 @@ public:
     int field_0;
     int* head_4;                              // +0x04, node value at +0
 };
-class T5E5CF0Obj80 { public: void SweepDead_49A6A0(); };
-class T5E5CF0Obj90 { public: void Update_45DB50(); };
-class T5E5CF0Obj94 { public: void Refresh_437030(); };
+#include "types/ui/C_global_66DB7C.h"
+#include "gfx/C_cluster_45DAB0.hpp"
+#include "types/game/C_global_772278.h"
 class T5E5CF0ObjAC { public: void Reset_4AF020(); };
 class T5E5CF0Obj7DB { public: void Poll_48B5B0(); };
 
@@ -550,10 +550,10 @@ public:
     char pad_004[0x38];
     int field_3c;                // +0x3C
     char pad_040[0x40];
-    T5E5CF0Obj80* obj_80;        // +0x80
+    C_global_66DB7C* obj_80;        // +0x80
     char pad_084[0xc];
-    T5E5CF0Obj90* obj_90;        // +0x90
-    T5E5CF0Obj94* obj_94;        // +0x94
+    C_cluster_45DAB0* obj_90;        // +0x90
+    C_global_772278* obj_94;        // +0x94
     char pad_098[0x4];
     int id_9c;                   // +0x9C
     unsigned char index_a0;      // +0xA0
@@ -644,8 +644,7 @@ class T5E5CF0Path1C { public: char* M_464FD0(); };
 class T5E5CF0Cfg { public: char pad_00[0x2c]; int tile_div_2c; };
 
 
-class T5E5CF0Chat { public: void MessageBoxId_4A5CE0(int id, int a2, int a3, int a4, int a5);
-                      void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); };
+#include "types/ui/C_cluster_4A5CE0.h"
 #include "ui/C_cluster_49F630.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
@@ -1328,14 +1327,14 @@ void C_vt62D238::LoadPlayer_5E4830(int fd, char type, short id)
 // and `type` function-scoped reproduce the original's stack slots.)
 extern float g_6611fc;                        // data file version
 extern int g_661200;                          // 0x274C marker read back
-struct T5E48C0Map { char pad_0000[0x8ef0]; class T5E48C0Upd* upd_8ef0; void Load_47FE40(int fd); };
-class T5E48C0Upd { public: void Hold_5DE800(int on); };
+struct T5E48C0Map { char pad_0000[0x8ef0]; class VisBits* upd_8ef0; void Load_47FE40(int fd); };
+#include "types/ui/VisBits.h"
 class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
-class T5E48C0Obj70 { public: void Load_524AB0(int fd); };
+#include "types/engine-late/C_cluster_524360.h"
 class T5E48C0Player { public: void M_4AC140(int fd); };
 class T5E48C0Sim { public: void Load_43A4E0(int fd); };
 class T5E48C0Path { public: void Load_4A7440(int fd); };
-class T5E48C0Names { public: void SetName_42E360(int player, char* name); void SetState_42D5B0(int player, int st); };
+#include "types/game/C_cluster_42E2F0.h"
 class T5E48C0Obstr { public: void Terrain_49B5E0(); };
 class C_global_66451C;
 extern C_global_66451C* g_664520;
@@ -1404,7 +1403,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
         rge_read_4BE980(fd, &now, 4);
     }
     if (g_6611fc >= 9.55f)
-        ((T5E48C0Obj70*)obj_70)->Load_524AB0(fd);
+        ((C_cluster_524360*)obj_70)->Load_524AB0(fd);
     if (g_6611fc >= 11.07f)
         rge_read_4BE980(fd, &g_661200, 4);
     MapNotify_5EA740();
@@ -1450,8 +1449,8 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
             name[len] = 0;
             if (g_6645c4->Get9A9_4217B0()) {
                 g_6645c4->Set_422220(i, v);
-                ((T5E48C0Names*)g_664520)->SetName_42E360(i, name);
-                ((T5E48C0Names*)g_664520)->SetState_42D5B0(i, st);
+                ((C_cluster_42E2F0*)g_664520)->SetName_42E360(i, name);
+                ((C_cluster_42E2F0*)g_664520)->SetPlayerState_42D5B0(i, st);
             }
         }
     }
@@ -1675,7 +1674,7 @@ void C_vt62D238::DefaultColors_5E53F0()
 // between steps.
 #ifndef MATCHED_NATIVE
 struct T5E5450Game { char pad_00[0x44]; int seed_44; char pad_48[4]; int seed_4c; };
-class T5E5450Ally { public: void SetDiplomacy_4AD450(int other, int a); void SetByte_4AD420(int a); };
+#include "types/ui/C_cluster_4AD450.h"
 class T5E5450Obstr { public: void Terrain_49B5E0(); };
 extern int g_66db74;
 #pragma intrinsic(memset)
@@ -1744,8 +1743,8 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
                                 a = g_6645c4->Get_422210(i);
                                 b = g_6645c4->Get_422210(j);
                                 if (a != b && a > 0 && b > 0) {
-                                    ((T5E5450Ally*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
-                                    ((T5E5450Ally*)players_4c[a])->SetByte_4AD420(1);
+                                    ((C_cluster_4AD450*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
+                                    ((C_cluster_4AD450*)players_4c[a])->SetByte_4AD420(1);
                                 }
                             }
                         }
@@ -1762,8 +1761,8 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
                         b = g_6645c4->Get_422210(j);
                         if ((st == 4 || st == 2) && a != b && a > 0 && b > 0 && st == 4 &&
                             g_6645c4->GetIndexed9C0_421A00(j - 1) <= 1) {
-                            ((T5E5450Ally*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
-                            ((T5E5450Ally*)players_4c[a])->SetByte_4AD420(1);
+                            ((C_cluster_4AD450*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
+                            ((C_cluster_4AD450*)players_4c[a])->SetByte_4AD420(1);
                         }
                     }
                 }
@@ -2011,7 +2010,7 @@ char C_vt62D238::Update_5E5CF0()
         }
         if (res != 1)
         {
-            T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
+            C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (chat)
                 chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
             game_0c->comm_1610->CloseRecord_4241B0();
@@ -2020,7 +2019,7 @@ char C_vt62D238::Update_5E5CF0()
         i = curr_player_94;
         if (comm->M_424A60(players_4c[i]->view_x_168, players_4c[i]->view_y_16c, i) != 1)
         {
-            T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
+            C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (chat)
                 chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
             game_0c->comm_1610->CloseRecord_4241B0();
@@ -2064,7 +2063,7 @@ char C_vt62D238::Update_5E5CF0()
             if (res == 3)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
                 if (chat)
                 {
                     char text[500];
@@ -2077,7 +2076,7 @@ char C_vt62D238::Update_5E5CF0()
             if (res == 2)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
                 if (chat)
                 {
                     char text[500];
@@ -2095,7 +2094,7 @@ char C_vt62D238::Update_5E5CF0()
             if (res != 4)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
                 if (chat)
                     chat->MessageBoxId_4A5CE0(0x2334, 0, 0x1c2, 0x64, 1);
                 game_0c->comm_1610->ClosePlayback_4242F0();
@@ -2111,7 +2110,7 @@ char C_vt62D238::Update_5E5CF0()
             if (res == 2)
             {
                 g_6645c4->M_41F710();
-                T5E5CF0Chat* chat = (T5E5CF0Chat*)g_66EA48.GetCurrentPanel_49F620();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
                 if (chat)
                 {
                     char text[500];
