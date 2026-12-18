@@ -41,7 +41,8 @@ public:
     short curState_202;              // +0x202
     int isDown_204;                // +0x204
     C_pnl_btn** radioGroup_208;        // +0x208 radio group (0x4AF400), released by 0x4AF270
-    char pad_20c[0x210 - 0x20c];
+    short f_20c;  // +0x20C aka field_20c, radioCount_20c
+    short f_20e;  // +0x20E aka pad_20e
     int pressTime_210;                // +0x210 press time
     int textColor_214[9];             // +0x214 text colour
     int shadowColor_238[9];             // +0x238 shadow colour
