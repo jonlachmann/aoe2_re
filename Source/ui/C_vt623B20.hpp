@@ -28,7 +28,7 @@ public:
     S4CB2A0Rec avoid_1140[99]; // +0x1140..+0x1770
     int avoid_count_1770;              // +0x1770 scoring entry count
     int field_1774;              // +0x1774 (after the copied payload)
-    char pad_1778[4];            // +0x1778
+    enum { kSizeof = 0x1778 };   // new(0x1778) before the ctor 0x4CAE20 in 0x4C56B0 / 0x4C13A0 (was a 4-byte tail pad)
 
     C_vt623B20* Init_4CAE20(int a1, int a2, void* src);
     char Build_4CAE60();
