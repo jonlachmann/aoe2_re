@@ -34,13 +34,13 @@ C_vt61F3CC_44B980::C_vt61F3CC_44B980(char* name)
 MATCH_FUNC(0x44B9D0)
 unsigned short C_vt61F3CC::Get_44B9D0()
 {
-    return *(unsigned short*)((char*)this + 0x814);
+    return this->picked_814;
 }
 
 MATCH_FUNC(0x44B9E0)
 int C_vt61F3CC::Get_44B9E0()
 {
-    return *(int*)((char*)this + 0x818);
+    return this->picked_data_818;
 }
 
 extern void __cdecl sub_5F90B0(void* p);
