@@ -98,7 +98,8 @@ public:
     unsigned long last_blink_138;       // +0x138 last blink time
     char blink_13c;                // +0x13C blink enabled
     char blink_phase_13d;                // +0x13D blink phase
-    char pad_13e[0x190 - 0x13e];
+    char pad_13E[0x2];
+    int rect_140[5][4];  // +0x140
     void* row_draw_190;               // +0x190 row-draw object (0x51EFF0)
     void Base_4A1160();
     void SetPlayer_5A70E0(void* p);
