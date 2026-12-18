@@ -448,7 +448,9 @@ struct TB5Slot {
 // engine: TRIBE_Player
 class C_vt62B5A0 {
 public:
-    char pad_00[0x40];
+    char pad_0[0x4];
+    int f_4;  // +0x4 aka f_04
+    char pad_8[0x38];
     float f_40, f_44, f_48, f_4c; // +0x40
     float f_50[4];                // +0x50
     char pad_60[0x70 - 0x60];
@@ -460,9 +462,11 @@ public:
     TB5Obj84* obj_84;             // +0x84
     TB5Obj88* obj_88;             // +0x88
     TB5World* world_8c;           // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90_2[0x8];
+    char *name_98;  // +0x98
     int id_9c;                    // +0x9C
-    char pad_a0[2];
+    unsigned char f_a0;  // +0xA0 aka b_a0
+    char pad_A1[0x1];
     char b_a2;                    // +0xA2
     char b_a3;                    // +0xA3 (0x5A5890)
     char pad_a4[0xa8 - 0xa4];
@@ -486,34 +490,75 @@ public:
     short w_634;                  // +0x634
     char pad_636[0x102c - 0x636];
     TB5Tech* tech_102c;           // +0x102C
-    char pad_1030[0x105c - 0x1030];
+    int f_1030;  // +0x1030
+    int f_1034;  // +0x1034
+    int f_1038;  // +0x1038
+    int f_103c;  // +0x103C
+    unsigned char f_1040;  // +0x1040 aka b_1040
+    char pad_1041[0x3];
+    int f_1044;  // +0x1044
+    int f_1048;  // +0x1048
+    int f_104c;  // +0x104C
+    unsigned char f_1050;  // +0x1050 aka b_1050
+    char pad_1051[0x3];
+    int f_1054;  // +0x1054
+    int f_1058;  // +0x1058
     TB5Alert* alerts_105c;        // +0x105C
     char pad_1060[4];
     float time_1064;              // +0x1064 accumulated tick time
     TB5View* view_1068;           // +0x1068
     char lines_106c[6][0x100];    // +0x106C status lines (0x5A0640)
-    char pad_166c[0x1674 - 0x166c];
+    float f_166c;  // +0x166C
+    float f_1670;  // +0x1670
     S538660* res_1674;            // +0x1674
-    char pad_1678[0x16c0 - 0x1678];
+    int f_1678;  // +0x1678
+    int f_167c;  // +0x167C
+    int f_1680;  // +0x1680
+    int f_1684;  // +0x1684
+    int f_1688;  // +0x1688
+    int f_168c;  // +0x168C
+    int f_1690;  // +0x1690
+    int f_1694;  // +0x1694
+    int f_1698;  // +0x1698
+    int arr_169c[9];  // +0x169C
     class C_cluster_593D30* obj_16c0;   // +0x16C0 tech-tree link tables
-    char pad_16c4[0x16c6 - 0x16c4];
+    unsigned char f_16c4;  // +0x16C4 aka b_16c4
+    unsigned char f_16c5;  // +0x16C5 aka b_16c5
     unsigned char stance_16c6[9]; // +0x16C6 per-player stance (0x59DAC0)
     unsigned char b_16cf[9];      // +0x16CF per-player (0x5A4840)
     unsigned char b_16d8[9];      // +0x16D8 per-player (0x5A4840)
     char pad_16e1[0x16e4 - 0x16e1];
     TB5Slot slots_16e4[9];        // +0x16E4
-    char pad_1b64[0x1bac - 0x1b64];
+    int arr_1b64[9];  // +0x1B64
+    int arr_1b88[9];  // +0x1B88
     short ally_1bac;              // +0x1BAC resign heir
     char pad_1bae[0x1bc2 - 0x1bae];
     char slots_1bc2[20];          // +0x1BC2 claimed slots (0x5A5400)
     char pad_1bd6[0x1bd8 - 0x1bd6];
     TB5Set* set_1bd8;             // +0x1BD8
-    char pad_1bdc[0x1c00 - 0x1bdc];
+    int f_1bdc;  // +0x1BDC
+    int f_1be0;  // +0x1BE0
+    int f_1be4;  // +0x1BE4
+    int f_1be8;  // +0x1BE8
+    int f_1bec;  // +0x1BEC
+    int f_1bf0;  // +0x1BF0
+    int f_1bf4;  // +0x1BF4
+    int f_1bf8;  // +0x1BF8
+    unsigned char f_1bfc;  // +0x1BFC aka b_1bfc
+    char pad_1BFD[0x3];
     TB5Set* set_1c00;             // +0x1C00
     int count_1c04;               // +0x1C04
-    char pad_1c08[0x1c24 - 0x1c08];
+    int f_1c08;  // +0x1C08
+    int f_1c0c;  // +0x1C0C
+    int f_1c10;  // +0x1C10
+    int f_1c14;  // +0x1C14
+    int f_1c18;  // +0x1C18
+    int f_1c1c;  // +0x1C1C
+    int f_1c20;  // +0x1C20
     int count_1c24;               // +0x1C24 market trade amount
-    char pad_1c28[0x1c34 - 0x1c28];   // derived C_vt62B750 starts at +0x1C34
+    float f_1c28;  // +0x1C28
+    int f_1c2c;  // +0x1C2C
+    int f_1c30;  // +0x1C30
 
     void Update_59D370();
     void Base_408650(int fd);     // folded empty base save
