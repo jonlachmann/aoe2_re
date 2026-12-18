@@ -210,7 +210,8 @@ public:
     M6213Tile* tiles_04;        // +0x04 tile block (rows point into it)
     int width;                  // +0x08
     int height;                 // +0x0C
-    char pad_10[0x18 - 0x10];
+    int f_10;  // +0x10
+    int f_14;  // +0x14
     short off_18[19][3];        // +0x18 per-direction offset triples (0x4813D0, set by the ctor)
     char pad_8a[0x8c - 0x8a];
     union {
@@ -224,16 +225,27 @@ public:
         };
     };
     M6213Tile** rows;           // +0x8E8C
-    char pad_8e90[0x8e98 - 0x8e90];
+    int f_8e90;  // +0x8E90
+    int f_8e94;  // +0x8E94
     float mapW_8e98;            // +0x8E98 width as float (0x47D410)
     float mapH_8e9c;            // +0x8E9C height as float
-    char pad_8ea0[0x8ea8 - 0x8ea0];
+    int f_8ea0;  // +0x8EA0
+    int f_8ea4;  // +0x8EA4
     short nTerr_8ea8;           // +0x8EA8 terrain table rows (0x480430)
     short nBord_8eaa;           // +0x8EAA border table rows (0x480820)
-    char pad_8eac[0x8eb2 - 0x8eac];
+    short f_8eac;  // +0x8EAC
+    short f_8eae;  // +0x8EAE
+    short f_8eb0;  // +0x8EB0
     short tileH_8eb2;           // +0x8EB2 (0x482270)
     short tileW_8eb4;           // +0x8EB4
-    char pad_8eb6[0x8ecd - 0x8eb6];
+    short f_8eb6;  // +0x8EB6
+    short f_8eb8;  // +0x8EB8
+    short f_8eba;  // +0x8EBA
+    short f_8ebc;  // +0x8EBC
+    short f_8ebe;  // +0x8EBE
+    short f_8ec0;  // +0x8EC0
+    short f_8ec2;  // +0x8EC2
+    char pad_8EC4[0x9];
     char f8ecd;                 // +0x8ECD
     char f8ece;                 // +0x8ECE
     char pad_8ecf;
