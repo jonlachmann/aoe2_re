@@ -531,7 +531,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
 // the attribute array, then the two +0xAC/+0xC0 member vectors.
 class T622368L_49A240 { public: void D_49A240(); };
 #include "types/engine-late/C_cluster_5D03A0.h"
-class T622368O_5DDA80 { public: void D_5DDA80(); };
+#include "engine-late/C_visgrid.hpp"
 #include "gfx/C_cluster_45DAB0.hpp"
 class T622368O_436E60 { public: void D_436E60(); };
 #include "engine-late/C_objlists.hpp"
@@ -551,7 +551,7 @@ public:
     T622368L_49A240* list_7c;     // +0x7C
     T622368L_49A240* list_80;     // +0x80
     C_cluster_5D03A0* field_84;    // +0x84
-    T622368O_5DDA80* field_88;    // +0x88
+    VisGrid* field_88;    // +0x88
     char pad_8c[4];
     C_cluster_45DAB0* field_90;    // +0x90
     T622368O_436E60* field_94;    // +0x94
@@ -601,9 +601,9 @@ C_vt622368_4AAB20::~C_vt622368_4AAB20()
         objs = 0;
         obj_count = 0;
     }
-    T622368O_5DDA80* o88 = field_88;
+    VisGrid* o88 = field_88;
     if (o88) {
-        o88->D_5DDA80();
+        o88->Free_5DDA80();
         sub_5F90B0(o88);
     }
     C_cluster_45DAB0* o90 = field_90;
