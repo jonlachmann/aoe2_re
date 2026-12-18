@@ -1029,6 +1029,25 @@ int C_pnl_btn::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
     return C_vt621F6C::M_4A0CD0(a1, a2, a3, a4);
 }
 
+MATCH_FUNC(0x4B0BA0)
+int C_pnl_btn::HitTest_4B0BA0(int x, int y)
+{
+    if (!Contains_CC(x, y))
+        return 0;
+    if (field_19c == 0)
+    {
+        short idx = curState_202;
+        T51E7F0Entry* p = *(T51E7F0Entry**)((char*)this + idx * 4 + 0x158);
+        if (p)
+        {
+            return p->Hit_51EC30(x - shapeX_194 - x_0c, y - shapeY_198 - y_10,
+                                 *(short*)((char*)this + idx * 2 + 0x17c),
+                                 0, 0, 1) != 0;
+        }
+    }
+    return 1;
+}
+
 // 0x4B0C30 — fire: advance a multi-state (3) button or toggle (2), pick the
 // notify ids (override pair, state-0 pair for toggles, else per-state), tell
 // the parent (code 3, plus code 1 when +0x150 is 1) or post WM_COMMAND.

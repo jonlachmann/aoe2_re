@@ -10,24 +10,6 @@ extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
 #include "ui/T51E7F0Entry.hpp"
 
-MATCH_FUNC(0x4B0BA0)
-int C_pnl_inp::HitTest_4B0BA0_4B0BA0(int x, int y)
-{
-    if (!Contains_CC(x, y))
-        return 0;
-    if (field_19c == 0)
-    {
-        short idx = field_202;
-        T51E7F0Entry* p = *(T51E7F0Entry**)((char*)this + idx * 4 + 0x158);
-        if (p)
-        {
-            return p->Hit_51EC30(x - field_194 - x_0c, y - borderWidth_198 - y_10,
-                                 *(short*)((char*)this + idx * 2 + 0x17c),
-                                 0, 0, 1) != 0;
-        }
-    }
-    return 1;
-}
 #include "ui/S5C07A0.hpp"
 
 class Td4b4630 {

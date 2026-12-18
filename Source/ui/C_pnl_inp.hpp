@@ -155,7 +155,6 @@ public:
     void SetMarkupTextId_4BAF10(int a1, int a2, int a3);
     int ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode);
     int LeftDown_4BCE20(int a, int b, int c, int d);
-    int HitTest_4B0BA0_4B0BA0(int x, int y);
     int SetCapacity_4B36D0(int a2);
     int InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5);   // slot +0x118: insert row
     int Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,

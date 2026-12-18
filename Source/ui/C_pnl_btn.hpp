@@ -28,7 +28,7 @@ public:
     int centerShape_190;                // +0x190 centre the shape
     int shapeX_194;                // +0x194 shape x offset
     int shapeY_198;                // +0x198 shape y offset
-    char pad_19c[0x1a0 - 0x19c];
+    int field_19c;   // +0x19C (rename.py move-method)
     int invertBevel_1a0;                // +0x1A0
     char* text1_1a4[9];           // +0x1A4 per-state text line 1
     char* text2_1c8[9];           // +0x1C8 per-state text line 2
