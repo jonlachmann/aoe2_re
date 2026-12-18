@@ -251,10 +251,7 @@ class T433890Panels {
 public:
     void* FindPanel_49F630(const char* name);   // 0x49F630
 };
-class T433890Status {
-public:
-    void Show_51D400(char* text, char show);    // 0x51D400
-};
+#include "ui/C_vt62694C.hpp"
 extern T433890Panels g_66EA48_433890;
 extern char g_62E448[];                        // IID_IDirectPlayLobby3A
 extern char g_62E378[];                        // IID_IDirectPlay3A
@@ -359,7 +356,7 @@ unsigned char C_lobby_433550::Connect_433890(void* dp_out)
             }
             if (panel) {
                 ((Sprintf2Fn_433890)sub_5FCE14)(text, "%s: (%d)", 0x4bf, (timeGetTime() - t0) / 1000);
-                ((T433890Status*)panel)->Show_51D400(text, 0);
+                ((C_vt62694C*)panel)->Show_51D400(text, 0);
             }
             hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
             if (hr != 0x8877015e) {
