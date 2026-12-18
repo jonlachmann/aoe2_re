@@ -4920,6 +4920,14 @@ static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
 // logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x54 vs ours 0x64)
 // WIP: 278 instructions differ (was 294; permute: parens around rx*2 and world_y_3c+ry, split reassigned s->s_s4 in loop, swapped y0/x1 end assignments kept for gain; cleaned neutral fp1/tmp4, pad1, s_s3 split, comm swaps py*2, i==2 paren, restored cond paren). Left: register/scheduling differences.
 // WIP: 274 instructions differ (was 278; permute: parens around ry*2 kept for gain; cleaned neutral pads, tmp4, tx paren removal, comm swap). Left: register/scheduling differences.
+// WIP 2026-12-18 (blk 279 -> 114): frame now 0x54 like the original. The permuter's s_s1/s_s2/s_s4
+// loop splits were 3 extra slots (the original runs every loop on s, in p's dead home), and
+// unparenthesised `ry * 2 + py * 2` let C1 fold it into the (ry + py) CSE temp, a long-lived 4th
+// extra slot; `(ry * 2) + py * 2` / `(rx * 2) + px * 2` keep the original's two fadd st,st.
+// Left: (1) setup and +0.5 ring: the original keeps wx, wy, (ry + py) on the x87 stack, recomputes
+// x0/x3 and y0/y1 separately and shares only x1=x2, y2=y3; every spelling tried CSEs or copy-propagates
+// differently, which also moves slots (orig list: ry y0 rx i x0 x3 y2 y1 x1 x2 .. y3; ours rx y0 ry
+// i y2 x3 x0 ..: x0 needs +2 refs, y2 -1). (2) Ext_532030 operand order (x0 added before rx).
 WIP_FUNC(0x532030)
 char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
@@ -4933,7 +4941,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
     float x0, y0, x1, y1, x2, y2, x3, y3;
     x0 = world_x_38 - (rx + px);
     y0 = world_y_3c + (ry + py);
-    float tmp1 = x2 = world_x_38 + (rx + px);
+    float tmp1 = x2 = rx + px + world_x_38;
     x1 = tmp1;
     y1 = world_y_3c + (ry + py);
     float tmp2 = y3 = world_y_3c - (ry + py);
@@ -4979,7 +4987,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
             }
             if (!f1) {
                 if (ty == -1.0f || i == 2 || (ty > world_y_3c && dy >= dx)) {
-                    e = rx * 2 + (px * 2) + x0;
+                    e = (rx * 2) + px * 2 + x0;
                     for (s = x0 + Ext_532030(rx); s < e; s += px)
                         if (FindSpot_532B80(p, s, y0, px, py, ox, oy))
                             return 1;
@@ -4987,7 +4995,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
             }
             if (!f3) {
                 if (tx == -1.0f || i == 2 || (tx < world_x_38 && dx > dy)) {
-                    e = y0 - (ry * 2 + py * 2);
+                    e = y0 - ((ry * 2) + py * 2);
                     for (s = y0 - Ext_532030(ry); s > e; s -= py)
                         if (FindSpot_532B80(p, x0, s, px, py, ox, oy))
                             return 1;
@@ -5017,32 +5025,28 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
             }
             if (!f2) {
                 e = (rx * 2) + px * 2 + x3;
-                float s_s1;
-                for (s_s1 = x3 + rx; s_s1 < e; s_s1 += px)
-                    if (FindSpot_532B80(p, s_s1, y3, px, py, ox, oy))
+                for (s = x3 + rx; s < e; s += px)
+                    if (FindSpot_532B80(p, s, y3, px, py, ox, oy))
                         return 1;
             }
         }
         if (!f2 && f1 && f3 && i == 2) {
             e = x2 - rx;
-            float s_s4 = s;
-            for (s_s4 = x2; s_s4 > e; s_s4 = s_s4 - px)
-                if (FindSpot_532B80(p, s_s4, y2, px, py, ox, oy))
+            for (s = x2; s > e; s -= px)
+                if (FindSpot_532B80(p, s, y2, px, py, ox, oy))
                     return 1;
-            s = s_s4;
             e = y2 + ry;
-            float s_s2;
-            for (s_s2 = y2; s_s2 < e; s_s2 += py)
-                if (FindSpot_532B80(p, x2, s_s2, px, py, ox, oy))
+            for (s = y2; s < e; s += py)
+                if (FindSpot_532B80(p, x2, s, px, py, ox, oy))
                     return 1;
         }
     } while (tx != -1.0f && ++i <= 2);
     x0 = world_x_38 - (rx + 0.5f);
-    x1 = x2 = world_x_38 + rx + 0.5f;
+    float tmp4 = x1 = world_x_38 + rx + 0.5f;
+    x2 = tmp4;
     y0 = world_y_3c + ry + 0.5f;
     y1 = (world_y_3c + ry) + 0.5f;
-    float tmp3 = y3 = world_y_3c - (ry + 0.5f);
-    y2 = tmp3;
+    y3 = y2 = world_y_3c - (ry + 0.5f);
     x3 = world_x_38 - (rx + 0.5f);
     for (s = x0 + 1.0f; s < x1; s += 1.0f)
         if (SpotFree_532C10(p, s, y0, ox, oy))
