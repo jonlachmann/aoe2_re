@@ -127,8 +127,8 @@ public:
     short maxLen_1ce;              // +0x1CE maximum length
     int insertMode_1d0;                // +0x1D0 insert mode (toggled by Insert)
     short caret_1d4;              // +0x1D4 caret position
-    char pad_1d6[0x202 - 0x1d6];  // +0x1D6..+0x202
-    short field_202;              // +0x202 row index
+    char pad_1d6[0x1d8 - 0x1d6];  // +0x1D6..+0x1D8
+    enum { kSizeof = 0x1D8 };     // new(0x1D8) in 0x4A4B20 (the +0x202 read was pnl_btn's 0x4B0BA0; keeps the C1 name count)
 
     void Other_4A2140(int a1, char* a2, int a3);
     void M_408050(int a, int b);
