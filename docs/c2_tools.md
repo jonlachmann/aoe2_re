@@ -663,3 +663,10 @@ the diagnosis; the next round cleans up), then blk, then the old priority progre
 search centres too (a named competitor's uses, a temp's defining line, every member-access line for `this`): the
 0x43C410 hit (`ys` from `cmd[2]`, this 7 -> 9 over u) came from a centre next to `this`, not next to u.
 Cache key suffix `-o3`; the default mode is unchanged.
+
+## espmap.py: the original's frame, slot by slot
+`./venv/bin/python Scripts/c2/espmap.py 0xADDR SIZE NPUSH` walks the target function (from `AOE_BIN`), tracks the
+push depth (callee `ret N` read from the binary), and prints each frame offset with its reference count and the
+instructions that touch it. Set it beside `c2.py slotlog` to see which original slot belongs to which variable, and
+which locals need more or fewer references (slot-layout wave, docs/matching.md). Output is local analysis only;
+don't paste it into commits or web searches.
