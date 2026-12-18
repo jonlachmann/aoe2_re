@@ -2085,6 +2085,8 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 // tx/ty/tz locals loads x,y first but turns z into an int copy (72). Same open
 // pattern as 0x577200's pt -> h tile store.
 // WIP: 37 instructions differ (was 50; permute: field pointer fp1 = &g->f10, parens cleanup, removed redundant && parens; rejected tmp1 = g->f128 before null guard).
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 37 (baseline), no drop.
+// Tried swap owner/info equality operands (38), reorder ashore/aboard before id decl (37), nested if for owner equality (37); guided_search 37 -> 37.
 WIP_FUNC(0x5774F0)
 void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
 {
