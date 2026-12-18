@@ -1940,3 +1940,23 @@ Result: 3 MATCH (0x576120, 0x514980, 0x452CE0), about 15 kept drops, about 40 fu
   than an rr pick: reusing an existing local (`id = (short)s->f4; g->f100 = id;`) reproduced it, but then the
   rr cursor lags by one for the next statement. pickdiff's "+1 pick" can mean "non-rr pick here AND one more rr
   pick elsewhere"; check the pick after the fixed one before keeping such a form.
+- **Block layout follows the flow graph, not the statement order** (0x5D6140): rewriting an if/else with gotos
+  so the source lists the blocks in exactly the original's order compiled to the same bytes (blk 4). To move a
+  block you must change the graph: a statement written once more on one path (`if (m == 0x28) vis = 0; else if
+  (m == 0x2a) vis = 0; else continue;` gave the 0x28 edge its own copy, blk 4 -> 7). A conditional jump that
+  lands on another path's identical `x = 0; jmp` block is not cross-jumping (only unconditional jumps are
+  candidates, and a 5-byte tail is under the 20-byte cost): look for a source form where both paths reach one
+  statement.
+- **"Shared call + jmp back after the return" = per-arm call + goto to the final return** (0x451440): writing
+  `ff10 = SelectCiv(); goto fwd;` at the end of both other-civ arms (`fwd:` on the final `return Forward(..)`)
+  reproduced the original's layout byte for byte (the own arm falls into the shared call + return, the other
+  arms sit after the `ret` with their own call copy and `jmp` back) except the direction of one cross-jump between
+  the two arms. blk rose 8 -> 26 because every block after the arms shifts, so a closer shape can score worse:
+  look at the diff, not only the number.
+- **A reload from a variable's home in one arm = a CSE temp that held the register** (0x527B60): ralog showed the
+  `sx0 + 23` temp (stored to sx1, reused for `sx2 = sx0 + 23`) colouring eax before sy1; the original reloads sx1
+  from [ebp-4] and gives sy1 eax. `sx2 = sx1` turns the temp into an sx1 web that still gets a register (edi).
+  Find the range that holds the register in ralog before trying spellings.
+- An inlined helper's parameter (`ny = y - 1`) is a named symbol assigned before the body: its lea is scheduled
+  before the body's loads (0x486210). opdump5 showed the SIB operand order was already right, so the remaining
+  diff there is scheduling, not hash order.
