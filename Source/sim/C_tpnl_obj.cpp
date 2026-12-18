@@ -2057,6 +2057,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
 // Tried alias u before b4==0x50 outer block (24), scoped master_08 pointer for b4 test (10),
 // alias u inside b4 block before object_state/hp (24).
+// W13: early u at block/outer start (24), remove u alias (95), guided baseline --force, test alias o (10); drop.
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {
