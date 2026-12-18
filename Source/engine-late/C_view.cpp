@@ -4036,7 +4036,7 @@ extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, ViewPO
 extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 extern "C" int __cdecl abs(int);
 #include "app/C_vt61DDB0.hpp"
-struct ViewSelSub10 { unsigned char Done_526430(); };
+#include "sim/C_cluster_525610.hpp"
 struct ViewSelMove {
     virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
     virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
@@ -4044,7 +4044,7 @@ struct ViewSelMove {
     virtual void s30(); virtual void s34();
     virtual double Move_38(float x, float y, int a3);
     char pad_04[0x10 - 4];
-    ViewSelSub10* f10;            // +0x10
+    C_cluster_525610* f10;            // +0x10
     char pad_14[4];
     C_vt61DDB0* f18;            // +0x18
 };
@@ -4206,7 +4206,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
                 if (s->f18)
                     ok = s->f18->Min_41ABD0();
                 else if (s->f10)
-                    ok = s->f10->Done_526430();
+                    ok = s->f10->MinType_526430();
                 else
                     ok = 1;
                 if (!ok)
