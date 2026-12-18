@@ -29,7 +29,7 @@ C_cluster_5C30C0* C_cluster_5C30C0::Init_5C30C0(int a1)
 // 0x5C30E0..0x5C3140 — C_vt62C5A4 (the tribe score object): node type 100
 // = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C
 // reports state 3); other types go to the base switch 0x5D0820.
-class T5C3100Tech { public: short State_5903AB(short tech); };
+#include "types/sim/T59C600Tech.h"
 // C_vt62C5A4 is declared in C_cluster_5C30C0.hpp.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C30E0)
@@ -47,7 +47,7 @@ MATCH_FUNC(0x5C3100)
 void C_vt62C5A4::Tech_5C3100(ScoreNode5C30C0* n)
 {
     if (owner_C && !n->kind_2e) {
-        if ((*(T5C3100Tech**)((char*)owner_C + 0x102c))->State_5903AB((short)n->amount_20) == 3)
+        if ((*(T59C600Tech**)((char*)owner_C + 0x102c))->M_5903AB((short)n->amount_20) == 3)
             n->kind_2e = 2;
     }
 }
