@@ -23,7 +23,12 @@ public:
     int last_0;                  // +0x00
     unsigned field_4;             // +0x04 last record index
     unsigned count;               // +0x08 bound used by 0x437740
-    char pad_0C[0x10c - 0x0C];
+    int f_c;  // +0xC
+    int f_10;  // +0x10
+    int f_14;  // +0x14
+    int f_18;  // +0x18
+    int f_1c;  // +0x1C
+    char pad_20[0xEC];
     int seqTurn_10c;                // +0x10C
     unsigned char seq_110;      // +0x110
     char pad_111[0x114 - 0x111];
