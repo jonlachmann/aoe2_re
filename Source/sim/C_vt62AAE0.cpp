@@ -1,5 +1,6 @@
 #include "C_vt62AAE0.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
+#include "sim/C_vt62B5A0.hpp"   // TRIBE_Player fields past the RGE_Player's 0x102C
 
 
 // ---- 0x58A780-0x58A9D0: the taunt/chat sound helper (S58A780, at the game
@@ -977,7 +978,7 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
                 goto done;
             }
             C_vt622368* p = w->players_4c[c->a];
-            if (p->stance_16c6[c->b] != st) {
+            if ((char)((C_vt62B5A0*)p)->stance_16c6[c->b] != st) {
                 p->SetStance_5A47A0(c->b, st);
                 g_6645c4X->Notify_40(8, c->a, c->b, c->c, 0);
                 ((C_TribeWorld*)(T62AAE0World*)world_4)->UpdateAllies_5EA9D0();
@@ -1017,7 +1018,7 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         ((C_TribeWorld*)(T62AAE0World*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
         break;
     case 9: {
-        ((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a]->f1bfc = (char)c->b;
+        ((C_vt62B5A0*)((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a])->f_1bfc = (char)c->b;
         S622368List* l = ((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a]->list_78;
         for (int i = 0; i < l->count; i++) {
             S622368Item* u = l->items[i];
@@ -1029,17 +1030,17 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         break;
     }
     case 10:
-        ((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a]->Sub_5A3810(3, g_62aadc);
-        ((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a]->Reveal_5A3F60();
+        ((C_vt62B5A0*)((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
+        ((C_vt62B5A0*)((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a])->Reveal_5A3F60();
         break;
     case 11: {
         C_vt622368* p = ((T58BA90World*)(T62AAE0World*)world_4)->players_4c[c->a];
         switch (c->b) {
         case 1:
-            p->stance_16c4 = (char)c->c;
+            ((C_vt62B5A0*)p)->f_16c4 = (char)c->c;
             break;
         case 2:
-            p->stance_16c5 = (char)c->c;
+            ((C_vt62B5A0*)p)->f_16c5 = (char)c->c;
             break;
         case 3:
             p->f1020 = (unsigned char)c->c;

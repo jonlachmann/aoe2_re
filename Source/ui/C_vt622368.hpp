@@ -398,13 +398,7 @@ public:
     int f1024;                    // +0x1024
     char f1028;                   // +0x1028
     char pad_1029[0x102c - 0x1029];
-    struct EJ_List552* list_102c; // +0x102C build list (0x59FA60 -> 0x590AFF; sim/C_cluster_456360.cpp)
-    char pad_1030[0x16c4 - 0x1030];
-    char stance_16c4;             // +0x16C4
-    char stance_16c5;             // +0x16C5
-    char stance_16c6[9];          // +0x16C6 per-player stance byte (5A47A0)
-    char pad_16cf[0x1bfc - 0x16cf];
-    char f1bfc;                   // +0x1BFC
+    // sizeof 0x102C (RGE_Player); TRIBE_Player (C_vt62B5A0) adds +0x102C.. (build list, stances, ...)
 
     int Get_48F970();                     // 0x48F970 (linker-folded `return field_4`, shared with other classes)
     unsigned char State_4ACD30();  // 0x4ACD30 state 0 playing / 1 won / 2 lost
@@ -414,8 +408,6 @@ public:
     void ResetSelection_4AD530();
     void ResetStance_4AD420(char v);         // player stance reset (58BA90 cmd 5)
     void SetTwo_4ACBA0();               // 58BA90 cmd 8 sync-error path
-    void Sub_5A3810(int a, int b);   // 58BA90 cmd 10
-    void Reveal_5A3F60();               // 58BA90 cmd 10
     void Count_4AEA70(int id, int delta);
     void Count_4AEB80(int id, int delta);
     int M_4AB180(int id);

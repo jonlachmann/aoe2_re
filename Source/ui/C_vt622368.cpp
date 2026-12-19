@@ -2743,12 +2743,13 @@ void C_vt622368::Removed_4AE880(void* obj, int a, int b, int c)
     ((S622368WorldVT*)world_8c)->Removed_118(e->id_4);
 }
 
+#include "sim/C_vt62B5A0.hpp"   // TRIBE_Player: the stance bytes live past RGE_Player's 0x102C
 // 0x5A47A0 — set one player's +0x16C6 stance byte, then map stances 1..5 to
 // the 3/1/0 stance class through 0x4AD450.
 MATCH_FUNC(0x5A47A0)
 void C_vt622368::SetStance_5A47A0(short p, char v)
 {
-    stance_16c6[p] = v;
+    ((C_vt62B5A0*)this)->stance_16c6[p] = v;
     switch ((unsigned char)v) {
     case 1:
     case 2:
