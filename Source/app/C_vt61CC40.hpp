@@ -11,33 +11,12 @@
 class CC40Obj;
 struct CC40HitList;
 
-class C_vt61CC40 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt61CC40_Base
+class C_vt61CC40 : public C_vt61D2C0 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void M_406670(bool a1);                                    // +0x1C (slot 7)
-    virtual void v08(); virtual void v09();
-    virtual char Update_406B70();                                      // +0x28 (slot 10)
-    virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void SetTarget_54(CC40Obj* o);                             // +0x54 (0x409AD0)
-    virtual void SetTarget2_58(CC40Obj* o);                            // +0x58 (0x409B50)
-    virtual void SetState_5C(int s);                                   // +0x5C (0x406830)
+    void M_406670(bool a1);                                    // +0x1C (slot 7)   // slot body (the slot is the base's)
+    char Update_406B70();                                      // +0x28 (slot 10)   // slot body (the slot is the base's)
 
-    short type_04;                // +0x04
-    char pad_06[2];
-    CC40Obj* unit_08;             // +0x08 projectile
-    unsigned char state_0c;       // +0x0C 1 = done, 4 = flying
-    char pad_0d[3];
-    CC40Obj* target_10;           // +0x10
-    CC40Obj* attacker_14;         // +0x14
-    int target_id_18;             // +0x18
-    int target2_id_1c;            // +0x1C
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    float dist_2c;                // +0x2C distance flown
-    char pad_30[0x40 - 0x30];
     float field_40;               // +0x40 direction x
     float field_44;               // +0x44 direction y
     float field_48;               // +0x48 direction z

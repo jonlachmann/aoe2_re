@@ -146,52 +146,20 @@ public:
     T53CD90Action4(T6280B4Unit* unit, float x, float y, float z, int a5, int a6);
 };
 
-class C_vt6280B4 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt6280B4_Base
+class C_vt6280B4 : public C_vt61D2C0 {
 public:
-    virtual void Destroy_00();
-    virtual void Setup_04();
-    virtual void Load_08();
-    virtual void NewList_0C();
-    virtual void Relink_10();
-    virtual void Save_14();
-    virtual void Type_18();
-    virtual void Activate_53CD50(unsigned char on); // +0x1C
-    virtual void Validate_20();
-    virtual void Validate2_24();
-    virtual unsigned char Update_53CF70();        // +0x28
-    virtual int Stop_53D750();                   // +0x2C
-    virtual int MoveTo_53D790(T6280B4Target* t, float x, float y, float z); // +0x30
-    virtual int Work_53D7F0(T6280B4Target* t, float x, float y, float z); // +0x34
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void RemapTask_40();
-    virtual void RemapTask2_44();
-    virtual void StateName_48();
-    virtual void GetTarget_4C();
-    virtual void GetTarget2_50();
-    virtual void SetTarget_54(T6280B4Target* t);       // +0x54: 0x409AD0 set target
-    virtual void SetTarget2_58();
-    virtual void SetState_53CD90(unsigned char s); // +0x5C
+    void Activate_53CD50(unsigned char on); // +0x1C   // slot body (the slot is the base's)
+    unsigned char Update_53CF70();        // +0x28   // slot body (the slot is the base's)
+    int Stop_53D750();                   // +0x2C   // slot body (the slot is the base's)
+    int MoveTo_53D790(T6280B4Target* t, float x, float y, float z); // +0x30   // slot body (the slot is the base's)
+    int Work_53D7F0(T6280B4Target* t, float x, float y, float z); // +0x34   // slot body (the slot is the base's)
+    void SetState_53CD90(unsigned char s); // +0x5C   // slot body (the slot is the base's)
 
     int PickEnemy_53D0E0();               // find the next target (948 bytes)
     void M_53D4A0(int a1);
 
     // +0x00 vtable
-    short type_04;                // +4
-    char pad_6[0x2];
-    T6280B4Unit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T6280B4Target* target_10;     // +0x10
-    char pad_14[0x20 - 0x14];
-    float x_20;                   // +0x20
-    float y_24;                   // +0x24
-    float z_28;                   // +0x28
-    float speed_2c;               // +0x2C
-    T6280B4Owner* owner_30;       // +0x30
-    T6280B4ActionList* actions_34; // +0x34
-    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
-    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     C_vt6280B4* Init_53CC60(int a1, int a2);
     C_vt6280B4* Init_53CD00(int a1, T6280B4Owner* a2, float x, float y, float z);
 };

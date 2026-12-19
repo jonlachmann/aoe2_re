@@ -126,18 +126,18 @@ void C_vt61CC40::M_406670(bool a1)
 {
     if (a1)
     {
-        if (this->target_10 == 0)
+        if (((CC40Obj*)this->target_10) == 0)
         {
-            if (*(int*)&this->field_20 == (int)0xbf800000 || *(int*)&this->field_24 == (int)0xbf800000)
+            if (*(int*)&this->targetX_20 == (int)0xbf800000 || *(int*)&this->targetY_24 == (int)0xbf800000)
             {
-                SetState_5C(1);
+                SetState_4015F0(1);
                 return;
             }
         }
-        SetState_5C(3);
+        SetState_4015F0(3);
     }
     else
-        SetState_5C(4);
+        SetState_4015F0(4);
 }
 #ifndef MATCHED_NATIVE
 // 0x4066B0 — aim point: the stored point, scattered by a random offset that
@@ -173,27 +173,27 @@ struct U4066B0 {
 MATCH_FUNC(0x4066B0)
 void C_vt61CC40::GetAim_4066B0(float* x, float* y, float* z)
 {
-    *x = this->field_20;
-    *y = this->field_24;
-    *z = this->field_28;
-    U4066B0* u = (U4066B0*)this->unit_08;
+    *x = this->targetX_20;
+    *y = this->targetY_24;
+    *z = this->targetZ_28;
+    U4066B0* u = (U4066B0*)this->actor_08;
     float dx = *x - u->field_38;
     float dy = *y - u->field_3c;
     float dist = (float)sqrt(dx * dx + dy * dy);
     float spread;
     int acc;
-    if (((U4066B0*)this->attacker_14) != 0)
+    if (((U4066B0*)this->target2_14) != 0)
     {
-        spread = ((U4066B0*)this->attacker_14)->master_08->field_168;
-        acc = ((U4066B0*)this->attacker_14)->master_08->field_146;
+        spread = ((U4066B0*)this->target2_14)->master_08->field_168;
+        acc = ((U4066B0*)this->target2_14)->master_08->field_146;
     }
     else
     {
         acc = u->master_08->field_146;
         spread = u->master_08->field_168;
     }
-    if (((U4066B0*)this->attacker_14) != 0 && ((U4066B0*)this->target_10) != 0 &&
-        ((U4066B0*)this->attacker_14)->master_08->field_16 == 0x36)
+    if (((U4066B0*)this->target2_14) != 0 && ((U4066B0*)this->target_10) != 0 &&
+        ((U4066B0*)this->target2_14)->master_08->field_16 == 0x36)
     {
         M4066B0* m = ((U4066B0*)this->target_10)->master_08;
         if (m->field_34 < 1.0f)
@@ -207,7 +207,7 @@ void C_vt61CC40::GetAim_4066B0(float* x, float* y, float* z)
     {
         if (!this->mode_58)
             this->mode_58 = 1;
-        u = (U4066B0*)this->unit_08;
+        u = (U4066B0*)this->actor_08;
         double k0 = spread * dist;
         int n = u->field_164;
         if (n > 0)
@@ -305,24 +305,24 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
     state_0c = s;
     switch (s) {
     case 1:
-        ((U406830*)unit_08)->Stop_74();
+        ((U406830*)actor_08)->Stop_74();
         break;
     case 3: {
         float x, y, z;
         ((C_vt61CC40*)this)->GetAim_4066B0(&x, &y, &z);
-        U406830* u = (U406830*)unit_08;
+        U406830* u = (U406830*)actor_08;
         float dx = x - u->x_38;
         float dy = y - u->y_3c;
         float dz = z - u->z_40;
         float dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
         field_54 = dist;
-        if (u->master_08->lead_16d == 1 && target_10 != 0 && ((T406830*)target_10)->Speed_110() > 0.0) {
+        if (u->master_08->lead_16d == 1 && ((CC40Obj*)target_10) != 0 && ((T406830*)target_10)->Speed_110() > 0.0) {
             float speed = ((T406830*)target_10)->Speed_110();
             if (speed > 1.15f)
                 speed = 1.15f;
             float vx = (float)cos(((T406830*)target_10)->Heading_114()) * speed;
             double vy = (float)sin(((T406830*)target_10)->Heading_114()) * speed;
-            M406830* m = ((U406830*)unit_08)->master_08;
+            M406830* m = ((U406830*)actor_08)->master_08;
             double nx = vx + dx;
             double ny = vy;
             ny += dy;
@@ -335,20 +335,20 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
                 dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
             }
         }
-        U406830* v = (U406830*)unit_08;
+        U406830* v = (U406830*)actor_08;
         switch (v->master_08->arc_16c) {
         case 0:
             field_40 = dx / dist;
             field_44 = dy / dist;
             field_48 = dz / dist;
             v->Face_C0((float)atan2(field_44, field_40));
-            dist_2c = 0;
+            timer_2C = 0;
             break;
         case 1:
-            SetState_5C(4);
+            SetState_4015F0(4);
             break;
         case 2:
-            SetState_5C(4);
+            SetState_4015F0(4);
             break;
         case 3:
             field_40 = dx;
@@ -357,7 +357,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
             v->Face_C0((float)atan2(dy, dx));
             break;
         }
-        v = (U406830*)unit_08;
+        v = (U406830*)actor_08;
         M406830* m = v->master_08;
         if (m->arc_174 != 0.0f) {
             double ht = (m->speed_c4 > 0.0f ? dist / m->speed_c4 : 0.0f) * 0.5f;
@@ -372,7 +372,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         if (sp->frames_5e > 1 && (sp->flags_70 & 1) != 1)
             v->gfx_18->SetFrame_1C(sp, (int)((float)atan2(v->master_08->speed_c4,
                                          (field_48 + field_4c) * 0.5f) * sp->frames_5e * g_61cca4));
-        SetState_5C(4);
+        SetState_4015F0(4);
         break;
     }
     }
@@ -520,26 +520,26 @@ char C_vt61CC40::Update_406B70()
     float dx = 0.0f;
     float dy = 0.0f;
     float dz = 0.0f;
-    float t = unit_08->owner_0c->world_8c->time_a8;
-    float step = t * unit_08->master_08->speed_c4;
-    float ox = unit_08->x_38;
-    float oy = unit_08->y_3c;
-    float oz = unit_08->z_40;
-    if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(target_id_18))
-        SetTarget_54(0);
-    if (target2_id_1c != -1 && !unit_08->owner_0c->world_8c->Get_5EA420(target2_id_1c))
-        SetTarget2_58(0);
-    if (target_10 && target_10->M_52AD50())
-        SetTarget_54(0);
-    if (attacker_14 && attacker_14->M_52AD50()) {
-        unit_08->MakePrivateMaster_488030(attacker_14);
-        SetTarget2_58(0);
+    float t = ((CC40Obj*)actor_08)->owner_0c->world_8c->time_a8;
+    float step = t * ((CC40Obj*)actor_08)->master_08->speed_c4;
+    float ox = ((CC40Obj*)actor_08)->x_38;
+    float oy = ((CC40Obj*)actor_08)->y_3c;
+    float oz = ((CC40Obj*)actor_08)->z_40;
+    if (targetId_18 != -1 && !((CC40Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18))
+        SetTarget_402960(0);
+    if (target2Id_1C != -1 && !((CC40Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(target2Id_1C))
+        SetTarget2_409B50(0);
+    if (target_10 && ((CC40Obj*)target_10)->M_52AD50())
+        SetTarget_402960(0);
+    if (target2_14 && ((CC40Obj*)target2_14)->M_52AD50()) {
+        ((CC40Obj*)actor_08)->MakePrivateMaster_488030(((CC40Obj*)target2_14));
+        SetTarget2_409B50(0);
     }
     switch (state_0c) {
     case 1:
         return 1;
     case 4: {
-        unsigned char arc = unit_08->master_08->b16c;
+        unsigned char arc = ((CC40Obj*)actor_08)->master_08->b16c;
         if (arc != 0) {
             if (arc == 3) {
                 dx = field_40;
@@ -551,38 +551,38 @@ char C_vt61CC40::Update_406B70()
             dx = step * field_40;
             dy = step * field_44;
             dz = step * field_48;
-            dist_2c += step;
+            timer_2C += step;
             field_54 -= step;
-            if (dist_2c >= unit_08->range_170)
-                SetState_5C(1);
+            if (timer_2C >= ((CC40Obj*)actor_08)->range_170)
+                SetState_4015F0(1);
         }
-        if (unit_08->master_08->f174 != 0.0f) {
+        if (((CC40Obj*)actor_08)->master_08->f174 != 0.0f) {
             float a = t * field_50;
             dz += (a * 0.5f + field_4c) * t;
             field_4c += a;
         }
-        unit_08->M_48D440(dx, dy, dz);
-        CC40Sprite* s = unit_08->sprite_10;
+        ((CC40Obj*)actor_08)->M_48D440(dx, dy, dz);
+        CC40Sprite* s = ((CC40Obj*)actor_08)->sprite_10;
         if (s->frames_5e > 1 && (s->flags_70 & 1) != 1) {
-            unit_08->gfx_18->SetFrame_1C(s, (int)((float)atan2(unit_08->master_08->b16c == 0 ? step : sqrt(dy * dy + dx * dx),
+            ((CC40Obj*)actor_08)->gfx_18->SetFrame_1C(s, (int)((float)atan2(((CC40Obj*)actor_08)->master_08->b16c == 0 ? step : sqrt(dy * dy + dx * dx),
                                                          dz * 0.5f) * s->frames_5e * g_61cca4));
         }
         if (field_54 > 0.1f)
-            unit_08->b174 = 1;
+            ((CC40Obj*)actor_08)->b174 = 1;
         else
-            unit_08->b174 = 0;
-        char hit = unit_08->Move_487DE0();
-        unsigned char arc2 = unit_08->master_08->b16c;
+            ((CC40Obj*)actor_08)->b174 = 0;
+        char hit = ((CC40Obj*)actor_08)->Move_487DE0();
+        unsigned char arc2 = ((CC40Obj*)actor_08)->master_08->b16c;
         if (arc2 > 2) {
             if (arc2 == 3) {
-            if (attacker_14)
-                attacker_14->V_33C(target_10, attacker_14, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 1.0f);
+            if (target2_14)
+                ((CC40Obj*)target2_14)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
             else
-                unit_08->V_33C(target_10, unit_08, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 1.0f);
-            SetState_5C(1);
+                ((CC40Obj*)actor_08)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+            SetState_4015F0(1);
             }
         } else {
-            CC40HitList* list = unit_08->LineHits_487E90(ox, oy, oz);
+            CC40HitList* list = ((CC40Obj*)actor_08)->LineHits_487E90(ox, oy, oz);
             if (list) {
                 for (CC40Node* n = list->head; n && state_0c != 1; n = n->next) {
                     if (hits_5c && hits_5c->head) {
@@ -592,64 +592,64 @@ char C_vt61CC40::Update_406B70()
                     }
                     switch (mode_58) {
                     case 2:
-                        if (attacker_14) {
-                            if (n->obj == attacker_14)
+                        if (target2_14) {
+                            if (n->obj == ((CC40Obj*)target2_14))
                                 break;
-                            if (n->obj->owner_0c != unit_08->owner_0c && n->obj->owner_0c->id_9c)
-                                attacker_14->V_33C(n->obj, attacker_14, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 1.0f);
+                            if (n->obj->owner_0c != ((CC40Obj*)actor_08)->owner_0c && n->obj->owner_0c->id_9c)
+                                ((CC40Obj*)target2_14)->V_33C(n->obj, ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
                             else
-                                attacker_14->V_330(unit_08->x_38, unit_08->y_3c, unit_08->z_40, attacker_14, 0, 0);
-                            if (!unit_08->master_08->b16f)
-                                SetState_5C(1);
+                                ((CC40Obj*)target2_14)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)target2_14), 0, 0);
+                            if (!((CC40Obj*)actor_08)->master_08->b16f)
+                                SetState_4015F0(1);
                         } else {
-                            if (n->obj->owner_0c != unit_08->owner_0c && n->obj->owner_0c->id_9c)
-                                unit_08->V_33C(n->obj, unit_08, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 1.0f);
+                            if (n->obj->owner_0c != ((CC40Obj*)actor_08)->owner_0c && n->obj->owner_0c->id_9c)
+                                ((CC40Obj*)actor_08)->V_33C(n->obj, ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
                             else
-                                unit_08->V_330(unit_08->x_38, unit_08->y_3c, unit_08->z_40, unit_08, 0, 0);
-                            if (!unit_08->master_08->b16f)
-                                SetState_5C(1);
+                                ((CC40Obj*)actor_08)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)actor_08), 0, 0);
+                            if (!((CC40Obj*)actor_08)->master_08->b16f)
+                                SetState_4015F0(1);
                         }
                         break;
                     case 1: {
-                        if (n->obj->owner_0c == unit_08->owner_0c)
+                        if (n->obj->owner_0c == ((CC40Obj*)actor_08)->owner_0c)
                             break;
                         if (n->obj->master_08->type_04 == 0x3c)
                             break;
-                        if (unit_08->owner_0c->IsAlly_1C(n->obj->owner_0c->id_9c))
+                        if (((CC40Obj*)actor_08)->owner_0c->IsAlly_1C(n->obj->owner_0c->id_9c))
                             break;
                         CC40Obj* o = n->obj;
-                        if (target_10 != o && o->owner_0c->id_9c == 0)
+                        if (((CC40Obj*)target_10) != o && o->owner_0c->id_9c == 0)
                             break;
-                        if (target_10 != o && unit_08->master_08->b13c > o->master_08->b93)
+                        if (((CC40Obj*)target_10) != o && ((CC40Obj*)actor_08)->master_08->b13c > o->master_08->b93)
                             break;
                         float k;
-                        if (target_10 == o)
+                        if (((CC40Obj*)target_10) == o)
                             k = 1.0f;
                         else
                             k = 0.5f;
-                        if (attacker_14)
-                            attacker_14->V_33C(n->obj, attacker_14, unit_08->x_38, unit_08->y_3c, unit_08->z_40, k);
+                        if (target2_14)
+                            ((CC40Obj*)target2_14)->V_33C(n->obj, ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, k);
                         else
-                            unit_08->V_33C(n->obj, unit_08, unit_08->x_38, unit_08->y_3c, unit_08->z_40, k);
-                        if (!unit_08->master_08->b16f) {
-                            SetState_5C(1);
+                            ((CC40Obj*)actor_08)->V_33C(n->obj, ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, k);
+                        if (!((CC40Obj*)actor_08)->master_08->b16f) {
+                            SetState_4015F0(1);
                             break;
                         }
-                        if (unit_08->master_08->sprite_20)
-                            unit_08->owner_0c->world_8c->effects_70->Add_524420(unit_08->master_08->sprite_20,
-                                unit_08->x_38, unit_08->y_3c, unit_08->z_40, unit_08->player_35, 0, -1);
-                        if (n->obj == target_10 && unit_08->master_08->b13c > n->obj->master_08->b93)
-                            SetState_5C(1);
+                        if (((CC40Obj*)actor_08)->master_08->sprite_20)
+                            ((CC40Obj*)actor_08)->owner_0c->world_8c->effects_70->Add_524420(((CC40Obj*)actor_08)->master_08->sprite_20,
+                                ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)actor_08)->player_35, 0, -1);
+                        if (n->obj == ((CC40Obj*)target_10) && ((CC40Obj*)actor_08)->master_08->b13c > n->obj->master_08->b93)
+                            SetState_4015F0(1);
                         break;
                     }
                     case 0:
-                        if (n->obj == target_10) {
-                            if (attacker_14)
-                                attacker_14->V_33C(target_10, attacker_14, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 1.0f);
+                        if (n->obj == ((CC40Obj*)target_10)) {
+                            if (target2_14)
+                                ((CC40Obj*)target2_14)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
                             else
-                                unit_08->V_33C(target_10, unit_08, unit_08->x_38, unit_08->y_3c, unit_08->z_40, 1.0f);
-                            if (!unit_08->master_08->b16f)
-                                SetState_5C(1);
+                                ((CC40Obj*)actor_08)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                            if (!((CC40Obj*)actor_08)->master_08->b16f)
+                                SetState_4015F0(1);
                         }
                         break;
                     }
@@ -660,7 +660,7 @@ char C_vt61CC40::Update_406B70()
             }
         }
         if (hit && state_0c != 1) {
-            CC40Obj* tg = target_10;
+            CC40Obj* tg = ((CC40Obj*)target_10);
             if (tg) {
                 char found = 0;
                 if (hits_5c && hits_5c->head) {
@@ -669,34 +669,34 @@ char C_vt61CC40::Update_406B70()
                             found = 1;
                 }
                 if (!found) {
-                    unsigned char m = unit_08->master_08->b16e;
-                    if (m == 0 || m == 2 || (m == 1 && unit_08->owner_0c != tg->owner_0c)) {
-                        float ux = unit_08->x_38;
-                        float uy = unit_08->y_3c;
+                    unsigned char m = ((CC40Obj*)actor_08)->master_08->b16e;
+                    if (m == 0 || m == 2 || (m == 1 && ((CC40Obj*)actor_08)->owner_0c != tg->owner_0c)) {
+                        float ux = ((CC40Obj*)actor_08)->x_38;
+                        float uy = ((CC40Obj*)actor_08)->y_3c;
                         float ddx = ux - tg->x_38;
                         float ddy = uy - tg->y_3c;
                         if (ddx < 0.0f)
                             ddx = -ddx;
                         if (ddy < 0.0f)
                             ddy = -ddy;
-                        if (ddx < tg->master_08->f34 + unit_08->master_08->f34 &&
-                            ddy < tg->master_08->f38 + unit_08->master_08->f38) {
-                            if (attacker_14)
-                                attacker_14->V_33C(tg, attacker_14, ux, uy, unit_08->z_40, 1.0f);
+                        if (ddx < tg->master_08->f34 + ((CC40Obj*)actor_08)->master_08->f34 &&
+                            ddy < tg->master_08->f38 + ((CC40Obj*)actor_08)->master_08->f38) {
+                            if (target2_14)
+                                ((CC40Obj*)target2_14)->V_33C(tg, ((CC40Obj*)target2_14), ux, uy, ((CC40Obj*)actor_08)->z_40, 1.0f);
                             else
-                                unit_08->V_33C(tg, unit_08, ux, uy, unit_08->z_40, 1.0f);
-                            SetState_5C(1);
+                                ((CC40Obj*)actor_08)->V_33C(tg, ((CC40Obj*)actor_08), ux, uy, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                            SetState_4015F0(1);
                         }
                     }
                 }
             }
             if (state_0c != 1) {
-                if (attacker_14)
-                    attacker_14->V_330(unit_08->x_38, unit_08->y_3c, unit_08->z_40, attacker_14, 0, 0);
+                if (target2_14)
+                    ((CC40Obj*)target2_14)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)target2_14), 0, 0);
                 else
-                    unit_08->V_330(unit_08->x_38, unit_08->y_3c, unit_08->z_40, unit_08, 0, 0);
-                SetState_5C(1);
-                unit_08->V_70();
+                    ((CC40Obj*)actor_08)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)actor_08), 0, 0);
+                SetState_4015F0(1);
+                ((CC40Obj*)actor_08)->V_70();
             }
         }
         break;

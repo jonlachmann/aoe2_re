@@ -41,8 +41,8 @@ C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;
-    this->type_04 = 0x15;
-    this->field_30 = (T406330Node*)a2;
+    this->actionType_04 = 0x15;
+    this->task_30 = (TMasterActEntry*)((T406330Node*)a2);
     *(float*)&this->field_40 = 120.0f;
     return this;
 }
@@ -63,10 +63,10 @@ public:
 MATCH_FUNC(0x406300)
 void C_vt61CB58::Start_406300(char a1)
 {
-    M_406330(6);
-    short id = ((V406300Obj*)field_30)->id_14;
-    if (id >= 0 && ((V406300Unit*)field_08)->id_4c != id)
-        ((V406300Unit*)field_08)->SetId_88(id, 0);
+    SetState_4015F0(6);
+    short id = ((V406300Obj*)task_30)->id_14;
+    if (id >= 0 && ((V406300Unit*)actor_08)->id_4c != id)
+        ((V406300Unit*)actor_08)->SetId_88(id, 0);
 }
 
 // 0x406380 — slot: state 1 is done; state 6 works the target at the unit's
@@ -119,26 +119,26 @@ struct D406380 {
 MATCH_FUNC(0x406380)
 char C_vt61CB58::Update_406380()
 {
-    switch ((*(unsigned char*)&field_0c)) {
+    switch ((*(unsigned char*)&state_0c)) {
     case 1:
         return 1;
     case 6:
-        if ((*(float*)&field_2c) <= 0.0 && (*(float*)&field_40) > 0.0) {
-            if ((*(U406380 **)&field_08)->field_44 > 0.0)
+        if ((*(float*)&timer_2C) <= 0.0 && (*(float*)&field_40) > 0.0) {
+            if ((*(U406380 **)&actor_08)->field_44 > 0.0)
                 break;
-            (*(U406380 **)&field_08)->V_74();
+            (*(U406380 **)&actor_08)->V_74();
             return 0;
         }
         {
-            U406380* u = (*(U406380 **)&field_08);
-            D406380* d = (*(D406380 **)&field_30);
+            U406380* u = (*(U406380 **)&actor_08);
+            D406380* d = (*(D406380 **)&task_30);
             float rate = u->owner_0c->field_8c->rate_a8 * u->master_08->field_104 * d->field_1c;
             float before = u->field_44;
             if (d->field_30 != 0)
                 u->owner_0c->V_78(d->field_14, rate, 0);
             else
                 u->V_8C(rate, 1, 1);
-            (*(float*)&field_2c) -= (*(U406380 **)&field_08)->field_44 - before;
+            (*(float*)&timer_2C) -= (*(U406380 **)&actor_08)->field_44 - before;
         }
         break;
     }

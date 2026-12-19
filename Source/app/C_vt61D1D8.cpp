@@ -14,7 +14,7 @@ C_vt61D1D8* C_vt61D1D8::Init_408ED0(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61D1D8;
-    this->type_04 = 0xc;
+    this->actionType_04 = 0xc;
     return this;
 }
 
@@ -25,12 +25,12 @@ MATCH_FUNC(0x408F00)
 C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->obj_30 = (T4093F0*)a2;
+    this->task_30 = (TMasterActEntry*)((T4093F0*)a2);
     *(void**)this = &g_vt_61D1D8f;
-    this->type_04 = 0xc;
-    this->x_20 = a3;
-    this->y_24 = a4;
-    this->z_28 = a5;
+    this->actionType_04 = 0xc;
+    this->targetX_20 = a3;
+    this->targetY_24 = a4;
+    this->targetZ_28 = a5;
     return this;
 }
 
@@ -48,12 +48,12 @@ MATCH_FUNC(0x408F40)
 void C_vt61D1D8::Start_408F40(char a1)
 {
     if (a1) {
-        if (x_20 >= 0.0f && y_24 >= 0.0f)
-            SetState_408F90(0xb);
+        if (targetX_20 >= 0.0f && targetY_24 >= 0.0f)
+            SetState_4015F0(0xb);
         else
-            SetState_408F90(2);
+            SetState_4015F0(2);
     } else {
-        SetState_408F90(2);
+        SetState_4015F0(2);
     }
 }
 
@@ -81,26 +81,26 @@ struct O408F90 { char pad_00[0x34]; int field_34; };
 MATCH_FUNC(0x408F90)
 void C_vt61D1D8::SetState_408F90(unsigned char st)
 {
-    list_34->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = st;
     switch (st) {
     case 4:
     case 11: {
         N408F90* a;
-        if (obj_30)
-            a = new N408F90(unit_08, x_20, y_24, z_28, 0.3f, ((O408F90*)obj_30)->field_34);
+        if (task_30)
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((O408F90*)task_30)->field_34);
         else
-            a = new N408F90(unit_08, x_20, y_24, z_28, 0.3f, ((U408F90*)unit_08)->master_08->field_18);
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((U408F90*)actor_08)->master_08->field_18);
         if (a == 0) {
-            SetState_408F90(2);
+            SetState_4015F0(2);
             return;
         }
-        list_34->Prepend_405F00((int)a);
+        subActions_34->Prepend_405F00((int)a);
         a->SetByte_409E10(1);
         return;
     }
     case 2:
-        ((U408F90*)unit_08)->V_40(((U408F90*)unit_08)->master_08->field_18);
+        ((U408F90*)actor_08)->V_40(((U408F90*)actor_08)->master_08->field_18);
         return;
     }
 }
@@ -149,48 +149,48 @@ char C_vt61D1D8::Update_4090D0()
 {
     switch (state_0c) {
     case 11: {
-        unsigned char r = ((L4090D0*)list_34)->Poll_10();
+        unsigned char r = ((L4090D0*)subActions_34)->Poll_10();
         if (r > 0 && r <= 5)
-            SetState_408F90(2);
+            SetState_4015F0(2);
         break;
     }
     case 4: {
-        unsigned char r = ((L4090D0*)list_34)->Poll_10();
+        unsigned char r = ((L4090D0*)subActions_34)->Poll_10();
         if (r > 0 && r <= 5) {
-            SetState_408F90(6);
+            SetState_4015F0(6);
             return 0;
         }
         break;
     }
     case 6: {
         int zone = M_409560();
-        if (zone == -1 || ((U4090D0*)unit_08)->M_52BF20(zone, 2.0f)) {
-            if (((U4090D0*)unit_08)->field_24 && ((U4090D0*)unit_08)->field_24->count_4 > 0) {
+        if (zone == -1 || ((U4090D0*)actor_08)->M_52BF20(zone, 2.0f)) {
+            if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0) {
                 if (Reached_4093F0()) {
-                    if (((U4090D0*)unit_08)->M_52B840(M_409560())) {
-                        if (((U4090D0*)unit_08)->field_24 && ((U4090D0*)unit_08)->field_24->count_4 > 0)
-                            ((U4090D0*)unit_08)->owner_0c->Notify_11C(((U4090D0*)unit_08)->id_04, ((U4090D0*)unit_08)->id_04, 0x206, 0x266, 0, 0);
+                    if (((U4090D0*)actor_08)->M_52B840(M_409560())) {
+                        if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0)
+                            ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x206, 0x266, 0, 0);
                     } else
-                        ((U4090D0*)unit_08)->owner_0c->Notify_11C(((U4090D0*)unit_08)->id_04, ((U4090D0*)unit_08)->id_04, 0x207, 0x266, 0, 0);
+                        ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    Map4090D0* map = ((U4090D0*)unit_08)->owner_0c->world_8c->map_34;
-                    if (x_20 == -1.0f ||
-                        (map->M_481740((int)x_20, (int)y_24) != 1 &&
-                         map->M_481740((int)x_20, (int)y_24) != 0x16 &&
-                         map->M_481740((int)x_20, (int)y_24) != 0x17))
-                        ((U4090D0*)unit_08)->owner_0c->Notify_11C(((U4090D0*)unit_08)->id_04, ((U4090D0*)unit_08)->id_04, 0x207, 0x266, 0, 0);
+                    Map4090D0* map = ((U4090D0*)actor_08)->owner_0c->world_8c->map_34;
+                    if (targetX_20 == -1.0f ||
+                        (map->M_481740((int)targetX_20, (int)targetY_24) != 1 &&
+                         map->M_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
+                         map->M_481740((int)targetX_20, (int)targetY_24) != 0x17))
+                        ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 }
             }
         } else
-            ((U4090D0*)unit_08)->owner_0c->Notify_11C(((U4090D0*)unit_08)->id_04, ((U4090D0*)unit_08)->id_04, 0x207, 0x266, 0, 0);
-        SetState_408F90(2);
+            ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+        SetState_4015F0(2);
         return 0;
     }
     case 1:
         return 1;
     case 13:
-        ((U4090D0*)unit_08)->Notify_170(((U4090D0*)unit_08)->id_04, ((U4090D0*)unit_08)->id_04, 0x1f9, 0x266, 0, 0);
-        SetState_408F90(2);
+        ((U4090D0*)actor_08)->Notify_170(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x1f9, 0x266, 0, 0);
+        SetState_4015F0(2);
         return 3;
     }
     return 0;
@@ -201,11 +201,11 @@ char C_vt61D1D8::Update_4090D0()
 MATCH_FUNC(0x4092B0)
 int C_vt61D1D8::SetPoint_4092B0(int a1, float x, float y, float z)
 {
-    x_20 = x;
-    y_24 = y;
-    field_1c = 0;
-    z_28 = z;
-    SetState_408F90(0xb);
+    targetX_20 = x;
+    targetY_24 = y;
+    target2Id_1C = 0;
+    targetZ_28 = z;
+    SetState_4015F0(0xb);
     return 1;
 }
 
@@ -215,25 +215,25 @@ int C_vt61D1D8::SetPoint_4092B0(int a1, float x, float y, float z)
 MATCH_FUNC(0x4092E0)
 int C_vt61D1D8::MoveTo_4092E0(void* unit, float x, float y, float z)
 {
-    field_1c = 1;
-    int zone = ((V61D1D8Unit*)unit_08)->Zone_52BDB0((int)x, (int)y);
-    float d = ((V61D1D8Unit*)unit_08)->Dist_52B510(x, y, ((V61D1D8Unit*)unit_08)->field_40);
-    if (zone != -1 && ((V61D1D8Unit*)unit_08)->M_52BF20(zone, 2.0f) == 1 && d <= 2.0f) {
-        x_20 = x;
-        y_24 = y;
-        z_28 = z;
-        SetState_408F90(6);
+    target2Id_1C = 1;
+    int zone = ((V61D1D8Unit*)actor_08)->Zone_52BDB0((int)x, (int)y);
+    float d = ((V61D1D8Unit*)actor_08)->Dist_52B510(x, y, ((V61D1D8Unit*)actor_08)->field_40);
+    if (zone != -1 && ((V61D1D8Unit*)actor_08)->M_52BF20(zone, 2.0f) == 1 && d <= 2.0f) {
+        targetX_20 = x;
+        targetY_24 = y;
+        targetZ_28 = z;
+        SetState_4015F0(6);
         return 1;
     }
     if (x < 0.0 || y < 0.0)
         return 1;
-    x_20 = x;
-    y_24 = y;
-    z_28 = z;
-    if (unit != unit_08)
-        SetState_408F90(0xb);
+    targetX_20 = x;
+    targetY_24 = y;
+    targetZ_28 = z;
+    if (unit != actor_08)
+        SetState_4015F0(0xb);
     else
-        SetState_408F90(4);
+        SetState_4015F0(4);
     return 1;
 }
 
@@ -264,9 +264,9 @@ struct T4093F0 { char pad_00[0xe]; short field_0e; };
 MATCH_FUNC(0x4093F0)
 int C_vt61D1D8::Reached_4093F0()
 {
-    if (obj_30 && obj_30->field_0e == -1)
+    if (task_30 && ((T4093F0*)task_30)->field_0e == -1)
         return 1;
-    U4093F0* u = unit_08;
+    U4093F0* u = ((U4093F0*)actor_08);
     M4093F0* m = u->master_08;
     int x0 = (int)(u->x_38 - m->size_34 - 2.0f);
     int y0 = (int)(u->y_3c - m->size_38 - 2.0f);
@@ -282,12 +282,12 @@ int C_vt61D1D8::Reached_4093F0()
     if (y1 >= map->h_0c)
         y1 = map->h_0c - 1;
     int zone = M_409560();
-    if (x_20 != -1.0f)
-        zone = unit_08->Zone_52BDB0((int)x_20, (int)y_24);
+    if (targetX_20 != -1.0f)
+        zone = ((U4093F0*)actor_08)->Zone_52BDB0((int)targetX_20, (int)targetY_24);
     for (int y = y0; y <= y1; y++) {
         for (int x = x0; x <= x1; x++) {
             if (zone != -1) {
-                if (unit_08->Zone_52BDB0(x, y) == zone)
+                if (((U4093F0*)actor_08)->Zone_52BDB0(x, y) == zone)
                     return 1;
             } else {
                 if (map->M_481740(x, y) == 2)

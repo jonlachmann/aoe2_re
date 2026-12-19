@@ -36,46 +36,11 @@ public:
     void Prepend_405F00(T61C800Move* a);
 };
 
-class C_vt61C800 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt61C800_Base
+class C_vt61C800 : public C_vt61D2C0 {
 public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual char Update_28();                                       // slot +0x28 (0x403BD0)
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual int M_403C90(float unused, float a1, float a2, float a3);  // slot +0x34
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void M_54(int v);                                        // +0x54
-    virtual void M_58(int v);                                        // +0x58
-    virtual void Vat_5C(int v);                                      // +0x5C set state (0x403A40)
+    int M_403C90(float unused, float a1, float a2, float a3);  // slot +0x34   // slot body (the slot is the base's)
 
-    short type_04;                // +0x04 action type (4)
-    char pad_06[2];
-    C_vt627094* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[0x20 - 0x0d];
-    float targetX_20;               // +0x20
-    float targetY_24;               // +0x24
-    float targetZ_28;               // +0x28
-    char pad_2c[4];
-    T61C800Target* target_30;     // +0x30
-    T61C800List* subActions_34;         // +0x34
-    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
-    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
 
     C_vt61C800* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
     C_vt61C800* Init_4039E0(int a1, int a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
