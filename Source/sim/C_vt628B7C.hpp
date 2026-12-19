@@ -38,22 +38,7 @@ public:
     float Attr_5A5AD0(int id, int a2);
     void Release_59FA00(short id);
 };
-class T628B7CUnit {
-public:
-    T628B7C_PAD4(a) T628B7C_PAD4(b) T628B7C_PAD4(c) T628B7C_PAD4(d)
-    T628B7C_PAD4(e) T628B7C_PAD4(f) T628B7C_PAD4(g) T628B7C_PAD4(h)
-    T628B7C_PAD4(i) T628B7C_PAD4(j) T628B7C_PAD4(k) T628B7C_PAD4(l)
-    T628B7C_PAD4(m) T628B7C_PAD4(n) T628B7C_PAD4(o) T628B7C_PAD4(p)
-    T628B7C_PAD4(q) T628B7C_PAD4(r) T628B7C_PAD4(s) T628B7C_PAD4(t)
-    T628B7C_PAD4(u) T628B7C_PAD4(v) T628B7C_PAD4(w)
-    virtual void M_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
-    int id_04;                    // +0x04
-    C_vt620C7C* master_08;     // +0x08
-    T628B7CPlayer* owner_0c;      // +0x0C
-    char pad_10[0x48 - 0x10];
-    unsigned char state_48;       // +0x48
-    void* Get_52BDA0();
-};
+#include "app/C_vt61CE24.hpp"   // folded: U403FC0, T628B7CUnit, T54B2B0Obj, T53FE60Obj
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628B7C_Base
 class C_vt628B7C : public C_vt61D2C0 {
