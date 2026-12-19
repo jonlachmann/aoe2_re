@@ -485,9 +485,9 @@ int TB5Tech::CanAfford_590AFF(short id, short* miss, int sub40, int sub50)
                 avail = field_0c->attrs[k];
                 if (k == 0 || k == 1 || k == 2 || k == 3) {
                     if (sub40)
-                        avail = avail - ((C_vt62B5A0*)field_0c)->Get40_4AEC90(k);
+                        avail = avail - field_0c->Get40_4AEC90(k);
                     if (sub50)
-                        avail = avail - ((C_vt62B5A0*)field_0c)->Get50_4AECC0(k);
+                        avail = avail - field_0c->Get50_4AECC0(k);
                 }
                 if (avail < price) {
                     if (miss)
@@ -1714,7 +1714,7 @@ void C_vt62B5A0::Update_59D370()
             if (!g_6645c4->Get_5BB150() || type_count_2d0[434] != 0)
                 continue;
         lost:
-            ((C_vt62B5A0*)this)->SetState_4AACE0(2);
+            this->SetState_4AACE0(2);
             attrs[0xb4 / 4] = 0.0f;
         }
     }
@@ -2302,11 +2302,11 @@ char C_vt62B5A0::Cmd_59ED30(short id, float x, float y, int a4)
         TB5Obj** objs;
         int n;
         if (id == 0xc7) {
-            if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x15, -1, -1, 0, 0)) {
+            if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x15, -1, -1, 0, 0)) {
                 ((TB5World*)world_8c)->f_68->Send102_58DA50(objs, n, id, x, y, a4);
                 return 1;
             }
-        } else if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
+        } else if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
             if (objs[0]->proto_08->b_10c == 2)
                 ((T59ED30Proto*)((TB5Proto**)masters_74)[0xd4])->Hook_30(this);
             else
@@ -2330,7 +2330,7 @@ char C_vt62B5A0::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
         return 0;
     TB5Obj** objs;
     int n;
-    if (!((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0))
+    if (!this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0))
         return 0;
     if (objs[0]->proto_08->b_10c == 2)
         ((T59ED30Proto*)((TB5Proto**)masters_74)[0xd4])->Hook_30(this);
@@ -2376,7 +2376,7 @@ char C_vt62B5A0::Cmd_59EF90(int a)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 5, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 5, 0, 0)) {
         objs[0]->Vb5_2e();
         ((TB5World*)world_8c)->f_68->Send109_58E230(objs, n, a);
         return 1;
@@ -2400,7 +2400,7 @@ char C_vt62B5A0::Cmd_59F030(int a, int b)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 4, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 4, 0, 0)) {
         objs[0]->Vb5_2e();
         ((TB5World*)world_8c)->f_68->Send107_58E0E0(objs, n, a, b);
         return 1;
@@ -2418,7 +2418,7 @@ char C_vt62B5A0::Cmd_59F0A0()
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), 4, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), 4, -1, -1, -1, 0, 0)) {
     TB5Proto* t = 0;
     for (int i = 0; i < n; i++) {
         if (t)
@@ -2493,19 +2493,19 @@ char C_vt62B5A0::Repair_59F2A0(TB5Obj* t)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (((t->owner_0c == this || ((C_vt62B5A0*)this)->IsSelf_4AAEE0(t->owner_0c->player_id)
+    if (((t->owner_0c == this || this->IsSelf_4AAEE0(t->owner_0c->player_id)
           || t->owner_0c->player_id == 0)
          && t->proto_08->type_04 == 0x50 && Hurt59F2A0(t) && t->b_48 < 3)
         || ((t->owner_0c == this
-             || (((C_vt62B5A0*)this)->IsSelf_4AAEE0(t->owner_0c->player_id)
-                 && ((C_vt62B5A0*)t->owner_0c)->IsSelf_4AAEE0(player_id)))
+             || (this->IsSelf_4AAEE0(t->owner_0c->player_id)
+                 && t->owner_0c->IsSelf_4AAEE0(player_id)))
             && (t->proto_08->class_16 == 0x14 || t->proto_08->class_16 == 0x15
                 || t->proto_08->class_16 == 0x16 || t->proto_08->class_16 == 2
                 || t->proto_08->class_16 == 0x35 || t->proto_08->class_16 == 0xd
                 || t->proto_08->class_16 == 0x33 || t->proto_08->class_16 == 0x36
                 || t->proto_08->class_16 == 0x37)
             && Hurt59F2A0(t) && t->b_48 < 3)) {
-        if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
+        if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
             T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
@@ -2525,7 +2525,7 @@ char C_vt62B5A0::Cmd_59F400(int a)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, -1, 0, 0)) {
         T59F400Res* r = (T59F400Res*)objs[0]->Find_C8(a, 0, 0, 0);
         if (r)
             r->Bind_30(this);
@@ -2543,7 +2543,7 @@ char C_vt62B5A0::Cmd_59F490(int a1, int a2)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 7, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 7, 0, 0)) {
         objs[0]->Vb5_2e();
         ((TB5World*)world_8c)->f_68->Send111_58E5E0(objs, n, a1, a2, 0, -1);
         return 1;
@@ -2562,10 +2562,10 @@ char C_vt62B5A0::Cmd_59F500(TB5Obj* t)
     TB5Obj** objs;
     int n;
     if (selected_1a4 && attrs[0x52] > 0.0f) {
-        if (t->owner_0c != this && !((C_vt62B5A0*)this)->IsSelf_4AAEE0(t->owner_0c->player_id)
+        if (t->owner_0c != this && !this->IsSelf_4AAEE0(t->owner_0c->player_id)
             && t->proto_08->type_04 == 0x50 && t->b_48 < 3
             && t->hp_30 / t->proto_08->hp_2a >= 0.5045f) {
-            if (!((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x39, -1, 4, 0, 0))
+            if (!this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x39, -1, 4, 0, 0))
                 return 0;
             T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
             if (r)
@@ -2574,9 +2574,9 @@ char C_vt62B5A0::Cmd_59F500(TB5Obj* t)
             return 1;
         }
         if (((TB5Obj*)ADDR(selected_1a4))->proto_08->class_16 == 0x39 && t->owner_0c != this
-            && !((C_vt62B5A0*)this)->IsSelf_4AAEE0(t->owner_0c->player_id)
+            && !this->IsSelf_4AAEE0(t->owner_0c->player_id)
             && t->proto_08->class_16 == 4 && t->b_48 < 3) {
-            if (!((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x39, -1, -1, 0, 0))
+            if (!this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x39, -1, -1, 0, 0))
                 return 0;
             T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
             if (r)
@@ -3477,16 +3477,16 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
             if (i == player_id) {
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0);
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x64);
-            } else if (((C_vt62B5A0*)this)->IsEnemy_4AAEA0(i)) {
+            } else if (this->IsEnemy_4AAEA0(i)) {
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0x4a);
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x18);
-            } else if (((C_vt62B5A0*)this)->IsSelf_4AAEE0(i)) {
+            } else if (this->IsSelf_4AAEE0(i)) {
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0x18);
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x4a);
             }
         }
         for (i = 1; i < ((TB5World*)world_8c)->count_48; i++) {
-            if (((C_vt62B5A0*)this)->IsEnemy_4AAEA0(i) || ((C_vt62B5A0*)this)->IsSelf_4AAEE0(i))
+            if (this->IsEnemy_4AAEA0(i) || this->IsSelf_4AAEE0(i))
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->Set_40CFB0(i, 0);
             else
                 ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->Set_40CFB0(i, 1);
@@ -4481,7 +4481,7 @@ void C_vt62B5A0::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)
     }
     int seed = rand_5FCA45();
     if (view_1068)
-        ((C_vt62B5A0*)this)->M_5A1D30(a1, a2, code, a4, a5, a6);
+        this->M_5A1D30(a1, a2, code, a4, a5, a6);
     srand_5FCA3B(seed);
 }
 
@@ -4715,7 +4715,7 @@ void C_vt62B5A0::M_5A3E00()
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
         for (int i = 0; i < n; i++) {
             TB5Obj* o = objs[i];
             if (o->proto_08->type_04 == 0x50)
@@ -4762,7 +4762,7 @@ void C_vt62B5A0::M_5A3EE0()
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
-    if (((C_vt62B5A0*)this)->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
         for (int i = 0; i < n; i++) {
             TB5Obj* o = objs[i];
             if (o->proto_08->id_10 == 0x6d) {
@@ -4791,7 +4791,7 @@ void C_vt62B5A0::Reveal_5A3F60()
     attrs[3] -= 400.0f;
     g_6645c4->Notify_40(0x91, player_id, 0, 0, 0);
     for (int i = 1; i < ((TB5World*)world_8c)->count_48; i++) {
-        if (((C_vt62B5A0*)this)->IsSelf_4AAEE0(i))
+        if (this->IsSelf_4AAEE0(i))
             continue;
         TB5Obj* o = ((TB5World*)world_8c)->players_4c[i]->list_78->Find_49A920(0x1b2, -1.0f, -1.0f, 0, 0, 0);
         if (!o)
@@ -4799,7 +4799,7 @@ void C_vt62B5A0::Reveal_5A3F60()
         if (o->parent_20)
             o = o->parent_20;
         for (int j = 1; j < ((TB5World*)world_8c)->count_48; j++) {
-            if (((C_vt62B5A0*)this)->IsSelf_4AAEE0(j)) {
+            if (this->IsSelf_4AAEE0(j)) {
                 ((TB5Obj*)((C_vt62B5A0*)((TB5World*)world_8c)->players_4c[j])->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
                 if (j == ((TB5World*)world_8c)->curPlayer_94)
                     g_6645c4->PlaySound_4222C0(0x11, 0, 0);
@@ -5475,7 +5475,7 @@ int C_vt62B5A0::M_5A5B90()
 #ifndef MATCHED_NATIVE
     for (int i = 1; i < ((TB5World*)world_8c)->count_48; i++) {
         if (i != player_id && !((TB5World*)world_8c)->players_4c[i]->b_a2) {
-            if (!((C_vt62B5A0*)this)->IsSelf_4AAEE0(i)
+            if (!this->IsSelf_4AAEE0(i)
                 || !((C_vt62B5A0*)((TB5World*)world_8c)->players_4c[i])->IsSelf_4AAEE0(player_id))
                 total += (int)((TB5World*)world_8c)->players_4c[i]->attr_a8[0x25];
         }
