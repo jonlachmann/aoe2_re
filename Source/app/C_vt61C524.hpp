@@ -20,20 +20,7 @@ struct P61C524 {
 };
 
 // Master object view (unit +0x08).
-struct M61C524 {
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[0x18 - 5];
-    int field_18;                 // +0x18
-    char pad_1c[0xc8 - 0x1c];
-    int field_c8;                 // +0xC8
-    int field_cc;                 // +0xCC
-    char pad_d0[0x11c - 0xd0];
-    int field_11c;                // +0x11C
-    char pad_120[0x134 - 0x120];
-    float field_134;              // +0x134 work range
-    float field_138;              // +0x138
-};
+#include "ui/C_vt620E50.hpp"   // folded: M61C524, S412C30Master
 
 // Object returned by the unit's 0x52BDA0 getter.
 class G61C524 {
@@ -126,7 +113,7 @@ public:
     void M_402850();
     C_vt61C524* D_401150(int flags);   // 0x401150 scalar deleting dtor
     void Dtor_4013E0();
-    void Remap_402890(M61C524* m, E_402890* from, E_402890* to);
+    void Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to);
     void Save_4013F0(int fd);
     int Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4);   // 0x402110
 };

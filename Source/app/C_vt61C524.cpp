@@ -32,7 +32,7 @@ public:
 void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
-class U401000 { public: char pad_00[8]; M61C524* master_08; int Get_529B60(short id); };
+class U401000 { public: char pad_00[8]; C_vt620E50* master_08; int Get_529B60(short id); };
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
 // 0x61C524 move-to action (type 9) fields after the action base.
@@ -124,26 +124,26 @@ T_4012F0::T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, 
     this->field_5a = 2;
     if (!a5)
     {
-        M61C524* m = this->unit_08->master_08;
-        if (m->field_cc)
-            this->field_40 = m->field_cc;
+        C_vt620E50* m = this->unit_08->master_08;
+        if (((int)(S4779C8*)m->run_graphic_CC))
+            this->field_40 = ((int)(S4779C8*)m->run_graphic_CC);
         else
-            this->field_40 = m->field_c8;
+            this->field_40 = ((int)(S4779C8*)m->walk_graphic_C8);
     }
     if (!a6)
     {
-        M61C524* m = this->unit_08->master_08;
-        this->field_44 = m->field_11c;
+        C_vt620E50* m = this->unit_08->master_08;
+        this->field_44 = ((int)(S4779C8*)m->attack_graphic_11c);
     }
     if (!a7)
     {
-        M61C524* m = this->unit_08->master_08;
-        this->field_48 = m->field_18;
+        C_vt620E50* m = this->unit_08->master_08;
+        this->field_48 = ((int)(S4779C8*)m->standing_graphic_18);
     }
     if (a8 == 0.0f)
     {
-        M61C524* m = this->unit_08->master_08;
-        this->field_4c = m->field_134;
+        C_vt620E50* m = this->unit_08->master_08;
+        this->field_4c = m->max_range_134;
     }
 }
 #endif
@@ -201,8 +201,8 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
     : B401170(unit, 1)
 {
     this->type_04 = 9;
-    if (((M61C524*)this->unit_08->master_08)->field_138 > 0.0f &&
-        ((M61C524*)target->master_08)->type_04 == 0x50 && ((C_vt627428*)target)->field_1c4 != 0)
+    if (((C_vt620E50*)this->unit_08->master_08)->blast_width_138 > 0.0f &&
+        ((C_vt620E50*)target->master_08)->type_04 == 0x50 && ((C_vt627428*)target)->field_1c4 != 0)
         target = ((C_vt627428*)target)->field_1c4;
     M_402960(target);
     if (target != 0)
@@ -235,26 +235,26 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
         this->field_59 = 0;
     if (!a3)
     {
-        M61C524* m = ((M61C524*)this->unit_08->master_08);
-        if (m->field_cc)
-            this->field_40 = m->field_cc;
+        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        if (((int)(S4779C8*)m->run_graphic_CC))
+            this->field_40 = ((int)(S4779C8*)m->run_graphic_CC);
         else
-            this->field_40 = m->field_c8;
+            this->field_40 = ((int)(S4779C8*)m->walk_graphic_C8);
     }
     if (!a4)
     {
-        M61C524* m = ((M61C524*)this->unit_08->master_08);
-        this->field_44 = m->field_11c;
+        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        this->field_44 = ((int)(S4779C8*)m->attack_graphic_11c);
     }
     if (!a5)
     {
-        M61C524* m = ((M61C524*)this->unit_08->master_08);
-        this->field_48 = m->field_18;
+        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        this->field_48 = ((int)(S4779C8*)m->standing_graphic_18);
     }
     if (a6 == 0.0f)
     {
-        M61C524* m = ((M61C524*)this->unit_08->master_08);
-        this->field_4c = m->field_134;
+        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        this->field_4c = m->max_range_134;
     }
 }
 #endif
@@ -323,7 +323,7 @@ T_402E10::T_402E10(C_vt61CE24* unit, int a2, C_vt61CE24* target) : BActApp(unit,
 {
     this->type_04 = 3;
     this->field_30 = a2;
-    if (target != 0 && ((M61C524*)target->master_08)->type_04 == 0x50 && ((C_vt627428*)target)->field_1c4 != 0)
+    if (target != 0 && ((C_vt620E50*)target->master_08)->type_04 == 0x50 && ((C_vt627428*)target)->field_1c4 != 0)
         target = ((C_vt627428*)target)->field_1c4;
     Hook_409AD0(target);
     TargetPoint_403740(&this->field_20, &this->field_24);
@@ -371,7 +371,7 @@ void C_vt61C71C::M_402EC0(char a1)
         SetState_4015F0(4);
         return;
     }
-    if (((M61C524*)((C_vt61CE24*)target_10)->master_08)->type_04 == 0x50)
+    if (((C_vt620E50*)((C_vt61CE24*)target_10)->master_08)->type_04 == 0x50)
         ((G402EC0*)g_6645c4)->V_44(0xbf9, ((P61C524*)actor_08->owner_0c)->id_9c);
     else
         ((G402EC0*)g_6645c4)->V_44(0xbfa, ((P61C524*)actor_08->owner_0c)->id_9c);
@@ -408,7 +408,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
     case 4:
     {
         int is50 = 0;
-        if (((C_vt61CE24*)target_10) != 0 && ((M61C524*)((C_vt61CE24*)target_10)->master_08)->type_04 == 0x50)
+        if (((C_vt61CE24*)target_10) != 0 && ((C_vt620E50*)((C_vt61CE24*)target_10)->master_08)->type_04 == 0x50)
             is50 = 1;
         if (((C_vt61CE24*)target_10) != 0 && !((C_vt61CE24*)target_10)->CanAttach_DC())
         {
@@ -452,14 +452,14 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
     }
     case 2:
         timer_2C = 1.0f;
-        actor_08->SetGraphic_52A380(((M61C524*)actor_08->master_08)->field_18);
+        actor_08->SetGraphic_52A380(((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18));
         return;
     case 1:
     case 13:
     case 14:
         if (subActions_34 != 0)
             subActions_34->Clear_4058C0();
-        actor_08->SetGraphic_52A380(((M61C524*)actor_08->master_08)->field_18);
+        actor_08->SetGraphic_52A380(((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18));
         return;
     }
 #endif
@@ -1693,14 +1693,14 @@ struct E_402890 {
     int f34, f38, f3c, f40;       // +0x34..+0x40
 };
 MATCH_FUNC(0x402890)
-void C_vt61C524::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
+void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
 {
     if (field_40)
     {
         if (from && to && field_40 == from->f34)
             field_40 = to->f34;
-        else if (field_40 == ((M61C524*)actor_08->master_08)->field_c8)
-            field_40 = m->field_c8;
+        else if (field_40 == ((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->walk_graphic_C8))
+            field_40 = ((int)(S4779C8*)m->walk_graphic_C8);
     }
     if (field_44)
     {
@@ -1708,8 +1708,8 @@ void C_vt61C524::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
             field_44 = to->f38;
         else if (from && to && field_44 == from->f3c)
             field_44 = to->f3c;
-        else if (field_44 == ((M61C524*)actor_08->master_08)->field_11c)
-            field_44 = m->field_11c;
+        else if (field_44 == ((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->attack_graphic_11c))
+            field_44 = ((int)(S4779C8*)m->attack_graphic_11c);
     }
     if (field_48)
     {
@@ -1717,8 +1717,8 @@ void C_vt61C524::Remap_402890(M61C524* m, E_402890* from, E_402890* to)
             field_48 = to->f38;
         else if (from && to && field_48 == from->f3c)
             field_48 = to->f3c;
-        else if (field_48 == ((M61C524*)actor_08->master_08)->field_18)
-            field_48 = m->field_18;
+        else if (field_48 == ((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18))
+            field_48 = ((int)(S4779C8*)m->standing_graphic_18);
     }
 }
 

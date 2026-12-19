@@ -102,7 +102,7 @@ class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4
 class S412C30Obj;
 class S412C30World { public: char pad_00[0xa8]; float dt_a8; S412C30Obj* Get_5EA420(int id); S412C30Grp* FindEffect_5EB0F0(int id); };
 class S412C30Player { public: int F_48F970(); char pad_00[0x8c]; S412C30World* world_8c; char pad_90[0xc]; int id_9c; };
-class S412C30Master { public: char pad_00[0x16]; short type_16; char pad_18[0x128 - 0x18]; short field_128; int ndist_12c; };
+#include "ui/C_vt620E50.hpp"   // folded: M61C524, S412C30Master
 class S412C30AIx { public: int F_412C00(); };
 class S412C30Obj {
 public:
@@ -130,7 +130,7 @@ public:
     S412C30AIx* Act_52BDA0();
     float Dist_52B460(S412C30Obj* o);
     int id_04;                       // +0x04
-    S412C30Master* master_08;        // +0x08
+    C_vt620E50* master_08;        // +0x08
     S412C30Player* owner_0c;         // +0x0c
     char pad_10[0x20];
     float r_30;                      // +0x30
@@ -326,7 +326,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     }
     V_DC();
 
-    if ((st != 1 || unit_04->master_08->type_16 != 0x14) && t_134 > t_138 && field_30 == -1 &&
+    if ((st != 1 || unit_04->master_08->cls_16 != 0x14) && t_134 > t_138 && field_30 == -1 &&
         (target_34 == -1 || unit_04->owner_0c->id_9c == 0) &&
         (grp == 0 || grp->F_46E810(0) == 1)) {
         t_134 = 0;
@@ -1459,7 +1459,7 @@ int C_vt61D890::F_414BD0(float* out)
     for (int i = 0; i < g_77225C; i++) {
         S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_772270[i * 2]);
         if (o != 0) {
-            float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->field_128, o->master_08->ndist_12c,
+            float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->attack_count_128, ((int)(TMasterAttack*)o->master_08->attacks_12c),
                                     ((S412C30Obj*)unit_04)->V_10C(o, o->owner_0c, o));
             if (bestRec == -1 || d > best) {
                 best = d;

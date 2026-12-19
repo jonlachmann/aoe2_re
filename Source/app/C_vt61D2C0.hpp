@@ -13,7 +13,7 @@ class C_vt627094;   // sim/C_vt627094.hpp: the static object (any object can be 
 class S589AF0;   // sim/S589AF0.hpp: RGE task, an entry of the actor master's +0xF8 task list
 class TWorldSprite;   // engine-late/C_vt62D238.cpp: a world sprite (graphic) record
 class C_vt61CAB4;
-struct M61C524;
+class C_vt620E50;
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
 struct E_409BD0;
 
