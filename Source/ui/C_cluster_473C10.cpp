@@ -26,7 +26,7 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-#include "ui/S4781E0.hpp"       // type-10 base record (vtable 0x621200)
+#include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
 
 // Type 30 (moving) = C_vt621110 (ui/C_vt621110.hpp), type 40 (action) =
 // C_vt620C7C (ui/C_vt620C7C.hpp, with its action list TMasterActList).
@@ -1845,11 +1845,11 @@ int C_vt621110::Load_4777D0(int fd, void** tbl, int a3, int a4)
     return 1;
 }
 #include "ui/S4781E0Entry.hpp"
-#include "ui/S4781E0.hpp"
+#include "ui/C_vt621200.hpp"
 
 // 0x477DA0 — type-10 copy ctor (vtable 0x621200; no base, no EH frame).
 MATCH_FUNC(0x477DA0)
-S4781E0* S4781E0::Ctor_477DA0(S4781E0* src, int copy)
+C_vt621200* C_vt621200::Ctor_477DA0(C_vt621200* src, int copy)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -1862,7 +1862,7 @@ S4781E0* S4781E0::Ctor_477DA0(S4781E0* src, int copy)
 // 0x477DF0 — type-10 load ctor (vtable 0x621200): Load_4781E0 (above)
 // when `load` is set.
 MATCH_FUNC(0x477DF0)
-S4781E0* S4781E0::Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load)
+C_vt621200* C_vt621200::Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -1874,7 +1874,7 @@ S4781E0* S4781E0::Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load)
 
 // 0x477E20 — type-10 text-read ctor (vtable 0x621200; no EH frame).
 MATCH_FUNC(0x477E20)
-S4781E0* S4781E0::Ctor_477E20(void* f, int a2, int a3, int a4, int rd)
+C_vt621200* C_vt621200::Ctor_477E20(void* f, int a2, int a3, int a4, int rd)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -1886,7 +1886,7 @@ S4781E0* S4781E0::Ctor_477E20(void* f, int a2, int a3, int a4, int rd)
 
 // 0x477E60 — type-10 table-load ctor (vtable 0x621200; no EH frame).
 MATCH_FUNC(0x477E60)
-S4781E0* S4781E0::Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld)
+C_vt621200* C_vt621200::Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -1899,7 +1899,7 @@ S4781E0* S4781E0::Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld)
 // 0x477EA0 — copy the base object-type record (type byte 10) from src.
 void __cdecl sub_499C40(void** a1, char* a2);
 MATCH_FUNC(0x477EA0)
-int S4781E0::Copy_477EA0(S4781E0* src)
+int C_vt621200::Copy_477EA0(C_vt621200* src)
 {
 #ifndef MATCHED_NATIVE
     short i;
@@ -2001,10 +2001,10 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern float g_6611fc;
 #include "ui/S4781E0Entry.hpp"
-#include "ui/S4781E0.hpp"
+#include "ui/C_vt621200.hpp"
 
 MATCH_FUNC(0x4781E0)
-int S4781E0::Load_4781E0(int fd, void** tbl2, void** tbl3)
+int C_vt621200::Load_4781E0(int fd, void** tbl2, void** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short len8;
@@ -2161,7 +2161,7 @@ typedef int (__cdecl* TMasterScan1)(void* f, char* fmt, short*);
 typedef int (__cdecl* TMasterScan3)(void* f, char* fmt, short*, short*, short*);
 typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*, short*, short*, short*, short*, short*);
 MATCH_FUNC(0x4788C0)
-int S4781E0::Read_4788C0(void* f, int a2, int a3, int a4)
+int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     char name[120];
@@ -2257,16 +2257,16 @@ int S4781E0::Read_4788C0(void* f, int a2, int a3, int a4)
 // 0x478DD0 — table-load: read the ids, copy the base record tbl[f12] (if any),
 // then read the per-type overrides (hp, speeds, ...) on top.
 MATCH_FUNC(0x478DD0)
-int S4781E0::Load_478DD0(int fd, void** tbl, int a3, int a4)
+int C_vt621200::Load_478DD0(int fd, void** tbl, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short i;
-    S4781E0* src;
+    C_vt621200* src;
     sub_4BE980(fd, (char*)&id_10, 2);
     sub_4BE980(fd, (char*)&copy_id_12, 2);
     sub_4BE980(fd, (char*)&base_id_14, 2);
     sub_4BE980(fd, (char*)&cls_16, 2);
-    src = (S4781E0*)tbl[copy_id_12];
+    src = (C_vt621200*)tbl[copy_id_12];
     type = 10;
     if (src) {
         recyclable_b0 = src->recyclable_b0;
@@ -2365,7 +2365,7 @@ int S4781E0::Load_478DD0(int fd, void** tbl, int a3, int a4)
 
 // 0x4791D0 — destructor body: free the +0x08 buffer and the +0x9C entry array.
 MATCH_FUNC(0x4791D0)
-void S4781E0::Dtor_4791D0()
+void C_vt621200::Dtor_4791D0()
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -2385,7 +2385,7 @@ void S4781E0::Dtor_4791D0()
 class T479210Obj {
 public:
     virtual void V0();
-    virtual void Reuse_04(S4781E0* type, void* world, int a2, int a3, int a4);
+    virtual void Reuse_04(C_vt621200* type, void* world, int a2, int a3, int a4);
 };
 class T479210Pool {
 public:
@@ -2397,11 +2397,11 @@ struct T479210World {
 };
 class T526890 {
 public:
-    T526890(S4781E0* type, void* world, int a2, int a3, int a4, int flag);
+    T526890(C_vt621200* type, void* world, int a2, int a3, int a4, int flag);
     char pad[0xa4];
 };
 MATCH_FUNC(0x479210)
-void* S4781E0::Make_479210(void* world, int a2, int a3, int a4)
+void* C_vt621200::Make_479210(void* world, int a2, int a3, int a4)
 {
     if (recyclable_b0) {
         T479210Obj* o = ((T479210World*)world)->pool_8c->Find_5EA880(type);
@@ -2416,11 +2416,11 @@ void* S4781E0::Make_479210(void* world, int a2, int a3, int a4)
 // 0x4792E0 — clone: new 0xC4-byte copy via the copy ctor 0x477DA0.
 class T477DA0 {
 public:
-    T477DA0(S4781E0* src, int flag);
+    T477DA0(C_vt621200* src, int flag);
     char pad[0xc4];
 };
 MATCH_FUNC(0x4792E0)
-void* S4781E0::Clone_4792E0()
+void* C_vt621200::Clone_4792E0()
 {
     return new T477DA0(this, 1);
 }
@@ -2428,7 +2428,7 @@ void* S4781E0::Clone_4792E0()
 // 0x479350 — re-base this type on src: memberwise copy of every field (vptr
 // kept), keeping this type's ids, hp and flags; src gets f56 = 1.
 MATCH_FUNC(0x479350)
-void S4781E0::Update_479350(S4781E0* src)
+void C_vt621200::Update_479350(C_vt621200* src)
 {
 #ifndef MATCHED_NATIVE
     short id10 = id_10;
@@ -2546,7 +2546,7 @@ void S4781E0::Update_479350(S4781E0* src)
 
 // 0x479760 — tech effect on a type attribute: set (same attrs as 0x479830).
 MATCH_FUNC(0x479760)
-void S4781E0::Set_479760(float v, unsigned char attr)
+void C_vt621200::Set_479760(float v, unsigned char attr)
 {
     switch (attr) {
     case 0: hit_points_2a = (short)v; break;
@@ -2563,7 +2563,7 @@ void S4781E0::Set_479760(float v, unsigned char attr)
 // attr 0 hp, 1 +0x2C, 2 +0x30, 3 +0x34, 4 +0x38, 14 +0x84, 21 +0x78.
 extern float g_61c588;   // 0.5f
 MATCH_FUNC(0x479830)
-void S4781E0::Add_479830(float v, unsigned char attr)
+void C_vt621200::Add_479830(float v, unsigned char attr)
 {
     switch (attr) {
     case 0: hit_points_2a += (short)v; break;
@@ -2577,7 +2577,7 @@ void S4781E0::Add_479830(float v, unsigned char attr)
 }
 
 MATCH_FUNC(0x479910)
-void S4781E0::Mul_479910(float v, unsigned char attr)
+void C_vt621200::Mul_479910(float v, unsigned char attr)
 {
     switch (attr) {
     case 0: hit_points_2a = (short)(hit_points_2a * v + g_61c588); break;
@@ -2592,7 +2592,7 @@ void S4781E0::Mul_479910(float v, unsigned char attr)
 
 // 0x479A30 — save the base (type-10) record fields.
 MATCH_FUNC(0x479A30)
-void S4781E0::Save_479A30(int fd)
+void C_vt621200::Save_479A30(int fd)
 {
     sub_4BEBD0(fd, &type, 1);
     sub_4BEBD0(fd, (char*)&id_10, 2);
@@ -2620,7 +2620,7 @@ struct S479B10Snd { char pad[0xc]; short id; };
 #include <string.h>
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x479B10)
-void S4781E0::SaveAll_479B10(int fd)
+void C_vt621200::SaveAll_479B10(int fd)
 {
     short len8 = 0;
     short s2_0 = -1, s2_1 = -1, s2_2 = -1, s2_3 = -1;

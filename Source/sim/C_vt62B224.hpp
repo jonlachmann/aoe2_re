@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-#include "types/ui/C_vt621200.h"
+#include "ui/C_vt621200.hpp"
 
 class C_vt62B224 {
 public:

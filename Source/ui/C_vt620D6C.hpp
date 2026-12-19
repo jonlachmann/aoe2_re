@@ -7,7 +7,7 @@
 
 #include "Function.hpp"
 
-#include "ui/S4781E0.hpp"
+#include "ui/C_vt621200.hpp"
 
 class TMasterActList;   // ui/C_cluster_473C10.cpp
 
@@ -27,7 +27,7 @@ public:
 
 // Type 20 (vtable 0x620D6C), size 0xC8: the type-10 record plus one float.
 // engine: RGE_Master_Animated_Object (type 20: one float, speed = attribute 5)
-class C_vt620D6C : public S4781E0 {
+class C_vt620D6C : public C_vt621200 {
 public:
     union {
         float speed;          // +0xc4

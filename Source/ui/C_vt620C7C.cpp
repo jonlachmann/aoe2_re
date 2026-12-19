@@ -1,4 +1,4 @@
-#include "ui/S4781E0.hpp"
+#include "ui/C_vt621200.hpp"
 #include "C_vt620E50.hpp"
 #include "C_vt621028.hpp"
 #include "C_vt620F40.hpp"
@@ -271,7 +271,7 @@ void* C_vt620D6C::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
 }
 
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
-#include "types/ui/C_vt621200.h"
+#include "ui/C_vt621200.hpp"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x474CB0)
 void Sb474CB0::M_474CB0(int a1)
@@ -281,7 +281,7 @@ void Sb474CB0::M_474CB0(int a1)
 }
 
 // 0x474CE0 — helper call then three-argument call on the subobject at +0xc4.
-#include "types/ui/C_vt621200.h"
+#include "ui/C_vt621200.hpp"
 MATCH_FUNC(0x474CE0)
 void Sb474CE0::M_474CE0(int a1)
 {
@@ -418,9 +418,9 @@ void Sb477C60::M_477C60(int a1)
     sub_4BEBD0(a1, (char*)this + 0xd0, 4);
 }
 
-#include "types/ui/C_vt621200.h"
+#include "ui/C_vt621200.hpp"
 MATCH_FUNC(0x477DD0)
-S4781E0* S4781E0::D_477DD0(int flags)
+C_vt621200* C_vt621200::D_477DD0(int flags)
 {
     ((C_vt621200*)this)->Dtor_4791D0();
     if (flags & 1)

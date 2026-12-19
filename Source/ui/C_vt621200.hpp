@@ -1,4 +1,4 @@
-// S4781E0 — shared declaration (identical copies were in ui/C_cluster_473C10.cpp, ui/free_ui.cpp)
+// C_vt621200 (was S4781E0) — type-10 master record, vtable 0x621200 (the generated types/ui/C_vt621200.h duplicate is gone)
 #pragma once
 #include "ui/S4781E0Entry.hpp"
 #include "guest_ptr.hpp"
@@ -10,7 +10,7 @@ class S4779C8;   // graphic record (ui/C_vt621110.hpp)
 // engine: RGE_Master_Static_Object. Field names follow the DAT load order
 // (0x4781E0) with genieutils' unit attribute names; pointer fields are GPTR
 // (4 bytes natively too).
-class S4781E0 {
+class C_vt621200 {
 public:
     GPTR(void) vtbl;        // +0x00
     union {
@@ -97,12 +97,12 @@ public:
     float outline_y_bc;     // +0xbc outline half-height
     float outline_z_c0;     // +0xc0
 
-    int Copy_477EA0(S4781E0* src);
+    int Copy_477EA0(C_vt621200* src);
     int Load_4781E0(int fd, void** tbl2, void** tbl3);
-    S4781E0* Ctor_477DA0(S4781E0* src, int copy);  // copy ctor (vtable 0x621200)
-    S4781E0* Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load);  // load ctor (vtable 0x621200)
-    S4781E0* Ctor_477E20(void* f, int a2, int a3, int a4, int rd);     // text-read ctor
-    S4781E0* Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld);  // table-load ctor
+    C_vt621200* Ctor_477DA0(C_vt621200* src, int copy);  // copy ctor (vtable 0x621200)
+    C_vt621200* Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load);  // load ctor (vtable 0x621200)
+    C_vt621200* Ctor_477E20(void* f, int a2, int a3, int a4, int rd);     // text-read ctor
+    C_vt621200* Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld);  // table-load ctor
     int Read_4788C0(void* f, int a2, int a3, int a4);
     int Load_478DD0(int fd, void** tbl, int a3, int a4);
     void Dtor_4791D0();
@@ -111,8 +111,8 @@ public:
     void Add_479830(float v, unsigned char attr);
     void Mul_479910(float v, unsigned char attr);
     void Set_479760(float v, unsigned char attr);
-    void Update_479350(S4781E0* src);
+    void Update_479350(C_vt621200* src);
     void Save_479A30(int fd);
     void SaveAll_479B10(int fd);   // full type-10 record save (loader 0x4781E0 order)
-    S4781E0* D_477DD0(int flags);
+    C_vt621200* D_477DD0(int flags);
 };

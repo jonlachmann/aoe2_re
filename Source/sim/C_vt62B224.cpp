@@ -1,26 +1,26 @@
 #include "C_vt62B224.hpp"
-#include "ui/S4781E0.hpp"
+#include "ui/C_vt621200.hpp"
 
 // 0x598F10 — copy/load ctor of vtable 0x62B224 over the 0x621200 type-10 base:
 // base copy ctor 477DA0(src, copy) inside the EH frame, the literal derived
 // vtable store, then when copy is set the base copy 477EA0(src) and +4=0xF.
 class TBase62B224 {
 public:
-    TBase62B224(S4781E0* src) { ((S4781E0*)this)->Ctor_477DA0(src, 0); }
+    TBase62B224(C_vt621200* src) { ((C_vt621200*)this)->Ctor_477DA0(src, 0); }
     ~TBase62B224();
 };
 TBase62B224::~TBase62B224() {}
 class TLoad62B224_598F10 : public TBase62B224 {
 public:
-    TLoad62B224_598F10(S4781E0* src, int copy);
+    TLoad62B224_598F10(C_vt621200* src, int copy);
 };
 MATCH_FUNC(0x598F10)
-TLoad62B224_598F10::TLoad62B224_598F10(S4781E0* src, int copy)
+TLoad62B224_598F10::TLoad62B224_598F10(C_vt621200* src, int copy)
     : TBase62B224(src)
 {
     *(int*)this = 0x62b224;
     if (copy) {
-        ((S4781E0*)this)->Copy_477EA0(src);
+        ((C_vt621200*)this)->Copy_477EA0(src);
         *(char*)((char*)this + 4) = 0xf;
     }
 }
@@ -32,7 +32,7 @@ TLoad62B224_598F10::TLoad62B224_598F10(S4781E0* src, int copy)
 class TBase62B224Load {
 public:
     TBase62B224Load(int fd, void** tbl2, void** tbl3)
-        { ((S4781E0*)this)->Ctor_477DF0(fd, tbl2, tbl3, 0); }
+        { ((C_vt621200*)this)->Ctor_477DF0(fd, tbl2, tbl3, 0); }
     ~TBase62B224Load();
 };
 TBase62B224Load::~TBase62B224Load() {}
@@ -46,7 +46,7 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, void** tbl2, void** tbl3, int loa
 {
     *(int*)this = 0x62b224;
     if (load) {
-        ((S4781E0*)this)->Load_4781E0(fd, tbl2, tbl3);
+        ((C_vt621200*)this)->Load_4781E0(fd, tbl2, tbl3);
         *(char*)((char*)this + 4) = 0xf;
     }
 }
@@ -76,7 +76,7 @@ void C_vt62B224::M_598FA0()
 class TBase62B224Read {
 public:
     TBase62B224Read(void* f, int a2, int a3, int a4)
-        { ((S4781E0*)this)->Ctor_477E20(f, a2, a3, a4, 0); }
+        { ((C_vt621200*)this)->Ctor_477E20(f, a2, a3, a4, 0); }
     ~TBase62B224Read();
 };
 TBase62B224Read::~TBase62B224Read() {}
@@ -90,7 +90,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
 {
     *(int*)this = 0x62b224;
     if (rd) {
-        ((S4781E0*)this)->Read_4788C0(f, a2, a3, a4);
+        ((C_vt621200*)this)->Read_4788C0(f, a2, a3, a4);
         *(char*)((char*)this + 4) = 0xf;
     }
 }
@@ -101,7 +101,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
 class TBase62B224Tbl {
 public:
     TBase62B224Tbl(int fd, void** tbl, int a3, int a4)
-        { ((S4781E0*)this)->Ctor_477E60(fd, tbl, a3, a4, 0); }
+        { ((C_vt621200*)this)->Ctor_477E60(fd, tbl, a3, a4, 0); }
     ~TBase62B224Tbl();
 };
 TBase62B224Tbl::~TBase62B224Tbl() {}
@@ -115,7 +115,7 @@ TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld)
 {
     *(int*)this = 0x62b224;
     if (ld) {
-        ((S4781E0*)this)->Load_478DD0(fd, tbl, a3, a4);
+        ((C_vt621200*)this)->Load_478DD0(fd, tbl, a3, a4);
         *(char*)((char*)this + 4) = 0xf;
     }
 }

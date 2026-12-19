@@ -3,7 +3,7 @@
 // 3 conflicts (docs/type_layouts.md)
 #pragma once
 
-#include "types/ui/C_vt621200.h"
+#include "ui/C_vt621200.hpp"
 
 class C_cluster_473C10 : public C_vt621200 {
 public:
