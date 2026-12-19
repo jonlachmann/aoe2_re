@@ -182,7 +182,7 @@ public:
     char pad_78[0x8c - 0x78];
     T5464C0World* world_8c;       // +0x8C
 };
-class T5464C0Master { public: char pad_00[0x10]; short id_10; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5464C0Obj {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -211,7 +211,7 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6);  // +0x170
     int id_04;                    // +0x04
-    T5464C0Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     T5464C0Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38

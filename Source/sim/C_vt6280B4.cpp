@@ -123,7 +123,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         targetX_20 = ((T6280B4Target*)target_10)->x_38;
         targetY_24 = ((T6280B4Target*)target_10)->y_3c;
         targetZ_28 = ((T6280B4Target*)target_10)->z_40;
-        if (((T6280B4Unit*)actor_08)->proto_08->id_10 == 0x252 && ((T6280B4Target*)target_10)->proto_08->kind_04 == 0x50)
+        if (((T6280B4Unit*)actor_08)->proto_08->id_10 == 0x252 && ((T6280B4Target*)target_10)->proto_08->type_04 == 0x50)
             range = 1.0f;
         T53CD90Action5* a = new T53CD90Action5(((T6280B4Unit*)actor_08), ((T6280B4Target*)target_10), range, ((int)task_30->moveGfx_34));
         if (a)
@@ -261,7 +261,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                 int id = op->field_9c;
                 if (id == 0)
                     continue;
-                short c = o->proto_08->class_16;
+                short c = o->proto_08->cls_16;
                 if (c == 1 || c == 0x2a || 0xb == c || c == 0xe || c == 0x1e || c == 0x3a
                     || c == 3 || c == 0x34 || 0x1b == c || c == 0x27 || c == 0x31 || c == 0x25)
                     continue;

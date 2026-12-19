@@ -484,13 +484,13 @@ struct T52CF70World {
 struct T52CF70Cells { void Remove_45DAB0(void* u); };
 struct T52CF70Obs { void Remove_436FC0(void* u); };
 struct T52CF70Own { char pad_00[0x8c]; T52CF70World* world_8c; T52CF70Cells* cells_90; T52CF70Obs* obs_94; };
-struct T52CF70Kind { char pad_00[0x10]; short f10; char pad_12[0x34 - 0x12]; float f34; float f38; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class B52CF70 {
 public:
     virtual void V00();
     ~B52CF70();               // 0x532EB0
     int field_04;             // +0x04
-    T52CF70Kind* field_08;    // +0x08
+    C_vt621200* field_08;    // +0x08
     T52CF70Own* field_0c;     // +0x0C
     char pad_10[0x1c - 0x10];
     int field_1c;             // +0x1C
@@ -563,14 +563,14 @@ U_52CF70::~U_52CF70()
             field_0c->world_8c->group_2a0->Remove_499DD0(this, 0);
         f214 = 0;
     }
-    if (field_08->f10 == 0x165 && !field_0c->world_8c->f29)
+    if (field_08->id_10 == 0x165 && !field_0c->world_8c->f29)
         M_531470(0x1b);
     if (!f7c && field_1c && !f1c4) {
-        T52CF70Kind* m = field_08;
-        int x0 = (int)(f38 - m->f34);
-        int y0 = (int)(f3c - m->f38);
-        int x1 = (int)(m->f34 + f38 - 0.01f);
-        int y1 = (int)(m->f38 + f3c - 0.01f);
+        C_vt621200* m = field_08;
+        int x0 = (int)(f38 - m->radius_x_34);
+        int y0 = (int)(f3c - m->radius_y_38);
+        int x1 = (int)(m->radius_x_34 + f38 - 0.01f);
+        int y1 = (int)(m->radius_y_38 + f3c - 0.01f);
         field_0c->world_8c->map_34->Place_47CB80(x0, y0, x1, y1);
     }
 }
@@ -610,8 +610,8 @@ void C_vt627428::Reset_52D170()
             ((T52CF70World*)owner_0C->map_8c)->group_2a0->Remove_499DD0(this, 0);
         group_214 = 0;
     }
-    if ((((T52CF70Kind*)master_08)->f10 == 0x165 && !((T52CF70World*)owner_0C->map_8c)->f29)
-        || (((T52CF70Kind*)master_08)->f10 == 0x32 && !((T52CF70World*)owner_0C->map_8c)->f29
+    if ((((C_vt621200*)master_08)->id_10 == 0x165 && !((T52CF70World*)owner_0C->map_8c)->f29)
+        || (((C_vt621200*)master_08)->id_10 == 0x32 && !((T52CF70World*)owner_0C->map_8c)->f29
             && ((T52D170Map*)((T52CF70World*)owner_0C->map_8c)->map_34)->M_481740((int)world_x_38, (int)world_y_3c) != 8))
         M_531470(0x1b);
     int* p = field_224;

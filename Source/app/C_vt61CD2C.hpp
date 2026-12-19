@@ -28,7 +28,7 @@ public:
     char pad_44[4];
     unsigned char state_48;      // +0x48
 };
-class T4075D0Master { public: char pad_00[0x18]; int field_18; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T407650Unit {
 public:
     virtual void U_000(); virtual void U_004(); virtual void U_008(); virtual void U_00C(); virtual void U_010(); virtual void U_014();
@@ -65,7 +65,7 @@ public:
     virtual void U_2E8(); virtual void U_2EC(); virtual void U_2F0(); virtual void U_2F4(); virtual void U_2F8(); virtual void U_2FC();
     virtual void U_300(); virtual int Move_304(int id, float x, float y, float z, float r, int a, int c, int b);
     int id_04;                   // +0x04
-    T4075D0Master* master_08;    // +0x08
+    C_vt621200* master_08;    // +0x08
     T407650Player* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38

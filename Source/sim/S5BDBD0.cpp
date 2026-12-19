@@ -64,12 +64,12 @@ void S5BDBD0::Save_5BD600(int fd)
 // visible / not, 18 garrison count, 19 difficulty.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
-class T5BD640Type { public: char pad_00[0x10]; short id_10; char pad_12[0x34 - 0x12]; float radius_34; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5BD640Obj {
 public:
     char pad_00[0x4];
     int id_4;                                 // +0x04
-    T5BD640Type* type_8;                      // +0x08
+    C_vt621200* type_8;                      // +0x08
     void* owner_c;                            // +0x0C
     char pad_10[0x24 - 0x10];
     struct T5BD640Garr { int pad_0; int count_4; }* garr_24;  // +0x24
@@ -143,7 +143,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
     case 2: {
         int dx = (int)(((T5BD640Obj*)obj1)->x_38 - ((T5BD640Obj*)obj2)->x_38);
         int dy = (int)(((T5BD640Obj*)obj1)->y_3c - ((T5BD640Obj*)obj2)->y_3c);
-        int d = (int)(((T5BD640Obj*)obj1)->type_8->radius_34 + ((T5BD640Obj*)obj2)->type_8->radius_34) + 2;
+        int d = (int)(((T5BD640Obj*)obj1)->type_8->radius_x_34 + ((T5BD640Obj*)obj2)->type_8->radius_x_34) + 2;
         if (dx >= -d && dy >= -d && dx <= d && dy <= d)
             r = 1;
         break;

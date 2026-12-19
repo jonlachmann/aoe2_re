@@ -131,18 +131,7 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 // local view kept: the unit/object slot and field views (the search is the
 // only body that uses slots +0x118/+0x14C/+0x28C on the unit).
 #define V83(n) virtual void v##n();
-class TPathMaster_4A83B0 {
-public:
-    char pad_00[0x10];
-    short type_10;                // +0x10
-    char pad_12[0x16 - 0x12];
-    short id_16;                  // +0x16
-    char pad_18[0x34 - 0x18];
-    float rx_34;                  // +0x34
-    float ry_38;                  // +0x38
-    char pad_3c[0x6e - 0x3c];
-    short terrain_6e;             // +0x6E terrain restriction index
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class TPathOwner_4A83B0 {
 public:
     V83(00) V83(01) V83(02) V83(03) V83(04) V83(05) V83(06)
@@ -175,7 +164,7 @@ public:
     V83(b0) V83(b1) V83(b2) V83(b3) V83(b4) V83(b5) V83(b6) V83(b7)
     virtual int V_2e0(int a);     // +0x2E0
     int id_04;                    // +0x04
-    TPathMaster_4A83B0* master_08; // +0x08
+    C_vt621200* master_08; // +0x08
     TPathOwner_4A83B0* owner_0c;  // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -251,7 +240,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         || gx < 0 || gy < 0 || gx > field_04 || gy > field_04)
         goto fail;
     {
-    TPathMaster_4A83B0** fp1 = &u->master_08;
+    C_vt621200** fp1 = &u->master_08;
     TPathUnit_4A83B0* tobj = 0;
     if (target != -1)
         tobj = ((TPathWorld_4A83B0*)field_10)->Get_5EA420(target);
@@ -271,11 +260,11 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         }
         goalX = (int)tobj->x_38;
         goalY = (int)tobj->y_3c;
-        TPathMaster_4A83B0* m = tobj->master_08;
-        xlo = (int)(tobj->x_38 - m->rx_34);
-        ylo = (int)(tobj->y_3c - m->ry_38);
-        xhi = (int)(tobj->x_38 + tobj->master_08->rx_34 - 0.01f);
-        yhi = (int)(m->ry_38 + tobj->y_3c - 0.01f);
+        C_vt621200* m = tobj->master_08;
+        xlo = (int)(tobj->x_38 - m->radius_x_34);
+        ylo = (int)(tobj->y_3c - m->radius_y_38);
+        xhi = (int)(tobj->x_38 + tobj->master_08->radius_x_34 - 0.01f);
+        yhi = (int)(m->radius_y_38 + tobj->y_3c - 0.01f);
     }
     if (r > 1.0f && !tobj) {
         int dx = gx - sx;
@@ -288,15 +277,15 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             return 1;
         }
     }
-    if (u->V_118() == 0.0f && (*fp1)->type_10 != 0x2a) {
+    if (u->V_118() == 0.0f && (*fp1)->id_10 != 0x2a) {
         if (len)
             *(int*)len = 0;
         if (path)
             path->count_0c = 0;
         return 0;
     }
-    int mask1 = g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[(*fp1)->terrain_6e]) ^ 0xff;
-    int mask2 = (g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[(*fp1)->terrain_6e]) ^ 0xff) | 0x4000;
+    int mask1 = g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[(*fp1)->terrain_table_6E]) ^ 0xff;
+    int mask2 = (g_66db74->Mask_49C070(((TPathWorld_4A83B0*)field_10)->terrain_60[(*fp1)->terrain_table_6E]) ^ 0xff) | 0x4000;
     id_count_ce638 = 0;
     int ids[255];
     ids[0] = u->id_04;
@@ -502,7 +491,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                     TPathUnit_4A83B0* gate;
                     for (q = 0; q < cnt; q++) {
                         gate = tile->units_14[q];
-                        if (gate->master_08->id_16 == 0x27)
+                        if (gate->master_08->cls_16 == 0x27)
                             goto gateFound;
                     }
                     { blk = 0xfe; goto checked; }

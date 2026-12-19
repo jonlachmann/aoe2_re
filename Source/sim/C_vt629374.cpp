@@ -100,7 +100,7 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
 // 0xD when it cannot be built); 1 and 13 set the master's task.
 class T54C850Map { public: struct T54C850Unit* M_49A920(int a1, float x, float y, int a4, int a5, struct T54C850Unit* u); };
 class T54C850Player { public: char pad_00[0x78]; T54C850Map* map_78; };
-class T54C850Master { public: char pad_00[0x18]; int task_18; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct T54C850Unit {
 public:
     virtual void a00(); virtual void a01(); virtual void a02(); virtual void a03();
@@ -109,7 +109,7 @@ public:
     virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
     virtual void SetTask_40(int task);                        // +0x40
     int id_04;
-    T54C850Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     T54C850Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -143,7 +143,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
         SetState_4015F0(2);
         return;
     case 2:
-        ((T54C850Unit*)actor_08)->SetTask_40(((T54C850Unit*)actor_08)->master_08->task_18);
+        ((T54C850Unit*)actor_08)->SetTask_40(((int)((T54C850Unit*)actor_08)->master_08->standing_graphic_18));
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -177,7 +177,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     }
     case 1:
     case 13:
-        ((T54C850Unit*)actor_08)->SetTask_40(((T54C850Unit*)actor_08)->master_08->task_18);
+        ((T54C850Unit*)actor_08)->SetTask_40(((int)((T54C850Unit*)actor_08)->master_08->standing_graphic_18));
         return;
     }
 }

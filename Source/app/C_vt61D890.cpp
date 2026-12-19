@@ -398,7 +398,7 @@ public:
     int field_1020;                  // +0x1020
     int field_1024;                  // +0x1024
 };
-class S413Master { public: char pad_00[0x10]; short id_10; char pad_12[4]; short type_16; char pad_18[0x14]; float f_2c; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class S413Obj {
 public:
     virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
@@ -439,7 +439,7 @@ public:
     float Dist_52B460(S413Obj* o);
     float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
-    S413Master* master_08;           // +0x08
+    C_vt621200* master_08;           // +0x08
     S413Player* owner_0c;            // +0x0c
     char pad_10[0x10];
     int field_20;                    // +0x20
@@ -861,13 +861,13 @@ void C_vt61D890::F_4135D0_4135D0(float x, float y, char f)
             if (order_28 == 0x2bd && field_4c != -1) {
                 S413Obj* obj = Lookup_419790(field_4c);
                 if (obj != 0 && obj->Act_52BDA0() != 0) {
-                    g_6642E8 = g_772278->Gather_5DD0B0((int)obj->x_38, (int)obj->y_3c, (int)obj->master_08->f_2c,
+                    g_6642E8 = g_772278->Gather_5DD0B0((int)obj->x_38, (int)obj->y_3c, (int)obj->master_08->line_of_sight_2c,
                                                        obj->owner_0c->id_9c, cols_160, ncols_164, &unit_04->owner_0c->field_d8);
                     goto done;
                 }
             }
             int range = (int)unit_04->V_160();
-            int r2 = (int)unit_04->master_08->f_2c + 1;
+            int r2 = (int)unit_04->master_08->line_of_sight_2c + 1;
             if (range < r2)
                 range = r2;
             g_6642E8 = g_772278->Gather_5DD0B0((int)x, (int)y, range, unit_04->owner_0c->id_9c, cols_160, ncols_164,
@@ -977,9 +977,9 @@ int C_vt61D890::PickTarget_413810(S413Pt pt, float range, char noCur, char check
         float d = unit_04->Dist_52B460(cur);
         if (d <= unit_04->V_128() || unit_04->V_118() > 0.0f) {
             s.Add_414310((T662Obj*)unit_04, (T662Obj*)cur, d,
-                         Classify_411C30(cur->master_08->id_10, cur->master_08->type_16));
+                         Classify_411C30(cur->master_08->id_10, cur->master_08->cls_16));
             if (!noCur && d <= range && cur->V_118() > 0.0f)
-                curClass = Classify_411C30(cur->master_08->id_10, cur->master_08->type_16);
+                curClass = Classify_411C30(cur->master_08->id_10, cur->master_08->cls_16);
         }
     }
     if (nids > 0 && ids != 0) {
@@ -991,12 +991,12 @@ int C_vt61D890::PickTarget_413810(S413Pt pt, float range, char noCur, char check
                 continue;
             float d = unit_04->Dist_52B460(o);
             s.Add_414310((T662Obj*)unit_04, (T662Obj*)o, d,
-                         Classify_411C30(o->master_08->id_10, o->master_08->type_16));
+                         Classify_411C30(o->master_08->id_10, o->master_08->cls_16));
         }
     }
     siege = 0;
     {
-        short t = unit_04->master_08->type_16;
+        short t = unit_04->master_08->cls_16;
         if (t == 0x15 || t == 2 || t == 0x14 || t == 0x16 || t == 0x35)
             siege = 1;
     }
@@ -1029,24 +1029,24 @@ int C_vt61D890::PickTarget_413810(S413Pt pt, float range, char noCur, char check
                 continue;
             if (o->field_20 != 0 || !AcceptsTarget_4C(o))
                 continue;
-            if (pass == 3 && !V_50(o->master_08->type_16))
+            if (pass == 3 && !V_50(o->master_08->cls_16))
                 continue;
             if (!wall) {
-                short t = o->master_08->type_16;
+                short t = o->master_08->cls_16;
                 if (t == 0x1b || t == 0x27)
                     continue;
             }
             if (!allTypes) {
-                short t = o->master_08->type_16;
+                short t = o->master_08->cls_16;
                 if (t == 3 || t == 0x1b || t == 0x34 || t == 0x27 || t == 0x33 || t == 0x36)
                     continue;
             }
-            if (unit_04->owner_0c->F_48F970() == 1 && o->master_08->type_16 == 0xa
+            if (unit_04->owner_0c->F_48F970() == 1 && o->master_08->cls_16 == 0xa
                 && o->master_08->id_10 != 0x7e)
                 continue;
-            if (unit_04->owner_0c->F_48F970() == 1 && unit_04->master_08->type_16 != 0x34
+            if (unit_04->owner_0c->F_48F970() == 1 && unit_04->master_08->cls_16 != 0x34
                 && unit_04->master_08->id_10 != 0x52) {
-                short t = o->master_08->type_16;
+                short t = o->master_08->cls_16;
                 if ((t == 0x15 || t == 2 || t == 0x14 || t == 0x16 || t == 0x35) && !siege)
                     continue;
             }
@@ -1061,7 +1061,7 @@ int C_vt61D890::PickTarget_413810(S413Pt pt, float range, char noCur, char check
                 continue;
             if (maxr < d)
                 continue;
-            k = Classify_411C30(o->master_08->id_10, o->master_08->type_16);
+            k = Classify_411C30(o->master_08->id_10, o->master_08->cls_16);
             if (curClass != -1 && k != curClass)
                 continue;
             s.Add_414310((T662Obj*)unit_04, (T662Obj*)o, d, k);
@@ -1395,7 +1395,7 @@ float C_vt61D890::F_414AD0_414AD0()
 {
     int n = unit_04->owner_0c->world_8c->F_5EA3A0();
     if (unit_04->owner_0c->F_48F970() == 0 || n < 3)
-        return unit_04->master_08->f_2c + unit_04->master_08->f_2c;
+        return unit_04->master_08->line_of_sight_2c + unit_04->master_08->line_of_sight_2c;
     int pct = 100;
     if (g_6645c4->Get928_421760() == 1) {
         if (n == 3 && unit_04->owner_0c->field_1024 != 100)
@@ -1409,7 +1409,7 @@ float C_vt61D890::F_414AD0_414AD0()
     } else if (n == 4) {
         pct = 50;
     }
-    float r = pct * unit_04->master_08->f_2c * 0.01f;
+    float r = pct * unit_04->master_08->line_of_sight_2c * 0.01f;
     if (r < 1.0f)
         return 1.0f;
     return r;
@@ -1522,7 +1522,7 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
             } else if (side == 1) {
                 if (i != 3) continue;
             }
-            if (type != -1 && obj->master_08->type_16 != type)
+            if (type != -1 && obj->master_08->cls_16 != type)
                 continue;
             if (id != -1 && obj->master_08->id_10 != id)
                 continue;
@@ -1617,9 +1617,9 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
             else
             {
                 unsigned char* fp1 = &unit_04->state_48;
-                if (unit_04 == cur && r->dist_4 > unit_04->master_08->f_2c + 5.0f)
+                if (unit_04 == cur && r->dist_4 > unit_04->master_08->line_of_sight_2c + 5.0f)
                     goto done;
-                if (t == cur && r->dist_4 > t->master_08->f_2c + 10.0f)
+                if (t == cur && r->dist_4 > t->master_08->line_of_sight_2c + 10.0f)
                     goto done;
                 if ((*fp1) >= 2 &&
                     (maxv == -1 || (phase != 0 && phase != 2) || o->field_4f < maxv))
@@ -1677,7 +1677,7 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
     int best = -1;
     int ux = (int)u->x_38;
     int uy = (int)u->y_3c;
-    int r = (int)u->master_08->f_2c + 3;
+    int r = (int)u->master_08->line_of_sight_2c + 3;
     float fr = (float)r;
     int x0 = (int)(u->x_38 - fr);
     int x1 = (int)(u->x_38 + fr);
@@ -1737,7 +1737,7 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
         v.x = *outx;
         v.y = *outy;
         v.z = (int)w->z_40;
-        return w->V_1C0(v, w->master_08->f_2c - 1.0f, -1, 0, -1, -1, 0);
+        return w->V_1C0(v, w->master_08->line_of_sight_2c - 1.0f, -1, 0, -1, -1, 0);
     }
     }
     return 0;
@@ -1827,7 +1827,7 @@ int C_vt61D890::F_415920(int a1, int a2)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
                 return 1;
             }
-            SetTarget_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+            SetTarget_416DA0(a1, o->master_08->cls_16, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
@@ -1849,7 +1849,7 @@ inline int C_vt61D890::Target_4159D0(int a1, int order)
         SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
         return 1;
     }
-    SetTarget_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+    SetTarget_416DA0(a1, o->master_08->cls_16, o->x_38, o->y_3c, o->z_40);
     return 1;
 }
 int C_vt61D890::F_4159D0(int a1, int a2)
@@ -1888,7 +1888,7 @@ int C_vt61D890::F_415B10(int a1, int a2)
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
             else
-                SetTarget_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+                SetTarget_416DA0(a1, o->master_08->cls_16, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
@@ -1906,7 +1906,7 @@ int C_vt61D890::F_415BB0(int a1, int a2)
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
             else
-                SetTarget_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+                SetTarget_416DA0(a1, o->master_08->cls_16, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
@@ -1924,7 +1924,7 @@ int C_vt61D890::F_415C50(int a1, int a2)
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
             else
-                SetTarget_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+                SetTarget_416DA0(a1, o->master_08->cls_16, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
@@ -1942,7 +1942,7 @@ int C_vt61D890::F_415CF0(int a1, int a2)
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
             else
-                SetTarget_416DA0(a1, o->master_08->type_16, o->x_38, o->y_3c, o->z_40);
+                SetTarget_416DA0(a1, o->master_08->cls_16, o->x_38, o->y_3c, o->z_40);
             return 1;
         }
     }
@@ -1964,7 +1964,7 @@ int C_vt61D890::F_415760_415760(int a)
         prevOrder_50 = order_28;
         order_28 = -1;
         field_2c = -1;
-        if (unit_04->master_08->type_16 != 0x12) {
+        if (unit_04->master_08->cls_16 != 0x12) {
             hx_16c = unit_04->x_38;
             hy_170 = unit_04->y_3c;
         }
@@ -2033,7 +2033,7 @@ int C_vt61D890::F_415ED0(int a1, int a2, int a3)
             if (obj == 0)
                 SetTarget_416DA0(unit_04->id_04, -1, 0.0f, 0.0f, 0.0f);
             else
-                SetTarget_416DA0(unit_04->id_04, obj->master_08->type_16, obj->x_38, obj->y_3c, obj->z_40);
+                SetTarget_416DA0(unit_04->id_04, obj->master_08->cls_16, obj->x_38, obj->y_3c, obj->z_40);
             return 1;
         }
     }
@@ -2241,7 +2241,7 @@ int C_vt61D890::Flee_416610(int a, int id)
         if (o != 0) {
             sx += o->x_38 - unit_04->x_38;
             sy += o->y_3c - unit_04->y_3c;
-            if (o->master_08->type_16 == 0x16) {
+            if (o->master_08->cls_16 == 0x16) {
                 flag = 1;
                 if (lead == -1)
                     lead = o->id_04;
@@ -2255,7 +2255,7 @@ int C_vt61D890::Flee_416610(int a, int id)
             sy += o->y_3c - unit_04->y_3c;
         }
     }
-    int type = unit_04->master_08->type_16;
+    int type = unit_04->master_08->cls_16;
     if (unit_04->owner_0c->F_48F970() == 1 && unit_04->V_118() > 0.0f && type != 0x15 && type != 2 &&
         type != 0x14 && type != 0x16 && type != 0x35 && type != 3 && type != 0x34 && type != 0x1b &&
         type != 0x27 && type != 0x36 && flag == 1 && id == -1) {
@@ -2265,7 +2265,7 @@ int C_vt61D890::Flee_416610(int a, int id)
             if (unit_04->id_04 != oid) {
                 S413Obj* p = Lookup_419790(oid);
                 if (p != 0) {
-                    int t = p->master_08->type_16;
+                    int t = p->master_08->cls_16;
                     if (p->Act_52BDA0() != 0 && p->state_48 <= 2 && !(p->V_118() < 1e-7f) && t != 3 &&
                         t != 0x34 && t != 0x1b && t != 0x27 && t != 0x36 &&
                         ((T416610Act*)p->Act_52BDA0())->Get_5BF820() == -1 && !p->V_1E0())
@@ -2275,7 +2275,7 @@ int C_vt61D890::Flee_416610(int a, int id)
         }
     }
     float r = unit_04->V_118() * 2.0f;
-    if (unit_04->owner_0c->F_48F970() == 1 && unit_04->master_08->type_16 == 0x14)
+    if (unit_04->owner_0c->F_48F970() == 1 && unit_04->master_08->cls_16 == 0x14)
         r = 10.0f;
     float len = (float)sqrt(sx * sx + sy * sy);
     if (len < 1e-7f) {
@@ -2450,7 +2450,7 @@ void C_vt61D890::F_416EE0_416EE0()
     S413World* world = unit_04->owner_0c->world_8c;
     for (j = 0; j < g_77224C[0]; j++) {
         S413Obj* obj = world->Get_5EA420(g_772260[0][j].id);
-        if (obj != 0 && obj->master_08->type_16 != 0xf)
+        if (obj != 0 && obj->master_08->cls_16 != 0xf)
             unit_04->owner_0c->Notify_11C(me, player, 0x20d, obj->id_04, 0, 0);
     }
     int n = unit_04->owner_0c->F_48F970() ? 2 : 3;
@@ -2480,7 +2480,7 @@ void C_vt61D890::CollectTargets_417040(int player, int* ids, int* count, int max
     if (player == 0) {
         for (int i = 0; i < g_77224C[0]; i++) {
             S413Obj* o = w->Get_5EA420(g_772260[0][i].id);
-            if (o == 0 || o->state_48 > 2 || o->master_08->type_16 != 10)
+            if (o == 0 || o->state_48 > 2 || o->master_08->cls_16 != 10)
                 continue;
             if (start > 0) {
                 int j;
@@ -2503,7 +2503,7 @@ void C_vt61D890::CollectTargets_417040(int player, int* ids, int* count, int max
                 continue;
             if (player != -1 && o->owner_0c->id_9c != player)
                 continue;
-            if (k == 3 && !V_50(o->master_08->type_16))
+            if (k == 3 && !V_50(o->master_08->cls_16))
                 continue;
             if (start > 0) {
                 int j;
@@ -2567,7 +2567,7 @@ void C_vt61D890::CallForHelp_417250(int id)
             S413Obj* o = Lookup_419790(g_772260[i][j].id);
             if (o == 0 || o->Act_52BDA0() == 0 || o->owner_0c == 0 || o->state_48 > 2)
                 continue;
-            short type = o->master_08->type_16;
+            short type = o->master_08->cls_16;
             if (type == 1 || type == 3 || type == 0x15 || type == 0x12 || type == 0x14 ||
                 type == 2 || type == 0x1b || type == 0x27 || type == 0x13)
                 continue;
@@ -2777,7 +2777,6 @@ public:
     char pad_90[0xc];
     int id_9c;                       // +0x9c
 };
-class S417A40Master { public: char pad_00[4]; char class_4; char pad_05[0xb]; short id_10; char pad_12[4]; short type_16; };
 class S417A40Act {
 public:
     virtual void a_0(); virtual void a_4(); virtual void a_8(); virtual void a_C(); virtual void a_10(); virtual void a_14(); virtual void a_18(); virtual void a_1C();
@@ -2821,7 +2820,7 @@ public:
     virtual S417A40Pt Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
     S417A40Act* Act_52BDA0();
     int id_04;                       // +0x04
-    S417A40Master* master_08;        // +0x08
+    C_vt621200* master_08;        // +0x08
     S417A40Player* owner_0c;         // +0x0c
     char pad_10[0x20];
     float f_30;                      // +0x30
@@ -3022,7 +3021,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
         }
         if (r == 0)
             break;
-        short t = tgt->master_08->type_16;
+        short t = tgt->master_08->cls_16;
         if ((t == 3 || t == 0x1B || t == 0x34) && self->unit_04->owner_0c->F_48F970() == 0) {
             if (self->order_28 == 0x2C7)
                 self->F_419820();
@@ -3034,12 +3033,12 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
             break;
         if (tgt->master_08->id_10 == 0x114)
             break;
-        if (tgt->master_08->type_16 == 0x34 && obj->master_08->type_16 == 0x34)
+        if (tgt->master_08->cls_16 == 0x34 && obj->master_08->cls_16 == 0x34)
             break;
-        if (obj->master_08->class_4 == 0x3C)
+        if (obj->master_08->type == 0x3C)
             break;
-        if (obj->master_08->type_16 == 0x34) {
-            short ut = self->unit_04->master_08->type_16;
+        if (obj->master_08->cls_16 == 0x34) {
+            short ut = self->unit_04->master_08->cls_16;
             if (ut != 0xD && ut != 0x36 && ut != 0x16)
                 break;
         }
@@ -3287,7 +3286,6 @@ public:
     int field_120;                   // +0x120
     int field_124;                   // +0x124
 };
-class S418930Master { public: char pad_00[0x16]; short type_16; };
 class S418930Act { public: virtual void A0(); virtual void A4(); virtual void A8(); virtual void AC();
   virtual void A10(); virtual void A14(); virtual void A18(); virtual void A1C(); virtual void A20();
   virtual void A24(); virtual void A28(); virtual void A2C(); virtual void A30(); virtual void A34();
@@ -3349,7 +3347,7 @@ public:
     float Dist_52B510(float x, float y, float z);
     S418930Act* Act_52BDA0();
     int id_04;                       // +0x04
-    S418930Master* master_08;        // +0x08
+    C_vt621200* master_08;        // +0x08
     S418930Player* owner_0c;         // +0x0c
     char pad_10[0x28];
     float x_38, y_38, z_40;          // +0x38
@@ -3617,13 +3615,13 @@ int C_vt61D890::Order_418930()
         if (obj != 0) {
             if (obj->owner_0c->id_9c == 0)
                 return 9;
-            short t = obj->master_08->type_16;
+            short t = obj->master_08->cls_16;
             if (t == 3 || t == 0x1B || t == 0x34 || t == 0x27 || t == 0x31) {
                 if (self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
                     return 9;
                 flag = 1;
             }
-            t = obj->master_08->type_16;
+            t = obj->master_08->cls_16;
             if (t == 0x33 || t == 0x36) {
                 if (self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
                     return 9;
@@ -3971,7 +3969,7 @@ bool C_vt61D890::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199
     r->time_8 = unit_04->owner_0c->world_8c->time_10;
     r->pos_c = pos;
     r->target_18 = target;
-    r->class_1c = Classify_411C30(obj->master_08->id_10, obj->master_08->type_16);
+    r->class_1c = Classify_411C30(obj->master_08->id_10, obj->master_08->cls_16);
     r->pos_20 = pos2;
     F_419E80_419E80(r);
     return true;

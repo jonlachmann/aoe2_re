@@ -595,16 +595,7 @@ char C_vt61C71C::Update_403250()
 // a depleted 0x50 target ends the action (message 0xBEB), otherwise the
 // target is handed to the actor (slot +0xE0), the selection/minimap ping and
 // owner-change bookkeeping run, and the action finishes with state 1.
-struct M403490 {
-    char pad_00[4];
-    unsigned char byte_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short field_10;               // +0x10
-    char pad_12[4];
-    short field_16;               // +0x16
-    char pad_18[0x2a - 0x18];
-    short field_2a;               // +0x2A
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 struct Z403490 { char pad_00[0x660]; C_cluster_51FB60* field_660; };
 struct W403490 { char pad_00[0x3c]; Z403490* field_3c; };
@@ -742,7 +733,7 @@ public:
     virtual void u_16c();
     virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);
     int id_04;                    // +0x04
-    M403490* master_08;           // +0x08
+    C_vt621200* master_08;           // +0x08
     P403490* owner_0c;            // +0x0C
     char pad_10[0x20 - 0x10];
     int field_20;                 // +0x20
@@ -777,7 +768,7 @@ public:
     virtual void t_48();
     virtual void V_4C(void* owner);
     int id_04;                    // +0x04
-    M403490* master_08;           // +0x08
+    C_vt621200* master_08;           // +0x08
     P403490* owner_0c;            // +0x0C
     char pad_10[0x30 - 0x10];
     float field_30;               // +0x30
@@ -810,11 +801,11 @@ MATCH_FUNC(0x403490)
 int C_vt61C71C::Complete_403490()
 {
     U403490* u = ((U403490*)actor_08);
-    if (u->master_08->field_16 == 4)
+    if (u->master_08->cls_16 == 4)
     {
-        M403490* m = ((O403490*)target_10)->master_08;
-        if (m->field_16 != 0x34 && m->field_10 != 0x52 && u->field_44 > 0.0f &&
-            m->byte_04 == 0x50)
+        C_vt621200* m = ((O403490*)target_10)->master_08;
+        if (m->cls_16 != 0x34 && m->id_10 != 0x52 && u->field_44 > 0.0f &&
+            m->type_04 == 0x50)
         {
             short type = u->field_4c;
             if (type == 0xf || type == 0x10 || type == 0x11)
@@ -830,7 +821,7 @@ int C_vt61C71C::Complete_403490()
         }
     }
     O403490* t = ((O403490*)target_10);
-    if (t->master_08->byte_04 == 0x50 && t->master_08->field_2a * 0.2f >= t->field_30)
+    if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->field_30)
     {
         g_6645c4->V_44(0xbeb, ((U403490*)actor_08)->owner_0c->field_9c);
         if (!field_3c)
@@ -843,7 +834,7 @@ int C_vt61C71C::Complete_403490()
     if (((U403490*)actor_08)->field_20 != 0)
     {
         int x, y;
-        if (((O403490*)target_10)->master_08->byte_04 == 0x50 && ((U403490*)actor_08)->M_52C240(&y, &x) &&
+        if (((O403490*)target_10)->master_08->type_04 == 0x50 && ((U403490*)actor_08)->M_52C240(&y, &x) &&
             ((U403490*)actor_08)->owner_0c->world_8c->field_3c->field_660 != 0)
             ((U403490*)actor_08)->owner_0c->world_8c->field_3c->field_660->Play_51FF10(1, y, x, -1, -1);
         if (((O403490*)target_10)->owner_0c->field_9c == 0)
@@ -859,7 +850,7 @@ int C_vt61C71C::Complete_403490()
         }
         return 1;
     }
-    if (((O403490*)target_10)->master_08->byte_04 == 0x50)
+    if (((O403490*)target_10)->master_08->type_04 == 0x50)
         g_6645c4->V_44(0xbf9, ((U403490*)actor_08)->owner_0c->field_9c);
     else
         g_6645c4->V_44(0xbfa, ((U403490*)actor_08)->owner_0c->field_9c);

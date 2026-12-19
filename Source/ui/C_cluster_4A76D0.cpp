@@ -114,14 +114,11 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
 // the target (or point), else return the 0x66FA50 tile search (0x4A83B0).
 // The coarse failure jumps to the shared `fail` exit placed after the
 // distance test, where the original keeps its destroy-and-return-0 block.
-struct PProto_4A7900 {
-    char pad[0x10]; short type_10; char pad12[0x16 - 0x12]; short class_16;
-    char pad18[0x34 - 0x18]; float radius_34; char pad38[0x6e - 0x38]; short color_6e;
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct PTab_4A7900 { char pad[0x60]; float** tab_60; };
 struct POwner_4A7900 { char pad[0x8c]; PTab_4A7900* f8c; char pad90[0x9c - 0x90]; int f9c; };
 struct PUnit_4A7900 {
-    char pad[4]; int id_04; PProto_4A7900* proto_08; POwner_4A7900* owner_0c;
+    char pad[4]; int id_04; C_vt621200* proto_08; POwner_4A7900* owner_0c;
     float Dist_52B460(PUnit_4A7900* o);
     float Dist_52B510(float x, float y, float z);
 };
@@ -141,7 +138,7 @@ struct PQuad_4A7900 {
     unsigned char FindPath_483F00(PList_4A7900* path, float sx, float sy, float gx, float gy,
                          float r1, float r2, int unused, int nblk, int* blk);
 };
-struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(PProto_4A7900* p); };
+struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(C_vt621200* p); };
 class PFinder_4A7900 {
 public:
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7900* u, float r, int a7,
@@ -174,21 +171,21 @@ int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, 
         t = (PUnit_4A7900*)World_4A7720()->GetObject_5EA420(id);
     PList_4A7900 pts(-1);
     int big = 0;
-    if (t && (t->proto_08->type_10 == 0x2d || t->proto_08->class_16 == 0x21))
+    if (t && (t->proto_08->id_10 == 0x2d || t->proto_08->cls_16 == 0x21))
         big = 1;
     PQuad_4A7900* q = ((PQuads_4A7900*)World_4A7720()->quads_74)->GetQuadtree_487370(u->proto_08);
     if (quick == 1 && q)
     {
         float r = 0.0f;
         if (t)
-            r = t->proto_08->radius_34;
+            r = t->proto_08->radius_x_34;
         int res;
         if (big == 1)
             res = q->FindPath_483F00(&pts, from.x, from.z, to.x, to.z,
-                                     r + u->proto_08->radius_34, range + 3.0f, 0, 0, 0);
+                                     r + u->proto_08->radius_x_34, range + 3.0f, 0, 0, 0);
         else
             res = q->FindPath_483F00(&pts, from.x, from.z, to.x, to.z,
-                                     r + u->proto_08->radius_34, range, 0, 0, 0);
+                                     r + u->proto_08->radius_x_34, range, 0, 0, 0);
         if (res != 1 && res != 0)
             goto fail;
     }
@@ -204,9 +201,9 @@ int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, 
             g_66F640[1] = id;
             n = 2;
         }
-        int res = sub_4A7720(&from, &to, u->proto_08->radius_34, range, id, g_66F640, n, 0, 0,
+        int res = sub_4A7720(&from, &to, u->proto_08->radius_x_34, range, id, g_66F640, n, 0, 0,
                              (PList_4A7720*)&pts,
-                             u->owner_0c->f8c->tab_60[u->proto_08->color_6e], keepBounds,
+                             u->owner_0c->f8c->tab_60[u->proto_08->terrain_table_6E], keepBounds,
                              u->owner_0c->f9c);
         if (res == 0 || res == 1)
         {

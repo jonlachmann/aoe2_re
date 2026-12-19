@@ -170,7 +170,7 @@ void C_vt61CD2C::SetState_4075D0(int s)
     case 13:
     case 14:
         if (field_3c == 0)
-            ((T407650Unit*)actor_08)->Do_040(((T407650Unit*)actor_08)->master_08->field_18);
+            ((T407650Unit*)actor_08)->Do_040(((int)(S4779C8*)((T407650Unit*)actor_08)->master_08->standing_graphic_18));
         break;
     }
 }

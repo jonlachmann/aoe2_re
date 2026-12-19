@@ -1170,13 +1170,7 @@ char* C_vt62C1E0::Name_5B5CB0(int i)
 // headers keep raw guest vptrs or disagreeing field types; these slot calls
 // need small vtable views (same pattern as T5B2D00* / T5B9DF0* in this TU).
 #define V4_5B5D00(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-class T5B5D00Master {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5B5D00Player;
 class T5B5D00Obj {
 public:
@@ -1184,7 +1178,7 @@ public:
     virtual void v70();
     virtual void Remove_74();     // +0x74
     int id_04;                    // +0x04
-    T5B5D00Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     T5B5D00Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -1299,7 +1293,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
         o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
-        if (o && o->master_08->class_16 != 0x32 && o->master_08->class_16 != 0x1b
+        if (o && o->master_08->cls_16 != 0x32 && o->master_08->cls_16 != 0x1b
             && PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2) {
             if (msg == 0x69) {
                 if (helpMode_B48) {

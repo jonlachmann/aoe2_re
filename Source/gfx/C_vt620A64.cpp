@@ -2889,10 +2889,10 @@ public:
     virtual void s148();
     virtual int SetPending_254(TWorldPath* p, int target, float r, int mode);   // +0x254
 };
-struct TUGType_46FE80 { char pad_00[0x34]; float r_34; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct TUGNear_46FE80 {
     char pad_00[0x08];
-    TUGType_46FE80* type_08;      // +0x08
+    C_vt621200* type_08;      // +0x08
     int owner_0c;                 // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -2949,7 +2949,7 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
     C_cluster_483790* pf = ((TUGObj74_46FE80*)w->obj_74)->Find_487370(((TUGNear_46FE80*)nearest_B8)->type_08);
     if (pf)
         pf->FindPath_483F00((C_cluster_483790_Path*)&list, NB46FE80(this)->x_38, NB46FE80(this)->y_3c, x, z,
-                            NB46FE80(this)->type_08->r_34 + target_radius_364, flag, NB46FE80(this)->owner_0c, 0, 0);
+                            NB46FE80(this)->type_08->radius_x_34 + target_radius_364, flag, NB46FE80(this)->owner_0c, 0, 0);
     else {
         TUGNear_46FE80* nb = NB46FE80(this);
         g_66fa50.Find_4A83B0((int)nb->x_38, (int)nb->y_3c, (int)x, (int)z, (C_vt61CE24*)nb, flag,
@@ -3989,16 +3989,11 @@ void C_vt620A64::Nearest_472840()
 // 0x23/0x1A6/0x224 into g_66d4c0 (count g_66d4bc); unless the first one's
 // rank group state (+0x174, 0x46A4B0) vetoes it, run 0x46BE70 then
 // 0x46BCE0(id, a) on each.
-struct T472970Master {
-    char pad_00[0x10];
-    short id;                     // +0x10
-    char pad_12[4];
-    short cls;                    // +0x16
-};
+#include "ui/C_vt621200.hpp"   // native (the include above is guest-only)
 struct T472970Unit {
     void* vt;
     int id;                       // +0x04
-    T472970Master* master;        // +0x08
+    C_vt621200* master;        // +0x08
 };
 extern int g_66d4bc;
 MATCH_FUNC(0x472970)
@@ -4008,8 +4003,8 @@ void C_vt620A64::M_472970(int a)
     g_66d4bc = 0;
     for (i = 0; i < count_D0; i++) {
         T472970Unit* u = (T472970Unit*)World()->GetObject_5EA420(ids_D8[i]);
-        if (u && u->master->cls == 13 &&
-            (u->master->id == 0x23 || u->master->id == 0x1a6 || u->master->id == 0x224))
+        if (u && u->master->cls_16 == 13 &&
+            (u->master->id_10 == 0x23 || u->master->id_10 == 0x1a6 || u->master->id_10 == 0x224))
             g_66d4c0[g_66d4bc++] = u->id;
     }
     if (g_66d4bc == 0)

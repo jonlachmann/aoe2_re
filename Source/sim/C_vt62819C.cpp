@@ -645,11 +645,11 @@ int C_vt62819C::Set_53E700(C_vt61CE24* t, float x, float y, float z)
 // The original reads +0x10 twice (test, then reload into esi); VC6 would CSE
 // a plain re-read, so the test read is volatile. The world local (loaded
 // before the id) gives the eax/ecx/edx picks.
-class T53E790Master { public: char pad_00[4]; unsigned char kind_04; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T53E790Obj {
 public:
     char pad_00[8];
-    T53E790Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     char pad_0c[0x194 - 0x0c];
     unsigned char b194;           // +0x194
     char pad_195[0x1c4 - 0x195];
@@ -663,7 +663,7 @@ T53E790Obj* C_vt62819C::Target_53E790()
         T53E790Objs* w = (T53E790Objs*)g_6645c4->world_41C;
         T53E790Obj* t = (T53E790Obj*)target_10;
         if (w->Find_5EA420(targetId_18) == t) {
-            if (t->master_08->kind_04 != 0x50)
+            if (t->master_08->type_04 != 0x50)
                 return t;
             if (!t->parent_1c4)
                 return t;

@@ -23,7 +23,7 @@ class T53Unit;
 class T53List;
 #include "engine-late/C_visgrid.hpp"
 class T53World;
-class T53Type;
+class C_vt621200;
 
 // Object at arg1: a vtable-bearing unit record.
 #define V53(n) virtual void s##n##_();
@@ -50,7 +50,7 @@ public:
     virtual void s44_();                 // +0xB0
 
     int id_4;                     // +0x04
-    T53Type* type_8;              // +0x08 type record
+    C_vt621200* type_8;              // +0x08 type record
     T53Plr* owner_c;              // +0x0C player
     char pad_10[0x38 - 0x10];
     float f38;                    // +0x38
@@ -60,11 +60,7 @@ public:
     unsigned char b48;            // +0x48
 };
 
-class T53Type {
-public:
-    char pad_00[0x10];
-    short type_10;                // +0x10 type id
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 
 class T53Unit {
 public:
@@ -154,7 +150,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
         void* flash = g_6645c4->slot_011();
         if (flash)
             ((T53Flash*)flash)->Flash_5D3AA0(a1->id_4, 0x5dc, 2, 4);
-        if (a3 && a1->type_8->type_10 == 0x252) {
+        if (a3 && a1->type_8->id_10 == 0x252) {
             g_6645c4->PlaySound_4222C0(0x25, 0, 0);
             void* view = g_6645c4->slot_012();
             if (view)
@@ -165,14 +161,14 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
         }
     }
 
-    if (a1->type_8->type_10 == 0x252 && a1->owner_c->Get_48F970()) {
+    if (a1->type_8->id_10 == 0x252 && a1->owner_c->Get_48F970()) {
         T53Unit* u = a1->owner_c->list_78->NearestReachable_49A6F0(
             0x6d, 0x44, a1->f38, a1->f3c, 1, 2, 0);
         if (u)
             a1->s42_(u, u->f38, u->f3c, u->f40);
     }
 
-    if (a1->type_8->type_10 == 0x252) {
+    if (a1->type_8->id_10 == 0x252) {
         int x1 = (int)a1->f38 + 3;
         int x0 = (int)a1->f38 - 3;
         int y0 = (int)a1->f3c - 3;
@@ -192,7 +188,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
                     T53Tile* cell = &map->rows_8e8c[y][x];
                     for (int k = 0; k < cell->count_d; k++) {
                         T53Obj* obj = (T53Obj*)cell->objs_14[k];
-                        if (obj->type_8->type_10 != 0x252)
+                        if (obj->type_8->id_10 != 0x252)
                             continue;
                         if (obj->owner_c->pid_9c != 0)
                             continue;

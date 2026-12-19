@@ -2313,17 +2313,12 @@ void C_vt629C5C::Task_577C90(T629C5CGroup* g)
 }
 
 // Local views for the candidate scans (0x577D20/0x577E20).
-struct T577D20Type {
-    char pad_00[0x10];
-    short id_10;                  // +0x10 unit type id
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16 unit class
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T577D20Obj {
 public:
     int vtbl_00;
     int id_4;                     // +0x4
-    T577D20Type* type_8;          // +0x8
+    C_vt621200* type_8;          // +0x8
     int Owner_52BDA0();
 };
 class T577D20Objects { public: T577D20Obj* Get_5EA420(int id); };
@@ -2345,7 +2340,7 @@ void C_vt629C5C::Scan_577D20()
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < list_118.count; i++) {
         T577D20Obj* o = ((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->Get_5EA420(list_118.At(i));
-        if (o && o->Owner_52BDA0() && o->type_8->class_16 == 0x12 && M_581510(o->id_4)
+        if (o && o->Owner_52BDA0() && o->type_8->cls_16 == 0x12 && M_581510(o->id_4)
             && !FindGroup_5800B0(o->id_4)) {
             int id = o->id_4;
             if (id == -1)
@@ -2377,7 +2372,7 @@ void C_vt629C5C::Scan_577E20()
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < list_118.count; i++) {
         T577D20Obj* o = ((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->Get_5EA420(list_118.At(i));
-        if (o && o->Owner_52BDA0() && o->type_8->class_16 == 0x2b && M_581510(o->id_4)
+        if (o && o->Owner_52BDA0() && o->type_8->cls_16 == 0x2b && M_581510(o->id_4)
             && !FindGroup_5800B0(o->id_4)) {
             int id = o->id_4;
             if (id == -1)
@@ -2875,7 +2870,7 @@ class T57B7B0Obj {
 public:
     int vtbl_00;
     int id_4;                     // +0x4
-    T577D20Type* type_8;          // +0x8
+    C_vt621200* type_8;          // +0x8
     char pad_0c[0x40 - 0x0c];
     float z_40;                   // +0x40
     float f44;                    // +0x44
@@ -3164,7 +3159,7 @@ public:
     virtual int M_C0(int id, int a);                                     // +0xC0
 };
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
-#define Type579AF0(o) ((T629C5CType*)(o)->master_08)
+#define Type579AF0(o) ((C_vt621200*)(o)->master_08)
 #define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
 #endif
 MATCH_FUNC(0x579AF0)
@@ -3208,7 +3203,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
             return;
         if (Own579AF0(att)->id_9c == player_f4->info_f0->id_9c)
             return;
-        if (Type579AF0(att)->class_4 == 0x3c)
+        if (Type579AF0(att)->type_04 == 0x3c)
             return;
         if (!victim)
             return;
@@ -3260,12 +3255,12 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
                                           (unsigned char)pl->info_f0->id_9c, 0, 0,
                                           pl->info_f0->clock_8c->time_10, -1);
         }
-        if (Type579AF0(victim)->id_16 == 4) {
+        if (Type579AF0(victim)->cls_16 == 4) {
             M_5815E0(victim->id_04, att->id_04);
-            if (Type579AF0(att)->f10 == 0x30)
+            if (Type579AF0(att)->id_10 == 0x30)
                 return;
         }
-        if (Type579AF0(victim)->id_16 == 0x15) {
+        if (Type579AF0(victim)->cls_16 == 0x15) {
             Order_57BE80(victim->id_04, 0x64);
             player_f4->sites_1658.Hit_5677B0(victim->id_04, att->id_04);
         }
@@ -3289,7 +3284,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
                 p.z = (int)att->world_z_40;
                 if (((T57C830Path*)u)->Path_1C0(p, u->F_474800(), att->id_04, 0, -1, -1, 0) == 1) {
                     d->f_fc = other;
-                    d->f100 = Type579AF0(att)->f10;
+                    d->f100 = Type579AF0(att)->id_10;
                     SetGroupTile(d, att->world_x_38, att->world_y_alias_3c, att->world_z_40);
                     d->sub_f8 = 2;
                     d->Task_570BF0(this, player_f4, 2, 0);
@@ -3312,8 +3307,8 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
                 return;
             goto all;
         }
-        if (close || Type579AF0(victim)->id_16 == 0x1b || Type579AF0(victim)->id_16 == 0x27
-            || Type579AF0(victim)->id_16 == 3)
+        if (close || Type579AF0(victim)->cls_16 == 0x1b || Type579AF0(victim)->cls_16 == 0x27
+            || Type579AF0(victim)->cls_16 == 3)
             goto all;
         {
             int n;
@@ -3352,14 +3347,14 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
                 continue;
             C_vt61CE24* tgt = player_f4->info_f0->clock_8c->GetObject_5EA420(Act579AF0(u)->Target_412C00());
             if (Act579AF0(u)->Id_5BF820() == 0x258 && Act579AF0(u)->M_5BFA50() >= 0x64 && tgt
-                && Type579AF0(tgt)->id_16 != 0x1b)
+                && Type579AF0(tgt)->cls_16 != 0x1b)
                 continue;
             if (Act579AF0(u)->Id_412BD0() != -1
                 && (Act579AF0(u)->Id_412BD0() != 0x2bc || Act579AF0(u)->M_5BFA50() >= 0x64))
                 continue;
             if ((int)victim->Dist_52B460(u) > Sn(20) && !close)
                 continue;
-            if (Type579AF0(u)->id_16 == 0x12
+            if (Type579AF0(u)->cls_16 == 0x12
                 && (!Act579AF0(u) || !((T579AF0Act*)Act579AF0(u))->M_C0(att->id_04, 0)))
                 continue;
             if (sub_4A7CC0(u, att, u->Position_407CB0(), att->Position_407CB0(), u->F_474800(), 0, -1,
@@ -3652,7 +3647,6 @@ struct S57BAC0Ord {
     int Order_412BD0();
     int Get_5BFA50();
 };
-struct S57BAC0Type { char pad_00[0x10]; short id_10; };
 #define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
 struct S57BAC0Obj {
     S57BAC0_V4(0) S57BAC0_V4(1) S57BAC0_V4(2) S57BAC0_V4(3) S57BAC0_V4(4) S57BAC0_V4(5) S57BAC0_V4(6)
@@ -3660,7 +3654,7 @@ struct S57BAC0Obj {
     virtual void V13a(); virtual void V13b();
     virtual S57BAC0Obj* Target_d8();
     int f4;                 // +4
-    S57BAC0Type* type_8;    // +8
+    C_vt621200* type_8;    // +8
     char pad_0c[0x44 - 0xc];
     float f44;              // +44
     S57BAC0Ord* Order_52BDA0();
@@ -4104,7 +4098,7 @@ int C_vt629C5C::Order_57CB10(int id, T629C5CUnit* t)
 struct T57CCA0Obj {
     int vtbl_00;
     int id_4;                     // +0x04
-    T629C5CType* type_8;          // +0x08 (+0x10 type id)
+    C_vt621200* type_8;          // +0x08 (+0x10 type id)
     C_vt629C5C_World* owner_c;    // +0x0C
     char pad_10[0x44 - 0x10];
     float amount_44;              // +0x44
@@ -4206,7 +4200,7 @@ found:
         v = 10;
     else {
         if (((int*)((char*)this + 0x1a8))[203] == 1) {
-            short k = o->type_8->f10;
+            short k = o->type_8->id_10;
             if (k == 0x32)
                 v = 0x32;
             else if (k == 0x3b || slot == 0)
@@ -4227,9 +4221,9 @@ found:
     rec->f8 = v;
     rec->fc = 0;
     ((T57CCA0Retask*)(T629C5CRetask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_c->id_9c, a, b);
-    if (o->type_8->f10 == 0x30)
+    if (o->type_8->id_10 == 0x30)
         Send_580E70(id, ((int*)((char*)this + 0x1a8))[204] - 1, target);
-    if (o->type_8->f10 == 0x32)
+    if (o->type_8->id_10 == 0x32)
         ((T629C5CList*)((char*)(C_vt629C5C_Owner*)player_f4 + 0x1748))->AddUnique(o->id_4);
 #endif
     return 1;
@@ -4642,9 +4636,9 @@ int C_vt629C5C::Collect_57E4E0()
     int n = 0;
     for (int i = 0; i < list_118.count; i++) {
         T577D20Obj* o = (T577D20Obj*)W573CC0()->GetObject_5EA420(list_118.AtG(i));
-        if (!o || o->type_8->class_16 == 0x2b)
+        if (!o || o->type_8->cls_16 == 0x2b)
             continue;
-        if (g_6645c4->Get9BE_4219E0() > 2 && o->type_8->class_16 == 0x12)
+        if (g_6645c4->Get9BE_4219E0() > 2 && o->type_8->cls_16 == 0x12)
             continue;
         if (FindGroup_5800B0(list_118.AtG(i)))
             continue;

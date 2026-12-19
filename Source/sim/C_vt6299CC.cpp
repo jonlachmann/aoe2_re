@@ -989,7 +989,7 @@ public:
     virtual int V36C(short* a, short* b, short* c, int d, int e);   // +0x36c
 
     int id_4;                     // +0x04
-    struct Type56C0A0* type_8;    // +0x08
+    class C_vt621200* type_8;    // +0x08
     char pad_0c[0x48 - 0xc];
     unsigned char f48;            // +0x48
     char pad_49[0x220 - 0x49];
@@ -998,12 +998,7 @@ public:
     int Owner_52BDA0();
     int Busy_531380(short* a, short* b);
 };
-struct Type56C0A0 {
-    char pad_00[4];
-    unsigned char f4;             // +0x04
-    char pad_05[0x10 - 5];
-    short f10;                    // +0x10
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct Table56C0A0 { Unit56C0A0* Get_5EA420(int id); };
 struct World56C0A0 {
     char pad_00[0x8c];
@@ -1032,7 +1027,7 @@ Unit56C0A0* C_vt6299CC::Pick_56C0A0(int type)
     Unit56C0A0* list[16];
     for (int i = 0; i < self->ids.count; i++) {
         Unit56C0A0* o = self->world_f0->objects_8c->Get_5EA420(self->ids.At(i));
-        if (o && o->type_8->f10 == type && o->f48 == 2 && o->type_8->f4 == 0x50 &&
+        if (o && o->type_8->id_10 == type && o->f48 == 2 && o->type_8->type_04 == 0x50 &&
             o->f220 == 0 && o->Owner_52BDA0()) {
             short a, b, c;
             if (o->V36C(&a, &b, &c, 0, 0) && a == 0x67)
@@ -1088,7 +1083,7 @@ int C_vt6299CC::Index_56C2B0(int type)
 MATCH_FUNC(0x56C3B0)
 void C_vt6299CC::SetSlot_56C3B0(Unit56C0A0* o)
 {
-    ((Ai56C0A0*)this)->slots_52d4[Index_56C2B0(o->type_8->f10)] = o->id_4;
+    ((Ai56C0A0*)this)->slots_52d4[Index_56C2B0(o->type_8->id_10)] = o->id_4;
 }
 
 // 0x56C3E0 — the object in slot k, 0 if empty.

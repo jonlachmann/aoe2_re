@@ -1188,8 +1188,8 @@ struct Seen55D580 {
     int Count_4AF0D0();
 };
 struct Zone55D580 { char Zone_5DDB50(int x, int y); };
-struct Type55D580 { char pad_00[0x16]; short f16; char pad_18[0x6d - 0x18]; char b6d; };
-struct Obj55D580 { int f0; int id_4; Type55D580* type_8; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
+struct Obj55D580 { int f0; int id_4; C_vt621200* type_8; };
 struct Tile55D580 {
     char pad_00[5];
     unsigned char terrain_5;    // +5
@@ -1263,9 +1263,9 @@ int V55D580::Update_55D580(int a1)
             int c = 0;
             for (int j = 0; j < t->count_d; j++) {
                 Obj55D580* o = t->objs_14[j];
-                if (zone == (char)0x80 && !o->type_8->b6d)
+                if (zone == (char)0x80 && !o->type_8->fog_visibility_6d)
                     continue;
-                int type = o->type_8->f16;
+                int type = o->type_8->cls_16;
                 if (IsType_5603F0(type) == 1)
                     NoteObject_55FF90((Obj55FA40*)o, 0);
                 if (type == 0xf)
@@ -1288,7 +1288,7 @@ int V55D580::Update_55D580(int a1)
         Obj55D580* o = W55D580()->Find_5EA420(r->id_0);
         if (!o)
             continue;
-        short cls = o->type_8->f16;
+        short cls = o->type_8->cls_16;
         if ((cls == 0x3a || cls == 7) && recs_114c[0][j].f_e <= 8)
             f1320 = 0;
     }
@@ -5719,16 +5719,6 @@ struct S569C00 {
 #include "engine-late/T5E5CF0Map.hpp"
 struct Vec568DA0 { float x, y, z; };
 struct Int568DA0 { int x, y, z; };
-struct Type568DA0 {
-    char pad_00[4];
-    unsigned char kind_4;         // +0x04 object type (0x50 = building)
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[4];
-    short class_16;               // +0x16
-    char pad_18[0x6d - 0x18];
-    char f6d;                     // +0x6D
-};
 struct Owner568DA0 { char pad_00[0x9c]; int id_9c; char pad_a0[2]; unsigned char state_a2; };
 // The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
 class AI568DA0 {
@@ -5783,7 +5773,7 @@ public:
     virtual void v288();
     virtual int Moving_28C();  // +0x28C 0x48F7F0
     int id_4;                     // +0x04
-    Type568DA0* type_8;           // +0x08
+    C_vt621200* type_8;           // +0x08
     Owner568DA0* info_c;          // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -5915,11 +5905,11 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 continue;
             if (o->hp_30 == 0.0f)
                 continue;
-            if (o->type_8->kind_4 != 0x50) {
+            if (o->type_8->type_04 != 0x50) {
                 char seen = o->Seen_FC(player_100->f0f0);
                 if (!seen)
                     continue;
-                if (seen == (char)0x80 && !o->type_8->f6d)
+                if (seen == (char)0x80 && !o->type_8->fog_visibility_6d)
                     continue;
                 if (o->Moving_28C() == 1)
                     continue;
@@ -5927,11 +5917,11 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             if (water == 1) {
                 if (IsType_560620((Obj55FA40*)o) == 1)
                     continue;
-                if (o->type_8->kind_4 == 0x2d)
+                if (o->type_8->type_04 == 0x2d)
                     continue;
             }
             if (!water && !IsType_560620((Obj55FA40*)o) && o->type_8->id_10 != 0x2d) {
-                if (o->type_8->class_16 != 0x1b)
+                if (o->type_8->cls_16 != 0x1b)
                     continue;
                 char hit = 0;
                 T5E5CF0Map* map = W568DA0()->map_34;
@@ -6317,12 +6307,11 @@ void C_cluster_55FA40::Track_569DD0(int id, int targetId)
 
 // 0x569F40 — the nearest listed (+0x338) class-0x68 object to (x, y) whose
 // hit points (+0x30) exceed a fifth of its type's maximum (+0x2A); -1 if none.
-struct Type569F40 { char pad_00[0x10]; short f10; char pad_12[0x2a - 0x12]; short hp_2a; };
 class Obj569F40 {
 public:
     int f0;                     // +0
     int id_4;                   // +4
-    Type569F40* type_8;         // +8
+    C_vt621200* type_8;         // +8
     char pad_0c[0x30 - 0xc];
     float hp_30;                // +30
     float Dist_52B510(float x, float y, float z);
@@ -6335,7 +6324,7 @@ int C_cluster_55FA40::Nearest_569F40(float x, float y)
     int best = -1;
     for (int i = 0; i < list_338.count; i++) {
         Obj569F40* o = (Obj569F40*)player_100->f0f0->world_8c->Find_5EA420(list_338.Ref(i));
-        if (o && o->type_8->f10 == 0x68 && o->type_8->hp_2a * 0.2f < o->hp_30) {
+        if (o && o->type_8->id_10 == 0x68 && o->type_8->hit_points_2a * 0.2f < o->hp_30) {
             float d = o->Dist_52B510(x, y, 0);
             if (best == -1 || d < bestD) {
                 bestD = d;

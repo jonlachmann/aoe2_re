@@ -25,7 +25,7 @@ extern char g_vt_628F04f;
 #ifndef MATCHED_NATIVE
 #define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 class T5485A0Obj;
-class T5485A0Master { public: char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5485A0Act { public: float X_409DE0(); float Y_409DF0(); };
 class T5485A0Link { public: T5485A0Act* CurrentAction_406170(); };
 class T5485A0List { public: int pad_00; T5485A0Obj** items_04; int count_08; };
@@ -50,7 +50,7 @@ public:
     virtual void dx2();
     virtual int FindSpot_1DC(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC
     int id_04;
-    T5485A0Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     T5485A0Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -585,7 +585,7 @@ void C_vt628F04::SetTarget_549260(C_vt61CE24* t)
 MATCH_FUNC(0x5490C0)
 void C_vt628F04::Aim_5490C0()
 {
-    short k = ((T5485A0Obj*)target_10)->master_08->class_16;
+    short k = ((T5485A0Obj*)target_10)->master_08->cls_16;
     if (k != 0x14 && k != 0x15 && k != 0x16 && k != 2 && k != 0x35)
         return;
     T5485A0Obj** items = ((T5485A0Obj*)actor_08)->owner_0c->objects_78->items_04;

@@ -280,7 +280,7 @@ class T58AD40Action { public: void SetAction_412BF0(int v); void SetTarget_416DA
 class T58AD40Ai;
 class T58AD40Unit;
 struct T58AD40Tech { char pad_00[0x5a]; char on_5a; char pad_5b[0x180 - 0x5b]; short w180; };
-struct T58AD40Type { char pad_00[4]; char kind_4; char pad_5[0x10 - 5]; short w10; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T58AD40Ai { public: void SetSlot_56C3B0(T58AD40Unit* u); };
 class T58AD40Owner {
 public:
@@ -299,7 +299,7 @@ public:
     virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
     virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
     char pad_04[8 - 4];
-    T58AD40Type* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     T58AD40Owner* owner_c;        // +0x0C
     char pad_10[0x48 - 0x10];
     char state_48;                // +0x48
@@ -319,8 +319,8 @@ void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
     if (o) {
         o->f220 = 0;
         T58AD40Tech* t = o->owner_c->techs_74[c->a];
-        T58AD40Type* ty = o->type_8;
-        if (ty->kind_4 == 0x50 && o->state_48 == 2 && t && t->on_5a && t->w180 == ty->w10) {
+        C_vt621200* ty = o->type_8;
+        if (ty->type == 0x50 && o->state_48 == 2 && t && t->on_5a && t->w180 == ty->id_10) {
             short a1, a2, a3;
             o->Order_36C(&a1, &a2, &a3, 0, 0);
             if (a1 != 0x67 && a1 != 0x66 && a1 != 0x7b && a1 != 0x7c && a1 != 0x7d) {
@@ -367,7 +367,7 @@ public:
     virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
     virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
     char pad_04[8 - 4];
-    T58AD40Type* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     T58AEC0Owner* owner_c;        // +0x0C
     char pad_10[0x48 - 0x10];
     char state_48;                // +0x48
@@ -385,8 +385,8 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
     T58AEC0Unit* o = (T58AEC0Unit*)world_4->Get_5EA420(c->id);
     if (o) {
         o->f220 = 0;
-        if (o->type_8->kind_4 == 0x50 && o->state_48 == 2 && o->owner_c->avail_102c->rows_0[c->a].w4 == 1
-            && o->owner_c->world_8c->techs_1f4->rows_0[c->a].w30 == o->type_8->w10) {
+        if (o->type_8->type == 0x50 && o->state_48 == 2 && o->owner_c->avail_102c->rows_0[c->a].w4 == 1
+            && o->owner_c->world_8c->techs_1f4->rows_0[c->a].w30 == o->type_8->id_10) {
             short a1, a2, a3;
             o->Order_36C(&a1, &a2, &a3, 0, 0);
             if (a1 != 0x67 && a1 != 0x66 && a1 != 0x7b && a1 != 0x7c && a1 != 0x7d && o->M_530A20(c->a, c->b)) {

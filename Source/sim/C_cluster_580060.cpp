@@ -676,7 +676,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
     if (!u || id == -1 || !u->Get_52BDA0())
         return;
     T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(target);
-    if (!t || target == -1 || ((T629C5CType*)t->master_08)->f10 == 0x30)
+    if (!t || target == -1 || ((C_vt621200*)t->master_08)->id_10 == 0x30)
         return;
     int n = 1;
     foes[0] = target;
@@ -694,7 +694,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             alive++;
     }
     int cnt = 0;
-    if (!ranged || ((T629C5CType*)u->master_08)->id_16 != 4) {
+    if (!ranged || ((C_vt621200*)u->master_08)->cls_16 != 4) {
         ids[0] = id;
         cnt = 1;
     }
@@ -702,9 +702,9 @@ void C_vt629C5C::M_5815E0(int id, int target)
         T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_118.AtG(i));
         if (!o || !o->Get_52BDA0())
             continue;
-        T629C5CType* ty = (T629C5CType*)o->master_08;
-        if (ty->id_16 == 0xd) {
-            short c = ty->f10;
+        C_vt621200* ty = (C_vt621200*)o->master_08;
+        if (ty->cls_16 == 0xd) {
+            short c = ty->id_10;
             if (c == 0x23 || c == 0x1a6 || c == 0x224)
                 continue;
             if (alive < n / 2 && (c == 0x118 || c == 0x226 || c == 0x24c))
@@ -717,7 +717,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             T629C5CUnit* m = (T629C5CUnit*)W5815E0()->GetObject_5EA420(g->NthUnit_570AA0(0));
             if (!m)
                 continue;
-            short mc = ((T629C5CType*)m->master_08)->f10;
+            short mc = ((C_vt621200*)m->master_08)->id_10;
             if (mc != 0x1c0 && mc != 0x222)
                 continue;
         }
@@ -753,7 +753,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             total++;
         }
     }
-    if (((T629C5CType*)t->master_08)->f10 == 0x7e) {
+    if (((C_vt621200*)t->master_08)->id_10 == 0x7e) {
         int over = extra - 2;
         if (over > 0) {
             extra = 2;
@@ -773,12 +773,12 @@ void C_vt629C5C::M_5815E0(int id, int target)
     // Both arms are identical in the original too (kept apart, not merged).
     int mode;
     if (sd <= (float)f2d0) {
-        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->master_08)->f10 == 0x7e)
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((C_vt621200*)t->master_08)->id_10 == 0x7e)
             mode = 0;
         else
             mode = 1;
     } else {
-        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((T629C5CType*)t->master_08)->f10 == 0x7e)
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((C_vt621200*)t->master_08)->id_10 == 0x7e)
             mode = 0;
         else
             mode = 1;
@@ -796,7 +796,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             if (o->Get_52BDA0()->Id_5BF820() == 600
                 && (o->Get_52BDA0()->Id_412BD0() != 0x2bc || o->Get_52BDA0()->M_5BFA50() > 50))
                 continue;
-            if (((T629C5CType*)o->master_08)->id_16 == 4) {
+            if (((C_vt621200*)o->master_08)->cls_16 == 4) {
                 if (o->Get_52BDA0()->Id_5BF820() == 0x262)
                     continue;
                 if (r > 0 && site)
@@ -1034,7 +1034,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
 // and +0x1BC attack test.
 struct T582730Cur { int vtbl; short kind_4; };
 class T582730Acts { public: T582730Cur* Cur_406170(); };
-struct T582730Type { char pad_00[0x10]; short class_10; char pad_12[0x16 - 0x12]; short id_16; char pad_18[0x6d - 0x18]; char b6d; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T582730Unit {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C();
@@ -1057,7 +1057,7 @@ public:
     virtual int Attack_1BC(int target, float range, int a, int b, int c, int d); // +0x1BC
     T629C5CAction* Get_52BDA0();
     int id_04;                    // +0x04
-    T582730Type* type_08;         // +0x08
+    C_vt621200* type_08;         // +0x08
     struct T582730Owner* owner_0c; // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -1090,13 +1090,13 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
-            cur = Cost_582960(((T582730Type*)((C_vt627094*)t)->master_08)->class_10);
+            cur = Cost_582960(((C_vt621200*)((C_vt627094*)t)->master_08)->id_10);
         }
-    } else if (u->type_08->id_16 != 4 && u->Get_52BDA0()->Id_5BF820() != -1
+    } else if (u->type_08->cls_16 != 4 && u->Get_52BDA0()->Id_5BF820() != -1
                && u->Get_52BDA0()->Id_5BF820() != 0x262) {
         return 0;
     }
-    if (u->type_08->id_16 == 4
+    if (u->type_08->cls_16 == 4
         && (u->Get_52BDA0()->Id_412BD0() == 0x2c6 || u->Get_52BDA0()->Id_412BD0() == 0x2bc))
         return 0;
     int id = u->id_04;
@@ -1108,7 +1108,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
     C_vt627094* t = (C_vt627094*)player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
     if (!t)
         return 0;
-    if (Cost_582960(((T582730Type*)t->master_08)->class_10) <= cur)
+    if (Cost_582960(((C_vt621200*)t->master_08)->id_10) <= cur)
         return 1;
     if (!u->Attack_1BC(tid, u->Range_128(), 0, -1, -1, 0))
         return 0;
@@ -1218,7 +1218,7 @@ void C_vt629C5C::Retarget_582D30()
         if (u->Get_52BDA0()->M_5BFA50() > 0x32)
             continue;
         T582730Unit* t = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
-        if (!t || t->type_08->id_16 != 4)
+        if (!t || t->type_08->cls_16 != 4)
             continue;
         float d = m->Dist_52B460((C_vt61CE24*)u);
         float r = (float)f2d0;
@@ -1236,7 +1236,7 @@ void C_vt629C5C::Retarget_582D30()
         char h = e->Hostile_0FC(player_f4->info_f0);
         if (!h)
             continue;
-        if (h == (char)0x80 && !e->type_08->b6d)
+        if (h == (char)0x80 && !e->type_08->fog_visibility_6d)
             continue;
         if (e->Get_52BDA0()->Id_5BF820() != 0x25a)
             continue;
@@ -1327,7 +1327,7 @@ int C_vt629C5C::CountTraders_583510(int* out)
             continue;
         int tid = u->Get_52BDA0()->Target_412C00();
         C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
-        if (t && ((T629C5CType*)t->master_08)->id_16 == 0x1b)
+        if (t && ((C_vt621200*)t->master_08)->cls_16 == 0x1b)
             (*out)++;
         n++;
     }
@@ -1431,7 +1431,6 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
 // Matched by reading each list id into a local before the world lookup
 // (the original evaluates the id first; fixed registers and frame slots too).
 #ifndef MATCHED_NATIVE
-struct T583930Type { char pad_00[0x16]; short class_16; char pad_18[0x2c - 0x18]; float f2c; char pad_30[0x6d - 0x30]; char f6d; };
 struct T583930Info { char pad_00[0x9c]; int id_9c; };
 class T583930Obj;
 struct T583930Units { T583930Obj** data; int count; };
@@ -1452,7 +1451,7 @@ public:
     virtual float Range_128();              // +0x128
     float Dist_52B460(T583930Obj* o);
     int id_04;                    // +0x04
-    T583930Type* type_08;         // +0x08
+    C_vt621200* type_08;         // +0x08
     T583930Info* owner_0c;        // +0x0C
     char pad_10[0x24 - 0x10];
     T583930Units* units_24;       // +0x24
@@ -1486,11 +1485,11 @@ void C_vt629C5C::Garrison_583930()
             char s = e->Sees_FC(player_f4->info_f0);
             if (!s)
                 continue;
-            if (s == (char)0x80 && !e->type_08->f6d)
+            if (s == (char)0x80 && !e->type_08->fog_visibility_6d)
                 continue;
             float range = b->Range_128();
             if (range < 1.0f)
-                range = b->type_08->f2c;
+                range = b->type_08->line_of_sight_2c;
             if (b->Dist_52B460(e) <= range) {
                 found = 1;
                 break;
@@ -1502,7 +1501,7 @@ void C_vt629C5C::Garrison_583930()
             T583930Obj* u = b->units_24->data[k];
             if (u && u->f180 <= 0
                 && u->owner_0c->id_9c == ((T583930InfoW*)player_f4->info_f0)->id_9c
-                && u->type_08->class_16 != 0x3b) {
+                && u->type_08->cls_16 != 0x3b) {
                 T583930InfoW* info = (T583930InfoW*)player_f4->info_f0;
                 info->world_8c->cmd_68->Order_58E5E0(&b, 1, -1.0f, -1.0f, 3, u->id_04);
             }

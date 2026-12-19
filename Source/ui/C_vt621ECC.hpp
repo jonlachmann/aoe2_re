@@ -7,19 +7,12 @@
 
 #include "Function.hpp"
 
-struct TArrInfo {
-    char pad_00[0x10];
-    short type_10;                        // +0x10 object type id
-    char pad_12[4];
-    short class_16;                       // +0x16 object class
-    char pad_18[0x34 - 0x18];
-    float radius_34;                      // +0x34
-};
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct TArrItem {
     char pad_00[4];
     int id_4;                             // +0x04
 
-    TArrInfo* info_8;                     // +0x08
+    C_vt621200* info_8;                     // +0x08
     char pad_0c[0x38 - 0x0c];
     float x_38;                           // +0x38
     float y_3c;                           // +0x3C
@@ -61,7 +54,7 @@ public:
 };
 class TArrPathRes {
 public:
-    TArrPathMap* Map_487370(TArrInfo* info);
+    TArrPathMap* Map_487370(C_vt621200* info);
 };
 struct TArrWorld {
     char pad_00[0x74];
@@ -75,7 +68,7 @@ struct TArrPlayer {
 class TArrUnitRef {
 public:
     char pad_00[8];
-    TArrInfo* info_8;                     // +0x08
+    C_vt621200* info_8;                     // +0x08
     TArrPlayer* player_c;                 // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                           // +0x38

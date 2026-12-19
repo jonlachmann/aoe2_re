@@ -167,9 +167,9 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_55FA40.hpp"
-struct Type5685F0 { char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct Owner5685F0 { char pad_00[0x9c]; int id_9c; };
-struct Obj5685F0 { char pad_00[8]; Type5685F0* type_08; Owner5685F0* owner_0c; };
+struct Obj5685F0 { char pad_00[8]; C_vt621200* type_08; Owner5685F0* owner_0c; };
 extern float g_61d990;   // 100.0f
 static inline C_vt62D238* W() { return g_6645c4->world_41C; }
 // WIP: 29 instructions differ (was 31; permute: ternary for sflag_2c = f1c == 1 ? 25.0f : 0). Left: tot stays on x87 instead of spilling to dead ai slot + colour order.
@@ -193,12 +193,12 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
             goto next;
         }
         if (c->x_10 < 3.4028235e+38f) {
-            if (g->Get_5BB150() == 1 && o->type_08->class_16 == 0x3b) {
+            if (g->Get_5BB150() == 1 && o->type_08->cls_16 == 0x3b) {
                 c->total_30 = 100.0f;
                 goto next;
             }
             char* t = (char*)ai + o->owner_0c->id_9c;
-            if (t[0x130c] == 1 && (o->type_08->class_16 == 0x2b || o->type_08->id_10 == 0x68)) {
+            if (t[0x130c] == 1 && (o->type_08->cls_16 == 0x2b || o->type_08->id_10 == 0x68)) {
                 Rec55FA40* r = ai->Find_55F970(c->id_4);
                 if (r && r->f28 == 1)
                     c->total_30 = 100.0f;
@@ -236,7 +236,7 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
         tot += c->sflag_2c;
         tot += c->sy_24;
         c->total_30 = tot;
-        if (o->type_08->class_16 == 0x1b && tot >= g_61d990)
+        if (o->type_08->cls_16 == 0x1b && tot >= g_61d990)
             c->total_30 = 99.0f;
 next:
         i++;

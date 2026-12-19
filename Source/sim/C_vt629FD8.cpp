@@ -78,12 +78,12 @@ int C_vt629FD8::Keeps_584A60(int cls)
 // tail back in place, with the shared block's registers.
 #ifndef MATCHED_NATIVE
 struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
-struct Type584AC0 { char pad_00[0x2c]; float range_2c; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "types/engine-late/C_cluster_5EA420.h"
 struct Info584AC0 { char pad_00[0x8c]; C_cluster_5EA420* table_8c; };
 struct Unit584AC0 {
     char pad_00[8];
-    Type584AC0* type_8;           // +0x08
+    C_vt621200* type_8;           // +0x08
     Info584AC0* info_c;           // +0x0C
     float Dist_52B460(void* o);
 };
@@ -93,7 +93,7 @@ int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
     switch (m->kind_8) {
     case 0x1fc: {
         void* t = ((Unit584AC0*)unit_04)->info_c->table_8c->Get_5EA420(target_34);
-        if (t && ((Unit584AC0*)unit_04)->Dist_52B460(t) <= ((Unit584AC0*)unit_04)->type_8->range_2c) {
+        if (t && ((Unit584AC0*)unit_04)->Dist_52B460(t) <= ((Unit584AC0*)unit_04)->type_8->line_of_sight_2c) {
             V_58(target_34, 1);
             return 3;
         }

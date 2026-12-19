@@ -67,7 +67,7 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-struct M408F90 { char pad_00[0x18]; int field_18; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class U408F90 {
 public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -75,7 +75,7 @@ public:
 #undef V4
     virtual void V_40(int v);                   // +0x40
     char pad_04[4];
-    M408F90* master_08;           // +0x08
+    C_vt621200* master_08;           // +0x08
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 MATCH_FUNC(0x408F90)
@@ -90,7 +90,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
         if (task_30)
             a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)task_30->moveGfx_34));
         else
-            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((U408F90*)actor_08)->master_08->field_18);
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)((U408F90*)actor_08)->master_08->standing_graphic_18));
         if (a == 0) {
             SetState_4015F0(2);
             return;
@@ -100,7 +100,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
         return;
     }
     case 2:
-        ((U408F90*)actor_08)->V_40(((U408F90*)actor_08)->master_08->field_18);
+        ((U408F90*)actor_08)->V_40(((int)((U408F90*)actor_08)->master_08->standing_graphic_18));
         return;
     }
 }
@@ -249,11 +249,10 @@ struct MapT4093F0 {
 };
 struct W4093F0 { char pad_00[0x34]; MapT4093F0* map_34; };
 struct O4093F0 { char pad_00[0x8c]; W4093F0* world_8c; };
-struct M4093F0 { char pad_00[0x34]; float size_34; float size_38; };
 class U4093F0 {
 public:
     char pad_00[8];
-    M4093F0* master_08;           // +0x08
+    C_vt621200* master_08;           // +0x08
     O4093F0* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -266,11 +265,11 @@ int C_vt61D1D8::Reached_4093F0()
     if (task_30 && task_30->terrain_0e == -1)
         return 1;
     U4093F0* u = ((U4093F0*)actor_08);
-    M4093F0* m = u->master_08;
-    int x0 = (int)(u->x_38 - m->size_34 - 2.0f);
-    int y0 = (int)(u->y_3c - m->size_38 - 2.0f);
-    int x1 = (int)(m->size_34 + u->x_38 + 2.0f);
-    int y1 = (int)(u->y_3c + m->size_38 + 2.0f);
+    C_vt621200* m = u->master_08;
+    int x0 = (int)(u->x_38 - m->radius_x_34 - 2.0f);
+    int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
+    int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);
+    int y1 = (int)(u->y_3c + m->radius_y_38 + 2.0f);
     MapT4093F0* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;

@@ -220,7 +220,7 @@ TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, flo
     float bestD = -1.0f;
     for (int i = 0; i < count_8; i++) {
         TArrItem* u = items_4[i];
-        if (u->info_8->type_10 != type1 && u->info_8->type_10 != type2)
+        if (u->info_8->id_10 != type1 && u->info_8->id_10 != type2)
             continue;
         if (byOwner && u->owner_48 != owner)
             continue;
@@ -233,7 +233,7 @@ TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, flo
             if (map) {
                 TArrPath path(-1);
                 int r = map->FindPath_483F00(&path, ref->x_38, ref->y_3c, u->x_38, u->y_3c,
-                                              u->info_8->radius_34 + ref->info_8->radius_34, 0, 0, 0, 0);
+                                              u->info_8->radius_x_34 + ref->info_8->radius_x_34, 0, 0, 0, 0);
                 if (r != 0 && r != 1)
                     continue;
             }
@@ -264,7 +264,7 @@ TArrItem* C_vt621ECC::Nearest_49A920(int type, float x, float y, char byOwner, u
     float bestD = -1.0f;
     for (int i = 0; i < count_8; i++) {
         TArrItem* u = items_4[i];
-        if (u->info_8->type_10 != type)
+        if (u->info_8->id_10 != type)
             continue;
         if (byOwner && u->owner_48 != owner)
             continue;
@@ -309,7 +309,7 @@ TArrItem* C_vt621ECC::NearestOfClass_49AAD0(int cls, float x, float y, char byOw
         TArrItem* u = items_4[i];
         if (u == 0)
             continue;
-        if (u->info_8->class_16 != cls)
+        if (u->info_8->cls_16 != cls)
             continue;
         if (byOwner && u->owner_48 != owner)
             continue;

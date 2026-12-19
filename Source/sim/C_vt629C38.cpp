@@ -237,7 +237,7 @@ int C_vt629C38::Save_56FF90(int fd)
 extern unsigned int g_629bb8[32];
 #ifndef MATCHED_NATIVE
 extern int g_75fad8[5];
-struct T570150Type { char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T570150Owner {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -275,7 +275,7 @@ class T570150U {
 public:
     int vtbl_00;
     int id_4;                     // +0x04
-    T570150Type* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     T570150Owner* owner_c;        // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -354,7 +354,7 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
                 for (j = 0; j < cnt; j++) {
                     T570150U* t = (T570150U*)W570150()->GetObject_5EA420(g_75fad8[j]);
                     if (t
-                        && (u->type_8->class_16 != 0x12 || u->Act_52BDA0()->CanAttack_c0(t->id_4, 0))
+                        && (u->type_8->cls_16 != 0x12 || u->Act_52BDA0()->CanAttack_c0(t->id_4, 0))
                         && u->Act_52BDA0()->CanTarget_4c(t)
                         && (!u->owner_c->Enemy_20(t->owner_c->id_9c) || u->Act_52BDA0()->CanType_50(t->type_8->id_10))
                         && sub_4A7CC0(u, t, u->U()->Position_407CB0(), t->U()->Position_407CB0(),

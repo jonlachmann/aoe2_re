@@ -157,7 +157,7 @@ int C_vt62A0C0::Group_584FE0(int cls)
 // a duplicated none tail doesn't merge.
 #ifndef MATCHED_NATIVE
 struct S585060Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct T585060Type { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T585060Owner;
 #include "sim/C_vt627094.hpp"   // folded: T585060Obj
 class T585060World { public: C_vt627094* Find_5EA420(int id); };
@@ -198,7 +198,7 @@ public:
 #undef S585060x8
 #undef S585060
     int id_4;                     // +0x04
-    T585060Type* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     T585060Owner* owner_c;        // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
@@ -275,7 +275,7 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             break;
         if (order_28 == 0x2bc)
             break;
-        if (order_28 == 0x2c9 && c == 0xc && b && ((T585060Type*)b->master_08)->class_16 == 0xa
+        if (order_28 == 0x2c9 && c == 0xc && b && ((C_vt621200*)b->master_08)->cls_16 == 0xa
             && !((T585060Owner*)a->owner_0c)->id_9c)
             break;
         if (order_28 == 0x2ce)

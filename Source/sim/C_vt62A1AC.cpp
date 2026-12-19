@@ -99,13 +99,13 @@ public:
     virtual void u1ac(); virtual void u1b0(); virtual void u1b4(); virtual void u1b8();
     virtual int CanReach_1bc(int id, int a, int b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
-    struct Type62A1AC* type_8;    // +0x08
+    class C_vt621200* type_8;    // +0x08
     Info62A1AC* info_c;           // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
     float hp_44;                  // +0x44
 };
-struct Type62A1AC { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; char pad_18[0x2c - 0x18]; float range_2c; };
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct Obj62A1AC { char pad_00[4]; int id_4; };
 
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
@@ -148,14 +148,14 @@ struct Attr62A1AC {
 };
 struct T586090Obj {
     char pad_00[8];
-    Type62A1AC* type_8;           // +0x08
+    C_vt621200* type_8;           // +0x08
     Info62A1AC* info_c;           // +0x0C
 };
 MATCH_FUNC(0x586090)
 int C_vt62A1AC::Accepts_586090(int id, int force)
 {
     Unit62A1AC* u = unit_04;
-    if (u->type_8->class_16 == 0x2b)
+    if (u->type_8->cls_16 == 0x2b)
         return 0;
     if (!force && u->hp_44 < 100.0f)
         return 0;
@@ -164,8 +164,8 @@ int C_vt62A1AC::Accepts_586090(int id, int force)
         return 0;
     if (!o->info_c->f9c)
         return 0;
-    Type62A1AC* t = o->type_8;
-    short cls = t->class_16;
+    C_vt621200* t = o->type_8;
+    short cls = t->cls_16;
     int c = cls;
     Attr62A1AC* at = unit_04->info_c->attr_a8;
     if (!(at->f10c > 0.0f))
@@ -422,7 +422,7 @@ int C_vt62A1AC::Update_586820(int a)
     int n, k, t;
     S62A1ACObj* o;
     float dx, dy, d, m;
-    if (unit_04->type_8->class_16 == 0x2b)
+    if (unit_04->type_8->cls_16 == 0x2b)
         goto fail;
     V_20(unit_04->x_38, unit_04->y_3c, 1);
     if (!unit_04->info_c->Active_48F970()) {
@@ -440,7 +440,7 @@ int C_vt62A1AC::Update_586820(int a)
     if (n > 0)
         k = rand_5FCA45() % (n * 2);
     if (n == 0 || k > n) {
-        float r = unit_04->type_8->range_2c;
+        float r = unit_04->type_8->line_of_sight_2c;
         int id = V_E4(1, &r);
         if (id != -1) {
             V_6C(id, 0);
