@@ -413,8 +413,8 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
-        if (target_10 && ((C_vt622368*)target_10->owner_0c)->player_id > 0)
-            ((C_vt622368*)target_10->owner_0c)->M_4AD4F0(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
+        if (target_10 && target_10->owner_0c->player_id > 0)
+            target_10->owner_0c->M_4AD4F0(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
         timer_2C = *(float*)(((char*)actor_08->master_08) + 0x140);
         if (field_48 < 0.0f)
             field_48 = 0;
@@ -511,19 +511,19 @@ public:
 WIP_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {
-    if (target_id_18 != -1 && !((T53FE60World*)((C_vt622368*)unit_08->owner_0c)->world_8c)->Get_5EA420(target_id_18)) {
+    if (target_id_18 != -1 && !((T53FE60World*)unit_08->owner_0c->world_8c)->Get_5EA420(target_id_18)) {
         SetTarget_54(0);
         SetState_5C(3);
         return 0;
     }
-    if (target2_id_1c != -1 && !((T53FE60World*)((C_vt622368*)unit_08->owner_0c)->world_8c)->Get_5EA420(target2_id_1c))
+    if (target2_id_1c != -1 && !((T53FE60World*)unit_08->owner_0c->world_8c)->Get_5EA420(target2_id_1c))
         SetTarget2_58(0);
     if (target_10 && (target_10->object_state_48 != 2 || target_10->inside_obj_20)) {
         SetTarget_54(0);
         SetState_5C(3);
         return 0;
     }
-    if (target_10 && ((C_vt622368*)unit_08->owner_0c)->IsSelf_4AAEE0(((C_vt622368*)target_10->owner_0c)->player_id) == 1) {
+    if (target_10 && unit_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) == 1) {
         unsigned char s = state_0c;
         if (s == 7 || s == 6 || s == 4) {
             if (((T53FE60Master*)unit_08->master_08)->class_16 != 0x35 || engaged_4c)
@@ -580,7 +580,7 @@ char C_vt628368_53FE60::Update_53FE60()
             break;
         SetState_5C(7);
         if (time_48 <= 0.0f) {
-            g_6645c4->Notify_40(0x89, ((C_vt622368*)unit_08->owner_0c)->player_id, ((C_vt622368*)target_10->owner_0c)->player_id, target_10->id_04,
+            g_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
                                 (int)(time_48 * 100.0f));
             C_vt61CE24* t = target_10;
             t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, ((T53FE60Master*)t->master_08)->maxhp_2a);
@@ -596,12 +596,12 @@ char C_vt628368_53FE60::Update_53FE60()
             return 0;
         }
         t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, ((T53FE60Master*)t->master_08)->maxhp_2a);
-        time_48 += ((T53FE60World*)((C_vt622368*)unit_08->owner_0c)->world_8c)->dt_a8;
-        timer_2c -= ((T53FE60World*)((C_vt622368*)unit_08->owner_0c)->world_8c)->dt_a8;
+        time_48 += ((T53FE60World*)unit_08->owner_0c->world_8c)->dt_a8;
+        timer_2c -= ((T53FE60World*)unit_08->owner_0c->world_8c)->dt_a8;
         if (timer_2c > 0.0f)
             break;
-        if (target_10 && ((C_vt622368*)target_10->owner_0c)->player_id > 0)
-            ((C_vt622368*)target_10->owner_0c)->M_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
+        if (target_10 && target_10->owner_0c->player_id > 0)
+            target_10->owner_0c->M_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
         int roll = rand_5FCA45() * 100 / 0x7fff;
         C_vt61CE24* u = unit_08;
         float bonus = 0;
@@ -612,7 +612,7 @@ char C_vt628368_53FE60::Update_53FE60()
                 bonus = 3.0f;
         }
         C_vt61CE24* tt = target_10;
-        C_vt622368* tp = ((C_vt622368*)tt->owner_0c);
+        C_vt622368* tp = tt->owner_0c;
         T53FE60Res* tr = ((T53FE60Res*)tp->attrs);
         if (tr->f[0x134 / 4] != 0.0f)
             bonus += tr->f[0x134 / 4];
@@ -622,7 +622,7 @@ char C_vt628368_53FE60::Update_53FE60()
         float mint;
         int thresh;
         if (((T53FE60Master*)tt->master_08)->class_16 == 3 || ((T53FE60Master*)tt->master_08)->class_16 == 0x34) {
-            T53FE60Res* ur = ((T53FE60Res*)((C_vt622368*)u->owner_0c)->attrs);
+            T53FE60Res* ur = ((T53FE60Res*)u->owner_0c->attrs);
             thresh = (int)ur->f[0x2d8 / 4];
             mint = ur->f[0x2d0 / 4];
             maxt = ur->f[0x2d4 / 4];
@@ -631,7 +631,7 @@ char C_vt628368_53FE60::Update_53FE60()
             mint = type_30->min_1c;
             maxt = type_30->max_20;
         }
-        C_vt622368* up = ((C_vt622368*)u->owner_0c);
+        C_vt622368* up = u->owner_0c;
         if (time_48 < ((T53FE60Res*)up->attrs)->f[0x2c0 / 4] + tr->f[0x2c8 / 4] + mint)
             thresh = -1000;
         else if (!(((T53FE60Res*)up->attrs)->f[0x2c4 / 4] + tr->f[0x2cc / 4] + maxt > time_48))
@@ -646,13 +646,13 @@ char C_vt628368_53FE60::Update_53FE60()
                     if (((T53FE60Master*)o->master_08)->cost_16c[k].type >= 0 && ((T53FE60Master*)o->master_08)->cost_16c[k].flag == 1)
                         n += ((T53FE60Master*)o->master_08)->cost_16c[k].amount;
             }
-            ((C_vt622368*)o->owner_0c)->AddAttr_4AC310(0x9a, 1.0f, 0);
-            ((C_vt622368*)target_10->owner_0c)->AddAttr_4AC310(0x62, (float)-n, 0);
-            if (((T53FE60Res*)((C_vt622368*)target_10->owner_0c)->attrs)->f[0x188 / 4] < 0.0f)
-                ((C_vt622368*)target_10->owner_0c)->SetAttr_4AC250(0x62, 0.0f);
-            target_10->ChangeOwner_408960((C_vt622368*)(((C_vt622368*)unit_08->owner_0c)));
-            ((C_vt622368*)unit_08->owner_0c)->AddAttr_4AC310(0x29, 1.0f, 0);
-            ((C_vt622368*)unit_08->owner_0c)->AddAttr_4AC310(0xaa, (float)n, 0);
+            o->owner_0c->AddAttr_4AC310(0x9a, 1.0f, 0);
+            target_10->owner_0c->AddAttr_4AC310(0x62, (float)-n, 0);
+            if (((T53FE60Res*)target_10->owner_0c->attrs)->f[0x188 / 4] < 0.0f)
+                target_10->owner_0c->SetAttr_4AC250(0x62, 0.0f);
+            target_10->ChangeOwner_408960((C_vt622368*)(unit_08->owner_0c));
+            unit_08->owner_0c->AddAttr_4AC310(0x29, 1.0f, 0);
+            unit_08->owner_0c->AddAttr_4AC310(0xaa, (float)n, 0);
             unit_08->Set_52B330(0x22, 0);
             SetState_5C(3);
         }
