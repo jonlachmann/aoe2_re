@@ -8,7 +8,7 @@
 
 #include "Function.hpp"
 
-class TWorldSprite;       // world sprite table entry (+0x72 id); engine-late/C_vt62D238.cpp
+class C_cluster_525610;       // world sprite table entry (+0x72 id); engine-late/C_vt62D238.cpp
 class C_cluster_51FB60;   // sound (+0x0C id); ui/C_cluster_51FB60.hpp
 
 // engine: RGE_Task (DAT unit task record)
@@ -40,10 +40,10 @@ public:
     float searchWait_2c;                 // +0x2C
     short gatherType_30;               // +0x30
     short workFlag2_32;               // +0x32
-    TWorldSprite* moveGfx_34;         // +0x34 world sprites (tab_a; saved as their +0x72 ids)
-    TWorldSprite* procGfx_38;                 // +0x38
-    TWorldSprite* workGfx_3c;                 // +0x3C
-    TWorldSprite* carryGfx_40;                 // +0x40
+    C_cluster_525610* moveGfx_34;         // +0x34 world sprites (tab_a; saved as their +0x72 ids)
+    C_cluster_525610* procGfx_38;                 // +0x38
+    C_cluster_525610* workGfx_3c;                 // +0x3C
+    C_cluster_525610* carryGfx_40;                 // +0x40
     C_cluster_51FB60* gatherSnd_44;   // +0x44 sounds (tab_b; saved as their +0x0C ids)
     C_cluster_51FB60* depositSnd_48;                 // +0x48
     // sizeof == 0x4C (0x58A350 news it)

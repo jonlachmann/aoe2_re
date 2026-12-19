@@ -37,7 +37,7 @@ public:
     virtual void LoadEntry_020(short id, short flag, void* src); // +0x20 0x5E3740
     virtual void Load_024(char* name);          // +0x24
     virtual void LoadMap_028(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
-                             class TWorldSound** sounds, char* a9); // +0x28 0x5E3B50
+                             class C_cluster_51FB60** sounds, char* a9); // +0x28 0x5E3B50
     virtual void Load_02c(char* a1, char* a2, char* a3, char* a4); // +0x2C
     virtual char LoadEntry_030(int fd, short id, char flag); // +0x30 0x5E3DE0
     virtual char LoadEntries_5E3E70(int fd); // +0x34
@@ -111,7 +111,7 @@ public:
     void LoadPlayers_5E9640(int fd, void* setup); // 0x5E9640 (slot +0xA4) v1.12
     void LoadPlayers_5E9990(int fd, void* setup); // 0x5E9990 (slot +0xA8)
     void LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
-                        class TWorldSound** sounds, char* a9); // 0x5E3B50 (slot +0x28)
+                        class C_cluster_51FB60** sounds, char* a9); // 0x5E3B50 (slot +0x28)
     char LoadEntry_5E3DE0(int fd, short id, char flag); // 0x5E3DE0 (slot +0x30)
     void Init6C_5E41F0(int a1, int a2);  // 0x5E41F0 (slot +0x110)
     void Init6C_5E4250(C_vt62D238* w);         // 0x5E4250 (slot +0x10C)
@@ -216,10 +216,10 @@ public:
     struct T5E5CF0Map* map_34;                // +0x34
     short sound_count_38;                     // +0x38
     short pad_03a;
-    class TWorldSound** sounds_3c;            // +0x3C
+    class C_cluster_51FB60** sounds_3c;            // +0x3C
     short sprite_count_40;                    // +0x40
     short pad_042;
-    class TWorldSprite** sprites_44;          // +0x44
+    class C_cluster_525610** sprites_44;          // +0x44
     short player_count_48;                    // +0x48
     short pad_04a;
     class T5E5CF0Player** players_4c;         // +0x4C

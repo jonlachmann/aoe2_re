@@ -667,23 +667,21 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 
 class TWorldColor;
-class TWorldSound {
+#include "sim/C_cluster_525610.hpp"   // the sprite record (0x78)
+#include "ui/C_cluster_51FB60.hpp"   // the sound record (0x10)
+// Constructor views of the world's sound and sprite records (operator new + the C++ ctors these MATCH
+// bodies call); the records themselves are C_cluster_51FB60 (sound, 0x10) and C_cluster_525610 (sprite, 0x78).
+class TWorldSoundNew {
 public:
-    TWorldSound(int fd, int a2);              // 0x51FB60
-    TWorldSound(void* f, short id);           // 0x51FA70
-    void Play_51FEB0(unsigned now);           // 0x51FEB0
-    void Init_5200A0();                       // 0x5200A0
-    void Save_51FD20(int fd);                 // 0x51FD20
+    TWorldSoundNew(int fd, int a2);              // 0x51FB60
+    TWorldSoundNew(void* f, short id);           // 0x51FA70
     char pad_00[0x10];                        // sizeof == 0x10
 };
-class TWorldSprite {
+class TWorldSpriteNew {
 public:
-    TWorldSprite(int fd, TWorldSound** sounds, TWorldColor** colors); // 0x525080
-    TWorldSprite(short id);                   // 0x525010
-    TWorldSprite(void* f, short id, TWorldSound** sounds); // 0x525300
-    void Link_525610(TWorldSprite** sprites); // 0x525610
-    void Save_525670(int fd);                 // 0x525670
-    void Tick_526810(unsigned now);           // 0x526810
+    TWorldSpriteNew(int fd, C_cluster_51FB60** sounds, TWorldColor** colors); // 0x525080
+    TWorldSpriteNew(short id);                   // 0x525010
+    TWorldSpriteNew(void* f, short id, C_cluster_51FB60** sounds); // 0x525300
     char pad_00[0x78];                        // sizeof == 0x78
 };
 class TWorldColor {
@@ -709,7 +707,7 @@ void C_vt62D238::InitSounds_5E30D0(char on)
 {
     if (on)
         for (int i = 0; i < sound_count_38; i++)
-            sounds_3c[i]->Init_5200A0();
+            sounds_3c[i]->Stop_5200A0();
 }
 
 // 0x5E3140 — slot +0x14: sounds from a text file ("%hd %hd" count / lines,
@@ -721,11 +719,11 @@ char C_vt62D238::LoadSoundsText_5E3140(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &sound_count_38, &n) != -1) {
-            sounds_3c = (TWorldSound**)calloc_5F8FF0(sound_count_38, 4);
+            sounds_3c = (C_cluster_51FB60**)calloc_5F8FF0(sound_count_38, 4);
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    sounds_3c[id] = new TWorldSound(f, id);
+                    sounds_3c[id] = (C_cluster_51FB60*)new TWorldSoundNew(f, id);
             }
         } else {
             sound_count_38 = 0;
@@ -778,9 +776,9 @@ char C_vt62D238::LoadTablesText_5E3280(char* name)
 #include "engine-late/TWorldEntry.hpp"
 class TWorldMapNew {
 public:
-    TWorldMapNew(int fd, TWorldSound** sounds, int a3);                                // 0x47B730
+    TWorldMapNew(int fd, C_cluster_51FB60** sounds, int a3);                                // 0x47B730
     TWorldMapNew(char* a1, char* a3, char* a4, short a5, short a6, short a7,
-                 TWorldSound** sounds);                                                // 0x47B840
+                 C_cluster_51FB60** sounds);                                                // 0x47B840
     void LoadTerrainObjects_480AD0(char* name);
     char pad_00[0x9158];
 };
@@ -818,16 +816,16 @@ char C_vt62D238::LoadSpritesText_5E35B0(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &sprite_count_40, &n) != -1) {
-            sprites_44 = (TWorldSprite**)calloc_5F8FF0(sprite_count_40, 4);
+            sprites_44 = (C_cluster_525610**)calloc_5F8FF0(sprite_count_40, 4);
             short i;
             for (i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    sprites_44[id] = new TWorldSprite(f, id, sounds_3c);
+                    sprites_44[id] = (C_cluster_525610*)new TWorldSpriteNew(f, id, sounds_3c);
             }
             for (short j = 0; j < n; j++)
                 if (sprites_44[j] == 0)
-                    sprites_44[j] = new TWorldSprite(j);
+                    sprites_44[j] = (C_cluster_525610*)new TWorldSpriteNew(j);
         } else {
             sprite_count_40 = 0;
             sprites_44 = 0;
@@ -874,8 +872,8 @@ class T58A130 {
 public:
     T58A130();                                // 0x58A130
     virtual void v00();
-    void Load_58A160(int fd, TWorldSprite** sprites, TWorldSound** sounds);
-    void LoadText_58A200(void* f, TWorldSprite** sprites, TWorldSound** sounds);
+    void Load_58A160(int fd, C_cluster_525610** sprites, C_cluster_51FB60** sounds);
+    void LoadText_58A200(void* f, C_cluster_525610** sprites, C_cluster_51FB60** sounds);
     void Save_58A2B0(int fd);
     char pad_04[0x8];                         // sizeof == 0xC
 };
@@ -956,7 +954,7 @@ void C_vt62D238::LoadTech_5E3AF0(char* name)
 // 0x5E3B50 — slot +0x28: the map (0x47B840; a2 is unused), then its 0x480AD0.
 MATCH_FUNC(0x5E3B50)
 void C_vt62D238::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
-                                TWorldSound** sounds, char* a9)
+                                C_cluster_51FB60** sounds, char* a9)
 {
     map_34 = (T5E5CF0Map*)new TWorldMapNew(a1, a3, a4, a5, a6, a7, sounds);
     ((TWorldMapNew*)map_34)->LoadTerrainObjects_480AD0(a9);
@@ -1078,9 +1076,9 @@ MATCH_FUNC(0x5E4070)
 void C_vt62D238::LoadSounds_5E4070(int fd, int a2)
 {
     rge_read_4BE980(fd, &sound_count_38, 2);
-    sounds_3c = (TWorldSound**)calloc_5F8FF0(sound_count_38, 4);
+    sounds_3c = (C_cluster_51FB60**)calloc_5F8FF0(sound_count_38, 4);
     for (int i = 0; i < sound_count_38; i++)
-        sounds_3c[i] = new TWorldSound(fd, field_a4);
+        sounds_3c[i] = (C_cluster_51FB60*)new TWorldSoundNew(fd, field_a4);
 }
 
 // 0x5E4110 — reads the sprite count (+0x40) and the presence table, builds
@@ -1090,12 +1088,12 @@ void C_vt62D238::LoadSprites_5E4110(int fd)
 {
     int i;
     rge_read_4BE980(fd, &sprite_count_40, 2);
-    sprites_44 = (TWorldSprite**)calloc_5F8FF0(sprite_count_40, 4);
+    sprites_44 = (C_cluster_525610**)calloc_5F8FF0(sprite_count_40, 4);
     rge_read_4BE980(fd, sprites_44, sprite_count_40 * 4);
     for (i = 0; i < sprite_count_40; i++)
     {
         if (sprites_44[i])
-            sprites_44[i] = new TWorldSprite(fd, sounds_3c, colors_7c);
+            sprites_44[i] = (C_cluster_525610*)new TWorldSpriteNew(fd, sounds_3c, colors_7c);
     }
     for (i = 0; i < sprite_count_40; i++)
     {
@@ -1204,7 +1202,7 @@ MATCH_FUNC(0x5E45E0)
 void C_vt62D238::SoundsInit_5E45E0()
 {
     for (int i = 0; i < sound_count_38; i++)
-        sounds_3c[i]->Init_5200A0();
+        sounds_3c[i]->Stop_5200A0();
 }
 
 // 0x5E4610 — set the game object (+0x0C) and hand it to the sim (+0x68,
@@ -1908,7 +1906,7 @@ void C_vt62D238::SyncA_5E5C70(unsigned now)
 {
     if (sound_cycle_2c >= sound_count_38)
         sound_cycle_2c = 0;
-    sounds_3c[sound_cycle_2c]->Play_51FEB0(now);
+    sounds_3c[sound_cycle_2c]->Release_51FEB0(now);
     sound_cycle_2c++;
 }
 
@@ -1919,7 +1917,7 @@ void C_vt62D238::SyncB_5E5CB0(unsigned now)
     if (sprite_cycle_30 >= sprite_count_40)
         sprite_cycle_30 = 0;
     if (sprites_44[sprite_cycle_30])
-        sprites_44[sprite_cycle_30]->Tick_526810(now);
+        sprites_44[sprite_cycle_30]->Age_526810(now);
     sprite_cycle_30++;
 }
 

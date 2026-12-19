@@ -65,15 +65,15 @@ C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, float a2, float a3, float a4, float 
     this->targetY_24 = a3;
     this->targetZ_28 = a4;
     this->range_40 = a5;
-    this->sprite_38 = (TWorldSprite*)a6;
+    this->sprite_38 = (C_cluster_525610*)a6;
     if (a6 == 0)
     {
         int p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
         int c = *(int*)((char*)p + 0xc8);
         if (c == 0)
-            this->sprite_38 = *(TWorldSprite**)((char*)p + 0x18);
+            this->sprite_38 = *(C_cluster_525610**)((char*)p + 0x18);
         else
-            this->sprite_38 = (TWorldSprite*)c;
+            this->sprite_38 = (C_cluster_525610*)c;
     }
     return this;
 }
@@ -295,11 +295,11 @@ char C_vt61CD2C::Update_407650()
 // old task entry (+0x34..+0x3C) to the new entry.
 struct M407A00 {
     char pad_00[0x18];
-    TWorldSprite* f18;            // +0x18 sprites of the master (C_vt61CD2C::sprite_38 candidates)
+    C_cluster_525610* f18;            // +0x18 sprites of the master (C_vt61CD2C::sprite_38 candidates)
     char pad_1c[0xc8 - 0x1c];
-    TWorldSprite* fc8;            // +0xC8
+    C_cluster_525610* fc8;            // +0xC8
     char pad_cc[0x11c - 0xcc];
-    TWorldSprite* f11c;           // +0x11C
+    C_cluster_525610* f11c;           // +0x11C
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 struct U407A00 { char pad_00[8]; M407A00* master_08; };

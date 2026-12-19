@@ -1775,7 +1775,7 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
     sub_4BE980(fd, (char*)&this->field_3c, 1);
     this->subActions_34->Load_4057F0(fd);
     sub_4BE980(fd, (char*)&idx, 2);
-    this->sprite_38 = (TWorldSprite*)((C_vt627094*)this->actor_08)->Get_529B60(idx);
+    this->sprite_38 = (C_cluster_525610*)((C_vt627094*)this->actor_08)->Get_529B60(idx);
     return 1;
 }
 

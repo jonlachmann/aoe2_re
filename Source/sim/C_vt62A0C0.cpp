@@ -528,13 +528,13 @@ void S589AF0::Load_589B70(int fd, void** tab_a, void** tab_b)
     sub_4BE980(fd, (char*)&live_11, 1);
     sub_4BE980(fd, (char*)&pickForBuild_12, 1);
     sub_4BE980(fd, (char*)&id, 2);
-    moveGfx_34 = (id == -1) ? 0 : (TWorldSprite*)tab_a[id];
+    moveGfx_34 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    procGfx_38 = (id == -1) ? 0 : (TWorldSprite*)tab_a[id];
+    procGfx_38 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    workGfx_3c = (id == -1) ? 0 : (TWorldSprite*)tab_a[id];
+    workGfx_3c = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
-    carryGfx_40 = (id == -1) ? 0 : (TWorldSprite*)tab_a[id];
+    carryGfx_40 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
     sub_4BE980(fd, (char*)&id, 2);
     gatherSnd_44 = (id == -1) ? 0 : (C_cluster_51FB60*)tab_b[id];
     sub_4BE980(fd, (char*)&id, 2);
@@ -561,10 +561,10 @@ void S589AF0::LoadText_589D90(void* f, void** tab_a, void** tab_b)
     kind_10 = (char)b10;
     live_11 = (char)b11;
     pickForBuild_12 = (char)b12;
-    moveGfx_34 = (i0 == -1) ? 0 : (TWorldSprite*)tab_a[i0];
-    procGfx_38 = (i1 == -1) ? 0 : (TWorldSprite*)tab_a[i1];
-    workGfx_3c = (i2 == -1) ? 0 : (TWorldSprite*)tab_a[i2];
-    carryGfx_40 = (i3 == -1) ? 0 : (TWorldSprite*)tab_a[i3];
+    moveGfx_34 = (i0 == -1) ? 0 : (C_cluster_525610*)tab_a[i0];
+    procGfx_38 = (i1 == -1) ? 0 : (C_cluster_525610*)tab_a[i1];
+    workGfx_3c = (i2 == -1) ? 0 : (C_cluster_525610*)tab_a[i2];
+    carryGfx_40 = (i3 == -1) ? 0 : (C_cluster_525610*)tab_a[i3];
     gatherSnd_44 = (i4 == -1) ? 0 : (C_cluster_51FB60*)tab_b[i4];
     depositSnd_48 = (i5 == -1) ? 0 : (C_cluster_51FB60*)tab_b[i5];
 }

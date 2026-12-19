@@ -5,18 +5,18 @@
 // it must stay sizeof 0x30 (operator new 0x30 in 0x5C8A00 / 0x5C8D40).
 #pragma once
 
-class TWorldSprite;
-class TWorldSound;
+class C_cluster_525610;
+class C_cluster_51FB60;
 
 class TWorldEntry {
 public:
     TWorldEntry(void* src);                   // 0x497DA0
     TWorldEntry(int fd);                      // 0x497E90
     virtual void slot_000();
-    virtual void Load_004(int fd, TWorldSprite** sprites, TWorldSound** sounds);
+    virtual void Load_004(int fd, C_cluster_525610** sprites, C_cluster_51FB60** sounds);
     virtual void slot_008();
     virtual void SetCount_00c(short n);       // +0x0C (0x5E39C0)
-    virtual void LoadText_010(void* f, short a, TWorldSprite** sprites, TWorldSound** sounds,
+    virtual void LoadText_010(void* f, short a, C_cluster_525610** sprites, C_cluster_51FB60** sounds,
                               short b);       // +0x10 (0x5E39C0)
     virtual void Save_014(int fd);
     char pad_04[0x2c];                        // sizeof == 0x30

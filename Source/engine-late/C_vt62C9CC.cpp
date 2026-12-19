@@ -6,7 +6,7 @@
 // Sub-objects the tribe world's load slots create.
 class TTribeMap {                                                                                   // 0x599220
 public:
-    TTribeMap(int fd, TWorldSound** sounds, int a3);
+    TTribeMap(int fd, C_cluster_51FB60** sounds, int a3);
     TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
     void LoadTerrainObjects_480AD0(int a);
     char pad_00[0xb980];

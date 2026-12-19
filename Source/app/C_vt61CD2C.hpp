@@ -76,7 +76,7 @@ public:
 
 class S589AF0;   // TU-local view in app/C_vt61CD2C.cpp
 struct M407A00;   // TU-local view in app/C_vt61CD2C.cpp
-class TWorldSprite;   // engine-late/C_vt62D238.cpp
+class C_cluster_525610;   // engine-late/C_vt62D238.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CD2C_Base
 class C_vt61CD2C : public C_vt61D2C0 {
 public:
