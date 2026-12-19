@@ -1497,8 +1497,8 @@ int C_vt622368::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 MATCH_FUNC(0x4AB020)
-void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, int a6,
-                                int a7, int a8, int a9, int a10, int a11, int a12)
+void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6,
+                                float a7, float a8, float a9, int a10, int a11, int a12)
 {
     C_vt627094* o = world_8c->Get_5EA420(a2);
     if (o && o->GetAI_52BDA0() && ((S622368Owner*)o->owner_0c)->player_id == player_id)
@@ -1577,7 +1577,7 @@ int C_vt622368::M_4AB200(int v)
 // The result must be a `p = 0` initialiser returned once: the original prezeroes
 // eax after saving esi (this in edx, receiver in ecx) and has no tail zeroing.
 MATCH_FUNC(0x4AB250)
-S622368ObjVT2* C_vt622368::M_4AB250(int a1, int a2, int a3, short a4,
+S622368ObjVT2* C_vt622368::M_4AB250(float a1, float a2, float a3, short a4,
                                     unsigned char a5, int a6)
 {
     S622368ObjVT2* p = 0;
@@ -2385,7 +2385,7 @@ void C_vt622368::SetDiplomacy_4AD450(int p, char v)
 }
 
 MATCH_FUNC(0x4AD4F0)
-int C_vt622368::M_4AD4F0(int id, int a, int b, int c, int d)
+C_vt627094* C_vt622368::M_4AD4F0(int id, float a, float b, float c, int d)
 {
     if (id >= 0 && objs[id])
         return ((S622368ObjVT*)objs[id])->V1C(this, a, b, c);

@@ -9,6 +9,7 @@
 #include "guest_ptr.hpp"
 
 class T5DDB90;
+class C_vt627094;
 class C_vt622368;
 class T4AACE0Group;
 class S4AC9Sub {
@@ -41,7 +42,7 @@ public:
     virtual void V10(int a, short b);
     virtual void V14(int stream);
     virtual void V18();
-    virtual int V1C(void* owner, int a, int b, int c);
+    virtual C_vt627094* V1C(void* owner, float x, float y, float z);   // master +0x1C: make a unit (0x479210)
 };
 class S622368ObjVT2 {
 public:
@@ -142,9 +143,8 @@ class S622368Owner { public: char pad_00[0x9c]; int player_id; };
 class S622368Act {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(int, int, int, int, int, int, int, int, int, int, int);
+    virtual void V10(int, int, int, int, float, float, float, float, int, int, int);   // unit AI 0x413350 (a5..a8 float)
 };
-class C_vt627094;
 class S622368World {
 public:
     char pad_00[0x10];
@@ -243,7 +243,7 @@ public:
     virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (C_pnl_inp::M_408050); TRIBE 5A1370 M_5A1370
     virtual void M_4AAFC0(int a, int b, int c, int d, int e);                        // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
     virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
-    virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x034
+    virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
     virtual void Slot_038(int unused);                                               // +0x038 407C50 M_407C50 (shared stub)
     virtual int Slot_03C(int a);                                                     // +0x03C 407C60 M_407C60 (shared stub); TRIBE 5A0EB0 GetSN_5A0EB0
     virtual void CmdOrder_4AB0B0(int a1, int a2, int a3, int a4);                    // +0x040
@@ -253,7 +253,7 @@ public:
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
     virtual int Slot_054(short id);                                                  // +0x054 407C60 M_407C60 (shared stub); TRIBE 5A0270 TotalCost_5A0270
     virtual void M_4AA5D0(int a, int b, int c);                                      // +0x058 (TRIBE 5A2310 AddSN_5A2310)
-    virtual S622368ObjVT2* M_4AB250(int a1, int a2, int a3, short a4, unsigned char a5, int a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
+    virtual S622368ObjVT2* M_4AB250(float a1, float a2, float a3, short a4, unsigned char a5, int a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
     virtual void Slot_060(int fd);                                                   // +0x060 408650 M_408650 (C_vt61CE24::M_408650); TRIBE 59D800 Save_59D800
     virtual void Load_4AB2C0(int fd, int* players, float a3);                        // +0x064 (TRIBE 59D890 Load_59D890) load of one player record
     virtual void LoadState_4AB560(int stream);                                       // +0x068
@@ -271,7 +271,7 @@ public:
     virtual void Notify_4ACFC0(short id, short cls, int a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
     virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
     virtual void M_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 M_5A3580) table/list notify
-    virtual int M_4AD4F0(int id, int a, int b, int c, int d);                        // +0x0A4 (TRIBE 59E600 Make_59E600)
+    virtual C_vt627094* M_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
     virtual bool GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800

@@ -472,14 +472,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
 #ifndef MATCHED_NATIVE
 class C_vt627428;
 class T53E1C0World { public: char pad_00[0xa8]; float dt_a8; C_vt627428* Get_5EA420(int id); };
-class T53E1C0Player {
-public:
-    virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c(); virtual void p010(); virtual void p014(); virtual void p018(); virtual void p01c(); virtual void p020(); virtual void p024(); virtual void p028(); virtual void p02c(); virtual void p030(); virtual void Report_34(int player, int unit, int ev, int obj, int objplayer, float x, float y, float z, float a9, int a10, int a11, int a12);   // +0x34 
-    char pad_04[0x8c - 0x04];
-    T53E1C0World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: T53E1C0Player, T53FB30Player, T53FE60Player
 class T53E1C0Master {
 public:
     char pad_00[0x10];
@@ -494,21 +487,21 @@ class T53E1C0Lvl { public: char pad_00[0x194]; unsigned char workers_194; };
 MATCH_FUNC(0x53E1C0)
 char C_vt62819C::Update_53E1C0()
 {
-    if (targetId_18 != -1 && !((T53E1C0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->Get_5EA420(targetId_18)) {
+    if (targetId_18 != -1 && !((T53E1C0World*)((C_vt622368*)((C_vt627428*)actor_08)->owner_0c)->world_8c)->Get_5EA420(targetId_18)) {
         SetTarget_402960(0);
         if (state_0c != 2) {
             SetState_4015F0(3);
             return 0;
         }
     }
-    if (target2Id_1C != -1 && !((T53E1C0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((T53E1C0World*)((C_vt622368*)((C_vt627428*)actor_08)->owner_0c)->world_8c)->Get_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((C_vt627428*)target_10)->object_state_48 && timer_2C == 0.0f) {
         if (((C_vt627428*)target_10)->hp_30 > 1.0f && ((T53E1C0Master*)((C_vt627428*)target_10)->master_08)->hp_2a > ((C_vt627428*)target_10)->hp_30) {
             ((C_vt627428*)actor_08)->Set_52C120();
             C_vt627428* u = (C_vt627428*)actor_08;
             C_vt627428* t = (C_vt627428*)target_10;
-            ((T53E1C0Player*)u->owner_0c)->Report_34(((T53E1C0Player*)u->owner_0c)->id_9c, u->id_04, 0x2ce, t->id_04, ((T53E1C0Player*)t->owner_0c)->id_9c,
+            ((C_vt622368*)u->owner_0c)->Forward_4AB020(((C_vt622368*)u->owner_0c)->player_id, u->id_04, 0x2ce, t->id_04, ((C_vt622368*)t->owner_0c)->player_id,
                                     t->world_x_38, t->world_y_3c, t->world_z_40, 1.0f, 1, 0, 100);
             return 0;
         }
@@ -572,7 +565,7 @@ char C_vt62819C::Update_53E1C0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = ((T53E1C0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->dt_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * task_30->workValue1_1c;
+            rate = ((T53E1C0World*)((C_vt622368*)((C_vt627428*)actor_08)->owner_0c)->world_8c)->dt_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * task_30->workValue1_1c;
             if (target_10) {
                 float n = ((T53E1C0Lvl*)((C_vt62819C*)this)->Target_53E790())->workers_194;
                 if (n > 1.0f)
@@ -592,7 +585,7 @@ char C_vt62819C::Update_53E1C0()
         SetState_4015F0(0xd);
         break;
     case 222:
-        timer_2C -= ((T53E1C0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->dt_a8;
+        timer_2C -= ((T53E1C0World*)((C_vt622368*)((C_vt627428*)actor_08)->owner_0c)->world_8c)->dt_a8;
         if (!(timer_2C > 0.0f)) {
             timer_2C = 0;
             SetState_4015F0(7);
