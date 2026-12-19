@@ -243,10 +243,10 @@ void C_vt61CE24::StopActions_4088A0()
 
 // 0x408960 — vtable +0x4C: clear the actions, base 0x52A460, reset slot +0x318.
 MATCH_FUNC(0x408960)
-void C_vt61CE24::ChangeOwner_408960(int a1)
+void C_vt61CE24::ChangeOwner_408960(T627094Owner* a1)
 {
     StopActions_4088A0();
-    ChangeOwner_52A460((T627094Owner*)a1);
+    ChangeOwner_52A460(a1);
     SetAction_408850(0);
 }
 
@@ -316,14 +316,14 @@ public:
     virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
     virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
     virtual void s10(); virtual void s11(); virtual void s12();
-    virtual int V4C();            // +0x4C
+    virtual C_vt627094* V4C();    // +0x4C (the action's target: C_vt61D2C0::Target_409E20)
 };
 class T408A90List {
 public:
     T408A90Entry* CurrentAction_406170();
 };
 MATCH_FUNC(0x408A90)
-int C_vt61CE24::ActionTarget_408A90()
+C_vt627094* C_vt61CE24::ActionTarget_408A90()
 {
     T408A90Entry* e = ((T408A90List*)actions_130)->CurrentAction_406170();
     if (e)
@@ -525,9 +525,9 @@ void C_vt61CE24::Relink_407FB0()
 }
 
 MATCH_FUNC(0x408010)
-void C_vt61CE24::SetType_408010(int a1)
+void C_vt61CE24::SetType_408010(T627094Unit* a1)
 {
-    sub_48CB50(a1);
+    sub_48CB50((int)a1);
     this->actions_130->Clear_4058C0();
 }
 
@@ -664,7 +664,7 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
                     if (task && (!first || first->type_06 != task->type_06)) {
-                        SetType_408010((int)o);
+                        SetType_408010((T627094Unit*)o);
                         break;
                     }
                 }
@@ -791,7 +791,7 @@ void* C_vt61CE24::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5
                 && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                 task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                 if (task) {
-                    SetType_408010((int)o);
+                    SetType_408010((T627094Unit*)o);
                     break;
                 }
             }
@@ -895,7 +895,7 @@ void C_vt61CE24::M_407BF0(int a, int b, int c, int d, int e, int f)
 }
 
 MATCH_FUNC(0x407C30)
-int C_vt61CE24::M_407C30(int a, int b, int c, int d, int e, int f)
+int C_vt61CE24::M_407C30(float a, float b, float c, float d, int e, int f)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
     return 0;
@@ -1013,16 +1013,16 @@ float C_vt61CE24::Get_408BC0()
 }
 
 MATCH_FUNC(0x41A0A0)
-float C_vt61CE24::Get_41A0A0(int a, int b, int c, int d)
+float C_vt61CE24::Get_41A0A0(float a, float b, float c, float d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return g_61c584;
 }
 
 MATCH_FUNC(0x41A410)
-char C_vt61CE24::Dec_41A410(int unused)
+char C_vt61CE24::Dec_41A410(C_vt627094* worker)
 {
-    (void)unused;
+    (void)worker;
     unsigned char result = this->worker_num_4f;
     if (result > 0) {
         result = --result;
@@ -1696,9 +1696,9 @@ int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
 extern int __cdecl Path_4A7900(C_vt61CE24* u, int a5, Vector3 from, Vector3 to,
-                               int a4, int a6, int a7, int a8, int one, int a9, int zero);
+                               float a4, int a6, int a7, int a8, int one, int a9, int zero);
 MATCH_FUNC(0x48D790)
-int C_vt61CE24::Path_48D790(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+int C_vt61CE24::Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8, int a9)
 {
     Vector3 to;
     to.x = (float)a1;
@@ -1715,7 +1715,7 @@ struct T48DC00Owner { char pad_00[0x8c]; T48DC00World* world_8c; };
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
 // position through the cdecl pathfinder 0x4A7900.
 MATCH_FUNC(0x48D820)
-int C_vt61CE24::Path_48D820(int id, int a2, int a3, int a4, int a5, int a6)
+int C_vt61CE24::Path_48D820(int id, float a2, int a3, int a4, int a5, int a6)
 {
     if (id == -1)
         return 0;
@@ -4276,10 +4276,10 @@ bool C_vt61CE24::Less_52AE20()
 }
 
 MATCH_FUNC(0x52B330)
-void C_vt61CE24::Set_52B330(unsigned short a, int b)
+void C_vt61CE24::Set_52B330(unsigned short a, float b)
 {
     attribute_type_u_4c = a;
-    attribute_amount_bits_44 = b;
+    attribute_amount_held_44 = b;
 }
 
 MATCH_FUNC(0x52BC80)

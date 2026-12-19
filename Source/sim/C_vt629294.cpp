@@ -130,7 +130,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
             T54C060Type* t = u->owner_0c->types_74[id];
             if (t) {
                 b44 = 0;
-                ((C_vt61CE24*)u)->SetType_408010((int)t);
+                ((C_vt61CE24*)u)->SetType_408010((T627094Unit*)t);
             }
         }
     }

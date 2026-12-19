@@ -1361,7 +1361,7 @@ public:
     virtual void vu_1b(); virtual void vu_1c(); virtual void vu_1d(); virtual void vu_1e(); virtual void vu_1f(); virtual void vu_20();
     virtual void vu_21(); virtual void vu_22(); virtual void vu_23(); virtual void vu_24(); virtual void vu_25(); virtual void vu_26();
     virtual void vu_27();
-    virtual void Vt_A0(Unit530460* t, float x, float y, int a4);  // +0xA0
+    virtual void Vt_A0(Unit530460* t, float x, float y, float a4);  // +0xA0
     virtual void vu_29(); virtual void vu_2a(); virtual void vu_2b(); virtual void vu_2c(); virtual void vu_2d(); virtual void vu_2e();
     virtual void vu_2f(); virtual void vu_30(); virtual void vu_31(); virtual void vu_32(); virtual void vu_33(); virtual void vu_34();
     virtual void vu_35(); virtual void vu_36(); virtual void vu_37(); virtual void vu_38();
@@ -1390,7 +1390,7 @@ public:
     virtual void vu_b3(); virtual void vu_b4(); virtual void vu_b5(); virtual void vu_b6(); virtual void vu_b7(); virtual void vu_b8();
     virtual void vu_b9(); virtual void vu_ba(); virtual void vu_bb(); virtual void vu_bc(); virtual void vu_bd(); virtual void vu_be();
     virtual void vu_bf(); virtual void vu_c0(); virtual void vu_c1();
-    virtual void Vt_308(Unit530460* t, float x, float y, int a4, int a5, int a6);  // +0x308
+    virtual void Vt_308(Unit530460* t, float x, float y, float a4, int a5, int a6);  // +0x308
     char pad_04[8 - 4];
     Master530460* field_08;       // +0x08
     void SetPos_52B820(float x, float y, float z);
@@ -2228,7 +2228,7 @@ void C_vt627428::SetOwner_534580(Owner531120* p)
                 sprites_138[i]->color_5 = (unsigned char)p->id_9c;
     }
     if (((Master627428*)master_08)->class_16 == 1) {
-        C_vt61CE24::ChangeOwner_408960((int)p);
+        C_vt61CE24::ChangeOwner_408960((T627094Owner*)p);
         return;
     }
     if (!p->types_74[((Master627428*)master_08)->f10])
@@ -5429,7 +5429,7 @@ public:
     virtual void b181(); virtual void b182(); virtual void b183(); virtual void b184(); virtual void b185(); virtual void b186();
     virtual void b187(); virtual void b188(); virtual void b189(); virtual void b190(); virtual void b191(); virtual void b192();
     virtual void b193();
-    virtual void Goto_308(T538150Obj* t, float x, float y, int a4, int a5, int a6); // +0x308
+    virtual void Goto_308(T538150Obj* t, float x, float y, float a4, int a5, int a6); // +0x308
     T538150AI* AI_52BDA0();
 };
 MATCH_FUNC(0x538150)
@@ -6709,7 +6709,7 @@ int C_vt627428::M_538470(int a1, int a2)
 // +0x318; other kinds relay the six move args to 0x436370.
 #include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x538560)
-int C_vt627428::M_538560(float a1, float a2, float a3, int a4, int a5, int a6)
+int C_vt627428::M_538560(float a1, float a2, float a3, float a4, int a5, int a6)
 {
     if (((Master627428*)master_08)->class_16 == 0x36 ||
         ((Master627428*)master_08)->class_16 == 0x33) {
@@ -6723,5 +6723,5 @@ int C_vt627428::M_538560(float a1, float a2, float a3, int a4, int a5, int a6)
             return 0;
         }
     }
-    return ((C_vt61E328*)this)->AttackPoint_436370(a1, a2, a3, *(float*)&a4, a5, a6);
+    return ((C_vt61E328*)this)->AttackPoint_436370(a1, a2, a3, a4, a5, a6);
 }

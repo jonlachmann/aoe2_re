@@ -233,7 +233,7 @@ public:
     void SetOwner_534580(class Owner531120* p);
     void SetOwner_52EDA0(class Owner531120* p);
     void Save_52EAF0(int fd);
-    int M_538560(float a1, float a2, float a3, int a4, int a5, int a6);
+    int M_538560(float a1, float a2, float a3, float a4, int a5, int a6);
     void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
     C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
     void M_52F020(int a1);

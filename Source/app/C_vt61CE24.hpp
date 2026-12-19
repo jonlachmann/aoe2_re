@@ -362,13 +362,13 @@ public:
     virtual void Save_407FD0(void* a1);                             // +0x030 0x407FD0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
     virtual void M_52A440(int v);                                // +0x048 0x52A440
-    virtual void ChangeOwner_408960(int a1);                                // +0x04C 0x408960
-    virtual void SetType_408010(int a1);                               // +0x05C 0x408010
+    virtual void ChangeOwner_408960(T627094Owner* a1);                                // +0x04C 0x408960
+    virtual void SetType_408010(T627094Unit* a1);                               // +0x05C 0x408010
     virtual void Retype_408990(int a1);                                // +0x060 0x408990
     virtual void Kill_408030();                                     // +0x070 0x408030
     virtual void Turn_48E940(int steps);                                     // +0x080 0x48E940
     virtual bool M_407B30();                                     // +0x084 0x407B30
-    virtual void Set_52B330(unsigned short a, int b);            // +0x088 0x52B330
+    virtual void Set_52B330(unsigned short a, float b);            // +0x088 0x52B330
     virtual int M_407B40();                                      // +0x098 0x407B40
     virtual void OrderTask_408060(void* a1, float a2, float a3, float a4); // +0x0A0 0x408060
     virtual int TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5); // +0x0A4 0x4080A0
@@ -380,9 +380,9 @@ public:
     virtual void Wrap_408670();                                  // +0x0BC 0x408670
     virtual void SetAngle_48D470(void* p);                              // +0x0C0 0x48D470
     virtual void* TaskMaster_408680(void* a1, float a2, float a3, float a4); // +0x0C8 0x408680
-    virtual char Dec_41A410(int unused);                         // +0x0D0 0x41A410
+    virtual char Dec_41A410(C_vt627094* worker);                         // +0x0D0 0x41A410
     virtual unsigned char M_48CB90();                            // +0x0D4 0x48CB90
-    virtual int ActionTarget_408A90();                                      // +0x0D8 0x408A90
+    virtual C_vt627094* ActionTarget_408A90();                                      // +0x0D8 0x408A90
     virtual void M_52AF30();                                     // +0x0E4 0x52AF30
     virtual void M_407B50(void* a1);                             // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                            // +0x100 0x407B80
@@ -408,9 +408,9 @@ public:
     virtual float Get_408BC0();                                  // +0x160 0x408BC0
     virtual bool IsIdle_408A00();                                // +0x164 0x408A00
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f); // +0x170 0x407BF0
-    virtual int M_407C30(int a, int b, int c, int d, int e, int f); // +0x17C 0x407C30
-    virtual int Path_48D820(int id, int a2, int a3, int a4, int a5, int a6); // +0x1BC 0x48D820
-    virtual int Path_48D790(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
+    virtual int M_407C30(float a, float b, float c, float d, int e, int f); // +0x17C 0x407C30
+    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, int a6); // +0x1BC 0x48D820
+    virtual int Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
     virtual int Path_48D8D0(int id, int a2, float* out);        // +0x1C4 0x48D8D0
     virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
     virtual int Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
@@ -432,7 +432,7 @@ public:
     virtual int PathTime_48E9F0();                                     // +0x210 0x48E9F0
     virtual void M_407C50(int unused);                           // +0x214 0x407C50
     virtual int Get_52C6A0();                                    // +0x218 0x52C6A0
-    virtual float Get_41A0A0(int a, int b, int c, int d);        // +0x228 0x41A0A0
+    virtual float Get_41A0A0(float a, float b, float c, float d);        // +0x228 0x41A0A0
     virtual int Load_407ED0(int fd, int a2);                     // +0x22C 0x407ED0
     virtual void* Make_5274A0();                                     // +0x234 0x5274A0
     virtual Vector3 Position_407CB0();                         // +0x23C 0x407CB0

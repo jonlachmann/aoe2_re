@@ -258,7 +258,7 @@ public:
     U4_403FC0(176) U4_403FC0(180)
     virtual void w184(); virtual void w185(); virtual void w186();
     virtual void V_2EC();                             // +0x2EC
-    virtual char V_2F0(U403FC0* t, int a2, int a3);   // +0x2F0
+    virtual char V_2F0(U403FC0* t, float a2, float a3);   // +0x2F0
     int field_04;                 // +0x04
     M403FC0* master_08;           // +0x08
     P403FC0* owner_0c;            // +0x0C

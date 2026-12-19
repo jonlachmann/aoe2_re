@@ -448,7 +448,7 @@ public:
     V8(b, 0) V8(b, 1) V8(b, 2) V8(b, 3) V8(b, 4) V8(b, 5) V8(b, 6) V8(b, 7) V8(b, 8)
     virtual void b9_0(); virtual void b9_1(); virtual void b9_2();
     V8(c, 0) V8(c, 1) virtual void c2_0(); virtual void c2_1(); virtual void c2_2(); virtual void c2_3();
-    virtual char CanWork_2F0(T54B9D0Unit* t, int a2, int a3);   // +0x2F0
+    virtual char CanWork_2F0(T54B9D0Unit* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     char pad_08[4];
     T54B9D0Player* owner_0c;      // +0x0C

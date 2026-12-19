@@ -255,7 +255,7 @@ public:
     virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
     virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8();
     virtual void Retry_2EC();   // +0x2EC
-    virtual unsigned char Reach_2F0(T53ECA0Obj* t, int a2, int a3);   // +0x2F0
+    virtual unsigned char Reach_2F0(T53ECA0Obj* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     void* master_08;              // +0x08
     T53ECA0Player* player_0c;     // +0x0C
@@ -553,7 +553,7 @@ public:
     virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
     virtual void Drop_88(int a, int b);   // +0x88
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void MoveTo_A0(int a, float x, float y, int d);   // +0xA0
+    virtual void MoveTo_A0(int a, float x, float y, float d);   // +0xA0
     virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e();
     virtual void v2f(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();

@@ -1421,7 +1421,7 @@ public:
     virtual void u##n##d();
     T5E10V(0) T5E10V(1) T5E10V(2)
     virtual void u3a(); virtual void u3b();
-    virtual float Move_38(float x, float y, int a3);              // +0x38
+    virtual float Move_38(float x, float y, float a3);              // +0x38
     virtual void u3d();
     T5E10V(4) T5E10V(5) T5E10V(6) T5E10V(7) T5E10V(8) T5E10V(9) T5E10V(10) T5E10V(11)
     T5E10V(12) T5E10V(13)

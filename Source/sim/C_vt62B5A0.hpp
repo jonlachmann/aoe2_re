@@ -84,7 +84,7 @@ public:
     virtual void V2E4(); virtual void V2E8(); virtual void V2EC(); virtual void V2F0();
     virtual void V2F4(); virtual void V2F8(); virtual void V2FC(); virtual void V300();
     virtual void V304();
-    virtual void Garrison_308(TB5Obj* t, float x, float y, int a, int b, int c);   // +0x308
+    virtual void Garrison_308(TB5Obj* t, float x, float y, float a, int b, int c);   // +0x308
     virtual void V30C();
     virtual void Make_310(int id);   // +0x310 (0x5A5840)
     int id_04;                    // +0x04

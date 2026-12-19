@@ -416,7 +416,7 @@ public:
     virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C();
     virtual float V_160();   // +0x160
     virtual void u_164(); virtual void u_168(); virtual void __cdecl V_16C(char* buf); virtual void u_170(); virtual void u_174(); virtual int V_178(int a1, int a2);   // +0x178
-    virtual int V_17C(float x, float y, float z, int a, int b, int c);   // +0x17C
+    virtual int V_17C(float x, float y, float z, float a, int b, int c);   // +0x17C
     virtual int V_180(int a1, int a2, int a3); virtual int V_184(int a1, int a2); virtual void u_188(); virtual int V_18C(int a1, int a2);   // +0x18C
     virtual int V_190(int a1, int a2); virtual int V_194(int a1, int a2);   // +0x194
     virtual int V_198(int a1, int a2); virtual int V_19C(int a1, int a2);
@@ -2084,7 +2084,7 @@ MATCH_FUNC(0x416090)
 int C_vt61D890::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
 {
     if (a5 != 0 || action_30 == -1) {
-        if (unit_04->V_17C(x, y, z, a4, a5, a6) == 1) {
+        if (unit_04->V_17C(x, y, z, *(float*)&a4, a5, a6) == 1) {
             SetAction_412BF0(0x262);
             F_416D50(-1, x, y, z);
             return 1;
@@ -2602,7 +2602,7 @@ int C_vt61D890::F_4174F0_4174F0()
 {
     if (unit_04->Dist_52B510(hx_16c, hy_170, unit_04->z_40) > 1.0f) {
         // 4th argument is really the float 1.0f (V_17C's view types it int).
-        if (unit_04->V_17C(hx_16c, hy_170, unit_04->z_40, 0x3f800000, 1, 0) == 1) {
+        if (unit_04->V_17C(hx_16c, hy_170, unit_04->z_40, 1.0f, 1, 0) == 1) {
             SetAction_412BF0(0x262);
             return 1;
         }

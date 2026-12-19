@@ -415,7 +415,7 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 class T58B050Obj {
 public:
     VD10(a) VD10(b) VD10(c) VD10(d)
-    virtual void Do_A0(T58B050Obj* b, int x, int y, int z);   // +0xA0
+    virtual void Do_A0(T58B050Obj* b, float x, float y, float z);   // +0xA0
     int id_4;                     // +0x04
     char pad_08[0x21c - 8];
     char b21c;                    // +0x21C
@@ -531,7 +531,7 @@ found:
         T58B050Obj* o = Find_43A700(id);
         if (o && !o->M_52C040()) {
             o->M_52C120();
-            o->Do_A0(b, c->a5, c->a6, 0);
+            o->Do_A0(b, *(float*)&c->a5, *(float*)&c->a6, 0);
         }
     }
 #endif
@@ -772,7 +772,7 @@ struct T58B360Cmd {               // command 105 (0x69): count, player, two tile
 class T58B360Obj {
 public:
     VD10(a) VD10(b) VD10(c) VD10(d)
-    virtual void Do_A0(T58B360Obj* b, float x, float y, int z);   // +0xA0
+    virtual void Do_A0(T58B360Obj* b, float x, float y, float z);   // +0xA0
     int id_4;                     // +0x04
     char pad_08[0x38 - 8];
     float x_38;                   // +0x38

@@ -266,7 +266,7 @@ public:
     virtual void o060(); virtual void o064(); virtual void o068(); virtual void o06c(); virtual void o070(); virtual void o074();
     virtual void o078(); virtual void o07c(); virtual void o080(); virtual void o084(); virtual void o088(); virtual void o08c();
     virtual void o090(); virtual void o094(); virtual void o098(); virtual void o09c();
-    virtual void Place_A0(T546CC0Obj* t, float x, float y, int a4);   // +0xA0
+    virtual void Place_A0(T546CC0Obj* t, float x, float y, float a4);   // +0xA0
     virtual void o0a4(); virtual void o0a8(); virtual void o0ac(); virtual void o0b0(); virtual void o0b4(); virtual void o0b8();
     virtual void o0bc(); virtual void o0c0(); virtual void o0c4(); virtual void o0c8(); virtual void o0cc(); virtual void o0d0();
     virtual void o0d4(); virtual void o0d8(); virtual void o0dc();
@@ -297,7 +297,7 @@ public:
     virtual void o2c4(); virtual void o2c8(); virtual void o2cc(); virtual void o2d0(); virtual void o2d4(); virtual void o2d8();
     virtual void o2dc(); virtual void o2e0(); virtual void o2e4(); virtual void o2e8(); virtual void o2ec(); virtual void o2f0();
     virtual void o2f4(); virtual void o2f8(); virtual void o2fc(); virtual void o300(); virtual void o304();
-    virtual void Garrison_308(T546CC0Obj* t, float x, float y, int a4, int a5, int a6);   // +0x308
+    virtual void Garrison_308(T546CC0Obj* t, float x, float y, float a4, int a5, int a6);   // +0x308
     int id_04;                    // +0x04
     T546CC0Master* master_08;     // +0x08
     T546CC0Player* owner_0c;      // +0x0C

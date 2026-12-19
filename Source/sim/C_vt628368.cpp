@@ -546,7 +546,7 @@ public:
     virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0();
     virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
     virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec();
-    virtual char Reach_2F0(T53FE60Obj* t, int a2, int a3);   // +0x2F0
+    virtual char Reach_2F0(T53FE60Obj* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     T53FE60Master* master_08;     // +0x08
     T53FE60Player* player_0c;     // +0x0C

@@ -4087,7 +4087,7 @@ int C_vt629C5C::Order_57CB10(int id, T629C5CUnit* t)
     T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
-    if (!o->Path_48D820(t->id_04, 0x3f800000 /* 1.0f */, 0, -1, -1, 0))
+    if (!o->Path_48D820(t->id_04, 1.0f /* 1.0f */, 0, -1, -1, 0))
         return 0;
     list_cc8.AddUnique(id);
     float dd = t->Dist_52B460(o);
@@ -4354,7 +4354,7 @@ int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, in
                 T629C5CUnit* t = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(target);
                 if (!t)
                     goto fail;
-                int busy = o->ActionTarget_408A90();
+                C_vt627094* busy = o->ActionTarget_408A90();
                 int act = 0;
                 if (o->Get_52BDA0())
                     act = o->Get_52BDA0()->Id_412BD0();

@@ -508,7 +508,7 @@ public:
     virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
     virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
     virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c();
-    virtual void Place_A0(T53E1C0Obj* t, float x, float y, int a4);   // +0xA0
+    virtual void Place_A0(T53E1C0Obj* t, float x, float y, float a4);   // +0xA0
     virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8();
     virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0();
     virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8();
@@ -536,7 +536,7 @@ public:
     virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0();
     virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
     virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec();
-    virtual char Reach_2F0(TActUnit* t, int a2, int a3);   // +0x2F0
+    virtual char Reach_2F0(TActUnit* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     T53E1C0Master* master_08;     // +0x08
     T53E1C0Player* player_0c;     // +0x0C

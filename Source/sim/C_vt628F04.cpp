@@ -381,7 +381,7 @@ public:
     T548BC0_P4(c12) T548BC0_P4(c13) T548BC0_P4(c14) T548BC0_P4(c15) T548BC0_P4(c16) T548BC0_P4(c17)
     T548BC0_P4(c18) T548BC0_P4(c19) T548BC0_P4(c20) T548BC0_P4(c21) T548BC0_P4(c22)
     virtual void cx0(); virtual void cx1(); virtual void cx2();
-    virtual char Reach_2F0(TActUnit* t, int a2, int a3);    // +0x2F0
+    virtual char Reach_2F0(TActUnit* t, float a2, float a3);    // +0x2F0
     T548BC0_P4(d0) T548BC0_P4(d1) T548BC0_P4(d2) T548BC0_P4(d3) T548BC0_P4(d4) T548BC0_P4(d5)
     T548BC0_P4(d6)
     virtual void dx0(); virtual void dx1(); virtual void dx2();

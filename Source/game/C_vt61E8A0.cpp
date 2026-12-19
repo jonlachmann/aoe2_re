@@ -175,7 +175,7 @@ struct TCmdObj {
     virtual void V_094();
     virtual void V_098();
     virtual void V_09C();
-    virtual void Order_0A0(void* target, float x, float y, int a4);  // +0xA0
+    virtual void Order_0A0(void* target, float x, float y, float a4);  // +0xA0
     virtual void V_0A4();
     virtual char Move_0A8(void* target, float x, float y, int a4);
     virtual void Move_0AC(void* target, int a2, int a3, int a4);

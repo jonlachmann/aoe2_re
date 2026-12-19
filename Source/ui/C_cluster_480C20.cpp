@@ -53,7 +53,7 @@ public:
     virtual void v2c();
     virtual void v30();
     virtual void v34();
-    virtual float Seat_38(float x, float y, int z);
+    virtual float Seat_38(float x, float y, float z);
     virtual void v3c();
     virtual void v40();
     virtual void v44();
