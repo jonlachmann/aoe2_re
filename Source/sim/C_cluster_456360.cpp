@@ -1972,9 +1972,7 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 enum SymPad_556D50 {
     kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3,
     kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7,
-    kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11,
-    kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15,
-    kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19
+    kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11
 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)

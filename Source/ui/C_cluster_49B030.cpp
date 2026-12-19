@@ -147,14 +147,7 @@ struct TObHit {                           // 16 bytes
     TObPoint pt_8;
 };
 
-struct TObType {
-    char pad_00[0x34];
-    float rx_34;                          // +0x34
-    float ry_38;                          // +0x38
-    char pad_3C[0xA1 - 0x3C];
-    unsigned char obClass_A1;             // +0xA1
-    unsigned char obKind_A2;              // +0xA2
-};
+#include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 struct TObOwner {                         // unit's player
     char pad_00[0x9C];
     int id_9C;                            // +0x9C
@@ -162,7 +155,7 @@ struct TObOwner {                         // unit's player
 struct TObUnit {
     char pad_00[4];
     int id_4;                             // +0x04
-    TObType* type_8;                      // +0x08
+    C_vt621200* type_8;                      // +0x08
     TObOwner* owner_C;                    // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                           // +0x38
@@ -563,17 +556,17 @@ char C_cluster_49B030::Terrain_49B5E0()
 MATCH_FUNC(0x49B660)
 char C_cluster_49B030::Add_49B660(TObUnit* u)
 {
-    TObType* t = u->type_8;
+    C_vt621200* t = u->type_8;
     TObNode* n = u->node_50;
-    int cls = t->obClass_A1;
-    int kind = t->obKind_A2;
+    int cls = t->obstruction_type_a1;
+    int kind = t->obstruction_class_a2;
     if (cls <= 0)
         return 0;
     if (kind <= 0)
         return 0;
     if (cls <= 2) {
-        Fill_49C0B0((int)(u->x_38 - t->rx_34), (int)(u->y_3C - t->ry_38),
-                    (int)(u->x_38 + t->rx_34) - 1, (int)(t->ry_38 + u->y_3C) - 1,
+        Fill_49C0B0((int)(u->x_38 - t->radius_x_34), (int)(u->y_3C - t->radius_y_38),
+                    (int)(u->x_38 + t->radius_x_34) - 1, (int)(t->radius_y_38 + u->y_3C) - 1,
                     kind, u->owner_C->id_9C, u);
         if (cls == 1)
             return 1;
@@ -597,10 +590,10 @@ char C_cluster_49B030::Add_49B660(TObUnit* u)
         oldIdx = n->idx_14;
     }
     t = u->type_8;
-    float fx0 = u->x_38 - t->rx_34;
-    float fx1 = u->x_38 + t->rx_34;
-    float fy0 = u->y_3C - t->ry_38;
-    float fy1 = t->ry_38 + u->y_3C;
+    float fx0 = u->x_38 - t->radius_x_34;
+    float fx1 = u->x_38 + t->radius_x_34;
+    float fy0 = u->y_3C - t->radius_y_38;
+    float fy1 = t->radius_y_38 + u->y_3C;
     int x0 = (int)fx0;
     int y0 = (int)fy0;
     int x1 = (int)(fx1 - 0.000001f);
@@ -656,7 +649,7 @@ char C_cluster_49B030::Add_49B660(TObUnit* u)
         n->shape_0 = 2;
         n->x0_20 = u->x_38;
         n->y0_24 = u->y_3C;
-        n->x1_28 = u->type_8->rx_34;
+        n->x1_28 = u->type_8->radius_x_34;
         n->y1_2C = n->x1_28 * n->x1_28;
         if (g_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653454), (double)n->x0_20, (double)n->y0_24,
@@ -699,17 +692,17 @@ char C_cluster_49B030::Add_49B660(TObUnit* u)
 MATCH_FUNC(0x49BBB0)
 char C_cluster_49B030::Remove_49BBB0(TObUnit* u)
 {
-    int cls = u->type_8->obClass_A1;
+    int cls = u->type_8->obstruction_type_a1;
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6534e8));   // "ROO "
     if (cls <= 0)
         return 0;
     if (cls <= 2) {
-        TObType* t = u->type_8;
-        int y1 = (int)(t->ry_38 + u->y_3C) - 1;
-        int x1 = (int)(t->rx_34 + u->x_38) - 1;
-        int y0 = (int)(u->y_3C - t->ry_38);
-        int x0 = (int)(u->x_38 - t->rx_34);
+        C_vt621200* t = u->type_8;
+        int y1 = (int)(t->radius_y_38 + u->y_3C) - 1;
+        int x1 = (int)(t->radius_x_34 + u->x_38) - 1;
+        int y0 = (int)(u->y_3C - t->radius_y_38);
+        int x0 = (int)(u->x_38 - t->radius_x_34);
         Clear_49C140(x0, y0, x1, y1, u);
         if (cls == 1)
             return 1;

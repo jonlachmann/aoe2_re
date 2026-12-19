@@ -525,7 +525,7 @@ void C_vt61CE24::Relink_407FB0()
 }
 
 MATCH_FUNC(0x408010)
-void C_vt61CE24::SetType_408010(T627094Unit* a1)
+void C_vt61CE24::SetType_408010(C_vt621200* a1)
 {
     sub_48CB50((int)a1);
     this->actions_130->Clear_4058C0();
@@ -664,7 +664,7 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
                     if (task && (!first || first->type_06 != task->type_06)) {
-                        SetType_408010((T627094Unit*)o);
+                        SetType_408010((C_vt621200*)o);
                         break;
                     }
                 }
@@ -791,7 +791,7 @@ void* C_vt61CE24::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5
                 && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                 task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                 if (task) {
-                    SetType_408010((T627094Unit*)o);
+                    SetType_408010((C_vt621200*)o);
                     break;
                 }
             }
@@ -2841,7 +2841,7 @@ public:
 };
 class T48F990Quads {
 public:
-    T48F990Quad* GetQuadtree_487370(T627094Unit* m);
+    T48F990Quad* GetQuadtree_487370(C_vt621200* m);
 };
 class T48F990Player {
 public:
@@ -2964,10 +2964,10 @@ int C_vt61CE24::FollowPath_48F990()
             P48->SetCategory_4A6B90(0, 0);
             P48->step_18++;
             if (P48->step_18 < pts->count_0c) {
-                if (pts->GetAt_4A6EE0(P48->step_18).x < master_08->collision_x_34
-                    || pts->GetAt_4A6EE0(P48->step_18).z < master_08->collision_y_38
-                    || pts->GetAt_4A6EE0(P48->step_18).x > OW48->map_34->width_8 - master_08->collision_x_34
-                    || pts->GetAt_4A6EE0(P48->step_18).z > OW48->map_34->height_c - master_08->collision_y_38)
+                if (pts->GetAt_4A6EE0(P48->step_18).x < master_08->radius_x_34
+                    || pts->GetAt_4A6EE0(P48->step_18).z < master_08->radius_y_38
+                    || pts->GetAt_4A6EE0(P48->step_18).x > OW48->map_34->width_8 - master_08->radius_x_34
+                    || pts->GetAt_4A6EE0(P48->step_18).z > OW48->map_34->height_c - master_08->radius_y_38)
                     P48->step_18++;
             }
             if (!((pts->flags_20.v & g_6219a8) > 0)) {
@@ -3105,12 +3105,12 @@ int C_vt61CE24::FollowPath_48F990()
                     if (-1 != P48->field_24) {
                         C_vt61CE24* t = W48()->GetObject_5EA420(P48->field_24);
                         if (t)
-                            tr = t->master_08->collision_x_34;
+                            tr = t->master_08->radius_x_34;
                     }
                     int res = quad->FindPath_483F00(nl, position_E4.x, position_E4.z,
                                                     pts->GetAt_4A6EE0(P48->step_18).x,
                                                     pts->GetAt_4A6EE0(P48->step_18).z,
-                                                    tr + master_08->collision_x_34, P48->range_20, 0, 0, 0);
+                                                    tr + master_08->radius_x_34, P48->range_20, 0, 0, 0);
                     if (res != 3 && res != 4 && res != 0) {
                         planned = 1;
                         linked = 1;
@@ -3145,9 +3145,9 @@ int C_vt61CE24::FollowPath_48F990()
                 if (target)
                     AddExclude_48BD20(target);
                 planned = sub_4A7720(position_E4, pts->GetAt_4A6EE0(P48->step_18),
-                                     master_08->collision_x_34, P48->range_20, P48->field_24,
+                                     master_08->radius_x_34, P48->range_20, P48->field_24,
                                      g_66dfe4, g_66e3fc, g_66dbc0, nblk, nl,
-                                     OW48->tbl_60[master_08->field_6e], 0, owner_0c->field_9c);
+                                     OW48->tbl_60[master_08->terrain_table_6E], 0, owner_0c->field_9c);
                 nl->ComputeLength_4A70C0();
                 nl->time_1c = OW48->world_time_10;
                 if (planned != 3 && planned != 4 && nl->length_18 > 1.0000000e-7f) {
@@ -3163,9 +3163,9 @@ int C_vt61CE24::FollowPath_48F990()
                 linked = 0;
                 Vector3 pt;
                 pt = pts->GetAt_4A6EE0(P48->step_18);
-                if (pt.x >= master_08->collision_x_34 && pt.z >= master_08->collision_z_3c
-                    && pt.x <= OW48->map_34->width_8 - master_08->collision_x_34
-                    && pt.z <= OW48->map_34->height_c - master_08->collision_y_38) {
+                if (pt.x >= master_08->radius_x_34 && pt.z >= master_08->height_3c
+                    && pt.x <= OW48->map_34->width_8 - master_08->radius_x_34
+                    && pt.z <= OW48->map_34->height_c - master_08->radius_y_38) {
                     Clear_48BD10();
                     AddExclude_48BD20(this);
                     if (target)
@@ -3220,12 +3220,12 @@ int C_vt61CE24::FollowPath_48F990()
                         if (P48->field_24 != -1) {
                             C_vt61CE24* t = W48()->GetObject_5EA420(P48->field_24);
                             if (t)
-                                tr = t->master_08->collision_x_34;
+                                tr = t->master_08->radius_x_34;
                         }
                         int res = quad->FindPath_483F00(&tmp, position_E4.x, position_E4.z,
                                                         pts->GetAt_4A6EE0(P48->step_18).x,
                                                         pts->GetAt_4A6EE0(P48->step_18).z,
-                                                        tr + master_08->collision_x_34, P48->range_20, 0, 0, 0);
+                                                        tr + master_08->radius_x_34, P48->range_20, 0, 0, 0);
                         Vector3 e;
                         e = pts->GetAt_4A6EE0(P48->step_18) - tmp.GetAt_4A6EE0(tmp.count_0c - 1);
                         if (res != 3 && res != 4 && res != 0) {
@@ -3498,10 +3498,10 @@ int C_vt61CE24::Avoid_4915B0(Vector3* pos)
     for (int i = 0; i < g_66e3f4; i++) {
         Vector3 lo, hi, olo, ohi, ov, d, e;
         T4915B0Hit* h = (T4915B0Hit*)g_66e380[i];
-        lo.x = p.x - master_08->collision_x_34;
-        lo.z = p.z - master_08->collision_y_38;
-        hi.x = p.x + master_08->collision_x_34;
-        hi.z = p.z + master_08->collision_y_38;
+        lo.x = p.x - master_08->radius_x_34;
+        lo.z = p.z - master_08->radius_y_38;
+        hi.x = p.x + master_08->radius_x_34;
+        hi.z = p.z + master_08->radius_y_38;
         T4915B0Node* n = h->node_08;
         if (n == 0)
             continue;
@@ -3510,10 +3510,10 @@ int C_vt61CE24::Avoid_4915B0(Vector3* pos)
             continue;
         if (o->Get_48E2D0() > g_61c584)
             continue;
-        olo.x = o->world_x_38 - o->master_08->collision_x_34;
-        olo.z = o->world_y_3c - o->master_08->collision_y_38;
-        ohi.x = o->master_08->collision_x_34 + o->world_x_38;
-        ohi.z = o->master_08->collision_y_38 + o->world_y_3c;
+        olo.x = o->world_x_38 - o->master_08->radius_x_34;
+        olo.z = o->world_y_3c - o->master_08->radius_y_38;
+        ohi.x = o->master_08->radius_x_34 + o->world_x_38;
+        ohi.z = o->master_08->radius_y_38 + o->world_y_3c;
         if (i > 0 && (hi.x < olo.x || hi.z < olo.z || lo.x > ohi.x || lo.z > ohi.z))
             continue;
         d = p - position_E4;

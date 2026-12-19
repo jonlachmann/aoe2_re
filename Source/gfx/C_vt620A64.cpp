@@ -1601,7 +1601,7 @@ void C_vt620A64::M_46D7B0(float k)
         d = t->Position_407CB0() - p;
         m = (float)sqrt(d.x * d.x + d.z * d.z);
     }
-    if (!t || (n == 0 && t->master_08->collision_x_34 * 2.0f < side && m > best)) {
+    if (!t || (n == 0 && t->master_08->radius_x_34 * 2.0f < side && m > best)) {
         sel = bestId;
         t = World()->GetObject_5EA420(sel);
     }
@@ -4397,12 +4397,12 @@ int C_vt620A64::M_488930(int a, int b)
                     if (ORD->target_24 != -1) {
                         C_vt61CE24* t = World()->GetObject_5EA420(ORD->target_24);
                         if (t)
-                            tr = t->master_08->collision_x_34;
+                            tr = t->master_08->radius_x_34;
                     }
                     int res = (unsigned char)pf->FindPath_483F00((C_cluster_483790_Path*)np, pos_04[0], pos_04[2],
                                                                  path->At_4A6EE0(ORD->field_18).x,
                                                                  path->At_4A6EE0(ORD->field_18).z,
-                                                                 tr + nearest_B8->master_08->collision_x_34,
+                                                                 tr + nearest_B8->master_08->radius_x_34,
                                                                  ORD->range_20, (int)nearest_B8->owner_0c, 0, 0);
                     if (res != 3 && res != 4 && res != 0) {
                         quad = 1;
@@ -4430,14 +4430,14 @@ int C_vt620A64::M_488930(int a, int b)
                 if (grp) {
                     int n = grp->count_d0;
                     int* ids = grp->ids_d8;
-                    res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->collision_x_34,
+                    res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
                                      ORD->range_20, ORD->target_24, ids, n, 0, 0, np,
-                                     w->tbl_60[nearest_B8->master_08->field_6e], 0,
+                                     w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
                                      ((T627094Owner*)player)->field_9c);
                 } else {
-                    res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->collision_x_34,
+                    res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
                                      ORD->range_20, ORD->target_24, &self, 1, 0, 0, np,
-                                     w->tbl_60[nearest_B8->master_08->field_6e], 0,
+                                     w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
                                      ((T627094Owner*)player)->field_9c);
                 }
 

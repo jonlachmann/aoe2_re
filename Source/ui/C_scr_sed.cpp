@@ -6562,7 +6562,7 @@ int C_scr_sed::SetCiv_5145C0(int player, int civ)
                     C_vt627094* o = p->objs_78->items_4[i];
                     int id = o->master_08->id_10;
                     int facing;
-                    o->master_08 = (T627094Unit*)p->units_74[id];
+                    o->master_08 = (C_vt621200*)p->units_74[id];
                     facing = o->facet_35;
                     o->SetGraphic_52A380(p->units_74[id]->graphic_18);
                     o->SetFacing_52C200(facing);
@@ -6653,7 +6653,7 @@ int C_scr_sed::SetAge_514730(int player, int age)
                     C_vt627094* o = p->objs_78->items_4[i];
                     int id = o->master_08->id_10;
                     int facing;
-                    o->master_08 = (T627094Unit*)p->units_74[id];
+                    o->master_08 = (C_vt621200*)p->units_74[id];
                     facing = o->facet_35;
                     o->SetGraphic_52A380(p->units_74[id]->graphic_18);
                     o->SetFacing_52C200(facing);
@@ -9266,7 +9266,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10 };   // keeps 0x51A2E0 at its best C1 symbol numbering after the C_vt62C9CC.hpp include and the C_vt627094.hpp slot signatures (11 or 0 enumerators give 91; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 4: 9/10 or 26..29 enumerators give 91; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

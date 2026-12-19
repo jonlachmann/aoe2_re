@@ -40,10 +40,10 @@ extern char g_vt_627094;
 class C_vt627094_526890 {
 public:
     void* vptr;
-    C_vt627094_526890* Init_526890(T627094Unit* u, T627094Owner* o, float x, float y, float z, int init);
+    C_vt627094_526890* Init_526890(C_vt621200* u, T627094Owner* o, float x, float y, float z, int init);
 };
 MATCH_FUNC(0x526890)
-C_vt627094_526890* C_vt627094_526890::Init_526890(T627094Unit* u, T627094Owner* o, float x, float y, float z, int init)
+C_vt627094_526890* C_vt627094_526890::Init_526890(C_vt621200* u, T627094Owner* o, float x, float y, float z, int init)
 {
     C_vt627094* t = (C_vt627094*)this;
     t->sound_id_70 = -1;
@@ -170,7 +170,7 @@ C_vt627094_526980::~C_vt627094_526980()
         ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(t->tile_1c, t);
         t->tile_1c = 0;
     }
-    if (t->master_08 && t->master_08->collision_z_3c > g_61c584 && !t->field_7c)
+    if (t->master_08 && t->master_08->height_3c > g_61c584 && !t->field_7c)
         g_66db74->Remove_49BBB0(t);
     if (t->field_54)
         g_66db74->UnlinkAll_49C1D0(t);
@@ -205,7 +205,7 @@ C_vt627094_526980::~C_vt627094_526980()
 // 0x526B00 — re-init on an existing object id (vtable slot): bind unit/owner,
 // reset the draw state, place at (x, y, z) and re-attach to the owner.
 MATCH_FUNC(0x526B00)
-void C_vt627094::Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y, float z)
+void C_vt627094::Reinit_526B00(C_vt621200* u, T627094Owner* o, float x, float y, float z)
 {
     old_sprite_14 = 0;
     ai_6c = 0;
@@ -215,7 +215,7 @@ void C_vt627094::Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y
     master_08 = u;
     tile_1c = 0;
     inside_obj_20 = 0;
-    hp_30 = u->hp_2a;
+    hp_30 = u->hit_points_2a;
     sleep_flag_49 = hp_30 > 0.0f;
     dopple_flag_4a = u->type_04 == 0x19;
     facet_35 = 0;
@@ -242,7 +242,7 @@ void C_vt627094::Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
-    SetGraphic_52A380(master_08->field_18);
+    SetGraphic_52A380(((int)(S4779C8*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
     if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
@@ -252,15 +252,15 @@ void C_vt627094::Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y
     SetLocation_48CF00(x, y, z);
     owner_node_58 = owner_0c->V110(this, sleep_flag_49, dopple_flag_4a);
     Set_52C120();
-    if (!g_664544 && master_08->create_sound_44 && owner_0c->field_9c == owner_0c->field_8c->field_94)
-        master_08->create_sound_44->Play_51FF10(1, 0, 0, -1, -1);
+    if (!g_664544 && master_08->train_sound_44 && owner_0c->field_9c == owner_0c->field_8c->field_94)
+        ((T51FF10*)(void*)master_08->train_sound_44)->Play_51FF10(1, 0, 0, -1, -1);
 }
 
 // (0x526CA0 — see the comment above the helper classes.)
 MATCH_FUNC(0x526CA0)
 void C_vt627094::Destroy_526CA0()
 {
-    if (master_08->field_b0 && owner_0c->field_8c->M_5EA770(master_08->type_04, this)) {
+    if (master_08->recyclable_b0 && owner_0c->field_8c->M_5EA770(master_08->type_04, this)) {
         if (object_state_48 < 3)
             TakeMode2Attrs_527680();
         if (object_state_48 < 7)
@@ -292,7 +292,7 @@ void C_vt627094::Destroy_526CA0()
             ai_6c = 0;
         }
         Set_52C120();
-        if (master_08 && master_08->collision_z_3c > g_61c584)
+        if (master_08 && master_08->height_3c > g_61c584)
             g_66db74->Remove_49BBB0(this);
         if (field_54)
             g_66db74->UnlinkAll_49C1D0(this);
@@ -306,7 +306,7 @@ void C_vt627094::Destroy_526CA0()
 // 0x526E10 — init: bind unit/owner, reset draw state, take a fresh object id,
 // pick a random starting frame and place at (x, y, z).
 MATCH_FUNC(0x526E10)
-int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, float z)
+int C_vt627094::Init_526E10(C_vt621200* u, T627094Owner* o, float x, float y, float z)
 {
     type_4e = 10;
     owner_0c = o;
@@ -314,7 +314,7 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     tile_1c = 0;
     inside_obj_20 = 0;
     objects_24 = 0;
-    hp_30 = u->hp_2a;
+    hp_30 = u->hit_points_2a;
     sleep_flag_49 = hp_30 > 0.0f;
     dopple_flag_4a = u->type_04 == 0x19;
     facet_35 = 0;
@@ -334,7 +334,7 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     field_68 = 0;
     InitCarried_527560();
     GiveAttrs_5275B0();
-    if (master_08->field_b0)
+    if (master_08->recyclable_b0)
         id_04 = owner_0c->field_8c->NewId_5EA4D0();
     else
         id_04 = owner_0c->field_8c->NewId_5EA470();
@@ -342,7 +342,7 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
-    SetGraphic_52A380(master_08->field_18);
+    SetGraphic_52A380(((int)(S4779C8*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
     if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
@@ -351,8 +351,8 @@ int C_vt627094::Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, f
     }
     SetLocation_48CF00(x, y, z);
     owner_node_58 = owner_0c->V110(this, sleep_flag_49, dopple_flag_4a);
-    if (!g_664544 && master_08->create_sound_44 && owner_0c->field_9c == owner_0c->field_8c->field_94)
-        master_08->create_sound_44->Play_51FF10(1, 0, 0, -1, -1);
+    if (!g_664544 && master_08->train_sound_44 && owner_0c->field_9c == owner_0c->field_8c->field_94)
+        ((T51FF10*)(void*)master_08->train_sound_44)->Play_51FF10(1, 0, 0, -1, -1);
     Set_52C120();
     return 1;
 }
@@ -387,7 +387,7 @@ int C_vt627094::Load_526FD0(int fd, T627094Owner* o)
     sub_4BE980(fd, &player, 1);
     owner_0c = (T627094Owner*)w->field_4c[player];
     sub_4BE980(fd, &id, 2);
-    master_08 = (T627094Unit*)owner_0c->field_74[id];
+    master_08 = (C_vt621200*)owner_0c->field_74[id];
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
         sprite_10 = (T627094Target*)w->field_44[id];
@@ -500,7 +500,7 @@ MATCH_FUNC(0x527430)
 void C_vt627094::Reid_527430()
 {
     owner_0c->V114(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
-    if (master_08->field_b0)
+    if (master_08->recyclable_b0)
         id_04 = owner_0c->field_8c->NewId_5EA4D0();
     else
         id_04 = owner_0c->field_8c->NewId_5EA470();
@@ -522,9 +522,9 @@ void C_vt627094::InitCarried_527560()
     attribute_type_held_4c = -1;
     attribute_amount_held_44 = 0;
     for (int i = 0; i < 3; i++) {
-        if (master_08->attr_flags_90[i] == 0 && master_08->attr_type_72[i] != -1) {
-            attribute_type_held_4c = master_08->attr_type_72[i];
-            attribute_amount_held_44 = master_08->attr_amount_78[i];
+        if (master_08->resource_mode_90[i] == 0 && master_08->resource_type_72[i] != -1) {
+            attribute_type_held_4c = master_08->resource_type_72[i];
+            attribute_amount_held_44 = master_08->resource_amount_78[i];
         }
     }
 }
@@ -535,10 +535,10 @@ MATCH_FUNC(0x5275B0)
 void C_vt627094::GiveAttrs_5275B0()
 {
     for (int i = 0; i < 3; i++) {
-        unsigned char f = master_08->attr_flags_90[i];
+        unsigned char f = master_08->resource_mode_90[i];
         if (f >= 1 && f <= 2) {
-            if (master_08->attr_type_72[i] >= 0)
-                owner_0c->V78(master_08->attr_type_72[i], master_08->attr_amount_78[i], 0);
+            if (master_08->resource_type_72[i] >= 0)
+                owner_0c->V78(master_08->resource_type_72[i], master_08->resource_amount_78[i], 0);
         }
     }
 }
@@ -548,8 +548,8 @@ MATCH_FUNC(0x527620)
 void C_vt627094::GiveMode2Attrs_527620()
 {
     for (int i = 0; i < 3; i++) {
-        if (master_08->attr_flags_90[i] == 2 && master_08->attr_type_72[i] >= 0)
-            owner_0c->V78(master_08->attr_type_72[i], master_08->attr_amount_78[i], 0);
+        if (master_08->resource_mode_90[i] == 2 && master_08->resource_type_72[i] >= 0)
+            owner_0c->V78(master_08->resource_type_72[i], master_08->resource_amount_78[i], 0);
     }
 }
 
@@ -558,8 +558,8 @@ MATCH_FUNC(0x527680)
 void C_vt627094::TakeMode2Attrs_527680()
 {
     for (int i = 0; i < 3; i++) {
-        if (master_08->attr_flags_90[i] == 2 && master_08->attr_type_72[i] >= 0)
-            owner_0c->V78(master_08->attr_type_72[i], -master_08->attr_amount_78[i], 0);
+        if (master_08->resource_mode_90[i] == 2 && master_08->resource_type_72[i] >= 0)
+            owner_0c->V78(master_08->resource_type_72[i], -master_08->resource_amount_78[i], 0);
     }
 }
 
@@ -577,15 +577,15 @@ MATCH_FUNC(0x5276E0)
 void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
 {
     g_7407a8 = id_04;
-    if (master_08->field_a0 & 1) {
+    if (master_08->occlusion_mode_a0 & 1) {
         g_772214 = 1;
         g_772218 = owner_0c->field_158->field_10;
     }
-    if ((master_08->field_a0 & 4) && object_state_48 < 2) {
+    if ((master_08->occlusion_mode_a0 & 4) && object_state_48 < 2) {
         g_772214 = 1;
         g_772218 = owner_0c->field_158->field_10;
     }
-    if (master_08->field_a0 & 2)
+    if (master_08->occlusion_mode_a0 & 2)
         g_772215 = 1;
     if (type_4e == 0x19) {
         if (((T5276E0Ext*)this)->field_c0 & (1 << owner_0c->field_8c->field_94))
@@ -597,7 +597,7 @@ void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
     }
     if (tile_1c && object_state_48 < 7) {
         if (selected_36 || g_6645c4->field_70 == 3 ||
-            ((master_08->field_b4 & 1) == 1 && g_6645c4->gameMode_1D8 == 7))
+            ((master_08->selection_effect_b4 & 1) == 1 && g_6645c4->gameMode_1D8 == 7))
             DrawOutline_527AE0(area, x, y);
         g_7407a0 = shadow_y_offset_2e + y;
         if (sprite_list_18)
@@ -746,9 +746,9 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     unsigned char color;
     if (g_6645c4->field_70 == 3)
     {
-        w = master_08->collision_x_34;
-        h = master_08->collision_y_38;
-        z = master_08->collision_z_3c;
+        w = master_08->radius_x_34;
+        h = master_08->radius_y_38;
+        z = master_08->height_3c;
     }
     else
     {
@@ -765,8 +765,8 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     }
     else if (g_6645c4->field_70 == 3)
         color = g_65e3c5;
-    else if ((master_08->field_b4 & 1) == 1 && g_6645c4->gameMode_1D8 == 7)
-        color = master_08->field_b5;
+    else if ((master_08->selection_effect_b4 & 1) == 1 && g_6645c4->gameMode_1D8 == 7)
+        color = master_08->editor_color_b5;
     else
         color = g_65e3c4;
     if (selected_36 & 2)
@@ -821,7 +821,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     }
     short tx = sx1;
     short ty = sy1;
-    if ((selected_36 & 1) && !(selected_36 & 8) && !(master_08->field_b4 & 2))
+    if ((selected_36 & 1) && !(selected_36 & 8) && !(master_08->selection_effect_b4 & 2))
     {
         int hp = (int)hp_30;
         if (hp > 0)
@@ -829,7 +829,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
             map->ToScreen_482270(&bx, &by, w, -h, z, x, y);
             if (hp < 1)
                 hp = 0;
-            int max = master_08->hp_2a;
+            int max = master_08->hit_points_2a;
             if (max > 0)
             {
                 sx0 = bx - 12;
@@ -859,7 +859,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
                     sx3 = sx2 + 1;
                     sy3 = 1;
                 }
-                if ((selected_36 & 1) == 1 && !(master_08->field_b4 & 2))
+                if ((selected_36 & 1) == 1 && !(master_08->selection_effect_b4 & 2))
                     g_7407b0->Add_5DC8F0(2, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0x1e, color, g_7407a8);
             }
         }
@@ -1008,7 +1008,7 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
     T627094Map* map = owner_0c->field_8c->field_34;
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
-    float z = master_08->collision_z_3c;
+    float z = master_08->height_3c;
     C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
     if (!view)
         return;
@@ -1037,7 +1037,7 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
         map->ToScreen_482270(&sx0, &sy0, w, -h, z, x, y);
         if (hp < 1)
             hp = 0;
-        int max = master_08->hp_2a;
+        int max = master_08->hit_points_2a;
         if (max > 0) {
             int by = sy0 - 1;
             int half = 12;
@@ -1241,7 +1241,7 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
         int hp = (int)hp_30;
         if (hp < 1)
             hp = 0;
-        int max = master_08->hp_2a;
+        int max = master_08->hit_points_2a;
         if (max > 0) {
             top -= 6;
             int right = left + 0x1a;
@@ -1275,16 +1275,16 @@ char C_vt627094::Update_529640()
         case 0:
             if (hp_30 < 1.0f) {
                 SetState_52AC50(3);
-                SetGraphic_52A380(master_08->dying_sprite_20);
+                SetGraphic_52A380(((int)(void*)master_08->dying_graphic_20));
                 if (sprite_list_18 == 0 && sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
                     facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
                     if (facet_35 >= sprite_10->field_60)
                         facet_35 = sprite_10->field_60 - 1;
                 }
-                if (master_08->field_48) {
+                if (master_08->dying_sound_48) {
                     int seed = rand_5FCA45();
                     if (owner_0c->field_9c == owner_0c->field_8c->field_94)
-                        master_08->field_48->Play_51FF10(1, 0, 0, -1, -1);
+                        ((T51FF10*)(void*)master_08->dying_sound_48)->Play_51FF10(1, 0, 0, -1, -1);
                     srand_5FCA3B(seed);
                 }
             }
@@ -1299,9 +1299,9 @@ char C_vt627094::Update_529640()
                 }
                 break;
             }
-            if (master_08->field_28) {
+            if (master_08->death_mode_28) {
                 SetState_52AC50(6);
-                SetGraphic_52A380(master_08->field_24);
+                SetGraphic_52A380(((int)(void*)master_08->undead_graphic_24));
             } else {
                 SetState_52AC50(7);
                 Corpse_529AB0();
@@ -1311,7 +1311,7 @@ char C_vt627094::Update_529640()
             SetState_52AC50(8);
             break;
         case 8:
-            result = master_08->field_b0 ? 2 : 1;
+            result = master_08->recyclable_b0 ? 2 : 1;
             break;
         }
     } else {
@@ -1329,34 +1329,34 @@ void C_vt627094::UpdateDamage_529870()
 {
     int newIdx = -1;
     int oldIdx = -1;
-    if (master_08->hp_2a <= 0 || master_08->damage_gfx_count_9b == 0)
+    if (master_08->hit_points_2a <= 0 || master_08->damage_graphic_count_9b == 0)
         return;
-    unsigned char pct = 100 - (unsigned char)(hp_30 * 100.0f / master_08->hp_2a);
+    unsigned char pct = 100 - (unsigned char)(hp_30 * 100.0f / master_08->hit_points_2a);
     if (pct != curr_damage_percent_34) {
         if (pct < 100) {
-                for (unsigned char i = 0; i < master_08->damage_gfx_count_9b; i++) {
-                    if (master_08->damage_gfx_9c[i].field_04 < pct)
+                for (unsigned char i = 0; i < master_08->damage_graphic_count_9b; i++) {
+                    if (((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[i].field_04 < pct)
                         newIdx = i;
-                    if (master_08->damage_gfx_9c[i].field_04 < curr_damage_percent_34)
+                    if (((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[i].field_04 < curr_damage_percent_34)
                         oldIdx = i;
                 }
                 if (newIdx != oldIdx) {
                     if (newIdx > -1) {
-                        int g = master_08->damage_gfx_9c[newIdx].field_00;
+                        int g = ((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_00;
                         if (g) {
-                            switch (master_08->damage_gfx_9c[newIdx].field_05) {
+                            switch (((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_05) {
                             case 2:
                                 SetGraphic_52A380(g);
                                 break;
                             case 1:
                                 if (sprite_list_18) {
                                     short sx, sy;
-                                    float ax = rand_5FCA45() * master_08->collision_x_34 * (2.0f / 32767.0f) - master_08->collision_x_34
+                                    float ax = rand_5FCA45() * master_08->radius_x_34 * (2.0f / 32767.0f) - master_08->radius_x_34
                                         + (world_x_38 - (short)world_x_38);
-                                    float ay = rand_5FCA45() * master_08->collision_y_38 * (2.0f / 32767.0f) - master_08->collision_y_38
+                                    float ay = rand_5FCA45() * master_08->radius_y_38 * (2.0f / 32767.0f) - master_08->radius_y_38
                                         + (world_y_3c - (short)world_y_3c);
                                     owner_0c->field_8c->field_34->ToScreen_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
-                                    sprite_list_18->Add_41A760(master_08->damage_gfx_9c[newIdx].field_00, 0x5a, sx, sy, 0);
+                                    sprite_list_18->Add_41A760(((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_00, 0x5a, sx, sy, 0);
                                 }
                                 break;
                             case 0:
@@ -1367,13 +1367,13 @@ void C_vt627094::UpdateDamage_529870()
                         }
                     }
                     if (oldIdx > -1) {
-                        T627094Unit* w = master_08;
-                        int g = w->damage_gfx_9c[oldIdx].field_00;
+                        C_vt621200* w = master_08;
+                        int g = ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_00;
                         if (g) {
-                            switch (w->damage_gfx_9c[oldIdx].field_05) {
+                            switch (((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_05) {
                             case 2:
-                                if (newIdx < 0 || w->damage_gfx_9c[newIdx].field_05 != 2)
-                                    SetGraphic_52A380(w->field_18);
+                                if (newIdx < 0 || ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[newIdx].field_05 != 2)
+                                    SetGraphic_52A380(((int)(S4779C8*)w->standing_graphic_18));
                                 break;
                             case 0:
                             case 1:
@@ -1523,7 +1523,7 @@ void C_vt627094::Unplace_529DB0()
 {
     if (!tile_1c)
         return;
-    if (master_08->collision_z_3c > g_61c584)
+    if (master_08->height_3c > g_61c584)
         g_66db74->Remove_49BBB0(this);
     if (field_54)
         g_66db74->UnlinkAll_49C1D0(this);
@@ -1582,7 +1582,7 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
         world_y_3c = y;
         world_z_40 = z;
     }
-    if (master_08->collision_z_3c > 0.0f)
+    if (master_08->height_3c > 0.0f)
         g_66db74->Add_49B660(this);
     float v = 0;
     switch (tile->field_04) {
@@ -1670,7 +1670,7 @@ MATCH_FUNC(0x52A340)
 float C_vt627094::SetZ_52A340(float z)
 {
     float r;
-    switch (master_08->field_70) {
+    switch (master_08->fly_mode_70) {
     case 0:
         world_z_40 = z;
         break;
@@ -1693,7 +1693,7 @@ MATCH_FUNC(0x52A380)
 void C_vt627094::SetGraphic_52A380(int g)
 {
     if (!g)
-        g = master_08->field_18;
+        g = ((int)(S4779C8*)master_08->standing_graphic_18);
     if ((int)sprite_10 != g) {
         old_sprite_14 = sprite_10;
         if (sprite_list_18)
@@ -1734,15 +1734,15 @@ public:
     virtual void j0(); virtual void j1();
     virtual void Notify_170(int a, int b, int ev, int player, int c, int d);  // +0x170
 };
-static inline int PickGfx_52A460(int cur, T627094Unit* from, T627094Unit* to)
+static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
 {
-    if (cur == from->field_18)
-        return to->field_18;
-    if (cur == from->dying_sprite_20)
-        return to->dying_sprite_20;
-    if (cur == from->field_24)
-        return to->field_24;
-    return to->field_18;
+    if (cur == ((int)(S4779C8*)from->standing_graphic_18))
+        return ((int)(S4779C8*)to->standing_graphic_18);
+    if (cur == ((int)(void*)from->dying_graphic_20))
+        return ((int)(void*)to->dying_graphic_20);
+    if (cur == ((int)(void*)from->undead_graphic_24))
+        return ((int)(void*)to->undead_graphic_24);
+    return ((int)(S4779C8*)to->standing_graphic_18);
 }
 // WIP (2 bytes short): the original loads field_08 into edx and copies it
 // to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
@@ -1762,21 +1762,21 @@ void C_vt627094::ChangeOwner_52A460(T627094Owner* o)
         return;
     if (selected_36 & 1)
         ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
-    float frac = hp_30 / master_08->hp_2a;
+    float frac = hp_30 / master_08->hit_points_2a;
     TakeMode2Attrs_527680();
     if (object_state_48 == 2)
         Unexplore_F4(owner_0c, 0, -1, 0);
     owner_0c->V114(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
     int r = o->V110(this, sleep_flag_49, dopple_flag_4a);
     owner_node_58 = r;
-    T627094Unit* u = master_08;
-    T627094Unit* t = (T627094Unit*)o->field_74[u->id_10];
+    C_vt621200* u = master_08;
+    C_vt621200* t = (C_vt621200*)o->field_74[u->id_10];
     int g = PickGfx_52A460((int)sprite_10, u, t);
     if (g)
         SetGraphic_52A380(g);
     owner_0c = o;
     master_08 = t;
-    hp_30 = t->hp_2a * frac;
+    hp_30 = t->hit_points_2a * frac;
     if (object_state_48 == 2)
         Explore_F0(o, 0, -1, 0);
     GiveAttrs_5275B0();
@@ -1792,11 +1792,11 @@ void C_vt627094::SetHp_52A5A0(float v, unsigned char mode)
 {
     switch (mode) {
     case 0x15:
-        if (master_08->attr_flags_90[0] == 2) {
-            short id = master_08->attr_type_72[0];
+        if (master_08->resource_mode_90[0] == 2) {
+            short id = master_08->resource_type_72[0];
             if (id >= 0)
-                owner_0c->V78(id, -master_08->attr_amount_78[0], 0);
-            owner_0c->V78(master_08->attr_type_72[0], v, 0);
+                owner_0c->V78(id, -master_08->resource_amount_78[0], 0);
+            owner_0c->V78(master_08->resource_type_72[0], v, 0);
         }
         break;
     case 1:
@@ -1806,7 +1806,7 @@ void C_vt627094::SetHp_52A5A0(float v, unsigned char mode)
         }
         break;
     case 0:
-        hp_30 = (short)(v * hp_30 / master_08->hp_2a);
+        hp_30 = (short)(v * hp_30 / master_08->hit_points_2a);
         break;
     }
 }
@@ -1818,11 +1818,11 @@ void C_vt627094::AddHp_52A680(float v, unsigned char mode)
     case 1:
         if (tile_1c && object_state_48 == 2) {
             Unexplore_F4(owner_0c, 0, -1, 0);
-            Explore_F0(owner_0c, 0, (int)(v + master_08->los_2c), 0);
+            Explore_F0(owner_0c, 0, (int)(v + master_08->line_of_sight_2c), 0);
         }
         break;
     case 0: {
-        float m = (float)master_08->hp_2a;
+        float m = (float)master_08->hit_points_2a;
         hp_30 = (short)((m + v) * hp_30 / m);
         break;
     }
@@ -1836,7 +1836,7 @@ void C_vt627094::MulHp_52A710(float v, unsigned char mode)
     case 1:
         if (tile_1c && object_state_48 == 2) {
             Unexplore_F4(owner_0c, 0, -1, 0);
-            Explore_F0(owner_0c, 0, (int)(v * master_08->los_2c), 0);
+            Explore_F0(owner_0c, 0, (int)(v * master_08->line_of_sight_2c), 0);
         }
         break;
     case 0:
@@ -1849,12 +1849,12 @@ void C_vt627094::MulHp_52A710(float v, unsigned char mode)
 // hit-point fraction, move the owner's per-type counts and the obstruction
 // entries over, switch to the new type's graphic.
 MATCH_FUNC(0x52A7A0)
-void C_vt627094::SetType_52A7A0(T627094Unit* t)
+void C_vt627094::SetType_52A7A0(C_vt621200* t)
 {
     if (object_state_48 > 2)
         return;
     TakeMode2Attrs_527680();
-    float maxhp = master_08->hp_2a;
+    float maxhp = master_08->hit_points_2a;
     float frac = hp_30 / maxhp;
     hp_30 = maxhp;
     if (object_state_48 == 2)
@@ -1870,8 +1870,8 @@ void C_vt627094::SetType_52A7A0(T627094Unit* t)
     if (tile_1c)
         Explore_F0(owner_0c, 0, -1, 0);
     g_66db74->Add_49B660(this);
-    SetGraphic_52A380(t->field_18);
-    hp_30 = t->hp_2a * frac;
+    SetGraphic_52A380(((int)(S4779C8*)t->standing_graphic_18));
+    hp_30 = t->hit_points_2a * frac;
     if (object_state_48 == 2)
         UpdateDamage_28();
     GiveMode2Attrs_527620();
@@ -1881,28 +1881,28 @@ void C_vt627094::SetType_52A7A0(T627094Unit* t)
 // of sight, keep the hit-point fraction, carry the standing/walking/dying
 // graphic over (vtable +0x40), and run vtable +0x28 under each type.
 MATCH_FUNC(0x52A8B0)
-void C_vt627094::Retype_52A8B0(T627094Unit* t)
+void C_vt627094::Retype_52A8B0(C_vt621200* t)
 {
     int g = 0;
     if (tile_1c && object_state_48 == 2) {
         Unexplore_F4(owner_0c, 0, -1, 0);
-        Explore_F0(owner_0c, 0, (int)t->los_2c, 0);
+        Explore_F0(owner_0c, 0, (int)t->line_of_sight_2c, 0);
     }
-    float m = master_08->hp_2a;
+    float m = master_08->hit_points_2a;
     float frac = hp_30 / m;
     hp_30 = m;
     if (object_state_48 == 2)
         UpdateDamage_28();
-    if ((int)sprite_10 == master_08->field_18)
-        g = t->field_18;
-    else if ((int)sprite_10 == master_08->dying_sprite_20)
-        g = t->dying_sprite_20;
-    else if ((int)sprite_10 == master_08->field_24)
-        g = t->field_24;
-    hp_30 = t->hp_2a * frac;
+    if ((int)sprite_10 == ((int)(S4779C8*)master_08->standing_graphic_18))
+        g = ((int)(S4779C8*)t->standing_graphic_18);
+    else if ((int)sprite_10 == ((int)(void*)master_08->dying_graphic_20))
+        g = ((int)(void*)t->dying_graphic_20);
+    else if ((int)sprite_10 == ((int)(void*)master_08->undead_graphic_24))
+        g = ((int)(void*)t->undead_graphic_24);
+    hp_30 = t->hit_points_2a * frac;
     if (g)
         SetGraphic_52A380(g);
-    T627094Unit* old = master_08;
+    C_vt621200* old = master_08;
     master_08 = t;
     if (object_state_48 == 2)
         UpdateDamage_28();
@@ -1979,22 +1979,22 @@ void C_vt627094::NotifyVis_52AA10()
     unsigned char mode = owner_0c->field_8c->field_29;
     if (mode != 0 && mode != 3)
         return;
-    if (!master_08->field_b2 && !master_08->field_b1)
+    if (!master_08->doppelganger_b2 && !master_08->auto_gather_b1)
         return;
     unsigned int v = g_77227c[(int)world_y_3c][(int)world_x_38];
     unsigned int hi = v >> 16;
     v &= 0xffff;
     for (int i = 0; hi > 0; i++, v >>= 1, hi >>= 1) {
         if ((hi & 1) == 1) {
-            if (master_08->field_b1)
-                res[i] = owner_0c->field_8c->field_4c[i]->field_164->Remove_5DD6E0(id_04, master_08->field_b3);
-            if (master_08->field_b2 == 1 && !(v & 1) && i > 0) {
+            if (master_08->auto_gather_b1)
+                res[i] = owner_0c->field_8c->field_4c[i]->field_164->Remove_5DD6E0(id_04, master_08->gather_group_b3);
+            if (master_08->doppelganger_b2 == 1 && !(v & 1) && i > 0) {
                 T627094Player* p = owner_0c->field_8c->field_4c[i];
                 p->field_74->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
             }
         }
     }
-    if (master_08->field_b2 == 2)
+    if (master_08->doppelganger_b2 == 2)
         owner_0c->field_90->Remove_45DAB0(this);
 }
 
@@ -2014,7 +2014,7 @@ void C_vt627094::TrackVis_52AB60()
 {
     if (id_04 < 0 || !owner_0c || !master_08)
         return;
-    if (master_08->field_b2 != 2)
+    if (master_08->doppelganger_b2 != 2)
         return;
     unsigned int v = g_77227c[(int)world_y_3c][(int)world_x_38];
     unsigned int hi = v >> 16;
@@ -2041,18 +2041,18 @@ void C_vt627094::SetState_52AC50(unsigned char s)
         return;
     if (s >= 3 && object_state_48 < 3) {
         TakeMode2Attrs_527680();
-        if (master_08->field_b2 == 2)
+        if (master_08->doppelganger_b2 == 2)
             TrackVis_6C();
     }
     if (object_state_48 <= 3 && s >= 7)
         NotifyVis_68();
     if ((s >= 3 || s == 0) && object_state_48 == 2 && tile_1c) {
         Unexplore_F4(owner_0c, 0, -1, 0);
-        if (master_08->los_2c > g_61c584)
+        if (master_08->line_of_sight_2c > g_61c584)
             Explore_F0(owner_0c, 1, -1, 0);
     }
     if (object_state_48 < 7 && s == 7 && tile_1c) {
-        if (master_08->los_2c > g_61c584)
+        if (master_08->line_of_sight_2c > g_61c584)
             Unexplore_F4(owner_0c, 1, -1, 0);
     }
     object_state_48 = s;
@@ -2160,7 +2160,7 @@ void* C_vt627094::Spans_52AFB0()
     T627094Owner* o = owner_0c;
     if (!o)
         return 0;
-    int r = (int)master_08->los_2c;
+    int r = (int)master_08->line_of_sight_2c;
     return o->field_88->Spans_5DDD00(r, 0);
 }
 
@@ -2168,21 +2168,21 @@ MATCH_FUNC(0x52AFE0)
 int C_vt627094::Explore_52AFE0(T627094Owner* o, char area, int r, int d)
 {
     if (o) {
-        T627094Unit* u = master_08;
+        C_vt621200* u = master_08;
         if (u->id_10 == 0x70)
             area = 0;
         if (r == -1)
-            r = (int)u->los_2c;
+            r = (int)u->line_of_sight_2c;
         if (r > 0) {
             T627094Vis* vis = o->field_88;
             int me = o->field_9c == o->field_8c->field_94;
             if (!area)
                 return vis->Explore_5DDD40((int)world_x_38, (int)world_y_3c, r, d, me, id_04, field_80);
-            if (u->collision_x_34 > 0.0f && u->collision_y_38 > 0.0f) {
-                int x0 = (int)(world_x_38 - u->collision_x_34);
-                int y0 = (int)(world_y_3c - u->collision_y_38);
-                int x1 = (int)(u->collision_x_34 + world_x_38 - 0.01f);
-                int y1 = (int)(u->collision_y_38 + world_y_3c - 0.01f);
+            if (u->radius_x_34 > 0.0f && u->radius_y_38 > 0.0f) {
+                int x0 = (int)(world_x_38 - u->radius_x_34);
+                int y0 = (int)(world_y_3c - u->radius_y_38);
+                int x1 = (int)(u->radius_x_34 + world_x_38 - 0.01f);
+                int y1 = (int)(u->radius_y_38 + world_y_3c - 0.01f);
                 return vis->ExploreRect_5DE120(x0, y0, x1, y1, me, id_04, field_80);
             }
         }
@@ -2209,19 +2209,19 @@ WIP_FUNC(0x52B110)
 void C_vt627094::Unexplore_52B110(T627094Owner* o, char area, int r, int d)
 {
     if (o) {
-        T627094Unit* u = master_08;
+        C_vt621200* u = master_08;
         if (u->id_10 == 0x70)
             area = 0;
         if (r == -1)
-            r = (int)u->los_2c;
+            r = (int)u->line_of_sight_2c;
         if (r > 0) {
             T627094Vis* vis = o->field_88;
             int me = o->field_9c == o->field_8c->field_94;
             if (!area)
                 vis->Unexplore_5DE000((int)world_x_38, (int)world_y_3c, r, d, me, id_04, field_80);
-            else if (u->collision_x_34 > 0.0f && u->collision_y_38 > 0.0f)
-                vis->UnexploreRect_5DE320((int)(world_x_38 - u->collision_x_34), (int)(world_y_3c - u->collision_y_38),
-                    (int)(u->collision_x_34 + world_x_38 - 0.01f), (int)(u->collision_y_38 + world_y_3c - 0.01f), me, id_04, field_80);
+            else if (u->radius_x_34 > 0.0f && u->radius_y_38 > 0.0f)
+                vis->UnexploreRect_5DE320((int)(world_x_38 - u->radius_x_34), (int)(world_y_3c - u->radius_y_38),
+                    (int)(u->radius_x_34 + world_x_38 - 0.01f), (int)(u->radius_y_38 + world_y_3c - 0.01f), me, id_04, field_80);
         }
     }
 }
@@ -2245,7 +2245,7 @@ void C_vt627094::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a
         int x;
         int y;
         if (SoundPos_52C240(&x, &y))
-            master_08->damage_sound_4c->Play_51FF10(1, x, y, -1, -1);
+            ((T51FF10*)(void*)master_08->damage_sound_4c)->Play_51FF10(1, x, y, -1, -1);
         srand_5FCA3B(seed);
     }
 }
@@ -2286,7 +2286,7 @@ void C_vt627094::SetAttr_52B350(float v, char add, char clamp)
     else
         attribute_amount_held_44 = v;
     if (clamp) {
-        float m = (float)master_08->attr_cap_84;
+        float m = (float)master_08->resource_capacity_84;
         if (m < attribute_amount_held_44)
             attribute_amount_held_44 = m;
     }
@@ -2300,7 +2300,7 @@ char C_vt627094::Heal_52B3A0(float v)
     hp_30 += v;
     if (v < g_61c584 && hp_30 < g_61c598)
         hp_30 = 1.0f;
-    float hp = master_08->hp_2a;
+    float hp = master_08->hit_points_2a;
     if (hp <= hp_30)
     {
         hp_30 = hp;
@@ -2346,8 +2346,8 @@ float C_vt627094::Dist_52B480(C_vt627094* o, float x, float y)
 {
     if (!o)
         return 3.402823466e+38f;
-    float dx = (float)fabs(o->world_x_38 - x) - master_08->collision_x_34 - o->master_08->collision_x_34;
-    float dy = (float)fabs(o->world_y_3c - y) - master_08->collision_y_38 - o->master_08->collision_y_38;
+    float dx = (float)fabs(o->world_x_38 - x) - master_08->radius_x_34 - o->master_08->radius_x_34;
+    float dy = (float)fabs(o->world_y_3c - y) - master_08->radius_y_38 - o->master_08->radius_y_38;
     if (dx < 0.0f)
         dx = 0.0f;
     if (dy < 0.0f)
@@ -2363,8 +2363,8 @@ MATCH_FUNC(0x52B510)
 float C_vt627094::Dist_52B510(float x, float y, float z)
 {
     (void)z;
-    float dx = (float)fabs(x - world_x_38) - master_08->collision_x_34;
-    float dy = (float)fabs(y - world_y_3c) - master_08->collision_y_38;
+    float dx = (float)fabs(x - world_x_38) - master_08->radius_x_34;
+    float dy = (float)fabs(y - world_y_3c) - master_08->radius_y_38;
     if (dx < 0.0f)
         dx = 0.0f;
     if (dy < 0.0f)
@@ -2496,8 +2496,8 @@ char C_vt627094::Scatter_52B840(int zone)
     char n = 0;
     x[1] = world_x_38;
     y[1] = world_y_3c;
-    w[1] = master_08->collision_x_34;
-    h[1] = master_08->collision_y_38;
+    w[1] = master_08->radius_x_34;
+    h[1] = master_08->radius_y_38;
     if (!objects_24)
         return 0;
     for (int i = objects_24->count_4 - 1; i >= 0; i--) {
@@ -2514,8 +2514,8 @@ char C_vt627094::Scatter_52B840(int zone)
                     k++;
                     x[k] = px;
                     y[k] = py;
-                    w[k] = t->master_08->collision_x_34;
-                    h[k] = t->master_08->collision_y_38;
+                    w[k] = t->master_08->radius_x_34;
+                    h[k] = t->master_08->radius_y_38;
                 }
                 break;
             }
@@ -2677,7 +2677,7 @@ char C_vt627094::Sound_52BDB0(int a, int b)
         return 0;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = owner_0c->field_8c->field_60[master_08->field_6e];
+        int entry = owner_0c->field_8c->field_60[master_08->terrain_table_6E];
         int n = owner_0c->field_8c->field_5e;
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -2694,7 +2694,7 @@ char C_vt627094::M_52BE30(char z, int zone)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = owner_0c->field_8c->field_60[master_08->field_6e];
+        int entry = owner_0c->field_8c->field_60[master_08->terrain_table_6E];
         int n = owner_0c->field_8c->field_5e;
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -2711,7 +2711,7 @@ char C_vt627094::Sound_52BEA0()
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = owner_0c->field_8c->field_60[master_08->field_6e];
+        int entry = owner_0c->field_8c->field_60[master_08->terrain_table_6E];
         int n = owner_0c->field_8c->field_5e;
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -2730,7 +2730,7 @@ int C_vt627094::Sound_52BF20(int a, int b)
     int y = (int)world_y_3c;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = owner_0c->field_8c->field_60[master_08->field_6e];
+        int entry = owner_0c->field_8c->field_60[master_08->terrain_table_6E];
         int n = owner_0c->field_8c->field_5e;
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -2745,7 +2745,7 @@ int C_vt627094::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = owner_0c->field_8c->field_60[master_08->field_6e];
+        int entry = owner_0c->field_8c->field_60[master_08->terrain_table_6E];
         int n = owner_0c->field_8c->field_5e;
         e = owner_0c->field_8c->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -2801,10 +2801,10 @@ int C_vt627094::HasGroup_52C040()
 MATCH_FUNC(0x52C130)
 void C_vt627094::Set_52C130()
 {
-    T627094Unit* u = master_08;
-    owner_0c->field_8c->field_34->Fill_47C740((int)(world_x_38 - u->collision_x_34) - 1,
-        (int)(world_y_3c - u->collision_y_38) - (int)u->collision_z_3c - 1,
-        (int)(u->collision_x_34 + world_x_38), (int)(u->collision_y_38 + world_y_3c), 0);
+    C_vt621200* u = master_08;
+    owner_0c->field_8c->field_34->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
+        (int)(world_y_3c - u->radius_y_38) - (int)u->height_3c - 1,
+        (int)(u->radius_x_34 + world_x_38), (int)(u->radius_y_38 + world_y_3c), 0);
 }
 
 // Set the facing byte and re-orient the sprite at the current tile position.
@@ -2911,7 +2911,7 @@ int C_vt627094::IsMode_52C620(int mode)
         return 0;
     }
     if (mode == 1) {
-        if (master_08->collision_z_3c > 0.0f && master_08->collision_x_34 > 0.0f && master_08->collision_y_38 > 0.0f)
+        if (master_08->height_3c > 0.0f && master_08->radius_x_34 > 0.0f && master_08->radius_y_38 > 0.0f)
             return 1;
         return 0;
     }

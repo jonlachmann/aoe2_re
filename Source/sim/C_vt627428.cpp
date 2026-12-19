@@ -2959,10 +2959,10 @@ int C_vt627428::Load_533170(int fd, int a2)
         char type;
         sub_4BE980(fd, &type, 1);
         if (type == 0x46)
-            master_08 = (T627094Unit*)new T533170Master70(fd, ((T533170Tables*)owner_0C->map_8c)->t44,
+            master_08 = (C_vt621200*)new T533170Master70(fd, ((T533170Tables*)owner_0C->map_8c)->t44,
                                            ((T533170Tables*)owner_0C->map_8c)->t3c, 1);
         else if (type == 0x50)
-            master_08 = (T627094Unit*)new T533170Master80(fd, ((T533170Tables*)owner_0C->map_8c)->t44,
+            master_08 = (C_vt621200*)new T533170Master80(fd, ((T533170Tables*)owner_0C->map_8c)->t44,
                                            ((T533170Tables*)owner_0C->map_8c)->t3c, 1);
     }
     if (g_6611fc >= 9.26f) {
@@ -5182,7 +5182,7 @@ void C_vt627428::M_537C90()
         S537C90Kind* k = (S537C90Kind*)master_08;
         S537C90Owner* o = (S537C90Owner*)owner_0C;
         int i = k->f10;
-        master_08 = (T627094Unit*)o->types_74[i];
+        master_08 = (C_vt621200*)o->types_74[i];
         field_195 = 0;
         if (k)
             ((S537C90Vt*)k)->Vt_00(1);
@@ -5919,9 +5919,9 @@ void C_vt627428::SetType_533A80(M533A80* t)
     if (snd && objects_24 && ((List533A80*)objects_24)->count > 0) {
         ((Spr533A80*)sprite_list_18)->Stop_41A820(snd);
         void* old = master_08;
-        master_08 = (T627094Unit*)t;
+        master_08 = (C_vt621200*)t;
         ((Spr533A80*)sprite_list_18)->Play_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
-        master_08 = (T627094Unit*)old;
+        master_08 = (C_vt621200*)old;
     }
     if (((M533A80*)master_08)->class_16 == 0x2f && t->class_16 != 0x2f && ai_int_6c)
         ((C_vt61D890*)ai_int_6c)->SetStance_4174A0(0);
@@ -6263,7 +6263,7 @@ int C_vt627428::M_537C50()
     MasterCopy537C50* m = ((MasterCopy537C50*)master_08)->Copy();
     if (!m)
         return 0;
-    master_08 = (T627094Unit*)m;
+    master_08 = (C_vt621200*)m;
     field_195 = 1;
     return 1;
 }

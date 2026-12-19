@@ -60,7 +60,7 @@ public:
     unsigned char terrain_mode_6C;  // +0x6c hill mode
     unsigned char fog_visibility_6d; // +0x6d
     short terrain_table_6E; // +0x6e terrain restriction
-    char fly_mode_70;       // +0x70
+    unsigned char fly_mode_70;      // +0x70
     char pad71;
     short resource_type_72[3];      // +0x72 resource storages: type
     float resource_amount_78[3];    // +0x78 amount
@@ -79,19 +79,19 @@ public:
     char convert_terrain_9a;    // +0x9a
     unsigned char damage_graphic_count_9b;  // +0x9b
     GPTR(S4781E0Entry) damage_graphics_9c;  // +0x9c
-    char occlusion_mode_a0; // +0xa0 (data >= 9.15)
+    unsigned char occlusion_mode_a0; // +0xa0 (data >= 9.15)
     unsigned char obstruction_type_a1;   // +0xa1 (data >= 9.53)
-    char obstruction_class_a2;  // +0xa2 (data >= 9.56)
+    unsigned char obstruction_class_a2;  // +0xa2 (data >= 9.56)
     char pada3;
     int lang_help_a4;       // +0xa4 language DLL help id
     int lang_hotkey_text_a8;    // +0xa8
     int hotkey_ac;          // +0xac
     char recyclable_b0;     // +0xb0 pooled (make slot)
-    char auto_gather_b1;    // +0xb1
-    char doppelganger_b2;   // +0xb2 create doppelganger on death
-    char gather_group_b3;   // +0xb3 resource gather group
+    unsigned char auto_gather_b1;    // +0xb1
+    unsigned char doppelganger_b2;   // +0xb2 create doppelganger on death
+    unsigned char gather_group_b3;   // +0xb3 resource gather group
     unsigned char selection_effect_b4;  // +0xb4 (bit 0: 0x5D5210 outline arg)
-    char editor_color_b5;   // +0xb5 editor selection colour
+    unsigned char editor_color_b5;   // +0xb5 editor selection colour
     short padb6;
     float outline_x_b8;     // +0xb8 outline half-width (0x47AC40)
     float outline_y_bc;     // +0xbc outline half-height

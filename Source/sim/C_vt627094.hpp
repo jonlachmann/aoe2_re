@@ -86,57 +86,7 @@ struct T627094DamageGfx {
 };
 
 // engine: RGE_Master_Static_Object (the +0x08 master; +0x10 id indexes the owner's +0x74 master table)
-class T627094Unit {
-public:
-    char pad_00[4];
-    unsigned char type_04;       // +0x04 object type
-    char pad_05[0x10 - 5];
-    short id_10;               // +0x10 master id (saved by 0x529B90; owner +0x74 index)
-    char pad_12[0x18 - 0x12];
-    int field_18;                 // +0x18
-    char pad_1c[0x20 - 0x1c];
-    int dying_sprite_20;                 // +0x20
-    int field_24;                 // +0x24
-    char field_28;                // +0x28
-    char pad_29;
-    short hp_2a;               // +0x2a hit points
-    float los_2c;               // +0x2c line of sight
-    char pad_30[0x34 - 0x30];
-    float collision_x_34;               // +0x34
-    float collision_y_38;               // +0x38
-    float collision_z_3c;               // +0x3c
-    char pad_40[0x44 - 0x40];
-    T51FF10* create_sound_44;            // +0x44
-    T51FF10* field_48;            // +0x48
-    T51FF10* damage_sound_4c;            // +0x4c hit sound (0x52B220)
-    short dead_unit_id_50;               // +0x50 dead-unit id
-    char pad_52[0x6e - 0x52];
-    short field_6e;               // +0x6e sound table index
-    unsigned char field_70;       // +0x70 elevation mode
-    char pad_71;
-    short attr_type_72[3];            // +0x72 attribute ids (-1 none)
-    float attr_amount_78[3];            // +0x78 attribute amounts
-    short attr_cap_84;               // +0x84 attribute cap
-    char pad_86[0x88 - 0x86];
-    float resource_decay_88;               // +0x88
-    char pad_8c[0x90 - 0x8c];
-    unsigned char attr_flags_90[3];    // +0x90 attribute flags
-    char pad_93[0x9b - 0x93];
-    unsigned char damage_gfx_count_9b;       // +0x9b damage-graphic count
-    struct T627094DamageGfx* damage_gfx_9c; // +0x9c
-    unsigned char field_a0;       // +0xa0 flags
-    char pad_a1[0xb0 - 0xa1];
-    char field_b0;                // +0xb0
-    unsigned char field_b1;       // +0xb1 visibility flag (0x52AA10)
-    unsigned char field_b2;       // +0xb2
-    unsigned char field_b3;       // +0xb3
-    unsigned char field_b4;       // +0xb4
-    unsigned char field_b5;       // +0xb5 player-colour override (0x527B60)
-    char pad_b6[0xb8 - 0xb6];
-    float outline_x_b8;               // +0xb8 footprint half-width
-    float outline_y_bc;               // +0xbc footprint half-depth
-    float outline_z_c0;               // +0xc0 height (0x528BB0)
-};
+#include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 
 class T627094Target {
 public:
@@ -252,7 +202,7 @@ public:
     virtual void SetHp_50(float, unsigned char);                                 // +0x050 627094 52A5A0 627844 5339E0 627428 52EFF0
     virtual void AddHp_54(float, unsigned char);                                 // +0x054 627094 52A680 627844 533A00
     virtual void MulHp_58(float, unsigned char);                                 // +0x058 627094 52A710 627844 533A30
-    virtual void SetType_408010(T627094Unit* a1);                                             // +0x05C 0x52A7A0 (unit 0x408010)
+    virtual void SetType_408010(C_vt621200* a1);                                             // +0x05C 0x52A7A0 (unit 0x408010)
     virtual void Retype_408990(int a1);                                             // +0x060 0x52A8B0 (unit 0x408990)
     virtual void SetState_52AC50(unsigned char s);                             // +0x064 0x52AC50
     virtual void NotifyVis_68();                                                        // +0x068 0x52AA10
@@ -417,7 +367,7 @@ public:
     virtual int M_407C60(int unused);                                          // +0x2E4 0x407C60
 
     int id_04;                 // +0x04
-    T627094Unit* master_08;        // +0x08 master (unit type)
+    C_vt621200* master_08;        // +0x08 master (unit type)
     union {
         T627094Owner* owner_0c;   // +0x0c owning player
         int owner_int_0c;             //       (C_vt61CE24 spelling)
@@ -511,8 +461,8 @@ public:
     void Set_52C130();
     T627094Sprite* NewSprite_527500();
     char Sound_52BDB0(int a, int b);
-    int Init_526E10(T627094Unit* u, T627094Owner* o, float x, float y, float z);
-    void Reinit_526B00(T627094Unit* u, T627094Owner* o, float x, float y, float z); // vtable slot
+    int Init_526E10(C_vt621200* u, T627094Owner* o, float x, float y, float z);
+    void Reinit_526B00(C_vt621200* u, T627094Owner* o, float x, float y, float z); // vtable slot
     void InitCarried_527560();
     void GiveAttrs_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
@@ -535,7 +485,7 @@ public:
     float Dist_52B480(C_vt627094* o, float x, float y);
     float Dist_52B510(float x, float y, float z);
     void SetFacing_52C200(unsigned char facing);
-    void SetType_52A7A0(T627094Unit* t);  // 0x52A7A0 change type
+    void SetType_52A7A0(C_vt621200* t);  // 0x52A7A0 change type
     int IsMode_52C620(int mode);  // 0x52C620 movement-mode test (unit calls it)
     int Load_526FD0(int fd, T627094Owner* o);
     void Reid_527430();
@@ -554,7 +504,7 @@ public:
     void Unplace_529DB0();              // vtable +0x34 take off the map
     void ChangeOwner_52A460(T627094Owner* o);  // vtable +0x4c
     void SetHp_52A5A0(float v, unsigned char mode);  // vtable +0x50
-    void Retype_52A8B0(T627094Unit* t); // vtable +0x60 switch type keeping the hp fraction
+    void Retype_52A8B0(C_vt621200* t); // vtable +0x60 switch type keeping the hp fraction
     void Attach_52AE50(C_vt627094* o, char force);   // vtable +0xe0
     void AddHp_52A680(float v, unsigned char mode);  // vtable +0x54
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
