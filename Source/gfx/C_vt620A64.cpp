@@ -2549,18 +2549,7 @@ void C_vt620A64::PickResponders_46F7B0(C_vt61CE24* target)
 
 // Unit slot +0x1BC (C_vt61CE24::Path_48D820) with its range passed as float.
 // local view kept: the owner declares that slot with int parameters.
-class TUGPathVt {
-public:
-#define TUG_S(n) virtual void s##n();
-#define TUG_S8(n) TUG_S(n##0) TUG_S(n##1) TUG_S(n##2) TUG_S(n##3) TUG_S(n##4) TUG_S(n##5) \
-    TUG_S(n##6) TUG_S(n##7)
-    TUG_S8(0) TUG_S8(1) TUG_S8(2) TUG_S8(3) TUG_S8(4) TUG_S8(5) TUG_S8(6) TUG_S8(7) TUG_S8(8)
-    TUG_S8(9) TUG_S8(a) TUG_S8(b) TUG_S8(c)
-    TUG_S(d0) TUG_S(d1) TUG_S(d2) TUG_S(d3) TUG_S(d4) TUG_S(d5) TUG_S(d6)
-#undef TUG_S8
-#undef TUG_S
-    virtual int Path_1BC(int id, float range, int a3, int a4, int a5, int a6);   // +0x1BC
-};
+#include "sim/C_vt627094.hpp"   // folded: TUGPathVt
 
 // 0x46FA60 — a whole world group (+0xF4) that may act (0x46E810(0)) sends
 // every member that can join (0x46C4B0) and is in range (0x46C770) at the
@@ -2586,7 +2575,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (((TUGPathVt*)u)->Path_1BC(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
+        if (((C_vt627094*)u)->Path_48D820(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
             u->Stop_48F830();
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }

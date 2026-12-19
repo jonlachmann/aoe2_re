@@ -80,7 +80,7 @@ public:
     void Do65_58AEC0(T62AAE0Cmd64* c);
     void Do66_58B050(T62AAE0Cmd66* c);
     void Do67_58BA90(T62AAE0Cmd67* c);
-    class T58B050Obj* Find_43A700(int id);
+    class C_vt61CE24* Find_43A700(int id);
     void Target_43E710(int* ids, int count, int id, float x, float y);
     int Submit_43D4A0(void* p, int size, int player);
     void Send100_58D8D0(int player, int id, int a, int b);

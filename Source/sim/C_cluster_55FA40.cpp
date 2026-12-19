@@ -3441,11 +3441,7 @@ int C_cluster_55FA40::Pick_562920(int k, int* idx, float* x, float* y, int take)
 // u->type_8, want as short / if-assign, best/d compare forms, nested ifs;
 // Scripts/permute.py (18 rounds): no exact form.
 #ifndef MATCHED_NATIVE
-class Unit563200 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75(); virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79(); virtual void s7a(); virtual void s7b(); virtual void s7c(); virtual void s7d(); virtual void s7e(); virtual void s7f(); virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83(); virtual void s84(); virtual void s85(); virtual void s86(); virtual void s87(); virtual void s88(); virtual void s89();
-    virtual float Dist_228(float x, float y, float rx, float ry);   // +0x228
-};
+#include "sim/C_vt627094.hpp"   // folded: Unit563200
 struct Type563200 {
     char pad_00[0x10]; short f10; char pad_12[0x16 - 0x12]; short f16;
     char pad_18[0xc4 - 0x18]; float fc4; char pad_c8[0x104 - 0xc8]; float f104;
@@ -3460,7 +3456,7 @@ struct Obj563200 {
 };
 class List563200 {
 public:
-    Unit563200* Find_49A920(int type, float x, float y, int c, int d, Obj563200* o);
+    C_vt627094* Find_49A920(int type, float x, float y, int c, int d, Obj563200* o);
 };
 class Player563200 {
 public:
@@ -3499,11 +3495,11 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         Obj563200* o = (Obj563200*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
-        Unit563200* m = ((Player563200*)player_100->f0f0)->list_78->Find_49A920(
+        C_vt627094* m = ((Player563200*)player_100->f0f0)->list_78->Find_49A920(
             o->type_8->f10, o->x_38, o->y_3c, 1, 2, o);
         if (!m)
             continue;
-        if (m->Dist_228(o->x_38, o->y_3c, u->type_8->f104, u->type_8->fc4) < 0.1f)
+        if (m->Get_41A0A0(o->x_38, o->y_3c, u->type_8->f104, u->type_8->fc4) < 0.1f)
             continue;
         Rec55FA40* r = &recs_2bc[i];
         int dy = recs_2bc[i].y_9 - (int)u->y_3c;

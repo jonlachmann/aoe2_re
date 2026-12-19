@@ -920,26 +920,6 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
 // nothing was retargeted. +0x1084 phase, +0x1088 resume index.
 struct T582250Pt { float x; float z; float y; };
 struct T582250Type { char pad_00[0x10]; short class_10; };
-class T582250Unit {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C();
-    virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C();
-    virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C();
-    virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C();
-    virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC();
-    virtual void v0C0(); virtual void v0C4(); virtual void v0C8(); virtual void v0CC(); virtual void v0D0(); virtual void v0D4(); virtual void v0D8(); virtual void v0DC();
-    virtual void v0E0(); virtual void v0E4(); virtual void v0E8(); virtual void v0EC(); virtual void v0F0(); virtual void v0F4(); virtual void v0F8(); virtual void v0FC();
-    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11C();
-    virtual void v120(); virtual void v124();
-    virtual float Range_128();    // +0x128
-    virtual void v12C(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13C(); virtual void v140(); virtual void v144(); virtual void v148();
-    virtual void v14C(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15C(); virtual void v160(); virtual void v164(); virtual void v168();
-    virtual void v16C(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17C(); virtual void v180(); virtual void v184(); virtual void v188();
-    virtual void v18C(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19C(); virtual void v1A0(); virtual void v1A4(); virtual void v1A8();
-    virtual void v1AC(); virtual void v1B0(); virtual void v1B4(); virtual void v1B8();
-    virtual int Attack_1BC(int target, float range, int a, int b, int c, int d); // +0x1BC
-};
 
 static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
 {
@@ -999,7 +979,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                             int c = Cost_582960(((T582250Type*)t->master_08)->class_10);
                             if (c < cur || c <= Cost_582960(0x46))
                                 goto next;
-                            if (!((T582250Unit*)u)->Attack_1BC(tid, ((T582250Unit*)u)->Range_128(), 0, -1, -1, 0))
+                            if (!((C_vt627094*)u)->Path_48D820(tid, ((C_vt627094*)u)->F_474800(), 0, -1, -1, 0))
                                 goto next;
                             g->f_fc = tid;
                             g->f100 = ((T582250Type*)t->master_08)->class_10;

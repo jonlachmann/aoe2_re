@@ -1,4 +1,5 @@
 #include "C_vt62AAE0.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 
 // ---- 0x58A780-0x58A9D0: the taunt/chat sound helper (S58A780, at the game
@@ -412,16 +413,7 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 // w11: comma store inside the ids argument: no change (C1 hoists it).
 // w8: the original makes one round-robin pick fewer here (the c->ids lea gets
 // eax with cl still live); bid/comma/ids-local/char* store forms: no change.
-class T58B050Obj {
-public:
-    VD10(a) VD10(b) VD10(c) VD10(d)
-    virtual void Do_A0(T58B050Obj* b, float x, float y, float z);   // +0xA0
-    int id_4;                     // +0x04
-    char pad_08[0x21c - 8];
-    char b21c;                    // +0x21C
-    int M_52C040();
-    void M_52C120();
-};
+#include "app/C_vt61CE24.hpp"   // folded: T58B050Obj
 class T58B050Player;
 class T58B050Tech {
 public:
@@ -432,7 +424,7 @@ public:
     virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
     virtual void v64();
-    virtual T58B050Obj* Make_68(T58B050Player* p, int x, int y, int z, int w);   // +0x68
+    virtual C_vt61CE24* Make_68(T58B050Player* p, int x, int y, int z, int w);   // +0x68
     char pad_04[0x10 - 4];
     short w10;                    // +0x10
     char pad_12[0x5a - 0x12];
@@ -480,8 +472,8 @@ void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
         count = 0;
     } else if (count > 0) {
         for (int i = 0; i < count; i++) {
-            T58B050Obj* o = Find_43A700(c->ids[i]);
-            if (o && !o->M_52C040())
+            C_vt61CE24* o = Find_43A700(c->ids[i]);
+            if (o && !o->HasGroup_52C040())
                 goto found;
         }
         return;
@@ -495,10 +487,10 @@ found:
     if ((t->w10 == 0x26d || t->w10 == 0x6d) && !t->b5a && (p->w7aa > 0 || p->w3aa > 0)) {
         if (count <= 0)
             return;
-        T58B050Obj* o = Find_43A700(c->ids[0]);
+        C_vt61CE24* o = Find_43A700(c->ids[0]);
         if (!o)
             return;
-        p->Queue_160(-1, -1, c->a4, c->a5, c->a6, c->a7, o->id_4);
+        p->Queue_160(-1, -1, c->a4, c->a5, c->a6, c->a7, o->id_04);
         return;
     }
     int loc;
@@ -506,32 +498,32 @@ found:
     if (ok) {
         if (count <= 0)
             return;
-        T58B050Obj* o = Find_43A700(c->ids[0]);
+        C_vt61CE24* o = Find_43A700(c->ids[0]);
         if (!o)
             return;
-        p->Queue_160(ok, loc, c->a4, c->a5, c->a6, c->a7, o->id_4);
+        p->Queue_160(ok, loc, c->a4, c->a5, c->a6, c->a7, o->id_04);
         return;
     }
     if (!p->M_59F980(t->w10, 1.0f, 0)) {
         if (count <= 0)
             return;
-        T58B050Obj* o = Find_43A700(c->ids[0]);
+        C_vt61CE24* o = Find_43A700(c->ids[0]);
         if (!o)
             return;
-        p->Queue_160(0, loc, c->a4, c->a5, c->a6, c->a7, o->id_4);
+        p->Queue_160(0, loc, c->a4, c->a5, c->a6, c->a7, o->id_04);
         return;
     }
-    T58B050Obj* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
+    C_vt61CE24* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
     if (b) {
-        b->b21c = c->b14;
-        Target_43E710(c->ids, count, b->id_4, -1.0f, -1.0f);
+        ((C_vt627428*)b)->pad_21C = c->b14;
+        Target_43E710(c->ids, count, b->id_04, -1.0f, -1.0f);
     }
     for (int k = 0; k < count; k++) {
         int id = c->ids[k];
-        T58B050Obj* o = Find_43A700(id);
-        if (o && !o->M_52C040()) {
-            o->M_52C120();
-            o->Do_A0(b, *(float*)&c->a5, *(float*)&c->a6, 0);
+        C_vt61CE24* o = Find_43A700(id);
+        if (o && !o->HasGroup_52C040()) {
+            o->Set_52C120();
+            o->OrderTask_408060(b, *(float*)&c->a5, *(float*)&c->a6, 0);
         }
     }
 #endif
@@ -769,17 +761,7 @@ struct T58B360Cmd {               // command 105 (0x69): count, player, two tile
     int a2;                       // +0x0C
     int ids[1];                   // +0x10
 };
-class T58B360Obj {
-public:
-    VD10(a) VD10(b) VD10(c) VD10(d)
-    virtual void Do_A0(T58B360Obj* b, float x, float y, float z);   // +0xA0
-    int id_4;                     // +0x04
-    char pad_08[0x38 - 8];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    int M_52C040();
-    void M_52C120();
-};
+#include "sim/C_vt627094.hpp"   // folded: T58B360Obj
 class T58B5F0Player : public T62AAE0XBPlayer {
 public:
     int M_48F970();
@@ -805,14 +787,14 @@ void C_vt62AAE0::Do105_58B360(T58B360Cmd* c)
         count = 0;
     } else if (count > 0) {
         for (int i = 0; i < count; i++) {
-            T58B360Obj* o = (T58B360Obj*)Find_43A700(ids[i]);
-            if (o && !o->M_52C040())
+            C_vt627094* o = (C_vt627094*)Find_43A700(ids[i]);
+            if (o && !o->HasGroup_52C040())
                 goto found;
         }
         return;
     }
 found:
-    T58B360Obj* out = 0;
+    C_vt627094* out = 0;
     int ady = abs(c->y1 - c->y0);
     int adx = abs(c->x1 - c->x0);
     if (ady == adx) {
@@ -832,10 +814,10 @@ found:
     }
     if (count > 0 && out) {
         for (int k = 0; k < count; k++) {
-            T58B360Obj* o = (T58B360Obj*)Find_43A700(ids[k]);
-            if (o && !o->M_52C040()) {
-                o->M_52C120();
-                o->Do_A0(out, out->x_38, out->y_3c, 0);
+            C_vt627094* o = (C_vt627094*)Find_43A700(ids[k]);
+            if (o && !o->HasGroup_52C040()) {
+                o->Set_52C120();
+                o->OrderTask_408060(out, out->world_x_38, out->world_y_3c, 0);
             }
         }
     }

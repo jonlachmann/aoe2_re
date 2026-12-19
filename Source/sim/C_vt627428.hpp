@@ -174,7 +174,7 @@ public:
     void M_530360(C_vt627428* a1);
     void M_5303E0(C_vt627428* a1);
     void M_5306A0();
-    int M_530460(class Unit530460* u, float x, float y);
+    int M_530460(class C_vt61CE24* u, float x, float y);
     char M_52DBA0(float a1);
     void M_52F840();
     void NotifyAttrs_52DB00();

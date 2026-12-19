@@ -665,20 +665,7 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
 // allied completed walls/buildings, solid types only) is pushed out of it
 // (0x492350) unless it is the builder's own target; returns 6 when any
 // object was in the way, else 0.
-class T597680Obj {
-public:
-#define V5976(n) virtual void V5976_##n();
-    V5976(00) V5976(01) V5976(02) V5976(03) V5976(04) V5976(05) V5976(06) V5976(07)
-    V5976(08) V5976(09) V5976(0a) V5976(0b) V5976(0c) V5976(0d) V5976(0e) V5976(0f)
-    V5976(10) V5976(11) V5976(12) V5976(13) V5976(14) V5976(15) V5976(16) V5976(17)
-    V5976(18) V5976(19) V5976(1a) V5976(1b) V5976(1c) V5976(1d) V5976(1e) V5976(1f)
-    V5976(20) V5976(21) V5976(22) V5976(23) V5976(24) V5976(25) V5976(26) V5976(27)
-    V5976(28) V5976(29) V5976(2a) V5976(2b) V5976(2c) V5976(2d) V5976(2e) V5976(2f)
-    V5976(30) V5976(31) V5976(32) V5976(33) V5976(34) V5976(35)
-#undef V5976
-    virtual C_vt61CE24* Target_D8();                  // +0xD8
-    void Move_492350(int x0, int y0, int x1, int y1);
-};
+#include "app/C_vt61CE24.hpp"   // folded: T597680Obj
 MATCH_FUNC(0x597680)
 char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip)
 {
@@ -729,9 +716,9 @@ char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, C_vt61CE24* s
                 if (dx < 0.0f)
                     dx = -dx;
                 if (dx < w && dy < h) {
-                    if (((T597680Obj*)obj)->Target_D8() != self && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e
+                    if (((C_vt61CE24*)((C_vt61CE24*)obj)->ActionTarget_408A90()) != self && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e
                         && obj->object_state_48 == 2)
-                        ((T597680Obj*)obj)->Move_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
+                        ((C_vt61CE24*)obj)->Goto_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
                                                         (int)(w + x + 1.0f), (int)(h + y + 1.0f));
                     hit = 1;
                 }
