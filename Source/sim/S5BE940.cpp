@@ -174,7 +174,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         return 1;
     switch (type_4) {
     case 1:
-        ((TB5PlayerVt*)p1)->Diplo_28(p2->player_id, diplomacy_18);
+        p1->Slot_028(p2->player_id, diplomacy_18);
         return 1;
     case 2:
         p1->tech_102c->Research_5904DD((short)tech_30);
@@ -233,7 +233,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         ((S5BFCC0*)((C_TribeWorld*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(0);
         return 1;
     case 10:
-        ((TB5PlayerVt*)p1)->Goal_154(aiGoal_0c);
+        p1->M_5A10E0(aiGoal_0c);
         return 1;
     case 11: {
         T5BE0A0Master* m = (T5BE0A0Master*)((TB5Proto**)p1->masters_74)[unitConst_24];
@@ -246,7 +246,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         if (m->size_38 != 1.0f && m->size_38 != 2.0f)
             y += 0.5f;
         if (!m->Make_24(p1, x, y, 0, 0, 1, 0, 0, 1, 1, 0, 0))
-            ((TB5PlayerVt*)p1)->Make_A4(unitConst_24, x, y, 0, 1);
+            p1->M_4AD4F0(unitConst_24, x, y, 0, 1);
         return 1;
     }
     case 12:
@@ -283,7 +283,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
             } else if (t == 0x46) {
                 u->Set_52C120();
                 C_vt62B5A0* o = u->owner_0c;
-                ((TB5PlayerVt*)o)->Order_34(o->player_id, u->id_04, 0x2d1, u->id_04, o->player_id,
+                o->Forward_4AB020(o->player_id, u->id_04, 0x2d1, u->id_04, o->player_id,
                     (float)locX_44, (float)locY_48, 0, 1.0f, 1, 0, 0x64);
             }
         }

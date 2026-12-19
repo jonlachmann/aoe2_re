@@ -338,13 +338,13 @@ char TB5Tech::Research_5904DD(short idx)
             {
                 if (src_08->recs_0[idx].b2e > 0)
                 {
-                    ((TB5PlayerVt*)field_0c)->Notify_78(0x15, 1.0f, 0);
+                    ((C_vt622368*)field_0c)->AddAttr_4AC310(0x15, 1.0f, 0);
                     struct T5904DDCosts { int a1, k2, k1, k0, a0, a2; };
                     T5904DDCosts c;
                     Costs_59088F(idx, (short*)&c.k0, (short*)&c.a0, (short*)&c.k1,
                                  (short*)&c.a1, (short*)&c.k2, (short*)&c.a2);
                     total = (short)c.a0 + (short)c.a1 + (short)c.a2;
-                    ((TB5PlayerVt*)field_0c)->Notify_78(0x63, (float)total, 0);
+                    ((C_vt622368*)field_0c)->AddAttr_4AC310(0x63, (float)total, 0);
                 }
             }
         }
@@ -360,10 +360,10 @@ char TB5Tech::Research_5904DD(short idx)
             {
                 if (g_6645c4->Get9BE_4219E0() == 0)
                 {
-                    ((TB5PlayerVt*)field_0c)->Notify_78(0 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
-                    ((TB5PlayerVt*)field_0c)->Notify_78(1 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
-                    ((TB5PlayerVt*)field_0c)->Notify_78(3 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
-                    ((TB5PlayerVt*)field_0c)->Notify_78(2 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((C_vt622368*)field_0c)->AddAttr_4AC310(0 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((C_vt622368*)field_0c)->AddAttr_4AC310(1 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((C_vt622368*)field_0c)->AddAttr_4AC310(3 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    ((C_vt622368*)field_0c)->AddAttr_4AC310(2 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
                 }
             }
         }
@@ -4964,8 +4964,8 @@ char C_vt62B5A0::Sell_5A4B70(unsigned char res)
             float v = count_1c24 * rate;
             float fee = v * attrs[78];
             int gain = (int)(v - fee + 0.5f);
-            ((TB5PlayerVt*)this)->Notify_78(3, (float)gain, 1);
-            ((TB5PlayerVt*)this)->Notify_78(res, (float)-count_1c24, 0);
+            AddAttr_4AC310(3, (float)gain, 1);
+            AddAttr_4AC310(res, (float)-count_1c24, 0);
             return 1;
         }
     }
@@ -4992,9 +4992,9 @@ char C_vt62B5A0::Buy_5A4C50(unsigned char res)
             if (cost < 25.0f)
                 cost = 25.0f;
             if (cost <= gold) {
-                ((TB5PlayerVt*)this)->Notify_78(3, -(float)(int)cost, 0);
+                AddAttr_4AC310(3, -(float)(int)cost, 0);
                 ((TB5World*)world_8c)->RateUp_5CE280(res);
-                ((TB5PlayerVt*)this)->Notify_78(res, famt, 0);
+                AddAttr_4AC310(res, famt, 0);
                 return 1;
             }
         }
@@ -5159,67 +5159,67 @@ char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rat
         fee = r * amount;
     if (fee + amount > attrs[res])
         give = attrs[res] - fee;
-    ((TB5PlayerVt*)p)->Notify_78(res, give, 0);
+    ((C_vt622368*)p)->AddAttr_4AC310(res, give, 0);
     amount = give + fee;
-    ((TB5PlayerVt*)this)->Notify_78(res, -amount, 0);
-    ((TB5PlayerVt*)this)->Notify_78(0x35, give, 0);
-    ((TB5PlayerVt*)this)->Notify_78(0xaf, amount, 0);
+    AddAttr_4AC310(res, -amount, 0);
+    AddAttr_4AC310(0x35, give, 0);
+    AddAttr_4AC310(0xaf, amount, 0);
     switch (to) {
     case 1:
-        ((TB5PlayerVt*)this)->Notify_78(0x66, give, 0);
+        AddAttr_4AC310(0x66, give, 0);
         break;
     case 2:
-        ((TB5PlayerVt*)this)->Notify_78(0x67, give, 0);
+        AddAttr_4AC310(0x67, give, 0);
         break;
     case 3:
-        ((TB5PlayerVt*)this)->Notify_78(0x68, give, 0);
+        AddAttr_4AC310(0x68, give, 0);
         break;
     case 4:
-        ((TB5PlayerVt*)this)->Notify_78(0x69, give, 0);
+        AddAttr_4AC310(0x69, give, 0);
         break;
     case 5:
-        ((TB5PlayerVt*)this)->Notify_78(0x6a, give, 0);
+        AddAttr_4AC310(0x6a, give, 0);
         break;
     case 6:
-        ((TB5PlayerVt*)this)->Notify_78(0x6b, give, 0);
+        AddAttr_4AC310(0x6b, give, 0);
         break;
     case 7:
-        ((TB5PlayerVt*)this)->Notify_78(0x6c, give, 0);
+        AddAttr_4AC310(0x6c, give, 0);
         break;
     case 8:
-        ((TB5PlayerVt*)this)->Notify_78(0x6d, give, 0);
+        AddAttr_4AC310(0x6d, give, 0);
         break;
     }
-    ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0xab, give, 0);
+    ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0xab, give, 0);
     switch (player_id) {
     case 1:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0x9c, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0x9c, give, 0);
         break;
     case 2:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0x9d, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0x9d, give, 0);
         break;
     case 3:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0x9e, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0x9e, give, 0);
         break;
     case 4:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0x9f, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0x9f, give, 0);
         break;
     case 5:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0xa0, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0xa0, give, 0);
         break;
     case 6:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0xa1, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0xa1, give, 0);
         break;
     case 7:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0xa2, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0xa2, give, 0);
         break;
     case 8:
-        ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Notify_78(0xa3, give, 0);
+        ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->AddAttr_4AC310(0xa3, give, 0);
         break;
     }
     int n = (int)give;
     g_6645c4->Notify_40(7, player_id, to, res, n);
-    ((TB5PlayerVt*)((TB5World*)world_8c)->players_4c[to])->Event_11C(player_id, to, 0x20a, res, n, 0);
+    ((C_vt622368*)((TB5World*)world_8c)->players_4c[to])->M_4AE900(player_id, to, 0x20a, res, n, 0);
     return 1;
 }
 

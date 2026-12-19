@@ -1,0 +1,11488 @@
+{
+ "levels": {
+  "C_vt622368": 83,
+  "C_vt62B5A0": 101
+ },
+ "views_with_slots": 40,
+ "slots": [
+  {
+   "slot": 0,
+   "off": "0x000",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AA5E0",
+    "C_vt62B5A0": "0x59C5E0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AA5E0",
+     "stub": false,
+     "sym": "C_vt622368::D_4AA5E0",
+     "name": "D_4AA5E0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59C5E0",
+     "stub": false,
+     "sym": "C_vt62B5A0::D_59C5E0",
+     "name": "D_59C5E0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "D_4AA5E0",
+    "sig": "C_vt622368 *(int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V00",
+     "views": 8,
+     "sigs": {
+      "void ()": 8
+     }
+    },
+    {
+     "name": "p000",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "v00",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "s00",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p0_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v0_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "a0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "D_4AA5E0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 1,
+   "off": "0x004",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AACE0",
+    "C_vt62B5A0": "0x59E1F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AACE0",
+     "stub": false,
+     "sym": "C_vt622368::SetState_4AACE0",
+     "name": "SetState_4AACE0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59E1F0",
+     "stub": false,
+     "sym": "C_vt62B5A0::SetState_59E1F0",
+     "name": "SetState_59E1F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "SetState_4AACE0",
+    "sig": "void (char) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p004",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "V04",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "q_4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v04",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s01",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p0_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v0_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "a1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Resign_04",
+     "views": 1,
+     "sigs": {
+      "void (int)": 1
+     }
+    },
+    {
+     "name": "V59E_01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Del_04",
+     "views": 1,
+     "sigs": {
+      "void (int)": 1
+     }
+    }
+   ],
+   "canonical": "SetState_4AACE0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 2,
+   "off": "0x008",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAE60",
+    "C_vt62B5A0": "0x4AAE60"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAE60",
+     "stub": false,
+     "sym": "C_vt622368::M_4AAE60",
+     "name": "M_4AAE60",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AAE60",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V08",
+     "views": 6,
+     "sigs": {
+      "void ()": 6
+     }
+    },
+    {
+     "name": "p008",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "q_8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v08",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s02",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p0_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v0_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_08",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "a2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s08",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AAE60",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 3,
+   "off": "0x00C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4237A0",
+    "C_vt62B5A0": "0x4237A0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4237A0",
+     "stub": true,
+     "sym": "C_TRIBE_Screen_Options::Nop_4237A0",
+     "name": "Nop_4237A0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_00C",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V0C",
+     "views": 6,
+     "sigs": {
+      "void ()": 6
+     }
+    },
+    {
+     "name": "p00c",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "q_C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0c",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s03",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p0_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v0_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_0C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "a3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_00C",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 4,
+   "off": "0x010",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4237A0",
+    "C_vt62B5A0": "0x5A02F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4237A0",
+     "stub": true,
+     "sym": "C_TRIBE_Screen_Options::Nop_4237A0",
+     "name": "Nop_4237A0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A02F0",
+     "stub": false,
+     "sym": "Cv_5A02F0::MakeAi_5A02F0",
+     "name": "MakeAi_5A02F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_010",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V10",
+     "views": 6,
+     "sigs": {
+      "void ()": 6
+     }
+    },
+    {
+     "name": "p010",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "q_10",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v10",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s04",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p1_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v1_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "b0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_010",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 5,
+   "off": "0x014",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x5EA410",
+    "C_vt62B5A0": "0x5A0640"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x5EA410",
+     "stub": false,
+     "sym": "C_vt62D238::M_5EA410",
+     "name": "M_5EA410",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A0640",
+     "stub": false,
+     "sym": "C_vt62B5A0::Status_5A0640",
+     "name": "Status_5A0640",
+     "state": "WIP"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_014",
+    "sig": "char *(int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V14",
+     "views": 6,
+     "sigs": {
+      "void ()": 6
+     }
+    },
+    {
+     "name": "p014",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "q_14",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s5",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v14",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s05",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p1_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v1_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o05",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "b1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_05",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_05",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_05",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v05",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_014",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 6,
+   "off": "0x018",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAEA0",
+    "C_vt62B5A0": "0x4AAEA0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAEA0",
+     "stub": false,
+     "sym": "C_vt622368::IsEnemy_4AAEA0",
+     "name": "IsEnemy_4AAEA0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "IsEnemy_4AAEA0",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p018",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "V18",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
+    {
+     "name": "q_18",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s6",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s06",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p1_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p_18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "P_18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v1_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Check_18",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "o06",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "b2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Allowed_18",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "V59E_06",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "IsAlly_18",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "V5A_06",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_06",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v06",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "IsEnemy_4AAEA0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 7,
+   "off": "0x01C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAEE0",
+    "C_vt62B5A0": "0x4AAEE0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAEE0",
+     "stub": false,
+     "sym": "C_vt622368::IsSelf_4AAEE0",
+     "name": "IsSelf_4AAEE0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "IsSelf_4AAEE0",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V1C",
+     "views": 4,
+     "sigs": {
+      "int (int)": 1,
+      "void ()": 3
+     }
+    },
+    {
+     "name": "V_1C",
+     "views": 3,
+     "sigs": {
+      "int (int)": 2,
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p01c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "Ally_1C",
+     "views": 3,
+     "sigs": {
+      "int (int)": 3
+     }
+    },
+    {
+     "name": "IsEnemy_1C",
+     "views": 2,
+     "sigs": {
+      "int (int)": 2
+     }
+    },
+    {
+     "name": "s07",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p1_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o0_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v1_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Check_1c",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "Vt_1c",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "b3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sa7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_07",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "IsNeutral_1C",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "V5A_07",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_07",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Enemy_1C",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "V_1c",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    }
+   ],
+   "canonical": "IsSelf_4AAEE0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 8,
+   "off": "0x020",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAF30",
+    "C_vt62B5A0": "0x4AAF30"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAF30",
+     "stub": false,
+     "sym": "C_vt622368::IsAlly_4AAF30",
+     "name": "IsAlly_4AAF30",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "IsAlly_4AAF30",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p020",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
+    {
+     "name": "q_20",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s08",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p2_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "V20",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v2_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "c0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Enemy_20",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "sb0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_08",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_08",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_08",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "IsAlly_20",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    }
+   ],
+   "canonical": "IsAlly_4AAF30",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 9,
+   "off": "0x024",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAF70",
+    "C_vt62B5A0": "0x4AAF70"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAF70",
+     "stub": false,
+     "sym": "C_vt622368::AllAllied_4AAF70",
+     "name": "AllAllied_4AAF70",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "AllAllied_4AAF70",
+    "sig": "int () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p024",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
+    {
+     "name": "q_24",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s09",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p2_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "V24",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s9",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v2_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "c1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_09",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_09",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_09",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s90",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "AllAllied_4AAF70",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 10,
+   "off": "0x028",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x408050",
+    "C_vt62B5A0": "0x5A1370"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x408050",
+     "stub": false,
+     "sym": "C_pnl_inp::M_408050",
+     "name": "M_408050",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1370",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1370",
+     "name": "M_5A1370",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_028",
+    "sig": "void (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p028",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
+    {
+     "name": "q_28",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s10",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p2_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "V28",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v2_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "c2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_0a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Diplo_28",
+     "views": 1,
+     "sigs": {
+      "void (int, int)": 1
+     }
+    },
+    {
+     "name": "s91",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_028",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 11,
+   "off": "0x02C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAFC0",
+    "C_vt62B5A0": "0x5A13A0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAFC0",
+     "stub": false,
+     "sym": "C_vt622368::M_4AAFC0",
+     "name": "M_4AAFC0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A13A0",
+     "stub": false,
+     "sym": "C_vt62B5A0::InitAI_5A13A0",
+     "name": "InitAI_5A13A0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AAFC0",
+    "sig": "void (int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p02c",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
+    {
+     "name": "q_2C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s11",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p2_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_2c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v2_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_2C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "c3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_0b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Name_2C",
+     "views": 1,
+     "sigs": {
+      "void (char *, char *, char *, int, int)": 1
+     }
+    },
+    {
+     "name": "V2C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_0b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s92",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AAFC0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 12,
+   "off": "0x030",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AAFD0",
+    "C_vt62B5A0": "0x4AAFD0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AAFD0",
+     "stub": false,
+     "sym": "C_vt622368::Forward_4AAFD0",
+     "name": "Forward_4AAFD0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Forward_4AAFD0",
+    "sig": "int (int, int, int, int, int, int, int, int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p030",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
+    {
+     "name": "q_30",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s12",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p3_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v3_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p04",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "d0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s93",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "Forward_4AAFD0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 13,
+   "off": "0x034",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB020",
+    "C_vt62B5A0": "0x4AB020"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB020",
+     "stub": false,
+     "sym": "C_vt622368::Forward_4AB020",
+     "name": "Forward_4AB020",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Forward_4AB020",
+    "sig": "void (int, int, int, int, int, int, int, int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p034",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_34",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s13",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p3_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v3_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p05",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Report_34",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    },
+    {
+     "name": "d1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_0d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Order_34",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    },
+    {
+     "name": "s130",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Forward_4AB020",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 14,
+   "off": "0x038",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407C50",
+    "C_vt62B5A0": "0x407C50"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407C50",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407C50",
+     "name": "M_407C50",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_038",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p038",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_38",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s14",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p3_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v3_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p06",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "d2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_0e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_0e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s131",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_038",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 15,
+   "off": "0x03C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407C60",
+    "C_vt62B5A0": "0x5A0EB0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407C60",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407C60",
+     "name": "M_407C60",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A0EB0",
+     "stub": false,
+     "sym": "C_vt62B5A0::GetSN_5A0EB0",
+     "name": "GetSN_5A0EB0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_03C",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p03c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_3C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s15",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p3_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_3c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v3_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_3C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p07",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "d3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sb7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_0f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V3C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_0f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s132",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_03C",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 16,
+   "off": "0x040",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB0B0",
+    "C_vt62B5A0": "0x4AB0B0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB0B0",
+     "stub": false,
+     "sym": "C_vt622368::CmdOrder_4AB0B0",
+     "name": "CmdOrder_4AB0B0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdOrder_4AB0B0",
+    "sig": "void (int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p040",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_40",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s16",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p4_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v4_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p08",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "e0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s133",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "CmdOrder_4AB0B0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 17,
+   "off": "0x044",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB0E0",
+    "C_vt62B5A0": "0x4AB0E0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB0E0",
+     "stub": false,
+     "sym": "C_vt622368::Cmd0C_4AB0E0",
+     "name": "Cmd0C_4AB0E0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd0C_4AB0E0",
+    "sig": "void (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p044",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_44",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s17",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p4_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v4_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V_44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p09",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "e1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s170",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd0C_4AB0E0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 18,
+   "off": "0x048",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB110",
+    "C_vt62B5A0": "0x4AB110"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB110",
+     "stub": false,
+     "sym": "C_vt622368::M_4AB110",
+     "name": "M_4AB110",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AB110",
+    "sig": "void (int, unsigned char *, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p048",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_48",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s18",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p4_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v4_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Waypoint_48",
+     "views": 1,
+     "sigs": {
+      "void (int, unsigned char *, int)": 1
+     }
+    },
+    {
+     "name": "s12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "e2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s171",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AB110",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 19,
+   "off": "0x04C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407C40",
+    "C_vt62B5A0": "0x5A0F30"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407C40",
+     "stub": false,
+     "sym": "C_TribePopUpHelp::Nop_407C40",
+     "name": "Nop_407C40",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A0F30",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A0F30",
+     "name": "M_5A0F30",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_04C",
+    "sig": "int (int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p04c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_4C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s19",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p4_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_4c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v4_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "e3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V4C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s172",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_04C",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 20,
+   "off": "0x050",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x5E2CC0",
+    "C_vt62B5A0": "0x5A5C20"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x5E2CC0",
+     "stub": true,
+     "sym": "C_vt61DF78::M_5E2CC0",
+     "name": "M_5E2CC0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A5C20",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A5C20",
+     "name": "M_5A5C20",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_050",
+    "sig": "void (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p050",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_50",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s20",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p5_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_50",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v5_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V50",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s173",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "Slot_050",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 21,
+   "off": "0x054",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407C60",
+    "C_vt62B5A0": "0x5A0270"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407C60",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407C60",
+     "name": "M_407C60",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A0270",
+     "stub": false,
+     "sym": "C_vt62B5A0::TotalCost_5A0270",
+     "name": "TotalCost_5A0270",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_054",
+    "sig": "int (short) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p054",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_54",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s21",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p5_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_54",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v5_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V54",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s210",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_054",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 22,
+   "off": "0x058",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AA5D0",
+    "C_vt62B5A0": "0x5A2310"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AA5D0",
+     "stub": false,
+     "sym": "C_vt622368::M_4AA5D0",
+     "name": "M_4AA5D0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A2310",
+     "stub": false,
+     "sym": "C_vt62B5A0::AddSN_5A2310",
+     "name": "AddSN_5A2310",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AA5D0",
+    "sig": "void (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p058",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_58",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s22",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p5_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "V_58",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int)": 1
+     }
+    },
+    {
+     "name": "o2_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v5_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V58",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s211",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AA5D0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 23,
+   "off": "0x05C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB250",
+    "C_vt62B5A0": "0x59CD30"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB250",
+     "stub": false,
+     "sym": "C_vt622368::M_4AB250",
+     "name": "M_4AB250",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59CD30",
+     "stub": false,
+     "sym": "C_vt62B5A0::Create_59CD30",
+     "name": "Create_59CD30",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AB250",
+    "sig": "S622368ObjVT2 *(int, int, int, short, unsigned char, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p05c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_5C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s23",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p5_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_5c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v5_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sc7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s212",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AB250",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 24,
+   "off": "0x060",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x408650",
+    "C_vt62B5A0": "0x59D800"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x408650",
+     "stub": false,
+     "sym": "C_vt61CE24::M_408650",
+     "name": "M_408650",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59D800",
+     "stub": false,
+     "sym": "C_vt62B5A0::Save_59D800",
+     "name": "Save_59D800",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_060",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p060",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_60",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p6_0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_60",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v6_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s24s",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "g0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V60",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s213",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "Slot_060",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 25,
+   "off": "0x064",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB2C0",
+    "C_vt62B5A0": "0x59D890"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB2C0",
+     "stub": false,
+     "sym": "C_vt622368::Load_4AB2C0",
+     "name": "Load_4AB2C0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59D890",
+     "stub": false,
+     "sym": "C_vt62B5A0::Load_59D890",
+     "name": "Load_59D890",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Load_4AB2C0",
+    "sig": "void (int, int *, float) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p064",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_64",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p6_1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_64",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v6_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s25s",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "g1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V64",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s250",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Load_4AB2C0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 26,
+   "off": "0x068",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB560",
+    "C_vt62B5A0": "0x4AB560"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB560",
+     "stub": false,
+     "sym": "C_vt622368::LoadState_4AB560",
+     "name": "LoadState_4AB560",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "LoadState_4AB560",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p068",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_68",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p6_2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_68",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v6_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s1a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s26s",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "g2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_1a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V68",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_1a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s251",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "LoadState_4AB560",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 27,
+   "off": "0x06C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB660",
+    "C_vt62B5A0": "0x59DAC0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB660",
+     "stub": false,
+     "sym": "C_vt622368::LoadGated_4AB660",
+     "name": "LoadGated_4AB660",
+     "state": "WIP"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59DAC0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_59DAC0",
+     "name": "M_59DAC0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "LoadGated_4AB660",
+    "sig": "void (int, short *, float) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p06c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_6C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p6_3",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_6c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v6_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s1b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s27s",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "g3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_1b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V6C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_1b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s252",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "LoadGated_4AB660",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 28,
+   "off": "0x070",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AB9A0",
+    "C_vt62B5A0": "0x59DB40"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AB9A0",
+     "stub": false,
+     "sym": "C_vt622368::LoadObjs_4AB9A0",
+     "name": "LoadObjs_4AB9A0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59DB40",
+     "stub": false,
+     "sym": "C_vt62B5A0::LoadObjs_59DB40",
+     "name": "LoadObjs_59DB40",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "LoadObjs_4AB9A0",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p070",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_70",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "px0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_70",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v7_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s28s",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "h0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V70",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s253",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "LoadObjs_4AB9A0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 29,
+   "off": "0x074",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC250",
+    "C_vt62B5A0": "0x5A2410"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC250",
+     "stub": false,
+     "sym": "C_vt622368::SetAttr_4AC250",
+     "name": "SetAttr_4AC250",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A2410",
+     "stub": false,
+     "sym": "C_vt62B5A0::SetAttr_5A2410",
+     "name": "SetAttr_5A2410",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "SetAttr_4AC250",
+    "sig": "void (short, float) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_74",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p074",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "px1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p_74",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s29",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v7_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s1d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Clear_74",
+     "views": 1,
+     "sigs": {
+      "void (int, int)": 1
+     }
+    },
+    {
+     "name": "s29s",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "h1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_1d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V74",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_29",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_1d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s290",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "SetAttr_4AC250",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 30,
+   "off": "0x078",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC310",
+    "C_vt62B5A0": "0x5A2480"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC310",
+     "stub": false,
+     "sym": "C_vt622368::AddAttr_4AC310",
+     "name": "AddAttr_4AC310",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A2480",
+     "stub": false,
+     "sym": "C_vt62B5A0::AddAttr_5A2480",
+     "name": "AddAttr_5A2480",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "AddAttr_4AC310",
+    "sig": "void (short, float, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V78",
+     "views": 3,
+     "sigs": {
+      "void (short, float, int)": 1,
+      "void ()": 1,
+      "void (short, int, int)": 1
+     }
+    },
+    {
+     "name": "q_78",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "p078",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "AddAttr_78",
+     "views": 2,
+     "sigs": {
+      "void (int, float, int)": 1,
+      "void (short, float)": 1
+     }
+    },
+    {
+     "name": "Drop_78",
+     "views": 2,
+     "sigs": {
+      "void (int, float, int)": 2
+     }
+    },
+    {
+     "name": "V_78",
+     "views": 1,
+     "sigs": {
+      "void (short, float, int)": 1
+     }
+    },
+    {
+     "name": "o3_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v7_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Add_78",
+     "views": 1,
+     "sigs": {
+      "void (int, float, int)": 1
+     }
+    },
+    {
+     "name": "sd6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_1e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Notify_78",
+     "views": 1,
+     "sigs": {
+      "void (short, float, int)": 1
+     }
+    }
+   ],
+   "canonical": "AddAttr_4AC310",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 31,
+   "off": "0x07C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC440",
+    "C_vt62B5A0": "0x59D370"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC440",
+     "stub": false,
+     "sym": "C_vt622368::M_4AC440",
+     "name": "M_4AC440",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59D370",
+     "stub": false,
+     "sym": "C_vt62B5A0::Update_59D370",
+     "name": "Update_59D370",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AC440",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p07c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_7C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o3_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v7_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s1f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sd7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_1f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V7C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_1f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s292",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AC440",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 32,
+   "off": "0x080",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC4B0",
+    "C_vt62B5A0": "0x59D7F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC4B0",
+     "stub": false,
+     "sym": "C_vt622368::M_4AC4B0",
+     "name": "M_4AC4B0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59D7F0",
+     "stub": false,
+     "sym": "sub_59D7F0",
+     "name": "sub_59D7F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AC4B0",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p080",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_80",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v8_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V80",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s293",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AC4B0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 33,
+   "off": "0x084",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC4E0",
+    "C_vt62B5A0": "0x59CE70"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC4E0",
+     "stub": false,
+     "sym": "C_vt622368::Save_4AC4E0",
+     "name": "Save_4AC4E0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59CE70",
+     "stub": false,
+     "sym": "C_vt62B5A0::Save_59CE70",
+     "name": "Save_59CE70",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Save_4AC4E0",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p084",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_84",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v8_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V84",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s330",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Save_4AC4E0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 34,
+   "off": "0x088",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC890",
+    "C_vt62B5A0": "0x4AC890"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC890",
+     "stub": false,
+     "sym": "C_vt622368::LoadObjTable_4AC890",
+     "name": "LoadObjTable_4AC890",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "LoadObjTable_4AC890",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p088",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_88",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v8_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V88",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s331",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "LoadObjTable_4AC890",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 35,
+   "off": "0x08C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AC9F0",
+    "C_vt62B5A0": "0x4AC9F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AC9F0",
+     "stub": false,
+     "sym": "C_vt622368::Call_4AC9F0",
+     "name": "Call_4AC9F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Call_4AC9F0",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p08c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_8C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v8_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V8C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s332",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Call_4AC9F0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 36,
+   "off": "0x090",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4378C0",
+    "C_vt62B5A0": "0x59FD70"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4378C0",
+     "stub": true,
+     "sym": "C_pnl_edit::M_4378C0",
+     "name": "M_4378C0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59FD70",
+     "stub": false,
+     "sym": "C_vt62B5A0::Start_59FD70",
+     "name": "Start_59FD70",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_090",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p090",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_90",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s36",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v9_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V90",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_36",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s333",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "Slot_090",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 37,
+   "off": "0x094",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4ACE30",
+    "C_vt62B5A0": "0x5A3400"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4ACE30",
+     "stub": false,
+     "sym": "C_vt622368::Notify_4ACE30",
+     "name": "Notify_4ACE30",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A3400",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A3400",
+     "name": "M_5A3400",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Notify_4ACE30",
+    "sig": "void (short, short, int, short) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p094",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_94",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v9_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V94",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s370",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Notify_4ACE30",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 38,
+   "off": "0x098",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4ACFC0",
+    "C_vt62B5A0": "0x5A3480"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4ACFC0",
+     "stub": false,
+     "sym": "C_vt622368::Notify_4ACFC0",
+     "name": "Notify_4ACFC0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A3480",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A3480",
+     "name": "M_5A3480",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Notify_4ACFC0",
+    "sig": "void (short, short, int, short) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p098",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_98",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v9_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V98",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s371",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Notify_4ACFC0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 39,
+   "off": "0x09C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AD150",
+    "C_vt62B5A0": "0x5A3500"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AD150",
+     "stub": false,
+     "sym": "C_vt622368::Notify_4AD150",
+     "name": "Notify_4AD150",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A3500",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A3500",
+     "name": "M_5A3500",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Notify_4AD150",
+    "sig": "void (short, short, int, short) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p09c",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_9C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o4_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v9_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "se7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V9C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s372",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Notify_4AD150",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 40,
+   "off": "0x0A0",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AD2E0",
+    "C_vt62B5A0": "0x5A3580"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AD2E0",
+     "stub": false,
+     "sym": "C_vt622368::M_4AD2E0",
+     "name": "M_4AD2E0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A3580",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A3580",
+     "name": "M_5A3580",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AD2E0",
+    "sig": "void (short, short) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p0a0",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "q_A0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v10_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V59E_28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VA0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s373",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, float, float, float, float, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "M_4AD2E0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 41,
+   "off": "0x0A4",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AD4F0",
+    "C_vt62B5A0": "0x59E600"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AD4F0",
+     "stub": false,
+     "sym": "C_vt622368::M_4AD4F0",
+     "name": "M_4AD4F0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59E600",
+     "stub": false,
+     "sym": "C_vt62B5A0::Make_59E600",
+     "name": "Make_59E600",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AD4F0",
+    "sig": "int (int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_A4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "Effect_A4",
+     "views": 2,
+     "sigs": {
+      "void (int, float, float, float, int)": 2
+     }
+    },
+    {
+     "name": "Make_A4",
+     "views": 2,
+     "sigs": {
+      "TB5Obj * (int, float, float, float, int)": 1,
+      "void (int, float, float, int, int)": 1
+     }
+    },
+    {
+     "name": "o5_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v10_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s29",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0a4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VA4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Build_A4",
+     "views": 1,
+     "sigs": {
+      "void (int, float, float, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "M_4AD4F0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 42,
+   "off": "0x0A8",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4ADD70",
+    "C_vt62B5A0": "0x4ADD70"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4ADD70",
+     "stub": false,
+     "sym": "C_vt622368::GetSelected_4ADD70",
+     "name": "GetSelected_4ADD70",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "GetSelected_4ADD70",
+    "sig": "bool (int *, short *, short, short, short, short, char, char) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_A8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v10_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0a8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Select_A8",
+     "views": 1,
+     "sigs": {
+      "char (TB5Obj ***, int *, int, int, int, int, int, int)": 1
+     }
+    },
+    {
+     "name": "VA8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_2a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "GetSelected_A8",
+     "views": 1,
+     "sigs": {
+      "bool (void **, int *, int, int, int, int, char, int)": 1
+     }
+    }
+   ],
+   "canonical": "GetSelected_4ADD70",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 43,
+   "off": "0x0AC",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4378C0",
+    "C_vt62B5A0": "0x5A2640"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4378C0",
+     "stub": true,
+     "sym": "C_pnl_edit::M_4378C0",
+     "name": "M_4378C0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A2640",
+     "stub": false,
+     "sym": "C_vt62B5A0::Flags_5A2640",
+     "name": "Flags_5A2640",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_0AC",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_AC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v10_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0ac",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Vac_AC",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_2b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s430",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_0AC",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 44,
+   "off": "0x0B0",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4ADF90",
+    "C_vt62B5A0": "0x5A2800"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4ADF90",
+     "stub": false,
+     "sym": "C_vt622368::M_4ADF90",
+     "name": "M_4ADF90",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A2800",
+     "stub": false,
+     "sym": "C_vt62B5A0::GetHelp_5A2800",
+     "name": "GetHelp_5A2800",
+     "state": "WIP"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_0B0",
+    "sig": "int (int, int, int, int, int, int *, int *) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_B0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v11_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0b0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_2c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s440",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_0B0",
+   "why": "static body",
+   "status": "declared"
+  },
+  {
+   "slot": 45,
+   "off": "0x0B4",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4ADFB0",
+    "C_vt62B5A0": "0x4ADFB0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4ADFB0",
+     "stub": false,
+     "sym": "C_vt622368::CmdMove_4ADFB0",
+     "name": "CmdMove_4ADFB0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdMove_4ADFB0",
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_B4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s45",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v11_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0b4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_45",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_2d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s450",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdMove_4ADFB0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 46,
+   "off": "0x0B8",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE030",
+    "C_vt62B5A0": "0x4AE030"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE030",
+     "stub": false,
+     "sym": "C_vt622368::CmdWork_4AE030",
+     "name": "CmdWork_4AE030",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdWork_4AE030",
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_B8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v11_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0b8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "i33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_2e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdWork_4AE030",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 47,
+   "off": "0x0BC",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE130",
+    "C_vt62B5A0": "0x59EC80"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE130",
+     "stub": false,
+     "sym": "C_vt622368::CmdOrder_4AE130",
+     "name": "CmdOrder_4AE130",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59EC80",
+     "stub": false,
+     "sym": "C_vt62B5A0::Build_59EC80",
+     "name": "Build_59EC80",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdOrder_4AE130",
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_BC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o5_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s47",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v11_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0bc",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sf7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_47",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_2f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V47",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdOrder_4AE130",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 48,
+   "off": "0x0C0",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE1C0",
+    "C_vt62B5A0": "0x4AE1C0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE1C0",
+     "stub": false,
+     "sym": "C_vt622368::CmdOrder_4AE1C0",
+     "name": "CmdOrder_4AE1C0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdOrder_4AE1C0",
+    "sig": "bool (int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_C0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v12_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0c0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s480",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdOrder_4AE1C0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 49,
+   "off": "0x0C4",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE200",
+    "C_vt62B5A0": "0x4AE200"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE200",
+     "stub": false,
+     "sym": "C_vt622368::CmdStop_4AE200",
+     "name": "CmdStop_4AE200",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdStop_4AE200",
+    "sig": "bool () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_C4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s49",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v12_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p29",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0c4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_49",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s490",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdStop_4AE200",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 50,
+   "off": "0x0C8",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE260",
+    "C_vt62B5A0": "0x4AE260"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE260",
+     "stub": false,
+     "sym": "C_vt622368::CmdCreate_4AE260",
+     "name": "CmdCreate_4AE260",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdCreate_4AE260",
+    "sig": "bool (int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_C8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s50",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v12_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0c8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_50",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V50",
+     "views": 1,
+     "sigs": {
+      "S622368Act2 * (int, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "CmdCreate_4AE260",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 51,
+   "off": "0x0CC",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE2B0",
+    "C_vt62B5A0": "0x4AE2B0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE2B0",
+     "stub": false,
+     "sym": "C_vt622368::CmdAddAttr_4AE2B0",
+     "name": "CmdAddAttr_4AE2B0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdAddAttr_4AE2B0",
+    "sig": "bool (int, float) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_CC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s51",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v12_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0cc",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_51",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f51_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdAddAttr_4AE2B0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 52,
+   "off": "0x0D0",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE2F0",
+    "C_vt62B5A0": "0x4AE2F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE2F0",
+     "stub": false,
+     "sym": "C_vt622368::M_4AE2F0",
+     "name": "M_4AE2F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AE2F0",
+    "sig": "bool (int, int, float) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_D0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s52",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v13_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0d0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_52",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f52_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AE2F0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 53,
+   "off": "0x0D4",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x547EE0",
+    "C_vt62B5A0": "0x547EE0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x547EE0",
+     "stub": false,
+     "sym": "C_vt61DA40::M_547EE0",
+     "name": "M_547EE0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_0D4",
+    "sig": "bool () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_D4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s53",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v13_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0d4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_53",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f53_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_0D4",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 54,
+   "off": "0x0D8",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE350",
+    "C_vt62B5A0": "0x4AE350"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE350",
+     "stub": false,
+     "sym": "C_vt622368::CmdResign_4AE350",
+     "name": "CmdResign_4AE350",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdResign_4AE350",
+    "sig": "bool (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_D8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s54",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v13_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s36",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0d8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_54",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_36",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Order_D8",
+     "views": 1,
+     "sigs": {
+      "bool (int, int)": 1
+     }
+    }
+   ],
+   "canonical": "CmdResign_4AE350",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 55,
+   "off": "0x0DC",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE390",
+    "C_vt62B5A0": "0x4AE390"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE390",
+     "stub": false,
+     "sym": "C_vt622368::Cmd10_4AE390",
+     "name": "Cmd10_4AE390",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd10_4AE390",
+    "sig": "bool (float, float, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_DC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o6_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s55",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v13_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0dc",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sg7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_55",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f55_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd10_4AE390",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 56,
+   "off": "0x0E0",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE410",
+    "C_vt62B5A0": "0x4AE410"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE410",
+     "stub": false,
+     "sym": "C_vt622368::CmdStance_4AE410",
+     "name": "CmdStance_4AE410",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdStance_4AE410",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_E0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s56",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v14_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0e0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_56",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f56_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdStance_4AE410",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 57,
+   "off": "0x0E4",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE480",
+    "C_vt62B5A0": "0x4AE480"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE480",
+     "stub": false,
+     "sym": "C_vt622368::CmdGuard_4AE480",
+     "name": "CmdGuard_4AE480",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdGuard_4AE480",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_E4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s57",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v14_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0e4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_57",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f57_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdGuard_4AE480",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 58,
+   "off": "0x0E8",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE4F0",
+    "C_vt62B5A0": "0x4AE4F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE4F0",
+     "stub": false,
+     "sym": "C_vt622368::CmdFollow_4AE4F0",
+     "name": "CmdFollow_4AE4F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdFollow_4AE4F0",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_E8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s58",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v14_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0e8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_58",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_3a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f58_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdFollow_4AE4F0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 59,
+   "off": "0x0EC",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE560",
+    "C_vt62B5A0": "0x4AE560"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE560",
+     "stub": false,
+     "sym": "C_vt622368::CmdPatrol_4AE560",
+     "name": "CmdPatrol_4AE560",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdPatrol_4AE560",
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_EC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s59",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v14_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0ec",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_59",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_3b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f59_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdPatrol_4AE560",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 60,
+   "off": "0x0F0",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE5E0",
+    "C_vt62B5A0": "0x4AE5E0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE5E0",
+     "stub": false,
+     "sym": "C_vt622368::Cmd16_4AE5E0",
+     "name": "Cmd16_4AE5E0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd16_4AE5E0",
+    "sig": "bool (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_F0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s60",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v15_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0f0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_60",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_3c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f60_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd16_4AE5E0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 61,
+   "off": "0x0F4",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE650",
+    "C_vt62B5A0": "0x4AE650"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE650",
+     "stub": false,
+     "sym": "C_vt622368::CmdFormation_4AE650",
+     "name": "CmdFormation_4AE650",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "CmdFormation_4AE650",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_F4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s61",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v15_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0f4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_61",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_3d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f61_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "CmdFormation_4AE650",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 62,
+   "off": "0x0F8",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE6C0",
+    "C_vt62B5A0": "0x4AE6C0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE6C0",
+     "stub": false,
+     "sym": "C_vt622368::Cmd18_4AE6C0",
+     "name": "Cmd18_4AE6C0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd18_4AE6C0",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_F8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s62",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v15_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p36",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0f8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "j33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_62",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_3e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f62_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd18_4AE6C0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 63,
+   "off": "0x0FC",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE730",
+    "C_vt62B5A0": "0x4AE730"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE730",
+     "stub": false,
+     "sym": "C_vt622368::Cmd19_4AE730",
+     "name": "Cmd19_4AE730",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd19_4AE730",
+    "sig": "bool (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_FC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o7_7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s63",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v15_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0fc",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "sh7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_63",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_3f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f63_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd19_4AE730",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 64,
+   "off": "0x100",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE790",
+    "C_vt62B5A0": "0x4AE790"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE790",
+     "stub": false,
+     "sym": "C_vt622368::Cmd1A_4AE790",
+     "name": "Cmd1A_4AE790",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd1A_4AE790",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_100",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s64",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v16_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p100",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_64",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f64_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd1A_4AE790",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 65,
+   "off": "0x104",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE760",
+    "C_vt62B5A0": "0x4AE760"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE760",
+     "stub": false,
+     "sym": "C_vt622368::Cmd1E_4AE760",
+     "name": "Cmd1E_4AE760",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd1E_4AE760",
+    "sig": "bool (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_104",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s65",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v16_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p104",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_65",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f65_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd1E_4AE760",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 66,
+   "off": "0x108",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE7B0",
+    "C_vt62B5A0": "0x4AE7B0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE7B0",
+     "stub": false,
+     "sym": "C_vt622368::Cmd1C_4AE7B0",
+     "name": "Cmd1C_4AE7B0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd1C_4AE7B0",
+    "sig": "bool (int, int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_108",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s66",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v16_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p3a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p108",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_66",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f66_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd1C_4AE7B0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 67,
+   "off": "0x10C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE7F0",
+    "C_vt62B5A0": "0x4AE7F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE7F0",
+     "stub": false,
+     "sym": "C_vt622368::Cmd1D_4AE7F0",
+     "name": "Cmd1D_4AE7F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Cmd1D_4AE7F0",
+    "sig": "bool (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_10C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s67",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v16_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p3b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p10c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_67",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f67_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd1D_4AE7F0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 68,
+   "off": "0x110",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE810",
+    "C_vt62B5A0": "0x5A0F60"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE810",
+     "stub": false,
+     "sym": "C_vt622368::Added_4AE810",
+     "name": "Added_4AE810",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A0F60",
+     "stub": false,
+     "sym": "C_vt62B5A0::AddObject_5A0F60",
+     "name": "AddObject_5A0F60",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Added_4AE810",
+    "sig": "int (void *, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_110",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s68",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v68",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V110",
+     "views": 1,
+     "sigs": {
+      "int (C_vt627094 *, int, int)": 1
+     }
+    },
+    {
+     "name": "p3c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p110",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_68",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f68_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Added_4AE810",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 69,
+   "off": "0x114",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE880",
+    "C_vt62B5A0": "0x5A1020"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE880",
+     "stub": false,
+     "sym": "C_vt622368::Removed_4AE880",
+     "name": "Removed_4AE880",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1020",
+     "stub": false,
+     "sym": "C_vt62B5A0::Remove_5A1020",
+     "name": "Remove_5A1020",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Removed_4AE880",
+    "sig": "void (void *, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_114",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s69",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v69",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V114",
+     "views": 1,
+     "sigs": {
+      "void (C_vt627094 *, int, int, int)": 1
+     }
+    },
+    {
+     "name": "p3d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p114",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_69",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_45",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f69_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Removed_4AE880",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 70,
+   "off": "0x118",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4378C0",
+    "C_vt62B5A0": "0x5A0EE0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4378C0",
+     "stub": true,
+     "sym": "C_pnl_edit::M_4378C0",
+     "name": "M_4378C0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A0EE0",
+     "stub": false,
+     "sym": "Log_5A0EE0",
+     "name": "Log_5A0EE0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_118",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "q_118",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "o9_6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s70",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "v70",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p3e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p118",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "si6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_70",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f70_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_118",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 71,
+   "off": "0x11C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE900",
+    "C_vt62B5A0": "0x5A19C0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE900",
+     "stub": false,
+     "sym": "C_vt622368::M_4AE900",
+     "name": "M_4AE900",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A19C0",
+     "stub": false,
+     "sym": "C_vt62B5A0::Notify_5A19C0",
+     "name": "Notify_5A19C0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "M_4AE900",
+    "sig": "void (int, int, int, int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "Notify_11C",
+     "views": 4,
+     "sigs": {
+      "void (int, int, int, int, int, int)": 4
+     }
+    },
+    {
+     "name": "V_11C",
+     "views": 2,
+     "sigs": {
+      "void (int, int, int, int, int, int)": 2
+     }
+    },
+    {
+     "name": "p3f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p11c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_71",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Event_11C",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, int)": 1
+     }
+    },
+    {
+     "name": "f71_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_4AE900",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 72,
+   "off": "0x120",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x5E2CC0",
+    "C_vt62B5A0": "0x5A1CF0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x5E2CC0",
+     "stub": true,
+     "sym": "C_vt61DF78::M_5E2CC0",
+     "name": "M_5E2CC0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1CF0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1CF0",
+     "name": "M_5A1CF0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_120",
+    "sig": "void (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "V_120",
+     "views": 1,
+     "sigs": {
+      "void (int, int)": 1
+     }
+    },
+    {
+     "name": "p40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p120",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_72",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f72_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_120",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 73,
+   "off": "0x124",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407B80",
+    "C_vt62B5A0": "0x5A1CD0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407B80",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407B80",
+     "name": "M_407B80",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1CD0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1CD0",
+     "name": "M_5A1CD0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_124",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p124",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_73",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_49",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f73_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_124",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 74,
+   "off": "0x128",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x5E2CC0",
+    "C_vt62B5A0": "0x5A1FC0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x5E2CC0",
+     "stub": true,
+     "sym": "C_vt61DF78::M_5E2CC0",
+     "name": "M_5E2CC0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1FC0",
+     "stub": false,
+     "sym": "C_vt62B5A0::Dump_5A1FC0",
+     "name": "Dump_5A1FC0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_128",
+    "sig": "void (void *, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p128",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_74",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_4a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "f74_",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_128",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 75,
+   "off": "0x12C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AE9A0",
+    "C_vt62B5A0": "0x5A2340"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AE9A0",
+     "stub": false,
+     "sym": "C_vt622368::NewScore_4AE9A0",
+     "name": "NewScore_4AE9A0",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A2340",
+     "stub": false,
+     "sym": "C_vt62B5A0::New84_5A2340",
+     "name": "New84_5A2340",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "NewScore_4AE9A0",
+    "sig": "void (int, int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p12c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_75",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_4b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "slot_075",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "NewScore_4AE9A0",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 76,
+   "off": "0x130",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x4AEA10",
+    "C_vt62B5A0": "0x5A23B0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x4AEA10",
+     "stub": false,
+     "sym": "C_vt622368::NewScore_4AEA10",
+     "name": "NewScore_4AEA10",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A23B0",
+     "stub": false,
+     "sym": "C_vt62B5A0::New84_5A23B0",
+     "name": "New84_5A23B0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "NewScore_4AEA10",
+    "sig": "void () __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p130",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_76",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_4c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "NewScore_4AEA10",
+   "why": "base implementation",
+   "status": "declared"
+  },
+  {
+   "slot": 77,
+   "off": "0x134",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407C50",
+    "C_vt62B5A0": "0x5A5190"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407C50",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407C50",
+     "name": "M_407C50",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A5190",
+     "stub": false,
+     "sym": "C_vt62B5A0::Inc_5A5190",
+     "name": "Inc_5A5190",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_134",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p45",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p134",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_77",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_4d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_134",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 78,
+   "off": "0x138",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407C50",
+    "C_vt62B5A0": "0x5A51E0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407C50",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407C50",
+     "name": "M_407C50",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A51E0",
+     "stub": false,
+     "sym": "C_vt62B5A0::Dec_5A51E0",
+     "name": "Dec_5A51E0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_138",
+    "sig": "void (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p138",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "k33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_78",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_4e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_138",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 79,
+   "off": "0x13C",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407B80",
+    "C_vt62B5A0": "0x407B80"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407B80",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407B80",
+     "name": "M_407B80",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_13C",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p47",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p13c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_79",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_4f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_13C",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 80,
+   "off": "0x140",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x5E2CC0",
+    "C_vt62B5A0": "0x5E2CC0"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x5E2CC0",
+     "stub": true,
+     "sym": "C_vt61DF78::M_5E2CC0",
+     "name": "M_5E2CC0",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_140",
+    "sig": "void (int, int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "p48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p140",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_80",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_50",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_140",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 81,
+   "off": "0x144",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407B80",
+    "C_vt62B5A0": "0x5A5230"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407B80",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407B80",
+     "name": "M_407B80",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A5230",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A5230",
+     "name": "M_5A5230",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_144",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "Vt_144",
+     "views": 1,
+     "sigs": {
+      "void (int)": 1
+     }
+    },
+    {
+     "name": "p144",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l02",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_81",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_51",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_144",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 82,
+   "off": "0x148",
+   "intro": "C_vt622368",
+   "source_class": "C_vt622368",
+   "entries": {
+    "C_vt622368": "0x407B80",
+    "C_vt62B5A0": "0x5A5270"
+   },
+   "impls": [
+    {
+     "level": "C_vt622368",
+     "addr": "0x407B80",
+     "stub": true,
+     "sym": "C_vt61CE24::M_407B80",
+     "name": "M_407B80",
+     "state": "MATCH"
+    },
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A5270",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A5270",
+     "name": "M_5A5270",
+     "state": "MATCH"
+    }
+   ],
+   "header": {
+    "class": "C_vt622368",
+    "name": "Slot_148",
+    "sig": "int (int) __attribute__((thiscall))"
+   },
+   "views": [
+    {
+     "name": "Vt_148",
+     "views": 1,
+     "sigs": {
+      "void (int)": 1
+     }
+    },
+    {
+     "name": "p148",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_82",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_52",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_148",
+   "why": "shared stub / other class",
+   "status": "declared"
+  },
+  {
+   "slot": 83,
+   "off": "0x14C",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x59F250"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x59F250",
+     "stub": false,
+     "sym": "C_vt62B5A0::Cmd_59F250",
+     "name": "Cmd_59F250",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p14c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_83",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_53",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Cmd_59F250",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 84,
+   "off": "0x150",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A10B0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A10B0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A10B0",
+     "name": "M_5A10B0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p150",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_84",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "VP_54",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A10B0",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 85,
+   "off": "0x154",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A10E0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A10E0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A10E0",
+     "name": "M_5A10E0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p154",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_85",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Goal_154",
+     "views": 1,
+     "sigs": {
+      "void (int)": 1
+     }
+    }
+   ],
+   "canonical": "M_5A10E0",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 86,
+   "off": "0x158",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A10F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A10F0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A10F0",
+     "name": "M_5A10F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p158",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_86",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A10F0",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 87,
+   "off": "0x15C",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1150"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1150",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1150",
+     "name": "M_5A1150",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p15c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_87",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A1150",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 88,
+   "off": "0x160",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A11B0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A11B0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A11B0",
+     "name": "M_5A11B0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p160",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_88",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A11B0",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 89,
+   "off": "0x164",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1210"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1210",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1210",
+     "name": "M_5A1210",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p164",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_89",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A1210",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 90,
+   "off": "0x168",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1240"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1240",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1240",
+     "name": "M_5A1240",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p168",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "l23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5A_90",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A1240",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 91,
+   "off": "0x16C",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A12C0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A12C0",
+     "stub": true,
+     "sym": "C_vt62B5A0::M_5A12C0",
+     "name": "M_5A12C0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "p16c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Refund_16C",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int)": 1
+     }
+    },
+    {
+     "name": "V5A_91",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_16C",
+   "why": "shared stub / other class",
+   "status": "missing"
+  },
+  {
+   "slot": 92,
+   "off": "0x170",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1270"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1270",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1270",
+     "name": "M_5A1270",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "Made_170",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int)": 1
+     }
+    },
+    {
+     "name": "V5A_92",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A1270",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 93,
+   "off": "0x174",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1290"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1290",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1290",
+     "name": "M_5A1290",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "V5A_93",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A1290",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 94,
+   "off": "0x178",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A12C0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A12C0",
+     "stub": true,
+     "sym": "C_vt62B5A0::M_5A12C0",
+     "name": "M_5A12C0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "V5A_94",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_178",
+   "why": "shared stub / other class",
+   "status": "missing"
+  },
+  {
+   "slot": 95,
+   "off": "0x17C",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A12D0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A12D0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A12D0",
+     "name": "M_5A12D0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "V5A_95",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A12D0",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 96,
+   "off": "0x180",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A12F0"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A12F0",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A12F0",
+     "name": "M_5A12F0",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "V5A_96",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "M_5A12F0",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 97,
+   "off": "0x184",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1310"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1310",
+     "stub": true,
+     "sym": "C_vt62B5A0::M_5A1310",
+     "name": "M_5A1310",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "V5A_97",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_184",
+   "why": "shared stub / other class",
+   "status": "missing"
+  },
+  {
+   "slot": 98,
+   "off": "0x188",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1310"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1310",
+     "stub": true,
+     "sym": "C_vt62B5A0::M_5A1310",
+     "name": "M_5A1310",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "V5A_98",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "Slot_188",
+   "why": "shared stub / other class",
+   "status": "missing"
+  },
+  {
+   "slot": 99,
+   "off": "0x18C",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A1D30"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A1D30",
+     "stub": false,
+     "sym": "C_vt62B5A0::M_5A1D30",
+     "name": "M_5A1D30",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [
+    {
+     "name": "Notify_18C",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int, int, int)": 1
+     }
+    }
+   ],
+   "canonical": "M_5A1D30",
+   "why": "base implementation",
+   "status": "missing"
+  },
+  {
+   "slot": 100,
+   "off": "0x190",
+   "intro": "C_vt62B5A0",
+   "source_class": "C_vt62B5A0",
+   "entries": {
+    "C_vt62B5A0": "0x5A4790"
+   },
+   "impls": [
+    {
+     "level": "C_vt62B5A0",
+     "addr": "0x5A4790",
+     "stub": false,
+     "sym": "C_vt61D890::M_5A4790",
+     "name": "M_5A4790",
+     "state": "MATCH"
+    }
+   ],
+   "header": null,
+   "views": [],
+   "canonical": "Slot_190",
+   "why": "shared stub / other class",
+   "status": "missing"
+  }
+ ]
+}
