@@ -9,7 +9,7 @@
 
 // Unit action 0x629458 (code 0x78, monument hold countdown): the generic
 // action layout (TActView, +0x2C countdown) plus its own +0x40..+0x45.
-class C_vt629458 : public TActView {
+class C_vt629458 : public C_vt61D2C0 {
 public:
     float f40;                    // +0x40 countdown start (default 2000)
     unsigned char b44;            // +0x44 1000 warning sent

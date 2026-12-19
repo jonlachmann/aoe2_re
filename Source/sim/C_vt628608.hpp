@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt628608 : public TActView {
+class C_vt628608 : public C_vt61D2C0 {
 public:
     C_vt628608* Init_541020(int a1, int a2);
     C_vt628608* Init_541050(int a1, int a2);

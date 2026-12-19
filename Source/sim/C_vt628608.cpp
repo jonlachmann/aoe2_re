@@ -8,7 +8,7 @@ C_vt628608* C_vt628608::Init_541020(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628608;
-    this->code_04 = 0x79;
+    this->actionType_04 = 0x79;
     return this;
 }
 
@@ -19,8 +19,8 @@ C_vt628608* C_vt628608::Init_541050(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;
-    this->code_04 = 0x79;
-    this->type_30 = a2;
+    this->actionType_04 = 0x79;
+    this->task_30 = (TMasterActEntry*)a2;
     return this;
 }
 
@@ -38,12 +38,12 @@ public:
 MATCH_FUNC(0x541080)
 void C_vt628608::Activate_541080(char a)
 {
-    SetState_5C(100);
-    U541080* u = ((U541080*)unit_08);
+    SetState_4015F0(100);
+    U541080* u = ((U541080*)actor_08);
     if (u->sel_36 & 1)
     {
         u->owner_0c->SelectRemove_4AD860((S622368Item*)u);
-        ((U541080*)unit_08)->sel_37 = 0;
+        ((U541080*)actor_08)->sel_37 = 0;
     }
 }
 #endif
@@ -53,10 +53,10 @@ void C_vt628608::SetState_5410B0(unsigned char v)
 {
     state_0c = v;
     if (v == 0x64) {
-        char* a = (char*)unit_08;
+        char* a = (char*)actor_08;
         char* b = *(char**)(a + 0xc);
         char* c = *(char**)(b + 0xa8);
-        *(int*)&timer_2c = *(int*)(c + 0x90);
+        *(int*)&timer_2C = *(int*)(c + 0x90);
     }
 }
 
@@ -73,37 +73,37 @@ char C_vt628608::Update_5410E0()
     switch (state_0c) {
     case 100:
     case 101: {
-        C_vt627428* u = (C_vt627428*)unit_08;
+        C_vt627428* u = (C_vt627428*)actor_08;
         if (!u->worker_num_4f) {
-            SetState_5C(0x66);
+            SetState_4015F0(0x66);
             break;
         }
         u->SetAttr_52B350(1000.0f, 0, 0);
         if (state_0c == 100) {
-            timer_2c -= ((U5410E0Player*)((C_vt627428*)unit_08)->owner_0c)->world_8c->dt_a8;
-            if (timer_2c <= 0.0f) {
-                ((C_vt627428*)unit_08)->M_531470(8);
-                SetState_5C(0x65);
+            timer_2C -= ((U5410E0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->dt_a8;
+            if (timer_2C <= 0.0f) {
+                ((C_vt627428*)actor_08)->M_531470(8);
+                SetState_4015F0(0x65);
             }
         }
         break;
     }
     case 102:
     case 103: {
-        C_vt627428* u = (C_vt627428*)unit_08;
+        C_vt627428* u = (C_vt627428*)actor_08;
         if (u->worker_num_4f > 0) {
-            SetState_5C(0x64);
+            SetState_4015F0(0x64);
             break;
         }
-        timer_2c -= ((U5410E0Player*)u->owner_0c)->world_8c->dt_a8;
-        if (timer_2c <= 0.0f) {
+        timer_2C -= ((U5410E0Player*)u->owner_0c)->world_8c->dt_a8;
+        if (timer_2C <= 0.0f) {
             if (state_0c == 0x66) {
                 u->M_531470(7);
-                SetState_5C(0x67);
+                SetState_4015F0(0x67);
                 break;
             }
             u->ZeroHp_74();
-            SetState_5C(1);
+            SetState_4015F0(1);
         }
         break;
     }

@@ -35,50 +35,6 @@ public:                           // app/T4058C0Target.hpp is its unit-side view
     void Prepend_405F00(void* a);
 };
 
+struct TMasterActEntry;           // ui/C_vt620C7C.hpp
 // engine: RGE_Action (base vtable 0x61D2C0)
-class TActView {
-public:
-    // RGE action base slots (base vtable 0x61D2C0, bodies 0x4095E0..0x409E40).
-    virtual void Destroy_00();    // +0x00 scalar deleting dtor
-    virtual void Setup_04();      // +0x04 0x4097C0 default fields
-    virtual void Load_08();       // +0x08 0x409660 read from a save file
-    virtual void NewList_0C();    // +0x0C 0x409810 new sub-action list
-    virtual void Relink_10();     // +0x10 0x409880 ids -> object pointers after load
-    virtual void Save_14();       // +0x14 0x4098D0
-    virtual void Type_18();       // +0x18 0x409A00 action type (+0x04)
-    virtual void Activate_1C(int a);                          // +0x1C (re)enter as first in stack
-    virtual void Validate_20();   // +0x20 0x409A40 drop dead targets
-    virtual void Validate2_24();  // +0x24 0x409A40
-    virtual void Update_28();     // +0x28
-    virtual void Stop_2C();       // +0x2C
-    virtual void MoveTo_30();     // +0x30 new target object / point
-    virtual void Work_34();       // +0x34 work on target object / point
-    virtual void s14(); virtual void s15();
-    virtual void RemapTask_40();  // +0x40 0x409BD0 task record changed with the unit type
-    virtual void RemapTask2_44(); // +0x44
-    virtual void StateName_48();  // +0x48 0x409CC0 state name string
-    virtual void GetTarget_4C();  // +0x4C 0x409E20 target looked up by id
-    virtual void GetTarget2_50(); // +0x50 0x409E40
-    virtual void SetTarget_54(C_vt61CE24* t);                   // +0x54
-    virtual void SetTarget2_58(C_vt61CE24* t);                  // +0x58
-    virtual void SetState_5C(int code);                       // +0x5C
-    short code_04;                // +0x04
-    short pad_06;
-    C_vt61CE24* unit_08;            // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    C_vt61CE24* target_10;          // +0x10
-    C_vt61CE24* target2_14;         // +0x14 (slot +0x58)
-    int target_id_18;             // +0x18 (-1: none)
-    int target2_id_1c;            // +0x1C (-1: none)
-    float x_20;                   // +0x20
-    float y_24;                   // +0x24
-    float z_28;                   // +0x28
-    float timer_2c;               // +0x2C
-    int type_30;                  // +0x30 (task / unit type, per action)
-    TActList* actions_34;         // +0x34
-    int f38;                      // +0x38
-    unsigned char b3c;            // +0x3C
-    unsigned char b3d;            // +0x3D
-    char pad_3e[2];
-};
+#include "app/C_vt61D2C0.hpp"   // folded: TActView

@@ -57,7 +57,7 @@ C_vt628998* C_vt628998::Init_544D80(int a1, int a2)
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_628998f;
     this->field_40 = a2;
-    this->code_04 = 0x7b;
+    this->actionType_04 = 0x7b;
     return this;
 }
 
@@ -89,13 +89,13 @@ void C_vt628998::Activate_544E20(char a)
 {
     if (!a)
         return;
-    TActRes* r = ((TActPlayer*)unit_08->owner_0c)->res_a8;
+    TActRes* r = ((TActPlayer*)actor_08->owner_0c)->res_a8;
     if (r->f[1] < g_6289f8) {
-        SetState_5C(0xd);
+        SetState_4015F0(0xd);
         return;
     }
     r->f[1] = r->f[1] - g_6289f8;
-    SetState_5C(6);
+    SetState_4015F0(6);
 }
 
 MATCH_FUNC(0x544E70)
@@ -103,10 +103,10 @@ void C_vt628998::SetState_544E70(unsigned char v)
 {
     state_0c = v;
     if (v == 6) {
-        char* a = (char*)unit_08;
+        char* a = (char*)actor_08;
         char* b = *(char**)(a + 0xc);
         char* c = *(char**)(b + 0xa8);
-        *(int*)&timer_2c = *(int*)(c + 0xf8);
+        *(int*)&timer_2C = *(int*)(c + 0xf8);
     }
 }
 
@@ -192,14 +192,14 @@ char C_vt628998::Update_544EA0()
 {
     switch (state_0c) {
     case 13:
-        SetState_5C(1);
+        SetState_4015F0(1);
         return 3;
     case 6: {
         float rate;
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            U544EA0Unit* u = (U544EA0Unit*)unit_08;
+            U544EA0Unit* u = (U544EA0Unit*)actor_08;
             rate = u->owner_0c->world_8c->dt_a8 * u->master_08->rate_104;
             float hp = u->master_08->hp_2a;
             if (hp > u->hp_30) {
@@ -209,17 +209,17 @@ char C_vt628998::Update_544EA0()
                 rate *= r;
             }
         }
-        timer_2c -= rate;
-        if (timer_2c <= 0.0f) {
-            U544EA0Unit* u = (U544EA0Unit*)unit_08;
+        timer_2C -= rate;
+        if (timer_2C <= 0.0f) {
+            U544EA0Unit* u = (U544EA0Unit*)actor_08;
             float v = 0.0f;
             if (u->res_4c == 4)
                 v = u->carry_44;
             u->Load_88(4, v + 5.0f);
-            ((U544EA0Unit*)unit_08)->Done_360();
-            ((U544EA0Unit*)unit_08)->owner_0c->AddAttr_78(4, 5.0f, 0);
-            SetState_5C(1);
-            U544EA0Player* p = ((U544EA0Unit*)unit_08)->owner_0c;
+            ((U544EA0Unit*)actor_08)->Done_360();
+            ((U544EA0Unit*)actor_08)->owner_0c->AddAttr_78(4, 5.0f, 0);
+            SetState_4015F0(1);
+            U544EA0Player* p = ((U544EA0Unit*)actor_08)->owner_0c;
             if (p->id_9c == p->world_8c->viewed_94)
                 g_6645c4->PlaySound_4222C0(0x13, 0, 0);
             return 1;
@@ -235,8 +235,8 @@ char C_vt628998::Update_544EA0()
 MATCH_FUNC(0x544FD0)
 int C_vt628998::Stop_544FD0()
 {
-    SetState_5C(1);
-    C544FD0* c = ((A544FD0*)unit_08)->field_c->field_a8;
+    SetState_4015F0(1);
+    C544FD0* c = ((A544FD0*)actor_08)->field_c->field_a8;
     float t = c->field_4;
     t += g_6289F8;
     c->field_4 = t;
@@ -252,9 +252,9 @@ void C_vt628998::Progress_545000(short* pct)
         *pct = 100;
         return;
     }
-    char* a = (char*)unit_08;
+    char* a = (char*)actor_08;
     char* b = *(char**)(a + 0xc);
     char* c = *(char**)(b + 0xa8);
     float t = *(float*)(c + 0xf8);
-    *pct = (short)((t - timer_2c) / t * 100.0f);
+    *pct = (short)((t - timer_2C) / t * 100.0f);
 }

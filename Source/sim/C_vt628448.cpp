@@ -8,7 +8,7 @@ C_vt628448* C_vt628448::Init_540750(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628448;
-    this->code_04 = 0x85;
+    this->actionType_04 = 0x85;
     return this;
 }
 
@@ -48,10 +48,10 @@ MATCH_FUNC(0x540800)
 void C_vt628448::Activate_540800(unsigned char unused)
 {
     (void)unused;
-    if (target_10 != 0)
-        SetState_5C(4);
+    if (((C_vt61CE24*)target_10) != 0)
+        SetState_4015F0(4);
     else
-        SetState_5C(0xd);
+        SetState_4015F0(0xd);
 }
 
 // 0x540820 — vtable +0x5C: store the state; 4 / 100 queue a 0x44 move-to-
@@ -110,32 +110,32 @@ public:
 MATCH_FUNC(0x540820)
 void C_vt628448::SetState_540820(unsigned char s)
 {
-    actions_34->Clear_4058C0();
+    ((TActList*)subActions_34)->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 4: {
-        T540820Move* a = new T540820Move(unit_08, target_10, 2.0f, Get_540BD0());
+        T540820Move* a = new T540820Move(actor_08, ((C_vt61CE24*)target_10), 2.0f, Get_540BD0());
         if (!a) {
-            SetState_5C(0xd);
+            SetState_4015F0(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->Prepend_405F00(a);
+        ((TActList*)subActions_34)->Prepend_405F00(a);
         break;
     }
     case 6:
-        ((T540820Obj*)unit_08)->Take_338((T540820Obj*)target_10, (T540820Obj*)unit_08);
-        SetState_5C(1);
-        ((T540820Obj*)unit_08)->Face_AC((T540820Obj*)target_10, ((T540820Obj*)target_10)->x_38, ((T540820Obj*)target_10)->y_3c, ((T540820Obj*)target_10)->z_40);
+        ((T540820Obj*)actor_08)->Take_338((T540820Obj*)target_10, (T540820Obj*)actor_08);
+        SetState_4015F0(1);
+        ((T540820Obj*)actor_08)->Face_AC((T540820Obj*)target_10, ((T540820Obj*)target_10)->x_38, ((T540820Obj*)target_10)->y_3c, ((T540820Obj*)target_10)->z_40);
         break;
     case 100: {
-        T540820Move* a = new T540820Move(unit_08, target_10, 0, Get_540BE0());
+        T540820Move* a = new T540820Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_540BE0());
         if (!a) {
-            SetState_5C(0xd);
+            SetState_4015F0(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->Prepend_405F00(a);
+        ((TActList*)subActions_34)->Prepend_405F00(a);
         break;
     }
     }
@@ -155,61 +155,61 @@ class T5409A0Obj { public: char pad_00[0x0c]; T5409A0Player* owner_0c; char pad_
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()
 {
-    if (target_id_18 != -1 && !((T5409A0Obj*)unit_08)->owner_0c->world_8c->Get_5EA420(target_id_18))
-        SetTarget_54(0);
+    if (targetId_18 != -1 && !((T5409A0Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18))
+        SetTarget_402960(0);
     if (target_10 && ((T5409A0Obj*)target_10)->state_48 >= 7)
-        SetTarget_54(0);
+        SetTarget_402960(0);
     switch (state_0c) {
     case 4:
-        if (timer_2c < 0.0) {
-            timer_2c += ((T5409A0Obj*)unit_08)->owner_0c->world_8c->dt_a8;
-            if (timer_2c > 0.0) {
-                timer_2c = 0;
+        if (timer_2C < 0.0) {
+            timer_2C += ((T5409A0Obj*)actor_08)->owner_0c->world_8c->dt_a8;
+            if (timer_2C > 0.0) {
+                timer_2C = 0;
                 if (target_10)
-                    SetState_5C(4);
+                    SetState_4015F0(4);
                 else
-                    SetState_5C(0xd);
+                    SetState_4015F0(0xd);
             }
         } else {
-            switch (actions_34->Status_10()) {
+            switch (((TActList*)subActions_34)->Status_10()) {
             case 3:
             case 4:
-                timer_2c = -0.5f;
+                timer_2C = -0.5f;
                 break;
             case 5:
-                SetTarget_54(0);
-                SetState_5C(0xd);
+                SetTarget_402960(0);
+                SetState_4015F0(0xd);
                 break;
             case 1:
             case 2:
-                SetState_5C(100);
+                SetState_4015F0(100);
                 break;
             }
         }
         break;
     case 100:
-        if (timer_2c < 0.0) {
-            timer_2c += ((T5409A0Obj*)unit_08)->owner_0c->world_8c->dt_a8;
-            if (timer_2c > 0.0) {
-                timer_2c = 0;
+        if (timer_2C < 0.0) {
+            timer_2C += ((T5409A0Obj*)actor_08)->owner_0c->world_8c->dt_a8;
+            if (timer_2C > 0.0) {
+                timer_2C = 0;
                 if (target_10)
-                    SetState_5C(100);
+                    SetState_4015F0(100);
                 else
-                    SetState_5C(0xd);
+                    SetState_4015F0(0xd);
             }
         } else {
-            switch (actions_34->Status_10()) {
+            switch (((TActList*)subActions_34)->Status_10()) {
             case 3:
             case 4:
-                timer_2c = -0.5f;
+                timer_2C = -0.5f;
                 break;
             case 5:
-                SetTarget_54(0);
-                SetState_5C(0xd);
+                SetTarget_402960(0);
+                SetState_4015F0(0xd);
                 break;
             case 1:
             case 2:
-                SetState_5C(6);
+                SetState_4015F0(6);
                 break;
             }
         }
@@ -226,7 +226,7 @@ char C_vt628448::Update_5409A0()
 MATCH_FUNC(0x540BD0)
 int C_vt628448::Get_540BD0()
 {
-    int* p = *(int**)((char*)unit_08 + 8);
+    int* p = *(int**)((char*)actor_08 + 8);
     return *(int*)((char*)p + 0xc8);
 }
 
@@ -234,7 +234,7 @@ int C_vt628448::Get_540BD0()
 MATCH_FUNC(0x540BE0)
 int C_vt628448::Get_540BE0()
 {
-    int* v1 = (int*)this->unit_08;
+    int* v1 = (int*)this->actor_08;
     int* v2 = *(int**)((char*)v1 + 8);
     int v3 = *(int*)((char*)v2 + 428);
     if (v3 >= 0) {

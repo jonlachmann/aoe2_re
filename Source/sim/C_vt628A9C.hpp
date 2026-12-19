@@ -7,7 +7,7 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt628A9C : public TActView {
+class C_vt628A9C : public C_vt61D2C0 {
 public:
     void Activate_547370(int unused);
     C_vt628A9C* D_546280(int flags);   // 0x546280 scalar deleting dtor

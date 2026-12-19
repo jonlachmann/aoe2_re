@@ -31,7 +31,7 @@ public:
 };
 
 class U628D40Obj;   // drop-site view (sim/C_vt628D40.cpp)
-class C_vt628D40 : public TActView {
+class C_vt628D40 : public C_vt61D2C0 {
 public:
     // +0x30 (type_30) = T628D40Target*, +0x08 (unit_08) = T628D40Unit*
     int f40;                      // +0x40 target record id (-1: none)

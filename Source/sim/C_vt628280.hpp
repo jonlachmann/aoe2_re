@@ -9,7 +9,7 @@
 #include "sim/TActionView.hpp"
 
 class C_vt61CE24;   // the unit / drop site (TActUnit + carried resource), sim/C_vt628280.cpp
-class C_vt628280 : public TActView {
+class C_vt628280 : public C_vt61D2C0 {
 public:
     C_vt628280* Init_53E820(int a1, int a2);
     C_vt628280* D_53E850(int flags);   // 0x53E850 scalar deleting dtor

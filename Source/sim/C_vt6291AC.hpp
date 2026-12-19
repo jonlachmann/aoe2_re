@@ -14,7 +14,7 @@ class U6291ACObj;   // TU-local object view in sim/C_vt6291AC.cpp
 
 // Unit action 0x6291AC (code 0x6F, gather/carry): the generic action layout
 // (TActView) plus its own +0x40..+0x50.
-class C_vt6291AC : public TActView {
+class C_vt6291AC : public C_vt61D2C0 {
 public:
     float field_40;               // +0x40 pickup point (saves >= 10.07)
     float field_44;               // +0x44

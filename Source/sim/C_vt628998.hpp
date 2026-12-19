@@ -23,7 +23,7 @@ struct A544FD0 {
 };
 
 class U544EA0Unit;   // the worked unit view (sim/C_vt628998.cpp)
-class C_vt628998 : public TActView {
+class C_vt628998 : public C_vt61D2C0 {
 public:
     // +0x08 unit_08: the unit (chains through +0x0C player -> +0xA8 attributes)
     // +0x2C timer_2c: job time left (from attribute +0xF8)

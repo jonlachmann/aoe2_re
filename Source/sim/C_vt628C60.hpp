@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt628C60 : public TActView {
+class C_vt628C60 : public C_vt61D2C0 {
 public:
     C_vt628C60* D_547220(int flags);   // 0x547220 scalar deleting dtor (slot 0)
     void SetState_547380(unsigned char s);       // slot +0x5C

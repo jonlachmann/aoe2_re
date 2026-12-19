@@ -11,7 +11,7 @@ struct T628F04Res {               // the worked resource (+0x194 user count)
     unsigned char users_194;      // +0x194
 };
 
-class C_vt628F04 : public TActView {
+class C_vt628F04 : public C_vt61D2C0 {
 public:
     unsigned char b40;            // +0x40 dock spot claim (target +0x134)
     char pad_41[0x3];

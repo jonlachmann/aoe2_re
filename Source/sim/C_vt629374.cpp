@@ -131,53 +131,53 @@ public:
 MATCH_FUNC(0x54C850)
 void C_vt629374::SetState_54C850(unsigned char s)
 {
-    actions_34->Clear_4058C0();
+    ((TActList*)subActions_34)->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:
-        SetTarget_54((C_vt61CE24*)((T54C850Unit*)unit_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)unit_08)->x_38, ((T54C850Unit*)unit_08)->y_3c, 1, 2, ((T54C850Unit*)unit_08)));
+        SetTarget_402960((C_vt61CE24*)((T54C850Unit*)actor_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)actor_08)->x_38, ((T54C850Unit*)actor_08)->y_3c, 1, 2, ((T54C850Unit*)actor_08)));
         if (target_10) {
-            SetState_5C(4);
+            SetState_4015F0(4);
             return;
         }
-        SetState_5C(2);
+        SetState_4015F0(2);
         return;
     case 2:
-        ((T54C850Unit*)unit_08)->SetTask_40(((T54C850Unit*)unit_08)->master_08->task_18);
-        SetTarget_54(0);
-        SetTarget2_58(0);
-        x_20 = -1.0f;
-        y_24 = -1.0f;
-        z_28 = -1.0f;
+        ((T54C850Unit*)actor_08)->SetTask_40(((T54C850Unit*)actor_08)->master_08->task_18);
+        SetTarget_402960(0);
+        SetTarget2_409B50(0);
+        targetX_20 = -1.0f;
+        targetY_24 = -1.0f;
+        targetZ_28 = -1.0f;
         return;
     case 11: {
-        T54C850Move3* a = new T54C850Move3(((T54C850Unit*)unit_08), x_20, y_24, z_28, 0, 0);
+        T54C850Move3* a = new T54C850Move3(((T54C850Unit*)actor_08), targetX_20, targetY_24, targetZ_28, 0, 0);
         if (!a) {
-            SetState_5C(0xd);
+            SetState_4015F0(0xd);
             return;
         }
         a->SetByte_409E10(1);
-        actions_34->Prepend_405F00(a);
+        ((TActList*)subActions_34)->Prepend_405F00(a);
         return;
     }
     case 4: {
         if (target_10) {
-            x_20 = target_10->world_x_38;
-            y_24 = target_10->world_y_3c;
-            z_28 = target_10->world_z_40;
+            targetX_20 = ((C_vt61CE24*)target_10)->world_x_38;
+            targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
+            targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
         }
-        T54C850Move* a = new T54C850Move(((T54C850Unit*)unit_08), (T54C850Unit*)target_10, 0, 0);
+        T54C850Move* a = new T54C850Move(((T54C850Unit*)actor_08), (T54C850Unit*)target_10, 0, 0);
         if (!a) {
-            SetState_5C(0xd);
+            SetState_4015F0(0xd);
             return;
         }
-        actions_34->Prepend_405F00(a);
+        ((TActList*)subActions_34)->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
     case 1:
     case 13:
-        ((T54C850Unit*)unit_08)->SetTask_40(((T54C850Unit*)unit_08)->master_08->task_18);
+        ((T54C850Unit*)actor_08)->SetTask_40(((T54C850Unit*)actor_08)->master_08->task_18);
         return;
     }
 }

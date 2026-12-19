@@ -103,7 +103,7 @@ MATCH_FUNC(0x54CF90)
 void C_vt629458::Activate_54CF90(unsigned char v)
 {
     if (v != 0)
-        SetState_5C(2);
+        SetState_4015F0(2);
 }
 
 // 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
@@ -154,25 +154,25 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
         T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
-            if (i != ((U54CFB0*)unit_08)->owner_0c->f9c) {
-                ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
-                ((U54CFB0*)unit_08)->Vis_F0(players[i], 0, -1, 0);
+            if (i != ((U54CFB0*)actor_08)->owner_0c->f9c) {
+                ((U54CFB0*)actor_08)->Unvis_F4(players[i], 1, -1, 0);
+                ((U54CFB0*)actor_08)->Vis_F0(players[i], 0, -1, 0);
             }
         }
         if (!((C_TribeWorld*)g_6645c4->world_41C)->field_200)
-            g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40);
-        g_6645c4->Notify_40(0x6d, ((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40,
-                            ((U54CFB0*)unit_08)->field_04, 0);
+            g_6645c4->SetBound_422260(((U54CFB0*)actor_08)->owner_0c->f9c, (int)f40);
+        g_6645c4->Notify_40(0x6d, ((U54CFB0*)actor_08)->owner_0c->f9c, (int)f40,
+                            ((U54CFB0*)actor_08)->field_04, 0);
         break;
     }
     case 6: {
         T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
-            if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
-                ((U54CFB0*)unit_08)->Vis_F0(players[i], 1, -1, 0);
-        g_6645c4->Notify_40(0x6c, ((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40,
-                            ((U54CFB0*)unit_08)->field_04, 0);
+            if (i != ((U54CFB0*)actor_08)->owner_0c->f9c)
+                ((U54CFB0*)actor_08)->Vis_F0(players[i], 1, -1, 0);
+        g_6645c4->Notify_40(0x6c, ((U54CFB0*)actor_08)->owner_0c->f9c, (int)f40,
+                            ((U54CFB0*)actor_08)->field_04, 0);
         break;
     }
     }
@@ -186,44 +186,44 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
 MATCH_FUNC(0x54D120)
 char C_vt629458::Update_54D120()
 {
-    U54CFB0* u = (U54CFB0*)unit_08;
+    U54CFB0* u = (U54CFB0*)actor_08;
     if (((P54D120*)u->owner_0c)->bA2)
         u->Update_74();
     switch (state_0c) {
     case 7:
-        if (timer_2c > 0.0f) {
-            U54CFB0* v = (U54CFB0*)unit_08;
-            timer_2c = timer_2c - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
-            if (timer_2c < 0.0f)
-                timer_2c = 0.0f;
+        if (timer_2C > 0.0f) {
+            U54CFB0* v = (U54CFB0*)actor_08;
+            timer_2C = timer_2C - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
+            if (timer_2C < 0.0f)
+                timer_2C = 0.0f;
             if (((C_TribeWorld*)g_6645c4->world_41C)->field_200)
                 break;
-            g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)timer_2c);
-            if (timer_2c == 0.0f) {
-                ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->M_4ACBC0();
+            g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)timer_2C);
+            if (timer_2C == 0.0f) {
+                ((P54D120*)((U54CFB0*)actor_08)->owner_0c)->M_4ACBC0();
                 g_6645c4->world_41C->game_over_2a = 100;
                 return 0;
             }
-            int t = (int)timer_2c;
+            int t = (int)timer_2C;
             if (t < 1000 && !b44) {
-                g_6645c4->Notify_40(0x82, ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->id_9c, 1000,
-                                    ((U54CFB0*)unit_08)->field_04, 0);
+                g_6645c4->Notify_40(0x82, ((P54D120*)((U54CFB0*)actor_08)->owner_0c)->id_9c, 1000,
+                                    ((U54CFB0*)actor_08)->field_04, 0);
                 b44 = 1;
             }
             if (t < 500 && !b45) {
-                g_6645c4->Notify_40(0x83, ((P54D120*)((U54CFB0*)unit_08)->owner_0c)->id_9c, 500,
-                                    ((U54CFB0*)unit_08)->field_04, 0);
+                g_6645c4->Notify_40(0x83, ((P54D120*)((U54CFB0*)actor_08)->owner_0c)->id_9c, 500,
+                                    ((U54CFB0*)actor_08)->field_04, 0);
                 b45 = 1;
             }
         }
         break;
     case 6:
-        if (((U54CFB0*)unit_08)->state_48 == 2)
-            SetState_5C(7);
+        if (((U54CFB0*)actor_08)->state_48 == 2)
+            SetState_4015F0(7);
         break;
     case 2:
-        if (!((U54CFB0*)unit_08)->b21d)
-            SetState_5C(6);
+        if (!((U54CFB0*)actor_08)->b21d)
+            SetState_4015F0(6);
         break;
     }
     return 0;

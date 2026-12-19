@@ -7,7 +7,7 @@
 #include "sim/TActionView.hpp"
 
 class T53E790Obj;   // TU-local view in sim/C_vt62819C.cpp (the worked target)
-class C_vt62819C : public TActView {
+class C_vt62819C : public C_vt61D2C0 {
 public:
     int f40;                      // +0x40 1: counted in the target's +0x194 workers
     C_vt62819C* D_53D8E0(int flags);   // 0x53D8E0 scalar deleting dtor (slot 0)
