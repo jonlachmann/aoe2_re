@@ -80,31 +80,16 @@ public:
     virtual void Td0(T402AF0Unit* u);                       // +0xD0
 };
 
-class C_vt61C62C {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt61C62C_Base
+class C_vt61C62C : public C_vt61D2C0 {
 public:
-    virtual void V_000(); virtual void V_004(); virtual void V_008(); virtual void V_00C(); virtual void V_010(); virtual void V_014();
-    virtual void V_018(); virtual void M_402A00(char a1); virtual void V_020(); virtual void V_024(); virtual void V_028(); virtual void V_02C();
-    virtual void V_030(); virtual void V_034(); virtual void V_038(); virtual void V_03C(); virtual void V_040(); virtual void V_044();
-    virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void M_409AD0(T402AF0Unit* t); virtual void V_058(); virtual void M_402A40(unsigned char state);
+    void M_402A00(char a1);   // slot body (the slot is the base's)
+    void M_409AD0(T402AF0Unit* t);   // slot body (the slot is the base's)
+    void M_402A40(unsigned char state);   // slot body (the slot is the base's)
     char Update_402AF0();         // slot +0x28
     int M_409A10();
     void M_409CB0(int a, int b, int c);
 
-    short code_04;                // +0x04
-    short pad_06;
-    T402AF0Unit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0c
-    char pad_0d[3];
-    T402AF0Unit* old_target_10;   // +0x10
-    char pad_14[4];
-    int old_target_id_18;         // +0x18
-    char pad_1c[4];
-    float x_20, y_24, z_28;       // +0x20
-    float timer_2c;               // +0x2c
-    T402AF0Target* target_30;     // +0x30
-    T402AF0List* list_34;         // +0x34
-    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
-    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     C_vt61C62C* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
     C_vt61C62C* Init_402990(int a1, int a2);
     C_vt61C62C* Init_4029C0(int a1, int a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)

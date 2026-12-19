@@ -76,30 +76,15 @@ public:
 
 struct E407A00;   // TU-local view in app/C_vt61CD2C.cpp
 struct M407A00;   // TU-local view in app/C_vt61CD2C.cpp
-class C_vt61CD2C {
+class TWorldSprite;   // engine-late/C_vt62D238.cpp
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt61CD2C_Base
+class C_vt61CD2C : public C_vt61D2C0 {
 public:
-    virtual void V_000(); virtual void V_004(); virtual void V_008(); virtual void V_00C(); virtual void V_010(); virtual void V_014();
-    virtual void V_018(); virtual void Arrive_407570(int a); virtual void V_020(); virtual void V_024(); virtual void V_028(); virtual void V_02C();
-    virtual void V_030(); virtual void V_034(); virtual void V_038(); virtual void V_03C(); virtual void V_040(); virtual void V_044();
-    virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void V_54(int a); virtual void V_58(int a); virtual void SetState_4075D0(int s);
+    void Arrive_407570(int a);   // slot body (the slot is the base's)
+    void SetState_4075D0(int s);   // slot body (the slot is the base's)
     char Update_407650();
     int M_4079B0();               // body: C_vt61CE24::M_4079B0 (same object)
 
-    short type_04;                // +4
-    char pad_6[0x2];
-    T407650Unit* unit_08;        // +0x08
-    unsigned char state_0c;      // +0x0c
-    char pad_0d[3];
-    T407650Obj* target_10;       // +0x10
-    char pad_14[4];
-    int target_18;               // +0x18
-    int target_1c;               // +0x1c
-    float x_20, y_24, z_28;      // +0x20
-    char pad_2c[0xc];
-    int field_38;                // +0x38
-    char flag_3c;                // +0x3c
-    char flag_3d;                // +0x3d
-    char pad_3e[2];
     float range_40;              // +0x40
     C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
     C_vt61CD2C* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);

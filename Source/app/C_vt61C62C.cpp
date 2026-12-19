@@ -8,7 +8,7 @@ C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
 {
     ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C62C;
-    this->code_04 = 0xa;
+    this->actionType_04 = 0xa;
     return this;
 }
 
@@ -18,12 +18,12 @@ MATCH_FUNC(0x4029C0)
 C_vt61C62C* C_vt61C62C::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->target_30 = (T402AF0Target*)a2;
+    this->task_30 = (TMasterActEntry*)((T402AF0Target*)a2);
     *(void**)this = &g_vt_61C62Cf;
-    this->code_04 = 0xa;
-    *(int*)&this->x_20 = a3;
-    *(int*)&this->y_24 = a4;
-    *(int*)&this->z_28 = a5;
+    this->actionType_04 = 0xa;
+    *(int*)&this->targetX_20 = a3;
+    *(int*)&this->targetY_24 = a4;
+    *(int*)&this->targetZ_28 = a5;
     return this;
 }
 
@@ -36,12 +36,12 @@ void C_vt61C62C::M_402A00(char a1)
 {
     if (a1)
     {
-        T402AF0Unit* u = unit_08;
+        T402AF0Unit* u = ((T402AF0Unit*)actor_08);
         ((T402AUnitVt*)u)->U_38(u->f38_38, u->f3c_3c, 9.0f);
-        M_402A40(3);
+        SetState_4015F0(3);
     }
     else
-        M_402A40(3);
+        SetState_4015F0(3);
 }
 
 // 0x402A40 — slot +0x5C: set the state byte; in states 4/2 roll a 5..10 timer
@@ -55,23 +55,23 @@ void C_vt61C62C::M_402A40(unsigned char state)
     switch (state)
     {
     case 6:
-        timer_2c = (float)(rand_5FCA45() * 10 / 32767 + 5);
-        v = target_30->f38_38;
+        timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
+        v = ((T402AF0Target*)task_30)->f38_38;
         if (v)
-            ((T402AUnitVt*)unit_08)->U_40(v);
+            ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)unit_08)->U_40(*(int*)(*(int*)((char*)unit_08 + 8) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(*(int*)((char*)actor_08 + 8) + 0x18));
         break;
     case 4:
-        timer_2c = (float)(rand_5FCA45() * 10 / 32767 + 5);
-        v = target_30->f34_34;
+        timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
+        v = ((T402AF0Target*)task_30)->f34_34;
         if (v)
-            ((T402AUnitVt*)unit_08)->U_40(v);
+            ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)unit_08)->U_40(*(int*)(*(int*)((char*)unit_08 + 8) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(*(int*)((char*)actor_08 + 8) + 0x18));
         break;
     default:
-        list_34->Clear_4058C0();
+        ((T402AF0List*)subActions_34)->Clear_4058C0();
         return;
     }
 }
@@ -81,54 +81,54 @@ void C_vt61C62C::M_402A40(unsigned char state)
 MATCH_FUNC(0x402AF0)
 char C_vt61C62C::Update_402AF0()
 {
-    if (timer_2c > 0.0)
-        timer_2c -= unit_08->owner_0c->world_8c->dt_a8;
+    if (timer_2C > 0.0)
+        timer_2C -= ((T402AF0Unit*)actor_08)->owner_0c->world_8c->dt_a8;
 
     switch (state_0c)
     {
     case 4:
-        if (timer_2c <= 0.0)
-            M_402A40(6);
-        switch (list_34->State_10())
+        if (timer_2C <= 0.0)
+            SetState_4015F0(6);
+        switch (((T402AF0List*)subActions_34)->State_10())
         {
         case 1:
         case 3:
-            M_402A40(3);
+            SetState_4015F0(3);
             return 0;
         }
         break;
     case 6:
-        if (timer_2c <= 0.0)
-            M_402A40(4);
-        switch (list_34->State_10())
+        if (timer_2C <= 0.0)
+            SetState_4015F0(4);
+        switch (((T402AF0List*)subActions_34)->State_10())
         {
         case 1:
-            M_402A40(3);
+            SetState_4015F0(3);
             break;
         }
         break;
     case 3:
     {
-        T402AF0Map* map = unit_08->owner_0c->world_8c->map_34;
-        x_20 = (float)(rand_5FCA45() * map->w_08 / 32767);
-        y_24 = (float)(rand_5FCA45() * map->h_0c / 32767);
-        z_28 = unit_08->z_40;
-        if (x_20 <= 0.0f)
-            x_20 = 1.0f;
-        if (x_20 > (float)(map->w_08 - 1))
-            x_20 = (float)(map->w_08 - 1);
-        if (y_24 <= 0.0f)
-            y_24 = 1.0f;
-        if (y_24 > (float)(map->h_0c - 1))
-            y_24 = (float)(map->h_0c - 1);
-        T402AF0Move* m = new T402AF0Move(unit_08, x_20, y_24, z_28, target_30->field_24, unit_08->field_10);
+        T402AF0Map* map = ((T402AF0Unit*)actor_08)->owner_0c->world_8c->map_34;
+        targetX_20 = (float)(rand_5FCA45() * map->w_08 / 32767);
+        targetY_24 = (float)(rand_5FCA45() * map->h_0c / 32767);
+        targetZ_28 = ((T402AF0Unit*)actor_08)->z_40;
+        if (targetX_20 <= 0.0f)
+            targetX_20 = 1.0f;
+        if (targetX_20 > (float)(map->w_08 - 1))
+            targetX_20 = (float)(map->w_08 - 1);
+        if (targetY_24 <= 0.0f)
+            targetY_24 = 1.0f;
+        if (targetY_24 > (float)(map->h_0c - 1))
+            targetY_24 = (float)(map->h_0c - 1);
+        T402AF0Move* m = new T402AF0Move(((T402AF0Unit*)actor_08), targetX_20, targetY_24, targetZ_28, ((T402AF0Target*)task_30)->field_24, ((T402AF0Unit*)actor_08)->field_10);
         if (m == 0)
         {
-            M_402A40(3);
+            SetState_4015F0(3);
             return 0;
         }
-        list_34->Prepend_405F00(m);
-        M_402A40(4);
+        ((T402AF0List*)subActions_34)->Prepend_405F00(m);
+        SetState_4015F0(4);
         break;
     }
     case 1:
@@ -158,23 +158,23 @@ C_vt61C62C* C_vt61C62C::D_403DC0(int flags)
 MATCH_FUNC(0x409AD0)
 void C_vt61C62C::M_409AD0(T402AF0Unit* t)
 {
-    if (old_target_10 && old_target_10 != t)
+    if (target_10 && ((T402AF0Unit*)target_10) != t)
     {
-        T402AF0Ref* found = unit_08->owner_0c->world_8c->Find_5EA420(old_target_id_18);
+        T402AF0Ref* found = ((T402AF0Unit*)actor_08)->owner_0c->world_8c->Find_5EA420(targetId_18);
         if (found)
-            ((T409AD0Target*)found)->Td0(unit_08);
+            ((T409AD0Target*)found)->Td0(((T402AF0Unit*)actor_08));
     }
-    if (old_target_10 != t)
+    if (((T402AF0Unit*)target_10) != t)
     {
-        old_target_10 = t;
+        target_10 = (C_vt627094*)(t);
         if (t)
         {
-            old_target_id_18 = *(int*)((char*)t + 4);
-            ((T409AD0Target*)t)->Tcc(unit_08, this->code_04, 0);
+            targetId_18 = *(int*)((char*)t + 4);
+            ((T409AD0Target*)t)->Tcc(((T402AF0Unit*)actor_08), this->actionType_04, 0);
         }
         else
         {
-            old_target_id_18 = -1;
+            targetId_18 = -1;
         }
     }
 }

@@ -59,21 +59,21 @@ MATCH_FUNC(0x4073F0)
 C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->x_20 = a2;
+    this->targetX_20 = a2;
     *(void**)this = &g_vt_61CD2Cf;
-    this->type_04 = 1;
-    this->y_24 = a3;
-    this->z_28 = a4;
+    this->actionType_04 = 1;
+    this->targetY_24 = a3;
+    this->targetZ_28 = a4;
     this->range_40 = a5;
-    this->field_38 = a6;
+    this->sprite_38 = (TWorldSprite*)a6;
     if (a6 == 0)
     {
-        int p = *(int*)((char*)(*(void **)&this->unit_08) + 8);
+        int p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
         int c = *(int*)((char*)p + 0xc8);
         if (c == 0)
-            this->field_38 = *(int*)((char*)p + 0x18);
+            this->sprite_38 = *(TWorldSprite**)((char*)p + 0x18);
         else
-            this->field_38 = c;
+            this->sprite_38 = (TWorldSprite*)c;
     }
     return this;
 }
@@ -147,12 +147,12 @@ C_vt61CD2C_407510::~C_vt61CD2C_407510()
 MATCH_FUNC(0x407570)
 void C_vt61CD2C::Arrive_407570(int a)
 {
-    if (unit_08->Dist_52B460(target_10) <= 0.01f)
-        SetState_4075D0(1);
-    else if (unit_08->Speed_118() == 0.0f)
-        SetState_4075D0(13);
+    if (((T407650Unit*)actor_08)->Dist_52B460(((T407650Obj*)target_10)) <= 0.01f)
+        SetState_4015F0(1);
+    else if (((T407650Unit*)actor_08)->Speed_118() == 0.0f)
+        SetState_4015F0(13);
     else
-        SetState_4075D0(3);
+        SetState_4015F0(3);
 }
 
 // 0x4075D0 — slot +0x5C: set the action state and kick off its side effects.
@@ -163,14 +163,14 @@ void C_vt61CD2C::SetState_4075D0(int s)
     switch (state_0c)
     {
     case 4:
-        unit_08->Do_040(field_38);
-        V_028();
+        ((T407650Unit*)actor_08)->Do_040((int)sprite_38);
+        Update_401930();
         break;
     case 1:
     case 13:
     case 14:
-        if (flag_3c == 0)
-            unit_08->Do_040(unit_08->master_08->field_18);
+        if (field_3c == 0)
+            ((T407650Unit*)actor_08)->Do_040(((T407650Unit*)actor_08)->master_08->field_18);
         break;
     }
 }
@@ -187,51 +187,51 @@ void C_vt61CD2C::SetState_4075D0(int s)
 MATCH_FUNC(0x407650)
 char C_vt61CD2C::Update_407650()
 {
-    if ((target_10 != 0 && target_10->state_48 >= 7) ||
-        (target_18 != -1 && unit_08->owner_0c->world_8c->Get_5EA420(target_18) == 0))
+    if ((((T407650Obj*)target_10) != 0 && ((T407650Obj*)target_10)->state_48 >= 7) ||
+        (targetId_18 != -1 && ((T407650Unit*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18) == 0))
     {
-        V_54(0);
-        if (flag_3c == 1)
+        SetTarget_402960(0);
+        if (field_3c == 1)
             return 5;
-        unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1fb, 0x262, target_18, 0);
+        ((T407650Unit*)actor_08)->Notify_170(((T407650Unit*)actor_08)->id_04, ((T407650Unit*)actor_08)->id_04, 0x1fb, 0x262, targetId_18, 0);
         return 4;
     }
-    if (target_1c != -1 && unit_08->owner_0c->world_8c->Get_5EA420(target_1c) == 0)
-        V_58(0);
+    if (target2Id_1C != -1 && ((T407650Unit*)actor_08)->owner_0c->world_8c->Get_5EA420(target2Id_1C) == 0)
+        SetTarget2_409B50(0);
 
     switch (state_0c)
     {
     case 3:
-        if (M_4079B0() == 1 && unit_08->Act_52BDA0() != 0 &&
-            unit_08->Act_52BDA0()->Order_412BD0() != 0x2c7)
+        if (M_4079B0() == 1 && ((T407650Unit*)actor_08)->Act_52BDA0() != 0 &&
+            ((T407650Unit*)actor_08)->Act_52BDA0()->Order_412BD0() != 0x2c7)
         {
-            SetState_4075D0(1);
+            SetState_4015F0(1);
             break;
         }
         {
-            if (target_10 != 0)
+            if (((T407650Obj*)target_10) != 0)
             {
-                x_20 = target_10->x_38;
-                y_24 = target_10->y_3c;
-                z_28 = target_10->z_40;
+                targetX_20 = ((T407650Obj*)target_10)->x_38;
+                targetY_24 = ((T407650Obj*)target_10)->y_3c;
+                targetZ_28 = ((T407650Obj*)target_10)->z_40;
             }
             int a = 0;
             int b = -1;
             int c = 0;
-            if (unit_08->Act_52BDA0() != 0 && unit_08->Act_52BDA0()->Order_412BD0() == 0x2c7)
+            if (((T407650Unit*)actor_08)->Act_52BDA0() != 0 && ((T407650Unit*)actor_08)->Act_52BDA0()->Order_412BD0() == 0x2c7)
             {
                 a = 1;
-                if (unit_08->Act_52BDA0()->HasPath_419810() == 1)
+                if (((T407650Unit*)actor_08)->Act_52BDA0()->HasPath_419810() == 1)
                 {
-                    int field184 = unit_08->Act_52BDA0()->field_184;
-                    c = unit_08->Act_52BDA0()->PathHasFlags_419960();
+                    int field184 = ((T407650Unit*)actor_08)->Act_52BDA0()->field_184;
+                    c = ((T407650Unit*)actor_08)->Act_52BDA0()->PathHasFlags_419960();
                     b = field184;
-                    unit_08->Act_52BDA0()->FreePath_419980();
+                    ((T407650Unit*)actor_08)->Act_52BDA0()->FreePath_419980();
                 }
                 else
                 {
-                    float dx = x_20 - unit_08->x_38;
-                    float dy = y_24 - unit_08->y_3c;
+                    float dx = targetX_20 - ((T407650Unit*)actor_08)->x_38;
+                    float dy = targetY_24 - ((T407650Unit*)actor_08)->y_3c;
                     if ((float)sqrt(dx * dx + dy * dy) < 3.0f)
                         c = 0;
                     else
@@ -239,52 +239,52 @@ char C_vt61CD2C::Update_407650()
                 }
             }
             int r;
-            if (target_10 != 0)
-                r = unit_08->Move_304(target_10->id_04, x_20, y_24, z_28, range_40, a, c, b);
+            if (((T407650Obj*)target_10) != 0)
+                r = ((T407650Unit*)actor_08)->Move_304(((T407650Obj*)target_10)->id_04, targetX_20, targetY_24, targetZ_28, range_40, a, c, b);
             else
-                r = unit_08->Move_304(-1, x_20, y_24, z_28, range_40, a, c, b);
+                r = ((T407650Unit*)actor_08)->Move_304(-1, targetX_20, targetY_24, targetZ_28, range_40, a, c, b);
             if (r == 1)
-                SetState_4075D0(4);
+                SetState_4015F0(4);
             else
-                SetState_4075D0(13);
+                SetState_4015F0(13);
         }
         break;
     case 4:
-        if (target_10 != 0)
+        if (((T407650Obj*)target_10) != 0)
         {
-            float dx = x_20 - target_10->x_38;
-            float dy = y_24 - target_10->y_3c;
+            float dx = targetX_20 - ((T407650Obj*)target_10)->x_38;
+            float dy = targetY_24 - ((T407650Obj*)target_10)->y_3c;
             if (dx < -0.5 || dx > 0.5 || dy < -0.5 || dy > 0.5)
             {
-                char f = flag_3d;
+                char f = field_3d;
                 if (f == 0)
                 {
-                    unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1fc, 0, 0, 0);
-                    SetState_4075D0(3);
+                    ((T407650Unit*)actor_08)->Notify_170(((T407650Unit*)actor_08)->id_04, ((T407650Unit*)actor_08)->id_04, 0x1fc, 0, 0, 0);
+                    SetState_4015F0(3);
                     break;
                 }
                 if (f == 1)
                 {
-                    SetState_4075D0(3);
+                    SetState_4015F0(3);
                     break;
                 }
             }
         }
         {
-            int r = unit_08->Check_2A4();
+            int r = ((T407650Unit*)actor_08)->Check_2A4();
             if (r == 1)
-                SetState_4075D0(13);
+                SetState_4015F0(13);
             else if (r == 2)
-                SetState_4075D0(1);
+                SetState_4015F0(1);
         }
         break;
     case 1:
-        if (flag_3c == 0)
-            unit_08->Notify(0x1fa, 0x262, 0, 0);
+        if (field_3c == 0)
+            ((T407650Unit*)actor_08)->Notify(0x1fa, 0x262, 0, 0);
         return 1;
     case 13:
-        if (flag_3c == 0)
-            unit_08->Notify(0x1f9, 0x262, 0, 0);
+        if (field_3c == 0)
+            ((T407650Unit*)actor_08)->Notify(0x1f9, 0x262, 0, 0);
         return 3;
     }
     return 0;
@@ -295,34 +295,34 @@ char C_vt61CD2C::Update_407650()
 // old task entry (+0x34..+0x3C) to the new entry.
 struct M407A00 {
     char pad_00[0x18];
-    int f18;                      // +0x18
+    TWorldSprite* f18;            // +0x18 sprites of the master (C_vt61CD2C::sprite_38 candidates)
     char pad_1c[0xc8 - 0x1c];
-    int fc8;                      // +0xC8
+    TWorldSprite* fc8;            // +0xC8
     char pad_cc[0x11c - 0xcc];
-    int f11c;                     // +0x11C
+    TWorldSprite* f11c;           // +0x11C
 };
-struct E407A00 { char pad_00[0x34]; int f34, f38, f3c; };
+struct E407A00 { char pad_00[0x34]; TWorldSprite* f34, * f38, * f3c; };
 struct U407A00 { char pad_00[8]; M407A00* master_08; };
 MATCH_FUNC(0x407A00)
 void C_vt61CD2C::Remap_407A00(M407A00* m, E407A00* from, E407A00* to)
 {
-    if (field_38)
+    if (sprite_38)
     {
-        M407A00* cur = (*(U407A00 **)&unit_08)->master_08;
-        if (field_38 == cur->f18)
-            field_38 = m->f18;
-        else if (field_38 == cur->fc8)
-            field_38 = m->fc8;
-        else if (field_38 == cur->f11c)
-            field_38 = m->f11c;
+        M407A00* cur = (*(U407A00 **)&actor_08)->master_08;
+        if (sprite_38 == cur->f18)
+            sprite_38 = m->f18;
+        else if (sprite_38 == cur->fc8)
+            sprite_38 = m->fc8;
+        else if (sprite_38 == cur->f11c)
+            sprite_38 = m->f11c;
         else if (from && to)
         {
-            if (field_38 == from->f34)
-                field_38 = to->f34;
-            else if (field_38 == from->f38)
-                field_38 = to->f38;
-            else if (field_38 == from->f3c)
-                field_38 = to->f3c;
+            if (sprite_38 == from->f34)
+                sprite_38 = to->f34;
+            else if (sprite_38 == from->f38)
+                sprite_38 = to->f38;
+            else if (sprite_38 == from->f3c)
+                sprite_38 = to->f3c;
         }
     }
 }
