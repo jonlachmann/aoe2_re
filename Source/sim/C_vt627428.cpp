@@ -1174,16 +1174,6 @@ public:
     virtual void Vis_F0(void* owner, int a, int b, int c);          // +0xF0
     virtual void Unvis_F4(void* owner, int a, int b, int c);        // +0xF4
 };
-class Vt627428H {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
-    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i) VS10_627428(j)
-    VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n) VS10_627428(o)
-    VS10_627428(p) VS10_627428(q) VS10_627428(r) VS10_627428(s) VS10_627428(t)
-    VS10_627428(u) VS10_627428(v)
-    VS627428(w0) VS627428(w1) VS627428(w2)
-    virtual void Die_37C();                                         // +0x37C
-};
 
 extern float g_61c598;  // 1.0f
 extern float g_61c588;  // 0.5f
@@ -2518,23 +2508,6 @@ public:
     virtual char V24(Owner531120* o, float x, float y, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12);   // +0x24
 };
-class Unit5350A0 {
-public:
-    VP5350A0(00) VP5350A0(01) VP5350A0(02) VP5350A0(03) VP5350A0(04) VP5350A0(05) VP5350A0(06)
-    VP5350A0(07) VP5350A0(08) VP5350A0(09) VP5350A0(0a) VP5350A0(0b) VP5350A0(0c) VP5350A0(0d)
-    virtual float V38(float x, float y, float z);                   // +0x38
-    VP5350A0(0f) VP5350A0(10) VP5350A0(11) VP5350A0(12)
-    virtual void V4C(void* player);                                 // +0x4C
-    VP5350A0(14) VP5350A0(15) VP5350A0(16) VP5350A0(17) VP5350A0(18) VP5350A0(19) VP5350A0(1a)
-    VP5350A0(1b) VP5350A0(1c) VP5350A0(1d) VP5350A0(1e) VP5350A0(1f) VP5350A0(20) VP5350A0(21)
-    VP5350A0(22) VP5350A0(23) VP5350A0(24) VP5350A0(25) VP5350A0(26) VP5350A0(27) VP5350A0(28)
-    VP5350A0(29)
-    virtual void VA8(int a1, float x, float y, float z);            // +0xA8
-    VP5350A0(2b) VP5350A0(2c) VP5350A0(2d) VP5350A0(2e) VP5350A0(2f) VP5350A0(30) VP5350A0(31)
-    VP5350A0(32) VP5350A0(33) VP5350A0(34) VP5350A0(35) VP5350A0(36) VP5350A0(37) VP5350A0(38)
-    virtual void VE4();                                             // +0xE4
-    void SetPos_52B820(float x, float y, float z);
-};
 // WIP: 37 diff lines, loop rotation only: the original reloads y0 in loop 1's
 // latch and x0 at loop 2's head (entry jumps over it); ours does the reverse.
 // Tried reversed/lt conditions, short casts, decl orders, permute 6x40.
@@ -2608,12 +2581,12 @@ void C_vt627428::M_5350A0()
         fy = world_y_3c;
     }
 place:
-    ((Unit5350A0*)this)->SetPos_52B820(fx, fy, world_z_40);
+    ((C_vt627094*)this)->SetPos_52B820(fx, fy, world_z_40);
     if (inside_obj_20)
-        ((Unit5350A0*)this)->VE4();
-    ((Unit5350A0*)this)->V38(fx, fy, world_z_40);
-    ((Unit5350A0*)this)->V4C(((World531550*)owner_0C->map_8c)->list_4c[0]);
-    ((Unit5350A0*)this)->VA8(0, fx, fy, world_z_40);
+        ((C_vt627094*)this)->M_52AF30();
+    ((C_vt627094*)this)->SetLocation_48CF00(fx, fy, world_z_40);
+    ((C_vt627094*)this)->ChangeOwner_408960((T627094Owner*)(((World531550*)owner_0C->map_8c)->list_4c[0]));
+    ((C_vt627094*)this)->MoveTo_408200(0, fx, fy, world_z_40);
     hp_30 = 1.0f;
 }
 
@@ -3935,55 +3908,6 @@ struct Vt1cItem627428 {
 // the 0x49A920 count check on death, and slot +0x70 when a finished +0x1C4
 // master is set. The pathing-block reads go through field_08 each time: a
 // cached master local flips one x87 fadd operand order in the death block.
-class V52DD40 {
-public:
-    virtual void vd_00(); virtual void vd_01(); virtual void vd_02(); virtual void vd_03(); virtual void vd_04(); virtual void vd_05();
-    virtual void vd_06(); virtual void vd_07(); virtual void vd_08(); virtual void vd_09(); virtual void vd_0a(); virtual void vd_0b();
-    virtual void vd_0c(); virtual void vd_0d(); virtual void vd_0e(); virtual void vd_0f();
-    virtual void Vt_40(int a1);  // +0x40
-    virtual void vd_11(); virtual void vd_12(); virtual void vd_13(); virtual void vd_14(); virtual void vd_15(); virtual void vd_16();
-    virtual void vd_17(); virtual void vd_18();
-    virtual void Vt_64(unsigned char st);  // +0x64
-    virtual void vd_1a(); virtual void vd_1b();
-    virtual void Vt_70();  // +0x70
-    virtual void vd_1d(); virtual void vd_1e(); virtual void vd_1f(); virtual void vd_20(); virtual void vd_21(); virtual void vd_22();
-    virtual void vd_23(); virtual void vd_24(); virtual void vd_25(); virtual void vd_26(); virtual void vd_27(); virtual void vd_28();
-    virtual void vd_29(); virtual void vd_2a(); virtual void vd_2b(); virtual void vd_2c(); virtual void vd_2d(); virtual void vd_2e();
-    virtual void vd_2f(); virtual void vd_30(); virtual void vd_31(); virtual void vd_32(); virtual void vd_33(); virtual void vd_34();
-    virtual void vd_35(); virtual void vd_36(); virtual void vd_37(); virtual void vd_38(); virtual void vd_39(); virtual void vd_3a();
-    virtual void vd_3b();
-    virtual void Vis_F0(void* owner, int a, int b, int c);  // +0xF0
-    virtual void Unvis_F4(void* owner, int a, int b, int c);  // +0xF4
-    virtual void vd_3e(); virtual void vd_3f(); virtual void vd_40(); virtual void vd_41(); virtual void vd_42(); virtual void vd_43();
-    virtual void vd_44(); virtual void vd_45(); virtual void vd_46(); virtual void vd_47(); virtual void vd_48(); virtual void vd_49();
-    virtual void vd_4a(); virtual void vd_4b(); virtual void vd_4c(); virtual void vd_4d(); virtual void vd_4e(); virtual void vd_4f();
-    virtual void vd_50(); virtual void vd_51(); virtual void vd_52(); virtual void vd_53(); virtual void vd_54(); virtual void vd_55();
-    virtual void vd_56(); virtual void vd_57(); virtual void vd_58(); virtual void vd_59(); virtual void vd_5a(); virtual void vd_5b();
-    virtual void vd_5c(); virtual void vd_5d(); virtual void vd_5e(); virtual void vd_5f(); virtual void vd_60(); virtual void vd_61();
-    virtual void vd_62(); virtual void vd_63(); virtual void vd_64(); virtual void vd_65(); virtual void vd_66(); virtual void vd_67();
-    virtual void vd_68(); virtual void vd_69(); virtual void vd_6a(); virtual void vd_6b(); virtual void vd_6c(); virtual void vd_6d();
-    virtual void vd_6e(); virtual void vd_6f(); virtual void vd_70(); virtual void vd_71(); virtual void vd_72(); virtual void vd_73();
-    virtual void vd_74(); virtual void vd_75(); virtual void vd_76(); virtual void vd_77(); virtual void vd_78(); virtual void vd_79();
-    virtual void vd_7a(); virtual void vd_7b(); virtual void vd_7c(); virtual void vd_7d(); virtual void vd_7e(); virtual void vd_7f();
-    virtual void vd_80(); virtual void vd_81(); virtual void vd_82(); virtual void vd_83(); virtual void vd_84(); virtual void vd_85();
-    virtual void vd_86(); virtual void vd_87(); virtual void vd_88(); virtual void vd_89(); virtual void vd_8a(); virtual void vd_8b();
-    virtual void vd_8c(); virtual void vd_8d(); virtual void vd_8e(); virtual void vd_8f(); virtual void vd_90(); virtual void vd_91();
-    virtual void vd_92(); virtual void vd_93(); virtual void vd_94(); virtual void vd_95(); virtual void vd_96(); virtual void vd_97();
-    virtual void vd_98(); virtual void vd_99(); virtual void vd_9a(); virtual void vd_9b(); virtual void vd_9c(); virtual void vd_9d();
-    virtual void vd_9e(); virtual void vd_9f(); virtual void vd_a0(); virtual void vd_a1(); virtual void vd_a2(); virtual void vd_a3();
-    virtual void vd_a4(); virtual void vd_a5(); virtual void vd_a6(); virtual void vd_a7(); virtual void vd_a8(); virtual void vd_a9();
-    virtual void vd_aa(); virtual void vd_ab(); virtual void vd_ac(); virtual void vd_ad(); virtual void vd_ae(); virtual void vd_af();
-    virtual void vd_b0(); virtual void vd_b1(); virtual void vd_b2(); virtual void vd_b3(); virtual void vd_b4(); virtual void vd_b5();
-    virtual void vd_b6(); virtual void vd_b7(); virtual void vd_b8(); virtual void vd_b9(); virtual void vd_ba(); virtual void vd_bb();
-    virtual void vd_bc(); virtual void vd_bd(); virtual void vd_be(); virtual void vd_bf(); virtual void vd_c0(); virtual void vd_c1();
-    virtual void vd_c2(); virtual void vd_c3(); virtual void vd_c4(); virtual void vd_c5(); virtual void vd_c6(); virtual void vd_c7();
-    virtual void vd_c8(); virtual void vd_c9(); virtual void vd_ca(); virtual void vd_cb(); virtual void vd_cc(); virtual void vd_cd();
-    virtual void vd_ce(); virtual void vd_cf(); virtual void vd_d0(); virtual void vd_d1(); virtual void vd_d2(); virtual void vd_d3();
-    virtual void vd_d4(); virtual void vd_d5(); virtual void vd_d6(); virtual void vd_d7(); virtual void vd_d8(); virtual void vd_d9();
-    virtual void vd_da(); virtual void vd_db(); virtual void vd_dc(); virtual void vd_dd(); virtual void vd_de();
-    virtual void Vt_37C();  // +0x37C
-    virtual void Vt_380();  // +0x380
-};
 class Own52DD40 {
 public:
     virtual void vo_00(); virtual void vo_01(); virtual void vo_02(); virtual void vo_03(); virtual void vo_04(); virtual void vo_05();
@@ -4085,7 +4009,7 @@ void C_vt627428::SetState_52DD40(unsigned char st)
     char died = 0;
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((V52DD40*)table[i])->Vt_64(st);
+            ((C_vt61CE24*)table[i])->SetState_52AC50(st);
     if (object_state_48 == 0 && st >= 2)
         ((Own52D2E0*)owner_0C)->Count_4AEB80(M52DD40->f10, 1);
     if (object_state_48 == 0 && st > 0)
@@ -4095,13 +4019,13 @@ void C_vt627428::SetState_52DD40(unsigned char st)
     if (object_state_48 == 0 && st == 2) {
         built = 1;
         field_218 = (float)M52DD40->build_17e;
-        ((V52DD40*)this)->Vt_380();
+        this->Slot_380();
         if (!field_251) {
             field_251 = 1;
-            ((V52DD40*)this)->Unvis_F4(owner_0C, 1, -1, 0);
-            ((V52DD40*)this)->Vis_F0(owner_0C, 0, -1, 0);
+            ((C_vt61CE24*)this)->Unexplore_F4((T627094Owner*)(owner_0C), 1, -1, 0);
+            ((C_vt61CE24*)this)->Explore_F0((T627094Owner*)(owner_0C), 0, -1, 0);
         }
-        ((V52DD40*)this)->Vt_40(M52DD40->f18);
+        ((C_vt61CE24*)this)->SetGraphic_52A380(M52DD40->f18);
         if (!M52DD40->b1c0 && M52DD40->class_16 != 0x33 && M52DD40->class_16 != 0x36)
             facet_35 = M52DD40->b1c2;
         ((Spr52DD40*)sprite_list_18)->Vt_1C(sprite_10, ((Ext52DD40*)this)->f21c);
@@ -4159,7 +4083,7 @@ void C_vt627428::SetState_52DD40(unsigned char st)
         }
     } else if (st == 3 && object_state_48 == 2) {
         died = 1;
-        ((V52DD40*)this)->Vt_37C();
+        this->Slot_37C();
         O52DD40->cells_90->Remove_45DAB0(this);
         field_254 = 0;
         if (tile_1c && !field_1c4) {
@@ -4196,7 +4120,7 @@ void C_vt627428::SetState_52DD40(unsigned char st)
         }
     }
     if (built && M52DD40->b1c4)
-        ((V52DD40*)this)->Vt_70();
+        ((C_vt61CE24*)this)->Kill_408030();
 #endif
 }
 #undef M52DD40
@@ -4243,33 +4167,9 @@ void C_vt627428::Vt_52E380()
 // the garrison below 20% hp, and per elapsed second (+0x1D8 clock) tick the
 // +0x68 counter, the type-0x68 trickle, the garrison timers and healing.
 // Returns the 0x5336C0 base result; dead objects clear their action lists.
-class Gar52E420;
+class C_vt61CE24;
 struct GarMaster52E420 { char pad_00[4]; unsigned char kind_4; char pad_05[0x2a - 5]; short hp_2a; };
-class Gar52E420 {
-public:
-    virtual void vg_00(); virtual void vg_01(); virtual void vg_02(); virtual void vg_03(); virtual void vg_04(); virtual void vg_05();
-    virtual void vg_06(); virtual void vg_07(); virtual void vg_08(); virtual void vg_09(); virtual void vg_0a(); virtual void vg_0b();
-    virtual void vg_0c(); virtual void vg_0d(); virtual void vg_0e(); virtual void vg_0f(); virtual void vg_10(); virtual void vg_11();
-    virtual void vg_12(); virtual void vg_13(); virtual void vg_14(); virtual void vg_15(); virtual void vg_16(); virtual void vg_17();
-    virtual void vg_18(); virtual void vg_19(); virtual void vg_1a(); virtual void vg_1b();
-    virtual void V70();  // +0x70
-    virtual void vg_1d(); virtual void vg_1e(); virtual void vg_1f(); virtual void vg_20(); virtual void vg_21(); virtual void vg_22();
-    virtual void vg_23(); virtual void vg_24();
-    virtual void Vt_94(float amount);  // +0x94
-    virtual void vg_26(); virtual void vg_27(); virtual void vg_28(); virtual void vg_29(); virtual void vg_2a(); virtual void vg_2b();
-    virtual void vg_2c(); virtual void vg_2d(); virtual void vg_2e(); virtual void vg_2f(); virtual void vg_30(); virtual void vg_31();
-    virtual void vg_32(); virtual void vg_33(); virtual void vg_34(); virtual void vg_35(); virtual void vg_36(); virtual void vg_37();
-    virtual void vg_38();
-    virtual void VE4();  // +0xE4
-    char pad_04[8 - 4];
-    GarMaster52E420* master_08;  // +0x08
-    char pad_0c[0x30 - 0xc];
-    float field_30;                 // +0x30
-    char pad_34[0x180 - 0x34];
-    int timer_180;               // +0x180
-    AI530460* AI_52BDA0();
-};
-struct GarList52E420 { Gar52E420** array_0; int count_4; };
+struct GarList52E420 { C_vt61CE24** array_0; int count_4; };
 class Spr52E420 {
 public:
     virtual void s0();
@@ -4297,7 +4197,6 @@ struct Map52E420 { void Fill_47C740(int x0, int y0, int x1, int y1, int a5); };
 struct World52E420 { char pad_00[0x10]; unsigned int time_10; char pad_14[0x34 - 0x14]; Map52E420* map_34; };
 struct OwnA2_52E420 { char pad_00[0x8c]; World52E420* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
 class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
-class V52E420 { public: void M_531BF0(); char Update_5336C0(); };
 #define M52E420 ((Master52E420*)master_08)
 static inline int Cnt52E420(GarList52E420* l) { if (!l) return 0; return l->count_4; }
 MATCH_FUNC(0x52E420)
@@ -4329,8 +4228,8 @@ char C_vt627428::Vt_52E420()
             }
         }
         if (M52E420->build_17e <= field_218)
-            ((V52DD40*)this)->Vt_64(2);
-        return ((V52E420*)this)->Update_5336C0();
+            ((C_vt61CE24*)this)->SetState_52AC50(2);
+        return this->Update_5336C0();
     }
     if (field_1c4 && (unsigned char)field_1c4->object_state_48 >= 7)
         field_1c4 = 0;
@@ -4338,7 +4237,7 @@ char C_vt627428::Vt_52E420()
         if (table[i] && (unsigned char)((C_vt627428*)table[i])->object_state_48 >= 7)
             table[i] = 0;
     if (M52E420->class_16 == 0x27)
-        ((V52E420*)this)->M_531BF0();
+        this->M_531BF0();
     switch ((unsigned char)object_state_48) {
     case 0: {
         short build = M52E420->build_17e;
@@ -4375,7 +4274,7 @@ char C_vt627428::Vt_52E420()
             }
         }
         if (M52E420->build_17e <= field_218)
-            ((V52DD40*)this)->Vt_64(2);
+            ((C_vt61CE24*)this)->SetState_52AC50(2);
         break;
     }
     case 2: {
@@ -4384,9 +4283,9 @@ char C_vt627428::Vt_52E420()
             for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--)
                 M_530460((C_vt61CE24*)((GarList52E420*)objects_24)->array_0[k], -1.0f, -1.0f);
             for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--) {
-                Gar52E420* u = ((GarList52E420*)objects_24)->array_0[k];
-                u->VE4();
-                u->V70();
+                C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[k];
+                u->M_52AF30();
+                u->Kill_408030();
             }
         }
         int ticks = (unsigned int)(((OwnA2_52E420*)owner_0C)->world_8c->time_10 - ((Ext52D630*)this)->f1d8) / 1000;
@@ -4400,30 +4299,30 @@ char C_vt627428::Vt_52E420()
                 owner_0C->Vt_78(0x64, v, 1);
             }
             for (k = Cnt52E420((GarList52E420*)objects_24) - 1; k >= 0; k--) {
-                Gar52E420* u = ((GarList52E420*)objects_24)->array_0[k];
-                if (u->master_08->kind_4 == 0x46 && u->timer_180 > 0) {
-                    if (u->timer_180 <= 1) {
+                C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[k];
+                if (((GarMaster52E420*)u->master_08)->kind_4 == 0x46 && ((C_vt627844*)u)->field_180 > 0) {
+                    if (((C_vt627844*)u)->field_180 <= 1) {
                         if (u->AI_52BDA0())
-                            u->AI_52BDA0()->Vt_54(1);
+                            ((AI530460*)u->AI_52BDA0())->Vt_54(1);
                         M_530460((C_vt61CE24*)u, -1.0f, -1.0f);
                     } else {
-                        u->timer_180--;
+                        ((C_vt627844*)u)->field_180--;
                     }
                 }
             }
             if (objects_24 && ((GarList52E420*)objects_24)->count_4 > 0) {
                 int heal = M52E420->heal_204 > 0.0f ? 1 : 0;
                 for (int j = 0; j < ((GarList52E420*)objects_24)->count_4; j++) {
-                    Gar52E420* u = ((GarList52E420*)objects_24)->array_0[j];
-                    if (heal && u->master_08->hp_2a > u->field_30)
-                        u->Vt_94(M52E420->heal_204);
+                    C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[j];
+                    if (heal && ((GarMaster52E420*)u->master_08)->hp_2a > u->hp_30)
+                        u->Heal_94(M52E420->heal_204);
                 }
             }
         }
         break;
     }
     }
-    char r = ((V52E420*)this)->Update_5336C0();
+    char r = this->Update_5336C0();
     if ((unsigned char)object_state_48 > 2) {
         if (((List52E420*)actions_1B8)->f8)
             ((List52E420*)actions_1B8)->Clear_4058C0();
@@ -4983,12 +4882,11 @@ void C_vt627428::M_532C60(unsigned char v)
 
 // 0x533A60 — refresh the field_08 type pointer (0x537C90) then forward to the
 // same object's 0x434BF0 with a1.
-class T537C90Call { public: void M_537C90(); };
 #include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x533A60)
 void C_vt627428::M_533A60(int a1)
 {
-    ((T537C90Call*)this)->M_537C90();
+    this->M_537C90();
     ((C_vt61E328*)this)->M_434BF0(a1);
 }
 
@@ -5347,45 +5245,6 @@ class T538150Obj { public: char pad_00[4]; int id_04; char pad_08[0x38 - 8]; flo
 class T538150World { public: T538150Obj* Get_5EA420(int id); };
 class T538150Own { public: char pad_00[0x8c]; T538150World* world_8c; };
 class T538150AI { public: int M_419F60(); };
-class V538150 {
-public:
-    virtual void a000(); virtual void a001(); virtual void a002(); virtual void a003(); virtual void a004(); virtual void a005();
-    virtual void a006(); virtual void a007(); virtual void a008(); virtual void a009(); virtual void a010(); virtual void a011();
-    virtual void a012(); virtual void a013(); virtual void a014(); virtual void a015(); virtual void a016(); virtual void a017();
-    virtual void a018(); virtual void a019(); virtual void a020(); virtual void a021(); virtual void a022(); virtual void a023();
-    virtual void a024(); virtual void a025(); virtual void a026(); virtual void a027(); virtual void a028(); virtual void a029();
-    virtual void a030(); virtual void a031(); virtual void a032(); virtual void a033(); virtual void a034(); virtual void a035();
-    virtual void a036(); virtual void a037(); virtual void a038(); virtual void a039(); virtual void a040(); virtual void a041();
-    virtual void a042(); virtual void a043(); virtual void a044(); virtual void a045(); virtual void a046(); virtual void a047();
-    virtual void a048(); virtual void a049(); virtual void a050(); virtual void a051(); virtual void a052(); virtual void a053();
-    virtual T538150Obj* Target_D8();                             // +0xD8
-    virtual void b055(); virtual void b056(); virtual void b057(); virtual void b058(); virtual void b059(); virtual void b060();
-    virtual void b061(); virtual void b062(); virtual void b063(); virtual void b064(); virtual void b065(); virtual void b066();
-    virtual void b067(); virtual void b068(); virtual void b069(); virtual void b070(); virtual void b071(); virtual void b072();
-    virtual void b073(); virtual void b074(); virtual void b075(); virtual void b076(); virtual void b077(); virtual void b078();
-    virtual void b079(); virtual void b080(); virtual void b081(); virtual void b082(); virtual void b083(); virtual void b084();
-    virtual void b085(); virtual void b086(); virtual void b087(); virtual void b088(); virtual void b089(); virtual void b090();
-    virtual void b091(); virtual void b092(); virtual void b093(); virtual void b094(); virtual void b095(); virtual void b096();
-    virtual void b097(); virtual void b098(); virtual void b099(); virtual void b100(); virtual void b101(); virtual void b102();
-    virtual void b103(); virtual void b104(); virtual void b105(); virtual void b106(); virtual void b107(); virtual void b108();
-    virtual void b109(); virtual void b110(); virtual void b111(); virtual void b112(); virtual void b113(); virtual void b114();
-    virtual void b115(); virtual void b116(); virtual void b117(); virtual void b118(); virtual void b119(); virtual void b120();
-    virtual void b121(); virtual void b122(); virtual void b123(); virtual void b124(); virtual void b125(); virtual void b126();
-    virtual void b127(); virtual void b128(); virtual void b129(); virtual void b130(); virtual void b131(); virtual void b132();
-    virtual void b133(); virtual void b134(); virtual void b135(); virtual void b136(); virtual void b137(); virtual void b138();
-    virtual void b139(); virtual void b140(); virtual void b141(); virtual void b142(); virtual void b143(); virtual void b144();
-    virtual void b145(); virtual void b146(); virtual void b147(); virtual void b148(); virtual void b149(); virtual void b150();
-    virtual void b151(); virtual void b152(); virtual void b153(); virtual void b154(); virtual void b155(); virtual void b156();
-    virtual void b157(); virtual void b158(); virtual void b159(); virtual void b160(); virtual void b161(); virtual void b162();
-    virtual void b163(); virtual void b164(); virtual void b165(); virtual void b166(); virtual void b167(); virtual void b168();
-    virtual void b169(); virtual void b170(); virtual void b171(); virtual void b172(); virtual void b173(); virtual void b174();
-    virtual void b175(); virtual void b176(); virtual void b177(); virtual void b178(); virtual void b179(); virtual void b180();
-    virtual void b181(); virtual void b182(); virtual void b183(); virtual void b184(); virtual void b185(); virtual void b186();
-    virtual void b187(); virtual void b188(); virtual void b189(); virtual void b190(); virtual void b191(); virtual void b192();
-    virtual void b193();
-    virtual void Goto_308(T538150Obj* t, float x, float y, float a4, int a5, int a6); // +0x308
-    T538150AI* AI_52BDA0();
-};
 MATCH_FUNC(0x538150)
 char C_vt627428::Alert_538150(unsigned char prio)
 {
@@ -5395,9 +5254,9 @@ char C_vt627428::Alert_538150(unsigned char prio)
         return 0;
     }
     field_184 = prio;
-    T538150Obj* t = ((V538150*)this)->Target_D8();
-    if (!t && (!((V538150*)this)->AI_52BDA0()
-            || !(t = ((T538150Own*)owner_0C)->world_8c->Get_5EA420(((V538150*)this)->AI_52BDA0()->M_419F60())))) {
+    T538150Obj* t = ((T538150Obj*)((C_vt61CE24*)this)->ActionTarget_408A90());
+    if (!t && (!((C_vt61CE24*)this)->AI_52BDA0()
+            || !(t = ((T538150Own*)owner_0C)->world_8c->Get_5EA420(((T538150AI*)((C_vt61CE24*)this)->AI_52BDA0())->M_419F60())))) {
         field_188 = -1;
         field_18C = world_x_38;
         field_190 = world_y_3c;
@@ -5417,14 +5276,14 @@ void C_vt627428::Resume_538200()
         field_184 = 0;
         if (id >= 0) {
             T538150Obj* t = ((T538150Own*)owner_0C)->world_8c->Get_5EA420(id);
-            ((V538150*)this)->Goto_308(t, field_18C, field_190, 0, 1, -1);
+            ((C_vt61CE24*)this)->Order_408370(t, field_18C, field_190, 0, 1, -1);
             return;
         }
         float x = field_18C;
         if (x > -1.0f) {
             float y = field_190;
             if (y > -1.0f)
-                ((V538150*)this)->Goto_308(0, x, y, 0, 1, -1);
+                ((C_vt61CE24*)this)->Order_408370(0, x, y, 0, 1, -1);
         }
     }
 }
@@ -5554,15 +5413,6 @@ char C_vt627428::M_52DBA0(float a1)
 // directly; a linked part (+0x1C4) forwards to its parent, otherwise the
 // four +0x1C8 parts are repaired too, then the payer pays for the hit
 // points actually restored (2 = cannot afford).
-class Vt52DC20 {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
-    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS10_627428(i) VS10_627428(j)
-    VS10_627428(k) VS10_627428(l) VS10_627428(m) VS10_627428(n) VS10_627428(o)
-    VS10_627428(p) VS10_627428(q) VS10_627428(r) VS10_627428(s) VS10_627428(t)
-    VS10_627428(u) VS10_627428(v)
-    virtual char Repair_370(float amount, Own536B20* payer, int a3);  // +0x370
-};
 MATCH_FUNC(0x52DC20)
 char C_vt627428::Repair_52DC20(float amount, Own536B20* payer, int a3)
 {
@@ -5572,10 +5422,10 @@ char C_vt627428::Repair_52DC20(float amount, Own536B20* payer, int a3)
         return Repair_536BE0(amount, payer, a3);
     int id = m->f10;
     if (a3 && field_1c4)
-        return ((Vt52DC20*)field_1c4)->Repair_370(amount, payer, 1);
+        return ((C_vt627844*)field_1c4)->Slot_370(amount, payer, 1);
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((Vt52DC20*)table[i])->Repair_370(amount, payer, 0);
+            ((C_vt627844*)table[i])->Slot_370(amount, payer, 0);
     int hp = ((Master627428*)master_08)->hp_2a;
     float fhp = (float)hp;
     if (amount + hp_30 > fhp)
@@ -5637,7 +5487,7 @@ void C_vt627428::M_52DB60()
 {
 #ifndef MATCHED_NATIVE
     if (object_state_48 == 2)
-        ((Vt627428H*)this)->Die_37C();
+        this->Slot_37C();
     C_vt61CE24::Kill_408030();
     ((Own52F480*)owner_0C)->map_90->Remove_45DAB0(this);
     field_254 = 0;
@@ -6013,13 +5863,7 @@ void __cdecl sub_532F10(C_vt627428* u, float f)
 
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
 // attached object of kind 0x46 through 0x5372E0 / 0x537290.
-struct Item537610 {
-    char pad_00[8];
-    Master627428* master_08;   // +0x08
-    void SubRate_5372E0(float* acc, float v);
-    void AddRate_537290(float* acc, float v);
-};
-struct List537610 { Item537610** arr; int count; };
+struct List537610 { C_vt627428** arr; int count; };
 struct Master537610 { char pad_00[0x140]; float f140; };
 MATCH_FUNC(0x537610)
 void C_vt627428::M_537610()
@@ -6028,8 +5872,8 @@ void C_vt627428::M_537610()
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
-                Item537610* it = ((List537610*)objects_24)->arr[i];
-                if (it->master_08->kind_4 == 0x46)
+                C_vt627428* it = ((List537610*)objects_24)->arr[i];
+                if (((Master627428*)it->master_08)->kind_4 == 0x46)
                     it->SubRate_5372E0(&field_198, v);
             }
         }
@@ -6043,8 +5887,8 @@ void C_vt627428::M_537690()
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
-                Item537610* it = ((List537610*)objects_24)->arr[i];
-                if (it->master_08->kind_4 == 0x46)
+                C_vt627428* it = ((List537610*)objects_24)->arr[i];
+                if (((Master627428*)it->master_08)->kind_4 == 0x46)
                     it->AddRate_537290(&field_198, v);
             }
         }
@@ -6074,14 +5918,7 @@ struct List533A80 { void* arr; int count; };
 #include "app/C_vt61D890.hpp"   // unit AI (stance 0x4174A0)
 class B435DF0 { public: void SetType_435DF0(M533A80* t); };
 class Item537510Master { public: char pad_00[4]; unsigned char kind_04; };
-class Item537510 {
-public:
-    char pad_00[8];
-    Item537510Master* master_08;  // +0x08
-    void AddRate_537290(float* acc, float v);
-    void SubRate_5372E0(float* acc, float v);
-};
-class B52AF50 { public: void Attach_52AF50(Item537510* o); void Detach_52AF90(Item537510* o); };
+class B52AF50 { public: void Attach_52AF50(C_vt627428* o); void Detach_52AF90(C_vt627428* o); };
 MATCH_FUNC(0x533A80)
 void C_vt627428::SetType_533A80(M533A80* t)
 {
@@ -6369,9 +6206,9 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
 #endif
 
 MATCH_FUNC(0x537510)
-void C_vt627428::Attach_537510(Item537510* o)
+void C_vt627428::Attach_537510(C_vt627428* o)
 {
-    if (o->master_08->kind_04 == 0x46) {
+    if (((Item537510Master*)o->master_08)->kind_04 == 0x46) {
         float v = GatherRate_5371A0();
         o->AddRate_537290(&field_198, v);
     }
@@ -6384,9 +6221,9 @@ void C_vt627428::Attach_537510(Item537510* o)
 }
 
 MATCH_FUNC(0x537590)
-void C_vt627428::Detach_537590(Item537510* o)
+void C_vt627428::Detach_537590(C_vt627428* o)
 {
-    if (o->master_08->kind_04 == 0x46) {
+    if (((Item537510Master*)o->master_08)->kind_04 == 0x46) {
         float v = GatherRate_5371A0();
         o->SubRate_5372E0(&field_198, v);
     }

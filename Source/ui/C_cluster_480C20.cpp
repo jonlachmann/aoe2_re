@@ -16,7 +16,7 @@
 extern int __cdecl rand_5FCA45();
 extern bool ClipRect_5CFA40(short* x0, short* y0, short* x1, short* y1, int minx, int miny,
                             int maxx, int maxy);
-class S480C20Obj;
+class C_vt627094;
 class S480C20Player;
 
 class S480C20Master {
@@ -32,49 +32,12 @@ public:
     virtual void v20();
     virtual char CheckPlacement_24(S480C20Player* pl, float x, float y, int* out_id,
                                    char a4, char a5, int a6, char a7, char a8, char a9,
-                                   S480C20Obj* skip, int a11);
+                                   C_vt627094* skip, int a11);
     char pad_04[0x10 - 4];
     short id;                   // +0x10
 };
 
-class S480C20Obj {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void v34();
-    virtual float Seat_38(float x, float y, float z);
-    virtual void v3c();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4c();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5c();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6c();
-    virtual void Remove_70();
-    int f4;
-    S480C20Master* master;      // +0x08
-    S480C20Player* owner;       // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x;                    // +0x38
-    float y;                    // +0x3C
-};
+#include "sim/C_vt627094.hpp"   // folded: S480C20Obj
 
 class S480C20Player {
 public:
@@ -92,7 +55,7 @@ struct S480C20Tile {            // 0x1C bytes
     unsigned char objCount;     // +0x0D
     unsigned char pad_0E[0x10 - 0xe];
     int f10;                    // +0x10
-    S480C20Obj** objs;          // +0x14
+    C_vt627094** objs;          // +0x14
     unsigned char pad_18[4];
 };
 
@@ -414,23 +377,23 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
         return;
     S480C20Tile* tile = &rows[y][x];
     int n = tile->objCount;
-    S480C20Obj** objs = tile->objs;
+    C_vt627094** objs = tile->objs;
     if (n > 0) {
         for (int i = 0; i < n; i++) {
-            S480C20Obj* obj = objs[i];
-            if (pl == obj->owner && (obj->master->id < keepMin || obj->master->id > keepMax)) {
+            C_vt627094* obj = objs[i];
+            if (pl == ((S480C20Player*)obj->owner_0c) && (((S480C20Master*)obj->master_08)->id < keepMin || ((S480C20Master*)obj->master_08)->id > keepMax)) {
                 if (only < 0) {
                     if (remove) {
                         RemoveObj_482670(tile, i);
                         i--;
                         n--;
                     } else {
-                        obj->Remove_70();
+                        obj->Kill_408030();
                     }
                 } else {
                     short k;
                     for (k = terrains[only].unitCount; k >= 0; k--) {
-                        if (terrains[only].unitId[k] == obj->master->id)
+                        if (terrains[only].unitId[k] == ((S480C20Master*)obj->master_08)->id)
                             break;
                     }
                     if (k >= 0) {
@@ -439,7 +402,7 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
                             i--;
                             n--;
                         } else {
-                            objs[i]->Remove_70();
+                            objs[i]->Kill_408030();
                         }
                     }
                 }
@@ -495,21 +458,21 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
     TerrainAt_481740(x, y);
     S480C20Tile* tile = &rows[y][x];
     int n = tile->objCount;
-    S480C20Obj** objs = tile->objs;
+    C_vt627094** objs = tile->objs;
     if (n > 0) {
         for (int i = 0; i < n; i++) {
-            S480C20Obj* obj = objs[i];
-            if (obj->master->id < keepMin || obj->master->id > keepMax) {
+            C_vt627094* obj = objs[i];
+            if (((S480C20Master*)obj->master_08)->id < keepMin || ((S480C20Master*)obj->master_08)->id > keepMax) {
                 if (only < 0) {
                     if (remove) {
                         RemoveObj_482670(tile, i);
                         i--;
                         n--;
                     } else {
-                        obj->Remove_70();
+                        obj->Kill_408030();
                     }
                 } else {
-                    ret = obj->master->id;
+                    ret = ((S480C20Master*)obj->master_08)->id;
                     short k;
                     for (k = terrains[only].unitCount; k >= 0; k--) {
                         if (terrains[only].unitId[k] == ret)
@@ -521,16 +484,16 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
                             i--;
                             n--;
                         } else {
-                            obj->Remove_70();
+                            obj->Kill_408030();
                         }
-                    } else if (obj->master->CheckPlacement_24(obj->owner, obj->x, obj->y, 0, 0,
+                    } else if (((S480C20Master*)obj->master_08)->CheckPlacement_24(((S480C20Player*)obj->owner_0c), obj->world_x_38, obj->world_y_3c, 0, 0,
                                                               1, 1, 1, 0, 0, 0, 0)) {
                         if (remove) {
                             RemoveObj_482670(tile, i);
                             i--;
                             n--;
                         } else {
-                            objs[i]->Remove_70();
+                            objs[i]->Kill_408030();
                         }
                     }
                 }
@@ -783,8 +746,8 @@ void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, un
             tile->shade = Slope_481DA0(x, y);
             if (tile->objCount > 0) {
                 for (int i = 0; i < tile->objCount; i++) {
-                    S480C20Obj* o = tile->objs[i];
-                    o->Seat_38(o->x, o->y, 0);
+                    C_vt627094* o = tile->objs[i];
+                    o->SetLocation_48CF00(o->world_x_38, o->world_y_3c, 0);
                 }
             }
             if (world->kind != 3 && pl)

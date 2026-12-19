@@ -22,7 +22,7 @@ struct A544FD0 {
     B544FD0* field_c;
 };
 
-class U544EA0Unit;   // the worked unit view (sim/C_vt628998.cpp)
+class C_vt61CE24;   // the worked unit view (sim/C_vt628998.cpp)
 class C_vt628998 : public C_vt61D2C0 {
 public:
     // +0x08 unit_08: the unit (chains through +0x0C player -> +0xA8 attributes)

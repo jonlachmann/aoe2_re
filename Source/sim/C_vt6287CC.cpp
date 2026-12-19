@@ -173,8 +173,8 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
 // world dt * type rate * +0x30 rate * attribute 0x59 (slot +0x94: 1 done ->
 // 3, 2 full -> report, state 2). 13 reports 0x1F9/0x25B, state 2, ret 3.
 #ifndef MATCHED_NATIVE
-class T542E00Obj;
-class T542E00World { public: char pad_00[0xa8]; float dt_a8; T542E00Obj* Get_5EA420(int id); };
+class C_vt61CE24;
+class T542E00World { public: char pad_00[0xa8]; float dt_a8; C_vt61CE24* Get_5EA420(int id); };
 class T542E00Res { public: char pad_000[0x164]; float rate_164; float range_168; };
 class T542E00Player {
 public:
@@ -187,73 +187,26 @@ public:
     T542E00Res* res_a8;           // +0xA8
 };
 class T542E00Master { public: char pad_00[0x104]; float rate_104; };
-class T542E00Obj {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
-    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
-    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
-    virtual void v090();
-    virtual char Work_94(float amount);   // +0x94
-    virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac();
-    virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4();
-    virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc();
-    virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4();
-    virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c();
-    virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124();
-    virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c();
-    virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154();
-    virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c();
-    virtual void Notify_170(int a, int b, int ev, int c, int d, int e);   // +0x170
-    virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188();
-    virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0();
-    virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
-    virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0();
-    virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8();
-    virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200();
-    virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218();
-    virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230();
-    virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248();
-    virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260();
-    virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual void v278();
-    virtual void v27c(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void v290();
-    virtual void v294(); virtual void v298(); virtual void v29c(); virtual void v2a0(); virtual void v2a4(); virtual void v2a8();
-    virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0();
-    virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
-    virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec();
-    virtual char Reach_2F0(C_vt61CE24* t, float a2, float a3);   // +0x2F0
-    int id_04;                    // +0x04
-    T542E00Master* master_08;     // +0x08
-    T542E00Player* player_0c;     // +0x0C
-    char pad_10[0x30 - 0x10];
-    float hp_30;                  // +0x30
-    char pad_34[0x38 - 0x34];
-    float x_38, y_3c, z_40;       // +0x38
-    char pad_44[0x48 - 0x44];
-    unsigned char state_48;       // +0x48
-    float Dist_52B460(T542E00Obj* o);
-};
+#include "app/C_vt61CE24.hpp"   // folded: T542E00Obj
 class T542E00Type { public: char pad_00[0x1c]; float rate_1c; };
 MATCH_FUNC(0x542E00)
 char C_vt6287CC::Update_542E00()
 {
-    if (targetId_18 != -1 && !((T542E00Obj*)actor_08)->player_0c->world_8c->Get_5EA420(targetId_18)) {
+    if (targetId_18 != -1 && !((T542E00Player*)actor_08->owner_0c)->world_8c->Get_5EA420(targetId_18)) {
         SetTarget_402960(0);
         SetState_4015F0(3);
         return 0;
     }
-    if (target2Id_1C != -1 && !((T542E00Obj*)actor_08)->player_0c->world_8c->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((T542E00Player*)actor_08->owner_0c)->world_8c->Get_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && (((T542E00Obj*)target_10)->state_48 != 2 || ((T542E00Obj*)target_10)->hp_30 < 0.5f)) {
+    if (target_10 && (((C_vt61CE24*)target_10)->object_state_48 != 2 || ((C_vt61CE24*)target_10)->hp_30 < 0.5f)) {
         SetTarget_402960(0);
         SetState_4015F0(3);
         return 0;
     }
-    if (target_10 && !((T542E00Obj*)actor_08)->player_0c->Ally_1C(((T542E00Obj*)target_10)->player_0c->id_9c)) {
+    if (target_10 && !((T542E00Player*)actor_08->owner_0c)->Ally_1C(((T542E00Player*)((C_vt61CE24*)target_10)->owner_0c)->id_9c)) {
         SetState_4015F0(1);
-        ((T542E00Obj*)actor_08)->Notify_170(((T542E00Obj*)actor_08)->id_04, ((T542E00Obj*)actor_08)->id_04, 0x1fb, 0x25b, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
         return 4;
     }
     switch (state_0c) {
@@ -294,40 +247,40 @@ char C_vt6287CC::Update_542E00()
             SetState_4015F0(3);
             break;
         }
-        if (((T542E00Obj*)actor_08)->Reach_2F0(((C_vt61CE24*)target_10), 0, 0))
+        if (actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0))
             SetState_4015F0(7);
         break;
     case 7: {
-        T542E00Obj* t = (T542E00Obj*)target_10;
+        C_vt61CE24* t = (C_vt61CE24*)target_10;
         if (!t) {
             SetState_4015F0(3);
             break;
         }
-        if (t->x_38 != targetX_20 || targetY_24 != t->y_3c) {
-            float d = ((T542E00Obj*)actor_08)->Dist_52B460(t);
+        if (t->world_x_38 != targetX_20 || targetY_24 != t->world_y_3c) {
+            float d = actor_08->Dist_52B460(t);
             float r = 0.1f;
-            if (((T542E00Obj*)actor_08)->player_0c->res_a8->range_168 != 0.0f)
-                r = ((T542E00Obj*)actor_08)->player_0c->res_a8->range_168;
+            if (((T542E00Player*)actor_08->owner_0c)->res_a8->range_168 != 0.0f)
+                r = ((T542E00Player*)actor_08->owner_0c)->res_a8->range_168;
             if (d > r && d > 0.5) {
                 SetState_4015F0(3);
                 break;
             }
-            targetX_20 = ((T542E00Obj*)target_10)->x_38;
-            targetY_24 = ((T542E00Obj*)target_10)->y_3c;
-            targetZ_28 = ((T542E00Obj*)target_10)->z_40;
-            ((T542E00Obj*)actor_08)->Reach_2F0(((C_vt61CE24*)target_10), 0, 0);
+            targetX_20 = ((C_vt61CE24*)target_10)->world_x_38;
+            targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
+            targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
+            actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0);
         }
-        float amount = ((T542E00Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T542E00Obj*)actor_08)->master_08->rate_104 * ((T542E00Type*)task_30)->rate_1c;
-        float m = ((T542E00Obj*)actor_08)->player_0c->res_a8->rate_164;
+        float amount = ((T542E00Player*)actor_08->owner_0c)->world_8c->dt_a8 * ((T542E00Master*)actor_08->master_08)->rate_104 * ((T542E00Type*)task_30)->rate_1c;
+        float m = ((T542E00Player*)actor_08->owner_0c)->res_a8->rate_164;
         if (m > 0.0f)
             amount *= m;
-        char r = ((T542E00Obj*)target_10)->Work_94(amount);
+        char r = ((C_vt61CE24*)target_10)->Heal_94(amount);
         if (r == 1) {
             SetState_4015F0(3);
             break;
         }
         if (r == 2) {
-            ((T542E00Obj*)actor_08)->Notify_170(((T542E00Obj*)actor_08)->id_04, ((T542E00Obj*)actor_08)->id_04, 0x1fb, 0x25b, 0, 0);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
             SetState_4015F0(2);
         }
         break;
@@ -335,7 +288,7 @@ char C_vt6287CC::Update_542E00()
     case 1:
         return 1;
     case 13:
-        ((T542E00Obj*)actor_08)->Notify_170(((T542E00Obj*)actor_08)->id_04, ((T542E00Obj*)actor_08)->id_04, 0x1f9, 0x25b, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x25b, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

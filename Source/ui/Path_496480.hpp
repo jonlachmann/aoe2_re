@@ -112,42 +112,7 @@ public:
     float height_3c;          // +0x3c
 };
 
-class Unit_4954F0 {
-public:
-#define V_4954F0(n) virtual void v##n();
-    V_4954F0(00) V_4954F0(01) V_4954F0(02) V_4954F0(03) V_4954F0(04) V_4954F0(05) V_4954F0(06) V_4954F0(07)
-    V_4954F0(08) V_4954F0(09) V_4954F0(0a) V_4954F0(0b) V_4954F0(0c) V_4954F0(0d) V_4954F0(0e) V_4954F0(0f)
-    V_4954F0(10) V_4954F0(11) V_4954F0(12) V_4954F0(13) V_4954F0(14) V_4954F0(15) V_4954F0(16) V_4954F0(17)
-    V_4954F0(18) V_4954F0(19) V_4954F0(1a) V_4954F0(1b) V_4954F0(1c) V_4954F0(1d) V_4954F0(1e) V_4954F0(1f)
-    V_4954F0(20) V_4954F0(21) V_4954F0(22) V_4954F0(23) V_4954F0(24) V_4954F0(25) V_4954F0(26) V_4954F0(27)
-    V_4954F0(28) V_4954F0(29) V_4954F0(2a) V_4954F0(2b) V_4954F0(2c) V_4954F0(2d) V_4954F0(2e) V_4954F0(2f)
-    V_4954F0(30) V_4954F0(31) V_4954F0(32) V_4954F0(33) V_4954F0(34) V_4954F0(35) V_4954F0(36) V_4954F0(37)
-    V_4954F0(38) V_4954F0(39) V_4954F0(3a) V_4954F0(3b) V_4954F0(3c) V_4954F0(3d) V_4954F0(3e) V_4954F0(3f)
-    V_4954F0(40) V_4954F0(41) V_4954F0(42) V_4954F0(43) V_4954F0(44) V_4954F0(45) V_4954F0(46) V_4954F0(47)
-    V_4954F0(48) V_4954F0(49) V_4954F0(4a) V_4954F0(4b) V_4954F0(4c) V_4954F0(4d) V_4954F0(4e) V_4954F0(4f)
-    V_4954F0(50) V_4954F0(51) V_4954F0(52) V_4954F0(53) V_4954F0(54) V_4954F0(55) V_4954F0(56) V_4954F0(57)
-    V_4954F0(58) V_4954F0(59) V_4954F0(5a) V_4954F0(5b) V_4954F0(5c) V_4954F0(5d) V_4954F0(5e) V_4954F0(5f)
-    V_4954F0(60) V_4954F0(61) V_4954F0(62) V_4954F0(63) V_4954F0(64) V_4954F0(65) V_4954F0(66) V_4954F0(67)
-    V_4954F0(68) V_4954F0(69) V_4954F0(6a) V_4954F0(6b) V_4954F0(6c) V_4954F0(6d) V_4954F0(6e) V_4954F0(6f)
-    V_4954F0(70) V_4954F0(71) V_4954F0(72) V_4954F0(73) V_4954F0(74) V_4954F0(75) V_4954F0(76) V_4954F0(77)
-    V_4954F0(78) V_4954F0(79) V_4954F0(7a) V_4954F0(7b) V_4954F0(7c) V_4954F0(7d) V_4954F0(7e) V_4954F0(7f)
-    V_4954F0(80) V_4954F0(81) V_4954F0(82) V_4954F0(83) V_4954F0(84) V_4954F0(85) V_4954F0(86) V_4954F0(87)
-    V_4954F0(88) V_4954F0(89) V_4954F0(8a) V_4954F0(8b) V_4954F0(8c) V_4954F0(8d) V_4954F0(8e) V_4954F0(8f)
-    V_4954F0(90) V_4954F0(91) V_4954F0(92) V_4954F0(93) V_4954F0(94) V_4954F0(95) V_4954F0(96) V_4954F0(97)
-    V_4954F0(98) V_4954F0(99) V_4954F0(9a) V_4954F0(9b) V_4954F0(9c) V_4954F0(9d) V_4954F0(9e) V_4954F0(9f)
-    V_4954F0(a0) V_4954F0(a1) V_4954F0(a2)
-    virtual int Vf28C();                // +0x28c
-    V_4954F0(a4) V_4954F0(a5) V_4954F0(a6) V_4954F0(a7)
-    V_4954F0(a8) V_4954F0(a9) V_4954F0(aa) V_4954F0(ab) V_4954F0(ac) V_4954F0(ad) V_4954F0(ae) V_4954F0(af)
-    V_4954F0(b0) V_4954F0(b1) V_4954F0(b2) V_4954F0(b3) V_4954F0(b4) V_4954F0(b5) V_4954F0(b6) V_4954F0(b7)
-    virtual int Vf2E0(int a);           // +0x2e0
-#undef V_4954F0
-    int id;                 // +0x04
-    UnitInfo_4954F0* info;  // +0x08
-    char pad0c[0x38 - 0x0c];
-    float x;                // +0x38
-    float y;                // +0x3c
-};
+#include "sim/C_vt627094.hpp"   // folded: Unit_4954F0
 
 class Tile_4954F0 {  // 0x1C-byte map tile
 public:
@@ -156,7 +121,7 @@ public:
     char pad0c;
     unsigned char count;    // +0x0d unit count
     char pad0e[0x14 - 0x0e];
-    Unit_4954F0** units;    // +0x14
+    C_vt627094** units;    // +0x14
     char pad18[4];
 };
 
@@ -169,7 +134,7 @@ public:
     Tile_4954F0** rows;     // +0x8e8c
     bool Link_47CC40(int x, int y, int* ox, int* oy);
 };
-class World_4954F0 { public: char pad0[0x34]; TileMap_4954F0* map; Unit_4954F0* Get_5EA420(int id); };
+class World_4954F0 { public: char pad0[0x34]; TileMap_4954F0* map; C_vt627094* Get_5EA420(int id); };
 class App_4954F0 { public: char pad0[0x41c]; World_4954F0* world; World_4954F0* World() { return world; } };
 extern App_4954F0* g_app_6645c4;  // 0x6645C4
 extern float g_61c588;

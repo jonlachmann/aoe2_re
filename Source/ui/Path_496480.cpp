@@ -86,11 +86,11 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
         for (int i = 0; i < n; i++)
             AddIgnore_494BF0(ids[i]);
         for (int j = 0; j < n; j++) {
-            Unit_4954F0* u = g_app_6645c4->World()->Get_5EA420(ids[j]);
-            if (u && u->info && u->info->radius_x_34 == 0.5f && u->info->radius_y_38 == 0.5f) {
-                if ((float)fmod(u->x, 1.0) == g_61c588 && (float)fmod(u->y, 1.0) == g_61c588) {
-                    int x = (int)floor(u->x);
-                    int y = (int)floor(u->y);
+            C_vt627094* u = g_app_6645c4->World()->Get_5EA420(ids[j]);
+            if (u && u->master_08 && ((UnitInfo_4954F0*)u->master_08)->radius_x_34 == 0.5f && ((UnitInfo_4954F0*)u->master_08)->radius_y_38 == 0.5f) {
+                if ((float)fmod(u->world_x_38, 1.0) == g_61c588 && (float)fmod(u->world_y_3c, 1.0) == g_61c588) {
+                    int x = (int)floor(u->world_x_38);
+                    int y = (int)floor(u->world_y_3c);
                     if (map->rows[y][x] & mask)
                         AddIgnore_494BF0(((x | 0xfffc0000) << 8) | y);
                 }
@@ -532,28 +532,28 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
     if (t->count == 0)
         return;
     for (int n = 0; n < t->count; n++) {
-        Unit_4954F0* u = t->units[n];
-        if (u->info->height_3c > g_61c584) {
-            if (u->Vf2E0(a9) == 0) {
+        C_vt627094* u = t->units[n];
+        if (((UnitInfo_4954F0*)u->master_08)->height_3c > g_61c584) {
+            if (u->Slot_2E0(a9) == 0) {
                 int i;
                 for (i = 0; i < ignore_count_8c; i++)
-                    if (u->id == ignore_ids_94[i])
+                    if (u->id_04 == ignore_ids_94[i])
                         break;
                 int j;
                 for (j = 0; j < cnt; j++)
-                    if (u->id == list[j])
+                    if (u->id_04 == list[j])
                         break;
-                if ((i >= ignore_count_8c && u->Vf28C() == 0) || j < cnt) {
+                if ((i >= ignore_count_8c && u->Moving_48F7F0() == 0) || j < cnt) {
                     Box_4954F0 b;
-                    b.id = u->id;
-                    float rx = u->info->radius_x_34;
-                    float ry = u->info->radius_y_38;
-                    b.x0 = u->x - rx - r;
-                    b.y0 = u->y - ry - r;
-                    b.x1 = rx + u->x + r;
-                    b.y1 = ry + u->y + r;
+                    b.id = u->id_04;
+                    float rx = ((UnitInfo_4954F0*)u->master_08)->radius_x_34;
+                    float ry = ((UnitInfo_4954F0*)u->master_08)->radius_y_38;
+                    b.x0 = u->world_x_38 - rx - r;
+                    b.y0 = u->world_y_3c - ry - r;
+                    b.x1 = rx + u->world_x_38 + r;
+                    b.y1 = ry + u->world_y_3c + r;
                     int k;
-                    if (idx != 0 && u->info->radius_x_34 <= g_61c588 && u->info->radius_y_38 <= g_61c588)
+                    if (idx != 0 && ((UnitInfo_4954F0*)u->master_08)->radius_x_34 <= g_61c588 && ((UnitInfo_4954F0*)u->master_08)->radius_y_38 <= g_61c588)
                         k = *idx;
                     else
                         k = FindObs_495880(&b.x0, &b.x1);

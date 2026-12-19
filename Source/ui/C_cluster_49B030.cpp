@@ -135,15 +135,7 @@ struct TObCell {                          // 12 bytes
 
 // The unit's filter hook (vtable slot +0x2E0), seen through a slot-only view.
 #define OB_V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
-class TObFilterVt {
-public:
-    OB_V4(0) OB_V4(1) OB_V4(2) OB_V4(3) OB_V4(4) OB_V4(5) OB_V4(6) OB_V4(7) OB_V4(8) OB_V4(9)
-    OB_V4(10) OB_V4(11) OB_V4(12) OB_V4(13) OB_V4(14) OB_V4(15) OB_V4(16) OB_V4(17) OB_V4(18) OB_V4(19)
-    OB_V4(20) OB_V4(21) OB_V4(22) OB_V4(23) OB_V4(24) OB_V4(25) OB_V4(26) OB_V4(27) OB_V4(28) OB_V4(29)
-    OB_V4(30) OB_V4(31) OB_V4(32) OB_V4(33) OB_V4(34) OB_V4(35) OB_V4(36) OB_V4(37) OB_V4(38) OB_V4(39)
-    OB_V4(40) OB_V4(41) OB_V4(42) OB_V4(43) OB_V4(44) OB_V4(45)
-    virtual int Filter_2E0(int filter);   // +0x2E0
-};
+#include "sim/C_vt627094.hpp"   // folded: TObFilterVt
 #undef OB_V4
 
 struct TObPoint {
@@ -1124,7 +1116,7 @@ char C_cluster_49B030::Any_49C760(int row, unsigned int a2, int* ids, int nids)
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((TObFilterVt*)it->unit_8)->Filter_2E0(this->filter_1FC))
+            ((C_vt627094*)it->unit_8)->Slot_2E0(this->filter_1FC))
             continue;
         char ok;
         unsigned char kind = it->cls_4;
@@ -1187,7 +1179,7 @@ char C_cluster_49B030::AnyPoint_49C960(int row, unsigned int a2, int* ids, int n
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((TObFilterVt*)it->unit_8)->Filter_2E0(this->filter_1FC))
+            ((C_vt627094*)it->unit_8)->Slot_2E0(this->filter_1FC))
             continue;
         return 1;
     }
@@ -1486,7 +1478,7 @@ char C_cluster_49B030::Collect_49D460(int row, int a2, int* n, TObNode** out, in
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((TObFilterVt*)it->unit_8)->Filter_2E0(this->filter_1FC))
+            ((C_vt627094*)it->unit_8)->Slot_2E0(this->filter_1FC))
             continue;
         char ok;
         unsigned char kind = it->cls_4;
@@ -1875,7 +1867,7 @@ char C_cluster_49B030::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** o
                 continue;
         }
         if (filter_1FC != -2 && it->unit_8 != 0 &&
-            ((TObFilterVt*)it->unit_8)->Filter_2E0(filter_1FC))
+            ((C_vt627094*)it->unit_8)->Slot_2E0(filter_1FC))
             continue;
         out[*n] = it;
         (*n)++;

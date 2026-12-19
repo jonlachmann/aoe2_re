@@ -2013,34 +2013,12 @@ int C_TribeWorld::SimQuery_5CD1A0(int a1)
 // 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
 class T5CD1C0Proto { public: char pad_00[0x16]; short type_16; };
-class T5CD1C0Unit {
-public:
-#define V5CD(n) virtual void V5CD_##n();
-    V5CD(00) V5CD(01) V5CD(02) V5CD(03) V5CD(04) V5CD(05) V5CD(06) V5CD(07)
-    V5CD(08) V5CD(09) V5CD(0a) V5CD(0b) V5CD(0c) V5CD(0d) V5CD(0e) V5CD(0f)
-    V5CD(10) V5CD(11) V5CD(12) V5CD(13) V5CD(14) V5CD(15) V5CD(16) V5CD(17)
-    V5CD(18) V5CD(19) V5CD(1a) V5CD(1b) V5CD(1c)
-    virtual void Kill_74();                                     // +0x74
-    V5CD(1e) V5CD(1f) V5CD(20) V5CD(21) V5CD(22) V5CD(23) V5CD(24) V5CD(25)
-    V5CD(26) V5CD(27) V5CD(28) V5CD(29) V5CD(2a) V5CD(2b) V5CD(2c) V5CD(2d)
-    V5CD(2e) V5CD(2f) V5CD(30) V5CD(31) V5CD(32) V5CD(33) V5CD(34) V5CD(35)
-    V5CD(36) V5CD(37)
-    virtual void Attach_E0(T5CD1C0Unit* u, int a);              // +0xE0
-#undef V5CD
-    char pad_04[4];
-    T5CD1C0Proto* proto_08;       // +0x08
-    char pad_0c[0x3c - 0x0c];
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad_44[4];
-    unsigned char state_48;       // +0x48
-    int Place_530460(T5CD1C0Unit* u, float x, float y);
-};
+#include "sim/C_vt627428.hpp"   // folded: T5CD1C0Unit
 struct T5CD1C0List {
     char pad_00[4];
-    T5CD1C0Unit** items_4;        // +0x04
+    C_vt627428** items_4;        // +0x04
     int count_8;                  // +0x08
-    T5CD1C0Unit* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+    C_vt627428* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
 };
 class T5CD1C0Player {
 public:
@@ -2052,7 +2030,7 @@ public:
     V5CD(18) V5CD(19) V5CD(1a) V5CD(1b) V5CD(1c) V5CD(1d)
     virtual void Notify_78(short id, float amount, int flag);   // +0x78
     V5CD(1f) V5CD(20) V5CD(21) V5CD(22) V5CD(23) V5CD(24) V5CD(25) V5CD(26) V5CD(27) V5CD(28)
-    virtual T5CD1C0Unit* Make_A4(int type, float x, float y, float z, int a5);   // +0xA4
+    virtual C_vt627428* Make_A4(int type, float x, float y, float z, int a5);   // +0xA4
 #undef V5CD
     char pad_04[0x78 - 4];
     T5CD1C0List* list_78;         // +0x78
@@ -2067,14 +2045,14 @@ class T5CD1C0App { public: void M_421C90(int a1); };
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 static inline void KillAll_5CD1C0(T5CD1C0List* l)
 {
-    T5CD1C0Unit** items = l->items_4;
+    C_vt627428** items = l->items_4;
     int n = l->count_8;
     for (int k = 0; k < n; k++) {
-        T5CD1C0Unit* u = items[k];
-        if (u->state_48 < 3) {
-            short t = u->proto_08->type_16;
+        C_vt627428* u = items[k];
+        if (u->object_state_48 < 3) {
+            short t = ((T5CD1C0Proto*)u->master_08)->type_16;
             if (t != 1 && t != 0x2a)
-                u->Kill_74();
+                u->ZeroHp_74();
         }
     }
 }
@@ -2088,31 +2066,31 @@ void C_TribeWorld::Cheat_5CD1C0(short player, short code)
     switch (code) {
     case 124:
         if (player > 0) {
-            T5CD1C0Unit* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+            C_vt627428* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
             if (u) {
-                T5CD1C0Unit* n = P5CD(player)->Make_A4(0x2c2, u->z_40, u->y_3c, u->z_40, 1);
+                C_vt627428* n = P5CD(player)->Make_A4(0x2c2, u->world_z_40, u->world_y_3c, u->world_z_40, 1);
                 n->Attach_E0(u, 0);
-                u->Place_530460(n, -1.0f, -1.0f);
+                u->M_530460(n, -1.0f, -1.0f);
             }
         }
         break;
     case 122:
         if (player > 0) {
-            T5CD1C0Unit* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+            C_vt627428* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
             if (u) {
-                T5CD1C0Unit* n = P5CD(player)->Make_A4(0x2ec, u->z_40, u->y_3c, u->z_40, 1);
+                C_vt627428* n = P5CD(player)->Make_A4(0x2ec, u->world_z_40, u->world_y_3c, u->world_z_40, 1);
                 n->Attach_E0(u, 0);
-                u->Place_530460(n, -1.0f, -1.0f);
+                u->M_530460(n, -1.0f, -1.0f);
             }
         }
         break;
     case 123:
         if (player > 0) {
-            T5CD1C0Unit* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
+            C_vt627428* u = P5CD(player)->list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
             if (u) {
-                T5CD1C0Unit* n = P5CD(player)->Make_A4(0xce, u->z_40, u->y_3c, u->z_40, 1);
+                C_vt627428* n = P5CD(player)->Make_A4(0xce, u->world_z_40, u->world_y_3c, u->world_z_40, 1);
                 n->Attach_E0(u, 0);
-                u->Place_530460(n, -1.0f, -1.0f);
+                u->M_530460(n, -1.0f, -1.0f);
             }
         }
         break;

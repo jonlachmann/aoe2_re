@@ -157,8 +157,8 @@ public:
     char Guard_5377F0(void* target);
     char Alert_538150(unsigned char prio);
     void Resume_538200();
-    void Attach_537510(class Item537510* o);
-    void Detach_537590(class Item537510* o);
+    void Attach_537510(class C_vt627428* o);
+    void Detach_537590(class C_vt627428* o);
     void M_5339E0(int a1, char a2);
     void M_533A00(float a1, char a2);
     void M_533A30(float a1, char a2);
