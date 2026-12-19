@@ -394,7 +394,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
     case 11:
     {
         TargetPoint_403740(&targetX_20, &targetY_24);
-        N4073F0* a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
+        N4073F0* a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         if (a == 0)
         {
             SetState_4015F0(0xd);
@@ -419,7 +419,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
             SetState_4015F0(0xb);
             return;
         }
-        if (((C_vt61CE24*)target_10) != 0 && actor_08->Dist_52B460(((C_vt61CE24*)target_10)) <= ((S589AF0*)task_30)->workRange_24 && Complete_403490())
+        if (((C_vt61CE24*)target_10) != 0 && actor_08->Dist_52B460(((C_vt61CE24*)target_10)) <= task_30->workRange_24 && Complete_403490())
         {
             SetState_4015F0(1);
             return;
@@ -427,11 +427,11 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         int r = 0;
         N4073F0* a;
         if (is50)
-            a = (N4073F0*)new N407460(actor_08, (int)target_10, ((S589AF0*)task_30)->workRange_24, ((int)((S589AF0*)task_30)->moveGfx_34));
+            a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, ((int)task_30->moveGfx_34));
         else
         {
             r = TargetPoint_403740(&targetX_20, &targetY_24);
-            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
+            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         }
         if (a == 0)
         {
@@ -558,7 +558,7 @@ char C_vt61C71C::Update_403250()
                 return 0;
             case 1:
             case 2:
-                if (((Un403250*)actor_08)->Dist_52B460((Tg403250*)target_10) <= ((S589AF0*)task_30)->workRange_24) {
+                if (((Un403250*)actor_08)->Dist_52B460((Tg403250*)target_10) <= task_30->workRange_24) {
                     if (Complete_403490()) {
                         SetState_4015F0(1);
                         return 0;
@@ -949,7 +949,7 @@ void C_vt61CB58::M_406330(char a1)
     {
         // Both branches store field_2c directly; field_40 then copies it
         // (VC6 forwards the store through edx).
-        if (((S589AF0*)this->task_30)->resIn_14 == 0x10)
+        if (this->task_30->resIn_14 == 0x10)
             this->timer_2C = *(float*)(*(char**)((char*)((T406330Data*)this->actor_08)->field_0c + 0xa8) + 0x90);
         else
             this->timer_2C = *(float*)(*(char**)((char*)((T406330Data*)this->actor_08)->field_0c + 0xa8) + 0x160);
@@ -1918,7 +1918,7 @@ void C_vt61D2C0::Save_4098D0(int fd)
     sub_4BEBD0(fd, &targetZ_28, 4);
     sub_4BEBD0(fd, &timer_2C, 4);
     sub_4BEBD0(fd, &field_3d, 1);
-    if (task_30 == 0) sid = -1; else sid = ((S589AF0*)task_30)->taskId_02;
+    if (task_30 == 0) sid = -1; else sid = task_30->taskId_02;
     sub_4BEBD0(fd, &sid, 2);
     sub_4BEBD0(fd, &field_3c, 1);
     subActions_34->Save_405880(fd);

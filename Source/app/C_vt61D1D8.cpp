@@ -88,7 +88,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
     case 11: {
         N408F90* a;
         if (task_30)
-            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)((S589AF0*)task_30)->moveGfx_34));
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)task_30->moveGfx_34));
         else
             a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((U408F90*)actor_08)->master_08->field_18);
         if (a == 0) {
@@ -263,7 +263,7 @@ public:
 MATCH_FUNC(0x4093F0)
 int C_vt61D1D8::Reached_4093F0()
 {
-    if (task_30 && ((S589AF0*)task_30)->terrain_0e == -1)
+    if (task_30 && task_30->terrain_0e == -1)
         return 1;
     U4093F0* u = ((U4093F0*)actor_08);
     M4093F0* m = u->master_08;

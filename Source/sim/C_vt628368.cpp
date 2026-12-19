@@ -393,7 +393,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         break;
     case 11: {
         ((C_vt628368*)this)->Release_540730();
-        T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((int)((S589AF0*)task_30)->moveGfx_34));
+        T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -406,7 +406,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         targetX_20 = target_10->world_x_38;
         targetY_24 = target_10->world_y_3c;
         targetZ_28 = target_10->world_z_40;
-        T53FB30Move* a = new T53FB30Move(actor_08, target_10, range_44, ((int)((S589AF0*)task_30)->moveGfx_34));
+        T53FB30Move* a = new T53FB30Move(actor_08, target_10, range_44, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -417,14 +417,14 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         break;
     }
     case 6:
-        actor_08->SetGraphic_52A380(((int)((S589AF0*)task_30)->moveGfx_34));
+        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
         if (*(short*)(((char*)actor_08->master_08) + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
             SetState_4015F0(0xd);
         break;
     case 7:
-        actor_08->SetGraphic_52A380(((int)((S589AF0*)task_30)->procGfx_38));
-        if (((S589AF0*)task_30)->gatherSnd_44)
-            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
+        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+        if (task_30->gatherSnd_44)
+            task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && ((T53FB30Player*)target_10->owner_0c)->id_9c > 0)
             ((T53FB30Player*)target_10->owner_0c)->Effect_A4(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
         timer_2C = *(float*)(((char*)actor_08->master_08) + 0x140);

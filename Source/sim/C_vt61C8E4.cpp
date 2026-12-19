@@ -292,8 +292,8 @@ public:
 MATCH_FUNC(0x403FC0)
 void C_vt61C8E4::Restart_403FC0(char a1)
 {
-    if (((U403FC0*)actor_08)->field_4c != ((S589AF0*)task_30)->resIn_14)
-        ((U403FC0*)actor_08)->V_88(((S589AF0*)task_30)->resIn_14, 0);
+    if (((U403FC0*)actor_08)->field_4c != task_30->resIn_14)
+        ((U403FC0*)actor_08)->V_88(task_30->resIn_14, 0);
     if (field_40 == 0x31 && target_10 && ((U403FC0*)target_10)->field_4f > 1) {
         SetTarget_402960(0);
         SetState_4015F0(1);
@@ -376,7 +376,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 0xb: case 0xf: case 0xf2: {
         timer_2C = 0;
         N4073F0* a = new N4073F0((C_vt61CE24*)actor_08, targetX_20, targetY_24, targetZ_28,
-                                 ((S589AF0*)task_30)->workRange_24, M_4053A0());
+                                 task_30->workRange_24, M_4053A0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -397,7 +397,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         targetZ_28 = t->z_40;
         N4073F0* a;
         if (field_44 == 1 || g_6645c4->field_9DC) {
-            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, ((S589AF0*)task_30)->workRange_24, M_4053A0());
+            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
         } else {
             M403FC0* m = t->master_08;
             int x0 = (int)(targetX_20 - m->field_34);
@@ -415,7 +415,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             field_50 = (unsigned char)x;
             field_51 = (unsigned char)y;
             a = new N4073F0((C_vt61CE24*)actor_08, (float)x, (float)y, targetZ_28,
-                            ((S589AF0*)task_30)->workRange_24, M_4053A0());
+                            task_30->workRange_24, M_4053A0());
         }
         if (!a) {
             SetState_4015F0(0xd);
@@ -436,13 +436,13 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 7:
         timer_2C = 0;
         {
-            short id = ((S589AF0*)task_30)->resIn_14;
+            short id = task_30->resIn_14;
             if (((U403FC0*)actor_08)->field_4c != id)
                 ((U403FC0*)actor_08)->V_88(id, 0);
         }
-        ((U403FC0*)actor_08)->V_40(((int)((S589AF0*)task_30)->procGfx_38));
-        if (((S589AF0*)task_30)->gatherSnd_44)
-            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((U403FC0*)actor_08)->V_40(((int)task_30->procGfx_38));
+        if (task_30->gatherSnd_44)
+            task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     case 8:
         field_45 = 0;
@@ -465,7 +465,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, ((S589AF0*)task_30)->workRange_24, M_4053A0());
+                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, task_30->workRange_24, M_4053A0());
                 if (!a) {
                     SetState_4015F0(0xd);
                     return;
@@ -687,11 +687,11 @@ char C_vt61C8E4::Update_404850()
             amount = t->field_44;
         else
             amount = ((U403FC0*)actor_08)->owner_0c->world_8c->rate_a8 * ((U403FC0*)actor_08)->master_08->field_104 *
-                     ((S589AF0*)task_30)->workValue1_1c;
+                     task_30->workValue1_1c;
         if (amount > t->field_44)
             amount = t->field_44;
-        if (((S589AF0*)task_30)->resMult_16 != -1)
-            scale = ((U403FC0*)actor_08)->owner_0c->field_a8[((S589AF0*)task_30)->resMult_16];
+        if (task_30->resMult_16 != -1)
+            scale = ((U403FC0*)actor_08)->owner_0c->field_a8[task_30->resMult_16];
         else
             scale = 1.0f;
         cap = ((U403FC0*)actor_08)->master_08->field_84 * scale;
@@ -754,9 +754,9 @@ char C_vt61C8E4::Update_404850()
                 ((U403FC0*)actor_08)->V_2EC();
                 return 0;
             }
-            if (((S589AF0*)task_30)->depositSnd_48)
-                ((S589AF0*)task_30)->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
-            id = ((S589AF0*)task_30)->resOut_18;
+            if (task_30->depositSnd_48)
+                task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
+            id = task_30->resOut_18;
             if (id == -1)
                 id = ((U403FC0*)actor_08)->field_4c;
             ((U403FC0*)actor_08)->owner_0c->V_78(id, ((U403FC0*)actor_08)->field_44, 1);

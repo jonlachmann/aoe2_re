@@ -103,7 +103,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
     case 4:
     {
         ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
-        T53CD90Action4* a = new T53CD90Action4(((T6280B4Unit*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
+        T53CD90Action4* a = new T53CD90Action4(((T6280B4Unit*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         if (a)
         {
             ((T6280B4ActionList*)subActions_34)->Prepend_405F00(a);
@@ -125,7 +125,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         targetZ_28 = ((T6280B4Target*)target_10)->z_40;
         if (((T6280B4Unit*)actor_08)->proto_08->id_10 == 0x252 && ((T6280B4Target*)target_10)->proto_08->kind_04 == 0x50)
             range = 1.0f;
-        T53CD90Action5* a = new T53CD90Action5(((T6280B4Unit*)actor_08), ((T6280B4Target*)target_10), range, ((int)((S589AF0*)task_30)->moveGfx_34));
+        T53CD90Action5* a = new T53CD90Action5(((T6280B4Unit*)actor_08), ((T6280B4Target*)target_10), range, ((int)task_30->moveGfx_34));
         if (a)
         {
             ((T6280B4ActionList*)subActions_34)->Prepend_405F00(a);

@@ -56,7 +56,7 @@ void C_vt61C62C::M_402A40(unsigned char state)
     {
     case 6:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
-        v = ((int)((S589AF0*)task_30)->procGfx_38);
+        v = ((int)task_30->procGfx_38);
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
@@ -64,7 +64,7 @@ void C_vt61C62C::M_402A40(unsigned char state)
         break;
     case 4:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
-        v = ((int)((S589AF0*)task_30)->moveGfx_34);
+        v = ((int)task_30->moveGfx_34);
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
@@ -121,7 +121,7 @@ char C_vt61C62C::Update_402AF0()
             targetY_24 = 1.0f;
         if (targetY_24 > (float)(map->h_0c - 1))
             targetY_24 = (float)(map->h_0c - 1);
-        T402AF0Move* m = new T402AF0Move(((T402AF0Unit*)actor_08), targetX_20, targetY_24, targetZ_28, ((S589AF0*)task_30)->workRange_24, ((T402AF0Unit*)actor_08)->field_10);
+        T402AF0Move* m = new T402AF0Move(((T402AF0Unit*)actor_08), targetX_20, targetY_24, targetZ_28, task_30->workRange_24, ((T402AF0Unit*)actor_08)->field_10);
         if (m == 0)
         {
             SetState_4015F0(3);

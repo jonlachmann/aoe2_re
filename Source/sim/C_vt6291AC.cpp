@@ -292,7 +292,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
         targetX_20 = ((T54B2B0Obj*)target_10)->x_38;
         targetY_24 = ((T54B2B0Obj*)target_10)->y_3c;
         targetZ_28 = ((T54B2B0Obj*)target_10)->z_40;
-        T54B2B0Move* a = new T54B2B0Move(((T54B2B0Obj*)actor_08), (T54B2B0Obj*)target_10, ((S589AF0*)task_30)->workRange_24, Get_54BDB0());
+        T54B2B0Move* a = new T54B2B0Move(((T54B2B0Obj*)actor_08), (T54B2B0Obj*)target_10, task_30->workRange_24, Get_54BDB0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -312,9 +312,9 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
     case 100:
         field_40 = ((T54B2B0Obj*)target_10)->x_38;
         field_44 = ((T54B2B0Obj*)target_10)->y_3c;
-        ((T54B2B0Obj*)actor_08)->SetTask_40(((int)((S589AF0*)task_30)->procGfx_38));
-        if (((S589AF0*)task_30)->gatherSnd_44)
-            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((T54B2B0Obj*)actor_08)->SetTask_40(((int)task_30->procGfx_38));
+        if (task_30->gatherSnd_44)
+            task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         ((T54B2B0Obj*)actor_08)->kind_4c = 3;
         ((T54B2B0Obj*)actor_08)->amount_44 = 1.0f;
         SetState_4015F0(8);

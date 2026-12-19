@@ -95,8 +95,8 @@ void C_vt61C800::SetState_403A40(unsigned char s)
         return;
     case 11: {
         int a;
-        if (task_30 && ((int)((S589AF0*)task_30)->moveGfx_34))
-            a = ((int)((S589AF0*)task_30)->moveGfx_34);
+        if (task_30 && ((int)task_30->moveGfx_34))
+            a = ((int)task_30->moveGfx_34);
         else
             a = ((T61C800Master*)actor_08->master_08)->fc8;
         T61C800Move* m = new T61C800Move(actor_08, targetX_20, targetY_24, targetZ_28, 0, a);

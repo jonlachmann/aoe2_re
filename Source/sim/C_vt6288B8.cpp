@@ -158,8 +158,8 @@ void C_vt6288B8::Save_543420(int file)
 MATCH_FUNC(0x543480)
 void C_vt6288B8::Done_543480(unsigned char ok)
 {
-    if (actor_08->attribute_type_held_4c != ((S589AF0*)task_30)->resIn_14)
-        actor_08->Set_52B330(((S589AF0*)task_30)->resIn_14, 0);
+    if (actor_08->attribute_type_held_4c != task_30->resIn_14)
+        actor_08->Set_52B330(task_30->resIn_14, 0);
     if (ok) {
         C_vt61CE24* t = ((C_vt61CE24*)target_10);
         if (t) {
@@ -246,7 +246,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     case 11:
     case 15: {
         timer_2C = 0;
-        T6288B8MovePt* a = new T6288B8MovePt(actor_08, targetX_20, targetY_24, targetZ_28, ((S589AF0*)task_30)->workRange_24, M_544960());
+        T6288B8MovePt* a = new T6288B8MovePt(actor_08, targetX_20, targetY_24, targetZ_28, task_30->workRange_24, M_544960());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -268,7 +268,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         targetY_24 = t->world_y_3c;
         targetZ_28 = t->world_z_40;
         float range;
-        range = (((S589AF0*)task_30)->workRange_24);
+        range = (task_30->workRange_24);
         if (t->object_state_48 <= 2) {
             if (((T6288B8Master*)t->master_08)->id_10 != 0x252 || ((void*)actor_08->owner_0c) != ((void*)t->owner_0c)) {
                 SetState_4015F0(0xc);
@@ -281,7 +281,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     }
     case 12: {
         timer_2C = 0;
-        T6288B8Attack* a = new T6288B8Attack(actor_08, ((C_vt61CE24*)target_10), M_544960(), ((int)((S589AF0*)task_30)->procGfx_38), 0,
+        T6288B8Attack* a = new T6288B8Attack(actor_08, ((C_vt61CE24*)target_10), M_544960(), ((int)task_30->procGfx_38), 0,
             ((T6288B8Master*)actor_08->master_08)->f134, *(float*)&((T6288B8Master*)actor_08->master_08)->f158,
             ((T6288B8Master*)actor_08->master_08)->w144, ((T6288B8Master*)actor_08->master_08)->w14a);
         if (!a) {
@@ -350,7 +350,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 dx = 0.0f;
             if (dy < 0.0f)
                 dy = 0.0f;
-            if (sqrt(dy * dy + dx * dx) > ((S589AF0*)task_30)->workRange_24 + 0.1f) {
+            if (sqrt(dy * dy + dx * dx) > task_30->workRange_24 + 0.1f) {
                 SetState_4015F0(4);
                 return;
             }
@@ -376,11 +376,11 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     }
     case 7:
         timer_2C = 0;
-        if (actor_08->attribute_type_held_4c != ((S589AF0*)task_30)->resIn_14)
-            actor_08->Set_52B330(((S589AF0*)task_30)->resIn_14, 0);
-        actor_08->SetGraphic_52A380(((int)((S589AF0*)task_30)->workGfx_3c));
-        if (((S589AF0*)task_30)->gatherSnd_44)
-            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
+        if (actor_08->attribute_type_held_4c != task_30->resIn_14)
+            actor_08->Set_52B330(task_30->resIn_14, 0);
+        actor_08->SetGraphic_52A380(((int)task_30->workGfx_3c));
+        if (task_30->gatherSnd_44)
+            task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     case 8: {
         C_vt61CE24* u;
@@ -398,7 +398,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                mv = new T6288B8MoveObj(actor_08, target2_14, ((S589AF0*)task_30)->workRange_24, M_544960());
+                mv = new T6288B8MoveObj(actor_08, target2_14, task_30->workRange_24, M_544960());
             queue:
                 if (!mv) {
                     SetState_4015F0(0xd);
@@ -926,7 +926,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
 MATCH_FUNC(0x544960)
 int C_vt6288B8::M_544960()
 {
-    S589AF0* t = ((S589AF0*)task_30);
+    S589AF0* t = task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == actor_08->attribute_type_held_4c
         && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);

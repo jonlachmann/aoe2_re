@@ -64,7 +64,7 @@ MATCH_FUNC(0x406300)
 void C_vt61CB58::Start_406300(char a1)
 {
     SetState_4015F0(6);
-    short id = ((S589AF0*)task_30)->resIn_14;
+    short id = task_30->resIn_14;
     if (id >= 0 && ((V406300Unit*)actor_08)->id_4c != id)
         ((V406300Unit*)actor_08)->SetId_88(id, 0);
 }

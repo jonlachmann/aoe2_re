@@ -267,7 +267,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
         ((T548870Obj*)actor_08)->SetTask_40(((T548870Obj*)actor_08)->master_08->task_18);
         return;
     case 11: {
-        T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
+        T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -282,7 +282,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
             targetY_24 = ((T548870Obj*)target_10)->y_3c;
             targetZ_28 = ((T548870Obj*)target_10)->z_40;
         }
-        T548870Move* a = new T548870Move(actor_08, ((C_vt61CE24*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((int)((S589AF0*)task_30)->moveGfx_34));
+        T548870Move* a = new T548870Move(actor_08, ((C_vt61CE24*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -308,12 +308,12 @@ void C_vt628F04::SetState_548870(unsigned char s)
         targetX_20 = ((T548870Obj*)target_10)->x_38;
         targetY_24 = ((T548870Obj*)target_10)->y_3c;
         targetZ_28 = ((T548870Obj*)target_10)->z_40;
-        ((T548870Obj*)actor_08)->SetTask_40(((int)((S589AF0*)task_30)->moveGfx_34));
+        ((T548870Obj*)actor_08)->SetTask_40(((int)task_30->moveGfx_34));
         return;
     case 7:
-        ((T548870Obj*)actor_08)->SetTask_40(((int)((S589AF0*)task_30)->procGfx_38));
-        if (((S589AF0*)task_30)->gatherSnd_44)
-            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((T548870Obj*)actor_08)->SetTask_40(((int)task_30->procGfx_38));
+        if (task_30->gatherSnd_44)
+            task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f44) {
             T628F04Res* r = Res_53E790();
             if (r) {
@@ -475,7 +475,7 @@ char C_vt628F04::Update_548BC0()
             targetZ_28 = ((T548BC0Obj*)target_10)->z_40;
             break;
         }
-        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T548BC0Obj*)actor_08)->master_08->rate_104 * ((S589AF0*)task_30)->workValue1_1c;
+        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T548BC0Obj*)actor_08)->master_08->rate_104 * task_30->workValue1_1c;
         float n = Res_53E790()->users_194;
         if (n > 1.0f)
             amount = ((n - 1.0f) * 0.5f + 1.0f) / n * amount;
