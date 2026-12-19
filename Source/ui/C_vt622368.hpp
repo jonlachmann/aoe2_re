@@ -320,6 +320,7 @@ public:
     char pad_16cf[0x1bfc - 0x16cf];
     char f1bfc;                   // +0x1BFC
 
+    int Get_48F970();                     // 0x48F970 (linker-folded `return field_4`, shared with other classes)
     void M_4AA5D0(int a, int b, int c);
     void SetState_4AACE0(char a1);        // +0x04 status-change slot
     void M_4AAE60(int a1);

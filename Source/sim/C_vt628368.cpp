@@ -202,21 +202,14 @@ public:
     char pad_110[0x15c - 0x110];
     float f15c;                   // +0x15C attribute 0x57
 };
-class T53F670Player {
-public:
-    char pad_00[0x9c];
-    int id_9c;                    // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    T53F670Res* res_a8;           // +0xA8
-    int IsHuman_48F970();
-};
+#include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 #include "types/game/M401930.h"
 class T53F670Obj {
 public:
     int vtable_00;
     int id_04;                    // +0x04
     M401930* master_08;     // +0x08
-    T53F670Player* player_0c;     // +0x0C
+    C_vt622368* player_0c;     // +0x0C
     char pad_10[0x44 - 0x10];
     float f44;                    // +0x44
 };
@@ -253,24 +246,24 @@ void C_vt628368_53F670::Start_53F670(char ok)
         short id = target_10->master_08->id_10;
         if (id == 0x6d || id == 0x26a || id == 0x26b || id == 0x26c || id == 0x26d || cls == 0x1b || cls == 0x27
             || id == 0x9f || id == 0x114 || id == 0x52 || id == 0x68 || id == 0x32 || id == 0xc7) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x79, unit_08->player_0c->id_9c, 0, 0, 0);
+            g_6645c4->Notify_40(0x79, unit_08->player_0c->player_id, 0, 0, 0);
             return;
         }
         if (u->f44 < 100.0f) {
             SetState_5C(0xd);
             T53F670Obj* v = unit_08;
             if (v->master_08->class_16 == 0x35)
-                g_6645c4->Notify_40(0x81, v->player_0c->id_9c, 0, 0, 0);
+                g_6645c4->Notify_40(0x81, v->player_0c->player_id, 0, 0, 0);
             else
-                g_6645c4->Notify_40(0x76, v->player_0c->id_9c, 0, 0, 0);
+                g_6645c4->Notify_40(0x76, v->player_0c->player_id, 0, 0, 0);
             return;
         }
         if ((cls == 3 || cls == 0xb || cls == 0x34 || cls == 0x36 || cls == 0x33 || id == 0x23 || id == 0x1a6 || id == 0x224)
-            && u->player_0c->res_a8->f70 <= 1.0f)
+            && ((T53F670Res*)u->player_0c->attrs)->f70 <= 1.0f)
             range_44 = 0.5f;
         else
             range_44 = u->master_08->range_134;
@@ -278,66 +271,66 @@ void C_vt628368_53F670::Start_53F670(char ok)
             SetState_5C(0xd);
             return;
         }
-        T53F670Res* res = u->player_0c->res_a8;
+        T53F670Res* res = ((T53F670Res*)u->player_0c->attrs);
         if (res->f10c <= 0.0f) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 1, 0, 0);
+            g_6645c4->Notify_40(0x77, unit_08->player_0c->player_id, 1, 0, 0);
             return;
         }
         short tid = target_10->master_08->id_10;
         if (tid == 0x1ae || tid == 0x275) {
-            if (u->player_0c->IsHuman_48F970() == 1) {
+            if (u->player_0c->Get_48F970() == 1) {
                 SetState_5C(0xb);
-                g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 2, 0, 0);
+                g_6645c4->Notify_40(0x77, unit_08->player_0c->player_id, 2, 0, 0);
             } else {
                 SetState_5C(0xd);
-                g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 2, 0, 0);
+                g_6645c4->Notify_40(0x77, unit_08->player_0c->player_id, 2, 0, 0);
             }
             return;
         }
         short tcls = target_10->master_08->class_16;
         if ((tcls == 0x12 || tcls == 0x2b) && res->f6c <= 0.0f) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 0, 0, 0);
+            g_6645c4->Notify_40(0x77, unit_08->player_0c->player_id, 0, 0, 0);
             return;
         }
         if ((tcls == 0x36 || tcls == 0x33 || tid == 0x117 || tid == 0x21e || cls == 0xd) && res->f70 <= 0.0f) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x87, unit_08->player_0c->id_9c, 0, 0, 0);
+            g_6645c4->Notify_40(0x87, unit_08->player_0c->player_id, 0, 0, 0);
             return;
         }
         if ((cls == 3 || cls == 0xb || cls == 0x34) && res->f70 <= 0.0f) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x78, unit_08->player_0c->id_9c, 0, 0, 0);
+            g_6645c4->Notify_40(0x78, unit_08->player_0c->player_id, 0, 0, 0);
             return;
         }
         if (unit_08->master_08->class_16 == 0x12 && res->f15c <= 0.0f
             && (cls == 0x15 || cls == 2 || cls == 0x14 || cls == 0x16 || cls == 0x35)) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 0, 0, 0);
+            g_6645c4->Notify_40(0x77, unit_08->player_0c->player_id, 0, 0, 0);
             return;
         }
         if (cls == 0x3b) {
-            if (u->player_0c->IsHuman_48F970() == 1)
+            if (u->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->player_0c->id_9c, 0, 0, 0);
+            g_6645c4->Notify_40(0x77, unit_08->player_0c->player_id, 0, 0, 0);
             return;
         }
     }

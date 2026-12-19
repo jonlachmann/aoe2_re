@@ -56,16 +56,7 @@ C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(int a, int b) : C_cluster_411D20(a, b)
 // current task at +0x28).
 #ifndef MATCHED_NATIVE
 struct Tbl62A1AC { struct S62A1ACObj* Find_5EA420(int id); };
-struct Info62A1AC {
-    char pad_00[0x88];
-    int f88;                      // +0x88
-    Tbl62A1AC* table_8c;          // +0x8C
-    char pad_90[0x9c - 0x90];
-    int f9c;                      // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    struct Attr62A1AC* attr_a8;   // +0xA8 player attribute values
-    int Active_48F970();
-};
+#include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 class Unit62A1AC {
 public:
     virtual void u00(); virtual void u04(); virtual void u08(); virtual void u0c();
@@ -100,7 +91,7 @@ public:
     virtual int CanReach_1bc(int id, int a, int b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
     class C_vt621200* type_8;    // +0x08
-    Info62A1AC* info_c;           // +0x0C
+    C_vt622368* info_c;           // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
     float hp_44;                  // +0x44
@@ -116,7 +107,7 @@ MATCH_FUNC(0x586000)
 int C_vt62A1AC::Order_586000(int id, int a2)
 {
     if (!V_C0(id, 0)) {
-        if (task_28 == -1 && unit_04->info_c->Active_48F970())
+        if (task_28 == -1 && unit_04->info_c->Get_48F970())
             return V_90(id, unit_04->Range_128(), a2);
         return 0;
     }
@@ -149,7 +140,7 @@ struct Attr62A1AC {
 struct T586090Obj {
     char pad_00[8];
     C_vt621200* type_8;           // +0x08
-    Info62A1AC* info_c;           // +0x0C
+    C_vt622368* info_c;           // +0x0C
 };
 MATCH_FUNC(0x586090)
 int C_vt62A1AC::Accepts_586090(int id, int force)
@@ -159,15 +150,15 @@ int C_vt62A1AC::Accepts_586090(int id, int force)
         return 0;
     if (!force && u->hp_44 < 100.0f)
         return 0;
-    T586090Obj* o = (T586090Obj*)u->info_c->table_8c->Find_5EA420(id);
+    T586090Obj* o = (T586090Obj*)((Tbl62A1AC*)u->info_c->world_8c)->Find_5EA420(id);
     if (!o)
         return 0;
-    if (!o->info_c->f9c)
+    if (!o->info_c->player_id)
         return 0;
     C_vt621200* t = o->type_8;
     short cls = t->cls_16;
     int c = cls;
-    Attr62A1AC* at = unit_04->info_c->attr_a8;
+    Attr62A1AC* at = ((Attr62A1AC*)unit_04->info_c->attrs);
     if (!(at->f10c > 0.0f))
         return 0;
     if (c == 0x3a)
@@ -210,7 +201,7 @@ int C_vt62A1AC::Accepts_586090(int id, int force)
 MATCH_FUNC(0x586300)
 int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
 {
-    if (unit_04->info_c->f9c && o)
+    if (unit_04->info_c->player_id && o)
         return V_C0(o->id_4, 0);
     return 0;
 }
@@ -251,7 +242,7 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
     int best = -1;
     float bestv = 0;
     int bands = 2;
-    if (!unit_04->info_c->f9c)
+    if (!unit_04->info_c->player_id)
         bands = 4;
     for (int lvl = 1; lvl <= bands; lvl++) {
         for (int i = 0; i < g_772250[lvl - 1]; i++) {
@@ -274,7 +265,7 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
                 continue;
             if (!a && n > 5)
                 continue;
-            if (!unit_04->info_c->f9c && n > 2)
+            if (!unit_04->info_c->player_id && n > 2)
                 continue;
             if (!unit_04->CanReach_1bc(g_772264[lvl - 1][i].id, 0, 0, -1, -1, 0))
                 continue;
@@ -353,7 +344,7 @@ int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
     case 0x1f9:
     case 0x1fb:
     case 0x202:
-        if (!unit_04->info_c->Active_48F970() && task_30 == 0x25c) {
+        if (!unit_04->info_c->Get_48F970() && task_30 == 0x25c) {
             Reset_416D20();
             V_54(1);
             V_1C(n);
@@ -379,7 +370,7 @@ done2:
         if (o) {
             int x = (int)o->x_38;
             int y = (int)o->y_3c;
-            if (M_416E20(unit_04->info_c->f88, x, y) == 0xf)
+            if (M_416E20(((int)unit_04->info_c->visible_88), x, y) == 0xf)
                 return 2;
         }
         Reset_416D20();
@@ -425,7 +416,7 @@ int C_vt62A1AC::Update_586820(int a)
     if (unit_04->type_8->cls_16 == 0x2b)
         goto fail;
     V_20(unit_04->x_38, unit_04->y_3c, 1);
-    if (!unit_04->info_c->Active_48F970()) {
+    if (!unit_04->info_c->Get_48F970()) {
         float r = 5.0f;
         int id = V_E4(1, &r);
         if (id == -1)
@@ -450,7 +441,7 @@ int C_vt62A1AC::Update_586820(int a)
     t = V_3C(-1, 2, -1, -1, -1, 0);
     if (t == -1)
         goto fail;
-    o = unit_04->info_c->table_8c->Find_5EA420(t);
+    o = ((Tbl62A1AC*)unit_04->info_c->world_8c)->Find_5EA420(t);
     if (!o)
         goto fail;
     dx = o->x_38 - unit_04->x_38;
@@ -473,7 +464,7 @@ int C_vt62A1AC::Update_586820(int a)
 MATCH_FUNC(0x5869D0)
 int C_vt62A1AC::Update_5869D0()
 {
-    if (task_28 == 0x2db || unit_04->info_c->Active_48F970())
+    if (task_28 == 0x2db || unit_04->info_c->Get_48F970())
         return 9;
     return Order_418930();
 }

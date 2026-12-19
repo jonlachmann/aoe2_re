@@ -101,7 +101,7 @@ struct S412C30List {
 class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
 class S412C30Obj;
 class S412C30World { public: char pad_00[0xa8]; float dt_a8; S412C30Obj* Get_5EA420(int id); S412C30Grp* FindEffect_5EB0F0(int id); };
-class S412C30Player { public: int F_48F970(); char pad_00[0x8c]; S412C30World* world_8c; char pad_90[0xc]; int id_9c; };
+#include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 #include "ui/C_vt620E50.hpp"   // folded: M61C524, S412C30Master
 class S412C30AIx { public: int F_412C00(); };
 class S412C30Obj {
@@ -117,7 +117,7 @@ public:
     virtual void u_0C0(); virtual void u_0C4(); virtual void u_0C8(); virtual void u_0CC(); virtual void u_0D0(); virtual void u_0D4();
     virtual void u_0D8(); virtual void u_0DC(); virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC();
     virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC(); virtual void u_100(); virtual char V_104();
-    virtual void V_108(int f); virtual float V_10C(S412C30Obj* o, S412C30Player* owner, S412C30Obj* o2); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
+    virtual void V_108(int f); virtual float V_10C(S412C30Obj* o, C_vt622368* owner, S412C30Obj* o2); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
     virtual void u_120(); virtual void u_124(); virtual float V_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134();
     virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C();
     virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164();
@@ -131,7 +131,7 @@ public:
     float Dist_52B460(S412C30Obj* o);
     int id_04;                       // +0x04
     C_vt620E50* master_08;        // +0x08
-    S412C30Player* owner_0c;         // +0x0c
+    C_vt622368* owner_0c;         // +0x0c
     char pad_10[0x20];
     float r_30;                      // +0x30
     char pad_34[4];
@@ -212,7 +212,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     g_6642E4 = 0;
     g_6642E8 = 0;
     g_6642EC = 0;
-    timer_174 += unit_04->owner_0c->world_8c->dt_a8;
+    timer_174 += ((S412C30World*)unit_04->owner_0c->world_8c)->dt_a8;
     field_18c = -1;
     if (unit_04->state_48 > 2)
         return 0;
@@ -252,7 +252,7 @@ int S412C30AI::Update_412C30(unsigned long time)
                     V_54(1);
                 }
             }
-            if (unit_04->owner_0c->F_48F970() == 1 && field_2c != -1 && field_2c < 100 &&
+            if (unit_04->owner_0c->Get_48F970() == 1 && field_2c != -1 && field_2c < 100 &&
                 order_28 == 0x262) {
                 int v = (int)(100.0f / unit_04->Dist_52B460(obj));
                 if (v > 99)
@@ -280,7 +280,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     pz_154 = unit_04->z_40;
     S412C30Grp* grp = 0;
     if (unit_04->group_78 != -1)
-        grp = unit_04->owner_0c->world_8c->FindEffect_5EB0F0(unit_04->group_78);
+        grp = ((S412C30World*)unit_04->owner_0c->world_8c)->FindEffect_5EB0F0(unit_04->group_78);
     if (order_28 != -1 || (grp != 0 && (grp->field_33c != -1 || grp->field_f4 == 1))) {
         hx_16c = unit_04->x_38;
         hy_170 = unit_04->y_3c;
@@ -327,7 +327,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     V_DC();
 
     if ((st != 1 || unit_04->master_08->cls_16 != 0x14) && t_134 > t_138 && field_30 == -1 &&
-        (target_34 == -1 || unit_04->owner_0c->id_9c == 0) &&
+        (target_34 == -1 || unit_04->owner_0c->player_id == 0) &&
         (grp == 0 || grp->F_46E810(0) == 1)) {
         t_134 = 0;
         V_D8(1);
@@ -336,11 +336,11 @@ int S412C30AI::Update_412C30(unsigned long time)
             t_140 = 0;
             V_D8(1);
         }
-    } else if ((field_30 != -1 || target_34 != -1) && unit_04->owner_0c->id_9c > 0) {
+    } else if ((field_30 != -1 || target_34 != -1) && unit_04->owner_0c->player_id > 0) {
         t_134 = 0;
     }
 
-    if (unit_04->owner_0c->F_48F970() == 1 && t_144 > t_148)
+    if (unit_04->owner_0c->Get_48F970() == 1 && t_144 > t_148)
         F_416EE0();
     return 1;
 }
@@ -1135,7 +1135,6 @@ void M_414300()
 // only by 0x413810): Add() records one candidate (up to 128) and the min/max
 // ranges, Score() turns them into weighted scores (10 / 75 / 10 + 5 bonus).
 class T662AI;
-class T662Player { public: int F_48F970(); };
 class T662Obj;
 class T662World { public: T662Obj* Get_5EA420(int id); };
 #include "types/game/M401930.h"
@@ -1157,10 +1156,10 @@ public:
     virtual float V_128();                 // +0x128
 
     T662AI* AI_52BDA0();
-    T662Player* Owner() { return owner_0c; }
+    C_vt622368* Owner() { return owner_0c; }
     int id_04;                       // +0x04
     M401930* master_08;           // +0x08
-    T662Player* owner_0c;            // +0x0C
+    C_vt622368* owner_0c;            // +0x0C
     char pad_10[0x30 - 0x10];
     float f_30;                      // +0x30
 };
@@ -1311,7 +1310,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             g_662BF0[best] = 1;
         }
     }
-    if (u->Owner()->F_48F970() == 1) {
+    if (u->Owner()->Get_48F970() == 1) {
         for (; n < count_1468; n++) {
             int best = -1;
             float bv = 0.0f;

@@ -5716,7 +5716,7 @@ struct S569C00 {
 #include "engine-late/T5E5CF0Map.hpp"
 struct Vec568DA0 { float x, y, z; };
 struct Int568DA0 { int x, y, z; };
-struct Owner568DA0 { char pad_00[0x9c]; int id_9c; char pad_a0[2]; unsigned char state_a2; };
+#include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 // The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
 class AI568DA0 {
 public:
@@ -5771,7 +5771,7 @@ public:
     virtual int Moving_28C();  // +0x28C 0x48F7F0
     int id_4;                     // +0x04
     C_vt621200* type_8;           // +0x08
-    Owner568DA0* info_c;          // +0x0C
+    C_vt622368* info_c;          // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
     char pad_34[4];
@@ -5894,9 +5894,9 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(r->id_0);
             if (!o)
                 continue;
-            if (o->info_c->state_a2 == 2)
+            if (o->info_c->b_a2 == 2)
                 continue;
-            if (((Owner5278_568DA0*)(Ctx55FA40*)player_100->ctx_5278)->Ally_1C(o->info_c->id_9c) == 1)
+            if (((Owner5278_568DA0*)(Ctx55FA40*)player_100->ctx_5278)->Ally_1C(o->info_c->player_id) == 1)
                 continue;
             if (o->f48 > 2)
                 continue;
@@ -6029,7 +6029,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             }
             Ids568DA0 ids;
             if (g_751a28.cands_18[g_751a28.order_d01c[n]].f1c == 1
-                && leader->Path_1C8(o->id_4, best, 0, o->info_c->id_9c, 0x1b, &ids) == 1) {
+                && leader->Path_1C8(o->id_4, best, 0, o->info_c->player_id, 0x1b, &ids) == 1) {
                 g->f138 = 0;
                 for (int m = 0; m < ids.count; m++) {
                     Unit568DA0* u = (Unit568DA0*)player_100->Get_410F20(ids.Ref(m));
