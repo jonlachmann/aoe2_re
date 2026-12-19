@@ -1256,6 +1256,23 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
     bases = {}
     for x in lay:
         bases[x] = set(chain(lay, x)[1:])
+    # classes the probe did not see (e.g. the unit chain when folding an action view): the bases of
+    # the authoritative definitions in layouts.json
+    adef = {}
+    for x, c in db["classes"].items():
+        ak = (c.get("authoritative") or {}).get("key")
+        if ak in views:
+            adef[x] = [b_["type"] for b_ in views[ak].get("bases") or []]
+
+    def abases(x, depth=0):
+        out_ = set()
+        for y in adef.get(x, ()):
+            if depth < 12:
+                out_ |= {y} | abases(y, depth + 1)
+        return out_
+    for x in adef:
+        if x not in bases:
+            bases[x] = abases(x)
     flat = {x: flat_layout(lay, x) for x in [cls] + downs}
     size = {x: lay[x]["size"] for x in [cls] + downs}
     plan = {}
@@ -1292,6 +1309,11 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                 continue
             ent[f["name"]] = {"kind": "field", "new": best[0], "down": owner if owner != cls else None,
                               "cast": best[1]}
+            if best[1]:
+                cty = next((norm_t(ty, {}) for n_, ty in cands if n_ == best[0]), "")
+                cp = ptr_pointee(cty)
+                if cp:
+                    ent[f["name"]]["cptr"] = sorted({cp} | set(bases.get(cp, ())))
         for i, (nm, sig) in enumerate(v.get("vslots") or []):
             if nm.startswith("~"):
                 continue
@@ -1396,7 +1418,18 @@ def scan_fold(t, op, out):
             for c in n.children:
                 if c.kind in ("public", "private", "protected") and any(
                         re.search(r"'(?:class |struct )?%s'" % re.escape(v), c.rest) for v in views):
-                    out["fail"].append("%s: a class derives from a folded view" % t.tu)
+                    # A derived class keeps its layout when the view and CLASS have the same sizeof
+                    # (op_fold checks it: op["derive_ok"]); it must not override a view slot by name
+                    # (the renamed base slot would leave its declaration a new virtual).
+                    if not op.get("derive_ok"):
+                        out["fail"].append("%s: a class derives from a folded view" % t.tu)
+                        continue
+                    vnames = {x[2] for x in mem.values()}
+                    for d in n.children:
+                        if d.kind == "CXXMethodDecl" and "virtual" in d.rest and name_of(d) in vnames:
+                            out["fail"].append("%s: %s overrides the folded view's %s" % (
+                                t.tu, name_of(n), name_of(d)))
+                    out["info"].setdefault("derived", []).append("%s:%s" % (t.tu, name_of(n)))
         if n.kind == "UnaryExprOrTypeTraitExpr" or n.kind == "CXXNewExpr":
             if any(re.search(r"\b%s\b(?!\s*\*)" % re.escape(v), n.rest) for v in views):
                 out["info"].setdefault("value", []).append("%s: sizeof/new" % t.tu)
@@ -1496,11 +1529,38 @@ def scan_fold(t, op, out):
                                      re.search(r"'(?:=|\+=|-=|\|=|&=)'", par.rest) and par.children
                                      and par.children[0] is ch) or
                                     (par.kind == "UnaryOperator" and re.search(r"'(?:&|\+\+|--)'", par.rest))):
+                ok = False
+                if par.kind == "BinaryOperator" and len(par.children) > 1:
+                    rhs = par.children[1]
+                    ok = "<NullToPointer>" in rhs.rest or strip(rhs).kind == "GNUNullExpr" or (
+                        strip(rhs).kind == "IntegerLiteral" and strip(rhs).rest.rstrip().endswith(" 0"))
+                elif par.kind == "UnaryOperator" and "'&'" in par.rest:
+                    q3 = par.parent
+                    while q3 is not None and q3.kind == "ParenExpr":
+                        q3 = q3.parent
+                    ok = q3 is not None and q3.kind == "CStyleCastExpr"   # &field reinterpreted anyway
+                if ok:
+                    continue
                 out["fail"].append("%s: %s::%s (pointee %s) is written/addressed; a cast would not be an lvalue"
                                    % (t.tu, v, nm, ent["cast"]))
                 continue
             if ent["cast"] == "":
                 continue                        # a derived-class pointer read as the view's pointee type
+            if ent.get("cptr"):
+                # `field->m` where m is declared by the canonical pointee class or its bases: the
+                # canonical pointer type reaches it without the cast
+                q2 = n.parent
+                while q2 is not None and (q2.kind == "ParenExpr" or (q2.kind == "ImplicitCastExpr" and
+                                                                     "<LValueToRValue>" in q2.rest)):
+                    q2 = q2.parent
+                if q2 is not None and q2.kind == "MemberExpr" and "->" in q2.rest:
+                    mt = ADDR_TAIL.search(q2.rest)
+                    d = t.by_addr.get(mt.group(2)) if mt else None
+                    rec = None
+                    if d is not None:
+                        rec = t.by_addr.get(parent_ref(d, "parent")) or d.parent
+                    if rec is not None and name_of(rec) in ent["cptr"]:
+                        continue
             # the value goes straight into an explicit cast, a truth test or a void* conversion: the
             # canonical pointer type serves as well
             q = par
@@ -1563,7 +1623,9 @@ def op_fold(ws, a):
     tus = set()
     for v in a.views:
         tus |= set(ws.mentioning(v)[0])
-    res = run_scans(ws, sorted(tus), {"op": "fold", "views": a.views, "plan": plan})
+    vsize = {x["size"] for x in db["views"].values() if x["name"] in a.views and x["scope"] == "top"}
+    derive_ok = vsize == {lay[cls]["size"]}
+    res = run_scans(ws, sorted(tus), {"op": "fold", "views": a.views, "plan": plan, "derive_ok": derive_ok})
     edits, fails, notes = merge_edits(res)
     vals = sorted({x for r in res for x in r["info"].get("value", [])})
     vsz = {v: [x["size"] for x in db["views"].values() if x["name"] == v and x["scope"] == "top"] for v in a.views}
@@ -1642,6 +1704,9 @@ def op_fold(ws, a):
     ncast = sum(txt.count("((") for (f, a_, b_), (txt, why) in edits.items() if why == "fold pointee cast")
     ndown = sum(txt.count("((") for (f, a_, b_), (txt, why) in edits.items() if why == "fold downcast")
     notes.append("pointee casts added: %d, downcasts added: %d" % (ncast, ndown))
+    der = sorted({x for r in res for x in r["info"].get("derived", [])})
+    if der:
+        notes.append("derived classes rebased onto %s: %s" % (cls, ", ".join(sorted({d.split(":")[-1] for d in der}))))
     notes.append("fold %s -> %s: %d member uses (%s)" % (", ".join(a.views), cls, sum(uses.values()), ", ".join(
         "%s x%d" % (k, n) for k, n in uses.most_common(12))))
     return texts, [], notes
