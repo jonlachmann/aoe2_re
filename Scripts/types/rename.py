@@ -2622,6 +2622,21 @@ def op_split_base(ws, a):
             continue
         new_lines.append(l)
     texts = {hdr: "\n".join(new_lines)}
+    # --slot-bodies: the class's unqualified calls of a moved slot body stay virtual calls: they name the
+    # placeholder slot (fold renames it to the canonical slot); `CLASS::Name(` (the definition, direct calls)
+    # keeps the body's name
+    if special:
+        for f in ws.tus() + [x for x in ws.files() if x.endswith((".hpp", ".h"))]:
+            if f == hdr:
+                continue
+            src0 = texts.get(f, ws.src(f).orig)
+            if cls not in src0:
+                continue
+            new = src0
+            for nm, ph in special.values():
+                new = re.sub(r"(?<![:\w])%s(\s*\()" % re.escape(nm), ph + r"\1", new)
+            if new != src0:
+                texts[f] = new
     # verify the layout
     old = s.orig
     open(os.path.join(ws.root, hdr), "w", encoding="latin-1").write(texts[hdr])
