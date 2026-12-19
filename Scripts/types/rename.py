@@ -1250,6 +1250,25 @@ def view_defs(ws, name):
     return out
 
 
+def gptr_field(ws, db, cls, name):
+    """Is CLASS's field NAME declared through GPTR(...) in its authoritative header (or a base's)?"""
+    seen = 0
+    while cls and seen < 12:
+        seen += 1
+        ak = ((db["classes"].get(cls) or {}).get("authoritative") or {}).get("key")
+        v = db["views"].get(ak) if ak else None
+        if not v:
+            return False
+        txt = ws.src(v["file"]).orig
+        if re.search(r"\bGPTR\s*\((?:[^()]|\([^()]*\))*\)\s+%s\s*;" % re.escape(name), txt):
+            return True
+        if re.search(r"\b%s\s*;" % re.escape(name), txt):
+            return False
+        bs = v.get("bases") or []
+        cls = bs[0]["type"] if bs else None
+    return False
+
+
 def fold_plan(ws, a, db, lay, vt, meths, downs):
     """Mapping of every view member to the canonical member: {key: {member: entry}}."""
     cls = a.cls
@@ -1304,7 +1323,11 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                 if c == "up" and (best is None or best[1]):
                     best = (n, "")
                 if c == "cast" and best is None:
-                    best = (n, re.sub(r"\s+\*", "*", C.strip_tag(f["ctype"])))
+                    vc = re.sub(r"\s+\*", "*", C.strip_tag(f["ctype"]))
+                    if vc in ("int", "unsigned int", "long") and gptr_field(ws, db, owner, n):
+                        # natively a GPTR field is a GuestPtr32<T>: only its T* conversion is implicit
+                        vc = "%s)(%s" % (vc, re.sub(r"\s+\*", "*", C.strip_tag(norm_t(ty, {}))))
+                    best = (n, vc)
             if best is None:
                 ent[f["name"]] = {"bad": "+0x%X %s: %s has %s" % (off, tv, owner, ", ".join(
                     "%s %s" % (ty, n) for n, ty in cands) or "no field there")}
