@@ -23,10 +23,7 @@ class C_vt621A28_Clock {
 public:
     float DeltaSec_5EB2F0();
 };
-struct C_vt621A28_Outer {
-    char pad_00[0x8c];
-    C_vt621A28_Clock* clock_8c;  // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
 // Waypoint path owned at +0x108/+0x10C (dtor 0x4A6980).
 class C_vt621A28_Path {
@@ -65,7 +62,7 @@ public:
 
     int id_04;                      // +0x04
     C_vt620C7C* master_08;   // +0x08
-    C_vt621A28_Outer* outer_0c;     // +0x0C
+    C_vt622368* outer_0c;     // +0x0C
     C_vt621A28_Sprite* sprite_10;   // +0x10
     char pad_14[0xa4 - 0x14];
     float speed_a4;                 // +0xA4

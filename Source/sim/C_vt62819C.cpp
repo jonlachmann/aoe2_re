@@ -53,11 +53,11 @@ C_vt62819C* C_vt62819C::D_53D8E0(int flags)
 
 // ---- batch 18 (u1): 0x62819C action (type 0x65) ----
 #ifndef MATCHED_NATIVE
-class T53D900Owner { public: char pad_00[0x9c]; int id_9c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T53D900Unit {
 public:
     char pad_00[0x0c];
-    T53D900Owner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
 };
@@ -127,7 +127,7 @@ C_vt62819C_53D900::C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit*
     code_04 = 0x65;
     type_30 = type;
     f40 = 0;
-    if (target && unit->owner_0c->id_9c == target->owner_0c->id_9c) {
+    if (target && unit->owner_0c->player_id == target->owner_0c->player_id) {
         ((C_vt62819C*)this)->SetTarget_53E7E0((C_vt61CE24*)target);
         x_20 = target->x_38;
         y_24 = target->y_3c;

@@ -139,7 +139,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         break;
     }
     case 10:
-        if (actor_08 && ((T6280B4Unit*)actor_08)->player_0c->field_9c == 0)
+        if (actor_08 && ((T6280B4Unit*)actor_08)->player_0c->player_id == 0)
         {
             timer_2C = 0.5f;
             return;
@@ -172,7 +172,7 @@ unsigned char C_vt6280B4::Update_53CF70()
     switch (state_0c)
     {
     case 10:
-        timer_2C -= ((T6280B4Unit*)actor_08)->player_0c->world_8c->tick_a8;
+        timer_2C -= ((T6280B4World*)((T6280B4Unit*)actor_08)->player_0c->world_8c)->tick_a8;
         if (timer_2C <= 0.0)
         {
             SetState_4015F0(6);
@@ -193,7 +193,7 @@ unsigned char C_vt6280B4::Update_53CF70()
     }
     case 100:
         ((T6280B4UnitV*)actor_08)->Stop_B0();
-        ((T6280B4UnitV*)actor_08)->Set_4C(*((T6280B4Unit*)actor_08)->player_0c->world_8c->field_4c);
+        ((T6280B4UnitV*)actor_08)->Set_4C(*((T6280B4World*)((T6280B4Unit*)actor_08)->player_0c->world_8c)->field_4c);
         SetState_4015F0(6);
         return 0;
     case 1:
@@ -232,11 +232,11 @@ int C_vt6280B4::PickEnemy_53D0E0()
     short y0 = cy - 3;
     short y1 = cy + 3;
     short x1 = (short)u->x_38 + 3;
-    T6280B4World* w = u->player_0c->world_8c;
+    T6280B4World* w = ((T6280B4World*)u->player_0c->world_8c);
     float dist[9];
     int cnt[9];
     T6280B4Map* map = w->map_34;
-    int me = u->player_0c->field_9c;
+    int me = u->player_0c->player_id;
     int n = w->players_48;
     int i;
     for (i = 0; i < n; i++) {
@@ -257,8 +257,8 @@ int C_vt6280B4::PickEnemy_53D0E0()
         for (short x = x0; x <= x1; x++) {
             for (int k = 0; k < map->rows_8e8c[y][x].count_d; k++) {
                 T6280B4Unit* o = map->rows_8e8c[y][x].objs_14[k];
-                T6280B4Player* op = o->player_0c;
-                int id = op->field_9c;
+                C_vt622368* op = o->player_0c;
+                int id = op->player_id;
                 if (id == 0)
                     continue;
                 short c = o->proto_08->cls_16;
@@ -269,7 +269,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                     continue;
                 T6280B4Unit* self = ((T6280B4Unit*)actor_08);
                 int sp = 0;
-                if (self->proto_08->id_10 == 0x252 && op->res_a8->f184 > 0.0f)
+                if (self->proto_08->id_10 == 0x252 && ((T6280B4Res*)op->attrs)->f184 > 0.0f)
                     sp = 1;
                 if (id == me) {
                     if (sp)
@@ -302,7 +302,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
         return 0;
     if (found_s1 == 1) {
         if (best > 0)
-            return ((T6280B4Unit*)actor_08)->player_0c->world_8c->field_4c[best];
+            return ((T6280B4World*)((T6280B4Unit*)actor_08)->player_0c->world_8c)->field_4c[best];
         return 0;
     }
     if (found_s1 > 1) {
@@ -316,7 +316,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                 }
             }
             if (best > 0)
-                return ((T6280B4Unit*)actor_08)->player_0c->world_8c->field_4c[best];
+                return ((T6280B4World*)((T6280B4Unit*)actor_08)->player_0c->world_8c)->field_4c[best];
             return 0;
         }
         best = -1;
@@ -328,7 +328,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
             }
         }
         if (best > 0)
-            return ((T6280B4Unit*)actor_08)->player_0c->world_8c->field_4c[best];
+            return ((T6280B4World*)((T6280B4Unit*)actor_08)->player_0c->world_8c)->field_4c[best];
     }
     return 0;
 }

@@ -15,8 +15,8 @@ public:
 #ifndef MATCHED_NATIVE
 int __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
-class T54CC60Player { public: char pad_00[0x9c]; int f9c; };
-class T54CC60Unit { public: char pad_00[0x0c]; T54CC60Player* owner_0c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
+class T54CC60Unit { public: char pad_00[0x0c]; C_vt622368* owner_0c; };
 class T54CC60Action {
 public:
     T54CC60Action(int unit, int a2);
@@ -57,7 +57,7 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
     else
         f40 = 2000.0f;
     if (state_0c == 7)
-        g_6645c4->SetBound_422260(unit_08->owner_0c->f9c, (int)f2c);
+        g_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f2c);
 }
 #endif
 
@@ -128,7 +128,7 @@ public:
     virtual void Unvis_F4(void* player, int a, int b, int c);   // +0xF4
     int field_04;                 // +0x04
     char pad_08[0x0c - 0x08];
-    T54CC60Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48
     char pad_49[0x21d - 0x49];
@@ -154,14 +154,14 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
         T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
-            if (i != ((U54CFB0*)actor_08)->owner_0c->f9c) {
+            if (i != ((U54CFB0*)actor_08)->owner_0c->player_id) {
                 ((U54CFB0*)actor_08)->Unvis_F4(players[i], 1, -1, 0);
                 ((U54CFB0*)actor_08)->Vis_F0(players[i], 0, -1, 0);
             }
         }
         if (!((C_TribeWorld*)g_6645c4->world_41C)->field_200)
-            g_6645c4->SetBound_422260(((U54CFB0*)actor_08)->owner_0c->f9c, (int)f40);
-        g_6645c4->Notify_40(0x6d, ((U54CFB0*)actor_08)->owner_0c->f9c, (int)f40,
+            g_6645c4->SetBound_422260(((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40);
+        g_6645c4->Notify_40(0x6d, ((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40,
                             ((U54CFB0*)actor_08)->field_04, 0);
         break;
     }
@@ -169,9 +169,9 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
         T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
-            if (i != ((U54CFB0*)actor_08)->owner_0c->f9c)
+            if (i != ((U54CFB0*)actor_08)->owner_0c->player_id)
                 ((U54CFB0*)actor_08)->Vis_F0(players[i], 1, -1, 0);
-        g_6645c4->Notify_40(0x6c, ((U54CFB0*)actor_08)->owner_0c->f9c, (int)f40,
+        g_6645c4->Notify_40(0x6c, ((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40,
                             ((U54CFB0*)actor_08)->field_04, 0);
         break;
     }
@@ -268,12 +268,12 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
         int i;
         if (state_0c == 6) {
             for (i = 1; i < n; i++)
-                if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
+                if (i != ((U54CFB0*)unit_08)->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
         }
         if (state_0c == 7) {
             for (i = 1; i < n; i++)
-                if (i != ((U54CFB0*)unit_08)->owner_0c->f9c)
+                if (i != ((U54CFB0*)unit_08)->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
             if (!((C_TribeWorld*)g_6645c4->world_41C)->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
@@ -290,10 +290,10 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
                 }
                 g_6645c4->Clear_422240(pl->id_9c);
                 if (found)
-                    g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->f9c, (int)f40);
+                    g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->player_id, (int)f40);
             }
         }
-        g_6645c4->Notify_40(0x6e, ((U54CFB0*)unit_08)->owner_0c->f9c, 0,
+        g_6645c4->Notify_40(0x6e, ((U54CFB0*)unit_08)->owner_0c->player_id, 0,
                             ((U54CFB0*)unit_08)->field_04, 0);
     }
 }

@@ -184,7 +184,7 @@ MATCH_FUNC(0x544FD0)
 int C_vt628998::Stop_544FD0()
 {
     SetState_4015F0(1);
-    C544FD0* c = ((A544FD0*)actor_08)->field_c->field_a8;
+    C544FD0* c = ((C544FD0*)((A544FD0*)actor_08)->field_c->attrs);
     float t = c->field_4;
     t += g_6289F8;
     c->field_4 = t;

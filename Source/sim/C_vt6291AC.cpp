@@ -410,13 +410,7 @@ public:
     float dt_a8;                  // +0xA8
     struct T54B9D0Unit* GetObject_5EA420(int id);
 };
-class T54B9D0Player {
-public:
-    char pad_00[0x8c];
-    T54B9D0World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
 struct T54B9D0Unit {
@@ -430,7 +424,7 @@ public:
     virtual char CanWork_2F0(T54B9D0Unit* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     char pad_08[4];
-    T54B9D0Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48
 };
@@ -467,12 +461,12 @@ WIP_FUNC(0x54B9D0)
 unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 {
     if (target_id_18 != -1) {
-        T54B9D0Unit* o = unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18);
+        T54B9D0Unit* o = ((T54B9D0World*)unit_08->owner_0c->world_8c)->GetObject_5EA420(target_id_18);
         if (!o)
             SetTarget_54(o);
     }
     if (target2_id_1c != -1) {
-        T54B9D0Unit* o = unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c);
+        T54B9D0Unit* o = ((T54B9D0World*)unit_08->owner_0c->world_8c)->GetObject_5EA420(target2_id_1c);
         if (!o)
             SetTarget2_58(o);
     }
@@ -481,7 +475,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
     if (target2_14 && target2_14->state_48 >= 7)
         SetTarget2_58(0);
     T54B9D0Unit* t = target_10;
-    if (t && unit_08->owner_0c->id_9c == t->owner_0c->id_9c) {
+    if (t && unit_08->owner_0c->player_id == t->owner_0c->player_id) {
         SetTarget_54(0);
         SetTarget2_58(0);
         SetState_5C(1);
@@ -492,7 +486,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
     switch (state_0c) {
     case 11:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += ((T54B9D0World*)unit_08->owner_0c->world_8c)->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 if (t) {
@@ -518,7 +512,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
         return 0;
     case 4:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += ((T54B9D0World*)unit_08->owner_0c->world_8c)->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 if (t) {
@@ -555,7 +549,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
         return 0;
     case 8:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += ((T54B9D0World*)unit_08->owner_0c->world_8c)->dt_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 SetState_5C(8);

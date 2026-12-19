@@ -1851,7 +1851,7 @@ char C_vt6213C0::Copy_47F3F0(int x0, int y0, int x1, int y1)
                 for (int j = 0; j < TLIST(y, x)->count; j++) {
                     M6213Unit* u = TLIST(y, x)->items[j];
                     *(int*)&COPY_8EF8->objs[k].id = u->type->id_10;
-                    COPY_8EF8->objs[k].owner = u->owner->f9c;
+                    COPY_8EF8->objs[k].owner = u->owner->player_id;
                     COPY_8EF8->objs[k].x = u->x_38 - x0;
                     COPY_8EF8->objs[k].y = u->y_3c - y0;
                     if (u->type->type_04 > 0x1e)
@@ -2643,7 +2643,7 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
             lit = 1;
             shade = 1;
         }
-        M6213Player* p = u->owner;
+        C_vt622368* p = u->owner;
         int kind = u->type->fog_visibility_6d;
         if (shade && mode == 0)
             surf->Prep_5DC550(0, 0x28);
@@ -2652,16 +2652,16 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
                 saved = g_74079c;
                 g_74079c = 0;
             }
-            u->Draw(a2, a3, a4, p->f158);
+            u->Draw(a2, a3, a4, p->field_158);
             if (mode != 15)
                 g_74079c = saved;
         } else {
             if (mode == 0x80 || fog) {
                 if (kind == 3) {
-                    if (((int*)(p->info->arr[p->info->idx] + 0xfc))[p->f9c])
+                    if (((int*)(((M6213PlayerInfo*)p->world_8c)->arr[((M6213PlayerInfo*)p->world_8c)->idx] + 0xfc))[p->player_id])
                         u->Draw(a2, a3, a4, u->fac);
                 } else if (kind) {
-                    u->Draw(a2, a3, a4, p->f158);
+                    u->Draw(a2, a3, a4, p->field_158);
                 } else if (u->f36) {
                     u->DrawShadow_527AE0(a2, a3, a4);
                 }

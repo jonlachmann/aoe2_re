@@ -79,17 +79,17 @@ struct Obj584F20 {
     float x_38, y_3c, z_40;       // +0x38
 };
 struct Tbl584F20 { Obj584F20* Find_5EA420(int id); };
-struct Info584F20 { char pad_00[0x8c]; Tbl584F20* table_8c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct Unit584F20 {
     char pad_00[0xc];
-    Info584F20* info_c;           // +0x0C
+    C_vt622368* info_c;           // +0x0C
     int M_537DE0(int id, int a2);
 };
 MATCH_FUNC(0x584F20)
 int C_vt62A0C0::Order_584F20(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    Obj584F20* o = unit_04->info_c->table_8c->Find_5EA420(id);
+    Obj584F20* o = ((Tbl584F20*)unit_04->info_c->world_8c)->Find_5EA420(id);
     if (!o)
         return 0;
     int c = o->type_8->f16;
@@ -620,7 +620,7 @@ int C_vt62A0C0::Take_585BB0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
     if ((a2 != 0 || task_30 != 0x278) && unit_04->M_537DE0(id, a2) == 1) {
-        Obj584F20* o = unit_04->info_c->table_8c->Find_5EA420(id);
+        Obj584F20* o = ((Tbl584F20*)unit_04->info_c->world_8c)->Find_5EA420(id);
         SetTask_412BF0(0x278);
         if (!o)
             Note_416DA0(id, -1, 0.0f, 0.0f, 0.0f);

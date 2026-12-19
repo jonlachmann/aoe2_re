@@ -572,10 +572,7 @@ void C_diam_map_rge::DrawExploredTiles_444740()
 // Minimap view of a world object (unit): owner player, master record,
 // position and minimap colours.
 // local view kept: the unit class C_vt61CE24 models +0x0C/+0xC0 differently.
-struct DiamMapOwner {
-    char pad_00[0x9c];
-    int index_9c;                 // +0x9C player number
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 class DiamMapObj {
 public:
@@ -647,7 +644,7 @@ public:
     virtual char Selected_104();  // +0x104
     int pad_04;
     C_vt621200* master_08;     // +0x08
-    DiamMapOwner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x1c - 0x10];
     void* tile_1c;                // +0x1C (placed on the map)
     char pad_20[0x36 - 0x20];
@@ -872,7 +869,7 @@ void C_diam_map_rge::DrawObjects_444D30()
         for (k = 0; k < count; k++) {
             DiamMapObj* o = items[k];
             if (o && !(o->flags_36 & 1)) {
-                if (o->owner_0c != (DiamMapOwner*)player_fc || !o->Selected_104())
+                if (o->owner_0c != (C_vt622368*)player_fc || !o->Selected_104())
                     DrawObject_100(o, c1, c2);
             }
         }
@@ -949,7 +946,7 @@ void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsign
     if (obj->type_4e == 0x19) {
         if (vis == 0xf)
             return;
-        if (p->diplomacy_fc[obj->owner_0c->index_9c] == 1 && !(obj->seen_mask_c0 & mask_164)) {
+        if (p->diplomacy_fc[obj->owner_0c->player_id] == 1 && !(obj->seen_mask_c0 & mask_164)) {
             mode = obj->mode_c4;
             color = obj->color_c5;
             color2 = color;

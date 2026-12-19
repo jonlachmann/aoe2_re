@@ -30,7 +30,7 @@ extern int* g_77227c[];
 extern char g_vt_627428;
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 struct Map52C930 { int Add_45DA00(void* o, int* cell); };
-struct Own52C930 { char pad_00[0x90]; Map52C930* f90; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class B52C930 {
 public:
     B52C930(int a1, int a2, int a3, int a4, int a5, int a6);
@@ -38,7 +38,7 @@ public:
     void* vptr_00;            // +0x00
     char pad_04[4];
     C_vt620C7C* field_08;     // +0x08
-    Own52C930* field_0c;      // +0x0C
+    C_vt622368* field_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;
     float f3c;
@@ -107,7 +107,7 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     if (k != 0x33 && k != 0x36 && !f21d && !f1c4) {
         int y = (int)f3c;
         int x = (int)f38;
-        f254 = field_0c->f90->Add_45DA00(this, &g_77227c[y][x]);
+        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
     }
 }
 #endif
@@ -383,7 +383,7 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
     if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
-        f254 = field_0c->f90->Add_45DA00(this, &g_77227c[y][x]);
+        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
     }
 }
 #endif
@@ -399,7 +399,7 @@ public:
     void* vptr_00;            // +0x00
     char pad_04[4];
     C_vt620C7C* field_08;     // +0x08
-    Own52C930* field_0c;      // +0x0C
+    C_vt622368* field_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;
     float f3c;
@@ -463,7 +463,7 @@ U_52CD90::U_52CD90(int a1, int a2, int a3)
     if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
-        f254 = field_0c->f90->Add_45DA00(this, &g_77227c[y][x]);
+        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
     }
 }
 #endif
@@ -1633,7 +1633,7 @@ public:
 class KindDel52F510 { public: virtual ~KindDel52F510(); };
 struct Map52F480 { int Add_45DA00(void* o, int* cell); void Remove_45DAB0(void* o); };
 struct World52F510 { char pad_00[0x10]; int time_10; };
-struct Own52F480 { char pad_00[0x74]; Kind52F480** kinds_74; char pad_78[0x8c - 0x78]; World52F510* world_8c; Map52F480* map_90; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class Obs52F480 { public: void Add_49B660(void* o); void Remove_49BBB0(void* o); };
 extern Obs52F480* g_66db74;
 class C_vt627428_52F480 {
@@ -1643,7 +1643,7 @@ public:
     virtual void __cdecl Log_168(void* a);              // +0x168
     char pad_04[0x08 - 4];
     Kind52F480* field_08;         // +0x08
-    Own52F480* field_0c;          // +0x0C
+    C_vt622368* field_0c;          // +0x0C
     char pad_10[0x38 - 0x10];
     float field_38;                   // +0x38
     float field_3c;                   // +0x3C
@@ -1823,7 +1823,7 @@ void C_vt627428_52F480::Found_52F480()
         field_195 = 1;
         field_08->f3c = 0;
         field_08->f93 = 0;
-        field_0c->map_90->Remove_45DAB0(this);
+        ((Map52F480*)field_0c->field_90)->Remove_45DAB0(this);
         field_254 = 0;
         field_21d = 1;
     }
@@ -1836,17 +1836,17 @@ void C_vt627428_52F480::Unfound_52F510()
         int id = field_08->f10;
         if (field_08)
             delete (KindDel52F510*)field_08;
-        field_08 = field_0c->kinds_74[id];
+        field_08 = ((Kind52F480**)field_0c->objs)[id];
         field_195 = 0;
         field_21d = 0;
         short k = field_08->f16;
         if (k != 0x33 && k != 0x36 && (!field_1c4 || k == 0x27)) {
             int y = (int)field_3c;
             int x = (int)field_38;
-            field_254 = field_0c->map_90->Add_45DA00(this, &g_77227c[y][x]);
+            field_254 = ((Map52F480*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
         }
         g_66db74->Add_49B660(this);
-        field_114 = field_0c->world_8c->time_10;
+        field_114 = ((World52F510*)field_0c->world_8c)->time_10;
     }
 }
 #endif
@@ -4137,7 +4137,7 @@ void C_vt627428::Vt_52E380()
             int id = (int)field_1c4 - 1;
             field_1c4 = (C_vt627428*)((C_vt627094*)this)->GetObject_529B40(id);
             if (((Kind52F480*)master_08)->f16 != 0x27)
-                ((Own52F480*)owner_0C)->map_90->Remove_45DAB0(this);
+                ((Map52F480*)((C_vt622368*)owner_0C)->field_90)->Remove_45DAB0(this);
         }
         for (int i = 0; i < 4; i++) {
             if (table[i])
@@ -5482,7 +5482,7 @@ void C_vt627428::M_52DB60()
     if (object_state_48 == 2)
         this->Slot_37C();
     C_vt61CE24::Kill_408030();
-    ((Own52F480*)owner_0C)->map_90->Remove_45DAB0(this);
+    ((Map52F480*)((C_vt622368*)owner_0C)->field_90)->Remove_45DAB0(this);
     field_254 = 0;
 #endif
 }

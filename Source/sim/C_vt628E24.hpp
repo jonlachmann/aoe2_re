@@ -6,13 +6,7 @@
 
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 class T628E24World { public: char pad_00[0xa8]; float dt_a8; };
-class T628E24Player {
-public:
-    char pad_00[0x74];
-    void** types_74;              // +0x74
-    char pad_78[0x8c - 0x78];
-    T628E24World* world_8c;       // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T628E24Unit {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -24,7 +18,7 @@ public:
     virtual void Morph_5C(void* type);   // +0x5C
     int id_04;                    // +0x04
     C_vt62B0A8* master_08;     // +0x08
-    T628E24Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628E24_Base

@@ -105,18 +105,10 @@ class T540E70Notify {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void Seen_1C(class T540E70Owner* who, float x, float y, float z);  // +0x1C
+    virtual void Seen_1C(class C_vt622368* who, float x, float y, float z);  // +0x1C
 };
 class T540E70Info { public: char pad_00[0x288]; T540E70Notify* notify_288; };
-class T540E70Owner {
-public:
-    char pad_00[0x74];
-    T540E70Info* info_74;         // +0x74
-    char pad_78[0x8c - 0x78];
-    struct T540E70World* world_8c; // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T628528Unit;
 struct T540E70Tile {
     char pad_00[0x0d];
@@ -138,7 +130,7 @@ class T628528Unit {
 public:
     char pad_00[8];
     C_vt621200* master_08;     // +0x08
-    T540E70Owner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
 };
@@ -155,7 +147,7 @@ char C_vt628528::Update_540E10()
         SetState_4015F0(10);
         break;
     case 10:
-        timer_2C -= ((T628528Unit*)actor_08)->owner_0c->world_8c->tick_a8;
+        timer_2C -= ((T540E70World*)((T628528Unit*)actor_08)->owner_0c->world_8c)->tick_a8;
         if (timer_2C <= 0.0)
             SetState_4015F0(6);
         break;
@@ -172,7 +164,7 @@ void C_vt628528::Reveal_540E70()
     short y0 = (short)(int)(u->y_3c - 1.0f - m->radius_y_38);
     short x1 = (short)(int)(((T628528Unit*)actor_08)->x_38 + m->radius_x_34 + 1.0f);
     short y1 = (short)(int)(m->radius_y_38 + u->y_3c + 1.0f);
-    T540E70Map* map = u->owner_0c->world_8c->map_34;
+    T540E70Map* map = ((T540E70World*)u->owner_0c->world_8c)->map_34;
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
@@ -187,10 +179,10 @@ void C_vt628528::Reveal_540E70()
             for (int k = 0; k < tile->count_0d; k++) {
                 T628528Unit* o = tile->list_14[k];
                 if (o->owner_0c != ((T628528Unit*)actor_08)->owner_0c) {
-                    char* p = &seen_40[o->owner_0c->id_9c];
+                    char* p = &seen_40[o->owner_0c->player_id];
                     if (!*p) {
                         *p = 1;
-                        o->owner_0c->info_74->notify_288->Seen_1C(o->owner_0c, o->x_38, o->y_3c, o->z_40);
+                        ((T540E70Info*)o->owner_0c->objs)->notify_288->Seen_1C(o->owner_0c, o->x_38, o->y_3c, o->z_40);
                     }
                 }
             }

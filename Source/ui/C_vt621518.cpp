@@ -206,10 +206,7 @@ public:
 };
 struct T621518Map { char pad[8]; int w; int h; };
 struct T621518World { char pad[0x34]; T621518Map* map_34; };
-struct T621518Owner {
-    char pad_00[0x74]; T621518Master** masters_74;
-    char pad_78[0x8c - 0x78]; T621518World* world_8c;
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T621518Queue { public: void Prepend_405F00(void* t); };
 class C_vt621518;
 class T621518Task {             // 0x406550 (C_vt61CC40 target task)
@@ -272,8 +269,8 @@ int C_vt621518::Move_487DE0()
     float x = vx_ac + x_38;
     float y = vy_b0 + y_3c;
     float z = vz_b4 + z_40;
-    if (x < 0.0f || owner_0c->world_8c->map_34->w <= x || y < 0.0f ||
-        owner_0c->world_8c->map_34->h <= y)
+    if (x < 0.0f || ((T621518World*)owner_0c->world_8c)->map_34->w <= x || y < 0.0f ||
+        ((T621518World*)owner_0c->world_8c)->map_34->h <= y)
         Remove_74();
     if (Height_38(x, y, z) == z_40)
         return 1;
@@ -359,7 +356,7 @@ void C_vt621518::RestoreMaster_488120()
 {
     if (own_master_17c) {
         T621518Master* m = master_08;
-        master_08 = owner_0c->masters_74[m->id_10];
+        master_08 = ((T621518Master**)owner_0c->objs)[m->id_10];
         own_master_17c = 0;
         if (m)
             m->D_00(1);

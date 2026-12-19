@@ -32,12 +32,12 @@ int __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 #include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
-class T54C060Player { public: char pad_00[0x74]; T54C060Type** types_74; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T54C060Unit {
 public:
     char pad_00[8];
     M401930* master_08;     // +0x08
-    T54C060Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
 };
 class T54BF70Action {
 public:
@@ -103,7 +103,7 @@ C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y,
     if (obj) {
         short id = unit_08->master_08->id_1fa;
         if (id != -1) {
-            T54C060Type* t = unit_08->owner_0c->types_74[id];
+            T54C060Type* t = ((T54C060Type**)unit_08->owner_0c->objs)[id];
             if (t)
                 f48 = t->f134;
         }
@@ -127,7 +127,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
         T54C060Unit* u = unit_08;
         short id = u->master_08->id_1fa;
         if (id != -1) {
-            T54C060Type* t = u->owner_0c->types_74[id];
+            T54C060Type* t = ((T54C060Type**)u->owner_0c->objs)[id];
             if (t) {
                 b44 = 0;
                 ((C_vt61CE24*)u)->SetType_408010((C_vt621200*)t);
@@ -262,15 +262,7 @@ public:
     float dt_a8;                  // +0xA8
     struct T54C3D0Unit* GetObject_5EA420(int id);
 };
-class T54C3D0Player {
-public:
-    char pad_00[0x74];
-    struct T54C3D0Type** types_74; // +0x74
-    char pad_78[0x8c - 0x78];
-    T54C3D0World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 struct T54C3D0Unit {
 public:
@@ -297,7 +289,7 @@ public:
     virtual float Vol_128();              // +0x128
     int id_04;                    // +0x04
     C_vt62B0A8* master_08;     // +0x08
-    T54C3D0Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
     char pad_10[0x30 - 0x10];
     float f30;                    // +0x30 hit points (float)
     char pad_34[4];
@@ -317,7 +309,7 @@ struct T54C3D0Type {
 public:
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
     virtual void a4(); virtual void a5(); virtual void a6();
-    virtual T54C3D0Unit* Make_1C(T54C3D0Player* pl, float x, float y, float z); // +0x1C
+    virtual T54C3D0Unit* Make_1C(C_vt622368* pl, float x, float y, float z); // +0x1C
 };
 MATCH_FUNC(0x54C3D0)
 unsigned char C_vt629294::Update_54C3D0()
@@ -325,7 +317,7 @@ unsigned char C_vt629294::Update_54C3D0()
     if (target_10 && targetId_18 == -1)
         target_10 = 0;
     if (targetId_18 != -1) {
-        if (!((T54C3D0Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18)
+        if (!((T54C3D0World*)((T54C3D0Unit*)actor_08)->owner_0c->world_8c)->GetObject_5EA420(targetId_18)
             || (target_10 && ((T54C3D0Unit*)target_10)->state_48 >= 3))
             SetTarget_402960(0);
     }
@@ -363,7 +355,7 @@ unsigned char C_vt629294::Update_54C3D0()
         if (g_6645c4->field_9DC)
             d = 1000.0f;
         else
-            d = ((T54C3D0Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;
+            d = ((T54C3D0World*)((T54C3D0Unit*)actor_08)->owner_0c->world_8c)->dt_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;
         timer_2C += d;
         if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
             break;
@@ -372,7 +364,7 @@ unsigned char C_vt629294::Update_54C3D0()
         for (int i = 0; i < 4; i++) {
             if (m->f1d0[i] != -1) {
                 T54C3D0Unit* u = ((T54C3D0Unit*)actor_08);
-                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = u->owner_0c->types_74[m->f1d0[i]]->Make_1C(u->owner_0c,
+                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = ((T54C3D0Type**)u->owner_0c->objs)[m->f1d0[i]]->Make_1C(u->owner_0c,
                     u->x_38 + m->f1d8[i], m->f1e8[i] + u->y_3c, u->z_40);
                 if (((T54C3D0Unit*)actor_08)->subs_1c8[i]) {
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->parent_1c4 = ((T54C3D0Unit*)actor_08);
@@ -384,7 +376,7 @@ unsigned char C_vt629294::Update_54C3D0()
         SetState_4015F0(1);
         if (target_10) {
             T54C3D0Snd* snd = ((T54C3D0Unit*)actor_08)->Get_52BDA0();
-            snd->Play_10(((T54C3D0Unit*)actor_08)->owner_0c->id_9c, 0x2bc, ((T54C3D0Unit*)target_10)->id_04, ((T54C3D0Unit*)target_10)->owner_0c->id_9c,
+            snd->Play_10(((T54C3D0Unit*)actor_08)->owner_0c->player_id, 0x2bc, ((T54C3D0Unit*)target_10)->id_04, ((T54C3D0Unit*)target_10)->owner_0c->player_id,
                          ((T54C3D0Unit*)target_10)->x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)actor_08)->Vol_128(), 0, 0, 0x32);
         }
         return 1;

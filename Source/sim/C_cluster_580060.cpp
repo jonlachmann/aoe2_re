@@ -1058,7 +1058,7 @@ public:
     T629C5CAction* Get_52BDA0();
     int id_04;                    // +0x04
     C_vt621200* type_08;         // +0x08
-    struct T582730Owner* owner_0c; // +0x0C
+    class C_vt622368* owner_0c; // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -1068,7 +1068,7 @@ public:
     T582730Acts* acts_130;        // +0x130
     float Dist_52B460(void* o);
 };
-struct T582730Owner { char pad_00[0x9c]; int id_9c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt627094.hpp"   // folded: T582730Obj
 
 // 0x582730 — retarget unit u: skip units whose current action (+0x130) is
@@ -1112,7 +1112,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         return 1;
     if (!u->Attack_1BC(tid, u->Range_128(), 0, -1, -1, 0))
         return 0;
-    char r = Order_57D850(u->id_04, t->world_x_38, t->world_y_3c, tid, ((T582730Owner*)t->owner_0c)->id_9c, 0, 0, -1, 0, 50) != 0;
+    char r = Order_57D850(u->id_04, t->world_x_38, t->world_y_3c, tid, ((C_vt622368*)t->owner_0c)->player_id, 0, 0, -1, 0, 50) != 0;
     return r;
 }
 
@@ -1267,7 +1267,7 @@ void C_vt629C5C::Retarget_582D30()
                 continue;
             if (!u->Attack_1BC(e->id_04, u->Range_128(), 0, -1, -1, 0))
                 continue;
-            if (Order_57D850(u->id_04, e->x_38, e->y_3c, e->id_04, e->owner_0c->id_9c, 0, 0, -1, 0, 0x32))
+            if (Order_57D850(u->id_04, e->x_38, e->y_3c, e->id_04, e->owner_0c->player_id, 0, 0, -1, 0, 0x32))
                 k++;
         }
     }
@@ -1430,7 +1430,6 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
 // Matched by reading each list id into a local before the world lookup
 // (the original evaluates the id first; fixed registers and frame slots too).
 #ifndef MATCHED_NATIVE
-struct T583930Info { char pad_00[0x9c]; int id_9c; };
 class T583930Obj;
 struct T583930Units { T583930Obj** data; int count; };
 class T583930Obj {
@@ -1451,7 +1450,7 @@ public:
     float Dist_52B460(T583930Obj* o);
     int id_04;                    // +0x04
     C_vt621200* type_08;         // +0x08
-    T583930Info* owner_0c;        // +0x0C
+    C_vt622368* owner_0c;        // +0x0C
     char pad_10[0x24 - 0x10];
     T583930Units* units_24;       // +0x24
     char pad_28[0x48 - 0x28];
@@ -1499,7 +1498,7 @@ void C_vt629C5C::Garrison_583930()
         for (int k = 0; k < b->units_24->count; k++) {
             T583930Obj* u = b->units_24->data[k];
             if (u && u->f180 <= 0
-                && u->owner_0c->id_9c == ((T583930InfoW*)player_f4->info_f0)->id_9c
+                && u->owner_0c->player_id == ((T583930InfoW*)player_f4->info_f0)->id_9c
                 && u->type_08->cls_16 != 0x3b) {
                 T583930InfoW* info = (T583930InfoW*)player_f4->info_f0;
                 info->world_8c->cmd_68->Order_58E5E0(&b, 1, -1.0f, -1.0f, 3, u->id_04);

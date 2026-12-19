@@ -204,7 +204,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
 #ifndef MATCHED_NATIVE
 class T53ECA0Obj;
 class T53ECA0World { public: char pad_00[0xa8]; float dt_a8; T53ECA0Obj* Get_5EA420(int id); };
-class T53ECA0Player { public: char pad_00[0x8c]; T53ECA0World* world_8c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T53ECA0Task { public: char pad_00[0x70]; unsigned char flags_70; };
 class T53ECA0Tasks {
 public:
@@ -256,7 +256,7 @@ public:
     virtual unsigned char Reach_2F0(T53ECA0Obj* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     void* master_08;              // +0x08
-    T53ECA0Player* player_0c;     // +0x0C
+    C_vt622368* player_0c;     // +0x0C
     T53ECA0Task* task_10;         // +0x10
     int pad_14;
     T53ECA0Tasks* tasks_18;       // +0x18
@@ -309,13 +309,13 @@ public:
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {
-    if (target_id_18 != -1 && !unit_08->player_0c->world_8c->Get_5EA420(target_id_18))
+    if (target_id_18 != -1 && !((T53ECA0World*)unit_08->player_0c->world_8c)->Get_5EA420(target_id_18))
         SetTarget_54(0);
     if (target_10 && target_10->state_48 >= 7)
         SetTarget_54(0);
     if (target_10 && target_10->holder_20 && target_10->holder_20 != unit_08)
         SetTarget_54(0);
-    if (target2_id_1c != -1 && (!unit_08->player_0c->world_8c->Get_5EA420(target2_id_1c)))
+    if (target2_id_1c != -1 && (!((T53ECA0World*)unit_08->player_0c->world_8c)->Get_5EA420(target2_id_1c)))
         SetTarget2_58(0);
     if (target2_14 && target2_14->state_48 >= 7)
         SetTarget2_58(0);
@@ -389,7 +389,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
             return 0;
         }
         if (timer_2c > 0.0f) {
-            timer_2c -= unit_08->player_0c->world_8c->dt_a8;
+            timer_2c -= ((T53ECA0World*)unit_08->player_0c->world_8c)->dt_a8;
             if (!(timer_2c > 0.0f)) {
                 SetState_5C(8);
                 return 0;
@@ -538,7 +538,7 @@ public:
     U53F200* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
     U53F200* Find_49AAD0(int cls, float x, float y, int a4, int a5, int a6);
 };
-class P53F200 { public: char pad_00[0x78]; F53F200* f78; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct L53F200 { U53F200** items; int count; };
 class U53F200 {
 public:
@@ -563,7 +563,7 @@ public:
     virtual void Leave_148(int a);   // +0x148
     unsigned char Scatter_52B840(int zone);
     char pad_04[0x0c - 0x04];
-    P53F200* player_0c;           // +0x0C
+    C_vt622368* player_0c;           // +0x0C
     char pad_10[0x24 - 0x10];
     L53F200* list_24;             // +0x24 garrisoned units
     char pad_28[0x38 - 0x28];
@@ -583,9 +583,9 @@ void C_vt628280::M_53F200()
             o = 0;
         if (u->Scatter_52B840(-1) > 0) {
             if (o) {
-                U53F200* t = o->player_0c->f78->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
+                U53F200* t = ((F53F200*)o->player_0c->list_78)->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
                 if (!t) {
-                    t = o->player_0c->f78->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
+                    t = ((F53F200*)o->player_0c->list_78)->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
                     if (!t)
                         goto DROP;
                 }

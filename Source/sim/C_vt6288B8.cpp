@@ -1012,11 +1012,7 @@ struct T544AE0Map {
 };
 struct T544AE0World { char pad_00[0x34]; T544AE0Map* map_34; };
 class T544AE0Vis { public: char Get_5DDB50(int x, int y); };
-struct T544AE0Owner {
-    char pad_00[0x88];
-    T544AE0Vis* vis_88;           // +0x88
-    T544AE0World* world_8c;       // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T544AE0Unit {
 public:
     T6288B8_PAD4(a) T6288B8_PAD4(b) T6288B8_PAD4(c) T6288B8_PAD4(d)
@@ -1035,7 +1031,7 @@ public:
     virtual float Value_13C();                                     // +0x13C
     int id_04;                    // +0x04
     M401930* master_08;     // +0x08
-    T544AE0Owner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[4];
@@ -1066,7 +1062,7 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
     int y = (int)u->y_3c;
     int y0 = y - 3;
     int y1 = y + 3;
-    T544AE0Map* map = u->owner_0c->world_8c->map_34;
+    T544AE0Map* map = ((T544AE0World*)u->owner_0c->world_8c)->map_34;
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
@@ -1077,7 +1073,7 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
         y1 = map->h_0c - 1;
     for (int i = x0; i <= x1; i++) {
         for (int j = y0; j <= y1; j++) {
-            if (((T544AE0Owner*)actor_08->owner_0c)->vis_88->Get_5DDB50(i, j) != 0xf)
+            if (((T544AE0Vis*)((C_vt622368*)actor_08->owner_0c)->visible_88)->Get_5DDB50(i, j) != 0xf)
                 continue;
             T544AE0Tile* tile = &map->rows_8e8c[j][i];
             for (int k = 0; k < tile->count_0d; k++) {

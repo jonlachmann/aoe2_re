@@ -34,18 +34,11 @@ struct T6280B4World {             // player +0x8C
     char pad_50[0xa8 - 0x50];
     float tick_a8;                // +0xA8 elapsed time
 };
-struct T6280B4Player {            // object +0x08 -> +0x0C
-    char pad_00[0x8c];
-    T6280B4World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int field_9c;                 // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    T6280B4Res* res_a8;           // +0xA8
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct T6280B4Unit {              // +0x08
     char pad_00[8];
     C_vt621200* proto_08;       // +0x08
-    T6280B4Player* player_0c;     // +0x0C
+    C_vt622368* player_0c;     // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C

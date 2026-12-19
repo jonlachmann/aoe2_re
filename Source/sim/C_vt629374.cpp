@@ -99,7 +99,7 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
 // to the target (0x407460, goal = target position) on the +0x34 list (state
 // 0xD when it cannot be built); 1 and 13 set the master's task.
 class T54C850Map { public: struct T54C850Unit* M_49A920(int a1, float x, float y, int a4, int a5, struct T54C850Unit* u); };
-class T54C850Player { public: char pad_00[0x78]; T54C850Map* map_78; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 struct T54C850Unit {
 public:
@@ -110,7 +110,7 @@ public:
     virtual void SetTask_40(int task);                        // +0x40
     int id_04;
     C_vt621200* master_08;     // +0x08
-    T54C850Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -135,7 +135,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        SetTarget_402960((C_vt61CE24*)((T54C850Unit*)actor_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)actor_08)->x_38, ((T54C850Unit*)actor_08)->y_3c, 1, 2, ((T54C850Unit*)actor_08)));
+        SetTarget_402960((C_vt61CE24*)((T54C850Map*)((T54C850Unit*)actor_08)->owner_0c->list_78)->M_49A920(0x6d, ((T54C850Unit*)actor_08)->x_38, ((T54C850Unit*)actor_08)->y_3c, 1, 2, ((T54C850Unit*)actor_08)));
         if (target_10) {
             SetState_4015F0(4);
             return;
@@ -201,13 +201,6 @@ public:
     virtual void t_52(); virtual void t_53(); virtual void t_54();
     virtual char V_DC();                  // +0xDC
 };
-class O54CAB0 {
-public:
-    char pad_00[0x74];
-    int* f74;                             // +0x74
-    char pad_78[0x8c - 0x78];
-    class T54CAB0Tab* tab_8c;             // +0x8C
-};
 class T54CAB0Tab {
 public:
     T54CAB0Target* Get_5EA420(int id);    // 0x5EA420
@@ -222,7 +215,7 @@ public:
     virtual void M_52AE50(T54CAB0Target* t, unsigned char a2);  // +0xE0 0x52AE50 (ret 8)
     int id_04;                            // +0x04
     char pad_08[4];
-    O54CAB0* owner_0c;                    // +0x0C
+    C_vt622368* owner_0c;                    // +0x0C
     char pad_10[0x180 - 0x10];
     int field_180;                        // +0x180
 };
@@ -258,7 +251,7 @@ char C_vt629374::Update_54CAB0()
 {
     A54CAB0* self = (A54CAB0*)this;
     if (self->target_id_18 != -1) {
-        T54CAB0Target* u = self->unit_08->owner_0c->tab_8c->Get_5EA420(self->target_id_18);
+        T54CAB0Target* u = ((T54CAB0Tab*)self->unit_08->owner_0c->world_8c)->Get_5EA420(self->target_id_18);
         if (u == 0) {
             self->V_54((int)u);
             if (self->state_0c != 2) {
@@ -267,7 +260,7 @@ char C_vt629374::Update_54CAB0()
             }
         }
     }
-    if (self->field_1c != -1 && !self->unit_08->owner_0c->tab_8c->Get_5EA420(self->field_1c))
+    if (self->field_1c != -1 && !((T54CAB0Tab*)self->unit_08->owner_0c->world_8c)->Get_5EA420(self->field_1c))
         self->V_58(0);
     switch (self->state_0c) {
     case 11: {
@@ -316,7 +309,7 @@ char C_vt629374::Update_54CAB0()
         self->unit_08->field_180 = 5;
         self->unit_08->M_52AE50(self->target_10, 0);
         self->SetState_5C(1);
-        self->unit_08->SetType_408010(self->unit_08->owner_0c->f74[self->field_40]);
+        self->unit_08->SetType_408010(((int*)self->unit_08->owner_0c->objs)[self->field_40]);
         return 1;
     }
     case 1:

@@ -7,10 +7,10 @@
 
 struct M416D50 { char pad_00[0x16]; short field_16; };
 class W416D50;
-struct P416D50 { char pad_00[0x8c]; W416D50* world_8c; };
-struct O416D50 { char pad_00[8]; M416D50* master_08; P416D50* field_0c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
+struct O416D50 { char pad_00[8]; M416D50* master_08; C_vt622368* field_0c; };
 class W416D50 { public: O416D50* Get_5EA420(int id); };
-struct U416D50 { char pad_00[0xc]; P416D50* owner_0c; };
+struct U416D50 { char pad_00[0xc]; C_vt622368* owner_0c; };
 
 extern int g_6642ec;                 // +0x6642ec
 

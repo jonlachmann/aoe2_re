@@ -7,7 +7,7 @@
 class T621518List;   // ui/C_vt621518.cpp
 class T621518Master;   // ui/C_vt621518.cpp
 class T621518Queue;   // ui/C_vt621518.cpp
-struct T621518Owner;   // ui/C_vt621518.cpp
+class C_vt622368;   // ui/C_vt621518.cpp
 
 // engine: RGE_Missile_Object (built by the type-60 master make slot 0x476F70)
 class C_vt621518 {
@@ -25,7 +25,7 @@ public:
 
     int id_04;                    // +0x04
     T621518Master* master_08;     // +0x08
-    T621518Owner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C

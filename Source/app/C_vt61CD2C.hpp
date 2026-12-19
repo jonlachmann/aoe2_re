@@ -16,13 +16,13 @@ public:
 };
 class T407650Obj;
 class T407650World { public: T407650Obj* Get_5EA420(int id); };
-class T407650Player { public: char pad_00[0x8c]; T407650World* world_8c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T407650Obj {
 public:
     virtual void V_00();
     int id_04;                   // +0x04
     char pad_08[4];
-    T407650Player* owner_0c;     // +0x0c
+    C_vt622368* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38
     char pad_44[4];
@@ -66,7 +66,7 @@ public:
     virtual void U_300(); virtual int Move_304(int id, float x, float y, float z, float r, int a, int c, int b);
     int id_04;                   // +0x04
     C_vt621200* master_08;    // +0x08
-    T407650Player* owner_0c;     // +0x0c
+    C_vt622368* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38
     T407650AI* Act_52BDA0();

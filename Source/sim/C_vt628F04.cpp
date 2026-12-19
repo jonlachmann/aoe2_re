@@ -29,7 +29,7 @@ class T5485A0Obj;
 class T5485A0Act { public: float X_409DE0(); float Y_409DF0(); };
 class T5485A0Link { public: T5485A0Act* CurrentAction_406170(); };
 class T5485A0List { public: int pad_00; T5485A0Obj** items_04; int count_08; };
-class T5485A0Player { public: char pad_00[0x78]; T5485A0List* objects_78; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T5485A0Obj {
 public:
     T5485A0_P4(a0) T5485A0_P4(a1) T5485A0_P4(a2) T5485A0_P4(a3) T5485A0_P4(a4) T5485A0_P4(a5) T5485A0_P4(a6)
@@ -51,7 +51,7 @@ public:
     virtual int FindSpot_1DC(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC
     int id_04;
     C_vt621200* master_08;     // +0x08
-    T5485A0Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -588,8 +588,8 @@ void C_vt628F04::Aim_5490C0()
     short k = ((T5485A0Obj*)target_10)->master_08->cls_16;
     if (k != 0x14 && k != 0x15 && k != 0x16 && k != 2 && k != 0x35)
         return;
-    T5485A0Obj** items = ((T5485A0Obj*)actor_08)->owner_0c->objects_78->items_04;
-    for (int i = 0; i < ((T5485A0Obj*)actor_08)->owner_0c->objects_78->count_08; i++, items++) {
+    T5485A0Obj** items = ((T5485A0List*)((T5485A0Obj*)actor_08)->owner_0c->list_78)->items_04;
+    for (int i = 0; i < ((T5485A0List*)((T5485A0Obj*)actor_08)->owner_0c->list_78)->count_08; i++, items++) {
         T5485A0Obj* o = *items;
         if (o != (T5485A0Obj*)actor_08 && o->master_08->id_10 == 0x9c && o->Target_D8() == (T5485A0Obj*)target_10
             && o->State_150() != 2) {

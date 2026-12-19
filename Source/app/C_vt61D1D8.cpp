@@ -248,12 +248,12 @@ struct MapT4093F0 {
     char M_481740(int x, int y);
 };
 struct W4093F0 { char pad_00[0x34]; MapT4093F0* map_34; };
-struct O4093F0 { char pad_00[0x8c]; W4093F0* world_8c; };
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class U4093F0 {
 public:
     char pad_00[8];
     C_vt621200* master_08;           // +0x08
-    O4093F0* owner_0c;            // +0x0C
+    C_vt622368* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -270,7 +270,7 @@ int C_vt61D1D8::Reached_4093F0()
     int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
     int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);
     int y1 = (int)(u->y_3c + m->radius_y_38 + 2.0f);
-    MapT4093F0* map = u->owner_0c->world_8c->map_34;
+    MapT4093F0* map = ((W4093F0*)u->owner_0c->world_8c)->map_34;
     if (x0 < 0)
         x0 = 0;
     if (x1 >= map->w_08)

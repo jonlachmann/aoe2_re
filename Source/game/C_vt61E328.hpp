@@ -222,7 +222,7 @@ public:
 
     int id_04;                 // +0x04, object id
     void* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
-    struct T435AD0Owner* owner_0c; // +0x0C
+    class C_vt622368* owner_0c; // +0x0C
     int sprite_10;                 // +0x10
     char pad_14[0x1c - 0x14];
     int tile_1c;                 // +0x1C

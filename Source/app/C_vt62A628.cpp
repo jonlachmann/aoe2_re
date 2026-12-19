@@ -27,7 +27,7 @@ void C_vt61D890::F_416D50(int id, float x, float y, float z)
     tx_3c = x;
     ty_40 = y;
     tz_44 = z;
-    O416D50* o = ((U416D50*)unit_04)->owner_0c->world_8c->Get_5EA420(id);
+    O416D50* o = ((W416D50*)((U416D50*)unit_04)->owner_0c->world_8c)->Get_5EA420(id);
     if (o != 0)
         targetType_38 = o->master_08->field_16;
 }
@@ -61,9 +61,9 @@ public:
     virtual void uvslot_16();
     virtual void uvslot_17();
     virtual void uvslot_18();
-    virtual int uvslot_4C(P416D50* o);   // slot +0x4C
+    virtual int uvslot_4C(C_vt622368* o);   // slot +0x4C
     char pad_04[0xc - 4];
-    P416D50* owner_0c;                   // +0x0C
+    C_vt622368* owner_0c;                   // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c;                    // +0x38
 };
@@ -288,7 +288,7 @@ int C_vt62A628::M_588830(int)
     if (r == -1) {
         return 5;
     }
-    O416D50* o = ((VtU588830*)field_04)->owner_0c->world_8c->Get_5EA420(r);
+    O416D50* o = ((W416D50*)((VtU588830*)field_04)->owner_0c->world_8c)->Get_5EA420(r);
     if (o != 0 && ((VtU588830*)field_04)->owner_0c != o->field_0c) {
         ((VtU588830*)field_04)->uvslot_4C(o->field_0c);
         return 6;

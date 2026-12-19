@@ -175,13 +175,7 @@ public:
     void* Get_5EA420(int id);
 };
 class T5464C0Res { public: char pad_00[0x1f4]; int f1f4; };
-class T5464C0Player {
-public:
-    char pad_00[0x74];
-    T5464C0Res* res_74;           // +0x74
-    char pad_78[0x8c - 0x78];
-    T5464C0World* world_8c;       // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5464C0Obj {
 public:
@@ -212,7 +206,7 @@ public:
     virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6);  // +0x170
     int id_04;                    // +0x04
     C_vt621200* master_08;     // +0x08
-    T5464C0Player* owner_0c;      // +0x0C
+    C_vt622368* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[0x48 - 0x44];
@@ -222,9 +216,9 @@ public:
 MATCH_FUNC(0x5464C0)
 char C_vt628A9C::Update_5464C0()
 {
-    if (targetId_18 != -1 && !((T5464C0Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18))
+    if (targetId_18 != -1 && !((T5464C0World*)((T5464C0Obj*)actor_08)->owner_0c->world_8c)->Get_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((T5464C0Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((T5464C0World*)((T5464C0Obj*)actor_08)->owner_0c->world_8c)->Get_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((C_vt61CE24*)target_10)->object_state_48 >= 7)
         SetTarget_402960(0);
@@ -237,7 +231,7 @@ char C_vt628A9C::Update_5464C0()
             break;
         }
         if (timer_2C < 0.0) {
-            timer_2C += ((T5464C0Obj*)actor_08)->owner_0c->world_8c->dt_a8;
+            timer_2C += ((T5464C0World*)((T5464C0Obj*)actor_08)->owner_0c->world_8c)->dt_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(4);
@@ -262,15 +256,15 @@ char C_vt628A9C::Update_5464C0()
     case 6:
         if (target_10) {
             T5464C0Obj* u = (T5464C0Obj*)actor_08;
-            T5464C0Fx* fx = (*u->owner_0c->world_8c->fx_4c)->Spawn_A4(0x11d, u->x_38, u->y_3c, u->z_40, 0);
+            T5464C0Fx* fx = (*((T5464C0World*)u->owner_0c->world_8c)->fx_4c)->Spawn_A4(0x11d, u->x_38, u->y_3c, u->z_40, 0);
             fx->Attach_E0(target_10, 0);
             int x, y;
             if (((T5464C0Obj*)actor_08)->M_52C240(&x, &y)) {
-                C_cluster_51FB60* s = ((T5464C0Obj*)actor_08)->owner_0c->world_8c->map_3c->snd_660;
+                C_cluster_51FB60* s = ((T5464C0World*)((T5464C0Obj*)actor_08)->owner_0c->world_8c)->map_3c->snd_660;
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
             }
-            ((T5464C0Obj*)actor_08)->Set_5C(((T5464C0Obj*)actor_08)->owner_0c->res_74->f1f4);
+            ((T5464C0Obj*)actor_08)->Set_5C(((T5464C0Res*)((T5464C0Obj*)actor_08)->owner_0c->objs)->f1f4);
         }
         break;
     case 1:
