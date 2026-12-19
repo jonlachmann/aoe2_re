@@ -2779,13 +2779,14 @@ def main():
             base.pop("bm", None)
         r = subprocess.run(["git", "status", "--porcelain", "--", "Source", "data"], cwd=root, capture_output=True,
                            text=True)
-        changed = [l[3:].strip() for l in r.stdout.splitlines() if l[3:].strip().startswith("Source/")]
+        changed = [x.strip() for l in r.stdout.splitlines() for x in l[3:].split(" -> ")[-1:]
+                   if x.strip().startswith("Source/")]
         print("changed: %s" % ", ".join(changed))
         ok, rep = gate(ws, base, changed)
         for l in rep:
             print(l)
         if ok and a.commit:
-            paths = [l[3:].strip() for l in r.stdout.splitlines()]
+            paths = [x.strip() for l in r.stdout.splitlines() for x in l[3:].split(" -> ")]   # renames: both
             subprocess.run(["git", "add", "--"] + [p for p in paths if os.path.exists(os.path.join(root, p))],
                            cwd=root)
             rr = subprocess.run(["git", "commit", "-q", "-m", a.commit, "--"] + paths, cwd=root, capture_output=True,
