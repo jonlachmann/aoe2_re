@@ -1782,6 +1782,38 @@ def scan_uncast(t, op, out):
 SCAN["uncast"] = scan_uncast
 
 
+def scan_slotcalls(t, op, out):
+    """split-base --slot-bodies: unqualified member references (calls) bound to CLASS::Name -> placeholder."""
+    cls, ren = op["cls"], op["ren"]
+    decls = set()
+    for r in t.records.get(cls, []):
+        for c in r.children:
+            if c.kind == "CXXMethodDecl" and name_of(c) in ren:
+                decls.add(c.addr)
+    if not decls:
+        return
+    for n in t.top.walk():
+        if n.kind != "MemberExpr":
+            continue
+        m = ADDR_TAIL.search(n.rest)
+        if not m or m.group(2) not in decls:
+            continue
+        nm = m.group(1)
+        L = t.loc(n.e or n.b, nm)
+        if not L:
+            continue
+        if L[0] == "?":
+            out["fail"].append("%s: call of %s::%s not at its spelling" % (t.tu, cls, nm))
+            continue
+        f, o = L
+        if _SRC[f].orig[max(0, o - 2):o] == "::":
+            continue                              # qualified: a direct call of the body
+        E(out, f, o, o + len(nm), ren[nm], "slot call")
+
+
+SCAN["slotcalls"] = scan_slotcalls
+
+
 def op_uncast(ws, a):
     tus = set()
     for c in a.classes:
@@ -2626,17 +2658,12 @@ def op_split_base(ws, a):
     # placeholder slot (fold renames it to the canonical slot); `CLASS::Name(` (the definition, direct calls)
     # keeps the body's name
     if special:
-        for f in ws.tus() + [x for x in ws.files() if x.endswith((".hpp", ".h"))]:
-            if f == hdr:
-                continue
-            src0 = texts.get(f, ws.src(f).orig)
-            if cls not in src0:
-                continue
-            new = src0
-            for nm, ph in special.values():
-                new = re.sub(r"(?<![:\w])%s(\s*\()" % re.escape(nm), ph + r"\1", new)
-            if new != src0:
-                texts[f] = new
+        ren = {nm: ph for nm, ph in special.values()}
+        res = run_scans(ws, ws.users([hdr]), {"op": "slotcalls", "cls": cls, "ren": ren})
+        edits, fails, notes2 = merge_edits(res)
+        if fails:
+            raise Fail("\n".join(fails))
+        texts = apply_to_texts(ws, {k: v for k, v in edits.items() if k[0] != hdr}, texts)
     # verify the layout
     old = s.orig
     open(os.path.join(ws.root, hdr), "w", encoding="latin-1").write(texts[hdr])

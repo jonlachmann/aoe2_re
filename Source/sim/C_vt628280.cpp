@@ -35,7 +35,7 @@ public:
     ~B53E870Action();                    // 0x409630
     virtual void V0();
     short code_04;                       // +0x04
-    void Slot_054(void* t);
+    void M_409AD0(void* t);
 };
 class C_vt628280_53E870 : public B53E870Action {
 public:
@@ -46,7 +46,7 @@ C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
     : B53E870Action(unit, 1)
 {
     code_04 = 0x87;
-    Slot_054(target);
+    M_409AD0(target);
 }
 #endif
 
