@@ -1324,8 +1324,9 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                     best = (n, "")
                 if c == "cast" and best is None:
                     vc = re.sub(r"\s+\*", "*", C.strip_tag(f["ctype"]))
-                    if vc in ("int", "unsigned int", "long") and gptr_field(ws, db, owner, n):
+                    if (vc in ("int", "unsigned int", "long") or vc.endswith("*")) and gptr_field(ws, db, owner, n):
                         # natively a GPTR field is a GuestPtr32<T>: only its T* conversion is implicit
+                        # (`((int)(T*)x->f)`, `((V*)(T*)x->f)`)
                         vc = "%s)(%s" % (vc, re.sub(r"\s+\*", "*", C.strip_tag(norm_t(ty, {}))))
                     best = (n, vc)
             if best is None:
