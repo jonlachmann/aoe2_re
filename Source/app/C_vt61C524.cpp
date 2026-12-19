@@ -610,8 +610,8 @@ struct M403490 {
     char pad_18[0x2a - 0x18];
     short field_2a;               // +0x2A
 };
-class X403490 { public: void Play_51FF10(int a1, int x, int y, int a4, int a5); };
-struct Z403490 { char pad_00[0x660]; X403490* field_660; };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
+struct Z403490 { char pad_00[0x660]; C_cluster_51FB60* field_660; };
 struct W403490 { char pad_00[0x3c]; Z403490* field_3c; };
 class P403490 {
 public:

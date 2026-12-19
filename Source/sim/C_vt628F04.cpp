@@ -215,14 +215,14 @@ public:
     char pad_1c[0x134 - 0x1c];
     float range_134;              // +0x134
 };
-class T548870Ping { public: void Play_51FF10(int a1, int a2, int a3, int a4, int a5); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T548870Type {
 public:
     char pad_00[0x34];
     int task_34;                  // +0x34
     int task_38;                  // +0x38
     char pad_3c[0x44 - 0x3c];
-    T548870Ping* ping_44;         // +0x44
+    C_cluster_51FB60* ping_44;         // +0x44
 };
 class T548870Obj {
 public:

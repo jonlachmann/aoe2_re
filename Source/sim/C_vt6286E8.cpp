@@ -27,7 +27,7 @@ public:
     char pad_0c[0x38 - 0x0c];
     float x_38, y_3c, z_40;       // +0x38
 };
-class T51FF10Snd541 { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T541250Type {
 public:
     char pad_00[0x28];
@@ -35,7 +35,7 @@ public:
     char pad_29[0x30 - 0x29];
     short kind_30;                // +0x30
     char pad_32[0x48 - 0x32];
-    T51FF10Snd541* snd_48;        // +0x48 (0x541A80)
+    C_cluster_51FB60* snd_48;        // +0x48 (0x541A80)
 };
 class T541250Action {
 public:
@@ -329,7 +329,7 @@ public:
     char pad_32[0x38 - 0x32];
     int task_38;                  // +0x38
     char pad_3c[0x44 - 0x3c];
-    T51FF10Snd541* snd_44;        // +0x44
+    C_cluster_51FB60* snd_44;        // +0x44
 };
 class T5415A0Move {
 public:

@@ -217,7 +217,7 @@ void C_vt62819C::Slot_53DA90(char a1)
 #ifndef MATCHED_NATIVE
 #include <stdlib.h>
 class T53DAC0Obj;
-class T51FF10Snd53D { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T53DAC0Player;
 class T53DAC0World { public: int Find_5EA2C0(int player, int type, int x, int y, int* out, int a6); };
 class T53DAC0Player {
@@ -297,7 +297,7 @@ public:
     int task_38;                  // +0x38
     int task_3c;                  // +0x3C
     int pad_40;
-    T51FF10Snd53D* snd_44;        // +0x44
+    C_cluster_51FB60* snd_44;        // +0x44
 };
 class T53DAC0Move {
 public:

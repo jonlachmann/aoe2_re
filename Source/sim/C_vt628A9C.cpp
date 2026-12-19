@@ -142,7 +142,7 @@ void C_vt628A9C::SetState_5463D0(unsigned char s)
 // spawns effect 0x11D on the target, plays the hit sound and sets the unit
 // state from player +0x74 +0x1F4; 0xD stops the work sound (state 2, ret 3).
 #ifndef MATCHED_NATIVE
-class T5464C0Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T5464C0Fx {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -163,7 +163,7 @@ public:
     virtual void t12(); virtual void t13();
     virtual void Attach_E0(void* t, int a2);                                  // +0xE0
 };
-class T5464C0Map { public: char pad_00[0x660]; T5464C0Snd* snd_660; };
+class T5464C0Map { public: char pad_00[0x660]; C_cluster_51FB60* snd_660; };
 class T5464C0World {
 public:
     char pad_00[0x3c];
@@ -266,7 +266,7 @@ char C_vt628A9C::Update_5464C0()
             fx->Attach_E0(target_10, 0);
             int x, y;
             if (((T5464C0Obj*)actor_08)->M_52C240(&x, &y)) {
-                T5464C0Snd* s = ((T5464C0Obj*)actor_08)->owner_0c->world_8c->map_3c->snd_660;
+                C_cluster_51FB60* s = ((T5464C0Obj*)actor_08)->owner_0c->world_8c->map_3c->snd_660;
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
             }

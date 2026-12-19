@@ -43,7 +43,7 @@ public:
     T6288B8World* world_8c;       // +0x8C
     int M_48F970();
 };
-class T6288B8Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T6288B8List { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
 #define T6288B8_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #include "app/C_vt61CE24.hpp"   // folded: T6288B8Unit
@@ -58,7 +58,7 @@ public:
     int f38;                      // +0x38
     int gfx_3c;                   // +0x3C
     int f40;                      // +0x40
-    T6288B8Snd* snd_44;           // +0x44
+    C_cluster_51FB60* snd_44;           // +0x44
 };
 // Sub-actions 0x543560 queues on +0x34 (0x407460 move to an object,
 // 0x4073F0 move to a point: 0x44 bytes; 0x401170: 0x68 bytes).

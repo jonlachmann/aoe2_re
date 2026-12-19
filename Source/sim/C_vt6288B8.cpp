@@ -561,7 +561,7 @@ public:
     float Dist_52B460(T543ED0Unit* o);
     T543ED0Group* Group_52BDA0();
 };
-class T543ED0Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T543ED0Type {
 public:
     char pad_00[0x16];
@@ -570,7 +570,7 @@ public:
     char pad_1a[2];
     float rate_1c;                // +0x1C
     char pad_20[0x48 - 0x20];
-    T543ED0Snd* snd_48;           // +0x48
+    C_cluster_51FB60* snd_48;           // +0x48
 };
 class T543ED0List {
 public:

@@ -358,14 +358,14 @@ void C_vt628368_53F670::Start_53F670(char ok)
 // 6 / 7 start the type's +0x34 / +0x38 task (7 plays its sound and the
 // attack effect 0x70 and reloads +0x2C).
 #ifndef MATCHED_NATIVE
-class T53FB30Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T53FB30Type {
 public:
     char pad_00[0x34];
     int task_34;                  // +0x34
     int task_38;                  // +0x38
     char pad_3c[0x44 - 0x3c];
-    T53FB30Snd* snd_44;           // +0x44
+    C_cluster_51FB60* snd_44;           // +0x44
 };
 class T53FB30Player {
 public:

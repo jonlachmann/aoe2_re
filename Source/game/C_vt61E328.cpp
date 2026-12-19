@@ -31,7 +31,7 @@ struct T435AD0Type {
     char pad_1c[0x2a - 0x1c];
     short hp_2a;                  // +0x2A max hit points
     char pad_2c[0x4c - 0x2c];
-    class T4355E0Snd* snd_4c;     // +0x4C damage sound
+    class C_cluster_51FB60* snd_4c;     // +0x4C damage sound
     char pad_50[0xc8 - 0x50];
     int task_c8;                  // +0xC8
     int task_cc;                  // +0xCC
@@ -656,7 +656,7 @@ bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, fl
 // attacker belongs to someone else), notify the owner (+0x120) on death,
 // play the type's damage sound at the 0x52C240 spot.
 #ifndef MATCHED_NATIVE
-class T4355E0Snd { public: void Play_51FF10(int a, int b, int c, int d, int e); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T4355E0Owner {
 public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
