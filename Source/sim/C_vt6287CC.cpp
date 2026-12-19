@@ -91,14 +91,7 @@ class T542B80Player { public: char pad_00[0xa8]; T542B80Res* res_a8; };
 class T542B80Master { public: char pad_00[0x18]; int task_18; };
 #include "sim/C_vt627094.hpp"   // folded: T542B80Obj
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-class T542B80Type {
-public:
-    char pad_00[0x34];
-    int task_34;                  // +0x34
-    int task_38;                  // +0x38
-    char pad_3c[0x44 - 0x3c];
-    C_cluster_51FB60* ping_44;         // +0x44
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T542B80Move3 {
 public:
     T542B80Move3(C_vt61CE24* unit, float x, float y, float z, int a5, int a6);
@@ -123,7 +116,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
         ((C_vt627094*)actor_08)->SetGraphic_52A380(((T542B80Master*)((C_vt627094*)actor_08)->master_08)->task_18);
         return;
     case 11: {
-        T542B80Move3* a = new T542B80Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((T542B80Type*)task_30)->task_34);
+        T542B80Move3* a = new T542B80Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -140,7 +133,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
         T542B80Res* r = ((T542B80Player*)((C_vt627094*)actor_08)->owner_0c)->res_a8;
         if (r->range_168 != 0.0f)
             range = r->range_168;
-        T542B80Move* a = new T542B80Move(actor_08, ((C_vt61CE24*)target_10), range, ((T542B80Type*)task_30)->task_34);
+        T542B80Move* a = new T542B80Move(actor_08, ((C_vt61CE24*)target_10), range, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -153,12 +146,12 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
         targetX_20 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_x_38;
         targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
         targetZ_28 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_z_40;
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((T542B80Type*)task_30)->task_34);
+        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)((S589AF0*)task_30)->moveGfx_34));
         return;
     case 7:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((T542B80Type*)task_30)->task_38);
-        if (((T542B80Type*)task_30)->ping_44)
-            ((T542B80Type*)task_30)->ping_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)((S589AF0*)task_30)->procGfx_38));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     }
 }
@@ -188,7 +181,6 @@ public:
 };
 class T542E00Master { public: char pad_00[0x104]; float rate_104; };
 #include "app/C_vt61CE24.hpp"   // folded: T542E00Obj
-class T542E00Type { public: char pad_00[0x1c]; float rate_1c; };
 MATCH_FUNC(0x542E00)
 char C_vt6287CC::Update_542E00()
 {
@@ -270,7 +262,7 @@ char C_vt6287CC::Update_542E00()
             targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
             actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0);
         }
-        float amount = ((T542E00Player*)actor_08->owner_0c)->world_8c->dt_a8 * ((T542E00Master*)actor_08->master_08)->rate_104 * ((T542E00Type*)task_30)->rate_1c;
+        float amount = ((T542E00Player*)actor_08->owner_0c)->world_8c->dt_a8 * ((T542E00Master*)actor_08->master_08)->rate_104 * ((S589AF0*)task_30)->workValue1_1c;
         float m = ((T542E00Player*)actor_08->owner_0c)->res_a8->rate_164;
         if (m > 0.0f)
             amount *= m;

@@ -47,19 +47,7 @@ public:
 class T6288B8List { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
 #define T6288B8_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #include "app/C_vt61CE24.hpp"   // folded: T6288B8Unit
-class T6288B8Type {
-public:
-    char pad_00[0x14];
-    short id_14;                  // +0x14 task id
-    char pad_16[0x24 - 0x16];
-    float range_24;               // +0x24
-    char pad_28[0x34 - 0x28];
-    int f34;                      // +0x34
-    int f38;                      // +0x38
-    int gfx_3c;                   // +0x3C
-    int f40;                      // +0x40
-    C_cluster_51FB60* snd_44;           // +0x44
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 // Sub-actions 0x543560 queues on +0x34 (0x407460 move to an object,
 // 0x4073F0 move to a point: 0x44 bytes; 0x401170: 0x68 bytes).
 class T6288B8MoveObj {
@@ -99,7 +87,7 @@ public:
     float f50;                    // +0x50
     float f54;                    // +0x54
 
-    C_vt6288B8* Init_5433C0(int a1, T6288B8Type* a2, float x, float y, float z);
+    C_vt6288B8* Init_5433C0(int a1, S589AF0* a2, float x, float y, float z);
     void Save_543420(int file);                  // slot +0x14
     int Stop_544990();                              // slot +0x2C
     int Work_5449D0(class U5449D0Obj* o, float x, float y, float z);   // slot +0x30

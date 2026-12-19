@@ -301,10 +301,10 @@ struct M407A00 {
     char pad_cc[0x11c - 0xcc];
     TWorldSprite* f11c;           // +0x11C
 };
-struct E407A00 { char pad_00[0x34]; TWorldSprite* f34, * f38, * f3c; };
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 struct U407A00 { char pad_00[8]; M407A00* master_08; };
 MATCH_FUNC(0x407A00)
-void C_vt61CD2C::Remap_407A00(M407A00* m, E407A00* from, E407A00* to)
+void C_vt61CD2C::Remap_407A00(M407A00* m, S589AF0* from, S589AF0* to)
 {
     if (sprite_38)
     {
@@ -317,12 +317,12 @@ void C_vt61CD2C::Remap_407A00(M407A00* m, E407A00* from, E407A00* to)
             sprite_38 = m->f11c;
         else if (from && to)
         {
-            if (sprite_38 == from->f34)
-                sprite_38 = to->f34;
-            else if (sprite_38 == from->f38)
-                sprite_38 = to->f38;
-            else if (sprite_38 == from->f3c)
-                sprite_38 = to->f3c;
+            if (sprite_38 == from->moveGfx_34)
+                sprite_38 = to->moveGfx_34;
+            else if (sprite_38 == from->procGfx_38)
+                sprite_38 = to->procGfx_38;
+            else if (sprite_38 == from->workGfx_3c)
+                sprite_38 = to->workGfx_3c;
         }
     }
 }

@@ -70,10 +70,7 @@ struct T6280B4Target {            // +0x10
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
 };
-struct T6280B4Owner {             // +0x30
-    char pad_00[0x34];
-    int field_34;                 // +0x34
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T6280B4ActionList {         // +0x34
 public:
     virtual void slot_00();
@@ -161,5 +158,5 @@ public:
 
     // +0x00 vtable
     C_vt6280B4* Init_53CC60(int a1, int a2);
-    C_vt6280B4* Init_53CD00(int a1, T6280B4Owner* a2, float x, float y, float z);
+    C_vt6280B4* Init_53CD00(int a1, S589AF0* a2, float x, float y, float z);
 };

@@ -9,12 +9,7 @@ class C_vt61CE24;
 class C_vt61CAB4;
 
 // +0x30 parameter record: +0x24 work range, +0x34 move parameter.
-struct D61C71C {
-    char pad_00[0x24];
-    float range_24;               // +0x24
-    char pad_28[0x34 - 0x28];
-    int field_34;                 // +0x34
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61C71C_Base
 class C_vt61C71C : public C_vt61D2C0 {

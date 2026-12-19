@@ -243,15 +243,7 @@ public:
     short kind_4c;                // +0x4C
 };
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-class T54B2B0Type {
-public:
-    char pad_00[0x24];
-    float range_24;               // +0x24
-    char pad_28[0x38 - 0x28];
-    int task_38;                  // +0x38
-    char pad_3c[0x44 - 0x3c];
-    C_cluster_51FB60* snd_44;           // +0x44
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T54B2B0Move {
 public:
     T54B2B0Move(T54B2B0Obj* unit, T54B2B0Obj* target, float range, int a4);
@@ -300,7 +292,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
         targetX_20 = ((T54B2B0Obj*)target_10)->x_38;
         targetY_24 = ((T54B2B0Obj*)target_10)->y_3c;
         targetZ_28 = ((T54B2B0Obj*)target_10)->z_40;
-        T54B2B0Move* a = new T54B2B0Move(((T54B2B0Obj*)actor_08), (T54B2B0Obj*)target_10, ((T54B2B0Type*)task_30)->range_24, Get_54BDB0());
+        T54B2B0Move* a = new T54B2B0Move(((T54B2B0Obj*)actor_08), (T54B2B0Obj*)target_10, ((S589AF0*)task_30)->workRange_24, Get_54BDB0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -320,9 +312,9 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
     case 100:
         field_40 = ((T54B2B0Obj*)target_10)->x_38;
         field_44 = ((T54B2B0Obj*)target_10)->y_3c;
-        ((T54B2B0Obj*)actor_08)->SetTask_40(((T54B2B0Type*)task_30)->task_38);
-        if (((T54B2B0Type*)task_30)->snd_44)
-            ((T54B2B0Type*)task_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((T54B2B0Obj*)actor_08)->SetTask_40(((int)((S589AF0*)task_30)->procGfx_38));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         ((T54B2B0Obj*)actor_08)->kind_4c = 3;
         ((T54B2B0Obj*)actor_08)->amount_44 = 1.0f;
         SetState_4015F0(8);

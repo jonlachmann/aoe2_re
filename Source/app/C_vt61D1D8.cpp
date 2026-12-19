@@ -25,7 +25,7 @@ MATCH_FUNC(0x408F00)
 C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)((T4093F0*)a2);
+    this->task_30 = (TMasterActEntry*)((S589AF0*)a2);
     *(void**)this = &g_vt_61D1D8f;
     this->actionType_04 = 0xc;
     this->targetX_20 = a3;
@@ -77,7 +77,7 @@ public:
     char pad_04[4];
     M408F90* master_08;           // +0x08
 };
-struct O408F90 { char pad_00[0x34]; int field_34; };
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 MATCH_FUNC(0x408F90)
 void C_vt61D1D8::SetState_408F90(unsigned char st)
 {
@@ -88,7 +88,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
     case 11: {
         N408F90* a;
         if (task_30)
-            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((O408F90*)task_30)->field_34);
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)((S589AF0*)task_30)->moveGfx_34));
         else
             a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((U408F90*)actor_08)->master_08->field_18);
         if (a == 0) {
@@ -260,11 +260,10 @@ public:
     float y_3c;                   // +0x3C
     unsigned char Zone_52BDB0(int x, int y);
 };
-struct T4093F0 { char pad_00[0xe]; short field_0e; };
 MATCH_FUNC(0x4093F0)
 int C_vt61D1D8::Reached_4093F0()
 {
-    if (task_30 && ((T4093F0*)task_30)->field_0e == -1)
+    if (task_30 && ((S589AF0*)task_30)->terrain_0e == -1)
         return 1;
     U4093F0* u = ((U4093F0*)actor_08);
     M4093F0* m = u->master_08;

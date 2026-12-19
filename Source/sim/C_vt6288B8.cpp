@@ -116,7 +116,7 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
 extern char g_vt_6288B8f;
 MATCH_FUNC(0x5433C0)
-C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, T6288B8Type* a2, float a3, float a4, float a5)
+C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
     // Store order found by hill-climbing over all 12 stores (VC6's scheduler
     // reorders `this` stores freely; source order only steers it).
@@ -158,8 +158,8 @@ void C_vt6288B8::Save_543420(int file)
 MATCH_FUNC(0x543480)
 void C_vt6288B8::Done_543480(unsigned char ok)
 {
-    if (actor_08->attribute_type_held_4c != ((T6288B8Type*)task_30)->id_14)
-        actor_08->Set_52B330(((T6288B8Type*)task_30)->id_14, 0);
+    if (actor_08->attribute_type_held_4c != ((S589AF0*)task_30)->resIn_14)
+        actor_08->Set_52B330(((S589AF0*)task_30)->resIn_14, 0);
     if (ok) {
         C_vt61CE24* t = ((C_vt61CE24*)target_10);
         if (t) {
@@ -246,7 +246,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     case 11:
     case 15: {
         timer_2C = 0;
-        T6288B8MovePt* a = new T6288B8MovePt(actor_08, targetX_20, targetY_24, targetZ_28, ((T6288B8Type*)task_30)->range_24, M_544960());
+        T6288B8MovePt* a = new T6288B8MovePt(actor_08, targetX_20, targetY_24, targetZ_28, ((S589AF0*)task_30)->workRange_24, M_544960());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -268,7 +268,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         targetY_24 = t->world_y_3c;
         targetZ_28 = t->world_z_40;
         float range;
-        range = (((T6288B8Type*)task_30)->range_24);
+        range = (((S589AF0*)task_30)->workRange_24);
         if (t->object_state_48 <= 2) {
             if (((T6288B8Master*)t->master_08)->id_10 != 0x252 || ((void*)actor_08->owner_0c) != ((void*)t->owner_0c)) {
                 SetState_4015F0(0xc);
@@ -281,7 +281,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     }
     case 12: {
         timer_2C = 0;
-        T6288B8Attack* a = new T6288B8Attack(actor_08, ((C_vt61CE24*)target_10), M_544960(), ((T6288B8Type*)task_30)->f38, 0,
+        T6288B8Attack* a = new T6288B8Attack(actor_08, ((C_vt61CE24*)target_10), M_544960(), ((int)((S589AF0*)task_30)->procGfx_38), 0,
             ((T6288B8Master*)actor_08->master_08)->f134, *(float*)&((T6288B8Master*)actor_08->master_08)->f158,
             ((T6288B8Master*)actor_08->master_08)->w144, ((T6288B8Master*)actor_08->master_08)->w14a);
         if (!a) {
@@ -350,7 +350,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 dx = 0.0f;
             if (dy < 0.0f)
                 dy = 0.0f;
-            if (sqrt(dy * dy + dx * dx) > ((T6288B8Type*)task_30)->range_24 + 0.1f) {
+            if (sqrt(dy * dy + dx * dx) > ((S589AF0*)task_30)->workRange_24 + 0.1f) {
                 SetState_4015F0(4);
                 return;
             }
@@ -376,11 +376,11 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     }
     case 7:
         timer_2C = 0;
-        if (actor_08->attribute_type_held_4c != ((T6288B8Type*)task_30)->id_14)
-            actor_08->Set_52B330(((T6288B8Type*)task_30)->id_14, 0);
-        actor_08->SetGraphic_52A380(((T6288B8Type*)task_30)->gfx_3c);
-        if (((T6288B8Type*)task_30)->snd_44)
-            ((T6288B8Type*)task_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+        if (actor_08->attribute_type_held_4c != ((S589AF0*)task_30)->resIn_14)
+            actor_08->Set_52B330(((S589AF0*)task_30)->resIn_14, 0);
+        actor_08->SetGraphic_52A380(((int)((S589AF0*)task_30)->workGfx_3c));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     case 8: {
         C_vt61CE24* u;
@@ -398,7 +398,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                mv = new T6288B8MoveObj(actor_08, target2_14, ((T6288B8Type*)task_30)->range_24, M_544960());
+                mv = new T6288B8MoveObj(actor_08, target2_14, ((S589AF0*)task_30)->workRange_24, M_544960());
             queue:
                 if (!mv) {
                     SetState_4015F0(0xd);
@@ -562,16 +562,7 @@ public:
     T543ED0Group* Group_52BDA0();
 };
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-class T543ED0Type {
-public:
-    char pad_00[0x16];
-    short attr_16;                // +0x16
-    short kind_18;                // +0x18
-    char pad_1a[2];
-    float rate_1c;                // +0x1C
-    char pad_20[0x48 - 0x20];
-    C_cluster_51FB60* snd_48;           // +0x48
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T543ED0List {
 public:
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
@@ -595,7 +586,7 @@ public:
     int target2_id_1c;            // +0x1C
     float x_20, y_24, z_28;       // +0x20
     float timer_2c;               // +0x2C
-    T543ED0Type* type_30;         // +0x30
+    S589AF0* type_30;         // +0x30
     T543ED0List* actions_34;      // +0x34
     char pad_38[0x40 - 0x38];
     int f40;                      // +0x40
@@ -797,12 +788,12 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         if (*(int*)((char*)g_6645c4 + 0x9dc))
             rate = t->work_44;
         else
-            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->f104 * type_30->rate_1c;
+            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->f104 * type_30->workValue1_1c;
         if (rate > t->work_44)
             rate = t->work_44;
         float mult;
-        if (type_30->attr_16 != -1)
-            mult = unit_08->owner_0c->attr_a8[type_30->attr_16];
+        if (type_30->resMult_16 != -1)
+            mult = unit_08->owner_0c->attr_a8[type_30->resMult_16];
         else
             mult = 1.0f;
         float cap = (float)unit_08->master_08->w84 * mult;
@@ -860,9 +851,9 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                 unit_08->Idle_2EC();
                 break;
             }
-            if (type_30->snd_48)
-                type_30->snd_48->Play_51FF10(1, 0, 0, -1, -1);
-            short kind = type_30->kind_18;
+            if (type_30->depositSnd_48)
+                type_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
+            short kind = type_30->resOut_18;
             if (kind == -1)
                 kind = unit_08->task_4c;
             unit_08->owner_0c->Give_78(kind, unit_08->work_44, 1);
@@ -935,11 +926,11 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
 MATCH_FUNC(0x544960)
 int C_vt6288B8::M_544960()
 {
-    T6288B8Type* t = ((T6288B8Type*)task_30);
-    if (t->id_14 != -1 && t->id_14 == actor_08->attribute_type_held_4c
-        && (int)actor_08->attribute_amount_held_44 > 0 && t->f40)
-        return t->f40;
-    return t->f34;
+    S589AF0* t = ((S589AF0*)task_30);
+    if (t->resIn_14 != -1 && t->resIn_14 == actor_08->attribute_type_held_4c
+        && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
+        return ((int)t->carryGfx_40);
+    return ((int)t->moveGfx_34);
 }
 
 // 0x544990 — vtable +0x2C: code 1 when the player's 0x48F970 is set, else 2.

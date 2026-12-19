@@ -18,7 +18,7 @@ MATCH_FUNC(0x4039E0)
 C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)((T61C800Target*)a2);
+    this->task_30 = (TMasterActEntry*)((S589AF0*)a2);
     *(void**)this = &g_vt_61C800f;
     this->actionType_04 = 4;
     this->targetX_20 = a3;
@@ -95,8 +95,8 @@ void C_vt61C800::SetState_403A40(unsigned char s)
         return;
     case 11: {
         int a;
-        if (task_30 && ((T61C800Target*)task_30)->f34)
-            a = ((T61C800Target*)task_30)->f34;
+        if (task_30 && ((int)((S589AF0*)task_30)->moveGfx_34))
+            a = ((int)((S589AF0*)task_30)->moveGfx_34);
         else
             a = ((T61C800Master*)actor_08->master_08)->fc8;
         T61C800Move* m = new T61C800Move(actor_08, targetX_20, targetY_24, targetZ_28, 0, a);

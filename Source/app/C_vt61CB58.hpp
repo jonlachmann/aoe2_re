@@ -7,7 +7,7 @@
 #include "Function.hpp"
 
 class T406330Data;   // TU-local view in app/C_vt61C524.cpp
-class T406330Node;   // TU-local view in app/C_vt61C524.cpp
+class S589AF0;   // TU-local view in app/C_vt61C524.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CB58_Base
 class C_vt61CB58 : public C_vt61D2C0 {
 public:

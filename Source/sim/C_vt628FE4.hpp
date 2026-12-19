@@ -71,23 +71,7 @@ public:
     float rate_104;               // +0x104 work rate
 };
 class T51FF10;
-class T628FE4Task {
-public:
-    char pad_00[0x0a];
-    short id_0a;                  // +0x0A
-    char pad_0c[0x16 - 0x0c];
-    short res_16;                 // +0x16 attribute (-1 none)
-    char pad_18[0x1c - 0x18];
-    float rate_1c;                // +0x1C work rate
-    char pad_20[0x24 - 0x20];
-    float range_24;               // +0x24 work range
-    char b28;                     // +0x28
-    char pad_29[0x38 - 0x29];
-    int graphic_38;               // +0x38 work graphic
-    char pad_3c[0x44 - 0x3c];
-    T51FF10* sound_44;            // +0x44 work sound
-    T51FF10* sound_48;            // +0x48
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T628FE4Sub {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

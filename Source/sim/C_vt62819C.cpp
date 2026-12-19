@@ -288,17 +288,7 @@ public:
     char Next_4923D0(int x0, int y0, int x1, int y1, int* x, int* y);
 };
 class T53DAC0Claim { public: char pad_00[0x194]; unsigned char workers_194; };
-class T53DAC0Type {
-public:
-    char pad_00[0x24];
-    float range_24;               // +0x24
-    char pad_28[0x34 - 0x28];
-    int task_34;                  // +0x34
-    int task_38;                  // +0x38
-    int task_3c;                  // +0x3C
-    int pad_40;
-    C_cluster_51FB60* snd_44;        // +0x44
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T53DAC0Move {
 public:
     T53DAC0Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
@@ -332,7 +322,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
         targetZ_28 = -1.0f;
         break;
     case 11: {
-        T53DAC0Move* a = new T53DAC0Move(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((T53DAC0Type*)task_30)->task_34);
+        T53DAC0Move* a = new T53DAC0Move(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             break;
@@ -347,7 +337,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             targetY_24 = ((T53DAC0Obj*)target_10)->y_3c;
             targetZ_28 = ((T53DAC0Obj*)target_10)->z_40;
         }
-        T53DAC0Move* a = new T53DAC0Move(actor_08, ((C_vt61CE24*)target_10), ((T53DAC0Type*)task_30)->range_24, ((T53DAC0Type*)task_30)->task_34);
+        T53DAC0Move* a = new T53DAC0Move(actor_08, ((C_vt61CE24*)target_10), ((S589AF0*)task_30)->workRange_24, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             break;
@@ -360,7 +350,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
         float rx = ((T53DAC0Obj*)target_10)->master_08->size_34 + ((T53DAC0Obj*)actor_08)->master_08->size_34;
         float ry = ((T53DAC0Obj*)target_10)->master_08->size_38 + ((T53DAC0Obj*)actor_08)->master_08->size_38;
         if (((T53DAC0Obj*)actor_08)->Next_4923D0((int)(((T53DAC0Obj*)target_10)->x_38 - rx), (int)(((T53DAC0Obj*)target_10)->y_3c - ry), (int)(((T53DAC0Obj*)target_10)->x_38 + rx), (int)(((T53DAC0Obj*)target_10)->y_3c + ry), &x, &y)) {
-            T53DAC0Move* a = new T53DAC0Move(actor_08, (float)x + 0.5f, (float)y + 0.5f, ((T53DAC0Obj*)actor_08)->z_40, 0, ((T53DAC0Type*)task_30)->task_34);
+            T53DAC0Move* a = new T53DAC0Move(actor_08, (float)x + 0.5f, (float)y + 0.5f, ((T53DAC0Obj*)actor_08)->z_40, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
             if (!a) {
                 SetState_4015F0(0xd);
                 break;
@@ -378,7 +368,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             SetState_4015F0(3);
             break;
         }
-        ((T53DAC0Obj*)actor_08)->Task_40(((T53DAC0Type*)task_30)->task_34);
+        ((T53DAC0Obj*)actor_08)->Task_40(((int)((S589AF0*)task_30)->moveGfx_34));
         break;
     case 7: {
         if (!target_10) {
@@ -444,11 +434,11 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             }
         }
         if (((T53DAC0Obj*)target_10)->master_08->id_10 == 0x32)
-            ((T53DAC0Obj*)actor_08)->Task_40(((T53DAC0Type*)task_30)->task_3c);
+            ((T53DAC0Obj*)actor_08)->Task_40(((int)((S589AF0*)task_30)->workGfx_3c));
         else
-            ((T53DAC0Obj*)actor_08)->Task_40(((T53DAC0Type*)task_30)->task_38);
-        if (((T53DAC0Type*)task_30)->snd_44)
-            ((T53DAC0Type*)task_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+            ((T53DAC0Obj*)actor_08)->Task_40(((int)((S589AF0*)task_30)->procGfx_38));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f40) {
             T53DAC0Claim* c = (T53DAC0Claim*)((C_vt62819C*)this)->Target_53E790();
             if (c) {
@@ -501,7 +491,6 @@ public:
 };
 #include "sim/C_vt627428.hpp"   // folded: T53E1C0Obj
 class T53E1C0Lvl { public: char pad_00[0x194]; unsigned char workers_194; };
-class T53E1C0Type { public: char pad_00[0x1c]; float rate_1c; };
 MATCH_FUNC(0x53E1C0)
 char C_vt62819C::Update_53E1C0()
 {
@@ -583,7 +572,7 @@ char C_vt62819C::Update_53E1C0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = ((T53E1C0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->dt_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * ((T53E1C0Type*)task_30)->rate_1c;
+            rate = ((T53E1C0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->dt_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * ((S589AF0*)task_30)->workValue1_1c;
             if (target_10) {
                 float n = ((T53E1C0Lvl*)((C_vt62819C*)this)->Target_53E790())->workers_194;
                 if (n > 1.0f)

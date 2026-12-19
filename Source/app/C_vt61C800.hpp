@@ -21,7 +21,7 @@ class T61C800Sub {
 public:
     int Get_5BF820();
 };
-class T61C800Target { public: char pad_00[0x34]; int f34; };
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T61C800Move {               // 0x44-byte move action, ctor 0x4073F0
 public:
     T61C800Move(C_vt627094* u, float x, float y, float z, int a5, int a6);

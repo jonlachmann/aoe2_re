@@ -359,14 +359,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
 // attack effect 0x70 and reloads +0x2C).
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-class T53FB30Type {
-public:
-    char pad_00[0x34];
-    int task_34;                  // +0x34
-    int task_38;                  // +0x38
-    char pad_3c[0x44 - 0x3c];
-    C_cluster_51FB60* snd_44;           // +0x44
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T53FB30Player {
 public:
     virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c(); virtual void p010(); virtual void p014(); virtual void p018(); virtual void p01c(); virtual void p020(); virtual void p024(); virtual void p028(); virtual void p02c(); virtual void p030(); virtual void p034(); virtual void p038(); virtual void p03c(); virtual void p040(); virtual void p044(); virtual void p048(); virtual void p04c(); virtual void p050(); virtual void p054(); virtual void p058(); virtual void p05c(); virtual void p060(); virtual void p064(); virtual void p068(); virtual void p06c(); virtual void p070(); virtual void p074(); virtual void p078(); virtual void p07c(); virtual void p080(); virtual void p084(); virtual void p088(); virtual void p08c(); virtual void p090(); virtual void p094(); virtual void p098(); virtual void p09c(); virtual void p0a0(); virtual void Effect_A4(int type, float x, float y, float z, int a5);   // +0xA4 
@@ -400,7 +393,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         break;
     case 11: {
         ((C_vt628368*)this)->Release_540730();
-        T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((T53FB30Type*)task_30)->task_34);
+        T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -413,7 +406,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         targetX_20 = target_10->world_x_38;
         targetY_24 = target_10->world_y_3c;
         targetZ_28 = target_10->world_z_40;
-        T53FB30Move* a = new T53FB30Move(actor_08, target_10, range_44, ((T53FB30Type*)task_30)->task_34);
+        T53FB30Move* a = new T53FB30Move(actor_08, target_10, range_44, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -424,14 +417,14 @@ void C_vt628368::SetState_53FB30(unsigned char s)
         break;
     }
     case 6:
-        actor_08->SetGraphic_52A380(((T53FB30Type*)task_30)->task_34);
+        actor_08->SetGraphic_52A380(((int)((S589AF0*)task_30)->moveGfx_34));
         if (*(short*)(((char*)actor_08->master_08) + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
             SetState_4015F0(0xd);
         break;
     case 7:
-        actor_08->SetGraphic_52A380(((T53FB30Type*)task_30)->task_38);
-        if (((T53FB30Type*)task_30)->snd_44)
-            ((T53FB30Type*)task_30)->snd_44->Play_51FF10(1, 0, 0, -1, -1);
+        actor_08->SetGraphic_52A380(((int)((S589AF0*)task_30)->procGfx_38));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && ((T53FB30Player*)target_10->owner_0c)->id_9c > 0)
             ((T53FB30Player*)target_10->owner_0c)->Effect_A4(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
         timer_2C = *(float*)(((char*)actor_08->master_08) + 0x140);

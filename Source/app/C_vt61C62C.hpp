@@ -34,14 +34,7 @@ public:
     T402AF0Move(T402AF0Unit* u, float x, float y, float z, float range, int a6);
     char pad_00[0x44];
 };
-class T402AF0Target {
-public:
-    char pad_00[0x24];
-    float field_24;               // +0x24 work range
-    char pad_28[0xc];
-    int f34_34;                   // +0x34
-    int f38_38;                   // +0x38
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T402AF0List {               // C_vt61CAB4 view
 public:
     virtual void L_000(); virtual void L_004(); virtual void L_008(); virtual void L_00C(); virtual unsigned char State_10();

@@ -44,7 +44,7 @@ C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, int type, int target)
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6280B4f;
 MATCH_FUNC(0x53CD00)
-C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, T6280B4Owner* a2, float a3, float a4, float a5)
+C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->task_30 = (TMasterActEntry*)(a2);
@@ -103,7 +103,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
     case 4:
     {
         ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
-        T53CD90Action4* a = new T53CD90Action4(((T6280B4Unit*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((T6280B4Owner*)task_30)->field_34);
+        T53CD90Action4* a = new T53CD90Action4(((T6280B4Unit*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (a)
         {
             ((T6280B4ActionList*)subActions_34)->Prepend_405F00(a);
@@ -125,7 +125,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         targetZ_28 = ((T6280B4Target*)target_10)->z_40;
         if (((T6280B4Unit*)actor_08)->proto_08->id_10 == 0x252 && ((T6280B4Target*)target_10)->proto_08->kind_04 == 0x50)
             range = 1.0f;
-        T53CD90Action5* a = new T53CD90Action5(((T6280B4Unit*)actor_08), ((T6280B4Target*)target_10), range, ((T6280B4Owner*)task_30)->field_34);
+        T53CD90Action5* a = new T53CD90Action5(((T6280B4Unit*)actor_08), ((T6280B4Target*)target_10), range, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (a)
         {
             ((T6280B4ActionList*)subActions_34)->Prepend_405F00(a);

@@ -115,7 +115,7 @@ T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
 MATCH_FUNC(0x403EF0)
-C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, D403FC0* a2, float a3, float a4, float a5)
+C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->task_30 = (TMasterActEntry*)(a2);
@@ -278,21 +278,7 @@ public:
     I403FC0* AI_52BDA0();             // 0x52BDA0
 };
 #undef U4_403FC0
-struct D403FC0 {                  // task record
-    char pad_00[0x14];
-    short field_14;               // +0x14
-    short field_16;               // +0x16 attribute index
-    short field_18;               // +0x18 resource type
-    char pad_1a[0x1c - 0x1a];
-    float field_1c;               // +0x1C work rate
-    char pad_20[0x24 - 0x20];
-    float field_24;               // +0x24 work range
-    char pad_28[0x38 - 0x28];
-    int field_38;                 // +0x38
-    char pad_3c[0x44 - 0x3c];
-    C_cluster_51FB60* sound_44;   // +0x44
-    C_cluster_51FB60* sound_48;   // +0x48
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0 (task record)
 // Movement object at [action+0x34]: slot +0x10 reports the move result.
 class V403FC0 {
 public:
@@ -306,8 +292,8 @@ public:
 MATCH_FUNC(0x403FC0)
 void C_vt61C8E4::Restart_403FC0(char a1)
 {
-    if (((U403FC0*)actor_08)->field_4c != ((D403FC0*)task_30)->field_14)
-        ((U403FC0*)actor_08)->V_88(((D403FC0*)task_30)->field_14, 0);
+    if (((U403FC0*)actor_08)->field_4c != ((S589AF0*)task_30)->resIn_14)
+        ((U403FC0*)actor_08)->V_88(((S589AF0*)task_30)->resIn_14, 0);
     if (field_40 == 0x31 && target_10 && ((U403FC0*)target_10)->field_4f > 1) {
         SetTarget_402960(0);
         SetState_4015F0(1);
@@ -390,7 +376,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 0xb: case 0xf: case 0xf2: {
         timer_2C = 0;
         N4073F0* a = new N4073F0((C_vt61CE24*)actor_08, targetX_20, targetY_24, targetZ_28,
-                                 ((D403FC0*)task_30)->field_24, M_4053A0());
+                                 ((S589AF0*)task_30)->workRange_24, M_4053A0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -411,7 +397,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         targetZ_28 = t->z_40;
         N4073F0* a;
         if (field_44 == 1 || g_6645c4->field_9DC) {
-            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, ((D403FC0*)task_30)->field_24, M_4053A0());
+            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, ((S589AF0*)task_30)->workRange_24, M_4053A0());
         } else {
             M403FC0* m = t->master_08;
             int x0 = (int)(targetX_20 - m->field_34);
@@ -429,7 +415,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             field_50 = (unsigned char)x;
             field_51 = (unsigned char)y;
             a = new N4073F0((C_vt61CE24*)actor_08, (float)x, (float)y, targetZ_28,
-                            ((D403FC0*)task_30)->field_24, M_4053A0());
+                            ((S589AF0*)task_30)->workRange_24, M_4053A0());
         }
         if (!a) {
             SetState_4015F0(0xd);
@@ -450,13 +436,13 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 7:
         timer_2C = 0;
         {
-            short id = ((D403FC0*)task_30)->field_14;
+            short id = ((S589AF0*)task_30)->resIn_14;
             if (((U403FC0*)actor_08)->field_4c != id)
                 ((U403FC0*)actor_08)->V_88(id, 0);
         }
-        ((U403FC0*)actor_08)->V_40(((D403FC0*)task_30)->field_38);
-        if (((D403FC0*)task_30)->sound_44)
-            ((D403FC0*)task_30)->sound_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((U403FC0*)actor_08)->V_40(((int)((S589AF0*)task_30)->procGfx_38));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     case 8:
         field_45 = 0;
@@ -479,7 +465,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, ((D403FC0*)task_30)->field_24, M_4053A0());
+                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, ((S589AF0*)task_30)->workRange_24, M_4053A0());
                 if (!a) {
                     SetState_4015F0(0xd);
                     return;
@@ -701,11 +687,11 @@ char C_vt61C8E4::Update_404850()
             amount = t->field_44;
         else
             amount = ((U403FC0*)actor_08)->owner_0c->world_8c->rate_a8 * ((U403FC0*)actor_08)->master_08->field_104 *
-                     ((D403FC0*)task_30)->field_1c;
+                     ((S589AF0*)task_30)->workValue1_1c;
         if (amount > t->field_44)
             amount = t->field_44;
-        if (((D403FC0*)task_30)->field_16 != -1)
-            scale = ((U403FC0*)actor_08)->owner_0c->field_a8[((D403FC0*)task_30)->field_16];
+        if (((S589AF0*)task_30)->resMult_16 != -1)
+            scale = ((U403FC0*)actor_08)->owner_0c->field_a8[((S589AF0*)task_30)->resMult_16];
         else
             scale = 1.0f;
         cap = ((U403FC0*)actor_08)->master_08->field_84 * scale;
@@ -768,9 +754,9 @@ char C_vt61C8E4::Update_404850()
                 ((U403FC0*)actor_08)->V_2EC();
                 return 0;
             }
-            if (((D403FC0*)task_30)->sound_48)
-                ((D403FC0*)task_30)->sound_48->Play_51FF10(1, 0, 0, -1, -1);
-            id = ((D403FC0*)task_30)->field_18;
+            if (((S589AF0*)task_30)->depositSnd_48)
+                ((S589AF0*)task_30)->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
+            id = ((S589AF0*)task_30)->resOut_18;
             if (id == -1)
                 id = ((U403FC0*)actor_08)->field_4c;
             ((U403FC0*)actor_08)->owner_0c->V_78(id, ((U403FC0*)actor_08)->field_44, 1);
@@ -843,15 +829,7 @@ char C_vt61C8E4::Update_404850()
 // carries its resource, else the default (cf. C_vt628D40 0x547EF0/0x547F20).
 extern float g_61c584;
 // Node at [this+0x30] used by the 0x4053A0/0x4053F0 guards.
-class T4053A0Node {
-public:
-    char pad_00[0x14];
-    short field_14;               // +0x14
-    char pad_16[0x1e];
-    int field_34;                 // +0x34
-    char pad_38[8];
-    int field_40;                 // +0x40
-};
+#include "sim/S589AF0.hpp"   // folded: T4053A0Node (native: the include above is guest-only)
 // Data at [this+0x08] used by the same guards.
 class T4053A0Data {
 public:
@@ -865,8 +843,8 @@ public:
 MATCH_FUNC(0x4053A0)
 int C_vt61C8E4::M_4053A0()
 {
-    T4053A0Node* node = (T4053A0Node*)this->task_30;
-    unsigned short id = node->field_14;
+    S589AF0* node = (S589AF0*)this->task_30;
+    unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
         T4053A0Data* data = (T4053A0Data*)this->actor_08;
@@ -875,12 +853,12 @@ int C_vt61C8E4::M_4053A0()
             int value = (int)data->field_44;
             if (value > g_61c584)
             {
-                if (node->field_40 != 0)
-                    return node->field_40;
+                if (((int)node->carryGfx_40) != 0)
+                    return ((int)node->carryGfx_40);
             }
         }
     }
-    return node->field_34;
+    return ((int)node->moveGfx_34);
 }
 
 // 0x4053F0 — same id/threshold guard, default value from the nested pointers.
@@ -892,8 +870,8 @@ public:
 MATCH_FUNC(0x4053F0)
 int C_vt61C8E4::M_4053F0()
 {
-    T4053A0Node* node = (T4053A0Node*)this->task_30;
-    unsigned short id = node->field_14;
+    S589AF0* node = (S589AF0*)this->task_30;
+    unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
         void* data = this->actor_08;
@@ -902,8 +880,8 @@ int C_vt61C8E4::M_4053F0()
             int value = (int)*(float*)((char*)data + 0x44);
             if (value > g_61c584)
             {
-                if (node->field_40 != 0)
-                    return node->field_40;
+                if (((int)node->carryGfx_40) != 0)
+                    return ((int)node->carryGfx_40);
             }
         }
     }

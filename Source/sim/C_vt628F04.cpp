@@ -216,14 +216,7 @@ public:
     float range_134;              // +0x134
 };
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-class T548870Type {
-public:
-    char pad_00[0x34];
-    int task_34;                  // +0x34
-    int task_38;                  // +0x38
-    char pad_3c[0x44 - 0x3c];
-    C_cluster_51FB60* ping_44;         // +0x44
-};
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T548870Obj {
 public:
     T548870_P4(a0) T548870_P4(a1) T548870_P4(a2) T548870_P4(a3)
@@ -274,7 +267,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
         ((T548870Obj*)actor_08)->SetTask_40(((T548870Obj*)actor_08)->master_08->task_18);
         return;
     case 11: {
-        T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((T548870Type*)task_30)->task_34);
+        T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -289,7 +282,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
             targetY_24 = ((T548870Obj*)target_10)->y_3c;
             targetZ_28 = ((T548870Obj*)target_10)->z_40;
         }
-        T548870Move* a = new T548870Move(actor_08, ((C_vt61CE24*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((T548870Type*)task_30)->task_34);
+        T548870Move* a = new T548870Move(actor_08, ((C_vt61CE24*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((int)((S589AF0*)task_30)->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -315,12 +308,12 @@ void C_vt628F04::SetState_548870(unsigned char s)
         targetX_20 = ((T548870Obj*)target_10)->x_38;
         targetY_24 = ((T548870Obj*)target_10)->y_3c;
         targetZ_28 = ((T548870Obj*)target_10)->z_40;
-        ((T548870Obj*)actor_08)->SetTask_40(((T548870Type*)task_30)->task_34);
+        ((T548870Obj*)actor_08)->SetTask_40(((int)((S589AF0*)task_30)->moveGfx_34));
         return;
     case 7:
-        ((T548870Obj*)actor_08)->SetTask_40(((T548870Type*)task_30)->task_38);
-        if (((T548870Type*)task_30)->ping_44)
-            ((T548870Type*)task_30)->ping_44->Play_51FF10(1, 0, 0, -1, -1);
+        ((T548870Obj*)actor_08)->SetTask_40(((int)((S589AF0*)task_30)->procGfx_38));
+        if (((S589AF0*)task_30)->gatherSnd_44)
+            ((S589AF0*)task_30)->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f44) {
             T628F04Res* r = Res_53E790();
             if (r) {
@@ -397,7 +390,6 @@ public:
     unsigned char state_48;       // +0x48
     float Dist_52B460(T548BC0Obj* o);
 };
-class T548BC0Type { public: char pad_00[0x1c]; float rate_1c; };
 class T548BC0List {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -483,7 +475,7 @@ char C_vt628F04::Update_548BC0()
             targetZ_28 = ((T548BC0Obj*)target_10)->z_40;
             break;
         }
-        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T548BC0Obj*)actor_08)->master_08->rate_104 * ((T548BC0Type*)task_30)->rate_1c;
+        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T548BC0Obj*)actor_08)->master_08->rate_104 * ((S589AF0*)task_30)->workValue1_1c;
         float n = Res_53E790()->users_194;
         if (n > 1.0f)
             amount = ((n - 1.0f) * 0.5f + 1.0f) / n * amount;

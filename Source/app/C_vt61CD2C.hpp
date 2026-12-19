@@ -74,7 +74,7 @@ public:
     void Notify(int a, int b, int c, int d) { Notify_170(id_04, id_04, a, b, c, d); }
 };
 
-struct E407A00;   // TU-local view in app/C_vt61CD2C.cpp
+class S589AF0;   // TU-local view in app/C_vt61CD2C.cpp
 struct M407A00;   // TU-local view in app/C_vt61CD2C.cpp
 class TWorldSprite;   // engine-late/C_vt62D238.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CD2C_Base
@@ -88,5 +88,5 @@ public:
     float range_40;              // +0x40
     C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
     C_vt61CD2C* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);
-    void Remap_407A00(M407A00* m, E407A00* from, E407A00* to);
+    void Remap_407A00(M407A00* m, S589AF0* from, S589AF0* to);
 };

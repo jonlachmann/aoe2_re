@@ -7,7 +7,7 @@
 #include "Function.hpp"
 
 class U4093F0;   // TU-local view in app/C_vt61D1D8.cpp
-struct T4093F0;   // TU-local view in app/C_vt61D1D8.cpp
+class S589AF0;   // TU-local view in app/C_vt61D1D8.cpp
 class C_vt61CAB4;  // app/C_vt61CAB4.hpp (+0x34 action list)
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61D1D8_Base
 class C_vt61D1D8 : public C_vt61D2C0 {

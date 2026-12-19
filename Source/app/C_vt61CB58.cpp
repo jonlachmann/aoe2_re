@@ -42,14 +42,14 @@ C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;
     this->actionType_04 = 0x15;
-    this->task_30 = (TMasterActEntry*)((T406330Node*)a2);
+    this->task_30 = (TMasterActEntry*)((S589AF0*)a2);
     *(float*)&this->field_40 = 120.0f;
     return this;
 }
 
 // 0x406300 — slot +0x1C: state 6, then switch the unit (+0x08, slot +0x88)
 // to the +0x30 object's +0x14 id when it differs from the unit's +0x4C.
-class V406300Obj { public: char pad_00[0x14]; short id_14; };
+#include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class V406300Unit {
 public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -64,7 +64,7 @@ MATCH_FUNC(0x406300)
 void C_vt61CB58::Start_406300(char a1)
 {
     SetState_4015F0(6);
-    short id = ((V406300Obj*)task_30)->id_14;
+    short id = ((S589AF0*)task_30)->resIn_14;
     if (id >= 0 && ((V406300Unit*)actor_08)->id_4c != id)
         ((V406300Unit*)actor_08)->SetId_88(id, 0);
 }
