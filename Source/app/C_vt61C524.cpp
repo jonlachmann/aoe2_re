@@ -1752,7 +1752,7 @@ extern float g_6611fc;
 class W409600C {
 public:
     char pad_00[4];
-    TMasterActEntry** field_04;   // +0x04
+    S589AF0** field_04;   // +0x04
 };
 class W409600B {
 public:
@@ -2047,7 +2047,7 @@ void C_vt61D2C0::M_409BD0(O_409BD0* o)
             u->V_40(v);
         V_44(o, (E_409BD0*)task_30, items[i]);
         ((Q_409BD0*)subActions_34)->V_1C(o, (E_409BD0*)task_30, items[i]);
-        task_30 = (TMasterActEntry*)items[i];
+        task_30 = (S589AF0*)items[i];
         return;
     }
     V_44(o, 0, 0);

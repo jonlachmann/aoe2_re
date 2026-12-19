@@ -10,7 +10,7 @@
 
 class C_vt61CE24;
 class C_vt627094;   // sim/C_vt627094.hpp: the static object (any object can be a target)
-struct TMasterActEntry;   // ui/C_vt620C7C.hpp: an entry of the actor master's +0xF8 task list
+class S589AF0;   // sim/S589AF0.hpp: RGE task, an entry of the actor master's +0xF8 task list
 class TWorldSprite;   // engine-late/C_vt62D238.cpp: a world sprite (graphic) record
 class C_vt61CAB4;
 struct M61C524;
@@ -57,7 +57,7 @@ public:
     float targetY_24;               // +0x24
     float targetZ_28;               // +0x28
     float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
-    TMasterActEntry* task_30;      // +0x30 (actor master +0xF8 list entry; saved as its +0x02 id)
+    S589AF0* task_30;      // +0x30 (actor master +0xF8 list entry; saved as its +0x02 id)
     C_vt61CAB4* subActions_34;         // +0x34
     TWorldSprite* sprite_38;       // +0x38 (world +0x44 sprite table entry via 0x529B60; saved as its +0x72 id)
     unsigned char field_3c;       // +0x3C

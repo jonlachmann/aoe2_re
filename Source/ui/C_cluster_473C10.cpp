@@ -277,6 +277,7 @@ int C_vt620C7C::Load_473EE0(int fd, void** tbl2, void** tbl3)
 
 // 0x474050 — text-read the type-40 (action) record after the type-30 read;
 // the action list comes from the world table, +0xfc = first entry with +4 set.
+#include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 MATCH_FUNC(0x474050)
 int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
 {
@@ -294,7 +295,7 @@ int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
     actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
     default_task_FC = -1;
     for (int i = 0; i < actions_F8->count; i++) {
-        if (actions_F8->items[i]->is_default_04) {
+        if (actions_F8->items[i]->isDefault_04) {
             default_task_FC = i;
             break;
         }
@@ -347,12 +348,12 @@ C_vt620C7C* C_vt620C7C::Clone_474390()
 
 // 0x474430 — find the action-list entry whose id (+6) is `id` (-1: none).
 MATCH_FUNC(0x474430)
-TMasterActEntry* C_vt620C7C::FindAct_474430(int id)
+S589AF0* C_vt620C7C::FindAct_474430(int id)
 {
     if (id != -1) {
         TMasterActList* l = actions_F8;
         for (int i = 0; i < l->count; i++) {
-            if (id == l->items[i]->id)
+            if (id == l->items[i]->id_06)
                 return l->items[i];
         }
     }

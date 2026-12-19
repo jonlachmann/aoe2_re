@@ -20,7 +20,7 @@ C_vt628608* C_vt628608::Init_541050(int a1, int a2)
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;
     this->actionType_04 = 0x79;
-    this->task_30 = (TMasterActEntry*)a2;
+    this->task_30 = (S589AF0*)a2;
     return this;
 }
 

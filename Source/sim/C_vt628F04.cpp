@@ -130,7 +130,7 @@ MATCH_FUNC(0x5486D0)
 C_vt628F04* C_vt628F04::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)a2;
+    this->task_30 = (S589AF0*)a2;
     *(void**)this = &g_vt_628F04f;
     this->actionType_04 = 0x6a;
     this->targetX_20 = a3;

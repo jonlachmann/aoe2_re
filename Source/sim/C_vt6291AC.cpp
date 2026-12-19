@@ -121,7 +121,7 @@ MATCH_FUNC(0x54B1A0)
 C_vt6291AC* C_vt6291AC::Init_54B1A0(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)a2;
+    this->task_30 = (S589AF0*)a2;
     *(void**)this = &g_vt_6291ACf;
     this->actionType_04 = 0x6f;
     this->targetX_20 = a3;

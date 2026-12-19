@@ -35,6 +35,6 @@ public:                           // app/T4058C0Target.hpp is its unit-side view
     void Prepend_405F00(void* a);
 };
 
-struct TMasterActEntry;           // ui/C_vt620C7C.hpp
+class S589AF0;           // sim/S589AF0.hpp (RGE task)
 // engine: RGE_Action (base vtable 0x61D2C0)
 #include "app/C_vt61D2C0.hpp"   // folded: TActView

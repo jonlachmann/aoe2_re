@@ -25,7 +25,7 @@ MATCH_FUNC(0x408F00)
 C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)((S589AF0*)a2);
+    this->task_30 = (S589AF0*)((S589AF0*)a2);
     *(void**)this = &g_vt_61D1D8f;
     this->actionType_04 = 0xc;
     this->targetX_20 = a3;

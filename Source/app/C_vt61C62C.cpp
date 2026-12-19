@@ -18,7 +18,7 @@ MATCH_FUNC(0x4029C0)
 C_vt61C62C* C_vt61C62C::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)((S589AF0*)a2);
+    this->task_30 = (S589AF0*)((S589AF0*)a2);
     *(void**)this = &g_vt_61C62Cf;
     this->actionType_04 = 0xa;
     *(int*)&this->targetX_20 = a3;

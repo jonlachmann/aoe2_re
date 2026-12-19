@@ -120,7 +120,7 @@ C_vt628368* C_vt628368::Init_53F520(int a1, int a2, int a3, int a4, int a5)
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).
     (*(char*)&this->engaged_4c) = 0;
-    this->task_30 = (TMasterActEntry*)a2;
+    this->task_30 = (S589AF0*)a2;
     this->byte_4d = 0;
     (*(int*)&this->targetX_20) = a3;
     this->field_50 = 0;

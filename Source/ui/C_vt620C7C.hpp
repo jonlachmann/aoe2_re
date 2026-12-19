@@ -8,17 +8,12 @@
 #include "C_vt621110.hpp"
 
 // The type-40 action list (vtable 0x62AA3C, made by slot +0x64 0x474260;
-// loader 0x58A160): count entries, each with its id at +6.
-struct TMasterActEntry {
-    char pad0[4];
-    char is_default_04;                // +0x04
-    char pad5;
-    short id;               // +0x06
-};
+// loader 0x58A160): count entries, each an RGE task (sim/S589AF0.hpp).
+class S589AF0;
 class TMasterActList {
 public:
     GPTR(void) vtbl;        // +0x00
-    GPTR(GPTR(TMasterActEntry)) items; // +0x04
+    GPTR(GPTR(S589AF0)) items; // +0x04
     short count;            // +0x08
 
     void Dtor_58A150();
@@ -47,7 +42,7 @@ public:
     int Read_474050(void* f, int a2, int a3, int a4);
     int Load_474160(int fd, void** tbl, int a3, int a4);
     C_vt620C7C* Clone_474390();
-    TMasterActEntry* FindAct_474430(int id);
+    S589AF0* FindAct_474430(int id);
     void Save_4745D0(int fd);
     void Update_474480(C_vt620C7C* src);
     void Set_474510(float v, char id);

@@ -118,7 +118,7 @@ MATCH_FUNC(0x403EF0)
 C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (TMasterActEntry*)(a2);
+    this->task_30 = (S589AF0*)(a2);
     *(void**)this = &g_vt_61C8E4f;
     this->actionType_04 = 5;
     this->targetX_20 = a3;
