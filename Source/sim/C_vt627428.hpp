@@ -27,6 +27,10 @@ class C_vt627094;
 // engine: TRIBE_Building_Object (type 80; 0x52F480 logs "TribeBuildingObj")
 class C_vt627428 : public C_vt627844 {
 public:
+    // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)
+    virtual void Slot_37C();                                                     // +0x37C 627428 52DA70
+    virtual void Slot_380();                                                     // +0x380 627428 52DB00 (NotifyAttrs_52DB00: name clashes with a non-virtual body)
+    virtual int Slot_384(struct Master52D2E0*, class Owner531120*, float, float, float);      // +0x384 627428 52D2E0 (Init_52D2E0: name clashes with a non-virtual body)
     // +0x00..+0x1AB: C_vt627844 and its bases.
     char pad_1AC[0x1B4 - 0x1AC];
     char facing_1B4;               // +0x1B4 (0x52F300)

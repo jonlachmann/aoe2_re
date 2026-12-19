@@ -345,9 +345,10 @@ def apply_plan(root, db):
             if mm and mm.group(1) in FAM_ANY:
                 return (mm.group(1) if mm.group(1) in CHAIN_VIS[cls] else cls) + "*"
             if mm and mm.group(1) not in ("void", "char", "short", "int", "float", "double", "unsigned"):
-                if any(re.search(r"\b(?:class|struct)\s+%s\b" % re.escape(mm.group(1)), htext[c])
-                       for c in CHAIN_VIS[cls]):
-                    return mm.group(1) + "*"     # declared in the class's header chain
+                for c in CHAIN_VIS[cls]:
+                    tg = re.search(r"\b(class|struct)\s+%s\b" % re.escape(mm.group(1)), htext[c])
+                    if tg:                       # named in the header chain: elaborated (may be declared later)
+                        return "%s %s*" % (tg.group(1), mm.group(1))
                 return "void*"
             return t
         ret = vis(ret)

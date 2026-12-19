@@ -676,7 +676,7 @@ int C_vt620A64::Update_46B270()
                 continue;
             recs_DC[i].Reset();
             u->Halt_48F170();
-        } else if (u->slot_169()) {
+        } else if (u->Slot_2A4()) {
             recs_DC[i].Reset();
         } else {
             u->UseC8_4921D0();

@@ -473,7 +473,7 @@ public:
     virtual int UseC8_4921D0();                                  // +0x2D0 0x4921D0
     virtual int M_4921F0();                                      // +0x2D4 0x4921F0
     virtual int M_407C60(int unused);                            // +0x2E4 0x407C60
-    virtual void Init_2E8();                                     // +0x2E8 0x41A210
+    virtual int Init_2E8(int, int, int, int, int);                               // +0x2E8 61DA40 41A210
     virtual void Set_48CBB0();                                   // +0x2EC 0x48CBB0
     virtual bool Turn_48CC70(C_vt61CE24* t, float x, float y); // +0x2F0 0x48CC70
     virtual void SyncFacing_48CE80();                            // +0x2F4 0x48CE80
