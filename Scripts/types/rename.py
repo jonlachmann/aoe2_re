@@ -1314,6 +1314,7 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                 cp = ptr_pointee(cty)
                 if cp:
                     ent[f["name"]]["cptr"] = sorted({cp} | set(bases.get(cp, ())))
+                ent[f["name"]]["ctype"] = re.sub(r"\s+\*", "*", C.strip_tag(cty))
         for i, (nm, sig) in enumerate(v.get("vslots") or []):
             if nm.startswith("~"):
                 continue
@@ -1335,13 +1336,20 @@ def fold_plan(ws, a, db, lay, vt, meths, downs):
                     else:
                         why = "slot %d (+0x%X) returns %s, %s::%s returns %s" % (i, 4 * i, rv, cs["owner"],
                                                                                  cs["name"], rc)
+                argcasts = {}
                 for j, (x, y) in enumerate(zip(pv, pc)):
                     if not why and not type_compat(norm_t(x, subst), norm_t(y, {}), bases, "param"):
+                        xv, yc = norm_t(x, subst), norm_t(y, {})
+                        if yc.endswith("*") and (xv.endswith("*") or xv in ("int", "unsigned int", "long")):
+                            # a pointer the view types as another view's pointer (or as an int): the call
+                            # pushes the same dword; cast the argument to the canonical parameter type
+                            argcasts[j] = re.sub(r"\s+\*", "*", C.strip_tag(y))
+                            continue
                         why = "slot %d (+0x%X) param %d: %s vs %s::%s %s" % (i, 4 * i, j + 1, x, cs["owner"],
                                                                              cs["name"], y)
             ent[nm] = {"bad": why} if why else {"kind": "slot", "new": cs["name"],
                                                "down": owner if owner != cls else None, "cast": None,
-                                               "rcast": rcast}
+                                               "rcast": rcast, "argcasts": argcasts}
         for m in v["methods"]:
             if m["virtual"] or m["name"] in ent:
                 continue
@@ -1503,6 +1511,25 @@ def scan_fold(t, op, out):
             ins.setdefault((f, sp[1]), []).append(("((%s*)" % ent["down"], "fold downcast"))
             ins.setdefault((f, sp[2]), []).insert(0, (")", "fold downcast"))
             out["info"].setdefault("down_files", []).append((f, ent["down"]))
+        if ent.get("argcasts"):
+            call = n.parent
+            if call is None or call.kind != "CXXMemberCallExpr":
+                out["fail"].append("%s: %s::%s (argument casts) is not called" % (t.tu, v, nm))
+                continue
+            for j, cty in ent["argcasts"].items():
+                j = int(j)
+                if j + 1 >= len(call.children):
+                    continue
+                arg = call.children[j + 1]
+                sa = strip(arg)
+                if "<NullToPointer>" in arg.rest or (sa.kind == "IntegerLiteral" and sa.rest.rstrip().endswith(" 0")):
+                    continue
+                sp = node_span(t, sa)
+                if not sp or sp[0] != f:
+                    out["fail"].append("%s: argument %d of %s::%s not in source" % (t.tu, j + 1, v, nm))
+                    continue
+                ins.setdefault((f, sp[1]), []).append(("(%s)(" % cty, "fold argument cast"))
+                ins.setdefault((f, sp[2]), []).insert(0, (")", "fold argument cast"))
         if ent.get("rcast"):
             call = n.parent
             if call is None or call.kind != "CXXMemberCallExpr":
@@ -1530,10 +1557,16 @@ def scan_fold(t, op, out):
                                      and par.children[0] is ch) or
                                     (par.kind == "UnaryOperator" and re.search(r"'(?:&|\+\+|--)'", par.rest))):
                 ok = False
-                if par.kind == "BinaryOperator" and len(par.children) > 1:
+                if par.kind == "BinaryOperator" and len(par.children) > 1 and "'='" in par.rest:
                     rhs = par.children[1]
                     ok = "<NullToPointer>" in rhs.rest or strip(rhs).kind == "GNUNullExpr" or (
                         strip(rhs).kind == "IntegerLiteral" and strip(rhs).rest.rstrip().endswith(" 0"))
+                    if not ok and ent.get("ctype") and ent["ctype"].endswith("*"):
+                        sp = node_span(t, strip(rhs))
+                        if sp and sp[0] == f:
+                            ins.setdefault((f, sp[1]), []).append(("(%s)(" % ent["ctype"], "fold pointee cast"))
+                            ins.setdefault((f, sp[2]), []).insert(0, (")", "fold pointee cast"))
+                            ok = True
                 elif par.kind == "UnaryOperator" and "'&'" in par.rest:
                     q3 = par.parent
                     while q3 is not None and q3.kind == "ParenExpr":
@@ -2445,6 +2478,170 @@ def op_base(ws, a):
     return texts, [], notes
 
 
+# ---- split-base: give a standalone class a base made of its own leading fields and slots
+
+def op_split_base(ws, a):
+    """CLASS (no base) -> `class CLASS_NAME {<CLASS's virtual slots < SLOTS, fields < BYTES>};` and
+    `class CLASS : public CLASS_NAME`. Moves whole lines of the definition (a line mixing both parts
+    fails); the layout of CLASS is verified unchanged (every field offset, sizeof, the vftable).
+    Meant for `fold NEWBASE NAME` right after (e.g. the action base C_vt61D2C0, 0x40 bytes, 24 slots)."""
+    cls, nbytes, nslots = a.cls, int(a.bytes, 0), int(a.slots)
+    name = a.name or cls + "_Base"
+    hdr = None
+    for f in ws.files():
+        if f.endswith((".hpp", ".h")) and re.search(r"^[ \t]*class\s+%s\s*\{" % re.escape(cls), ws.src(f).orig, re.M):
+            hdr = f
+            break
+    if hdr is None:
+        raise Fail("no header defines `class %s {` without a base" % cls)
+    probe = os.path.join("build", "types", "split_probe_%d.cpp" % os.getpid())
+    os.makedirs(os.path.join(ws.root, "build", "types"), exist_ok=True)
+    open(os.path.join(ws.root, probe), "w").write(
+        '#include "%s"\nstruct SplitProbe_ : %s { virtual void split_probe_(); };\n'
+        'void split_probe_(SplitProbe_* p) { p->split_probe_(); }\n' % (os.path.relpath(hdr, "Source"), cls))
+    lay0 = layouts_of(ws.root, probe)
+    vt0 = C.vtables(ws.root, os.path.join(ws.root, probe)).get("SplitProbe_")
+    if cls not in lay0:
+        raise Fail("no layout of %s" % cls)
+    _SRC.clear()
+    t = Tree(ws.root, probe, "guest")
+    recs = [r for r in t.records.get(cls, []) if C.src_file(r.b, t.root) == hdr]
+    if not recs:
+        raise Fail("no definition of %s in %s" % (cls, hdr))
+    rec = recs[0]
+    offs = {m["name"]: m["off"] for m in lay0[cls]["members"] if m["kind"] == "field" and not m.get("anon")}
+    sizes = {k: v["size"] for k, v in lay0.items()}
+    s = ws.src(hdr)
+    lines = s.orig.split("\n")
+    part = {}                 # line index -> "base" / "derived"
+    nvirt = 0
+    body0 = rec.b[1] - 1
+    body1 = (rec.e[1] - 1) if rec.e else len(lines) - 1
+    pending, groups, prev_line = [], [], body0
+    special = {}
+    cpp = [ws.src(f).orig for f in ws.tus() if f.endswith(".cpp")]
+
+    def has_body(nm):
+        rx = re.compile(r"\b%s\s*::\s*%s\s*\(" % (re.escape(cls), re.escape(nm)))
+        return any(rx.search(x) for x in cpp)
+    for c in rec.children:
+        if c.kind not in ("FieldDecl", "CXXMethodDecl", "IndirectFieldDecl", "CXXRecordDecl", "VarDecl",
+                          "CXXConstructorDecl", "CXXDestructorDecl"):
+            continue
+        if c.kind == "CXXRecordDecl" and not (C.rec_info(c) or {}).get("definition"):
+            continue
+        if not c.b or C.src_file(c.b, t.root) != hdr:
+            raise Fail("%s: a member of %s is not spelled in %s (macro from another file?)" % (cls, cls, hdr))
+        ln = c.b[1] - 1
+        macro = not (body0 <= ln <= body1)       # declared through a macro defined elsewhere in the file
+        if not macro and pending:
+            groups.append((prev_line, ln, pending))
+            pending = []
+        if c.kind == "FieldDecl":
+            fi = C.field_info(c) or {}
+            nm = fi.get("name")
+            if nm not in offs:
+                raise Fail("%s::%s has no layout offset" % (cls, nm))
+            o = offs[nm]
+            end = o + (C.type_size(fi.get("ctype") or "", sizes) or 1)
+            if o < nbytes < end:
+                raise Fail("%s::%s (+0x%X..+0x%X) straddles 0x%X" % (cls, nm, o, end, nbytes))
+            k = "base" if o < nbytes else "derived"
+        elif c.kind == "CXXMethodDecl" and "virtual" in c.rest:
+            k = "base" if nvirt < nslots else "derived"
+            nm = name_of(c)
+            if k == "base" and nm and has_body(nm):
+                # the class's own body for the slot (CLASS::Name defined in a .cpp). --slot-bodies: the
+                # base gets a placeholder slot and CLASS keeps Name as a plain method; that turns the
+                # class's virtual calls of Name into direct calls (measured: 0x402F50, 0x408F90, 0x53CD90
+                # ... break), so it needs the calls renamed to the base slot first; refused by default.
+                if not getattr(a, "slot_bodies", False):
+                    raise Fail("%s::%s is defined (slot +0x%X): rebasing needs the override split" % (
+                        cls, nm, 4 * nvirt))
+                if c.b[1] != (c.e[1] if c.e else c.b[1]):
+                    raise Fail("%s::%s spans lines" % (cls, nm))
+                special[c.b[1] - 1] = (nm, "Slot_%03X" % (4 * nvirt))
+            nvirt += 1
+        elif c.kind == "IndirectFieldDecl":
+            continue
+        else:
+            k = "derived"
+        if macro:
+            pending.append(k)
+            continue
+        e = (c.e[1] - 1) if c.e and C.src_file(c.e, t.root) == hdr else ln
+        for i in range(ln, e + 1):
+            if part.get(i, k) != k:
+                raise Fail("%s line %d mixes the base part and the rest" % (hdr, i + 1))
+            part[i] = k
+        prev_line = e
+    if pending:
+        groups.append((prev_line, body1, pending))
+    # macro-declared members: the expansion lines between the neighbouring spelled members
+    for lo, hi, ks in groups:
+        cand = [i for i in range(lo, hi + 1) if re.search(r"\b[A-Z][A-Z0-9_]*\s*\(", lines[i])
+                and not lines[i].lstrip().startswith("#")]
+        if not cand or len(set(ks)) != 1:
+            raise Fail("%s: cannot place the macro-declared members between lines %d and %d" % (hdr, lo + 1, hi + 1))
+        for i in cand:
+            if part.get(i, ks[0]) != ks[0]:
+                raise Fail("%s line %d mixes the base part and the rest" % (hdr, i + 1))
+            part[i] = ks[0]
+    if nvirt < nslots:
+        raise Fail("%s declares %d virtual slots, fewer than %d" % (cls, nvirt, nslots))
+    m = re.search(r"^[ \t]*class\s+%s\s*\{" % re.escape(cls), s.orig, re.M)
+    head_line = s.orig[:m.start()].count("\n")
+    for i, (nm, ph) in special.items():
+        if len(re.findall(r"\bvirtual\b", lines[i])) != 1:
+            raise Fail("%s line %d: %s shares its line with other slots" % (hdr, i + 1, nm))
+    base_lines = [re.sub(r"\b%s\s*\(" % re.escape(special[i][0]), special[i][1] + "(", lines[i], count=1)
+                  if i in special else lines[i] for i in sorted(part) if part[i] == "base"]
+    pad = ""
+    last = max([offs[n] + (C.type_size(ty, sizes) or 1) for n, ty in
+                [((C.field_info(c) or {}).get("name"), (C.field_info(c) or {}).get("ctype") or "")
+                 for c in rec.children if c.kind == "FieldDecl"] if n in offs and offs[n] < nbytes] or [4])
+    if last < nbytes:
+        pad = "    char pad_split_%x[0x%x - 0x%x];   // up to the base's sizeof\n" % (last, nbytes, last)
+    new_lines = []
+    for i, l in enumerate(lines):
+        if i == head_line:
+            new_lines.append("// %s: %s's base part (vftable slots 0..%d, fields below +0x%X), rename.py split-base"
+                             % (name, cls, nslots - 1, nbytes))
+            new_lines.append("class %s {" % name)
+            new_lines.append("public:")
+            new_lines += base_lines
+            if pad:
+                new_lines.append(pad.rstrip("\n"))
+            new_lines.append("};")
+            new_lines.append(re.sub(r"class\s+%s\s*\{" % re.escape(cls), "class %s : public %s {" % (cls, name), l, count=1))
+            continue
+        if part.get(i) == "base":
+            if i in special:
+                new_lines.append(re.sub(r"\bvirtual\s+", "", l, count=1).rstrip() +
+                                 "   // slot body (the slot is the base's)")
+            continue
+        new_lines.append(l)
+    texts = {hdr: "\n".join(new_lines)}
+    # verify the layout
+    old = s.orig
+    open(os.path.join(ws.root, hdr), "w", encoding="latin-1").write(texts[hdr])
+    try:
+        lay1 = layouts_of(ws.root, probe)
+        vt1 = C.vtables(ws.root, os.path.join(ws.root, probe)).get("SplitProbe_")
+    finally:
+        open(os.path.join(ws.root, hdr), "w", encoding="latin-1").write(old)
+    fo = {n: o for o, n, ty, r in flat_layout(lay0, cls)}
+    f1 = {n: o for o, n, ty, r in flat_layout(lay1, cls)}
+    if fo != f1 or lay0[cls]["size"] != lay1.get(cls, {}).get("size"):
+        raise Fail("layout of %s changed: %s" % (cls, sorted(set(fo.items()) ^ set(f1.items()))[:6]))
+    ren = {nm: ph for nm, ph in special.values()}
+    if not vt0 or [(ren.get(x["name"], x["name"]), x["sig"]) for x in vt0] != \
+            [(x["name"], x["sig"]) for x in (vt1 or [])]:
+        raise Fail("vftable of %s changed (or not dumped)" % cls)
+    return texts, [], ["split %s: base %s with %d lines (fields < 0x%X, slots < %d)" % (
+        cls, name, len(base_lines), nbytes, nslots)]
+
+
 # ------------------------------------------------------------------ main
 
 def is_main_checkout(root):
@@ -2506,6 +2703,14 @@ def main():
     p.add_argument("cls")
     p.add_argument("views", nargs="+")
     p.add_argument("--down", default=None, help="derived classes for downcasts (default: the unit chain below CLASS)")
+    p = sp.add_parser("split-base", help="move a standalone class's leading slots/fields into a new base class "
+                                         "(then `fold` that base onto the canonical one)")
+    p.add_argument("cls")
+    p.add_argument("--bytes", default="0x40")
+    p.add_argument("--slots", default="24")
+    p.add_argument("--name")
+    p.add_argument("--slot-bodies", action="store_true",
+                   help="also move slots CLASS defines (placeholder in the base, plain method in CLASS)")
     p = sp.add_parser("uncast", help="drop no-op casts ((C*)p where p already is a C*), e.g. left by fold")
     p.add_argument("classes", nargs="+")
     a = ap.parse_args()
@@ -2545,7 +2750,7 @@ def main():
         print("OK" if ok else "gate FAILED (tree left as is)")
         return 0 if ok else 1
     fn = {"class": op_class, "member": op_member, "move-method": op_move, "param": op_param, "base": op_base,
-          "fold": op_fold, "uncast": op_uncast}[a.op]
+          "fold": op_fold, "uncast": op_uncast, "split-base": op_split_base}[a.op]
     attempts = [True] if a.op != "move-method" or not a.tu else [True, False]
     base = None
     for use_tu in attempts:
