@@ -105,18 +105,8 @@ int C_vt629EF4::Update_584770(int a1)
 // ---- C_vt62A544 (vtable 0x62A544) ----
 #ifndef MATCHED_NATIVE
 class T62A544Player { public: int F_48F970(); };
-struct T62A544Type {
-    char pad_00[4];
-    unsigned char f04;    // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;          // +0x10
-    short f12;            // +0x12
-    char pad_14[2];
-    short class_16;       // +0x16
-    char pad_18[0x1b1 - 0x18];
-    char f1b1;            // +0x1B1
-};
-struct T62A544Unit { char pad_00[8]; T62A544Type* type_08; T62A544Player* owner_0c; };
+#include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
+struct T62A544Unit { char pad_00[8]; C_vt62B198* type_08; T62A544Player* owner_0c; };
 
 class C_vt62A544_5876D0 : public C_cluster_411D20 {
 public:
@@ -179,7 +169,7 @@ C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D2
     }
     period_13c = 0x5dc;
     ResetTimer_416E60();
-    if (!unit->owner_0c->F_48F970() && unit->type_08->class_16 == 0x2f && unit->type_08->f12 != 0x222)
+    if (!unit->owner_0c->F_48F970() && unit->type_08->cls_16 == 0x2f && unit->type_08->copy_id_12 != 0x222)
         f169 = 2;
     else if (!unit->owner_0c->F_48F970() && (unit->type_08->id_10 == 0x20f || unit->type_08->id_10 == 0x210))
         f169 = 3;
@@ -190,7 +180,7 @@ C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D2
 }
 
 struct S62A544Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct T62A544Obj { char pad_00[8]; T62A544Type* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
+struct T62A544Obj { char pad_00[8]; C_vt62B198* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
 class T62A544World { public: T62A544Obj* Get_5EA420(int id); };
 class T62A544Owner {
 public:
@@ -241,7 +231,7 @@ public:
     float Dist_52B460(T62A544U* o);
     float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
-    T62A544Type* type_08;            // +0x08
+    C_vt62B198* type_08;            // +0x08
     T62A544Owner* owner_0c;          // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;          // +0x38
@@ -273,13 +263,13 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
     if (!unit_04->owner_0c->id_9c)
         return 0;
     if (!o->owner_0c->id_9c) {
-        short c = o->type_08->class_16;
+        short c = o->type_08->cls_16;
         if (c != 9 && c != 0xa)
             return 0;
     }
     if (unit_04->owner_0c->F_48F970() == 1) {
-        T62A544Type* t = unit_04->type_08;
-        if (t->class_16 == 0xd) {
+        C_vt62B198* t = unit_04->type_08;
+        if (t->cls_16 == 0xd) {
             short id = t->id_10;
             if ((id == 0x23 || id == 0x1a6 || id == 0x224) && (float)o->Get_118() > 0.0f)
                 return 0;
@@ -290,9 +280,9 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
                 return 0;
         }
     }
-    T62A544Type* t = unit_04->type_08;
+    C_vt62B198* t = unit_04->type_08;
     short id = t->id_10;
-    short c = t->class_16;
+    short c = t->cls_16;
     if (c == 0x33)
         return 0;
     if (id == 0x1bc)
@@ -304,10 +294,10 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
     }
     if (unit_04->f4c == 0x39)
         return 0;
-    T62A544Type* ot = o->type_08;
-    if (ot->class_16 == 1 || ot->class_16 == 0x2a)
+    C_vt62B198* ot = o->type_08;
+    if (ot->cls_16 == 1 || ot->cls_16 == 0x2a)
         return 0;
-    if (ot->f04 == 0x50 && o->f21d)
+    if (ot->type_04 == 0x50 && o->f21d)
         return 0;
     if (f169 == 3)
         return 0;
@@ -401,7 +391,7 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
         T62A544Obj* obj = unit_04->owner_0c->world_8c->Get_5EA420(n->caller_0);
         if (!obj)
             break;
-        short c = obj->type_08->class_16;
+        short c = obj->type_08->cls_16;
         if (c != 0xd && c != 0x36)
             break;
         if (field_30 == -1)

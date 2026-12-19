@@ -84,7 +84,7 @@ struct List55FA40 {
     }
 };
 
-struct Type55FA40 { char pad[0x10]; short f10; char pad_12[0x16 - 0x12]; short f16; char pad_18[0x2c - 0x18]; float f2c; char pad_30[4]; float f34; float f38; char pad_3c[0x180 - 0x3c]; short f180; };
+#include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
 struct Info55FA40 { char pad[0x9c]; int f9c; };
 struct Obj55FA40;
 class Vt55FA40;
@@ -263,7 +263,7 @@ public:
 struct Obj55FA40 {
     int f0;
     int id_4;              // +4
-    Type55FA40* type_8;    // +8
+    C_vt62B198* type_8;    // +8
     Info55FA40* info_c;    // +C
     char pad_10[0x38 - 0x10];
     float x_38;            // +38

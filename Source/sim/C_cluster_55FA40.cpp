@@ -1553,7 +1553,7 @@ public:
     virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc();
     virtual int Place_1c0(Pos55E710 p, float r, int a4, int* out, int a6, int a7, int a8); // +0x1C0
     int id_4;                   // +4
-    Type55FA40* type_8;         // +8
+    C_vt62B198* type_8;         // +8
     char pad_0c[0x40 - 0xc];
     float z_40;                 // +40
 };
@@ -1650,7 +1650,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                 p.x = c.x;
                 p.y = c.y;
                 p.z = (int)o->z_40;
-                if (!o->Place_1c0(p, o->type_8->f2c - 1.0f, -1, &res, -1, -1, 0)) {
+                if (!o->Place_1c0(p, o->type_8->line_of_sight_2c - 1.0f, -1, &res, -1, -1, 0)) {
                     grid_300.Set_4736C0(c.x, c.y, 1);
                     int bx = 0, by = 0;
                     int best = -1;
@@ -1724,7 +1724,7 @@ void C_cluster_55FA40::Clear_55EB20(int x, int y)
 struct Obj55EB60 {
     int f0;
     int id_4;                     // +0x04
-    Type55FA40* type_8;           // +0x08
+    C_vt62B198* type_8;           // +0x08
     Vt55FA40* owner_c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -1791,7 +1791,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         else {
             switch (k) {
             case 0:
-                if (t->type_8->f16 == 9 || t->type_8->f16 == 0xa)
+                if (t->type_8->cls_16 == 9 || t->type_8->cls_16 == 0xa)
                     lim = player_100->attrs.Get_579640(0xeb);
                 else
                     lim = player_100->attrs.Get_579640(0xea);
@@ -1810,13 +1810,13 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         if (lim != -1 && recs_114c[k][i].f_e > lim)
             continue;
         if (ty == 1) {
-            if (t->type_8->f16 != 5 && t->type_8->f16 != 0x1f && t->type_8->f16 != 0x21)
+            if (t->type_8->cls_16 != 5 && t->type_8->cls_16 != 0x1f && t->type_8->cls_16 != 0x21)
                 continue;
         } else if (ty == 0) {
-            if (t->type_8->f16 == 5 || t->type_8->f16 == 0x1f)
+            if (t->type_8->cls_16 == 5 || t->type_8->cls_16 == 0x1f)
                 continue;
         }
-        short tid = t->type_8->f10;
+        short tid = t->type_8->id_10;
         if (tid == 0x32) {
             if (t->owner_c->id_9c != player_100->f0f0->id_9c)
                 continue;
@@ -1835,20 +1835,20 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
             if (t->b4f > 4)
                 continue;
         }
-        if (t->type_8->f16 == 7 && t->b4f > 3)
+        if (t->type_8->cls_16 == 7 && t->b4f > 3)
             continue;
         if (tid == 0x30 && t->f48 == 2
             && player_100->attrs.CountNear_581020(t) < player_100->attrs.Get_579640(0xcc))
             continue;
-        if (t->type_8->f10 == 0x30 && t->f48 > 2 && t->b4f > 7)
+        if (t->type_8->id_10 == 0x30 && t->f48 > 2 && t->b4f > 7)
             continue;
-        if (t->type_8->f16 == 0x3a) {
+        if (t->type_8->cls_16 == 0x3a) {
             if (t->b4f > 3)
                 continue;
             if (player_100->f0f0->map_88->Get_5DDB50((int)t->x_38, (int)t->y_3c) != 0xf)
                 continue;
         }
-        short c2 = t->type_8->f16;
+        short c2 = t->type_8->cls_16;
         if (c2 == 9 && t->b4f > 3)
             continue;
         if (c2 == 0x21 && t->b4f > 2)
@@ -1873,7 +1873,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
                 score += 50;
             else
                 score -= 50;
-        } else if (t->type_8->f10 == 0x32)
+        } else if (t->type_8->id_10 == 0x32)
             score -= 50;
         if (c2 != 7 && c2 != 0x3a)
             score += (unsigned char)rr->b_6 / 50;
@@ -1929,7 +1929,7 @@ int C_cluster_55FA40::Count_55F0E0(int b, int type)
 // 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
 // +4 value or -1.
 struct Rec56C0A0 { int f0; int value_4; };
-class Types55F170 { public: char pad_00[0x74]; Type55FA40** types_74; };
+class Types55F170 { public: char pad_00[0x74]; C_vt62B198** types_74; };
 class Player55F170 { public: char pad_00[0xf0]; Types55F170* f0f0; Rec56C0A0* Find_56C0A0(int key); };
 MATCH_FUNC(0x55F170)
 int C_cluster_55FA40::Find_55F170(int id)
@@ -2132,7 +2132,7 @@ int C_cluster_55FA40::Count_55F5E0(int v, Grid55F5E0* grid)
     int n = 0;
     for (int i = 0; i < list_338.count; i++) {
         Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
-        if (o && o->type_8->f10 == 0x2d) {
+        if (o && o->type_8->id_10 == 0x2d) {
             unsigned char c = grid->Get_5EC090((int)o->x_38, (int)o->y_3c);
             if (c == v)
                 n++;
@@ -2153,7 +2153,7 @@ int C_cluster_55FA40::Nearest_55F700(int x, int y)
     int best = -1;
     for (int i = 0; i < list_338.count; i++) {
         Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
-        if (o && o->type_8->f10 == 0x2d) {
+        if (o && o->type_8->id_10 == 0x2d) {
             int dx = x - (int)o->x_38;
             int dy = y - (int)o->y_3c;
             int d = (int)sqrt((double)(dx * dx + dy * dy));
@@ -2260,7 +2260,7 @@ public:
     virtual float V124();                                // +0x124
     virtual float V128();                                // +0x128
     int id_4;                     // +0x04
-    Type55FA40* type_8;           // +0x08
+    C_vt62B198* type_8;           // +0x08
     Info55FA40* info_c;           // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -2276,8 +2276,8 @@ int C_cluster_55FA40::Add_55F9B0(void* obj)
     Unit55F9B0* o = (Unit55F9B0*)obj;
     if (!o)
         return 0;
-    Type55FA40* t = o->type_8;
-    return Add_55FA40(o->id_4, t->f10, t->f16, (int)o->x_38, (int)o->y_3c, (int)o->z_40,
+    C_vt62B198* t = o->type_8;
+    return Add_55FA40(o->id_4, t->id_10, t->cls_16, (int)o->x_38, (int)o->y_3c, (int)o->z_40,
         (char)o->info_c->f9c, (int)o->hp_30, 0, 0, o->V124(), o->V11C(), o->V128(), o);
 #else
     return 0;
@@ -2296,7 +2296,7 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75(); virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79(); virtual void s7a(); virtual void s7b(); virtual void s7c(); virtual void s7d(); virtual void s7e(); virtual void s7f(); virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83(); virtual void s84(); virtual void s85();
     virtual int V218();                                  // +0x218
     int id_4;                     // +0x04
-    Type55FA40* type_8;           // +0x08
+    C_vt62B198* type_8;           // +0x08
     Vt55FA40* owner_c;            // +0x0C
 };
 #endif
@@ -2430,7 +2430,7 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
 {
     if (!o || o->id_4 < 0)
         return 0;
-    int type = o->type_8->f16;
+    int type = o->type_8->cls_16;
     if (!IsType_5603F0(type))
         return 0;
     Obj55FA40* p = o;
@@ -2457,7 +2457,7 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
     list_2c0.AddInline(p->id_4);
     if (IsType_560430(type) == 1) {
         list_2d0.AddInline(p->id_4);
-    } else if (p->type_8->f10 != 0x7e && IsType_560520(type) == 1) {
+    } else if (p->type_8->id_10 != 0x7e && IsType_560520(type) == 1) {
         RecordBuilding_566500(p);
     } else if (((C_cluster_55FF90*)this)->M_560590(type) == 1) {
         list_2e0.AddInline(p->id_4);
@@ -2511,7 +2511,7 @@ int C_cluster_55FA40::IsType_560520(int type)
 MATCH_FUNC(0x5605B0)
 int C_cluster_55FA40::M_5605B0(Obj55FA40* o)
 {
-    switch (o->type_8->f16) {
+    switch (o->type_8->cls_16) {
     case 3: case 27: case 39: case 49: case 52:
         return 1;
     }
@@ -2522,7 +2522,7 @@ int C_cluster_55FA40::M_5605B0(Obj55FA40* o)
 MATCH_FUNC(0x560620)
 int C_cluster_55FA40::IsType_560620(Obj55FA40* o)
 {
-    short t = o->type_8->f16;
+    short t = o->type_8->cls_16;
     if (t == 0x15 || t == 2 || t == 0x14 || t == 0x16 || t == 0x35)
         return 1;
     return 0;
@@ -2888,7 +2888,7 @@ fail0:
                         float dy = o->y_3c - py;
                         float d = dx * dx + dy * dy;
                         if (d >= 900.0f) {
-                            if (o->type_8->f10 == 0x6d) {
+                            if (o->type_8->id_10 == 0x6d) {
                                 best = o;
                                 break;
                             }
@@ -3527,7 +3527,7 @@ void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
     list_328.AddInline(o->id_4);
     if (M_5605B0(o) == 1) {
         list_338.AddInline(o->id_4);
-        short t = o->type_8->f10;
+        short t = o->type_8->id_10;
         if (t == 0x6d) {
             RefreshNearest_566E60(0);
             RefreshNearest_566E60(1);
@@ -3541,11 +3541,11 @@ void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
         } else if (t == 0x232) {
             RefreshNearest_566E60(1);
         }
-        if (o->type_8->f10 == 0x32)
+        if (o->type_8->id_10 == 0x32)
             RecordBuilding_566500(o);
         count_f00++;
     }
-    counts_348[o->type_8->f10]++;
+    counts_348[o->type_8->id_10]++;
 }
 
 // 0x562D50 — forget an object id: drop it from both id lists, stamp its record
@@ -3562,7 +3562,7 @@ void C_cluster_55FA40::Remove_562D50(int id)
     Rec55FA40* r = Find_55F970(id);
     if (r)
         r->b_b = (unsigned char)o->info_c->f9c;
-    short t = o->type_8->f10;
+    short t = o->type_8->id_10;
     if (t == 0x6d) {
         RefreshNearest_566E60(0);
         RefreshNearest_566E60(1);
@@ -3578,7 +3578,7 @@ void C_cluster_55FA40::Remove_562D50(int id)
     }
     if (M_560680(o) == 1)
         Nop_408650(o->f24c);
-    counts_348[o->type_8->f10]--;
+    counts_348[o->type_8->id_10]--;
     if (M_5605B0(o) == 1)
         count_f00--;
 }
@@ -3615,10 +3615,10 @@ void C_cluster_55FA40::Set_562F00(int index, int value)
 WIP_FUNC(0x562F20)
 int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 {
-    int cls = o->type_8->f16;
+    int cls = o->type_8->cls_16;
     int owner = o->info_c->f9c;
     if (cls != 0x2a) {
-        switch (o->type_8->f10) {
+        switch (o->type_8->id_10) {
         case 0x2d:
             if (owner == player_100->f0f0->id_9c && player_100->attrs.Get_579640(0x46) > 0) {
                 list_2f0.Add(o->id_4);
@@ -3733,8 +3733,8 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 int pt[2];
                 int pt2[2];
                 int c[2];
-                float rx = o->type_8->f34;
-                float ry = o->type_8->f38;
+                float rx = o->type_8->radius_x_34;
+                float ry = o->type_8->radius_y_38;
                 pt[0] = (int)(o->x_38 - rx - 0.5f);
                 pt[1] = (int)(o->y_3c - ry - 0.5f);
                 Clamp_564E20(pt);
@@ -3746,12 +3746,12 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Clamp_564E20(c);
                 MAP_5633D0.Set_4736C0(c[0], c[1], 0xff);
                 if (mode == 1) {
-                    Type55FA40** fp1 = &o->type_8;
-                    switch ((*fp1)->f16) {
+                    C_vt62B198** fp1 = &o->type_8;
+                    switch ((*fp1)->cls_16) {
                     case 8:
                     case 0x20: {
                         unsigned char k = 1;
-                        if ((st[2] == 3 && (*fp1)->f16 == 0x20) || (st[2] == 2 && (*fp1)->f16 == 8))
+                        if ((st[2] == 3 && (*fp1)->cls_16 == 0x20) || (st[2] == 2 && (*fp1)->cls_16 == 8))
                             k = 2;
                         pt[0]--; pt[1]--;
                         Clamp_564E20(pt);
@@ -3781,8 +3781,8 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         goto m11_7;
                     }
                 } else if (mode == 2) {
-                    Type55FA40* t = o->type_8;
-                    switch (t->f16) {
+                    C_vt62B198* t = o->type_8;
+                    switch (t->cls_16) {
                     case 8:
                     case 0x20:
                         pt[0] -= 3; pt[1] -= 3;
@@ -3802,7 +3802,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         }
                         break;
                     case 0x21:
-                        if (t->f10 == 0x7e || t->f10 == 0x59)
+                        if (t->id_10 == 0x7e || t->id_10 == 0x59)
                             break;
                         pt[0] -= 3; pt[1] -= 3;
                         Clamp_564E20(pt);
@@ -3831,7 +3831,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         break;
                     }
                 } else if (mode == 11) {
-                    switch (o->type_8->f16) {
+                    switch (o->type_8->cls_16) {
                     case 8:
                     case 0x20:
                         pt[0] -= 3; pt[1] -= 3;
@@ -3867,7 +3867,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         break;
                     }
                 } else {
-                    if (o->type_8->f16 != 15) {
+                    if (o->type_8->cls_16 != 15) {
                         pt[0] -= 2; pt[1] -= 2;
                         Clamp_564E20(pt);
                         pt2[0] += 2; pt2[1] += 2;
@@ -3944,7 +3944,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
                 if (!o)
                     continue;
-                int cat = Category_564F60(o->type_8->f10);
+                int cat = Category_564F60(o->type_8->id_10);
                 int p[2];
                 int q[2];
                 Bounds_5676C0(o, cat, mode, p, q);
@@ -3960,7 +3960,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     if (cat == 3)
                         r = ((C_vt61CE24*)o)->F_474800();
                     else
-                        r = o->type_8->f2c;
+                        r = o->type_8->line_of_sight_2c;
                     if (mode != 3 && mode != 12)
                         r *= 0.5f;
                     if (cat == 9)
@@ -3994,7 +3994,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
                     }
                 } else if (mode == 1 || mode == 2 || mode == 11) {
-                    float r = o->type_8->f2c;
+                    float r = o->type_8->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     if (cat == 9)
@@ -4012,7 +4012,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     Clamp_564E20(v);
                     MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
                 } else if (mode == 9) {
-                    float r = o->type_8->f2c;
+                    float r = o->type_8->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     if (cat == 1 || cat == 2 || cat == 11)
@@ -4028,7 +4028,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     Clamp_564E20(v);
                     MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
                 } else if (mode == 5) {
-                    float r = o->type_8->f2c;
+                    float r = o->type_8->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     if (cat == 9)
@@ -4045,7 +4045,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 0x3c);
                 } else if (mode == 8) {
                     if (cat == 9 || cat == 2 || cat == 8) {
-                        float r = o->type_8->f2c;
+                        float r = o->type_8->line_of_sight_2c;
                         if (r >= 6.0f)
                             r = 6.0f;
                         unsigned char val = 0x3c;
@@ -4088,7 +4088,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
                     }
                 } else if (mode == 6) {
-                    float r = o->type_8->f2c;
+                    float r = o->type_8->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     unsigned char val = 0x3c;
@@ -4151,13 +4151,13 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             if (!M_5605B0(o))
                 continue;
             int ally = player_100->f0f0->Check_1c(recs_2bc[i].b_b);
-            int cat = Category_564F60(o->type_8->f10);
+            int cat = Category_564F60(o->type_8->id_10);
             int p[2];
             int q[2];
             Bounds_5676C0(o, cat, -1, p, q);
             if (full) {
                 if (!ally) {
-                    int d = (int)o->type_8->f2c;
+                    int d = (int)o->type_8->line_of_sight_2c;
                     int u[2];
                     int v[2];
                     u[0] = p[0] - d - 2;
@@ -4169,7 +4169,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     MAP_5633D0.FillRect_473710(u[0], u[1], v[0], v[1], 0xff);
                     continue;
                 }
-            } else if (!ally && (cat == 3 || cat == 9 || o->type_8->f10 == 0x52)) {
+            } else if (!ally && (cat == 3 || cat == 9 || o->type_8->id_10 == 0x52)) {
                 float r = ((C_vt61CE24*)o)->F_474800();
                 p[0] = (int)(p[0] - r + 0.5f);
                 p[1] = (int)(p[1] - r + 0.5f);
@@ -4576,7 +4576,7 @@ public:
     char ZoneAt_52BDB0(int x, int y);
     float Dist_52B510(float x, float y, float z);
     int id_4;
-    Type55FA40* type_8;
+    C_vt62B198* type_8;
     char pad_0c[0x40 - 0xc];
     float z_40;
 };
@@ -4622,7 +4622,7 @@ int C_cluster_55FA40::Target_565B80(int id, int* out)
             p.y = out[1];
             p.z = (int)u->z_40;
             int tmp;
-            if (!u->Test_1C0(p, u->type_8->f2c - 1.0f, -1, &tmp, -1, -1, 0))
+            if (!u->Test_1C0(p, u->type_8->line_of_sight_2c - 1.0f, -1, &tmp, -1, -1, 0))
                 grid_300.Set_4736C0(out[0], out[1], 1);
             else {
                 grid_300.Set_4736C0(out[0], out[1], 0);
@@ -4816,7 +4816,7 @@ int C_cluster_55FA40::Paint_5662B0(int player, int x0, int y0)
         Unit55F9B0* o = (Unit55F9B0*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
-        int r = (int)o->type_8->f2c;
+        int r = (int)o->type_8->line_of_sight_2c;
         int x = (int)o->x_38;
         int x1 = x - r;
         int x2 = x + r;
@@ -4884,7 +4884,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {
 #ifndef MATCHED_NATIVE
     int k;
-    short cls = o->type_8->f16;
+    short cls = o->type_8->cls_16;
     if (cls == 0xf)
         k = 1;
     else if (cls == 8)
@@ -4982,7 +4982,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
             flag_132c = 1;
         break;
     case 0:
-        if (o->type_8->f16 == 7) {
+        if (o->type_8->cls_16 == 7) {
             if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x57))
                 flag_1324 = 1;
         }
@@ -5009,10 +5009,10 @@ float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
         Obj55FA40* t = World_566A50()->Find_5EA420(list_338.Ref(i));
         if (!t)
             continue;
-        int type = t->type_8->f10;
+        int type = t->type_8->id_10;
         if (type == 0x6d && !walls)
             continue;
-        short cls = o->type_8->f16;
+        short cls = o->type_8->cls_16;
         switch (cls) {
         case 7: case 9: case 10: case 33: case 49: case 58:
             if (type != 0x44 && type != 0x6d)
@@ -5064,7 +5064,7 @@ Obj55FA40* C_cluster_55FA40::Nearest_566C80(Obj55FA40* u)
             continue;
         if (u->ZoneAt_52BDB0((int)o->x_38, (int)o->y_3c) != zone)
             continue;
-        int type = o->type_8->f10;
+        int type = o->type_8->id_10;
         switch (u->f4c) {
         case 0: case 15: case 16: case 17:
             if (type != 0x44 && type != 0x6d)
@@ -5321,7 +5321,7 @@ void C_cluster_55FA40::Scan_567440()
             int n = 0;
             for (int i = 0; i < t->count_d; i++) {
                 Obj55FA40* o = t->objs_14[i];
-                int type = o->type_8->f16;
+                int type = o->type_8->cls_16;
                 if (IsType_5603F0(type) == 1)
                     NoteObject_55FF90(o, 0);
                 if (type == 0xf)
@@ -5337,7 +5337,7 @@ void C_cluster_55FA40::Scan_567440()
 MATCH_FUNC(0x5675E0)
 int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
 {
-    int c = o->type_8->f16;
+    int c = o->type_8->cls_16;
     if (c == 0x12 || c == 0x2b)
         return 5;
     if (c == 0x1c || c == 0x2e)
@@ -5362,7 +5362,7 @@ int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
 MATCH_FUNC(0x5676C0)
 void C_cluster_55FA40::Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi)
 {
-    float rad = o->type_8->f34;
+    float rad = o->type_8->radius_x_34;
     int r = (int)rad;
     if (rad != (float)r) {
         lo[0] = (int)o->x_38 - r;
@@ -5388,7 +5388,7 @@ public:
     Act5677B0* Act_52BDA0();
     int f0;                     // +0
     int id_4;                   // +4
-    Type55FA40* type_8;         // +8
+    C_vt62B198* type_8;         // +8
     Info55FA40* info_c;         // +C
     char pad_10[0x38 - 0x10];
     float x_38;                 // +38
@@ -5421,13 +5421,13 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
     Obj5677B0* t = W5677B0()->Find_5EA420(other);
     if (o->Act_52BDA0()->Type_5BF820() == 0x25a && t && t->info_c->f9c) {
         Obj5677B0* u = (Obj5677B0*)player_100->f0f0->world_8c->Find_5EA420(o->Act_52BDA0()->Target_412C00());
-        if (u && u->state_48 == 0 && u->type_8->f10 != 0x114 && u->type_8->f16 != 0x1b
-            && u->type_8->f16 != 0x27)
+        if (u && u->state_48 == 0 && u->type_8->id_10 != 0x114 && u->type_8->cls_16 != 0x1b
+            && u->type_8->cls_16 != 0x27)
             W5677B0()->sim_68->Note_58E080(u);
     }
     int x = (int)o->x_38;
     int y = (int)o->y_3c;
-    if (!t || (t->type_8->f16 != 0x34 && t->type_8->f10 != 0x52 && t->type_8->f10 != 0x6d)) {
+    if (!t || (t->type_8->cls_16 != 0x34 && t->type_8->id_10 != 0x52 && t->type_8->id_10 != 0x6d)) {
         Unit55FA40* w = player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
         if (w && w->Dist_52B460((Obj55FA40*)o) <= 10.0f)
             return;
@@ -5471,7 +5471,7 @@ void C_cluster_55FA40::Add_567980(int id)
     Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(id);
     if (!o)
         return;
-    int col = sub_55A680(o->type_8->f10, o->type_8->f16);
+    int col = sub_55A680(o->type_8->id_10, o->type_8->cls_16);
     if (col < 0)
         return;
     Bump_567AE0(o->info_c->f9c, col, 1);
@@ -5576,7 +5576,7 @@ void C_cluster_55FA40::Check_567C90()
         for (int i = 0; i < counts_115c[0]; i++) {
             if (recs_114c[0][i].b_d != 1 && recs_114c[0][i].b_c == 0) {
                 Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[0][i].id_0);
-                if (o && o->type_8->f16 == 7) {
+                if (o && o->type_8->cls_16 == 7) {
                     if (!u) {
                         flag_1324 = 1;
                         break;
@@ -6154,7 +6154,7 @@ public:
     virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238();
     virtual Vec569C80 Pos_23C();  // +0x23C
     int id_4;                     // +4
-    Type55FA40* type_8;           // +8
+    C_vt62B198* type_8;           // +8
 };
 MATCH_FUNC(0x569C80)
 int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first)
@@ -6185,9 +6185,9 @@ int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec5
             }
         }
         *sum += o->Pos_23C();
-        if (o->type_8->f16 == 0x12 && *first == -1)
+        if (o->type_8->cls_16 == 0x12 && *first == -1)
             *first = o->id_4;
-        if (o->type_8->f16 != 0x12)
+        if (o->type_8->cls_16 != 0x12)
             *all12 = 0;
     }
     sum->x /= n;
@@ -6356,7 +6356,7 @@ public:
     virtual void v120(); virtual void v124(); virtual void v128();
     virtual float V_12c();      // +0x12C
     int id_4;                   // +4
-    Type55FA40* type_8;         // +8
+    C_vt62B198* type_8;         // +8
     char pad_0c[0x30 - 0xc];
     float hp_30;                // +30
     char pad_34[0x48 - 0x34];
@@ -6397,7 +6397,7 @@ int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
         return -1;
     int best = -1;
     float bestS = -3.402823466e+38f;
-    char c4 = self->type_8->f16 == 4;
+    char c4 = self->type_8->cls_16 == 4;
     for (int i = 0; i < list_2060.count; i++) {
         Obj56A0A0* o = (Obj56A0A0*)player_100->f0f0->world_8c->Find_5EA420(RefA56A0A0(&list_2060, i));
         if (!o) {
@@ -6411,14 +6411,14 @@ int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
             continue;
         }
         if (c4) {
-            if (o->type_8->f16 != 0x34)
+            if (o->type_8->cls_16 != 0x34)
                 continue;
             if (o->V_12c() < 1e-7f)
                 continue;
             if (Crowded_56A720(o->id_4))
                 continue;
         }
-        float cost = (float)((C_vt629C5C*)&player_100->attrs)->Cost_582960(o->type_8->f10);
+        float cost = (float)((C_vt629C5C*)&player_100->attrs)->Cost_582960(o->type_8->id_10);
         float s = cost - ((Unit55FA40*)self)->Dist_52B460((Obj55FA40*)o) * 10.0f - o->hp_30 * 0.2f;
         if (s > bestS) {
             bestS = s;
@@ -6460,7 +6460,7 @@ void C_cluster_55FA40::FilterCandidate_56A470(Obj55FA40* o)
     if (!o)
         return;
     int t = o->info_c->f9c;
-    if (t == 0 && o->type_8->f10 != 0x7e)
+    if (t == 0 && o->type_8->id_10 != 0x7e)
         return;
     if (player_100->f0f0->Check_1c(t))
         return;
