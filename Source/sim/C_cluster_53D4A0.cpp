@@ -10,11 +10,11 @@
 
 // 0x53D4A0 — three-argument wrapper reading the field at +8.
 class T53Obj;
-class T53Plr;
+class C_vt62B5A0;
 MATCH_FUNC(0x53D4A0)
 void C_cluster_53D4A0::M_53D4A0(int a1)
 {
-    NotifyNearby_53D4C0((T53Obj*)this->field_08, (T53Plr*)a1, 1);
+    NotifyNearby_53D4C0((T53Obj*)this->field_08, (C_vt62B5A0*)a1, 1);
 }
 
 #ifndef MATCHED_NATIVE
@@ -35,7 +35,7 @@ public:
     V53(12) V53(13) V53(14) V53(15)
     V53(16) V53(17) V53(18)
 #undef V53
-    virtual void s19_(T53Plr* p);        // +0x4C
+    virtual void s19_(C_vt62B5A0* p);        // +0x4C
     // 20..41: no-argument slots
 #define V53(n) virtual void s##n##_();
     V53(20) V53(21) V53(22) V53(23)
@@ -51,7 +51,7 @@ public:
 
     int id_4;                     // +0x04
     C_vt621200* type_8;              // +0x08 type record
-    T53Plr* owner_c;              // +0x0C player
+    C_vt62B5A0* owner_c;              // +0x0C player
     char pad_10[0x38 - 0x10];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
@@ -103,19 +103,7 @@ public:
     T53Map* map_34;               // +0x34
 };
 
-class T53Plr {
-public:
-    char pad_00[0x78];
-    T53List* list_78;             // +0x78
-    char pad_7c[0x88 - 0x7c];
-    VisGrid* vis_88;               // +0x88
-    T53World* world_8c;           // +0x8C
-    char pad_90[0x9c - 0x90];
-    int pid_9c;                   // +0x9C
-    char pad_a0[0x1068 - 0xa0];
-    void* ai_1068;                // +0x1068
-    int Get_48F970();             // +0x04 folded getter (0x48F970)
-};
+#include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 
 class T53Flash {
 public:
@@ -139,14 +127,14 @@ extern int g_664524;
 // 0x53D4C0 — reachable-unit lookup and a 7x7 tile scan for the same type,
 // then a recursive notification pass over matching cell objects.
 MATCH_FUNC(0x53D4C0)
-void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
+void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
 {
     a1->s44_();
     a1->s19_(a2);
-    if (a2->Get_48F970() && a2->ai_1068)
-        ((T53AI*)((char*)a2->ai_1068 + 0x1658))->NoteObject_55FF90(a1, 0);
+    if (a2->Get_48F970() && a2->view_1068)
+        ((T53AI*)((char*)a2->view_1068 + 0x1658))->NoteObject_55FF90(a1, 0);
 
-    if (a2 == (T53Plr*)g_6645c4->CurrentPlayer_41F840()) {
+    if (a2 == (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840()) {
         void* flash = g_6645c4->slot_011();
         if (flash)
             ((T53Flash*)flash)->Flash_5D3AA0(a1->id_4, 0x5dc, 2, 4);
@@ -162,7 +150,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
     }
 
     if (a1->type_8->id_10 == 0x252 && a1->owner_c->Get_48F970()) {
-        T53Unit* u = a1->owner_c->list_78->NearestReachable_49A6F0(
+        T53Unit* u = ((T53List*)a1->owner_c->list_78)->NearestReachable_49A6F0(
             0x6d, 0x44, a1->f38, a1->f3c, 1, 2, 0);
         if (u)
             a1->s42_(u, u->f38, u->f3c, u->f40);
@@ -173,7 +161,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
         int x0 = (int)a1->f38 - 3;
         int y0 = (int)a1->f3c - 3;
         int y1 = (int)a1->f3c + 3;
-        T53Map* map = a1->owner_c->world_8c->map_34;
+        T53Map* map = ((T53World*)a1->owner_c->world_8c)->map_34;
         if (x0 < 0)
             x0 = 0;
         if (y0 < 0)
@@ -184,13 +172,13 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
             y1 = map->h_0c - 1;
         for (int x = x0; x <= x1; x++) {
             for (int y = y0; y <= y1; y++) {
-                if (a1->owner_c->vis_88->Get_5DDB50(x, y) == 0xf) {
+                if (((VisGrid*)a1->owner_c->visible_88)->Get_5DDB50(x, y) == 0xf) {
                     T53Tile* cell = &map->rows_8e8c[y][x];
                     for (int k = 0; k < cell->count_d; k++) {
                         T53Obj* obj = (T53Obj*)cell->objs_14[k];
                         if (obj->type_8->id_10 != 0x252)
                             continue;
-                        if (obj->owner_c->pid_9c != 0)
+                        if (obj->owner_c->player_id != 0)
                             continue;
                         if (obj->b48 != 2)
                             continue;
@@ -207,7 +195,7 @@ done:;
 #else
 
 MATCH_FUNC(0x53D4C0)
-void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, T53Plr* a2, int a3)
+void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
 {
     (void)a1; (void)a2; (void)a3;
 }

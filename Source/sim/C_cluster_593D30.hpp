@@ -6,14 +6,10 @@
 #include "Function.hpp"
 
 // Argument object shape (the caller's scene object): byte at +0x155.
-class S593D30Arg {
-public:
-    char pad_00[0x155 - 0x00];
-    unsigned char b_155;          // +0x155 relayed flag
-};
+#include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 
 class C_cluster_593D30 {
 public:
-    int ApplyCiv_593D30(S593D30Arg* a1);
+    int ApplyCiv_593D30(C_vt62B5A0* a1);
     int ApplyCivTree_593D50(int a1);             // returns 1
 };

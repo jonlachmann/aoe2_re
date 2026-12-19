@@ -237,12 +237,7 @@ class T546CC0Obj;
 class T546CC0Sites { public: T546CC0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0Sites* sites_7c; };
 class T546CC0World { public: char pad_00[0x4c]; T546CC0Lists** lists_4c; T546CC0Obj* Get_5EA420(int id); };
-class T546CC0Player {
-public:
-    virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c(); virtual void p010(); virtual void p014(); virtual void p018(); virtual void p01c(); virtual void p020(); virtual void p024(); virtual void p028(); virtual void p02c(); virtual void p030(); virtual void p034(); virtual void p038(); virtual void p03c(); virtual void p040(); virtual void p044(); virtual void p048(); virtual void p04c(); virtual void p050(); virtual void p054(); virtual void p058(); virtual void p05c(); virtual void p060(); virtual void p064(); virtual void p068(); virtual void p06c(); virtual void p070(); virtual void p074(); virtual void p078(); virtual void p07c(); virtual void p080(); virtual void p084(); virtual void p088(); virtual void p08c(); virtual void p090(); virtual void p094(); virtual void p098(); virtual void p09c(); virtual void p0a0(); virtual void p0a4(); virtual void p0a8(); virtual void p0ac(); virtual void p0b0(); virtual void p0b4(); virtual void p0b8(); virtual void p0bc(); virtual void p0c0(); virtual void p0c4(); virtual void p0c8(); virtual void p0cc(); virtual void p0d0(); virtual void p0d4(); virtual void p0d8(); virtual void p0dc(); virtual void p0e0(); virtual void p0e4(); virtual void p0e8(); virtual void p0ec(); virtual void p0f0(); virtual void p0f4(); virtual void p0f8(); virtual void p0fc(); virtual void p100(); virtual void p104(); virtual void p108(); virtual void p10c(); virtual void p110(); virtual void p114(); virtual void p118(); virtual void p11c(); virtual void p120(); virtual void p124(); virtual void p128(); virtual void p12c(); virtual void p130(); virtual void p134(); virtual void p138(); virtual void p13c(); virtual void p140(); virtual void p144(); virtual void p148(); virtual void p14c(); virtual void p150(); virtual void p154(); virtual void p158(); virtual void p15c(); virtual void p160(); virtual void p164(); virtual void p168(); virtual void p16c(); virtual void Made_170(int type, int unit, int a3, int obj);   // +0x170 
-    char pad_04[0x8c - 0x04];
-    T546CC0World* world_8c;       // +0x8C
-};
+#include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 class T546CC0Garrison {
 public:
     virtual void s00();
@@ -292,7 +287,7 @@ public:
     virtual void Garrison_308(T546CC0Obj* t, float x, float y, float a4, int a5, int a6);   // +0x308
     int id_04;                    // +0x04
     C_vt620C7C* master_08;     // +0x08
-    T546CC0Player* owner_0c;      // +0x0C
+    C_vt62B5A0* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c;             // +0x38
     char pad_40[0x1fc - 0x40];
@@ -315,7 +310,7 @@ char C_vt628B7C::Finish_546CC0()
     ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
     SetState_4015F0(1);
     g_6645c4->Notify_40(0x66, ((T628B7CPlayer*)actor_08->owner_0c)->id_9c, type_40, actor_08->id_04, 0);
-    ((T546CC0Player*)actor_08->owner_0c)->Made_170(type_40, actor_08->id_04, f48, obj->id_04);
+    ((C_vt62B5A0*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
     T546CC0Obj* u = (T546CC0Obj*)actor_08;
     if (u->gather_1fc) {
@@ -324,7 +319,7 @@ char C_vt628B7C::Finish_546CC0()
         float y = u->gy_204;
         T546CC0Obj* t = 0;
         if (id != -1)
-            t = u->owner_0c->world_8c->Get_5EA420(id);
+            t = ((T546CC0World*)u->owner_0c->world_8c)->Get_5EA420(id);
         if (t == (T546CC0Obj*)actor_08) {
             if (((T546CC0Obj*)actor_08)->Count_218() < 10) {
                 obj->Attach_E0(actor_08, 1);
@@ -338,14 +333,14 @@ char C_vt628B7C::Finish_546CC0()
         }
         if (id != -1 && !t) {
             int type = ((T546CC0Obj*)actor_08)->gather_type_210;
-            t = (*((T546CC0Obj*)actor_08)->owner_0c->world_8c->lists_4c)->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0World*)((T546CC0Obj*)actor_08)->owner_0c->world_8c)->lists_4c)->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;
                 if (dx >= -3.0f && dx <= 3.0f && dy >= -3.0f && dy <= 3.0f)
                     goto found;
             }
-            t = (*((T546CC0Obj*)actor_08)->owner_0c->world_8c->lists_4c)->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0World*)((T546CC0Obj*)actor_08)->owner_0c->world_8c)->lists_4c)->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;

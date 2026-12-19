@@ -40,28 +40,13 @@ void __cdecl sub_5C0BA0()
 #include "types/sim/T59C600Tech.h"
 struct T5C21F0Obj { char pad_00[0x5a]; char b_5a; char b_5b; };
 struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
-class T5C2100Player {
-public:
-    char pad_00[0x70];
-    int count_70;                 // +0x70
-    T5C21F0Obj** objs_74;         // +0x74
-    char pad_78[0x84 - 0x78];
-    C_vt62C5A4* score_84;         // +0x84 score / victory object (0x5C1C30)
-    char pad_88[0x9c - 0x88];
-    int id_9c;                    // +0x9C
-    char pad_a0[8];
-    T5C21F0Attr* attr_a8;         // +0xA8
-    char pad_ac[0x102c - 0xac];
-    T59C600Tech* tech_102c;       // +0x102C
-    void Tech_59FAD0(int a1, char flag);
-    void Age_59FB00(int a);
-};
+#include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 class T5C2100World {
 public:
     char pad_00[0x48];
     short count_48;               // +0x48
     char pad_4a[2];
-    T5C2100Player** players_4c;   // +0x4C
+    C_vt62B5A0** players_4c;   // +0x4C
     void* GetObject_5EA420(int id);
 };
 
@@ -572,11 +557,11 @@ void C_vt62C47C::Refresh_5C1C30(int apply)
         Apply_5C1A50();
     int p;
     for (p = 1; p < world_08->count_48; p++)
-        world_08->players_4c[p]->score_84->Clear_5D1580();
+        ((C_vt62C5A4*)world_08->players_4c[p]->score_84)->Clear_5D1580();
     if (f5224 == 4) {
         if (f4ccc) {
             for (p = 1; p < world_08->count_48; p++) {
-                C_vt62C5A4* v = world_08->players_4c[p]->score_84;
+                C_vt62C5A4* v = ((C_vt62C5A4*)world_08->players_4c[p]->score_84);
                 if (f1b78[3])
                     v->AddExplored_5D14C0(8, f1b78[3], 1);
                 if (f1b78[0])
@@ -591,7 +576,7 @@ void C_vt62C47C::Refresh_5C1C30(int apply)
         }
         if (!f4ccc) {
             for (p = 1; p < world_08->count_48; p++) {
-                C_vt62C5A4* v = world_08->players_4c[p]->score_84;
+                C_vt62C5A4* v = ((C_vt62C5A4*)world_08->players_4c[p]->score_84);
                 if (f1b78[3])
                     v->AddExplored_5D14C0(8, f1b78[3], 1);
                 if (f1b78[0])
@@ -607,7 +592,7 @@ void C_vt62C47C::Refresh_5C1C30(int apply)
     }
     T5C1C30Self* self = (T5C1C30Self*)this;
     for (int q = 0; q < world_08->count_48 - 1; q++) {
-        C_vt62C5A4* v = world_08->players_4c[q + 1]->score_84;
+        C_vt62C5A4* v = ((C_vt62C5A4*)world_08->players_4c[q + 1]->score_84);
         for (int k = 0; k < 12; k++) {
             if (conds_1b8c[q][k].type_20 == 0)
                 continue;
@@ -680,7 +665,7 @@ void C_vt62C47C::ApplyLists_5C2100()
     if (!world_08)
         return;
     for (int i = 1; i < world_08->count_48; i++) {
-        T5C2100Player* p = world_08->players_4c[i];
+        C_vt62B5A0* p = world_08->players_4c[i];
         int k = i - 1;
         if (p) {
             for (int j = 0; j < f5230[k]; j++)
@@ -692,12 +677,12 @@ void C_vt62C47C::ApplyLists_5C2100()
 // types enabled (+0x5B=1, +0x5A=0; type 0x6D sets attr +0xC0 = 1.0), the
 // tech refresh 0x591290 and the civ-style 0x59FB00 unless game mode 7.
 MATCH_FUNC(0x5C21F0)
-void C_vt62C47C::ApplyPlayerLists_5C21F0(T5C2100Player* p)
+void C_vt62C47C::ApplyPlayerLists_5C21F0(C_vt62B5A0* p)
 {
     int flag = 0;
     if (!p)
         return;
-    int idx = p->id_9c - 1;
+    int idx = p->player_id - 1;
     if (idx < 0)
         return;
     int i;
@@ -705,21 +690,21 @@ void C_vt62C47C::ApplyPlayerLists_5C21F0(T5C2100Player* p)
         p->Tech_59FAD0(f5270[idx][i], 0);
     for (i = 0; i < f59f0[idx]; i++) {
         int t = f5a30[idx][i];
-        if (t >= 0 && t < p->count_70 && p->objs_74[t]) {
-            p->objs_74[t]->b_5b = 1;
-            p->objs_74[t]->b_5a = 0;
+        if (t >= 0 && t < p->obj_count && ((T5C21F0Obj**)p->masters_74)[t]) {
+            ((T5C21F0Obj**)p->masters_74)[t]->b_5b = 1;
+            ((T5C21F0Obj**)p->masters_74)[t]->b_5a = 0;
         }
     }
     for (i = 0; i < f61b0[idx]; i++) {
         int t = f4cd8[idx][i];
-        if (t >= 0 && t < p->count_70 && p->objs_74[t]) {
+        if (t >= 0 && t < p->obj_count && ((T5C21F0Obj**)p->masters_74)[t]) {
             if (t == 0x6d)
                 flag = 1;
-            p->objs_74[t]->b_5b = 1;
-            p->objs_74[t]->b_5a = 0;
+            ((T5C21F0Obj**)p->masters_74)[t]->b_5b = 1;
+            ((T5C21F0Obj**)p->masters_74)[t]->b_5a = 0;
         }
     }
-    p->tech_102c->Sweep_591290();
+    ((T59C600Tech*)p->tech_102c)->Sweep_591290();
     if (g_6645c4->gameMode_1D8 != 7) {
         switch (f51e4[idx]) {
         case 1: p->Age_59FB00(0x19); break;
@@ -729,7 +714,7 @@ void C_vt62C47C::ApplyPlayerLists_5C21F0(T5C2100Player* p)
         }
     }
     if (flag == 1)
-        p->attr_a8->f_c0 = 1.0f;
+        ((T5C21F0Attr*)p->attrs)->f_c0 = 1.0f;
 }
 
 // 0x5C0AA0 — ctor: base 0x4CD4D0, vptr 0x62C47C, then the table resets.

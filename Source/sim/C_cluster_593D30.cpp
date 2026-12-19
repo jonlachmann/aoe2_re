@@ -11,11 +11,11 @@
 // is what gives its inline `ret 4` on the null path (a `return 0` adds a
 // xor and shares one ret).
 MATCH_FUNC(0x593D30)
-int C_cluster_593D30::ApplyCiv_593D30(S593D30Arg* a1)
+int C_cluster_593D30::ApplyCiv_593D30(C_vt62B5A0* a1)
 {
     if (!a1)
         return (int)a1;
-    return ApplyCivTree_593D50(a1->b_155);
+    return ApplyCivTree_593D50(a1->b155);
 }
 
 struct T593D50Entry {             // 0x0C-byte effect record

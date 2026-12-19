@@ -451,6 +451,27 @@ class C_cluster_436E30;
 // plain _ADDR methods (SetState_59E1F0, AddObject_5A0F60, ...); they call the base bodies qualified.
 class C_vt62B5A0 : public C_vt622368 {
 public:
+    // Virtual slots TRIBE_Player adds (vtable 0x62B5A0 slots 83..100; docs/player_vtable.md). The slots it
+    // overrides (0..82) are the base's; its bodies for them are the plain _ADDR methods below.
+    virtual char Cmd_59F250(int a1, int a2, float a3, int a4);                       // +0x14C
+    virtual void M_5A10B0(int a1, int a2);                                           // +0x150
+    virtual void M_5A10E0(int a1);                                                   // +0x154
+    virtual void M_5A10F0(int a1, int a2, int a3, int a4, int a5);                   // +0x158
+    virtual void M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x15C
+    virtual void M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x160
+    virtual void M_5A1210(int a1, int a2);                                           // +0x164
+    virtual void M_5A1240(int a1, int a2, int a3);                                   // +0x168
+    virtual void Slot_16C(int a, int b, int c, int d);                               // +0x16C 5A12C0 M_5A12C0 (shared stub)
+    virtual void M_5A1270(int a1, int a2, int a3, int a4);                           // +0x170
+    virtual void M_5A1290(int a1, int a2, int a3);                                   // +0x174
+    virtual void Slot_178(int a, int b, int c, int d);                               // +0x178 5A12C0 M_5A12C0 (shared stub)
+    virtual void M_5A12D0(int a1, int a2, int a3);                                   // +0x17C
+    virtual void M_5A12F0();                                                         // +0x180
+    virtual void Slot_184(int a1, int a2, int a3, int a4, int a5);                   // +0x184 5A1310 M_5A1310 (shared stub)
+    virtual void Slot_188(int a1, int a2, int a3, int a4, int a5);                   // +0x188 5A1310 M_5A1310 (shared stub)
+    virtual void M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6);           // +0x18C
+    virtual int Slot_190(int unused);                                                // +0x190 5A4790 M_5A4790 (C_vt61D890::M_5A4790)
+
     TB5Tech* tech_102c;           // +0x102C
     int f_1030;  // +0x1030
     int f_1034;  // +0x1034
@@ -563,7 +584,6 @@ public:
     char Cmd_59F000(int a, int b);
     char Cmd_59F030(int a, int b);
     char Cmd_59F0A0();
-    char Cmd_59F250(int a1, int a2, float a3, int a4);
     char Repair_59F2A0(TB5Obj* t);
     char Cmd_59F400(int a);
     char Cmd_59F490(int a1, int a2);
@@ -597,22 +617,11 @@ public:
     int M_5A0F30(int a1, int a2, int a3, int a4, int a5);
     int AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
-    void M_5A10B0(int a1, int a2);
-    void M_5A10F0(int a1, int a2, int a3, int a4, int a5);
-    void M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_5A1210(int a1, int a2);
-    void M_5A1240(int a1, int a2, int a3);
-    void M_5A1290(int a1, int a2, int a3);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
     void M_5A1370(int a1, int a2);
     int M_5A1CD0(int a);
     void M_5A1CF0(int a1, int a2);
-    void M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6);
-    void M_5A1270(int a1, int a2, int a3, int a4);
     void M_5A12C0(int a, int b, int c, int d);
-    void M_5A12D0(int a1, int a2, int a3);
-    void M_5A12F0();
     void New84_5A23B0();
     void AddSN_5A2310(int a1, int a2, int a3);
     void SetAttr_5A2410(short attr, float v);
@@ -630,7 +639,6 @@ public:
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);
     C_vt62B5A0* D_59C5E0(int flags);   // 0x59C5E0 scalar deleting dtor
-    void M_5A10E0(int a1);
     void Add_5A3760(int index, float value);
     void Sub_5A3810(int index, float value);
     int Check_5A02C0(int index);
