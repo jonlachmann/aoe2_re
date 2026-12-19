@@ -523,6 +523,13 @@ def aggregate(root, results, host_deps):
         for meth in v["methods"]:
             if meth["addr"]:
                 f = fclass.get(int(meth["addr"], 16))
+                if f and f.get("class") and (f.get("size") or 99) <= 8 and not f.get("calls") \
+                        and len(f.get("slot_classes") or []) > 1:
+                    # a call-free accessor of a few bytes (`mov eax,[ecx+4]; ret`, 0x48F970): the
+                    # linker folds identical bodies, so the address is shared by unrelated classes
+                    # (the player views' id getter landed in the unit's vtables): an inherited
+                    # accessor slot is no class evidence
+                    continue
                 if f and f.get("class"):
                     votes[f["class"]] += 1
                     if f.get("class_evidence") == "vtable slot" and len(f.get("slot_classes") or []) <= 1:
