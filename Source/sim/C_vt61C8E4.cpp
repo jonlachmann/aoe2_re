@@ -286,7 +286,7 @@ struct D403FC0 {                  // task record
     char pad_1a[0x1c - 0x1a];
     float field_1c;               // +0x1C work rate
     char pad_20[0x24 - 0x20];
-    int field_24;                 // +0x24
+    float field_24;               // +0x24 work range
     char pad_28[0x38 - 0x28];
     int field_38;                 // +0x38
     char pad_3c[0x44 - 0x3c];
@@ -390,7 +390,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 0xb: case 0xf: case 0xf2: {
         timer_2C = 0;
         N4073F0* a = new N4073F0((C_vt61CE24*)actor_08, targetX_20, targetY_24, targetZ_28,
-                                 *(float*)&((D403FC0*)task_30)->field_24, M_4053A0());
+                                 ((D403FC0*)task_30)->field_24, M_4053A0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -411,7 +411,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         targetZ_28 = t->z_40;
         N4073F0* a;
         if (field_44 == 1 || g_6645c4->field_9DC) {
-            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, *(float*)&((D403FC0*)task_30)->field_24, M_4053A0());
+            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, ((D403FC0*)task_30)->field_24, M_4053A0());
         } else {
             M403FC0* m = t->master_08;
             int x0 = (int)(targetX_20 - m->field_34);
@@ -429,7 +429,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             field_50 = (unsigned char)x;
             field_51 = (unsigned char)y;
             a = new N4073F0((C_vt61CE24*)actor_08, (float)x, (float)y, targetZ_28,
-                            *(float*)&((D403FC0*)task_30)->field_24, M_4053A0());
+                            ((D403FC0*)task_30)->field_24, M_4053A0());
         }
         if (!a) {
             SetState_4015F0(0xd);
@@ -479,7 +479,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, *(float*)&((D403FC0*)task_30)->field_24, M_4053A0());
+                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, ((D403FC0*)task_30)->field_24, M_4053A0());
                 if (!a) {
                     SetState_4015F0(0xd);
                     return;
@@ -846,7 +846,7 @@ extern float g_61c584;
 class T4053A0Node {
 public:
     char pad_00[0x14];
-    unsigned short field_14;      // +0x14
+    short field_14;               // +0x14
     char pad_16[0x1e];
     int field_34;                 // +0x34
     char pad_38[8];

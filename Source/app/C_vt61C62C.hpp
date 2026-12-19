@@ -31,13 +31,13 @@ public:
 };
 class T402AF0Move {               // 0x44-byte action, ctor 0x4073F0 (vtable 0x61CD2C)
 public:
-    T402AF0Move(T402AF0Unit* u, float x, float y, float z, int a5, int a6);
+    T402AF0Move(T402AF0Unit* u, float x, float y, float z, float range, int a6);
     char pad_00[0x44];
 };
 class T402AF0Target {
 public:
     char pad_00[0x24];
-    int field_24;                 // +0x24
+    float field_24;               // +0x24 work range
     char pad_28[0xc];
     int f34_34;                   // +0x34
     int f38_38;                   // +0x38

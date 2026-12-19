@@ -25,7 +25,7 @@ public:
 class T406330Node {
 public:
     char pad_00[0x14];
-    unsigned short field_14;      // +0x14
+    short field_14;      // +0x14
 };
 class T406330Data {
 public:

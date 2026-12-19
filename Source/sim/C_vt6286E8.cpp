@@ -31,7 +31,7 @@ public:
 class T541250Type {
 public:
     char pad_00[0x28];
-    unsigned char f28;            // +0x28 (0x541A80)
+    char f28;                     // +0x28 (0x541A80)
     char pad_29[0x30 - 0x29];
     short kind_30;                // +0x30
     char pad_32[0x48 - 0x32];
@@ -323,7 +323,7 @@ class T5415A0Type {
 public:
     char pad_00[0x24];
     float range_24;               // +0x24
-    unsigned char f28;            // +0x28
+    char f28;                     // +0x28
     char pad_29[0x30 - 0x29];
     short kind_30;                // +0x30
     char pad_32[0x38 - 0x32];
