@@ -2004,7 +2004,7 @@ void C_vt622368::SetAttr_4AC250(short i, float v)
 }
 
 MATCH_FUNC(0x4AC310)
-void C_vt622368::AddAttr_4AC310(short i, float v, int unused)
+void C_vt622368::AddAttr_4AC310(short i, float v, char unused)
 {
     if (i < 0 || i >= attr_count)
         return;

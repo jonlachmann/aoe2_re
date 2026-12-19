@@ -446,65 +446,11 @@ struct TB5Slot {
 };
 
 class C_cluster_436E30;
-// engine: TRIBE_Player
-class C_vt62B5A0 {
+#include "ui/C_vt622368.hpp"   // the RGE_Player base (0x102C bytes, vtable 0x622368)
+// engine: TRIBE_Player (vtable 0x62B5A0, 101 slots; docs/player_vtable.md). Its slot bodies are
+// plain _ADDR methods (SetState_59E1F0, AddObject_5A0F60, ...); they call the base bodies qualified.
+class C_vt62B5A0 : public C_vt622368 {
 public:
-    char pad_0[0x4];
-    int f_4;  // +0x4 aka f_04
-    char pad_8[0x38];
-    float f_40, f_44, f_48, f_4c; // +0x40
-    float f_50[4];                // +0x50
-    float f_60;  // +0x60
-    char pad_64[0xC];
-    int masterCount_70;           // +0x70
-    TB5Proto** masters_74;        // +0x74
-    TB5ObjList* list_78;          // +0x78
-    TB5ObjList* list_7c;          // +0x7C
-    TB5ObjList* list_80;          // +0x80
-    TB5Obj84* obj_84;             // +0x84
-    TB5Obj88* obj_88;             // +0x88
-    TB5World* world_8c;           // +0x8C
-    void *f_90;  // +0x90
-    C_cluster_436E30 *f_94;  // +0x94
-    char *name_98;  // +0x98
-    int id_9c;                    // +0x9C
-    unsigned char f_a0;  // +0xA0 aka b_a0
-    char pad_A1[0x1];
-    char b_a2;                    // +0xA2
-    char b_a3;                    // +0xA3 (0x5A5890)
-    char pad_a4[0xa8 - 0xa4];
-    float* attr_a8;               // +0xA8
-    char pad_ac[0xd4 - 0xac];
-    unsigned char* rel_d4;        // +0xD4 diplomacy relation per player
-    char pad_d8[0x150 - 0xd8];
-    int f_150;                    // +0x150
-    char pad_154;
-    unsigned char civ_155;        // +0x155 civilization (0x5A1FC0)
-    char pad_156_2[0x2];
-    void *f_158;  // +0x158
-    int f_15c;                    // +0x15C civ bonus id (0x59D890)
-    char pad_160[4];
-    void* obj_164;                // +0x164
-    float f_168;  // +0x168
-    float f_16c;  // +0x16C
-    short f_170;  // +0x170
-    short f_172;  // +0x172
-    float f_174;  // +0x174
-    float f_178;  // +0x178
-    float f_17c;  // +0x17C
-    float f_180;  // +0x180
-    float f_184;  // +0x184
-    float f_188;  // +0x188
-    float f_18c;  // +0x18C
-    float f_190;  // +0x190
-    char pad_194[0x10];
-    TB5Obj* obj_1a4;              // +0x1A4 (0x59EF10)
-    TB5Obj* units_1a8[40];        // +0x1A8 selected units (0x5A2640)
-    int flags_248;                // +0x248 selection class flags (0x5A2640)
-    int count_24c;                // +0x24C selected count
-    char pad_250[0x634 - 0x250];
-    short w_634;                  // +0x634
-    char pad_636[0x102c - 0x636];
     TB5Tech* tech_102c;           // +0x102C
     int f_1030;  // +0x1030
     int f_1034;  // +0x1034
@@ -631,8 +577,6 @@ public:
     void Start_59FD70();
     void AddCost_5A01F0(short id, int a2, class T5A01F0Out* out, int a4);
     void InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5);
-    void Base_4ACA10(int x, int y);
-    void SetPos_4ACA30(float x, float y, int force);
     void Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6);
     void SetA_5A4800(short index, unsigned char v);   // b_16cf[index] = v
     void SetB_5A4820(short index, unsigned char v);   // b_16d8[index] = v
@@ -641,17 +585,7 @@ public:
     double Sum_5A5AD0(int a2);    // negated type-4 costs of master a2
     int DiploMessage_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
                  unsigned char d, char e, short f, char* text);
-    void Base_4AC440();
-    int Get_48F970();             // +0x04 (generic folded getter)
-    int Added_4AE810(void* obj, int a2, int a3);   // base-class method (0x4AE810)
     TB5Obj* Base_4AD4F0(int a1, int a2, int a3, int a4, int a5);
-    void Removed_4AE880(TB5Obj* o, int a2, int a3, int a4);
-    void SetAttr_4AC250(short attr, float v);
-    void AddAttr_4AC310(short attr, float v, char flag);
-    void Notify_4ACFC0(int a1, int a2, int a3, int a4);
-    void Notify_4AD150(int a1, int a2, int a3, int a4);
-    void Notify_4ACE30(int a1, int a2, int a3, int a4);
-    void Base_4AD2E0(int a1, int a2);
 
     void GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
                         short* k2, short* a2, float mult);
@@ -702,7 +636,6 @@ public:
     int Check_5A02C0(int index);
     char* Status_5A0640(int line); // AI debug status line 1..6
     int M_5A5B90();
-    void SetState_4AACE0(char st);
     int Resign_5A5890();
     void List_59E740(struct T59E740Item** out, short* count, short kind);   // 0x59E740 tech list
     void List_59E910(struct T59E740Item** out, short* count, short kind);   // 0x59E910 unit list
@@ -713,6 +646,5 @@ public:
     void Load_59D890(int fd, int a2, float ver);
     void LoadObjs_59DB40(int fd);
     void LoadMaster_59DF30(int fd, short i, char kind, int a, int b);
-    void LoadRec_4ABBD0(int fd, short i, char kind, int a, int b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
 };

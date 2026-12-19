@@ -604,7 +604,7 @@ struct AchBest { unsigned max; unsigned v[8]; };
 
 #define ACH_WORLD() ((C_TribeWorld*)g_6645c4->world_41C)
 #define ACH_PLAYER(i) ((C_vt62B5A0*)g_6645c4->world_41C->players_4c[i])
-#define ACH_SCORE(pl) ((C_cluster_5C30C0*)(pl)->obj_84)
+#define ACH_SCORE(pl) ((C_cluster_5C30C0*)(pl)->score_84)
 
 // Largest positive value wins column c.
 #define ACH_MAX(c, val, i)                                               \
