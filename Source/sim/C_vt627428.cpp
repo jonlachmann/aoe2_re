@@ -898,12 +898,12 @@ int C_vt627428::Load_52D630(int fd, int a2)
 MATCH_FUNC(0x52F020)
 void C_vt627428::M_52F020(int a1)
 {
-    ((C_vt627428*)this)->M_533A60(a1);
+    this->M_533A60(a1);
 }
 MATCH_FUNC(0x532CC0)
 void C_vt627428::M_532CC0(int a1)
 {
-    ((C_vt627428*)this)->M_537710(a1);
+    this->M_537710(a1);
 }
 
 // Per-tick resource/garrison status check: raise or clear the 0x7c/0x7d
@@ -2088,7 +2088,7 @@ extern double g_61deb0;  // 0.001
 MATCH_FUNC(0x531400)
 float C_vt627428::TravelFactor_531400(C_vt627428* a1)
 {
-    float t = ((C_vt627428*)this)->TravelFactor_534700(a1);
+    float t = this->TravelFactor_534700(a1);
     if (field_1F4 > 0)
         t *= g_623e70;
     else if (field_1F0 > 0)
@@ -4378,7 +4378,7 @@ char C_vt627428::Vt_52E420()
             ((V52DD40*)this)->Vt_64(2);
         return ((V52E420*)this)->Update_5336C0();
     }
-    if (field_1c4 && (unsigned char)((C_vt627428*)field_1c4)->object_state_48 >= 7)
+    if (field_1c4 && (unsigned char)field_1c4->object_state_48 >= 7)
         field_1c4 = 0;
     for (int i = 0; i < 4; i++)
         if (table[i] && (unsigned char)((C_vt627428*)table[i])->object_state_48 >= 7)
@@ -4734,7 +4734,7 @@ void C_vt627428::Turn_52F850(int a1)
 MATCH_FUNC(0x5306F0)
 void C_vt627428::M_5306F0(int a1, int a2)
 {
-    ((C_vt627428*)this)->LeaveBuilding_5370E0(a1, a2);
+    this->LeaveBuilding_5370E0(a1, a2);
     if ((unsigned char)a2) {
         for (int i = Cnt52EDA0((AttachList627428*)objects_24) - 1; i >= 0; i--) {
             AttachUnit627428* p = (AttachUnit627428*)((AttachList627428*)objects_24)->array_0[i];
@@ -5592,7 +5592,7 @@ char C_vt627428::M_52DBA0(float a1)
     if (a1 + hp_30 > fhp)
         a1 = fhp - hp_30;
     if (((T59F980Owner*)owner_0C)->M_59F980(m->f10, a1 / (hp + hp), 0))
-        return ((C_vt627428*)this)->Repair_536B20(a1);
+        return this->Repair_536B20(a1);
     return 2;
 }
 

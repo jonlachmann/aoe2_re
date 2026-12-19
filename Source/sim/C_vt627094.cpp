@@ -2113,7 +2113,7 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
         T627094Group* g = ((T627094GroupWorld*)owner_0c->field_8c)->M_5EB0F0(group_id_78);
         if (g)
             g->Remove_46BE70(id_04);
-        ((C_vt627094*)this)->Halt_48F170();
+        this->Halt_48F170();
     }
     o->Attach_E8(this);
     if (selected_36 & 1)
