@@ -275,7 +275,7 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             break;
         if (order_28 == 0x2bc)
             break;
-        if (order_28 == 0x2c9 && c == 0xc && b && ((C_vt621200*)b->master_08)->cls_16 == 0xa
+        if (order_28 == 0x2c9 && c == 0xc && b && b->master_08->cls_16 == 0xa
             && !((T585060Owner*)a->owner_0c)->id_9c)
             break;
         if (order_28 == 0x2ce)

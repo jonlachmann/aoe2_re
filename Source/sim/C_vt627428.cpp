@@ -610,8 +610,8 @@ void C_vt627428::Reset_52D170()
             ((T52CF70World*)owner_0C->map_8c)->group_2a0->Remove_499DD0(this, 0);
         group_214 = 0;
     }
-    if ((((C_vt621200*)master_08)->id_10 == 0x165 && !((T52CF70World*)owner_0C->map_8c)->f29)
-        || (((C_vt621200*)master_08)->id_10 == 0x32 && !((T52CF70World*)owner_0C->map_8c)->f29
+    if ((master_08->id_10 == 0x165 && !((T52CF70World*)owner_0C->map_8c)->f29)
+        || (master_08->id_10 == 0x32 && !((T52CF70World*)owner_0C->map_8c)->f29
             && ((T52D170Map*)((T52CF70World*)owner_0C->map_8c)->map_34)->M_481740((int)world_x_38, (int)world_y_3c) != 8))
         M_531470(0x1b);
     int* p = field_224;

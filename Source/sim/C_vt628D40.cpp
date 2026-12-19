@@ -199,7 +199,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
         SetState_4015F0(8);
         return;
     case 8: {
-        if (!target2_14 || ((T547980Master*)((C_vt627094*)target2_14)->master_08)->id_10 != ((T547980Master*)((C_vt627094*)actor_08)->master_08)->drop_108) {
+        if (!target2_14 || ((T547980Master*)target2_14->master_08)->id_10 != ((T547980Master*)((C_vt627094*)actor_08)->master_08)->drop_108) {
             C_vt627094* u = (C_vt627094*)actor_08;
             short d = ((T547980Master*)u->master_08)->drop_108;
             if (d != -1)

@@ -422,7 +422,7 @@ void Sb477C60::M_477C60(int a1)
 MATCH_FUNC(0x477DD0)
 C_vt621200* C_vt621200::D_477DD0(int flags)
 {
-    ((C_vt621200*)this)->Dtor_4791D0();
+    this->Dtor_4791D0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

@@ -676,7 +676,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
     if (!u || id == -1 || !u->Get_52BDA0())
         return;
     T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(target);
-    if (!t || target == -1 || ((C_vt621200*)t->master_08)->id_10 == 0x30)
+    if (!t || target == -1 || t->master_08->id_10 == 0x30)
         return;
     int n = 1;
     foes[0] = target;
@@ -694,7 +694,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             alive++;
     }
     int cnt = 0;
-    if (!ranged || ((C_vt621200*)u->master_08)->cls_16 != 4) {
+    if (!ranged || u->master_08->cls_16 != 4) {
         ids[0] = id;
         cnt = 1;
     }
@@ -717,7 +717,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             T629C5CUnit* m = (T629C5CUnit*)W5815E0()->GetObject_5EA420(g->NthUnit_570AA0(0));
             if (!m)
                 continue;
-            short mc = ((C_vt621200*)m->master_08)->id_10;
+            short mc = m->master_08->id_10;
             if (mc != 0x1c0 && mc != 0x222)
                 continue;
         }
@@ -753,7 +753,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             total++;
         }
     }
-    if (((C_vt621200*)t->master_08)->id_10 == 0x7e) {
+    if (t->master_08->id_10 == 0x7e) {
         int over = extra - 2;
         if (over > 0) {
             extra = 2;
@@ -773,12 +773,12 @@ void C_vt629C5C::M_5815E0(int id, int target)
     // Both arms are identical in the original too (kept apart, not merged).
     int mode;
     if (sd <= (float)f2d0) {
-        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((C_vt621200*)t->master_08)->id_10 == 0x7e)
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || t->master_08->id_10 == 0x7e)
             mode = 0;
         else
             mode = 1;
     } else {
-        if ((b > a && extra < list_f8.count / 3 && n < 5) || ((C_vt621200*)t->master_08)->id_10 == 0x7e)
+        if ((b > a && extra < list_f8.count / 3 && n < 5) || t->master_08->id_10 == 0x7e)
             mode = 0;
         else
             mode = 1;
@@ -796,7 +796,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             if (o->Get_52BDA0()->Id_5BF820() == 600
                 && (o->Get_52BDA0()->Id_412BD0() != 0x2bc || o->Get_52BDA0()->M_5BFA50() > 50))
                 continue;
-            if (((C_vt621200*)o->master_08)->cls_16 == 4) {
+            if (o->master_08->cls_16 == 4) {
                 if (o->Get_52BDA0()->Id_5BF820() == 0x262)
                     continue;
                 if (r > 0 && site)
@@ -1090,7 +1090,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
-            cur = Cost_582960(((C_vt621200*)((C_vt627094*)t)->master_08)->id_10);
+            cur = Cost_582960(((C_vt627094*)t)->master_08->id_10);
         }
     } else if (u->type_08->cls_16 != 4 && u->Get_52BDA0()->Id_5BF820() != -1
                && u->Get_52BDA0()->Id_5BF820() != 0x262) {
@@ -1108,7 +1108,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
     C_vt627094* t = (C_vt627094*)player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
     if (!t)
         return 0;
-    if (Cost_582960(((C_vt621200*)t->master_08)->id_10) <= cur)
+    if (Cost_582960(t->master_08->id_10) <= cur)
         return 1;
     if (!u->Attack_1BC(tid, u->Range_128(), 0, -1, -1, 0))
         return 0;
@@ -1327,7 +1327,7 @@ int C_vt629C5C::CountTraders_583510(int* out)
             continue;
         int tid = u->Get_52BDA0()->Target_412C00();
         C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
-        if (t && ((C_vt621200*)t->master_08)->cls_16 == 0x1b)
+        if (t && t->master_08->cls_16 == 0x1b)
             (*out)++;
         n++;
     }
