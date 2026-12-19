@@ -1836,7 +1836,7 @@ void C_vt627428_52F480::Unfound_52F510()
         int id = field_08->f10;
         if (field_08)
             delete (KindDel52F510*)field_08;
-        field_08 = ((Kind52F480**)field_0c->objs)[id];
+        field_08 = ((Kind52F480**)field_0c->masters_74)[id];
         field_195 = 0;
         field_21d = 0;
         short k = field_08->f16;

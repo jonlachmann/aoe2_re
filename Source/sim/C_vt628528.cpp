@@ -182,7 +182,7 @@ void C_vt628528::Reveal_540E70()
                     char* p = &seen_40[o->owner_0c->player_id];
                     if (!*p) {
                         *p = 1;
-                        ((T540E70Info*)o->owner_0c->objs)->notify_288->Seen_1C(o->owner_0c, o->x_38, o->y_3c, o->z_40);
+                        ((T540E70Info*)o->owner_0c->masters_74)->notify_288->Seen_1C(o->owner_0c, o->x_38, o->y_3c, o->z_40);
                     }
                 }
             }

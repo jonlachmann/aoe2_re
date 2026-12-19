@@ -3276,7 +3276,7 @@ char C_vt622368::Can_59F980(int id, float f, int b)
 #ifndef MATCHED_NATIVE
     if (Can_59F7F0(id, 0, f, b, 0, 0))
     {
-        EJ_Type559* t = (EJ_Type559*)objs[(short)id];
+        EJ_Type559* t = (EJ_Type559*)masters_74[(short)id];
         char* c = (char*)t + 0x170;
         int n = 3;
         do

@@ -861,12 +861,12 @@ void C_vt622368::Count_4AEA70(int id, int delta)
 {
     if (id < 0 || id >= 750)
         return;
-    if (!objs[id])
+    if (!masters_74[id])
         return;
-    char k = objs[id]->b97;
+    char k = masters_74[id]->b97;
     if (k != 2 && k != 10)
-        id = objs[id]->s12;
-    S622368Obj* o = objs[id];
+        id = masters_74[id]->s12;
+    S622368Obj* o = masters_74[id];
     if (!o)
         return;
     int counts = 1;
@@ -874,18 +874,18 @@ void C_vt622368::Count_4AEA70(int id, int delta)
         short u = o->s1c6;
         if (u != -1) {
             id = u;
-            if (!objs[id])
+            if (!masters_74[id])
                 return;
         }
         if (o->s1f8 != -1 && o->s1d0 == -1)
             counts = 0;
     }
     type_count_2d0[id] += delta;
-    int cls = objs[id]->s16;
+    int cls = masters_74[id]->s16;
     if (cls < 0 || cls >= 100 || !counts)
         return;
     class_count_8ac[cls] += delta;
-    S622368Obj* o2 = objs[id];
+    S622368Obj* o2 = masters_74[id];
     if (o2->type < 0x46 || cls == 27 || cls == 39)
         return;
     if (o2->s180 == 0x76)
@@ -904,12 +904,12 @@ void C_vt622368::Count_4AEB80(int id, int delta)
 {
     if (id < 0 || id >= 750)
         return;
-    if (!objs[id])
+    if (!masters_74[id])
         return;
-    char k = objs[id]->b97;
+    char k = masters_74[id]->b97;
     if (k != 2 && k != 10)
-        id = objs[id]->s12;
-    S622368Obj* o = objs[id];
+        id = masters_74[id]->s12;
+    S622368Obj* o = masters_74[id];
     if (!o)
         return;
     int counts = 1;
@@ -917,18 +917,18 @@ void C_vt622368::Count_4AEB80(int id, int delta)
         short u = o->s1c6;
         if (u != -1) {
             id = u;
-            if (!objs[id])
+            if (!masters_74[id])
                 return;
         }
         if (o->s1f8 != -1 && o->s1d0 == -1)
             counts = 0;
     }
     type_count2_974[id] += delta;
-    int cls = objs[id]->s16;
+    int cls = masters_74[id]->s16;
     if (cls < 0 || cls >= 100 || !counts)
         return;
     class_count2_f50[cls] += delta;
-    S622368Obj* o2 = objs[id];
+    S622368Obj* o2 = masters_74[id];
     if (o2->type < 0x46 || cls == 27 || cls == 39)
         return;
     if (o2->s180 == 0x76)
@@ -1540,20 +1540,20 @@ void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
 MATCH_FUNC(0x4AB180)
 int C_vt622368::M_4AB180(int id)
 {
-    if (!objs[id])
+    if (!masters_74[id])
         return 0;
-    int t = objs[id]->s14;
-    S622368Obj* o = objs[t];
+    int t = masters_74[id]->s14;
+    S622368Obj* o = masters_74[t];
     if (o->type == 0x50) {
         short u = o->s1f8;
         if (u != -1) {
             t = u;
-            if (!objs[t])
+            if (!masters_74[t])
                 return 0;
-            t = objs[t]->s14;
+            t = masters_74[t]->s14;
         }
     }
-    S622368Obj* o3 = objs[t];
+    S622368Obj* o3 = masters_74[t];
     if (!o3)
         return 0;
     if (t == 0x26d && type_count_2d0[109] == 0)
@@ -1581,8 +1581,8 @@ S622368ObjVT2* C_vt622368::M_4AB250(float a1, float a2, float a3, short a4,
                                     unsigned char a5, int a6)
 {
     S622368ObjVT2* p = 0;
-    if (objs[a4]) {
-        p = (S622368ObjVT2*)((S622368ObjVT*)objs[a4])->V1C(this, a1, a2, a3);
+    if (masters_74[a4]) {
+        p = (S622368ObjVT2*)((S622368ObjVT*)masters_74[a4])->V1C(this, a1, a2, a3);
         if (a5 >= 7)
             p->V70();
         else if (a5 > 2)
@@ -1879,17 +1879,17 @@ void C_vt622368::LoadObjs_4AB9A0(int fd)
     int kind;
     sub_4BE980(fd, (char*)&obj_count, 4);
     if (obj_count > 0) {
-        objs = (S622368Obj**)sub_5F8FF0(obj_count, 4);
-        sub_4BE980(fd, (char*)objs, obj_count * 4);
+        masters_74 = (S622368Obj**)sub_5F8FF0(obj_count, 4);
+        sub_4BE980(fd, (char*)masters_74, obj_count * 4);
         for (short i = 0; i < obj_count; i++) {
-            if (objs[i]) {
+            if (masters_74[i]) {
                 sub_4BE980(fd, (char*)&kind, 1);
                 LoadRec_4ABBD0(fd, i, kind, ((T4AB9A0World*)world_8c)->f_44,
                                ((T4AB9A0World*)world_8c)->f_3c);
             }
         }
     } else {
-        objs = 0;
+        masters_74 = 0;
     }
     visible_88 = (T5DDB90*)new T4AB9A0Obj_5DD960(fd, world_8c);
     map_164 = (S622368Map*)new T4AB9A0Obj_5DD310(fd, this);
@@ -1934,49 +1934,49 @@ void C_vt622368::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int 
     if (g_6611fc >= 10.8f) {
         switch (kind) {
         case 10:
-            objs[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         case 20:
-            objs[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         case 30:
-            objs[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         case 60:
-            objs[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         case 40:
-            objs[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         case 50:
-            objs[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         case 25:
-            objs[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
             break;
         }
     } else {
         switch (kind) {
         case 10:
-            objs[i] = (S622368Obj*)new N_477DF0(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477DF0(fd, a, b, 1);
             break;
         case 20:
-            objs[i] = (S622368Obj*)new N_474840(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474840(fd, a, b, 1);
             break;
         case 30:
-            objs[i] = (S622368Obj*)new N_4772F0(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_4772F0(fd, a, b, 1);
             break;
         case 60:
-            objs[i] = (S622368Obj*)new N_476BB0(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476BB0(fd, a, b, 1);
             break;
         case 40:
-            objs[i] = (S622368Obj*)new N_473CD0(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_473CD0(fd, a, b, 1);
             break;
         case 50:
-            objs[i] = (S622368Obj*)new N_474D90(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474D90(fd, a, b, 1);
             break;
         case 25:
-            objs[i] = (S622368Obj*)new N_476770(fd, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476770(fd, a, b, 1);
             break;
         }
     }
@@ -2030,7 +2030,7 @@ void C_vt622368::AddAttr_4AC310(short i, float v, int unused)
 MATCH_FUNC(0x4AC420)
 void C_vt622368::M_4AC420(short id, int v)
 {
-    S622368Obj* o = objs[id];
+    S622368Obj* o = masters_74[id];
     if (o != 0)
         ((S47A910*)o)->M_47A910((unsigned char)v);
 }
@@ -2153,7 +2153,7 @@ void C_vt622368::LoadObjTable_4AC890(int stream)
         int i;
         int v;
         for (i = 0; i < obj_count; i++) {
-            v = (int)objs[i];
+            v = (int)masters_74[i];
             if (v != 0)
                 v = 1;
             sub_4BEBD0(stream, &v, 4);
@@ -2161,9 +2161,9 @@ void C_vt622368::LoadObjTable_4AC890(int stream)
         sub_4BEBD0(stream, &g_6536d4, 1);
         short k;
         for (k = 0; k < obj_count; k++) {
-            if (objs[k]) {
+            if (masters_74[k]) {
                 sub_4BEBD0(stream, &g_6536d5, 1);
-                ((S622368ObjVT*)objs[k])->V14(stream);
+                ((S622368ObjVT*)masters_74[k])->V14(stream);
                 sub_4BEBD0(stream, &g_6536d6, 1);
             }
         }
@@ -2185,44 +2185,44 @@ void C_vt622368::Notify_4ACE30(short id, short cls, int a, short b)
 {
     int i = 0;
     if (id >= 0 && id < obj_count) {
-        if (!objs[id])
+        if (!masters_74[id])
             return;
         if (list_78) {
             for (i = 0; i < list_78->count; i++) {
                 S622368Item* it = list_78->items[i];
-                if (it->type_8 == objs[id])
+                if (it->type_8 == masters_74[id])
                     it->V50(a, b);
             }
         }
         if (list_7c) {
             for (i = 0; i < list_7c->count; i++) {
                 S622368Item* it = list_7c->items[i];
-                if (it->type_8 == objs[id])
+                if (it->type_8 == masters_74[id])
                     it->V50(a, b);
             }
         }
-        ((S622368ObjVT*)objs[id])->V08(a, b);
+        ((S622368ObjVT*)masters_74[id])->V08(a, b);
         return;
     }
     if (cls < 0)
         return;
     for (int j = 0; j < obj_count; j++) {
-        if (objs[j] && objs[j]->s16 == cls) {
+        if (masters_74[j] && masters_74[j]->s16 == cls) {
             if (list_78) {
                 for (i = 0; i < list_78->count; i++) {
                     S622368Item* it = list_78->items[i];
-                    if (it->type_8 == objs[j])
+                    if (it->type_8 == masters_74[j])
                         it->V50(a, b);
                 }
             }
             if (list_7c) {
                 for (i = 0; i < list_7c->count; i++) {
                     S622368Item* it = list_7c->items[i];
-                    if (it->type_8 == objs[j])
+                    if (it->type_8 == masters_74[j])
                         it->V50(a, b);
                 }
             }
-            ((S622368ObjVT*)objs[j])->V08(a, b);
+            ((S622368ObjVT*)masters_74[j])->V08(a, b);
         }
     }
 }
@@ -2232,44 +2232,44 @@ void C_vt622368::Notify_4ACFC0(short id, short cls, int a, short b)
 {
     int i;
     if (id >= 0 && id < obj_count) {
-        if (!objs[id])
+        if (!masters_74[id])
             return;
         if (list_78) {
             for (i = 0; i < list_78->count; i++) {
                 S622368Item* it = list_78->items[i];
-                if (it->type_8 == objs[id])
+                if (it->type_8 == masters_74[id])
                     it->V54(a, b);
             }
         }
         if (list_7c) {
             for (i = 0; i < list_7c->count; i++) {
                 S622368Item* it = list_7c->items[i];
-                if (it->type_8 == objs[id])
+                if (it->type_8 == masters_74[id])
                     it->V54(a, b);
             }
         }
-        ((S622368ObjVT*)objs[id])->V0C(a, b);
+        ((S622368ObjVT*)masters_74[id])->V0C(a, b);
         return;
     }
     if (cls < 0)
         return;
     for (int j = 0; j < obj_count; j++) {
-        if (objs[j] && objs[j]->s16 == cls) {
+        if (masters_74[j] && masters_74[j]->s16 == cls) {
             if (list_78) {
                 for (i = 0; i < list_78->count; i++) {
                     S622368Item* it = list_78->items[i];
-                    if (it->type_8 == objs[j])
+                    if (it->type_8 == masters_74[j])
                         it->V54(a, b);
                 }
             }
             if (list_7c) {
                 for (i = 0; i < list_7c->count; i++) {
                     S622368Item* it = list_7c->items[i];
-                    if (it->type_8 == objs[j])
+                    if (it->type_8 == masters_74[j])
                         it->V54(a, b);
                 }
             }
-            ((S622368ObjVT*)objs[j])->V0C(a, b);
+            ((S622368ObjVT*)masters_74[j])->V0C(a, b);
         }
     }
 }
@@ -2279,44 +2279,44 @@ void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
 {
     int i;
     if (id >= 0 && id < obj_count) {
-        if (!objs[id])
+        if (!masters_74[id])
             return;
         if (list_78) {
             for (i = 0; i < list_78->count; i++) {
                 S622368Item* it = list_78->items[i];
-                if (it->type_8 == objs[id])
+                if (it->type_8 == masters_74[id])
                     it->V58(a, b);
             }
         }
         if (list_7c) {
             for (i = 0; i < list_7c->count; i++) {
                 S622368Item* it = list_7c->items[i];
-                if (it->type_8 == objs[id])
+                if (it->type_8 == masters_74[id])
                     it->V58(a, b);
             }
         }
-        ((S622368ObjVT*)objs[id])->V10(a, b);
+        ((S622368ObjVT*)masters_74[id])->V10(a, b);
         return;
     }
     if (cls < 0)
         return;
     for (int j = 0; j < obj_count; j++) {
-        if (objs[j] && objs[j]->s16 == cls) {
+        if (masters_74[j] && masters_74[j]->s16 == cls) {
             if (list_78) {
                 for (i = 0; i < list_78->count; i++) {
                     S622368Item* it = list_78->items[i];
-                    if (it->type_8 == objs[j])
+                    if (it->type_8 == masters_74[j])
                         it->V58(a, b);
                 }
             }
             if (list_7c) {
                 for (i = 0; i < list_7c->count; i++) {
                     S622368Item* it = list_7c->items[i];
-                    if (it->type_8 == objs[j])
+                    if (it->type_8 == masters_74[j])
                         it->V58(a, b);
                 }
             }
-            ((S622368ObjVT*)objs[j])->V10(a, b);
+            ((S622368ObjVT*)masters_74[j])->V10(a, b);
         }
     }
 }
@@ -2328,25 +2328,25 @@ void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
 MATCH_FUNC(0x4AD2E0)
 void C_vt622368::M_4AD2E0(short a1, short a2)
 {
-    if (!objs[a1])
+    if (!masters_74[a1])
         return;
-    if (!objs[a2])
+    if (!masters_74[a2])
         return;
     if (list_78) {
         for (int i = 0; i < list_78->count; i++) {
             S622368Item* it = list_78->items[i];
-            if (it->type_8 == objs[a1])
-                it->V60(objs[a2]);
+            if (it->type_8 == masters_74[a1])
+                it->V60(masters_74[a2]);
         }
     }
     if (list_7c) {
         for (int i = 0; i < list_7c->count; i++) {
             S622368Item* it = list_7c->items[i];
-            if (it->type_8 == objs[a1])
-                it->V60(objs[a2]);
+            if (it->type_8 == masters_74[a1])
+                it->V60(masters_74[a2]);
         }
     }
-    S622368Obj* t = objs[a1];
+    S622368Obj* t = masters_74[a1];
     short idx = t->s12;
     if (t->b97 == 2 || t->b97 == 0xA)
         idx = a1;
@@ -2356,7 +2356,7 @@ void C_vt622368::M_4AD2E0(short a1, short a2)
     short c2 = type_count2_974[idx];
     if (c2 > 0)
         Count_4AEB80(a1, -c2);
-    ((S622368ObjVT*)objs[a1])->V04(objs[a2]);
+    ((S622368ObjVT*)masters_74[a1])->V04(masters_74[a2]);
     if (c1 > 0)
         Count_4AEA70(a1, c1);
     if (c2 > 0)
@@ -2387,8 +2387,8 @@ void C_vt622368::SetDiplomacy_4AD450(int p, char v)
 MATCH_FUNC(0x4AD4F0)
 C_vt627094* C_vt622368::M_4AD4F0(int id, float a, float b, float c, int d)
 {
-    if (id >= 0 && objs[id])
-        return ((S622368ObjVT*)objs[id])->V1C(this, a, b, c);
+    if (id >= 0 && masters_74[id])
+        return ((S622368ObjVT*)masters_74[id])->V1C(this, a, b, c);
     return 0;
 }
 
@@ -2501,7 +2501,7 @@ bool C_vt622368::CmdCreate_4AE260(int a1, int a2, int a3, int a4)
 {
     short id = (short)a1;
     if (id != -1) {
-        if (objs[id]) {
+        if (masters_74[id]) {
             ((S622368WorldSub*)world_8c->sub_68)->Send04_43D950(a1, (short)player_id, a2, a3, a4);
             return true;
         }

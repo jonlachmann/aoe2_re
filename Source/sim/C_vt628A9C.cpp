@@ -264,7 +264,7 @@ char C_vt628A9C::Update_5464C0()
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
             }
-            ((T5464C0Obj*)actor_08)->Set_5C(((T5464C0Res*)((T5464C0Obj*)actor_08)->owner_0c->objs)->f1f4);
+            ((T5464C0Obj*)actor_08)->Set_5C(((T5464C0Res*)((T5464C0Obj*)actor_08)->owner_0c->masters_74)->f1f4);
         }
         break;
     case 1:

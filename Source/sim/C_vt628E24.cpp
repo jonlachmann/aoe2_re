@@ -173,7 +173,7 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
             if (id != -1) {
                 U5482B0* u = (U5482B0*)unit_08;
                 ((U5482B0*)unit_08)->att_1c8[i] =
-                    ((T5482B0Type**)u->owner_0c->objs)[m->f1d0[i]]->Make_1C(
+                    ((T5482B0Type**)u->owner_0c->masters_74)[m->f1d0[i]]->Make_1C(
                         u->owner_0c, u->x_38 + m->f1d8[i],
                         m->f1e8[i] + u->y_3c, u->z_40);
                 if (((U5482B0*)unit_08)->att_1c8[i]) {
@@ -257,7 +257,7 @@ char C_vt628E24::Update_548490()
             T628E24Unit* u = ((T628E24Unit*)actor_08);
             short id = u->master_08->f1fa;
             if (id != -1) {
-                void* t = ((void**)u->owner_0c->objs)[id];
+                void* t = ((void**)u->owner_0c->masters_74)[id];
                 if (t) {
                     b44 = 2;
                     u->Morph_5C(t);

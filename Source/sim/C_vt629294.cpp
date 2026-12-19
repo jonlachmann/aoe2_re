@@ -103,7 +103,7 @@ C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y,
     if (obj) {
         short id = unit_08->master_08->id_1fa;
         if (id != -1) {
-            T54C060Type* t = ((T54C060Type**)unit_08->owner_0c->objs)[id];
+            T54C060Type* t = ((T54C060Type**)unit_08->owner_0c->masters_74)[id];
             if (t)
                 f48 = t->f134;
         }
@@ -127,7 +127,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
         T54C060Unit* u = unit_08;
         short id = u->master_08->id_1fa;
         if (id != -1) {
-            T54C060Type* t = ((T54C060Type**)u->owner_0c->objs)[id];
+            T54C060Type* t = ((T54C060Type**)u->owner_0c->masters_74)[id];
             if (t) {
                 b44 = 0;
                 ((C_vt61CE24*)u)->SetType_408010((C_vt621200*)t);
@@ -364,7 +364,7 @@ unsigned char C_vt629294::Update_54C3D0()
         for (int i = 0; i < 4; i++) {
             if (m->f1d0[i] != -1) {
                 T54C3D0Unit* u = ((T54C3D0Unit*)actor_08);
-                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = ((T54C3D0Type**)u->owner_0c->objs)[m->f1d0[i]]->Make_1C(u->owner_0c,
+                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = ((T54C3D0Type**)u->owner_0c->masters_74)[m->f1d0[i]]->Make_1C(u->owner_0c,
                     u->x_38 + m->f1d8[i], m->f1e8[i] + u->y_3c, u->z_40);
                 if (((T54C3D0Unit*)actor_08)->subs_1c8[i]) {
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->parent_1c4 = ((T54C3D0Unit*)actor_08);

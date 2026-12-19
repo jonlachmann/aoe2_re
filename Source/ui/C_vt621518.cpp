@@ -356,7 +356,7 @@ void C_vt621518::RestoreMaster_488120()
 {
     if (own_master_17c) {
         T621518Master* m = master_08;
-        master_08 = ((T621518Master**)owner_0c->objs)[m->id_10];
+        master_08 = ((T621518Master**)owner_0c->masters_74)[m->id_10];
         own_master_17c = 0;
         if (m)
             m->D_00(1);

@@ -334,7 +334,7 @@ public:
     float field_50[4];            // +0x50
     float field_60[4];            // +0x60
     int obj_count;                // +0x70
-    S622368Obj** objs;            // +0x74, 750 type records
+    S622368Obj** masters_74;            // +0x74, 750 type records
     S622368List* list_78;         // +0x78
     S622368List* list_7c;         // +0x7C
     S622368List* list_80;         // +0x80

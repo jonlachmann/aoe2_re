@@ -903,11 +903,11 @@ int C_vt61E328::M_435EB0(int id, int a2)
     if (((T435AD0Type*)master_08)->w_16 == 4) {
         int p;
         if (((T435AD0Type*)master_08)->b_10c == 1) {
-            p = ((T435EB0Tech*)owner_0c->objs)->a_14c;
+            p = ((T435EB0Tech*)owner_0c->masters_74)->a_14c;
             if (p)
                 V_5C(p);
         } else {
-            p = ((T435EB0Tech*)owner_0c->objs)->a_494;
+            p = ((T435EB0Tech*)owner_0c->masters_74)->a_494;
             if (p)
                 V_5C(p);
         }

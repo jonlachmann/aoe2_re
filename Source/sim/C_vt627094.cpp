@@ -387,7 +387,7 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
     sub_4BE980(fd, &player, 1);
     owner_0c = (C_vt622368*)w->field_4c[player];
     sub_4BE980(fd, &id, 2);
-    master_08 = (C_vt621200*)((T627094Gfx**)owner_0c->objs)[id];
+    master_08 = (C_vt621200*)((T627094Gfx**)owner_0c->masters_74)[id];
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
         sprite_10 = (T627094Target*)w->field_44[id];
@@ -1405,7 +1405,7 @@ int C_vt627094::Corpse_529AB0()
 {
     short id = master_08->dead_unit_id_50;
     if (id >= 0) {
-        T627094Gfx* g = ((T627094Gfx**)owner_0c->objs)[id];
+        T627094Gfx* g = ((T627094Gfx**)owner_0c->masters_74)[id];
         if (g)
             return g->Make_1C(owner_0c, world_x_38, world_y_3c, world_z_40);
     }
@@ -1757,7 +1757,7 @@ static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
 WIP_FUNC(0x52A460)
 void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
 {
-    if (!((T627094Gfx**)o->objs)[master_08->id_10])
+    if (!((T627094Gfx**)o->masters_74)[master_08->id_10])
         return;
     if (selected_36 & 1)
         owner_0c->SelectRemove_4AD860((S622368Item*)this);
@@ -1769,7 +1769,7 @@ void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
     int r = o->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
     owner_node_58 = r;
     C_vt621200* u = master_08;
-    C_vt621200* t = (C_vt621200*)((T627094Gfx**)o->objs)[u->id_10];
+    C_vt621200* t = (C_vt621200*)((T627094Gfx**)o->masters_74)[u->id_10];
     int g = PickGfx_52A460((int)sprite_10, u, t);
     if (g)
         SetGraphic_52A380(g);
