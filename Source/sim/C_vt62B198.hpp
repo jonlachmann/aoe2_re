@@ -8,7 +8,7 @@
 
 // Shared shapes for the creatable-object-type placement checks
 // (0x598B10 here, 0x597230 in C_vt62B0A8).
-class SPlayer98;
+class C_vt622368;
 struct SObjType98 {
     char pad0[4];
     unsigned char kind_4;   // +0x04 object kind (0x46 creatable, 0x50 building)
@@ -41,16 +41,7 @@ struct SMap98 {
     STile98** rows_8e8c;    // +0x8e8c
 };
 struct SWorld98 { char pad0[0x34]; SMap98* map_34; };
-class SPlayer98 {
-public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(); virtual void V14(); virtual void V18();
-    virtual int V1C(int id);
-    char pad4[0x8c - 4];
-    SWorld98* world_8c;     // +0x8c
-    char pad90[0x9c - 0x90];
-    int id_9c;              // +0x9c
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class SObjB98 {
 public:
     char pad0[8];
@@ -61,7 +52,7 @@ class SObjList98 { public: SObjB98* Find_5EA420(int id); };
 
 class T47A080 {
 public:
-    char Check_47A080(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
+    char Check_47A080(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, C_vt61CE24* skip, char mode);
 };
 
@@ -111,7 +102,7 @@ public:
     void Add_5985E0(float v, int id);
     void Mul_598700(float v, int id);
     void Write_598850(int a1);
-    char Check_598B10(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
+    char Check_598B10(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, C_vt61CE24* skip, char mode);
     C_vt62B198* D_597A20(int flags);   // 0x597A20 scalar deleting dtor
 };

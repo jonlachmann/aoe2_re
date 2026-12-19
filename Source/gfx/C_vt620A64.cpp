@@ -4211,11 +4211,7 @@ public:
     int PushFrontV_4A6F50(const Vector3& p);
     int AppendV_4A6FF0(const Vector3& p);
 };
-class TUGPlayer_488930 {
-public:
-    int M_4AB200(int v);
-    void Inc_4AB240();
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
 static inline float Z488930(const Vector3& v) { return v.z; }
 static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z; return (float)sqrt(v.x * v.x + (z * z + y * y)); }
@@ -4355,7 +4351,7 @@ int C_vt620A64::M_488930(int a, int b)
         }
         if (ORD->field_1c == 2) {
             int* fp1 = &ORD->kind_0c;
-            TUGPlayer_488930* player = (TUGPlayer_488930*)nearest_B8->owner_0c;
+            C_vt622368* player = (C_vt622368*)nearest_B8->owner_0c;
             if (a == 1 && !player->M_4AB200(field_B4)) {
                 slot_31();
                 field_B4++;

@@ -119,15 +119,7 @@ public:
 };
 class Map4090D0 { public: char M_481740(int x, int y); };
 struct W4090D0 { char pad_00[0x34]; Map4090D0* map_34; };
-class O4090D0 {
-public:
-    V8(o, 0) V8(o, 1) V8(o, 2) V8(o, 3) V8(o, 4) V8(o, 5) V8(o, 6) V8(o, 7)
-    virtual void o9_0(); virtual void o9_1(); virtual void o9_2(); virtual void o9_3();
-    virtual void o9_4(); virtual void o9_5(); virtual void o9_6();
-    virtual void Notify_11C(int a, int b, int msg, int c, int d, int e);   // +0x11C
-    char pad_04[0x8c - 4];
-    W4090D0* world_8c;            // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 struct G4090D0 { int field_0; int count_4; };
 class U4090D0 {
 public:
@@ -137,7 +129,7 @@ public:
     virtual void Notify_170(int a, int b, int msg, int c, int d, int e);   // +0x170
     int id_04;                    // +0x04
     char pad_08[4];
-    O4090D0* owner_0c;            // +0x0C
+    C_vt622368* owner_0c;            // +0x0C
     char pad_10[0x24 - 0x10];
     G4090D0* field_24;            // +0x24
     char M_52B840(int zone);
@@ -169,20 +161,20 @@ char C_vt61D1D8::Update_4090D0()
                 if (Reached_4093F0()) {
                     if (((U4090D0*)actor_08)->M_52B840(M_409560())) {
                         if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0)
-                            ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x206, 0x266, 0, 0);
+                            ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x206, 0x266, 0, 0);
                     } else
-                        ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+                        ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    Map4090D0* map = ((U4090D0*)actor_08)->owner_0c->world_8c->map_34;
+                    Map4090D0* map = ((W4090D0*)((U4090D0*)actor_08)->owner_0c->world_8c)->map_34;
                     if (targetX_20 == -1.0f ||
                         (map->M_481740((int)targetX_20, (int)targetY_24) != 1 &&
                          map->M_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
                          map->M_481740((int)targetX_20, (int)targetY_24) != 0x17))
-                        ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+                        ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 }
             }
         } else
-            ((U4090D0*)actor_08)->owner_0c->Notify_11C(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+            ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
         SetState_4015F0(2);
         return 0;
     }

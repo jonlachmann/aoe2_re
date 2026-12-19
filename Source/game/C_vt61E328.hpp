@@ -33,7 +33,7 @@ public:
     virtual void Vat_40(int v);
     virtual void slot_017();
     virtual void slot_018();
-    virtual void SetOwner_4c(class T435AD0Player* p); // +0x4C
+    virtual void SetOwner_4c(class C_vt622368* p); // +0x4C
     virtual void slot_020();
     virtual void slot_021();
     virtual void slot_022();

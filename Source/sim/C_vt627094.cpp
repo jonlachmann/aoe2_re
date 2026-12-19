@@ -1459,7 +1459,6 @@ int C_vt627094::Get_529B60(__int16 a2)
 // 0x529B90 — save: owner/type/target/link ids, the position and state
 // fields, the +0x5C id list and the sprite record (0x41A630).
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
-struct Owner529B90 { char pad_00[0x9c]; int id_9c; };
 struct Target529B90 { char pad_00[0x72]; short id_72; };
 struct Link529B90 { char pad_00[4]; int id_04; };
 #include "app/C_vt61DDB0.hpp"
@@ -1467,7 +1466,7 @@ MATCH_FUNC(0x529B90)
 void C_vt627094::Save_529B90(int fd)
 {
     sub_4BEBD0(fd, &type_4e, 1);
-    sub_4BEBD0(fd, &((Owner529B90*)owner_0c)->id_9c, 1);
+    sub_4BEBD0(fd, &((C_vt622368*)owner_0c)->player_id, 1);
     sub_4BEBD0(fd, &master_08->id_10, 2);
     short target;
     if (!sprite_10)

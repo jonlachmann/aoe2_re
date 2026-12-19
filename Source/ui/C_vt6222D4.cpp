@@ -132,15 +132,7 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 // only body that uses slots +0x118/+0x14C/+0x28C on the unit).
 #define V83(n) virtual void v##n();
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class TPathOwner_4A83B0 {
-public:
-    V83(00) V83(01) V83(02) V83(03) V83(04) V83(05) V83(06)
-    virtual int V_1c(int a);      // +0x1C
-    int field_04;
-    char pad_08[0x9c - 8];
-    int field_9c;                 // +0x9C
-    int Get_48F970();             // 0x48F970 returns +0x04
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class TPathUnit_4A83B0 {
 public:
     V83(00) V83(01) V83(02) V83(03) V83(04) V83(05) V83(06) V83(07) V83(08) V83(09) V83(0a) V83(0b)
@@ -165,7 +157,7 @@ public:
     virtual int V_2e0(int a);     // +0x2E0
     int id_04;                    // +0x04
     C_vt621200* master_08; // +0x08
-    TPathOwner_4A83B0* owner_0c;  // +0x0C
+    C_vt622368* owner_0c;  // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -478,7 +470,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             int blk = 1;
             if (mask2 & cell) {
                 if ((cell & 0x3f00) == 0x500) {
-                    if (!u->owner_0c->V_1c(cell >> 16))
+                    if (!u->owner_0c->IsSelf_4AAEE0(cell >> 16))
                         goto bad;
                     if (!(((TPathMap_4A83B0*)field_0c)->rows_8e8c[ny][nx].flags_0b & 0x60))
                         goto bad;
@@ -496,7 +488,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                     }
                     { blk = 0xfe; goto checked; }
                 gateFound:
-                    if (gate->V_2e0(u->owner_0c->field_9c) != 1)
+                    if (gate->V_2e0(u->owner_0c->player_id) != 1)
                         { blk = 0xfe; goto checked; }
                 } else {
                     if (!atGoal)

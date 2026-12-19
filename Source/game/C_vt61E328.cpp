@@ -9,12 +9,12 @@ extern int __cdecl Rand_5FCA45();   // rand
 // Helper views used by 0x435AD0 (visibility/conversion tick).
 struct T435AD0Tbl { int count; int pad; int xy[1]; };
 struct T435AD0Map { char pad[0x8edc]; T435AD0Tbl** tbl_8edc; };
-class T435AD0Player { public: int Get_48F970(); };
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class T435AD0World {
 public:
     char pad_00[0x34]; T435AD0Map* map_34;
     char pad_38[0x48 - 0x38]; short count_48; short pad_4a;
-    T435AD0Player** players_4c;
+    C_vt622368** players_4c;
     char pad_50[0x60 - 0x50]; float** terrain_60; // +0x60 [row][terrain] damage factors
     char pad_64[0xa8 - 0x64]; float dt_a8;
     int Has_5E68A0(int id);
@@ -130,81 +130,6 @@ class T436DD0Player {
 public:
     char pad_00[0x88]; T436DD0Vis* vis_88;
     char pad_8c[0x120 - 0x8c]; unsigned int mask_120; unsigned int mask_124;
-};
-class T435E30Owner {
-public:
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual void s18();
-    virtual void s19();
-    virtual void s20();
-    virtual void s21();
-    virtual void s22();
-    virtual void s23();
-    virtual void s24();
-    virtual void s25();
-    virtual void s26();
-    virtual void s27();
-    virtual void s28();
-    virtual void s29();
-    virtual void s30();
-    virtual void s31();
-    virtual void s32();
-    virtual void s33();
-    virtual void s34();
-    virtual void s35();
-    virtual void s36();
-    virtual void s37();
-    virtual void s38();
-    virtual void s39();
-    virtual void s40();
-    virtual void s41();
-    virtual void s42();
-    virtual void s43();
-    virtual void s44();
-    virtual void s45();
-    virtual void s46();
-    virtual void s47();
-    virtual void s48();
-    virtual void s49();
-    virtual void s50();
-    virtual void s51();
-    virtual void s52();
-    virtual void s53();
-    virtual void s54();
-    virtual void s55();
-    virtual void s56();
-    virtual void s57();
-    virtual void s58();
-    virtual void s59();
-    virtual void s60();
-    virtual void s61();
-    virtual void s62();
-    virtual void s63();
-    virtual void s64();
-    virtual void s65();
-    virtual void s66();
-    virtual void s67();
-    virtual void s68();
-    virtual void s69();
-    virtual void s70();
-    virtual void V_11C(int a1, int a2, int a3, int a4, int a5, int a6); // +0x11C
 };
 extern float g_61c5a8;
 
@@ -582,7 +507,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
                         continue;
                     if (((T435170Type*)o->master_08)->b_93 < ((T435170Type*)master_08)->b_13c)
                         continue;
-                    if (((T435AD0Player*)o->owner_0c)->Get_48F970() != 1)
+                    if (((C_vt622368*)o->owner_0c)->Get_48F970() != 1)
                         continue;
                     o->V_170(id_04, o->id_04, 0x20f, id_04, (int)o->hp_30,
                              ((T435170Type*)o->master_08)->hp_2a);
@@ -657,17 +582,9 @@ bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, fl
 // play the type's damage sound at the 0x52C240 spot.
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-class T4355E0Owner {
-public:
-#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10) V4(11) V4(12) V4(13)
-    V4(14) V4(15) V4(16)
-    virtual void v68(); virtual void v69(); virtual void v70();
-    virtual void V_11C(int id, int who, int msg, int from, int hp, int maxhp); // +0x11C
-    virtual void V_120(int id, int who);                                       // +0x120
-};
 class T4355E0Self {
 public:
+#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6)
     virtual void v28(); virtual void v29(); virtual void v30();
     virtual float V_7C(int a1, int a2, float a3, void* a4, C_vt61E328* a5); // +0x7C
@@ -686,12 +603,12 @@ void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a
             who = a5->id_04;
         V_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, ((T435AD0Type*)master_08)->hp_2a);
         if (a5->owner_0c != owner_0c)
-            ((T4355E0Owner*)owner_0c)->V_11C(id_04, who, 0x212, a5->id_04, (int)hp_30,
+            ((C_vt622368*)owner_0c)->M_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
                                              ((T435AD0Type*)master_08)->hp_2a);
     }
     if (hp_30 < 1.0) {
         hp_30 = 0;
-        ((T4355E0Owner*)owner_0c)->V_120(id_04, who);
+        ((C_vt622368*)owner_0c)->Slot_120(id_04, who);
     }
     if (((T435AD0Type*)master_08)->snd_4c) {
         int x, y;
@@ -921,9 +838,9 @@ unsigned char C_vt61E328::M_435AD0()
                     }
                 }
                 if (found >= 0 && !w->players_4c[found]->Get_48F970()) {
-                    T435AD0Player* pl = ((T435AD0World*)owner_0c->world_8c)->players_4c[found];
+                    C_vt622368* pl = ((T435AD0World*)owner_0c->world_8c)->players_4c[found];
                     SetOwner_4c(pl);
-                    if (pl == (T435AD0Player*)g_6645c4->CurrentPlayer_41F840()) {
+                    if (pl == (C_vt622368*)g_6645c4->CurrentPlayer_41F840()) {
                         if (((T435AD0Type*)master_08)->kind_4 != 0x50 || field_1c4 == 0) {
                             g_6645c4->PlaySound_4222C0(0x26, 0, 0);
                             T435AD0Snd* s = (T435AD0Snd*)g_6645c4->slot_011();
@@ -951,7 +868,7 @@ void C_vt61E328::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
     if (state_48 == 2 || (state_48 == 0 && a3 == 0x1f4)) {
         if (field_6c == 0 || !field_6c->V_14(a1, a2, a3, a4, a5, a6)) {
             if (a3 != 0x2bb)
-                ((T435E30Owner*)owner_0c)->V_11C(a1, a2, a3, a4, a5, a6);
+                ((C_vt622368*)owner_0c)->M_4AE900(a1, a2, a3, a4, a5, a6);
         }
     }
 }

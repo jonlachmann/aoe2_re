@@ -436,10 +436,10 @@ int C_vt62B0A8::M_597210(int a1, int a2, int a3, int a4)
 // overlapping object, skipping allied buildings and (class 0x27) own class
 // 0x1B objects. Returns 6 (*out = blocking id), the base result, or 0.
 MATCH_FUNC(0x597230)
-char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int a5, int a6, int a7,
+char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
                             char a8, char a9, char a10, C_vt61CE24* skip, char mode)
 {
-    SMap98* map = player->world_8c->map_34;
+    SMap98* map = ((SWorld98*)player->world_8c)->map_34;
     if (cls_16 == 0x36 || cls_16 == 0x33)
         return Check_598B10(player, x, y, out, a5, a6, a7, a8, a9, a10, skip, mode);
     char res = Check_598B10(player, x, y, out, a5, a6, a7, a8, 0, mode, skip, 0);
@@ -476,19 +476,19 @@ char C_vt62B0A8::Check_597230(SPlayer98* player, float x, float y, int* out, int
                     continue;
                 if (id_10 == 0x32 && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
-                if (cls_16 == 0x27 && ((SObjType98*)obj->master_08)->class_16 == 0x1b && ((SPlayer98*)obj->owner_0c) == player)
+                if (cls_16 == 0x27 && ((SObjType98*)obj->master_08)->class_16 == 0x1b && ((C_vt622368*)obj->owner_0c) == player)
                     continue;
                 if (((SObjType98*)obj->master_08)->kind_4 == 0x50 && ((SObjType98*)obj->master_08)->class_16 != 0x33
                     && ((SObjType98*)obj->master_08)->class_16 != 0x36 && ((C_vt627428*)obj)->field_21D) {
-                    if (!player->V1C(((SPlayer98*)obj->owner_0c)->id_9c))
+                    if (!player->IsSelf_4AAEE0(((C_vt622368*)obj->owner_0c)->player_id))
                         continue;
-                    if (!((SPlayer98*)obj->owner_0c)->V1C(player->id_9c))
+                    if (!((C_vt622368*)obj->owner_0c)->IsSelf_4AAEE0(player->player_id))
                         continue;
                 }
                 if (((SObjType98*)obj->master_08)->kind_4 >= 0x1e && obj->object_state_48 == 2 && ((SObjType98*)obj->master_08)->fc4 > 0.0f) {
-                    if (player->V1C(((SPlayer98*)obj->owner_0c)->id_9c) && ((SPlayer98*)obj->owner_0c)->V1C(player->id_9c))
+                    if (player->IsSelf_4AAEE0(((C_vt622368*)obj->owner_0c)->player_id) && ((C_vt622368*)obj->owner_0c)->IsSelf_4AAEE0(player->player_id))
                         continue;
-                    if (((SPlayer98*)obj->owner_0c)->id_9c == 0)
+                    if (((C_vt622368*)obj->owner_0c)->player_id == 0)
                         continue;
                 }
                 SObjType98* t = ((SObjType98*)obj->master_08);
@@ -667,9 +667,9 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
 // object was in the way, else 0.
 #include "app/C_vt61CE24.hpp"   // folded: T597680Obj
 MATCH_FUNC(0x597680)
-char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip)
+char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip)
 {
-    SMap98* map = player->world_8c->map_34;
+    SMap98* map = ((SWorld98*)player->world_8c)->map_34;
     char hit = 0;
     float w = radius_x_34;
     float h = radius_y_38;
@@ -697,9 +697,9 @@ char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, C_vt61CE24* s
                 if (id_10 == 0x32 && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
                 if (((SObjType98*)obj->master_08)->kind_4 == 0x50 && ((C_vt627428*)obj)->field_21D) {
-                    if (!player->V1C(((SPlayer98*)obj->owner_0c)->id_9c))
+                    if (!player->IsSelf_4AAEE0(((C_vt622368*)obj->owner_0c)->player_id))
                         continue;
-                    if (!((SPlayer98*)obj->owner_0c)->V1C(player->id_9c))
+                    if (!((C_vt622368*)obj->owner_0c)->IsSelf_4AAEE0(player->player_id))
                         continue;
                 }
                 SObjType98* t = ((SObjType98*)obj->master_08);

@@ -12,12 +12,7 @@ class C_vt61CAB4;
 
 // Owner-player view (unit +0x0C): +0x8C world object table.
 class W61C524 { public: C_vt61CE24* Get_5EA420(int id); };
-struct P61C524 {
-    char pad_00[0x8c];
-    W61C524* world_8c;            // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 
 // Master object view (unit +0x08).
 #include "ui/C_vt620E50.hpp"   // folded: M61C524, S412C30Master

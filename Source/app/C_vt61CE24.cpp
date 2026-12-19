@@ -2843,11 +2843,7 @@ class T48F990Quads {
 public:
     T48F990Quad* GetQuadtree_487370(C_vt621200* m);
 };
-class T48F990Player {
-public:
-    int M_4AB200(int v);
-    void Inc_4AB240();
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
 class T48F990Finder {
 public:
@@ -3050,12 +3046,12 @@ int C_vt61CE24::FollowPath_48F990()
         if (P48->state_1c == 2) {
             Vector3 toPt = position_E4 - pts->GetAt_4A6EE0(P48->step_18);
             if (IsMode_52C620(1)) {
-                if (!((T48F990Player*)owner_0c)->M_4AB200((unsigned char)byte_D5) || tries >= 3) {
+                if (!((C_vt622368*)owner_0c)->M_4AB200((unsigned char)byte_D5) || tries >= 3) {
                     Stop_48F830();
                     byte_D5++;
                     return 0;
                 }
-                ((T48F990Player*)owner_0c)->Inc_4AB240();
+                ((C_vt622368*)owner_0c)->Inc_4AB240();
                 byte_D5 = 0;
                 ++tries;
             }

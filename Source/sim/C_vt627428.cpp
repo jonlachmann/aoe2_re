@@ -2738,27 +2738,7 @@ void C_vt627428::M_531BC0(int a1)
 struct V3_531BF0 { float x, y, z; };
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 struct T531BF0Map { char pad_00[0xa8]; float dt_a8; };
-class T531BF0Owner {
-public:
-    virtual void o00(); virtual void o01(); virtual void o02(); virtual void o03(); virtual void o04(); virtual void o05(); virtual void o06();
-    virtual int Vt_1c(int player);                                  // +0x1C
-    virtual void p00(); virtual void p01(); virtual void p02(); virtual void p03(); virtual void p04(); virtual void p05(); virtual void p06(); virtual void p07();
-    virtual void p08(); virtual void p09(); virtual void p0a(); virtual void p0b(); virtual void p0c(); virtual void p0d(); virtual void p0e(); virtual void p0f();
-    virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();
-    virtual void p18(); virtual void p19(); virtual void p1a(); virtual void p1b(); virtual void p1c(); virtual void p1d(); virtual void p1e(); virtual void p1f();
-    virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27();
-    virtual void p28(); virtual void p29(); virtual void p2a(); virtual void p2b(); virtual void p2c(); virtual void p2d(); virtual void p2e(); virtual void p2f();
-    virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37();
-    virtual void p38(); virtual void p39(); virtual void p3a(); virtual void p3b(); virtual void p3c(); virtual void p3d(); virtual void p3e(); virtual void p3f();
-    virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47();
-    virtual void p48();
-    virtual void Vt_144(int id);                                    // +0x144
-    virtual void Vt_148(int id);                                    // +0x148
-    char pad_04[0x8c - 0x04];
-    T531BF0Map* map_8c;           // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class U531BF0 {
 public:
     virtual void u00(); virtual void u01(); virtual void u02(); virtual void u03(); virtual void u04(); virtual void u05(); virtual void u06(); virtual void u07();
@@ -2783,7 +2763,7 @@ public:
     virtual V3_531BF0 Pos_23C();                                    // +0x23C
     int id_04;                    // +0x04
     C_vt62B0A8* master_08;           // +0x08
-    T531BF0Owner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float field_38;                   // +0x38
     float field_3c;                   // +0x3C
@@ -2816,17 +2796,17 @@ void C_vt627428::M_531BF0()
     int allied, count;
     Scan_531D80(g_7408fc, &count, 0x19, &allied);
     if (((C_vt62B0A8*)master_08)->height_3c > g_61d998 && allied > 0 && field_23C == 0) {
-        ((T531BF0Owner*)owner_0C)->Vt_148(id_04);
+        ((C_vt622368*)owner_0C)->Slot_148(id_04);
         *(float*)&field_244 = 0;
         return;
     }
     if (((C_vt62B0A8*)master_08)->height_3c < g_61d998 && count == 0) {
         if (*(float*)&field_244 > g_61C584) {
-            T531BF0Owner* o = (T531BF0Owner*)owner_0C;
-            *(float*)&field_244 -= o->map_8c->dt_a8;
+            C_vt622368* o = (C_vt622368*)owner_0C;
+            *(float*)&field_244 -= ((T531BF0Map*)o->world_8c)->dt_a8;
             if (*(float*)&field_244 < g_61C584) {
                 *(float*)&field_244 = 0;
-                o->Vt_144(id_04);
+                o->Slot_144(id_04);
             }
         } else {
             *(float*)&field_244 = 0.5f;
@@ -2856,10 +2836,10 @@ void C_vt627428::Scan_531D80(int* ids, int* count, int max, int* allied)
                 short c = hits[i]->unit_08->master_08->cls_16;
                 if (c != 0x1b && c != 3 && c != 0x27 && c != 0x34) {
                     if (hits[i]->unit_08->Vt_118() >= g_61d998
-                        || hits[i]->unit_08->owner_0c->id_9c != 0) {
+                        || hits[i]->unit_08->owner_0c->player_id != 0) {
                         ids[*count] = hits[i]->unit_08->id_04;
                         (*count)++;
-                        if (((T531BF0Owner*)owner_0C)->Vt_1c(hits[i]->unit_08->owner_0c->id_9c) == 1)
+                        if (((C_vt622368*)owner_0C)->IsSelf_4AAEE0(hits[i]->unit_08->owner_0c->player_id) == 1)
                             (*allied)++;
                     }
                 }

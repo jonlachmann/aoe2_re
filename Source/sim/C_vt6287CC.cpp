@@ -169,34 +169,25 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
 class C_vt61CE24;
 class T542E00World { public: char pad_00[0xa8]; float dt_a8; C_vt61CE24* Get_5EA420(int id); };
 class T542E00Res { public: char pad_000[0x164]; float rate_164; float range_168; };
-class T542E00Player {
-public:
-    virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c(); virtual void p010(); virtual void p014(); virtual void p018(); virtual int Ally_1C(int player);   // +0x1C 
-    char pad_04[0x8c - 0x04];
-    T542E00World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    T542E00Res* res_a8;           // +0xA8
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class T542E00Master { public: char pad_00[0x104]; float rate_104; };
 #include "app/C_vt61CE24.hpp"   // folded: T542E00Obj
 MATCH_FUNC(0x542E00)
 char C_vt6287CC::Update_542E00()
 {
-    if (targetId_18 != -1 && !((T542E00Player*)actor_08->owner_0c)->world_8c->Get_5EA420(targetId_18)) {
+    if (targetId_18 != -1 && !((T542E00World*)((C_vt622368*)actor_08->owner_0c)->world_8c)->Get_5EA420(targetId_18)) {
         SetTarget_402960(0);
         SetState_4015F0(3);
         return 0;
     }
-    if (target2Id_1C != -1 && !((T542E00Player*)actor_08->owner_0c)->world_8c->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((T542E00World*)((C_vt622368*)actor_08->owner_0c)->world_8c)->Get_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && (((C_vt61CE24*)target_10)->object_state_48 != 2 || ((C_vt61CE24*)target_10)->hp_30 < 0.5f)) {
         SetTarget_402960(0);
         SetState_4015F0(3);
         return 0;
     }
-    if (target_10 && !((T542E00Player*)actor_08->owner_0c)->Ally_1C(((T542E00Player*)((C_vt61CE24*)target_10)->owner_0c)->id_9c)) {
+    if (target_10 && !((C_vt622368*)actor_08->owner_0c)->IsSelf_4AAEE0(((C_vt622368*)((C_vt61CE24*)target_10)->owner_0c)->player_id)) {
         SetState_4015F0(1);
         actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
         return 4;
@@ -251,8 +242,8 @@ char C_vt6287CC::Update_542E00()
         if (t->world_x_38 != targetX_20 || targetY_24 != t->world_y_3c) {
             float d = actor_08->Dist_52B460(t);
             float r = 0.1f;
-            if (((T542E00Player*)actor_08->owner_0c)->res_a8->range_168 != 0.0f)
-                r = ((T542E00Player*)actor_08->owner_0c)->res_a8->range_168;
+            if (((T542E00Res*)((C_vt622368*)actor_08->owner_0c)->attrs)->range_168 != 0.0f)
+                r = ((T542E00Res*)((C_vt622368*)actor_08->owner_0c)->attrs)->range_168;
             if (d > r && d > 0.5) {
                 SetState_4015F0(3);
                 break;
@@ -262,8 +253,8 @@ char C_vt6287CC::Update_542E00()
             targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
             actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0);
         }
-        float amount = ((T542E00Player*)actor_08->owner_0c)->world_8c->dt_a8 * ((T542E00Master*)actor_08->master_08)->rate_104 * task_30->workValue1_1c;
-        float m = ((T542E00Player*)actor_08->owner_0c)->res_a8->rate_164;
+        float amount = ((T542E00World*)((C_vt622368*)actor_08->owner_0c)->world_8c)->dt_a8 * ((T542E00Master*)actor_08->master_08)->rate_104 * task_30->workValue1_1c;
+        float m = ((T542E00Res*)((C_vt622368*)actor_08->owner_0c)->attrs)->rate_164;
         if (m > 0.0f)
             amount *= m;
         char r = ((C_vt61CE24*)target_10)->Heal_94(amount);

@@ -238,16 +238,7 @@ extern unsigned int g_629bb8[32];
 #ifndef MATCHED_NATIVE
 extern int g_75fad8[5];
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class T570150Owner {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual int Enemy_20(int player);   // +0x20
-    char pad_04[0x9c - 4];
-    int id_9c;                    // +0x9C
-    char pad_a0[2];
-    char b_a2;                    // +0xA2
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class T570150Act {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -276,7 +267,7 @@ public:
     int vtbl_00;
     int id_4;                     // +0x04
     C_vt621200* type_8;          // +0x08
-    T570150Owner* owner_c;        // +0x0C
+    C_vt622368* owner_c;        // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
     char pad_34[2];
@@ -316,7 +307,7 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
     for (i = 0; i < count_f0; i++) {
         T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
         if (u && u->Act_52BDA0() && u->hp_30 > 0.0f
-            && u->owner_c->id_9c == ai->player_f4->info_f0->id_9c) {
+            && u->owner_c->player_id == ai->player_f4->info_f0->id_9c) {
             sum += u->U()->Position_407CB0();
             n++;
             if (u->b36 == 1)
@@ -356,10 +347,10 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
                     if (t
                         && (u->type_8->cls_16 != 0x12 || u->Act_52BDA0()->CanAttack_c0(t->id_4, 0))
                         && u->Act_52BDA0()->CanTarget_4c(t)
-                        && (!u->owner_c->Enemy_20(t->owner_c->id_9c) || u->Act_52BDA0()->CanType_50(t->type_8->id_10))
+                        && (!u->owner_c->IsAlly_4AAF30(t->owner_c->player_id) || u->Act_52BDA0()->CanType_50(t->type_8->id_10))
                         && sub_4A7CC0(u, t, u->U()->Position_407CB0(), t->U()->Position_407CB0(),
                                       u->U()->F_474800(), 0, -1, -1, 0, 0, 0))
-                        ai->Order_57D850(u->id_4, t->x_38, t->y_3c, t->id_4, t->owner_c->id_9c, 0, 0, -1, 0, 100);
+                        ai->Order_57D850(u->id_4, t->x_38, t->y_3c, t->id_4, t->owner_c->player_id, 0, 0, -1, 0, 100);
                 }
             }
         }
@@ -367,7 +358,7 @@ void C_vt629C38::Update_570150(C_vt629C5C* ai)
     int dropped = 0;
     for (i = 0; i < f138; i++) {
         T570150U* t = (T570150U*)W570150()->GetObject_5EA420(f13c[i]);
-        if (!t || ai->player_f4->info_f0->Rel_1c(t->owner_c->id_9c) == 1 || t->owner_c->b_a2 == 2) {
+        if (!t || ai->player_f4->info_f0->Rel_1c(t->owner_c->player_id) == 1 || t->owner_c->b_a2 == 2) {
             Drop_5716F0(f13c[i]);
             i--;
             dropped = 1;

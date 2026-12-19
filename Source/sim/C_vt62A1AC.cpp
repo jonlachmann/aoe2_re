@@ -287,12 +287,7 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
 // 0x1C0/0x222); *out = that row's count.
 extern int g_77225C;
 extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte +5
-class T586570Player {
-public:
-    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
-    virtual void s10(); virtual void s14();
-    virtual int Allowed_18(int player);   // +0x18
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 MATCH_FUNC(0x586570)
 int C_vt62A1AC::Best_586570(float* out)
 {
@@ -300,7 +295,7 @@ int C_vt62A1AC::Best_586570(float* out)
     int best = -1;
     float bestv = 0;
     for (int i = 0; i < g_77225C; i++) {
-        if (!((T586570Player*)unit_04->info_c)->Allowed_18(((unsigned char*)&g_772270[i * 2])[5]))
+        if (!((C_vt622368*)unit_04->info_c)->IsEnemy_4AAEA0(((unsigned char*)&g_772270[i * 2])[5]))
             continue;
         S62A1ACObj* o = Lookup_419790(g_772270[i * 2]);
         if (!o || o->state_48 >= 3)

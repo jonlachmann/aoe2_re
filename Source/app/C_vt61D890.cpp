@@ -2757,25 +2757,6 @@ struct S417A40Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 class S417A40Obj;
 class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
 class S417A40World { public: S417A40Obj* Get_5EA420(int id); S417A40Grp* FindEffect_5EB0F0(int id); };
-class S417A40Player {
-public:
-    virtual void q_0(); virtual void q_4(); virtual void q_8(); virtual void q_C(); virtual void q_10(); virtual void q_14(); virtual void q_18();
-    virtual int IsEnemy_1C(int id);   // +0x1C
-    virtual void q_20(); virtual void q_24(); virtual void q_28(); virtual void q_2C(); virtual void q_30(); virtual void q_34(); virtual void q_38(); virtual void q_3C();
-    virtual void q_40(); virtual void q_44(); virtual void q_48(); virtual void q_4C(); virtual void q_50(); virtual void q_54(); virtual void q_58(); virtual void q_5C();
-    virtual void q_60(); virtual void q_64(); virtual void q_68(); virtual void q_6C(); virtual void q_70(); virtual void q_74(); virtual void q_78(); virtual void q_7C();
-    virtual void q_80(); virtual void q_84(); virtual void q_88(); virtual void q_8C(); virtual void q_90(); virtual void q_94(); virtual void q_98(); virtual void q_9C();
-    virtual void q_A0(); virtual void q_A4(); virtual void q_A8(); virtual void q_AC(); virtual void q_B0(); virtual void q_B4(); virtual void q_B8(); virtual void q_BC();
-    virtual void q_C0(); virtual void q_C4(); virtual void q_C8(); virtual void q_CC(); virtual void q_D0(); virtual void q_D4(); virtual void q_D8(); virtual void q_DC();
-    virtual void q_E0(); virtual void q_E4(); virtual void q_E8(); virtual void q_EC(); virtual void q_F0(); virtual void q_F4(); virtual void q_F8(); virtual void q_FC();
-    virtual void q_100(); virtual void q_104(); virtual void q_108(); virtual void q_10C(); virtual void q_110(); virtual void q_114(); virtual void q_118();
-    virtual void Notify_11C(int a, int b, int type, int p1, int p2, int p3);   // +0x11C
-    int F_48F970();
-    char pad_04[0x88];
-    S417A40World* world_8c;          // +0x8c
-    char pad_90[0xc];
-    int id_9c;                       // +0x9c
-};
 class S417A40Act {
 public:
     virtual void a_0(); virtual void a_4(); virtual void a_8(); virtual void a_C(); virtual void a_10(); virtual void a_14(); virtual void a_18(); virtual void a_1C();
@@ -2820,7 +2801,7 @@ public:
     S417A40Act* Act_52BDA0();
     int id_04;                       // +0x04
     C_vt621200* master_08;        // +0x08
-    S417A40Player* owner_0c;         // +0x0c
+    C_vt622368* owner_0c;         // +0x0c
     char pad_10[0x20];
     float f_30;                      // +0x30
     char pad_34[4];
@@ -2956,13 +2937,13 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
     int busy = 0;
     S417A40Grp* grp = 0;
     if (self->unit_04->field_78 != -1) {
-        grp = self->unit_04->owner_0c->world_8c->FindEffect_5EB0F0(self->unit_04->field_78);
+        grp = ((S417A40World*)self->unit_04->owner_0c->world_8c)->FindEffect_5EB0F0(self->unit_04->field_78);
         if (grp != 0 && (grp->F_46E810(0) == 0 || grp->field_f4 == 1))
             busy = 1;
     }
     S417A40Obj* tgt = 0;
     if (self->target_34 > -1)
-        tgt = self->unit_04->owner_0c->world_8c->Get_5EA420(self->target_34);
+        tgt = ((S417A40World*)self->unit_04->owner_0c->world_8c)->Get_5EA420(self->target_34);
 
     switch (n->type_8) {
     case 500:
@@ -2970,28 +2951,28 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
         int already = self->Contains(n->caller_0);
         self->V_1C(n);
         self->F_413580(n);
-        self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
+        self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
         self->AddUnique(n->caller_0);
         self->unit_04->V_108(1);
         if (n->p2_10 <= 0) {
-            self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x209, n->caller_0, 0, 0);
+            self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x209, n->caller_0, 0, 0);
             self->F_419700(time);
             return 4;
         }
         S417A40Obj* obj = self->Lookup_419790(n->caller_0);
         if (obj == 0)
             break;
-        if (self->unit_04->owner_0c->IsEnemy_1C(obj->owner_0c->id_9c) == 1)
+        if (self->unit_04->owner_0c->IsSelf_4AAEE0(obj->owner_0c->player_id) == 1)
             break;
-        if (!already && self->unit_04->owner_0c->F_48F970() == 0 && self->target_34 != n->caller_0 && !busy)
+        if (!already && self->unit_04->owner_0c->Get_48F970() == 0 && self->target_34 != n->caller_0 && !busy)
             self->F_417250(n->caller_0);
         if (self->field_30 == 600 && self->target_34 == n->caller_0)
             break;
-        if (self->order_28 != -1 && self->order_28 != 0x2C7 && self->unit_04->owner_0c->F_48F970() == 0)
+        if (self->order_28 != -1 && self->order_28 != 0x2C7 && self->unit_04->owner_0c->Get_48F970() == 0)
             break;
-        if (grp != 0 && self->unit_04->owner_0c->F_48F970() == 0 && grp->F_46E810(1) == 0)
+        if (grp != 0 && self->unit_04->owner_0c->Get_48F970() == 0 && grp->F_46E810(1) == 0)
             break;
-        if (self->unit_04->owner_0c->F_48F970() == 1 && self->order_28 == 0x2C1 && obj->owner_0c->id_9c != 0)
+        if (self->unit_04->owner_0c->Get_48F970() == 1 && self->order_28 == 0x2C1 && obj->owner_0c->player_id != 0)
             break;
         caller = n->caller_0;
         if (self->field_18c == -1)
@@ -3021,14 +3002,14 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
         if (r == 0)
             break;
         short t = tgt->master_08->cls_16;
-        if ((t == 3 || t == 0x1B || t == 0x34) && self->unit_04->owner_0c->F_48F970() == 0) {
+        if ((t == 3 || t == 0x1B || t == 0x34) && self->unit_04->owner_0c->Get_48F970() == 0) {
             if (self->order_28 == 0x2C7)
                 self->F_419820();
             if (self->V_58(n->caller_0, 1) == 1)
                 self->order_28 = -1;
             return 3;
         }
-        if (self->unit_04->owner_0c->F_48F970() != 1)
+        if (self->unit_04->owner_0c->Get_48F970() != 1)
             break;
         if (tgt->master_08->id_10 == 0x114)
             break;
@@ -3109,7 +3090,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
         break;
     case 0x1F9:
         if (self->order_28 == 0x2DA)
-            self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
+            self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
         if (self->order_28 != -1 || (grp != 0 && grp->field_33c != -1)) {
             self->hx_16c = self->unit_04->x_38;
             self->hy_170 = self->unit_04->y_3c;
@@ -3117,7 +3098,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
         if ((self->order_28 == 0x2BC || self->field_30 == 600) && n->p1_c == 600) {
             int k = self->V_D8(0);
             if (k == 5) {
-                if (self->unit_04->owner_0c->F_48F970() != 0
+                if (self->unit_04->owner_0c->Get_48F970() != 0
                     && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
                     self->field_50 = self->order_28;
                     self->order_28 = -1;
@@ -3158,7 +3139,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
     case 0x1FB:
         if (self->order_28 == 0x2BC && n->p1_c == 600) {
             if (self->V_D8(0) == 5) {
-                if (self->unit_04->owner_0c->F_48F970() != 0
+                if (self->unit_04->owner_0c->Get_48F970() != 0
                     && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
                     self->field_50 = self->order_28;
                     self->order_28 = -1;
@@ -3210,7 +3191,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
                 return 3;
             }
             if (self->order_28 == 0x2DA) {
-                self->unit_04->owner_0c->Notify_11C(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
+                self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
                 self->hx_16c = self->unit_04->x_38;
                 self->hy_170 = self->unit_04->y_3c;
             }
@@ -3271,20 +3252,6 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
 struct S418930Pt { int x, y, z; };
 
 class S418930Clock { public: char pad_00[0x10]; unsigned int time_10; };
-class S418930Player {
-public:
-    virtual void P_0(); virtual void P_4(); virtual void P_8(); virtual void P_C(); virtual void P_10(); virtual void P_14(); virtual void P_18();
-    virtual int IsEnemy_1C(int id);   // +0x1C
-    int F_48F970();
-    char pad_04[0x84];
-    int field_88;                    // +0x88
-    S413World* world_8c;             // +0x8c (world/object table, also holds time at +0x10)
-    char pad_90[0xc];
-    int id_9c;                       // +0x9c
-    char pad_a0[0x80];
-    int field_120;                   // +0x120
-    int field_124;                   // +0x124
-};
 class S418930Act { public: virtual void A0(); virtual void A4(); virtual void A8(); virtual void AC();
   virtual void A10(); virtual void A14(); virtual void A18(); virtual void A1C(); virtual void A20();
   virtual void A24(); virtual void A28(); virtual void A2C(); virtual void A30(); virtual void A34();
@@ -3347,7 +3314,7 @@ public:
     S418930Act* Act_52BDA0();
     int id_04;                       // +0x04
     C_vt621200* master_08;        // +0x08
-    S418930Player* owner_0c;         // +0x0c
+    C_vt622368* owner_0c;         // +0x0c
     char pad_10[0x28];
     float x_38, y_38, z_40;          // +0x38
     char pad_44[4];
@@ -3458,7 +3425,7 @@ int C_vt61D890::Order_418930()
             self->order_28 = -1;
             return 9;
         }
-        if (((C_vt61D890*)self)->F_416E20(self->unit_04->owner_0c->field_88, (int)obj->x_38, (int)obj->y_38) != 0xF) {
+        if (((C_vt61D890*)self)->F_416E20(((int)self->unit_04->owner_0c->visible_88), (int)obj->x_38, (int)obj->y_38) != 0xF) {
             self->field_4c = -1;
             self->F_416D20();
             self->V_54(1);
@@ -3494,7 +3461,7 @@ int C_vt61D890::Order_418930()
         obj = 0;
         if (self->field_4c != -1) {
             obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->field_4c);
-            if (obj == 0 || !self->unit_04->owner_0c->IsEnemy_1C(obj->owner_0c->id_9c)) {
+            if (obj == 0 || !self->unit_04->owner_0c->IsSelf_4AAEE0(obj->owner_0c->player_id)) {
                 self->field_4c = -1;
                 self->F_416D20();
                 self->V_54(1);
@@ -3505,7 +3472,7 @@ int C_vt61D890::Order_418930()
                 self->tx_3c = obj->x_38;
                 self->ty_40 = obj->y_38;
             }
-            if (obj->state_48 > 2 && obj->owner_0c->id_9c != 0) {
+            if (obj->state_48 > 2 && obj->owner_0c->player_id != 0) {
                 self->field_4c = -1;
                 self->F_416D20();
                 self->V_54(1);
@@ -3600,29 +3567,29 @@ int C_vt61D890::Order_418930()
         }
     }
 
-    unsigned int now = self->unit_04->owner_0c->world_8c->time_10;
+    unsigned int now = ((S413World*)self->unit_04->owner_0c->world_8c)->time_10;
     if (now - self->last_98 < self->interval_188)
         return 9;
     self->last_98 = now;
     self->F_416E90(1000);
-    if (self->unit_04->V_128() > 3.0f && self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
+    if (self->unit_04->V_128() > 3.0f && self->order_28 == 0x2BC && self->unit_04->owner_0c->Get_48F970() == 0)
         return 9;
 
     char flag = 0;
     if (self->target_34 != -1) {
         obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
         if (obj != 0) {
-            if (obj->owner_0c->id_9c == 0)
+            if (obj->owner_0c->player_id == 0)
                 return 9;
             short t = obj->master_08->cls_16;
             if (t == 3 || t == 0x1B || t == 0x34 || t == 0x27 || t == 0x31) {
-                if (self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
+                if (self->order_28 == 0x2BC && self->unit_04->owner_0c->Get_48F970() == 0)
                     return 9;
                 flag = 1;
             }
             t = obj->master_08->cls_16;
             if (t == 0x33 || t == 0x36) {
-                if (self->order_28 == 0x2BC && self->unit_04->owner_0c->F_48F970() == 0)
+                if (self->order_28 == 0x2BC && self->unit_04->owner_0c->Get_48F970() == 0)
                     return 9;
                 flag = 1;
             }

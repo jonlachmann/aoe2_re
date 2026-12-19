@@ -108,18 +108,7 @@ public:
 };
 
 class TCmdPlayer;
-struct TCmdObjOwner {             // owning player
-    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
-    virtual void V_10(); virtual void V_14(); virtual void V_18(); virtual void V_1C();
-    virtual void V_20(); virtual void V_24(); virtual void V_28(); virtual void V_2C();
-    virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
-    virtual void V_40(); virtual void V_44();
-    virtual void Waypoint_48(int unit, unsigned char* pt, int n);  // +0x48
-    char pad_04[0x8c - 0x4];
-    TCmdWorld* world_8c;          // +0x8C game world
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 #include "app/C_vt61D890.hpp"   // unit AI (0x52BDA0): V_10 order, 0x412BD0.., flag_190
 struct TCmdObj {
@@ -226,7 +215,7 @@ struct TCmdObj {
     C_vt61D890* Act_52BDA0();
     int id_04;                    // +0x04
     C_vt620C7C* type_08;         // +0x08
-    TCmdObjOwner* owner_0c;       // +0x0C
+    C_vt622368* owner_0c;       // +0x0C
     char pad_10[0x36 - 0x10];
     unsigned char b36;            // +0x36
     char pad_37;
@@ -838,7 +827,7 @@ void C_vt61E8A0::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, int
     c->count_08 = count;
     c->a_0c = a4;
     c->a_10 = a5;
-    if (Submit_43D4A0((unsigned char*)c, size, target ? target->owner_0c->id_9c : 0))
+    if (Submit_43D4A0((unsigned char*)c, size, target ? target->owner_0c->player_id : 0))
         i_2c = 1;
 }
 
@@ -861,7 +850,7 @@ void C_vt61E8A0::SendStop_43D620(TCmdObj** units, short n)
     }
     c[0] = 1;
     c[1] = (unsigned char)n;
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43D6D0 — send a kind-2 command for the n units on target.
@@ -889,7 +878,7 @@ void C_vt61E8A0::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4
     c->count_08 = (unsigned char)n;
     c->a_0c = a4;
     c->a_10 = a5;
-    Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 struct TCmd03 {
@@ -1031,14 +1020,14 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
                 if (x < 0.0)
                     x = 1.0f;
                 else {
-                    float w = (float)u->owner_0c->world_8c->map_34->w_08;
+                    float w = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->w_08;
                     if (x >= w)
                         x = w - 1.0f;
                 }
                 if (y < 0.0)
                     y = 1.0f;
                 else {
-                    float h = (float)u->owner_0c->world_8c->map_34->h_0c;
+                    float h = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->h_0c;
                     if (y >= h)
                         y = h - 1.0f;
                 }
@@ -1315,14 +1304,14 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                 if (x < 0.0)
                     x = 1.0f;
                 else {
-                    float w = (float)u->owner_0c->world_8c->map_34->w_08;
+                    float w = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->w_08;
                     if (x >= w)
                         x = w - 1.0f;
                 }
                 if (y < 0.0)
                     y = 1.0f;
                 else {
-                    float h = (float)u->owner_0c->world_8c->map_34->h_0c;
+                    float h = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->h_0c;
                     if (y >= h)
                         y = h - 1.0f;
                 }
@@ -1670,7 +1659,7 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
             pt[0] = cmd[3];
             pt[1] = cmd[4];
             pt[2] = 0;
-            o->owner_0c->Waypoint_48(o->id_04, pt, 1);
+            o->owner_0c->M_4AB110(o->id_04, pt, 1);
         }
     }
 }
@@ -1753,7 +1742,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
                 pt[0] = xs[k];
                 pt[1] = ys[k];
                 pt[2] = 0;
-                o->owner_0c->Waypoint_48(o->id_04, pt, 1);
+                o->owner_0c->M_4AB110(o->id_04, pt, 1);
             }
         }
     }
@@ -1784,7 +1773,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
                 && (o->type_08->cls_16 == 0x36 || o->type_08->cls_16 == 0x33))
                 continue;
             o->Act_52BDA0()->SetStance_4174A0(cmd[2]);
-            if (o->owner_0c->id_9c == world_04->player_94 && o->b36)
+            if (o->owner_0c->player_id == world_04->player_94 && o->b36)
                 changed = 1;
         }
     }
@@ -1809,8 +1798,8 @@ void C_vt61E8A0::DoGuard_43C7E0(unsigned char* cmd)
             if (o->Act_52BDA0())
                 o->Act_52BDA0()->flag_190 = 2;
             if (o->Act_52BDA0())
-                o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2bd, *(int*)(cmd + 4),
-                    t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40, 2.5f, 1, 0, 100);
+                o->Act_52BDA0()->V_10(o->owner_0c->player_id, 0x2bd, *(int*)(cmd + 4),
+                    t->owner_0c->player_id, t->x_38, t->y_3c, t->z_40, 2.5f, 1, 0, 100);
         }
     }
 }
@@ -1832,8 +1821,8 @@ void C_vt61E8A0::DoFollow_43C8C0(unsigned char* cmd)
             if (o->Act_52BDA0())
                 o->Act_52BDA0()->flag_190 = 2;
             if (o->Act_52BDA0())
-                o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2c8, *(int*)(cmd + 4),
-                    t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40,
+                o->Act_52BDA0()->V_10(o->owner_0c->player_id, 0x2c8, *(int*)(cmd + 4),
+                    t->owner_0c->player_id, t->x_38, t->y_3c, t->z_40,
                     o->type_08->line_of_sight_2c * 0.5f, 1, 0, 100);
         }
     }
@@ -1996,7 +1985,7 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
     {
         TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
         if (o && o->Act_52BDA0())
-            o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2da, -1, -1,
+            o->Act_52BDA0()->V_10(o->owner_0c->player_id, 0x2da, -1, -1,
                 cmd->x_04, cmd->y_08, o->z_40, 7.0f, 1, 0, 100);
     }
 }
@@ -2214,7 +2203,7 @@ void C_vt61E8A0::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int 
     c->count_08 = count;
     c->a_0c = a4;
     c->a_10 = a5;
-    if (Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->id_9c : 0))
+    if (Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->player_id : 0))
         i_2c = 1;
 }
 
@@ -2344,7 +2333,7 @@ void C_vt61E8A0::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3,
     c[2] = count;
     c[3] = a3;
     c[4] = a4;
-    if (Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0))
+    if (Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0))
         i_2c = 1;
 }
 
@@ -2391,7 +2380,7 @@ void C_vt61E8A0::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
     c[0] = 0x12;
     c[1] = (unsigned char)n;
     c[2] = a3;
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43DF60 — send a kind-0x13 command for the n units on target.
@@ -2410,7 +2399,7 @@ void C_vt61E8A0::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
     c[0] = 0x13;
     c[1] = (unsigned char)n;
     *(int*)(c + 4) = target->id_04;
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43E010 — send a kind-0x14 command for the n units on target.
@@ -2429,7 +2418,7 @@ void C_vt61E8A0::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
     c[0] = 0x14;
     c[1] = (unsigned char)n;
     *(int*)(c + 4) = target->id_04;
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43E0C0 — send a kind-0x15 command for the n units with k (a, b) pairs.
@@ -2453,7 +2442,7 @@ void C_vt61E8A0::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, in
         ((int*)(c + 4))[i] = a[i];
         ((int*)(c + 0x2c))[i] = b[i];
     }
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43E1A0 — send a kind-0x16 command for the n units.
@@ -2473,7 +2462,7 @@ void C_vt61E8A0::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
     c[1] = (unsigned char)n;
     *(int*)(c + 4) = a3;
     *(int*)(c + 8) = a4;
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43E240 — send a kind-0x17 command for the n units.
@@ -2493,7 +2482,7 @@ void C_vt61E8A0::SendFormation_43E240(TCmdObj** units, short n, unsigned char a3
     c[1] = (unsigned char)n;
     c[2] = a3;
     *(int*)(c + 4) = a4;
-    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->id_9c : 0);
+    Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
 // 0x43E2E0 — send a kind-0x18 command.
@@ -2645,7 +2634,7 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
     TCmdObj* o = world_04->Get_5EA420(id);
     if (o == 0)
         return;
-    if (o->owner_0c->id_9c != world_04->player_94)
+    if (o->owner_0c->player_id != world_04->player_94)
         return;
     TCmdPlayer* p = world_04->players_4c[world_04->player_94];
     p->ClearSel_4AD800();

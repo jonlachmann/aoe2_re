@@ -1595,12 +1595,6 @@ void C_cluster_483790::Pass_486210(char flag)
 #pragma function(memset)
 
 // Player view for the diplomacy slot +0x1C (0 = allied/self with player q).
-class T4866B0Player {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6();
-    virtual int Enemy_1C(int q);   // +0x1C
-};
 
 static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned char bits)
 {
@@ -1636,7 +1630,7 @@ void C_cluster_483790::Pass_4866B0(char flag)
     for (int p = 1; p < world->nplayers; p++) {
         unsigned char bits = 0;
         for (int q = 1; q < world->nplayers; q++) {
-            if (!((T4866B0Player*)world->players[p])->Enemy_1C(q))
+            if (!((C_vt622368*)world->players[p])->IsSelf_4AAEE0(q))
                 bits += 1 << (q - 1);
         }
         int cx = world->players[p]->ViewX_5A5B10();
