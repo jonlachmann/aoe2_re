@@ -24,8 +24,8 @@ class C_vt627844 : public C_vt61CE24 {
 public:
     // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)
     virtual bool Area_434CB0(float, float, float, int, C_vt627844*, C_vt627844*); // +0x330 61E328 434CB0 627844 536730
-    virtual char Slot_334(float, float, float, int);                             // +0x334 61E328 435170 627844 534770 (Fire_435170: name clashes with a non-virtual body)
-    virtual bool Slot_338(C_vt627094*, int);                                     // +0x338 61E328 434FB0 627844 534940
+    virtual char Slot_334(float, float, float, C_vt627094*);                             // +0x334 61E328 435170 627844 534770 (Fire_435170: name clashes with a non-virtual body)
+    virtual bool Slot_338(C_vt627094*, C_vt627094*);                                     // +0x338 61E328 434FB0 627844 534940
     virtual bool Slot_33C(C_vt627844*, int, int, int, int, float);               // +0x33C 61E328 4354E0 627844 534E10
     virtual void Attack_435840(short *, short *);                                // +0x340 61E328 435840 627844 534FB0
     virtual void Armor_435900(short *, short *);                                 // +0x344 61E328 435900
@@ -79,6 +79,7 @@ public:
     };
 
     unsigned char M_435AD0();     // 0x435AD0 C_vt61E328 slot +0x24 update (base call)
+    void M_435830();              // 0x435830 C_vt61E328 (combat level): copies a float field
     unsigned char Update_5336C0();   // 0x5336C0 slot +0x24 update
     C_vt627844* D_532DC0(int flags);   // 0x532DC0 scalar deleting dtor (slot 0)
 };

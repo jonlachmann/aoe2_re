@@ -5,7 +5,7 @@
 
 #include "Function.hpp"
 
-class U61C524;
+class C_vt61CE24;
 class C_vt61CAB4;
 
 // +0x30 parameter record: +0x24 work range, +0x34 move parameter.
@@ -40,7 +40,7 @@ public:
     virtual void Vt_19();
     virtual void Vt_20();
     virtual void SetTarget_409AD0(int a1);       // slot +0x54 (0x409AD0)
-    virtual void SetTarget2_409B50(U61C524* t);      // slot +0x58 (0x409B50)
+    virtual void SetTarget2_409B50(C_vt61CE24* t);      // slot +0x58 (0x409B50)
     virtual void SetState_402F50(unsigned char st);   // slot +0x5C
 
     C_vt61C71C* D_402DF0(int flags);   // 0x402DF0 scalar deleting dtor (slot 0)
@@ -50,10 +50,10 @@ public:
 
     short type_04;                // +0x04
     char pad_06[2];
-    U61C524* unit_08;             // +0x08
+    C_vt61CE24* unit_08;             // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    U61C524* target_10;           // +0x10
+    C_vt61CE24* target_10;           // +0x10
     char pad_14[4];
     int target_id_18;             // +0x18 target id
     int target2Id_1C;                 // +0x1C second object id (slot +0x58 clears it)
