@@ -73,12 +73,12 @@ int C_vt62A70C::CanTarget_588B70(S62AUnit* o)
     S62AUnit* u = (S62AUnit*)unit_04;
     if (!u->owner_0c->id_9c)
         return 0;
-    short c = o->type_08->class_16;
+    short c = o->type_08->cls_16;
     if (c == 1 || c == 0x2a)
         return 0;
     if (!o->owner_0c->id_9c && c != 9 && c != 0xa)
         return 0;
-    if (o->type_08->f04 == 0x50 && o->f21d)
+    if (o->type_08->type_04 == 0x50 && o->f21d)
         return 0;
     short id = o->type_08->id_10;
     if (id == 0x32)

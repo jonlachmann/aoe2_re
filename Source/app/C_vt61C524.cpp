@@ -482,12 +482,11 @@ public:
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
-struct M403250 { char pad_00[0x30]; unsigned char field_30; };
 #include "types/game/T5836B0Units.h"
 class Tg403250 {
 public:
     char pad_00[8];
-    M403250* master_08;           // +0x08
+    C_vt621200* master_08;           // +0x08
     Ow403250* owner_0c;           // +0x0C
     char pad_10[0x24 - 0x10];
     T5836B0Units* field_24;            // +0x24
@@ -527,7 +526,7 @@ char C_vt61C71C::Update_403250()
     if (target2Id_1C != -1 && !((Un403250*)actor_08)->owner_0c->world_8c->Get_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((Tg403250*)target_10)->field_24 &&
-        ((Tg403250*)target_10)->master_08->field_30 <= ((Tg403250*)target_10)->field_24->count_4) {
+        ((Tg403250*)target_10)->master_08->garrison_capacity_30 <= ((Tg403250*)target_10)->field_24->count_4) {
         SetTarget_402960(0);
         SetState_4015F0(0xb);
     }

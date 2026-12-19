@@ -141,16 +141,7 @@ struct ViewWorld {
     void SetPos_4ACA30(float x, float y, int force); // 0x4ACA30 centre the view
 };
 
-struct ViewPlayerInfo {          // the object's master (unit type)
-    char pad_00[4];
-    unsigned char f4;             // +0x04 type (0x50 building)
-    char pad_05[0x16 - 0x05];
-    short f16;                    // +0x16 class
-    char pad_18[0x6d - 0x18];
-    unsigned char f6d;            // +0x6D
-    char pad_6e[0x95 - 0x6e];
-    unsigned char f95;
-};
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 
 struct ViewObjRef {
     int f0;
@@ -161,7 +152,7 @@ struct ViewObject {
     char pad_00[4];
     int id_04;                    // +0x04
 
-    ViewPlayerInfo* f8;           // +0x08
+    C_vt621200* f8;           // +0x08
     ViewWorld* owner_0c;          // +0x0C owning player
     char pad_10[0x28 - 0x10];
     short f28;                    // +0x28 screen offset x (0x5DA460)

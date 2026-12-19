@@ -56,20 +56,7 @@ struct T6205D0Player {
     char pad_150[0x158 - 0x150];
     T6205D0Civ* civ_158;          // +0x158
 };
-struct T6205D0Type {
-    char pad_00[4];
-    unsigned char kind_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short id_16;                  // +0x16
-    char pad_18[0x96 - 0x18];
-    unsigned char b_96;           // +0x96
-    char pad_97;
-    unsigned char b_98;           // +0x98
-    char pad_99[0x1f8 - 0x99];
-    short master_1f8;             // +0x1F8
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 class T6205D0Sprite {
 public:
     int Take_41A6F0();
@@ -80,7 +67,7 @@ public:
 struct T6205D0Target {
     char pad_00[4];
     int id_04;                    // +0x04
-    T6205D0Type* type_08;         // +0x08
+    C_vt62B0A8* type_08;         // +0x08
     T6205D0Player* owner_0c;      // +0x0C
     int sprite_10;                // +0x10
     char pad_14[4];
@@ -139,8 +126,8 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         self->group_c8 = t->id_04;
         self->sprite_10 = t->sprite_10;
         char master = 0;
-        if (t->type_08->kind_04 == 0x50 && t->type_08->id_16 != 0x27 && t->type_08->master_1f8 > -1) {
-            self->sprite_10 = t->owner_0c->masters_74[t->type_08->master_1f8]->sprite_18;
+        if (t->type_08->type_04 == 0x50 && t->type_08->cls_16 != 0x27 && t->type_08->f1f8 > -1) {
+            self->sprite_10 = t->owner_0c->masters_74[t->type_08->f1f8]->sprite_18;
             master = 1;
         }
         unsigned char saved = g_7407cc;
@@ -157,12 +144,12 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         self->SetColor_52ADE0(self->target_a8->M_52AE00());
         T6205D0Target* tg = self->target_a8;
         self->civ_ac = tg->owner_0c->civ_158;
-        self->b_c4 = tg->type_08->b_96;
+        self->b_c4 = tg->type_08->minimap_mode_96;
         if (self->b_c4 == 3)
-            self->color_c5 = tg->type_08->b_98;
+            self->color_c5 = tg->type_08->minimap_color_98;
         else
             self->color_c5 = tg->owner_0c->civ_158->color_1c;
-        if (self->type_b0->kind_04 >= 0x32)
+        if (self->type_b0->type_04 >= 0x32)
             self->radius_c6 = tg->b_160;
         if (tg->state_48 >= 7) {
             self->target_a8 = 0;
@@ -212,7 +199,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     sub_4BE980(fd, &self->b_c4, 1);
     sub_4BE980(fd, &self->color_c5, 4);
     sub_4BE980(fd, &v, 4);
-    self->type_b0 = (T6205D0Type*)v;
+    self->type_b0 = (C_vt62B0A8*)v;
     sub_4BE980(fd, &self->owner_b4, 4);
     if (g_6611fc >= 7.06f)
         sub_4BE980(fd, &self->mask_c0, 4);
@@ -440,8 +427,8 @@ void C_vt6205D0::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0
         group_c8 = t->id_04;
         sprite_10 = t->sprite_10;
         char master = 0;
-        if (t->type_08->kind_04 == 0x50 && t->type_08->id_16 != 0x27 && t->type_08->master_1f8 > -1) {
-            sprite_10 = t->owner_0c->masters_74[t->type_08->master_1f8]->sprite_18;
+        if (t->type_08->type_04 == 0x50 && t->type_08->cls_16 != 0x27 && t->type_08->f1f8 > -1) {
+            sprite_10 = t->owner_0c->masters_74[t->type_08->f1f8]->sprite_18;
             master = 1;
         }
         unsigned char saved = g_7407cc;
@@ -458,15 +445,15 @@ void C_vt6205D0::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0
         SetColor_52ADE0(target_a8->M_52AE00());
         T6205D0Target* tg = target_a8;
         civ_ac = tg->owner_0c->civ_158;
-        b_c4 = tg->type_08->b_96;
+        b_c4 = tg->type_08->minimap_mode_96;
         if (b_c4 == 3)
-            color_c5 = tg->type_08->b_98;
+            color_c5 = tg->type_08->minimap_color_98;
         else
             color_c5 = tg->owner_0c->civ_158->color_1c;
         vis_b8 = &g_77227C[(int)y][(int)x];
         seen_bc = 0;
         mask_c0 = 0;
-        if (type_b0->kind_04 >= 0x32)
+        if (type_b0->type_04 >= 0x32)
             radius_c6 = tg->b_160;
         if (tg->state_48 >= 7) {
             target_a8 = 0;
@@ -560,7 +547,7 @@ void C_vt6205D0::Relink_45D580()
     if (m >= 0) {
         T6205D0Player* p = owner_0c->world_8c->players_4c[owner_b4];
         if (m < p->master_count_70) {
-            type_b0 = (T6205D0Type*)p->masters_74[m];
+            type_b0 = (C_vt62B0A8*)p->masters_74[m];
             return;
         }
     }

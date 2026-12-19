@@ -229,7 +229,7 @@ void C_diam_map::DrawObjects_5C3730()
         if (obj) {
             switch (mode_170) {
             case 2:
-                switch (obj->master_08->type_16) {
+                switch (obj->master_08->cls_16) {
                 case 8:
                     DrawObj_5C4880(obj, g_65DD16, g_65DD16, 1);
                     break;
@@ -248,7 +248,7 @@ void C_diam_map::DrawObjects_5C3730()
                 }
                 break;
             case 0:
-                switch (obj->master_08->type_16) {
+                switch (obj->master_08->cls_16) {
                 case 7: case 9: case 0xa: case 0x3a:
                     DrawObj_5C4880(obj, g_65DD18, g_65DD18, 1);
                     break;
@@ -362,7 +362,7 @@ void C_diam_map::DrawObjects_5C3730()
                         DrawObj_5C4880(obj, player->color_158->color_1c, player->color_158->color_1c, 0);
                         break;
                     }
-                    switch (obj->master_08->type_16) {
+                    switch (obj->master_08->cls_16) {
                     case 2: case 4: case 0x15:
                         if (obj->V164() && blink_17c)
                             DrawObj_5C4880(obj, player->color_158->color_1c, player->color_158->color_1c, 0);
@@ -381,26 +381,26 @@ void C_diam_map::DrawObjects_5C3730()
                 if (world_f8->players_4c[pidx]->team_9c == player_fc->team_9c) {
                     if (obj->master_08->id_10 == 0x7d)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
-                    DmMaster* m = obj->master_08;
-                    if (m->type_16 == 0x14)
+                    C_vt62B0A8* m = obj->master_08;
+                    if (m->cls_16 == 0x14)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
-                    else if (m->kind_04 == 0x50 && (m->flags_200 & 1) && obj->sub_24
+                    else if (m->type_04 == 0x50 && (m->f200 & 1) && obj->sub_24
                              && obj->sub_24->count_04 > 0
                              && obj->sub_24->Collect_49AEB0(-1, -1, 2, -1, -1, -1, -1, 4, 0) > 0)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
-                    if (obj->master_08->class_97 == 4)
+                    if (obj->master_08->interface_kind_97 == 4)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
                 } else if (r1c) {
                     if (obj->master_08->id_10 == 0x7d)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
-                    if (obj->master_08->class_97 == 4) {
+                    if (obj->master_08->interface_kind_97 == 4) {
                         if (obj->V150() == 0xc)
                             DrawObj_5C4880(obj, colorB + 3, colorA + 3, 0);
                         else
                             DrawObj_5C4880(obj, colorB, colorA, 0);
                     }
                 } else if (r18 || r20) {
-                    if (obj->master_08->class_97 == 4)
+                    if (obj->master_08->interface_kind_97 == 4)
                         DrawObj_5C4880(obj, colorB, colorA, 0);
                 }
             }
@@ -418,7 +418,7 @@ void C_diam_map::DrawObjects_5C3730()
             if (obj) {
                 DrawObj_5C4880(obj, 0xff, 0xff, 0);
                 n++;
-                unsigned char c = obj->master_08->class_97;
+                unsigned char c = obj->master_08->interface_kind_97;
                 if ((c == 10 || c == 2) && obj->target_1fc)
                     DrawX_5C41F0((int)obj->tx_200, (int)obj->ty_204, 0xff, 2);
             }
@@ -432,7 +432,7 @@ void C_diam_map::DrawObjects_5C3730()
     for (i = 0; i < count; i++) {
         DmObj* obj = items[i];
         if (obj && obj->V104() && mode_170 != 2 && mode_170 != 3)
-            DrawObj_5C4880(obj, obj->master_08->color_98, obj->master_08->color_98, 0);
+            DrawObj_5C4880(obj, obj->master_08->minimap_color_98, obj->master_08->minimap_color_98, 0);
     }
 
     pass_160 = 100;
@@ -462,7 +462,7 @@ MATCH_FUNC(0x5C40B0)
 void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj)
 {
 #ifndef MATCHED_NATIVE
-    if (obj->object_state_48 == 0 && obj->master_08->kind_04 == 0x50 && obj->f218 == 0.0f) {
+    if (obj->object_state_48 == 0 && obj->master_08->type_04 == 0x50 && obj->f218 == 0.0f) {
         if (!obj->owner_0c->V1C(((DmPlayer*)g_6645c4->CurrentPlayer_41F840())->team_9c))
             return;
         if (!((DmPlayer*)g_6645c4->CurrentPlayer_41F840())->V1C(obj->owner_0c->team_9c))
@@ -587,8 +587,8 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
                         DmTile* t = &rows[ty][tx];
                         for (int k = 0; k < t->obj_count_0d; k++) {
                             DmObj* o = t->objs_14[k];
-                            if (o->master_08->kind_96 == 4) {
-                                c = o->master_08->color_98;
+                            if (o->master_08->minimap_mode_96 == 4) {
+                                c = o->master_08->minimap_color_98;
                                 break;
                             }
                         }
@@ -743,7 +743,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
             else if (vis != 0xf) {
                 if (0x80 != vis)
                     return;
-                if (!obj->master_08->show_fogged_6d)
+                if (!obj->master_08->fog_visibility_6d)
                     return;
             }
         }
@@ -764,7 +764,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
             color = 0xff;
         }
     } else {
-        kind = obj->master_08->kind_96;
+        kind = obj->master_08->minimap_mode_96;
         color = kind == 3 && !flag ? world_f8->players_4c[obj->owner_0c->team_9c]->color_158->color_1c_i : c1;
     }
     switch (kind) {
@@ -785,7 +785,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
         }
         if (mode_170 == 3 && obj->master_08->id_10 == 0x59)
             ((DmSelfVt*)this)->Plot_104(px, py, color, 2, obj);
-        if (mode_170 && obj->master_08->type_16 == 5)
+        if (mode_170 && obj->master_08->cls_16 == 5)
             ((DmSelfVt*)this)->Plot_104(px, py, color, 2, obj);
         break;
     case 2:

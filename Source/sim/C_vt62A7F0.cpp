@@ -77,7 +77,7 @@ C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(S62AUnit* a, int b) : C_cluster_411D20((int
         types_160[37] = 0x31;
         types_160[38] = 0x2a;
     }
-    if (!a->owner_0c->F_48F970() && a->type_08->class_16 != 0x36 && a->type_08->class_16 != 0x33
+    if (!a->owner_0c->F_48F970() && a->type_08->cls_16 != 0x36 && a->type_08->cls_16 != 0x33
         && a->type_08->id_10 != 0x117 && a->type_08->id_10 != 0x21e)
         f169 = 1;
     else
@@ -96,7 +96,7 @@ int C_vt62A7F0::CanTarget_588FC0(S62AUnit* o)
 {
     if (!o)
         return 0;
-    short c = o->type_08->class_16;
+    short c = o->type_08->cls_16;
     if (c == 1 || c == 0x2a)
         return 0;
     if (!o->owner_0c->id_9c)
@@ -124,23 +124,23 @@ int C_vt62A7F0::CanTarget_588FC0(S62AUnit* o)
     S62AUnit* u = (S62AUnit*)unit_04;
     if (!u->owner_0c->id_9c)
         return 0;
-    if (o->type_08->f04 == 0x50 && o->f21d)
+    if (o->type_08->type_04 == 0x50 && o->f21d)
         return 0;
     if (u->f48 < 2)
         return 0;
-    if (u->type_08->class_16 == 0x33 && !u->owner_0c->F_48F970())
+    if (u->type_08->cls_16 == 0x33 && !u->owner_0c->F_48F970())
         return 0;
     T61CE24Action* a = ((S62AUnit*)unit_04)->actions_130->Cur_406170();
     if (a && (a->type_04 == 0x7d || a->type_04 == 0x7c))
         return 0;
     int uid = ((S62AUnit*)unit_04)->type_08->id_10;
-    int oc = o->type_08->class_16;
+    int oc = o->type_08->cls_16;
     if (uid == 0x1a6 || uid == 0x23 || uid == 0x224) {
         if (oc == 3 || oc == 0x1b || oc == 0x27 || oc == 0x31 || oc == 0x34)
             return 1;
         return 0;
     }
-    short uc = ((S62AUnit*)unit_04)->type_08->class_16;
+    short uc = ((S62AUnit*)unit_04)->type_08->cls_16;
     if (uc != 0x36 && uc != 0x33)
         return 1;
     if (oc == 3 || oc == 0x1b || oc == 0x27 || oc == 0x31 || oc == 0x34 || oc == 0x36 || oc == 0x33)
@@ -210,7 +210,7 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
         }
         return 2;
     case 0x1f4:
-        if (((S62AUnit*)unit_04)->type_08->class_16 != 0x33 || !((S62AUnit*)unit_04)->owner_0c->F_48F970())
+        if (((S62AUnit*)unit_04)->type_08->cls_16 != 0x33 || !((S62AUnit*)unit_04)->owner_0c->F_48F970())
             break;
         NotifyGroup_413580((S413Note*)n);
         if (n->p2_10 <= 0) {

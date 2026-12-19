@@ -576,14 +576,7 @@ struct DiamMapOwner {
     char pad_00[0x9c];
     int index_9c;                 // +0x9C player number
 };
-struct DiamMapMaster {
-    char pad_00[0x6d];
-    unsigned char show_fogged_6d; // +0x6D drawn when only explored
-    char pad_6e[0x96 - 0x6e];
-    unsigned char mode_96;        // +0x96 minimap mode (1 / 2 / 3 = own colour)
-    char pad_97;
-    unsigned char color_98;       // +0x98 minimap colour (mode 3)
-};
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 class DiamMapObj {
 public:
     virtual void v00();
@@ -653,7 +646,7 @@ public:
     virtual void v40();
     virtual char Selected_104();  // +0x104
     int pad_04;
-    DiamMapMaster* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     DiamMapOwner* owner_0c;       // +0x0C
     char pad_10[0x1c - 0x10];
     void* tile_1c;                // +0x1C (placed on the map)
@@ -767,8 +760,8 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
                         if (nt->nobj_0d) {
                             for (int k = 0; k < nt->nobj_0d; k++) {
                                 DiamMapObj* o = nt->objs_14[k];
-                                if (o->master_08->mode_96 == 4) {
-                                    c = o->master_08->color_98;
+                                if (o->master_08->minimap_mode_96 == 4) {
+                                    c = o->master_08->minimap_color_98;
                                     break;
                                 }
                             }
@@ -945,7 +938,7 @@ void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsign
             else if (vis != 0xf) {
                 if (vis != 0x80)
                     return;
-                if (!obj->master_08->show_fogged_6d)
+                if (!obj->master_08->fog_visibility_6d)
                     return;
             }
         }
@@ -966,10 +959,10 @@ void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsign
             color2 = color;
         }
     } else {
-        DiamMapMaster* ms = obj->master_08;
-        mode = ms->mode_96;
+        C_vt621200* ms = obj->master_08;
+        mode = ms->minimap_mode_96;
         if (mode == 3)
-            color = ms->color_98;
+            color = ms->minimap_color_98;
         else
             color = c1;
         color2 = c2;

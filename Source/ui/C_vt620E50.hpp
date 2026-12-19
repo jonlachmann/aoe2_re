@@ -30,7 +30,7 @@ public:
     short pad132;
     float max_range_134;             // +0x134
     float blast_width_138;             // +0x138
-    char blast_level_13c;              // +0x13c
+    unsigned char blast_level_13c;             // +0x13c
     char pad13d[3];
     float reload_time_140;             // +0x140
     short projectile_144;             // +0x144

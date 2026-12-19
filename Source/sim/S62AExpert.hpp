@@ -10,8 +10,9 @@
 class T4058C0Target;   // app/C_vt61CE24.hpp (unit action list)
 class Vector3;         // app/C_vt61CE24.hpp
 struct S62ANote { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct S62AType { char pad_00[4]; unsigned char f04; char pad_05[0x10 - 5]; short id_10; char pad_12[4]; short class_16; char pad_18[0x94 - 0x18]; unsigned char f94; };   // +0x16 unit class
-struct S62AObj { char pad_00[8]; S62AType* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
+// +0x16 unit class
+struct S62AObj { char pad_00[8]; C_vt621200* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
 class S62ATerrain { public: unsigned char Terrain_481740(short x, short y); char pad_00[8]; int w_8; int h_c; };
 class S62AWorld { public: S62AObj* Get_5EA420(int id); char pad_00[0x34]; S62ATerrain* map_34; };
 class S62AMap { public: char Get_5DDB50(int x, int y); };   // terrain map
@@ -77,7 +78,7 @@ public:
     float Dist_52B460(S62AUnit* o);
     float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
-    S62AType* type_08;               // +0x08
+    C_vt621200* type_08;               // +0x08
     S62APlayer* owner_0c;            // +0x0C
     char pad_10[0x24 - 0x10];
     struct S62AList* list_24;        // +0x24 group members

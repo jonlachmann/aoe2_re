@@ -2202,7 +2202,7 @@ void C_view::Preview_5D5210()
                     int n = t->num_objs;
                     for (k = 0; k < n; k++) {
                         ViewObject* o = t->objs[k];
-                        if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 0)) || o->f8->f16 == 0x27) {
+                        if ((o->f8->cls_16 == 0x1b && (o->f35 == 2 || o->f35 == 0)) || o->f8->cls_16 == 0x27) {
                             cnt0++;
                             break;
                         }
@@ -2231,7 +2231,7 @@ void C_view::Preview_5D5210()
                     int n = t->num_objs;
                     for (k = 0; k < n; k++) {
                         ViewObject* o = t->objs[k];
-                        if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 1)) || o->f8->f16 == 0x27) {
+                        if ((o->f8->cls_16 == 0x1b && (o->f35 == 2 || o->f35 == 1)) || o->f8->cls_16 == 0x27) {
                             cnt1++;
                             break;
                         }
@@ -2264,7 +2264,7 @@ void C_view::Preview_5D5210()
                 int n = t->num_objs;
                 for (k = 0; k < n; k++) {
                     ViewObject* o = t->objs[k];
-                    if ((o->f8->f16 == 0x1b && (o->f35 == 2 || 4 == o->f35)) || o->f8->f16 == 0x27) {
+                    if ((o->f8->cls_16 == 0x1b && (o->f35 == 2 || 4 == o->f35)) || o->f8->cls_16 == 0x27) {
                         cnt2++;
                         break;
                     }
@@ -2298,7 +2298,7 @@ void C_view::Preview_5D5210()
                 int n = t->num_objs;
                 for (k = 0; k < n; k++) {
                     ViewObject* o = t->objs[k];
-                    if ((o->f8->f16 == 0x1b && (o->f35 == 2 || o->f35 == 4)) || o->f8->f16 == 0x27) {
+                    if ((o->f8->cls_16 == 0x1b && (o->f35 == 2 || o->f35 == 4)) || o->f8->cls_16 == 0x27) {
                         cnt3++;
                         break;
                     }
@@ -2468,11 +2468,11 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
         obj = table_108->objs[g_771f08[i].id];
         if (obj == 0 || obj->f48 >= 7)
             continue;
-        if (obj->f8->f4 == 0x50 && obj->f1c4 != 0)
+        if (obj->f8->type_04 == 0x50 && obj->f1c4 != 0)
             obj = (ViewObject*)obj->f1c4;
         if (first) {
             if (world->sel_1a4 != 0 &&
-                (world->sel_1a4->owner_0c != world || world->Level_4ADD10() != obj->f8->f95))
+                (world->sel_1a4->owner_0c != world || world->Level_4ADD10() != obj->f8->interaction_mode_95))
                 world->Unsel_4AD800();
             first = 0;
         }
@@ -2491,7 +2491,7 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
             if (g_771f08[i].id < 0)
                 continue;
             obj = table_108->objs[g_771f08[i].id];
-            if (obj == 0 || obj->f48 >= 7 || obj->f8->f95 < 2)
+            if (obj == 0 || obj->f48 >= 7 || obj->f8->interaction_mode_95 < 2)
                 continue;
             if (map->f8ecd == 0 && ((ViewVt*)this)->IsLocal_f4(obj) == 0 &&
                 world->vis->Get_5DDB50((int)obj->f38, (int)obj->f3c) != 0xf)
@@ -2505,10 +2505,10 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
             }
         }
         if (best != 0) {
-            if (best->f8->f4 == 0x50 && best->f1c4 != 0)
+            if (best->f8->type_04 == 0x50 && best->f1c4 != 0)
                 best = (ViewObject*)best->f1c4;
             if (world->sel_1a4 != 0 &&
-                (world->sel_1a4->owner_0c != world || world->Level_4ADD10() != best->f8->f95))
+                (world->sel_1a4->owner_0c != world || world->Level_4ADD10() != best->f8->interaction_mode_95))
                 world->Unsel_4AD800();
             if (world->Sel_4AD680(best, 0))
                 return 1;
@@ -2522,7 +2522,7 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
 MATCH_FUNC(0x5D5F30)
 int C_view::Cursor_5D5F30(ViewObject* obj, int mode)
 {
-    unsigned char cls = obj->f8->f95;
+    unsigned char cls = obj->f8->interaction_mode_95;
     int sel;
     if (highlight_on_350 && highlight_id_354 == obj->id_04)
         sel = 1;
@@ -2789,7 +2789,7 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
                                 *out_obj = best;
                                 return 0x34;
                             }
-                            if (best == 0 || obj->f8->f95 >= best->f8->f95 ||
+                            if (best == 0 || obj->f8->interaction_mode_95 >= best->f8->interaction_mode_95 ||
                                 (best == prev && obj != prev)) {
                                 best = obj;
                                 *out_x = obj->f38;
@@ -3761,7 +3761,7 @@ int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int p
             if (obj == 0)
                 continue;
             if ((player == -1 || obj->owner_0c->f9c == player) && obj->f48 == 2 &&
-                obj->f8->f95 >= min_level) {
+                obj->f8->interaction_mode_95 >= min_level) {
                 if (count > 0) {
                     for (int k = 0; k < count; k++) {
                         if (g_771f08[k].id == id) {
@@ -3930,9 +3930,9 @@ ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, sh
         ViewObject* o = tile->objs[i];
         if (o->f48 >= 7)
             continue;
-        if (flag && !o->f8->f6d)
+        if (flag && !o->f8->fog_visibility_6d)
             continue;
-        if (o->f8->f95 < mode2)
+        if (o->f8->interaction_mode_95 < mode2)
             continue;
         if (mode == 0x2b || mode == 0x2c) {
             if (o->owner_0c != world)
@@ -3955,7 +3955,7 @@ ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, sh
         } else if (found) {
             if (o->owner_0c != world && found->owner_0c == world)
                 continue;
-            if (o->f8->f95 < found->f8->f95)
+            if (o->f8->interaction_mode_95 < found->f8->interaction_mode_95)
                 continue;
         }
         found = o;
@@ -5046,7 +5046,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
     for (i = 0; i < count; i++) {
         if (g_771f08[i].id >= 0) {
             obj = this->table_108->objs[g_771f08[i].id];
-            if (obj != 0 && obj->f8->f4 == 0x50 && obj->f1c4 != 0)
+            if (obj != 0 && obj->f8->type_04 == 0x50 && obj->f1c4 != 0)
                 g_771f08[i].id = obj->f1c4->f4;
         }
     }
@@ -5056,7 +5056,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
     for (i = count - 1; i >= 0; i--) {
         if (g_771f08[i].id >= 0 &&
             (obj = this->table_108->objs[g_771f08[j].id]) != 0 &&
-            obj->f8->f16 == 0xf) {
+            obj->f8->cls_16 == 0xf) {
             memcpy(&list[j], &g_771f08[i], sizeof(ViewPick));
             j++;
         } else {
@@ -5074,7 +5074,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         for (i = 0; i < count; i++) {
             scores[i] = 0;
             if (list[i].id >= 0 && (obj = this->table_108->objs[list[i].id]) != 0 &&
-                obj->f48 < 7 && obj->f8->f95 >= level) {
+                obj->f48 < 7 && obj->f8->interaction_mode_95 >= level) {
                 if (any != 0 || this->map->f8ecd != 0 ||
                     ((ViewVt*)this)->IsLocal_f4(obj) != 0 ||
                     ((ViewObjVt*)obj)->Kind_fc(this->world) == 0xf) {
@@ -5102,7 +5102,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         best = 0;
         for (i = 0; i < count; i++) {
             if (list[i].id >= 0 && (obj = this->table_108->objs[list[i].id]) != 0 &&
-                obj->f48 < 7 && obj->f8->f95 >= level &&
+                obj->f48 < 7 && obj->f8->interaction_mode_95 >= level &&
                 ((ViewVt*)this)->Score_f8(obj, list[i].level) > 0) {
                 if (any != 0 || this->map->f8ecd != 0 ||
                     ((ViewVt*)this)->IsLocal_f4(obj) != 0 ||

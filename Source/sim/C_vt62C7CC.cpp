@@ -27,24 +27,11 @@ C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 
 // C_vt62C7CC (main view, derives the 0x62D080 game view) slot overrides: one
 // local view. Slots 8 (+0x20 set redraw), 63 (+0xFC), +0x10C world, +0x110 map.
-struct G62C7CCType {
-    char pad0[4];
-    unsigned char f4;             // +0x04 master type (0x50 building)
-    char pad5[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad12[0x95 - 0x12];
-    unsigned char f95;            // +0x95
-    char pad96;
-    unsigned char f97;            // +0x97
-    char pad98[0x134 - 0x98];
-    float range_134;              // +0x134 max range
-    char pad138[0x158 - 0x138];
-    float min_158;                // +0x158 min range
-};
+#include "ui/C_vt620E50.hpp"   // folded: G62C7CCType
 struct G62C7CCObj {
     char pad0[4];
     int id_4;                     // +0x04
-    G62C7CCType* type_8;          // +0x08
+    C_vt620E50* type_8;          // +0x08
     char padc[0x36 - 0xc];
     unsigned char f36;            // +0x36
     char pad37;
@@ -275,14 +262,14 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             Snap_5E2690(&pick);
             for (int i = 0; i < world_10c->count_24c; i++) {
                 obj = world_10c->sel_1a8[i];
-                if (obj && obj->type_8->f4 >= 0x46 && ((C_vt61CE24*)obj)->AI_52BDA0()) {
-                    G62C7CCType* t = obj->type_8;
+                if (obj && obj->type_8->type_04 >= 0x46 && ((C_vt61CE24*)obj)->AI_52BDA0()) {
+                    C_vt620E50* t = obj->type_8;
                     float dist = ((C_vt61CE24*)obj)->Dist_52B510(pick.x, pick.y, 0);
-                    if (dist < t->min_158) {
+                    if (dist < t->min_range_158) {
                         g_6645c4->slot_017(0xbfb, world_10c->id_9c);
                         break;
                     }
-                    if (dist > t->range_134 && (float)((C_vt61CE24*)obj)->Get_48E2D0() == 0.0f) {
+                    if (dist > t->max_range_134 && (float)((C_vt61CE24*)obj)->Get_48E2D0() == 0.0f) {
                         g_6645c4->slot_017(0xbfc, world_10c->id_9c);
                         break;
                     }
@@ -330,7 +317,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, -1, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F500(obj)) {
                 int id = obj->id_4;
-                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -345,7 +332,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, 0x6a, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F2A0(obj)) {
                 int id = obj->id_4;
-                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -359,7 +346,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 3, 0, 0, 0, 0);
             if (obj) {
-                if (obj->type_8->f4 == 0x50 && obj->f1c4)
+                if (obj->type_8->type_04 == 0x50 && obj->f1c4)
                     obj = obj->f1c4;
                 if (world_10c->Cmd_59F400(obj))
                     Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
@@ -439,7 +426,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, 0xd, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_E4(obj)) {
                 int id = obj->id_4;
-                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -454,7 +441,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, 2, 1, 0, 0, 0);
             if (obj && world_10c->Cmd_E8(obj)) {
                 int id = obj->id_4;
-                if (obj->type_8->f4 == 0x50 && (obj = obj->f1c4) != 0)
+                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
                     id = obj->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -529,7 +516,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 if (!obj && alt2)
                     obj = Find_130(x, y, &hit, -1, 0, alt2, (void*)world_10c->f1a4, 1);
                 if (obj) {
-                    if (obj->type_8->f4 == 0x50 && obj->f1c4)
+                    if (obj->type_8->type_04 == 0x50 && obj->f1c4)
                         obj = obj->f1c4;
                 } else {
                     int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
@@ -538,7 +525,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         for (int i = 0; i < cnt; i++) {
                             int id = g_771f08[i].id;
                             G62C7CCObj* o = map_108->Find_5EA420(id);
-                            if (o && o->type_8->f4 == 0x50 && o->f1c4)
+                            if (o && o->type_8->type_04 == 0x50 && o->f1c4)
                                 id = o->f1c4->id_4;
                             if (id == selId) {
                                 if (g_771f08[i].level == 1 || g_771f08[i].level == 2)
@@ -1276,11 +1263,11 @@ int C_vt62C7CC::Slot61_5C7C90(G62C7CCObj* o)
 MATCH_FUNC(0x5C7CE0)
 int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
 {
-    G62C7CCType* t = o->type_8;
+    C_vt620E50* t = o->type_8;
     short id = t->id_10;
     if (id == 0x32 || id == 0x165)
         return 2;
-    unsigned char cls = t->f95;
+    unsigned char cls = t->interaction_mode_95;
     if (id == 0x4f || id == 0xea || id == 0xeb || id == 0xec)
         cls = 3;
     int r = 0;
@@ -1289,9 +1276,9 @@ int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
         if (m == 1 || m == 2)
             r = 5;
         else if (m == 3) {
-            if (t->f97 != 7)
+            if (t->interface_kind_97 != 7)
                 r = 4;
-        } else if (t->f97 != 7)
+        } else if (t->interface_kind_97 != 7)
             r = 3;
         break;
     case 3:

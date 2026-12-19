@@ -24,22 +24,11 @@ public:
 // record; item vtable +0x0C/+0x10/+0x54/+0x58 are the per-type notifiers.
 struct S622368Obj;
 class S622368Owner;
-struct S622368Rec {
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short f16;                    // +0x16
-    char pad_18[0x2c - 0x18];
-    float r_2C;                   // +0x2C
-    char pad_30[0x95 - 0x30];
-    unsigned char b95;            // +0x95
-    char pad_96;
-    unsigned char b97;            // +0x97 class
-};
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 struct S622368Ent {
     char pad_00[4];
     int id_4;                     // +0x04
-    S622368Rec* rec_8;            // +0x08 type record (0x4AE030 reads +0x2C)
+    C_vt621200* rec_8;            // +0x08 type record (0x4AE030 reads +0x2C)
     S622368Owner* owner_c;        // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;                    // +0x38

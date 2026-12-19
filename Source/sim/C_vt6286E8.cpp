@@ -168,7 +168,7 @@ public:
     virtual void u35c();
     virtual void Refresh_360();  // +0x360
     int id_04;                    // +0x04
-    class T541A80Master* master_08; // +0x08
+    class C_vt62B0A8* master_08; // +0x08
     class T541A80Player* owner_0c;  // +0x0C
     char pad_10[0x20 - 0x10];
     void* f20;                    // +0x20 holder
@@ -187,17 +187,7 @@ public:
     float Dist_52B460(T5429A0Unit* o); // 0x52B460 (C_vt627094)
 };
 // local view kept: the unit type / player / world slots 0x541A80 reads have no shared typed header.
-class T541A80Master {
-public:
-    char pad_00[4];
-    unsigned char kind_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[0x84 - 0x12];
-    short f84;                    // +0x84 carry capacity
-    char pad_86[0x20e - 0x86];
-    unsigned char f20e[6];        // +0x20E
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 #include "types/engine-late/C_cluster_5EA420.h"
 class T541A80Player {
 public:
@@ -258,7 +248,7 @@ void C_vt6286E8::Activate_541440(char a)
         T5429A0Unit* o = (T5429A0Unit*)target_10;
         if (o) {
             T5429A0Unit* p = o;
-            if (o->master_08->kind_04 == 0x50 && o->f1c4)
+            if (o->master_08->type_04 == 0x50 && o->f1c4)
                 p = o->f1c4;
             int id = -1;
             switch (res) {
@@ -569,7 +559,7 @@ char C_vt6286E8::Update_541A80()
             timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->dt_a8;
             if (timer_2C >= 0.0f) {
                 T5429A0Unit* t = (T5429A0Unit*)target_10;
-                T541A80Master* m = t->master_08;
+                C_vt62B0A8* m = t->master_08;
                 float amt = (float)(rand_5FCA45() % 15) + 10.0f;
                 if (amt < 10.0f)
                     amt = 10.0f;
@@ -606,7 +596,7 @@ char C_vt6286E8::Update_541A80()
             T5429A0Unit* u = (T5429A0Unit*)actor_08;
             short res = t->res_4c;
             char got = 0;
-            float cap = (float)u->master_08->f84;
+            float cap = (float)u->master_08->resource_capacity_84;
             short g;
             int i;
             if (res == 0xc) {

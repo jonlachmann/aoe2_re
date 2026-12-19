@@ -8,7 +8,7 @@ class T6205D0Sprite;   // gfx/C_vt6205D0.cpp
 struct T6205D0Civ;   // gfx/C_vt6205D0.cpp
 struct T6205D0Player;   // gfx/C_vt6205D0.cpp
 struct T6205D0Target;   // gfx/C_vt6205D0.cpp
-struct T6205D0Type;   // gfx/C_vt6205D0.cpp
+class C_vt62B0A8;   // gfx/C_vt6205D0.cpp
 
 class C_vt6205D0 {
 public:
@@ -39,7 +39,7 @@ public:
     char pad_4f[0xa8 - 0x4f];
     T6205D0Target* target_a8;     // +0xA8
     T6205D0Civ* civ_ac;           // +0xAC
-    T6205D0Type* type_b0;         // +0xB0 target's type
+    C_vt62B0A8* type_b0;         // +0xB0 target's type
     int owner_b4;                 // +0xB4 target's owner id
     int* vis_b8;                  // +0xB8 own cell in g_77227C
     int seen_bc;                  // +0xBC last visibility seen

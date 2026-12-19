@@ -1850,11 +1850,11 @@ char C_vt6213C0::Copy_47F3F0(int x0, int y0, int x1, int y1)
             if (TLIST(y, x)->count > 0) {
                 for (int j = 0; j < TLIST(y, x)->count; j++) {
                     M6213Unit* u = TLIST(y, x)->items[j];
-                    *(int*)&COPY_8EF8->objs[k].id = u->type->f10;
+                    *(int*)&COPY_8EF8->objs[k].id = u->type->id_10;
                     COPY_8EF8->objs[k].owner = u->owner->f9c;
                     COPY_8EF8->objs[k].x = u->x_38 - x0;
                     COPY_8EF8->objs[k].y = u->y_3c - y0;
-                    if (u->type->cls > 0x1e)
+                    if (u->type->type_04 > 0x1e)
                         COPY_8EF8->objs[k].angle = *(float*)((char*)u + 0xb8);
                     else
                         COPY_8EF8->objs[k].angle = 0;
@@ -2526,7 +2526,7 @@ M6213Unit* C_vt6213C0::Nearest_4829F0(M6213List* list, int id, float x, float y,
     float bd = -1.0f;
     for (int i = 0; i < list->count; i++) {
         M6213Unit* u = list->items[i];
-        if (u->type->f10 != id)
+        if (u->type->id_10 != id)
             continue;
         if (checkOwner && u->f48 != owner)
             continue;
@@ -2551,7 +2551,7 @@ MATCH_FUNC(0x482B60)
 M6213Unit* C_vt6213C0::Find_482B60(M6213List* list, int id)
 {
     for (int i = 0; i < list->count; i++)
-        if (list->items[i]->type->id == id)
+        if (list->items[i]->type->cls_16 == id)
             return list->items[i];
     return 0;
 }
@@ -2630,7 +2630,7 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
         char lit = 0;
         char fog = 0;
         char shade = 0;
-        if (mode != 15 && u->type->cls >= 0x32 && u->f160) {
+        if (mode != 15 && u->type->type_04 >= 0x32 && u->f160) {
             if (u->mask & g_772210) {
                 lit = 1;
                 shade = 1;
@@ -2639,12 +2639,12 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
                 shade = 1;
             }
         }
-        if (u->type->id == 0x22) {
+        if (u->type->cls_16 == 0x22) {
             lit = 1;
             shade = 1;
         }
         M6213Player* p = u->owner;
-        int kind = u->type->kind;
+        int kind = u->type->fog_visibility_6d;
         if (shade && mode == 0)
             surf->Prep_5DC550(0, 0x28);
         if ((mode == 15 || lit) && kind != 3) {

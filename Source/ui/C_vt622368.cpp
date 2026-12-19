@@ -1236,7 +1236,7 @@ int C_vt622368::HasId16_4ADBC0(short id)
         S622368Ent* s = (S622368Ent*)ADDR(sel_list_1a8[j]);
         if (s) {
             n++;
-            if (s->rec_8->f16 == id)
+            if (s->rec_8->cls_16 == id)
                 return 1;
         }
     }
@@ -1252,7 +1252,7 @@ int C_vt622368::HasClass_4ADC10(unsigned char c)
             break;
         S622368Ent* s = (S622368Ent*)ADDR(sel_list_1a8[j]);
         if (s) {
-            if (s->rec_8->b97 == c)
+            if (s->rec_8->interface_kind_97 == c)
                 return 1;
             n++;
         }
@@ -1288,9 +1288,9 @@ unsigned char C_vt622368::CommonClass_4ADCB0()
             break;
         S622368Ent* s = (S622368Ent*)ADDR(sel_list_1a8[j]);
         if (s) {
-            if (n != 0 && s->rec_8->b97 != v)
+            if (n != 0 && s->rec_8->interface_kind_97 != v)
                 return 0;
-            v = s->rec_8->b97;
+            v = s->rec_8->interface_kind_97;
             n++;
         }
     }
@@ -1308,8 +1308,8 @@ unsigned char C_vt622368::MinB95_4ADD10()
             break;
         S622368Ent* s = (S622368Ent*)ADDR(sel_list_1a8[j]);
         if (s) {
-            if (s->rec_8->b95 < m)
-                m = s->rec_8->b95;
+            if (s->rec_8->interaction_mode_95 < m)
+                m = s->rec_8->interaction_mode_95;
             n++;
         }
     }
@@ -1331,7 +1331,7 @@ int C_vt622368::SelectGroupId_4ADAD0(char c)
         if (first) {
             S622368Ent* cur = (S622368Ent*)selected_1a4;
             if (cur) {
-                if ((C_vt622368*)cur->owner_c != this || MinB95_4ADD10() != o->rec_8->b95)
+                if ((C_vt622368*)cur->owner_c != this || MinB95_4ADD10() != o->rec_8->interaction_mode_95)
                     SelectClear_4AD800();
             }
             if (!SelectAdd_4AD680((S622368Item*)o, 1))
@@ -2444,7 +2444,7 @@ bool C_vt622368::CmdWork_4AE030(int a1, int a2, int a3)
                 S622368Ent* u = (S622368Ent*)a1;
                 ((C_vt622368_VT*)this)->s93(player_id, p[1], 0x2bd, u->id_4,
                     u->owner_c->player_id, u->f38, u->f3c, 1.0f,
-                    u->rec_8->r_2C * 0.5f, 0, 0, 0x64);
+                    u->rec_8->line_of_sight_2c * 0.5f, 0, 0, 0x64);
             }
         }
         return true;

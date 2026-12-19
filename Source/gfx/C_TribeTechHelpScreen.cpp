@@ -4244,9 +4244,9 @@ void C_TribeTechHelpScreen::M_459E20(int a1)
     if (player_814 != 0) {
         S622368Ent* sel = (S622368Ent*)((C_vt622368*)player_814)->selected_1a4;
         if (sel != 0) {
-            S622368Rec* rec = sel->rec_8;
+            C_vt621200* rec = sel->rec_8;
             int id = rec->id_10;
-            if (rec->b97 != 2 && rec->b97 != 10) {
+            if (rec->interface_kind_97 != 2 && rec->interface_kind_97 != 10) {
                 for (i = 0; i < rowCount_800; i++) {
                     for (r = 0; r < 5; r++) {
                         for (k = 0; k < 5; k++) {

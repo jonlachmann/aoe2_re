@@ -11,35 +11,7 @@
 class O5AADHit { public: char pad_0[0x2c]; float f2c; };
 class O5AADSub130 { public: O5AADHit* CurrentAction_406170(); };
 class O5AADOrd { public: char pad_0[0x169]; char b169; };
-class O5AADType {
-public:
-    char pad_0[4]; unsigned char b4; char pad_5[3];
-    char* name_8;                 // +0x08
-    short w0c;                    // +0x0C name string id
-    char pad_e[2];
-    short w10; char pad_12[4]; short w16; char pad_18[0x12];
-    short w2a;                    // +0x2A max hit points
-    float f2c;
-    unsigned char b30;            // +0x30
-    char pad_31[3];
-    float f34, f38, f3c;          // +0x34
-    char pad_40[0x14];
-    short w54;                    // +0x54 icon frame
-    char pad_56[0x2e];
-    short w84;                    // +0x84 carry capacity
-    char pad_86[0x11];
-    unsigned char b97;            // +0x97 type class
-    char pad_98[0x1c];
-    unsigned char bb4;            // +0xB4 flags
-    char pad_b5[3];
-    float fb8;
-    char pad_bc[8];
-    float fc4;                    // +0xC4 speed
-    char pad_c8[0x3c];
-    float f104;                   // +0x104 rate
-    char pad_108[0xba];
-    short w1c2;                   // +0x1C2 icon frame offset
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 #include "engine-late/C_visgrid.hpp"
 class O5AADWld { public: char pad_0[0x8ece]; char b8ece; };
 class O5AADObj;
@@ -299,7 +271,7 @@ public:
     virtual void v_368();
     virtual void v_36c(short* a, short* b, short* c, int d, int e);
     int id_04; // 0x4
-    O5AADType* master_08; // 0x8
+    C_vt62B0A8* master_08; // 0x8
     O5AADPlr* owner_0c; // 0xc
     char pad_10[0x20];
     float hp_30; // 0x30
@@ -462,7 +434,7 @@ public:
     unsigned long f860; // 0x860
     char mode_864; // 0x864
     char pad_865[0x3];
-    O5AADType* f868; // 0x868
+    C_vt62B0A8* f868; // 0x868
     char pad_86c[0x4];
     short w870; // 0x870
     char pad_872[0x2];

@@ -17,22 +17,7 @@ public:
 class DmPlayer;
 
 // Shapes seen by draw_objects 0x5C3730 (layout from that body only).
-struct DmMaster {
-    char pad_00[4];
-    unsigned char kind_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short type_16;                // +0x16
-    char pad_18[0x6d - 0x18];
-    unsigned char show_fogged_6d; // +0x6D draw when only explored
-    char pad_6e[0x96 - 0x6e];
-    unsigned char kind_96;        // +0x96 (4 = wall-like: tints the minimap tile)
-    unsigned char class_97;       // +0x97
-    unsigned char color_98;       // +0x98
-    char pad_99[0x200 - 0x99];
-    unsigned char flags_200;      // +0x200
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 
 class DmSub24 {
 public:
@@ -139,7 +124,7 @@ public:
     virtual void Get_408BC0();
     virtual char V164();
     int id_04;                    // +0x04
-    DmMaster* master_08;          // +0x08
+    C_vt62B0A8* master_08;          // +0x08
     DmPlayer* owner_0c;    // +0x0C
     char pad_10[0x1c - 0x10];
     void* tile_1c;              // +0x1C

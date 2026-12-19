@@ -248,15 +248,7 @@ public:
     virtual void s00();
     virtual int Accept_04(T546CC0Obj* o, void* master, T546CC0Obj* t, float x, float y, int a6, int a7, int a8);
 };
-class T546CC0Master {
-public:
-    unsigned char pad_00[4];
-    unsigned char kind_04;        // +0x04
-    char pad_05[0x30 - 0x05];
-    unsigned char room_30;        // +0x30
-    char pad_31[0xf8 - 0x31];
-    T546CC0Garrison* garrison_f8; // +0xF8
-};
+#include "ui/C_vt620C7C.hpp"   // folded: T546CC0Master
 class T546CC0Obj {
 public:
     virtual void o000(); virtual void o004(); virtual void o008(); virtual void o00c(); virtual void o010(); virtual void o014();
@@ -299,7 +291,7 @@ public:
     virtual void o2f4(); virtual void o2f8(); virtual void o2fc(); virtual void o300(); virtual void o304();
     virtual void Garrison_308(T546CC0Obj* t, float x, float y, float a4, int a5, int a6);   // +0x308
     int id_04;                    // +0x04
-    T546CC0Master* master_08;     // +0x08
+    C_vt620C7C* master_08;     // +0x08
     T546CC0Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c;             // +0x38
@@ -339,7 +331,7 @@ char C_vt628B7C::Finish_546CC0()
                 return 1;
             }
             T546CC0Obj* v = (T546CC0Obj*)actor_08;
-            if (v->Count_218() < v->master_08->room_30) {
+            if (v->Count_218() < v->master_08->garrison_capacity_30) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }
@@ -363,8 +355,8 @@ char C_vt628B7C::Finish_546CC0()
         }
     found:
         obj->Show_148(1);
-        if (t && t->master_08->kind_04 == 0x50
-            && obj->master_08->garrison_f8->Accept_04(obj, obj->master_08, t, x, y, 0, 3, 0)) {
+        if (t && t->master_08->type_04 == 0x50
+            && ((T546CC0Garrison*)obj->master_08->actions_F8)->Accept_04(obj, obj->master_08, t, x, y, 0, 3, 0)) {
             obj->Garrison_308(t, x, y, 0, 0, 3);
             return 1;
         }

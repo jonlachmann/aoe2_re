@@ -32,25 +32,12 @@ public:
     float* attributes;   // +0xA8
 };
 
-struct TlMaster62B214 {
-    char pad_00[4];
-    unsigned char type;  // +0x04
-    char pad_05[0xb];
-    short id;            // +0x10
-    char pad_12[4];
-    short object_group;  // +0x16
-    char pad_18[0x12];
-    short hp;            // +0x2A
-    char pad_2c[4];
-    unsigned char f30;   // +0x30
-    char pad_31[0x1cf];
-    unsigned char f200;  // +0x200
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 
 class TlUnit62B214 {
 public:
     char pad_04[4];
-    TlMaster62B214* master;  // +0x08
+    C_vt62B0A8* master;  // +0x08
     TlPlayer62B214* owner;   // +0x0C
     char pad_10[0x20];
     float hp;                // +0x30
@@ -111,9 +98,9 @@ public:
     TlTask62B214** list;   // +0x04
     short count;           // +0x08
 
-    TlTask62B214* Find_58A3C0(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
+    TlTask62B214* Find_58A3C0(TlUnit62B214* actor, C_vt62B0A8* master, TlUnit62B214* target,
                               int a4, int a5, int a6, short action, int a8);
-    TlTask62B214* GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
+    TlTask62B214* GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master, TlUnit62B214* target,
                                  int a4, int a5, int a6, short action, int a8);
     int Check_5C3070(TlTask62B214* t);  // +0x08 slot 2: 1 for type 0x68, else base 58A5C0
 };

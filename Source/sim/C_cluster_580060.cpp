@@ -1351,7 +1351,6 @@ char C_vt629C5C::Contains_583670(int a2)
 
 // Garrison building view for 0x5836B0: type hit points (+0x2A) and capacity
 // (+0x30), garrison list (+0x24), hit points (+0x30), slot +0x128 range.
-struct T5836B0Type { char pad_00[0x16]; short id_16; char pad_18[0x2a - 0x18]; short hp_2a; char pad_2c[0x30 - 0x2c]; unsigned char cap_30; };
 struct T5836B0Units { int data; int count_4; };
 class T5836B0Obj {
 public:
@@ -1368,7 +1367,7 @@ public:
     virtual float Range_128();    // +0x128
     float Dist_52B460(void* o);
     int id_04;                    // +0x04
-    T5836B0Type* type_08;         // +0x08
+    C_vt621200* type_08;         // +0x08
     char pad_0c[0x24 - 0x0c];
     T5836B0Units* units_24;       // +0x24
     char pad_28[0x30 - 0x28];
@@ -1387,21 +1386,21 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
     if (!b || !threat)
         return;
     T5836B0Obj* m;
-    if (((T5836B0Obj*)b)->type_08->id_16 == 0x6d)
+    if (((T5836B0Obj*)b)->type_08->cls_16 == 0x6d)
         m = (T5836B0Obj*)b;
     else
         m = (T5836B0Obj*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!m)
         return;
-    if (!(m->type_08->hp_2a * 0.2f < m->hp_30))
+    if (!(m->type_08->hit_points_2a * 0.2f < m->hp_30))
         return;
     float d = m->Dist_52B460(threat);
     if (m->Range_128() - 0.5f < d)
         return;
     int have = m->units_24 == 0 ? 0 : m->units_24->count_4;
     int room = 20;
-    if (m->type_08->cap_30 - have <= 20)
-        room = m->type_08->cap_30 - have;
+    if (m->type_08->garrison_capacity_30 - have <= 20)
+        room = m->type_08->garrison_capacity_30 - have;
     int n = 0;
     C_vt61CE24* units[20];
     T629C5CList* l = &list_f8;

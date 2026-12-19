@@ -48,16 +48,7 @@ struct M6213Player {
     char pad_a0[0xb8];
     int f158;                   // +0x158
 };
-struct M6213Type {
-    char pad_00[4];
-    unsigned char cls;          // +0x04
-    char pad_05[0xb];
-    short f10;                  // +0x10 (0x4829F0 match key)
-    char pad_12[4];
-    short id;                   // +0x16
-    char pad_18[0x55];
-    unsigned char kind;         // +0x6D
-};
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 class M6213Unit {
 public:
     virtual ~M6213Unit();       // slot 0: scalar deleting dtor
@@ -65,7 +56,7 @@ public:
     virtual void v2();
     virtual void Draw(int a, int b, int c, int d);  // +0x0C
     int f4;
-    M6213Type* type;            // +0x08
+    C_vt621200* type;            // +0x08
     M6213Player* owner;         // +0x0C
     char pad_10[0x26];
     char f36;                   // +0x36

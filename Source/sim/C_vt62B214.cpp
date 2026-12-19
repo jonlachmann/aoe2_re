@@ -43,7 +43,7 @@ C_vt62B214* Create_598360()
 // WIP: 235 instructions differ (was 268; permute: duplicated merged case bodies for 15/16/18/45/46/50, comm swaps f1c4!=0, owner==actor->owner and f35==4, paren remove v1c condition and paren restore outer; cleaned pads and case label formatting; restored outer paren). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: all four are our switch table bytes disassembled past the original's body end
 WIP_FUNC(0x5C2370)
-TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* master, TlUnit62B214* target,
+TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
 {
 #ifndef MATCHED_NATIVE
@@ -53,17 +53,17 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
     if ((a8 == 1 || action == 3) && target != 0
         && (target->owner == actor->owner
             || ((actor->owner->v1c(target->owner->id) && target->owner->v1c(actor->owner->id))))
-        && target->owner->id != 0 && target->state == 2 && target->master->type == 0x50
-        && master->type == 0x46) {
+        && target->owner->id != 0 && target->state == 2 && target->master->type_04 == 0x50
+        && master->type_04 == 0x46) {
         TlUnit62B214* u = target;
         if (target->f1c4 != 0) u = target->f1c4;
-        TlMaster62B214* um = u->master;
-        if (um->f30 > 0) {
+        C_vt62B0A8* um = u->master;
+        if (um->garrison_capacity_30 > 0) {
             for (int i = 0; i < count; i++) {
                 TlTask62B214* t = list[i];
                 if (t->action_type == 3 && t->f08 == 3 && (action == -1 || action == 3)) {
                     unsigned char bits = um->f200;
-                    switch (master->object_group) {
+                    switch (master->cls_16) {
                     case 0: case 6: case 44: case 45:
                         if (!(bits & 2)) continue;
                         break;
@@ -100,24 +100,24 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
                 }
             }
         }
-        if (action == -1 && master->object_group == 4) flag = 1;
+        if (action == -1 && master->cls_16 == 4) flag = 1;
     }
-    if (action == 3 && (target == 0 || target->master->object_group != 0x14)) return 0;
+    if (action == 3 && (target == 0 || target->master->cls_16 != 0x14)) return 0;
     if (a8 == 2) return 0;
 
-    if (target != 0 && target->master->type == 0x50 && 0 != target->f1c4) target = target->f1c4;
+    if (target != 0 && target->master->type_04 == 0x50 && 0 != target->f1c4) target = target->f1c4;
 
     if (actor != 0) {
         if (actor->f4c == 0x39 && target != 0 && target->state == 2
-            && target->owner->id == actor->owner->id && target->master->id == 0x6d) {
+            && target->owner->id == actor->owner->id && target->master->id_10 == 0x6d) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
                 if (t->action_type == 0x87) return t;
             }
         }
         if (actor->owner->attributes[95] == 2.0f
-            && (actor->master->id == 0x1c0 || actor->master->id == 0x222)
-            && target != 0 && target->master->object_group == 4
+            && (actor->master->id_10 == 0x1c0 || actor->master->id_10 == 0x222)
+            && target != 0 && target->master->cls_16 == 4
             && actor->owner->v18(target->owner->id)) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
@@ -125,8 +125,8 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
             }
         }
         if (actor->owner->attributes[95] == 3.0f
-            && (actor->master->id == 0x1c0 || actor->master->id == 0x222)
-            && target != 0 && target->master->object_group == 3
+            && (actor->master->id_10 == 0x1c0 || actor->master->id_10 == 0x222)
+            && target != 0 && target->master->cls_16 == 3
             && actor->owner->v18(target->owner->id)) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
@@ -140,7 +140,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
         && target->owner->id == actor->owner->id) {
         int alt = -1;
         int want;
-        if (master->object_group == 0x15) {
+        if (master->cls_16 == 0x15) {
             switch (s) {
             case 9: case 0x11:
                 want = 0x2d;
@@ -169,7 +169,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
                 goto skip;
             }
         }
-        int tid = target->master->id;
+        int tid = target->master->id_10;
         if (tid == want || tid == alt) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
@@ -182,7 +182,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TlMaster62B214* ma
     }
 skip:
     if (target != 0) {
-        if (actor != 0 && actor->owner == target->owner && target->master->type == 0x50 && target->state == 0) {
+        if (actor != 0 && actor->owner == target->owner && target->master->type_04 == 0x50 && target->state == 0) {
             int r1;
             int r2;
             int r3;
@@ -199,7 +199,7 @@ skip:
             return 0;
         }
 not_bld:
-        if (actor != 0 && target->master->id == 0x32) {
+        if (actor != 0 && target->master->id_10 == 0x32) {
             int found = 0;
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
@@ -208,11 +208,11 @@ not_bld:
                     found = 1;
                 }
             }
-            if ((found || actor->master->object_group == 4) && action == -1) return 0;
+            if ((found || actor->master->cls_16 == 4) && action == -1) return 0;
         }
         if ((target->owner == actor->owner
              || (actor->owner->v1c(target->owner->id) && target->owner->v1c(actor->owner->id)))
-            && target->state < 3 && target->master->object_group == 0x14) {
+            && target->state < 3 && target->master->cls_16 == 0x14) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
                 if (t->action_type == 3 && t->f08 == 0x14 && (action == -1 || action == 3)) return t;
@@ -220,11 +220,11 @@ not_bld:
             if (action == 3) return 0;
             if (action == -1) flag = 1;
         }
-        if (target->state < 3 && (target->master->id == 0x2d || target->master->id == 0x54)) {
+        if (target->state < 3 && (target->master->id_10 == 0x2d || target->master->id_10 == 0x54)) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
                 if (t->action_type == 0x6f
-                    && (t->f0a == target->master->id || t->f08 == target->master->object_group)
+                    && (t->f0a == target->master->id_10 || t->f08 == target->master->cls_16)
                     && (action == -1 || action == 0x6f))
                     return t;
             }
@@ -232,12 +232,12 @@ not_bld:
         if (actor != 0
             && (target->owner == actor->owner || target->owner->id == 0
                 || actor->owner->v1c(target->owner->id))) {
-            TlMaster62B214* m = target->master;
-            if ((m->type == 0x50 || m->object_group == 0x14 || m->object_group == 0x15
-                 || m->object_group == 0x16 || m->object_group == 2 || m->object_group == 0x35
-                 || m->object_group == 0xd || m->object_group == 0x33 || m->object_group == 0x36
-                 || m->object_group == 0x37)
-                && m->hp > target->hp && target->state < 3) {
+            C_vt62B0A8* m = target->master;
+            if ((m->type_04 == 0x50 || m->cls_16 == 0x14 || m->cls_16 == 0x15
+                 || m->cls_16 == 0x16 || m->cls_16 == 2 || m->cls_16 == 0x35
+                 || m->cls_16 == 0xd || m->cls_16 == 0x33 || m->cls_16 == 0x36
+                 || m->cls_16 == 0x37)
+                && m->hit_points_2a > target->hp && target->state < 3) {
                 for (int i = 0; i < self->count; i++) {
                     TlTask62B214* t = self->list[i];
                     if (t->action_type == 0x6a && (t->f08 == -1 || t->f08 == 0)
@@ -250,13 +250,13 @@ not_bld:
     if (flag) return 0;
 
     if (actor != 0) {
-        short mc = master->object_group;
+        short mc = master->cls_16;
         if (mc == 0x12) {
             if (target != 0) {
             if (target->owner != actor->owner && target->state < 3 && target->owner->id > 0
                 && !actor->owner->v1c(target->owner->id)) {
-                short g = target->master->object_group;
-                if (g != 1 && g != 0x2a && g != 0x3a && g != 0xe && target->master->id != 0x32) {
+                short g = target->master->cls_16;
+                if (g != 1 && g != 0x2a && g != 0x3a && g != 0xe && target->master->id_10 != 0x32) {
                     for (int i = 0; i < self->count; i++) {
                         TlTask62B214* t = self->list[i];
                         if (t->action_type == 0x68 && (action == -1 || action == 0x68)) return t;
@@ -264,16 +264,16 @@ not_bld:
                     return 0;
                 }
             }
-            if (target->master->object_group == 0x2a) {
+            if (target->master->cls_16 == 0x2a) {
                 for (int i = 0; i < self->count; i++) {
                     TlTask62B214* t = self->list[i];
                     if (t->action_type == 0x84 && (action == -1 || action == 0x84)) return t;
                 }
             }
             if (target->owner == actor->owner || actor->owner->v1c(target->owner->id)) {
-                TlMaster62B214* m = target->master;
-                if (m->hp > target->hp && target->state < 3) {
-                    short g = m->object_group;
+                C_vt62B0A8* m = target->master;
+                if (m->hit_points_2a > target->hp && target->state < 3) {
+                    short g = m->cls_16;
                     if (g != 0x15 && g != 2 && g != 0x14 && g != 0x16 && g != 0x35 && g != 0x33
                         && g != 0x36 && g != 0xd && g != 0x37 && g != 1 && g != 0x1b && g != 0x34
                         && g != 0x27 && g != 3) {
@@ -290,7 +290,7 @@ not_bld:
         }
         if (mc == 0x35 && target != 0 && target->owner != actor->owner && target->state < 3
             && target->owner->id > 0 && !actor->owner->v1c(target->owner->id)) {
-            short g = target->master->object_group;
+            short g = target->master->cls_16;
             if (g == 2 || g == 0x14 || g == 0x15 || g == 0x16 || g == 0x35) {
                 for (int i = 0; i < self->count; i++) {
                     TlTask62B214* t = self->list[i];
@@ -301,13 +301,13 @@ not_bld:
         }
         if (target != 0 && target->state < 3
             && (target->owner == actor->owner || actor->owner->v1c(target->owner->id)
-                || target->master->object_group == 1)) {
+                || target->master->cls_16 == 1)) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
                 if (t->action_type == 0xd) return (action == t->action_type) ? t : 0;
             }
         }
-        if (target != 0 && target->master->id == 0x252 && actor->master->object_group == 4) {
+        if (target != 0 && target->master->id_10 == 0x252 && actor->master->cls_16 == 4) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
                 if (t->action_type == 0x6e && t->f0a == 0x252 && (action == -1 || action == 0x6e)) return t;

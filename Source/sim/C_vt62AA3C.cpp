@@ -100,10 +100,10 @@ S589AF0* C_vt62AA3C::Find_58A3C0(S62AUnit* who, int a2, S62AUnit* obj, float x, 
     if (!count_08 || mode == 2)
         return 0;
     if (obj) {
-        if (obj->type_08->f04 == 0x50 && obj->f1c4)
+        if (obj->type_08->type_04 == 0x50 && obj->f1c4)
             obj = obj->f1c4;
         if (obj) {
-            if (obj->f48 < 3 && obj->type_08->f94 > 0) {
+            if (obj->f48 < 3 && obj->type_08->combat_level_94 > 0) {
                 for (int i = 0; i < count_08; i++) {
                     S589AF0* r = recs_04[i];
                     if (r->weak_0c > 0 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
@@ -117,7 +117,7 @@ S589AF0* C_vt62AA3C::Find_58A3C0(S62AUnit* who, int a2, S62AUnit* obj, float x, 
             }
             for (int j = 0; j < count_08; j++) {
                 S589AF0* r = recs_04[j];
-                if (r->class_08 == obj->type_08->class_16 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
+                if (r->class_08 == obj->type_08->cls_16 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
                     return r;
             }
         }
@@ -176,7 +176,7 @@ int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, S62AUnit* who, S62AUnit* obj)
     case 5:
         if (obj->owner_0c != who->owner_0c
             && (!obj->owner_0c->id_9c || who->owner_0c->M_4AD440(obj->owner_0c->id_9c))
-            && (obj->owner_0c->id_9c || who->type_08->f94))
+            && (obj->owner_0c->id_9c || who->type_08->combat_level_94))
             break;
         return 0;
     case 6:

@@ -17,7 +17,7 @@ public:
 MATCH_FUNC(0x586A00)
 C_vt62A298_586A00::C_vt62A298_586A00(int a, int b) : C_cluster_411D20(a, b)
 {
-    if (((S62AUnit*)a)->type_08->class_16 == 2) {
+    if (((S62AUnit*)a)->type_08->cls_16 == 2) {
         count_164 = 7;
         types_160 = new int[7];
         if (types_160) {
@@ -64,13 +64,13 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
     case 0x202:
         if (action_30 == 0x267) {
             int id;
-            if (((S62AUnit*)unit_04)->type_08->class_16 == 2)
+            if (((S62AUnit*)unit_04)->type_08->cls_16 == 2)
                 id = V_3C(-1, 0, 2, 0x2d, -1, 0);
             else
                 id = V_3C(-1, 0, 2, 0x54, -1, 0);
             if (id != -1 && V_78(id, 1) == 1)
                 return 6;
-            if (((S62AUnit*)unit_04)->type_08->class_16 == 2)
+            if (((S62AUnit*)unit_04)->type_08->cls_16 == 2)
                 id = V_3C(-1, 1, 2, 0x2d, -1, 0);
             else
                 id = V_3C(-1, 1, 2, 0x54, -1, 0);

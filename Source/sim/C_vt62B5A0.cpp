@@ -2939,18 +2939,11 @@ int C_vt62B5A0::Check_5A02C0(int index)
 extern "C" int __cdecl abs(int);
 extern char g_662be0[];
 
-struct T5A02F0Proto {
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[0x16 - 5];
-    short class_16;               // +0x16
-    char pad_18[0x6d - 0x18];
-    unsigned char b_6d;           // +0x6D
-};
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 struct T5A02F0Obj {
     char pad_00[4];
     int id_04;                    // +0x04
-    T5A02F0Proto* proto_08;       // +0x08
+    C_vt621200* proto_08;       // +0x08
     void* owner_0c;               // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -3053,11 +3046,11 @@ void Cv_5A02F0::MakeAi_5A02F0()
                     for (int k = 0; k < tile->count_0d; k++) {
                         T5A02F0Obj* o = tile->objs_14[k];
                         if (o->id_04 > 0) {
-                            T5A02F0Proto* pr = o->proto_08;
+                            C_vt621200* pr = o->proto_08;
                             if (pr->type_04 != 0x19) {
-                                if (vis != 0xf && (vis != (char)0x80 || !pr->b_6d))
+                                if (vis != 0xf && (vis != (char)0x80 || !pr->fog_visibility_6d))
                                     continue;
-                                int cls = pr->class_16;
+                                int cls = pr->cls_16;
                                 if (cls == 0xf) {
                                     if (x != -1) {
                                         if (abs(x - (int)o->x_38) > 30)

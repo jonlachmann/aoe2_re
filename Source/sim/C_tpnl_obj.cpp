@@ -778,7 +778,7 @@ void C_tpnl_obj::Draw_5A7950()
     short act = -1;
     unsigned char busy = 0;
     char work = 0;
-    if (obj_854->master_08->b4 == 0x50) {
+    if (obj_854->master_08->type_04 == 0x50) {
         unit = obj_854;
         if (obj_854->owner_0c == player_850) {
             unit->v_36c(&act, &x, &y, 0, 0);
@@ -794,10 +794,10 @@ void C_tpnl_obj::Draw_5A7950()
         }
     }
     int idle = 0;
-    if (obj_854->master_08->b4 == 0x50 && !busy && !obj_854->object_state_48)
+    if (obj_854->master_08->type_04 == 0x50 && !busy && !obj_854->object_state_48)
         idle = 1;
     int stack = 0;
-    if (obj_854->Get_52C6A0() > 0 && obj_854->master_08->w10 != 0x1c0 && obj_854->master_08->w10 != 0x222)
+    if (obj_854->Get_52C6A0() > 0 && obj_854->master_08->id_10 != 0x1c0 && obj_854->master_08->id_10 != 0x222)
         stack = 1;
     if (busy) {
         if (work)
@@ -810,14 +810,14 @@ void C_tpnl_obj::Draw_5A7950()
 
     if (render_area_20->Lock_45FD90("tpnl_obj::draw", 1)) {
         O5AADObj* o = obj_854;
-        short frame = o->master_08->w54;
+        short frame = o->master_08->icon_id_54;
         if (frame != -1) {
             int off = 0;
             int shape;
-            if (o->master_08->b97 == 2 || o->master_08->b97 == 0xa) {
+            if (o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa) {
                 shape = ((int*)field_110)[o->b250];
                 off = 1;
-                frame += o->master_08->w1c2;
+                frame += o->master_08->f1c2;
             } else
                 shape = field_10c;
             if (o->owner_0c->f158)
@@ -828,10 +828,10 @@ void C_tpnl_obj::Draw_5A7950()
         if (unithalo_shp_11c)
             unithalo_shp_11c->Draw_51EFF0(render_area_20, x_0c + 0xf, y_10 + 0x15, 0, 0);
         f84c = 1;
-        O5AADType* t = obj_854->master_08;
-        if (!(t->bb4 & 2)) {
+        C_vt62B0A8* t = obj_854->master_08;
+        if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)obj_854->hp_30;
-            int maxhp = t->w2a;
+            int maxhp = t->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
                 if (hp == maxhp)
                     render_area_20->FillRect_461490(x_0c + 0xf, y_10 + 0x3d, x_0c + 0x36, y_10 + 0x40, 0xf1);
@@ -851,13 +851,13 @@ void C_tpnl_obj::Draw_5A7950()
         SetTextColor(render_area_20->dc_38, 0);
         SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
         void* font = SelectObject(render_area_20->dc_38, (void*)font_f8);
-        short sid = obj_854->master_08->w0c;
+        short sid = obj_854->master_08->lang_name_0c;
         if (sid > 0)
             g_6645c4->GetString_41C920(sid, name, 100);
         else
             name[0] = 0;
         if (!name[0])
-            strcpy(name, obj_854->master_08->name_8);
+            strcpy(name, ((char*)obj_854->master_08->name_08));
         text[0] = 0;
         if (g_6645c4->debugInfo_1498)
             ((Sprintf5A7950b)sub_5FCE14)(text, "%d-%s", obj_854->id_04, name);
@@ -889,7 +889,7 @@ void C_tpnl_obj::Draw_5A7950()
         }
         if (obj_854->hp_30 > 0.0f) {
             SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(6));
-            ((Sprintf5A7950c)sub_5FCE14)(name, "%d/%d", (int)obj_854->hp_30, obj_854->master_08->w2a);
+            ((Sprintf5A7950c)sub_5FCE14)(name, "%d/%d", (int)obj_854->hp_30, obj_854->master_08->hit_points_2a);
             TextOutA(render_area_20->dc_38, x_0c + 0x39, y_10 + 0x38, name, strlen(name));
         }
         SelectObject(render_area_20->dc_38, font);
@@ -905,7 +905,7 @@ void C_tpnl_obj::Draw_5A7950()
     row = 0;
     if (g_6645c4->debugInfo_1498) {
         O5AADObj* o = obj_854;
-        O5AADType* t = o->master_08;
+        C_vt62B0A8* t = o->master_08;
         if (g_6645c4->field_1DC == 0x14) {
             DrawStatRow_5A9580(row, "angl", o->fb8);
             row = 1;
@@ -917,31 +917,31 @@ void C_tpnl_obj::Draw_5A7950()
         } else if (g_6645c4->field_1DC == 0x12) {
             DrawStatRow_5A9580(0, "x", o->world_x_38);
             DrawStatRow_5A9580(1, "y", obj_854->world_y_3c);
-            DrawStatRow_5A9580(2, "radx", obj_854->master_08->f34);
-            DrawStatRow_5A9580(3, "rady", obj_854->master_08->f38);
-            DrawStatRow_5A9580(4, "radz", obj_854->master_08->f3c);
+            DrawStatRow_5A9580(2, "radx", obj_854->master_08->radius_x_34);
+            DrawStatRow_5A9580(3, "rady", obj_854->master_08->radius_y_38);
+            DrawStatRow_5A9580(4, "radz", obj_854->master_08->height_3c);
             row = 5;
-        } else if (t->b97 == 3 || t->w16 == 0x15 || t->w16 == 0x13 || t->w16 == 2) {
-            DrawStatRow_5A9580(0, "rate", t->f104);
-            DrawStatRow_5A9580(1, "cary", (float)t->w84);
-            DrawStatRow_5A9580(2, "spd", t->fc4);
+        } else if (t->interface_kind_97 == 3 || t->cls_16 == 0x15 || t->cls_16 == 0x13 || t->cls_16 == 2) {
+            DrawStatRow_5A9580(0, "rate", t->work_rate_104);
+            DrawStatRow_5A9580(1, "cary", (float)t->resource_capacity_84);
+            DrawStatRow_5A9580(2, "spd", t->speed);
             obj_854->v_344(&icon, &s1a);
             DrawStatRow_5A9580(3, "atak", (float)icon);
             obj_854->v_34c(&f20, &f2c);
             DrawStatRow_5A9580(4, "aspd", f20);
-            DrawStatRow_5A9580(5, "los", obj_854->master_08->f2c);
+            DrawStatRow_5A9580(5, "los", obj_854->master_08->line_of_sight_2c);
             slot_11();
             M_5ABD60();
             return;
-        } else if (t->b4 >= 0x46) {
+        } else if (t->type_04 >= 0x46) {
             O5AADGrp* grp;
             if (o->group_id_78 != -1 && (grp = ((O5AADWld2*)g_6645c4->world_41C)->M_5EB0F0(o->group_id_78)) != 0) {
                 ((Fn5A9690)sub_5A9690)(this, 0, "Group %d", grp->fc4);
                 row = 1;
             }
-            DrawStatRow_5A9580(row, "rate", t->f104);
+            DrawStatRow_5A9580(row, "rate", t->work_rate_104);
             row++;
-            DrawStatRow_5A9580(row, "spd", t->fc4);
+            DrawStatRow_5A9580(row, "spd", t->speed);
             row++;
             obj_854->v_344(&icon, &s1a);
             DrawStatRow_5A9580(row, "atak", (float)icon);
@@ -955,7 +955,7 @@ void C_tpnl_obj::Draw_5A7950()
             obj_854->v_35c(&icon, &s1a);
             DrawStatRow_5A9580(row, "pier", (float)icon);
             row++;
-            DrawStatRow_5A9580(row, "los", obj_854->master_08->f2c);
+            DrawStatRow_5A9580(row, "los", obj_854->master_08->line_of_sight_2c);
             slot_11();
             M_5ABD60();
             return;
@@ -963,17 +963,17 @@ void C_tpnl_obj::Draw_5A7950()
     }
 
     O5AADObj* o = obj_854;
-    O5AADType* t = o->master_08;
-    char k = t->b97;
+    C_vt62B0A8* t = o->master_08;
+    char k = t->interface_kind_97;
     if (k == 3 || k == 9 || k == 4 || k == 5 || k == 6 || k == 7) {
-        if (t->w16 == 0x36 || t->w16 == 0x33 || t->w10 == 0x118 || t->w10 == 0x1df) {
+        if (t->cls_16 == 0x36 || t->cls_16 == 0x33 || t->id_10 == 0x118 || t->id_10 == 0x1df) {
             o->v_36c(&act, &x, &y, 0, 0);
             if (act == 0x7c || act == 0x7d) {
                 AddRow_f8(row, 9, 3, y, 0, 0, 0, 0xa426 + (act != 0x7c));
                 row++;
             }
         }
-        k = obj_854->master_08->b97;
+        k = obj_854->master_08->interface_kind_97;
         if (k == 3 || k == 4 || k == 7) {
             obj_854->v_344(&icon, &s1a);
             AddRow_f8(row, 7, 1, s1a, icon, 0, 0, 0xa428);
@@ -981,28 +981,28 @@ void C_tpnl_obj::Draw_5A7950()
         }
         obj_854->v_340(&icon, &s1a);
         obj_854->v_35c(&s3e, &s46);
-        if (icon > 0 || s3e > 0 || obj_854->master_08->b97 == 4 || obj_854->master_08->b97 == 6 || obj_854->master_08->b97 == 7) {
+        if (icon > 0 || s3e > 0 || obj_854->master_08->interface_kind_97 == 4 || obj_854->master_08->interface_kind_97 == 6 || obj_854->master_08->interface_kind_97 == 7) {
             AddRow_f8(row, 8, 4, s1a, icon, s46, s3e, 0xa429);
             row++;
         }
-        k = obj_854->master_08->b97;
-        if ((k == 4 || k == 6 || k == 7) && obj_854->master_08->w16 != 0x35) {
+        k = obj_854->master_08->interface_kind_97;
+        if ((k == 4 || k == 6 || k == 7) && obj_854->master_08->cls_16 != 0x35) {
             obj_854->v_348(&f20, &f2c);
             if (f20 > 0.99f) {
                 AddRow_f8(row, 6, 1, (int)f2c, (int)f20, 0, 0, 0xa42a);
                 row++;
             }
         }
-        if (obj_854->master_08->b97 == 6 || obj_854->master_08->w16 == 0x35) {
+        if (obj_854->master_08->interface_kind_97 == 6 || obj_854->master_08->cls_16 == 0x35) {
             AddRow_f8(row, 9, 3, (int)(obj_854->attribute_amount_held_44 + 0.5f), 0, 0, 0, 0xa42b);
             row++;
         }
         O5AADObj* p = obj_854;
         if (p->owner_0c == player_850) {
-            O5AADType* pt = p->master_08;
-            k = pt->b97;
+            C_vt62B0A8* pt = p->master_08;
+            k = pt->interface_kind_97;
             if (k == 7) {
-                AddRow_f8(row, 4, 2, p->Get_52C6A0(), pt->b30, 0, 0, 0xa42c);
+                AddRow_f8(row, 4, 2, p->Get_52C6A0(), pt->garrison_capacity_30, 0, 0, 0xa42c);
                 slot_11();
                 M_5ABD60();
                 return;
@@ -1061,7 +1061,7 @@ void C_tpnl_obj::Draw_5A7950()
             }
             if ((int)(p->attribute_amount_held_44 + 0.5f) > 0) {
                 int str = -1;
-                int gate = pt->w16 == 4;
+                int gate = pt->cls_16 == 4;
                 switch (p->attribute_type_held_4c) {
                 case 0: case 15: case 16: case 17:
                     icon = 2;
@@ -1101,7 +1101,7 @@ void C_tpnl_obj::Draw_5A7950()
         return;
     }
     if (k == 1) {
-        if (t->w16 == 0x28) {
+        if (t->cls_16 == 0x28) {
             for (int r = 0; r < 6; r++) {
                 if (o->w170[r] > 0) {
                     switch (r) {
@@ -1165,13 +1165,13 @@ void C_tpnl_obj::Draw_5A7950()
         return;
     }
     if (k == 2 || k == 0xa || k == 8) {
-        if (t->b4 == 0x50) {
+        if (t->type_04 == 0x50) {
             if (o->owner_0c == player_850 && !busy) {
                 if (!unit->object_state_48)
-                    DrawProgress_5A9780(0x65, unit->master_08->w10, unit->Hp_52F7A0());
+                    DrawProgress_5A9780(0x65, unit->master_08->id_10, unit->Hp_52F7A0());
             }
-            if (obj_854->owner_0c == player_850 && unit->object_state_48 && obj_854->master_08->b30 > 0) {
-                AddRow_f8(row, 4, 2, obj_854->Get_52C6A0(), obj_854->master_08->b30, 0, 0, 0xa42c);
+            if (obj_854->owner_0c == player_850 && unit->object_state_48 && obj_854->master_08->garrison_capacity_30 > 0) {
+                AddRow_f8(row, 4, 2, obj_854->Get_52C6A0(), obj_854->master_08->garrison_capacity_30, 0, 0, 0xa42c);
                 row++;
             }
             if (obj_854->object_state_48) {
@@ -1186,7 +1186,7 @@ void C_tpnl_obj::Draw_5A7950()
                     AddRow_f8(row, 6, 1, (int)f2c, r, 0, 0, 0xa42a);
                     row++;
                 }
-                if (obj_854->master_08->w10 == 0x32 || obj_854->master_08->w10 == 0xc7) {
+                if (obj_854->master_08->id_10 == 0x32 || obj_854->master_08->id_10 == 0xc7) {
                     O5AADHit* h = unit->f130->CurrentAction_406170();
                     if (h) {
                         float r = h->f2c;
@@ -1199,7 +1199,7 @@ void C_tpnl_obj::Draw_5A7950()
         }
         o = obj_854;
         if (o->object_state_48 && o->object_state_48 == 2) {
-            if (o->owner_0c == player_850 && !busy && o->master_08->w10 != 0x2d && o->master_08->w10 != 0x32 && o->master_08->w10 != 0xc7) {
+            if (o->owner_0c == player_850 && !busy && o->master_08->id_10 != 0x2d && o->master_08->id_10 != 0x32 && o->master_08->id_10 != 0xc7) {
                 short task = o->attribute_type_held_4c;
                 if (task != -1 && (int)o->attribute_amount_held_44 > 0) {
                     icon = task;
@@ -1237,7 +1237,7 @@ void C_tpnl_obj::Draw_5A7950()
                     }
                 }
             }
-            if (obj_854->owner_0c != player_850 && (obj_854->master_08->w10 == 0x2d || obj_854->master_08->w10 == 0x54)) {
+            if (obj_854->owner_0c != player_850 && (obj_854->master_08->id_10 == 0x2d || obj_854->master_08->id_10 == 0x54)) {
                 int cost = ((C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
                 AddRow_f8(row, 3, 0, cost, 0, 0, 0, 0xa438);
                 slot_11();
@@ -1457,7 +1457,7 @@ void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
 class T5A9780Wld { public: char pad_0[0x1f4]; T59C600Tech* f1f4; };
 class T5A9780Scr { public: int Get_4E8530(); int Get_4E8550(); };
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_6645c4->world_41C; }
-class T5A9780Plr { public: char pad_0[0x74]; O5AADType** f74; };
+class T5A9780Plr { public: char pad_0[0x74]; C_vt62B0A8** f74; };
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
 #endif
 MATCH_FUNC(0x5A9780)
@@ -1484,12 +1484,12 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
         Hook_4A2140(0x5078, verb, 0x100);
         str = 0xa474;
     } else if (act == 0x7c || act == 0x7d) {
-        int t = obj_854->master_08->w10;
+        int t = obj_854->master_08->id_10;
         shape = ((T5A9780Scr*)parent_40)->Get_4E8550();
         frame = (act != 0x7c) + 0xc;
-        Hook_4A2140(((T5A9780Plr*)player_850)->f74[t]->w0c, name, 100);
+        Hook_4A2140(((T5A9780Plr*)player_850)->f74[t]->lang_name_0c, name, 100);
         if (!name[0])
-            strcpy(name, ((T5A9780Plr*)player_850)->f74[t]->name_8);
+            strcpy(name, ((char*)((T5A9780Plr*)player_850)->f74[t]->name_08));
         if (act == 0x7c) {
             Hook_4A2140(0x5079, verb, 0x100);
             str = 0xa475;
@@ -1498,12 +1498,12 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
             str = 0xa476;
         }
     } else if (act == 0x65) {
-        int t = obj_854->master_08->w10;
+        int t = obj_854->master_08->id_10;
         shape = ((T5A9780Scr*)parent_40)->Get_4E8550();
-        frame = (obj_854->master_08->b97 != 2) + 0x1e;
-        Hook_4A2140(((T5A9780Plr*)player_850)->f74[t]->w0c, name, 100);
+        frame = (obj_854->master_08->interface_kind_97 != 2) + 0x1e;
+        Hook_4A2140(((T5A9780Plr*)player_850)->f74[t]->lang_name_0c, name, 100);
         if (!name[0])
-            strcpy(name, ((T5A9780Plr*)player_850)->f74[t]->name_8);
+            strcpy(name, ((char*)((T5A9780Plr*)player_850)->f74[t]->name_08));
         Hook_4A2140(0x507b, verb, 0x100);
         str = 0xa477;
     } else
@@ -1548,7 +1548,7 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
 // 4/0x20) and "<verb> - y%" plus the item name through GDI.
 #ifndef MATCHED_NATIVE
 class T5A9C40Scr { public: int Get_4E8540(); };
-class T5A9C40Plr { public: char pad_0[0x74]; O5AADType** f74; };
+class T5A9C40Plr { public: char pad_0[0x74]; C_vt62B0A8** f74; };
 #include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
 typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
 typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
@@ -1608,14 +1608,14 @@ have:
             short t = obj->CarriedType_530F40(i);
             if (t == -1)
                 continue;
-            O5AADType* type = ((T5A9C40Plr*)obj->owner_0c)->f74[t];
+            C_vt62B0A8* type = ((T5A9C40Plr*)obj->owner_0c)->f74[t];
             int str;
             if (!type)
                 continue;
-            Hook_4A2140(type->w0c, name, 100);
+            Hook_4A2140(type->lang_name_0c, name, 100);
             if (!name[0])
-                strcpy(name, type->name_8);
-            switch (type->w16) {
+                strcpy(name, ((char*)type->name_08));
+            switch (type->cls_16) {
             case 4: case 13: case 51: case 54: case 55:
                 if (i == 0) {
                     Hook_4A2140(0x507d, text, 0x100);
@@ -1642,7 +1642,7 @@ have:
                 ((Sprintf5A9C40a)sub_5FCE14)(buf, text);
             off = i < 2 ? 0.0f : (float)(i - 1) * step;
             AddCell_5ABB40(i, (int)(off + 122.0f), (i ? 0x2a : 0) + yoff + 0x30, 0x28, 0x28,
-                           (T51E7F0Entry*)shape, type->w54, (O5AADPlr*)obj->owner_0c, 0x97, i, str, -1);
+                           (T51E7F0Entry*)shape, type->icon_id_54, (O5AADPlr*)obj->owner_0c, 0x97, i, str, -1);
             if (!wrap)
                 continue;
             render_area_20->Unlock_45FE10("tpnl_obj::draw_research2");
@@ -1818,7 +1818,7 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
                 first = o;
                 continue;
             }
-            if (o->master_08->w10 != first->master_08->w10 && (o->master_08->b97 != 3 || first->master_08->b97 != 3)) {
+            if (o->master_08->id_10 != first->master_08->id_10 && (o->master_08->interface_kind_97 != 3 || first->master_08->interface_kind_97 != 3)) {
                 break;
             }
         }
@@ -1839,15 +1839,15 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
         O5AADObj* o = player_850->sel_1a8[j];
         if (!o)
             continue;
-        O5AADType* t = o->master_08;
+        C_vt62B0A8* t = o->master_08;
         int shape;
         int x = (int)(col * step + 8.0f);
-        shape = t->b97 == 2 || t->b97 == 0xa ? shape2 : shape1;
-        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->w54, o->owner_0c, -2, o->id_04, str, t->w0c);
+        shape = t->interface_kind_97 == 2 || t->interface_kind_97 == 0xa ? shape2 : shape1;
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->icon_id_54, o->owner_0c, -2, o->id_04, str, t->lang_name_0c);
         k++;
-        if (!(t->bb4 & 2)) {
+        if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
-            int maxhp = t->w2a;
+            int maxhp = t->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
                 render_area_20->SetClipRect_460660((int)clip_rect_24);
                 int w = (int)step - 2;
@@ -1961,7 +1961,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
                 col -= per;
         }
     }
-    int big = obj_854->master_08->w16 == 0x14;
+    int big = obj_854->master_08->cls_16 == 0x14;
     int str;
     if (n == 1)
         str = big ? 0xa492 : 0xa493;
@@ -1973,8 +1973,8 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             int cnt = l->count;
             for (int i = 0; i < cnt; i++) {
                 O5AADObj* o = l->items[i];
-                O5AADType* t = o->master_08;
-                if (t->b4 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
+                C_vt62B0A8* t = o->master_08;
+                if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
                     continue;
                 if (!o)
                     continue;
@@ -1982,7 +1982,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
                     first = o;
                     continue;
                 }
-                if (t->w10 != first->master_08->w10 && (t->b97 != 3 || first->master_08->b97 != 3)) {
+                if (t->id_10 != first->master_08->id_10 && (t->interface_kind_97 != 3 || first->master_08->interface_kind_97 != 3)) {
                     same = 0;
                     break;
                 }
@@ -2009,15 +2009,15 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             continue;
         if (((T5AA870Obj*)obj_854)->fc != player_850 && ((T5AA870Obj*)o)->fc != player_850)
             continue;
-        O5AADType* t = o->master_08;
-        if (t->b4 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
+        C_vt62B0A8* t = o->master_08;
+        if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
             continue;
         int x = (int)(col * step + 122.0f);
-        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->w54, o->owner_0c, -3, o->id_04, str, t->w0c);
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->icon_id_54, o->owner_0c, -3, o->id_04, str, t->lang_name_0c);
         k++;
-        if (!(t->bb4 & 2)) {
+        if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
-            int maxhp = t->w2a;
+            int maxhp = t->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
                 render_area_20->SetClipRect_460660((int)clip_rect_24);
                 int w = (int)step - 2;
@@ -2088,11 +2088,11 @@ int C_tpnl_obj::HandleIdle_5AAD10()
             SetObj_5A78A0(0);
         return 0;
     }
-    if (player_850 && obj_854 && obj_854->owner_0c != player_850 && obj_854->master_08->w10 != 0x2d && obj_854->master_08->w10 != 0x54
+    if (player_850 && obj_854 && obj_854->owner_0c != player_850 && obj_854->master_08->id_10 != 0x2d && obj_854->master_08->id_10 != 0x54
         && player_850->f8c->f34->b8ece
         && player_850->f88->Get_5DDB50((int)obj_854->world_x_38, (int)obj_854->world_y_3c) != 0xf) {
         O5AADObj* o = obj_854;
-        if (o->master_08->b4 < 0x32 || !o->b160 || !(g_O5AAD_772210 & o->f15c)) {
+        if (o->master_08->type_04 < 0x32 || !o->b160 || !(g_O5AAD_772210 & o->f15c)) {
             player_850->Select_4AD860(o);
             return 0;
         }
@@ -2119,11 +2119,11 @@ int C_tpnl_obj::HandleIdle_5AAD10()
         a = 1;
         if (obj_854->attribute_amount_held_44 == 0.0f || f874 == 0.0f)
             b = 1;
-    } else if (obj_854->attribute_type_held_4c != w870 || obj_854->hp_30 != f88c || obj_854->master_08->f2c != f910) {
+    } else if (obj_854->attribute_type_held_4c != w870 || obj_854->hp_30 != f88c || obj_854->master_08->line_of_sight_2c != f910) {
         a = 1;
     }
 
-    if (obj_854->master_08->b4 >= 0x46 && obj_854->master_08->b4 != 0xf) {
+    if (obj_854->master_08->type_04 >= 0x46 && obj_854->master_08->type_04 != 0xf) {
         if (!b && obj_854->v_164() != b928) {
             b = 1;
             goto tail;
@@ -2143,7 +2143,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
                         else {
                             obj_854->v_34c(&r0, &r1);
                             if (r0 != f89c) a = 1;
-                            else if (obj_854->master_08->b4 == 0x50 && obj_854->b1b5 != b955) a = 1;
+                            else if (obj_854->master_08->type_04 == 0x50 && obj_854->b1b5 != b955) a = 1;
                         }
                     }
                 }
@@ -2151,7 +2151,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
         }
         if (!b) {
             O5AADObj* o = obj_854;
-            if (o->master_08->b4 == 0x50 && (o->b1ec != b956 || o->w1ee != w958)) {
+            if (o->master_08->type_04 == 0x50 && (o->b1ec != b956 || o->w1ee != w958)) {
                 b = 1;
                 goto tail;
             }
@@ -2163,7 +2163,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
                 b = 1;
                 goto tail;
             }
-            if (obj_854->master_08->w16 != w964) {
+            if (obj_854->master_08->cls_16 != w964) {
                 b = 1;
                 goto tail;
             }
@@ -2172,14 +2172,14 @@ int C_tpnl_obj::HandleIdle_5AAD10()
 
     if (!a) {
         O5AADObj* o = obj_854;
-        O5AADType* t = o->master_08;
-        if (t->b4 >= 0x1e && g_O5AAD_6645C4->f1dc == 0x14 && g_O5AAD_6645C4->f1498) {
-            if (o->facet_35 != b90a || t->fb8 != f90c)
+        C_vt62B0A8* t = o->master_08;
+        if (t->type_04 >= 0x1e && g_O5AAD_6645C4->f1dc == 0x14 && g_O5AAD_6645C4->f1498) {
+            if (o->facet_35 != b90a || t->outline_x_b8 != f90c)
                 a = 1;
         }
     }
     if (!a || !b) {
-        if (obj_854->master_08->b4 == 0x50) {
+        if (obj_854->master_08->type_04 == 0x50) {
             if (obj_854->object_state_48 != b878) {
                 b = 1;
                 goto tail;
@@ -2210,7 +2210,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
             }
             if (!a || !b) {
                 O5AADObj* o = obj_854;
-                if (o->owner_0c == player_850 && (o->master_08->w10 == 0x32 || o->master_08->w10 == 0xc7)) {
+                if (o->owner_0c == player_850 && (o->master_08->id_10 == 0x32 || o->master_08->id_10 == 0xc7)) {
                     O5AADHit* h = u->f130->CurrentAction_406170();
                     if (h) {
                         float r = h->f2c;
@@ -2221,7 +2221,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
             }
             if (!a || !b) {
                 O5AADObj* o = obj_854;
-                if (o->master_08->w10 == 0x52 && o->owner_0c == player_850) {
+                if (o->master_08->id_10 == 0x52 && o->owner_0c == player_850) {
                     float v = player_850->fa8->fc;
                     if ((f960 < 400.0f && v >= 400.0f) || (f960 >= 400.0f && v < 400.0f)) {
                         b = 1;
@@ -2272,9 +2272,9 @@ void C_tpnl_obj::Refresh_5AB490()
     f874 = obj_854->attribute_amount_held_44;
     f88c = obj_854->hp_30;
     w880 = obj_854->Get_52C6A0();
-    f910 = obj_854->master_08->f2c;
+    f910 = obj_854->master_08->line_of_sight_2c;
     f920 = obj_854->owner_0c;
-    if (obj_854->master_08->b4 >= 0x46 && obj_854->master_08->b4 != 0xf) {
+    if (obj_854->master_08->type_04 >= 0x46 && obj_854->master_08->type_04 != 0xf) {
         b928 = obj_854->v_164();
         obj_854->v_340(&w890, &s1);
         obj_854->v_340(&w892, &s1);
@@ -2285,19 +2285,19 @@ void C_tpnl_obj::Refresh_5AB490()
             b954 = obj_854->Order_52BDA0()->b169;
         else
             b954 = 0;
-        if (obj_854->master_08->b4 == 0x50) {
+        if (obj_854->master_08->type_04 == 0x50) {
             b955 = obj_854->b1b5;
             b956 = obj_854->b1ec;
             w958 = obj_854->w1ee;
         }
         f95c = obj_854->group_id_78;
-        w964 = obj_854->master_08->w16;
+        w964 = obj_854->master_08->cls_16;
     }
-    if (obj_854->master_08->b4 >= 0x1e) {
+    if (obj_854->master_08->type_04 >= 0x1e) {
         b90a = obj_854->facet_35;
         f90c = obj_854->fb8;
     }
-    if (obj_854->master_08->b4 == 0x50) {
+    if (obj_854->master_08->type_04 == 0x50) {
         O5AADObj* o = obj_854;
         b878 = o->object_state_48;
         f87c = (float)o->Hp_52F7A0();
@@ -2308,7 +2308,7 @@ void C_tpnl_obj::Refresh_5AB490()
         O5AADPlr* pl = player_850;
         f914 = (int)pl->fa8->f2c;
         f918 = (int)pl->fa8->f10;
-        if (obj_854->owner_0c == pl && (obj_854->master_08->w10 == 0x32 || obj_854->master_08->w10 == 0xc7)) {
+        if (obj_854->owner_0c == pl && (obj_854->master_08->id_10 == 0x32 || obj_854->master_08->id_10 == 0xc7)) {
             O5AADHit* h = o->f130->CurrentAction_406170();
             if (h) {
                 float t = h->f2c;
@@ -2473,7 +2473,7 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
                 for (i = 0; i < 0x28; i++) {
                     if (rec[i].b28 && rec[i].f20 == -2) {
                         O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
-                        if (p && (o->master_08->w10 == p->master_08->w10 || (o->master_08->b97 == 3 && p->master_08->b97 == 3)))
+                        if (p && (o->master_08->id_10 == p->master_08->id_10 || (o->master_08->interface_kind_97 == 3 && p->master_08->interface_kind_97 == 3)))
                             player_850->Select_4AD860(p);
                     }
                 }
@@ -2484,7 +2484,7 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
             for (i = 0; i < 0x28; i++) {
                 if (rec[i].b28 && rec[i].f20 == -2) {
                     O5AADObj* p = g_5AB8B0_6645C4->world_41c->Get_5EA420(rec[i].f24);
-                    if (p && o->master_08->w10 != p->master_08->w10 && (o->master_08->b97 != 3 || p->master_08->b97 != 3))
+                    if (p && o->master_08->id_10 != p->master_08->id_10 && (o->master_08->interface_kind_97 != 3 || p->master_08->interface_kind_97 != 3))
                         player_850->Select_4AD860(p);
                 }
             }
