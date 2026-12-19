@@ -1526,7 +1526,7 @@ MATCH_FUNC(0x59CE70)
 void C_vt62B5A0::Save_59CE70(int fd)
 {
 #ifndef MATCHED_NATIVE
-    ((C_vt622368*)this)->Save_4AC4E0(fd);
+    ((C_vt622368*)this)->C_vt622368::Save_4AC4E0(fd);
     sub_4BEBD0(fd, &g_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0xa0), 1);
     sub_4BEBD0(fd, P59CE70(0x1034), 4);

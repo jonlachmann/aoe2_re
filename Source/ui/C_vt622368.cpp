@@ -471,7 +471,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
         else
             list_7c = new T4AA600List_49A160(0x40, 0x80);
         list_80 = new T4AA600List_49A160(0x200, 0x200);
-        ((C_vt622368*)this)->NewScore_4AEA10();
+        ((C_vt622368*)this)->C_vt622368::NewScore_4AEA10();
         visible_88 = new T5DDB90(world->map_34, (C_vt622368*)this);
     } else {
         list_78 = 0;
