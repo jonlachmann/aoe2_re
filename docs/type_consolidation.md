@@ -578,3 +578,102 @@ unmapped views and filed the unit views under C_cluster_436BE0):
   level still lives in C_vt627844 in the source chain (0x138..0x16F), C_vt61E328.hpp stays a standalone view.
 - collect.py still maps 58 player/owner views to C_vt61CE24 through `methods (cluster/inherited only)` (a
   tiny getter shared by both classes, e.g. 0x48F970); they are excluded from the unit counts above.
+
+## Cleanup batch 3: action base types, unit slot signatures, action rebase (2026-12-19, branch types-clean3)
+
+Every Source commit gated (rename.py check: full match.py [6723/6723], no WIP worse, check_calls 0 MATCH
+mismatches, native compile of the changed TUs and their includers, build_matched 389/389).
+
+### C_vt61D2C0 (action base) fields and slots, from the binary
+
+- +0x04 `short` (0x4060B0 compares slot +0x18 0x409A00's result with `movsx`); GetActionType_409A00 returns short.
+- +0x10 `C_vt627094* target_10`: saved as its +0x04 id (0x4098D0), relinked through 0x529B40; any object can
+  be a target (trees and mines are static objects). +0x14 follows the actor view (C_vt61CE24*, below).
+- +0x30 `TMasterActEntry* task_30`: 0x409660 loads `actor->master_08->actions_F8->items[idx]`; saved as its +0x02 id.
+- +0x34 stays `C_vt61CAB4*` (0x409810 news it, ctor 0x405790 stores vtable 0x61CAB4: RGE_Action_List).
+- +0x38 `TWorldSprite* sprite_38` (was `int field_38`): 0x529B60 indexes the world's +0x44 sprite table; saved
+  as its +0x72 id; C_vt61CD2C stores the master's +0x18/+0xC8 sprites there.
+- slot +0x54 takes `C_vt627094*` (the base body 0x409AD0 reads +0x04 and calls slots +0xCC/+0xD0 on it);
+  +0x5C stays `unsigned char` (base body 0x54ADD0 stores the byte, 0x4015F0 masks it with 0xFF); +0x30/+0x34
+  are `int (C_vt627094*, float, float, float)` (base 0x5C6880: `xor eax,eax; ret 0x10`).
+
+### Unit slot signatures (docs/unit_vtable.md, 32 -> 22 disagreements)
+
+Decided from the bodies: +0x1BC Path_48D820 a2 / +0x1C0 Path_48D790 a4 float (forwarded as the pathfinder
+0x4A7900's `float range`); +0x2F0 Turn_48CC70 x/y float (0x48CBC0 flds them); +0xD8 ActionTarget_408A90 returns
+`C_vt627094*` (the current action's slot +0x4C); +0x4C ChangeOwner_408960 `T627094Owner*` (0x52A460 reads +0x74);
++0x5C SetType_408010 `T627094Unit*`; +0xCC/+0xD0 take the worker object (0x435A10 dereferences it); +0x17C
+`(float, float, float, float, int, int)` (AttackPoint_436370); +0x228 four floats (0x531F60); +0x88 Set_52B330 b
+float (attribute_amount_held_44); +0x334/+0x338 take object pointers (0x402850 passes the actor and target,
+0x434FB0 dereferences). The views' side (int for float/pointer) was fixed with `rename.py param` on the view
+slots: +0xA0/+0x308 a4, +0x38 z, +0x2F0 x/y, +0x88 b. The 22 left are mostly views typing a slot their own
+way (Vector3 by value vs three floats, point records by value, unrelated record pointers) or one view each.
+
+### Folds and the action rebase
+
+- U61C524 (the action actor view, C_vt61C524.hpp) -> C_vt61CE24 after its disagreements: V_17C float, V_334/
+  V_338 pointers, Zone_52BDB0 returns char (`(unsigned char)` instead of `& 0xff`), field_20 the inside_obj_20
+  pointer, M_435830 declared in C_vt627844 like M_435AD0 (combat level), U401000 no longer derives from it.
+- TActUnit (sim/TActionView.hpp) and U628280 -> C_vt61CE24; TActView -> C_vt61D2C0: the 15 classes deriving from
+  it (and C_vt6286E8's 0x5426A0 view) now derive from the action base.
+- The 16 standalone action classes: `rename.py split-base CLASS` moves their slots 0..23 and fields below
+  +0x40 into `CLASS_Base`, then `fold C_vt61D2C0 CLASS_Base` rebases them. 8 needed `--slot-bodies` (the
+  override split: a slot the class defines itself, e.g. C_vt61C71C::SetState_402F50 at +0x5C, stays a plain
+  `_ADDR` method; its virtual calls name the base slot). Field fixes on the way: +0x30 `TMasterActEntry*` in
+  TActView/C_vt628368/C_vt628528 (ctor stores cast their int argument), C_vt61CB58 +0x0C and C_vt61CD2C
+  +0x3C/+0x3D unsigned char, C_vt61CD2C +0x38 sprite. Action classes on C_vt61D2C0: 2/33 -> 33/33.
+- 26 more unit views folded (8 after the slot fixes, 18 after the rebase made their casts no-ops). Backed off:
+  T53ECA0Obj (WIP 0x53ECA0 47/1 -> 50/3), C_vt621A28_VT (member the class lacks); skipped by the batch-2 rule
+  (pointee casts > 1/3 of the uses): U403FC0, T628B7CUnit, TlUnit62B214, T53FE60Obj, T54B2B0Obj, ...
+
+### Tooling (Scripts/types/rename.py, collect.py)
+
+- `fold` rebases classes deriving from the folded view (same sizeof; a derived slot overriding a view slot
+  by name is refused), knows the authoritative classes' bases outside its probe (derived-to-base params),
+  skips the pointee cast for `field->m` when m is declared by the canonical pointee class or its bases,
+  accepts null stores and reinterpreted `&field`, casts the right-hand side of a store into a cast field, and
+  casts the arguments of slots the view types as another view's pointer (or int).
+- `split-base CLASS [--bytes 0x40 --slots 24] [--slot-bodies] [--name N]`: whole definition lines move (a line
+  mixing both parts fails; macro-declared slots are placed at their expansion lines); the class layout and
+  vftable signatures are verified unchanged. `--slot-bodies` renames the class's unqualified calls of the
+  moved bodies through the AST (a regex version renamed an unrelated view method once).
+- collect.py: an inherited accessor slot (call-free, <= 8 bytes, several classes' vtables: 0x48F970
+  `mov eax,[ecx+4]; ret`, folded by the linker) is no class evidence: the player/owner views mapped to
+  C_vt61CE24 at 0.6 through it 63 -> 7 (no header-disagreement change).
+
+### Numbers (before = main 829ed8bf, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5630 / 2768 | 5600 / 2770 |
+| unit-hierarchy views left (polymorphic) | 189 (117) | 161 (93) |
+| action classes deriving from C_vt61D2C0 | 2 / 33 | 33 / 33 |
+| unit slot signature disagreements (unit_vtable.md) | 32 | 22 |
+| byte-offset casts (collect.py) | 1572 | 1572 |
+| pointer casts (token scan) | 17423 | 18227 |
+| `*(int*)&` | 114 | 114 |
+| header disagreements high / medium / low / info | 6 / 155 / 805 / 1650 | 6 / 155 / 757 / 1564 |
+| native function stubs (build_matched) | 2690 | 2674 |
+
+Pointer casts went up by ~800: the rebased action bodies keep their TU-local unit views
+(`((T546CC0Obj*)actor_08)->...`) and the master/owner/task views through pointee casts where the canonical
+member has the canonical type (`((C_vt61CE24*)target_10)` where the base's target is a C_vt627094). They mark
+exactly the views still to fold; folding the master record hierarchy and the player class removes most.
+
+### Left, and what needs a decision
+
+- The 22 slot disagreements left (docs/unit_vtable.md); several are now one view typing the slot the old way
+  (+0x5C int, +0x1BC int, +0xD8 int return): `rename.py param` on the view, then fold.
+- Unit views left 161: by blocker, the pointee-heavy ones (master record S4781E0 -> C_vt620D6C -> C_vt621110 ->
+  C_vt620C7C, the player C_vt622368, the AI record) dominate; fold those classes' views first, then U403FC0,
+  T628B7CUnit, TlUnit62B214, T53FE60Obj, T54B2B0Obj, CC40Obj fall under the 1/3 rule.
+- The task record: TMasterActEntry (ui/C_vt620C7C.hpp) is a 8-byte partial; the action TUs read it through
+  T53DAC0Type / T548870Type / T542B80Type ... views (range_24, task_34/38, ping_44, rate_1c). One RGE task
+  layout (genie Task: type +0, id +2, is_default +4, action type +6, ...) would fold them.
+- Target type: C_vt61D2C0 +0x10 is `C_vt627094*` (binary: any object), +0x14 and Target_409E20/
+  Target2_409E40 return `C_vt61CE24*` (the actor view's fold): decide whether +0x14 (the "work target",
+  relinked like +0x10) is also any object.
+- Override names: the 8 `--slot-bodies` classes keep their slot bodies as plain methods; the canonical slot
+  renames (108 rows in unit_vtable.md) need the same split on the unit hierarchy.
+- C_vt61E328 split (combat level 0x170) and the player/owner views' real class (now unmapped or synthetic
+  `Ow403250`): not attempted.
