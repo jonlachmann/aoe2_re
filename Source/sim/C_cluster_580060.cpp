@@ -1112,7 +1112,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         return 1;
     if (!u->Attack_1BC(tid, u->Range_128(), 0, -1, -1, 0))
         return 0;
-    char r = Order_57D850(u->id_04, t->world_x_38, t->world_y_3c, tid, ((C_vt622368*)t->owner_0c)->player_id, 0, 0, -1, 0, 50) != 0;
+    char r = Order_57D850(u->id_04, t->world_x_38, t->world_y_3c, tid, t->owner_0c->player_id, 0, 0, -1, 0, 50) != 0;
     return r;
 }
 

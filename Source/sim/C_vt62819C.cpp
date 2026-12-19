@@ -623,7 +623,7 @@ int C_vt62819C::Set_53E6E0(C_vt61CE24* t, float x, float y, float z)
 MATCH_FUNC(0x53E700)
 int C_vt62819C::Set_53E700(C_vt61CE24* t, float x, float y, float z)
 {
-    if (t && ((C_vt622368*)t->owner_0c)->player_id == ((C_vt622368*)actor_08->owner_0c)->player_id)
+    if (t && t->owner_0c->player_id == actor_08->owner_0c->player_id)
     {
         if (t == ((C_vt61CE24*)target_10) && (state_0c == 4 || state_0c == 6))
             return 1;

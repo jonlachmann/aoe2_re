@@ -88,7 +88,7 @@ void C_vt628280::Activate_53E8E0(char ok)
         if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
             p = ((C_vt627428*)o)->field_1c4;
         C_vt61CE24* u = (C_vt61CE24*)actor_08;
-        if (((C_vt622368*)o->owner_0c) == ((C_vt622368*)u->owner_0c) && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
+        if (o->owner_0c == u->owner_0c && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget2_409B50((C_vt61CE24*)o);
             SetTarget_402960(0);
             SetState_4015F0(8);
@@ -488,7 +488,7 @@ int C_vt628280::MoveTo_53F0B0(C_vt61CE24* o, float x, float y, float z)
         if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
             p = ((C_vt627428*)o)->field_1c4;
         C_vt61CE24* u = (C_vt61CE24*)actor_08;
-        if (((C_vt622368*)o->owner_0c) == ((C_vt622368*)u->owner_0c) && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
+        if (o->owner_0c == u->owner_0c && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_402960(0);
             SetTarget2_409B50((C_vt61CE24*)o);
             SetState_4015F0(8);
@@ -517,7 +517,7 @@ int C_vt628280::Work_53F150(C_vt61CE24* o, float x, float y, float z)
         if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
             p = ((C_vt627428*)o)->field_1c4;
         C_vt61CE24* u = (C_vt61CE24*)actor_08;
-        if (((C_vt622368*)o->owner_0c) == ((C_vt622368*)u->owner_0c) && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
+        if (o->owner_0c == u->owner_0c && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_402960(0);
             SetTarget2_409B50((C_vt61CE24*)o);
             SetState_4015F0(8);

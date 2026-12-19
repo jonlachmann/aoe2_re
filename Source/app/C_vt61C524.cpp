@@ -229,7 +229,7 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
     this->field_56 = a9;
     this->field_58 = 0;
     this->field_5a = 0;
-    if (target != 0 && ((C_vt622368*)target->owner_0c) == ((C_vt622368*)unit->owner_0c))
+    if (target != 0 && target->owner_0c == unit->owner_0c)
         this->field_59 = 1;
     else
         this->field_59 = 0;
@@ -372,9 +372,9 @@ void C_vt61C71C::M_402EC0(char a1)
         return;
     }
     if (((C_vt620E50*)((C_vt61CE24*)target_10)->master_08)->type_04 == 0x50)
-        ((G402EC0*)g_6645c4)->V_44(0xbf9, ((C_vt622368*)actor_08->owner_0c)->player_id);
+        ((G402EC0*)g_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
     else
-        ((G402EC0*)g_6645c4)->V_44(0xbfa, ((C_vt622368*)actor_08->owner_0c)->player_id);
+        ((G402EC0*)g_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
     SetState_4015F0(0xb);
 }
 #endif
@@ -413,9 +413,9 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         if (((C_vt61CE24*)target_10) != 0 && !((C_vt61CE24*)target_10)->CanAttach_DC())
         {
             if (is50)
-                ((G402EC0*)g_6645c4)->V_44(0xbf9, ((C_vt622368*)actor_08->owner_0c)->player_id);
+                ((G402EC0*)g_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
             else
-                ((G402EC0*)g_6645c4)->V_44(0xbfa, ((C_vt622368*)actor_08->owner_0c)->player_id);
+                ((G402EC0*)g_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
             SetState_4015F0(0xb);
             return;
         }
@@ -1909,7 +1909,7 @@ void C_vt61D2C0::SetTarget2_409B50(C_vt627094* t)
 {
     if (this->target2_14 != 0 && this->target2_14 != t)
     {
-        C_vt61CE24* u = ((W61C524*)((C_vt622368*)this->actor_08->owner_0c)->world_8c)->Get_5EA420(this->target2Id_1C);
+        C_vt61CE24* u = ((W61C524*)this->actor_08->owner_0c->world_8c)->Get_5EA420(this->target2Id_1C);
         if (u != 0)
             u->Dec_41A410(this->actor_08);
     }
@@ -2038,7 +2038,7 @@ MATCH_FUNC(0x409E20)
 C_vt627094* C_vt61D2C0::Target_409E20()
 {
     if (this->targetId_18 >= 0)
-        return ((W61C524*)((C_vt622368*)this->actor_08->owner_0c)->world_8c)->Get_5EA420(this->targetId_18);
+        return ((W61C524*)this->actor_08->owner_0c->world_8c)->Get_5EA420(this->targetId_18);
     return 0;
 }
 
@@ -2047,7 +2047,7 @@ MATCH_FUNC(0x409E40)
 C_vt627094* C_vt61D2C0::Target2_409E40()
 {
     if (this->target2Id_1C >= 0)
-        return ((W61C524*)((C_vt622368*)this->actor_08->owner_0c)->world_8c)->Get_5EA420(this->target2Id_1C);
+        return ((W61C524*)this->actor_08->owner_0c->world_8c)->Get_5EA420(this->target2Id_1C);
     return 0;
 }
 

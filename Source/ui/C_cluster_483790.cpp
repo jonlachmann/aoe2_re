@@ -1630,7 +1630,7 @@ void C_cluster_483790::Pass_4866B0(char flag)
     for (int p = 1; p < world->nplayers; p++) {
         unsigned char bits = 0;
         for (int q = 1; q < world->nplayers; q++) {
-            if (!((C_vt622368*)world->players[p])->IsSelf_4AAEE0(q))
+            if (!world->players[p]->IsSelf_4AAEE0(q))
                 bits += 1 << (q - 1);
         }
         int cx = world->players[p]->ViewX_5A5B10();

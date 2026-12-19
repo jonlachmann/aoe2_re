@@ -3046,12 +3046,12 @@ int C_vt61CE24::FollowPath_48F990()
         if (P48->state_1c == 2) {
             Vector3 toPt = position_E4 - pts->GetAt_4A6EE0(P48->step_18);
             if (IsMode_52C620(1)) {
-                if (!((C_vt622368*)owner_0c)->M_4AB200((unsigned char)byte_D5) || tries >= 3) {
+                if (!owner_0c->M_4AB200((unsigned char)byte_D5) || tries >= 3) {
                     Stop_48F830();
                     byte_D5++;
                     return 0;
                 }
-                ((C_vt622368*)owner_0c)->Inc_4AB240();
+                owner_0c->Inc_4AB240();
                 byte_D5 = 0;
                 ++tries;
             }

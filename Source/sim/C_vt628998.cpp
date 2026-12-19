@@ -90,7 +90,7 @@ void C_vt628998::Activate_544E20(char a)
 {
     if (!a)
         return;
-    TActRes* r = ((TActRes*)((C_vt622368*)actor_08->owner_0c)->attrs);
+    TActRes* r = ((TActRes*)actor_08->owner_0c->attrs);
     if (r->f[1] < g_6289f8) {
         SetState_4015F0(0xd);
         return;
@@ -133,7 +133,7 @@ char C_vt628998::Update_544EA0()
             rate = 1000.0f;
         else {
             C_vt61CE24* u = (C_vt61CE24*)actor_08;
-            rate = ((U544EA0World*)((C_vt622368*)u->owner_0c)->world_8c)->dt_a8 * ((U544EA0Master*)u->master_08)->rate_104;
+            rate = ((U544EA0World*)u->owner_0c->world_8c)->dt_a8 * ((U544EA0Master*)u->master_08)->rate_104;
             float hp = ((U544EA0Master*)u->master_08)->hp_2a;
             if (hp > u->hp_30) {
                 float r = u->hp_30 / hp;
@@ -150,9 +150,9 @@ char C_vt628998::Update_544EA0()
                 v = u->attribute_amount_held_44;
             u->Set_52B330(4, v + 5.0f);
             ((C_vt627844*)actor_08)->Slot_360();
-            ((C_vt622368*)actor_08->owner_0c)->AddAttr_4AC310(4, 5.0f, 0);
+            actor_08->owner_0c->AddAttr_4AC310(4, 5.0f, 0);
             SetState_4015F0(1);
-            C_vt622368* p = ((C_vt622368*)actor_08->owner_0c);
+            C_vt622368* p = actor_08->owner_0c;
             if (p->player_id == ((U544EA0World*)p->world_8c)->viewed_94)
                 g_6645c4->PlaySound_4222C0(0x13, 0, 0);
             return 1;

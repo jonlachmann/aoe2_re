@@ -295,7 +295,7 @@ int C_vt62A1AC::Best_586570(float* out)
     int best = -1;
     float bestv = 0;
     for (int i = 0; i < g_77225C; i++) {
-        if (!((C_vt622368*)unit_04->info_c)->IsEnemy_4AAEA0(((unsigned char*)&g_772270[i * 2])[5]))
+        if (!unit_04->info_c->IsEnemy_4AAEA0(((unsigned char*)&g_772270[i * 2])[5]))
             continue;
         S62A1ACObj* o = Lookup_419790(g_772270[i * 2]);
         if (!o || o->state_48 >= 3)

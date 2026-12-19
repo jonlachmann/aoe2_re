@@ -162,7 +162,7 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->owner_0c) {
         if (t->selected_36 & 1)
-            ((C_vt622368*)t->owner_0c)->SelectRemove_4AD860((S622368Item*)t);
+            t->owner_0c->SelectRemove_4AD860((S622368Item*)t);
         t->owner_0c->Removed_4AE880(t, t->sleep_flag_49, t->dopple_flag_4a, t->owner_node_58);
         t->owner_0c = 0;
     }
@@ -269,7 +269,7 @@ void C_vt627094::Destroy_526CA0()
             sprite_list_18->Clear_41A690();
         if (owner_0c) {
             if (selected_36 & 1)
-                ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
+                owner_0c->SelectRemove_4AD860((S622368Item*)this);
             owner_0c->Removed_4AE880(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
             owner_0c = 0;
         }
@@ -1466,7 +1466,7 @@ MATCH_FUNC(0x529B90)
 void C_vt627094::Save_529B90(int fd)
 {
     sub_4BEBD0(fd, &type_4e, 1);
-    sub_4BEBD0(fd, &((C_vt622368*)owner_0c)->player_id, 1);
+    sub_4BEBD0(fd, &owner_0c->player_id, 1);
     sub_4BEBD0(fd, &master_08->id_10, 2);
     short target;
     if (!sprite_10)
@@ -1532,7 +1532,7 @@ void C_vt627094::Unplace_529DB0()
     world_x_38 = -1.0f;
     world_y_3c = -1.0f;
     world_z_40 = -1.0f;
-    ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
+    owner_0c->SelectRemove_4AD860((S622368Item*)this);
     sel_group_37 = 0;
 }
 
@@ -1760,7 +1760,7 @@ void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
     if (!((T627094Gfx**)o->objs)[master_08->id_10])
         return;
     if (selected_36 & 1)
-        ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
+        owner_0c->SelectRemove_4AD860((S622368Item*)this);
     float frac = hp_30 / master_08->hit_points_2a;
     TakeMode2Attrs_527680();
     if (object_state_48 == 2)
@@ -1860,12 +1860,12 @@ void C_vt627094::SetType_52A7A0(C_vt621200* t)
         UpdateDamage_28();
     if (tile_1c)
         Unexplore_F4(owner_0c, 0, -1, 0);
-    ((C_vt622368*)owner_0c)->Count_4AEA70(master_08->id_10, -1);
-    ((C_vt622368*)owner_0c)->Count_4AEB80(master_08->id_10, -1);
+    owner_0c->Count_4AEA70(master_08->id_10, -1);
+    owner_0c->Count_4AEB80(master_08->id_10, -1);
     g_66db74->Remove_49BBB0(this);
     master_08 = t;
-    ((C_vt622368*)owner_0c)->Count_4AEA70(t->id_10, 1);
-    ((C_vt622368*)owner_0c)->Count_4AEB80(master_08->id_10, 1);
+    owner_0c->Count_4AEA70(t->id_10, 1);
+    owner_0c->Count_4AEB80(master_08->id_10, 1);
     if (tile_1c)
         Explore_F0(owner_0c, 0, -1, 0);
     g_66db74->Add_49B660(this);
@@ -1916,7 +1916,7 @@ void C_vt627094::Kill_52A990()
         if (inside_obj_20)
             M_52AF30();
         if (selected_36 & 1)
-            ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
+            owner_0c->SelectRemove_4AD860((S622368Item*)this);
         hp_30 = 0;
         SetSleep_52C190(0);
         SetState_52AC50(7);
@@ -1928,7 +1928,7 @@ MATCH_FUNC(0x52A9E0)
 void C_vt627094::ZeroHp_52A9E0()
 {
     if (selected_36 & 1)
-        ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
+        owner_0c->SelectRemove_4AD860((S622368Item*)this);
     SetSleep_52C190(0);
     hp_30 = 0;
 }
@@ -2116,7 +2116,7 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
     }
     o->Attach_E8(this);
     if (selected_36 & 1)
-        ((C_vt622368*)owner_0c)->SelectRemove_4AD860((S622368Item*)this);
+        owner_0c->SelectRemove_4AD860((S622368Item*)this);
 }
 
 // 0x52AF50 — vtable +0xE8: attach o to this object's +0x24 list (created on

@@ -1073,7 +1073,7 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
         y1 = map->h_0c - 1;
     for (int i = x0; i <= x1; i++) {
         for (int j = y0; j <= y1; j++) {
-            if (((T544AE0Vis*)((C_vt622368*)actor_08->owner_0c)->visible_88)->Get_5DDB50(i, j) != 0xf)
+            if (((T544AE0Vis*)actor_08->owner_0c->visible_88)->Get_5DDB50(i, j) != 0xf)
                 continue;
             T544AE0Tile* tile = &map->rows_8e8c[j][i];
             for (int k = 0; k < tile->count_0d; k++) {

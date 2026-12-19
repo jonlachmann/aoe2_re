@@ -507,7 +507,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
                         continue;
                     if (((T435170Type*)o->master_08)->b_93 < ((T435170Type*)master_08)->b_13c)
                         continue;
-                    if (((C_vt622368*)o->owner_0c)->Get_48F970() != 1)
+                    if (o->owner_0c->Get_48F970() != 1)
                         continue;
                     o->V_170(id_04, o->id_04, 0x20f, id_04, (int)o->hp_30,
                              ((T435170Type*)o->master_08)->hp_2a);
@@ -603,12 +603,12 @@ void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a
             who = a5->id_04;
         V_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, ((T435AD0Type*)master_08)->hp_2a);
         if (a5->owner_0c != owner_0c)
-            ((C_vt622368*)owner_0c)->M_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
+            owner_0c->M_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
                                              ((T435AD0Type*)master_08)->hp_2a);
     }
     if (hp_30 < 1.0) {
         hp_30 = 0;
-        ((C_vt622368*)owner_0c)->Slot_120(id_04, who);
+        owner_0c->Slot_120(id_04, who);
     }
     if (((T435AD0Type*)master_08)->snd_4c) {
         int x, y;
@@ -868,7 +868,7 @@ void C_vt61E328::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
     if (state_48 == 2 || (state_48 == 0 && a3 == 0x1f4)) {
         if (field_6c == 0 || !field_6c->V_14(a1, a2, a3, a4, a5, a6)) {
             if (a3 != 0x2bb)
-                ((C_vt622368*)owner_0c)->M_4AE900(a1, a2, a3, a4, a5, a6);
+                owner_0c->M_4AE900(a1, a2, a3, a4, a5, a6);
         }
     }
 }
