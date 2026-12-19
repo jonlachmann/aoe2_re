@@ -990,7 +990,7 @@ float C_vt61D2C0::TargetZ_409E00()
 }
 
 MATCH_FUNC(0x409A00)
-unsigned short C_vt61D2C0::GetActionType_409A00()
+short C_vt61D2C0::GetActionType_409A00()
 {
     return this->actionType_04;
 }
@@ -1017,7 +1017,7 @@ int C_vt61C524::M_4015E0()
 }
 
 MATCH_FUNC(0x402960)
-void C_vt61C524::SetTarget_402960(int a1)
+void C_vt61C524::SetTarget_402960(C_vt627094* a1)
 {
     if (a1 != this->target_10)
     {
@@ -1512,7 +1512,7 @@ int C_vt61C524::Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4)
     return 0;
 set:
     field_5a = 0;
-    SetTarget_402960((int)t);
+    SetTarget_402960(t);
     *(float*)&field_5c = t->world_x_38;
     *(float*)&field_60 = t->world_y_3c;
     *(float*)&field_64 = t->world_z_40;
@@ -1690,7 +1690,7 @@ void C_vt61C524::M_402850()
 {
     if (this->target_10 != 0)
     {
-        this->actor_08->V_338(this->target_10, this->actor_08);
+        this->actor_08->V_338((int)this->target_10, this->actor_08);
         this->field_58 = 0;
         return;
     }
@@ -1756,7 +1756,7 @@ extern float g_6611fc;
 class W409600C {
 public:
     char pad_00[4];
-    int* field_04;                // +0x04
+    TMasterActEntry** field_04;   // +0x04
 };
 class W409600B {
 public:
@@ -1811,7 +1811,7 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
     if (a2 == -1)
         this->target_10 = 0;
     else
-        this->target_10 = a2;
+        this->target_10 = (C_vt627094*)a2;
     sub_4BE980(fd, (char*)&a2, 4);
     if (a2 == -1)
         this->target2_14 = 0;
@@ -1835,7 +1835,7 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
     sub_4BE980(fd, (char*)&this->field_3c, 1);
     this->subActions_34->Load_4057F0(fd);
     sub_4BE980(fd, (char*)&idx, 2);
-    this->field_38 = ((C_vt627094*)this->actor_08)->Get_529B60(idx);
+    this->sprite_38 = (TWorldSprite*)((C_vt627094*)this->actor_08)->Get_529B60(idx);
     return 1;
 }
 
@@ -1853,7 +1853,7 @@ int C_vt61D2C0::Init_4097C0(U61C524* a1)
     this->timer_2C = 0;
     this->task_30 = 0;
     this->subActions_34 = MakeActionList_409810((int)a1);
-    this->field_38 = 0;
+    this->sprite_38 = 0;
     this->field_3c = 0;
     this->field_3d = 0;
     return 1;
@@ -1887,9 +1887,9 @@ MATCH_FUNC(0x409880)
 void C_vt61D2C0::Relink_409880()
 {
     if (target_10) {
-        target_10 = (int)((R409880*)actor_08)->Relink_529B40(target_10);
+        target_10 = (C_vt627094*)((R409880*)actor_08)->Relink_529B40((int)target_10);
         if (target_10)
-            targetId_18 = ((U61C524*)target_10)->id_04;
+            targetId_18 = target_10->id_04;
     }
     if (target2_14) {
         target2_14 = ((R409880*)actor_08)->Relink_529B40((int)target2_14);
@@ -1912,7 +1912,7 @@ void C_vt61D2C0::Save_4098D0(int fd)
     short sid;
     sub_4BEBD0(fd, &actionType_04, 2);
     sub_4BEBD0(fd, &state_0c, 1);
-    if (target_10 == 0) id = -1; else id = ((U61C524*)target_10)->id_04;
+    if (target_10 == 0) id = -1; else id = target_10->id_04;
     sub_4BEBD0(fd, &id, 4);
     if (target2_14 == 0) id = -1; else id = target2_14->id_04;
     sub_4BEBD0(fd, &id, 4);
@@ -1927,7 +1927,7 @@ void C_vt61D2C0::Save_4098D0(int fd)
     sub_4BEBD0(fd, &sid, 2);
     sub_4BEBD0(fd, &field_3c, 1);
     subActions_34->Save_405880(fd);
-    if (field_38 == 0) sid = -1; else sid = ((Id72_4098D0*)field_38)->id_72;
+    if (sprite_38 == 0) sid = -1; else sid = ((Id72_4098D0*)sprite_38)->id_72;
     sub_4BEBD0(fd, &sid, 2);
 }
 
@@ -1936,7 +1936,7 @@ void C_vt61D2C0::Save_4098D0(int fd)
 MATCH_FUNC(0x409A40)
 bool C_vt61D2C0::Check_409A40()
 {
-    if (target_10 && ((U61C524*)target_10)->state_48 >= 7)
+    if (target_10 && target_10->state_48 >= 7)
         SetTarget_402960(0);
     if (target2_14 && target2_14->state_48 >= 7)
         SetTarget2_409B50(0);
@@ -1955,7 +1955,7 @@ public:
 MATCH_FUNC(0x409A80)
 bool C_vt61D2C0::Check_409A80()
 {
-    if (target_10 && ((U61C524*)target_10)->state_48 >= 7)
+    if (target_10 && target_10->state_48 >= 7)
         SetTarget_402960(0);
     if (target2_14 && target2_14->state_48 >= 7)
         SetTarget2_409B50(0);
@@ -2052,7 +2052,7 @@ void C_vt61D2C0::M_409BD0(O_409BD0* o)
             u->V_40(v);
         V_44(o, (E_409BD0*)task_30, items[i]);
         ((Q_409BD0*)subActions_34)->V_1C(o, (E_409BD0*)task_30, items[i]);
-        task_30 = (int)items[i];
+        task_30 = (TMasterActEntry*)items[i];
         return;
     }
     V_44(o, 0, 0);
@@ -2143,7 +2143,7 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
         else if (st == 11)
             a = new N4073F0(actor_08, field_5c, field_60, field_64, 0, field_40);
         else if (target_10 != 0)
-            a = (N4073F0*)new N407460(actor_08, target_10, field_4c, field_40);
+            a = (N4073F0*)new N407460(actor_08, (int)target_10, field_4c, field_40);
         else if (targetX_20 != -1.0f)
             a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, field_4c, field_40);
         else if (field_5c != -1.0f)

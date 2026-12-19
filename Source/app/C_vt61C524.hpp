@@ -333,7 +333,7 @@ public:
     // Overrides of base-action slots (declared virtual in C_vt61D2C0).
     virtual void M_401500(char a1);   // override (slot +0x1C)
     virtual char Update_401930();   // override (slot +0x28)
-    virtual void SetTarget_402960(int a1);   // override (slot +0x54)
+    virtual void SetTarget_402960(C_vt627094* a1);   // override (slot +0x54)
     virtual void SetState_4015F0(unsigned char st);   // override (slot +0x5C)
 
     int field_40;                 // +0x40

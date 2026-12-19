@@ -9,6 +9,9 @@
 #include "Function.hpp"
 
 class U61C524;
+class C_vt627094;   // sim/C_vt627094.hpp: the static object (any object can be a target)
+struct TMasterActEntry;   // ui/C_vt620C7C.hpp: an entry of the actor master's +0xF8 task list
+class TWorldSprite;   // engine-late/C_vt62D238.cpp: a world sprite (graphic) record
 class C_vt61CAB4;
 struct M61C524;
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
@@ -37,16 +40,16 @@ public:
     virtual void Vt_18();
     virtual U61C524* Target_409E20();  // slot +0x4C
     virtual void Vt_20();
-    virtual void SetTarget_402960(int a1);  // slot +0x54
+    virtual void SetTarget_402960(C_vt627094* a1);  // slot +0x54 (base body 0x409AD0: reads +0x04 and calls slots +0xCC/+0xD0 on it)
     virtual void SetTarget2_409B50(U61C524* t);  // slot +0x58
-    virtual void SetState_4015F0(unsigned char st);   // slot +0x5C
+    virtual void SetState_4015F0(unsigned char st);   // slot +0x5C (base body 0x54ADD0 stores the byte at +0x0C; 0x4015F0 masks it with 0xFF)
 
-    unsigned short actionType_04;      // +0x04
+    short actionType_04;      // +0x04 (0x4060B0 compares slot +0x18's result with movsx)
     char pad_06[2];               // +0x06
     U61C524* actor_08;            // +0x08 actor unit
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    int target_10;                 // +0x10
+    C_vt627094* target_10;         // +0x10 (saved as its +0x04 id, relinked through 0x529B40)
     U61C524* target2_14;           // +0x14
     int targetId_18;                 // +0x18
     int target2Id_1C;             // +0x1C
@@ -54,21 +57,21 @@ public:
     float targetY_24;               // +0x24
     float targetZ_28;               // +0x28
     float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
-    int task_30;                 // +0x30
+    TMasterActEntry* task_30;      // +0x30 (actor master +0xF8 list entry; saved as its +0x02 id)
     C_vt61CAB4* subActions_34;         // +0x34
-    int field_38;                 // +0x38
+    TWorldSprite* sprite_38;       // +0x38 (world +0x44 sprite table entry via 0x529B60; saved as its +0x72 id)
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D
     char pad_3e[2];
 
     int M_409560();
     void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
-    void SetTarget_409AD0(int a1);     // unresolved callee at 0x409AD0
+    void SetTarget_409AD0(C_vt627094* a1);     // 0x409AD0 (unresolved callee; the base's slot +0x54 body)
     void Relink_409880();         // slot +0x10
     bool Check_409A40();          // slots +0x20/+0x24
     bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
     U61C524* Target2_409E40();          // slot +0x50
-    unsigned short GetActionType_409A00();
+    short GetActionType_409A00();
     bool M_409A20(int unused);
     bool M_409A30(int a, int b);
     void Dtor_409630();
