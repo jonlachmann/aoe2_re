@@ -447,3 +447,134 @@ Needs a decision / left:
   through it; needs the tribe player class (not attempted).
 - C_scr_sed 0xEC8 (real 0xED4), C_vt622060.hpp and C_TRIBE_Screen_Options.hpp fills: symbol-counter TUs
   (0x51A2E0, 0x501120, 0x4F1440); an enum pad per affected body would let them in.
+
+## Cleanup batch 2: the unit class and the action hierarchy (2026-12-18, branch types-clean2)
+
+### Mapping: unit views belong to the unit hierarchy
+
+collect.py used to file the unit views (`U61C524`, `T402AF0Unit`, `Unit55FA40`, ... in every action TU)
+under the this-edge cluster C_cluster_436BE0 (0.5-0.6): class_map put `C_vt627094::Dist_52B460` there. New
+evidence, `unit_family_evidence()` in collect.py:
+
+- vtable: clang's own vftable of the view (`clangast.vtables`, `-fdump-vtable-layouts`; exact slot
+  indices also for slots declared through macros, which the AST method list missed) is longer than any
+  vtable outside the hierarchy (101 slots, C_vt62B750/C_vt62B5A0): 0.85;
+- methods: the view declares a non-virtual `_ADDR` method a hierarchy class declares (the 0x52xxxx
+  static-object helpers): 0.8, and the level is at least that class;
+- shape: pointers at +0x08 (named master/type/proto/...) and +0x0C (owner/player), floats at two of
+  +0x38/+0x3C/+0x40: 0.7.
+
+Level: C_vt627094 when the view fits in the static object (<= 186 slots, fields < 0xA4), else C_vt61CE24 (the
+unit class: every actor and most targets of an action are action objects); deeper only when the view declares
+a deeper class's own method. Slots or fields past the level are a derived class's (the move-to actor view
+reads a building's +0x1C4 annex host): `fold` reaches them through a downcast. Two guards: no pointee
+propagation from a unit's +0x08/+0x0C to a unit class (a master/owner is no unit), and the shape rule needs
+the names (TObNode, a node holding `unit_8`, had the shape). A header view keeps the longest clang vftable seen
+over its includers (C_scr_game.hpp's VS4 macros). C_cluster_436BE0 has no views left.
+
+### The slot table: docs/unit_vtable.md (Scripts/types/vslots.py)
+
+`vslots.py` reads the binary vtables of the ten hierarchy classes, the views' clang vftables (layouts.json) and
+the symbol of every MATCH/WIP body (a full match.py log), and writes per slot index: the entry of every class,
+the introducing class, the implementations' names, the header's declaration, the names the views use, and the
+canonical name (the brief's rule: the introducing implementation's MATCH/WIP name unless it is a shared stub or
+generic, else the shallowest descriptive override, else the header's descriptive name, else `Slot_<OFF>`). A
+second table lists the slots whose canonical declaration and the views' declarations disagree in kind (arity,
+int vs float, int vs pointer, return): those are the decisions folds need.
+
+`vslots.py --apply` declares what no source class declared and gives signatures to the signature-less
+dispatch slots, from the implementation's own declaration (record pointers a header can't see become
+`void*`, hierarchy pointers the class itself): slots 0x330..0x378 in C_vt627844 (combat 0x61E328 and creatable
+0x627844 levels), 0x37C..0x384 in C_vt627428, the `slot_NNN` placeholders of C_vt627094 (named by the rule, or
+`Slot_<OFF>` where the canonical name is a non-virtual override body in the chain: an override with the slot's
+name would turn that body virtual), and `void ()` dispatch names (Draw_0C, SetHp_50, Damage_78 ...) that now
+carry the base implementation's parameters. Names the rule would change on already declared slots (115 slots,
+mostly named after the unit-level override, e.g. `Reinit_407E50` for 0x526B00 `Reinit_526B00`) are listed,
+not renamed: renaming one turns the derived override declaration into a new virtual unless the override is
+split into a non-virtual `_ADDR` body first (see "Left").
+
+### rename.py fold: polymorphic views onto the canonical class
+
+    $PY Scripts/types/rename.py [--dry] fold CLASS VIEW [VIEW...] [--down D1,D2]
+
+Every member of VIEW that some TU uses maps to CLASS's member: fields by offset with the same type (a pointer
+whose pointee is another view keeps the view type through a cast at the use; a derived-class pointer is read
+as the view's pointee type without one), virtual slots by vftable index (clang dumps of the TU and of a probe
+TU deriving from CLASS and its chain) with a compatible signature (same arity; float/int/pointer kinds agree;
+same-size or narrowing integers; derived-to-base pointers; `void*` parameters), non-virtual methods by the
+`_ADDR` suffix (a pointer return of another view type keeps it through a cast of the call). Members past CLASS
+resolve in the derived chain (C_vt627844, C_vt627428): `((C_vt627428*)u)->field_1c4`, or the view's own
+`(VIEW*)x` cast becomes `(C_vt627428*)x`. The definition becomes `#include` of CLASS's header, every token
+VIEW -> CLASS (signatures too: the mangled names change, match.py keys functions by `_ADDR`; `struct VIEW`
+-> `class CLASS`), and a file that needs a downcast includes the derived header. Refused: views with bases,
+ctors/dtors, bodies, static members, uses through macros, values/sizeof/arithmetic when sizeof differs, a
+written field that would need a cast. Gate: the rename.py gate.
+
+migrate.py was not extended: the unit views are nearly all in signatures and in headers shared by many TUs
+(C_vt61C524.hpp: 25), which migrate's per-TU model refuses by design; fold is the global variant.
+
+### Results (branch types-clean2, 38 commits on 788cd63d; every Source commit gated)
+
+- Folds: 49 views in 33 gated `fold` ops (one view or one defining file per op): 33 onto C_vt627094, 9 onto
+  C_vt61CE24 (T6288B8Unit, T543ED0Unit's neighbours SObj98, U403740/U_402110, V52D2E0/Vt52F210, T585C50Unit,
+  C_vt61D5A8_Obj), 5 helper "call" views onto C_vt627844, 2 onto C_vt627428. 963 member uses now name the
+  canonical members/slots; 172 pointee casts (views of the master/owner/AI records, which keep their own types)
+  and 9 downcasts (+0x1C4 annex host through C_vt627428) were added; `uncast` then dropped 7 no-op casts.
+  Driver: `foldplan` (dry run of every unit-family view) then folds whose pointee casts are at most a third of
+  their member uses (26 views skipped by that rule, e.g. T628B7CUnit 32 casts / 86 uses).
+- Gate refusals (restored, not folded): M6213Zone (MATCH 0x4829F0), TArrUnitRef/TArrZoneRef (0x49A6F0,
+  0x49A920, 0x49AAD0), U4093F0 (0x4093F0), TWorldSlotObj (WIP 0x51A2E0 91 -> 95, C1 counter). Including the
+  canonical header changes codegen of neighbours there (per-TU VC6 state); each needs a look, not a tool fix.
+- Slot declarations (`vslots.py --apply`, one gate with `uncast`): 22 slots declared (0x330..0x384), 29
+  `slot_NNN` placeholders named/typed, 15 signature-less dispatch slots typed. C_scr_sed.cpp's SymPad enum for
+  WIP 0x51A2E0 went 6 -> 11 enumerators (0 or 11 give 91; 1..10 give 95).
+- Not done: the 31 action classes are not rebased (see Left); no unit-view retype outside the folded views.
+
+Numbers (before = 788cd63d measured with this branch's collect/measure; the old collect.py mapping had 3014
+unmapped views and filed the unit views under C_cluster_436BE0):
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5678 / 2859 | 5630 / 2768 |
+| unit-hierarchy views left (polymorphic) | 237 (138) | 189 (117) |
+| byte-offset casts (collect.py) | 1567 | 1572 |
+| pointer casts (token scan) | 17269 | 17423 |
+| `*(int*)&` | 114 | 114 |
+| header disagreements high / medium / low / info | 6 / 155 / 805 / 1650 | 6 / 155 / 805 / 1650 |
+| unit slots declared under the canonical name / missing | 89 / 22 | 118 / 0 |
+| action classes deriving from C_vt61D2C0 | 2 / 33 | 2 / 33 |
+| typed bytes C_vt61CE24 / C_vt627094 / C_vt627428 | 267/272, 122/131, 463/490 | unchanged |
+
+### Left, and what needs a decision
+
+- 189 unit views. `rename.py --dry fold` names the blocker per view; by kind: (1) slot signatures that the
+  canonical declaration and the views disagree on (32 slots, second table of docs/unit_vtable.md: int vs float
+  in Path_48D820/OrderTask_408060/SetLocation_48CF00 arguments, int vs pointer in ChangeOwner_408960/
+  SetType_408010/ActionTarget_408A90's return, Turn_48CC70 (C_vt61CE24*, float, float) vs views'
+  (X*, int, int) ...): decide from the binary which side is right, fix the declaration (with `rename.py param`
+  for the int<->float ones), then fold; (2) pointee-heavy views (the master record hierarchy S4781E0 ->
+  C_vt620D6C -> C_vt621110 -> C_vt620C7C, the player class and the AI record are still views: folding them
+  first removes most of the 172 casts and unlocks the 26 skipped views); (3) the actor view U61C524
+  (C_vt61C524.hpp, 25 TUs): V_17C (float vs M_407C30's ints: batch 1 proved float), V_CC/V_D0 (pointer vs
+  AddWorker_CC/Dec_41A410 ints), Zone_52BDB0 (int vs Sound_52BDB0's char), field_20 (int vs inside_obj_20
+  pointer), M_435830 (a C_vt61E328 method no chain class declares), and U401000 derives from it.
+- Canonical slot names (108 "rename" rows): the rule names most slots after the introducing implementation
+  (`Reinit_526B00`, `Draw_5276E0`), while the headers use the unit-level override's name or a dispatch name.
+  Renaming needs the override split first: today C_vt61CE24 redeclares `virtual Reinit_407E50` with the body's
+  name; after a base rename that declaration would become a new slot. The split = make the override
+  declaration non-virtual (its `_ADDR` name stays), rename virtual-dispatch uses to the base name, keep
+  qualified calls. Where the base body is a non-virtual method of the same class with the slot's signature the
+  two declarations merge, and unqualified direct calls of the body become virtual (they must be qualified).
+- Part 2 (actions onto C_vt61D2C0): blocked on the base's own field types. 30 action definitions disagree
+  with C_vt61D2C0 at the same offsets: +0x04 short (28) vs unsigned short, +0x10 object pointer (24; infer.py
+  ptr 0.89) vs `int target_10`, +0x30 pointer (9; infer.py ptr) vs int, +0x38 pointer (6) vs int, +0x34 view
+  lists vs C_vt61CAB4*, +0x08 the actor views vs U61C524*; slot +0x54 takes an object pointer in the views,
+  `int` in the base (SetTarget_402960), +0x5C int vs unsigned char. Order: retype the base fields (+0x10/+0x14
+  C_vt627094*, +0x30/+0x38 pointers, +0x54/+0x58 params) with casts in the base bodies, fold U61C524 (actor)
+  into C_vt61CE24, then fold the TActView base view (15 classes derive from it) into C_vt61D2C0 and rebase the
+  16 standalone classes with `rename.py base` (needs an extension for a class that has no base yet: its own
+  slot list must map onto the base's by index).
+- C_vt61E328's split (combat level 0x170 vs the derived +0x178/+0x1C4 reads): not attempted; the combat
+  level still lives in C_vt627844 in the source chain (0x138..0x16F), C_vt61E328.hpp stays a standalone view.
+- collect.py still maps 58 player/owner views to C_vt61CE24 through `methods (cluster/inherited only)` (a
+  tiny getter shared by both classes, e.g. 0x48F970); they are excluded from the unit counts above.
