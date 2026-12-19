@@ -234,11 +234,11 @@ void C_vt628E24::SetCode_548440(unsigned char c)
     state_0c = c;
     if (c == 6) {
         b44 = 1;
-        U548440* u = (U548440*)unit_08;
+        U548440* u = (U548440*)actor_08;
         u->SetGraphic_40(u->master_08->gfx_1bc);
         *(int*)((char*)this + 0x2c) = 0;
         for (int i = 0; i < 4; i++) {
-            K548440* k = ((U548440*)unit_08)->att_1c8[i];
+            K548440* k = ((U548440*)actor_08)->att_1c8[i];
             if (k)
                 k->Kill_70();
         }
@@ -258,11 +258,11 @@ char C_vt628E24::Update_548490()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->rate_104;
-        progress_2c += rate;
-        if (progress_2c >= unit_08->master_08->time_17e) {
-            SetState_5C(1);
-            T628E24Unit* u = unit_08;
+            rate = ((T628E24Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T628E24Unit*)actor_08)->master_08->rate_104;
+        timer_2C += rate;
+        if (timer_2C >= ((T628E24Unit*)actor_08)->master_08->time_17e) {
+            SetState_4015F0(1);
+            T628E24Unit* u = ((T628E24Unit*)actor_08);
             short id = u->master_08->next_1fa;
             if (id != -1) {
                 void* t = u->owner_0c->types_74[id];
@@ -290,5 +290,5 @@ void C_vt628E24::Percent_548550(short* pct)
         *pct = 100;
         return;
     }
-    *pct = (short)(progress_2c * 100.0f / unit_08->master_08->time_17e);
+    *pct = (short)(timer_2C * 100.0f / ((T628E24Unit*)actor_08)->master_08->time_17e);
 }

@@ -9,36 +9,10 @@
 class U403FC0;   // unit / target view (sim/C_vt61C8E4.cpp)
 struct D403FC0;  // task record
 class V403FC0;   // movement object at +0x34
-class C_vt61C8E4 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt61C8E4_Base
+class C_vt61C8E4 : public C_vt61D2C0 {
 
 public:
-    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
-    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
-    virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
-    virtual void a12();
-    virtual void V_34(U403FC0* t, float x, float y, float z);  // +0x34
-    virtual void a14(); virtual void a15();
-    virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
-    virtual void a20();
-    virtual void V_54(U403FC0* t);        // +0x54
-    virtual void V_58(U403FC0* t);        // +0x58
-    virtual void V_5C(unsigned char st);  // +0x5C
-    short type_04;                /* +0x04 */
-    char pad_06[2];
-    U403FC0* unit_08;             // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    U403FC0* target_10;           // +0x10
-    U403FC0* field_14;            // +0x14
-    int target_id_18;             // +0x18
-    int target_id_1c;             // +0x1C
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    float field_2c;               // +0x2C
-    D403FC0* field_30;            // +0x30
-    V403FC0* move_34;             // +0x34
-    char pad_38[0x40 - 0x38];
     int field_40;                 // +0x40
     unsigned char field_44;       // +0x44
     unsigned char field_45;       // +0x45

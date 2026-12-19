@@ -35,21 +35,9 @@ public:
     T628E24Player* owner_0c;      // +0x0C
 };
 
-class C_vt628E24 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt628E24_Base
+class C_vt628E24 : public C_vt61D2C0 {
 public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22();
-    virtual void SetState_5C(unsigned char s);   // +0x5C
-    int pad_04;
-    T628E24Unit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[0x2c - 0x0d];
-    float progress_2c;            // +0x2C
-    char pad_30[0x40 - 0x30];
     int f40;                      // +0x40 target
     unsigned char b44;            // +0x44
     void Save_548400(int file);                  // slot +0x14

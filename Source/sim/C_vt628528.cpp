@@ -60,13 +60,13 @@ MATCH_FUNC(0x540D30)
 C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->field_30 = a2;
-    this->x_20 = a3;
+    this->task_30 = (TMasterActEntry*)a2;
+    this->targetX_20 = a3;
     *(void**)this = &g_vt_628528f;
-    this->type_04 = 0x6c;
-    this->y_24 = a4;
-    this->z_28 = a5;
-    this->seen_40 = (char*)sub_5F8FF0(*(short*)((char*)*(int*)((char*)*(int*)((char*)this->unit_08 + 0xc) + 0x8c) + 0x48), 1);
+    this->actionType_04 = 0x6c;
+    this->targetY_24 = a4;
+    this->targetZ_28 = a5;
+    this->seen_40 = (char*)sub_5F8FF0(*(short*)((char*)*(int*)((char*)*(int*)((char*)this->actor_08 + 0xc) + 0x8c) + 0x48), 1);
     return this;
 }
 
@@ -78,7 +78,7 @@ MATCH_FUNC(0x540D90)
 void C_vt628528::Save_540D90(int file)
 {
     ((Ta4098D0*)this)->Save_4098D0(file);
-    sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&unit_08)->owner_0c->world_8c->players_48);
+    sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&actor_08)->owner_0c->world_8c->players_48);
 }
 #endif
 
@@ -86,15 +86,15 @@ MATCH_FUNC(0x540DD0)
 void C_vt628528::Activate_540DD0(unsigned char v)
 {
     if (v != 0)
-        SetState_5C(6);
+        SetState_4015F0(6);
 }
 
 MATCH_FUNC(0x540DF0)
 void C_vt628528::SetState_540DF0(unsigned char v)
 {
-    field_0C = v;
+    state_0c = v;
     if (v == 10)
-        field_2C = 3.0f;
+        timer_2C = 3.0f;
 }
 
 // 0x540E70 — tell every other player that has objects within the unit's
@@ -147,17 +147,17 @@ public:
 MATCH_FUNC(0x540E10)
 char C_vt628528::Update_540E10()
 {
-    switch (field_0C) {
+    switch (state_0c) {
     case 1:
         return 1;
     case 6:
         Reveal_540E70();
-        SetState_5C(10);
+        SetState_4015F0(10);
         break;
     case 10:
-        field_2C -= unit_08->owner_0c->world_8c->tick_a8;
-        if (field_2C <= 0.0)
-            SetState_5C(6);
+        timer_2C -= ((T628528Unit*)actor_08)->owner_0c->world_8c->tick_a8;
+        if (timer_2C <= 0.0)
+            SetState_4015F0(6);
         break;
     }
     return 0;
@@ -166,11 +166,11 @@ char C_vt628528::Update_540E10()
 MATCH_FUNC(0x540E70)
 void C_vt628528::Reveal_540E70()
 {
-    T628528Unit* u = unit_08;
+    T628528Unit* u = ((T628528Unit*)actor_08);
     T540E70Master* m = u->master_08;
     short x0 = (short)(int)(u->x_38 - 1.0f - m->rx_34);
     short y0 = (short)(int)(u->y_3c - 1.0f - m->ry_38);
-    short x1 = (short)(int)(unit_08->x_38 + m->rx_34 + 1.0f);
+    short x1 = (short)(int)(((T628528Unit*)actor_08)->x_38 + m->rx_34 + 1.0f);
     short y1 = (short)(int)(m->ry_38 + u->y_3c + 1.0f);
     T540E70Map* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
@@ -186,7 +186,7 @@ void C_vt628528::Reveal_540E70()
             T540E70Tile* tile = &map->rows_8e8c[y][x];
             for (int k = 0; k < tile->count_0d; k++) {
                 T628528Unit* o = tile->list_14[k];
-                if (o->owner_0c != unit_08->owner_0c) {
+                if (o->owner_0c != ((T628528Unit*)actor_08)->owner_0c) {
                     char* p = &seen_40[o->owner_0c->id_9c];
                     if (!*p) {
                         *p = 1;

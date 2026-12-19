@@ -157,29 +157,9 @@ public:
         return id;
     }
 };
-class C_vt628FE4 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt628FE4_Base
+class C_vt628FE4 : public C_vt61D2C0 {
 public:
-    T628FE4_P4(v0) T628FE4_P4(v1) T628FE4_P4(v2) T628FE4_P4(v3) T628FE4_P4(v4)
-    virtual void v50();
-    virtual void SetTarget_54(T628FE4Obj* o);        // +0x54
-    virtual void SetTarget2_58(T628FE4Obj* o);       // +0x58
-    virtual void SetState_5C(int code);               // +0x5C
-    int pad_04;
-    T628FE4Obj* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    T628FE4Obj* target_10;        // +0x10
-    T628FE4Obj* target_14;        // +0x14
-    int id_18;                    // +0x18 target id
-    int id_1c;                    // +0x1C target 2 id
-    float x_20;                   // +0x20
-    float y_24;                   // +0x24
-    float z_28;                   // +0x28
-    float f2c;                    // +0x2C timer
-    T628FE4Task* task_30;         // +0x30
-    T628FE4Sub* sub_34;           // +0x34
-    void* field_38;               // +0x38 base-action field (deref in 0x4098D0)
-    char pad_3c[0x40 - 0x3c];     // +0x3C: sizeof 0x40 (new(0x40) before the ctor in the 0x4058E0 / 0x405B70 / 0x545850 action factories)
     char Update_549B20();         // slot +0x28
     void Scan_54A7B0();           // claim nearby 0x252 objects
     void Take_54A8F0(T628FE4Obj* o);

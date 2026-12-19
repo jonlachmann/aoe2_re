@@ -87,30 +87,10 @@ public:
     char pad_3e[0x68 - 0x3e];
 };
 
-class C_vt6288B8 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt6288B8_Base
+class C_vt6288B8 : public C_vt61D2C0 {
 public:
-    T6288B8_PAD4(v0) T6288B8_PAD4(v1) T6288B8_PAD4(v2) T6288B8_PAD4(v3)
-    T6288B8_PAD4(v4)
-    virtual void GetTarget2_50();
-    virtual void SetTarget_54(C_vt61CE24* t);           // +0x54 set target
-    virtual void SetTarget2_58(C_vt61CE24* target);      // +0x58
-    virtual void SetState_5C(int v);                  // +0x5C set state
 
-    short code_04;                // +0x04
-    short pad_06;
-    C_vt61CE24* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    C_vt61CE24* target_10;       // +0x10
-    C_vt61CE24* target2_14;      // +0x14 (slot +0x58)
-    int target_id_18;  // +0x18
-    int target2_id_1c;  // +0x1C
-    float x_20, y_24, z_28;       // +0x20 goal
-    float timer_2c;               // +0x2C
-    T6288B8Type* type_30;         // +0x30
-    T6288B8List* actions_34;      // +0x34
-    void *f_38;  // +0x38
-    char pad_3C[0x4];
     int f40;                      // +0x40 target class (10: none)
     int f44;                      // +0x44 group gathered (0x544AE0)
     int f48;                      // +0x48 drop-site id

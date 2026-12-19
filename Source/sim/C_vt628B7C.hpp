@@ -61,21 +61,10 @@ public:
     void* Get_52BDA0();
 };
 
-class C_vt628B7C {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt628B7C_Base
+class C_vt628B7C : public C_vt61D2C0 {
 public:
-    T628B7C_PAD4(v0) T628B7C_PAD4(v1) T628B7C_PAD4(v2) T628B7C_PAD4(v3)
-    T628B7C_PAD4(v4)
-    virtual void v50(); virtual void v54(); virtual void v58();
-    virtual void SetState_5C(int v);   // +0x5C set state
 
-    int pad_04;
-    T628B7CUnit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[0x2c - 0x0d];
-    float timer_2c;               // +0x2C
-    char pad_30[0x3c - 0x30];
-    unsigned char paid_3c;        // +0x3C cost already paid
-    char pad_3d[3];
     short type_40;                // +0x40
     char pad_42[2];
     float progress_44;            // +0x44

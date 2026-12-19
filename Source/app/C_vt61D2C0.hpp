@@ -31,8 +31,8 @@ public:
     virtual void Vt_9();
     virtual char Update_401930();   // slot +0x28 (0x401930)
     virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
+    virtual int MoveTo_30(C_vt627094* t, float x, float y, float z);   // slot +0x30 (base 0x5C6880: return 0, ret 0x10)
+    virtual int Work_34(C_vt627094* t, float x, float y, float z);     // slot +0x34 (base 0x5C6880)
     virtual void Vt_14();
     virtual void Vt_15();
     virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)

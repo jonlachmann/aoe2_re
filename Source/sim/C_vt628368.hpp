@@ -21,32 +21,10 @@ public:
 };
 #include "sim/C_vt627094.hpp"   // folded: T628368Obj
 
-class C_vt628368 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt628368_Base
+class C_vt628368 : public C_vt61D2C0 {
 public:
-    T628368_PAD4(v0)
-    virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void Activate_1C(int a);  // +0x1C
-    T628368_PAD4(v2)
-    virtual void v30();
-    virtual void Work_34(C_vt627094* o, float x, float y, float z);   // +0x34
-    virtual void v38(); virtual void v3c();
-    T628368_PAD4(v4) virtual void v50();
-    virtual void SetTarget_54(C_vt627094* t);     // +0x54 set target
-    virtual void v58();
-    virtual void SetState_5C(int v);   // +0x5C set state
 
-    short type_04;                // +4
-    char pad_6[0x2];
-    C_vt627094* unit_08;          // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[3];
-    C_vt627094* target_10;        // +0x10
-    char pad_14[0x20 - 0x14];
-    float x_20, y_24, z_28;       // +0x20
-    float f2c;                    // +0x2C work task timer (master +0x140)
-    int field_30;                 // +0x30 type record (T53FB30Type)
-    TActList* actions_34;         // +0x34
-    char pad_38[0x8];
     char byte_40;                 // +0x40
     char pad_41[0x3];
     float range_44;               // +0x44

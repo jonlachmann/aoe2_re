@@ -113,14 +113,14 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
     if (self->state_0c == 6 || self->state_0c == 10) {
         C_vt62D238* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
-        self->unit_08->owner_0c->Count_4AEA70(self->type_40, -1);
-        self->unit_08->owner_0c->AddAttr_78(0x51, -self->unit_08->owner_0c->Attr_5A5AD0(self->type_40, 0));
-        if (!self->paid_3c)
-            self->unit_08->owner_0c->Release_59FA00(self->type_40);
+        ((T628B7CUnit*)self->actor_08)->owner_0c->Count_4AEA70(self->type_40, -1);
+        ((T628B7CUnit*)self->actor_08)->owner_0c->AddAttr_78(0x51, -((T628B7CUnit*)self->actor_08)->owner_0c->Attr_5A5AD0(self->type_40, 0));
+        if (!self->field_3c)
+            ((T628B7CUnit*)self->actor_08)->owner_0c->Release_59FA00(self->type_40);
         }
     }
-    if (self->unit_08->Get_52BDA0())
-        self->unit_08->M_170(self->unit_08->id_04, self->unit_08->id_04, 0x1fa, 0x26b, 0, 0);
+    if (((T628B7CUnit*)self->actor_08)->Get_52BDA0())
+        ((T628B7CUnit*)self->actor_08)->M_170(((T628B7CUnit*)self->actor_08)->id_04, ((T628B7CUnit*)self->actor_08)->id_04, 0x1fa, 0x26b, 0, 0);
 }
 #endif
 
@@ -146,22 +146,22 @@ void C_vt628B7C::Done_546A30(unsigned char ok)
         return;
     short id = type_40;
     if (id < 0) {
-        unit_08->owner_0c->Refund_16C(0, id, unit_08->id_04, f48);
+        ((T628B7CUnit*)actor_08)->owner_0c->Refund_16C(0, id, ((T628B7CUnit*)actor_08)->id_04, f48);
         return;
     }
-    if (unit_08->owner_0c->types_74[id] == 0) {
-        unit_08->owner_0c->Refund_16C(0, id, unit_08->id_04, f48);
+    if (((T628B7CUnit*)actor_08)->owner_0c->types_74[id] == 0) {
+        ((T628B7CUnit*)actor_08)->owner_0c->Refund_16C(0, id, ((T628B7CUnit*)actor_08)->id_04, f48);
         return;
     }
-    if (paid_3c == 1 || unit_08->owner_0c->CanMake_59F980(id, 1.0f, 1)) {
-        unit_08->owner_0c->Count_4AEA70(type_40, 1);
-        unit_08->owner_0c->AddAttr_78(0x51, unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
-        SetState_5C(6);
+    if (field_3c == 1 || ((T628B7CUnit*)actor_08)->owner_0c->CanMake_59F980(id, 1.0f, 1)) {
+        ((T628B7CUnit*)actor_08)->owner_0c->Count_4AEA70(type_40, 1);
+        ((T628B7CUnit*)actor_08)->owner_0c->AddAttr_78(0x51, ((T628B7CUnit*)actor_08)->owner_0c->Attr_5A5AD0(type_40, 0));
+        SetState_4015F0(6);
         return;
     }
-    unit_08->owner_0c->Refund_16C(0, type_40, unit_08->id_04, f48);
-    unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x26b, 0, 0);
-    SetState_5C(1);
+    ((T628B7CUnit*)actor_08)->owner_0c->Refund_16C(0, type_40, ((T628B7CUnit*)actor_08)->id_04, f48);
+    ((T628B7CUnit*)actor_08)->M_170(((T628B7CUnit*)actor_08)->id_04, ((T628B7CUnit*)actor_08)->id_04, 0x1f9, 0x26b, 0, 0);
+    SetState_4015F0(1);
 }
 
 // 0x546B40 — slot 23 (set state): state 6 drops back to 1 when the unit is
@@ -172,13 +172,13 @@ void C_vt628B7C::SetState_546B40(unsigned char s)
     state_0c = s;
     switch (s) {
     case 10:
-        timer_2c = 5.0f;
+        timer_2C = 5.0f;
         return;
     case 6: {
-        T628B7CUnit* u = unit_08;
+        T628B7CUnit* u = ((T628B7CUnit*)actor_08);
         T628B7CType* t = u->owner_0c->types_74[type_40];
         if (t == 0 || u->state_48 != 2 || t->w180 != u->master_08->id_10)
-            SetState_5C(1);
+            SetState_4015F0(1);
         break;
     }
     }
@@ -191,8 +191,8 @@ char C_vt628B7C::Update_546BA0()
 {
     switch (state_0c) {
     case 10:
-        timer_2c -= unit_08->owner_0c->world_8c->dt_a8;
-        if (timer_2c <= 0.0f && Finish_546CC0())
+        timer_2C -= ((T628B7CUnit*)actor_08)->owner_0c->world_8c->dt_a8;
+        if (timer_2C <= 0.0f && Finish_546CC0())
             return 1;
         break;
     case 1:
@@ -202,16 +202,16 @@ char C_vt628B7C::Update_546BA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->rate_104;
-        if (unit_08->owner_0c->IsHuman_48F970()) {
-            int d = unit_08->owner_0c->world_8c->Difficulty_5EA3A0();
+            rate = ((T628B7CUnit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T628B7CUnit*)actor_08)->master_08->rate_104;
+        if (((T628B7CUnit*)actor_08)->owner_0c->IsHuman_48F970()) {
+            int d = ((T628B7CUnit*)actor_08)->owner_0c->world_8c->Difficulty_5EA3A0();
             if (d == 3)
                 rate *= 0.75f;
             else if (d == 4)
                 rate *= 0.5f;
         }
         progress_44 += rate;
-        if (progress_44 >= unit_08->owner_0c->types_74[type_40]->time_17e && Finish_546CC0())
+        if (progress_44 >= ((T628B7CUnit*)actor_08)->owner_0c->types_74[type_40]->time_17e && Finish_546CC0())
             return 1;
         break;
     }
@@ -315,17 +315,17 @@ char C_vt628B7C::Finish_546CC0()
 {
     T546CC0Obj* obj;
     if (!Make_546FF0((int*)&obj)) {
-        SetState_5C(10);
-        g_6645c4->Notify_40(0x68, unit_08->owner_0c->id_9c, type_40, unit_08->id_04, 0);
+        SetState_4015F0(10);
+        g_6645c4->Notify_40(0x68, ((T628B7CUnit*)actor_08)->owner_0c->id_9c, type_40, ((T628B7CUnit*)actor_08)->id_04, 0);
         return 0;
     }
-    unit_08->owner_0c->Count_4AEA70(type_40, -1);
-    unit_08->owner_0c->AddAttr_78(0x51, -unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
-    SetState_5C(1);
-    g_6645c4->Notify_40(0x66, unit_08->owner_0c->id_9c, type_40, unit_08->id_04, 0);
-    ((T546CC0Player*)unit_08->owner_0c)->Made_170(type_40, unit_08->id_04, f48, obj->id_04);
-    unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1fa, 0x26b, 0, 0);
-    T546CC0Obj* u = (T546CC0Obj*)unit_08;
+    ((T628B7CUnit*)actor_08)->owner_0c->Count_4AEA70(type_40, -1);
+    ((T628B7CUnit*)actor_08)->owner_0c->AddAttr_78(0x51, -((T628B7CUnit*)actor_08)->owner_0c->Attr_5A5AD0(type_40, 0));
+    SetState_4015F0(1);
+    g_6645c4->Notify_40(0x66, ((T628B7CUnit*)actor_08)->owner_0c->id_9c, type_40, ((T628B7CUnit*)actor_08)->id_04, 0);
+    ((T546CC0Player*)((T628B7CUnit*)actor_08)->owner_0c)->Made_170(type_40, ((T628B7CUnit*)actor_08)->id_04, f48, obj->id_04);
+    ((T628B7CUnit*)actor_08)->M_170(((T628B7CUnit*)actor_08)->id_04, ((T628B7CUnit*)actor_08)->id_04, 0x1fa, 0x26b, 0, 0);
+    T546CC0Obj* u = (T546CC0Obj*)actor_08;
     if (u->gather_1fc) {
         int id = u->gather_id_20c;
         float x = u->gx_200;
@@ -333,27 +333,27 @@ char C_vt628B7C::Finish_546CC0()
         T546CC0Obj* t = 0;
         if (id != -1)
             t = u->owner_0c->world_8c->Get_5EA420(id);
-        if (t == (T546CC0Obj*)unit_08) {
-            if (((T546CC0Obj*)unit_08)->Count_218() < 10) {
-                obj->Attach_E0(unit_08, 1);
+        if (t == (T546CC0Obj*)actor_08) {
+            if (((T546CC0Obj*)actor_08)->Count_218() < 10) {
+                obj->Attach_E0(actor_08, 1);
                 return 1;
             }
-            T546CC0Obj* v = (T546CC0Obj*)unit_08;
+            T546CC0Obj* v = (T546CC0Obj*)actor_08;
             if (v->Count_218() < v->master_08->room_30) {
-                obj->Attach_E0(unit_08, 1);
+                obj->Attach_E0(actor_08, 1);
                 return 1;
             }
         }
         if (id != -1 && !t) {
-            int type = ((T546CC0Obj*)unit_08)->gather_type_210;
-            t = (*((T546CC0Obj*)unit_08)->owner_0c->world_8c->lists_4c)->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            int type = ((T546CC0Obj*)actor_08)->gather_type_210;
+            t = (*((T546CC0Obj*)actor_08)->owner_0c->world_8c->lists_4c)->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;
                 if (dx >= -3.0f && dx <= 3.0f && dy >= -3.0f && dy <= 3.0f)
                     goto found;
             }
-            t = (*((T546CC0Obj*)unit_08)->owner_0c->world_8c->lists_4c)->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0Obj*)actor_08)->owner_0c->world_8c->lists_4c)->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;
@@ -398,11 +398,11 @@ char C_vt628B7C::Make_546FF0(int* out)
     int id = type_40;
     if (id == 0x53 && sub_5FCA45() % 100 >= 50)
         id = 0x125;
-    T546FF0Type* t = (T546FF0Type*)unit_08->owner_0c->types_74[id];
+    T546FF0Type* t = (T546FF0Type*)((T628B7CUnit*)actor_08)->owner_0c->types_74[id];
     float x = -1.0f;
     float y = -1.0f;
-    if (((T546FF0Unit*)unit_08)->Spot_532030(t, &x, &y)) {
-        T546FF0Unit* u = (T546FF0Unit*)unit_08;
+    if (((T546FF0Unit*)actor_08)->Spot_532030(t, &x, &y)) {
+        T546FF0Unit* u = (T546FF0Unit*)actor_08;
         *out = t->Make_1C(u->owner_0c, x, y, u->z_40);
         return 1;
     }
@@ -415,13 +415,13 @@ char C_vt628B7C::Make_546FF0(int* out)
 MATCH_FUNC(0x547080)
 int C_vt628B7C::Cancel_547080()
 {
-    unit_08->owner_0c->Count_4AEA70(type_40, -1);
-    unit_08->owner_0c->AddAttr_78(0x51, -unit_08->owner_0c->Attr_5A5AD0(type_40, 0));
-    SetState_5C(1);
-    if (!paid_3c)
-        unit_08->owner_0c->Release_59FA00(type_40);
-    g_6645c4->Notify_40(0x67, unit_08->owner_0c->id_9c, type_40, 0, 0);
-    unit_08->M_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x26b, 0, 0);
+    ((T628B7CUnit*)actor_08)->owner_0c->Count_4AEA70(type_40, -1);
+    ((T628B7CUnit*)actor_08)->owner_0c->AddAttr_78(0x51, -((T628B7CUnit*)actor_08)->owner_0c->Attr_5A5AD0(type_40, 0));
+    SetState_4015F0(1);
+    if (!field_3c)
+        ((T628B7CUnit*)actor_08)->owner_0c->Release_59FA00(type_40);
+    g_6645c4->Notify_40(0x67, ((T628B7CUnit*)actor_08)->owner_0c->id_9c, type_40, 0, 0);
+    ((T628B7CUnit*)actor_08)->M_170(((T628B7CUnit*)actor_08)->id_04, ((T628B7CUnit*)actor_08)->id_04, 0x1f9, 0x26b, 0, 0);
     return 1;
 }
 
@@ -432,7 +432,7 @@ void C_vt628B7C::Progress_547130(short* type, short* pct, int a3, int a4)
 {
     *type = type_40;
     if (state_0c != 1 && state_0c != 10)
-        *pct = (short)(progress_44 * 100.0f / unit_08->owner_0c->types_74[type_40]->time_17e);
+        *pct = (short)(progress_44 * 100.0f / ((T628B7CUnit*)actor_08)->owner_0c->types_74[type_40]->time_17e);
     else
         *pct = 100;
 }

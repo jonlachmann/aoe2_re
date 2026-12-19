@@ -80,20 +80,9 @@ public:
     T6290C4Player* owner_0c;      // +0x0C
 };
 
-class C_vt6290C4 {
+#include "app/C_vt61D2C0.hpp"   // folded: C_vt6290C4_Base
+class C_vt6290C4 : public C_vt61D2C0 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void SetState_5C(int s);   // +0x5C
-    short type_04;                // +4
-    char pad_6[0x2];
-    T6290C4Unit* unit_08;         // +0x08
-    unsigned char state_0c;       // +0x0C
-    char pad_0d[0x40 - 0x0d];
     short type_40;                // +0x40 technology id
     short pad_42;
     int f44;                      // +0x44
