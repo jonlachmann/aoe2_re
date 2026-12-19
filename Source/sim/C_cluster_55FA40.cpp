@@ -3442,14 +3442,11 @@ int C_cluster_55FA40::Pick_562920(int k, int* idx, float* x, float* y, int take)
 // Scripts/permute.py (18 rounds): no exact form.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt627094.hpp"   // folded: Unit563200
-struct Type563200 {
-    char pad_00[0x10]; short f10; char pad_12[0x16 - 0x12]; short f16;
-    char pad_18[0xc4 - 0x18]; float fc4; char pad_c8[0x104 - 0xc8]; float f104;
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 struct Obj563200 {
     int f0;
     int id_4;
-    Type563200* type_8;
+    C_vt620C7C* type_8;
     char pad_0c[0x38 - 0xc];
     float x_38;
     float y_3c;
@@ -3480,7 +3477,7 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         return 0;
     Rec55FA40* best = 0;
     int bestd = 1000;
-    int want = u->type_8->f16 == 0x13 ? 0x54 : 0x2d;
+    int want = u->type_8->cls_16 == 0x13 ? 0x54 : 0x2d;
     for (int i = 0; i < count_2b8; i++) {
         if (recs_2bc[i].id_0 == -1)
             continue;
@@ -3496,10 +3493,10 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         if (!o)
             continue;
         C_vt627094* m = ((Player563200*)player_100->f0f0)->list_78->Find_49A920(
-            o->type_8->f10, o->x_38, o->y_3c, 1, 2, o);
+            o->type_8->id_10, o->x_38, o->y_3c, 1, 2, o);
         if (!m)
             continue;
-        if (m->Get_41A0A0(o->x_38, o->y_3c, u->type_8->f104, u->type_8->fc4) < 0.1f)
+        if (m->Get_41A0A0(o->x_38, o->y_3c, u->type_8->work_rate_104, u->type_8->speed) < 0.1f)
             continue;
         Rec55FA40* r = &recs_2bc[i];
         int dy = recs_2bc[i].y_9 - (int)u->y_3c;

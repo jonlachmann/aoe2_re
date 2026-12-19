@@ -5,12 +5,12 @@
 #include "Function.hpp"
 
 class C_cluster_4AC3E0;
-class TCmdObjType;
+class C_vt620C7C;
 class C_cluster_48F830 {
 public:
     char pad_0[0x4];
     int id_04;  // +0x4 aka id_4
-    TCmdObjType *master_08;  // +0x8 aka proto_08, type_08, type_8
+    C_vt620C7C *master_08;  // +0x8 aka proto_08, type_08, type_8
     C_cluster_4AC3E0 *owner_0c;  // +0xC aka owner_c, player_0c
     char pad_10[0x20];
     float hp_30;  // +0x30

@@ -120,19 +120,7 @@ struct TCmdObjOwner {             // owning player
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
-struct TCmdObjType {              // master object type (+0x08)
-    char pad_00[0x4];
-    unsigned char kind_04;        // +0x04 (>= 0x1E: combat type)
-    char pad_05[0x16 - 0x5];
-    short id_16;                  // +0x16
-    char pad_18[0x2c - 0x18];
-    float f2c;                    // +0x2C
-    char pad_30[0x34 - 0x30];
-    float f34;                    // +0x34
-    float f38;                    // +0x38
-    char pad_3c[0xc4 - 0x3c];
-    float speed_c4;               // +0xC4
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 #include "app/C_vt61D890.hpp"   // unit AI (0x52BDA0): V_10 order, 0x412BD0.., flag_190
 struct TCmdObj {
     virtual void V_000();
@@ -237,7 +225,7 @@ struct TCmdObj {
     void Link_52C080(int id);
     C_vt61D890* Act_52BDA0();
     int id_04;                    // +0x04
-    TCmdObjType* type_08;         // +0x08
+    C_vt620C7C* type_08;         // +0x08
     TCmdObjOwner* owner_0c;       // +0x0C
     char pad_10[0x36 - 0x10];
     unsigned char b36;            // +0x36
@@ -996,7 +984,7 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
                 if (g)
                     g->Remove_46BE70(u->id_04);
             }
-            if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+            if (u->type_08->type_04 < 0x1e || u->type_08->speed <= 0.0f)
                 continue;
             cnt++;
             if (u->x_38 < minX)
@@ -1026,7 +1014,7 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
                     if (g)
                         g->Remove_46BE70(u->id_04);
                 }
-                if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+                if (u->type_08->type_04 < 0x1e || u->type_08->speed <= 0.0f)
                 {
                     u->Order_0A0(target, cmd->x_0c, cmd->y_10, 0);
                     continue;
@@ -1070,7 +1058,7 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
             if (g)
                 g->Remove_46BE70(u->id_04);
         }
-        if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+        if (u->type_08->type_04 < 0x1e || u->type_08->speed <= 0.0f)
         {
             u->Order_0A0(target, cmd->x_0c, cmd->y_10, 0);
             continue;
@@ -1283,7 +1271,7 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                 if (g)
                     g->Remove_46BE70(u->id_04);
             }
-            if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+            if (u->type_08->type_04 < 0x1e || u->type_08->speed <= 0.0f)
                 continue;
             cnt++;
             if (u->x_38 < minX)
@@ -1313,7 +1301,7 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                     if (g)
                         g->Remove_46BE70(u->id_04);
                 }
-                if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+                if (u->type_08->type_04 < 0x1e || u->type_08->speed <= 0.0f)
                     continue;
                 u->M_52C120();
                 u->SetF_148(1);
@@ -1338,15 +1326,15 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                     if (y >= h)
                         y = h - 1.0f;
                 }
-                if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
+                if (target && (target->type_08->radius_x_34 > 0.0 || target->type_08->radius_y_38 > 0.0))
                     u->Move_0A8(target, x, y, 0);
                 else
                     u->Move_0A8(0, x, y, 0);
                 if (u->Act_52BDA0()) {
                     u->Act_52BDA0()->SetOrder_412BE0(0x2c6);
                     u->Act_52BDA0()->SetAction_412BF0(0x262);
-                    if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
-                        u->Act_52BDA0()->SetTarget_416DA0(target->id_04, target->type_08->id_16, x, y, 0.0f);
+                    if (target && (target->type_08->radius_x_34 > 0.0 || target->type_08->radius_y_38 > 0.0))
+                        u->Act_52BDA0()->SetTarget_416DA0(target->id_04, target->type_08->cls_16, x, y, 0.0f);
                     else
                         u->Act_52BDA0()->SetTarget_416DA0(-1, -1, x, y, 0.0f);
                 }
@@ -1365,7 +1353,7 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
             if (g)
                 g->Remove_46BE70(u->id_04);
         }
-        if (u->type_08->kind_04 < 0x1e || u->type_08->speed_c4 <= 0.0f)
+        if (u->type_08->type_04 < 0x1e || u->type_08->speed <= 0.0f)
             continue;
         u->M_52C120();
         u->SetF_148(1);
@@ -1380,8 +1368,8 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                 u->Act_52BDA0()->SetOrder_412BE0(0x2c6);
                 u->Act_52BDA0()->SetAction_412BF0(0x262);
             }
-            if (target && (target->type_08->f34 > 0.0 || target->type_08->f38 > 0.0))
-                u->Act_52BDA0()->SetTarget_416DA0(target->id_04, target->type_08->id_16, cmd->x_0c, cmd->y_10, 0.0f);
+            if (target && (target->type_08->radius_x_34 > 0.0 || target->type_08->radius_y_38 > 0.0))
+                u->Act_52BDA0()->SetTarget_416DA0(target->id_04, target->type_08->cls_16, cmd->x_0c, cmd->y_10, 0.0f);
             else
                 u->Act_52BDA0()->SetTarget_416DA0(-1, -1, cmd->x_0c, cmd->y_10, 0.0f);
         }
@@ -1677,7 +1665,7 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
             if (g)
                 g->Remove_46BE70(o->id_04);
         }
-        if (o->type_08->kind_04 >= 0x1e && o->type_08->speed_c4 > 0.0f)
+        if (o->type_08->type_04 >= 0x1e && o->type_08->speed > 0.0f)
         {
             pt[0] = cmd[3];
             pt[1] = cmd[4];
@@ -1758,7 +1746,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
             if (g)
                 g->Remove_46BE70(o->id_04);
         }
-        if (o->type_08->kind_04 >= 0x1e && o->type_08->speed_c4 > 0.0f)
+        if (o->type_08->type_04 >= 0x1e && o->type_08->speed > 0.0f)
         {
             for (int k = 0; k < m; k++)
             {
@@ -1793,7 +1781,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
         if (o && o->Act_52BDA0())
         {
             if ((cmd[2] == 2 || cmd[2] == 1)
-                && (o->type_08->id_16 == 0x36 || o->type_08->id_16 == 0x33))
+                && (o->type_08->cls_16 == 0x36 || o->type_08->cls_16 == 0x33))
                 continue;
             o->Act_52BDA0()->SetStance_4174A0(cmd[2]);
             if (o->owner_0c->id_9c == world_04->player_94 && o->b36)
@@ -1846,7 +1834,7 @@ void C_vt61E8A0::DoFollow_43C8C0(unsigned char* cmd)
             if (o->Act_52BDA0())
                 o->Act_52BDA0()->V_10(o->owner_0c->id_9c, 0x2c8, *(int*)(cmd + 4),
                     t->owner_0c->id_9c, t->x_38, t->y_3c, t->z_40,
-                    o->type_08->f2c * 0.5f, 1, 0, 100);
+                    o->type_08->line_of_sight_2c * 0.5f, 1, 0, 100);
         }
     }
 }

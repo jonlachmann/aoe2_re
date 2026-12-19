@@ -357,7 +357,7 @@ public:
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
-class T548BC0Master { public: char pad_00[4]; unsigned char kind_04; char pad_05[0x104 - 5]; float rate_104; };
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class T548BC0Obj {
 public:
     T548BC0_P4(a0) T548BC0_P4(a1) T548BC0_P4(a2) T548BC0_P4(a3) T548BC0_P4(a4) T548BC0_P4(a5)
@@ -380,7 +380,7 @@ public:
     virtual void dx0(); virtual void dx1(); virtual void dx2();
     virtual char Gather_370(float amount, T548BC0Player* pl, int a3); // +0x370
     int id_04;                    // +0x04
-    T548BC0Master* master_08;     // +0x08
+    C_vt620C7C* master_08;     // +0x08
     T548BC0Player* player_0c;     // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -475,12 +475,12 @@ char C_vt628F04::Update_548BC0()
             targetZ_28 = ((T548BC0Obj*)target_10)->z_40;
             break;
         }
-        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T548BC0Obj*)actor_08)->master_08->rate_104 * task_30->workValue1_1c;
+        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->dt_a8 * ((T548BC0Obj*)actor_08)->master_08->work_rate_104 * task_30->workValue1_1c;
         float n = Res_53E790()->users_194;
         if (n > 1.0f)
             amount = ((n - 1.0f) * 0.5f + 1.0f) / n * amount;
         char r;
-        unsigned char k = ((T548BC0Obj*)target_10)->master_08->kind_04;
+        unsigned char k = ((T548BC0Obj*)target_10)->master_08->type_04;
         if (k == 0x46)
             r = ((T548BC0Obj*)target_10)->Gather_370(amount, ((T548BC0Obj*)actor_08)->player_0c, 1);
         else if (k == 0x50)

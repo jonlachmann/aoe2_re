@@ -57,19 +57,7 @@ public:
     float* attrs_a8;              // +0xA8 attribute amounts
     int IsHuman_48F970();
 };
-class T628FE4Master {
-public:
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[0x10 - 0x05];
-    short id_10;                  // +0x10
-    char pad_12[0x2c - 0x12];
-    float range_2c;               // +0x2C
-    char pad_30[0x84 - 0x30];
-    short cap_84;                 // +0x84 carry capacity
-    char pad_86[0x104 - 0x86];
-    float rate_104;               // +0x104 work rate
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class T51FF10;
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T628FE4Sub {
@@ -104,7 +92,7 @@ public:
     virtual void bx0(); virtual void bx1();
     virtual void Notify_A8(T628FE4Obj* o, float x, float y, float z); // +0xA8
     int id_04;
-    T628FE4Master* master_08;     // +0x08
+    C_vt620C7C* master_08;     // +0x08
     T628FE4Player* owner_0c;      // +0x0C
     char pad_10[0x20 - 0x10];
     T628FE4Obj* holder_20;        // +0x20

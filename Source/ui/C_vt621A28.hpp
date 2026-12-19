@@ -43,11 +43,7 @@ struct C_vt621A28_Sprite {
 };
 
 // Master (type) record at +0x08: moving (+0xC8) / standing (+0xCC) sprites.
-struct C_vt621A28_Master {
-    char pad_00[0xc8];
-    void* sprite_c8;              // +0xC8
-    void* sprite_cc;              // +0xCC
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 
 class C_vt621A28;
 // Mover at +0x110 (0x18 bytes, ctor 0x4A68A0, step 0x4A68C0; bodies in
@@ -68,7 +64,7 @@ public:
     // slot +0x284: virtual void Notify_284(void* p) — declared via helper.
 
     int id_04;                      // +0x04
-    C_vt621A28_Master* master_08;   // +0x08
+    C_vt620C7C* master_08;   // +0x08
     C_vt621A28_Outer* outer_0c;     // +0x0C
     C_vt621A28_Sprite* sprite_10;   // +0x10
     char pad_14[0xa4 - 0x14];
@@ -102,7 +98,7 @@ public:
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);
     unsigned char Update_48D490();
     void Reset_492210();
-    void Change_48E8F0(C_vt621A28_Master* m);   // slot: master-type change
-    void Base_52A8B0(C_vt621A28_Master* m);     // base master-type change
+    void Change_48E8F0(C_vt620C7C* m);   // slot: master-type change
+    void Base_52A8B0(C_vt620C7C* m);     // base master-type change
     C_vt621A28* D_48C090(int flags);   // 0x48C090 scalar deleting dtor
 };

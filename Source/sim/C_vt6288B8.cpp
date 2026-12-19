@@ -474,15 +474,7 @@ public:
     float* attr_a8;               // +0xA8
     int M_48F970();
 };
-class T543ED0Master {
-public:
-    char pad_00[0x84];
-    short w84;                    // +0x84
-    char pad_86[0x104 - 0x86];
-    float f104;                   // +0x104
-    short work_id_108;            // +0x108
-    short work_id_10a;            // +0x10A
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class T543ED0Group {
 public:
     T543ED0_P16(a)
@@ -550,7 +542,7 @@ public:
     virtual void Idle_2EC();  // +0x2EC
     virtual char Turn_2F0(T543ED0Unit* t, float x, float y);  // +0x2F0
     int id_04;                    // +0x04
-    T543ED0Master* master_08;     // +0x08
+    C_vt620C7C* master_08;     // +0x08
     T543ED0Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
@@ -633,11 +625,11 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                 timer_2c = -10.0f;
                 if (target2_14)
                     u->Note_170(u->id_04, u->id_04, 0x202, 0x265, f40, target2_14->id_04);
-                else if (u->master_08->work_id_108 == -1)
+                else if (u->master_08->drop_site_108 == -1)
                     u->Note_170(u->id_04, u->id_04, 0x202, 0x265, f40, -1);
                 else {
                     T543ED0Unit* o = u->owner_0c->arr_78->Find_49A6F0(
-                        u->master_08->work_id_108, u->master_08->work_id_10a,
+                        u->master_08->drop_site_108, u->master_08->drop_site2_10A,
                         u->x_38, u->y_3c, 1, 2, u);
                     if (o)
                         unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, o->id_04);
@@ -788,7 +780,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         if (*(int*)((char*)g_6645c4 + 0x9dc))
             rate = t->work_44;
         else
-            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->f104 * type_30->workValue1_1c;
+            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->work_rate_104 * type_30->workValue1_1c;
         if (rate > t->work_44)
             rate = t->work_44;
         float mult;
@@ -796,7 +788,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             mult = unit_08->owner_0c->attr_a8[type_30->resMult_16];
         else
             mult = 1.0f;
-        float cap = (float)unit_08->master_08->w84 * mult;
+        float cap = (float)unit_08->master_08->resource_capacity_84 * mult;
         float amt = mult * rate;
         float room = cap - unit_08->work_44;
         if (amt > room) {

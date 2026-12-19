@@ -433,7 +433,7 @@ char C_vt628FE4::Update_549B20()
         if (g_6645c4->field_9DC)
             amt = t->f44;
         else
-            amt = pl->world_8c->step_a8 * u->master_08->rate_104 * task_30->workValue1_1c;
+            amt = pl->world_8c->step_a8 * u->master_08->work_rate_104 * task_30->workValue1_1c;
         if (amt > t->f44)
             amt = t->f44;
         float cap;
@@ -442,7 +442,7 @@ char C_vt628FE4::Update_549B20()
             cap = pl->attrs_a8[r];
         else
             cap = 1.0f;
-        float lim = (float)u->master_08->cap_84 * cap;
+        float lim = (float)u->master_08->resource_capacity_84 * cap;
         float gain = cap * amt;
         if (gain + u->f44 > lim) {
             float over = gain + u->f44 - lim;
@@ -656,11 +656,11 @@ MATCH_FUNC(0x54A7B0)
 void C_vt628FE4::Scan_54A7B0()
 {
     T628FE4Obj* u = ((T628FE4Obj*)actor_08);
-    T628FE4Master* m = u->master_08;
-    int x0 = (int)(u->x_38 - m->range_2c);
-    int x1 = (int)(m->range_2c + u->x_38);
-    int y0 = (int)(u->y_3c - m->range_2c);
-    int y1 = (int)(m->range_2c + u->y_3c);
+    C_vt620C7C* m = u->master_08;
+    int x0 = (int)(u->x_38 - m->line_of_sight_2c);
+    int x1 = (int)(m->line_of_sight_2c + u->x_38);
+    int y0 = (int)(u->y_3c - m->line_of_sight_2c);
+    int y1 = (int)(m->line_of_sight_2c + u->y_3c);
     T628FE4Map* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
@@ -688,11 +688,11 @@ void C_vt628FE4::Scan_54A7B0()
 MATCH_FUNC(0x54A8F0)
 void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
 {
-    T628FE4Master* m = ((T628FE4Obj*)actor_08)->master_08;
-    int x0 = (int)(o->x_38 - m->range_2c);
-    int x1 = (int)(m->range_2c + o->x_38);
-    int y0 = (int)(o->y_3c - m->range_2c);
-    int y1 = (int)(m->range_2c + o->y_3c);
+    C_vt620C7C* m = ((T628FE4Obj*)actor_08)->master_08;
+    int x0 = (int)(o->x_38 - m->line_of_sight_2c);
+    int x1 = (int)(m->line_of_sight_2c + o->x_38);
+    int y0 = (int)(o->y_3c - m->line_of_sight_2c);
+    int y1 = (int)(m->line_of_sight_2c + o->y_3c);
     T628FE4Map* map = ((T628FE4Obj*)actor_08)->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;

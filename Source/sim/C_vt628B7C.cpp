@@ -202,7 +202,7 @@ char C_vt628B7C::Update_546BA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = ((T628B7CUnit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T628B7CUnit*)actor_08)->master_08->rate_104;
+            rate = ((T628B7CUnit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T628B7CUnit*)actor_08)->master_08->work_rate_104;
         if (((T628B7CUnit*)actor_08)->owner_0c->IsHuman_48F970()) {
             int d = ((T628B7CUnit*)actor_08)->owner_0c->world_8c->Difficulty_5EA3A0();
             if (d == 3)

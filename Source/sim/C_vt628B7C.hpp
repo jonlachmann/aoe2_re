@@ -8,13 +8,7 @@
 #define T628B7C_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 
 class T628B7CType { public: char pad_00[0x17e]; short time_17e; short w180; };
-class T628B7CMaster {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x104 - 0x12];
-    float rate_104;               // +0x104 work rate
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class T628B7CWorld {
 public:
     char pad_00[0xa8];
@@ -54,7 +48,7 @@ public:
     T628B7C_PAD4(u) T628B7C_PAD4(v) T628B7C_PAD4(w)
     virtual void M_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
     int id_04;                    // +0x04
-    T628B7CMaster* master_08;     // +0x08
+    C_vt620C7C* master_08;     // +0x08
     T628B7CPlayer* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48

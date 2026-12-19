@@ -178,13 +178,13 @@ public:
     virtual void SetSprite_40(void* s);
 };
 MATCH_FUNC(0x48E8F0)
-void C_vt621A28::Change_48E8F0(C_vt621A28_Master* m)
+void C_vt621A28::Change_48E8F0(C_vt620C7C* m)
 {
     void* s;
-    if (sprite_10 == master_08->sprite_c8)
-        s = m->sprite_c8;
-    else if (sprite_10 == master_08->sprite_cc)
-        s = m->sprite_cc;
+    if (sprite_10 == ((void*)master_08->walk_graphic_C8))
+        s = ((void*)m->walk_graphic_C8);
+    else if (sprite_10 == ((void*)master_08->run_graphic_CC))
+        s = ((void*)m->run_graphic_CC);
     else
         goto done;
     if (s)

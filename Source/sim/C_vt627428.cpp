@@ -28,7 +28,7 @@
 #ifndef MATCHED_NATIVE
 extern int* g_77227c[];
 extern char g_vt_627428;
-struct Kind52C930 { char pad_00[0x10]; short f10; char p12[4]; short f16; char p18[0xfc-0x18]; short ffc; };
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 struct Map52C930 { int Add_45DA00(void* o, int* cell); };
 struct Own52C930 { char pad_00[0x90]; Map52C930* f90; };
 class B52C930 {
@@ -37,7 +37,7 @@ public:
     ~B52C930();
     void* vptr_00;            // +0x00
     char pad_04[4];
-    Kind52C930* field_08;     // +0x08
+    C_vt620C7C* field_08;     // +0x08
     Own52C930* field_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;
@@ -101,9 +101,9 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
     if (a7)
         Init_52D2E0(a1, a2, a3, a4, a5);
-    if (field_08->f10 == 0x114)
-        M_408770(field_08->ffc);
-    short k = field_08->f16;
+    if (field_08->id_10 == 0x114)
+        M_408770(field_08->default_task_FC);
+    short k = field_08->cls_16;
     if (k != 0x33 && k != 0x36 && !f21d && !f1c4) {
         int y = (int)f3c;
         int x = (int)f38;
@@ -379,7 +379,7 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
     f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
     if (a6)
         Init_52D2E0(a1, a2, a3, a4, a5);
-    short k = field_08->f16;
+    short k = field_08->cls_16;
     if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
@@ -398,7 +398,7 @@ public:
     ~B52CD90();                        // 0x532EB0
     void* vptr_00;            // +0x00
     char pad_04[4];
-    Kind52C930* field_08;     // +0x08
+    C_vt620C7C* field_08;     // +0x08
     Own52C930* field_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;
@@ -459,7 +459,7 @@ U_52CD90::U_52CD90(int a1, int a2, int a3)
     f1fc = 0; f208 = 0; f204 = 0; f200 = 0;
     if (a3)
         Load_52D630(a1, a2);
-    short k = field_08->f16;
+    short k = field_08->cls_16;
     if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;

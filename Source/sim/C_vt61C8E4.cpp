@@ -152,23 +152,7 @@ void C_vt61C8E4::Clear_403F50(void* a1)
 
 #ifndef MATCHED_NATIVE
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
-struct M403FC0 {                  // master record
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short field_16;               // +0x16
-    char pad_18[0x34 - 0x18];
-    float field_34;               // +0x34
-    float field_38;               // +0x38
-    char pad_3c[0x84 - 0x3c];
-    short field_84;               // +0x84 carry capacity
-    char pad_86[0x104 - 0x86];
-    float field_104;              // +0x104 work rate
-    short field_108;              // +0x108
-    short field_10a;              // +0x10A
-};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class U403FC0;
 class P403FC0;
 // Unit task list at [unit+0x6C] (0x52BDA0 getter), used by 0x404850.
@@ -260,7 +244,7 @@ public:
     virtual void V_2EC();                             // +0x2EC
     virtual char V_2F0(U403FC0* t, float a2, float a3);   // +0x2F0
     int field_04;                 // +0x04
-    M403FC0* master_08;           // +0x08
+    C_vt620C7C* master_08;           // +0x08
     P403FC0* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -307,8 +291,8 @@ void C_vt61C8E4::Restart_403FC0(char a1)
                 t2 = t->field_1c4;
             U403FC0* u = ((U403FC0*)actor_08);
             if (t->owner_0c == u->owner_0c &&
-                (t2->master_08->id_10 == u->master_08->field_108 ||
-                 t2->master_08->id_10 == u->master_08->field_10a) &&
+                (t2->master_08->id_10 == u->master_08->drop_site_108 ||
+                 t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
                 u->field_44 > 0.0f) {
                 SetTarget2_409B50((C_vt61CE24*)(t));
                 SetTarget_402960(0);
@@ -343,14 +327,14 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, ((U403FC0*)target2_14)->field_04);
             timer_2C = -10.0f;
         } else {
-            M403FC0* m = u->master_08;
-            short id = m->field_108;
+            C_vt620C7C* m = u->master_08;
+            short id = m->drop_site_108;
             if (id == -1) {
                 u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
                 timer_2C = -10.0f;
             } else {
                 R403FC0* r = u->owner_0c->field_78->NearestReachable_49A6F0(
-                    id, m->field_10a, u->x_38, u->y_3c, 1, 2, u);
+                    id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
                 u = ((U403FC0*)actor_08);
                 if (r) {
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, r->id_04);
@@ -399,11 +383,11 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         if (field_44 == 1 || g_6645c4->field_9DC) {
             a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
         } else {
-            M403FC0* m = t->master_08;
-            int x0 = (int)(targetX_20 - m->field_34);
-            int y0 = (int)(targetY_24 - m->field_38);
-            int w = (int)(m->field_34 + m->field_34);
-            int h = (int)(m->field_38 + m->field_38);
+            C_vt620C7C* m = t->master_08;
+            int x0 = (int)(targetX_20 - m->radius_x_34);
+            int y0 = (int)(targetY_24 - m->radius_y_38);
+            int w = (int)(m->radius_x_34 + m->radius_x_34);
+            int h = (int)(m->radius_y_38 + m->radius_y_38);
             int x = field_50;
             int y = field_51;
             for (int i = 0; i < 10; i++) {
@@ -427,7 +411,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     }
     case 6: {
         U403FC0* t = ((U403FC0*)target_10);
-        if (t && t->master_08->field_16 == 0x31 && t->owner_0c != ((U403FC0*)actor_08)->owner_0c)
+        if (t && t->master_08->cls_16 == 0x31 && t->owner_0c != ((U403FC0*)actor_08)->owner_0c)
             t->V_4C(((U403FC0*)actor_08)->owner_0c);
         timer_2C = 0;
         ((U403FC0*)actor_08)->V_40(M_4053A0());
@@ -448,18 +432,18 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         field_45 = 0;
         if (((U403FC0*)actor_08)->field_44 > g_61c584) {
             if (!target2_14) {
-                if (((U403FC0*)actor_08)->master_08->field_108 != -1) {
+                if (((U403FC0*)actor_08)->master_08->drop_site_108 != -1) {
                     if (((U403FC0*)actor_08)->V_15C() == 1) {
                         U403FC0* u = ((U403FC0*)actor_08);
-                        M403FC0* m = u->master_08;
+                        C_vt620C7C* m = u->master_08;
                         SetTarget2_409B50((C_vt61CE24*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
-                            m->field_108, m->field_10a, u->x_38, u->y_3c, 1, 2, u)));
+                            m->drop_site_108, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u)));
                     }
                     if (!target2_14) {
                         U403FC0* u = ((U403FC0*)actor_08);
-                        M403FC0* m = u->master_08;
+                        C_vt620C7C* m = u->master_08;
                         SetTarget2_409B50((C_vt61CE24*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
-                            m->field_108, m->field_10a, u->x_38, u->y_3c, 1, 2, 0)));
+                            m->drop_site_108, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, 0)));
                     }
                 } else
                     SetTarget2_409B50(0);
@@ -538,14 +522,14 @@ char C_vt61C8E4::Update_404850()
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, ((U403FC0*)target2_14)->field_04);
                     return 0;
                 }
-                M403FC0* m = u->master_08;
-                id = m->field_108;
+                C_vt620C7C* m = u->master_08;
+                id = m->drop_site_108;
                 if (id == -1) {
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
                     return 0;
                 }
                 R403FC0* r = u->owner_0c->field_78->NearestReachable_49A6F0(
-                    id, m->field_10a, u->x_38, u->y_3c, 1, 2, u);
+                    id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
                 u = ((U403FC0*)actor_08);
                 if (r) {
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, r->id_04);
@@ -686,7 +670,7 @@ char C_vt61C8E4::Update_404850()
         if (g_6645c4->field_9DC)
             amount = t->field_44;
         else
-            amount = ((U403FC0*)actor_08)->owner_0c->world_8c->rate_a8 * ((U403FC0*)actor_08)->master_08->field_104 *
+            amount = ((U403FC0*)actor_08)->owner_0c->world_8c->rate_a8 * ((U403FC0*)actor_08)->master_08->work_rate_104 *
                      task_30->workValue1_1c;
         if (amount > t->field_44)
             amount = t->field_44;
@@ -694,7 +678,7 @@ char C_vt61C8E4::Update_404850()
             scale = ((U403FC0*)actor_08)->owner_0c->field_a8[task_30->resMult_16];
         else
             scale = 1.0f;
-        cap = ((U403FC0*)actor_08)->master_08->field_84 * scale;
+        cap = ((U403FC0*)actor_08)->master_08->resource_capacity_84 * scale;
         gain = scale * amount;
         total = gain + ((U403FC0*)actor_08)->field_44;
         if (total > cap) {
@@ -900,8 +884,8 @@ int C_vt61C8E4::SetTarget_405440(U403FC0* t, float x, float y, float z)
             t2 = t->field_1c4;
         U403FC0* u = ((U403FC0*)actor_08);
         if (t->owner_0c == u->owner_0c &&
-            (t2->master_08->id_10 == u->master_08->field_108 ||
-             t2->master_08->id_10 == u->master_08->field_10a) &&
+            (t2->master_08->id_10 == u->master_08->drop_site_108 ||
+             t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
             u->field_44 > 0.0f) {
             if (t == ((U403FC0*)target2_14) && state_0c == 8)
                 return 1;
@@ -945,8 +929,8 @@ int C_vt61C8E4::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
             t2 = t->field_1c4;
         U403FC0* u = ((U403FC0*)actor_08);
         if (t->owner_0c == u->owner_0c &&
-            (t2->master_08->id_10 == u->master_08->field_108 ||
-             t2->master_08->id_10 == u->master_08->field_10a) &&
+            (t2->master_08->id_10 == u->master_08->drop_site_108 ||
+             t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
             u->field_44 > 0.0f) {
             timer_2C = 0;
             SetTarget_402960(0);
