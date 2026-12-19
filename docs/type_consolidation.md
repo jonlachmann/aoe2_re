@@ -709,9 +709,9 @@ MATCH mismatches, native compile of the changed TUs and their includers, build_m
   header). The chain C_vt621200 (10, 0xC4) -> C_vt620D6C (20) -> C_vt621110 (30) -> C_vt620C7C (40, 0x11C) ->
   C_vt620E50 (50, 0x16C) -> C_vt62B198 (70, 0x1B8) -> C_vt62B0A8 (80, 0x214) already had headers; the masters are
   not polymorphic in the source (explicit `vtbl` field), so `fold` maps the views by offset only.
-- Level per view = the deepest field it reads (the views are the pointees of the unit views' +0x08). Folded 79:
-  44 onto C_vt621200 (incl. `T627094Unit`, so C_vt627094::master_08 is now a `C_vt621200*`), 12 onto C_vt620C7C,
-  3 onto C_vt620E50, 2 onto C_vt62B198, 10 onto C_vt62B0A8 (and TObType, ...). Action code that reads deeper
+- Level per view = the deepest field it reads (the views are the pointees of the unit views' +0x08). Folded 78:
+  51 onto C_vt621200 (incl. `T627094Unit`, so C_vt627094::master_08 is now a `C_vt621200*`, and TObType), 12 onto
+  C_vt620C7C, 3 onto C_vt620E50, 2 onto C_vt62B198, 10 onto C_vt62B0A8. Action code that reads deeper
   levels does it through `((C_vt620C7C*)u->master_08)` etc.: these are real downcasts.
 - Byte signedness from the binary: the unit code reads C_vt621200 +0x30/+0x6D/+0x70/+0x90[3]/+0x94..+0x98/+0xA0/
   +0xA1/+0xA2/+0xB1..+0xB3/+0xB5, C_vt620E50 +0x13C and C_vt62B0A8 +0x200/+0x20E[6] with movzx; they are
