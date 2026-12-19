@@ -1181,6 +1181,8 @@ def type_compat(vt, ct, bases, role):
         if pv and pc and pv in bases.get(pc, ()):
             return "up"                         # canonical points to a class derived from the view's pointee
         return "cast"
+    if role == "field" and vt in ("int", "unsigned int", "long") and ct.endswith("*"):
+        return "cast"                           # a pointer the view reads as an int: `((int)x->f)` (reads only)
     return None
 
 
