@@ -797,3 +797,114 @@ Pointer casts +76: the folds turn view-typed fields into canonical ones, so read
   the sprite/sound class decision above; `T51FF10` folds once C_vt627094.hpp may include the sound header (0x556D50
   / 0x51A2E0 pads).
 - Not attempted: the 22 unit slot disagreements (docs/unit_vtable.md, not regenerated) and the C_vt61E328 split.
+
+## Cleanup batch 5: polymorphic player class, tribe rebase, sprite/sound types (2026-12-19, branch types-clean5)
+
+Every Source commit gated (rename.py check / fold gate: full match.py [6723/6723], no WIP worse, check_calls 0
+MATCH mismatches, native compile of the changed TUs and their includers, build_matched 389/389).
+
+### The player slot table: docs/player_vtable.md (`vslots.py --family player`)
+
+- `vslots.py --family player` reads vtables 0x622368 (RGE_Player, 83 slots) and 0x62B5A0 (TRIBE_Player, 101) and
+  writes docs/player_vtable.md + data/types/player_vslots.json. Rule (the brief's): a slot whose entry in the
+  introducing class's vtable is that class's own MATCH/WIP body is declared under the body's `_ADDR` name (the body
+  becomes the virtual, e.g. `virtual int IsAlly_4AAF30(int)`); shared stubs (0x4237A0, 0x407C50, 0x5E2CC0, ...), other
+  classes' bodies (0x5EA410, 0x547EE0) and the static `__stdcall` 0x4ADF90 are `Slot_<OFF>`, typed from the tribe
+  override where its arity matches the stub. Tribe overrides keep their `_ADDR` names as plain methods.
+- C_vt622368's `int vt_00` is gone: the class declares the 83 slots in vtable order; C_vt62B5A0 declares the 18 it adds
+  (83..100). Four direct calls of base bodies had to be qualified (`C_vt622368::NewScore_4AEA10`, `::M_4AC440`,
+  `::Save_4AC4E0`, and the tribe's base calls below): an unqualified call of a now virtual body is a virtual call.
+- Slot signatures decided from the binary: +0x34 Forward_4AB020 a6..a9 float (the unit AI 0x413350 takes a5..a8 as
+  float; the views passed floats); +0x5C M_4AB250 and +0xA4 M_4AD4F0 x/y/z float, +0xA4 returns the new object (the
+  master's +0x1C 0x479210 forwards them to the unit's Reinit(master, player, float x, y, z); 0x5BE0A0 pushes x87-computed
+  x/y); +0x78 AddAttr_4AC310's third parameter is `char` (the tribe passes its char flag; the base ignores it).
+  The one disagreement left is real: 0x546900 (and the other C_vt628B7C bodies) call slot +0x78 with two arguments
+  while both implementations `ret 0xC`; T628B7CPlayer keeps its 2-argument view.
+
+### Player views
+
+- Folded onto C_vt622368: 26 views (O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner,
+  T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner,
+  TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524,
+  T53E1C0Player, T53FB30Player, T53FE60Player) and **T627094Owner**, the static object's +0x0C view (216 uses):
+  `C_vt627094::owner_0c` is a `C_vt622368*` now. For that, C_vt622368.hpp forward-declares C_vt627094 instead of
+  including it (C_vt627094.hpp includes the player header), and +0x158 is the player colour record pointer
+  (`T627094Color*` = world `tab_7c[i]`, 0x5276E0 reads its +0x10; was `int`).
+- Folded onto C_vt62B5A0: 11 (T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt,
+  T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt) and TB5PlayerVt by hand (it lived in C_vt62B5A0.hpp: +0x78 -> AddAttr_4AC310,
+  +0x11C -> M_4AE900, +0x28/+0x34/+0xA4/+0x154).
+- C_vt622368 `objs` -> `masters_74` first: fold renames view members to the canonical names and a canonical `objs`
+  was captured by the tribe bodies' locals named `objs` (0x59ED30 broke). `fold` does not check for that capture.
+
+### The split at 0x102C and the tribe rebase
+
+- C_vt622368 ends at 0x102C (allocation size of RGE_Player): +0x102C list, +0x16C4..+0x16CE stances and +0x1BFC moved
+  out; the MATCH uses through a base pointer downcast to C_vt62B5A0 (0x58BA90 needs `(char)` on the stance compare: the
+  binary's byte compare is signed), 0x59FA60 reads +0x102C through its TU view; the base no longer declares the tribe
+  bodies Sub_5A3810 / Reveal_5A3F60.
+- `split-base C_vt62B5A0 --bytes 0x102C --slots 0`, then `fold C_vt622368 C_vt62B5A0_Base`: C_vt62B5A0 derives from
+  C_vt622368 (941 member uses renamed to the base's fields). Before the fold, from the binary / layouts: f_40..f_4c are
+  the base's `float field_40[4]`, +0x634 is `type_count_2d0[434]`, +0x1A4/+0x1A8 stay the base's `int` selection
+  (ADDR at the 15 tribe uses: the native side stores guest addresses there).
+- The tribe class's copies of base bodies are gone (SetState_4AACE0, SetAttr_4AC250 and Added_4AE810 had become
+  overrides of the new virtuals and broke 0x59E1F0 / 0x5A2410 / 0x5A0F60); the tribe bodies call the base bodies
+  qualified (`C_vt622368::SetState_4AACE0(st)`), which is the binary's direct call. Kept (other signature, no clash):
+  Base_408650, LoadGated_4AB660, CmdOrder_4AE130, Base_4AD4F0, Load_4AB2C0.
+- Cost: 224 pointee casts, mostly `((TB5World*)world_8c)`: the tribe code reads the world, master table and lists
+  through its own views. They mark the world class unification (S622368World / TB5World / T627094Proto / ... ->
+  C_vt62D238 / C_cluster_5EA420), the next lever for casts.
+
+### Sprite and sound types
+
+- `TWorldSprite` -> C_cluster_525610 (the 0x78 sprite record, id +0x72) and `TWorldSound` -> C_cluster_51FB60 (the
+  0x10 sound record) everywhere: S589AF0's task sprites/sounds, C_vt61D2C0::sprite_38, the world's +0x3C/+0x44 tables,
+  TWorldEntry and loader signatures. C_vt62D238.cpp keeps ctor-only views TWorldSoundNew / TWorldSpriteNew for its
+  `new` + C++ ctor calls (the real classes have `Init_` methods, not ctors) and calls the records' own methods.
+- The S4779C8 sprite view (master +0x18, +0xC8 ...) folded onto C_cluster_525610 (padded to 0x78 first); the master's
+  GPTR(void) +0x1C/+0x20/+0x24 are GPTR(C_cluster_525610), +0x40..+0x4C GPTR(C_cluster_51FB60); the master load ctors'
+  tables tbl2/tbl3 are typed accordingly.
+- Not done: SetGraphic_52A380 / SetTask_40 / the move-action ctors still take `int`. Their body compares the argument
+  with `C_vt627094::sprite_10`, whose type is the T627094Target sprite view; that view's Draw_525D20/525E50/525F50
+  declarations disagree with C_cluster_525610's (`T627094Color*` vs `T525Pal*`, the colour record): the colour record
+  (T627094Color / T525Pal / TWorldColor, 0x38) needs one class first, then sprite_10 and the API can be retyped.
+
+### Symbol-counter pads
+
+SymPad_556D50 12 -> 16 -> 56 -> 3 enumerators; C_scr_sed 0x51A2E0 pad 28 -> 27 -> 25 -> 26 -> 27 (both rescanned after
+every header group with the ralog / scan recipe of docs/matching.md).
+
+### Numbers (before = main f45a1e42, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5435 / 2689 | 5395 / 2681 |
+| player views (mapped to C_vt622368 / C_vt62B5A0; polymorphic) | 79 (40) | 34 (11) |
+| unit-hierarchy views left (polymorphic) | 158 (90) | 158 (90) |
+| master / task views | unchanged (not attempted) | |
+| player slot disagreements (player_vtable.md) | 3 | 1 (the original's 2-argument +0x78 call) |
+| unit slot disagreements (unit_vtable.md) | 22 | 22 |
+| byte-offset casts (collect.py) | 1572 | 1573 |
+| pointer casts (token scan) | 18303 | 18574 |
+| `*(int*)&` | 114 | 114 |
+| header disagreements high / medium / low / info | 6 / 155 / 757 / 1564 | 6 / 164 / 757 / 1543 |
+| native function stubs (build_matched) | 2670 | 2675 |
+
+Medium +9: infer.py merges the tribe's 4-byte reads inside the base's short count arrays into C_vt62B5A0/C_vt62B750
+(size-wider) and the tribe fields past 0x102C into C_vt622368 (beyond-sizeof); the old 0x1C00-vs-0x102C sizeof
+disagreement is gone. Stubs +5: the 25 unnamed `Slot_<OFF>` player slots in the native vtable, minus the base bodies
+the tribe now calls by their real symbols.
+
+### Left, and what needs a decision
+
+- Player views left 34 (11 polymorphic): C_vt622368_VT (in the canonical header; its +0xB8/+0xBC/+0xC8 calls go to unit
+  objects from GetSelected and pass ints where the unit slot +0xC8 takes floats; GetSelected_A8's out types differ
+  from GetSelected_4ADD70's `int*`/`short*`), T628B7CPlayer (above), T547980Player (Apply_5A56C0 takes a unit view vs
+  TB5Obj*), T585060Owner (use through a macro), Cv_5A02F0 (+0x2C slot takes `char*` vs M_4AAFC0's int; it has bodies),
+  T5A2800Self (+0xD8 array view), the C_vt622368_4A9FD0/4AA600/4AAB20 and C_vt62B5A0_59BC60/59C600/59CBE0 ctor views
+  (ctors + +0x30/+0x94 fields the base has as pads), data views with pointee-heavy uses (world views).
+- The world class (S622368World, TB5World, T627094Proto, W61C524, ...): one class would remove most of the 224 + 64
+  pointee casts this batch added.
+- The tribe methods still declared in C_vt622368 (SetStance_5A47A0, Can_59F7F0/59F980/59FA60, ViewX/ViewY_5A5B10/50):
+  move-method them into C_vt62B5A0 (SetStance_5A47A0 downcasts `this` for the stance bytes today).
+- The colour record and the sprite API (above); T627094Target -> C_cluster_525610.
+- Not attempted: the 22 unit slot disagreements, the C_vt61E328 split, the 12 master / 1 task leftover views.

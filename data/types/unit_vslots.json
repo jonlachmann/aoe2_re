@@ -11,7 +11,7 @@
   "C_vt6205D0": 190,
   "C_vt621518": 214
  },
- "views_with_slots": 143,
+ "views_with_slots": 144,
  "slots": [
   {
    "slot": 0,
@@ -440,6 +440,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o0_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Del",
@@ -854,6 +861,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o0_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Reinit_526B00",
@@ -1260,6 +1274,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o0_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Destroy_526CA0",
@@ -1658,6 +1679,13 @@
      "sigs": {
       "void (int, int, int, int)": 1
      }
+    },
+    {
+     "name": "o0_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Draw_5276E0",
@@ -2045,6 +2073,13 @@
     },
     {
      "name": "s01a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2440,6 +2475,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o1_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Draw_527940",
@@ -2819,6 +2861,13 @@
     },
     {
      "name": "s01c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o1_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3213,6 +3262,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o1_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "DrawFrame2_527A90",
@@ -3600,6 +3656,13 @@
     },
     {
      "name": "s02a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4058,6 +4121,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o2_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Update_529640",
@@ -4464,6 +4534,13 @@
     },
     {
      "name": "s02c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4920,6 +4997,13 @@
     },
     {
      "name": "s02d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o2_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5398,6 +5482,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o3_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Save_529B90",
@@ -5797,6 +5888,13 @@
     },
     {
      "name": "s03b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6236,6 +6334,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o3_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "SetLocation_529E50",
@@ -6666,6 +6771,13 @@
     },
     {
      "name": "s03d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o3_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -7140,6 +7252,13 @@
      "sigs": {
       "void (void *)": 1
      }
+    },
+    {
+     "name": "o4_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "SetGraphic_52A380",
@@ -7547,6 +7666,13 @@
     },
     {
      "name": "s04b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o4_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -7968,6 +8094,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o4_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_048",
@@ -8028,7 +8161,7 @@
    "header": {
     "class": "C_vt627094",
     "name": "ChangeOwner_408960",
-    "sig": "void (T627094Owner *)"
+    "sig": "void (C_vt622368 *)"
    },
    "views": [
     {
@@ -8241,7 +8374,7 @@
      "name": "SetOwner_4c",
      "views": 1,
      "sigs": {
-      "void (class T435AD0Player *)": 1
+      "void (class C_vt622368 *)": 1
      }
     },
     {
@@ -8269,7 +8402,7 @@
      "name": "s19_",
      "views": 1,
      "sigs": {
-      "void (T53Plr *)": 1
+      "void (C_vt62B5A0 *)": 1
      }
     },
     {
@@ -8360,7 +8493,7 @@
      "name": "ChangeOwner_408960",
      "views": 1,
      "sigs": {
-      "void (T627094Owner *)": 1
+      "void (C_vt622368 *)": 1
      }
     },
     {
@@ -8414,6 +8547,13 @@
     },
     {
      "name": "s04d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o4_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -8838,6 +8978,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o5_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "SetHp_52A5A0",
@@ -9250,6 +9397,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o5_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "AddHp_52A680",
@@ -9658,6 +9812,13 @@
     },
     {
      "name": "s05c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o5_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -10137,6 +10298,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o5_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "SetType_52A7A0",
@@ -10580,6 +10748,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o6_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Retype_52A8B0",
@@ -11002,6 +11177,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o6_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "SetState_52AC50",
@@ -11394,6 +11576,13 @@
     },
     {
      "name": "s06c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "o6_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -11808,6 +11997,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "o6_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "TrackVis_52AB60",
@@ -11971,6 +12167,13 @@
     },
     {
      "name": "a28",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "V70",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -12215,13 +12418,6 @@
      }
     },
     {
-     "name": "V70",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vpad01c",
      "views": 1,
      "sigs": {
@@ -12395,6 +12591,13 @@
      }
     },
     {
+     "name": "V74",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "u1d",
      "views": 2,
      "sigs": {
@@ -12529,13 +12732,6 @@
     },
     {
      "name": "vf_1d",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "V74",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -13125,6 +13321,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p30_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Damage_52B220",
@@ -13546,6 +13749,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p30_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Sum_52B2C0",
@@ -13955,6 +14165,13 @@
     },
     {
      "name": "s08a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p30_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -14377,6 +14594,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p30_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_084",
@@ -14780,6 +15004,13 @@
     },
     {
      "name": "s08c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p34_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -15195,6 +15426,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p34_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "SetAttr_52B350",
@@ -15606,6 +15844,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p34_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Task_5357F0",
@@ -16012,6 +16257,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p34_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Heal_52B3A0",
@@ -16412,6 +16664,13 @@
     },
     {
      "name": "s09c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p38_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -16842,6 +17101,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p38_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "LeaveBuilding_5370E0",
@@ -17267,6 +17533,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p38_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "OrderTask_408060",
@@ -17681,6 +17954,13 @@
     },
     {
      "name": "s10b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p38_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -18112,6 +18392,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p42_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "MoveTo_408200",
@@ -18526,6 +18813,13 @@
     },
     {
      "name": "s10d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p42_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -18964,6 +19258,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p42_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "StopActions_4088A0",
@@ -19375,6 +19676,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p42_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_0B4",
@@ -19775,6 +20083,13 @@
     },
     {
      "name": "s11c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s460",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -20183,6 +20498,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "s470",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_0BC",
@@ -20586,6 +20908,13 @@
      "views": 1,
      "sigs": {
       "void ()": 1
+     }
+    },
+    {
+     "name": "VC0",
+     "views": 1,
+     "sigs": {
+      "void (int)": 1
      }
     }
    ],
@@ -25049,7 +25378,7 @@
    "header": {
     "class": "C_vt627094",
     "name": "Explore_F0",
-    "sig": "void (T627094Owner *, int, int, int)"
+    "sig": "void (C_vt622368 *, int, int, int)"
    },
    "views": [
     {
@@ -25100,7 +25429,7 @@
      "views": 3,
      "sigs": {
       "void ()": 2,
-      "void (T627094Owner *, int, int, int)": 1
+      "void (C_vt622368 *, int, int, int)": 1
      }
     },
     {
@@ -25433,7 +25762,7 @@
    "header": {
     "class": "C_vt627094",
     "name": "Unexplore_F4",
-    "sig": "void (T627094Owner *, int, int, int)"
+    "sig": "void (C_vt622368 *, int, int, int)"
    },
    "views": [
     {
@@ -25484,7 +25813,7 @@
      "views": 3,
      "sigs": {
       "void ()": 2,
-      "void (T627094Owner *, int, int, int)": 1
+      "void (C_vt622368 *, int, int, int)": 1
      }
     },
     {

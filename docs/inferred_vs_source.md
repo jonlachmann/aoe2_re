@@ -6,11 +6,11 @@ Kinds: `float-vs-int`/`float-vs-ptr` = x87 float ops (or a %f conversion) on a f
 
 ## Summary
 
-**Authoritative headers**: 2482 disagreements in 46 classes (high/medium). By kind: float-vs-int (high) 6, beyond-sizeof (medium) 117, size-wider (medium) 34, sizeof (medium) 4, ptr-vs-int (low) 635, int-vs-ptr (low) 81, vptr-vs-int (low) 23, size-wider (low) 17, size-narrower (low) 1, in-pad (info) 1263, undeclared (info) 301
+**Authoritative headers**: 2470 disagreements in 48 classes (high/medium). By kind: float-vs-int (high) 6, beyond-sizeof (medium) 119, size-wider (medium) 42, sizeof (medium) 3, ptr-vs-int (low) 636, int-vs-ptr (low) 81, vptr-vs-int (low) 22, size-wider (low) 17, size-narrower (low) 1, in-pad (info) 1242, undeclared (info) 301
 
-**Merged views (layouts.json)**: 5465 disagreements in 91 classes (high/medium). By kind: float-vs-int (high) 14, vptr-vs-float (high) 3, ptr-vs-float (high) 1, int-vs-float (high) 1, beyond-sizeof (medium) 308, size-wider (medium) 29, ptr-vs-int (low) 227, int-vs-ptr (low) 35, vptr-vs-int (low) 34, size-wider (low) 24, size-narrower (low) 9, undeclared (info) 4780
+**Merged views (layouts.json)**: 5497 disagreements in 93 classes (high/medium). By kind: float-vs-int (high) 24, vptr-vs-float (high) 3, float-vs-ptr (high) 2, ptr-vs-float (high) 1, int-vs-float (high) 1, beyond-sizeof (medium) 308, size-wider (medium) 30, ptr-vs-int (low) 229, int-vs-ptr (low) 35, vptr-vs-int (low) 34, size-wider (low) 24, size-narrower (low) 9, undeclared (info) 4797
 
-Header fields the binary never touches (scalars <= 16 bytes, not pads): 40005 in 115 headers, 157 of them pointers (fine; the gate is the matcher).
+Header fields the binary never touches (scalars <= 16 bytes, not pads): 40001 in 114 headers, 157 of them pointers (fine; the gate is the matcher).
 
 ## Validation: the 41 fields fixed by the 2026-12-18 conflict pass
 
@@ -113,6 +113,14 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | C_vt62C1E0 | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
 | medium | C_vt62B0A8 | 0x198 | short /2 (0.68) | f198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
 | medium | C_cluster_40E1C0 | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 2, ecx 1 | 0x40E1C0 0x40E1DE |
+| medium | C_vt62B5A0 | 0x2D0 | int /4 (0.63) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
+| medium | C_vt62B5A0 | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
+| medium | C_vt62B5A0 | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
+| medium | C_vt62B5A0 | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
+| medium | C_vt62B750 | 0x2D0 | int /4 (0.63) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
+| medium | C_vt62B750 | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
+| medium | C_vt62B750 | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
+| medium | C_vt62B750 | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
 | medium | C_cluster_5942E0 | 0x0 | int /4 (0.52) | count_0 `unsigned char` | ld 26, test0 3, st 3, fmt%d 1 | 0x595380 0x595383 |
 | medium | C_cluster_5942E0 | 0x8 | int /4 (0.52) | count_8 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5942E8 |
 | medium | C_cluster_5942E0 | 0x10 | int /4 (0.52) | count_10 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5943D2 |
@@ -126,7 +134,6 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | C_cluster_5CFC50 | - | sizeof 0x38 (0.90) | sizeof 0xC | {"56": 1} | 0x469870 0x469948 |
 | medium | C_scr_sed | - | sizeof 0xED4 (0.90) | sizeof 0xEC8 | {"3796": 1} | 0x5BA080 0x5BA104 |
 | medium | C_vt61E328 | - | sizeof 0x170 (0.90) | sizeof 0x1C8 | {"368": 3} | 0x4759D0 0x475A6D |
-| medium | C_vt622368 | - | sizeof 0x102C (0.90) | sizeof 0x1C00 | {"4140": 4} | 0x5E7C20 0x5E7C7F |
 
 ## Headers: typed accesses past the header's sizeof (per class)
 
@@ -147,6 +154,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | C_vt622060 | 0x484 | - | 2 |
 | C_vt61DA40 | 0xA8 | 0xA8 | 2 |
 | C_vt627094 | 0xA4 | 0xA4 | 2 |
+| C_vt622368 | 0x102C | 0x102C | 2 |
 | C_cluster_4AF870 | 0x210 | - | 2 |
 | C_cluster_520170 | 0x21 | - | 2 |
 | C_pnl_btn | 0x2D4 | 0x2D4 | 1 |
@@ -169,7 +177,6 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_vt61E948 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 6 | 0x440B30 0x440B30 |
 | low | C_vt6213C0 | 0x0 | vptr /4 (0.95) | vt_00 `int` | ld 17, vtcall 17, vtbl 6, lea 3, x87 2, other 1, st 1 | 0x47EB50 0x47EBE0 |
 | low | C_vt6222D4 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2 | 0x4A8310 0x4A8310 |
-| low | C_vt622368 | 0x0 | vptr /4 (0.95) | vt_00 `int` | ld 62, vtcall 60, vtbl 9 | 0x4AAE60 0x4AAE66 |
 | low | C_vt6236D0 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C02F0 0x4C0314 |
 | low | C_vt623804 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C25B0 0x4C25D4 |
 | low | C_vt623920 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C3B60 0x4C3B7E |
@@ -225,6 +232,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_pnl_inp | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
 | low | C_pnl_inp | 0x15C | void* /4 (0.90) | array_158 `int[9]` | ld 4, st0 3, ecx 3, st 1 | 0x4B9F70 0x4BA022 |
 | low | C_pnl_lst | 0x1C | void* /4 (0.90) | name_1c `int` | ld 12, deref 5, st0 3, st 1 | 0x4A00E0 0x4A00FD |
+| low | C_pnl_lst | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
 
 (697 more in data/types/inferred.json `disagreements_*`)
 
@@ -294,7 +302,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | C_vt6218FC | 0x6C | float /4 (0.95) | pad_64 `char[68]` | x87 4, st 1, st-arg 1, ld 1, st0 1 | 0x46A980 0x46A994 |
 | info | C_vt6218FC | 0x70 | float /4 (0.95) | pad_64 `char[68]` | lea 3, st 1, x87 1, st-arg 1, st0 1 | 0x46AA10 0x46AA10 |
 
-(1504 more in data/types/inferred.json `disagreements_*`)
+(1483 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Merged views: high/medium (top 120)
@@ -315,10 +323,22 @@ Fields judged "header already right" by the same pass (must not come out high):
 | high | C_vt627428 | 0x198 | float /4 (0.95) | f_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x533A00 0x533A0C |
 | high | C_vt6286E8 | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
 | high | C_vt628E24 | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
+| high | C_vt62B5A0 | 0x168 | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB59C |
+| high | C_vt62B5A0 | 0x16C | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB5AB |
 | high | C_vt62C9CC | 0x210 | float /4 (0.95) | f_210 `int` | x87 5, st0 3, lea 2 | 0x5C8B90 0x5C8C0D |
+| high | C_vt62B5A0 | 0x174 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7BF |
+| high | C_vt62B5A0 | 0x178 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7CE |
+| high | C_vt62B5A0 | 0x17C | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7E0 |
+| high | C_vt62B5A0 | 0x180 | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7EF |
+| high | C_vt62B5A0 | 0x184 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, st 1, x87 1 | 0x4AC4E0 0x4AC7FE |
+| high | C_vt62B5A0 | 0x188 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, st 1, x87 1 | 0x4AC4E0 0x4AC80D |
+| high | C_vt62B5A0 | 0x18C | float /4 (0.85) | stance_D8 `int[92]` | x87 7, st0 3, lea 2 | 0x4AC4E0 0x4AC81C |
+| high | C_vt62B5A0 | 0x190 | float /4 (0.85) | stance_D8 `int[92]` | x87 5, lea 2, st0 1 | 0x4AC4E0 0x4AC82B |
 | high | C_vt61DA40 | 0xA8 | void* /4 (0.77) | f_a8 `float` | ld 1, deref 1 | 0x5276E0 0x527776 |
 | high | C_tpnl_inv | 0x2C | int /4 (0.70) | f_2c `float` | ld 18, st 8, alu 1 | 0x4A0630 0x4A067F |
 | high | C_cluster_4107F0 | 0x0 | vptr /4 (0.57) | id_0 `float` | vtbl 2 | 0x4107F0 0x41080E |
+| high | C_vt622368 | 0x44 | float /4 (0.53) | f_44 `C_cluster_525610 **` | x87 4 | 0x5A3780 0x5A37EB |
+| high | C_vt622368 | 0x4C | float /4 (0.53) | f_4c `T627094Player **` | x87 6 | 0x5A3780 0x5A3803 |
 | high | C_global_66451C | 0x34EC | float /4 (0.34) | f_26cc `char[8172]` | x87 1 | 0x432470 0x432872 |
 | medium | C_tpnl_btn | 0x2D4 | void* /4 (0.90) | f_2d4 `unsigned char` | ld 7, deref 6, st 1, st-imm 1, st0 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
 | medium | C_diam_map | 0x134 | int /4 (0.85) | width_134 `short` | movsx 4, alu 3, ld 2, st-arg 1 | 0x4447D0 0x4447DD |
@@ -332,6 +352,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | C_pnl_txt | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 20, alu 11, movsx 8, st0 5, test0 1 | 0x4B9F70 0x4B9FA1 |
 | medium | C_pnl_txt | 0x150 | int /4 (0.85) | f_150 `short` | st 3, alu 2, ld 2, movsx 1, st0 1 | 0x4BAE20 0x4BAE35 |
 | medium | C_vt61CE24 | 0x28 | int /4 (0.85) | f_28 `short` | ld 10, movsx 3, st 3, lea 2, alu 1 | 0x5276E0 0x527827 |
+| medium | C_vt629C5C | 0x2D0 | int /4 (0.85) | counts_2d0 `short[1]` | fild 3, ld 2 | 0x579AF0 0x57A3C0 |
 | medium | C_vt62B198 | 0x198 | short /2 (0.75) | f_198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
 | medium | C_view | 0x134 | int /4 (0.70) | start_y `short` | alu 3, st 3, ld 2, st-arg 1 | 0x5D46C0 0x5D470F |
 | medium | C_vt621518 | 0xC0 | int /4 (0.70) | f_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |

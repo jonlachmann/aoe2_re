@@ -2303,27 +2303,27 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x50 | 4 | float (indexed x4; address taken) |  | 0.85 | x87 8, st0 3, lea 3, st 2 | 9: 0x4A9FD0 0x4AA600 0x4AC250 |
 | 0x5C | 4 | float |  | 0.66 | x87 2 | 2: 0x59FA90 0x5A4D90 |
 | 0x60 | 4 | float (indexed x4; address taken) |  | 0.85 | x87 6, lea 2 | 5: 0x4A9FD0 0x4AC250 0x4AC310 |
-| 0x70 | 4 | int (address taken) | masterCount_70 | 0.70 | ld 25, alu 5, lea 4, st 2, test0 1, st0 1 | 11: 0x4AA600 0x4AAB20 0x4AB9A0 |
-| 0x74 | 4 | void* -> {+0x0 int} | masters_74 | 0.90 | deref 92, ld 89, st 3, st0 3, ecx 1 | 31: 0x4AA600 0x4AAB20 0x4AB180 |
-| 0x78 | 4 | C_global_66DB7C* -> {+0x0 vptr, +0x4 void*, +0x8 int} | list_78 | 0.90 | deref 75, ld 60, ecx 10, st 4, st0 1 | 36: 0x4AA600 0x4AAB20 0x4AACE0 |
-| 0x7C | 4 | C_vt621ECC* -> {+0x0 vptr, +0x4 void*, +0x8 int} | list_7c | 0.90 | ld 21, deref 21, ecx 5, st 4, st0 1 | 13: 0x4AA600 0x4AAB20 0x4AB9A0 |
-| 0x80 | 4 | C_global_66DB7C* -> {+0x0 vptr, +0x4 void*} | list_80 | 0.90 | ld 8, ecx 6, st 4, st0 1 | 10: 0x4AA600 0x4AAB20 0x4AB9A0 |
-| 0x84 | 4 | C_vt62CBAC* -> {+0x0 vptr, +0x10 char} | obj_84 | 0.90 | ld 19, ecx 17, st 4, deref 2, vcall 2, st0 1 | 13: 0x4AA600 0x4AAB20 0x4AB2C0 |
-| 0x88 | 4 | void* -> {+0x0 void*, +0x8 void*, +0x14 int, +0x1C int, +0x20 int, +0x30 int} | obj_88 | 0.90 | ld 6, ecx 6, st 5, st0 2 | 10: 0x4AA600 0x4AAB20 0x4AB9A0 |
-| 0x8C | 4 | C_cluster_5EA420* -> {+0x10 int, +0x34 void*, +0x48 short, +0x4C void*, +0x94 short, +0xA8 float, ...} | world_8c | 0.90 | ld 199, deref 182, ecx 26, vcall 2, st-arg 2 | 105: 0x4A9FD0 0x4AA600 0x4AACE0 |
+| 0x70 | 4 | int (address taken) |  | 0.70 | ld 25, alu 5, lea 4, st 2, test0 1, st0 1 | 11: 0x4AA600 0x4AAB20 0x4AB9A0 |
+| 0x74 | 4 | void* -> {+0x0 int} |  | 0.90 | deref 92, ld 89, st 3, st0 3, ecx 1 | 31: 0x4AA600 0x4AAB20 0x4AB180 |
+| 0x78 | 4 | C_global_66DB7C* -> {+0x0 vptr, +0x4 void*, +0x8 int} |  | 0.90 | deref 75, ld 60, ecx 10, st 4, st0 1 | 36: 0x4AA600 0x4AAB20 0x4AACE0 |
+| 0x7C | 4 | C_vt621ECC* -> {+0x0 vptr, +0x4 void*, +0x8 int} |  | 0.90 | ld 21, deref 21, ecx 5, st 4, st0 1 | 13: 0x4AA600 0x4AAB20 0x4AB9A0 |
+| 0x80 | 4 | C_global_66DB7C* -> {+0x0 vptr, +0x4 void*} |  | 0.90 | ld 8, ecx 6, st 4, st0 1 | 10: 0x4AA600 0x4AAB20 0x4AB9A0 |
+| 0x84 | 4 | C_vt62CBAC* -> {+0x0 vptr, +0x10 char} |  | 0.90 | ld 19, ecx 17, st 4, deref 2, vcall 2, st0 1 | 13: 0x4AA600 0x4AAB20 0x4AB2C0 |
+| 0x88 | 4 | void* -> {+0x0 void*, +0x8 void*, +0x14 int, +0x1C int, +0x20 int, +0x30 int} |  | 0.90 | ld 6, ecx 6, st 5, st0 2 | 10: 0x4AA600 0x4AAB20 0x4AB9A0 |
+| 0x8C | 4 | C_cluster_5EA420* -> {+0x10 int, +0x34 void*, +0x48 short, +0x4C void*, +0x94 short, +0xA8 float, ...} |  | 0.90 | ld 199, deref 182, ecx 26, vcall 2, st-arg 2 | 105: 0x4A9FD0 0x4AA600 0x4AACE0 |
 | 0x90 | 4 | void* -> {+0x0 void*, +0xC void*, +0x10 void*, +0x14 void*, +0x18 void*} |  | 0.81 | ld 2, ecx 2, st 2 | 4: 0x4A9FD0 0x4AA600 0x4AAB20 |
 | 0x94 | 4 | C_cluster_436E30* |  | 0.81 | st 2, ld 1, ecx 1 | 3: 0x4A9FD0 0x4AA600 0x4AAB20 |
-| 0x98 | 4 | void* (address taken) | name_98 | 0.90 | ld 11, st 4, st0 4, deref 2, lea 1 | 11: 0x499C40 0x4A9FD0 0x4AA600 |
-| 0x9C | 4 | int | id_9c | 0.75 | ld 70, alu 15, st 2, fmt%d 1 | 62: 0x4A9FD0 0x4AA600 0x4AACE0 |
+| 0x98 | 4 | void* (address taken) |  | 0.90 | ld 11, st 4, st0 4, deref 2, lea 1 | 11: 0x499C40 0x4A9FD0 0x4AA600 |
+| 0x9C | 4 | int |  | 0.75 | ld 70, alu 15, st 2, fmt%d 1 | 62: 0x4A9FD0 0x4AA600 0x4AACE0 |
 | 0xA0 | 1 | char (address taken) |  | 0.70 | st-imm 5, lea 3, st 2, alu 1 | 9: 0x4A9FD0 0x4AA600 0x4AC4E0 |
 | 0xA1 | 1 | u8? (address taken) |  | 0.27 | lea 2, st 1 | 3: 0x4A9FD0 0x4AA600 0x4AC4E0 |
 | 0xA2 | 1 | char (address taken) |  | 0.70 | ld 5, alu 4, st 2, lea 2 | 9: 0x4A9FD0 0x4AA600 0x4AACE0 |
 | 0xA3 | 1 | char (address taken) |  | 0.70 | ld 2, lea 2, st-imm 1, alu 1, st 1 | 6: 0x4A9FD0 0x4AA600 0x4AACE0 |
 | 0xA4 | 4 | u32? (address taken) |  | 0.27 | ld 10, lea 2, st 2, test0 1, st0 1 | 9: 0x4A9FD0 0x4AA600 0x4AAB20 |
-| 0xA8 | 4 | void* -> {+0x0 float, +0x4 float, +0x8 float, +0xC float, +0x10 float, +0x2C float, ...} | attr_a8 | 0.90 | ld 83, deref 77, ecx 3, st 2, st0 2 | 34: 0x4A9FD0 0x4AA600 0x4AAB20 |
+| 0xA8 | 4 | void* -> {+0x0 float, +0x4 float, +0x8 float, +0xC float, +0x10 float, +0x2C float, ...} |  | 0.90 | ld 83, deref 77, ecx 3, st 2, st0 2 | 34: 0x4A9FD0 0x4AA600 0x4AAB20 |
 | 0xAC | 0 | struct/array |  | 0.45 | lea 3 | 3: 0x4A9FD0 0x4AA600 0x4AAB20 |
 | 0xC0 | 0 | struct/array |  | 0.45 | lea 3 | 3: 0x4A9FD0 0x4AA600 0x4AAB20 |
-| 0xD4 | 4 | void* -> {+0x0 char} | rel_d4 | 0.90 | ld 13, deref 8, st 2, st0 1 | 13: 0x4A9FD0 0x4AA600 0x4AAB20 |
+| 0xD4 | 4 | void* -> {+0x0 char} |  | 0.90 | ld 13, deref 8, st 2, st0 1 | 13: 0x4A9FD0 0x4AA600 0x4AAB20 |
 | 0xD8 | 4 | u32? (indexed x4; address taken) |  | 0.30 | st-imm 14, lea 5, st 2, st0 2, other 1, st-arg 1 | 7: 0x4A9FD0 0x4AA600 0x4AB2C0 |
 | 0xFC | 4 | u32? (address taken) |  | 0.27 | lea 2, other 2 | 2: 0x4A9FD0 0x4AA600 |
 | 0x120 | 4 | u32? |  | 0.23 | st0 1 | 1: 0x4AA600 |
@@ -2331,11 +2331,11 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x128 | 4 | u32? |  | 0.23 | st0 1 | 1: 0x4AA600 |
 | 0x150 | 4 | u32? (address taken) |  | 0.30 | st-imm 2, st0 2, lea 2 | 6: 0x4A9FD0 0x4AA600 0x4AB2C0 |
 | 0x154 | 1 | u8? (address taken) |  | 0.30 | lea 3, st 3, ld 2 | 7: 0x4A9FD0 0x4AA600 0x4AB2C0 |
-| 0x155 | 1 | u8? (address taken) | civ_155 | 0.30 | ld 12, st 2, lea 2 | 8: 0x4A9FD0 0x4AA600 0x4ABBD0 |
+| 0x155 | 1 | u8? (address taken) |  | 0.30 | ld 12, st 2, lea 2 | 8: 0x4A9FD0 0x4AA600 0x4ABBD0 |
 | 0x158 | 4 | void* |  | 0.81 | ld 2, deref 2, st0 1, st 1 | 4: 0x4AA600 0x4AC4E0 0x4ACB40 |
 | 0x15C | 4 | u32? |  | 0.30 | ld 3, st 1 | 2: 0x4AA600 0x59D890 |
 | 0x160 | 4 | u32? |  | 0.23 | st 1 | 1: 0x4AA600 |
-| 0x164 | 4 | void* -> {+0x0 void*, +0x8 void*, +0xC void*} | obj_164 | 0.90 | st 3, ld 3, ecx 3 | 6: 0x4AAB20 0x4AB9A0 0x4AC440 |
+| 0x164 | 4 | void* -> {+0x0 void*, +0x8 void*, +0xC void*} |  | 0.90 | st 3, ld 3, ecx 3 | 6: 0x4AAB20 0x4AB9A0 0x4AC440 |
 | 0x168 | 4 | float (address taken) |  | 0.95 | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 8: 0x4A9FD0 0x4AB2C0 0x4AB560 |
 | 0x16C | 4 | float (address taken) |  | 0.95 | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 8: 0x4A9FD0 0x4AB2C0 0x4AB560 |
 | 0x170 | 2 | short (address taken) |  | 0.85 | lea 5, movsx 1 | 6: 0x4A9FD0 0x4AB2C0 0x4AB560 |
@@ -2355,11 +2355,11 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x19C | 2 | u16? |  | 0.16 | st 1 | 1: 0x4AD530 |
 | 0x19E | 2 | u16? |  | 0.16 | st 1 | 1: 0x4AD530 |
 | 0x1A0 | 2 | u16? |  | 0.16 | st 1 | 1: 0x4AD530 |
-| 0x1A4 | 4 | void* -> {+0xC int} | obj_1a4 | 0.63 | ld 7, deref 5, st0 3, st-arg 2, st 1 | 10: 0x4AD530 0x4AD5A0 0x4AD680 |
-| 0x1A8 | 4 | u32? (indexed x4; address taken) | units_1a8 | 0.30 | ld 12, lea 6, st 2, st0 2, other 1, st-arg 1, test0 1 | 16: 0x4AD530 0x4AD680 0x4AD800 |
+| 0x1A4 | 4 | void* -> {+0xC int} |  | 0.63 | ld 7, deref 5, st0 3, st-arg 2, st 1 | 10: 0x4AD530 0x4AD5A0 0x4AD680 |
+| 0x1A8 | 4 | u32? (indexed x4; address taken) |  | 0.30 | ld 12, lea 6, st 2, st0 2, other 1, st-arg 1, test0 1 | 16: 0x4AD530 0x4AD680 0x4AD800 |
 | 0x1AC | 4 | u32? (indexed x4) |  | 0.16 | ld 1 | 1: 0x4AD8B0 |
-| 0x248 | 4 | u32? | flags_248 | 0.26 | st 5, ld 4, st0 1 | 1: 0x5A2640 |
-| 0x24C | 4 | int | count_24c | 0.70 | ld 21, st 3, alu 3, st0 2 | 16: 0x4AD530 0x4AD680 0x4AD800 |
+| 0x248 | 4 | u32? |  | 0.26 | st 5, ld 4, st0 1 | 1: 0x5A2640 |
+| 0x24C | 4 | int |  | 0.70 | ld 21, st 3, alu 3, st0 2 | 16: 0x4AD530 0x4AD680 0x4AD800 |
 | 0x250 | 4 | u32? (indexed x1; address taken) |  | 0.19 | ld 2, lea 1, other 1 | 2: 0x4AD530 0x4AD970 |
 | 0x251 | 4 | u32? (address taken) |  | 0.16 | lea 1, other 1 | 1: 0x4AD970 |
 | 0x2D0 | 4 | int (indexed x2; address taken) |  | 0.63 | lea 3, ld 1, other 1, alu 1 | 5: 0x4A9FD0 0x4AA600 0x4AC4E0 |
@@ -2462,9 +2462,9 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x80 | 0 | struct/array |  | 0.50 | lea 4 | 2: 0x52AFE0 0x52B110 |
 | 0xA4 | 4 | float | speed_a4 | 0.95 | st0 5, x87 3, ld 1 | 7: 0x407C70 0x41A1D0 0x41A210 |
 | 0xA8 | 4 | float (deref 1 too; address taken) |  | 0.87 | x87 4, st0 3, lea 2, ld 1, deref 1 | 7: 0x48BF30 0x48C0B0 0x48C430 |
-| 0xAC | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, x87 1, st-arg 1 | 8: 0x487DE0 0x48BF30 0x48C0B0 |
-| 0xB0 | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, x87 1, st-arg 1 | 8: 0x487DE0 0x48BF30 0x48C0B0 |
-| 0xB4 | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, x87 1, st-arg 1 | 8: 0x487DE0 0x48BF30 0x48C0B0 |
+| 0xAC | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, st-arg 1, x87 1 | 8: 0x487DE0 0x48BF30 0x48C0B0 |
+| 0xB0 | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, st-arg 1, x87 1 | 8: 0x487DE0 0x48BF30 0x48C0B0 |
+| 0xB4 | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, st-arg 1, x87 1 | 8: 0x487DE0 0x48BF30 0x48C0B0 |
 | 0xB8 | 4 | float (address taken) |  | 0.95 | x87 28, st0 4, lea 2, st-arg 1, ld 1 | 18: 0x407C80 0x434FB0 0x435170 |
 | 0xBC | 4 | float (address taken) |  | 0.95 | st0 4, lea 2, x87 1, st-arg 1 | 7: 0x48BF30 0x48C0B0 0x48C430 |
 | 0xC0 | 4 | int (address taken) |  | 0.70 | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 8: 0x488000 0x48BF30 0x48C0B0 |
