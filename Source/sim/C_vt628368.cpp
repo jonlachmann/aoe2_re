@@ -675,7 +675,7 @@ char C_vt628368_53FE60::Update_53FE60()
             ((T53FE60Player*)target_10->owner_0c)->Add_78(0x62, (float)-n, 0);
             if (((T53FE60Player*)target_10->owner_0c)->res_a8->f[0x188 / 4] < 0.0f)
                 ((T53FE60Player*)target_10->owner_0c)->Clear_74(0x62, 0);
-            target_10->ChangeOwner_408960((T627094Owner*)(((T53FE60Player*)unit_08->owner_0c)));
+            target_10->ChangeOwner_408960((C_vt622368*)(((T53FE60Player*)unit_08->owner_0c)));
             ((T53FE60Player*)unit_08->owner_0c)->Add_78(0x29, 1.0f, 0);
             ((T53FE60Player*)unit_08->owner_0c)->Add_78(0xaa, (float)n, 0);
             unit_08->Set_52B330(0x22, 0);

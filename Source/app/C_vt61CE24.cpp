@@ -243,7 +243,7 @@ void C_vt61CE24::StopActions_4088A0()
 
 // 0x408960 — vtable +0x4C: clear the actions, base 0x52A460, reset slot +0x318.
 MATCH_FUNC(0x408960)
-void C_vt61CE24::ChangeOwner_408960(T627094Owner* a1)
+void C_vt61CE24::ChangeOwner_408960(C_vt622368* a1)
 {
     StopActions_4088A0();
     ChangeOwner_52A460(a1);
@@ -2870,7 +2870,7 @@ int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, flo
                        int* weights, char keepBounds, int a12);
 int __cdecl sub_48BF10(int a1);
 #define P48 ((C_cluster_4A6990*)path_108)
-#define OW48 ((C_vt62D238*)owner_0c->field_8c)
+#define OW48 ((C_vt62D238*)owner_0c->world_8c)
 #define CLS48(o) (((T48F990Master*)(o)->master_08)->class_16)
 static inline C_vt62D238* W48() { return g_6645c4->world_41C; }
 static inline Vector3* Last48(T48EAE0Pts* p)
@@ -3143,7 +3143,7 @@ int C_vt61CE24::FollowPath_48F990()
                 planned = sub_4A7720(position_E4, pts->GetAt_4A6EE0(P48->step_18),
                                      master_08->radius_x_34, P48->range_20, P48->field_24,
                                      g_66dfe4, g_66e3fc, g_66dbc0, nblk, nl,
-                                     OW48->tbl_60[master_08->terrain_table_6E], 0, owner_0c->field_9c);
+                                     OW48->tbl_60[master_08->terrain_table_6E], 0, owner_0c->player_id);
                 nl->ComputeLength_4A70C0();
                 nl->time_1c = OW48->world_time_10;
                 if (planned != 3 && planned != 4 && nl->length_18 > 1.0000000e-7f) {

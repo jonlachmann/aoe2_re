@@ -1331,7 +1331,7 @@ void C_vt620A64::Refresh_46CE10(char force)
     for (int i = 0; i < count_D0; i++) {
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0() && !(u->hp_30 < 1.0f)
-            && u->owner_0c->field_9c == player_C8) {
+            && u->owner_0c->player_id == player_C8) {
             ((C_vt61D890*)u->AI_52BDA0())->CollectTargets_417040(-1, targets_3B8, &target_count_480, 0x32);
             if ((force == 1 || !((S48F970Get*)u->owner_0c)->Get_48F970()) && form_F0) {
                 int s = form_F0->Find_465BB0(ids_D8[i]);
@@ -4429,16 +4429,16 @@ int C_vt620A64::M_488930(int a, int b)
                     res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
                                      ORD->range_20, ORD->target_24, ids, n, 0, 0, np,
                                      w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
-                                     ((T627094Owner*)player)->field_9c);
+                                     ((C_vt622368*)player)->player_id);
                 } else {
                     res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
                                      ORD->range_20, ORD->target_24, &self, 1, 0, 0, np,
                                      w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
-                                     ((T627094Owner*)player)->field_9c);
+                                     ((C_vt622368*)player)->player_id);
                 }
 
                 np->ComputeLength_4A70C0();
-                np->field_1c = ((T627094Owner*)player)->field_8c->field_10;
+                np->field_1c = ((T627094Proto*)((C_vt622368*)player)->world_8c)->field_10;
                 if (res != 3 && res != 4 && np->length_18 > 1e-7f) {
                     ok = 1;
                     goto check;
@@ -4477,7 +4477,7 @@ int C_vt620A64::M_488930(int a, int b)
                                           (int)path->At_4A6EE0(ORD->field_18).x,
                                           (int)path->At_4A6EE0(ORD->field_18).z, nearest_B8,
                                           ORD->range_20, ORD->target_24, 0, -1, -1, np, 0);
-                np->field_1c = ((T627094Owner*)player)->field_8c->field_10;
+                np->field_1c = ((T627094Proto*)((C_vt622368*)player)->world_8c)->field_10;
                 np->ComputeLength_4A70C0();
                 if (np->length_18 < 1e-7f)
                     ok = 0;

@@ -362,7 +362,7 @@ public:
     virtual void Save_407FD0(void* a1);                             // +0x030 0x407FD0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
     virtual void M_52A440(int v);                                // +0x048 0x52A440
-    virtual void ChangeOwner_408960(T627094Owner* a1);                                // +0x04C 0x408960
+    virtual void ChangeOwner_408960(C_vt622368* a1);                                // +0x04C 0x408960
     virtual void SetType_408010(C_vt621200* a1);                               // +0x05C 0x408010
     virtual void Retype_408990(int a1);                                // +0x060 0x408990
     virtual void Kill_408030();                                     // +0x070 0x408030

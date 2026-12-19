@@ -5,12 +5,12 @@
 // (type 10) construct it through the same address as a real C++ ctor.
 #pragma once
 
-class T627094Owner;
+class C_vt622368;
 
 class C_vt627094_526920 {
 public:
     C_vt627094_526920(int fd, int a2, int a3);   // = Init_526920, for `new`
     void* vptr;
     char pad_04[0xa4 - 4];
-    C_vt627094_526920* Init_526920(int fd, T627094Owner* o, int load);
+    C_vt627094_526920* Init_526920(int fd, C_vt622368* o, int load);
 };

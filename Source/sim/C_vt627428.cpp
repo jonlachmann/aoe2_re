@@ -2172,7 +2172,7 @@ void C_vt627428::SetOwner_534580(Owner531120* p)
                 sprites_138[i]->color_5 = (unsigned char)p->id_9c;
     }
     if (((Master627428*)master_08)->class_16 == 1) {
-        C_vt61CE24::ChangeOwner_408960((T627094Owner*)p);
+        C_vt61CE24::ChangeOwner_408960((C_vt622368*)p);
         return;
     }
     if (!p->types_74[((Master627428*)master_08)->f10])
@@ -2585,7 +2585,7 @@ place:
     if (inside_obj_20)
         ((C_vt627094*)this)->M_52AF30();
     ((C_vt627094*)this)->SetLocation_48CF00(fx, fy, world_z_40);
-    ((C_vt627094*)this)->ChangeOwner_408960((T627094Owner*)(((World531550*)owner_0C->map_8c)->list_4c[0]));
+    ((C_vt627094*)this)->ChangeOwner_408960((C_vt622368*)(((World531550*)owner_0C->map_8c)->list_4c[0]));
     ((C_vt627094*)this)->MoveTo_408200(0, fx, fy, world_z_40);
     hp_30 = 1.0f;
 }
@@ -3995,8 +3995,8 @@ void C_vt627428::SetState_52DD40(unsigned char st)
         this->Slot_380();
         if (!field_251) {
             field_251 = 1;
-            ((C_vt61CE24*)this)->Unexplore_F4((T627094Owner*)(owner_0C), 1, -1, 0);
-            ((C_vt61CE24*)this)->Explore_F0((T627094Owner*)(owner_0C), 0, -1, 0);
+            ((C_vt61CE24*)this)->Unexplore_F4((C_vt622368*)(owner_0C), 1, -1, 0);
+            ((C_vt61CE24*)this)->Explore_F0((C_vt622368*)(owner_0C), 0, -1, 0);
         }
         ((C_vt61CE24*)this)->SetGraphic_52A380(M52DD40->f18);
         if (!M52DD40->b1c0 && M52DD40->class_16 != 0x33 && M52DD40->class_16 != 0x36)

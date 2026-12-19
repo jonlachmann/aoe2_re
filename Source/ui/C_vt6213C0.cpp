@@ -2652,7 +2652,7 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
                 saved = g_74079c;
                 g_74079c = 0;
             }
-            u->Draw(a2, a3, a4, p->field_158);
+            u->Draw(a2, a3, a4, (int)p->field_158);
             if (mode != 15)
                 g_74079c = saved;
         } else {
@@ -2661,7 +2661,7 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
                     if (((int*)(((M6213PlayerInfo*)p->world_8c)->arr[((M6213PlayerInfo*)p->world_8c)->idx] + 0xfc))[p->player_id])
                         u->Draw(a2, a3, a4, u->fac);
                 } else if (kind) {
-                    u->Draw(a2, a3, a4, p->field_158);
+                    u->Draw(a2, a3, a4, (int)p->field_158);
                 } else if (u->f36) {
                     u->DrawShadow_527AE0(a2, a3, a4);
                 }

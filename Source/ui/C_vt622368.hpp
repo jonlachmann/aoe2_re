@@ -144,7 +144,7 @@ public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(int, int, int, int, int, int, int, int, int, int, int);
 };
-#include "sim/C_vt627094.hpp"   // folded: S5EA420ObjVT, S622368Obj2
+class C_vt627094;
 class S622368World {
 public:
     char pad_00[0x10];
@@ -162,7 +162,7 @@ public:
     char pad_52[0x68 - 0x52];
     S622368WorldSub* sub_68;      // +0x68
     char pad_6c[0x7c - 0x6c];
-    int* tab_7c;                  // +0x7C
+    struct T627094Color** tab_7c; // +0x7C player colour records
     char pad_80[0xa8 - 0x80];
     float rate_a8;                // +0xA8
     C_vt627094* Get_5EA420(int id);
@@ -363,7 +363,7 @@ public:
     unsigned char b154;           // +0x154 (per-player valid flag of 4ACD30/4ACC80)
     unsigned char b155;           // +0x155 civ id (string 0x69 in 0x5B0C30)
     char pad_156[0x158 - 0x156];
-    int field_158;                // +0x158 (owner table entry)
+    struct T627094Color* field_158; // +0x158 player colour record (world tab_7c[i], 0x4ACB40; 0x5276E0 reads its +0x10)
     int f_15c;  // +0x15C aka field_15c
     int f_160;  // +0x160 aka field_160
     S622368Map* map_164;          // +0x164

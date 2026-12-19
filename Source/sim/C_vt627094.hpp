@@ -138,43 +138,10 @@ public:
 
 class C_vt627094;
 class T627094ObjList { public: void Add_49A260(C_vt627094* o); };
-class T627094Owner {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
-    virtual void s1c(); virtual void s1d();
-    virtual void V78(short id, float amount, int flag);        // +0x78
-    virtual void s1f();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b();
-    virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
-    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
-    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
-    virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b();
-    virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual int V110(C_vt627094* a, int b, int c);             // +0x110
-    virtual void V114(C_vt627094* a, int b, int c, int d);     // +0x114
-    char pad_04[0x74 - 4];
-    class T627094Gfx** field_74;  // +0x74
-    class T627094ObjList* field_78; // +0x78 object lists (0x526FD0: plain / flagged +0x49 / +0x4a)
-    class T627094ObjList* field_7c; // +0x7c
-    class T627094ObjList* field_80; // +0x80
-    class T627094Cells* field_84; // +0x84
-    T627094Vis* field_88;         // +0x88
-    T627094Proto* field_8c;       // +0x8c
-    class T627094Notify* field_90; // +0x90 (0x52AA10)
-    char pad_94[0x9c - 0x94];
-    int field_9c;                 // +0x9c
-    char pad_a0[0x158 - 0xa0];
-    T627094Color* field_158;      // +0x158
-};
+#include "ui/C_vt622368.hpp"   // folded: T627094Owner
+class T627094Gfx;                // master view (sim/C_vt627094.cpp)
+class T627094Cells;
+class T627094Notify;
 
 // engine: RGE_Static_Object ("stat_obj::draw_frame_3d_square_*" asserts in 0x5283B0/0x528570; save 0x529B90 field order)
 class C_vt627094 {
@@ -198,7 +165,7 @@ public:
     virtual void SetGraphic_52A380(int g);                                     // +0x040 0x52A380 (unit 0x48CAE0)
     virtual void SpriteGraphic_44(int, int);                                     // +0x044 627094 52A410
     virtual void M_52A440(int v);                                              // +0x048 0x52A440
-    virtual void ChangeOwner_408960(T627094Owner* a1);                                             // +0x04C 0x52A460 (unit 0x408960)
+    virtual void ChangeOwner_408960(C_vt622368* a1);                                             // +0x04C 0x52A460 (unit 0x408960)
     virtual void SetHp_50(float, unsigned char);                                 // +0x050 627094 52A5A0 627844 5339E0 627428 52EFF0
     virtual void AddHp_54(float, unsigned char);                                 // +0x054 627094 52A680 627844 533A00
     virtual void MulHp_58(float, unsigned char);                                 // +0x058 627094 52A710 627844 533A30
@@ -239,8 +206,8 @@ public:
     virtual void M_52AF30();                                                   // +0x0E4 0x52AF30
     virtual void Attach_E8(C_vt627094* o);                                     // +0x0E8 0x52AF50
     virtual void Detach_EC(C_vt627094*);                                         // +0x0EC 627094 52AF90 627844 537590 627428 5303E0
-    virtual void Explore_F0(T627094Owner* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
-    virtual void Unexplore_F4(T627094Owner* o, int a, int b, int c);                    // +0x0F4 0x52B110
+    virtual void Explore_F0(C_vt622368* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
+    virtual void Unexplore_F4(C_vt622368* o, int a, int b, int c);                    // +0x0F4 0x52B110
     virtual void * Spans_F8();                                                   // +0x0F8 627094 52AFB0
     virtual void M_407B50(void* a1);                                           // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                                          // +0x100 0x407B80
@@ -369,7 +336,7 @@ public:
     int id_04;                 // +0x04
     C_vt621200* master_08;        // +0x08 master (unit type)
     union {
-        T627094Owner* owner_0c;   // +0x0c owning player
+        C_vt622368* owner_0c;   // +0x0c owning player
         int owner_int_0c;             //       (C_vt61CE24 spelling)
         class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
     };
@@ -461,8 +428,8 @@ public:
     void Set_52C130();
     T627094Sprite* NewSprite_527500();
     char Sound_52BDB0(int a, int b);
-    int Init_526E10(C_vt621200* u, T627094Owner* o, float x, float y, float z);
-    void Reinit_526B00(C_vt621200* u, T627094Owner* o, float x, float y, float z); // vtable slot
+    int Init_526E10(C_vt621200* u, C_vt622368* o, float x, float y, float z);
+    void Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, float z); // vtable slot
     void InitCarried_527560();
     void GiveAttrs_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
@@ -478,8 +445,8 @@ public:
     void Set_52C120();
     float SetLocation_529E50(float x, float y, float z);
     void Detach_52AF90(C_vt627094* o);
-    int Explore_52AFE0(T627094Owner* o, char area, int r, int d);
-    void Unexplore_52B110(T627094Owner* o, char area, int r, int d);
+    int Explore_52AFE0(C_vt622368* o, char area, int r, int d);
+    void Unexplore_52B110(C_vt622368* o, char area, int r, int d);
     void AddWorker_52B400(int a, int b, int c);
     float Dist_52B460(C_vt627094* o);
     float Dist_52B480(C_vt627094* o, float x, float y);
@@ -487,7 +454,7 @@ public:
     void SetFacing_52C200(unsigned char facing);
     void SetType_52A7A0(C_vt621200* t);  // 0x52A7A0 change type
     int IsMode_52C620(int mode);  // 0x52C620 movement-mode test (unit calls it)
-    int Load_526FD0(int fd, T627094Owner* o);
+    int Load_526FD0(int fd, C_vt622368* o);
     void Reid_527430();
     bool M_52AD50();
     int Box_52AD70(int* x0, int* y0, int* x1, int* y1);
@@ -502,7 +469,7 @@ public:
     void Draw_527940(int a1, short x, short y);  // vtable +0x14
     char Heal_52B3A0(float v);          // vtable +0x94 add hit points
     void Unplace_529DB0();              // vtable +0x34 take off the map
-    void ChangeOwner_52A460(T627094Owner* o);  // vtable +0x4c
+    void ChangeOwner_52A460(C_vt622368* o);  // vtable +0x4c
     void SetHp_52A5A0(float v, unsigned char mode);  // vtable +0x50
     void Retype_52A8B0(C_vt621200* t); // vtable +0x60 switch type keeping the hp fraction
     void Attach_52AE50(C_vt627094* o, char force);   // vtable +0xe0
