@@ -2736,14 +2736,7 @@ void C_vt627428::M_531BC0(int a1)
 // the owner treats as allied (vtable +0x1C == 1). Guest-only (g_66db74 view).
 #ifndef MATCHED_NATIVE
 struct V3_531BF0 { float x, y, z; };
-struct M531BF0 {
-    char pad_00[0x16];
-    short class_16;               // +0x16
-    char pad_18[0x3c - 0x18];
-    float f3c;                    // +0x3C
-    char pad_40[0x1fa - 0x40];
-    short f1fa;                   // +0x1FA
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 struct T531BF0Map { char pad_00[0xa8]; float dt_a8; };
 class T531BF0Owner {
 public:
@@ -2789,7 +2782,7 @@ public:
     virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47();
     virtual V3_531BF0 Pos_23C();                                    // +0x23C
     int id_04;                    // +0x04
-    M531BF0* master_08;           // +0x08
+    C_vt62B0A8* master_08;           // +0x08
     T531BF0Owner* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float field_38;                   // +0x38
@@ -2809,7 +2802,7 @@ extern int g_7408fc[];
 MATCH_FUNC(0x531BF0)
 void C_vt627428::M_531BF0()
 {
-    if (((M531BF0*)master_08)->f1fa == -1)
+    if (((C_vt62B0A8*)master_08)->f1fa == -1)
         return;
     if (object_state_48 != 2)
         return;
@@ -2818,16 +2811,16 @@ void C_vt627428::M_531BF0()
         *(V3_531BF0*)&field_224[3] = ((U531BF0*)table[1])->Pos_23C();
         field_240 = 0;
     }
-    if (field_23C == 1 && ((M531BF0*)master_08)->f3c > g_61d998)
+    if (field_23C == 1 && ((C_vt62B0A8*)master_08)->height_3c > g_61d998)
         return;
     int allied, count;
     Scan_531D80(g_7408fc, &count, 0x19, &allied);
-    if (((M531BF0*)master_08)->f3c > g_61d998 && allied > 0 && field_23C == 0) {
+    if (((C_vt62B0A8*)master_08)->height_3c > g_61d998 && allied > 0 && field_23C == 0) {
         ((T531BF0Owner*)owner_0C)->Vt_148(id_04);
         *(float*)&field_244 = 0;
         return;
     }
-    if (((M531BF0*)master_08)->f3c < g_61d998 && count == 0) {
+    if (((C_vt62B0A8*)master_08)->height_3c < g_61d998 && count == 0) {
         if (*(float*)&field_244 > g_61C584) {
             T531BF0Owner* o = (T531BF0Owner*)owner_0C;
             *(float*)&field_244 -= o->map_8c->dt_a8;
@@ -2860,7 +2853,7 @@ void C_vt627428::Scan_531D80(int* ids, int* count, int max, int* allied)
             if (*count >= max)
                 break;
             if (hits[i]->unit_08) {
-                short c = hits[i]->unit_08->master_08->class_16;
+                short c = hits[i]->unit_08->master_08->cls_16;
                 if (c != 0x1b && c != 3 && c != 0x27 && c != 0x34) {
                     if (hits[i]->unit_08->Vt_118() >= g_61d998
                         || hits[i]->unit_08->owner_0c->id_9c != 0) {

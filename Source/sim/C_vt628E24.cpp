@@ -111,14 +111,7 @@ public:
     virtual K5482B0* Make_1C(P5482B0* owner, float x, float y, float z);   // +0x1C
 };
 class P5482B0 { public: char pad_00[0x74]; T5482B0Type** types_74; };
-struct M5482B0 {
-    char pad_00[0x18];
-    int gfx_18;                   // +0x18
-    char pad_1c[0x1d0 - 0x1c];
-    short att_1d0[4];             // +0x1D0
-    float dx_1d8[4];              // +0x1D8
-    float dy_1e8[4];              // +0x1E8
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 class U5482B0 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -148,7 +141,7 @@ public:
     virtual void Notify_170(int a, int b, int c, int d, int e, int f);      // +0x170
     void* Get_52BDA0();
     int id_04;                    // +0x04
-    M5482B0* master_08;           // +0x08
+    C_vt62B0A8* master_08;           // +0x08
     P5482B0* owner_0c;            // +0x0C
     char pad_10[0x30 - 0x10];
     int f30;                      // +0x30
@@ -173,16 +166,16 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
     }
     if (W5482B0()->game_state_29 == 0 && b44 == 1) {
         b44 = 0;
-        ((U5482B0*)unit_08)->SetGraphic_40(((U5482B0*)unit_08)->master_08->gfx_18);
-        M5482B0* m = ((U5482B0*)unit_08)->master_08;
+        ((U5482B0*)unit_08)->SetGraphic_40(((int)(S4779C8*)((U5482B0*)unit_08)->master_08->standing_graphic_18));
+        C_vt62B0A8* m = ((U5482B0*)unit_08)->master_08;
         for (int i = 0; i < 4; i++) {
-            short id = m->att_1d0[i];
+            short id = m->f1d0[i];
             if (id != -1) {
                 U5482B0* u = (U5482B0*)unit_08;
                 ((U5482B0*)unit_08)->att_1c8[i] =
-                    u->owner_0c->types_74[m->att_1d0[i]]->Make_1C(
-                        u->owner_0c, u->x_38 + m->dx_1d8[i],
-                        m->dy_1e8[i] + u->y_3c, u->z_40);
+                    u->owner_0c->types_74[m->f1d0[i]]->Make_1C(
+                        u->owner_0c, u->x_38 + m->f1d8[i],
+                        m->f1e8[i] + u->y_3c, u->z_40);
                 if (((U5482B0*)unit_08)->att_1c8[i]) {
                     ((U5482B0*)unit_08)->att_1c8[i]->owner_1c4 = unit_08;
                     ((U5482B0*)unit_08)->att_1c8[i]->f30 = ((U5482B0*)unit_08)->f30;
@@ -206,14 +199,13 @@ public:
     virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
     virtual void Kill_70();                                   // +0x70
 };
-struct M548440 { char pad_00[0x1bc]; int gfx_1bc; };
 class U548440 {
 public:
     V548440_10(a)
     virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5();
     virtual void SetGraphic_40(int g);                        // +0x40
     int id_04;                    // +0x04
-    M548440* master_08;           // +0x08
+    C_vt62B0A8* master_08;           // +0x08
     char pad_0c[0x1c8 - 0x0c];
     K548440* att_1c8[4];          // +0x1C8
 };
@@ -235,7 +227,7 @@ void C_vt628E24::SetCode_548440(unsigned char c)
     if (c == 6) {
         b44 = 1;
         U548440* u = (U548440*)actor_08;
-        u->SetGraphic_40(u->master_08->gfx_1bc);
+        u->SetGraphic_40(((int)(void*)u->master_08->f1bc));
         *(int*)((char*)this + 0x2c) = 0;
         for (int i = 0; i < 4; i++) {
             K548440* k = ((U548440*)actor_08)->att_1c8[i];
@@ -258,12 +250,12 @@ char C_vt628E24::Update_548490()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = ((T628E24Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T628E24Unit*)actor_08)->master_08->rate_104;
+            rate = ((T628E24Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T628E24Unit*)actor_08)->master_08->work_rate_104;
         timer_2C += rate;
-        if (timer_2C >= ((T628E24Unit*)actor_08)->master_08->time_17e) {
+        if (timer_2C >= ((T628E24Unit*)actor_08)->master_08->f17e) {
             SetState_4015F0(1);
             T628E24Unit* u = ((T628E24Unit*)actor_08);
-            short id = u->master_08->next_1fa;
+            short id = u->master_08->f1fa;
             if (id != -1) {
                 void* t = u->owner_0c->types_74[id];
                 if (t) {
@@ -290,5 +282,5 @@ void C_vt628E24::Percent_548550(short* pct)
         *pct = 100;
         return;
     }
-    *pct = (short)(timer_2C * 100.0f / ((T628E24Unit*)actor_08)->master_08->time_17e);
+    *pct = (short)(timer_2C * 100.0f / ((T628E24Unit*)actor_08)->master_08->f17e);
 }

@@ -4,15 +4,7 @@
 
 #include "Function.hpp"
 
-class T628E24Master {
-public:
-    char pad_00[0x104];
-    float rate_104;               // +0x104 work rate
-    char pad_108[0x17e - 0x108];
-    short time_17e;               // +0x17E
-    char pad_180[0x1fa - 0x180];
-    short next_1fa;               // +0x1FA type made when done (-1 none)
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 class T628E24World { public: char pad_00[0xa8]; float dt_a8; };
 class T628E24Player {
 public:
@@ -31,7 +23,7 @@ public:
     virtual void s20(); virtual void s21(); virtual void s22();
     virtual void Morph_5C(void* type);   // +0x5C
     int id_04;                    // +0x04
-    T628E24Master* master_08;     // +0x08
+    C_vt62B0A8* master_08;     // +0x08
     T628E24Player* owner_0c;      // +0x0C
 };
 

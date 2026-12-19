@@ -271,19 +271,7 @@ public:
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
-class T54C3D0Master {
-public:
-    char pad_000[0x18];
-    int task_18;                  // +0x18
-    char pad_01c[0x104 - 0x1c];
-    float rate_104;               // +0x104
-    char pad_108[0x17e - 0x108];
-    short time_17e;               // +0x17E
-    char pad_180[0x1d0 - 0x180];
-    short ids_1d0[4];             // +0x1D0
-    float dx_1d8[4];              // +0x1D8
-    float dy_1e8[4];              // +0x1E8
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 struct T54C3D0Unit {
 public:
     virtual void a00(); virtual void a01(); virtual void a02(); virtual void a03();
@@ -308,7 +296,7 @@ public:
     virtual void b67();
     virtual float Vol_128();              // +0x128
     int id_04;                    // +0x04
-    T54C3D0Master* master_08;     // +0x08
+    C_vt62B0A8* master_08;     // +0x08
     T54C3D0Player* owner_0c;      // +0x0C
     char pad_10[0x30 - 0x10];
     float f30;                    // +0x30 hit points (float)
@@ -375,17 +363,17 @@ unsigned char C_vt629294::Update_54C3D0()
         if (g_6645c4->field_9DC)
             d = 1000.0f;
         else
-            d = ((T54C3D0Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T54C3D0Unit*)actor_08)->master_08->rate_104;
+            d = ((T54C3D0Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;
         timer_2C += d;
-        if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->time_17e)
+        if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
             break;
-        ((T54C3D0Unit*)actor_08)->SetTask_40(((T54C3D0Unit*)actor_08)->master_08->task_18);
-        T54C3D0Master* m = ((T54C3D0Unit*)actor_08)->master_08;
+        ((T54C3D0Unit*)actor_08)->SetTask_40(((int)(S4779C8*)((T54C3D0Unit*)actor_08)->master_08->standing_graphic_18));
+        C_vt62B0A8* m = ((T54C3D0Unit*)actor_08)->master_08;
         for (int i = 0; i < 4; i++) {
-            if (m->ids_1d0[i] != -1) {
+            if (m->f1d0[i] != -1) {
                 T54C3D0Unit* u = ((T54C3D0Unit*)actor_08);
-                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = u->owner_0c->types_74[m->ids_1d0[i]]->Make_1C(u->owner_0c,
-                    u->x_38 + m->dx_1d8[i], m->dy_1e8[i] + u->y_3c, u->z_40);
+                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = u->owner_0c->types_74[m->f1d0[i]]->Make_1C(u->owner_0c,
+                    u->x_38 + m->f1d8[i], m->f1e8[i] + u->y_3c, u->z_40);
                 if (((T54C3D0Unit*)actor_08)->subs_1c8[i]) {
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->parent_1c4 = ((T54C3D0Unit*)actor_08);
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->f30 = ((T54C3D0Unit*)actor_08)->f30;
