@@ -16,10 +16,10 @@ public:
     void Slot_53DA90(char a1);                   // slot +0x1C
     void SetState_53DAC0(unsigned char s);       // slot +0x5C
     char Update_53E1C0();                        // slot +0x28
-    int Set_53E6E0(TActUnit* t, float x, float y, float z);   // slot +0x30
-    int Set_53E700(TActUnit* t, float x, float y, float z);   // slot +0x34
+    int Set_53E6E0(C_vt61CE24* t, float x, float y, float z);   // slot +0x30
+    int Set_53E700(C_vt61CE24* t, float x, float y, float z);   // slot +0x34
     T53E790Obj* Target_53E790();
-    void SetTarget_53E7E0(TActUnit* t);          // slot +0x54
-    int RightDblClick_5C6880(TActUnit* t, float x, float y, float z);
-    void M_409AD0(TActUnit* t);                  // base action set target
+    void SetTarget_53E7E0(C_vt61CE24* t);          // slot +0x54
+    int RightDblClick_5C6880(C_vt61CE24* t, float x, float y, float z);
+    void M_409AD0(C_vt61CE24* t);                  // base action set target
 };

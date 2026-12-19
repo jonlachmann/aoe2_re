@@ -103,7 +103,7 @@ public:
 };
 class T540820Move {
 public:
-    T540820Move(TActUnit* unit, TActUnit* target, float range, int a4);
+    T540820Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };

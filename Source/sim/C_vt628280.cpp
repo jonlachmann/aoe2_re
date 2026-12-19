@@ -1,4 +1,5 @@
 #include "C_vt628280.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
@@ -62,12 +63,9 @@ void C_vt628280::Init_53E8D0()
 #include "sim/TActionView.hpp"
 class T628280Sound;
 #include "sim/C_vt627094.hpp"   // folded: T53E9B0Obj, T5492Snd, U53F070
-class U628280 : public TActUnit {
-public:
-    short res_4c;                 // +0x4C
-    char pad_4e[0x1c4 - 0x4e];
-    U628280* f1c4;                // +0x1C4 (transport of a kind-0x50 unit)
-};
+// The unit as 0x53E8E0 / 0x53F0B0 / 0x53F150 see it: TActUnit's fields (sim/TActionView.hpp) plus
+// the carried resource and the +0x1C4 annex host.
+#include "app/C_vt61CE24.hpp"   // folded: U628280
 class T628280Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -85,13 +83,13 @@ void C_vt628280::Activate_53E8E0(char ok)
             ((T628280Sound*)((C_vt627094*)unit_08)->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
             ((T628280Sound*)((C_vt627094*)unit_08)->GetAI_52BDA0())->SetAction_412BF0(0x277);
         }
-        U628280* o = (U628280*)target_10;
-        U628280* p = o;
-        if (o->master_08->kind_04 == 0x50 && o->f1c4)
-            p = o->f1c4;
-        U628280* u = (U628280*)unit_08;
-        if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
-            SetTarget2_58(o);
+        C_vt61CE24* o = (C_vt61CE24*)target_10;
+        C_vt61CE24* p = o;
+        if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
+            p = ((C_vt627428*)o)->field_1c4;
+        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        if (((TActPlayer*)o->owner_0c) == ((TActPlayer*)u->owner_0c) && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
+            SetTarget2_58((C_vt61CE24*)o);
             SetTarget_54(0);
             SetState_5C(8);
             return;
@@ -113,8 +111,8 @@ class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, flo
 class T53E9B0Player { public: char pad_00[0x78]; T53E9B0Sites* sites_78; };
 class T53E9B0Move {
 public:
-    T53E9B0Move(TActUnit* unit, TActUnit* target, float range, int a4);
-    T53E9B0Move(TActUnit* unit, float x, float y, float z, float range, int a6);
+    T53E9B0Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T53E9B0Move(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -149,7 +147,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     case 8:
         SetTarget_54(0);
         if (((C_vt627094*)unit_08)->attribute_type_held_4c == 0x39) {
-            SetTarget2_58((TActUnit*)((T53E9B0Player*)((C_vt627094*)unit_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, ((C_vt627094*)unit_08)->world_x_38, ((C_vt627094*)unit_08)->world_y_3c, 1, 2, 0));
+            SetTarget2_58((C_vt61CE24*)((T53E9B0Player*)((C_vt627094*)unit_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, ((C_vt627094*)unit_08)->world_x_38, ((C_vt627094*)unit_08)->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(unit_08, target2_14, 0.2f, ((C_vt628280*)this)->M_53F020());
                 if (a) {
@@ -483,16 +481,16 @@ int C_vt628280::Get_53F060()
 // 0x53F0B0 — vtable +0x30 (new target while carrying): drop at o (code 8)
 // or move to the point (code 0xB).
 MATCH_FUNC(0x53F0B0)
-int C_vt628280::MoveTo_53F0B0(U628280* o, float x, float y, float z)
+int C_vt628280::MoveTo_53F0B0(C_vt61CE24* o, float x, float y, float z)
 {
-    U628280* p = o;
+    C_vt61CE24* p = o;
     if (o) {
-        if (o->master_08->kind_04 == 0x50 && o->f1c4)
-            p = o->f1c4;
-        U628280* u = (U628280*)unit_08;
-        if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
+        if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
+            p = ((C_vt627428*)o)->field_1c4;
+        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        if (((TActPlayer*)o->owner_0c) == ((TActPlayer*)u->owner_0c) && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_54(0);
-            SetTarget2_58(o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }
@@ -508,20 +506,20 @@ int C_vt628280::MoveTo_53F0B0(U628280* o, float x, float y, float z)
 // 0x53F150 — vtable +0x34: as 0x53F0B0 but keeps a current target and
 // reports failure (0) instead of moving.
 MATCH_FUNC(0x53F150)
-int C_vt628280::Work_53F150(U628280* o, float x, float y, float z)
+int C_vt628280::Work_53F150(C_vt61CE24* o, float x, float y, float z)
 {
     if (o) {
-        if (o == (U628280*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+        if (o == (C_vt61CE24*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
-        if (o == (U628280*)target2_14 && state_0c == 8)
+        if (o == (C_vt61CE24*)target2_14 && state_0c == 8)
             return 1;
-        U628280* p = o;
-        if (o->master_08->kind_04 == 0x50 && o->f1c4)
-            p = o->f1c4;
-        U628280* u = (U628280*)unit_08;
-        if (o->player_0c == u->player_0c && p->master_08->id_10 == 0x6d && u->res_4c == 0x39) {
+        C_vt61CE24* p = o;
+        if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
+            p = ((C_vt627428*)o)->field_1c4;
+        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        if (((TActPlayer*)o->owner_0c) == ((TActPlayer*)u->owner_0c) && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_54(0);
-            SetTarget2_58(o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }

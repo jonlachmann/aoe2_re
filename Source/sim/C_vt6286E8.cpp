@@ -289,7 +289,7 @@ void C_vt6286E8::Activate_541440(char a)
             if (o->owner_0c == unit->owner_0c) {
                 int tid = p->master_08->id_10;
                 if ((tid == 0x6d || tid == id) && unit->f44 > g_61c584) {
-                    SetTarget2_58((TActUnit*)o);
+                    SetTarget2_58((C_vt61CE24*)o);
                     SetTarget_54(0);
                     x_20 = -1.0f;
                     y_24 = -1.0f;
@@ -333,8 +333,8 @@ public:
 };
 class T5415A0Move {
 public:
-    T5415A0Move(TActUnit* unit, TActUnit* target, float range, int a4);
-    T5415A0Move(TActUnit* unit, float x, float y, float z, float range, int a6);
+    T5415A0Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T5415A0Move(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -424,7 +424,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
                 site = 0x44;
                 break;
             }
-            SetTarget2_58((TActUnit*)((T5415A0Player*)u->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, site, u->world_x_38, u->world_y_3c, 1, 2, 0));
+            SetTarget2_58((C_vt61CE24*)((T5415A0Player*)u->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, site, u->world_x_38, u->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T5415A0Move* a = new T5415A0Move(unit_08, target2_14, ((T5415A0Type*)type_30)->range_24, Task_542660());
                 if (!a) {
@@ -885,7 +885,7 @@ int C_vt6286E8_5426A0::MoveTo_5426A0(U6286E8* o, float x, float y, float z)
                 y_24 = -1.0f;
                 z_28 = -1.0f;
             }
-            SetTarget2_58((TActUnit*)o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }
@@ -942,12 +942,12 @@ int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
                     y_24 = -1.0f;
                     z_28 = -1.0f;
                 }
-                SetTarget2_58((TActUnit*)o);
+                SetTarget2_58((C_vt61CE24*)o);
                 SetState_5C(8);
                 return 1;
             }
         }
-        SetTarget_54((TActUnit*)o);
+        SetTarget_54((C_vt61CE24*)o);
         x_20 = o->x_38;
         y_24 = o->y_3c;
         z_28 = o->z_40;

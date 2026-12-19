@@ -8,7 +8,7 @@
 #include "sim/T409630.hpp"
 #include "sim/TActionView.hpp"
 
-class U628280;   // the unit / drop site (TActUnit + carried resource), sim/C_vt628280.cpp
+class C_vt61CE24;   // the unit / drop site (TActUnit + carried resource), sim/C_vt628280.cpp
 class C_vt628280 : public TActView {
 public:
     C_vt628280* Init_53E820(int a1, int a2);
@@ -20,7 +20,7 @@ public:
     int M_53F040();
     int Get_53F060();
     int Stop_53F070();                              // slot +0x2C
-    int MoveTo_53F0B0(U628280* o, float x, float y, float z);   // slot +0x30
-    int Work_53F150(U628280* o, float x, float y, float z);   // slot +0x34
+    int MoveTo_53F0B0(C_vt61CE24* o, float x, float y, float z);   // slot +0x30
+    int Work_53F150(C_vt61CE24* o, float x, float y, float z);   // slot +0x34
     void M_53F200();
 };

@@ -12,5 +12,5 @@ public:
     void SetState_547380(unsigned char s);       // slot +0x5C
     unsigned char Update_547470();               // slot +0x28
     int Get_5477D0();
-    int Work_5477E0(TActUnit* t, float x, float y, float z);   // slots +0x30/+0x34
+    int Work_5477E0(C_vt61CE24* t, float x, float y, float z);   // slots +0x30/+0x34
 };

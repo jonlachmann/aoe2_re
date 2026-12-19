@@ -25,21 +25,7 @@ public:
     TActRes* res_a8;              // +0xA8
     int M_48F970();
 };
-class TActUnit {                  // action +0x08 / +0x10
-public:
-    char pad_00[4];
-    int id_04;                    // +0x04
-    TActMaster* master_08;        // +0x08
-    TActPlayer* player_0c;        // +0x0C
-    char pad_10[0x36 - 0x10];
-    unsigned char sel_36;         // +0x36
-    unsigned char sel_37;         // +0x37
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad_44[0x48 - 0x44];
-    unsigned char state_48;       // +0x48
-};
+#include "app/C_vt61CE24.hpp"   // folded: TActUnit
 
 class TActList {                 // action +0x34: the unit's action list (0x61CAB4 object,
 public:                           // app/T4058C0Target.hpp is its unit-side view)
@@ -73,16 +59,16 @@ public:
     virtual void StateName_48();  // +0x48 0x409CC0 state name string
     virtual void GetTarget_4C();  // +0x4C 0x409E20 target looked up by id
     virtual void GetTarget2_50(); // +0x50 0x409E40
-    virtual void SetTarget_54(TActUnit* t);                   // +0x54
-    virtual void SetTarget2_58(TActUnit* t);                  // +0x58
+    virtual void SetTarget_54(C_vt61CE24* t);                   // +0x54
+    virtual void SetTarget2_58(C_vt61CE24* t);                  // +0x58
     virtual void SetState_5C(int code);                       // +0x5C
     short code_04;                // +0x04
     short pad_06;
-    TActUnit* unit_08;            // +0x08
+    C_vt61CE24* unit_08;            // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    TActUnit* target_10;          // +0x10
-    TActUnit* target2_14;         // +0x14 (slot +0x58)
+    C_vt61CE24* target_10;          // +0x10
+    C_vt61CE24* target2_14;         // +0x14 (slot +0x58)
     int target_id_18;             // +0x18 (-1: none)
     int target2_id_1c;            // +0x1C (-1: none)
     float x_20;                   // +0x20

@@ -111,7 +111,7 @@ C_vt628A9C_546350::~C_vt628A9C_546350()
 #ifndef MATCHED_NATIVE
 class T5463D0Move {
 public:
-    T5463D0Move(TActUnit* unit, TActUnit* target, int a3, int a4);
+    T5463D0Move(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -121,7 +121,7 @@ void C_vt628A9C::SetState_5463D0(unsigned char s)
     actions_34->Clear_4058C0();
     state_0c = s;
     if (s == 4) {
-        if (target_10 && target_10->master_08->id_10 == 0x68) {
+        if (target_10 && ((TActMaster*)target_10->master_08)->id_10 == 0x68) {
             T5463D0Move* a = new T5463D0Move(unit_08, target_10, 0, Get_5477D0());
             if (!a) {
                 SetState_5C(0xd);
@@ -226,13 +226,13 @@ char C_vt628A9C::Update_5464C0()
         SetTarget_54(0);
     if (target2_id_1c != -1 && !((T5464C0Obj*)unit_08)->owner_0c->world_8c->Get_5EA420(target2_id_1c))
         SetTarget2_58(0);
-    if (target_10 && target_10->state_48 >= 7)
+    if (target_10 && target_10->object_state_48 >= 7)
         SetTarget_54(0);
-    if (target2_14 && target2_14->state_48 >= 7)
+    if (target2_14 && target2_14->object_state_48 >= 7)
         SetTarget2_58(0);
     switch (state_0c) {
     case 4:
-        if (!target_10 || target_10->master_08->id_10 != 0x68) {
+        if (!target_10 || ((TActMaster*)target_10->master_08)->id_10 != 0x68) {
             SetState_5C(0xd);
             break;
         }
@@ -288,9 +288,9 @@ char C_vt628A9C::Update_5464C0()
 // otherwise code 0xD and 0.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x546720)
-int C_vt628A9C::Work_546720(TActUnit* t, float x, float y, float z)
+int C_vt628A9C::Work_546720(C_vt61CE24* t, float x, float y, float z)
 {
-    if (t && t->master_08->id_10 == 0x68) {
+    if (t && ((TActMaster*)t->master_08)->id_10 == 0x68) {
         if (t == target_10)
             return 1;
         SetTarget_54(t);

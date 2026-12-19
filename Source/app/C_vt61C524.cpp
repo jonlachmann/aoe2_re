@@ -892,24 +892,24 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
     int b[2];
     int a[2];
     int c[2];
-    if (((C_vt61CE24*)target_10) != 0)
+    if (target_10 != 0)
     {
-        if (((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24) != 0 &&
-            ((M403740*)((C_vt61CE24*)target_10)->master_08)->byte_30 <= ((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24)->count_4)
+        if (((T5836B0Units*)target_10->objects_24) != 0 &&
+            ((M403740*)target_10->master_08)->byte_30 <= ((T5836B0Units*)target_10->objects_24)->count_4)
         {
-            *x = ((C_vt61CE24*)target_10)->world_x_38;
-            *y = ((C_vt61CE24*)target_10)->world_y_3c;
+            *x = target_10->world_x_38;
+            *y = target_10->world_y_3c;
             return 0;
         }
-        if (!(((C_vt61CE24*)target_10)->Get_48E2D0() > 0.0f))
+        if (!(target_10->Get_48E2D0() > 0.0f))
             goto tail;
-        if ((((C_vt61CE24*)target_10)->ActionState_408B90() == 2 || ((C_vt61CE24*)target_10)->ActionState_408B90() == 0) &&
-            ((C_vt61CE24*)target_10)->CanAttach_DC() == 1)
+        if ((target_10->ActionState_408B90() == 2 || target_10->ActionState_408B90() == 0) &&
+            target_10->CanAttach_DC() == 1)
         {
-            C_vt61CE24* u = ((C_vt61CE24*)unit_08);
+            C_vt61CE24* u = unit_08;
             a[0] = (int)u->world_x_38;
             a[1] = (int)u->world_y_3c;
-            C_vt61CE24* t = ((C_vt61CE24*)target_10);
+            C_vt61CE24* t = target_10;
             b[0] = (int)t->world_x_38;
             b[1] = (int)t->world_y_3c;
             int r = u->Line_48E120(a, b, c, 2, 2, 1);
@@ -919,29 +919,29 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
                 *y = c[1] + 0.5f;
                 return r;
             }
-            u = ((C_vt61CE24*)unit_08);
+            u = unit_08;
             if (((P403740*)u->owner_0c)->world_8c->map_34->M_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
-                ((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
-                ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
+                target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
+                target_10->ActionState_408B90() != 3)
             {
-                *x = (float)floor(((C_vt61CE24*)unit_08)->world_x_38) + 0.5f;
-                *y = (float)floor(((C_vt61CE24*)unit_08)->world_y_3c) + 0.5f;
+                *x = (float)floor(unit_08->world_x_38) + 0.5f;
+                *y = (float)floor(unit_08->world_y_3c) + 0.5f;
                 return 1;
             }
-            *x = ((C_vt61CE24*)target_10)->world_x_38;
-            *y = ((C_vt61CE24*)target_10)->world_y_3c;
+            *x = target_10->world_x_38;
+            *y = target_10->world_y_3c;
             return 0;
         }
-        if (((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
-            ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
+        if (target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
+            target_10->ActionState_408B90() != 3)
         {
 tail:
-            *x = ((C_vt61CE24*)target_10)->world_x_38;
-            *y = ((C_vt61CE24*)target_10)->world_y_3c;
+            *x = target_10->world_x_38;
+            *y = target_10->world_y_3c;
             return 0;
         }
-        *x = ((S406170P*)((C_vt61CE24*)target_10)->actions_130)->CurrentAction_406170()->TargetX_409DE0();
-        *y = ((S406170P*)((C_vt61CE24*)target_10)->actions_130)->CurrentAction_406170()->Get_409DF0();
+        *x = ((S406170P*)target_10->actions_130)->CurrentAction_406170()->TargetX_409DE0();
+        *y = ((S406170P*)target_10->actions_130)->CurrentAction_406170()->Get_409DF0();
     }
     return 0;
 }
@@ -1492,19 +1492,19 @@ int C_vt61C524::Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4)
 {
     if (t != 0)
     {
-        if (((M_402110v*)((C_vt61CE24*)actor_08)->master_08)->field_138 > 0.0f && ((M_402110v*)t->master_08)->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
+        if (((M_402110v*)actor_08->master_08)->field_138 > 0.0f && ((M_402110v*)t->master_08)->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
             t = ((C_vt627428*)t)->field_1c4;
         if (t == (C_vt61CE24*)target_10)
         {
             if (state_0c == 4 || state_0c == 5 || state_0c == 11 || state_0c == 6 || state_0c == 7)
                 return 1;
         }
-        if (((C_vt61CE24*)actor_08)->Get_48E2D0() != 0.0f && ((G61C524*)((C_vt61CE24*)actor_08)->AI_52BDA0())->V_C8(t->id_04))
+        if (actor_08->Get_48E2D0() != 0.0f && ((G61C524*)actor_08->AI_52BDA0())->V_C8(t->id_04))
             goto set;
         {
-        float d = ((C_vt61CE24*)actor_08)->Dist_52B460(t);
+        float d = actor_08->Dist_52B460(t);
         float r = field_4c;
-        if (((C_vt61CE24*)actor_08)->F_474800() <= 0.1f)
+        if (actor_08->F_474800() <= 0.1f)
             r += 0.5f;
         if (d <= r)
             goto set;

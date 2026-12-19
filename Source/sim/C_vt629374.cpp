@@ -135,7 +135,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        SetTarget_54((TActUnit*)((T54C850Unit*)unit_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)unit_08)->x_38, ((T54C850Unit*)unit_08)->y_3c, 1, 2, ((T54C850Unit*)unit_08)));
+        SetTarget_54((C_vt61CE24*)((T54C850Unit*)unit_08)->owner_0c->map_78->M_49A920(0x6d, ((T54C850Unit*)unit_08)->x_38, ((T54C850Unit*)unit_08)->y_3c, 1, 2, ((T54C850Unit*)unit_08)));
         if (target_10) {
             SetState_5C(4);
             return;
@@ -162,9 +162,9 @@ void C_vt629374::SetState_54C850(unsigned char s)
     }
     case 4: {
         if (target_10) {
-            x_20 = target_10->x_38;
-            y_24 = target_10->y_3c;
-            z_28 = target_10->z_40;
+            x_20 = target_10->world_x_38;
+            y_24 = target_10->world_y_3c;
+            z_28 = target_10->world_z_40;
         }
         T54C850Move* a = new T54C850Move(((T54C850Unit*)unit_08), (T54C850Unit*)target_10, 0, 0);
         if (!a) {

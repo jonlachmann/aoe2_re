@@ -334,7 +334,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             T54B2B0Obj* u = ((T54B2B0Obj*)unit_08);
             short d = u->master_08->drop_108;
             if (d != -1)
-                SetTarget2_58((TActUnit*)u->player_0c->map_78->NearestReachable_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
+                SetTarget2_58((C_vt61CE24*)u->player_0c->map_78->NearestReachable_49A6F0(d, u->master_08->f10a, u->x_38, u->y_3c, 1, 2, u));
             else
                 SetTarget2_58(0);
         }
@@ -664,7 +664,7 @@ int C_vt6291AC::MoveTo_54BE20(U6291ACObj* o, float x, float y, float z)
         if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
             if (o == (U6291ACObj*)target2_14 && state_0c == 8)
                 return 1;
-            SetTarget2_58((TActUnit*)o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }
@@ -685,11 +685,11 @@ int C_vt6291AC::Work_54BEB0(U6291ACObj* o, float x, float y, float z)
             return 1;
         U6291ACObj* u = (U6291ACObj*)unit_08;
         if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
-            SetTarget2_58((TActUnit*)o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }
-        SetTarget_54((TActUnit*)o);
+        SetTarget_54((C_vt61CE24*)o);
         SetState_5C(4);
         return 1;
     }

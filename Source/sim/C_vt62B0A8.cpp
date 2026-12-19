@@ -716,9 +716,9 @@ char C_vt62B0A8::Clear_597680(SPlayer98* player, float x, float y, C_vt61CE24* s
                 if (dx < 0.0f)
                     dx = -dx;
                 if (dx < w && dy < h) {
-                    if (((C_vt61CE24*)((C_vt61CE24*)obj)->ActionTarget_408A90()) != self && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e
+                    if (((C_vt61CE24*)obj->ActionTarget_408A90()) != self && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e
                         && obj->object_state_48 == 2)
-                        ((C_vt61CE24*)obj)->Goto_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
+                        obj->Goto_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
                                                         (int)(w + x + 1.0f), (int)(h + y + 1.0f));
                     hit = 1;
                 }

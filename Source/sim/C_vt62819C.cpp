@@ -128,7 +128,7 @@ C_vt62819C_53D900::C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit*
     type_30 = type;
     f40 = 0;
     if (target && unit->owner_0c->id_9c == target->owner_0c->id_9c) {
-        ((C_vt62819C*)this)->SetTarget_53E7E0((TActUnit*)target);
+        ((C_vt62819C*)this)->SetTarget_53E7E0((C_vt61CE24*)target);
         x_20 = target->x_38;
         y_24 = target->y_3c;
         z_28 = target->z_40;
@@ -247,14 +247,14 @@ class T53DAC0Master {
 public:
     virtual void m000(); virtual void m004(); virtual void m008(); virtual void m00c(); virtual void m010(); virtual void m014();
     virtual void m018(); virtual void m01c(); virtual void m020();
-    virtual char Blocked_24(T53DAC0Player* p, float x, float y, int a4, int a5, int a6, int a7, int a8, int a9, int a10, TActUnit* o, int a12);   // +0x24
+    virtual char Blocked_24(T53DAC0Player* p, float x, float y, int a4, int a5, int a6, int a7, int a8, int a9, int a10, C_vt61CE24* o, int a12);   // +0x24
     char pad_04[0x10 - 0x04];
     short id_10;                  // +0x10
     char pad_12[0x18 - 0x12];
     int task_18;                  // +0x18
     char pad_1c[0x34 - 0x1c];
     float size_34, size_38;       // +0x34
-    char M_597680(T53DAC0Player* p, float x, float y, TActUnit* o, int a5);
+    char M_597680(T53DAC0Player* p, float x, float y, C_vt61CE24* o, int a5);
 };
 class T53DAC0Obj {
 public:
@@ -301,8 +301,8 @@ public:
 };
 class T53DAC0Move {
 public:
-    T53DAC0Move(TActUnit* unit, TActUnit* target, float range, int a4);
-    T53DAC0Move(TActUnit* unit, float x, float y, float z, float range, int a6);
+    T53DAC0Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T53DAC0Move(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -536,7 +536,7 @@ public:
     virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0();
     virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
     virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec();
-    virtual char Reach_2F0(TActUnit* t, float a2, float a3);   // +0x2F0
+    virtual char Reach_2F0(C_vt61CE24* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     T53E1C0Master* master_08;     // +0x08
     T53E1C0Player* player_0c;     // +0x0C
@@ -677,15 +677,15 @@ char C_vt62819C::Update_53E1C0()
 // to the point (code 0xB).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E6E0)
-int C_vt62819C::Set_53E6E0(TActUnit* t, float x, float y, float z)
+int C_vt62819C::Set_53E6E0(C_vt61CE24* t, float x, float y, float z)
 {
     return RightDblClick_5C6880(t, x, y, z);
 }
 
 MATCH_FUNC(0x53E700)
-int C_vt62819C::Set_53E700(TActUnit* t, float x, float y, float z)
+int C_vt62819C::Set_53E700(C_vt61CE24* t, float x, float y, float z)
 {
-    if (t && t->player_0c->id_9c == unit_08->player_0c->id_9c)
+    if (t && ((TActPlayer*)t->owner_0c)->id_9c == ((TActPlayer*)unit_08->owner_0c)->id_9c)
     {
         if (t == target_10 && (state_0c == 4 || state_0c == 6))
             return 1;
@@ -739,9 +739,9 @@ T53E790Obj* C_vt62819C::Target_53E790()
 // tracked, decrement its +0x194 and clear +0x40, then forward a1 to 0x409AD0.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E7E0)
-void C_vt62819C::SetTarget_53E7E0(TActUnit* t)
+void C_vt62819C::SetTarget_53E7E0(C_vt61CE24* t)
 {
-    if (t != (TActUnit*)target_10)
+    if (t != (C_vt61CE24*)target_10)
     {
         if (f40)
         {

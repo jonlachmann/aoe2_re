@@ -117,7 +117,7 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
     code_04 = 0x6a;
     b40 = 0;
     f44 = 0;
-    ((C_vt628F04*)this)->SetTarget_549260((TActUnit*)obj);
+    ((C_vt628F04*)this)->SetTarget_549260((C_vt61CE24*)obj);
     if (obj) {
         x_20 = obj->x_38;
         y_24 = obj->y_3c;
@@ -247,13 +247,13 @@ public:
 };
 class T548870Move {
 public:
-    T548870Move(TActUnit* unit, TActUnit* target, float range, int a4);
+    T548870Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T548870Move3 {
 public:
-    T548870Move3(TActUnit* unit, float x, float y, float z, float range, int a6);
+    T548870Move3(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -381,7 +381,7 @@ public:
     T548BC0_P4(c12) T548BC0_P4(c13) T548BC0_P4(c14) T548BC0_P4(c15) T548BC0_P4(c16) T548BC0_P4(c17)
     T548BC0_P4(c18) T548BC0_P4(c19) T548BC0_P4(c20) T548BC0_P4(c21) T548BC0_P4(c22)
     virtual void cx0(); virtual void cx1(); virtual void cx2();
-    virtual char Reach_2F0(TActUnit* t, float a2, float a3);    // +0x2F0
+    virtual char Reach_2F0(C_vt61CE24* t, float a2, float a3);    // +0x2F0
     T548BC0_P4(d0) T548BC0_P4(d1) T548BC0_P4(d2) T548BC0_P4(d3) T548BC0_P4(d4) T548BC0_P4(d5)
     T548BC0_P4(d6)
     virtual void dx0(); virtual void dx1(); virtual void dx2();
@@ -535,7 +535,7 @@ char C_vt628F04::Update_548BC0()
 // 0x548FF0 — vtable +0x30: go to the point (x, y, z): drop the target, code 0xB.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x548FF0)
-int C_vt628F04::MoveTo_548FF0(TActUnit* t, float x, float y, float z)
+int C_vt628F04::MoveTo_548FF0(C_vt61CE24* t, float x, float y, float z)
 {
     x_20 = x;
     y_24 = y;
@@ -548,15 +548,15 @@ int C_vt628F04::MoveTo_548FF0(TActUnit* t, float x, float y, float z)
 // 0x549030 — vtable +0x30: work object t (aim 0x5490C0, code 4) or go to
 // the point (code 0xB).
 MATCH_FUNC(0x549030)
-int C_vt628F04::Work_549030(TActUnit* t, float x, float y, float z)
+int C_vt628F04::Work_549030(C_vt61CE24* t, float x, float y, float z)
 {
     if (t) {
         if (t == target_10 && (state_0c == 4 || state_0c == 6))
             return 1;
         SetTarget_54(t);
-        x_20 = t->x_38;
-        y_24 = t->y_3c;
-        z_28 = t->z_40;
+        x_20 = t->world_x_38;
+        y_24 = t->world_y_3c;
+        z_28 = t->world_z_40;
         Aim_5490C0();
         SetState_5C(4);
         return 1;
@@ -573,7 +573,7 @@ int C_vt628F04::Work_549030(TActUnit* t, float x, float y, float z)
 // +0x194 count, +0x44 flag), then 0x409AD0.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x549260)
-void C_vt628F04::SetTarget_549260(TActUnit* t)
+void C_vt628F04::SetTarget_549260(C_vt61CE24* t)
 {
     if (t != target_10) {
         if (f44) {

@@ -100,10 +100,10 @@ public:
     virtual void Drop_78(int kind, float amount, int a3);    // +0x78
     char pad_04[0x78 - 4];
     T547980Map* map_78;           // +0x78
-    int Find_5A5400(TActUnit* u);
+    int Find_5A5400(C_vt61CE24* u);
     int Time_5A54A0(int id);
-    void M_5A5490(TActUnit* u, int id);
-    void Apply_5A56C0(int id, TActUnit* u);
+    void M_5A5490(C_vt61CE24* u, int id);
+    void Apply_5A56C0(int id, C_vt61CE24* u);
 };
 class T547980Master {
 public:
@@ -116,13 +116,13 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: T547980Obj
 class T547980Move {
 public:
-    T547980Move(TActUnit* unit, TActUnit* target, float range, int a4);
+    T547980Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T547980Move3 {
 public:
-    T547980Move3(TActUnit* unit, float x, float y, float z, float range, int a6);
+    T547980Move3(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -203,7 +203,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
             C_vt627094* u = (C_vt627094*)unit_08;
             short d = ((T547980Master*)u->master_08)->drop_108;
             if (d != -1)
-                SetTarget2_58((TActUnit*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((T547980Master*)u->master_08)->f10a, u->world_x_38, u->world_y_3c, 1, 2, u));
+                SetTarget2_58((C_vt61CE24*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((T547980Master*)u->master_08)->f10a, u->world_x_38, u->world_y_3c, 1, 2, u));
             else
                 SetTarget2_58(0);
         }
@@ -271,7 +271,7 @@ int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
         if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
             if (o == (U628D40Obj*)target2_14 && state_0c == 8)
                 return 1;
-            SetTarget2_58((TActUnit*)o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }
@@ -299,11 +299,11 @@ int C_vt628D40::Work_548060(U628D40Obj* o, float x, float y, float z)
             return 1;
         U628D40Obj* u = (U628D40Obj*)unit_08;
         if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
-            SetTarget2_58((TActUnit*)o);
+            SetTarget2_58((C_vt61CE24*)o);
             SetState_5C(8);
             return 1;
         }
-        SetTarget_54((TActUnit*)o);
+        SetTarget_54((C_vt61CE24*)o);
         SetState_5C(4);
         return 1;
     }

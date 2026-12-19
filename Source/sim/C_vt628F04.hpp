@@ -24,10 +24,10 @@ public:
     void Activate_548840(unsigned char v);
     void SetState_548870(unsigned char s);       // slot +0x5C
     char Update_548BC0();                        // slot +0x28
-    int MoveTo_548FF0(TActUnit* t, float x, float y, float z);
-    int Work_549030(TActUnit* t, float x, float y, float z);
+    int MoveTo_548FF0(C_vt61CE24* t, float x, float y, float z);
+    int Work_549030(C_vt61CE24* t, float x, float y, float z);
     void Aim_5490C0();
-    void SetTarget_549260(TActUnit* t);          // slot +0x54
+    void SetTarget_549260(C_vt61CE24* t);          // slot +0x54
     T628F04Res* Res_53E790();                    // 0x53E790 (C_vt62819C helper)
-    void M_409AD0(TActUnit* t);                  // base action set target
+    void M_409AD0(C_vt61CE24* t);                  // base action set target
 };

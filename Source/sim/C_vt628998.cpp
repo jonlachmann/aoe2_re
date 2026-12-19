@@ -89,7 +89,7 @@ void C_vt628998::Activate_544E20(char a)
 {
     if (!a)
         return;
-    TActRes* r = unit_08->player_0c->res_a8;
+    TActRes* r = ((TActPlayer*)unit_08->owner_0c)->res_a8;
     if (r->f[1] < g_6289f8) {
         SetState_5C(0xd);
         return;

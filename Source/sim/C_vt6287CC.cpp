@@ -73,7 +73,7 @@ MATCH_FUNC(0x542B40)
 void C_vt6287CC::Activate_542B40(char a)
 {
     if (target_10) {
-        short c = target_10->master_08->class_16;
+        short c = ((TActMaster*)target_10->master_08)->class_16;
         if (c != 0x15 && c != 2 && c != 0x14 && c != 0x16 && c != 0x35)
             SetState_5C(4);
     } else
@@ -101,13 +101,13 @@ public:
 };
 class T542B80Move3 {
 public:
-    T542B80Move3(TActUnit* unit, float x, float y, float z, int a5, int a6);
+    T542B80Move3(C_vt61CE24* unit, float x, float y, float z, int a5, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T542B80Move {
 public:
-    T542B80Move(TActUnit* unit, TActUnit* target, float range, int a4);
+    T542B80Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -223,7 +223,7 @@ public:
     virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0();
     virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8();
     virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec();
-    virtual char Reach_2F0(TActUnit* t, float a2, float a3);   // +0x2F0
+    virtual char Reach_2F0(C_vt61CE24* t, float a2, float a3);   // +0x2F0
     int id_04;                    // +0x04
     T542E00Master* master_08;     // +0x08
     T542E00Player* player_0c;     // +0x0C
@@ -346,15 +346,15 @@ char C_vt6287CC::Update_542E00()
 // 0x543160 — vtable +0x34: follow target t (kept when already moving to it
 // in state 4/6/7): aim at its position, then vtable +0x1C(1).
 MATCH_FUNC(0x543160)
-int C_vt6287CC::Work_543160(TActUnit* t, float x, float y, float z)
+int C_vt6287CC::Work_543160(C_vt61CE24* t, float x, float y, float z)
 {
     if (t) {
         if (t == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
         SetTarget_54(t);
-        x_20 = t->x_38;
-        y_24 = t->y_3c;
-        z_28 = t->z_40;
+        x_20 = t->world_x_38;
+        y_24 = t->world_y_3c;
+        z_28 = t->world_z_40;
         Activate_1C(1);
         return 1;
     }
