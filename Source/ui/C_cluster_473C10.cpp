@@ -2604,7 +2604,7 @@ void C_vt621200::Save_479A30(int fd)
     sub_4BEBD0(fd, (char*)&hide_in_editor_56, 1);
     sub_4BEBD0(fd, (char*)&hit_points_2a, 2);
     sub_4BEBD0(fd, (char*)&line_of_sight_2c, 4);
-    sub_4BEBD0(fd, &garrison_capacity_30, 1);
+    sub_4BEBD0(fd, (char*)&garrison_capacity_30, 1);
     sub_4BEBD0(fd, (char*)&radius_x_34, 4);
     sub_4BEBD0(fd, (char*)&radius_y_38, 4);
     sub_4BEBD0(fd, (char*)&resource_capacity_84, 2);
@@ -2650,7 +2650,7 @@ void C_vt621200::SaveAll_479B10(int fd)
     sub_4BEBD0(fd, &death_mode_28, 1);
     sub_4BEBD0(fd, (char*)&hit_points_2a, 2);
     sub_4BEBD0(fd, (char*)&line_of_sight_2c, 4);
-    sub_4BEBD0(fd, &garrison_capacity_30, 1);
+    sub_4BEBD0(fd, (char*)&garrison_capacity_30, 1);
     sub_4BEBD0(fd, (char*)&radius_x_34, 4);
     sub_4BEBD0(fd, (char*)&radius_y_38, 4);
     sub_4BEBD0(fd, (char*)&height_3c, 4);
@@ -2671,18 +2671,18 @@ void C_vt621200::SaveAll_479B10(int fd)
     sub_4BEBD0(fd, (char*)&alt_radius_x_64, 4);
     sub_4BEBD0(fd, (char*)&alt_radius_y_68, 4);
     sub_4BEBD0(fd, (char*)&terrain_mode_6C, 1);
-    sub_4BEBD0(fd, &fog_visibility_6d, 1);
+    sub_4BEBD0(fd, (char*)&fog_visibility_6d, 1);
     sub_4BEBD0(fd, (char*)&terrain_table_6E, 2);
     sub_4BEBD0(fd, &fly_mode_70, 1);
     sub_4BEBD0(fd, (char*)&resource_capacity_84, 2);
     sub_4BEBD0(fd, (char*)&resource_decay_88, 4);
     sub_4BEBD0(fd, &blast_level_93, 1);
-    sub_4BEBD0(fd, &combat_level_94, 1);
-    sub_4BEBD0(fd, &interaction_mode_95, 1);
-    sub_4BEBD0(fd, &minimap_mode_96, 1);
-    sub_4BEBD0(fd, &interface_kind_97, 1);
+    sub_4BEBD0(fd, (char*)&combat_level_94, 1);
+    sub_4BEBD0(fd, (char*)&interaction_mode_95, 1);
+    sub_4BEBD0(fd, (char*)&minimap_mode_96, 1);
+    sub_4BEBD0(fd, (char*)&interface_kind_97, 1);
     sub_4BEBD0(fd, (char*)&multiple_attribute_mode_8c, 4);
-    sub_4BEBD0(fd, &minimap_color_98, 1);
+    sub_4BEBD0(fd, (char*)&minimap_color_98, 1);
     sub_4BEBD0(fd, (char*)&lang_help_a4, 4);
     sub_4BEBD0(fd, (char*)&lang_hotkey_text_a8, 4);
     sub_4BEBD0(fd, (char*)&hotkey_ac, 4);
@@ -2691,7 +2691,7 @@ void C_vt621200::SaveAll_479B10(int fd)
     sub_4BEBD0(fd, &doppelganger_b2, 1);
     sub_4BEBD0(fd, &gather_group_b3, 1);
     sub_4BEBD0(fd, &occlusion_mode_a0, 1);
-    sub_4BEBD0(fd, &obstruction_type_a1, 1);
+    sub_4BEBD0(fd, (char*)&obstruction_type_a1, 1);
     sub_4BEBD0(fd, &obstruction_class_a2, 1);
     sub_4BEBD0(fd, (char*)&selection_effect_b4, 1);
     sub_4BEBD0(fd, &editor_color_b5, 1);
@@ -2701,7 +2701,7 @@ void C_vt621200::SaveAll_479B10(int fd)
     for (i = 0; i < 3; i++) {
         sub_4BEBD0(fd, (char*)&resource_type_72[i], 2);
         sub_4BEBD0(fd, (char*)&resource_amount_78[i], 4);
-        sub_4BEBD0(fd, &resource_mode_90[i], 1);
+        sub_4BEBD0(fd, (char*)&resource_mode_90[i], 1);
     }
     sub_4BEBD0(fd, (char*)&damage_graphic_count_9b, 1);
     if (damage_graphic_count_9b > 0) {

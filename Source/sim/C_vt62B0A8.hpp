@@ -31,12 +31,12 @@ public:
     short f1f8;             // +0x1f8
     short f1fa;             // +0x1fa
     GPTR(void) f1fc;        // +0x1fc
-    char f200;              // +0x200
+    unsigned char f200;              // +0x200
     char pad201[3];
     float f204;             // +0x204 ('%f' in the 0x596720 text read)
     float f208;             // +0x208 ('%f')
     short f20c;             // +0x20c
-    char f20e[6];           // +0x20e
+    unsigned char f20e[6];           // +0x20e
 
     int Copy_596320(C_vt62B0A8* src);
     int Load_596480(int fd, void** tbl2, void** tbl3);

@@ -388,7 +388,7 @@ int C_vt62B0A8::Load_596480(int fd, void** tbl2, void** tbl3)
     if (g_6611fc >= 9.26f) {
         sub_4BE980(fd, (char*)&f20c, 2);
         for (i = 0; i < 6; i++)
-            sub_4BE980(fd, &f20e[i], 1);
+            sub_4BE980(fd, (char*)&f20e[i], 1);
     } else if (g_6611fc >= 9.06f) {
         short t0;
         sub_4BE980(fd, (char*)&f20c, 2);

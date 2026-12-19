@@ -33,7 +33,7 @@ public:
     char pad29;
     short hit_points_2a;    // +0x2a
     float line_of_sight_2c; // +0x2c
-    char garrison_capacity_30;  // +0x30
+    unsigned char garrison_capacity_30;  // +0x30
     char pad31[3];
     float radius_x_34;      // +0x34 collision size x
     float radius_y_38;      // +0x38 collision size y
@@ -58,7 +58,7 @@ public:
     float alt_radius_x_64;  // +0x64 clearance size x
     float alt_radius_y_68;  // +0x68 clearance size y
     unsigned char terrain_mode_6C;  // +0x6c hill mode
-    char fog_visibility_6d; // +0x6d
+    unsigned char fog_visibility_6d; // +0x6d
     short terrain_table_6E; // +0x6e terrain restriction
     char fly_mode_70;       // +0x70
     char pad71;
@@ -68,19 +68,19 @@ public:
     short pad86;
     float resource_decay_88;        // +0x88
     float multiple_attribute_mode_8c;  // +0x8c
-    char resource_mode_90[3];       // +0x90 storage mode
+    unsigned char resource_mode_90[3];       // +0x90 storage mode
     char blast_level_93;    // +0x93
-    char combat_level_94;   // +0x94
-    char interaction_mode_95;   // +0x95
-    char minimap_mode_96;   // +0x96
-    char interface_kind_97; // +0x97
-    char minimap_color_98;  // +0x98
+    unsigned char combat_level_94;   // +0x94
+    unsigned char interaction_mode_95;   // +0x95
+    unsigned char minimap_mode_96;   // +0x96
+    unsigned char interface_kind_97; // +0x97
+    unsigned char minimap_color_98;  // +0x98
     char attack_reaction_99;    // +0x99
     char convert_terrain_9a;    // +0x9a
     unsigned char damage_graphic_count_9b;  // +0x9b
     GPTR(S4781E0Entry) damage_graphics_9c;  // +0x9c
     char occlusion_mode_a0; // +0xa0 (data >= 9.15)
-    char obstruction_type_a1;   // +0xa1 (data >= 9.53)
+    unsigned char obstruction_type_a1;   // +0xa1 (data >= 9.53)
     char obstruction_class_a2;  // +0xa2 (data >= 9.56)
     char pada3;
     int lang_help_a4;       // +0xa4 language DLL help id
