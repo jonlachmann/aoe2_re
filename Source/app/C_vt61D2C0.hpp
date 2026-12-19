@@ -38,10 +38,10 @@ public:
     virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)
     virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);  // slot +0x44
     virtual void Vt_18();
-    virtual C_vt61CE24* Target_409E20();  // slot +0x4C
+    virtual C_vt627094* Target_409E20();  // slot +0x4C (the +0x10 target by id: any object)
     virtual void Vt_20();
     virtual void SetTarget_402960(C_vt627094* a1);  // slot +0x54 (base body 0x409AD0: reads +0x04 and calls slots +0xCC/+0xD0 on it)
-    virtual void SetTarget2_409B50(C_vt61CE24* t);  // slot +0x58
+    virtual void SetTarget2_409B50(C_vt627094* t);  // slot +0x58 (reads +0x04, calls slots +0xCC/+0xD0: static-object level)
     virtual void SetState_4015F0(unsigned char st);   // slot +0x5C (base body 0x54ADD0 stores the byte at +0x0C; 0x4015F0 masks it with 0xFF)
 
     short actionType_04;      // +0x04 (0x4060B0 compares slot +0x18's result with movsx)
@@ -50,7 +50,7 @@ public:
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
     C_vt627094* target_10;         // +0x10 (saved as its +0x04 id, relinked through 0x529B40)
-    C_vt61CE24* target2_14;           // +0x14
+    C_vt627094* target2_14;        // +0x14 second (work) target: any object, like +0x10 (0x409B50; relinked through 0x529B40)
     int targetId_18;                 // +0x18
     int target2Id_1C;             // +0x1C
     float targetX_20;               // +0x20
@@ -70,7 +70,7 @@ public:
     void Relink_409880();         // slot +0x10
     bool Check_409A40();          // slots +0x20/+0x24
     bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
-    C_vt61CE24* Target2_409E40();          // slot +0x50
+    C_vt627094* Target2_409E40();          // slot +0x50
     short GetActionType_409A00();
     bool M_409A20(int unused);
     bool M_409A30(int a, int b);

@@ -52,7 +52,7 @@ class T6288B8List { public: void Clear_4058C0(); void Prepend_405F00(void* a); }
 // 0x4073F0 move to a point: 0x44 bytes; 0x401170: 0x68 bytes).
 class T6288B8MoveObj {
 public:
-    T6288B8MoveObj(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T6288B8MoveObj(C_vt61CE24* unit, C_vt627094* target, float range, int a4);   // 0x407460 move to an object (any object)
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D

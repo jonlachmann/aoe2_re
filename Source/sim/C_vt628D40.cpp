@@ -116,7 +116,7 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: T547980Obj
 class T547980Move {
 public:
-    T547980Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T547980Move(C_vt61CE24* unit, C_vt627094* target, float range, int a4);   // 0x407460 move to an object (any object)
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };

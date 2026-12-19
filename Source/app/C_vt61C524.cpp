@@ -1802,7 +1802,7 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
     if (a2 == -1)
         this->target2_14 = 0;
     else
-        this->target2_14 = (C_vt61CE24*)a2;
+        this->target2_14 = (C_vt627094*)a2;
     sub_4BE980(fd, (char*)&this->targetId_18, 4);
     sub_4BE980(fd, (char*)&this->target2Id_1C, 4);
     sub_4BE980(fd, (char*)&this->targetX_20, 4);
@@ -1951,7 +1951,7 @@ bool C_vt61D2C0::Check_409A80()
 #endif
 
 MATCH_FUNC(0x409B50)
-void C_vt61D2C0::SetTarget2_409B50(C_vt61CE24* t)
+void C_vt61D2C0::SetTarget2_409B50(C_vt627094* t)
 {
     if (this->target2_14 != 0 && this->target2_14 != t)
     {
@@ -2081,7 +2081,7 @@ void S40SetBulk::SetByte_409E10(unsigned char v)
 }
 
 MATCH_FUNC(0x409E20)
-C_vt61CE24* C_vt61D2C0::Target_409E20()
+C_vt627094* C_vt61D2C0::Target_409E20()
 {
     if (this->targetId_18 >= 0)
         return ((P61C524*)this->actor_08->owner_0c)->world_8c->Get_5EA420(this->targetId_18);
@@ -2090,7 +2090,7 @@ C_vt61CE24* C_vt61D2C0::Target_409E20()
 
 // 0x409E40 — slot +0x50: the +0x14 target looked up again by its id.
 MATCH_FUNC(0x409E40)
-C_vt61CE24* C_vt61D2C0::Target2_409E40()
+C_vt627094* C_vt61D2C0::Target2_409E40()
 {
     if (this->target2Id_1C >= 0)
         return ((P61C524*)this->actor_08->owner_0c)->world_8c->Get_5EA420(this->target2Id_1C);

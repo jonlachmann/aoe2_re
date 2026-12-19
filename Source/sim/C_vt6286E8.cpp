@@ -303,7 +303,7 @@ class T5415A0Master { public: char pad_00[0x10]; short id_10; };
 #include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
 class T5415A0Move {
 public:
-    T5415A0Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T5415A0Move(C_vt61CE24* unit, C_vt627094* target, float range, int a4);   // 0x407460 move to an object (any object)
     T5415A0Move(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];

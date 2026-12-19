@@ -111,7 +111,7 @@ class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, flo
 class T53E9B0Player { public: char pad_00[0x78]; T53E9B0Sites* sites_78; };
 class T53E9B0Move {
 public:
-    T53E9B0Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T53E9B0Move(C_vt61CE24* unit, C_vt627094* target, float range, int a4);   // 0x407460 move to an object (any object)
     T53E9B0Move(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];

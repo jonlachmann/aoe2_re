@@ -1,8 +1,6 @@
 // C_vt628FE4 — see C_vt628FE4.hpp.
 #include "C_vt628FE4.hpp"
-#ifndef MATCHED_NATIVE
-#include "../app/C_vt61CE24.hpp"
-#endif
+#include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the C_vt627094 base
 
 // 0x5492A0 / 0x549350 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628FE4, code 0x95; tell the unit's
