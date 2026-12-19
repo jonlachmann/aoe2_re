@@ -3,7 +3,8 @@
 #include "ui/S4781E0Entry.hpp"
 #include "guest_ptr.hpp"
 
-class S4779C8;   // graphic record (ui/C_vt621110.hpp)
+class C_cluster_525610;   // sprite (graphic) record, sim/C_cluster_525610.hpp
+class C_cluster_51FB60;   // sound record, ui/C_cluster_51FB60.hpp
 
 // Type-10 master object record (vtable 0x621200), size 0xC4: base of the DAT
 // unit-type chain 10 -> 20 (C_vt620D6C) -> 25/30 -> 40 -> 50 -> 60 -> 70 -> 80.
@@ -25,10 +26,10 @@ public:
     short copy_id_12;       // +0x12 copy id (table-load source)
     short base_id_14;       // +0x14 base id
     short cls_16;           // +0x16 class
-    GPTR(S4779C8) standing_graphic_18;  // +0x18
-    GPTR(void) standing_graphic2_1c;    // +0x1c
-    GPTR(void) dying_graphic_20;        // +0x20
-    GPTR(void) undead_graphic_24;       // +0x24
+    GPTR(C_cluster_525610) standing_graphic_18;  // +0x18
+    GPTR(C_cluster_525610) standing_graphic2_1c;    // +0x1c
+    GPTR(C_cluster_525610) dying_graphic_20;        // +0x20
+    GPTR(C_cluster_525610) undead_graphic_24;       // +0x24
     char death_mode_28;     // +0x28
     char pad29;
     short hit_points_2a;    // +0x2a
@@ -38,10 +39,10 @@ public:
     float radius_x_34;      // +0x34 collision size x
     float radius_y_38;      // +0x38 collision size y
     float height_3c;        // +0x3c collision size z
-    GPTR(void) selection_sound_40;  // +0x40
-    GPTR(void) train_sound_44;      // +0x44
-    GPTR(void) dying_sound_48;      // +0x48
-    GPTR(void) damage_sound_4c;     // +0x4c
+    GPTR(C_cluster_51FB60) selection_sound_40;  // +0x40
+    GPTR(C_cluster_51FB60) train_sound_44;      // +0x44
+    GPTR(C_cluster_51FB60) dying_sound_48;      // +0x48
+    GPTR(C_cluster_51FB60) damage_sound_4c;     // +0x4c
     short dead_unit_id_50;  // +0x50
     char sort_number_52;    // +0x52
     unsigned char can_be_built_on_53;   // +0x53
@@ -98,9 +99,9 @@ public:
     float outline_z_c0;     // +0xc0
 
     int Copy_477EA0(C_vt621200* src);
-    int Load_4781E0(int fd, void** tbl2, void** tbl3);
+    int Load_4781E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     C_vt621200* Ctor_477DA0(C_vt621200* src, int copy);  // copy ctor (vtable 0x621200)
-    C_vt621200* Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load);  // load ctor (vtable 0x621200)
+    C_vt621200* Ctor_477DF0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);  // load ctor (vtable 0x621200)
     C_vt621200* Ctor_477E20(void* f, int a2, int a3, int a4, int rd);     // text-read ctor
     C_vt621200* Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld);  // table-load ctor
     int Read_4788C0(void* f, int a2, int a3, int a4);

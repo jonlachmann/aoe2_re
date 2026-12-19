@@ -125,20 +125,20 @@ T_4012F0::T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, 
     if (!a5)
     {
         C_vt620E50* m = this->unit_08->master_08;
-        if (((int)(S4779C8*)m->run_graphic_CC))
-            this->field_40 = ((int)(S4779C8*)m->run_graphic_CC);
+        if (((int)(C_cluster_525610*)m->run_graphic_CC))
+            this->field_40 = ((int)(C_cluster_525610*)m->run_graphic_CC);
         else
-            this->field_40 = ((int)(S4779C8*)m->walk_graphic_C8);
+            this->field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
     }
     if (!a6)
     {
         C_vt620E50* m = this->unit_08->master_08;
-        this->field_44 = ((int)(S4779C8*)m->attack_graphic_11c);
+        this->field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
     }
     if (!a7)
     {
         C_vt620E50* m = this->unit_08->master_08;
-        this->field_48 = ((int)(S4779C8*)m->standing_graphic_18);
+        this->field_48 = ((int)(C_cluster_525610*)m->standing_graphic_18);
     }
     if (a8 == 0.0f)
     {
@@ -236,20 +236,20 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
     if (!a3)
     {
         C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
-        if (((int)(S4779C8*)m->run_graphic_CC))
-            this->field_40 = ((int)(S4779C8*)m->run_graphic_CC);
+        if (((int)(C_cluster_525610*)m->run_graphic_CC))
+            this->field_40 = ((int)(C_cluster_525610*)m->run_graphic_CC);
         else
-            this->field_40 = ((int)(S4779C8*)m->walk_graphic_C8);
+            this->field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
     }
     if (!a4)
     {
         C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
-        this->field_44 = ((int)(S4779C8*)m->attack_graphic_11c);
+        this->field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
     }
     if (!a5)
     {
         C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
-        this->field_48 = ((int)(S4779C8*)m->standing_graphic_18);
+        this->field_48 = ((int)(C_cluster_525610*)m->standing_graphic_18);
     }
     if (a6 == 0.0f)
     {
@@ -452,14 +452,14 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
     }
     case 2:
         timer_2C = 1.0f;
-        actor_08->SetGraphic_52A380(((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18));
         return;
     case 1:
     case 13:
     case 14:
         if (subActions_34 != 0)
             subActions_34->Clear_4058C0();
-        actor_08->SetGraphic_52A380(((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18));
         return;
     }
 #endif
@@ -1652,8 +1652,8 @@ void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
     {
         if (from && to && field_40 == from->f34)
             field_40 = to->f34;
-        else if (field_40 == ((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->walk_graphic_C8))
-            field_40 = ((int)(S4779C8*)m->walk_graphic_C8);
+        else if (field_40 == ((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->walk_graphic_C8))
+            field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
     }
     if (field_44)
     {
@@ -1661,8 +1661,8 @@ void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
             field_44 = to->f38;
         else if (from && to && field_44 == from->f3c)
             field_44 = to->f3c;
-        else if (field_44 == ((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->attack_graphic_11c))
-            field_44 = ((int)(S4779C8*)m->attack_graphic_11c);
+        else if (field_44 == ((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->attack_graphic_11c))
+            field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
     }
     if (field_48)
     {
@@ -1670,8 +1670,8 @@ void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
             field_48 = to->f38;
         else if (from && to && field_48 == from->f3c)
             field_48 = to->f3c;
-        else if (field_48 == ((int)(S4779C8*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18))
-            field_48 = ((int)(S4779C8*)m->standing_graphic_18);
+        else if (field_48 == ((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->standing_graphic_18))
+            field_48 = ((int)(C_cluster_525610*)m->standing_graphic_18);
     }
 }
 

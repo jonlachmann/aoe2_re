@@ -2370,7 +2370,7 @@ place:
             int a6 = 0;
             int a5 = 0;
             if (m->standing_graphic_18 && (m->standing_graphic_18->field_70 & 4)) {
-                if (m->standing_graphic_18->field_60 == 1)
+                if (m->standing_graphic_18->count_60 == 1)
                     a6 = g_6645c4->field_426;
                 else
                     a5 = g_6645c4->field_426;

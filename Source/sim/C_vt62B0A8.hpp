@@ -39,7 +39,7 @@ public:
     unsigned char f20e[6];           // +0x20e
 
     int Copy_596320(C_vt62B0A8* src);
-    int Load_596480(int fd, void** tbl2, void** tbl3);
+    int Load_596480(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     void Init_596A60();
     int Read_596720(void* f, int a2, int a3, int a4);
     int Load_5968C0(int fd, void** tbl, int a3, int a4);

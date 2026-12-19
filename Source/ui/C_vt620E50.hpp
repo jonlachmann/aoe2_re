@@ -18,7 +18,7 @@ struct TMasterAttack {
 // engine: RGE_Master_Combat_Object (type 50; DAT order, text format 0x652db4, attributes 8-22)
 class C_vt620E50 : public C_vt620C7C {
 public:
-    GPTR(S4779C8) attack_graphic_11c; // +0x11c attack graphic (graphics table; saved as its +0x72 id)
+    GPTR(C_cluster_525610) attack_graphic_11c; // +0x11c attack graphic (graphics table; saved as its +0x72 id)
     unsigned char base_armor_120;     // +0x120 default armour
     char pad121;
     short armor_count_122;             // +0x122 armour entry count
@@ -50,7 +50,7 @@ public:
 
     C_vt620E50* D_474D70(int flags);
     int Copy_474F00(C_vt620E50* src);
-    int Load_4750D0(int fd, void** tbl2, void** tbl3);
+    int Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     int Read_475450(void* f, int a2, int a3, int a4);
     int Load_475720(int fd, void** tbl, int a3, int a4);
     void Dtor_475980();

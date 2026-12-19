@@ -20,7 +20,7 @@ public:
 
     C_vt621028* D_476B90(int flags);
     int Copy_476D20(C_vt621028* src);
-    int Load_476D90(int fd, void** tbl2, void** tbl3);
+    int Load_476D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     int Read_476E20(void* f, int a2, int a3, int a4);
     int Load_476EC0(int fd, void** tbl, int a3, int a4);
     void Dtor_476F60();

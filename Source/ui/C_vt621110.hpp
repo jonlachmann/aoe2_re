@@ -29,15 +29,7 @@ public:
 struct S47ADB0Arg;
 struct S47A930Arg;
 class C_cluster_51FB60;
-class S4779C8 {
-public:
-    char pad_00[0x60];
-    short field_60;               // +0x60
-    char pad_62[0x70 - 0x62];
-    unsigned char field_70;       // +0x70 flags (bit 2: 0x5D5210)
-    char pad_71;
-    short id_72;               // +0x72
-};
+#include "sim/C_cluster_525610.hpp"   // folded: S4779C8
 
 // Type 30 (moving) master object record (vtable 0x621110), size 0xF8 (0x477AE0
 // clones 0xF8 bytes); formerly also the TU-local view TMasterMovingObj in
@@ -46,8 +38,8 @@ public:
 // engine: RGE_Master_Moving_Object (type 30; fields in DAT order, text format 0x652e0c)
 class C_vt621110 : public C_vt620D6C {
 public:
-    GPTR(S4779C8) walk_graphic_C8;       // +0xC8
-    GPTR(S4779C8) run_graphic_CC;       // +0xCC
+    GPTR(C_cluster_525610) walk_graphic_C8;       // +0xC8
+    GPTR(C_cluster_525610) run_graphic_CC;       // +0xCC
     float turn_speed_D0;               // +0xD0 ('%f' in the text dump)
     char old_size_class_D4;                // +0xD4
     char pad_D5;
@@ -64,7 +56,7 @@ public:
     float max_yaw_stationary_F4;               // +0xF4
 
     int Copy_4774C0(C_vt621110* src);
-    int Load_477570(int fd, void** tbl2, void** tbl3);
+    int Load_477570(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     int Read_4776E0(void* f, int a2, int a3, int a4);
     int Load_4777D0(int fd, void** tbl, int a3, int a4);
     void Save_477C60(int fd);     // 0x477C60 (body: Sb477C60::M_477C60, ui/C_vt620C7C.cpp)

@@ -48,17 +48,17 @@ public:
     void CopyCtor30(void* src, int copy);
     void CopyCtor40(void* src, int copy);
     void CopyCtor50(void* src, int copy);
-    void LoadCtor10(int fd, void** tbl2, void** tbl3, int load);
-    void LoadCtor20(int fd, void** tbl2, void** tbl3, int load);
-    void LoadCtor30(int fd, void** tbl2, void** tbl3, int load);
-    void LoadCtor40(int fd, void** tbl2, void** tbl3, int load);
-    void LoadCtor50(int fd, void** tbl2, void** tbl3, int load);
+    void LoadCtor10(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    void LoadCtor20(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    void LoadCtor30(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    void LoadCtor40(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    void LoadCtor50(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
     B::~B() {}
 #define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, void** t2, void** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
+    class B { public: B(int fd, C_cluster_525610** t2, C_cluster_51FB60** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
     B::~B() {}
 TMASTER_COPY_BASE(TMasterCopyBase10, CopyCtor10)
 TMASTER_COPY_BASE(TMasterCopyBase20, CopyCtor20)
@@ -78,7 +78,7 @@ public:
 };
 class TMasterLoad20_474840 : public TMasterLoadBase10 {
 public:
-    TMasterLoad20_474840(int fd, void** tbl2, void** tbl3, int load);
+    TMasterLoad20_474840(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 class TMasterCopy25_4766F0 : public TMasterCopyBase20 {
 public:
@@ -87,7 +87,7 @@ public:
 };
 class TMasterLoad25_476770 : public TMasterLoadBase20 {
 public:
-    TMasterLoad25_476770(int fd, void** tbl2, void** tbl3, int load);
+    TMasterLoad25_476770(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 class TMasterCopy30_477240 : public TMasterCopyBase20 {
 public:
@@ -95,7 +95,7 @@ public:
 };
 class TMasterLoad30_4772F0 : public TMasterLoadBase20 {
 public:
-    TMasterLoad30_4772F0(int fd, void** tbl2, void** tbl3, int load);
+    TMasterLoad30_4772F0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 class TMasterCopy40_473C10 : public TMasterCopyBase30 {
 public:
@@ -104,7 +104,7 @@ public:
 };
 class TMasterLoad40_473CD0 : public TMasterLoadBase30 {
 public:
-    TMasterLoad40_473CD0(int fd, void** tbl2, void** tbl3, int load);
+    TMasterLoad40_473CD0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 class TMasterCopy50_474D10 : public TMasterCopyBase40 {
 public:
@@ -113,7 +113,7 @@ public:
 };
 class TMasterLoad50_474D90 : public TMasterLoadBase40 {
 public:
-    TMasterLoad50_474D90(int fd, void** tbl2, void** tbl3, int load);
+    TMasterLoad50_474D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 class TMasterCopy60_476B30 : public TMasterCopyBase50 {
 public:
@@ -122,7 +122,7 @@ public:
 };
 class TMasterLoad60_476BB0 : public TMasterLoadBase50 {
 public:
-    TMasterLoad60_476BB0(int fd, void** tbl2, void** tbl3, int load);
+    TMasterLoad60_476BB0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 
 // Text-read ctors (f, a2, a3, a4, read): 10 0x477E20, 20 0x4748B0,
@@ -188,7 +188,7 @@ TMasterCopy40_473C10::TMasterCopy40_473C10(void* src, int copy) : TMasterCopyBas
 
 // 0x473CD0 — type-40 load ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473CD0)
-TMasterLoad40_473CD0::TMasterLoad40_473CD0(int fd, void** tbl2, void** tbl3, int load)
+TMasterLoad40_473CD0::TMasterLoad40_473CD0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TMasterLoadBase30(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620c7c;
@@ -237,7 +237,7 @@ int C_vt620C7C::Copy_473E40(C_vt620C7C* src)
 }
 
 MATCH_FUNC(0x473EE0)
-int C_vt620C7C::Load_473EE0(int fd, void** tbl2, void** tbl3)
+int C_vt620C7C::Load_473EE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short a;
@@ -283,7 +283,7 @@ int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short c10c, a, b, c118;
-    void** tbl3 = (void**)a3;
+    C_cluster_51FB60** tbl3 = (C_cluster_51FB60**)a3;
 
     Read_4776E0(f, a2, a3, a4);
     type = 40;
@@ -381,7 +381,7 @@ TMasterCopy20_474790::TMasterCopy20_474790(void* src, int copy) : TMasterCopyBas
 
 // 0x474840 — type-20 load ctor (vtable 0x620D6C).
 MATCH_FUNC(0x474840)
-TMasterLoad20_474840::TMasterLoad20_474840(int fd, void** tbl2, void** tbl3, int load)
+TMasterLoad20_474840::TMasterLoad20_474840(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TMasterLoadBase10(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620d6c;
@@ -422,7 +422,7 @@ int C_vt620D6C::Copy_4749B0(C_vt620D6C* src)
 
 // 0x4749E0 — load the type-20 record: base load, then the float at +0xc4.
 MATCH_FUNC(0x4749E0)
-int C_vt620D6C::Load_4749E0(int fd, void** tbl2, void** tbl3)
+int C_vt620D6C::Load_4749E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
     Load_4781E0(fd, tbl2, tbl3);
     type = 20;
@@ -514,7 +514,7 @@ TMasterCopy50_474D10::TMasterCopy50_474D10(void* src, int copy) : TMasterCopyBas
 
 // 0x474D90 — type-50 load ctor (vtable 0x620E50).
 MATCH_FUNC(0x474D90)
-TMasterLoad50_474D90::TMasterLoad50_474D90(int fd, void** tbl2, void** tbl3, int load)
+TMasterLoad50_474D90::TMasterLoad50_474D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TMasterLoadBase40(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620e50;
@@ -590,7 +590,7 @@ int C_vt620E50::Copy_474F00(C_vt620E50* src)
 }
 
 MATCH_FUNC(0x4750D0)
-int C_vt620E50::Load_4750D0(int fd, void** tbl2, void** tbl3)
+int C_vt620E50::Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short s;
@@ -633,7 +633,7 @@ int C_vt620E50::Load_4750D0(int fd, void** tbl2, void** tbl3)
         accuracy_146 = 0;
     }
     sub_4BE980(fd, (char*)&s, 2);
-    attack_graphic_11c = s >= 0 ? (S4779C8*)tbl2[s] : 0;
+    attack_graphic_11c = s >= 0 ? (C_cluster_525610*)tbl2[s] : 0;
     if (g_6611fc >= 7.01f) {
         sub_4BE980(fd, (char*)&displayed_armor_15c, 2);
         sub_4BE980(fd, (char*)&displayed_attack_15e, 2);
@@ -688,7 +688,7 @@ int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
     short s, c120, c148, c14a, c13c;
     short i;
     int j;
-    void** tbl2 = (void**)a2;
+    C_cluster_525610** tbl2 = (C_cluster_525610**)a2;
 
     Read_474050(f, a2, a3, a4);
     type_04 = 50;
@@ -709,7 +709,7 @@ int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
     } else {
         attacks_12c = 0;
     }
-    attack_graphic_11c = s >= 0 ? (S4779C8*)tbl2[s] : 0;
+    attack_graphic_11c = s >= 0 ? (C_cluster_525610*)tbl2[s] : 0;
     blast_level_13c = (char)c13c;
     base_armor_120 = (unsigned char)c120;
     tower_mode_148 = (char)c148;
@@ -1189,7 +1189,7 @@ TMasterCopy25_4766F0::TMasterCopy25_4766F0(void* src, int copy) : TMasterCopyBas
 
 // 0x476770 — type-25 load ctor (vtable 0x620F40).
 MATCH_FUNC(0x476770)
-TMasterLoad25_476770::TMasterLoad25_476770(int fd, void** tbl2, void** tbl3, int load)
+TMasterLoad25_476770::TMasterLoad25_476770(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TMasterLoadBase20(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620f40;
@@ -1230,7 +1230,7 @@ int C_vt620F40::Copy_4768E0(C_vt620F40* src)
 
 // 0x476900 — load the type-25 record (the type-20 load, retyped).
 MATCH_FUNC(0x476900)
-int C_vt620F40::Load_476900(int fd, void** tbl2, void** tbl3)
+int C_vt620F40::Load_476900(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
     Load_4749E0(fd, tbl2, tbl3);
     type = 25;
@@ -1501,7 +1501,7 @@ TMasterCopy60_476B30::TMasterCopy60_476B30(void* src, int copy) : TMasterCopyBas
 
 // 0x476BB0 — type-60 load ctor (vtable 0x621028).
 MATCH_FUNC(0x476BB0)
-TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, void** tbl2, void** tbl3, int load)
+TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TMasterLoadBase50(fd, tbl2, tbl3)
 {
     *(int*)this = 0x621028;
@@ -1547,7 +1547,7 @@ int C_vt621028::Copy_476D20(C_vt621028* src)
 
 // 0x476D90 — load the type-60 record after the base load.
 MATCH_FUNC(0x476D90)
-int C_vt621028::Load_476D90(int fd, void** tbl2, void** tbl3)
+int C_vt621028::Load_476D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
     Load_4750D0(fd, tbl2, tbl3);
     type_04 = 60;
@@ -1679,7 +1679,7 @@ TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBas
 
 // 0x4772F0 — type-30 load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x4772F0)
-TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, void** tbl2, void** tbl3, int load)
+TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TMasterLoadBase20(fd, tbl2, tbl3)
 {
     C_vt621110* self = (C_vt621110*)this;
@@ -1751,7 +1751,7 @@ int C_vt621110::Copy_4774C0(C_vt621110* src)
 }
 
 MATCH_FUNC(0x477570)
-int C_vt621110::Load_477570(int fd, void** tbl2, void** tbl3)
+int C_vt621110::Load_477570(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short a;
@@ -1767,8 +1767,8 @@ int C_vt621110::Load_477570(int fd, void** tbl2, void** tbl3)
     sub_4BE980(fd, (char*)&trail_options_D8, 1);
     sub_4BE980(fd, (char*)&trail_spacing_DC, 4);
     sub_4BE980(fd, (char*)&old_move_algorithm_E0, 1);
-    walk_graphic_C8 = a >= 0 ? (S4779C8*)tbl2[a] : 0;
-    run_graphic_CC = b >= 0 ? (S4779C8*)tbl2[b] : 0;
+    walk_graphic_C8 = a >= 0 ? (C_cluster_525610*)tbl2[a] : 0;
+    run_graphic_CC = b >= 0 ? (C_cluster_525610*)tbl2[b] : 0;
     if (g_6611fc >= 10.28f) {
         sub_4BE980(fd, (char*)&turn_radius_E4, 4);
         sub_4BE980(fd, (char*)&turn_radius_speed_E8, 4);
@@ -1804,8 +1804,8 @@ int C_vt621110::Read_4776E0(void* f, int a2, int a3, int a4)
     old_size_class_D4 = (char)c;
     old_move_algorithm_E0 = (char)e;
     trail_options_D8 = (char)d;
-    walk_graphic_C8 = a >= 0 ? (S4779C8*)tbl[a] : 0;
-    run_graphic_CC = b >= 0 ? (S4779C8*)tbl[b] : 0;
+    walk_graphic_C8 = a >= 0 ? (C_cluster_525610*)tbl[a] : 0;
+    run_graphic_CC = b >= 0 ? (C_cluster_525610*)tbl[b] : 0;
     turn_radius_E4 = 0;
     turn_radius_speed_E8 = 3.402823466e+38F;
     max_yaw_moving_EC = 3.402823466e+38F;
@@ -1862,7 +1862,7 @@ C_vt621200* C_vt621200::Ctor_477DA0(C_vt621200* src, int copy)
 // 0x477DF0 — type-10 load ctor (vtable 0x621200): Load_4781E0 (above)
 // when `load` is set.
 MATCH_FUNC(0x477DF0)
-C_vt621200* C_vt621200::Ctor_477DF0(int fd, void** tbl2, void** tbl3, int load)
+C_vt621200* C_vt621200::Ctor_477DF0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -2004,7 +2004,7 @@ extern float g_6611fc;
 #include "ui/C_vt621200.hpp"
 
 MATCH_FUNC(0x4781E0)
-int C_vt621200::Load_4781E0(int fd, void** tbl2, void** tbl3)
+int C_vt621200::Load_4781E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short len8;
@@ -2136,7 +2136,7 @@ int C_vt621200::Load_4781E0(int fd, void** tbl2, void** tbl3)
     dying_sound_48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
     train_sound_44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
     damage_sound_4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
-    standing_graphic_18 = (S4779C8*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
+    standing_graphic_18 = (C_cluster_525610*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
     standing_graphic2_1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
     dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
     undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
@@ -2172,8 +2172,8 @@ int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
     short ba0, ba1, ba2, bb1, bb2, bb3, bb4, bb5;
     short t90, cnt, e, e4, e5;
     short i;
-    void** tbl2 = (void**)a2;
-    void** tbl3 = (void**)a3;
+    C_cluster_525610** tbl2 = (C_cluster_525610**)a2;
+    C_cluster_51FB60** tbl3 = (C_cluster_51FB60**)a3;
 
     type = 10;
     id_10 = (short)a4;
@@ -2209,7 +2209,7 @@ int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
     occlusion_mode_a0 = (char)ba0;
     obstruction_type_a1 = (char)ba1;
     obstruction_class_a2 = (char)ba2;
-    standing_graphic_18 = (S4779C8*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
+    standing_graphic_18 = (C_cluster_525610*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
     standing_graphic2_1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
     dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
     undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;

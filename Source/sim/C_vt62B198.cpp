@@ -89,7 +89,7 @@ TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, int a2, int a3, int load)
 {
     *(int*)this = 0x62b198;
     if (load)
-        ((C_vt62B198*)this)->Load_597CE0(a1, (void**)a2, (void**)a3);
+        ((C_vt62B198*)this)->Load_597CE0(a1, (C_cluster_525610**)a2, (C_cluster_51FB60**)a3);
 }
 #endif
 

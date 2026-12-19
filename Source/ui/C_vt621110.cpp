@@ -111,7 +111,7 @@ int C_vt621110::InitTurning_4779C0()
     }
     if (!walk_graphic_C8)
         return 0;
-    int n = walk_graphic_C8->field_60;
+    int n = walk_graphic_C8->count_60;
     ((Vt620C7C*)this)->Vt_60((float)n * turn_speed_D0);
     max_yaw_moving_EC = max_yaw_stationary_F4;
     return 1;

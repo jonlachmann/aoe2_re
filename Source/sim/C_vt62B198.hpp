@@ -90,7 +90,7 @@ public:
     GPTR(char) f1b4;        // +0x1b4 (record with its id short at +0x72)
 
     int Copy_597BB0(C_vt62B198* src);
-    int Load_597CE0(int fd, void** tbl2, void** tbl3);
+    int Load_597CE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     int Read_597FC0(void* f, int a2, int a3, int a4);
     int Load_5981A0(int fd, void** tbl, int a3, int a4);
     void Init_598350();

@@ -166,7 +166,7 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
     }
     if (W5482B0()->game_state_29 == 0 && b44 == 1) {
         b44 = 0;
-        ((U5482B0*)unit_08)->SetGraphic_40(((int)(S4779C8*)((U5482B0*)unit_08)->master_08->standing_graphic_18));
+        ((U5482B0*)unit_08)->SetGraphic_40(((int)(C_cluster_525610*)((U5482B0*)unit_08)->master_08->standing_graphic_18));
         C_vt62B0A8* m = ((U5482B0*)unit_08)->master_08;
         for (int i = 0; i < 4; i++) {
             short id = m->f1d0[i];

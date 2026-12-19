@@ -52,7 +52,7 @@ void __cdecl sub_4BE980(int fd, char* buf, int n);
 extern float g_6611fc;
 
 MATCH_FUNC(0x597CE0)
-int C_vt62B198::Load_597CE0(int fd, void** tbl2, void** tbl3)
+int C_vt62B198::Load_597CE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
 {
 #ifdef MATCHED_NATIVE
     return 1;

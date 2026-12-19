@@ -242,7 +242,7 @@ void C_vt627094::Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, f
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
-    SetGraphic_52A380(((int)(S4779C8*)master_08->standing_graphic_18));
+    SetGraphic_52A380(((int)(C_cluster_525610*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
     if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
@@ -342,7 +342,7 @@ int C_vt627094::Init_526E10(C_vt621200* u, C_vt622368* o, float x, float y, floa
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
-    SetGraphic_52A380(((int)(S4779C8*)master_08->standing_graphic_18));
+    SetGraphic_52A380(((int)(C_cluster_525610*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
     if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
@@ -1373,7 +1373,7 @@ void C_vt627094::UpdateDamage_529870()
                             switch (((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_05) {
                             case 2:
                                 if (newIdx < 0 || ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[newIdx].field_05 != 2)
-                                    SetGraphic_52A380(((int)(S4779C8*)w->standing_graphic_18));
+                                    SetGraphic_52A380(((int)(C_cluster_525610*)w->standing_graphic_18));
                                 break;
                             case 0:
                             case 1:
@@ -1692,7 +1692,7 @@ MATCH_FUNC(0x52A380)
 void C_vt627094::SetGraphic_52A380(int g)
 {
     if (!g)
-        g = ((int)(S4779C8*)master_08->standing_graphic_18);
+        g = ((int)(C_cluster_525610*)master_08->standing_graphic_18);
     if ((int)sprite_10 != g) {
         old_sprite_14 = sprite_10;
         if (sprite_list_18)
@@ -1735,13 +1735,13 @@ public:
 };
 static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
 {
-    if (cur == ((int)(S4779C8*)from->standing_graphic_18))
-        return ((int)(S4779C8*)to->standing_graphic_18);
+    if (cur == ((int)(C_cluster_525610*)from->standing_graphic_18))
+        return ((int)(C_cluster_525610*)to->standing_graphic_18);
     if (cur == ((int)(void*)from->dying_graphic_20))
         return ((int)(void*)to->dying_graphic_20);
     if (cur == ((int)(void*)from->undead_graphic_24))
         return ((int)(void*)to->undead_graphic_24);
-    return ((int)(S4779C8*)to->standing_graphic_18);
+    return ((int)(C_cluster_525610*)to->standing_graphic_18);
 }
 // WIP (2 bytes short): the original loads field_08 into edx and copies it
 // to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
@@ -1869,7 +1869,7 @@ void C_vt627094::SetType_52A7A0(C_vt621200* t)
     if (tile_1c)
         Explore_F0(owner_0c, 0, -1, 0);
     g_66db74->Add_49B660(this);
-    SetGraphic_52A380(((int)(S4779C8*)t->standing_graphic_18));
+    SetGraphic_52A380(((int)(C_cluster_525610*)t->standing_graphic_18));
     hp_30 = t->hit_points_2a * frac;
     if (object_state_48 == 2)
         UpdateDamage_28();
@@ -1892,8 +1892,8 @@ void C_vt627094::Retype_52A8B0(C_vt621200* t)
     hp_30 = m;
     if (object_state_48 == 2)
         UpdateDamage_28();
-    if ((int)sprite_10 == ((int)(S4779C8*)master_08->standing_graphic_18))
-        g = ((int)(S4779C8*)t->standing_graphic_18);
+    if ((int)sprite_10 == ((int)(C_cluster_525610*)master_08->standing_graphic_18))
+        g = ((int)(C_cluster_525610*)t->standing_graphic_18);
     else if ((int)sprite_10 == ((int)(void*)master_08->dying_graphic_20))
         g = ((int)(void*)t->dying_graphic_20);
     else if ((int)sprite_10 == ((int)(void*)master_08->undead_graphic_24))

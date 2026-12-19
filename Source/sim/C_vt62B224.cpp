@@ -31,17 +31,17 @@ TLoad62B224_598F10::TLoad62B224_598F10(C_vt621200* src, int copy)
 // +4=0xF.
 class TBase62B224Load {
 public:
-    TBase62B224Load(int fd, void** tbl2, void** tbl3)
+    TBase62B224Load(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
         { ((C_vt621200*)this)->Ctor_477DF0(fd, tbl2, tbl3, 0); }
     ~TBase62B224Load();
 };
 TBase62B224Load::~TBase62B224Load() {}
 class TLoad62B224_598FB0 : public TBase62B224Load {
 public:
-    TLoad62B224_598FB0(int fd, void** tbl2, void** tbl3, int load);
+    TLoad62B224_598FB0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
 };
 MATCH_FUNC(0x598FB0)
-TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, void** tbl2, void** tbl3, int load)
+TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
     : TBase62B224Load(fd, tbl2, tbl3)
 {
     *(int*)this = 0x62b224;

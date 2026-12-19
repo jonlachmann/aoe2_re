@@ -247,7 +247,7 @@ int C_vt628D40::Value_547F20()
     S589AF0* t = (S589AF0*)task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == ((T628D40Unit*)actor_08)->kind_4c && (int)((T628D40Unit*)actor_08)->amount_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
-    return ((int)(S4779C8*)((T628D40Unit*)actor_08)->master_08->standing_graphic_18);
+    return ((int)(C_cluster_525610*)((T628D40Unit*)actor_08)->master_08->standing_graphic_18);
 }
 
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's

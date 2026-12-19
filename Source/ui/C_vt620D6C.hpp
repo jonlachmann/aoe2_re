@@ -35,7 +35,7 @@ public:
     };
 
     int Copy_4749B0(C_vt620D6C* src);
-    int Load_4749E0(int fd, void** tbl2, void** tbl3);
+    int Load_4749E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
     int Read_474A20(void* f, int a2, int a3, int a4);
     int Load_474A70(int fd, void** tbl, int a3, int a4);
     C_vt620D6C* Clone_474B90();
