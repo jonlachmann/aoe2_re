@@ -1250,6 +1250,24 @@ def view_defs(ws, name):
     return out
 
 
+COND = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b", re.M)
+
+
+def cond_stack(text, pos):
+    """The preprocessor conditional frames (start offsets) enclosing offset pos; #else/#elif open a new frame."""
+    st = []
+    for m in COND.finditer(text, 0, pos):
+        k = m.group(1)
+        if k in ("if", "ifdef", "ifndef"):
+            st.append(m.start())
+        elif k in ("else", "elif"):
+            if st:
+                st[-1] = m.start()
+        elif st:
+            st.pop()
+    return st
+
+
 def gptr_field(ws, db, cls, name):
     """Is CLASS's field NAME declared through GPTR(...) in its authoritative header (or a base's)?"""
     seen = 0
@@ -1723,7 +1741,8 @@ def op_fold(ws, a):
                         break
                 ev.append((st2, k.end(), "drop"))
         ev.sort(key=lambda e: (e[0], e[2] != "drop"))
-        has_inc = bool(re.search(r'#\s*include\s*"%s"' % re.escape(inc), cur)) or f == hdr
+        inc_at = [m_.start() for m_ in re.finditer(r'#\s*include\s*"%s"' % re.escape(inc), cur)]
+        has_inc = f == hdr
         out, pos = [], 0
         for x, y, kind in ev:
             if x < pos:
@@ -1736,9 +1755,13 @@ def op_fold(ws, a):
                 out += [pre, cls]
             else:
                 out.append(pre)
-                if not has_inc:
+                # an include reaches this point only from an enclosing (or no) #if region: a view in
+                # the native part after one in a guest-only `#ifndef MATCHED_NATIVE` part needs its own
+                here = cond_stack(cur, x)
+                if not has_inc and not any(here[:len(cond_stack(cur, i_))] == cond_stack(cur, i_)
+                                           for i_ in inc_at if i_ < x):
                     out.append('#include "%s"   // folded: %s\n' % (inc, ", ".join(a.views)))
-                    has_inc = True
+                    inc_at.append(x)
             pos = y
         out.append(cur[pos:])
         new = "".join(out)
