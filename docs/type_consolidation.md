@@ -677,3 +677,123 @@ exactly the views still to fold; folding the master record hierarchy and the pla
   renames (108 rows in unit_vtable.md) need the same split on the unit hierarchy.
 - C_vt61E328 split (combat level 0x170) and the player/owner views' real class (now unmapped or synthetic
   `Ow403250`): not attempted.
+
+## Cleanup batch 4: task record, master chain, player class, action target +0x14 (2026-12-19, branch types-clean4)
+
+Every Source commit gated (rename.py check / fold gate: full match.py [6723/6723], no WIP worse, check_calls 0
+MATCH mismatches, native compile of the changed TUs and their includers, build_matched 389/389).
+
+### The task record: S589AF0 (RGE task, 0x4C)
+
+- Canonical class: `sim/S589AF0.hpp` (ctor 0x589AF0, loaders 0x589B70/0x589D90, save 0x589F20; 0x58A350 news
+  0x4C). +0x34..+0x40 are `TWorldSprite*` and +0x44/+0x48 `C_cluster_51FB60*` (was `void*`): 0x589B70 resolves
+  them through the sprite and sound tables, 0x589F20 saves them as their +0x72 / +0x0C ids.
+- `TMasterActEntry` (the 8-byte partial of the master's +0xF8 list entry) is gone: the list items and
+  C_vt61D2C0::task_30 are `S589AF0*`.
+- Folded 27 task views (T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type,
+  T53FB30Type, T54B2B0Type, T543ED0Type, D403FC0, D61C71C, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj,
+  T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250,
+  E407A00, T628D40Target). Before the fold, from the binary: +0x24 is the float work range (D403FC0 read it with
+  4 `*(float*)&`; the 0x4073F0 ctor view T402AF0Move takes `float range` like N4073F0), +0x28 char, +0x14 short.
+- 11 sound views that only declared Play_51FF10 folded onto C_cluster_51FB60 first, so the task's sound fields
+  need no casts. Left: `E_409BD0` (inline `Match` body), `T51FF10` in sim/C_vt627094.hpp (folding it breaks
+  MATCH 0x556D50 and WIP 0x51A2E0 through the include; the master's GPTR(void) sounds go through it).
+- Sprite reads the views typed as int keep `((int)task->moveGfx_34)`: SetGraphic_52A380, the move-action ctors and
+  SetTask_40 take an int sprite. Retyping that API (and unifying `TWorldSprite` with the real sprite class
+  `C_cluster_525610`, 0x78 bytes, +0x72 id) is the next step for those casts.
+
+### The master record chain
+
+- One type-10 class: `S4781E0` renamed to `C_vt621200` (`ui/C_vt621200.hpp`, the class_map name, like the rest of
+  the chain) and the generated pad/vslot duplicate `types/ui/C_vt621200.h` deleted (its 3 users include the real
+  header). The chain C_vt621200 (10, 0xC4) -> C_vt620D6C (20) -> C_vt621110 (30) -> C_vt620C7C (40, 0x11C) ->
+  C_vt620E50 (50, 0x16C) -> C_vt62B198 (70, 0x1B8) -> C_vt62B0A8 (80, 0x214) already had headers; the masters are
+  not polymorphic in the source (explicit `vtbl` field), so `fold` maps the views by offset only.
+- Level per view = the deepest field it reads (the views are the pointees of the unit views' +0x08). Folded 79:
+  44 onto C_vt621200 (incl. `T627094Unit`, so C_vt627094::master_08 is now a `C_vt621200*`), 12 onto C_vt620C7C,
+  3 onto C_vt620E50, 2 onto C_vt62B198, 10 onto C_vt62B0A8 (and TObType, ...). Action code that reads deeper
+  levels does it through `((C_vt620C7C*)u->master_08)` etc.: these are real downcasts.
+- Byte signedness from the binary: the unit code reads C_vt621200 +0x30/+0x6D/+0x70/+0x90[3]/+0x94..+0x98/+0xA0/
+  +0xA1/+0xA2/+0xB1..+0xB3/+0xB5, C_vt620E50 +0x13C and C_vt62B0A8 +0x200/+0x20E[6] with movzx; they are
+  `unsigned char` now (every MATCH unchanged; the raw byte load/save calls cast to `char*`).
+- Left (12): Kind52F480, T53DAC0Master, SGSelMaster, T621518Master (polymorphic views of a non-polymorphic class),
+  M401930 (defined twice), TCfg405B70 (+0x158 int vs float min_range: the view's body passes it on as int),
+  T435AD0Type (use through a macro), CC40Master (+0x16C byte vs the Ent6[3] cost table), E5E2Kind (calls 0x40A430,
+  which no master class declares), T62AAE0XType (+0x200 char vs the movzx evidence elsewhere), TB5Proto (inline
+  body), SObjType98 (+0x53 char vs unsigned).
+
+### The player class
+
+- C_vt622368 (RGE_Player, header 0x1C00 incl. the tribe fields) is the fold target; C_vt62B5A0 (TRIBE_Player)
+  stays a separate, standalone class (no base) for now.
+- Folded 44 data-only owner views (the unit views' +0x0C: P405710, T407650Player, ..., S412C30Player, T53F670Player,
+  Info62A1AC). C_vt622368 declares the linker-folded `+0x04` getter `Get_48F970` (the views' F_/IsHuman_/Active_
+  48F970). +0xA2 stays `char`: MATCH 0x4AACE0 needs the signed load (Owner568DA0's unsigned view only compares).
+- collect.py no longer maps any player/owner view to the unit class (the batch-3 accessor rule plus these folds).
+- Left: 33 polymorphic player views (P401930, Ow403250, T627094Owner, T628B7CPlayer, ...): C_vt622368 has no
+  virtual slots in the source (`int vt_00`), so `fold` cannot map their slot calls. Needs the player slot table
+  (vtable 0x622368, as docs/unit_vtable.md does for units) and the vptr field replaced by declared virtuals. Data
+  views left: ViewWorld (layouts.json out of date for one member), T6205D0Player (+0x158 civ pointer vs
+  `int field_158`: one record, two views), O5AADPlr (Select_4AD860 param type), T52CF70Own (+0x94 pointer in a
+  pad), T53Plr / T62A544Owner (tribe fields past 0x102C: +0x1068, +0x16C5), S622368Owner (inside the header).
+
+### Action target +0x14
+
+C_vt61D2C0::target2_14 is `C_vt627094*` (any object), like +0x10: the base code 0x409B50 reads only its +0x04 id
+and calls slots +0xCC (AddWorker_52B400) / +0xD0 (Tick_52B420), both introduced by C_vt627094 (static object);
+it is relinked like +0x10 (0x529B40), and the callers store drop sites / resources from the generic object
+search 0x49A6F0. Target_409E20 / Target2_409E40 (world lookup by id) return `C_vt627094*`; SetTarget2_409B50 takes
+one; the 0x407460 move-to-object views (T547980Move, T5415A0Move, T53E9B0Move, T6288B8MoveObj) take a
+`C_vt627094*` target. C_vt628FE4.cpp includes app/C_vt61CE24.hpp natively too (derived-to-base conversion).
+
+### Unit views (batch 3's cast-heavy list)
+
+T628B7CUnit, T54B2B0Obj, T53FE60Obj folded onto C_vt61CE24, then `uncast C_vt61CE24 C_vt627094` (160 no-op casts;
+the folds' `((C_vt61CE24*)actor_08)` are mostly the old view casts renamed). Backed off: U403FC0 (WIP 0x404850
+190 -> 192, a real codegen change, not the C1 counter: a 0..56 enum scan does not move it), TlUnit62B214 (its
+casts are the polymorphic player view TlPlayer62B214, 48 of 101 uses), CC40Obj (calls 0x487E90, a missile method
+C_vt61CE24 does not declare). They pass the 1/3 rule once the player class is polymorphic.
+
+### Symbol-counter pads moved
+
+SymPad_556D50 (sim/C_cluster_456360.cpp) 20 -> 2 -> 20 -> 12 enumerators (each header change; local `a` kept at
+34 mod 64 with docs/matching.md's ralog recipe), C_scr_sed's 0x51A2E0 pad 11 -> 28 (9/10 or 26..29 give 91).
+
+### Tooling (Scripts/types/rename.py)
+
+- `fold`: a view field typed int where the canonical class has a pointer is read through `((int)x->f)` (writes
+  refused); a GPTR(T) field is cast through T* (`((int)(T*)x->f)`, `((V*)(T*)x->f)`): natively GuestPtr32<T>
+  converts only to T*.
+- `fold`: a dropped definition gets its own `#include` when the file's include sits in a `#if` region that does
+  not enclose it (native code after a guest-only `#ifndef MATCHED_NATIVE` block).
+- `check --commit`: renamed paths (`git status` "a -> b") are gated and committed.
+
+### Numbers (before = main 35702561, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5600 / 2770 | 5435 / 2689 |
+| unit-hierarchy views left (polymorphic) | 161 (93) | 158 (90) |
+| task views left | 28 (+ TMasterActEntry) | 1 (E_409BD0) |
+| master views (unit +0x08 pointees) left | 91 | 12 (4 polymorphic) |
+| player views (unit +0x0C pointees) left | 88 (35 polymorphic) | 40 (33 polymorphic) |
+| byte-offset casts (collect.py) | 1572 | 1572 |
+| pointer casts (token scan) | 18227 | 18303 |
+| `*(int*)&` | 114 | 114 |
+| header disagreements high / medium / low / info | 6 / 155 / 757 / 1564 | 6 / 155 / 757 / 1564 |
+| native function stubs (build_matched) | 2674 | 2670 |
+
+Pointer casts +76: the folds turn view-typed fields into canonical ones, so reads of deeper levels now cast
+(`((C_vt620C7C*)u->master_08)`, the polymorphic player views `((P403FC0*)u->owner_0c)`), and the task sprites keep
+`(int)`; the view-to-view casts they replace were already counted.
+
+### Left, and what needs a decision
+
+- The player class: make C_vt622368 polymorphic (slot table from vtable 0x622368, `vt_00` -> declared virtuals) so
+  the 33 polymorphic owner views fold; then split it at 0x102C and rebase C_vt62B5A0 (TRIBE_Player) on it.
+- The sprite API: SetGraphic_52A380 / SetTask_40 / the move-action ctors take `int`; they get a sprite pointer.
+  Retype them and unify `TWorldSprite` (forward-declared name) with `C_cluster_525610` (the 0x78 sprite class).
+- The master GPTR(void) graphics/sounds (+0x18..+0x24 are S4779C8/sprites, +0x40..+0x4C sounds): typing them needs
+  the sprite/sound class decision above; `T51FF10` folds once C_vt627094.hpp may include the sound header (0x556D50
+  / 0x51A2E0 pads).
+- Not attempted: the 22 unit slot disagreements (docs/unit_vtable.md, not regenerated) and the C_vt61E328 split.
