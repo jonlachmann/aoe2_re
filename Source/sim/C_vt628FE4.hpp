@@ -114,7 +114,7 @@ public:
     virtual void V_74();                              // +0x74
     virtual void b2_2(); virtual void b2_3();
     virtual void b3_0(); virtual void b3_1();
-    virtual void Set_88(int a, int b);                // +0x88
+    virtual void Set_88(int a, float b);                // +0x88
     virtual void AddAttr_8C(float amount, int a, int b); // +0x8C
     T628FE4_P4(b4)
     virtual void bx0(); virtual void bx1();

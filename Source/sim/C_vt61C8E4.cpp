@@ -239,7 +239,7 @@ public:
     virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
     virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31();
     virtual void u32(); virtual void u33();
-    virtual void V_88(short id, int a2);   // +0x88
+    virtual void V_88(short id, float a2);   // +0x88
     virtual void V_8C(float amount, int a2, int a3);  // +0x8C
     U4_403FC0(36) U4_403FC0(40) U4_403FC0(44) U4_403FC0(48) U4_403FC0(52)
     U4_403FC0(56) U4_403FC0(60) U4_403FC0(64) U4_403FC0(68) U4_403FC0(72)
