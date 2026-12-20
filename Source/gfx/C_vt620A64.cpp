@@ -4351,7 +4351,7 @@ int C_vt620A64::M_488930(int a, int b)
         }
         if (ORD->field_1c == 2) {
             int* fp1 = &ORD->kind_0c;
-            C_vt622368* player = (C_vt622368*)nearest_B8->owner_0c;
+            C_vt622368* player = nearest_B8->owner_0c;
             if (a == 1 && !player->M_4AB200(field_B4)) {
                 slot_31();
                 field_B4++;

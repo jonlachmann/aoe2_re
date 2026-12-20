@@ -3840,7 +3840,7 @@ S413Obj* C_vt61D890::Lookup_419790(int id)
         if (owner != 0) {
             S413World* world = owner->world_8c;
             if (world != 0)
-                return (S413Obj*)world->Get_5EA420(id);
+                return world->Get_5EA420(id);
         }
     }
     return 0;

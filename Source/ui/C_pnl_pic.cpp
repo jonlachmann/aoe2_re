@@ -446,7 +446,7 @@ void C_pnl_pic::FreePicture_4B83D0()
     {
         if (ownsPicture_208 != 0 && picture_210 != 0)
         {
-            ((C_cluster_4A9AE0*)picture_210)->Destroy_4A9CA0();
+            picture_210->Destroy_4A9CA0();
             sub_5F90B0(p);
         }
         picture_210 = 0;
@@ -538,7 +538,7 @@ void C_pnl_pic::Draw_4B8580()
             if (field_20c == 0)
             {
                 if (picture_210)
-                    ((C_cluster_4A9AE0*)picture_210)->Draw_4A9F30((TDrawArea*)render_area_20,
+                    picture_210->Draw_4A9F30((TDrawArea*)render_area_20,
                         x_0c + field_230, y_10 + field_234, 0, 0);
             }
             else if (field_20c == 1)

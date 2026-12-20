@@ -3045,7 +3045,7 @@ void C_vt62C9CC::AutoTeams_5CF810()
         Set_5CF950(i, 1);
     int team = 2;
     for (int p = 1; p < n; p++) {
-        C_vt622368* a = (C_vt622368*)players_4c[p];
+        C_vt622368* a = players_4c[p];
         if (!a)
             continue;
         if (Get_5CF980(p) > 1)
@@ -3054,7 +3054,7 @@ void C_vt62C9CC::AutoTeams_5CF810()
             continue;
         int cnt = 0;
         for (i = 1; i < n; i++) {
-            C_vt622368* b = (C_vt622368*)players_4c[i];
+            C_vt622368* b = players_4c[i];
             if (!b || p == i)
                 continue;
             if (Get_5CF980(i) > 1)

@@ -862,7 +862,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
     int edge;
     unsigned int r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
-        C_vt622368* p = (C_vt622368*)g_6645c4->world_41C->players_4c[player];
+        C_vt622368* p = g_6645c4->world_41C->players_4c[player];
         if (p) {
             Colors_5B0DB0(p->field_158->type_04, &fill, &edge);
             int c;
@@ -1187,7 +1187,7 @@ int C_vt62C064::BuildLegend_5AF540()
     for (c = 0; c < cols_1d8; c++) {
         for (int p = 1; p < lastPlayer_1c8; p++) {
             S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
-            C_vt622368* pl = (C_vt622368*)T5AF080W()->players_4c[p];
+            C_vt622368* pl = T5AF080W()->players_4c[p];
             for (int k = 0; k < r->count_28; k++) {
                 S5B0800* e = r->items_2c[k];
                 if (e != 0) {
@@ -2047,7 +2047,7 @@ void C_vt62C064::PlaceNames_5B0C30()
         char name[128];
         civ[0] = 0;
         name[0] = 0;
-        C_vt622368* p = (C_vt622368*)g_6645c4->world_41C->players_4c[i];
+        C_vt622368* p = g_6645c4->world_41C->players_4c[i];
         if (p) {
             g_6645c4->GetMessageText_028(0x69, p->b155, 0, (int)civ, 0x80);
             strcpy(name, p->str_98);

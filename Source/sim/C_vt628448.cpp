@@ -84,7 +84,7 @@ void C_vt628448::SetState_540820(unsigned char s)
         break;
     }
     case 6:
-        ((C_vt627844*)actor_08)->Slot_338((C_vt61CE24*)target_10, (C_vt61CE24*)actor_08);
+        ((C_vt627844*)actor_08)->Slot_338((C_vt61CE24*)target_10, actor_08);
         SetState_4015F0(1);
         actor_08->OrderTaskMode1_408330((C_vt61CE24*)target_10, ((C_vt61CE24*)target_10)->world_x_38, ((C_vt61CE24*)target_10)->world_y_3c, ((C_vt61CE24*)target_10)->world_z_40);
         break;

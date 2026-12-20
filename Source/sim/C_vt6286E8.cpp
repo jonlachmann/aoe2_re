@@ -371,7 +371,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             timer_2C = -3.0f;
         else
             timer_2C = 0;
-        ((C_vt6286E8*)this)->Release_5429A0(0);
+        this->Release_5429A0(0);
         if (task_30->gatherType_30 == 1)
             ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)

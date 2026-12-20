@@ -255,7 +255,7 @@ class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58EA60World, T58EF30World
 // The trigger loop is a do/while (no rotation, `any` kept in bl); the two
 // GetStr chains go through an inline world getter (cross-jump point).
-static inline C_vt62D238* W_58EF30() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W_58EF30() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x58EF30)
 void C_vt62AC80::M_58EF30(int mode)
 {

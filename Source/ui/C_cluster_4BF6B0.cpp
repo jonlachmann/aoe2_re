@@ -167,7 +167,7 @@ char C_cluster_4BF6B0::AddChild_4BF410(C_cluster_4BF6B0* obj)
         return 0;
     GridLink4BF6B0* l = (GridLink4BF6B0*)sub_5F8FF0(1, 8);
     l->next = children;
-    l->obj = (C_cluster_4BF6B0*)obj;
+    l->obj = obj;
     children = l;
     return 1;
 }
@@ -181,7 +181,7 @@ char C_cluster_4BF6B0::Remove_4BF450(C_cluster_4BF6B0* obj)
     GridLink4BF6B0* n = children;
     if (n)
     {
-        if (n->obj == (C_cluster_4BF6B0*)obj)
+        if (n->obj == obj)
         {
             gone = children;
             children = gone->next;
@@ -193,7 +193,7 @@ char C_cluster_4BF6B0::Remove_4BF450(C_cluster_4BF6B0* obj)
                 return 0;
             for (;;)
             {
-                if ((*pp)->obj == (C_cluster_4BF6B0*)obj)
+                if ((*pp)->obj == obj)
                 {
                     gone = *pp;
                     *pp = gone->next;

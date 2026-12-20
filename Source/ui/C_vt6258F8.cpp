@@ -968,7 +968,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                 RefreshPlayers_4FAB10();
             }
             StopCountdown_4F6B70(1);
-            ((C_pnl_btn*)tech_tree_btn_d2c)->SetDisabled_4AF980(ready_d34);
+            tech_tree_btn_d2c->SetDisabled_4AF980(ready_d34);
             if (g_664520->IsHost_42D490()) {
                 ((C_pnl_btn*)settings_btn_a10)->SetDisabled_4AF980(ready_d34);
                 ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(ready_d34 == 0);
@@ -2672,7 +2672,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         return;
     if (!slot_65(this, &reset_btn_d30, 0x2660, 0, 0x2a4, 0x34, 0x64, 0x1a, 0, 0, 0))
         return;
-    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)reset_btn_d30, 0x7647, -1);
+    ((C_vt622060*)this)->M_4A6520(reset_btn_d30, 0x7647, -1);
     if (!slot_74((int)this, (int)&info_text_a14, (int)ADDR(0x662be0), 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
         return;
     info_text_a14->SetFrame_4BBBD0(0, bevel_colors_328[5]);

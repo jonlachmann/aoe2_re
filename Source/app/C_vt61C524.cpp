@@ -125,20 +125,20 @@ T_4012F0::T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, 
     if (!a5)
     {
         C_vt620E50* m = this->unit_08->master_08;
-        if (((int)(C_cluster_525610*)m->run_graphic_CC))
-            this->field_40 = ((int)(C_cluster_525610*)m->run_graphic_CC);
+        if (((int)m->run_graphic_CC))
+            this->field_40 = ((int)m->run_graphic_CC);
         else
-            this->field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
+            this->field_40 = ((int)m->walk_graphic_C8);
     }
     if (!a6)
     {
         C_vt620E50* m = this->unit_08->master_08;
-        this->field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
+        this->field_44 = ((int)m->attack_graphic_11c);
     }
     if (!a7)
     {
         C_vt620E50* m = this->unit_08->master_08;
-        this->field_48 = ((int)(C_cluster_525610*)m->standing_graphic_18);
+        this->field_48 = ((int)m->standing_graphic_18);
     }
     if (a8 == 0.0f)
     {
@@ -236,20 +236,20 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
     if (!a3)
     {
         C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
-        if (((int)(C_cluster_525610*)m->run_graphic_CC))
-            this->field_40 = ((int)(C_cluster_525610*)m->run_graphic_CC);
+        if (((int)m->run_graphic_CC))
+            this->field_40 = ((int)m->run_graphic_CC);
         else
-            this->field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
+            this->field_40 = ((int)m->walk_graphic_C8);
     }
     if (!a4)
     {
         C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
-        this->field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
+        this->field_44 = ((int)m->attack_graphic_11c);
     }
     if (!a5)
     {
         C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
-        this->field_48 = ((int)(C_cluster_525610*)m->standing_graphic_18);
+        this->field_48 = ((int)m->standing_graphic_18);
     }
     if (a6 == 0.0f)
     {
@@ -588,7 +588,7 @@ char C_vt61C71C::Update_403250()
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 struct Z403490 { char pad_00[0x660]; C_cluster_51FB60* field_660; };
-struct W403490 { char pad_00[0x3c]; Z403490* field_3c; };
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class U403490 {
 public:
@@ -788,8 +788,8 @@ int C_vt61C71C::Complete_403490()
     {
         int x, y;
         if (((O403490*)target_10)->master_08->type_04 == 0x50 && ((U403490*)actor_08)->M_52C240(&y, &x) &&
-            ((W403490*)((U403490*)actor_08)->owner_0c->world_8c)->field_3c->field_660 != 0)
-            ((W403490*)((U403490*)actor_08)->owner_0c->world_8c)->field_3c->field_660->Play_51FF10(1, y, x, -1, -1);
+            ((Z403490*)((C_vt62D238*)((U403490*)actor_08)->owner_0c->world_8c)->sounds_3c)->field_660 != 0)
+            ((Z403490*)((C_vt62D238*)((U403490*)actor_08)->owner_0c->world_8c)->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
         if (((O403490*)target_10)->owner_0c->player_id == 0)
             ((O403490*)target_10)->V_4C(((U403490*)actor_08)->owner_0c);
         if (!field_3c)

@@ -184,7 +184,7 @@ C_vt627094_526980::~C_vt627094_526980()
         t->objects_24 = 0;
     }
     if (t->group_id_78 != -1) {
-        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        C_vt62D238* w = g_6645c4->world_41C;
         T627094Group* g = ((T627094Group*)w->FindEffect_5EB0F0(t->group_id_78));
         if (g)
             g->Remove_46BE70(t->id_04);
@@ -384,12 +384,12 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
     int t1, t2, t3;
     type_4e = 10;
     sub_4BE980(fd, &player, 1);
-    owner_0c = (C_vt622368*)w->players_4c[player];
+    owner_0c = w->players_4c[player];
     sub_4BE980(fd, &id, 2);
     master_08 = (C_vt621200*)((T627094Gfx**)owner_0c->masters_74)[id];
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
-        sprite_10 = (C_cluster_525610*)w->sprites_44[id];
+        sprite_10 = w->sprites_44[id];
     else
         sprite_10 = 0;
     old_sprite_14 = 0;
@@ -1224,7 +1224,7 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
         return;
     int frame;
     if (sprite_list_18) {
-        frame = ((T5294D0Sprite*)sprite_list_18)->SetFacing((C_cluster_525610*)sprite_10, facet_35);
+        frame = ((T5294D0Sprite*)sprite_list_18)->SetFacing(sprite_10, facet_35);
     } else {
         frame = 0;
         sprite_10->Frame_525A40(facet_35, 0, &frame);
@@ -2073,7 +2073,7 @@ int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
     if (!sprite_10)
         return 0;
     if (sprite_list_18)
-        return ((T627094bSprite*)sprite_list_18)->Box_41AB80(x0, y0, x1, y1, (C_cluster_525610*)sprite_10, facet_35);
+        return ((T627094bSprite*)sprite_list_18)->Box_41AB80(x0, y0, x1, y1, sprite_10, facet_35);
     return ((C_cluster_499BC0*)sprite_10)->Box_526160(x0, y0, x1, y1, facet_35, 0);
 #endif
 }
@@ -2374,7 +2374,7 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
     if (sprite_10) {
         short frame;
         if (sprite_list_18)
-            frame = ((T627094bSprite*)sprite_list_18)->Frame((C_cluster_525610*)sprite_10);
+            frame = ((T627094bSprite*)sprite_list_18)->Frame(sprite_10);
         else
             frame = 0;
         short dx = x - screen_x_offset_28 - ox;
@@ -2410,7 +2410,7 @@ char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short
 {
     if (sprite_10) {
         if (sprite_list_18) {
-            ((T627094bSprite*)sprite_list_18)->SetFacing((C_cluster_525610*)sprite_10, facet_35);
+            ((T627094bSprite*)sprite_list_18)->SetFacing(sprite_10, facet_35);
         } else {
             int frame = 0;
             sprite_10->Frame_525A40(facet_35, 0, &frame);

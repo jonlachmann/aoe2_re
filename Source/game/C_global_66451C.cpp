@@ -482,7 +482,6 @@ public:
 };
 class T426740Q2 { public: void Tick_439F40(unsigned int t); };
 class T426740Panel { public: void ShowPause_4DB790(int a, int b); };
-struct T426740Opt { char pad[0x29]; char byte_29; };
 extern unsigned long g_665354;
 extern unsigned long g_772a80;
 extern int g_75ff38;
@@ -662,7 +661,7 @@ int S426740::StartTurn_426740(unsigned int arg)
         field_15f8->M_438820();
         if (field_2070 && !field_206c && field_10c8 > 7
             && (now2 - field_2070 > 60000 || flag) && !g_75ff38) {
-            if (!g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C && !((T426740Opt*)g_6645c4->world_41C)->byte_29) {
+            if (!g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C && !g_6645c4->world_41C->game_state_29) {
                 T426740Panel* w = (T426740Panel*)g_6645c4->field_149c;
                 if (w && !field_4764) {
                     field_4764 = 1;
@@ -1225,8 +1224,8 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
             playerTurn_203c[me_10e0] = turn_10c8;
             T426740Pkt pkt;
             if (turn_10c8 > 6) {
-                pkt.a = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438880();
-                pkt.b = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438C00();
+                pkt.a = ((T426740Q*)turnTiming_15f8)->M_438880();
+                pkt.b = ((T426740Q*)turnTiming_15f8)->M_438C00();
                 field_47c0 = 0;
                 for (int i = 0; i < 20; i++)
                     field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
@@ -1235,7 +1234,7 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
                 if (field_20f4 == 0)
-                    ((T426740Q*)(S438120*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
+                    ((T426740Q*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_772a80 = timeGetTime();
             pkt.type = 0x44;
@@ -1290,8 +1289,8 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
             playerTurn_203c[me_10e0] = turn_10c8;
             T426740Pkt pkt;
             if (turn_10c8 > 6) {
-                pkt.a = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438880();
-                pkt.b = ((T426740Q*)(S438120*)turnTiming_15f8)->M_438C00();
+                pkt.a = ((T426740Q*)turnTiming_15f8)->M_438880();
+                pkt.b = ((T426740Q*)turnTiming_15f8)->M_438C00();
                 field_47c0 = 0;
                 for (int i = 0; i < 20; i++)
                     field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
@@ -1300,7 +1299,7 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
                 if (field_20f4 == 0)
-                    ((T426740Q*)(S438120*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
+                    ((T426740Q*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_772a80 = timeGetTime();
             pkt.type = 0x44;
@@ -1403,7 +1402,6 @@ public:
 extern int g_75ff38;
 extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
-struct T4284B0Opt { char pad_0[0x29]; char byte_29; };
 typedef void (__cdecl *Log2Fn_4284B0)(int h, const char* s);
 typedef void (__cdecl *Log4Fn_4284B0)(int h, const char* s, int a, int b);
 typedef void (__cdecl *Log5Fn_4284B0)(int h, int lvl, const char* s, int a, int b);
@@ -1425,7 +1423,7 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
         if (data[0xc] && !closeDlg_206c && turn_10c8 > 7) {
             void* scr;
             if (!g_75ff38 && (me = GetMe_42D470(), !g_6645c4->array_1095[me]) && g_6645c4->world_41C
-                && !((T4284B0Opt*)g_6645c4->world_41C)->byte_29 && (scr = (void*)g_6645c4->field_149c) != 0
+                && !g_6645c4->world_41C->game_state_29 && (scr = (void*)g_6645c4->field_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
                 g_6645c4->UnregisterPanels_5B1560(0);
@@ -1944,7 +1942,7 @@ void C_global_66451C::SetSelfId_429650()
             ((Log2Fn_427550)sub_4378C0)(g_669558, "Match! - ID set.");
             me_10e0 = i;
             PostToWindow_428470(0x17c1, i);
-            ((T429650Lobby*)(S434530*)lobby_15f0)->SatisfyLaunchCriteria_434460(1);
+            ((T429650Lobby*)lobby_15f0)->SatisfyLaunchCriteria_434460(1);
             return;
         }
     }
@@ -2374,7 +2372,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     if (!multiplayer_10e4) {
         if (g_6645c4->CurrentPlayer_41F840()
             && msg.flags[((P42A6E0*)g_6645c4->CurrentPlayer_41F840())->id_9c] == 'Y') {
-            ((T42A6E0Log*)(S422D50*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
+            ((T42A6E0Log*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;
         }
@@ -2382,7 +2380,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
             return 0;
     }
     if (msg.flags[me_10e0] == 'Y') {
-        ((T42A6E0Log*)(S422D50*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
+        ((T42A6E0Log*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
         ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat add: %s", text);
     }
     msg.len = strlen(text) > 0xff ? 0xff : strlen(text);
@@ -2453,7 +2451,7 @@ void C_global_66451C::M_42A9F0()
     t = cmdTurnOffset_1e70 + turn_10c8;
     TxMessage_42BAF0(0, 0x51, (int)&t, 4, 0);
     m.a = (char)turnTiming_15f8->M_438880();
-    m.b = (char)((S438C00*)(S438120*)turnTiming_15f8)->M_438C00();
+    m.b = (char)((S438C00*)turnTiming_15f8)->M_438C00();
     m.turn = cmdTurnOffset_1e70 + turn_10c8 + 1;
     m.id = 0x44;
     TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
@@ -3978,7 +3976,7 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
     for (unsigned int i = 1; i <= count_12d8; i++)
         time_34fc[i] = timeGetTime();
     dp = 0;
-    int r = ((C_lobby_433550*)(S434530*)lobby_15f0)->Connect_433890(&dp);
+    int r = ((C_lobby_433550*)lobby_15f0)->Connect_433890(&dp);
     ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby check returns %d", r);
     if (r == 0xff)
         return -1;
@@ -3989,20 +3987,20 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
             ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "!glpIDC");
             return 0;
         }
-        r = (unsigned char)((C_lobby_433550*)(S434530*)lobby_15f0)->GetSettings_433EA0(desc);
+        r = (unsigned char)((C_lobby_433550*)lobby_15f0)->GetSettings_433EA0(desc);
         if (r)
             ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Get_sess_info returns %d", r);
         GetCaps_42F7A0();
         multiplayer_10e4 = 1;
         GetSessionDesc_42F6E0();
-        ((C_lobby_433550*)(S434530*)lobby_15f0)->Get_433E70((int*)&name, (int*)&formal);
+        ((C_lobby_433550*)lobby_15f0)->Get_433E70((int*)&name, (int*)&formal);
         SetMyName_42E2F0(name);
         M_42E2C0(formal);
         ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby name passed is %s", (int)name);
         ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby formal name passed is %s", (int)formal);
         programState_1e38 = 3;
         AddSelfPlayer_42EB70();
-        isHost_1c = ((C_lobby_433550*)(S434530*)lobby_15f0)->IsHost_433E50();
+        isHost_1c = ((C_lobby_433550*)lobby_15f0)->IsHost_433E50();
         if (isHost_1c) {
             for (int k = 0; k < 10; k++)
                 savedPos_2014[k] = 0xe;
@@ -4020,7 +4018,7 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
         UpdateAllPlayers_42F0E0();
     }
     this->field_1310 = r;
-    ((C_lobby_433550*)(S434530*)lobby_15f0)->RequestPresets_434570();
+    ((C_lobby_433550*)lobby_15f0)->RequestPresets_434570();
     return r;
 }
 #endif
@@ -5259,7 +5257,7 @@ int C_global_66451C::SendZoneMessage_42FC30(void* data, unsigned int len)
     }
     ((Log2Fn_42FC30)sub_4378C0)(g_669558, "Sending zone message.");
     ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Sending zone message.");
-    long hr = ((T42FC30Lobby*)(S434530*)lobby_15f0)->Send_434640(data, len,
+    long hr = ((T42FC30Lobby*)lobby_15f0)->Send_434640(data, len,
         *(TCommGuid*)(g_6645c4->field_24 + 0x910));
     if (!hr)
         return 1;
@@ -6417,10 +6415,10 @@ void C_global_66451C::M_4321B0()
     int oos = syncCheck_15fc->field_30;
     ((Log8Fn_4321B0)sub_4378C0)(log_160c, 7,
         "SaveGameChecksum: %ld, Me: %ld, oosWorldTime: %d, IsPlayerOutOfSync: %d, world_time %ld",
-        saveChecksum_20f8, me_10e0, oos, ((T43A0C0*)(Sc439CB0*)syncCheck_15fc)->Compare_43A0C0(me_10e0, oos), w->world_time_10);
+        saveChecksum_20f8, me_10e0, oos, ((T43A0C0*)syncCheck_15fc)->Compare_43A0C0(me_10e0, oos), w->world_time_10);
     oos = syncCheck_15fc->field_30;
     w = g_6645c4->world_41C;
-    saveChecksum_20f8 += ((T43A0C0*)(Sc439CB0*)syncCheck_15fc)->Compare_43A0C0(me_10e0, oos) + w->world_time_10;
+    saveChecksum_20f8 += ((T43A0C0*)syncCheck_15fc)->Compare_43A0C0(me_10e0, oos) + w->world_time_10;
     MakeSaveName_426F50(path, g_6645c4->GetStringStatic_020(0x26e3), 1);
     if (g_6645c4->world_41C->Save_0f0(path, 2, 0))
     {
@@ -6497,7 +6495,7 @@ class T422D70 { public: int GetChatTo_422D70(int i); };
 static inline C_vt622368* Player_432470(int i)
 {
     C_vt62D238* w = g_6645c4->world_41C;
-    return (C_vt622368*)w->players_4c[g_6645c4->Get_422210(i)];
+    return w->players_4c[g_6645c4->Get_422210(i)];
 }
 
 // 0x432470 — fill the multiplayer save header: own name/checksum, one 0xA0

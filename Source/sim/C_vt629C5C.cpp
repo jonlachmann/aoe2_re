@@ -2329,13 +2329,13 @@ void C_vt629C5C::Scan_577D20()
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < list_118.count; i++) {
-        T577D20Obj* o = ((T577D20Obj*)((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->GetObject_5EA420(list_118.At(i)));
+        T577D20Obj* o = ((T577D20Obj*)((T577D20Player*)player_f4)->world_5278->objects_8c->GetObject_5EA420(list_118.At(i)));
         if (o && o->Owner_52BDA0() && o->type_8->cls_16 == 0x12 && M_581510(o->id_4)
             && !FindGroup_5800B0(o->id_4)) {
             int id = o->id_4;
             if (id == -1)
                 return;
-            T577D20Site* s = ((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->sites_1658.Find_5671F0(id);
+            T577D20Site* s = ((T577D20Player*)player_f4)->sites_1658.Find_5671F0(id);
             if (!s)
                 return;
             T629C5CGroup* g = NewGroup_57FC20(1);
@@ -2361,7 +2361,7 @@ void C_vt629C5C::Scan_577E20()
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < list_118.count; i++) {
-        T577D20Obj* o = ((T577D20Obj*)((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->GetObject_5EA420(list_118.At(i)));
+        T577D20Obj* o = ((T577D20Obj*)((T577D20Player*)player_f4)->world_5278->objects_8c->GetObject_5EA420(list_118.At(i)));
         if (o && o->Owner_52BDA0() && o->type_8->cls_16 == 0x2b && M_581510(o->id_4)
             && !FindGroup_5800B0(o->id_4)) {
             int id = o->id_4;
@@ -3215,7 +3215,7 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
                 else if (player_f4->info_f0->clock_8c->Difficulty_5EA3A0() == 4)
                     Sn(104)--;
                 else
-                    ((C_vt629C5C*)((char*)(C_vt629C5C_Owner*)player_f4 + 0x40e4))->M_580680(3);
+                    ((C_vt629C5C*)((char*)player_f4 + 0x40e4))->M_580680(3);
             }
         }
         fefc[Own579AF0(att)->id_9c]++;
@@ -4008,7 +4008,7 @@ int C_vt629C5C::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned
         list_cc8.AddUnique(id);
         if (n->Type_48F970() == 0x114)
             fd30 = 1;
-        ((T57C4D0Retask*)(T629C5CRetask*)player_f4->retask_5278)
+        ((T57C4D0Retask*)player_f4->retask_5278)
             ->Build_158(id, n->Type_48F970(), n->X_40A0E0(), n->Y_40A0F0(), node->Id_47DA00());
         if (n)
             n->Delete_00(1);
@@ -4209,11 +4209,11 @@ found:
     }
     rec->f8 = v;
     rec->fc = 0;
-    ((T57CCA0Retask*)(T629C5CRetask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_c->id_9c, a, b);
+    ((T57CCA0Retask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_c->id_9c, a, b);
     if (o->type_8->id_10 == 0x30)
         Send_580E70(id, ((int*)((char*)this + 0x1a8))[204] - 1, target);
     if (o->type_8->id_10 == 0x32)
-        ((T629C5CList*)((char*)(C_vt629C5C_Owner*)player_f4 + 0x1748))->AddUnique(o->id_4);
+        ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_4);
 #endif
     return 1;
 }

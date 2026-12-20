@@ -171,7 +171,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
                 if (((VisGrid*)a1->owner_c->visible_88)->Get_5DDB50(x, y) == 0xf) {
                     T53Tile* cell = &map->rows_8e8c[y][x];
                     for (int k = 0; k < cell->count_d; k++) {
-                        T53Obj* obj = (T53Obj*)cell->objs_14[k];
+                        T53Obj* obj = cell->objs_14[k];
                         if (obj->type_8->id_10 != 0x252)
                             continue;
                         if (obj->owner_c->player_id != 0)

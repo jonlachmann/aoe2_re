@@ -496,7 +496,7 @@ int C_vt6203EC::CanContinue_45C4E0()
             int a = g_6645c4->Get_422210(i);
             if (a <= 0 || a >= g_6645c4->world_41C->player_count_48)
                 continue;
-            C_vt622368* pa = (C_vt622368*)g_6645c4->world_41C->players_4c[a];
+            C_vt622368* pa = g_6645c4->world_41C->players_4c[a];
             if (!pa)
                 continue;
             for (int j = 1; j < 9; j++) {
@@ -505,7 +505,7 @@ int C_vt6203EC::CanContinue_45C4E0()
                 int b = g_6645c4->Get_422210(j);
                 if (b <= 0 || a == b || b >= g_6645c4->world_41C->player_count_48)
                     continue;
-                C_vt622368* pb = (C_vt622368*)g_6645c4->world_41C->players_4c[b];
+                C_vt622368* pb = g_6645c4->world_41C->players_4c[b];
                 if (!pb)
                     continue;
                 if (!pa->IsSelf_4AAEE0(b) || !pb->IsSelf_4AAEE0(a) || !pa->b154 || !pb->b154)
@@ -639,7 +639,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             C_vt62D238* world = g_6645c4->world_41C;
             if (idx >= world->player_count_48)
                 continue;
-            C_vt622368* rec = (C_vt622368*)world->players_4c[idx];
+            C_vt622368* rec = world->players_4c[idx];
             if (!rec)
                 continue;
             for (int j = 1; j < 9; j++) {
@@ -651,7 +651,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
                 C_vt62D238* w2 = g_6645c4->world_41C;
                 if (other >= w2->player_count_48)
                     continue;
-                C_vt622368* rec2 = (C_vt622368*)w2->players_4c[other];
+                C_vt622368* rec2 = w2->players_4c[other];
                 if (!rec2)
                     continue;
                 if (!rec->IsSelf_4AAEE0(other) || !rec2->IsSelf_4AAEE0(idx)

@@ -87,7 +87,7 @@ public:
     virtual unsigned char Load_0e4(char* name, int mode);  // +0xE4 load a saved game (0x5B84F0)
     virtual void Start_0e8();
     virtual unsigned char Start_0ec(void* setup, int a2);  // +0xEC new world from a setup block (0x5E5A00)
-    virtual char Save_0f0(char* path, int a2, int a3); // +0xF0 save game (0x4321B0)
+    virtual unsigned char Save_0f0(char* path, int a2, int a3); // +0xF0 save game (0x4321B0; callers zero-extend)
     virtual void Save_0f4(char* name);         // +0xF4 0x5E7250 save to a file
     virtual void Save_0f8(int fd);             // +0xF8 0x5E7060
     virtual char Save_0fc(char* name);         // +0xFC save to <save dir><name> (0x5E7290)

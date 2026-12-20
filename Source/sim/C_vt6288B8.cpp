@@ -122,7 +122,7 @@ C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, S589AF0* a2, float a3, float a4, flo
     // reorders `this` stores freely; source order only steers it).
     ((C_vt61C524*)this)->Init_409600(a1, 1);
     this->f44 = 0;
-    this->task_30 = (S589AF0*)(a2);
+    this->task_30 = (a2);
     *(void**)this = &g_vt_6288B8f;
     this->actionType_04 = 0x6e;
     this->w4c = 0;

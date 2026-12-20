@@ -118,7 +118,7 @@ MATCH_FUNC(0x403EF0)
 C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)(a2);
+    this->task_30 = (a2);
     *(void**)this = &g_vt_61C8E4f;
     this->actionType_04 = 5;
     this->targetX_20 = a3;
@@ -354,7 +354,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         return;
     case 0xb: case 0xf: case 0xf2: {
         timer_2C = 0;
-        N4073F0* a = new N4073F0((C_vt61CE24*)actor_08, targetX_20, targetY_24, targetZ_28,
+        N4073F0* a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28,
                                  task_30->workRange_24, M_4053A0());
         if (!a) {
             SetState_4015F0(0xd);
@@ -376,7 +376,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         targetZ_28 = t->z_40;
         N4073F0* a;
         if (field_44 == 1 || g_6645c4->field_9DC) {
-            a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
+            a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
         } else {
             C_vt620C7C* m = t->master_08;
             int x0 = (int)(targetX_20 - m->radius_x_34);
@@ -393,7 +393,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             }
             field_50 = (unsigned char)x;
             field_51 = (unsigned char)y;
-            a = new N4073F0((C_vt61CE24*)actor_08, (float)x, (float)y, targetZ_28,
+            a = new N4073F0(actor_08, (float)x, (float)y, targetZ_28,
                             task_30->workRange_24, M_4053A0());
         }
         if (!a) {
@@ -444,7 +444,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                N4073F0* a = (N4073F0*)new N407460((C_vt61CE24*)actor_08, (int)target2_14, task_30->workRange_24, M_4053A0());
+                N4073F0* a = (N4073F0*)new N407460(actor_08, (int)target2_14, task_30->workRange_24, M_4053A0());
                 if (!a) {
                     SetState_4015F0(0xd);
                     return;
@@ -822,7 +822,7 @@ public:
 MATCH_FUNC(0x4053A0)
 int C_vt61C8E4::M_4053A0()
 {
-    S589AF0* node = (S589AF0*)this->task_30;
+    S589AF0* node = this->task_30;
     unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
@@ -849,7 +849,7 @@ public:
 MATCH_FUNC(0x4053F0)
 int C_vt61C8E4::M_4053F0()
 {
-    S589AF0* node = (S589AF0*)this->task_30;
+    S589AF0* node = this->task_30;
     unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {

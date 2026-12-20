@@ -1214,7 +1214,7 @@ struct Own55D580 {
 };
 struct Player55D580 { char pad_00[0xf0]; Own55D580* own_f0; };
 #ifndef MATCHED_NATIVE
-static inline C_vt62D238* W55D580() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W55D580() { return g_6645c4->world_41C; }
 #endif
 class V55D580 : public C_cluster_55FA40 {
 public:
@@ -2977,7 +2977,7 @@ fail0:
     }
 
     unsigned int budget;
-    budget = ((World55FA40*)player_100->f0f0->world_8c)->budget_118;
+    budget = player_100->f0f0->world_8c->budget_118;
     int rnd;
     int bestX, bestY, best;
     int x, y;
@@ -5385,7 +5385,7 @@ public:
 };
 struct Sim5677B0 { void Note_58E080(Obj5677B0* o); };
 #ifndef MATCHED_NATIVE
-static inline C_vt62D238* W5677B0() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W5677B0() { return g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, int other)
@@ -5876,7 +5876,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 continue;
             if (o->info_c->b_a2 == 2)
                 continue;
-            if (((Owner5278_568DA0*)(Ctx55FA40*)player_100->ctx_5278)->Ally_1C(o->info_c->player_id) == 1)
+            if (((Owner5278_568DA0*)player_100->ctx_5278)->Ally_1C(o->info_c->player_id) == 1)
                 continue;
             if (o->f48 > 2)
                 continue;

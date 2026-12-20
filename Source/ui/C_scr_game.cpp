@@ -3923,7 +3923,7 @@ void C_scr_game::M_4E0A40()
             break;
         }
     }
-    if (((SGObj*)game_1200->objs_4c[game_1200->cur_94])->sa1c > 0) {
+    if (game_1200->objs_4c[game_1200->cur_94]->sa1c > 0) {
         a = player->Count_5A4E00(1, 1);
         b = player->Count_5A4E00(1, 2);
         ((Sprintf4_4E0A40)sub_5FCE14)(buf, g_6645c4->GetStringStatic_020(0x5014), a, b);
@@ -4091,7 +4091,7 @@ void C_scr_game::M_4E6680()
             SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
                      obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, 0);
             int v = (*plist)[i].idx_4;
-            C_tpnl_btn* b = (C_tpnl_btn*)btn_1074[sel];
+            C_tpnl_btn* b = btn_1074[sel];
             b->overrideId1_140 = 0x13;
             b->overrideId2_144 = v;
         }
@@ -4146,7 +4146,7 @@ void C_scr_game::M_4E68A0()
             SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
                      obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, 0);
             int v = (*plist)[i].idx_4;
-            C_tpnl_btn* b = (C_tpnl_btn*)btn_1074[sel];
+            C_tpnl_btn* b = btn_1074[sel];
             b->overrideId1_140 = 0x13;
             b->overrideId2_144 = v;
         }

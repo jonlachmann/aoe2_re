@@ -87,9 +87,9 @@ void C_vt628280::Activate_53E8E0(char ok)
         C_vt61CE24* p = o;
         if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
             p = ((C_vt627428*)o)->field_1c4;
-        C_vt61CE24* u = (C_vt61CE24*)actor_08;
+        C_vt61CE24* u = actor_08;
         if (o->owner_0c == u->owner_0c && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50(o);
             SetTarget_402960(0);
             SetState_4015F0(8);
             return;
@@ -127,7 +127,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
             targetX_20 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_x_38;
             targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
             targetZ_28 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_z_40;
-            T53E9B0Move* a = new T53E9B0Move(actor_08, ((C_vt61CE24*)target_10), 0.2f, ((C_vt628280*)this)->M_53F020());
+            T53E9B0Move* a = new T53E9B0Move(actor_08, ((C_vt61CE24*)target_10), 0.2f, this->M_53F020());
             if (a) {
                 ((TActList*)subActions_34)->Prepend_405F00(a);
                 a->SetByte_409E10(1);
@@ -139,17 +139,17 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
         SetState_4015F0(0xd);
         break;
     case 6:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((C_vt628280*)this)->M_53F020());
+        ((C_vt627094*)actor_08)->SetGraphic_52A380(this->M_53F020());
         break;
     case 7:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((C_vt628280*)this)->Get_53F060());
+        ((C_vt627094*)actor_08)->SetGraphic_52A380(this->Get_53F060());
         break;
     case 8:
         SetTarget_402960(0);
         if (((C_vt627094*)actor_08)->attribute_type_held_4c == 0x39) {
             SetTarget2_409B50((C_vt61CE24*)((T53E9B0Player*)((C_vt627094*)actor_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, ((C_vt627094*)actor_08)->world_x_38, ((C_vt627094*)actor_08)->world_y_3c, 1, 2, 0));
             if (target2_14) {
-                T53E9B0Move* a = new T53E9B0Move(actor_08, target2_14, 0.2f, ((C_vt628280*)this)->M_53F020());
+                T53E9B0Move* a = new T53E9B0Move(actor_08, target2_14, 0.2f, this->M_53F020());
                 if (a) {
                     ((TActList*)subActions_34)->Prepend_405F00(a);
                     a->SetByte_409E10(1);
@@ -161,7 +161,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
         SetState_4015F0(2);
         break;
     case 11: {
-        T53E9B0Move* a = new T53E9B0Move(actor_08, targetX_20, targetY_24, targetZ_28, 0.2f, ((C_vt628280*)this)->M_53F020());
+        T53E9B0Move* a = new T53E9B0Move(actor_08, targetX_20, targetY_24, targetZ_28, 0.2f, this->M_53F020());
         if (a) {
             ((TActList*)subActions_34)->Prepend_405F00(a);
             a->SetByte_409E10(1);
@@ -172,14 +172,14 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     }
     case 2:
         if (((C_vt627094*)actor_08)->attribute_type_held_4c == 0x39)
-            ((C_vt627094*)actor_08)->SetGraphic_52A380(((C_vt628280*)this)->M_53F040());
+            ((C_vt627094*)actor_08)->SetGraphic_52A380(this->M_53F040());
         else
             SetState_4015F0(0xd);
         break;
     case 1:
     case 13:
     case 14:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((C_vt628280*)this)->M_53F040());
+        ((C_vt627094*)actor_08)->SetGraphic_52A380(this->M_53F040());
         break;
     }
 }
@@ -487,10 +487,10 @@ int C_vt628280::MoveTo_53F0B0(C_vt61CE24* o, float x, float y, float z)
     if (o) {
         if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
             p = ((C_vt627428*)o)->field_1c4;
-        C_vt61CE24* u = (C_vt61CE24*)actor_08;
+        C_vt61CE24* u = actor_08;
         if (o->owner_0c == u->owner_0c && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_402960(0);
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50(o);
             SetState_4015F0(8);
             return 1;
         }
@@ -516,10 +516,10 @@ int C_vt628280::Work_53F150(C_vt61CE24* o, float x, float y, float z)
         C_vt61CE24* p = o;
         if (((TActMaster*)o->master_08)->kind_04 == 0x50 && ((C_vt627428*)o)->field_1c4)
             p = ((C_vt627428*)o)->field_1c4;
-        C_vt61CE24* u = (C_vt61CE24*)actor_08;
+        C_vt61CE24* u = actor_08;
         if (o->owner_0c == u->owner_0c && ((TActMaster*)p->master_08)->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_402960(0);
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50(o);
             SetState_4015F0(8);
             return 1;
         }

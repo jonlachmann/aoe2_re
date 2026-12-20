@@ -6703,7 +6703,7 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                C_vt62D238* world = g_6645c4->world_41C;
                 civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
@@ -6720,7 +6720,7 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                C_vt62D238* world = g_6645c4->world_41C;
                 civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
@@ -6739,7 +6739,7 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                C_vt62D238* world = g_6645c4->world_41C;
                 civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
@@ -6756,7 +6756,7 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                C_vt62D238* world = g_6645c4->world_41C;
                 civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
@@ -6916,7 +6916,7 @@ int C_scr_sed::M_5152D0()
             sel = i;
     }
     ((TSed5152List*)field_ad0)->SetRows_F4(rows, rec_count_b44);
-    ((C_pnl_lst*)field_ad0)->MoveSelection_4B60B0(1, sel, 1);
+    field_ad0->MoveSelection_4B60B0(1, sel, 1);
 done:
     for (i = 0; i < rec_count_b44; i++)
     {
@@ -9220,7 +9220,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 4: 9/10 or 26..29 enumerators give 91; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

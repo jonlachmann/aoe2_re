@@ -131,7 +131,7 @@ char C_vt628998::Update_544EA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            C_vt61CE24* u = (C_vt61CE24*)actor_08;
+            C_vt61CE24* u = actor_08;
             rate = u->owner_0c->world_8c->delta_sec_a8 * ((U544EA0Master*)u->master_08)->rate_104;
             float hp = ((U544EA0Master*)u->master_08)->hp_2a;
             if (hp > u->hp_30) {
@@ -143,7 +143,7 @@ char C_vt628998::Update_544EA0()
         }
         timer_2C -= rate;
         if (timer_2C <= 0.0f) {
-            C_vt61CE24* u = (C_vt61CE24*)actor_08;
+            C_vt61CE24* u = actor_08;
             float v = 0.0f;
             if (u->attribute_type_held_4c == 4)
                 v = u->attribute_amount_held_44;

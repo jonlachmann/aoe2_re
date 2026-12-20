@@ -1799,7 +1799,7 @@ void C_vt62B5A0::Load_59D890(int fd, int a2, float ver)
         tech_102c = (TB5Tech*)new T59D890Tech(((T59D890World*)world_8c)->techsrc_1f4, this, 0);
         if (f_15c >= 0 && !g_6645c4->Get_5BB100() && !((T59D890World*)world_8c)->scen_6c->M_5C1A30(2))
             ((T59D890World*)world_8c)->civ_58->M_595B60((short)f_15c, this);
-        obj_16c0->ApplyCiv_593D30((C_vt62B5A0*)this);
+        obj_16c0->ApplyCiv_593D30(this);
         if (g_6645c4->field_1DC != 7)
             ((T59D890World*)world_8c)->scen_6c->ApplyPlayerLists_5C21F0(this);
     }
@@ -3239,7 +3239,7 @@ MATCH_FUNC(0x5A0F60)
 int C_vt62B5A0::AddObject_5A0F60(void* obj, int a2, int a3)
 {
     T5A0F60Obj* o = (T5A0F60Obj*)obj;
-    C_vt62B5A0* self = (C_vt62B5A0*)this;
+    C_vt62B5A0* self = this;
     int r = C_vt622368::Added_4AE810(o, a2, a3);
     if (o->proto_08->id_16 == 11)
         return r;

@@ -686,7 +686,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
         T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_118.AtG(i));
         if (!o || !o->Get_52BDA0())
             continue;
-        C_vt621200* ty = (C_vt621200*)o->master_08;
+        C_vt621200* ty = o->master_08;
         if (ty->cls_16 == 0xd) {
             short c = ty->id_10;
             if (c == 0x23 || c == 0x1a6 || c == 0x224)

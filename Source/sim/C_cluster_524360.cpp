@@ -162,7 +162,7 @@ T524Node* C_cluster_524360::AddId_524690(int id, float x, float y, int a3, int a
 {
 #ifndef MATCHED_NATIVE
     if (world_100 && id < world_100->sprite_count_40 && id >= 0) {
-        C_cluster_525610* s = (C_cluster_525610*)world_100->sprites_44[id];
+        C_cluster_525610* s = world_100->sprites_44[id];
         if (s)
             return Add_524420(s, x, y, a3, a4, flags, a6);
     }
@@ -373,7 +373,7 @@ void C_cluster_524360::Load_524AB0(int fd)
                     t = 0;
             }
         }
-        Add_524420((C_cluster_525610*)world_100->sprites_44[id], x, y, z, frame, flags, -1);
+        Add_524420(world_100->sprites_44[id], x, y, z, frame, flags, -1);
         field_08->time_08 = t;
         field_08->count_10 = left;
     }
@@ -504,20 +504,19 @@ void C_cluster_524360::Place_524C10(T524Node* n)
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "sim/C_cluster_525610.hpp"
 extern float g_626f8c;
-struct View524F30 { char pad_00[0x98]; float x_98; float y_9c; float scale_a0; };
 struct Cfg524F30 { char pad_00[0x2c]; int tile_div_2c; };
 MATCH_FUNC(0x524F30)
 void C_cluster_524360::Play_524F30(T524Node* n)
 {
 #ifndef MATCHED_NATIVE
     if ((n->flags_40 & 8) == 8) {
-        View524F30* v = (View524F30*)world_100;
-        float vx = v->x_98;
+        C_vt62D238* v = world_100;
+        float vx = v->view_x_98;
         float dx = n->x_1c - vx;
-        float vy = v->y_9c;
+        float vy = v->view_y_9c;
         float dy = n->y_20 - vy;
-        int pan = (int)((dy + dx) * v->scale_a0);
-        int d = (int)(n->field_04 * g_626f8c / ((Cfg524F30*)g_6645c4->drawSystem_68)->tile_div_2c + (dy - dx) * v->scale_a0);
+        int pan = (int)((dy + dx) * v->tile_scale_a0);
+        int d = (int)(n->field_04 * g_626f8c / ((Cfg524F30*)g_6645c4->drawSystem_68)->tile_div_2c + (dy - dx) * v->tile_scale_a0);
         int c;
         if (d > 0)
             c = 1000 - d;

@@ -1471,7 +1471,7 @@ struct T5E10Sel {
     void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
 };
 // Inline world getter: loads the id into edx ahead of the world (orig order).
-static inline C_vt62D238* W_5E1070() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W_5E1070() { return g_6645c4->world_41C; }
 extern int __cdecl rand_5FCA45();
 static inline unsigned char Level_5E1070(T5E10Unit* u)
 {

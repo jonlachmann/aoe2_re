@@ -371,16 +371,16 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((C_vt628368*)this)->Release_540730();
+        this->Release_540730();
         actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25c, 0, 0);
         actor_08->SetGraphic_52A380(*(int*)(((char*)actor_08->master_08) + 0x18));
         break;
     case 2:
-        ((C_vt628368*)this)->Release_540730();
+        this->Release_540730();
         actor_08->SetGraphic_52A380(*(int*)(((char*)actor_08->master_08) + 0x18));
         break;
     case 11: {
-        ((C_vt628368*)this)->Release_540730();
+        this->Release_540730();
         T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
@@ -406,7 +406,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     }
     case 6:
         actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
-        if (*(short*)(((char*)actor_08->master_08) + 0x16) == 0x35 && !((C_vt628368*)this)->Engage_540700())
+        if (*(short*)(((char*)actor_08->master_08) + 0x16) == 0x35 && !this->Engage_540700())
             SetState_4015F0(0xd);
         break;
     case 7:
@@ -422,7 +422,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     case 1:
     case 13:
     case 14:
-        ((C_vt628368*)this)->Release_540730();
+        this->Release_540730();
         actor_08->SetGraphic_52A380(*(int*)(((char*)actor_08->master_08) + 0x18));
         actor_08->Halt_48F170();
         break;
@@ -650,7 +650,7 @@ char C_vt628368_53FE60::Update_53FE60()
             target_10->owner_0c->AddAttr_4AC310(0x62, (float)-n, 0);
             if (((T53FE60Res*)target_10->owner_0c->attrs)->f[0x188 / 4] < 0.0f)
                 target_10->owner_0c->SetAttr_4AC250(0x62, 0.0f);
-            target_10->ChangeOwner_408960((C_vt622368*)(unit_08->owner_0c));
+            target_10->ChangeOwner_408960((unit_08->owner_0c));
             unit_08->owner_0c->AddAttr_4AC310(0x29, 1.0f, 0);
             unit_08->owner_0c->AddAttr_4AC310(0xaa, (float)n, 0);
             unit_08->Set_52B330(0x22, 0);

@@ -991,8 +991,8 @@ void C_vt6256F8::SyncColor_4FA930(int index, int flag)
     int color;
     int shadow;
     color_btn_960[index]->GetColors_4AFA60((short)id, &color, &shadow);
-    ((T4F6850Text*)color_label_900[index])->SetText_fc(line1, 0);
-    ((T4F6850Text*)color_label_900[index])->SetTextColors_4BBA80(color, shadow);
+    color_label_900[index]->SetText_fc(line1, 0);
+    color_label_900[index]->SetTextColors_4BBA80(color, shadow);
 }
 
 MATCH_FUNC(0x4FA9E0)
@@ -1010,7 +1010,7 @@ void C_vt6256F8::SyncTeam_4FA9E0(int index, int flag)
     char* line1;
     char* line2;
     team_btn_980[index]->GetText_4AFA20((short)id, &line1, &line2);
-    ((T4F6850Text*)team_label_920[index])->SetText_fc(line1, 0);
+    team_label_920[index]->SetText_fc(line1, 0);
 }
 
 MATCH_FUNC(0x4FAA80)

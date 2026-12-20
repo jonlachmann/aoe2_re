@@ -118,7 +118,7 @@ public:
     virtual unsigned char Poll_10();      // +0x10
 };
 class Map4090D0 { public: char M_481740(int x, int y); };
-struct W4090D0 { char pad_00[0x34]; Map4090D0* map_34; };
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 struct G4090D0 { int field_0; int count_4; };
 class U4090D0 {
@@ -165,7 +165,7 @@ char C_vt61D1D8::Update_4090D0()
                     } else
                         ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    Map4090D0* map = ((W4090D0*)((U4090D0*)actor_08)->owner_0c->world_8c)->map_34;
+                    Map4090D0* map = ((Map4090D0*)((C_vt62D238*)((U4090D0*)actor_08)->owner_0c->world_8c)->map_34);
                     if (targetX_20 == -1.0f ||
                         (map->M_481740((int)targetX_20, (int)targetY_24) != 1 &&
                          map->M_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
@@ -239,7 +239,7 @@ struct MapT4093F0 {
     int h_0c;                     // +0x0C
     char M_481740(int x, int y);
 };
-struct W4093F0 { char pad_00[0x34]; MapT4093F0* map_34; };
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class U4093F0 {
 public:
@@ -262,7 +262,7 @@ int C_vt61D1D8::Reached_4093F0()
     int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
     int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);
     int y1 = (int)(u->y_3c + m->radius_y_38 + 2.0f);
-    MapT4093F0* map = ((W4093F0*)u->owner_0c->world_8c)->map_34;
+    MapT4093F0* map = ((MapT4093F0*)u->owner_0c->world_8c->map_34);
     if (x0 < 0)
         x0 = 0;
     if (x1 >= map->w_08)

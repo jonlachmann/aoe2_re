@@ -990,7 +990,7 @@ int C_vt622368::SelectGroup_4AD5A0(S622368Item* item, int restart)
         return 1;
     if (!SelectAdd_4AD680(item, restart))
         return 0;
-    if ((C_vt622368*)o->owner_0c != this)
+    if (o->owner_0c != this)
         return 1;
     unsigned char grp = o->sel_group_37;
     int key = -1;
@@ -1198,7 +1198,7 @@ int C_vt622368::Select_4AD970(int id)
         if (n >= sel_count_24c)
             break;
         C_vt627094* p = (C_vt627094*)ADDR(sel_list_1a8[j]);
-        if (p && (C_vt622368*)p->owner_0c == this && !(p->selected_36 & 8)) {
+        if (p && p->owner_0c == this && !(p->selected_36 & 8)) {
             n++;
             if (id != -1 || !p->sel_group_37 || p->sel_group_37 > 9)
                 p->sel_group_37 = grp;
@@ -2052,7 +2052,7 @@ void C_vt622368::M_4AC4B0()
     if (g_66db7c)
         g_66db7c->Poll_48B5B0();
     list_80->SweepDead_49A6A0();
-    ((S45DB50*)field_90)->Update_45DB50();
+    field_90->Update_45DB50();
 }
 
 // 0x4AC4E0 — stream-save the full player record in the mirror order of
@@ -2375,7 +2375,7 @@ void C_vt622368::SetDiplomacy_4AD450(int p, char v)
         stance_d8[p] = 4;
     }
     for (int i = 0; i < list_78->count; i++)
-        ((S622368Item*)list_78->items[i])->V9C(p, v);
+        list_78->items[i]->V9C(p, v);
 }
 
 MATCH_FUNC(0x4AD4F0)
@@ -2430,7 +2430,7 @@ bool C_vt622368::CmdWork_4AE030(int a1, int a2, int a3)
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
         if (e)
-            ((S622368Act2*)e)->V30(this);
+            e->V30(this);
         ((S622368WorldSub*)world_8c->sim_68)->Send02_43D6D0(l0, l1, (void*)a1, a2, a3);
         if (a1) {
             for (int i = 0; i < (short)l1; i++) {
@@ -2457,7 +2457,7 @@ bool C_vt622368::CmdOrder_4AE130(int a1, int a2, int a3)
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
         if (e)
-            ((S622368Act2*)e)->V30(this);
+            e->V30(this);
         ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500((int*)l0, l1, a1, a2, a3);
         return true;
     }

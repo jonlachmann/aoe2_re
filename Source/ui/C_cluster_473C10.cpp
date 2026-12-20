@@ -257,8 +257,8 @@ int C_vt620C7C::Load_473EE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
     else
         b = a;
     sub_4BE980(fd, (char*)&run_pattern_118, 1);
-    attack_sound_110 = a >= 0 ? (C_cluster_51FB60*)tbl3[a] : 0;
-    move_sound_114 = b >= 0 ? (C_cluster_51FB60*)tbl3[b] : 0;
+    attack_sound_110 = a >= 0 ? tbl3[a] : 0;
+    move_sound_114 = b >= 0 ? tbl3[b] : 0;
     if (g_6611fc < 11.24f) {
         actions_F8 = ((C_vt620D6C_VT*)this)->MakeActList_64();
         actions_F8->Load_58A160(fd, tbl2, tbl3);
@@ -290,8 +290,8 @@ int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
     ((TMasterScan8b)sub_5FE1FC)(f, (char*)ADDR(0x652d88), &search_radius_100, &work_rate_104, &drop_site_108, &drop_site2_10A, &c10c, &a, &b, &c118);
     task_swap_group_10C = (char)c10c;
     run_pattern_118 = (char)c118;
-    attack_sound_110 = a >= 0 ? (C_cluster_51FB60*)tbl3[a] : 0;
-    move_sound_114 = b >= 0 ? (C_cluster_51FB60*)tbl3[b] : 0;
+    attack_sound_110 = a >= 0 ? tbl3[a] : 0;
+    move_sound_114 = b >= 0 ? tbl3[b] : 0;
     actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
     default_task_FC = -1;
     for (int i = 0; i < actions_F8->count; i++) {
@@ -633,7 +633,7 @@ int C_vt620E50::Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
         accuracy_146 = 0;
     }
     sub_4BE980(fd, (char*)&s, 2);
-    attack_graphic_11c = s >= 0 ? (C_cluster_525610*)tbl2[s] : 0;
+    attack_graphic_11c = s >= 0 ? tbl2[s] : 0;
     if (g_6611fc >= 7.01f) {
         sub_4BE980(fd, (char*)&displayed_armor_15c, 2);
         sub_4BE980(fd, (char*)&displayed_attack_15e, 2);
@@ -709,7 +709,7 @@ int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
     } else {
         attacks_12c = 0;
     }
-    attack_graphic_11c = s >= 0 ? (C_cluster_525610*)tbl2[s] : 0;
+    attack_graphic_11c = s >= 0 ? tbl2[s] : 0;
     blast_level_13c = (char)c13c;
     base_armor_120 = (unsigned char)c120;
     tower_mode_148 = (char)c148;
@@ -1767,8 +1767,8 @@ int C_vt621110::Load_477570(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
     sub_4BE980(fd, (char*)&trail_options_D8, 1);
     sub_4BE980(fd, (char*)&trail_spacing_DC, 4);
     sub_4BE980(fd, (char*)&old_move_algorithm_E0, 1);
-    walk_graphic_C8 = a >= 0 ? (C_cluster_525610*)tbl2[a] : 0;
-    run_graphic_CC = b >= 0 ? (C_cluster_525610*)tbl2[b] : 0;
+    walk_graphic_C8 = a >= 0 ? tbl2[a] : 0;
+    run_graphic_CC = b >= 0 ? tbl2[b] : 0;
     if (g_6611fc >= 10.28f) {
         sub_4BE980(fd, (char*)&turn_radius_E4, 4);
         sub_4BE980(fd, (char*)&turn_radius_speed_E8, 4);

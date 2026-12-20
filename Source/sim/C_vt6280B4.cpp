@@ -47,7 +47,7 @@ MATCH_FUNC(0x53CD00)
 C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
     ((C_vt61C524*)this)->Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)(a2);
+    this->task_30 = (a2);
     *(void**)this = &g_vt_6280B4f;
     this->actionType_04 = 0x6b;
     this->targetX_20 = a3;

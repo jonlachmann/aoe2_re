@@ -163,7 +163,7 @@ char C_vt6239A8::Generate_4C56B0()
 {
     if (!buf_38[0])
         return 0;
-    world_140 = (C_vt62D238*)g_6645c4->world_41C;
+    world_140 = g_6645c4->world_41C;
     if (!world_140)
         return 0;
     if (Log_4C56B0())

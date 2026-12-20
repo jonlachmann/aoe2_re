@@ -445,7 +445,7 @@ void S5BE940::Clear_5BEA30()
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: T5BEA60World
-static inline C_vt62D238* W_5BEA60() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W_5BEA60() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5BEA60)
 char S5BE940::AddUnit_5BEA60(int id)
 {

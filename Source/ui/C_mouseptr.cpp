@@ -109,7 +109,7 @@ int C_mouseptr::Detach_48A610()
         return 1;
     if (!field_140)
         return 0;
-    ((C_mouseptr*)this)->Reset_48B530();
+    this->Reset_48B530();
     sys_4 = 0;
     savedSurf_128 = 0;
     backBuffer_12c = 0;
@@ -303,7 +303,7 @@ void C_mouseptr::FreeSurfaces_48AB10()
         }
     }
     count_10 = 0;
-    ((C_mouseptr*)this)->Reset_48B530();
+    this->Reset_48B530();
 }
 
 // 0x48AB80 — create the surfaces when enabled: the primary +0x08 surface
@@ -586,7 +586,7 @@ void C_mouseptr::Disable_48B490()
         }
         SetCursor(0);
         enabled_134 = 0;
-        ((C_mouseptr*)this)->Reset_48B530();
+        this->Reset_48B530();
     }
 }
 

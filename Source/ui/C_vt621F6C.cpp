@@ -1477,7 +1477,7 @@ void* T4A5C10::Other_4A5C10(int a2)
                 (*(T460180Call**)(self + 0x20))->Fill_460180(0, 0);
                 ((T45EF10Call*)**(int**)(self + 0x20))->Present_45EF10(0);
                 ((C_cluster_45F5C0*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
-                ((T4A5C10*)this)->Vt_08(2);
+                this->Vt_08(2);
             }
         }
     }

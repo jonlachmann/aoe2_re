@@ -2925,7 +2925,7 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.0f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.0f);
@@ -3003,7 +3003,7 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.03f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.03f);
@@ -3092,7 +3092,7 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.04f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.04f);
@@ -3154,7 +3154,7 @@ void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.04f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.04f);
@@ -3244,7 +3244,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.06f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.06f);
@@ -3271,7 +3271,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.06f);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.06f);
@@ -3332,7 +3332,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.07f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.07f);
@@ -3359,7 +3359,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.07f);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.07f);
@@ -3420,7 +3420,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.08f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.08f);
@@ -3447,7 +3447,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.08f);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.08f);
@@ -3508,7 +3508,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.11f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.11f);
@@ -3535,7 +3535,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.11f);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.11f);
@@ -3595,7 +3595,7 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.12f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.12f);
@@ -3622,7 +3622,7 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.12f);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.12f);
@@ -3697,7 +3697,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.12f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.12f);
@@ -3727,7 +3727,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.12f);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.12f);
@@ -3833,7 +3833,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.12f);
         else
             players_4c[0]->Load_4AB2C0(fd, map, 1.12f);
@@ -3882,7 +3882,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
         C_vt622368* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+        if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), vb);
         else
             players_4c[0]->LoadGated_4AB660(fd, (short*)(map), vb);

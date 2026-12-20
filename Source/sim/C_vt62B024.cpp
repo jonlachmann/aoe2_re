@@ -266,7 +266,7 @@ scan:
     case 1:
     {
         S595FC0Player* pl = ((S595FC0Player**)((C_vt62D238*)owner_4)->players_4c)[pick->player_8];
-        S595FC0Unit* unit = (S595FC0Unit*)pl->units_74[pick->id_6];
+        S595FC0Unit* unit = pl->units_74[pick->id_6];
         if (unit != 0)
         {
             S595FC0Unit* found = unit->V_1C(pl, pick->a_c, pick->b_10, 0);

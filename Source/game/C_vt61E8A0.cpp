@@ -458,20 +458,6 @@ void C_vt61E8A0::Poll_43A720()
 // (+0xF0); outside single player (or with the +0xA2 player type) a plain
 // chat line only reseeds rand.
 #include "game/C_global_66451C.hpp"
-class TWorld43A750 {
-public:
-    virtual void w00(); virtual void w04(); virtual void w08(); virtual void w0C(); virtual void w10(); virtual void w14();
-    virtual void w18(); virtual void w1C(); virtual void w20(); virtual void w24(); virtual void w28(); virtual void w2C();
-    virtual void w30(); virtual void w34(); virtual void w38(); virtual void w3C(); virtual void w40(); virtual void w44();
-    virtual void w48(); virtual void w4C(); virtual void w50(); virtual void w54(); virtual void w58(); virtual void w5C();
-    virtual void w60(); virtual void w64(); virtual void w68(); virtual void w6C(); virtual void w70(); virtual void w74();
-    virtual void w78(); virtual void w7C(); virtual void w80(); virtual void w84(); virtual void w88(); virtual void w8C();
-    virtual void w90(); virtual void w94(); virtual void w98(); virtual void w9C(); virtual void wA0(); virtual void wA4();
-    virtual void wA8(); virtual void wAC(); virtual void wB0(); virtual void wB4(); virtual void wB8(); virtual void wBC();
-    virtual void wC0(); virtual void wC4(); virtual void wC8(); virtual void wCC(); virtual void wD0(); virtual void wD4();
-    virtual void wD8(); virtual void wDC(); virtual void wE0(); virtual void wE4(); virtual void wE8(); virtual void wEC();
-    virtual unsigned char Chat_F0(char* text, int a2, int a3);   // +0xF0
-};
 class TSelf43A750 {
 public:
     virtual void Cmd_00(unsigned char* cmd);
@@ -494,7 +480,7 @@ void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
                 ((C_global_66451C*)comm_25c0)->M_4256A0(0);
             char text[0x104];
             strcpy(text, (char*)cmd + 3);
-            int ok = ((TWorld43A750*)world_04)->Chat_F0(text, 2, 0);
+            int ok = world_04->Save_0f0(text, 2, 0);
             ((C_global_66451C*)comm_25c0)->SetSaveChecksums_4329C0(*(int*)(cmd + 0x108));
             if (ok) {
                 ((C_global_66451C*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(text, 1);

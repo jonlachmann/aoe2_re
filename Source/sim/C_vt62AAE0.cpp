@@ -271,9 +271,9 @@ MATCH_FUNC(0x58ACE0)
 void C_vt62AAE0::Do04_58ACE0(T62AAE0Cmd04* c)
 {
 #ifndef MATCHED_NATIVE
-    if (((T58ACE0Player*)(T62AAE0Player*)world_4->players_4c[c->player])->techs_74[c->id]->b70 == 1)
+    if (((T58ACE0Player*)world_4->players_4c[c->player])->techs_74[c->id]->b70 == 1)
         c->r = 9.0f;
-    ((T58ACE0Player*)(T62AAE0Player*)world_4->players_4c[c->player])->Order_A4(c->id, c->x, c->y, c->r, 1);
+    ((T58ACE0Player*)world_4->players_4c[c->player])->Order_A4(c->id, c->x, c->y, c->r, 1);
 #endif
 }
 
@@ -315,7 +315,7 @@ void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
-    ((T58AD40Player*)(T62AAE0Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 0);
+    ((T58AD40Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 0);
     T58AD40Unit* o = (T58AD40Unit*)world_4->Get_5EA420(c->id);
     if (o) {
         o->f220 = 0;
@@ -336,7 +336,7 @@ void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
             }
         }
     }
-    T58AD40Owner* p = (T58AD40Owner*)(T62AAE0Player*)world_4->players_4c[c->player];
+    T58AD40Owner* p = (T58AD40Owner*)world_4->players_4c[c->player];
     if (p)
         p->M_16C(0, c->a, c->id, c->b);
 #endif
@@ -382,7 +382,7 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
-    ((T58AD40Player*)(T62AAE0Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 1);
+    ((T58AD40Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 1);
     T58AEC0Unit* o = (T58AEC0Unit*)world_4->Get_5EA420(c->id);
     if (o) {
         o->f220 = 0;
@@ -399,7 +399,7 @@ void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
             }
         }
     }
-    T58AEC0Owner* p = (T58AEC0Owner*)(T62AAE0Player*)world_4->players_4c[c->player];
+    T58AEC0Owner* p = (T58AEC0Owner*)world_4->players_4c[c->player];
     if (p)
         p->Fail_178(c->a, c->id, -1, c->b);
 #endif
@@ -459,9 +459,9 @@ void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
 {
 #ifndef MATCHED_NATIVE
     if (c->player > 0)
-        ((T58B050Player*)(T62AAE0Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a4, 0);
+        ((T58B050Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a4, 0);
     int count = c->count;
-    T58B050Player* p = (T58B050Player*)(T62AAE0Player*)world_4->players_4c[c->player];
+    T58B050Player* p = (T58B050Player*)world_4->players_4c[c->player];
     if (!p)
         return;
     if (c->a4 == -1)
@@ -945,15 +945,15 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
 #ifndef MATCHED_NATIVE
     switch ((unsigned char)c->sub) {
     case 5: {
-        C_vt62D238* w = (C_vt62D238*)(T62AAE0World*)world_4;
+        C_vt62D238* w = (C_vt62D238*)world_4;
         if (w->field_198 == 0) {
             w->players_4c[c->a]->ResetStance_4AD420((char)c->b);
-            ((C_vt62C9CC*)(T62AAE0World*)world_4)->AutoTeams_5CF810();
+            ((C_vt62C9CC*)world_4)->AutoTeams_5CF810();
         }
         break;
     }
     case 0: {
-        C_vt62D238* w = (C_vt62D238*)(T62AAE0World*)world_4;
+        C_vt62D238* w = (C_vt62D238*)world_4;
         if (w->field_198 == 0) {
             char st;
             switch ((unsigned char)(int)c->f8) {
@@ -973,14 +973,14 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
             if ((char)((C_vt62B5A0*)p)->stance_16c6[c->b] != st) {
                 ((C_vt62B5A0*)(p))->SetStance_5A47A0(c->b, st);
                 g_6645c4X->Notify_40(8, c->a, c->b, c->c, 0);
-                ((C_vt62C9CC*)(T62AAE0World*)world_4)->UpdateAllies_5EA9D0();
+                ((C_vt62C9CC*)world_4)->UpdateAllies_5EA9D0();
             }
-            ((C_vt62C9CC*)(T62AAE0World*)world_4)->AutoTeams_5CF810();
+            ((C_vt62C9CC*)world_4)->AutoTeams_5CF810();
         }
         break;
     }
     case 1:
-        ((C_vt62C9CC*)(T62AAE0World*)world_4)->SetSpeed_5E5160(c->i8);
+        ((C_vt62C9CC*)world_4)->SetSpeed_5E5160(c->i8);
         if (g_6645c4->Get9A9_4217B0())
             g_6645c4->Set108C_421CE0(*(float*)&c->i8);
         else
@@ -994,24 +994,24 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         char buf[260];
         sub_5FCE14(buf, "syncerr%d.gam", g_664520->GetMe_42D470());
         g_6645c4->Save_5B5860(buf, 0);
-        C_vt62D238* w = (C_vt62D238*)(T62AAE0World*)world_4;
+        C_vt62D238* w = (C_vt62D238*)world_4;
         w->players_4c[w->curr_player_94]->SetTwo_4ACBA0();
         g_6645c4->QuitGame_5B8800();
         break;
     }
     case 2:
-        ((C_vt622368_VT*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->V78(c->b, c->i8, 0);
+        ((C_vt622368_VT*)((C_vt62D238*)world_4)->players_4c[c->a])->V78(c->b, c->i8, 0);
         break;
     case 4:
         if (g_6645c4->Get9AE_421800())
             g_6645c4->field_9DC = c->a;
         break;
     case 6:
-        ((C_vt62C9CC*)(T62AAE0World*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
+        ((C_vt62C9CC*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
         break;
     case 9: {
-        ((C_vt62B5A0*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->f_1bfc = (char)c->b;
-        S622368List* l = ((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a]->list_78;
+        ((C_vt62B5A0*)((C_vt62D238*)world_4)->players_4c[c->a])->f_1bfc = (char)c->b;
+        S622368List* l = ((C_vt62D238*)world_4)->players_4c[c->a]->list_78;
         for (int i = 0; i < l->count; i++) {
             S622368Item* u = l->items[i];
             if (u->type_8->type == 0x50 && u->notify_1ee != -1) {
@@ -1022,11 +1022,11 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         break;
     }
     case 10:
-        ((C_vt62B5A0*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
-        ((C_vt62B5A0*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->Reveal_5A3F60();
+        ((C_vt62B5A0*)((C_vt62D238*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
+        ((C_vt62B5A0*)((C_vt62D238*)world_4)->players_4c[c->a])->Reveal_5A3F60();
         break;
     case 11: {
-        C_vt622368* p = ((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a];
+        C_vt622368* p = ((C_vt62D238*)world_4)->players_4c[c->a];
         switch (c->b) {
         case 1:
             ((C_vt62B5A0*)p)->f_16c4 = (char)c->c;

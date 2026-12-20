@@ -492,7 +492,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             to_884[2]->SetState_F4(0);
             to_884[3]->SetState_F4(1);
         } else if (who == to_884[0]) {
-            C_vt622368* me = (C_vt622368*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            C_vt622368* me = g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
@@ -505,7 +505,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             Apply_44EB40();
             return 1;
         } else if (who == to_884[1]) {
-            C_vt622368* me = (C_vt622368*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            C_vt622368* me = g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);

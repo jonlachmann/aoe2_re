@@ -132,13 +132,7 @@ public:
     short detail_8f8;             // +0x8F8
 };
 class T41C330Del { public: virtual void Del(int flags); };
-class T41C330World { public:
-#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10)
-#undef V4
-    virtual void v44();
-    virtual void Del_B4(int flags);   // +0xB4
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 class T41C330Profile { public: void Save_464A30(char* name); void D_464980(); };
 class T41C330Log { public: void D_4CFB00(); };
 class T41C330Help { public: void D_45FA20(); };
@@ -187,7 +181,7 @@ public:
     char pad_20a[0x20c - 0x20a];
     int rec_20c;                  // +0x20C 12-byte records {obj, ?, ?}
     char pad_210[0x41c - 0x210];
-    T41C330World* world_41c;      // +0x41C
+    C_vt62D238* world_41c;      // +0x41C
     char pad_420[0x9cc - 0x420];
     float speed_9cc;              // +0x9CC
     char pad_9d0[0xb48 - 0x9d0];
@@ -246,7 +240,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)v->log_20;
         if (p) {
-            ((T41C330Any*)p)->D_4CFB00();
+            p->D_4CFB00();
             sub_5F90B0(p);
             v->log_20 = 0;
         }
@@ -268,13 +262,13 @@ void V41C330::Dtor_41C330()
     v->mode_1d8 = 0;
     char** rp = (char**)&v->rec_20c;
     if (v->world_41c) {
-        v->world_41c->Del_B4(1);
+        v->world_41c->Destroy_0b4(1);
         v->world_41c = 0;
     }
     {
         T41C330Any* p = (T41C330Any*)v->help_10a0;
         if (p) {
-            ((T41C330Any*)p)->D_45FA20();
+            p->D_45FA20();
             sub_5F90B0(p);
             v->help_10a0 = 0;
         }
@@ -282,7 +276,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)v->mouse_1e8;
         if (p) {
-            ((T41C330Any*)p)->D_48A5D0();
+            p->D_48A5D0();
             sub_5F90B0(p);
             v->mouse_1e8 = 0;
         }
@@ -294,7 +288,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)g_66450c;
         if (p) {
-            ((T41C330Any*)p)->D_438F00();
+            p->D_438F00();
             sub_5F90B0(p);
             g_66450c = 0;
         }
@@ -302,7 +296,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)v->comm_1b0;
         if (p) {
-            ((T41C330Any*)p)->D_426110();
+            p->D_426110();
             sub_5F90B0(p);
             v->comm_1b0 = 0;
         }
@@ -310,7 +304,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)g_664524;
         if (p) {
-            ((T41C330Any*)p)->D_422A40();
+            p->D_422A40();
             sub_5F90B0(p);
             g_664524 = 0;
         }
@@ -328,7 +322,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)v->map_68;
         if (p) {
-            ((T41C330Any*)p)->D_45DE90();
+            p->D_45DE90();
             sub_5F90B0(p);
             v->map_68 = 0;
         v->dd_6c = 0;
@@ -345,7 +339,7 @@ void V41C330::Dtor_41C330()
     {
         T41C330Any* p = (T41C330Any*)v->reg_1d4;
         if (p) {
-            ((T41C330Any*)p)->D_4BDF10();
+            p->D_4BDF10();
             sub_5F90B0(p);
             v->reg_1d4 = 0;
         }
@@ -527,11 +521,11 @@ public:
     virtual void v1();
     virtual void Save_08(int fd);
 };
-struct W41CCC0 { char pad_00[0x6c]; int field_6c; };
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 MATCH_FUNC(0x41CCC0)
 void C_vt61DF78::Save_41CCC0(int fd)
 {
-    T41CCC0Obj* o = (T41CCC0Obj*)slot_013(((W41CCC0*)world_41C)->field_6c);
+    T41CCC0Obj* o = (T41CCC0Obj*)slot_013(((int)world_41C->obj_6c));
     if (o)
     {
         o->Save_08(fd);
@@ -809,11 +803,7 @@ void C_vt61DF78::Init_41EB30()
 class T41EB60Obj { public: void M_422DD0(); };
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
-struct W41EB60 {
-    char pad_00[0x38];
-    short count_38;               // +0x38
-    C_cluster_51FB60** sounds_3c;       // +0x3C
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 class T41EB60Ent { public: ~T41EB60Ent(); };           // 0x520740
 class T41EB60Mgr {
 public:
@@ -829,10 +819,10 @@ void C_vt61DF78::Shutdown_41EB60()
     if (g_664524_41EB60)
         g_664524_41EB60->M_422DD0();
     ((C_vt621F64*)ADDR(0x66ea48))->M_49FFD0();
-    W41EB60* w = (W41EB60*)world_41C;
+    C_vt62D238* w = world_41C;
     if (w && w->sounds_3c) {
-        for (int i = 0; i < ((W41EB60*)world_41C)->count_38; i++) {
-            C_cluster_51FB60* s = ((W41EB60*)world_41C)->sounds_3c[i];
+        for (int i = 0; i < world_41C->sound_count_38; i++) {
+            C_cluster_51FB60* s = world_41C->sounds_3c[i];
             if (s)
                 s->Reload_51FDD0(0);
         }
@@ -880,11 +870,7 @@ void C_vt61DF78::Shutdown_41EB60()
 // 0), hand it to every world sound (0x51FDD0), refresh the panel system
 // (0x4A0000), give it to the 0x664524 object (0x422DE0), then slot +0xC4.
 class TS41ECF0 { public: void Reload_51FDD0(void* screen); };
-struct W41ECF0 {
-    char pad_00[0x38];
-    short sound_count_38;         // +0x38
-    TS41ECF0** sounds_3c;         // +0x3C
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 class T422DE0 { public: void M_422DE0(void* screen); };
 MATCH_FUNC(0x41ECF0)
 int C_vt61DF78::M_41ECF0()
@@ -897,8 +883,8 @@ int C_vt61DF78::M_41ECF0()
             return 0;
         if (world_41C)
         {
-            for (int i = 0; i < ((W41ECF0*)world_41C)->sound_count_38; i++)
-                ((W41ECF0*)world_41C)->sounds_3c[i]->Reload_51FDD0(soundSystem_80);
+            for (int i = 0; i < world_41C->sound_count_38; i++)
+                ((TS41ECF0**)world_41C->sounds_3c)[i]->Reload_51FDD0(soundSystem_80);
         }
         g_66EA48.Slot01_4A0000();
         T422DE0* o = *(T422DE0**)ADDR(0x664524);
@@ -992,21 +978,14 @@ void C_vt61DF78::Set_41F610(int a, int b)
 // 0x41F630 — select world player a1 (when in range): +0x94, then the map's
 // 0x47C800 refresh.
 class T47C800_41F630 { public: void Reset_47C800(); };
-struct W41F630 {
-    char pad_00[0x34];
-    T47C800_41F630* map_34;       // +0x34
-    char pad_38[0x48 - 0x38];
-    short count_48;               // +0x48
-    char pad_4a[0x94 - 0x4a];
-    short cur_94;                 // +0x94
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 MATCH_FUNC(0x41F630)
 void C_vt61DF78::SelectPlayer_41F630(short p)
 {
-    if (world_41C && p < ((W41F630*)world_41C)->count_48)
+    if (world_41C && p < world_41C->player_count_48)
     {
-        ((W41F630*)world_41C)->cur_94 = p;
-        ((W41F630*)world_41C)->map_34->Reset_47C800();
+        world_41C->curr_player_94 = p;
+        ((T47C800_41F630*)world_41C->map_34)->Reset_47C800();
     }
 }
 
@@ -1376,64 +1355,11 @@ void C_vt61DF78::M_421C90(int a1)
 
 // 0x421CB0 — tail-call through the vtable slot at +0xc8 of the field at +0x41c.
 // Slot 0xc8/4 = 50 is the method tail-called by 0x421CB0.
-class T421CB0 {
-public:
-    virtual void Slot_00();
-    virtual void Slot_04();
-    virtual void Slot_08();
-    virtual void Slot_0c();
-    virtual void Slot_10();
-    virtual void Slot_14();
-    virtual void Slot_18();
-    virtual void Slot_1c();
-    virtual void Slot_20();
-    virtual void Slot_24();
-    virtual void Slot_28();
-    virtual void Slot_2c();
-    virtual void Slot_30();
-    virtual void Slot_34();
-    virtual void Slot_38();
-    virtual void Slot_3c();
-    virtual void Slot_40();
-    virtual void Slot_44();
-    virtual void Slot_48();
-    virtual void Slot_4c();
-    virtual void Slot_50();
-    virtual void Slot_54();
-    virtual void Slot_58();
-    virtual void Slot_5c();
-    virtual void Slot_60();
-    virtual void Slot_64();
-    virtual void Slot_68();
-    virtual void Slot_6c();
-    virtual void Slot_70();
-    virtual void Slot_74();
-    virtual void Slot_78();
-    virtual void Slot_7c();
-    virtual void Slot_80();
-    virtual void Slot_84();
-    virtual void Slot_88();
-    virtual void Slot_8c();
-    virtual void Slot_90();
-    virtual void Slot_94();
-    virtual void Slot_98();
-    virtual void Slot_9c();
-    virtual void Slot_a0();
-    virtual void Slot_a4();
-    virtual void Slot_a8();
-    virtual void Slot_ac();
-    virtual void Slot_b0();
-    virtual void Slot_b4();
-    virtual void Slot_b8();
-    virtual void Slot_bc();
-    virtual void Slot_c0();
-    virtual void Slot_c4();
-    virtual void Slot_c8();
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 MATCH_FUNC(0x421CB0)
 void C_vt61DF78::M_421CB0()
 {
-    ((T421CB0*)world_41C)->Slot_c8();
+    world_41C->SoundsInit_0c8();
 }
 
 // sub_421CC0 (VA 0x421CC0, 0xC bytes) - member: tail-calls the object at +0x1c.
@@ -2827,7 +2753,7 @@ int C_vt61DF78::SetupSound_41E070()
             if (((C_cluster_5200F0*)s1)->Get_520400() != 0)
             {
                 *(int*)&g_664518 = (int)(size_t)s1;
-                int r = ((S4BE080*)Regctx())->ReadInt_4BE080(
+                int r = Regctx()->ReadInt_4BE080(
                     1, (int)(size_t)ADDR(0x64d844));
                 int v = -1;
                 if (r != -1)

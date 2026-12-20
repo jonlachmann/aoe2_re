@@ -301,7 +301,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
 {
     int x, y;
     if (f40) {
-        T53DAC0Claim* c = (T53DAC0Claim*)((C_vt62819C*)this)->Target_53E790();
+        T53DAC0Claim* c = (T53DAC0Claim*)this->Target_53E790();
         if (c)
             c->workers_194--;
         f40 = 0;
@@ -440,7 +440,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f40) {
-            T53DAC0Claim* c = (T53DAC0Claim*)((C_vt62819C*)this)->Target_53E790();
+            T53DAC0Claim* c = (T53DAC0Claim*)this->Target_53E790();
             if (c) {
                 c->workers_194++;
                 f40 = 1;
@@ -567,7 +567,7 @@ char C_vt62819C::Update_53E1C0()
         else {
             rate = ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * task_30->workValue1_1c;
             if (target_10) {
-                float n = ((T53E1C0Lvl*)((C_vt62819C*)this)->Target_53E790())->workers_194;
+                float n = ((T53E1C0Lvl*)this->Target_53E790())->workers_194;
                 if (n > 1.0f)
                     rate = ((n - 1.0f) * 0.33f + 1.0f) / n * rate;
             }
@@ -653,7 +653,7 @@ MATCH_FUNC(0x53E790)
 T53E790Obj* C_vt62819C::Target_53E790()
 {
     if (*(T53E790Obj* volatile*)&target_10) {
-        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        C_vt62D238* w = g_6645c4->world_41C;
         T53E790Obj* t = (T53E790Obj*)target_10;
         if (((T53E790Obj*)w->GetObject_5EA420(targetId_18)) == t) {
             if (t->master_08->type_04 != 0x50)
@@ -676,7 +676,7 @@ void C_vt62819C::SetTarget_53E7E0(C_vt61CE24* t)
     {
         if (f40)
         {
-            T53E790Obj* o = ((C_vt62819C*)this)->Target_53E790();
+            T53E790Obj* o = this->Target_53E790();
             if (o)
                 o->b194--;
             f40 = 0;

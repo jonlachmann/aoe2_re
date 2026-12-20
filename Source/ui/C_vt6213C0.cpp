@@ -2658,7 +2658,7 @@ void C_vt6213C0::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213S
         } else {
             if (mode == 0x80 || fog) {
                 if (kind == 3) {
-                    if (((int*)(((M6213PlayerInfo*)p->world_8c)->arr[((M6213PlayerInfo*)p->world_8c)->idx] + 0xfc))[p->player_id])
+                    if (((int*)(((char**)p->world_8c->players_4c)[p->world_8c->curr_player_94] + 0xfc))[p->player_id])
                         u->Draw(a2, a3, a4, u->fac);
                 } else if (kind) {
                     u->Draw(a2, a3, a4, (int)p->field_158);

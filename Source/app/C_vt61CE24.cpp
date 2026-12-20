@@ -503,7 +503,7 @@ void C_vt61CE24::Save_407FD0(void* a1)
     sub_48C860(a1);
     sub_4BEBD0(a1, &this->byte_12c, 1);
     sub_4BEBD0(a1, &this->orders_134, 1);
-    ((T4058C0Target*)this->actions_130)->Method_405880(a1);
+    this->actions_130->Method_405880(a1);
 }
 
 MATCH_FUNC(0x407E30)
@@ -2156,7 +2156,7 @@ void* C_vt61CE24::CopyPath_48E5C0(int* out)
         return 0;
     T48E5C0Pts* p = (T48E5C0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        C_vt62D238* w = g_6645c4->world_41C;
         p = (T48E5C0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
         if (!p)
             return 0;
@@ -2183,7 +2183,7 @@ float C_vt61CE24::PathDist_48E6A0()
         return g_61C584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        C_vt62D238* w = g_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
             return g_61C584;
@@ -2202,7 +2202,7 @@ float C_vt61CE24::PathDist_48E710(float x, float y, float z)
         return g_61C584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        C_vt62D238* w = g_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
             return g_61C584;

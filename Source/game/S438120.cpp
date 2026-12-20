@@ -388,7 +388,7 @@ char* S438120::BufText_438A40(int player)
         return 0;
     int b = gran_12c;
     int a = buf_11c;
-    int elapsed = ((S4BEF50*)frameTimer_104)->Stats_4BF130(0x32);
+    int elapsed = frameTimer_104->Stats_4BF130(0x32);
     int prod = a * b;
     int rem = bufLeft_124;
     sub_5FCE14((char*)ADDR(0x6654a0), (char*)ADDR(0x65103c),
@@ -480,7 +480,7 @@ int S438120::OptimalBuf_438B80()
 MATCH_FUNC(0x438C10)
 int S438120::OptimalGran_438C10()
 {
-    unsigned int v = ((S4BEF50*)frameTimer_104)->M_4BFD0(0x32);
+    unsigned int v = frameTimer_104->M_4BFD0(0x32);
     optGran_218 = v;
     if (v > 0x96)
         v = 0x96;

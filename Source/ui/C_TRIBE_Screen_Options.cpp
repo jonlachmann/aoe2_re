@@ -2725,7 +2725,7 @@ int C_vt621F6C::Resize_4A11F0(int w, int h)
 {
     int pl, pt, pr, pb;
     int x0, y0, x1, y1;
-    C_vt621F6C* p = (C_vt621F6C*)parent_40;
+    C_vt621F6C* p = parent_40;
     if (p)
     {
         pr = p->rect_r_98;
@@ -3420,7 +3420,7 @@ int C_vt621F6C::MouseDown_4A16C0(int button, int x, int y,
         down_time_d8 = timeGetTime();
         mouse_action_f0 = 1;
         if (tab_stop_74 && parent_40 && down_button_f1 == 1)
-            parent_40->SetCurrChild_4A1DD0((C_vt621F6C*)this);
+            parent_40->SetCurrChild_4A1DD0(this);
     }
     if (!handle_mouse_80)
         return 0;

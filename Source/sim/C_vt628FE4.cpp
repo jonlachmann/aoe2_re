@@ -478,7 +478,7 @@ char C_vt628FE4::Update_549B20()
         case 1:
         case 2:
             if (target2_14) {
-            if (actor_08->Dist_52B460((C_vt627094*)target2_14) > 1.0) {
+            if (actor_08->Dist_52B460(target2_14) > 1.0) {
                 timer_2C = -3.0f;
                 actor_08->Set_48CBB0();
                 return 0;

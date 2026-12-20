@@ -58,7 +58,7 @@ public:
     char pad_801[3];
     int field_804;                // +0x804
 };
-static inline C_vt62D238* W51E060() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W51E060() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x51E060)
 C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     : B51E060("Mission Dialog")
@@ -223,7 +223,7 @@ public:
     char* GetStr_4CFA00(int a1, int a2);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T51E060World, T51E690World
-static inline C_vt62D238* W51E690() { return (C_vt62D238*)g_6645c4->world_41C; }
+static inline C_vt62D238* W51E690() { return g_6645c4->world_41C; }
 class T51E690Txt : public C_vt621F6C {
 public:
     virtual void slot_61();

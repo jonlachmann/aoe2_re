@@ -1246,7 +1246,7 @@ void C_vt627428::M_530360(C_vt627428* a1)
     if (((Master627428*)a1->master_08)->kind_4 == 0x46 && a1->field_180 != 0)
         field_1F8++;
     if (((Master627428*)a1->master_08)->class_16 == 0x2a) {
-        Owner531120* o = (Owner531120*)owner_0C;
+        Owner531120* o = owner_0C;
         if (o->fA1) {
             field_1F0++;
             float t = o->res_a8->f[0x1c / 4];
@@ -1298,7 +1298,7 @@ void C_vt627428::M_5303E0(C_vt627428* a1)
     if (((Master627428*)a1->master_08)->kind_4 == 0x46 && a1->field_180 != 0)
         field_1F8--;
     if (((Master627428*)a1->master_08)->class_16 == 0x2a) {
-        Owner531120* o = (Owner531120*)owner_0C;
+        Owner531120* o = owner_0C;
         if (o->fA1) {
             field_1F0--;
             float t = o->res_a8->f[0x1c / 4];
@@ -1420,8 +1420,8 @@ void C_vt627428::DropFirstCarried_530FA0()
 {
     if (carriedCount_1E2 == 0)
         return;
-    ((Owner531120*)owner_0C)->Vt_78(
-        0x50, -((Owner531120*)owner_0C)->Sum_5A5AD0(((P530FA0*)id_1DC)->type), 0);
+    owner_0C->Vt_78(
+        0x50, -owner_0C->Sum_5A5AD0(((P530FA0*)id_1DC)->type), 0);
     ((P530FA0*)id_1DC)->amount--;
     unsigned char change = this->carriedChanges_1EC;
     this->carriedTotal_1E4 -= 1;
@@ -1452,11 +1452,11 @@ void C_vt627428::DrainCarried_531050()
             for (int n = amount; n != 0; n--)
                 ((T531050Owner*)owner_0C)->AddCost_59FA00(type);
         }
-        ((Owner531120*)owner_0C)->Vt_78(0x50,
-            -((Owner531120*)owner_0C)->Sum_5A5AD0(type) * amount, 0);
+        owner_0C->Vt_78(0x50,
+            -owner_0C->Sum_5A5AD0(type) * amount, 0);
     }
     if (field_1EE != -1) {
-        g_6645c4->Notify_40(0x7d, ((Owner531120*)owner_0C)->id_9c, field_1EE, 0, 0);
+        g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
         field_1EE = -1;
     }
     carriedCount_1E2 = 0;
@@ -1493,8 +1493,8 @@ found:
         for (int c = n; c != 0; c--)
             ((T530CA0Owner*)owner_0C)->AddCost_59FA00(type);
     }
-    ((Owner531120*)owner_0C)->Vt_78(0x50,
-        -(((Owner531120*)owner_0C)->Sum_5A5AD0(type) * n), 0);
+    owner_0C->Vt_78(0x50,
+        -(owner_0C->Sum_5A5AD0(type) * n), 0);
     ((P530FA0*)id_1DC)[i].amount -= amt;
     unsigned char change = this->carriedChanges_1EC;
     this->carriedTotal_1E4 -= amt;
@@ -1509,7 +1509,7 @@ found:
     }
     if (i == 0) {
         if (field_1EE != -1) {
-            g_6645c4->Notify_40(0x7d, ((Owner531120*)owner_0C)->id_9c, field_1EE, 0, 0);
+            g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = -1;
         }
         ((T531050Acts*)acts_1E8)->Clear_4058C0();
@@ -1547,7 +1547,7 @@ void C_vt627428::DropCarriedAt_530E00(int index)
 found:
     short type = ((P530FA0*)id_1DC)[j].type;
     ((T530CA0Owner*)owner_0C)->AddCost_59FA00(type);
-    ((Owner531120*)owner_0C)->Vt_78(0x50, -((Owner531120*)owner_0C)->Sum_5A5AD0(type), 0);
+    owner_0C->Vt_78(0x50, -owner_0C->Sum_5A5AD0(type), 0);
     ((P530FA0*)id_1DC)[j].amount--;
     unsigned char change = this->carriedChanges_1EC;
     this->carriedTotal_1E4 -= 1;
@@ -1562,7 +1562,7 @@ found:
     }
     if (index == 0) {
         if (field_1EE != -1) {
-            g_6645c4->Notify_40(0x7d, ((Owner531120*)owner_0C)->id_9c, field_1EE, 0, 0);
+            g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = -1;
         }
         ((T531050Acts*)acts_1E8)->Clear_4058C0();
@@ -2182,7 +2182,7 @@ void C_vt627428::SetOwner_534580(Owner531120* p)
         ((Vt627428G*)this)->Vis_F0(owner_0C, 0, -1, 0);
     GiveAttrs_5275B0();
     if (ai_int_6c)
-        ((C_cluster_416ED0*)ai_int_6c)->M_419700(((Owner531120*)owner_0C)->map_8c->f10);
+        ((C_cluster_416ED0*)ai_int_6c)->M_419700(owner_0C->map_8c->f10);
     ((Vt531120*)this)->V170(id_04, id_04, 0x20b, p->id_9c, 0, 0);
 }
 
@@ -2309,14 +2309,14 @@ bool C_vt627428::M_534940(C_vt627094* target, int a2)
             || 0x210 == ((Master627428*)master_08)->f10
             || 0x2c2 == ((Master627428*)master_08)->f10) {
             if (object_state_48 == 2) {
-                ((Owner531120*)owner_0C)->Vt_A4(0x70, world_x_38, world_y_3c, world_z_40, 0);
+                owner_0C->Vt_A4(0x70, world_x_38, world_y_3c, world_z_40, 0);
                 ((Vt531120*)this)->V74();
                 goto fail;
             }
         }
         if (((Master627428*)master_08)->f144 < 0) {
             
-            if (((Master627428*)master_08)->f1a8 < 0 || ((Master627428*)master_08)->f1a8 >= ((Owner531120*)owner_0C)->f70)
+            if (((Master627428*)master_08)->f1a8 < 0 || ((Master627428*)master_08)->f1a8 >= owner_0C->f70)
                 return sub_434FB0(tg, a2);
         }
         unsigned char mb = ((Master627428*)master_08)->f198;
@@ -2355,7 +2355,7 @@ after_n:
         }
 gate:
         if (((Master627428*)master_08)->f144 >= 0 || n > 0) {
-            Owner531120* o = (Owner531120*)tg->owner_0C;
+            Owner531120* o = tg->owner_0C;
             if (o->id_9c > 0) {
                 S534940Obj* ob = (S534940Obj*)o->Vt_A4(0x70, tg->world_x_38, tg->world_y_3c, tg->world_z_40, 0);
                 if (ob && ((Master627428*)master_08)->class_16 == 0x36)
@@ -2723,7 +2723,6 @@ void C_vt627428::M_531BC0(int a1)
 #ifndef MATCHED_NATIVE
 struct V3_531BF0 { float x, y, z; };
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
-struct T531BF0Map { char pad_00[0xa8]; float dt_a8; };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class U531BF0 {
 public:
@@ -2789,7 +2788,7 @@ void C_vt627428::M_531BF0()
     if (((C_vt62B0A8*)master_08)->height_3c < g_61d998 && count == 0) {
         if (*(float*)&field_244 > g_61C584) {
             C_vt622368* o = (C_vt622368*)owner_0C;
-            *(float*)&field_244 -= ((T531BF0Map*)o->world_8c)->dt_a8;
+            *(float*)&field_244 -= o->world_8c->delta_sec_a8;
             if (*(float*)&field_244 < g_61C584) {
                 *(float*)&field_244 = 0;
                 o->Slot_144(id_04);
@@ -4261,7 +4260,7 @@ char C_vt627428::Vt_52E420()
                     if (((C_vt627844*)u)->field_180 <= 1) {
                         if (u->AI_52BDA0())
                             ((AI530460*)u->AI_52BDA0())->Vt_54(1);
-                        M_530460((C_vt61CE24*)u, -1.0f, -1.0f);
+                        M_530460(u, -1.0f, -1.0f);
                     } else {
                         ((C_vt627844*)u)->field_180--;
                     }

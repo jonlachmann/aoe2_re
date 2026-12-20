@@ -21,10 +21,10 @@ void C_cluster_438F10::M_438F10()
     {
         for (int i = 0; i < count_E58; i++)
         {
-            int p = (int)((R438F10*)records_E54)[i].fileName_0;
+            int p = (int)records_E54[i].fileName_0;
             if (p != 0)
                 Free_5F90B0((void*)p);
-            ((R438F10*)records_E54)[i].fileName_0 = 0;
+            records_E54[i].fileName_0 = 0;
         }
         Free_5F90B0((void*)records_E54);
         records_E54 = 0;
