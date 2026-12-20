@@ -318,7 +318,7 @@ MATCH_FUNC(0x596320)
 int C_vt62B0A8::Copy_596320(C_vt62B0A8* src)
 {
     int i;
-    ((C_cluster_473C10*)this)->Copy_597BB0(src);
+    this->Copy_597BB0(src);
     type_04 = 80;
     f1bc = src->f1bc;
     f1c0 = src->f1c0;

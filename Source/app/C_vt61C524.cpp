@@ -787,7 +787,7 @@ int C_vt61C71C::Complete_403490()
             ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660 != 0)
             ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
         if (target_10->owner_0c->player_id == 0)
-            ((O403490*)target_10)->V_4C(actor_08->owner_0c);
+            target_10->ChangeOwner_408960(actor_08->owner_0c);
         if (!field_3c)
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
         SetState_4015F0(1);

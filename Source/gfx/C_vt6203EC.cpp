@@ -916,7 +916,7 @@ void C_vt6203EC::SetVote_45C2F0(int player, int state)
                 btn = btnAbstain_870;
                 break;
             }
-            ((C_cluster_4AF870*)btn)->SelectRadio_4AF870();
+            btn->SelectRadio_4AF870();
         }
         sub_4378C0(log_93c, 1, "UpdateStatus - player %d - status %d", player, state);
     } else {

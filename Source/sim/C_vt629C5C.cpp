@@ -2552,7 +2552,7 @@ idle:
             Wait5782D0(g, player_f4->info_f0->clock_8c->time_10);
         } else {
             float x, y;
-            if (((T5782D0Path*)l)->Line_1D0(2, &x, &y, &pts) == 1) {
+            if (l->Line_48DCD0(2, &x, &y, &pts) == 1) {
                 g->Task_570BF0(this, player_f4, 0xc, 0);
                 g->sub_f8 = 0xb;
                 SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);

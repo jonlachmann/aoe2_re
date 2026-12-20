@@ -72,7 +72,7 @@ char C_vt623AE4::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
 MATCH_FUNC(0x4CA060)
 char C_vt623AE4::Reset_4CA060()
 {
-    ((T4C1510*)this)->Reset_4C1510();
+    this->Reset_4C1510();
     return 1;
 }
 

@@ -220,7 +220,7 @@ int C_cluster_49F630::GetFocusPanel_47DA00()
 { return this->GetFocusPanel_47DA00(); }
 
 int T4A5C10Panels::M_49FE60()
-{ ((C_cluster_49F630*)this)->M_49FE60(); return 0; }
+{ this->M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
 { return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }

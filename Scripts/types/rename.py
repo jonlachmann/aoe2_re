@@ -1984,6 +1984,64 @@ def complete_at(t, name, use):
     return False
 
 
+def split_fn_type(ty):
+    """'R (A, B) __attribute__((thiscall))' -> (R, [A, B]) or None."""
+    ty = re.sub(r"\s*__attribute__\(\(\w+\)\)\s*$", "", ty or "").strip()
+    m = re.match(r"^(.*?)\s*\((.*)\)$", ty)
+    if not m or "(" in m.group(1):
+        return None
+    ps = [ntype(x) for x in split_params(m.group(2))] if m.group(2).strip() not in ("", "void") else []
+    return ntype(m.group(1)), ps
+
+
+def arg_fits(t, a, P):
+    """The argument expression a converts to parameter type P without changing its bits."""
+    a0 = strip(a)
+    A = ntype(decl_type(a0)[0] or "")
+    if A == P:
+        return True
+    if P.endswith("*") and A.endswith("*"):
+        if P in ("void*",):
+            return not A.startswith("const ")
+        pa, pp = pointee(A), pointee(P)
+        return bool(pa and pp and pa in t.records and pp in rec_chain(t, pa))
+    if P.endswith("*") and a0.kind == "IntegerLiteral" and a0.rest.rstrip().endswith(" 0"):
+        return True
+    if P in INTLIKE and A in INTLIKE:
+        return True
+    return False
+
+
+def call_compatible(t, cast, vty, cty):
+    """A call through the view (method type vty) can call the method of type cty instead: the same number of
+    parameters, every argument fits cty's parameter, and the return type is the same (or the result is
+    unused and neither returns float)."""
+    a, b = split_fn_type(vty), split_fn_type(cty)
+    if not a or not b or len(a[1]) != len(b[1]) or "..." in a[1] or "..." in b[1]:
+        return False
+    me = cast.parent
+    while me is not None and me.kind in ("ParenExpr", "ImplicitCastExpr"):
+        me = me.parent
+    call = me.parent if me is not None and me.kind == "MemberExpr" else None
+    if call is None or call.kind != "CXXMemberCallExpr" or call.children[0] is not me:
+        return False
+    args = call.children[1:]
+    if len(args) != len(b[1]):
+        return False
+    for x, P, Pv in zip(args, b[1], a[1]):
+        if P != Pv and not (P.endswith("*") and Pv.endswith("*")) and not (P in INTLIKE and Pv in INTLIKE):
+            return False                     # an arithmetic parameter of another type: other code at the call
+        if not arg_fits(t, x, P):
+            return False
+    if a[0] != b[0]:
+        q = call.parent
+        while q is not None and q.kind in ("ParenExpr", "ExprWithCleanups"):
+            q = q.parent
+        if q is None or q.kind != "CompoundStmt" or "float" in a[0] or "float" in b[0] or "double" in a[0] + b[0]:
+            return False
+    return True
+
+
 def remap_member(t, cast, st, md, own, name, view=None):
     """`((V*)x)->m`: the member of x's own class at the same offset with the same type (a field), or the
     non-virtual method with the same _ADDR suffix and the same type; None if there is none (or two)."""
@@ -2029,7 +2087,10 @@ def remap_member(t, cast, st, md, own, name, view=None):
         if len(idx) != 1 or idx[0] >= len(vt[s]):
             return None
         a, b = vt[V][idx[0]], vt[s][idx[0]]
-        if (a["ret"], a["params"]) != (b["ret"], b["params"]) or a["name"].startswith("~") or b["name"].startswith("~"):
+        if a["name"].startswith("~") or b["name"].startswith("~"):
+            return None
+        if (a["ret"], a["params"]) != (b["ret"], b["params"]) and not call_compatible(
+                t, cast, "%s (%s)" % (a["ret"], a["params"]), "%s (%s)" % (b["ret"], b["params"])):
             return None
         nn = b["name"]
         if len([e for e in vt[s] if e["name"] == nn]) != 1:
@@ -2066,7 +2127,8 @@ def remap_member(t, cast, st, md, own, name, view=None):
                     ci = C.meth_info(c) or {}
                     if "virtual" in (ci.get("tail") or "") or "static" in (ci.get("tail") or ""):
                         continue
-                    if decl_type(c)[0] == ty and (cn, X) not in hits:
+                    if (decl_type(c)[0] == ty or call_compatible(t, cast, ty, decl_type(c)[0])) and \
+                            (cn, X) not in hits:
                         hits.append((cn, X))
         hits = [h for h in hits if member_reachable(t, st, h[1], h[0])]
         names = set(h[0] for h in hits)

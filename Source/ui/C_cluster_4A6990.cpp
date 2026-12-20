@@ -74,7 +74,7 @@ void C_cluster_4A6990::Reset_4A6990()
     ReleaseEntry_4A6DD0();
     C_cluster_4A6990* node = field_04;
     if (node) {
-        ((T4A6990*)node)->Reset_4A6990();
+        node->Reset_4A6990();
         sub_5F90B0(node);
         field_04 = 0;
     }

@@ -697,7 +697,7 @@ void C_vt62C47C::ApplyPlayerLists_5C21F0(C_vt62B5A0* p)
             ((T5C21F0Obj**)p->masters_74)[t]->b_5a = 0;
         }
     }
-    ((T59C600Tech*)p->tech_102c)->Sweep_591290();
+    p->tech_102c->Sweep_591290();
     if (g_6645c4->gameMode_1D8 != 7) {
         switch (f51e4[idx]) {
         case 1: p->Age_59FB00(0x19); break;

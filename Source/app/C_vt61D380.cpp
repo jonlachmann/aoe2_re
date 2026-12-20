@@ -46,7 +46,7 @@ C_vt61D380* C_vt61D380::Init_40B540(float x, float y, float z, float a4, float a
 MATCH_FUNC(0x40B5A0)
 C_vt61D380* C_vt61D380::Copy_40B5A0(C_vt61D380* src)
 {
-    ((C_cluster_40A040*)this)->Copy_40A040(src);
+    this->Copy_40A040(src);
     this->next_6c = 0;
     this->prev_70 = 0;
     this->field_74 = src->field_74;

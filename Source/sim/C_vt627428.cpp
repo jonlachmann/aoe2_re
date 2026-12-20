@@ -1215,7 +1215,7 @@ void C_vt627428::Ungarrison_535480()
     C_vt627428* g = (C_vt627428*)inside_obj_20;
     if (!g)
         return;
-    ((Vt627428G*)g)->Ungarrison_EC(this);
+    g->Detach_EC(this);
     if (inside_obj_20 == g)
         return;
     if (g->master_08->type_04 == 0x50)
@@ -2182,7 +2182,7 @@ MATCH_FUNC(0x534700)
 float C_vt627428::TravelFactor_534700(C_vt627428* a1)
 {
     float v = 1.0f;
-    if (((Vt531120*)this)->Vt_368(a1))
+    if (this->Slot_368(a1))
         v = 1.25f;
     else if (world_z_40 < a1->world_z_40)
         v = 0.75f;
@@ -3052,7 +3052,7 @@ int C_vt627428::Task_5354D0(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 MATCH_FUNC(0x535660)
@@ -3075,7 +3075,7 @@ int C_vt627428::Task_535660(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 MATCH_FUNC(0x5357F0)
@@ -3098,7 +3098,7 @@ int C_vt627428::Task_5357F0(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 MATCH_FUNC(0x535980)
@@ -3125,7 +3125,7 @@ int C_vt627428::Task_535980(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 MATCH_FUNC(0x535B50)
@@ -3148,7 +3148,7 @@ int C_vt627428::Task_535B50(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 MATCH_FUNC(0x535CE0)
@@ -3171,7 +3171,7 @@ int C_vt627428::Task_535CE0(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 
@@ -3307,7 +3307,7 @@ void C_vt627428::Repair_536CE0(C_vt627428* t)
         kind = acts_130->Top_406170()->Kind_18();
     } else if (task && (cur = acts_130->Make_08(task, t, t->world_x_38, t->world_y_3c, t->world_z_40)) != 0) {
         kind = ((Act627428*)cur)->Kind_18();
-        ((Vt531120*)this)->V_318((T548220*)cur);
+        this->SetAction_408850(cur);
     } else {
         kind = 0;
     }
@@ -3367,7 +3367,7 @@ void C_vt627428::Work_536E80(C_vt627428* t, unsigned char mode)
         Act627428* a = acts_130->Make_08(found, t, t->world_x_38, t->world_y_3c, t->world_z_40);
         if (a) {
             a->Kind_18();
-            ((Vt531120*)this)->V_318((T548220*)a);
+            this->SetAction_408850(a);
         }
     }
     if (ai_int_6c) {
@@ -3573,9 +3573,9 @@ int C_vt627428::LineOfSight_536450(C_vt627428* from)
         if (tx != lastx || ty != lasty) {
             lastx = tx;
             lasty = ty;
-            if (!((Vt531120*)this)->Vt_364(from, tx, ty, x0, y0, x1, y1, map, 0, &angle, &count) &&
-                !((Vt531120*)this)->Vt_364(from, tx + ox1, ty + oy1, x0, y0, x1, y1, map, 0, &angle, &count))
-                ((Vt531120*)this)->Vt_364(from, tx + ox2, ty + oy2, x0, y0, x1, y1, map, 0, &angle, &count);
+            if (!this->Slot_364(from, tx, ty, x0, y0, x1, y1, map, 0, &angle, &count) &&
+                !this->Slot_364(from, tx + ox1, ty + oy1, x0, y0, x1, y1, map, 0, &angle, &count))
+                this->Slot_364(from, tx + ox2, ty + oy2, x0, y0, x1, y1, map, 0, &angle, &count);
         }
     }
     if (count < 1)
@@ -3715,7 +3715,7 @@ int C_vt627428::Task_537DE0(int id, int a2)
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
-    ((Vt531120*)this)->V_318((T548220*)task);
+    this->SetAction_408850(task);
     return 1;
 }
 
@@ -5049,14 +5049,14 @@ void C_vt627428::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6
         if (master_08->cls_16 == 0x36 && r == 0) {
             T548220* p = new T548220(this, -1);
             if (p)
-                ((Vt531120*)this)->V_318(p);
+                this->SetAction_408850(p);
             return;
         }
         if (master_08->cls_16 == 0x33 && r != 0) {
             T54C060* p = new T54C060((int)this, (int)t,
                 *(int*)&world_x_38, *(int*)&world_y_3c, -1);
             if (p)
-                ((Vt531120*)this)->V_318((T548220*)p);
+                this->SetAction_408850(p);
             return;
         }
         if (v != 0) {
@@ -5067,7 +5067,7 @@ void C_vt627428::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6
         && master_08->cls_16 == 0x36) {
         T548220* p = new T548220(this, -1);
         if (p)
-            ((Vt531120*)this)->V_318(p);
+            this->SetAction_408850(p);
         return;
     }
 AFTER:
@@ -6330,14 +6330,14 @@ int C_vt627428::UseUnit_5382B0(int id, int a2)
                     if (master_08->cls_16 == 0x36) {
                         T548220* p = new T548220(this, -1);
                         if (p)
-                            ((Vt531120*)this)->V_318(p);
+                            this->SetAction_408850(p);
                         return 0;
                     }
                 } else if (master_08->cls_16 == 0x33) {
                     T54C060* p = new T54C060((int)this, (int)t,
                         *(int*)&world_x_38, *(int*)&world_y_3c, -1);
                     if (p)
-                        ((Vt531120*)this)->V_318((T548220*)p);
+                        this->SetAction_408850(p);
                     return 0;
                 }
             }
@@ -6360,7 +6360,7 @@ int C_vt627428::M_538470(int a1, int a2)
         if (master_08->cls_16 == 0x36) {
             T548220* p = new T548220(this, -1);
             if (p)
-                ((Vt531120*)this)->V_318(p);
+                this->SetAction_408850(p);
             return 0;
         }
     }
@@ -6383,7 +6383,7 @@ int C_vt627428::M_538560(float a1, float a2, float a3, float a4, int a5, int a6)
         if (master_08->cls_16 == 0x36) {
             T548220* p = new T548220(this, -1);
             if (p)
-                ((Vt531120*)this)->V_318(p);
+                this->SetAction_408850(p);
             return 0;
         }
     }
