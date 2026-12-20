@@ -590,11 +590,11 @@ void C_lobby_433550::SatisfyLaunchCriteria_434460(int what)
         if (gameType_30 != 4 && gameType_30 != 5)
         {
             ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: Launching regular");
-            ((T5BB930Game*)g_6645c4)->LobbyLaunch_5BB930(0);
+            g_6645c4->LobbyLaunch_5BB930(0);
             return;
         }
         ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: Launching restore");
-        ((T5BB930Game*)g_6645c4)->LobbyLaunch_5BB930(1);
+        g_6645c4->LobbyLaunch_5BB930(1);
     }
 }
 

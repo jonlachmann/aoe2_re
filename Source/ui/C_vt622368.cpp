@@ -703,7 +703,7 @@ unsigned char C_vt622368::State_4ACD30()
             }
         } else if (lost != 0)
             break;
-        ((C_vt622368_VT*)this)->Del_04(1);
+        this->SetState_4AACE0(1);
         world_8c->game_over_2a = 2;
     } while (0);
 end:
@@ -1445,7 +1445,7 @@ void C_vt622368::M_4AAE60(int a1)
 {
     char old = b_a3;
     b_a3 = 1;
-    ((C_vt622368_VT*)this)->Del_04(2);
+    this->SetState_4AACE0(2);
     if (old == 0)
         g_6645c4->Notify_40(5, player_id, a1, 0, 0);
 }
@@ -2036,7 +2036,7 @@ void C_vt622368::M_4AC440()
     list_78->SweepDead_49A6A0();
     M_4ADEF0();
     if (((S4AC9Sub*)score_84)->Refresh_5D0700() == 1)
-        ((C_vt622368_VT*)this)->Del_04(2);
+        this->SetState_4AACE0(2);
     b20 = 0;
     if (map_164)
         map_164->Scan_5DD520(member_ac);

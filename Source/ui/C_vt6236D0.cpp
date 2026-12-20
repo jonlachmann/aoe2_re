@@ -19,7 +19,7 @@ extern int __cdecl sub_5FCA45();   // rand
 MATCH_FUNC(0x4C02F0)
 C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 {
-    ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
+    this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x6236d0;
     memcpy((char*)this + 0x38, &data, 0x4c4);
     this->field_24 = 1.75f;
@@ -324,7 +324,7 @@ char C_vt6236D0::Step_4C0910(int dir, int* px, int* py, int terr)
 MATCH_FUNC(0x4C25B0)
 C_vt623804* C_vt623804::Init_4C25B0(int a1, int a2, int a3)
 {
-    ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
+    this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623804;
     memcpy((char*)this + 0x38, (void*)a3, 0x3e0 * 4);
     this->field_24 = 1.5f;

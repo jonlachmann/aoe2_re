@@ -1857,7 +1857,7 @@ char C_vt627428::M_52F5D0(float amt)
         hp_30 = (float)m->hp_2a;
     field_218 += amt;
     if (field_218 >= (float)m->f17e) {
-        ((Vt627428*)this)->Vt_64(2);
+        this->SetState_52AC50(2);
         return 1;
     }
     return 0;
@@ -5829,11 +5829,11 @@ void C_vt627428::SetType_533A80(M533A80* t)
         sprite_list_18->Remove_41A820(snd);
         void* old = master_08;
         master_08 = (C_vt621200*)t;
-        ((Spr533A80*)sprite_list_18)->Play_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
+        sprite_list_18->Add_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
         master_08 = (C_vt621200*)old;
     }
     if (master_08->cls_16 == 0x2f && t->class_16 != 0x2f && ai_int_6c)
-        ((C_vt61D890*)unit_ai_6c)->SetStance_4174A0(0);
+        unit_ai_6c->SetStance_4174A0(0);
     ((B435DF0*)this)->SetType_435DF0(t);
 }
 
@@ -6106,7 +6106,7 @@ void C_vt627428::Attach_537510(C_vt627428* o)
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && ((List533A80*)objects_24)->count == 1) {
         sprite_list_18->Remove_41A820(snd);
-        ((Spr533A80*)sprite_list_18)->Play_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
+        sprite_list_18->Add_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
     }
 }
 

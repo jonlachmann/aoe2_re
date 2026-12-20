@@ -452,7 +452,7 @@ char C_vt628FE4::Update_549B20()
         actor_08->attribute_type_held_4c = target_10->attribute_type_held_4c;
         if (target_10->attribute_amount_held_44 <= 0.0f)
             target_10->ZeroHp_74();
-        ((T628FE4Obj*)actor_08)->AddAttr_8C(gain, 1, 0);
+        actor_08->SetAttr_52B350(gain, 1, 0);
         if (fabs(actor_08->attribute_amount_held_44 - lim) < 0.5
             || (target_10->attribute_amount_held_44 <= 0.0f
                 && !actor_08->M_407BC0(target_10->master_08->id_10)))

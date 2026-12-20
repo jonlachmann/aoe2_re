@@ -2012,6 +2012,29 @@ def arg_fits(t, a, P):
     return False
 
 
+INT_RANGE = {"char": (-128, 127), "signed char": (-128, 127), "unsigned char": (0, 255), "bool": (0, 1),
+             "short": (-32768, 32767), "unsigned short": (0, 65535), "int": (-2 ** 31, 2 ** 31 - 1),
+             "long": (-2 ** 31, 2 ** 31 - 1), "unsigned int": (0, 2 ** 32 - 1), "unsigned": (0, 2 ** 32 - 1),
+             "unsigned long": (0, 2 ** 32 - 1)}
+
+
+def lit_fits(x, P, Pv):
+    """x is an integer constant both integral parameter types P and Pv hold."""
+    if P not in INT_RANGE or Pv not in INT_RANGE:
+        return False
+    a = strip(x)
+    neg = False
+    if a.kind == "UnaryOperator" and "prefix '-'" in a.rest and a.children:
+        neg, a = True, strip(a.children[0])
+    if a.kind not in ("IntegerLiteral", "CharacterLiteral"):
+        return False
+    m = re.search(r" (\d+)\s*$", a.rest)
+    if not m:
+        return False
+    v = -int(m.group(1)) if neg else int(m.group(1))
+    return all(INT_RANGE[T][0] <= v <= INT_RANGE[T][1] for T in (P, Pv))
+
+
 def call_compatible(t, cast, vty, cty):
     """A call through the view (method type vty) can call the method of type cty instead: the same number of
     parameters, every argument fits cty's parameter, and the return type is the same (or the result is
@@ -2029,6 +2052,8 @@ def call_compatible(t, cast, vty, cty):
     if len(args) != len(b[1]):
         return False
     for x, P, Pv in zip(args, b[1], a[1]):
+        if P != Pv and lit_fits(x, P, Pv):
+            continue                         # an integer constant: `push imm` whatever the integral type
         if P != Pv and not (P.endswith("*") and Pv.endswith("*")) and not (P in INTLIKE and Pv in INTLIKE):
             return False                     # an arithmetic parameter of another type: other code at the call
         if not arg_fits(t, x, P):

@@ -14,7 +14,7 @@ extern int __cdecl rand_5FCA45();
 MATCH_FUNC(0x4C9980)
 C_vt623A5C* C_vt623A5C::Ctor_4C9980(int a1, int a2, void* src)
 {
-    ((T4BF1C0*)this)->Init_4BF1C0(a1, a2, 1);
+    this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623A5C;
     this->field_24 = 2.1f;
     memcpy((char*)this + 0x38, src, 0x8ad6 * 4);
