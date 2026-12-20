@@ -1154,6 +1154,9 @@ extern unsigned int g_620960;
 // invert stance branch nested if (45); guided_search best edit swapped PathDone arms + negated condition (39 -> 38);
 // guided_search improved base 38 -> 38.
 // WIP: 37 instructions differ, blk 38 (was 38 instr/blk 39; blk-near guided_search: swapped PathDone arms and negated condition; permute: moved type = 2 declaration above early guards).
+// 2026-12-20: the third test is one sqrt compared twice (orig fcom nearR; fcomp farR): `float l` for it,
+// blk 38 -> 34. Left: the first two sqrts are still CSE'd and hoisted above the ft test (orig recomputes
+// each); inline Len helpers (const&, pointer, double), a Lt(d, r) helper, double l: no change or worse.
 WIP_FUNC(0x46C980)
 void C_vt620A64::M_46C980(int stance)
 {
@@ -1187,11 +1190,12 @@ void C_vt620A64::M_46C980(int stance)
                 farR = target_radius_364 + range_360 + farR;
             if (PathDone_488800() == 1 && M_46E890() == 0) {
                 int ft = form_F0->type_00;
+                float l;
                 if (ft == 1 && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) < farR)
                     type = 2;
                 else if (ft != 1 && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) < nearR)
                     type = 2;
-                else if (sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) > nearR && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) > farR)
+                else if ((l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x)) > nearR && l > farR)
                     type = 1;
             } else {
                 type = 1;
