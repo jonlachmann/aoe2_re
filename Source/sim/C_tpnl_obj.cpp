@@ -1272,6 +1272,11 @@ class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0
 // blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 48 (baseline), no drop.
 // Tried declare ty at function scope and assign inside (48), declare ty=0 at function scope then assign inside (48);
 // guided_search 48 -> 48.
+// 2026-12-20 cleaned-types wave: SetRect's top as `y + off` (TextOut keeps ty) 48 -> 39. The original
+// spills ty to [esp+0x14] (frame 0x90) and keeps (int)y in esi and off in ebp (bottom = esi+ebp+0xE);
+// every form with frame 0x90 (ty everywhere, `y + off` everywhere, ty top + `y + off + 0xe` bottom, ty
+// at function scope, 24 combos) is 55: ralog has the (int)y and y+off temps (or ty) at prio 240 taking
+// esi/ebp before off (176), which then splits. Left: lower ty's priority below off's.
 WIP_FUNC(0x5A9040)
 void C_tpnl_obj::DrawScore_5A9040()
 {
@@ -1314,7 +1319,7 @@ void C_tpnl_obj::DrawScore_5A9040()
             int ty = y + off;
             TextOutA(render_area_20->dc_38, x1, ty, name, strlen(name));
             ((Sprintf524130a)sub_5FCE14)(name, "%d", pl->f84->Get_4A2060());
-            SetRect(rect, x2, ty, width_14 + x_0c - 3, ty + 0xe);
+            SetRect(rect, x2, y + off, width_14 + x_0c - 3, ty + 0xe);
             DrawTextA(render_area_20->dc_38, name, -1, rect, 0x22);
             off += 0xe;
         }
