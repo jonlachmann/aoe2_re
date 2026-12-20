@@ -207,7 +207,7 @@ void C_vt628F04::Activate_548840(unsigned char v)
 #include "../app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-class T548870List { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 class T548870Master {
 public:
     char pad_00[0x16];
@@ -274,7 +274,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -288,7 +288,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -419,7 +419,7 @@ char C_vt628F04::Update_548BC0()
     }
     switch (state_0c) {
     case 11:
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
             SetTarget_402960(0);
             SetState_4015F0(0xb);
@@ -433,7 +433,7 @@ char C_vt628F04::Update_548BC0()
         }
         break;
     case 4:
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
         case 5:
             SetTarget_402960(0);

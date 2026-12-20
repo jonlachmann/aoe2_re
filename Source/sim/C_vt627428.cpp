@@ -1025,7 +1025,7 @@ float C_vt627428::M_537D90()
 
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
-class T530A20List { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 class T530A20Act {
 public:
     T530A20Act(C_vt627428* unit, int tech, int a3);
@@ -1036,8 +1036,8 @@ char C_vt627428::Research_530A20(int tech, int a2)
 {
     T530A20Act* a = new T530A20Act(this, tech, a2);
     if (a) {
-        ((T530A20List*)field_1BC)->Clear_4058C0();
-        ((T530A20List*)field_1BC)->Prepend_405F00(a);
+        ((C_vt61CAB4*)field_1BC)->Clear_4058C0();
+        ((C_vt61CAB4*)field_1BC)->Prepend_405F00(a);
         return 1;
     }
     return 0;
@@ -5125,7 +5125,6 @@ void C_vt627428::M_537C90()
 
 // 0x5377F0 — kind-3 units guard a target: queue a 0x40 guard action (ctor
 // 0x540790) as the only entry of the +0x130 list.
-class T5377F0Acts { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
 class T5377F0Act {
 public:
     T5377F0Act(C_vt627428* unit, void* target);
@@ -5138,7 +5137,7 @@ char C_vt627428::Guard_5377F0(void* target)
     if (((M5377F0*)master_08)->kind_1b0 == 3 && target) {
         T5377F0Act* a = new T5377F0Act(this, target);
         acts_130->Clear_4058C0();
-        ((T5377F0Acts*)acts_130)->Prepend_405F00(a);
+        ((C_vt61CAB4*)acts_130)->Prepend_405F00(a);
     }
     return 0;
 }

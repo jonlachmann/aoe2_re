@@ -2443,7 +2443,13 @@ def scan_castrep(t, op, out):
                         key += "@%s:%d" % (L[0], _SRC[L[0]].line_of(L[1]))
         elif x.kind == "DeclRefExpr":
             m = DREF.search(x.rest)
-            if m and x.rest.find("Var ") >= 0 and m.group(1) in t.by_addr:
+            if m and op.get("locals") and " Var " in " " + x.rest and m.group(1) in t.by_addr:
+                d = t.by_addr[m.group(1)]
+                if d.kind == "VarDecl" and d.parent is not None and d.parent.kind == "DeclStmt":
+                    L = t.loc(d.b) if d.b else None
+                    if L and L[0] != "?":
+                        key = "local:%s@%s:%d" % (name_of(d), L[0], _SRC[L[0]].line_of(L[1]))
+            elif m and x.rest.find("Var ") >= 0 and m.group(1) in t.by_addr:
                 d = t.by_addr[m.group(1)]
                 if d.parent is not None and d.parent.kind in ("TranslationUnitDecl", "LinkageSpecDecl"):
                     key = "::" + name_of(d)
@@ -2459,6 +2465,52 @@ def scan_castrep(t, op, out):
 
 
 SCAN["castrep"] = scan_castrep
+
+
+def _is_poly(t, name, depth=0):
+    for r in t.records.get(name, [])[:1]:
+        for c in r.children:
+            if c.kind == "CXXMethodDecl" and " virtual" in " " + (c.rest or ""):
+                return True
+            if c.kind == "CXXBaseSpecifier" or (c.kind == "public" and depth < 6):
+                pass
+        for b in rec_bases(t, name):
+            if depth < 6 and _is_poly(t, b, depth + 1):
+                return True
+    return False
+
+
+def _has_fields(t, name):
+    for r in t.records.get(name, [])[:1]:
+        for c in r.children:
+            if c.kind == "FieldDecl":
+                return True
+    return False
+
+
+def scan_vtrep(t, op, out):
+    """report: ((V*)x)->slot() where V is a fields-free slot view: (x's class, its polymorphism, V)."""
+    for n in t.top.walk():
+        if n.kind != "CStyleCastExpr" or not n.children:
+            continue
+        V = pointee(ntype(decl_type(n)[0] or ""))
+        if not V or V not in t.records or _has_fields(t, V) or not _is_poly(t, V):
+            continue
+        p = n.parent
+        while p is not None and p.kind in ("ParenExpr", "ImplicitCastExpr"):
+            p = p.parent
+        if p is None or p.kind != "MemberExpr":
+            continue
+        x = strip(n.children[0])
+        X = pointee(ntype(decl_type(x)[0] or ""))
+        if not X:
+            continue
+        vs = node_span(t, n)
+        where = "%s:%d" % (vs[0], _SRC[vs[0]].line_of(vs[1])) if vs else "?"
+        out["notes"].append("VTREP\t%s\t%s\t%s\t%s" % (X, "poly" if _is_poly(t, X) else "plain", V, where))
+
+
+SCAN["vtrep"] = scan_vtrep
 
 
 # ---- bofix: byte offsets onto declared fields
@@ -2569,6 +2621,9 @@ def scan_bofix(t, op, out):
             q = q.parent
         rvalue = deref and q is not None and q.kind == "ImplicitCastExpr" and "<LValueToRValue>" in q.rest
         if not res:
+            if op.get("report") and vs:
+                out["notes"].append("BOREP\t%s\t%d\t%s\t%s:%d\t%s" % (rec, off, T0, vs[0], _SRC[vs[0]].line_of(vs[1]),
+                                                                       "deref" if deref else "addr"))
             veto()
             continue
         path, fty, exact = res

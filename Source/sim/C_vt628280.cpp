@@ -130,7 +130,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
             targetZ_28 = (target_10)->world_z_40;
             T53E9B0Move* a = new T53E9B0Move(actor_08, ((C_vt61CE24*)target_10), 0.2f, this->M_53F020());
             if (a) {
-                ((TActList*)subActions_34)->Prepend_405F00(a);
+                subActions_34->Prepend_405F00(a);
                 a->SetByte_409E10(1);
                 return;
             }
@@ -152,7 +152,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(actor_08, target2_14, 0.2f, this->M_53F020());
                 if (a) {
-                    ((TActList*)subActions_34)->Prepend_405F00(a);
+                    subActions_34->Prepend_405F00(a);
                     a->SetByte_409E10(1);
                     timer_2C = 0;
                     return;
@@ -164,7 +164,7 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     case 11: {
         T53E9B0Move* a = new T53E9B0Move(actor_08, targetX_20, targetY_24, targetZ_28, 0.2f, this->M_53F020());
         if (a) {
-            ((TActList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             a->SetByte_409E10(1);
             return;
         }

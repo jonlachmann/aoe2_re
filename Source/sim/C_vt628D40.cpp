@@ -145,7 +145,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -159,7 +159,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 6:
@@ -207,7 +207,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
                 SetState_4015F0(0xd);
                 return;
             }
-            ((TActList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             a->SetByte_409E10(1);
             return;
         }

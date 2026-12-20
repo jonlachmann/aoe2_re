@@ -53,13 +53,7 @@ public:
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class T51FF10;
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
-class T628FE4Sub {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual unsigned char State_10();  // +0x10
-    void Clear_4058C0();
-    void Prepend_405F00(void* a);
-};
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 // The 0x44-byte move actions queued on +0x34 (0x4073F0 to a point,
 // 0x407460 to an object).
 class T628FE4Move {

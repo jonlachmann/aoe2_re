@@ -123,7 +123,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -139,7 +139,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -195,7 +195,7 @@ char C_vt6287CC::Update_542E00()
     }
     switch (state_0c) {
     case 11:
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
             SetTarget_402960(0);
             SetState_4015F0(0xb);
@@ -211,7 +211,7 @@ char C_vt6287CC::Update_542E00()
         }
         break;
     case 4:
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
         case 5:
             SetTarget_402960(0);

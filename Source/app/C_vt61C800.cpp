@@ -106,7 +106,7 @@ void C_vt61C800::SetState_403A40(unsigned char s)
             return;
         }
         m->SetByte_409E10(1);
-        ((T61C800List*)subActions_34)->Prepend_405F00(m);
+        subActions_34->Prepend_405F00(m);
         return;
     }
     }
@@ -126,7 +126,7 @@ char C_vt61C800::Update_403BD0()
         return 3;
     }
     case 11:
-        switch (((T61C800List*)subActions_34)->State_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
             SetTarget_402960(0);
             SetState_4015F0(0xb);

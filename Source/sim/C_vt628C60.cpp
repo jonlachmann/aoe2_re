@@ -119,7 +119,7 @@ public:
 MATCH_FUNC(0x547380)
 void C_vt628C60::SetState_547380(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     if (s == 4) {
         if (target_10 && target_10->master_08->cls_16 == 0x2a) {
@@ -129,7 +129,7 @@ void C_vt628C60::SetState_547380(unsigned char s)
                 return;
             }
             a->SetByte_409E10(1);
-            ((TActList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             return;
         }
         SetState_4015F0(0xd);
@@ -220,7 +220,7 @@ unsigned char C_vt628C60::Update_547470()
             }
             return 0;
         }
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 3:
         case 4:
             timer_2C = -0.5f;

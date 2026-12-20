@@ -351,7 +351,7 @@ void C_vt61CAB4::RemapTasks_4061F0(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x405F00)
-void C_vt61CAB4::Prepend_405F00(int a1)
+void C_vt61CAB4::Prepend_405F00(void* a1)
 {
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
@@ -371,7 +371,7 @@ void C_vt61CAB4::Prepend_405F00(int a1)
 // 0x405F50 — append an object at the list tail (destroy it instead once the
 // owner's +0x48 state is past 2), then notify it with slot +0x1C (1).
 MATCH_FUNC(0x405F50)
-void C_vt61CAB4::Append_405F50(int a1)
+void C_vt61CAB4::Append_405F50(void* a1)
 {
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {

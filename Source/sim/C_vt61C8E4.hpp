@@ -8,7 +8,7 @@
 
 class U403FC0;   // unit / target view (sim/C_vt61C8E4.cpp)
 class S589AF0;  // task record
-class V403FC0;   // movement object at +0x34
+class C_vt61CAB4;   // movement object at +0x34
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61C8E4_Base
 class C_vt61C8E4 : public C_vt61D2C0 {
 

@@ -207,7 +207,7 @@ public:
 MATCH_FUNC(0x54C210)
 void C_vt629294::SetState_54C210(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 11: {
@@ -221,7 +221,7 @@ void C_vt629294::SetState_54C210(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 6: {
@@ -318,7 +318,7 @@ unsigned char C_vt629294::Update_54C3D0()
     }
     switch (state_0c) {
     case 11: {
-        unsigned char r = ((TActList*)subActions_34)->Status_10();
+        unsigned char r = subActions_34->Status_10();
         switch (r) {
         case 4:
             SetTarget_402960(0);

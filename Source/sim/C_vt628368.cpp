@@ -367,7 +367,7 @@ public:
 MATCH_FUNC(0x53FB30)
 void C_vt628368::SetState_53FB30(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:
@@ -387,7 +387,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         break;
     }
     case 4: {
@@ -399,7 +399,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         a->mode_3d = 2;
         break;

@@ -233,7 +233,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -249,7 +249,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -288,7 +288,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
                 SetState_4015F0(0xd);
                 return;
             }
-            ((TActList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             a->SetByte_409E10(1);
             if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
                 field_44 = ((C_vt61CE24*)target_10)->world_y_3c;

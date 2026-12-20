@@ -323,7 +323,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             break;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         break;
     }
     case 4: {
@@ -337,7 +337,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             SetState_4015F0(0xd);
             break;
         }
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         break;
     }
@@ -350,7 +350,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
                 SetState_4015F0(0xd);
                 break;
             }
-            ((TActList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             a->SetByte_409E10(1);
             break;
         }
@@ -496,7 +496,7 @@ char C_vt62819C::Update_53E1C0()
     }
     switch (state_0c) {
     case 11:
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
             SetTarget_402960(0);
             SetState_4015F0(0xb);
@@ -513,7 +513,7 @@ char C_vt62819C::Update_53E1C0()
         break;
     case 4:
     case 223:
-        switch (((TActList*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
         case 5:
             SetTarget_402960(0);

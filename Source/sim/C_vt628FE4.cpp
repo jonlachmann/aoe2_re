@@ -191,7 +191,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((T628FE4Sub*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -210,7 +210,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        ((T628FE4Sub*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -241,7 +241,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
                     SetState_4015F0(2);
                     return;
                 }
-                ((T628FE4Sub*)subActions_34)->Prepend_405F00(a);
+                subActions_34->Prepend_405F00(a);
                 a->SetByte_409E10(1);
                 return;
             }
@@ -315,7 +315,7 @@ char C_vt628FE4::Update_549B20()
         break;
     case 11:
     case 15:
-        switch (((T628FE4Sub*)subActions_34)->State_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
             SetTarget_402960(0);
             if (state_0c == 11) {
@@ -356,7 +356,7 @@ char C_vt628FE4::Update_549B20()
                 SetState_4015F0(4);
             }
         }
-        switch (((T628FE4Sub*)subActions_34)->State_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
         case 5:
             SetTarget_402960(0);
@@ -469,7 +469,7 @@ char C_vt628FE4::Update_549B20()
             }
             return 0;
         }
-        switch (((T628FE4Sub*)subActions_34)->State_10()) {
+        switch (subActions_34->Status_10()) {
         case 3:
         case 4:
         case 5:

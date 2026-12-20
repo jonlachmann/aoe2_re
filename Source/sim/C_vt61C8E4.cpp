@@ -260,13 +260,7 @@ public:
 #undef U4_403FC0
 #include "sim/S589AF0.hpp"   // folded: D403FC0 (task record)
 // Movement object at [action+0x34]: slot +0x10 reports the move result.
-class V403FC0 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual unsigned char Status_10();   // +0x10
-    void Clear_4058C0();
-    void Prepend_405F00(void* a);
-};
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
 MATCH_FUNC(0x403FC0)
@@ -362,7 +356,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             return;
         }
         a->SetByte_409E10(1);
-        ((V403FC0*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -401,7 +395,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             SetState_4015F0(0xd);
             return;
         }
-        ((V403FC0*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -450,7 +444,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                     SetState_4015F0(0xd);
                     return;
                 }
-                ((V403FC0*)subActions_34)->Prepend_405F00(a);
+                subActions_34->Prepend_405F00(a);
                 a->SetByte_409E10(1);
                 return;
             }
@@ -537,7 +531,7 @@ char C_vt61C8E4::Update_404850()
         }
         return 0;
     case 0xb: case 0xf: case 0xf2:
-        switch (((V403FC0*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4:
             SetTarget_402960(0);
             if (state_0c == 0xb) {
@@ -592,7 +586,7 @@ char C_vt61C8E4::Update_404850()
             }
             return 0;
         }
-        switch (((V403FC0*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 4: case 5:
             SetTarget_402960(0);
             SetState_4015F0(0xb);
@@ -715,7 +709,7 @@ char C_vt61C8E4::Update_404850()
             }
             return 0;
         }
-        switch (((V403FC0*)subActions_34)->Status_10()) {
+        switch (subActions_34->Status_10()) {
         case 3: case 4:
             timer_2C = -3.0f;
             ((U403FC0*)actor_08)->V_2EC();

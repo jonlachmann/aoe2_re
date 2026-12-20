@@ -87,7 +87,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
             SetState_4015F0(2);
             return;
         }
-        subActions_34->Prepend_405F00((int)a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }

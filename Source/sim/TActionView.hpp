@@ -11,13 +11,7 @@ struct TActRes {                  // player +0xA8 attribute floats
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "app/C_vt61CE24.hpp"   // folded: TActUnit
 
-class TActList {                 // action +0x34: the unit's action list (0x61CAB4 object,
-public:                           // app/T4058C0Target.hpp is its unit-side view)
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual unsigned char Status_10();                        // +0x10
-    void Clear_4058C0();
-    void Prepend_405F00(void* a);
-};
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
 class S589AF0;           // sim/S589AF0.hpp (RGE task)
 // engine: RGE_Action (base vtable 0x61D2C0)

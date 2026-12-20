@@ -6,7 +6,7 @@
 
 class T621518List;   // ui/C_vt621518.cpp
 class T621518Master;   // ui/C_vt621518.cpp
-class T621518Queue;   // ui/C_vt621518.cpp
+class C_vt61CAB4;   // ui/C_vt621518.cpp
 class C_vt622368;   // ui/C_vt621518.cpp
 
 // engine: RGE_Missile_Object (built by the type-60 master make slot 0x476F70)
@@ -39,7 +39,7 @@ public:
     char pad_b8[0xc0 - 0xb8];
     unsigned char field_c0;       // +0xC0
     char pad_c1[0x130 - 0xc1];
-    T621518Queue* queue_130;      // +0x130
+    C_vt61CAB4* queue_130;      // +0x130
     char pad_134[0x164 - 0x134];
     int field_164;                // +0x164
     char pad_168[0x170 - 0x168];

@@ -92,7 +92,9 @@ class T4056B0 : public TObj405B70 { public: T4056B0(TGame405B70*, TSrc405B70*); 
 // engine: unit action list (RGE_Action_List)
 class C_vt61CAB4 {
 public:
-    char pad_00[4];
+    // vtable 0x61CAB4 (the bodies are the non-virtual _ADDR methods below; +0x00 is D_4057B0)
+    virtual void vslot_00(); virtual void vslot_04(); virtual void vslot_08(); virtual void vslot_0c();
+    virtual unsigned char Status_10();   // +0x10 status of the current action
     char* owner_04;               // +0x04
     N4061C0* head_08;            // +0x08 list head
 
@@ -102,18 +104,19 @@ public:
     void Load_4057F0(int fd);
     void Save_405880(int fd);
     void Clear_4058C0();
-    void Append_405F50(int a1);
+    void Append_405F50(void* a1);
     void PopFront_405FD0();           // unresolved callee at 0x405FD0
     int IsBusy_4060F0();
     int M_406110(int a1, int a2, int a3, int a4);
     int Retarget_406140(int a1, int a2, int a3, int a4);
+    bool Check_4060A0();
     int HasActionType_4060B0(int a1);
     void* FindByType_406180(int a1);
     int CurrentAction_406170();             // head node obj (current action)
     int CurrentTask_4061B0();               // current action +0x30
     void M_406060(int a1);
     void* M_406020();
-    void Prepend_405F00(int a1);
+    void Prepend_405F00(void* a1);
     char M_405E60();
     char Update_405EB0();
     void RemapTasks_4061F0(int a1, int a2, int a3);

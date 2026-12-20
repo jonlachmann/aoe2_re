@@ -90,7 +90,7 @@ char C_vt61C62C::Update_402AF0()
     case 4:
         if (timer_2C <= 0.0)
             SetState_4015F0(6);
-        switch (((T402AF0List*)subActions_34)->State_10())
+        switch (subActions_34->Status_10())
         {
         case 1:
         case 3:
@@ -101,7 +101,7 @@ char C_vt61C62C::Update_402AF0()
     case 6:
         if (timer_2C <= 0.0)
             SetState_4015F0(4);
-        switch (((T402AF0List*)subActions_34)->State_10())
+        switch (subActions_34->Status_10())
         {
         case 1:
             SetState_4015F0(3);
@@ -128,7 +128,7 @@ char C_vt61C62C::Update_402AF0()
             SetState_4015F0(3);
             return 0;
         }
-        ((T402AF0List*)subActions_34)->Prepend_405F00(m);
+        subActions_34->Prepend_405F00(m);
         SetState_4015F0(4);
         break;
     }

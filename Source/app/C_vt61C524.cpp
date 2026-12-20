@@ -396,7 +396,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
             SetState_4015F0(0xd);
             return;
         }
-        subActions_34->Prepend_405F00((int)a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         a->field_3d = 2;
         return;
@@ -434,7 +434,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
             SetState_4015F0(0xd);
             return;
         }
-        subActions_34->Prepend_405F00((int)a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         a->field_3d = 2;
         if (!is50 && ((C_vt61CE24*)target_10) != 0)
@@ -495,11 +495,7 @@ public:
     float Dist_52B460(Tg403250* t);
 };
 #undef V8
-class L403250 {
-public:
-    virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3();
-    virtual unsigned char Poll_10();      // +0x10
-};
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 MATCH_FUNC(0x403250)
 char C_vt61C71C::Update_403250()
 {
@@ -519,7 +515,7 @@ char C_vt61C71C::Update_403250()
     }
     switch (state_0c) {
     case 11: {
-        unsigned char r = ((L403250*)subActions_34)->Poll_10();
+        unsigned char r = subActions_34->Status_10();
         if (r > 0 && r <= 3) {
             SetState_4015F0(1);
             break;
@@ -528,7 +524,7 @@ char C_vt61C71C::Update_403250()
     }
     case 4:
         if (target_10 && !((Tg403250*)target_10)->M_52AD50()) {
-            switch (((L403250*)subActions_34)->Poll_10()) {
+            switch (subActions_34->Status_10()) {
             case 4:
             case 5:
                 SetTarget_402960(0);
@@ -1281,7 +1277,7 @@ char C_vt61C524::Update_401930()
     case 4:
     case 5:
     case 11:
-        switch (((L401930*)subActions_34)->Poll_10())
+        switch (subActions_34->Status_10())
         {
         case 4:
             SetState_4015F0(0xe);
@@ -2033,7 +2029,7 @@ C_vt627094* C_vt61D2C0::Target2_409E40()
 }
 
 #ifndef MATCHED_NATIVE
-class Q4015F0 { public: void Clear_4058C0(); void Prepend_405F00(int a); };
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 #endif
 
 // State change: 2 resets the retry count; 4/5/11 (re)queue the sub-move
@@ -2078,7 +2074,7 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
             return;
         }
         a->SetByte_409E10(1);
-        subActions_34->Prepend_405F00((int)a);
+        subActions_34->Prepend_405F00(a);
         a->field_3d = field_3d;
         timer_2C = 0;
         return;

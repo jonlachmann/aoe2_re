@@ -254,7 +254,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         }
         a->f3d = 1;
         a->SetByte_409E10(1);
-        ((T6288B8List*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         return;
     }
     case 4: {
@@ -290,7 +290,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             return;
         }
         a->f3d = 1;
-        ((T6288B8List*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         return;
     }
@@ -406,7 +406,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                     return;
                 }
                 mv->f3d = 1;
-                ((T6288B8List*)subActions_34)->Prepend_405F00(mv);
+                subActions_34->Prepend_405F00(mv);
                 mv->SetByte_409E10(1);
                 return;
             }

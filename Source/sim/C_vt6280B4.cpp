@@ -107,7 +107,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         T53CD90Action4* a = new T53CD90Action4(((C_vt627094*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         if (a)
         {
-            ((T6280B4ActionList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             SetState_4015F0(6);
             return;
         }
@@ -129,7 +129,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         T53CD90Action5* a = new T53CD90Action5(((C_vt627094*)actor_08), target_10, range, ((int)task_30->moveGfx_34));
         if (a)
         {
-            ((T6280B4ActionList*)subActions_34)->Prepend_405F00(a);
+            subActions_34->Prepend_405F00(a);
             SetState_4015F0(6);
             return;
         }
@@ -158,9 +158,9 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
 MATCH_FUNC(0x53CF70)
 unsigned char C_vt6280B4::Update_53CF70()
 {
-    if (((T6280B4ActionList*)subActions_34)->Check_4060A0())
+    if (subActions_34->Check_4060A0())
     {
-        unsigned char r = ((T6280B4ActionList*)subActions_34)->Status_10();
+        unsigned char r = subActions_34->Status_10();
         if (r > 0 && r <= 5)
         {
             subActions_34->Clear_4058C0();
@@ -339,7 +339,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
 MATCH_FUNC(0x53D750)
 int C_vt6280B4::Stop_53D750()
 {
-    if (((T6280B4ActionList*)subActions_34)->Check_4060A0())
+    if (subActions_34->Check_4060A0())
     {
         subActions_34->Clear_4058C0();
         targetX_20 = -1.0f;

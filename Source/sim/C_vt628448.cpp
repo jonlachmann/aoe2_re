@@ -81,7 +81,7 @@ void C_vt628448::SetState_540820(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         break;
     }
     case 6:
@@ -96,7 +96,7 @@ void C_vt628448::SetState_540820(unsigned char s)
             return;
         }
         a->SetByte_409E10(1);
-        ((TActList*)subActions_34)->Prepend_405F00(a);
+        subActions_34->Prepend_405F00(a);
         break;
     }
     }
@@ -132,7 +132,7 @@ char C_vt628448::Update_5409A0()
                     SetState_4015F0(0xd);
             }
         } else {
-            switch (((TActList*)subActions_34)->Status_10()) {
+            switch (subActions_34->Status_10()) {
             case 3:
             case 4:
                 timer_2C = -0.5f;
@@ -159,7 +159,7 @@ char C_vt628448::Update_5409A0()
                     SetState_4015F0(0xd);
             }
         } else {
-            switch (((TActList*)subActions_34)->Status_10()) {
+            switch (subActions_34->Status_10()) {
             case 3:
             case 4:
                 timer_2C = -0.5f;

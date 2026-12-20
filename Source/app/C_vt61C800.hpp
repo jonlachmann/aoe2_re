@@ -28,13 +28,7 @@ public:
     void SetByte_409E10(int v);
     char pad_00[0x44];
 };
-class T61C800List {               // C_vt61CAB4 view (action list at +0x34)
-public:
-    virtual void L_000(); virtual void L_004(); virtual void L_008(); virtual void L_00C();
-    virtual unsigned char State_10();
-    void Clear_4058C0();
-    void Prepend_405F00(T61C800Move* a);
-};
+#include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61C800_Base
 class C_vt61C800 : public C_vt61D2C0 {
