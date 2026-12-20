@@ -312,10 +312,14 @@ static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 // move it) and the Place_468CF0 push/register order. permute 15 rounds flat.
 // blk-near 2026-12-18: 3 tries + guided_search, best blk 13 (was 15), kept improvement, no drop.
 // Kept: split cols_14 = rows_18 = (int)(hi.x - lo.x) into cols_14 = ...; rows_18 = cols_14 (15 -> 13).
-// No further: pointer-local slot clear (13), nested if for count_04 + count_C guard (13); guided_search 13 -> 13.
-WIP_FUNC(0x466430)
+// 2026-12-20 MATCH: `sp = 0` first reference + (*sp)[k] slot clear (SIB order, 13 -> 12) and the grow
+// call through an inline GrowBy(extra) (the original recomputes count_04 + extra inside it: no CSE
+// with the guard's sum across the inline boundary, 12 -> 0).
+static inline int GrowBy(C_cluster_465B10* f, int extra) { return f->Grow_469340(f->count_04 + extra); }
+MATCH_FUNC(0x466430)
 int C_cluster_465B10::Box_466430(TFormGroup* g)
 {
+    TFormSlot** sp = 0;
     if (!g || g->count_d0 <= 0)
         return 0;
     Vector3 lo;
@@ -324,14 +328,15 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
     hi.y = 0.0f;
     lo.z = lo.x = g->spacing_118 * -0.5f;
     hi.z = hi.x = g->spacing_118 * 0.5f;
+    sp = &slots_0c;
     for (int k = 0; k < cap_08; ++k)
-        slots_0c[k].field_40 = 0;
+        (*sp)[k].field_40 = 0;
     count_04 = 0;
     for (int r = 3; r >= 0; --r) {
         C_cluster_469D80* rk = g->ranks_174.Find_46A500(r);
         if (!rk || rk->count_C <= 0)
             continue;
-        if (count_04 + rk->count_C > cap_08 && !Grow_469340(count_04 + rk->count_C))
+        if (count_04 + rk->count_C > cap_08 && !GrowBy(this, rk->count_C))
             continue;
         if (count_04 == 0) {
             if (rk->count_C == 1) {
