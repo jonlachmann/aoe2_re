@@ -824,27 +824,10 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
                            int sl, int st, int sw, int sh, int a14, int a15, int a16);
 extern int g_66c9b0;
 extern int g_66c9b4;
-// WIP: 864 vs 865 bytes. (1) `lea ebx,[ecx+edi]` for l+w: fixed in W10 by a
-// dead `l = 0;` first reference (commutative add order); (2) in the Blt tail VC6 hoists 0 into edi (`xor edi,edi`,
-// `push edi`, `cmp eax,edi`) where the original uses immediates/`test`. Dropping
-// one zero use (the first g_66c9b4 = 0) removes the hoist, so it's a use-count
-// threshold. Tried: volatile/long/unsigned/void* globals, an int fx param, a
-// ternary, a DDObj* local, nested-if form, the hr==0 || Error()==0 tail (that
-// one fixed the branch targets). Merging the two GDI calls into if/else with
-// one shared `g_66c9b4 = 0` removed the same hoist there.
-// Bucket CONST (docs/wip_analysis.md): 3 dword uses of 0 in a region put it in a
-// register. Scripts/permute.py: no exact form. W10: an inline DDCheck helper
-// for the hr tail keeps the hoist.
-// 2026-12-17 ralog: #0 is split; the tail piece (def L932, prio 3) takes the
-// free edi, the head piece ebp. Six if/return spellings of the hr tail, an int
-// fx param, void* casts on trans/ColorKeyOn and `&&` without `!= 0`: no change.
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
-// Tried merging dual Blt fn_14 calls with ternary flags (29), rewriting hr tail with !hr || !Error (10),
-// removing dead initial l = 0 to cut a zero use (11: add order regressed, hoist stayed).
-// W13: removing the unconditional dead g_66c9b4 = 0 store before hr tail -> blk 1 (only that store missing,
-// hoist gone); guided on 1 no gain. Reinserting the store as 0L/0x0/false/casts/char/short/double/hr&0/
-// local z/comma/inline helper, store before g_66c9b0, nested if, or hr!=0 return form all keep hoist (10-11).
-WIP_FUNC(0x460880)
+// 2026-12-20 MATCH: the GDI branch `goto done` to one shared final `g_66c9b4 = 0` (VC6 tail-copies it into
+// both GDI arms) plus `g_66c9b4 = 0; if (hr && (g_66c9b4 = Error(hr))) return;` before it. The old form (each
+// path its own store) split the #0 web and hoisted 0 into edi.
+MATCH_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 {
     if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) {
@@ -873,8 +856,7 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
         else
             sub_445850(dst->BitmapInfo_C, dst->Bits, &dst->ClipLeft, x, y, w, h,
                        BitmapInfo_C, Bits, l, t, w, h, 1, 0, 0);
-        g_66c9b4 = 0;
-        return;
+        goto done;
     }
     if (Surface_3C == 0 || dst == 0 || dst->Surface_3C == 0)
         return;
@@ -943,8 +925,11 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
     else
         hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1000000, 0);
     g_66c9b0 = hr;
-    if (hr == 0 || (g_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) == 0)
-        g_66c9b4 = 0;
+    g_66c9b4 = 0;
+    if (hr != 0 && (g_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) != 0)
+        return;
+done:
+    g_66c9b4 = 0;
 }
 
 // One opaque run of a row's span list: inclusive [start, end] columns.
