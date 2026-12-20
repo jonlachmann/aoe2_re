@@ -727,7 +727,7 @@ int C_vt6239A8::ParseText_4C6E50(char* s, char a)
             sub_5FCE14_3(line, (char*)0x64d2b8, s);
         else
             sub_5FCE14_4(line, (char*)0x64d6a4,
-                (char*)(g_6645c4->field_24 + 0x187b), s);
+                (g_6645c4->progInfo_24->dir_187b), s);
         sub_5FCE14_3(temp, (char*)0x64d2b8, s);
         tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
         slot = slot_str_289fc[slot_depth_2ef8c];
@@ -1225,7 +1225,7 @@ char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         ParseText_4C6E50(arg_str_2f7ec[0], 0);
         return 1;
     case 0x5c:
-        sub_5FCE14(path, (char*)"%s%s", g_6645c4->field_24 + 0x187b, arg_str_2f7ec[0]);
+        sub_5FCE14(path, (char*)"%s%s", g_6645c4->progInfo_24->dir_187b, arg_str_2f7ec[0]);
         LoadScript_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
         return 1;
     case 0x0b:

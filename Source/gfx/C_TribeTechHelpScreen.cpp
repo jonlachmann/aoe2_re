@@ -1231,7 +1231,7 @@ int C_TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int sh
 // local view kept: the app's +0x24 config object is kept as an int.
 #include <string.h>
 struct T451A60Point { int x, y; };
-struct T451A60Cfg { char pad_00[0x8c8]; int left_8c8; };
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(T451A60Point* pt);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
@@ -1244,7 +1244,7 @@ int C_TribeTechHelpScreen::Idle_451A60()
     EdgeScroll_459400();
     Scroll_451BA0();
     GetCursorPos(&pt);
-    int x = pt.x - ((T451A60Cfg*)g_6645c4->field_24)->left_8c8;
+    int x = pt.x - g_6645c4->progInfo_24->border_8c8;
     int y = pt.y;
     if (fe28 == 0) {
         if (fe34 == x && fe38 == y) {
@@ -3940,7 +3940,7 @@ void C_TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, int* rect);
 extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int key);
-struct T459400Cfg { char pad_00[0x8c0]; int on_8c0; char pad_8c4[4]; int edge_8c8; };
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 MATCH_FUNC(0x459400)
 int C_TribeTechHelpScreen::EdgeScroll_459400()
 {
@@ -3949,7 +3949,7 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
     T451A60Point pt;
     int rc[4];
     if (GetForegroundWindow() != render_area_20->hwnd_4
-        || ((T459400Cfg*)g_6645c4->field_24)->on_8c0 == 0 || !have_focus_78
+        || g_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
         || (g_66EA48.GetCapturePanel_48F970() && g_66EA48.GetCapturePanel_48F970() != (int)this)
         || fde4
         || (curr_child_3c && ((S4A2060*)curr_child_3c)->Get_4A2060()
@@ -3959,12 +3959,12 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
     }
     GetWindowRect(render_area_20->hwnd_4, rc);
     GetCursorPos(&pt);
-    T459400Cfg* cfg = (T459400Cfg*)g_6645c4->field_24;
+    ProgInfo* cfg = g_6645c4->progInfo_24;
     if (GetAsyncKeyState(1) < 0 || GetAsyncKeyState(2) < 0)
         goto done;
-    if (pt.x < GetX_47DA00() + cfg->edge_8c8)
+    if (pt.x < GetX_47DA00() + cfg->border_8c8)
         dir = -1;
-    else if (pt.x > GetWidth_5C07A0() - cfg->edge_8c8 + GetX_47DA00())
+    else if (pt.x > GetWidth_5C07A0() - cfg->border_8c8 + GetX_47DA00())
         dir = 1;
     else
         goto done;

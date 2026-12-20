@@ -157,7 +157,7 @@ static inline char* AiFileBody_4CE6E0(S4CGetBulk* self, int index, int build_lis
         }
         char* name = self->str_131c[index];
         if (strcmp(name, random_s) != 0 && strcmp(name, none_s) != 0) {
-            sub_5FCE14_sss(self->path_107c, "%s%s.ai", ((S4CGetBulk*)g_6645c4->field_24)->name_156c, name);
+            sub_5FCE14_sss(self->path_107c, "%s%s.ai", g_6645c4->progInfo_24->dir_156c, name);
             return self->path_107c;
         }
     }
@@ -198,7 +198,7 @@ static inline char* CityFileBody_4CE8D0(S4CGetBulk* self, int index, int build_l
         }
         char* name = self->str_131c[index];
         if (strcmp(name, random_s) != 0 && strcmp(name, none_s) != 0) {
-            sub_5FCE14_sss(self->path_115c, "%s%s.cty", ((S4CGetBulk*)g_6645c4->field_24)->name_156c,
+            sub_5FCE14_sss(self->path_115c, "%s%s.cty", g_6645c4->progInfo_24->dir_156c,
                            self->str_135c[index]);
             return self->path_115c;
         }
@@ -241,7 +241,7 @@ static inline char* RulesFileBody_4CEAF0(S4CGetBulk* self, int index, int build_
         }
         char* name = self->str_131c[index];
         if (strcmp(name, random_s) != 0 && strcmp(name, none_s) != 0) {
-            sub_5FCE14_sss(self->path_123c, "%s%s.per", ((S4CGetBulk*)g_6645c4->field_24)->name_156c,
+            sub_5FCE14_sss(self->path_123c, "%s%s.per", g_6645c4->progInfo_24->dir_156c,
                            self->str_139c[index]);
             return self->path_123c;
         }
@@ -277,28 +277,28 @@ int S4CGetBulk::Get_4CE690()
 MATCH_FUNC(0x4CE6A0)
 char* S4CGetBulk::Get_4CE6A0()
 {
-    return (char*)this + 0x156c;
+    return this->name_156c;
 }
 
 // 0x4CE6B0 — the second inline path buffer at +0x164c.
 MATCH_FUNC(0x4CE6B0)
 char* S4CGetBulk::Get_4CE6B0()
 {
-    return (char*)this + 0x164c;
+    return this->name_164c;
 }
 
 // 0x4CE6C0 — the third inline path buffer at +0x172c.
 MATCH_FUNC(0x4CE6C0)
 char* S4CGetBulk::Get_4CE6C0()
 {
-    return (char*)this + 0x172c;
+    return this->name_172c;
 }
 
 // 0x4CE6D0 — the fourth inline path buffer at +0x180c.
 MATCH_FUNC(0x4CE6D0)
 char* S4CGetBulk::Get_4CE6D0()
 {
-    return (char*)this + 0x180c;
+    return this->name_180c;
 }
 
 extern float g_623e70;

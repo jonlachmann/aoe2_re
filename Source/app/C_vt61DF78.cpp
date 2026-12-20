@@ -120,18 +120,7 @@ extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unr
 // settings, close the help window and free the DLL / sound tables.
 #ifndef MATCHED_NATIVE
 class T41C330Reg { public: void WriteInt_4BDF50(int a, const char* s, int v); void D_4BDF10(); };
-class T41C330Cfg {
-public:
-    char pad_00[0x410];
-    int lib_410;                  // +0x410
-    char pad_414[0x8cc - 0x414];
-    int scroll_8cc;               // +0x8CC
-    char pad_8d0[0x8e0 - 0x8d0];
-    short mouse_8e0;              // +0x8E0
-    char pad_8e2[0x8f4 - 0x8e2];
-    int screen_8f4;               // +0x8F4
-    short detail_8f8;             // +0x8F8
-};
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 class T41C330Del { public: virtual void Del(int flags); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 class T41C330Profile { public: void Save_464A30(char* name); void D_464980(); };
@@ -152,7 +141,7 @@ public:
     char pad_04[0x1c - 4];
     T41C330Profile* profile_1c;   // +0x1C
     T41C330Log* log_20;           // +0x20
-    T41C330Cfg* cfg_24;           // +0x24
+    ProgInfo* cfg_24;           // +0x24
     void* hwnd_28;                // +0x28
     char pad_2c[0x34 - 0x2c];
     int pal_34;                   // +0x34
@@ -223,10 +212,10 @@ void V41C330::Dtor_41C330()
     char name[260];
     v->vtbl = (void*)0x61df78;
     if (v->map_68)
-        v->reg_1d4->WriteInt_4BDF50(1, "Screen Size", v->cfg_24->screen_8f4);
-    v->reg_1d4->WriteInt_4BDF50(1, "Graphics Detail Level", v->cfg_24->detail_8f8);
+        v->reg_1d4->WriteInt_4BDF50(1, "Screen Size", v->cfg_24->width_8f4);
+    v->reg_1d4->WriteInt_4BDF50(1, "Graphics Detail Level", v->cfg_24->field_8f8);
     v->reg_1d4->WriteInt_4BDF50(1, "Rollover Text", v->help_b48 ? 1 : 2);
-    if (v->cfg_24->mouse_8e0 == 2)
+    if (v->cfg_24->mode_8e0 == 2)
         v->reg_1d4->WriteInt_4BDF50(1, "Mouse Style", 2);
     else
         v->reg_1d4->WriteInt_4BDF50(1, "Mouse Style", 1);
@@ -358,7 +347,7 @@ void V41C330::Dtor_41C330()
         if (h)
             SendMessageA(h, 0x10, 0, 0);
     }
-    if (g_664510 && g_664510 != v->cfg_24->lib_410) {
+    if (g_664510 && g_664510 != v->cfg_24->hInstance_410) {
         FreeLibrary((void*)g_664510);
         g_664510 = 0;
     }
@@ -463,7 +452,7 @@ T41CB00Saved* C_vt61DF78::LoadGame_41CB00(char* name, int a2)
     int c;
     char path[300];
     int fd;
-    sub_5FCE14(path, (char*)0x64d6a4, (char*)field_24 + 0xd44, name);
+    sub_5FCE14(path, (char*)0x64d6a4, progInfo_24->dir_d44, name);
     if (a2)
         fd = ((T41CC10List*)playerProfile_1C)->OpenScenario_465070();
     else {
@@ -495,7 +484,7 @@ void* C_vt61DF78::M_41CC10(char* name, int a2)
     int ver;
     char path[300];
     int fd;
-    sub_5FCE14(path, (char*)0x64d6a4, (char*)field_24 + 0xd44, name);
+    sub_5FCE14(path, (char*)0x64d6a4, progInfo_24->dir_d44, name);
     if (a2)
         fd = ((T41CC10List*)playerProfile_1C)->OpenScenario_465070();
     else {
@@ -624,7 +613,7 @@ MATCH_FUNC(0x41DA70)
 int C_vt61DF78::SetupPalette_41DA70()
 {
     C_cluster_49F630* build = (C_cluster_49F630*)0x66ea48;
-    int r = build->GetPalette_49FB60((char*)(field_24 + 0x66e), 0xc544, 1);
+    int r = build->GetPalette_49FB60((progInfo_24->palette_66e), 0xc544, 1);
     palette_34 = r;
     return r != 0;
 }
@@ -1434,29 +1423,21 @@ void C_vt61DF78::Hook_421EC0()
         SetCursor_41FA40(g_61c308(0, 0x7f00));
 }
 
-class S421FSub {
-public:
-    char pad_00[0x8ec];
-    int field_8ec;
-    int field_8f0;
-    int field_8f4;
-    int unused_8f8;
-    int field_8fc;
-};
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
 
 MATCH_FUNC(0x421F20)
 void C_vt61DF78::M_421F20()
 {
-    S421FSub* s = (S421FSub*)field_24;
+    ProgInfo* s = (ProgInfo*)progInfo_24;
     fullScreen_5C = 1;
-    Resize_421FC0(s->field_8f4, s->field_8fc);
+    Resize_421FC0(s->width_8f4, s->height_8fc);
 }
 
 MATCH_FUNC(0x421F40)
 void C_vt61DF78::M_421F40()
 {
-    S421FSub* s = (S421FSub*)field_24;
+    ProgInfo* s = (ProgInfo*)progInfo_24;
     fullScreen_5C = 0;
     Resize_421FC0(s->field_8ec, s->field_8f0);
 }
@@ -1464,8 +1445,8 @@ void C_vt61DF78::M_421F40()
 MATCH_FUNC(0x421F60)
 void C_vt61DF78::M_421F60(int a, int b)
 {
-    ((S421FSub*)field_24)->field_8f4 = a;
-    ((S421FSub*)field_24)->field_8fc = b;
+    progInfo_24->width_8f4 = a;
+    progInfo_24->height_8fc = b;
     if (fullScreen_5C != 0)
         Resize_421FC0(a, b);
 }
@@ -1478,13 +1459,13 @@ MATCH_FUNC(0x421F90)
 void C_vt61DF78::M_421F90(int v)
 {
     g_65E3C0 = v;
-    *(short*)((char*)field_24 + 0x8f8) = v;
+    progInfo_24->field_8f8 = v;
 }
 
 MATCH_FUNC(0x421FB0)
 int C_vt61DF78::Get_421FB0()
 {
-    return *(short*)((char*)field_24 + 0x8f8);
+    return progInfo_24->field_8f8;
 }
 
 // 0x422180 — compare a trimmed +0x518 string of the basegame object with a1.
@@ -1495,7 +1476,7 @@ MATCH_FUNC(0x422180)
 bool C_vt61DF78::M_422180(int a1)
 {
     char buf[0x100];
-    sub_5FCB40(buf, (char*)field_24 + 0x518, 0xff);
+    sub_5FCB40(buf, progInfo_24->str_518, 0xff);
     buf[0xff] = 0;
     g_61C2D8(buf);
     if (sub_5FCC80(buf, a1))
@@ -1644,7 +1625,7 @@ int C_vt61DF78::SetupRegistry_41DC10()
 #ifdef MATCHED_NATIVE
     T41DC10Obj* p = new T41DC10Obj((int)(size_t)cv_config_ptr + 0x418);
 #else
-    T41DC10Obj* p = new T41DC10Obj(this->field_24 + 0x418);
+    T41DC10Obj* p = new T41DC10Obj((int)this->progInfo_24->cmdline_418);
 #endif
     *(int*)&this->registry_1D4 = (int)(size_t)p;
 #ifdef MATCHED_NATIVE
@@ -1698,7 +1679,7 @@ int C_vt61DF78::slot37_41DC80()
     buf[0xff] = 0;
     g_61C2D8(buf);
 #else
-    sub_5FCB40(buf, (char*)field_24 + 0x518, 0xff);
+    sub_5FCB40(buf, progInfo_24->str_518, 0xff);
     buf[0xff] = 0;
     CharUpperA(buf);
 #endif
@@ -1941,7 +1922,7 @@ int C_vt61DF78::ParseCommandLine_41D070()
     char num[0x100];
     char copy[0x100];
     char* p;
-    sub_5FCB40(buf, (char*)(this->field_24 + 0x518), 0xff);
+    sub_5FCB40(buf, (this->progInfo_24->str_518), 0xff);
     buf[0xff] = 0;
     g_61C2D8(buf);
     sub_5FCB40(copy, buf, 0xff);
@@ -1951,25 +1932,25 @@ int C_vt61DF78::ParseCommandLine_41D070()
         this->autoSave_B4C = 1;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d7e8)) || sub_5FCC80(buf, (char*)ADDR(0x64d7dc))
         || sub_5FCC80(buf, (char*)ADDR(0x64d7d0)))
-        *(int*)(this->field_24 + 0x890) = 1;
+        this->progInfo_24->field_890 = 1;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d7c0)) || sub_5FCC80(buf, (char*)ADDR(0x64d7b0))
         || sub_5FCC80(buf, (char*)ADDR(0x64d7a0)))
-        *(int*)(this->field_24 + 0x8a0) = 1;
+        this->progInfo_24->field_8a0 = 1;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d794)) || sub_5FCC80(buf, (char*)ADDR(0x64d788))
         || sub_5FCC80(buf, (char*)ADDR(0x64d77c)))
     {
-        *(int*)(this->field_24 + 0x8a4) = 1;
-        *(int*)(this->field_24 + 0x8ac) = 0;
-        *(int*)(this->field_24 + 0x8b0) = 1;
-        *(int*)(this->field_24 + 0x8b4) = 0;
-        *(int*)(this->field_24 + 0x8b8) = 0;
+        this->progInfo_24->sound_8a4 = 1;
+        this->progInfo_24->field_8ac = 0;
+        this->progInfo_24->field_8b0 = 1;
+        this->progInfo_24->field_8b4 = 0;
+        this->progInfo_24->field_8b8 = 0;
     }
     if (sub_5FCC80(buf, (char*)ADDR(0x64d774)))
         *(int*)((char*)this + 0x1f0) = 1;
     *(int*)ADDR(0x65299c) = sub_5FCC80(buf, (char*)ADDR(0x64d76c)) == 0;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d764)) || sub_5FCC80(buf, (char*)ADDR(0x64d758))
         || sub_5FCC80(buf, (char*)ADDR(0x64d74c)))
-        *(int*)(this->field_24 + 0x8a8) = 0;
+        this->progInfo_24->field_8a8 = 0;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d748)))
         g_65E3C0 = 0;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d744)))
@@ -1980,18 +1961,18 @@ int C_vt61DF78::ParseCommandLine_41D070()
         g_65E3C0 = 3;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d738)))
     {
-        *(int*)(this->field_24 + 0x8f4) = 0x320;
-        *(int*)(this->field_24 + 0x8fc) = 0x258;
+        this->progInfo_24->width_8f4 = 0x320;
+        this->progInfo_24->height_8fc = 0x258;
     }
     if (sub_5FCC80(buf, (char*)ADDR(0x64d730)))
     {
-        *(int*)(this->field_24 + 0x8f4) = 0x400;
-        *(int*)(this->field_24 + 0x8fc) = 0x300;
+        this->progInfo_24->width_8f4 = 0x400;
+        this->progInfo_24->height_8fc = 0x300;
     }
     if (sub_5FCC80(buf, (char*)ADDR(0x64d728)))
     {
-        *(int*)(this->field_24 + 0x8f4) = 0x500;
-        *(int*)(this->field_24 + 0x8fc) = 0x400;
+        this->progInfo_24->width_8f4 = 0x500;
+        this->progInfo_24->height_8fc = 0x400;
     }
     p = sub_5FD7C3(buf, (char*)ADDR(0x64d71c));
     if (p != 0)
@@ -2024,12 +2005,12 @@ int C_vt61DF78::ParseCommandLine_41D070()
     if (sub_5FCC80(buf, (char*)ADDR(0x64d708)) || sub_5FCC80(buf, (char*)ADDR(0x64d700))
         || sub_5FCC80(buf, (char*)ADDR(0x64d6f8)))
         *(int*)ADDR(0x66457c) = 1;
-    if (*(int*)(this->field_24 + 0x8a8) == 0
+    if (this->progInfo_24->field_8a8 == 0
         || sub_5FCC80(buf, (char*)ADDR(0x64d6f0)) || sub_5FCC80(buf, (char*)ADDR(0x64d6e4))
         || sub_5FCC80(buf, (char*)ADDR(0x64d6d8)))
-        *(int*)(this->field_24 + 0x8a4) = 0;
-    if (*(int*)(this->field_24 + 0x89c) == 1
-        && *(int*)(this->field_24 + 0x894) == 1)
+        this->progInfo_24->sound_8a4 = 0;
+    if (this->progInfo_24->field_89c == 1
+        && this->progInfo_24->field_894 == 1)
         this->customMouse_74 = 1;
     if (sub_5FCC80(buf, (char*)ADDR(0x64d6cc)) || sub_5FCC80(buf, (char*)ADDR(0x64d6bc))
         || sub_5FCC80(buf, (char*)ADDR(0x64d6ac)))
@@ -2082,21 +2063,21 @@ int C_vt61DF78::RegisterWindowClass_41D5D0()
     return ok != 0;
 #else
     int zero = 0;
-    if (*(int*)(this->field_24 + 0x414) != zero)
+    if (this->progInfo_24->field_414 != zero)
         return 1;
     TWndClassA wc;
-    char* cfgname = (char*)(this->field_24 + 0x645);
+    char* cfgname = (this->progInfo_24->cfgname_645);
     wc.cursor = 0;
     char ch = *cfgname;
     wc.menu = (char*)ADDR(0x662be0);
     if (ch != 0)
         wc.menu = cfgname;
     wc.icon = (void*)(size_t)(*(int (__stdcall**)(int, void*))
-        ADDR(0x61c2d0))(*(int*)(this->field_24 + 0x410),
-                        (void*)(this->field_24 + 0x61c));
-    wc.cls = (char*)(size_t)this->field_24;
+        ADDR(0x61c2d0))(this->progInfo_24->hInstance_410,
+                        (void*)(this->progInfo_24->str_61c));
+    wc.cls = (char*)(size_t)this->progInfo_24;
     wc.brush = 0;
-    wc.hInst = (void*)(size_t)*(int*)(this->field_24 + 0x410);
+    wc.hInst = (void*)(size_t)this->progInfo_24->hInstance_410;
     wc.style = 0xb;
     wc.proc = (void*)ADDR(0x41d670);
     wc.wndExtra = 0;
@@ -2153,7 +2134,7 @@ extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void* hwnd, void* af
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hwnd, int cmd);
 extern "C" __declspec(dllimport) int __stdcall UpdateWindow(void* hwnd);
 extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
-#define CFG41D6A0 ((char*)field_24)
+#define CFG41D6A0 ((char*)progInfo_24)
 #define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
 #endif
 MATCH_FUNC(0x41D6A0)
@@ -2243,7 +2224,7 @@ int C_vt61DF78::SetupDrawSystem_41D7F0()
 #ifdef MATCHED_NATIVE
     return 1;
 #else
-    if (*(int*)(this->field_24 + 0x89c) != 0)
+    if (this->progInfo_24->field_89c != 0)
     {
         void* dc = GetDC(0);
         int bpp = GetDeviceCaps(dc, 0xc);
@@ -2255,47 +2236,47 @@ int C_vt61DF78::SetupDrawSystem_41D7F0()
         }
     }
     ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FED0();
-    int cfg = this->field_24;
-    char m1 = *(int*)(cfg + 0x89c) ? 2 : 1;
-    char m2 = *(int*)(cfg + 0x894) ? 2 : 1;
-    int f = *(int*)(cfg + 0x8a0) != 0;
+    ProgInfo* cfg = this->progInfo_24;
+    char m1 = cfg->field_89c ? 2 : 1;
+    char m2 = cfg->field_894 ? 2 : 1;
+    int f = cfg->field_8a0 != 0;
     T41D7F0Draw* draw = new T41D7F0Draw();
     *(T41D7F0Draw**)&this->drawSystem_68 = draw;
     if (draw == 0)
         return 0;
-    ((C_cluster_45DF20*)draw)->EnumModes_45DF20(*(int*)(this->field_24 + 0x894));
+    ((C_cluster_45DF20*)draw)->EnumModes_45DF20(this->progInfo_24->field_894);
     if (!(((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(
-            *(int*)(this->field_24 + 0x8e4), 0, 8))
+            this->progInfo_24->width_8e4, 0, 8))
     {
-        if (*(int*)(this->field_24 + 0x8e4) != 0x320
+        if (this->progInfo_24->width_8e4 != 0x320
             && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x320, 0, 8))
         {
-            *(int*)(this->field_24 + 0x8e4) = 0x320;
-            *(int*)(this->field_24 + 0x8e8) = 0x258;
+            this->progInfo_24->width_8e4 = 0x320;
+            this->progInfo_24->height_8e8 = 0x258;
         }
-        else if (*(int*)(this->field_24 + 0x8e4) != 0x400
+        else if (this->progInfo_24->width_8e4 != 0x400
             && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x400, 0, 8))
         {
-            *(int*)(this->field_24 + 0x8e4) = 0x400;
-            *(int*)(this->field_24 + 0x8e8) = 0x300;
+            this->progInfo_24->width_8e4 = 0x400;
+            this->progInfo_24->height_8e8 = 0x300;
         }
-        else if (*(int*)(this->field_24 + 0x8e4) != 0x500
+        else if (this->progInfo_24->width_8e4 != 0x500
             && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x400, 0, 8))
         {
-            *(int*)(this->field_24 + 0x8e4) = 0x500;
-            *(int*)(this->field_24 + 0x8e8) = 0x400;
+            this->progInfo_24->width_8e4 = 0x500;
+            this->progInfo_24->height_8e8 = 0x400;
         }
         else
             return 0;
     }
-    cfg = this->field_24;
+    cfg = this->progInfo_24;
     if (!(((T41D7F0Draw *)this->drawSystem_68))->Open_45E4C0(
-            *(int*)(cfg + 0x410), ((int)this->hwnd_28), palette_34,
-            m1, m2, *(int*)(cfg + 0x8e4), *(int*)(cfg + 0x8e8), f))
+            cfg->hInstance_410, ((int)this->hwnd_28), palette_34,
+            m1, m2, cfg->width_8e4, cfg->height_8e8, f))
         return 0;
     ((C_cluster_49F630*)ADDR(0x66ea48))->ReleasePalette_49FE00(palette_34);
     palette_34 = ((C_cluster_49F630*)ADDR(0x66ea48))->GetPalette_49FB60(
-        (char*)(this->field_24 + 0x66e), 0xc544, 1);
+        (this->progInfo_24->palette_66e), 0xc544, 1);
     *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->field_0c;
     (((TDrawArea*)this->drawArea_6C))->Fill_460180(0, 0);
     ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
@@ -2379,7 +2360,7 @@ int C_vt61DF78::SetupMouse_41DAA0()
         return 0;
 #else
     if (!p->M_48A6F0(this->customMouse_74, this->drawArea_6C,
-                     this->field_24 + 0x773, 0xc738, 0x13))
+                     (int)this->progInfo_24->str_773, 0xc738, 0x13))
         return 0;
     M_41F920();
 #endif
@@ -2867,11 +2848,6 @@ int C_vt61DF78::SetupSound_41E070()
 // +0x210 and config +0xF4E, `new` the 0x3FC 0x498700 object, try 0x498DC0(2)
 // then (3) in mode 1, and apply the volume through 0x498E00.
 #ifndef MATCHED_NATIVE
-struct CfgE2D0 {
-    char pad0[0x410]; int f410;
-    char pad1[0x8a4 - 0x414]; int f8a4; int f8a8; int f8ac; int f8b0; int f8b4; int f8b8;
-    char pad2[0xf4e - 0x8bc]; char name_f4e[0x105];
-};
 class T498700 {
 public:
     char pad0[0x114]; int f114; char pad1[0x248 - 0x118]; int f248; char pad2[0x3fc - 0x24c];
@@ -2884,7 +2860,7 @@ typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b
 struct AppE2D0 {
     void* vt;
     char pad04[0x24 - 4];
-    CfgE2D0* cfg_24;                // +0x24
+    ProgInfo* cfg_24;                // +0x24
     void* hwnd_28;                  // +0x28
     char pad2c[0x80 - 0x2c];
     void* f80;                      // +0x80
@@ -2900,7 +2876,7 @@ int C_vt61DF78::SetupMusic_41E2D0()
 {
 #ifndef MATCHED_NATIVE
     AppE2D0* app = (AppE2D0*)this;
-    if (app->cfg_24->f8a4)
+    if (app->cfg_24->sound_8a4)
     {
         int vol = -5000;
         int r = app->reg_1d4->M_4BE080(1, (const char*)ADDR(0x64d85c));
@@ -2909,7 +2885,7 @@ int C_vt61DF78::SetupMusic_41E2D0()
             vol = -r;
             if (vol <= -9900)
             {
-                app->cfg_24->f8a4 = 0;
+                app->cfg_24->sound_8a4 = 0;
                 if (app->f84)
                 {
                     delete app->f84;
@@ -2922,18 +2898,18 @@ int C_vt61DF78::SetupMusic_41E2D0()
         {
             char mode;
             char path[260];
-            if (app->cfg_24->f8ac)
+            if (app->cfg_24->field_8ac)
                 mode = 1;
-            else if (app->cfg_24->f8b0)
+            else if (app->cfg_24->field_8b0)
                 mode = 2;
-            else if (app->cfg_24->f8b4)
+            else if (app->cfg_24->field_8b4)
                 mode = 3;
             else
-                mode = app->cfg_24->f8b8 ? 4 : 1;
+                mode = app->cfg_24->field_8b8 ? 4 : 1;
             ((Sprintf4E2D0)sub_5FCE14_sprintf)(path, (const char*)ADDR(0x64d854), app->dir_210,
-                                               app->cfg_24->name_f4e);
-            app->f84 = new T498700(mode, app->cfg_24->f410, app->hwnd_28, app->f80, path);
-            if (app->f84 && mode == 1 && app->cfg_24->f8ac == 0 &&
+                                               app->cfg_24->dir_f4e);
+            app->f84 = new T498700(mode, app->cfg_24->hInstance_410, app->hwnd_28, app->f80, path);
+            if (app->f84 && mode == 1 && app->cfg_24->field_8ac == 0 &&
                 (app->f84->f114 == 0 || app->f84->f248 < 2))
             {
                 if (!app->f84->SetMode_498DC0(2))
@@ -3310,8 +3286,8 @@ int C_vt61DF78::OnSize_420D10(int a1, int a2, int a3, int a4)
             int a = dev->width_2c;
             if (a != 0)
             {
-                *(int*)(this->field_24 + 0x8e4) = a;
-                *(int*)(this->field_24 + 0x8e8) =
+                this->progInfo_24->width_8e4 = a;
+                this->progInfo_24->height_8e8 =
                     (((S45EDE0 *)this->drawSystem_68))->height_30;
             }
         }
@@ -3319,8 +3295,8 @@ int C_vt61DF78::OnSize_420D10(int a1, int a2, int a3, int a4)
         {
             T49F620Result* res =
                 (T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
-            int cfg = this->field_24;
-            res->Vt_14(*(int*)(cfg + 0x8e4), *(int*)(cfg + 0x8e8));
+            ProgInfo* cfg = this->progInfo_24;
+            res->Vt_14(cfg->width_8e4, cfg->height_8e8);
         }
     }
 #ifdef MATCHED_NATIVE
@@ -3635,12 +3611,12 @@ int C_vt61DF78::CheckExpiry_41F200()
     TTm41F200 tm;
     for (int i = 0; i < 9; i++)
         ((int*)&tm)[i] = 0;
-    tm.mon = *(short*)(this->field_24 + 0x880) - 1;
-    tm.mday = *(short*)(this->field_24 + 0x882);
-    tm.year = *(short*)(this->field_24 + 0x884);
+    tm.mon = this->progInfo_24->month_880 - 1;
+    tm.mday = this->progInfo_24->day_882;
+    tm.year = this->progInfo_24->year_884;
     int expiry = sub_5FD839(&tm);
     sub_5FD3A5(&now);
-    sub_5FCB40(path, (char*)(this->field_24 + 0x418), 9);
+    sub_5FCB40(path, (this->progInfo_24->cmdline_418), 9);
     path[9] = 'X';
     path[10] = 0;
     name[0] = 'D';
@@ -3682,7 +3658,7 @@ int C_vt61DF78::M_41F3A0()
 #ifdef MATCHED_NATIVE
     return 1;
 #else
-    int cfg = this->field_24;
+    int cfg = (int)this->progInfo_24;
     int version;
     *(int*)((char*)this + 0x38) =
         (*(int (__stdcall**)(int, int, int))ADDR(0x61c190))(0, 1, cfg);
@@ -3690,7 +3666,7 @@ int C_vt61DF78::M_41F3A0()
     if (version == 0xb7)
     {
         int found;
-        cfg = this->field_24;
+        cfg = (int)this->progInfo_24;
         found = (*(int (__stdcall**)(int, char*))ADDR(0x61c2f0))(
             cfg, (char*)(cfg + 0x7a));
         if (found != 0)
@@ -3754,7 +3730,7 @@ int C_vt61DF78::CheckCD_41F0C0(int a1)
     unsigned long maxLen;
     char volName[0x100];
     char fsName[0x100];
-    if (*(int*)(this->field_24 + 0x408) == 0)
+    if (this->progInfo_24->field_408 == 0)
         return 1;
     if (a1 > 0)
     {
@@ -3765,7 +3741,7 @@ int C_vt61DF78::CheckCD_41F0C0(int a1)
                 && M_421860(i))
                 n++;
         }
-        return a1 <= *(int*)(this->field_24 + 0x40c) * n;
+        return a1 <= this->progInfo_24->field_40c * n;
     }
     if (*(int*)ADDR(0x66456c) != 0)
         return 1;
@@ -3778,7 +3754,7 @@ int C_vt61DF78::CheckCD_41F0C0(int a1)
     if (!GetVolumeInformationA(root, volName, 0x100, &serial, &maxLen, &flags,
                                fsName, 0x100))
         return 0;
-    return sub_5FF460(volName, (char*)(this->field_24 + 0x2fd)) == 0;
+    return sub_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
 #endif
 }
 
@@ -4539,7 +4515,7 @@ int C_vt61DF78::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
     g_6642f4_4206A0 = GetKeyState(0x10) < 0;
     if (hwnd == (int)hwnd_28 && msg == 0x104 &&
         (g_664304_4206A0 == 0x12 || g_664304_4206A0 == 0x20 || g_664304_4206A0 == 0x79) &&
-        *(int*)(field_24 + 0x894) && !IsIconic(hwnd_28))
+        progInfo_24->field_894 && !IsIconic(hwnd_28))
         return 0;
     if (g_664304_4206A0 == 0x1b) {
         int p = g_66EA48.FindPanel_49F630((const char*)0x64d90c);
@@ -5554,7 +5530,7 @@ void C_vt61DF78::M_41F7F0(TMousePt41F780* pt)
 {
 #ifndef MATCHED_NATIVE
     GetCursorPos(pt);
-    if (!*(int*)(field_24 + 0x894)) {
+    if (!progInfo_24->field_894) {
         ScreenToClient(hwnd_28, pt);
         if (pt->x > 60000)
             pt->x -= 0x10000;

@@ -2586,6 +2586,67 @@ def scan_bofix(t, op, out):
             E(out, f, vs[1], vs[2], "&" + acc, "bofix:addr:%d" % vs[1])
 
 
+    scan_bofix_arrays(t, op, out)
+
+
+def scan_bofix_arrays(t, op, out):
+    """`(char*)X + N` used as a pointer (no deref) where X's class has a char array starting at +N -> `X->arr`
+    (the array decays to the same address; an outer `(char*)` of it goes too)."""
+    lay = None
+    for b in t.top.walk():
+        if b.kind != "BinaryOperator" or "'+'" not in b.rest or len(b.children) != 2:
+            continue
+        if ntype(decl_type(b)[0] or "") != "char*":
+            continue
+        lhs, rhs = strip(b.children[0]), strip(b.children[1])
+        if rhs.kind != "IntegerLiteral" or lhs.kind != "CStyleCastExpr" or not lhs.children:
+            continue
+        if ntype(decl_type(lhs)[0] or "") != "char*":
+            continue
+        mo = re.search(r"'[^']*' (\d+)\s*$", rhs.rest)
+        if not mo:
+            continue
+        off = int(mo.group(1))
+        x = strip(lhs.children[0])
+        rec = pointee(ntype(decl_type(x)[0] or ""))
+        if not rec or rec not in t.records or not complete_at(t, rec, b):
+            continue
+        # the expression the edit replaces: the sum, or an outer (char*) cast of it
+        node = b
+        p = b.parent
+        while p is not None and p.kind == "ParenExpr":
+            p = p.parent
+        if p is not None and p.kind == "CStyleCastExpr" and ntype(decl_type(p)[0] or "") == "char*":
+            node = p
+            p = p.parent
+            while p is not None and p.kind == "ParenExpr":
+                p = p.parent
+        if p is not None and (p.kind == "UnaryOperator" and "prefix '*'" in p.rest or
+                              p.kind == "CStyleCastExpr" or p.kind == "ArraySubscriptExpr"):
+            continue                              # a deref / another cast: the main bofix pass decides
+        if lay is None:
+            lay = tu_layout(t)
+        hit = None
+        for o, sz, nm, ty in field_slots(lay, rec):
+            mm = re.match(r"^char\s*\[(\d+)\]$", ntype(ty))
+            if o == off and mm:
+                hit = nm
+                break
+        if not hit:
+            continue
+        vs, xs = node_span(t, node), node_span(t, lhs.children[0])
+        if not vs or not xs or xs[0] != vs[0]:
+            continue
+        f = vs[0]
+        if _SRC[f].line_of(vs[1]) in _SRC[f].macro_lines():
+            continue
+        X = _SRC[f].orig[xs[1]:xs[2]]
+        if x.kind not in POSTFIX_KINDS and not (X.startswith("(") and X.endswith(")")):
+            X = "(" + X + ")"
+        acc = ("this->" if x.kind == "CXXThisExpr" and X == "this" else X + "->") + hit
+        E(out, f, vs[1], vs[2], acc, "bofix:array:%d" % vs[1])
+
+
 SCAN["bofix"] = scan_bofix
 
 
@@ -2609,11 +2670,13 @@ def op_bofix(ws, a):
     if ex.startswith("@"):
         ex = ",".join(open(ex[1:]).read().split())
     skip = [x for x in ex.split(",") if x]
+    spans = skip_spans(ws, skip)
+    skip = [x for x in skip if not re.match(r"^0x[0-9A-Fa-f]+$", x)]
     keep = {}
     for k, v in sorted(edits.items(), key=lambda kv: kv[0][2] - kv[0][1]):
         f, s, e = k
         if int(v[1].split(":")[2]) in veto.get(f, ()) or (f, s) in bad or any(x in f for x in skip if ":" not in x) \
-                or "%s:%d" % (f, ws.src(f).line_of(s)) in skip:
+                or "%s:%d" % (f, ws.src(f).line_of(s)) in skip or any(a0 <= s < b0 for a0, b0 in spans.get(f, ())):
             continue
         if any(kf == f and not (e <= ks or s >= ke) for (kf, ks, ke) in keep):
             continue
@@ -2657,6 +2720,21 @@ def scan_slotcalls(t, op, out):
 SCAN["slotcalls"] = scan_slotcalls
 
 
+def skip_spans(ws, skip):
+    """--exclude items `0xADDR` (a function marker): {file: [(start, end)]} of that function's text."""
+    out = {}
+    for x in skip:
+        if not re.match(r"^0x[0-9A-Fa-f]+$", x):
+            continue
+        hx = x[2:].upper()
+        for f in ws.files():
+            s = ws.src(f)
+            for m in MARKER.finditer(s.orig):
+                if m.group(2).upper().lstrip("0") == hx.lstrip("0"):
+                    out.setdefault(f, []).append((m.start(), func_end(s.orig, m.start())))
+    return out
+
+
 def op_uncast(ws, a):
     if a.all:
         tus = ws.tus()
@@ -2666,6 +2744,8 @@ def op_uncast(ws, a):
         if ex.startswith("@"):
             ex = ",".join(open(ex[1:]).read().split())
         skip = [x for x in ex.split(",") if x]
+        spans = skip_spans(ws, skip)
+        skip = [x for x in skip if not re.match(r"^0x[0-9A-Fa-f]+$", x)]
         res = run_scans(ws, tus, {"op": "uncast_all", "remap": a.remap})
         edits, fails, notes = merge_edits(res)
         veto = {}
@@ -2685,7 +2765,8 @@ def op_uncast(ws, a):
             f, s, e = k
             if int(v[1].split(":")[2]) in veto.get(f, ()) or (f, s) in bad or \
                     any(x in f for x in skip if ":" not in x) or \
-                    "%s:%d" % (f, ws.src(f).line_of(s)) in skip:
+                    "%s:%d" % (f, ws.src(f).line_of(s)) in skip or \
+                    any(a0 <= s < b0 for a0, b0 in spans.get(f, ())):
                 continue
             if any(kf == f and not (e <= ks or s >= ke) for (kf, ks, ke) in keep):
                 continue                          # nested: the inner one this round, the outer next round

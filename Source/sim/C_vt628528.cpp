@@ -66,7 +66,7 @@ C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5
     this->actionType_04 = 0x6c;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
-    this->seen_40 = (char*)sub_5F8FF0(*(short*)((char*)*(int*)((char*)this->actor_08->owner_0c + 0x8c) + 0x48), 1);
+    this->seen_40 = (char*)sub_5F8FF0(*(short*)((char*)((int)this->actor_08->owner_0c->world_8c) + 0x48), 1);
     return this;
 }
 

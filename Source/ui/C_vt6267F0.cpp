@@ -443,7 +443,7 @@ void C_vt6267F0::Fill_51CD10()
     T51CD10Find fd;
     scenario_list_800->Clear_4BD5E0();
     scenario_list_800->bulkAdd_174 = 1;
-    ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
+    ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {

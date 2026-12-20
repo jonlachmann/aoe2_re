@@ -1937,7 +1937,7 @@ void C_scr_game::Tick_4DB890()
                             else
                                 pnl_11a8->V_F8(0x232d);
                             view_1064->V_20(1);
-                            if (((SGOpts*)g_6645c4->field_24)->f8a8 && g_6645c4->soundSystem_80) {
+                            if (g_6645c4->progInfo_24->field_8a8 && g_6645c4->soundSystem_80) {
                                 if (sound_17ac)
                                     delete sound_17ac;
                                 if (g_6645c4->Get9AA_4217C0() && f1818 == 0)
@@ -5162,7 +5162,7 @@ MATCH_FUNC(0x4E1E10)
 void C_scr_game::TerrainMusic_4E1E10()
 {
 #ifndef MATCHED_NATIVE
-    if (((SGOpts*)g_6645c4->field_24)->f8a8 == 0 || g_6645c4->soundSystem_80 == 0 || g_75FF18 != 0)
+    if (g_6645c4->progInfo_24->field_8a8 == 0 || g_6645c4->soundSystem_80 == 0 || g_75FF18 != 0)
         return;
     unsigned now = timeGetTime();
     if (playing_12d0) {

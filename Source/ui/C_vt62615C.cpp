@@ -205,10 +205,10 @@ void C_vt62615C::Fill_5053C0()
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
     if (!is_scenario_a08) {
-        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", (char*)g_6645c4->field_24 + 0xb3a);
+        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", g_6645c4->progInfo_24->dir_b3a);
         h = sub_5FEB15(buf, &fd);
     } else {
-        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
+        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
         h = sub_5FEB15(buf, &fd);
     }
     if (h != -1)
@@ -259,12 +259,12 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
             {
                 if (!is_scenario_a08)
                 {
-                    char* dir = (char*)g_6645c4->field_24 + 0xb3a;
+                    char* dir = g_6645c4->progInfo_24->dir_b3a;
                     ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 else
                 {
-                    char* dir = (char*)g_6645c4->field_24 + 0xd44;
+                    char* dir = g_6645c4->progInfo_24->dir_d44;
                     ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 sub_5FCC68(buf);
@@ -306,9 +306,9 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
             else
                 ((SprintfV_5054C0)sub_5FCE14)(name_800, "%s.scn", nm);
             if (!is_scenario_a08)
-                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, name_800);
+                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_b3a, name_800);
             else
-                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", (char*)g_6645c4->field_24 + 0xd44, name_800);
+                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_d44, name_800);
             void* f = sub_5FCE01(buf, "rb");
             if (!f)
             {

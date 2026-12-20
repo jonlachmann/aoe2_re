@@ -177,7 +177,7 @@ void C_vt626614::Fill_51BEE0()
     T51BEE0Find fd;
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
-    ((Sprintf2_51BEE0)sub_5FCE14)(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
+    ((Sprintf2_51BEE0)sub_5FCE14)(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -217,7 +217,7 @@ int C_vt626614::Notify_51BFB0(C_vt621F6C* who, int code, int a3, int a4)
         if (((S4A2060*)who)->Get_4A2060() && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Cancel Dialog")) {
             g_66EA48.DestroyPanel_49F960("Cancel Dialog");
             if (!code) {
-                char* dir = (char*)g_6645c4->field_24 + 0xd44;
+                char* dir = g_6645c4->progInfo_24->dir_d44;
                 ((Sprintf3_51BFB0)sub_5FCE14)(text, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 sub_5FCC68(text);
                 list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
@@ -243,7 +243,7 @@ int C_vt626614::Notify_51BFB0(C_vt621F6C* who, int code, int a3, int a4)
             if (code == 1) {
                 if (list_7ec->GetLineCount_4BCE40() > 0) {
                     char path[0x104];
-                    char* dir = (char*)g_6645c4->field_24 + 0xd44;
+                    char* dir = g_6645c4->progInfo_24->dir_d44;
                     ((Sprintf3_51BFB0)sub_5FCE14)(path, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                     void* h = CreateFileA(path, 0x80000000, 1, 0, 3, 0x80, 0);
                     if (h != (void*)-1) {

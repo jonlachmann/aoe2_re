@@ -854,7 +854,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
     buf = 0;
     if (this->bg_id_204 == -1)
     {
-        char* name = (char*)this + 0x100;
+        char* name = this->name_100;
         if (name != 0 && *name != 0)
         {
             if (sub_5FEE50(name, '.') == 0)

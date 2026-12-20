@@ -173,7 +173,7 @@ void T464FD0::Scan_464AF0()
     Find_464AF0 fdata;
     char path[260];
     ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, (const char*)ADDR(0x652af4),
-                                          (char*)g_6645c4->field_24 + 0xe49);
+                                          g_6645c4->progInfo_24->dir_e49);
     int h = _findfirst(path, &fdata);
     count_c = 0;
     if (h != -1) {
@@ -184,7 +184,7 @@ void T464FD0::Scan_464AF0()
     if (count_c > 0) {
         tables_10 = (char**)sub_5F8FF0(count_c, 4);
         ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, (const char*)ADDR(0x652af4),
-                                              (char*)g_6645c4->field_24 + 0xe49);
+                                              g_6645c4->progInfo_24->dir_e49);
         h = _findfirst(path, &fdata);
         if (h != -1) {
             int i = 0;

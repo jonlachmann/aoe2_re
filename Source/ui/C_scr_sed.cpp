@@ -822,7 +822,7 @@ both_978:
         (*o)->AddString_4B2940(0x298c, 7);
         (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_c08[0] || out == &field_c08[1] || out == &field_c08[2]) {
-        FillFiles_5135E0(*o, (char*)g_6645c4->field_24 + 0x1671, ".avi", 1, 0, 0);
+        FillFiles_5135E0(*o, g_6645c4->progInfo_24->dir_1671, ".avi", 1, 0, 0);
         (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_c08[3]) {
         FillFiles_5135E0(*o, g_662be0, ".bmp", 1, 0, 0);
@@ -5602,9 +5602,9 @@ void C_scr_sed::Setup_50E2C0()
         return;
     field_eb0->SetHelp_4A21B0(0x782c, -1);
     field_e64->M_4B27F0(1);
-    FillFiles_5135E0(field_e64, (char*)(g_6645c4->field_24 + 0x125d), ".mp3", 1, 0, 0);
+    FillFiles_5135E0(field_e64, (g_6645c4->progInfo_24->dir_125d), ".mp3", 1, 0, 0);
     field_e68->M_4B27F0(1);
-    FillFiles_5135E0(field_e68, (char*)(g_6645c4->field_24 + 0x125d), ".wav", 0, 0, 0);
+    FillFiles_5135E0(field_e68, (g_6645c4->progInfo_24->dir_125d), ".wav", 0, 0, 0);
     for (i = 0; i < field_e68->M_4B26F0(); i++)
         field_e64->AddText_4B2910((char*)field_e68->M_4B2A70(i), field_e68->M_4B2AB0(i));
     field_e64->SelectByValue_4B2810(0);
@@ -9214,7 +9214,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

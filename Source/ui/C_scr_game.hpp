@@ -97,7 +97,7 @@ struct SEntry68A0 {
     short f1c2;                   // +0x1C2
 };
 
-struct SGOpts { char pad[0x8a8]; int f8a8; };
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
 class SGSound {
 public:

@@ -29,10 +29,7 @@ extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 
 // 0x62CEE8 minimap input slots 28..45 (mouse down/move/up over the diamond).
 #ifndef MATCHED_NATIVE
-struct V62CEE8_Cfg {
-    char pad_00[0x8e0];
-    short mode_8e0;               // +0x8E0 (2 selects the alternate paths below)
-};
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 class V62CEE8_Player {
 public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -46,7 +43,7 @@ public:
     void SelectClear_4AD800();
 };
 #undef V4
-static inline V62CEE8_Cfg* Cfg62CEE8() { return (V62CEE8_Cfg*)g_6645c4->field_24; }
+static inline ProgInfo* Cfg62CEE8() { return g_6645c4->progInfo_24; }
 
 // 0x5DE850 — slot 28 mouse down: only over a map tile, then the panel base.
 MATCH_FUNC(0x5DE850)

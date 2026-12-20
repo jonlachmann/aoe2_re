@@ -3443,7 +3443,7 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
         strcpy(rname, g_662be0);
         if (*g_6645c4->M_5BB060(player_id - 1)) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_6645c4->M_5BB060(player_id - 1));
-            char* dir = (char*)g_6645c4->field_24 + 0x156c;
+            char* dir = g_6645c4->progInfo_24->dir_156c;
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", dir, g_6645c4->M_5BB060(player_id - 1));
             ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, g_6645c4->M_5BB060(player_id - 1));
         } else if (rules && strcmp(rules, none) != 0) {
@@ -3451,17 +3451,17 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
             TB5Scen* sc = ((TB5Scen*)g_6645c4->world_41C->obj_6c);
             if (sc) {
                 ((FnSpr5A13A0_3)sprintf_5FCE14)(rname, "%s", sc->aiNames_1398[player_id]);
-                ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, rname);
+                ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, rname);
             }
             if (strcmp(rname, g_662be0) != 0)
                 ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(rules, path, rname);
         } else if (strcmp(sel, "RandomGameSpecialized") != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading random game selected rule set=%s.", sel);
-            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, "RandomGame");
             ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(sel, path, "RandomGame");
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Rule set has been initialized with code-controlled options.");
-            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, "RandomGame");
             ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, "RandomGame");
         }
         ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", g_6645c4->Get9BE_4219E0());

@@ -83,7 +83,7 @@ void C_vt61D320::SetVt_40A0C0()
 MATCH_FUNC(0x40A0D0)
 char* C_vt61D320::Name_40A0D0()
 {
-    return (char*)this + 0x10;
+    return this->name_10;
 }
 
 MATCH_FUNC(0x40A0E0)

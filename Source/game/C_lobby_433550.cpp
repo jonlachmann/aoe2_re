@@ -514,7 +514,7 @@ int C_lobby_433550::Receive_433ED0()
     }
     ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Got a propertyresponse message", lobbyLaunched_18);
     M433ED0Msg* m = (M433ED0Msg*)buf;
-    guid = *(G433550*)(g_6645c4->field_24 + 0x920);
+    guid = *(G433550*)((char*)g_6645c4->progInfo_24 + 0x920);
     if (!memcmp(&m->guid_18, &guid, 16))
     {
         if (m->hr_28 == 0)
@@ -620,7 +620,7 @@ long C_lobby_433550::RequestPresets_434570()
     msg.type_0 = 7;
     msg.field_4 = 0;
     msg.app_8 = g_642f88;
-    msg.guid_18 = *(G433550*)(g_6645c4->field_24 + 0x920);
+    msg.guid_18 = *(G433550*)((char*)g_6645c4->progInfo_24 + 0x920);
     long r = lobby_8->SendLobbyMessage(0, 0, &msg, 0x28);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");

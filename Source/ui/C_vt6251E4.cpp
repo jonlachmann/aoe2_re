@@ -967,11 +967,7 @@ public:
     virtual void slot_060();
     virtual void slot_061(int a1);
 };
-class T4ECF80Deep {
-public:
-    char pad_00[0x8e0];
-    short field_8e0;                // +0x8E0
-};
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
 // 0x4ECF00 — the +0x934 sibling of 0x4ECF80: two slot guards on this object
 // (+0x10C then +0x120), then the +0xF4 subobject call only when the deep
@@ -984,7 +980,7 @@ void C_vt6251E4::M_4ECF00()
         if (MakeText_120(this, &two_button_label_930, 0x2538, 0x272, 0x1ca, 0x9e, 0x26,
                     0xb, 0, 1, 1) != 0)
         {
-            if (((T4ECF80Deep*)g_6645c4->field_24)->field_8e0 == 2)
+            if (g_6645c4->progInfo_24->mode_8e0 == 2)
             {
                 ((T4ECF80Sub*)two_button_check_934)->slot_061(1);
             }
@@ -1201,16 +1197,6 @@ C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
 #include "sim/C_cluster_520CE0.hpp"
 #include "types/sim/C_cluster_520120.h"
 #include "types/ui/C_cluster_498E00.h"
-struct T4EE340Cfg {
-    char pad_00[0x8a4];
-    int field_8a4;                // +0x8A4 music off
-    char pad_8a8[0x8cc - 0x8a8];
-    int field_8cc;                // +0x8CC game speed
-    int field_8d0;
-    int field_8d4;                // +0x8D4
-    char pad_8d8[0x8e0 - 0x8d8];
-    short field_8e0;              // +0x8E0
-};
 class T4EE340App {
 public:
     virtual void Vt_00();
@@ -1254,7 +1240,7 @@ public:
     char pad_10[0x1c - 0x10];
     T4EFD70Game* field_1c;        // +0x1C
     char pad_20[0x24 - 0x20];
-    T4EE340Cfg* field_24;         // +0x24
+    ProgInfo* field_24;         // +0x24
     char pad_28[0x80 - 0x28];
     C_cluster_520120* field_80;       // +0x80
     C_cluster_498E00* field_84;         // +0x84
@@ -1721,19 +1707,19 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
                         sub->SetVolume_521780(APP340->field_c, p1 * -20);
                 }
             }
-            T4EE340Cfg* cfg = APP340->field_24;
+            ProgInfo* cfg = APP340->field_24;
             if (p1 >= 99)
             {
-                if (cfg->field_8a4)
+                if (cfg->sound_8a4)
                 {
-                    cfg->field_8a4 = 0;
+                    cfg->sound_8a4 = 0;
                     APP340->Vt_25();
                     return 1;
                 }
             }
-            else if (cfg->field_8a4 == 0)
+            else if (cfg->sound_8a4 == 0)
             {
-                cfg->field_8a4 = 1;
+                cfg->sound_8a4 = 1;
                 REG340->WriteInt_4BDF50(1, "Music Volume", p1 * 100);
                 APP340->Vt_24();
             }
@@ -1741,17 +1727,17 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         }
         if (from == field_908 && code == 4)
         {
-            T4EE340Cfg* cfg = APP340->field_24;
-            cfg->field_8cc = p1 + 10;
-            cfg->field_8d4 = p1 + 10;
+            ProgInfo* cfg = APP340->field_24;
+            cfg->scroll_8cc = p1 + 10;
+            cfg->stepDiv_8d4 = p1 + 10;
             return 1;
         }
         if (from == field_934 && code == 1)
         {
             if (CTL340(field_934)->M_4AF9F0())
-                APP340->field_24->field_8e0 = 2;
+                APP340->field_24->mode_8e0 = 2;
             else
-                APP340->field_24->field_8e0 = 1;
+                APP340->field_24->mode_8e0 = 1;
             return 1;
         }
         if (from == field_974 && code == 1)
@@ -1877,7 +1863,7 @@ int C_vt6251E4::OptionsPanel_4EEC90()
     mp_name_edit_9b8->SetActive_14(0);
     field_8d8->SetActive_14(0);
     field_8dc->SetActive_14(0);
-    slider_908->SetPos_4B8B20(*(int*)(g_6645c4->field_24 + 0x8cc) - 10);
+    slider_908->SetPos_4B8B20(g_6645c4->progInfo_24->scroll_8cc - 10);
     void* snd = g_6645c4->music_84;
     slider_904->SetPos_4B8B20(snd ? *(int*)((char*)snd + 0x254) / -100 : 99);
     void* mus = g_6645c4->soundSystem_80;
@@ -1998,18 +1984,12 @@ extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
-struct T4EF220Cfg {
-    char pad_00[0xb3a];
-    char dir_b3a[0xd44 - 0xb3a];  // +0xB3A saved-game dir
-    char dir_d44[0xe49 - 0xd44];  // +0xD44 scenario dir
-    char dir_e49[0x100];          // +0xE49 campaign dir
-};
 class T4EF220App {
 public:
     void M_421AF0(int a1);
     void SetInt_5B4530(int a1);
     char pad_00[0x24];
-    T4EF220Cfg* field_24;         // +0x24
+    ProgInfo* field_24;         // +0x24
 };
 struct T4EF220CtlState {
     char pad_00[0x6c];
@@ -2067,7 +2047,7 @@ int C_vt6251E4::Setup_4EF220()
     submenu_854[5]->SetActive_14(1);
     submenu_854[6]->SetActive_14(1);
 
-    T4EF220Cfg* cfg = ((T4EF220App*)g_6645c4)->field_24;
+    ProgInfo* cfg = g_6645c4->progInfo_24;
     ((Sprintf4EF220)sub_5FCE14_sprintf)(path, "%s*.cpn", cfg->dir_e49);
     h = _findfirst("campaign\\*.cpn", &fd);
     r = h;
@@ -3076,6 +3056,7 @@ struct Alias_4F1440 {
 // big-WIP 2026-12-17 (no change, 116): the original does copy the Guid to the stack
 // (`T6251Guid cur = NET480->field_12dc; if (cur == g_62e3b8)` with the if/else call:
 // right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
+enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15, kSymPad4F1440_16, kSymPad4F1440_17, kSymPad4F1440_18, kSymPad4F1440_19 };
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::JoinSession_4F1440()
 {

@@ -75,7 +75,7 @@ void C_vt61DF78::SetCursor_41FA40(int a1)
 MATCH_FUNC(0x421A80)
 void C_vt61DF78::M_421A80(char* src)
 {
-    sub_5FCB40((char*)this + 0x929, src, 0x80);
+    sub_5FCB40(this->text_929, src, 0x80);
     ((unsigned char*)this)[0x9a8] = 0;
 }
 
@@ -103,7 +103,7 @@ MATCH_FUNC(0x421780)
 int C_vt61DF78::Get9D4_421780() { return field_9D4; }
 
 MATCH_FUNC(0x4217A0)
-char* C_vt61DF78::Ptr9A9_4217A0() { return (char*)this + 0x929; }
+char* C_vt61DF78::Ptr9A9_4217A0() { return this->text_929; }
 
 MATCH_FUNC(0x4217B0)
 int C_vt61DF78::Get9A9_4217B0() { return field_9A9; }
@@ -720,7 +720,7 @@ int C_vt62C1E0::Get_5B4290()
 MATCH_FUNC(0x5B42E0)
 char* C_vt62C1E0::Get_5B42E0()
 {
-    return (char*)this + 0x17b0;
+    return this->name_17B0;
 }
 
 // 0x5B42F0 / 0x5B4350 / 0x5B43B0 — slot +0x38 / +0x34 / +0x3C overrides: new
@@ -981,7 +981,7 @@ int C_vt62C1E0::TestLoadWorld_5B5740()
     }
     world_41C = slot50_NewWorld();
     if (world_41C) {
-        if (world_41C->Load_0c0((char*)field_24 + 0x1f8, (char*)field_24 + 0xf3))
+        if (world_41C->Load_0c0(progInfo_24->name_1f8, progInfo_24->str_0f3))
             ok = 1;
         if (world_41C)
             world_41C->Destroy_0b4(1);
@@ -1002,7 +1002,7 @@ int C_vt62C1E0::CreateWorld_5B57F0()
         world_41C = slot50_NewWorld();
         if (world_41C == 0)
             return 0;
-        if (!world_41C->Load_0c4((char*)field_24 + 0x1f8, soundSystem_80, comm_1B0)) {
+        if (!world_41C->Load_0c4(progInfo_24->name_1f8, soundSystem_80, comm_1B0)) {
             if (world_41C)
                 world_41C->Destroy_0b4(1);
             world_41C = 0;
@@ -1112,7 +1112,7 @@ void C_vt62C1E0::TimingStats_5B5AB0()
     n = U_5B5AB0(0x538);
     if (n == 0)
         n = 1;
-    sub_5FCE14((char*)this + 0x430, (char*)ADDR(0x65d8e4), U_5B5AB0(0x618) / n, U_5B5AB0(0x538));
+    sub_5FCE14(this->text_430, (char*)ADDR(0x65d8e4), U_5B5AB0(0x618) / n, U_5B5AB0(0x538));
 #endif
 }
 #undef U_5B5AB0
@@ -1122,7 +1122,7 @@ void C_vt62C1E0::Wrap_5B5C50()
 {
     if (this->field_149c)
         (((T4DF8F0 *)this->field_149c))->SetChatText_4DF8F0(
-            (char*)this + 0x430, (char*)this + 0x19b8);
+            this->text_430, (char*)this + 0x19b8);
 }
 
 // 0x5B5C70 — the name string of entry `i` of the world's +0x1F4 table
@@ -2355,7 +2355,7 @@ void C_vt62C1E0::SetRecord_5BB080(int a1, char* a2)
 MATCH_FUNC(0x5BC500)
 void C_vt62C1E0::M_5BC500()
 {
-    if (*(short*)((char*)this->field_24 + 0x8e0) == 1)
+    if (this->progInfo_24->mode_8e0 == 1)
         this->Set_5BC4D0((int)&g_65B488, g_65C928, (int)&g_65BED8, g_65C92C);
     else
         this->Set_5BC4D0((int)&g_659FE0, g_65B480, (int)&g_65AA30, g_65B484);
@@ -3265,7 +3265,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     M_421A80((char*)ADDR(0x662be0));
 
     g_6645c4 = (C_vt62C1E0*)this;
-    *(void**)&this->field_24 = parent;
+    *(void**)&this->progInfo_24 = parent;
 #ifdef MATCHED_NATIVE
     cv_config_ptr = parent;
 #endif
@@ -3324,7 +3324,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     CV_I32(0x1fc) = g_61c308(0, 0x7f00);
     CV_U16(0x208) = 0;
     CV_I32(0x20c) = 0;
-    g_61c1b4(0x105, (char*)this + 0x210);
+    g_61c1b4(0x105, this->installDir_210);
     strcpy((char*)this + 0x315, (char*)ADDR(0x64d58c));
     CV_I32(0x41c) = 0;
     CV_I32(0x420) = 1;
@@ -3385,7 +3385,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
 #ifdef MATCHED_NATIVE
     // 64-bit host: rewrite the full parent pointer (the +0x28 store above
     // clobbered its upper half); native callers read it via cv_config_ptr.
-    *(void**)&this->field_24 = parent;
+    *(void**)&this->progInfo_24 = parent;
 #endif
     if (!((C_vt61DF78*)(void*)this)->C_vt61DF78::SetupRegistry_41DC10())
     {
@@ -5807,7 +5807,7 @@ int C_vt62C1E0::QuickSave_5B9240()
         GetTimeFormatA(0x400, 0, 0, "HH'`'mm'`'ss", clock, 0x100);
         ((FnSpr5B9240_4)sub_5FCE14)(stamp, "%s %s", date, clock);
         ((FnSpr5B9240_5)sub_5FCE14)(name, "%s - %s %s.mgl", GetStringStatic_020(0x2646), who, stamp);
-        ((FnSpr5B9240_4)sub_5FCE14)(path, "%s%s", (char*)field_24 + 0xb3a, name);
+        ((FnSpr5B9240_4)sub_5FCE14)(path, "%s%s", progInfo_24->dir_b3a, name);
         if (!world_41C->Save_0f0(name, Get9D0_421820() != 0, 0))
         {
             remove_5FCC68(path);    // cross-jumped into `fail`; its pick aligns the round-robin

@@ -209,7 +209,7 @@ void C_vt625C48::Fill_5002D0()
     if (g_6645c4->GetB44_421730())
         ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", "c:\\", "*.mgs");
     else
-        ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, "*.mgs");
+        ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_c3f, "*.mgs");
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -262,7 +262,7 @@ int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
                     ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", "c:\\", (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
                 else
                 {
-                    char* dir = (char*)g_6645c4->field_24 + 0xc3f;
+                    char* dir = g_6645c4->progInfo_24->dir_c3f;
                     ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", dir, (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 sub_5FCC68(buf);
@@ -298,7 +298,7 @@ int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
             if (g_6645c4->GetB44_421730())
                 ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", "c:\\", file_800);
             else
-                ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, file_800);
+                ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_c3f, file_800);
             void* f = sub_5FCE01(buf, "rb");
             if (!f)
             {

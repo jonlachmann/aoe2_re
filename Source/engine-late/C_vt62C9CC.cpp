@@ -2671,7 +2671,7 @@ void C_vt62C9CC::Save_5CE750(int fd, char* name)
             int len = strlen(g_7715e0[i]) + 1;
             sub_4BEBD0(fd, &len, 4);
             sub_4BEBD0(fd, g_7715e0[i], len);
-            sprintf_5FCE14(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, g_7715e0[i]);
+            sprintf_5FCE14(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, g_7715e0[i]);
             void* f = fopen_5FCE01(path, "rb");
             size = 0;
             if (f) {
@@ -2717,7 +2717,7 @@ extern void* __cdecl sub_5F8FF0(int n, int size);
 MATCH_FUNC(0x5CEC20)
 char* __cdecl AiPath_5CEC20(char* out, char* name)
 {
-    sprintf_5FCE14(out, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, name);
+    sprintf_5FCE14(out, "%s%s.per", g_6645c4->progInfo_24->dir_156c, name);
     for (int i = 0; i < g_7715e4; i++)
         if (strcmp(g_7715e0[i], name) == 0)
             return out;

@@ -25,7 +25,7 @@ extern "C" void sub_499C40(char** dst, const char* src);
 MATCH_FUNC(0x422460)
 C_cluster_422460* C_cluster_422460::Init_422460(const char* fname)
 {
-    SPRINTF_422460(path_10c, "%s%s", (char*)g_6645c4->field_24 + 0xe49, fname);
+    SPRINTF_422460(path_10c, "%s%s", g_6645c4->progInfo_24->dir_e49, fname);
     int fd = OPEN2_422460(path_10c, 0x8000);
     if (fd >= 0) {
         sub_5FDADE(fd, this, 0x108);
@@ -49,7 +49,7 @@ MATCH_FUNC(0x422560)
 C_cluster_422460* C_cluster_422460::Init_422560(const char* fname, const char* title, int count,
                                                  char** files, char** names)
 {
-    SPRINTF_422460(path_10c, "%s%s", (char*)g_6645c4->field_24 + 0xe49, fname);
+    SPRINTF_422460(path_10c, "%s%s", g_6645c4->progInfo_24->dir_e49, fname);
     memcpy(version_0, "1.00", 4);
     strcpy(name_4, title);
     count_104 = count;
@@ -78,7 +78,7 @@ void C_cluster_422460::Save_4226A0()
         sub_5FE04F(fd, entries_108, count_104 * 0x208);
         int offset = count_104 * 0x208 + 0x108;
         for (int i = 0; i < count_104; i++) {
-            SPRINTF_422460(buf, "%s%s", (char*)g_6645c4->field_24 + 0xd44, entries_108[i].file_107);
+            SPRINTF_422460(buf, "%s%s", g_6645c4->progInfo_24->dir_d44, entries_108[i].file_107);
             int f = OPEN2_422460(buf, 0x8000);
             if (f > -1) {
                 sub_5FDFB5(f, 0, 2);

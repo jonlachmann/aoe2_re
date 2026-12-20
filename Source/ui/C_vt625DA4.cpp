@@ -58,7 +58,7 @@ public:
     TDrawArea* field_b7c;         // +0xB7C
     TDrawArea* field_b80;         // +0xB80
 };
-#define CFG_500940 ((char*)g_6645c4->field_24 + 0xe49)
+#define CFG_500940 ((char*)g_6645c4->progInfo_24 + 0xe49)
 #define CD_500940() ((char*)((S4BE010*)g_6645c4->registry_1D4)->ReadString_4BE010(0, (int)"CDPath"))
 typedef int (__cdecl *SpII_500940)(char*, const char*, int, int);
 typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);

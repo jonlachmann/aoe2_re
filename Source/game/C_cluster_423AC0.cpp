@@ -113,7 +113,7 @@ int C_cluster_423AC0::WriteHeader_423AE0()
         }
         FindClose(h);
     }
-    char* name = (char*)g_6645c4->field_24 + 0x1f8;
+    char* name = g_6645c4->progInfo_24->name_1f8;
     void* h2 = FindFirstFileA(name, &fd);
     if (h2 != (void*)-1) {
         if (sub_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
@@ -188,7 +188,7 @@ int C_cluster_423AC0::ReadHeader_423D70()
         if (changed && !g_6645c4->M_422180((int)g_64DB50))
             return 5;
     }
-    char* name = (char*)g_6645c4->field_24 + 0x1f8;
+    char* name = g_6645c4->progInfo_24->name_1f8;
     h = FindFirstFileA(name, &fd);
     if (h != (void*)-1) {
         if (sub_5FDADE(file_8, &saved.size_lo, 4) <= 0) {

@@ -460,7 +460,7 @@ int C_vt629B74::Save_56EF40(int fd)
 MATCH_FUNC(0x56F2D0)
 char* C_vt629B74::Get_56F2D0()
 {
-    return (char*)this + 0xf8;
+    return this->name_f8;
 }
 
 // 0x56F2E0 — rule-engine file resolver: "<ai dir><name>.per" if it opens
@@ -471,7 +471,7 @@ char* __cdecl C_vt629B74::Resolve_56F2E0(char* out, char* name)
 #ifndef MATCHED_NATIVE
     if (g_75fad4 == 0) {
         ((Sprintf4_629B74)sub_5FCE14)(out, "%s%s.per",
-            (char*)g_6645c4->field_24 + 0x156c, name);
+            g_6645c4->progInfo_24->dir_156c, name);
         void* f = sub_5FCE01(out, "rb");
         if (f) {
             sub_5FCD00(f);

@@ -22,15 +22,7 @@ extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int k);
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int k);
 #endif
 
-struct E5DF_Cfg {
-    char pad_00[0x8c0];
-    int scroll_on;                // +0x8C0
-    char pad_8c4[4];
-    int border;                   // +0x8C8
-    char pad_8cc[4];
-    float max_step;               // +0x8D0
-    unsigned step_div;            // +0x8D4
-};
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #include "ui/C_cluster_49F630.hpp"   // the panel system 0x66EA48
 struct T5DF7Draw { char pad_00[0x3d]; unsigned char b3d; };
 struct E5DF_Area {
@@ -228,7 +220,7 @@ int C_vt62D080::EdgeScroll_5DF040()
     int mode = g_6645c4->gameMode_1D8;
     if ((mode == 4 || mode == 6 || mode == 7 || mode == 5)
         && !g_6645c4->Hook_41F660(0)
-        && ((E5DF_Cfg*)g_6645c4->field_24)->scroll_on
+        && g_6645c4->progInfo_24->scroll_8c0
         && GetForegroundWindow() == this->area_20->hwnd_4
         && !((C_cluster_49F630*)0x66ea48)->GetFocusPanel_47DA00()
         && (!((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() || ((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
@@ -239,15 +231,15 @@ int C_vt62D080::EdgeScroll_5DF040()
         GetCursorPos(&pt);
         short dx = 0;
         short dy = 0;
-        E5DF_Cfg* cfg = (E5DF_Cfg*)g_6645c4->field_24;
+        ProgInfo* cfg = g_6645c4->progInfo_24;
         if (GetAsyncKeyState(1) >= 0 && GetAsyncKeyState(2) >= 0) {
-            if (pt.x < r.left + cfg->border)
+            if (pt.x < r.left + cfg->border_8c8)
                 dx = -1;
-            else if (pt.x > r.right - cfg->border)
+            else if (pt.x > r.right - cfg->border_8c8)
                 dx = 1;
-            if (pt.y < r.top + cfg->border)
+            if (pt.y < r.top + cfg->border_8c8)
                 dy = -1;
-            else if (pt.y > r.bottom - cfg->border)
+            else if (pt.y > r.bottom - cfg->border_8c8)
                 dy = 1;
             if (dx || dy) {
                 unsigned long now = timeGetTime();
@@ -257,16 +249,16 @@ int C_vt62D080::EdgeScroll_5DF040()
                     step = 1.0f;
                     this->scrolling_8b8 = 1;
                 } else {
-                    step = (float)elapsed / (float)cfg->step_div;
+                    step = (float)elapsed / (float)cfg->stepDiv_8d4;
                     float whole = (float)(int)step;
                     step = whole + ((step - whole < 0.5f) ? 0.0f : 0.5f);
                 }
-                if (step > cfg->max_step)
-                    step = cfg->max_step;
+                if (step > cfg->maxStep_8d0)
+                    step = cfg->maxStep_8d0;
                 if (step > 0.0f) {
                     float step2 = step + step;
-                    if (step2 > cfg->max_step)
-                        step2 = cfg->max_step;
+                    if (step2 > cfg->maxStep_8d0)
+                        step2 = cfg->maxStep_8d0;
                     if (dx == -1)
                         this->player_10c->Scroll_4ACA30(this->player_10c->x_168 - step, this->player_10c->y_16c - step, 0);
                     else if (dx == 1)
@@ -376,12 +368,6 @@ S5DEF00_5DEFD0::~S5DEF00_5DEFD0()
 // the mouse. Redraws this view and +0x8B0 when anything moved.
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
-struct E5DF_KCfg {
-    char pad_00[0x8d4];
-    unsigned step_div;            // +0x8D4
-    float max_step;               // +0x8D8
-    float obj_step;               // +0x8DC
-};
 class E5DF_KObj {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -442,23 +428,23 @@ int E5DF_KView::KeyScroll_5DF370()
         GetKeyboardState(keys);
         short dx = 0;
         short dy = 0;
-        E5DF_KCfg* cfg = (E5DF_KCfg*)g_6645c4->field_24;
+        ProgInfo* cfg = g_6645c4->progInfo_24;
         if (g_6645c4->field_1DC == 0x12 && this->world && this->world->obj_1a4) {
             E5DF_KObj* o = this->world->obj_1a4;
             if (keys[0x26] > 1) {
-                this->world->obj_1a4->Move(o->x + cfg->obj_step, o->y - cfg->obj_step, 0);
+                this->world->obj_1a4->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x28] > 1) {
-                this->world->obj_1a4->Move(o->x - cfg->obj_step, o->y + cfg->obj_step, 0);
+                this->world->obj_1a4->Move(o->x - cfg->objStep_8dc, o->y + cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x25] > 1) {
-                this->world->obj_1a4->Move(o->x - cfg->obj_step, o->y - cfg->obj_step, 0);
+                this->world->obj_1a4->Move(o->x - cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x27] > 1) {
-                this->world->obj_1a4->Move(o->x + cfg->obj_step, o->y + cfg->obj_step, 0);
+                this->world->obj_1a4->Move(o->x + cfg->objStep_8dc, o->y + cfg->objStep_8dc, 0);
                 moved = 1;
             }
         } else if (this->world) {
@@ -478,16 +464,16 @@ int E5DF_KView::KeyScroll_5DF370()
                     step = 1.0f;
                     this->scrolling_8c8 = 1;
                 } else {
-                    step = (float)elapsed / (float)cfg->step_div;
+                    step = (float)elapsed / (float)cfg->stepDiv_8d4;
                     float whole = (float)(int)step;
                     step = whole + ((step - whole < 0.5f) ? 0.0f : 0.5f);
                 }
-                if (step > cfg->max_step)
-                    step = cfg->max_step;
+                if (step > cfg->maxStep_8d8)
+                    step = cfg->maxStep_8d8;
                 if (step > 0.0f) {
                     float step2 = step + step;
-                    if (step2 > cfg->max_step)
-                        step2 = cfg->max_step;
+                    if (step2 > cfg->maxStep_8d8)
+                        step2 = cfg->maxStep_8d8;
                     if (dx == -1)
                         this->world->Scroll_4ACA30(this->world->x - step, this->world->y - step, 0);
                     else if (dx == 1)
@@ -1070,7 +1056,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             }
             Redraw_20(1);
         }
-        if (c || d || *(short*)(g_6645c4->field_24 + 0x8e0) == 2) {
+        if (c || d || g_6645c4->progInfo_24->mode_8e0 == 2) {
             if (g_6645c4->field_1E0 != 5)
                 return 1;
             if (!owner_40)
@@ -1194,7 +1180,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
         if (screen == 6)
             g_6645c4->slot_004(0, 0);
         char r;
-        if (*(short*)(g_6645c4->field_24 + 0x8e0) == 2) {
+        if (g_6645c4->progInfo_24->mode_8e0 == 2) {
             if (x == last_x_8bc && y == last_y_8c0)
                 r = Pick_5E1A50(0x29, 2, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 0);
             else
@@ -1347,7 +1333,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     int alt = GetKeyState(0x12) < 0;
     if (mouse_f0 != 1 && mouse_f0 != 2)
         return 0;
-    if (*(short*)(g_6645c4->field_24 + 0x8e0) == 2) {
+    if (g_6645c4->progInfo_24->mode_8e0 == 2) {
         int mode = g_6645c4->gameMode_1D8;
         if (mode == 5 || mode == 7)
             return 1;
@@ -1670,7 +1656,7 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
                     } else {
                         if (d > sk->f134 && s->Range_118() == 0.0f) {
                             {
-                                if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2)
+                                if (g_6645c4->progInfo_24->mode_8e0 != 2)
                                     goto bad;
                                 char any = 0;
                                 for (short q = 0; q < count; q++) {
@@ -1737,7 +1723,7 @@ int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
             if (list[q]->kind_8->b95 != 3)
                 goto move;
     }
-    if (*(short*)(g_6645c4->field_24 + 0x8e0) != 2) {
+    if (g_6645c4->progInfo_24->mode_8e0 != 2) {
     none:
         return 0;
     }

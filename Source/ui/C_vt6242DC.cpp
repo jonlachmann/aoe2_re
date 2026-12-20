@@ -105,7 +105,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     M_4A4570(this, &field_7e8, 0x2bc1, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0);
     M_4A4570(this, &field_7ec, 0x2bc2, 0x64, 0x64, 0x104, 0x14, 4, 0, 0, 0);
     M_4A4ED0(this, &field_828, 0x17c, 0xc8, 0x64, 0x78, 0x17c, 0x18, 0xb);
-    char* pname = (char*)g_6645c4 + 0x210;
+    char* pname = g_6645c4->installDir_210;
     int w = 0xf6 - strlen(pname) > 0x50 ? 0x50 : 0xf6 - strlen(pname);
     M_4A4CE0(field_828, &field_808, GetString_4A2180(0x2bca), w, 5, 0, 0, 0x168, 0x18, 0xb, 1, 1, 1);
     M_4A3D40(this, &field_814, 0x2bc4, 0, 0x1f4, 0x78, 0xc8, 0x1e, 0, 0, 0);
@@ -275,7 +275,7 @@ void C_vt6242DC::FillCampaigns_4D4600()
 
     campaign_drop_828->M_4B27F0(1);
     campaign_drop_828->Clear_4B2AD0();
-    sub_5FCE14(buf, "%s*.cpn", (char*)g_6645c4->field_24 + 0xe49);
+    sub_5FCE14(buf, "%s*.cpn", g_6645c4->progInfo_24->dir_e49);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -307,7 +307,7 @@ void C_vt6242DC::FillScenarios_4D4710()
 
     scenario_list_7f8->bulkAdd_174 = 1;
     scenario_list_7f8->Clear_4BD5E0();
-    sub_5FCE14(buf, "%s*.scn", (char*)g_6645c4->field_24 + 0xd44);
+    sub_5FCE14(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -377,7 +377,7 @@ void C_vt6242DC::Open_4D48E0()
     if (M_4D5340())
     {
         sub_499BC0(&fname, name_edit_808->GetText_4B32E0(), ".cpn");
-        sub_499BC0(&path, (char*)g_6645c4->field_24 + 0xe49, fname);
+        sub_499BC0(&path, g_6645c4->progInfo_24->dir_e49, fname);
         if (sub_5FEB15(path, &fd) != -1)
         {
             campaign_82c = (C_cluster_422460*)new T4D4A30Cpn(fname);

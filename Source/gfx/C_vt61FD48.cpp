@@ -248,7 +248,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     taunts_8c0->Clear_4BD5E0();
     y += 0x5a;
     taunts_8c0->bulkAdd_174 = 1;
-    sprintf(name, "%s*.mp3", (char*)g_6645c4->field_24 + 0x1776);
+    sprintf(name, "%s*.mp3", g_6645c4->progInfo_24->dir_1776);
     long h = _findfirst(name, &fd);
     if (h != -1) {
         do {

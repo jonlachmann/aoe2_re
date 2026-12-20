@@ -1417,9 +1417,9 @@ unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
         if (g_6645c4->GetB44_421730())
             sprintf_5FCE14(path, "c:\\%s", name);
         else
-            sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+            sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
     } else
-        sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, name);
+        sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_b3a, name);
     int fd = open_4BE760(path, 0x8000);
     if (fd == -1)
         goto fail;
@@ -1442,7 +1442,7 @@ unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
         autosave_n_184++;
         sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
                        autosave_n_184);
-        sprintf_5FCE14(next, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, autosave_120);
+        sprintf_5FCE14(next, "%s%s", g_6645c4->progInfo_24->dir_b3a, autosave_120);
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
     if (mode == 3) {
@@ -1699,7 +1699,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
         autosave_n_184++;
         sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
                        autosave_n_184);
-        sprintf_5FCE14(next, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, autosave_120);
+        sprintf_5FCE14(next, "%s%s", g_6645c4->progInfo_24->dir_b3a, autosave_120);
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
     ((T5E5450Obstr*)g_66db74)->Terrain_49B5E0();
@@ -2390,9 +2390,9 @@ char C_vt62D238::Save_5E6E50(char* name, int mode, char a3)
         if (g_6645c4->GetB44_421730())
             sprintf_5FCE14(path, "c:\\%s", name);
         else
-            sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+            sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
     } else
-        sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xb3a, name);
+        sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_b3a, name);
     int fd = sub_4BE7E0(path, 0x8309, 0x180);
     if (fd != -1) {
         g_73fe40 = 0;
@@ -2505,7 +2505,7 @@ MATCH_FUNC(0x5E7290)
 char C_vt62D238::SaveFile_5E7290(char* name)
 {
     char path[300];
-    sprintf_5FCE14(path, "%s%s", (char*)(g_6645c4->field_24 + 0xd44), name);
+    sprintf_5FCE14(path, "%s%s", (g_6645c4->progInfo_24->dir_d44), name);
     int fd = sub_4BE7E0(path, 0x8301, 0x180);
     if (fd != -1) {
         Save_100(fd, name);
@@ -2690,7 +2690,7 @@ char C_vt62D238::Load_5E7710(int a1, int a2)
     char path[300];
     g_7726b8 = 0;
     AssignColors_0bc((TWorldScen*)a2);
-    sprintf_5FCE14(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, (char*)a1);
+    sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_d44, (char*)a1);
     if (a1) {
         int fd = sub_4BE760(path, 0x8000);
         if (fd != -1) {

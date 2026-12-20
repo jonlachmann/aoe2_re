@@ -3050,8 +3050,8 @@ void C_global_66451C::M_42BF00()
     F42BF00(int, 0x1288) = 0;
     F42BF00(int, 0x1dd0) = 0;
     F42BF00(unsigned long, 0x1e34) = now;
-    strcpy((char*)this + 0x11fa, " ");
-    strcpy((char*)this + 0x10f8, " ");
+    strcpy(this->text_11fa, " ");
+    strcpy(this->text_10f8, " ");
     strcpy((char*)this + 0x1179, " ");
     F42BF00(int, 0xc) = 0;
     F42BF00(int, 0x10) = 0;
@@ -4100,7 +4100,7 @@ void C_global_66451C::M_42DFB0(char* name, void* guid, int n)
     strcat(buf, tmp);
     strcat(buf, ",");
     strcat(buf, name);
-    strcpy((char*)this + 0x11fa, buf);
+    strcpy(this->text_11fa, buf);
 #endif
 }
 
@@ -4156,10 +4156,10 @@ int C_global_66451C::SetSessionName_42E1E0(char* name, char* keep)
         void* lt = sub_5FD245(&t);
         strcpy((char*)this + 0x29c4, sub_5FD16F(lt));
         ((char*)this + 0x29c4)[strlen((char*)this + 0x29c4) - 1] = 0;
-        ((Sprintf2_42E1E0)sub_5FCE14)((char*)this + 0x11fa, "%s [%s]", name, text_10f8);
+        ((Sprintf2_42E1E0)sub_5FCE14)(this->text_11fa, "%s [%s]", name, text_10f8);
         return 1;
     }
-    ((Sprintf1_42E120)sub_5FCE14)((char*)this + 0x11fa, "%s", name);
+    ((Sprintf1_42E120)sub_5FCE14)(this->text_11fa, "%s", name);
     return 1;
 #else
     return 0;
@@ -4408,7 +4408,7 @@ long C_global_66451C::HostSession_42E730(int a1, int a2, int a3)
     if (a3)
         desc.flags = 0x2044;
     desc.app = *(TCommGuid*)((char*)this + 0x12ec);
-    desc.name = (char*)this + 0x11fa;
+    desc.name = this->text_11fa;
     hr = (*(IDP42E730**)&g_665340)->Open(&desc, 2);
     errors_1604->ReportError_424C20(hr, "DP Open Create");
     if (hr) {
@@ -5258,7 +5258,7 @@ int C_global_66451C::SendZoneMessage_42FC30(void* data, unsigned int len)
     ((Log2Fn_42FC30)sub_4378C0)(g_669558, "Sending zone message.");
     ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Sending zone message.");
     long hr = ((T42FC30Lobby*)lobby_15f0)->Send_434640(data, len,
-        *(TCommGuid*)(g_6645c4->field_24 + 0x910));
+        *(TCommGuid*)((char*)g_6645c4->progInfo_24 + 0x910));
     if (!hr)
         return 1;
     ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Error sending zone message!!");
@@ -5463,7 +5463,7 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
     recvPos_17f8 += b->len_4;
     if (r == -1) {
         if (this->f_17f4 == 1)
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, (char*)this + 0x1654);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, (char*)this + 0x1654);
         else
             ((Sprintf0Fn_4302F0)sub_5FCE14)(path, (char*)this + 0x1654);
         sub_5FCC68((int)path);
@@ -5500,8 +5500,8 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
             ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", "c:\\", name);
             ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", "c:\\", path);
         } else {
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, path);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", g_6645c4->progInfo_24->dir_c3f, path);
         }
         ((Log4sFn_4302F0)sub_4378C0)(log_160c, 3, "sourcefile %s", src);
         ((Log4sFn_4302F0)sub_4378C0)(log_160c, 3, "targetfile %s", dst);
@@ -5530,7 +5530,7 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
         if (g_6645c4->GetB44_421730())
             ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", "c:\\", text_26cc);
         else
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, text_26cc);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", g_6645c4->progInfo_24->dir_c3f, text_26cc);
         if (sub_5FF460(src, dst))
             ((T4302F0Store*)g_66450c)->Delete_439A70(text_26cc);
         if (n != -1) {
@@ -5721,7 +5721,7 @@ void C_global_66451C::RecvFileAnnounce_430B20(char* msg, int from)
     time_17ec = timeGetTime();
     recvFile_17e4 = -1;
     if (a->kind_194 == 1) {
-        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, a->name_2);
+        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, a->name_2);
         int ck = g_6645c4->M_4221E0(path);
         recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path, 0x8101, 0x180);
         if (recvFile_17e4 != -1 && ck != a->checksum_198) {
@@ -5737,7 +5737,7 @@ void C_global_66451C::RecvFileAnnounce_430B20(char* msg, int from)
         if (g_6645c4->GetB44_421730())
             ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", "c:\\", name);
         else
-            ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+            ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
         recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path2, 0x8102, 0x180);
         F430B20(int, 0x17f0) = a->checksum_198;
         if (recvFile_17e4 == -1) {
@@ -5773,7 +5773,7 @@ void C_global_66451C::RecvFileAnnounce_430B20(char* msg, int from)
     F430B20(int, 0x17f4) = a->kind_194;
     field_1bbc = 0;
     if (a->kind_194 == 1)
-        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, a->name_2);
+        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, a->name_2);
     else
         ((Sprintf1Fn_430B20)sub_5FCE14)(path, "%s", a->name_2);
     if (a->kind_194 != 2)
@@ -5924,7 +5924,7 @@ int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
         pkt.kind_194 = kind;
         if (kind == 1)
         {
-            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, pkt.name_2);
+            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
             pkt.checksum_198 = g_6645c4->M_4221E0(path);
         }
         if (pkt.kind_194 == 2)
@@ -5937,13 +5937,13 @@ int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
     else
     {
         if (kind == 1)
-            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, name);
+            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, name);
         else if (kind == 2)
         {
             if (g_6645c4->GetB44_421730())
                 ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", "c:\\", name);
             else
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xc3f, name);
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
         }
         else
             ((Sprintf1_4312B0)sub_5FCE14)(path, "%s", name);
@@ -5965,7 +5965,7 @@ int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
             array_1c40[player] = 0;
             if (pkt.kind_194 == 1)
             {
-                ((Sprintf2_4312B0)sub_5FCE14)(path2, "%s%s", (char*)g_6645c4->field_24 + 0xd44, pkt.name_2);
+                ((Sprintf2_4312B0)sub_5FCE14)(path2, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
                 pkt.checksum_198 = g_6645c4->M_4221E0(path2);
             }
             if (pkt.kind_194 == 2)
@@ -6174,7 +6174,7 @@ int C66451C_431960::FileTransferTick_431960()
             pkt.size_19c = sendSize_1a54;
             time_1a58 = now;
             if (pkt.kind_194 == 1) {
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", (char*)g_6645c4->field_24 + 0xd44, pkt.name_2);
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
                 pkt.checksum_198 = g_6645c4->M_4221E0(path);
             }
             if (pkt.kind_194 == 2)

@@ -5406,14 +5406,14 @@ MATCH_FUNC(0x567770)
 void C_cluster_55FA40::Set_567770(int index, unsigned char value)
 {
     if (index >= 0 && index < 9)
-        *(unsigned char*)((char*)this + 0x130c + index) = value;
+        *(unsigned char*)(this->a130c + index) = value;
 }
 
 MATCH_FUNC(0x567790)
 void C_cluster_55FA40::Set_567790(int index, unsigned char value)
 {
     if (index >= 0 && index < 9)
-        *(unsigned char*)((char*)this + 0x1315 + index) = value;
+        *(unsigned char*)(this->a1315 + index) = value;
 }
 
 MATCH_FUNC(0x567980)

@@ -9,6 +9,8 @@
 #pragma once
 
 #include "Function.hpp"
+#include "guest_ptr.hpp"
+#include "app/ProgInfo.hpp"
 
 // Subobject at [this+0x1b0] used by 0x4213D0.
 class C_cluster_520CE0;           // sound manager (sim/C_cluster_520CE0.hpp)
@@ -167,8 +169,7 @@ public:
     char pad_18[0x1C - 0x18];
     void* playerProfile_1C;               // +0x1C player-profile object (0x41CE50 family)
     char pad_20[0x24 - 0x20];
-    int field_24;                 // +0x24 parent/config object (a char*; kept int so the
-                                  //       host build's field offsets stay put)
+    GPTR(ProgInfo) progInfo_24;   // +0x24 program-information record (app/ProgInfo.hpp)
     void* hwnd_28;               // +0x28 window handle (HWND)
     int field_2C;                 // +0x2C window active
     int appActive_30;                 // +0x30

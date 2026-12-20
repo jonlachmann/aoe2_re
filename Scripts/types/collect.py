@@ -635,6 +635,10 @@ def aggregate(root, results, host_deps):
                     continue
                 names = collections.Counter(views[x]["bare"] for x in ks)
                 tgt = names.most_common(1)[0][0]
+                hdr = sorted({views[x]["bare"] for x in ks if not views[x]["file"].endswith(".cpp")
+                              and views[x]["scope"] == "top"})
+                if len(hdr) == 1:
+                    tgt = hdr[0]                 # a shared header's definition names the class
                 if tgt in classes or (tgt in synthetic and synthetic[tgt]["slot"] != [cls, off]):
                     tgt = f"{tgt}_{cls}_{off:X}"
                 synthetic.setdefault(tgt, {"slot": [cls, off], "region": None})

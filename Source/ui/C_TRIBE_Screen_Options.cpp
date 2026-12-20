@@ -535,20 +535,7 @@ public:
     TField20Obj* field_20;        // +0x20 draw area
     char pad_24[0x800 - 0x24];
 };
-struct S447E00Cfg {
-    char pad_00[0x8a4];
-    int sound_8a4;                // +0x8A4 sound enabled
-    char pad_8a8[0x8cc - 0x8a8];
-    int scroll_8cc;               // +0x8CC scroll speed
-    char pad_8d0[0x8d4 - 0x8d0];
-    int scroll_8d4;               // +0x8D4 scroll speed (copy)
-    char pad_8d8[0x8e0 - 0x8d8];
-    short hotkeys_8e0;            // +0x8E0
-    char pad_8e2[0x8f4 - 0x8e2];
-    int width_8f4;                // +0x8F4 screen width
-    char pad_8f8[0x8fc - 0x8f8];
-    int height_8fc;               // +0x8FC screen height
-};
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 struct S447E00Snd {
     char pad_00[0x254];
     int volume_254;               // +0x254
@@ -723,7 +710,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
         return;
     if (!Scroll_4A5640(this, &scroll_86c, 0x64, 0xa, 0x14, 0x1a4, 0x73, 0x14, 0x64))
         return;
-    scroll_8e4 = ((S447E00Cfg*)g_6645c4->field_24)->scroll_8cc;
+    scroll_8e4 = g_6645c4->progInfo_24->scroll_8cc;
     scroll_86c->SetPos_4B8B20(scroll_8e4 - 10);
     if (!Label_4A4570(this, &text_824[0], 0x253d, 0x203, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
         return;
@@ -771,7 +758,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     }
     for (i = 0; i < 3; i++)
         size_884[i]->SetRadioGroup_4AF400(size_884, 3);
-    switch (((S447E00Cfg*)g_6645c4->field_24)->width_8f4) {
+    switch (g_6645c4->progInfo_24->width_8f4) {
     case 0x320:
         size_884[0]->SelectRadio_4AF870();
         break;
@@ -804,7 +791,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     }
     for (i = 0; i < 2; i++)
         hotkey_8a0[i]->SetRadioGroup_4AF400(hotkey_8a0, 2);
-    if (((S447E00Cfg*)g_6645c4->field_24)->hotkeys_8e0 == 2)
+    if (g_6645c4->progInfo_24->mode_8e0 == 2)
         hotkey_8a0[0]->SelectRadio_4AF870();
     else
         hotkey_8a0[1]->SelectRadio_4AF870();
@@ -949,9 +936,9 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                 if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                     g_6645c4->Hook_41F730(0, 0);
                 if (hotkey_8a0[0]->GetState_4AF9F0())
-                    ((S447E00Cfg*)g_6645c4->field_24)->hotkeys_8e0 = 2;
+                    g_6645c4->progInfo_24->mode_8e0 = 2;
                 else
-                    ((S447E00Cfg*)g_6645c4->field_24)->hotkeys_8e0 = 1;
+                    g_6645c4->progInfo_24->mode_8e0 = 1;
                 g_6645c4->slot86_4378C0();
                 if (check_8ac->GetState_4AF9F0())
                     g_6645c4->field_1C90 = 1;
@@ -988,7 +975,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                 if (g_6645c4->slot_011())
                     ((C_vt621F6C*)g_6645c4->slot_011())->SetRedraw_20(2);
                 if (sound_8e8 != sound_8d8) {
-                    S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+                    ProgInfo* cfg = g_6645c4->progInfo_24;
                     if (sound_8e8 >= 0x63) {
                         if (cfg->sound_8a4) {
                             cfg->sound_8a4 = 0;
@@ -1031,7 +1018,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                     if (w != 0x640 && !g_6645c4->M_422180((int)"FORCE800"))
                         g_6645c4->M_421F60(w, h);
                     else {
-                        S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+                        ProgInfo* cfg = g_6645c4->progInfo_24;
                         cfg->width_8f4 = w;
                         cfg->height_8fc = h;
                     }
@@ -1069,17 +1056,17 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
             return 1;
         }
         if (who == scroll_86c && code == 4) {
-            S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+            ProgInfo* cfg = g_6645c4->progInfo_24;
             cfg->scroll_8cc = a3 + 10;
-            cfg->scroll_8d4 = a3 + 10;
+            cfg->stepDiv_8d4 = a3 + 10;
         } else if (who == cancel_8d0 && code == 1) {
             if (g_6645c4->music_84)
                 ((S498DC0*)g_6645c4->music_84)->SetVolume_498E00(sound_8d8 * -100, 1);
             if (g_6645c4->soundSystem_80)
                 ((S520410*)g_6645c4->soundSystem_80)->M_520410(music_8dc * -100, 1);
-            S447E00Cfg* cfg = (S447E00Cfg*)g_6645c4->field_24;
+            ProgInfo* cfg = g_6645c4->progInfo_24;
             cfg->scroll_8cc = scroll_8e4;
-            cfg->scroll_8d4 = scroll_8e4;
+            cfg->stepDiv_8d4 = scroll_8e4;
             if (field_800 == 0) {
                 if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                     g_6645c4->Hook_41F730(0, 0);

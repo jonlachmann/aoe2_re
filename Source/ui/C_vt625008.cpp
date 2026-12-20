@@ -190,7 +190,7 @@ void C_vt625008::Fill_4EAF20()
     int n;
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
-    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", (char*)g_6645c4->field_24 + 0xb3a);
+    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", g_6645c4->progInfo_24->dir_b3a);
     h = sub_5FEB15(name, &fd);
     if (h != -1) {
         do {
@@ -200,7 +200,7 @@ void C_vt625008::Fill_4EAF20()
             list_7ec->AddLine_4BCF90((int)name, 0, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
-    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", (char*)g_6645c4->field_24 + 0xb3a);
+    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", g_6645c4->progInfo_24->dir_b3a);
     h = sub_5FEB15(name, &fd);
     if (h != -1) {
         do {
@@ -255,12 +255,12 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
         {
             if (list_7ec->GetLineValue_4BD5B0(list_7ec->GetCurLine_4BCE60()) == 1)
             {
-                char* dir = (char*)g_6645c4->field_24 + 0xb3a;
+                char* dir = g_6645c4->progInfo_24->dir_b3a;
                 sub_5FCE14(path, "%s%s.mgl", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
             else
             {
-                char* dir = (char*)g_6645c4->field_24 + 0xb3a;
+                char* dir = g_6645c4->progInfo_24->dir_b3a;
                 sub_5FCE14(path, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
             sub_5FCC68(path);

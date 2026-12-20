@@ -16,8 +16,7 @@
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::Init_58A780(int a1)
 {
-    int base = g_6645c4->field_24;
-    strcpy(name_113, (char*)(base + 0x1776));
+    strcpy(name_113, g_6645c4->progInfo_24->dir_1776);
     M_58A9D0(a1);
     M_58A7F0(0);
     return this;

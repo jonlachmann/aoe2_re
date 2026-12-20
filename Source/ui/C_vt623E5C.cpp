@@ -611,7 +611,7 @@ void C_vt623E5C::Save_4CEDF0(int fd)
         }
     for (i = 0; i < 16; i++) {
         if (str_131c[i]) {
-            sub_5FCE14(path, "%s%s.ai", (char*)g_6645c4->field_24 + 0x156c, str_131c[i]);
+            sub_5FCE14(path, "%s%s.ai", g_6645c4->progInfo_24->dir_156c, str_131c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
                 sub_5FDFB5(fh, 0, 2);
@@ -625,7 +625,7 @@ void C_vt623E5C::Save_4CEDF0(int fd)
             }
         }
         if (str_135c[i]) {
-            sub_5FCE14(path, "%s%s.cty", (char*)g_6645c4->field_24 + 0x156c, str_135c[i]);
+            sub_5FCE14(path, "%s%s.cty", g_6645c4->progInfo_24->dir_156c, str_135c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
                 sub_5FDFB5(fh, 0, 2);
@@ -639,7 +639,7 @@ void C_vt623E5C::Save_4CEDF0(int fd)
             }
         }
         if (str_139c[i]) {
-            sub_5FCE14(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, str_139c[i]);
+            sub_5FCE14(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, str_139c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
                 sub_5FDFB5(fh, 0, 2);
