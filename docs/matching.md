@@ -2160,3 +2160,23 @@ force over which variable each loop uses or the order of independent increments.
   `_x$ = -N` offsets) reproduced our layout; searching all ref counts for the four dword slots found no
   table that puts spec[260] below num[256] like the original, so the arrays' own ref counts differ there
   (spec 3 or num 1), not the scalars. Use it to rule out whole families of edits before compiling.
+- **An inline helper whose parameter feeds a call argument stops the CSE (0x466430, MATCH).** The original
+  computes `count_04 + count_C` twice (`lea edx,[ecx+eax]` for the guard, `add ecx,eax; push ecx` for the
+  Grow argument); every spelling at one level (commuted, casts, nested if, locals) was CSE'd. A static inline
+  `GrowBy(f, extra) { return f->Grow(f->count_04 + extra); }` makes the second sum use the inline's own
+  symbols, so it is recomputed: blk 12 -> 0. Try it whenever the original recomputes an expression that a
+  call argument repeats. (It did not help the three repeated sqrts of 0x46C980.)
+- **`goto` to one shared final store, which VC6 tail-copies into each arm (0x460880, MATCH).** Each GDI arm
+  ending with its own `g = 0; return;` split the #0 web and hoisted 0 into edi; both arms `goto done;` with
+  `done: g = 0;` at the end of the function gave the original's per-arm copies of the store plus epilogue,
+  and no hoist. A small store-then-return block reached by a goto is duplicated like an epilogue.
+- **Scripted small orders x body spellings (0x462250, MATCH).** 3! orders of the three GetPixelPtr calls x
+  3 inner-loop spellings: only `a, b, o` (the call order from the unlock order) with `*o = t[*a][*b]; a++;
+  b++; o++;` matched; the order alone was 43 and the body alone 41. Single edits can hide a joint 0: script
+  the cross product while it stays under ~50 compiles.
+- **Read the binary for loads that happen before a call which clears the field (0x4712D0).** The WIP
+  passed `range_360` after `Reset_471BE0()`, which zeroes it; the original loads +0x360 into a temp first.
+  A logic bug like this makes block-shape searches meaningless (the fix alone moved blk 46 -> 63 in the old
+  goto shape, and a plain if/else then gave 28).
+- Scratch copies of a TU outside Source/<module> must rewrite `#include "X.hpp"` to `#include "<module>/X.hpp"`
+  (symlinked headers get included twice under two paths: C2011 redefinitions).
