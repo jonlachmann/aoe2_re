@@ -34,7 +34,7 @@ public:
     C_pnl_lst* groupList_81c;         // +0x81C hotkey list
     C_vt621F6C *group_bar_820;  // +0x820 aka field_820
     C_vt621F6C *key_lbl_824;  // +0x824 aka field_824
-    T503FE0Txt* keyList_828;        // +0x828 text panel with the caret
+    C_pnl_lst* keyList_828;        // +0x828 hotkey key list (a text panel with the caret)
     char pad_82c[0x830 - 0x82c];
     C_vt621F6C* reactivatePanel_830;        // +0x830 panel re-activated after a rebind
     unsigned char field_834;      // +0x834 rebinding

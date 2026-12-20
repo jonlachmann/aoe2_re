@@ -3887,9 +3887,9 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
         int dc = render_area_20->GetDC_45FE50(0x6553b0);
         if (dc)
         {
-            int old = SelectObject(dc, keyList_828->GetFont());
-            keyList_828->MeasureRow_4BCBC0(dc, keyList_828->field_104 - keyList_828->field_100,
-                                keyList_828->field_104, rect, 0, 1);
+            int old = SelectObject(dc, ((T503FE0Txt*)keyList_828)->GetFont());
+            keyList_828->MeasureRow_4BCBC0(dc, keyList_828->curLine_104 - keyList_828->topLine_100,
+                                keyList_828->curLine_104, rect, 0, 1);
             SelectObject(dc, old);
             render_area_20->ReleaseDC_45FEA0(0x6553b0);
             if (render_area_20->Lock_45FD90(0x6553b0, 1))
@@ -3922,7 +3922,6 @@ public:
     void SetHotkey_472EF0(int row, int col, int key, unsigned char ctrl,
                           unsigned char alt, unsigned char shift, int id);
 };
-#define Lst504110(p) ((C_pnl_lst*)(p))
 #define Hk504110(p) ((T504110Hk*)(p))
 MATCH_FUNC(0x504110)
 int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, int id2)
@@ -3932,7 +3931,7 @@ int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, in
     if (reactivatePanel_830)
         reactivatePanel_830->SetActive_14(0);
     if (code == 3) {
-        if (who == (C_vt621F6C*)keyList_828) {
+        if (who == keyList_828) {
             waitingForKey_7e8 = 1;
             SetRedraw_20(1);
             return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
@@ -3972,8 +3971,8 @@ int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, in
             M_4A5F70(GetString_4A2180(0x4d16), 0, 0, 0x1c2, 0x64);
             return 1;
         case 1: {
-            int sel = Lst504110(keyList_828)->GetSelection_4BD3E0();
-            int v = Lst504110(keyList_828)->GetSelectedValue_4BD5A0();
+            int sel = keyList_828->GetSelection_4BD3E0();
+            int v = keyList_828->GetSelectedValue_4BD5A0();
             row = v >> 16;
             int col = v & 0xff;
             int key = ((C_cluster_472E50*)hotkeys_83c)->GetKey_472E50(row, col, &ctrl, &alt, &shift);
@@ -3987,17 +3986,17 @@ int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, in
             int r = hotkeys_83c->ClearKey_53B9E0(&row, nk, alt, ctrl, shift);
             if (r != -1) {
                 int nv = (r & 0xff) | (row << 16);
-                int line = Lst504110(keyList_828)->FindValue_4BD400(nv);
+                int line = keyList_828->FindValue_4BD400(nv);
                 hotkeys_83c->SetHotkey_472EF0(row, r, 0, 0, 0, 0, -1);
                 if (line != -1)
-                    Lst504110(keyList_828)->ReplaceLine_4BD2B0(
-                        line, (int)Lst504110(keyList_828)->GetLineText_11C(line), (int)"???", nv);
+                    keyList_828->ReplaceLine_4BD2B0(
+                        line, (int)keyList_828->GetLineText_11C(line), (int)"???", nv);
                 if (reactivatePanel_830)
                     reactivatePanel_830->SetActive_14(1);
             }
             Hk504110(hotkeys_83c)->SetHotkey_472EF0(orow, col, nk, octrl, oalt, oshift, -1);
             FillKeys_504560(group_838);
-            Lst504110(keyList_828)->SetCurLine_4BCEB0(sel);
+            keyList_828->SetCurLine_4BCEB0(sel);
             SetRedraw_20(1);
             return 1;
         }
@@ -4065,7 +4064,7 @@ MATCH_FUNC(0x504720)
 void C_TRIBE_Screen_Options::FillGroups_504720()
 {
     char buf[256];
-    ((C_pnl_lst*)keyList_828)->Clear_4BD5E0();
+    keyList_828->Clear_4BD5E0();
     int n = hotkeys_83c->Rows_47D9F0();
     groupList_81c->Clear_4BD5E0();
     for (int i = 0; i < n; i++) {
@@ -4279,17 +4278,17 @@ int C_TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int s
         }
         int hrow;
         int line;
-        int sel = ((C_pnl_lst*)keyList_828)->GetSelectedValue_4BD5A0();
+        int sel = keyList_828->GetSelectedValue_4BD5A0();
         hrow = sel >> 16;
         int row = hrow;
         int col = sel & 0xff;
         int r = hotkeys_83c->ClearKey_53B9E0(&hrow, key, alt, ctrl, shift);
         if (r != -1) {
             int v = (r & 0xff) | (hrow << 16);
-            line = ((C_pnl_lst*)keyList_828)->FindValue_4BD400(v);
+            line = keyList_828->FindValue_4BD400(v);
             hotkeys_83c->SetHotkey_472EF0(hrow, r, 0, 0, 0, 0, -1);
             if (line != -1)
-                ((C_pnl_lst*)keyList_828)->ReplaceLine_4BD2B0(line, (int)((C_pnl_lst*)keyList_828)->GetLineText_11C(line), (int)"???", v);
+                keyList_828->ReplaceLine_4BD2B0(line, (int)keyList_828->GetLineText_11C(line), (int)"???", v);
             if (reactivatePanel_830) {
                 reactivatePanel_830->SetActive_14(1);
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -4297,8 +4296,8 @@ int C_TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int s
         }
         hotkeys_83c->SetHotkey_472EF0(row, col, key, ctrl, alt, shift, -1);
         g_6645c4->Hook_421E60();
-        ((C_pnl_lst*)keyList_828)->ReplaceLine_4BD2B0(((C_pnl_lst*)keyList_828)->GetSelection_4BD3E0(), ((C_pnl_lst*)keyList_828)->GetCurLineValue_4BD490(),
-                                          (int)buf, ((C_pnl_lst*)keyList_828)->GetSelectedValue_4BD5A0());
+        keyList_828->ReplaceLine_4BD2B0(keyList_828->GetSelection_4BD3E0(), keyList_828->GetCurLineValue_4BD490(),
+                                          (int)buf, keyList_828->GetSelectedValue_4BD5A0());
         waitingForKey_7e8 = 0;
         SetRedraw_20(1);
         return -1;
