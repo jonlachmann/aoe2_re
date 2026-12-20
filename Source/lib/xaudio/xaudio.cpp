@@ -2231,20 +2231,20 @@ extern void __cdecl sub_5F3650(void* p, int n);
 extern unsigned __cdecl sub_5F32C0(XaBits* b, int n);
 
 // 0x5F3380 — read the next frame (header, side info, main data).
-// WIP: the original places the resync (find-header) block after the epilogue; VC5 keeps it inline (tried if/else both ways, goto to a tail label).
-// logic-check 2026-12-16: calls 7/8 = codegen: the resync loop (find header / check) is rotated in ours (test duplicated: 2x 5F3690 + 2x 5F3CE0 vs the original's 2 + 1 with a back jump), same logic
-// blk-near 2026-12-18: 1 try + guided_search, best blk 16 (was 17), not kept (see below).
-// Tried: find resync as do { r = sub_5F3690; if (r) return r; } while (!sub_5F3CE0(h)) (17 -> 16), reverted
-// 2026-12-18: it broke MATCH 0x5F6D60 later in this VC5 TU (80 vs 78 bytes).
-WIP_FUNC(0x5F3380)
+// 2026-12-20 MATCH: the resync loop is `r = find; while (r == 0) { if (check) goto found; r = find; }
+// return r;` (2 finds + 1 check, rotated like the original), and the f28 test is an if/else whose
+// else arm is the `goto find`. The loop alone (blk 16) broke MATCH 0x5F6D60 later in this VC5 TU;
+// with the if/else form everything stays green.
+MATCH_FUNC(0x5F3380)
 int __cdecl XaNextFrame_5F3380(XaBits* b, XaHeader* h)
 {
     int r;
     if (b->f24 == 0) {
-        if (b->f28 == 0)
+        if (b->f28 != 0) {
+            *h = b->hdr_2c;
+            b->f28 = 0;
+        } else
             goto find;
-        *h = b->hdr_2c;
-        b->f28 = 0;
 found:
         b->f24 = 1;
     }
@@ -2277,14 +2277,12 @@ found:
     return 0;
 find:
     r = sub_5F3690(b, h);
-    if (r != 0)
-        return r;
-    while (!sub_5F3CE0(h)) {
+    while (r == 0) {
+        if (sub_5F3CE0(h))
+            goto found;
         r = sub_5F3690(b, h);
-        if (r != 0)
-            return r;
     }
-    goto found;
+    return r;
 }
 
 // 0x5F34E0 — read the frame body: side info + main data into the reservoir
