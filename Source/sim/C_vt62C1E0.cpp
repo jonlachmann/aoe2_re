@@ -3265,7 +3265,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
     M_421A80((char*)ADDR(0x662be0));
 
     g_6645c4 = (C_vt62C1E0*)this;
-    *(void**)((char*)this + 0x24) = parent;
+    *(void**)&this->field_24 = parent;
 #ifdef MATCHED_NATIVE
     cv_config_ptr = parent;
 #endif
@@ -3385,7 +3385,7 @@ C_vt61DF78* C_vt61DF78::M_41B760(void* parent, int flag)
 #ifdef MATCHED_NATIVE
     // 64-bit host: rewrite the full parent pointer (the +0x28 store above
     // clobbered its upper half); native callers read it via cv_config_ptr.
-    *(void**)((char*)this + 0x24) = parent;
+    *(void**)&this->field_24 = parent;
 #endif
     if (!((C_vt61DF78*)(void*)this)->C_vt61DF78::SetupRegistry_41DC10())
     {

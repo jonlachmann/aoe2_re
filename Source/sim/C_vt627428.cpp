@@ -4490,7 +4490,7 @@ MATCH_FUNC(0x52F7F0)
 void C_vt627428::Retype_52F7F0(void* src)
 {
     Master627428* m = (Master627428*)master_08;
-    if (sprite_10 == *(void**)((char*)m + 0x1bc)) {
+    if (sprite_10 == ((void*)m->field_1bc)) {
         int a = *(int*)((char*)src + 0x1bc);
         this->SetGraphic_52A380(a);
     }

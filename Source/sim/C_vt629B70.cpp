@@ -209,7 +209,7 @@ C_vt629B70* C_vt629B70::D_56CB30(int flags)
 MATCH_FUNC(0x56CB50)
 void C_vt629B70::SetVt_56CB50()
 {
-    *(int*)((char*)this + 0x0) = 0x629b70;
+    *(int*)&this->vtbl_00 = 0x629b70;
 }
 
 // 0x56CB60 — -2 for the listed result codes (1, 2, 12-14, 16-18, 21-49), else 0.

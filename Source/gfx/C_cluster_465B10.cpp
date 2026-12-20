@@ -19,14 +19,14 @@ C_cluster_465B10* C_cluster_465B10::Init_465B10()
     *(int*)((char*)this) = zero;
     this->count_04 = zero;
     this->cap_08 = zero;
-    *(int*)((char*)this + 0xc) = zero;
+    *(int*)&this->slots_0c = zero;
     this->total_10 = zero;
     this->cols_14 = zero;
     this->rows_18 = zero;
     this->field_1c = zero;
     this->field_20 = zero;
     this->field_24 = zero;
-    *(int*)((char*)this + 0x28) = zero;
+    *(int*)&this->tables_28 = zero;
     this->field_2c = zero;
     *(int*)((char*)this + 0x30) = 0x3f800000;
     *(int*)((char*)this + 0x34) = zero;

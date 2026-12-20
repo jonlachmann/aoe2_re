@@ -804,7 +804,7 @@ char* C_global_66451C::Stats_4270D0()
     g_664F20[0] = 0;
     ((Sprintf7Fn_4270D0)sub_5FCE14)(g_664F20, "%ld,%ld,%ld,%ld,%ld",
         (int)this->field_10f4, (int)this->field_10f0,
-        this->f_4728, g_665344, *(int*)((char*)this + 0x47c0));
+        this->f_4728, g_665344, ((int)this->field_47c0));
     return g_664F20;
 }
 #endif
@@ -4037,7 +4037,7 @@ void C_global_66451C::InitPlayerList_42DE50()
         InitPlayer_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20);
     int* p = (&this->array_46bc[1]);
     sharedDirty_1e30 = 0;
-    *(int*)((char*)this + 0x1e34) = 0;
+    this->sharedSentTime_1e34 = 0;
     for (int j = 8; j; j--)
         *p++ = 5;
 }
@@ -4070,12 +4070,12 @@ void C_global_66451C::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
     *(int*)((char*)this + a1 * 4 + 0x1fb4) = 0;
     dpId_1e44[a1] = a2;
     expectedSerial_1de0[a1] = 0;
-    *(int*)((char*)this + 0x15d0) = 0;
-    *(int*)((char*)this + 0x15d4) = 0;
-    *(int*)((char*)this + 0x15d8) = 0;
-    *(int*)((char*)this + 0x15dc) = 0;
-    *(int*)((char*)this + 0x15e0) = 0;
-    *(int*)((char*)this + 0x15e4) = 0;
+    this->caps_15d0[0] = 0;
+    this->caps_15d0[1] = 0;
+    this->caps_15d0[2] = 0;
+    this->caps_15d0[3] = 0;
+    this->caps_15d0[4] = 0;
+    this->caps_15d0[5] = 0;
     cmdQueue_15e8->FlushPlayer_437490((int)a1);
     sub_4378C0(g_669558, 0x64f860, (int)a1, a2, a3, a4);
 }
@@ -6250,7 +6250,7 @@ long C_global_66451C::M_431D60(char* msg)
 MATCH_FUNC(0x431D90)
 void C_global_66451C::Clear206C_431D90()
 {
-    *(int*)((char*)this + 0x206c) = 0x0;
+    this->closeDlg_206c = 0x0;
 }
 
 // (T45B600Dlg: the close-game dialog view is defined above 0x429A50.)

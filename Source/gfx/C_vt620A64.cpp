@@ -60,7 +60,7 @@ void C_vt620A64::SetInt_46A9B0(int v)
 MATCH_FUNC(0x46A9C0)
 void C_vt620A64::SetInt_46A9C0(int v)
 {
-    *(int*)((char*)this + 0xb0) = v;
+    *(int*)&this->path_z_B0 = v;
 }
 
 MATCH_FUNC(0x46A9D0)

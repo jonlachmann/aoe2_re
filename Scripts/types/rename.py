@@ -2272,6 +2272,209 @@ def scan_uncast_all(t, op, out):
 SCAN["uncast_all"] = scan_uncast_all
 
 
+# ---- bofix: byte offsets onto declared fields
+
+INTLIKE = {"int", "unsigned int", "long", "unsigned long", "unsigned"}
+
+
+def field_slots(lay, name, base=0, path="", depth=0):
+    """[(abs off, size, access path, type)] through bases and embedded records; arrays as one slot."""
+    r = lay.get(name)
+    if r is None or depth > 8:
+        return []
+    sizes = {k: v["size"] for k, v in lay.items()}
+    out = []
+    for m in r["members"]:
+        if m["kind"] == "base":
+            out += field_slots(lay, C.strip_tag(m["type"]), base + m["off"], path, depth + 1)
+        elif m["kind"] == "field" and m.get("name") and not m.get("bits"):
+            ty = m["type"]
+            nm = path + m["name"]
+            if PADNAME.match(m["name"]) and ("[" in ty or ntype(ty) in ("char", "unsigned char")):
+                continue
+            sz = C.type_size(ty, sizes) or 0
+            out.append((base + m["off"], sz, nm, ty))
+            bt = ntype(ty)
+            if "[" not in bt and not bt.endswith("*") and "(" not in bt and bt in lay:
+                out += field_slots(lay, bt, base + m["off"], nm + ".", depth + 1)
+    return out
+
+
+def bo_resolve(lay, rec, off, T):
+    """(access path, field type, exact) for +off read as T: an exact field / array element first, then a field
+    starting at off of the same size."""
+    sizes = {k: v["size"] for k, v in lay.items()}
+    tsz = C.type_size(T, sizes)
+    cands = []
+    for o, sz, nm, ty in field_slots(lay, rec):
+        mm = re.match(r"^(.*?)\s*\[(\d+)\]$", ntype(ty))
+        if mm and "[" not in mm.group(1) and int(mm.group(2)) > 0:
+            es = sz // int(mm.group(2)) if sz else 0
+            if es and o <= off < o + sz and (off - o) % es == 0:
+                cands.append((nm + "[%d]" % ((off - o) // es), mm.group(1), es))
+        elif o == off:
+            cands.append((nm, ty, sz))
+    for nm, ty, sz in cands:
+        if ntype(ty) == ntype(T):
+            return nm, ty, True
+    for nm, ty, sz in cands:
+        if tsz and sz == tsz and "(" not in ntype(ty) and ntype(ty) not in lay:
+            return nm, ty, False
+    return None
+
+
+def native_gptr(t, rec, path):
+    """The field at the end of path (from rec) is declared GPTR(T) (GuestPtr32 in the native parse)."""
+    name = re.sub(r"\[\d+\]$", "", path.split(".")[-1])
+    for X in rec_chain(t, rec):
+        for r in t.records.get(X, [])[:1]:
+            for c in r.children:
+                if c.kind == "FieldDecl" and name_of(c) == name:
+                    return "GuestPtr32" in (c.rest or "")
+    return "." in path                           # an embedded record's field: unknown, be safe
+
+
+def scan_bofix(t, op, out):
+    lay = None
+    for c in t.top.walk():
+        if c.kind != "CStyleCastExpr" or not c.children:
+            continue
+        T = ntype(decl_type(c)[0] or "")
+        if not T.endswith("*"):
+            continue
+        b = c.children[0]
+        while b.kind in ("ParenExpr", "ImplicitCastExpr") and b.children:
+            b = b.children[0]
+        if b.kind != "BinaryOperator" or "'+'" not in b.rest or len(b.children) != 2:
+            continue
+        if ntype(decl_type(b)[0] or "") not in ("char*", "unsigned char*"):
+            continue
+        lhs, rhs = strip(b.children[0]), strip(b.children[1])
+        if rhs.kind != "IntegerLiteral" or lhs.kind != "CStyleCastExpr" or not lhs.children:
+            continue
+        mo = re.search(r"'[^']*' (\d+)\s*$", rhs.rest)
+        if not mo:
+            continue
+        off = int(mo.group(1))
+        x = strip(lhs.children[0])
+        xt = ntype(decl_type(x)[0] or "")
+        rec = pointee(xt)
+        vs = node_span(t, c)
+        def veto():
+            if vs:
+                out["notes"].append("UNCAST-VETO %s %d" % (vs[0], vs[1]))
+        if not rec or rec not in t.records or not complete_at(t, rec, c):
+            veto()
+            continue
+        if lay is None:
+            lay = tu_layout(t)
+        T0 = T[:-1].strip()
+        res = bo_resolve(lay, rec, off, T0)
+        # deref context
+        p = c.parent
+        while p is not None and p.kind == "ParenExpr":
+            p = p.parent
+        deref = p is not None and p.kind == "UnaryOperator" and "prefix '*'" in p.rest
+        q = p.parent if deref else None
+        while q is not None and q.kind == "ParenExpr":
+            q = q.parent
+        rvalue = deref and q is not None and q.kind == "ImplicitCastExpr" and "<LValueToRValue>" in q.rest
+        if not res:
+            veto()
+            continue
+        path, fty, exact = res
+        xs = node_span(t, lhs.children[0])
+        if not vs or not xs or xs[0] != vs[0]:
+            veto()
+            continue
+        f = vs[0]
+        if _SRC[f].line_of(vs[1]) in _SRC[f].macro_lines():
+            veto()
+            continue
+        X = _SRC[f].orig[xs[1]:xs[2]]
+        if x.kind not in POSTFIX_KINDS and not (X.startswith("(") and X.endswith(")")):
+            X = "(" + X + ")"
+        acc = ("this->" if x.kind == "CXXThisExpr" and X == "this" else X + "->") + path
+        if deref:
+            ds = node_span(t, p)
+            if not ds or ds[0] != f:
+                veto()
+                continue
+            txt = _SRC[f].orig[ds[1]:ds[2]]
+            if not re.match(r"^\*\s*\(*\s*\(", txt):
+                veto()
+                continue
+            ft = ntype(fty)
+            asg = q is not None and q.kind == "BinaryOperator" and re.search(r"'='\s*$", q.rest) and \
+                len(q.children) == 2 and strip(q.children[0]) is p
+            rz = asg and strip(q.children[1]).kind == "IntegerLiteral" and \
+                strip(q.children[1]).rest.rstrip().endswith(" 0")
+            if exact:
+                rep = acc
+            elif asg and (rz and (ft in INTLIKE or ft.endswith("*")) or (T0 in INTLIKE and ft in INTLIKE)):
+                rep = acc                    # `*(T*)&f = 0` / an int store into an int field
+            elif rvalue and T0 in INTLIKE and ft in INTLIKE:
+                rep = acc if T0.replace("unsigned int", "unsigned") == ft.replace("unsigned int", "unsigned") \
+                    else "((%s)%s)" % (T0, acc)
+            elif rvalue and (T0 in INTLIKE or T0.endswith("*")) and (ft in INTLIKE or ft.endswith("*")):
+                rep = "((%s)%s)" % (T0 if not T0.endswith("*") else T0, acc)
+            else:
+                rep = "*(%s*)&%s" % (T0, acc)
+            if rep != acc and t.mode != "guest" and native_gptr(t, rec, path):
+                veto()                       # natively a GPTR field: no value cast / reinterpretation of it
+                continue
+            E(out, f, ds[1], ds[2], rep, "bofix:%s:%d" % ("exact" if exact else "cast", vs[1]))
+        else:
+            # an address: &X->f where the value goes on as void* (an argument / assignment)
+            pp = c.parent
+            while pp is not None and pp.kind == "ParenExpr":
+                pp = pp.parent
+            if not exact or pp is None or pp.kind != "ImplicitCastExpr" or \
+                    ntype(decl_type(pp)[0] or "") not in ("void*", "const void*"):
+                veto()
+                continue
+            E(out, f, vs[1], vs[2], "&" + acc, "bofix:addr:%d" % vs[1])
+
+
+SCAN["bofix"] = scan_bofix
+
+
+def op_bofix(ws, a):
+    tus = ws.tus()
+    if a.tus:
+        tus = [x for x in tus if any(s in x for s in a.tus.split(","))]
+    res = run_scans(ws, tus, {"op": "bofix"})
+    edits, fails, notes = merge_edits(res)
+    veto = {}
+    for nt in notes:
+        if nt.startswith("UNCAST-VETO "):
+            f, off = nt.split(" ")[1:3]
+            veto.setdefault(f, set()).add(int(off))
+    bad = set()
+    for x in fails:
+        m = re.match(r"conflicting edits at (\S+)\+(\d+):", x)
+        if m:
+            bad.add((m.group(1), int(m.group(2))))
+    ex = a.exclude or ""
+    if ex.startswith("@"):
+        ex = ",".join(open(ex[1:]).read().split())
+    skip = [x for x in ex.split(",") if x]
+    keep = {}
+    for k, v in sorted(edits.items(), key=lambda kv: kv[0][2] - kv[0][1]):
+        f, s, e = k
+        if int(v[1].split(":")[2]) in veto.get(f, ()) or (f, s) in bad or any(x in f for x in skip if ":" not in x) \
+                or "%s:%d" % (f, ws.src(f).line_of(s)) in skip:
+            continue
+        if any(kf == f and not (e <= ks or s >= ke) for (kf, ks, ke) in keep):
+            continue
+        keep[k] = v
+    why = {}
+    for k, v in keep.items():
+        r = v[1].split(":")[1]
+        why[r] = why.get(r, 0) + 1
+    return apply_to_texts(ws, keep), [], ["bofix: %d byte offsets onto fields %s" % (len(keep), why)]
+
+
 def scan_slotcalls(t, op, out):
     """split-base --slot-bodies: unqualified member references (calls) bound to CLASS::Name -> placeholder."""
     cls, ren = op["cls"], op["ren"]
@@ -3288,6 +3491,10 @@ def main():
     p.add_argument("--name")
     p.add_argument("--slot-bodies", action="store_true",
                    help="also move slots CLASS defines (placeholder in the base, plain method in CLASS)")
+    p = sp.add_parser("bofix", help="*(T*)((char*)X + N) -> X->f where X's class declares f at +N (exact type: no "
+                                    "cast; same size: one reinterpreting cast; an address passed as void*: &X->f)")
+    p.add_argument("--tus")
+    p.add_argument("--exclude")
     p = sp.add_parser("uncast", help="drop no-op casts ((C*)p where p already is a C*), e.g. left by fold")
     p.add_argument("classes", nargs="*")
     p.add_argument("--all", action="store_true",
@@ -3338,7 +3545,7 @@ def main():
         print("OK" if ok else "gate FAILED (tree left as is)")
         return 0 if ok else 1
     fn = {"class": op_class, "member": op_member, "move-method": op_move, "param": op_param, "base": op_base,
-          "fold": op_fold, "uncast": op_uncast, "split-base": op_split_base}[a.op]
+          "fold": op_fold, "uncast": op_uncast, "bofix": op_bofix, "split-base": op_split_base}[a.op]
     attempts = [True] if a.op != "move-method" or not a.tu else [True, False]
     base = None
     for use_tu in attempts:

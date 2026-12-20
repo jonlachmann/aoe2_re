@@ -3566,7 +3566,7 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         TB5Obj* r = ((TB5Obj*)world_8c->GetObject_5EA420(a4));
         if (!r)
             return;
-        int id = *(int*)(((char *)r->owner_0c) + 0x9c);
+        int id = r->owner_0c->player_id;
         ((TB5View1348*)((char*)view_1068 + 0x1348))->Add_40CD50(id, 0, 0xa);
         return;
     }

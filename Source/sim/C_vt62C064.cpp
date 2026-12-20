@@ -1821,9 +1821,9 @@ S5B0800* S5B0800::Init_5B0800()
     this->f08 = negative;
     this->f0c = negative;
     *(unsigned char*)((char*)this) = 0xff;
-    *(int*)((char*)this + 0x10) = 0xbf800000;
-    *(int*)((char*)this + 0x14) = 0xbf800000;
-    *(int*)((char*)this + 0x18) = 0xbf800000;
+    *(int*)&this->f10 = 0xbf800000;
+    *(int*)&this->f14 = 0xbf800000;
+    *(int*)&this->f18 = 0xbf800000;
     return this;
 }
 
@@ -1834,16 +1834,16 @@ S5B0800* S5B0800::Init_5B0820(char* src)
     this->f04 = negative;
     this->f08 = negative;
     this->f0c = negative;
-    *(int*)((char*)this + 0x10) = 0xbf800000;
-    *(int*)((char*)this + 0x14) = 0xbf800000;
-    *(int*)((char*)this + 0x18) = 0xbf800000;
+    *(int*)&this->f10 = 0xbf800000;
+    *(int*)&this->f14 = 0xbf800000;
+    *(int*)&this->f18 = 0xbf800000;
     *(unsigned char*)((char*)this) = 0xff;
     *(unsigned char*)((char*)this) = *(unsigned char*)src;
     this->f04 = *(int*)(src + 4);
     this->f0c = *(int*)(src + 0xc);
-    *(int*)((char*)this + 0x10) = *(int*)(src + 0x10);
-    *(int*)((char*)this + 0x14) = *(int*)(src + 0x14);
-    *(int*)((char*)this + 0x18) = *(int*)(src + 0x18);
+    *(int*)&this->f10 = *(int*)(src + 0x10);
+    *(int*)&this->f14 = *(int*)(src + 0x14);
+    *(int*)&this->f18 = *(int*)(src + 0x18);
     return this;
 }
 
@@ -1870,8 +1870,8 @@ S5B0870* S5B0870::Init_5B0870()
     *(int*)((char*)this + 0x3c) = zero;
     this->f74 = zero;
     this->icon_ac = zero;
-    *(unsigned char*)((char*)this + 0x40) = zero;
-    *(unsigned char*)((char*)this + 0x78) = zero;
+    *(unsigned char*)&this->text_40[0] = zero;
+    *(unsigned char*)&this->text_78[0] = zero;
     return this;
 }
 

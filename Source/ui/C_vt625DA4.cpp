@@ -388,7 +388,7 @@ extern int (__cdecl *g_61C3C8)();
 MATCH_FUNC(0x501AF0)
 void C_vt625DA4::M_501AF0()
 {
-    *(int*)((char*)this + 0xaf4) = g_61C3C8();
+    this->start_time_af4 = g_61C3C8();
 }
 
 MATCH_FUNC(0x503310)

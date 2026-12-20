@@ -295,14 +295,14 @@ void C_cluster_4A9AE0::Destroy_4A9CA0()
 {
     if (this->mode_10 == 0)
         return;
-    if (*(void**)((char*)this + 0xc)) {
-        char* d = (char*)*(void**)((char*)this + 0xc);
+    if (((void*)this->detail_0c)) {
+        char* d = (char*)((void*)this->detail_0c);
         char* bits = *(char**)(d + 0x14);
         if (bits != 0 && *(int*)d != 0)
             sub_5F90B0(bits);
-        sub_5F90B0(*(void**)((char*)this + 0xc));
+        sub_5F90B0(((void*)this->detail_0c));
     }
-    char* handle = *(char**)((char*)this + 0x00);
+    char* handle = ((char*)this->buffer_00);
     if (handle == 0)
         return;
     if (this->mode_10 == 2)

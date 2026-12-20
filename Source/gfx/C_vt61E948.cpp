@@ -37,8 +37,8 @@ C_vt61E948* C_vt61E948::Init_440A90()
     f[0x10 / 4] = zero;
     f[0x20 / 4] = zero;
     f[0x1c / 4] = zero;
-    *(unsigned char*)((char*)this + 0xc68) = 0;
-    *(unsigned char*)((char*)this + 0xbe8) = 0;
+    *(unsigned char*)&this->probe_name[0] = 0;
+    *(unsigned char*)&this->probe_path[0] = 0;
     f[0xce8 / 4] = zero;
     f[0x2c / 4] = zero;
     SetSequence_440D00(zero);

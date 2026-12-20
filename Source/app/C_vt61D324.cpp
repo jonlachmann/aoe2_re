@@ -71,8 +71,8 @@ MATCH_FUNC(0x40A2F0)
 void C_vt61D324::Init_40A2F0()
 {
     *(int*)((char*)this) = 0x61d324;
-    *(void**)((char*)this + 0x6c) = 0;
-    *(void**)((char*)this + 0x70) = 0;
+    this->field_6c = 0;
+    this->field_70 = 0;
     SetVt_40A0C0();
 }
 

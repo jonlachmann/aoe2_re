@@ -273,7 +273,7 @@ void C_cluster_525610::Save_525670(int fd)
 MATCH_FUNC(0x525870)
 void C_cluster_525610::Set_525870(int unused)
 {
-    *(int*)((char*)this + 0x1c) = 0;
+    this->entry_1c = 0;
     this->field_14 = 1;
 }
 

@@ -28,7 +28,7 @@ C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_vt62D238* w, float* costs, int
     world = w;
     rows = ((C_cluster_483790_Tile**)w->map_34->rows);
     open.next = 0;
-    *(int*)((char*)this + 0x54) = 0;
+    this->closed.next = 0;
     freeNodes = 0;
     terrainCount = n;
     if (n > 0) {

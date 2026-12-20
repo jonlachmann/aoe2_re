@@ -30,8 +30,8 @@ C_cluster_469570* C_cluster_469570::Init_469570()
     *(int*)(p + 0x2c) = zero;
     *(void**)(p + 0x30) = p;
     *(void**)(p + 0x34) = p;
-    *(int*)((char*)this + 0x3c) = zero;
-    *(int*)((char*)this + 0x40) = zero;
+    *(int*)&this->len_3c = zero;
+    *(int*)&this->max_40 = zero;
     *(void**)((char*)this + 0x34) = p;
     *(void**)((char*)this + 0x38) = p;
     return this;

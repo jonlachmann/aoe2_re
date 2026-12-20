@@ -48,7 +48,7 @@ MATCH_FUNC(0x403A20)
 void C_vt61C800::M_403A20(int unused)
 {
     (void)unused;
-    if (*(int*)((char*)this + 0x20) == (int)0xbf800000)
+    if (*(int*)&this->targetX_20 == (int)0xbf800000)
         SetState_4015F0(3);
     else
         SetState_4015F0(0xb);

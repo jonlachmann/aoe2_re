@@ -373,11 +373,11 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     case 3:
         this->Release_540730();
         actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25c, 0, 0);
-        actor_08->SetGraphic_52A380(*(int*)(((char*)actor_08->master_08) + 0x18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         break;
     case 2:
         this->Release_540730();
-        actor_08->SetGraphic_52A380(*(int*)(((char*)actor_08->master_08) + 0x18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         break;
     case 11: {
         this->Release_540730();
@@ -406,7 +406,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     }
     case 6:
         actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
-        if (*(short*)(((char*)actor_08->master_08) + 0x16) == 0x35 && !this->Engage_540700())
+        if (actor_08->master_08->cls_16 == 0x35 && !this->Engage_540700())
             SetState_4015F0(0xd);
         break;
     case 7:
@@ -423,7 +423,7 @@ void C_vt628368::SetState_53FB30(unsigned char s)
     case 13:
     case 14:
         this->Release_540730();
-        actor_08->SetGraphic_52A380(*(int*)(((char*)actor_08->master_08) + 0x18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         actor_08->Halt_48F170();
         break;
     }

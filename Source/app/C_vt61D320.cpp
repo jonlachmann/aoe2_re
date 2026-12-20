@@ -75,7 +75,7 @@ C_vt61D320* C_vt61D320::Copy_40A040(C_vt61D320* src)
 MATCH_FUNC(0x40A0C0)
 void C_vt61D320::SetVt_40A0C0()
 {
-    *(int*)((char*)this + 0x0) = 0x61d320;
+    *(int*)&this->vtbl_00 = 0x61d320;
 }
 
 // 0x40A0D0..0x40A180 — accessors: the +0x10 name, the +0x50..+0x64 floats
@@ -131,19 +131,19 @@ int C_vt61D320::Get_40A140()
 MATCH_FUNC(0x40A150)
 void C_vt61D320::SetInt_40A150(int v)
 {
-    *(int*)((char*)this + 0x50) = v;
+    *(int*)&this->field_50 = v;
 }
 
 MATCH_FUNC(0x40A160)
 void C_vt61D320::SetInt_40A160(int v)
 {
-    *(int*)((char*)this + 0x54) = v;
+    *(int*)&this->field_54 = v;
 }
 
 MATCH_FUNC(0x40A170)
 void C_vt61D320::SetInt_40A170(int v)
 {
-    *(int*)((char*)this + 0x58) = v;
+    *(int*)&this->field_58 = v;
 }
 
 MATCH_FUNC(0x40A180)

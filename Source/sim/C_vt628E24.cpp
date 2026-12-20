@@ -228,7 +228,7 @@ void C_vt628E24::SetCode_548440(unsigned char c)
         b44 = 1;
         U548440* u = (U548440*)actor_08;
         u->SetGraphic_40(((int)(void*)u->master_08->f1bc));
-        *(int*)((char*)this + 0x2c) = 0;
+        *(int*)&this->timer_2C = 0;
         for (int i = 0; i < 4; i++) {
             K548440* k = ((U548440*)actor_08)->att_1c8[i];
             if (k)

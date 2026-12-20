@@ -4257,6 +4257,6 @@ void C_vt61CE24::M_52AF30()
 MATCH_FUNC(0x48D470)
 void C_vt61CE24::SetAngle_48D470(void* p)
 {
-    *(void**)((char*)this + 0xb8) = p;
+    *(void**)&this->angle_B8 = p;
     SyncFacing_48CE80();
 }

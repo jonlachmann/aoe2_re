@@ -436,8 +436,8 @@ void C_vt62B198::Mul_598700(float v, int id)
         this->f194 *= v;
         return;
     case 107:
-        *(unsigned char*)((char*)this + 0x198) =
-            (unsigned char)(*(unsigned char*)((char*)this + 0x198) * v + g_61c588);
+        *(unsigned char*)&this->f198 =
+            (unsigned char)(*(unsigned char*)&this->f198 * v + g_61c588);
         return;
     default:
         Mul_476090(v, id);

@@ -11,7 +11,7 @@ C_cluster_437740* C_cluster_437740::Init_4373F0()
 {
     int zero = 0;
     *(int*)((char*)this) = zero;
-    *(int*)((char*)this + 4) = zero;
+    this->field_4 = zero;
     *(unsigned char*)((char*)this + 8) = zero;
     this->f_10 = zero;
     this->f_14 = zero;

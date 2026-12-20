@@ -4,5 +4,5 @@
 MATCH_FUNC(0x421A70)
 void C_vt61DF78::Set924Raw_421A70(int v)
 {
-    *(int*)((char*)this + 0x924) = v;
+    *(int*)&this->field_924 = v;
 }

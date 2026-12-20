@@ -326,7 +326,7 @@ int C_vt620C7C::Load_474160(int fd, void** tbl, int a3, int a4)
     }
 #ifdef MATCHED_NATIVE
     // world (app +0x41C) action-list table +0x18C, 4-byte guest pointers
-    actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(*(unsigned int*)((char*)g_6645c4 + 0x41c)) + 0x18c)))[id_10];
+    actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(((unsigned int)g_6645c4->world_41C)) + 0x18c)))[id_10];
 #else
     actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
 #endif

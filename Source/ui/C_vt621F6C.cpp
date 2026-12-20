@@ -964,12 +964,12 @@ void C_vt622060::Init_4A2AC0()
 {
     this->design_w_F8 = 0x280;
     this->design_h_FC = 0x1e0;
-    *(unsigned char*)((char*)this + 0x100) = 0;
+    *(unsigned char*)&this->name_100[0] = 0;
     this->bg_id_204 = -1;
-    *(int*)((char*)this + 0x208) = 0;
-    *(int*)((char*)this + 0x20c) = 0;
+    this->bg_pic_208 = 0;
+    this->bg_pic_alt_20C = 0;
     this->palette_210 = 0;
-    *(unsigned char*)((char*)this + 0x214) = 0;
+    *(unsigned char*)&this->name_214[0] = 0;
     this->alt_bg_id_318 = -1;
     this->bg_mode_31C = 0;
     this->draw_fill_320 = 0;
@@ -989,7 +989,7 @@ void C_vt622060::Init_4A2AC0()
     this->text_color_348 = 0xffffff;
     this->text_color2_34C = 0;
     this->text_style_350 = 2;
-    *(unsigned char*)((char*)this + 0x354) = 0;
+    *(unsigned char*)&this->name_354[0] = 0;
     this->btn_shape_id_458 = -1;
     this->btn_shape_45C = 0;
     this->bg_remap_460 = 0;
@@ -1001,7 +1001,7 @@ void C_vt622060::Init_4A2AC0()
     this->edit_color_478 = 0;
     this->edit_color2_47C = 0;
     *(int*)((char*)this + 0x464) = 0;
-    *(int*)((char*)this + 0x480) = 0;
+    this->bg_shape_480 = 0;
     *(int*)((char*)this + 0x488) = 0;
     *(int*)((char*)this + 0x490) = 0;
     *(int*)((char*)this + 0x494) = 0;
@@ -1056,7 +1056,7 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
     {
         old->~T51E7F0Entry();
         sub_5F90B0(old);
-        *(void**)((char*)this + 0x208) = 0;
+        this->bg_pic_208 = 0;
     }
     if (Str != 0 && *Str != 0 && sub_5FF460(Str, (char*)ADDR(0x653520)) != 0)
     {
@@ -1076,7 +1076,7 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
         (this->bg_pic_208)->valid_14 == 0)
     {
         delete this->bg_pic_208;
-        *(void**)((char*)this + 0x208) = 0;
+        this->bg_pic_208 = 0;
     }
     return ((int)this->bg_pic_208) != 0;
 }
@@ -1092,7 +1092,7 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
     {
         old->~T51E7F0Entry();
         sub_5F90B0(old);
-        *(void**)((char*)this + 0x20c) = 0;
+        this->bg_pic_alt_20C = 0;
     }
     if (Str != 0 && *Str != 0 && sub_5FF460(Str, (char*)ADDR(0x653520)) != 0)
     {
@@ -1112,7 +1112,7 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
         (this->bg_pic_alt_20C)->valid_14 == 0)
     {
         delete this->bg_pic_alt_20C;
-        *(void**)((char*)this + 0x20c) = 0;
+        this->bg_pic_alt_20C = 0;
     }
     return ((int)this->bg_pic_alt_20C) != 0;
 }
@@ -1148,11 +1148,11 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
         ((C_cluster_49F630*)0x66ea48)->ReleasePalette_49FE00(this->palette_210);
         this->palette_210 = 0;
     }
-    T460Obj* old = (T460Obj*)*(void**)((char*)this + 0x460);
+    T460Obj* old = (T460Obj*)((void*)this->bg_remap_460);
     if (old != 0)
     {
         old->slot_000(1);
-        *(void**)((char*)this + 0x460) = 0;
+        this->bg_remap_460 = 0;
     }
     if (Delimiter == -1 &&
         (String1 == 0 || *String1 == 0 ||
@@ -1168,7 +1168,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
                 new T4233E0_4233E0(((int)this->render_area_20),
                                    *(int*)((char*)this + 0x464), 0,
                                    (char*)pPalEntries);
-            *(void**)((char*)this + 0x460) = obj;
+            *(void**)&this->bg_remap_460 = obj;
         }
         return 1;
     }
@@ -1471,7 +1471,7 @@ void* T4A5C10::Other_4A5C10(int a2)
         {
             void* v5 = *(void**)(self + 0x210);
             if (v5 == 0)
-                v5 = *(void**)((char*)g_6645c4 + 0x34);
+                v5 = ((void*)g_6645c4->palette_34);
             if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
             {
                 (*(T460180Call**)(self + 0x20))->Fill_460180(0, 0);

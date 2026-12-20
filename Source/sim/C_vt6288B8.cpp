@@ -956,7 +956,7 @@ int C_vt6288B8::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
-            *(int*)((char*)this + 0x2c) = 0;
+            *(int*)&this->timer_2C = 0;
             SetTarget2_409B50((C_vt61CE24*)o);
             SetState_4015F0(8);
             return 1;

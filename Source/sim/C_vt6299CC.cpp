@@ -790,7 +790,7 @@ void C_vt6299CC::Refresh_56BCD0()
             if (o->master_08->id_10 == 0x6d) {
                 C_vt6213C0* map = self->world_f0->objects_8c->map_34;
                 ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width, map->height,
-                    *(int*)((char*)o + 0x38), *(int*)((char*)o + 0x3c), *(int*)((char*)o + 0x40));
+                    *(int*)&o->world_x_38, *(int*)&o->world_y_3c, *(int*)&o->world_z_40);
             }
         }
     }

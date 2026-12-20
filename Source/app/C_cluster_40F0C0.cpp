@@ -1230,13 +1230,13 @@ MATCH_FUNC(0x410530)
 void C_cluster_40F0C0::Reset_410530()
 {
 #ifndef MATCHED_NATIVE
-    int* p1 = *(int**)((char*)this + 0x3fc);
+    int* p1 = ((int*)this->errorOut_3FC);
     *(unsigned char*)p1 = 0;
-    int* p2 = *(int**)((char*)this + 0x3fc);
+    int* p2 = ((int*)this->errorOut_3FC);
     *(int*)((char*)p2 + 0x104) = -1;
-    int* p3 = *(int**)((char*)this + 0x3fc);
+    int* p3 = ((int*)this->errorOut_3FC);
     *(unsigned char*)((char*)p3 + 0x108) = 0;
-    int* p4 = *(int**)((char*)this + 0x3fc);
+    int* p4 = ((int*)this->errorOut_3FC);
     *(int*)((char*)p4 + 0x188) = 0x19;
 #endif
 }

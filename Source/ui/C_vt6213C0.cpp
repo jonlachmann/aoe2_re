@@ -24,13 +24,13 @@ MATCH_FUNC(0x47B730)
 C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
 {
     *(int*)this = 0x6213c0;
-    *(int*)((char*)this + 0x8eec) = 0;
+    this->sub_8eec = 0;
     sub_4BE980(fd, this, 0x9158);
     this->world_8ee8 = g_6645c4->world_41C;
-    *(int*)((char*)this + 0x4) = 0;
+    this->tiles_04 = 0;
     *(int*)((char*)this + 0x8ec4) = 0;
     rows = 0;
-    *(int*)((char*)this + 0x8ef8) = 0;
+    this->field_9150 = 0;
     *(int*)((char*)this + 0x8ec8) = 0;
     *(int*)((char*)this + 0x8ee0) = 0;
     g_66db74 = 0;
@@ -40,11 +40,11 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
     LoadBorderShapes_480750(remap);
     this->nExt_8ed0 = 0;
     this->capExt_8ed4 = 0;
-    *(int*)((char*)this + 0x8ed8) = 0;
-    *(int*)((char*)this + 0x8edc) = 0;
+    this->ext_8ed8 = 0;
+    this->pairs_8edc = 0;
     if (loadTiles)
         Load_47C120(fd);
-    *(int*)((char*)this + 0x903c) = 0;
+    this->cache_903c = 0;
     this->cap_9040 = 0;
     this->n_9044 = 0;
     this->preload_9038 = 0;
@@ -56,7 +56,7 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
         t[0x22] = 0;
         t++;
     }
-    *(int*)((char*)this + 0x9034) = 0;
+    this->res_9034 = 0;
     return this;
 }
 #endif

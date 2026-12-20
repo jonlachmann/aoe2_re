@@ -906,7 +906,7 @@ int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
             int tid = p->master_08->id_10;
             if (tid == 0x6d || tid == id) {
                 if (Type()->gatherType_30 == 0) {
-                    *(int*)((char*)this + 0x2c) = 0;
+                    *(int*)&this->timer_2C = 0;
                     SetTarget_402960(0);
                     targetX_20 = -1.0f;
                     targetY_24 = -1.0f;
