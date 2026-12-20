@@ -1340,3 +1340,141 @@ keyList -10.
   needs the unit / master chain decided (C_vt620E50 or the building master).
 - C_cluster_40E1C0 / C_cluster_40F0C0 are one object (merge), C_scr_game / C_TribePopUpHelp / C_view bases (see
   above), and the batch 8 list (sim_68, sprite API, unit slot disagreements).
+
+## Cleanup batch 10: pointer fields typed from their casts, the program-information record, modules embedded (2026-12-20, branch types-clean10)
+
+Goal: pointer casts down (14370 -> 13319, -1051). Thirteen gated Source groups (`rename.py check` per group: full
+match.py [6723/6723], no WIP worse, check_calls 0 MATCH mismatches, native compile of the changed TUs and
+includers, build_matched 389/389), the scripted ops `--no-gate`, ranked with two new report scans (below).
+
+### 1. The program-information record (decision 1)
+
+`C_vt61DF78::field_24` is `progInfo_24`, `GPTR(ProgInfo)` (new `app/ProgInfo.hpp`, 0x1980 bytes): the fields the
+bodies read (+0x408..+0x920: hInstance, command line, palette file, build date, the option ints, screen width /
+height, the two session GUIDs) and the fifteen 0x105-byte data directories from +0xB3A (saved games, scenarios,
+campaigns, sounds, AI scripts, movies, music, ...). From the binary: +0x8D0 float (x87 in 0x5DF040), +0x8D4
+unsigned (converted with a zero high dword), +0x8F8 short (movsx). Steps: the int arithmetic on the field was made
+`(char*)` first (codegen unchanged), then the retype, bofix, `uncast --all --remap`, and 13 config views folded
+(S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4EE340Cfg, T4EF220Cfg, ...; two
+views' int +0x8D4 stores retyped unsigned to agree). Left: CfgApp (by-value Rect16 at +0x900), the two GUID reads
+(TCommGuid / G433550 types, not ProgInfoGuid). Natively the config object is a host pointer (`cv_config_ptr`);
+the bodies that read the field natively were already reading a truncated value, now an ADDR-translated one.
+
+Other int / void* fields retyped by hand (decision 1's list): T5BF470::condOrder_1c / effOrder_2c `GPTR(int)`
+(the code-folded +0x2C getter 0x5BFA50 returns `int*`), C_tpnl_tim::draw_area_138 `TDrawArea*`,
+S438120::comm_108 `C_global_66451C*` (the C66451CComm view folded; Init_438120 takes it), C_vt61DF78::
+playerProfile_1C `T464FD0*`, C_vt62C1E0::field_149c `C_scr_game*`, the drop-down C_vt622744's four children
+(C_pnl_txt / C_pnl_btn / C_pnl_lst / C_pnl_scbr), C_pnl_edit::text_100 `char*`, C_scr_ach::sound_C7C
+`C_cluster_520720*` (the 0x520A80 sound views S520A80 / T4D2DB0Snd are that class), T462C10::campaign_110,
+C_cluster_525610::data_38, C_vt6213C0::field_9150. Not kept: C_pnl_btn::sound_154 (its type moves WIP 0x4F1440
+116 -> 120 and no pad brings it back), C_scr_game::player_1214 (the player's +0x1A4 it is compared with is int
+too), g_7409EC / g_7409E4 / g_7409F4 / g_664520 / g_664524 and N4061C0::obj_0 (`char*` with pointer arithmetic:
+`x + N` would scale), the xaudio fields (WIP 0x5F6DB0 / 0x5F8DC0 move), C_vt6222D4::field_0c (MATCH 0x4A9680).
+
+### 2. Scripted: rename.py castrep + Scripts/types/autoretype.py
+
+`rename.py castrep` (a report op: pointer casts whose operand is a field or a global, with the declaration's
+file:line; `locals` also for local variables) ranks the fields by casts. `Scripts/types/autoretype.py` retypes
+every int / unsigned / void* / char* / int* declaration whose casts name one pointer type often enough (`--min`,
+`--share`), forward-declares the pointee before the enclosing class, compiles every TU naming the field (guest
+syntax + native, errors present before the edit ignored), casts the right-hand sides of the stores /
+initializers / arguments clang rejects, and keeps a field only when everything compiles; then
+`uncast --all --remap` and the gate. Three rounds: 27 fields (228 casts), 21 (47), 5 (18), e.g. pool_2c
+`unsigned char**`, C_vt61CE24::path_108 / pendingPath_10C / waypoints_D8, T51E7F0Entry::slp_0c `char*`, the
+GDI handle fields `void*`, C_vt621F6C::name_1c `char*`, g_ej_741f5c `C_vt629C5C*`, T5BF470::owner_3c. Some new
+field types are TU-local views (T48EAE0Path, SGNameTbl, C_vt61DEB8_Drawer): forward-declared in the header,
+complete in their TU; a later fold of the view retypes them.
+
+### 3. Modules and own fields (byte offsets)
+
+`rename.py bofix --report` (BOREP notes) lists the byte offsets bofix cannot place, by record / offset / type and
+MATCH/WIP context. Done from it:
+
+- The AI player view TB5View embeds its modules at their offsets: TB5Plan1030 (+0x1030, the city plan: its
+  slots and Get_40C520), TB5Dipl1348, TB5Diff1498, the build module's methods on TB5Obj1658, the rules methods
+  on TB5View3818, the tactical module TB5View40E4 at +0x40E4 (its selected group at +0xF0 was
+  TB5View::group_41d4): `((T*)((char*)view_1068 + N))->m` is `view_1068->module.m` (8 module views gone, 132
+  casts with the next item).
+- The tribe map C_vt62B308 declares its own fields: the +0x916C cell record and the 256 +0x9180 transition
+  entries (T599220Entry moved to the header).
+- bofix also maps `(char*)X + N` onto a char array starting at +N (the array decays to the same address; an
+  outer `(char*)` goes too: the ProgInfo directories) and `(T*)((char*)X + N)` onto `&X->m` when X embeds a T
+  at +N.
+- Not done, each a decision: S47C4Screen (135: the comm handler's raw-offset constructor in free_game.cpp, which
+  the native host runs on the guest layout), C_vt61DF78 (77) / C_vt62C1E0 (42) / CvApp_5B0EC0 (40) app offsets
+  (bring-up bodies built natively, where these classes do not have the guest layout), C_vt6299CC (42: every
+  module cast to a different one-use view; needs one AI-module base class).
+
+### 4. Slot views and polymorphic declarations
+
+`rename.py vtrep` (report op) lists `((V*)x)->slot()` casts where V is a fields-free slot view, by x's class.
+
+- C_view derives from ViewVt (the 0x62CC3C slots it was cast to): 36 `((ViewVt*)this)` casts.
+- The action list C_vt61CAB4 declares its vtable (+0x00..+0x10, Status_10 returns the current action's
+  status; the class had a pad for the vptr and no constructor), Prepend_405F00 / Append_405F50 take `void*`,
+  Check_4060A0 declared; 13 action-list views folded (TActList, T628FE4Sub, T6280B4ActionList, T402AF0List,
+  V403FC0, T61C800List, L403250, ...): 75.
+- uncast --remap: a method whose integral parameter differs is taken where the call passes an integer constant
+  both types hold (`push imm` either way): 13.
+
+### 5. Decisions 3 and 4
+
+- C_cluster_40E1C0 merged into C_cluster_40F0C0 (the rule engine): the rule sets / current-run fields
+  (+0x06..+0x30) in its pads, the 0x40E1C0..0x40E6E0 bodies its methods (M_40E2A0 is Get_40E2A0), g_7409F0
+  `C_cluster_40F0C0*`: 18.
+- move-method S4A2060::Get_4A2060 -> C_vt621F6C (the panel name getter, 39 call sites; C_TribeTechHelpScreen::
+  f808 is a `C_vt621F6C*`): MATCH 0x501120 kept matching without a pad change at this point: 29.
+
+### Screen / panel rebases (decision 2): not done
+
+- C_view onto C_vt621F6C: its +0x20 draw area is ViewDrawArea, the panel's TField20Obj (18 uses), +0x24 ViewRect
+  vs `int[4]`, +0x40..+0x58 pointers vs ints. The draw-area classes need one canonical type first:
+  TDrawArea (gfx/TDrawArea.hpp), C_cluster_461130 (the generated header collect.py maps both to), TField20Obj,
+  ViewDrawArea, C_cluster_460660 (C_vt62C7CC::area_20 now) are views of the same object.
+- C_vt62C7CC / C_diam_map wait for C_view; C_tpnl_btn (C_scr_game's SGPnl casts, 99) keeps the guest layout
+  natively (TPNL_BTN_PTR fields) while C_pnl_btn / C_vt621F6C use plain pointers: rebasing it changes the native
+  layout. C_scr_game / C_TribePopUpHelp: the batch 9 disagreements stand.
+
+### Symbol-counter pads
+
+Every header that gains or loses a name can move WIP 0x4F1440 (C_vt6251E4.cpp), WIP 0x51A2E0 (C_scr_sed.cpp) and
+MATCH 0x556D50 (C_cluster_456360.cpp); `Scripts/types/sympad.py FILE 0xADDR [MAX] [N]` scans the pad right
+above the marker and leaves the middle of the longest run of best counts. End state: SymPad_556D50 14,
+0x51A2E0 17, a new pad of 20 before WIP 0x4F1440 (116 only at 20, 22 and 33).
+
+### Tooling
+
+`Scripts/types/rename.py`: castrep / vtrep report ops, `bofix --report`, bofix's char-array and embedded-member
+cases, `--exclude 0xADDR` (a whole function body; batch 9's WIP 0x4F1440 / 0x561340 lines are excluded this
+way), the literal-argument rule in call_compatible. `Scripts/types/autoretype.py`, `Scripts/types/sympad.py`.
+`collect.py` names a synthetic pointee class after its single shared-header definition (ProgInfo was named
+after a view).
+
+### Numbers (before = main c369fa07, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 4965 / 2472 | 4932 / 2437 |
+| byte-offset casts (collect.py) | 1156 | 1105 |
+| pointer casts (token scan) | 14370 | 13319 (-1051) |
+| `*(int*)&` | 141 | 141 |
+| `(Class*)this` casts (token scan, class types) | 979 | 925 |
+| header disagreements high / medium / low / info | 6 / 160 / 768 / 1461 | 6 / 157 / 656 / 1456 |
+| native function stubs (build_matched) | 2537 | 2508 |
+
+Pointer casts per group: ProgInfo -185, T5BF470 / tpnl_tim / comm / profile -106, game screen -12, rule engine
+merge -18, drop-down / sound / misc fields -152, autoretype -228 / -47 / -18, AI modules + tribe map -132, C_view
+slots -36, action list -75, Get_4A2060 move -29, literal arguments -13.
+
+### Left, and what needs a decision
+
+- The big cast owners are now real downcasts or unfolded views: C_vt61D2C0::actor_08 (355: C_vt627094 downcasts,
+  U403FC0 / CC40Obj / T628FE4Obj views with slot disagreements), C_vt627094::master_08 (244: Master627428, the
+  building master past C_vt620E50), target_10 (180), players_4c (99), world_41C (97: tribe-world downcasts),
+  obj_6c / sim_68 (90 each), C_vt61D890::unit_04 (76: S62AUnit, the unit slot disagreements +0x118 double vs
+  float, +0x200 Vector3 vs three floats).
+- The action base's slots disagree with the action-list calls (slot 0 a dtor `(int)` vs `void()`, +0x2C int vs
+  void, +0x30 / +0x34 float parameters vs the list's int ones): the T4061C0 / O405880 views stay.
+- The draw-area classes (above), the panel-system global (`(C_cluster_49F630*)ADDR(0x66ea48)`, 74: natively a
+  guest-image address, not the host g_66EA48), C_vt61DF78::drawSystem_68 (43: four draw-system clusters,
+  C_cluster_45DF20 / 45EE50 / 45F5C0 / 45F8A0, one object).
