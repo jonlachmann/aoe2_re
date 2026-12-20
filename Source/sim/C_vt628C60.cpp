@@ -259,7 +259,7 @@ unsigned char C_vt628C60::Update_547470()
         break;
     }
     case 13:
-        ((T547470Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_4015F0(2);
         return 3;
     case 1:

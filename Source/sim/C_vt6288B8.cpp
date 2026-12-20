@@ -324,8 +324,8 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 return;
             }
             float tmp1 = o->world_y_3c;
-            if (!((C_vt61CE24*)target_10)->ActionTarget_408A90() && ((C_vt61CE24*)target_10)->Get_407BB0() == -1.0f)
-                ((C_vt61CE24*)target_10)->MoveTo_408200(o, o->world_x_38, tmp1, o->world_z_40);
+            if (!target_10->ActionTarget_408A90() && target_10->Get_407BB0() == -1.0f)
+                target_10->MoveTo_408200(o, o->world_x_38, tmp1, o->world_z_40);
             else
                 f44 = 1;
             if (!f44) {

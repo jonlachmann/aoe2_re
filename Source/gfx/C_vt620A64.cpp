@@ -2483,7 +2483,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (((C_vt627094*)u)->Path_48D820(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
+        if (u->Path_48D820(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
             u->Stop_48F830();
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }
@@ -3623,9 +3623,9 @@ void C_vt620A64::Order_471E30(int* ids, int n, int targetId, int remove)
                     Remove_46BE70(u->id_04);
                 u->Stop_48F830();
                 u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
-                if (IsResponder_46F770(u->id_04) == 1 && ((C_vt627094*)u)->Get_48E2D0() > 1e-07f) {
+                if (IsResponder_46F770(u->id_04) == 1 && u->Get_48E2D0() > 1e-07f) {
                     float d = u->Dist_52B460(t);
-                    int ms = (int)(d / ((C_vt627094*)u)->Get_48E2D0()) * 1000;
+                    int ms = (int)(d / u->Get_48E2D0()) * 1000;
                     ((T52BDA0*)u)->Get_52BDA0()->M_416E90(ms + ms);
                 }
             }
@@ -3666,10 +3666,10 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
             }
             Remove_46BE70(u->id_04);
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
-            if (IsResponder_46F770(u->id_04) == 1 && ((C_vt627094*)u)->Get_48E2D0() > 1e-07f) {
+            if (IsResponder_46F770(u->id_04) == 1 && u->Get_48E2D0() > 1e-07f) {
                 float d = path != 0 ? (((TUGPath*)path)->ComputeLength_4A70C0(), ((TUGPath*)path)->dist_18)
                                     : u->Dist_52B460(t);
-                int ms = (int)(d / ((C_vt627094*)u)->Get_48E2D0()) * 1000;
+                int ms = (int)(d / u->Get_48E2D0()) * 1000;
                 ((T52BDA0*)u)->Get_52BDA0()->M_416E90(ms + ms);
             }
         }

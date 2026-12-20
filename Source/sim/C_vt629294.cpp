@@ -239,7 +239,7 @@ void C_vt629294::SetState_54C210(unsigned char s)
         int r = u->stack_130->M_406020();
         ((T54C210Unit*)actor_08)->SetType_5C(t);
         ((T54C210Unit*)actor_08)->stack_130->M_406060(r);
-        ((T54C210Unit*)actor_08)->SetTask_40(((T54C210Unit*)actor_08)->master_08->task_1bc);
+        actor_08->SetGraphic_52A380(((T54C210Unit*)actor_08)->master_08->task_1bc);
         timer_2C = 0;
         b44 = 1;
         return;
@@ -354,7 +354,7 @@ unsigned char C_vt629294::Update_54C3D0()
         timer_2C += d;
         if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
             break;
-        ((T54C3D0Unit*)actor_08)->SetTask_40(((int)((T54C3D0Unit*)actor_08)->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)((T54C3D0Unit*)actor_08)->master_08->standing_graphic_18));
         C_vt62B0A8* m = ((T54C3D0Unit*)actor_08)->master_08;
         for (int i = 0; i < 4; i++) {
             if (m->f1d0[i] != -1) {
@@ -372,7 +372,7 @@ unsigned char C_vt629294::Update_54C3D0()
         if (target_10) {
             T54C3D0Snd* snd = ((T54C3D0Unit*)actor_08)->Get_52BDA0();
             snd->Play_10(actor_08->owner_0c->player_id, 0x2bc, target_10->id_04, target_10->owner_0c->player_id,
-                         target_10->world_x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)actor_08)->Vol_128(), 0, 0, 0x32);
+                         target_10->world_x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, actor_08->F_474800(), 0, 0, 0x32);
         }
         return 1;
     }

@@ -904,7 +904,7 @@ void C_vt627428::StatusCheck_531120()
     short a, c, b;
     if (!field_1E6 || !carriedCount_1E2)
         return;
-    if (((Vt531120*)this)->Vt_36c(&a, &b, &c, 0, 0)) {
+    if (this->Slot_36C(&a, &b, &c, 0, 0)) {
         if ((a == 0x66 && !owner_0C->F_48F970()) || a == 0x67 || a == 0x7b || a == 0x7c || a == 0x7d) {
             field_1ED = 1;
             return;
@@ -1790,7 +1790,7 @@ void C_vt627428::Cancel_52F320()
         M_532C60(0);
     hp_30 = 0.0f;
     if ((unsigned char)object_state_48 < 2 && field_21D)
-        ((Vt52F320Self*)this)->Remove_70();
+        this->Kill_408030();
     ((Vt52F320Owner*)owner_0C)->Notify_160(6, -1, 0, world_x_38, world_y_3c, field_24C, -1);
 }
 
@@ -2044,15 +2044,15 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
     if (g_6645c4->field_9DC != 0) {
         if (master_08->id_10 == 0x7a ||
             master_08->id_10 == 0x7b) {
-            ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
-            ((Vt531120*)a1)->V74();
+            this->M_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
+            a1->ZeroHp_74();
             return true;
         }
     }
     if (((Master627428*)master_08)->field_138 > g_61C584 &&
         ((Master627428*)master_08)->field_134 < g_627c00) {
         ((Vt531120*)this)->V330(a3, a4, a5, a2, a1, 0);
-        ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
+        this->M_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
         int n = Rand_5FCA45() * 100;
         int q = n / 32767;
         if (q <= ((Master627428*)master_08)->field_146) {
@@ -2066,7 +2066,7 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
     }
     char res = ((T4354E0*)this)->M_4354E0(a1, a2, a3, a4, a5, a6);
     if (a1->hp_30 < g_61c598 && master_08->id_10 == 0x2a)
-        ((Vt531120*)a1)->V8C(0.0f, 0, 1);
+        a1->SetAttr_52B350(0.0f, 0, 1);
     return res;
 }
 
@@ -2171,7 +2171,7 @@ void C_vt627428::SetOwner_534580(Owner531120* p)
     GiveAttrs_5275B0();
     if (ai_int_6c)
         ((C_cluster_416ED0*)ai_int_6c)->M_419700(owner_0C->map_8c->f10);
-    ((Vt531120*)this)->V170(id_04, id_04, 0x20b, p->id_9c, 0, 0);
+    this->M_407BF0(id_04, id_04, 0x20b, p->id_9c, 0, 0);
 }
 
 // 0x534700 — travel factor: 1.25 when the +0x368 slot accepts a1, else 0.75
@@ -2243,11 +2243,11 @@ bool C_vt627428::sub_434FB0(C_vt627094* target, int a2)
         ((T434FB0Obj*)ob)->TargetObj_487C50(a2, target, d, field_164);
         if (master_08->id_10 != 0x49
             && master_08->id_10 != 0x22f)
-            ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, target->id_04, 0);
+            this->M_407BF0(id_04, id_04, 0x200, 0x258, target->id_04, 0);
         if (((Master627428*)master_08)->field_134 > g_61c598) {
             if (target->owner_0C->F_48F970() == 1) {
                 short maxhp = target->master_08->hit_points_2a;
-                ((Vt531120*)target)->V170(id_04, target->id_04, 0x20f, id_04,
+                target->M_407BF0(id_04, target->id_04, 0x20f, id_04,
                                           (int)target->hp_30, maxhp);
                 return true;
             }
@@ -2298,7 +2298,7 @@ bool C_vt627428::M_534940(C_vt627094* target, int a2)
             || 0x2c2 == master_08->id_10) {
             if (object_state_48 == 2) {
                 owner_0C->Vt_A4(0x70, world_x_38, world_y_3c, world_z_40, 0);
-                ((Vt531120*)this)->V74();
+                this->ZeroHp_74();
                 goto fail;
             }
         }
@@ -2333,7 +2333,7 @@ bool C_vt627428::M_534940(C_vt627094* target, int a2)
             k = d;
             field_19C = 0;
             if (master_08->id_10 == 0x49 || master_08->id_10 == 0x22f)
-                ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, -1, 0);
+                this->M_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
         }
 after_n:
         n = k;
@@ -2426,7 +2426,7 @@ tag:
 done:
     if (master_08->id_10 != 0x49
         && master_08->id_10 != 0x22f)
-        ((Vt531120*)this)->V170(id_04, id_04, 0x200, 0x258, -1, 0);
+        this->M_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
     return true;
 }
 
@@ -2557,10 +2557,10 @@ void C_vt627428::M_5350A0()
 place:
     SetPos_52B820(fx, fy, world_z_40);
     if (inside_obj_20)
-        ((C_vt627094*)this)->M_52AF30();
-    ((C_vt627094*)this)->SetLocation_48CF00(fx, fy, world_z_40);
-    ((C_vt627094*)this)->ChangeOwner_408960((C_vt622368*)(((void**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]));
-    ((C_vt627094*)this)->MoveTo_408200(0, fx, fy, world_z_40);
+        this->M_52AF30();
+    this->SetLocation_48CF00(fx, fy, world_z_40);
+    this->ChangeOwner_408960((C_vt622368*)(((void**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]));
+    this->MoveTo_408200(0, fx, fy, world_z_40);
     hp_30 = 1.0f;
 }
 
@@ -2812,7 +2812,7 @@ void C_vt627428::Scan_531D80(int* ids, int* count, int max, int* allied)
                         || hits[i]->unit_08->owner_0c->player_id != 0) {
                         ids[*count] = hits[i]->unit_08->id_04;
                         (*count)++;
-                        if (((C_vt622368*)owner_0C)->IsSelf_4AAEE0(hits[i]->unit_08->owner_0c->player_id) == 1)
+                        if (owner_0C->Vt_1c(hits[i]->unit_08->owner_0c->player_id) == 1)
                             (*allied)++;
                     }
                 }
@@ -2840,7 +2840,7 @@ int C_vt627428::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     }
     byte_4e = 0x46;
     field_180 = 0;
-    ((Vt531120*)this)->Vt_374();
+    this->Slot_374();
     field_195 = 0;
     field_198 = *(float*)((char*)master_08 + 0x194);
     field_19C = 0;
@@ -2943,7 +2943,7 @@ int C_vt627428::Load_533170(int fd, int a2)
     int has;
     sub_4BE980(fd, &has, 4);
     if (has == 1) {
-        ((Vt531120*)this)->Vt_374();
+        this->Slot_374();
         if (ai_int_6c)
             ((Load6C533170*)ai_int_6c)->Load(fd);
     }
@@ -3414,7 +3414,7 @@ int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
         p->types_74[type]->kind_4 == 0x46) {
         if (owner_0C->map_8c->HasEntry_5CE6E0(p->id_9c, type, 3, 0x14) != 1)
             return 0;
-        return ((VtDC627428*)this)->V_DC() == 1;
+        return this->CanAttach_DC() == 1;
     }
     if (object_state_48 != 2)
         return 0;
@@ -3466,7 +3466,7 @@ int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
     default:
         goto FAIL;
     }
-    return ((VtDC627428*)u)->V_DC() == 1;
+    return u->CanAttach_DC() == 1;
 FAIL:
     return 0;
 }
@@ -3687,7 +3687,7 @@ char C_vt627428::Splash_536730(float x, float y, float z, int a4, C_vt627428* sk
                     dmg = dmg * 0.5f;
                 ((Vt531120*)o)->V78(m->field_128, m->field_12c, dmg, owner_0C, a4, 1);
                 if (o->hp_30 < g_61c598)
-                    ((Vt531120*)o)->V8C(0.0f, 0, 1);
+                    o->SetAttr_52B350(0.0f, 0, 1);
             }
         }
     }
@@ -3726,7 +3726,7 @@ void C_vt627428::M_533FC0()
     short cls = master_08->cls_16;
     if (cls != 0x3a && cls != 1 && cls != 0x2a) {
         field_1A4 = 1;
-        ((Vt531120*)this)->V74();
+        this->ZeroHp_74();
     }
 }
 
@@ -4492,7 +4492,7 @@ void C_vt627428::Retype_52F7F0(void* src)
     Master627428* m = (Master627428*)master_08;
     if (sprite_10 == *(void**)((char*)m + 0x1bc)) {
         int a = *(int*)((char*)src + 0x1bc);
-        ((Vt627428*)this)->Vt_40(a);
+        this->SetGraphic_52A380(a);
     }
     ((T533A80Call*)this)->SetType_533A80(src);
     if (((Master627428*)master_08)->field_1c0)
@@ -5059,7 +5059,7 @@ void C_vt627428::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6
             return;
         }
         if (v != 0) {
-            ((Vt531120*)this)->V170(id_04, id_04, 0x1fe, t->id_04, -1, -1);
+            this->M_407BF0(id_04, id_04, 0x1fe, t->id_04, -1, -1);
             return;
         }
     } else if (owner_0C->F_48F970() == 1
@@ -5932,21 +5932,21 @@ void C_vt627428::SetState_533B00(unsigned char state)
         if (m->kind_4 == 0x50) {
             if (!field_1c4) {
                 float neg = -sum;
-                ((Own52DD40*)owner_0C)->Vt_78(0x62, neg, 0);
+                owner_0C->Vt_78(0x62, neg, 0);
                 if (owner_0C->res_a8->f[0x188 / 4] < g_61c584)
                     ((Own52DD40*)owner_0C)->Vt_74(0x62, 0);
                 if (master_08->id_10 != 0x52 && master_08->id_10 != 0x114) {
-                    ((Own52DD40*)owner_0C)->Vt_78(0xa5, neg, 0);
+                    owner_0C->Vt_78(0xa5, neg, 0);
                     if (owner_0C->res_a8->f[0x294 / 4] < g_61c584)
                         ((Own52DD40*)owner_0C)->Vt_74(0xa5, 0);
                 }
             }
         } else {
             float neg = -sum;
-            ((Own52DD40*)owner_0C)->Vt_78(0x62, neg, 0);
+            owner_0C->Vt_78(0x62, neg, 0);
             if (owner_0C->res_a8->f[0x188 / 4] < g_61c584)
                 ((Own52DD40*)owner_0C)->Vt_74(0x62, 0);
-            ((Own52DD40*)owner_0C)->Vt_78(0xa4, neg, 0);
+            owner_0C->Vt_78(0xa4, neg, 0);
             if (owner_0C->res_a8->f[0x290 / 4] < g_61c584)
                 ((Own52DD40*)owner_0C)->Vt_74(0xa4, 0);
         }
@@ -6046,7 +6046,7 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
     ((C_vt61E328*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
     if (hp_30 < 1.0) {
         if (!((Vt533FF0*)this)->V158(att->master_08->cls_16))
-            ((Vt531120*)this)->V8C(0.0f, 0, 1);
+            this->SetAttr_52B350(0.0f, 0, 1);
         if (master_08->id_10 == 0x252 && owner_0C->id_9c)
             ((Vt533FF0*)this)->V4C(((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]);
     }
@@ -6136,8 +6136,8 @@ void C_vt627428::LeaveBuilding_5370E0(int a1, int a2)
         && inside_obj_20->master_08->type_04 == 0x50) {
         ((T530460Call*)inside_obj_20)->M_530460((AttachUnit627428*)this, -1.0f, -1.0f);
         if (inside_obj_20) {
-            ((AttachUnit627428*)this)->VE4();
-            ((AttachUnit627428*)this)->V70();
+            this->M_52AF30();
+            this->Kill_408030();
         }
     }
 }
@@ -6320,7 +6320,7 @@ int C_vt627428::UseUnit_5382B0(int id, int a2)
             if (!t)
                 return 0;
             if (master_08->cls_16 == 0x36) {
-                ((Vt531120*)this)->V_308(t, t->world_x_38, t->world_y_3c, t->world_z_40, 1, -1);
+                this->Order_408370(t, t->world_x_38, t->world_y_3c, t->world_z_40, 1, -1);
                 return 1;
             }
             if (owner_0C->F_48F970()) {

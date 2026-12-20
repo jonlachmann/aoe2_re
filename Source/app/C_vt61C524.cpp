@@ -440,9 +440,9 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         if (!is50 && ((C_vt61CE24*)target_10) != 0)
         {
             if (r == 1)
-                ((C_vt61CE24*)target_10)->M_407C30(targetX_20, targetY_24, target_10->world_z_40, 0, 1, 0);
+                target_10->M_407C30(targetX_20, targetY_24, target_10->world_z_40, 0, 1, 0);
             else if (r == 2)
-                ((C_vt61CE24*)target_10)->M_407C30(actor_08->world_x_38, actor_08->world_y_3c, target_10->world_z_40, 0, 1, 0);
+                target_10->M_407C30(actor_08->world_x_38, actor_08->world_y_3c, target_10->world_z_40, 0, 1, 0);
         }
         return;
     }
@@ -569,7 +569,7 @@ char C_vt61C71C::Update_403250()
     case 1:
         return 1;
     case 13:
-        ((Un403250*)actor_08)->Notify_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         return 3;
     }
     return 0;
@@ -774,7 +774,7 @@ int C_vt61C71C::Complete_403490()
     {
         g_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
         if (!field_3c)
-            ((U403490*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         SetState_4015F0(0xd);
         return 0;
     }
@@ -789,7 +789,7 @@ int C_vt61C71C::Complete_403490()
         if (target_10->owner_0c->player_id == 0)
             ((O403490*)target_10)->V_4C(actor_08->owner_0c);
         if (!field_3c)
-            ((U403490*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
         SetState_4015F0(1);
         if (flags & 1)
         {
@@ -836,9 +836,9 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
             *y = ((C_vt61CE24*)target_10)->world_y_3c;
             return 0;
         }
-        if (!(((C_vt61CE24*)target_10)->Get_48E2D0() > 0.0f))
+        if (!(target_10->Get_48E2D0() > 0.0f))
             goto tail;
-        if ((((C_vt61CE24*)target_10)->ActionState_408B90() == 2 || ((C_vt61CE24*)target_10)->ActionState_408B90() == 0) &&
+        if ((target_10->ActionState_408B90() == 2 || target_10->ActionState_408B90() == 0) &&
             target_10->CanAttach_DC() == 1)
         {
             C_vt61CE24* u = actor_08;
@@ -856,8 +856,8 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
             }
             u = actor_08;
             if (((P403740*)u->owner_0c)->world_8c->map_34->TerrainAt_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
-                ((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
-                ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
+                target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
+                target_10->ActionState_408B90() != 3)
             {
                 *x = (float)floor(actor_08->world_x_38) + 0.5f;
                 *y = (float)floor(actor_08->world_y_3c) + 0.5f;
@@ -867,8 +867,8 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
             *y = ((C_vt61CE24*)target_10)->world_y_3c;
             return 0;
         }
-        if (((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
-            ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
+        if (target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
+            target_10->ActionState_408B90() != 3)
         {
 tail:
             *x = target_10->world_x_38;

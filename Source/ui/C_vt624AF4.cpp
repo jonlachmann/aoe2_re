@@ -406,7 +406,7 @@ void C_vt624AF4::M_4E8EA0()
                                                   font[2], (int)bg_pic_208);
             if (f_810[j])
             {
-                ((C_tpnl_btn*)f_810[j])->slot_007(a_830[j], a_850[j], a_870[j], a_890[j]);
+                f_810[j]->slot_07(a_830[j], a_850[j], a_870[j], a_890[j]);
                 ((C_tpnl_btn*)f_810[j])->M_5A6830(j * 4 + 1);
                 ((C_tpnl_btn*)f_810[j])->M_5A67B0(j * 4 + 2);
                 ((C_tpnl_btn*)f_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);

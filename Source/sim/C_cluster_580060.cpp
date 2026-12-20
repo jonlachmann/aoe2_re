@@ -962,7 +962,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                             int c = Cost_582960(t->master_08->id_10);
                             if (c < cur || c <= Cost_582960(0x46))
                                 goto next;
-                            if (!((C_vt627094*)u)->Path_48D820(tid, ((C_vt627094*)u)->F_474800(), 0, -1, -1, 0))
+                            if (!u->Path_48D820(tid, u->F_474800(), 0, -1, -1, 0))
                                 goto next;
                             g->f_fc = tid;
                             g->f100 = t->master_08->id_10;

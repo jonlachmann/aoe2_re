@@ -432,7 +432,7 @@ int C_vt62A1AC::Update_586820(int a)
     dx = o->x_38 - unit_04->x_38;
     dy = o->y_3c - unit_04->y_3c;
     d = (float)sqrt(dy * dy + (dx * dx));
-    m = ((C_vt627094*)unit_04)->F_474800() - d;
+    m = unit_04->Range_128() - d;
     if (!(m > 0.0f)) {
     fail:
         return 5;

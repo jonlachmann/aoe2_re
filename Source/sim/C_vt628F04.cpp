@@ -589,7 +589,7 @@ void C_vt628F04::Aim_5490C0()
     if (k != 0x14 && k != 0x15 && k != 0x16 && k != 2 && k != 0x35)
         return;
     T5485A0Obj** items = ((T5485A0List*)actor_08->owner_0c->list_78)->items_04;
-    for (int i = 0; i < ((T5485A0List*)actor_08->owner_0c->list_78)->count_08; i++, items++) {
+    for (int i = 0; i < actor_08->owner_0c->list_78->count; i++, items++) {
         T5485A0Obj* o = *items;
         if (o != (T5485A0Obj*)actor_08 && o->master_08->id_10 == 0x9c && o->Target_D8() == (T5485A0Obj*)target_10
             && o->State_150() != 2) {

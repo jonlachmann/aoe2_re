@@ -1960,11 +1960,35 @@ def tu_layout(t):
     return lay
 
 
+def top_index(t, n):
+    """Index of n's top-level declaration in the TU (declaration order)."""
+    idx = getattr(t, "_topidx", None)
+    if idx is None:
+        tu = t.top
+        while len(tu.children) == 1 and tu.kind != "TranslationUnitDecl":
+            tu = tu.children[0]
+        idx = {id(c): i for i, c in enumerate(tu.children)}
+        t._topidx = idx
+    while n is not None and id(n) not in idx:
+        n = n.parent
+    return idx.get(id(n)) if n is not None else None
+
+
+def complete_at(t, name, use):
+    """name's definition comes before the top-level declaration holding use (VC6: no use of an incomplete
+    class)."""
+    u = top_index(t, use)
+    for r in t.records.get(name, [])[:1]:
+        d = top_index(t, r)
+        return d is not None and u is not None and d < u
+    return False
+
+
 def remap_member(t, cast, st, md, own, name):
     """`((V*)x)->m`: the member of x's own class at the same offset with the same type (a field), or the
     non-virtual method with the same _ADDR suffix and the same type; None if there is none (or two)."""
     s = pointee(st)
-    if not s or s not in t.records or own is None:
+    if not s or s not in t.records or own is None or not complete_at(t, s, cast):
         return None
     if md.kind == "FieldDecl":
         lay = tu_layout(t)
@@ -1989,6 +2013,38 @@ def remap_member(t, cast, st, md, own, name):
             if mm.get("name") == hits[0][0] and mm.get("bits"):
                 return None
         return hits[0][0]
+    if md.kind == "CXXMethodDecl" and "virtual" in ((C.meth_info(md) or {}).get("tail") or ""):
+        # a slot call: the slot with the same vftable index and signature in x's own class
+        vt = getattr(t, "_vt", None)
+        if vt is None:
+            try:
+                vt = C.vtables(t.root, t.tu)
+            except Exception:
+                vt = {}
+            t._vt = vt
+        V = pointee(ntype(decl_type(cast)[0] or ""))
+        if V not in vt or s not in vt:
+            return None
+        idx = [e["slot"] for e in vt[V] if e["name"] == name]
+        if len(idx) != 1 or idx[0] >= len(vt[s]):
+            return None
+        a, b = vt[V][idx[0]], vt[s][idx[0]]
+        if (a["ret"], a["params"]) != (b["ret"], b["params"]) or a["name"].startswith("~") or b["name"].startswith("~"):
+            return None
+        nn = b["name"]
+        if len([e for e in vt[s] if e["name"] == nn]) != 1:
+            return None
+        tys = set()
+        own2 = None
+        for X in rec_chain(t, s):
+            for r in t.records.get(X, [])[:1]:
+                for c in r.children:
+                    if c.kind == "CXXMethodDecl" and name_of(c) == nn:
+                        tys.add(decl_type(c)[0])
+                        own2 = own2 or X
+        if len(tys) != 1 or not member_reachable(t, st, own2, nn):
+            return None
+        return nn
     if md.kind == "CXXMethodDecl":
         mi = C.meth_info(md) or {}
         if "virtual" in (mi.get("tail") or "") or "static" in (mi.get("tail") or ""):
@@ -2253,6 +2309,10 @@ def op_uncast(ws, a):
         tus = ws.tus()
         if a.tus:
             tus = [x for x in tus if any(s in x for s in a.tus.split(","))]
+        ex = a.exclude or ""
+        if ex.startswith("@"):
+            ex = ",".join(open(ex[1:]).read().split())
+        skip = [x for x in ex.split(",") if x]
         res = run_scans(ws, tus, {"op": "uncast_all", "remap": a.remap})
         edits, fails, notes = merge_edits(res)
         veto = {}
@@ -2270,7 +2330,9 @@ def op_uncast(ws, a):
         keep = {}
         for k, v in sorted(edits.items(), key=lambda kv: kv[0][2] - kv[0][1]):
             f, s, e = k
-            if int(v[1].split(":")[2]) in veto.get(f, ()) or (f, s) in bad:
+            if int(v[1].split(":")[2]) in veto.get(f, ()) or (f, s) in bad or \
+                    any(x in f for x in skip if ":" not in x) or \
+                    "%s:%d" % (f, ws.src(f).line_of(s)) in skip:
                 continue
             if any(kf == f and not (e <= ks or s >= ke) for (kf, ks, ke) in keep):
                 continue                          # nested: the inner one this round, the outer next round
@@ -3233,6 +3295,8 @@ def main():
                         "initializer, assignment, ==/!=), casts in front of `->m` where m is reachable from the "
                         "operand's own type, object pointers passed or assigned to void*")
     p.add_argument("--tus", help="--all: only TUs whose path contains one of these (comma list)")
+    p.add_argument("--exclude", help="--all: leave files whose path contains one of these, or FILE:LINE (comma "
+                                     "list; @FILE reads the list from a file)")
     p.add_argument("--remap", action="store_true",
                    help="--all: `((V*)x)->m` -> `x->n` where x's own class has n at m's offset with m's type (a "
                         "field), or a non-virtual method with m's _ADDR suffix and type")

@@ -304,11 +304,11 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((T53DAC0Obj*)actor_08)->Notify_170(actor_08->id_04, actor_08->id_04, 0x202, 0x25a, 0, 0);
-        ((T53DAC0Obj*)actor_08)->Task_40(((T53DAC0Obj*)actor_08)->master_08->task_18);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25a, 0, 0);
+        actor_08->SetGraphic_52A380(((T53DAC0Obj*)actor_08)->master_08->task_18);
         break;
     case 2:
-        ((T53DAC0Obj*)actor_08)->Task_40(((T53DAC0Obj*)actor_08)->master_08->task_18);
+        actor_08->SetGraphic_52A380(((T53DAC0Obj*)actor_08)->master_08->task_18);
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -362,7 +362,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             SetState_4015F0(3);
             break;
         }
-        ((T53DAC0Obj*)actor_08)->Task_40(((int)task_30->moveGfx_34));
+        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
         break;
     case 7: {
         if (!target_10) {
@@ -428,9 +428,9 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             }
         }
         if (((T53DAC0Obj*)target_10)->master_08->id_10 == 0x32)
-            ((T53DAC0Obj*)actor_08)->Task_40(((int)task_30->workGfx_3c));
+            actor_08->SetGraphic_52A380(((int)task_30->workGfx_3c));
         else
-            ((T53DAC0Obj*)actor_08)->Task_40(((int)task_30->procGfx_38));
+            actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f40) {
@@ -447,7 +447,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
         break;
     case 1:
     case 13:
-        ((T53DAC0Obj*)actor_08)->Task_40(((T53DAC0Obj*)actor_08)->master_08->task_18);
+        actor_08->SetGraphic_52A380(((T53DAC0Obj*)actor_08)->master_08->task_18);
         if (target_10)
             ((T53DAC0Obj*)actor_08)->player_0c->Event_160(6, -1, 0, target_10->world_x_38, ((T53DAC0Obj*)target_10)->y_3c, ((T53DAC0Obj*)target_10)->f24c, actor_08->id_04);
         break;

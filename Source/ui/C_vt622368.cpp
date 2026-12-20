@@ -715,7 +715,7 @@ end:
 MATCH_FUNC(0x4AC140)
 void C_vt622368::M_4AC140(int a1)
 {
-    ((C_vt622368_VT*)this)->slot_075(a1, 0, 1);
+    this->NewScore_4AE9A0(a1, 0, 1);
     list_78->M_49A670();
     list_7c->M_49A670();
     list_80->M_49A670();
@@ -766,7 +766,7 @@ MATCH_FUNC(0x4ACB10)
 void C_vt622368::M_4ACB10()
 {
     for (int i = 0; i < list_78->count; i++)
-        ((S622368ObjVT2*)list_78->items[i])->V70();
+        list_78->items[i]->V70();
 }
 
 // 0x4ADF60 — clear the +0x37 flag of each live selected entry.
@@ -1480,7 +1480,7 @@ MATCH_FUNC(0x4AAF70)
 int C_vt622368::AllAllied_4AAF70()
 {
     for (int i = 1; i < world_8c->player_count_48; i++) {
-        if (i != player_id && !((C_vt622368_VT*)this)->IsAlly_20(i))
+        if (i != player_id && !this->IsAlly_4AAF30(i))
             return 0;
     }
     return 1;
@@ -1687,7 +1687,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
         ((C_cluster_5D03A0*)sc)->D_5D03A0();
         sub_5F90B0(sc);
     }
-    ((C_vt622368_VT*)this)->slot_075(fd, (int)pl, 0);
+    this->NewScore_4AE9A0(fd, (int)pl, 0);
 }
 #endif
 
@@ -1846,9 +1846,9 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_6224c8)
-        ((C_vt622368_VT*)this)->slot_075(fd, (int)players, 1);
+        this->NewScore_4AE9A0(fd, (int)players, 1);
     else
-        ((C_vt622368_VT*)this)->slot_075(fd, (int)players, 0);
+        this->NewScore_4AE9A0(fd, (int)players, 0);
 #endif
 }
 

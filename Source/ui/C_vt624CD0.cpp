@@ -431,7 +431,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
         {
             if (((T464FD0*)g_6645c4->playerProfile_1C)->IsScenarioDone_465040(i))
             {
-                ((C_tpnl_btn*)f_828[i])->slot_007(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
                 ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
                 ((C_tpnl_btn*)f_828[i])->M_5A6830(frame);
                 ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
@@ -440,7 +440,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
             }
             else
             {
-                ((C_tpnl_btn*)f_828[i])->slot_007(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
                 ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
                 ((C_tpnl_btn*)f_828[i])->M_5A6830(frame - 1);
                 ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
@@ -450,7 +450,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
         }
         else
         {
-            ((C_tpnl_btn*)f_828[i])->slot_007(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+            f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
             ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
             ((C_tpnl_btn*)f_828[i])->M_5A6830(frame - 1);
             ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);

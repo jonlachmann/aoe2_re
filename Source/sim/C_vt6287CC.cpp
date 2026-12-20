@@ -111,7 +111,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
     case 2:
         actor_08->SetGraphic_52A380(((T542B80Master*)actor_08->master_08)->task_18);
         return;

@@ -220,13 +220,13 @@ char C_vt628A9C::Update_5464C0()
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
             }
-            ((C_vt627094*)actor_08)->SetType_408010((C_vt621200*)(((T5464C0Res*)((C_vt627094*)actor_08)->owner_0c->masters_74)->f1f4));
+            actor_08->SetType_408010((C_vt621200*)(((T5464C0Res*)((C_vt627094*)actor_08)->owner_0c->masters_74)->f1f4));
         }
         break;
     case 1:
         return 1;
     case 13:
-        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

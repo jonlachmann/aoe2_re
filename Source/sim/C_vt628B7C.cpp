@@ -321,7 +321,7 @@ char C_vt628B7C::Finish_546CC0()
         if (id != -1)
             t = ((T546CC0Obj*)u->owner_0c->world_8c->GetObject_5EA420(id));
         if (t == (T546CC0Obj*)actor_08) {
-            if (((T546CC0Obj*)actor_08)->Count_218() < 10) {
+            if (actor_08->Get_52C6A0() < 10) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }

@@ -298,7 +298,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
                 x = field_40;
                 if (!(x < 0.0f)) {
                     if (actor_08->attribute_amount_held_44 > 0.0f) {
-                        actor_08->attribute_amount_held_44 = ((C_vt61CE24*)target2_14)->Get_41A0A0(x, y, ((C_vt620C7C*)actor_08->master_08)->work_rate_104, ((C_vt620C7C*)actor_08->master_08)->speed);
+                        actor_08->attribute_amount_held_44 = target2_14->Get_41A0A0(x, y, ((C_vt620C7C*)actor_08->master_08)->work_rate_104, ((C_vt620C7C*)actor_08->master_08)->speed);
                         actor_08->attribute_type_held_4c = 3;
                     }
                     return;

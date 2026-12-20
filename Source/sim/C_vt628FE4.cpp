@@ -450,7 +450,7 @@ char C_vt628FE4::Update_549B20()
         t->AddAttr_8C(-amt, 1, 0);
         actor_08->attribute_type_held_4c = target_10->attribute_type_held_4c;
         if (target_10->attribute_amount_held_44 <= 0.0f)
-            ((T628FE4Obj*)target_10)->V_74();
+            target_10->ZeroHp_74();
         ((T628FE4Obj*)actor_08)->AddAttr_8C(gain, 1, 0);
         if (fabs(actor_08->attribute_amount_held_44 - lim) < 0.5
             || (target_10->attribute_amount_held_44 <= 0.0f
