@@ -1438,7 +1438,7 @@ void C_view::SetPos_5D3B30(int x, int y, int w, int h)
         g_66db7c->SetHotRect_48A890(x, y, x + w, y + h);
         g_66db7c->SetHotRectOn_48A840(1);
     }
-    ((ViewVt*)this)->SetRedraw_20(2);
+    this->SetRedraw_20(2);
 }
 
 // 0x5D3CC0 — destroy the cached back buffer (+0x338).
@@ -1547,7 +1547,7 @@ void C_view::SetWorld_5D40C0(ViewWorld* w)
     this->world = w;
     this->last_x = -9999.0f;
     this->last_y = -9999.0f;
-    ((ViewVt*)this)->SetRedraw_20(2);
+    this->SetRedraw_20(2);
 }
 
 // 0x5D40F0 — move the highlighted map rect: clear the old one, mark the new
@@ -1563,7 +1563,7 @@ void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
     this->map_bottom_154 = y1;
     if (this->map && g_6645c4->field_1DC != 0x15)
         this->map->Fill_47C740(x0, y0, x1, y1, 0x10);
-    ((ViewVt*)this)->SetRedraw_20(1);
+    this->SetRedraw_20(1);
 }
 
 // 0x5D4190 — the +0x148 map rect clamped into the map (0 when unset, all -1);
@@ -1778,9 +1778,9 @@ void C_view::Draw_5D46C0()
 
     g_77222c = 0;
     if (this->table_108 == 0) {
-        ((ViewVt*)this)->BeginDraw_28(0);
+        this->BeginDraw_28(0);
         this->render_area->Fill_460180(&this->render_rect, this->bg_color);
-        ((ViewVt*)this)->EndDraw_2c();
+        this->EndDraw_2c();
         return;
     }
 
@@ -1796,7 +1796,7 @@ void C_view::Draw_5D46C0()
     this->dirty2 = 0;
     this->dirty1 = 0;
     this->Sub_5D4DC0();
-    ((ViewVt*)this)->BeginDraw_28(0);
+    this->BeginDraw_28(0);
 
     if (this->scroll_cache_ok_146 == 1 &&
         (this->start_tx != old_tx || this->start_ty != old_ty ||
@@ -2007,7 +2007,7 @@ void C_view::Draw_5D46C0()
     }
     this->DrawView_5D5050(10, this->back);
     this->scroll_cache_ok_146 = 1;
-    ((ViewVt*)this)->EndDraw_2c();
+    this->EndDraw_2c();
     g_772228++;
 }
 
@@ -2458,7 +2458,7 @@ MATCH_FUNC(0x5D5C70)
 char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
 {
     int any = 0;
-    int count = ((ViewVt*)this)->Collect_118(x0, y0, x1, y1, 10, 0x14, world->f9c, a1, 1);
+    int count = this->Collect_118(x0, y0, x1, y1, 10, 0x14, world->f9c, a1, 1);
     int first = 1;
     int i;
     ViewObject* obj;
@@ -2483,7 +2483,7 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
     if (any)
         return 1;
     int r = VIEW_MIN(VIEW_MIN(x1 - x0, y1 - y0), 50);
-    count = ((ViewVt*)this)->Collect_114((x1 - x0) / 2 + x0, (y1 - y0) / 2 + y0, 10, 0x14, r, 4, 1);
+    count = this->Collect_114((x1 - x0) / 2 + x0, (y1 - y0) / 2 + y0, 10, 0x14, r, 4, 1);
     if (count != 0) {
         ViewObject* best = 0;
         int best_score = 0;
@@ -2493,10 +2493,10 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
             obj = table_108->objs[g_771f08[i].id];
             if (obj == 0 || obj->f48 >= 7 || obj->f8->interaction_mode_95 < 2)
                 continue;
-            if (map->f8ecd == 0 && ((ViewVt*)this)->IsLocal_f4(obj) == 0 &&
+            if (map->f8ecd == 0 && this->IsLocal_f4(obj) == 0 &&
                 world->vis->Get_5DDB50((int)obj->f38, (int)obj->f3c) != 0xf)
                 continue;
-            int s = ((ViewVt*)this)->Score_f8(obj, g_771f08[i].level);
+            int s = this->Score_f8(obj, g_771f08[i].level);
             if (obj->owner_0c == world)
                 s += 5;
             if (s > best_score) {
@@ -3988,9 +3988,9 @@ int C_view::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
         Pick_5D5BD0(0x28, 0, x, y, &pick, 0);
         drag_tx_308 = (int)pick.x;
         drag_ty_30c = (int)pick.y;
-        if (!((ViewVt*)this)->Click_108(x, y, x, y, 1))
+        if (!this->Click_108(x, y, x, y, 1))
             return 0;
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
     }
     int result = 0;
     drag_16c = action;
@@ -4005,11 +4005,11 @@ int C_view::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
     if (drag_16c == 2) {
         if ((!a5 && !a4) || (world->sel_1a4 && world->sel_1a4->M_52C040()))
             world->Unsel_4AD800();
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
     }
     if ((drag_16c == 6 || drag_16c == 8) && Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
         world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
         result = 1;
     }
     return result;
@@ -4093,10 +4093,10 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         drag_x_170 = x;
         drag_y_174 = y;
         Clip_4A1D80(&drag_x_170, &drag_y_174);
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
         return 0;
     case 6:
-        if (((ViewVt*)this)->Contains_cc(x, y) &&
+        if (this->Contains_cc(x, y) &&
             Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33)
             world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
         drag_x_170 = x;
@@ -4122,12 +4122,12 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             SetCursorPos(pt.x, pt.y);
             drag_x_170 = mouse_x_c8;
             drag_y_174 = mouse_y_cc;
-            ((ViewVt*)this)->SetRedraw_20(1);
+            this->SetRedraw_20(1);
             return 1;
         } else {
             drag_x_170 = x;
             drag_y_174 = y;
-            ((ViewVt*)this)->SetRedraw_20(1);
+            this->SetRedraw_20(1);
             return 1;
         }
     case 8:
@@ -4210,23 +4210,23 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
                 else
                     ok = 1;
                 if (!ok)
-                    ((ViewVt*)this)->SetRedraw_20(2);
+                    this->SetRedraw_20(2);
                 else
-                    ((ViewVt*)this)->SetRedraw_20(1);
+                    this->SetRedraw_20(1);
             }
         } else if (m == 9) {
-            ((ViewVt*)this)->Click_108(ox, oy, x, y, 2);
-            ((ViewVt*)this)->SetRedraw_20(1);
+            this->Click_108(ox, oy, x, y, 2);
+            this->SetRedraw_20(1);
         }
         if (vx == world->view_x && vy == world->view_y)
             return 0;
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
         return 1;
     }
     }
     if (vx == world->view_x && vy == world->view_y)
         return 0;
-    ((ViewVt*)this)->SetRedraw_20(1);
+    this->SetRedraw_20(1);
     return 1;
 }
 #endif
@@ -4257,7 +4257,7 @@ void C_view::MouseUp_5DAE90()
             y1 = drag_y_174;
         }
         Select_5D5C70(4, x0, y0, x1, y1);
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
         break;
     }
     case 1:
@@ -4272,8 +4272,8 @@ void C_view::MouseUp_5DAE90()
         break;
     }
     case 9:
-        ((ViewVt*)this)->Click_108(mouse_x_c8, mouse_y_cc, mouse_x_c8, mouse_y_cc, 0);
-        ((ViewVt*)this)->SetRedraw_20(1);
+        this->Click_108(mouse_x_c8, mouse_y_cc, mouse_x_c8, mouse_y_cc, 0);
+        this->SetRedraw_20(1);
         break;
     }
     unsigned char m = drag_16c;
@@ -4312,7 +4312,7 @@ int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
             ((ViewMapVt*)map)->Cliff_20(drag_tx_308, drag_ty_30c, tx, ty, 0, 1);
         else
             ((ViewMapVt*)map)->Cliff_20(drag_tx_308, drag_ty_30c, tx, ty, 0, 0);
-        ((ViewVt*)this)->SetRedraw_20(2);
+        this->SetRedraw_20(2);
         break;
     case 22:
         if (down)
@@ -4329,7 +4329,7 @@ int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
 MATCH_FUNC(0x5DB170)
 int C_view::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8)
 {
-    if (!((ViewVt*)this)->Contains_cc(x, y))
+    if (!this->Contains_cc(x, y))
         return 0;
     if (this->f360) {
         *a3 = this->highlight_id_354;
@@ -5037,9 +5037,9 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
     out->obj = 0;
     out->f10 = 0;
     if (level == 0)
-        count = ((ViewVt*)this)->Collect_114(x, y, 0, 0x28, 0xf, 4, 1);
+        count = this->Collect_114(x, y, 0, 0x28, 0xf, 4, 1);
     else
-        count = ((ViewVt*)this)->Collect_114(x, y, 10, 0x1e, 0xf, 4, 1);
+        count = this->Collect_114(x, y, 10, 0x1e, 0xf, 4, 1);
     if (count == 0)
         return 0x32;
 
@@ -5076,9 +5076,9 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
             if (list[i].id >= 0 && (obj = this->table_108->objs[list[i].id]) != 0 &&
                 obj->f48 < 7 && obj->f8->interaction_mode_95 >= level) {
                 if (any != 0 || this->map->f8ecd != 0 ||
-                    ((ViewVt*)this)->IsLocal_f4(obj) != 0 ||
+                    this->IsLocal_f4(obj) != 0 ||
                     ((ViewObjVt*)obj)->Kind_fc(this->world) == 0xf) {
-                    int s = ((ViewVt*)this)->Score_f8(obj, list[i].level);
+                    int s = this->Score_f8(obj, list[i].level);
                     scores[i] = s;
                     if (s > best_score) {
                         bx = list[i].s8 + this->clip_left;
@@ -5103,9 +5103,9 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         for (i = 0; i < count; i++) {
             if (list[i].id >= 0 && (obj = this->table_108->objs[list[i].id]) != 0 &&
                 obj->f48 < 7 && obj->f8->interaction_mode_95 >= level &&
-                ((ViewVt*)this)->Score_f8(obj, list[i].level) > 0) {
+                this->Score_f8(obj, list[i].level) > 0) {
                 if (any != 0 || this->map->f8ecd != 0 ||
-                    ((ViewVt*)this)->IsLocal_f4(obj) != 0 ||
+                    this->IsLocal_f4(obj) != 0 ||
                     ((ViewObjVt*)obj)->Kind_fc(this->world) == 0xf) {
                     if (obj == sel) {
                         found = 1;

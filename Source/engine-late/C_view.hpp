@@ -440,9 +440,9 @@ struct ViewObjVt {
 
 
 class C_cluster_47DA00;
-class C_view {
+class C_view : public ViewVt {     // the 0x62CC3C slots (ViewVt above)
 public:
-    char pad_0[0xC];
+    char pad_4[0x8];
     int f_c;  // +0xC
     char pad_10[0x4];
     int pnl_wid;                  // +0x14
