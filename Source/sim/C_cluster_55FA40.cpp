@@ -3252,6 +3252,11 @@ int C_cluster_55FA40::Sum_5625F0(int i)
 // Sweep 2 (no change): next defined at the loop-body top, `nd && i < n`,
 // `n <= 0`, total_14 += e->len_c, cur = nd; nd = next; free(cur).
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// 2026-12-20 cleaned-types wave: 27 -> 23 with `fl` (the open-byte compare sits before the
+// f4/count stores in the original) and one `len` load for len_c/last_10/total_14 (the original
+// loads +0 once). Left: n (ralog prio 64, ebp) is spilled in the loop and ebp goes to next and the
+// x1_10 CSE temp; the original keeps n in ebp, re-reads x1_10 and does `add [esi+0x14], edx`.
+// Tried x1 >= x0, cur/next swap, s->count_4 bound, s->entries_28[i], an x0 local: 25-86.
 WIP_FUNC(0x562620)
 void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
 {
@@ -3278,13 +3283,15 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
     PathNode55FA40* nd = h->first_4;
     for (int i = 0; i < n && nd; i++) {
         Entry55FA40* e = &slots_f20[k].entries_28[i];
+        int fl = nd->open_4 == 0;
         e->f4 = -1;
         e->count_8 = 0;
-        e->flag_0 = nd->open_4 == 0;
-        e->len_c = nd->len_0;
-        e->last_10 = nd->len_0;
+        e->flag_0 = fl;
+        int len = nd->len_0;
+        e->len_c = len;
+        e->last_10 = len;
         e->last_14 = 0;
-        s->total_14 += nd->len_0;
+        s->total_14 += len;
         if (e->len_c > 3 && e->flag_0 == 0)
             s->f_c++;
         if (nd->x0_8 <= nd->x1_10) {
