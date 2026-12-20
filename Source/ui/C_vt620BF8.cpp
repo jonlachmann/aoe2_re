@@ -4,8 +4,8 @@
 
 extern int Hook_5F8F60(int size);
 extern void __cdecl sub_5F90B0(void* p);
-void __cdecl sub_4BE980(int fd, char* buf, int n);
-void __cdecl sub_4BEBD0(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x473410 — constructor: store the row width and count, clear +0xC/+0x10,
 // allocate width*count bytes for +0x14, fill that buffer with the low byte of
@@ -80,11 +80,11 @@ int C_vt620BF8::Fill_473500(int value)
 MATCH_FUNC(0x473540)
 void C_vt620BF8::Save_473540(int fd)
 {
-    sub_4BEBD0(fd, (char*)&row_width_4, 4);
-    sub_4BEBD0(fd, (char*)&rows_8, 4);
-    sub_4BEBD0(fd, (char*)&origin_x_c, 4);
-    sub_4BEBD0(fd, (char*)&origin_y_10, 4);
-    sub_4BEBD0(fd, (char*)&decay_max_24, 1);
+    sub_4BEBD0(fd, &row_width_4, 4);
+    sub_4BEBD0(fd, &rows_8, 4);
+    sub_4BEBD0(fd, &origin_x_c, 4);
+    sub_4BEBD0(fd, &origin_y_10, 4);
+    sub_4BEBD0(fd, &decay_max_24, 1);
     for (int y = 0; y < rows_8; y++)
         for (int x = 0; x < row_width_4; x++)
             sub_4BEBD0(fd, row_ptrs_18[y] + x, 1);
@@ -95,11 +95,11 @@ MATCH_FUNC(0x4735E0)
 void C_vt620BF8::Load_4735E0(int fd)
 {
     char c;
-    sub_4BE980(fd, (char*)&row_width_4, 4);
-    sub_4BE980(fd, (char*)&rows_8, 4);
-    sub_4BE980(fd, (char*)&origin_x_c, 4);
-    sub_4BE980(fd, (char*)&origin_y_10, 4);
-    sub_4BE980(fd, (char*)&decay_max_24, 1);
+    sub_4BE980(fd, &row_width_4, 4);
+    sub_4BE980(fd, &rows_8, 4);
+    sub_4BE980(fd, &origin_x_c, 4);
+    sub_4BE980(fd, &origin_y_10, 4);
+    sub_4BE980(fd, &decay_max_24, 1);
     for (int y = 0; y < rows_8; y++)
         for (int x = 0; x < row_width_4; x++) {
             sub_4BE980(fd, &c, 1);

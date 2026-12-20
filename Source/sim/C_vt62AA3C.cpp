@@ -24,7 +24,7 @@ void C_vt62AA3C::Dtor_58A150()
 // read the short count, then per entry a short kind, build the record
 // through slot 0 (0x58A350) and let it load itself (0x589B70).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 extern int __cdecl sub_5F8FF0(int n, int size);
@@ -34,12 +34,12 @@ void C_vt62AA3C::Load_58A160(int fd, void** a, void** b)
 {
     if (recs_04)
         Free_58A2F0();
-    sub_4BE980(fd, (char*)&count_08, 2);
+    sub_4BE980(fd, &count_08, 2);
     if (count_08 > 0) {
         recs_04 = (S589AF0**)sub_5F8FF0(count_08, 4);
         for (short i = 0; i < count_08; i++) {
             int kind;
-            sub_4BE980(fd, (char*)&kind, 2);
+            sub_4BE980(fd, &kind, 2);
             recs_04[i] = Make_00(kind, i);
             recs_04[i]->Load_589B70(fd, a, b);
         }

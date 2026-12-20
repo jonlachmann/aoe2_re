@@ -88,7 +88,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* 
 extern long __cdecl time_5FD3A5(long* t);
 extern void* __cdecl localtime_5FD245(long* t);
 extern char* __cdecl asctime_5FD16F(void* tm);
-void __cdecl sub_4BEBD0(int fd, char* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
@@ -368,7 +368,7 @@ char C_vt62C9CC::LoadEntry_5C8D40(int fd, short id, char flag)
     return C_vt62D238::LoadEntry_030(fd, id, flag);
 }
 
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int g_64d4c0;
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
@@ -431,13 +431,13 @@ void C_vt62C9CC::Load_5C8FF0(int fd, int a2, int a3)
 #ifndef MATCHED_NATIVE
     C_vt62D238::Load_05c(fd, a2, a3);
     obj_1f4 = new T5C8FF0Obj(fd, this);
-    sub_4BE980(fd, (char*)&file_26c[0], 4);
-    sub_4BE980(fd, (char*)&file_26c[1], 4);
-    sub_4BE980(fd, (char*)&file_26c[2], 4);
-    sub_4BE980(fd, (char*)&file_26c[3], 4);
-    sub_4BE980(fd, (char*)&file_26c[4], 4);
-    sub_4BE980(fd, (char*)&file_26c[5], 4);
-    sub_4BE980(fd, (char*)&file_26c[6], 4);
+    sub_4BE980(fd, &file_26c[0], 4);
+    sub_4BE980(fd, &file_26c[1], 4);
+    sub_4BE980(fd, &file_26c[2], 4);
+    sub_4BE980(fd, &file_26c[3], 4);
+    sub_4BE980(fd, &file_26c[4], 4);
+    sub_4BE980(fd, &file_26c[5], 4);
+    sub_4BE980(fd, &file_26c[6], 4);
     field_238[8] = 0;
     obj_29c = new T5C8FF0Obj29C(fd, 0);
     field_200 = 0;
@@ -492,13 +492,13 @@ void C_vt62C9CC::Save_5C9230(int fd)
 #ifndef MATCHED_NATIVE
     C_vt62D238::Save_5E7060(fd);
     obj_1f4->Save_58FB0F(fd);
-    sub_4BEBD0(fd, (char*)&file_26c[0], 4);
-    sub_4BEBD0(fd, (char*)&file_26c[1], 4);
-    sub_4BEBD0(fd, (char*)&file_26c[2], 4);
-    sub_4BEBD0(fd, (char*)&file_26c[3], 4);
-    sub_4BEBD0(fd, (char*)&file_26c[4], 4);
-    sub_4BEBD0(fd, (char*)&file_26c[5], 4);
-    sub_4BEBD0(fd, (char*)&file_26c[6], 4);
+    sub_4BEBD0(fd, &file_26c[0], 4);
+    sub_4BEBD0(fd, &file_26c[1], 4);
+    sub_4BEBD0(fd, &file_26c[2], 4);
+    sub_4BEBD0(fd, &file_26c[3], 4);
+    sub_4BEBD0(fd, &file_26c[4], 4);
+    sub_4BEBD0(fd, &file_26c[5], 4);
+    sub_4BEBD0(fd, &file_26c[6], 4);
     obj_29c->Save_593590(fd);
 #endif
 }
@@ -522,41 +522,41 @@ void C_vt62C9CC::Save_5C92D0(int fd, int a2)
     char b;
     if (script_1f8)
         has = 1;
-    sub_4BEBD0(fd, (char*)&has, 4);
+    sub_4BEBD0(fd, &has, 4);
     if (has) {
         ((T5C92D0Script*)script_1f8)->Save_40EB90(fd);
         ((T5C92D0Script2*)script_1fc)->Save_55A460(fd);
     }
     C_vt62D238::Save_5E6A70(fd, a2);
-    sub_4BEBD0(fd, (char*)&field_200, 4);
-    sub_4BEBD0(fd, (char*)&field_204, 4);
-    sub_4BEBD0(fd, (char*)&field_208, 4);
-    sub_4BEBD0(fd, (char*)&field_20c, 1);
-    sub_4BEBD0(fd, (char*)&field_210, 4);
-    sub_4BEBD0(fd, (char*)&field_214, 1);
-    sub_4BEBD0(fd, (char*)&field_215, 1);
-    sub_4BEBD0(fd, (char*)&field_216, 1);
-    sub_4BEBD0(fd, (char*)&rate_218[0], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[1], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[2], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[3], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[4], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[5], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[6], 4);
-    sub_4BEBD0(fd, (char*)&rate_218[7], 4);
-    sub_4BEBD0(fd, (char*)&field_238[0], 4);
-    sub_4BEBD0(fd, (char*)&field_238[1], 4);
-    sub_4BEBD0(fd, (char*)&field_238[2], 4);
-    sub_4BEBD0(fd, (char*)&field_238[3], 4);
-    sub_4BEBD0(fd, (char*)&field_238[4], 4);
-    sub_4BEBD0(fd, (char*)&field_238[5], 4);
-    sub_4BEBD0(fd, (char*)&field_238[6], 4);
-    sub_4BEBD0(fd, (char*)&field_238[7], 4);
-    sub_4BEBD0(fd, (char*)&field_238[8], 4);
-    sub_4BEBD0(fd, (char*)&field_25c[0], 4);
-    sub_4BEBD0(fd, (char*)&field_25c[1], 4);
-    sub_4BEBD0(fd, (char*)&field_25c[2], 4);
-    sub_4BEBD0(fd, (char*)&field_25c[3], 4);
+    sub_4BEBD0(fd, &field_200, 4);
+    sub_4BEBD0(fd, &field_204, 4);
+    sub_4BEBD0(fd, &field_208, 4);
+    sub_4BEBD0(fd, &field_20c, 1);
+    sub_4BEBD0(fd, &field_210, 4);
+    sub_4BEBD0(fd, &field_214, 1);
+    sub_4BEBD0(fd, &field_215, 1);
+    sub_4BEBD0(fd, &field_216, 1);
+    sub_4BEBD0(fd, &rate_218[0], 4);
+    sub_4BEBD0(fd, &rate_218[1], 4);
+    sub_4BEBD0(fd, &rate_218[2], 4);
+    sub_4BEBD0(fd, &rate_218[3], 4);
+    sub_4BEBD0(fd, &rate_218[4], 4);
+    sub_4BEBD0(fd, &rate_218[5], 4);
+    sub_4BEBD0(fd, &rate_218[6], 4);
+    sub_4BEBD0(fd, &rate_218[7], 4);
+    sub_4BEBD0(fd, &field_238[0], 4);
+    sub_4BEBD0(fd, &field_238[1], 4);
+    sub_4BEBD0(fd, &field_238[2], 4);
+    sub_4BEBD0(fd, &field_238[3], 4);
+    sub_4BEBD0(fd, &field_238[4], 4);
+    sub_4BEBD0(fd, &field_238[5], 4);
+    sub_4BEBD0(fd, &field_238[6], 4);
+    sub_4BEBD0(fd, &field_238[7], 4);
+    sub_4BEBD0(fd, &field_238[8], 4);
+    sub_4BEBD0(fd, &field_25c[0], 4);
+    sub_4BEBD0(fd, &field_25c[1], 4);
+    sub_4BEBD0(fd, &field_25c[2], 4);
+    sub_4BEBD0(fd, &field_25c[3], 4);
     b = g_6645c4->Get_5BB140();
     sub_4BEBD0(fd, &b, 1);
     b = g_6645c4->Get_5BB150();
@@ -569,13 +569,13 @@ void C_vt62C9CC::Save_5C92D0(int fd, int a2)
     for (int i = 0; i < 9; i++)
         sub_4BEBD0(fd, &flags_28b[i], 1);
     v1 = g_6645c4->Get_5BAD50();
-    sub_4BEBD0(fd, (char*)&v1, 4);
+    sub_4BEBD0(fd, &v1, 4);
     v2 = g_6645c4->Get9B1_421830();
-    sub_4BEBD0(fd, (char*)&v2, 4);
+    sub_4BEBD0(fd, &v2, 4);
     v3 = g_6645c4->Get_5BAD70();
-    sub_4BEBD0(fd, (char*)&v3, 4);
+    sub_4BEBD0(fd, &v3, 4);
     v4 = g_6645c4->Get_5BB160();
-    sub_4BEBD0(fd, (char*)&v4, 4);
+    sub_4BEBD0(fd, &v4, 4);
 #endif
 }
 
@@ -968,7 +968,7 @@ char C_vt62C9CC::LoadGame_5CA230(int fd, int full)
     obj_2a0 = (T5CA7E0Obj2A0*)new T5CA230Obj2A0();
     for (i = 0; i < 9; i++)
         g_6645c4->Clear_422240(i);
-    sub_4BE980(fd, (char*)&has, 4);
+    sub_4BE980(fd, &has, 4);
     if (has) {
         script_1f8 = (T40E8D0*)new T5CA230Script(fd);
         script_1fc = (T55A110*)new T5CA230Script2(fd, this, script_1f8);
@@ -979,40 +979,40 @@ char C_vt62C9CC::LoadGame_5CA230(int fd, int full)
     }
     if (!C_vt62D238::LoadGame_5E48C0(fd, full))
         return 0;
-    sub_4BE980(fd, (char*)&field_200, 4);
-    sub_4BE980(fd, (char*)&field_204, 4);
-    sub_4BE980(fd, (char*)&field_208, 4);
-    sub_4BE980(fd, (char*)&field_20c, 1);
-    sub_4BE980(fd, (char*)&field_210, 4);
-    sub_4BE980(fd, (char*)&field_214, 1);
-    sub_4BE980(fd, (char*)&field_215, 1);
-    sub_4BE980(fd, (char*)&field_216, 1);
-    sub_4BE980(fd, (char*)&rate_218[0], 4);
-    sub_4BE980(fd, (char*)&rate_218[1], 4);
-    sub_4BE980(fd, (char*)&rate_218[2], 4);
-    sub_4BE980(fd, (char*)&rate_218[3], 4);
-    sub_4BE980(fd, (char*)&rate_218[4], 4);
-    sub_4BE980(fd, (char*)&rate_218[5], 4);
-    sub_4BE980(fd, (char*)&rate_218[6], 4);
-    sub_4BE980(fd, (char*)&rate_218[7], 4);
-    sub_4BE980(fd, (char*)&field_238[0], 4);
-    sub_4BE980(fd, (char*)&field_238[1], 4);
-    sub_4BE980(fd, (char*)&field_238[2], 4);
-    sub_4BE980(fd, (char*)&field_238[3], 4);
-    sub_4BE980(fd, (char*)&field_238[4], 4);
-    sub_4BE980(fd, (char*)&field_238[5], 4);
-    sub_4BE980(fd, (char*)&field_238[6], 4);
-    sub_4BE980(fd, (char*)&field_238[7], 4);
-    sub_4BE980(fd, (char*)&field_238[8], 4);
-    sub_4BE980(fd, (char*)&field_25c[0], 4);
-    sub_4BE980(fd, (char*)&field_25c[1], 4);
-    sub_4BE980(fd, (char*)&field_25c[2], 4);
-    sub_4BE980(fd, (char*)&field_25c[3], 4);
+    sub_4BE980(fd, &field_200, 4);
+    sub_4BE980(fd, &field_204, 4);
+    sub_4BE980(fd, &field_208, 4);
+    sub_4BE980(fd, &field_20c, 1);
+    sub_4BE980(fd, &field_210, 4);
+    sub_4BE980(fd, &field_214, 1);
+    sub_4BE980(fd, &field_215, 1);
+    sub_4BE980(fd, &field_216, 1);
+    sub_4BE980(fd, &rate_218[0], 4);
+    sub_4BE980(fd, &rate_218[1], 4);
+    sub_4BE980(fd, &rate_218[2], 4);
+    sub_4BE980(fd, &rate_218[3], 4);
+    sub_4BE980(fd, &rate_218[4], 4);
+    sub_4BE980(fd, &rate_218[5], 4);
+    sub_4BE980(fd, &rate_218[6], 4);
+    sub_4BE980(fd, &rate_218[7], 4);
+    sub_4BE980(fd, &field_238[0], 4);
+    sub_4BE980(fd, &field_238[1], 4);
+    sub_4BE980(fd, &field_238[2], 4);
+    sub_4BE980(fd, &field_238[3], 4);
+    sub_4BE980(fd, &field_238[4], 4);
+    sub_4BE980(fd, &field_238[5], 4);
+    sub_4BE980(fd, &field_238[6], 4);
+    sub_4BE980(fd, &field_238[7], 4);
+    sub_4BE980(fd, &field_238[8], 4);
+    sub_4BE980(fd, &field_25c[0], 4);
+    sub_4BE980(fd, &field_25c[1], 4);
+    sub_4BE980(fd, &field_25c[2], 4);
+    sub_4BE980(fd, &field_25c[3], 4);
     if (g_6611fc >= 10.52f) {
         int v;
-        sub_4BE980(fd, (char*)&v, 1);
+        sub_4BE980(fd, &v, 1);
         g_6645c4->SetByte_5BB1E0(v);
-        sub_4BE980(fd, (char*)&v, 1);
+        sub_4BE980(fd, &v, 1);
         g_6645c4->SetByte_5BB1F0(v);
     }
     if (g_6611fc >= 11.23f) {
@@ -1042,9 +1042,9 @@ char C_vt62C9CC::LoadGame_5CA230(int fd, int full)
     if (g_6611fc >= 11.46f) {
         int v;
         int w;
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         g_6645c4->SetInt_5BAD60(v);
-        sub_4BE980(fd, (char*)&w, 4);
+        sub_4BE980(fd, &w, 4);
         ((T5CA230App*)g_6645c4)->Set9B1_421B70(w);
     } else {
         g_6645c4->SetInt_5BAD60(((T5CA230Map*)map_34)->b8ecd);
@@ -1052,12 +1052,12 @@ char C_vt62C9CC::LoadGame_5CA230(int fd, int full)
     }
     if (g_6611fc >= 11.47f) {
         int v;
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         g_6645c4->M_5BAD80(v);
     }
     if (g_6611fc >= 11.5f) {
         int b;
-        sub_4BE980(fd, (char*)&b, 4);
+        sub_4BE980(fd, &b, 4);
         g_6645c4->SetByte_5BB200(b);
     }
     ((C_cluster_4873F0*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[83]);
@@ -2661,15 +2661,15 @@ void C_vt62C9CC::Save_5CE750(int fd, char* name)
     has = 1;
     if (!g_7715e4)
         has = 0;
-    sub_4BEBD0(fd, (char*)&has, 4);
-    sub_4BEBD0(fd, (char*)&failed, 4);
+    sub_4BEBD0(fd, &has, 4);
+    sub_4BEBD0(fd, &failed, 4);
     if (failed)
-        sub_4BEBD0(fd, (char*)&buf, 0x18c);
+        sub_4BEBD0(fd, &buf, 0x18c);
     if (has) {
-        sub_4BEBD0(fd, (char*)&g_7715e4, 4);
+        sub_4BEBD0(fd, &g_7715e4, 4);
         for (i = 0; i < g_7715e4; i++) {
             int len = strlen(g_7715e0[i]) + 1;
-            sub_4BEBD0(fd, (char*)&len, 4);
+            sub_4BEBD0(fd, &len, 4);
             sub_4BEBD0(fd, g_7715e0[i], len);
             sprintf_5FCE14(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, g_7715e0[i]);
             void* f = fopen_5FCE01(path, "rb");
@@ -2685,13 +2685,13 @@ void C_vt62C9CC::Save_5CE750(int fd, char* name)
                 char* data = (char*)malloc_5F8F80(size);
                 if (data) {
                     size = fread_5FFD23(data, 1, size, f);
-                    sub_4BEBD0(fd, (char*)&size, 4);
+                    sub_4BEBD0(fd, &size, 4);
                     if (size > 0)
                         sub_4BEBD0(fd, data, size);
                     free_5F90B0(data);
                 }
             } else
-                sub_4BEBD0(fd, (char*)&size, 4);
+                sub_4BEBD0(fd, &size, 4);
             if (f)
                 fclose_5FCD00(f);
         }
@@ -2796,19 +2796,19 @@ void C_vt62C9CC::Load_5CEFB0(int fd, int a2, int ver)
     obj_298 = (TWorld298*)new TWorld298Load(fd, this);
     if (ver == g_65e2a8 || ver == g_65e2a0 || ver == g_65e298 || ver == g_65e290)
         goto done;
-    sub_4BE980(fd, (char*)&has, 4);
-    sub_4BE980(fd, (char*)&x2, 4);
+    sub_4BE980(fd, &has, 4);
+    sub_4BE980(fd, &x2, 4);
     if (x2)
         sub_4BE980(fd, buf, 0x18c);
     if (has) {
-        sub_4BE980(fd, (char*)&g_7715e4, 4);
+        sub_4BE980(fd, &g_7715e4, 4);
         for (int i = 0; i < g_7715e4; i++) {
             int size;
             char c;
             int len;
-            sub_4BE980(fd, (char*)&len, 4);
+            sub_4BE980(fd, &len, 4);
             sub_4BE980(fd, name, len);
-            sub_4BE980(fd, (char*)&size, 4);
+            sub_4BE980(fd, &size, 4);
             if (size > 0) {
                 char* data = (char*)malloc_5F8F80(size);
                 if (data) {

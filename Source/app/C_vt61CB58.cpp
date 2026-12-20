@@ -6,7 +6,7 @@
 #include "Function.hpp"
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
@@ -27,7 +27,7 @@ T_406230::T_406230(int fd, int a2) : BActApp(fd, a2, 1)
 {
     this->type_04 = 0x15;
     if (g_6611fc >= 9.41f)
-        sub_4BE980(fd, (char*)&this->field_40, 4);
+        sub_4BE980(fd, &this->field_40, 4);
     else
         this->field_40 = 120.0f;
 }

@@ -26,7 +26,7 @@ extern char g_vt_61CD2Cf;
 #ifndef MATCHED_NATIVE
 // 0x407360 — move-to-point action (type 1) load ctor: base 0x4095A0(fd, a2, 1)
 // and the +0x40 range.
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 class B407360 {
 public:
     B407360(int fd, int a2, int a3);  // 0x4095A0
@@ -44,7 +44,7 @@ MATCH_FUNC(0x407360)
 T_407360::T_407360(int fd, int a2) : B407360(fd, a2, 1)
 {
     this->type_04 = 1;
-    sub_4BE980(fd, (char*)&this->field_40, 4);
+    sub_4BE980(fd, &this->field_40, 4);
 }
 #endif
 MATCH_FUNC(0x4073D0)

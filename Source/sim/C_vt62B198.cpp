@@ -201,7 +201,7 @@ int C_vt62B198::Read_597FC0(void* f, int a2, int a3, int a4)
 // the template tbl[+0x12] when present, then read the entries, +0x17E, +0x194
 // and (version >= 11.49) the byte +0x198.
 extern float g_6611fc;
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x5981A0)
 int C_vt62B198::Load_5981A0(int fd, void** tbl, int a3, int a4)
 {
@@ -230,9 +230,9 @@ int C_vt62B198::Load_5981A0(int fd, void** tbl, int a3, int a4)
         f1b4 = src->f1b4;
     }
     for (int j = 0; j < 3; j++)
-        sub_4BE980(fd, (char*)&ent_16c[j], 6);
-    sub_4BE980(fd, (char*)&f17e, 2);
-    sub_4BE980(fd, (char*)&f194, 4);
+        sub_4BE980(fd, &ent_16c[j], 6);
+    sub_4BE980(fd, &f17e, 2);
+    sub_4BE980(fd, &f194, 4);
     if (g_6611fc >= 11.49f)
         sub_4BE980(fd, &f198, 1);
     return 1;

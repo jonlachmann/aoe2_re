@@ -3,7 +3,7 @@
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern float g_6611fc;
 
@@ -63,16 +63,16 @@ C_vt621E20* C_vt621E20::LoadCtor_497E90(int fd)
 {
     *(int*)this = 0x621e20;
     sub_4BE980(fd, name_04, 0x14);
-    sub_4BE980(fd, (char*)&attr_count_20, 2);
-    sub_4BE980(fd, (char*)&tech_tree_2a, 2);
+    sub_4BE980(fd, &attr_count_20, 2);
+    sub_4BE980(fd, &tech_tree_2a, 2);
     if (g_6611fc >= 10.38f)
-        sub_4BE980(fd, (char*)&team_bonus_2c, 2);
+        sub_4BE980(fd, &team_bonus_2c, 2);
     else
         team_bonus_2c = -1;
     if (attr_count_20 > 0)
     {
         attrs_24 = (float*)sub_5F8FF0(attr_count_20, 4);
-        sub_4BE980(fd, (char*)attrs_24, attr_count_20 * 4);
+        sub_4BE980(fd, attrs_24, attr_count_20 * 4);
     }
     else
         attrs_24 = 0;
@@ -112,8 +112,8 @@ void C_vt621E20::Clear_497F40()
 // 0x498060 — base object factory (vtable slot +0x08): builds the object for
 // `type` and stores it at objs_1c[idx]; unknown types store nothing.
 // Source case order sets the EH state numbers (0x0A..0x19 = states 0..6).
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
-extern void __cdecl sub_4BEBD0(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 
 // Object view for the +0x18 load slot.
@@ -151,14 +151,14 @@ public:
 MATCH_FUNC(0x497FC0)
 void C_vt621E20::Load_497FC0(int fd, int a2, int a3)
 {
-    sub_4BE980(fd, (char*)&count_18, 2);
+    sub_4BE980(fd, &count_18, 2);
     if (count_18 > 0) {
         objs_1c = (TObj498060**)sub_5F8FF0(count_18, 4);
-        sub_4BE980(fd, (char*)objs_1c, (short)count_18 << 2);
+        sub_4BE980(fd, objs_1c, (short)count_18 << 2);
         for (short i = 0; i < count_18; i++) {
             if (objs_1c[i] != 0) {
                 unsigned char type;
-                sub_4BE980(fd, (char*)&type, 1);
+                sub_4BE980(fd, &type, 1);
                 ((S621E20VT*)this)->Make_08(fd, type, a2, a3, i);
             }
         }
@@ -183,17 +183,17 @@ void C_vt621E20::SetCount_498320(short n)
 MATCH_FUNC(0x498630)
 void C_vt621E20::Load_498630(int fd)
 {
-    sub_4BEBD0(fd, (char*)&player_type_29, 1);
+    sub_4BEBD0(fd, &player_type_29, 1);
     sub_4BEBD0(fd, name_04, 0x14);
-    sub_4BEBD0(fd, (char*)&attr_count_20, 2);
-    sub_4BEBD0(fd, (char*)&tech_tree_2a, 2);
-    sub_4BEBD0(fd, (char*)&team_bonus_2c, 2);
+    sub_4BEBD0(fd, &attr_count_20, 2);
+    sub_4BEBD0(fd, &tech_tree_2a, 2);
+    sub_4BEBD0(fd, &team_bonus_2c, 2);
     if (attr_count_20 > 0)
-        sub_4BEBD0(fd, (char*)attrs_24, (short)attr_count_20 << 2);
-    sub_4BEBD0(fd, (char*)&icon_set_28, 1);
-    sub_4BEBD0(fd, (char*)&count_18, 2);
+        sub_4BEBD0(fd, attrs_24, (short)attr_count_20 << 2);
+    sub_4BEBD0(fd, &icon_set_28, 1);
+    sub_4BEBD0(fd, &count_18, 2);
     if (count_18 > 0) {
-        sub_4BEBD0(fd, (char*)objs_1c, (short)count_18 << 2);
+        sub_4BEBD0(fd, objs_1c, (short)count_18 << 2);
         for (short i = 0; i < count_18; i++) {
             TObj498060* o = objs_1c[i];
             if (o != 0)

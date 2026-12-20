@@ -477,9 +477,9 @@ int __cdecl sub_4BEBA0(void* buf, int n)
 // block (0x5ED91B); then copy from the 0x73FE34 output window, inflating the
 // next block each time the 0x10000-byte window is exhausted.
 MATCH_FUNC(0x4BE980)
-void __cdecl sub_4BE980(int fd, char* buf, int n)
+void __cdecl sub_4BE980(int fd, void* buf, int n)
 {
-    char* dst = buf;
+    char* dst = (char*)buf;
     if (g_6539ac == 0)
     {
         if (fd < 0 || fd != g_73fe1c)

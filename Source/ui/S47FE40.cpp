@@ -3,7 +3,7 @@
 #include "C_vt6213C0.hpp"
 #include "ui/C_vt6213C0.hpp"
 
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 #ifndef MATCHED_NATIVE
 // 0x47FE40 — load what 0x480180 saved: resize (0x47C270), rebuild the +0x8EEC
@@ -31,21 +31,21 @@ void C_vt6213C0::Load_47FE40(int fd)
     int h;
     int w;
     char b;
-    sub_4BE980(fd, (char*)&w, 4);
-    sub_4BE980(fd, (char*)&h, 4);
+    sub_4BE980(fd, &w, 4);
+    sub_4BE980(fd, &h, 4);
     this->Resize_47C270(w, h);
     delete (T8eec_47FE40*)sub_8eec;
     sub_8eec = (M6213Sub8eec*)new T8eec_47FE40(fd, this);
-    sub_4BE980(fd, &f8ecd, 1);
-    sub_4BE980(fd, &f8ece, 1);
+    sub_4BE980(fd, &all_visible_8ecd, 1);
+    sub_4BE980(fd, &no_fog_8ece, 1);
     if (g_6611fc >= 7.0f) {
         for (y = 0; y < height; y++) {
             M6213Tile* t = rows[y];
             for (x = 0; x < width; x++) {
                 if (g_6611fc < 10.8f) {
-                    sub_4BE980(fd, (char*)&t->f00, 2);
-                    sub_4BE980(fd, (char*)&t->f02, 2);
-                    sub_4BE980(fd, (char*)&t->shade, 1);
+                    sub_4BE980(fd, &t->f00, 2);
+                    sub_4BE980(fd, &t->f02, 2);
+                    sub_4BE980(fd, &t->shade, 1);
                 }
                 sub_4BE980(fd, &b, 1);
                 t->terrain = b;
@@ -77,7 +77,7 @@ void C_vt6213C0::Load_47FE40(int fd)
             }
         }
     } else {
-        sub_4BE980(fd, (char*)tiles_04, height * width * 0x1c);
+        sub_4BE980(fd, tiles_04, height * width * 0x1c);
         for (y = 0; y < height; y++) {
             for (x = 0; x < width; x++) {
                 rows[y][x].objCount = 0;

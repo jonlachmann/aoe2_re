@@ -9,7 +9,7 @@
 // slot blocks. version is compared (as a dword) against the "1.02"/"1.03"/
 // "1.04" tags at 0x652A64/0x652A5C/0x652A54; older data gets defaults.
 // sub_4BE980 = read(fd, buf, size), cdecl.
-extern int __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);

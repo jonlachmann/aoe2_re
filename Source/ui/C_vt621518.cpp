@@ -114,7 +114,7 @@ int C_vt621518::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 
 #ifndef MATCHED_NATIVE
 extern float g_6611fc;
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x487AA0)
 int C_vt621518::Load_487AA0(int fd, int a2)
 {
@@ -122,15 +122,15 @@ int C_vt621518::Load_487AA0(int fd, int a2)
     Load_4349F0(fd, a2);
     f4e = 0x3c;
     if (g_6611fc > 7.09f)
-        sub_4BE980(fd, (char*)&field_170, 4);
+        sub_4BE980(fd, &field_170, 4);
     else
         field_170 = (*(T487AA0MasterView **)&master_08)->f134;
     if (g_6611fc >= 10.37f)
-        sub_4BE980(fd, (char*)&target_178, 4);
+        sub_4BE980(fd, &target_178, 4);
     else
         target_178 = -1;
     if (g_6611fc >= 10.37f)
-        sub_4BE980(fd, (char*)&own_master_17c, 1);
+        sub_4BE980(fd, &own_master_17c, 1);
     else
         own_master_17c = 0;
     if (own_master_17c) {
@@ -154,7 +154,7 @@ void __cdecl sub_487BD0()
 // 0x487BE0 — save: base save 0x434B20, +0x170, the target id, the private-
 // master flag and, when set, the master record itself (its slot +0x18).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BEBD0(int fd, char* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class T487BE0Master {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -165,9 +165,9 @@ MATCH_FUNC(0x487BE0)
 void C_vt621518::Save_487BE0(int fd)
 {
     Save_434B20(fd);
-    sub_4BEBD0(fd, (char*)&field_170, 4);
-    sub_4BEBD0(fd, (char*)&target_178, 4);
-    sub_4BEBD0(fd, (char*)&own_master_17c, 1);
+    sub_4BEBD0(fd, &field_170, 4);
+    sub_4BEBD0(fd, &target_178, 4);
+    sub_4BEBD0(fd, &own_master_17c, 1);
     if (own_master_17c)
         (*(T487BE0Master **)&master_08)->Save_18(fd);
 }

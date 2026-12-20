@@ -2,7 +2,7 @@
 #include "ui/C_cluster_51FB60.hpp"
 #include "game/C_vt61E15C.hpp"
 
-void __cdecl sub_4BE980(int fd, char* buf, int n);   // read n bytes from fd
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 void* __cdecl sub_5F8FF0(int n, int size);            // calloc
 extern float g_6611fc;                                // data file version
 
@@ -54,35 +54,35 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, C_cluster_51FB60** sound
     field_24 = 0;
     sub_4BE980(fd, name_48, 0x15);
     sub_4BE980(fd, name_00, 0xd);
-    sub_4BE980(fd, (char*)&field_10, 4);
-    sub_4BE980(fd, (char*)&field_14, 1);
-    sub_4BE980(fd, (char*)&field_28, 1);
-    sub_4BE980(fd, (char*)&field_29, 1);
-    sub_4BE980(fd, (char*)&field_2a, 2);
-    sub_4BE980(fd, (char*)&field_2c, 1);
-    sub_4BE980(fd, (char*)&field_2e, 2);
-    sub_4BE980(fd, (char*)&field_30, 2);
-    sub_4BE980(fd, (char*)&field_32, 2);
-    sub_4BE980(fd, (char*)&field_34, 2);
-    sub_4BE980(fd, (char*)&count_36, 2);
-    sub_4BE980(fd, (char*)&idx, 2);
-    sub_4BE980(fd, (char*)&field_40, 1);
-    sub_4BE980(fd, (char*)&count_5e, 2);
-    sub_4BE980(fd, (char*)&count_60, 2);
-    sub_4BE980(fd, (char*)&field_64, 4);
-    sub_4BE980(fd, (char*)&field_68, 4);
-    sub_4BE980(fd, (char*)&field_6c, 4);
-    sub_4BE980(fd, (char*)&field_70, 1);
-    sub_4BE980(fd, (char*)&field_72, 2);
-    sub_4BE980(fd, (char*)&field_74, 1);
+    sub_4BE980(fd, &field_10, 4);
+    sub_4BE980(fd, &field_14, 1);
+    sub_4BE980(fd, &field_28, 1);
+    sub_4BE980(fd, &field_29, 1);
+    sub_4BE980(fd, &field_2a, 2);
+    sub_4BE980(fd, &field_2c, 1);
+    sub_4BE980(fd, &field_2e, 2);
+    sub_4BE980(fd, &field_30, 2);
+    sub_4BE980(fd, &field_32, 2);
+    sub_4BE980(fd, &field_34, 2);
+    sub_4BE980(fd, &count_36, 2);
+    sub_4BE980(fd, &idx, 2);
+    sub_4BE980(fd, &field_40, 1);
+    sub_4BE980(fd, &count_5e, 2);
+    sub_4BE980(fd, &count_60, 2);
+    sub_4BE980(fd, &field_64, 4);
+    sub_4BE980(fd, &field_68, 4);
+    sub_4BE980(fd, &field_6c, 4);
+    sub_4BE980(fd, &field_70, 1);
+    sub_4BE980(fd, &field_72, 2);
+    sub_4BE980(fd, &field_74, 1);
     if (g_6611fc >= 10.72f)
-        sub_4BE980(fd, (char*)&field_75, 1);
+        sub_4BE980(fd, &field_75, 1);
     else
         field_75 = 0;
     sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
         data_38 = sub_5F8FF0(count_36, 0x10);
-        sub_4BE980(fd, (char*)data_38, count_36 * 16);
+        sub_4BE980(fd, data_38, count_36 * 16);
     } else {
         data_38 = 0;
     }
@@ -91,8 +91,8 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, C_cluster_51FB60** sound
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {
                 short k;
-                sub_4BE980(fd, (char*)&ents_44[i].val[j], 2);
-                sub_4BE980(fd, (char*)&k, 2);
+                sub_4BE980(fd, &ents_44[i].val[j], 2);
+                sub_4BE980(fd, &k, 2);
                 ents_44[i].sound[j] = (k >= 0) ? sounds[k] : 0;
             }
         }

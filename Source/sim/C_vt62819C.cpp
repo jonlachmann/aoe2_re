@@ -9,7 +9,7 @@
 // 0x53D850 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x62819C, code 0x65; +0x40 is read from 10.47 saves on, else 0.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 class T53D850Action {
 public:

@@ -6,7 +6,7 @@
 #include "gfx/T463320.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
-extern int __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_499C40(int* slot, char* src);

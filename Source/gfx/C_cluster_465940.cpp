@@ -83,7 +83,7 @@ void TFormTable::Save_4659D0(int fd)
 
 // 0x465A20 — read count/+4, rebuild the table (0x465940, default 0x100
 // slots), read it back and the version-gated trailing dwords.
-extern int __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern float g_6611fc;                     // data file version
 MATCH_FUNC(0x465A20)
 void TFormTable::Load_465A20(int fd)

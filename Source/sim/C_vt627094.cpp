@@ -2852,11 +2852,11 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
         if (c == 0xf)
             vis = 1;
         else if (c == 0x80) {
-            if (!owner_0c->world_8c->map_34->f8ece)
+            if (!owner_0c->world_8c->map_34->no_fog_8ece)
                 vis = 1;
         } else if (c == 0) {
             C_vt6213C0* m = owner_0c->world_8c->map_34;
-            if (m->f8ecd && !m->f8ece)
+            if (m->all_visible_8ecd && !m->no_fog_8ece)
                 vis = 1;
         }
     }

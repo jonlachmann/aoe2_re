@@ -10,7 +10,7 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int g_66db74;
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
@@ -25,7 +25,7 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
 {
     *(int*)this = 0x6213c0;
     *(int*)((char*)this + 0x8eec) = 0;
-    sub_4BE980(fd, (char*)this, 0x9158);
+    sub_4BE980(fd, this, 0x9158);
     this->world_8ee8 = g_6645c4->world_41C;
     *(int*)((char*)this + 0x4) = 0;
     *(int*)((char*)this + 0x8ec4) = 0;
@@ -132,8 +132,8 @@ C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, 
     S8(0x8ec0) = 0;
     S8(0x8ec2) = 0;
     *((char*)this + 0x8ecc) = 0;
-    f8ecd = 0;
-    f8ece = 1;
+    all_visible_8ecd = 0;
+    no_fog_8ece = 1;
     for (i = 0; i < 32; i++) {
         trec[i].nObj_19c = 0;
         trec[i].dim_rows_c2 = 0;
@@ -801,19 +801,19 @@ void C_vt6213C0::Load_47D2C0(int fd)
         sub_5F90B0(ext_8ed8);
     pairs_8edc = 0;
     ext_8ed8 = 0;
-    sub_4BE980(fd, (char*)&nExt_8ed0, 4);
-    sub_4BE980(fd, (char*)&capExt_8ed4, 4);
+    sub_4BE980(fd, &nExt_8ed0, 4);
+    sub_4BE980(fd, &capExt_8ed4, 4);
     ext_8ed8 = (M6213Ext*)operator new(capExt_8ed4 * 4);
     pairs_8edc = (M6213Pair**)operator new(capExt_8ed4 * 4);
     if (nExt_8ed0 > 0) {
-        sub_4BE980(fd, (char*)ext_8ed8, nExt_8ed0 * 4);
+        sub_4BE980(fd, ext_8ed8, nExt_8ed0 * 4);
         for (int i = 0; i < nExt_8ed0; i++) {
-            sub_4BE980(fd, (char*)&n, 4);
+            sub_4BE980(fd, &n, 4);
             pairs_8edc[i] = (M6213Pair*)operator new(n * 8 + 16);
             M6213Pair* p = pairs_8edc[i];
             p[0].a = n;
             p[0].b = n + 1;
-            sub_4BE980(fd, (char*)&p[1], n * 8);
+            sub_4BE980(fd, &p[1], n * 8);
         }
     }
 }
@@ -900,8 +900,8 @@ MATCH_FUNC(0x47D8B0)
 void C_vt6213C0::LoadTiles_47D8B0(int fd, int unused)
 {
     int w, h;
-    sub_4BE980(fd, (char*)&w, 4);
-    sub_4BE980(fd, (char*)&h, 4);
+    sub_4BE980(fd, &w, 4);
+    sub_4BE980(fd, &h, 4);
     this->Resize_47C270(w, h);
     for (short y = 0; y < height; y++) {
         for (short x = 0; x < height; x++) {
@@ -1871,8 +1871,8 @@ void C_vt6213C0::Save_480180(int fd)
     sub_4BEBD0(fd, &width, 4);
     sub_4BEBD0(fd, &height, 4);
     sub_8eec->Save_5EC470(fd);
-    sub_4BEBD0(fd, &f8ecd, 1);
-    sub_4BEBD0(fd, &f8ece, 1);
+    sub_4BEBD0(fd, &all_visible_8ecd, 1);
+    sub_4BEBD0(fd, &no_fog_8ece, 1);
     if (g_6611fc >= 7.0f) {
         for (int y = 0; y < height; y++) {
             M6213Tile* t = rows[y];

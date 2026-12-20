@@ -2,7 +2,7 @@
 #include "sim/C_cluster_520720.hpp"
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);   // read n bytes from fd
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 void* __cdecl sub_5F8FF0(int n, int size);            // calloc
 
 // new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
@@ -52,18 +52,18 @@ MATCH_FUNC(0x51FB60)
 C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)
 {
 #ifndef MATCHED_NATIVE
-    sub_4BE980(fd, (char*)&id_0c, 2);
-    sub_4BE980(fd, (char*)&playDelay_00, 2);
-    sub_4BE980(fd, (char*)&count_02, 2);
-    sub_4BE980(fd, (char*)&cache_08, 4);
+    sub_4BE980(fd, &id_0c, 2);
+    sub_4BE980(fd, &playDelay_00, 2);
+    sub_4BE980(fd, &count_02, 2);
+    sub_4BE980(fd, &cache_08, 4);
     if (count_02 > 0) {
         items_04 = (TSoundItem51F*)sub_5F8FF0(count_02, 0x28);
         for (int i = 0; i < count_02; i++) {
             sub_4BE980(fd, items_04[i].name_00, 0xd);
-            sub_4BE980(fd, (char*)&items_04[i].resource_10, 4);
-            sub_4BE980(fd, (char*)&items_04[i].prob_14, 2);
-            sub_4BE980(fd, (char*)&items_04[i].civ_16, 2);
-            sub_4BE980(fd, (char*)&items_04[i].player_18, 2);
+            sub_4BE980(fd, &items_04[i].resource_10, 4);
+            sub_4BE980(fd, &items_04[i].prob_14, 2);
+            sub_4BE980(fd, &items_04[i].civ_16, 2);
+            sub_4BE980(fd, &items_04[i].player_18, 2);
             items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (int)&items_04[i], items_04[i].resource_10);
             items_04[i].state_20 = 2;
         }

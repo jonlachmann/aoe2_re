@@ -168,7 +168,7 @@ TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, C_vt62B5A0* player,
     short i;
     int j;
     int k;
-    sub_4BE980(fd, (char*)&count_04, 2);
+    sub_4BE980(fd, &count_04, 2);
     src_08 = src;
     field_0c = player;
     table_00 = 0;
@@ -182,7 +182,7 @@ TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, C_vt62B5A0* player,
             sub_4BE980(fd, (char*)table_00 + (i << 4) + 4, 2);
             if (g_6611fc >= 10.09f) {
                 for (j = 0; j < 3; j++)
-                    sub_4BE980(fd, (char*)&((short*)((char*)table_00 + (i << 4)))[j + 3], 2);
+                    sub_4BE980(fd, &((short*)((char*)table_00 + (i << 4)))[j + 3], 2);
             } else {
                 for (k = 0; k < 3; k++)
                     ((short*)((char*)table_00 + (i << 4)))[k + 3] = 0;
@@ -962,33 +962,33 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     int i;
     if (g_6611fc >= 10.55f)
         sub_4BE980(fd, &g_75fc58, 1);
-    sub_4BE980(fd, (char*)&b_a0, 1);
-    sub_4BE980(fd, (char*)&f_1034, 4);
-    sub_4BE980(fd, (char*)&f_1060, 4);
+    sub_4BE980(fd, &b_a0, 1);
+    sub_4BE980(fd, &f_1034, 4);
+    sub_4BE980(fd, &f_1060, 4);
     if (g_6611fc >= 10.02f) {
-        sub_4BE980(fd, (char*)&f_1038, 4);
-        sub_4BE980(fd, (char*)&f_103c, 4);
-        sub_4BE980(fd, (char*)&b_1040, 1);
-        sub_4BE980(fd, (char*)&f_1044, 4);
-        sub_4BE980(fd, (char*)&f_1048, 4);
-        sub_4BE980(fd, (char*)&f_104c, 4);
-        sub_4BE980(fd, (char*)&b_1050, 1);
-        sub_4BE980(fd, (char*)&f_1054, 4);
-        sub_4BE980(fd, (char*)&f_1058, 4);
+        sub_4BE980(fd, &f_1038, 4);
+        sub_4BE980(fd, &f_103c, 4);
+        sub_4BE980(fd, &b_1040, 1);
+        sub_4BE980(fd, &f_1044, 4);
+        sub_4BE980(fd, &f_1048, 4);
+        sub_4BE980(fd, &f_104c, 4);
+        sub_4BE980(fd, &b_1050, 1);
+        sub_4BE980(fd, &f_1054, 4);
+        sub_4BE980(fd, &f_1058, 4);
     }
-    sub_4BE980(fd, (char*)&f_1030, 4);
-    sub_4BE980(fd, (char*)&f_1064, 4);
+    sub_4BE980(fd, &f_1030, 4);
+    sub_4BE980(fd, &f_1064, 4);
     tech_102c = new T59BC60Tech(fd, g->techsrc_1f4, this, 0);
     if (g_6611fc > 5.0f) {
-        sub_4BE980(fd, (char*)&f_1678, 4);
+        sub_4BE980(fd, &f_1678, 4);
         res_1674 = new T59BC60Res(this, fd);
     } else {
         f_1678 = 0;
         res_1674 = new T59BC60Res(this, -1);
     }
     if (g_6611fc >= 5.3f) {
-        sub_4BE980(fd, (char*)&f_166c, 4);
-        sub_4BE980(fd, (char*)&f_1670, 4);
+        sub_4BE980(fd, &f_166c, 4);
+        sub_4BE980(fd, &f_1670, 4);
     } else {
         f_166c = -1.0f;
         f_1670 = -1.0f;
@@ -998,29 +998,29 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     if (g_6611fc >= 9.13f) {
         for (i = 0; i < 9; i++) {
             unsigned char len;
-            sub_4BE980(fd, (char*)&stance_16c6[i], 1);
-            sub_4BE980(fd, (char*)&b_16cf[i], 1);
-            sub_4BE980(fd, (char*)&b_16d8[i], 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_00, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_01, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].time_08, 4);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_0c, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_0d, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_0e, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_0f, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_10, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_11, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_12, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].b_13, 1);
-            sub_4BE980(fd, (char*)&slots_16e4[i].i_14, 4);
+            sub_4BE980(fd, &stance_16c6[i], 1);
+            sub_4BE980(fd, &b_16cf[i], 1);
+            sub_4BE980(fd, &b_16d8[i], 1);
+            sub_4BE980(fd, &slots_16e4[i].b_00, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_01, 1);
+            sub_4BE980(fd, &slots_16e4[i].time_08, 4);
+            sub_4BE980(fd, &slots_16e4[i].b_0c, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_0d, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_0e, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_0f, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_10, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_11, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_12, 1);
+            sub_4BE980(fd, &slots_16e4[i].b_13, 1);
+            sub_4BE980(fd, &slots_16e4[i].i_14, 4);
             len = 0;
-            sub_4BE980(fd, (char*)&len, 1);
+            sub_4BE980(fd, &len, 1);
             if (len > 0)
                 sub_4BE980(fd, slots_16e4[i].text_18, len);
             slots_16e4[i].text_18[len] = 0;
             sub_4BE980(fd, &slots_16e4[i].flag_7c, 1);
         }
-        sub_4BE980(fd, (char*)&ally_1bac, 2);
+        sub_4BE980(fd, &ally_1bac, 2);
     } else {
         memset(stance_16c6, 0, 9);
         memset(b_16cf, 0, 9);
@@ -1053,17 +1053,17 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     if (g_6611fc >= 10.55f)
         sub_4BE980(fd, &g_75fc58, 1);
     if (g_6611fc >= 9.22f) {
-        sub_4BE980(fd, (char*)&f_1c08, 4);
-        sub_4BE980(fd, (char*)&f_1c0c, 4);
-        sub_4BE980(fd, (char*)&f_1c10, 4);
-        sub_4BE980(fd, (char*)&f_1c14, 4);
-        sub_4BE980(fd, (char*)&f_1c18, 4);
-        sub_4BE980(fd, (char*)&f_1c1c, 4);
-        sub_4BE980(fd, (char*)&f_1c20, 4);
-        sub_4BE980(fd, (char*)&f_1c24, 4);
-        sub_4BE980(fd, (char*)&f_1c28, 4);
-        sub_4BE980(fd, (char*)&f_1c2c, 4);
-        sub_4BE980(fd, (char*)&f_1c30, 4);
+        sub_4BE980(fd, &f_1c08, 4);
+        sub_4BE980(fd, &f_1c0c, 4);
+        sub_4BE980(fd, &f_1c10, 4);
+        sub_4BE980(fd, &f_1c14, 4);
+        sub_4BE980(fd, &f_1c18, 4);
+        sub_4BE980(fd, &f_1c1c, 4);
+        sub_4BE980(fd, &f_1c20, 4);
+        sub_4BE980(fd, &f_1c24, 4);
+        sub_4BE980(fd, &f_1c28, 4);
+        sub_4BE980(fd, &f_1c2c, 4);
+        sub_4BE980(fd, &f_1c30, 4);
     } else {
         f_1c08 = 1;
         f_1c0c = 1;
@@ -1078,27 +1078,27 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         f_1c2c = 501;
     }
     if (g_6611fc >= 9.67f)
-        sub_4BE980(fd, (char*)&b_1bfc, 1);
+        sub_4BE980(fd, &b_1bfc, 1);
     else
         b_1bfc = 1;
     if (g_6611fc >= 9.9f) {
-        sub_4BE980(fd, (char*)&b_16c4, 1);
-        sub_4BE980(fd, (char*)&b_16c5, 1);
+        sub_4BE980(fd, &b_16c4, 1);
+        sub_4BE980(fd, &b_16c5, 1);
     } else {
         b_16c4 = 100;
         b_16c5 = 100;
     }
     if (g_6611fc >= 11.42f)
-        sub_4BE980(fd, (char*)&count_1c04, 4);
+        sub_4BE980(fd, &count_1c04, 4);
     else
         count_1c04 = 0;
     if (g_6611fc >= 9.3f) {
-        sub_4BE980(fd, (char*)&f_167c, 4);
-        sub_4BE980(fd, (char*)&f_1684, 4);
-        sub_4BE980(fd, (char*)&f_1688, 4);
-        sub_4BE980(fd, (char*)&f_168c, 4);
-        sub_4BE980(fd, (char*)&f_1690, 4);
-        sub_4BE980(fd, (char*)&f_1698, 4);
+        sub_4BE980(fd, &f_167c, 4);
+        sub_4BE980(fd, &f_1684, 4);
+        sub_4BE980(fd, &f_1688, 4);
+        sub_4BE980(fd, &f_168c, 4);
+        sub_4BE980(fd, &f_1690, 4);
+        sub_4BE980(fd, &f_1698, 4);
     } else {
         f_167c = 0;
         f_1684 = 0;
@@ -1108,15 +1108,15 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         f_1698 = 0;
     }
     if (g_6611fc >= 9.31f) {
-        sub_4BE980(fd, (char*)&f_1680, 4);
-        sub_4BE980(fd, (char*)&f_1694, 4);
+        sub_4BE980(fd, &f_1680, 4);
+        sub_4BE980(fd, &f_1694, 4);
     } else {
         f_1680 = 0;
         f_1694 = 0;
     }
     if (g_6611fc >= 9.32f) {
         for (i = 0; i < 9; i++)
-            sub_4BE980(fd, (char*)&arr_169c[i], 4);
+            sub_4BE980(fd, &arr_169c[i], 4);
     } else {
         for (i = 0; i < 9; i++)
             arr_169c[i] = 0;
@@ -1130,7 +1130,7 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     if (b_a0 == 3) {
         int flag = 1;
         if (g_6611fc >= 7.03f)
-            sub_4BE980(fd, (char*)&flag, 4);
+            sub_4BE980(fd, &flag, 4);
         if (flag == 1)
             view_1068 = new T59BC60Ai(id_9c, name_98, this, fd);
         f_04 = 1;
@@ -1782,14 +1782,14 @@ void C_vt62B5A0::Load_59D890(int fd, int a2, float ver)
     if (tech_102c)
         delete (T59D890Tech*)tech_102c;
     if (ver > 1.06) {
-        sub_4BE980(fd, (char*)attrs, 4);
-        sub_4BE980(fd, (char*)(attrs + 1), 4);
-        sub_4BE980(fd, (char*)(attrs + 3), 4);
-        sub_4BE980(fd, (char*)(attrs + 2), 4);
+        sub_4BE980(fd, attrs, 4);
+        sub_4BE980(fd, (attrs + 1), 4);
+        sub_4BE980(fd, (attrs + 3), 4);
+        sub_4BE980(fd, (attrs + 2), 4);
     }
     if (ver > 1.12) {
-        sub_4BE980(fd, (char*)(attrs + 0x38), 4);
-        sub_4BE980(fd, (char*)(attrs + 9), 4);
+        sub_4BE980(fd, (attrs + 0x38), 4);
+        sub_4BE980(fd, (attrs + 9), 4);
     }
     attrs[0x1e] = 0;
     attrs[0x15] = 0;
@@ -1829,22 +1829,22 @@ void C_vt62B5A0::LoadObjs_59DB40(int fd)
     int kind;
     B5_MARK(fd);
     if (g_6611fc >= 9.28f) {
-        sub_4BE980(fd, (char*)&obj_count, 4);
+        sub_4BE980(fd, &obj_count, 4);
     } else {
         short n;
-        sub_4BE980(fd, (char*)&n, 2);
+        sub_4BE980(fd, &n, 2);
         obj_count = n;
     }
     if (!player_id)
         ((unsigned char*)this)[0x155] = 0;
     if (obj_count > 0) {
         masters_74 = (S622368Obj**)((TB5Proto**)sub_5F8FF0(obj_count, 4));
-        sub_4BE980(fd, (char*)masters_74, obj_count * 4);
+        sub_4BE980(fd, masters_74, obj_count * 4);
         B5_MARK(fd);
         for (short i = 0; i < obj_count; i++) {
             if (((TB5Proto**)masters_74)[i]) {
                 B5_MARK(fd);
-                sub_4BE980(fd, (char*)&kind, 1);
+                sub_4BE980(fd, &kind, 1);
                 LoadMaster_59DF30(fd, i, kind, ((int)world_8c->sprites_44), ((int)world_8c->sounds_3c));
                 B5_MARK(fd);
             }

@@ -60,7 +60,7 @@ int C_vt6295D8::Save_54FE70(int file)
 // 0x54FDB0 — load ctor (a1, file): base 0x40A5E0, vptr 0x6295D8, then read
 // the 600-int table at +0x5C4 and the two words after it.
 #ifndef MATCHED_NATIVE
-extern int __cdecl sub_4BE980(int file, void* buf, int len);
+extern void __cdecl sub_4BE980(int file, void* buf, int len);
 // Base: the build-AI module load ctor 0x40A5E0 (T_40A5E0, app/C_vt61D328.hpp,
 // sizeof 0x5C0). T_40A5E0 is not polymorphic, so the derived vptr is stored
 // explicitly as the first statement.

@@ -452,7 +452,7 @@ int C_vt62A0C0::M_589AE0(int unused)
     return 5;
 }
 
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x4C-byte record (ctor 0x589AF0, load 0x589B70): sim/S589AF0.hpp.
 #include "sim/S589AF0.hpp"
@@ -504,39 +504,39 @@ MATCH_FUNC(0x589B70)
 void S589AF0::Load_589B70(int fd, void** tab_a, void** tab_b)
 {
     short id;
-    sub_4BE980(fd, (char*)&taskId_02, 2);
-    sub_4BE980(fd, (char*)&isDefault_04, 1);
-    sub_4BE980(fd, (char*)&id_06, 2);
-    sub_4BE980(fd, (char*)&class_08, 2);
-    sub_4BE980(fd, (char*)&type_0a, 2);
-    sub_4BE980(fd, (char*)&terrain_0e, 2);
-    sub_4BE980(fd, (char*)&resIn_14, 2);
-    sub_4BE980(fd, (char*)&resMult_16, 2);
-    sub_4BE980(fd, (char*)&resOut_18, 2);
-    sub_4BE980(fd, (char*)&resUnused_1a, 2);
-    sub_4BE980(fd, (char*)&workValue1_1c, 4);
-    sub_4BE980(fd, (char*)&workValue2_20, 4);
-    sub_4BE980(fd, (char*)&workRange_24, 4);
-    sub_4BE980(fd, (char*)&autoSearch_28, 1);
-    sub_4BE980(fd, (char*)&searchWait_2c, 4);
-    sub_4BE980(fd, (char*)&weak_0c, 1);
-    sub_4BE980(fd, (char*)&combatLevel_0d, 1);
-    sub_4BE980(fd, (char*)&gatherType_30, 2);
-    sub_4BE980(fd, (char*)&workFlag2_32, 2);
-    sub_4BE980(fd, (char*)&kind_10, 1);
-    sub_4BE980(fd, (char*)&live_11, 1);
-    sub_4BE980(fd, (char*)&pickForBuild_12, 1);
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &taskId_02, 2);
+    sub_4BE980(fd, &isDefault_04, 1);
+    sub_4BE980(fd, &id_06, 2);
+    sub_4BE980(fd, &class_08, 2);
+    sub_4BE980(fd, &type_0a, 2);
+    sub_4BE980(fd, &terrain_0e, 2);
+    sub_4BE980(fd, &resIn_14, 2);
+    sub_4BE980(fd, &resMult_16, 2);
+    sub_4BE980(fd, &resOut_18, 2);
+    sub_4BE980(fd, &resUnused_1a, 2);
+    sub_4BE980(fd, &workValue1_1c, 4);
+    sub_4BE980(fd, &workValue2_20, 4);
+    sub_4BE980(fd, &workRange_24, 4);
+    sub_4BE980(fd, &autoSearch_28, 1);
+    sub_4BE980(fd, &searchWait_2c, 4);
+    sub_4BE980(fd, &weak_0c, 1);
+    sub_4BE980(fd, &combatLevel_0d, 1);
+    sub_4BE980(fd, &gatherType_30, 2);
+    sub_4BE980(fd, &workFlag2_32, 2);
+    sub_4BE980(fd, &kind_10, 1);
+    sub_4BE980(fd, &live_11, 1);
+    sub_4BE980(fd, &pickForBuild_12, 1);
+    sub_4BE980(fd, &id, 2);
     moveGfx_34 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     procGfx_38 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     workGfx_3c = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     carryGfx_40 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     gatherSnd_44 = (id == -1) ? 0 : (C_cluster_51FB60*)tab_b[id];
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     depositSnd_48 = (id == -1) ? 0 : (C_cluster_51FB60*)tab_b[id];
 }
 

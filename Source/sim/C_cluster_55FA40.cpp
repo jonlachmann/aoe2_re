@@ -240,7 +240,7 @@ int __cdecl sub_55A680(short type, short cls)
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_6611fc;
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int __cdecl sub_5FCA45();
 extern char g_659370[];
 extern char g_741fa0[];
@@ -578,14 +578,14 @@ T_55B520::T_55B520(int player, int fd)
     int k;
     int n;
     strcpy(name_120c, g_659370);
-    sub_4BE980(fd, (char*)&f104, 4);
-    sub_4BE980(fd, (char*)&f1a8, 4);
+    sub_4BE980(fd, &f104, 4);
+    sub_4BE980(fd, &f1a8, 4);
     for (i = 0; i < 40; i++)
-        sub_4BE980(fd, (char*)&a108[i], 4);
+        sub_4BE980(fd, &a108[i], 4);
     for (i = 0; i < 8; i++)
         for (j = 0; j < 4; j++) {
-            sub_4BE980(fd, (char*)&a1ac[i][j], 4);
-            sub_4BE980(fd, (char*)&a22c[i][j], 4);
+            sub_4BE980(fd, &a1ac[i][j], 4);
+            sub_4BE980(fd, &a22c[i][j], 4);
         }
     lists_1144 = (int**)operator new(0x10);
     counts_1148 = (int*)operator new(0x10);
@@ -607,72 +607,72 @@ T_55B520::T_55B520(int player, int fd)
     }
     for (k = 0; k < 4; k++) {
         int kn;
-        sub_4BE980(fd, (char*)&kn, 4);
+        sub_4BE980(fd, &kn, 4);
         for (i = 0; i < kn; i++) {
             int kv;
-            sub_4BE980(fd, (char*)&kv, 4);
+            sub_4BE980(fd, &kv, 4);
             Append_566470(k, kv);
         }
     }
-    sub_4BE980(fd, (char*)&f2ac, 4);
-    sub_4BE980(fd, (char*)&f2b0, 4);
-    sub_4BE980(fd, (char*)&f2b4, 4);
-    sub_4BE980(fd, (char*)&count_2b8, 4);
+    sub_4BE980(fd, &f2ac, 4);
+    sub_4BE980(fd, &f2b0, 4);
+    sub_4BE980(fd, &f2b4, 4);
+    sub_4BE980(fd, &count_2b8, 4);
     recs_2bc = new Rec55FA40[count_2b8];
     if (!recs_2bc)
         return;
     for (i = 0; i < count_2b8; i++) {
         if (g_6611fc > 10.99f) {
-            sub_4BE980(fd, (char*)&recs_2bc[i].id_0, 4);
-            sub_4BE980(fd, (char*)&recs_2bc[i].cls_4, 2);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f6, 2);
-            sub_4BE980(fd, (char*)&recs_2bc[i].x_8, 1);
-            sub_4BE980(fd, (char*)&recs_2bc[i].y_9, 1);
-            sub_4BE980(fd, (char*)&recs_2bc[i].z_a, 1);
-            sub_4BE980(fd, (char*)&recs_2bc[i].b_b, 1);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f_c, 2);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f10, 4);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f14, 1);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f18, 4);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f1c, 4);
-            sub_4BE980(fd, (char*)&recs_2bc[i].f20, 4);
-            sub_4BE980(fd, (char*)&recs_2bc[i].time_24, 4);
+            sub_4BE980(fd, &recs_2bc[i].id_0, 4);
+            sub_4BE980(fd, &recs_2bc[i].cls_4, 2);
+            sub_4BE980(fd, &recs_2bc[i].f6, 2);
+            sub_4BE980(fd, &recs_2bc[i].x_8, 1);
+            sub_4BE980(fd, &recs_2bc[i].y_9, 1);
+            sub_4BE980(fd, &recs_2bc[i].z_a, 1);
+            sub_4BE980(fd, &recs_2bc[i].b_b, 1);
+            sub_4BE980(fd, &recs_2bc[i].f_c, 2);
+            sub_4BE980(fd, &recs_2bc[i].f10, 4);
+            sub_4BE980(fd, &recs_2bc[i].f14, 1);
+            sub_4BE980(fd, &recs_2bc[i].f18, 4);
+            sub_4BE980(fd, &recs_2bc[i].f1c, 4);
+            sub_4BE980(fd, &recs_2bc[i].f20, 4);
+            sub_4BE980(fd, &recs_2bc[i].time_24, 4);
             if (g_6611fc > 11.18f)
-                sub_4BE980(fd, (char*)&recs_2bc[i].f28, 4);
+                sub_4BE980(fd, &recs_2bc[i].f28, 4);
             else
                 recs_2bc[i].f28 = 0;
         } else {
-            sub_4BE980(fd, (char*)&recs_2bc[i], 0x24);
+            sub_4BE980(fd, &recs_2bc[i], 0x24);
         }
     }
-    sub_4BE980(fd, (char*)&count_f14, 4);
+    sub_4BE980(fd, &count_f14, 4);
     recs_f18 = new Rec8_55FA40[count_f14];
     if (!recs_f18)
         return;
     for (i = 0; i < count_f14; i++)
-        sub_4BE980(fd, (char*)&recs_f18[i], 8);
+        sub_4BE980(fd, &recs_f18[i], 8);
     cur_f1c = 0;
     if (g_6611fc >= 10.7f) {
         for (k = 0; k < 2; k++) {
             Slot55FA40* s = &slots_f20[k];
             int cnt;
             if (g_6611fc >= 11.22f)
-                sub_4BE980(fd, (char*)&s->flag_0, 4);
+                sub_4BE980(fd, &s->flag_0, 4);
             else
                 s->flag_0 = 1;
-            sub_4BE980(fd, (char*)&cnt, 4);
+            sub_4BE980(fd, &cnt, 4);
             s->count_4 = cnt;
             if (cnt < 1)
                 s->flag_0 = 0;
             if (g_6611fc >= 11.2f) {
-                sub_4BE980(fd, (char*)&s->value_8, 4);
-                sub_4BE980(fd, (char*)&s->pct_10, 4);
-                sub_4BE980(fd, (char*)&s->total_14, 4);
+                sub_4BE980(fd, &s->value_8, 4);
+                sub_4BE980(fd, &s->pct_10, 4);
+                sub_4BE980(fd, &s->total_14, 4);
                 if (g_6611fc >= 11.34f)
-                    sub_4BE980(fd, (char*)&s->sum_18, 4);
+                    sub_4BE980(fd, &s->sum_18, 4);
                 else
                     s->sum_18 = 0;
-                sub_4BE980(fd, (char*)&s->sum_1c, 4);
+                sub_4BE980(fd, &s->sum_1c, 4);
             } else {
                 s->value_8 = 0;
                 s->pct_10 = 0;
@@ -681,8 +681,8 @@ T_55B520::T_55B520(int player, int fd)
                 s->sum_1c = 0;
             }
             if (g_6611fc >= 11.29f) {
-                sub_4BE980(fd, (char*)&s->cur_20, 4);
-                sub_4BE980(fd, (char*)&s->f24, 4);
+                sub_4BE980(fd, &s->cur_20, 4);
+                sub_4BE980(fd, &s->f24, 4);
             } else {
                 s->cur_20 = 0;
                 s->f24 = 0;
@@ -694,21 +694,21 @@ T_55B520::T_55B520(int player, int fd)
                 for (j = 0; j < cnt; j++) {
                     Entry55FA40* e = &slots_f20[k].entries_28[j];
                     if (g_6611fc >= 10.78f)
-                        sub_4BE980(fd, (char*)&e->flag_0, 4);
-                    sub_4BE980(fd, (char*)&e->f4, 4);
+                        sub_4BE980(fd, &e->flag_0, 4);
+                    sub_4BE980(fd, &e->f4, 4);
                     if (g_6611fc >= 10.78f)
-                        sub_4BE980(fd, (char*)&e->count_8, 4);
-                    sub_4BE980(fd, (char*)&e->len_c, 4);
+                        sub_4BE980(fd, &e->count_8, 4);
+                    sub_4BE980(fd, &e->len_c, 4);
                     if (g_6611fc >= 11.34f)
-                        sub_4BE980(fd, (char*)&e->last_10, 4);
+                        sub_4BE980(fd, &e->last_10, 4);
                     else
                         e->last_10 = 0;
                     if (g_6611fc >= 11.29f)
-                        sub_4BE980(fd, (char*)&e->last_14, 4);
+                        sub_4BE980(fd, &e->last_14, 4);
                     else
                         e->last_14 = 0;
-                    sub_4BE980(fd, (char*)&e->x0_18, 8);
-                    sub_4BE980(fd, (char*)&e->x1_20, 8);
+                    sub_4BE980(fd, &e->x0_18, 8);
+                    sub_4BE980(fd, &e->x1_20, 8);
                     s->value_8 += e->count_8;
                     s->total_14 += e->len_c;
                     s->sum_18 += e->last_10;
@@ -736,111 +736,111 @@ T_55B520::T_55B520(int player, int fd)
             slots_f20[k].entries_28 = 0;
         }
     }
-    sub_4BE980(fd, (char*)&count_f78, 4);
+    sub_4BE980(fd, &count_f78, 4);
     recs_f7c = new RecF7C_55FA40[count_f78];
     if (!recs_f7c)
         return;
     for (i = 0; i < count_f78; i++)
-        sub_4BE980(fd, (char*)&i[recs_f7c], 0x18);
+        sub_4BE980(fd, &i[recs_f7c], 0x18);
     {
         int ln;
-        sub_4BE980(fd, (char*)&ln, 4);
+        sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             int lv;
-            sub_4BE980(fd, (char*)&lv, 4);
+            sub_4BE980(fd, &lv, 4);
             list_2c0.AddInline(lv);
         }
     }
     {
         int ln;
-        sub_4BE980(fd, (char*)&ln, 4);
+        sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             int lv;
-            sub_4BE980(fd, (char*)&lv, 4);
+            sub_4BE980(fd, &lv, 4);
             list_2d0.AddInline(lv);
         }
     }
     {
         int ln;
-        sub_4BE980(fd, (char*)&ln, 4);
+        sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             int lv;
-            sub_4BE980(fd, (char*)&lv, 4);
+            sub_4BE980(fd, &lv, 4);
             list_2e0.AddInline(lv);
         }
     }
     {
         int ln;
-        sub_4BE980(fd, (char*)&ln, 4);
+        sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             int lv;
-            sub_4BE980(fd, (char*)&lv, 4);
+            sub_4BE980(fd, &lv, 4);
             list_2f0.AddInline(lv);
         }
     }
     {
         int ln;
-        sub_4BE980(fd, (char*)&ln, 4);
+        sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             int lv;
-            sub_4BE980(fd, (char*)&lv, 4);
+            sub_4BE980(fd, &lv, 4);
             list_338.AddInline(lv);
         }
     }
     {
         int ln;
-        sub_4BE980(fd, (char*)&ln, 4);
+        sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             int lv;
-            sub_4BE980(fd, (char*)&lv, 4);
+            sub_4BE980(fd, &lv, 4);
             list_328.AddInline(lv);
         }
     }
     for (i = 0; i < 750; i++)
-        sub_4BE980(fd, (char*)&counts_348[i], 4);
-    sub_4BE980(fd, (char*)&count_f00, 4);
+        sub_4BE980(fd, &counts_348[i], 4);
+    sub_4BE980(fd, &count_f00, 4);
     grid_300.Load_4735E0(fd);
-    sub_4BE980(fd, (char*)f04, 8);
-    sub_4BE980(fd, (char*)f0c, 8);
+    sub_4BE980(fd, f04, 8);
+    sub_4BE980(fd, f0c, 8);
     if (g_6611fc < 10.78f) {
         int dummy;
         int d[2];
-        sub_4BE980(fd, (char*)&dummy, 4);
+        sub_4BE980(fd, &dummy, 4);
         for (i = 0; i < 4; i++) {
-            sub_4BE980(fd, (char*)d, 8);
-            sub_4BE980(fd, (char*)d, 8);
+            sub_4BE980(fd, d, 8);
+            sub_4BE980(fd, d, 8);
         }
     }
-    sub_4BE980(fd, (char*)&f80, 4);
+    sub_4BE980(fd, &f80, 4);
     int len;
-    sub_4BE980(fd, (char*)&len, 4);
+    sub_4BE980(fd, &len, 4);
     sub_4BE980(fd, name_f84, len);
     name_f84[len] = 0;
     if (g_6611fc < 11.25f) {
         char buf[256];
         sub_4BE980(fd, buf, 0xff);
     }
-    sub_4BE980(fd, (char*)cells_1084, 0xc0);
-    sub_4BE980(fd, (char*)caps_116c, 0x10);
-    sub_4BE980(fd, (char*)counts_115c, 0x10);
+    sub_4BE980(fd, cells_1084, 0xc0);
+    sub_4BE980(fd, caps_116c, 0x10);
+    sub_4BE980(fd, counts_115c, 0x10);
     for (k = 0; k < 4; k++) {
         if (caps_116c[k]) {
             recs_114c[k] = new Rec18_55FA40[caps_116c[k]];
             if (g_6611fc < 10.91f)
-                sub_4BE980(fd, (char*)recs_114c[k], caps_116c[k] * 0x14);
+                sub_4BE980(fd, recs_114c[k], caps_116c[k] * 0x14);
             for (i = 0; i < caps_116c[k]; i++) {
                 if (g_6611fc > 10.9f) {
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].id_0, 4);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].x_4, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].y_5, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].b_6, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].f8, 4);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].b_c, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].b_d, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].f_e, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].kind_f, 1);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].id_10, 4);
-                    sub_4BE980(fd, (char*)&recs_114c[k][i].f14, 4);
+                    sub_4BE980(fd, &recs_114c[k][i].id_0, 4);
+                    sub_4BE980(fd, &recs_114c[k][i].x_4, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].y_5, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].b_6, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].f8, 4);
+                    sub_4BE980(fd, &recs_114c[k][i].b_c, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].b_d, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].f_e, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].kind_f, 1);
+                    sub_4BE980(fd, &recs_114c[k][i].id_10, 4);
+                    sub_4BE980(fd, &recs_114c[k][i].f14, 4);
                 } else {
                     recs_114c[k][i].f14 = -1;
                 }
@@ -849,10 +849,10 @@ T_55B520::T_55B520(int player, int fd)
             recs_114c[k] = 0;
         }
     }
-    sub_4BE980(fd, (char*)a117c, 0x40);
-    sub_4BE980(fd, (char*)best_11bc, 0x10);
-    sub_4BE980(fd, (char*)ids_11cc, 0x10);
-    sub_4BE980(fd, (char*)&f11dc, 4);
+    sub_4BE980(fd, a117c, 0x40);
+    sub_4BE980(fd, best_11bc, 0x10);
+    sub_4BE980(fd, ids_11cc, 0x10);
+    sub_4BE980(fd, &f11dc, 4);
     if (g_6611fc < 10.85f)
         sub_4BE980(fd, g_741fa0, 0xfa00);
     if (g_6611fc >= 10.9f) {
@@ -863,10 +863,10 @@ T_55B520::T_55B520(int player, int fd)
         memset(a1315, 0, 9);
     }
     if (g_6611fc >= 10.94f) {
-        sub_4BE980(fd, (char*)&f1320, 4);
-        sub_4BE980(fd, (char*)&f1324, 4);
-        sub_4BE980(fd, (char*)&f1328, 4);
-        sub_4BE980(fd, (char*)&f132c, 4);
+        sub_4BE980(fd, &f1320, 4);
+        sub_4BE980(fd, &f1324, 4);
+        sub_4BE980(fd, &f1328, 4);
+        sub_4BE980(fd, &f132c, 4);
     } else {
         f1320 = 0;
         f1324 = 0;
@@ -874,18 +874,18 @@ T_55B520::T_55B520(int player, int fd)
         f132c = 0;
     }
     if (g_6611fc >= 10.95f)
-        sub_4BE980(fd, (char*)&f1330, 4);
+        sub_4BE980(fd, &f1330, 4);
     else
         f1330 = 0;
     unsigned int t = g_6645c4->world_41C->world_time_10;
     if (g_6611fc > 10.99f) {
-        sub_4BE980(fd, (char*)&f1334, 4);
-        sub_4BE980(fd, (char*)table_1338, 0xcc0);
+        sub_4BE980(fd, &f1334, 4);
+        sub_4BE980(fd, table_1338, 0xcc0);
         if (g_6611fc >= 11.09f) {
-            sub_4BE980(fd, (char*)arr_1ff8, 0x20);
+            sub_4BE980(fd, arr_1ff8, 0x20);
             if (g_6611fc >= 11.21f)
-                sub_4BE980(fd, (char*)arr_2018, 0x20);
-            sub_4BE980(fd, (char*)arr_2038, 0x20);
+                sub_4BE980(fd, arr_2018, 0x20);
+            sub_4BE980(fd, arr_2038, 0x20);
         }
     } else {
         f1334 = t - (t < (unsigned)(sub_5FCA45() * 150000) / 0x7fff
@@ -893,12 +893,12 @@ T_55B520::T_55B520(int player, int fd)
         Rebuild_567A50(player, -1);
     }
     if (g_6611fc > 11.07f)
-        sub_4BE980(fd, (char*)&f2058, 4);
+        sub_4BE980(fd, &f2058, 4);
     else
         f2058 = t - (t < (unsigned)(sub_5FCA45() * 60000) / 0x7fff
                         ? t : (unsigned)(sub_5FCA45() * 60000) / 0x7fff);
     if (g_6611fc > 11.09f)
-        sub_4BE980(fd, (char*)&f205c, 4);
+        sub_4BE980(fd, &f205c, 4);
     else
         f2058 = t - (t < (unsigned)(sub_5FCA45() * 7500) / 0x7fff
                         ? t : (unsigned)(sub_5FCA45() * 7500) / 0x7fff);
@@ -908,18 +908,18 @@ T_55B520::T_55B520(int player, int fd)
     tracks_2094.prev_30 = &tracks_2094;
     if (g_6611fc >= 11.16f) {
         n = 0;
-        sub_4BE980(fd, (char*)&n, 4);
+        sub_4BE980(fd, &n, 4);
         for (i = 0; i < n; i++) {
             Trk_55B520* p = new Trk_55B520;
             if (p) {
-                sub_4BE980(fd, (char*)&p->id_0, 4);
-                sub_4BE980(fd, (char*)&p->pos_4, 0xc);
-                sub_4BE980(fd, (char*)&p->f10, 4);
-                sub_4BE980(fd, (char*)&p->f14, 4);
-                sub_4BE980(fd, (char*)&p->time_28, 4);
+                sub_4BE980(fd, &p->id_0, 4);
+                sub_4BE980(fd, &p->pos_4, 0xc);
+                sub_4BE980(fd, &p->f10, 4);
+                sub_4BE980(fd, &p->f14, 4);
+                sub_4BE980(fd, &p->time_28, 4);
                 if (g_6611fc >= 11.17f) {
-                    sub_4BE980(fd, (char*)&p->f18, 4);
-                    sub_4BE980(fd, (char*)&p->pos_1c, 0xc);
+                    sub_4BE980(fd, &p->f18, 4);
+                    sub_4BE980(fd, &p->pos_1c, 0xc);
                 } else {
                     p->f18 = 10;
                     p->pos_1c = p->pos_4;
@@ -4498,37 +4498,37 @@ void C_cluster_55FA40::Learn_565670(char* name)
     int fd = sub_4BE760(name_f84, 0x8000);
     if (fd == -1)
         return;
-    sub_4BE980(fd, (char*)&width_2ac, 4);
-    sub_4BE980(fd, (char*)&height_2b0, 4);
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &width_2ac, 4);
+    sub_4BE980(fd, &height_2b0, 4);
+    sub_4BE980(fd, &n, 4);
     for (int i0 = 0; i0 < n; i0++) {
         RecF7C_55FA40 r;
-        sub_4BE980(fd, (char*)&r, 0x18);
+        sub_4BE980(fd, &r, 0x18);
         Add_5654B0(r.b_4, r.x0_5, r.y0_6, r.x1_7, r.y1_8, r.player_9, r.kind_a, r.f_c, r.f_e,
                    r.time_10, r.f14);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
         Rec55FA40 r;
-        sub_4BE980(fd, (char*)&r, 0x2c);
+        sub_4BE980(fd, &r, 0x2c);
         Add_55FA40(r.id_0, r.cls_4, r.f6, r.x_8, r.y_9, r.z_a, r.b_b, r.f_c, r.f10, r.f14, r.f18,
                    r.f1c, r.f20, 0);
         list_2d0.AddInline(r.id_0);
     }
     for (int k = 0; k < 4; k++) {
-        sub_4BE980(fd, (char*)&caps_116c[k], 4);
-        sub_4BE980(fd, (char*)&counts_115c[k], 4);
+        sub_4BE980(fd, &caps_116c[k], 4);
+        sub_4BE980(fd, &counts_115c[k], 4);
         recs_114c[k] = (Rec18_55FA40*)sub_5F8F60(caps_116c[k] * 0x18);
-        sub_4BE980(fd, (char*)recs_114c[k], caps_116c[k] * 0x18);
+        sub_4BE980(fd, recs_114c[k], caps_116c[k] * 0x18);
     }
-    sub_4BE980(fd, (char*)&m, 4);
+    sub_4BE980(fd, &m, 4);
     for (i = 0; i < m; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_2e0.AddInline(v);
     }
-    sub_4BE980(fd, (char*)&m, 4);
+    sub_4BE980(fd, &m, 4);
     for (i = 0; i < m; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_2f0.AddInline(v);
     }
     sub_4BE860(fd);

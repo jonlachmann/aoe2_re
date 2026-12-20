@@ -50,7 +50,7 @@ public:
 // folded (ICF) into the shared action-dtor jmp (cf. 0x540780 / ??_G 0x403DC0,
 // vtable slot 0), so it has no address of its own.
 extern float g_6611fc;
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class C_vt6288B8_Dtor : public T409600Action {
 public:
     ~C_vt6288B8_Dtor();

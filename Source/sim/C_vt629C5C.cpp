@@ -196,7 +196,7 @@ C_vt629C5C* C_vt629C5C::D_571B50(int flags)
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_6611fc;
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern char g_659c64[];
 class B_571B70 {                     // AI module base: ctor 0x4119E0, dtor 0x411A30
 public:
@@ -315,24 +315,24 @@ T_571B70::T_571B70(int player, int fd)
     int j;
     groups_a1c.next_38 = &groups_a1c;
     groups_a1c.prev_3c = &groups_a1c;
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_f8.AddUnique(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_108.AddUnique(v);
     }
-    sub_4BE980(fd, (char*)&recCount_a14, 4);
-    sub_4BE980(fd, (char*)&fa18, 4);
+    sub_4BE980(fd, &recCount_a14, 4);
+    sub_4BE980(fd, &fa18, 4);
     if (g_6611fc >= 7.19f) {
-        sub_4BE980(fd, (char*)recs_564, 0x4b0);
+        sub_4BE980(fd, recs_564, 0x4b0);
     } else if (g_6611fc >= 7.17f) {
         for (i = 0; i < 50; i++) {
             int t[5];
-            sub_4BE980(fd, (char*)t, 0x14);
+            sub_4BE980(fd, t, 0x14);
             recs_564[i].id = t[0];
             recs_564[i].f4 = t[1];
             recs_564[i].f8 = t[2];
@@ -343,7 +343,7 @@ T_571B70::T_571B70(int player, int fd)
     } else {
         for (i = 0; i < 50; i++) {
             int t[5];
-            sub_4BE980(fd, (char*)t, 0x10);
+            sub_4BE980(fd, t, 0x10);
             recs_564[i].id = t[0];
             recs_564[i].f4 = t[1];
             recs_564[i].f8 = t[2];
@@ -352,121 +352,121 @@ T_571B70::T_571B70(int player, int fd)
             recs_564[i].time_14 = 0;
         }
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_118.AddUnique(v);
     }
     if (g_6611fc >= 2.3f) {
-        sub_4BE980(fd, (char*)&n, 4);
+        sub_4BE980(fd, &n, 4);
         for (i = 0; i < n; i++) {
-            sub_4BE980(fd, (char*)&v, 4);
+            sub_4BE980(fd, &v, 4);
             list_128.AddUnique(v);
         }
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_138.AddUniqueR(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_148.AddUnique(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_158.AddUniqueR(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_168.AddUnique(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_178.AddUniqueR(v);
     }
     if (g_6611fc >= 1.4f) {
-        sub_4BE980(fd, (char*)&n, 4);
+        sub_4BE980(fd, &n, 4);
         for (i = 0; i < n; i++) {
-            sub_4BE980(fd, (char*)&v, 4);
+            sub_4BE980(fd, &v, 4);
             list_188.AddUnique(v);
         }
     }
     if (g_6611fc >= 10.96f) {
-        sub_4BE980(fd, (char*)&n, 4);
+        sub_4BE980(fd, &n, 4);
         for (i = 0; i < n; i++) {
-            sub_4BE980(fd, (char*)&v, 4);
+            sub_4BE980(fd, &v, 4);
             list_198.AddUniqueR(v);
         }
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (j = 0; j < n; j++)
-        sub_4BE980(fd, (char*)&sn_1a8[j], 4);
+        sub_4BE980(fd, &sn_1a8[j], 4);
     for (j = n; j < 0xef; j++)
         sn_1a8[j] = -1;
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_c98.AddUniqueR(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_ca8.AddUnique(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_cb8.AddUniqueR(v);
     }
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         list_cc8.AddUnique(v);
     }
     for (i = 0; i < 4; i++)
-        sub_4BE980(fd, (char*)&fce8[i], 4);
+        sub_4BE980(fd, &fce8[i], 4);
     for (i = 0; i < 4; i++)
-        sub_4BE980(fd, (char*)&fcf8[i], 4);
+        sub_4BE980(fd, &fcf8[i], 4);
     for (i = 0; i < 4; i++)
-        sub_4BE980(fd, (char*)&fcd8[i], 4);
+        sub_4BE980(fd, &fcd8[i], 4);
     if (g_6611fc < 11.02f) {
         for (i = 0; i < 4; i++)
-            sub_4BE980(fd, (char*)&v, 4);
+            sub_4BE980(fd, &v, 4);
     }
     for (i = 0; i < 4; i++)
-        sub_4BE980(fd, (char*)&fd10[i], 4);
+        sub_4BE980(fd, &fd10[i], 4);
     for (i = 0; i < 4; i++)
-        sub_4BE980(fd, (char*)&fd20[i], 4);
+        sub_4BE980(fd, &fd20[i], 4);
     if (g_6611fc < 11.02f) {
         for (i = 0; i < 4; i++)
-            sub_4BE980(fd, (char*)&v, 4);
+            sub_4BE980(fd, &v, 4);
     }
-    sub_4BE980(fd, (char*)&next_group_id_c74, 4);
-    sub_4BE980(fd, (char*)&group_count_c78, 4);
+    sub_4BE980(fd, &next_group_id_c74, 4);
+    sub_4BE980(fd, &group_count_c78, 4);
     for (i = 0; i < group_count_c78; i++) {
         G_571B70* g = NewGroup_57FC20(0);
         if (g)
             g->Load_56FB00(fd);
     }
-    sub_4BE980(fd, (char*)&fc7c, 4);
+    sub_4BE980(fd, &fc7c, 4);
     if (g_6611fc >= 2.4f)
-        sub_4BE980(fd, (char*)&fc80, 4);
-    sub_4BE980(fd, (char*)&fc84, 4);
-    sub_4BE980(fd, (char*)&fc88, 4);
-    sub_4BE980(fd, (char*)&fc8c, 4);
-    sub_4BE980(fd, (char*)&fc90, 4);
-    sub_4BE980(fd, (char*)&fc94, 4);
+        sub_4BE980(fd, &fc80, 4);
+    sub_4BE980(fd, &fc84, 4);
+    sub_4BE980(fd, &fc88, 4);
+    sub_4BE980(fd, &fc8c, 4);
+    sub_4BE980(fd, &fc90, 4);
+    sub_4BE980(fd, &fc94, 4);
     if (g_6611fc >= 2.2f)
-        sub_4BE980(fd, (char*)&fd08, 4);
-    sub_4BE980(fd, (char*)&step_d0c, 4);
+        sub_4BE980(fd, &fd08, 4);
+    sub_4BE980(fd, &step_d0c, 4);
     if (g_6611fc >= 6.1f) {
-        sub_4BE980(fd, (char*)&fd30, 4);
-        sub_4BE980(fd, (char*)&fd34, 4);
+        sub_4BE980(fd, &fd30, 4);
+        sub_4BE980(fd, &fd34, 4);
     }
     if (g_6611fc >= 6.2f && g_6611fc < 10.93f) {
         char buf[0x158];
@@ -475,36 +475,36 @@ T_571B70::T_571B70(int player, int fd)
     memset(fd38, 0, 0x168);
     fd38[0x43] = 0;
     if (g_6611fc >= 6.3f)
-        sub_4BE980(fd, (char*)&fea0, 4);
+        sub_4BE980(fd, &fea0, 4);
     if (g_6611fc >= 6.4f) {
-        sub_4BE980(fd, (char*)&fea4, 4);
-        sub_4BE980(fd, (char*)&fea8, 4);
+        sub_4BE980(fd, &fea4, 4);
+        sub_4BE980(fd, &fea8, 4);
     }
     if (g_6611fc >= 6.9f) {
-        sub_4BE980(fd, (char*)&feac, 4);
-        sub_4BE980(fd, (char*)&feb0, 4);
+        sub_4BE980(fd, &feac, 4);
+        sub_4BE980(fd, &feb0, 4);
     }
     if (g_6611fc >= 6.95f) {
-        sub_4BE980(fd, (char*)&feb4, 4);
-        sub_4BE980(fd, (char*)&feb8, 4);
-        sub_4BE980(fd, (char*)&febc, 4);
+        sub_4BE980(fd, &feb4, 4);
+        sub_4BE980(fd, &feb8, 4);
+        sub_4BE980(fd, &febc, 4);
     }
     if (g_6611fc >= 7.18f)
-        sub_4BE980(fd, (char*)&fec0, 4);
+        sub_4BE980(fd, &fec0, 4);
     if (g_6611fc >= 6.96f)
-        sub_4BE980(fd, (char*)&fec8, 4);
+        sub_4BE980(fd, &fec8, 4);
     if (g_6611fc >= 6.98f)
-        sub_4BE980(fd, (char*)&fec4, 4);
+        sub_4BE980(fd, &fec4, 4);
     if (g_6611fc >= 6.993f)
-        sub_4BE980(fd, (char*)&fecc, 4);
+        sub_4BE980(fd, &fecc, 4);
     if (g_6611fc >= 7.04f) {
-        sub_4BE980(fd, (char*)fed0, 0x2c);
+        sub_4BE980(fd, fed0, 0x2c);
     } else {
         memset(fed0, 0, 0x2c);
     }
     fed0[10] = 0;
     if (g_6611fc >= 7.15f) {
-        sub_4BE980(fd, (char*)fefc, 0x24);
+        sub_4BE980(fd, fefc, 0x24);
     } else {
         for (i = 0; i < 9; i++)
             fefc[i] = 0;
@@ -512,31 +512,31 @@ T_571B70::T_571B70(int player, int fd)
     list_1054.count = 0;
     list_1064.count = 0;
     if (g_6611fc >= 10.97f)
-        sub_4BE980(fd, (char*)&f1074, 4);
+        sub_4BE980(fd, &f1074, 4);
     else
         f1074 = 0;
     if (g_6611fc >= 10.99f) {
-        sub_4BE980(fd, (char*)&pos_1078, 0xc);
+        sub_4BE980(fd, &pos_1078, 0xc);
     } else {
         pos_1078.x = 0;
         pos_1078.z = 0;
         pos_1078.y = 0;
     }
     if (g_6611fc > 11.11f) {
-        sub_4BE980(fd, (char*)&f1084, 4);
-        sub_4BE980(fd, (char*)&f1088, 4);
-        sub_4BE980(fd, (char*)&f108c, 4);
+        sub_4BE980(fd, &f1084, 4);
+        sub_4BE980(fd, &f1088, 4);
+        sub_4BE980(fd, &f108c, 4);
     } else {
         f1084 = 0;
         f1088 = 0;
         f108c = 0;
     }
     if (g_6611fc > 11.12f)
-        sub_4BE980(fd, (char*)&f1090, 4);
+        sub_4BE980(fd, &f1090, 4);
     else
         f1090 = 0;
     if (g_6611fc > 11.14f)
-        sub_4BE980(fd, (char*)&f1094, 4);
+        sub_4BE980(fd, &f1094, 4);
     else
         f1094 = 0;
 }

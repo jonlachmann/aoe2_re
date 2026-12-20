@@ -61,7 +61,7 @@ void __cdecl sub_5C09D0()
 // 0x5C09E0 — load ctor: base 0x4CD320(fd), vptr 0x62C470, clear +0x14/+0x18
 // and read them from fd (0x4BE980) when the base +0x04 flag is clear.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BE920(int fd, char* buf, int n);
 class T4CD320Base {
 public:

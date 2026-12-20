@@ -13,7 +13,7 @@ extern double g_6224b8;           // +0x4AB2C0/4AB660 stance gate
 extern double g_6224d8;           // +0x4AB660 attribute gate
 extern double g_6224c8;           // +0x4AB660 tail gate
 extern float g_6224d0;           // +0x4AB660 tab gate
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -309,91 +309,91 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     field_90 = new T4AA600Obj_45D960(this, 100);
     field_94 = new T4AA600Obj_436E30(this);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
     diplomacy = (char*)sub_5F8FF0(1, world_8c->player_count_48);
     sub_4BE980(fd, diplomacy, world_8c->player_count_48);
-    sub_4BE980(fd, (char*)stance_d8, 0x24);
-    sub_4BE980(fd, (char*)&ally_all_150, 4);
-    sub_4BE980(fd, (char*)&b154, 1);
-    sub_4BE980(fd, (char*)&len, 2);
+    sub_4BE980(fd, stance_d8, 0x24);
+    sub_4BE980(fd, &ally_all_150, 4);
+    sub_4BE980(fd, &b154, 1);
+    sub_4BE980(fd, &len, 2);
     if (len > 0) {
         str_98 = (char*)sub_5F8FF0(len, 1);
         sub_4BE980(fd, str_98, len);
     } else
         str_98 = 0;
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
-    sub_4BE980(fd, (char*)&attr_count, 4);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
+    sub_4BE980(fd, &attr_count, 4);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
     if (attr_count > 0) {
         int n = world_8c->defs_54[0]->attr_count_20;
         if (n > attr_count)
             attrs = (float*)sub_5F8FF0(n, 4);
         else
             attrs = (float*)sub_5F8FF0(attr_count, 4);
-        sub_4BE980(fd, (char*)attrs, attr_count * 4);
+        sub_4BE980(fd, attrs, attr_count * 4);
         if (n > attr_count)
             attr_count = n;
     } else
         attrs = 0;
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
-    sub_4BE980(fd, (char*)&view_x_168, 4);
-    sub_4BE980(fd, (char*)&view_y_16c, 4);
-    sub_4BE980(fd, (char*)&view_170, 2);
-    sub_4BE980(fd, (char*)&view_172, 2);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
+    sub_4BE980(fd, &view_x_168, 4);
+    sub_4BE980(fd, &view_y_16c, 4);
+    sub_4BE980(fd, &view_170, 2);
+    sub_4BE980(fd, &view_172, 2);
     sub_4BE980(fd, &b_a1, 1);
-    sub_4BE980(fd, (char*)&b155, 1);
+    sub_4BE980(fd, &b155, 1);
     sub_4BE980(fd, &b_a2, 1);
     sub_4BE980(fd, &b_a3, 1);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
     sub_4BE980(fd, &tab, 1);
     ((C_vt622368*)this)->SetTab_4ACB40(tab);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
-    sub_4BE980(fd, (char*)&field_8, 4);
-    sub_4BE980(fd, (char*)&field_c, 4);
-    sub_4BE980(fd, (char*)type_count_2d0, 0x5dc);
-    sub_4BE980(fd, (char*)class_count_8ac, 0xc8);
-    sub_4BE980(fd, (char*)type_count2_974, 0x5dc);
-    sub_4BE980(fd, (char*)class_count2_f50, 0xc8);
-    sub_4BE980(fd, (char*)&field_1018, 2);
-    sub_4BE980(fd, (char*)&field_101a, 2);
-    sub_4BE980(fd, (char*)&field_101c, 2);
-    sub_4BE980(fd, (char*)&field_101e, 2);
-    sub_4BE980(fd, (char*)&field_24, 4);
-    sub_4BE980(fd, (char*)&field_28, 4);
-    sub_4BE980(fd, (char*)&field_2c, 4);
-    sub_4BE980(fd, (char*)&field_30, 4);
-    sub_4BE980(fd, (char*)&field_34, 4);
-    sub_4BE980(fd, (char*)&field_38, 4);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
+    sub_4BE980(fd, &field_8, 4);
+    sub_4BE980(fd, &field_c, 4);
+    sub_4BE980(fd, type_count_2d0, 0x5dc);
+    sub_4BE980(fd, class_count_8ac, 0xc8);
+    sub_4BE980(fd, type_count2_974, 0x5dc);
+    sub_4BE980(fd, class_count2_f50, 0xc8);
+    sub_4BE980(fd, &field_1018, 2);
+    sub_4BE980(fd, &field_101a, 2);
+    sub_4BE980(fd, &field_101c, 2);
+    sub_4BE980(fd, &field_101e, 2);
+    sub_4BE980(fd, &field_24, 4);
+    sub_4BE980(fd, &field_28, 4);
+    sub_4BE980(fd, &field_2c, 4);
+    sub_4BE980(fd, &field_30, 4);
+    sub_4BE980(fd, &field_34, 4);
+    sub_4BE980(fd, &field_38, 4);
     if (g_6611fc >= g_622360)
-        sub_4BE980(fd, (char*)&field_3c, 4);
+        sub_4BE980(fd, &field_3c, 4);
     else
         field_3c = 0;
-    sub_4BE980(fd, (char*)field_40, 0x10);
-    sub_4BE980(fd, (char*)field_50, 0x10);
-    sub_4BE980(fd, (char*)field_60, 0x10);
+    sub_4BE980(fd, field_40, 0x10);
+    sub_4BE980(fd, field_50, 0x10);
+    sub_4BE980(fd, field_60, 0x10);
     if (g_6611fc >= g_62235c) {
-        sub_4BE980(fd, (char*)&scroll_dx_174, 4);
-        sub_4BE980(fd, (char*)&scroll_dy_178, 4);
-        sub_4BE980(fd, (char*)&scroll_end_x_17c, 4);
-        sub_4BE980(fd, (char*)&scroll_end_y_180, 4);
-        sub_4BE980(fd, (char*)&scroll_start_x_184, 4);
-        sub_4BE980(fd, (char*)&scroll_start_y_188, 4);
-        sub_4BE980(fd, (char*)&scroll_time_18c, 4);
-        sub_4BE980(fd, (char*)&scroll_elapsed_190, 4);
+        sub_4BE980(fd, &scroll_dx_174, 4);
+        sub_4BE980(fd, &scroll_dy_178, 4);
+        sub_4BE980(fd, &scroll_end_x_17c, 4);
+        sub_4BE980(fd, &scroll_end_y_180, 4);
+        sub_4BE980(fd, &scroll_start_x_184, 4);
+        sub_4BE980(fd, &scroll_start_y_188, 4);
+        sub_4BE980(fd, &scroll_time_18c, 4);
+        sub_4BE980(fd, &scroll_elapsed_190, 4);
     } else
         scroll_time_18c = 0;
     if (g_6611fc >= g_622358) {
-        sub_4BE980(fd, (char*)&f1020, 4);
-        sub_4BE980(fd, (char*)&f1024, 4);
+        sub_4BE980(fd, &f1020, 4);
+        sub_4BE980(fd, &f1024, 4);
         sub_4BE980(fd, &f1028, 1);
     }
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, (char*)ADDR(0x73e33c), 1);
+        sub_4BE980(fd, ADDR(0x73e33c), 1);
     b20 = 0;
     total_14 = 0;
 }
@@ -1616,7 +1616,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
     int i;
     short count;
     char c;
-    sub_4BE980(fd, (char*)&count, 2);
+    sub_4BE980(fd, &count, 2);
     if (count > 0) {
         char* buf = (char*)sub_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
@@ -1625,10 +1625,10 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
         else
             sub_5F90B0(buf);
     }
-    sub_4BE980(fd, (char*)&view_x_168, 4);
-    sub_4BE980(fd, (char*)&view_y_16c, 4);
-    sub_4BE980(fd, (char*)&view_170, 2);
-    sub_4BE980(fd, (char*)&view_172, 2);
+    sub_4BE980(fd, &view_x_168, 4);
+    sub_4BE980(fd, &view_y_16c, 4);
+    sub_4BE980(fd, &view_170, 2);
+    sub_4BE980(fd, &view_172, 2);
     int flag = 0;
     if (g_6645c4->gameMode_1D8 != 7) {
         i = 1;
@@ -1654,9 +1654,9 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
     }
     ally_all_150 = 0;
     if (attr_count > 0)
-        sub_4BE980(fd, (char*)attrs, 0x74);
+        sub_4BE980(fd, attrs, 0x74);
     short n;
-    sub_4BE980(fd, (char*)&n, 2);
+    sub_4BE980(fd, &n, 2);
     int* pl = players;
     for (short k = 0; k < n; k++) {
         char v;
@@ -1684,7 +1684,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
             stance_d8[pl[k]] = 4;
     }
     if (a3 > g_6224b8)
-        sub_4BE980(fd, (char*)stance_d8, 0x24);
+        sub_4BE980(fd, stance_d8, 0x24);
     void* sc = score_84;
     if (sc) {
         ((C_cluster_5D03A0*)sc)->D_5D03A0();
@@ -1745,7 +1745,7 @@ WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {
     short count;
-    sub_4BE980(fd, (char*)&count, 2);
+    sub_4BE980(fd, &count, 2);
     if (count > 0) {
         char* buf = (char*)sub_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
@@ -1758,10 +1758,10 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
         sub_5F90B0(buf);
 #endif
     }
-    sub_4BE980(fd, (char*)&view_x_168, 4);
-    sub_4BE980(fd, (char*)&view_y_16c, 4);
-    sub_4BE980(fd, (char*)&view_170, 2);
-    sub_4BE980(fd, (char*)&view_172, 2);
+    sub_4BE980(fd, &view_x_168, 4);
+    sub_4BE980(fd, &view_y_16c, 4);
+    sub_4BE980(fd, &view_170, 2);
+    sub_4BE980(fd, &view_172, 2);
     int flag = 0;
     if (g_6645c4->gameMode_1D8 != 7) {
         int i = 1;
@@ -1788,10 +1788,10 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
     }
     if (a3 <= g_6224d8) {
         if (attr_count > 0)
-            sub_4BE980(fd, (char*)attrs, 0x74);
+            sub_4BE980(fd, attrs, 0x74);
     }
     short n;
-    sub_4BE980(fd, (char*)&n, 2);
+    sub_4BE980(fd, &n, 2);
     for (short i = 0; i < n; i++) {
         char v;
         sub_4BE980(fd, &v, 1);
@@ -1824,7 +1824,7 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
     }
     if (a3 >= g_6224b8) {
         int st[9];
-        sub_4BE980(fd, (char*)st, 0x24);
+        sub_4BE980(fd, st, 0x24);
         if (flag == 0) {
             for (short k = 0; k < n; k++) {
                 short id;
@@ -1838,7 +1838,7 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
     }
     if (a3 >= g_6224d0) {
         int v;
-        sub_4BE980(fd, (char*)&v, 4);
+        sub_4BE980(fd, &v, 4);
         if (player_id != 0)
             SetTab_4ACB40((unsigned char)v);
     }
@@ -1872,13 +1872,13 @@ MATCH_FUNC(0x4AB9A0)
 void C_vt622368::LoadObjs_4AB9A0(int fd)
 {
     int kind;
-    sub_4BE980(fd, (char*)&obj_count, 4);
+    sub_4BE980(fd, &obj_count, 4);
     if (obj_count > 0) {
         masters_74 = (S622368Obj**)sub_5F8FF0(obj_count, 4);
-        sub_4BE980(fd, (char*)masters_74, obj_count * 4);
+        sub_4BE980(fd, masters_74, obj_count * 4);
         for (short i = 0; i < obj_count; i++) {
             if (masters_74[i]) {
-                sub_4BE980(fd, (char*)&kind, 1);
+                sub_4BE980(fd, &kind, 1);
                 LoadRec_4ABBD0(fd, i, kind, ((int)world_8c->sprites_44),
                                ((int)world_8c->sounds_3c));
             }
@@ -2083,7 +2083,7 @@ void C_vt622368::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &attr_count, 4);
     sub_4BEBD0(stream, &g_6536d6, 1);
     if (attr_count > 0)
-        sub_4BEBD0(stream, (char*)attrs, attr_count * 4);
+        sub_4BEBD0(stream, attrs, attr_count * 4);
     sub_4BEBD0(stream, &g_6536d4, 1);
     sub_4BEBD0(stream, &view_x_168, 4);
     sub_4BEBD0(stream, &view_y_16c, 4);
@@ -2103,10 +2103,10 @@ void C_vt622368::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &g_6536d4, 1);
     sub_4BEBD0(stream, &field_8, 4);
     sub_4BEBD0(stream, &field_c, 4);
-    sub_4BEBD0(stream, (char*)type_count_2d0, 0x5dc);
-    sub_4BEBD0(stream, (char*)class_count_8ac, 0xc8);
-    sub_4BEBD0(stream, (char*)type_count2_974, 0x5dc);
-    sub_4BEBD0(stream, (char*)class_count2_f50, 0xc8);
+    sub_4BEBD0(stream, type_count_2d0, 0x5dc);
+    sub_4BEBD0(stream, class_count_8ac, 0xc8);
+    sub_4BEBD0(stream, type_count2_974, 0x5dc);
+    sub_4BEBD0(stream, class_count2_f50, 0xc8);
     sub_4BEBD0(stream, &field_1018, 2);
     sub_4BEBD0(stream, &field_101a, 2);
     sub_4BEBD0(stream, &field_101c, 2);

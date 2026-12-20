@@ -194,7 +194,7 @@ int C_pnl_pic::LoadPicture_4B81C0()
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void* __cdecl sub_5F8F80(unsigned int size);
-extern int __cdecl sub_4BE980(int a1, void* dst, int n);
+extern void __cdecl sub_4BE980(int a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern int __cdecl sub_5FCB40(void* dst, void* src, int n);

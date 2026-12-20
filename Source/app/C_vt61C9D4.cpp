@@ -18,7 +18,7 @@ C_vt61C9D4* C_vt61C9D4::Init_405680(int a1, int a2)
 }
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"

@@ -6,7 +6,7 @@
 #include "C_vt61C71C.hpp"
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 extern float g_61c718;            // 9.92
 // Action base: 0x4095A0 load ctor.
@@ -26,7 +26,7 @@ T_402D50::T_402D50(int fd, int a2) : BActApp(fd, a2, 1)
     this->type_04 = 3;
     if (g_6611fc >= g_61c718)
     {
-        sub_4BE980(fd, (char*)&this->field_40, 4);
+        sub_4BE980(fd, &this->field_40, 4);
         return;
     }
     this->field_40 = 1;

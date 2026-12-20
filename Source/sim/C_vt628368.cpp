@@ -6,7 +6,7 @@
 // 0x4095A0 / 0x409600, vptr 0x628368, code 0x68, defaults +0x44 = 1,
 // +0x48 = -1, +0x5C = -1.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
 class T53F310Action {

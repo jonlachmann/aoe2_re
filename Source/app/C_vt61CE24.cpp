@@ -140,7 +140,7 @@ T_407DC0::~T_407DC0()
 }
 #endif
 
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 // 0x407ED0 — vtable +0x22C: load from a saved game: base 0x48C430, the +0x12C
 // byte, the +0x134 byte (data version >= 6.5), then a fresh action list.
@@ -1103,23 +1103,23 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
     Reset_492340(fd);
     Load_41A280(fd, a2);
     byte_4e = 0x1e;
-    sub_4BE980(fd, (char*)&trailRemainder_A8, 4);
-    sub_4BE980(fd, (char*)&field_AC, 4);
-    sub_4BE980(fd, (char*)&field_B0, 4);
-    sub_4BE980(fd, (char*)&field_B4, 4);
-    sub_4BE980(fd, (char*)&angle_B8, 4);
-    sub_4BE980(fd, (char*)&turnTime_BC, 4);
-    sub_4BE980(fd, (char*)&field_C4, 4);
-    sub_4BE980(fd, (char*)&field_C8, 4);
-    sub_4BE980(fd, (char*)&field_CC, 4);
-    sub_4BE980(fd, (char*)&field_D0, 4);
-    sub_4BE980(fd, (char*)&byte_D4, 1);
+    sub_4BE980(fd, &trailRemainder_A8, 4);
+    sub_4BE980(fd, &field_AC, 4);
+    sub_4BE980(fd, &field_B0, 4);
+    sub_4BE980(fd, &field_B4, 4);
+    sub_4BE980(fd, &angle_B8, 4);
+    sub_4BE980(fd, &turnTime_BC, 4);
+    sub_4BE980(fd, &field_C4, 4);
+    sub_4BE980(fd, &field_C8, 4);
+    sub_4BE980(fd, &field_CC, 4);
+    sub_4BE980(fd, &field_D0, 4);
+    sub_4BE980(fd, &byte_D4, 1);
     sub_4BE980(fd, &byte_D5, 1);
     if (g_6611fc >= 9.58f)
         sub_4BE980(fd, &onGround_C0, 1);
     int n;
     T48C860Path* prev = 0;
-    sub_4BE980(fd, (char*)&n, 4);
+    sub_4BE980(fd, &n, 4);
     for (int i = 0; i < n; i++) {
         T48C860Path* p = new T48C860Path();
         if (!p)
@@ -1131,7 +1131,7 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
     path_108 = prev;
     if (g_6611fc >= 10.1f) {
         int has;
-        sub_4BE980(fd, (char*)&has, 4);
+        sub_4BE980(fd, &has, 4);
         if (has == 1) {
             pendingPath_10C = new T48C860Path();
             if (!pendingPath_10C)
@@ -1141,36 +1141,36 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
     }
     int has2;
     T48C860Vec v;
-    sub_4BE980(fd, (char*)&has2, 4);
+    sub_4BE980(fd, &has2, 4);
     if (has2 == 1) {
         mover_110 = new T48C860Mover();
         if (!mover_110)
             return 0;
-        sub_4BE980(fd, (char*)&v, 12);
+        sub_4BE980(fd, &v, 12);
         ((T48C860Mover*)mover_110)->vel = v;
-        sub_4BE980(fd, (char*)&v, 12);
+        sub_4BE980(fd, &v, 12);
         ((T48C860Mover*)mover_110)->acc = v;
     }
-    sub_4BE980(fd, (char*)&position_E4, 12);
-    sub_4BE980(fd, (char*)&forward_F0, 12);
-    sub_4BE980(fd, (char*)&side_FC, 12);
-    sub_4BE980(fd, (char*)&moveTime_114, 4);
+    sub_4BE980(fd, &position_E4, 12);
+    sub_4BE980(fd, &forward_F0, 12);
+    sub_4BE980(fd, &side_FC, 12);
+    sub_4BE980(fd, &moveTime_114, 4);
     int cnt;
-    sub_4BE980(fd, (char*)&cnt, 4);
+    sub_4BE980(fd, &cnt, 4);
     if (cnt > 0) {
         if (!GrowWaypoints_48E4F0(cnt))
             return 0;
         for (int j = 0; j < cnt; j++) {
-            sub_4BE980(fd, (char*)&v, 12);
+            sub_4BE980(fd, &v, 12);
             ((T48C860Vec*)waypoints_D8)[j] = v;
         }
     }
     waypointCount_DC = cnt;
     if (g_6611fc >= 10.05f) {
-        sub_4BE980(fd, (char*)&field_118, 4);
+        sub_4BE980(fd, &field_118, 4);
         sub_4BE980(fd, field_11C, 12);
         if (g_6611fc >= 10.06f)
-            sub_4BE980(fd, (char*)&field_128, 4);
+            sub_4BE980(fd, &field_128, 4);
         else
             field_128 = 0;
     } else {
@@ -1179,7 +1179,7 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
     }
     if (g_6611fc == 10.64f) {
         int tmp;
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
     }
     return 1;
 }
@@ -1203,7 +1203,7 @@ void C_vt61CE24::Save_48C860(void* fd)
     sub_4BEBD0(fd, &field_C8, 4);
     sub_4BEBD0(fd, &field_CC, 4);
     sub_4BEBD0(fd, &field_D0, 4);
-    sub_4BEBD0(fd, (char*)&byte_D4, 1);
+    sub_4BEBD0(fd, &byte_D4, 1);
     sub_4BEBD0(fd, &byte_D5, 1);
     sub_4BEBD0(fd, &onGround_C0, 1);
     int n = 0;
@@ -1229,9 +1229,9 @@ void C_vt61CE24::Save_48C860(void* fd)
         sub_4BEBD0(fd, mover_110, 12);
         sub_4BEBD0(fd, (char*)mover_110 + 12, 12);
     }
-    sub_4BEBD0(fd, (char*)&position_E4, 12);
-    sub_4BEBD0(fd, (char*)&forward_F0, 12);
-    sub_4BEBD0(fd, (char*)&side_FC, 12);
+    sub_4BEBD0(fd, &position_E4, 12);
+    sub_4BEBD0(fd, &forward_F0, 12);
+    sub_4BEBD0(fd, &side_FC, 12);
     sub_4BEBD0(fd, &moveTime_114, 4);
     sub_4BEBD0(fd, &waypointCount_DC, 4);
     for (int j = 0; j < waypointCount_DC; j++)

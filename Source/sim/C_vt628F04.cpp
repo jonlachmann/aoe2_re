@@ -162,7 +162,7 @@ C_vt628F04_548720::~C_vt628F04_548720()
 // version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
 #ifndef MATCHED_NATIVE
 extern float g_6611fc;                // data file version
-extern int __cdecl sub_4BE980(int file, void* buf, int len);
+extern void __cdecl sub_4BE980(int file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, int unit); };
 MATCH_FUNC(0x548790)
 int C_vt628F04::Load_548790(int file, int unit)

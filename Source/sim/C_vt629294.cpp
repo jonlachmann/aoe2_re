@@ -28,7 +28,7 @@ C_vt629294* C_vt629294::D_54C040(int flags)
 // gets its own EH epilogue in the >= 10.27 read branch (any emitted function
 // before it gives the original's shared exit).
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 #include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)

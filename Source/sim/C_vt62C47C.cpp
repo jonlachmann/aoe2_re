@@ -809,7 +809,7 @@ public:
 
 // 0x5C0BB0 — load ctor: base 0x4CD5C0(fd, a2), vptr 0x62C47C, table resets,
 // then the per-version scenario fields from fd (0x4BE980). 0x5C0D80 is its tail.
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x5C0BB0)
 C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
 {
@@ -829,13 +829,13 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
     }
     if (version_18ec > 1.13f) {
         for (i = 0; i < 16; i++) {
-            sub_4BE980(fd, (char*)&limits_19f4[i][0], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][1], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][2], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][3], 4);
+            sub_4BE980(fd, &limits_19f4[i][0], 4);
+            sub_4BE980(fd, &limits_19f4[i][1], 4);
+            sub_4BE980(fd, &limits_19f4[i][2], 4);
+            sub_4BE980(fd, &limits_19f4[i][3], 4);
             if (version_18ec >= 1.17f) {
-                sub_4BE980(fd, (char*)&limits_19f4[i][4], 4);
-                sub_4BE980(fd, (char*)&limits_19f4[i][5], 4);
+                sub_4BE980(fd, &limits_19f4[i][4], 4);
+                sub_4BE980(fd, &limits_19f4[i][5], 4);
             } else {
                 limits_19f4[i][4] = 100;
                 limits_19f4[i][5] = 0;
@@ -843,66 +843,66 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
         }
     } else {
         for (i = 0; i < 16; i++) {
-            sub_4BE980(fd, (char*)&f19b0[i], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][0], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][1], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][2], 4);
-            sub_4BE980(fd, (char*)&limits_19f4[i][3], 4);
-            sub_4BE980(fd, (char*)&flag_1930[i], 4);
-            sub_4BE980(fd, (char*)&id_1970[i], 4);
-            sub_4BE980(fd, (char*)&kind_18f0[i], 4);
+            sub_4BE980(fd, &f19b0[i], 4);
+            sub_4BE980(fd, &limits_19f4[i][0], 4);
+            sub_4BE980(fd, &limits_19f4[i][1], 4);
+            sub_4BE980(fd, &limits_19f4[i][2], 4);
+            sub_4BE980(fd, &limits_19f4[i][3], 4);
+            sub_4BE980(fd, &flag_1930[i], 4);
+            sub_4BE980(fd, &id_1970[i], 4);
+            sub_4BE980(fd, &kind_18f0[i], 4);
         }
     }
     if (version_18ec > 1.02f)
-        sub_4BE980(fd, (char*)&tmp, 4);
-    sub_4BE980(fd, (char*)&f1b74, 0x18);
-    sub_4BE980(fd, (char*)&f4ccc, 4);
+        sub_4BE980(fd, &tmp, 4);
+    sub_4BE980(fd, &f1b74, 0x18);
+    sub_4BE980(fd, &f4ccc, 4);
     if (version_18ec >= 1.13f) {
-        sub_4BE980(fd, (char*)&f5224, 4);
-        sub_4BE980(fd, (char*)&f5228, 4);
-        sub_4BE980(fd, (char*)&f522c, 4);
+        sub_4BE980(fd, &f5224, 4);
+        sub_4BE980(fd, &f5228, 4);
+        sub_4BE980(fd, &f522c, 4);
     } else {
         f5224 = 4;
         f5228 = 900;
         f522c = 9000;
     }
-    sub_4BE980(fd, (char*)f488c, 0x400);
+    sub_4BE980(fd, f488c, 0x400);
     for (i = 0; i < 16; i++)
-        sub_4BE980(fd, (char*)f1b8c[i], 0x2d0);
+        sub_4BE980(fd, f1b8c[i], 0x2d0);
     if (version_18ec > 1.02f)
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
     if (version_18ec == 1.01f) {
         for (i = 0; i < 16; i++)
-            sub_4BE980(fd, (char*)f4c8c, 0x40);
+            sub_4BE980(fd, f4c8c, 0x40);
     }
     if (version_18ec >= 1.02f)
-        sub_4BE980(fd, (char*)f4c8c, 0x40);
+        sub_4BE980(fd, f4c8c, 0x40);
     if (version_18ec >= 1.18f) {
-        sub_4BE980(fd, (char*)f5230, 0x40);
-        sub_4BE980(fd, (char*)f5270, 0x780);
-        sub_4BE980(fd, (char*)f59f0, 0x40);
-        sub_4BE980(fd, (char*)f5a30, 0x780);
-        sub_4BE980(fd, (char*)f61b0, 0x40);
-        sub_4BE980(fd, (char*)f4cd8, 0x500);
+        sub_4BE980(fd, f5230, 0x40);
+        sub_4BE980(fd, f5270, 0x780);
+        sub_4BE980(fd, f59f0, 0x40);
+        sub_4BE980(fd, f5a30, 0x780);
+        sub_4BE980(fd, f61b0, 0x40);
+        sub_4BE980(fd, f4cd8, 0x500);
     } else if (version_18ec > 1.03f) {
-        sub_4BE980(fd, (char*)f5270, 0x500);
+        sub_4BE980(fd, f5270, 0x500);
     }
     if (version_18ec > 1.04f) {
         if (version_18ec < 1.12f) {
-            sub_4BE980(fd, (char*)f51d8, 4);
+            sub_4BE980(fd, f51d8, 4);
             f51d8[1] = 0;
             f51d8[2] = 0;
         } else {
-            sub_4BE980(fd, (char*)f51d8, 0xc);
+            sub_4BE980(fd, f51d8, 0xc);
         }
     }
     if (version_18ec > 1.05f)
-        sub_4BE980(fd, (char*)f51e4, 0x40);
+        sub_4BE980(fd, f51e4, 0x40);
     if (version_18ec > 1.02f)
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
     if (version_18ec >= 1.19f) {
-        sub_4BE980(fd, (char*)&f61f0, 4);
-        sub_4BE980(fd, (char*)&f61f4, 4);
+        sub_4BE980(fd, &f61f0, 4);
+        sub_4BE980(fd, &f61f4, 4);
     } else {
         f61f0 = -1;
         f61f4 = -1;

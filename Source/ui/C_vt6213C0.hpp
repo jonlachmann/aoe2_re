@@ -242,8 +242,8 @@ public:
     short f_8ec0;  // +0x8EC0
     short f_8ec2;  // +0x8EC2
     char pad_8EC4[0x9];
-    char f8ecd;                 // +0x8ECD
-    char f8ece;                 // +0x8ECE
+    unsigned char all_visible_8ecd; // +0x8ECD reveal map
+    unsigned char no_fog_8ece;  // +0x8ECE
     char pad_8ecf;
     int nExt_8ed0;              // +0x8ED0 extents in use
     int capExt_8ed4;            // +0x8ED4 capacity of ext_8ed8 / pairs_8edc

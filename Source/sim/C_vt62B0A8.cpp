@@ -2,7 +2,7 @@
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt62B198.hpp"
 
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 
 
@@ -170,7 +170,7 @@ int C_vt62B0A8::Read_596720(void* f, int a2, int a3, int a4)
 
 // 0x5968C0 — table-load: type-70 load 0x5981A0, copy the type-80 fields from
 // the template tbl[+0x12] when present, then read the word at +0x1C2.
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x5968C0)
 int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
 {
@@ -203,7 +203,7 @@ int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
         for (int j = 0; j < 6; j++)
             f20e[j] = src->f20e[j];
     }
-    sub_4BE980(fd, (char*)&f1c2, 2);
+    sub_4BE980(fd, &f1c2, 2);
     return 1;
 }
 
@@ -361,40 +361,40 @@ int C_vt62B0A8::Load_596480(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 #else
     Load_597CE0(fd, tbl2, tbl3);
     type_04 = 0x50;
-    sub_4BE980(fd, (char*)&b, 2);
-    sub_4BE980(fd, (char*)&f1c0, 1);
-    sub_4BE980(fd, (char*)&f1c2, 2);
-    sub_4BE980(fd, (char*)&f1c4, 1);
-    sub_4BE980(fd, (char*)&f1c6, 2);
-    sub_4BE980(fd, (char*)&f1c8, 2);
-    sub_4BE980(fd, (char*)&f1ca, 2);
-    sub_4BE980(fd, (char*)&f1cc, 2);
-    sub_4BE980(fd, (char*)&f1ce, 1);
+    sub_4BE980(fd, &b, 2);
+    sub_4BE980(fd, &f1c0, 1);
+    sub_4BE980(fd, &f1c2, 2);
+    sub_4BE980(fd, &f1c4, 1);
+    sub_4BE980(fd, &f1c6, 2);
+    sub_4BE980(fd, &f1c8, 2);
+    sub_4BE980(fd, &f1ca, 2);
+    sub_4BE980(fd, &f1cc, 2);
+    sub_4BE980(fd, &f1ce, 1);
     for (i = 0; i < 4; i++) {
-        sub_4BE980(fd, (char*)&f1d0[i], 2);
-        sub_4BE980(fd, (char*)&f1d8[i], 4);
-        sub_4BE980(fd, (char*)&f1e8[i], 4);
+        sub_4BE980(fd, &f1d0[i], 2);
+        sub_4BE980(fd, &f1d8[i], 4);
+        sub_4BE980(fd, &f1e8[i], 4);
     }
     if (g_6611fc >= 9.89f)
-        sub_4BE980(fd, (char*)&f1f8, 2);
+        sub_4BE980(fd, &f1f8, 2);
     else
         f1f8 = -1;
-    sub_4BE980(fd, (char*)&f1fa, 2);
-    sub_4BE980(fd, (char*)&a, 2);
-    sub_4BE980(fd, (char*)&c, 2);
-    sub_4BE980(fd, (char*)&f200, 1);
-    sub_4BE980(fd, (char*)&f204, 4);
-    sub_4BE980(fd, (char*)&f208, 4);
+    sub_4BE980(fd, &f1fa, 2);
+    sub_4BE980(fd, &a, 2);
+    sub_4BE980(fd, &c, 2);
+    sub_4BE980(fd, &f200, 1);
+    sub_4BE980(fd, &f204, 4);
+    sub_4BE980(fd, &f208, 4);
     if (g_6611fc >= 9.26f) {
-        sub_4BE980(fd, (char*)&f20c, 2);
+        sub_4BE980(fd, &f20c, 2);
         for (i = 0; i < 6; i++)
-            sub_4BE980(fd, (char*)&f20e[i], 1);
+            sub_4BE980(fd, &f20e[i], 1);
     } else if (g_6611fc >= 9.06f) {
         short t0;
-        sub_4BE980(fd, (char*)&f20c, 2);
+        sub_4BE980(fd, &f20c, 2);
         for (i = 0; i < 5; i++) {
-            sub_4BE980(fd, (char*)&t0, 2);
-            sub_4BE980(fd, (char*)&t0, 2);
+            sub_4BE980(fd, &t0, 2);
+            sub_4BE980(fd, &t0, 2);
         }
         for (i = 0; i < 6; i++)
             f20e[i] = 0;

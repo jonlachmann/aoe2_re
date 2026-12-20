@@ -9,7 +9,7 @@
 // target and keeps its object id; type kind 1 tells the unit's sound object
 // 0x2DB/0x277.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T541250Sound {
 public:
     void SetOrder_412BE0(int id);

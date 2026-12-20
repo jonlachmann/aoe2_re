@@ -5,7 +5,7 @@
 #include "gfx/T462C10.hpp"
 
 // sub_4BE980 = read(fd, buf, size), cdecl.
-extern int __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void __cdecl sub_499C40(int* slot, char* src);
 extern void __cdecl sub_5F90B0(void* p);

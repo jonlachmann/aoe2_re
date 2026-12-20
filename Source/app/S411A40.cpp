@@ -3,7 +3,7 @@
 #include "Function.hpp"
 #include "app/S411A40.hpp"
 
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x411A40 — ctor: the world in +0x00, all 80 timers off.
@@ -23,7 +23,7 @@ S411A40* S411A40::Load_411A60(int fd, int owner)
     world_0 = owner;
     for (int i = 0; i < 8; i++)
         for (int j = 0; j < 10; j++)
-            sub_4BE980(fd, (char*)&((int (*)[10])timers_4)[i][j], 4);
+            sub_4BE980(fd, &((int (*)[10])timers_4)[i][j], 4);
     return this;
 }
 

@@ -1048,7 +1048,7 @@ void C_cluster_465B10::Save_467F70(int fd)
 // 0x468110 — read the layout back (0x467F70 format), with the fields that
 // older data versions (g_6611fc) lacked defaulted and the dropped ones
 // skipped; slot tables come from 0x465A20.
-extern int __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;                     // data file version
 MATCH_FUNC(0x468110)
 void C_cluster_465B10::Load_468110(int fd)

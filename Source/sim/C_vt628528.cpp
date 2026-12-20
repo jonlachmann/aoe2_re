@@ -5,7 +5,7 @@
 // player (calloc of the world's player count).
 #ifndef MATCHED_NATIVE
 int __cdecl sub_5F8FF0(int n, int size);
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
 class T540C10Owner { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
 class T540C10Unit { public: char pad_00[0xc]; T540C10Owner* owner_0c; };

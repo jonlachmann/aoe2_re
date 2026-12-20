@@ -19,7 +19,7 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* 
     short m;
     short n;
     owner_8 = owner;
-    sub_4BE980(fd, (char*)&count_4, 2);
+    sub_4BE980(fd, &count_4, 2);
     if (count_4 > 0) {
         recs_0 = (C_cluster_58F260_Rec*)sub_5F8FF0(0x44, count_4);
         for (i = 0; i < count_4; i++) {
@@ -27,33 +27,33 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* 
             if (g_6611fc < 9.72f)
                 n = 4;
             for (m = 0; m < n; m++)
-                sub_4BE980(fd, (char*)&recs_0[i].attr_4[m], 2);
+                sub_4BE980(fd, &recs_0[i].attr_4[m], 2);
             for (m = 0; m < 3; m++) {
-                sub_4BE980(fd, (char*)&recs_0[i].a16[m], 2);
-                sub_4BE980(fd, (char*)&recs_0[i].a1c[m], 2);
-                sub_4BE980(fd, (char*)&recs_0[i].a22[m], 1);
+                sub_4BE980(fd, &recs_0[i].a16[m], 2);
+                sub_4BE980(fd, &recs_0[i].a1c[m], 2);
+                sub_4BE980(fd, &recs_0[i].a22[m], 1);
             }
-            sub_4BE980(fd, (char*)&recs_0[i].w10, 2);
+            sub_4BE980(fd, &recs_0[i].w10, 2);
             if (g_6611fc >= 10.22f)
-                sub_4BE980(fd, (char*)&recs_0[i].w12, 2);
+                sub_4BE980(fd, &recs_0[i].w12, 2);
             else
                 recs_0[i].w12 = -1;
             if (g_6611fc >= 10.77f)
-                sub_4BE980(fd, (char*)&recs_0[i].w14, 2);
+                sub_4BE980(fd, &recs_0[i].w14, 2);
             else
                 recs_0[i].w14 = 0;
-            sub_4BE980(fd, (char*)&recs_0[i].w30, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].w32, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].w34, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].w26, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].id_28, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].w2a, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].w2c, 2);
-            sub_4BE980(fd, (char*)&recs_0[i].b2e, 1);
-            sub_4BE980(fd, (char*)&recs_0[i].i38, 4);
-            sub_4BE980(fd, (char*)&recs_0[i].i3c, 4);
-            sub_4BE980(fd, (char*)&recs_0[i].i40, 4);
-            sub_4BE980(fd, (char*)&len, 2);
+            sub_4BE980(fd, &recs_0[i].w30, 2);
+            sub_4BE980(fd, &recs_0[i].w32, 2);
+            sub_4BE980(fd, &recs_0[i].w34, 2);
+            sub_4BE980(fd, &recs_0[i].w26, 2);
+            sub_4BE980(fd, &recs_0[i].id_28, 2);
+            sub_4BE980(fd, &recs_0[i].w2a, 2);
+            sub_4BE980(fd, &recs_0[i].w2c, 2);
+            sub_4BE980(fd, &recs_0[i].b2e, 1);
+            sub_4BE980(fd, &recs_0[i].i38, 4);
+            sub_4BE980(fd, &recs_0[i].i3c, 4);
+            sub_4BE980(fd, &recs_0[i].i40, 4);
+            sub_4BE980(fd, &len, 2);
             if (len > 0) {
                 recs_0[i].name_0 = (char*)sub_5F8FF0(1, len);
                 sub_4BE980(fd, recs_0[i].name_0, len);

@@ -45,7 +45,7 @@ void C_vt61DA40::M_41A3B0(int a1)
 // 0x4116E0 / 0x411760 — 0x1C8-byte record the unit AI loads on the stack
 // (50 8-byte slots, two ids, a point, five ids, flags). Constructor: ids
 // and the point (ctor 0x4BD7C0) as member initialisers, then the defaults.
-void __cdecl sub_4BE980(int fd, char* buf, int n);   // read
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 #include "app/S4116E0_4116E0.hpp"
 MATCH_FUNC(0x4116E0)
 S4116E0_4116E0::S4116E0_4116E0() : field_190(-1), field_194(-1), pt_198(0, 0, 0)
@@ -68,19 +68,19 @@ MATCH_FUNC(0x411760)
 void S4116E0_4116E0::Load_411760(int fd)
 {
     int t;
-    sub_4BE980(fd, (char*)&field_190, 4);
-    sub_4BE980(fd, (char*)&field_194, 4);
-    sub_4BE980(fd, (char*)&t, 4);
+    sub_4BE980(fd, &field_190, 4);
+    sub_4BE980(fd, &field_194, 4);
+    sub_4BE980(fd, &t, 4);
     pt_198.x = t;
-    sub_4BE980(fd, (char*)&t, 4);
+    sub_4BE980(fd, &t, 4);
     pt_198.y = t;
-    sub_4BE980(fd, (char*)&t, 4);
+    sub_4BE980(fd, &t, 4);
     pt_198.z = t;
-    sub_4BE980(fd, (char*)field_1a4, 0x14);
-    sub_4BE980(fd, (char*)&field_1b8, 1);
-    sub_4BE980(fd, (char*)recs_0, 0x190);
-    sub_4BE980(fd, (char*)&field_1bc, 4);
-    sub_4BE980(fd, (char*)&field_1c0, 4);
+    sub_4BE980(fd, field_1a4, 0x14);
+    sub_4BE980(fd, &field_1b8, 1);
+    sub_4BE980(fd, recs_0, 0x190);
+    sub_4BE980(fd, &field_1bc, 4);
+    sub_4BE980(fd, &field_1c0, 4);
 }
 
 #pragma function(memset, strcpy)

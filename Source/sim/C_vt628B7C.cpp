@@ -38,7 +38,7 @@ public:
 };
 // 0x546770 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628B7C, code 0x66; reads type/progress/+0x48, then the sound ids.
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class C_vt628B7C_546770 : public T546850Action {
 public:
     C_vt628B7C_546770(int file, int unit);

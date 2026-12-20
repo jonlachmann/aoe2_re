@@ -4,7 +4,7 @@
 #include "Function.hpp"
 #include "sim/C_vt62B198.hpp"
 
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 
 // 0x597BB0 — copy the type-70 (creatable) record from src after the base copy
@@ -48,7 +48,7 @@ int C_vt62B198::Copy_597BB0(C_vt62B198* src)
 // built by 0x59B8A0 for type 0x46). Fields gated on the data version float
 // g_6611fc; before 7.01 the +0x184 / +0x15C shorts come from the attribute
 // list (types 3 / 4).
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 
 MATCH_FUNC(0x597CE0)
@@ -61,28 +61,28 @@ int C_vt62B198::Load_597CE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
     Load_4750D0(fd, tbl2, tbl3);
     type_04 = 0x46;
     for (int i = 0; i < 3; i++)
-        sub_4BE980(fd, (char*)&ent_16c[i], 6);
-    sub_4BE980(fd, (char*)&f17e, 2);
-    sub_4BE980(fd, (char*)&f180, 2);
-    sub_4BE980(fd, (char*)&f182, 1);
-    sub_4BE980(fd, (char*)&f188, 4);
-    sub_4BE980(fd, (char*)&f18c, 4);
-    sub_4BE980(fd, (char*)&f190, 1);
+        sub_4BE980(fd, &ent_16c[i], 6);
+    sub_4BE980(fd, &f17e, 2);
+    sub_4BE980(fd, &f180, 2);
+    sub_4BE980(fd, &f182, 1);
+    sub_4BE980(fd, &f188, 4);
+    sub_4BE980(fd, &f18c, 4);
+    sub_4BE980(fd, &f190, 1);
     if (g_6611fc >= 10.49f)
-        sub_4BE980(fd, (char*)&f1b1, 1);
+        sub_4BE980(fd, &f1b1, 1);
     else
         f1b1 = 0;
     if (g_6611fc >= 10.73f)
-        sub_4BE980(fd, (char*)&idx, 4);
+        sub_4BE980(fd, &idx, 4);
     else
         idx = -1;
     f1b4 = idx >= 0 ? (char*)tbl2[idx] : 0;
     if (g_6611fc >= 9.07f) {
-        sub_4BE980(fd, (char*)&f194, 4);
-        sub_4BE980(fd, (char*)&f198, 1);
-        sub_4BE980(fd, (char*)&f19c, 4);
-        sub_4BE980(fd, (char*)&f1a0, 4);
-        sub_4BE980(fd, (char*)&f1a4, 4);
+        sub_4BE980(fd, &f194, 4);
+        sub_4BE980(fd, &f198, 1);
+        sub_4BE980(fd, &f19c, 4);
+        sub_4BE980(fd, &f1a0, 4);
+        sub_4BE980(fd, &f1a4, 4);
     } else {
         f194 = 1.0f;
         f198 = 10;
@@ -91,18 +91,18 @@ int C_vt62B198::Load_597CE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
         f1a4 = 1.0f;
     }
     if (g_6611fc >= 9.08f)
-        sub_4BE980(fd, (char*)&f1a8, 4);
+        sub_4BE980(fd, &f1a8, 4);
     else
         f1a8 = -1;
     if (g_6611fc >= 9.2f) {
-        sub_4BE980(fd, (char*)&f1ac, 4);
-        sub_4BE980(fd, (char*)&f1b0, 1);
+        sub_4BE980(fd, &f1ac, 4);
+        sub_4BE980(fd, &f1b0, 1);
     } else {
         f1ac = -1;
         f1b0 = 0;
     }
     if (g_6611fc >= 7.01f) {
-        sub_4BE980(fd, (char*)&f184, 2);
+        sub_4BE980(fd, &f184, 2);
         return 1;
     }
     f184 = -1;

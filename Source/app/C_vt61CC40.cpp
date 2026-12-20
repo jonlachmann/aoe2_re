@@ -17,7 +17,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 class BActCC40 {
@@ -58,14 +58,14 @@ MATCH_FUNC(0x406460)
 T_406460::T_406460(int fd, int a2) : BActCC40(fd, a2, 1)
 {
     this->type_04 = 8;
-    sub_4BE980(fd, (char*)&this->field_40, 4);
-    sub_4BE980(fd, (char*)&this->field_44, 4);
-    sub_4BE980(fd, (char*)&this->field_48, 4);
-    sub_4BE980(fd, (char*)&this->field_4c, 4);
-    sub_4BE980(fd, (char*)&this->field_50, 4);
+    sub_4BE980(fd, &this->field_40, 4);
+    sub_4BE980(fd, &this->field_44, 4);
+    sub_4BE980(fd, &this->field_48, 4);
+    sub_4BE980(fd, &this->field_4c, 4);
+    sub_4BE980(fd, &this->field_50, 4);
     this->field_58 = this->unit_08->master_08->byte_16e;
     if (g_6611fc >= 10.29)
-        sub_4BE980(fd, (char*)&this->field_54, 4);
+        sub_4BE980(fd, &this->field_54, 4);
     this->field_5c = 0;
 }
 #endif

@@ -13,7 +13,7 @@ extern char g_vt_6291ACf;
 // base action 0x4095A0 / 0x409600, vptr 0x6291AC, code 0x6F. +0x40/+0x44
 // (saves >= 10.07) and +0x48..+0x50 (saves >= 10.04) default to -1.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 class T54AFE0Obj {
 public:

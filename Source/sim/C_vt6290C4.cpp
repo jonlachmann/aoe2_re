@@ -4,7 +4,7 @@
 // 0x54AB40 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6290C4, code 0x67; reads the tech id (+0x40) and +0x44.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T54AB40Action {
 public:
     T54AB40Action(int file, int unit, int a3);

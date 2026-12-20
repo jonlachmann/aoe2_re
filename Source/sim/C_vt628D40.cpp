@@ -4,7 +4,7 @@
 // 0x547830 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628D40, code 0x83; reads +0x40 and +0x44.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T547830Action {
 public:
     T547830Action(int file, int unit, int a3);

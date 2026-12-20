@@ -29,7 +29,7 @@ public:
     void* field_0c;               // +0x0C
 };
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
 class U401000 { public: char pad_00[8]; C_vt620E50* master_08; int Get_529B60(short id); };
@@ -78,24 +78,24 @@ T_401000::T_401000(int fd, int a2) : BActApp(fd, a2, 1)
 {
     short id;
     this->type_04 = 9;
-    sub_4BE980(fd, (char*)&this->field_4c, 4);
-    sub_4BE980(fd, (char*)&this->field_50, 4);
-    sub_4BE980(fd, (char*)&this->field_54, 2);
-    sub_4BE980(fd, (char*)&this->field_56, 2);
-    sub_4BE980(fd, (char*)&this->field_58, 1);
-    sub_4BE980(fd, (char*)&this->field_59, 1);
-    sub_4BE980(fd, (char*)&this->field_5a, 1);
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &this->field_4c, 4);
+    sub_4BE980(fd, &this->field_50, 4);
+    sub_4BE980(fd, &this->field_54, 2);
+    sub_4BE980(fd, &this->field_56, 2);
+    sub_4BE980(fd, &this->field_58, 1);
+    sub_4BE980(fd, &this->field_59, 1);
+    sub_4BE980(fd, &this->field_5a, 1);
+    sub_4BE980(fd, &id, 2);
     this->field_40 = this->unit_08->Get_529B60(id);
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     this->field_44 = this->unit_08->Get_529B60(id);
-    sub_4BE980(fd, (char*)&id, 2);
+    sub_4BE980(fd, &id, 2);
     this->field_48 = this->unit_08->Get_529B60(id);
     if (g_6611fc >= 9.02f)
     {
-        sub_4BE980(fd, (char*)&this->field_5c, 4);
-        sub_4BE980(fd, (char*)&this->field_60, 4);
-        sub_4BE980(fd, (char*)&this->field_64, 4);
+        sub_4BE980(fd, &this->field_5c, 4);
+        sub_4BE980(fd, &this->field_60, 4);
+        sub_4BE980(fd, &this->field_64, 4);
     }
 }
 // 0x4012F0 — move-to action ctor to a point: no target, defaults from the
@@ -1689,7 +1689,7 @@ int C_vt61D2C0::M_409560()
 // load, as methods of the base-action model C_vt61C524 (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
-extern void __cdecl sub_4BE980(int fd, char* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_61c718;
 extern float g_6611fc;
 // Nested lookup behind the +0x08 unit: unit->field_08->field_f8->field_04[idx].
@@ -1746,35 +1746,35 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
     this->actionType_04 = 0;
     this->actor_08 = (C_vt61CE24*)a2;
     this->subActions_34 = this->MakeActionList_409810(a2);
-    sub_4BE980(fd, (char*)&this->state_0c, 1);
-    sub_4BE980(fd, (char*)&a2, 4);
+    sub_4BE980(fd, &this->state_0c, 1);
+    sub_4BE980(fd, &a2, 4);
     if (a2 == -1)
         this->target_10 = 0;
     else
         this->target_10 = (C_vt627094*)a2;
-    sub_4BE980(fd, (char*)&a2, 4);
+    sub_4BE980(fd, &a2, 4);
     if (a2 == -1)
         this->target2_14 = 0;
     else
         this->target2_14 = (C_vt627094*)a2;
-    sub_4BE980(fd, (char*)&this->targetId_18, 4);
-    sub_4BE980(fd, (char*)&this->target2Id_1C, 4);
-    sub_4BE980(fd, (char*)&this->targetX_20, 4);
-    sub_4BE980(fd, (char*)&this->targetY_24, 4);
-    sub_4BE980(fd, (char*)&this->targetZ_28, 4);
-    sub_4BE980(fd, (char*)&this->timer_2C, 4);
+    sub_4BE980(fd, &this->targetId_18, 4);
+    sub_4BE980(fd, &this->target2Id_1C, 4);
+    sub_4BE980(fd, &this->targetX_20, 4);
+    sub_4BE980(fd, &this->targetY_24, 4);
+    sub_4BE980(fd, &this->targetZ_28, 4);
+    sub_4BE980(fd, &this->timer_2C, 4);
     if (g_6611fc >= g_61c718)
-        sub_4BE980(fd, (char*)&this->field_3d, 1);
+        sub_4BE980(fd, &this->field_3d, 1);
     else
         this->field_3d = 0;
-    sub_4BE980(fd, (char*)&idx, 2);
+    sub_4BE980(fd, &idx, 2);
     if (idx == -1)
         this->task_30 = 0;
     else
         this->task_30 = ((W409600B*)((C_vt627094*)this->actor_08)->master_08)->field_f8->field_04[idx];
-    sub_4BE980(fd, (char*)&this->field_3c, 1);
+    sub_4BE980(fd, &this->field_3c, 1);
     this->subActions_34->Load_4057F0(fd);
-    sub_4BE980(fd, (char*)&idx, 2);
+    sub_4BE980(fd, &idx, 2);
     this->sprite_38 = (C_cluster_525610*)((C_vt627094*)this->actor_08)->Get_529B60(idx);
     return 1;
 }

@@ -24,7 +24,7 @@ void C_vt61CAB4::Init_4057D0()
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
 // word, each made by slot +0x04 (fd, type).
 extern void* __cdecl sub_5F8FF0(int a1, int a2);
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class V4057F0 {
 public:
@@ -52,7 +52,7 @@ void C_vt61CAB4::Load_4057F0(int fd)
     tail = 0;
     while (1)
     {
-        sub_4BE980(fd, (char*)&type, 2);
+        sub_4BE980(fd, &type, 2);
         if (type == 0)
             return;
         char* obj = ((V4057F0*)this)->Make_4(fd, type);

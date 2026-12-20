@@ -2148,7 +2148,7 @@ struct TUGNodeNew_46FC10 {
 #include "host/matched_pe_aliases.hpp"
 extern float g_6611fc;
 extern int g_669554;
-void __cdecl sub_4BE980(int fd, char* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 // 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
 // newest version). The responder list is guarded by the +0xE8 count, as in
 // the original.
@@ -2241,51 +2241,51 @@ void C_vt620A64::Load_46ECF0(int fd)
         Load_46F530(fd);
         return;
     }
-    sub_4BE980(fd, (char*)&id_C4, 4);
-    sub_4BE980(fd, (char*)&player_C8, 4);
+    sub_4BE980(fd, &id_C4, 4);
+    sub_4BE980(fd, &player_C8, 4);
     if (g_6611fc >= 10.14f)
-        sub_4BE980(fd, (char*)&stance_CC, 4);
+        sub_4BE980(fd, &stance_CC, 4);
     else
         stance_CC = -1;
-    sub_4BE980(fd, (char*)&count_D0, 4);
+    sub_4BE980(fd, &count_D0, 4);
     if (count_D0 > 0) {
         if (!Grow_472470(count_D0))
             return;
         for (int i = 0; i < count_D0; i++) {
-            sub_4BE980(fd, (char*)&ids_D8[i], 4);
+            sub_4BE980(fd, &ids_D8[i], 4);
             if (g_6611fc >= 10.11f) {
-                sub_4BE980(fd, (char*)&recs_DC[i].id_00, 4);
-                sub_4BE980(fd, (char*)&recs_DC[i].field_04, 4);
-                sub_4BE980(fd, (char*)&recs_DC[i].field_08, 4);
+                sub_4BE980(fd, &recs_DC[i].id_00, 4);
+                sub_4BE980(fd, &recs_DC[i].field_04, 4);
+                sub_4BE980(fd, &recs_DC[i].field_08, 4);
                 if (g_6611fc >= 10.59f)
-                    sub_4BE980(fd, (char*)&recs_DC[i].a_0c, 12);
+                    sub_4BE980(fd, &recs_DC[i].a_0c, 12);
                 else
                     recs_DC[i].a_0c.Zero();
                 if (g_6611fc >= 10.6f)
-                    sub_4BE980(fd, (char*)&recs_DC[i].b_18.x, 4);
+                    sub_4BE980(fd, &recs_DC[i].b_18.x, 4);
                 else
                     recs_DC[i].b_18.x = 0;
                 if (g_6611fc >= 11.06f)
-                    sub_4BE980(fd, (char*)&recs_DC[i].b_18.y, 4);
+                    sub_4BE980(fd, &recs_DC[i].b_18.y, 4);
                 else
                     recs_DC[i].b_18.y = 0;
                 if (g_6611fc >= 11.26f)
-                    sub_4BE980(fd, (char*)&recs_DC[i].b_18.z, 4);
+                    sub_4BE980(fd, &recs_DC[i].b_18.z, 4);
                 else
                     recs_DC[i].b_18.z = 0;
                 if (g_6611fc >= 11.27f)
-                    sub_4BE980(fd, (char*)&recs_DC[i].c_24, 12);
+                    sub_4BE980(fd, &recs_DC[i].c_24, 12);
                 else
                     recs_DC[i].c_24.Zero();
                 if (g_6611fc >= 11.37f)
-                    sub_4BE980(fd, (char*)&vals_3A0[i], 4);
+                    sub_4BE980(fd, &vals_3A0[i], 4);
                 else
                     vals_3A0[i] = 3.4028235e38f;
             }
         }
     }
     int flag;
-    sub_4BE980(fd, (char*)&flag, 4);
+    sub_4BE980(fd, &flag, 4);
     if (flag == 1) {
         C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
         form_EC = mem ? mem->Init_465B10() : 0;
@@ -2293,7 +2293,7 @@ void C_vt620A64::Load_46ECF0(int fd)
             return;
         form_EC->Load_468110(fd);
     }
-    sub_4BE980(fd, (char*)&flag, 4);
+    sub_4BE980(fd, &flag, 4);
     if (flag == 1) {
         C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
         form_F0 = mem ? mem->Init_465B10() : 0;
@@ -2302,65 +2302,65 @@ void C_vt620A64::Load_46ECF0(int fd)
         form_F0->Load_468110(fd);
     }
     if (g_6611fc >= 10.16f)
-        sub_4BE980(fd, (char*)&pending_F4, 4);
+        sub_4BE980(fd, &pending_F4, 4);
     else
         pending_F4 = 0;
     if (g_6611fc >= 10.17f)
-        sub_4BE980(fd, (char*)&active_stance_F8, 4);
+        sub_4BE980(fd, &active_stance_F8, 4);
     else
         active_stance_F8 = 2;
     if (g_6611fc >= 9.79f && g_6611fc <= 10.12f)
-        sub_4BE980(fd, (char*)&flag, 4);
+        sub_4BE980(fd, &flag, 4);
     int tmp;
-    sub_4BE980(fd, (char*)&tmp, 4);
+    sub_4BE980(fd, &tmp, 4);
     flags_FC = tmp;
-    sub_4BE980(fd, (char*)&goal_100, 12);
-    sub_4BE980(fd, (char*)&field_10C, 4);
-    sub_4BE980(fd, (char*)&field_110, 4);
-    sub_4BE980(fd, (char*)&field_114, 4);
-    sub_4BE980(fd, (char*)&field_118, 4);
-    sub_4BE980(fd, (char*)&attack_range_11C, 4);
+    sub_4BE980(fd, &goal_100, 12);
+    sub_4BE980(fd, &field_10C, 4);
+    sub_4BE980(fd, &field_110, 4);
+    sub_4BE980(fd, &field_114, 4);
+    sub_4BE980(fd, &field_118, 4);
+    sub_4BE980(fd, &attack_range_11C, 4);
     if (g_6611fc >= 10.18f)
-        sub_4BE980(fd, (char*)&field_120, 4);
+        sub_4BE980(fd, &field_120, 4);
     else
         field_120 = 0;
     if (g_6611fc >= 10.71f) {
-        sub_4BE980(fd, (char*)&field_124, 4);
-        sub_4BE980(fd, (char*)&field_128, 4);
+        sub_4BE980(fd, &field_124, 4);
+        sub_4BE980(fd, &field_128, 4);
     } else {
         field_124 = 0;
         field_128 = 0;
     }
     path_130.Load_469B70(fd);
     ranks_174.Load_46A5D0(fd);
-    sub_4BE980(fd, (char*)&count_334, 4);
+    sub_4BE980(fd, &count_334, 4);
     if (count_334 > 0) {
         if (!Grow_472700(count_334))
             return;
         for (int j = 0; j < count_334; j++)
-            sub_4BE980(fd, (char*)&arr_330[j], 12);
+            sub_4BE980(fd, &arr_330[j], 12);
     }
-    sub_4BE980(fd, (char*)&order_33C, 4);
+    sub_4BE980(fd, &order_33C, 4);
     if (g_6611fc <= 9.93f)
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
     else
         ((S46A650*)&target_34C)->Load_46A6A0(fd);
     ((S408650Nop*)saved_340)->M_408650(fd);
     if (g_6611fc >= 10.18f)
-        sub_4BE980(fd, (char*)&field_368, 4);
+        sub_4BE980(fd, &field_368, 4);
     else
         field_368 = 0;
     if (g_6611fc >= 10.12f) {
-        sub_4BE980(fd, (char*)&timer_36C, 4);
-        sub_4BE980(fd, (char*)&event_count_394, 4);
+        sub_4BE980(fd, &timer_36C, 4);
+        sub_4BE980(fd, &event_count_394, 4);
         for (int k = 0; k < event_count_394; k++) {
             TUGNode* n = (TUGNode*)new TUGNodeNew_46FC10;
             if (n) {
-                sub_4BE980(fd, (char*)&n->type_00, 4);
-                sub_4BE980(fd, (char*)&n->field_04, 4);
-                sub_4BE980(fd, (char*)&n->arg_08, 4);
-                sub_4BE980(fd, (char*)&n->pos_0c, 12);
-                sub_4BE980(fd, (char*)&n->time_18, 4);
+                sub_4BE980(fd, &n->type_00, 4);
+                sub_4BE980(fd, &n->field_04, 4);
+                sub_4BE980(fd, &n->arg_08, 4);
+                sub_4BE980(fd, &n->pos_0c, 12);
+                sub_4BE980(fd, &n->time_18, 4);
                 n->next_1c = &events_370;
                 n->prev_20 = events_370.prev_20;
                 events_370.prev_20->next_1c = n;
@@ -2372,34 +2372,34 @@ void C_vt620A64::Load_46ECF0(int fd)
         event_count_394 = 0;
     }
     if (g_6611fc >= 10.68f) {
-        sub_4BE980(fd, (char*)&serial_E0, 4);
+        sub_4BE980(fd, &serial_E0, 4);
         if (g_669554 < serial_E0)
             g_669554 = serial_E0 + 1;
     } else
         serial_E0 = -1;
     if (g_6611fc >= 10.74f)
-        sub_4BE980(fd, (char*)&field_39C, 4);
+        sub_4BE980(fd, &field_39C, 4);
     else
         field_39C = 0;
     if (g_6611fc >= 10.75f) {
-        sub_4BE980(fd, (char*)&count_E4, 4);
+        sub_4BE980(fd, &count_E4, 4);
         if (count_E4 > 0) {
             ids_E4 = (int*)sub_5F8F60(count_E4 * 4);
             if (!ids_E4)
                 count_E4 = 0;
             else
-                sub_4BE980(fd, (char*)ids_E4, count_E4 * 4);
+                sub_4BE980(fd, ids_E4, count_E4 * 4);
         }
     } else
         count_E4 = 0;
     if (g_6611fc >= 10.76f)
-        sub_4BE980(fd, (char*)&field_12C, 4);
+        sub_4BE980(fd, &field_12C, 4);
     else
         field_12C = 0;
     if (g_6611fc >= 11.3f) {
-        sub_4BE980(fd, (char*)&responder_count_3A4, 4);
+        sub_4BE980(fd, &responder_count_3A4, 4);
         if (responder_count_3A4 > 0)
-            sub_4BE980(fd, (char*)responders_3A8, responder_count_3A4 * 4);
+            sub_4BE980(fd, responders_3A8, responder_count_3A4 * 4);
     } else
         responder_count_3A4 = 0;
 }
@@ -2416,43 +2416,43 @@ void C_vt620A64::Load_46F530(int fd)
     TUGVec v;
     int tmp;
     int i;
-    sub_4BE980(fd, (char*)&id_C4, 4);
+    sub_4BE980(fd, &id_C4, 4);
     if (g_6611fc >= 9.69f)
-        sub_4BE980(fd, (char*)&player_C8, 4);
+        sub_4BE980(fd, &player_C8, 4);
     else
         player_C8 = -1;
-    sub_4BE980(fd, (char*)&tmp, 4);
-    sub_4BE980(fd, (char*)&n1, 4);
-    sub_4BE980(fd, (char*)&n2, 4);
+    sub_4BE980(fd, &tmp, 4);
+    sub_4BE980(fd, &n1, 4);
+    sub_4BE980(fd, &n2, 4);
     for (i = 0; i < n1; i++) {
-        sub_4BE980(fd, (char*)&tmp, 4);
-        sub_4BE980(fd, (char*)&v, 12);
-        sub_4BE980(fd, (char*)&tmp, 4);
-        sub_4BE980(fd, (char*)&f, 4);
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
+        sub_4BE980(fd, &v, 12);
+        sub_4BE980(fd, &tmp, 4);
+        sub_4BE980(fd, &f, 4);
+        sub_4BE980(fd, &tmp, 4);
         if (g_6611fc >= 9.7f)
-            sub_4BE980(fd, (char*)&tmp, 4);
+            sub_4BE980(fd, &tmp, 4);
     }
     for (i = 0; i < n2; i++) {
-        sub_4BE980(fd, (char*)&tmp, 4);
-        sub_4BE980(fd, (char*)&v, 12);
-        sub_4BE980(fd, (char*)&tmp, 4);
-        sub_4BE980(fd, (char*)&f, 4);
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
+        sub_4BE980(fd, &v, 12);
+        sub_4BE980(fd, &tmp, 4);
+        sub_4BE980(fd, &f, 4);
+        sub_4BE980(fd, &tmp, 4);
         if (g_6611fc >= 9.7f)
-            sub_4BE980(fd, (char*)&tmp, 4);
+            sub_4BE980(fd, &tmp, 4);
     }
-    sub_4BE980(fd, (char*)&tmp, 4);
+    sub_4BE980(fd, &tmp, 4);
     flags_FC = tmp;
-    sub_4BE980(fd, (char*)&goal_100, 12);
-    sub_4BE980(fd, (char*)&field_10C, 4);
-    sub_4BE980(fd, (char*)&field_110, 4);
-    sub_4BE980(fd, (char*)&field_114, 4);
-    sub_4BE980(fd, (char*)&field_118, 4);
+    sub_4BE980(fd, &goal_100, 12);
+    sub_4BE980(fd, &field_10C, 4);
+    sub_4BE980(fd, &field_110, 4);
+    sub_4BE980(fd, &field_114, 4);
+    sub_4BE980(fd, &field_118, 4);
     if (g_6611fc >= 9.68f) {
-        sub_4BE980(fd, (char*)&attack_range_11C, 4);
-        sub_4BE980(fd, (char*)&tmp, 4);
-        sub_4BE980(fd, (char*)&tmp, 4);
+        sub_4BE980(fd, &attack_range_11C, 4);
+        sub_4BE980(fd, &tmp, 4);
+        sub_4BE980(fd, &tmp, 4);
     }
     path_130.Load_469B70(fd);
 }
